@@ -52,7 +52,8 @@ current web-phrase reconciliation backlog.
 
 ## CI
 
-A single GitHub Actions workflow (`.github/workflows/ci.yml`) runs three jobs:
+A single GitHub Actions workflow (`.github/workflows/ci.yml`) runs four jobs:
 **mobile** (`flutter analyze` + `flutter test`), **web** (`npm ci` + `vitest` +
-`next build`), and **drift** (regenerates the canonical from mobile and verifies
-both apps agree). A divergence on either side fails the build.
+`next build`), **api** (`mvn -B clean package` — the Spring Boot backend), and
+**drift** (regenerates the canonical from mobile and verifies both apps agree).
+A divergence on either side fails the build.

@@ -26,5 +26,4 @@ mvn spring-boot:run -Dspring-boot.run.profiles=smoke  # web-application-type=non
 
 API docs (Swagger UI): http://localhost:8080/swagger-ui.html
 
-> Not wired into the monorepo CI yet — the `mobile` / `web` / `drift` jobs in
-> `.github/workflows/ci.yml` don't touch `api/`.
+> Built in CI by the `api` job in `.github/workflows/ci.yml` (`mvn -B clean package`).
