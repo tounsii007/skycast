@@ -1,0 +1,6 @@
+# Non-web profile: boots the Spring context without Tomcat so the upstream
+# aggregation can be exercised against live APIs in environments where the
+# JVM NIO selector self-pipe is unavailable.
+spring:
+  main:
+    web-application-type: none

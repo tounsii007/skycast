@@ -1,0 +1,31 @@
+package com.skycast.api.controller;
+
+import com.skycast.api.dto.GeoPlace;
+import com.skycast.api.service.GeocodingService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.NotBlank;
+import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1")
+@RequiredArgsConstructor
+@Validated
+@Tag(name = "Geocoding", description = "Worldwide place search — cities, towns and villages")
+public class LocationController {
+
+    private final GeocodingService geocodingService;
+
+    @GetMapping("/geocode")
+    @Operation(summary = "Search places worldwide", description = "Resolves a free-text query to coordinates, country and timezone.")
+    public List<GeoPlace> geocode(@RequestParam @NotBlank String q) {
+        return geocodingService.search(q);
+    }
+}

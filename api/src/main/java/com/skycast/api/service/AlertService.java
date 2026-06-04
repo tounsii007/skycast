@@ -1,0 +1,78 @@
+package com.skycast.api.service;
+
+import com.skycast.api.dto.AirQuality;
+import com.skycast.api.dto.ForecastResponse;
+import com.skycast.api.dto.WeatherAlert;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+
+/** Derives severe-weather alerts from the aggregated forecast + air quality. */
+@Service
+@RequiredArgsConstructor
+public class AlertService {
+
+    private static final Map<String, Integer> RANK = Map.of("warning", 3, "watch", 2, "advisory", 1);
+
+    private final ForecastService forecastService;
+    private final AirQualityService airQualityService;
+
+    public List<WeatherAlert> alerts(double lat, double lon) {
+        ForecastResponse f = forecastService.forecast(lat, lon);
+        AirQuality air = null;
+        try {
+            air = airQualityService.airQuality(lat, lon);
+        } catch (Exception ignored) { }
+
+        List<WeatherAlert> out = new ArrayList<>();
+        LocalDateTime now = parse(f.current().time());
+
+        boolean stormSoon = now != null && f.hourly().stream().anyMatch(h -> {
+            LocalDateTime t = parse(h.time());
+            return t != null && !t.isBefore(now) && t.isBefore(now.plusHours(12))
+                    && WeatherCodes.kind(h.weatherCode()) == WeatherCodes.Kind.THUNDER;
+        });
+        if (stormSoon) out.add(new WeatherAlert("storm", "warning", "⛈️", "Thunderstorm Warning",
+                "Thunderstorms expected within 12 hours. Lightning and gusty winds possible — stay indoors when storms pass."));
+
+        var today = f.daily().isEmpty() ? null : f.daily().get(0);
+        if (today != null && today.precipitationSum() >= 25)
+            out.add(new WeatherAlert("flood", "watch", "🌊", "Flood Watch",
+                    "Heavy rainfall of %.0f mm expected today. Localized flooding possible.".formatted(today.precipitationSum())));
+
+        double maxGust = Math.max(f.current().windGusts(), today != null ? today.windSpeedMax() : 0);
+        if (maxGust >= 60) out.add(new WeatherAlert("wind", maxGust >= 90 ? "warning" : "watch", "💨", "High Wind Advisory",
+                "Gusts up to %.0f km/h. Secure loose objects and take care driving.".formatted(maxGust)));
+
+        f.daily().stream().limit(3).filter(d -> d.tempMax() >= 35).findFirst().ifPresent(d ->
+                out.add(new WeatherAlert("heat", d.tempMax() >= 40 ? "warning" : "watch", "🔥", "Heat Advisory",
+                        "Highs near %.0f°C expected. Stay hydrated and avoid peak-sun exertion.".formatted(d.tempMax()))));
+
+        f.daily().stream().limit(3).filter(d -> d.tempMin() <= -12).findFirst().ifPresent(d ->
+                out.add(new WeatherAlert("cold", "watch", "🥶", "Extreme Cold Watch",
+                        "Lows near %.0f°C. Risk of frostbite — limit time outdoors.".formatted(d.tempMin()))));
+
+        if (f.current().uvIndex() >= 8) out.add(new WeatherAlert("uv", "advisory", "☀️", "Very High UV",
+                "UV index of %.0f. Sunburn risk is high — use SPF 30+ and limit midday exposure.".formatted(f.current().uvIndex())));
+
+        if (air != null && air.aqi() >= 150) out.add(new WeatherAlert("air", air.aqi() >= 200 ? "warning" : "advisory", "😷",
+                "Air Quality Alert", "US AQI %.0f. Air is unhealthy — sensitive groups should stay indoors.".formatted(air.aqi())));
+
+        out.sort(Comparator.comparingInt((WeatherAlert a) -> RANK.getOrDefault(a.severity(), 0)).reversed());
+        return out;
+    }
+
+    private static LocalDateTime parse(String iso) {
+        try {
+            return iso == null ? null : LocalDateTime.parse(iso.length() > 16 ? iso.substring(0, 16) : iso);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}

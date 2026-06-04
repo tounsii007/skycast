@@ -1,0 +1,37 @@
+package com.skycast.api.controller;
+
+import com.skycast.api.dto.RadarData;
+import com.skycast.api.dto.RankedDestination;
+import com.skycast.api.service.ExploreService;
+import com.skycast.api.service.RadarService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1")
+@RequiredArgsConstructor
+@Tag(name = "Discovery", description = "Live radar frames and travel-destination rankings")
+public class DiscoveryController {
+
+    private final RadarService radarService;
+    private final ExploreService exploreService;
+
+    @GetMapping("/radar")
+    @Operation(summary = "Live radar & satellite frames", description = "RainViewer past + nowcast frames with ready-to-use tile URL templates.")
+    public RadarData radar() {
+        return radarService.radar();
+    }
+
+    @GetMapping("/explore")
+    @Operation(summary = "Best weather today", description = "Curated destinations ranked live for a category: cities, beaches or ski.")
+    public List<RankedDestination> explore(@RequestParam(defaultValue = "cities") String category) {
+        return exploreService.rank(category);
+    }
+}

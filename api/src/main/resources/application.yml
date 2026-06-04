@@ -1,0 +1,55 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: skycast-api
+  # Java 21+ virtual threads — one carrier thread per upstream call, cheap fan-out.
+  threads:
+    virtual:
+      enabled: true
+  # RestClient request-factory timeouts (Apache HttpClient 5 under the hood).
+  http:
+    client:
+      connect-timeout: 12s
+      read-timeout: 12s
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=5000,expireAfterWrite=300s
+
+# Upstream weather providers (all keyless).
+skycast:
+  user-agent: "skycast-api/1.0 (https://skycast.app)"
+  cors-origins: "*"
+  upstream:
+    forecast: https://api.open-meteo.com/v1/forecast
+    geocoding: https://geocoding-api.open-meteo.com/v1/search
+    air-quality: https://air-quality-api.open-meteo.com/v1/air-quality
+    marine: https://marine-api.open-meteo.com/v1/marine
+    flood: https://flood-api.open-meteo.com/v1/flood
+    met-no: https://api.met.no/weatherapi/locationforecast/2.0/compact
+    rainviewer: https://api.rainviewer.com/public/weather-maps.json
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+    display-request-duration: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: SKYCAST API
+    description: Weather-intelligence aggregation backend
+    version: 1.0.0

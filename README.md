@@ -6,6 +6,7 @@ Monorepo for the SKYCAST weather product — one repository, one CI.
 skycast/
 ├── web/        Next.js 16 / React 19 web app
 ├── mobile/     Flutter (iOS + Android) app
+├── api/        Spring Boot weather-aggregation backend (optional; apps fall back to public APIs)
 ├── shared/     Single source of truth shared by both apps
 │   └── i18n/   conditions · uv/aqi bands · copilot phrases · pollen · wmo→kind
 ├── scripts/    check-shared-drift.mjs (combined drift gate)
@@ -24,6 +25,9 @@ cd web && npm install && npm run dev
 
 # Mobile
 cd mobile && flutter pub get && flutter run
+
+# API (optional backend; the apps fall back to public APIs without it)
+cd api && mvn spring-boot:run
 ```
 
 ## Test

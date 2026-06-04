@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Spring Boot 3.5.x — current generation. Everything is BOM-managed. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.5</version>
+    </parent>
+
+    <groupId>com.skycast</groupId>
+    <artifactId>skycast-api</artifactId>
+    <version>1.0.0</version>
+    <name>SKYCAST API</name>
+    <description>Weather-intelligence aggregation backend — Java 26, Spring Boot 3.5, RestClient, Caffeine, virtual threads. One API for the SKYCAST web &amp; mobile apps, fusing Open-Meteo, MET Norway and RainViewer.</description>
+
+    <properties>
+        <!--
+          Build with JDK 26 (latest language features) but emit class-file v67
+          (release 23): Spring Framework 6.2.x bundles an ASM that can't yet
+          parse v68-70 during @SpringBootTest classpath scanning. Bump to 25/26
+          with the Spring Boot 4 upgrade. Records / pattern-switch / text-blocks
+          / unnamed `_` are all stable at ≤23.
+        -->
+        <java.version>26</java.version>
+        <maven.compiler.release>23</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- springdoc 2.8.x is the line that targets Spring Boot 3.5. Do NOT
+             jump to 3.x (that targets Boot 4 and drags Boot-4 web jars in). -->
+        <springdoc.version>2.8.9</springdoc.version>
+        <!-- Lombok 1.18.40+ carries the Java 24-26 stability fixes. -->
+        <lombok.version>1.18.46</lombok.version>
+    </properties>
+
+    <dependencies>
+        <!-- REST + RestClient (the modern synchronous HTTP client, great with virtual threads) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Apache HttpClient 5: pooled, blocking-socket HTTP client. Spring Boot
+             auto-selects it for RestClient's request factory, keeping upstream
+             calls off the JDK HttpClient's NIO selector and giving real connection
+             pooling in production. -->
+        <dependency>
+            <groupId>org.apache.httpcomponents.client5</groupId>
+            <artifactId>httpclient5</artifactId>
+        </dependency>
+
+        <!-- Bean validation: @Min, @NotBlank, @Pattern on query params -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Caching abstraction + Caffeine: short-TTL cache over upstream weather
+             APIs (swap the CacheManager for Redis in prod without touching services). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-cache</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
+        </dependency>
+
+        <!-- Health, metrics, info — /actuator/* -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- OpenAPI 3 + Swagger UI — the self-documenting, "schön" API surface -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+
+        <!-- Lombok: @Slf4j, @RequiredArgsConstructor — less boilerplate, cleaner beans -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Tests -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- JDK 23+ no longer runs classpath-only annotation processors by
+                 default, so register Lombok explicitly on the processor path. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
