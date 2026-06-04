@@ -1,0 +1,29 @@
+# ── Node / Next.js (web/) ────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# ── Flutter (mobile/) ────────────────────────────────────────────────────
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+.flutter-plugins
+.packages
+**/*.iml
+**/.idea/
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/android/.gradle/
+
+# ── Secrets / env ────────────────────────────────────────────────────────
+.env
+.env.local
+.env*.local
+
+# ── OS / editor ──────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

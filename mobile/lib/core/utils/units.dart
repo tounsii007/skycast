@@ -1,0 +1,154 @@
+import 'dart:math' as math;
+import 'dart:ui';
+import '../theme/app_colors.dart';
+
+enum UnitSystem { metric, imperial }
+
+double toTemp(double c, UnitSystem u) => u == UnitSystem.imperial ? c * 1.8 + 32 : c;
+double toSpeed(double kmh, UnitSystem u) => u == UnitSystem.imperial ? kmh * 0.621371 : kmh;
+double toDistance(double km, UnitSystem u) => u == UnitSystem.imperial ? km * 0.621371 : km;
+
+String tempUnit(UnitSystem u) => u == UnitSystem.imperial ? '°F' : '°C';
+String speedUnit(UnitSystem u) => u == UnitSystem.imperial ? 'mph' : 'km/h';
+String distUnit(UnitSystem u) => u == UnitSystem.imperial ? 'mi' : 'km';
+
+String fmtTemp(double c, UnitSystem u, {bool deg = true}) {
+  final v = toTemp(c, u).round();
+  return deg ? '$v°' : '$v';
+}
+
+String fmtSpeed(double kmh, UnitSystem u) => toSpeed(kmh, u).round().toString();
+
+const _compass = [
+  'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
+  'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW',
+];
+String compass(num deg) => _compass[((deg / 22.5).round()) % 16];
+
+/// Magnus-formula dew point (°C) from temperature (°C) and relative humidity (%).
+double dewPoint(double t, int rh) {
+  if (rh <= 0) return t;
+  const a = 17.625, b = 243.04;
+  final alpha = math.log(rh / 100) + (a * t) / (b + t);
+  return (b * alpha) / (a - alpha);
+}
+
+class Band {
+  final String label;
+  final Color color;
+  const Band(this.label, this.color);
+}
+
+Band aqiBand(double aqi) {
+  if (aqi <= 50) return const Band('Good', AppColors.success);
+  if (aqi <= 100) return const Band('Moderate', AppColors.warning);
+  if (aqi <= 150) return const Band('Unhealthy (sensitive)', Color(0xFFFF9F43));
+  if (aqi <= 200) return const Band('Unhealthy', AppColors.danger);
+  if (aqi <= 300) return const Band('Very unhealthy', AppColors.violet);
+  return const Band('Hazardous', Color(0xFFA23B4E));
+}
+
+Band uvBand(double uv) {
+  if (uv <= 2) return const Band('Low', AppColors.success);
+  if (uv <= 5) return const Band('Moderate', AppColors.warning);
+  if (uv <= 7) return const Band('High', Color(0xFFFF9F43));
+  if (uv <= 10) return const Band('Very high', AppColors.danger);
+  return const Band('Extreme', AppColors.violet);
+}
+
+const _uvLabels = {
+  'en': ['Low', 'Moderate', 'High', 'Very high', 'Extreme'],
+  'de': ['Niedrig', 'Mäßig', 'Hoch', 'Sehr hoch', 'Extrem'],
+  'fr': ['Faible', 'Modéré', 'Élevé', 'Très élevé', 'Extrême'],
+  'es': ['Bajo', 'Moderado', 'Alto', 'Muy alto', 'Extremo'],
+  'it': ['Basso', 'Moderato', 'Alto', 'Molto alto', 'Estremo'],
+  'pt': ['Baixo', 'Moderado', 'Alto', 'Muito alto', 'Extremo'],
+  'nl': ['Laag', 'Matig', 'Hoog', 'Zeer hoog', 'Extreem'],
+  'pl': ['Niski', 'Umiarkowany', 'Wysoki', 'Bardzo wysoki', 'Ekstremalny'],
+  'ru': ['Низкий', 'Умеренный', 'Высокий', 'Очень высокий', 'Экстремальный'],
+  'uk': ['Низький', 'Помірний', 'Високий', 'Дуже високий', 'Екстремальний'],
+  'ro': ['Scăzut', 'Moderat', 'Ridicat', 'Foarte ridicat', 'Extrem'],
+  'el': ['Χαμηλός', 'Μέτριος', 'Υψηλός', 'Πολύ υψηλός', 'Ακραίος'],
+  'cs': ['Nízký', 'Střední', 'Vysoký', 'Velmi vysoký', 'Extrémní'],
+  'sk': ['Nízky', 'Stredný', 'Vysoký', 'Veľmi vysoký', 'Extrémny'],
+  'hu': ['Alacsony', 'Mérsékelt', 'Magas', 'Nagyon magas', 'Extrém'],
+  'sv': ['Låg', 'Måttlig', 'Hög', 'Mycket hög', 'Extrem'],
+  'da': ['Lav', 'Moderat', 'Høj', 'Meget høj', 'Ekstrem'],
+  'fi': ['Matala', 'Kohtalainen', 'Korkea', 'Hyvin korkea', 'Äärimmäinen'],
+  'nb': ['Lav', 'Moderat', 'Høy', 'Svært høy', 'Ekstrem'],
+  'bg': ['Нисък', 'Умерен', 'Висок', 'Много висок', 'Екстремен'],
+  'hr': ['Nizak', 'Umjeren', 'Visok', 'Vrlo visok', 'Ekstreman'],
+  'sl': ['Nizek', 'Zmeren', 'Visok', 'Zelo visok', 'Ekstremen'],
+  'lt': ['Žemas', 'Vidutinis', 'Aukštas', 'Labai aukštas', 'Ekstremalus'],
+  'lv': ['Zems', 'Mērens', 'Augsts', 'Ļoti augsts', 'Ekstremāls'],
+  'et': ['Madal', 'Mõõdukas', 'Kõrge', 'Väga kõrge', 'Äärmuslik'],
+  'ca': ['Baix', 'Moderat', 'Alt', 'Molt alt', 'Extrem'],
+  'is': ['Lágur', 'Meðal', 'Hár', 'Mjög hár', 'Öfgakenndur'],
+  'tr': ['Düşük', 'Orta', 'Yüksek', 'Çok yüksek', 'Aşırı'],
+  'ar': ['منخفض', 'متوسط', 'مرتفع', 'مرتفع جدًا', 'شديد'],
+};
+const _aqiLabels = {
+  'en': ['Good', 'Moderate', 'Unhealthy (sens.)', 'Unhealthy', 'Very unhealthy', 'Hazardous'],
+  'de': ['Gut', 'Mäßig', 'Ungesund (empf.)', 'Ungesund', 'Sehr ungesund', 'Gefährlich'],
+  'fr': ['Bonne', 'Modérée', 'Malsaine (sens.)', 'Malsaine', 'Très malsaine', 'Dangereuse'],
+  'es': ['Buena', 'Moderada', 'Insalubre (sens.)', 'Insalubre', 'Muy insalubre', 'Peligrosa'],
+  'it': ['Buona', 'Moderata', 'Malsana (sens.)', 'Malsana', 'Molto malsana', 'Pericolosa'],
+  'pt': ['Boa', 'Moderada', 'Insalubre (sens.)', 'Insalubre', 'Muito insalubre', 'Perigosa'],
+  'nl': ['Goed', 'Matig', 'Ongezond (gev.)', 'Ongezond', 'Zeer ongezond', 'Gevaarlijk'],
+  'pl': ['Dobra', 'Umiarkowana', 'Niezdrowa (wraż.)', 'Niezdrowa', 'Bardzo niezdrowa', 'Niebezpieczna'],
+  'ru': ['Хорошее', 'Умеренное', 'Вредно (чувств.)', 'Вредно', 'Очень вредно', 'Опасно'],
+  'uk': ['Добре', 'Помірне', 'Шкідливо (чутл.)', 'Шкідливо', 'Дуже шкідливо', 'Небезпечно'],
+  'ro': ['Bună', 'Moderată', 'Nesănătoasă (sens.)', 'Nesănătoasă', 'Foarte nesănătoasă', 'Periculoasă'],
+  'el': ['Καλή', 'Μέτρια', 'Ανθυγιεινή (ευαίσθ.)', 'Ανθυγιεινή', 'Πολύ ανθυγιεινή', 'Επικίνδυνη'],
+  'cs': ['Dobrá', 'Mírná', 'Nezdravá (citl.)', 'Nezdravá', 'Velmi nezdravá', 'Nebezpečná'],
+  'sk': ['Dobrá', 'Mierna', 'Nezdravá (citl.)', 'Nezdravá', 'Veľmi nezdravá', 'Nebezpečná'],
+  'hu': ['Jó', 'Mérsékelt', 'Egészségtelen (érz.)', 'Egészségtelen', 'Nagyon egészségtelen', 'Veszélyes'],
+  'sv': ['God', 'Måttlig', 'Ohälsosam (känsl.)', 'Ohälsosam', 'Mycket ohälsosam', 'Farlig'],
+  'da': ['God', 'Moderat', 'Usund (føls.)', 'Usund', 'Meget usund', 'Farlig'],
+  'fi': ['Hyvä', 'Kohtalainen', 'Epäterveellinen (herkät)', 'Epäterveellinen', 'Hyvin epäterveellinen', 'Vaarallinen'],
+  'nb': ['God', 'Moderat', 'Usunn (føls.)', 'Usunn', 'Svært usunn', 'Farlig'],
+  'bg': ['Добро', 'Умерено', 'Нездравословно (чувств.)', 'Нездравословно', 'Много нездравословно', 'Опасно'],
+  'hr': ['Dobra', 'Umjerena', 'Nezdrava (osjetlj.)', 'Nezdrava', 'Vrlo nezdrava', 'Opasna'],
+  'sl': ['Dobra', 'Zmerna', 'Nezdrava (občutlj.)', 'Nezdrava', 'Zelo nezdrava', 'Nevarna'],
+  'lt': ['Gera', 'Vidutinė', 'Nesveika (jautr.)', 'Nesveika', 'Labai nesveika', 'Pavojinga'],
+  'lv': ['Laba', 'Mērena', 'Neveselīga (jutīg.)', 'Neveselīga', 'Ļoti neveselīga', 'Bīstama'],
+  'et': ['Hea', 'Mõõdukas', 'Ebatervislik (tundl.)', 'Ebatervislik', 'Väga ebatervislik', 'Ohtlik'],
+  'ca': ['Bona', 'Moderada', 'Insalubre (sens.)', 'Insalubre', 'Molt insalubre', 'Perillosa'],
+  'is': ['Góð', 'Hófleg', 'Óholl (viðkv.)', 'Óholl', 'Mjög óholl', 'Hættuleg'],
+  'tr': ['İyi', 'Orta', 'Sağlıksız (hass.)', 'Sağlıksız', 'Çok sağlıksız', 'Tehlikeli'],
+  'ar': ['جيدة', 'متوسطة', 'غير صحية (حسّاس)', 'غير صحية', 'غير صحية جدًا', 'خطيرة'],
+};
+
+String localizedUvBand(double uv, String lang) {
+  final i = uv <= 2 ? 0 : uv <= 5 ? 1 : uv <= 7 ? 2 : uv <= 10 ? 3 : 4;
+  return (_uvLabels[lang] ?? _uvLabels['en']!)[i];
+}
+
+String localizedAqiBand(double aqi, String lang) {
+  final i = aqi <= 50 ? 0 : aqi <= 100 ? 1 : aqi <= 150 ? 2 : aqi <= 200 ? 3 : aqi <= 300 ? 4 : 5;
+  return (_aqiLabels[lang] ?? _aqiLabels['en']!)[i];
+}
+
+const _stops = <List<dynamic>>[
+  [-15.0, Color(0xFF7C5CFF)],
+  [-5.0, Color(0xFF4C7BFF)],
+  [3.0, Color(0xFF3FB6FF)],
+  [10.0, Color(0xFF39E0D0)],
+  [17.0, Color(0xFF7EE06A)],
+  [24.0, Color(0xFFFFD24C)],
+  [31.0, Color(0xFFFF9F43)],
+  [38.0, Color(0xFFFF5D6C)],
+];
+
+Color tempColor(double c) {
+  if (c <= _stops.first[0]) return _stops.first[1] as Color;
+  if (c >= _stops.last[0]) return _stops.last[1] as Color;
+  for (var i = 0; i < _stops.length - 1; i++) {
+    final a = _stops[i][0] as double;
+    final b = _stops[i + 1][0] as double;
+    if (c >= a && c <= b) {
+      return Color.lerp(_stops[i][1] as Color, _stops[i + 1][1] as Color, (c - a) / (b - a))!;
+    }
+  }
+  return _stops.last[1] as Color;
+}

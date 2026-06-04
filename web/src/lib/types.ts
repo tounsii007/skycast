@@ -1,0 +1,101 @@
+// Shared domain types for SKYCAST.
+
+export type WeatherKind =
+  | "clear"
+  | "partly"
+  | "cloudy"
+  | "fog"
+  | "drizzle"
+  | "rain"
+  | "snow"
+  | "thunder";
+
+export interface GeoPlace {
+  id: number;
+  name: string;
+  latitude: number;
+  longitude: number;
+  country: string;
+  countryCode: string;
+  admin1?: string;
+  timezone: string;
+  population?: number;
+  featureCode?: string;
+}
+
+export interface CurrentWeather {
+  time: string;
+  temperature: number; // °C
+  apparentTemperature: number; // °C
+  weatherCode: number;
+  isDay: boolean;
+  windSpeed: number; // km/h
+  windDirection: number; // deg
+  windGusts: number; // km/h
+  humidity: number; // %
+  pressure: number; // hPa
+  precipitation: number; // mm
+  cloudCover: number; // %
+  uvIndex: number;
+  visibility: number; // m
+}
+
+export interface HourPoint {
+  time: string;
+  temperature: number;
+  weatherCode: number;
+  precipitationProbability: number;
+  isDay: boolean;
+  windSpeed: number;
+}
+
+export interface DayPoint {
+  date: string;
+  weatherCode: number;
+  tempMax: number;
+  tempMin: number;
+  precipitationProbability: number;
+  precipitationSum: number;
+  sunrise: string;
+  sunset: string;
+  uvIndexMax: number;
+  windSpeedMax: number;
+}
+
+export interface Forecast {
+  latitude: number;
+  longitude: number;
+  timezone: string;
+  current: CurrentWeather;
+  hourly: HourPoint[];
+  daily: DayPoint[];
+}
+
+export interface AirQuality {
+  time: string;
+  aqi: number; // US AQI
+  pm25: number;
+  pm10: number;
+  ozone: number;
+  no2: number;
+  so2: number;
+  co: number;
+  dust: number;
+  pollen: {
+    alder?: number;
+    birch?: number;
+    grass?: number;
+    mugwort?: number;
+    olive?: number;
+    ragweed?: number;
+  };
+}
+
+export type UnitSystem = "metric" | "imperial";
+
+export interface Units {
+  system: UnitSystem;
+  temp: "°C" | "°F";
+  speed: "km/h" | "mph";
+  distance: "km" | "mi";
+}

@@ -1,0 +1,175 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart';
+import '../../../../core/l10n/app_localizations.dart';
+import '../../../../core/providers/app_providers.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/flag.dart';
+import '../../../../core/widgets/glass_card.dart';
+import '../../domain/entities/weather_entities.dart';
+import '../providers/weather_providers.dart';
+
+Future<void> showCitySearch(BuildContext context) {
+  return showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => const _CitySearchSheet(),
+  );
+}
+
+class _CitySearchSheet extends ConsumerStatefulWidget {
+  const _CitySearchSheet();
+  @override
+  ConsumerState<_CitySearchSheet> createState() => _CitySearchSheetState();
+}
+
+class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
+  final _controller = TextEditingController();
+  Timer? _debounce;
+  List<GeoPlace> _results = [];
+  bool _loading = false;
+  bool _locating = false;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onChanged(String q) {
+    _debounce?.cancel();
+    if (q.trim().length < 2) {
+      setState(() {
+        _results = [];
+        _loading = false;
+      });
+      return;
+    }
+    setState(() => _loading = true);
+    final lang = Localizations.localeOf(context).languageCode;
+    _debounce = Timer(const Duration(milliseconds: 280), () async {
+      try {
+        final r = await ref.read(weatherRepositoryProvider).geocode(q, language: lang);
+        if (mounted) setState(() => _results = r);
+      } catch (_) {
+      } finally {
+        if (mounted) setState(() => _loading = false);
+      }
+    });
+  }
+
+  void _select(GeoPlace p) {
+    ref.read(selectedPlaceProvider.notifier).select(p);
+    Navigator.of(context).pop();
+  }
+
+  Future<void> _useLocation() async {
+    setState(() => _locating = true);
+    final lang = Localizations.localeOf(context).languageCode;
+    try {
+      var perm = await Geolocator.checkPermission();
+      if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
+        setState(() => _locating = false);
+        return;
+      }
+      final pos = await Geolocator.getCurrentPosition();
+      String name = 'Current location';
+      String country = '';
+      String cc = '';
+      try {
+        final j = await ref.read(dioClientProvider).getJson(
+          'https://api.bigdatacloud.net/data/reverse-geocode-client',
+          query: {'latitude': pos.latitude, 'longitude': pos.longitude, 'localityLanguage': lang},
+        ) as Map<String, dynamic>;
+        name = (j['city'] ?? j['locality'] ?? j['principalSubdivision'] ?? name) as String;
+        country = (j['countryName'] ?? '') as String;
+        cc = (j['countryCode'] ?? '') as String;
+      } catch (_) {}
+      _select(GeoPlace(
+        id: (pos.latitude * 1000 + pos.longitude).round(),
+        name: name,
+        latitude: pos.latitude,
+        longitude: pos.longitude,
+        country: country,
+        countryCode: cc,
+        timezone: 'auto',
+      ));
+    } catch (_) {
+      if (mounted) setState(() => _locating = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final recents = ref.watch(recentsProvider);
+    final list = _controller.text.trim().isEmpty ? recents : _results;
+    final bottom = MediaQuery.of(context).viewInsets.bottom;
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: bottom),
+      child: GlassCard(
+        strong: true,
+        radius: 28,
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _controller,
+              autofocus: true,
+              onChanged: _onChanged,
+              style: const TextStyle(color: AppColors.ink),
+              decoration: InputDecoration(
+                hintText: context.l10n.t('lbl.searchHint'),
+                hintStyle: const TextStyle(color: AppColors.inkDim),
+                prefixIcon: const Icon(Icons.search_rounded, color: AppColors.inkDim),
+                suffixIcon: _loading ? const Padding(padding: EdgeInsets.all(14), child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))) : null,
+                filled: true,
+                fillColor: AppColors.surface,
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+              ),
+            ),
+            const SizedBox(height: 8),
+            ListTile(
+              onTap: _useLocation,
+              contentPadding: EdgeInsets.zero,
+              leading: Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(12)),
+                child: _locating
+                    ? const Padding(padding: EdgeInsets.all(10), child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.my_location_rounded, size: 18, color: AppColors.primary),
+              ),
+              title: Text(context.l10n.t('lbl.useMyLocation'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.ink)),
+            ),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.42),
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: list.length,
+                itemBuilder: (_, i) {
+                  final p = list[i];
+                  return ListTile(
+                    onTap: () => _select(p),
+                    contentPadding: EdgeInsets.zero,
+                    leading: Text(flagEmoji(p.countryCode), style: const TextStyle(fontSize: 22)),
+                    title: Text(p.name, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w500, color: AppColors.ink)),
+                    subtitle: Text(p.subtitle, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                    trailing: Text(placeType(p.featureCode), style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

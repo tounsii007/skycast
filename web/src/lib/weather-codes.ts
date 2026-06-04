@@ -1,0 +1,88 @@
+import type { WeatherKind } from "./types";
+import { CONDITIONS } from "./weather-i18n";
+
+export interface WeatherInfo {
+  label: string;
+  short: string;
+  kind: WeatherKind;
+}
+
+// WMO weather interpretation codes used by Open-Meteo.
+const TABLE: Record<number, WeatherInfo> = {
+  0: { label: "Clear sky", short: "Clear", kind: "clear" },
+  1: { label: "Mainly clear", short: "Mostly clear", kind: "partly" },
+  2: { label: "Partly cloudy", short: "Partly cloudy", kind: "partly" },
+  3: { label: "Overcast", short: "Cloudy", kind: "cloudy" },
+  45: { label: "Fog", short: "Fog", kind: "fog" },
+  48: { label: "Rime fog", short: "Rime fog", kind: "fog" },
+  51: { label: "Light drizzle", short: "Drizzle", kind: "drizzle" },
+  53: { label: "Moderate drizzle", short: "Drizzle", kind: "drizzle" },
+  55: { label: "Dense drizzle", short: "Drizzle", kind: "drizzle" },
+  56: { label: "Light freezing drizzle", short: "Icy drizzle", kind: "drizzle" },
+  57: { label: "Dense freezing drizzle", short: "Icy drizzle", kind: "drizzle" },
+  61: { label: "Slight rain", short: "Light rain", kind: "rain" },
+  63: { label: "Moderate rain", short: "Rain", kind: "rain" },
+  65: { label: "Heavy rain", short: "Heavy rain", kind: "rain" },
+  66: { label: "Light freezing rain", short: "Freezing rain", kind: "rain" },
+  67: { label: "Heavy freezing rain", short: "Freezing rain", kind: "rain" },
+  71: { label: "Slight snowfall", short: "Light snow", kind: "snow" },
+  73: { label: "Moderate snowfall", short: "Snow", kind: "snow" },
+  75: { label: "Heavy snowfall", short: "Heavy snow", kind: "snow" },
+  77: { label: "Snow grains", short: "Snow grains", kind: "snow" },
+  80: { label: "Slight rain showers", short: "Showers", kind: "rain" },
+  81: { label: "Moderate rain showers", short: "Showers", kind: "rain" },
+  82: { label: "Violent rain showers", short: "Heavy showers", kind: "rain" },
+  85: { label: "Slight snow showers", short: "Snow showers", kind: "snow" },
+  86: { label: "Heavy snow showers", short: "Snow showers", kind: "snow" },
+  95: { label: "Thunderstorm", short: "Thunderstorm", kind: "thunder" },
+  96: { label: "Thunderstorm with hail", short: "Storm + hail", kind: "thunder" },
+  99: { label: "Thunderstorm with heavy hail", short: "Severe storm", kind: "thunder" },
+};
+
+const FALLBACK: WeatherInfo = { label: "Unknown", short: "—", kind: "cloudy" };
+
+export function weatherInfo(code: number): WeatherInfo {
+  return TABLE[code] ?? FALLBACK;
+}
+
+export function weatherKind(code: number): WeatherKind {
+  return (TABLE[code] ?? FALLBACK).kind;
+}
+
+/**
+ * Localized, kind-level condition label (29 languages) — keeps the web in
+ * parity with the Flutter app, which also labels at the WeatherKind level.
+ * Pass the active locale from `useLocale()`.
+ */
+export function conditionLabel(kind: WeatherKind, locale = "en"): string {
+  return CONDITIONS[locale]?.[kind] ?? CONDITIONS.en[kind] ?? kind;
+}
+
+/** Localized condition label straight from a WMO weather code. */
+export function localizedCondition(code: number, locale = "en"): string {
+  return conditionLabel(weatherKind(code), locale);
+}
+
+// Accent color tuned to the sky condition — drives gauges, glows, chips.
+export function kindAccent(kind: WeatherKind, isDay = true): string {
+  switch (kind) {
+    case "clear":
+      return isDay ? "#ffd36b" : "#7aa2ff";
+    case "partly":
+      return isDay ? "#8fd3ff" : "#8aa0ff";
+    case "cloudy":
+      return "#9fb2d6";
+    case "fog":
+      return "#b9c4dc";
+    case "drizzle":
+      return "#6fb6ff";
+    case "rain":
+      return "#4c9dff";
+    case "snow":
+      return "#bfe6ff";
+    case "thunder":
+      return "#b69cff";
+    default:
+      return "#9fb2d6";
+  }
+}

@@ -1,0 +1,279 @@
+import 'package:intl/intl.dart';
+import '../../weather/domain/entities/weather_entities.dart';
+import '../../../core/utils/units.dart';
+import '../../../core/utils/weather_codes.dart';
+import 'copilot_i18n.dart';
+
+class CopilotContext {
+  final GeoPlace place;
+  final Forecast forecast;
+  final AirQuality? air;
+  final UnitSystem units;
+  final String lang;
+  const CopilotContext({
+    required this.place,
+    required this.forecast,
+    this.air,
+    required this.units,
+    this.lang = 'en',
+  });
+}
+
+class Recommendation {
+  final String icon;
+  final String title;
+  final String detail;
+  const Recommendation(this.icon, this.title, this.detail);
+}
+
+class Recommendations {
+  final List<Recommendation> clothing;
+  final List<Recommendation> activity;
+  final List<Recommendation> health;
+  final List<Recommendation> allergy;
+  const Recommendations(this.clothing, this.activity, this.health, this.allergy);
+}
+
+String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+String _uvKey(double uv) => uv <= 2 ? 'low' : uv <= 5 ? 'moderate' : uv <= 7 ? 'high' : uv <= 10 ? 'veryHigh' : 'extreme';
+String _aqiKey(double aqi) => aqi <= 50 ? 'good' : aqi <= 100 ? 'moderate' : aqi <= 200 ? 'unhealthy' : aqi <= 300 ? 'veryUnhealthy' : 'hazardous';
+
+String summarize(CopilotContext ctx) {
+  final l = CopilotL10n(ctx.lang);
+  final c = ctx.forecast.current;
+  final temp = toTemp(c.temperature, ctx.units).round();
+  final feels = toTemp(c.apparentTemperature, ctx.units).round();
+  final parts = <String>[
+    l.fmt('s.condTemp', {'cond': _cap(l.condition(weatherKind(c.weatherCode))), 'temp': '$temp', 'place': ctx.place.name}),
+  ];
+  if ((feels - temp).abs() >= 3) parts.add(l.fmt('s.feels', {'feels': '$feels'}));
+  final rain = _nextRain(ctx.forecast, l);
+  if (rain != null) {
+    parts.add(l.fmt('s.rain', {'prob': '${rain.prob}', 'label': rain.label, 'when': rain.when}));
+  } else {
+    parts.add(l.p('s.noRain'));
+  }
+  if (ctx.forecast.daily.isNotEmpty) {
+    final t = ctx.forecast.daily.first;
+    parts.add(l.fmt('s.today', {'max': fmtTemp(t.tempMax, ctx.units), 'min': fmtTemp(t.tempMin, ctx.units)}));
+  }
+  if (c.uvIndex >= 6) parts.add(l.fmt('s.uv', {'band': l.uv(_uvKey(c.uvIndex))}));
+  return parts.join(' ');
+}
+
+int outdoorScore(CopilotContext ctx) {
+  final c = ctx.forecast.current;
+  final kind = weatherKind(c.weatherCode);
+  var s = 100.0;
+  switch (kind) {
+    case WeatherKind.thunder: s -= 70; break;
+    case WeatherKind.rain: s -= 45; break;
+    case WeatherKind.snow: s -= 40; break;
+    case WeatherKind.drizzle: s -= 25; break;
+    case WeatherKind.fog: s -= 20; break;
+    case WeatherKind.cloudy: s -= 8; break;
+    default: break;
+  }
+  final t = c.apparentTemperature;
+  if (t < -5 || t > 35) {
+    s -= 35;
+  } else if (t < 3 || t > 30) {
+    s -= 18;
+  } else if (t < 8 || t > 27) {
+    s -= 8;
+  }
+  if (c.windSpeed > 45) {
+    s -= 25;
+  } else if (c.windSpeed > 30) {
+    s -= 12;
+  }
+  if (c.uvIndex >= 9) s -= 12;
+  return s.clamp(0, 100).round();
+}
+
+Recommendations recommendations(CopilotContext ctx) {
+  final l = CopilotL10n(ctx.lang);
+  final c = ctx.forecast.current;
+  final info = weatherInfo(c.weatherCode);
+  final wet = [WeatherKind.rain, WeatherKind.drizzle, WeatherKind.thunder].contains(info.kind);
+  final feels = c.apparentTemperature;
+
+  Recommendation r(String icon, String key) => Recommendation(icon, l.p('$key.t'), l.p('$key.d'));
+
+  final clothing = <Recommendation>[];
+  if (feels <= 0) {
+    clothing.add(r('🧥', 'r.cloth.heavy'));
+  } else if (feels <= 8) {
+    clothing.add(r('🧥', 'r.cloth.jacket'));
+  } else if (feels <= 15) {
+    clothing.add(r('🧶', 'r.cloth.light'));
+  } else if (feels <= 23) {
+    clothing.add(r('👕', 'r.cloth.mild'));
+  } else if (feels <= 30) {
+    clothing.add(r('🩳', 'r.cloth.breathable'));
+  } else {
+    clothing.add(r('🥵', 'r.cloth.minimal'));
+  }
+  if (wet) clothing.add(r('☔', 'r.cloth.rain'));
+
+  final activity = <Recommendation>[];
+  final score = outdoorScore(ctx);
+  if (score >= 75) {
+    activity.add(r('🏃', 'r.act.great'));
+  } else if (score >= 50) {
+    activity.add(r('🚶', 'r.act.decent'));
+  } else {
+    activity.add(r('🏠', 'r.act.indoor'));
+  }
+
+  final health = <Recommendation>[];
+  if (c.uvIndex >= 6) {
+    health.add(Recommendation('🧴', l.fmt('r.hlth.uv.t', {'band': l.uv(_uvKey(c.uvIndex))}), l.p('r.hlth.uv.d')));
+  }
+  if (c.temperature >= 32) health.add(r('🥵', 'r.hlth.heat'));
+  if (c.temperature <= -5) health.add(r('🥶', 'r.hlth.cold'));
+  final air = ctx.air;
+  if (air != null && air.aqi > 100) {
+    health.add(Recommendation('😷',
+        l.fmt('r.hlth.air.t', {'cat': l.aqi(_aqiKey(air.aqi))}),
+        l.fmt('r.hlth.air.d', {'aqi': '${air.aqi.round()}'})));
+  }
+  if (health.isEmpty) health.add(r('✅', 'r.hlth.none'));
+
+  return Recommendations(clothing, activity, health, _pollen(ctx.air, l));
+}
+
+List<Recommendation> _pollen(AirQuality? air, CopilotL10n l) {
+  if (air == null || air.pollen.isEmpty) {
+    return [Recommendation('🌿', l.p('r.alg.low.t'), l.p('r.alg.low.d'))];
+  }
+  final entries = air.pollen.entries.where((e) => e.value > 0).toList()
+    ..sort((a, b) => b.value.compareTo(a.value));
+  if (entries.isEmpty) return [Recommendation('🌿', l.p('r.alg.low.t'), l.p('r.alg.low.d'))];
+  return entries.take(3).map((e) {
+    final levelKey = e.value > 50 ? 'High' : (e.value > 20 ? 'Moderate' : 'Low');
+    final name = '${e.key[0].toUpperCase()}${e.key.substring(1)}';
+    return Recommendation(
+      levelKey == 'High' ? '🤧' : '🌼',
+      '$name ${l.pollenLevel('pollen')}: ${l.pollenLevel(levelKey)}',
+      l.pollenLevel('grain').replaceAll('{n}', '${e.value.round()}'),
+    );
+  }).toList();
+}
+
+/// Detects an intent from free-typed [question] via multilingual keyword
+/// matching, then delegates to [answerIntent]. Suggestion chips should call
+/// [answerIntent] directly with their known intent key instead of routing
+/// through this text round-trip.
+String answer(String question, CopilotContext ctx) {
+  return answerIntent(detectIntent(question, ctx), ctx);
+}
+
+/// Maps free-typed [question] to an intent key using the active language's
+/// keywords (plus English). Returns 'fallback' when nothing matches. This is
+/// the only place that re-parses user text; chips bypass it entirely.
+String detectIntent(String question, CopilotContext ctx) {
+  final l = CopilotL10n(ctx.lang);
+  final q = question.toLowerCase();
+  bool has(String intent) => l.keywords(intent).any((w) => q.contains(w));
+
+  if (has('rain')) return 'rain';
+  if (has('wear')) return 'wear';
+  if (has('outdoor')) return 'outdoor';
+  if (has('uv')) return 'uv';
+  if (has('air')) return 'air';
+  if (has('allergy')) return 'allergy';
+  if (has('wind')) return 'wind';
+  if (has('tomorrow') && ctx.forecast.daily.length > 1) return 'tomorrow';
+  if (has('week') && ctx.forecast.daily.isNotEmpty) return 'week';
+  if (has('temp')) return 'temp';
+  if (has('greeting')) return 'greeting';
+  if (has('where') || RegExp(r'\bin\s+[a-zà-ÿ]').hasMatch(q)) return 'where';
+  return 'fallback';
+}
+
+/// Produces the answer text for a known [intent] key, independent of any
+/// language-specific wording. Suggestion chips call this directly so a tap
+/// never depends on the localized chip label re-parsing back to its intent.
+String answerIntent(String intent, CopilotContext ctx) {
+  final l = CopilotL10n(ctx.lang);
+  final c = ctx.forecast.current;
+  final spd = speedUnit(ctx.units);
+
+  switch (intent) {
+    case 'rain':
+      final r = _nextRain(ctx.forecast, l);
+      return r != null
+          ? l.fmt('a.umbrellaYes', {'prob': '${r.prob}', 'label': r.label, 'when': r.when, 'place': ctx.place.name})
+          : l.fmt('a.umbrellaNo', {'place': ctx.place.name});
+    case 'wear':
+      return recommendations(ctx).clothing.map((r) => '${r.icon} ${r.title} — ${r.detail}').join('  ');
+    case 'outdoor':
+      final s = outdoorScore(ctx);
+      final verdict = l.p(s >= 75 ? 'v.great' : (s >= 50 ? 'v.okay' : 'v.poor'));
+      return l.fmt('a.outdoor', {
+        'verdict': verdict, 'score': '$s', 'cond': l.condition(weatherKind(c.weatherCode)),
+        'temp': fmtTemp(c.temperature, ctx.units), 'wind': fmtSpeed(c.windSpeed, ctx.units), 'spd': spd,
+      });
+    case 'uv':
+      return l.fmt('a.uv', {'uv': '${c.uvIndex.round()}', 'band': l.uv(_uvKey(c.uvIndex)), 'advice': l.p(c.uvIndex >= 6 ? 'a.uvHigh' : 'a.uvLow')});
+    case 'air':
+      final air = ctx.air;
+      if (air == null) return l.p('a.airNoData');
+      return l.fmt('a.air', {'cat': l.aqi(_aqiKey(air.aqi)), 'aqi': '${air.aqi.round()}', 'pm': '${air.pm25.round()}', 'note': l.p(air.aqi > 100 ? 'a.airHigh' : 'a.airOk')});
+    case 'allergy':
+      return recommendations(ctx).allergy.map((r) => '${r.icon} ${r.title} — ${r.detail}').join('  ');
+    case 'wind':
+      return l.fmt('a.wind', {'wind': fmtSpeed(c.windSpeed, ctx.units), 'spd': spd, 'dir': compass(c.windDirection), 'gust': fmtSpeed(c.windGusts, ctx.units)});
+    case 'tomorrow':
+      if (ctx.forecast.daily.length > 1) {
+        final d = ctx.forecast.daily[1];
+        return l.fmt('a.tomorrow', {'place': ctx.place.name, 'cond': l.condition(weatherKind(d.weatherCode)), 'min': fmtTemp(d.tempMin, ctx.units), 'max': fmtTemp(d.tempMax, ctx.units), 'prob': '${d.precipitationProbability}'});
+      }
+      return l.fmt('a.fallback', {'place': ctx.place.name});
+    case 'week':
+      final days = ctx.forecast.daily.take(5).toList();
+      if (days.isEmpty) return l.fmt('a.fallback', {'place': ctx.place.name});
+      final lines = days.map((d) => l.fmt('a.weekDay', {
+            'day': _cap(DateFormat.E(ctx.lang).format(d.date)),
+            'cond': l.condition(weatherKind(d.weatherCode)),
+            'min': fmtTemp(d.tempMin, ctx.units),
+            'max': fmtTemp(d.tempMax, ctx.units),
+            'prob': '${d.precipitationProbability}',
+          })).join('\n');
+      return l.fmt('a.week', {'place': ctx.place.name, 'days': lines});
+    case 'temp':
+      return l.fmt('a.temp', {'temp': fmtTemp(c.temperature, ctx.units), 'place': ctx.place.name, 'feels': fmtTemp(c.apparentTemperature, ctx.units), 'cond': l.condition(weatherKind(c.weatherCode))});
+    case 'greeting':
+      return l.fmt('a.greeting', {'place': ctx.place.name});
+    case 'where':
+      final loc = ctx.place.country.isNotEmpty ? '${ctx.place.name}, ${ctx.place.country}' : ctx.place.name;
+      return l.fmt('a.location', {'place': loc});
+    default:
+      return l.fmt('a.fallback', {'place': ctx.place.name});
+  }
+}
+
+class _Rain {
+  final int prob;
+  final String when;
+  final String label;
+  const _Rain(this.prob, this.when, this.label);
+}
+
+_Rain? _nextRain(Forecast f, CopilotL10n l) {
+  final now = f.current.time;
+  for (final h in f.hourly) {
+    if (h.time.isBefore(now.subtract(const Duration(hours: 1)))) continue;
+    if (h.precipitationProbability >= 40 ||
+        [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].contains(h.weatherCode)) {
+      return _Rain(
+        h.precipitationProbability < 40 ? 40 : h.precipitationProbability,
+        DateFormat.j().format(h.time),
+        l.condition(weatherKind(h.weatherCode)),
+      );
+    }
+    if (h.time.isAfter(now.add(const Duration(hours: 14)))) break;
+  }
+  return null;
+}

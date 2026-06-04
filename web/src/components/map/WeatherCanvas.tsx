@@ -1,0 +1,533 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import type { Map as MLMap } from "maplibre-gl";
+import type { GridPoint } from "@/lib/open-meteo";
+import { tempColor } from "@/lib/units";
+import { adaptiveParticleBudget, emaFrameMs } from "@/lib/perf";
+import { advect } from "@/lib/particle-field";
+
+export interface FieldBounds {
+  minLat: number;
+  maxLat: number;
+  minLon: number;
+  maxLon: number;
+}
+
+interface Props {
+  map: MLMap | null;
+  layer: "precip" | "clouds" | "temp" | "wind" | "flights";
+  points: GridPoint[];
+  gridN: number;
+  bounds: FieldBounds | null;
+  opacity: number;
+}
+
+interface Particle {
+  lng: number;
+  lat: number;
+  age: number;
+  max: number;
+  // Previous frame's projected screen point, so each step projects once (the
+  // new position) and draws the segment to the carried point.
+  sx: number;
+  sy: number;
+}
+
+/** Wind-speed (km/h) → calm-blue → amber → red, like modern weather maps. */
+const SPEED_STOPS: [number, [number, number, number]][] = [
+  [0, [120, 190, 255]],
+  [20, [120, 230, 200]],
+  [40, [255, 210, 76]],
+  [65, [255, 93, 108]],
+];
+
+// Particles only ever take one of a handful of distinct stroke colors, so
+// quantize speed into fixed buckets and precompute the `rgb(...)` string for
+// each bucket once. speedColor() is then a cheap clamp + index lookup with no
+// per-call array or string allocation (was ~2400 allocs/frame).
+const SPEED_BUCKET_KMH = 2; // 1 bucket per 2 km/h
+const SPEED_MAX_KMH = 120;
+const SPEED_LUT: string[] = (() => {
+  const n = Math.ceil(SPEED_MAX_KMH / SPEED_BUCKET_KMH) + 1;
+  const lut = new Array<string>(n);
+  for (let bi = 0; bi < n; bi++) {
+    const s = bi * SPEED_BUCKET_KMH;
+    let lo = SPEED_STOPS[0];
+    let hi = SPEED_STOPS[SPEED_STOPS.length - 1];
+    for (let i = 0; i < SPEED_STOPS.length - 1; i++) {
+      if (s >= SPEED_STOPS[i][0] && s <= SPEED_STOPS[i + 1][0]) {
+        lo = SPEED_STOPS[i];
+        hi = SPEED_STOPS[i + 1];
+        break;
+      }
+    }
+    const span = hi[0] - lo[0] || 1;
+    const t = Math.min(1, Math.max(0, (s - lo[0]) / span));
+    const r = Math.round(lo[1][0] + (hi[1][0] - lo[1][0]) * t);
+    const g = Math.round(lo[1][1] + (hi[1][1] - lo[1][1]) * t);
+    const b = Math.round(lo[1][2] + (hi[1][2] - lo[1][2]) * t);
+    lut[bi] = `rgb(${r},${g},${b})`;
+  }
+  return lut;
+})();
+function speedColor(s: number): string {
+  let bi = Math.round(s / SPEED_BUCKET_KMH);
+  if (bi < 0) bi = 0;
+  else if (bi >= SPEED_LUT.length) bi = SPEED_LUT.length - 1;
+  return SPEED_LUT[bi];
+}
+
+/**
+ * Renders the temperature/cloud color field and the animated wind-particle flow
+ * on a canvas glued to the MapLibre viewport. Precipitation is handled by the
+ * map's RainViewer raster tiles, so this canvas hides for that layer.
+ */
+export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Props) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const particlesRef = useRef<Particle[]>([]);
+  const rafRef = useRef(0);
+  const fieldRafRef = useRef(0);
+  // Adaptive scale (0.25..1) on the area-derived particle budget, driven by the
+  // measured frame-time EMA. Persists across re-seeds so a slow device stays
+  // throttled when data refreshes.
+  const perfScaleRef = useRef(1);
+  // Latest props for the imperative render loop (avoids re-binding listeners).
+  const stateRef = useRef({ layer, points, gridN, bounds, opacity });
+  stateRef.current = { layer, points, gridN, bounds, opacity };
+  // Imperative API set up inside the map effect, called by the prop effects below.
+  const apiRef = useRef<{ start: () => void; refreshData: () => void } | null>(null);
+
+  useEffect(() => {
+    const cv = canvasRef.current;
+    if (!cv || !map) return;
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+
+    const sizeCanvas = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const el = map.getContainer();
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.max(1, Math.round(w * dpr));
+        cv.height = Math.max(1, Math.round(h * dpr));
+        cv.style.width = `${w}px`;
+        cv.style.height = `${h}px`;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w, h };
+    };
+
+    // Per-grid-point wind components, precomputed whenever `points` changes so
+    // the hot loop does no trig and no per-sample allocation. uBuf/vBuf are
+    // flat n×n (row-major, matching pts[i*n+j]); fieldN tracks the grid they
+    // were built for. sampleUV writes its bilinear result into the reused
+    // `uvOut` tuple and returns true/false (no array allocation per particle).
+    let uBuf: Float32Array | null = null;
+    let vBuf: Float32Array | null = null;
+    let fieldN = 0;
+    const uvOut: [number, number] = [0, 0];
+
+    const buildField = () => {
+      const { points: pts, gridN: n } = stateRef.current;
+      if (pts.length < n * n) {
+        uBuf = vBuf = null;
+        fieldN = 0;
+        return;
+      }
+      if (!uBuf || !vBuf || uBuf.length !== n * n) {
+        uBuf = new Float32Array(n * n);
+        vBuf = new Float32Array(n * n);
+      }
+      for (let idx = 0; idx < n * n; idx++) {
+        const p = pts[idx];
+        const r = (p.windDirection * Math.PI) / 180;
+        uBuf[idx] = -p.windSpeed * Math.sin(r);
+        vBuf[idx] = -p.windSpeed * Math.cos(r);
+      }
+      fieldN = n;
+    };
+
+    /* Bilinear wind vector (u east, v north, km/h) into `uvOut`; false if off-grid. */
+    const sampleUV = (lng: number, lat: number): boolean => {
+      const { gridN: n, bounds: b } = stateRef.current;
+      if (!b || !uBuf || !vBuf || fieldN !== n) return false;
+      const fi = ((lat - b.minLat) / (b.maxLat - b.minLat)) * (n - 1);
+      const fj = ((lng - b.minLon) / (b.maxLon - b.minLon)) * (n - 1);
+      if (fi < 0 || fi > n - 1 || fj < 0 || fj > n - 1) return false;
+      const i0 = Math.floor(fi), j0 = Math.floor(fj);
+      const i1 = Math.min(n - 1, i0 + 1), j1 = Math.min(n - 1, j0 + 1);
+      const ti = fi - i0, tj = fj - j0;
+      const k00 = i0 * n + j0, k01 = i0 * n + j1, k10 = i1 * n + j0, k11 = i1 * n + j1;
+      uvOut[0] =
+        (uBuf[k00] * (1 - tj) + uBuf[k01] * tj) * (1 - ti) +
+        (uBuf[k10] * (1 - tj) + uBuf[k11] * tj) * ti;
+      uvOut[1] =
+        (vBuf[k00] * (1 - tj) + vBuf[k01] * tj) * (1 - ti) +
+        (vBuf[k10] * (1 - tj) + vBuf[k11] * tj) * ti;
+      return true;
+    };
+
+    const respawn = (p: Particle, b: FieldBounds) => {
+      p.lng = b.minLon + Math.random() * (b.maxLon - b.minLon);
+      p.lat = b.minLat + Math.random() * (b.maxLat - b.minLat);
+      p.age = 0;
+      p.max = 50 + Math.random() * 90;
+      // Invalidate the carried screen point so the next step re-projects fresh
+      // instead of drawing a long streak from a stale position.
+      p.sx = NaN;
+      p.sy = NaN;
+    };
+
+    // Area-derived ceiling (folds in the capped DPR so hi-DPR canvases don't pay
+    // full particle cost), and the perf-scaled live target. The adaptive loop
+    // adjusts perfScaleRef between 0.25 and 1.
+    const PARTICLE_FLOOR = 500;
+    const PARTICLE_CEIL = 2400;
+    const areaCount = () => {
+      const el = map.getContainer();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const area = (el.clientWidth * el.clientHeight) / 650 / dpr;
+      return Math.max(PARTICLE_FLOOR, Math.min(PARTICLE_CEIL, Math.round(area)));
+    };
+    const targetCount = () =>
+      Math.max(PARTICLE_FLOOR, Math.round(areaCount() * perfScaleRef.current));
+
+    const initParticles = () => {
+      buildField();
+      const b = stateRef.current.bounds;
+      const count = targetCount();
+      const ps: Particle[] = [];
+      for (let i = 0; i < count; i++) {
+        const p: Particle = { lng: 0, lat: 0, age: 0, max: 1, sx: NaN, sy: NaN };
+        if (b) respawn(p, b);
+        p.age = Math.random() * p.max;
+        ps.push(p);
+      }
+      particlesRef.current = ps;
+    };
+
+    // Gradient cache keyed by color, valid for a single radius. The stops depend
+    // only on color + radius (not pan position), so during a pure pan the whole
+    // set is reused frame-to-frame; we build a gradient at the origin once per
+    // distinct color and translate the canvas to each point before filling.
+    let gradRadius = -1;
+    const gradCache = new Map<string, CanvasGradient>();
+    const gradientFor = (color: string, radius: number): CanvasGradient => {
+      if (radius !== gradRadius) {
+        gradCache.clear();
+        gradRadius = radius;
+      }
+      let g = gradCache.get(color);
+      if (!g) {
+        g = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+        g.addColorStop(0, color);
+        g.addColorStop(1, "transparent");
+        gradCache.set(color, g);
+      }
+      return g;
+    };
+
+    /* Smooth temperature/cloud field via overlapping radial gradients. */
+    const drawField = () => {
+      const { points: pts, gridN: n, opacity: op, layer: ly, bounds: b } = stateRef.current;
+      const { w, h } = sizeCanvas();
+      ctx.clearRect(0, 0, w, h);
+      if (!pts.length || !b || (ly !== "temp" && ly !== "clouds")) return;
+
+      const midLat = (b.minLat + b.maxLat) / 2;
+      const pA = map.project([b.minLon, midLat]);
+      const pB = map.project([b.maxLon, midLat]);
+      const spacing = Math.abs(pB.x - pA.x) / Math.max(1, n - 1);
+      const radius = Math.max(48, spacing * 1.4);
+      ctx.filter = `blur(${Math.min(14, spacing * 0.16)}px)`;
+      for (const p of pts) {
+        const { x, y } = map.project([p.lon, p.lat]);
+        if (x < -radius || y < -radius || x > w + radius || y > h + radius) continue;
+        let color: string;
+        let alpha: number;
+        if (ly === "temp") {
+          color = tempColor(p.temperature);
+          alpha = op;
+        } else {
+          color = "#e2ecff";
+          alpha = (p.cloudCover / 100) * op;
+        }
+        if (alpha <= 0.02) continue;
+        const g = gradientFor(color, radius);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = g;
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.translate(-x, -y);
+      }
+      ctx.globalAlpha = 1;
+      ctx.filter = "none";
+    };
+
+    const scheduleField = () => {
+      if (fieldRafRef.current) return;
+      fieldRafRef.current = requestAnimationFrame(() => {
+        fieldRafRef.current = 0;
+        drawField();
+      });
+    };
+
+    // Reused projection target to avoid the per-call object MapLibre returns.
+    const projOut = { x: 0, y: 0 };
+    const project = (lng: number, lat: number) => {
+      const r = map.project([lng, lat]);
+      projOut.x = r.x;
+      projOut.y = r.y;
+      return projOut;
+    };
+
+    /*
+     * One animation step of the wind-particle flow. `dtFactor` scales advance &
+     * ageing to the measured frame time (1 = a nominal 60fps frame) so motion is
+     * frame-rate independent. Each particle projects only its NEW position and
+     * draws to the screen point carried from last frame (p.sx/p.sy) — one
+     * map.project() per particle instead of two.
+     */
+    const stepParticles = (dtFactor = 1) => {
+      const { bounds: b, opacity: op } = stateRef.current;
+      const el = map.getContainer();
+      const w = el.clientWidth, h = el.clientHeight;
+      if (!b) return;
+      // Fade previous frame to leave comet trails.
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "rgba(5,7,15,0.16)";
+      ctx.fillRect(0, 0, w, h);
+
+      const k = 0.0017 * Math.pow(2, 5 - map.getZoom()) * dtFactor;
+      ctx.lineWidth = 1.35;
+      ctx.lineCap = "round";
+      ctx.globalAlpha = Math.min(1, 0.5 + op * 0.45);
+      let curColor = "";
+      for (const p of particlesRef.current) {
+        if (!sampleUV(p.lng, p.lat)) {
+          respawn(p, b);
+          continue;
+        }
+        const u = uvOut[0], v = uvOut[1];
+        const [lng2, lat2] = advect(p.lng, p.lat, u, v, k);
+        // Start point: carried from last frame; only project on (re)spawn.
+        let ax = p.sx, ay = p.sy;
+        if (Number.isNaN(ax)) {
+          const a = project(p.lng, p.lat);
+          ax = a.x;
+          ay = a.y;
+        }
+        const c = project(lng2, lat2);
+        const color = speedColor(Math.sqrt(u * u + v * v));
+        if (color !== curColor) {
+          ctx.strokeStyle = color;
+          curColor = color;
+        }
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(c.x, c.y);
+        ctx.stroke();
+        p.lng = lng2;
+        p.lat = lat2;
+        p.sx = c.x;
+        p.sy = c.y;
+        p.age += dtFactor;
+        if (
+          p.age > p.max ||
+          lat2 < b.minLat || lat2 > b.maxLat || lng2 < b.minLon || lng2 > b.maxLon ||
+          c.x < -30 || c.y < -30 || c.x > w + 30 || c.y > h + 30
+        ) {
+          respawn(p, b);
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const FRAME_MS = 1000 / 60; // nominal frame, used to normalize dt
+    const BUDGET = { target: 24, min: PARTICLE_FLOOR, max: PARTICLE_CEIL }; // ~40fps
+    let mode = "";
+    let pageVisible = typeof document === "undefined" || !document.hidden;
+    let onScreen = true; // updated by IntersectionObserver
+    let last = 0;
+    let emaMs = 0;
+    let tuneCounter = 0;
+
+    const reducedMotion = () =>
+      typeof window !== "undefined" &&
+      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    // Grow/shrink the live particle array toward the adaptive target. Growth
+    // reseeds the extra particles; shrink just truncates.
+    const applyBudget = () => {
+      const b = stateRef.current.bounds;
+      const want = targetCount();
+      const ps = particlesRef.current;
+      if (want < ps.length) {
+        ps.length = want;
+      } else if (want > ps.length && b) {
+        for (let i = ps.length; i < want; i++) {
+          const p: Particle = { lng: 0, lat: 0, age: 0, max: 1, sx: NaN, sy: NaN };
+          respawn(p, b);
+          p.age = Math.random() * p.max;
+          ps.push(p);
+        }
+      }
+    };
+
+    const loop = (now: number) => {
+      if (last === 0) last = now;
+      const dtMs = now - last;
+      last = now;
+      // Normalize to a 60fps step but clamp so a long stall (tab resume) doesn't
+      // teleport every particle across the map.
+      const dtFactor = Math.max(0.1, Math.min(3, dtMs / FRAME_MS));
+      stepParticles(dtFactor);
+
+      // Feed measured frame time into the EMA and retune the budget every ~30
+      // frames (cheap, avoids thrashing the particle array each frame).
+      emaMs = emaFrameMs(emaMs, dtMs, 0.1);
+      if (++tuneCounter >= 30 && emaMs > 0) {
+        tuneCounter = 0;
+        const ceil = areaCount();
+        // Adapt the live count within [floor, area-ceiling] from the frame-time
+        // EMA, then express it as the perfScale ratio that targetCount() reads.
+        const next = adaptiveParticleBudget(particlesRef.current.length, emaMs, {
+          ...BUDGET,
+          max: ceil,
+        });
+        perfScaleRef.current = Math.max(0.25, Math.min(1, next / Math.max(1, ceil)));
+        applyBudget();
+      }
+      rafRef.current = requestAnimationFrame(loop);
+    };
+
+    // Start (or resume) the wind rAF chain. Idempotent: never stacks chains.
+    const startWind = () => {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+      if (mode !== "wind" || reducedMotion() || !pageVisible || !onScreen) return;
+      last = 0;
+      rafRef.current = requestAnimationFrame(loop);
+    };
+    const stopWind = () => {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    };
+
+    const start = () => {
+      const ly = stateRef.current.layer;
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+      if (ly === "wind") {
+        cv.style.display = "block";
+        sizeCanvas();
+        ctx.clearRect(0, 0, cv.clientWidth, cv.clientHeight);
+        if (mode !== "wind" || particlesRef.current.length === 0) initParticles();
+        mode = "wind";
+        if (reducedMotion()) {
+          // Respect prefers-reduced-motion: render a static streak snapshot
+          // instead of the continuous flowing-particle animation.
+          for (let i = 0; i < 26; i++) stepParticles(1);
+          return;
+        }
+        startWind();
+      } else if (ly === "temp" || ly === "clouds") {
+        cv.style.display = "block";
+        mode = ly;
+        drawField();
+      } else {
+        cv.style.display = "none";
+        mode = "";
+        const { w, h } = sizeCanvas();
+        ctx.clearRect(0, 0, w, h);
+      }
+    };
+
+    const refreshData = () => {
+      const ly = stateRef.current.layer;
+      if (ly === "wind") {
+        initParticles();
+        startWind();
+      } else if (ly === "temp" || ly === "clouds") {
+        drawField();
+      }
+    };
+
+    apiRef.current = { start, refreshData };
+
+    const onMove = () => {
+      const ly = stateRef.current.layer;
+      if (ly === "temp" || ly === "clouds") scheduleField();
+      // wind re-projects every animation frame, so no work needed here
+    };
+    const onResize = () => {
+      sizeCanvas();
+      onMove();
+    };
+
+    // Pause the wind loop in a backgrounded tab (mirrors WeatherBackground's
+    // Precipitation canvas) — the heaviest hot path in the app should not run
+    // when nothing is observable.
+    const onVis = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) startWind();
+      else stopWind();
+    };
+
+    // Pause the loop when the map canvas is scrolled out of the viewport.
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          onScreen = entries[entries.length - 1].intersectionRatio > 0;
+          if (onScreen) startWind();
+          else stopWind();
+        },
+        { threshold: 0 },
+      );
+      io.observe(cv);
+    }
+
+    map.on("move", onMove);
+    map.on("resize", onResize);
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", onVis);
+    }
+    start();
+
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      cancelAnimationFrame(fieldRafRef.current);
+      fieldRafRef.current = 0;
+      apiRef.current = null;
+      map.off("move", onMove);
+      map.off("resize", onResize);
+      if (typeof document !== "undefined") {
+        document.removeEventListener("visibilitychange", onVis);
+      }
+      io?.disconnect();
+    };
+  }, [map]);
+
+  // Switch render mode when the active layer changes.
+  useEffect(() => {
+    apiRef.current?.start();
+  }, [layer]);
+
+  // Rebuild field / repopulate particles when fresh samples arrive.
+  useEffect(() => {
+    apiRef.current?.refreshData();
+  }, [points, bounds, opacity]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
+    />
+  );
+}

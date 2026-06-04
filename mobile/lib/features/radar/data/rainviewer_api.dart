@@ -1,0 +1,40 @@
+import '../../../core/network/dio_client.dart';
+
+class RadarFrame {
+  final int time;
+  final String path;
+  final bool nowcast;
+  const RadarFrame(this.time, this.path, this.nowcast);
+}
+
+class RainViewerData {
+  final String host;
+  final List<RadarFrame> radar;
+  final List<RadarFrame> satellite;
+  const RainViewerData(this.host, this.radar, this.satellite);
+}
+
+class RainViewerApi {
+  final DioClient client;
+  RainViewerApi(this.client);
+
+  Future<RainViewerData> fetch() async {
+    final data = await client.getJson('https://api.rainviewer.com/public/weather-maps.json');
+    final host = data['host'] ?? 'https://tilecache.rainviewer.com';
+    final radar = <RadarFrame>[];
+    for (final f in (data['radar']?['past'] as List? ?? [])) {
+      radar.add(RadarFrame(f['time'], f['path'], false));
+    }
+    for (final f in (data['radar']?['nowcast'] as List? ?? [])) {
+      radar.add(RadarFrame(f['time'], f['path'], true));
+    }
+    final sat = <RadarFrame>[];
+    for (final f in (data['satellite']?['infrared'] as List? ?? [])) {
+      sat.add(RadarFrame(f['time'], f['path'], false));
+    }
+    return RainViewerData(host, radar, sat);
+  }
+
+  static String radarTile(String host, String path) => '$host$path/256/{z}/{x}/{y}/4/1_1.png';
+  static String satelliteTile(String host, String path) => '$host$path/256/{z}/{x}/{y}/0/0_0.png';
+}

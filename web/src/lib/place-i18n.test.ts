@@ -1,0 +1,86 @@
+import { describe, it, expect } from "vitest";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { LOCALES } from "@/lib/i18n";
+
+const LANGS = LOCALES.map((l) => l.code);
+
+describe("country names localize per language (Intl.DisplayNames)", () => {
+  it("Germany (DE) — the values the user called out", () => {
+    expect(localizedCountry("DE", "en")).toBe("Germany");
+    expect(localizedCountry("DE", "de")).toBe("Deutschland");
+    expect(localizedCountry("DE", "fr")).toBe("Allemagne");
+    expect(localizedCountry("DE", "it")).toBe("Germania");
+    expect(localizedCountry("DE", "es")).toBe("Alemania");
+    expect(localizedCountry("DE", "pt")).toBe("Alemanha");
+    expect(localizedCountry("DE", "nl")).toBe("Duitsland");
+    expect(localizedCountry("DE", "pl")).toBe("Niemcy");
+  });
+
+  it("more countries in French", () => {
+    expect(localizedCountry("IT", "fr")).toBe("Italie");
+    expect(localizedCountry("ES", "fr")).toBe("Espagne");
+    expect(localizedCountry("GB", "fr")).toBe("Royaume-Uni");
+  });
+
+  it("every supported language yields a non-empty, non-code country name for DE/FR/IT", () => {
+    for (const lang of LANGS) {
+      for (const cc of ["DE", "FR", "IT"]) {
+        const name = localizedCountry(cc, lang);
+        expect(name, `${cc} in ${lang}`).toBeTruthy();
+        expect(name, `${cc} in ${lang} should not be the raw code`).not.toBe(cc);
+      }
+    }
+  });
+
+  it("falls back gracefully for malformed input", () => {
+    expect(localizedCountry("", "fr", "—")).toBe("—");
+    expect(localizedCountry(undefined, "fr", "—")).toBe("—");
+    expect(localizedCountry("X", "fr", "—")).toBe("—"); // not two letters
+    expect(localizedCountry("Germany", "fr", "—")).toBe("—"); // a name, not a code
+  });
+});
+
+describe("city exonyms localize per language", () => {
+  it("Köln → Cologne / Colonia / Keulen, and stays Köln in German", () => {
+    expect(localizedCity("Köln", "de")).toBe("Köln");
+    expect(localizedCity("Köln", "en")).toBe("Cologne");
+    expect(localizedCity("Köln", "fr")).toBe("Cologne");
+    expect(localizedCity("Köln", "it")).toBe("Colonia");
+    expect(localizedCity("Köln", "es")).toBe("Colonia");
+    expect(localizedCity("Köln", "pt")).toBe("Colónia");
+    expect(localizedCity("Köln", "nl")).toBe("Keulen");
+    expect(localizedCity("Köln", "pl")).toBe("Kolonia");
+  });
+
+  it("localizes regardless of the stored spelling (reverse lookup)", () => {
+    expect(localizedCity("Cologne", "de")).toBe("Köln");
+    expect(localizedCity("Keulen", "fr")).toBe("Cologne");
+    expect(localizedCity("Colonia", "de")).toBe("Köln");
+  });
+
+  it("Marburg has no exonym → identical in every language", () => {
+    for (const lang of LANGS) {
+      expect(localizedCity("Marburg", lang), `Marburg in ${lang}`).toBe("Marburg");
+    }
+  });
+
+  it("more cities in French / Italian / German", () => {
+    expect(localizedCity("München", "fr")).toBe("Munich");
+    expect(localizedCity("München", "it")).toBe("Monaco di Baviera");
+    expect(localizedCity("Wien", "fr")).toBe("Vienne");
+    expect(localizedCity("Roma", "de")).toBe("Rom");
+    expect(localizedCity("Milano", "fr")).toBe("Milan");
+    expect(localizedCity("Warszawa", "en")).toBe("Warsaw");
+  });
+
+  it("every supported language returns a non-empty name for Köln", () => {
+    for (const lang of LANGS) {
+      expect(localizedCity("Köln", lang), `Köln in ${lang}`).toBeTruthy();
+    }
+  });
+
+  it("unknown / empty input is returned unchanged", () => {
+    expect(localizedCity("Nowhereville", "fr")).toBe("Nowhereville");
+    expect(localizedCity("", "fr")).toBe("");
+  });
+});

@@ -1,0 +1,316 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/l10n/app_localizations.dart';
+import '../../../core/providers/app_providers.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../weather/presentation/providers/weather_providers.dart';
+import '../domain/copilot_backend.dart';
+import '../domain/copilot_engine.dart';
+
+class _Msg {
+  final String text;
+  final bool user;
+  final bool thinking;
+  _Msg(this.text, this.user, {this.thinking = false});
+}
+
+// Each suggestion chip carries its (intentKey, l10nLabelKey). The intent key
+// is passed straight to the engine on tap, so chips work in every UI language
+// without the engine having to re-parse the localized label back into an intent.
+const _prompts = <(String, String)>[
+  ('rain', 'sug.rain'),
+  ('wear', 'sug.wear'),
+  ('outdoor', 'sug.hike'),
+  ('air', 'sug.air'),
+  ('allergy', 'sug.allergy'),
+  ('uv', 'sug.uv'),
+];
+
+class AiScreen extends ConsumerStatefulWidget {
+  const AiScreen({super.key});
+  @override
+  ConsumerState<AiScreen> createState() => _AiScreenState();
+}
+
+class _AiScreenState extends ConsumerState<AiScreen> {
+  final _messages = <_Msg>[];
+  final _input = TextEditingController();
+  final _scroll = ScrollController();
+  bool _greeted = false;
+
+  // Free-typed questions stream through the active backend, so the LLM copilot
+  // (when configured) renders its answer token-by-token, with the recent
+  // conversation passed as memory for follow-ups ("and tomorrow?"). It falls
+  // back to the on-device rule engine when unconfigured or on error.
+  void _send(String text, CopilotContext ctx) {
+    text = text.trim();
+    if (text.isEmpty) return;
+    final backend = ref.read(copilotBackendProvider);
+    final history = _historyTurns();
+    _askStream(text, () => backend.answerStream(text, ctx, history: history));
+  }
+
+  // Recent conversation as alternating user/assistant turns, for LLM memory.
+  List<CopilotTurn> _historyTurns() {
+    final out = <CopilotTurn>[];
+    for (final m in _messages) {
+      if (m.thinking || m.text.isEmpty) continue;
+      out.add(CopilotTurn(m.user ? 'user' : 'assistant', m.text));
+    }
+    return out.length <= 6 ? out : out.sublist(out.length - 6);
+  }
+
+  // Tapped suggestion chips route here: the user bubble shows the localized
+  // [label], but the reply is computed from the chip's known [intent] key
+  // directly via the rule engine — instant, deterministic, and free (no LLM
+  // round-trip for the canned prompts).
+  void _sendIntent(String intent, String label, CopilotContext ctx) {
+    final backend = ref.read(copilotBackendProvider);
+    _ask(label, () => backend.answerIntent(intent, ctx));
+  }
+
+  void _ask(String bubble, String Function() reply) {
+    setState(() {
+      _messages.add(_Msg(bubble, true));
+      _messages.add(_Msg('', false, thinking: true));
+      _input.clear();
+    });
+    _scrollDown();
+    final text = reply();
+    Future.delayed(const Duration(milliseconds: 450), () {
+      if (!mounted) return;
+      setState(() {
+        _messages.removeLast();
+        _messages.add(_Msg(text, false));
+      });
+      _scrollDown();
+    });
+  }
+
+  // Streaming variant for the LLM: shows the typing bubble, then replaces it
+  // with answer text that grows as tokens arrive. [open] never emits an error
+  // (the backend catches everything and yields the rule answer instead).
+  void _askStream(String bubble, Stream<String> Function() open) {
+    late final int botIndex;
+    setState(() {
+      _messages.add(_Msg(bubble, true));
+      _messages.add(_Msg('', false, thinking: true));
+      botIndex = _messages.length - 1;
+      _input.clear();
+    });
+    _scrollDown();
+    final buf = StringBuffer();
+    late final StreamSubscription<String> sub;
+    sub = open().listen(
+      (chunk) {
+        buf.write(chunk);
+        if (!mounted) {
+          sub.cancel();
+          return;
+        }
+        if (botIndex < _messages.length) {
+          setState(() => _messages[botIndex] = _Msg(buf.toString(), false));
+        }
+        _scrollDown();
+      },
+      onDone: () {
+        if (!mounted) return;
+        if (buf.isEmpty && botIndex < _messages.length) {
+          setState(() => _messages[botIndex] = _Msg('…', false));
+        }
+        _scrollDown();
+      },
+      onError: (_) {
+        if (!mounted) return;
+        if (botIndex < _messages.length) {
+          setState(() => _messages[botIndex] =
+              _Msg(buf.isEmpty ? '…' : buf.toString(), false));
+        }
+      },
+      cancelOnError: true,
+    );
+  }
+
+  void _scrollDown() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scroll.hasClients) {
+        _scroll.animateTo(_scroll.position.maxScrollExtent, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _input.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final place = ref.watch(selectedPlaceProvider);
+    final units = ref.watch(unitsProvider);
+    final forecastAsync = ref.watch(forecastProvider);
+    final air = ref.watch(airQualityProvider).asData?.value;
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        bottom: false,
+        child: forecastAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) => Center(child: Text(context.l10n.t('lbl.copilotUnavailable'), style: const TextStyle(color: AppColors.inkDim))),
+          data: (f) {
+            final ctx = CopilotContext(place: place, forecast: f, air: air, units: units, lang: Localizations.localeOf(context).languageCode);
+            if (!_greeted) {
+              _greeted = true;
+              _messages.add(_Msg(summarize(ctx), false));
+            }
+            final score = outdoorScore(ctx);
+            return Column(
+              children: [
+                _header(score),
+                Expanded(
+                  child: ListView.builder(
+                    controller: _scroll,
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                    itemCount: _messages.length,
+                    itemBuilder: (_, i) => _bubble(_messages[i]),
+                  ),
+                ),
+                if (_messages.length <= 1) _suggestions(ctx),
+                _inputBar(ctx),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _header(int score) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(gradient: AppColors.brandGradient, borderRadius: BorderRadius.circular(13), boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.4), blurRadius: 16)]),
+              child: const Icon(Icons.auto_awesome, color: Colors.white, size: 20),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(context.l10n.t('title.copilot'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                Text(context.l10n.t('sub.copilot'), style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+              ]),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
+              child: Text('Outdoor $score', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.success)),
+            ),
+          ],
+        ),
+      );
+
+  Widget _bubble(_Msg m) {
+    return Align(
+      alignment: m.user ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 5),
+        constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.78),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
+        decoration: BoxDecoration(
+          color: m.user ? AppColors.primary.withValues(alpha: 0.22) : AppColors.surface,
+          borderRadius: BorderRadiusDirectional.only(
+            topStart: const Radius.circular(18),
+            topEnd: const Radius.circular(18),
+            bottomStart: Radius.circular(m.user ? 18 : 4),
+            bottomEnd: Radius.circular(m.user ? 4 : 18),
+          ),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: m.thinking
+            ? const _TypingDots()
+            : Text(m.text, style: TextStyle(fontSize: 14, height: 1.45, color: m.user ? AppColors.ink : AppColors.inkSoft)),
+      ),
+    ).animate().fadeIn(duration: 250.ms).moveY(begin: 6, end: 0);
+  }
+
+  Widget _suggestions(CopilotContext ctx) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: _prompts.map((entry) {
+            final (intent, labelKey) = entry;
+            final label = context.l10n.t(labelKey);
+            return GestureDetector(
+              onTap: () => _sendIntent(intent, label, ctx),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppColors.border)),
+                child: Text(label, style: const TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
+              ),
+            );
+          }).toList(),
+        ),
+      );
+
+  Widget _inputBar(CopilotContext ctx) => Container(
+        padding: EdgeInsets.fromLTRB(14, 10, 14, MediaQuery.of(context).padding.bottom + 90),
+        decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.border))),
+        child: Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _input,
+                style: const TextStyle(color: AppColors.ink),
+                textInputAction: TextInputAction.send,
+                onSubmitted: (v) => _send(v, ctx),
+                decoration: InputDecoration(
+                  hintText: context.l10n.t('lbl.askAnything'),
+                  hintStyle: const TextStyle(color: AppColors.inkDim),
+                  filled: true,
+                  fillColor: AppColors.surface,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            GestureDetector(
+              onTap: () => _send(_input.text, ctx),
+              child: Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(gradient: AppColors.brandGradient, borderRadius: BorderRadius.circular(16)),
+                child: const Icon(Icons.arrow_upward_rounded, color: Colors.white),
+              ),
+            ),
+          ],
+        ),
+      );
+}
+
+class _TypingDots extends StatelessWidget {
+  const _TypingDots();
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: List.generate(3, (i) {
+        return Container(
+          width: 7,
+          height: 7,
+          margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+          decoration: const BoxDecoration(color: AppColors.inkDim, shape: BoxShape.circle),
+        ).animate(onPlay: (c) => c.repeat()).fadeIn(duration: 400.ms, delay: (i * 150).ms).then().fadeOut(duration: 400.ms);
+      }),
+    );
+  }
+}

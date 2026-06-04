@@ -1,0 +1,342 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import type { WeatherKind } from "@/lib/types";
+
+interface Props {
+  kind: WeatherKind;
+  isDay: boolean;
+}
+
+const GRADIENTS: Record<WeatherKind, { day: string; night: string }> = {
+  clear: {
+    day: "radial-gradient(120% 90% at 78% -10%, #355bbf 0%, #16224a 38%, #070c1c 100%)",
+    night: "radial-gradient(120% 90% at 80% -10%, #18234d 0%, #0a1130 45%, #05080f 100%)",
+  },
+  partly: {
+    day: "radial-gradient(120% 90% at 75% -10%, #2c4d92 0%, #16213f 42%, #070b18 100%)",
+    night: "radial-gradient(120% 90% at 78% -8%, #14223f 0%, #0a1228 48%, #05080f 100%)",
+  },
+  cloudy: {
+    day: "linear-gradient(180deg, #1d2740 0%, #121a30 45%, #070b16 100%)",
+    night: "linear-gradient(180deg, #131a2e 0%, #0b1120 50%, #05080f 100%)",
+  },
+  fog: {
+    day: "linear-gradient(180deg, #283145 0%, #1a2133 50%, #0a0f1a 100%)",
+    night: "linear-gradient(180deg, #1a2030 0%, #11151f 50%, #080a12 100%)",
+  },
+  drizzle: {
+    day: "linear-gradient(180deg, #18233f 0%, #101a30 50%, #070b16 100%)",
+    night: "linear-gradient(180deg, #121b32 0%, #0b1222 50%, #05080f 100%)",
+  },
+  rain: {
+    day: "linear-gradient(180deg, #16203a 0%, #0e1729 50%, #060a14 100%)",
+    night: "linear-gradient(180deg, #101931 0%, #0a1120 50%, #04070f 100%)",
+  },
+  snow: {
+    day: "linear-gradient(180deg, #233153 0%, #16203a 50%, #0a1120 100%)",
+    night: "linear-gradient(180deg, #16213d 0%, #0e1830 50%, #070c1a 100%)",
+  },
+  thunder: {
+    day: "linear-gradient(180deg, #141a32 0%, #0c1124 50%, #05070f 100%)",
+    night: "linear-gradient(180deg, #0f1430 0%, #090e22 50%, #04060d 100%)",
+  },
+};
+
+export default function WeatherBackground({ kind, isDay }: Props) {
+  const grad = GRADIENTS[kind][isDay ? "day" : "night"];
+  const precip = kind === "rain" || kind === "drizzle" || kind === "thunder";
+  const snow = kind === "snow";
+  const cloudy =
+    kind === "cloudy" || kind === "partly" || kind === "rain" || kind === "drizzle" || kind === "thunder";
+  const showStars = !isDay && (kind === "clear" || kind === "partly");
+  const aurora = !isDay && kind === "clear";
+
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      style={{ background: grad }}
+    >
+      {/* Sun / moon glow */}
+      {(kind === "clear" || kind === "partly") && (
+        <div
+          className="absolute animate-float"
+          style={{
+            top: "-8%",
+            right: "10%",
+            width: 340,
+            height: 340,
+            borderRadius: "50%",
+            background: isDay
+              ? "radial-gradient(circle, rgba(255,214,120,0.55) 0%, rgba(255,184,90,0.18) 38%, transparent 66%)"
+              : "radial-gradient(circle, rgba(186,206,255,0.4) 0%, rgba(140,170,255,0.12) 40%, transparent 68%)",
+            filter: "blur(4px)",
+          }}
+        />
+      )}
+
+      {showStars && <Stars />}
+      {aurora && <Aurora />}
+      {cloudy && <Clouds dense={kind !== "partly"} />}
+      {precip && <Precipitation snow={false} heavy={kind === "rain" || kind === "thunder"} />}
+      {snow && <Precipitation snow heavy={false} />}
+      {kind === "fog" && <Fog />}
+      {kind === "thunder" && <Lightning />}
+
+      {/* Vignette to anchor the UI */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(130% 100% at 50% 0%, transparent 55%, rgba(2,4,10,0.55) 100%)",
+        }}
+      />
+    </div>
+  );
+}
+
+/* ------------------------------ Stars ------------------------------ */
+function Stars() {
+  const stars = useRef(
+    Array.from({ length: 70 }, (_, i) => ({
+      left: (i * 137.508) % 100,
+      top: (i * 53.13) % 60,
+      size: (i % 3) + 1,
+      delay: (i % 7) * 0.5,
+    })),
+  ).current;
+  return (
+    <div className="absolute inset-0">
+      {stars.map((s, i) => (
+        <span
+          key={i}
+          className="absolute rounded-full bg-white"
+          style={{
+            left: `${s.left}%`,
+            top: `${s.top}%`,
+            width: s.size,
+            height: s.size,
+            opacity: 0.7,
+            animation: `flash ${4 + (i % 5)}s ease-in-out ${s.delay}s infinite`,
+            boxShadow: "0 0 6px rgba(255,255,255,0.8)",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------ Aurora ----------------------------- */
+function Aurora() {
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      {[
+        { c: "rgba(80,220,180,0.30)", d: "22s", t: "6%" },
+        { c: "rgba(120,140,255,0.26)", d: "30s", t: "14%" },
+        { c: "rgba(180,120,255,0.20)", d: "26s", t: "2%" },
+      ].map((a, i) => (
+        <div
+          key={i}
+          className="absolute left-0 right-0 mx-auto"
+          style={{
+            top: a.t,
+            height: 260,
+            width: "120%",
+            left: "-10%",
+            background: `radial-gradient(60% 100% at 50% 0%, ${a.c}, transparent 70%)`,
+            filter: "blur(36px)",
+            animation: `aurora-shift ${a.d} ease-in-out ${i * 2}s infinite`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------ Clouds ----------------------------- */
+function Clouds({ dense }: { dense: boolean }) {
+  const blobs = [
+    { top: "8%", size: 360, dur: "60s", op: 0.5, dir: 1 },
+    { top: "24%", size: 280, dur: "85s", op: 0.4, dir: -1 },
+    { top: "2%", size: 460, dur: "110s", op: 0.35, dir: 1 },
+    { top: "40%", size: 320, dur: "95s", op: dense ? 0.4 : 0.22, dir: -1 },
+  ];
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      {blobs.map((b, i) => (
+        <div
+          key={i}
+          className="absolute"
+          style={{
+            top: b.top,
+            left: i % 2 ? "auto" : "-12%",
+            right: i % 2 ? "-12%" : "auto",
+            width: b.size,
+            height: b.size * 0.5,
+            opacity: b.op,
+            borderRadius: "50%",
+            background:
+              "radial-gradient(closest-side, rgba(190,205,235,0.9), rgba(150,170,210,0.35) 60%, transparent 75%)",
+            filter: "blur(26px)",
+            animation: `drift ${b.dur} ease-in-out ${i * 3}s infinite alternate`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------- Fog ------------------------------- */
+function Fog() {
+  return (
+    <div className="absolute inset-0">
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="absolute left-0 right-0"
+          style={{
+            top: `${20 + i * 24}%`,
+            height: 180,
+            background:
+              "linear-gradient(180deg, transparent, rgba(190,200,220,0.16), transparent)",
+            filter: "blur(18px)",
+            animation: `drift ${50 + i * 18}s ease-in-out ${i * 4}s infinite alternate`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* --------------------------- Lightning ----------------------------- */
+function Lightning() {
+  return (
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          "radial-gradient(60% 50% at 70% 20%, rgba(200,210,255,0.9), transparent 60%)",
+        animation: "flash 7s linear infinite",
+        mixBlendMode: "screen",
+      }}
+    />
+  );
+}
+
+/* ------------------------ Rain / Snow canvas ----------------------- */
+function Precipitation({ snow, heavy }: { snow: boolean; heavy: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    let w = 0;
+    let h = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const count = snow ? 90 : heavy ? 260 : 150;
+    type P = { x: number; y: number; len: number; vy: number; vx: number; r: number };
+    let parts: P[] = [];
+
+    const seed = () => {
+      parts = Array.from({ length: count }, () => spawn());
+    };
+    const spawn = (): P => {
+      if (snow) {
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          len: 0,
+          vy: 18 + Math.random() * 26,
+          vx: -10 + Math.random() * 20,
+          r: 1 + Math.random() * 2.4,
+        };
+      }
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        len: 10 + Math.random() * (heavy ? 22 : 14),
+        vy: heavy ? 620 + Math.random() * 260 : 460 + Math.random() * 200,
+        vx: heavy ? 90 : 60,
+        r: 0,
+      };
+    };
+
+    const resize = () => {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    let last = performance.now();
+    const frame = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      ctx.clearRect(0, 0, w, h);
+
+      if (snow) {
+        ctx.fillStyle = "rgba(225,238,255,0.85)";
+        for (const p of parts) {
+          p.y += p.vy * dt;
+          p.x += Math.sin(now / 900 + p.r) * 0.6 + p.vx * dt;
+          if (p.y > h + 4) {
+            p.y = -4;
+            p.x = Math.random() * w;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        ctx.strokeStyle = heavy ? "rgba(150,190,255,0.5)" : "rgba(150,190,255,0.4)";
+        ctx.lineWidth = 1.2;
+        ctx.lineCap = "round";
+        for (const p of parts) {
+          p.y += p.vy * dt;
+          p.x += p.vx * dt;
+          if (p.y > h + p.len) {
+            p.y = -p.len;
+            p.x = Math.random() * w;
+          }
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.vx * 0.02, p.y - p.len);
+          ctx.stroke();
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+
+    if (!reduce) raf = requestAnimationFrame(frame);
+
+    const onVis = () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else if (!reduce) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    };
+    document.addEventListener("visibilitychange", onVis);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [snow, heavy]);
+
+  return <canvas ref={ref} className="absolute inset-0 h-full w-full" />;
+}

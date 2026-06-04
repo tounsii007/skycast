@@ -1,0 +1,213 @@
+{
+  "thresholds": [
+    2,
+    5,
+    7,
+    10
+  ],
+  "labels": {
+    "en": [
+      "Low",
+      "Moderate",
+      "High",
+      "Very high",
+      "Extreme"
+    ],
+    "de": [
+      "Niedrig",
+      "Mäßig",
+      "Hoch",
+      "Sehr hoch",
+      "Extrem"
+    ],
+    "fr": [
+      "Faible",
+      "Modéré",
+      "Élevé",
+      "Très élevé",
+      "Extrême"
+    ],
+    "es": [
+      "Bajo",
+      "Moderado",
+      "Alto",
+      "Muy alto",
+      "Extremo"
+    ],
+    "it": [
+      "Basso",
+      "Moderato",
+      "Alto",
+      "Molto alto",
+      "Estremo"
+    ],
+    "pt": [
+      "Baixo",
+      "Moderado",
+      "Alto",
+      "Muito alto",
+      "Extremo"
+    ],
+    "nl": [
+      "Laag",
+      "Matig",
+      "Hoog",
+      "Zeer hoog",
+      "Extreem"
+    ],
+    "pl": [
+      "Niski",
+      "Umiarkowany",
+      "Wysoki",
+      "Bardzo wysoki",
+      "Ekstremalny"
+    ],
+    "ru": [
+      "Низкий",
+      "Умеренный",
+      "Высокий",
+      "Очень высокий",
+      "Экстремальный"
+    ],
+    "uk": [
+      "Низький",
+      "Помірний",
+      "Високий",
+      "Дуже високий",
+      "Екстремальний"
+    ],
+    "ro": [
+      "Scăzut",
+      "Moderat",
+      "Ridicat",
+      "Foarte ridicat",
+      "Extrem"
+    ],
+    "el": [
+      "Χαμηλός",
+      "Μέτριος",
+      "Υψηλός",
+      "Πολύ υψηλός",
+      "Ακραίος"
+    ],
+    "cs": [
+      "Nízký",
+      "Střední",
+      "Vysoký",
+      "Velmi vysoký",
+      "Extrémní"
+    ],
+    "sk": [
+      "Nízky",
+      "Stredný",
+      "Vysoký",
+      "Veľmi vysoký",
+      "Extrémny"
+    ],
+    "hu": [
+      "Alacsony",
+      "Mérsékelt",
+      "Magas",
+      "Nagyon magas",
+      "Extrém"
+    ],
+    "sv": [
+      "Låg",
+      "Måttlig",
+      "Hög",
+      "Mycket hög",
+      "Extrem"
+    ],
+    "da": [
+      "Lav",
+      "Moderat",
+      "Høj",
+      "Meget høj",
+      "Ekstrem"
+    ],
+    "fi": [
+      "Matala",
+      "Kohtalainen",
+      "Korkea",
+      "Hyvin korkea",
+      "Äärimmäinen"
+    ],
+    "nb": [
+      "Lav",
+      "Moderat",
+      "Høy",
+      "Svært høy",
+      "Ekstrem"
+    ],
+    "bg": [
+      "Нисък",
+      "Умерен",
+      "Висок",
+      "Много висок",
+      "Екстремен"
+    ],
+    "hr": [
+      "Nizak",
+      "Umjeren",
+      "Visok",
+      "Vrlo visok",
+      "Ekstreman"
+    ],
+    "sl": [
+      "Nizek",
+      "Zmeren",
+      "Visok",
+      "Zelo visok",
+      "Ekstremen"
+    ],
+    "lt": [
+      "Žemas",
+      "Vidutinis",
+      "Aukštas",
+      "Labai aukštas",
+      "Ekstremalus"
+    ],
+    "lv": [
+      "Zems",
+      "Mērens",
+      "Augsts",
+      "Ļoti augsts",
+      "Ekstremāls"
+    ],
+    "et": [
+      "Madal",
+      "Mõõdukas",
+      "Kõrge",
+      "Väga kõrge",
+      "Äärmuslik"
+    ],
+    "ca": [
+      "Baix",
+      "Moderat",
+      "Alt",
+      "Molt alt",
+      "Extrem"
+    ],
+    "is": [
+      "Lágur",
+      "Meðal",
+      "Hár",
+      "Mjög hár",
+      "Öfgakenndur"
+    ],
+    "tr": [
+      "Düşük",
+      "Orta",
+      "Yüksek",
+      "Çok yüksek",
+      "Aşırı"
+    ],
+    "ar": [
+      "منخفض",
+      "متوسط",
+      "مرتفع",
+      "مرتفع جدًا",
+      "شديد"
+    ]
+  }
+}

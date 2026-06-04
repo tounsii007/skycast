@@ -1,0 +1,142 @@
+{
+  "0": {
+    "kind": "clear",
+    "label": "Clear sky",
+    "short": "Clear"
+  },
+  "1": {
+    "kind": "partly",
+    "label": "Mainly clear",
+    "short": "Mostly clear"
+  },
+  "2": {
+    "kind": "partly",
+    "label": "Partly cloudy",
+    "short": "Partly cloudy"
+  },
+  "3": {
+    "kind": "cloudy",
+    "label": "Overcast",
+    "short": "Cloudy"
+  },
+  "45": {
+    "kind": "fog",
+    "label": "Fog",
+    "short": "Fog"
+  },
+  "48": {
+    "kind": "fog",
+    "label": "Rime fog",
+    "short": "Rime fog"
+  },
+  "51": {
+    "kind": "drizzle",
+    "label": "Light drizzle",
+    "short": "Drizzle"
+  },
+  "53": {
+    "kind": "drizzle",
+    "label": "Moderate drizzle",
+    "short": "Drizzle"
+  },
+  "55": {
+    "kind": "drizzle",
+    "label": "Dense drizzle",
+    "short": "Drizzle"
+  },
+  "56": {
+    "kind": "drizzle",
+    "label": "Freezing drizzle",
+    "short": "Icy drizzle"
+  },
+  "57": {
+    "kind": "drizzle",
+    "label": "Freezing drizzle",
+    "short": "Icy drizzle"
+  },
+  "61": {
+    "kind": "rain",
+    "label": "Slight rain",
+    "short": "Light rain"
+  },
+  "63": {
+    "kind": "rain",
+    "label": "Moderate rain",
+    "short": "Rain"
+  },
+  "65": {
+    "kind": "rain",
+    "label": "Heavy rain",
+    "short": "Heavy rain"
+  },
+  "66": {
+    "kind": "rain",
+    "label": "Freezing rain",
+    "short": "Freezing rain"
+  },
+  "67": {
+    "kind": "rain",
+    "label": "Freezing rain",
+    "short": "Freezing rain"
+  },
+  "71": {
+    "kind": "snow",
+    "label": "Slight snow",
+    "short": "Light snow"
+  },
+  "73": {
+    "kind": "snow",
+    "label": "Moderate snow",
+    "short": "Snow"
+  },
+  "75": {
+    "kind": "snow",
+    "label": "Heavy snow",
+    "short": "Heavy snow"
+  },
+  "77": {
+    "kind": "snow",
+    "label": "Snow grains",
+    "short": "Snow grains"
+  },
+  "80": {
+    "kind": "rain",
+    "label": "Rain showers",
+    "short": "Showers"
+  },
+  "81": {
+    "kind": "rain",
+    "label": "Rain showers",
+    "short": "Showers"
+  },
+  "82": {
+    "kind": "rain",
+    "label": "Violent showers",
+    "short": "Heavy showers"
+  },
+  "85": {
+    "kind": "snow",
+    "label": "Snow showers",
+    "short": "Snow showers"
+  },
+  "86": {
+    "kind": "snow",
+    "label": "Snow showers",
+    "short": "Snow showers"
+  },
+  "95": {
+    "kind": "thunder",
+    "label": "Thunderstorm",
+    "short": "Thunderstorm"
+  },
+  "96": {
+    "kind": "thunder",
+    "label": "Thunderstorm, hail",
+    "short": "Storm + hail"
+  },
+  "99": {
+    "kind": "thunder",
+    "label": "Severe thunderstorm",
+    "short": "Severe storm"
+  }
+}

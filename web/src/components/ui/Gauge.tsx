@@ -1,0 +1,83 @@
+interface Props {
+  value: number;
+  max: number;
+  color: string;
+  size?: number;
+  thickness?: number;
+  label?: string;
+  sublabel?: string;
+}
+
+// Three-quarter circular gauge with a colored arc.
+export function Gauge({
+  value,
+  max,
+  color,
+  size = 132,
+  thickness = 10,
+  label,
+  sublabel,
+}: Props) {
+  const r = (size - thickness) / 2;
+  const cx = size / 2;
+  const cy = size / 2;
+  const sweep = 270; // degrees of the open arc
+  const start = 135; // start angle (bottom-left)
+  const frac = Math.max(0, Math.min(1, value / max));
+
+  const circ = 2 * Math.PI * r;
+  const arcLen = (sweep / 360) * circ;
+  const dash = `${arcLen} ${circ}`;
+  const offset = arcLen * (1 - frac);
+
+  const id = `g-${color.replace(/[^a-z0-9]/gi, "")}`;
+
+  return (
+    <div className="relative inline-grid place-items-center" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-[0deg]">
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity="0.55" />
+            <stop offset="100%" stopColor={color} />
+          </linearGradient>
+        </defs>
+        <g transform={`rotate(${start} ${cx} ${cy})`}>
+          <circle
+            cx={cx}
+            cy={cy}
+            r={r}
+            fill="none"
+            stroke="rgba(148,168,214,0.14)"
+            strokeWidth={thickness}
+            strokeLinecap="round"
+            strokeDasharray={dash}
+          />
+          <circle
+            cx={cx}
+            cy={cy}
+            r={r}
+            fill="none"
+            stroke={`url(#${id})`}
+            strokeWidth={thickness}
+            strokeLinecap="round"
+            strokeDasharray={dash}
+            strokeDashoffset={offset}
+            style={{ transition: "stroke-dashoffset 0.9s cubic-bezier(.2,.8,.2,1)" }}
+          />
+        </g>
+      </svg>
+      <div className="absolute inset-0 grid place-items-center text-center">
+        <div>
+          {label && (
+            <div className="text-3xl font-semibold leading-none text-ink">{label}</div>
+          )}
+          {sublabel && (
+            <div className="mt-1 text-xs font-medium" style={{ color }}>
+              {sublabel}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

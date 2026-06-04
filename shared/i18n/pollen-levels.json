@@ -1,0 +1,205 @@
+{
+  "en": {
+    "High": "High",
+    "Moderate": "Moderate",
+    "Low": "Low",
+    "pollen": "pollen",
+    "grain": "Grain count ≈ {n}/m³."
+  },
+  "de": {
+    "High": "Hoch",
+    "Moderate": "Mäßig",
+    "Low": "Niedrig",
+    "pollen": "Pollen",
+    "grain": "Pollenzahl ≈ {n}/m³."
+  },
+  "fr": {
+    "High": "Élevé",
+    "Moderate": "Modéré",
+    "Low": "Faible",
+    "pollen": "pollen",
+    "grain": "Comptage ≈ {n}/m³."
+  },
+  "es": {
+    "High": "Alto",
+    "Moderate": "Moderado",
+    "Low": "Bajo",
+    "pollen": "polen",
+    "grain": "Recuento ≈ {n}/m³."
+  },
+  "it": {
+    "High": "Alto",
+    "Moderate": "Moderato",
+    "Low": "Basso",
+    "pollen": "polline",
+    "grain": "Conteggio ≈ {n}/m³."
+  },
+  "pt": {
+    "High": "Alto",
+    "Moderate": "Moderado",
+    "Low": "Baixo",
+    "pollen": "pólen",
+    "grain": "Contagem ≈ {n}/m³."
+  },
+  "nl": {
+    "High": "Hoog",
+    "Moderate": "Matig",
+    "Low": "Laag",
+    "pollen": "pollen",
+    "grain": "Telling ≈ {n}/m³."
+  },
+  "pl": {
+    "High": "Wysoki",
+    "Moderate": "Umiarkowany",
+    "Low": "Niski",
+    "pollen": "pyłki",
+    "grain": "Liczba ≈ {n}/m³."
+  },
+  "ru": {
+    "High": "Высокий",
+    "Moderate": "Умеренный",
+    "Low": "Низкий",
+    "pollen": "пыльца",
+    "grain": "Концентрация ≈ {n}/м³."
+  },
+  "uk": {
+    "High": "Високий",
+    "Moderate": "Помірний",
+    "Low": "Низький",
+    "pollen": "пилок",
+    "grain": "Концентрація ≈ {n}/м³."
+  },
+  "ro": {
+    "High": "Ridicat",
+    "Moderate": "Moderat",
+    "Low": "Scăzut",
+    "pollen": "polen",
+    "grain": "Număr ≈ {n}/m³."
+  },
+  "el": {
+    "High": "Υψηλός",
+    "Moderate": "Μέτριος",
+    "Low": "Χαμηλός",
+    "pollen": "γύρη",
+    "grain": "Καταμέτρηση ≈ {n}/m³."
+  },
+  "cs": {
+    "High": "Vysoký",
+    "Moderate": "Mírný",
+    "Low": "Nízký",
+    "pollen": "pyl",
+    "grain": "Počet ≈ {n}/m³."
+  },
+  "sk": {
+    "High": "Vysoký",
+    "Moderate": "Mierny",
+    "Low": "Nízky",
+    "pollen": "peľ",
+    "grain": "Počet ≈ {n}/m³."
+  },
+  "hu": {
+    "High": "Magas",
+    "Moderate": "Mérsékelt",
+    "Low": "Alacsony",
+    "pollen": "pollen",
+    "grain": "Pollenszám ≈ {n}/m³."
+  },
+  "sv": {
+    "High": "Hög",
+    "Moderate": "Måttlig",
+    "Low": "Låg",
+    "pollen": "pollen",
+    "grain": "Antal ≈ {n}/m³."
+  },
+  "da": {
+    "High": "Høj",
+    "Moderate": "Moderat",
+    "Low": "Lav",
+    "pollen": "pollen",
+    "grain": "Antal ≈ {n}/m³."
+  },
+  "fi": {
+    "High": "Korkea",
+    "Moderate": "Kohtalainen",
+    "Low": "Matala",
+    "pollen": "siitepöly",
+    "grain": "Määrä ≈ {n}/m³."
+  },
+  "nb": {
+    "High": "Høy",
+    "Moderate": "Moderat",
+    "Low": "Lav",
+    "pollen": "pollen",
+    "grain": "Antall ≈ {n}/m³."
+  },
+  "bg": {
+    "High": "Висок",
+    "Moderate": "Умерен",
+    "Low": "Нисък",
+    "pollen": "прашец",
+    "grain": "Брой ≈ {n}/м³."
+  },
+  "hr": {
+    "High": "Visok",
+    "Moderate": "Umjeren",
+    "Low": "Nizak",
+    "pollen": "pelud",
+    "grain": "Broj ≈ {n}/m³."
+  },
+  "sl": {
+    "High": "Visok",
+    "Moderate": "Zmeren",
+    "Low": "Nizek",
+    "pollen": "cvetni prah",
+    "grain": "Število ≈ {n}/m³."
+  },
+  "lt": {
+    "High": "Aukštas",
+    "Moderate": "Vidutinis",
+    "Low": "Žemas",
+    "pollen": "žiedadulkės",
+    "grain": "Kiekis ≈ {n}/m³."
+  },
+  "lv": {
+    "High": "Augsts",
+    "Moderate": "Mērens",
+    "Low": "Zems",
+    "pollen": "putekšņi",
+    "grain": "Skaits ≈ {n}/m³."
+  },
+  "et": {
+    "High": "Kõrge",
+    "Moderate": "Mõõdukas",
+    "Low": "Madal",
+    "pollen": "õietolm",
+    "grain": "Arv ≈ {n}/m³."
+  },
+  "ca": {
+    "High": "Alt",
+    "Moderate": "Moderat",
+    "Low": "Baix",
+    "pollen": "pol·len",
+    "grain": "Recompte ≈ {n}/m³."
+  },
+  "is": {
+    "High": "Hár",
+    "Moderate": "Hóflegur",
+    "Low": "Lágur",
+    "pollen": "frjókorn",
+    "grain": "Fjöldi ≈ {n}/m³."
+  },
+  "tr": {
+    "High": "Yüksek",
+    "Moderate": "Orta",
+    "Low": "Düşük",
+    "pollen": "polen",
+    "grain": "Sayım ≈ {n}/m³."
+  },
+  "ar": {
+    "High": "مرتفع",
+    "Moderate": "متوسط",
+    "Low": "منخفض",
+    "pollen": "حبوب لقاح",
+    "grain": "العدد ≈ {n}/م³."
+  }
+}

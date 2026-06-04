@@ -1,0 +1,59 @@
+name: skycast_mobile
+description: "SKYCAST — AI-powered Weather Intelligence Platform."
+publish_to: 'none'
+version: 1.1.0+2
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State management
+  flutter_riverpod: ^3.3.1
+
+  # Networking
+  dio: ^5.7.0
+
+  # Maps (keyless — flutter_map + RainViewer/CARTO; swappable for Mapbox SDK)
+  flutter_map: ^8.3.0
+  latlong2: ^0.9.1
+  flutter_map_animations: ^0.10.0
+
+  # Charts
+  fl_chart: ^1.1.1
+
+  # UI / animation
+  google_fonts: ^8.1.0
+  flutter_animate: ^4.5.2
+  glassmorphism: ^3.0.0
+  shimmer: ^3.0.0
+  cached_network_image: ^3.4.1
+  lottie: ^3.1.3
+
+  # Storage
+  shared_preferences: ^2.3.4
+
+  # Utils
+  intl: ^0.20.2
+  equatable: ^2.0.7
+  geolocator: ^14.0.2
+  collection: ^1.19.1
+
+  # Local notifications (severe-weather alerts + daily briefing).
+  # timezone is required for zoned daily scheduling (zonedSchedule).
+  flutter_local_notifications: ^21.0.0
+  timezone: ^0.11.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

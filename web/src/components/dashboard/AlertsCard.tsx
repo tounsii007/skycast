@@ -1,0 +1,75 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { ShieldCheck } from "lucide-react";
+import { useForecastData } from "@/lib/forecast-context";
+import { useLocation } from "@/lib/location-context";
+import { useLocale } from "@/lib/i18n";
+import { useAirQuality } from "@/lib/hooks";
+import { deriveAlerts, severityColor } from "@/lib/alerts";
+import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+
+export function AlertsCard() {
+  const { forecast } = useForecastData();
+  const { place } = useLocation();
+  const { t, code } = useLocale();
+  const { data: air } = useAirQuality(place.latitude, place.longitude);
+
+  if (!forecast) {
+    return <GlassCard className="h-[200px] skeleton" sheen={false}><span /></GlassCard>;
+  }
+  const alerts = deriveAlerts(forecast, air, code);
+
+  if (alerts.length === 0) {
+    return (
+      <GlassCard className="flex h-full flex-col">
+        <CardLabel>{t("sec.severe")}</CardLabel>
+        <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
+          <span className="grid size-12 place-items-center rounded-2xl bg-good/12">
+            <ShieldCheck className="size-6 text-good" />
+          </span>
+          <div className="mt-3 text-sm font-medium text-ink">{t("sec.allClear")}</div>
+          <div className="mt-0.5 text-xs text-ink-dim">{t("lbl.noAlerts")} {place.name}</div>
+        </div>
+      </GlassCard>
+    );
+  }
+
+  const top = alerts[0];
+  return (
+    <GlassCard
+      className="flex h-full flex-col"
+      style={{ borderColor: `${severityColor[top.severity]}55` } as React.CSSProperties}
+    >
+      <div className="flex items-center justify-between">
+        <CardLabel>{t("sec.severe")}</CardLabel>
+        <span
+          className="rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
+          style={{ background: `${severityColor[top.severity]}22`, color: severityColor[top.severity] }}
+        >
+          {alerts.length} {t("lbl.active")}
+        </span>
+      </div>
+      <div className="mt-3 flex flex-col gap-2">
+        {alerts.slice(0, 3).map((a, i) => (
+          <motion.div
+            key={a.id}
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: i * 0.06 }}
+            className="rounded-2xl p-3"
+            style={{ background: `${severityColor[a.severity]}12` }}
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-base">{a.icon}</span>
+              <span className="text-sm font-semibold" style={{ color: severityColor[a.severity] }}>
+                {a.title}
+              </span>
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-ink-soft">{a.detail}</p>
+          </motion.div>
+        ))}
+      </div>
+    </GlassCard>
+  );
+}

@@ -1,0 +1,170 @@
+// @vitest-environment jsdom
+import { render, screen, fireEvent, waitFor, act, cleanup } from "@testing-library/react";
+import { afterEach, describe, it, expect, vi } from "vitest";
+
+// framer-motion → plain DOM elements so AnimatePresence/motion don't gate the
+// overlay behind animation lifecycles (we just want the static structure).
+vi.mock("framer-motion", async () => {
+  const { createElement } = await import("react");
+  const STRIP = [
+    "animate", "initial", "transition", "exit", "variants",
+    "whileHover", "whileTap", "whileInView", "drag", "layout",
+  ];
+  const make = (tag: string) => (p: Record<string, unknown>) => {
+    const c: Record<string, unknown> = {};
+    for (const k in p) if (!STRIP.includes(k)) c[k] = p[k];
+    return createElement(tag, c);
+  };
+  return {
+    motion: new Proxy({}, { get: (_t, tag: string) => make(tag) }),
+    AnimatePresence: ({ children }: { children: unknown }) => children,
+    MotionConfig: ({ children }: { children: unknown }) => children,
+  };
+});
+
+// Shared mock fns declared via vi.hoisted so they exist before the hoisted
+// vi.mock factories below reference them.
+const { setPlace, geocode } = vi.hoisted(() => ({
+  setPlace: vi.fn(),
+  // Geocode resolves to a single realistic GeoPlace (every required field of
+  // the GeoPlace type is present) so typing yields a deterministic result row.
+  geocode: vi.fn().mockResolvedValue([
+    {
+      id: 1,
+      name: "Berlin",
+      latitude: 52.52,
+      longitude: 13.4,
+      country: "Germany",
+      countryCode: "DE",
+      admin1: "Berlin",
+      timezone: "Europe/Berlin",
+      featureCode: "PPLC",
+    },
+  ]),
+}));
+
+// Location context: hand the component a no-op setter and no recents, so the
+// list is driven purely by the (mocked) geocode results.
+vi.mock("@/lib/location-context", () => ({
+  useLocation: () => ({ setPlace, recents: [] }),
+}));
+
+vi.mock("@/lib/open-meteo", () => ({ geocode }));
+
+import { LocaleProvider } from "@/lib/i18n";
+import { CommandSearch } from "./CommandSearch";
+
+// The real English placeholder resolves from STRINGS.en (which wins over the
+// EXTRA fallback in i18n's `t`). Match the stable shared prefix so the test is
+// not brittle about the trailing word / ellipsis.
+const PLACEHOLDER_PREFIX = "Search any city, town or village";
+
+// Auto-cleanup is not wired up globally (vitest `globals` is off), so unmount
+// between tests to avoid duplicate dialogs leaking across cases.
+afterEach(() => {
+  cleanup();
+});
+
+const renderOpen = (open: boolean) =>
+  render(
+    <LocaleProvider>
+      <CommandSearch open={open} onClose={vi.fn()} />
+    </LocaleProvider>,
+  );
+
+describe("CommandSearch overlay", () => {
+  it("exposes a modal dialog with the search field and current-location row when open", () => {
+    renderOpen(true);
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+
+    // Search input is present with the English placeholder.
+    const input = screen.getByPlaceholderText(new RegExp(PLACEHOLDER_PREFIX));
+    expect(input).toBeInTheDocument();
+
+    // The "Use my current location" action row is rendered.
+    expect(
+      screen.getByText("Use my current location"),
+    ).toBeInTheDocument();
+  });
+
+  it("does NOT render the dialog when open={false}", () => {
+    renderOpen(false);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Use my current location"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("calls geocode (debounced) with the typed query after the user types", async () => {
+    geocode.mockClear();
+    renderOpen(true);
+
+    const input = screen.getByPlaceholderText(
+      new RegExp(PLACEHOLDER_PREFIX),
+    ) as HTMLInputElement;
+
+    fireEvent.change(input, { target: { value: "Berlin" } });
+    expect(input.value).toBe("Berlin");
+
+    // 240ms debounce in the component → wait for the effect's timeout to fire.
+    await waitFor(() => expect(geocode).toHaveBeenCalled());
+
+    // First positional arg is the query string; the active language ("en") is
+    // forwarded as the third arg.
+    const call = geocode.mock.calls[0];
+    expect(call[0]).toBe("Berlin");
+    expect(call[2]).toBe("en");
+  });
+
+  it("debounce holds: geocode is NOT fired before the 240ms timer elapses (fake timers)", () => {
+    vi.useFakeTimers();
+    try {
+      geocode.mockClear();
+
+      act(() => {
+        render(
+          <LocaleProvider>
+            <CommandSearch open={true} onClose={vi.fn()} />
+          </LocaleProvider>,
+        );
+      });
+
+      const input = screen.getByPlaceholderText(
+        new RegExp(PLACEHOLDER_PREFIX),
+      ) as HTMLInputElement;
+
+      act(() => {
+        fireEvent.change(input, { target: { value: "Berlin" } });
+      });
+
+      // Just before the debounce window closes: still not called.
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(geocode).not.toHaveBeenCalled();
+
+      // Cross the 240ms threshold: the geocode call is dispatched.
+      act(() => {
+        vi.advanceTimersByTime(100);
+      });
+      expect(geocode).toHaveBeenCalledTimes(1);
+      expect(geocode.mock.calls[0][0]).toBe("Berlin");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("renders the geocoded result row (Berlin) after typing", async () => {
+    geocode.mockClear();
+    renderOpen(true);
+
+    const input = screen.getByPlaceholderText(new RegExp(PLACEHOLDER_PREFIX));
+    fireEvent.change(input, { target: { value: "Berlin" } });
+
+    // Result list is populated from the resolved geocode promise.
+    expect(await screen.findByText("Berlin")).toBeInTheDocument();
+  });
+});

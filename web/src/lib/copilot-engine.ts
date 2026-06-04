@@ -1,0 +1,234 @@
+import type { AirQuality, Forecast, GeoPlace, UnitSystem } from "./types";
+import { weatherInfo } from "./weather-codes";
+import { compass, fmtSpeed, fmtTemp, toTemp } from "./units";
+import { CopilotL10n } from "./copilot-i18n";
+
+export interface CopilotContext {
+  place: GeoPlace;
+  forecast: Forecast;
+  air?: AirQuality | null;
+  units: UnitSystem;
+  /** UI language (BCP-47 short code). Defaults to English. */
+  lang?: string;
+}
+
+export interface Recommendation {
+  icon: string; // emoji
+  title: string;
+  detail: string;
+}
+
+const uvKey = (uv: number) =>
+  uv <= 2 ? "low" : uv <= 5 ? "moderate" : uv <= 7 ? "high" : uv <= 10 ? "veryHigh" : "extreme";
+const aqiKey = (aqi: number) =>
+  aqi <= 50 ? "good" : aqi <= 100 ? "moderate" : aqi <= 200 ? "unhealthy" : aqi <= 300 ? "veryUnhealthy" : "hazardous";
+const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+/* ----------------------- one-line situation summary ----------------------- */
+
+export function summarize(ctx: CopilotContext): string {
+  const l = new CopilotL10n(ctx.lang ?? "en");
+  const { forecast: f, units } = ctx;
+  const c = f.current;
+  const temp = Math.round(toTemp(c.temperature, units));
+  const feels = Math.round(toTemp(c.apparentTemperature, units));
+  const kind = weatherInfo(c.weatherCode).kind;
+
+  const parts: string[] = [
+    l.fmt("s.condTemp", { cond: cap(l.condition(kind)), temp, place: ctx.place.name }),
+  ];
+  if (Math.abs(feels - temp) >= 3) parts.push(l.fmt("s.feels", { feels }));
+
+  const rain = nextRainHour(f, l);
+  if (rain) parts.push(l.fmt("s.rain", { prob: rain.prob, label: rain.label, when: rain.when }));
+  else parts.push(l.p("s.noRain"));
+
+  const today = f.daily[0];
+  if (today) parts.push(l.fmt("s.today", { max: fmtTemp(today.tempMax, units), min: fmtTemp(today.tempMin, units) }));
+  if (c.uvIndex >= 6) parts.push(l.fmt("s.uv", { band: l.uv(uvKey(c.uvIndex)) }));
+  return parts.join(" ");
+}
+
+/* --------------------------- recommendation sets -------------------------- */
+
+export function recommendations(ctx: CopilotContext): {
+  clothing: Recommendation[];
+  activity: Recommendation[];
+  health: Recommendation[];
+  allergy: Recommendation[];
+} {
+  const l = new CopilotL10n(ctx.lang ?? "en");
+  const { forecast: f, air } = ctx;
+  const c = f.current;
+  const feelsC = c.apparentTemperature;
+  const wet = ["rain", "drizzle", "thunder"].includes(weatherInfo(c.weatherCode).kind);
+
+  const r = (icon: string, key: string) => rec(icon, l.p(`${key}.t`), l.p(`${key}.d`));
+
+  const clothing: Recommendation[] = [];
+  if (feelsC <= 0) clothing.push(r("🧥", "r.cloth.heavy"));
+  else if (feelsC <= 8) clothing.push(r("🧥", "r.cloth.jacket"));
+  else if (feelsC <= 15) clothing.push(r("🧶", "r.cloth.light"));
+  else if (feelsC <= 23) clothing.push(r("👕", "r.cloth.mild"));
+  else if (feelsC <= 30) clothing.push(r("🩳", "r.cloth.breathable"));
+  else clothing.push(r("🥵", "r.cloth.minimal"));
+  if (wet) clothing.push(r("☔", "r.cloth.rain"));
+
+  const activity: Recommendation[] = [];
+  const score = outdoorScore(ctx);
+  if (score >= 75) activity.push(r("🏃", "r.act.great"));
+  else if (score >= 50) activity.push(r("🚶", "r.act.decent"));
+  else activity.push(r("🏠", "r.act.indoor"));
+
+  const health: Recommendation[] = [];
+  if (c.uvIndex >= 6) {
+    health.push(rec("🧴", l.fmt("r.hlth.uv.t", { band: l.uv(uvKey(c.uvIndex)) }), l.p("r.hlth.uv.d")));
+  }
+  if (c.temperature >= 32) health.push(r("🥵", "r.hlth.heat"));
+  if (c.temperature <= -5) health.push(r("🥶", "r.hlth.cold"));
+  if (air && air.aqi > 100) {
+    health.push(rec("😷",
+      l.fmt("r.hlth.air.t", { cat: l.aqi(aqiKey(air.aqi)) }),
+      l.fmt("r.hlth.air.d", { aqi: Math.round(air.aqi) })));
+  }
+  if (health.length === 0) health.push(r("✅", "r.hlth.none"));
+
+  return { clothing, activity, health, allergy: pollenAdvice(air, l) };
+}
+
+function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n): Recommendation[] {
+  const lowCard = () => rec("🌿", l.p("r.alg.low.t"), l.p("r.alg.low.d"));
+  if (!air) return [lowCard()];
+  const p = air.pollen as Record<string, number | undefined>;
+  const items = [
+    { k: "Grass", v: p.grass },
+    { k: "Birch", v: p.birch },
+    { k: "Alder", v: p.alder },
+    { k: "Olive", v: p.olive },
+    { k: "Ragweed", v: p.ragweed },
+    { k: "Mugwort", v: p.mugwort },
+  ].filter((x) => x.v != null && (x.v as number) > 0) as { k: string; v: number }[];
+  if (items.length === 0) return [lowCard()];
+  return items
+    .sort((a, b) => b.v - a.v)
+    .slice(0, 3)
+    .map((x) => {
+      const levelKey = x.v > 50 ? "High" : x.v > 20 ? "Moderate" : "Low";
+      return rec(
+        levelKey === "High" ? "🤧" : "🌼",
+        `${x.k} ${l.pollenLevel("pollen")}: ${l.pollenLevel(levelKey)}`,
+        l.pollenLevel("grain").replace("{n}", String(Math.round(x.v))),
+      );
+    });
+}
+
+/* ------------------------------- Q&A engine ------------------------------- */
+
+export function answer(question: string, ctx: CopilotContext): string {
+  const l = new CopilotL10n(ctx.lang ?? "en");
+  const q = question.toLowerCase();
+  const { forecast: f, units, air } = ctx;
+  const c = f.current;
+  const spd = units === "imperial" ? "mph" : "km/h";
+  const has = (intent: string) => l.keywords(intent).some((w) => q.includes(w));
+
+  if (has("rain")) {
+    const r = nextRainHour(f, l);
+    return r
+      ? l.fmt("a.umbrellaYes", { prob: r.prob, label: r.label, when: r.when, place: ctx.place.name })
+      : l.fmt("a.umbrellaNo", { place: ctx.place.name });
+  }
+  if (has("wear")) {
+    return recommendations(ctx).clothing.map((r) => `${r.icon} ${r.title} — ${r.detail}`).join("  ");
+  }
+  if (has("outdoor")) {
+    const s = outdoorScore(ctx);
+    const verdict = l.p(s >= 75 ? "v.great" : s >= 50 ? "v.okay" : "v.poor");
+    return l.fmt("a.outdoor", {
+      verdict, score: s, cond: l.condition(weatherInfo(c.weatherCode).kind),
+      temp: fmtTemp(c.temperature, units), wind: fmtSpeed(c.windSpeed, units), spd,
+    });
+  }
+  if (has("uv")) {
+    return l.fmt("a.uv", { uv: Math.round(c.uvIndex), band: l.uv(uvKey(c.uvIndex)), advice: l.p(c.uvIndex >= 6 ? "a.uvHigh" : "a.uvLow") });
+  }
+  if (has("air")) {
+    if (!air) return l.p("a.airNoData");
+    return l.fmt("a.air", { cat: l.aqi(aqiKey(air.aqi)), aqi: Math.round(air.aqi), pm: Math.round(air.pm25), note: l.p(air.aqi > 100 ? "a.airHigh" : "a.airOk") });
+  }
+  if (has("allergy")) {
+    return recommendations(ctx).allergy.map((r) => `${r.icon} ${r.title} — ${r.detail}`).join("  ");
+  }
+  if (has("wind")) {
+    return l.fmt("a.wind", { wind: fmtSpeed(c.windSpeed, units), spd, dir: compass(c.windDirection), gust: fmtSpeed(c.windGusts, units) });
+  }
+  if (has("tomorrow") && f.daily.length > 1) {
+    const d = f.daily[1];
+    return l.fmt("a.tomorrow", { place: ctx.place.name, cond: l.condition(weatherInfo(d.weatherCode).kind), min: fmtTemp(d.tempMin, units), max: fmtTemp(d.tempMax, units), prob: d.precipitationProbability });
+  }
+  if (has("temp")) {
+    return l.fmt("a.temp", { temp: fmtTemp(c.temperature, units), place: ctx.place.name, feels: fmtTemp(c.apparentTemperature, units), cond: l.condition(weatherInfo(c.weatherCode).kind) });
+  }
+  if (has("greeting")) {
+    return l.fmt("a.greeting", { place: ctx.place.name });
+  }
+  if (has("where") || /\bin\s+[a-zà-ÿ]/.test(q)) {
+    const loc = ctx.place.country ? `${ctx.place.name}, ${ctx.place.country}` : ctx.place.name;
+    return l.fmt("a.location", { place: loc });
+  }
+  return l.fmt("a.fallback", { place: ctx.place.name });
+}
+
+/* ------------------------------- internals -------------------------------- */
+
+function rec(icon: string, title: string, detail: string): Recommendation {
+  return { icon, title, detail };
+}
+
+export function outdoorScore(ctx: CopilotContext): number {
+  const c = ctx.forecast.current;
+  const info = weatherInfo(c.weatherCode);
+  let s = 100;
+  if (info.kind === "thunder") s -= 70;
+  else if (info.kind === "rain") s -= 45;
+  else if (info.kind === "snow") s -= 40;
+  else if (info.kind === "drizzle") s -= 25;
+  else if (info.kind === "fog") s -= 20;
+  else if (info.kind === "cloudy") s -= 8;
+  const t = c.apparentTemperature;
+  if (t < -5 || t > 35) s -= 35;
+  else if (t < 3 || t > 30) s -= 18;
+  else if (t < 8 || t > 27) s -= 8;
+  if (c.windSpeed > 45) s -= 25;
+  else if (c.windSpeed > 30) s -= 12;
+  if (c.uvIndex >= 9) s -= 12;
+  return Math.max(0, Math.min(100, Math.round(s)));
+}
+
+function nextRainHour(
+  f: Forecast,
+  l: CopilotL10n,
+): { prob: number; when: string; label: string } | null {
+  const now = new Date(f.current.time).getTime();
+  for (const h of f.hourly) {
+    const t = new Date(h.time).getTime();
+    if (t < now - 3600_000) continue;
+    if (h.precipitationProbability >= 40 || [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(h.weatherCode)) {
+      return {
+        prob: Math.max(h.precipitationProbability, 40),
+        when: hourLabel(h.time, l.lang),
+        label: l.condition(weatherInfo(h.weatherCode).kind),
+      };
+    }
+    if (t > now + 14 * 3600_000) break;
+  }
+  return null;
+}
+
+function hourLabel(iso: string, lang: string): string {
+  try {
+    return new Intl.DateTimeFormat(lang, { hour: "numeric" }).format(new Date(iso));
+  } catch {
+    return new Intl.DateTimeFormat("en", { hour: "numeric" }).format(new Date(iso));
+  }
+}

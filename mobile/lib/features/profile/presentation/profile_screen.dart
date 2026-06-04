@@ -1,0 +1,217 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/l10n/app_localizations.dart';
+import '../../../core/l10n/locale_provider.dart';
+import '../../../core/providers/app_providers.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/flag.dart';
+import '../../../core/utils/units.dart';
+import '../../../core/widgets/glass_card.dart';
+import '../../analytics/presentation/analytics_screen.dart';
+import '../../air_quality/presentation/air_quality_screen.dart';
+import '../../severe/presentation/severe_screen.dart';
+import '../../weather/presentation/providers/weather_providers.dart';
+import '../../weather/presentation/widgets/city_search_sheet.dart';
+
+class ProfileScreen extends ConsumerWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final units = ref.watch(unitsProvider);
+    final recents = ref.watch(recentsProvider);
+    final locale = ref.watch(localeProvider);
+    final langName = locale == null ? l.t('set.system') : (AppLocalizations.languageNames[locale.languageCode] ?? locale.languageCode);
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 120),
+          children: [
+            Text(l.t('title.settings'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            const SizedBox(height: 16),
+            GlassCard(
+              strong: true,
+              child: Row(children: [
+                Container(
+                  width: 54,
+                  height: 54,
+                  decoration: BoxDecoration(gradient: AppColors.brandGradient, borderRadius: BorderRadius.circular(18)),
+                  child: const Icon(Icons.person_rounded, color: Colors.white, size: 28),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    const Text('SKYCAST User', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                    const SizedBox(height: 2),
+                    Text(l.t('set.allFeaturesFree'), style: const TextStyle(fontSize: 12.5, color: AppColors.accent)),
+                  ]),
+                ),
+              ]),
+            ),
+            const SizedBox(height: 18),
+            _section(l.t('set.preferences')),
+            GlassCard(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              child: Column(children: [
+                _UnitsTile(units: units, onChange: (u) => ref.read(unitsProvider.notifier).set(u)),
+                _divider(),
+                _tile(Icons.translate_rounded, l.t('set.language'), trailing: langName, onTap: () => _pickLanguage(context, ref)),
+                _divider(),
+                _tile(Icons.palette_outlined, l.t('set.appearance'), trailing: l.t('set.darkLuxury')),
+                _divider(),
+                _tile(Icons.notifications_none_rounded, l.t('set.notifications'),
+                    trailing: l.t('set.smartAlerts'), onTap: () => _enableNotifications(context, ref)),
+                _divider(),
+                _tile(Icons.location_on_outlined, l.t('set.savedLocations'), trailing: '${recents.length}', onTap: () => showCitySearch(context)),
+              ]),
+            ),
+            const SizedBox(height: 18),
+            _section(l.t('sec.centers')),
+            GlassCard(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              child: Column(children: [
+                _tile(Icons.bar_chart_rounded, l.t('title.analytics'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AnalyticsScreen()))),
+                _divider(),
+                _tile(Icons.eco_rounded, l.t('title.airQuality'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AirQualityScreen()))),
+                _divider(),
+                _tile(Icons.warning_amber_rounded, l.t('title.severe'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SevereScreen()))),
+              ]),
+            ),
+            const SizedBox(height: 18),
+            _section(l.t('sec.about')),
+            GlassCard(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              child: Column(children: [
+                _tile(Icons.info_outline_rounded, l.t('set.about'), trailing: 'v1.0.0'),
+              ]),
+            ),
+            const SizedBox(height: 18),
+            Center(
+              child: Text('SKYCAST · Weather Intelligence\nData by Open-Meteo · MET Norway · RainViewer',
+                  textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: AppColors.inkDim.withValues(alpha: 0.8), height: 1.5)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Asks the OS for notification permission (Android 13+/iOS). On platforms
+  /// or builds without delivery (web, or the no-op service), this is a safe
+  /// no-op that reports "off". Wired to the previously-inert Notifications tile.
+  Future<void> _enableNotifications(BuildContext context, WidgetRef ref) async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final granted = await ref.read(notificationServiceProvider).requestPermission();
+    if (!context.mounted) return;
+    messenger.showSnackBar(SnackBar(
+      content: Text(granted ? l.t('set.smartAlerts') : l.t('set.notifications')),
+      behavior: SnackBarBehavior.floating,
+    ));
+  }
+
+  void _pickLanguage(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final current = ref.read(localeProvider)?.languageCode;
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => GlassCard(
+        strong: true,
+        radius: 28,
+        padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
+            const SizedBox(height: 10),
+            Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: SectionLabel(l.t('set.language'))),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  _langOption(context, ref, null, l.t('set.system'), current == null),
+                  ...AppLocalizations.supportedCodes.map((c) =>
+                      _langOption(context, ref, c, AppLocalizations.languageNames[c]!, current == c)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _langOption(BuildContext context, WidgetRef ref, String? code, String name, bool active) {
+    final flag = code == null ? '🌐' : flagEmoji(AppLocalizations.languageCountry[code] ?? '');
+    return ListTile(
+      onTap: () {
+        ref.read(localeProvider.notifier).setLanguage(code);
+        Navigator.of(context).pop();
+      },
+      leading: Text(flag, style: const TextStyle(fontSize: 22)),
+      title: Text(name, style: TextStyle(fontSize: 15, color: AppColors.ink, fontWeight: active ? FontWeight.w700 : FontWeight.w400)),
+      trailing: active ? const Icon(Icons.check_rounded, color: AppColors.primary) : null,
+    );
+  }
+
+  Widget _section(String t) => Padding(padding: const EdgeInsetsDirectional.only(start: 6, bottom: 10), child: SectionLabel(t));
+
+  Widget _divider() => const Divider(color: AppColors.border, height: 1, indent: 56);
+
+  Widget _tile(IconData icon, String title, {String? trailing, VoidCallback? onTap}) => ListTile(
+        onTap: onTap,
+        leading: Icon(icon, color: AppColors.inkSoft, size: 22),
+        title: Text(title, style: const TextStyle(fontSize: 14.5, color: AppColors.ink)),
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (trailing != null) Text(trailing, style: const TextStyle(fontSize: 12.5, color: AppColors.inkDim)),
+          const SizedBox(width: 4),
+          Builder(
+            builder: (context) => Icon(
+              Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+              color: AppColors.inkDim,
+              size: 20,
+            ),
+          ),
+        ]),
+      );
+}
+
+class _UnitsTile extends StatelessWidget {
+  final UnitSystem units;
+  final ValueChanged<UnitSystem> onChange;
+  const _UnitsTile({required this.units, required this.onChange});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: const Icon(Icons.straighten_rounded, color: AppColors.inkSoft, size: 22),
+      title: Text(context.l10n.t('set.units'), style: const TextStyle(fontSize: 14.5, color: AppColors.ink)),
+      trailing: Container(
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(10)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          _seg('°C', units == UnitSystem.metric, () => onChange(UnitSystem.metric)),
+          _seg('°F', units == UnitSystem.imperial, () => onChange(UnitSystem.imperial)),
+        ]),
+      ),
+    );
+  }
+
+  Widget _seg(String label, bool active, VoidCallback onTap) => GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          decoration: BoxDecoration(color: active ? AppColors.primary : Colors.transparent, borderRadius: BorderRadius.circular(8)),
+          child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: active ? Colors.white : AppColors.inkDim)),
+        ),
+      );
+}

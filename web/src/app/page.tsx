@@ -1,0 +1,48 @@
+import { CurrentHero } from "@/components/dashboard/CurrentHero";
+import { HourlyStrip } from "@/components/dashboard/HourlyStrip";
+import { TenDay } from "@/components/dashboard/TenDay";
+import {
+  AirQualityCard,
+  HumidityCard,
+  SunriseSunsetCard,
+  UvCard,
+  WindCard,
+} from "@/components/dashboard/Metrics";
+import { AlertsCard } from "@/components/dashboard/AlertsCard";
+import { StatsChart } from "@/components/dashboard/StatsChart";
+import { AiCard } from "@/components/dashboard/AiCard";
+import { TravelCard } from "@/components/dashboard/TravelCard";
+
+export default function DashboardPage() {
+  return (
+    <div className="grid gap-4 pb-6 xl:grid-cols-3">
+      {/* Main column */}
+      <div className="grid content-start gap-4 xl:col-span-2">
+        <CurrentHero />
+        <HourlyStrip />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TenDay />
+          <div className="grid content-start gap-4">
+            <div className="grid grid-cols-2 gap-4">
+              <AirQualityCard />
+              <UvCard />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <WindCard />
+              <HumidityCard />
+            </div>
+          </div>
+        </div>
+        <StatsChart />
+      </div>
+
+      {/* Sidebar column */}
+      <div className="grid content-start gap-4">
+        <AlertsCard />
+        <AiCard />
+        <SunriseSunsetCard />
+        <TravelCard />
+      </div>
+    </div>
+  );
+}

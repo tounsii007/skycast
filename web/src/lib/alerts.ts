@@ -1,0 +1,99 @@
+import type { AirQuality, Forecast } from "./types";
+import { weatherKind } from "./weather-codes";
+import { EXTRA } from "./i18n-extra";
+
+export type Severity = "advisory" | "watch" | "warning";
+
+export interface WeatherAlert {
+  id: string;
+  severity: Severity;
+  icon: string;
+  title: string;
+  detail: string;
+}
+
+const SEV_RANK: Record<Severity, number> = { warning: 3, watch: 2, advisory: 1 };
+
+export const severityColor: Record<Severity, string> = {
+  warning: "#ff5d6c",
+  watch: "#ff9f43",
+  advisory: "#ffd24c",
+};
+
+/** Localized alert string, falling back to English, with {placeholder} filling. */
+function tr(lang: string, key: string, vars: Record<string, string | number> = {}): string {
+  let s = EXTRA[lang]?.[key] ?? EXTRA.en[key] ?? key;
+  for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
+  return s;
+}
+
+export function deriveAlerts(f: Forecast, air?: AirQuality | null, lang = "en"): WeatherAlert[] {
+  const out: WeatherAlert[] = [];
+  const now = new Date(f.current.time).getTime();
+
+  const stormSoon = f.hourly.some((h) => {
+    const t = new Date(h.time).getTime();
+    return t >= now && t <= now + 12 * 3600_000 && weatherKind(h.weatherCode) === "thunder";
+  });
+  if (stormSoon) {
+    out.push({
+      id: "storm", severity: "warning", icon: "⛈️",
+      title: tr(lang, "alert.storm.t"),
+      detail: tr(lang, "alert.storm.d"),
+    });
+  }
+
+  const today = f.daily[0];
+  if (today && today.precipitationSum >= 25) {
+    out.push({
+      id: "flood", severity: "watch", icon: "🌊",
+      title: tr(lang, "alert.flood.t"),
+      detail: tr(lang, "alert.flood.d", { mm: today.precipitationSum.toFixed(0) }),
+    });
+  }
+
+  const maxGust = Math.max(f.current.windGusts, today?.windSpeedMax ?? 0);
+  if (maxGust >= 60) {
+    out.push({
+      id: "wind", severity: maxGust >= 90 ? "warning" : "watch", icon: "💨",
+      title: tr(lang, "alert.wind.t"),
+      detail: tr(lang, "alert.wind.d", { gust: maxGust.toFixed(0) }),
+    });
+  }
+
+  const hotDay = f.daily.slice(0, 3).find((d) => d.tempMax >= 35);
+  if (hotDay) {
+    out.push({
+      id: "heat", severity: hotDay.tempMax >= 40 ? "warning" : "watch", icon: "🔥",
+      title: tr(lang, "alert.heat.t"),
+      detail: tr(lang, "alert.heat.d", { temp: hotDay.tempMax.toFixed(0) }),
+    });
+  }
+
+  const coldDay = f.daily.slice(0, 3).find((d) => d.tempMin <= -12);
+  if (coldDay) {
+    out.push({
+      id: "cold", severity: "watch", icon: "🥶",
+      title: tr(lang, "alert.cold.t"),
+      detail: tr(lang, "alert.cold.d", { temp: coldDay.tempMin.toFixed(0) }),
+    });
+  }
+
+  if (f.current.uvIndex >= 8) {
+    out.push({
+      id: "uv", severity: "advisory", icon: "☀️",
+      title: tr(lang, "alert.uv.t"),
+      detail: tr(lang, "alert.uv.d", { uv: f.current.uvIndex.toFixed(0) }),
+    });
+  }
+
+  if (air && air.aqi >= 150) {
+    out.push({
+      id: "air", severity: air.aqi >= 200 ? "warning" : "advisory", icon: "😷",
+      title: tr(lang, "alert.air.t"),
+      detail: tr(lang, "alert.air.d", { aqi: Math.round(air.aqi) }),
+    });
+  }
+
+  return out.sort((a, b) => SEV_RANK[b.severity] - SEV_RANK[a.severity]);
+}

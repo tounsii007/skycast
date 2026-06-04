@@ -1,0 +1,133 @@
+import 'dart:ui';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../core/l10n/app_localizations.dart';
+import '../core/theme/app_colors.dart';
+import '../features/home/presentation/home_screen.dart';
+import '../features/radar/presentation/radar_screen.dart';
+import '../features/ai/presentation/ai_screen.dart';
+import '../features/explore/presentation/explore_screen.dart';
+import '../features/profile/presentation/profile_screen.dart';
+import '../features/weather/presentation/providers/weather_providers.dart';
+import 'nav_provider.dart';
+
+class MainShell extends ConsumerStatefulWidget {
+  const MainShell({super.key});
+
+  @override
+  ConsumerState<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends ConsumerState<MainShell> {
+  static const _screens = [
+    HomeScreen(),
+    RadarScreen(),
+    AiScreen(),
+    ExploreScreen(),
+    ProfileScreen(),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    // On open: detect the precise current location and show its weather.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final lang = Localizations.localeOf(context).languageCode;
+      ref.read(selectedPlaceProvider.notifier).autoLocate(lang);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final index = ref.watch(navIndexProvider);
+    return Scaffold(
+      extendBody: true,
+      backgroundColor: AppColors.background,
+      body: IndexedStack(index: index, children: _screens),
+      bottomNavigationBar: const _GlassNavBar(),
+    );
+  }
+}
+
+class _NavItem {
+  final IconData icon;
+  final String label;
+  const _NavItem(this.icon, this.label);
+}
+
+class _GlassNavBar extends ConsumerWidget {
+  const _GlassNavBar();
+
+  static const _items = [
+    _NavItem(Icons.home_rounded, 'nav.home'),
+    _NavItem(Icons.radar_rounded, 'nav.radar'),
+    _NavItem(Icons.auto_awesome_rounded, 'nav.ai'),
+    _NavItem(Icons.explore_rounded, 'nav.explore'),
+    _NavItem(Icons.person_rounded, 'nav.profile'),
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final index = ref.watch(navIndexProvider);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(26),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+          child: Container(
+            height: 68,
+            decoration: BoxDecoration(
+              color: AppColors.surface.withValues(alpha: 0.72),
+              borderRadius: BorderRadius.circular(26),
+              border: Border.all(color: AppColors.border),
+              boxShadow: const [BoxShadow(color: Color(0x66020610), blurRadius: 30, offset: Offset(0, 12))],
+            ),
+            child: Row(
+              children: List.generate(_items.length, (i) {
+                final item = _items[i];
+                final active = index == i;
+                final isCenter = i == 2;
+                return Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => ref.read(navIndexProvider.notifier).set(i),
+                    child: isCenter
+                        ? _centerItem(active)
+                        : Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(item.icon, size: 23, color: active ? AppColors.primary : AppColors.inkDim),
+                              const SizedBox(height: 3),
+                              Text(context.l10n.t(item.label), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: active ? AppColors.primary : AppColors.inkDim)),
+                            ],
+                          ),
+                  ),
+                );
+              }),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _centerItem(bool active) {
+    return Center(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        width: 50,
+        height: 50,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: AppColors.brandGradient,
+          boxShadow: [
+            BoxShadow(color: AppColors.primary.withValues(alpha: active ? 0.6 : 0.3), blurRadius: active ? 22 : 12, spreadRadius: 1),
+          ],
+        ),
+        child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 24),
+      ),
+    );
+  }
+}

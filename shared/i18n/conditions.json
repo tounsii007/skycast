@@ -1,0 +1,292 @@
+{
+  "en": {
+    "clear": "Clear",
+    "partly": "Partly cloudy",
+    "cloudy": "Cloudy",
+    "fog": "Fog",
+    "drizzle": "Drizzle",
+    "rain": "Rain",
+    "snow": "Snow",
+    "thunder": "Thunderstorm"
+  },
+  "de": {
+    "clear": "Klar",
+    "partly": "Teils bewölkt",
+    "cloudy": "Bewölkt",
+    "fog": "Nebel",
+    "drizzle": "Nieselregen",
+    "rain": "Regen",
+    "snow": "Schnee",
+    "thunder": "Gewitter"
+  },
+  "fr": {
+    "clear": "Dégagé",
+    "partly": "Partiellement nuageux",
+    "cloudy": "Nuageux",
+    "fog": "Brouillard",
+    "drizzle": "Bruine",
+    "rain": "Pluie",
+    "snow": "Neige",
+    "thunder": "Orage"
+  },
+  "es": {
+    "clear": "Despejado",
+    "partly": "Parcialmente nublado",
+    "cloudy": "Nublado",
+    "fog": "Niebla",
+    "drizzle": "Llovizna",
+    "rain": "Lluvia",
+    "snow": "Nieve",
+    "thunder": "Tormenta"
+  },
+  "it": {
+    "clear": "Sereno",
+    "partly": "Parzialmente nuvoloso",
+    "cloudy": "Nuvoloso",
+    "fog": "Nebbia",
+    "drizzle": "Pioggerella",
+    "rain": "Pioggia",
+    "snow": "Neve",
+    "thunder": "Temporale"
+  },
+  "pt": {
+    "clear": "Céu limpo",
+    "partly": "Parcialmente nublado",
+    "cloudy": "Nublado",
+    "fog": "Nevoeiro",
+    "drizzle": "Chuvisco",
+    "rain": "Chuva",
+    "snow": "Neve",
+    "thunder": "Trovoada"
+  },
+  "nl": {
+    "clear": "Helder",
+    "partly": "Half bewolkt",
+    "cloudy": "Bewolkt",
+    "fog": "Mist",
+    "drizzle": "Motregen",
+    "rain": "Regen",
+    "snow": "Sneeuw",
+    "thunder": "Onweer"
+  },
+  "pl": {
+    "clear": "Bezchmurnie",
+    "partly": "Częściowe zachmurzenie",
+    "cloudy": "Pochmurno",
+    "fog": "Mgła",
+    "drizzle": "Mżawka",
+    "rain": "Deszcz",
+    "snow": "Śnieg",
+    "thunder": "Burza"
+  },
+  "ru": {
+    "clear": "Ясно",
+    "partly": "Переменная облачность",
+    "cloudy": "Облачно",
+    "fog": "Туман",
+    "drizzle": "Морось",
+    "rain": "Дождь",
+    "snow": "Снег",
+    "thunder": "Гроза"
+  },
+  "uk": {
+    "clear": "Ясно",
+    "partly": "Мінлива хмарність",
+    "cloudy": "Хмарно",
+    "fog": "Туман",
+    "drizzle": "Мряка",
+    "rain": "Дощ",
+    "snow": "Сніг",
+    "thunder": "Гроза"
+  },
+  "ro": {
+    "clear": "Senin",
+    "partly": "Parțial înnorat",
+    "cloudy": "Înnorat",
+    "fog": "Ceață",
+    "drizzle": "Burniță",
+    "rain": "Ploaie",
+    "snow": "Ninsoare",
+    "thunder": "Furtună"
+  },
+  "el": {
+    "clear": "Αίθριος",
+    "partly": "Μερική συννεφιά",
+    "cloudy": "Συννεφιά",
+    "fog": "Ομίχλη",
+    "drizzle": "Ψιχάλα",
+    "rain": "Βροχή",
+    "snow": "Χιόνι",
+    "thunder": "Καταιγίδα"
+  },
+  "cs": {
+    "clear": "Jasno",
+    "partly": "Polojasno",
+    "cloudy": "Zataženo",
+    "fog": "Mlha",
+    "drizzle": "Mrholení",
+    "rain": "Déšť",
+    "snow": "Sníh",
+    "thunder": "Bouřka"
+  },
+  "sk": {
+    "clear": "Jasno",
+    "partly": "Polojasno",
+    "cloudy": "Zamračené",
+    "fog": "Hmla",
+    "drizzle": "Mrholenie",
+    "rain": "Dážď",
+    "snow": "Sneh",
+    "thunder": "Búrka"
+  },
+  "hu": {
+    "clear": "Derült",
+    "partly": "Részben felhős",
+    "cloudy": "Felhős",
+    "fog": "Köd",
+    "drizzle": "Szitálás",
+    "rain": "Eső",
+    "snow": "Hó",
+    "thunder": "Zivatar"
+  },
+  "sv": {
+    "clear": "Klart",
+    "partly": "Halvklart",
+    "cloudy": "Molnigt",
+    "fog": "Dimma",
+    "drizzle": "Duggregn",
+    "rain": "Regn",
+    "snow": "Snö",
+    "thunder": "Åska"
+  },
+  "da": {
+    "clear": "Klart",
+    "partly": "Delvist skyet",
+    "cloudy": "Skyet",
+    "fog": "Tåge",
+    "drizzle": "Støvregn",
+    "rain": "Regn",
+    "snow": "Sne",
+    "thunder": "Tordenvejr"
+  },
+  "fi": {
+    "clear": "Selkeää",
+    "partly": "Puolipilvistä",
+    "cloudy": "Pilvistä",
+    "fog": "Sumua",
+    "drizzle": "Tihkusadetta",
+    "rain": "Sade",
+    "snow": "Lumi",
+    "thunder": "Ukkonen"
+  },
+  "nb": {
+    "clear": "Klart",
+    "partly": "Delvis skyet",
+    "cloudy": "Skyet",
+    "fog": "Tåke",
+    "drizzle": "Yr",
+    "rain": "Regn",
+    "snow": "Snø",
+    "thunder": "Tordenvær"
+  },
+  "bg": {
+    "clear": "Ясно",
+    "partly": "Променлива облачност",
+    "cloudy": "Облачно",
+    "fog": "Мъгла",
+    "drizzle": "Ръмеж",
+    "rain": "Дъжд",
+    "snow": "Сняг",
+    "thunder": "Гръмотевична буря"
+  },
+  "hr": {
+    "clear": "Vedro",
+    "partly": "Djelomično oblačno",
+    "cloudy": "Oblačno",
+    "fog": "Magla",
+    "drizzle": "Rosulja",
+    "rain": "Kiša",
+    "snow": "Snijeg",
+    "thunder": "Grmljavina"
+  },
+  "sl": {
+    "clear": "Jasno",
+    "partly": "Delno oblačno",
+    "cloudy": "Oblačno",
+    "fog": "Megla",
+    "drizzle": "Rosenje",
+    "rain": "Dež",
+    "snow": "Sneg",
+    "thunder": "Nevihta"
+  },
+  "lt": {
+    "clear": "Giedra",
+    "partly": "Mažai debesuota",
+    "cloudy": "Debesuota",
+    "fog": "Rūkas",
+    "drizzle": "Dulksna",
+    "rain": "Lietus",
+    "snow": "Sniegas",
+    "thunder": "Perkūnija"
+  },
+  "lv": {
+    "clear": "Skaidrs",
+    "partly": "Daļēji mākoņains",
+    "cloudy": "Mākoņains",
+    "fog": "Migla",
+    "drizzle": "Smidzināšana",
+    "rain": "Lietus",
+    "snow": "Sniegs",
+    "thunder": "Pērkona negaiss"
+  },
+  "et": {
+    "clear": "Selge",
+    "partly": "Vahelduv pilvisus",
+    "cloudy": "Pilvine",
+    "fog": "Udu",
+    "drizzle": "Uduvihm",
+    "rain": "Vihm",
+    "snow": "Lumi",
+    "thunder": "Äike"
+  },
+  "ca": {
+    "clear": "Serè",
+    "partly": "Parcialment ennuvolat",
+    "cloudy": "Ennuvolat",
+    "fog": "Boira",
+    "drizzle": "Plugim",
+    "rain": "Pluja",
+    "snow": "Neu",
+    "thunder": "Tempesta"
+  },
+  "is": {
+    "clear": "Heiðskírt",
+    "partly": "Skýjað með köflum",
+    "cloudy": "Skýjað",
+    "fog": "Þoka",
+    "drizzle": "Súld",
+    "rain": "Rigning",
+    "snow": "Snjór",
+    "thunder": "Þrumuveður"
+  },
+  "tr": {
+    "clear": "Açık",
+    "partly": "Parçalı bulutlu",
+    "cloudy": "Bulutlu",
+    "fog": "Sis",
+    "drizzle": "Çiseleme",
+    "rain": "Yağmur",
+    "snow": "Kar",
+    "thunder": "Gök gürültülü fırtına"
+  },
+  "ar": {
+    "clear": "صافٍ",
+    "partly": "غائم جزئيًا",
+    "cloudy": "غائم",
+    "fog": "ضباب",
+    "drizzle": "رذاذ",
+    "rain": "مطر",
+    "snow": "ثلج",
+    "thunder": "عاصفة رعدية"
+  }
+}

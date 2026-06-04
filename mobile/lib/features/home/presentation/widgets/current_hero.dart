@@ -1,0 +1,187 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:intl/intl.dart';
+import '../../../../core/l10n/app_localizations.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/units.dart';
+import '../../../../core/utils/weather_codes.dart';
+import '../../../../core/widgets/animated_weather_icon.dart';
+import '../../../../core/widgets/glass_card.dart';
+import '../../../weather/domain/entities/weather_entities.dart';
+
+class CurrentHero extends StatelessWidget {
+  final Forecast forecast;
+  final GeoPlace place;
+  final UnitSystem units;
+  const CurrentHero({
+    super.key,
+    required this.forecast,
+    required this.place,
+    required this.units,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = forecast.current;
+    final info = weatherInfo(c.weatherCode);
+    final today = forecast.daily.isNotEmpty ? forecast.daily.first : null;
+
+    return GlassCard(
+      strong: true,
+      padding: const EdgeInsets.fromLTRB(22, 20, 22, 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      place.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      place.subtitle,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppColors.inkSoft,
+                      ),
+                    ),
+                    Text(
+                      '${DateFormat.MMMMEEEEd().format(c.time)} · ${DateFormat.jm().format(c.time)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.inkDim,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              AnimatedWeatherIcon(
+                    code: c.weatherCode,
+                    isDay: c.isDay,
+                    temperature: c.temperature,
+                    windSpeed: c.windSpeed,
+                    size: 70,
+                    glow: true,
+                    semanticLabel: localizedCondition(
+                      info.kind,
+                      context.l10n.code,
+                    ),
+                  )
+                  .animate(onPlay: (ctrl) => ctrl.repeat(reverse: true))
+                  .moveY(
+                    begin: -4,
+                    end: 6,
+                    duration: 3.seconds,
+                    curve: Curves.easeInOut,
+                  ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                fmtTemp(c.temperature, units, deg: false),
+                style: const TextStyle(
+                  fontSize: 86,
+                  fontWeight: FontWeight.w200,
+                  height: 0.95,
+                  color: AppColors.ink,
+                  letterSpacing: -3,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(top: 14, start: 2),
+                child: Text(
+                  tempUnit(units),
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w300,
+                    color: AppColors.inkSoft,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        localizedCondition(info.kind, context.l10n.code),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.ink,
+                        ),
+                      ),
+                      Text(
+                        '${context.l10n.t('lbl.feelsLike')} ${fmtTemp(c.apparentTemperature, units)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: AppColors.inkSoft,
+                        ),
+                      ),
+                      if (today != null) ...[
+                        const SizedBox(height: 2),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.arrow_upward_rounded,
+                              size: 14,
+                              color: AppColors.hot,
+                            ),
+                            Text(
+                              fmtTemp(today.tempMax, units),
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: AppColors.inkSoft,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            const Icon(
+                              Icons.arrow_downward_rounded,
+                              size: 14,
+                              color: AppColors.cold,
+                            ),
+                            Text(
+                              fmtTemp(today.tempMin, units),
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: AppColors.inkSoft,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ).animate().fadeIn(duration: 450.ms).moveY(begin: 10, end: 0);
+  }
+}

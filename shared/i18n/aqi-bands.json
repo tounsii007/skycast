@@ -1,0 +1,243 @@
+{
+  "thresholds": [
+    50,
+    100,
+    150,
+    200,
+    300
+  ],
+  "labels": {
+    "en": [
+      "Good",
+      "Moderate",
+      "Unhealthy (sens.)",
+      "Unhealthy",
+      "Very unhealthy",
+      "Hazardous"
+    ],
+    "de": [
+      "Gut",
+      "Mäßig",
+      "Ungesund (empf.)",
+      "Ungesund",
+      "Sehr ungesund",
+      "Gefährlich"
+    ],
+    "fr": [
+      "Bonne",
+      "Modérée",
+      "Malsaine (sens.)",
+      "Malsaine",
+      "Très malsaine",
+      "Dangereuse"
+    ],
+    "es": [
+      "Buena",
+      "Moderada",
+      "Insalubre (sens.)",
+      "Insalubre",
+      "Muy insalubre",
+      "Peligrosa"
+    ],
+    "it": [
+      "Buona",
+      "Moderata",
+      "Malsana (sens.)",
+      "Malsana",
+      "Molto malsana",
+      "Pericolosa"
+    ],
+    "pt": [
+      "Boa",
+      "Moderada",
+      "Insalubre (sens.)",
+      "Insalubre",
+      "Muito insalubre",
+      "Perigosa"
+    ],
+    "nl": [
+      "Goed",
+      "Matig",
+      "Ongezond (gev.)",
+      "Ongezond",
+      "Zeer ongezond",
+      "Gevaarlijk"
+    ],
+    "pl": [
+      "Dobra",
+      "Umiarkowana",
+      "Niezdrowa (wraż.)",
+      "Niezdrowa",
+      "Bardzo niezdrowa",
+      "Niebezpieczna"
+    ],
+    "ru": [
+      "Хорошее",
+      "Умеренное",
+      "Вредно (чувств.)",
+      "Вредно",
+      "Очень вредно",
+      "Опасно"
+    ],
+    "uk": [
+      "Добре",
+      "Помірне",
+      "Шкідливо (чутл.)",
+      "Шкідливо",
+      "Дуже шкідливо",
+      "Небезпечно"
+    ],
+    "ro": [
+      "Bună",
+      "Moderată",
+      "Nesănătoasă (sens.)",
+      "Nesănătoasă",
+      "Foarte nesănătoasă",
+      "Periculoasă"
+    ],
+    "el": [
+      "Καλή",
+      "Μέτρια",
+      "Ανθυγιεινή (ευαίσθ.)",
+      "Ανθυγιεινή",
+      "Πολύ ανθυγιεινή",
+      "Επικίνδυνη"
+    ],
+    "cs": [
+      "Dobrá",
+      "Mírná",
+      "Nezdravá (citl.)",
+      "Nezdravá",
+      "Velmi nezdravá",
+      "Nebezpečná"
+    ],
+    "sk": [
+      "Dobrá",
+      "Mierna",
+      "Nezdravá (citl.)",
+      "Nezdravá",
+      "Veľmi nezdravá",
+      "Nebezpečná"
+    ],
+    "hu": [
+      "Jó",
+      "Mérsékelt",
+      "Egészségtelen (érz.)",
+      "Egészségtelen",
+      "Nagyon egészségtelen",
+      "Veszélyes"
+    ],
+    "sv": [
+      "God",
+      "Måttlig",
+      "Ohälsosam (känsl.)",
+      "Ohälsosam",
+      "Mycket ohälsosam",
+      "Farlig"
+    ],
+    "da": [
+      "God",
+      "Moderat",
+      "Usund (føls.)",
+      "Usund",
+      "Meget usund",
+      "Farlig"
+    ],
+    "fi": [
+      "Hyvä",
+      "Kohtalainen",
+      "Epäterveellinen (herkät)",
+      "Epäterveellinen",
+      "Hyvin epäterveellinen",
+      "Vaarallinen"
+    ],
+    "nb": [
+      "God",
+      "Moderat",
+      "Usunn (føls.)",
+      "Usunn",
+      "Svært usunn",
+      "Farlig"
+    ],
+    "bg": [
+      "Добро",
+      "Умерено",
+      "Нездравословно (чувств.)",
+      "Нездравословно",
+      "Много нездравословно",
+      "Опасно"
+    ],
+    "hr": [
+      "Dobra",
+      "Umjerena",
+      "Nezdrava (osjetlj.)",
+      "Nezdrava",
+      "Vrlo nezdrava",
+      "Opasna"
+    ],
+    "sl": [
+      "Dobra",
+      "Zmerna",
+      "Nezdrava (občutlj.)",
+      "Nezdrava",
+      "Zelo nezdrava",
+      "Nevarna"
+    ],
+    "lt": [
+      "Gera",
+      "Vidutinė",
+      "Nesveika (jautr.)",
+      "Nesveika",
+      "Labai nesveika",
+      "Pavojinga"
+    ],
+    "lv": [
+      "Laba",
+      "Mērena",
+      "Neveselīga (jutīg.)",
+      "Neveselīga",
+      "Ļoti neveselīga",
+      "Bīstama"
+    ],
+    "et": [
+      "Hea",
+      "Mõõdukas",
+      "Ebatervislik (tundl.)",
+      "Ebatervislik",
+      "Väga ebatervislik",
+      "Ohtlik"
+    ],
+    "ca": [
+      "Bona",
+      "Moderada",
+      "Insalubre (sens.)",
+      "Insalubre",
+      "Molt insalubre",
+      "Perillosa"
+    ],
+    "is": [
+      "Góð",
+      "Hófleg",
+      "Óholl (viðkv.)",
+      "Óholl",
+      "Mjög óholl",
+      "Hættuleg"
+    ],
+    "tr": [
+      "İyi",
+      "Orta",
+      "Sağlıksız (hass.)",
+      "Sağlıksız",
+      "Çok sağlıksız",
+      "Tehlikeli"
+    ],
+    "ar": [
+      "جيدة",
+      "متوسطة",
+      "غير صحية (حسّاس)",
+      "غير صحية",
+      "غير صحية جدًا",
+      "خطيرة"
+    ]
+  }
+}

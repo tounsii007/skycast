@@ -1,0 +1,95 @@
+import 'dart:math' as math;
+import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
+
+/// Three-quarter circular gauge with a colored value arc.
+class ArcGauge extends StatelessWidget {
+  final double value;
+  final double max;
+  final Color color;
+  final double size;
+  final double thickness;
+  final String label;
+  final String? sublabel;
+
+  const ArcGauge({
+    super.key,
+    required this.value,
+    required this.max,
+    required this.color,
+    required this.label,
+    this.sublabel,
+    this.size = 130,
+    this.thickness = 10,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size,
+      height: size,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: (value / max).clamp(0, 1)),
+        duration: const Duration(milliseconds: 900),
+        curve: Curves.easeOutCubic,
+        builder: (_, frac, _) => CustomPaint(
+          painter: _GaugePainter(frac, color, thickness),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(label, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w600, color: AppColors.ink, height: 1)),
+                if (sublabel != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Text(sublabel!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color)),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GaugePainter extends CustomPainter {
+  final double frac;
+  final Color color;
+  final double thickness;
+  _GaugePainter(this.frac, this.color, this.thickness);
+
+  static const _sweep = 270 * math.pi / 180;
+  static const _start = 135 * math.pi / 180;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Rect.fromLTWH(
+      thickness / 2,
+      thickness / 2,
+      size.width - thickness,
+      size.height - thickness,
+    );
+    final track = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = thickness
+      ..strokeCap = StrokeCap.round
+      ..color = AppColors.border;
+    canvas.drawArc(rect, _start, _sweep, false, track);
+
+    final arc = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = thickness
+      ..strokeCap = StrokeCap.round
+      ..shader = SweepGradient(
+        startAngle: _start,
+        endAngle: _start + _sweep,
+        colors: [color.withValues(alpha: 0.5), color],
+        transform: const GradientRotation(_start),
+      ).createShader(rect);
+    canvas.drawArc(rect, _start, _sweep * frac, false, arc);
+  }
+
+  @override
+  bool shouldRepaint(_GaugePainter old) => old.frac != frac || old.color != color;
+}
