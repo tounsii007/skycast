@@ -50,8 +50,8 @@ export function CurrentHero() {
     <GlassCard strong className="overflow-hidden" padded={false}>
       <div className="relative p-6 sm:p-7">
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 10 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.5 }}
           className="flex items-start justify-between gap-4"
         >
@@ -79,8 +79,8 @@ export function CurrentHero() {
 
         <div className="mt-2 flex flex-wrap items-end gap-x-6 gap-y-2">
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ scale: 0.97 }}
+            animate={{ scale: 1 }}
             transition={{ duration: 0.5, delay: 0.05 }}
             className="flex items-start"
           >

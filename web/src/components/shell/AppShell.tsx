@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -48,7 +49,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <WeatherBackground kind={kind} isDay={isDay} />
       <div className="mx-auto flex min-h-screen w-full max-w-[1640px]">
         <Sidebar onOpenSearch={() => setSearchOpen(true)} />
@@ -80,6 +81,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       </nav>
 
       <CommandSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
-    </>
+    </MotionConfig>
   );
 }
