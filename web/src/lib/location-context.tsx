@@ -11,6 +11,7 @@ import {
 } from "react";
 import type { GeoPlace, UnitSystem } from "./types";
 import { reverseLocalizePlace } from "./geo-relocalize";
+import { detectIpLocation } from "./geo-ip";
 import { useLocale } from "./i18n";
 
 const DEFAULT_PLACE: GeoPlace = {
@@ -46,9 +47,12 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   const [units, setUnitsState] = useState<UnitSystem>("metric");
   const [recents, setRecents] = useState<GeoPlace[]>([]);
   const { code } = useLocale();
-  const relocalizedFor = useRef<string | null>(null);
+  const relocalizedKey = useRef<string>("");
 
-  // Hydrate from localStorage once on mount, then auto-detect the current city.
+  // Hydrate from localStorage on mount, then auto-detect the current location:
+  // an instant, prompt-free IP lookup shows the real city immediately (so the
+  // San Francisco default never lingers), and precise device geolocation
+  // refines it — and wins — if the user grants permission.
   useEffect(() => {
     try {
       const p = localStorage.getItem(PLACE_KEY);
@@ -60,7 +64,75 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore corrupt storage */
     }
-    detectCurrentLocation();
+
+    const ctrl = new AbortController();
+    let cancelled = false;
+    // Local to this effect run (StrictMode-safe): once precise device
+    // geolocation lands, the coarse IP result must not overwrite it.
+    let preciseWon = false;
+    // Persist the detected place, but don't push it into "recents" — those are
+    // the user's explicit searches.
+    const apply = (p: GeoPlace) => {
+      if (cancelled) return;
+      setPlaceState(p);
+      try {
+        localStorage.setItem(PLACE_KEY, JSON.stringify(p));
+      } catch {
+        /* ignore */
+      }
+    };
+
+    // 1) Instant IP geolocation — keyless, no permission prompt.
+    detectIpLocation(ctrl.signal).then((ip) => {
+      if (ip && !preciseWon) apply(ip);
+    });
+
+    // 2) Precise device geolocation refines it if the user allows.
+    if (typeof navigator !== "undefined" && navigator.geolocation) {
+      const lang = (navigator.language || "en").split("-")[0];
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          preciseWon = true;
+          const { latitude, longitude } = pos.coords;
+          let name = "Current location";
+          let country = "";
+          let cc = "";
+          let admin1: string | undefined;
+          try {
+            const res = await fetch(
+              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=${lang}`,
+              { signal: ctrl.signal },
+            );
+            const j = await res.json();
+            name = j.city || j.locality || j.principalSubdivision || name;
+            admin1 = j.principalSubdivision || undefined;
+            country = j.countryName || "";
+            cc = j.countryCode || "";
+          } catch {
+            /* keep the coarse name */
+          }
+          apply({
+            id: Math.round(latitude * 1000 + longitude),
+            name,
+            latitude,
+            longitude,
+            country,
+            countryCode: cc,
+            admin1,
+            timezone: "auto",
+          });
+        },
+        () => {
+          /* denied / unavailable — the IP result (or default) stands */
+        },
+        { enableHighAccuracy: true, timeout: 8000 },
+      );
+    }
+
+    return () => {
+      cancelled = true;
+      ctrl.abort();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -70,8 +142,9 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   // script; id and coordinates are preserved so the forecast never re-fetches.
   // Idempotent per language.
   useEffect(() => {
-    if (!code || relocalizedFor.current === code) return;
-    relocalizedFor.current = code;
+    const key = `${place.id}:${code}`;
+    if (!code || relocalizedKey.current === key) return;
+    relocalizedKey.current = key;
     const ctrl = new AbortController();
     let cancelled = false;
     (async () => {
@@ -80,6 +153,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
         Promise.all(recents.map((r) => reverseLocalizePlace(r, code, ctrl.signal))),
       ]);
       if (cancelled) return;
+      relocalizedKey.current = `${np.id}:${code}`;
       setPlaceState(np);
       setRecents(nr);
       try {
@@ -94,44 +168,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       ctrl.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [code]);
-
-  // On open: detect the precise current location and show its weather.
-  const detectCurrentLocation = () => {
-    if (typeof navigator === "undefined" || !navigator.geolocation) return;
-    const lang = (navigator.language || "en").split("-")[0];
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const { latitude, longitude } = pos.coords;
-        let name = "Current location";
-        let country = "";
-        let cc = "";
-        let admin1: string | undefined;
-        try {
-          const res = await fetch(
-            `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=${lang}`,
-          );
-          const j = await res.json();
-          name = j.city || j.locality || j.principalSubdivision || name;
-          admin1 = j.principalSubdivision || undefined;
-          country = j.countryName || "";
-          cc = j.countryCode || "";
-        } catch {}
-        setPlace({
-          id: Math.round(latitude * 1000 + longitude),
-          name,
-          latitude,
-          longitude,
-          country,
-          countryCode: cc,
-          admin1,
-          timezone: "auto",
-        });
-      },
-      () => {},
-      { enableHighAccuracy: true, timeout: 8000 },
-    );
-  };
+  }, [code, place.id]);
 
   const setPlace = (p: GeoPlace) => {
     setPlaceState(p);

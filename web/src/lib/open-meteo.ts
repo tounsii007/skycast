@@ -97,6 +97,11 @@ const HOURLY_VARS = [
   "wind_speed_10m",
   "uv_index",
   "visibility",
+  "apparent_temperature",
+  "relative_humidity_2m",
+  "wind_gusts_10m",
+  "precipitation",
+  "cloud_cover",
 ].join(",");
 
 const DAILY_VARS = [
@@ -157,6 +162,12 @@ export async function getForecast(
     precipitationProbability: num(d.hourly.precipitation_probability?.[i]),
     isDay: num(d.hourly.is_day?.[i]) === 1,
     windSpeed: num(d.hourly.wind_speed_10m?.[i]),
+    apparentTemperature: num(d.hourly.apparent_temperature?.[i]),
+    windGusts: num(d.hourly.wind_gusts_10m?.[i]),
+    humidity: num(d.hourly.relative_humidity_2m?.[i]),
+    precipitation: num(d.hourly.precipitation?.[i]),
+    uvIndex: num(d.hourly.uv_index?.[i]),
+    cloudCover: num(d.hourly.cloud_cover?.[i]),
   }));
 
   const days = (d.daily.time as string[]) ?? [];
@@ -196,6 +207,8 @@ export interface CurrentBrief {
   precipProbMax: number;
   tempMax: number;
   tempMin: number;
+  /** IANA timezone (from Open-Meteo `timezone=auto`) — drives each card's live local clock. */
+  timezone: string;
 }
 
 // Minimal payload for ranking many destinations at once.
@@ -222,6 +235,7 @@ export async function getCurrentBrief(
     precipProbMax: num(d.daily.precipitation_probability_max?.[0]),
     tempMax: num(d.daily.temperature_2m_max?.[0]),
     tempMin: num(d.daily.temperature_2m_min?.[0]),
+    timezone: d.timezone,
   };
 }
 
@@ -268,6 +282,36 @@ export async function getGridSample(
     windDirection: num(d.current?.wind_direction_10m),
     weatherCode: num(d.current?.weather_code),
     cloudCover: num(d.current?.cloud_cover),
+  }));
+}
+
+/* ---------------------- Batched current weather ---------------------- */
+
+export interface PointNow {
+  temperature: number;
+  weatherCode: number;
+  isDay: boolean;
+}
+
+// Current conditions for many explicit coordinates in ONE multi-coordinate
+// request (Open-Meteo returns an array, index-aligned with the inputs) — used
+// by the city weather map so N cities cost a single network round-trip.
+export async function getCurrentForCoords(
+  lats: number[],
+  lons: number[],
+  signal?: AbortSignal,
+): Promise<PointNow[]> {
+  if (!lats.length) return [];
+  const url =
+    `${FORECAST}?latitude=${lats.map((x) => x.toFixed(3)).join(",")}` +
+    `&longitude=${lons.map((x) => x.toFixed(3)).join(",")}` +
+    `&current=temperature_2m,weather_code,is_day&timezone=auto`;
+  const data = await getJSON<RawForecast | RawForecast[]>(url, signal);
+  const arr = Array.isArray(data) ? data : [data];
+  return arr.map((d) => ({
+    temperature: num(d.current?.temperature_2m),
+    weatherCode: num(d.current?.weather_code),
+    isDay: num(d.current?.is_day) === 1,
   }));
 }
 

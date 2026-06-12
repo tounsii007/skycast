@@ -10,6 +10,8 @@ export interface WeatherAlert {
   icon: string;
   title: string;
   detail: string;
+  /** Official-source tag (e.g. "Meteoalarm", "NWS"); absent for derived advisories. */
+  source?: string;
 }
 
 const SEV_RANK: Record<Severity, number> = { warning: 3, watch: 2, advisory: 1 };

@@ -61,6 +61,12 @@ function map(d: RawBackend): Forecast {
     precipitationProbability: n(h.precipitationProbability),
     isDay: h.isDay === true,
     windSpeed: n(h.windSpeed),
+    apparentTemperature: n(h.apparentTemperature),
+    windGusts: n(h.windGusts),
+    humidity: n(h.humidity),
+    precipitation: n(h.precipitation),
+    uvIndex: n(h.uvIndex),
+    cloudCover: n(h.cloudCover),
   }));
   const daily: DayPoint[] = d.daily.map((day) => ({
     date: String(day.date),

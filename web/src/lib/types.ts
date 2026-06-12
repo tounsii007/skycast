@@ -47,6 +47,12 @@ export interface HourPoint {
   precipitationProbability: number;
   isDay: boolean;
   windSpeed: number;
+  apparentTemperature: number;
+  windGusts: number;
+  humidity: number;
+  precipitation: number;
+  uvIndex: number;
+  cloudCover: number;
 }
 
 export interface DayPoint {
