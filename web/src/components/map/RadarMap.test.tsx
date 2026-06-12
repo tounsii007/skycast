@@ -101,10 +101,6 @@ vi.mock("@/lib/rainviewer", () => ({
 vi.mock("@/lib/open-meteo", () => ({
   getGridSample: vi.fn().mockResolvedValue([]),
 }));
-vi.mock("@/lib/airwatch", () => ({
-  getFlights: vi.fn().mockResolvedValue([]),
-  airwatchOnline: vi.fn().mockResolvedValue(false),
-}));
 
 // RadarMap uses useLocation (stubbed here) plus useT for localized layer/legend
 // labels, so renders are wrapped in the real <LocaleProvider> (English default,
@@ -124,10 +120,9 @@ vi.mock("@/lib/location-context", () => ({
 }));
 
 import { LocaleProvider } from "@/lib/i18n";
-import { getFlights } from "@/lib/airwatch";
 import { RadarMap } from "./RadarMap";
 
-const LAYER_LABELS = ["Precipitation", "Clouds", "Temperature", "Wind", "Flights"] as const;
+const LAYER_LABELS = ["Precipitation", "Clouds", "Temperature", "Wind", "Satellite"] as const;
 
 describe("RadarMap layer switcher", () => {
   it("renders without crashing and mounts the layer switcher buttons", () => {
@@ -156,32 +151,12 @@ describe("RadarMap layer switcher", () => {
       "true",
     );
     // And the others are not pressed initially.
-    for (const label of ["Clouds", "Temperature", "Wind", "Flights"] as const) {
+    for (const label of ["Clouds", "Temperature", "Wind", "Satellite"] as const) {
       expect(screen.getByRole("button", { name: label })).toHaveAttribute(
         "aria-pressed",
         "false",
       );
     }
-  });
-
-  it("clicking Flights selects it (aria-pressed) and shows the Live flights legend", async () => {
-    render(<RadarMap />, { wrapper: LocaleProvider });
-
-    const flights = screen.getByRole("button", { name: "Flights" });
-    expect(flights).toHaveAttribute("aria-pressed", "false");
-
-    fireEvent.click(flights);
-
-    // The clicked layer button becomes the active/pressed one...
-    expect(flights).toHaveAttribute("aria-pressed", "true");
-    // ...and Precipitation is no longer pressed.
-    expect(screen.getByRole("button", { name: "Precipitation" })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-
-    // The flights legend appears (getFlights resolves async, so await it).
-    expect(await screen.findByText("Live flights")).toBeInTheDocument();
   });
 
   it("switching from Precipitation to Temperature moves the pressed state", () => {
@@ -197,26 +172,4 @@ describe("RadarMap layer switcher", () => {
     expect(precip).toHaveAttribute("aria-pressed", "false");
   });
 
-  // airwatch-api data → UI: the live aircraft count from getFlights() must reach
-  // the flights legend. The real backend can't bind a socket in this sandbox
-  // (Spring/Tomcat) and needs an external AIRLABS key, so we drive the same code
-  // path with a sample payload through the (mocked) airwatch client.
-  it("renders the live aircraft count from airwatch flight data", async () => {
-    const sample = [
-      { icao24: "a1", latitude: 52.5, longitude: 13.4, heading: 90, altitude: 11000 },
-      { icao24: "a2", latitude: 52.4, longitude: 13.3, heading: 270, altitude: 9000 },
-      { icao24: "a3", latitude: 52.6, longitude: 13.5, heading: 180, altitude: 7000 },
-    ];
-    vi.mocked(getFlights).mockResolvedValue(sample);
-    try {
-      render(<RadarMap />, { wrapper: LocaleProvider });
-      fireEvent.click(screen.getByRole("button", { name: "Flights" }));
-      // "3 aircraft · airwatch-api" — the count flows from the client to the badge.
-      expect(
-        await screen.findByText(/3 aircraft · airwatch-api/),
-      ).toBeInTheDocument();
-    } finally {
-      vi.mocked(getFlights).mockResolvedValue([]); // restore for any later test
-    }
-  });
 });

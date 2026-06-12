@@ -16,7 +16,7 @@ export interface FieldBounds {
 
 interface Props {
   map: MLMap | null;
-  layer: "precip" | "clouds" | "temp" | "wind" | "flights";
+  layer: "precip" | "clouds" | "temp" | "wind" | "satellite";
   points: GridPoint[];
   gridN: number;
   bounds: FieldBounds | null;
@@ -249,7 +249,9 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
         let alpha: number;
         if (ly === "temp") {
           color = tempColor(p.temperature);
-          alpha = op;
+          // Lighter than the master opacity so the basemap + city labels read
+          // through the temperature tint (was a near-opaque blanket).
+          alpha = op * 0.6;
         } else {
           color = "#e2ecff";
           alpha = (p.cloudCover / 100) * op;
@@ -297,11 +299,15 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
       const el = map.getContainer();
       const w = el.clientWidth, h = el.clientHeight;
       if (!b) return;
-      // Fade previous frame to leave comet trails.
-      ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "rgba(5,7,15,0.16)";
+      // Fade the previous frame toward TRANSPARENT (not dark): destination-out
+      // lowers the alpha of existing pixels, leaving comet trails while keeping
+      // the basemap + city labels visible under the flow (was a dark veil that
+      // accumulated over the map).
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.globalAlpha = 0.12;
+      ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "source-over";
 
       const k = 0.0017 * Math.pow(2, 5 - map.getZoom()) * dtFactor;
       ctx.lineWidth = 1.35;

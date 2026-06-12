@@ -2,31 +2,36 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
-import type { Map as MLMap, Marker, GeoJSONSource } from "maplibre-gl";
+import type { Map as MLMap, Marker } from "maplibre-gl";
 import {
   CloudRain,
   Cloudy,
+  Minus,
   Pause,
-  Plane,
   Play,
+  Plus,
+  Satellite,
   Thermometer,
   Wind as WindIcon,
+  X,
 } from "lucide-react";
-import { getGridSample, type GridPoint } from "@/lib/open-meteo";
+import { getCurrentBrief, getGridSample, type CurrentBrief, type GridPoint } from "@/lib/open-meteo";
 import { getRainViewer, radarTileUrl, type RainViewerData } from "@/lib/rainviewer";
-import { getFlights } from "@/lib/airwatch";
 import { useLocation } from "@/lib/location-context";
-import { useT } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n";
+import { localizedCondition } from "@/lib/weather-codes";
+import { fmtSpeed, fmtTemp } from "@/lib/units";
+import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { WeatherCanvas, type FieldBounds } from "./WeatherCanvas";
 
-type LayerKey = "precip" | "clouds" | "temp" | "wind" | "flights";
+type LayerKey = "precip" | "clouds" | "temp" | "wind" | "satellite";
 
 const LAYERS: { key: LayerKey; labelKey: string; icon: typeof CloudRain }[] = [
   { key: "precip", labelKey: "map.layerPrecip", icon: CloudRain },
   { key: "clouds", labelKey: "map.layerClouds", icon: Cloudy },
   { key: "temp", labelKey: "map.layerTemp", icon: Thermometer },
   { key: "wind", labelKey: "map.layerWind", icon: WindIcon },
-  { key: "flights", labelKey: "map.layerFlights", icon: Plane },
+  { key: "satellite", labelKey: "map.layerSatellite", icon: Satellite },
 ];
 
 /** Trailing debounce — collapses bursts of map `moveend` into one request. */
@@ -38,44 +43,26 @@ function debounce<A extends unknown[]>(fn: (...a: A) => void, ms: number) {
   };
 }
 
-/** Draws a top-down airplane glyph (pointing north) for the flights symbol layer. */
-function planeImage(): ImageData | null {
-  if (typeof document === "undefined") return null;
-  const s = 44;
-  const cv = document.createElement("canvas");
-  cv.width = s;
-  cv.height = s;
-  const ctx = cv.getContext("2d");
-  if (!ctx) return null;
-  ctx.translate(s / 2, s / 2);
-  ctx.fillStyle = "#eaf4ff";
-  ctx.strokeStyle = "rgba(8,16,34,0.65)";
-  ctx.lineWidth = 1.4;
-  ctx.lineJoin = "round";
-  const pts: [number, number][] = [
-    [0, -17], [2.5, -7], [3, -2], [17, 5], [17, 8], [3, 4], [2.5, 11], [6, 15],
-    [6, 17.5], [0, 15.5], [-6, 17.5], [-6, 15], [-2.5, 11], [-3, 4], [-17, 8],
-    [-17, 5], [-3, -2], [-2.5, -7],
-  ];
-  ctx.beginPath();
-  pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-  return ctx.getImageData(0, 0, s, s);
-}
-
 /** Grid resolution for the sampled temp/cloud/wind fields (n×n in one request). */
 const GRID_N = 11;
 
-// Serve @2x (512px) basemap tiles only to hi-DPR screens. On a 1x display the
-// retina tiles are pure wasted decode/memory (4x pixels for the same logical
-// 256px tile), so fall back to the plain 1x tiles there.
-function cartoTiles(): string[] {
+/** Radar raster opacity — kept rich while the basemap/cities stay readable
+ * (place labels are drawn on a dedicated layer above the radar). */
+const PRECIP_OPACITY = 0.92;
+
+// Esri World Imagery — true-colour satellite basemap, the app-wide default look
+// (shared with the city map). Note the {z}/{y}/{x} order (y before x).
+function satelliteTiles(): string[] {
+  return ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"];
+}
+
+// City / place labels as a separate transparent raster, kept ON TOP of the
+// weather overlays so town names stay readable on every layer.
+function cartoLabelTiles(): string[] {
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
   const suffix = dpr >= 1.5 ? "@2x" : "";
   return ["a", "b", "c"].map(
-    (h) => `https://${h}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}${suffix}.png`,
+    (h) => `https://${h}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}${suffix}.png`,
   );
 }
 
@@ -85,21 +72,29 @@ function baseStyle() {
     sources: {
       carto: {
         type: "raster" as const,
-        tiles: cartoTiles(),
+        tiles: satelliteTiles(),
         tileSize: 256,
-        attribution: "© OpenStreetMap © CARTO · Radar: RainViewer · Data: Open-Meteo",
+        attribution: "© Esri, Maxar, Earthstar Geographics · Labels © CARTO · Radar: RainViewer · Data: Open-Meteo",
+      },
+      "carto-labels": {
+        type: "raster" as const,
+        tiles: cartoLabelTiles(),
+        tileSize: 256,
       },
     },
     layers: [
       { id: "bg", type: "background" as const, paint: { "background-color": "#05070f" } },
-      { id: "carto", type: "raster" as const, source: "carto", paint: { "raster-opacity": 0.92 } },
+      { id: "carto", type: "raster" as const, source: "carto", paint: { "raster-opacity": 1 } },
+      // Radar/field overlays are inserted *below* this labels layer (beforeId),
+      // so city names read clearly through precipitation and over the fields.
+      { id: "carto-labels", type: "raster" as const, source: "carto-labels", paint: { "raster-opacity": 0.95 } },
     ],
   };
 }
 
 export function RadarMap() {
-  const { place } = useLocation();
-  const t = useT();
+  const { place, units } = useLocation();
+  const { t, code } = useLocale();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
@@ -116,7 +111,9 @@ export function RadarMap() {
   const [sampling, setSampling] = useState(false);
   const [points, setPoints] = useState<GridPoint[]>([]);
   const [sampleBounds, setSampleBounds] = useState<FieldBounds | null>(null);
-  const [flightCount, setFlightCount] = useState<number | null>(null);
+  const [inspect, setInspect] = useState<{ lat: number; lon: number; brief: CurrentBrief | null } | null>(null);
+  const inspectMarkerRef = useRef<Marker | null>(null);
+  const inspectReqRef = useRef(0);
 
   /* ---- init map once ---- */
   useEffect(() => {
@@ -134,7 +131,8 @@ export function RadarMap() {
         attributionControl: false,
       });
       map.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");
-      map.addControl(new maplibre.NavigationControl({ showCompass: false }), "bottom-right");
+      // Default zoom buttons replaced by custom glass controls in the overlay
+      // (bottom-right collided with the radar timeline).
       mapRef.current = map;
       if (!disposed) setMapInstance(map);
 
@@ -152,12 +150,33 @@ export function RadarMap() {
       });
 
       map.on("moveend", debounce(() => sampleRef.current(), 450));
+
+      // Tap anywhere on the map to inspect that exact point's live weather.
+      map.on("click", (e) => {
+        const { lng, lat } = e.lngLat;
+        const reqId = ++inspectReqRef.current;
+        if (inspectMarkerRef.current) {
+          inspectMarkerRef.current.setLngLat([lng, lat]);
+        } else {
+          const dot = document.createElement("div");
+          dot.style.cssText =
+            "width:14px;height:14px;border-radius:50%;background:#ffd24c;box-shadow:0 0 0 3px rgba(255,210,76,0.35),0 0 10px rgba(255,210,76,0.85);border:2px solid #fff";
+          inspectMarkerRef.current = new maplibre.Marker({ element: dot }).setLngLat([lng, lat]).addTo(map);
+        }
+        setInspect({ lat, lon: lng, brief: null });
+        getCurrentBrief(lat, lng)
+          .then((b) => {
+            if (inspectReqRef.current === reqId) setInspect({ lat, lon: lng, brief: b });
+          })
+          .catch(() => {});
+      });
     })();
 
     return () => {
       disposed = true;
       mapRef.current?.remove();
       mapRef.current = null;
+      inspectMarkerRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -195,22 +214,59 @@ export function RadarMap() {
         type: "raster",
         tiles: [radarTileUrl(rv.host, f.path)],
         tileSize: 256,
+        // RainViewer radar data only exists up to z7; cap here so MapLibre
+        // overzooms (smoothly scales) the z7 tiles when the user zooms in,
+        // instead of requesting the "Zoom Level Not Supported" placeholder
+        // tiles RainViewer returns at z8+.
+        maxzoom: 7,
       });
-      map.addLayer({
-        id: `radar-l-${i}`,
-        type: "raster",
-        source: sid,
-        layout: { visibility: "none" },
-        paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 220 } },
-      });
+      map.addLayer(
+        {
+          id: `radar-l-${i}`,
+          type: "raster",
+          source: sid,
+          layout: { visibility: "none" },
+          paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 220 } },
+        },
+        // Keep radar beneath the city-labels layer so place names stay readable.
+        map.getLayer("carto-labels") ? "carto-labels" : undefined,
+      );
     });
   }, [ready, rv]);
+
+  /* ---- NASA GIBS satellite imagery (added once, toggled by the layer state) ---- */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || map.getSource("gibs")) return;
+    // True-colour imagery is published with a ~1 day delay; use yesterday's pass.
+    const date = new Date(Date.now() - 24 * 3600_000).toISOString().slice(0, 10);
+    map.addSource("gibs", {
+      type: "raster",
+      tiles: [
+        `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+      ],
+      tileSize: 256,
+      maxzoom: 9,
+      attribution: "Satellite: NASA EOSDIS GIBS",
+    });
+    map.addLayer(
+      {
+        id: "gibs-l",
+        type: "raster",
+        source: "gibs",
+        layout: { visibility: "none" },
+        paint: { "raster-opacity": 0.95 },
+      },
+      // Keep city labels readable on top of the imagery.
+      map.getLayer("carto-labels") ? "carto-labels" : undefined,
+    );
+  }, [ready]);
 
   /* ---- sampler for temp / clouds / wind fields ---- */
   useEffect(() => {
     sampleRef.current = async () => {
       const map = mapRef.current;
-      if (!map || layer === "precip" || layer === "flights") return;
+      if (!map || layer === "precip" || layer === "satellite") return;
       const bb = map.getBounds();
       const bounds: FieldBounds = {
         minLat: bb.getSouth(),
@@ -239,112 +295,12 @@ export function RadarMap() {
       rvRef.current?.radar.forEach(
         (_, i) => map.getLayer(`radar-l-${i}`) && map.setLayoutProperty(`radar-l-${i}`, "visibility", "none"),
       );
+      if (map.getLayer("gibs-l")) {
+        map.setLayoutProperty("gibs-l", "visibility", layer === "satellite" ? "visible" : "none");
+      }
     }
-    if (layer !== "precip" && layer !== "flights") sampleRef.current();
+    if (layer !== "precip" && layer !== "satellite") sampleRef.current();
   }, [layer, ready]);
-
-  /* ---- live flights from airwatch-api (real aircraft over the weather) ---- */
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-
-    const hide = () => {
-      if (map.getLayer("flights-l")) map.setLayoutProperty("flights-l", "visibility", "none");
-    };
-
-    if (layer !== "flights") {
-      hide();
-      setFlightCount(null);
-      return;
-    }
-
-    // Create the plane icon + symbol layer once the style is ready (retried via
-    // load/styledata + each refresh, so it survives the flaky `load` event).
-    const ensureLayer = (): boolean => {
-      if (!map.isStyleLoaded()) return false;
-      if (!map.hasImage("aw-plane")) {
-        const img = planeImage();
-        if (img) {
-          try {
-            map.addImage("aw-plane", img, { pixelRatio: 2 });
-          } catch {
-            /* concurrent add */
-          }
-        }
-      }
-      if (!map.getSource("flights")) {
-        try {
-          map.addSource("flights", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-          map.addLayer({
-            id: "flights-l",
-            type: "symbol",
-            source: "flights",
-            layout: {
-              "icon-image": "aw-plane",
-              "icon-rotate": ["get", "heading"],
-              "icon-rotation-alignment": "map",
-              "icon-allow-overlap": true,
-              "icon-size": ["interpolate", ["linear"], ["zoom"], 3, 0.45, 7, 0.85],
-            },
-          });
-        } catch {
-          return false;
-        }
-      }
-      if (map.getLayer("flights-l")) map.setLayoutProperty("flights-l", "visibility", "visible");
-      return true;
-    };
-
-    let cancelled = false;
-    const ctrl = new AbortController();
-    const refresh = async () => {
-      // Don't poll airwatch-api while the tab is backgrounded — browsers clamp
-      // hidden-tab timers but still let the fetch through, which is pure waste.
-      if (typeof document !== "undefined" && document.hidden) return;
-      ensureLayer();
-      const bb = map.getBounds();
-      const flights = await getFlights(
-        { minLat: bb.getSouth(), maxLat: bb.getNorth(), minLon: bb.getWest(), maxLon: bb.getEast() },
-        600,
-        ctrl.signal,
-      );
-      if (cancelled) return;
-      setFlightCount(flights.length);
-      const src = map.getSource("flights") as GeoJSONSource | undefined;
-      src?.setData({
-        type: "FeatureCollection",
-        features: flights.map((a) => ({
-          type: "Feature" as const,
-          properties: { heading: a.heading ?? 0, callsign: a.callsign ?? "" },
-          geometry: { type: "Point" as const, coordinates: [a.longitude, a.latitude] },
-        })),
-      });
-    };
-
-    const debouncedRefresh = debounce(refresh, 450);
-    ensureLayer();
-    map.on("load", ensureLayer);
-    map.on("styledata", ensureLayer);
-    map.on("moveend", debouncedRefresh);
-    refresh();
-    const timer = window.setInterval(refresh, 20000);
-    // Catch up immediately when the tab returns to the foreground.
-    const onVis = () => {
-      if (typeof document !== "undefined" && !document.hidden) refresh();
-    };
-    document.addEventListener("visibilitychange", onVis);
-
-    return () => {
-      cancelled = true;
-      ctrl.abort();
-      clearInterval(timer);
-      document.removeEventListener("visibilitychange", onVis);
-      map.off("moveend", debouncedRefresh);
-      map.off("load", ensureLayer);
-      map.off("styledata", ensureLayer);
-      hide();
-    };
-  }, [layer, mapInstance]);
 
   /* ---- active radar frame ---- */
   useEffect(() => {
@@ -355,9 +311,9 @@ export function RadarMap() {
       if (!map.getLayer(id)) return;
       const active = i === frame;
       map.setLayoutProperty(id, "visibility", active ? "visible" : "none");
-      map.setPaintProperty(id, "raster-opacity", active ? opacity : 0);
+      map.setPaintProperty(id, "raster-opacity", active ? PRECIP_OPACITY : 0);
     });
-  }, [frame, layer, ready, rv, opacity]);
+  }, [frame, layer, ready, rv]);
 
   /* ---- animation loop ---- */
   useEffect(() => {
@@ -367,7 +323,8 @@ export function RadarMap() {
     const run = () => {
       // Don't advance frames in a backgrounded tab — nothing is visible.
       if (id || (typeof document !== "undefined" && document.hidden)) return;
-      id = setInterval(tick, 700);
+      // Slower cadence so the full ~2 h recording reads as a longer loop.
+      id = setInterval(tick, 900);
     };
     const stop = () => {
       if (id) clearInterval(id);
@@ -382,10 +339,18 @@ export function RadarMap() {
     };
   }, [playing, layer, rv]);
 
+  const fmtClock = (unix: number) =>
+    new Date(unix * 1000).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  const spd = units === "imperial" ? "mph" : "km/h";
+  const closeInspect = () => {
+    inspectMarkerRef.current?.remove();
+    inspectMarkerRef.current = null;
+    setInspect(null);
+  };
   const activeFrame = rv?.radar[frame];
-  const frameTime = activeFrame
-    ? new Date(activeFrame.time * 1000).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
-    : "";
+  const frameTime = activeFrame ? fmtClock(activeFrame.time) : "";
+  const spanStart = rv?.radar.length ? fmtClock(rv.radar[0].time) : "";
+  const spanEnd = rv?.radar.length ? fmtClock(rv.radar[rv.radar.length - 1].time) : "";
 
   return (
     <div className="relative h-[78vh] min-h-[560px] overflow-hidden rounded-3xl glass-strong">
@@ -400,6 +365,40 @@ export function RadarMap() {
         bounds={sampleBounds}
         opacity={opacity}
       />
+
+      {/* Point inspector — tap the map to read that location's live weather */}
+      {inspect && (
+        <div className="pointer-events-auto absolute left-1/2 top-4 z-20 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 shadow-xl">
+          {inspect.brief ? (
+            <>
+              <AnimatedWeatherIcon
+                code={inspect.brief.weatherCode}
+                isDay={inspect.brief.isDay}
+                label={localizedCondition(inspect.brief.weatherCode, code)}
+                className="size-9 shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-xl font-semibold text-ink">{fmtTemp(inspect.brief.temperature, units)}</span>
+                  <span className="truncate text-xs text-ink-soft">{localizedCondition(inspect.brief.weatherCode, code)}</span>
+                </div>
+                <div className="text-[11px] tabular-nums text-ink-dim">
+                  {fmtSpeed(inspect.brief.windSpeed, units)} {spd} · {inspect.brief.precipProbMax}% · {inspect.lat.toFixed(2)}, {inspect.lon.toFixed(2)}
+                </div>
+              </div>
+            </>
+          ) : (
+            <span className="px-2 text-sm text-ink-soft">…</span>
+          )}
+          <button
+            onClick={closeInspect}
+            aria-label="Close"
+            className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg text-ink-dim transition hover:bg-white/10 hover:text-ink"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+      )}
 
       {/* Layer switcher */}
       <div className="pointer-events-auto absolute start-4 top-4 z-10 flex flex-col gap-1 rounded-2xl glass p-1.5">
@@ -426,39 +425,57 @@ export function RadarMap() {
         {layer === "clouds" && <Legend title={t("map.legClouds")} stops={["#0b1020", "#3a4a6a", "#8aa0c0", "#e2ecff"]} a={t("map.scClear")} b={t("map.scOvercast")} />}
         {layer === "temp" && <Legend title={t("map.layerTemp")} stops={["#7c5cff", "#3fb6ff", "#7ee06a", "#ffd24c", "#ff5d6c"]} a={t("map.scCold")} b={t("map.scHot")} />}
         {layer === "wind" && <Legend title={t("map.legWind")} stops={["#78beff", "#78e6c8", "#ffd24c", "#ff5d6c"]} a={t("map.scCalm")} b={t("map.scStrong")} />}
-        {layer === "flights" && (
-          <div className="max-w-[180px]">
-            <div className="mb-1 flex items-center gap-1.5 font-semibold text-ink">
-              <Plane className="size-3.5 text-brand" /> {t("map.liveFlights")}
-            </div>
-            <div className="text-ink-dim">
-              {flightCount == null
-                ? t("map.connecting")
-                : flightCount > 0
-                  ? `${flightCount} ${t("map.aircraft")} · airwatch-api`
-                  : t("map.noFlightData")}
-            </div>
+        {layer === "satellite" && (
+          <div>
+            <div className="font-semibold text-ink">{t("map.layerSatellite")}</div>
+            <div className="text-ink-dim">MODIS · NASA</div>
           </div>
         )}
         {sampling && <div className="mt-1 text-brand">{t("map.sampling")}</div>}
       </div>
 
+      {/* Zoom controls — restyled glass buttons, centered on the right so they
+          never sit behind the radar timeline or the legend. */}
+      <div className="pointer-events-auto absolute end-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
+        <button
+          onClick={() => mapRef.current?.zoomIn({ duration: 300 })}
+          aria-label="Zoom in"
+          className="grid size-10 place-items-center rounded-2xl glass text-ink-soft transition hover:text-ink active:scale-95"
+        >
+          <Plus className="size-5" />
+        </button>
+        <button
+          onClick={() => mapRef.current?.zoomOut({ duration: 300 })}
+          aria-label="Zoom out"
+          className="grid size-10 place-items-center rounded-2xl glass text-ink-soft transition hover:text-ink active:scale-95"
+        >
+          <Minus className="size-5" />
+        </button>
+      </div>
+
       {/* Radar timeline */}
-      {layer === "precip" && rv && (
+      {layer === "precip" && rv && rv.radar.length > 0 && (
         <div className="absolute inset-x-4 bottom-4 z-10 flex items-center gap-3 rounded-2xl glass-strong px-3 py-2.5">
           <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand">
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
           </button>
-          <input
-            type="range"
-            min={0}
-            max={rv.radar.length - 1}
-            value={frame}
-            onChange={(e) => { setPlaying(false); setFrame(Number(e.target.value)); }}
-            aria-label={t("map.radarTime")}
-            aria-valuetext={frameTime}
-            className="flex-1 accent-brand"
-          />
+          <div className="min-w-0 flex-1">
+            <input
+              type="range"
+              min={0}
+              max={rv.radar.length - 1}
+              value={frame}
+              onChange={(e) => { setPlaying(false); setFrame(Number(e.target.value)); }}
+              aria-label={t("map.radarTime")}
+              aria-valuetext={frameTime}
+              className="w-full accent-brand"
+            />
+            {/* Recording span — oldest frame → most-recent/forecast, so the loop length is legible. */}
+            <div className="mt-1 flex items-center justify-between text-[10px] tabular-nums text-ink-dim">
+              <span>{spanStart}</span>
+              <span>{spanEnd}</span>
+            </div>
+          </div>
           <span className={`shrink-0 rounded-lg px-2 py-1 font-mono text-xs ${activeFrame?.kind === "nowcast" ? "bg-accent/20 text-accent" : "bg-white/8 text-ink-soft"}`}>
             {activeFrame?.kind === "nowcast" ? "+" : ""}{frameTime}
           </span>
