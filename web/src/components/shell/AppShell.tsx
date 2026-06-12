@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
+  MapPinned,
   Plane,
   Radar,
   Sparkles,
@@ -23,6 +24,7 @@ import { CommandSearch } from "./CommandSearch";
 const MOBILE_NAV = [
   { href: "/", key: "nav.home", icon: LayoutDashboard },
   { href: "/map", key: "nav.radarShort", icon: Radar },
+  { href: "/cities", key: "nav.citiesShort", icon: MapPinned },
   { href: "/copilot", key: "nav.copilot", icon: Sparkles },
   { href: "/travel", key: "nav.travelShort", icon: Plane },
   { href: "/pro", key: "nav.proShort", icon: Waves },

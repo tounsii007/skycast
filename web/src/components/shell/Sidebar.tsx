@@ -3,6 +3,7 @@
 import {
   CloudSun,
   LayoutDashboard,
+  MapPinned,
   Plane,
   Plus,
   Radar,
@@ -20,6 +21,7 @@ import { Flag } from "@/components/ui/Flag";
 const NAV = [
   { href: "/", key: "nav.overview", icon: LayoutDashboard },
   { href: "/map", key: "nav.radar", icon: Radar },
+  { href: "/cities", key: "nav.cities", icon: MapPinned },
   { href: "/copilot", key: "nav.ai", icon: Sparkles },
   { href: "/travel", key: "nav.travel", icon: Plane },
   { href: "/pro", key: "nav.pro", icon: Waves },

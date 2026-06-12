@@ -88,7 +88,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const info = forecast ? weatherInfo(forecast.current.weatherCode) : null;
 
   return (
-    <header className="sticky top-0 z-30 flex items-center gap-3 px-4 py-3.5 sm:px-6">
+    <header className="sticky top-0 z-30 flex items-center gap-3 px-4 py-3.5 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
       <div className="flex min-w-0 items-center gap-2 text-sm">
         <MapPin className="size-4 shrink-0 text-brand" />
         <span className="truncate font-semibold text-ink">{localizedCity(place.name, code)}</span>
@@ -110,9 +110,6 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         >
           <Search className="size-4" aria-hidden="true" />
           <span className="hidden sm:inline">{t("act.search")}</span>
-          <kbd className="ms-1 hidden rounded-md bg-white/8 px-1.5 py-0.5 font-mono text-[10px] text-ink-dim sm:inline">
-            ⌘K
-          </kbd>
         </button>
 
         <LanguagePicker />
