@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw GeoNames dumps used only to regenerate src/lib/world-cities.ts
+/scripts/cities15000.txt
+/scripts/cities15000.zip
+
+# local dev-server runtime artifacts (start.ps1 -Background)
+/dev.log
+/dev.err.log
+/.dev-server.pid
