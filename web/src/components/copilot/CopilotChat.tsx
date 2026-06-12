@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUp, Sparkles } from "lucide-react";
+import { ArrowUp, Check, Copy, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
@@ -37,8 +37,24 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
   const idRef = useRef(0);
   const scrollRef = useRef<HTMLDivElement>(null);
   const askedInitial = useRef(false);
+  const [copiedId, setCopiedId] = useState<number | null>(null);
 
   const ctx: CopilotContext | null = forecast ? { place, forecast, air, units, lang: code } : null;
+
+  // Context-relevant follow-up prompts (drop ones that don't apply right now).
+  const rainSoon =
+    !!forecast &&
+    forecast.hourly.some((h) => {
+      const ms = new Date(h.time).getTime();
+      const now = new Date(forecast.current.time).getTime();
+      return ms >= now - 3600_000 && ms <= now + 14 * 3600_000 && h.precipitationProbability >= 40;
+    });
+  const contextKeys = PROMPT_KEYS.filter((k) => {
+    if (k === "prompt.air" && !air) return false;
+    if (k === "prompt.uv" && (!forecast || forecast.current.uvIndex < 3)) return false;
+    if (k === "prompt.rain" && !rainSoon) return false;
+    return true;
+  });
 
   // Greeting once forecast is ready — fully localized (engine greeting + summary).
   useEffect(() => {
@@ -130,34 +146,59 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
               </span>
             )}
             <div
-              className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+              className={`group relative max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                 m.role === "user"
                   ? "bg-brand/20 text-ink"
                   : "bg-white/[0.05] text-ink-soft"
               }`}
             >
               {m.thinking ? <ThinkingDots /> : m.text}
+              {m.role === "assistant" && !m.thinking && m.text && (
+                <button
+                  type="button"
+                  aria-label="Copy"
+                  onClick={() =>
+                    navigator.clipboard?.writeText(m.text).then(() => {
+                      setCopiedId(m.id);
+                      setTimeout(() => setCopiedId((c) => (c === m.id ? null : c)), 1500);
+                    })
+                  }
+                  className="absolute -top-2.5 end-1 grid size-6 place-items-center rounded-lg bg-bg-soft/90 text-ink-dim opacity-0 shadow-lg transition hover:text-ink focus-visible:opacity-100 group-hover:opacity-100"
+                >
+                  {copiedId === m.id ? <Check className="size-3.5 text-good" /> : <Copy className="size-3.5" />}
+                </button>
+              )}
             </div>
           </motion.div>
         ))}
       </div>
 
-      {messages.length <= 1 && (
-        <div className="flex flex-wrap gap-2 px-5 pb-3">
-          {PROMPT_KEYS.map((k) => {
-            const label = t(k);
-            return (
+      {(() => {
+        // Quick prompts: the full set at the start, then a rotating trio of
+        // follow-ups after each answer (hidden while the copilot is thinking).
+        const last = messages[messages.length - 1];
+        const idle = !last || (last.role === "assistant" && !last.thinking);
+        if (!idle) return null;
+        const intro = messages.length <= 1;
+        const pool = contextKeys.length >= 3 ? contextKeys : PROMPT_KEYS;
+        const start = messages.length % pool.length;
+        const keys = intro
+          ? PROMPT_KEYS
+          : Array.from({ length: 3 }, (_, k) => pool[(start + k) % pool.length]);
+        return (
+          <div className="flex flex-wrap gap-2 px-5 pb-3">
+            {keys.map((k) => (
               <button
                 key={k}
-                onClick={() => send(label)}
+                onClick={() => send(t(k))}
                 className="rounded-full border border-border bg-white/[0.03] px-3 py-1.5 text-xs text-ink-soft transition hover:border-brand/40 hover:text-ink"
               >
-                {label}
+                {t(k)}
               </button>
-            );
-          })}
-        </div>
-      )}
+            ))}
+          </div>
+        );
+      })()}
 
       <form
         onSubmit={(e) => {

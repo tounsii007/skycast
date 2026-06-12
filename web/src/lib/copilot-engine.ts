@@ -1,4 +1,4 @@
-import type { AirQuality, Forecast, GeoPlace, UnitSystem } from "./types";
+import type { AirQuality, Forecast, GeoPlace, HourPoint, UnitSystem } from "./types";
 import { weatherInfo } from "./weather-codes";
 import { compass, fmtSpeed, fmtTemp, toTemp } from "./units";
 import { CopilotL10n } from "./copilot-i18n";
@@ -203,6 +203,73 @@ export function outdoorScore(ctx: CopilotContext): number {
   else if (c.windSpeed > 30) s -= 12;
   if (c.uvIndex >= 9) s -= 12;
   return Math.max(0, Math.min(100, Math.round(s)));
+}
+
+/* ------------------------- hourly outdoor window -------------------------- */
+
+export interface HourScore {
+  time: string;
+  score: number;
+  isDay: boolean;
+}
+
+/** Per-hour outdoor-suitability score (0-100) for the next `n` hours, starting
+ * at the current hour. Mirrors outdoorScore() but uses the hourly fields that
+ * exist on HourPoint (no apparent-temp / per-hour UV available). */
+export function hourlyOutdoor(ctx: CopilotContext, n = 14): HourScore[] {
+  const f = ctx.forecast;
+  const now = new Date(f.current.time).getTime();
+  const out: HourScore[] = [];
+  for (const h of f.hourly) {
+    // Skip only hours strictly before the current one (matches nextRainHour),
+    // so the current hour's bar stays for the whole hour.
+    if (new Date(h.time).getTime() < now - 3600_000) continue;
+    out.push({ time: h.time, score: hourScore(h), isDay: h.isDay });
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+function hourScore(h: HourPoint): number {
+  const kind = weatherInfo(h.weatherCode).kind;
+  let s = 100;
+  if (kind === "thunder") s -= 70;
+  else if (kind === "rain") s -= 45;
+  else if (kind === "snow") s -= 40;
+  else if (kind === "drizzle") s -= 25;
+  else if (kind === "fog") s -= 20;
+  else if (kind === "cloudy") s -= 8;
+  if (h.precipitationProbability >= 60) s -= 22;
+  else if (h.precipitationProbability >= 30) s -= 10;
+  const t = h.temperature;
+  if (t < -5 || t > 35) s -= 35;
+  else if (t < 3 || t > 30) s -= 18;
+  else if (t < 8 || t > 27) s -= 8;
+  if (h.windSpeed > 45) s -= 25;
+  else if (h.windSpeed > 30) s -= 12;
+  if (!h.isDay) s -= 6; // prefer daylight for "outdoor"
+  return Math.max(0, Math.min(100, Math.round(s)));
+}
+
+/** Best contiguous `len`-hour outdoor window among the scored hours. */
+export function bestOutdoorWindow(
+  hours: HourScore[],
+  len = 3,
+): { startTime: string; endTime: string; score: number } | null {
+  if (hours.length === 0 || len < 1) return null;
+  const w = Math.min(len, hours.length);
+  let bestI = 0;
+  let bestAvg = -1;
+  for (let i = 0; i + w <= hours.length; i++) {
+    let sum = 0;
+    for (let j = i; j < i + w; j++) sum += hours[j].score;
+    const avg = sum / w;
+    if (avg > bestAvg) {
+      bestAvg = avg;
+      bestI = i;
+    }
+  }
+  return { startTime: hours[bestI].time, endTime: hours[bestI + w - 1].time, score: Math.round(bestAvg) };
 }
 
 function nextRainHour(

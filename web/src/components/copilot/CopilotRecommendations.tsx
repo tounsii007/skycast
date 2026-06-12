@@ -1,17 +1,28 @@
 "use client";
 
+import { Sun, Sunrise, Sunset } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
-import { outdoorScore, recommendations, type CopilotContext, type Recommendation } from "@/lib/copilot-engine";
+import {
+  bestOutdoorWindow,
+  hourlyOutdoor,
+  outdoorScore,
+  recommendations,
+  type CopilotContext,
+  type Recommendation,
+} from "@/lib/copilot-engine";
+import { weatherInfo } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
+
+const scoreHue = (s: number) => (s >= 75 ? "#38e08a" : s >= 50 ? "#ffd24c" : "#ff5d6c");
 
 export function CopilotRecommendations() {
   const { forecast } = useForecastData();
   const { place, units } = useLocation();
-  const { t, code } = useLocale();
+  const { t, code, tag } = useLocale();
   const { data: air } = useAirQuality(place.latitude, place.longitude);
 
   if (!forecast) {
@@ -20,7 +31,57 @@ export function CopilotRecommendations() {
   const ctx: CopilotContext = { place, forecast, air, units, lang: code };
   const recs = recommendations(ctx);
   const score = outdoorScore(ctx);
-  const scoreColor = score >= 75 ? "#38e08a" : score >= 50 ? "#ffd24c" : "#ff5d6c";
+  const scoreColor = scoreHue(score);
+
+  // Hourly outdoor-suitability + the best window today — a data-only strip
+  // (numbers, colors, Intl-localized hours), so no new translation strings.
+  const hours = hourlyOutdoor(ctx, 14);
+  const best = bestOutdoorWindow(hours, 3);
+  const fmtH = (iso: string) =>
+    new Intl.DateTimeFormat(tag, { hour: "numeric", hour12: false, timeZone: forecast.timezone }).format(new Date(iso));
+  const bestStart = best ? new Date(best.startTime).getTime() : 0;
+  const bestEnd = best ? new Date(best.endTime).getTime() : 0;
+  const fmtClock = (iso: string) =>
+    new Intl.DateTimeFormat(tag, { hour: "numeric", minute: "2-digit", timeZone: forecast.timezone }).format(new Date(iso));
+
+  // Sun window today (sunrise → now → sunset) — data only.
+  const day0 = forecast.daily[0];
+  const sunUp = day0 ? new Date(day0.sunrise).getTime() : 0;
+  const sunDown = day0 ? new Date(day0.sunset).getTime() : 0;
+  const nowMs = new Date(forecast.current.time).getTime();
+  const sunValid = day0 != null && sunDown > sunUp;
+  const dayFrac = sunValid ? Math.max(0, Math.min(1, (nowMs - sunUp) / (sunDown - sunUp))) : 0;
+  const daylightMin = sunValid ? Math.round((sunDown - sunUp) / 60000) : 0;
+
+  // Severity per recommendation group → color accent + ordering (data only,
+  // no new strings: the existing red/amber/green ramp + reordering).
+  const cur = forecast.current;
+  const wet = ["rain", "drizzle", "thunder"].includes(weatherInfo(cur.weatherCode).kind);
+  const sevClothing =
+    cur.apparentTemperature <= -5 || cur.apparentTemperature >= 35
+      ? 2
+      : cur.apparentTemperature <= 3 || cur.apparentTemperature >= 30 || wet
+        ? 1
+        : 0;
+  const sevActivity = score < 40 ? 2 : score < 65 ? 1 : 0;
+  let sevHealth = 0;
+  if (cur.uvIndex >= 9 || cur.temperature >= 35 || cur.temperature <= -10) sevHealth = 2;
+  else if (cur.uvIndex >= 6 || cur.temperature >= 32 || cur.temperature <= -5) sevHealth = 1;
+  if (air && air.aqi > 150) sevHealth = 2;
+  else if (air && air.aqi > 100) sevHealth = Math.max(sevHealth, 1);
+  let sevAllergy = 0;
+  if (air) {
+    const grains = Object.values(air.pollen as Record<string, number | undefined>).map((v) => v ?? 0);
+    const maxPollen = grains.length ? Math.max(...grains) : 0;
+    sevAllergy = maxPollen > 50 ? 2 : maxPollen > 20 ? 1 : 0;
+  }
+  const sevColor = (s: number) => (s >= 2 ? "#ff5d6c" : s >= 1 ? "#ffd24c" : "#38e08a");
+  const groups = [
+    { key: "clothing", title: t("cop.grpClothing"), recs: recs.clothing, sev: sevClothing },
+    { key: "activity", title: t("cop.grpActivity"), recs: recs.activity, sev: sevActivity },
+    { key: "health", title: t("cop.grpHealth"), recs: recs.health, sev: sevHealth },
+    { key: "allergy", title: t("cop.grpAllergy"), recs: recs.allergy, sev: sevAllergy },
+  ].sort((a, b) => b.sev - a.sev);
 
   return (
     <div className="grid content-start gap-4">
@@ -32,20 +93,104 @@ export function CopilotRecommendations() {
         <p className="mt-1 text-center text-xs text-ink-dim">
           {score >= 75 ? t("cop.scoreGreat") : score >= 50 ? t("cop.scoreOkay") : t("cop.scorePoor")}
         </p>
+
+        {hours.length > 0 && (
+          <div className="mt-4 w-full">
+            <div className="mb-1.5 flex items-center justify-between">
+              <CardLabel>{t("sec.hourly")}</CardLabel>
+              {best && (
+                <span className="flex items-center gap-1 text-[11px] text-ink-soft">
+                  <Sun className="size-3 text-good" />
+                  <span className="tabular-nums">{fmtH(best.startTime)}–{fmtH(best.endTime)}</span>
+                </span>
+              )}
+            </div>
+            <div className="flex h-14 items-end justify-between gap-[3px]">
+              {hours.map((h, i) => {
+                const ms = new Date(h.time).getTime();
+                const inBest = best != null && ms >= bestStart && ms <= bestEnd;
+                return (
+                  <div key={h.time} className="flex flex-1 flex-col items-center justify-end gap-1">
+                    <div
+                      className="w-full rounded-t-[3px] transition-all"
+                      style={{
+                        height: `${Math.max(8, h.score)}%`,
+                        background: scoreHue(h.score),
+                        opacity: h.isDay ? 1 : 0.4,
+                        boxShadow: inBest ? "0 0 0 1.5px rgba(255,255,255,0.7)" : undefined,
+                      }}
+                      title={`${h.score}`}
+                    />
+                    <span className="h-3 text-[9px] tabular-nums text-ink-dim">
+                      {i % 3 === 0 ? fmtH(h.time) : ""}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            {best && (
+              <div className="mt-1.5 text-center text-[11px] text-ink-dim">
+                {t("sec.bestToday")} ·{" "}
+                <span className="font-semibold" style={{ color: scoreHue(best.score) }}>{best.score}</span>
+              </div>
+            )}
+          </div>
+        )}
       </GlassCard>
 
-      <RecGroup title={t("cop.grpClothing")} recs={recs.clothing} />
-      <RecGroup title={t("cop.grpActivity")} recs={recs.activity} />
-      <RecGroup title={t("cop.grpHealth")} recs={recs.health} />
-      <RecGroup title={t("cop.grpAllergy")} recs={recs.allergy} />
+      {sunValid && day0 && (
+        <GlassCard>
+          <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset").toLowerCase()}</CardLabel>
+          <div
+            className="relative mt-4 h-2 rounded-full"
+            style={{ background: "linear-gradient(90deg,#1b2440,#ff9f43 25%,#ffd24c 50%,#ff9f43 75%,#1b2440)" }}
+          >
+            {cur.isDay && dayFrac > 0 && dayFrac < 1 && (
+              <div
+                className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg bg-mod"
+                style={{ left: `${dayFrac * 100}%`, boxShadow: "0 0 8px rgba(255,210,76,0.9)" }}
+              />
+            )}
+          </div>
+          <div className="mt-3 flex items-center justify-between text-xs">
+            <div className="flex items-center gap-1.5">
+              <Sunrise className="size-4 text-warn" />
+              <div>
+                <div className="font-medium tabular-nums text-ink">{fmtClock(day0.sunrise)}</div>
+                <div className="text-ink-dim">{t("m.sunrise")}</div>
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="font-medium tabular-nums text-ink-soft">
+                {Math.floor(daylightMin / 60)}h {String(daylightMin % 60).padStart(2, "0")}m
+              </div>
+              <div className="text-ink-dim">{t("m.daylight")}</div>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <div className="text-end">
+                <div className="font-medium tabular-nums text-ink">{fmtClock(day0.sunset)}</div>
+                <div className="text-ink-dim">{t("m.sunset")}</div>
+              </div>
+              <Sunset className="size-4 text-hot" />
+            </div>
+          </div>
+        </GlassCard>
+      )}
+
+      {groups.map((g) => (
+        <RecGroup key={g.key} title={g.title} recs={g.recs} accent={sevColor(g.sev)} />
+      ))}
     </div>
   );
 }
 
-function RecGroup({ title, recs }: { title: string; recs: Recommendation[] }) {
+function RecGroup({ title, recs, accent }: { title: string; recs: Recommendation[]; accent?: string }) {
   return (
     <GlassCard>
-      <CardLabel>{title}</CardLabel>
+      <div className="flex items-center gap-2">
+        {accent && <span className="h-3.5 w-1 rounded-full" style={{ background: accent }} />}
+        <CardLabel>{title}</CardLabel>
+      </div>
       <div className="mt-3 flex flex-col gap-2">
         {recs.map((r, i) => (
           <div key={i} className="flex gap-3 rounded-2xl bg-white/[0.03] p-3">

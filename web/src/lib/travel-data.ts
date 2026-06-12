@@ -33,6 +33,10 @@ export const CITIES: Destination[] = [
   { name: "Cairo", country: "Egypt", countryCode: "EG", lat: 30.0444, lon: 31.2357 },
   { name: "Vancouver", country: "Canada", countryCode: "CA", lat: 49.2827, lon: -123.1207 },
   { name: "Auckland", country: "New Zealand", countryCode: "NZ", lat: -36.8485, lon: 174.7633 },
+  { name: "Tunis", country: "Tunisia", countryCode: "TN", lat: 36.8065, lon: 10.1815 },
+  { name: "Doha", country: "Qatar", countryCode: "QA", lat: 25.2854, lon: 51.531 },
+  { name: "Amman", country: "Jordan", countryCode: "JO", lat: 31.9454, lon: 35.9284 },
+  { name: "Beirut", country: "Lebanon", countryCode: "LB", lat: 33.8938, lon: 35.5018 },
 ];
 
 export const BEACHES: Destination[] = [
@@ -44,6 +48,10 @@ export const BEACHES: Destination[] = [
   { name: "Tulum", country: "Mexico", countryCode: "MX", lat: 20.2114, lon: -87.4654, blurb: "Caribbean white sand" },
   { name: "Gold Coast", country: "Australia", countryCode: "AU", lat: -28.0167, lon: 153.4, blurb: "Surfers paradise" },
   { name: "Zanzibar", country: "Tanzania", countryCode: "TZ", lat: -6.1659, lon: 39.2026, blurb: "Spice island shores" },
+  { name: "Djerba", country: "Tunisia", countryCode: "TN", lat: 33.8076, lon: 10.8451, blurb: "Mediterranean island" },
+  { name: "Sousse", country: "Tunisia", countryCode: "TN", lat: 35.8256, lon: 10.6369, blurb: "Sahel golden sand" },
+  { name: "Mahdia", country: "Tunisia", countryCode: "TN", lat: 35.5047, lon: 11.0622, blurb: "Quiet turquoise coast" },
+  { name: "Hammamet", country: "Tunisia", countryCode: "TN", lat: 36.4, lon: 10.6167, blurb: "Jasmine bay" },
 ];
 
 export const SKI: Destination[] = [
@@ -55,4 +63,6 @@ export const SKI: Destination[] = [
   { name: "Niseko", country: "Japan", countryCode: "JP", lat: 42.8048, lon: 140.6874, blurb: "Hokkaido powder" },
   { name: "Val Thorens", country: "France", countryCode: "FR", lat: 45.2976, lon: 6.5807, blurb: "High-altitude snow" },
   { name: "Cortina", country: "Italy", countryCode: "IT", lat: 46.5405, lon: 12.1357, blurb: "Dolomites" },
+  { name: "Oukaïmeden", country: "Morocco", countryCode: "MA", lat: 31.2061, lon: -7.8569, blurb: "High Atlas slopes" },
+  { name: "The Cedars", country: "Lebanon", countryCode: "LB", lat: 34.2417, lon: 36.0496, blurb: "Mount Lebanon" },
 ];
