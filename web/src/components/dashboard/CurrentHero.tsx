@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUp, Droplets, Eye, Gauge as GaugeIcon, Wind } from "lucide-react";
+import { ArrowDown, ArrowUp, Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, SunMedium, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
-import { compass, fmtSpeed, fmtTemp, toDistance } from "@/lib/units";
+import { compass, dewPoint, fmtSpeed, fmtTemp, toDistance } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { GlassCard } from "@/components/ui/GlassCard";
 
@@ -41,9 +41,13 @@ export function CurrentHero() {
 
   const chips = [
     { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units)} ${spd} ${compass(c.windDirection)}` },
+    { icon: Wind, label: t("wind.gusts"), value: `${fmtSpeed(c.windGusts, units)} ${spd}` },
     { icon: Droplets, label: t("m.humidity"), value: `${c.humidity}%` },
+    { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dewPoint(c.temperature, c.humidity), units) },
     { icon: GaugeIcon, label: t("m.pressure"), value: `${c.pressure.toFixed(0)} hPa` },
     { icon: Eye, label: t("m.visibility"), value: `${toDistance(c.visibility / 1000, units).toFixed(0)} ${dist}` },
+    { icon: Cloud, label: t("m.cloud"), value: `${c.cloudCover}%` },
+    { icon: SunMedium, label: t("m.uvIndex"), value: `${Math.round(c.uvIndex)}` },
   ];
 
   return (

@@ -4,8 +4,10 @@ import { TenDay } from "@/components/dashboard/TenDay";
 import {
   AirQualityCard,
   HumidityCard,
+  PressureCard,
   SunriseSunsetCard,
   UvCard,
+  VisibilityCard,
   WindCard,
 } from "@/components/dashboard/Metrics";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
@@ -30,6 +32,10 @@ export default function DashboardPage() {
             <div className="grid grid-cols-2 gap-4">
               <WindCard />
               <HumidityCard />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <PressureCard />
+              <VisibilityCard />
             </div>
           </div>
         </div>

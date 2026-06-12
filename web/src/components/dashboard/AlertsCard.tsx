@@ -1,12 +1,14 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
-import { deriveAlerts, severityColor } from "@/lib/alerts";
+import { deriveAlerts, severityColor, type WeatherAlert } from "@/lib/alerts";
+import { fetchOfficialWarnings } from "@/lib/warnings";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 
 export function AlertsCard() {
@@ -15,10 +17,22 @@ export function AlertsCard() {
   const { t, code } = useLocale();
   const { data: air } = useAirQuality(place.latitude, place.longitude);
 
+  // Real official government warnings (NWS for the US, Meteoalarm for Europe),
+  // merged ahead of the locally-derived advisories.
+  const [official, setOfficial] = useState<WeatherAlert[]>([]);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetchOfficialWarnings(place, ctrl.signal)
+      .then(setOfficial)
+      .catch(() => setOfficial([]));
+    return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [place.id]);
+
   if (!forecast) {
     return <GlassCard className="h-[200px] skeleton" sheen={false}><span /></GlassCard>;
   }
-  const alerts = deriveAlerts(forecast, air, code);
+  const alerts = [...official, ...deriveAlerts(forecast, air, code)];
 
   if (alerts.length === 0) {
     return (
@@ -65,6 +79,11 @@ export function AlertsCard() {
               <span className="text-sm font-semibold" style={{ color: severityColor[a.severity] }}>
                 {a.title}
               </span>
+              {a.source && (
+                <span className="ms-auto shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-dim">
+                  {a.source}
+                </span>
+              )}
             </div>
             <p className="mt-1 text-xs leading-relaxed text-ink-soft">{a.detail}</p>
           </motion.div>
