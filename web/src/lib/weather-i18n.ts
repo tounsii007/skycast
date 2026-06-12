@@ -31,6 +31,7 @@ export const CONDITIONS: Record<string, Record<string, string>> = {
   'is': {'clear': 'Heiðskírt', 'partly': 'Skýjað með köflum', 'cloudy': 'Skýjað', 'fog': 'Þoka', 'drizzle': 'Súld', 'rain': 'Rigning', 'snow': 'Snjór', 'thunder': 'Þrumuveður'},
   'tr': {'clear': 'Açık', 'partly': 'Parçalı bulutlu', 'cloudy': 'Bulutlu', 'fog': 'Sis', 'drizzle': 'Çiseleme', 'rain': 'Yağmur', 'snow': 'Kar', 'thunder': 'Gök gürültülü fırtına'},
   'ar': {'clear': 'صافٍ', 'partly': 'غائم جزئيًا', 'cloudy': 'غائم', 'fog': 'ضباب', 'drizzle': 'رذاذ', 'rain': 'مطر', 'snow': 'ثلج', 'thunder': 'عاصفة رعدية'},
+  'fa': {'clear': 'صاف', 'partly': 'نیمه‌ابری', 'cloudy': 'ابری', 'fog': 'مه', 'drizzle': 'نم‌نم باران', 'rain': 'باران', 'snow': 'برف', 'thunder': 'رعد و برق'},
 };
 export const UV_LABELS: Record<string, string[]> = {
   'en': ['Low', 'Moderate', 'High', 'Very high', 'Extreme'],
@@ -62,6 +63,7 @@ export const UV_LABELS: Record<string, string[]> = {
   'is': ['Lágur', 'Meðal', 'Hár', 'Mjög hár', 'Öfgakenndur'],
   'tr': ['Düşük', 'Orta', 'Yüksek', 'Çok yüksek', 'Aşırı'],
   'ar': ['منخفض', 'متوسط', 'مرتفع', 'مرتفع جدًا', 'شديد'],
+  'fa': ['کم', 'متوسط', 'زیاد', 'خیلی زیاد', 'بسیار شدید'],
 };
 export const AQI_LABELS: Record<string, string[]> = {
   'en': ['Good', 'Moderate', 'Unhealthy (sens.)', 'Unhealthy', 'Very unhealthy', 'Hazardous'],
@@ -93,4 +95,5 @@ export const AQI_LABELS: Record<string, string[]> = {
   'is': ['Góð', 'Hófleg', 'Óholl (viðkv.)', 'Óholl', 'Mjög óholl', 'Hættuleg'],
   'tr': ['İyi', 'Orta', 'Sağlıksız (hass.)', 'Sağlıksız', 'Çok sağlıksız', 'Tehlikeli'],
   'ar': ['جيدة', 'متوسطة', 'غير صحية (حسّاس)', 'غير صحية', 'غير صحية جدًا', 'خطيرة'],
+  'fa': ['خوب', 'متوسط', 'ناسالم (حساس)', 'ناسالم', 'بسیار ناسالم', 'خطرناک'],
 };
