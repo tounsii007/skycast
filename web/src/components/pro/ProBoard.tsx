@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import {
   CloudFog,
   CloudLightning,
@@ -14,291 +15,367 @@ import {
   Waves,
   Wind,
 } from "lucide-react";
-import { getProfessional, type ProInsights } from "@/lib/professional";
+import { getProfessional, BAND, type ProInsights } from "@/lib/professional";
 import { useLocation } from "@/lib/location-context";
-import { compass, fmtSpeed } from "@/lib/units";
+import { useLocale } from "@/lib/i18n";
+import { compass, fmtNum, fmtSpeed, toDistance, unitsFor } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
 import { Sparkline } from "@/components/ui/Sparkline";
+import { ErrorState } from "@/components/ui/ErrorState";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { BRAND, ACCENTS } from "@/lib/colors";
 
+// Aviation flight categories are international ICAO/FAA abbreviations (VFR,
+// MVFR, IFR, LIFR) — not translated, but their color comes from the shared ramp.
 const CAT_COLOR: Record<string, string> = {
-  VFR: "#38e08a",
-  MVFR: "#4cc9ff",
-  IFR: "#ff5d6c",
-  LIFR: "#b06cff",
+  VFR: BAND.good,
+  MVFR: BAND.info,
+  IFR: BAND.bad,
+  LIFR: BAND.extreme,
+};
+
+// Signature easing used across the app's entrance animations.
+const EASE = [0.2, 0.8, 0.2, 1] as const;
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.06 } },
+};
+const card = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
 };
 
 export function ProBoard() {
   const { place, units } = useLocation();
+  const { t, tag } = useLocale();
   const [data, setData] = useState<ProInsights | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
     const ctrl = new AbortController();
     setLoading(true);
+    setError(false);
     getProfessional(place.latitude, place.longitude, ctrl.signal)
-      .then(setData)
-      .catch(() => {})
+      .then((d) => setData(d))
+      .catch((e) => {
+        // A cancelled in-flight request (place change / unmount) is not a failure.
+        if (e?.name === "AbortError") return;
+        setError(true);
+      })
       .finally(() => setLoading(false));
     return () => ctrl.abort();
-  }, [place.latitude, place.longitude]);
+  }, [place.latitude, place.longitude, nonce]);
+
+  if (error && !data) {
+    return <ErrorState onRetry={() => setNonce((x) => x + 1)} />;
+  }
 
   if (loading || !data) {
     return (
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 5 }).map((_, i) => (
-          <GlassCard key={i} className="h-52 skeleton" sheen={false}><span /></GlassCard>
+          <Skeleton key={i} className="h-52 rounded-3xl glass" />
         ))}
       </div>
     );
   }
 
   const { solar, wind, agri, aviation, marine, degreeDays, fire, uv, storm, vpd, fog } = data;
-  const spd = units === "imperial" ? "mph" : "km/h";
+  const u = unitsFor(units);
+  const spd = u.speed;
+  const distLabel = u.distance; // "km" | "mi"
+
+  const visibility = toDistance(aviation.visibilityKm, units);
+  const waveImperial = units === "imperial";
+  const waveValue = waveImperial ? marine.waveHeight * 3.28084 : marine.waveHeight;
+  const waveUnit = waveImperial ? t("pro.unit.ft") : t("pro.unit.m");
+
+  const ddTrend =
+    degreeDays.trend === "rising"
+      ? t("pro.dd.trendRising")
+      : degreeDays.trend === "falling"
+        ? t("pro.dd.trendFalling")
+        : t("pro.dd.trendSteady");
+  const ddMode = degreeDays.mode === "heating" ? t("pro.dd.modeHeating") : t("pro.dd.modeCooling");
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <motion.div
+      variants={container}
+      initial="hidden"
+      animate="show"
+      className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+    >
       {/* Solar */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>Solar production</CardLabel>
-          <Sun className="size-4 text-mod" />
-        </div>
-        <div className="mt-3 flex items-end gap-2">
-          <span className="text-4xl font-semibold text-ink">{solar.kWhPerKWp.toFixed(1)}</span>
-          <span className="mb-1 text-sm text-ink-soft">kWh/kWp today</span>
-        </div>
-        <Sparkline values={solar.series.length ? solar.series : [0, 0]} color="#ffd24c" height={48} className="mt-2" />
-        <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
-          <div><div className="font-semibold text-ink-soft">{Math.round(solar.nowGHI)}</div>W/m² now</div>
-          <div><div className="font-semibold text-ink-soft">{Math.round(solar.peakGHI)}</div>peak</div>
-          <div><div className="font-semibold text-ink-soft">{solar.peakSunHours.toFixed(1)}</div>sun hrs</div>
-        </div>
-      </GlassCard>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.solar")}</CardLabel>
+            <Sun className="size-4 text-mod" />
+          </div>
+          <div className="mt-3 flex items-end gap-2">
+            <span className="text-4xl font-semibold text-ink">{fmtNum(solar.kWhPerKWp, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</span>
+            <span className="mb-1 text-sm text-ink-soft">{t("pro.solar.yield")}</span>
+          </div>
+          <Sparkline values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={48} className="mt-2" />
+          <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
+            <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(solar.nowGHI), tag)}</div>{t("pro.solar.now")}</div>
+            <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(solar.peakGHI), tag)}</div>{t("pro.lbl.peak")}</div>
+            <div><div className="font-semibold text-ink-soft">{fmtNum(solar.peakSunHours, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>{t("pro.solar.sunHrs")}</div>
+          </div>
+        </GlassCard>
+      </motion.div>
 
       {/* Wind energy */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>Wind energy</CardLabel>
-          <Wind className="size-4 text-brand" />
-        </div>
-        <div className="mt-3 flex items-end gap-2">
-          <span className="text-4xl font-semibold text-ink">{Math.round(wind.capacityFactorNow * 100)}</span>
-          <span className="mb-1 text-sm text-ink-soft">% capacity now</span>
-        </div>
-        <Sparkline values={wind.series.length ? wind.series : [0, 0]} color="#4cc9ff" height={48} className="mt-2" />
-        <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
-          <div><div className="font-semibold text-ink-soft">{fmtSpeed(wind.now100, units)} {spd}</div>120 m wind</div>
-          <div><div className="font-semibold text-ink-soft">{Math.round(wind.avgCF24h * 100)}%</div>24 h avg</div>
-        </div>
-      </GlassCard>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.wind")}</CardLabel>
+            <Wind className="size-4 text-brand" />
+          </div>
+          <div className="mt-3 flex items-end gap-2">
+            <span className="text-4xl font-semibold text-ink">{fmtNum(Math.round(wind.capacityFactorNow * 100), tag)}</span>
+            <span className="mb-1 text-sm text-ink-soft">{t("pro.wind.capacityNow")}</span>
+          </div>
+          <Sparkline values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={48} className="mt-2" />
+          <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
+            <div><div className="font-semibold text-ink-soft">{fmtSpeed(wind.now100, units, tag)} {spd}</div>{t("pro.wind.hubWind")}</div>
+            <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(wind.avgCF24h * 100), tag)}%</div>{t("pro.wind.avg24h")}</div>
+          </div>
+        </GlassCard>
+      </motion.div>
 
       {/* Aviation */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>Aviation</CardLabel>
-          <Plane className="size-4 text-brand" />
-        </div>
-        <div className="mt-3 flex items-center gap-3">
-          <span
-            className="rounded-2xl px-3 py-1.5 text-lg font-bold"
-            style={{ background: `${CAT_COLOR[aviation.category]}1f`, color: CAT_COLOR[aviation.category] }}
-          >
-            {aviation.category}
-          </span>
-          <span className="text-xs text-ink-dim">flight category (est.)</span>
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
-          <div><div className="font-semibold text-ink-soft">{aviation.visibilityKm.toFixed(0)} km</div>visibility</div>
-          <div><div className="font-semibold text-ink-soft">{fmtSpeed(aviation.windSpeed, units)} {compass(aviation.windDir)}</div>wind</div>
-          <div><div className="font-semibold text-ink-soft">{aviation.cloudCover}%</div>cloud</div>
-        </div>
-      </GlassCard>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.aviation")}</CardLabel>
+            <Plane className="size-4 text-brand" />
+          </div>
+          <div className="mt-3 flex items-center gap-3">
+            <span
+              className="rounded-2xl px-3 py-1.5 text-lg font-bold"
+              style={{ background: `${CAT_COLOR[aviation.category]}1f`, color: CAT_COLOR[aviation.category] }}
+            >
+              {aviation.category}
+            </span>
+            <span className="text-xs text-ink-dim">{t("pro.aviation.category")}</span>
+          </div>
+          <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
+            <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(visibility), tag)} {distLabel}</div>{t("pro.aviation.visibility")}</div>
+            <div><div className="font-semibold text-ink-soft">{fmtSpeed(aviation.windSpeed, units, tag)} {compass(aviation.windDir)}</div>{t("pro.aviation.wind")}</div>
+            <div><div className="font-semibold text-ink-soft">{fmtNum(aviation.cloudCover, tag)}%</div>{t("pro.aviation.cloud")}</div>
+          </div>
+        </GlassCard>
+      </motion.div>
 
       {/* Agriculture */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>Agriculture</CardLabel>
-          <Sprout className="size-4 text-good" />
-        </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Pill ok={!agri.frostRisk} okText="No frost tonight" badText={`Frost risk · ${agri.minTonight.toFixed(0)}°`} />
-          <Pill ok={agri.sprayOk} okText="Good spray window" badText="Poor spray window" />
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
-          <div><div className="font-semibold text-ink-soft">{agri.et0Today.toFixed(1)} mm</div>ET₀ today</div>
-          <div><div className="font-semibold text-ink-soft">{agri.gdd.toFixed(1)}</div>GDD (base 10)</div>
-          <div><div className="font-semibold text-ink-soft">{agri.rainNext6h.toFixed(1)} mm</div>rain 6 h</div>
-        </div>
-      </GlassCard>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.agri")}</CardLabel>
+            <Sprout className="size-4 text-good" />
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Pill ok={!agri.frostRisk} okText={t("pro.agri.noFrost")} badText={`${t("pro.agri.frostRisk")} · ${fmtNum(Math.round(agri.minTonight), tag)}°`} />
+            <Pill ok={agri.sprayOk} okText={t("pro.agri.sprayOk")} badText={t("pro.agri.sprayPoor")} />
+          </div>
+          <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
+            <div><div className="font-semibold text-ink-soft">{fmtNum(agri.et0Today, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.et0")}</div>
+            <div><div className="font-semibold text-ink-soft">{fmtNum(agri.gdd, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>{t("pro.agri.gdd")}</div>
+            <div><div className="font-semibold text-ink-soft">{fmtNum(agri.rainNext6h, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.rain6h")}</div>
+          </div>
+        </GlassCard>
+      </motion.div>
 
       {/* Marine */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>Marine</CardLabel>
-          <Waves className="size-4 text-cold" />
-        </div>
-        {marine.available ? (
-          <>
-            <div className="mt-3 flex items-end gap-2">
-              <span className="text-4xl font-semibold text-ink">{marine.waveHeight.toFixed(1)}</span>
-              <span className="mb-1 text-sm text-ink-soft">m wave height</span>
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
-              <div><div className="font-semibold text-ink-soft">{marine.wavePeriod.toFixed(0)} s</div>period</div>
-              <div><div className="font-semibold text-ink-soft">{compass(marine.waveDirection)}</div>direction</div>
-            </div>
-          </>
-        ) : (
-          <div className="grid h-32 place-items-center text-center text-sm text-ink-dim">
-            <div>
-              <Waves className="mx-auto mb-2 size-6 opacity-50" />
-              Inland location — no marine data.
-            </div>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.marine")}</CardLabel>
+            <Waves className="size-4 text-cold" />
           </div>
-        )}
-      </GlassCard>
+          {marine.available ? (
+            <>
+              <div className="mt-3 flex items-end gap-2">
+                <span className="text-4xl font-semibold text-ink">{fmtNum(waveValue, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</span>
+                <span className="mb-1 text-sm text-ink-soft">{waveUnit} {t("pro.marine.waveHeight")}</span>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
+                <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(marine.wavePeriod), tag)} s</div>{t("pro.marine.period")}</div>
+                <div><div className="font-semibold text-ink-soft">{compass(marine.waveDirection)}</div>{t("pro.marine.direction")}</div>
+              </div>
+            </>
+          ) : (
+            <div className="grid h-32 place-items-center text-center text-sm text-ink-dim">
+              <div>
+                <Waves className="mx-auto mb-2 size-6 opacity-50" />
+                {t("pro.marine.inland")}
+              </div>
+            </div>
+          )}
+        </GlassCard>
+      </motion.div>
 
       {/* Degree days (energy demand) */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>Degree days</CardLabel>
-          <Thermometer className="size-4 text-warn" />
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-          <div className="rounded-2xl bg-bad/10 py-2">
-            <div className="text-3xl font-semibold text-bad">{Math.round(degreeDays.hdd)}</div>
-            <div className="text-xs text-ink-dim">HDD₁₈ heating</div>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.degreeDays")}</CardLabel>
+            <Thermometer className="size-4 text-warn" />
           </div>
-          <div className="rounded-2xl bg-brand/10 py-2">
-            <div className="text-3xl font-semibold text-brand">{Math.round(degreeDays.cdd)}</div>
-            <div className="text-xs text-ink-dim">CDD₁₈ cooling</div>
+          <div className="mt-3 grid grid-cols-2 gap-2 text-center">
+            <div className="rounded-2xl bg-bad/10 py-2">
+              <div className="text-3xl font-semibold text-bad">{fmtNum(Math.round(degreeDays.hdd), tag)}</div>
+              <div className="text-xs text-ink-dim">{t("pro.dd.hdd")}</div>
+            </div>
+            <div className="rounded-2xl bg-brand/10 py-2">
+              <div className="text-3xl font-semibold text-brand">{fmtNum(Math.round(degreeDays.cdd), tag)}</div>
+              <div className="text-xs text-ink-dim">{t("pro.dd.cdd")}</div>
+            </div>
           </div>
-        </div>
-        <Sparkline values={degreeDays.series.length ? degreeDays.series : [0, 0]} color={degreeDays.mode === "Heating" ? "#ff5d6c" : "#4cc9ff"} height={40} className="mt-3" />
-        <div className="mt-2 text-xs text-ink-soft">{degreeDays.mode} load · {degreeDays.trend}</div>
-      </GlassCard>
+          <Sparkline values={degreeDays.series.length ? degreeDays.series : [0, 0]} color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} height={40} className="mt-3" />
+          <div className="mt-2 text-xs text-ink-soft">{ddMode} · {ddTrend}</div>
+        </GlassCard>
+      </motion.div>
 
       {/* Fire weather */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>Fire weather</CardLabel>
-          <Flame className="size-4" style={{ color: fire.color }} />
-        </div>
-        <div className="mt-2 flex items-center gap-3">
-          <Gauge value={fire.risk} max={100} color={fire.color} size={104} label={`${fire.risk}`} sublabel={fire.category} />
-          <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
-            <div><span className="font-semibold text-ink-soft">{Math.round(fire.rh)}%</span> humidity</div>
-            <div><span className="font-semibold text-ink-soft">{fmtSpeed(fire.gust, units)} {spd}</span> gusts</div>
-            <div><span className="font-semibold text-ink-soft">{fire.antecedentRain.toFixed(1)} mm</span> rain 48 h</div>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.fire")}</CardLabel>
+            <Flame className="size-4" style={{ color: fire.color }} />
           </div>
-        </div>
-        {fire.redFlag && (
-          <div className="mt-2"><span className="rounded-full bg-bad/15 px-3 py-1 text-xs font-medium text-bad">Red-flag warning</span></div>
-        )}
-      </GlassCard>
+          <div className="mt-2 flex items-center gap-3">
+            <Gauge value={fire.risk} max={100} color={fire.color} size={104} label={fmtNum(fire.risk, tag)} sublabel={t(fire.categoryKey)} name={t("pro.sec.fire")} />
+            <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
+              <div><span className="font-semibold text-ink-soft">{fmtNum(Math.round(fire.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
+              <div><span className="font-semibold text-ink-soft">{fmtSpeed(fire.gust, units, tag)} {spd}</span> {t("pro.lbl.gusts")}</div>
+              <div><span className="font-semibold text-ink-soft">{fmtNum(fire.antecedentRain, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</span> {t("pro.fire.rain48h")}</div>
+            </div>
+          </div>
+          {fire.redFlag && (
+            <div className="mt-2"><span className="rounded-full bg-bad/15 px-3 py-1 text-xs font-medium text-bad">{t("pro.fire.redFlag")}</span></div>
+          )}
+        </GlassCard>
+      </motion.div>
 
       {/* UV & sun exposure */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>UV &amp; sun</CardLabel>
-          <SunMedium className="size-4" style={{ color: uv.color }} />
-        </div>
-        <div className="mt-2 flex items-center gap-3">
-          <Gauge value={uv.now} max={12} color={uv.color} size={104} label={`${Math.round(uv.now)}`} sublabel={uv.band} />
-          <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
-            <div><span className="font-semibold text-ink-soft">{uv.isDay ? `${uv.burnMin} min` : "—"}</span> burn time</div>
-            <div><span className="font-semibold text-ink-soft">{uv.max.toFixed(0)}</span> peak today</div>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.uv")}</CardLabel>
+            <SunMedium className="size-4" style={{ color: uv.color }} />
           </div>
-        </div>
-        <Sparkline values={uv.series.length ? uv.series : [0, 0]} color={uv.color} height={34} className="mt-2" />
-        <div className="mt-2">
-          <span
-            className="rounded-full px-3 py-1 text-xs font-medium"
-            style={{
-              background: uv.spfLevel === "bad" ? "rgba(255,93,108,0.14)" : uv.spfLevel === "warn" ? "rgba(255,210,76,0.14)" : "rgba(56,224,138,0.12)",
-              color: uv.spfLevel === "bad" ? "#ff5d6c" : uv.spfLevel === "warn" ? "#ffd24c" : "#38e08a",
-            }}
-          >
-            {uv.spf}
-          </span>
-        </div>
-      </GlassCard>
+          <div className="mt-2 flex items-center gap-3">
+            <Gauge value={uv.now} max={12} color={uv.color} size={104} label={fmtNum(Math.round(uv.now), tag)} sublabel={t(uv.bandKey)} name={t("pro.sec.uv")} />
+            <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
+              <div><span className="font-semibold text-ink-soft">{uv.isDay ? `${fmtNum(uv.burnMin, tag)} min` : "—"}</span> {t("pro.uv.burnTime")}</div>
+              <div><span className="font-semibold text-ink-soft">{fmtNum(Math.round(uv.max), tag)}</span> {t("pro.lbl.peakToday")}</div>
+            </div>
+          </div>
+          <Sparkline values={uv.series.length ? uv.series : [0, 0]} color={uv.color} height={34} className="mt-2" />
+          <div className="mt-2">
+            <span
+              className="rounded-full px-3 py-1 text-xs font-medium"
+              style={{
+                background: uv.spfLevel === "bad" ? "rgba(255,93,108,0.14)" : uv.spfLevel === "warn" ? "rgba(255,210,76,0.14)" : "rgba(56,224,138,0.12)",
+                color: uv.spfLevel === "bad" ? BAND.bad : uv.spfLevel === "warn" ? ACCENTS.mod : BAND.good,
+              }}
+            >
+              {t(uv.spfKey)}
+            </span>
+          </div>
+        </GlassCard>
+      </motion.div>
 
       {/* Storm risk */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>Storm risk</CardLabel>
-          <CloudLightning className="size-4" style={{ color: storm.color }} />
-        </div>
-        <div className="mt-3 flex items-end gap-2">
-          <span className="text-4xl font-semibold text-ink">{Math.round(storm.maxCape)}</span>
-          <span className="mb-1 text-sm text-ink-soft">J/kg CAPE</span>
-          <span className="mb-1 ms-auto rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: `${storm.color}1f`, color: storm.color }}>{storm.tier}</span>
-        </div>
-        <Sparkline values={storm.series.length ? storm.series : [0, 0]} color={storm.color} height={40} className="mt-2" />
-        <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
-          <div><div className="font-semibold text-ink-soft">{Math.round(storm.peakProb)}%</div>peak precip</div>
-          <div><div className="font-semibold text-ink-soft">{fmtSpeed(storm.maxGust, units)} {spd}</div>max gust</div>
-        </div>
-        {storm.lightning && (
-          <div className="mt-2"><span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">Lightning likely</span></div>
-        )}
-      </GlassCard>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.storm")}</CardLabel>
+            <CloudLightning className="size-4" style={{ color: storm.color }} />
+          </div>
+          <div className="mt-3 flex items-end gap-2">
+            <span className="text-4xl font-semibold text-ink">{fmtNum(Math.round(storm.maxCape), tag)}</span>
+            <span className="mb-1 text-sm text-ink-soft">{t("pro.storm.cape")}</span>
+            <span className="mb-1 ms-auto rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: `${storm.color}1f`, color: storm.color }}>{t(storm.tierKey)}</span>
+          </div>
+          <Sparkline values={storm.series.length ? storm.series : [0, 0]} color={storm.color} height={40} className="mt-2" />
+          <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
+            <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(storm.peakProb), tag)}%</div>{t("pro.storm.rainChance")}</div>
+            <div><div className="font-semibold text-ink-soft">{fmtSpeed(storm.maxGust, units, tag)} {spd}</div>{t("pro.storm.maxGust")}</div>
+          </div>
+          {storm.capped && (
+            <div className="mt-2 text-xs text-ink-dim">{t("pro.storm.cappedNote")}</div>
+          )}
+          {storm.lightning && (
+            <div className="mt-2"><span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">{t("pro.storm.lightning")}</span></div>
+          )}
+        </GlassCard>
+      </motion.div>
 
       {/* Crop VPD */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>Crop VPD</CardLabel>
-          <Droplets className="size-4" style={{ color: vpd.color }} />
-        </div>
-        <div className="mt-2 flex items-center gap-3">
-          <Gauge value={vpd.now} max={2.5} color={vpd.color} size={104} label={vpd.now.toFixed(1)} sublabel={vpd.band} />
-          <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
-            <div><span className="font-semibold text-ink-soft">{vpd.hoursOptimal} h</span> in range</div>
-            <div><span className="font-semibold text-ink-soft">{vpd.peak.toFixed(1)} kPa</span> peak today</div>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.vpd")}</CardLabel>
+            <Droplets className="size-4" style={{ color: vpd.color }} />
           </div>
-        </div>
-        <Sparkline values={vpd.series.length ? vpd.series : [0, 0]} color={vpd.color} height={34} className="mt-2" />
-      </GlassCard>
+          <div className="mt-2 flex items-center gap-3">
+            <Gauge value={vpd.now} max={2.5} color={vpd.color} size={104} label={fmtNum(vpd.now, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} sublabel={t(vpd.bandKey)} name={t("pro.sec.vpd")} />
+            <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
+              <div><span className="font-semibold text-ink-soft">{fmtNum(vpd.hoursOptimal, tag)} h</span> {t("pro.vpd.inRange")}</div>
+              <div><span className="font-semibold text-ink-soft">{fmtNum(vpd.peak, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa</span> {t("pro.lbl.peakToday")}</div>
+            </div>
+          </div>
+          <Sparkline values={vpd.series.length ? vpd.series : [0, 0]} color={vpd.color} height={34} className="mt-2" />
+        </GlassCard>
+      </motion.div>
 
       {/* Fog risk */}
-      <GlassCard>
-        <div className="flex items-center justify-between">
-          <CardLabel>Fog risk</CardLabel>
-          <CloudFog className="size-4" style={{ color: fog.color }} />
-        </div>
-        <div className="mt-2 flex items-center gap-3">
-          <Gauge value={fog.risk} max={100} color={fog.color} size={104} label={`${fog.risk}`} sublabel={fog.category} />
-          <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
-            <div><span className="font-semibold text-ink-soft">{fog.spread.toFixed(1)}°</span> dew-pt spread</div>
-            <div><span className="font-semibold text-ink-soft">{Math.round(fog.rh)}%</span> humidity</div>
-            <div><span className="font-semibold text-ink-soft">{fog.onset}</span> onset</div>
+      <motion.div variants={card}>
+        <GlassCard>
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.fog")}</CardLabel>
+            <CloudFog className="size-4" style={{ color: fog.color }} />
           </div>
-        </div>
-        {fog.lowVis && (
-          <div className="mt-2"><span className="rounded-full bg-warn/15 px-3 py-1 text-xs font-medium text-warn">Visibility {Math.round(fog.visM)} m now</span></div>
-        )}
-      </GlassCard>
+          <div className="mt-2 flex items-center gap-3">
+            <Gauge value={fog.risk} max={100} color={fog.color} size={104} label={fmtNum(fog.risk, tag)} sublabel={t(fog.categoryKey)} name={t("pro.sec.fog")} />
+            <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
+              <div><span className="font-semibold text-ink-soft">{fmtNum(fog.spread, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}°</span> {t("pro.fog.spread")}</div>
+              <div><span className="font-semibold text-ink-soft">{fmtNum(Math.round(fog.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
+              <div><span className="font-semibold text-ink-soft">{fog.onset}</span> {t("pro.fog.onset")}</div>
+            </div>
+          </div>
+          {fog.lowVis && (
+            <div className="mt-2"><span className="rounded-full bg-warn/15 px-3 py-1 text-xs font-medium text-warn">{t("pro.fog.lowVis")} {fmtNum(Math.round(fog.visM), tag)} m</span></div>
+          )}
+        </GlassCard>
+      </motion.div>
 
       {/* Renewable summary */}
-      <GlassCard strong>
-        <CardLabel>Renewable outlook</CardLabel>
-        <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-          {summary(solar.kWhPerKWp, wind.avgCF24h)}
-        </p>
-        <div className="mt-3 flex gap-2">
-          <div className="flex-1 rounded-2xl bg-mod/10 p-3 text-center">
-            <div className="text-lg font-semibold text-mod">{solar.kWhPerKWp.toFixed(1)}</div>
-            <div className="text-xs text-ink-dim">solar kWh/kWp</div>
+      <motion.div variants={card}>
+        <GlassCard strong>
+          <CardLabel>{t("pro.sec.renewable")}</CardLabel>
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+            {summaryText(t, solar.kWhPerKWp, wind.avgCF24h)}
+          </p>
+          <div className="mt-3 flex gap-2">
+            <div className="flex-1 rounded-2xl bg-mod/10 p-3 text-center">
+              <div className="text-lg font-semibold text-mod">{fmtNum(solar.kWhPerKWp, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>
+              <div className="text-xs text-ink-dim">{t("pro.renewable.solar")}</div>
+            </div>
+            <div className="flex-1 rounded-2xl bg-brand/10 p-3 text-center">
+              <div className="text-lg font-semibold text-brand">{fmtNum(Math.round(wind.avgCF24h * 100), tag)}%</div>
+              <div className="text-xs text-ink-dim">{t("pro.renewable.wind")}</div>
+            </div>
           </div>
-          <div className="flex-1 rounded-2xl bg-brand/10 p-3 text-center">
-            <div className="text-lg font-semibold text-brand">{Math.round(wind.avgCF24h * 100)}%</div>
-            <div className="text-xs text-ink-dim">wind capacity</div>
-          </div>
-        </div>
-      </GlassCard>
-    </div>
+        </GlassCard>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -306,19 +383,18 @@ function Pill({ ok, okText, badText }: { ok: boolean; okText: string; badText: s
   return (
     <span
       className="rounded-full px-3 py-1 text-xs font-medium"
-      style={ok ? { background: "rgba(56,224,138,0.12)", color: "#38e08a" } : { background: "rgba(255,93,108,0.12)", color: "#ff5d6c" }}
+      style={ok ? { background: "rgba(56,224,138,0.12)", color: BAND.good } : { background: "rgba(255,93,108,0.12)", color: BAND.bad }}
     >
       {ok ? okText : badText}
     </span>
   );
 }
 
-function summary(solarYield: number, windCF: number): string {
-  const s = solarYield >= 5 ? "strong" : solarYield >= 3 ? "moderate" : "weak";
-  const w = windCF >= 0.4 ? "strong" : windCF >= 0.2 ? "moderate" : "light";
-  return `Solar generation looks ${s} today and wind generation looks ${w}. ${
-    solarYield >= 4 || windCF >= 0.35
-      ? "Favorable conditions for renewable output."
-      : "Below-average renewable yield expected."
-  }`;
+// Renewable outlook prose, assembled from localized fragments (strength bands +
+// a verdict) — never concatenated English. Both halves resolve through t().
+function summaryText(t: (k: string) => string, solarYield: number, windCF: number): string {
+  const s = solarYield >= 5 ? t("pro.lvl.strong") : solarYield >= 3 ? t("pro.lvl.moderate") : t("pro.lvl.weak");
+  const w = windCF >= 0.4 ? t("pro.lvl.strong") : windCF >= 0.2 ? t("pro.lvl.moderate") : t("pro.lvl.light");
+  const verdict = solarYield >= 4 || windCF >= 0.35 ? t("pro.renewable.favorable") : t("pro.renewable.belowAvg");
+  return `${t("pro.renewable.solarLooks")} ${s}. ${t("pro.renewable.windLooks")} ${w}. ${verdict}`;
 }
