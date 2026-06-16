@@ -44,7 +44,18 @@ next-env.d.ts
 /scripts/cities15000.txt
 /scripts/cities15000.zip
 
-# local dev-server runtime artifacts (start.ps1 -Background)
+# local dev-server runtime artifacts (start.ps1 / stop.ps1)
 /dev.log
 /dev.err.log
 /.dev-server.pid
+/backend.log
+/.backend-server.pid
+
+# editor / agent local tooling (not part of the project)
+/.claude/
+
+# playwright e2e output
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

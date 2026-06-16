@@ -44,8 +44,16 @@ with Apple Weather, AccuWeather and Tomorrow.io — and to run with **zero API k
   Multi-coordinate requests power the map's temperature/wind grid in one call.
 - **[RainViewer](https://www.rainviewer.com/api.html)** — live precipitation radar
   & satellite tiles.
-- **CARTO** dark basemap raster tiles; **BigDataCloud** reverse geocoding for
-  "use my location".
+- **CARTO** dark basemap raster tiles; **[BigDataCloud](https://www.bigdatacloud.com)**
+  reverse geocoding (turns coordinates into a localized city name) for
+  "use my location" and language switches. Coordinates are coarsened to
+  ~street-block precision before they are sent.
+- **IP geolocation (coarse, prompt-free location detection).** On load the app
+  derives an approximate location from the visitor's IP via the same-origin
+  `/api/location` route, which queries these keyless sub-processors in order:
+  **[GeoJS](https://www.geojs.io)**, **[ipapi.co](https://ipapi.co)** and
+  **[ipwho.is](https://ipwho.is)**. Precise device GPS is never requested
+  automatically — only on an explicit "use my location" gesture.
 
 ## Run it
 
