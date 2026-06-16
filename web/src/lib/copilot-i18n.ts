@@ -4,6 +4,8 @@
  * speak the same 29 languages. Any missing key/language falls back to English.
  */
 
+import { fmtNum } from "./units";
+
 type Dict = Record<string, string>;
 
 const SUPPORTED = new Set([
@@ -428,8 +430,18 @@ const PHRASES: Record<string, Dict> = {
 
 export class CopilotL10n {
   readonly lang: string;
+  /** Active BCP-47 tag, used to render raw numbers in the locale's native
+   *  digits (Arabic-Indic for `ar`, Persian for `fa`) — see {@link fmt}. */
+  readonly tag: string;
   constructor(code: string) {
     this.lang = SUPPORTED.has(code) ? code : "en";
+    let tag = this.lang;
+    try {
+      tag = Intl.getCanonicalLocales(this.lang)[0] ?? this.lang;
+    } catch {
+      tag = "en";
+    }
+    this.tag = tag;
   }
   private g(t: Record<string, Dict>, k: string): string {
     return t[this.lang]?.[k] ?? t.en[k] ?? k;
@@ -437,9 +449,18 @@ export class CopilotL10n {
   p(key: string): string {
     return this.g(PHRASES, key);
   }
+  /**
+   * Fill a phrase template's {placeholders}. Numeric values are rendered through
+   * `fmtNum` in the active locale's native digits — so an Arabic/Persian answer
+   * shows "٨٠٪" / "۸۰" rather than leaking Latin "80". String values (already
+   * localized upstream, e.g. fmtTemp/fmtSpeed output) pass through untouched.
+   */
   fmt(key: string, vars: Record<string, string | number>): string {
     let s = this.p(key);
-    for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
+    for (const [k, v] of Object.entries(vars)) {
+      const out = typeof v === "number" ? fmtNum(v, this.tag) : v;
+      s = s.split(`{${k}}`).join(out);
+    }
     return s;
   }
   condition(kind: string): string {

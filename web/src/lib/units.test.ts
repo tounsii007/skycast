@@ -1,0 +1,177 @@
+import { describe, it, expect } from "vitest";
+import {
+  unitsFor,
+  toTemp,
+  toSpeed,
+  toDistance,
+  fmtNum,
+  fmtTemp,
+  fmtSpeed,
+  compass,
+  dewPoint,
+  aqiBand,
+  uvBand,
+  tempColor,
+  tempRgb,
+  inkOn,
+} from "@/lib/units";
+
+describe("unitsFor", () => {
+  it("returns metric notation for the metric system", () => {
+    expect(unitsFor("metric")).toEqual({ system: "metric", temp: "°C", speed: "km/h", distance: "km" });
+  });
+  it("returns imperial notation for the imperial system", () => {
+    expect(unitsFor("imperial")).toEqual({ system: "imperial", temp: "°F", speed: "mph", distance: "mi" });
+  });
+});
+
+describe("toTemp / toSpeed / toDistance", () => {
+  it("leaves metric values unchanged", () => {
+    expect(toTemp(20, "metric")).toBe(20);
+    expect(toSpeed(100, "metric")).toBe(100);
+    expect(toDistance(50, "metric")).toBe(50);
+  });
+  it("converts °C to °F for imperial", () => {
+    expect(toTemp(0, "imperial")).toBe(32);
+    expect(toTemp(100, "imperial")).toBe(212);
+    expect(toTemp(-40, "imperial")).toBe(-40);
+  });
+  it("converts km/h to mph for imperial", () => {
+    expect(toSpeed(100, "imperial")).toBeCloseTo(62.1371, 3);
+  });
+  it("converts km to miles for imperial", () => {
+    expect(toDistance(100, "imperial")).toBeCloseTo(62.1371, 3);
+  });
+});
+
+describe("fmtNum", () => {
+  it("rounds to integer and drops grouping for LTR locales by default", () => {
+    expect(fmtNum(1234.7, "en")).toBe("1235");
+    expect(fmtNum(1000000, "en")).toBe("1000000");
+  });
+  it("honors caller-supplied fraction-digit options", () => {
+    expect(fmtNum(3.14159, "en", { maximumFractionDigits: 2 })).toBe("3.14");
+  });
+  it("renders Arabic-Indic digits for the ar locale (native-digit path)", () => {
+    expect(fmtNum(23, "ar")).toBe("٢٣");
+  });
+  it("renders extended Persian digits for the fa locale", () => {
+    expect(fmtNum(23, "fa")).toBe("۲۳");
+  });
+  it("keeps an explicit -u-nu- numbering-system tag untouched", () => {
+    // A tag that already carries a numbering-system extension should be used
+    // verbatim — withDigits must not append a second -u-nu-.
+    expect(fmtNum(23, "ar-u-nu-latn")).toBe("23");
+  });
+});
+
+describe("fmtTemp", () => {
+  it("rounds and appends the degree sign by default", () => {
+    expect(fmtTemp(20.4, "metric")).toBe("20°");
+    expect(fmtTemp(20.6, "metric")).toBe("21°");
+  });
+  it("converts to Fahrenheit for imperial", () => {
+    expect(fmtTemp(0, "imperial")).toBe("32°");
+  });
+  it("omits the degree sign when withDeg is false", () => {
+    expect(fmtTemp(20, "metric", false)).toBe("20");
+  });
+  it("renders native digits when a locale tag is supplied", () => {
+    expect(fmtTemp(23, "metric", true, "ar")).toBe("٢٣°");
+  });
+  it("uses the byte-identical Latin path when no tag is given", () => {
+    expect(fmtTemp(-5, "metric", false)).toBe("-5");
+  });
+});
+
+describe("fmtSpeed", () => {
+  it("rounds the metric value with no tag", () => {
+    expect(fmtSpeed(12.4, "metric")).toBe("12");
+  });
+  it("converts to mph for imperial", () => {
+    expect(fmtSpeed(100, "imperial")).toBe("62");
+  });
+  it("renders native digits when a locale tag is supplied", () => {
+    expect(fmtSpeed(23, "metric", "ar")).toBe("٢٣");
+  });
+});
+
+describe("compass", () => {
+  it("maps cardinal bearings to their abbreviations", () => {
+    expect(compass(0)).toBe("N");
+    expect(compass(90)).toBe("E");
+    expect(compass(180)).toBe("S");
+    expect(compass(270)).toBe("W");
+  });
+  it("wraps 360° back to N", () => {
+    expect(compass(360)).toBe("N");
+  });
+  it("rounds to the nearest 22.5° sector", () => {
+    expect(compass(22)).toBe("NNE");
+    expect(compass(45)).toBe("NE");
+  });
+});
+
+describe("dewPoint", () => {
+  it("equals the temperature at full saturation", () => {
+    expect(dewPoint(20, 100)).toBeCloseTo(20, 1);
+  });
+  it("is below temperature for sub-saturated air", () => {
+    expect(dewPoint(20, 50)).toBeLessThan(20);
+    expect(dewPoint(20, 50)).toBeCloseTo(9.27, 1);
+  });
+  it("returns the temperature when humidity is non-positive (guard)", () => {
+    expect(dewPoint(15, 0)).toBe(15);
+  });
+});
+
+describe("aqiBand", () => {
+  it("buckets by US AQI breakpoints", () => {
+    expect(aqiBand(50).label).toBe(aqiBand(0).label); // band 0 boundary inclusive
+    expect(aqiBand(51).color).toBe("#ffd24c"); // band 1
+    expect(aqiBand(150).color).toBe("#ff9f43"); // band 2 upper edge
+    expect(aqiBand(200).color).toBe("#ff5d6c"); // band 3 upper edge
+    expect(aqiBand(300).color).toBe("#b06cff"); // band 4 upper edge
+    expect(aqiBand(400).color).toBe("#d96073"); // band 5 hazardous
+  });
+  it("localizes the label and falls back to English for unknown locales", () => {
+    expect(aqiBand(10, "zzz").label).toBe(aqiBand(10, "en").label);
+  });
+});
+
+describe("uvBand", () => {
+  it("buckets by WHO UV breakpoints", () => {
+    expect(uvBand(2).color).toBe("#38e08a"); // low edge
+    expect(uvBand(5).color).toBe("#ffd24c"); // moderate edge
+    expect(uvBand(7).color).toBe("#ff9f43"); // high edge
+    expect(uvBand(10).color).toBe("#ff5d6c"); // very high edge
+    expect(uvBand(11).color).toBe("#b06cff"); // extreme
+  });
+});
+
+describe("tempColor / tempRgb", () => {
+  it("pins to the coolest stop at or below the low end", () => {
+    expect(tempColor(-15)).toBe("rgb(124, 92, 255)");
+    expect(tempColor(-100)).toBe("rgb(124, 92, 255)");
+    expect(tempRgb(-100)).toEqual([124, 92, 255]);
+  });
+  it("pins to the warmest stop at or above the high end", () => {
+    expect(tempColor(38)).toBe("rgb(255, 93, 108)");
+    expect(tempColor(100)).toBe("rgb(255, 93, 108)");
+    expect(tempRgb(100)).toEqual([255, 93, 108]);
+  });
+  it("interpolates between adjacent stops", () => {
+    // Midway between -15 (#7c5cff = 124,92,255) and -5 (#4c7bff = 76,123,255).
+    expect(tempColor(-10)).toBe("rgb(100, 108, 255)");
+    expect(tempRgb(-10)).toEqual([100, 108, 255]);
+  });
+});
+
+describe("inkOn", () => {
+  it("returns light ink on dark (cool/violet) chips", () => {
+    expect(inkOn(-15)).toBe("#f4f8ff");
+  });
+  it("returns dark ink on bright (warm/amber) chips", () => {
+    expect(inkOn(24)).toBe("#06122a");
+  });
+});

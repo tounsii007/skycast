@@ -5,7 +5,7 @@ import { EXTRA } from "@/lib/i18n-extra";
 const LANGS = LOCALES.map((l) => l.code);
 
 describe("UI string tables are complete for every language", () => {
-  it("LOCALES lists 29 unique languages", () => {
+  it("LOCALES lists 30 unique languages", () => {
     expect(LANGS.length).toBe(30);
     expect(new Set(LANGS).size).toBe(30);
   });
