@@ -1,0 +1,115 @@
+"use client";
+
+import { useRef, type ComponentType } from "react";
+import { cn } from "@/lib/cn";
+
+export interface SegmentedItem<T extends string> {
+  key: T;
+  label: string;
+  /** Optional leading icon (lucide component or any SVG-returning component). */
+  icon?: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+}
+
+interface Props<T extends string> {
+  items: SegmentedItem<T>[];
+  value: T;
+  onChange: (value: T) => void;
+  /** Accessible name for the group (becomes the tablist's aria-label). */
+  ariaLabel: string;
+  /**
+   * Visual treatment. Both share one component + one set of a11y semantics:
+   *   - "track":  a single pill track (StatsChart's temp/precip/wind tabs).
+   *   - "pills":  separate glass pills (TravelExplorer's category tabs).
+   * The rendered classes match each site's prior markup exactly.
+   */
+  variant?: "track" | "pills";
+  className?: string;
+  /** Optional id prefix so external tabpanels can be wired via aria-controls. */
+  idBase?: string;
+  /** aria-controls target for the active tab (single shared panel). */
+  controls?: string;
+}
+
+/**
+ * One accessible segmented control, replacing the tab/segmented-button idiom
+ * that was reinvented across the dashboard. Implements the ARIA tablist pattern
+ * with roving tabindex + arrow/Home/End keyboard navigation (the behaviour
+ * TravelExplorer added by hand in iteration 7), so every adopter gets the same
+ * keyboard a11y for free.
+ */
+export function Segmented<T extends string>({
+  items,
+  value,
+  onChange,
+  ariaLabel,
+  variant = "track",
+  className,
+  idBase,
+  controls,
+}: Props<T>) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const onKey = (e: React.KeyboardEvent, i: number) => {
+    let next = i;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % items.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + items.length) % items.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = items.length - 1;
+    else return;
+    e.preventDefault();
+    onChange(items[next].key);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <div
+      role="tablist"
+      aria-label={ariaLabel}
+      className={cn(
+        variant === "track"
+          ? "inset-surface flex gap-1 rounded-2xl p-1"
+          : "flex flex-wrap gap-2",
+        className,
+      )}
+    >
+      {items.map((it, i) => {
+        const selected = value === it.key;
+        const Icon = it.icon;
+        return (
+          <button
+            key={it.key}
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
+            role="tab"
+            id={idBase ? `${idBase}-${it.key}` : undefined}
+            aria-selected={selected}
+            aria-controls={controls}
+            tabIndex={selected ? 0 : -1}
+            onClick={() => onChange(it.key)}
+            onKeyDown={(e) => onKey(e, i)}
+            className={
+              variant === "track"
+                ? cn(
+                    "rounded-xl px-3 py-1 text-xs font-medium transition",
+                    selected ? "bg-brand/20 text-brand" : "text-ink-dim hover:text-ink",
+                  )
+                : cn(
+                    "flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium transition",
+                    selected ? "glass-strong text-ink" : "glass text-ink-soft hover:text-ink",
+                  )
+            }
+          >
+            {Icon && (
+              <Icon
+                className={cn("size-4", variant === "pills" && selected ? "text-brand" : undefined)}
+                aria-hidden={true}
+              />
+            )}
+            {it.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

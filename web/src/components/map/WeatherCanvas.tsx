@@ -533,6 +533,7 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
     />
   );

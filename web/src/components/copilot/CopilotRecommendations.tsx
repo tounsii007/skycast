@@ -16,8 +16,10 @@ import {
 import { weatherInfo } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { ACCENTS } from "@/lib/colors";
 
-const scoreHue = (s: number) => (s >= 75 ? "#38e08a" : s >= 50 ? "#ffd24c" : "#ff5d6c");
+const scoreHue = (s: number) => (s >= 75 ? ACCENTS.good : s >= 50 ? ACCENTS.mod : ACCENTS.bad);
 
 export function CopilotRecommendations() {
   const { forecast } = useForecastData();
@@ -26,7 +28,7 @@ export function CopilotRecommendations() {
   const { data: air } = useAirQuality(place.latitude, place.longitude);
 
   if (!forecast) {
-    return <GlassCard className="h-[520px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[520px] rounded-3xl glass" />;
   }
   const ctx: CopilotContext = { place, forecast, air, units, lang: code };
   const recs = recommendations(ctx);
@@ -75,7 +77,7 @@ export function CopilotRecommendations() {
     const maxPollen = grains.length ? Math.max(...grains) : 0;
     sevAllergy = maxPollen > 50 ? 2 : maxPollen > 20 ? 1 : 0;
   }
-  const sevColor = (s: number) => (s >= 2 ? "#ff5d6c" : s >= 1 ? "#ffd24c" : "#38e08a");
+  const sevColor = (s: number) => (s >= 2 ? ACCENTS.bad : s >= 1 ? ACCENTS.mod : ACCENTS.good);
   const groups = [
     { key: "clothing", title: t("cop.grpClothing"), recs: recs.clothing, sev: sevClothing },
     { key: "activity", title: t("cop.grpActivity"), recs: recs.activity, sev: sevActivity },
@@ -101,7 +103,7 @@ export function CopilotRecommendations() {
               {best && (
                 <span className="flex items-center gap-1 text-[11px] text-ink-soft">
                   <Sun className="size-3 text-good" />
-                  <span className="tabular-nums">{fmtH(best.startTime)}–{fmtH(best.endTime)}</span>
+                  <span className="tnum">{fmtH(best.startTime)}–{fmtH(best.endTime)}</span>
                 </span>
               )}
             </div>
@@ -121,7 +123,7 @@ export function CopilotRecommendations() {
                       }}
                       title={`${h.score}`}
                     />
-                    <span className="h-3 text-[9px] tabular-nums text-ink-dim">
+                    <span className="h-3 text-[9px] tnum text-ink-dim">
                       {i % 3 === 0 ? fmtH(h.time) : ""}
                     </span>
                   </div>
@@ -143,7 +145,7 @@ export function CopilotRecommendations() {
           <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset").toLowerCase()}</CardLabel>
           <div
             className="relative mt-4 h-2 rounded-full"
-            style={{ background: "linear-gradient(90deg,#1b2440,#ff9f43 25%,#ffd24c 50%,#ff9f43 75%,#1b2440)" }}
+            style={{ background: `linear-gradient(90deg,#1b2440,${ACCENTS.warn} 25%,${ACCENTS.mod} 50%,${ACCENTS.warn} 75%,#1b2440)` }}
           >
             {cur.isDay && dayFrac > 0 && dayFrac < 1 && (
               <div
@@ -156,19 +158,19 @@ export function CopilotRecommendations() {
             <div className="flex items-center gap-1.5">
               <Sunrise className="size-4 text-warn" />
               <div>
-                <div className="font-medium tabular-nums text-ink">{fmtClock(day0.sunrise)}</div>
+                <div className="font-medium tnum text-ink">{fmtClock(day0.sunrise)}</div>
                 <div className="text-ink-dim">{t("m.sunrise")}</div>
               </div>
             </div>
             <div className="text-center">
-              <div className="font-medium tabular-nums text-ink-soft">
+              <div className="font-medium tnum text-ink-soft">
                 {Math.floor(daylightMin / 60)}h {String(daylightMin % 60).padStart(2, "0")}m
               </div>
               <div className="text-ink-dim">{t("m.daylight")}</div>
             </div>
             <div className="flex items-center gap-1.5">
               <div className="text-end">
-                <div className="font-medium tabular-nums text-ink">{fmtClock(day0.sunset)}</div>
+                <div className="font-medium tnum text-ink">{fmtClock(day0.sunset)}</div>
                 <div className="text-ink-dim">{t("m.sunset")}</div>
               </div>
               <Sunset className="size-4 text-hot" />
@@ -193,7 +195,7 @@ function RecGroup({ title, recs, accent }: { title: string; recs: Recommendation
       </div>
       <div className="mt-3 flex flex-col gap-2">
         {recs.map((r, i) => (
-          <div key={i} className="flex gap-3 rounded-2xl bg-white/[0.03] p-3">
+          <div key={i} className="inset-surface flex gap-3 rounded-2xl p-3">
             <span className="text-lg leading-none">{r.icon}</span>
             <div className="min-w-0">
               <div className="text-sm font-medium text-ink">{r.title}</div>

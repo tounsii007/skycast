@@ -6,10 +6,11 @@ import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtSpeed, fmtTemp } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 export function HourlyStrip() {
   const { forecast, loading } = useForecastData();
@@ -18,7 +19,7 @@ export function HourlyStrip() {
   const [sel, setSel] = useState(0);
 
   if (loading || !forecast) {
-    return <GlassCard className="h-[150px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[150px] rounded-3xl glass" />;
   }
 
   const spd = units === "imperial" ? "mph" : "km/h";
@@ -45,13 +46,14 @@ export function HourlyStrip() {
               : new Intl.DateTimeFormat(tag, { hour: "numeric", timeZone: forecast.timezone }).format(d);
           const active = idx === sel;
           return (
-            <button
+            <motion.button
               key={h.time}
               type="button"
               onClick={() => setSel(idx)}
               aria-pressed={active}
+              whileTap={{ scale: 0.94 }}
               className={`flex min-w-[62px] flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 transition ${
-                active ? "bg-brand/15 ring-1 ring-brand/40" : "hover:bg-white/5"
+                active ? "bg-brand/15 ring-1 ring-brand/40" : "ring-1 ring-transparent hover:bg-white/5 hover:ring-white/10"
               }`}
             >
               <span className="text-xs font-medium text-ink-soft">{label}</span>
@@ -63,16 +65,16 @@ export function HourlyStrip() {
                 label={localizedCondition(h.weatherCode, code)}
                 className="size-8"
               />
-              <span className="text-sm font-semibold text-ink">{fmtTemp(h.temperature, units)}</span>
-              <span className={`flex items-center gap-0.5 text-xs ${h.precipitationProbability >= 30 ? "text-brand" : "text-ink-dim"}`}>
+              <span className="tnum text-sm font-semibold text-ink">{fmtTemp(h.temperature, units, true, tag)}</span>
+              <span className={`tnum flex items-center gap-0.5 text-xs ${h.precipitationProbability >= 30 ? "text-brand" : "text-ink-dim"}`}>
                 <Droplet className="size-2.5" />
-                {h.precipitationProbability}%
+                {fmtNum(h.precipitationProbability, tag)}%
               </span>
-              <span className="flex items-center gap-0.5 text-[10px] text-ink-dim">
+              <span className="tnum flex items-center gap-0.5 text-[10px] text-ink-dim">
                 <Wind className="size-2.5" />
-                {fmtSpeed(h.windSpeed, units)}
+                {fmtSpeed(h.windSpeed, units, tag)}
               </span>
-            </button>
+            </motion.button>
           );
         })}
       </div>
@@ -83,20 +85,20 @@ export function HourlyStrip() {
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22 }}
-          className="mt-3 rounded-2xl bg-white/[0.03] p-3"
+          className="inset-surface mt-3 rounded-2xl p-3"
         >
           <div className="mb-2.5 flex items-center gap-2">
             <AnimatedWeatherIcon code={sh.weatherCode} isDay={sh.isDay} label={localizedCondition(sh.weatherCode, code)} className="size-6" />
-            <span className="text-sm font-semibold text-ink">{selTime}</span>
+            <span className="tnum text-sm font-semibold text-ink">{selTime}</span>
             <span className="truncate text-xs text-ink-soft">· {localizedCondition(sh.weatherCode, code)}</span>
           </div>
           <div className="grid grid-cols-3 gap-3 gap-y-3 text-xs sm:grid-cols-6">
-            <Stat icon={Thermometer} caption={t("lbl.feelsLike")} value={fmtTemp(sh.apparentTemperature, units)} />
-            <Stat icon={Wind} caption={t("m.wind")} value={`${fmtSpeed(sh.windSpeed, units)}–${fmtSpeed(sh.windGusts, units)} ${spd}`} />
-            <Stat icon={CloudRain} caption={`${sh.precipitationProbability}%`} value={`${sh.precipitation.toFixed(1)} mm`} />
-            <Stat icon={Droplets} caption={t("m.humidity")} value={`${sh.humidity}%`} />
-            <Stat icon={SunMedium} caption={t("m.uvIndex")} value={`${Math.round(sh.uvIndex)}`} />
-            <Stat icon={Cloud} caption={t("m.cloud")} value={`${sh.cloudCover}%`} />
+            <Stat icon={Thermometer} caption={t("lbl.feelsLike")} value={fmtTemp(sh.apparentTemperature, units, true, tag)} />
+            <Stat icon={Wind} caption={t("m.wind")} value={`${fmtSpeed(sh.windSpeed, units, tag)}–${fmtSpeed(sh.windGusts, units, tag)} ${spd}`} />
+            <Stat icon={CloudRain} caption={`${sh.precipitation.toFixed(1)} mm`} value={`${fmtNum(sh.precipitationProbability, tag)}%`} />
+            <Stat icon={Droplets} caption={t("m.humidity")} value={`${fmtNum(sh.humidity, tag)}%`} />
+            <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(sh.uvIndex), tag)} />
+            <Stat icon={Cloud} caption={t("m.cloud")} value={`${fmtNum(sh.cloudCover, tag)}%`} />
           </div>
         </motion.div>
       )}
@@ -109,8 +111,8 @@ function Stat({ icon: Icon, caption, value }: { icon: typeof Wind; caption: stri
     <div className="flex items-center gap-2">
       <Icon className="size-4 shrink-0 text-brand/80" />
       <div className="min-w-0">
-        <div className="truncate font-semibold text-ink">{value}</div>
-        <div className="truncate text-[10px] text-ink-dim">{caption}</div>
+        <div className="tnum truncate font-semibold text-ink">{value}</div>
+        <div className="tnum truncate text-[10px] text-ink-dim">{caption}</div>
       </div>
     </div>
   );

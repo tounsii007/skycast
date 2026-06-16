@@ -4,19 +4,20 @@ import { ArrowRight, Plane } from "lucide-react";
 import Link from "next/link";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useLocation } from "@/lib/location-context";
-import { useT } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n";
 import { CITIES } from "@/lib/travel-data";
 import { comfortScore, scoreLabel } from "@/lib/travel";
 import { fmtTemp } from "@/lib/units";
 import { Flag } from "@/components/ui/Flag";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 const SUBSET = CITIES.slice(0, 10);
 
 export function TravelCard() {
   const { units } = useLocation();
-  const t = useT();
+  const { t, tag } = useLocale();
   const { data, loading } = useDestinationBriefs(SUBSET);
 
   const ranked = [...data]
@@ -34,20 +35,20 @@ export function TravelCard() {
       <div className="mt-3 flex flex-1 flex-col gap-1.5">
         {loading && ranked.length === 0
           ? Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-12 rounded-2xl skeleton" />
+              <Skeleton key={i} className="h-12 rounded-2xl" />
             ))
           : ranked.map((r, i) => {
               const sl = scoreLabel(r.score);
               return (
-                <div key={r.dest.name} className="flex items-center gap-3 rounded-2xl bg-white/[0.03] px-3 py-2">
+                <div key={r.dest.name} className="inset-surface flex items-center gap-3 rounded-2xl px-3 py-2">
                   <Flag code={r.dest.countryCode} className="text-base" />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium text-ink">{r.dest.name}</div>
-                    <div className="text-xs" style={{ color: sl.color }}>{sl.label}</div>
+                    <div className="text-xs" style={{ color: sl.color }}>{t(sl.label)}</div>
                   </div>
                   <WeatherIcon code={r.brief.weatherCode} isDay={r.brief.isDay} className="size-5 text-ink-soft" />
-                  <span className="w-10 text-end text-sm font-semibold text-ink">
-                    {fmtTemp(r.brief.temperature, units)}
+                  <span className="tnum w-10 text-end text-sm font-semibold text-ink">
+                    {fmtTemp(r.brief.temperature, units, true, tag)}
                   </span>
                 </div>
               );

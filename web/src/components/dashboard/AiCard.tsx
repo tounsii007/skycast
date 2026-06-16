@@ -48,7 +48,7 @@ export function AiCard() {
             <Link
               key={k}
               href={`/copilot?q=${encodeURIComponent(s)}`}
-              className="flex items-center justify-between rounded-xl bg-white/[0.04] px-3 py-2 text-xs text-ink-soft transition hover:bg-white/[0.08] hover:text-ink"
+              className="inset-surface flex items-center justify-between rounded-xl px-3 py-2 text-xs text-ink-soft transition hover:bg-white/[0.08] hover:text-ink"
             >
               {s}
               <ArrowRight className="size-3.5 opacity-60 rtl:-scale-x-100" />

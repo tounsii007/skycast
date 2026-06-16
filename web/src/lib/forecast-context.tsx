@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
-import { useForecast } from "./hooks";
+import { useForecast, type StaleForecast } from "./hooks";
 import { useLocation } from "./location-context";
 import { applyWeatherPreview, EMPTY_PREVIEW, type PreviewParams } from "./weather-preview";
 import type { Forecast } from "./types";
@@ -10,6 +10,11 @@ interface ForecastState {
   forecast: Forecast | null;
   loading: boolean;
   error: string | null;
+  retry: () => void;
+  /** Last-known-good forecast for the active place, present only while `error`
+   *  is set and a cache entry exists — lets consumers render stale data
+   *  (clearly marked) instead of only an error card. */
+  stale: StaleForecast | null;
 }
 
 const Ctx = createContext<ForecastState | null>(null);
@@ -33,8 +38,20 @@ export function ForecastProvider({ children }: { children: ReactNode }) {
     [state.data, preview],
   );
 
+  // Apply the same preview override to the stale fallback so a marked-stale
+  // render stays visually consistent with a live one.
+  const stale = useMemo<StaleForecast | null>(
+    () =>
+      state.stale
+        ? { forecast: applyWeatherPreview(state.stale.forecast, preview)!, ts: state.stale.ts }
+        : null,
+    [state.stale, preview],
+  );
+
   return (
-    <Ctx.Provider value={{ forecast, loading: state.loading, error: state.error }}>
+    <Ctx.Provider
+      value={{ forecast, loading: state.loading, error: state.error, retry: state.retry, stale }}
+    >
       {children}
     </Ctx.Provider>
   );
@@ -44,4 +61,33 @@ export function useForecastData(): ForecastState {
   const ctx = useContext(Ctx);
   if (!ctx) throw new Error("useForecastData must be used within ForecastProvider");
   return ctx;
+}
+
+/**
+ * Overrides the forecast context for its subtree to render a stale (last-known-
+ * good) forecast as the active data while the live fetch is errored. Child
+ * cards therefore show the cached forecast instead of their own error/skeleton
+ * states. The original `error`/`retry`/`stale` are preserved so the consumer
+ * (DashboardGate) can still surface a stale marker and a retry affordance.
+ *
+ * `stale` here is non-null — DashboardGate only mounts this on the
+ * error-with-cache path.
+ */
+export function StaleForecastProvider({
+  stale,
+  retry,
+  children,
+}: {
+  stale: StaleForecast;
+  retry: () => void;
+  children: ReactNode;
+}) {
+  // `error` is intentionally null for children so they render the stale
+  // forecast normally; the real error stays available to the gate (which reads
+  // the outer context) to drive the stale marker + retry affordance.
+  const value = useMemo<ForecastState>(
+    () => ({ forecast: stale.forecast, loading: false, error: null, retry, stale }),
+    [stale, retry],
+  );
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -3,23 +3,37 @@
 import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
-import { toSpeed, toTemp } from "@/lib/units";
+import { useLocale } from "@/lib/i18n";
+import { fmtNum, toSpeed, toTemp } from "@/lib/units";
+import { pluralFrom } from "@/lib/plural";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { Segmented } from "@/components/ui/Segmented";
+import { BRAND, ACCENT, ACCENTS } from "@/lib/colors";
 
 type Tab = "temp" | "precip" | "wind";
 
 export function StatsChart() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
+  const { t, tag } = useLocale();
   const [tab, setTab] = useState<Tab>("temp");
 
   if (loading || !forecast) {
-    return <GlassCard className="h-[260px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[260px] rounded-3xl glass" />;
   }
 
   const days = forecast.daily;
+  // Pluralized, native-digit "Weather statistics · N day(s)" header.
+  // `sec.statsRange` carries the full CLDR plural forms (one|other, plus
+  // few/many/two/zero where the language needs them), so we route the raw count
+  // through Intl.PluralRules to pick the grammatically-correct category for
+  // `days.length`, then render {n} in the locale's native digits (Arabic-Indic
+  // in ar/fa). The category selection drives the noun inflection — "1 day" vs
+  // "3 days", "1 Tag" vs "15 Tage", ru/pl few/many, ar's full set.
+  const rangeLabel = pluralFrom(tag, days.length, t("sec.statsRange"), (n) => fmtNum(n, tag));
   const labels = days.map((d) =>
-    new Intl.DateTimeFormat("en-US", { weekday: "short" }).format(new Date(d.date)),
+    new Intl.DateTimeFormat(tag, { weekday: "short" }).format(new Date(d.date)),
   );
 
   const W = 560;
@@ -29,33 +43,72 @@ export function StatsChart() {
   const innerW = W - padX * 2;
   const innerH = H - padY * 2;
   const x = (i: number) => padX + (i / (days.length - 1 || 1)) * innerW;
+  // With up to 15 points, per-point value labels collide. Thin them so only
+  // every Nth point (plus the last) carries a label — keeps the chart readable.
+  const step = days.length > 10 ? 3 : days.length > 6 ? 2 : 1;
+  const labelled = (i: number) => i % step === 0 || i === days.length - 1;
 
-  const tabs: { id: Tab; label: string }[] = [
-    { id: "temp", label: "Temperature" },
-    { id: "precip", label: "Precipitation" },
-    { id: "wind", label: "Wind" },
+  const tabs = [
+    { key: "temp" as Tab, label: t("chart.temp") },
+    { key: "precip" as Tab, label: t("chart.precip") },
+    { key: "wind" as Tab, label: t("chart.wind") },
   ];
+
+  const spdUnit = units === "imperial" ? "mph" : "km/h";
+  const degUnit = units === "imperial" ? "°F" : "°C";
+
+  // A concise, per-tab trend summary used as the <svg> aria-label and to build
+  // the visually-hidden data list below (so AT users get the numbers, not just
+  // a decorative graphic).
+  let svgLabel = "";
+  let srRows: { day: string; value: string }[] = [];
+  if (tab === "temp") {
+    const hi = Math.max(...days.map((d) => toTemp(d.tempMax, units)));
+    const lo = Math.min(...days.map((d) => toTemp(d.tempMin, units)));
+    svgLabel = `${t("chart.temp")}: ${t("chart.high")} ${fmtNum(Math.round(hi), tag)}${degUnit}, ${t("chart.low")} ${fmtNum(Math.round(lo), tag)}${degUnit}`;
+    srRows = days.map((d, i) => ({
+      day: labels[i],
+      value: `${t("chart.high")} ${fmtNum(Math.round(toTemp(d.tempMax, units)), tag)}${degUnit}, ${t("chart.low")} ${fmtNum(Math.round(toTemp(d.tempMin, units)), tag)}${degUnit}`,
+    }));
+  } else if (tab === "precip") {
+    const hi = Math.max(...days.map((d) => d.precipitationProbability));
+    svgLabel = `${t("chart.precip")}: ${t("chart.peak")} ${fmtNum(hi, tag)}%`;
+    srRows = days.map((d, i) => ({ day: labels[i], value: `${fmtNum(d.precipitationProbability, tag)}%` }));
+  } else {
+    const hi = Math.max(...days.map((d) => toSpeed(d.windSpeedMax, units)));
+    svgLabel = `${t("chart.wind")}: ${t("chart.peak")} ${fmtNum(Math.round(hi), tag)} ${spdUnit}`;
+    srRows = days.map((d, i) => ({ day: labels[i], value: `${fmtNum(Math.round(toSpeed(d.windSpeedMax, units)), tag)} ${spdUnit}` }));
+  }
 
   return (
     <GlassCard>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <CardLabel>Weather statistics · 10 days</CardLabel>
-        <div className="flex gap-1 rounded-2xl bg-white/[0.04] p-1">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id)}
-              className={`rounded-xl px-3 py-1 text-xs font-medium transition ${
-                tab === t.id ? "bg-brand/20 text-brand" : "text-ink-dim hover:text-ink"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+        <div className="flex items-center gap-3">
+          <CardLabel>{rangeLabel}</CardLabel>
+          {/* High/Low legend — moved out of the plot so the two series read
+              without crowding the per-point labels. */}
+          {tab === "temp" && (
+            <div className="on-glass flex items-center gap-2.5 text-[11px] text-ink-dim">
+              <span className="flex items-center gap-1">
+                <span className="inline-block size-2 rounded-full" style={{ background: ACCENTS.warn }} aria-hidden="true" />
+                {t("chart.high")}
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="inline-block size-2 rounded-full" style={{ background: BRAND }} aria-hidden="true" />
+                {t("chart.low")}
+              </span>
+            </div>
+          )}
         </div>
+        <Segmented
+          items={tabs}
+          value={tab}
+          onChange={setTab}
+          ariaLabel={rangeLabel}
+        />
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full" preserveAspectRatio="none">
+      <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full" preserveAspectRatio="none" role="img" aria-label={svgLabel}>
         {[0.25, 0.5, 0.75].map((g) => (
           <line key={g} x1={padX} x2={W - padX} y1={padY + g * innerH} y2={padY + g * innerH} stroke="rgba(148,168,214,0.08)" strokeWidth="1" />
         ))}
@@ -78,22 +131,23 @@ export function StatsChart() {
               <g>
                 <defs>
                   <linearGradient id="tband" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#ff9f43" stopOpacity="0.22" />
-                    <stop offset="100%" stopColor="#4cc9ff" stopOpacity="0.05" />
+                    <stop offset="0%" stopColor={ACCENTS.warn} stopOpacity="0.22" />
+                    <stop offset="100%" stopColor={BRAND} stopOpacity="0.05" />
                   </linearGradient>
                 </defs>
                 <path d={area} fill="url(#tband)" />
-                <path d={lineMax} fill="none" stroke="#ff9f43" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                <path d={lineMin} fill="none" stroke="#4cc9ff" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                {maxV.map((v, i) => (
-                  <text key={`hi${i}`} x={x(i)} y={y(v) - 7} textAnchor="middle" fontSize="9" fill="#ffb877">{Math.round(v)}°</text>
-                ))}
-                {minV.map((v, i) => (
-                  <text key={`lo${i}`} x={x(i)} y={y(v) + 13} textAnchor="middle" fontSize="9" fill="#7cc4ff">{Math.round(v)}°</text>
-                ))}
-                {/* Text labels so the two series are distinguishable without relying on color (a11y). */}
-                <text x={x(0) + 2} y={y(maxV[0]) - 7} textAnchor="start" fontSize="9" fontWeight="600" fill="#ffb877">High</text>
-                <text x={x(0) + 2} y={y(minV[0]) + 13} textAnchor="start" fontSize="9" fontWeight="600" fill="#7cc4ff">Low</text>
+                <path d={lineMax} fill="none" stroke={ACCENTS.warn} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                <path d={lineMin} fill="none" stroke={BRAND} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                {maxV.map((v, i) =>
+                  labelled(i) ? (
+                    <text key={`hi${i}`} x={x(i)} y={y(v) - 7} textAnchor="middle" fontSize="9" fill={ACCENTS.warn}>{fmtNum(Math.round(v), tag)}°</text>
+                  ) : null,
+                )}
+                {minV.map((v, i) =>
+                  labelled(i) ? (
+                    <text key={`lo${i}`} x={x(i)} y={y(v) + 13} textAnchor="middle" fontSize="9" fill={BRAND}>{fmtNum(Math.round(v), tag)}°</text>
+                  ) : null,
+                )}
               </g>
             );
           })()}
@@ -109,14 +163,16 @@ export function StatsChart() {
                   return (
                     <g key={i}>
                       <rect x={x(i) - bw / 2} y={padY + innerH - h} width={bw} height={h} rx="3" fill="url(#pbar)" />
-                      <text x={x(i)} y={padY + innerH - h - 4} textAnchor="middle" fontSize="9" fill="#7cc4ff">{v}%</text>
+                      {labelled(i) && (
+                        <text x={x(i)} y={padY + innerH - h - 4} textAnchor="middle" fontSize="9" fill={BRAND}>{fmtNum(v, tag)}%</text>
+                      )}
                     </g>
                   );
                 })}
                 <defs>
                   <linearGradient id="pbar" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#4cc9ff" />
-                    <stop offset="100%" stopColor="#4cc9ff" stopOpacity="0.25" />
+                    <stop offset="0%" stopColor={BRAND} />
+                    <stop offset="100%" stopColor={BRAND} stopOpacity="0.25" />
                   </linearGradient>
                 </defs>
               </g>
@@ -131,19 +187,54 @@ export function StatsChart() {
             const line = vals.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
             return (
               <g>
-                <path d={`${line} L${x(vals.length - 1)},${padY + innerH} L${x(0)},${padY + innerH} Z`} fill="#8b7bff" fillOpacity="0.12" />
-                <path d={line} fill="none" stroke="#8b7bff" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                <path d={`${line} L${x(vals.length - 1)},${padY + innerH} L${x(0)},${padY + innerH} Z`} fill={ACCENT} fillOpacity="0.12" />
+                <path d={line} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
                 {vals.map((v, i) => (
-                  <circle key={i} cx={x(i)} cy={y(v)} r="2.5" fill="#8b7bff" />
+                  <circle key={i} cx={x(i)} cy={y(v)} r="2.5" fill={ACCENT} />
                 ))}
+                {vals.map((v, i) =>
+                  labelled(i) ? (
+                    <text key={`w${i}`} x={x(i)} y={y(v) - 6} textAnchor="middle" fontSize="9" fill={ACCENT}>{fmtNum(Math.round(v), tag)}</text>
+                  ) : null,
+                )}
               </g>
             );
           })()}
 
-        {labels.map((l, i) => (
-          <text key={i} x={x(i)} y={H - 3} textAnchor="middle" fontSize="9" fill="rgba(108,119,148,0.9)">{l}</text>
-        ))}
+        {labels.map((l, i) =>
+          labelled(i) ? (
+            // Axis labels: use the documented (AA-raised) ink-dim token at full
+            // opacity instead of the stale dim rgba, and a tight dark scrim so
+            // the weekday ticks clear AA over the glass card's animated/bright
+            // backdrop. fontSize 11 matches the no-text-below-11px floor.
+            <text
+              key={i}
+              x={x(i)}
+              y={H - 3}
+              textAnchor="middle"
+              fontSize="11"
+              fontWeight="600"
+              fill="var(--color-ink-dim)"
+              style={{ textShadow: "0 0 1px rgba(6,9,20,0.95), 0 1px 2px rgba(6,9,20,0.85)" }}
+            >
+              {l}
+            </text>
+          ) : null,
+        )}
       </svg>
+
+      {/* Visually-hidden data table so screen readers get the actual values. */}
+      <table className="sr-only">
+        <caption>{svgLabel}</caption>
+        <tbody>
+          {srRows.map((row, i) => (
+            <tr key={i}>
+              <th scope="row">{row.day}</th>
+              <td>{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </GlassCard>
   );
 }

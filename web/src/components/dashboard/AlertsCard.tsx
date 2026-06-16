@@ -6,15 +6,18 @@ import { ShieldCheck } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { pluralFrom } from "@/lib/plural";
+import { fmtNum } from "@/lib/units";
 import { useAirQuality } from "@/lib/hooks";
 import { deriveAlerts, severityColor, type WeatherAlert } from "@/lib/alerts";
 import { fetchOfficialWarnings } from "@/lib/warnings";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 export function AlertsCard() {
   const { forecast } = useForecastData();
-  const { place } = useLocation();
-  const { t, code } = useLocale();
+  const { place, units } = useLocation();
+  const { t, code, tag } = useLocale();
   const { data: air } = useAirQuality(place.latitude, place.longitude);
 
   // Real official government warnings (NWS for the US, Meteoalarm for Europe),
@@ -30,9 +33,9 @@ export function AlertsCard() {
   }, [place.id]);
 
   if (!forecast) {
-    return <GlassCard className="h-[200px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[200px] rounded-3xl glass" />;
   }
-  const alerts = [...official, ...deriveAlerts(forecast, air, code)];
+  const alerts = [...official, ...deriveAlerts(forecast, air, code, units)];
 
   if (alerts.length === 0) {
     return (
@@ -58,10 +61,14 @@ export function AlertsCard() {
       <div className="flex items-center justify-between">
         <CardLabel>{t("sec.severe")}</CardLabel>
         <span
-          className="rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
+          className="eyebrow rounded-full px-2 py-0.5 text-[10px] font-semibold"
           style={{ background: `${severityColor[top.severity]}22`, color: severityColor[top.severity] }}
         >
-          {alerts.length} {t("lbl.active")}
+          {/* Pluralized "N active alert(s)" badge. `lbl.activeAlerts` carries the
+              CLDR plural forms (one|other, plus few/many/two/zero where the
+              language needs them); pluralFrom() selects the grammatical category
+              from the raw count, then renders {n} in the locale's native digits. */}
+          {pluralFrom(tag, alerts.length, t("lbl.activeAlerts"), (n) => fmtNum(n, tag))}
         </span>
       </div>
       <div className="mt-3 flex flex-col gap-2">
@@ -80,7 +87,7 @@ export function AlertsCard() {
                 {a.title}
               </span>
               {a.source && (
-                <span className="ms-auto shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-dim">
+                <span className="eyebrow ms-auto shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold text-ink-dim">
                   {a.source}
                 </span>
               )}

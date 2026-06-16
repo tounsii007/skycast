@@ -20,7 +20,7 @@ import { getRainViewer, radarTileUrl, type RainViewerData } from "@/lib/rainview
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { localizedCondition } from "@/lib/weather-codes";
-import { fmtSpeed, fmtTemp } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { WeatherCanvas, type FieldBounds } from "./WeatherCanvas";
 
@@ -46,14 +46,31 @@ function debounce<A extends unknown[]>(fn: (...a: A) => void, ms: number) {
 /** Grid resolution for the sampled temp/cloud/wind fields (n×n in one request). */
 const GRID_N = 11;
 
+/** Honour the OS "reduce motion" setting — when set, the radar loop starts
+ *  paused (the user can still scrub/play manually). */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+/** Two double-buffered radar raster layers, cross-faded per frame (instead of
+ *  one source/layer per frame), so we only ever hold two live tile sources. */
+const RADAR_BUFFERS = ["a", "b"] as const;
+
 /** Radar raster opacity — kept rich while the basemap/cities stay readable
  * (place labels are drawn on a dedicated layer above the radar). */
 const PRECIP_OPACITY = 0.92;
 
+// All basemap/label tiles load through the SAME-ORIGIN tile proxy
+// (/api/tiles/...), which maps these back to Esri / Carto from a server-side
+// allowlist — the browser never names an upstream tile origin.
+
 // Esri World Imagery — true-colour satellite basemap, the app-wide default look
 // (shared with the city map). Note the {z}/{y}/{x} order (y before x).
 function satelliteTiles(): string[] {
-  return ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"];
+  return ["/api/tiles/arcgis/{z}/{y}/{x}"];
 }
 
 // City / place labels as a separate transparent raster, kept ON TOP of the
@@ -61,9 +78,7 @@ function satelliteTiles(): string[] {
 function cartoLabelTiles(): string[] {
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
   const suffix = dpr >= 1.5 ? "@2x" : "";
-  return ["a", "b", "c"].map(
-    (h) => `https://${h}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}${suffix}.png`,
-  );
+  return [`/api/tiles/carto/dark_only_labels/{z}/{x}/{y}${suffix}.png`];
 }
 
 function baseStyle() {
@@ -94,7 +109,7 @@ function baseStyle() {
 
 export function RadarMap() {
   const { place, units } = useLocation();
-  const { t, code } = useLocale();
+  const { t, code, tag } = useLocale();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
@@ -106,14 +121,37 @@ export function RadarMap() {
   const [rv, setRv] = useState<RainViewerData | null>(null);
   const [layer, setLayer] = useState<LayerKey>("precip");
   const [frame, setFrame] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  // Start paused when the OS requests reduced motion (still scrubbable / playable).
+  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
   const [opacity] = useState(0.78);
+  // Live zoom level — only used to enrich the sr-only spoken summary so a
+  // screen-reader user knows how far in/out the (otherwise opaque) map is.
+  const [zoom, setZoom] = useState(6);
   const [sampling, setSampling] = useState(false);
   const [points, setPoints] = useState<GridPoint[]>([]);
   const [sampleBounds, setSampleBounds] = useState<FieldBounds | null>(null);
-  const [inspect, setInspect] = useState<{ lat: number; lon: number; brief: CurrentBrief | null } | null>(null);
+  // `brief: null` while loading (shows the `…` placeholder); `failed: true` once
+  // the point-inspect request errors, so the popup shows a clear `—` instead of
+  // hanging on `…` forever.
+  const [inspect, setInspect] = useState<{ lat: number; lon: number; brief: CurrentBrief | null; failed?: boolean } | null>(null);
   const inspectMarkerRef = useRef<Marker | null>(null);
   const inspectReqRef = useRef(0);
+
+  // Load-failure state for the two async data sources, surfaced as a retry toast.
+  const [rvError, setRvError] = useState(false);
+  const [sampleError, setSampleError] = useState(false);
+  const [rvReload, setRvReload] = useState(0);
+
+  // Field sampler request sequencing: abort the in-flight request on a new
+  // sample, and drop any response whose id is no longer the latest.
+  const sampleReqRef = useRef(0);
+  const sampleCtrlRef = useRef<AbortController | null>(null);
+
+  // Which radar buffer ("a"/"b") is currently front, and which frame index each
+  // buffer holds — so a frame change can load tiles into the *back* buffer and
+  // cross-fade, instead of mounting a layer per frame.
+  const radarFrontRef = useRef<0 | 1>(0);
+  const radarFrameRef = useRef<[number, number]>([-1, -1]);
 
   /* ---- init map once ---- */
   useEffect(() => {
@@ -127,7 +165,9 @@ export function RadarMap() {
         container: containerRef.current,
         style: baseStyle(),
         center: [place.longitude, place.latitude],
-        zoom: 5,
+        // Frame the place at zoom 6 up-front so the initial ready transition needs
+        // no animated fly (see the recenter effect below).
+        zoom: 6,
         attributionControl: false,
       });
       map.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");
@@ -146,10 +186,15 @@ export function RadarMap() {
       map.on("load", () => {
         if (disposed) return;
         map.resize();
+        setZoom(map.getZoom());
         setReady(true);
       });
 
       map.on("moveend", debounce(() => sampleRef.current(), 450));
+      // Keep the sr-only summary's zoom reading current (cheap, fires on settle).
+      map.on("moveend", () => {
+        if (!disposed) setZoom(map.getZoom());
+      });
 
       // Tap anywhere on the map to inspect that exact point's live weather.
       map.on("click", (e) => {
@@ -168,7 +213,15 @@ export function RadarMap() {
           .then((b) => {
             if (inspectReqRef.current === reqId) setInspect({ lat, lon: lng, brief: b });
           })
-          .catch(() => {});
+          .catch((e) => {
+            // A superseded click (newer reqId) is ignored — its own request owns
+            // the popup now. Aborts aren't surfaced as errors. Any real failure
+            // flips the popup to a clear `—`/unavailable state instead of leaving
+            // it stuck on the `…` loading placeholder indefinitely.
+            if (inspectReqRef.current !== reqId) return;
+            if ((e as { name?: string })?.name === "AbortError") return;
+            setInspect({ lat, lon: lng, brief: null, failed: true });
+          });
       });
     })();
 
@@ -181,7 +234,9 @@ export function RadarMap() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /* ---- fetch radar frames ---- */
+  /* ---- fetch radar frames (retried via rvReload) ---- */
+  // `rvError` is cleared by retryLoad before it bumps rvReload (and starts false),
+  // so this effect never needs to reset it synchronously.
   useEffect(() => {
     const ctrl = new AbortController();
     getRainViewer(ctrl.signal)
@@ -190,47 +245,69 @@ export function RadarMap() {
         setRv(d);
         setFrame(Math.max(0, d.radar.length - 4));
       })
-      .catch(() => {});
+      .catch((e) => {
+        // Aborted (unmount / retry) is expected — only a real failure is an error.
+        if ((e as { name?: string })?.name !== "AbortError") setRvError(true);
+      });
     return () => ctrl.abort();
-  }, []);
+  }, [rvReload]);
 
-  /* ---- recenter when place changes ---- */
+  /* ---- recenter when the place changes ---- */
+  // The map is already created centred on the initial place (zoom 6), so the
+  // first false→true ready transition needs no animated fly — that auto-zoom on
+  // every page load was jarring. Only fly on *subsequent* place changes.
+  const framedRef = useRef(false);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    map.flyTo({ center: [place.longitude, place.latitude], zoom: 6, speed: 1.2 });
     markerRef.current?.setLngLat([place.longitude, place.latitude]);
+    if (!framedRef.current) {
+      framedRef.current = true;
+      return;
+    }
+    map.flyTo({ center: [place.longitude, place.latitude], zoom: 6, speed: 1.2 });
   }, [place, ready]);
 
-  /* ---- build radar raster layers once data ready ---- */
+  /* ---- build the two double-buffered radar raster layers once data is ready ---- */
+  // Previously this mounted one source + one layer per radar frame (~15 live tile
+  // sources) and toggled visibility per frame. Now we hold exactly TWO raster
+  // sources ("radar-a"/"radar-b") whose tiles are swapped per frame via
+  // setTiles(); the active-frame effect cross-fades opacity between the pair so
+  // the visual playback (and the timeline scrubber) is unchanged.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !rv) return;
-
-    rv.radar.forEach((f, i) => {
-      const sid = `radar-${i}`;
-      if (map.getSource(sid)) return;
-      map.addSource(sid, {
-        type: "raster",
-        tiles: [radarTileUrl(rv.host, f.path)],
-        tileSize: 256,
-        // RainViewer radar data only exists up to z7; cap here so MapLibre
-        // overzooms (smoothly scales) the z7 tiles when the user zooms in,
-        // instead of requesting the "Zoom Level Not Supported" placeholder
-        // tiles RainViewer returns at z8+.
-        maxzoom: 7,
-      });
-      map.addLayer(
-        {
-          id: `radar-l-${i}`,
+    // Reset the buffer bookkeeping so a fresh dataset (re-fetch) re-loads tiles.
+    radarFrontRef.current = 0;
+    radarFrameRef.current = [-1, -1];
+    RADAR_BUFFERS.forEach((b) => {
+      const sid = `radar-${b}`;
+      if (!map.getSource(sid)) {
+        map.addSource(sid, {
           type: "raster",
-          source: sid,
-          layout: { visibility: "none" },
-          paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 220 } },
-        },
-        // Keep radar beneath the city-labels layer so place names stay readable.
-        map.getLayer("carto-labels") ? "carto-labels" : undefined,
-      );
+          // Seeded with the first frame; setTiles() swaps the path per frame.
+          tiles: [radarTileUrl(rv.host, rv.radar[0]?.path ?? "")],
+          tileSize: 256,
+          // RainViewer radar data only exists up to z7; cap here so MapLibre
+          // overzooms (smoothly scales) the z7 tiles when the user zooms in,
+          // instead of requesting the "Zoom Level Not Supported" placeholder
+          // tiles RainViewer returns at z8+.
+          maxzoom: 7,
+        });
+      }
+      if (!map.getLayer(`radar-l-${b}`)) {
+        map.addLayer(
+          {
+            id: `radar-l-${b}`,
+            type: "raster",
+            source: sid,
+            layout: { visibility: "none" },
+            paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 220 } },
+          },
+          // Keep radar beneath the city-labels layer so place names stay readable.
+          map.getLayer("carto-labels") ? "carto-labels" : undefined,
+        );
+      }
     });
   }, [ready, rv]);
 
@@ -242,9 +319,8 @@ export function RadarMap() {
     const date = new Date(Date.now() - 24 * 3600_000).toISOString().slice(0, 10);
     map.addSource("gibs", {
       type: "raster",
-      tiles: [
-        `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
-      ],
+      // Same-origin tile proxy → NASA GIBS (date validated server-side).
+      tiles: [`/api/tiles/gibs/${date}/{z}/{y}/{x}.jpg`],
       tileSize: 256,
       maxzoom: 9,
       attribution: "Satellite: NASA EOSDIS GIBS",
@@ -274,15 +350,34 @@ export function RadarMap() {
         minLon: bb.getWest(),
         maxLon: bb.getEast(),
       };
+      // Sequence requests: abort the prior sample, tag this one, and only apply
+      // the response (or surface its error) if it's still the latest — panning
+      // fast must never race stale data onto the map.
+      const reqId = ++sampleReqRef.current;
+      sampleCtrlRef.current?.abort();
+      const ctrl = new AbortController();
+      sampleCtrlRef.current = ctrl;
       setSampling(true);
+      setSampleError(false);
       try {
-        const pts = await getGridSample(bounds.minLat, bounds.maxLat, bounds.minLon, bounds.maxLon, GRID_N);
+        const pts = await getGridSample(
+          bounds.minLat,
+          bounds.maxLat,
+          bounds.minLon,
+          bounds.maxLon,
+          GRID_N,
+          ctrl.signal,
+        );
+        if (sampleReqRef.current !== reqId) return; // superseded by a newer sample
         setPoints(pts);
         setSampleBounds(bounds);
-      } catch {
-        /* ignore */
+      } catch (e) {
+        // Aborted (superseded) responses are dropped silently; real failures surface.
+        if (sampleReqRef.current === reqId && (e as { name?: string })?.name !== "AbortError") {
+          setSampleError(true);
+        }
       } finally {
-        setSampling(false);
+        if (sampleReqRef.current === reqId) setSampling(false);
       }
     };
   }, [layer]);
@@ -292,8 +387,12 @@ export function RadarMap() {
     const map = mapRef.current;
     if (!map) return;
     if (ready) {
-      rvRef.current?.radar.forEach(
-        (_, i) => map.getLayer(`radar-l-${i}`) && map.setLayoutProperty(`radar-l-${i}`, "visibility", "none"),
+      // Leaving precip: hide both radar buffers (the active-frame effect re-shows
+      // the front buffer when precip is active again).
+      RADAR_BUFFERS.forEach(
+        (b) =>
+          map.getLayer(`radar-l-${b}`) &&
+          map.setLayoutProperty(`radar-l-${b}`, "visibility", "none"),
       );
       if (map.getLayer("gibs-l")) {
         map.setLayoutProperty("gibs-l", "visibility", layer === "satellite" ? "visible" : "none");
@@ -302,22 +401,40 @@ export function RadarMap() {
     if (layer !== "precip" && layer !== "satellite") sampleRef.current();
   }, [layer, ready]);
 
-  /* ---- active radar frame ---- */
+  /* ---- active radar frame (double-buffered cross-fade) ---- */
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || layer !== "precip" || !rv) return;
-    rv.radar.forEach((_, i) => {
-      const id = `radar-l-${i}`;
-      if (!map.getLayer(id)) return;
-      const active = i === frame;
-      map.setLayoutProperty(id, "visibility", active ? "visible" : "none");
-      map.setPaintProperty(id, "raster-opacity", active ? PRECIP_OPACITY : 0);
-    });
+    const f = rv.radar[frame];
+    const backIdx = (radarFrontRef.current ^ 1) as 0 | 1;
+    const backB = RADAR_BUFFERS[backIdx];
+    const frontB = RADAR_BUFFERS[radarFrontRef.current];
+    const backLayer = `radar-l-${backB}`;
+    const frontLayer = `radar-l-${frontB}`;
+    if (!f || !map.getLayer(backLayer) || !map.getLayer(frontLayer)) return;
+
+    // Load the requested frame's tiles into the *back* buffer only if it isn't
+    // already showing it (avoids a redundant tile reload when re-applying).
+    if (radarFrameRef.current[backIdx] !== frame) {
+      const src = map.getSource(`radar-${backB}`) as { setTiles?: (t: string[]) => void } | undefined;
+      src?.setTiles?.([radarTileUrl(rv.host, f.path)]);
+      radarFrameRef.current[backIdx] = frame;
+    }
+
+    // Cross-fade: reveal the back buffer at full opacity, fade the front out.
+    // The 220ms raster-opacity-transition on each layer animates the swap.
+    map.setLayoutProperty(backLayer, "visibility", "visible");
+    map.setPaintProperty(backLayer, "raster-opacity", PRECIP_OPACITY);
+    map.setPaintProperty(frontLayer, "raster-opacity", 0);
+    radarFrontRef.current = backIdx;
   }, [frame, layer, ready, rv]);
 
   /* ---- animation loop ---- */
   useEffect(() => {
     if (!playing || layer !== "precip" || !rv || rv.radar.length === 0) return;
+    // Respect prefers-reduced-motion: never auto-advance frames (manual scrub
+    // and an explicit play press still work — they drive `frame` directly).
+    if (prefersReducedMotion()) return;
     let id: ReturnType<typeof setInterval> | undefined;
     const tick = () => setFrame((f) => (f + 1) % rv.radar.length);
     const run = () => {
@@ -339,22 +456,51 @@ export function RadarMap() {
     };
   }, [playing, layer, rv]);
 
+  // Localize the radar timeline clock through the active locale `tag` (every
+  // other time in the app already does), so Arabic/Persian/German etc. get
+  // native digits + 24h formatting instead of a hardcoded en-US AM/PM clock.
   const fmtClock = (unix: number) =>
-    new Date(unix * 1000).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    new Date(unix * 1000).toLocaleTimeString(tag, { hour: "numeric", minute: "2-digit" });
   const spd = units === "imperial" ? "mph" : "km/h";
   const closeInspect = () => {
     inspectMarkerRef.current?.remove();
     inspectMarkerRef.current = null;
     setInspect(null);
   };
+  // Retry whichever load failed: re-run the RainViewer fetch (via rvReload) and/or
+  // re-sample the current field. Either toast offers the same Retry affordance.
+  const retryLoad = () => {
+    if (rvError) {
+      setRvError(false);
+      setRvReload((n) => n + 1);
+    }
+    if (sampleError) {
+      setSampleError(false);
+      sampleRef.current();
+    }
+  };
   const activeFrame = rv?.radar[frame];
   const frameTime = activeFrame ? fmtClock(activeFrame.time) : "";
   const spanStart = rv?.radar.length ? fmtClock(rv.radar[0].time) : "";
   const spanEnd = rv?.radar.length ? fmtClock(rv.radar[rv.radar.length - 1].time) : "";
 
+  // Accessible name + live readout for the (otherwise opaque) MapLibre canvas.
+  // Composed entirely from existing localized keys + live state (no new i18n key):
+  // the view name (nav.radar), the centred place, and the active overlay's label.
+  const activeLayerLabel = t(LAYERS.find((l) => l.key === layer)?.labelKey ?? "map.layerPrecip");
+  const zoomLabel = `${t("map.zoomLevel")} ${fmtNum(Math.round(zoom), tag)}`;
+  const mapLabel = `${t("nav.radar")} — ${place.name} — ${activeLayerLabel} — ${zoomLabel}`;
+
   return (
     <div className="relative h-[78vh] min-h-[560px] overflow-hidden rounded-3xl glass-strong">
-      <div ref={containerRef} className="h-full w-full" />
+      <div ref={containerRef} role="img" aria-label={mapLabel} className="h-full w-full" />
+
+      {/* Text equivalent for the canvas map: place + active overlay + zoom,
+          announced as it changes so screen-reader users aren't left with an
+          opaque region. */}
+      <div className="sr-only" aria-live="polite">
+        {place.name} · {activeLayerLabel} · {zoomLabel}
+      </div>
 
       {/* Animated weather field overlay (temp / clouds / wind) */}
       <WeatherCanvas
@@ -365,6 +511,24 @@ export function RadarMap() {
         bounds={sampleBounds}
         opacity={opacity}
       />
+
+      {/* Load-failure toast — radar frames or the sampled field failed to load
+          (aborted/superseded requests are ignored, so this only shows on real
+          failures). Offers a Retry that re-fetches whatever broke. */}
+      {(rvError || sampleError) && (
+        <div
+          role="alert"
+          className="pointer-events-auto absolute bottom-20 left-1/2 z-30 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 text-sm shadow-xl"
+        >
+          <span className="text-ink-soft">{t("map.unavailable")}</span>
+          <button
+            onClick={retryLoad}
+            className="shrink-0 rounded-lg bg-brand/20 px-2.5 py-1 text-xs font-semibold text-brand transition hover:bg-brand/30"
+          >
+            {t("map.retry")}
+          </button>
+        </div>
+      )}
 
       {/* Point inspector — tap the map to read that location's live weather */}
       {inspect && (
@@ -379,20 +543,24 @@ export function RadarMap() {
               />
               <div className="min-w-0">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-xl font-semibold text-ink">{fmtTemp(inspect.brief.temperature, units)}</span>
+                  <span className="text-xl font-semibold text-ink">{fmtTemp(inspect.brief.temperature, units, true, tag)}</span>
                   <span className="truncate text-xs text-ink-soft">{localizedCondition(inspect.brief.weatherCode, code)}</span>
                 </div>
-                <div className="text-[11px] tabular-nums text-ink-dim">
-                  {fmtSpeed(inspect.brief.windSpeed, units)} {spd} · {inspect.brief.precipProbMax}% · {inspect.lat.toFixed(2)}, {inspect.lon.toFixed(2)}
+                <div className="text-[11px] tnum text-ink-dim">
+                  {fmtSpeed(inspect.brief.windSpeed, units, tag)} {spd} · {fmtNum(inspect.brief.precipProbMax, tag)}% · {inspect.lat.toFixed(2)}, {inspect.lon.toFixed(2)}
                 </div>
               </div>
             </>
+          ) : inspect.failed ? (
+            // Inspect request failed — show a clear unavailable readout (with a
+            // leading `—`) instead of an indefinite `…` loading placeholder.
+            <span className="px-2 text-sm text-ink-soft">— {t("map.unavailable")}</span>
           ) : (
             <span className="px-2 text-sm text-ink-soft">…</span>
           )}
           <button
             onClick={closeInspect}
-            aria-label="Close"
+            aria-label={t("act.close")}
             className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg text-ink-dim transition hover:bg-white/10 hover:text-ink"
           >
             <X className="size-4" />
@@ -439,14 +607,16 @@ export function RadarMap() {
       <div className="pointer-events-auto absolute end-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
         <button
           onClick={() => mapRef.current?.zoomIn({ duration: 300 })}
-          aria-label="Zoom in"
+          aria-label={t("map.zoomIn")}
+          title={t("map.zoomIn")}
           className="grid size-10 place-items-center rounded-2xl glass text-ink-soft transition hover:text-ink active:scale-95"
         >
           <Plus className="size-5" />
         </button>
         <button
           onClick={() => mapRef.current?.zoomOut({ duration: 300 })}
-          aria-label="Zoom out"
+          aria-label={t("map.zoomOut")}
+          title={t("map.zoomOut")}
           className="grid size-10 place-items-center rounded-2xl glass text-ink-soft transition hover:text-ink active:scale-95"
         >
           <Minus className="size-5" />
@@ -471,7 +641,7 @@ export function RadarMap() {
               className="w-full accent-brand"
             />
             {/* Recording span — oldest frame → most-recent/forecast, so the loop length is legible. */}
-            <div className="mt-1 flex items-center justify-between text-[10px] tabular-nums text-ink-dim">
+            <div className="mt-1 flex items-center justify-between text-[10px] tnum text-ink-dim">
               <span>{spanStart}</span>
               <span>{spanEnd}</span>
             </div>

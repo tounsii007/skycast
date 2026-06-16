@@ -1,8 +1,36 @@
 import { getMarine, type MarineNow } from "./open-meteo";
+import { ACCENTS } from "./colors";
 
-const FORECAST = "https://api.open-meteo.com/v1/forecast";
+// Same-origin route (proxies Open-Meteo server-side with the Pro variable set).
+const API_PRO = "/api/pro";
 
 export type FlightCategory = "VFR" | "MVFR" | "IFR" | "LIFR";
+
+/**
+ * Shared risk-band palette. One canonical hex per qualitative level so every
+ * gauge / pill across the Pro board draws from the same ramp — and so the old
+ * `#ff9f43` vs `#ff9d4c` vs `#ff9d3c` "orange" drift collapses to a single
+ * value (BAND.high, matching the temperature ramp in units.ts).
+ */
+export const BAND = {
+  good: ACCENTS.good, // calm / low / optimal
+  info: ACCENTS.info, // informational (cool)
+  teal: ACCENTS.teal, // low-but-fine
+  warn: ACCENTS.mod, // moderate
+  high: ACCENTS.warn, // high (single canonical orange)
+  bad: ACCENTS.bad, // very high / severe
+  extreme: ACCENTS.extreme, // extreme
+} as const;
+
+/**
+ * A user-facing band: a stable i18n key the UI renders via `t()`, plus the
+ * color token for the gauge/pill. Band functions NEVER return English prose —
+ * only keys — so every language localizes through the `pro.*` namespace.
+ */
+export interface Band {
+  key: string; // e.g. "pro.fire.high"
+  color: string;
+}
 
 export interface ProInsights {
   solar: {
@@ -38,13 +66,13 @@ export interface ProInsights {
   degreeDays: {
     hdd: number;
     cdd: number;
-    mode: "Heating" | "Cooling";
-    trend: "rising" | "falling" | "steady";
+    mode: "heating" | "cooling"; // i18n key suffix → pro.dd.modeHeating / modeCooling
+    trend: "rising" | "falling" | "steady"; // → pro.dd.trendRising / …
     series: number[];
   };
   fire: {
     risk: number;
-    category: string;
+    categoryKey: string; // stable i18n key (pro.fire.*)
     color: string;
     rh: number;
     gust: number;
@@ -54,27 +82,27 @@ export interface ProInsights {
   uv: {
     now: number;
     max: number;
-    band: string;
+    bandKey: string; // pro.uv.*
     color: string;
     burnMin: number;
     isDay: boolean;
-    spf: string;
+    spfKey: string; // pro.uv.spf*
     spfLevel: "ok" | "warn" | "bad";
     series: number[];
   };
   storm: {
     maxCape: number;
-    tier: string;
+    tierKey: string; // pro.storm.*
     color: string;
-    peakProb: number;
-    maxGust: number;
+    peakProb: number; // precipitation PROBABILITY (%), not amount
+    maxGust: number; // forward max gust (km/h)
     lightning: boolean;
-    capped: boolean;
+    capped: boolean; // CAPE tier capped because POP was low
     series: number[];
   };
   vpd: {
     now: number;
-    band: string;
+    bandKey: string; // pro.vpd.*
     color: string;
     hoursOptimal: number;
     peak: number;
@@ -82,7 +110,7 @@ export interface ProInsights {
   };
   fog: {
     risk: number;
-    category: string;
+    categoryKey: string; // pro.fog.*
     color: string;
     spread: number;
     rh: number;
@@ -121,12 +149,7 @@ export async function getProfessional(
   lon: number,
   signal?: AbortSignal,
 ): Promise<ProInsights> {
-  const url =
-    `${FORECAST}?latitude=${lat}&longitude=${lon}` +
-    `&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover` +
-    `&hourly=shortwave_radiation,wind_speed_120m,visibility,precipitation,temperature_2m,relative_humidity_2m,dew_point_2m,vapour_pressure_deficit,uv_index,cape,precipitation_probability,is_day` +
-    `&daily=shortwave_radiation_sum,et0_fao_evapotranspiration,temperature_2m_min,temperature_2m_max,precipitation_sum,uv_index_max` +
-    `&timezone=auto&forecast_days=2`;
+  const url = `${API_PRO}?lat=${lat}&lon=${lon}`;
 
   const [d, marine] = await Promise.all([
     fetch(url, { signal }).then((r) => {
@@ -183,6 +206,9 @@ export async function getProfessional(
   const uvSeries = next24(d.hourly.uv_index);
   const capeSeries = next24(d.hourly.cape).slice(0, 12);
   const popSeries = next24(d.hourly.precipitation_probability).slice(0, 12);
+  // Forward ~12 h gust slice — the real storm "max gust" is the peak of this
+  // window, NOT the single current-hour value the card showed before.
+  const gustSeries = next24(d.hourly.wind_gusts_10m).slice(0, 12);
   const rhNow = hasArr(d.hourly.relative_humidity_2m) ? n(d.hourly.relative_humidity_2m[idx]) : 50;
   const isDayNow = hasArr(d.hourly.is_day) ? n(d.hourly.is_day[idx]) === 1 : true;
   const tNow = n(d.current.temperature_2m);
@@ -192,13 +218,13 @@ export async function getProfessional(
   const tmean0 = (tmax + minTonight) / 2;
   const hdd = Math.max(0, 18 - tmean0);
   const cdd = Math.max(0, tmean0 - 18);
-  const ddMode: "Heating" | "Cooling" = hdd >= cdd ? "Heating" : "Cooling";
+  const ddMode: "heating" | "cooling" = hdd >= cdd ? "heating" : "cooling";
   const tmean1 = (n(d.daily.temperature_2m_max?.[1]) + n(d.daily.temperature_2m_min?.[1])) / 2;
-  const ddToday = ddMode === "Heating" ? hdd : cdd;
-  const ddTomorrow = ddMode === "Heating" ? Math.max(0, 18 - tmean1) : Math.max(0, tmean1 - 18);
+  const ddToday = ddMode === "heating" ? hdd : cdd;
+  const ddTomorrow = ddMode === "heating" ? Math.max(0, 18 - tmean1) : Math.max(0, tmean1 - 18);
   const ddTrend: "rising" | "falling" | "steady" =
     ddTomorrow - ddToday >= 1 ? "rising" : ddTomorrow - ddToday <= -1 ? "falling" : "steady";
-  const ddSeries = tempHr.map((tt) => (ddMode === "Heating" ? Math.max(0, 18 - tt) : Math.max(0, tt - 18)));
+  const ddSeries = tempHr.map((tt) => (ddMode === "heating" ? Math.max(0, 18 - tt) : Math.max(0, tt - 18)));
 
   /* Fire weather — temperature + dryness + wind triangle. */
   const tempScore = clamp((tNow - 15) / 20, 0, 1);
@@ -207,42 +233,43 @@ export async function getProfessional(
   let fireRisk = Math.round(100 * (0.35 * tempScore + 0.4 * rhScore + 0.25 * windScore));
   const antecedentRain = n(d.daily.precipitation_sum?.[0]) + n(d.daily.precipitation_sum?.[1]);
   if (antecedentRain < 2) fireRisk = Math.min(100, Math.round(fireRisk * 1.15));
-  const fireBand =
-    fireRisk >= 85 ? { l: "Extreme", c: "#b06cff" }
-      : fireRisk >= 70 ? { l: "Very high", c: "#ff5d6c" }
-        : fireRisk >= 45 ? { l: "High", c: "#ff9d4c" }
-          : fireRisk >= 20 ? { l: "Moderate", c: "#ffd24c" }
-            : { l: "Low", c: "#38e08a" };
+  const fireBand: Band =
+    fireRisk >= 85 ? { key: "pro.fire.extreme", color: BAND.extreme }
+      : fireRisk >= 70 ? { key: "pro.fire.veryHigh", color: BAND.bad }
+        : fireRisk >= 45 ? { key: "pro.fire.high", color: BAND.high }
+          : fireRisk >= 20 ? { key: "pro.fire.moderate", color: BAND.warn }
+            : { key: "pro.fire.low", color: BAND.good };
   const fireRedFlag = rhNow <= 25 && windNow >= 25;
 
   /* UV & sun exposure — WHO bands. */
   const uvNow = isDayNow ? (uvSeries[0] ?? 0) : 0;
   const uvMax = n(d.daily.uv_index_max?.[0]);
-  const uvBandInfo =
-    uvNow >= 11 ? { l: "Extreme", c: "#b06cff" }
-      : uvNow >= 8 ? { l: "Very high", c: "#ff5d6c" }
-        : uvNow >= 6 ? { l: "High", c: "#ff9d3c" }
-          : uvNow >= 3 ? { l: "Moderate", c: "#ffd24c" }
-            : { l: "Low", c: "#38e08a" };
+  const uvBandInfo: Band =
+    uvNow >= 11 ? { key: "pro.uv.extreme", color: BAND.extreme }
+      : uvNow >= 8 ? { key: "pro.uv.veryHigh", color: BAND.bad }
+        : uvNow >= 6 ? { key: "pro.uv.high", color: BAND.high }
+          : uvNow >= 3 ? { key: "pro.uv.moderate", color: BAND.warn }
+            : { key: "pro.uv.low", color: BAND.good };
   const burnMin = Math.min(180, Math.round(200 / Math.max(uvNow, 0.1)));
   const uvSpf =
-    !isDayNow ? { t: "After dark", lvl: "ok" as const }
-      : uvNow >= 8 ? { t: "SPF 50 + cover", lvl: "bad" as const }
-        : uvNow >= 3 ? { t: "SPF 30+", lvl: "warn" as const }
-          : { t: "No protection needed", lvl: "ok" as const };
+    !isDayNow ? { key: "pro.uv.spfNight", lvl: "ok" as const }
+      : uvNow >= 8 ? { key: "pro.uv.spfHigh", lvl: "bad" as const }
+        : uvNow >= 3 ? { key: "pro.uv.spfMid", lvl: "warn" as const }
+          : { key: "pro.uv.spfNone", lvl: "ok" as const };
 
   /* Storm risk — convective instability (CAPE) gated by precip probability. */
   const maxCape = capeSeries.length ? Math.max(...capeSeries) : 0;
   const peakProb = popSeries.length ? Math.max(...popSeries) : 0;
-  let stormBand =
-    maxCape >= 2500 ? { l: "Severe", c: "#b06cff" }
-      : maxCape >= 1000 ? { l: "High", c: "#ff5d6c" }
-        : maxCape >= 500 ? { l: "Moderate", c: "#ffd24c" }
-          : maxCape >= 250 ? { l: "Low", c: "#4cc9ff" }
-            : { l: "Stable", c: "#38e08a" };
+  const maxGust = gustSeries.length ? Math.max(...gustSeries) : gustNow;
+  let stormBand: Band =
+    maxCape >= 2500 ? { key: "pro.storm.severe", color: BAND.extreme }
+      : maxCape >= 1000 ? { key: "pro.storm.high", color: BAND.bad }
+        : maxCape >= 500 ? { key: "pro.storm.moderate", color: BAND.warn }
+          : maxCape >= 250 ? { key: "pro.storm.low", color: BAND.info }
+            : { key: "pro.storm.stable", color: BAND.good };
   let stormCapped = false;
-  if ((stormBand.l === "High" || stormBand.l === "Severe") && peakProb < 40) {
-    stormBand = { l: "Moderate", c: "#ffd24c" };
+  if ((stormBand.key === "pro.storm.high" || stormBand.key === "pro.storm.severe") && peakProb < 40) {
+    stormBand = { key: "pro.storm.moderate", color: BAND.warn };
     stormCapped = true;
   }
   const lightning = maxCape >= 1000 && peakProb >= 50;
@@ -253,12 +280,12 @@ export async function getProfessional(
     const es = 0.6108 * Math.exp((17.27 * tNow) / (tNow + 237.3));
     vpd = Math.max(0, es - es * (rhNow / 100));
   }
-  const vpdBand =
-    vpd < 0.4 ? { l: "Too humid", c: "#4cc9ff" }
-      : vpd < 0.8 ? { l: "Low", c: "#2dd4bf" }
-        : vpd <= 1.2 ? { l: "Optimal", c: "#38e08a" }
-          : vpd <= 1.6 ? { l: "High", c: "#ffd24c" }
-            : { l: "Stress", c: "#ff5d6c" };
+  const vpdBand: Band =
+    vpd < 0.4 ? { key: "pro.vpd.tooHumid", color: BAND.info }
+      : vpd < 0.8 ? { key: "pro.vpd.low", color: BAND.teal }
+        : vpd <= 1.2 ? { key: "pro.vpd.optimal", color: BAND.good }
+          : vpd <= 1.6 ? { key: "pro.vpd.high", color: BAND.warn }
+            : { key: "pro.vpd.stress", color: BAND.bad };
   const vpdHoursOptimal = vpdSeries.filter((v) => v >= 0.8 && v <= 1.2).length;
   const vpdPeak = vpdSeries.length ? Math.max(...vpdSeries) : 0;
 
@@ -268,11 +295,11 @@ export async function getProfessional(
   let fogRisk = clamp(100 * (1 - spread / 3), 0, 100);
   if (!(rhNow >= 90 && windNow < 10)) fogRisk *= 0.5;
   fogRisk = Math.round(fogRisk);
-  let fogBand =
-    spread <= 1 && rhNow >= 95 && windNow < 8 ? { l: "High", c: "#ff5d6c" }
-      : spread <= 2 && rhNow >= 90 ? { l: "Moderate", c: "#ffd24c" }
-        : spread <= 3 ? { l: "Low", c: "#4cc9ff" }
-          : { l: "Clear", c: "#38e08a" };
+  let fogBand: Band =
+    spread <= 1 && rhNow >= 95 && windNow < 8 ? { key: "pro.fog.high", color: BAND.bad }
+      : spread <= 2 && rhNow >= 90 ? { key: "pro.fog.moderate", color: BAND.warn }
+        : spread <= 3 ? { key: "pro.fog.low", color: BAND.info }
+          : { key: "pro.fog.clear", color: BAND.good };
   let fogOnset = "--";
   for (let i = 0; i < 12; i++) {
     if (tempHr[i] - dewSeries[i] <= 1.5) {
@@ -282,8 +309,8 @@ export async function getProfessional(
     }
   }
   const fogLowVis = visNow > 0 && visNow < 1000;
-  if (fogLowVis && (fogBand.l === "Clear" || fogBand.l === "Low")) {
-    fogBand = { l: "Moderate", c: "#ffd24c" };
+  if (fogLowVis && (fogBand.key === "pro.fog.clear" || fogBand.key === "pro.fog.low")) {
+    fogBand = { key: "pro.fog.moderate", color: BAND.warn };
   }
 
   return {
@@ -309,8 +336,8 @@ export async function getProfessional(
     degreeDays: { hdd, cdd, mode: ddMode, trend: ddTrend, series: ddSeries },
     fire: {
       risk: fireRisk,
-      category: fireBand.l,
-      color: fireBand.c,
+      categoryKey: fireBand.key,
+      color: fireBand.color,
       rh: rhNow,
       gust: gustNow,
       antecedentRain,
@@ -319,36 +346,36 @@ export async function getProfessional(
     uv: {
       now: uvNow,
       max: uvMax,
-      band: uvBandInfo.l,
-      color: uvBandInfo.c,
+      bandKey: uvBandInfo.key,
+      color: uvBandInfo.color,
       burnMin,
       isDay: isDayNow,
-      spf: uvSpf.t,
+      spfKey: uvSpf.key,
       spfLevel: uvSpf.lvl,
       series: uvSeries.slice(0, 12),
     },
     storm: {
       maxCape,
-      tier: stormBand.l,
-      color: stormBand.c,
+      tierKey: stormBand.key,
+      color: stormBand.color,
       peakProb,
-      maxGust: gustNow,
+      maxGust,
       lightning,
       capped: stormCapped,
       series: capeSeries,
     },
     vpd: {
       now: vpd,
-      band: vpdBand.l,
-      color: vpdBand.c,
+      bandKey: vpdBand.key,
+      color: vpdBand.color,
       hoursOptimal: vpdHoursOptimal,
       peak: vpdPeak,
       series: vpdSeries,
     },
     fog: {
       risk: fogRisk,
-      category: fogBand.l,
-      color: fogBand.c,
+      categoryKey: fogBand.key,
+      color: fogBand.color,
       spread,
       rh: rhNow,
       onset: fogOnset,

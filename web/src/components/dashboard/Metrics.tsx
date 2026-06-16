@@ -5,32 +5,34 @@ import { motion } from "framer-motion";
 import { Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
-import { useT, useLocale } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
-import { aqiBand, compass, dewPoint, fmtSpeed, fmtTemp, toDistance, uvBand } from "@/lib/units";
+import { aqiBand, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, toDistance, uvBand } from "@/lib/units";
 import { Gauge } from "@/components/ui/Gauge";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { BRAND, ACCENTS } from "@/lib/colors";
 
 /* ------------------------------ Air quality ------------------------------ */
 export function AirQualityCard() {
   const { place } = useLocation();
-  const { t, code } = useLocale();
+  const { t, code, tag } = useLocale();
   const { data: air, loading } = useAirQuality(place.latitude, place.longitude);
 
   if (loading || !air) {
-    return <GlassCard className="h-[230px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
   const band = aqiBand(air.aqi, code);
   return (
     <GlassCard className="flex flex-col items-center">
       <CardLabel>{t("m.airQuality")} · US AQI</CardLabel>
       <div className="mt-2">
-        <Gauge value={air.aqi} max={300} color={band.color} label={`${Math.round(air.aqi)}`} sublabel={band.label} />
+        <Gauge value={air.aqi} max={300} color={band.color} label={fmtNum(Math.round(air.aqi), tag)} sublabel={band.label} />
       </div>
       <div className="mt-2 flex w-full justify-around text-center text-xs text-ink-dim">
-        <div><div className="font-semibold text-ink-soft">{air.pm25.toFixed(0)}</div>PM2.5</div>
-        <div><div className="font-semibold text-ink-soft">{air.pm10.toFixed(0)}</div>PM10</div>
-        <div><div className="font-semibold text-ink-soft">{air.ozone.toFixed(0)}</div>O₃</div>
+        <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.pm25), tag)}</div>PM2.5</div>
+        <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.pm10), tag)}</div>PM10</div>
+        <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.ozone), tag)}</div>O₃</div>
       </div>
     </GlassCard>
   );
@@ -39,9 +41,9 @@ export function AirQualityCard() {
 /* ---------------------------------- UV ----------------------------------- */
 export function UvCard() {
   const { forecast, loading } = useForecastData();
-  const { t, code } = useLocale();
+  const { t, code, tag } = useLocale();
   if (loading || !forecast) {
-    return <GlassCard className="h-[230px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
   const uv = forecast.current.uvIndex;
   const band = uvBand(uv, code);
@@ -49,7 +51,7 @@ export function UvCard() {
     <GlassCard className="flex flex-col items-center">
       <CardLabel>{t("m.uvIndex")}</CardLabel>
       <div className="mt-2">
-        <Gauge value={uv} max={12} color={band.color} label={`${uv.toFixed(0)}`} sublabel={band.label} />
+        <Gauge value={uv} max={12} color={band.color} label={fmtNum(Math.round(uv), tag)} sublabel={band.label} />
       </div>
       <p className="mt-2 text-center text-xs text-ink-dim">
         {uv >= 6 ? t("uv.adviceHigh") : t("uv.adviceLow")}
@@ -72,17 +74,25 @@ export function SunriseSunsetCard() {
     return () => clearInterval(id);
   }, []);
   if (loading || !forecast) {
-    return <GlassCard className="h-[230px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
   const today = forecast.daily[0];
   const rise = new Date(today.sunrise).getTime();
   const set = new Date(today.sunset).getTime();
-  const frac = now == null ? 0 : Math.max(0, Math.min(1, (now - rise) / (set - rise || 1)));
-  const isUp = now != null && frac > 0 && frac < 1;
+  // Some fallback providers (e.g. MET Norway compact) omit sunrise/sunset; guard
+  // against Invalid Date / NaN so the card shows "—" instead of throwing
+  // "Invalid time value" or rendering "NaNh NaNm".
+  const sunValid = Number.isFinite(rise) && Number.isFinite(set) && set > rise;
+  const frac = !sunValid || now == null ? 0 : Math.max(0, Math.min(1, (now - rise) / (set - rise)));
+  const isUp = sunValid && now != null && frac > 0 && frac < 1;
 
-  const fmt = (iso: string) =>
-    new Intl.DateTimeFormat(tag, { hour: "numeric", minute: "2-digit", timeZone: forecast.timezone }).format(new Date(iso));
-  const lengthMs = set - rise;
+  const fmt = (iso: string) => {
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime())
+      ? "—"
+      : new Intl.DateTimeFormat(tag, { hour: "numeric", minute: "2-digit", timeZone: forecast.timezone }).format(d);
+  };
+  const lengthMs = sunValid ? set - rise : NaN;
   const h = Math.floor(lengthMs / 3600_000);
   const m = Math.floor((lengthMs % 3600_000) / 60000);
 
@@ -95,12 +105,12 @@ export function SunriseSunsetCard() {
     <GlassCard>
       <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset").toLowerCase()}</CardLabel>
       <div className="relative mt-3">
-        <svg viewBox="0 0 100 62" className="w-full overflow-visible">
+        <svg viewBox="0 0 100 62" className="w-full overflow-visible" aria-hidden="true">
           <defs>
             <linearGradient id="sunArc" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#ff9f43" />
-              <stop offset="50%" stopColor="#ffd24c" />
-              <stop offset="100%" stopColor="#ff9f43" />
+              <stop offset="0%" stopColor={ACCENTS.warn} />
+              <stop offset="50%" stopColor={ACCENTS.mod} />
+              <stop offset="100%" stopColor={ACCENTS.warn} />
             </linearGradient>
             <linearGradient id="sunSky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="rgba(255,184,84,0.30)" />
@@ -146,7 +156,7 @@ export function SunriseSunsetCard() {
                 animate={{ r: [6, 9.5, 6], opacity: [0.55, 0.12, 0.55] }}
                 transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
               />
-              <circle cx={cx} cy={cy} r="3.6" fill="#ffd24c" style={{ filter: "drop-shadow(0 0 6px rgba(255,210,76,0.95))" }} />
+              <circle cx={cx} cy={cy} r="3.6" fill={ACCENTS.mod} style={{ filter: "drop-shadow(0 0 6px rgba(255,210,76,0.95))" }} />
             </motion.g>
           )}
         </svg>
@@ -155,17 +165,17 @@ export function SunriseSunsetCard() {
         <div className="flex items-center gap-2">
           <SunriseIcon className="size-4 text-warn" />
           <div>
-            <div className="text-sm font-medium text-ink">{fmt(today.sunrise)}</div>
+            <div className="tnum text-sm font-medium text-ink">{fmt(today.sunrise)}</div>
             <div className="text-xs text-ink-dim">{t("m.sunrise")}</div>
           </div>
         </div>
         <div className="text-center text-xs text-ink-dim">
-          <div className="font-medium text-ink-soft">{h}h {m}m</div>
+          <div className="tnum font-medium text-ink-soft">{sunValid ? `${h}h ${m}m` : "—"}</div>
           {t("m.daylight")}
         </div>
         <div className="flex items-center gap-2">
           <div className="text-end">
-            <div className="text-sm font-medium text-ink">{fmt(today.sunset)}</div>
+            <div className="tnum text-sm font-medium text-ink">{fmt(today.sunset)}</div>
             <div className="text-xs text-ink-dim">{t("m.sunset")}</div>
           </div>
           <SunsetIcon className="size-4 text-hot" />
@@ -179,9 +189,9 @@ export function SunriseSunsetCard() {
 export function WindCard() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
-  const t = useT();
+  const { t, tag } = useLocale();
   if (loading || !forecast) {
-    return <GlassCard className="h-[230px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
   const c = forecast.current;
   const spd = units === "imperial" ? "mph" : "km/h";
@@ -189,7 +199,7 @@ export function WindCard() {
     <GlassCard className="flex flex-col items-center">
       <CardLabel>{t("m.wind")}</CardLabel>
       <div className="relative mt-3 grid size-[120px] place-items-center">
-        <svg viewBox="0 0 120 120" className="absolute inset-0">
+        <svg viewBox="0 0 120 120" className="absolute inset-0" aria-hidden="true">
           <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(148,168,214,0.14)" strokeWidth="1.5" />
           {["N", "E", "S", "W"].map((d, i) => {
             const a = (i * 90 - 90) * (Math.PI / 180);
@@ -198,20 +208,20 @@ export function WindCard() {
             );
           })}
           <g transform={`rotate(${c.windDirection} 60 60)`}>
-            <path d="M60,22 L66,60 L60,54 L54,60 Z" fill="#4cc9ff" />
+            <path d="M60,22 L66,60 L60,54 L54,60 Z" fill={BRAND} />
             <path d="M60,98 L66,60 L60,66 L54,60 Z" fill="rgba(148,168,214,0.4)" />
           </g>
           {/* Central hub so the speed reads cleanly above the needle */}
           <circle cx="60" cy="60" r="23" fill="rgba(8,12,24,0.82)" stroke="rgba(148,168,214,0.16)" strokeWidth="1" />
         </svg>
         <div className="relative text-center">
-          <div className="text-[26px] font-semibold leading-none text-ink">{fmtSpeed(c.windSpeed, units)}</div>
-          <div className="mt-1 text-[10px] uppercase tracking-wide text-ink-dim">{spd}</div>
+          <div className="tnum text-[26px] font-semibold leading-none text-ink">{fmtSpeed(c.windSpeed, units, tag)}</div>
+          <div className="eyebrow mt-1 text-[10px] text-ink-dim">{spd}</div>
         </div>
       </div>
       <div className="mt-2 flex items-center gap-2 text-xs text-ink-soft">
         <Wind className="size-3.5 text-brand" />
-        {t("wind.from")} {compass(c.windDirection)} · {t("wind.gusts")} {fmtSpeed(c.windGusts, units)} {spd}
+        {t("wind.from")} {compass(c.windDirection)} · {t("wind.gusts")} {fmtSpeed(c.windGusts, units, tag)} {spd}
       </div>
     </GlassCard>
   );
@@ -221,9 +231,9 @@ export function WindCard() {
 export function HumidityCard() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
-  const t = useT();
+  const { t, tag } = useLocale();
   if (loading || !forecast) {
-    return <GlassCard className="h-[230px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
   const c = forecast.current;
   const level = c.humidity >= 70 ? t("hum.high") : c.humidity >= 40 ? t("hum.comfortable") : t("hum.dry");
@@ -231,8 +241,8 @@ export function HumidityCard() {
     <GlassCard className="flex flex-col">
       <CardLabel>{t("m.humidity")}</CardLabel>
       <div className="mt-3 flex items-end gap-2">
-        <Droplets className="mb-1 size-6 text-brand" />
-        <span className="text-4xl font-semibold text-ink">{c.humidity}</span>
+        <Droplets className="mb-1 size-6 text-brand" strokeWidth={1.75} />
+        <span className="tnum text-4xl font-semibold text-ink">{fmtNum(c.humidity, tag)}</span>
         <span className="mb-1 text-lg text-ink-soft">%</span>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.06]">
@@ -240,8 +250,8 @@ export function HumidityCard() {
       </div>
       <div className="mt-2.5 flex items-center justify-between text-xs text-ink-dim">
         <span>{level}</span>
-        <span>{t("m.dewPt")} {fmtTemp(dewPoint(c.temperature, c.humidity), units)}</span>
-        <span>{t("m.cloud")} {c.cloudCover}%</span>
+        <span>{t("m.dewPt")} {fmtTemp(dewPoint(c.temperature, c.humidity), units, true, tag)}</span>
+        <span>{t("m.cloud")} {fmtNum(c.cloudCover, tag)}%</span>
       </div>
     </GlassCard>
   );
@@ -250,9 +260,9 @@ export function HumidityCard() {
 /* ------------------------------- Pressure -------------------------------- */
 export function PressureCard() {
   const { forecast, loading } = useForecastData();
-  const t = useT();
+  const { t, tag } = useLocale();
   if (loading || !forecast) {
-    return <GlassCard className="h-[150px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[150px] rounded-3xl glass" />;
   }
   const p = forecast.current.pressure; // hPa at mean sea level
   const lo = 980;
@@ -262,8 +272,8 @@ export function PressureCard() {
     <GlassCard className="flex flex-col">
       <CardLabel>{t("m.pressure")}</CardLabel>
       <div className="mt-3 flex items-end gap-2">
-        <GaugeIcon className="mb-1 size-6 text-brand" />
-        <span className="text-4xl font-semibold text-ink">{p.toFixed(0)}</span>
+        <GaugeIcon className="mb-1 size-6 text-brand" strokeWidth={1.75} />
+        <span className="tnum text-4xl font-semibold text-ink">{fmtNum(Math.round(p), tag)}</span>
         <span className="mb-1 text-lg text-ink-soft">hPa</span>
       </div>
       <div className="relative mt-3 h-2 rounded-full bg-gradient-to-r from-cold/70 via-brand/70 to-warn/70">
@@ -275,9 +285,9 @@ export function PressureCard() {
         />
       </div>
       <div className="mt-2.5 flex items-center justify-between text-xs text-ink-dim">
-        <span>{lo}</span>
+        <span className="tnum">{fmtNum(lo, tag)}</span>
         <span>hPa</span>
-        <span>{hi}</span>
+        <span className="tnum">{fmtNum(hi, tag)}</span>
       </div>
     </GlassCard>
   );
@@ -287,9 +297,9 @@ export function PressureCard() {
 export function VisibilityCard() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
-  const t = useT();
+  const { t, tag } = useLocale();
   if (loading || !forecast) {
-    return <GlassCard className="h-[150px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[150px] rounded-3xl glass" />;
   }
   const km = forecast.current.visibility / 1000;
   const dist = units === "imperial" ? "mi" : "km";
@@ -299,8 +309,8 @@ export function VisibilityCard() {
     <GlassCard className="flex flex-col">
       <CardLabel>{t("m.visibility")}</CardLabel>
       <div className="mt-3 flex items-end gap-2">
-        <Eye className="mb-1 size-6 text-brand" />
-        <span className="text-4xl font-semibold text-ink">{val.toFixed(0)}</span>
+        <Eye className="mb-1 size-6 text-brand" strokeWidth={1.75} />
+        <span className="tnum text-4xl font-semibold text-ink">{fmtNum(Math.round(val), tag)}</span>
         <span className="mb-1 text-lg text-ink-soft">{dist}</span>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.06]">

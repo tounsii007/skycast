@@ -1,7 +1,8 @@
 import type { AirQuality, Forecast, GeoPlace, HourPoint, UnitSystem } from "./types";
 import { weatherInfo } from "./weather-codes";
-import { compass, fmtSpeed, fmtTemp, toTemp } from "./units";
+import { compass, fmtNum, fmtSpeed, fmtTemp, toTemp } from "./units";
 import { CopilotL10n } from "./copilot-i18n";
+import { localeTag } from "./i18n";
 
 export interface CopilotContext {
   place: GeoPlace;
@@ -28,6 +29,7 @@ const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 export function summarize(ctx: CopilotContext): string {
   const l = new CopilotL10n(ctx.lang ?? "en");
+  const tag = localeTag(ctx.lang ?? "en");
   const { forecast: f, units } = ctx;
   const c = f.current;
   const temp = Math.round(toTemp(c.temperature, units));
@@ -44,7 +46,7 @@ export function summarize(ctx: CopilotContext): string {
   else parts.push(l.p("s.noRain"));
 
   const today = f.daily[0];
-  if (today) parts.push(l.fmt("s.today", { max: fmtTemp(today.tempMax, units), min: fmtTemp(today.tempMin, units) }));
+  if (today) parts.push(l.fmt("s.today", { max: fmtTemp(today.tempMax, units, true, tag), min: fmtTemp(today.tempMin, units, true, tag) }));
   if (c.uvIndex >= 6) parts.push(l.fmt("s.uv", { band: l.uv(uvKey(c.uvIndex)) }));
   return parts.join(" ");
 }
@@ -117,7 +119,7 @@ function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n): Recom
       return rec(
         levelKey === "High" ? "🤧" : "🌼",
         `${x.k} ${l.pollenLevel("pollen")}: ${l.pollenLevel(levelKey)}`,
-        l.pollenLevel("grain").replace("{n}", String(Math.round(x.v))),
+        l.pollenLevel("grain").replace("{n}", fmtNum(Math.round(x.v), l.tag)),
       );
     });
 }
@@ -126,6 +128,7 @@ function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n): Recom
 
 export function answer(question: string, ctx: CopilotContext): string {
   const l = new CopilotL10n(ctx.lang ?? "en");
+  const tag = localeTag(ctx.lang ?? "en");
   const q = question.toLowerCase();
   const { forecast: f, units, air } = ctx;
   const c = f.current;
@@ -146,7 +149,7 @@ export function answer(question: string, ctx: CopilotContext): string {
     const verdict = l.p(s >= 75 ? "v.great" : s >= 50 ? "v.okay" : "v.poor");
     return l.fmt("a.outdoor", {
       verdict, score: s, cond: l.condition(weatherInfo(c.weatherCode).kind),
-      temp: fmtTemp(c.temperature, units), wind: fmtSpeed(c.windSpeed, units), spd,
+      temp: fmtTemp(c.temperature, units, true, tag), wind: fmtSpeed(c.windSpeed, units, tag), spd,
     });
   }
   if (has("uv")) {
@@ -160,14 +163,14 @@ export function answer(question: string, ctx: CopilotContext): string {
     return recommendations(ctx).allergy.map((r) => `${r.icon} ${r.title} — ${r.detail}`).join("  ");
   }
   if (has("wind")) {
-    return l.fmt("a.wind", { wind: fmtSpeed(c.windSpeed, units), spd, dir: compass(c.windDirection), gust: fmtSpeed(c.windGusts, units) });
+    return l.fmt("a.wind", { wind: fmtSpeed(c.windSpeed, units, tag), spd, dir: compass(c.windDirection), gust: fmtSpeed(c.windGusts, units, tag) });
   }
   if (has("tomorrow") && f.daily.length > 1) {
     const d = f.daily[1];
-    return l.fmt("a.tomorrow", { place: ctx.place.name, cond: l.condition(weatherInfo(d.weatherCode).kind), min: fmtTemp(d.tempMin, units), max: fmtTemp(d.tempMax, units), prob: d.precipitationProbability });
+    return l.fmt("a.tomorrow", { place: ctx.place.name, cond: l.condition(weatherInfo(d.weatherCode).kind), min: fmtTemp(d.tempMin, units, true, tag), max: fmtTemp(d.tempMax, units, true, tag), prob: d.precipitationProbability });
   }
   if (has("temp")) {
-    return l.fmt("a.temp", { temp: fmtTemp(c.temperature, units), place: ctx.place.name, feels: fmtTemp(c.apparentTemperature, units), cond: l.condition(weatherInfo(c.weatherCode).kind) });
+    return l.fmt("a.temp", { temp: fmtTemp(c.temperature, units, true, tag), place: ctx.place.name, feels: fmtTemp(c.apparentTemperature, units, true, tag), cond: l.condition(weatherInfo(c.weatherCode).kind) });
   }
   if (has("greeting")) {
     return l.fmt("a.greeting", { place: ctx.place.name });

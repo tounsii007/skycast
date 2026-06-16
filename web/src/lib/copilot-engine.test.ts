@@ -1,0 +1,282 @@
+import { describe, it, expect } from "vitest";
+import {
+  summarize,
+  answer,
+  recommendations,
+  outdoorScore,
+  hourlyOutdoor,
+  bestOutdoorWindow,
+  type CopilotContext,
+} from "@/lib/copilot-engine";
+import type { AirQuality, CurrentWeather, DayPoint, Forecast, GeoPlace, HourPoint } from "@/lib/types";
+
+const NOW = "2026-06-14T12:00";
+const NOW_MS = new Date(NOW).getTime();
+
+/** Format an offset-from-NOW as a LOCAL `YYYY-MM-DDTHH:mm` string, matching how
+ *  the engine stores `current.time` (a local ISO string, not UTC). Using
+ *  toISOString() here would inject the runner's UTC offset and skew comparisons. */
+const localISO = (ms: number): string => {
+  const d = new Date(ms);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+
+const place: GeoPlace = {
+  id: 1,
+  name: "Vienna",
+  latitude: 48.2,
+  longitude: 16.4,
+  country: "Austria",
+  countryCode: "AT",
+  timezone: "Europe/Vienna",
+};
+
+const cur = (over: Partial<CurrentWeather> = {}): CurrentWeather => ({
+  time: NOW,
+  temperature: 20,
+  apparentTemperature: 20,
+  weatherCode: 0,
+  isDay: true,
+  windSpeed: 8,
+  windDirection: 90,
+  windGusts: 14,
+  humidity: 50,
+  pressure: 1013,
+  precipitation: 0,
+  cloudCover: 0,
+  uvIndex: 3,
+  visibility: 20000,
+  ...over,
+});
+
+const hour = (offsetH: number, over: Partial<HourPoint> = {}): HourPoint => ({
+  time: localISO(NOW_MS + offsetH * 3600_000),
+  temperature: 20,
+  weatherCode: 0,
+  precipitationProbability: 0,
+  isDay: true,
+  windSpeed: 8,
+  apparentTemperature: 20,
+  windGusts: 14,
+  humidity: 50,
+  precipitation: 0,
+  uvIndex: 3,
+  cloudCover: 0,
+  ...over,
+});
+
+const day = (over: Partial<DayPoint> = {}): DayPoint => ({
+  date: "2026-06-14",
+  weatherCode: 0,
+  tempMax: 24,
+  tempMin: 14,
+  precipitationProbability: 10,
+  precipitationSum: 0,
+  sunrise: "",
+  sunset: "",
+  uvIndexMax: 4,
+  windSpeedMax: 12,
+  ...over,
+});
+
+const forecast = (over: Partial<Forecast> = {}): Forecast => ({
+  latitude: 48.2,
+  longitude: 16.4,
+  timezone: "Europe/Vienna",
+  current: cur(),
+  hourly: [hour(0), hour(1), hour(2), hour(3)],
+  daily: [day(), day({ date: "2026-06-15", weatherCode: 61, tempMin: 12, tempMax: 19, precipitationProbability: 70 })],
+  ...over,
+});
+
+const ctx = (over: Partial<CopilotContext> = {}): CopilotContext => ({
+  place,
+  forecast: forecast(),
+  air: null,
+  units: "metric",
+  lang: "en",
+  ...over,
+});
+
+describe("summarize", () => {
+  it("opens with the capitalized condition, temperature and place", () => {
+    const s = summarize(ctx());
+    expect(s).toContain("Clear");
+    expect(s).toContain("Vienna");
+    // The lead clause renders the rounded temperature ("Clear and 20 in Vienna").
+    expect(s).toMatch(/Clear and 20 in Vienna/);
+    // The day high/low clause does carry the degree sign.
+    expect(s).toContain("24°");
+  });
+
+  it("adds a 'feels like' clause only when the gap is >= 3°", () => {
+    const close = summarize(ctx({ forecast: forecast({ current: cur({ temperature: 20, apparentTemperature: 21 }) }) }));
+    expect(close).not.toContain("feels");
+    const far = summarize(ctx({ forecast: forecast({ current: cur({ temperature: 20, apparentTemperature: 26 }) }) }));
+    expect(far).toContain("feels");
+  });
+
+  it("notes the next rain hour when one is upcoming", () => {
+    const f = forecast({ hourly: [hour(0), hour(1, { precipitationProbability: 80, weatherCode: 61 })] });
+    expect(summarize(ctx({ forecast: f }))).toContain("80%");
+  });
+
+  it("says no rain when the next hours are dry", () => {
+    expect(summarize(ctx())).toMatch(/No rain/i);
+  });
+});
+
+describe("answer — intent routing (English)", () => {
+  it("answers an umbrella/rain question affirmatively when rain is near", () => {
+    const f = forecast({ hourly: [hour(0), hour(1, { precipitationProbability: 90, weatherCode: 63 })] });
+    const a = answer("Do I need an umbrella today?", ctx({ forecast: f }));
+    expect(a).toContain("90%");
+    expect(a.toLowerCase()).toContain("umbrella");
+  });
+
+  it("answers a rain question negatively when it's dry", () => {
+    const a = answer("Will it rain?", ctx());
+    expect(a.toLowerCase()).toContain("without an umbrella");
+  });
+
+  it("returns clothing advice for a 'what to wear' question", () => {
+    const a = answer("What should I wear?", ctx({ forecast: forecast({ current: cur({ apparentTemperature: -2 }) }) }));
+    expect(a).toContain("Heavy winter layers");
+  });
+
+  it("returns an outdoor verdict with a score", () => {
+    const a = answer("Is it good for a hike?", ctx());
+    expect(a).toMatch(/score \d+\/100/);
+  });
+
+  it("describes the UV index and band", () => {
+    const a = answer("What's the UV like?", ctx({ forecast: forecast({ current: cur({ uvIndex: 9 }) }) }));
+    expect(a).toContain("9");
+    expect(a).toContain("very high");
+  });
+
+  it("reports no air data when air is absent, and AQI when present", () => {
+    expect(answer("How's the air quality?", ctx({ air: null }))).toMatch(/don't have air-quality data/);
+    const moderate: AirQuality = {
+      time: NOW, aqi: 80, pm25: 20, pm10: 40, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0, pollen: {},
+    };
+    const a = answer("How's the air?", ctx({ air: moderate }));
+    expect(a).toContain("80");
+    expect(a).toContain("moderate"); // AQI 80 → moderate band
+    expect(a).toContain("fine for outdoor activity"); // <=100 note
+  });
+
+  it("warns sensitive groups when AQI exceeds 100 (unhealthy)", () => {
+    const unhealthy: AirQuality = {
+      time: NOW, aqi: 160, pm25: 55, pm10: 70, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0, pollen: {},
+    };
+    const a = answer("How's the air?", ctx({ air: unhealthy }));
+    expect(a).toContain("unhealthy");
+    expect(a).toContain("Sensitive groups");
+  });
+
+  it("describes wind speed, direction and gusts", () => {
+    const a = answer("Is it windy?", ctx({ forecast: forecast({ current: cur({ windSpeed: 30, windDirection: 90, windGusts: 50 }) }) }));
+    expect(a).toContain("30");
+    expect(a).toContain("E"); // 90° → East
+    expect(a).toContain("50");
+  });
+
+  it("answers a tomorrow question from daily[1]", () => {
+    const a = answer("What about tomorrow?", ctx());
+    expect(a).toContain("Tomorrow");
+    expect(a).toContain("70%"); // daily[1] precip prob
+  });
+
+  it("greets and offers help for a greeting", () => {
+    const a = answer("hello there", ctx());
+    expect(a).toContain("SKYCAST");
+    expect(a).toContain("Vienna");
+  });
+
+  it("falls back gracefully for an unrecognized question", () => {
+    const a = answer("xyzzy nonsense token", ctx());
+    expect(a).toContain("Vienna");
+  });
+});
+
+describe("answer — localization", () => {
+  it("answers in German when lang=de", () => {
+    // The German fallback string references the place; condition words localize.
+    const a = answer("Brauche ich einen Regenschirm?", ctx({ lang: "de" }));
+    expect(a).toContain("Vienna");
+    // German 'no umbrella' phrase differs from English wording.
+    expect(a).not.toContain("without an umbrella");
+  });
+
+  it("renders native Arabic-Indic digits in temperature answers (lang=ar)", () => {
+    const a = answer("ما درجة الحرارة؟", ctx({ lang: "ar", forecast: forecast({ current: cur({ temperature: 23 }) }) }));
+    expect(a).toContain("٢٣");
+  });
+});
+
+describe("recommendations", () => {
+  it("recommends heavy layers when it feels freezing and adds rain gear when wet", () => {
+    const r = recommendations(ctx({ forecast: forecast({ current: cur({ apparentTemperature: -3, weatherCode: 61 }) }) }));
+    expect(r.clothing[0].title).toBe("Heavy winter layers");
+    expect(r.clothing.some((c) => c.title === "Bring rain gear")).toBe(true);
+  });
+
+  it("flags a UV health card for high UV", () => {
+    const r = recommendations(ctx({ forecast: forecast({ current: cur({ uvIndex: 8 }) }) }));
+    expect(r.health.some((h) => h.title.toLowerCase().includes("uv"))).toBe(true);
+  });
+
+  it("returns a low-pollen allergy card when no air data exists", () => {
+    const r = recommendations(ctx({ air: null }));
+    expect(r.allergy[0].title).toBe("Low pollen");
+  });
+
+  it("ranks the strongest pollen first when air data is present", () => {
+    const withPollen: AirQuality = {
+      time: NOW, aqi: 30, pm25: 5, pm10: 8, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0,
+      pollen: { grass: 80, birch: 10 },
+    };
+    const r = recommendations(ctx({ air: withPollen }));
+    expect(r.allergy[0].title).toContain("Grass");
+  });
+});
+
+describe("outdoorScore", () => {
+  it("is high for calm clear mild weather", () => {
+    expect(outdoorScore(ctx())).toBeGreaterThanOrEqual(90);
+  });
+
+  it("collapses for a thunderstorm", () => {
+    const s = outdoorScore(ctx({ forecast: forecast({ current: cur({ weatherCode: 95 }) }) }));
+    expect(s).toBeLessThan(40);
+  });
+});
+
+describe("hourlyOutdoor / bestOutdoorWindow", () => {
+  it("scores from the current hour forward, skipping past hours", () => {
+    const f = forecast({ hourly: [hour(-2), hour(0), hour(1), hour(2)] });
+    const scored = hourlyOutdoor(ctx({ forecast: f }), 14);
+    // The -2h entry is before the current hour minus an hour → skipped.
+    expect(scored.length).toBe(3);
+    expect(new Date(scored[0].time).getTime()).toBeGreaterThanOrEqual(NOW_MS - 3600_000);
+  });
+
+  it("finds the best contiguous window and returns null for empty input", () => {
+    const f = forecast({
+      hourly: [
+        hour(0, { weatherCode: 95, precipitationProbability: 90 }), // bad
+        hour(1, { weatherCode: 0 }),
+        hour(2, { weatherCode: 0 }),
+        hour(3, { weatherCode: 0 }),
+      ],
+    });
+    const scored = hourlyOutdoor(ctx({ forecast: f }));
+    const win = bestOutdoorWindow(scored, 2);
+    expect(win).not.toBeNull();
+    // The best 2-hour window should avoid the stormy first hour.
+    expect(win!.startTime).not.toBe(scored[0].time);
+    expect(bestOutdoorWindow([], 3)).toBeNull();
+  });
+});

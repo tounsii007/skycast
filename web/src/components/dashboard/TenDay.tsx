@@ -6,10 +6,11 @@ import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtSpeed, fmtTemp, tempColor } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, tempColor } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 export function TenDay() {
   const { forecast, loading } = useForecastData();
@@ -18,7 +19,7 @@ export function TenDay() {
   const [expanded, setExpanded] = useState<number | null>(null);
 
   if (loading || !forecast) {
-    return <GlassCard className="h-[420px] skeleton" sheen={false}><span /></GlassCard>;
+    return <Skeleton className="h-[420px] rounded-3xl glass" />;
   }
 
   const days = forecast.daily;
@@ -49,8 +50,8 @@ export function TenDay() {
     <GlassCard>
       <div className="flex items-center justify-between">
         <CardLabel>{t("sec.tenDay")}</CardLabel>
-        <span className="text-xs text-ink-dim">
-          {fmtTemp(weekMin, units)} · {fmtTemp(weekMax, units)}
+        <span className="tnum text-xs text-ink-dim">
+          {fmtTemp(weekMin, units, true, tag)} · {fmtTemp(weekMax, units, true, tag)}
         </span>
       </div>
       <div className="mt-2 flex flex-col">
@@ -87,16 +88,16 @@ export function TenDay() {
                   </div>
                 </div>
                 <AnimatedWeatherIcon code={d.weatherCode} isDay label={localizedCondition(d.weatherCode, code)} className="size-6" />
-                <span className="flex items-center gap-0.5 text-xs text-brand">
+                <span className="tnum flex items-center gap-0.5 text-xs text-brand">
                   {d.precipitationProbability > 0 && (
                     <>
                       <Droplet className="size-2.5" />
-                      {d.precipitationProbability}%
+                      {fmtNum(d.precipitationProbability, tag)}%
                     </>
                   )}
                 </span>
                 <div className="flex items-center gap-2.5">
-                  <span className="w-7 text-end text-xs text-ink-dim">{fmtTemp(d.tempMin, units)}</span>
+                  <span className="tnum w-7 text-end text-xs text-ink-dim">{fmtTemp(d.tempMin, units, true, tag)}</span>
                   <div className="relative h-2 flex-1 rounded-full bg-white/[0.06]">
                     <motion.div
                       className="absolute h-full rounded-full"
@@ -121,7 +122,7 @@ export function TenDay() {
                       />
                     )}
                   </div>
-                  <span className="w-7 text-xs font-medium text-ink">{fmtTemp(d.tempMax, units)}</span>
+                  <span className="tnum w-7 text-xs font-medium text-ink">{fmtTemp(d.tempMax, units, true, tag)}</span>
                 </div>
                 <ChevronDown className={`size-4 text-ink-dim transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
               </motion.button>
@@ -135,14 +136,14 @@ export function TenDay() {
                     transition={{ duration: 0.26, ease: [0.2, 0.8, 0.2, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="mb-2 ml-1 mr-1 rounded-2xl bg-white/[0.03] p-3">
+                    <div className="inset-surface mb-2 ml-1 mr-1 rounded-2xl p-3">
                       <div className="mb-2.5 text-xs font-medium text-ink-soft">
                         {localizedCondition(d.weatherCode, code)}
                       </div>
                       <div className="grid grid-cols-3 gap-3 gap-y-3 text-xs">
-                        <Stat icon={Droplets} caption={`${d.precipitationProbability}%`} value={`${d.precipitationSum.toFixed(1)} mm`} />
-                        <Stat icon={Wind} caption={t("m.wind")} value={`${fmtSpeed(d.windSpeedMax, units)} ${spd}`} />
-                        <Stat icon={SunMedium} caption={t("m.uvIndex")} value={`${Math.round(d.uvIndexMax)}`} />
+                        <Stat icon={Droplets} caption={`${d.precipitationSum.toFixed(1)} mm`} value={`${fmtNum(d.precipitationProbability, tag)}%`} />
+                        <Stat icon={Wind} caption={t("m.wind")} value={`${fmtSpeed(d.windSpeedMax, units, tag)} ${spd}`} />
+                        <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(d.uvIndexMax), tag)} />
                         <Stat icon={Sunrise} caption={t("m.sunrise")} value={fmtTime(d.sunrise)} />
                         <Stat icon={Sunset} caption={t("m.sunset")} value={fmtTime(d.sunset)} />
                         <Stat icon={Clock} caption={t("m.daylight")} value={daylight(d.sunrise, d.sunset)} />
@@ -164,8 +165,8 @@ function Stat({ icon: Icon, caption, value }: { icon: typeof Wind; caption: stri
     <div className="flex items-center gap-2">
       <Icon className="size-4 shrink-0 text-brand/80" />
       <div className="min-w-0">
-        <div className="truncate font-semibold text-ink">{value}</div>
-        <div className="truncate text-[10px] text-ink-dim">{caption}</div>
+        <div className="tnum truncate font-semibold text-ink">{value}</div>
+        <div className="tnum truncate text-[10px] text-ink-dim">{caption}</div>
       </div>
     </div>
   );

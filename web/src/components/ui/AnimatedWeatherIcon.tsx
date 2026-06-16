@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import { weatherKind } from "@/lib/weather-codes";
+import { ICON } from "@/lib/colors";
 
 interface Props {
   code: number;
@@ -23,8 +24,8 @@ const loop = (duration: number, delay = 0) =>
 /* ----------------------------- pieces ----------------------------- */
 
 function Sun({ hot = false }: { hot?: boolean }) {
-  const core = hot ? "#ff7a36" : "#ffd24c";
-  const ray = hot ? "#ff9d4d" : "#ffd874";
+  const core = hot ? ICON.sunCoreHot : ICON.sunCore;
+  const ray = hot ? ICON.sunRayHot : ICON.sunRay;
   return (
     <g>
       <motion.g
@@ -63,7 +64,7 @@ function Sun({ hot = false }: { hot?: boolean }) {
             key={i}
             d={`M${22 + i * 9} 50 q3 -3 0 -6 q-3 -3 0 -6`}
             fill="none"
-            stroke="#ff9d4d"
+            stroke={ICON.sunRayHot}
             strokeWidth={2}
             strokeLinecap="round"
             animate={{ y: [2, -5, 2], opacity: [0, 0.85, 0] }}
@@ -79,7 +80,7 @@ function Moon() {
     <g>
       <motion.path
         d="M40 22 a13 13 0 1 0 0 22 a10 10 0 0 1 0 -22 z"
-        fill="#dfe7ff"
+        fill={ICON.moon}
         style={{ filter: "drop-shadow(0 0 8px rgba(190,205,255,0.55))" }}
         animate={{ opacity: [0.9, 1, 0.9] }}
         transition={loop(4)}
@@ -90,7 +91,7 @@ function Moon() {
           cx={x}
           cy={y}
           r={1.4}
-          fill="#cdd9ff"
+          fill={ICON.star}
           animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.2, 0.8] }}
           transition={loop(2 + i * 0.6, i * 0.4)}
         />
@@ -126,7 +127,7 @@ function Rain({ heavy = false }: { heavy?: boolean }) {
           y1={46}
           x2={x - 2}
           y2={51}
-          stroke="#74bbff"
+          stroke={ICON.rain}
           strokeWidth={2.4}
           strokeLinecap="round"
           animate={{ y: [0, 11], opacity: [0, 1, 0] }}
@@ -147,7 +148,7 @@ function Snow() {
           cx={x}
           cy={47}
           r={1.9}
-          fill="#dcebff"
+          fill={ICON.snow}
           animate={{ y: [0, 13], x: [0, 2.5, -2.5, 0], opacity: [0, 1, 1, 0] }}
           transition={{ duration: 2.4, delay: i * 0.45, repeat: Infinity, ease: "linear" }}
         />
@@ -160,7 +161,7 @@ function Lightning() {
   return (
     <motion.path
       d="M33 43 l-7 10 h5 l-3 8 l11 -13 h-6 l4 -5 z"
-      fill="#ffd24c"
+      fill={ICON.bolt}
       style={{ filter: "drop-shadow(0 0 6px rgba(255,210,76,0.8))" }}
       animate={{ opacity: [0, 0, 1, 0.25, 1, 0, 0] }}
       transition={{ duration: 2.6, repeat: Infinity, times: [0, 0.45, 0.5, 0.55, 0.6, 0.7, 1] }}
@@ -189,7 +190,7 @@ function Fog() {
 
 function WindStreaks() {
   return (
-    <g fill="none" stroke="#bcd6ff" strokeWidth={2.6} strokeLinecap="round">
+    <g fill="none" stroke={ICON.wind} strokeWidth={2.6} strokeLinecap="round">
       {[[24, 18], [16, 30]].map(([x, y], i) => (
         <motion.path
           key={i}
@@ -231,8 +232,8 @@ export function AnimatedWeatherIcon({
       {label && <title>{label}</title>}
       <defs>
         <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f2f6ff" />
-          <stop offset="100%" stopColor="#c6d4ec" />
+          <stop offset="0%" stopColor={ICON.cloudTop} />
+          <stop offset="100%" stopColor={ICON.cloudBottom} />
         </linearGradient>
       </defs>
 

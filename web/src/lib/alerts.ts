@@ -1,6 +1,8 @@
-import type { AirQuality, Forecast } from "./types";
+import type { AirQuality, Forecast, UnitSystem } from "./types";
+import { toSpeed, toTemp } from "./units";
 import { weatherKind } from "./weather-codes";
 import { EXTRA } from "./i18n-extra";
+import { ACCENTS } from "./colors";
 
 export type Severity = "advisory" | "watch" | "warning";
 
@@ -17,9 +19,9 @@ export interface WeatherAlert {
 const SEV_RANK: Record<Severity, number> = { warning: 3, watch: 2, advisory: 1 };
 
 export const severityColor: Record<Severity, string> = {
-  warning: "#ff5d6c",
-  watch: "#ff9f43",
-  advisory: "#ffd24c",
+  warning: ACCENTS.bad,
+  watch: ACCENTS.warn,
+  advisory: ACCENTS.mod,
 };
 
 /** Localized alert string, falling back to English, with {placeholder} filling. */
@@ -29,9 +31,18 @@ function tr(lang: string, key: string, vars: Record<string, string | number> = {
   return s;
 }
 
-export function deriveAlerts(f: Forecast, air?: AirQuality | null, lang = "en"): WeatherAlert[] {
+export function deriveAlerts(
+  f: Forecast,
+  air?: AirQuality | null,
+  lang = "en",
+  units: UnitSystem = "metric",
+): WeatherAlert[] {
   const out: WeatherAlert[] = [];
   const now = new Date(f.current.time).getTime();
+  // Imperial: convert the numbers AND swap the unit notation baked into the
+  // localized alert strings (km/h → mph, °C → °F).
+  const unitize = (s: string) =>
+    units === "imperial" ? s.replace(/km\/h/g, "mph").replace(/°C/g, "°F") : s;
 
   const stormSoon = f.hourly.some((h) => {
     const t = new Date(h.time).getTime();
@@ -59,7 +70,7 @@ export function deriveAlerts(f: Forecast, air?: AirQuality | null, lang = "en"):
     out.push({
       id: "wind", severity: maxGust >= 90 ? "warning" : "watch", icon: "💨",
       title: tr(lang, "alert.wind.t"),
-      detail: tr(lang, "alert.wind.d", { gust: maxGust.toFixed(0) }),
+      detail: unitize(tr(lang, "alert.wind.d", { gust: toSpeed(maxGust, units).toFixed(0) })),
     });
   }
 
@@ -68,7 +79,7 @@ export function deriveAlerts(f: Forecast, air?: AirQuality | null, lang = "en"):
     out.push({
       id: "heat", severity: hotDay.tempMax >= 40 ? "warning" : "watch", icon: "🔥",
       title: tr(lang, "alert.heat.t"),
-      detail: tr(lang, "alert.heat.d", { temp: hotDay.tempMax.toFixed(0) }),
+      detail: unitize(tr(lang, "alert.heat.d", { temp: toTemp(hotDay.tempMax, units).toFixed(0) })),
     });
   }
 
@@ -77,7 +88,7 @@ export function deriveAlerts(f: Forecast, air?: AirQuality | null, lang = "en"):
     out.push({
       id: "cold", severity: "watch", icon: "🥶",
       title: tr(lang, "alert.cold.t"),
-      detail: tr(lang, "alert.cold.d", { temp: coldDay.tempMin.toFixed(0) }),
+      detail: unitize(tr(lang, "alert.cold.d", { temp: toTemp(coldDay.tempMin, units).toFixed(0) })),
     });
   }
 

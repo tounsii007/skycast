@@ -4,13 +4,14 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import type { Map as MLMap, StyleSpecification } from "maplibre-gl";
-import { Loader2, LocateFixed, Minus, Moon, Plus, Satellite, Sun } from "lucide-react";
-import { getCurrentForCoords, getGridSample, type GridPoint, type PointNow } from "@/lib/open-meteo";
+import { Loader2, LocateFixed, Minus, Moon, Plus, Satellite, Sun, X } from "lucide-react";
+import { getCurrentBrief, getCurrentForCoords, getGridSample, type CurrentBrief, type GridPoint, type PointNow } from "@/lib/open-meteo";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
-import { fmtTemp } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCondition, weatherKind } from "@/lib/weather-codes";
+import { localizedCity } from "@/lib/place-i18n";
 import { WORLD_CITIES, type City } from "@/lib/world-cities";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
@@ -18,12 +19,18 @@ import { MapWeatherFx } from "./MapWeatherFx";
 
 type StyleKey = "dark" | "light" | "satellite";
 
-const carto = (path: string) => ["a", "b", "c"].map((h) => `https://${h}.basemaps.cartocdn.com/${path}/{z}/{x}/{y}.png`);
+// All tiles load through the SAME-ORIGIN tile proxy (/api/tiles/...), which maps
+// these layer keys back to their upstream providers from a server-side allowlist
+// — so the browser never names a Carto/Esri origin. The proxy's CARTO_LAYERS
+// allowlist keys are the short layer names (voyager layers are expanded to their
+// `rastertiles/` upstream path server-side).
+const carto = (layer: string) => [`/api/tiles/carto/${layer}/{z}/{x}/{y}.png`];
+const ARCGIS = ["/api/tiles/arcgis/{z}/{y}/{x}"];
 const STYLES: Record<StyleKey, { base: string[]; labels: string[]; bg: string; light: boolean }> = {
   dark: { base: carto("dark_nolabels"), labels: carto("dark_only_labels"), bg: "#05070f", light: false },
-  light: { base: carto("rastertiles/voyager_nolabels"), labels: carto("rastertiles/voyager_only_labels"), bg: "#e6ebf2", light: true },
+  light: { base: carto("voyager_nolabels"), labels: carto("voyager_only_labels"), bg: "#e6ebf2", light: true },
   satellite: {
-    base: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+    base: ARCGIS,
     labels: carto("dark_only_labels"),
     bg: "#05070f",
     light: false,
@@ -53,7 +60,14 @@ function popFloor(zoom: number): number {
   if (zoom <= 5) return 500_000;
   if (zoom <= 6) return 50_000; // country/region — incl. mid-size border towns
   if (zoom <= 7) return 0; // every town in view (e.g. Kehl across the Rhine)
-  return 0; // metro — every city in the dataset (>= 30k)
+  return 0; // metro — the floor is open; the pill cap (below) bounds the count
+}
+
+/** How many city pills to keep, after sorting by population. The cap rises with
+ * zoom so a dense metro view doesn't silently drop major cities once popFloor is
+ * 0 — yet it stays bounded so the batched current-weather request stays cheap. */
+function pillCap(zoom: number): number {
+  return zoom >= 8 ? 120 : 50;
 }
 
 const debounce = <A extends unknown[]>(fn: (...a: A) => void, ms: number) => {
@@ -72,7 +86,7 @@ interface CityMark {
 
 export function CityWeatherMap() {
   const { place, units, setPlace } = useLocation();
-  const { code, t } = useLocale();
+  const { code, t, tag } = useLocale();
   const { locate, status: geoStatus } = useGeolocate();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
@@ -81,6 +95,10 @@ export function CityWeatherMap() {
   const reqRef = useRef(0);
   const ctrlRef = useRef<AbortController | null>(null);
   const pendingZoomRef = useRef<number | null>(null);
+  // Tap-to-inspect sequencing: a req-id + its own AbortController drop any stale
+  // response so fast taps never race an older point's weather onto the popup.
+  const inspectReqRef = useRef(0);
+  const inspectCtrlRef = useRef<AbortController | null>(null);
 
   const [ready, setReady] = useState(false);
   const [style, setStyle] = useState<StyleKey>("satellite");
@@ -90,6 +108,7 @@ export function CityWeatherMap() {
   const [zoom, setZoom] = useState(4);
   const [centerNow, setCenterNow] = useState<PointNow | null>(null);
   const [centerName, setCenterName] = useState<string | null>(null);
+  const [inspect, setInspect] = useState<{ lat: number; lon: number; brief: CurrentBrief | null } | null>(null);
 
   /* ---- init map once ---- */
   useEffect(() => {
@@ -109,6 +128,11 @@ export function CityWeatherMap() {
         pitchWithRotate: false,
         touchPitch: false,
         keyboard: true,
+        // Localize MapLibre's cooperative-gesture overlay (otherwise English-only).
+        locale: {
+          "CooperativeGesturesHandler.WindowsHelpText": t("map.zoomHint"),
+          "CooperativeGesturesHandler.MacHelpText": t("map.zoomHint"),
+        },
       });
       map.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");
       mapRef.current = map;
@@ -157,11 +181,31 @@ export function CityWeatherMap() {
       map.once("idle", markReady);
       setTimeout(markReady, 800);
       map.on("moveend", debounce(() => refreshRef.current(), 350));
+
+      // Tap anywhere to inspect that exact point's live weather (mirrors the radar
+      // map). Each tap bumps a req-id and aborts the prior fetch so only the
+      // latest point's result lands in the popup.
+      map.on("click", (e) => {
+        const { lng, lat } = e.lngLat;
+        const reqId = ++inspectReqRef.current;
+        inspectCtrlRef.current?.abort();
+        const ctrl = new AbortController();
+        inspectCtrlRef.current = ctrl;
+        setInspect({ lat, lon: lng, brief: null });
+        getCurrentBrief(lat, lng, ctrl.signal)
+          .then((b) => {
+            if (inspectReqRef.current === reqId) setInspect({ lat, lon: lng, brief: b });
+          })
+          .catch(() => {
+            /* aborted (superseded) or failed — keep the loading state until a retry tap */
+          });
+      });
     })();
 
     return () => {
       disposed = true;
       ctrlRef.current?.abort();
+      inspectCtrlRef.current?.abort();
       mapRef.current?.remove();
       mapRef.current = null;
       markerRefs.current.clear();
@@ -193,9 +237,10 @@ export function CityWeatherMap() {
         (c) => c.pop >= floor && c.lon >= w && c.lon <= e && c.lat >= s && c.lat <= n,
       )
         .sort((a, c) => c.pop - a.pop)
-        .slice(0, 50);
+        .slice(0, pillCap(z));
 
-      // One batched request covers the focused map center (index 0) + every city pill.
+      // One batched request covers the focused map center (index 0) + every city
+      // pill (the slice above bounds N, so this stays a single cheap request).
       const lats = [c0.lat, ...inView.map((c) => c.lat)];
       const lons = [c0.lng, ...inView.map((c) => c.lon)];
       const cw = await getCurrentForCoords(lats, lons, ctrl.signal);
@@ -285,6 +330,13 @@ export function CityWeatherMap() {
     }
   };
 
+  const closeInspect = () => {
+    inspectCtrlRef.current?.abort();
+    inspectReqRef.current++; // invalidate any in-flight fetch so it can't reopen
+    setInspect(null);
+  };
+  const spd = units === "imperial" ? "mph" : "km/h";
+
   /* ---- apply style (skip the initial — the map was built with "satellite") ---- */
   const appliedStyleRef = useRef<StyleKey>("satellite");
   useEffect(() => {
@@ -311,15 +363,31 @@ export function CityWeatherMap() {
       else markerRefs.current.delete(key);
     };
 
-  const STYLE_BTNS: { key: StyleKey; icon: typeof Sun }[] = [
-    { key: "dark", icon: Moon },
-    { key: "light", icon: Sun },
-    { key: "satellite", icon: Satellite },
+  const STYLE_BTNS: { key: StyleKey; icon: typeof Sun; labelKey: string }[] = [
+    { key: "dark", icon: Moon, labelKey: "map.styleDark" },
+    { key: "light", icon: Sun, labelKey: "map.styleLight" },
+    { key: "satellite", icon: Satellite, labelKey: "map.layerSatellite" },
   ];
+
+  // Accessible name + live readout for the (otherwise opaque) MapLibre canvas —
+  // mirrors RadarMap's role="img" + sr-only aria-live pattern. Composed from
+  // existing localized keys + live state (the view name, the focused place/city,
+  // the active basemap style, and the live zoom) so no new i18n key is needed.
+  const activeStyleLabel = t(STYLE_BTNS.find((b) => b.key === style)?.labelKey ?? "map.layerSatellite");
+  const focusName = centerName ? localizedCity(centerName, code) : t("cities.nowCenter");
+  const zoomLabel = `${t("map.zoomLevel")} ${fmtNum(Math.round(zoom), tag)}`;
+  const mapLabel = `${t("nav.cities")} — ${focusName} — ${activeStyleLabel} — ${zoomLabel}`;
 
   return (
     <div className="relative h-[80vh] min-h-[600px] overflow-hidden rounded-3xl glass-strong">
-      <div ref={containerRef} className="h-full w-full" />
+      <div ref={containerRef} role="img" aria-label={mapLabel} className="h-full w-full" />
+
+      {/* Text equivalent for the canvas map: focused place + active basemap style
+          + zoom, announced as it changes so screen-reader users aren't left with
+          an opaque region (mirrors the RadarMap pattern). */}
+      <div className="sr-only" aria-live="polite">
+        {focusName} · {activeStyleLabel} · {zoomLabel}
+      </div>
 
       {/* Live weather animation for the focused area — between basemap and markers */}
       {ready && centerNow && (
@@ -332,7 +400,7 @@ export function CityWeatherMap() {
           <div key={`g${i}`} ref={setMarkerRef(`g${i}`, p.lon, p.lat, 46, 18, 0)} className="absolute left-0 top-0 will-change-transform">
             <div className="flex items-center gap-0.5 rounded-full bg-bg-soft/70 px-1.5 py-0.5 ring-1 ring-white/10">
               <WeatherIcon code={p.weatherCode} className="size-3 text-ink-soft" />
-              <span className="text-[10px] font-semibold tabular-nums text-ink-soft">{fmtTemp(p.temperature, units)}</span>
+              <span className="text-[10px] font-semibold tnum text-ink-soft">{fmtTemp(p.temperature, units, true, tag)}</span>
             </div>
           </div>
         ))}
@@ -353,9 +421,9 @@ export function CityWeatherMap() {
               className="flex items-center gap-1.5 rounded-full bg-bg-soft/85 px-2 py-1 shadow-lg ring-1 ring-white/12 backdrop-blur"
               title={localizedCondition(m.w.weatherCode, code)}
             >
-              <AnimatedWeatherIcon code={m.w.weatherCode} isDay={m.w.isDay} temp={m.w.temperature} className="size-5 shrink-0" />
-              <span className="text-sm font-bold tabular-nums text-ink">{fmtTemp(m.w.temperature, units)}</span>
-              <span className="max-w-[120px] truncate text-xs font-medium text-ink-soft">{m.city.name}</span>
+              <AnimatedWeatherIcon code={m.w.weatherCode} isDay={m.w.isDay} temp={m.w.temperature} label={localizedCondition(m.w.weatherCode, code)} className="size-5 shrink-0" />
+              <span className="text-sm font-bold tnum text-ink">{fmtTemp(m.w.temperature, units, true, tag)}</span>
+              <span className="max-w-[120px] truncate text-xs font-medium text-ink-soft">{localizedCity(m.city.name, code)}</span>
             </motion.div>
           </div>
         ))}
@@ -364,15 +432,49 @@ export function CityWeatherMap() {
       {/* Focused-area "now" panel — animated icon + temp + city name + condition */}
       {centerNow && (
         <div className="pointer-events-none absolute start-4 top-4 z-10 flex items-center gap-2.5 rounded-2xl glass px-3 py-2">
-          <AnimatedWeatherIcon code={centerNow.weatherCode} isDay={centerNow.isDay} temp={centerNow.temperature} className="size-8 shrink-0" />
+          <AnimatedWeatherIcon code={centerNow.weatherCode} isDay={centerNow.isDay} temp={centerNow.temperature} label={localizedCondition(centerNow.weatherCode, code)} className="size-8 shrink-0" />
           <div className="leading-tight">
             <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold tabular-nums text-ink">{fmtTemp(centerNow.temperature, units)}</span>
-              <span className="max-w-[160px] truncate text-sm font-medium text-ink-soft">{centerName ?? t("cities.nowCenter")}</span>
+              <span className="text-lg font-bold tnum text-ink">{fmtTemp(centerNow.temperature, units, true, tag)}</span>
+              <span className="max-w-[160px] truncate text-sm font-medium text-ink-soft">{centerName ? localizedCity(centerName, code) : t("cities.nowCenter")}</span>
             </div>
             <div className="text-[11px] text-ink-dim">{localizedCondition(centerNow.weatherCode, code)}</div>
           </div>
           {loading && <Loader2 className="size-3.5 shrink-0 animate-spin text-brand" />}
+        </div>
+      )}
+
+      {/* Point inspector — tap the map to read that exact location's live weather */}
+      {inspect && (
+        <div className="pointer-events-auto absolute left-1/2 top-4 z-20 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 shadow-xl">
+          {inspect.brief ? (
+            <>
+              <AnimatedWeatherIcon
+                code={inspect.brief.weatherCode}
+                isDay={inspect.brief.isDay}
+                label={localizedCondition(inspect.brief.weatherCode, code)}
+                className="size-9 shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-xl font-semibold text-ink">{fmtTemp(inspect.brief.temperature, units, true, tag)}</span>
+                  <span className="truncate text-xs text-ink-soft">{localizedCondition(inspect.brief.weatherCode, code)}</span>
+                </div>
+                <div className="text-[11px] tnum text-ink-dim">
+                  {fmtSpeed(inspect.brief.windSpeed, units, tag)} {spd} · {fmtNum(inspect.brief.precipProbMax, tag)}% · {inspect.lat.toFixed(2)}, {inspect.lon.toFixed(2)}
+                </div>
+              </div>
+            </>
+          ) : (
+            <span className="px-2 text-sm text-ink-soft">…</span>
+          )}
+          <button
+            onClick={closeInspect}
+            aria-label={t("act.close")}
+            className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg text-ink-dim transition hover:bg-white/10 hover:text-ink"
+          >
+            <X className="size-4" />
+          </button>
         </div>
       )}
 
@@ -382,9 +484,9 @@ export function CityWeatherMap() {
           <button
             key={b.key}
             onClick={() => setStyle(b.key)}
-            aria-label={b.key}
+            aria-label={t(b.labelKey)}
             aria-pressed={style === b.key}
-            title={b.key}
+            title={t(b.labelKey)}
             className={`grid size-9 place-items-center rounded-xl transition ${
               style === b.key ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
             }`}
@@ -436,9 +538,12 @@ export function CityWeatherMap() {
         </button>
       </div>
 
-      {/* Live zoom hint */}
-      <div className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full glass px-3 py-1 text-[11px] tabular-nums text-ink-dim">
-        {t("map.zoomLevel")} {Math.round(zoom)}
+      {/* Persistent zoom hint (surfaces the otherwise-hidden cooperative-gesture
+          interaction) + the live zoom level. */}
+      <div className="pointer-events-none absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full glass px-3 py-1 text-[11px] text-ink-dim">
+        <span>{t("map.zoomHint")}</span>
+        <span className="text-ink-dim/40">·</span>
+        <span className="tnum">{t("map.zoomLevel")} {fmtNum(Math.round(zoom), tag)}</span>
       </div>
     </div>
   );

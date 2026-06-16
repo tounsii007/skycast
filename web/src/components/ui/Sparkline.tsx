@@ -1,3 +1,5 @@
+import { BRAND } from "@/lib/colors";
+
 interface Props {
   values: number[];
   width?: number;
@@ -12,7 +14,7 @@ export function Sparkline({
   values,
   width = 200,
   height = 56,
-  color = "#4cc9ff",
+  color = BRAND,
   fill = true,
   className,
   strokeWidth = 2,

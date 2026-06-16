@@ -14,9 +14,11 @@ import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { StatsChart } from "@/components/dashboard/StatsChart";
 import { AiCard } from "@/components/dashboard/AiCard";
 import { TravelCard } from "@/components/dashboard/TravelCard";
+import { DashboardGate } from "@/components/dashboard/DashboardGate";
 
 export default function DashboardPage() {
   return (
+    <DashboardGate>
     <div className="grid gap-4 pb-6 xl:grid-cols-3">
       {/* Main column */}
       <div className="grid content-start gap-4 xl:col-span-2">
@@ -50,5 +52,6 @@ export default function DashboardPage() {
         <TravelCard />
       </div>
     </div>
+    </DashboardGate>
   );
 }

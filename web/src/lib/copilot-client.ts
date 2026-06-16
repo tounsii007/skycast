@@ -5,20 +5,45 @@ export interface CopilotTurn {
   text: string;
 }
 
+/** Where a copilot answer came from, so the UI can be honest about it. */
+export type CopilotStatus = "online" | "degraded" | "offline";
+
+/**
+ * Result of a copilot request. `status` distinguishes a live streamed answer
+ * from a local fallback so the caller can surface it:
+ *   - `online`   — streamed from the live `/api/copilot` Claude assistant.
+ *   - `offline`  — the live assistant produced nothing (unconfigured 503,
+ *                  network error, timeout, empty stream); the caller should
+ *                  fall back to the on-device rule engine. When it does and an
+ *                  answer is shown, it relabels the result as `degraded`.
+ * `text` is the streamed answer for `online`, empty otherwise.
+ */
+export interface CopilotResult {
+  status: CopilotStatus;
+  text: string;
+}
+
+// Client-side fetch timeout. Kept a few seconds ABOVE the server's DEADLINE_MS
+// (currently 55s, in src/app/api/copilot/route.ts) so the server always finishes
+// its tool loop and streams a real answer (or a graceful note) before this fires.
+const CLIENT_TIMEOUT_MS = 60000;
+
 /**
  * Streams an answer from the server-side Claude copilot (`/api/copilot`),
  * invoking [onChunk] for each text fragment as it arrives. Passes the recent
- * conversation as memory so follow-ups resolve in context. Returns the full
- * answer text, or `null` on any failure (unconfigured 503, network error,
- * timeout, empty stream) so the caller can fall back to the on-device rule
- * engine. Never throws. The API key lives only on the server.
+ * conversation as memory so follow-ups resolve in context. Returns a
+ * {@link CopilotResult}: `online` with the full answer text when the live API
+ * streamed something, or `offline` with empty text on any failure (unconfigured
+ * 503, network error, timeout, empty stream) so the caller can fall back to the
+ * on-device rule engine. Never throws. The API key lives only on the server.
  */
 export async function streamCopilot(
   question: string,
   ctx: CopilotContext,
   history: CopilotTurn[],
   onChunk: (chunk: string) => void,
-): Promise<string | null> {
+  signal?: AbortSignal,
+): Promise<CopilotResult> {
   let acc = "";
   try {
     const c = ctx.forecast.current;
@@ -51,9 +76,9 @@ export async function streamCopilot(
         },
         history: history.slice(-6),
       }),
-      signal: AbortSignal.timeout(45000),
+      signal: mergeSignals(AbortSignal.timeout(CLIENT_TIMEOUT_MS), signal),
     });
-    if (!res.ok || !res.body) return null;
+    if (!res.ok || !res.body) return { status: "offline", text: "" };
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
@@ -67,9 +92,26 @@ export async function streamCopilot(
       }
     }
     const t = acc.trim();
-    return t.length > 0 ? t : null;
+    return t.length > 0 ? { status: "online", text: t } : { status: "offline", text: "" };
   } catch {
     const t = acc.trim();
-    return t.length > 0 ? t : null;
+    return t.length > 0 ? { status: "online", text: t } : { status: "offline", text: "" };
   }
+}
+
+/**
+ * Combines the internal timeout signal with an optional caller signal (so a new
+ * send or unmount can abort the in-flight request) into one signal that aborts
+ * when either does. Uses AbortSignal.any where available, with a manual fallback.
+ */
+function mergeSignals(timeout: AbortSignal, extra?: AbortSignal): AbortSignal {
+  if (!extra) return timeout;
+  const anyFn = (AbortSignal as unknown as { any?: (s: AbortSignal[]) => AbortSignal }).any;
+  if (typeof anyFn === "function") return anyFn([timeout, extra]);
+  const ctrl = new AbortController();
+  const onAbort = () => ctrl.abort();
+  if (timeout.aborted || extra.aborted) ctrl.abort();
+  timeout.addEventListener("abort", onAbort);
+  extra.addEventListener("abort", onAbort);
+  return ctrl.signal;
 }

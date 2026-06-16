@@ -6,6 +6,9 @@ interface Props {
   thickness?: number;
   label?: string;
   sublabel?: string;
+  /** Accessible name for the gauge (e.g. "Fire weather"). Composed with the
+   *  value/sublabel into the SVG's aria-label so screen readers get the data. */
+  name?: string;
 }
 
 // Three-quarter circular gauge with a colored arc.
@@ -17,6 +20,7 @@ export function Gauge({
   thickness = 10,
   label,
   sublabel,
+  name,
 }: Props) {
   const r = (size - thickness) / 2;
   const cx = size / 2;
@@ -32,9 +36,20 @@ export function Gauge({
 
   const id = `g-${color.replace(/[^a-z0-9]/gi, "")}`;
 
+  // Screen-reader label: "<name>: <label> <sublabel>" with the bits that exist.
+  const ariaLabel = [name, [label, sublabel].filter(Boolean).join(" ")]
+    .filter(Boolean)
+    .join(": ");
+
   return (
     <div className="relative inline-grid place-items-center" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-[0deg]">
+      <svg
+        width={size}
+        height={size}
+        className="-rotate-[0deg]"
+        role="img"
+        aria-label={ariaLabel || undefined}
+      >
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor={color} stopOpacity="0.55" />
@@ -69,7 +84,7 @@ export function Gauge({
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
           {label && (
-            <div className="text-3xl font-semibold leading-none text-ink">{label}</div>
+            <div className="tnum text-3xl font-semibold leading-none text-ink">{label}</div>
           )}
           {sublabel && (
             <div className="mt-1 text-xs font-medium" style={{ color }}>

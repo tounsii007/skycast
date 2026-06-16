@@ -8,10 +8,29 @@
 @theme {
   --color-bg: #060914;
   --color-bg-soft: #0b1020;
-  --color-panel: rgba(17, 24, 43, 0.55);
-  --color-panel-strong: rgba(22, 30, 52, 0.78);
+  /* Glass fill opacity is contrast-load-bearing, not just cosmetic. Real
+     surfaces are translucent over an animated WeatherBackground and, on map
+     pages, over BRIGHT temperature heatmaps. At the old 0.55 the worst-case
+     bright backdrop (the ~#ffd24c heatmap yellow) bled through enough to drop
+     `ink`/`ink-soft` body text below WCAG-AA. Raised to 0.70 / 0.86 so body
+     `ink` clears AA over the brightest heatmap on EITHER glass, and `ink-soft`
+     clears AA on the strong 0.86 glass, while the layered top-light gradient,
+     sheen, grain, and edge shadows keep the material reading as glass. The exact
+     ratios are pinned in src/test/contrast.test.ts, which also enforces the
+     boundary: `ink-soft` on the lighter 0.70 glass directly over the brightest
+     heatmap lands ~3.9:1 (below AA) — so small/secondary text that rides the
+     heatmap (the city pills, dim / eyebrow labels) additionally uses `.on-glass`,
+     a near-black per-glyph scrim, since no sane opacity alone lifts dim text over
+     pure heatmap yellow. */
+  --color-panel: rgba(17, 24, 43, 0.7);
+  --color-panel-strong: rgba(22, 30, 52, 0.86);
   --color-border: rgba(148, 168, 214, 0.14);
   --color-border-strong: rgba(148, 168, 214, 0.26);
+
+  /* Second-level (card-on-card) surface fill — the named replacement for the
+     scattered `bg-white/[0.03]` literals on nested panels. Paired with the
+     `.inset-surface` utility's inner shadow it reads as a believable recess. */
+  --color-panel-inset: rgba(255, 255, 255, 0.028);
 
   --color-ink: #eef2fb;
   --color-ink-soft: #aab4cf;
@@ -38,6 +57,16 @@
 
 :root {
   color-scheme: dark;
+  /* Weather-reactive accent. AppShell rewrites this per `weatherKind` so the
+     glass sheen + hero glow get tinted by the live conditions (gold on a sunny
+     day, cyan in rain, …). Defaults to the brand cyan so anything that reads it
+     before the shell mounts (or with no forecast) stays on-brand. */
+  --accent-now: var(--color-brand);
+
+  /* Faint static grain — a tiny tiling SVG fractal-noise data URI, applied at
+     low opacity on glass surfaces to kill gradient banding. Static image, so it
+     is reduced-motion safe and effectively free to composite. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 html,
@@ -71,28 +100,58 @@ body {
   background: rgba(148, 168, 214, 0.45);
 }
 
-/* ---------- Glass primitives ---------- */
+/* ---------- Glass primitives ----------
+   Layered material, not a single flat fill: a glassy top-light gradient sits
+   over the translucent panel so light reads as falling from above; the
+   box-shadow carries BOTH a top inset highlight AND a bottom inset dark edge so
+   the card has two believable edges; a faint static grain (see `.glass::after`)
+   kills gradient banding. `backdrop-filter` is unchanged for perf. */
 @utility glass {
-  background: var(--color-panel);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 30%),
+    var(--color-panel);
   border: 1px solid var(--color-border);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   box-shadow:
     0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 -1px 0 0 rgba(0, 0, 0, 0.4) inset,
     0 18px 50px -22px rgba(0, 0, 0, 0.75);
 }
 
 @utility glass-strong {
-  background: var(--color-panel-strong);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 32%),
+    var(--color-panel-strong);
   border: 1px solid var(--color-border-strong);
   backdrop-filter: blur(26px) saturate(150%);
   -webkit-backdrop-filter: blur(26px) saturate(150%);
   box-shadow:
     0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+    0 -1px 0 0 rgba(0, 0, 0, 0.45) inset,
     0 24px 60px -24px rgba(0, 0, 0, 0.8);
 }
 
-/* Subtle top highlight used on hero cards */
+/* Faint film grain on every glass surface. A static tiling SVG-noise image at
+   ~3% — reduced-motion safe (no animation) and cheap. `position` is provided by
+   the cards (all `relative overflow-hidden`); the layer is non-interactive. */
+.glass::after,
+.glass-strong::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--grain);
+  background-size: 120px 120px;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle top highlight used on hero cards. Tinted by the live weather accent
+   via `--accent-now` so the very top edge of every card glows with the current
+   condition's color (gold/cyan/cold/violet) instead of a flat white line. */
 .sheen::before {
   content: "";
   position: absolute;
@@ -101,7 +160,7 @@ body {
   padding: 1px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.18),
+    color-mix(in oklab, var(--accent-now) 38%, rgba(255, 255, 255, 0.85)),
     rgba(255, 255, 255, 0) 40%
   );
   -webkit-mask:
@@ -110,6 +169,7 @@ body {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+  z-index: 1;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -157,6 +217,91 @@ body {
 .animate-spin-slow { animation: spin-slow 60s linear infinite; }
 .animate-rise { animation: rise 0.5s ease both; }
 
+/* ---------- Interactive card affordance ----------
+   CSS-driven hover lift + press feedback for clickable GlassCards. Transform +
+   border only (compositor-friendly). Gated to real hover devices so touch
+   screens don't get sticky :hover states; the press uses :active so it works on
+   touch too. The global reduced-motion block below collapses the transition. */
+.card-interactive {
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+@media (hover: hover) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-border-strong);
+  }
+}
+.card-interactive:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Accent-tinted soft glow for the hero weather icon, driven by `--accent-now`
+   so the marquee glyph picks up the live condition color. */
+.accent-glow {
+  filter: drop-shadow(
+    0 6px 18px color-mix(in oklab, var(--accent-now) 55%, transparent)
+  );
+}
+
+/* Notification dot — punches a clean hole through the bar (ring in the panel
+   color) and glows, instead of looking like a stray red pixel. */
+.notif-dot {
+  box-shadow:
+    0 0 0 2px var(--color-panel-strong),
+    0 0 8px var(--color-bad);
+}
+
+/* ---------- Eyebrow / caption ----------
+   Canonical uppercase mini-label. Collapses the old letter-spacing drift
+   (0.05 / 0.1 / 0.16em) onto ONE value (0.1em = Tailwind's tracking-widest,
+   the most common). Font-size stays the caller's (11/10/9px) — this only fixes
+   the casing + tracking so every eyebrow reads as one family. */
+@utility eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- On-glass small-text scrim ----------
+   A reusable contrast guarantee for small/dim labels that sit directly on a
+   translucent glass surface over animated or BRIGHT content (the temperature
+   heatmaps on map pages, the WeatherBackground elsewhere). Raising the glass
+   opacity alone clears AA for body `ink`/`ink-soft`, but no reasonable opacity
+   lifts tiny `ink-dim`/eyebrow text over pure heatmap yellow — so these labels
+   carry their own tight dark scrim. The layered text-shadow paints a near-black
+   halo immediately around each glyph: a 1px ring plus a soft 2px drop, so the
+   antialiased glyph edges land on dark pixels regardless of the live backdrop.
+   Modeled worst case (ink-dim #828ca9 over glass@0.70 over #ffd24c) clears
+   ~5.3:1 — comfortably past AA. Reduced-motion / static safe (no animation). */
+@utility on-glass {
+  text-shadow:
+    0 0 1px rgba(6, 9, 20, 0.95),
+    0 1px 2px rgba(6, 9, 20, 0.85),
+    0 0 4px rgba(6, 9, 20, 0.6);
+}
+
+/* ---------- Tabular figures ----------
+   Canonical rule for every live-updating numeral (hero temp, metric numbers,
+   chart/map readouts). Fixed-advance digits so a value ticking 28→29 doesn't
+   shift glyph width and jitter; slashed-zero disambiguates 0 from O in dense
+   data. Replaces the ad-hoc `tabular-nums` classes scattered across views. */
+@utility tnum {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* ---------- Second-level inset surface ----------
+   Card-on-card recess: a subtle fill plus a top inner highlight and a bottom
+   inner shadow so nested blocks read as carved into the card rather than
+   floating at the same elevation. Replaces the magic `bg-white/[0.0x]`. */
+@utility inset-surface {
+  background: var(--color-panel-inset);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+}
+
 /* Loading shimmer skeleton */
 .skeleton {
   position: relative;
@@ -171,7 +316,8 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(148, 168, 214, 0.16),
+    rgba(148, 168, 214, 0.12),
+    rgba(76, 201, 255, 0.1),
     transparent
   );
   animation: shimmer 1.4s infinite;
@@ -186,10 +332,13 @@ body {
   }
 }
 
-/* Visible keyboard focus on the dark glass theme (WCAG 2.4.7). The double ring
-   reads on translucent/overlapping surfaces; only shown for keyboard users. */
+/* Visible keyboard focus on the dark glass theme (WCAG 2.4.7). The ring reads on
+   translucent/overlapping surfaces; only shown for keyboard users. Tinted by the
+   live weather accent (`--accent-now`, which defaults to the brand cyan before
+   the shell mounts) so the focus ring belongs to the same themed family as the
+   card sheen + hero glow, instead of an always-cyan outlier. */
 :focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--accent-now);
   outline-offset: 2px;
   border-radius: 8px;
 }
