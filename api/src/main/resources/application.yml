@@ -1,6 +1,11 @@
 server:
   port: 8080
   shutdown: graceful
+  # JSON bodies (15-day forecast, explore rankings) are highly compressible.
+  compression:
+    enabled: true
+    mime-types: application/json
+    min-response-size: 1024
 
 spring:
   application:
@@ -14,10 +19,16 @@ spring:
     client:
       connect-timeout: 12s
       read-timeout: 12s
+  # Cache TTLs/sizes are configured per-cache in CacheConfig (different upstreams change at
+  # very different rates); Caffeine remains the provider.
   cache:
     type: caffeine
-    caffeine:
-      spec: maximumSize=5000,expireAfterWrite=300s
+
+# Include the request correlation id (set by CorrelationIdFilter) in every log line so concurrent
+# upstream-call logs are attributable to one inbound request.
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}]"
 
 # Upstream weather providers (all keyless).
 skycast:
@@ -27,10 +38,85 @@ skycast:
     forecast: https://api.open-meteo.com/v1/forecast
     geocoding: https://geocoding-api.open-meteo.com/v1/search
     air-quality: https://air-quality-api.open-meteo.com/v1/air-quality
-    marine: https://marine-api.open-meteo.com/v1/marine
-    flood: https://flood-api.open-meteo.com/v1/flood
     met-no: https://api.met.no/weatherapi/locationforecast/2.0/compact
     rainviewer: https://api.rainviewer.com/public/weather-maps.json
+  # Outbound Apache HttpClient 5 pool. Default is 5/route — too small for the 12-way /explore
+  # fan-out that mostly targets one host. Size per-route above the largest fan-out, with headroom.
+  http-pool:
+    max-total: 200
+    max-per-route: 50
+    idle-evict: 30s
+    lease-timeout: 3s
+    # Explicit upstream TCP connect + socket(read) timeouts applied to the pooled HttpClient, so a
+    # hung provider can't tie up a pooled connection indefinitely. Kept tighter than the old 12s.
+    connect-timeout: 5s
+    socket-timeout: 10s
+  # Per-cache freshness: geocode is effectively immutable, forecast/air change slowly, radar fast.
+  # geocode-empty is a short-TTL NEGATIVE cache: an empty result (typo / not-yet-indexed place)
+  # is held only briefly so a retry-storm is absorbed but a corrected query isn't pinned for 24h.
+  cache:
+    geocode: { ttl: 24h, max-size: 10000 }
+    geocode-empty: { ttl: 60s, max-size: 5000 }
+    forecast: { ttl: 15m, max-size: 5000 }
+    air-quality: { ttl: 15m, max-size: 5000 }
+    met-current: { ttl: 15m, max-size: 5000 }
+    rainviewer: { ttl: 5m, max-size: 16 }
+  # RainViewer tile-rendering options + fallback host (size/{z}/{x}/{y}/color/options.png).
+  radar:
+    fallback-host: https://tilecache.rainviewer.com
+    radar-tile-suffix: "/256/{z}/{x}/{y}/4/1_1.png"
+    satellite-tile-suffix: "/256/{z}/{x}/{y}/0/0_0.png"
+  # Per-IP token-bucket rate limit on /api/v1/** (RateLimitFilter). A client may burst up to
+  # `burst` requests, replenished at `requests-per-minute`. In-memory + single-instance only —
+  # a multi-instance deployment needs a shared store (bucket4j + Redis/Hazelcast). Set
+  # enabled=false to disable (e.g. when a gateway in front already throttles).
+  rate-limit:
+    enabled: true
+    requests-per-minute: 60
+    burst: 20
+
+# Retry + circuit breaker on the upstream weather providers.
+resilience4j:
+  retry:
+    instances:
+      # Used by every primary Open-Meteo + RainViewer client method.
+      upstream:
+        max-attempts: 3
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        # Retry only transient failures: connection/timeout (ResourceAccessException)
+        # and upstream 5xx (HttpServerErrorException). NEVER retry 4xx — a bad query
+        # (HttpClientErrorException) would just be re-sent and re-rejected.
+        retry-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+  circuitbreaker:
+    instances:
+      open-meteo:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.skycast.api.exception.UpstreamException
+      rainviewer:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.skycast.api.exception.UpstreamException
 
 springdoc:
   swagger-ui:
@@ -39,17 +125,35 @@ springdoc:
     tags-sorter: alpha
     display-request-duration: true
 
+# Actuator is unauthenticated on the public surface, so expose only health + info and never
+# leak component/env details to anonymous callers. Circuit-breaker state still feeds the aggregate
+# health via resilience4j's health indicators (register-health-indicator: true above) and the custom
+# `providers` indicator, and resilience4j/JVM metrics are still recorded through Micrometer for an
+# internal scrape. `/actuator/info` surfaces provider ids + breaker states (no URLs/env).
 management:
   endpoints:
     web:
       exposure:
-        include: health, info, metrics
+        include: health, info
+  endpoint:
+    health:
+      # Component detail (per-provider breaker states from the `providers` indicator) is shown only
+      # to authorized callers; anonymous public scrapes still get just the aggregate status.
+      show-details: when_authorized
+      probes:
+        enabled: true
+      # Probe groups for orchestrators. Upstream/provider state is deliberately kept OUT of
+      # readiness — a single-provider blip degrades visibility (via the `providers` component) but
+      # must not evict the pod. Liveness stays process-local.
+      group:
+        readiness:
+          include: readinessState
+        liveness:
+          include: livenessState
   info:
     env:
+      enabled: false
+    java:
       enabled: true
-
-info:
-  app:
-    name: SKYCAST API
-    description: Weather-intelligence aggregation backend
-    version: 1.0.0
+    os:
+      enabled: true

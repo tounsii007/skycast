@@ -2,14 +2,19 @@ package com.skycast.api.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.skycast.api.client.OpenMeteoClient;
+import com.skycast.api.dto.ExploreCategory;
 import com.skycast.api.dto.RankedDestination;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.MDC;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.ToIntFunction;
 
 import static com.skycast.api.service.JsonUtil.*;
@@ -21,6 +26,12 @@ import static com.skycast.api.service.JsonUtil.*;
 public class ExploreService {
 
     record Destination(String name, String country, String cc, double lat, double lon, String blurb) {}
+
+    /**
+     * A category binds its destination list to its scorer in one place, so they cannot drift and a
+     * new category is a single map entry rather than two parallel switch arms.
+     */
+    private record Category(List<Destination> destinations, ToIntFunction<RankedDestination> scorer) {}
 
     private static final List<Destination> CITIES = List.of(
             new Destination("Lisbon", "Portugal", "PT", 38.7223, -9.1393, null),
@@ -56,47 +67,64 @@ public class ExploreService {
             new Destination("Val Thorens", "France", "FR", 45.2976, 6.5807, "High altitude"),
             new Destination("Cortina", "Italy", "IT", 46.5405, 12.1357, "Dolomites"));
 
+    private static final Map<ExploreCategory, Category> CATEGORIES = Map.of(
+            ExploreCategory.CITIES, new Category(CITIES, ExploreService::comfortScore),
+            ExploreCategory.BEACHES, new Category(BEACHES, ExploreService::beachScore),
+            ExploreCategory.SKI, new Category(SKI, ExploreService::skiScore));
+
     private final OpenMeteoClient client;
 
-    public List<RankedDestination> rank(String category) {
-        List<Destination> list = switch (category == null ? "cities" : category.toLowerCase()) {
-            case "beaches" -> BEACHES;
-            case "ski" -> SKI;
-            default -> CITIES;
-        };
-        ToIntFunction<RankedDestination> scorer = switch (category == null ? "cities" : category.toLowerCase()) {
-            case "beaches" -> ExploreService::beachScore;
-            case "ski" -> ExploreService::skiScore;
-            default -> ExploreService::comfortScore;
-        };
+    public List<RankedDestination> rank(ExploreCategory category) {
+        Category cat = CATEGORIES.get(category == null ? ExploreCategory.CITIES : category);
+
+        // Propagate the request's MDC (correlation id) into the virtual-thread tasks so the
+        // per-destination upstream logs share the inbound request's correlation id.
+        Map<String, String> mdc = MDC.getCopyOfContextMap();
+        AtomicInteger failed = new AtomicInteger();
 
         try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
-            List<RankedDestination> ranked = list.stream()
-                    .map(dest -> pool.submit(() -> brief(dest)))
+            List<RankedDestination> ranked = cat.destinations().stream()
+                    .map(dest -> pool.submit(() -> brief(dest, mdc)))
                     .toList().stream()
-                    .map(f -> { try { return f.get(); } catch (Exception e) { return null; } })
-                    .filter(java.util.Objects::nonNull)
-                    .map(r -> withScore(r, scorer))
+                    .map(f -> {
+                        try {
+                            return f.get();
+                        } catch (Exception e) {
+                            failed.incrementAndGet();
+                            log.warn("explore: a destination brief failed: {}", e.getMessage());
+                            return null;
+                        }
+                    })
+                    .filter(Objects::nonNull)
+                    .map(r -> withScore(r, cat.scorer()))
                     .sorted(Comparator.comparingInt(RankedDestination::score).reversed())
                     .toList();
+            if (failed.get() > 0) {
+                log.warn("explore[{}]: {} of {} destinations failed", category, failed.get(), cat.destinations().size());
+            }
             return ranked;
         }
     }
 
-    private RankedDestination brief(Destination dest) {
-        JsonNode root = client.brief(dest.lat(), dest.lon());
-        JsonNode c = root.get("current");
-        JsonNode dy = root.get("daily");
-        return new RankedDestination(
-                dest.name(), dest.country(), dest.cc(), dest.lat(), dest.lon(),
-                d(c, "temperature_2m"),
-                atIndex(dy.get("temperature_2m_max"), 0),
-                atIndex(dy.get("temperature_2m_min"), 0),
-                i(c, "weather_code"),
-                isDay(c, "is_day"),
-                intAt(dy.get("precipitation_probability_max"), 0),
-                d(c, "wind_speed_10m"),
-                0, "", dest.blurb());
+    private RankedDestination brief(Destination dest, Map<String, String> mdc) {
+        if (mdc != null) MDC.setContextMap(mdc);
+        try {
+            JsonNode root = client.brief(GeoUtil.snap(dest.lat()), GeoUtil.snap(dest.lon()));
+            JsonNode c = root.get("current");
+            JsonNode dy = root.get("daily");
+            return new RankedDestination(
+                    dest.name(), dest.country(), dest.cc(), dest.lat(), dest.lon(),
+                    d(c, "temperature_2m"),
+                    atIndex(dy.get("temperature_2m_max"), 0),
+                    atIndex(dy.get("temperature_2m_min"), 0),
+                    i(c, "weather_code"),
+                    isDay(c, "is_day"),
+                    intAt(dy.get("precipitation_probability_max"), 0),
+                    d(c, "wind_speed_10m"),
+                    0, "", dest.blurb());
+        } finally {
+            MDC.clear();
+        }
     }
 
     private static RankedDestination withScore(RankedDestination r, ToIntFunction<RankedDestination> scorer) {
@@ -106,7 +134,7 @@ public class ExploreService {
                 r.precipProbMax(), r.windSpeed(), s, scoreLabel(s), r.blurb());
     }
 
-    private static int comfortScore(RankedDestination b) {
+    static int comfortScore(RankedDestination b) {
         double s = 100;
         s -= Math.min(45, Math.abs(b.temperature() - 22) * 2.4);
         s -= b.precipProbMax() * 0.4;
@@ -118,7 +146,7 @@ public class ExploreService {
         return clamp(s);
     }
 
-    private static int beachScore(RankedDestination b) {
+    static int beachScore(RankedDestination b) {
         double s = 100;
         if (b.tempMax() < 22) s -= (22 - b.tempMax()) * 5;
         else if (b.tempMax() > 34) s -= (b.tempMax() - 34) * 3;
@@ -130,7 +158,7 @@ public class ExploreService {
         return clamp(s);
     }
 
-    private static int skiScore(RankedDestination b) {
+    static int skiScore(RankedDestination b) {
         double s = 60;
         if (b.tempMax() <= 0) s += 25;
         else if (b.tempMax() <= 3) s += 12;
@@ -142,11 +170,11 @@ public class ExploreService {
         return clamp(s);
     }
 
-    private static int clamp(double s) {
+    static int clamp(double s) {
         return (int) Math.round(Math.clamp(s, 0, 100));
     }
 
-    private static String scoreLabel(int s) {
+    static String scoreLabel(int s) {
         if (s >= 80) return "Excellent";
         if (s >= 65) return "Great";
         if (s >= 50) return "Good";

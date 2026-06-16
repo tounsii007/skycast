@@ -1,23 +1,52 @@
 package com.skycast.api.config;
 
-import org.springframework.beans.factory.annotation.Value;
+import com.skycast.api.ApiPaths;
+import com.skycast.api.dto.ExploreCategory;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.convert.converter.Converter;
+import org.springframework.format.FormatterRegistry;
 import org.springframework.lang.NonNull;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/** Opens the API up to the SKYCAST web &amp; mobile front-ends. */
+import java.util.Arrays;
+
+/** Opens the API up to the SKYCAST web &amp; mobile front-ends and registers query-param binders. */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
-    @Value("${skycast.cors-origins}")
-    private String corsOrigins;
+    private final SkycastProperties props;
+
+    public WebConfig(SkycastProperties props) {
+        this.props = props;
+    }
 
     @Override
     public void addCorsMappings(@NonNull CorsRegistry registry) {
-        registry.addMapping("/api/**")
-                .allowedOriginPatterns(corsOrigins.split(","))
+        // Single source of truth: the typed properties record, not a second @Value binding.
+        // Trim entries so " https://a, https://b" doesn't yield a bogus leading-space origin.
+        String[] origins = Arrays.stream(props.corsOrigins().split(","))
+                .map(String::trim)
+                .filter(s -> !s.isBlank())
+                .toArray(String[]::new);
+        registry.addMapping(ApiPaths.API_V1 + "/**")
+                .allowedOriginPatterns(origins)
                 .allowedMethods("GET", "OPTIONS")
                 .maxAge(3600);
+    }
+
+    /**
+     * Binds the {@code /explore?category=} query string to {@link ExploreCategory} case-insensitively.
+     * An unknown value fails binding → {@code MethodArgumentTypeMismatchException} → clean 400 (via
+     * {@code GlobalExceptionHandler}) instead of silently defaulting to cities.
+     */
+    @Override
+    public void addFormatters(@NonNull FormatterRegistry registry) {
+        registry.addConverter(new Converter<String, ExploreCategory>() {
+            @Override
+            public ExploreCategory convert(@NonNull String source) {
+                return ExploreCategory.from(source);
+            }
+        });
     }
 }

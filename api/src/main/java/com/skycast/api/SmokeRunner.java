@@ -57,7 +57,7 @@ public class SmokeRunner implements CommandLineRunner {
 
         log.info("alerts SF: {}", alerts.alerts(37.7749, -122.4194).stream().map(a -> a.title()).toList());
 
-        var ranked = explore.rank("cities");
+        var ranked = explore.rank(com.skycast.api.dto.ExploreCategory.CITIES);
         log.info("explore 'cities' ranked {} destinations; top 3 = {}", ranked.size(),
                 ranked.stream().limit(3).map(r -> r.name() + " " + r.score() + "(" + r.scoreLabel() + ")").toList());
 

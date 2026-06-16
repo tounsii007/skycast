@@ -1,125 +1,148 @@
 package com.skycast.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.skycast.api.client.MetNoClient;
-import com.skycast.api.client.OpenMeteoClient;
 import com.skycast.api.dto.ForecastResponse;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import com.skycast.api.provider.Consensus;
+import com.skycast.api.provider.ConsensusStrategy;
+import com.skycast.api.provider.ForecastProvider;
+import com.skycast.api.provider.ProviderForecast;
+import com.skycast.api.provider.ProviderReading;
+import com.skycast.api.provider.WeatherProvider;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
-import static com.skycast.api.service.JsonUtil.*;
+import java.util.Map;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 /**
- * Fuses Open-Meteo (high-res model, full payload) with a MET Norway second
- * opinion into one enriched {@link ForecastResponse}: adds a derived dew point,
- * daylight hours, and a live cross-model agreement signal.
+ * Provider-agnostic forecast orchestrator. Pulls a normalized {@link ProviderForecast} from the
+ * primary {@link ForecastProvider}, applies vendor-neutral enrichment (dew point, daylight hours),
+ * and fuses a current-temperature {@link Consensus} across every {@link WeatherProvider} via a
+ * pluggable {@link ConsensusStrategy}. Adding a third model is a new bean — no edits here.
+ *
+ * <p>The consensus readings are fetched concurrently with (and independently of) the primary
+ * payload over virtual threads, so cold-cache latency is {@code max(provider RTTs)} rather than
+ * their sum.
  */
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class ForecastService {
 
-    private final OpenMeteoClient openMeteo;
-    private final MetNoClient metNo;
+    private final ForecastProvider primary;
+    private final List<WeatherProvider> weatherProviders;
+    private final ConsensusStrategy consensus;
 
-    public ForecastResponse forecast(double lat, double lon) {
-        JsonNode root = openMeteo.forecast(lat, lon);
-        JsonNode c = root.get("current");
-        JsonNode h = root.get("hourly");
-        JsonNode dy = root.get("daily");
-
-        int nowIdx = nearestHourIndex(h.get("time"), s(c, "time"));
-        double temp = d(c, "temperature_2m");
-        int humidity = i(c, "relative_humidity_2m");
-
-        var current = new ForecastResponse.Current(
-                s(c, "time"),
-                temp,
-                d(c, "apparent_temperature"),
-                i(c, "weather_code"),
-                isDay(c, "is_day"),
-                d(c, "wind_speed_10m"),
-                d(c, "wind_direction_10m"),
-                d(c, "wind_gusts_10m"),
-                humidity,
-                d(c, "pressure_msl"),
-                d(c, "precipitation"),
-                i(c, "cloud_cover"),
-                atIndex(h.get("uv_index"), nowIdx),
-                atIndex(h.get("visibility"), nowIdx),
-                dewPoint(temp, humidity)
-        );
-
-        List<ForecastResponse.Hour> hourly = new ArrayList<>();
-        JsonNode hTimes = h.get("time");
-        for (int k = 0; k < hTimes.size(); k++) {
-            hourly.add(new ForecastResponse.Hour(
-                    strAt(hTimes, k),
-                    atIndex(h.get("temperature_2m"), k),
-                    intAt(h.get("weather_code"), k),
-                    intAt(h.get("precipitation_probability"), k),
-                    h.get("is_day").get(k).asInt() == 1,
-                    atIndex(h.get("wind_speed_10m"), k),
-                    atIndex(h.get("uv_index"), k)
-            ));
-        }
-
-        List<ForecastResponse.Day> daily = new ArrayList<>();
-        JsonNode dTimes = dy.get("time");
-        for (int k = 0; k < dTimes.size(); k++) {
-            String sunrise = strAt(dy.get("sunrise"), k);
-            String sunset = strAt(dy.get("sunset"), k);
-            daily.add(new ForecastResponse.Day(
-                    strAt(dTimes, k),
-                    intAt(dy.get("weather_code"), k),
-                    atIndex(dy.get("temperature_2m_max"), k),
-                    atIndex(dy.get("temperature_2m_min"), k),
-                    intAt(dy.get("precipitation_probability_max"), k),
-                    atIndex(dy.get("precipitation_sum"), k),
-                    sunrise,
-                    sunset,
-                    atIndex(dy.get("uv_index_max"), k),
-                    atIndex(dy.get("wind_speed_10m_max"), k),
-                    daylightHours(sunrise, sunset)
-            ));
-        }
-
-        var comparison = compareModels(lat, lon, temp);
-        var sources = new ArrayList<>(List.of("Open-Meteo"));
-        if (comparison.metNoTemp() != null) sources.add("MET Norway");
-
-        return new ForecastResponse(
-                d(root, "latitude"), d(root, "longitude"), s(root, "timezone"),
-                current, hourly, daily, comparison, sources);
+    public ForecastService(List<ForecastProvider> forecastProviders,
+                           List<WeatherProvider> weatherProviders,
+                           ConsensusStrategy consensus) {
+        this.primary = forecastProviders.stream()
+                .filter(ForecastProvider::primary)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("no primary ForecastProvider configured"));
+        this.weatherProviders = weatherProviders;
+        this.consensus = consensus;
     }
 
-    private ForecastResponse.ModelComparison compareModels(double lat, double lon, double omTemp) {
-        Double metTemp = metNo.currentTemperature(lat, lon);
-        if (metTemp == null) {
-            return new ForecastResponse.ModelComparison(omTemp, null, omTemp, null, "single-source");
+    public ForecastResponse forecast(double lat, double lon) {
+        try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
+            // Kick off every consensus reading concurrently, then fetch the primary payload on this
+            // thread — the two upstream families run in parallel rather than back-to-back.
+            List<Future<ProviderReading>> readingFutures = weatherProviders.stream()
+                    .map(p -> pool.submit(reading(p, lat, lon)))
+                    .toList();
+
+            ProviderForecast pf = primary.fetch(lat, lon);
+            return map(pf, buildComparison(pf.current().temperature(), readingFutures));
         }
-        double delta = Math.abs(omTemp - metTemp);
-        double consensus = Math.round((omTemp + metTemp) / 2 * 10) / 10.0;
-        String agreement = delta < 1.0 ? "tight" : delta < 2.5 ? "moderate" : "diverging";
-        return new ForecastResponse.ModelComparison(
-                omTemp, metTemp, consensus, Math.round(delta * 10) / 10.0, agreement);
+    }
+
+    private Callable<ProviderReading> reading(WeatherProvider p, double lat, double lon) {
+        return () -> {
+            Double t = p.currentTemperature(lat, lon);
+            return t == null ? null : new ProviderReading(p.id(), t, p.weight());
+        };
+    }
+
+    /**
+     * Fuses the primary's temperature plus every successful consensus reading into a comparison
+     * carrying both the strategy result and the contributing source ids. The wire shape
+     * (openMeteoTemp/metNoTemp pair) is preserved for the web/Flutter clients; the consensus math
+     * itself is delegated to the strategy.
+     */
+    private Comparison buildComparison(double primaryTemp, List<Future<ProviderReading>> readingFutures) {
+        Map<String, Double> bySource = new java.util.LinkedHashMap<>();
+        List<ProviderReading> readings = new ArrayList<>();
+        readings.add(new ProviderReading(primary.id(), primaryTemp, 1.0));
+        bySource.put(primary.id(), primaryTemp);
+
+        for (Future<ProviderReading> f : readingFutures) {
+            ProviderReading r = await(f);
+            if (r != null) {
+                readings.add(r);
+                bySource.put(r.sourceId(), r.tempC());
+            }
+        }
+
+        Consensus c = consensus.combine(readings);
+        Double secondary = bySource.get("MET Norway");
+        var model = new ForecastResponse.ModelComparison(
+                primaryTemp, secondary, c.consensusTemp(),
+                "single-source".equals(c.agreement()) ? null : c.spreadC(), c.agreement());
+        return new Comparison(model, c.sourceIds());
+    }
+
+    /** Internal carrier pairing the DTO comparison with the contributing source-id list. */
+    private record Comparison(ForecastResponse.ModelComparison model, List<String> sources) {}
+
+    private static ProviderReading await(Future<ProviderReading> f) {
+        try {
+            return f.get();
+        } catch (Exception e) {
+            return null; // a slow/failed second-opinion provider must not fail the forecast
+        }
+    }
+
+    /** Maps the normalized {@link ProviderForecast} into the public {@link ForecastResponse} DTO. */
+    private ForecastResponse map(ProviderForecast pf, Comparison comparison) {
+        ProviderForecast.Current pc = pf.current();
+        var current = new ForecastResponse.Current(
+                pc.time(), pc.temperature(), pc.apparentTemperature(), pc.weatherCode(), pc.isDay(),
+                pc.windSpeed(), pc.windDirection(), pc.windGusts(), pc.humidity(), pc.pressure(),
+                pc.precipitation(), pc.cloudCover(), pc.uvIndex(), pc.visibility(),
+                dewPoint(pc.temperature(), pc.humidity()));
+
+        List<ForecastResponse.Hour> hourly = pf.hourly().stream()
+                .map(h -> new ForecastResponse.Hour(
+                        h.time(), h.temperature(), h.weatherCode(), h.precipitationProbability(),
+                        h.isDay(), h.windSpeed(), h.uvIndex()))
+                .toList();
+
+        List<ForecastResponse.Day> daily = pf.daily().stream()
+                .map(d -> new ForecastResponse.Day(
+                        d.date(), d.weatherCode(), d.tempMax(), d.tempMin(), d.precipitationProbability(),
+                        d.precipitationSum(), d.sunrise(), d.sunset(), d.uvIndexMax(), d.windSpeedMax(),
+                        daylightHours(d.sunrise(), d.sunset())))
+                .toList();
+
+        List<String> sources = new ArrayList<>(comparison.sources());
+        return new ForecastResponse(
+                pf.latitude(), pf.longitude(), pf.timezone(), current, hourly, daily,
+                comparison.model(), sources);
     }
 
     /** Magnus-formula dew point (°C) from temperature and relative humidity. */
-    private static double dewPoint(double t, int rh) {
+    static double dewPoint(double t, int rh) {
         if (rh <= 0) return t;
         double a = 17.625, b = 243.04;
         double alpha = Math.log(rh / 100.0) + (a * t) / (b + t);
         return Math.round((b * alpha) / (a - alpha) * 10) / 10.0;
     }
 
-    private static double daylightHours(String sunrise, String sunset) {
+    static double daylightHours(String sunrise, String sunset) {
         try {
             var rise = LocalDateTime.parse(sunrise);
             var set = LocalDateTime.parse(sunset);
@@ -127,15 +150,5 @@ public class ForecastService {
         } catch (Exception e) {
             return 0;
         }
-    }
-
-    private static int nearestHourIndex(JsonNode times, String target) {
-        if (times == null || target == null) return 0;
-        String t = target.length() >= 13 ? target.substring(0, 13) : target;
-        for (int k = 0; k < times.size(); k++) {
-            String v = times.get(k).asText();
-            if (v.length() >= 13 && v.substring(0, 13).equals(t)) return k;
-        }
-        return 0;
     }
 }

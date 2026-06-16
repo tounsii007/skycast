@@ -1,0 +1,108 @@
+package com.skycast.api.controller;
+
+import com.skycast.api.dto.GeoPlace;
+import com.skycast.api.exception.GlobalExceptionHandler;
+import com.skycast.api.exception.UpstreamException;
+import com.skycast.api.service.GeocodingService;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.FilterType;
+import org.springframework.context.annotation.Import;
+import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.List;
+
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.BDDMockito.given;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+/**
+ * Web-layer slice for {@link LocationController}. Verifies the {@code /geocode} contract and that
+ * the {@code @NotBlank}/{@code @Size}/{@code @Pattern} whitelist on {@code q} is enforced by the
+ * dispatcher and mapped to a clean 400 by {@link GlobalExceptionHandler}. No socket is bound.
+ */
+@WebMvcTest(controllers = LocationController.class,
+        excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX,
+                pattern = "com\\.skycast\\.api\\.(observability|config)\\..*"))
+@Import(GlobalExceptionHandler.class)
+class LocationControllerTest {
+
+    @Autowired
+    private MockMvc mvc;
+
+    @MockBean
+    private GeocodingService geocodingService;
+
+    private static GeoPlace berlin() {
+        return new GeoPlace(2950159L, "Berlin", 52.52437, 13.41053,
+                "Germany", "DE", "Land Berlin", "Europe/Berlin", 3426354L, "PPLC");
+    }
+
+    @Test
+    void geocodeValidQueryReturns200WithJsonArray() throws Exception {
+        given(geocodingService.search(anyString())).willReturn(List.of(berlin()));
+
+        mvc.perform(get("/api/v1/geocode").param("q", "Berlin"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].name").value("Berlin"))
+                .andExpect(jsonPath("$[0].country").value("Germany"))
+                .andExpect(jsonPath("$[0].countryCode").value("DE"))
+                .andExpect(jsonPath("$[0].latitude").value(52.52437))
+                .andExpect(jsonPath("$[0].timezone").value("Europe/Berlin"));
+    }
+
+    @Test
+    void geocodeAllowsLettersSpacesAndPunctuation() throws Exception {
+        given(geocodingService.search(anyString())).willReturn(List.of());
+
+        // "São Paulo, D'Avila-Town." exercises the unicode letters, space, comma, apostrophe,
+        // hyphen and dot the @Pattern whitelist permits — must NOT be rejected.
+        mvc.perform(get("/api/v1/geocode").param("q", "São Paulo, D'Avila-Town."))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void geocodeBlankQueryReturns400() throws Exception {
+        mvc.perform(get("/api/v1/geocode").param("q", "   "))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void geocodeMissingQueryReturns400() throws Exception {
+        mvc.perform(get("/api/v1/geocode"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void geocodeDisallowedCharactersReturns400() throws Exception {
+        // Digits and the '<' character are outside the @Pattern whitelist → 400 (also blunts injection).
+        mvc.perform(get("/api/v1/geocode").param("q", "Berlin<script>1"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void geocodeOversizedQueryReturns400() throws Exception {
+        String tooLong = "a".repeat(65); // @Size(max = 64)
+        mvc.perform(get("/api/v1/geocode").param("q", tooLong))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void geocodeUpstreamFailureMapsTo502() throws Exception {
+        given(geocodingService.search(anyString()))
+                .willThrow(new UpstreamException("geocoder returned no body"));
+
+        mvc.perform(get("/api/v1/geocode").param("q", "Berlin"))
+                .andExpect(status().isBadGateway())
+                .andExpect(jsonPath("$.status").value(502));
+    }
+}

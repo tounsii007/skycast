@@ -1,12 +1,17 @@
 package com.skycast.api.exception;
 
+import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.Instant;
 
@@ -20,6 +25,36 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ApiError> badRequest(IllegalArgumentException ex, HttpServletRequest req) {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage(), req);
+    }
+
+    /**
+     * Bean-validation and binding failures on @RequestParam (out-of-range lat/lon, blank/oversized q,
+     * non-numeric or missing params) are client errors → 400, not 500. Without this they fall through
+     * to the generic Exception handler below and surface as a misleading 500 logged at ERROR.
+     */
+    @ExceptionHandler({
+            HandlerMethodValidationException.class,
+            ConstraintViolationException.class,
+            MethodArgumentTypeMismatchException.class,
+            MissingServletRequestParameterException.class
+    })
+    public ResponseEntity<ApiError> badInput(Exception ex, HttpServletRequest req) {
+        log.debug("Bad request to {}: {}", req.getRequestURI(), ex.getMessage());
+        return build(HttpStatus.BAD_REQUEST, "Invalid request parameter: " + ex.getMessage(), req);
+    }
+
+    /** Upstream returned an unusable body (null / {"error":true} / missing sections) → 502. */
+    @ExceptionHandler(UpstreamException.class)
+    public ResponseEntity<ApiError> upstreamBody(UpstreamException ex, HttpServletRequest req) {
+        log.warn("Upstream contract violation for {}: {}", req.getRequestURI(), ex.getMessage());
+        return build(HttpStatus.BAD_GATEWAY, ex.getMessage(), req);
+    }
+
+    /** Circuit breaker is open — a provider is failing fast. Tell the client to retry later (503). */
+    @ExceptionHandler(CallNotPermittedException.class)
+    public ResponseEntity<ApiError> breakerOpen(CallNotPermittedException ex, HttpServletRequest req) {
+        log.warn("Circuit breaker open for {}: {}", req.getRequestURI(), ex.getMessage());
+        return build(HttpStatus.SERVICE_UNAVAILABLE, "Weather provider temporarily unavailable, please retry", req);
     }
 
     @ExceptionHandler(RestClientException.class)

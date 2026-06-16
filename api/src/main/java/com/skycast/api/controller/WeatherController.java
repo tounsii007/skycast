@@ -1,11 +1,14 @@
 package com.skycast.api.controller;
 
+import com.skycast.api.ApiPaths;
+import com.skycast.api.config.StandardErrorResponses;
 import com.skycast.api.dto.AirQuality;
 import com.skycast.api.dto.ForecastResponse;
 import com.skycast.api.dto.WeatherAlert;
 import com.skycast.api.service.AirQualityService;
 import com.skycast.api.service.AlertService;
 import com.skycast.api.service.ForecastService;
+import com.skycast.api.service.GeoUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.DecimalMax;
@@ -20,9 +23,10 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping(ApiPaths.API_V1)
 @RequiredArgsConstructor
 @Validated
+@StandardErrorResponses
 @Tag(name = "Weather", description = "Forecast, air quality and severe-weather alerts for a coordinate")
 public class WeatherController {
 
@@ -35,20 +39,20 @@ public class WeatherController {
             description = "Open-Meteo high-res model enriched with a MET Norway cross-model consensus, dew point and daylight hours.")
     public ForecastResponse forecast(@RequestParam @DecimalMin("-90") @DecimalMax("90") double lat,
                                      @RequestParam @DecimalMin("-180") @DecimalMax("180") double lon) {
-        return forecastService.forecast(lat, lon);
+        return forecastService.forecast(GeoUtil.snap(lat), GeoUtil.snap(lon));
     }
 
     @GetMapping("/air-quality")
     @Operation(summary = "Air quality, pollutants & pollen", description = "US AQI with a 24-hour forecast and pollen breakdown.")
     public AirQuality airQuality(@RequestParam @DecimalMin("-90") @DecimalMax("90") double lat,
                                  @RequestParam @DecimalMin("-180") @DecimalMax("180") double lon) {
-        return airQualityService.airQuality(lat, lon);
+        return airQualityService.airQuality(GeoUtil.snap(lat), GeoUtil.snap(lon));
     }
 
     @GetMapping("/alerts")
     @Operation(summary = "Severe-weather alerts", description = "Derived warnings: storms, flood, wind, heat, cold, UV, air quality.")
     public List<WeatherAlert> alerts(@RequestParam @DecimalMin("-90") @DecimalMax("90") double lat,
                                      @RequestParam @DecimalMin("-180") @DecimalMax("180") double lon) {
-        return alertService.alerts(lat, lon);
+        return alertService.alerts(GeoUtil.snap(lat), GeoUtil.snap(lon));
     }
 }

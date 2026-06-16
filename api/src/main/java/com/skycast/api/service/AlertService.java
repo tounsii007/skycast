@@ -4,16 +4,20 @@ import com.skycast.api.dto.AirQuality;
 import com.skycast.api.dto.ForecastResponse;
 import com.skycast.api.dto.WeatherAlert;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 /** Derives severe-weather alerts from the aggregated forecast + air quality. */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AlertService {
@@ -24,11 +28,21 @@ public class AlertService {
     private final AirQualityService airQualityService;
 
     public List<WeatherAlert> alerts(double lat, double lon) {
-        ForecastResponse f = forecastService.forecast(lat, lon);
+        // Forecast and air quality are independent — fetch them concurrently over virtual threads.
+        // Forecast is mandatory (its failure intentionally fails the request via the global handler);
+        // air quality is best-effort and degrades gracefully so an air-quality outage still yields
+        // weather alerts.
+        ForecastResponse f;
         AirQuality air = null;
-        try {
-            air = airQualityService.airQuality(lat, lon);
-        } catch (Exception ignored) { }
+        try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
+            Future<AirQuality> airFuture = pool.submit(() -> airQualityService.airQuality(lat, lon));
+            f = forecastService.forecast(lat, lon);
+            try {
+                air = airFuture.get();
+            } catch (Exception e) {
+                log.warn("air quality unavailable for alerts {},{}: {}", lat, lon, rootMessage(e));
+            }
+        }
 
         List<WeatherAlert> out = new ArrayList<>();
         LocalDateTime now = parse(f.current().time());
@@ -74,5 +88,11 @@ public class AlertService {
         } catch (Exception e) {
             return null;
         }
+    }
+
+    /** Unwraps the ExecutionException from a future so the log shows the real upstream cause. */
+    private static String rootMessage(Exception e) {
+        Throwable cause = e.getCause() != null ? e.getCause() : e;
+        return cause.getMessage();
     }
 }

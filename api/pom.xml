@@ -34,6 +34,18 @@
         <springdoc.version>2.8.9</springdoc.version>
         <!-- Lombok 1.18.40+ carries the Java 24-26 stability fixes. -->
         <lombok.version>1.18.46</lombok.version>
+        <!-- Resilience4j: retry + circuit breaker on upstream calls. NOT managed by the
+             Spring Boot BOM, so the version is pinned here. 2.3.x targets Spring Boot 3.x. -->
+        <resilience4j.version>2.3.0</resilience4j.version>
+        <!-- Bucket4j: per-IP token-bucket rate limiting on the public read API. The
+             jdk17-core artifact is the JDK 17+ baseline build of the 8.x line; it is NOT
+             BOM-managed, so the version is pinned here. -->
+        <bucket4j.version>8.15.0</bucket4j.version>
+        <!-- JaCoCo: backend line/branch coverage. Pinned here because it is NOT BOM-managed.
+             0.8.14 carries the ASM that parses class-file v70 (JDK 26) bytecode — the agent
+             reads JDK runtime classes at load time, so an older ASM (0.8.13) blows up with
+             "Unsupported class file major version 70" during the surefire fork. -->
+        <jacoco.version>0.8.14</jacoco.version>
     </properties>
 
     <dependencies>
@@ -73,6 +85,36 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Resilience4j: @Retry + @CircuitBreaker on the upstream client calls so a
+             transient blip is retried and a downed provider fails fast instead of
+             tying up the HttpClient pool. Needs spring-boot-starter-aop for its
+             annotation aspects; resilience4j-micrometer wires breaker/retry metrics
+             into the existing actuator surface. -->
+        <dependency>
+            <groupId>io.github.resilience4j</groupId>
+            <artifactId>resilience4j-spring-boot3</artifactId>
+            <version>${resilience4j.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.github.resilience4j</groupId>
+            <artifactId>resilience4j-micrometer</artifactId>
+            <version>${resilience4j.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+
+        <!-- Bucket4j: in-memory per-IP token buckets behind a OncePerRequestFilter on /api/v1/**.
+             Protects the public read API from a single abusive client. The bucket store is a
+             bounded local map — a multi-instance deployment needs a shared store (bucket4j +
+             Redis/Hazelcast); see RateLimitFilter. -->
+        <dependency>
+            <groupId>com.bucket4j</groupId>
+            <artifactId>bucket4j_jdk17-core</artifactId>
+            <version>${bucket4j.version}</version>
         </dependency>
 
         <!-- OpenAPI 3 + Swagger UI — the self-documenting, "schön" API surface -->
@@ -126,6 +168,30 @@
                         </exclude>
                     </excludes>
                 </configuration>
+            </plugin>
+
+            <!-- JaCoCo: makes backend coverage measurable. prepare-agent wires the coverage
+                 agent into the surefire JVM; report (bound to the test phase) emits
+                 target/site/jacoco/* after the tests run. No new source, no socket. -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <id>jacoco-prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>jacoco-report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
