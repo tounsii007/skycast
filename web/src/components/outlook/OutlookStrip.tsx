@@ -1,0 +1,141 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { useLocation } from "@/lib/location-context";
+import { useLocale } from "@/lib/i18n";
+import { fmtTemp, tempColor } from "@/lib/units";
+import { localizedCondition } from "@/lib/weather-codes";
+import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { Skeleton } from "@/components/ui/Skeleton";
+
+export interface OutlookDay {
+  date: string;
+  tempMin: number;
+  tempMax: number;
+  weatherCode: number;
+}
+
+/** ZDF-style 3-day strip: animated icon, two-tone Lo|Hi temperature chips
+ *  (cool→warm ramp, luminance-aware ink), and a localized weekday. Each card is
+ *  a button that drives the map's selected day, with a brand ring on the active
+ *  one. These cards just re-render the ONE shared map panel (no per-day
+ *  tabpanel), so they are honest toggle buttons: role="group" + aria-pressed,
+ *  not a tablist that would promise tabpanels that don't exist. */
+export function OutlookStrip({
+  days,
+  loading,
+  selectedDay = 0,
+  onSelect,
+}: {
+  days: OutlookDay[];
+  loading?: boolean;
+  selectedDay?: number;
+  onSelect?: (i: number) => void;
+}) {
+  const { units } = useLocation();
+  const { t, tag, code } = useLocale();
+
+  if (!days.length) {
+    // Skeleton only while loading; in the no-data case the map panel already
+    // shows the message, so don't shimmer forever beneath it.
+    if (!loading) return null;
+    return (
+      <div className="grid grid-cols-3 gap-3">
+        {[0, 1, 2].map((i) => (
+          <Skeleton key={i} className="h-36 rounded-3xl glass" />
+        ))}
+      </div>
+    );
+  }
+
+  const rtf = new Intl.RelativeTimeFormat(tag, { numeric: "auto" });
+  // Trust Intl casing — no blanket cap() (some locales intentionally lower-case
+  // relative-day labels, and weekday names are already cased by the formatter).
+  const label = (iso: string, i: number) =>
+    i === 0
+      ? t("lbl.today")
+      : i === 1
+        ? rtf.format(1, "day")
+        : new Intl.DateTimeFormat(tag, { weekday: "long" }).format(new Date(iso + "T00:00:00"));
+
+  return (
+    <div role="group" aria-label={t("outlook.selectDay")} className="grid grid-cols-3 gap-3">
+      {days.map((d, i) => {
+        const active = i === selectedDay;
+        return (
+          <motion.button
+            key={d.date}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onSelect?.(i)}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ delay: i * 0.07, duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+            className={`group relative flex flex-col items-center gap-3 overflow-hidden rounded-3xl glass p-4 text-center outline-none transition-[box-shadow,transform] ${
+              active ? "ring-2" : "ring-1 ring-white/10 hover:ring-white/20"
+            }`}
+            style={active ? { boxShadow: "0 0 0 2px var(--accent-now)" } : undefined}
+          >
+            {/* Selected-state accent: a slim top edge tinted by the live weather
+                accent so the active day reads as lit, not just outlined. */}
+            {active && (
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, var(--accent-now) 50%, transparent)",
+                }}
+              />
+            )}
+
+            {/* Day label — the card's headline. */}
+            <span
+              className={`rounded-full px-3 py-1 text-sm font-semibold transition-colors ${
+                active ? "text-[#0b1220]" : "text-ink"
+              }`}
+              style={active ? { background: "var(--accent-now)" } : { background: "rgba(255,255,255,0.06)" }}
+            >
+              {label(d.date, i)}
+            </span>
+
+            <AnimatedWeatherIcon
+              code={d.weatherCode}
+              isDay
+              temp={d.tempMax}
+              label={localizedCondition(d.weatherCode, code)}
+              className="size-11"
+            />
+
+            {/* Refined hi/lo: the two values flank a slim cool→warm range bar so
+                the day's spread reads at a glance. Values use .tnum so a ticking
+                figure never shifts width. */}
+            <div className="flex w-full items-center gap-2">
+              <span className="on-glass tnum shrink-0 text-base font-bold text-ink-soft">
+                {fmtTemp(d.tempMin, units, true, tag)}
+              </span>
+              <span
+                className="h-1.5 flex-1 rounded-full ring-1 ring-white/10"
+                style={{
+                  background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})`,
+                }}
+                aria-hidden
+              />
+              <span className="on-glass tnum shrink-0 text-lg font-extrabold text-ink">
+                {fmtTemp(d.tempMax, units, true, tag)}
+              </span>
+            </div>
+
+            {/* sr-only restate of the range with explicit hi/lo wording, since the
+                visual bar conveys it for sighted users only. */}
+            <span className="sr-only">
+              {t("chart.low")} {fmtTemp(d.tempMin, units, true, tag)}, {t("chart.high")} {fmtTemp(d.tempMax, units, true, tag)}
+            </span>
+          </motion.button>
+        );
+      })}
+    </div>
+  );
+}

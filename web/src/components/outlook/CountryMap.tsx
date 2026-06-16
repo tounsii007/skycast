@@ -1,0 +1,562 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import type { GridPoint, PointNow } from "@/lib/open-meteo";
+import type { City } from "@/lib/world-cities";
+import type { UnitSystem } from "@/lib/types";
+import type { CountryShape } from "@/lib/geo/topojson";
+import { buildPath2D, buildPathD, makeProjector } from "@/lib/geo/project";
+import { fmtTemp, tempColor, tempRgb, TEMP_RAMP_HEX, TEMP_RAMP_STOPS } from "@/lib/units";
+import { localizedCondition } from "@/lib/weather-codes";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { useLocale } from "@/lib/i18n";
+import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { Flag } from "@/components/ui/Flag";
+import { WindStreaks } from "./WindStreaks";
+import type { OutlookDay } from "./OutlookStrip";
+
+interface Props {
+  shape: CountryShape;
+  grid: GridPoint[];
+  gridN: number;
+  cities: City[];
+  /** Per-pill conditions for the SELECTED day (index-aligned with `cities`). */
+  pills: PointNow[];
+  /** Per-grid temperature (°C) for the SELECTED day (index-aligned with `grid`). */
+  tempField: number[];
+  selectedDay: number;
+  units: UnitSystem;
+  cc: string;
+  headerDay: OutlookDay | null;
+}
+
+/** Shared inverse-distance-weighted interpolation in PIXEL space — identical
+ *  math to the raster fill so the hover tooltip reads the same value the heatmap
+ *  paints. Exact-hit when within 1px of a sample. */
+function idwAt(cx: number, cy: number, pts: { x: number; y: number; t: number }[]): number {
+  let wsum = 0;
+  let tsum = 0;
+  for (let k = 0; k < pts.length; k++) {
+    const dx = pts[k].x - cx;
+    const dy = pts[k].y - cy;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < 1) return pts[k].t;
+    const w = 1 / d2;
+    wsum += w;
+    tsum += w * pts[k].t;
+  }
+  return wsum ? tsum / wsum : 0;
+}
+
+/**
+ * The broadcast-style panel: a country silhouette filled with a temperature
+ * heatmap (clipped canvas raster) for the selected day, an outline glow,
+ * animated wind streaks, a temperature legend, a focal header, and animated city
+ * pills with a wind arrow. Everything is positioned through ONE shared projector
+ * built from the country's mainland frame, so silhouette + heatmap + streaks +
+ * pills line up exactly.
+ */
+export function CountryMap({
+  shape,
+  grid,
+  gridN,
+  cities,
+  pills,
+  tempField,
+  selectedDay,
+  units,
+  cc,
+  headerDay,
+}: Props) {
+  const { code, t, tag } = useLocale();
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tipRef = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const measure = () =>
+      setSize((prev) => {
+        const w = el.clientWidth;
+        const h = el.clientHeight;
+        return prev.w === w && prev.h === h ? prev : { w, h };
+      });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const { w, h } = size;
+  const projector = useMemo(() => (w && h ? makeProjector(shape.frame, w, h, 22) : null), [shape, w, h]);
+  const path = useMemo(() => (projector ? buildPath2D(shape.rings, projector) : null), [shape, projector]);
+  const pathD = useMemo(() => (projector ? buildPathD(shape.rings, projector) : ""), [shape, projector]);
+
+  // Projected grid points carrying the SELECTED day's temperature — shared by
+  // the heatmap raster AND the hover tooltip so they stay pixel-identical.
+  const projPts = useMemo(() => {
+    if (!projector) return [];
+    return grid.map((g, k) => {
+      const [x, y] = projector.project([g.lon, g.lat]);
+      return { x, y, t: tempField[k] ?? g.temperature };
+    });
+  }, [projector, grid, tempField]);
+
+  // Legend range from the selected-day field (guarded — grid can be empty mid-switch).
+  const [tMin, tMax] = useMemo(() => {
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (let k = 0; k < grid.length; k++) {
+      const v = tempField[k] ?? grid[k].temperature;
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+    }
+    return [lo, hi] as const;
+  }, [grid, tempField]);
+
+  const rampCss = useMemo(() => {
+    const lo = TEMP_RAMP_STOPS[0];
+    const hi = TEMP_RAMP_STOPS[TEMP_RAMP_STOPS.length - 1];
+    const stops = TEMP_RAMP_HEX.map(
+      (c, i) => `${c} ${Math.round(((TEMP_RAMP_STOPS[i] - lo) / (hi - lo)) * 100)}%`,
+    ).join(", ");
+    return `linear-gradient(90deg, ${stops})`;
+  }, []);
+
+  // National heatmap field statistics (min / mean / max) over the selected-day
+  // grid — the spoken equivalent of what the colour ramp shows the sighted user.
+  const fieldStats = useMemo(() => {
+    let lo = Infinity;
+    let hi = -Infinity;
+    let sum = 0;
+    let n = 0;
+    for (let k = 0; k < grid.length; k++) {
+      const v = tempField[k] ?? grid[k].temperature;
+      if (!Number.isFinite(v)) continue;
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+      sum += v;
+      n += 1;
+    }
+    return n ? { min: lo, max: hi, mean: sum / n } : null;
+  }, [grid, tempField]);
+
+  // Coldest / warmest city across the FULL set (not just the overlap-pruned
+  // pills) so the spoken summary names the true extremes a sighted user infers
+  // from the heatmap, even when those cities' pills were dropped to avoid clutter.
+  const cityExtremes = useMemo(() => {
+    let warm: { name: string; t: number } | null = null;
+    let cold: { name: string; t: number } | null = null;
+    cities.forEach((city, i) => {
+      const now = pills[i];
+      if (!now || !Number.isFinite(now.temperature)) return;
+      const name = localizedCity(city.name, code);
+      if (!warm || now.temperature > warm.t) warm = { name, t: now.temperature };
+      if (!cold || now.temperature < cold.t) cold = { name, t: now.temperature };
+    });
+    return { warm, cold } as {
+      warm: { name: string; t: number } | null;
+      cold: { name: string; t: number } | null;
+    };
+  }, [cities, pills, code]);
+
+  // Localized day label for the selected day, reusing the DaySelector keys so no
+  // new i18n string is introduced.
+  const dayLabel = t(
+    ["outlook.today", "outlook.tomorrow", "outlook.dayAfter"][selectedDay] ?? "outlook.today",
+  );
+
+  // Spoken heatmap summary: country · day · national min/mean/max · warmest /
+  // coldest city. Composed entirely from existing localized keys + live values
+  // (mirrors the RadarMap sr-only pattern — no new translation strings).
+  const fieldSummary = useMemo(() => {
+    const parts: string[] = [`${localizedCountry(cc, code, cc)} — ${dayLabel}`];
+    if (fieldStats) {
+      parts.push(
+        `${t("outlook.legend")}: ${fmtTemp(fieldStats.min, units, true, tag)} – ${fmtTemp(fieldStats.mean, units, true, tag)} – ${fmtTemp(fieldStats.max, units, true, tag)}`,
+      );
+    }
+    if (cityExtremes.warm) {
+      parts.push(
+        `${t("outlook.hottest")}: ${cityExtremes.warm.name} ${fmtTemp(cityExtremes.warm.t, units, true, tag)}`,
+      );
+    }
+    if (cityExtremes.cold) {
+      parts.push(
+        `${t("outlook.coldest")}: ${cityExtremes.cold.name} ${fmtTemp(cityExtremes.cold.t, units, true, tag)}`,
+      );
+    }
+    return parts.join(". ");
+  }, [cc, code, dayLabel, fieldStats, cityExtremes, units, tag, t]);
+
+  /* ---- heatmap: low-res IDW raster, 1px-blurred, upscaled, clipped, crossfaded ---- */
+  useEffect(() => {
+    const cv = canvasRef.current;
+    if (!cv || !projector || !path || !projPts.length || !w || !h) return;
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const RES = 84;
+    const rw = w >= h ? RES : Math.max(8, Math.round((RES * w) / h));
+    const rh = w >= h ? Math.max(8, Math.round((RES * h) / w)) : RES;
+    const off = document.createElement("canvas");
+    off.width = rw;
+    off.height = rh;
+    const octx = off.getContext("2d");
+    if (!octx) return;
+    const img = octx.createImageData(rw, rh);
+    const data = img.data;
+    const sx = w / rw;
+    const sy = h / rh;
+    for (let py = 0; py < rh; py++) {
+      for (let px = 0; px < rw; px++) {
+        const temp = idwAt((px + 0.5) * sx, (py + 0.5) * sy, projPts);
+        const [r, g, b] = tempRgb(temp);
+        const o = (py * rw + px) * 4;
+        data[o] = r;
+        data[o + 1] = g;
+        data[o + 2] = b;
+        data[o + 3] = 255;
+      }
+    }
+    octx.putImageData(img, 0, 0);
+
+    // 1px box-blur on the tiny raster melts IDW banding (negligible cost).
+    const blurred = document.createElement("canvas");
+    blurred.width = rw;
+    blurred.height = rh;
+    const bctx = blurred.getContext("2d");
+    const src: CanvasImageSource = bctx ? blurred : off;
+    if (bctx) {
+      bctx.filter = "blur(1px)";
+      bctx.drawImage(off, 0, 0);
+    }
+
+    const reduced =
+      typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let fadeRaf = 0;
+    const t0 = performance.now();
+    const DUR = 320;
+    const paint = (a: number) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.clip(path);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.globalAlpha = 0.92 * a;
+      ctx.drawImage(src, 0, 0, rw, rh, 0, 0, w, h);
+      ctx.restore();
+    };
+    // Paint the final frame immediately so the heatmap is never blank — even in
+    // a backgrounded tab where requestAnimationFrame is fully paused (the
+    // crossfade below would otherwise never get its first tick).
+    paint(1);
+    if (!reduced) {
+      const tick = (now: number) => {
+        const a = Math.min(1, (now - t0) / DUR);
+        paint(a);
+        if (a < 1) fadeRaf = requestAnimationFrame(tick);
+      };
+      fadeRaf = requestAnimationFrame(tick);
+    }
+    return () => cancelAnimationFrame(fadeRaf);
+    // selectedDay is in the deps so a day-switch always retriggers the crossfade
+    // even if two days happen to share an identical temperature field.
+  }, [projPts, path, w, h, projector, selectedDay]);
+
+  /* ---- city pills: project, prune overlaps, attach nearest-grid wind ---- */
+  const { list: placed, hotI, coldI } = useMemo(() => {
+    if (!projector) return { list: [], hotI: -1, coldI: -1 };
+    const out: { city: City; now: PointNow; x: number; y: number; wind: GridPoint | null }[] = [];
+    const boxes: { x: number; y: number }[] = [];
+    cities.forEach((city, i) => {
+      const now = pills[i];
+      if (!now) return;
+      const [x, y] = projector.project([city.lon, city.lat]);
+      if (x < -10 || y < -10 || x > w + 10 || y > h + 10) return;
+      // Drop a pill that would overlap one already placed. The threshold matches
+      // the rendered pill footprint (~96px wide incl. name, ~38px tall for the
+      // stacked temp-over-name capsule) so close neighbours (e.g. Toronto/Québec)
+      // no longer collide; pinned cities are fed first, so they win the slot.
+      if (boxes.some((b) => Math.abs(b.x - x) < 96 && Math.abs(b.y - y) < 38)) return;
+      boxes.push({ x, y });
+      let wind: GridPoint | null = null;
+      let best = Infinity;
+      for (const g of grid) {
+        const dd = (g.lat - city.lat) ** 2 + (g.lon - city.lon) ** 2;
+        if (dd < best) {
+          best = dd;
+          wind = g;
+        }
+      }
+      out.push({ city, now, x, y, wind });
+    });
+    // Hottest / coldest among the PLACED pills (so badges land on visible cities).
+    let hot = -1;
+    let cold = -1;
+    let hi = -Infinity;
+    let lo = Infinity;
+    out.forEach((p, i) => {
+      const tv = p.now.temperature;
+      if (tv > hi) {
+        hi = tv;
+        hot = i;
+      }
+      if (tv < lo) {
+        lo = tv;
+        cold = i;
+      }
+    });
+    return { list: out, hotI: hot, coldI: cold };
+  }, [projector, cities, pills, grid, w, h]);
+
+  // Identity-transform context for the inside-country hit-test. The heatmap
+  // canvas carries a dpr transform (for clip/draw), but isPointInPath treats its
+  // point as UNtransformed device space — testing CSS-px cursor coords against
+  // it would be wrong at dpr≠1. A dedicated identity context keeps the test in
+  // the same CSS-px space the Path2D was built in.
+  const hitCtxRef = useRef<CanvasRenderingContext2D | null>(null);
+  if (hitCtxRef.current === null && typeof document !== "undefined") {
+    hitCtxRef.current = document.createElement("canvas").getContext("2d");
+  }
+
+  /* ---- hover/tap inspect: pixel-space IDW, inside-country gate, imperative tooltip ---- */
+  const inspect = (clientX: number, clientY: number) => {
+    const el = wrapRef.current;
+    const tip = tipRef.current;
+    const ctx = hitCtxRef.current;
+    if (!el || !tip || !path || !ctx || !projector) return;
+    const r = el.getBoundingClientRect();
+    const x = clientX - r.left;
+    const y = clientY - r.top;
+    if (!ctx.isPointInPath(path, x, y)) {
+      tip.style.opacity = "0";
+      return;
+    }
+    const tC = idwAt(x, y, projPts);
+    // Nearest projected city for an optional place name.
+    let name = "";
+    let bestD = Infinity;
+    for (const c of cities) {
+      const [px, py] = projector.project([c.lon, c.lat]);
+      const dd = (px - x) ** 2 + (py - y) ** 2;
+      if (dd < bestD) {
+        bestD = dd;
+        name = localizedCity(c.name, code);
+      }
+    }
+    tip.style.transform = `translate(${x}px, ${y}px)`;
+    tip.style.opacity = "1";
+    const chip = tip.querySelector<HTMLElement>("[data-chip]");
+    const temp = tip.querySelector<HTMLElement>("[data-temp]");
+    const nm = tip.querySelector<HTMLElement>("[data-name]");
+    if (chip) chip.style.background = tempColor(tC);
+    if (temp) temp.textContent = fmtTemp(tC, units, true, tag);
+    if (nm) nm.textContent = bestD < 60 * 60 ? name : "";
+  };
+  const hideTip = () => {
+    if (tipRef.current) tipRef.current.style.opacity = "0";
+  };
+
+  // sr-only per-city readout backing the role="img" heatmap.
+  const ariaLabel = `${t("aria.outlookMap")} — ${localizedCountry(cc, code, cc)}`;
+
+  return (
+    <div ref={wrapRef} className="absolute inset-0 overflow-hidden rounded-3xl">
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 z-[1] h-full w-full"
+        role="img"
+        aria-label={ariaLabel}
+      />
+
+      {/* Accessible text equivalent for the canvas heatmap. The canvas above
+          carries role="img" + a short aria-label; this region gives the FULL
+          picture a sighted user gets: a spoken summary of the temperature field
+          (country, day, national min/mean/max, warmest & coldest city) followed
+          by EVERY city's temperature + condition — not just the overlap-pruned
+          pills that fit on screen. */}
+      <div className="sr-only">
+        <p>{fieldSummary}</p>
+        <ul>
+          {cities.map((city, i) => {
+            const now = pills[i];
+            if (!now) return null;
+            return (
+              <li key={`${city.name}|${city.lat}|${city.lon}`}>
+                {localizedCity(city.name, code)}: {fmtTemp(now.temperature, units, true, tag)}, {localizedCondition(now.weatherCode, code)}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      {/* Animated wind streaks — above heatmap (z-1), below pills (z-3) */}
+      {projector && path && grid.length > 0 && (
+        <WindStreaks
+          grid={grid}
+          gridN={gridN}
+          projector={projector}
+          path={path}
+          w={w}
+          h={h}
+          frame={shape.frame}
+        />
+      )}
+
+      {/* Depth: radial sheen + inner vignette */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[2]"
+        aria-hidden
+        style={{
+          background: "radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,0.08), transparent 45%)",
+          boxShadow: "inset 0 0 120px 24px rgba(6,9,20,0.5)",
+        }}
+      />
+
+      {/* Silhouette outline glow */}
+      {pathD && (
+        <svg
+          className="pointer-events-none absolute inset-0 z-[2]"
+          width={w}
+          height={h}
+          viewBox={`0 0 ${w} ${h}`}
+          aria-hidden
+        >
+          <path
+            d={pathD}
+            fill="none"
+            stroke="rgba(255,255,255,0.45)"
+            strokeWidth={1.5}
+            strokeLinejoin="round"
+            style={{ filter: "drop-shadow(0 0 14px rgba(120,170,255,0.35))" }}
+          />
+        </svg>
+      )}
+
+      {/* Inspect overlay — interactive, sits above heatmap/streaks, below pills */}
+      <div
+        className="absolute inset-0 z-[3]"
+        role="presentation"
+        onPointerMove={(e) => inspect(e.clientX, e.clientY)}
+        onPointerDown={(e) => inspect(e.clientX, e.clientY)}
+        onPointerLeave={hideTip}
+      />
+
+      {/* Imperative tooltip (no per-move React state) */}
+      <div
+        ref={tipRef}
+        className="pointer-events-none absolute left-0 top-0 z-[5] flex -translate-x-1/2 -translate-y-[150%] items-center gap-1.5 rounded-full bg-bg-soft/90 px-2.5 py-1 text-xs opacity-0 shadow-lg ring-1 ring-white/15 backdrop-blur transition-opacity duration-150"
+        aria-hidden
+      >
+        <span data-chip className="size-3 rounded-full" />
+        <span data-temp className="font-bold tnum text-ink" />
+        <span data-name className="text-ink-soft" />
+      </div>
+
+      {/* Focal glass header — broadcast lower-third: Flag + name + day range */}
+      <div className="pointer-events-none absolute right-3 top-3 z-[4] flex items-center gap-2.5 rounded-2xl glass-strong px-3.5 py-2 shadow-lg">
+        <Flag code={cc} className="text-xl" />
+        <span className="text-sm font-semibold text-ink">{localizedCountry(cc, code, cc)}</span>
+        {headerDay && (
+          <span className="text-sm font-bold tnum text-ink-soft">
+            {fmtTemp(headerDay.tempMin, units, true, tag)}–{fmtTemp(headerDay.tempMax, units, true, tag)}
+          </span>
+        )}
+      </div>
+
+      {/* Temperature legend */}
+      {grid.length > 0 && Number.isFinite(tMin) && (
+        <div
+          className="pointer-events-none absolute bottom-3 left-3 z-[4] flex items-center gap-2 rounded-xl glass px-2.5 py-1.5"
+          role="img"
+          aria-label={`${t("outlook.legend")}: ${fmtTemp(tMin, units, true, tag)} – ${fmtTemp(tMax, units, true, tag)}`}
+        >
+          <span className="on-glass text-[11px] font-bold tnum text-ink">{fmtTemp(tMin, units, true, tag)}</span>
+          <span className="h-2 w-24 rounded-full ring-1 ring-white/15" style={{ background: rampCss }} />
+          <span className="on-glass text-[11px] font-bold tnum text-ink">{fmtTemp(tMax, units, true, tag)}</span>
+        </div>
+      )}
+
+      {/* Animated city pills — refined glass capsule: an animated condition icon
+          on the leading edge, the temperature given top billing (.tnum) with the
+          localized city beneath it, and the wind arrow tucked on the trailing
+          edge. The hottest / coldest placed cities carry an accent halo + a small
+          corner badge. RTL-aware (ms-/me-, -start/-end). */}
+      <div className="pointer-events-none absolute inset-0 z-[4]">
+        {placed.map((p, i) => {
+          const isHot = i === hotI;
+          const isCold = i === coldI;
+          const accent = isHot ? "var(--color-hot)" : isCold ? "var(--color-cold)" : null;
+          return (
+            <motion.div
+              key={`${p.city.name}|${p.city.lat}`}
+              initial={{ scale: 0.6, opacity: 0, y: 6 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              transition={{ type: "spring", stiffness: 440, damping: 28, delay: Math.min(i * 0.035, 0.4) }}
+              className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-2xl bg-bg-soft/85 py-1 ps-1 pe-2 shadow-[0_8px_22px_-8px_rgba(6,9,20,0.85)] ring-1 ring-white/15 backdrop-blur-md"
+              style={{
+                left: p.x,
+                top: p.y,
+                backgroundImage:
+                  "linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 55%)",
+                ...(accent
+                  ? { boxShadow: `0 0 0 1.5px ${accent}, 0 0 18px -2px ${accent}, 0 8px 22px -8px rgba(6,9,20,0.85)` }
+                  : {}),
+              }}
+            >
+              {accent && (
+                <span
+                  className="absolute -top-1.5 -end-1.5 grid size-4 place-items-center rounded-full text-[9px] font-black leading-none text-[#06122a] shadow-sm"
+                  style={{ background: accent }}
+                  title={isHot ? t("outlook.hottest") : t("outlook.coldest")}
+                  aria-hidden
+                >
+                  {isHot ? "▲" : "▼"}
+                </span>
+              )}
+              <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-white/5 ring-1 ring-white/10">
+                <AnimatedWeatherIcon
+                  code={p.now.weatherCode}
+                  isDay={p.now.isDay}
+                  temp={p.now.temperature}
+                  windSpeed={p.wind?.windSpeed}
+                  label={localizedCondition(p.now.weatherCode, code)}
+                  className="size-5"
+                />
+              </span>
+              <span className="flex min-w-0 flex-col leading-none">
+                <span className="on-glass text-[15px] font-extrabold tracking-tight tnum text-ink">
+                  {fmtTemp(p.now.temperature, units, true, tag)}
+                </span>
+                <span className="on-glass mt-0.5 max-w-[92px] truncate text-[11px] font-medium text-ink-soft">
+                  {localizedCity(p.city.name, code)}
+                </span>
+              </span>
+              {p.wind && (
+                <svg
+                  viewBox="0 0 16 16"
+                  className="ms-0.5 size-3.5 shrink-0 animate-float text-brand drop-shadow-[0_1px_2px_rgba(6,9,20,0.8)]"
+                  // Arrow points in the direction the wind FLOWS TO (radar
+                  // convention): meteorological "from" + 180°.
+                  style={{ transform: `rotate(${p.wind.windDirection + 180}deg)` }}
+                  role="img"
+                  aria-label={`${t("aria.windFrom")} ${Math.round(p.wind.windDirection)}°`}
+                >
+                  <path d="M8 1 L12 14 L8 11 L4 14 Z" fill="currentColor" />
+                </svg>
+              )}
+            </motion.div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
