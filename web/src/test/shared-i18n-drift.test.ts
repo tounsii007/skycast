@@ -6,8 +6,10 @@
 //
 // The canonical dir is taken from SKYCAST_SHARED (set by the combined-CI script,
 // layout-independent) or the sibling repo (../skycast_mobile) for local dev.
-// The suite SKIPS when the canonical isn't fully present, so it never goes red
-// for an environmental reason.
+// The repo ships this canonical dir, so the guard is expected to RUN and PASS.
+// If the dir (or any canonical file) is missing, the suite FAILS LOUDLY rather
+// than skipping: a silent skip would let a future path/layout misconfig turn the
+// guard into a false-green, defeating the whole point of a drift lock.
 
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -28,7 +30,7 @@ const FILES = [
   "pollen-levels.json",
   "wmo-codes.json",
 ];
-const present = FILES.every((f) => existsSync(resolve(CANON, f)));
+const missing = FILES.filter((f) => !existsSync(resolve(CANON, f)));
 
 function readJson<T>(name: string): T {
   return JSON.parse(readFileSync(resolve(CANON, name), "utf8")) as T;
@@ -36,7 +38,19 @@ function readJson<T>(name: string): T {
 
 type Dict = Record<string, string>;
 
-describe.skipIf(!present)("shared/i18n canonical ↔ web (drift guard)", () => {
+describe("shared/i18n canonical ↔ web (drift guard)", () => {
+  // The canonical dir MUST be present for this guard to mean anything. We assert
+  // it explicitly (rather than skipIf-ing the suite) so a missing dir goes RED
+  // with an actionable message instead of silently passing as a false-green.
+  it("canonical shared/i18n dir is present (guard is actually running)", () => {
+    expect(
+      missing,
+      `Canonical shared/i18n files are missing from ${CANON}: [${missing.join(", ")}]. ` +
+        `Set SKYCAST_SHARED to the canonical dir (skycast_mobile/shared/i18n) or ` +
+        `check out the sibling mobile repo — this drift guard must run, not skip.`,
+    ).toEqual([]);
+  });
+
   it("conditions match the canonical for every lang × kind", () => {
     const canon = readJson<Record<string, Dict>>("conditions.json");
     expect(Object.keys(canon).length).toBeGreaterThan(0);

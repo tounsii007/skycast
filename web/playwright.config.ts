@@ -1,0 +1,55 @@
+import { defineConfig, devices } from "@playwright/test";
+
+// Minimal Playwright E2E scaffold for SkyCast. The unit/integration layer
+// (vitest) owns mappers, routes and component behaviour with mocked I/O; these
+// specs are the thin top-of-pyramid SMOKE layer that proves the real app boots,
+// the shell renders, and primary navigation works against a live dev server.
+//
+// NOTE: the browser binaries are NOT bundled — run `npx playwright install`
+// once before `npm run e2e` (CI installs them in its own step).
+
+const PORT = Number(process.env.E2E_PORT ?? 3333);
+const BASE_URL = `http://127.0.0.1:${PORT}`;
+
+export default defineConfig({
+  testDir: "./e2e",
+  // Each smoke test is independent; allow a little parallelism but keep it sane
+  // on a single dev server.
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  workers: process.env.CI ? 1 : undefined,
+  reporter: process.env.CI ? "github" : "list",
+  // The dashboard fans out to several same-origin /api/* routes on first paint;
+  // a dev (un-prebuilt) server compiles routes on demand, so give actions room.
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
+
+  use: {
+    baseURL: BASE_URL,
+    locale: "en-US",
+    trace: "on-first-retry",
+    screenshot: "only-on-failure",
+  },
+
+  projects: [
+    {
+      name: "chromium",
+      // Desktop viewport so the persistent left sidebar nav (lg:flex) is present.
+      use: { ...devices["Desktop Chrome"] },
+    },
+  ],
+
+  // Boot the Next.js dev server for the test run. `reuseExistingServer` lets a
+  // dev keep their own server up locally; CI always starts a fresh one.
+  // Swap to `npm run build && npm run start -- -p <PORT>` for a production-mode
+  // smoke run.
+  webServer: {
+    command: `npm run dev -- -p ${PORT}`,
+    url: BASE_URL,
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+    stdout: "ignore",
+    stderr: "pipe",
+  },
+});

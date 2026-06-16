@@ -1,0 +1,11 @@
+{
+  "//": "Dedicated tsconfig for the Playwright E2E specs. The app's root tsconfig excludes e2e/ so an un-installed @playwright/test never breaks `tsc --noEmit` for the Next.js build. After `npx playwright install` + the @playwright/test devDependency is present, `npx tsc -p e2e --noEmit` type-checks the specs.",
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "moduleResolution": "bundler"
+  },
+  "include": ["**/*.ts", "../playwright.config.ts"],
+  "exclude": []
+}
