@@ -1,7 +1,12 @@
 import type { CurrentWeather, DayPoint, Forecast, HourPoint } from "./types";
 
 // Shared SKYCAST Spring Boot backend — the same API the mobile app calls.
-const BASE = process.env.NEXT_PUBLIC_SKYCAST_API ?? "http://localhost:8080/api/v1";
+// OPTIONAL: the web app's primary source is Open-Meteo directly. The backend is
+// used ONLY when explicitly configured via NEXT_PUBLIC_SKYCAST_API, so a default
+// build never fires a cross-origin request at a backend that may not be running
+// (which would surface as a CSP / connection-refused error in the console). When
+// set, its origin must also be in the connect-src allowlist (next.config.ts).
+const BASE = process.env.NEXT_PUBLIC_SKYCAST_API;
 
 interface RawBackend {
   latitude: number;
@@ -21,6 +26,7 @@ export async function backendForecast(
   lon: number,
   signal?: AbortSignal,
 ): Promise<Forecast | null> {
+  if (!BASE) return null; // no backend configured → caller uses the direct API
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 4000);

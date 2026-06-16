@@ -9,6 +9,17 @@ interface ReverseGeo {
 }
 
 /**
+ * Rounds a coordinate to ~3 decimals (~110 m / street-block precision) for the
+ * reverse-geocode REQUEST only. A city / region name needs nothing finer, and
+ * coarsening the value limits how much device precision we leak to the
+ * third-party (BigDataCloud) geocoder. The place's own lat/lon stay full
+ * precision — only the outgoing request is coarsened.
+ */
+export function coarsenCoord(n: number): number {
+  return Math.round(n * 1000) / 1000;
+}
+
+/**
  * Re-fetches a place's name / region / country in `lang` by **reverse-geocoding
  * its coordinates** (BigDataCloud, keyless). This is robust to the script the
  * place is currently stored in — unlike a forward search by name, looking up by
@@ -26,9 +37,13 @@ export async function reverseLocalizePlace(
   const { latitude, longitude } = place;
   if (typeof latitude !== "number" || typeof longitude !== "number") return place;
   try {
+    // Same-origin reverse-geocode route (proxies BigDataCloud server-side), so
+    // the browser never names a third-party origin. Send coarsened coords (full
+    // precision is kept on the place itself).
     const url =
-      `https://api.bigdatacloud.net/data/reverse-geocode-client` +
-      `?latitude=${latitude}&longitude=${longitude}&localityLanguage=${encodeURIComponent(lang)}`;
+      `/api/revgeo` +
+      `?lat=${coarsenCoord(latitude)}&lon=${coarsenCoord(longitude)}` +
+      `&lang=${encodeURIComponent(lang)}`;
     const res = await fetchImpl(url, { signal });
     if (!res.ok) return place;
     const j = (await res.json()) as ReverseGeo;

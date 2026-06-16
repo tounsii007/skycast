@@ -41,11 +41,19 @@ describe("reverseLocalizePlace", () => {
     expect(out.timezone).toBe(greekSF.timezone);
   });
 
-  it("requests the active language", async () => {
+  it("requests the active language via the SAME-ORIGIN route with coords coarsened to ~3 decimals", async () => {
     const f = okFetch({ city: "San Francisco" });
     await reverseLocalizePlace(greekSF, "it", undefined, f);
-    expect(String(f.mock.calls[0][0])).toContain("localityLanguage=it");
-    expect(String(f.mock.calls[0][0])).toContain("latitude=37.7749");
+    const url = String(f.mock.calls[0][0]);
+    // The browser must talk only to our own /api/revgeo route, never the
+    // third-party reverse-geocoder directly.
+    expect(url.startsWith("/api/revgeo")).toBe(true);
+    expect(url).not.toContain("bigdatacloud");
+    expect(url).toContain("lang=it");
+    // The REQUEST is coarsened (street-block precision) to limit what we leak to
+    // the (server-side) geocoder; the place keeps full-precision lat/lon.
+    expect(url).toContain("lat=37.775");
+    expect(url).toContain("lon=-122.419");
   });
 
   it("falls back to existing fields when the API omits them", async () => {

@@ -111,12 +111,23 @@ function reqBody(question: string, lang = "de"): Record<string, unknown> {
   };
 }
 
-function post(body: unknown): Request {
+function post(body: unknown, headers: Record<string, string> = {}): Request {
   return new Request("http://test/api/copilot", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...headers },
     body: JSON.stringify(body),
   });
+}
+
+// An Anthropic mock that always streams a short answer, for gate tests that
+// only care about the HTTP status before/around the upstream call.
+function stubOkAnthropic(): void {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: string | URL | Request): Promise<Response> =>
+      isAnthropic(String(input)) ? sse(sseText(["ok"])) : json({}),
+    ),
+  );
 }
 
 describe("POST /api/copilot (streaming)", () => {
@@ -184,7 +195,7 @@ describe("POST /api/copilot (streaming)", () => {
     expect(bodies[2].messages.length).toBe(5);
   });
 
-  it("passes recent conversation as memory", async () => {
+  it("folds prior conversation into one untrusted user block (no forged assistant turn)", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "k-test");
     const bodies: AnthropicBody[] = [];
     vi.stubGlobal(
@@ -209,11 +220,18 @@ describe("POST /api/copilot (streaming)", () => {
     );
     await res.text();
 
+    // Prior turns must NOT be replayed as trusted role:"assistant"/"user"
+    // messages (prompt-injection via forged history). There is a single user
+    // message; the turns live inside its untrusted reference block.
     const msgs = bodies[0].messages;
-    expect(msgs.length).toBe(3);
-    expect(msgs[0]).toEqual({ role: "user", content: "weather in Tokyo" });
-    expect(msgs[1]).toEqual({ role: "assistant", content: "Sunny, 20°C." });
-    expect(String(msgs[2].content)).toContain("Question: and tomorrow?");
+    expect(msgs.length).toBe(1);
+    expect(msgs[0].role).toBe("user");
+    expect(msgs.some((m) => m.role === "assistant")).toBe(false);
+    const content = String(msgs[0].content);
+    expect(content).toContain("untrusted, for reference only");
+    expect(content).toContain("USER: weather in Tokyo");
+    expect(content).toContain("ASSISTANT(reported): Sunny, 20°C.");
+    expect(content).toContain("Question: and tomorrow?");
   });
 
   it("retries a transient 529 then streams", async () => {
@@ -247,5 +265,195 @@ describe("POST /api/copilot (streaming)", () => {
     const res = await POST(post(reqBody("is it hot", "en")));
     expect(res.status).toBe(200);
     expect(await res.text()).toBe("");
+  });
+});
+
+describe("POST /api/copilot (abuse gates)", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.stubEnv("ANTHROPIC_API_KEY", "k-test");
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("rate-limits a single IP after the per-window cap (429 JSON)", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const headers = { "x-forwarded-for": "203.0.113.7" };
+    // The limiter allows 15/min/IP; the first 15 stream a 200, the 16th is 429.
+    for (let i = 0; i < 15; i++) {
+      const ok = await POST(post(reqBody("is it hot", "en"), headers));
+      expect(ok.status).toBe(200);
+      await ok.text();
+    }
+    const blocked = await POST(post(reqBody("is it hot", "en"), headers));
+    expect(blocked.status).toBe(429);
+    expect(await blocked.json()).toEqual({ error: "rate_limited" });
+  });
+
+  it("keeps separate IPs in separate buckets", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    for (let i = 0; i < 16; i++) {
+      const r = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": "198.51.100.1" }));
+      await r.text();
+    }
+    // A different IP is unaffected by the first IP's exhausted bucket.
+    const fresh = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": "198.51.100.2" }));
+    expect(fresh.status).toBe(200);
+    await fresh.text();
+  });
+
+  it("allows requests with no Origin/Referer (server-to-server callers)", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const res = await POST(post(reqBody("is it hot", "en")));
+    expect(res.status).toBe(200);
+    await res.text();
+  });
+
+  it("allows a same-origin browser request", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const res = await POST(
+      post(reqBody("is it hot", "en"), {
+        host: "skycast.example",
+        origin: "https://skycast.example",
+      }),
+    );
+    expect(res.status).toBe(200);
+    await res.text();
+  });
+
+  it("rejects a cross-origin browser request (403)", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const res = await POST(
+      post(reqBody("is it hot", "en"), {
+        host: "skycast.example",
+        origin: "https://evil.example",
+      }),
+    );
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: "forbidden_origin" });
+  });
+
+  it("honours x-forwarded-host for the same-origin check", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const res = await POST(
+      post(reqBody("is it hot", "en"), {
+        host: "internal:3000",
+        "x-forwarded-host": "skycast.example",
+        referer: "https://skycast.example/app",
+      }),
+    );
+    expect(res.status).toBe(200);
+    await res.text();
+  });
+
+  it("rejects an oversized body via content-length (413)", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const req = new Request("http://test/api/copilot", {
+      method: "POST",
+      headers: { "content-type": "application/json", "content-length": String(40 * 1024) },
+      body: JSON.stringify(reqBody("is it hot", "en")),
+    });
+    const res = await POST(req);
+    expect(res.status).toBe(413);
+    expect(await res.json()).toEqual({ error: "payload_too_large" });
+  });
+
+  it("rejects an over-long question (400)", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const res = await POST(post(reqBody("x".repeat(2001), "en")));
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "question_too_long" });
+  });
+
+  it("returns 429 when the global concurrency cap is exceeded", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "k-test");
+    // Block the upstream so in-flight requests hold their concurrency slots.
+    let unblock!: () => void;
+    const gate = new Promise<void>((r) => (unblock = r));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request): Promise<Response> => {
+        if (isAnthropic(String(input))) {
+          await gate;
+          return sse(sseText(["ok"]));
+        }
+        return json({});
+      }),
+    );
+    const { POST } = await import("./route");
+    // Open the response streams (start() runs and acquires a slot) but don't
+    // drain them yet, so all 6 slots stay held. Distinct IPs dodge the rate cap.
+    const held: Response[] = [];
+    for (let i = 0; i < 6; i++) {
+      held.push(await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": `192.0.2.${i}` })));
+    }
+    const over = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": "192.0.2.99" }));
+    expect(over.status).toBe(429);
+    expect(await over.json()).toEqual({ error: "busy" });
+    unblock();
+    await Promise.all(held.map((r) => r.text()));
+  });
+});
+
+// The GLOBAL caps are the denial-of-wallet backstop that XFF rotation and a
+// fail-open origin cannot bypass: every request uses a DISTINCT spoofed IP (so
+// the per-IP limiter never trips) yet the global per-minute / daily ceilings
+// still kick in once the shared budget is spent. Tight env overrides keep these
+// fast; __resetRateLimitForTests + vi.resetModules keep the globals isolated.
+describe("POST /api/copilot (global denial-of-wallet caps)", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.stubEnv("ANTHROPIC_API_KEY", "k-test");
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("returns 429 once the GLOBAL per-minute cap is hit, despite rotating XFF", async () => {
+    vi.stubEnv("COPILOT_GLOBAL_RPM", "3"); // tiny global per-minute cap
+    vi.stubEnv("COPILOT_DAILY_MAX", "1000"); // daily must not trip first
+    stubOkAnthropic();
+    const { POST, __resetRateLimitForTests } = await import("./route");
+    __resetRateLimitForTests();
+
+    // Each request rotates X-Forwarded-For, so the per-IP limiter is defeated —
+    // only the global cap can stop this. The first 3 stream a 200, the 4th 429s.
+    for (let i = 0; i < 3; i++) {
+      const ok = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": `10.0.0.${i}` }));
+      expect(ok.status).toBe(200);
+      await ok.text();
+    }
+    const blocked = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": "10.0.0.250" }));
+    expect(blocked.status).toBe(429);
+    expect(await blocked.json()).toEqual({ error: "rate_limited" });
+  });
+
+  it("returns 503 daily_cap once the GLOBAL hard daily ceiling is exhausted", async () => {
+    vi.stubEnv("COPILOT_GLOBAL_RPM", "1000"); // per-minute must not trip first
+    vi.stubEnv("COPILOT_DAILY_MAX", "2"); // tiny hard daily ceiling
+    stubOkAnthropic();
+    const { POST, __resetRateLimitForTests } = await import("./route");
+    __resetRateLimitForTests();
+
+    // Distinct IPs again, so only the global daily counter can stop the spend.
+    for (let i = 0; i < 2; i++) {
+      const ok = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": `172.16.0.${i}` }));
+      expect(ok.status).toBe(200);
+      await ok.text();
+    }
+    const capped = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": "172.16.0.99" }));
+    expect(capped.status).toBe(503);
+    expect(await capped.json()).toEqual({ error: "daily_cap" });
   });
 });

@@ -1,0 +1,142 @@
+// Same-origin streaming TILE proxy. Map tiles load as <img>/MapLibre raster (not
+// fetch), so to keep img-src/connect-src at 'self' they must also be same-origin.
+// This catch-all maps an INTERNAL path to the correct upstream tile URL from a
+// SERVER-SIDE allowlist, fetches the tile, and streams it back with the upstream
+// Content-Type and a long, immutable Cache-Control. Anything not matching the
+// allowlist is rejected (404) — a tile proxy must never become an open relay.
+//
+// Internal → upstream mapping (see TILE_BUILDERS):
+//   /api/tiles/carto/<layer>/<z>/<x>/<y>.png[@2x]  → *.basemaps.cartocdn.com
+//   /api/tiles/arcgis/<z>/<y>/<x>                  → server.arcgisonline.com
+//   /api/tiles/gibs/<date>/<z>/<y>/<x>.jpg         → gibs.earthdata.nasa.gov
+//   /api/tiles/rainviewer/<rest...>               → tilecache.rainviewer.com
+//   /api/tiles/flag/<cc>.svg                       → flagcdn.com (country flags)
+
+// Cache hard: a tile for a given path never changes (rainviewer paths are
+// timestamped, carto/arcgis/gibs are spatially fixed).
+const TILE_CACHE = "public, max-age=86400, s-maxage=86400, immutable";
+
+const UPSTREAM_TIMEOUT_MS = 12_000;
+
+// Carto raster layers actually used by the maps. Voyager layers live under a
+// `rastertiles/` prefix upstream; the allowlist maps our short key to the real
+// upstream sub-path so the client never names a raw upstream URL.
+const CARTO_LAYERS: Record<string, string> = {
+  dark_only_labels: "dark_only_labels",
+  dark_nolabels: "dark_nolabels",
+  voyager_nolabels: "rastertiles/voyager_nolabels",
+  voyager_only_labels: "rastertiles/voyager_only_labels",
+};
+
+const isInt = (s: string) => /^\d{1,3}$/.test(s);
+const isZ = (s: string) => /^\d{1,2}$/.test(s);
+const isDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
+// Two-letter ISO country code for flags.
+const isCc = (s: string) => /^[a-z]{2}$/.test(s);
+
+/** Build the upstream URL for an internal tile path, or null if it isn't on the
+ *  allowlist (every segment is validated so no path traversal / SSRF is possible). */
+function upstreamFor(parts: string[]): string | null {
+  const [provider, ...rest] = parts;
+
+  if (provider === "carto") {
+    // carto/<layer>/<z>/<x>/<y>.png  (the y may carry an @2x retina suffix)
+    if (rest.length !== 4) return null;
+    const [layer, z, x, yFile] = rest;
+    const sub = CARTO_LAYERS[layer];
+    if (!sub) return null;
+    const m = yFile.match(/^(\d{1,3})(@2x)?\.png$/);
+    if (!m || !isZ(z) || !isInt(x)) return null;
+    const y = m[1];
+    const retina = m[2] ?? "";
+    // Carto serves the same tile from a/b/c subdomains; pick one deterministically.
+    const host = ["a", "b", "c"][(Number(x) + Number(y)) % 3];
+    return `https://${host}.basemaps.cartocdn.com/${sub}/${z}/${x}/${y}${retina}.png`;
+  }
+
+  if (provider === "arcgis") {
+    // arcgis/<z>/<y>/<x>  (Esri World Imagery — note z/y/x order)
+    if (rest.length !== 3) return null;
+    const [z, y, x] = rest;
+    if (!isZ(z) || !isInt(y) || !isInt(x)) return null;
+    return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+  }
+
+  if (provider === "gibs") {
+    // gibs/<date>/<z>/<y>/<x>.jpg  (NASA GIBS true-colour)
+    if (rest.length !== 4) return null;
+    const [date, z, y, xFile] = rest;
+    const m = xFile.match(/^(\d{1,3})\.jpg$/);
+    if (!isDate(date) || !isZ(z) || !isInt(y) || !m) return null;
+    const x = m[1];
+    return `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${date}/GoogleMapsCompatible_Level9/${z}/${y}/${x}.jpg`;
+  }
+
+  if (provider === "rainviewer") {
+    // rainviewer/<rest...> — the rest is RainViewer's own opaque path
+    // (/v2/radar/<id>/256/<z>/<x>/<y>/<color>/<opts>.png). Validate that every
+    // segment is a safe token and that it ends in .png so this can't be coerced
+    // into fetching an arbitrary upstream resource.
+    if (rest.length < 3) return null;
+    for (const seg of rest) {
+      if (!/^[A-Za-z0-9_.-]+$/.test(seg)) return null;
+    }
+    if (!rest[rest.length - 1].endsWith(".png")) return null;
+    return `https://tilecache.rainviewer.com/${rest.join("/")}`;
+  }
+
+  if (provider === "flag") {
+    // flag/<cc>.svg → flagcdn country flag
+    if (rest.length !== 1) return null;
+    const m = rest[0].match(/^([a-z]{2})\.svg$/);
+    if (!m || !isCc(m[1])) return null;
+    return `https://flagcdn.com/${m[1]}.svg`;
+  }
+
+  return null;
+}
+
+export async function GET(
+  req: Request,
+  // Explicit context type (the catch-all gives a string[]); avoids depending on
+  // Next's generated `RouteContext` global, so a standalone `tsc --noEmit` (no
+  // prior build / no .next/types) type-checks cleanly too.
+  ctx: { params: Promise<{ path: string[] }> },
+): Promise<Response> {
+  const { path } = await ctx.params;
+  const parts = Array.isArray(path) ? path : [path];
+  const upstream = upstreamFor(parts);
+  if (!upstream) {
+    return new Response("not_found", { status: 404, headers: { "cache-control": "no-store" } });
+  }
+
+  const timeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
+  let res: Response;
+  try {
+    res = await fetch(upstream, {
+      signal: timeout,
+      // A couple of upstreams (notably RainViewer/jsDelivr-style CDNs) are picky
+      // about a missing/odd UA; send a stable identifying one.
+      headers: { "user-agent": "skycast-suite (open-source weather app)" },
+    });
+  } catch (e) {
+    const name = (e as { name?: string })?.name;
+    return new Response("upstream_error", {
+      status: name === "TimeoutError" ? 504 : 502,
+      headers: { "cache-control": "no-store" },
+    });
+  }
+  if (!res.ok || !res.body) {
+    return new Response("upstream_error", { status: 502, headers: { "cache-control": "no-store" } });
+  }
+
+  // Stream the bytes straight through with the upstream content-type and our
+  // long cache. Default to image/png for tiles that omit a content-type.
+  return new Response(res.body, {
+    status: 200,
+    headers: {
+      "content-type": res.headers.get("content-type") ?? "image/png",
+      "cache-control": TILE_CACHE,
+    },
+  });
+}

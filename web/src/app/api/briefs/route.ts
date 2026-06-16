@@ -1,0 +1,78 @@
+// Same-origin proxy for the BATCHED Open-Meteo "current brief" — the Travel
+// Explorer ranks 100+ destinations per category, so doing one /api/brief GET per
+// city would be one upstream request per city (instant 429). This route accepts a
+// coordinate list (POST { lats:[], lons:[] }) and calls Open-Meteo ONCE with the
+// multi-coordinate current+daily variable set a CurrentBrief needs, returning the
+// index-aligned array verbatim. Consumed by getBriefsForCoords (open-meteo.ts).
+//
+// Mirrors /api/grid: long coordinate lists → POST body, FIXED variable sets (a
+// client can't inject upstream params), coordinate clamping, the MAX_COORDS /
+// MAX_BODY_BYTES guards (CWE-770/1284), and proxyJson's 429/502/504 passthrough.
+// The variable set matches /api/brief exactly so the same client mapper applies.
+import { OM, jsonError, proxyJson } from "../_upstream";
+
+// Bound the request so a huge coordinate list can't hammer upstream (CWE-770).
+// 400 comfortably covers every category list (each ~100–130 destinations) in a
+// single call, and stays within Open-Meteo's own multi-coordinate cap.
+const MAX_COORDS = 400;
+const MAX_BODY_BYTES = 32 * 1024;
+
+// Fixed variable sets — the exact superset getCurrentBrief's mapper reads
+// (current.* + daily.*[0]). Identical to the single-coordinate /api/brief route.
+const CURRENT_VARS =
+  "temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m";
+const DAILY_VARS =
+  "uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min";
+
+interface Body {
+  lats?: unknown;
+  lons?: unknown;
+}
+
+/** Coerce to a finite-number array; returns null if any element is non-finite. */
+function numArray(v: unknown): number[] | null {
+  if (!Array.isArray(v)) return null;
+  const out: number[] = [];
+  for (const x of v) {
+    const n = typeof x === "number" ? x : Number(x);
+    if (!Number.isFinite(n)) return null;
+    out.push(n);
+  }
+  return out;
+}
+
+export async function POST(req: Request): Promise<Response> {
+  // Reject oversized bodies up front via content-length (CWE-1284/770).
+  const declaredLen = Number(req.headers.get("content-length"));
+  if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) {
+    return jsonError("payload_too_large", 413);
+  }
+
+  let body: Body;
+  try {
+    body = (await req.json()) as Body;
+  } catch {
+    return jsonError("bad_request", 400);
+  }
+
+  const lats = numArray(body.lats);
+  const lons = numArray(body.lons);
+  if (!lats || !lons || lats.length === 0 || lats.length !== lons.length) {
+    return jsonError("bad_coords", 400);
+  }
+  if (lats.length > MAX_COORDS) return jsonError("too_many_coords", 400);
+
+  // Coordinates formatted server-side to 3 decimals (matching /api/grid) so the
+  // upstream array stays index-aligned with the client's inputs.
+  const latParam = lats.map((x) => Math.max(-90, Math.min(90, x)).toFixed(3)).join(",");
+  const lonParam = lons.map((x) => Math.max(-180, Math.min(180, x)).toFixed(3)).join(",");
+
+  const upstream =
+    `${OM.forecast}?latitude=${latParam}&longitude=${lonParam}` +
+    `&current=${CURRENT_VARS}` +
+    `&daily=${DAILY_VARS}` +
+    `&timezone=auto&forecast_days=1`;
+
+  // Short cache; this is current-conditions data. Mirrors /api/grid + /api/brief.
+  return proxyJson(upstream, "public, max-age=60, s-maxage=60", req.signal);
+}

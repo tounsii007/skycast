@@ -1,0 +1,248 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  SYMBOL_TO_WMO,
+  baseSymbol,
+  fetchMetNoForecast,
+  mapMetNoToOpenMeteo,
+  symbolToWmo,
+} from "./_metno";
+
+// Unit tests for the MET Norway fallback mapper: it must turn a met.no
+// Locationforecast 2.0 compact response into the SAME Open-Meteo JSON shape the
+// client mapper (src/lib/open-meteo.ts → getForecast) consumes, so the /api/forecast
+// fallback is transparent. We assert the hourly/daily arrays, a couple of
+// symbol→WMO mappings, the m/s→km/h conversion, and the fetch UA + error contract.
+
+/** A tiny fixture: two consecutive hours on 2026-06-14 UTC, then one on 2026-06-15,
+ *  exercising day bucketing, symbol mapping, precip sum, and wind conversion. */
+function fixture() {
+  return {
+    geometry: { coordinates: [10.75, 59.91, 10] }, // [lon, lat, alt]
+    properties: {
+      timeseries: [
+        {
+          time: "2026-06-14T12:00:00Z",
+          data: {
+            instant: {
+              details: {
+                air_temperature: 18.4,
+                relative_humidity: 55,
+                wind_speed: 5, // m/s → 18 km/h
+                wind_from_direction: 200,
+                air_pressure_at_sea_level: 1013.2,
+                cloud_area_fraction: 40,
+              },
+            },
+            next_1_hours: {
+              summary: { symbol_code: "partlycloudy_day" }, // → WMO 2
+              details: { precipitation_amount: 0.2 },
+            },
+            next_6_hours: {
+              summary: { symbol_code: "rain" },
+              details: { probability_of_precipitation: 60 },
+            },
+          },
+        },
+        {
+          time: "2026-06-14T13:00:00Z",
+          data: {
+            instant: {
+              details: {
+                air_temperature: 21.0, // daily max on the 14th
+                relative_humidity: 50,
+                wind_speed: 10, // m/s → 36 km/h (daily wind max)
+                wind_from_direction: 210,
+                air_pressure_at_sea_level: 1012.0,
+                cloud_area_fraction: 90,
+              },
+            },
+            next_1_hours: {
+              summary: { symbol_code: "heavyrain" }, // → WMO 65 (day's worst)
+              details: { precipitation_amount: 1.8, probability_of_precipitation: 80 },
+            },
+          },
+        },
+        {
+          time: "2026-06-15T00:00:00Z",
+          data: {
+            instant: {
+              details: {
+                air_temperature: 12.5,
+                relative_humidity: 70,
+                wind_speed: 2, // m/s → 7.2 km/h
+                wind_from_direction: 180,
+                air_pressure_at_sea_level: 1015.0,
+                cloud_area_fraction: 10,
+              },
+            },
+            next_1_hours: {
+              summary: { symbol_code: "clearsky_night" }, // → WMO 0
+              details: { precipitation_amount: 0 },
+            },
+          },
+        },
+      ],
+    },
+  };
+}
+
+describe("symbolToWmo / baseSymbol", () => {
+  it("strips the day/night/polartwilight suffix", () => {
+    expect(baseSymbol("partlycloudy_day")).toBe("partlycloudy");
+    expect(baseSymbol("clearsky_night")).toBe("clearsky");
+    expect(baseSymbol("fair_polartwilight")).toBe("fair");
+    expect(baseSymbol("cloudy")).toBe("cloudy");
+  });
+
+  it("maps representative symbols to the right WMO codes", () => {
+    expect(symbolToWmo("clearsky_day")).toBe(0);
+    expect(symbolToWmo("partlycloudy_day")).toBe(2);
+    expect(symbolToWmo("cloudy")).toBe(3);
+    expect(symbolToWmo("fog")).toBe(45);
+    expect(symbolToWmo("lightrain")).toBe(51);
+    expect(symbolToWmo("heavyrain")).toBe(65);
+    expect(symbolToWmo("lightsnow")).toBe(71);
+    expect(symbolToWmo("rainshowers_night")).toBe(81);
+    expect(symbolToWmo("rainandthunder")).toBe(95);
+  });
+
+  it("falls back to 0 for unknown or missing symbols", () => {
+    expect(symbolToWmo(undefined)).toBe(0);
+    expect(symbolToWmo(null)).toBe(0);
+    expect(symbolToWmo("")).toBe(0);
+    expect(symbolToWmo("definitely_not_a_symbol")).toBe(0);
+  });
+
+  it("exports a non-trivial symbol→WMO table", () => {
+    expect(SYMBOL_TO_WMO.clearsky).toBe(0);
+    expect(SYMBOL_TO_WMO.heavyrainshowers).toBe(82);
+    expect(Object.keys(SYMBOL_TO_WMO).length).toBeGreaterThan(20);
+  });
+});
+
+describe("mapMetNoToOpenMeteo", () => {
+  const mapped = mapMetNoToOpenMeteo(fixture(), 59.91, 10.75, "UTC");
+
+  it("echoes coordinates from met.no geometry and the requested timezone", () => {
+    expect(mapped.latitude).toBe(59.91);
+    expect(mapped.longitude).toBe(10.75);
+    expect(mapped.timezone).toBe("UTC");
+  });
+
+  it("builds index-aligned hourly arrays of equal length", () => {
+    const h = mapped.hourly;
+    expect(h.time).toHaveLength(3);
+    expect(h.temperature_2m).toHaveLength(3);
+    expect(h.weather_code).toHaveLength(3);
+    expect(h.wind_speed_10m).toHaveLength(3);
+    // time is trimmed to minute precision (Open-Meteo "YYYY-MM-DDTHH:mm").
+    expect(h.time[0]).toBe("2026-06-14T12:00");
+  });
+
+  it("maps hourly fields, symbol→WMO, and m/s→km/h", () => {
+    const h = mapped.hourly;
+    expect(h.temperature_2m[0]).toBe(18.4);
+    expect(h.relative_humidity_2m[0]).toBe(55);
+    expect(h.cloud_cover[1]).toBe(90);
+    expect(h.wind_direction_10m[0]).toBe(200);
+    expect(h.pressure_msl[0]).toBe(1013.2);
+    // 5 m/s → 18 km/h, 10 m/s → 36 km/h, 2 m/s → 7.2 km/h.
+    expect(h.wind_speed_10m[0]).toBe(18);
+    expect(h.wind_speed_10m[1]).toBe(36);
+    expect(h.wind_speed_10m[2]).toBe(7.2);
+    // partlycloudy_day → 2, heavyrain → 65, clearsky_night → 0.
+    expect(h.weather_code[0]).toBe(2);
+    expect(h.weather_code[1]).toBe(65);
+    expect(h.weather_code[2]).toBe(0);
+    // precipitation prefers the 1-hour block.
+    expect(h.precipitation[1]).toBe(1.8);
+  });
+
+  it("emits null-filled arrays for fields met.no compact lacks (uv/visibility)", () => {
+    expect(mapped.hourly.uv_index).toEqual([null, null, null]);
+    expect(mapped.hourly.visibility).toEqual([null, null, null]);
+  });
+
+  it("derives current{} from the first timeseries entry", () => {
+    const c = mapped.current;
+    expect(c.time).toBe("2026-06-14T12:00");
+    expect(c.temperature_2m).toBe(18.4);
+    expect(c.weather_code).toBe(2); // partlycloudy_day
+    expect(c.wind_speed_10m).toBe(18); // 5 m/s
+    expect(c.pressure_msl).toBe(1013.2);
+    expect(c.precipitation).toBe(0.2);
+  });
+
+  it("aggregates daily buckets per LOCAL day with max/min/sum/code/wind", () => {
+    const d = mapped.daily;
+    // Two distinct local days: 2026-06-14 (2 hours) and 2026-06-15 (1 hour).
+    expect(d.time).toEqual(["2026-06-14", "2026-06-15"]);
+    // Day 1 max/min across 18.4 & 21.0.
+    expect(d.temperature_2m_max[0]).toBe(21);
+    expect(d.temperature_2m_min[0]).toBe(18.4);
+    // Day 1 worst-of-day code = max(2, 65) = 65.
+    expect(d.weather_code[0]).toBe(65);
+    // Day 1 precip sum = 0.2 + 1.8 = 2.0.
+    expect(d.precipitation_sum[0]).toBe(2);
+    // Day 1 probability max = max(60, 80) = 80.
+    expect(d.precipitation_probability_max[0]).toBe(80);
+    // Day 1 wind max = 36 km/h (10 m/s).
+    expect(d.wind_speed_10m_max[0]).toBe(36);
+    // Day 2 single entry.
+    expect(d.temperature_2m_max[1]).toBe(12.5);
+    expect(d.weather_code[1]).toBe(0);
+  });
+
+  it("leaves sunrise/sunset empty (compact has no astronomy)", () => {
+    expect(mapped.daily.sunrise).toEqual(["", ""]);
+    expect(mapped.daily.sunset).toEqual(["", ""]);
+  });
+
+  it("handles an empty timeseries without throwing", () => {
+    const empty = mapMetNoToOpenMeteo({ properties: { timeseries: [] } }, 1, 2, "UTC");
+    expect(empty.hourly.time).toEqual([]);
+    expect(empty.daily.time).toEqual([]);
+    expect(empty.current.time).toBe("");
+    expect(empty.latitude).toBe(1);
+    expect(empty.longitude).toBe(2);
+  });
+});
+
+describe("fetchMetNoForecast", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("sends a descriptive User-Agent and rounded coords, returns the mapped shape", async () => {
+    let seenUrl = "";
+    let seenUa: string | undefined;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
+        seenUrl = String(input);
+        seenUa = new Headers(init?.headers).get("user-agent") ?? undefined;
+        return new Response(JSON.stringify(fixture()), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }),
+    );
+
+    const out = await fetchMetNoForecast(59.913456, 10.752221);
+    expect(seenUrl).toContain("api.met.no/weatherapi/locationforecast/2.0/compact");
+    // coords rounded to 4 dp per met.no's request.
+    expect(seenUrl).toContain("lat=59.9135");
+    expect(seenUrl).toContain("lon=10.7522");
+    expect(seenUa).toBeTruthy();
+    expect(seenUa).toContain("SkyCast");
+    expect(out.hourly.temperature_2m[0]).toBe(18.4);
+  });
+
+  it("throws on a non-ok upstream so the route can fall through to 502/504", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (): Promise<Response> => new Response("nope", { status: 503 })),
+    );
+    await expect(fetchMetNoForecast(1, 2)).rejects.toThrow(/metno_upstream_503/);
+  });
+});

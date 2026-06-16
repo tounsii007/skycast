@@ -3,6 +3,74 @@ import type { NextConfig } from "next";
 // Where the airwatch-api flight backend lives (override for prod/remote).
 const AIRWATCH_ORIGIN = process.env.AIRWATCH_API_ORIGIN ?? "http://localhost:18080";
 
+// The browser now talks ONLY to this same-origin app. EVERY external origin —
+// weather/air/marine/geocode data, reverse-geocode, the world-atlas, the map
+// tiles (Carto/Esri/GIBS/RainViewer) and country flags — is reached SERVER-SIDE
+// through our own /api/* routes (data proxies + /api/tiles streaming proxy),
+// which are not subject to this page CSP. So connect-src and img-src collapse to
+// 'self' and there are no upstream origins to enumerate here anymore.
+
+// Optional SkyCast backend the browser may call directly (src/lib/skycast-api.ts).
+// Only allowed in connect-src when configured — and skycast-api only calls it then
+// — so the default build neither contacts nor whitelists a backend that isn't there.
+const SKYCAST_API_ORIGIN = (() => {
+  const api = process.env.NEXT_PUBLIC_SKYCAST_API;
+  if (!api) return null;
+  try {
+    return new URL(api).origin;
+  } catch {
+    return null;
+  }
+})();
+
+/** Build the Content-Security-Policy. A wrong value silently breaks the maps, so
+ *  the map/data origins are enumerated explicitly. `'unsafe-inline'` is required
+ *  for Next's inlined hydration scripts + Tailwind/framer-motion/MapLibre inline
+ *  styles; `'unsafe-eval'` and the HMR websocket are dev-only. */
+function contentSecurityPolicy(): string {
+  const dev = process.env.NODE_ENV !== "production";
+  const directives: Record<string, string[]> = {
+    "default-src": ["'self'"],
+    "base-uri": ["'self'"],
+    "object-src": ["'none'"],
+    "frame-ancestors": ["'none'"], // mirrors X-Frame-Options: DENY
+    "form-action": ["'self'"],
+    "script-src": ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : [])],
+    "style-src": ["'self'", "'unsafe-inline'"],
+    // Tiles + flags are now same-origin (served by /api/tiles), so 'self' covers
+    // them; data:/blob: remain for inline icons and MapLibre's blob textures.
+    "img-src": ["'self'", "data:", "blob:"],
+    "font-src": ["'self'", "data:"],
+    "worker-src": ["'self'", "blob:"], // MapLibre GL spins up a blob web worker
+    "connect-src": [
+      "'self'", // every data/tile fetch goes through our same-origin /api/* routes
+      ...(SKYCAST_API_ORIGIN ? [SKYCAST_API_ORIGIN] : []), // optional backend
+      ...(dev ? ["ws:", "wss:"] : []), // HMR socket
+    ],
+    "manifest-src": ["'self'"],
+  };
+  if (!dev) directives["upgrade-insecure-requests"] = [];
+  return Object.entries(directives)
+    .map(([k, v]) => (v.length ? `${k} ${v.join(" ")}` : k))
+    .join("; ");
+}
+
+// Baseline security headers applied to every response.
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy() },
+  { key: "X-Frame-Options", value: "DENY" }, // no embedding → clickjacking protection
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  // Only geolocation is used (the "locate me" controls); deny the rest.
+  { key: "Permissions-Policy", value: "geolocation=(self), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "X-DNS-Prefetch-Control", value: "on" },
+  // HSTS is only honoured on HTTPS responses, so it's a no-op on local http dev;
+  // gate it to production anyway to avoid pinning a localhost cert.
+  ...(process.env.NODE_ENV === "production"
+    ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]
+    : []),
+];
+
 const nextConfig: NextConfig = {
   // Same-origin proxy to airwatch-api so the browser never makes a cross-origin
   // request (no CORS setup needed on the airwatch side). `/airwatch/api/flights`
@@ -11,6 +79,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/airwatch/:path*", destination: `${AIRWATCH_ORIGIN}/:path*` },
     ];
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
 
