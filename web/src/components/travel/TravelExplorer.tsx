@@ -1,21 +1,31 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Building2, Clock, Snowflake, Umbrella, Wind } from "lucide-react";
+import { Building2, Clock, Droplets, Factory, Landmark, Snowflake, Trophy, Umbrella, Wind } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { BEACHES, CITIES, SKI, type Destination } from "@/lib/travel-data";
-import { beachScore, comfortScore, scoreLabel, skiScore } from "@/lib/travel";
-import { fmtTemp } from "@/lib/units";
-import { localizedCondition, weatherInfo } from "@/lib/weather-codes";
+import { BEACHES, CITIES, HISTORIC, INDUSTRIAL, LAKE, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
+import {
+  beachScoreWith,
+  comfortScoreWith,
+  destinationId,
+  scoreLabel,
+  skiScoreWith,
+  skiSeasonActive,
+  type ScoreResult,
+} from "@/lib/travel";
+import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
+import { localizedCondition } from "@/lib/weather-codes";
+import { localizedCity } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
-import { GlassCard } from "@/components/ui/GlassCard";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { Segmented } from "@/components/ui/Segmented";
 
-type Cat = "cities" | "beaches" | "ski";
+type Cat = "cities" | "beaches" | "ski" | "historic" | "lake" | "worldcup" | "industrial";
 
 /** Live local wall clock (with seconds) for a destination's timezone. */
 function LocalClock({ timezone, tag }: { timezone: string; tag: string }) {
@@ -40,53 +50,116 @@ function LocalClock({ timezone, tag }: { timezone: string; tag: string }) {
     }
   }
   return (
-    <span className="tabular-nums text-ink-soft" suppressHydrationWarning>
+    <span className="tnum text-ink-soft" suppressHydrationWarning>
       {text}
     </span>
   );
 }
 
-const CATS: { key: Cat; label: string; icon: typeof Building2; list: Destination[]; score: (b: import("@/lib/open-meteo").CurrentBrief) => number }[] = [
-  { key: "cities", label: "Best cities today", icon: Building2, list: CITIES, score: comfortScore },
-  { key: "beaches", label: "Beach finder", icon: Umbrella, list: BEACHES, score: beachScore },
-  { key: "ski", label: "Ski resorts", icon: Snowflake, list: SKI, score: skiScore },
+interface CatDef {
+  key: Cat;
+  /** i18n key for the tab label. */
+  labelKey: string;
+  icon: typeof Building2;
+  list: Destination[];
+  score: (b: import("@/lib/open-meteo").CurrentBrief) => ScoreResult;
+}
+
+const CATS: CatDef[] = [
+  { key: "cities", labelKey: "travel.cities", icon: Building2, list: CITIES, score: comfortScoreWith },
+  { key: "beaches", labelKey: "travel.beaches", icon: Umbrella, list: BEACHES, score: beachScoreWith },
+  { key: "ski", labelKey: "travel.ski", icon: Snowflake, list: SKI, score: skiScoreWith },
+  { key: "historic", labelKey: "travel.historic", icon: Landmark, list: HISTORIC, score: comfortScoreWith },
+  { key: "lake", labelKey: "travel.lake", icon: Droplets, list: LAKE, score: comfortScoreWith },
+  { key: "worldcup", labelKey: "travel.worldcup", icon: Trophy, list: WORLDCUP, score: comfortScoreWith },
+  { key: "industrial", labelKey: "travel.industrial", icon: Factory, list: INDUSTRIAL, score: comfortScoreWith },
 ];
 
 export function TravelExplorer() {
   const { units, setPlace } = useLocation();
-  const { tag, code } = useLocale();
+  const { t, tag, code } = useLocale();
   const router = useRouter();
   const [cat, setCat] = useState<Cat>("cities");
-  const active = CATS.find((c) => c.key === cat)!;
+
+  // Current calendar month (1–12), read INSIDE the component (never at module
+  // top-level — that would freeze it at build time and break SSR/hydration).
+  // Starts null so the server render and the first client render agree (Ski tab
+  // hidden), then the effect fills it on the client and the season gate engages.
+  const [month, setMonth] = useState<number | null>(null);
+  useEffect(() => {
+    setMonth(new Date().getMonth() + 1);
+  }, []);
+
+  // SKI SEASON GATING. The viewer is assumed Northern-hemisphere, so in the
+  // Northern winter (Nov–Apr) we show Northern resorts; in the Southern winter
+  // (Jun–Oct) we show Southern resorts; in the shoulder window (May, and the gap
+  // between the two seasons) the Ski tab is hidden entirely — ranking off-season
+  // resorts that all score ~0 is just noise. Season windows are documented in
+  // skiSeasonActive (travel.ts): N ~Nov–Apr, S ~Jun–Oct.
+  const skiHemisphere: "N" | "S" | null =
+    month == null
+      ? null
+      : skiSeasonActive(month, 1) // Northern winter active?
+        ? "N"
+        : skiSeasonActive(month, -1) // Southern winter active?
+          ? "S"
+          : null;
+  const skiList =
+    skiHemisphere === "N"
+      ? SKI.filter((d) => d.lat >= 0)
+      : skiHemisphere === "S"
+        ? SKI.filter((d) => d.lat < 0)
+        : [];
+
+  // Visible categories: the Ski tab is only present when it is ski season for the
+  // displayed hemisphere, and then carries only that hemisphere's resorts.
+  const cats: CatDef[] = CATS.flatMap((c) => {
+    if (c.key !== "ski") return [c];
+    return skiHemisphere ? [{ ...c, list: skiList }] : [];
+  });
+
+  // If Ski was the selected tab when it becomes unavailable (off-season or before
+  // the month is known on the client), fall back to "cities".
+  useEffect(() => {
+    if (cat === "ski" && !skiHemisphere) setCat("cities");
+  }, [cat, skiHemisphere]);
+
+  const active = cats.find((c) => c.key === cat) ?? cats[0];
   const { data, loading } = useDestinationBriefs(active.list);
 
+  // Category tabs — the shared Segmented control owns the roving-tabindex +
+  // arrow/Home/End keyboard a11y (added by hand in iteration 7) and the tablist
+  // wiring to the panel below.
+  const tabItems = cats.map((c) => ({ key: c.key, label: t(c.labelKey), icon: c.icon }));
+
   const ranked = [...data]
-    .map((d) => ({ ...d, score: active.score(d.brief) }))
-    .sort((a, b) => b.score - a.score);
+    .map((d) => ({ ...d, result: active.score(d.brief) }))
+    .sort((a, b) => b.result.score - a.result.score);
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap gap-2">
-        {CATS.map((c) => (
-          <button
-            key={c.key}
-            onClick={() => setCat(c.key)}
-            className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium transition ${
-              cat === c.key ? "glass-strong text-ink" : "glass text-ink-soft hover:text-ink"
-            }`}
-          >
-            <c.icon className={`size-4 ${cat === c.key ? "text-brand" : ""}`} />
-            {c.label}
-          </button>
-        ))}
-      </div>
+      <Segmented
+        items={tabItems}
+        value={active.key}
+        onChange={setCat}
+        ariaLabel={t("travel.categories")}
+        variant="pills"
+        idBase="travel-tab"
+        controls="travel-tabpanel"
+        className="mb-4"
+      />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div
+        id="travel-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`travel-tab-${active.key}`}
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+      >
         {loading && ranked.length === 0
-          ? Array.from({ length: 9 }).map((_, i) => <GlassCard key={i} className="h-44 skeleton" sheen={false}><span /></GlassCard>)
+          ? Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-3xl glass" />)
           : ranked.map((r, i) => {
-              const sl = scoreLabel(r.score);
-              const info = weatherInfo(r.brief.weatherCode);
+              const sl = scoreLabel(r.result.score);
+              const rationale = r.result.factors.map((f) => t(f)).join(" · ");
               return (
                 <motion.button
                   key={r.dest.name}
@@ -95,7 +168,7 @@ export function TravelExplorer() {
                   transition={{ delay: Math.min(i * 0.03, 0.3) }}
                   onClick={() => {
                     setPlace({
-                      id: Math.round(r.dest.lat * 1000 + r.dest.lon),
+                      id: destinationId(r.dest.name, r.dest.lat, r.dest.lon),
                       name: r.dest.name,
                       latitude: r.dest.lat,
                       longitude: r.dest.lon,
@@ -109,13 +182,13 @@ export function TravelExplorer() {
                 >
                   {i === 0 && (
                     <span className="absolute end-4 top-4 rounded-full bg-good/15 px-2 py-0.5 text-[10px] font-semibold text-good">
-                      TOP PICK
+                      {t("travel.topPick")}
                     </span>
                   )}
                   <div className="flex items-center gap-3">
                     <Flag code={r.dest.countryCode} className="text-2xl" />
                     <div className="min-w-0">
-                      <div className="font-semibold text-ink">{r.dest.name}</div>
+                      <div className="font-semibold text-ink">{localizedCity(r.dest.name, code)}</div>
                       <div className="flex items-center gap-1.5 text-xs text-ink-dim">
                         <span className="truncate">{r.dest.country}</span>
                         <span className="opacity-40">·</span>
@@ -129,21 +202,24 @@ export function TravelExplorer() {
                     <div>
                       <div className="flex items-center gap-2">
                         <AnimatedWeatherIcon code={r.brief.weatherCode} isDay={r.brief.isDay} temp={r.brief.temperature} windSpeed={r.brief.windSpeed} label={localizedCondition(r.brief.weatherCode, code)} className="size-10" />
-                        <span className="text-4xl font-light text-ink">{fmtTemp(r.brief.temperature, units)}</span>
+                        <span className="text-4xl font-light text-ink">{fmtTemp(r.brief.temperature, units, true, tag)}</span>
                       </div>
                       <div className="mt-1 text-xs text-ink-soft">
-                        {info.short} · {fmtTemp(r.brief.tempMin, units)}/{fmtTemp(r.brief.tempMax, units)}
+                        {localizedCondition(r.brief.weatherCode, code)} · {fmtTemp(r.brief.tempMin, units, true, tag)}/{fmtTemp(r.brief.tempMax, units, true, tag)}
                       </div>
+                      {rationale && (
+                        <div className="mt-0.5 text-[11px] text-ink-dim">{rationale}</div>
+                      )}
                     </div>
                     <div className="text-end">
-                      <div className="text-2xl font-semibold" style={{ color: sl.color }}>{r.score}</div>
-                      <div className="text-xs" style={{ color: sl.color }}>{sl.label}</div>
+                      <div className="text-2xl font-semibold" style={{ color: sl.color }}>{fmtNum(r.result.score, tag)}</div>
+                      <div className="text-xs" style={{ color: sl.color }}>{t(sl.label)}</div>
                     </div>
                   </div>
 
                   <div className="mt-3 flex items-center gap-3 border-t border-white/[0.05] pt-3 text-xs text-ink-dim">
-                    <span className="flex items-center gap-1"><Umbrella className="size-3" />{r.brief.precipProbMax}%</span>
-                    <span className="flex items-center gap-1"><Wind className="size-3" />{Math.round(r.brief.windSpeed)} km/h</span>
+                    <span className="flex items-center gap-1"><Umbrella className="size-3" />{fmtNum(r.brief.precipProbMax, tag)}%</span>
+                    <span className="flex items-center gap-1"><Wind className="size-3" />{fmtSpeed(r.brief.windSpeed, units, tag)} {units === "imperial" ? "mph" : "km/h"}</span>
                     {r.dest.blurb && <span className="ms-auto truncate italic">{r.dest.blurb}</span>}
                   </div>
                 </motion.button>

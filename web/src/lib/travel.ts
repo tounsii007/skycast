@@ -1,8 +1,33 @@
 import type { CurrentBrief } from "./open-meteo";
 import { weatherKind } from "./weather-codes";
 
+/** A scored result plus the top contributing factors (i18n keys, strongest first). */
+export interface ScoreResult {
+  score: number;
+  /** i18n keys (e.g. "factor.warm") describing why the score landed where it did. */
+  factors: string[];
+}
+
+/** Internal: a candidate factor with the weight that justifies surfacing it. */
+interface Factor {
+  key: string;
+  weight: number;
+}
+
+function topFactors(factors: Factor[], n = 3): string[] {
+  return factors
+    .filter((f) => f.weight > 0)
+    .sort((a, b) => b.weight - a.weight)
+    .slice(0, n)
+    .map((f) => f.key);
+}
+
 // 0–100 "pleasantness" score for general travel.
 export function comfortScore(b: CurrentBrief): number {
+  return comfortScoreWith(b).score;
+}
+
+export function comfortScoreWith(b: CurrentBrief): ScoreResult {
   let s = 100;
   const t = b.apparentTemperature;
   s -= Math.min(45, Math.abs(t - 22) * 2.4); // ideal ~22°C
@@ -14,11 +39,22 @@ export function comfortScore(b: CurrentBrief): number {
   else if (kind === "drizzle" || kind === "fog") s -= 10;
   else if (kind === "clear") s += 6;
   if (b.windSpeed > 35) s -= 12;
-  return Math.max(0, Math.min(100, Math.round(s)));
+
+  const factors: Factor[] = [
+    { key: tempFactor(t), weight: 30 - Math.min(30, Math.abs(t - 22) * 2.4) },
+    { key: "factor.dry", weight: 26 - b.precipProbMax * 0.4 },
+    { key: skyFactor(kind), weight: skyWeight(kind) },
+    { key: "factor.lightWind", weight: 22 - Math.max(0, b.windSpeed - 8) },
+  ];
+  return { score: clamp(s), factors: topFactors(factors) };
 }
 
 // Beach suitability — warmth + sun + dry.
 export function beachScore(b: CurrentBrief): number {
+  return beachScoreWith(b).score;
+}
+
+export function beachScoreWith(b: CurrentBrief): ScoreResult {
   let s = 100;
   const t = b.tempMax;
   if (t < 22) s -= (22 - t) * 5;
@@ -29,11 +65,23 @@ export function beachScore(b: CurrentBrief): number {
   else if (kind === "rain" || kind === "thunder") s -= 35;
   else if (kind === "cloudy") s -= 8;
   if (b.windSpeed > 30) s -= 12;
-  return Math.max(0, Math.min(100, Math.round(s)));
+
+  const warm = t >= 26 ? 30 : t >= 22 ? 22 : 22 - (22 - t) * 5;
+  const factors: Factor[] = [
+    { key: t > 34 ? "factor.hot" : "factor.warm", weight: warm },
+    { key: "factor.dry", weight: 24 - b.precipProbMax * 0.5 },
+    { key: kind === "clear" ? "factor.sunny" : skyFactor(kind), weight: kind === "clear" ? 26 : skyWeight(kind) },
+    { key: "factor.calm", weight: 18 - Math.max(0, b.windSpeed - 6) },
+  ];
+  return { score: clamp(s), factors: topFactors(factors) };
 }
 
 // Ski suitability — cold, fresh snow, decent visibility.
 export function skiScore(b: CurrentBrief): number {
+  return skiScoreWith(b).score;
+}
+
+export function skiScoreWith(b: CurrentBrief): ScoreResult {
   let s = 60;
   const t = b.tempMax;
   if (t <= 0) s += 25;
@@ -44,13 +92,100 @@ export function skiScore(b: CurrentBrief): number {
   else if (kind === "clear" || kind === "partly") s += 10;
   else if (kind === "rain" || kind === "thunder") s -= 30;
   if (b.windSpeed > 45) s -= 15;
+
+  const factors: Factor[] = [
+    { key: "factor.cold", weight: t <= 0 ? 30 : t <= 3 ? 20 : 12 - Math.max(0, t - 3) * 2 },
+    { key: "factor.freshSnow", weight: kind === "snow" ? 28 : 0 },
+    { key: kind === "clear" || kind === "partly" ? "factor.clear" : "", weight: kind === "clear" || kind === "partly" ? 16 : 0 },
+    { key: "factor.calm", weight: 14 - Math.max(0, b.windSpeed - 20) },
+  ];
+  return { score: clamp(s), factors: topFactors(factors) };
+}
+
+function clamp(s: number): number {
   return Math.max(0, Math.min(100, Math.round(s)));
 }
 
+/**
+ * Whether a ski destination is in its snow season for the given calendar month.
+ *
+ * Skiing only makes sense in the hemisphere's winter half — ranking summer
+ * resorts (which all score ~0 with no snow and warm temps) is just noise. We gate
+ * the whole Ski tab on the season, derived from the destination's hemisphere
+ * (sign of its latitude) and the current month.
+ *
+ * Season windows (inclusive, 1-based month — Jan = 1 … Dec = 12):
+ *   • Northern hemisphere (lat >= 0): Nov–Apr  → months 11, 12, 1, 2, 3, 4
+ *   • Southern hemisphere (lat <  0): Jun–Oct  → months 6, 7, 8, 9, 10
+ *
+ * The equator (lat === 0) is treated as Northern. Pass a month read INSIDE a
+ * component/effect (e.g. `new Date().getMonth() + 1`) — never at module scope,
+ * which would freeze the value at build time and break SSR/hydration.
+ */
+export function skiSeasonActive(month: number, lat: number): boolean {
+  const m = Math.round(month);
+  if (lat < 0) {
+    // Southern hemisphere winter: June through October.
+    return m >= 6 && m <= 10;
+  }
+  // Northern hemisphere winter: November through April (wraps the year end).
+  return m >= 11 || m <= 4;
+}
+
+/** Warmth bucket for the apparent/max temperature, as an i18n factor key. */
+function tempFactor(t: number): string {
+  if (t >= 28) return "factor.hot";
+  if (t >= 18) return "factor.warm";
+  if (t >= 8) return "factor.mild";
+  if (t >= 0) return "factor.cool";
+  return "factor.cold";
+}
+
+/** Sky-condition factor key for the positive case (clear/partly read as "sunny"/"clear"). */
+function skyFactor(kind: ReturnType<typeof weatherKind>): string {
+  if (kind === "clear") return "factor.sunny";
+  if (kind === "partly") return "factor.clear";
+  if (kind === "snow") return "factor.freshSnow";
+  if (kind === "rain" || kind === "drizzle" || kind === "thunder") return "factor.wet";
+  return "";
+}
+
+/** How strongly the sky condition argues for the score (only positives surface). */
+function skyWeight(kind: ReturnType<typeof weatherKind>): number {
+  if (kind === "clear") return 24;
+  if (kind === "partly") return 16;
+  return 0;
+}
+
+/**
+ * A collision-resistant numeric id for a travel destination.
+ *
+ * The old `Math.round(lat * 1000 + lon)` scheme could collide (any two places
+ * whose `lat*1000+lon` rounds to the same integer share an id) and overlapped
+ * the IP-detected place id (same formula) — corrupting recents/favorites, which
+ * dedupe on `GeoPlace.id`. Instead we hash `name+lat+lon` into a reserved
+ * high range (≥ TRAVEL_ID_BASE) that real GeoNames ids (< 100M) and the
+ * small IP-detected ids never reach, so a travel pick keys distinctly.
+ */
+export const TRAVEL_ID_BASE = 900_000_000;
+
+export function destinationId(name: string, lat: number, lon: number): number {
+  // FNV-1a over a stable discriminator string, folded into a 30-bit space so
+  // the result stays a safe integer well clear of other id sources.
+  const seed = `travel:${name}@${lat.toFixed(4)},${lon.toFixed(4)}`;
+  let h = 0x811c9dc5;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return TRAVEL_ID_BASE + ((h >>> 0) % 1_000_000_000);
+}
+
+/** A stable i18n KEY for the score band (resolve with t() at the call site). */
 export function scoreLabel(s: number): { label: string; color: string } {
-  if (s >= 80) return { label: "Excellent", color: "#38e08a" };
-  if (s >= 65) return { label: "Great", color: "#7ee06a" };
-  if (s >= 50) return { label: "Good", color: "#ffd24c" };
-  if (s >= 35) return { label: "Fair", color: "#ff9f43" };
-  return { label: "Poor", color: "#ff5d6c" };
+  if (s >= 80) return { label: "score.excellent", color: "#38e08a" };
+  if (s >= 65) return { label: "score.great", color: "#7ee06a" };
+  if (s >= 50) return { label: "score.good", color: "#ffd24c" };
+  if (s >= 35) return { label: "score.fair", color: "#ff9f43" };
+  return { label: "score.poor", color: "#ff5d6c" };
 }
