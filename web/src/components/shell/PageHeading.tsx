@@ -19,8 +19,8 @@ export function PageHeading({
   const t = useT();
   return (
     <div className={className}>
-      <h1 className="text-xl font-semibold text-ink">{t(titleKey)}</h1>
-      <p className="text-sm text-ink-dim">{t(descKey)}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t(titleKey)}</h1>
+      <p className="mt-0.5 text-sm text-ink-soft">{t(descKey)}</p>
     </div>
   );
 }

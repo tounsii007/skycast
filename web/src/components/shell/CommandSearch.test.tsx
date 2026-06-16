@@ -46,7 +46,7 @@ const { setPlace, geocode } = vi.hoisted(() => ({
 // Location context: hand the component a no-op setter and no recents, so the
 // list is driven purely by the (mocked) geocode results.
 vi.mock("@/lib/location-context", () => ({
-  useLocation: () => ({ setPlace, recents: [] }),
+  useLocation: () => ({ setPlace, recents: [], favorites: [], isFavorite: () => false, toggleFavorite: vi.fn() }),
 }));
 
 vi.mock("@/lib/open-meteo", () => ({ geocode }));

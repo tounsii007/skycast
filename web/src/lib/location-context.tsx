@@ -30,7 +30,16 @@ const DEFAULT_PLACE: GeoPlace = {
 interface LocationState {
   place: GeoPlace;
   setPlace: (p: GeoPlace) => void;
+  // `recents` is the SEARCH HISTORY ("Verlauf") — the most recent places the
+  // user has explicitly selected, newest first. It is distinct from `favorites`.
   recents: GeoPlace[];
+  // `favorites` is the user's hand-picked, starred set of places ("Favoriten").
+  // A place can be in favorites without being in recents and vice versa.
+  favorites: GeoPlace[];
+  // Star toggle: add the place to favorites if absent, remove it if present.
+  toggleFavorite: (p: GeoPlace) => void;
+  // Whether a place id is currently starred (drives the glowing star UI).
+  isFavorite: (id: number) => boolean;
   units: UnitSystem;
   setUnits: (u: UnitSystem) => void;
   toggleUnits: () => void;
@@ -40,36 +49,83 @@ const Ctx = createContext<LocationState | null>(null);
 
 const PLACE_KEY = "skycast.place";
 const UNITS_KEY = "skycast.units";
+// Search history (the places the user has navigated to), newest first.
 const RECENT_KEY = "skycast.recents";
+// Starred favorites — persisted separately from the search history.
+const FAVORITES_KEY = "skycast.favorites";
+
+// The three regions that use US-customary/imperial units for weather: the
+// United States, Liberia and Myanmar. Everywhere else defaults to metric.
+const IMPERIAL_REGIONS = new Set(["US", "LR", "MM"]);
+
+/**
+ * Pick the default unit system from the runtime locale's region — used only when
+ * the user has no saved preference. MUST be called in the browser (inside the
+ * mount effect), never during render: it reads `navigator`/`Intl`, which differ
+ * between server and client and would otherwise cause a hydration mismatch.
+ *
+ * We read the region subtag from the resolved Intl locale first (most reliable,
+ * e.g. "en-US" → "US"), falling back to `navigator.language`. A bare language
+ * tag with no region (e.g. "de") yields no region and stays metric.
+ */
+function localeDefaultUnits(): UnitSystem {
+  try {
+    const tags: string[] = [];
+    if (typeof Intl !== "undefined") {
+      const resolved = Intl.DateTimeFormat().resolvedOptions().locale;
+      if (resolved) tags.push(resolved);
+    }
+    if (typeof navigator !== "undefined") {
+      if (navigator.language) tags.push(navigator.language);
+      if (Array.isArray(navigator.languages)) tags.push(...navigator.languages);
+    }
+    for (const tag of tags) {
+      const region = new Intl.Locale(tag).region;
+      if (region) return IMPERIAL_REGIONS.has(region.toUpperCase()) ? "imperial" : "metric";
+    }
+  } catch {
+    /* ignore — fall through to metric */
+  }
+  return "metric";
+}
 
 export function LocationProvider({ children }: { children: ReactNode }) {
   const [place, setPlaceState] = useState<GeoPlace>(DEFAULT_PLACE);
   const [units, setUnitsState] = useState<UnitSystem>("metric");
   const [recents, setRecents] = useState<GeoPlace[]>([]);
+  const [favorites, setFavorites] = useState<GeoPlace[]>([]);
   const { code } = useLocale();
   const relocalizedKey = useRef<string>("");
 
-  // Hydrate from localStorage on mount, then auto-detect the current location:
-  // an instant, prompt-free IP lookup shows the real city immediately (so the
-  // San Francisco default never lingers), and precise device geolocation
-  // refines it — and wins — if the user grants permission.
+  // Hydrate from localStorage on mount, then auto-detect the current location
+  // with an instant, prompt-free IP lookup so the real city shows immediately
+  // (the San Francisco default never lingers). Precise device geolocation is
+  // PRIVACY-sensitive and is therefore NOT requested here: it must come only
+  // from an explicit user gesture (the "use my location" / "locate me" buttons,
+  // via useGeolocate / CommandSearch), never automatically on load.
   useEffect(() => {
     try {
       const p = localStorage.getItem(PLACE_KEY);
       if (p) setPlaceState(JSON.parse(p));
+      // The user's saved choice is authoritative; only when there is none do we
+      // derive the initial default from the locale/region (US, LR, MM →
+      // imperial, else metric). Computed here in the mount effect so it stays
+      // SSR-safe and never triggers a hydration mismatch.
       const u = localStorage.getItem(UNITS_KEY);
       if (u === "metric" || u === "imperial") setUnitsState(u);
+      else setUnitsState(localeDefaultUnits());
       const r = localStorage.getItem(RECENT_KEY);
       if (r) setRecents(JSON.parse(r));
+      // Hydrate starred favorites the same SSR-safe way (mount effect only, so
+      // the server render and first client render agree → no hydration mismatch).
+      const f = localStorage.getItem(FAVORITES_KEY);
+      if (f) setFavorites(JSON.parse(f));
     } catch {
       /* ignore corrupt storage */
     }
 
     const ctrl = new AbortController();
     let cancelled = false;
-    // Local to this effect run (StrictMode-safe): once precise device
-    // geolocation lands, the coarse IP result must not overwrite it.
-    let preciseWon = false;
     // Persist the detected place, but don't push it into "recents" — those are
     // the user's explicit searches.
     const apply = (p: GeoPlace) => {
@@ -82,52 +138,11 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       }
     };
 
-    // 1) Instant IP geolocation — keyless, no permission prompt.
+    // Coarse IP geolocation — keyless, no permission prompt. Precise GPS is
+    // opt-in via a user gesture (see useGeolocate), not auto-requested.
     detectIpLocation(ctrl.signal).then((ip) => {
-      if (ip && !preciseWon) apply(ip);
+      if (ip) apply(ip);
     });
-
-    // 2) Precise device geolocation refines it if the user allows.
-    if (typeof navigator !== "undefined" && navigator.geolocation) {
-      const lang = (navigator.language || "en").split("-")[0];
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          preciseWon = true;
-          const { latitude, longitude } = pos.coords;
-          let name = "Current location";
-          let country = "";
-          let cc = "";
-          let admin1: string | undefined;
-          try {
-            const res = await fetch(
-              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=${lang}`,
-              { signal: ctrl.signal },
-            );
-            const j = await res.json();
-            name = j.city || j.locality || j.principalSubdivision || name;
-            admin1 = j.principalSubdivision || undefined;
-            country = j.countryName || "";
-            cc = j.countryCode || "";
-          } catch {
-            /* keep the coarse name */
-          }
-          apply({
-            id: Math.round(latitude * 1000 + longitude),
-            name,
-            latitude,
-            longitude,
-            country,
-            countryCode: cc,
-            admin1,
-            timezone: "auto",
-          });
-        },
-        () => {
-          /* denied / unavailable — the IP result (or default) stands */
-        },
-        { enableHighAccuracy: true, timeout: 8000 },
-      );
-    }
 
     return () => {
       cancelled = true;
@@ -136,11 +151,14 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Re-localize the saved place + recents whenever the language changes, so any
+  // Re-localize ONLY the active place whenever the language changes, so its
   // city / region / country reads in the active language (mobile parity). Uses
   // reverse-geocoding by coordinates, which is robust to the stored name's
   // script; id and coordinates are preserved so the forecast never re-fetches.
-  // Idempotent per language.
+  // Idempotent per language. PRIVACY: we deliberately do NOT fan reverse-geocode
+  // requests out over the whole recents list on a mere language toggle — that
+  // would ship every saved location's coordinates to the third-party geocoder.
+  // Recents keep their stored localized name.
   useEffect(() => {
     const key = `${place.id}:${code}`;
     if (!code || relocalizedKey.current === key) return;
@@ -148,17 +166,12 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     const ctrl = new AbortController();
     let cancelled = false;
     (async () => {
-      const [np, nr] = await Promise.all([
-        reverseLocalizePlace(place, code, ctrl.signal),
-        Promise.all(recents.map((r) => reverseLocalizePlace(r, code, ctrl.signal))),
-      ]);
+      const np = await reverseLocalizePlace(place, code, ctrl.signal);
       if (cancelled) return;
       relocalizedKey.current = `${np.id}:${code}`;
       setPlaceState(np);
-      setRecents(nr);
       try {
         localStorage.setItem(PLACE_KEY, JSON.stringify(np));
-        localStorage.setItem(RECENT_KEY, JSON.stringify(nr));
       } catch {
         /* ignore */
       }
@@ -191,16 +204,34 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     } catch {}
   };
 
+  // Star toggle: a place already in favorites (matched by id) is removed,
+  // otherwise it is prepended (newest-starred first). Persisted immediately.
+  const toggleFavorite = (p: GeoPlace) => {
+    setFavorites((prev) => {
+      const exists = prev.some((x) => x.id === p.id);
+      const next = exists ? prev.filter((x) => x.id !== p.id) : [p, ...prev];
+      try {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
+
+  const isFavorite = (id: number) => favorites.some((x) => x.id === id);
+
   const value = useMemo<LocationState>(
     () => ({
       place,
       setPlace,
       recents,
+      favorites,
+      toggleFavorite,
+      isFavorite,
       units,
       setUnits,
       toggleUnits: () => setUnits(units === "metric" ? "imperial" : "metric"),
     }),
-    [place, recents, units],
+    [place, recents, favorites, units],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
