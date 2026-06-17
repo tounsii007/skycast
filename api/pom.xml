@@ -8,7 +8,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.5</version>
+        <version>4.1.0</version>
     </parent>
 
     <groupId>com.skycast</groupId>
@@ -31,21 +31,21 @@
 
         <!-- springdoc 2.8.x is the line that targets Spring Boot 3.5. Do NOT
              jump to 3.x (that targets Boot 4 and drags Boot-4 web jars in). -->
-        <springdoc.version>2.8.9</springdoc.version>
+        <springdoc.version>3.0.3</springdoc.version>
         <!-- Lombok 1.18.40+ carries the Java 24-26 stability fixes. -->
         <lombok.version>1.18.46</lombok.version>
         <!-- Resilience4j: retry + circuit breaker on upstream calls. NOT managed by the
              Spring Boot BOM, so the version is pinned here. 2.3.x targets Spring Boot 3.x. -->
-        <resilience4j.version>2.3.0</resilience4j.version>
+        <resilience4j.version>2.4.0</resilience4j.version>
         <!-- Bucket4j: per-IP token-bucket rate limiting on the public read API. The
              jdk17-core artifact is the JDK 17+ baseline build of the 8.x line; it is NOT
              BOM-managed, so the version is pinned here. -->
-        <bucket4j.version>8.15.0</bucket4j.version>
+        <bucket4j.version>8.19.0</bucket4j.version>
         <!-- JaCoCo: backend line/branch coverage. Pinned here because it is NOT BOM-managed.
              0.8.14 carries the ASM that parses class-file v70 (JDK 26) bytecode — the agent
              reads JDK runtime classes at load time, so an older ASM (0.8.13) blows up with
              "Unsupported class file major version 70" during the surefire fork. -->
-        <jacoco.version>0.8.14</jacoco.version>
+        <jacoco.version>0.8.15</jacoco.version>
     </properties>
 
     <dependencies>
@@ -53,6 +53,14 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Spring Boot 4 modularized RestClient support out of starter-web into its own
+             starter. We build/customize RestClient (HttpClientConfig#RestClientCustomizer),
+             so the restclient infrastructure module must be on the classpath explicitly. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-restclient</artifactId>
         </dependency>
 
         <!-- Apache HttpClient 5: pooled, blocking-socket HTTP client. Spring Boot
@@ -89,8 +97,8 @@
 
         <!-- Resilience4j: @Retry + @CircuitBreaker on the upstream client calls so a
              transient blip is retried and a downed provider fails fast instead of
-             tying up the HttpClient pool. Needs spring-boot-starter-aop for its
-             annotation aspects; resilience4j-micrometer wires breaker/retry metrics
+             tying up the HttpClient pool. Needs spring-boot-starter-aspectj for its
+             annotation aspects (Boot 4 renamed the old starter-aop); resilience4j-micrometer wires breaker/retry metrics
              into the existing actuator surface. -->
         <dependency>
             <groupId>io.github.resilience4j</groupId>
@@ -102,9 +110,11 @@
             <artifactId>resilience4j-micrometer</artifactId>
             <version>${resilience4j.version}</version>
         </dependency>
+        <!-- Spring Boot 4 modularized the old `spring-boot-starter-aop`; the
+             Spring AOP + AspectJ weaving support now ships in `spring-boot-starter-aspectj`. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-aop</artifactId>
+            <artifactId>spring-boot-starter-aspectj</artifactId>
         </dependency>
 
         <!-- Bucket4j: in-memory per-IP token buckets behind a OncePerRequestFilter on /api/v1/**.
@@ -136,6 +146,15 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Spring Boot 4 split the web-MVC test slice (@WebMvcTest + MockMvc auto-config)
+             out of the umbrella starter-test into its own starter. The controller slice
+             tests need it explicitly. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>
