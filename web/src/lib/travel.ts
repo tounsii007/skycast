@@ -256,6 +256,22 @@ export function briefWarning(b: CurrentBrief): BriefWarn | null {
   return null;
 }
 
+/** A sortable severity magnitude for the live "Warnungen" category: 0 when there
+ *  is nothing to warn about, otherwise the severity band (×1000) plus a finer
+ *  intra-band gradient (wind / heat / cold / precip extremes) so the most
+ *  dangerous cities rank first. Higher = more severe. */
+export function warningScore(b: CurrentBrief): number {
+  const w = briefWarning(b);
+  if (!w) return 0;
+  let s = w.sev * 1000;
+  s += Math.max(0, b.windSpeed); // windier = worse
+  s += Math.max(0, b.tempMax - 30) * 3; // hotter extreme
+  s += Math.max(0, -b.apparentTemperature) * 3; // colder extreme (feels-like below 0)
+  s += b.precipProbMax * 0.2; // wetter = worse
+  if (weatherKind(b.weatherCode) === "thunder") s += 50; // storms top the band
+  return s;
+}
+
 /* ---------------------------- World-Cup editions -------------------------- */
 
 // Every FIFA World Cup edition (incl. the awarded future ones). Restricting to

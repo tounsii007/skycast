@@ -1320,6 +1320,7 @@ export const PARTY: Destination[] = [
   { name: "Ho Chi Minh City", country: "Vietnam", countryCode: "VN", lat: 10.82, lon: 106.63, blurb: "Bui Vien street bars" },
   { name: "Naples", country: "Italy", countryCode: "IT", lat: 40.85, lon: 14.27, blurb: "Gritty southern energy" },
   { name: "Tijuana", country: "Mexico", countryCode: "MX", lat: 32.51, lon: -117.04, blurb: "Border party nights" },
+  { name: "Hammamet", country: "Tunisia", countryCode: "TN", lat: 36.4, lon: 10.6167, blurb: "Tunisian beach-resort nightlife" },
 ];
 
 // Famous islands & island cities worldwide — ranked by current weather.
@@ -1371,4 +1372,5 @@ export const ISLANDS: Destination[] = [
   { name: "Castries", country: "Saint Lucia", countryCode: "LC", lat: 14.01, lon: -60.99, blurb: "Piton island capital" },
   { name: "Puerto Ayora", country: "Ecuador", countryCode: "EC", lat: -0.74, lon: -90.31, blurb: "Galápagos island town" },
   { name: "Praia", country: "Cape Verde", countryCode: "CV", lat: 14.93, lon: -23.51, blurb: "Atlantic island capital" },
+  { name: "Djerba", country: "Tunisia", countryCode: "TN", lat: 33.8076, lon: 10.8451, blurb: "Tunisian Mediterranean island" },
 ];

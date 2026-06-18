@@ -18,26 +18,77 @@ import {
   scoreLabel,
   skiScoreWith,
   skiSeasonActive,
+  warningScore,
   worldCupEditions,
   worldCupYears,
   type ScoreResult,
   type TravelRegion,
 } from "@/lib/travel";
+import type { CurrentBrief } from "@/lib/open-meteo";
+import type { GeoPlace } from "@/lib/types";
 import { ACCENTS } from "@/lib/colors";
-import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, tempColor } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
+import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 
-type Cat = "nearby" | "cities" | "middleEast" | "africa" | "asia" | "hottest" | "coldest" | "party" | "beaches" | "islands" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
+type Cat = "nearby" | "cities" | "middleEast" | "africa" | "asia" | "hottest" | "coldest" | "warnings" | "party" | "beaches" | "islands" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
 
 // Pool for the "Nearby" tab — all city-like destinations (deduped by name in
 // nearestDestinations). Activity-specific lists (beaches/ski/worldcup/industrial)
 // are excluded so "nearby" stays "cities near you".
 const NEARBY_POOL: Destination[] = [...CITIES, ...MOUNTAINS, ...HISTORIC, ...LAKE];
+
+// Live "weather-driven" pool for the dynamic categories (Hottest / Coldest /
+// Warnings). These must reflect CURRENT conditions across a broad, globally
+// distributed set — never a hand-frozen "these are the hot cities" list — so they
+// rank this pool by live weather (briefs are ≤60s fresh) and surface the top
+// results. Deduped by name and capped under the /api/briefs batch limit (400) so
+// the whole pool still costs a single request.
+const DYNAMIC_POOL: Destination[] = (() => {
+  const seen = new Set<string>();
+  const out: Destination[] = [];
+  for (const d of [
+    ...HOTTEST, ...COLDEST, ...MIDDLE_EAST, ...AFRICA, ...ASIA, ...CITIES,
+    ...BEACHES, ...ISLANDS, ...PARTY, ...MOUNTAINS, ...HISTORIC, ...LAKE,
+  ]) {
+    if (seen.has(d.name)) continue;
+    seen.add(d.name);
+    out.push(d);
+  }
+  return out.slice(0, 360);
+})();
+
+/** A GeoPlace for a travel destination (favorites / set-as-location). */
+function geoFrom(dest: Destination, timezone: string): GeoPlace {
+  return {
+    id: destinationId(dest.name, dest.lat, dest.lon),
+    name: dest.name,
+    latitude: dest.lat,
+    longitude: dest.lon,
+    country: dest.country,
+    countryCode: dest.countryCode,
+    timezone: timezone || "auto",
+  };
+}
+
+/** i18n key for the Hottest/Coldest temperature badge label, so the badge reads
+ *  as a heat/cold rating that matches the temperature sort. */
+function tempBadgeKey(tempC: number, cat: Cat): string {
+  if (cat === "coldest") {
+    if (tempC <= 0) return "factor.cold";
+    if (tempC <= 8) return "factor.cool";
+    return "factor.mild";
+  }
+  if (tempC >= 35) return "factor.hot";
+  if (tempC >= 25) return "factor.warm";
+  if (tempC >= 15) return "factor.mild";
+  return "factor.cool";
+}
 
 // Region filter options (continents + the Arab-world overlay). "worldwide" is the
 // default no-op filter and is always present. Applied to every category EXCEPT
@@ -92,10 +143,19 @@ interface CatDef {
   labelKey: string;
   icon: typeof Building2;
   list: Destination[];
-  score: (b: import("@/lib/open-meteo").CurrentBrief) => ScoreResult;
+  score: (b: CurrentBrief) => ScoreResult;
   /** Optional override of the SORT order (default: by `score` desc). Used by the
    *  hottest/coldest tabs to rank by live temperature instead of comfort. */
-  sortKey?: (b: import("@/lib/open-meteo").CurrentBrief) => number;
+  sortKey?: (b: CurrentBrief) => number;
+  /** Show a temperature rating badge (value + hot/cold label, temp-coloured)
+   *  instead of the comfort score, so the badge matches the temperature sort. */
+  tempBadge?: boolean;
+  /** Show a warning-severity badge instead of the comfort score (Warnings tab). */
+  warnBadge?: boolean;
+  /** Keep only briefs matching this predicate (Warnings tab → only warned cities). */
+  filter?: (b: CurrentBrief) => boolean;
+  /** Cap displayed cards — dynamic pools rank a broad set and show the top N. */
+  limit?: number;
 }
 
 const CATS: CatDef[] = [
@@ -103,8 +163,9 @@ const CATS: CatDef[] = [
   { key: "middleEast", labelKey: "travel.middleEast", icon: Sun, list: MIDDLE_EAST, score: comfortScoreWith },
   { key: "africa", labelKey: "travel.africa", icon: Compass, list: AFRICA, score: comfortScoreWith },
   { key: "asia", labelKey: "travel.asia", icon: Globe, list: ASIA, score: comfortScoreWith },
-  { key: "hottest", labelKey: "travel.hottest", icon: Flame, list: HOTTEST, score: comfortScoreWith, sortKey: (b) => b.temperature },
-  { key: "coldest", labelKey: "travel.coldest", icon: Snowflake, list: COLDEST, score: comfortScoreWith, sortKey: (b) => -b.temperature },
+  { key: "hottest", labelKey: "travel.hottest", icon: Flame, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: (b) => b.temperature, tempBadge: true, limit: 36 },
+  { key: "coldest", labelKey: "travel.coldest", icon: Snowflake, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: (b) => -b.temperature, tempBadge: true, limit: 36 },
+  { key: "warnings", labelKey: "travel.warnings", icon: AlertTriangle, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: warningScore, filter: (b) => briefWarning(b) !== null, warnBadge: true, limit: 48 },
   { key: "party", labelKey: "travel.party", icon: PartyPopper, list: PARTY, score: comfortScoreWith },
   { key: "beaches", labelKey: "travel.beaches", icon: Umbrella, list: BEACHES, score: beachScoreWith },
   { key: "islands", labelKey: "travel.islands", icon: Palmtree, list: ISLANDS, score: comfortScoreWith },
@@ -117,7 +178,7 @@ const CATS: CatDef[] = [
 ];
 
 export function TravelExplorer() {
-  const { units, setPlace, place } = useLocation();
+  const { units, setPlace, place, toggleFavorite, isFavorite } = useLocation();
   const { t, tag, code } = useLocale();
   const router = useRouter();
   const [cat, setCat] = useState<Cat>("nearby");
@@ -219,11 +280,18 @@ export function TravelExplorer() {
   // wiring to the panel below.
   const tabItems = cats.map((c) => ({ key: c.key, label: t(c.labelKey), icon: c.icon }));
 
-  const ranked = [...data]
-    .map((d) => ({ ...d, result: active.score(d.brief) }))
-    .sort((a, b) =>
+  // Rank: score every brief, optionally keep only those matching the category
+  // filter (Warnings → only warned cities), sort by the category metric, and cap
+  // to `limit` for the broad dynamic pools (Hottest/Coldest/Warnings).
+  const ranked = (() => {
+    let rows = data.map((d) => ({ ...d, result: active.score(d.brief) }));
+    if (active.filter) rows = rows.filter((r) => active.filter!(r.brief));
+    rows.sort((a, b) =>
       active.sortKey ? active.sortKey(b.brief) - active.sortKey(a.brief) : b.result.score - a.result.score,
     );
+    if (active.limit) rows = rows.slice(0, active.limit);
+    return rows;
+  })();
 
   return (
     <div>
@@ -322,7 +390,7 @@ export function TravelExplorer() {
           Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-3xl glass" />)
         ) : ranked.length === 0 ? (
           <div className="col-span-full grid place-items-center py-12 text-center text-sm text-ink-dim">
-            {t("travel.noResults")}
+            {t(active.warnBadge ? "travel.noWarnings" : "travel.noResults")}
           </div>
         ) : (
           ranked.map((r, i) => {
@@ -330,39 +398,32 @@ export function TravelExplorer() {
               const rationale = r.result.factors.map((f) => t(f)).join(" · ");
               const warn = briefWarning(r.brief);
               const warnColor = warn && warn.sev >= 2 ? ACCENTS.bad : ACCENTS.mod;
+              const gp = geoFrom(r.dest, r.brief.timezone);
+              const fav = isFavorite(gp.id);
               return (
-                <motion.button
+                <motion.div
                   key={r.dest.name}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: Math.min(i * 0.03, 0.3) }}
-                  onClick={() => {
-                    setPlace({
-                      id: destinationId(r.dest.name, r.dest.lat, r.dest.lon),
-                      name: r.dest.name,
-                      latitude: r.dest.lat,
-                      longitude: r.dest.lon,
-                      country: r.dest.country,
-                      countryCode: r.dest.countryCode,
-                      timezone: r.brief.timezone || "auto",
-                    });
-                    router.push("/");
-                  }}
-                  className="group relative cursor-pointer overflow-hidden rounded-3xl glass p-5 text-start transition hover:glass-strong hover:ring-1 hover:ring-brand/30"
+                  className="group relative overflow-hidden rounded-3xl glass transition hover:glass-strong hover:ring-1 hover:ring-brand/30"
                 >
-                  {i === 0 && (
-                    <span className="absolute end-4 top-4 rounded-full bg-good/15 px-2 py-0.5 text-[10px] font-semibold text-good">
-                      {t("travel.topPick")}
-                    </span>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPlace(gp);
+                      router.push("/");
+                    }}
+                    className="block w-full cursor-pointer p-5 text-start"
+                  >
                   <div className="flex items-center gap-3">
                     <Flag code={r.dest.countryCode} className="text-2xl" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <span className="truncate font-semibold text-ink">{localizedCity(r.dest.name, code)}</span>
-                        {/* Weather warning — inline next to the name so it never
-                            overlaps the top-pick badge or the header. */}
-                        {warn && (
+                        {/* Weather warning — inline next to the name. Hidden on the
+                            Warnings tab, where the severity badge already says it. */}
+                        {warn && !active.warnBadge && (
                           <span
                             className="inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
                             style={{ background: `${warnColor}22`, color: warnColor }}
@@ -394,9 +455,33 @@ export function TravelExplorer() {
                         <div className="mt-0.5 text-[11px] text-ink-dim">{rationale}</div>
                       )}
                     </div>
+                    {/* Right-hand rating badge. Comfort score by default; on the
+                        Hottest/Coldest tabs it shows a temperature rating (matching
+                        the live-temperature sort), and on Warnings the severity. */}
                     <div className="text-end">
-                      <div className="text-2xl font-semibold" style={{ color: sl.color }}>{fmtNum(r.result.score, tag)}</div>
-                      <div className="text-xs" style={{ color: sl.color }}>{t(sl.label)}</div>
+                      {active.tempBadge ? (
+                        <>
+                          <div className="text-2xl font-semibold" style={{ color: tempColor(r.brief.temperature) }}>
+                            {fmtTemp(r.brief.temperature, units, true, tag)}
+                          </div>
+                          <div className="text-xs" style={{ color: tempColor(r.brief.temperature) }}>
+                            {t(tempBadgeKey(r.brief.temperature, active.key))}
+                          </div>
+                        </>
+                      ) : active.warnBadge && warn ? (
+                        <>
+                          <div className="flex items-center justify-end gap-1 text-base font-semibold" style={{ color: warnColor }}>
+                            <AlertTriangle className="size-4" aria-hidden="true" />
+                            {t(warn.sev >= 2 ? "warn.critical" : "warn.moderate")}
+                          </div>
+                          <div className="text-xs" style={{ color: warnColor }}>{t("travel.warning")}</div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="text-2xl font-semibold" style={{ color: sl.color }}>{fmtNum(r.result.score, tag)}</div>
+                          <div className="text-xs" style={{ color: sl.color }}>{t(sl.label)}</div>
+                        </>
+                      )}
                     </div>
                   </div>
 
@@ -405,7 +490,25 @@ export function TravelExplorer() {
                     <span className="flex items-center gap-1"><Wind className="size-3" />{fmtSpeed(r.brief.windSpeed, units, tag)} {units === "imperial" ? "mph" : "km/h"}</span>
                     {r.dest.blurb && <span className="ms-auto truncate italic">{r.dest.blurb}</span>}
                   </div>
-                </motion.button>
+                  </button>
+
+                  {/* Favorite star — sibling of the navigation button (no nested
+                      buttons), stops propagation so starring never navigates. */}
+                  <FavoriteStar
+                    active={fav}
+                    label={fav ? t("act.removeFavorite") : t("act.addFavorite")}
+                    onToggle={(e) => {
+                      e.stopPropagation();
+                      toggleFavorite(gp);
+                    }}
+                    className="absolute end-3 top-3 size-8"
+                  />
+                  {i === 0 && (
+                    <span className="pointer-events-none absolute end-12 top-3.5 rounded-full bg-good/15 px-2 py-0.5 text-[10px] font-semibold text-good">
+                      {t("travel.topPick")}
+                    </span>
+                  )}
+                </motion.div>
               );
             })
         )}
