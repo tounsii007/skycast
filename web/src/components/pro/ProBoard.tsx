@@ -406,11 +406,21 @@ export function ProBoard() {
 // hover (the GlassCard is the positioned `group` ancestor).
 function CardGlow({ color }: { color: string }) {
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute -right-12 -top-12 size-28 rounded-full opacity-50 blur-2xl transition-opacity duration-300 group-hover:opacity-90"
-      style={{ background: `radial-gradient(circle, ${color}55, transparent 70%)` }}
-    />
+    <>
+      {/* Brighter corner glow (top-right, behind the icon chip). */}
+      <div
+        aria-hidden
+        className="animate-glow-drift pointer-events-none absolute -right-12 -top-12 size-28 rounded-full opacity-50 blur-2xl transition-opacity duration-300 group-hover:opacity-90"
+        style={{ background: `radial-gradient(circle, ${color}55, transparent 70%)` }}
+      />
+      {/* Faint counter-drifting blob (bottom-left) — together they make a slow,
+          living aurora behind the card content. */}
+      <div
+        aria-hidden
+        className="animate-glow-drift-alt pointer-events-none absolute -bottom-16 -left-14 size-32 rounded-full opacity-25 blur-3xl transition-opacity duration-300 group-hover:opacity-40"
+        style={{ background: `radial-gradient(circle, ${color}33, transparent 70%)` }}
+      />
+    </>
   );
 }
 
