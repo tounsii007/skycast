@@ -7,12 +7,22 @@
 // shared <ErrorState>; it is intentionally tiny, self-contained, and dependency
 // -free with inline styles and a short English message.
 
+import { useEffect } from "react";
+
 export default function GlobalError({
+  error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  // error.tsx logs render errors, but a crash in the root layout/template lands
+  // HERE instead — so this boundary must do its own logging or those top-level
+  // failures would surface the card yet leave nothing in the client logs.
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
   return (
     <html lang="en">
       <body
@@ -37,6 +47,7 @@ export default function GlobalError({
             The app hit an unexpected error. Please reload to try again.
           </p>
           <button
+            type="button"
             onClick={() => reset()}
             style={{
               cursor: "pointer",
@@ -51,6 +62,13 @@ export default function GlobalError({
           >
             Reload
           </button>
+          {error.digest ? (
+            // A crash here often means the page can't recover by reset alone;
+            // the digest links to the server log so a user can quote it to support.
+            <p style={{ fontSize: "0.75rem", color: "#64748b", margin: "1.25rem 0 0" }}>
+              Error ID: <code style={{ fontFamily: "ui-monospace, monospace" }}>{error.digest}</code>
+            </p>
+          ) : null}
         </div>
       </body>
     </html>
