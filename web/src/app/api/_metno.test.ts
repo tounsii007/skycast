@@ -2,8 +2,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   SYMBOL_TO_WMO,
   baseSymbol,
+  estimateOffsetHours,
   fetchMetNoForecast,
   mapMetNoToOpenMeteo,
+  offsetLabel,
   symbolToWmo,
 } from "./_metno";
 
@@ -85,6 +87,40 @@ function fixture() {
     },
   };
 }
+
+describe("offsetLabel (Intl-safe fallback zone)", () => {
+  // The whole point: every label this produces must be accepted by
+  // Intl.DateTimeFormat. A "UTC+01:00" string throws RangeError and used to
+  // crash every dashboard time-format when the met.no fallback was active.
+  it("returns a zone Intl.DateTimeFormat accepts for the whole [-12,14] range", () => {
+    for (let h = -12; h <= 14; h++) {
+      const zone = offsetLabel(h);
+      expect(() => new Intl.DateTimeFormat("en", { timeZone: zone }).format(new Date())).not.toThrow();
+    }
+  });
+
+  it("maps 0 to UTC and uses inverted POSIX signs (UTC+1 → Etc/GMT-1)", () => {
+    expect(offsetLabel(0)).toBe("UTC");
+    expect(offsetLabel(1)).toBe("Etc/GMT-1");
+    expect(offsetLabel(-5)).toBe("Etc/GMT+5");
+    expect(offsetLabel(14)).toBe("Etc/GMT-14");
+  });
+
+  it("represents the intended offset: a UTC noon reads as local noon+offset", () => {
+    const noonUtc = new Date("2026-06-18T12:00:00Z");
+    const hourIn = (zone: string) =>
+      new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", hour12: false }).format(noonUtc);
+    expect(hourIn(offsetLabel(1))).toBe("13"); // UTC+1
+    expect(hourIn(offsetLabel(-5))).toBe("07"); // UTC-5
+  });
+
+  it("is exercised end-to-end: the mapper's longitude fallback yields an Intl-safe timezone", () => {
+    // estimateOffsetHours(15°) ≈ +1h → the produced forecast timezone must format cleanly.
+    expect(estimateOffsetHours(15)).toBe(1);
+    const tz = offsetLabel(estimateOffsetHours(15));
+    expect(() => new Intl.DateTimeFormat("en", { timeZone: tz }).format(new Date())).not.toThrow();
+  });
+});
 
 describe("symbolToWmo / baseSymbol", () => {
   it("strips the day/night/polartwilight suffix", () => {

@@ -203,13 +203,19 @@ export function estimateOffsetHours(lon: number): number {
   return Math.max(-12, Math.min(14, Math.round(lon / 15)));
 }
 
-/** Render a whole-hour UTC offset as a fixed-offset zone label, e.g.
- *  9 → "UTC+09:00", -5 → "UTC-05:00", 0 → "UTC". */
-function offsetLabel(offsetHours: number): string {
+/** Render a whole-hour UTC offset as a zone that `Intl.DateTimeFormat` actually
+ *  accepts. A "UTC+01:00"-style label is NOT a valid Intl time zone and throws
+ *  `RangeError: Invalid time zone specified` — which previously crashed every
+ *  dashboard card that formats a time whenever this met.no fallback was active.
+ *  The POSIX `Etc/GMT±N` zones are valid and represent fixed offsets, but their
+ *  SIGN IS INVERTED relative to UTC (Etc/GMT-1 is UTC+1). Our offsets are whole
+ *  hours clamped to [-12, +14], which map exactly onto the valid Etc/GMT[+12..-14]
+ *  range. 0 → "UTC". */
+export function offsetLabel(offsetHours: number): string {
   if (!offsetHours) return "UTC";
-  const sign = offsetHours > 0 ? "+" : "-";
-  const hh = String(Math.abs(offsetHours)).padStart(2, "0");
-  return `UTC${sign}${hh}:00`;
+  // POSIX/Etc sign is the reverse of the UTC offset: UTC+1 → "Etc/GMT-1".
+  const sign = offsetHours > 0 ? "-" : "+";
+  return `Etc/GMT${sign}${Math.abs(offsetHours)}`;
 }
 
 /** Local calendar day (YYYY-MM-DD) of an ISO instant shifted by a fixed UTC
