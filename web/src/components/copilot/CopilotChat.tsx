@@ -43,6 +43,46 @@ const PROMPT_KEYS = [
   "prompt.laundry",
   "prompt.stargaze",
   "prompt.commute",
+  "prompt.goldenHour",
+  "prompt.thunderEve",
+  "prompt.pressureTrend",
+  "prompt.blackIce",
+  "prompt.groundFrost",
+  "prompt.feelsLike",
+  "prompt.windShift",
+  "prompt.visDrive",
+  "prompt.bbq",
+  "prompt.jacket",
+  "prompt.clearUp",
+  "prompt.muggy",
+  "prompt.weekTrend",
+  "prompt.severeWarn",
+  "prompt.drone",
+  "prompt.sunTimes",
+  "prompt.tempCurve",
+  "prompt.outdoorSport",
+  "prompt.morningFog",
+  "prompt.mountainWind",
+  "prompt.kidsSun",
+  "prompt.pollen",
+  "prompt.rainTiming",
+  "prompt.nightCold",
+  "prompt.cityWalk",
+  "prompt.snowLine",
+  "prompt.gusts",
+  "prompt.bestDay",
+  "prompt.picnic",
+  "prompt.waterTemp",
+  "prompt.dewPoint",
+  "prompt.heatWarn",
+  "prompt.airOut",
+  "prompt.golf",
+  "prompt.photoLight",
+  "prompt.allergy",
+  "prompt.cloudCover",
+  "prompt.weekendOutlook",
+  "prompt.drying",
+  "prompt.inversion",
 ];
 
 // Coarse touch detection — used to skip mount-focus on touch devices (where it
@@ -250,8 +290,9 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     if (k === "prompt.rain" && !rainSoon) return false;
     // Season-sensitive prompts: drop the ones that don't fit the conditions so a
     // beach question never shows in a frost and vice-versa.
-    if (k === "prompt.frost" && (!forecast || (forecast.daily[0]?.tempMin ?? 99) > 4)) return false;
+    if ((k === "prompt.frost" || k === "prompt.groundFrost" || k === "prompt.snowLine") && (!forecast || (forecast.daily[0]?.tempMin ?? 99) > 4)) return false;
     if (k === "prompt.beach" && (!forecast || (forecast.daily[0]?.tempMax ?? 0) < 20)) return false;
+    if (k === "prompt.heatWarn" && (!forecast || (forecast.daily[0]?.tempMax ?? 0) < 28)) return false;
     return true;
   });
 
