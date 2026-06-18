@@ -43,6 +43,31 @@ describe("scale labels stay distinct per locale (EXTRA dict)", () => {
   }
 });
 
+// deriveAlerts (alerts.ts) can surface SEVERAL hazards at once in the same list,
+// so each hazard's title must be distinguishable from the others. German wind vs
+// storm both rendered "Sturmwarnung", and Ukrainian wind vs storm both
+// "Попередження", before review — a user couldn't tell which hazard was active.
+describe("alert titles stay distinct per locale (EXTRA dict)", () => {
+  const ALERT_TITLES = [
+    "alert.storm.t", "alert.flood.t", "alert.wind.t",
+    "alert.heat.t", "alert.cold.t", "alert.uv.t", "alert.air.t",
+  ];
+  it("every hazard title differs from the others in each locale", () => {
+    const collisions: string[] = [];
+    for (const loc of Object.keys(EXTRA)) {
+      const seen = new Map<string, string>();
+      for (const k of ALERT_TITLES) {
+        const v = EXTRA[loc]?.[k];
+        if (!v) continue;
+        const key = norm(v);
+        if (seen.has(key)) collisions.push(`${loc}: ${seen.get(key)} & ${k} both = "${v}"`);
+        else seen.set(key, k);
+      }
+    }
+    expect(collisions, collisions.join("\n")).toEqual([]);
+  });
+});
+
 // The kind-level UV/AQI band arrays are a parallel scale (units.ts maps an index
 // into them). Adjacent — indeed any — duplicate band names within a locale make
 // two air-quality / UV bands indistinguishable.
