@@ -11,6 +11,13 @@ const GROUPS: Record<string, string[]> = {
   uv: ["pro.uv.low", "pro.uv.moderate", "pro.uv.high", "pro.uv.veryHigh", "pro.uv.extreme"],
   uvSpf: ["pro.uv.spfNone", "pro.uv.spfMid", "pro.uv.spfHigh", "pro.uv.spfNight"],
   storm: ["pro.storm.low", "pro.storm.moderate", "pro.storm.high", "pro.storm.severe"],
+  // ProBoard renders TWO separate 3-rung intensity scales that share the top two
+  // rungs (ProBoard.tsx:444-445): solar yield uses strong/moderate/weak, wind CF
+  // uses strong/moderate/light. Each scale must be internally distinct, but
+  // `weak` and `light` never co-occur — so a locale that renders both as one word
+  // (German "schwach") is correct and must NOT be forced apart.
+  levelSolar: ["pro.lvl.strong", "pro.lvl.moderate", "pro.lvl.weak"],
+  levelWind: ["pro.lvl.strong", "pro.lvl.moderate", "pro.lvl.light"],
 };
 
 const norm = (s: string) => s.trim().toLowerCase();
