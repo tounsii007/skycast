@@ -53,9 +53,14 @@ export function Gauge({
       <svg
         width={size}
         height={size}
-        className="-rotate-[0deg]"
-        role="img"
+        // A gauge is a meter, not an image: expose the value as a machine-readable
+        // range so assistive tech announces "<name> <label>, N of MAX", and live
+        // value changes are conveyed as such.
+        role="meter"
         aria-label={ariaLabel || undefined}
+        aria-valuenow={Math.round(value)}
+        aria-valuemin={0}
+        aria-valuemax={max}
       >
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
