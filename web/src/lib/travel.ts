@@ -255,3 +255,32 @@ export function briefWarning(b: CurrentBrief): BriefWarn | null {
   if (b.apparentTemperature <= -8) return { sev: 1 };
   return null;
 }
+
+/* ---------------------------- World-Cup editions -------------------------- */
+
+// Every FIFA World Cup edition (incl. the awarded future ones). Restricting to
+// these keeps a stray 4-digit number in a blurb (a stadium opening year, etc.)
+// from showing up as a bogus "edition" in the year filter.
+const WORLD_CUP_YEARS = new Set([
+  1930, 1934, 1938, 1950, 1954, 1958, 1962, 1966, 1970, 1974, 1978, 1982, 1986,
+  1990, 1994, 1998, 2002, 2006, 2010, 2014, 2018, 2022, 2026, 2030, 2034,
+]);
+
+/** Extract the World-Cup edition year(s) encoded in a WORLDCUP destination's
+ *  blurb (e.g. "1994 & 2026" → [1994, 2026]; "2014 host" → [2014]). Only real
+ *  World-Cup years are returned. */
+export function worldCupYears(blurb: string): number[] {
+  const out: number[] = [];
+  for (const m of blurb.match(/\b(?:19|20)\d{2}\b/g) ?? []) {
+    const y = Number(m);
+    if (WORLD_CUP_YEARS.has(y) && !out.includes(y)) out.push(y);
+  }
+  return out;
+}
+
+/** All distinct World-Cup years present across a destination list, newest first. */
+export function worldCupEditions(list: Destination[]): number[] {
+  const set = new Set<number>();
+  for (const d of list) for (const y of worldCupYears(d.blurb ?? "")) set.add(y);
+  return [...set].sort((a, b) => b - a);
+}

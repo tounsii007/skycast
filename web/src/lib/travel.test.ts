@@ -12,6 +12,8 @@ import {
   distanceKm,
   nearestDestinations,
   briefWarning,
+  worldCupYears,
+  worldCupEditions,
   TRAVEL_ID_BASE,
 } from "@/lib/travel";
 import type { CurrentBrief } from "@/lib/open-meteo";
@@ -248,5 +250,39 @@ describe("briefWarning", () => {
   it("returns null for a calm, mild day", () => {
     expect(briefWarning(brief())).toBeNull();
     expect(briefWarning(brief({ weatherCode: 1, windSpeed: 12, tempMax: 26 }))).toBeNull();
+  });
+});
+
+describe("worldCupYears / worldCupEditions", () => {
+  it("extracts a single year from a blurb", () => {
+    expect(worldCupYears("2026 final venue")).toEqual([2026]);
+    expect(worldCupYears("1990 final (Olimpico)")).toEqual([1990]);
+    expect(worldCupYears("1930 first final (Centenario)")).toEqual([1930]);
+  });
+
+  it("extracts multiple years and de-duplicates", () => {
+    expect(worldCupYears("1994 & 2026")).toEqual([1994, 2026]);
+    expect(worldCupYears("1970 & 1986 host")).toEqual([1970, 1986]);
+    expect(worldCupYears("2002 2002 dome")).toEqual([2002]);
+  });
+
+  it("returns [] when no year is present", () => {
+    expect(worldCupYears("just a stadium")).toEqual([]);
+    expect(worldCupYears("")).toEqual([]);
+  });
+
+  it("ignores stray 4-digit numbers that aren't World-Cup years", () => {
+    expect(worldCupYears("stadium opened 2008")).toEqual([]);
+    expect(worldCupYears("2026 venue, renovated 2019")).toEqual([2026]);
+  });
+
+  it("collects all distinct editions across a list, newest first", () => {
+    const list = [
+      { name: "A", country: "x", countryCode: "XX", lat: 0, lon: 0, blurb: "2026 host" },
+      { name: "B", country: "x", countryCode: "XX", lat: 0, lon: 0, blurb: "1994 & 2026" },
+      { name: "C", country: "x", countryCode: "XX", lat: 0, lon: 0, blurb: "1966 final" },
+      { name: "D", country: "x", countryCode: "XX", lat: 0, lon: 0, blurb: "no year" },
+    ];
+    expect(worldCupEditions(list)).toEqual([2026, 1994, 1966]);
   });
 });

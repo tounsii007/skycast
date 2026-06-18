@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { AlertTriangle, Building2, Clock, Droplets, Factory, Landmark, MapPin, Mountain, Snowflake, Trophy, Umbrella, Wind } from "lucide-react";
+import { AlertTriangle, Building2, Clock, Compass, Droplets, Factory, Globe, Landmark, MapPin, Mountain, Snowflake, Sun, Trophy, Umbrella, Wind } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { BEACHES, CITIES, HISTORIC, INDUSTRIAL, LAKE, MOUNTAINS, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
+import { AFRICA, ASIA, BEACHES, CITIES, HISTORIC, INDUSTRIAL, LAKE, MIDDLE_EAST, MOUNTAINS, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
 import {
   beachScoreWith,
   briefWarning,
@@ -17,18 +17,20 @@ import {
   scoreLabel,
   skiScoreWith,
   skiSeasonActive,
+  worldCupEditions,
+  worldCupYears,
   type ScoreResult,
 } from "@/lib/travel";
 import { ACCENTS } from "@/lib/colors";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 
-type Cat = "nearby" | "cities" | "beaches" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
+type Cat = "nearby" | "cities" | "middleEast" | "africa" | "asia" | "beaches" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
 
 // Pool for the "Nearby" tab — all city-like destinations (deduped by name in
 // nearestDestinations). Activity-specific lists (beaches/ski/worldcup/industrial)
@@ -75,6 +77,9 @@ interface CatDef {
 
 const CATS: CatDef[] = [
   { key: "cities", labelKey: "travel.cities", icon: Building2, list: CITIES, score: comfortScoreWith },
+  { key: "middleEast", labelKey: "travel.middleEast", icon: Sun, list: MIDDLE_EAST, score: comfortScoreWith },
+  { key: "africa", labelKey: "travel.africa", icon: Compass, list: AFRICA, score: comfortScoreWith },
+  { key: "asia", labelKey: "travel.asia", icon: Globe, list: ASIA, score: comfortScoreWith },
   { key: "beaches", labelKey: "travel.beaches", icon: Umbrella, list: BEACHES, score: beachScoreWith },
   { key: "ski", labelKey: "travel.ski", icon: Snowflake, list: SKI, score: skiScoreWith },
   { key: "mountains", labelKey: "travel.mountains", icon: Mountain, list: MOUNTAINS, score: comfortScoreWith },
@@ -145,7 +150,16 @@ export function TravelExplorer() {
   }, [cat, skiHemisphere]);
 
   const active = cats.find((c) => c.key === cat) ?? cats[0];
-  const { data, loading } = useDestinationBriefs(active.list);
+
+  // World-Cup year sub-filter: when the WM-Städte tab is open, a year picker
+  // (default the most recent edition, 2026) narrows the hosts to that edition.
+  const isWorldcup = active.key === "worldcup";
+  const wcEditions = useMemo(() => worldCupEditions(WORLDCUP), []);
+  const [wcYear, setWcYear] = useState<number>(() => wcEditions[0] ?? 2026);
+  const list = isWorldcup
+    ? WORLDCUP.filter((d) => worldCupYears(d.blurb ?? "").includes(wcYear))
+    : active.list;
+  const { data, loading } = useDestinationBriefs(list);
 
   // Category tabs — the shared Segmented control owns the roving-tabindex +
   // arrow/Home/End keyboard a11y (added by hand in iteration 7) and the tablist
@@ -169,6 +183,26 @@ export function TravelExplorer() {
         className="mb-4"
       />
 
+      {isWorldcup && (
+        <div className="-mt-1 mb-4 flex flex-wrap gap-1.5" role="group" aria-label={t("travel.worldcup")}>
+          {wcEditions.map((y) => (
+            <button
+              key={y}
+              type="button"
+              onClick={() => setWcYear(y)}
+              aria-pressed={y === wcYear}
+              className={`tnum rounded-full px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
+                y === wcYear
+                  ? "bg-brand/20 text-brand ring-1 ring-brand/40"
+                  : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"
+              }`}
+            >
+              {y}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div
         id="travel-tabpanel"
         role="tabpanel"
@@ -180,6 +214,8 @@ export function TravelExplorer() {
           : ranked.map((r, i) => {
               const sl = scoreLabel(r.result.score);
               const rationale = r.result.factors.map((f) => t(f)).join(" · ");
+              const warn = briefWarning(r.brief);
+              const warnColor = warn && warn.sev >= 2 ? ACCENTS.bad : ACCENTS.mod;
               return (
                 <motion.button
                   key={r.dest.name}
@@ -205,27 +241,25 @@ export function TravelExplorer() {
                       {t("travel.topPick")}
                     </span>
                   )}
-                  {(() => {
-                    // Per-city weather warning, derived from the brief we already
-                    // have (no extra request) — storm / gale / extreme heat·cold.
-                    const w = briefWarning(r.brief);
-                    if (!w) return null;
-                    const c = w.sev >= 2 ? ACCENTS.bad : ACCENTS.mod;
-                    return (
-                      <span
-                        className="absolute start-4 top-4 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                        style={{ background: `${c}22`, color: c }}
-                      >
-                        <AlertTriangle className="size-3" aria-hidden="true" /> {t("travel.warning")}
-                      </span>
-                    );
-                  })()}
                   <div className="flex items-center gap-3">
                     <Flag code={r.dest.countryCode} className="text-2xl" />
-                    <div className="min-w-0">
-                      <div className="font-semibold text-ink">{localizedCity(r.dest.name, code)}</div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="truncate font-semibold text-ink">{localizedCity(r.dest.name, code)}</span>
+                        {/* Weather warning — inline next to the name so it never
+                            overlaps the top-pick badge or the header. */}
+                        {warn && (
+                          <span
+                            className="inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                            style={{ background: `${warnColor}22`, color: warnColor }}
+                            title={t("travel.warning")}
+                          >
+                            <AlertTriangle className="size-3" aria-hidden="true" /> {t("travel.warning")}
+                          </span>
+                        )}
+                      </div>
                       <div className="flex items-center gap-1.5 text-xs text-ink-dim">
-                        <span className="truncate">{r.dest.country}</span>
+                        <span className="truncate">{localizedCountry(r.dest.countryCode, code, r.dest.country)}</span>
                         <span className="opacity-40">·</span>
                         <Clock className="size-3 shrink-0" aria-hidden="true" />
                         <LocalClock timezone={r.brief.timezone} tag={tag} />
