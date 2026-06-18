@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
@@ -32,15 +32,46 @@ export function AlertsCard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [place.id]);
 
+  // Screen-reader announcement for the severe-weather region. We must notify SR
+  // users when an official warning appears or escalates — but NOT re-announce on
+  // every re-render (forecast numbers tick constantly while the same alerts
+  // persist). So we key the announced text off a stable SIGNATURE of the current
+  // alert set (each alert's id + severity) and only refresh it when that changes.
+  const [announce, setAnnounce] = useState("");
+  const prevSig = useRef("");
+
   if (!forecast) {
     return <Skeleton className="h-[200px] rounded-3xl glass" />;
   }
   const alerts = [...official, ...deriveAlerts(forecast, air, code, units)];
 
+  // Signature of the live alert set: id + severity per alert. Changes only when
+  // an alert appears, clears, or escalates (e.g. watch → warning) — NOT when the
+  // underlying forecast numbers tick. We update the announced text + ref during
+  // render (guarded by the ref so it can't loop), the standard "derive from
+  // props without an extra commit" pattern; the assertive live region below then
+  // speaks it exactly once per real change.
+  const sig = alerts.map((a) => `${a.id}:${a.severity}`).join("|");
+  if (sig !== prevSig.current) {
+    prevSig.current = sig;
+    // Announce a concise summary: the "N active alert(s)" count plus the
+    // highest-severity title, all already localized. Empty when all-clear, so
+    // returning to calm doesn't speak — and a later re-appearance announces
+    // again because the signature changed.
+    setAnnounce(
+      alerts.length === 0
+        ? ""
+        : `${t("sec.severe")}: ${pluralFrom(tag, alerts.length, t("lbl.activeAlerts"), (n) => fmtNum(n, tag))} — ${alerts[0].title}`,
+    );
+  }
+
   if (alerts.length === 0) {
     return (
       <GlassCard className="flex h-full flex-col">
         <CardLabel>{t("sec.severe")}</CardLabel>
+        {/* Assertive live region — speaks if a warning clears while focus is
+            elsewhere; empty text in the all-clear steady state stays silent. */}
+        <div className="sr-only" role="alert" aria-live="assertive">{announce}</div>
         <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
           <span className="grid size-12 place-items-center rounded-2xl bg-good/12">
             <ShieldCheck className="size-6 text-good" />
@@ -58,43 +89,62 @@ export function AlertsCard() {
       className="flex h-full flex-col"
       style={{ borderColor: `${severityColor[top.severity]}55` } as React.CSSProperties}
     >
-      <div className="flex items-center justify-between">
-        <CardLabel>{t("sec.severe")}</CardLabel>
-        <span
-          className="eyebrow rounded-full px-2 py-0.5 text-[10px] font-semibold"
-          style={{ background: `${severityColor[top.severity]}22`, color: severityColor[top.severity] }}
-        >
-          {/* Pluralized "N active alert(s)" badge. `lbl.activeAlerts` carries the
-              CLDR plural forms (one|other, plus few/many/two/zero where the
-              language needs them); pluralFrom() selects the grammatical category
-              from the raw count, then renders {n} in the locale's native digits. */}
-          {pluralFrom(tag, alerts.length, t("lbl.activeAlerts"), (n) => fmtNum(n, tag))}
-        </span>
-      </div>
-      <div className="mt-3 flex flex-col gap-2">
-        {alerts.slice(0, 3).map((a, i) => (
-          <motion.div
-            key={a.id}
-            initial={{ opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.06 }}
-            className="rounded-2xl p-3"
-            style={{ background: `${severityColor[a.severity]}12` }}
+      {/* Labelled landmark wrapping the alert content (GlassCard renders a plain
+          div and doesn't forward role/aria-*, so the region lives on this inner
+          wrapper) so SR users can navigate straight to the severe-weather panel.
+          The notification itself rides a SEPARATE sr-only assertive live region
+          carrying a concise summary — one phrase instead of re-reading the whole
+          card, and only when the alert set really changes (see `sig`), so
+          re-renders don't spam. */}
+      <div role="region" aria-label={t("sec.severe")} className="flex h-full flex-col">
+        {/* assertive: severe-weather warnings are safety-critical and should
+            interrupt. Text changes only on a real alert appearance/escalation. */}
+        <div className="sr-only" role="alert" aria-live="assertive">{announce}</div>
+        <div className="flex items-center justify-between">
+          <CardLabel>{t("sec.severe")}</CardLabel>
+          <span
+            // `.on-glass` scrim: the badge paints a saturated severity color as
+            // small bold text on translucent glass. Bare, the red/orange tiers
+            // fall below AA over a bright backdrop (see contrast.test.ts); the
+            // near-black per-glyph halo lifts every tier past 4.5:1.
+            className="eyebrow on-glass rounded-full px-2 py-0.5 text-[10px] font-semibold"
+            style={{ background: `${severityColor[top.severity]}22`, color: severityColor[top.severity] }}
           >
-            <div className="flex items-center gap-2">
-              <span className="text-base">{a.icon}</span>
-              <span className="text-sm font-semibold" style={{ color: severityColor[a.severity] }}>
-                {a.title}
-              </span>
-              {a.source && (
-                <span className="eyebrow ms-auto shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold text-ink-dim">
-                  {a.source}
+            {/* Pluralized "N active alert(s)" badge. `lbl.activeAlerts` carries the
+                CLDR plural forms (one|other, plus few/many/two/zero where the
+                language needs them); pluralFrom() selects the grammatical category
+                from the raw count, then renders {n} in the locale's native digits. */}
+            {pluralFrom(tag, alerts.length, t("lbl.activeAlerts"), (n) => fmtNum(n, tag))}
+          </span>
+        </div>
+        <div className="mt-3 flex flex-col gap-2">
+          {alerts.slice(0, 3).map((a, i) => (
+            <motion.div
+              key={a.id}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.06 }}
+              className="rounded-2xl p-3"
+              style={{ background: `${severityColor[a.severity]}12` }}
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-base">{a.icon}</span>
+                {/* on-glass scrim — same AA guarantee as the badge: the severity
+                    hue stays vivid while the dark per-glyph halo keeps the small
+                    bold title ≥ 4.5:1 over any glass/heatmap backdrop. */}
+                <span className="on-glass text-sm font-semibold" style={{ color: severityColor[a.severity] }}>
+                  {a.title}
                 </span>
-              )}
-            </div>
-            <p className="mt-1 text-xs leading-relaxed text-ink-soft">{a.detail}</p>
-          </motion.div>
-        ))}
+                {a.source && (
+                  <span className="eyebrow ms-auto shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold text-ink-dim">
+                    {a.source}
+                  </span>
+                )}
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-ink-soft">{a.detail}</p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </GlassCard>
   );

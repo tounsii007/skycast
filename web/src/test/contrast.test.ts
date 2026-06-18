@@ -200,3 +200,73 @@ describe("glass token contrast — enforces the globals.css hand-math (WCAG 2.1 
     });
   }
 });
+
+// --- Severe-weather alert text (AlertsCard) --------------------------------
+// The AlertsCard paints the SEVERITY colors (--color-bad / --color-warn /
+// --color-mod) as small BOLD text — the alert title + the "N active" badge — on
+// a translucent glass card. The ink-* matrix above never covered these accent
+// foregrounds. Over the dark base glass they all clear AA easily (a vivid hue on
+// a near-black surface is high-contrast). The real failure mode is the SAME
+// worst case the ink tests model: the glass sitting over the brightest heatmap
+// yellow (#ffd24c). Bare on that backdrop the red/orange tiers drop below AA
+// (#ff5d6c ≈ 2.7:1, #ff9f43 ≈ 3.9:1) — so AlertsCard gives the title + badge the
+// existing `.on-glass` scrim, exactly like the dim labels that ride the heatmap.
+// We pin all three facts: safe-bare over base, the bare-heatmap shortfall, and
+// the scrim lifting every tier past AA — so a future token/opacity tweak that
+// breaks any of them turns the suite RED.
+describe("severity alert-text contrast — AlertsCard title/badge (WCAG 2.1 AA)", () => {
+  const severities = [
+    { name: "bad (warning)", rgb: readHexToken("bad") },
+    { name: "warn (watch)", rgb: readHexToken("warn") },
+    { name: "mod (advisory)", rgb: readHexToken("mod") },
+  ] as const;
+
+  // AlertsCard's home: glass(0.70) over the dark app background. The alert chip
+  // tints the fill with the severity color at ~0x12/255 (≈ 0.07) alpha, so the
+  // text actually sits on the chip-tinted surface — composite that exact stack.
+  const CHIP_ALPHA = 0x12 / 255;
+  const baseSurface = over(panel.rgb, panel.alpha, bg);
+
+  // Same `.on-glass` scrim model as the ink-tier block above: the near-black
+  // halo under the glass+heatmap stack (the strongest text-shadow layer).
+  const scrimHalo: RGB = [6, 9, 20];
+  const scrimmedHeatSurface = over(panel.rgb, panel.alpha, over(scrimHalo, 0.95, HEATMAP_WORST));
+
+  for (const s of severities) {
+    it(`${s.name} clears AA bare on the dark base alert card`, () => {
+      const chip = over(s.rgb, CHIP_ALPHA, baseSurface);
+      const ratio = contrastRatio(s.rgb, chip);
+      expect(
+        ratio,
+        `${s.name} bare on base alert chip = ${round2(ratio)}:1 (need ≥ ${AA_NORMAL}:1)`,
+      ).toBeGreaterThanOrEqual(AA_NORMAL);
+    });
+  }
+
+  // Worst case: glass(0.70) directly over the brightest heatmap yellow. BARE,
+  // the red/orange tiers fall below AA here — this is WHY AlertsCard scrims the
+  // title + badge. Assert the shortfall so removing the scrim can't pass silently.
+  const heatSurface = over(panel.rgb, panel.alpha, HEATMAP_WORST);
+  for (const s of [severities[0], severities[1]]) {
+    it(`${s.name} bare on glass over heatmap is BELOW AA — hence the .on-glass scrim`, () => {
+      const ratio = contrastRatio(s.rgb, heatSurface);
+      expect(
+        ratio,
+        `${s.name} bare on glass(0.70)/heatmap = ${round2(ratio)}:1 (expected < ${AA_NORMAL}:1)`,
+      ).toBeLessThan(AA_NORMAL);
+    });
+  }
+
+  // With `.on-glass` (the same near-black per-glyph halo modeled above), every
+  // severity tier clears AA over the worst-case heatmap — matching the scrim
+  // AlertsCard now applies to the alert title + the "N active" badge.
+  for (const s of severities) {
+    it(`${s.name} + .on-glass scrim clears AA over the worst-case heatmap`, () => {
+      const ratio = contrastRatio(s.rgb, scrimmedHeatSurface);
+      expect(
+        ratio,
+        `${s.name} + on-glass over heatmap = ${round2(ratio)}:1 (need ≥ ${AA_NORMAL}:1)`,
+      ).toBeGreaterThanOrEqual(AA_NORMAL);
+    });
+  }
+});

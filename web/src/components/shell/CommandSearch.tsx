@@ -44,19 +44,41 @@ export function CommandSearch({ open, onClose }: Props) {
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(0);
   const [locating, setLocating] = useState(false);
+  // Inline feedback for the "use my location" row: a localized message when the
+  // geolocation request is denied / unavailable (otherwise the row was a silent
+  // dead end). Cleared whenever a fresh attempt starts.
+  const [geoError, setGeoError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
+  // Cached, refreshable list of focusable elements for the Tab focus trap.
+  const focusablesRef = useRef<HTMLElement[]>([]);
+
+  // Recompute the dialog's tabbable elements. The list changes as the user types
+  // (result rows + their stars appear/disappear), so the trap can't rely on a
+  // single snapshot — we refresh on demand at the moment Tab is pressed.
+  const refreshFocusables = () => {
+    const nodes = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'a[href],button:not([disabled]),input,[tabindex]:not([tabindex="-1"])',
+    );
+    focusablesRef.current = nodes ? Array.from(nodes) : [];
+    return focusablesRef.current;
+  };
 
   useEffect(() => {
     if (open) {
       // Remember what was focused so we can return focus when the dialog closes.
       restoreRef.current = document.activeElement as HTMLElement | null;
-      setTimeout(() => inputRef.current?.focus(), 60);
+      // Seed the focus-trap cache once the dialog has mounted.
+      setTimeout(() => {
+        inputRef.current?.focus();
+        refreshFocusables();
+      }, 60);
     } else {
       setQ("");
       setResults([]);
       setActive(0);
+      setGeoError(null);
       restoreRef.current?.focus?.();
       restoreRef.current = null;
     }
@@ -91,12 +113,19 @@ export function CommandSearch({ open, onClose }: Props) {
   };
 
   const useMyLocation = () => {
-    if (!navigator.geolocation) return;
+    if (!navigator.geolocation) {
+      // No geolocation API at all — surface the same "unavailable" message as a
+      // failed fix rather than silently doing nothing.
+      setGeoError(t("map.locateUnavailable"));
+      return;
+    }
+    setGeoError(null);
     setLocating(true);
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const { latitude, longitude } = pos.coords;
-        let name = "Current location";
+        // Localized fallback name (was a hardcoded English "Current location").
+        let name = t("search.currentLocation");
         let country = "";
         let cc = "";
         let admin1 = "";
@@ -112,7 +141,12 @@ export function CommandSearch({ open, onClose }: Props) {
           country = j.countryName || "";
           cc = j.countryCode || "";
           admin1 = j.principalSubdivision || "";
-        } catch {}
+        } catch (err) {
+          // The fix is still good — we just couldn't name it. Don't abort the
+          // selection (the coords stand), but don't swallow the failure either:
+          // log it so a broken /api/revgeo route is diagnosable.
+          console.warn("revgeo lookup failed; using coordinate fallback name", err);
+        }
         choose({
           id: Math.round(latitude * 1000 + longitude),
           name,
@@ -125,7 +159,17 @@ export function CommandSearch({ open, onClose }: Props) {
         });
         setLocating(false);
       },
-      () => setLocating(false),
+      (err) => {
+        // Denied / timeout / position-unavailable used to be a silent dead end.
+        // Mirror CityWeatherMap: a permission denial gets the "denied" copy,
+        // everything else (timeout, position unavailable) the generic one.
+        setGeoError(
+          err.code === err.PERMISSION_DENIED
+            ? t("map.locateDenied")
+            : t("map.locateUnavailable"),
+        );
+        setLocating(false);
+      },
       { enableHighAccuracy: false, timeout: 8000 },
     );
   };
@@ -150,20 +194,30 @@ export function CommandSearch({ open, onClose }: Props) {
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") onClose();
     if (e.key === "Tab") {
-      // Trap focus within the dialog.
-      const f = dialogRef.current?.querySelectorAll<HTMLElement>(
-        'a[href],button:not([disabled]),input,[tabindex]:not([tabindex="-1"])',
-      );
-      if (f && f.length) {
-        const first = f[0];
-        const last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+      // Trap focus within the dialog. Refresh the cache on each Tab because the
+      // tabbable set changes as results render in/out.
+      const f = refreshFocusables();
+      if (!f.length) {
+        // Nothing tabbable yet (e.g. mid-render) — keep focus on the dialog
+        // itself rather than letting Tab walk out to the page behind it.
+        e.preventDefault();
+        return;
+      }
+      const first = f[0];
+      const last = f[f.length - 1];
+      const activeEl = document.activeElement as HTMLElement | null;
+      const inside = !!activeEl && !!dialogRef.current?.contains(activeEl);
+      if (!inside) {
+        // Focus has escaped the dialog (programmatic move, removed row, etc.).
+        // Pull it back to an edge so the trap stays closed.
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && activeEl === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && activeEl === last) {
+        e.preventDefault();
+        first.focus();
       }
     }
     if (e.key === "ArrowDown") {
@@ -243,9 +297,26 @@ export function CommandSearch({ open, onClose }: Props) {
                 <span className="text-sm font-medium text-ink">{t("act.useMyLocation")}</span>
               </button>
 
+              {/* Inline geolocation feedback — denial / timeout used to fail
+                  silently. role="alert" so it's announced when it appears. */}
+              {geoError && (
+                <div role="alert" className="px-3 pb-1 pt-1 text-xs text-rose-300/90">
+                  {geoError}
+                </div>
+              )}
+
               {!q.trim() && recents.length > 0 && (
                 <div className="eyebrow px-3 pb-1 pt-3 text-[11px] font-semibold text-ink-dim">
                   {t("lbl.recent")}
+                </div>
+              )}
+
+              {/* Empty state: no query and nothing in history → a one-line hint
+                  instead of a blank panel (the "use my location" row aside). */}
+              {!q.trim() && recents.length === 0 && (
+                <div className="px-3 py-6 text-center text-sm text-ink-dim">
+                  <Search className="mx-auto mb-2 size-5 opacity-60" />
+                  {t("search.emptyHint")}
                 </div>
               )}
 

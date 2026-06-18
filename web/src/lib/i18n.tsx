@@ -2067,7 +2067,11 @@ export function localeTag(code: string): string {
   try {
     tag = Intl.getCanonicalLocales(code)[0] ?? code;
   } catch {
-    tag = "en";
+    // Canonicalization threw (e.g. an extension-subtag or option in `code` is
+    // malformed). Don't nuke the whole tag to English — the raw code is often a
+    // perfectly usable language subtag (e.g. "fa", "nb"). Prefer it, and only
+    // fall back to English if it's not even a plausible BCP-47 language subtag.
+    tag = /^[a-z]{2,8}(-[a-z0-9]{2,8})*$/i.test(code) ? code : "en";
   }
   TAG_CACHE.set(code, tag);
   return tag;

@@ -2,6 +2,7 @@ package com.skycast.api.provider;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.skycast.api.client.OpenMeteoClient;
+import com.skycast.api.exception.UpstreamException;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -41,7 +42,14 @@ public class OpenMeteoForecastProvider implements ForecastProvider {
         JsonNode h = root.get("hourly");
         JsonNode dy = root.get("daily");
 
-        int nowIdx = nearestHourIndex(h.get("time"), s(c, "time"));
+        // OpenMeteoClient.guardSections proves current/hourly/daily are present and non-null, but NOT
+        // that each section carries its driving "time" array. A malformed-but-present section (e.g.
+        // hourly with no "time") would NPE on the .size()/.get() below → generic 500. Require the two
+        // arrays we iterate over so a partial payload degrades to a clean 502 like every other gap.
+        JsonNode hTimes = requireArray(h.get("time"), "hourly.time", lat, lon);
+        JsonNode dTimes = requireArray(dy.get("time"), "daily.time", lat, lon);
+
+        int nowIdx = nearestHourIndex(hTimes, s(c, "time"));
 
         var current = new ProviderForecast.Current(
                 s(c, "time"),
@@ -61,7 +69,6 @@ public class OpenMeteoForecastProvider implements ForecastProvider {
         );
 
         List<ProviderForecast.Hour> hourly = new ArrayList<>();
-        JsonNode hTimes = h.get("time");
         for (int k = 0; k < hTimes.size(); k++) {
             hourly.add(new ProviderForecast.Hour(
                     strAt(hTimes, k),
@@ -75,7 +82,6 @@ public class OpenMeteoForecastProvider implements ForecastProvider {
         }
 
         List<ProviderForecast.Day> daily = new ArrayList<>();
-        JsonNode dTimes = dy.get("time");
         for (int k = 0; k < dTimes.size(); k++) {
             daily.add(new ProviderForecast.Day(
                     strAt(dTimes, k),
@@ -94,5 +100,14 @@ public class OpenMeteoForecastProvider implements ForecastProvider {
         return new ProviderForecast(
                 d(root, "latitude"), d(root, "longitude"), s(root, "timezone"),
                 current, hourly, daily);
+    }
+
+    /** Rejects a missing/null/non-array expected field as an {@link UpstreamException} (→ 502). */
+    private static JsonNode requireArray(JsonNode node, String field, double lat, double lon) {
+        if (node == null || !node.isArray()) {
+            throw new UpstreamException(
+                    "Open-Meteo forecast missing '" + field + "' array for " + lat + "," + lon);
+        }
+        return node;
     }
 }

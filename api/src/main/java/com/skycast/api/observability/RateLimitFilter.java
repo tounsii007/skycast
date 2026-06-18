@@ -1,6 +1,8 @@
 package com.skycast.api.observability;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
 import com.skycast.api.ApiPaths;
 import com.skycast.api.config.SkycastProperties;
 import com.skycast.api.exception.GlobalExceptionHandler.ApiError;
@@ -12,6 +14,8 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpHeaders;
@@ -24,8 +28,9 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Per-IP token-bucket rate limit on the public read API ({@code /api/v1/**}). Each client IP gets a
@@ -39,11 +44,16 @@ import java.util.concurrent.ConcurrentHashMap;
  * ({@code HIGHEST_PRECEDENCE}); it is {@code HIGHEST_PRECEDENCE + 10}. That keeps the correlation id
  * in the MDC when a 429 is logged, so rejected requests are still correlated/traceable.
  *
- * <p><b>Store:</b> the buckets live in a bounded in-memory {@link ConcurrentHashMap} with periodic
- * size-based eviction. This is correct for a <em>single</em> instance only — every node would keep
- * its own counters, so a horizontally-scaled deployment must swap this for a shared store
+ * <p><b>Store:</b> the buckets live in a bounded in-memory Caffeine {@link Cache} with size-based
+ * <em>LRU-style</em> eviction. This is correct for a <em>single</em> instance only — every node would
+ * keep its own counters, so a horizontally-scaled deployment must swap this for a shared store
  * (e.g. bucket4j's distributed module backed by Redis or Hazelcast). The seam is the
  * {@link #bucketFor(String)} lookup.
+ *
+ * <p><b>Forwarded-header trust:</b> {@code X-Forwarded-For}/{@code X-Real-IP} are only honoured when
+ * {@code skycast.rate-limit.trust-forwarded-headers} is on (and, if configured, the socket peer is in
+ * {@code skycast.rate-limit.trusted-proxies}); otherwise the unspoofable socket peer is the bucket key.
+ * See {@link ClientIpResolver}.
  */
 @Slf4j
 @Component
@@ -52,20 +62,54 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
     /**
      * Cap on the number of distinct client buckets held in memory, so a flood of unique source IPs
-     * cannot grow the map without bound. When exceeded the map is cleared wholesale (cheap, and a
-     * rare event); each cleared client simply starts with a fresh full bucket.
+     * cannot grow the store without bound. The Caffeine cache evicts the least-recently-used entries
+     * once this size is reached — so an attacker spraying unique IPs only ages out other <em>idle</em>
+     * clients, instead of the old behaviour that cleared the ENTIRE map and reset every active client.
      */
     private static final int MAX_TRACKED_CLIENTS = 100_000;
 
     private final SkycastProperties.RateLimit cfg;
     private final ObjectMapper objectMapper;
 
-    /** IP -> bucket. Bounded; see {@link #MAX_TRACKED_CLIENTS}. */
-    private final Map<String, Bucket> buckets = new ConcurrentHashMap<>();
+    /**
+     * Whether to trust {@code X-Forwarded-For}/{@code X-Real-IP}. Default {@code true} (the API is
+     * normally deployed behind a sanitizing proxy); set to {@code false} when the API is exposed
+     * directly so a client can't spoof a fresh fake IP per request to evade the limit.
+     */
+    private final boolean trustForwardedHeaders;
 
-    public RateLimitFilter(SkycastProperties props, ObjectMapper objectMapper) {
+    /**
+     * Socket-peer IPs allowed to set forwarded headers. Empty (default) = trust any peer — correct for
+     * the common "always behind exactly one proxy" deployment. Populate it to pin trust to known
+     * load-balancer addresses when other paths to the app exist.
+     */
+    private final Set<String> trustedProxies;
+
+    /** IP -> bucket. Bounded with LRU eviction; see {@link #MAX_TRACKED_CLIENTS}. */
+    private final Cache<String, Bucket> buckets = Caffeine.newBuilder()
+            .maximumSize(MAX_TRACKED_CLIENTS)
+            .build();
+
+    @Autowired
+    public RateLimitFilter(SkycastProperties props, ObjectMapper objectMapper,
+                           @Value("${skycast.rate-limit.trust-forwarded-headers:true}") boolean trustForwardedHeaders,
+                           @Value("${skycast.rate-limit.trusted-proxies:}") String trustedProxiesCsv) {
         this.cfg = props.rateLimit();
         this.objectMapper = objectMapper;
+        this.trustForwardedHeaders = trustForwardedHeaders;
+        this.trustedProxies = Arrays.stream(trustedProxiesCsv == null ? new String[0] : trustedProxiesCsv.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isBlank())
+                .collect(Collectors.toUnmodifiableSet());
+    }
+
+    /**
+     * Convenience constructor preserving the prior 2-arg signature (trust forwarded headers from any
+     * peer — the documented "behind a sanitizing proxy" default). Spring uses the {@code @Value}
+     * constructor above; this keeps direct/unit construction terse.
+     */
+    public RateLimitFilter(SkycastProperties props, ObjectMapper objectMapper) {
+        this(props, objectMapper, true, "");
     }
 
     /** Only the public read API is rate-limited; actuator/health, swagger and docs are exempt. */
@@ -81,7 +125,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     protected void doFilterInternal(@NonNull HttpServletRequest request,
                                     @NonNull HttpServletResponse response,
                                     @NonNull FilterChain chain) throws ServletException, IOException {
-        String clientIp = ClientIpResolver.resolve(request);
+        String clientIp = ClientIpResolver.resolve(request, trustForwardedHeaders, trustedProxies);
         Bucket bucket = bucketFor(clientIp);
 
         ConsumptionProbe probe = bucket.tryConsumeAndReturnRemaining(1);
@@ -98,15 +142,14 @@ public class RateLimitFilter extends OncePerRequestFilter {
     }
 
     /**
-     * Returns the bucket for {@code clientIp}, creating it on first sight. The map is bounded: if it
-     * has grown past {@link #MAX_TRACKED_CLIENTS} we clear it before inserting (see field javadoc).
-     * Replace this method with a distributed lookup to make the limiter multi-instance-correct.
+     * Returns the bucket for {@code clientIp}, creating it on first sight. The store is a bounded
+     * Caffeine cache: once it holds {@link #MAX_TRACKED_CLIENTS} entries it evicts the
+     * least-recently-used ones, so a unique-IP flood ages out only idle clients instead of wiping
+     * every active client's state. Replace this with a distributed lookup to make the limiter
+     * multi-instance-correct.
      */
     private Bucket bucketFor(String clientIp) {
-        if (buckets.size() >= MAX_TRACKED_CLIENTS) {
-            buckets.clear();
-        }
-        return buckets.computeIfAbsent(clientIp, ip -> newBucket());
+        return buckets.get(clientIp, ip -> newBucket());
     }
 
     /** A bucket with capacity {@code burst}, greedily refilled to {@code requestsPerMinute} per minute. */
@@ -136,6 +179,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
     /** Visible for testing — current number of tracked client buckets. */
     long trackedClients() {
-        return buckets.size();
+        // Caffeine evicts/maintains asynchronously; run pending maintenance so the count is exact.
+        buckets.cleanUp();
+        return buckets.estimatedSize();
     }
 }

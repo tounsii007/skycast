@@ -15,8 +15,18 @@ function isPrivateOrReserved(raw: string): boolean {
   // Strip a zone id (fe80::1%eth0) and an IPv4-mapped IPv6 prefix so the
   // embedded v4 address is checked against the v4 rules below.
   let ip = raw.split("%")[0].trim().toLowerCase();
+  // IPv4-mapped IPv6 comes in two equivalent forms: dotted (::ffff:192.168.0.1)
+  // AND hex (::ffff:c0a8:0001). De-map BOTH to the embedded v4 so private/
+  // loopback/link-local mapped addresses (e.g. ::ffff:7f00:0001 = 127.0.0.1) are
+  // re-checked by the v4 rules below and never leak to an external geo provider.
   const mapped = ip.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
   if (mapped) ip = mapped[1];
+  const mappedHex = ip.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+  if (mappedHex) {
+    const hi = parseInt(mappedHex[1], 16);
+    const lo = parseInt(mappedHex[2], 16);
+    ip = `${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`;
+  }
 
   // IPv4
   const v4 = ip.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
@@ -38,16 +48,55 @@ function isPrivateOrReserved(raw: string): boolean {
   return false;
 }
 
+/**
+ * STRICT IPv4 / IPv6 literal check. The header value (X-Forwarded-For /
+ * X-Real-IP) is fully attacker-controlled, so before it is ever interpolated
+ * into a third-party provider URL we require it to be a bare IP literal —
+ * nothing else. This rejects hostnames, URL-injection payloads
+ * ("1.1.1.1#@evil.com"), path traversal ("../../foo"), and any other crafted
+ * string; only a real IP can reach the providers. (isPrivateOrReserved below
+ * still further excludes private/reserved literals.)
+ */
+function isIpLiteral(raw: string): boolean {
+  // Strip a zone id (fe80::1%eth0) before validating the address itself.
+  const ip = raw.split("%")[0];
+  // IPv4: four 0–255 octets, no leading zeros beyond a single "0".
+  const v4 = ip.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (v4) return v4.slice(1).every((o) => Number(o) <= 255 && String(Number(o)) === o);
+  // IPv6: hex groups separated by ":", optional "::" compression and an
+  // optional trailing IPv4-mapped tail (::ffff:1.2.3.4). Must contain a colon.
+  if (!ip.includes(":")) return false;
+  const v4tail = "(\\d{1,3}\\.){3}\\d{1,3}";
+  const g = "[0-9a-fA-F]{1,4}";
+  const re = new RegExp(
+    `^(` +
+      `(${g}:){7}${g}` + // full 8 groups
+      `|(${g}:){1,7}:` + // leading groups then ::
+      `|(${g}:){1,6}:${g}` +
+      `|(${g}:){1,5}(:${g}){1,2}` +
+      `|(${g}:){1,4}(:${g}){1,3}` +
+      `|(${g}:){1,3}(:${g}){1,4}` +
+      `|(${g}:){1,2}(:${g}){1,5}` +
+      `|${g}:((:${g}){1,6})` +
+      `|:((:${g}){1,7}|:)` + // ::, ::1, etc.
+      `|(${g}:){1,6}${v4tail}` + // IPv4-mapped (a:b:...:1.2.3.4)
+      `|::(ffff:)?${v4tail}` + // ::ffff:1.2.3.4 / ::1.2.3.4
+    `)$`,
+  );
+  return re.test(ip);
+}
+
 /** The client's public IP, or undefined for localhost/private/reserved (so the
  * provider geolocates the server's own IP — correct for local dev on the user's
  * box). NOTE: X-Forwarded-For is only trustworthy for the first hop behind a
  * trusted proxy — a client can spoof it — so we still derive the IP from it
- * (platform-dependent) but never forward an obviously reserved/private address
- * to the external providers. */
+ * (platform-dependent) but never forward an obviously reserved/private address,
+ * NOR any non-IP/crafted string, to the external providers. */
 function clientIp(req: Request): string | undefined {
   const xff = req.headers.get("x-forwarded-for");
   const ip = (xff ? xff.split(",")[0].trim() : "") || req.headers.get("x-real-ip") || "";
-  if (!ip || isPrivateOrReserved(ip)) return undefined;
+  // Must be a strict IP literal AND not private/reserved; otherwise omit it.
+  if (!ip || !isIpLiteral(ip) || isPrivateOrReserved(ip)) return undefined;
   return ip;
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -19,11 +19,106 @@ export function StatsChart() {
   const { t, tag } = useLocale();
   const [tab, setTab] = useState<Tab>("temp");
 
-  if (loading || !forecast) {
+  const days = forecast?.daily;
+
+  // All per-tab SVG path geometry + accessibility text derives purely from
+  // (days, units, tab) — plus the locale formatters (t/tag) for the labels.
+  // It used to be recomputed inline on EVERY render, so a units/locale toggle
+  // or any parent/context re-render re-ran the Math.min/max spreads over the
+  // whole daily array and rebuilt every path string. Memoize it so the work
+  // only re-runs when one of those inputs actually changes. Guarded for the
+  // pre-load (`!days`) case so the hook still runs unconditionally (the
+  // loading skeleton early-returns below on a null result).
+  const geom = useMemo(() => {
+    if (!days) return null;
+
+    const W = 560;
+    const H = 170;
+    const padX = 16;
+    const padY = 18;
+    const innerW = W - padX * 2;
+    const innerH = H - padY * 2;
+    const x = (i: number) => padX + (i / (days.length - 1 || 1)) * innerW;
+    // With up to 15 points, per-point value labels collide. Thin them so only
+    // every Nth point (plus the last) carries a label — keeps the chart readable.
+    const step = days.length > 10 ? 3 : days.length > 6 ? 2 : 1;
+    const labelled = (i: number) => i % step === 0 || i === days.length - 1;
+
+    const labels = days.map((d) =>
+      new Intl.DateTimeFormat(tag, { weekday: "short" }).format(new Date(d.date)),
+    );
+
+    const spdUnit = units === "imperial" ? "mph" : "km/h";
+    const degUnit = units === "imperial" ? "°F" : "°C";
+
+    // A concise, per-tab trend summary used as the <svg> aria-label and to build
+    // the visually-hidden data list below (so AT users get the numbers, not just
+    // a decorative graphic).
+    let svgLabel = "";
+    let srRows: { day: string; value: string }[] = [];
+    if (tab === "temp") {
+      const hi = Math.max(...days.map((d) => toTemp(d.tempMax, units)));
+      const lo = Math.min(...days.map((d) => toTemp(d.tempMin, units)));
+      svgLabel = `${t("chart.temp")}: ${t("chart.high")} ${fmtNum(Math.round(hi), tag)}${degUnit}, ${t("chart.low")} ${fmtNum(Math.round(lo), tag)}${degUnit}`;
+      srRows = days.map((d, i) => ({
+        day: labels[i],
+        value: `${t("chart.high")} ${fmtNum(Math.round(toTemp(d.tempMax, units)), tag)}${degUnit}, ${t("chart.low")} ${fmtNum(Math.round(toTemp(d.tempMin, units)), tag)}${degUnit}`,
+      }));
+    } else if (tab === "precip") {
+      const hi = Math.max(...days.map((d) => d.precipitationProbability));
+      svgLabel = `${t("chart.precip")}: ${t("chart.peak")} ${fmtNum(hi, tag)}%`;
+      srRows = days.map((d, i) => ({ day: labels[i], value: `${fmtNum(d.precipitationProbability, tag)}%` }));
+    } else {
+      const hi = Math.max(...days.map((d) => toSpeed(d.windSpeedMax, units)));
+      svgLabel = `${t("chart.wind")}: ${t("chart.peak")} ${fmtNum(Math.round(hi), tag)} ${spdUnit}`;
+      srRows = days.map((d, i) => ({ day: labels[i], value: `${fmtNum(Math.round(toSpeed(d.windSpeedMax, units)), tag)} ${spdUnit}` }));
+    }
+
+    // Pre-resolve each tab's path/point geometry so the JSX renders straight
+    // from numbers (no Math.min/max spreads or path-string joins at render).
+    let temp: { area: string; lineMax: string; lineMin: string; maxV: number[]; minV: number[]; yMax: number[]; yMin: number[] } | null = null;
+    let precip: { vals: number[]; bw: number; heights: number[] } | null = null;
+    let wind: { vals: number[]; line: string; ys: number[] } | null = null;
+
+    if (tab === "temp") {
+      const maxV = days.map((d) => toTemp(d.tempMax, units));
+      const minV = days.map((d) => toTemp(d.tempMin, units));
+      const all = [...maxV, ...minV];
+      const lo = Math.min(...all);
+      const hi = Math.max(...all);
+      const sp = hi - lo || 1;
+      const y = (v: number) => padY + (1 - (v - lo) / sp) * innerH;
+      const yMax = maxV.map(y);
+      const yMin = minV.map(y);
+      const lineMax = maxV.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
+      const lineMin = minV.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
+      const area = `${lineMax} L${x(days.length - 1)},${y(minV[minV.length - 1])} ${minV
+        .map((v, i) => `L${x(days.length - 1 - i)},${y(minV[minV.length - 1 - i])}`)
+        .join(" ")} Z`;
+      temp = { area, lineMax, lineMin, maxV, minV, yMax, yMin };
+    } else if (tab === "precip") {
+      const vals = days.map((d) => d.precipitationProbability);
+      const bw = innerW / days.length - 8;
+      const heights = vals.map((v) => (v / 100) * innerH);
+      precip = { vals, bw, heights };
+    } else {
+      const vals = days.map((d) => toSpeed(d.windSpeedMax, units));
+      const hi = Math.max(...vals) || 1;
+      const y = (v: number) => padY + (1 - v / hi) * innerH;
+      const ys = vals.map(y);
+      const line = vals.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
+      wind = { vals, line, ys };
+    }
+
+    return { W, H, padX, padY, innerW, innerH, x, labelled, labels, spdUnit, degUnit, svgLabel, srRows, temp, precip, wind };
+  }, [days, units, tab, tag, t]);
+
+  if (loading || !forecast || !geom) {
     return <Skeleton className="h-[260px] rounded-3xl glass" />;
   }
 
-  const days = forecast.daily;
+  const { W, H, padX, padY, innerW, innerH, x, labelled, labels, svgLabel, srRows } = geom;
+
   // Pluralized, native-digit "Weather statistics · N day(s)" header.
   // `sec.statsRange` carries the full CLDR plural forms (one|other, plus
   // few/many/two/zero where the language needs them), so we route the raw count
@@ -31,54 +126,13 @@ export function StatsChart() {
   // `days.length`, then render {n} in the locale's native digits (Arabic-Indic
   // in ar/fa). The category selection drives the noun inflection — "1 day" vs
   // "3 days", "1 Tag" vs "15 Tage", ru/pl few/many, ar's full set.
-  const rangeLabel = pluralFrom(tag, days.length, t("sec.statsRange"), (n) => fmtNum(n, tag));
-  const labels = days.map((d) =>
-    new Intl.DateTimeFormat(tag, { weekday: "short" }).format(new Date(d.date)),
-  );
-
-  const W = 560;
-  const H = 170;
-  const padX = 16;
-  const padY = 18;
-  const innerW = W - padX * 2;
-  const innerH = H - padY * 2;
-  const x = (i: number) => padX + (i / (days.length - 1 || 1)) * innerW;
-  // With up to 15 points, per-point value labels collide. Thin them so only
-  // every Nth point (plus the last) carries a label — keeps the chart readable.
-  const step = days.length > 10 ? 3 : days.length > 6 ? 2 : 1;
-  const labelled = (i: number) => i % step === 0 || i === days.length - 1;
+  const rangeLabel = pluralFrom(tag, forecast.daily.length, t("sec.statsRange"), (n) => fmtNum(n, tag));
 
   const tabs = [
     { key: "temp" as Tab, label: t("chart.temp") },
     { key: "precip" as Tab, label: t("chart.precip") },
     { key: "wind" as Tab, label: t("chart.wind") },
   ];
-
-  const spdUnit = units === "imperial" ? "mph" : "km/h";
-  const degUnit = units === "imperial" ? "°F" : "°C";
-
-  // A concise, per-tab trend summary used as the <svg> aria-label and to build
-  // the visually-hidden data list below (so AT users get the numbers, not just
-  // a decorative graphic).
-  let svgLabel = "";
-  let srRows: { day: string; value: string }[] = [];
-  if (tab === "temp") {
-    const hi = Math.max(...days.map((d) => toTemp(d.tempMax, units)));
-    const lo = Math.min(...days.map((d) => toTemp(d.tempMin, units)));
-    svgLabel = `${t("chart.temp")}: ${t("chart.high")} ${fmtNum(Math.round(hi), tag)}${degUnit}, ${t("chart.low")} ${fmtNum(Math.round(lo), tag)}${degUnit}`;
-    srRows = days.map((d, i) => ({
-      day: labels[i],
-      value: `${t("chart.high")} ${fmtNum(Math.round(toTemp(d.tempMax, units)), tag)}${degUnit}, ${t("chart.low")} ${fmtNum(Math.round(toTemp(d.tempMin, units)), tag)}${degUnit}`,
-    }));
-  } else if (tab === "precip") {
-    const hi = Math.max(...days.map((d) => d.precipitationProbability));
-    svgLabel = `${t("chart.precip")}: ${t("chart.peak")} ${fmtNum(hi, tag)}%`;
-    srRows = days.map((d, i) => ({ day: labels[i], value: `${fmtNum(d.precipitationProbability, tag)}%` }));
-  } else {
-    const hi = Math.max(...days.map((d) => toSpeed(d.windSpeedMax, units)));
-    svgLabel = `${t("chart.wind")}: ${t("chart.peak")} ${fmtNum(Math.round(hi), tag)} ${spdUnit}`;
-    srRows = days.map((d, i) => ({ day: labels[i], value: `${fmtNum(Math.round(toSpeed(d.windSpeedMax, units)), tag)} ${spdUnit}` }));
-  }
 
   return (
     <GlassCard>
@@ -113,20 +167,9 @@ export function StatsChart() {
           <line key={g} x1={padX} x2={W - padX} y1={padY + g * innerH} y2={padY + g * innerH} stroke="rgba(148,168,214,0.08)" strokeWidth="1" />
         ))}
 
-        {tab === "temp" &&
+        {geom.temp &&
           (() => {
-            const maxV = days.map((d) => toTemp(d.tempMax, units));
-            const minV = days.map((d) => toTemp(d.tempMin, units));
-            const all = [...maxV, ...minV];
-            const lo = Math.min(...all);
-            const hi = Math.max(...all);
-            const sp = hi - lo || 1;
-            const y = (v: number) => padY + (1 - (v - lo) / sp) * innerH;
-            const lineMax = maxV.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
-            const lineMin = minV.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
-            const area = `${lineMax} L${x(days.length - 1)},${y(minV[minV.length - 1])} ${minV
-              .map((v, i) => `L${x(days.length - 1 - i)},${y(minV[minV.length - 1 - i])}`)
-              .join(" ")} Z`;
+            const { area, lineMax, lineMin, maxV, minV, yMax, yMin } = geom.temp;
             return (
               <g>
                 <defs>
@@ -140,26 +183,25 @@ export function StatsChart() {
                 <path d={lineMin} fill="none" stroke={BRAND} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
                 {maxV.map((v, i) =>
                   labelled(i) ? (
-                    <text key={`hi${i}`} x={x(i)} y={y(v) - 7} textAnchor="middle" fontSize="9" fill={ACCENTS.warn}>{fmtNum(Math.round(v), tag)}°</text>
+                    <text key={`hi${i}`} x={x(i)} y={yMax[i] - 7} textAnchor="middle" fontSize="9" fill={ACCENTS.warn}>{fmtNum(Math.round(v), tag)}°</text>
                   ) : null,
                 )}
                 {minV.map((v, i) =>
                   labelled(i) ? (
-                    <text key={`lo${i}`} x={x(i)} y={y(v) + 13} textAnchor="middle" fontSize="9" fill={BRAND}>{fmtNum(Math.round(v), tag)}°</text>
+                    <text key={`lo${i}`} x={x(i)} y={yMin[i] + 13} textAnchor="middle" fontSize="9" fill={BRAND}>{fmtNum(Math.round(v), tag)}°</text>
                   ) : null,
                 )}
               </g>
             );
           })()}
 
-        {tab === "precip" &&
+        {geom.precip &&
           (() => {
-            const vals = days.map((d) => d.precipitationProbability);
-            const bw = innerW / days.length - 8;
+            const { vals, bw, heights } = geom.precip;
             return (
               <g>
                 {vals.map((v, i) => {
-                  const h = (v / 100) * innerH;
+                  const h = heights[i];
                   return (
                     <g key={i}>
                       <rect x={x(i) - bw / 2} y={padY + innerH - h} width={bw} height={h} rx="3" fill="url(#pbar)" />
@@ -179,22 +221,19 @@ export function StatsChart() {
             );
           })()}
 
-        {tab === "wind" &&
+        {geom.wind &&
           (() => {
-            const vals = days.map((d) => toSpeed(d.windSpeedMax, units));
-            const hi = Math.max(...vals) || 1;
-            const y = (v: number) => padY + (1 - v / hi) * innerH;
-            const line = vals.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
+            const { vals, line, ys } = geom.wind;
             return (
               <g>
                 <path d={`${line} L${x(vals.length - 1)},${padY + innerH} L${x(0)},${padY + innerH} Z`} fill={ACCENT} fillOpacity="0.12" />
                 <path d={line} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                {vals.map((v, i) => (
-                  <circle key={i} cx={x(i)} cy={y(v)} r="2.5" fill={ACCENT} />
+                {vals.map((_, i) => (
+                  <circle key={i} cx={x(i)} cy={ys[i]} r="2.5" fill={ACCENT} />
                 ))}
                 {vals.map((v, i) =>
                   labelled(i) ? (
-                    <text key={`w${i}`} x={x(i)} y={y(v) - 6} textAnchor="middle" fontSize="9" fill={ACCENT}>{fmtNum(Math.round(v), tag)}</text>
+                    <text key={`w${i}`} x={x(i)} y={ys[i] - 6} textAnchor="middle" fontSize="9" fill={ACCENT}>{fmtNum(Math.round(v), tag)}</text>
                   ) : null,
                 )}
               </g>

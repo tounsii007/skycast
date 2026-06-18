@@ -1,6 +1,7 @@
 // AUTO-PORTED from skycast_mobile (weather_codes.dart _conditionLabels, units.dart
-// _uvLabels/_aqiLabels). Kind-level conditions + UV/AQI band labels in all 29
-// languages, reused verbatim from the Flutter app for mobile<->web parity.
+// _uvLabels/_aqiLabels). Kind-level conditions + UV/AQI band labels in all 30
+// languages (every i18n.tsx LOCALES code, incl. fa), reused verbatim from the
+// Flutter app for mobile<->web parity.
 export const CONDITIONS: Record<string, Record<string, string>> = {
   'en': {'clear': 'Clear', 'partly': 'Partly cloudy', 'cloudy': 'Cloudy', 'fog': 'Fog', 'drizzle': 'Drizzle', 'rain': 'Rain', 'snow': 'Snow', 'thunder': 'Thunderstorm'},
   'de': {'clear': 'Klar', 'partly': 'Teils bewölkt', 'cloudy': 'Bewölkt', 'fog': 'Nebel', 'drizzle': 'Nieselregen', 'rain': 'Regen', 'snow': 'Schnee', 'thunder': 'Gewitter'},

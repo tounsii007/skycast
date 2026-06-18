@@ -7,31 +7,39 @@ import {
   GlobalRateLimiter,
   SlidingWindowLimiter,
 } from "@/lib/rate-limit";
+import {
+  activeProviders,
+  clearCooldowns,
+  INTERMEDIATE_MAX_TOKENS,
+  markRateLimited,
+  MAX_TOKENS,
+  RateLimitError,
+  resolveProviders,
+  runProviderTurn,
+  type NeutralMessage,
+  type ToolResult,
+  type ToolSpec,
+  type TurnResult,
+} from "@/lib/copilot-providers";
 
-// Server-side Claude (Anthropic Messages API) copilot with STREAMING tool use.
+// Server-side, MULTI-PROVIDER weather copilot with tool use.
 //
-// Holds the API key server-side (ANTHROPIC_API_KEY) so it never reaches the
-// browser. Answers arbitrary weather questions for any place, in the user's
-// language, grounded in Open-Meteo data fetched via tools (geocode →
-// get_forecast / get_air_quality). The final answer is streamed token-by-token
-// to the client; conversation history is accepted for follow-ups; transient
-// upstream failures are retried with backoff.
+// Holds every LLM API key server-side (ANTHROPIC_API_KEY, GEMINI_API_KEY,
+// GROQ_API_KEY, OPENROUTER_API_KEY) so none reach the browser. Answers arbitrary
+// weather questions for any place, in the user's language, grounded in Open-Meteo
+// data fetched via tools (geocode → get_forecast / get_air_quality).
 //
-// Self-contained (direct Open-Meteo calls) and uses raw fetch (no SDK
-// dependency). When ANTHROPIC_API_KEY is unset it returns 503 and the client
+// Providers are tried in priority order (COPILOT_PROVIDER_ORDER). On a 429 the
+// failing provider is put on COOLDOWN (honouring its retry hint) and the same
+// turn retries on the next provider; future requests skip a cooling provider
+// until it recovers — see src/lib/copilot-providers.ts. The final answer is
+// emitted only once a turn is terminal, so a failover never leaks partial text.
+//
+// When NO provider key is configured the route returns 503 and the client
 // transparently falls back to the on-device rule engine.
 
-const ANTHROPIC_ENDPOINT =
-  process.env.COPILOT_LLM_ENDPOINT ?? "https://api.anthropic.com/v1/messages";
-const MODEL = process.env.COPILOT_LLM_MODEL ?? "claude-opus-4-8";
-const API_KEY =
-  process.env.ANTHROPIC_API_KEY ?? process.env.COPILOT_LLM_API_KEY ?? "";
-const ANTHROPIC_VERSION = "2023-06-01";
 const MAX_TURNS = 5;
-const MAX_TOKENS = 2048;
 const MAX_HISTORY = 6;
-const MAX_RETRIES = 2;
-const RETRY_BASE_MS = 350;
 // Total wall-clock budget for the whole tool loop. A multi-tool answer runs up
 // to MAX_TURNS upstream calls (each up to ~40s), which can overrun the client's
 // fetch timeout. We stop the loop once this elapses and stream a short note so
@@ -40,6 +48,14 @@ const RETRY_BASE_MS = 350;
 // server always finishes first.
 const DEADLINE_MS = 55000;
 
+// Hard cap on total TOOL (Open-Meteo) fetches across the whole loop (C4). The
+// loop is already TIME-bounded (DEADLINE_MS) and STEP-bounded (MAX_TURNS), but a
+// single turn can request MANY parallel tool calls, so neither bound caps the
+// total outbound fan-out per request. This does: once this many tool fetches
+// have run we stop executing further tool calls and let the model answer from
+// what it has, so worst-case downstream fan-out per request is bounded too.
+const MAX_TOOL_CALLS = envInt("COPILOT_MAX_TOOL_CALLS", 8);
+
 // Abuse controls (see src/lib/rate-limit.ts). These are per-instance in-memory
 // counters — fine for a single instance, but a multi-INSTANCE/serverless deploy
 // needs a shared store (Redis/Upstash) instead, or the effective limits scale
@@ -47,12 +63,15 @@ const DEADLINE_MS = 55000;
 // control; the concurrency cap bounds total concurrent upstream tool loops.
 //
 // The per-IP limiter alone is BYPASSABLE: when not behind a trusted reverse
-// proxy, X-Forwarded-For is client-controlled, so rotating it mints a fresh
-// per-IP bucket on every request. The same-origin gate also fails open when both
-// Origin and Referer are absent. The two GLOBAL caps below are the backstops
-// that XFF rotation and a fail-open origin CANNOT bypass, because they are not
-// keyed by IP at all. NOTE: in a multi-instance deploy these globals must also
-// move to a shared store, and the global DAILY cap is the absolute spend ceiling.
+// proxy, X-Forwarded-For is client-controlled. We no longer trust it by default
+// (S2: clientIp ignores XFF unless TRUSTED_PROXY is set, collapsing spoofed IPs
+// into one bucket), and the same-origin gate no longer fully fails open — a
+// cross-site BROWSER context can't bypass it via missing Origin/Referer (S4).
+// The two GLOBAL caps below remain the backstops that XFF rotation and the
+// (narrowed) origin fail-open CANNOT bypass, because they are not keyed by IP at
+// all and are charged per upstream call. NOTE: in a multi-instance deploy these
+// globals must also move to a shared store, and the DAILY cap is the absolute
+// spend ceiling.
 const RATE_LIMIT_MAX = 15; // requests ...
 const RATE_LIMIT_WINDOW_MS = 60_000; // ... per 60s per client IP.
 const MAX_CONCURRENT = 6; // simultaneous upstream tool loops, process-wide.
@@ -60,15 +79,40 @@ const ipLimiter = new SlidingWindowLimiter(RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS)
 const concurrency = new ConcurrencyLimiter(MAX_CONCURRENT);
 
 // GLOBAL caps across ALL clients combined (not keyed by IP), env-overridable.
-// COPILOT_GLOBAL_RPM bounds total requests/minute; COPILOT_DAILY_MAX is the hard
-// daily ceiling on billable upstream calls. Defaults are generous enough that
-// normal traffic (and the test suite) stays well under them. These exist
+// COPILOT_GLOBAL_RPM bounds total upstream LLM calls/minute; COPILOT_DAILY_MAX is
+// the hard daily ceiling on billable upstream calls. Defaults are generous enough
+// that normal traffic (and the test suite) stays well under them. These exist
 // precisely because XFF rotation defeats the per-IP limiter and the origin gate
 // fails open with no Origin/Referer — both of those paths still hit these caps.
-const GLOBAL_RPM = envInt("COPILOT_GLOBAL_RPM", 60); // total requests / minute.
-const DAILY_MAX = envInt("COPILOT_DAILY_MAX", 2000); // total calls / 24h (hard).
+//
+// IMPORTANT (C1): these are accounted PER ACTUAL UPSTREAM PROVIDER CALL, not once
+// per HTTP request. One request runs up to MAX_TURNS provider calls, so charging
+// the caps once per request would understate real spend by up to ~MAX_TURNS×. We
+// admission-check up front (peek) so an already-exhausted budget rejects before
+// any work, then take() once per runProviderTurn — so the ceiling reflects real
+// billable calls. DAILY_MAX is therefore the absolute ceiling on upstream CALLS
+// (≈ requests × turns), the true denial-of-wallet spend cap.
+const GLOBAL_RPM = envInt("COPILOT_GLOBAL_RPM", 60); // upstream LLM calls / minute.
+const DAILY_MAX = envInt("COPILOT_DAILY_MAX", 2000); // upstream LLM calls / 24h (hard).
 const globalLimiter = new GlobalRateLimiter(GLOBAL_RPM, 60_000);
 const dailyCounter = new GlobalDailyCounter(DAILY_MAX);
+
+// Whether to trust client-supplied X-Forwarded-For / X-Real-IP for per-IP keying
+// (S2). Only true behind a reverse proxy you control that OVERWRITES those
+// headers with the real client IP; set COPILOT_TRUSTED_PROXY (or TRUSTED_PROXY)
+// to a truthy value there. When unset, those headers are spoofable, so clientIp
+// ignores them and keys all callers into one shared bucket (the GLOBAL caps are
+// the real backstop). Read once at module load — proxy topology is deploy-fixed.
+const TRUST_PROXY = isTruthyEnv(
+  process.env.COPILOT_TRUSTED_PROXY ?? process.env.TRUSTED_PROXY,
+);
+
+/** Truthy-env test: "1"/"true"/"yes"/"on" (case-insensitive) → true. */
+function isTruthyEnv(v: string | undefined): boolean {
+  if (!v) return false;
+  const s = v.trim().toLowerCase();
+  return s === "1" || s === "true" || s === "yes" || s === "on";
+}
 
 /** Reads a positive integer env override, falling back to `dflt`. */
 function envInt(name: string, dflt: number): number {
@@ -89,6 +133,7 @@ export function __resetRateLimitForTests(): void {
   concurrency.reset();
   globalLimiter.reset();
   dailyCounter.reset();
+  clearCooldowns();
 }
 
 type J = Record<string, unknown>;
@@ -133,12 +178,31 @@ const jsonError = (msg: string, status: number): Response =>
   });
 
 /** Same-origin defense-in-depth: when a browser sends an Origin/Referer, its
- * host must match this request's own host. If BOTH are absent we ALLOW the
- * request — legitimate server-to-server callers (and the test harness) send no
- * Origin, and the rate limit is the primary control. Returns true if allowed. */
+ * host must match this request's own host.
+ *
+ * Fail-open heuristic (S4): when BOTH Origin and Referer are absent we normally
+ * ALLOW the request — legitimate server-to-server callers (and the test harness)
+ * send no Origin, and the rate limit is the primary control. But a request that
+ * clearly carries a BROWSER context must NOT be able to bypass the host check by
+ * simply omitting Origin/Referer. Modern browsers attach a Sec-Fetch-Site header
+ * on every fetch (the Fetch Metadata spec) that the page CANNOT forge. So if
+ * Sec-Fetch-Site is present and is anything other than "same-origin"/"same-site"
+ * while no Origin/Referer is given, we treat it as a cross-context browser caller
+ * and REJECT. Genuine server-to-server callers send no Sec-Fetch-Site at all and
+ * are still allowed, so existing no-Origin tests remain green. Returns true if
+ * allowed. */
 function sameOriginOk(req: Request): boolean {
   const stated = req.headers.get("origin") || req.headers.get("referer");
-  if (!stated) return true; // no browser context → allow (not the main control)
+  if (!stated) {
+    // No Origin/Referer. A non-browser caller sends no Fetch-Metadata either →
+    // allow. A real browser always sends Sec-Fetch-Site; only same-origin/
+    // same-site browser contexts may proceed without Origin/Referer.
+    const sfs = req.headers.get("sec-fetch-site");
+    if (sfs && sfs !== "same-origin" && sfs !== "same-site") {
+      return false; // browser cross-site/cross-origin context, no Origin → reject
+    }
+    return true; // no browser context (or same-origin browser) → allow
+  }
   const self =
     req.headers.get("x-forwarded-host") || req.headers.get("host") || "";
   let statedHost: string;
@@ -151,43 +215,46 @@ function sameOriginOk(req: Request): boolean {
 }
 
 export async function POST(request: Request): Promise<Response> {
-  if (!API_KEY) return new Response("not_configured", { status: 503 });
+  // No provider key configured at all → the client falls back to its on-device
+  // engine. (Per-request resolution so newly-added keys/cooldowns are picked up.)
+  if (resolveProviders().length === 0) {
+    return new Response("not_configured", { status: 503 });
+  }
 
-  // --- Abuse gates: all BEFORE any Anthropic call / stream construction. ---
+  // --- Abuse gates: all BEFORE any upstream call / stream construction. ---
 
-  // 1a. Per-IP rate limit (CWE-770). clientIp() derives the IP from
-  // X-Forwarded-For / X-Real-IP. Those headers are only trustworthy behind a
-  // TRUSTED_PROXY (a reverse proxy you control that overwrites them with the real
-  // client IP). When NOT behind such a proxy, XFF is client-controlled and
-  // spoofable — rotating it mints a fresh bucket per request and defeats this
-  // per-IP gate. That is exactly why the GLOBAL caps below (1c/1d) exist: they
-  // are not keyed by IP, so XFF rotation cannot bypass them.
-  const ip = clientIp(request);
+  // 1a. Per-IP rate limit (CWE-770). clientIp() only derives the key from
+  // X-Forwarded-For / X-Real-IP when TRUSTED_PROXY is set — i.e. when a reverse
+  // proxy you control overwrites those headers with the real client IP. Without
+  // it, XFF is client-controlled and spoofable: rotating it would mint a fresh
+  // bucket per request and defeat this gate, so we instead collapse all callers
+  // into one shared, non-spoofable bucket (see clientIp). Either way the GLOBAL
+  // caps below (1c/1d) are the backstop XFF rotation cannot bypass.
+  const ip = clientIp(request, TRUST_PROXY);
   if (!ipLimiter.take(ip)) {
     return jsonError("rate_limited", 429);
   }
 
-  // 1c. GLOBAL per-minute cap across ALL clients (CWE-770). Not keyed by IP, so
-  // XFF rotation can't bypass it. Bounds the aggregate request rate hitting the
-  // billed key regardless of how many distinct "IPs" a flood presents.
-  if (!globalLimiter.take()) {
+  // 1c/1d. GLOBAL per-minute + hard daily caps across ALL clients (CWE-770), not
+  // keyed by IP so XFF rotation can't bypass them. These are now accounted PER
+  // UPSTREAM PROVIDER CALL inside the tool loop (a request makes up to MAX_TURNS
+  // calls), so the ceilings reflect REAL billable spend, not one charge per HTTP
+  // request (C1). Here we only ADMISSION-CHECK (peek, non-mutating): if a budget
+  // is already exhausted, refuse before doing any work. A 429 for the per-minute
+  // cap; a 503 daily_cap for the absolute denial-of-wallet ceiling. (A
+  // multi-INSTANCE deploy still needs a SHARED store + trusted proxy.)
+  if (!globalLimiter.peek()) {
     return jsonError("rate_limited", 429);
   }
-
-  // 1d. GLOBAL hard daily ceiling (CWE-770) — the ABSOLUTE denial-of-wallet
-  // backstop. Once the day's billable-call budget is spent, every request is
-  // refused (503) until the window rolls over, no matter the IP or origin. A
-  // multi-INSTANCE deploy still needs a SHARED store (Redis/Upstash) plus a
-  // trusted reverse proxy for a trustworthy client IP; until then this cap is
-  // the only guarantee on total spend.
-  if (!dailyCounter.take()) {
+  if (!dailyCounter.peek()) {
     return jsonError("daily_cap", 503);
   }
 
-  // 2. Same-origin gate (defense-in-depth; absent Origin+Referer is allowed —
-  // see sameOriginOk). That fail-open path is intentional for server-to-server
-  // callers; the GLOBAL caps above (1c/1d) bound spend on it, so a caller that
-  // simply omits Origin/Referer still can't run up an unbounded bill.
+  // 2. Same-origin gate (defense-in-depth). Absent Origin+Referer is allowed for
+  // genuine server-to-server callers, but a request carrying a cross-site BROWSER
+  // context (unforgeable Sec-Fetch-Site) can no longer dodge the host check by
+  // omitting them (S4 — see sameOriginOk). The GLOBAL caps above (1c/1d) still
+  // bound spend on the remaining fail-open path.
   if (!sameOriginOk(request)) {
     return jsonError("forbidden_origin", 403);
   }
@@ -219,20 +286,13 @@ export async function POST(request: Request): Promise<Response> {
     return jsonError("busy", 429);
   }
 
-  // Machine-readable degraded signal. The response body stays PURE answer text
-  // (so the client's accumulate-everything contract and the route tests are
-  // unchanged); the "this answer is degraded" fact rides out-of-band in a header
-  // instead. We can set it before any text is streamed (the common case: the
-  // upstream call throws on the very first turn, before a single chunk is
-  // enqueued), so a header-aware client can read it alongside the `res.ok` check.
-  //
-  // Caveat (HTTP streaming contract): once the first body chunk is flushed, the
-  // headers are already on the wire and cannot change — so for a *partial* answer
-  // that fails MID-stream this header may not reach a remote client. That case is
-  // still covered by the existing fallback heuristic on the client: an empty (or,
-  // for partial failures, truncated) stream makes it fall back to the on-device
-  // engine and relabel the answer `degraded`. The header is a precise, additive
-  // signal for the dominant zero-text failure path, not a replacement for it.
+  // The response body is PURE answer text (the client's contract is
+  // accumulate-everything). We do NOT emit a separate "degraded" header: it had
+  // no reader and only ever fired on the zero-text failure path, which the client
+  // ALREADY handles — an empty/truncated stream makes it fall back to the
+  // on-device engine and relabel the answer `degraded`. So the empty stream below
+  // (on failure) is itself the degraded signal; the server-side log is what makes
+  // the cause diagnosable (C2).
   const headers = new Headers({
     "content-type": "text/plain; charset=utf-8",
     "cache-control": "no-store",
@@ -245,14 +305,19 @@ export async function POST(request: Request): Promise<Response> {
         await runCopilotStreaming(body, question, (chunk) => {
           controller.enqueue(enc.encode(chunk));
         });
-      } catch {
-        // The live assistant failed — flag the response as degraded so the client
-        // can be honest about the fallback. We add NO body bytes here: the stream
-        // is left empty (or holds only whatever streamed before the failure), so
-        // the client's empty/truncated-stream fallback still drives the on-device
-        // engine. (Header may already be on the wire for a mid-stream failure; see
-        // the note above.)
-        headers.set("x-copilot-degraded", "1");
+      } catch (err) {
+        // Make the failure VISIBLE server-side (dev.log / platform logs). The
+        // body stays empty so the client still falls back to the on-device
+        // engine, but an operator can now SEE the cause — e.g. "anthropic 400:
+        // ... credit balance is too low ...", a 401 auth error, or an unknown
+        // model id — instead of a silent, generic "unavailable".
+        console.error(
+          "[copilot] live assistant failed:",
+          (err as { message?: string })?.message ?? String(err),
+        );
+        // No body bytes are added here: the stream is left empty (or holds only
+        // whatever streamed before the failure), which is itself the client's
+        // signal to fall back to the on-device engine and relabel `degraded`.
       } finally {
         release();
         controller.close();
@@ -267,15 +332,7 @@ export async function POST(request: Request): Promise<Response> {
   return new Response(stream, { headers });
 }
 
-/* --------------------------- the streaming loop -------------------------- */
-
-interface Blk {
-  type: string;
-  toolId?: string;
-  toolName?: string;
-  text: string;
-  json: string;
-}
+/* ----------------------- the provider-failover loop ---------------------- */
 
 async function runCopilotStreaming(
   body: ReqBody,
@@ -294,191 +351,169 @@ async function runCopilotStreaming(
   const history = Array.isArray(body.history)
     ? body.history.slice(-MAX_HISTORY)
     : [];
-  const messages: J[] = [
-    {
-      role: "user",
-      content: buildPreamble(body, question, units, lang, history),
-    },
+  const messages: NeutralMessage[] = [
+    { role: "user", text: buildPreamble(body, question, units, lang, history) },
   ];
 
+  const providersAll = resolveProviders();
   const startedAt = Date.now();
-  let streamedText = false;
+  let answered = false;
+  let toolCallsUsed = 0; // total tool fetches across the loop (C4 budget).
+  let toolRoundDone = false; // has at least one tool round completed?
 
   for (let turn = 0; turn < MAX_TURNS; turn++) {
     // Stop before opening another upstream call once the total budget is spent,
     // so the loop can't outlast the client's fetch timeout.
     if (turn > 0 && Date.now() - startedAt > DEADLINE_MS) {
-      if (!streamedText) onText(deadlineNote(lang));
+      if (!answered) onText(deadlineNote(lang));
       return;
     }
-    const res = await openStream(messages);
-    const blocks: Record<number, Blk> = {};
-    let stop: string | undefined;
 
-    for await (const ev of sseEvents(res)) {
-      const type = ev.type;
-      if (type === "content_block_start") {
-        const idx = ev.index as number;
-        const cb = (ev.content_block ?? {}) as J;
-        blocks[idx] = {
-          type: str(cb.type),
-          toolId: cb.id as string | undefined,
-          toolName: cb.name as string | undefined,
-          text: "",
-          json: "",
-        };
-      } else if (type === "content_block_delta") {
-        const idx = ev.index as number;
-        const delta = (ev.delta ?? {}) as J;
-        const b = blocks[idx];
-        if (!b) continue;
-        if (delta.type === "text_delta") {
-          const t = str(delta.text);
-          b.text += t;
-          if (b.type === "text" && t) {
-            onText(t);
-            streamedText = true;
-          }
-        } else if (delta.type === "input_json_delta") {
-          b.json += str(delta.partial_json);
+    // C5: pick the output-token cap per turn to cut spend on paid providers.
+    // BEFORE any tool result exists the model is either (a) emitting a short
+    // tool-call JSON — whose text we DISCARD anyway — or (b) giving a brief direct
+    // answer (the system prompt asks for 1–3 sentences), both of which fit the
+    // small intermediate cap. Once a tool round has run, the next turn is the
+    // FINAL synthesis answer, so it gets the full budget. This keeps prose answers
+    // un-clipped while shrinking the throwaway tool-selection turns.
+    const turnMaxTokens = toolRoundDone ? MAX_TOKENS : INTERMEDIATE_MAX_TOKENS;
+
+    // Try providers in priority order, skipping any currently cooling down. On a
+    // 429, put that provider on COOLDOWN (honouring its retry hint) and fail over
+    // to the next; on any other error, try the next without a cooldown. The turn
+    // succeeds as soon as one provider responds — this is the multi-provider,
+    // rate-limit-aware failover the user asked for. Nothing is streamed to the
+    // client until a terminal answer, so a failover can't leak partial text.
+    const candidates = activeProviders(providersAll);
+    let result: TurnResult | null = null;
+    for (const p of candidates) {
+      // C1: account the GLOBAL per-minute + hard daily budgets PER ACTUAL upstream
+      // call (each dispatch is a real round-trip to the billed key), not once per
+      // request. If either is now exhausted, stop spending: emit nothing on a
+      // hard stop (empty → on-device fallback) rather than billing past the cap.
+      if (!globalLimiter.take() || !dailyCounter.take()) {
+        console.warn("[copilot] global spend cap reached mid-loop → stopping");
+        return; // hard stop: empty (or partial) stream → client falls back
+      }
+      try {
+        result = await runProviderTurn(p, SYSTEM_PROMPT, TOOLS, messages, turnMaxTokens);
+        break;
+      } catch (err) {
+        if (err instanceof RateLimitError) {
+          markRateLimited(p.name, err.retryAfterMs);
+          console.warn(
+            `[copilot] ${p.name} rate-limited → failover` +
+              (err.retryAfterMs ? ` (cooldown ${Math.round(err.retryAfterMs / 1000)}s)` : ""),
+          );
+          continue;
         }
-      } else if (type === "message_delta") {
-        stop = (ev.delta as J)?.stop_reason as string | undefined;
+        // Auth / billing / bad-model / 5xx / network: log the real reason (this
+        // is what surfaces e.g. a credit-balance problem) and try the next one.
+        console.error(
+          `[copilot] ${p.name} failed:`,
+          (err as { message?: string })?.message ?? String(err),
+        );
+        continue;
       }
     }
 
-    if (stop === "tool_use") {
-      messages.push({ role: "assistant", content: rebuildAssistant(blocks) });
-      const results: J[] = [];
-      for (const b of Object.values(blocks).filter((b) => b.type === "tool_use")) {
-        const out = await runTool(b.toolName ?? "", safeJson(b.json), units, lang);
-        results.push({
-          type: "tool_result",
-          tool_use_id: b.toolId,
-          content: out.text,
-          ...(out.isError ? { is_error: true } : {}),
-        });
+    // Every candidate failed or was cooling down this turn. Leave the stream
+    // EMPTY (no note) so the client falls back to the on-device engine —
+    // preserving the existing graceful-degradation contract for hard failures.
+    if (!result) return;
+
+    if (!result.done && result.toolCalls.length > 0) {
+      // Tool turn: keep any (pre-tool) text only for the model's own context —
+      // do NOT stream it to the user, or a "let me look that up" preamble would
+      // land in front of the real answer.
+      messages.push({ role: "assistant", text: result.text, toolCalls: result.toolCalls });
+      const results: ToolResult[] = [];
+      for (const tc of result.toolCalls) {
+        // C4: cap total tool fetches across the whole loop, so one (or several)
+        // turns requesting many parallel tool calls can't fan out without bound.
+        // Past the budget, feed back a clear note instead of fetching, so the
+        // model wraps up from what it has rather than hanging the request.
+        if (toolCallsUsed >= MAX_TOOL_CALLS) {
+          results.push({
+            id: tc.id,
+            name: tc.name,
+            content: JSON.stringify({ error: "tool budget exhausted for this request" }),
+            isError: true,
+          });
+          continue;
+        }
+        toolCallsUsed++;
+        const out = await runTool(tc.name, tc.args, units, lang);
+        results.push({ id: tc.id, name: tc.name, content: out.text, isError: out.isError });
       }
       if (results.length === 0) return;
-      messages.push({ role: "user", content: results });
+      messages.push({ role: "tool", results });
+      toolRoundDone = true; // next turn is synthesis → it earns the full token cap (C5)
       // Budget spent after this tool round — answer now from what we have rather
       // than starting another (potentially long) upstream turn.
       if (Date.now() - startedAt > DEADLINE_MS) {
-        if (!streamedText) onText(deadlineNote(lang));
+        if (!answered) onText(deadlineNote(lang));
         return;
       }
       continue;
     }
 
-    return; // end_turn — text already streamed via onText
+    // Terminal turn — NOW emit the final answer (the only text the user sees).
+    // C3: if the model hit its output-token cap, the text is TRUNCATED, not a
+    // clean end of turn. We still return the partial answer (better than nothing
+    // and the client expects pure text), but LOG it so a silently cut-off final
+    // answer is observable to operators instead of shipping unnoticed.
+    if (result.truncated) {
+      console.warn(
+        `[copilot] terminal answer truncated at the output-token cap` +
+          ` (stop_reason=${result.stopReason ?? "?"}); returning partial text`,
+      );
+    }
+    if (result.text) {
+      onText(result.text);
+      answered = true;
+    }
+    return;
   }
+
+  // Ran the full MAX_TURNS without the model ending its turn — e.g. a genuinely
+  // multi-step worldwide question that kept requesting tools every round. Don't
+  // resolve SILENTLY: an empty stream would just relabel as a generic offline
+  // fallback (and the on-device engine can't answer such a question either). If
+  // nothing was answered, emit the localized "couldn't finish" note so the user
+  // gets a real, language-correct reply instead of nothing.
+  if (!answered) onText(deadlineNote(lang));
 }
 
-/// Short, localized note streamed when the tool loop runs out of its time
-/// budget before producing an answer. Falls back to English.
+/// Short note streamed when the tool loop can't finish — either the time budget
+/// (DEADLINE_MS) or the MAX_TURNS step budget is spent before the model ends its
+/// turn. Localized for the major supported languages; resolves a regioned tag by
+/// its base code (e.g. "pt-BR" → "pt") and falls back to English otherwise.
 function deadlineNote(lang: string): string {
-  return DEADLINE_NOTES[lang] ?? DEADLINE_NOTES.en;
+  return (
+    DEADLINE_NOTES[lang] ??
+    DEADLINE_NOTES[lang.split("-")[0].toLowerCase()] ??
+    DEADLINE_NOTES.en
+  );
 }
 
 const DEADLINE_NOTES: Record<string, string> = {
   en: "Sorry, that took too long to look up. Please try asking again, perhaps a bit more specifically.",
   de: "Entschuldigung, das hat zu lange gedauert. Bitte frag es noch einmal, gern etwas konkreter.",
+  fr: "Désolé, la recherche a pris trop de temps. Réessaie, si possible de façon un peu plus précise.",
+  es: "Lo siento, la consulta tardó demasiado. Inténtalo de nuevo, quizá de forma más específica.",
+  it: "Spiacente, la ricerca ha richiesto troppo tempo. Riprova, magari in modo un po' più specifico.",
+  pt: "Desculpe, a consulta demorou demais. Tente novamente, talvez de forma mais específica.",
+  nl: "Sorry, het opzoeken duurde te lang. Probeer het opnieuw, het liefst wat specifieker.",
+  pl: "Przepraszam, wyszukiwanie trwało zbyt długo. Spróbuj ponownie, najlepiej nieco bardziej szczegółowo.",
+  ru: "Извините, запрос занял слишком много времени. Попробуйте ещё раз, можно немного конкретнее.",
+  tr: "Üzgünüm, bu arama çok uzun sürdü. Lütfen tekrar deneyin, mümkünse biraz daha belirgin biçimde.",
+  ar: "عذرًا، استغرق البحث وقتًا طويلًا. حاول مرة أخرى، ويفضّل أن يكون سؤالك أكثر تحديدًا.",
+  fa: "متأسفم، این جست‌وجو خیلی طول کشید. لطفاً دوباره و کمی دقیق‌تر بپرسید.",
+  hi: "क्षमा करें, यह जानकारी ढूँढने में बहुत समय लग गया। कृपया थोड़ा और विशिष्ट होकर दोबारा पूछें।",
+  ja: "申し訳ありません、調べるのに時間がかかりすぎました。もう少し具体的に、もう一度お試しください。",
+  zh: "抱歉，这次查询耗时过长。请再试一次，最好更具体一些。",
 };
-
-/// Opens a streaming POST to Anthropic, retrying transient failures (429/529/5xx,
-/// network errors) with exponential backoff honouring `retry-after`.
-async function openStream(messages: J[]): Promise<Response> {
-  const payload = JSON.stringify({
-    model: MODEL,
-    max_tokens: MAX_TOKENS,
-    stream: true,
-    system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-    tools: TOOL_DEFS,
-    messages,
-  });
-  let lastErr: unknown;
-  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-    let res: Response;
-    try {
-      res = await fetch(ANTHROPIC_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "x-api-key": API_KEY,
-          "anthropic-version": ANTHROPIC_VERSION,
-          "content-type": "application/json",
-        },
-        body: payload,
-        signal: AbortSignal.timeout(40000),
-      });
-    } catch (e) {
-      lastErr = e;
-      if (attempt === MAX_RETRIES) throw e;
-      await delay(backoff(attempt));
-      continue;
-    }
-    if (res.ok && res.body) return res;
-    const transient = res.status === 429 || res.status === 529 || res.status >= 500;
-    if (!transient || attempt === MAX_RETRIES) {
-      throw new Error(`anthropic ${res.status}`);
-    }
-    const ra = Number(res.headers.get("retry-after"));
-    await delay(Number.isFinite(ra) && ra > 0 ? ra * 1000 : backoff(attempt));
-  }
-  throw lastErr ?? new Error("anthropic stream failed");
-}
-
-async function* sseEvents(res: Response): AsyncGenerator<J> {
-  const reader = res.body!.getReader();
-  const decoder = new TextDecoder();
-  let buf = "";
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buf += decoder.decode(value, { stream: true });
-    let sep: number;
-    while ((sep = buf.indexOf("\n\n")) >= 0) {
-      const chunk = buf.slice(0, sep);
-      buf = buf.slice(sep + 2);
-      for (const line of chunk.split("\n")) {
-        if (line.startsWith("data:")) {
-          const d = line.slice(5).trimStart();
-          if (d === "[DONE]") continue;
-          try {
-            yield JSON.parse(d) as J;
-          } catch {
-            /* ignore malformed event */
-          }
-        }
-      }
-    }
-  }
-}
-
-function rebuildAssistant(blocks: Record<number, Blk>): J[] {
-  const out: J[] = [];
-  for (const i of Object.keys(blocks).map(Number).sort((a, b) => a - b)) {
-    const b = blocks[i];
-    if (b.type === "text" && b.text) {
-      out.push({ type: "text", text: b.text });
-    } else if (b.type === "tool_use") {
-      out.push({ type: "tool_use", id: b.toolId, name: b.toolName, input: safeJson(b.json) });
-    }
-  }
-  return out;
-}
-
-const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-const backoff = (attempt: number) => Math.min(RETRY_BASE_MS * (1 << attempt), 8000);
-
-function safeJson(s: string): J {
-  if (!s.trim()) return {};
-  try {
-    const j = JSON.parse(s);
-    return j && typeof j === "object" ? (j as J) : {};
-  } catch {
-    return {};
-  }
-}
 
 async function runTool(
   name: string,
@@ -578,9 +613,14 @@ const AIR = "https://air-quality-api.open-meteo.com/v1/air-quality";
 
 async function omGeocode(name: string, lang: string): Promise<J[]> {
   if (name.length < 2) return [];
+  // Open-Meteo's geocoder expects a LOWER-CASE base ISO-639-1 code. A regioned
+  // or mixed-case value (e.g. "pt-BR", "zh-CN") is not recognised and it
+  // silently returns English/native names instead of localized ones. Normalize
+  // to the base code so localized place names come back for regioned tags too.
+  const geoLang = lang.split("-")[0].toLowerCase();
   const url =
     `${GEO}?name=${encodeURIComponent(name)}&count=5` +
-    `&language=${encodeURIComponent(lang)}&format=json`;
+    `&language=${encodeURIComponent(geoLang)}&format=json`;
   const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
   if (!r.ok) throw new Error(`geo ${r.status}`);
   const d = (await r.json()) as J;
@@ -749,7 +789,10 @@ const aqiCategory = (aqi: number) =>
 
 /* ------------------------ system prompt + tools -------------------------- */
 
-const TOOL_DEFS = [
+// Neutral tool specs (provider-independent). Each adapter maps `parameters` to
+// its provider's shape: Anthropic `input_schema`, OpenAI `function.parameters`,
+// Gemini `functionDeclarations[].parameters` (with unsupported keys stripped).
+const TOOLS: ToolSpec[] = [
   {
     name: "geocode",
     description:
@@ -757,7 +800,7 @@ const TOOL_DEFS = [
       "latitude/longitude and country. Call this FIRST whenever the user asks " +
       "about any location other than their currently selected one, before " +
       "fetching that place's forecast or air quality.",
-    input_schema: {
+    parameters: {
       type: "object",
       properties: {
         name: {
@@ -776,7 +819,7 @@ const TOOL_DEFS = [
       "forecast (next 7 days) for a latitude/longitude. All values are already " +
       "converted to the user's preferred units. Use coordinates from geocode, " +
       "or the selected location coordinates in the context block.",
-    input_schema: {
+    parameters: {
       type: "object",
       properties: {
         latitude: { type: "number" },
@@ -792,7 +835,7 @@ const TOOL_DEFS = [
       "Current air quality (US AQI, PM2.5, PM10, ozone, NO2, SO2, CO) and " +
       "pollen levels for a latitude/longitude. Use for questions about air " +
       "quality, pollution, smog, or pollen/allergies.",
-    input_schema: {
+    parameters: {
       type: "object",
       properties: {
         latitude: { type: "number" },

@@ -121,35 +121,41 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
       </nav>
 
       <div className="flex-1 overflow-y-auto no-scrollbar">
-        {/* Favoriten — the user's starred places. Only shown once at least one
-            place has been starred; the star on each row un-favorites it. */}
-        {favorites.length > 0 && (
-          <section aria-label={t("nav.favorites")}>
-            <div className="eyebrow on-glass px-2 pb-2 text-[11px] font-semibold text-ink-dim">
-              {t("nav.favorites")}
-            </div>
+        {/* Favoriten — the user's starred places. The header always shows so a
+            new user gets a localized hint instead of an empty gap; the star on
+            each row un-favorites it. */}
+        <section aria-label={t("nav.favorites")}>
+          <div className="eyebrow on-glass px-2 pb-2 text-[11px] font-semibold text-ink-dim">
+            {t("nav.favorites")}
+          </div>
+          {favorites.length > 0 ? (
             <div className="flex flex-col gap-1">
               {favorites.map((c, i) => (
                 <PlaceRow key={`fav-${c.id}-${i}`} c={c} keyHint={`fav-${c.id}-${i}`} />
               ))}
             </div>
-          </section>
-        )}
+          ) : (
+            <p className="px-2 pb-1 text-xs text-ink-dim">{t("sidebar.favEmpty")}</p>
+          )}
+        </section>
 
         {/* Verlauf — the search history (recently selected places). Each row
-            carries a star so a history entry can be promoted to a favorite. */}
-        {recents.length > 0 && (
-          <section aria-label={t("nav.history")} className={cn(favorites.length > 0 && "mt-5")}>
-            <div className="eyebrow on-glass px-2 pb-2 text-[11px] font-semibold text-ink-dim">
-              {t("nav.history")}
-            </div>
+            carries a star so a history entry can be promoted to a favorite; an
+            empty history shows a one-line hint rather than nothing. */}
+        <section aria-label={t("nav.history")} className="mt-5">
+          <div className="eyebrow on-glass px-2 pb-2 text-[11px] font-semibold text-ink-dim">
+            {t("nav.history")}
+          </div>
+          {recents.length > 0 ? (
             <div className="flex flex-col gap-1">
               {recents.map((c, i) => (
                 <PlaceRow key={`hist-${c.id}-${i}`} c={c} keyHint={`hist-${c.id}-${i}`} />
               ))}
             </div>
-          </section>
-        )}
+          ) : (
+            <p className="px-2 pb-1 text-xs text-ink-dim">{t("sidebar.recentEmpty")}</p>
+          )}
+        </section>
       </div>
 
       <button

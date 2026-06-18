@@ -47,7 +47,7 @@ dependencies:
 
   # Local notifications (severe-weather alerts + daily briefing).
   # timezone is required for zoned daily scheduling (zonedSchedule).
-  flutter_local_notifications: ^21.0.0
+  flutter_local_notifications: ^22.0.1
   timezone: ^0.11.0
 
 dev_dependencies:

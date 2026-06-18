@@ -167,4 +167,33 @@ describe("CommandSearch overlay", () => {
     // Result list is populated from the resolved geocode promise.
     expect(await screen.findByText("Berlin")).toBeInTheDocument();
   });
+
+  it("shows the empty-state hint when there is no query and no recents", () => {
+    // Location context mock supplies recents: [] → with an empty query the panel
+    // would otherwise be blank apart from the "use my location" row. (U3)
+    renderOpen(true);
+    expect(screen.getByText("Search for a place")).toBeInTheDocument();
+  });
+
+  it("surfaces a localized message when geolocation permission is denied (U1)", async () => {
+    // Stub the geolocation API: getCurrentPosition invokes the error callback
+    // with a PERMISSION_DENIED code, the silent dead end we now report.
+    const getCurrentPosition = vi.fn((_ok, err) =>
+      err({ code: 1, PERMISSION_DENIED: 1 }),
+    );
+    vi.stubGlobal("navigator", {
+      ...navigator,
+      geolocation: { getCurrentPosition },
+    });
+    try {
+      renderOpen(true);
+      fireEvent.click(screen.getByText("Use my current location"));
+
+      // The denied copy (map.locateDenied) is announced inline via role="alert".
+      const alert = await screen.findByRole("alert");
+      expect(alert).toHaveTextContent("Location access denied");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
