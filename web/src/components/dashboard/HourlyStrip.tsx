@@ -37,7 +37,15 @@ export function HourlyStrip() {
   return (
     <GlassCard>
       <CardLabel>{t("sec.hourly")}</CardLabel>
-      <div className="-mx-2 mt-3 flex gap-1 overflow-x-auto px-2 pb-1 no-scrollbar">
+      {/* Labelled group: the hour chips are honest aria-pressed toggle buttons
+          (each re-renders the ONE shared detail panel below, no per-hour
+          tabpanel), so role="group" + a localized name — mirroring DaySelector /
+          OutlookStrip — names the set without promising a tablist. */}
+      <div
+        role="group"
+        aria-label={t("sec.hourly")}
+        className="-mx-2 mt-3 flex gap-1 overflow-x-auto px-2 pb-1 no-scrollbar"
+      >
         {hours.map((h, idx) => {
           const d = new Date(h.time);
           const label =
@@ -79,29 +87,36 @@ export function HourlyStrip() {
         })}
       </div>
 
-      {sh && (
-        <motion.div
-          key={sh.time}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22 }}
-          className="inset-surface mt-3 rounded-2xl p-3"
-        >
-          <div className="mb-2.5 flex items-center gap-2">
-            <AnimatedWeatherIcon code={sh.weatherCode} isDay={sh.isDay} label={localizedCondition(sh.weatherCode, code)} className="size-6" />
-            <span className="tnum text-sm font-semibold text-ink">{selTime}</span>
-            <span className="truncate text-xs text-ink-soft">· {localizedCondition(sh.weatherCode, code)}</span>
-          </div>
-          <div className="grid grid-cols-3 gap-3 gap-y-3 text-xs sm:grid-cols-6">
-            <Stat icon={Thermometer} caption={t("lbl.feelsLike")} value={fmtTemp(sh.apparentTemperature, units, true, tag)} />
-            <Stat icon={Wind} caption={t("m.wind")} value={`${fmtSpeed(sh.windSpeed, units, tag)}–${fmtSpeed(sh.windGusts, units, tag)} ${spd}`} />
-            <Stat icon={CloudRain} caption={`${sh.precipitation.toFixed(1)} mm`} value={`${fmtNum(sh.precipitationProbability, tag)}%`} />
-            <Stat icon={Droplets} caption={t("m.humidity")} value={`${fmtNum(sh.humidity, tag)}%`} />
-            <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(sh.uvIndex), tag)} />
-            <Stat icon={Cloud} caption={t("m.cloud")} value={`${fmtNum(sh.cloudCover, tag)}%`} />
-          </div>
-        </motion.div>
-      )}
+      {/* Selecting an hour swaps this panel's contents silently for SR users.
+          A STABLE polite live region (it persists across selections — only the
+          inner motion.div remounts, keyed on the hour) announces the newly
+          selected hour's detail without interrupting. polite, not assertive:
+          this is a user-driven browse, not an alert. */}
+      <div aria-live="polite">
+        {sh && (
+          <motion.div
+            key={sh.time}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22 }}
+            className="inset-surface mt-3 rounded-2xl p-3"
+          >
+            <div className="mb-2.5 flex items-center gap-2">
+              <AnimatedWeatherIcon code={sh.weatherCode} isDay={sh.isDay} label={localizedCondition(sh.weatherCode, code)} className="size-6" />
+              <span className="tnum text-sm font-semibold text-ink">{selTime}</span>
+              <span className="truncate text-xs text-ink-soft">· {localizedCondition(sh.weatherCode, code)}</span>
+            </div>
+            <div className="grid grid-cols-3 gap-3 gap-y-3 text-xs sm:grid-cols-6">
+              <Stat icon={Thermometer} caption={t("lbl.feelsLike")} value={fmtTemp(sh.apparentTemperature, units, true, tag)} />
+              <Stat icon={Wind} caption={t("m.wind")} value={`${fmtSpeed(sh.windSpeed, units, tag)}–${fmtSpeed(sh.windGusts, units, tag)} ${spd}`} />
+              <Stat icon={CloudRain} caption={`${sh.precipitation.toFixed(1)} mm`} value={`${fmtNum(sh.precipitationProbability, tag)}%`} />
+              <Stat icon={Droplets} caption={t("m.humidity")} value={`${fmtNum(sh.humidity, tag)}%`} />
+              <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(sh.uvIndex), tag)} />
+              <Stat icon={Cloud} caption={t("m.cloud")} value={`${fmtNum(sh.cloudCover, tag)}%`} />
+            </div>
+          </motion.div>
+        )}
+      </div>
     </GlassCard>
   );
 }
