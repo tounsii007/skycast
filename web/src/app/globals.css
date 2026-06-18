@@ -224,7 +224,6 @@ body {
 .animate-spin-slow { animation: spin-slow 60s linear infinite; }
 .animate-rise { animation: rise 0.5s ease both; }
 .animate-glow-drift { animation: pro-glow-drift 9s ease-in-out infinite; }
-.animate-glow-drift-alt { animation: pro-glow-drift 13s ease-in-out infinite reverse; }
 
 /* ---------- Interactive card affordance ----------
    CSS-driven hover lift + press feedback for clickable GlassCards. Transform +

@@ -408,17 +408,19 @@ export function ProBoard() {
 function CardGlow({ color }: { color: string }) {
   return (
     <>
-      {/* Brighter corner glow (top-right, behind the icon chip). */}
+      {/* Brighter corner glow (top-right, behind the icon chip). This is the ONE
+          animated layer per card — `will-change:transform` promotes it to its own
+          GPU layer so the constant drift composites cheaply. */}
       <div
         aria-hidden
-        className="animate-glow-drift pointer-events-none absolute -right-12 -top-12 size-28 rounded-full opacity-50 blur-2xl transition-opacity duration-300 group-hover:opacity-90"
+        className="animate-glow-drift pointer-events-none absolute -right-12 -top-12 size-28 rounded-full opacity-50 blur-2xl [will-change:transform] transition-opacity duration-300 group-hover:opacity-90"
         style={{ background: `radial-gradient(circle, ${color}55, transparent 70%)` }}
       />
-      {/* Faint counter-drifting blob (bottom-left) — together they make a slow,
-          living aurora behind the card content. */}
+      {/* Fainter bottom-left blob for aurora depth — STATIC (no animation) and a
+          lighter blur, so the board animates 12 blurred layers, not 24. */}
       <div
         aria-hidden
-        className="animate-glow-drift-alt pointer-events-none absolute -bottom-16 -left-14 size-32 rounded-full opacity-25 blur-3xl transition-opacity duration-300 group-hover:opacity-40"
+        className="pointer-events-none absolute -bottom-16 -left-14 size-32 rounded-full opacity-25 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
         style={{ background: `radial-gradient(circle, ${color}33, transparent 70%)` }}
       />
     </>
