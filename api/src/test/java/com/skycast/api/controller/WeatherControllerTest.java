@@ -12,8 +12,8 @@ import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.Import;
@@ -57,11 +57,11 @@ class WeatherControllerTest {
     @Autowired
     private MockMvc mvc;
 
-    @MockitoBean
+    @MockBean
     private ForecastService forecastService;
-    @MockitoBean
+    @MockBean
     private AirQualityService airQualityService;
-    @MockitoBean
+    @MockBean
     private AlertService alertService;
 
     private static ForecastResponse sampleForecast() {
