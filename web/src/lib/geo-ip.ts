@@ -25,8 +25,14 @@ function toPlace(r: IpResult): GeoPlace {
   };
 }
 
+// Defense-in-depth: `ip` is ultimately derived from attacker-controlled request
+// headers, so even though the route validates it as a strict IP literal we still
+// percent-encode it before interpolation — a crafted/non-IP string can then
+// never path- or query-inject into these third-party provider URLs.
+const enc = (ip?: string): string => (ip ? encodeURIComponent(ip) : "");
+
 async function fromIpwhois(f: typeof fetch, ip?: string): Promise<IpResult | null> {
-  const res = await f(`https://ipwho.is/${ip ?? ""}`);
+  const res = await f(`https://ipwho.is/${enc(ip)}`);
   if (!res.ok) return null;
   const j = (await res.json()) as Record<string, unknown>;
   if (j.success === false) return null;
@@ -46,7 +52,7 @@ async function fromIpwhois(f: typeof fetch, ip?: string): Promise<IpResult | nul
 }
 
 async function fromIpapi(f: typeof fetch, ip?: string): Promise<IpResult | null> {
-  const res = await f(`https://ipapi.co/${ip ? `${ip}/` : ""}json/`);
+  const res = await f(`https://ipapi.co/${ip ? `${enc(ip)}/` : ""}json/`);
   if (!res.ok) return null;
   const j = (await res.json()) as Record<string, unknown>;
   if (j.error) return null;
@@ -65,7 +71,7 @@ async function fromIpapi(f: typeof fetch, ip?: string): Promise<IpResult | null>
 }
 
 async function fromGeojs(f: typeof fetch, ip?: string): Promise<IpResult | null> {
-  const res = await f(`https://get.geojs.io/v1/ip/geo${ip ? `/${ip}` : ""}.json`);
+  const res = await f(`https://get.geojs.io/v1/ip/geo${ip ? `/${enc(ip)}` : ""}.json`);
   if (!res.ok) return null;
   const j = (await res.json()) as Record<string, unknown>;
   const lat = num(j.latitude);

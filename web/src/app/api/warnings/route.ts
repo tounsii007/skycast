@@ -8,7 +8,18 @@
 //           area is simply not shown).
 // Output is normalized to the app's WeatherAlert shape. Fully keyless.
 
+import { anySignal, UPSTREAM_TIMEOUT_MS } from "../_upstream";
+
 export const dynamic = "force-dynamic";
+
+/** Bound a single upstream call: abort it when the client disconnects (the
+ * forwarded request signal) OR when our wall-clock budget elapses, whichever
+ * comes first. Mirrors the shared proxyJson convention so this route no longer
+ * issues unbounded, non-abortable fetches. */
+function upstreamSignal(signal?: AbortSignal): AbortSignal {
+  const timeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
+  return signal ? anySignal([signal, timeout]) : timeout;
+}
 
 type Severity = "advisory" | "watch" | "warning";
 interface Warn {
@@ -76,7 +87,9 @@ const cache = new Map<string, { at: number; text: string }>();
 async function maFeed(slug: string, signal?: AbortSignal): Promise<string> {
   const hit = cache.get(slug);
   if (hit && Date.now() - hit.at < 300_000) return hit.text;
-  const res = await fetch(`https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-${slug}`, { signal });
+  const res = await fetch(`https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-${slug}`, {
+    signal: upstreamSignal(signal),
+  });
   if (!res.ok) throw new Error(`meteoalarm ${res.status}`);
   const text = await res.text();
   cache.set(slug, { at: Date.now(), text });
@@ -131,7 +144,7 @@ async function meteoalarm(
 async function nws(lat: number, lon: number, signal?: AbortSignal): Promise<Warn[]> {
   const res = await fetch(`https://api.weather.gov/alerts/active?point=${lat.toFixed(4)},${lon.toFixed(4)}`, {
     headers: { "User-Agent": "skycast-suite (open-source weather app)", Accept: "application/geo+json" },
-    signal,
+    signal: upstreamSignal(signal),
   });
   if (!res.ok) return [];
   const j = (await res.json()) as { features?: { properties?: Record<string, string> }[] };
@@ -160,10 +173,12 @@ export async function GET(req: Request) {
   const admin1 = url.searchParams.get("admin1") || "";
   try {
     let warnings: Warn[] = [];
+    // Forward the request's AbortSignal so a client disconnect (or our upstream
+    // timeout, applied inside the fetch helpers) cancels the in-flight feed call.
     if (country === "US" && Number.isFinite(lat) && Number.isFinite(lon)) {
-      warnings = await nws(lat, lon);
+      warnings = await nws(lat, lon, req.signal);
     } else if (MA[country]) {
-      warnings = await meteoalarm(MA[country], name, admin1);
+      warnings = await meteoalarm(MA[country], name, admin1, req.signal);
     }
     return Response.json({ warnings });
   } catch {

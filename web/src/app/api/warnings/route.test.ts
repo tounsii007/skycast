@@ -9,10 +9,10 @@ import { GET } from "./route";
 // must degrade to an empty list, never throw, on any failure), so the contract
 // asserted here is: correct parsing, correct country routing, and a [] fallback.
 
-function req(params: Record<string, string>): Request {
+function req(params: Record<string, string>, init?: RequestInit): Request {
   const u = new URL("http://test/api/warnings");
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
-  return new Request(u);
+  return new Request(u, init);
 }
 
 const okJson = (obj: unknown) =>
@@ -155,6 +155,52 @@ describe("GET /api/warnings — NWS parsing", () => {
   it("returns [] (never throws) when NWS responds non-ok", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("nope", { status: 500 })));
     const res = await GET(req({ country: "US", lat: "30", lon: "-90" }));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ warnings: [] });
+  });
+});
+
+describe("GET /api/warnings — upstream is bounded + abortable (A3)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  // Capture the RequestInit.signal each upstream fetch is given.
+  function captureSignal(body: () => Response) {
+    let signal: AbortSignal | undefined;
+    const fetchMock = vi.fn(async (_input: string | URL | Request, init?: RequestInit) => {
+      signal = init?.signal ?? undefined;
+      return body();
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    return { fetchMock, getSignal: () => signal };
+  }
+
+  it("NWS fetch carries an AbortSignal (timeout + forwarded client signal)", async () => {
+    const cap = captureSignal(() => okJson({ features: [] }));
+    await GET(req({ country: "US", lat: "30", lon: "-90" }));
+    const sig = cap.getSignal();
+    // A real signal is passed (so the upstream call is bounded/abortable), not undefined.
+    expect(sig).toBeInstanceOf(AbortSignal);
+    expect(sig!.aborted).toBe(false);
+  });
+
+  it("Meteoalarm feed fetch carries an AbortSignal", async () => {
+    // Slug "slovenia" (SI) — distinct from cache keys used elsewhere.
+    const cap = captureSignal(() => okText(maFeed([])));
+    await GET(req({ country: "SI", name: "Ljubljana", admin1: "Ljubljana" }));
+    const sig = cap.getSignal();
+    expect(sig).toBeInstanceOf(AbortSignal);
+  });
+
+  it("forwards an already-aborted client signal so the upstream aborts too", async () => {
+    // When the client has already disconnected, the composed signal is aborted
+    // and the route still degrades to [] (never throws).
+    const cap = captureSignal(() => okJson({ features: [] }));
+    const ctrl = new AbortController();
+    ctrl.abort();
+    const res = await GET(req({ country: "US", lat: "30", lon: "-90" }, { signal: ctrl.signal }));
+    // The signal handed to fetch reflects the client abort.
+    expect(cap.getSignal()?.aborted).toBe(true);
+    // Contract preserved: a clean empty-warnings JSON, no throw.
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ warnings: [] });
   });
