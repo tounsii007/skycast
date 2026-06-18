@@ -289,9 +289,13 @@ export function mapMetNoToOpenMeteo(
     // air_temperature has no native "feels-like" in compact → reuse the dry-bulb.
     apparent_temperature.push(nz(instant.air_temperature));
     relative_humidity_2m.push(nz(instant.relative_humidity));
-    wind_speed_10m.push(msToKmh(instant.wind_speed));
+    const wkmh = msToKmh(instant.wind_speed);
+    wind_speed_10m.push(wkmh);
     wind_direction_10m.push(nz(instant.wind_from_direction));
-    wind_gusts_10m.push(0); // not in compact
+    // Compact carries no gusts. Use the sustained wind as the physical floor
+    // (a gust is never below the sustained speed) rather than 0, which would
+    // render an impossible "gusts < wind" / a flat 0 alongside a non-zero wind.
+    wind_gusts_10m.push(wkmh);
     cloud_cover.push(nz(instant.cloud_area_fraction));
     pressure_msl.push(nz(instant.air_pressure_at_sea_level));
 
@@ -401,7 +405,8 @@ export function mapMetNoToOpenMeteo(
     relative_humidity_2m: nz(fi.relative_humidity),
     wind_speed_10m: msToKmh(fi.wind_speed),
     wind_direction_10m: nz(fi.wind_from_direction),
-    wind_gusts_10m: 0,
+    wind_gusts_10m: msToKmh(fi.wind_speed), // no gusts in compact; floor at the sustained wind
+
     precipitation: nz(first?.data?.next_1_hours?.details?.precipitation_amount),
     cloud_cover: nz(fi.cloud_area_fraction),
     pressure_msl: nz(fi.air_pressure_at_sea_level),

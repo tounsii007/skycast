@@ -199,6 +199,16 @@ describe("mapMetNoToOpenMeteo", () => {
     expect(mapped.hourly.visibility).toEqual([null, null, null]);
   });
 
+  it("floors absent gusts at the sustained wind (never an impossible gusts < wind, never a bare 0)", () => {
+    const h = mapped.hourly;
+    // compact has no gusts → mirror the sustained wind so the UI never shows a
+    // physically impossible gust below the wind, nor a misleading flat 0.
+    expect(h.wind_gusts_10m).toEqual(h.wind_speed_10m);
+    h.wind_gusts_10m.forEach((g, i) => expect(Number(g)).toBeGreaterThanOrEqual(Number(h.wind_speed_10m[i])));
+    expect(mapped.current.wind_gusts_10m).toBe(mapped.current.wind_speed_10m);
+    expect(Number(mapped.current.wind_gusts_10m)).toBeGreaterThan(0); // wind is 5 m/s in the fixture
+  });
+
   it("derives current{} from the first timeseries entry", () => {
     const c = mapped.current;
     expect(c.time).toBe("2026-06-14T12:00");
