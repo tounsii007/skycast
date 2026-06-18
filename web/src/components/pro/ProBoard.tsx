@@ -113,6 +113,7 @@ export function ProBoard() {
       {/* Solar */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={ACCENTS.mod} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.solar")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl bg-mod/10 text-mod transition-transform duration-300 group-hover:scale-110"><Sun className="size-4" /></span>
@@ -135,6 +136,7 @@ export function ProBoard() {
       {/* Wind energy */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={BRAND} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.wind")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-110"><Wind className="size-4" /></span>
@@ -156,6 +158,7 @@ export function ProBoard() {
       {/* Aviation */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={BRAND} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.aviation")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-110"><Plane className="size-4" /></span>
@@ -180,6 +183,7 @@ export function ProBoard() {
       {/* Agriculture */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={ACCENTS.good} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.agri")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl bg-good/10 text-good transition-transform duration-300 group-hover:scale-110"><Sprout className="size-4" /></span>
@@ -199,6 +203,7 @@ export function ProBoard() {
       {/* Marine */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={ACCENTS.cold} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.marine")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl bg-cold/10 text-cold transition-transform duration-300 group-hover:scale-110"><Waves className="size-4" /></span>
@@ -230,6 +235,7 @@ export function ProBoard() {
       {/* Degree days (energy demand) */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.degreeDays")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
@@ -252,6 +258,7 @@ export function ProBoard() {
       {/* Fire weather */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={fire.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fire")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${fire.color}1a`, color: fire.color }}><Flame className="size-4" /></span>
@@ -273,6 +280,7 @@ export function ProBoard() {
       {/* UV & sun exposure */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={uv.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.uv")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${uv.color}1a`, color: uv.color }}><SunMedium className="size-4" /></span>
@@ -302,6 +310,7 @@ export function ProBoard() {
       {/* Storm risk */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={storm.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.storm")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${storm.color}1a`, color: storm.color }}><CloudLightning className="size-4" /></span>
@@ -330,6 +339,7 @@ export function ProBoard() {
       {/* Crop VPD */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={vpd.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.vpd")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${vpd.color}1a`, color: vpd.color }}><Droplets className="size-4" /></span>
@@ -348,6 +358,7 @@ export function ProBoard() {
       {/* Fog risk */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={fog.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fog")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${fog.color}1a`, color: fog.color }}><CloudFog className="size-4" /></span>
@@ -369,6 +380,7 @@ export function ProBoard() {
       {/* Renewable summary */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard strong className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <CardGlow color={BRAND} />
           <CardLabel>{t("pro.sec.renewable")}</CardLabel>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
             {summaryText(t, solar.kWhPerKWp, wind.avgCF24h)}
@@ -386,6 +398,19 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
     </motion.div>
+  );
+}
+
+// Soft accent glow bleeding from the card's top-right corner — the "brand glow"
+// of modern app cards. Tinted by the card's metric colour and intensified on
+// hover (the GlassCard is the positioned `group` ancestor).
+function CardGlow({ color }: { color: string }) {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute -right-12 -top-12 size-28 rounded-full opacity-50 blur-2xl transition-opacity duration-300 group-hover:opacity-90"
+      style={{ background: `radial-gradient(circle, ${color}55, transparent 70%)` }}
+    />
   );
 }
 
