@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { AlertTriangle, Building2, Clock, Compass, Droplets, Factory, Globe, Landmark, MapPin, Mountain, Snowflake, Sun, Trophy, Umbrella, Wind } from "lucide-react";
+import { AlertTriangle, Building2, Clock, Compass, Droplets, Factory, Flame, Globe, Landmark, MapPin, Mountain, PartyPopper, Snowflake, Sun, Trophy, Umbrella, Wind } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { AFRICA, ASIA, BEACHES, CITIES, HISTORIC, INDUSTRIAL, LAKE, MIDDLE_EAST, MOUNTAINS, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
+import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
 import {
   beachScoreWith,
   briefWarning,
@@ -30,7 +30,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 
-type Cat = "nearby" | "cities" | "middleEast" | "africa" | "asia" | "beaches" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
+type Cat = "nearby" | "cities" | "middleEast" | "africa" | "asia" | "hottest" | "coldest" | "party" | "beaches" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
 
 // Pool for the "Nearby" tab — all city-like destinations (deduped by name in
 // nearestDestinations). Activity-specific lists (beaches/ski/worldcup/industrial)
@@ -73,6 +73,9 @@ interface CatDef {
   icon: typeof Building2;
   list: Destination[];
   score: (b: import("@/lib/open-meteo").CurrentBrief) => ScoreResult;
+  /** Optional override of the SORT order (default: by `score` desc). Used by the
+   *  hottest/coldest tabs to rank by live temperature instead of comfort. */
+  sortKey?: (b: import("@/lib/open-meteo").CurrentBrief) => number;
 }
 
 const CATS: CatDef[] = [
@@ -80,6 +83,9 @@ const CATS: CatDef[] = [
   { key: "middleEast", labelKey: "travel.middleEast", icon: Sun, list: MIDDLE_EAST, score: comfortScoreWith },
   { key: "africa", labelKey: "travel.africa", icon: Compass, list: AFRICA, score: comfortScoreWith },
   { key: "asia", labelKey: "travel.asia", icon: Globe, list: ASIA, score: comfortScoreWith },
+  { key: "hottest", labelKey: "travel.hottest", icon: Flame, list: HOTTEST, score: comfortScoreWith, sortKey: (b) => b.tempMax },
+  { key: "coldest", labelKey: "travel.coldest", icon: Snowflake, list: COLDEST, score: comfortScoreWith, sortKey: (b) => -b.tempMin },
+  { key: "party", labelKey: "travel.party", icon: PartyPopper, list: PARTY, score: comfortScoreWith },
   { key: "beaches", labelKey: "travel.beaches", icon: Umbrella, list: BEACHES, score: beachScoreWith },
   { key: "ski", labelKey: "travel.ski", icon: Snowflake, list: SKI, score: skiScoreWith },
   { key: "mountains", labelKey: "travel.mountains", icon: Mountain, list: MOUNTAINS, score: comfortScoreWith },
@@ -168,7 +174,9 @@ export function TravelExplorer() {
 
   const ranked = [...data]
     .map((d) => ({ ...d, result: active.score(d.brief) }))
-    .sort((a, b) => b.result.score - a.result.score);
+    .sort((a, b) =>
+      active.sortKey ? active.sortKey(b.brief) - active.sortKey(a.brief) : b.result.score - a.result.score,
+    );
 
   return (
     <div>
