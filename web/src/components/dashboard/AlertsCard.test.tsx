@@ -1,0 +1,60 @@
+// @vitest-environment jsdom
+import { render, screen, cleanup, act } from "@testing-library/react";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import type { Forecast } from "@/lib/types";
+import { LocaleProvider } from "@/lib/i18n";
+
+const baseDaily = {
+  date: "2026-06-18", weatherCode: 2, tempMax: 28, tempMin: 15,
+  precipitationProbability: 10, precipitationSum: 0,
+  sunrise: "2026-06-18T05:10", sunset: "2026-06-18T21:41",
+  uvIndexMax: 6, windSpeedMax: 20,
+};
+const base: Forecast = {
+  latitude: 50.8, longitude: 8.77, timezone: "Europe/Berlin",
+  current: {
+    time: "2026-06-18T12:00", temperature: 24, apparentTemperature: 24, weatherCode: 2,
+    isDay: true, windSpeed: 8, windDirection: 250, windGusts: 20, humidity: 58,
+    pressure: 1017, precipitation: 0, cloudCover: 40, uvIndex: 4, visibility: 24000,
+  },
+  hourly: [],
+  daily: [baseDaily],
+};
+const CALM: Forecast = base;
+const HOT: Forecast = { ...base, daily: [{ ...baseDaily, tempMax: 39 }] }; // ≥35 → heat alert
+
+let forecast: Forecast | null = CALM;
+vi.mock("@/lib/forecast-context", () => ({ useForecastData: () => ({ forecast }) }));
+vi.mock("@/lib/location-context", () => ({ useLocation: () => ({ place: { id: 1, name: "Marburg", latitude: 50.8, longitude: 8.77 }, units: "metric" }) }));
+vi.mock("@/lib/hooks", () => ({ useAirQuality: () => ({ data: null }) }));
+vi.mock("@/lib/warnings", () => ({ fetchOfficialWarnings: () => Promise.resolve([]) }));
+
+import { AlertsCard } from "./AlertsCard";
+
+const renderCard = async () => {
+  const r = render(<LocaleProvider><AlertsCard /></LocaleProvider>);
+  await act(async () => {}); // flush the official-warnings effect
+  return r;
+};
+
+afterEach(() => { cleanup(); forecast = CALM; });
+
+describe("AlertsCard", () => {
+  it("shows the all-clear state when nothing is warned", async () => {
+    const { container } = await renderCard();
+    expect(screen.queryByText("🔥")).toBeNull(); // no heat (or any) alert tile
+    expect(container.textContent && container.textContent.length).toBeGreaterThan(0);
+  });
+
+  it("surfaces a heat alert when a day is ≥35°C", async () => {
+    forecast = HOT;
+    await renderCard();
+    expect(screen.getByText("🔥")).toBeInTheDocument(); // heat alert tile icon
+  });
+
+  it("falls back to a skeleton while the forecast loads", async () => {
+    forecast = null;
+    await renderCard();
+    expect(screen.queryByText("🔥")).toBeNull();
+  });
+});
