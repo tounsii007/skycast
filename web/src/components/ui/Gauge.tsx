@@ -69,7 +69,7 @@ export function Gauge({
             cy={cy}
             r={r}
             fill="none"
-            stroke="rgba(148,168,214,0.14)"
+            stroke="rgba(148,168,214,0.26)"
             strokeWidth={thickness}
             strokeLinecap="round"
             strokeDasharray={dash}

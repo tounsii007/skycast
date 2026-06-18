@@ -288,7 +288,11 @@ export function ProBoard() {
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={uv.now} max={12} color={uv.color} size={104} label={fmtNum(Math.round(uv.now), tag)} sublabel={t(uv.bandKey)} name={t("pro.sec.uv")} />
             <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
-              <div><span className="font-semibold text-ink-soft">{uv.isDay ? `${fmtNum(uv.burnMin, tag)} min` : "—"}</span> {t("pro.uv.burnTime")}</div>
+              {/* Burn time only makes sense in daylight — at night the badge
+                  below ("After dark") carries the state instead of a bare dash. */}
+              {uv.isDay && (
+                <div><span className="font-semibold text-ink-soft">{fmtNum(uv.burnMin, tag)} min</span> {t("pro.uv.burnTime")}</div>
+              )}
               <div><span className="font-semibold text-ink-soft">{fmtNum(Math.round(uv.max), tag)}</span> {t("pro.lbl.peakToday")}</div>
             </div>
           </div>
@@ -368,7 +372,12 @@ export function ProBoard() {
             <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
               <div><span className="font-semibold text-ink-soft">{fmtNum(fog.spread, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}°</span> {t("pro.fog.spread")}</div>
               <div><span className="font-semibold text-ink-soft">{fmtNum(Math.round(fog.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
-              <div><span className="font-semibold text-ink-soft">{fog.onset}</span> {t("pro.fog.onset")}</div>
+              {/* "--" means no fog onset in the window — show a real state, not a dash. */}
+              <div>
+                {fog.onset === "--"
+                  ? <span className="font-semibold text-ink-soft">{t("pro.fog.clear")}</span>
+                  : <><span className="font-semibold text-ink-soft">{fog.onset}</span> {t("pro.fog.onset")}</>}
+              </div>
             </div>
           </div>
           {fog.lowVis && (
