@@ -21,7 +21,11 @@ import { ACCENTS } from "@/lib/colors";
 
 const scoreHue = (s: number) => (s >= 75 ? ACCENTS.good : s >= 50 ? ACCENTS.mod : ACCENTS.bad);
 
-export function CopilotRecommendations() {
+/** The outdoor-conditions advice column: a score gauge + hourly suitability, an
+ *  optional sunrise/sunset card, and severity-ordered clothing/activity/health/
+ *  allergy groups. `showSun` lets a host that already shows sunrise/sunset (the
+ *  dashboard) hide the duplicate while keeping the rest. */
+export function CopilotRecommendations({ showSun = true }: { showSun?: boolean } = {}) {
   const { forecast } = useForecastData();
   const { place, units } = useLocation();
   const { t, code, tag } = useLocale();
@@ -140,7 +144,7 @@ export function CopilotRecommendations() {
         )}
       </GlassCard>
 
-      {sunValid && day0 && (
+      {showSun && sunValid && day0 && (
         <GlassCard>
           <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset").toLowerCase()}</CardLabel>
           <div

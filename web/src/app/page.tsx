@@ -15,6 +15,7 @@ import { StatsChart } from "@/components/dashboard/StatsChart";
 import { AiCard } from "@/components/dashboard/AiCard";
 import { TravelCard } from "@/components/dashboard/TravelCard";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
+import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
 
 export default function DashboardPage() {
   return (
@@ -48,6 +49,9 @@ export default function DashboardPage() {
       <div className="grid content-start gap-4">
         <AlertsCard />
         <AiCard />
+        {/* Outdoor-conditions advice: score gauge + what-to-wear / health /
+            pollen / activities (sunrise/sunset omitted — its own card is below). */}
+        <CopilotRecommendations showSun={false} />
         <SunriseSunsetCard />
         <TravelCard />
       </div>
