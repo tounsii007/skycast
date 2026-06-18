@@ -49,7 +49,7 @@ export function TenDay() {
   return (
     <GlassCard>
       <div className="flex items-center justify-between">
-        <CardLabel>{t("sec.tenDay")}</CardLabel>
+        <CardLabel>{t("sec.fifteenDay")}</CardLabel>
         <span className="tnum text-xs text-ink-dim">
           {fmtTemp(weekMin, units, true, tag)} · {fmtTemp(weekMax, units, true, tag)}
         </span>

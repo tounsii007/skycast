@@ -56,7 +56,7 @@ describe("UI string tables are complete for every language", () => {
 
 describe("switching language actually changes values (no accidental English copies)", () => {
   it("distinctive labels differ from English in de / fr / it", () => {
-    const sample = ["nav.overview", "m.humidity", "sec.tenDay", "lbl.feelsLike"];
+    const sample = ["nav.overview", "m.humidity", "sec.fifteenDay", "lbl.feelsLike"];
     for (const key of sample) {
       expect(STRINGS.de[key], `de ${key}`).not.toBe(STRINGS.en[key]);
       expect(STRINGS.fr[key], `fr ${key}`).not.toBe(STRINGS.en[key]);
