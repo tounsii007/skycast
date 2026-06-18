@@ -13,6 +13,7 @@ import {
   briefWarning,
   comfortScoreWith,
   destinationId,
+  inRegion,
   nearestDestinations,
   scoreLabel,
   skiScoreWith,
@@ -20,6 +21,7 @@ import {
   worldCupEditions,
   worldCupYears,
   type ScoreResult,
+  type TravelRegion,
 } from "@/lib/travel";
 import { ACCENTS } from "@/lib/colors";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
@@ -36,6 +38,24 @@ type Cat = "nearby" | "cities" | "middleEast" | "africa" | "asia" | "hottest" | 
 // nearestDestinations). Activity-specific lists (beaches/ski/worldcup/industrial)
 // are excluded so "nearby" stays "cities near you".
 const NEARBY_POOL: Destination[] = [...CITIES, ...MOUNTAINS, ...HISTORIC, ...LAKE];
+
+// Region filter options (continents + the Arab-world overlay). "worldwide" is the
+// default no-op filter and is always present. Applied to every category EXCEPT
+// WM-Städte (which has its own year filter) and Nearby (distance filter only).
+const REGIONS: { key: TravelRegion; labelKey: string }[] = [
+  { key: "worldwide", labelKey: "travel.worldwide" },
+  { key: "europe", labelKey: "travel.europe" },
+  { key: "americas", labelKey: "travel.americas" },
+  { key: "asia", labelKey: "travel.asia" },
+  { key: "arab", labelKey: "travel.arab" },
+  { key: "africa", labelKey: "travel.africa" },
+  { key: "oceania", labelKey: "travel.oceania" },
+];
+
+// Nearby-tab distance steps — km (metric) and mi (imperial) share an index so a
+// unit switch keeps the chosen step. Default index 2 (≈1000 km / 600 mi).
+const NEARBY_RADII_KM = [250, 500, 1000, 2500];
+const NEARBY_RADII_MI = [150, 300, 600, 1500];
 
 /** Live local wall clock (with seconds) for a destination's timezone. */
 function LocalClock({ timezone, tag }: { timezone: string; tag: string }) {
@@ -101,12 +121,19 @@ export function TravelExplorer() {
   const { t, tag, code } = useLocale();
   const router = useRouter();
   const [cat, setCat] = useState<Cat>("nearby");
+  const [region, setRegion] = useState<TravelRegion>("worldwide");
+  const [radiusIdx, setRadiusIdx] = useState(2); // default ≈1000 km / 600 mi
 
   // "Nearby" tab — the closest city-like destinations to the current location,
-  // re-ranked below by weather. Recomputed only when the location moves.
+  // re-ranked below by weather. Its only control is the distance picker: the
+  // radius (stored as a unit-agnostic index) bounds the proximity scan, so a
+  // smaller radius really does narrow the list (min:0 → may be empty, handled
+  // by the empty state). Recomputed when the location or the radius changes.
+  const nearbyKm =
+    units === "imperial" ? Math.round(NEARBY_RADII_MI[radiusIdx] * 1.609344) : NEARBY_RADII_KM[radiusIdx];
   const nearbyList = useMemo(
-    () => nearestDestinations(NEARBY_POOL, place.latitude, place.longitude, { radiusKm: 900, min: 8, max: 12 }),
-    [place.latitude, place.longitude],
+    () => nearestDestinations(NEARBY_POOL, place.latitude, place.longitude, { radiusKm: nearbyKm, min: 0, max: 24 }),
+    [place.latitude, place.longitude, nearbyKm],
   );
   const nearbyCat: CatDef = { key: "nearby", labelKey: "travel.nearby", icon: MapPin, list: nearbyList, score: comfortScoreWith };
 
@@ -161,11 +188,30 @@ export function TravelExplorer() {
   // World-Cup year sub-filter: when the WM-Städte tab is open, a year picker
   // (default the most recent edition, 2026) narrows the hosts to that edition.
   const isWorldcup = active.key === "worldcup";
+  const isNearby = active.key === "nearby";
+  const showRegion = !isWorldcup && !isNearby;
   const wcEditions = useMemo(() => worldCupEditions(WORLDCUP), []);
   const [wcYear, setWcYear] = useState<number>(() => wcEditions[0] ?? 2026);
+
+  // Region sub-filter (continent / Arab-world overlay) for every category except
+  // WM-Städte and Nearby. Counts come from the STATIC catalogue so each pill
+  // advertises how many destinations it would surface; a region with 0 is shown
+  // but disabled. If the active category has none in the selected region (e.g.
+  // switching to Africa while "Americas" is picked) we fall back to Worldwide for
+  // display without discarding the selection — it re-applies on a matching tab.
+  // Plain computed (the React Compiler auto-memoizes this) — cheap: ≤7 regions ×
+  // the active list. A manual useMemo keyed on `active.list` trips the compiler's
+  // preserve-manual-memoization rule, since that derived property may change.
+  const regionCounts = {} as Record<TravelRegion, number>;
+  for (const r of REGIONS) regionCounts[r.key] = active.list.filter((d) => inRegion(d.countryCode, r.key)).length;
+  const effectiveRegion: TravelRegion =
+    showRegion && region !== "worldwide" && regionCounts[region] === 0 ? "worldwide" : region;
+
   const list = isWorldcup
     ? WORLDCUP.filter((d) => worldCupYears(d.blurb ?? "").includes(wcYear))
-    : active.list;
+    : showRegion && effectiveRegion !== "worldwide"
+      ? active.list.filter((d) => inRegion(d.countryCode, effectiveRegion))
+      : active.list;
   const { data, loading } = useDestinationBriefs(list);
 
   // Category tabs — the shared Segmented control owns the roving-tabindex +
@@ -212,15 +258,74 @@ export function TravelExplorer() {
         </div>
       )}
 
+      {showRegion && (
+        <div className="-mt-1 mb-4 flex flex-wrap gap-1.5" role="group" aria-label={t("travel.region")}>
+          {REGIONS.map((r) => {
+            const n = regionCounts[r.key];
+            const selected = effectiveRegion === r.key;
+            const disabled = n === 0;
+            return (
+              <button
+                key={r.key}
+                type="button"
+                disabled={disabled}
+                onClick={() => setRegion(r.key)}
+                aria-pressed={selected}
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
+                  selected
+                    ? "bg-brand/20 text-brand ring-1 ring-brand/40"
+                    : disabled
+                      ? "cursor-not-allowed bg-white/[0.02] text-ink-dim/50"
+                      : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"
+                }`}
+              >
+                {t(r.labelKey)}
+                <span className={`tnum rounded-full px-1.5 text-[10px] ${selected ? "bg-brand/25" : "bg-white/[0.06]"}`}>
+                  {fmtNum(n, tag)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {isNearby && (
+        <div className="-mt-1 mb-4 flex flex-wrap gap-1.5" role="group" aria-label={t("travel.distance")}>
+          {(units === "imperial" ? NEARBY_RADII_MI : NEARBY_RADII_KM).map((val, idx) => {
+            const selected = idx === radiusIdx;
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setRadiusIdx(idx)}
+                aria-pressed={selected}
+                className={`tnum rounded-full px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
+                  selected
+                    ? "bg-brand/20 text-brand ring-1 ring-brand/40"
+                    : "bg-white/[0.04] text-ink-soft hover:bg-white/[0.08] hover:text-ink"
+                }`}
+              >
+                {fmtNum(val, tag)} {units === "imperial" ? "mi" : "km"}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div
         id="travel-tabpanel"
         role="tabpanel"
         aria-labelledby={`travel-tab-${active.key}`}
         className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
       >
-        {loading && ranked.length === 0
-          ? Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-3xl glass" />)
-          : ranked.map((r, i) => {
+        {loading && ranked.length === 0 ? (
+          Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-3xl glass" />)
+        ) : ranked.length === 0 ? (
+          <div className="col-span-full grid place-items-center py-12 text-center text-sm text-ink-dim">
+            {t("travel.noResults")}
+          </div>
+        ) : (
+          ranked.map((r, i) => {
               const sl = scoreLabel(r.result.score);
               const rationale = r.result.factors.map((f) => t(f)).join(" · ");
               const warn = briefWarning(r.brief);
@@ -302,7 +407,8 @@ export function TravelExplorer() {
                   </div>
                 </motion.button>
               );
-            })}
+            })
+        )}
       </div>
     </div>
   );

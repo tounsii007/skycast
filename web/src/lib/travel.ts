@@ -284,3 +284,89 @@ export function worldCupEditions(list: Destination[]): number[] {
   for (const d of list) for (const y of worldCupYears(d.blurb ?? "")) set.add(y);
   return [...set].sort((a, b) => b - a);
 }
+
+/* ------------------------------- regions ---------------------------------- */
+
+// Continent buckets for the travel-explorer region filter, keyed by ISO 3166-1
+// alpha-2 country code. The five continents PARTITION every country into exactly
+// one bucket; "arab" (below) is a CROSS-CONTINENT overlay, so a country can match
+// both its continent and "arab" — the filters are independent views, not a
+// partition. Transcontinental calls follow tourism convention, not strict
+// geography: Russia / Turkey / Cyprus → Europe; Kazakhstan / Georgia / Armenia →
+// Asia; Egypt → Africa (+ Arab); Greenland → Americas.
+const EUROPE_CC = new Set([
+  "AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FO",
+  "FR", "GB", "GG", "GI", "GR", "HR", "HU", "IE", "IM", "IS", "IT", "JE", "LI", "LT", "LU", "LV",
+  "MC", "MD", "ME", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "RU", "SE", "SI", "SK", "SM",
+  "TR", "UA", "VA", "XK",
+]);
+const ASIA_CC = new Set([
+  "AE", "AF", "AM", "AZ", "BD", "BH", "BN", "BT", "CN", "GE", "HK", "ID", "IL", "IN", "IQ", "IR",
+  "JO", "JP", "KG", "KH", "KP", "KR", "KW", "KZ", "LA", "LB", "LK", "MM", "MN", "MO", "MV", "MY",
+  "NP", "OM", "PH", "PK", "PS", "QA", "SA", "SG", "SY", "TH", "TJ", "TL", "TM", "TW", "UZ", "VN",
+  "YE",
+]);
+const AFRICA_CC = new Set([
+  "AO", "BF", "BI", "BJ", "BW", "CD", "CF", "CG", "CI", "CM", "CV", "DJ", "DZ", "EG", "EH", "ER",
+  "ET", "GA", "GH", "GM", "GN", "GQ", "GW", "KE", "KM", "LR", "LS", "LY", "MA", "MG", "ML", "MR",
+  "MU", "MW", "MZ", "NA", "NE", "NG", "RW", "SC", "SD", "SL", "SN", "SO", "SS", "ST", "SZ", "TD",
+  "TG", "TN", "TZ", "UG", "ZA", "ZM", "ZW",
+]);
+const AMERICAS_CC = new Set([
+  "AG", "AI", "AR", "AW", "BB", "BL", "BM", "BO", "BQ", "BR", "BS", "BZ", "CA", "CL", "CO", "CR",
+  "CU", "CW", "DM", "DO", "EC", "FK", "GD", "GF", "GL", "GP", "GT", "GY", "HN", "HT", "JM", "KN",
+  "KY", "LC", "MF", "MQ", "MS", "MX", "NI", "PA", "PE", "PM", "PR", "PY", "SR", "SV", "SX", "TC",
+  "TT", "US", "UY", "VC", "VE", "VG", "VI",
+]);
+const OCEANIA_CC = new Set([
+  "AS", "AU", "CK", "FJ", "FM", "GU", "KI", "MH", "MP", "NC", "NF", "NR", "NU", "NZ", "PF", "PG",
+  "PW", "SB", "TK", "TO", "TV", "VU", "WF", "WS",
+]);
+
+// The 22 Arab League members — a cross-continent overlay spanning Western Asia
+// and North Africa. Israel (IL) is excluded from the travel data entirely by
+// design and is not in any list here; Palestine (PS) is included for correctness
+// but never appears in the data.
+const ARAB_CC = new Set([
+  "AE", "BH", "DJ", "DZ", "EG", "IQ", "JO", "KM", "KW", "LB", "LY", "MA", "MR", "OM", "PS", "QA",
+  "SA", "SD", "SO", "SY", "TN", "YE",
+]);
+
+/** The travel-explorer region filters. "worldwide" is the default (no filter);
+ *  "arab" is the Arab-League overlay, the rest are continents. */
+export type TravelRegion = "worldwide" | "europe" | "americas" | "asia" | "arab" | "africa" | "oceania";
+
+/** The continent bucket for a country code, or null if unmapped. ("arab" is an
+ *  overlay, not a continent, and is deliberately not returned here.) Exported so
+ *  a data test can assert every Destination maps to a known continent. */
+export function continentOf(cc: string): "EU" | "AS" | "AF" | "AMER" | "OC" | null {
+  const c = cc.toUpperCase();
+  if (EUROPE_CC.has(c)) return "EU";
+  if (ASIA_CC.has(c)) return "AS";
+  if (AFRICA_CC.has(c)) return "AF";
+  if (AMERICAS_CC.has(c)) return "AMER";
+  if (OCEANIA_CC.has(c)) return "OC";
+  return null;
+}
+
+/** Whether a country code belongs to a travel-explorer region. "worldwide"
+ *  always matches; "arab" tests the Arab-League overlay; the rest test the
+ *  continent partition. */
+export function inRegion(cc: string, region: TravelRegion): boolean {
+  if (region === "worldwide") return true;
+  const c = cc.toUpperCase();
+  switch (region) {
+    case "europe":
+      return EUROPE_CC.has(c);
+    case "asia":
+      return ASIA_CC.has(c);
+    case "africa":
+      return AFRICA_CC.has(c);
+    case "americas":
+      return AMERICAS_CC.has(c);
+    case "oceania":
+      return OCEANIA_CC.has(c);
+    case "arab":
+      return ARAB_CC.has(c);
+  }
+}

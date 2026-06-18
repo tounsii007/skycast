@@ -14,10 +14,29 @@ import {
   briefWarning,
   worldCupYears,
   worldCupEditions,
+  inRegion,
+  continentOf,
   TRAVEL_ID_BASE,
 } from "@/lib/travel";
 import type { CurrentBrief } from "@/lib/open-meteo";
-import type { Destination } from "@/lib/travel-data";
+import {
+  AFRICA,
+  ASIA,
+  BEACHES,
+  CITIES,
+  COLDEST,
+  HISTORIC,
+  HOTTEST,
+  INDUSTRIAL,
+  ISLANDS,
+  LAKE,
+  MIDDLE_EAST,
+  MOUNTAINS,
+  PARTY,
+  SKI,
+  WORLDCUP,
+  type Destination,
+} from "@/lib/travel-data";
 
 const brief = (over: Partial<CurrentBrief> = {}): CurrentBrief => ({
   temperature: 22,
@@ -284,5 +303,60 @@ describe("worldCupYears / worldCupEditions", () => {
       { name: "D", country: "x", countryCode: "XX", lat: 0, lon: 0, blurb: "no year" },
     ];
     expect(worldCupEditions(list)).toEqual([2026, 1994, 1966]);
+  });
+});
+
+describe("regions", () => {
+  const ALL_LISTS: Destination[] = [
+    ...CITIES, ...MIDDLE_EAST, ...AFRICA, ...ASIA, ...HOTTEST, ...COLDEST, ...PARTY,
+    ...BEACHES, ...ISLANDS, ...SKI, ...MOUNTAINS, ...HISTORIC, ...LAKE, ...WORLDCUP, ...INDUSTRIAL,
+  ];
+
+  it("maps every destination's country to a known continent", () => {
+    // The region filter shows a count per continent; an unmapped country would
+    // silently vanish from every continent pill. Guard against that for the
+    // whole catalogue (and any future additions).
+    const unmapped = [...new Set(ALL_LISTS.filter((d) => continentOf(d.countryCode) === null).map((d) => d.countryCode))];
+    expect(unmapped).toEqual([]);
+  });
+
+  it("never excludes a city from Israel by region (IL is absent from the data by design)", () => {
+    expect(ALL_LISTS.some((d) => d.countryCode === "IL")).toBe(false);
+  });
+
+  it("'worldwide' matches every country", () => {
+    expect(inRegion("DE", "worldwide")).toBe(true);
+    expect(inRegion("ZZ", "worldwide")).toBe(true);
+  });
+
+  it("continents partition: a country matches exactly one continent region", () => {
+    const continents = ["europe", "asia", "africa", "americas", "oceania"] as const;
+    for (const cc of ["DE", "JP", "EG", "US", "AU", "BR", "RU", "TR"]) {
+      const hits = continents.filter((r) => inRegion(cc, r));
+      expect(hits).toHaveLength(1);
+    }
+  });
+
+  it("places transcontinental countries by tourism convention", () => {
+    expect(inRegion("RU", "europe")).toBe(true); // Russia → Europe
+    expect(inRegion("TR", "europe")).toBe(true); // Turkey → Europe
+    expect(inRegion("KZ", "asia")).toBe(true); // Kazakhstan → Asia
+    expect(inRegion("EG", "africa")).toBe(true); // Egypt → Africa
+    expect(inRegion("GL", "americas")).toBe(true); // Greenland → Americas
+  });
+
+  it("'arab' is a cross-continent overlay (Gulf + North Africa, not Iran/Turkey/Israel)", () => {
+    expect(inRegion("SA", "arab")).toBe(true); // Saudi Arabia (also Asia)
+    expect(inRegion("SA", "asia")).toBe(true);
+    expect(inRegion("EG", "arab")).toBe(true); // Egypt (also Africa)
+    expect(inRegion("MA", "arab")).toBe(true); // Morocco
+    expect(inRegion("IR", "arab")).toBe(false); // Iran is Persian, not Arab
+    expect(inRegion("TR", "arab")).toBe(false); // Turkey is not Arab
+    expect(inRegion("IL", "arab")).toBe(false);
+  });
+
+  it("is case-insensitive on the country code", () => {
+    expect(inRegion("de", "europe")).toBe(true);
+    expect(continentOf("jp")).toBe("AS");
   });
 });
