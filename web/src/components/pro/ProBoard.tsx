@@ -200,37 +200,29 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
 
-      {/* Marine */}
-      <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
-          <CardGlow color={ACCENTS.cold} />
-          <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.marine")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl bg-cold/10 text-cold transition-transform duration-300 group-hover:scale-110"><Waves className="size-4" /></span>
-          </div>
-          {marine.available ? (
-            <>
-              <div className="mt-3 flex items-end gap-2">
-                <span className="text-4xl font-semibold text-ink">
-                  <CountUp value={waveValue} format={(n) => fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} />
-                </span>
-                <span className="mb-1 text-sm text-ink-soft">{waveUnit} {t("pro.marine.waveHeight")}</span>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
-                <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(marine.wavePeriod), tag)} s</div>{t("pro.marine.period")}</div>
-                <div><div className="font-semibold text-ink-soft">{compass(marine.waveDirection)}</div>{t("pro.marine.direction")}</div>
-              </div>
-            </>
-          ) : (
-            <div className="grid h-32 place-items-center text-center text-sm text-ink-dim">
-              <div>
-                <Waves className="mx-auto mb-2 size-6 opacity-50" />
-                {t("pro.marine.inland")}
-              </div>
+      {/* Marine — coastal only. Inland the card is omitted entirely rather than
+          shown as a dead "no marine data" placeholder taking a full grid cell. */}
+      {marine.available && (
+        <motion.div variants={card} whileHover="hover">
+          <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+            <CardGlow color={ACCENTS.cold} />
+            <div className="flex items-center justify-between">
+              <CardLabel>{t("pro.sec.marine")}</CardLabel>
+              <span className="grid size-7 place-items-center rounded-xl bg-cold/10 text-cold transition-transform duration-300 group-hover:scale-110"><Waves className="size-4" /></span>
             </div>
-          )}
-        </GlassCard>
-      </motion.div>
+            <div className="mt-3 flex items-end gap-2">
+              <span className="text-4xl font-semibold text-ink">
+                <CountUp value={waveValue} format={(n) => fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} />
+              </span>
+              <span className="mb-1 text-sm text-ink-soft">{waveUnit} {t("pro.marine.waveHeight")}</span>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
+              <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(marine.wavePeriod), tag)} s</div>{t("pro.marine.period")}</div>
+              <div><div className="font-semibold text-ink-soft">{compass(marine.waveDirection)}</div>{t("pro.marine.direction")}</div>
+            </div>
+          </GlassCard>
+        </motion.div>
+      )}
 
       {/* Degree days (energy demand) */}
       <motion.div variants={card} whileHover="hover">
