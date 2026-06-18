@@ -294,14 +294,16 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     saveConversation(messages);
   }, [messages]);
 
-  // Auto-rotate the intro suggestion chips through the pool every few seconds so
-  // the user keeps seeing fresh questions. Only at the intro (messages ≤ 1), and
-  // never while hovering/focusing the row or under reduced motion.
+  // Auto-rotate the suggestion chips through the pool every few seconds — BOTH the
+  // intro set and the post-answer follow-ups — so several different questions keep
+  // coming up to tap. Paused while hovering/focusing the chips, frozen for reduced
+  // motion. (Chips are hidden while the copilot thinks; the counter keeps advancing
+  // so the next visible set differs.)
   useEffect(() => {
-    if (reduceMotion || chipsPaused || messages.length > 1) return;
+    if (reduceMotion || chipsPaused) return;
     const id = setInterval(() => setChipPage((p) => p + 1), 5000);
     return () => clearInterval(id);
-  }, [reduceMotion, chipsPaused, messages.length]);
+  }, [reduceMotion, chipsPaused]);
 
   // Stick to the bottom on new messages — but ONLY when the user is already near
   // it, so scrolling up to re-read isn't yanked back down by the next chunk.
@@ -555,19 +557,14 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
         if (!idle || cooldownActive) return null;
         const intro = messages.length <= 1;
         const pool = contextKeys.length >= 6 ? contextKeys : PROMPT_KEYS;
-        const N = 6;
-        let keys: string[];
-        let rowKey: string;
-        if (intro) {
-          const pages = Math.max(1, Math.ceil(pool.length / N));
-          const page = chipPage % pages;
-          keys = pool.slice(page * N, page * N + N);
-          rowKey = `intro-${page}`;
-        } else {
-          const start = messages.length % pool.length;
-          keys = Array.from({ length: 3 }, (_, k) => pool[(start + k) % pool.length]);
-          rowKey = `follow-${messages.length}`;
-        }
+        // A rotating window of the pool for BOTH the intro (6 chips) and the
+        // post-answer follow-ups (4 chips), auto-cycled by the effect above so the
+        // user always has several fresh suggestions to tap.
+        const N = intro ? 6 : 4;
+        const pages = Math.max(1, Math.ceil(pool.length / N));
+        const page = chipPage % pages;
+        const keys = pool.slice(page * N, page * N + N);
+        const rowKey = `${intro ? "i" : "f"}-${page}`;
         return (
           <div className="px-5 pb-3">
             <AnimatePresence mode="wait" initial={false}>
