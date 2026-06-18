@@ -66,7 +66,7 @@ export function CurrentHero() {
 
   return (
     <GlassCard strong className="overflow-hidden" padded={false}>
-      <div className="relative p-6 sm:p-7">
+      <div className="relative p-5 sm:p-7">
         <motion.div
           initial={{ y: 10 }}
           animate={{ y: 0 }}
@@ -127,7 +127,7 @@ export function CurrentHero() {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:grid-cols-4">
           {chips.map((chip) => (
             <div
               key={chip.label}

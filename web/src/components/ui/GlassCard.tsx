@@ -28,7 +28,8 @@ export function GlassCard({
     "relative overflow-hidden rounded-3xl",
     strong ? "glass-strong" : "glass",
     sheen && "sheen",
-    padded && "p-5",
+    // Tighter padding on small screens to reclaim space, roomier from `sm` up.
+    padded && "p-4 sm:p-5",
     interactive && "card-interactive",
     className,
   );

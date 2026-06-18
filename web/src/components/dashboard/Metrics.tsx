@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
 import { aqiBand, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, toDistance, uvBand } from "@/lib/units";
+import { weatherKind } from "@/lib/weather-codes";
 import { Gauge } from "@/components/ui/Gauge";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -73,9 +74,119 @@ export function UvCard() {
 }
 
 /* ----------------------------- Sunrise / set ----------------------------- */
+/* ---- Sun/Moon arc weather visuals (always animated, weather + day/night aware) ---- */
+
+function SunMarker({ cx, cy, reduce }: { cx: number; cy: number; reduce: boolean }) {
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
+      <motion.circle
+        cx={cx}
+        cy={cy}
+        r={6}
+        fill="rgba(255,210,76,0.22)"
+        animate={reduce ? undefined : { r: [6, 9.5, 6], opacity: [0.55, 0.12, 0.55] }}
+        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <circle cx={cx} cy={cy} r="3.6" fill={ACCENTS.mod} style={{ filter: "drop-shadow(0 0 6px rgba(255,210,76,0.95))" }} />
+    </motion.g>
+  );
+}
+
+function MoonMarker({ reduce }: { reduce: boolean }) {
+  const cx = 40;
+  const cy = 20;
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>
+      <motion.circle
+        cx={cx}
+        cy={cy}
+        r={6.5}
+        fill="rgba(180,200,255,0.16)"
+        animate={reduce ? undefined : { r: [6.5, 9, 6.5], opacity: [0.5, 0.14, 0.5] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.g animate={reduce ? undefined : { y: [0, -1.4, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>
+        <circle cx={cx} cy={cy} r="3.8" fill="#cfd8ff" style={{ filter: "drop-shadow(0 0 5px rgba(180,200,255,0.85))" }} />
+      </motion.g>
+    </motion.g>
+  );
+}
+
+const STAR_POS: Array<[number, number]> = [[18, 16], [30, 9], [55, 7], [64, 14], [78, 21], [86, 32]];
+function Stars({ reduce }: { reduce: boolean }) {
+  return (
+    <>
+      {STAR_POS.map(([x, y], i) => (
+        <motion.circle
+          key={i}
+          cx={x}
+          cy={y}
+          r={0.8}
+          fill="#dfe6ff"
+          animate={reduce ? undefined : { opacity: [0.2, 0.9, 0.2] }}
+          transition={{ duration: 2 + (i % 3), repeat: Infinity, delay: i * 0.4, ease: "easeInOut" }}
+        />
+      ))}
+    </>
+  );
+}
+
+function Cloud({ x, y, scale }: { x: number; y: number; scale: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`} fill="rgba(202,214,236,0.85)">
+      <ellipse cx="0" cy="2" rx="9" ry="3.4" />
+      <circle cx="-4" cy="0" r="3.6" />
+      <circle cx="0.5" cy="-1.6" r="4.4" />
+      <circle cx="4.6" cy="0.3" r="3.8" />
+    </g>
+  );
+}
+
+const DROP_POS: Array<[number, number]> = [[36, 27], [43, 29], [50, 28], [58, 30], [65, 28]];
+function Precip({ wet, reduce }: { wet: boolean; reduce: boolean }) {
+  return (
+    <>
+      {DROP_POS.map(([x, y], i) => (
+        <motion.circle
+          key={i}
+          cx={x}
+          cy={y}
+          r={wet ? 0.7 : 1}
+          fill={wet ? "rgba(120,170,255,0.95)" : "rgba(232,242,255,0.95)"}
+          animate={reduce ? undefined : { y: [0, 16], opacity: [0, 1, 0] }}
+          transition={{ duration: 1.2 + (i % 3) * 0.25, repeat: Infinity, delay: i * 0.22, ease: "linear" }}
+        />
+      ))}
+    </>
+  );
+}
+
+function CloudLayer({ wet, snowy, reduce }: { wet: boolean; snowy: boolean; reduce: boolean }) {
+  return (
+    <>
+      <motion.g
+        opacity={0.92}
+        animate={reduce ? undefined : { x: [0, 6, 0] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <Cloud x={42} y={19} scale={1} />
+      </motion.g>
+      <motion.g
+        opacity={0.6}
+        animate={reduce ? undefined : { x: [0, -5, 0] }}
+        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <Cloud x={66} y={25} scale={0.7} />
+      </motion.g>
+      {(wet || snowy) && <Precip wet={wet} reduce={reduce} />}
+    </>
+  );
+}
+
 export function SunriseSunsetCard() {
   const { forecast, loading } = useForecastData();
   const { t, tag } = useLocale();
+  const reduce = useReducedMotion() ?? false;
   // Read the wall clock only on the client, after mount, so SSR and the first
   // client render emit identical markup (no hydration mismatch). `null` is the
   // neutral server / pre-hydration state; refresh the live position each minute.
@@ -108,10 +219,23 @@ export function SunriseSunsetCard() {
   const h = Math.floor(lengthMs / 3600_000);
   const m = Math.floor((lengthMs % 3600_000) / 60000);
 
-  // Sun position along a semicircular arc.
+  // Sun position along the daylight arc (frac = elapsed daylight).
   const angle = Math.PI * (1 - frac);
   const cx = 50 + 42 * Math.cos(angle);
   const cy = 56 - 42 * Math.sin(angle);
+
+  // The current weather drives the scene: clear → bright sun, overcast → muted +
+  // drifting clouds, rain/snow → clouds + falling precip; at night → moon + stars.
+  // All of it animates continuously (respecting prefers-reduced-motion).
+  const kind = weatherKind(forecast.current.weatherCode);
+  const wet = kind === "rain" || kind === "drizzle" || kind === "thunder";
+  const snowy = kind === "snow";
+  const cloudy = wet || snowy || kind === "cloudy" || kind === "partly" || kind === "fog";
+  const skyGlow = !isUp
+    ? "rgba(110,140,230,0.22)" // night — cool blue
+    : cloudy
+      ? "rgba(170,188,214,0.22)" // overcast day — muted
+      : "rgba(255,184,84,0.32)"; // clear day — warm
 
   return (
     <GlassCard>
@@ -125,21 +249,17 @@ export function SunriseSunsetCard() {
               <stop offset="100%" stopColor={ACCENTS.warn} />
             </linearGradient>
             <linearGradient id="sunSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="rgba(255,184,84,0.30)" />
-              <stop offset="100%" stopColor="rgba(255,184,84,0)" />
+              <stop offset="0%" stopColor={skyGlow} />
+              <stop offset="100%" stopColor="rgba(0,0,0,0)" />
             </linearGradient>
           </defs>
-          {/* warm sky glow beneath the arc */}
-          <motion.path
-            d="M8,56 A42,42 0 0 1 92,56 Z"
-            fill="url(#sunSky)"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: isUp ? 1 : 0.3 }}
-            transition={{ duration: 1.1, ease: "easeOut" }}
-          />
+          {/* sky glow beneath the arc — color follows day/night + weather */}
+          <motion.path d="M8,56 A42,42 0 0 1 92,56 Z" fill="url(#sunSky)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.1, ease: "easeOut" }} />
+          {/* night sky stars (clear or between clouds) */}
+          {!isUp && <Stars reduce={reduce} />}
           {/* dotted full track */}
           <path d="M8,56 A42,42 0 0 1 92,56" fill="none" stroke="rgba(148,168,214,0.16)" strokeWidth="1.5" strokeDasharray="2 3" />
-          {/* progress arc — draws in to the live sun position */}
+          {/* progress arc — elapsed daylight */}
           <motion.path
             d="M8,56 A42,42 0 0 1 92,56"
             fill="none"
@@ -153,24 +273,10 @@ export function SunriseSunsetCard() {
             transition={{ duration: 1.3, ease: [0.2, 0.8, 0.2, 1] }}
           />
           <line x1="8" y1="56" x2="92" y2="56" stroke="rgba(148,168,214,0.2)" strokeWidth="1" />
-          {isUp && (
-            <motion.g
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1, type: "spring", stiffness: 220, damping: 16 }}
-              style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            >
-              <motion.circle
-                cx={cx}
-                cy={cy}
-                r={6}
-                fill="rgba(255,210,76,0.22)"
-                animate={{ r: [6, 9.5, 6], opacity: [0.55, 0.12, 0.55] }}
-                transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-              />
-              <circle cx={cx} cy={cy} r="3.6" fill={ACCENTS.mod} style={{ filter: "drop-shadow(0 0 6px rgba(255,210,76,0.95))" }} />
-            </motion.g>
-          )}
+          {/* sun by day, moon by night — always gently animated */}
+          {isUp ? <SunMarker cx={cx} cy={cy} reduce={reduce} /> : <MoonMarker reduce={reduce} />}
+          {/* weather overlay: drifting clouds + rain/snow */}
+          {cloudy && <CloudLayer wet={wet} snowy={snowy} reduce={reduce} />}
         </svg>
       </div>
       <div className="mt-1 flex items-center justify-between">

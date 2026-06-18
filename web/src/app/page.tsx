@@ -19,23 +19,23 @@ import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendati
 export default function DashboardPage() {
   return (
     <DashboardGate>
-    <div className="grid gap-4 pb-6 xl:grid-cols-3">
+    <div className="grid gap-3 pb-6 sm:gap-4 xl:grid-cols-3">
       {/* Main column */}
-      <div className="grid content-start gap-4 xl:col-span-2">
+      <div className="grid content-start gap-3 sm:gap-4 xl:col-span-2">
         <CurrentHero />
         <HourlyStrip />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
           <TenDay />
-          <div className="grid content-start gap-4">
-            <div className="grid grid-cols-2 gap-4">
+          <div className="grid content-start gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <AirQualityCard />
               <UvCard />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <WindCard />
               <HumidityCard />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <PressureCard />
               <VisibilityCard />
             </div>
@@ -48,7 +48,7 @@ export default function DashboardPage() {
           outdoor-conditions advice (score gauge + what-to-wear / health / pollen /
           activities; sunrise/sunset omitted — its own card follows), then sun
           times, then the travel ranking. */}
-      <div className="grid content-start gap-4">
+      <div className="grid content-start gap-3 sm:gap-4">
         <AlertsCard />
         <CopilotRecommendations showSun={false} />
         <SunriseSunsetCard />
