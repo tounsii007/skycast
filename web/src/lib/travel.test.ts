@@ -12,6 +12,7 @@ import {
   distanceKm,
   nearestDestinations,
   briefWarning,
+  warningScore,
   worldCupYears,
   worldCupEditions,
   inRegion,
@@ -365,5 +366,24 @@ describe("regions", () => {
   it("is case-insensitive on the country code", () => {
     expect(inRegion("de", "europe")).toBe(true);
     expect(continentOf("jp")).toBe("AS");
+  });
+});
+
+describe("warningScore", () => {
+  it("is 0 when there is nothing to warn about", () => {
+    expect(warningScore(brief({ weatherCode: 0, windSpeed: 5, tempMax: 22, precipProbMax: 0 }))).toBe(0);
+  });
+
+  it("ranks a severe (sev 2) warning above a notable (sev 1) one", () => {
+    const severe = warningScore(brief({ weatherCode: 95 })); // thunderstorm → sev 2
+    const notable = warningScore(brief({ weatherCode: 0, windSpeed: 42 })); // strong wind → sev 1
+    expect(severe).toBeGreaterThan(notable);
+    expect(notable).toBeGreaterThan(0);
+  });
+
+  it("boosts thunderstorms above an equally-severe non-storm extreme", () => {
+    const thunder = warningScore(brief({ weatherCode: 95, windSpeed: 10, tempMax: 25 })); // sev 2 storm
+    const heat = warningScore(brief({ weatherCode: 0, tempMax: 39, windSpeed: 10 })); // sev 2 extreme heat
+    expect(thunder).toBeGreaterThan(heat);
   });
 });
