@@ -10,23 +10,40 @@ import {
 const reqWith = (headers: Record<string, string>): Request =>
   new Request("https://example.test/api/copilot", { headers });
 
-describe("clientIp", () => {
+// clientIp now takes an explicit `trustProxy` flag (S2): the forwarded headers
+// are only honoured when the deployment opts in via TRUSTED_PROXY. These cases
+// pass `true` because they exercise exactly that proxy-trusted parsing path.
+describe("clientIp (trustProxy = true)", () => {
   it("uses the first x-forwarded-for hop", () => {
-    expect(clientIp(reqWith({ "x-forwarded-for": "203.0.113.7, 70.41.3.18, 150.172.238.178" }))).toBe(
+    expect(clientIp(reqWith({ "x-forwarded-for": "203.0.113.7, 70.41.3.18, 150.172.238.178" }), true)).toBe(
       "203.0.113.7",
     );
   });
   it("trims whitespace around the first hop", () => {
-    expect(clientIp(reqWith({ "x-forwarded-for": "  198.51.100.2 , 10.0.0.1" }))).toBe("198.51.100.2");
+    expect(clientIp(reqWith({ "x-forwarded-for": "  198.51.100.2 , 10.0.0.1" }), true)).toBe("198.51.100.2");
   });
   it("falls back to x-real-ip when XFF is absent", () => {
-    expect(clientIp(reqWith({ "x-real-ip": "192.0.2.44" }))).toBe("192.0.2.44");
+    expect(clientIp(reqWith({ "x-real-ip": "192.0.2.44" }), true)).toBe("192.0.2.44");
   });
   it("falls back to x-real-ip when XFF is present but empty", () => {
-    expect(clientIp(reqWith({ "x-forwarded-for": "", "x-real-ip": "192.0.2.99" }))).toBe("192.0.2.99");
+    expect(clientIp(reqWith({ "x-forwarded-for": "", "x-real-ip": "192.0.2.99" }), true)).toBe("192.0.2.99");
   });
   it("returns 'unknown' when no proxy headers exist (shared bucket)", () => {
-    expect(clientIp(reqWith({}))).toBe("unknown");
+    expect(clientIp(reqWith({}), true)).toBe("unknown");
+  });
+});
+
+// S2: with no trusted proxy the forwarded headers are spoofable, so they must be
+// IGNORED — every caller collapses into ONE shared, non-spoofable bucket so XFF
+// rotation can't mint a fresh per-IP bucket on each request.
+describe("clientIp (trustProxy = false)", () => {
+  it("ignores spoofable XFF/XRI and returns one shared bucket", () => {
+    expect(clientIp(reqWith({ "x-forwarded-for": "203.0.113.7" }), false)).toBe("untrusted");
+    expect(clientIp(reqWith({ "x-real-ip": "192.0.2.44" }), false)).toBe("untrusted");
+    // Two different spoofed IPs map to the SAME key → no per-request bucket churn.
+    expect(clientIp(reqWith({ "x-forwarded-for": "1.1.1.1" }), false)).toBe(
+      clientIp(reqWith({ "x-forwarded-for": "2.2.2.2" }), false),
+    );
   });
 });
 
@@ -93,6 +110,15 @@ describe("GlobalRateLimiter", () => {
     g.reset();
     expect(g.take(t0)).toBe(true);
   });
+
+  it("peek() reports admission without consuming a hit", () => {
+    const g = new GlobalRateLimiter(1, 1000);
+    const t0 = 7_500_000;
+    expect(g.peek(t0)).toBe(true); // would be allowed…
+    expect(g.peek(t0)).toBe(true); // …and peeking again does NOT consume it
+    expect(g.take(t0)).toBe(true);
+    expect(g.peek(t0)).toBe(false); // now full → next take would be denied
+  });
 });
 
 describe("GlobalDailyCounter", () => {
@@ -130,6 +156,15 @@ describe("GlobalDailyCounter", () => {
     expect(c.take(t0)).toBe(false);
     c.reset();
     expect(c.take(t0)).toBe(true);
+  });
+
+  it("peek() reports admission without incrementing the count", () => {
+    const c = new GlobalDailyCounter(1, 1000);
+    const t0 = 12_000_000;
+    expect(c.peek(t0)).toBe(true); // budget free…
+    expect(c.peek(t0)).toBe(true); // …peeking again does NOT spend it
+    expect(c.take(t0)).toBe(true);
+    expect(c.peek(t0)).toBe(false); // hard cap reached → next take denied
   });
 });
 

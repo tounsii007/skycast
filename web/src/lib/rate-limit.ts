@@ -4,13 +4,18 @@
 // server-side Claude tool loop billed to a server-only key — so unthrottled
 // abuse is a denial-of-wallet risk. Independent controls:
 //
-//   - A per-IP sliding-window limiter (caps requests/min from one client).
+//   - A per-IP sliding-window limiter (caps requests/min from one client). It
+//     only keys on X-Forwarded-For / X-Real-IP when the caller declares a trusted
+//     proxy (clientIp(req, trustProxy)); otherwise those spoofable headers are
+//     ignored and all callers share one bucket (see clientIp).
 //   - A global concurrent-in-flight cap (caps simultaneous upstream tool loops).
-//   - A GLOBAL sliding-window limiter (caps total requests/min across ALL
+//   - A GLOBAL sliding-window limiter (caps total upstream CALLS/min across ALL
 //     clients) and a GLOBAL hard daily counter (an absolute ceiling on billable
 //     calls/day). These two are NOT keyed by IP, so X-Forwarded-For rotation —
-//     which defeats only the per-IP limiter — cannot bypass them. The daily
-//     counter is the absolute backstop on total spend.
+//     which defeats only the per-IP limiter — cannot bypass them. The route
+//     accounts them per ACTUAL upstream provider call (one request makes several),
+//     using take() to spend and peek() to admission-check; the daily counter is
+//     the absolute backstop on total spend.
 //
 // IMPORTANT: this state lives in module memory, so it only protects a SINGLE
 // instance. On serverless or multi-instance deployments each instance keeps its
@@ -18,10 +23,21 @@
 // real protection there, back these with a shared store (e.g. Redis / Upstash)
 // keyed by IP, and a distributed semaphore for the global cap.
 
-/** The client's public IP from proxy headers (first x-forwarded-for hop, then
- * x-real-ip), mirroring src/app/api/location/route.ts. Falls back to a constant
- * so unkeyed callers still share one bucket rather than bypassing the limiter. */
-export function clientIp(req: Request): string {
+/** The client's per-IP bucket key.
+ *
+ * X-Forwarded-For / X-Real-IP are CLIENT-CONTROLLED unless a reverse proxy you
+ * own overwrites them with the real client IP. So we only derive the key from
+ * those headers when `trustProxy` is true (the caller sets it from an explicit
+ * TRUSTED_PROXY env — see route.ts). When it is FALSE we deliberately collapse
+ * every caller into ONE shared, non-spoofable bucket ("untrusted") instead of
+ * trusting attacker-supplied headers: rotating XFF then cannot mint a fresh
+ * per-IP bucket on each request, so the per-IP limiter degrades to a single
+ * shared limit rather than being silently bypassed. (The GLOBAL caps in route.ts
+ * are the real denial-of-wallet backstop in that untrusted case.)
+ *
+ * The first x-forwarded-for hop then x-real-ip mirrors src/app/api/location. */
+export function clientIp(req: Request, trustProxy: boolean): string {
+  if (!trustProxy) return "untrusted"; // headers are spoofable → one shared bucket
   const xff = req.headers.get("x-forwarded-for");
   const ip =
     (xff ? xff.split(",")[0].trim() : "") || req.headers.get("x-real-ip") || "";
@@ -113,6 +129,17 @@ export class GlobalRateLimiter {
     return true;
   }
 
+  /** Non-mutating admission check: true if the next `take()` WOULD be allowed.
+   *  Lets a request be rejected up front (before any work) when the bucket is
+   *  already full, while the actual accounting happens per upstream call. */
+  peek(now: number = Date.now()): boolean {
+    const cutoff = now - this.windowMs;
+    const live = this.hits.length && this.hits[0] <= cutoff
+      ? this.hits.filter((t) => t > cutoff).length
+      : this.hits.length;
+    return live < this.limit;
+  }
+
   /** Clears all state. Used by tests to keep runs isolated. */
   reset(): void {
     this.hits = [];
@@ -143,6 +170,14 @@ export class GlobalDailyCounter {
     if (this.count >= this.limit) return false;
     this.count++;
     return true;
+  }
+
+  /** Non-mutating admission check: true if the next `take()` WOULD be allowed.
+   *  Lets a request be refused up front once the day's budget is already spent,
+   *  while the actual accounting happens per billable upstream call. */
+  peek(now: number = Date.now()): boolean {
+    this.rollover(now);
+    return this.count < this.limit;
   }
 
   /** Resets the window if the current one has fully elapsed. */

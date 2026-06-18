@@ -184,7 +184,13 @@ describe("POST /api/copilot (streaming)", () => {
 
     expect(bodies[0].stream).toBe(true);
     expect(bodies[0].model).toBe("claude-opus-4-8");
-    expect(bodies[0].max_tokens).toBe(2048);
+    // C5: the first turn is a tool-selection turn (its text is discarded), so it
+    // uses the small INTERMEDIATE cap (default 512) to save tokens; the FINAL
+    // synthesis turn after a tool round keeps the full 2048 budget (asserted
+    // below). This is the intentional intermediate-vs-terminal split.
+    expect(bodies[0].max_tokens).toBe(512);
+    expect(bodies[1].max_tokens).toBe(2048); // after a tool round → full budget
+    expect(bodies[2].max_tokens).toBe(2048); // final answer → full budget
     expect(bodies[0].system[0].cache_control).toEqual({ type: "ephemeral" });
     expect(bodies[0].tools.map((t) => t.name)).toEqual(
       expect.arrayContaining(["geocode", "get_forecast", "get_air_quality"]),
@@ -255,6 +261,7 @@ describe("POST /api/copilot (streaming)", () => {
 
   it("yields an empty stream when the upstream call fails (client falls back)", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "k-test");
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubGlobal(
       "fetch",
       vi.fn(async (input: string | URL | Request): Promise<Response> =>
@@ -265,6 +272,34 @@ describe("POST /api/copilot (streaming)", () => {
     const res = await POST(post(reqBody("is it hot", "en")));
     expect(res.status).toBe(200);
     expect(await res.text()).toBe("");
+    // The hard failure must be logged server-side (observability), including the
+    // upstream status and body, so an operator can diagnose it.
+    expect(errSpy).toHaveBeenCalled();
+    const logged = errSpy.mock.calls.flat().join(" ");
+    expect(logged).toContain("anthropic 400");
+    errSpy.mockRestore();
+  });
+
+  it("surfaces the upstream credit/billing reason in the server log", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "k-test");
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const billing = JSON.stringify({
+      type: "error",
+      error: { type: "invalid_request_error", message: "Your credit balance is too low to access the Anthropic API." },
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request): Promise<Response> =>
+        isAnthropic(String(input)) ? sse(billing, 400) : json({}),
+      ),
+    );
+    const { POST } = await import("./route");
+    const res = await POST(post(reqBody("Wie warm ist es in Mahdia, Tunesien?")));
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe(""); // empty → client falls back gracefully
+    const logged = errSpy.mock.calls.flat().join(" ");
+    expect(logged).toContain("credit balance is too low");
+    errSpy.mockRestore();
   });
 });
 
@@ -272,6 +307,10 @@ describe("POST /api/copilot (abuse gates)", () => {
   beforeEach(() => {
     vi.resetModules();
     vi.stubEnv("ANTHROPIC_API_KEY", "k-test");
+    // S2: the per-IP limiter only keys on X-Forwarded-For when a trusted proxy is
+    // declared. These gate tests assert per-IP bucketing (distinct spoofed IPs →
+    // distinct buckets), which is exactly the proxy-trusted path, so opt in.
+    vi.stubEnv("COPILOT_TRUSTED_PROXY", "1");
   });
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -354,6 +393,33 @@ describe("POST /api/copilot (abuse gates)", () => {
     await res.text();
   });
 
+  // S4: the no-Origin/Referer path no longer fails fully open. A real browser
+  // always sends an unforgeable Sec-Fetch-Site header; a cross-site/cross-origin
+  // browser context cannot dodge the host check by simply omitting Origin/Referer.
+  it("rejects a cross-site browser request that omits Origin/Referer (403)", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const res = await POST(post(reqBody("is it hot", "en"), { "sec-fetch-site": "cross-site" }));
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: "forbidden_origin" });
+  });
+
+  it("still allows a same-origin browser fetch that omits Origin/Referer (Sec-Fetch-Site: same-origin)", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const res = await POST(post(reqBody("is it hot", "en"), { "sec-fetch-site": "same-origin" }));
+    expect(res.status).toBe(200);
+    await res.text();
+  });
+
+  it("still allows a genuine server-to-server caller (no Origin/Referer, no Sec-Fetch-Site)", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const res = await POST(post(reqBody("is it hot", "en")));
+    expect(res.status).toBe(200);
+    await res.text();
+  });
+
   it("rejects an oversized body via content-length (413)", async () => {
     stubOkAnthropic();
     const { POST } = await import("./route");
@@ -405,6 +471,37 @@ describe("POST /api/copilot (abuse gates)", () => {
   });
 });
 
+// S2: WITHOUT a declared trusted proxy, the per-IP limiter must NOT trust the
+// spoofable X-Forwarded-For — every rotated IP collapses into ONE shared bucket,
+// so XFF rotation can't mint a fresh per-IP allowance on each request.
+describe("POST /api/copilot (untrusted proxy → XFF rotation can't mint buckets)", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.stubEnv("ANTHROPIC_API_KEY", "k-test");
+    // NOTE: COPILOT_TRUSTED_PROXY is deliberately UNSET here.
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("rate-limits despite rotating XFF when no trusted proxy is configured", async () => {
+    stubOkAnthropic();
+    const { POST, __resetRateLimitForTests } = await import("./route");
+    __resetRateLimitForTests();
+    // The per-IP cap is 15/window. With XFF untrusted, all 15 rotated IPs share
+    // the single "untrusted" bucket, so the 16th rotated IP is still blocked.
+    for (let i = 0; i < 15; i++) {
+      const ok = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": `45.0.0.${i}` }));
+      expect(ok.status).toBe(200);
+      await ok.text();
+    }
+    const blocked = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": "45.0.0.200" }));
+    expect(blocked.status).toBe(429);
+    expect(await blocked.json()).toEqual({ error: "rate_limited" });
+  });
+});
+
 // The GLOBAL caps are the denial-of-wallet backstop that XFF rotation and a
 // fail-open origin cannot bypass: every request uses a DISTINCT spoofed IP (so
 // the per-IP limiter never trips) yet the global per-minute / daily ceilings
@@ -414,6 +511,10 @@ describe("POST /api/copilot (global denial-of-wallet caps)", () => {
   beforeEach(() => {
     vi.resetModules();
     vi.stubEnv("ANTHROPIC_API_KEY", "k-test");
+    // Trust XFF so each rotated spoofed IP gets its OWN per-IP bucket — that is
+    // what lets these tests prove the per-IP limiter is defeated by rotation and
+    // only the (not-IP-keyed) GLOBAL caps stop the flood (S2 + C1).
+    vi.stubEnv("COPILOT_TRUSTED_PROXY", "1");
   });
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -455,5 +556,47 @@ describe("POST /api/copilot (global denial-of-wallet caps)", () => {
     const capped = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": "172.16.0.99" }));
     expect(capped.status).toBe(503);
     expect(await capped.json()).toEqual({ error: "daily_cap" });
+  });
+
+  // C1 (the flagship gap): the daily ceiling is accounted PER UPSTREAM PROVIDER
+  // CALL, not once per HTTP request. A single multi-tool request makes several
+  // upstream calls (geocode → forecast → answer = 3), so it spends 3 daily slots —
+  // NOT 1. With the old per-request accounting a budget of 3 would have allowed
+  // three such requests; now ONE request exhausts it and the next is refused.
+  it("charges the daily ceiling per upstream call, so one tool-loop request spends multiple", async () => {
+    vi.stubEnv("COPILOT_GLOBAL_RPM", "1000"); // per-minute must not trip first
+    vi.stubEnv("COPILOT_DAILY_MAX", "3"); // exactly one full 3-call tool loop
+    let n = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request): Promise<Response> => {
+        const u = String(input);
+        if (isAnthropic(u)) {
+          n++;
+          if (n === 1) return sse(sseToolUse("t1", "geocode", { name: "Tokyo" }));
+          if (n === 2) return sse(sseToolUse("t2", "get_forecast", { latitude: 35.68, longitude: 139.69 }));
+          return sse(sseText(["done."]));
+        }
+        if (u.includes("geocoding-api.open-meteo")) {
+          return json({ results: [{ id: 1, name: "Tokyo", latitude: 35.68, longitude: 139.69, country: "Japan", country_code: "JP", timezone: "Asia/Tokyo" }] });
+        }
+        if (u.includes("api.open-meteo.com/v1/forecast")) return forecastJson();
+        return json({}, 404);
+      }),
+    );
+    const { POST, __resetRateLimitForTests } = await import("./route");
+    __resetRateLimitForTests();
+
+    // First request runs all 3 upstream calls → spends the entire daily budget.
+    const first = await POST(post(reqBody("weather in Tokyo?", "en"), { "x-forwarded-for": "203.0.113.10" }));
+    expect(first.status).toBe(200);
+    expect(await first.text()).toBe("done.");
+    expect(n).toBe(3); // three real upstream calls happened
+
+    // Second request is refused up front: the per-CALL accounting already drained
+    // the budget on the first request alone (would NOT happen if it were per-request).
+    const second = await POST(post(reqBody("weather in Tokyo?", "en"), { "x-forwarded-for": "203.0.113.11" }));
+    expect(second.status).toBe(503);
+    expect(await second.json()).toEqual({ error: "daily_cap" });
   });
 });
