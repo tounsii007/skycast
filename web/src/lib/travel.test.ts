@@ -250,6 +250,12 @@ describe("nearestDestinations", () => {
     const big = Array.from({ length: 20 }, (_, i) => dest(`C${i}`, 52.5 + i * 0.01, 13.4));
     expect(nearestDestinations(big, 52.5, 13.4, { radiusKm: 9000, max: 5 })).toHaveLength(5);
   });
+
+  it("excludeSelf drops the city you are already in (≈0 km), keeping the rest", () => {
+    const near = nearestDestinations(pool, 52.5, 13.4, { radiusKm: 9000, min: 2, max: 5, excludeSelf: true });
+    expect(near.map((d) => d.name)).not.toContain("Here"); // your own location
+    expect(near[0].name).toBe("Munich"); // nearest OTHER place is now first
+  });
 });
 
 describe("briefWarning", () => {

@@ -70,7 +70,7 @@ export function TravelCard() {
   const pool = useMemo<Destination[]>(() => {
     if (tab === "europe") return EUROPE;
     if (tab === "nearby") {
-      return nearestDestinations(NEARBY_ALL, place.latitude, place.longitude, { radiusKm: 150, min: 0, max: 24 });
+      return nearestDestinations(NEARBY_ALL, place.latitude, place.longitude, { radiusKm: 150, min: 0, max: 24, excludeSelf: true });
     }
     return WORLDWIDE;
   }, [tab, place.latitude, place.longitude]);

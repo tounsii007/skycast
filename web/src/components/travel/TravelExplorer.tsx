@@ -194,7 +194,7 @@ export function TravelExplorer() {
   const nearbyKm =
     units === "imperial" ? Math.round(NEARBY_RADII_MI[radiusIdx] * 1.609344) : NEARBY_RADII_KM[radiusIdx];
   const nearbyList = useMemo(
-    () => nearestDestinations(NEARBY_POOL, place.latitude, place.longitude, { radiusKm: nearbyKm, min: 0, max: 24 }),
+    () => nearestDestinations(NEARBY_POOL, place.latitude, place.longitude, { radiusKm: nearbyKm, min: 0, max: 24, excludeSelf: true }),
     [place.latitude, place.longitude, nearbyKm],
   );
   const nearbyCat: CatDef = { key: "nearby", labelKey: "travel.nearby", icon: MapPin, list: nearbyList, score: comfortScoreWith };

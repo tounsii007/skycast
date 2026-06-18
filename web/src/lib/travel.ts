@@ -214,16 +214,20 @@ export function nearestDestinations(
   pool: Destination[],
   lat: number,
   lon: number,
-  opts: { radiusKm?: number; min?: number; max?: number } = {},
+  opts: { radiusKm?: number; min?: number; max?: number; excludeSelf?: boolean } = {},
 ): Destination[] {
   const radiusKm = opts.radiusKm ?? 800;
   const min = opts.min ?? 8;
   const max = opts.max ?? 12;
+  // Drop a destination that IS the current location (≈0 km away) — you don't
+  // travel to the city you're already in; "nearby" should be the towns around you.
+  const excludeSelf = opts.excludeSelf ?? false;
   const seen = new Set<string>();
   const sorted = pool
     .map((d) => ({ d, km: distanceKm(lat, lon, d.lat, d.lon) }))
     .sort((a, b) => a.km - b.km)
     .filter((x) => {
+      if (excludeSelf && x.km < 1.5) return false;
       if (seen.has(x.d.name)) return false;
       seen.add(x.d.name);
       return true;
