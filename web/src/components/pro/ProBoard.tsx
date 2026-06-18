@@ -45,6 +45,7 @@ const container = {
 const card = {
   hidden: { opacity: 0, y: 12 },
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
+  hover: { y: -5, transition: { duration: 0.2, ease: EASE } },
 };
 
 export function ProBoard() {
@@ -110,11 +111,11 @@ export function ProBoard() {
       className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
     >
       {/* Solar */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.solar")}</CardLabel>
-            <Sun className="size-4 text-mod" />
+            <span className="grid size-7 place-items-center rounded-xl bg-mod/10 text-mod transition-transform duration-300 group-hover:scale-110"><Sun className="size-4" /></span>
           </div>
           <div className="mt-3 flex items-end gap-2">
             <span className="text-4xl font-semibold text-ink">
@@ -132,11 +133,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Wind energy */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.wind")}</CardLabel>
-            <Wind className="size-4 text-brand" />
+            <span className="grid size-7 place-items-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-110"><Wind className="size-4" /></span>
           </div>
           <div className="mt-3 flex items-end gap-2">
             <span className="text-4xl font-semibold text-ink">
@@ -153,11 +154,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Aviation */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.aviation")}</CardLabel>
-            <Plane className="size-4 text-brand" />
+            <span className="grid size-7 place-items-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-110"><Plane className="size-4" /></span>
           </div>
           <div className="mt-3 flex items-center gap-3">
             <span
@@ -177,11 +178,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Agriculture */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.agri")}</CardLabel>
-            <Sprout className="size-4 text-good" />
+            <span className="grid size-7 place-items-center rounded-xl bg-good/10 text-good transition-transform duration-300 group-hover:scale-110"><Sprout className="size-4" /></span>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <Pill ok={!agri.frostRisk} okText={t("pro.agri.noFrost")} badText={`${t("pro.agri.frostRisk")} · ${fmtNum(Math.round(agri.minTonight), tag)}°`} />
@@ -196,11 +197,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Marine */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.marine")}</CardLabel>
-            <Waves className="size-4 text-cold" />
+            <span className="grid size-7 place-items-center rounded-xl bg-cold/10 text-cold transition-transform duration-300 group-hover:scale-110"><Waves className="size-4" /></span>
           </div>
           {marine.available ? (
             <>
@@ -227,11 +228,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Degree days (energy demand) */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.degreeDays")}</CardLabel>
-            <Thermometer className="size-4 text-warn" />
+            <span className="grid size-7 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 text-center">
             <div className="rounded-2xl bg-bad/10 py-2">
@@ -249,11 +250,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Fire weather */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fire")}</CardLabel>
-            <Flame className="size-4" style={{ color: fire.color }} />
+            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${fire.color}1a`, color: fire.color }}><Flame className="size-4" /></span>
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={fire.risk} max={100} color={fire.color} size={104} label={fmtNum(fire.risk, tag)} sublabel={t(fire.categoryKey)} name={t("pro.sec.fire")} />
@@ -270,11 +271,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* UV & sun exposure */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.uv")}</CardLabel>
-            <SunMedium className="size-4" style={{ color: uv.color }} />
+            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${uv.color}1a`, color: uv.color }}><SunMedium className="size-4" /></span>
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={uv.now} max={12} color={uv.color} size={104} label={fmtNum(Math.round(uv.now), tag)} sublabel={t(uv.bandKey)} name={t("pro.sec.uv")} />
@@ -299,11 +300,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Storm risk */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.storm")}</CardLabel>
-            <CloudLightning className="size-4" style={{ color: storm.color }} />
+            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${storm.color}1a`, color: storm.color }}><CloudLightning className="size-4" /></span>
           </div>
           <div className="mt-3 flex items-end gap-2">
             <span className="text-4xl font-semibold text-ink">
@@ -327,11 +328,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Crop VPD */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.vpd")}</CardLabel>
-            <Droplets className="size-4" style={{ color: vpd.color }} />
+            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${vpd.color}1a`, color: vpd.color }}><Droplets className="size-4" /></span>
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={vpd.now} max={2.5} color={vpd.color} size={104} label={fmtNum(vpd.now, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} sublabel={t(vpd.bandKey)} name={t("pro.sec.vpd")} />
@@ -345,11 +346,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Fog risk */}
-      <motion.div variants={card}>
-        <GlassCard>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fog")}</CardLabel>
-            <CloudFog className="size-4" style={{ color: fog.color }} />
+            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${fog.color}1a`, color: fog.color }}><CloudFog className="size-4" /></span>
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={fog.risk} max={100} color={fog.color} size={104} label={fmtNum(fog.risk, tag)} sublabel={t(fog.categoryKey)} name={t("pro.sec.fog")} />
@@ -366,8 +367,8 @@ export function ProBoard() {
       </motion.div>
 
       {/* Renewable summary */}
-      <motion.div variants={card}>
-        <GlassCard strong>
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard strong className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <CardLabel>{t("pro.sec.renewable")}</CardLabel>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
             {summaryText(t, solar.kWhPerKWp, wind.avgCF24h)}
