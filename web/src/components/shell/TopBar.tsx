@@ -107,9 +107,9 @@ function LanguagePicker() {
             aria-label={t("lbl.language")}
             aria-activedescendant={LOCALES[active] ? optionId(active) : undefined}
             onKeyDown={onListKey}
-            className="absolute end-0 top-[46px] z-50 max-h-[60vh] w-60 overflow-y-auto rounded-2xl glass-strong p-1.5 no-scrollbar outline-none"
+            className="absolute end-0 top-[46px] z-50 max-h-[min(60vh,26rem)] w-60 overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#0e1626]/97 p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl outline-none"
           >
-            <li className="eyebrow px-3 py-2 text-[11px] font-semibold text-ink-dim" aria-hidden="true">
+            <li className="eyebrow sticky top-0 z-10 -mx-1.5 -mt-1.5 bg-[#0e1626]/97 px-4.5 pb-2 pt-3 text-[11px] font-semibold text-ink-dim backdrop-blur-2xl" aria-hidden="true">
               {t("lbl.language")}
             </li>
             {LOCALES.map((l, i) => (
