@@ -25,6 +25,11 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#060914",
     theme_color: "#4cc9ff",
     categories: ["weather", "travel", "utilities"],
+    // Stable identity + document language so the installed app reconciles to one
+    // entry across visits rather than a new install per start_url variation.
+    id: "/",
+    lang: "en",
+    dir: "ltr",
     icons: [
       { src: "/favicon.ico", sizes: "any", type: "image/x-icon" },
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
@@ -34,6 +39,39 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
+      },
+    ],
+    // Long-press / jump-list quick actions on the installed icon: deep-link
+    // straight into the four primary views. Each reuses the launcher icon so the
+    // OS shortcut menu renders a glyph rather than a blank tile.
+    shortcuts: [
+      {
+        name: "Radar",
+        short_name: "Radar",
+        description: "Live global precipitation radar",
+        url: "/map",
+        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+      },
+      {
+        name: "Travel",
+        short_name: "Travel",
+        description: "Weather along your trip and nearby getaways",
+        url: "/travel",
+        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+      },
+      {
+        name: "Pro forecasts",
+        short_name: "Pro",
+        description: "Sector-grade forecasts: solar, aviation, marine, agriculture",
+        url: "/pro",
+        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+      },
+      {
+        name: "AI Copilot",
+        short_name: "Copilot",
+        description: "Ask the AI weather copilot",
+        url: "/copilot",
+        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
       },
     ],
   };
