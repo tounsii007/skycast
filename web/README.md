@@ -9,7 +9,9 @@ with Apple Weather, AccuWeather and Tomorrow.io — and to run with **zero API k
 ## Highlights
 
 - **Live, real data — no keys required.** Every number is fetched at runtime from
-  free, open services (see _Data sources_). No `.env` to fill in.
+  free, open services (see _Data sources_). No `.env` to fill in to run the app.
+  _(One optional key: add a Claude API key to upgrade the AI Copilot from its
+  built-in rule engine to live Claude reasoning — see [Enabling the Claude Copilot](#enabling-the-claude-copilot).)_
 - **Worldwide search** down to villages, towns and municipalities, with country
   flags, place types and population. Plus one-tap "use my location".
 - **Global radar map** (MapLibre GL) with animated live precipitation radar,
@@ -88,10 +90,41 @@ src/
 ### The AI Copilot engine
 
 `lib/copilot-engine.ts` is a self-contained intelligence layer (intent matching +
-recommendation logic) so the product works offline-of-LLM and with no key. It is
-written behind a single `answer(question, context)` surface, so swapping in the
-**Claude API** (`claude-opus-4-8` / `claude-sonnet-4-6`) is a drop-in change —
-feed it the same live forecast/air context as a tool result.
+recommendation logic) so the product works offline-of-LLM and with **no key**.
+
+The live LLM path is wired for **multiple providers with automatic failover**:
+`app/api/copilot/route.ts` runs a provider-agnostic tool loop (geocode → forecast
+/ air-quality over Open-Meteo) and `lib/copilot-providers.ts` adapts it to each
+provider's wire format — **Gemini** (Google AI Studio), **Groq** and
+**OpenRouter** (OpenAI-compatible), and **Anthropic/Claude** (streamed). The
+browser only ever calls the same-origin `/api/copilot`; every key is read
+server-side and never reaches the client.
+
+On a `429` the failing provider is put on a **cooldown** (honouring its retry
+hint) and the same turn retries on the next configured provider; future requests
+skip a cooling provider until it recovers. When no provider key is configured the
+route returns `503` and `lib/copilot-client.ts` transparently falls back to the
+on-device engine, so the UI degrades gracefully instead of erroring.
+
+### Enabling the Copilot
+
+The Copilot runs without any key (rule engine). To enable a live LLM, add **one
+or more** provider keys to `web/.env.local` (git-ignored — copy `.env.example` if
+missing), then **restart** the dev server (keys are read at startup):
+
+```dotenv
+GEMINI_API_KEY=...        # https://aistudio.google.com/apikey  (generous free tier)
+GROQ_API_KEY=...          # https://console.groq.com/keys       (fast, free tier)
+OPENROUTER_API_KEY=...    # https://openrouter.ai/keys
+ANTHROPIC_API_KEY=sk-ant-...  # https://console.anthropic.com/  (paid, streamed)
+```
+
+Priority is `COPILOT_PROVIDER_ORDER` (default `gemini,openrouter,groq,anthropic`;
+only keyed providers participate). Per-provider model/endpoint overrides and the
+cost guards `COPILOT_GLOBAL_RPM` / `COPILOT_DAILY_MAX` are documented in
+`.env.example`. Keys must be **server-side** env vars — never prefix them with
+`NEXT_PUBLIC_`. In production set them via your host's environment, not a
+committed file. German setup guide: `ANLEITUNG.md` §5.
 
 ## Roadmap / next phase
 
@@ -100,7 +133,8 @@ feed it the same live forecast/air context as a tool result.
 - Push notifications & lightning detection (web-push + RainViewer nowcast).
 - Resizable / drag-and-drop dashboard presets.
 - Hurricane & wildfire tracking layers (NOAA NHC / NASA FIRMS feeds).
-- Wire the Copilot to the Claude API for free-form reasoning + trip planning.
+- Multi-turn trip planning on top of the (now live) Claude Copilot, plus a
+  shared key store (Redis/Upstash) so the rate-limit caps hold across instances.
 
 > Built as a keyless, runnable foundation — clone, `npm install`, `npm run dev`,
 > and every panel shows live weather for anywhere on Earth.
