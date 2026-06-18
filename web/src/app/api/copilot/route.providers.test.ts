@@ -4,15 +4,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // Proves: (1) each adapter (Gemini, Groq/OpenRouter OpenAI-compatible, Anthropic)
 // speaks its provider's wire format with the right auth; (2) on a 429 the route
 // fails over to the next provider AND puts the failed one on cooldown so FUTURE
-// requests skip it; (3) hard errors (400/402/500) fail over WITHOUT a cooldown;
-// (4) when every provider is rate-limited the stream stays empty so the client
-// falls back to the on-device engine. All mocked — no network, no keys, no spend.
+// requests skip it; (3) one-off hard errors (generic 400 / 5xx) fail over WITHOUT
+// a cooldown, but PERSISTENT auth/billing failures (401/402/403, credit-exhausted)
+// are cooled as UNAVAILABLE so a dead key can't mask the all-providers-down state;
+// (4) when every provider is unavailable the route returns 429 + Retry-After so the
+// chat shows a countdown. All mocked — no network, no keys, no spend.
 
 import {
   activeProviders,
   clearCooldowns,
   isCoolingDown,
+  isProviderUnavailable,
   markRateLimited,
+  ProviderError,
+  RateLimitError,
   resolveProviders,
   retryAfterMs,
   type Provider,
@@ -161,6 +166,21 @@ describe("copilot · provider resolution + cooldown registry", () => {
     expect(activeProviders(all, 1000 + 6000).map((p) => p.name)).toEqual(["groq", "gemini"]);
     clearCooldowns();
     expect(isCoolingDown("groq", 1000 + 1)).toBe(false);
+  });
+
+  it("isProviderUnavailable: persistent auth/billing failures only (not one-off 400s or rate limits)", () => {
+    // Persistent config/auth/billing → cool it (a dead/unfunded key fails forever).
+    expect(isProviderUnavailable(new ProviderError("anthropic 400: Your credit balance is too low", 400))).toBe(true);
+    expect(isProviderUnavailable(new ProviderError("gemini 400: API key expired", 400))).toBe(true);
+    expect(isProviderUnavailable(new ProviderError("groq 401: invalid api key", 401))).toBe(true);
+    expect(isProviderUnavailable(new ProviderError("x 402: insufficient credits", 402))).toBe(true);
+    expect(isProviderUnavailable(new ProviderError("x 403: forbidden", 403))).toBe(true);
+    // NOT persistent → keep retrying: a one-off bad request, a 5xx, a 429, non-errors.
+    expect(isProviderUnavailable(new ProviderError("groq 400: malformed messages array", 400))).toBe(false);
+    expect(isProviderUnavailable(new ProviderError("x 500: server error", 500))).toBe(false);
+    expect(isProviderUnavailable(new RateLimitError("groq 429", 30000))).toBe(false);
+    expect(isProviderUnavailable(new Error("network"))).toBe(false);
+    expect(isProviderUnavailable(null)).toBe(false);
   });
 });
 
@@ -404,7 +424,7 @@ describe("copilot · rate-limit failover + sticky cooldown", () => {
     err.mockRestore();
   });
 
-  it("OpenRouter 402 (out of credits) is a hard error → failover, not a cooldown", async () => {
+  it("OpenRouter 402 (out of credits) → cooled as UNAVAILABLE (skipped next request, not hammered)", async () => {
     vi.stubEnv("COPILOT_PROVIDER_ORDER", "openrouter,gemini");
     vi.stubEnv("OPENROUTER_API_KEY", "ork");
     vi.stubEnv("GEMINI_API_KEY", "gmk");
@@ -419,11 +439,86 @@ describe("copilot · rate-limit failover + sticky cooldown", () => {
     const { POST } = await import("./route");
     await (await POST(post(reqBody("q1", "en")))).text();
     await (await POST(post(reqBody("q2", "en")))).text();
-    expect(calls.openrouter).toBe(2); // 402 is not a rate limit → no cooldown → retried
-    expect(calls.gemini).toBe(2);
+    // A credit-exhausted key fails identically every request: cool it so it's
+    // SKIPPED (no wasted round-trip) AND counts as unavailable — that's what lets an
+    // all-providers-down state surface as the chat countdown instead of being masked.
+    expect(calls.openrouter).toBe(1); // cooled after the 1st 402 → not retried on the 2nd
+    expect(calls.gemini).toBe(2); // gemini still serves both requests
   });
 
-  it("when EVERY provider is rate-limited the stream is empty (client falls back)", async () => {
+  it("rate-limited primary + dead-key failover (no credits) → 429 countdown, NOT a silent empty", async () => {
+    // The real-world config: the primary hits its RPM limit (cools ~30s) while the
+    // failover key has no credits (402/400). The dead key must NOT look "available"
+    // and mask the all-cooling state — the user must get the countdown, not an
+    // on-device empty. Regression guard for the phantom-provider bug.
+    vi.stubEnv("COPILOT_PROVIDER_ORDER", "gemini,openrouter");
+    vi.stubEnv("GEMINI_API_KEY", "gmk");
+    vi.stubEnv("OPENROUTER_API_KEY", "ork");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const geminiBusy = { error: { code: 429, status: "RESOURCE_EXHAUSTED", details: [{ "@type": "type.googleapis.com/google.rpc.RetryInfo", retryDelay: "30s" }] } };
+    const { fetchMock } = makeFetch((prov) => {
+      if (prov === "gemini") return json(geminiBusy, 429);
+      if (prov === "openrouter") return json({ error: { code: 402, message: "Your credit balance is too low" } }, 402);
+      return json({}, 404);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { POST } = await import("./route");
+    const res = await POST(post(reqBody("q", "en")));
+    expect(res.status).toBe(429); // all providers unavailable → countdown signal
+    expect(Number(res.headers.get("retry-after"))).toBeGreaterThanOrEqual(1);
+    expect(await res.json()).toMatchObject({ error: "rate_limited" });
+  });
+
+  it("ALL providers dead-keyed (no recoverable one) → empty 200, NOT a countdown-to-nothing", async () => {
+    // If every provider is permanently unavailable (dead/unfunded keys) there is
+    // nothing to wait for: degrade to the on-device engine (empty) rather than show
+    // a countdown that never resolves. Only RECOVERABLE (rate-limited) providers
+    // drive the countdown.
+    vi.stubEnv("COPILOT_PROVIDER_ORDER", "openrouter,groq");
+    vi.stubEnv("OPENROUTER_API_KEY", "ork");
+    vi.stubEnv("GROQ_API_KEY", "gk");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { fetchMock } = makeFetch((prov) => {
+      if (prov === "openrouter") return json({ error: { code: 402, message: "insufficient credits" } }, 402);
+      if (prov === "groq") return json({ error: { message: "invalid api key" } }, 401);
+      return json({}, 404);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { POST } = await import("./route");
+    const res = await POST(post(reqBody("q", "en")));
+    expect(res.status).toBe(200); // not 429 — no recoverable provider to count down to
+    expect(await res.text()).toBe(""); // empty → client degrades on-device
+  });
+
+  it("when EVERY provider is rate-limited → 429 + Retry-After (chat countdown, not a silent fallback)", async () => {
+    vi.stubEnv("COPILOT_PROVIDER_ORDER", "groq,gemini");
+    vi.stubEnv("GROQ_API_KEY", "gk");
+    vi.stubEnv("GEMINI_API_KEY", "gmk");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    // Both providers 429 (groq honours the retry-after header → ~30s cooldown).
+    const { fetchMock, calls } = makeFetch(() => json({ error: { code: 429 } }, 429, { "retry-after": "30" }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { POST } = await import("./route");
+    const res = await POST(post(reqBody("q", "en")));
+    // Every provider rate-limited → 429 + Retry-After so the chat shows a countdown
+    // and disables input, rather than silently degrading to the on-device engine.
+    expect(res.status).toBe(429);
+    const ra = Number(res.headers.get("retry-after"));
+    expect(ra).toBeGreaterThanOrEqual(1);
+    expect(ra).toBeLessThanOrEqual(30);
+    const body = await res.json();
+    expect(body).toMatchObject({ error: "rate_limited" });
+    expect(body.retryAfter).toBe(ra);
+    // Both providers were genuinely ATTEMPTED before giving up (not "tried no one").
+    expect(calls.groq).toBeGreaterThanOrEqual(1);
+    expect(calls.gemini).toBeGreaterThanOrEqual(1);
+  });
+
+  it("STICKY: a follow-up request while still cooling also gets 429 + Retry-After (input stays disabled)", async () => {
     vi.stubEnv("COPILOT_PROVIDER_ORDER", "groq,gemini");
     vi.stubEnv("GROQ_API_KEY", "gk");
     vi.stubEnv("GEMINI_API_KEY", "gmk");
@@ -432,13 +527,14 @@ describe("copilot · rate-limit failover + sticky cooldown", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     const { POST } = await import("./route");
-    const res = await POST(post(reqBody("q", "en")));
-    expect(res.status).toBe(200);
-    expect(await res.text()).toBe(""); // empty → on-device fallback, no misleading note
-    // Both providers were genuinely ATTEMPTED this turn before giving up (proves
-    // "tried everyone, all rate-limited" — not "tried no one").
-    expect(calls.groq).toBeGreaterThanOrEqual(1);
-    expect(calls.gemini).toBeGreaterThanOrEqual(1);
+    await (await POST(post(reqBody("q1", "en")))).text(); // cools both → 429
+    const callsAfter1 = calls.groq + calls.gemini;
+    // 2nd request while both still cooling: the up-front gate returns 429 WITHOUT
+    // re-hitting any provider (no extra spend during the cooldown).
+    const res = await POST(post(reqBody("q2", "en")));
+    expect(res.status).toBe(429);
+    expect(Number(res.headers.get("retry-after"))).toBeGreaterThanOrEqual(1);
+    expect(calls.groq + calls.gemini).toBe(callsAfter1); // no extra upstream calls
   });
 
   it("503 when no provider is configured", async () => {

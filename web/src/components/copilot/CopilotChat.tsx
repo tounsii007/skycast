@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUp, Check, Copy, RotateCw, Sparkles } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUp, Check, Copy, RotateCw, Sparkles, Square, Timer } from "lucide-react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -38,11 +38,138 @@ const isTouch = () =>
 
 const MAX_COMPOSER_PX = 140;
 
+// Upper bound on how long the composer stays locked after an all-providers
+// rate-limit. Provider cooldowns can be very long (a daily token cap can report
+// 900s+); locking input for 15 minutes is worse UX than letting the user retry.
+// We cap the visible countdown here: when it elapses the composer re-enables, and
+// if the limit still holds the next send simply starts a fresh (capped) countdown.
+const MAX_COOLDOWN_S = 60;
+
+/** Strings a message bubble needs, resolved once in the parent so the memoized
+ *  bubble stays referentially stable across countdown ticks / sibling updates. */
+interface BubbleLabels {
+  fallback: string;
+  retry: string;
+  copy: string;
+  thinking: string;
+}
+
+/** Render an assistant answer: **bold** spans become real `<strong>` (as React
+ *  nodes — never raw HTML, so no injection risk) and newlines are preserved.
+ *  Keeps weather answers scannable (e.g. a bolded "**22 °C**"). */
+function RichText({ text }: { text: string }) {
+  const segments = text.split(/(\*\*[^*\n]+\*\*)/g);
+  return (
+    <span className="whitespace-pre-wrap break-words">
+      {segments.map((s, i) =>
+        s.length > 4 && s.startsWith("**") && s.endsWith("**") ? (
+          <strong key={i} className="font-semibold text-ink">
+            {s.slice(2, -2)}
+          </strong>
+        ) : (
+          s
+        ),
+      )}
+    </span>
+  );
+}
+
+function ThinkingDots({ label, reduceMotion }: { label: string; reduceMotion: boolean }) {
+  return (
+    <span className="flex items-center gap-1 py-1">
+      <span className="sr-only">{label}</span>
+      {[0, 1, 2].map((i) =>
+        reduceMotion ? (
+          <span key={i} className="size-1.5 rounded-full bg-ink-dim opacity-70" />
+        ) : (
+          <motion.span
+            key={i}
+            className="size-1.5 rounded-full bg-ink-dim"
+            animate={{ opacity: [0.3, 1, 0.3] }}
+            transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
+          />
+        ),
+      )}
+    </span>
+  );
+}
+
+/** A single chat bubble. Memoized so a countdown tick or a new sibling message
+ *  doesn't re-render (and re-animate) every existing bubble — only the bubble
+ *  whose own `msg`/`copied` actually changed re-renders. All callbacks + labels
+ *  passed in are referentially stable (see the parent). */
+const MessageBubble = memo(function MessageBubble({
+  msg,
+  reduceMotion,
+  copied,
+  labels,
+  onRetry,
+  onCopy,
+}: {
+  msg: Msg;
+  reduceMotion: boolean;
+  copied: boolean;
+  labels: BubbleLabels;
+  onRetry: (q: string) => void;
+  onCopy: (id: number, text: string) => void;
+}) {
+  const m = msg;
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+      animate={reduceMotion ? false : { opacity: 1, y: 0 }}
+      className={`flex gap-3 ${m.role === "user" ? "flex-row-reverse" : ""}`}
+    >
+      {m.role === "assistant" && (
+        <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl bg-accent/20 text-accent">
+          <Sparkles className="size-4" />
+        </span>
+      )}
+      <div
+        className={`group relative max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+          m.role === "user" ? "bg-brand/20 text-ink" : "bg-white/[0.05] text-ink-soft"
+        }`}
+      >
+        {m.thinking ? (
+          <ThinkingDots label={labels.thinking} reduceMotion={reduceMotion} />
+        ) : (
+          <RichText text={m.text} />
+        )}
+        {m.role === "assistant" && !m.thinking && m.status && m.status !== "online" && (
+          <div className="mt-2 flex items-center gap-2 border-t border-border/60 pt-2 text-[11px] text-ink-dim">
+            <span>{labels.fallback}</span>
+            {m.query && (
+              <button
+                type="button"
+                onClick={() => onRetry(m.query!)}
+                className="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-brand transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+              >
+                <RotateCw className="size-3" /> {labels.retry}
+              </button>
+            )}
+          </div>
+        )}
+        {m.role === "assistant" && !m.thinking && m.text && (
+          <button
+            type="button"
+            aria-label={labels.copy}
+            onClick={() => onCopy(m.id, m.text)}
+            className="absolute -top-2.5 end-1 grid size-6 place-items-center rounded-lg bg-bg-soft/90 text-ink-dim opacity-0 shadow-lg transition hover:text-ink focus-visible:opacity-100 group-hover:opacity-100"
+          >
+            {copied ? <Check className="size-3.5 text-good" /> : <Copy className="size-3.5" />}
+          </button>
+        )}
+      </div>
+    </motion.div>
+  );
+});
+
 export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
   const { forecast } = useForecastData();
   const { place, units } = useLocation();
   const { t, code } = useLocale();
   const { data: air } = useAirQuality(place.latitude, place.longitude);
+  const reduceMotion = useReducedMotion() ?? false;
 
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -55,6 +182,29 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
   const askedInitial = useRef(false);
   const abortRef = useRef<AbortController | null>(null);
   const [copiedId, setCopiedId] = useState<number | null>(null);
+
+  // Rate-limit cooldown: when EVERY provider is rate-limited the server returns
+  // 429 + retry-after. We then disable the composer and count down until the
+  // soonest provider frees up, then re-enable. forceTick re-renders the countdown
+  // (cheap — the message bubbles are memoized so they don't re-render with it).
+  const [cooldownUntil, setCooldownUntil] = useState<number | null>(null);
+  // The remaining seconds live in STATE (recomputed by the interval), so render
+  // stays pure — no Date.now() read during render. The interval re-derives it each
+  // tick and re-enables the composer the moment it hits zero.
+  const [cooldownLeft, setCooldownLeft] = useState(0);
+  useEffect(() => {
+    if (cooldownUntil == null) return;
+    const id = setInterval(() => {
+      const left = Math.max(0, Math.ceil((cooldownUntil - Date.now()) / 1000));
+      setCooldownLeft(left);
+      if (left <= 0) {
+        setCooldownUntil(null);
+        setStatus("online"); // providers freed up — composer is usable again
+      }
+    }, 500);
+    return () => clearInterval(id);
+  }, [cooldownUntil]);
+  const cooldownActive = cooldownLeft > 0;
 
   const ctx: CopilotContext | null = forecast ? { place, forecast, air, units, lang: code } : null;
 
@@ -89,18 +239,31 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [forecast, code]);
 
+  // Stick to the bottom on new messages — but ONLY when the user is already near
+  // it, so scrolling up to re-read isn't yanked back down by the next chunk.
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages]);
+    const el = scrollRef.current;
+    if (!el) return;
+    const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
+    if (nearBottom) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+  }, [messages, reduceMotion]);
 
   // Abort any in-flight request when the chat unmounts.
   useEffect(() => {
     return () => abortRef.current?.abort();
   }, []);
 
+  // Return focus to the composer the moment the cooldown lifts, so a keyboard
+  // user can resume typing without hunting for the (now re-enabled) input.
+  const wasCooling = useRef(false);
+  useEffect(() => {
+    if (wasCooling.current && !cooldownActive && !isTouch()) textareaRef.current?.focus();
+    wasCooling.current = cooldownActive;
+  }, [cooldownActive]);
+
   const send = (q: string) => {
     const text = q.trim();
-    if (!text || !ctx || busy) return;
+    if (!text || !ctx || busy || cooldownActive) return;
     const liveCtx = ctx;
     const history: CopilotTurn[] = messages
       .filter((m) => !m.thinking && m.text)
@@ -134,7 +297,20 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
       );
     }, controller.signal)
       .then((res) => {
-        if (controller.signal.aborted) return;
+        // Ignore a result from a superseded/stopped request (a newer send aborts
+        // this controller; Stop nulls abortRef) so it can't clobber fresh state.
+        if (controller.signal.aborted || abortRef.current !== controller) return;
+        // Every provider is rate-limited: don't answer or fall back — start the
+        // cooldown countdown (which disables the composer) and drop the pending
+        // "thinking" bubble. The user can ask again once it elapses.
+        if (res.status === "rate_limited") {
+          const wait = Math.min(res.retryAfter ?? 30, MAX_COOLDOWN_S);
+          setCooldownUntil(Date.now() + wait * 1000);
+          setCooldownLeft(wait); // seed the visible countdown immediately
+          setStatus("rate_limited");
+          setMessages((m) => m.filter((msg) => msg.id !== botId));
+          return;
+        }
         // online → live answer. Otherwise fall back to the on-device rule engine
         // and label it: degraded if the engine produced something, offline if not.
         let finalText = res.text;
@@ -164,6 +340,39 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
         }
       });
   };
+
+  // Stable retry/copy callbacks so the memoized bubbles never re-render just
+  // because the parent did. `send` is reached through a ref to stay current.
+  const sendRef = useRef(send);
+  useEffect(() => {
+    sendRef.current = send;
+  });
+  const onRetry = useCallback((q: string) => sendRef.current(q), []);
+  const onCopy = useCallback((id: number, text: string) => {
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((c) => (c === id ? null : c)), 1500);
+    });
+  }, []);
+
+  // Cancel an in-flight generation. Drops the pending "thinking" bubble but keeps
+  // any text already streamed; the .then guard above ignores the late result.
+  const stopGenerating = useCallback(() => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setBusy(false);
+    setMessages((m) => m.filter((msg) => !msg.thinking));
+  }, []);
+
+  const labels = useMemo<BubbleLabels>(
+    () => ({
+      fallback: t("chat.localFallback"),
+      retry: t("chat.retry"),
+      copy: t("act.copy"),
+      thinking: t("chat.thinking"),
+    }),
+    [t],
+  );
 
   // Auto-ask the query passed from a dashboard suggestion link.
   useEffect(() => {
@@ -205,8 +414,17 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
             headerOnline ? "bg-good/12 text-good" : "bg-warn/12 text-warn"
           }`}
         >
-          <span className={`size-1.5 rounded-full ${headerOnline ? "bg-good" : "bg-warn"}`} />{" "}
-          {headerOnline ? t("lbl.online") : t("chat.localFallback")}
+          {cooldownActive ? (
+            <>
+              <Timer className="size-3" aria-hidden />{" "}
+              <span className="tnum font-semibold" aria-hidden>{cooldownLeft}s</span>
+            </>
+          ) : (
+            <>
+              <span className={`size-1.5 rounded-full ${headerOnline ? "bg-good" : "bg-warn"}`} />{" "}
+              {headerOnline ? t("lbl.online") : t("chat.localFallback")}
+            </>
+          )}
         </span>
       </div>
 
@@ -217,61 +435,15 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
         className="flex-1 space-y-4 overflow-y-auto px-5 py-5"
       >
         {messages.map((m) => (
-          <motion.div
+          <MessageBubble
             key={m.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`flex gap-3 ${m.role === "user" ? "flex-row-reverse" : ""}`}
-          >
-            {m.role === "assistant" && (
-              <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl bg-accent/20 text-accent">
-                <Sparkles className="size-4" />
-              </span>
-            )}
-            <div
-              className={`group relative max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                m.role === "user"
-                  ? "bg-brand/20 text-ink"
-                  : "bg-white/[0.05] text-ink-soft"
-              }`}
-            >
-              {m.thinking ? (
-                <ThinkingDots label={t("chat.thinking")} />
-              ) : (
-                <span className="whitespace-pre-wrap break-words">{m.text}</span>
-              )}
-              {m.role === "assistant" && !m.thinking && m.status && m.status !== "online" && (
-                <div className="mt-2 flex items-center gap-2 border-t border-border/60 pt-2 text-[11px] text-ink-dim">
-                  <span>{t("chat.localFallback")}</span>
-                  {m.query && (
-                    <button
-                      type="button"
-                      onClick={() => send(m.query!)}
-                      disabled={busy}
-                      className="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-brand transition hover:text-ink disabled:opacity-40"
-                    >
-                      <RotateCw className="size-3" /> {t("chat.retry")}
-                    </button>
-                  )}
-                </div>
-              )}
-              {m.role === "assistant" && !m.thinking && m.text && (
-                <button
-                  type="button"
-                  aria-label={t("act.copy")}
-                  onClick={() =>
-                    navigator.clipboard?.writeText(m.text).then(() => {
-                      setCopiedId(m.id);
-                      setTimeout(() => setCopiedId((c) => (c === m.id ? null : c)), 1500);
-                    })
-                  }
-                  className="absolute -top-2.5 end-1 grid size-6 place-items-center rounded-lg bg-bg-soft/90 text-ink-dim opacity-0 shadow-lg transition hover:text-ink focus-visible:opacity-100 group-hover:opacity-100"
-                >
-                  {copiedId === m.id ? <Check className="size-3.5 text-good" /> : <Copy className="size-3.5" />}
-                </button>
-              )}
-            </div>
-          </motion.div>
+            msg={m}
+            reduceMotion={reduceMotion}
+            copied={copiedId === m.id}
+            labels={labels}
+            onRetry={onRetry}
+            onCopy={onCopy}
+          />
         ))}
       </div>
 
@@ -280,7 +452,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
         // follow-ups after each answer (hidden while the copilot is thinking).
         const last = messages[messages.length - 1];
         const idle = !last || (last.role === "assistant" && !last.thinking);
-        if (!idle) return null;
+        if (!idle || cooldownActive) return null;
         const intro = messages.length <= 1;
         const pool = contextKeys.length >= 3 ? contextKeys : PROMPT_KEYS;
         const start = messages.length % pool.length;
@@ -294,7 +466,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
                 key={k}
                 onClick={() => send(t(k))}
                 disabled={busy}
-                className="rounded-full border border-border bg-white/[0.03] px-3 py-1.5 text-xs text-ink-soft transition hover:border-brand/40 hover:text-ink disabled:opacity-40"
+                className="rounded-full border border-border bg-white/[0.03] px-3 py-1.5 text-xs text-ink-soft transition hover:border-brand/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
               >
                 {t(k)}
               </button>
@@ -302,6 +474,22 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
           </div>
         );
       })()}
+
+      {cooldownActive && (
+        <div
+          id="copilot-cooldown"
+          role="status"
+          aria-live="polite"
+          className="mx-3 mb-2 flex items-center justify-center gap-2 rounded-2xl border border-warn/30 bg-warn/10 px-3 py-2 text-xs font-medium text-warn"
+        >
+          <Timer className="size-4 shrink-0" aria-hidden />
+          <span>
+            {t("chat.rateLimit")}{" "}
+            {/* aria-hidden so the polite live region announces once, not every tick */}
+            <span className="tnum font-semibold" aria-hidden>{cooldownLeft}s</span>
+          </span>
+        </div>
+      )}
 
       <form
         onSubmit={(e) => {
@@ -322,36 +510,32 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
           }}
           rows={1}
           enterKeyHint="send"
+          disabled={busy || cooldownActive}
           aria-label={t("chat.input")}
-          placeholder={t("cop.placeholder")}
-          className="max-h-[140px] flex-1 resize-none rounded-2xl bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-ink outline-none placeholder:text-ink-dim focus:bg-white/[0.07]"
+          aria-describedby={cooldownActive ? "copilot-cooldown" : undefined}
+          placeholder={cooldownActive ? `${t("chat.rateLimit")} ${cooldownLeft}s` : t("cop.placeholder")}
+          className="max-h-[140px] flex-1 resize-none rounded-2xl bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-ink outline-none placeholder:text-ink-dim focus:bg-white/[0.07] disabled:cursor-not-allowed disabled:opacity-50"
         />
-        <button
-          type="submit"
-          aria-label={t("act.send")}
-          disabled={!input.trim() || !ctx || busy}
-          className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand-2 text-[#06122a] transition disabled:opacity-40"
-        >
-          <ArrowUp className="size-5" strokeWidth={2.5} />
-        </button>
+        {busy ? (
+          <button
+            type="button"
+            onClick={stopGenerating}
+            aria-label={t("chat.stop")}
+            className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/[0.08] text-ink transition hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+          >
+            <Square className="size-4" fill="currentColor" strokeWidth={0} />
+          </button>
+        ) : (
+          <button
+            type="submit"
+            aria-label={cooldownActive ? t("chat.rateLimit") : t("act.send")}
+            disabled={!input.trim() || !ctx || cooldownActive}
+            className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand-2 text-[#06122a] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+          >
+            <ArrowUp className="size-5" strokeWidth={2.5} />
+          </button>
+        )}
       </form>
     </div>
-  );
-}
-
-function ThinkingDots({ label }: { label: string }) {
-  return (
-    <span className="flex items-center gap-1 py-1">
-      <span className="sr-only">{label}</span>
-      {[0, 1, 2].map((i) => (
-        <AnimatePresence key={i}>
-          <motion.span
-            className="size-1.5 rounded-full bg-ink-dim"
-            animate={{ opacity: [0.3, 1, 0.3] }}
-            transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
-          />
-        </AnimatePresence>
-      ))}
-    </span>
   );
 }

@@ -5,8 +5,11 @@ export interface CopilotTurn {
   text: string;
 }
 
-/** Where a copilot answer came from, so the UI can be honest about it. */
-export type CopilotStatus = "online" | "degraded" | "offline";
+/** Where a copilot answer came from, so the UI can be honest about it.
+ *   - `rate_limited` — EVERY provider is currently rate-limited; `retryAfter`
+ *     carries the seconds until the soonest one frees up (the chat counts down
+ *     and disables input until then, rather than falling back). */
+export type CopilotStatus = "online" | "degraded" | "offline" | "rate_limited";
 
 /**
  * Result of a copilot request. `status` distinguishes a live streamed answer
@@ -21,6 +24,8 @@ export type CopilotStatus = "online" | "degraded" | "offline";
 export interface CopilotResult {
   status: CopilotStatus;
   text: string;
+  /** Seconds until a provider is available again — set only for `rate_limited`. */
+  retryAfter?: number;
 }
 
 // Client-side fetch timeout. Kept a few seconds ABOVE the server's DEADLINE_MS
@@ -78,6 +83,20 @@ export async function streamCopilot(
       }),
       signal: mergeSignals(AbortSignal.timeout(CLIENT_TIMEOUT_MS), signal),
     });
+    if (res.status === 429) {
+      // Every provider is rate-limited. Surface the wait (Retry-After header, or
+      // the JSON body's retryAfter) so the chat can count down + disable input.
+      let secs = Number(res.headers.get("retry-after"));
+      if (!Number.isFinite(secs) || secs <= 0) {
+        try {
+          secs = Number(((await res.json()) as { retryAfter?: number }).retryAfter);
+        } catch {
+          /* no/!JSON body */
+        }
+      }
+      const retryAfter = Number.isFinite(secs) && secs > 0 ? Math.ceil(secs) : 30;
+      return { status: "rate_limited", text: "", retryAfter };
+    }
     if (!res.ok || !res.body) return { status: "offline", text: "" };
 
     const reader = res.body.getReader();

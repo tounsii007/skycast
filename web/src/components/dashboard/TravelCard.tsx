@@ -13,17 +13,21 @@ import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 
-const SUBSET = CITIES.slice(0, 10);
+// Rank a wider pool of destinations and show the best dozen. One batched briefs
+// request (TTL-cached ~60s by useDestinationBriefs), so the larger pool doesn't
+// multiply the per-visit open-meteo load.
+const POOL = CITIES.slice(0, 24);
+const SHOW = 12;
 
 export function TravelCard() {
   const { units } = useLocation();
   const { t, tag } = useLocale();
-  const { data, loading } = useDestinationBriefs(SUBSET);
+  const { data, loading } = useDestinationBriefs(POOL);
 
   const ranked = [...data]
     .map((d) => ({ ...d, score: comfortScore(d.brief) }))
     .sort((a, b) => b.score - a.score)
-    .slice(0, 4);
+    .slice(0, SHOW);
 
   return (
     <GlassCard className="flex h-full flex-col">
@@ -34,7 +38,7 @@ export function TravelCard() {
 
       <div className="mt-3 flex flex-1 flex-col gap-1.5">
         {loading && ranked.length === 0
-          ? Array.from({ length: 4 }).map((_, i) => (
+          ? Array.from({ length: SHOW }).map((_, i) => (
               <Skeleton key={i} className="h-12 rounded-2xl" />
             ))
           : ranked.map((r, i) => {

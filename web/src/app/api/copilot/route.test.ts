@@ -457,17 +457,19 @@ describe("POST /api/copilot (abuse gates)", () => {
       }),
     );
     const { POST } = await import("./route");
-    // Open the response streams (start() runs and acquires a slot) but don't
-    // drain them yet, so all 6 slots stay held. Distinct IPs dodge the rate cap.
-    const held: Response[] = [];
-    for (let i = 0; i < 6; i++) {
-      held.push(await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": `192.0.2.${i}` })));
-    }
+    // Fire 6 requests CONCURRENTLY (don't await): each acquires a slot and then
+    // blocks on the gated upstream inside the loop, holding all 6 slots. Distinct
+    // IPs dodge the per-IP cap.
+    const held = Array.from({ length: 6 }, (_, i) =>
+      POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": `192.0.2.${i}` })),
+    );
+    // Let all 6 progress past their async body-parse to concurrency.tryAcquire().
+    await new Promise((r) => setTimeout(r, 60));
     const over = await POST(post(reqBody("is it hot", "en"), { "x-forwarded-for": "192.0.2.99" }));
     expect(over.status).toBe(429);
     expect(await over.json()).toEqual({ error: "busy" });
     unblock();
-    await Promise.all(held.map((r) => r.text()));
+    await Promise.all(held);
   });
 });
 

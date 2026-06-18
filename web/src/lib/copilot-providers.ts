@@ -129,6 +129,9 @@ const ANTHROPIC_VERSION = "2023-06-01";
 
 const DEFAULT_COOLDOWN_MS = envInt("COPILOT_PROVIDER_COOLDOWN_MS", 60_000);
 const MAX_COOLDOWN_MS = 15 * 60_000; // cap a provider's retry hint at 15 min.
+// How long to skip a provider that failed with a PERSISTENT config/auth/billing
+// error (a dead/unfunded key). Short enough that a fixed key is retried soon.
+const UNAVAILABLE_COOLDOWN_MS = envInt("COPILOT_PROVIDER_UNAVAILABLE_MS", 60_000);
 
 function envInt(name: string, dflt: number): number {
   const n = Number(process.env[name]);
@@ -137,24 +140,54 @@ function envInt(name: string, dflt: number): number {
 
 /* --------------------------- cooldown registry ---------------------------- */
 
-// providerName → epoch ms until which it is considered rate-limited.
-const cooldownUntil = new Map<string, number>();
+// providerName → when it becomes usable again + WHY it's down. `recoverable`
+// separates a rate limit (will free up on its own → drives the chat countdown)
+// from a persistent config/auth failure (a dead key → waiting won't help, so it
+// never drives a countdown; we skip it but fall back to the on-device engine).
+interface Cooldown {
+  until: number;
+  recoverable: boolean;
+}
+const cooldownUntil = new Map<string, Cooldown>();
 
 /** Mark a provider rate-limited; future `activeProviders()` calls skip it until
- *  the cooldown expires. Honours the provider's retry hint, capped. */
+ *  the cooldown expires. Honours the provider's retry hint, capped. Recoverable:
+ *  the provider WILL free up, so it drives the chat countdown. */
 export function markRateLimited(name: string, retryAfterMs?: number, now = Date.now()): void {
   const ms = Math.min(retryAfterMs && retryAfterMs > 0 ? retryAfterMs : DEFAULT_COOLDOWN_MS, MAX_COOLDOWN_MS);
-  cooldownUntil.set(name, now + ms);
+  cooldownUntil.set(name, { until: now + ms, recoverable: true });
+}
+
+/** Mark a provider UNAVAILABLE due to a persistent config/auth/billing failure
+ *  (dead/unfunded key). Skipped like a cooldown so it isn't hammered every request
+ *  and doesn't mask an all-down state — but NOT recoverable, so it never drives the
+ *  countdown (waiting on a dead key is pointless; we degrade on-device instead). */
+export function markUnavailable(name: string, now = Date.now()): void {
+  cooldownUntil.set(name, { until: now + UNAVAILABLE_COOLDOWN_MS, recoverable: false });
 }
 
 export function isCoolingDown(name: string, now = Date.now()): boolean {
-  const until = cooldownUntil.get(name);
-  return until != null && until > now;
+  const c = cooldownUntil.get(name);
+  return c != null && c.until > now;
 }
 
 /** Test/diagnostic hook: clear all provider cooldowns. */
 export function clearCooldowns(): void {
   cooldownUntil.clear();
+}
+
+/** True when `err` is a PERSISTENT provider failure — a config/auth/billing
+ *  problem (no credits, invalid or unauthorized key) that will fail identically on
+ *  every request, as opposed to a one-off bad request or a transient blip. Such a
+ *  provider should be cooled like a rate-limited one so it is skipped AND, crucially,
+ *  does not mask an all-providers-unavailable state: the chat countdown only fires
+ *  when NO provider can serve, so a dead key must not keep looking "available". */
+export function isProviderUnavailable(err: unknown): boolean {
+  if (!(err instanceof ProviderError) || err.status == null) return false;
+  if (err.status === 401 || err.status === 402 || err.status === 403) return true; // unauthorized / payment / forbidden
+  if (err.status === 400)
+    return /\b(credit|balance|billing|insufficient|payment|quota|expired|unauthor|permission|api[_ ]?key)/i.test(err.message);
+  return false;
 }
 
 /* --------------------------- provider resolution -------------------------- */
@@ -183,6 +216,20 @@ export function resolveProviders(): Provider[] {
 /** Providers not currently cooling down, in priority order. */
 export function activeProviders(all: Provider[], now = Date.now()): Provider[] {
   return all.filter((p) => !isCoolingDown(p.name, now));
+}
+
+/** Ms until the soonest RECOVERABLE (rate-limited) provider frees up — i.e. how
+ *  long the chat should count down. Returns 0 when a provider is usable right now,
+ *  OR when every provider is down but NONE is recoverable (all dead keys): there is
+ *  nothing to wait for, so the caller degrades on-device instead of counting down. */
+export function soonestAvailableMs(all: Provider[], now = Date.now()): number {
+  let soonest = Infinity;
+  for (const p of all) {
+    const c = cooldownUntil.get(p.name);
+    if (c == null || c.until <= now) return 0; // usable right now
+    if (c.recoverable) soonest = Math.min(soonest, c.until - now);
+  }
+  return soonest === Infinity ? 0 : soonest; // Infinity → all down but none recoverable
 }
 
 function buildProvider(name: string): Provider | null {

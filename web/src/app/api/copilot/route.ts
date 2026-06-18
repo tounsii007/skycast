@@ -11,11 +11,14 @@ import {
   activeProviders,
   clearCooldowns,
   INTERMEDIATE_MAX_TOKENS,
+  isProviderUnavailable,
   markRateLimited,
+  markUnavailable,
   MAX_TOKENS,
   RateLimitError,
   resolveProviders,
   runProviderTurn,
+  soonestAvailableMs,
   type NeutralMessage,
   type ToolResult,
   type ToolSpec,
@@ -217,7 +220,8 @@ function sameOriginOk(req: Request): boolean {
 export async function POST(request: Request): Promise<Response> {
   // No provider key configured at all → the client falls back to its on-device
   // engine. (Per-request resolution so newly-added keys/cooldowns are picked up.)
-  if (resolveProviders().length === 0) {
+  const providers = resolveProviders();
+  if (providers.length === 0) {
     return new Response("not_configured", { status: 503 });
   }
 
@@ -279,75 +283,91 @@ export async function POST(request: Request): Promise<Response> {
     return jsonError("question_too_long", 400);
   }
 
+  // 3c. Every keyed provider is down up front? If at least one is RECOVERABLE
+  // (rate-limited → will free up), don't silently degrade — return 429 + Retry-After
+  // with the seconds until the soonest one frees up, so the chat shows a countdown
+  // and disables input. If they're all down but NONE is recoverable (only dead
+  // keys), there's nothing to wait for: fall through and let the request degrade to
+  // the on-device engine (empty). (A hard failure mid-request also streams empty.)
+  const nowMs = Date.now();
+  if (activeProviders(providers, nowMs).length === 0) {
+    const waitMs = soonestAvailableMs(providers, nowMs);
+    if (waitMs > 0) {
+      const retryAfter = Math.max(1, Math.ceil(waitMs / 1000));
+      return new Response(JSON.stringify({ error: "rate_limited", retryAfter }), {
+        status: 429,
+        headers: {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "retry-after": String(retryAfter),
+        },
+      });
+    }
+  }
+
   // 1b. Global concurrent-in-flight cap (CWE-770). Acquire last so earlier
-  // rejections don't consume a slot; release in the stream's finally.
+  // rejections don't consume a slot; release after the loop.
   const release = concurrency.tryAcquire();
   if (!release) {
     return jsonError("busy", 429);
   }
 
-  // The response body is PURE answer text (the client's contract is
-  // accumulate-everything). We do NOT emit a separate "degraded" header: it had
-  // no reader and only ever fired on the zero-text failure path, which the client
-  // ALREADY handles — an empty/truncated stream makes it fall back to the
-  // on-device engine and relabel the answer `degraded`. So the empty stream below
-  // (on failure) is itself the degraded signal; the server-side log is what makes
-  // the cause diagnosable (C2).
-  const headers = new Headers({
-    "content-type": "text/plain; charset=utf-8",
-    "cache-control": "no-store",
-  });
+  // Run the provider-failover tool loop to completion. The adapters resolve each
+  // turn FULLY (no token-by-token streaming), so we buffer the final answer and
+  // return a real STATUS:
+  //   - 200 + answer text                 — a live or "couldn't finish" answer.
+  //   - 429 + Retry-After + {retryAfter}  — EVERY provider is rate-limited, so the
+  //     chat shows a countdown + disables input until one frees up (NOT a silent
+  //     fallback). retryAfter = seconds until the soonest provider recovers.
+  //   - 200 + EMPTY body                  — a HARD failure (auth/billing/etc.); the
+  //     client degrades to the on-device engine (the cause is logged server-side).
+  let outcome: CopilotOutcome;
+  try {
+    outcome = await runCopilot(body, question);
+  } catch (err) {
+    console.error(
+      "[copilot] live assistant failed:",
+      (err as { message?: string })?.message ?? String(err),
+    );
+    outcome = { text: "", outcome: "empty" };
+  } finally {
+    release();
+  }
 
-  const stream = new ReadableStream<Uint8Array>({
-    async start(controller) {
-      const enc = new TextEncoder();
-      try {
-        await runCopilotStreaming(body, question, (chunk) => {
-          controller.enqueue(enc.encode(chunk));
-        });
-      } catch (err) {
-        // Make the failure VISIBLE server-side (dev.log / platform logs). The
-        // body stays empty so the client still falls back to the on-device
-        // engine, but an operator can now SEE the cause — e.g. "anthropic 400:
-        // ... credit balance is too low ...", a 401 auth error, or an unknown
-        // model id — instead of a silent, generic "unavailable".
-        console.error(
-          "[copilot] live assistant failed:",
-          (err as { message?: string })?.message ?? String(err),
-        );
-        // No body bytes are added here: the stream is left empty (or holds only
-        // whatever streamed before the failure), which is itself the client's
-        // signal to fall back to the on-device engine and relabel `degraded`.
-      } finally {
-        release();
-        controller.close();
-      }
-    },
-    cancel() {
-      // Client went away before the stream started/finished → free the slot.
-      release();
-    },
+  if (outcome.outcome === "rate_limited") {
+    const sec = outcome.retryAfter ?? 30;
+    return new Response(JSON.stringify({ error: "rate_limited", retryAfter: sec }), {
+      status: 429,
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        "retry-after": String(sec),
+      },
+    });
+  }
+  return new Response(outcome.text, {
+    headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
   });
-
-  return new Response(stream, { headers });
 }
 
 /* ----------------------- the provider-failover loop ---------------------- */
 
-async function runCopilotStreaming(
-  body: ReqBody,
-  question: string,
-  onText: (chunk: string) => void,
-): Promise<void> {
+/** Outcome of one copilot request. `rate_limited` carries the seconds until the
+ *  soonest provider frees up (drives the chat countdown + disabled input);
+ *  `empty` is a hard failure the client degrades to the on-device engine. */
+type CopilotOutcome = {
+  text: string;
+  outcome: "answered" | "rate_limited" | "empty";
+  retryAfter?: number;
+};
+
+async function runCopilot(body: ReqBody, question: string): Promise<CopilotOutcome> {
   const units: UnitSystem = body.units === "imperial" ? "imperial" : "metric";
   const lang = safeLang(body.lang);
 
   // Prior turns are CLIENT-SUPPLIED and untrusted. We must NOT echo them back as
-  // trusted role:"assistant" messages — that would let an attacker put words in
-  // the model's own mouth (forged "assistant" turns) to lift its grounding/scope
-  // rules (CWE-77). Instead we fold the (truncated) turns into one clearly
-  // delimited, untrusted block inside the user preamble, so the model never
-  // receives attacker text as its own assistant turn.
+  // trusted role:"assistant" messages (forged-history prompt injection, CWE-77);
+  // they are folded into one clearly-delimited untrusted block in the preamble.
   const history = Array.isArray(body.history)
     ? body.history.slice(-MAX_HISTORY)
     : [];
@@ -357,43 +377,53 @@ async function runCopilotStreaming(
 
   const providersAll = resolveProviders();
   const startedAt = Date.now();
-  let answered = false;
   let toolCallsUsed = 0; // total tool fetches across the loop (C4 budget).
   let toolRoundDone = false; // has at least one tool round completed?
+
+  // No usable answer was produced. If EVERY provider is now cooling down it's a
+  // rate limit → tell the client how long to WAIT (countdown + disabled input);
+  // otherwise it's a hard failure → empty, which the client degrades on-device.
+  const noAnswer = (): CopilotOutcome => {
+    const now = Date.now();
+    // Countdown ONLY when every provider is down AND at least one will recover
+    // (rate-limited). All-down-but-none-recoverable (dead keys) → empty → on-device.
+    const waitMs =
+      activeProviders(providersAll, now).length === 0 ? soonestAvailableMs(providersAll, now) : 0;
+    if (waitMs > 0) {
+      return { text: "", outcome: "rate_limited", retryAfter: Math.max(1, Math.ceil(waitMs / 1000)) };
+    }
+    return { text: "", outcome: "empty" };
+  };
 
   for (let turn = 0; turn < MAX_TURNS; turn++) {
     // Stop before opening another upstream call once the total budget is spent,
     // so the loop can't outlast the client's fetch timeout.
     if (turn > 0 && Date.now() - startedAt > DEADLINE_MS) {
-      if (!answered) onText(deadlineNote(lang));
-      return;
+      return { text: deadlineNote(lang), outcome: "answered" };
     }
 
-    // C5: pick the output-token cap per turn to cut spend on paid providers.
-    // BEFORE any tool result exists the model is either (a) emitting a short
-    // tool-call JSON — whose text we DISCARD anyway — or (b) giving a brief direct
-    // answer (the system prompt asks for 1–3 sentences), both of which fit the
-    // small intermediate cap. Once a tool round has run, the next turn is the
-    // FINAL synthesis answer, so it gets the full budget. This keeps prose answers
-    // un-clipped while shrinking the throwaway tool-selection turns.
+    // C5: intermediate (tool-selection) turns — whose text is discarded, or a
+    // brief 1–3 sentence direct answer — use the small token cap; once a tool
+    // round has run, the next (synthesis) turn earns the full budget.
     const turnMaxTokens = toolRoundDone ? MAX_TOKENS : INTERMEDIATE_MAX_TOKENS;
 
     // Try providers in priority order, skipping any currently cooling down. On a
     // 429, put that provider on COOLDOWN (honouring its retry hint) and fail over
     // to the next; on any other error, try the next without a cooldown. The turn
-    // succeeds as soon as one provider responds — this is the multi-provider,
-    // rate-limit-aware failover the user asked for. Nothing is streamed to the
-    // client until a terminal answer, so a failover can't leak partial text.
+    // succeeds as soon as one provider responds — the rate-limit-aware failover.
     const candidates = activeProviders(providersAll);
     let result: TurnResult | null = null;
     for (const p of candidates) {
       // C1: account the GLOBAL per-minute + hard daily budgets PER ACTUAL upstream
       // call (each dispatch is a real round-trip to the billed key), not once per
-      // request. If either is now exhausted, stop spending: emit nothing on a
-      // hard stop (empty → on-device fallback) rather than billing past the cap.
-      if (!globalLimiter.take() || !dailyCounter.take()) {
-        console.warn("[copilot] global spend cap reached mid-loop → stopping");
-        return; // hard stop: empty (or partial) stream → client falls back
+      // request. If either is now exhausted, stop spending.
+      if (!globalLimiter.take()) {
+        console.warn("[copilot] global per-minute spend cap reached mid-loop → stopping");
+        return noAnswer();
+      }
+      if (!dailyCounter.take()) {
+        console.warn("[copilot] daily call budget exhausted mid-loop → stopping");
+        return noAnswer();
       }
       try {
         result = await runProviderTurn(p, SYSTEM_PROMPT, TOOLS, messages, turnMaxTokens);
@@ -407,8 +437,21 @@ async function runCopilotStreaming(
           );
           continue;
         }
-        // Auth / billing / bad-model / 5xx / network: log the real reason (this
-        // is what surfaces e.g. a credit-balance problem) and try the next one.
+        if (isProviderUnavailable(err)) {
+          // Persistent config/auth/billing failure (e.g. a key with no credits):
+          // skip it so it isn't hammered every request AND doesn't mask an all-down
+          // state — but mark it UNAVAILABLE (not rate-limited), so a dead key never
+          // drives a countdown-to-nothing; with no recoverable provider left the
+          // client just degrades on-device. Retried once the cooldown lapses.
+          markUnavailable(p.name);
+          console.error(
+            `[copilot] ${p.name} unavailable (config/auth) → cooling:`,
+            (err as { message?: string })?.message ?? String(err),
+          );
+          continue;
+        }
+        // Bad-model / 5xx / network / one-off 400: log the real reason and try the
+        // next provider WITHOUT a cooldown (could be a request-specific blip).
         console.error(
           `[copilot] ${p.name} failed:`,
           (err as { message?: string })?.message ?? String(err),
@@ -417,22 +460,17 @@ async function runCopilotStreaming(
       }
     }
 
-    // Every candidate failed or was cooling down this turn. Leave the stream
-    // EMPTY (no note) so the client falls back to the on-device engine —
-    // preserving the existing graceful-degradation contract for hard failures.
-    if (!result) return;
+    // Every candidate failed or was cooling this turn → no answer: rate-limited
+    // (if all are now cooling → countdown) or a hard failure (→ on-device).
+    if (!result) return noAnswer();
 
     if (!result.done && result.toolCalls.length > 0) {
-      // Tool turn: keep any (pre-tool) text only for the model's own context —
-      // do NOT stream it to the user, or a "let me look that up" preamble would
-      // land in front of the real answer.
+      // Tool turn: keep any pre-tool text only for the model's own context.
       messages.push({ role: "assistant", text: result.text, toolCalls: result.toolCalls });
       const results: ToolResult[] = [];
       for (const tc of result.toolCalls) {
-        // C4: cap total tool fetches across the whole loop, so one (or several)
-        // turns requesting many parallel tool calls can't fan out without bound.
-        // Past the budget, feed back a clear note instead of fetching, so the
-        // model wraps up from what it has rather than hanging the request.
+        // C4: cap total tool fetches across the whole loop, so parallel tool calls
+        // across turns can't fan out without bound. Past budget, feed back a note.
         if (toolCallsUsed >= MAX_TOOL_CALLS) {
           results.push({
             id: tc.id,
@@ -446,43 +484,30 @@ async function runCopilotStreaming(
         const out = await runTool(tc.name, tc.args, units, lang);
         results.push({ id: tc.id, name: tc.name, content: out.text, isError: out.isError });
       }
-      if (results.length === 0) return;
+      if (results.length === 0) return noAnswer();
       messages.push({ role: "tool", results });
-      toolRoundDone = true; // next turn is synthesis → it earns the full token cap (C5)
-      // Budget spent after this tool round — answer now from what we have rather
-      // than starting another (potentially long) upstream turn.
+      toolRoundDone = true; // next turn is synthesis → full token cap (C5)
       if (Date.now() - startedAt > DEADLINE_MS) {
-        if (!answered) onText(deadlineNote(lang));
-        return;
+        return { text: deadlineNote(lang), outcome: "answered" };
       }
       continue;
     }
 
-    // Terminal turn — NOW emit the final answer (the only text the user sees).
-    // C3: if the model hit its output-token cap, the text is TRUNCATED, not a
-    // clean end of turn. We still return the partial answer (better than nothing
-    // and the client expects pure text), but LOG it so a silently cut-off final
-    // answer is observable to operators instead of shipping unnoticed.
+    // Terminal turn — the final answer. C3: a truncation (output-token cap) still
+    // returns the partial text but is logged so it's observable to operators.
     if (result.truncated) {
       console.warn(
         `[copilot] terminal answer truncated at the output-token cap` +
           ` (stop_reason=${result.stopReason ?? "?"}); returning partial text`,
       );
     }
-    if (result.text) {
-      onText(result.text);
-      answered = true;
-    }
-    return;
+    if (result.text) return { text: result.text, outcome: "answered" };
+    return noAnswer();
   }
 
-  // Ran the full MAX_TURNS without the model ending its turn — e.g. a genuinely
-  // multi-step worldwide question that kept requesting tools every round. Don't
-  // resolve SILENTLY: an empty stream would just relabel as a generic offline
-  // fallback (and the on-device engine can't answer such a question either). If
-  // nothing was answered, emit the localized "couldn't finish" note so the user
-  // gets a real, language-correct reply instead of nothing.
-  if (!answered) onText(deadlineNote(lang));
+  // Ran the full MAX_TURNS without a terminal answer (a multi-step question that
+  // kept requesting tools) → the localized "couldn't finish" note.
+  return { text: deadlineNote(lang), outcome: "answered" };
 }
 
 /// Short note streamed when the tool loop can't finish — either the time budget
