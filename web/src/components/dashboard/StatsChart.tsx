@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { smoothPath } from "@/lib/smooth";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -13,11 +15,21 @@ import { BRAND, ACCENT, ACCENTS } from "@/lib/colors";
 
 type Tab = "temp" | "precip" | "wind";
 
+const EASE = [0.2, 0.8, 0.2, 1] as const;
+
 export function StatsChart() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
   const { t, tag } = useLocale();
   const [tab, setTab] = useState<Tab>("temp");
+  const reduce = useReducedMotion();
+
+  // Draw-in props for the trend lines (a left-to-right reveal via framer's
+  // pathLength). Each tab's line mounts fresh when selected, so it re-draws.
+  // Empty under reduced motion → the line renders statically.
+  const draw = reduce
+    ? {}
+    : { initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { duration: 0.9, ease: EASE } };
 
   const days = forecast?.daily;
 
@@ -90,11 +102,13 @@ export function StatsChart() {
       const y = (v: number) => padY + (1 - (v - lo) / sp) * innerH;
       const yMax = maxV.map(y);
       const yMin = minV.map(y);
-      const lineMax = maxV.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
-      const lineMin = minV.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
-      const area = `${lineMax} L${x(days.length - 1)},${y(minV[minV.length - 1])} ${minV
-        .map((v, i) => `L${x(days.length - 1 - i)},${y(minV[minV.length - 1 - i])}`)
-        .join(" ")} Z`;
+      const maxPts = maxV.map((v, i) => [x(i), y(v)] as const);
+      const minPts = minV.map((v, i) => [x(i), y(v)] as const);
+      const lineMax = smoothPath(maxPts);
+      const lineMin = smoothPath(minPts);
+      // Smooth filled band between the curves: down the (smooth) max line, then
+      // back along the min line reversed (its leading "M" becomes an "L").
+      const area = `${lineMax} ${smoothPath([...minPts].reverse()).replace(/^M/, "L")} Z`;
       temp = { area, lineMax, lineMin, maxV, minV, yMax, yMin };
     } else if (tab === "precip") {
       const vals = days.map((d) => d.precipitationProbability);
@@ -106,7 +120,7 @@ export function StatsChart() {
       const hi = Math.max(...vals) || 1;
       const y = (v: number) => padY + (1 - v / hi) * innerH;
       const ys = vals.map(y);
-      const line = vals.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
+      const line = smoothPath(vals.map((v, i) => [x(i), y(v)] as const));
       wind = { vals, line, ys };
     }
 
@@ -179,8 +193,8 @@ export function StatsChart() {
                   </linearGradient>
                 </defs>
                 <path d={area} fill="url(#tband)" />
-                <path d={lineMax} fill="none" stroke={ACCENTS.warn} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                <path d={lineMin} fill="none" stroke={BRAND} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                <motion.path {...draw} d={lineMax} fill="none" stroke={ACCENTS.warn} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                <motion.path {...draw} d={lineMin} fill="none" stroke={BRAND} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
                 {maxV.map((v, i) =>
                   labelled(i) ? (
                     <text key={`hi${i}`} x={x(i)} y={yMax[i] - 7} textAnchor="middle" fontSize="9" fill={ACCENTS.warn}>{fmtNum(Math.round(v), tag)}°</text>
@@ -227,7 +241,7 @@ export function StatsChart() {
             return (
               <g>
                 <path d={`${line} L${x(vals.length - 1)},${padY + innerH} L${x(0)},${padY + innerH} Z`} fill={ACCENT} fillOpacity="0.12" />
-                <path d={line} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                <motion.path {...draw} d={line} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
                 {vals.map((_, i) => (
                   <circle key={i} cx={x(i)} cy={ys[i]} r="2.5" fill={ACCENT} />
                 ))}

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { BRAND } from "@/lib/colors";
 import { cn } from "@/lib/cn";
+import { smoothPath } from "@/lib/smooth";
 
 interface Props {
   values: number[];
@@ -28,32 +29,6 @@ interface Props {
 }
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
-
-// Smooth a polyline into a path with a Catmull-Rom → cubic-bézier conversion.
-// `k` is the tension: small enough that the curve hugs the data (no wild
-// overshoot) while rounding corners so the trend reads as a curve, not a zig-zag.
-function smoothPath(pts: readonly (readonly [number, number])[]): string {
-  if (pts.length < 2) return pts.length ? `M${pts[0][0]},${pts[0][1]}` : "";
-  if (pts.length === 2) {
-    return `M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)} L${pts[1][0].toFixed(2)},${pts[1][1].toFixed(2)}`;
-  }
-  const k = 0.16;
-  const d: string[] = [`M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] ?? pts[i];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = pts[i + 2] ?? p2;
-    const c1x = p1[0] + (p2[0] - p0[0]) * k;
-    const c1y = p1[1] + (p2[1] - p0[1]) * k;
-    const c2x = p2[0] - (p3[0] - p1[0]) * k;
-    const c2y = p2[1] - (p3[1] - p1[1]) * k;
-    d.push(
-      `C${c1x.toFixed(2)},${c1y.toFixed(2)} ${c2x.toFixed(2)},${c2y.toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)}`,
-    );
-  }
-  return d.join(" ");
-}
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
