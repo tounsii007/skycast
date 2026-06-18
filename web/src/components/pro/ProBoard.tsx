@@ -22,6 +22,7 @@ import { compass, fmtNum, fmtSpeed, toDistance, unitsFor } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
 import { Sparkline } from "@/components/ui/Sparkline";
+import { CountUp } from "@/components/ui/CountUp";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { BRAND, ACCENTS } from "@/lib/colors";
@@ -116,7 +117,9 @@ export function ProBoard() {
             <Sun className="size-4 text-mod" />
           </div>
           <div className="mt-3 flex items-end gap-2">
-            <span className="text-4xl font-semibold text-ink">{fmtNum(solar.kWhPerKWp, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</span>
+            <span className="text-4xl font-semibold text-ink">
+              <CountUp value={solar.kWhPerKWp} format={(n) => fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} />
+            </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.solar.yield")}</span>
           </div>
           <Sparkline values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={48} className="mt-2" />
@@ -136,7 +139,9 @@ export function ProBoard() {
             <Wind className="size-4 text-brand" />
           </div>
           <div className="mt-3 flex items-end gap-2">
-            <span className="text-4xl font-semibold text-ink">{fmtNum(Math.round(wind.capacityFactorNow * 100), tag)}</span>
+            <span className="text-4xl font-semibold text-ink">
+              <CountUp value={wind.capacityFactorNow * 100} format={(n) => fmtNum(Math.round(n), tag)} />
+            </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.wind.capacityNow")}</span>
           </div>
           <Sparkline values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={48} className="mt-2" />
@@ -200,7 +205,9 @@ export function ProBoard() {
           {marine.available ? (
             <>
               <div className="mt-3 flex items-end gap-2">
-                <span className="text-4xl font-semibold text-ink">{fmtNum(waveValue, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</span>
+                <span className="text-4xl font-semibold text-ink">
+                  <CountUp value={waveValue} format={(n) => fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} />
+                </span>
                 <span className="mb-1 text-sm text-ink-soft">{waveUnit} {t("pro.marine.waveHeight")}</span>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
@@ -228,11 +235,11 @@ export function ProBoard() {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 text-center">
             <div className="rounded-2xl bg-bad/10 py-2">
-              <div className="text-3xl font-semibold text-bad">{fmtNum(Math.round(degreeDays.hdd), tag)}</div>
+              <div className="text-3xl font-semibold text-bad"><CountUp value={degreeDays.hdd} format={(n) => fmtNum(Math.round(n), tag)} /></div>
               <div className="text-xs text-ink-dim">{t("pro.dd.hdd")}</div>
             </div>
             <div className="rounded-2xl bg-brand/10 py-2">
-              <div className="text-3xl font-semibold text-brand">{fmtNum(Math.round(degreeDays.cdd), tag)}</div>
+              <div className="text-3xl font-semibold text-brand"><CountUp value={degreeDays.cdd} format={(n) => fmtNum(Math.round(n), tag)} /></div>
               <div className="text-xs text-ink-dim">{t("pro.dd.cdd")}</div>
             </div>
           </div>
@@ -299,7 +306,9 @@ export function ProBoard() {
             <CloudLightning className="size-4" style={{ color: storm.color }} />
           </div>
           <div className="mt-3 flex items-end gap-2">
-            <span className="text-4xl font-semibold text-ink">{fmtNum(Math.round(storm.maxCape), tag)}</span>
+            <span className="text-4xl font-semibold text-ink">
+              <CountUp value={storm.maxCape} format={(n) => fmtNum(Math.round(n), tag)} />
+            </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.storm.cape")}</span>
             <span className="mb-1 ms-auto rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: `${storm.color}1f`, color: storm.color }}>{t(storm.tierKey)}</span>
           </div>

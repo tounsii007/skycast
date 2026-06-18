@@ -1,3 +1,7 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+
 interface Props {
   value: number;
   max: number;
@@ -11,6 +15,8 @@ interface Props {
   name?: string;
 }
 
+const EASE = [0.2, 0.8, 0.2, 1] as const;
+
 // Three-quarter circular gauge with a colored arc.
 export function Gauge({
   value,
@@ -22,6 +28,7 @@ export function Gauge({
   sublabel,
   name,
 }: Props) {
+  const reduce = useReducedMotion();
   const r = (size - thickness) / 2;
   const cx = size / 2;
   const cy = size / 2;
@@ -67,7 +74,7 @@ export function Gauge({
             strokeLinecap="round"
             strokeDasharray={dash}
           />
-          <circle
+          <motion.circle
             cx={cx}
             cy={cy}
             r={r}
@@ -76,8 +83,12 @@ export function Gauge({
             strokeWidth={thickness}
             strokeLinecap="round"
             strokeDasharray={dash}
-            strokeDashoffset={offset}
-            style={{ transition: "stroke-dashoffset 0.9s cubic-bezier(.2,.8,.2,1)" }}
+            // Sweep from empty (offset = full arc) to the value on mount, and
+            // tween smoothly whenever the value changes thereafter.
+            initial={reduce ? false : { strokeDashoffset: arcLen }}
+            animate={{ strokeDashoffset: offset }}
+            transition={{ duration: 1, ease: EASE }}
+            style={{ filter: `drop-shadow(0 0 5px ${color}66)` }}
           />
         </g>
       </svg>
