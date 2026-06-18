@@ -16,6 +16,7 @@ import {
   LAKE,
   MIDDLE_EAST,
   MOUNTAINS,
+  TOWNS,
   type Destination,
 } from "@/lib/travel-data";
 import { comfortScore, destinationId, nearestDestinations, scoreLabel } from "@/lib/travel";
@@ -43,7 +44,7 @@ const EUROPEAN_CC = new Set([
 // ≤24 within range actually fetch briefs).
 const WORLDWIDE: Destination[] = [...CITIES.slice(0, 16), ...MIDDLE_EAST.slice(0, 4), ...AFRICA.slice(0, 6), ...ASIA.slice(0, 8)];
 const EUROPE: Destination[] = CITIES.filter((d) => EUROPEAN_CC.has(d.countryCode)).slice(0, 32);
-const NEARBY_ALL: Destination[] = [...CITIES, ...MOUNTAINS, ...HISTORIC, ...LAKE, ...INDUSTRIAL, ...BEACHES, ...MIDDLE_EAST, ...AFRICA, ...ASIA];
+const NEARBY_ALL: Destination[] = [...CITIES, ...TOWNS, ...MOUNTAINS, ...HISTORIC, ...LAKE, ...INDUSTRIAL, ...BEACHES, ...MIDDLE_EAST, ...AFRICA, ...ASIA];
 
 type Tab = "worldwide" | "europe" | "nearby";
 
@@ -69,7 +70,7 @@ export function TravelCard() {
   const pool = useMemo<Destination[]>(() => {
     if (tab === "europe") return EUROPE;
     if (tab === "nearby") {
-      return nearestDestinations(NEARBY_ALL, place.latitude, place.longitude, { radiusKm: 120, min: 0, max: 24 });
+      return nearestDestinations(NEARBY_ALL, place.latitude, place.longitude, { radiusKm: 150, min: 0, max: 24 });
     }
     return WORLDWIDE;
   }, [tab, place.latitude, place.longitude]);

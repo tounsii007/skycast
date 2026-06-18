@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, ISLANDS, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
+import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, ISLANDS, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, TOWNS, WORLDCUP, type Destination } from "@/lib/travel-data";
 import {
   beachScoreWith,
   briefWarning,
@@ -38,10 +38,11 @@ import { Segmented } from "@/components/ui/Segmented";
 
 type Cat = "nearby" | "cities" | "middleEast" | "africa" | "asia" | "hottest" | "coldest" | "warnings" | "party" | "beaches" | "islands" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
 
-// Pool for the "Nearby" tab — all city-like destinations (deduped by name in
-// nearestDestinations). Activity-specific lists (beaches/ski/worldcup/industrial)
-// are excluded so "nearby" stays "cities near you".
-const NEARBY_POOL: Destination[] = [...CITIES, ...MOUNTAINS, ...HISTORIC, ...LAKE];
+// Pool for the "Nearby" tab — global headline cities PLUS the dense TOWNS list
+// (mid-size & small European cities) so a user sees several real towns and
+// surrounding cities within a short radius, not just the one nearest metropolis.
+// Deduped by name in nearestDestinations; activity-specific lists excluded.
+const NEARBY_POOL: Destination[] = [...CITIES, ...TOWNS, ...MOUNTAINS, ...HISTORIC, ...LAKE];
 
 // Live "weather-driven" pool for the dynamic categories (Hottest / Coldest /
 // Warnings). These must reflect CURRENT conditions across a broad, globally
@@ -103,10 +104,10 @@ const REGIONS: { key: TravelRegion; labelKey: string }[] = [
   { key: "oceania", labelKey: "travel.oceania" },
 ];
 
-// Nearby-tab distance steps — km (metric) and mi (imperial) share an index so a
-// unit switch keeps the chosen step. Default index 2 (≈1000 km / 600 mi).
-const NEARBY_RADII_KM = [250, 500, 1000, 2500];
-const NEARBY_RADII_MI = [150, 300, 600, 1500];
+// Nearby-tab distance steps — short, local radii (km / mi share an index so a unit
+// switch keeps the chosen step). "Nearby" means nearby: 50–200 km, no farther.
+const NEARBY_RADII_KM = [50, 100, 150, 200];
+const NEARBY_RADII_MI = [30, 60, 90, 125];
 
 /** Live local wall clock (with seconds) for a destination's timezone. */
 function LocalClock({ timezone, tag }: { timezone: string; tag: string }) {
@@ -183,7 +184,7 @@ export function TravelExplorer() {
   const router = useRouter();
   const [cat, setCat] = useState<Cat>("nearby");
   const [region, setRegion] = useState<TravelRegion>("worldwide");
-  const [radiusIdx, setRadiusIdx] = useState(2); // default ≈1000 km / 600 mi
+  const [radiusIdx, setRadiusIdx] = useState(1); // default 100 km
 
   // "Nearby" tab — the closest city-like destinations to the current location,
   // re-ranked below by weather. Its only control is the distance picker: the

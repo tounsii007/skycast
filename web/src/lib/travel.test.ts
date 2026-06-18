@@ -34,6 +34,7 @@ import {
   MOUNTAINS,
   PARTY,
   SKI,
+  TOWNS,
   WORLDCUP,
   type Destination,
 } from "@/lib/travel-data";
@@ -308,7 +309,7 @@ describe("worldCupYears / worldCupEditions", () => {
 
 describe("regions", () => {
   const ALL_LISTS: Destination[] = [
-    ...CITIES, ...MIDDLE_EAST, ...AFRICA, ...ASIA, ...HOTTEST, ...COLDEST, ...PARTY,
+    ...CITIES, ...TOWNS, ...MIDDLE_EAST, ...AFRICA, ...ASIA, ...HOTTEST, ...COLDEST, ...PARTY,
     ...BEACHES, ...ISLANDS, ...SKI, ...MOUNTAINS, ...HISTORIC, ...LAKE, ...WORLDCUP, ...INDUSTRIAL,
   ];
 
