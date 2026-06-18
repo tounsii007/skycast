@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   SYMBOL_TO_WMO,
+  apparentTemp,
   baseSymbol,
   estimateOffsetHours,
   fetchMetNoForecast,
@@ -120,6 +121,24 @@ describe("offsetLabel (Intl-safe fallback zone)", () => {
     expect(estimateOffsetHours(15)).toBe(1);
     const tz = offsetLabel(estimateOffsetHours(15));
     expect(() => new Intl.DateTimeFormat("en", { timeZone: tz }).format(new Date())).not.toThrow();
+  });
+});
+
+describe("apparentTemp (feels-like for the fallback)", () => {
+  it("reads hotter than dry-bulb in humid heat, colder in wind", () => {
+    expect(apparentTemp(35, 70, 1)).toBeGreaterThan(35); // humid heat
+    expect(apparentTemp(0, 50, 12)).toBeLessThan(0); // wind chill
+  });
+
+  it("is finite and not a bare copy of the dry-bulb temp", () => {
+    const at = apparentTemp(18.4, 55, 5); // fixture-like inputs
+    expect(Number.isFinite(at)).toBe(true);
+    expect(at).not.toBe(18.4);
+    expect(at).toBeCloseTo(14.7, 1); // 5 m/s wind cools it ~3.7°C below dry-bulb
+  });
+
+  it("returns the input unchanged when temperature is non-finite", () => {
+    expect(apparentTemp(NaN, 50, 2)).toBeNaN();
   });
 });
 

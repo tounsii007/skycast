@@ -172,6 +172,23 @@ function nz(v: number | undefined, fallback = 0): number {
   return v != null && Number.isFinite(v) ? v : fallback;
 }
 
+/**
+ * Apparent ("feels like") temperature from dry-bulb temp, humidity and wind —
+ * the Bureau of Meteorology formula, which captures both humid-heat discomfort
+ * and wind chill in one expression (what Open-Meteo's apparent_temperature
+ * approximates). met.no compact has no feels-like field, so the fallback used to
+ * echo the dry-bulb temp; this gives a real estimate from the temp/humidity/wind
+ * it DOES carry. `tempC` °C, `rh` %, `windMs` m/s. Rounded to 1 dp.
+ */
+export function apparentTemp(tempC: number, rh: number, windMs: number): number {
+  if (!Number.isFinite(tempC)) return tempC;
+  const h = Math.max(0, Math.min(100, Number.isFinite(rh) ? rh : 0));
+  const ws = Number.isFinite(windMs) ? Math.max(0, windMs) : 0;
+  // Water-vapour pressure (hPa) from temperature and relative humidity.
+  const e = (h / 100) * 6.105 * Math.exp((17.27 * tempC) / (237.7 + tempC));
+  return Math.round((tempC + 0.33 * e - 0.7 * ws - 4.0) * 10) / 10;
+}
+
 /** Local calendar day (YYYY-MM-DD) of an ISO instant in a given IANA zone. */
 function localDay(iso: string, timeZone: string): string {
   // en-CA renders ISO-like YYYY-MM-DD; the explicit timeZone gives the *local* day.
@@ -324,8 +341,10 @@ export function mapMetNoToOpenMeteo(
     // gives a Zulu instant ("...:00:00Z"). Trim to minute precision to match.
     time.push(entry.time.slice(0, 16));
     temperature_2m.push(nz(instant.air_temperature));
-    // air_temperature has no native "feels-like" in compact → reuse the dry-bulb.
-    apparent_temperature.push(nz(instant.air_temperature));
+    // compact has no feels-like → estimate it from temp/humidity/wind.
+    apparent_temperature.push(
+      apparentTemp(nz(instant.air_temperature), nz(instant.relative_humidity), instant.wind_speed ?? 0),
+    );
     relative_humidity_2m.push(nz(instant.relative_humidity));
     const wkmh = msToKmh(instant.wind_speed);
     wind_speed_10m.push(wkmh);
@@ -439,7 +458,7 @@ export function mapMetNoToOpenMeteo(
   const current: Record<string, number | string> = {
     time: first ? first.time.slice(0, 16) : "",
     temperature_2m: nz(fi.air_temperature),
-    apparent_temperature: nz(fi.air_temperature),
+    apparent_temperature: apparentTemp(nz(fi.air_temperature), nz(fi.relative_humidity), fi.wind_speed ?? 0),
     weather_code: symbolToWmo(fSym),
     // Compact carries no day/night flag — derive it from the sun's position so
     // the hero shows a night sky/icon after dark instead of always-day.
