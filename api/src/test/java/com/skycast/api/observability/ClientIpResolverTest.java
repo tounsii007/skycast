@@ -64,4 +64,32 @@ class ClientIpResolverTest {
         var req = request(null, null, null);
         assertThat(ClientIpResolver.resolve(req)).isEqualTo("unknown");
     }
+
+    // --- forwarded-header trust gating (anti-spoofing) ---
+
+    @Test
+    void ignoresForwardedHeadersWhenTrustDisabled() {
+        // Directly-exposed API: a spoofed XFF must NOT become the key — use the
+        // unspoofable socket peer instead.
+        var req = request("203.0.113.7", "203.0.113.8", "198.51.100.1");
+        assertThat(ClientIpResolver.resolve(req, false, java.util.Set.of()))
+                .isEqualTo("198.51.100.1");
+    }
+
+    @Test
+    void ignoresForwardedHeadersWhenPeerNotInTrustedProxyAllowList() {
+        // Allow-list set but the socket peer isn't in it → headers untrusted,
+        // socket peer wins (a spoofer behind an untrusted hop can't mint buckets).
+        var req = request("203.0.113.7", null, "198.51.100.9");
+        assertThat(ClientIpResolver.resolve(req, true, java.util.Set.of("198.51.100.1")))
+                .isEqualTo("198.51.100.9");
+    }
+
+    @Test
+    void honoursForwardedClientWhenPeerIsAnAllowedProxy() {
+        // The socket peer IS the configured sanitizing proxy → trust its XFF.
+        var req = request("203.0.113.7", null, "198.51.100.1");
+        assertThat(ClientIpResolver.resolve(req, true, java.util.Set.of("198.51.100.1")))
+                .isEqualTo("203.0.113.7");
+    }
 }

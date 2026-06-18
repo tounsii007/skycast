@@ -25,6 +25,10 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(@NonNull CorsRegistry registry) {
         // Single source of truth: the typed properties record, not a second @Value binding.
         // Trim entries so " https://a, https://b" doesn't yield a bogus leading-space origin.
+        // The default (application.yml) is the real SKYCAST front-end origins, not "*", so the browser
+        // grant is scoped to known callers; allowedOriginPatterns still permits a wildcard subdomain
+        // pattern (e.g. https://*.skycast.app) if an operator configures one. Credentials are left
+        // disabled — a read-only public weather API needs no cookie/Authorization echo.
         String[] origins = Arrays.stream(props.corsOrigins().split(","))
                 .map(String::trim)
                 .filter(s -> !s.isBlank())
@@ -32,6 +36,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping(ApiPaths.API_V1 + "/**")
                 .allowedOriginPatterns(origins)
                 .allowedMethods("GET", "OPTIONS")
+                .allowCredentials(false)
                 .maxAge(3600);
     }
 

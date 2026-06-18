@@ -2,6 +2,7 @@ package com.skycast.api.client;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.skycast.api.config.SkycastProperties;
+import com.skycast.api.exception.UpstreamException;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +27,21 @@ public class RainViewerClient {
     @CircuitBreaker(name = "rainviewer")
     @Cacheable(cacheNames = "rainviewer", unless = "#result == null")
     public JsonNode weatherMaps() {
-        return http.get().uri(props.upstream().rainviewer()).retrieve().body(JsonNode.class);
+        JsonNode root = http.get().uri(props.upstream().rainviewer()).retrieve().body(JsonNode.class);
+        return guardBody(root);
+    }
+
+    /**
+     * RainViewer can answer HTTP 200 with an empty/null body or a non-object payload (e.g. a bare
+     * string or array) — none of which carry the {@code host}/{@code radar}/{@code satellite} index
+     * the caller dereferences. Reject those here as an {@link UpstreamException} (→ clean 502) so a
+     * malformed-but-200 upstream degrades like every other provider instead of NPE-ing to a 500 in
+     * {@code RadarService}. Mirrors {@code OpenMeteoClient.guardErrorFlag}.
+     */
+    private static JsonNode guardBody(JsonNode root) {
+        if (root == null || root.isNull() || root.isMissingNode() || !root.isObject()) {
+            throw new UpstreamException("RainViewer returned no usable weather-maps body");
+        }
+        return root;
     }
 }

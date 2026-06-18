@@ -86,7 +86,10 @@ public class OpenMeteoClient {
 
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
-    @Cacheable(cacheNames = "om-forecast", key = "#lat + ',' + #lon", unless = "#result == null")
+    // No unless="#result == null": guardSections never returns null (it throws UpstreamException on a
+    // null/error/incomplete body), so a null result can't reach the cache; the CacheManager also has
+    // allowNullValues=false. The guard was dead code.
+    @Cacheable(cacheNames = "om-forecast", key = "#lat + ',' + #lon")
     public JsonNode forecast(double lat, double lon) {
         String url = props.upstream().forecast()
                 + "?latitude={lat}&longitude={lon}"
@@ -100,7 +103,8 @@ public class OpenMeteoClient {
 
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
-    @Cacheable(cacheNames = "om-brief", key = "#lat + ',' + #lon", unless = "#result == null")
+    // See forecast(): guardSections precludes a null result, so the unless guard was dead code.
+    @Cacheable(cacheNames = "om-brief", key = "#lat + ',' + #lon")
     public JsonNode brief(double lat, double lon) {
         String url = props.upstream().forecast()
                 + "?latitude={lat}&longitude={lon}"
@@ -113,7 +117,8 @@ public class OpenMeteoClient {
 
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
-    @Cacheable(cacheNames = "om-air", key = "#lat + ',' + #lon", unless = "#result == null")
+    // See forecast(): guardSections precludes a null result, so the unless guard was dead code.
+    @Cacheable(cacheNames = "om-air", key = "#lat + ',' + #lon")
     public JsonNode airQuality(double lat, double lon) {
         String url = props.upstream().airQuality()
                 + "?latitude={lat}&longitude={lon}&current=" + AIR

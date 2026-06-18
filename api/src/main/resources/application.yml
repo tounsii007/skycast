@@ -33,7 +33,12 @@ logging:
 # Upstream weather providers (all keyless).
 skycast:
   user-agent: "skycast-api/1.0 (https://skycast.app)"
-  cors-origins: "*"
+  # Allowed browser origins for the public read API (comma-separated). Defaults to the real known
+  # SKYCAST front-ends — the production web app and the Next.js dev server — NOT a "*" wildcard, so a
+  # browser on an arbitrary origin can't read responses. Override per-environment via the
+  # SKYCAST_CORS_ORIGINS env var (e.g. add a staging/preview origin). Credentials stay disabled
+  # (WebConfig does not allowCredentials), so this is an allow-list of read-only origins only.
+  cors-origins: "${SKYCAST_CORS_ORIGINS:https://skycast.app,https://www.skycast.app,http://localhost:3000}"
   upstream:
     forecast: https://api.open-meteo.com/v1/forecast
     geocoding: https://geocoding-api.open-meteo.com/v1/search
@@ -74,6 +79,15 @@ skycast:
     enabled: true
     requests-per-minute: 60
     burst: 20
+    # Whether X-Forwarded-For / X-Real-IP are trusted when keying the per-IP buckets. Leave true when
+    # the API sits behind a sanitizing reverse proxy / load balancer (the headers are then authoritative);
+    # set false (or SKYCAST_RATE_LIMIT_TRUST_FORWARDED_HEADERS=false) when the API is exposed directly, so
+    # a client can't spoof a fresh fake IP per request and slip past the limit. Read by RateLimitFilter.
+    trust-forwarded-headers: ${SKYCAST_RATE_LIMIT_TRUST_FORWARDED_HEADERS:true}
+    # Optional comma-separated allow-list of socket-peer IPs permitted to set the forwarded headers.
+    # Empty (default) trusts any peer — fine when there is exactly one proxy in front. Pin it to the
+    # known LB addresses when the app is reachable by more than one path.
+    trusted-proxies: ${SKYCAST_RATE_LIMIT_TRUSTED_PROXIES:}
 
 # Retry + circuit breaker on the upstream weather providers.
 resilience4j:
