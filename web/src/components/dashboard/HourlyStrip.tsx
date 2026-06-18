@@ -126,8 +126,8 @@ function Stat({ icon: Icon, caption, value }: { icon: typeof Wind; caption: stri
     <div className="flex items-center gap-2">
       <Icon className="size-4 shrink-0 text-brand/80" />
       <div className="min-w-0">
-        <div className="tnum truncate font-semibold text-ink">{value}</div>
-        <div className="tnum truncate text-[10px] text-ink-dim">{caption}</div>
+        <div className="tnum font-semibold leading-tight text-ink">{value}</div>
+        <div className="tnum text-[10px] leading-tight text-ink-dim [overflow-wrap:anywhere]">{caption}</div>
       </div>
     </div>
   );
