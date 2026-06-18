@@ -424,16 +424,27 @@ export function VisibilityCard() {
     return <Skeleton className="h-[150px] rounded-3xl glass" />;
   }
   const km = forecast.current.visibility / 1000;
+  // Real visibility is always a positive number (even dense fog reports ~50-200 m);
+  // a non-finite or non-positive value means the source didn't supply it (e.g. the
+  // MET Norway fallback, whose compact product carries no visibility). Show a
+  // neutral dash rather than a misleading "0 km", which reads as zero-visibility fog.
+  const hasVis = Number.isFinite(km) && km > 0;
   const dist = units === "imperial" ? "mi" : "km";
   const val = toDistance(km, units);
-  const pct = Math.max(0, Math.min(1, km / 24)) * 100;
+  const pct = hasVis ? Math.max(0, Math.min(1, km / 24)) * 100 : 0;
   return (
     <GlassCard className="flex flex-col">
       <CardLabel>{t("m.visibility")}</CardLabel>
       <div className="mt-3 flex items-end gap-2">
         <Eye className="mb-1 size-6 text-brand" strokeWidth={1.75} />
-        <span className="tnum text-4xl font-semibold text-ink">{fmtNum(Math.round(val), tag)}</span>
-        <span className="mb-1 text-lg text-ink-soft">{dist}</span>
+        {hasVis ? (
+          <>
+            <span className="tnum text-4xl font-semibold text-ink">{fmtNum(Math.round(val), tag)}</span>
+            <span className="mb-1 text-lg text-ink-soft">{dist}</span>
+          </>
+        ) : (
+          <span className="text-4xl font-semibold text-ink-dim">—</span>
+        )}
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.06]">
         <motion.div

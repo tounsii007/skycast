@@ -412,8 +412,8 @@ export function mapMetNoToOpenMeteo(
   const outLat = coords && Number.isFinite(coords[1]) ? coords[1] : lat;
   const outLon = coords && Number.isFinite(coords[0]) ? coords[0] : lon;
 
-  // When bucketing by a longitude-derived offset (no IANA zone available),
-  // report a deterministic fixed-offset label (e.g. "UTC+09:00") so the client's
+  // When bucketing by a longitude-derived offset (no IANA zone available), report
+  // a deterministic Intl-safe fixed-offset zone (e.g. "Etc/GMT-9") so the client's
   // local-clock display is closer than a bare "UTC". Explicit-zone callers keep
   // their IANA string unchanged.
   const outTimezone = offsetHours != null ? offsetLabel(offsetHours) : timezone;

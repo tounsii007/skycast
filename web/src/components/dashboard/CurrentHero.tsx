@@ -59,7 +59,16 @@ export function CurrentHero() {
     { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%` },
     { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dewPoint(c.temperature, c.humidity), units, true, tag) },
     { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa` },
-    { icon: Eye, label: t("m.visibility"), value: `${fmtNum(Math.round(toDistance(c.visibility / 1000, units)), tag)} ${dist}` },
+    // A non-finite/non-positive visibility means the source didn't supply it (e.g.
+    // the MET Norway fallback) — show a dash, not a misleading "0 km" (zero-vis fog).
+    {
+      icon: Eye,
+      label: t("m.visibility"),
+      value:
+        Number.isFinite(c.visibility) && c.visibility > 0
+          ? `${fmtNum(Math.round(toDistance(c.visibility / 1000, units)), tag)} ${dist}`
+          : "—",
+    },
     { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%` },
     { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag) },
   ];
