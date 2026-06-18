@@ -24,6 +24,10 @@ interface Props {
   interactive?: boolean;
   /** Faint dashed reference line at the first value (default false). */
   baseline?: boolean;
+  /** Anchor the y-axis at 0 so curve height reflects absolute magnitude (default
+   *  false). Use for non-negative metrics so a flat-low series doesn't get
+   *  stretched to fill the height and exaggerate tiny fluctuations. */
+  zeroBaseline?: boolean;
   /** Formats the scrubbed value for the tooltip. Defaults to the raw number. */
   formatValue?: (n: number) => string;
 }
@@ -45,6 +49,7 @@ export function Sparkline({
   live = true,
   interactive = false,
   baseline = false,
+  zeroBaseline = false,
   formatValue,
 }: Props) {
   const reduce = useReducedMotion();
@@ -53,8 +58,13 @@ export function Sparkline({
 
   if (!values.length) return null;
 
-  const min = Math.min(...values);
-  const max = Math.max(...values);
+  const dataMin = Math.min(...values);
+  const dataMax = Math.max(...values);
+  // With zeroBaseline the y-axis starts at 0, so the curve height reflects the
+  // ABSOLUTE magnitude (a flat-low series stays low, a spike is proportionate),
+  // instead of the min–max stretch that exaggerates tiny fluctuations.
+  const min = zeroBaseline ? Math.min(0, dataMin) : dataMin;
+  const max = dataMax;
   const span = max - min || 1;
   const pad = strokeWidth + 2;
   const stepX = (width - pad * 2) / (values.length - 1 || 1);
@@ -179,14 +189,17 @@ export function Sparkline({
         )}
       </svg>
 
-      {/* Live endpoint: a solid dot plus an expanding "real-time" pulse ring. */}
+      {/* Live endpoint: a soft halo that BREATHES in place behind the solid dot
+          (a gentle opacity+scale pulse). Stays attached to the point — no ring
+          flying off into empty space when the curve is flat there. */}
       {showLive && !reduce && (
         <motion.span
+          aria-hidden
           className="pointer-events-none absolute rounded-full"
-          style={{ left: leftPct(values.length - 1), top: topPx(values.length - 1), translate: "-50% -50%", width: 14, height: 14, border: `2px solid ${color}` }}
-          initial={{ scale: 0.45, opacity: 0.55 }}
-          animate={{ scale: 1.7, opacity: 0 }}
-          transition={{ repeat: Infinity, duration: 1.9, ease: "easeOut" }}
+          style={{ left: leftPct(values.length - 1), top: topPx(values.length - 1), translate: "-50% -50%", width: 12, height: 12, background: color, filter: "blur(2px)" }}
+          initial={{ opacity: 0.5, scale: 1 }}
+          animate={{ opacity: [0.5, 0.15, 0.5], scale: [1, 1.35, 1] }}
+          transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
         />
       )}
       {showEndDot && (
