@@ -203,6 +203,44 @@ export function estimateOffsetHours(lon: number): number {
   return Math.max(-12, Math.min(14, Math.round(lon / 15)));
 }
 
+/**
+ * Is the sun above the horizon at this coordinate and instant? met.no's compact
+ * product carries no day/night flag and no sunrise/sunset, so the fallback used
+ * to hard-code `is_day = 1` — painting daytime icons and a day sky at night.
+ * This computes the sun's elevation directly (standard NOAA solar-position math)
+ * so night correctly reads as night, and it stays right at high latitudes
+ * (polar day/night, midnight sun). Refraction is approximated with the usual
+ * −0.833° horizon dip. Falls back to `true` (the old behaviour) on a bad date.
+ */
+export function isDaylight(lat: number, lon: number, date: Date): boolean {
+  const t = date.getTime();
+  if (!Number.isFinite(t) || !Number.isFinite(lat) || !Number.isFinite(lon)) return true;
+  const rad = Math.PI / 180;
+  const start = Date.UTC(date.getUTCFullYear(), 0, 0);
+  const dayOfYear = Math.floor((t - start) / 86_400_000);
+  const hoursUtc = date.getUTCHours() + date.getUTCMinutes() / 60;
+  // Fractional-year angle γ (radians).
+  const g = ((2 * Math.PI) / 365) * (dayOfYear - 1 + (hoursUtc - 12) / 24);
+  // Equation of time (minutes) and solar declination (radians).
+  const eqTime =
+    229.18 *
+    (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) -
+      0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const decl =
+    0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) -
+    0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) -
+    0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  // True solar time → hour angle (degrees). lon is east-positive; we work in UTC.
+  const tst = (hoursUtc * 60 + eqTime + 4 * lon) % 1440;
+  const ha = tst / 4 - 180;
+  const latR = lat * rad;
+  const cosZenith =
+    Math.sin(latR) * Math.sin(decl) +
+    Math.cos(latR) * Math.cos(decl) * Math.cos(ha * rad);
+  const elevation = 90 - Math.acos(Math.max(-1, Math.min(1, cosZenith))) / rad;
+  return elevation > -0.833;
+}
+
 /** Render a whole-hour UTC offset as a zone that `Intl.DateTimeFormat` actually
  *  accepts. A "UTC+01:00"-style label is NOT a valid Intl time zone and throws
  *  `RangeError: Invalid time zone specified` — which previously crashed every
@@ -314,7 +352,9 @@ export function mapMetNoToOpenMeteo(
 
     uv_index.push(null);
     visibility.push(null);
-    is_day.push(null);
+    // Derive day/night from the sun's position (compact has no flag) so night
+    // hours render night icons/sky instead of always-day.
+    is_day.push(isDaylight(lat, lon, new Date(entry.time)) ? 1 : 0);
   }
 
   // ---- daily: bucket the hourly steps by LOCAL calendar day ----
@@ -401,7 +441,9 @@ export function mapMetNoToOpenMeteo(
     temperature_2m: nz(fi.air_temperature),
     apparent_temperature: nz(fi.air_temperature),
     weather_code: symbolToWmo(fSym),
-    is_day: 1, // compact carries no day/night flag; default to day.
+    // Compact carries no day/night flag — derive it from the sun's position so
+    // the hero shows a night sky/icon after dark instead of always-day.
+    is_day: first && isDaylight(lat, lon, new Date(first.time)) ? 1 : 0,
     relative_humidity_2m: nz(fi.relative_humidity),
     wind_speed_10m: msToKmh(fi.wind_speed),
     wind_direction_10m: nz(fi.wind_from_direction),

@@ -4,6 +4,7 @@ import {
   baseSymbol,
   estimateOffsetHours,
   fetchMetNoForecast,
+  isDaylight,
   mapMetNoToOpenMeteo,
   offsetLabel,
   symbolToWmo,
@@ -119,6 +120,28 @@ describe("offsetLabel (Intl-safe fallback zone)", () => {
     expect(estimateOffsetHours(15)).toBe(1);
     const tz = offsetLabel(estimateOffsetHours(15));
     expect(() => new Intl.DateTimeFormat("en", { timeZone: tz }).format(new Date())).not.toThrow();
+  });
+});
+
+describe("isDaylight (solar-position day/night for the fallback)", () => {
+  it("is day at local noon and night at local midnight (London, summer)", () => {
+    expect(isDaylight(51.5, -0.13, new Date("2026-06-21T12:00:00Z"))).toBe(true);
+    expect(isDaylight(51.5, -0.13, new Date("2026-06-21T00:00:00Z"))).toBe(false);
+  });
+
+  it("handles polar extremes: Tromso midnight sun (day) and polar night (dark noon)", () => {
+    expect(isDaylight(69.65, 18.96, new Date("2026-06-21T00:00:00Z"))).toBe(true); // midnight sun
+    expect(isDaylight(69.65, 18.96, new Date("2026-12-21T11:00:00Z"))).toBe(false); // polar night
+  });
+
+  it("respects longitude: Tokyo is day at its local noon and night at its local midnight", () => {
+    // Tokyo is ~UTC+9: 03:00 UTC ≈ 12:00 local (day), 15:00 UTC ≈ 00:00 local (night).
+    expect(isDaylight(35.68, 139.69, new Date("2026-03-21T03:00:00Z"))).toBe(true);
+    expect(isDaylight(35.68, 139.69, new Date("2026-03-21T15:00:00Z"))).toBe(false);
+  });
+
+  it("falls back to day on an unparseable date", () => {
+    expect(isDaylight(50, 8, new Date("not-a-date"))).toBe(true);
   });
 });
 
