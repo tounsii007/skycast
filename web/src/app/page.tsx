@@ -12,7 +12,6 @@ import {
 } from "@/components/dashboard/Metrics";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { StatsChart } from "@/components/dashboard/StatsChart";
-import { AiCard } from "@/components/dashboard/AiCard";
 import { TravelCard } from "@/components/dashboard/TravelCard";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
@@ -45,12 +44,12 @@ export default function DashboardPage() {
         <StatsChart />
       </div>
 
-      {/* Sidebar column */}
+      {/* Sidebar column — ordered most→least urgent: warnings, then the
+          outdoor-conditions advice (score gauge + what-to-wear / health / pollen /
+          activities; sunrise/sunset omitted — its own card follows), then sun
+          times, then the travel ranking. */}
       <div className="grid content-start gap-4">
         <AlertsCard />
-        <AiCard />
-        {/* Outdoor-conditions advice: score gauge + what-to-wear / health /
-            pollen / activities (sunrise/sunset omitted — its own card is below). */}
         <CopilotRecommendations showSun={false} />
         <SunriseSunsetCard />
         <TravelCard />

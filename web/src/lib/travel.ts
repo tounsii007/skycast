@@ -1,4 +1,5 @@
 import type { CurrentBrief } from "./open-meteo";
+import type { Destination } from "./travel-data";
 import { weatherKind } from "./weather-codes";
 
 /** A scored result plus the top contributing factors (i18n keys, strongest first). */
@@ -188,4 +189,69 @@ export function scoreLabel(s: number): { label: string; color: string } {
   if (s >= 50) return { label: "score.good", color: "#ffd24c" };
   if (s >= 35) return { label: "score.fair", color: "#ff9f43" };
   return { label: "score.poor", color: "#ff5d6c" };
+}
+
+/* ----------------------------- proximity ---------------------------------- */
+
+/** Great-circle distance between two lat/lon points, in kilometres (haversine). */
+export function distanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+/**
+ * The closest destinations to a point, de-duplicated by name. Prefers those
+ * within `radiusKm`; if too few qualify (a sparse region) it widens to the
+ * nearest `min`, so the "Nearby" list is never empty. Result capped at `max`,
+ * ordered nearest-first (the caller re-ranks by weather).
+ */
+export function nearestDestinations(
+  pool: Destination[],
+  lat: number,
+  lon: number,
+  opts: { radiusKm?: number; min?: number; max?: number } = {},
+): Destination[] {
+  const radiusKm = opts.radiusKm ?? 800;
+  const min = opts.min ?? 8;
+  const max = opts.max ?? 12;
+  const seen = new Set<string>();
+  const sorted = pool
+    .map((d) => ({ d, km: distanceKm(lat, lon, d.lat, d.lon) }))
+    .sort((a, b) => a.km - b.km)
+    .filter((x) => {
+      if (seen.has(x.d.name)) return false;
+      seen.add(x.d.name);
+      return true;
+    });
+  const within = sorted.filter((x) => x.km <= radiusKm);
+  const chosen = within.length >= Math.min(min, sorted.length) ? within : sorted.slice(0, min);
+  return chosen.slice(0, max).map((x) => x.d);
+}
+
+/* ------------------------------ warnings ---------------------------------- */
+
+/** A lightweight, per-destination weather WARNING derived from the current brief
+ *  (no extra network call). `sev` 2 = severe, 1 = notable; null = nothing to
+ *  flag. Drives the warning badge on travel cards ("warnungen je nach Stadt"). */
+export interface BriefWarn {
+  sev: 1 | 2;
+}
+export function briefWarning(b: CurrentBrief): BriefWarn | null {
+  const kind = weatherKind(b.weatherCode);
+  // Severe: thunderstorm, gale-force wind, extreme heat / cold.
+  if (kind === "thunder") return { sev: 2 };
+  if (b.windSpeed >= 60) return { sev: 2 };
+  if (b.tempMax >= 38) return { sev: 2 };
+  if (b.apparentTemperature <= -15) return { sev: 2 };
+  // Notable: heavy precip, strong wind, hot / cold.
+  if ((kind === "rain" || kind === "snow") && b.precipProbMax >= 70) return { sev: 1 };
+  if (b.windSpeed >= 40) return { sev: 1 };
+  if (b.tempMax >= 34) return { sev: 1 };
+  if (b.apparentTemperature <= -8) return { sev: 1 };
+  return null;
 }

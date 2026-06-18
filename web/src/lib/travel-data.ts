@@ -822,3 +822,36 @@ export const INDUSTRIAL: Destination[] = [
   { name: "Vadodara", country: "India", countryCode: "IN", lat: 22.3072, lon: 73.1812, blurb: "Petrochemical Gujarat" },
   { name: "Coatzacoalcos", country: "Mexico", countryCode: "MX", lat: 18.1345, lon: -94.4585, blurb: "Gulf petrochemical hub" },
 ];
+
+// Cities cradled by mountains — alpine towns & high-altitude capitals, ranked for
+// general comfort (year-round, unlike the season-gated SKI list).
+export const MOUNTAINS: Destination[] = [
+  { name: "Innsbruck", country: "Austria", countryCode: "AT", lat: 47.2692, lon: 11.4041, blurb: "Capital of the Alps" },
+  { name: "Salzburg", country: "Austria", countryCode: "AT", lat: 47.8095, lon: 13.055, blurb: "Alpine baroque" },
+  { name: "Garmisch-Partenkirchen", country: "Germany", countryCode: "DE", lat: 47.4917, lon: 11.0954, blurb: "Below the Zugspitze" },
+  { name: "Berchtesgaden", country: "Germany", countryCode: "DE", lat: 47.6303, lon: 13.0017, blurb: "Watzmann massif" },
+  { name: "Zermatt", country: "Switzerland", countryCode: "CH", lat: 46.0207, lon: 7.7491, blurb: "Foot of the Matterhorn" },
+  { name: "Interlaken", country: "Switzerland", countryCode: "CH", lat: 46.6863, lon: 7.8632, blurb: "Jungfrau gateway" },
+  { name: "Grindelwald", country: "Switzerland", countryCode: "CH", lat: 46.6244, lon: 8.0414, blurb: "Eiger village" },
+  { name: "Chamonix", country: "France", countryCode: "FR", lat: 45.9237, lon: 6.8694, blurb: "Mont Blanc base" },
+  { name: "Grenoble", country: "France", countryCode: "FR", lat: 45.1885, lon: 5.7245, blurb: "Capital of the Alps" },
+  { name: "Bolzano", country: "Italy", countryCode: "IT", lat: 46.4983, lon: 11.3548, blurb: "Dolomites gateway" },
+  { name: "Cortina d'Ampezzo", country: "Italy", countryCode: "IT", lat: 46.5405, lon: 12.1357, blurb: "Queen of the Dolomites" },
+  { name: "Andorra la Vella", country: "Andorra", countryCode: "AD", lat: 42.5063, lon: 1.5218, blurb: "Highest capital in Europe" },
+  { name: "Sarajevo", country: "Bosnia & Herz.", countryCode: "BA", lat: 43.8563, lon: 18.4131, blurb: "Ringed by Dinaric peaks" },
+  { name: "Ljubljana", country: "Slovenia", countryCode: "SI", lat: 46.0569, lon: 14.5058, blurb: "Julian Alps' doorstep" },
+  { name: "Aspen", country: "USA", countryCode: "US", lat: 39.1911, lon: -106.8175, blurb: "Rocky Mountain town" },
+  { name: "Denver", country: "USA", countryCode: "US", lat: 39.7392, lon: -104.9903, blurb: "Mile-High City" },
+  { name: "Banff", country: "Canada", countryCode: "CA", lat: 51.1784, lon: -115.5708, blurb: "Canadian Rockies" },
+  { name: "Bariloche", country: "Argentina", countryCode: "AR", lat: -41.1335, lon: -71.3103, blurb: "Patagonian Andes" },
+  { name: "Cusco", country: "Peru", countryCode: "PE", lat: -13.532, lon: -71.9675, blurb: "Andean Inca capital" },
+  { name: "La Paz", country: "Bolivia", countryCode: "BO", lat: -16.4897, lon: -68.1193, blurb: "Highest seat of government" },
+  { name: "Quito", country: "Ecuador", countryCode: "EC", lat: -0.1807, lon: -78.4678, blurb: "Andean equator city" },
+  { name: "Bogotá", country: "Colombia", countryCode: "CO", lat: 4.711, lon: -74.0721, blurb: "High Andean plateau" },
+  { name: "Kathmandu", country: "Nepal", countryCode: "NP", lat: 27.7172, lon: 85.324, blurb: "Himalayan valley" },
+  { name: "Thimphu", country: "Bhutan", countryCode: "BT", lat: 27.4728, lon: 89.639, blurb: "Eastern Himalaya capital" },
+  { name: "Leh", country: "India", countryCode: "IN", lat: 34.1526, lon: 77.577, blurb: "Ladakh high desert" },
+  { name: "Queenstown", country: "New Zealand", countryCode: "NZ", lat: -45.0312, lon: 168.6626, blurb: "Southern Alps resort" },
+  { name: "Almaty", country: "Kazakhstan", countryCode: "KZ", lat: 43.222, lon: 76.8512, blurb: "Below the Tian Shan" },
+  { name: "Tbilisi", country: "Georgia", countryCode: "GE", lat: 41.7151, lon: 44.8271, blurb: "Caucasus capital" },
+];

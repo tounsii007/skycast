@@ -1,22 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Building2, Clock, Droplets, Factory, Landmark, Snowflake, Trophy, Umbrella, Wind } from "lucide-react";
-import { useEffect, useState } from "react";
+import { AlertTriangle, Building2, Clock, Droplets, Factory, Landmark, MapPin, Mountain, Snowflake, Trophy, Umbrella, Wind } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { BEACHES, CITIES, HISTORIC, INDUSTRIAL, LAKE, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
+import { BEACHES, CITIES, HISTORIC, INDUSTRIAL, LAKE, MOUNTAINS, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
 import {
   beachScoreWith,
+  briefWarning,
   comfortScoreWith,
   destinationId,
+  nearestDestinations,
   scoreLabel,
   skiScoreWith,
   skiSeasonActive,
   type ScoreResult,
 } from "@/lib/travel";
+import { ACCENTS } from "@/lib/colors";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity } from "@/lib/place-i18n";
@@ -25,7 +28,12 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 
-type Cat = "cities" | "beaches" | "ski" | "historic" | "lake" | "worldcup" | "industrial";
+type Cat = "nearby" | "cities" | "beaches" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
+
+// Pool for the "Nearby" tab — all city-like destinations (deduped by name in
+// nearestDestinations). Activity-specific lists (beaches/ski/worldcup/industrial)
+// are excluded so "nearby" stays "cities near you".
+const NEARBY_POOL: Destination[] = [...CITIES, ...MOUNTAINS, ...HISTORIC, ...LAKE];
 
 /** Live local wall clock (with seconds) for a destination's timezone. */
 function LocalClock({ timezone, tag }: { timezone: string; tag: string }) {
@@ -69,6 +77,7 @@ const CATS: CatDef[] = [
   { key: "cities", labelKey: "travel.cities", icon: Building2, list: CITIES, score: comfortScoreWith },
   { key: "beaches", labelKey: "travel.beaches", icon: Umbrella, list: BEACHES, score: beachScoreWith },
   { key: "ski", labelKey: "travel.ski", icon: Snowflake, list: SKI, score: skiScoreWith },
+  { key: "mountains", labelKey: "travel.mountains", icon: Mountain, list: MOUNTAINS, score: comfortScoreWith },
   { key: "historic", labelKey: "travel.historic", icon: Landmark, list: HISTORIC, score: comfortScoreWith },
   { key: "lake", labelKey: "travel.lake", icon: Droplets, list: LAKE, score: comfortScoreWith },
   { key: "worldcup", labelKey: "travel.worldcup", icon: Trophy, list: WORLDCUP, score: comfortScoreWith },
@@ -76,10 +85,18 @@ const CATS: CatDef[] = [
 ];
 
 export function TravelExplorer() {
-  const { units, setPlace } = useLocation();
+  const { units, setPlace, place } = useLocation();
   const { t, tag, code } = useLocale();
   const router = useRouter();
-  const [cat, setCat] = useState<Cat>("cities");
+  const [cat, setCat] = useState<Cat>("nearby");
+
+  // "Nearby" tab — the closest city-like destinations to the current location,
+  // re-ranked below by weather. Recomputed only when the location moves.
+  const nearbyList = useMemo(
+    () => nearestDestinations(NEARBY_POOL, place.latitude, place.longitude, { radiusKm: 900, min: 8, max: 12 }),
+    [place.latitude, place.longitude],
+  );
+  const nearbyCat: CatDef = { key: "nearby", labelKey: "travel.nearby", icon: MapPin, list: nearbyList, score: comfortScoreWith };
 
   // Current calendar month (1–12), read INSIDE the component (never at module
   // top-level — that would freeze it at build time and break SSR/hydration).
@@ -113,10 +130,13 @@ export function TravelExplorer() {
 
   // Visible categories: the Ski tab is only present when it is ski season for the
   // displayed hemisphere, and then carries only that hemisphere's resorts.
-  const cats: CatDef[] = CATS.flatMap((c) => {
-    if (c.key !== "ski") return [c];
-    return skiHemisphere ? [{ ...c, list: skiList }] : [];
-  });
+  const cats: CatDef[] = [
+    nearbyCat,
+    ...CATS.flatMap((c) => {
+      if (c.key !== "ski") return [c];
+      return skiHemisphere ? [{ ...c, list: skiList }] : [];
+    }),
+  ];
 
   // If Ski was the selected tab when it becomes unavailable (off-season or before
   // the month is known on the client), fall back to "cities".
@@ -185,6 +205,21 @@ export function TravelExplorer() {
                       {t("travel.topPick")}
                     </span>
                   )}
+                  {(() => {
+                    // Per-city weather warning, derived from the brief we already
+                    // have (no extra request) — storm / gale / extreme heat·cold.
+                    const w = briefWarning(r.brief);
+                    if (!w) return null;
+                    const c = w.sev >= 2 ? ACCENTS.bad : ACCENTS.mod;
+                    return (
+                      <span
+                        className="absolute start-4 top-4 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                        style={{ background: `${c}22`, color: c }}
+                      >
+                        <AlertTriangle className="size-3" aria-hidden="true" /> {t("travel.warning")}
+                      </span>
+                    );
+                  })()}
                   <div className="flex items-center gap-3">
                     <Flag code={r.dest.countryCode} className="text-2xl" />
                     <div className="min-w-0">

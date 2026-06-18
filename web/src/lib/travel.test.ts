@@ -9,9 +9,13 @@ import {
   skiSeasonActive,
   destinationId,
   scoreLabel,
+  distanceKm,
+  nearestDestinations,
+  briefWarning,
   TRAVEL_ID_BASE,
 } from "@/lib/travel";
 import type { CurrentBrief } from "@/lib/open-meteo";
+import type { Destination } from "@/lib/travel-data";
 
 const brief = (over: Partial<CurrentBrief> = {}): CurrentBrief => ({
   temperature: 22,
@@ -173,5 +177,76 @@ describe("scoreLabel", () => {
     expect(scoreLabel(35).label).toBe("score.fair");
     expect(scoreLabel(34).label).toBe("score.poor");
     expect(scoreLabel(0).label).toBe("score.poor");
+  });
+});
+
+const dest = (name: string, lat: number, lon: number): Destination => ({
+  name,
+  country: "X",
+  countryCode: "XX",
+  lat,
+  lon,
+});
+
+describe("distanceKm", () => {
+  it("is ~0 for the same point", () => {
+    expect(distanceKm(52.52, 13.405, 52.52, 13.405)).toBeCloseTo(0, 5);
+  });
+
+  it("matches a known great-circle distance (Berlin↔Munich ≈ 504 km)", () => {
+    const d = distanceKm(52.52, 13.405, 48.1351, 11.582);
+    expect(d).toBeGreaterThan(495);
+    expect(d).toBeLessThan(515);
+  });
+
+  it("is symmetric", () => {
+    const a = distanceKm(40.4168, -3.7038, 41.3874, 2.1686);
+    const b = distanceKm(41.3874, 2.1686, 40.4168, -3.7038);
+    expect(a).toBeCloseTo(b, 6);
+  });
+});
+
+describe("nearestDestinations", () => {
+  const pool = [
+    dest("Here", 52.5, 13.4), // 0 km
+    dest("Munich", 48.1, 11.6), // ~500 km
+    dest("Here", 52.5, 13.4), // duplicate name
+    dest("Madrid", 40.4, -3.7), // ~1800 km
+  ];
+
+  it("returns only destinations within the radius, de-duplicated by name, nearest first", () => {
+    const near = nearestDestinations(pool, 52.5, 13.4, { radiusKm: 600, min: 2, max: 5 });
+    expect(near.map((d) => d.name)).toEqual(["Here", "Munich"]); // Madrid excluded, dup dropped
+  });
+
+  it("widens to the nearest `min` when too few fall inside the radius (never empty)", () => {
+    const near = nearestDestinations(pool, 52.5, 13.4, { radiusKm: 1, min: 2, max: 5 });
+    expect(near.map((d) => d.name)).toEqual(["Here", "Munich"]);
+  });
+
+  it("caps the result at `max`", () => {
+    const big = Array.from({ length: 20 }, (_, i) => dest(`C${i}`, 52.5 + i * 0.01, 13.4));
+    expect(nearestDestinations(big, 52.5, 13.4, { radiusKm: 9000, max: 5 })).toHaveLength(5);
+  });
+});
+
+describe("briefWarning", () => {
+  it("flags SEVERE (sev 2) for storms, gales and temperature extremes", () => {
+    expect(briefWarning(brief({ weatherCode: 95 }))).toEqual({ sev: 2 }); // thunderstorm
+    expect(briefWarning(brief({ windSpeed: 65 }))).toEqual({ sev: 2 }); // gale
+    expect(briefWarning(brief({ tempMax: 40 }))).toEqual({ sev: 2 }); // extreme heat
+    expect(briefWarning(brief({ apparentTemperature: -18 }))).toEqual({ sev: 2 }); // extreme cold
+  });
+
+  it("flags NOTABLE (sev 1) for heavy precip, strong wind and hot/cold", () => {
+    expect(briefWarning(brief({ weatherCode: 65, precipProbMax: 80 }))).toEqual({ sev: 1 }); // heavy rain
+    expect(briefWarning(brief({ windSpeed: 45 }))).toEqual({ sev: 1 }); // strong wind
+    expect(briefWarning(brief({ tempMax: 35 }))).toEqual({ sev: 1 }); // hot
+    expect(briefWarning(brief({ apparentTemperature: -10 }))).toEqual({ sev: 1 }); // cold
+  });
+
+  it("returns null for a calm, mild day", () => {
+    expect(briefWarning(brief())).toBeNull();
+    expect(briefWarning(brief({ weatherCode: 1, windSpeed: 12, tempMax: 26 }))).toBeNull();
   });
 });
