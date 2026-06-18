@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUp, Check, Copy, RotateCw, Sparkles, Square, Timer } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Copy, Plus, RotateCw, Sparkles, Square, Timer } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
@@ -9,6 +9,7 @@ import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
 import { answer, summarize, type CopilotContext } from "@/lib/copilot-engine";
 import { streamCopilot, type CopilotStatus, type CopilotTurn } from "@/lib/copilot-client";
+import { clearConversation, loadConversation, saveConversation } from "@/lib/copilot-chat-store";
 
 interface Msg {
   id: number;
@@ -44,6 +45,12 @@ const MAX_COMPOSER_PX = 140;
 // We cap the visible countdown here: when it elapses the composer re-enables, and
 // if the limit still holds the next send simply starts a fresh (capped) countdown.
 const MAX_COOLDOWN_S = 60;
+
+/** The localized opening line (engine greeting + a short current-conditions
+ *  summary), shared by the mount greeting and the "New chat" reset. */
+function greetingFor(ctx: CopilotContext): string {
+  return `${answer("hello", ctx)} ${summarize(ctx)}`;
+}
 
 /** Strings a message bubble needs, resolved once in the parent so the memoized
  *  bubble stays referentially stable across countdown ticks / sibling updates. */
@@ -182,6 +189,9 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
   const askedInitial = useRef(false);
   const abortRef = useRef<AbortController | null>(null);
   const [copiedId, setCopiedId] = useState<number | null>(null);
+  // Whether the scroll view is pinned near the bottom — drives the smart
+  // auto-scroll and the "jump to latest" affordance.
+  const [atBottom, setAtBottom] = useState(true);
 
   // Rate-limit cooldown: when EVERY provider is rate-limited the server returns
   // 429 + retry-after. We then disable the composer and count down until the
@@ -223,21 +233,44 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     return true;
   });
 
+  // Restore the saved conversation once, on mount. Done in an effect (not the
+  // initial state) so the SSR markup stays empty and hydration doesn't mismatch;
+  // seeds the id counter above any restored id. Runs before the greeting effect
+  // below, so a restored chat suppresses the fresh greeting.
+  const restored = useRef(false);
+  const restoredNonEmpty = useRef(false);
+  useEffect(() => {
+    const saved = loadConversation();
+    if (saved.length) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from sessionStorage on mount (SSR-safe; lazy init would risk a hydration mismatch)
+      setMessages(saved);
+      idRef.current = saved.reduce((mx, m) => Math.max(mx, m.id), -1) + 1;
+      restoredNonEmpty.current = true;
+    }
+    restored.current = true;
+  }, []);
+
   // Greeting once forecast is ready — fully localized (engine greeting + summary).
   // Regenerate it when the language changes WHILE it's still the only message, so
   // the opening text follows the picker; never wipe an ongoing conversation.
   useEffect(() => {
+    // A restored conversation suppresses the fresh greeting: this effect and the
+    // restore effect both run on the same mount commit with a stale empty
+    // `messages` closure, so guard on the ref the restore set synchronously above.
+    if (restoredNonEmpty.current) return;
     if (ctx && (messages.length === 0 || (messages.length === 1 && messages[0].role === "assistant"))) {
-      setMessages([
-        {
-          id: idRef.current++,
-          role: "assistant",
-          text: `${answer("hello", ctx)} ${summarize(ctx)}`,
-        },
-      ]);
+      setMessages([{ id: idRef.current++, role: "assistant", text: greetingFor(ctx) }]);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [forecast, code]);
+
+  // Persist the conversation per tab so navigating away / reloading doesn't lose
+  // it. Skipped before the initial restore and for an empty chat (explicit resets
+  // go through clearConversation), so we never clobber the saved history.
+  useEffect(() => {
+    if (!restored.current || messages.length === 0) return;
+    saveConversation(messages);
+  }, [messages]);
 
   // Stick to the bottom on new messages — but ONLY when the user is already near
   // it, so scrolling up to re-read isn't yanked back down by the next chunk.
@@ -247,6 +280,17 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
     if (nearBottom) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
   }, [messages, reduceMotion]);
+
+  const onScroll = () => {
+    const el = scrollRef.current;
+    if (el) setAtBottom(el.scrollHeight - el.scrollTop - el.clientHeight < 120);
+  };
+  const scrollToLatest = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+    setAtBottom(true);
+  };
 
   // Abort any in-flight request when the chat unmounts.
   useEffect(() => {
@@ -364,6 +408,19 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     setMessages((m) => m.filter((msg) => !msg.thinking));
   }, []);
 
+  // "New chat": abort anything in flight, forget the saved conversation, and reset
+  // to a fresh greeting for the current location.
+  const newChat = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    clearConversation();
+    setBusy(false);
+    setStatus("online");
+    setCooldownUntil(null);
+    setMessages(ctx ? [{ id: idRef.current++, role: "assistant", text: greetingFor(ctx) }] : []);
+    if (!isTouch()) textareaRef.current?.focus();
+  };
+
   const labels = useMemo<BubbleLabels>(
     () => ({
       fallback: t("chat.localFallback"),
@@ -400,7 +457,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
   const headerOnline = status === "online";
 
   return (
-    <div className="flex h-[72vh] min-h-[520px] flex-col overflow-hidden rounded-3xl glass-strong">
+    <div className="relative flex h-[72vh] min-h-[520px] flex-col overflow-hidden rounded-3xl glass-strong">
       <div className="flex items-center gap-3 border-b border-border px-5 py-4">
         <span className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-accent to-brand-2 shadow-lg shadow-accent/30">
           <Sparkles className="size-5 text-white" />
@@ -409,8 +466,17 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
           <div className="font-semibold text-ink">SKYCAST Copilot</div>
           <div className="text-xs text-ink-dim">{t("chat.liveContext")} {place.name} · {t("chat.poweredBy")}</div>
         </div>
+        <button
+          type="button"
+          onClick={newChat}
+          aria-label={t("chat.newChat")}
+          title={t("chat.newChat")}
+          className="ms-auto grid size-7 place-items-center rounded-full border border-border text-ink-dim transition hover:border-brand/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+        >
+          <Plus className="size-4" />
+        </button>
         <span
-          className={`ms-auto flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${
+          className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${
             headerOnline ? "bg-good/12 text-good" : "bg-warn/12 text-warn"
           }`}
         >
@@ -432,6 +498,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
         ref={scrollRef}
         role="log"
         aria-live="polite"
+        onScroll={onScroll}
         className="flex-1 space-y-4 overflow-y-auto px-5 py-5"
       >
         {messages.map((m) => (
@@ -474,6 +541,18 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
           </div>
         );
       })()}
+
+      {!atBottom && messages.length > 1 && (
+        <button
+          type="button"
+          onClick={scrollToLatest}
+          aria-label={t("chat.scrollLatest")}
+          title={t("chat.scrollLatest")}
+          className="absolute bottom-[4.75rem] end-4 z-10 grid size-9 place-items-center rounded-full border border-border bg-bg-soft/90 text-ink-dim shadow-lg backdrop-blur transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+        >
+          <ArrowDown className="size-4" />
+        </button>
+      )}
 
       {cooldownActive && (
         <div

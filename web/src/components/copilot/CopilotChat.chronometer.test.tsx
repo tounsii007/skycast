@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent, act, cleanup } from "@testing-library/react";
-import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 
 // The chat "chronometer" at the UI level: when streamCopilot reports that EVERY
 // provider is rate-limited, the composer must show a countdown banner, disable the
@@ -68,7 +68,9 @@ const RATE_LIMIT_PREFIX = "Rate limit reached";
 const renderChat = () => render(<LocaleProvider><CopilotChat /></LocaleProvider>);
 const ta = (c: HTMLElement) => c.querySelector("textarea") as HTMLTextAreaElement;
 const sendBtn = (c: HTMLElement) => c.querySelector('button[type="submit"]') as HTMLButtonElement;
-const pill = () => document.querySelector("span.ms-auto") as HTMLElement;
+// The status pill is the only <span> carrying both rounded-full + font-medium
+// (the "New chat" button now owns ms-auto, the avatar uses rounded-2xl).
+const pill = () => document.querySelector("span.rounded-full.font-medium") as HTMLElement;
 
 /** Type a question and submit the composer, flushing the (mocked) async send. */
 async function ask(container: HTMLElement, text = "Is it windy in Berlin?") {
@@ -83,6 +85,7 @@ async function ask(container: HTMLElement, text = "Is it windy in Berlin?") {
 afterEach(() => {
   vi.useRealTimers();
   streamCopilot.mockReset();
+  sessionStorage.clear(); // the chat now persists to sessionStorage — keep tests isolated
   cleanup();
 });
 
@@ -171,5 +174,54 @@ describe("CopilotChat · rate-limit chronometer", () => {
     expect(screen.queryByRole("status")).toBeNull();
     expect(ta(container).disabled).toBe(false);
     expect(screen.getByText("Breezy, ~14 km/h from the west.")).toBeInTheDocument();
+  });
+});
+
+const STORE_KEY = "skycast.copilot.conversation";
+
+describe("CopilotChat · conversation persistence", () => {
+  it("restores a saved conversation on mount (and suppresses the fresh greeting)", async () => {
+    sessionStorage.setItem(
+      STORE_KEY,
+      JSON.stringify([
+        { id: 10, role: "user", text: "Earlier wind question" },
+        { id: 11, role: "assistant", text: "Earlier grounded answer" },
+      ]),
+    );
+    renderChat();
+    await act(async () => { await Promise.resolve(); });
+    expect(screen.getByText("Earlier wind question")).toBeInTheDocument();
+    expect(screen.getByText("Earlier grounded answer")).toBeInTheDocument();
+    // The mocked greeting must NOT have been appended over the restored chat.
+    expect(screen.queryByText(/Hi! Ask me about the weather/)).toBeNull();
+  });
+
+  it("persists new messages so they survive a remount", async () => {
+    streamCopilot.mockResolvedValue({ status: "online", text: "It is 12 °C and breezy." });
+    const first = renderChat();
+    await ask(first.container, "How windy is Berlin?");
+    expect(screen.getByText("It is 12 °C and breezy.")).toBeInTheDocument();
+    cleanup();
+
+    // Remount (e.g. navigated back) — the conversation comes back from storage.
+    renderChat();
+    await act(async () => { await Promise.resolve(); });
+    expect(screen.getByText("How windy is Berlin?")).toBeInTheDocument();
+    expect(screen.getByText("It is 12 °C and breezy.")).toBeInTheDocument();
+  });
+
+  it("New chat clears the conversation and the saved history", async () => {
+    sessionStorage.setItem(STORE_KEY, JSON.stringify([{ id: 10, role: "user", text: "Old conversation msg" }]));
+    const { container } = renderChat();
+    await act(async () => { await Promise.resolve(); });
+    expect(screen.getByText("Old conversation msg")).toBeInTheDocument();
+
+    const newChatBtn = container.querySelector('button[aria-label="New chat"]') as HTMLButtonElement;
+    expect(newChatBtn).toBeTruthy();
+    await act(async () => { fireEvent.click(newChatBtn); await Promise.resolve(); });
+
+    expect(screen.queryByText("Old conversation msg")).toBeNull();
+    // Storage no longer holds the old chat (it may hold the fresh greeting instead).
+    expect(sessionStorage.getItem(STORE_KEY) ?? "").not.toContain("Old conversation msg");
   });
 });
