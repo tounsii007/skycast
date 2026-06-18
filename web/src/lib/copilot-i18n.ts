@@ -1,7 +1,9 @@
 /**
  * Localized prose + intent keywords for the SKYCAST web copilot, ported from the
  * Flutter mobile app (lib/features/ai/domain/copilot_i18n.dart) so both clients
- * speak the same 29 languages. Any missing key/language falls back to English.
+ * speak the same languages. The rule-engine tables below (SUPPORTED, COND, UVB,
+ * AQIB, POLLEN, KEYWORDS, PHRASES) cover all 30 UI locales in i18n.tsx LOCALES;
+ * any missing key/language falls back to English.
  */
 
 import { fmtNum } from "./units";
@@ -11,7 +13,7 @@ type Dict = Record<string, string>;
 const SUPPORTED = new Set([
   "en", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el",
   "cs", "sk", "hu", "sv", "da", "fi", "nb", "bg", "hr", "sl", "lt", "lv",
-  "et", "ca", "is", "tr", "ar",
+  "et", "ca", "is", "tr", "ar", "fa",
 ]);
 
 /* Lowercase, mid-sentence weather conditions. */
@@ -45,6 +47,7 @@ const COND: Record<string, Dict> = {
   is: { clear: "heiðskírt", partly: "skýjað með köflum", cloudy: "skýjað", fog: "þoka", drizzle: "súld", rain: "rigning", snow: "snjór", thunder: "þrumuveður" },
   tr: { clear: "açık", partly: "parçalı bulutlu", cloudy: "bulutlu", fog: "sis", drizzle: "çiseleme", rain: "yağmur", snow: "kar", thunder: "gök gürültülü fırtına" },
   ar: { clear: "صافٍ", partly: "غائم جزئيًا", cloudy: "غائم", fog: "ضباب", drizzle: "رذاذ", rain: "مطر", snow: "ثلج", thunder: "عاصفة رعدية" },
+  fa: { clear: "صاف", partly: "نیمه‌ابری", cloudy: "ابری", fog: "مه", drizzle: "نم‌نم باران", rain: "باران", snow: "برف", thunder: "رعد و برق" },
 };
 
 /* Lowercase UV bands. */
@@ -78,6 +81,7 @@ const UVB: Record<string, Dict> = {
   is: { low: "lágur", moderate: "miðlungs", high: "hár", veryHigh: "mjög hár", extreme: "öfgakenndur" },
   tr: { low: "düşük", moderate: "orta", high: "yüksek", veryHigh: "çok yüksek", extreme: "aşırı" },
   ar: { low: "منخفض", moderate: "متوسط", high: "مرتفع", veryHigh: "مرتفع جدًا", extreme: "شديد" },
+  fa: { low: "کم", moderate: "متوسط", high: "زیاد", veryHigh: "خیلی زیاد", extreme: "بسیار شدید" },
 };
 
 /* Lowercase air-quality bands. */
@@ -111,6 +115,7 @@ const AQIB: Record<string, Dict> = {
   is: { good: "góð", moderate: "hófleg", unhealthy: "óholl", veryUnhealthy: "mjög óholl", hazardous: "hættuleg" },
   tr: { good: "iyi", moderate: "orta", unhealthy: "sağlıksız", veryUnhealthy: "çok sağlıksız", hazardous: "tehlikeli" },
   ar: { good: "جيدة", moderate: "متوسطة", unhealthy: "غير صحية", veryUnhealthy: "غير صحية جدًا", hazardous: "خطيرة" },
+  fa: { good: "خوب", moderate: "متوسط", unhealthy: "ناسالم", veryUnhealthy: "بسیار ناسالم", hazardous: "خطرناک" },
 };
 
 /* Pollen level words + "pollen" noun + grain-count template ({n}). */
@@ -144,6 +149,7 @@ const POLLEN: Record<string, Dict> = {
   is: { High: "Hár", Moderate: "Hóflegur", Low: "Lágur", pollen: "frjókorn", grain: "Fjöldi ≈ {n}/m³." },
   tr: { High: "Yüksek", Moderate: "Orta", Low: "Düşük", pollen: "polen", grain: "Sayım ≈ {n}/m³." },
   ar: { High: "مرتفع", Moderate: "متوسط", Low: "منخفض", pollen: "حبوب لقاح", grain: "العدد ≈ {n}/م³." },
+  fa: { High: "زیاد", Moderate: "متوسط", Low: "کم", pollen: "گرده", grain: "تعداد ≈ {n}/m³." },
 };
 
 /* Intent keywords (matched against the lowercased question), merged with English. */
@@ -380,6 +386,14 @@ const KEYWORDS: Record<string, Record<string, string[]>> = {
     tomorrow: ["غدا", "غدًا"], week: ["أسبوع", "الأيام القادمة", "توقعات"], temp: ["حار", "بارد", "درجة الحرارة", "درجة"],
     greeting: ["مرحبا", "أهلا", "شكرا", "مساعدة", "ماذا تستطيع"], where: ["أين", "أي مدينة", "الموقع"],
   },
+  fa: {
+    rain: ["چتر", "باران", "بارون", "خیس", "رگبار"], wear: ["بپوشم", "لباس", "کاپشن", "پالتو", "ژاکت"],
+    outdoor: ["پیاده‌روی", "دویدن", "دوچرخه", "بیرون", "گردش", "کوهنوردی"],
+    uv: ["فرابنفش", "آفتاب", "خورشید", "آفتاب‌سوختگی"], air: ["هوا", "آلودگی", "کیفیت هوا", "تنفس"],
+    allergy: ["حساسیت", "گرده", "تب یونجه", "عطسه"], wind: ["باد", "بادی", "تندباد"],
+    tomorrow: ["فردا"], week: ["هفته", "روزهای آینده", "پیش‌بینی"], temp: ["گرم", "سرد", "دما", "درجه"],
+    greeting: ["سلام", "درود", "ممنون", "مرسی", "کمک", "چه کاری"], where: ["کجا", "کدام شهر", "موقعیت"],
+  },
 };
 
 /* Prose templates with {placeholders}. English is complete; other languages are
@@ -485,6 +499,16 @@ export class CopilotL10n {
 export function registerPhrases(blocks: Record<string, Dict>): void {
   Object.assign(PHRASES, blocks);
 }
+
+/**
+ * Read-only views of the rule-engine tables, exported solely so coverage tests
+ * can assert every UI locale is present (PHRASES is filled by the
+ * `registerPhrases` calls below, so consumers see the complete object). Not for
+ * runtime use — go through {@link CopilotL10n}. */
+export const COVERAGE = {
+  SUPPORTED: SUPPORTED as ReadonlySet<string>,
+  COND, UVB, AQIB, POLLEN, KEYWORDS, PHRASES,
+} as const;
 
 registerPhrases({
   sl: {
@@ -1646,5 +1670,49 @@ registerPhrases({
     "r.hlth.air.t": "Qualità dell'aria {cat}", "r.hlth.air.d": "AQI {aqi} — i gruppi sensibili facciano attenzione.",
     "r.hlth.none.t": "Nessun allarme salute", "r.hlth.none.d": "Nessun problema notevole di UV, caldo, freddo o aria.",
     "r.alg.low.t": "Poco polline", "r.alg.low.d": "I livelli di polline qui sono bassi.",
+  },
+});
+
+registerPhrases({
+  fa: {
+    "s.condTemp": "{cond} و {temp} در {place}.",
+    "s.feels": "احساس واقعی نزدیک‌تر به {feels} است.",
+    "s.rain": "{prob}٪ احتمال {label} حدود {when} — چتر همراهت داشته باش.",
+    "s.noRain": "در چند ساعت آینده باران پیش‌بینی نمی‌شود.",
+    "s.today": "امروز تا حدود {max} و کمینه {min}.",
+    "s.uv": "شاخص فرابنفش {band} است — محافظت در برابر آفتاب توصیه می‌شود.",
+    "a.umbrellaYes": "بله — {prob}٪ احتمال {label} حدود {when} در {place}، چتر بردار.",
+    "a.umbrellaNo": "بدون چتر هم مشکلی نیست — در {place} چند ساعت باران قابل‌توجهی پیش‌بینی نمی‌شود.",
+    "a.outdoor": "شرایط بیرون در حال حاضر {verdict} است (امتیاز {score}/100): {cond}، {temp}، باد {wind} {spd}.",
+    "v.great": "عالی", "v.okay": "قابل‌قبول", "v.poor": "نامناسب",
+    "a.uv": "شاخص فرابنفش {uv} ({band}) است. {advice}",
+    "a.uvHigh": "از ضدآفتاب +۳۰، عینک و کلاه استفاده کن و ظهر دنبال سایه باش.",
+    "a.uvLow": "خطر کم است، اما محافظت سبک ضرری ندارد.",
+    "a.air": "کیفیت هوا {cat} است — شاخص US AQI {aqi}، PM2.5 برابر {pm} میکروگرم/m³. {note}",
+    "a.airNoData": "در حال حاضر داده‌ی کیفیت هوا برای این مکان ندارم.",
+    "a.airHigh": "گروه‌های حساس باید فعالیت شدید در فضای باز را کاهش دهند.",
+    "a.airOk": "برای فعالیت در فضای باز مناسب است.",
+    "a.wind": "باد {wind} {spd} از {dir} می‌وزد، با تندبادهایی تا {gust}.",
+    "a.temp": "اکنون {temp} در {place} (احساس {feels})، {cond}.",
+    "a.tomorrow": "فردا در {place}: {cond}، از {min} تا {max}، با {prob}٪ احتمال باران.",
+    "a.location": "برای مکان انتخابی‌ات پاسخ می‌دهم، {place}. برای مکان دیگر از جست‌وجوی بالا یک شهر انتخاب کن — سپس دوباره بپرس.",
+    "a.greeting": "سلام! من دستیار آب‌وهوای SKYCAST برای {place} هستم. درباره‌ی باران، پوشش، کوه‌پیمایی، کیفیت هوا یا شاخص فرابنفش بپرس.",
+    "a.fallback": "کاملاً متوجه نشدم — به پرسش‌های آب‌وهوای {place} پاسخ می‌دهم. امتحان کن: باران، پوشش، کوه‌پیمایی، کیفیت هوا یا فرابنفش. مکان دیگر؟ از بالا جست‌وجو کن.",
+    "r.cloth.heavy.t": "لایه‌های سنگین زمستانی", "r.cloth.heavy.d": "پالتوی عایق، کلاه و دستکش — هوا یخبندان است.",
+    "r.cloth.jacket.t": "کاپشن گرم", "r.cloth.jacket.d": "یک پالتوی مناسب یا پشمی تو را راحت نگه می‌دارد.",
+    "r.cloth.light.t": "کاپشن سبک", "r.cloth.light.d": "یک پلیور یا کاپشن سبک کافی است.",
+    "r.cloth.mild.t": "راحت و ملایم", "r.cloth.mild.d": "هوای تی‌شرت، شاید یک لایه برای عصر.",
+    "r.cloth.breathable.t": "سبک و خنک", "r.cloth.breathable.d": "شلوارک و پارچه‌های خنک — خنک بمان.",
+    "r.cloth.minimal.t": "کم و گشاد", "r.cloth.minimal.d": "لباس گشاد و سبک و آب فراوان.",
+    "r.cloth.rain.t": "لوازم باران بردار", "r.cloth.rain.d": "یک لایه‌ی ضدآب یا چتر تو را خشک نگه می‌دارد.",
+    "r.act.great.t": "عالی برای فضای باز", "r.act.great.d": "ایده‌آل برای دویدن، کوه‌پیمایی یا دوچرخه.",
+    "r.act.decent.t": "فرصت مناسب بیرون", "r.act.decent.d": "خوب برای پیاده‌روی — مراقب آسمان باش.",
+    "r.act.indoor.t": "داخل بهتر است", "r.act.indoor.d": "شرایط به نفع برنامه‌های داخل خانه است.",
+    "r.hlth.uv.t": "فرابنفش {band}", "r.hlth.uv.d": "ضدآفتاب +۳۰ بزن و ظهر دنبال سایه باش.",
+    "r.hlth.heat.t": "احتیاط در برابر گرما", "r.hlth.heat.d": "زیاد آب بنوش و از فعالیت زیر آفتاب تند بپرهیز.",
+    "r.hlth.cold.t": "احتیاط در برابر سرما", "r.hlth.cold.d": "زمان قرارگیری در سرما را محدود کن؛ مراقب سرمای ناشی از باد باش.",
+    "r.hlth.air.t": "کیفیت هوا {cat}", "r.hlth.air.d": "AQI {aqi} — گروه‌های حساس مراقب باشند.",
+    "r.hlth.none.t": "بدون هشدار سلامتی", "r.hlth.none.d": "نگرانی قابل‌توجهی از فرابنفش، گرما، سرما یا هوا نیست.",
+    "r.alg.low.t": "گرده‌ی کم", "r.alg.low.d": "سطح گرده در اینجا پایین است.",
   },
 });

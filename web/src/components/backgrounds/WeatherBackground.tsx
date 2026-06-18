@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { WeatherKind } from "@/lib/types";
+import { adaptiveParticleBudget, emaFrameMs } from "@/lib/perf";
 
 interface Props {
   kind: WeatherKind;
@@ -240,12 +241,25 @@ function Precipitation({ snow, heavy }: { snow: boolean; heavy: boolean }) {
     let h = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const count = snow ? 90 : heavy ? 260 : 150;
+    // The full-quality particle count is the CEILING; weak devices down-throttle
+    // toward a subtle floor (~40%) via the same adaptive frame-time budgeting the
+    // wind-flow canvas uses (lib/perf). Floor keeps the ambient effect present —
+    // just thinner — rather than letting it vanish on a struggling device.
+    const CEIL = snow ? 90 : heavy ? 260 : 150;
+    const FLOOR = Math.round(CEIL * 0.4);
+    // ~40fps budget (24ms/frame): over budget shrinks the count, comfortable
+    // head-room grows it back toward CEIL. Persists across re-seeds so a slow
+    // device stays throttled when the canvas resizes.
+    const BUDGET = { target: 24, min: FLOOR, max: CEIL };
+    let liveCount = CEIL;
+    let emaMs = 0;
+    let tuneCounter = 0;
+
     type P = { x: number; y: number; len: number; vy: number; vx: number; r: number };
     let parts: P[] = [];
 
     const seed = () => {
-      parts = Array.from({ length: count }, () => spawn());
+      parts = Array.from({ length: liveCount }, () => spawn());
     };
     const spawn = (): P => {
       if (snow) {
@@ -268,6 +282,17 @@ function Precipitation({ snow, heavy }: { snow: boolean; heavy: boolean }) {
       };
     };
 
+    // Grow/shrink the live particle array toward `liveCount`. Growth appends
+    // freshly spawned particles; shrink just truncates (mirrors WeatherCanvas's
+    // applyBudget for the wind flow).
+    const applyBudget = () => {
+      if (liveCount < parts.length) {
+        parts.length = liveCount;
+      } else {
+        for (let i = parts.length; i < liveCount; i++) parts.push(spawn());
+      }
+    };
+
     const resize = () => {
       w = window.innerWidth;
       h = window.innerHeight;
@@ -283,7 +308,8 @@ function Precipitation({ snow, heavy }: { snow: boolean; heavy: boolean }) {
 
     let last = performance.now();
     const frame = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
+      const dtMs = now - last;
+      const dt = Math.min(dtMs / 1000, 0.05);
       last = now;
       ctx.clearRect(0, 0, w, h);
 
@@ -315,6 +341,22 @@ function Precipitation({ snow, heavy }: { snow: boolean; heavy: boolean }) {
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p.x - p.vx * 0.02, p.y - p.len);
           ctx.stroke();
+        }
+      }
+
+      // Adaptive throttle: smooth the measured frame time, then retune the live
+      // count every ~30 frames (cheap; avoids resizing the array each frame). A
+      // struggling device shrinks toward FLOOR, head-room grows back to CEIL.
+      // The first frame after a pause feeds a huge dtMs, but emaFrameMs/
+      // adaptiveParticleBudget both ignore non-finite/garbage samples and the EMA
+      // smooths the rest, so one slow resume frame can't collapse the budget.
+      emaMs = emaFrameMs(emaMs, dtMs, 0.1);
+      if (++tuneCounter >= 30 && emaMs > 0) {
+        tuneCounter = 0;
+        const next = adaptiveParticleBudget(liveCount, emaMs, BUDGET);
+        if (next !== liveCount) {
+          liveCount = next;
+          applyBudget();
         }
       }
       raf = requestAnimationFrame(frame);
