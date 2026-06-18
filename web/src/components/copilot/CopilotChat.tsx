@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUp, Check, Copy, Plus, RotateCw, Sparkles, Square, Timer } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
@@ -22,6 +22,8 @@ interface Msg {
   query?: string;
 }
 
+// A broad pool of suggestion prompts. The chat shows a rotating window of these
+// at the intro (so the user keeps seeing fresh ideas), context-filtered below.
 const PROMPT_KEYS = [
   "prompt.rain",
   "prompt.wear",
@@ -29,6 +31,18 @@ const PROMPT_KEYS = [
   "prompt.air",
   "prompt.uv",
   "prompt.week",
+  "prompt.umbrella",
+  "prompt.tomorrow",
+  "prompt.run",
+  "prompt.bike",
+  "prompt.beach",
+  "prompt.sunscreen",
+  "prompt.frost",
+  "prompt.windy",
+  "prompt.warmest",
+  "prompt.laundry",
+  "prompt.stargaze",
+  "prompt.commute",
 ];
 
 // Coarse touch detection — used to skip mount-focus on touch devices (where it
@@ -202,6 +216,10 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
   // stays pure — no Date.now() read during render. The interval re-derives it each
   // tick and re-enables the composer the moment it hits zero.
   const [cooldownLeft, setCooldownLeft] = useState(0);
+  // Rotating window of intro suggestion chips (paused while the user hovers/focuses
+  // the row so a chip never changes under the pointer).
+  const [chipPage, setChipPage] = useState(0);
+  const [chipsPaused, setChipsPaused] = useState(false);
   useEffect(() => {
     if (cooldownUntil == null) return;
     const id = setInterval(() => {
@@ -228,8 +246,12 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     });
   const contextKeys = PROMPT_KEYS.filter((k) => {
     if (k === "prompt.air" && !air) return false;
-    if (k === "prompt.uv" && (!forecast || forecast.current.uvIndex < 3)) return false;
+    if ((k === "prompt.uv" || k === "prompt.sunscreen") && (!forecast || forecast.current.uvIndex < 3)) return false;
     if (k === "prompt.rain" && !rainSoon) return false;
+    // Season-sensitive prompts: drop the ones that don't fit the conditions so a
+    // beach question never shows in a frost and vice-versa.
+    if (k === "prompt.frost" && (!forecast || (forecast.daily[0]?.tempMin ?? 99) > 4)) return false;
+    if (k === "prompt.beach" && (!forecast || (forecast.daily[0]?.tempMax ?? 0) < 20)) return false;
     return true;
   });
 
@@ -271,6 +293,15 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     if (!restored.current || messages.length === 0) return;
     saveConversation(messages);
   }, [messages]);
+
+  // Auto-rotate the intro suggestion chips through the pool every few seconds so
+  // the user keeps seeing fresh questions. Only at the intro (messages ≤ 1), and
+  // never while hovering/focusing the row or under reduced motion.
+  useEffect(() => {
+    if (reduceMotion || chipsPaused || messages.length > 1) return;
+    const id = setInterval(() => setChipPage((p) => p + 1), 5000);
+    return () => clearInterval(id);
+  }, [reduceMotion, chipsPaused, messages.length]);
 
   // Stick to the bottom on new messages — but ONLY when the user is already near
   // it, so scrolling up to re-read isn't yanked back down by the next chunk.
@@ -515,29 +546,55 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
       </div>
 
       {(() => {
-        // Quick prompts: the full set at the start, then a rotating trio of
-        // follow-ups after each answer (hidden while the copilot is thinking).
+        // Quick prompts: a rotating window of the pool at the intro (auto-cycled
+        // by the effect above so the user keeps seeing fresh ideas), then a
+        // rotating trio of follow-ups after each answer. Hidden while thinking /
+        // cooling down.
         const last = messages[messages.length - 1];
         const idle = !last || (last.role === "assistant" && !last.thinking);
         if (!idle || cooldownActive) return null;
         const intro = messages.length <= 1;
-        const pool = contextKeys.length >= 3 ? contextKeys : PROMPT_KEYS;
-        const start = messages.length % pool.length;
-        const keys = intro
-          ? PROMPT_KEYS
-          : Array.from({ length: 3 }, (_, k) => pool[(start + k) % pool.length]);
+        const pool = contextKeys.length >= 6 ? contextKeys : PROMPT_KEYS;
+        const N = 6;
+        let keys: string[];
+        let rowKey: string;
+        if (intro) {
+          const pages = Math.max(1, Math.ceil(pool.length / N));
+          const page = chipPage % pages;
+          keys = pool.slice(page * N, page * N + N);
+          rowKey = `intro-${page}`;
+        } else {
+          const start = messages.length % pool.length;
+          keys = Array.from({ length: 3 }, (_, k) => pool[(start + k) % pool.length]);
+          rowKey = `follow-${messages.length}`;
+        }
         return (
-          <div className="flex flex-wrap gap-2 px-5 pb-3">
-            {keys.map((k) => (
-              <button
-                key={k}
-                onClick={() => send(t(k))}
-                disabled={busy}
-                className="rounded-full border border-border bg-white/[0.03] px-3 py-1.5 text-xs text-ink-soft transition hover:border-brand/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+          <div className="px-5 pb-3">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={rowKey}
+                className="flex flex-wrap gap-2"
+                onMouseEnter={() => setChipsPaused(true)}
+                onMouseLeave={() => setChipsPaused(false)}
+                onFocusCapture={() => setChipsPaused(true)}
+                onBlurCapture={() => setChipsPaused(false)}
+                initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
               >
-                {t(k)}
-              </button>
-            ))}
+                {keys.map((k) => (
+                  <button
+                    key={k}
+                    onClick={() => send(t(k))}
+                    disabled={busy}
+                    className="rounded-full border border-border bg-white/[0.03] px-3 py-1.5 text-xs text-ink-soft transition hover:border-brand/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+                  >
+                    {t(k)}
+                  </button>
+                ))}
+              </motion.div>
+            </AnimatePresence>
           </div>
         );
       })()}
