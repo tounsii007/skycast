@@ -8,6 +8,37 @@ import type { CurrentWeather, DayPoint, Forecast, HourPoint } from "./types";
 // set, its origin must also be in the connect-src allowlist (next.config.ts).
 const BASE = process.env.NEXT_PUBLIC_SKYCAST_API;
 
+/** Combine signals into one that aborts when any does. Prefers the native
+ *  AbortSignal.any, with a tiny fallback so we never depend on its availability
+ *  (mirrors the server route helper, but kept local so this client module never
+ *  imports a route file). When one source fires we remove the listeners we added
+ *  to the OTHER sources, so a long-lived caller signal isn't left holding a dead
+ *  listener after the request settles. */
+function anySignal(signals: AbortSignal[]): AbortSignal {
+  const anyFn = (AbortSignal as unknown as { any?: (s: AbortSignal[]) => AbortSignal }).any;
+  if (typeof anyFn === "function") return anyFn(signals);
+  const ctrl = new AbortController();
+  const handlers = new Map<AbortSignal, () => void>();
+  const cleanup = () => {
+    for (const [s, h] of handlers) s.removeEventListener("abort", h);
+    handlers.clear();
+  };
+  const onAbort = (s: AbortSignal) => {
+    if (!ctrl.signal.aborted) ctrl.abort(s.reason);
+    cleanup();
+  };
+  for (const s of signals) {
+    if (s.aborted) {
+      onAbort(s);
+      break;
+    }
+    const h = () => onAbort(s);
+    handlers.set(s, h);
+    s.addEventListener("abort", h, { once: true });
+  }
+  return ctrl.signal;
+}
+
 interface RawBackend {
   latitude: number;
   longitude: number;
@@ -28,11 +59,12 @@ export async function backendForecast(
 ): Promise<Forecast | null> {
   if (!BASE) return null; // no backend configured → caller uses the direct API
   try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 4000);
-    signal?.addEventListener("abort", () => ctrl.abort());
-    const res = await fetch(`${BASE}/forecast?lat=${lat}&lon=${lon}`, { signal: ctrl.signal });
-    clearTimeout(timer);
+    // One composed signal: our own 4s budget + the caller's abort — same pattern
+    // the same-origin proxy routes use (AbortSignal.timeout / .any) instead of a
+    // manual setTimeout + AbortController.
+    const budget = AbortSignal.timeout(4000);
+    const sig = signal ? anySignal([signal, budget]) : budget;
+    const res = await fetch(`${BASE}/forecast?lat=${lat}&lon=${lon}`, { signal: sig });
     if (!res.ok) return null;
     return map((await res.json()) as RawBackend);
   } catch {
@@ -40,7 +72,15 @@ export async function backendForecast(
   }
 }
 
-const n = (v: unknown) => (typeof v === "number" ? v : Number(v) || 0);
+/** Coerce an upstream value to a finite number, defaulting to 0 — the single
+ *  number-coercion helper shared with open-meteo.ts (imported there as well). */
+export const num = (v: unknown): number => {
+  const x = typeof v === "number" ? v : Number(v);
+  return Number.isFinite(x) ? x : 0;
+};
+
+// Local alias kept so the verbose mapper below stays readable / unchanged.
+const n = num;
 
 function map(d: RawBackend): Forecast {
   const c = d.current;

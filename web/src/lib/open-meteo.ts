@@ -1,4 +1,4 @@
-import { backendForecast } from "./skycast-api";
+import { backendForecast, num } from "./skycast-api";
 import type {
   AirQuality,
   CurrentWeather,
@@ -147,18 +147,49 @@ interface RawForecast {
 // The exact current/hourly/daily variable sets now live SERVER-SIDE in the
 // /api/forecast route (the browser no longer composes the upstream query).
 
+/** Light runtime shape check for a forecast body. A 200-with-garbage upstream
+ *  (or a mapped fallback that lost its shape) would otherwise dereference
+ *  d.hourly.time / d.current and throw an opaque TypeError deep in the mapper;
+ *  surface a clear, typed error up front instead. We only assert the fields the
+ *  mapper actually dereferences — current (object) + hourly.time (array). */
+function assertForecastShape(d: unknown): asserts d is RawForecast {
+  const r = d as Partial<RawForecast> | null;
+  if (
+    !r ||
+    typeof r !== "object" ||
+    typeof r.current !== "object" ||
+    r.current == null ||
+    typeof r.hourly !== "object" ||
+    r.hourly == null ||
+    !Array.isArray((r.hourly as RawForecast["hourly"]).time)
+  ) {
+    throw new Error("malformed_forecast");
+  }
+}
+
 export async function getForecast(
   lat: number,
   lon: number,
   signal?: AbortSignal,
 ): Promise<Forecast> {
-  // Prefer the shared SKYCAST backend (multi-model); fall back to the same-origin
-  // forecast route (which proxies Open-Meteo server-side).
-  const viaBackend = await backendForecast(lat, lon, signal);
-  if (viaBackend) return viaBackend;
-
-  const url = `${API_FORECAST}?lat=${lat}&lon=${lon}`;
-  const d = await getJSON<RawForecast>(url, signal);
+  // PRIMARY: the same-origin /api/forecast route. It proxies Open-Meteo and, when
+  // that upstream is down/throttled, transparently falls back to MET Norway —
+  // so this is the path that carries our real resilience story. The optional
+  // SKYCAST backend (direct cross-origin, multi-model) is consulted ONLY if this
+  // primary path fails AND a backend is configured; with NEXT_PUBLIC_SKYCAST_API
+  // unset, backendForecast() is a no-op and behavior is unchanged.
+  let d: RawForecast;
+  try {
+    const url = `${API_FORECAST}?lat=${lat}&lon=${lon}`;
+    d = await getJSON<RawForecast>(url, signal);
+    assertForecastShape(d);
+  } catch (e) {
+    // Don't swallow a genuine client abort into the backend fallback.
+    if ((e as { name?: string })?.name === "AbortError") throw e;
+    const viaBackend = await backendForecast(lat, lon, signal);
+    if (viaBackend) return viaBackend;
+    throw e;
+  }
 
   const c = d.current;
   // UV + visibility live in hourly; align to the current hour.
@@ -240,34 +271,12 @@ export interface CurrentBrief {
   timezone: string;
 }
 
-// Minimal payload for ranking many destinations at once.
-export async function getCurrentBrief(
-  lat: number,
-  lon: number,
-  signal?: AbortSignal,
-): Promise<CurrentBrief> {
-  const url = `${API_BRIEF}?lat=${lat}&lon=${lon}`;
-  const d = await getJSON<RawForecast>(url, signal);
-  const c = d.current;
-  return {
-    temperature: num(c.temperature_2m),
-    apparentTemperature: num(c.apparent_temperature),
-    weatherCode: num(c.weather_code),
-    isDay: num(c.is_day) === 1,
-    windSpeed: num(c.wind_speed_10m),
-    humidity: num(c.relative_humidity_2m),
-    uvIndexMax: num(d.daily.uv_index_max?.[0]),
-    precipProbMax: num(d.daily.precipitation_probability_max?.[0]),
-    tempMax: num(d.daily.temperature_2m_max?.[0]),
-    tempMin: num(d.daily.temperature_2m_min?.[0]),
-    timezone: d.timezone,
-  };
-}
-
-/** Map one multi-coordinate Open-Meteo element to the CurrentBrief shape — the
- *  array counterpart of getCurrentBrief's single-object mapper (reads current.* +
- *  daily.*[0]). Each element carries its own `timezone` (timezone=auto), so every
- *  card keeps its own live local clock. */
+/** Map one Open-Meteo forecast element to the CurrentBrief shape (reads current.*
+ *  + daily.*[0]). Shared by the single-coordinate getCurrentBrief and the
+ *  multi-coordinate getBriefsForCoords — the array elements and the single object
+ *  have the same shape. `?.` guards tolerate a partial upstream element. Each
+ *  element carries its own `timezone` (timezone=auto), so every card keeps its
+ *  own live local clock. */
 function mapBrief(d: RawForecast): CurrentBrief {
   const c = d.current ?? {};
   return {
@@ -283,6 +292,16 @@ function mapBrief(d: RawForecast): CurrentBrief {
     tempMin: num(d.daily?.temperature_2m_min?.[0]),
     timezone: d.timezone,
   };
+}
+
+// Minimal payload for ranking many destinations at once.
+export async function getCurrentBrief(
+  lat: number,
+  lon: number,
+  signal?: AbortSignal,
+): Promise<CurrentBrief> {
+  const url = `${API_BRIEF}?lat=${lat}&lon=${lon}`;
+  return mapBrief(await getJSON<RawForecast>(url, signal));
 }
 
 // Current briefs for MANY explicit coordinates in ONE multi-coordinate request
@@ -315,6 +334,21 @@ export interface GridPoint {
   windDirection: number;
   weatherCode: number;
   cloudCover: number;
+}
+
+/** Map one multi-coord element to a GridPoint (carries its own lat/lon +
+ *  current.* heatmap/wind fields). Shared by getGridSample and
+ *  getGridSampleWithDaily. */
+function mapGridPoint(d: RawForecast): GridPoint {
+  return {
+    lat: d.latitude,
+    lon: d.longitude,
+    temperature: num(d.current?.temperature_2m),
+    windSpeed: num(d.current?.wind_speed_10m),
+    windDirection: num(d.current?.wind_direction_10m),
+    weatherCode: num(d.current?.weather_code),
+    cloudCover: num(d.current?.cloud_cover),
+  };
 }
 
 // Build the n×n lat/lon coordinate lists (row-major: i outer = lat, j inner =
@@ -355,15 +389,7 @@ export async function getGridSample(
     { lats, lons, current: true },
   );
   const arr = Array.isArray(data) ? data : [data];
-  return arr.map((d) => ({
-    lat: d.latitude,
-    lon: d.longitude,
-    temperature: num(d.current?.temperature_2m),
-    windSpeed: num(d.current?.wind_speed_10m),
-    windDirection: num(d.current?.wind_direction_10m),
-    weatherCode: num(d.current?.weather_code),
-    cloudCover: num(d.current?.cloud_cover),
-  }));
+  return arr.map(mapGridPoint);
 }
 
 /* ---------------------- Batched current weather ---------------------- */
@@ -372,6 +398,16 @@ export interface PointNow {
   temperature: number;
   weatherCode: number;
   isDay: boolean;
+}
+
+/** Map one multi-coord element to a PointNow (compact current conditions).
+ *  Shared by getCurrentForCoords and getCurrentAndDailyForCoords. */
+function mapPointNow(d: RawForecast): PointNow {
+  return {
+    temperature: num(d.current?.temperature_2m),
+    weatherCode: num(d.current?.weather_code),
+    isDay: num(d.current?.is_day) === 1,
+  };
 }
 
 // Current conditions for many explicit coordinates in ONE multi-coordinate
@@ -389,11 +425,7 @@ export async function getCurrentForCoords(
     { lats, lons, current: true },
   );
   const arr = Array.isArray(data) ? data : [data];
-  return arr.map((d) => ({
-    temperature: num(d.current?.temperature_2m),
-    weatherCode: num(d.current?.weather_code),
-    isDay: num(d.current?.is_day) === 1,
-  }));
+  return arr.map(mapPointNow);
 }
 
 /* -------------------- Batched daily (country outlook) ---------------- */
@@ -462,16 +494,7 @@ export async function getGridSampleWithDaily(
     { lats, lons, current: true, daily: true, days },
   );
   const arr = Array.isArray(data) ? data : [data];
-  const grid: GridPoint[] = arr.map((d) => ({
-    lat: d.latitude,
-    lon: d.longitude,
-    temperature: num(d.current?.temperature_2m),
-    windSpeed: num(d.current?.wind_speed_10m),
-    windDirection: num(d.current?.wind_direction_10m),
-    weatherCode: num(d.current?.weather_code),
-    cloudCover: num(d.current?.cloud_cover),
-  }));
-  return { grid, daily: arr.map(mapDaily) };
+  return { grid: arr.map(mapGridPoint), daily: arr.map(mapDaily) };
 }
 
 // Current conditions AND the daily min/max field for many explicit coordinates
@@ -490,12 +513,7 @@ export async function getCurrentAndDailyForCoords(
     { lats, lons, current: true, daily: true, days },
   );
   const arr = Array.isArray(data) ? data : [data];
-  const now: PointNow[] = arr.map((d) => ({
-    temperature: num(d.current?.temperature_2m),
-    weatherCode: num(d.current?.weather_code),
-    isDay: num(d.current?.is_day) === 1,
-  }));
-  return { now, daily: arr.map(mapDaily) };
+  return { now: arr.map(mapPointNow), daily: arr.map(mapDaily) };
 }
 
 /* ---------------------------- Air quality ---------------------------- */
@@ -566,10 +584,7 @@ export async function getMarine(
 
 /* ------------------------------ helpers ------------------------------ */
 
-function num(v: unknown): number {
-  const n = typeof v === "number" ? v : Number(v);
-  return Number.isFinite(n) ? n : 0;
-}
+// `num` (finite-or-0 coercion) is shared with skycast-api.ts — see its export.
 
 function maybe(v: unknown): number | undefined {
   if (v == null) return undefined;

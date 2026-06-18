@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { getDailyForCoords, getCurrentForCoords } from "@/lib/open-meteo";
+import { getDailyForCoords, getCurrentForCoords, getForecast } from "@/lib/open-meteo";
 
 /**
  * getJSON is module-private, so we exercise it through getDailyForCoords /
@@ -187,5 +187,142 @@ describe("mapDaily / getDailyForCoords mappers", () => {
     expect(String(url)).toContain("/api/grid");
     expect(init.method).toBe("POST");
     expect(JSON.parse(init.body)).toEqual({ lats: [48.2], lons: [16.4], daily: true, days: 3 });
+  });
+});
+
+describe("getForecast — shape guard + primary path (R3 / A1)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  // A well-formed single-coordinate forecast body the mapper can consume.
+  const goodForecast = {
+    latitude: 48.2,
+    longitude: 16.37,
+    timezone: "Europe/Vienna",
+    current: { time: "2026-06-14T12:00", temperature_2m: 21, is_day: 1 },
+    hourly: { time: ["2026-06-14T12:00"], temperature_2m: [21], uv_index: [5], visibility: [24000] },
+    daily: { time: ["2026-06-14"], temperature_2m_max: [24], temperature_2m_min: [14] },
+  };
+
+  it("hits the same-origin /api/forecast route as the PRIMARY path (backend unset)", async () => {
+    // NEXT_PUBLIC_SKYCAST_API unset → backendForecast is a no-op; the route is primary.
+    const calls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request) => {
+        calls.push(String(input));
+        return jsonRes(goodForecast);
+      }),
+    );
+    const fc = await getForecast(48.2, 16.37);
+    expect(fc.timezone).toBe("Europe/Vienna");
+    expect(calls.some((u) => u.includes("/api/forecast?lat=48.2&lon=16.37"))).toBe(true);
+  });
+
+  it("throws a clear 'malformed_forecast' on a 200-with-garbage body instead of an opaque TypeError", async () => {
+    // Missing hourly.time / current — the mapper would otherwise throw deep inside.
+    vi.stubGlobal("fetch", vi.fn(async () => jsonRes({ latitude: 1, longitude: 2 })));
+    await expect(getForecast(1, 2)).rejects.toThrow("malformed_forecast");
+  });
+
+  it("does not swallow a client AbortError into the backend fallback", async () => {
+    const ac = new AbortController();
+    ac.abort();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new DOMException("Aborted", "AbortError");
+      }),
+    );
+    await expect(getForecast(1, 2, ac.signal)).rejects.toMatchObject({ name: "AbortError" });
+  });
+});
+
+// The SKYCAST backend (NEXT_PUBLIC_SKYCAST_API) is consulted only as a FALLBACK
+// after the same-origin /api/forecast route, and skycast-api.ts captures BASE at
+// module load — so these cases stub the env and re-import the module graph fresh.
+// (Backend UNSET is covered above; this block exercises the configured path so
+// the A1 reorder + the abort guard are actually discriminated, not vacuous.)
+describe("getForecast — SKYCAST backend configured (fallback path)", () => {
+  const ORIGIN = "https://api.skycast.test";
+  // The SKYCAST backend returns its OWN already-mapped shape (camelCase fields,
+  // hourly/daily as arrays) — distinct from Open-Meteo's raw shape (see
+  // skycast-api.ts mapper). backendForecast() consumes exactly this.
+  const backendForecast = {
+    latitude: 48.2,
+    longitude: 16.37,
+    timezone: "Europe/Vienna",
+    current: {
+      time: "2026-06-14T12:00", temperature: 21.4, apparentTemperature: 20.1,
+      weatherCode: 2, isDay: true, windSpeed: 9, windDirection: 180, windGusts: 18,
+      humidity: 55, pressure: 1015, precipitation: 0, cloudCover: 40, uvIndex: 5, visibility: 24000,
+    },
+    hourly: [
+      { time: "2026-06-14T13:00", temperature: 22, weatherCode: 3, precipitationProbability: 10,
+        isDay: true, windSpeed: 10, apparentTemperature: 21, windGusts: 20, humidity: 50,
+        precipitation: 0, uvIndex: 6, cloudCover: 60 },
+    ],
+    daily: [
+      { date: "2026-06-14", weatherCode: 2, tempMax: 24, tempMin: 14, precipitationProbability: 20,
+        precipitationSum: 0.2, sunrise: "2026-06-14T04:55", sunset: "2026-06-14T20:55",
+        uvIndexMax: 6, windSpeedMax: 22 },
+    ],
+  };
+
+  async function loadConfigured() {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_SKYCAST_API", ORIGIN);
+    return import("@/lib/open-meteo");
+  }
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  it("A1: tries same-origin /api/forecast FIRST, then falls back to the backend on primary failure", async () => {
+    const mod = await loadConfigured();
+    const calls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request) => {
+        const u = String(input);
+        calls.push(u);
+        if (u.includes("/api/forecast")) return jsonRes({ error: true }, { status: 502 }); // primary fails
+        if (u.startsWith(ORIGIN)) return jsonRes(backendForecast); // backend answers
+        return jsonRes({}, { status: 404 });
+      }),
+    );
+    const fc = await mod.getForecast(48.2, 16.37);
+    expect(fc.timezone).toBe("Europe/Vienna");
+    // Same-origin route tried FIRST, backend only as the fallback.
+    const firstApi = calls.findIndex((u) => u.includes("/api/forecast"));
+    const firstBackend = calls.findIndex((u) => u.startsWith(ORIGIN));
+    expect(firstApi).toBeGreaterThanOrEqual(0);
+    expect(firstBackend).toBeGreaterThan(firstApi);
+  });
+
+  it("does NOT fall back to the configured backend on a client AbortError (guard discriminates)", async () => {
+    const mod = await loadConfigured();
+    const ac = new AbortController();
+    ac.abort();
+    let backendHits = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request) => {
+        if (String(input).startsWith(ORIGIN)) {
+          backendHits++;
+          return jsonRes(backendForecast);
+        }
+        throw new DOMException("Aborted", "AbortError"); // primary aborts
+      }),
+    );
+    // Even though the backend IS configured and would return data, the abort
+    // guard must propagate the AbortError WITHOUT touching the backend. (Removing
+    // the guard would resolve to backendForecast and fail this — non-vacuous.)
+    await expect(mod.getForecast(1, 2, ac.signal)).rejects.toMatchObject({ name: "AbortError" });
+    expect(backendHits).toBe(0);
   });
 });

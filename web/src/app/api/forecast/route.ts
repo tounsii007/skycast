@@ -75,20 +75,27 @@ type OmLeg =
  * Fetch the Open-Meteo forecast. Mirrors the old proxyJson success/429 handling,
  * but instead of collapsing failures straight into a 502/504 it reports a
  * `fallback` so the route can try MET Norway. A genuine client abort short-circuits.
+ *
+ * `deadline` is the route-wide budget shared with the MET Norway leg (see GET):
+ * both legs run under ONE ~12s deadline so the worst-case latency stays bounded
+ * (previously each leg got a fresh 12s, for ~24s worst case). `clientSignal` is
+ * the caller's own abort, used only to distinguish a real client cancel from our
+ * own timeout firing.
  */
-async function fetchOpenMeteo(url: string, signal: AbortSignal | undefined): Promise<OmLeg> {
-  const timeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
-  const composed = signal ? anySignal([signal, timeout]) : timeout;
-
+async function fetchOpenMeteo(
+  url: string,
+  deadline: AbortSignal,
+  clientSignal: AbortSignal | undefined,
+): Promise<OmLeg> {
   let res: Response;
   try {
-    res = await fetch(url, { signal: composed, headers: { accept: "application/json" } });
+    res = await fetch(url, { signal: deadline, headers: { accept: "application/json" } });
   } catch (e) {
     const name = (e as { name?: string })?.name;
     // A real client abort surfaces as AbortError ON THE CALLER's signal — there's
     // no point falling back, the request is gone. A TimeoutError (our own budget)
     // or any network error is a genuine upstream failure → fall back to met.no.
-    if (name === "AbortError" && signal?.aborted) return { kind: "aborted" };
+    if (name === "AbortError" && clientSignal?.aborted) return { kind: "aborted" };
     return { kind: "fallback" };
   }
 
@@ -117,8 +124,16 @@ export async function GET(req: Request): Promise<Response> {
     `&current=${CURRENT_VARS}&hourly=${HOURLY_VARS}&daily=${DAILY_VARS}` +
     `&timezone=auto&forecast_days=15`;
 
+  // ONE shared budget for BOTH upstream legs. Open-Meteo and the MET Norway
+  // fallback run under the same ~12s deadline (composed with the client's abort),
+  // so the worst-case latency is bounded to ~12s total — not 12s per leg (~24s)
+  // as before, where the fallback started its own fresh timeout after Open-Meteo
+  // had already burned its full budget.
+  const deadline = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
+  const upstreamSignal = req.signal ? anySignal([req.signal, deadline]) : deadline;
+
   // --- primary: Open-Meteo (unchanged success path) ---
-  const om = await fetchOpenMeteo(upstream, req.signal);
+  const om = await fetchOpenMeteo(upstream, upstreamSignal, req.signal);
   if (om.kind === "ok") {
     return new Response(om.body, {
       status: 200,
@@ -137,9 +152,9 @@ export async function GET(req: Request): Promise<Response> {
 
   // --- fallback: MET Norway, mapped into the Open-Meteo shape ---
   try {
-    const fbTimeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
-    const fbSignal = req.signal ? anySignal([req.signal, fbTimeout]) : fbTimeout;
-    const mapped = await fetchMetNoForecast(lat, lon, fbSignal);
+    // Reuse the SAME shared deadline as the Open-Meteo leg (no fresh timeout), so
+    // both legs together stay within the one ~12s budget.
+    const mapped = await fetchMetNoForecast(lat, lon, upstreamSignal);
     return new Response(JSON.stringify(mapped), {
       status: 200,
       headers: {

@@ -11,15 +11,27 @@ import { aqiBand, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, toDistance, uvBa
 import { Gauge } from "@/components/ui/Gauge";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { BRAND, ACCENTS } from "@/lib/colors";
 
 /* ------------------------------ Air quality ------------------------------ */
 export function AirQualityCard() {
   const { place } = useLocation();
   const { t, code, tag } = useLocale();
-  const { data: air, loading } = useAirQuality(place.latitude, place.longitude);
+  const { data, loading, error, retry, stale } = useAirQuality(place.latitude, place.longitude);
 
-  if (loading || !air) {
+  // Prefer live data; on a hard failure fall back to the last-known-good reading
+  // for this place (stale-while-error) so the card still shows something.
+  const air = data ?? stale?.air ?? null;
+
+  // Still loading and nothing cached → skeleton. But once the fetch has HARD-
+  // FAILED with no usable data, don't sit on the skeleton forever — surface the
+  // shared recoverable ErrorState with the hook's retry (mirrors how the rest of
+  // the dashboard consumes ErrorState).
+  if (!air) {
+    if (error && !loading) {
+      return <ErrorState onRetry={retry} className="h-[230px]" />;
+    }
     return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
   const band = aqiBand(air.aqi, code);

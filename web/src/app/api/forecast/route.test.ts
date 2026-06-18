@@ -198,3 +198,32 @@ describe("GET /api/forecast — MET Norway fallback", () => {
     expect(await res.json()).toEqual({ error: "upstream_unreachable" });
   });
 });
+
+describe("GET /api/forecast — shared overall deadline (R4)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("ties BOTH upstream legs to ONE shared abort signal (not a fresh per-leg timeout)", async () => {
+    // Capture the signal each leg's fetch is given. R4 makes Open-Meteo + the
+    // met.no fallback share a single ~12s budget, so both fetches must receive the
+    // SAME AbortSignal instance — otherwise the fallback would start a fresh 12s.
+    const signals: (AbortSignal | undefined)[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+        const u = String(input);
+        signals.push(init?.signal ?? undefined);
+        if (u.includes(OM_HOST)) throw new TypeError("network down"); // force the fallback
+        if (u.includes(METNO_HOST)) return jsonRes(metnoPayload);
+        return jsonRes({}, 404);
+      }),
+    );
+
+    const res = await GET(get("lat=35.68&lon=139.69"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-forecast-source")).toBe("metno");
+    // Two upstream fetches (OM then met.no), both carrying the one shared signal.
+    expect(signals).toHaveLength(2);
+    expect(signals[0]).toBeInstanceOf(AbortSignal);
+    expect(signals[0]).toBe(signals[1]);
+  });
+});

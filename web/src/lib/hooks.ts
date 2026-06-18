@@ -11,6 +11,43 @@ interface AsyncState<T> {
   error: string | null;
 }
 
+/* ------------------------- Keyed in-memory TTL cache ----------------------- */
+
+// A tiny per-coordinate, in-memory cache shared by useForecast / useAirQuality /
+// useDestinationBriefs. Revisiting a city (or just remounting a card) within the
+// TTL reuses the last result instead of re-hitting /api/* — the same data the
+// same-origin route would 60s-cache anyway, but without even a round-trip. It's
+// module-level (survives unmount/remount) and process-local (cleared on reload),
+// so it never serves another session's data. Namespaced by data kind so a
+// forecast key can't collide with an air-quality key for the same coordinate.
+
+/** ~60s freshness window — matches the same-origin routes' s-maxage. */
+const MEM_TTL_MS = 60_000;
+
+interface MemEntry<T> {
+  data: T;
+  ts: number;
+}
+
+const memCache = new Map<string, MemEntry<unknown>>();
+
+/** Read a still-fresh entry for `key`, or null when absent/expired (expired
+ *  entries are evicted on read so the map can't grow unbounded for dead cities). */
+function memGet<T>(key: string): T | null {
+  const hit = memCache.get(key);
+  if (!hit) return null;
+  if (Date.now() - hit.ts > MEM_TTL_MS) {
+    memCache.delete(key);
+    return null;
+  }
+  return hit.data as T;
+}
+
+/** Store/refresh the entry for `key` with the current timestamp. */
+function memSet<T>(key: string, data: T): void {
+  memCache.set(key, { data, ts: Date.now() });
+}
+
 /** Last-known-good forecast surfaced when a refetch fails, so consumers can
  *  render stale data instead of nothing (stale-while-error). */
 export interface StaleForecast {
@@ -23,6 +60,13 @@ export type ForecastResult = AsyncState<Forecast> & {
   /** Cached last-successful forecast for the active coordinate, present only
    *  while `error` is set and a cache entry exists. */
   stale: StaleForecast | null;
+};
+
+export type AirQualityResult = AsyncState<AirQuality> & {
+  retry: () => void;
+  /** Cached last-successful air quality for the active coordinate, present only
+   *  while `error` is set and a cache entry exists (stale-while-error). */
+  stale: StaleAir | null;
 };
 
 /** Single localStorage slot holding the most recent successful forecast. */
@@ -66,6 +110,48 @@ function readCachedForecast(coordKey: string): StaleForecast | null {
   return null;
 }
 
+/** Last-known-good air quality surfaced when a refetch fails (stale-while-error,
+ *  mirrors StaleForecast). */
+export interface StaleAir {
+  air: AirQuality;
+  ts: number;
+}
+
+/** Single localStorage slot holding the most recent successful air quality. */
+const LAST_AIR_KEY = "skycast.lastAir";
+
+interface CachedAir {
+  coordKey: string;
+  air: AirQuality;
+  ts: number;
+}
+
+/** Persist the latest good air quality (client-only, best-effort). */
+function persistAir(entry: CachedAir): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(LAST_AIR_KEY, JSON.stringify(entry));
+  } catch {
+    /* ignore quota / serialization errors */
+  }
+}
+
+/** Read the cached air quality, returning it only when it matches `coordKey`. */
+function readCachedAir(coordKey: string): StaleAir | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(LAST_AIR_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CachedAir>;
+    if (parsed.coordKey === coordKey && parsed.air && typeof parsed.ts === "number") {
+      return { air: parsed.air as AirQuality, ts: parsed.ts };
+    }
+  } catch {
+    /* ignore corrupt storage */
+  }
+  return null;
+}
+
 export function useForecast(lat: number, lon: number): ForecastResult {
   const [state, setState] = useState<AsyncState<Forecast>>({
     data: null,
@@ -78,17 +164,29 @@ export function useForecast(lat: number, lon: number): ForecastResult {
   // Bumped by retry() to re-run the effect for the same coordinates.
   const [nonce, setNonce] = useState(0);
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const memKey = `forecast:${key}`;
   const lastKey = useRef("");
 
   useEffect(() => {
     const ctrl = new AbortController();
+    // Reuse a still-fresh in-memory result for this coordinate (revisit/remount)
+    // instead of re-hitting /api/forecast. retry() evicts first (below), so a
+    // user-driven retry always refetches.
+    const cached = memGet<Forecast>(memKey);
+    if (cached) {
+      lastKey.current = key;
+      setStale(null);
+      setState({ data: cached, loading: false, error: null });
+      return () => ctrl.abort();
+    }
     setState((s) => ({ ...s, loading: true, error: null }));
     getForecast(lat, lon, ctrl.signal)
       .then((data) => {
         lastKey.current = key;
         const ts = Date.now();
-        // Cache the fresh forecast and clear any stale fallback — the live
-        // data is now authoritative for this coordinate.
+        // Cache the fresh forecast (in-memory TTL + localStorage last-known-good)
+        // and clear any stale fallback — the live data is now authoritative.
+        memSet(memKey, data);
         persistForecast({ coordKey: key, forecast: data, ts });
         setStale(null);
         setState({ data, loading: false, error: null });
@@ -108,7 +206,11 @@ export function useForecast(lat: number, lon: number): ForecastResult {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, nonce]);
 
-  const retry = useCallback(() => setNonce((n) => n + 1), []);
+  const retry = useCallback(() => {
+    // Drop any cached entry so the re-run fetches fresh data, not the stale hit.
+    memCache.delete(memKey);
+    setNonce((n) => n + 1);
+  }, [memKey]);
   return { ...state, retry, stale };
 }
 
@@ -130,9 +232,18 @@ export function useDestinationBriefs(dests: Destination[]): {
   const [data, setData] = useState<DestBrief[]>([]);
   const [loading, setLoading] = useState(true);
   const key = dests.map((d) => `${d.lat},${d.lon}`).join("|");
+  const memKey = `briefs:${key}`;
 
   useEffect(() => {
     const ctrl = new AbortController();
+    // Reuse a still-fresh batched result for this exact destination set instead
+    // of re-firing the (heavy, multi-coordinate) /api/briefs request on remount.
+    const cached = memGet<DestBrief[]>(memKey);
+    if (cached) {
+      setData(cached);
+      setLoading(false);
+      return () => ctrl.abort();
+    }
     setLoading(true);
     const lats = dests.map((d) => d.lat);
     const lons = dests.map((d) => d.lon);
@@ -146,6 +257,7 @@ export function useDestinationBriefs(dests: Destination[]): {
         for (let i = 0; i < dests.length && i < briefs.length; i++) {
           rows.push({ dest: dests[i], brief: briefs[i] });
         }
+        memSet(memKey, rows);
         setData(rows);
         setLoading(false);
       })
@@ -161,21 +273,45 @@ export function useDestinationBriefs(dests: Destination[]): {
   return { data, loading };
 }
 
-export function useAirQuality(lat: number, lon: number): AsyncState<AirQuality> {
+export function useAirQuality(lat: number, lon: number): AirQualityResult {
   const [state, setState] = useState<AsyncState<AirQuality>>({
     data: null,
     loading: true,
     error: null,
   });
+  // Last-known-good air quality, exposed when the live fetch errors so a card
+  // can render stale data instead of a frozen skeleton (mirrors useForecast).
+  const [stale, setStale] = useState<StaleAir | null>(null);
+  // Bumped by retry() to re-run the effect for the same coordinates.
+  const [nonce, setNonce] = useState(0);
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const memKey = `air:${key}`;
 
   useEffect(() => {
     const ctrl = new AbortController();
+    // Reuse a still-fresh in-memory result for this coordinate (revisit/remount)
+    // instead of re-hitting /api/air. retry() evicts first, so it always refetches.
+    const cached = memGet<AirQuality>(memKey);
+    if (cached) {
+      setStale(null);
+      setState({ data: cached, loading: false, error: null });
+      return () => ctrl.abort();
+    }
     setState((s) => ({ ...s, loading: true, error: null }));
     getAirQuality(lat, lon, ctrl.signal)
-      .then((data) => setState({ data, loading: false, error: null }))
+      .then((data) => {
+        // Cache the fresh value (in-memory TTL + localStorage last-known-good)
+        // and clear any stale fallback.
+        memSet(memKey, data);
+        persistAir({ coordKey: key, air: data, ts: Date.now() });
+        setStale(null);
+        setState({ data, loading: false, error: null });
+      })
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;
+        // On failure, surface the last good air quality for this coordinate (if
+        // any) so the card can show stale data alongside an error/retry.
+        setStale(readCachedAir(key));
         setState({
           data: null,
           loading: false,
@@ -183,7 +319,12 @@ export function useAirQuality(lat: number, lon: number): AsyncState<AirQuality> 
         });
       });
     return () => ctrl.abort();
-  }, [key]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, nonce]);
 
-  return state;
+  const retry = useCallback(() => {
+    memCache.delete(memKey);
+    setNonce((n) => n + 1);
+  }, [memKey]);
+  return { ...state, retry, stale };
 }
