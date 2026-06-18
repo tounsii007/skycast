@@ -366,10 +366,12 @@ export function HumidityCard() {
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.06]">
         <div className="h-full rounded-full bg-gradient-to-r from-brand/60 to-brand" style={{ width: `${c.humidity}%` }} />
       </div>
-      <div className="mt-2.5 flex items-center justify-between text-xs text-ink-dim">
-        <span>{level}</span>
-        <span>{t("m.dewPt")} {fmtTemp(dewPoint(c.temperature, c.humidity), units, true, tag)}</span>
-        <span>{t("m.cloud")} {fmtNum(c.cloudCover, tag)}%</span>
+      {/* Wrap instead of squeezing three labels onto one line (they collided and
+          clipped — "Bewölkung" → "Be…" — on a narrow card). */}
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-dim">
+        <span className="whitespace-nowrap">{level}</span>
+        <span className="whitespace-nowrap">{t("m.dewPt")} {fmtTemp(dewPoint(c.temperature, c.humidity), units, true, tag)}</span>
+        <span className="whitespace-nowrap">{t("m.cloud")} {fmtNum(c.cloudCover, tag)}%</span>
       </div>
     </GlassCard>
   );
@@ -389,10 +391,12 @@ export function PressureCard() {
   return (
     <GlassCard className="flex flex-col">
       <CardLabel>{t("m.pressure")}</CardLabel>
+      {/* Pressure is 4 digits — smaller number + shrink-0 unit so "hPa" never
+          gets clipped to "hP" when this card sits in a narrow 2-up row. */}
       <div className="mt-3 flex items-end gap-2">
-        <GaugeIcon className="mb-1 size-6 text-brand" strokeWidth={1.75} />
-        <span className="tnum text-4xl font-semibold text-ink">{fmtNum(Math.round(p), tag)}</span>
-        <span className="mb-1 text-lg text-ink-soft">hPa</span>
+        <GaugeIcon className="mb-1 size-6 shrink-0 text-brand" strokeWidth={1.75} />
+        <span className="tnum text-3xl font-semibold text-ink">{fmtNum(Math.round(p), tag)}</span>
+        <span className="mb-1 shrink-0 text-base text-ink-soft">hPa</span>
       </div>
       <div className="relative mt-3 h-2 rounded-full bg-gradient-to-r from-cold/70 via-brand/70 to-warn/70">
         <motion.div

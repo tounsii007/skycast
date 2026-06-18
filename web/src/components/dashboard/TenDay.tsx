@@ -93,13 +93,12 @@ export function TenDay() {
                   </div>
                 </div>
                 <AnimatedWeatherIcon code={d.weatherCode} isDay label={localizedCondition(d.weatherCode, code)} className="size-6" />
-                <span className="tnum flex items-center gap-0.5 text-xs text-brand">
-                  {d.precipitationProbability > 0 && (
-                    <>
-                      <Droplet className="size-2.5" />
-                      {fmtNum(d.precipitationProbability, tag)}%
-                    </>
-                  )}
+                {/* Precip probability — ALWAYS shown so the column is consistent
+                    (an empty cell read as a bug). Dimmed when low/zero, brand-
+                    coloured once it's worth noticing. */}
+                <span className={`tnum flex items-center gap-0.5 text-xs ${d.precipitationProbability >= 30 ? "text-brand" : "text-ink-dim"}`}>
+                  <Droplet className="size-2.5 shrink-0" />
+                  {fmtNum(d.precipitationProbability, tag)}%
                 </span>
                 <div className="flex items-center gap-2.5">
                   <span className="tnum w-7 text-end text-xs text-ink-dim">{fmtTemp(d.tempMin, units, true, tag)}</span>
@@ -140,7 +139,7 @@ export function TenDay() {
                       <div className="mb-2.5 text-xs font-medium text-ink-soft">
                         {localizedCondition(d.weatherCode, code)}
                       </div>
-                      <div className="grid grid-cols-3 gap-3 gap-y-3 text-xs">
+                      <div className="grid grid-cols-2 gap-3 gap-y-3 text-xs sm:grid-cols-3">
                         <Stat icon={Droplets} caption={`${d.precipitationSum.toFixed(1)} mm`} value={`${fmtNum(d.precipitationProbability, tag)}%`} />
                         <Stat icon={Wind} caption={t("m.wind")} value={`${fmtSpeed(d.windSpeedMax, units, tag)} ${spd}`} />
                         <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(d.uvIndexMax), tag)} />
@@ -165,8 +164,8 @@ function Stat({ icon: Icon, caption, value }: { icon: typeof Wind; caption: stri
     <div className="flex items-center gap-2">
       <Icon className="size-4 shrink-0 text-brand/80" />
       <div className="min-w-0">
-        <div className="tnum truncate font-semibold text-ink">{value}</div>
-        <div className="tnum truncate text-[10px] text-ink-dim">{caption}</div>
+        <div className="tnum font-semibold leading-tight text-ink">{value}</div>
+        <div className="tnum text-[10px] leading-tight text-ink-dim [overflow-wrap:anywhere]">{caption}</div>
       </div>
     </div>
   );
