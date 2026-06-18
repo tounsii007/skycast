@@ -4,11 +4,15 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { AppShell } from "@/components/shell/AppShell";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  // Resolves all relative metadata URLs (OG/Twitter images, canonical) against
+  // the canonical origin so social/SEO tags emit absolute URLs in every env.
+  metadataBase: new URL(SITE_URL),
   // Per-page titles (where set) render as "<Page> — SkyCast"; the home/default
   // keeps the full marketing title.
   title: {
