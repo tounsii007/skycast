@@ -218,7 +218,7 @@ export function StatsChart() {
                   const h = heights[i];
                   return (
                     <g key={i}>
-                      <rect x={x(i) - bw / 2} y={padY + innerH - h} width={bw} height={h} rx="3" fill="url(#pbar)" />
+                      <rect x={x(i) - bw / 2} y={padY + innerH - h} width={bw} height={h} rx="3" fill={v >= 50 ? ACCENTS.warn : "url(#pbar)"} />
                       {labelled(i) && (
                         <text x={x(i)} y={padY + innerH - h - 4} textAnchor="middle" fontSize="9" fill={BRAND}>{fmtNum(v, tag)}%</text>
                       )}

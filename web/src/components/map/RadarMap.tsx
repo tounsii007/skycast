@@ -589,7 +589,7 @@ export function RadarMap() {
           <button
             onClick={closeInspect}
             aria-label={t("act.close")}
-            className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg text-ink-dim transition hover:bg-white/10 hover:text-ink"
+            className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg bg-white/5 text-ink-dim transition hover:bg-white/10 hover:text-ink active:scale-95"
           >
             <X className="size-4" />
           </button>
@@ -597,7 +597,7 @@ export function RadarMap() {
       )}
 
       {/* Layer switcher */}
-      <div className="pointer-events-auto absolute start-4 top-4 z-10 flex flex-col gap-1 rounded-2xl glass p-1.5">
+      <div className="pointer-events-auto absolute start-4 top-4 z-10 flex flex-col gap-1 rounded-2xl glass-strong p-1.5">
         {LAYERS.map((l) => (
           <button
             key={l.key}
@@ -659,7 +659,7 @@ export function RadarMap() {
           onClick={() => mapRef.current?.zoomIn({ duration: 300 })}
           aria-label={t("map.zoomIn")}
           title={t("map.zoomIn")}
-          className="grid size-10 place-items-center rounded-2xl glass text-ink-soft transition hover:text-ink active:scale-95"
+          className="grid size-10 place-items-center rounded-2xl glass text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95"
         >
           <Plus className="size-5" />
         </button>
@@ -667,7 +667,7 @@ export function RadarMap() {
           onClick={() => mapRef.current?.zoomOut({ duration: 300 })}
           aria-label={t("map.zoomOut")}
           title={t("map.zoomOut")}
-          className="grid size-10 place-items-center rounded-2xl glass text-ink-soft transition hover:text-ink active:scale-95"
+          className="grid size-10 place-items-center rounded-2xl glass text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95"
         >
           <Minus className="size-5" />
         </button>
@@ -676,7 +676,7 @@ export function RadarMap() {
       {/* Radar timeline */}
       {layer === "precip" && rv && rv.radar.length > 0 && (
         <div className="absolute inset-x-4 bottom-4 z-10 flex items-center gap-3 rounded-2xl glass-strong px-3 py-2.5">
-          <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand">
+          <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} title={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand active:scale-95">
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
           </button>
           <div className="min-w-0 flex-1">

@@ -216,7 +216,7 @@ const MessageBubble = memo(function MessageBubble({
             type="button"
             aria-label={labels.copy}
             onClick={() => onCopy(m.id, m.text)}
-            className="absolute -top-2.5 end-1 grid size-6 place-items-center rounded-lg bg-bg-soft/90 text-ink-dim opacity-0 shadow-lg transition hover:text-ink focus-visible:opacity-100 group-hover:opacity-100"
+            className="absolute -top-2.5 end-1 z-10 grid size-6 place-items-center rounded-lg bg-bg-soft/90 text-ink-dim shadow-lg transition hover:text-ink focus-visible:opacity-100 group-hover:opacity-100 md:opacity-0"
           >
             {copied ? <Check className="size-3.5 text-good" /> : <Copy className="size-3.5" />}
           </button>

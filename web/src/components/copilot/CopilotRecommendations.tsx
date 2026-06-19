@@ -199,11 +199,11 @@ function RecGroup({ title, recs, accent }: { title: string; recs: Recommendation
       </div>
       <div className="mt-3 flex flex-col gap-2">
         {recs.map((r, i) => (
-          <div key={i} className="inset-surface flex gap-3 rounded-2xl p-3">
+          <div key={i} className="inset-surface flex items-start gap-2.5 rounded-xl p-2.5">
             <span className="text-lg leading-none">{r.icon}</span>
             <div className="min-w-0">
-              <div className="text-sm font-medium text-ink">{r.title}</div>
-              <div className="text-xs leading-relaxed text-ink-dim">{r.detail}</div>
+              <div className="text-sm font-semibold text-ink">{r.title}</div>
+              <div className="text-xs leading-snug text-ink-dim">{r.detail}</div>
             </div>
           </div>
         ))}

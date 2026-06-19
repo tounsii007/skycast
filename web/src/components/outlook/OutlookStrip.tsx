@@ -109,6 +109,11 @@ export function OutlookStrip({
               className="size-11"
             />
 
+            {/* Spell the condition out under the icon — icon-only was ambiguous. */}
+            <span className="max-w-full truncate text-[11px] font-medium text-ink-soft">
+              {localizedCondition(d.weatherCode, code)}
+            </span>
+
             {/* Refined hi/lo: the two values flank a slim cool→warm range bar so
                 the day's spread reads at a glance. Values use .tnum so a ticking
                 figure never shifts width. */}
@@ -119,7 +124,7 @@ export function OutlookStrip({
               <span
                 className="h-1.5 flex-1 rounded-full ring-1 ring-white/10"
                 style={{
-                  background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})`,
+                  background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor((d.tempMin + d.tempMax) / 2)} 50%, ${tempColor(d.tempMax)})`,
                 }}
                 aria-hidden
               />
