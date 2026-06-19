@@ -16,11 +16,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { useDestinationBriefs } from "@/lib/hooks";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { fmtTemp } from "@/lib/units";
 import { cn } from "@/lib/cn";
 import { Flag } from "@/components/ui/Flag";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import type { GeoPlace } from "@/lib/types";
+import type { Destination } from "@/lib/travel-data";
 
 const NAV = [
   { href: "/", key: "nav.overview", icon: LayoutDashboard },
@@ -34,14 +37,33 @@ const NAV = [
 
 export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const pathname = usePathname();
-  const { place, recents, favorites, setPlace, toggleFavorite, isFavorite } = useLocation();
-  const { t, code } = useLocale();
+  const { place, recents, favorites, setPlace, toggleFavorite, isFavorite, units } = useLocation();
+  const { t, code, tag } = useLocale();
 
-  // A single clickable place row: flag + localized name/country, plus a star on
-  // the right that toggles favorite WITHOUT navigating (stopPropagation). Shared
-  // by both the Favoriten and the Verlauf (history) lists.
+  // Live current temperature beside each Favoriten / Verlauf row. The starred and
+  // recent places are fetched in ONE batched /api/briefs round-trip (cached and
+  // reused across pages, keyed by coordinate), so the sidebar costs a single
+  // upstream call no matter how many places are pinned. Empty list → no request
+  // (getBriefsForCoords short-circuits).
+  const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const tempDests: Destination[] = [];
+  const seenTemp = new Set<string>();
+  for (const c of [...favorites, ...recents]) {
+    const k = coordKey(c.latitude, c.longitude);
+    if (seenTemp.has(k)) continue;
+    seenTemp.add(k);
+    tempDests.push({ name: c.name, country: c.country, countryCode: c.countryCode, lat: c.latitude, lon: c.longitude });
+  }
+  const { data: briefData } = useDestinationBriefs(tempDests);
+  const tempByKey = new Map<string, number>();
+  for (const d of briefData) tempByKey.set(coordKey(d.dest.lat, d.dest.lon), d.brief.temperature);
+
+  // A single clickable place row: flag + localized name/country + live temp, plus
+  // a star on the right that toggles favorite WITHOUT navigating (stopPropagation).
+  // Shared by both the Favoriten and the Verlauf (history) lists.
   const PlaceRow = ({ c, keyHint }: { c: GeoPlace; keyHint: string }) => {
     const fav = isFavorite(c.id);
+    const temp = tempByKey.get(coordKey(c.latitude, c.longitude));
     return (
       <div
         key={keyHint}
@@ -61,6 +83,11 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
             <span className="block truncate text-sm font-medium text-ink">{localizedCity(c.name, code)}</span>
             <span className="block truncate text-xs text-ink-dim on-glass">{localizedCountry(c.countryCode, code, c.country)}</span>
           </span>
+          {temp != null && (
+            <span className="tnum shrink-0 text-sm font-semibold text-ink-soft">
+              {fmtTemp(temp, units, true, tag)}
+            </span>
+          )}
         </button>
         <FavoriteStar
           active={fav}
