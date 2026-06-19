@@ -29,8 +29,12 @@ export default function DashboardPage() {
         <HourlyStrip />
         {/* TenDay + the metric stack sit side-by-side on small/large screens but
             STACK at `lg`, where the main column is narrower (3-col with the nav),
-            so the gauge metric cards keep a comfortable width instead of cramping. */}
-        <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            so the gauge metric cards keep a comfortable width instead of cramping.
+            `items-start`: when one column is shorter (the 15-day list has fewer
+            rows than the metric stack — and far fewer on the MET Norway fallback,
+            which forecasts ~10 days, not 15) it sizes to its content instead of
+            stretching to the taller column and showing a tall empty card tail. */}
+        <div className="grid items-start gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <TenDay />
           <div className="grid content-start gap-3 sm:gap-4">
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
