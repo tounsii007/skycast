@@ -47,7 +47,7 @@ export function TenDay() {
   };
 
   return (
-    <GlassCard>
+    <GlassCard edge="ring">
       <div className="flex items-center justify-between">
         <CardLabel>{t("sec.fifteenDay")}</CardLabel>
         <span className="tnum text-xs text-ink-dim">

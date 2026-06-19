@@ -67,7 +67,7 @@ export function AlertsCard() {
 
   if (alerts.length === 0) {
     return (
-      <GlassCard className="flex h-full flex-col">
+      <GlassCard edge="breathe" className="group flex h-full flex-col">
         <CardLabel>{t("sec.severe")}</CardLabel>
         {/* Assertive live region — speaks if a warning clears while focus is
             elsewhere; empty text in the all-clear steady state stays silent. */}
@@ -86,7 +86,9 @@ export function AlertsCard() {
   const top = alerts[0];
   return (
     <GlassCard
-      className="flex h-full flex-col"
+      edge="spin"
+      edgeColor={severityColor[top.severity]}
+      className="group flex h-full flex-col"
       style={{ borderColor: `${severityColor[top.severity]}55` } as React.CSSProperties}
     >
       {/* Labelled landmark wrapping the alert content (GlassCard renders a plain

@@ -74,7 +74,7 @@ export function CurrentHero() {
   ];
 
   return (
-    <GlassCard strong className="overflow-hidden" padded={false}>
+    <GlassCard strong edge="aurora" className="overflow-hidden" padded={false}>
       <div className="relative p-5 sm:p-7">
         <motion.div
           initial={{ y: 10 }}

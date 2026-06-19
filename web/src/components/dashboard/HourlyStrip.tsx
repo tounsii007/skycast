@@ -35,7 +35,7 @@ export function HourlyStrip() {
     : "";
 
   return (
-    <GlassCard>
+    <GlassCard edge="ring">
       <CardLabel>{t("sec.hourly")}</CardLabel>
       {/* Labelled group: the hour chips are honest aria-pressed toggle buttons
           (each re-renders the ONE shared detail panel below, no per-hour

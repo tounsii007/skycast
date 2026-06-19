@@ -91,7 +91,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
 
   return (
     <div className="grid content-start gap-4">
-      <GlassCard className="flex flex-col items-center">
+      <GlassCard edge="breathe" edgeColor={scoreColor} className="group flex flex-col items-center">
         <CardLabel>{t("cop.outdoor")}</CardLabel>
         <div className="mt-2">
           <Gauge value={score} max={100} color={scoreColor} label={`${score}`} sublabel={t("cop.outOf100")} />
@@ -145,7 +145,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
       </GlassCard>
 
       {showSun && sunValid && day0 && (
-        <GlassCard>
+        <GlassCard edge="ring">
           <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset").toLowerCase()}</CardLabel>
           <div
             className="relative mt-4 h-2 rounded-full"
@@ -192,7 +192,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
 
 function RecGroup({ title, recs, accent }: { title: string; recs: Recommendation[]; accent?: string }) {
   return (
-    <GlassCard>
+    <GlassCard edge="breathe" edgeColor={accent} className="group">
       <div className="flex items-center gap-2">
         {accent && <span className="h-3.5 w-1 rounded-full" style={{ background: accent }} />}
         <CardLabel>{title}</CardLabel>

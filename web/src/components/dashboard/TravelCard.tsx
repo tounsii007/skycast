@@ -109,7 +109,7 @@ export function TravelCard() {
   ];
 
   return (
-    <GlassCard className="flex h-full flex-col">
+    <GlassCard edge="breathe" className="group flex h-full flex-col">
       <div className="flex items-center justify-between">
         <CardLabel>{t("sec.bestToday")}</CardLabel>
         <Plane className="size-4 text-brand" />
