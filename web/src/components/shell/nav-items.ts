@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import {
   Globe2,
+  History,
   LayoutDashboard,
   LineChart,
   MapPinned,
@@ -39,6 +40,7 @@ export const PRO_NAV: NavItem[] = [
   { href: "/history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart },
   { href: "/flugwetter", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff },
   { href: "/severe", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren },
+  { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History },
 ];
 
 /** True when the current path belongs to a nav item (exact for "/", prefix else). */

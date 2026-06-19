@@ -5,6 +5,7 @@ import { getAirQuality, getBriefsForCoords, getForecast, type CurrentBrief } fro
 import { getHistory, type History } from "./history";
 import { getFlugwetter, type Flugwetter } from "./flugwetter";
 import { getSevere, type Severe } from "./severe";
+import { getClimate, type Climate } from "./climate";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
 
@@ -409,6 +410,46 @@ export function useSevere(lat: number, lon: number): SevereResult {
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load severe weather" });
+      });
+    return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [memKey, nonce]);
+
+  const retry = useCallback(() => {
+    memCache.delete(memKey);
+    setNonce((n) => n + 1);
+  }, [memKey]);
+  return { ...state, retry };
+}
+
+export type ClimateResult = AsyncState<Climate> & { retry: () => void };
+
+/** Load the Historische Wetterdaten (climate) brief for a coordinate + reference
+ *  year. Per-(coord+year) TTL cache (namespaced `climate:`), AbortController,
+ *  retry. The multi-decade ERA5 pulls are heavy; the route hard-caches (24 h) and
+ *  stale-serves, and the trend pull degrades to null on a throttle. */
+export function useClimate(lat: number, lon: number, refYear: number): ClimateResult {
+  const [state, setState] = useState<AsyncState<Climate>>({ data: null, loading: true, error: null });
+  const [nonce, setNonce] = useState(0);
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const memKey = `climate:${key}:${refYear}`;
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const cached = memGet<Climate>(memKey);
+    if (cached) {
+      setState({ data: cached, loading: false, error: null });
+      return () => ctrl.abort();
+    }
+    setState((s) => ({ ...s, loading: true, error: null }));
+    getClimate(lat, lon, refYear, ctrl.signal)
+      .then((data) => {
+        memSet(memKey, data);
+        setState({ data, loading: false, error: null });
+      })
+      .catch((e: unknown) => {
+        if (ctrl.signal.aborted) return;
+        setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load climate data" });
       });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps

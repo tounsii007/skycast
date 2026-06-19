@@ -12,6 +12,8 @@ export const OM = {
   geocode: "https://geocoding-api.open-meteo.com/v1/search",
   air: "https://air-quality-api.open-meteo.com/v1/air-quality",
   marine: "https://marine-api.open-meteo.com/v1/marine",
+  // ERA5 reanalysis archive (1940→, ~5-day latency) for the /climate view.
+  archive: "https://archive-api.open-meteo.com/v1/archive",
 } as const;
 
 export const REVGEO = "https://api.bigdatacloud.net/data/reverse-geocode-client";
@@ -28,6 +30,7 @@ const OM_CUSTOMER_HOST: Record<string, string> = {
   "air-quality-api.open-meteo.com": "customer-air-quality-api.open-meteo.com",
   "marine-api.open-meteo.com": "customer-marine-api.open-meteo.com",
   "geocoding-api.open-meteo.com": "customer-geocoding-api.open-meteo.com",
+  "archive-api.open-meteo.com": "customer-archive-api.open-meteo.com",
 };
 
 /** If an Open-Meteo key is configured, rewrite an Open-Meteo data URL to the

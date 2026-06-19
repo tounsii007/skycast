@@ -1,0 +1,345 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp } from "lucide-react";
+import { useLocation } from "@/lib/location-context";
+import { useLocale } from "@/lib/i18n";
+import { useClimate } from "@/lib/hooks";
+import type { Climate, ClimateRecord, PercentileClass } from "@/lib/climate";
+import { fmtNum, fmtTemp, tempColor } from "@/lib/units";
+import { ACCENTS } from "@/lib/colors";
+import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Sparkline } from "@/components/ui/Sparkline";
+import { HeatStrip } from "@/components/ui/HeatStrip";
+import { BarSeries } from "@/components/ui/BarSeries";
+import { CountUp } from "@/components/ui/CountUp";
+import { Segmented } from "@/components/ui/Segmented";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { ErrorState } from "@/components/ui/ErrorState";
+
+type T = (k: string) => string;
+const WARM = ACCENTS.hot;
+const COLD = ACCENTS.cold;
+const n0 = (v: number, tag: string) => fmtNum(Math.round(v) + 0, tag);
+
+const CLASS_COLOR: Record<PercentileClass, string> = {
+  muchAbove: ACCENTS.bad,
+  above: ACCENTS.warn,
+  near: ACCENTS.good,
+  below: ACCENTS.cold,
+};
+
+// The reference years offered (current year back five) — computed once at mount.
+function recentYears(): number[] {
+  const y = new Date().getUTCFullYear();
+  return [y, y - 1, y - 2, y - 3, y - 4, y - 5];
+}
+
+export function ClimateView() {
+  const { place, units } = useLocation();
+  const { t, tag } = useLocale();
+  const years = useMemo(() => recentYears(), []);
+  const [refYear, setRefYear] = useState(() => years[0]);
+  const { data: c, loading, error, retry } = useClimate(place.latitude, place.longitude, refYear);
+
+  const monthLabels = useMemo(
+    () => Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(tag, { month: "narrow", timeZone: "UTC" }).format(new Date(Date.UTC(2001, m, 1)))),
+    [tag],
+  );
+
+  const header = (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <span className="rounded-xl inset-surface px-3 py-1.5 text-[11px] font-medium text-ink-dim">
+        {t("clim.source")} · {c?.baseline ?? "1991–2020"}
+        {c && c.refYear === years[0] && c.refYearDays < 360 ? ` · ${t("clim.ytd").replace("{n}", fmtNum(c.refYearDays, tag))}` : ""}
+      </span>
+      <Segmented
+        ariaLabel={t("clim.refYear")}
+        value={String(refYear)}
+        onChange={(v) => setRefYear(Number(v))}
+        items={years.map((y) => ({ key: String(y), label: fmtNum(y, tag, { useGrouping: false }) }))}
+      />
+    </div>
+  );
+
+  if (loading) {
+    return (
+      <div>
+        {header}
+        <Skeleton className="h-40 rounded-3xl glass" />
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <Skeleton className="h-64 rounded-3xl glass" />
+          <Skeleton className="h-64 rounded-3xl glass" />
+        </div>
+      </div>
+    );
+  }
+  if (error || !c) {
+    return (
+      <div>
+        {header}
+        <ErrorState onRetry={retry} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      {header}
+
+      <AnomalyHero c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} />
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <Normals c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} />
+        <Trend c={c} units={units} t={t} tag={tag} />
+      </div>
+
+      <DegreeDays c={c} t={t} tag={tag} />
+
+      <ThresholdDays c={c} t={t} tag={tag} />
+
+      <Records c={c} units={units} t={t} tag={tag} />
+
+      <div className="flex items-start gap-2 rounded-2xl border border-sky-400/20 bg-sky-400/[0.06] px-4 py-3 text-xs text-ink-soft">
+        <Info className="mt-0.5 size-4 shrink-0 text-sky-300/90" aria-hidden="true" />
+        <span>{t("clim.disclaimer")}</span>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------- anomaly hero ------------------------------ */
+
+function AnomalyHero({ c, units, t, tag, monthLabels }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[] }) {
+  const reduce = useReducedMotion();
+  const anomDisp = units === "imperial" ? c.annualAnomaly * 1.8 : c.annualAnomaly;
+  const color = c.annualAnomaly >= 0 ? WARM : COLD;
+  // Diverging signed anomaly bars around a zero line.
+  const present = c.monthlyAnomaly.filter((v): v is number => v != null);
+  const maxAbs = Math.max(1, ...present.map((v) => Math.abs(v)));
+  return (
+    <GlassCard edge="spotlight" edgeColor={color}>
+      <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[180px_1fr]">
+        <div>
+          <CardLabel>{t("clim.anomaly")} {fmtNum(c.refYear, tag, { useGrouping: false })}</CardLabel>
+          <div className="tnum mt-1 text-4xl font-bold leading-none" style={{ color }}>
+            {c.annualAnomaly >= 0 ? "+" : ""}
+            <CountUp value={anomDisp} format={(v) => fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} />°
+          </div>
+          <div className="mt-1.5 text-xs font-medium" style={{ color: CLASS_COLOR[c.anomalyClass] }}>
+            {t(`clim.${c.anomalyClass}`)} · {t("clim.vsNormal")}
+          </div>
+        </div>
+        <div>
+          <div className="flex h-24 items-center gap-px sm:h-28">
+            {c.monthlyAnomaly.map((v, m) => {
+              const val = v ?? 0;
+              const frac = Math.min(1, Math.abs(val) / maxAbs);
+              const up = val >= 0;
+              return (
+                <div key={m} className="flex h-full flex-1 flex-col justify-center" title={`${monthLabels[m]} ${v == null ? "—" : (val >= 0 ? "+" : "") + fmtNum(Math.round(val * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°"}`}>
+                  <div className="flex h-1/2 items-end">
+                    {up && v != null && (
+                      <motion.div className="w-full rounded-t-sm" style={{ background: WARM }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: 0.5, delay: m * 0.02 }} />
+                    )}
+                  </div>
+                  <div className="h-px bg-white/15" />
+                  <div className="flex h-1/2 items-start">
+                    {!up && v != null && (
+                      <motion.div className="w-full rounded-b-sm" style={{ background: COLD }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: 0.5, delay: m * 0.02 }} />
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-1 flex text-[9px] text-ink-dim">
+            {monthLabels.map((l, m) => (
+              <span key={m} className="flex-1 text-center">{l}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </GlassCard>
+  );
+}
+
+/* --------------------------------- normals --------------------------------- */
+
+function Normals({ c, units, t, tag, monthLabels }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[] }) {
+  const temps = c.monthlyTempNormal.map((v) => v ?? 0);
+  const precip = c.monthlyPrecipNormal.map((v) => v ?? 0);
+  return (
+    <GlassCard edge="ring">
+      <CardLabel>{t("clim.normals")} · {c.baseline}</CardLabel>
+      <div className="mt-3">
+        <div className="mb-1 text-[11px] text-ink-dim">{t("hist.temperature")}</div>
+        <HeatStrip
+          values={temps}
+          colorFor={tempColor}
+          times={monthLabels}
+          height={28}
+          tickEvery={1}
+          tickLabel={(i) => monthLabels[i]}
+          formatValue={(v) => fmtTemp(v, units, true, tag)}
+        />
+      </div>
+      <div className="mt-4">
+        <div className="mb-1 text-[11px] text-ink-dim">{t("hist.precip")} · mm</div>
+        <BarSeries
+          values={precip}
+          color={(v) => (v < 40 ? ACCENTS.cold : v < 80 ? ACCENTS.info : ACCENTS.teal)}
+          times={monthLabels}
+          height={56}
+          tickEvery={1}
+          tickLabel={(i) => monthLabels[i]}
+          formatValue={(v) => `${n0(v, tag)} mm`}
+        />
+      </div>
+    </GlassCard>
+  );
+}
+
+/* ---------------------------------- trend ---------------------------------- */
+
+function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string }) {
+  const tr = c.trend;
+  const slopeDisp = tr ? (units === "imperial" ? tr.slopePerDecade * 1.8 : tr.slopePerDecade) : 0;
+  return (
+    <GlassCard edge="aurora" edgeColor={tr && tr.slopePerDecade >= 0 ? WARM : COLD}>
+      <CardLabel>{t("clim.trend")}</CardLabel>
+      {tr ? (
+        <>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="tnum text-3xl font-bold leading-none" style={{ color: tr.slopePerDecade >= 0 ? WARM : COLD }}>
+              {tr.slopePerDecade >= 0 ? "+" : ""}{fmtNum(Math.round(slopeDisp * 100) / 100, tag, { maximumFractionDigits: 2 })}°
+            </span>
+            <span className="text-xs text-ink-dim">{t("clim.perDecade")}</span>
+          </div>
+          <div className="tnum mt-0.5 text-[11px] text-ink-dim">
+            {t("clim.totalChange")} {tr.totalChange >= 0 ? "+" : ""}{fmtNum(Math.round((units === "imperial" ? tr.totalChange * 1.8 : tr.totalChange) * 10) / 10, tag, { maximumFractionDigits: 1 })}° · {fmtNum(tr.firstYear, tag, { useGrouping: false })}–{fmtNum(tr.lastYear, tag, { useGrouping: false })} · R²&nbsp;{fmtNum(tr.r2, tag, { maximumFractionDigits: 2 })}
+          </div>
+          <div className="mt-3">
+            <Sparkline
+              values={tr.annualMeans.map((a) => (units === "imperial" ? a.value * 1.8 + 32 : a.value))}
+              times={tr.annualMeans.map((a) => String(a.year))}
+              color={tr.slopePerDecade >= 0 ? WARM : COLD}
+              height={96}
+              interactive
+              baseline
+              formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })}°`}
+            />
+          </div>
+        </>
+      ) : (
+        <p className="mt-4 text-sm text-ink-dim">{t("clim.trendNa")}</p>
+      )}
+    </GlassCard>
+  );
+}
+
+/* -------------------------------- degree days ------------------------------ */
+
+function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
+  const rows: Array<{ key: string; icon: typeof Flame; color: string; year: number; normal: number }> = [
+    { key: "hdd", icon: Flame, color: ACCENTS.warn, year: c.degreeDaysYear.hdd, normal: c.degreeDaysNormal.hdd },
+    { key: "cdd", icon: Sun, color: ACCENTS.info, year: c.degreeDaysYear.cdd, normal: c.degreeDaysNormal.cdd },
+    { key: "gdd", icon: TrendingUp, color: ACCENTS.good, year: c.degreeDaysYear.gdd, normal: c.degreeDaysNormal.gdd },
+  ];
+  return (
+    <div>
+      <CardLabel as="h2" className="mb-3 text-[11px]">{t("clim.degreeDays")}</CardLabel>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {rows.map((r) => {
+          const Icon = r.icon;
+          const delta = r.year - r.normal;
+          return (
+            <GlassCard key={r.key} padded={false} className="p-3.5">
+              <div className="flex items-center gap-2">
+                <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${r.color}1f`, color: r.color }}>
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                <span className="truncate text-[11px] font-medium text-ink-dim">{t(`clim.${r.key}`)}</span>
+              </div>
+              <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">
+                <CountUp value={r.year} format={(v) => fmtNum(Math.round(v), tag)} />
+              </div>
+              <div className="tnum mt-1 truncate text-[11px] text-ink-dim">
+                {t("clim.normalShort")} {fmtNum(r.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
+              </div>
+            </GlassCard>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------- threshold days ---------------------------- */
+
+function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
+  const items: Array<{ key: string; icon: typeof Flame; color: string; year: number; normal: number }> = [
+    { key: "frost", icon: Snowflake, color: COLD, year: c.thresholdYear.frost, normal: c.thresholdNormal.frost },
+    { key: "ice", icon: Snowflake, color: ACCENTS.info, year: c.thresholdYear.ice, normal: c.thresholdNormal.ice },
+    { key: "summer", icon: Sun, color: ACCENTS.mod, year: c.thresholdYear.summer, normal: c.thresholdNormal.summer },
+    { key: "hot", icon: Flame, color: WARM, year: c.thresholdYear.hot, normal: c.thresholdNormal.hot },
+    { key: "tropical", icon: ThermometerSun, color: ACCENTS.bad, year: c.thresholdYear.tropicalNights, normal: c.thresholdNormal.tropicalNights },
+  ];
+  return (
+    <div>
+      <CardLabel as="h2" className="mb-3 text-[11px]">{t("clim.thresholdDays")}</CardLabel>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {items.map((it) => {
+          const Icon = it.icon;
+          const delta = it.year - it.normal;
+          return (
+            <GlassCard key={it.key} padded={false} className="p-3.5">
+              <div className="flex items-center gap-1.5">
+                <Icon className="size-3.5 shrink-0" style={{ color: it.color }} aria-hidden="true" />
+                <span className="truncate text-[11px] font-medium text-ink-dim">{t(`clim.${it.key}`)}</span>
+              </div>
+              <div className="tnum mt-1.5 text-xl font-semibold leading-none text-ink">
+                <CountUp value={it.year} format={(v) => fmtNum(Math.round(v), tag)} />
+              </div>
+              <div className="tnum mt-0.5 truncate text-[10px]" style={{ color: Math.abs(delta) >= 1 ? (delta > 0 ? WARM : COLD) : "var(--color-ink-dim,#94a8d6)" }}>
+                {t("clim.normalShort")} {fmtNum(it.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
+              </div>
+            </GlassCard>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* --------------------------------- records --------------------------------- */
+
+function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string }) {
+  const fmtDate = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const tiles: Array<{ key: string; icon: typeof Flame; color: string; rec: ClimateRecord | null; val: string }> = [
+    { key: "hist.warmest", icon: Flame, color: WARM, rec: c.warmest, val: c.warmest ? fmtTemp(c.warmest.value, units, true, tag) : "—" },
+    { key: "hist.coldest", icon: Snowflake, color: COLD, rec: c.coldest, val: c.coldest ? fmtTemp(c.coldest.value, units, true, tag) : "—" },
+    { key: "hist.wettest", icon: Droplets, color: ACCENTS.info, rec: c.wettest, val: c.wettest ? `${fmtNum(Math.round(c.wettest.value * 10) / 10, tag, { maximumFractionDigits: 1 })} mm` : "—" },
+  ];
+  return (
+    <GlassCard edge="spin" edgeColor={WARM}>
+      <CardLabel>{t("clim.records")} · {t("clim.recordsSince")}</CardLabel>
+      <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        {tiles.map((tile) => {
+          const Icon = tile.icon;
+          return (
+            <div key={tile.key} className="rounded-2xl inset-surface p-3">
+              <div className="flex items-center gap-1.5">
+                <Icon className="size-3.5 shrink-0" style={{ color: tile.color }} aria-hidden="true" />
+                <span className="truncate text-[11px] font-medium text-ink-dim">{t(tile.key)}</span>
+              </div>
+              <div className="tnum mt-1 text-lg font-semibold text-ink">{tile.val}</div>
+              <div className="truncate text-[10px] text-ink-dim">{tile.rec ? fmtDate(tile.rec.date) : "—"}</div>
+            </div>
+          );
+        })}
+      </div>
+    </GlassCard>
+  );
+}

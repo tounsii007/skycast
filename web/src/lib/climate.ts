@@ -1,0 +1,379 @@
+// Historische Wetterdaten (/climate) — the pure, unit-tested climatology core:
+// WMO-method climate normals (1991-2020), anomalies + percentile class, records,
+// heating/cooling/growing degree-days, ETCCDI threshold-day counts, and an
+// ordinary-least-squares decadal temperature trend — plus the mapper + multi-fetch
+// loader over the keyless ERA5 archive (archive-api.open-meteo.com, ~5-day latency).
+//
+// Distinct from the 14-30 day Rückblick (/history): this works on the multi-decade
+// archive and frames everything against a fixed 1991-2020 baseline (CLINO).
+import { num } from "./skycast-api";
+import type { ArchiveResponse, ClimateSet } from "./climate-fields";
+
+/* ------------------------------ pure helpers ------------------------------- */
+
+const monthOf = (iso: string) => Number(iso.slice(5, 7)) - 1; // 0..11
+const yearOf = (iso: string) => Number(iso.slice(0, 4));
+const round1 = (v: number) => Math.round(v * 10) / 10;
+
+/** Mean of a numeric array (0 for empty). */
+function mean(a: number[]): number {
+  return a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+}
+
+/** Linear-interpolated quantile (type-7) of an already-SORTED ascending array. */
+export function quantile(sorted: number[], q: number): number {
+  if (!sorted.length) return 0;
+  if (sorted.length === 1) return sorted[0];
+  const pos = (sorted.length - 1) * Math.max(0, Math.min(1, q));
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+}
+
+export type PercentileClass = "muchAbove" | "above" | "near" | "below";
+
+/** Classify a value against a baseline sample: >p90 muchAbove, >p66.6 above,
+ *  ≥p33.3 near, else below (Copernicus/WMO tercile+90th thresholds). */
+export function percentileClass(value: number, baseline: number[]): PercentileClass {
+  if (baseline.length < 3) return "near";
+  const s = [...baseline].sort((a, b) => a - b);
+  if (value > quantile(s, 0.9)) return "muchAbove";
+  if (value > quantile(s, 0.666)) return "above";
+  if (value >= quantile(s, 0.333)) return "near";
+  return "below";
+}
+
+/** Per-calendar-month mean of `values` over the date range; null for a month with
+ *  no data (so an incomplete baseline shows a gap rather than a wrong 0). */
+export function monthlyMeans(dates: string[], values: Array<number | null>): Array<number | null> {
+  const buckets: number[][] = Array.from({ length: 12 }, () => []);
+  for (let i = 0; i < dates.length; i++) {
+    const v = values[i];
+    if (v == null || !Number.isFinite(Number(v))) continue;
+    buckets[monthOf(dates[i])].push(Number(v));
+  }
+  return buckets.map((b) => (b.length ? round1(mean(b)) : null));
+}
+
+/** Per-calendar-month TOTAL precipitation normal = (sum over the window) / #years. */
+export function monthlyPrecipNormal(dates: string[], precip: Array<number | null>): Array<number | null> {
+  const sums = Array.from({ length: 12 }, () => 0);
+  const present = Array.from({ length: 12 }, () => false);
+  const years = new Set<number>();
+  for (let i = 0; i < dates.length; i++) {
+    const v = precip[i];
+    years.add(yearOf(dates[i]));
+    if (v == null || !Number.isFinite(Number(v))) continue;
+    sums[monthOf(dates[i])] += Number(v);
+    present[monthOf(dates[i])] = true;
+  }
+  const ny = Math.max(1, years.size);
+  return sums.map((s, m) => (present[m] ? round1(s / ny) : null));
+}
+
+export interface DegreeDays {
+  hdd: number; // heating degree days, base 18
+  cdd: number; // cooling degree days, base 18
+  gdd: number; // growing degree days, base 10
+}
+
+/** Degree-day integrals over a daily series. HDD=Σmax(18−Tmean,0),
+ *  CDD=Σmax(Tmean−18,0), GDD=Σmax((Tmax+Tmin)/2−10,0). */
+export function degreeDays(means: number[], maxes: number[], mins: number[]): DegreeDays {
+  let hdd = 0;
+  let cdd = 0;
+  let gdd = 0;
+  for (let i = 0; i < means.length; i++) {
+    hdd += Math.max(0, 18 - means[i]);
+    cdd += Math.max(0, means[i] - 18);
+  }
+  for (let i = 0; i < maxes.length; i++) gdd += Math.max(0, (maxes[i] + mins[i]) / 2 - 10);
+  return { hdd: Math.round(hdd), cdd: Math.round(cdd), gdd: Math.round(gdd) };
+}
+
+export interface ThresholdDays {
+  frost: number; // Tmin < 0
+  ice: number; // Tmax < 0
+  summer: number; // Tmax ≥ 25
+  hot: number; // Tmax ≥ 30
+  tropicalNights: number; // Tmin ≥ 20
+}
+
+/** ETCCDI/DWD threshold-day counts. */
+export function thresholdDays(maxes: number[], mins: number[]): ThresholdDays {
+  const out: ThresholdDays = { frost: 0, ice: 0, summer: 0, hot: 0, tropicalNights: 0 };
+  for (const t of mins) {
+    if (t < 0) out.frost++;
+    if (t >= 20) out.tropicalNights++;
+  }
+  for (const t of maxes) {
+    if (t < 0) out.ice++;
+    if (t >= 25) out.summer++;
+    if (t >= 30) out.hot++;
+  }
+  return out;
+}
+
+export interface OlsTrend {
+  slopePerYear: number;
+  slopePerDecade: number;
+  intercept: number;
+  r2: number;
+  n: number;
+}
+
+/** Ordinary-least-squares trend of {x:year, y:value}. slopePerDecade = 10·b. */
+export function olsTrend(points: Array<{ x: number; y: number }>): OlsTrend {
+  const n = points.length;
+  if (n < 2) return { slopePerYear: 0, slopePerDecade: 0, intercept: n ? points[0].y : 0, r2: 0, n };
+  const xb = mean(points.map((p) => p.x));
+  const yb = mean(points.map((p) => p.y));
+  let sxy = 0;
+  let sxx = 0;
+  let syy = 0;
+  for (const p of points) {
+    sxy += (p.x - xb) * (p.y - yb);
+    sxx += (p.x - xb) ** 2;
+    syy += (p.y - yb) ** 2;
+  }
+  const b = sxx === 0 ? 0 : sxy / sxx;
+  const intercept = yb - b * xb;
+  const r2 = sxx === 0 || syy === 0 ? 0 : (sxy * sxy) / (sxx * syy);
+  return { slopePerYear: b, slopePerDecade: round1(b * 10), intercept, r2: Math.round(r2 * 100) / 100, n };
+}
+
+/** Per-calendar-year mean of a daily series, dropping years with <90% of days
+ *  present (so a partial first/last year never biases a trend). */
+export function annualMeans(dates: string[], values: Array<number | null>): Array<{ year: number; value: number }> {
+  const buckets = new Map<number, number[]>();
+  for (let i = 0; i < dates.length; i++) {
+    const v = values[i];
+    if (v == null || !Number.isFinite(Number(v))) continue;
+    const y = yearOf(dates[i]);
+    (buckets.get(y) ?? buckets.set(y, []).get(y)!).push(Number(v));
+  }
+  const out: Array<{ year: number; value: number }> = [];
+  for (const [year, vals] of [...buckets.entries()].sort((a, b) => a[0] - b[0])) {
+    if (vals.length >= 0.9 * 365) out.push({ year, value: round1(mean(vals)) });
+  }
+  return out;
+}
+
+export type Season = "DJF" | "MAM" | "JJA" | "SON";
+export function seasonOf(month: number): Season {
+  if (month === 11 || month <= 1) return "DJF";
+  if (month <= 4) return "MAM";
+  if (month <= 7) return "JJA";
+  return "SON";
+}
+
+/* -------------------------------- the mapper ------------------------------- */
+
+export interface ClimateRecord {
+  date: string;
+  value: number;
+}
+export interface ClimateTrend {
+  annualMeans: Array<{ year: number; value: number }>;
+  slopePerDecade: number; // °C / decade
+  r2: number;
+  totalChange: number; // °C across the record (slope × span)
+  firstYear: number;
+  lastYear: number;
+}
+
+export interface Climate {
+  latitude: number;
+  longitude: number;
+  timezone: string;
+  baseline: string; // "1991–2020"
+  refYear: number;
+  refYearDays: number; // N of days present for the reference year (partial-year guard)
+  monthlyTempNormal: Array<number | null>;
+  monthlyPrecipNormal: Array<number | null>;
+  monthlyTempThisYear: Array<number | null>;
+  monthlyAnomaly: Array<number | null>;
+  annualAnomaly: number; // refYear annual mean − baseline annual mean
+  anomalyClass: PercentileClass;
+  warmest: ClimateRecord | null;
+  coldest: ClimateRecord | null;
+  wettest: ClimateRecord | null;
+  degreeDaysYear: DegreeDays;
+  degreeDaysNormal: DegreeDays; // per-year average over the baseline
+  thresholdYear: ThresholdDays;
+  thresholdNormal: ThresholdDays; // per-year average over the baseline
+  trend: ClimateTrend | null; // null when the long pull failed/absent
+}
+
+const arr = (a: ArchiveResponse, k: string): Array<number | null> =>
+  ((a?.daily as unknown as Record<string, Array<number | null>> | undefined)?.[k]) ?? [];
+const nums = (a: Array<number | null>): number[] => a.map((x) => num(x)).filter((x) => Number.isFinite(x));
+
+/** argmax/argmin of values, returning the date + value. */
+function extreme(dates: string[], values: Array<number | null>, kind: "max" | "min"): ClimateRecord | null {
+  let best: ClimateRecord | null = null;
+  for (let i = 0; i < values.length; i++) {
+    const v = values[i];
+    if (v == null || !Number.isFinite(Number(v))) continue;
+    const nv = Number(v);
+    if (!best || (kind === "max" ? nv > best.value : nv < best.value)) best = { date: dates[i], value: round1(nv) };
+  }
+  return best;
+}
+
+/** Build the typed climate brief from the baseline (1991-2020), reference-year,
+ *  and optional long-trend archive responses. Tolerant of ragged/partial data. */
+export function mapClimate(
+  normalsRaw: ArchiveResponse,
+  yearRaw: ArchiveResponse,
+  trendRaw: ArchiveResponse | null,
+  refYear: number,
+): Climate {
+  const nDates = (normalsRaw?.daily?.time as string[] | undefined) ?? [];
+  const nMean = arr(normalsRaw, "temperature_2m_mean");
+  const nMax = arr(normalsRaw, "temperature_2m_max");
+  const nMin = arr(normalsRaw, "temperature_2m_min");
+  const nPrecip = arr(normalsRaw, "precipitation_sum");
+
+  const yDates = (yearRaw?.daily?.time as string[] | undefined) ?? [];
+  const yMean = arr(yearRaw, "temperature_2m_mean");
+  const yMax = arr(yearRaw, "temperature_2m_max");
+  const yMin = arr(yearRaw, "temperature_2m_min");
+  const yPrecip = arr(yearRaw, "precipitation_sum");
+
+  const monthlyTempNormal = monthlyMeans(nDates, nMean);
+  const monthlyPrecipNorm = monthlyPrecipNormal(nDates, nPrecip);
+  const monthlyTempThisYear = monthlyMeans(yDates, yMean);
+  const monthlyAnomaly = monthlyTempThisYear.map((v, m) =>
+    v == null || monthlyTempNormal[m] == null ? null : round1(v - (monthlyTempNormal[m] as number)),
+  );
+
+  // LIKE-FOR-LIKE anomaly: compare the reference year's mean ONLY against the
+  // baseline restricted to the SAME calendar months that are present (so a
+  // year-to-date year is never compared to a full-year normal — the classic
+  // climatology footgun where Jan-Jun reads "below normal" just for being winter).
+  const presentMonths = new Set(yDates.map(monthOf));
+  const refYearMean = nums(yMean).length ? round1(mean(nums(yMean))) : 0;
+  const baseSamePeriod = new Map<number, number[]>();
+  for (let i = 0; i < nDates.length; i++) {
+    const v = nMean[i];
+    if (v == null || !Number.isFinite(Number(v)) || !presentMonths.has(monthOf(nDates[i]))) continue;
+    const y = yearOf(nDates[i]);
+    (baseSamePeriod.get(y) ?? baseSamePeriod.set(y, []).get(y)!).push(Number(v));
+  }
+  const baseSamePeriodMeans = [...baseSamePeriod.values()].filter((a) => a.length).map((a) => round1(mean(a)));
+  const baselineSamePeriodMean = baseSamePeriodMeans.length ? mean(baseSamePeriodMeans) : refYearMean;
+  const annualAnomaly = round1(refYearMean - baselineSamePeriodMean);
+  const anomalyClass = percentileClass(refYearMean, baseSamePeriodMeans);
+  const baseYears = Math.max(1, new Set(nDates.map(yearOf)).size);
+
+  // Records over the data we hold (baseline + reference year) — labelled "since 1991".
+  const recDates = [...nDates, ...yDates];
+  const warmest = extreme(recDates, [...nMax, ...yMax], "max");
+  const coldest = extreme(recDates, [...nMin, ...yMin], "min");
+  const wettest = extreme(recDates, [...nPrecip, ...yPrecip], "max");
+
+  // Degree days + threshold days: reference year vs the per-year baseline average.
+  const degreeDaysYear = degreeDays(nums(yMean), nums(yMax), nums(yMin));
+  const baseDD = degreeDays(nums(nMean), nums(nMax), nums(nMin));
+  const degreeDaysNormal: DegreeDays = {
+    hdd: Math.round(baseDD.hdd / baseYears),
+    cdd: Math.round(baseDD.cdd / baseYears),
+    gdd: Math.round(baseDD.gdd / baseYears),
+  };
+  const thresholdYear = thresholdDays(nums(yMax), nums(yMin));
+  const baseTd = thresholdDays(nums(nMax), nums(nMin));
+  const thresholdNormal: ThresholdDays = {
+    frost: Math.round(baseTd.frost / baseYears),
+    ice: Math.round(baseTd.ice / baseYears),
+    summer: Math.round(baseTd.summer / baseYears),
+    hot: Math.round(baseTd.hot / baseYears),
+    tropicalNights: Math.round(baseTd.tropicalNights / baseYears),
+  };
+
+  // Decadal trend from the long temp-mean pull (optional).
+  let trend: ClimateTrend | null = null;
+  if (trendRaw) {
+    const tDates = (trendRaw.daily?.time as string[] | undefined) ?? [];
+    const tMean = arr(trendRaw, "temperature_2m_mean");
+    const yearly = annualMeans(tDates, tMean);
+    if (yearly.length >= 5) {
+      const ols = olsTrend(yearly.map((p) => ({ x: p.year, y: p.value })));
+      const span = yearly[yearly.length - 1].year - yearly[0].year;
+      trend = {
+        annualMeans: yearly,
+        slopePerDecade: ols.slopePerDecade,
+        r2: ols.r2,
+        totalChange: round1(ols.slopePerYear * span),
+        firstYear: yearly[0].year,
+        lastYear: yearly[yearly.length - 1].year,
+      };
+    }
+  }
+
+  return {
+    latitude: num(normalsRaw?.latitude),
+    longitude: num(normalsRaw?.longitude),
+    timezone: normalsRaw?.timezone ?? "UTC",
+    baseline: "1991–2020",
+    refYear,
+    refYearDays: yDates.length,
+    monthlyTempNormal,
+    monthlyPrecipNormal: monthlyPrecipNorm,
+    monthlyTempThisYear,
+    monthlyAnomaly,
+    annualAnomaly,
+    anomalyClass,
+    warmest,
+    coldest,
+    wettest,
+    degreeDaysYear,
+    degreeDaysNormal,
+    thresholdYear,
+    thresholdNormal,
+    trend,
+  };
+}
+
+/* -------------------------------- the loader ------------------------------- */
+
+const API_CLIMATE = "/api/climate";
+
+async function fetchArchive(
+  lat: number,
+  lon: number,
+  start: string,
+  end: string,
+  set: ClimateSet,
+  signal?: AbortSignal,
+): Promise<ArchiveResponse> {
+  const res = await fetch(`${API_CLIMATE}?lat=${lat}&lon=${lon}&start=${start}&end=${end}&set=${set}`, { signal });
+  if (!res.ok) throw new Error(`climate_${res.status}`);
+  return (await res.json()) as ArchiveResponse;
+}
+
+/**
+ * Load + map the climate brief for a coordinate. Three ERA5 pulls: the 1991-2020
+ * baseline + the reference year (both the full var set), and a long temp-mean
+ * series for the decadal trend. The trend pull is OPTIONAL — if it throttles/
+ * fails the rest of the view still renders (trend → null). `nowYear`/`today` are
+ * injected for testability.
+ */
+export async function getClimate(
+  lat: number,
+  lon: number,
+  refYear: number,
+  signal?: AbortSignal,
+  today: Date = new Date(),
+): Promise<Climate> {
+  const currentYear = today.getUTCFullYear();
+  const yearEnd = refYear < currentYear ? `${refYear}-12-31` : today.toISOString().slice(0, 10);
+  const trendEnd = `${currentYear - 1}-12-31`;
+
+  const [normals, year, trend] = await Promise.all([
+    fetchArchive(lat, lon, "1991-01-01", "2020-12-31", "full", signal),
+    fetchArchive(lat, lon, `${refYear}-01-01`, yearEnd, "full", signal),
+    fetchArchive(lat, lon, "1960-01-01", trendEnd, "temp", signal).catch(() => null),
+  ]);
+  return mapClimate(normals, year, trend, refYear);
+}
