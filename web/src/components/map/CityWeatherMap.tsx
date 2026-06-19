@@ -68,7 +68,13 @@ function popFloor(zoom: number): number {
  * zoom so a dense metro view doesn't silently drop major cities once popFloor is
  * 0 — yet it stays bounded so the batched current-weather request stays cheap. */
 function pillCap(zoom: number): number {
-  return zoom >= 8 ? 120 : 50;
+  const base = zoom >= 8 ? 120 : 50;
+  if (typeof window === "undefined") return base;
+  // Thin the pill count on narrow viewports so city labels don't overlap into an
+  // unreadable cluster on tablet / phone (re-evaluated on each zoom/pan render).
+  const w = window.innerWidth;
+  const factor = w < 640 ? 0.4 : w < 1024 ? 0.6 : 1;
+  return Math.max(12, Math.round(base * factor));
 }
 
 const debounce = <A extends unknown[]>(fn: (...a: A) => void, ms: number) => {
