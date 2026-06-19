@@ -1,5 +1,6 @@
 import { getMarine, type MarineNow } from "./open-meteo";
 import { ACCENTS } from "./colors";
+import { type ProForecastResponse, type Sample } from "./pro-forecast";
 
 // Same-origin route (proxies Open-Meteo server-side with the Pro variable set).
 const API_PRO = "/api/pro";
@@ -123,13 +124,8 @@ export interface ProInsights {
   };
 }
 
-interface Raw {
-  current: Record<string, number | string>;
-  hourly: Record<string, (number | string)[]>;
-  daily: Record<string, (number | string)[]>;
-}
-
-const n = (v: unknown) => {
+// Coerce a possibly-null/string Open-Meteo sample to a finite number (0 fallback).
+const n = (v: Sample | string | undefined) => {
   const x = typeof v === "number" ? v : Number(v);
   return Number.isFinite(x) ? x : 0;
 };
@@ -157,16 +153,17 @@ export async function getProfessional(
   const [d, marine] = await Promise.all([
     fetch(url, { signal }).then((r) => {
       if (!r.ok) throw new Error("forecast failed");
-      return r.json() as Promise<Raw>;
+      return r.json() as Promise<ProForecastResponse>;
     }),
     getMarine(lat, lon, signal),
   ]);
 
-  const times = (d.hourly.time as string[]) ?? [];
+  const times = d.hourly.time ?? [];
   const nowStr = String(d.current.time).slice(0, 13);
   let idx = times.findIndex((t) => t.slice(0, 13) === nowStr);
   if (idx < 0) idx = 0;
-  const next24 = (arr?: (number | string)[]) => (arr ?? []).slice(idx, idx + 24).map(n);
+  // Open-Meteo samples are nullable; `n` coerces null/string → finite number.
+  const next24 = (arr?: Sample[]) => (arr ?? []).slice(idx, idx + 24).map(n);
 
   const ghiSeries = next24(d.hourly.shortwave_radiation);
   const wind120Series = next24(d.hourly.wind_speed_120m);
