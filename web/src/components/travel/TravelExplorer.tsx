@@ -365,6 +365,23 @@ export function TravelExplorer() {
     return rows;
   })();
 
+  // Category summary — a one-line aggregate over the ranked set (count, mean
+  // comfort score, the warmest + coolest city) so each list has context instead
+  // of being a flat ranking. Plain-computed (cheap; the react-compiler lint
+  // rejects a manual useMemo here — see the regionCounts note above).
+  const summary = ranked.length
+    ? (() => {
+        const avg = Math.round(ranked.reduce((s, r) => s + r.result.score, 0) / ranked.length);
+        let hot = ranked[0];
+        let cold = ranked[0];
+        for (const r of ranked) {
+          if (r.brief.temperature > hot.brief.temperature) hot = r;
+          if (r.brief.temperature < cold.brief.temperature) cold = r;
+        }
+        return { count: ranked.length, avg, hot, cold };
+      })()
+    : null;
+
   return (
     <div>
       <div className="mb-4">
@@ -466,6 +483,28 @@ export function TravelExplorer() {
               </button>
             );
           })}
+        </div>
+      )}
+
+      {summary && !loading && (
+        <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl glass px-4 py-2.5 text-xs">
+          <span className="flex items-center gap-1.5 text-ink-dim">
+            <Trophy className="size-4 text-warn" aria-hidden="true" />
+            <span className="tnum text-sm font-semibold text-ink">{fmtNum(summary.count, tag)}</span>
+          </span>
+          <span className="flex items-center gap-1 text-ink-dim">
+            Ø <span className="tnum text-sm font-semibold" style={{ color: scoreLabel(summary.avg).color }}>{fmtNum(summary.avg, tag)}</span>
+          </span>
+          <span className="flex min-w-0 items-center gap-1.5">
+            <Flame className="size-4 shrink-0 text-[#ff5d6c]" aria-hidden="true" />
+            <span className="truncate font-medium text-ink-soft">{localizedCity(summary.hot.dest.name, code)}</span>
+            <span className="tnum shrink-0 font-semibold text-ink">{fmtTemp(summary.hot.brief.temperature, units, true, tag)}</span>
+          </span>
+          <span className="flex min-w-0 items-center gap-1.5">
+            <Snowflake className="size-4 shrink-0 text-[#6fd6ff]" aria-hidden="true" />
+            <span className="truncate font-medium text-ink-soft">{localizedCity(summary.cold.dest.name, code)}</span>
+            <span className="tnum shrink-0 font-semibold text-ink">{fmtTemp(summary.cold.brief.temperature, units, true, tag)}</span>
+          </span>
         </div>
       )}
 
