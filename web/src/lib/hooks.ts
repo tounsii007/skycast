@@ -6,6 +6,7 @@ import { getHistory, type History } from "./history";
 import { getFlugwetter, type Flugwetter } from "./flugwetter";
 import { getSevere, type Severe } from "./severe";
 import { getClimate, type Climate } from "./climate";
+import { getLongrange, type Longrange } from "./longrange";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
 
@@ -450,6 +451,45 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load climate data" });
+      });
+    return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [memKey, nonce]);
+
+  const retry = useCallback(() => {
+    memCache.delete(memKey);
+    setNonce((n) => n + 1);
+  }, [memKey]);
+  return { ...state, retry };
+}
+
+export type LongrangeResult = AsyncState<Longrange> & { retry: () => void };
+
+/** Load the Langfristige Prognosen (long-range) brief for a coordinate. Per-coord
+ *  TTL cache (namespaced `longrange:`), AbortController, retry. The deterministic
+ *  16-day spine is required; the ensemble pull degrades to an empty cone. */
+export function useLongrange(lat: number, lon: number): LongrangeResult {
+  const [state, setState] = useState<AsyncState<Longrange>>({ data: null, loading: true, error: null });
+  const [nonce, setNonce] = useState(0);
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const memKey = `longrange:${key}`;
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const cached = memGet<Longrange>(memKey);
+    if (cached) {
+      setState({ data: cached, loading: false, error: null });
+      return () => ctrl.abort();
+    }
+    setState((s) => ({ ...s, loading: true, error: null }));
+    getLongrange(lat, lon, ctrl.signal)
+      .then((data) => {
+        memSet(memKey, data);
+        setState({ data, loading: false, error: null });
+      })
+      .catch((e: unknown) => {
+        if (ctrl.signal.aborted) return;
+        setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load long-range data" });
       });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps

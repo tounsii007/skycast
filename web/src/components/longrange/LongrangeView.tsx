@@ -1,0 +1,297 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
+import { Info, Sparkles } from "lucide-react";
+import { useLocation } from "@/lib/location-context";
+import { useLocale } from "@/lib/i18n";
+import { useLongrange } from "@/lib/hooks";
+import { confidenceBand, trendWord, type ConeDay, type Longrange } from "@/lib/longrange";
+import { fmtNum, fmtTemp, tempColor, toTemp } from "@/lib/units";
+import { ACCENTS, BRAND } from "@/lib/colors";
+import { cn } from "@/lib/cn";
+import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Gauge } from "@/components/ui/Gauge";
+import { BarSeries } from "@/components/ui/BarSeries";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { ErrorState } from "@/components/ui/ErrorState";
+
+type T = (k: string) => string;
+const EASE = [0.2, 0.8, 0.2, 1] as const;
+const n0 = (v: number, tag: string) => fmtNum(Math.round(v) + 0, tag);
+
+export function LongrangeView() {
+  const { place, units } = useLocation();
+  const { t, tag, code } = useLocale();
+  const { data: lr, loading, error, retry } = useLongrange(place.latitude, place.longitude);
+
+  if (loading) {
+    return (
+      <div className="space-y-4">
+        <Skeleton className="h-16 rounded-3xl glass" />
+        <Skeleton className="h-72 rounded-3xl glass" />
+        <Skeleton className="h-72 rounded-3xl glass" />
+      </div>
+    );
+  }
+  if (error || !lr) return <ErrorState onRetry={retry} />;
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      <SkillBanner lr={lr} t={t} tag={tag} />
+      <Spine lr={lr} units={units} t={t} tag={tag} />
+      {lr.cone.length > 0 ? (
+        <ConfidenceCone lr={lr} units={units} t={t} tag={tag} />
+      ) : (
+        <GlassCard edge="ring">
+          <CardLabel>{t("lr.cone")}</CardLabel>
+          <p className="mt-3 text-sm text-ink-dim">{t("lr.noCone")}</p>
+        </GlassCard>
+      )}
+      {lr.precipProb.length > 0 && <PrecipProb lr={lr} t={t} tag={tag} />}
+      <Narrative lr={lr} place={place} units={units} t={t} tag={tag} code={code} />
+      <div className="flex items-start gap-2 rounded-2xl border border-sky-400/20 bg-sky-400/[0.06] px-4 py-3 text-xs text-ink-soft">
+        <Info className="mt-0.5 size-4 shrink-0 text-sky-300/90" aria-hidden="true" />
+        <span>{t("lr.disclaimer")}</span>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------- skill banner ------------------------------ */
+
+function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
+  const band = confidenceBand(lr.confidence);
+  const color = band === "high" ? ACCENTS.good : band === "mid" ? ACCENTS.mod : ACCENTS.warn;
+  return (
+    <GlassCard padded={false} className="flex flex-col items-center gap-3 p-4 sm:flex-row sm:justify-between">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-2 rounded-full" style={{ background: ACCENTS.good }} />
+          <span className="text-ink-soft">{t("lr.deterministic")}</span>
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-2 rounded-full" style={{ background: BRAND }} />
+          <span className="text-ink-soft">{t("lr.ensemble")}</span>
+        </span>
+      </div>
+      {lr.cone.length > 0 && (
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-ink-dim">{t("lr.confidence")}</span>
+          <Gauge value={Math.round(lr.confidence * 100)} max={100} color={color} size={72} thickness={7} label={`${Math.round(lr.confidence * 100)}`} sublabel={t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`)} name={t("lr.confidence")} />
+        </div>
+      )}
+    </GlassCard>
+  );
+}
+
+/* --------------------------- 16-day deterministic spine -------------------- */
+
+function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperial"; t: T; tag: string }) {
+  const reduce = useReducedMotion();
+  const days = lr.days;
+  const lo = Math.min(...days.map((d) => d.tmin));
+  const hi = Math.max(...days.map((d) => d.tmax));
+  const span = hi - lo || 1;
+  const height = 150;
+  const yFrac = (v: number) => Math.max(0, Math.min(1, (v - lo) / span));
+  const fmtDay = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const skillFrac = lr.skillHorizonDay / days.length;
+  return (
+    <GlassCard edge="ring">
+      <div className="flex items-center justify-between">
+        <CardLabel>{t("lr.spine")}</CardLabel>
+        <span className="tnum text-xs text-ink-dim">{fmtTemp(lo, units, true, tag)} · {fmtTemp(hi, units, true, tag)}</span>
+      </div>
+      <div className="relative mt-3 flex items-end gap-px" style={{ height }}>
+        {/* skill-horizon marker */}
+        <div className="pointer-events-none absolute inset-y-0 border-l border-dashed border-white/25" style={{ left: `${skillFrac * 100}%` }} aria-hidden="true" />
+        {days.map((d, i) => {
+          const top = (1 - yFrac(d.tmax)) * 100;
+          const bottom = (1 - yFrac(d.tmin)) * 100;
+          return (
+            <div key={d.date} className="relative h-full flex-1" title={`${fmtDay(d.date)} · ${fmtTemp(d.tmax, units, true, tag)} / ${fmtTemp(d.tmin, units, true, tag)}`}>
+              <motion.div
+                className="absolute left-1/2 w-[64%] -translate-x-1/2 rounded-full"
+                style={{
+                  top: `${top}%`,
+                  bottom: `${100 - bottom}%`,
+                  transformOrigin: "bottom",
+                  background: `linear-gradient(180deg, ${tempColor(d.tmax)}, ${tempColor(d.tmin)})`,
+                  opacity: d.beyondSkill ? 0.42 : 1, // de-emphasise past the skill horizon
+                }}
+                initial={reduce ? false : { scaleY: 0 }}
+                animate={{ scaleY: 1 }}
+                transition={{ duration: 0.5, delay: reduce ? 0 : Math.min(i * 0.02, 0.3), ease: EASE }}
+              />
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-1.5 flex text-[9px] text-ink-dim">
+        {days.map((d, i) => (i % 3 === 0 ? <span key={d.date} className="tnum" style={{ flex: 3, minWidth: 0 }}>{fmtDay(d.date)}</span> : null))}
+      </div>
+      <div className="mt-1 text-[10px] text-ink-dim">{t("lr.skillHorizon").replace("{d}", fmtNum(lr.skillHorizonDay, tag))}</div>
+    </GlassCard>
+  );
+}
+
+/* ----------------------------- confidence cone ----------------------------- */
+
+function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperial"; t: T; tag: string }) {
+  const W = 700;
+  const H = 200;
+  const PAD = 6;
+  const cone = lr.cone;
+  const conv = (c: number) => (units === "imperial" ? c * 1.8 + 32 : c);
+  const all = cone.flatMap((c) => [conv(c.p10), conv(c.p90)]);
+  const lo = Math.min(...all);
+  const hi = Math.max(...all);
+  const span = hi - lo || 1;
+  const x = (i: number) => PAD + (i / (cone.length - 1 || 1)) * (W - PAD * 2);
+  const y = (v: number) => PAD + (1 - (v - lo) / span) * (H - PAD * 2);
+
+  const bandPts = cone.map((c, i) => ({ i, lo: conv(c.p10), hi: conv(c.p90) }));
+  const areaGen = d3area<{ i: number; lo: number; hi: number }>().x((d) => x(d.i)).y0((d) => y(d.lo)).y1((d) => y(d.hi)).curve(curveMonotoneX);
+  const lineGen = d3line<ConeDay>().x((_, i) => x(i)).y((c) => y(conv(c.p50))).curve(curveMonotoneX);
+  const bandPath = areaGen(bandPts) ?? "";
+  const medianPath = lineGen(cone) ?? "";
+
+  const fmtDay = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const ticks = [0, Math.floor(cone.length / 2), cone.length - 1];
+
+  return (
+    <GlassCard edge="aurora" edgeColor={BRAND}>
+      <div className="flex items-center justify-between">
+        <CardLabel>{t("lr.cone")}</CardLabel>
+        <span className="tnum text-xs text-ink-dim">⌀ {t("lr.spread")} {n0(lr.meanSpreadK, tag)} K</span>
+      </div>
+      <p className="mt-1 text-[11px] text-ink-dim">{t("lr.coneCaption")}</p>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} className="mt-2 block overflow-visible" role="img" aria-label={t("lr.cone")}>
+        <defs>
+          <linearGradient id="coneFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={BRAND} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={BRAND} stopOpacity="0.08" />
+          </linearGradient>
+        </defs>
+        <path d={bandPath} fill="url(#coneFill)" />
+        <path d={medianPath} fill="none" stroke={BRAND} strokeWidth={2} strokeLinecap="round" style={{ filter: `drop-shadow(0 0 2px ${BRAND})` }} />
+      </svg>
+      <div className="mt-1 flex justify-between text-[9px] text-ink-dim">
+        {ticks.map((i) => (
+          <span key={i} className="tnum">{fmtDay(cone[i].date)}</span>
+        ))}
+      </div>
+      <div className="mt-1 flex items-center gap-3 text-[10px] text-ink-dim">
+        <span className="inline-flex items-center gap-1"><span className="h-0.5 w-3" style={{ background: BRAND }} /> P50</span>
+        <span className="inline-flex items-center gap-1"><span className="size-2 rounded-sm" style={{ background: `${BRAND}44` }} /> P10–P90</span>
+      </div>
+    </GlassCard>
+  );
+}
+
+/* --------------------------- ensemble precip prob -------------------------- */
+
+function PrecipProb({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
+  const times = lr.cone.map((c) => c.date.slice(5)); // MM-DD
+  return (
+    <GlassCard edge="breathe">
+      <CardLabel>{t("lr.precipProb")}</CardLabel>
+      <div className="mt-3">
+        <BarSeries
+          values={lr.precipProb}
+          max={100}
+          color={(v) => (v < 20 ? "rgba(120,150,210,0.2)" : v < 50 ? ACCENTS.info : v < 75 ? BRAND : ACCENTS.teal)}
+          times={times}
+          height={60}
+          tickEvery={5}
+          tickLabel={(i) => times[i] ?? ""}
+          formatValue={(v) => `${n0(v, tag)}%`}
+        />
+      </div>
+    </GlassCard>
+  );
+}
+
+/* ----------------------------- AI trend narrative -------------------------- */
+
+interface PlaceLike {
+  name: string;
+  admin1?: string;
+  country?: string;
+  latitude: number;
+  longitude: number;
+}
+
+function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: PlaceLike; units: "metric" | "imperial"; t: T; tag: string; code: string }) {
+  const [ai, setAi] = useState<{ loading: boolean; text: string | null; failed: boolean }>({ loading: false, text: null, failed: false });
+
+  const tw = trendWord(lr.trend16);
+  const band = confidenceBand(lr.confidence);
+  const trendStr = tw === "warming" ? t("lr.warming") : tw === "cooling" ? t("lr.cooling") : t("lr.steady");
+  const confStr = t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`);
+  const deltaDisp = units === "imperial" ? lr.trend16 * 1.8 : lr.trend16;
+  // Deterministic rule-based summary — always available, the offline fallback.
+  const ruleText = useMemo(
+    () =>
+      t("lr.fallback")
+        .replace("{trend}", trendStr)
+        .replace("{delta}", `${deltaDisp >= 0 ? "+" : ""}${fmtNum(Math.round(deltaDisp * 10) / 10, tag, { maximumFractionDigits: 1 })}`)
+        .replace("{horizon}", fmtNum(lr.skillHorizonDay, tag))
+        .replace("{spread}", fmtNum(lr.meanSpreadK, tag))
+        .replace("{conf}", confStr),
+    [t, trendStr, deltaDisp, tag, lr.skillHorizonDay, lr.meanSpreadK, confStr],
+  );
+
+  const shown = ai.text ?? ruleText;
+  const isAi = ai.text != null;
+
+  const refine = async () => {
+    setAi({ loading: true, text: null, failed: false });
+    const question =
+      `Long-range outlook facts for ${place.name}: 16-day temperature trend ${lr.trend16} K (${tw}); ` +
+      `ensemble P90-P10 spread ~${lr.meanSpreadK} K; agreement ${Math.round(lr.confidence * 100)}%; ` +
+      `deterministic skill horizon ~day ${lr.skillHorizonDay}, beyond which only the ensemble cone is meaningful. ` +
+      `Summarize this long-range trend, its drivers and the confidence in 2-3 sentences. Be honest about uncertainty; never present it as an official forecast.`;
+    try {
+      const res = await fetch("/api/copilot", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          question,
+          lang: code,
+          units,
+          place: { name: place.name, admin1: place.admin1, country: place.country, latitude: place.latitude, longitude: place.longitude },
+        }),
+      });
+      const text = res.ok ? (await res.text()).trim() : "";
+      setAi({ loading: false, text: text || null, failed: !text });
+    } catch {
+      setAi({ loading: false, text: null, failed: true });
+    }
+  };
+
+  return (
+    <GlassCard edge="spotlight" edgeColor={ACCENTS.extreme}>
+      <div className="flex items-center justify-between gap-3">
+        <CardLabel>{t("lr.narrative")}</CardLabel>
+        <span className="rounded-md px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: isAi ? `${ACCENTS.extreme}22` : "rgba(148,168,214,0.14)", color: isAi ? ACCENTS.extreme : "var(--color-ink-dim,#94a8d6)" }}>
+          {isAi ? t("lr.aiTag") : t("lr.ruleTag")}
+        </span>
+      </div>
+      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{ai.loading ? `${t("lr.aiThinking")}…` : shown}</p>
+      {ai.failed && <p className="mt-1 text-[11px] text-ink-dim">{t("lr.aiUnavailable")}</p>}
+      <button
+        onClick={refine}
+        disabled={ai.loading}
+        className={cn(
+          "mt-3 inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-sm font-medium transition active:scale-95",
+          ai.loading ? "glass text-ink-dim" : "bg-[var(--color-extreme,#b06cff)]/15 text-[#c9a8ff] hover:bg-[var(--color-extreme,#b06cff)]/25",
+        )}
+      >
+        <Sparkles className="size-4" aria-hidden="true" /> {t("lr.refineAi")}
+      </button>
+    </GlassCard>
+  );
+}

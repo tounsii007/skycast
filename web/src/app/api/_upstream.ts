@@ -14,6 +14,11 @@ export const OM = {
   marine: "https://marine-api.open-meteo.com/v1/marine",
   // ERA5 reanalysis archive (1940→, ~5-day latency) for the /climate view.
   archive: "https://archive-api.open-meteo.com/v1/archive",
+  // Ensemble forecast (icon_seamless, ~35 days of members) for the /longrange
+  // confidence cone. NOTE: ensemble-api has NO customer-* host, so a commercial
+  // OPEN_METEO_API_KEY does NOT lift its free-tier limit (applyOpenMeteoKey
+  // leaves it untouched) — verify sparingly.
+  ensemble: "https://ensemble-api.open-meteo.com/v1/ensemble",
 } as const;
 
 export const REVGEO = "https://api.bigdatacloud.net/data/reverse-geocode-client";
