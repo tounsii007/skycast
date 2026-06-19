@@ -383,6 +383,19 @@ export function ProBoard() {
         <GlassCard strong className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <CardGlow color={BRAND} />
           <CardLabel>{t("pro.sec.renewable")}</CardLabel>
+          {/* Modern dual 24h generation profile: solar (amber, filled area) and
+              wind (cyan line) overlaid — each scaled to its own range so the
+              SHAPE/timing of both renewables reads at a glance. */}
+          <div className="relative mt-3 h-[60px]">
+            <Sparkline values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={60} zeroBaseline dot={false} live={false} />
+            <div className="pointer-events-none absolute inset-0">
+              <Sparkline values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={60} zeroBaseline fill={false} dot={false} live={false} />
+            </div>
+          </div>
+          <div className="mt-1.5 flex items-center gap-4 text-[10px] text-ink-dim">
+            <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-mod" />{t("pro.sec.solar")}</span>
+            <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-brand" />{t("pro.sec.wind")}</span>
+          </div>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
             {summaryText(t, solar.kWhPerKWp, wind.avgCF24h)}
           </p>
