@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Clock, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Clock, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } from "lucide-react";
 import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
@@ -122,6 +122,17 @@ export function TenDay() {
                     )}
                   </div>
                   <span className="tnum w-7 text-xs font-medium text-ink">{fmtTemp(d.tempMax, units, true, tag)}</span>
+                  {/* Warmer / cooler than the previous day — a glanceable trend
+                      column (fixed width so the bars stay aligned). */}
+                  <span className="flex w-3 shrink-0 justify-center" aria-hidden="true">
+                    {i > 0 && Math.abs(d.tempMax - days[i - 1].tempMax) >= 1.5 ? (
+                      d.tempMax > days[i - 1].tempMax ? (
+                        <ArrowUp className="size-3 text-[#ff8f6b]" />
+                      ) : (
+                        <ArrowDown className="size-3 text-[#6fb6ff]" />
+                      )
+                    ) : null}
+                  </span>
                 </div>
                 <ChevronDown className={`size-4 text-ink-dim transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
               </motion.button>
