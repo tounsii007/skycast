@@ -268,6 +268,135 @@ body {
   transform: translateY(0) scale(0.99);
 }
 
+/* ---------- Modern card-edge treatments ----------
+   A crisp, accent-tinted border rendered as a CHILD <span> (see CardEdge.tsx)
+   — NEVER the card's own ::before/::after, which `.glass` (film grain) and
+   `.sheen` (top highlight) already own. inset:0, masked to a ~1.25px ring with
+   the same padding + mask-XOR technique as `.sheen`, radius inherited. Tinted by
+   `--edge` (the per-card metric color; falls back to the live `--accent-now`).
+   All motion is transform/opacity only and collapses to a static tinted ring
+   under reduced-motion. Hover variants are driven by the nearest `.group` /
+   `.card-interactive` ancestor, so only the hovered card ever animates. */
+.card-edge {
+  --edge: var(--accent-now);
+  --edge-w: 1.25px;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--edge-w);
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden; /* clips the oversized spinner child for conic variants */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Static tinted gradient edge — lit from the top-left, fading around. */
+.card-edge-ring,
+.card-edge-breathe {
+  background: linear-gradient(
+    150deg,
+    color-mix(in oklab, var(--edge) 82%, white 18%),
+    color-mix(in oklab, var(--edge) 40%, transparent) 52%,
+    color-mix(in oklab, var(--edge) 14%, transparent)
+  );
+}
+
+/* Gentle opacity "breath". Gated to hover-capable devices AND to the hovered
+   card (the GlassCard is the `.group`), so a grid never pulses 12 layers
+   off-screen. At rest it is the static tinted ring above. */
+@keyframes card-edge-breathe {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.92; }
+}
+.card-edge-breathe { opacity: 0.62; }
+@media (hover: hover) {
+  .group:hover .card-edge-breathe { animation: card-edge-breathe 4.2s ease-in-out infinite; }
+}
+
+/* Conic sweep — the mask window stays put while an oversized inner conic child
+   rotates underneath, so a bright accent arc orbits the crisp ring. The spin
+   AND its `will-change` are gated to the hovered card; at rest the paused conic
+   is a pretty static two-tone ring (no promoted layer held). */
+.card-edge-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in oklab, var(--edge) 90%, white 10%) 0deg,
+    transparent 80deg,
+    color-mix(in oklab, var(--edge) 26%, transparent) 175deg,
+    transparent 270deg,
+    color-mix(in oklab, var(--edge) 90%, white 10%) 360deg
+  );
+  animation: card-edge-spin 7s linear infinite;
+  animation-play-state: paused;
+  will-change: auto;
+}
+@keyframes card-edge-spin {
+  to { transform: translate(-50%, -50%) rotate(1turn); }
+}
+@media (hover: hover) {
+  .group:hover .card-edge-spinner {
+    animation-play-state: running;
+    will-change: transform;
+  }
+}
+
+/* Aurora drift — the conic sweep's calmer, always-on cousin: a slow three-hue
+   band (accent + cyan + violet siblings). For SINGLE featured cards (a hero),
+   never the dense grid. */
+.card-edge-aurora .card-edge-spinner {
+  width: 240%;
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in oklab, var(--edge) 88%, white 12%),
+    color-mix(in oklab, var(--edge) 55%, #4cc9ff),
+    color-mix(in oklab, var(--edge) 50%, #8b7bff),
+    color-mix(in oklab, var(--edge) 88%, white 12%) 55%,
+    color-mix(in oklab, var(--edge) 55%, #4cc9ff),
+    color-mix(in oklab, var(--edge) 88%, white 12%)
+  );
+  animation: card-edge-spin 26s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+/* Pointer spotlight — a soft accent hotspot rides the ring toward the cursor
+   (the card writes --mx/--my via a plain pointermove handler). Quiet at rest,
+   bright on hover. Defaults to top-center when no pointer has moved. */
+.card-edge-spotlight {
+  background: radial-gradient(
+    200px 200px at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--edge) 78%, white 22%),
+    color-mix(in oklab, var(--edge) 45%, transparent) 38%,
+    transparent 68%
+  );
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+@media (hover: hover) {
+  .group:hover .card-edge-spotlight,
+  .card-interactive:hover .card-edge-spotlight { opacity: 1; }
+}
+
+/* Reduced motion: no orbit, no breath — just a crisp static tinted ring. */
+@media (prefers-reduced-motion: reduce) {
+  .card-edge-spinner { animation: none !important; }
+  .card-edge-breathe { animation: none !important; opacity: 0.62; }
+  .card-edge-aurora .card-edge-spinner {
+    transform: translate(-50%, -50%) rotate(125deg);
+  }
+}
+
 /* Accent-tinted soft glow for the hero weather icon, driven by `--accent-now`
    so the marquee glyph picks up the live condition color. */
 .accent-glow {

@@ -1,6 +1,7 @@
 import type { CSSProperties, ElementType, ReactNode } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/cn";
+import { CardEdge, type CardEdgeVariant } from "./CardEdge";
 
 interface Props {
   children: ReactNode;
@@ -12,6 +13,11 @@ interface Props {
    *  The lift/border are CSS (`.card-interactive`), the press is a spring on a
    *  `motion.div`; both auto-disable under the global reduced-motion config. */
   interactive?: boolean;
+  /** Opt-in modern animated border (see CardEdge). Rendered as a child layer so
+   *  it composes with `sheen`. Hover variants need a `.group` className. */
+  edge?: CardEdgeVariant;
+  /** Tint for `edge` (per-card metric hex); falls back to the live accent. */
+  edgeColor?: string;
   style?: CSSProperties;
 }
 
@@ -22,6 +28,8 @@ export function GlassCard({
   sheen = true,
   padded = true,
   interactive = false,
+  edge,
+  edgeColor,
   style,
 }: Props) {
   const classes = cn(
@@ -34,6 +42,8 @@ export function GlassCard({
     className,
   );
 
+  const edgeLayer = edge ? <CardEdge variant={edge} color={edgeColor} /> : null;
+
   if (interactive) {
     return (
       <motion.div
@@ -42,6 +52,7 @@ export function GlassCard({
         whileTap={{ scale: 0.985 }}
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
       >
+        {edgeLayer}
         {children}
       </motion.div>
     );
@@ -49,6 +60,7 @@ export function GlassCard({
 
   return (
     <div style={style} className={classes}>
+      {edgeLayer}
       {children}
     </div>
   );

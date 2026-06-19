@@ -20,6 +20,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { compass, fmtClock, fmtNum, fmtSpeed, toDistance, unitsFor } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { CardEdge, type CardEdgeVariant } from "@/components/ui/CardEdge";
 import { Gauge } from "@/components/ui/Gauge";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { CountUp } from "@/components/ui/CountUp";
@@ -115,7 +116,7 @@ export function ProBoard() {
     >
       {/* Solar */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={ACCENTS.mod} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.solar")}</CardLabel>
@@ -138,7 +139,7 @@ export function ProBoard() {
 
       {/* Wind energy */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={BRAND} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.wind")}</CardLabel>
@@ -160,7 +161,7 @@ export function ProBoard() {
 
       {/* Aviation */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={BRAND} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.aviation")}</CardLabel>
@@ -188,7 +189,7 @@ export function ProBoard() {
 
       {/* Agriculture */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={ACCENTS.good} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.agri")}</CardLabel>
@@ -213,7 +214,7 @@ export function ProBoard() {
           shown as a dead "no marine data" placeholder taking a full grid cell. */}
       {marine.available && (
         <motion.div variants={card} whileHover="hover">
-          <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+          <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
             <CardGlow color={ACCENTS.cold} />
             <div className="flex items-center justify-between">
               <CardLabel>{t("pro.sec.marine")}</CardLabel>
@@ -235,7 +236,7 @@ export function ProBoard() {
 
       {/* Degree days (energy demand) */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.degreeDays")}</CardLabel>
@@ -258,7 +259,7 @@ export function ProBoard() {
 
       {/* Fire weather */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={fire.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fire")}</CardLabel>
@@ -280,7 +281,7 @@ export function ProBoard() {
 
       {/* UV & sun exposure */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={uv.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.uv")}</CardLabel>
@@ -314,7 +315,7 @@ export function ProBoard() {
 
       {/* Storm risk */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={storm.color} />
           <div className="flex items-center justify-between gap-2">
             <CardLabel>{t("pro.sec.storm")}</CardLabel>
@@ -347,7 +348,7 @@ export function ProBoard() {
 
       {/* Crop VPD */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={vpd.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.vpd")}</CardLabel>
@@ -366,7 +367,7 @@ export function ProBoard() {
 
       {/* Fog risk */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={fog.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fog")}</CardLabel>
@@ -396,8 +397,8 @@ export function ProBoard() {
 
       {/* Renewable summary */}
       <motion.div variants={card} whileHover="hover">
-        <GlassCard strong className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
-          <CardGlow color={BRAND} />
+        <GlassCard strong className="group h-full transition-[box-shadow,border-color] duration-300">
+          <CardGlow color={BRAND} edge="aurora" />
           <CardLabel>{t("pro.sec.renewable")}</CardLabel>
           {/* Modern dual 24h generation profile: solar (amber, filled area) and
               wind (cyan line) overlaid — each scaled to its own range so the
@@ -433,10 +434,14 @@ export function ProBoard() {
 
 // Soft accent glow bleeding from the card's top-right corner — the "brand glow"
 // of modern app cards. Tinted by the card's metric colour and intensified on
-// hover (the GlassCard is the positioned `group` ancestor).
-function CardGlow({ color }: { color: string }) {
+// hover (the GlassCard is the positioned `group` ancestor). Also carries the
+// card's animated edge (a conic accent ring that orbits on hover by default;
+// the renewable hero passes `edge="aurora"` for an always-on drift), tinted by
+// the same metric colour so glow and border read as one.
+function CardGlow({ color, edge = "spin" }: { color: string; edge?: CardEdgeVariant }) {
   return (
     <>
+      <CardEdge variant={edge} color={color} />
       {/* Brighter corner glow (top-right, behind the icon chip). `will-change:transform`
           promotes it to its own GPU layer. The constant drift animation runs ONLY on
           hover-capable (desktop) devices — on phones it sits static, so a board of 12
