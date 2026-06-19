@@ -5,6 +5,11 @@
 // name for a coarse coordinate is effectively static).
 import { REVGEO, clampLat, clampLon, jsonError, proxyJson, safeLang } from "../_upstream";
 
+// Optional BigDataCloud key (BIGDATACLOUD_API_KEY in .env.local). The free
+// reverse-geocode-client endpoint works without it; with a key we append `&key=`
+// for the higher request limits. Read once at module load — server-only.
+const BDC_KEY = (process.env.BIGDATACLOUD_API_KEY ?? "").trim();
+
 export async function GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
@@ -14,6 +19,7 @@ export async function GET(req: Request): Promise<Response> {
 
   const upstream =
     `${REVGEO}?latitude=${lat}&longitude=${lon}` +
-    `&localityLanguage=${encodeURIComponent(lang)}`;
+    `&localityLanguage=${encodeURIComponent(lang)}` +
+    (BDC_KEY ? `&key=${encodeURIComponent(BDC_KEY)}` : "");
   return proxyJson(upstream, "public, max-age=3600, s-maxage=3600", req.signal);
 }

@@ -18,6 +18,35 @@ export const REVGEO = "https://api.bigdatacloud.net/data/reverse-geocode-client"
 export const RADAR = "https://api.rainviewer.com/public/weather-maps.json";
 export const ATLAS = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
+// Optional Open-Meteo commercial key (OPEN_METEO_API_KEY in .env.local). When set,
+// Open-Meteo DATA requests are routed to the customer-* host with &apikey= appended,
+// lifting the shared free-tier rate limit that causes the app-wide 429s. Read once
+// at module load — server-only, never NEXT_PUBLIC_. Empty ⇒ free tier (unchanged).
+const OPEN_METEO_KEY = (process.env.OPEN_METEO_API_KEY ?? "").trim();
+const OM_CUSTOMER_HOST: Record<string, string> = {
+  "api.open-meteo.com": "customer-api.open-meteo.com",
+  "air-quality-api.open-meteo.com": "customer-air-quality-api.open-meteo.com",
+  "marine-api.open-meteo.com": "customer-marine-api.open-meteo.com",
+  "geocoding-api.open-meteo.com": "customer-geocoding-api.open-meteo.com",
+};
+
+/** If an Open-Meteo key is configured, rewrite an Open-Meteo data URL to the
+ *  commercial host with `&apikey=` appended; otherwise return it unchanged.
+ *  Non-Open-Meteo URLs (radar, tiles, reverse-geocode) pass through untouched. */
+export function applyOpenMeteoKey(url: string): string {
+  if (!OPEN_METEO_KEY) return url;
+  try {
+    const u = new URL(url);
+    const host = OM_CUSTOMER_HOST[u.hostname];
+    if (!host) return url;
+    u.hostname = host;
+    u.searchParams.set("apikey", OPEN_METEO_KEY);
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
 /** Wall-clock budget for a single upstream call before we give up with a 504. */
 export const UPSTREAM_TIMEOUT_MS = 12_000;
 
@@ -77,7 +106,7 @@ export async function proxyJson(
 
   let res: Response;
   try {
-    res = await fetch(url, { signal: composed, headers: { accept: "application/json" } });
+    res = await fetch(applyOpenMeteoKey(url), { signal: composed, headers: { accept: "application/json" } });
   } catch (e) {
     // The timeout fires a TimeoutError; a real client abort surfaces as AbortError.
     const name = (e as { name?: string })?.name;
@@ -199,7 +228,7 @@ export async function proxyJsonResilient(
   let res: Response | undefined;
   let errName: string | undefined;
   try {
-    res = await fetch(url, { signal: composed, headers: { accept: "application/json" } });
+    res = await fetch(applyOpenMeteoKey(url), { signal: composed, headers: { accept: "application/json" } });
   } catch (e) {
     errName = (e as { name?: string })?.name;
     // A real client cancel: the caller is gone, so there's nothing to serve.

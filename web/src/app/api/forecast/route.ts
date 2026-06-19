@@ -13,6 +13,7 @@ import {
   OM,
   UPSTREAM_TIMEOUT_MS,
   anySignal,
+  applyOpenMeteoKey,
   clampLat,
   clampLon,
   jsonError,
@@ -89,7 +90,7 @@ async function fetchOpenMeteo(
 ): Promise<OmLeg> {
   let res: Response;
   try {
-    res = await fetch(url, { signal: deadline, headers: { accept: "application/json" } });
+    res = await fetch(applyOpenMeteoKey(url), { signal: deadline, headers: { accept: "application/json" } });
   } catch (e) {
     const name = (e as { name?: string })?.name;
     // A real client abort surfaces as AbortError ON THE CALLER's signal — there's

@@ -23,8 +23,9 @@ const METNO_BASE =
   "https://api.met.no/weatherapi/locationforecast/2.0/compact";
 
 // met.no asks every client to identify itself with a contact; the default fetch
-// User-Agent is rejected with 403.
-const USER_AGENT = "SkyCast/1.0 github.com/skycast";
+// User-Agent is rejected with 403. Set METNO_CONTACT (a URL or email) in
+// .env.local to identify your deployment; falls back to a generic project URL.
+const USER_AGENT = `SkyCast/1.0 ${(process.env.METNO_CONTACT ?? "github.com/skycast").trim()}`;
 
 /* --------------------------- symbol → WMO map --------------------------- */
 
