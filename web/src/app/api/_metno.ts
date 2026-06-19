@@ -221,17 +221,13 @@ export function estimateOffsetHours(lon: number): number {
 }
 
 /**
- * Is the sun above the horizon at this coordinate and instant? met.no's compact
- * product carries no day/night flag and no sunrise/sunset, so the fallback used
- * to hard-code `is_day = 1` — painting daytime icons and a day sky at night.
- * This computes the sun's elevation directly (standard NOAA solar-position math)
- * so night correctly reads as night, and it stays right at high latitudes
- * (polar day/night, midnight sun). Refraction is approximated with the usual
- * −0.833° horizon dip. Falls back to `true` (the old behaviour) on a bad date.
+ * Sun elevation angle (degrees above the horizon) at a coordinate + instant, via
+ * the standard NOAA solar-position math. The shared core behind {@link isDaylight}
+ * and {@link estimateUvIndex}. Returns NaN on a bad date so callers fall back.
  */
-export function isDaylight(lat: number, lon: number, date: Date): boolean {
+export function solarElevationDeg(lat: number, lon: number, date: Date): number {
   const t = date.getTime();
-  if (!Number.isFinite(t) || !Number.isFinite(lat) || !Number.isFinite(lon)) return true;
+  if (!Number.isFinite(t) || !Number.isFinite(lat) || !Number.isFinite(lon)) return NaN;
   const rad = Math.PI / 180;
   const start = Date.UTC(date.getUTCFullYear(), 0, 0);
   const dayOfYear = Math.floor((t - start) / 86_400_000);
@@ -254,8 +250,41 @@ export function isDaylight(lat: number, lon: number, date: Date): boolean {
   const cosZenith =
     Math.sin(latR) * Math.sin(decl) +
     Math.cos(latR) * Math.cos(decl) * Math.cos(ha * rad);
-  const elevation = 90 - Math.acos(Math.max(-1, Math.min(1, cosZenith))) / rad;
-  return elevation > -0.833;
+  return 90 - Math.acos(Math.max(-1, Math.min(1, cosZenith))) / rad;
+}
+
+/**
+ * Is the sun above the horizon at this coordinate and instant? met.no's compact
+ * product carries no day/night flag and no sunrise/sunset, so the fallback used
+ * to hard-code `is_day = 1` — painting daytime icons and a day sky at night.
+ * Uses the sun's elevation so night correctly reads as night, and it stays right
+ * at high latitudes (polar day/night, midnight sun). Refraction is approximated
+ * with the usual −0.833° horizon dip. Falls back to `true` on a bad date.
+ */
+export function isDaylight(lat: number, lon: number, date: Date): boolean {
+  const elevation = solarElevationDeg(lat, lon, date);
+  return !Number.isFinite(elevation) || elevation > -0.833;
+}
+
+/**
+ * Clear-sky UV index estimate from the sun's elevation, attenuated by cloud
+ * cover. met.no's free compact product carries NO uv_index, so the fallback used
+ * to emit 0 — which the dashboard rendered as a misleading "UV 0" on a sunny
+ * afternoon (other apps showed ~5). Open-Meteo's UV is itself a model output, so
+ * estimating it from solar geometry (the same NOAA position math day/night uses)
+ * keeps the fallback close to reality. Clear-sky UVI ≈ 10.5·sin(elev)^2.5 — ~10
+ * with the sun overhead, ~7–8 at a mid-latitude summer noon, 0 at/below the
+ * horizon. UV penetrates thin/partial cloud well; only thick cloud cuts it much
+ * (the standard 1 − 0.56·c^3.4 transmission relation, c = cloud fraction).
+ * Rounded to the nearest integer like a reported UV index. `cloudPct` is 0..100.
+ */
+export function estimateUvIndex(lat: number, lon: number, date: Date, cloudPct = 0): number {
+  const elevation = solarElevationDeg(lat, lon, date);
+  if (!Number.isFinite(elevation) || elevation <= 0) return 0;
+  const clear = 10.5 * Math.pow(Math.sin((elevation * Math.PI) / 180), 2.5);
+  const c = Math.max(0, Math.min(1, (Number.isFinite(cloudPct) ? cloudPct : 0) / 100));
+  const transmission = 1 - 0.56 * Math.pow(c, 3.4);
+  return Math.max(0, Math.round(clear * transmission));
 }
 
 /** Render a whole-hour UTC offset as a zone that `Intl.DateTimeFormat` actually
@@ -328,7 +357,10 @@ export function mapMetNoToOpenMeteo(
   const cloud_cover: Array<number | null> = [];
   const pressure_msl: Array<number | null> = [];
   const apparent_temperature: Array<number | null> = [];
-  // Not provided by the compact product → null arrays (client `num()` → 0).
+  // uv_index isn't in the compact product, so it's ESTIMATED per hour from the
+  // sun's elevation + cloud cover (see estimateUvIndex) rather than left 0/null —
+  // otherwise the dashboard shows a misleading "UV 0" on a sunny afternoon.
+  // visibility genuinely has no estimate → null (client `num()` → 0, UI shows "—").
   const uv_index: Array<number | null> = [];
   const visibility: Array<number | null> = [];
   const is_day: Array<number | null> = [];
@@ -369,7 +401,9 @@ export function mapMetNoToOpenMeteo(
       next6?.details?.probability_of_precipitation;
     precipitation_probability.push(pop != null && Number.isFinite(pop) ? pop : 0);
 
-    uv_index.push(null);
+    // Estimate UV from the sun's elevation + this hour's cloud cover (compact has
+    // no UV); visibility has no estimate so stays null.
+    uv_index.push(estimateUvIndex(lat, lon, new Date(entry.time), nz(instant.cloud_area_fraction)));
     visibility.push(null);
     // Derive day/night from the sun's position (compact has no flag) so night
     // hours render night icons/sky instead of always-day.
@@ -435,17 +469,22 @@ export function mapMetNoToOpenMeteo(
     // daily max wind over the day's hourly steps.
     dWindMax.push(0);
   }
-  // Second pass for daily wind max (needs the per-day hourly wind we already built).
+  // Second pass for daily wind + UV max (need the per-day hourly arrays built above).
   {
     const windByDay = new Map<string, number>();
+    const uvByDay = new Map<string, number>();
     for (let i = 0; i < series.length; i++) {
       const day = dayOf(series[i].time);
       const w = wind_speed_10m[i];
       const wn = typeof w === "number" ? w : 0;
       windByDay.set(day, Math.max(windByDay.get(day) ?? 0, wn));
+      const u = uv_index[i];
+      const un = typeof u === "number" ? u : 0;
+      uvByDay.set(day, Math.max(uvByDay.get(day) ?? 0, un));
     }
     for (let k = 0; k < dayOrder.length; k++) {
       dWindMax[k] = Math.round((windByDay.get(dayOrder[k]) ?? 0) * 10) / 10;
+      dUvMax[k] = uvByDay.get(dayOrder[k]) ?? 0;
     }
   }
 

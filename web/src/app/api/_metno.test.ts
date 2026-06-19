@@ -4,6 +4,7 @@ import {
   apparentTemp,
   baseSymbol,
   estimateOffsetHours,
+  estimateUvIndex,
   fetchMetNoForecast,
   isDaylight,
   mapMetNoToOpenMeteo,
@@ -164,6 +165,38 @@ describe("isDaylight (solar-position day/night for the fallback)", () => {
   });
 });
 
+describe("estimateUvIndex (solar-geometry UV for the fallback)", () => {
+  it("is 0 at night / below the horizon", () => {
+    expect(estimateUvIndex(51.5, -0.13, new Date("2026-06-21T00:00:00Z"))).toBe(0); // London midnight
+    expect(estimateUvIndex(69.65, 18.96, new Date("2026-12-21T11:00:00Z"))).toBe(0); // polar night
+  });
+
+  it("is a realistic moderate-to-high value at a mid-latitude summer noon", () => {
+    const uv = estimateUvIndex(50.8, 8.78, new Date("2026-06-21T11:30:00Z"), 0); // ~Marburg solar noon
+    expect(uv).toBeGreaterThanOrEqual(5);
+    expect(uv).toBeLessThanOrEqual(9);
+  });
+
+  it("rises with the sun: higher near noon than mid-afternoon", () => {
+    const noon = estimateUvIndex(50.8, 8.78, new Date("2026-06-21T11:30:00Z"), 0);
+    const late = estimateUvIndex(50.8, 8.78, new Date("2026-06-21T16:30:00Z"), 0);
+    expect(noon).toBeGreaterThan(late);
+  });
+
+  it("is barely cut by thin cloud but noticeably by thick cloud", () => {
+    const clear = estimateUvIndex(50.8, 8.78, new Date("2026-06-21T11:30:00Z"), 0);
+    const partly = estimateUvIndex(50.8, 8.78, new Date("2026-06-21T11:30:00Z"), 30);
+    const overcast = estimateUvIndex(50.8, 8.78, new Date("2026-06-21T11:30:00Z"), 100);
+    expect(partly).toBeGreaterThanOrEqual(clear - 1); // UV penetrates partial cloud well
+    expect(overcast).toBeLessThan(clear); // thick cloud cuts it
+    expect(overcast).toBeGreaterThan(0); // but not to zero
+  });
+
+  it("returns 0 (never NaN/negative) on a bad date", () => {
+    expect(estimateUvIndex(50, 8, new Date("not-a-date"))).toBe(0);
+  });
+});
+
 describe("symbolToWmo / baseSymbol", () => {
   it("strips the day/night/polartwilight suffix", () => {
     expect(baseSymbol("partlycloudy_day")).toBe("partlycloudy");
@@ -236,9 +269,17 @@ describe("mapMetNoToOpenMeteo", () => {
     expect(h.precipitation[1]).toBe(1.8);
   });
 
-  it("emits null-filled arrays for fields met.no compact lacks (uv/visibility)", () => {
-    expect(mapped.hourly.uv_index).toEqual([null, null, null]);
+  it("estimates UV from the sun (compact has none) for hourly + daily, leaves visibility null", () => {
+    // visibility genuinely has no estimate → null.
     expect(mapped.hourly.visibility).toEqual([null, null, null]);
+    // uv is estimated per hour: numbers, never null, never negative.
+    expect(mapped.hourly.uv_index.every((v) => typeof v === "number" && (v as number) >= 0)).toBe(true);
+    // fixture entries 0 & 1 are Oslo midday (UV > 0); entry 2 is local night (UV 0).
+    expect(Number(mapped.hourly.uv_index[0])).toBeGreaterThan(0);
+    expect(mapped.hourly.uv_index[2]).toBe(0);
+    // daily uv max = the day's peak estimate: day 1 (daytime) > 0, day 2 (night) = 0.
+    expect(Number(mapped.daily.uv_index_max[0])).toBeGreaterThan(0);
+    expect(mapped.daily.uv_index_max[1]).toBe(0);
   });
 
   it("floors absent gusts at the sustained wind (never an impossible gusts < wind, never a bare 0)", () => {
