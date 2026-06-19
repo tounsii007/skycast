@@ -419,25 +419,39 @@ export function TravelExplorer() {
                     }}
                     className="block w-full cursor-pointer p-5 text-start"
                   >
-                  <div className="flex items-center gap-3">
-                    <Flag code={r.dest.countryCode} className="text-2xl" />
+                  {/* pe-8 reserves the top-right corner for the absolute favourite
+                      star so the name/badges never slide under it. */}
+                  <div className="flex items-start gap-3 pe-8">
+                    <Flag code={r.dest.countryCode} className="mt-0.5 shrink-0 text-2xl" />
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="truncate font-semibold text-ink">{localizedCity(r.dest.name, code)}</span>
-                        {/* Weather warning — inline next to the name. Hidden on the
-                            Warnings tab, where the severity badge already says it. */}
-                        {warn && !active.warnBadge && (
-                          <span
-                            className="inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
-                            style={{ background: `${warnColor}22`, color: warnColor }}
-                            title={t("travel.warning")}
-                          >
-                            <AlertTriangle className="size-3" aria-hidden="true" /> {t("travel.warning")}
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-1.5 text-xs text-ink-dim">
-                        <span className="truncate">{localizedCountry(r.dest.countryCode, code, r.dest.country)}</span>
+                      {/* Full city name — wraps instead of truncating so even long
+                          district names ("Paris 19 Buttes-Chaumont") read in full. */}
+                      <span className="block font-semibold leading-snug text-ink [overflow-wrap:anywhere]">
+                        {localizedCity(r.dest.name, code)}
+                      </span>
+                      {/* Status badges (Top pick / Warning) on their own wrapping row
+                          — never overlapping the name or the corner star. The Warning
+                          badge is hidden on the Warnings tab (the severity badge says it). */}
+                      {(i === 0 || (warn && !active.warnBadge)) && (
+                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                          {i === 0 && (
+                            <span className="inline-flex items-center rounded-full bg-good/15 px-2 py-0.5 text-[10px] font-semibold text-good">
+                              {t("travel.topPick")}
+                            </span>
+                          )}
+                          {warn && !active.warnBadge && (
+                            <span
+                              className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                              style={{ background: `${warnColor}22`, color: warnColor }}
+                              title={t("travel.warning")}
+                            >
+                              <AlertTriangle className="size-3" aria-hidden="true" /> {t("travel.warning")}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-ink-dim">
+                        <span className="[overflow-wrap:anywhere]">{localizedCountry(r.dest.countryCode, code, r.dest.country)}</span>
                         <span className="opacity-40">·</span>
                         <Clock className="size-3 shrink-0" aria-hidden="true" />
                         <LocalClock timezone={r.brief.timezone} tag={tag} />
@@ -496,7 +510,9 @@ export function TravelExplorer() {
                   </button>
 
                   {/* Favorite star — sibling of the navigation button (no nested
-                      buttons), stops propagation so starring never navigates. */}
+                      buttons), stops propagation so starring never navigates. The
+                      header reserves its corner (pe-8) so it never overlaps text.
+                      The Top-pick badge now lives in-flow under the name. */}
                   <FavoriteStar
                     active={fav}
                     label={fav ? t("act.removeFavorite") : t("act.addFavorite")}
@@ -506,11 +522,6 @@ export function TravelExplorer() {
                     }}
                     className="absolute end-3 top-3 size-8"
                   />
-                  {i === 0 && (
-                    <span className="pointer-events-none absolute end-12 top-3.5 rounded-full bg-good/15 px-2 py-0.5 text-[10px] font-semibold text-good">
-                      {t("travel.topPick")}
-                    </span>
-                  )}
                 </motion.div>
               );
             })

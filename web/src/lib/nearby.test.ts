@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { nearbyCandidates, sliceNearby, nearbyPlaces } from "./nearby";
+import { nearbyCandidates, sliceNearby, nearbyPlaces, isDistrict } from "./nearby";
 import { distanceKm } from "./travel";
 
 // Coordinates of a few real places (and a remote one) to prove "Nearby" works
@@ -63,6 +63,28 @@ describe("sliceNearby — radius is authoritative, relax only when genuinely emp
     const ds = out.map((d) => distanceKm(PARIS.lat, PARIS.lon, d.lat, d.lon));
     for (let i = 1; i < ds.length; i++) expect(ds[i]).toBeGreaterThanOrEqual(ds[i - 1] - 1e-6);
     expect(new Set(out.map((d) => d.name)).size).toBe(out.length);
+  });
+});
+
+describe("city-vs-district ordering (cities first, umkreise after)", () => {
+  it("flags GeoNames sub-units as districts but not real cities", () => {
+    expect(isDistrict("Paris 19 Buttes-Chaumont")).toBe(true);
+    expect(isDistrict("Marseille 13e Arrondissement")).toBe(true);
+    expect(isDistrict("Wien 01., Innere Stadt")).toBe(true);
+    expect(isDistrict("Versailles")).toBe(false);
+    expect(isDistrict("Frankfurt am Main")).toBe(false);
+    expect(isDistrict("East Rutherford")).toBe(false);
+  });
+
+  it("lists real cities before the query city's own districts", () => {
+    const out = nearbyPlaces(PARIS.lat, PARIS.lon, { radiusKm: 80, max: 24 });
+    const flags = out.map((d) => isDistrict(d.name));
+    const lastCity = flags.lastIndexOf(false);
+    const firstDistrict = flags.indexOf(true);
+    if (firstDistrict !== -1 && lastCity !== -1) {
+      expect(firstDistrict).toBeGreaterThan(lastCity); // every district after every city
+    }
+    expect(flags[0]).toBe(false); // a real city leads the list
   });
 });
 

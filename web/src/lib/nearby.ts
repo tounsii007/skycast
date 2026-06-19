@@ -66,6 +66,18 @@ const SELF_KM = 1.5; // anything closer than this IS the query location → drop
 const RELAX_COUNT = 6; // when nothing is in-radius, surface this many nearest
 const KEEP = 240; // candidates retained per location (≫ any display cap)
 
+// A city SUB-unit ("Stadtkreis"/arrondissement/borough) rather than a standalone
+// city — GeoNames lists these as separate entries (e.g. "Paris 19 Buttes-Chaumont",
+// "Marseille 13e Arrondissement", "Wien 01"). We keep them, but rank them AFTER
+// real cities so a user near Paris sees Versailles/Reims first and the city's own
+// districts only as fill / fallback. Heuristic: a standalone 1–2 digit number in
+// the name, or an explicit district word.
+const DISTRICT_RE =
+  /(?:^|[\s,-])\d{1,2}(?:e|er|ère|ème|º|st|nd|rd|th)?(?:[\s,.-]|$)|arrondissement|\bbezirk\b|\bdistrict\b|\bborough\b|\bdistrito\b|\bdzielnica\b/i;
+export function isDistrict(name: string): boolean {
+  return DISTRICT_RE.test(name);
+}
+
 export interface NearbyCandidate {
   dest: Destination;
   km: number;
@@ -125,8 +137,13 @@ export function sliceNearby(
   max = 24,
 ): Destination[] {
   const within = candidates.filter((c) => c.km <= radiusKm);
-  const chosen = within.length > 0 ? within : candidates.slice(0, RELAX_COUNT);
-  return chosen.slice(0, max).map((c) => c.dest);
+  const base = within.length > 0 ? within : candidates.slice(0, RELAX_COUNT);
+  // Cities first, then city sub-units ("umkreise"). Within each group the distance
+  // order is preserved, so real cities lead and the query city's own districts
+  // fill in afterwards (or stand in entirely when no full city is in range).
+  const cities = base.filter((c) => !isDistrict(c.dest.name));
+  const districts = base.filter((c) => isDistrict(c.dest.name));
+  return [...cities, ...districts].slice(0, max).map((c) => c.dest);
 }
 
 /**
