@@ -1,0 +1,343 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AlertTriangle, CloudRain, Droplets, Flame, Navigation, Snowflake, Wind, Zap } from "lucide-react";
+import { useLocation } from "@/lib/location-context";
+import { useLocale } from "@/lib/i18n";
+import { useSevere } from "@/lib/hooks";
+import { fetchOfficialWarnings } from "@/lib/warnings";
+import { severityColor as alertSeverityColor, type WeatherAlert } from "@/lib/alerts";
+import {
+  CONVECTIVE_TIERS,
+  hazardTier,
+  type ConvectiveTier,
+  type HazardKey,
+  type Severe,
+} from "@/lib/severe";
+import { compass, fmtNum } from "@/lib/units";
+import { ACCENTS } from "@/lib/colors";
+import { cn } from "@/lib/cn";
+import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Gauge } from "@/components/ui/Gauge";
+import { HeatStrip } from "@/components/ui/HeatStrip";
+import { BarSeries } from "@/components/ui/BarSeries";
+import { CountUp } from "@/components/ui/CountUp";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { ErrorState } from "@/components/ui/ErrorState";
+
+type T = (k: string) => string;
+
+/** A 0-100 severity score → a calm→extreme colour. */
+function sevColor(score: number): string {
+  if (score < 15) return ACCENTS.good;
+  if (score < 40) return ACCENTS.mod;
+  if (score < 70) return ACCENTS.warn;
+  return ACCENTS.bad;
+}
+
+const TIER_COLOR: Record<ConvectiveTier, string> = {
+  none: ACCENTS.good,
+  marginal: ACCENTS.teal,
+  slight: ACCENTS.mod,
+  enhanced: ACCENTS.warn,
+  moderate: ACCENTS.bad,
+  high: ACCENTS.extreme,
+};
+
+const HAZARD_ICON: Record<HazardKey, typeof Wind> = {
+  wind: Wind,
+  hail: CloudRain,
+  flood: Droplets,
+  lightning: Zap,
+  heat: Flame,
+  cold: Snowflake,
+};
+
+const n0 = (v: number, tag: string) => fmtNum(Math.round(v) + 0, tag);
+
+export function SevereView() {
+  const { place } = useLocation();
+  const { t, tag } = useLocale();
+  const { data: sv, loading, error, retry } = useSevere(place.latitude, place.longitude);
+
+  // Official government warnings (NWS / Meteoalarm) — best-effort, never blocks.
+  const [warnings, setWarnings] = useState<WeatherAlert[]>([]);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetchOfficialWarnings(place, ctrl.signal)
+      .then((w) => { if (!ctrl.signal.aborted) setWarnings(w); })
+      .catch(() => { if (!ctrl.signal.aborted) setWarnings([]); });
+    return () => ctrl.abort();
+  }, [place]);
+
+  if (loading) {
+    return (
+      <div className="space-y-4">
+        <Skeleton className="h-44 rounded-3xl glass" />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Skeleton key={i} className="h-28 rounded-3xl glass" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (error || !sv) return <ErrorState onRetry={retry} />;
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      <ConvectiveOutlook sv={sv} t={t} tag={tag} />
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <PrecipNowcast sv={sv} t={t} tag={tag} />
+        <StormMotion sv={sv} t={t} tag={tag} />
+      </div>
+
+      <HazardMatrix sv={sv} t={t} tag={tag} />
+
+      <SeverityTimeline sv={sv} t={t} tag={tag} />
+
+      <Warnings warnings={warnings} t={t} />
+
+      <div className="flex items-start gap-2 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-xs text-ink-soft">
+        <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-300/90" aria-hidden="true" />
+        <span>{t("sev.disclaimer")}</span>
+      </div>
+    </div>
+  );
+}
+
+/* --------------------------- convective outlook hero ----------------------- */
+
+function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+  const o = sv.outlook;
+  const color = TIER_COLOR[o.tier];
+  const driverText = o.drivers
+    .map((d) => (d === "shear" ? t("sev.driverShear") : d === "lowTrigger" ? t("sev.driverLowTrigger") : t("sev.driverPulse")))
+    .join(" · ");
+  return (
+    <GlassCard edge="spotlight" edgeColor={color}>
+      <CardLabel>{t("sev.outlook")}</CardLabel>
+      <div className="mt-2 grid grid-cols-1 items-center gap-4 sm:grid-cols-[150px_1fr]">
+        <div className="mx-auto sm:mx-0">
+          <Gauge value={o.score} max={100} color={color} size={140} label={String(o.score)} sublabel={t(`sev.tier.${o.tier}`)} name={t("sev.outlook")} />
+        </div>
+        <div className="min-w-0">
+          {/* SPC-style categorical ladder. */}
+          <SeverityScale active={o.tierIdx} t={t} />
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-dim">
+            <span className="tnum">CAPE <span className="font-semibold text-ink-soft">{n0(o.capePeak, tag)}</span> J/kg</span>
+            <span className="tnum">
+              {t("sev.shear")}{" "}
+              <span className="font-semibold text-ink-soft">{sv.shearKnown ? n0(o.shearMs, tag) : t("sev.naData")}</span>
+              {sv.shearKnown ? " m/s" : ""}
+            </span>
+          </div>
+          {driverText && <div className="mt-1.5 text-xs font-medium" style={{ color }}>{driverText}</div>}
+        </div>
+      </div>
+      {sv.capeSeries.some((c) => c > 0) && (
+        <div className="mt-3 border-t border-white/[0.06] pt-3">
+          <div className="mb-1 text-[11px] text-ink-dim">CAPE · 12 h</div>
+          <HeatStrip
+            values={sv.capeSeries}
+            colorFor={(v) => sevColor(Math.min(100, (v / 3500) * 100))}
+            times={sv.capeTimes.map((x) => x.slice(11, 16))}
+            height={28}
+            tickEvery={3}
+            tickLabel={(i) => sv.capeTimes[i]?.slice(11, 16) ?? ""}
+            formatValue={(v) => `${n0(v, tag)} J/kg`}
+          />
+        </div>
+      )}
+    </GlassCard>
+  );
+}
+
+/** The 6-tier SPC ladder; the active tier is filled + labelled. */
+function SeverityScale({ active, t }: { active: number; t: T }) {
+  return (
+    <div className="flex gap-1" role="img" aria-label={`${t(`sev.tier.${CONVECTIVE_TIERS[active]}`)}`}>
+      {CONVECTIVE_TIERS.map((tier, i) => {
+        const on = i <= active;
+        return (
+          <div key={tier} className="flex-1">
+            <div
+              className="h-1.5 rounded-full transition"
+              style={{ background: on ? TIER_COLOR[tier] : "rgba(148,168,214,0.16)" }}
+            />
+            <div
+              className={cn(
+                "mt-1 truncate text-center text-[9px] font-medium transition",
+                i === active ? "text-ink" : "text-ink-dim/60",
+              )}
+            >
+              {t(`sev.tier.${tier}`)}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ------------------------------ precip nowcast ----------------------------- */
+
+function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+  const nc = sv.nowcast;
+  const headline =
+    nc.rainingNow && nc.stopsInMin != null
+      ? t("sev.rainStopsIn").replace("{n}", fmtNum(nc.stopsInMin, tag))
+      : nc.rainingNow
+        ? t("sev.rainNow")
+        : nc.startsInMin != null
+          ? t("sev.rainStartsIn").replace("{n}", fmtNum(nc.startsInMin, tag))
+          : t("sev.noRain");
+  const catColor = nc.category === "violent" ? ACCENTS.extreme : nc.category === "heavy" ? ACCENTS.bad : nc.category === "moderate" ? ACCENTS.warn : nc.category === "light" ? ACCENTS.info : ACCENTS.good;
+  return (
+    <GlassCard edge="ring" className="lg:col-span-2">
+      <CardLabel>{t("sev.nowcast")}</CardLabel>
+      <div className="mt-2 flex items-baseline gap-2">
+        <CloudRain className="size-5 self-center" style={{ color: catColor }} aria-hidden="true" />
+        <div className="text-lg font-semibold text-ink">{headline}</div>
+      </div>
+      {nc.peakRateMmH > 0 && (
+        <div className="tnum mt-0.5 text-xs text-ink-dim">
+          {t(`sev.rain.${nc.category}`)} · {fmtNum(Math.round(nc.peakRateMmH * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h
+        </div>
+      )}
+      <div className="mt-3">
+        <BarSeries
+          values={nc.ratesMmH}
+          color={(v) => (v <= 0 ? "rgba(120,150,210,0.18)" : v < 2.5 ? ACCENTS.info : v < 10 ? ACCENTS.warn : ACCENTS.bad)}
+          times={sv.nowcastTimes.map((x) => x.slice(11, 16))}
+          height={72}
+          tickEvery={2}
+          tickLabel={(i) => sv.nowcastTimes[i]?.slice(11, 16) ?? ""}
+          formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h`}
+        />
+      </div>
+    </GlassCard>
+  );
+}
+
+/* ------------------------------- storm motion ------------------------------ */
+
+function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+  const { bearingDeg, speedKmh } = sv.storm;
+  // A near-calm steering wind has no meaningful direction — show n/a, not a
+  // confident arrow at 0 km/h on an arbitrary bearing.
+  const indeterminate = speedKmh <= 0;
+  return (
+    <GlassCard edge="aurora" edgeColor={ACCENTS.info}>
+      <CardLabel>{t("sev.stormMotion")}</CardLabel>
+      <div className="mt-3 flex flex-col items-center gap-2">
+        <svg viewBox="0 0 120 120" width={120} height={120} aria-hidden="true">
+          <circle cx={60} cy={60} r={54} fill="none" stroke="rgba(148,168,214,0.14)" strokeWidth={1} />
+          {[0, 90, 180, 270].map((a) => {
+            const r = (a * Math.PI) / 180;
+            return <line key={a} x1={60 + 48 * Math.sin(r)} y1={60 - 48 * Math.cos(r)} x2={60 + 54 * Math.sin(r)} y2={60 - 54 * Math.cos(r)} stroke="rgba(148,168,214,0.3)" strokeWidth={1} />;
+          })}
+          {!indeterminate && (
+            <g transform={`rotate(${bearingDeg} 60 60)`}>
+              <line x1={60} y1={88} x2={60} y2={32} stroke={ACCENTS.info} strokeWidth={3} strokeLinecap="round" />
+              <path d="M60,26 l-6,11 l12,0 z" fill={ACCENTS.info} />
+            </g>
+          )}
+        </svg>
+        <div className="text-center">
+          <div className="text-sm font-semibold text-ink">
+            {indeterminate ? t("sev.naData") : `${compass(bearingDeg)} · ${n0(speedKmh, tag)} km/h`}
+          </div>
+          <div className="text-[11px] text-ink-dim">{t("sev.estimated")}</div>
+        </div>
+      </div>
+    </GlassCard>
+  );
+}
+
+/* ------------------------------ hazard matrix ------------------------------ */
+
+function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+  const tierLabel = (s: number) => [t("sev.lvlNone"), t("sev.lvlLow"), t("sev.lvlElevated"), t("sev.lvlHigh")][hazardTier(s)];
+  return (
+    <div>
+      <CardLabel as="h2" className="mb-3 text-[11px]">{t("sev.hazards")}</CardLabel>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {sv.hazards.map((h) => {
+          const Icon = HAZARD_ICON[h.key];
+          const na = h.score == null;
+          const score = h.score ?? 0;
+          const color = na ? "rgba(148,168,214,0.4)" : sevColor(score);
+          return (
+            <GlassCard key={h.key} padded={false} className="p-3" edge={!na && score >= 70 ? "spin" : undefined} edgeColor={color}>
+              <div className="flex items-center gap-1.5">
+                <Icon className="size-3.5 shrink-0" style={{ color }} aria-hidden="true" />
+                <span className="truncate text-[11px] font-medium text-ink-dim">{t(`sev.haz.${h.key}`)}</span>
+              </div>
+              <div className="mt-1.5 grid place-items-center">
+                <Gauge value={na ? 0 : score} max={100} color={color} size={76} thickness={7} label={na ? t("sev.naData") : n0(score, tag)} name={t(`sev.haz.${h.key}`)} />
+              </div>
+              <div className="mt-1 truncate text-center text-[10px] font-medium" style={{ color }}>
+                {na ? t("sev.naData") : tierLabel(score)}
+              </div>
+            </GlassCard>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ----------------------------- severity timeline --------------------------- */
+
+function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+  const hours = sv.timeline;
+  const labels = hours.map((h) => h.time.slice(11, 16));
+  return (
+    <GlassCard edge="breathe">
+      <CardLabel>{t("sev.timeline")}</CardLabel>
+      <div className="mt-3">
+        <HeatStrip
+          values={hours.map((h) => h.composite)}
+          colorFor={sevColor}
+          times={hours.map((h, i) => `${labels[i]}${h.leading ? " · " + t(`sev.haz.${h.leading}`) : ""}`)}
+          height={34}
+          tickEvery={Math.max(1, Math.ceil(hours.length / 8))}
+          tickLabel={(i) => labels[i]}
+          formatValue={(v) => n0(v, tag)}
+        />
+      </div>
+    </GlassCard>
+  );
+}
+
+/* -------------------------------- warnings --------------------------------- */
+
+function Warnings({ warnings, t }: { warnings: WeatherAlert[]; t: T }) {
+  return (
+    <GlassCard edge="ring">
+      <CardLabel>{t("sev.warnings")}</CardLabel>
+      {warnings.length === 0 ? (
+        <p className="mt-3 text-sm text-ink-dim">{t("sev.noWarnings")}</p>
+      ) : (
+        <div className="mt-3 flex flex-col gap-2" aria-live="polite">
+          {warnings.map((w) => (
+            <div key={w.id} className="flex items-start gap-3 rounded-2xl inset-surface p-3">
+              <span className="text-lg" aria-hidden="true">{w.icon}</span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-semibold text-ink">{w.title}</span>
+                  <span className="rounded-md px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: `${alertSeverityColor[w.severity]}22`, color: alertSeverityColor[w.severity] }}>
+                    {w.source ?? t("sev.derived")}
+                  </span>
+                </div>
+                <div className="mt-0.5 text-xs text-ink-soft">{w.detail}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </GlassCard>
+  );
+}

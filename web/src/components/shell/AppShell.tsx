@@ -1,20 +1,10 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { MotionConfig } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Globe2,
-  LayoutDashboard,
-  LineChart,
-  MapPinned,
-  Plane,
-  PlaneTakeoff,
-  Radar,
-  Sparkles,
-  Waves,
-} from "lucide-react";
+import { LayoutGrid, X } from "lucide-react";
 import WeatherBackground from "@/components/backgrounds/WeatherBackground";
 import { useForecastData } from "@/lib/forecast-context";
 import { useT } from "@/lib/i18n";
@@ -26,6 +16,7 @@ import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
 import { CommandSearch } from "./CommandSearch";
 import { PageTransition } from "./PageTransition";
+import { PRIMARY_NAV, PRO_NAV, isActive } from "./nav-items";
 
 /** Map a live weather condition to a foreground accent hex (mirrors colors.ts).
  *  Clear day → warm gold, rain/drizzle → brand cyan, snow → cold blue, thunder
@@ -48,23 +39,61 @@ function ACCENT_FOR_KIND(kind: WeatherKind, isDay: boolean): string {
   }
 }
 
-const MOBILE_NAV = [
-  { href: "/", key: "nav.home", icon: LayoutDashboard },
-  { href: "/map", key: "nav.radarShort", icon: Radar },
-  { href: "/cities", key: "nav.citiesShort", icon: MapPinned },
-  { href: "/outlook", key: "nav.outlookShort", icon: Globe2 },
-  { href: "/history", key: "nav.trendsShort", icon: LineChart },
-  { href: "/copilot", key: "nav.copilot", icon: Sparkles },
-  { href: "/travel", key: "nav.travelShort", icon: Plane },
-  { href: "/pro", key: "nav.proShort", icon: Waves },
-  { href: "/flugwetter", key: "nav.flightShort", icon: PlaneTakeoff },
-];
-
 export function AppShell({ children }: { children: ReactNode }) {
   const { forecast } = useForecastData();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const pathname = usePathname();
   const t = useT();
+
+  // Close the "Mehr" overflow sheet whenever the route changes (a tap navigated).
+  useEffect(() => {
+    setMoreOpen(false);
+  }, [pathname]);
+
+  // Is the current route one of the Profi/Fach views? Then the "Mehr" tab is active.
+  const proActive = PRO_NAV.some((it) => isActive(pathname, it.href));
+
+  // Modal focus management for the "Mehr" sheet (mirrors CommandSearch): trap Tab,
+  // focus into the sheet on open, restore focus on close, Escape closes, and lock
+  // the background scroll — so it behaves as a proper dialog for keyboard/SR users.
+  const moreDialogRef = useRef<HTMLDivElement>(null);
+  const moreRestoreRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!moreOpen) return;
+    moreRestoreRef.current = (document.activeElement as HTMLElement | null) ?? null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusId = window.setTimeout(() => {
+      moreDialogRef.current?.querySelector<HTMLElement>("a[href],button")?.focus();
+    }, 20);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMoreOpen(false);
+        return;
+      }
+      if (e.key === "Tab" && moreDialogRef.current) {
+        const f = moreDialogRef.current.querySelectorAll<HTMLElement>("a[href],button:not([disabled])");
+        if (!f.length) return;
+        const first = f[0];
+        const last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(focusId);
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      moreRestoreRef.current?.focus?.();
+    };
+  }, [moreOpen]);
 
   const kind = forecast ? weatherKind(forecast.current.weatherCode) : "partly";
   const isDay = forecast ? forecast.current.isDay : true;
@@ -109,19 +138,18 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      {/* Mobile bottom navigation. Eight tabs crowd a ~360px phone, so the label
-          is hidden on the smallest screens (icon-only, name still announced via
-          aria-label) and surfaces from `min-[480px]`. The active item gets a
-          brand pill so the target reads at a glance, and the bar clears the
-          notched safe area. */}
+      {/* Mobile bottom navigation: the 6 everyday views + a "Mehr" tab that opens
+          the Profi/Fach overflow sheet (so the bar never crowds a ~360px phone as
+          more pro views are added). Labels hide on the smallest screens (icon-only,
+          name still announced via aria-label) and surface from `min-[480px]`. */}
       <nav
         aria-label={t("aria.navPrimaryMobile")}
         className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-3xl glass-strong px-1.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
         style={{ "--accent-now": accentNow } as CSSProperties}
       >
-        {MOBILE_NAV.map(({ href, key, icon: Icon }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
-          const label = t(key);
+        {PRIMARY_NAV.map(({ href, shortKey, icon: Icon }) => {
+          const active = isActive(pathname, href);
+          const label = t(shortKey);
           return (
             <Link
               key={href}
@@ -134,13 +162,89 @@ export function AppShell({ children }: { children: ReactNode }) {
               )}
             >
               <Icon className="size-5 shrink-0" aria-hidden="true" />
-              {/* Label reveals a touch later (480px) and truncates within its tab,
-                  so seven localized labels never wrap to two lines / clip. */}
               <span className="hidden w-full truncate text-center min-[480px]:block">{label}</span>
             </Link>
           );
         })}
+        <button
+          type="button"
+          onClick={() => setMoreOpen((s) => !s)}
+          aria-label={t("nav.more")}
+          aria-expanded={moreOpen}
+          aria-haspopup="dialog"
+          aria-controls="more-sheet"
+          aria-current={proActive ? "page" : undefined}
+          className={cn(
+            "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
+            proActive || moreOpen ? "bg-brand/12 text-brand" : "text-ink-dim hover:text-ink-soft",
+          )}
+        >
+          <LayoutGrid className="size-5 shrink-0" aria-hidden="true" />
+          <span className="hidden w-full truncate text-center min-[480px]:block">{t("nav.more")}</span>
+        </button>
       </nav>
+
+      {/* "Mehr" overflow sheet — the Profi/Fach views as a tappable grid. */}
+      <AnimatePresence>
+        {moreOpen && (
+          <motion.div
+            className="fixed inset-0 z-50 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            <button
+              aria-label={t("act.close")}
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+              onClick={() => setMoreOpen(false)}
+            />
+            <motion.div
+              ref={moreDialogRef}
+              id="more-sheet"
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("nav.proGroup")}
+              className="absolute inset-x-2 bottom-2 rounded-3xl glass-strong p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+              initial={{ y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 40, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 420, damping: 36 }}
+            >
+              <div className="mb-3 flex items-center justify-between">
+                <span className="eyebrow text-[11px] font-semibold text-ink-dim">{t("nav.proGroup")}</span>
+                <button
+                  onClick={() => setMoreOpen(false)}
+                  aria-label={t("act.close")}
+                  className="grid size-8 place-items-center rounded-xl glass text-ink-soft transition hover:text-ink active:scale-95"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+              <div className="grid grid-cols-3 gap-2.5">
+                {PRO_NAV.map(({ href, key, icon: Icon }) => {
+                  const active = isActive(pathname, href);
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setMoreOpen(false)}
+                      className={cn(
+                        "flex flex-col items-center gap-2 rounded-2xl px-2 py-4 text-center text-xs font-medium transition",
+                        active ? "bg-brand/12 text-brand" : "glass text-ink-soft hover:text-ink",
+                      )}
+                    >
+                      <Icon className="size-6 shrink-0" aria-hidden="true" />
+                      <span className="w-full truncate leading-tight">{t(key)}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <CommandSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
     </MotionConfig>

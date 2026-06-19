@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getAirQuality, getBriefsForCoords, getForecast, type CurrentBrief } from "./open-meteo";
 import { getHistory, type History } from "./history";
 import { getFlugwetter, type Flugwetter } from "./flugwetter";
+import { getSevere, type Severe } from "./severe";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
 
@@ -368,6 +369,46 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
           loading: false,
           error: e instanceof Error ? e.message : "Failed to load aviation data",
         });
+      });
+    return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [memKey, nonce]);
+
+  const retry = useCallback(() => {
+    memCache.delete(memKey);
+    setNonce((n) => n + 1);
+  }, [memKey]);
+  return { ...state, retry };
+}
+
+export type SevereResult = AsyncState<Severe> & { retry: () => void };
+
+/** Load the Unwetter-Zentrale (severe) brief for a coordinate. Mirrors
+ *  useFlugwetter: per-coord TTL cache (namespaced `severe:`), AbortController,
+ *  retry. The minutely_15 + pressure-level payload is heavy; a throttle surfaces
+ *  as a recoverable error (the route's proxyJsonResilient also stale-serves). */
+export function useSevere(lat: number, lon: number): SevereResult {
+  const [state, setState] = useState<AsyncState<Severe>>({ data: null, loading: true, error: null });
+  const [nonce, setNonce] = useState(0);
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const memKey = `severe:${key}`;
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const cached = memGet<Severe>(memKey);
+    if (cached) {
+      setState({ data: cached, loading: false, error: null });
+      return () => ctrl.abort();
+    }
+    setState((s) => ({ ...s, loading: true, error: null }));
+    getSevere(lat, lon, ctrl.signal)
+      .then((data) => {
+        memSet(memKey, data);
+        setState({ data, loading: false, error: null });
+      })
+      .catch((e: unknown) => {
+        if (ctrl.signal.aborted) return;
+        setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load severe weather" });
       });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps

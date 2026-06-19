@@ -1,18 +1,6 @@
 "use client";
 
-import {
-  CloudSun,
-  Globe2,
-  LayoutDashboard,
-  LineChart,
-  MapPinned,
-  Plane,
-  PlaneTakeoff,
-  Plus,
-  Radar,
-  Sparkles,
-  Waves,
-} from "lucide-react";
+import { CloudSun, Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -27,18 +15,7 @@ import { Flag } from "@/components/ui/Flag";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import type { GeoPlace } from "@/lib/types";
 import type { Destination } from "@/lib/travel-data";
-
-const NAV = [
-  { href: "/", key: "nav.overview", icon: LayoutDashboard },
-  { href: "/map", key: "nav.radar", icon: Radar },
-  { href: "/cities", key: "nav.cities", icon: MapPinned },
-  { href: "/outlook", key: "nav.outlook", icon: Globe2 },
-  { href: "/history", key: "nav.trends", icon: LineChart },
-  { href: "/copilot", key: "nav.ai", icon: Sparkles },
-  { href: "/travel", key: "nav.travel", icon: Plane },
-  { href: "/pro", key: "nav.pro", icon: Waves },
-  { href: "/flugwetter", key: "nav.flight", icon: PlaneTakeoff },
-];
+import { PRIMARY_NAV, PRO_NAV, isActive, type NavItem } from "./nav-items";
 
 export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const pathname = usePathname();
@@ -128,9 +105,12 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
         </span>
       </Link>
 
-      <nav aria-label={t("aria.navPrimary")} className="flex flex-col gap-1">
-        {NAV.map(({ href, key, icon: Icon }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+      {(() => {
+        // One sidebar row, shared by the everyday + Profi groups. The active-rail
+        // layoutId is shared so it springs between any two routes.
+        const NavRow = ({ item }: { item: NavItem }) => {
+          const { href, key, icon: Icon } = item;
+          const active = isActive(pathname, href);
           return (
             <Link
               key={href}
@@ -138,17 +118,12 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
               aria-current={active ? "page" : undefined}
               className={cn(
                 "group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition",
-                active
-                  ? "glass text-ink"
-                  : "text-ink-soft hover:bg-white/5 hover:text-ink",
+                active ? "glass text-ink" : "text-ink-soft hover:bg-white/5 hover:text-ink",
               )}
             >
               {active && (
                 <motion.span
                   layoutId="nav-rail"
-                  // Weather-reactive accent (defaults to brand cyan) so the
-                  // active-route rail glows with the live condition, matching the
-                  // mobile bottom-nav pill and the card sheen.
                   className="absolute start-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-full"
                   style={{ background: "var(--accent-now)" }}
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
@@ -159,8 +134,22 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
               {t(key)}
             </Link>
           );
-        })}
-      </nav>
+        };
+        return (
+          <nav aria-label={t("aria.navPrimary")} className="flex flex-col gap-1">
+            {PRIMARY_NAV.map((item) => (
+              <NavRow key={item.href} item={item} />
+            ))}
+            {/* Professional / fachlich views, grouped under a quiet heading. */}
+            <div className="eyebrow on-glass mt-3 px-3.5 pb-1 text-[10px] font-semibold text-ink-dim">
+              {t("nav.proGroup")}
+            </div>
+            {PRO_NAV.map((item) => (
+              <NavRow key={item.href} item={item} />
+            ))}
+          </nav>
+        );
+      })()}
 
       <div className="flex-1 overflow-y-auto no-scrollbar">
         {/* Favoriten — the user's starred places. The header always shows so a
