@@ -536,9 +536,9 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
         <span className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-accent to-brand-2 shadow-lg shadow-accent/30">
           <Sparkles className="size-5 text-white" />
         </span>
-        <div>
+        <div className="min-w-0 flex-1">
           <div className="font-semibold text-ink">SKYCAST Copilot</div>
-          <div className="text-xs text-ink-dim">{t("chat.liveContext")} {place.name} · {t("chat.poweredBy")}</div>
+          <div className="truncate text-xs text-ink-dim">{t("chat.liveContext")} {place.name} · {t("chat.poweredBy")}</div>
         </div>
         <button
           type="button"

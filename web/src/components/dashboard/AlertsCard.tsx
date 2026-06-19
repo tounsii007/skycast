@@ -128,11 +128,12 @@ export function AlertsCard() {
               style={{ background: `${severityColor[a.severity]}12` }}
             >
               <div className="flex items-center gap-2">
-                <span className="text-base">{a.icon}</span>
+                <span className="shrink-0 text-base">{a.icon}</span>
                 {/* on-glass scrim — same AA guarantee as the badge: the severity
                     hue stays vivid while the dark per-glyph halo keeps the small
-                    bold title ≥ 4.5:1 over any glass/heatmap backdrop. */}
-                <span className="on-glass text-sm font-semibold" style={{ color: severityColor[a.severity] }}>
+                    bold title ≥ 4.5:1 over any glass/heatmap backdrop. min-w-0 +
+                    truncate so a long localized title yields to the source badge. */}
+                <span className="on-glass min-w-0 truncate text-sm font-semibold" style={{ color: severityColor[a.severity] }}>
                   {a.title}
                 </span>
                 {a.source && (

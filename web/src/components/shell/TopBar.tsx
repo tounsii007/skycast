@@ -162,7 +162,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         )}
       </div>
 
-      <div className="ms-auto flex items-center gap-2">
+      <div className="ms-auto flex shrink-0 items-center gap-2">
         <button
           onClick={onOpenSearch}
           aria-label={t("act.search")}
