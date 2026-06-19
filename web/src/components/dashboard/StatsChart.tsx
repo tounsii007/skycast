@@ -193,8 +193,8 @@ export function StatsChart() {
                   </linearGradient>
                 </defs>
                 <path d={area} fill="url(#tband)" />
-                <motion.path {...draw} d={lineMax} fill="none" stroke={ACCENTS.warn} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-                <motion.path {...draw} d={lineMin} fill="none" stroke={BRAND} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                <motion.path {...draw} d={lineMax} fill="none" stroke={ACCENTS.warn} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                <motion.path {...draw} d={lineMin} fill="none" stroke={BRAND} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                 {maxV.map((v, i) =>
                   labelled(i) ? (
                     <text key={`hi${i}`} x={x(i)} y={yMax[i] - 7} textAnchor="middle" fontSize="9" fill={ACCENTS.warn}>{fmtNum(Math.round(v), tag)}°</text>
@@ -241,7 +241,7 @@ export function StatsChart() {
             return (
               <g>
                 <path d={`${line} L${x(vals.length - 1)},${padY + innerH} L${x(0)},${padY + innerH} Z`} fill={ACCENT} fillOpacity="0.12" />
-                <motion.path {...draw} d={line} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                <motion.path {...draw} d={line} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                 {vals.map((_, i) => (
                   <circle key={i} cx={x(i)} cy={ys[i]} r="2.5" fill={ACCENT} />
                 ))}
