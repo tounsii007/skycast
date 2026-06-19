@@ -327,6 +327,12 @@ function localDayFromOffset(iso: string, offsetHours: number): string {
  *   OVERRIDES `timezone` for the daily bucketing — this is how the fetch path
  *   threads a longitude-derived solar offset so the daily min/max land on the
  *   correct local-day boundary even though met.no compact carries no zone.
+ * @param nowMs optional "now" (epoch ms). met.no's data is issued with a lag, so
+ *   its timeseries often STARTS an hour or more in the past — `series[0]` would
+ *   then surface a stale "current" reading (e.g. an earlier shower) for the hero.
+ *   When provided, the CURRENT block is derived from the entry nearest to now (the
+ *   actual current hour) instead of blindly series[0]. Omitted in unit tests →
+ *   series[0], preserving deterministic fixtures.
  */
 export function mapMetNoToOpenMeteo(
   raw: MetNoResponse,
@@ -334,8 +340,26 @@ export function mapMetNoToOpenMeteo(
   lon: number,
   timezone = "UTC",
   offsetHours?: number,
+  nowMs?: number,
 ): OpenMeteoShaped {
   const series = raw.properties?.timeseries ?? [];
+
+  // Index of the timeseries entry that best represents "now" — the one nearest to
+  // nowMs (met.no data can lag, so series[0] may be an hour-old analysis step).
+  // Defaults to 0 when nowMs is absent (unit-test fixtures stay deterministic).
+  let curIdx = 0;
+  if (nowMs != null && series.length > 0) {
+    let best = Infinity;
+    for (let k = 0; k < series.length; k++) {
+      const tt = Date.parse(series[k].time);
+      if (!Number.isFinite(tt)) continue;
+      const d = Math.abs(tt - nowMs);
+      if (d < best) {
+        best = d;
+        curIdx = k;
+      }
+    }
+  }
 
   // Bucket each timeseries instant by local day: prefer the explicit numeric
   // offset (longitude-derived fallback), else the IANA zone (e.g. unit tests).
@@ -488,8 +512,10 @@ export function mapMetNoToOpenMeteo(
     }
   }
 
-  // ---- current: derived from the first timeseries entry ----
-  const first = series[0];
+  // ---- current: derived from the entry nearest to "now" (curIdx) ----
+  // Not blindly series[0]: met.no data can be issued an hour late, so series[0]
+  // may be a stale analysis step. curIdx aligns "current" to the actual hour.
+  const first = series[curIdx];
   const fi = first?.data?.instant?.details ?? {};
   const fSym =
     first?.data?.next_1_hours?.summary?.symbol_code ??
@@ -591,5 +617,7 @@ export async function fetchMetNoForecast(
   // the daily min/max by the wrong day boundary for non-UTC longitudes. Derive a
   // best-effort solar offset from longitude (15°/hour) and bucket the daily by
   // that local-day boundary instead — clearly better than UTC.
-  return mapMetNoToOpenMeteo(raw, lat, lon, "UTC", estimateOffsetHours(lon));
+  // Pass "now" so the CURRENT block aligns to the actual current hour rather than
+  // met.no's possibly-lagged series[0] (an hour-old analysis step).
+  return mapMetNoToOpenMeteo(raw, lat, lon, "UTC", estimateOffsetHours(lon), Date.now());
 }

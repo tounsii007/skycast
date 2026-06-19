@@ -292,7 +292,7 @@ describe("mapMetNoToOpenMeteo", () => {
     expect(Number(mapped.current.wind_gusts_10m)).toBeGreaterThan(0); // wind is 5 m/s in the fixture
   });
 
-  it("derives current{} from the first timeseries entry", () => {
+  it("derives current{} from the first timeseries entry (no nowMs)", () => {
     const c = mapped.current;
     expect(c.time).toBe("2026-06-14T12:00");
     expect(c.temperature_2m).toBe(18.4);
@@ -300,6 +300,17 @@ describe("mapMetNoToOpenMeteo", () => {
     expect(c.wind_speed_10m).toBe(18); // 5 m/s
     expect(c.pressure_msl).toBe(1013.2);
     expect(c.precipitation).toBe(0.2);
+  });
+
+  it("aligns current{} to the entry nearest 'now' when nowMs is given (met.no issuance lag)", () => {
+    // now ≈ the 2nd entry (13:00) → current derives from THAT step, not the older
+    // series[0] (12:00). This is what stops a hero stuck an hour behind reality.
+    const at13 = mapMetNoToOpenMeteo(fixture(), 59.91, 10.75, "UTC", undefined, Date.parse("2026-06-14T13:05:00Z"));
+    expect(at13.current.time).toBe("2026-06-14T13:00");
+    expect(at13.current.temperature_2m).toBe(21);
+    expect(at13.current.weather_code).toBe(65); // the 13:00 step (heavyrain), not 12:00's partlycloudy
+    // Omitting nowMs keeps the deterministic series[0] behaviour.
+    expect(mapped.current.time).toBe("2026-06-14T12:00");
   });
 
   it("aggregates daily buckets per LOCAL day with max/min/sum/code/wind", () => {
