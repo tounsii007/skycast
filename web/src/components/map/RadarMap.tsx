@@ -506,6 +506,18 @@ export function RadarMap() {
     wind: { title: t("map.legWind"), unit: spdU, stops: ["#78beff", "#78e6c8", "#ffd24c", "#ff5d6c"], ticks: [0, 20, 40, 60].map((k) => fmtSpeed(k, units, tag)) },
   };
 
+  // Viewport briefing — aggregate the sampled grid currently IN VIEW so the map
+  // answers "what's the spread out there" at a glance, not just one tapped point
+  // (an analysis gap). Built from the heatmap grid the map already samples.
+  const vp = points.length
+    ? {
+        tMin: Math.min(...points.map((p) => p.temperature)),
+        tMax: Math.max(...points.map((p) => p.temperature)),
+        wMax: Math.max(...points.map((p) => p.windSpeed)),
+        cloud: Math.round(points.reduce((a, p) => a + p.cloudCover, 0) / points.length),
+      }
+    : null;
+
   return (
     <div className="relative h-[78vh] min-h-[560px] overflow-hidden rounded-3xl glass-strong">
       <CardEdge variant="ring" />
@@ -617,6 +629,27 @@ export function RadarMap() {
         )}
         {sampling && <div className="mt-1 text-brand">{t("map.sampling")}</div>}
       </div>
+
+      {/* Viewport briefing — temp spread, peak wind + mean cloud over the grid
+          currently in view, so the map answers "what's it like out there" not
+          just at one tapped point. A slim centred glass pill; hidden on phones
+          where it would crowd the small map between the corner controls. */}
+      {vp && (
+        <div className="pointer-events-none absolute left-1/2 top-4 z-10 hidden -translate-x-1/2 items-center gap-3 rounded-2xl glass px-3.5 py-2 text-xs md:flex">
+          <span className="flex items-center gap-1.5">
+            <Thermometer className="size-3.5 text-warn" aria-hidden="true" />
+            <span className="tnum font-semibold text-ink">{fmtTemp(vp.tMin, units, true, tag)}–{fmtTemp(vp.tMax, units, true, tag)}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <WindIcon className="size-3.5 text-brand" aria-hidden="true" />
+            <span className="tnum font-semibold text-ink">{fmtSpeed(vp.wMax, units, tag)} {spdU}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Cloudy className="size-3.5 text-ink-soft" aria-hidden="true" />
+            <span className="tnum font-semibold text-ink">{fmtNum(vp.cloud, tag)}%</span>
+          </span>
+        </div>
+      )}
 
       {/* Zoom controls — glass buttons pinned to the BOTTOM-right so they own that
           corner: the legend keeps the top-right and the timeline spans the bottom,

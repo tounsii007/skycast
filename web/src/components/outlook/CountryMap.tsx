@@ -477,10 +477,20 @@ export function CountryMap({
         <div
           className="pointer-events-none absolute bottom-3 left-3 z-[4] flex items-center gap-2 rounded-xl glass px-2.5 py-1.5"
           role="img"
-          aria-label={`${t("outlook.legend")}: ${fmtTemp(tMin, units, true, tag)} – ${fmtTemp(tMax, units, true, tag)}`}
+          aria-label={`${t("outlook.legend")}: ${fmtTemp(tMin, units, true, tag)} – ${fieldStats ? `${fmtTemp(fieldStats.mean, units, true, tag)} – ` : ""}${fmtTemp(tMax, units, true, tag)}`}
         >
           <span className="on-glass text-[11px] font-bold tnum text-ink">{fmtTemp(tMin, units, true, tag)}</span>
-          <span className="h-2 w-24 rounded-full ring-1 ring-white/15" style={{ background: rampCss }} />
+          {/* Gradient with a dot marking where the national MEAN sits on the ramp,
+              so the legend reads as min → average → max, not just the extremes. */}
+          <span className="relative h-2 w-24 rounded-full ring-1 ring-white/15" style={{ background: rampCss }}>
+            {fieldStats && Number.isFinite(fieldStats.mean) && tMax > tMin && (
+              <span
+                className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-2 ring-bg"
+                style={{ left: `${Math.max(4, Math.min(96, ((fieldStats.mean - tMin) / (tMax - tMin)) * 100))}%` }}
+                aria-hidden="true"
+              />
+            )}
+          </span>
           <span className="on-glass text-[11px] font-bold tnum text-ink">{fmtTemp(tMax, units, true, tag)}</span>
         </div>
       )}
