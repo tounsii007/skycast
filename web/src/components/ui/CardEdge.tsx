@@ -20,6 +20,10 @@ export function useSpotlight() {
   const node = useRef<HTMLElement | null>(null);
   const pos = useRef({ x: 0, y: 0 });
   return (e: ReactPointerEvent<HTMLElement>) => {
+    // Respect prefers-reduced-motion: don't track the cursor (the CSS reduced-
+    // motion block also pins the hotspot to its static default), so the spotlight
+    // stays still for users who asked for less motion.
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     node.current = e.currentTarget;
     pos.current.x = e.clientX;
     pos.current.y = e.clientY;

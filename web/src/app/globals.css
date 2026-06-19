@@ -395,6 +395,9 @@ body {
   .card-edge-aurora .card-edge-spinner {
     transform: translate(-50%, -50%) rotate(125deg);
   }
+  /* Pin the pointer spotlight to its static default so it never tracks the
+     cursor (the useSpotlight handler also early-returns under reduced motion). */
+  .card-edge-spotlight { --mx: 50%; --my: 0%; }
 }
 
 /* Accent-tinted soft glow for the hero weather icon, driven by `--accent-now`
