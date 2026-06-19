@@ -132,7 +132,7 @@ export function TravelCard() {
         ))}
       </div>
 
-      <div className="mt-3 flex flex-1 flex-col gap-1.5">
+      <div className="mt-3 flex flex-col gap-1.5 overflow-y-auto no-scrollbar xl:max-h-96">
         {(loading || nearbyPending) && ranked.length === 0 ? (
           Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-2xl" />)
         ) : ranked.length === 0 ? (
