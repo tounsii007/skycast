@@ -34,6 +34,10 @@ export interface Band {
 }
 
 export interface ProInsights {
+  /** Naive-local hourly timestamps ("YYYY-MM-DDTHH:MM"), aligned to index 0 of
+   *  every `series` below (they all start at the current hour). Lets a chart
+   *  label a hovered point with its wall-clock time. Up to 24 entries. */
+  times: string[];
   solar: {
     nowGHI: number; // W/m² now
     peakGHI: number; // W/m² peak today
@@ -164,6 +168,9 @@ export async function getProfessional(
   if (idx < 0) idx = 0;
   // Open-Meteo samples are nullable; `n` coerces null/string → finite number.
   const next24 = (arr?: Sample[]) => (arr ?? []).slice(idx, idx + 24).map(n);
+  // The matching wall-clock timestamps for index 0..23 of every series below
+  // (all sliced from `idx`), so charts can label a hovered point with its time.
+  const hourTimes = times.slice(idx, idx + 24);
 
   const ghiSeries = next24(d.hourly.shortwave_radiation);
   const wind120Series = next24(d.hourly.wind_speed_120m);
@@ -190,13 +197,12 @@ export async function getProfessional(
   const gdd = Math.max(0, (tmax + minTonight) / 2 - 10);
   const windNow = n(d.current.wind_speed_10m);
 
-  // Aviation flight category (estimate from visibility + cloud cover).
+  // Aviation: keep current visibility + total cloud for the card readout. The
+  // flight CATEGORY is estimated further down (`category`), once the hourly
+  // temperature / dew-point series exist — it needs the T−Td spread to estimate
+  // a cloud ceiling rather than misusing raw cloud-cover % as a ceiling proxy.
   const visKm = visNow / 1000;
   const cloud = n(d.current.cloud_cover);
-  let category: FlightCategory = "VFR";
-  if (visKm < 1.6 || cloud >= 95) category = "LIFR";
-  else if (visKm < 5 || cloud >= 88) category = "IFR";
-  else if (visKm < 8 || cloud >= 75) category = "MVFR";
 
   /* ---- shared new hourly series (next 24h from the current hour) ---- */
   const tempHr = next24(d.hourly.temperature_2m);
@@ -213,6 +219,30 @@ export async function getProfessional(
   const isDayNow = hasArr(d.hourly.is_day) ? n(d.hourly.is_day[idx]) === 1 : true;
   const tNow = n(d.current.temperature_2m);
   const gustNow = n(d.current.wind_gusts_10m);
+
+  /* Aviation flight category (estimate) — the real METAR rule is the MORE
+     restrictive of the ceiling band and the visibility band, so we compute each
+     independently and take the worse, instead of the old approach that misused
+     total cloud-cover % as a stand-in for the ceiling (high overcast was wrongly
+     flagged IFR/LIFR even in unlimited-ceiling VFR conditions).
+
+     Ceiling: only a broken/overcast LOW deck forms a ceiling, so we gate on
+     cloud_cover_low ≥ 50 % (≈ the BKN threshold); with little low cloud the sky
+     is effectively unlimited. Its HEIGHT is estimated from the temperature–
+     dew-point spread via the Espy/LCL rule of thumb (~410 ft of cloud base per
+     °C of spread) — the standard convective cloud-base approximation. */
+  const t0 = tempHr[0] ?? tNow;
+  const dew0 = dewSeries[0] ?? t0;
+  const spread0 = Math.max(0, t0 - dew0);
+  const lowCloud = n(d.current.cloud_cover_low);
+  const ceilingFt = lowCloud >= 50 ? 410 * spread0 : Infinity;
+  const visSm = visKm / 1.60934; // statute miles (METAR visibility unit)
+  const RANK: Record<FlightCategory, number> = { VFR: 0, MVFR: 1, IFR: 2, LIFR: 3 };
+  const catCeil: FlightCategory =
+    ceilingFt < 500 ? "LIFR" : ceilingFt < 1000 ? "IFR" : ceilingFt <= 3000 ? "MVFR" : "VFR";
+  const catVis: FlightCategory =
+    visSm < 1 ? "LIFR" : visSm < 3 ? "IFR" : visSm <= 5 ? "MVFR" : "VFR";
+  const category: FlightCategory = RANK[catCeil] >= RANK[catVis] ? catCeil : catVis;
 
   /* Degree days (base 18 °C) — energy heating/cooling load. */
   const tmean0 = (tmax + minTonight) / 2;
@@ -314,6 +344,7 @@ export async function getProfessional(
   }
 
   return {
+    times: hourTimes,
     solar: { nowGHI, peakGHI, kWhPerKWp, peakSunHours, series: ghiSeries },
     wind: { now100, capacityFactorNow, avgCF24h, series: cfSeries },
     agri: {

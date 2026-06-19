@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { BRAND } from "@/lib/colors";
 import { cn } from "@/lib/cn";
@@ -25,6 +25,9 @@ interface Props {
   live?: boolean;
   /** Crosshair scrubbing with a value tooltip on hover/drag (default false). */
   interactive?: boolean;
+  /** Wall-clock labels parallel to `values` (e.g. "14:00"). When supplied, the
+   *  scrub tooltip shows the hovered point's time next to its value. */
+  times?: string[];
   /** Faint dashed reference line at the first value (default false). */
   baseline?: boolean;
   /** Anchor the y-axis at 0 so curve height reflects absolute magnitude (default
@@ -50,6 +53,7 @@ export function Sparkline({
   dot = true,
   live = true,
   interactive = false,
+  times,
   baseline = false,
   zeroBaseline = false,
   formatValue,
@@ -208,21 +212,38 @@ export function Sparkline({
         />
       )}
 
-      {/* Crosshair tracking dot + value tooltip while scrubbing. */}
+      {/* Crosshair tracking dot while scrubbing. */}
       {hover !== null && (
-        <>
-          <span
-            className="pointer-events-none absolute size-2 rounded-full ring-2 ring-[var(--surface,#0b1220)]"
-            style={{ left: leftPct(hover), top: topPx(hover), translate: "-50% -50%", background: color, boxShadow: `0 0 8px 1px ${color}` }}
-          />
-          <div
-            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-[130%] whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2 py-0.5 text-[11px] font-semibold tabular-nums shadow-lg backdrop-blur"
-            style={{ left: `${clamp((pts[hover][0] / w) * 100, 16, 84)}%`, top: topPx(hover), color }}
-          >
-            {formatValue ? formatValue(values[hover]) : values[hover]}
-          </div>
-        </>
+        <span
+          className="pointer-events-none absolute size-2 rounded-full ring-2 ring-[var(--surface,#0b1220)]"
+          style={{ left: leftPct(hover), top: topPx(hover), translate: "-50% -50%", background: color, boxShadow: `0 0 8px 1px ${color}` }}
+        />
       )}
+
+      {/* Floating readout chip: the hovered value plus its wall-clock time (when
+          `times` is supplied). A single persistent chip (stable key) that just
+          repositions during the scrub, with a short framer fade in/out at the
+          start/end so it feels live rather than teleporting. */}
+      <AnimatePresence>
+        {hover !== null && (
+          <motion.div
+            key="sp-tip"
+            className="pointer-events-none absolute z-10 flex -translate-x-1/2 -translate-y-[155%] items-baseline gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2 py-1 shadow-lg backdrop-blur"
+            style={{ left: `${clamp((pts[hover][0] / w) * 100, 16, 84)}%`, top: topPx(hover) }}
+            initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.14, ease: EASE }}
+          >
+            <span className="text-[11px] font-semibold tabular-nums" style={{ color }}>
+              {formatValue ? formatValue(values[hover]) : values[hover]}
+            </span>
+            {times?.[hover] && (
+              <span className="text-[10px] font-medium tabular-nums text-ink-dim">{times[hover]}</span>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -18,7 +18,7 @@ import {
 import { getProfessional, BAND, type ProInsights } from "@/lib/professional";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { compass, fmtNum, fmtSpeed, toDistance, unitsFor } from "@/lib/units";
+import { compass, fmtClock, fmtNum, fmtSpeed, toDistance, unitsFor } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
 import { Sparkline } from "@/components/ui/Sparkline";
@@ -86,6 +86,9 @@ export function ProBoard() {
   }
 
   const { solar, wind, agri, aviation, marine, degreeDays, fire, uv, storm, vpd, fog } = data;
+  // Localized wall-clock labels parallel to every series (all start at the
+  // current hour), so the Sparkline scrub tooltip can show "value · time".
+  const hourLabels = data.times.map((s) => fmtClock(s, tag));
   const u = unitsFor(units);
   const spd = u.speed;
   const distLabel = u.distance; // "km" | "mi"
@@ -124,7 +127,7 @@ export function ProBoard() {
             </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.solar.yield")}</span>
           </div>
-          <Sparkline values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={56} interactive zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
+          <Sparkline values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={56} interactive times={hourLabels} zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
           <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(solar.nowGHI), tag)}</div>{t("pro.solar.now")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(solar.peakGHI), tag)}</div>{t("pro.lbl.peak")}</div>
@@ -147,7 +150,7 @@ export function ProBoard() {
             </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.wind.capacityNow")}</span>
           </div>
-          <Sparkline values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={56} interactive zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} %`} />
+          <Sparkline values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={56} interactive times={hourLabels} zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} %`} />
           <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(wind.now100, units, tag)} {spd}</div>{t("pro.wind.hubWind")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(wind.avgCF24h * 100), tag)}%</div>{t("pro.wind.avg24h")}</div>
@@ -179,7 +182,7 @@ export function ProBoard() {
           </div>
           {/* 12h visibility trend — the deterioration story pilots actually fly by
               (zero-baseline so 0 km reads as worst). */}
-          <Sparkline values={aviation.series.length ? aviation.series : [0, 0]} color={CAT_COLOR[aviation.category]} height={40} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(Math.round(toDistance(n, units)), tag)} ${distLabel}`} />
+          <Sparkline values={aviation.series.length ? aviation.series : [0, 0]} color={CAT_COLOR[aviation.category]} height={40} interactive times={hourLabels} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(Math.round(toDistance(n, units)), tag)} ${distLabel}`} />
         </GlassCard>
       </motion.div>
 
@@ -202,7 +205,7 @@ export function ProBoard() {
           </div>
           {/* 6h rain micro-curve — growers care WHEN the rain lands, not just the
               6h total (e.g. whether a spray window stays dry). */}
-          <Sparkline values={agri.rainSeries.length ? agri.rainSeries : [0, 0]} color={BRAND} height={36} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
+          <Sparkline values={agri.rainSeries.length ? agri.rainSeries : [0, 0]} color={BRAND} height={36} interactive times={hourLabels} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
         </GlassCard>
       </motion.div>
 
@@ -248,7 +251,7 @@ export function ProBoard() {
               <div className="text-xs text-ink-dim">{t("pro.dd.cdd")}</div>
             </div>
           </div>
-          <Sparkline values={degreeDays.series.length ? degreeDays.series : [0, 0]} color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} height={48} interactive zeroBaseline className="mt-3" formatValue={(n) => fmtNum(n, tag, { maximumFractionDigits: 1 })} />
+          <Sparkline values={degreeDays.series.length ? degreeDays.series : [0, 0]} color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} height={48} interactive times={hourLabels} zeroBaseline className="mt-3" formatValue={(n) => fmtNum(n, tag, { maximumFractionDigits: 1 })} />
           <div className="mt-2 text-xs text-ink-soft">{ddMode} · {ddTrend}</div>
         </GlassCard>
       </motion.div>
@@ -294,7 +297,7 @@ export function ProBoard() {
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(uv.max), tag)}</span> {t("pro.lbl.peakToday")}</div>
             </div>
           </div>
-          <Sparkline values={uv.series.length ? uv.series : [0, 0]} color={uv.color} height={44} interactive zeroBaseline className="mt-2" formatValue={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
+          <Sparkline values={uv.series.length ? uv.series : [0, 0]} color={uv.color} height={44} interactive times={hourLabels} zeroBaseline className="mt-2" formatValue={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
           <div className="mt-2">
             <span
               className="rounded-full px-3 py-1 text-xs font-medium"
@@ -328,7 +331,7 @@ export function ProBoard() {
             </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.storm.cape")}</span>
           </div>
-          <Sparkline values={storm.series.length ? storm.series : [0, 0]} color={storm.color} height={48} interactive zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
+          <Sparkline values={storm.series.length ? storm.series : [0, 0]} color={storm.color} height={48} interactive times={hourLabels} zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
           <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(storm.peakProb), tag)}%</div>{t("pro.storm.rainChance")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(storm.maxGust, units, tag)} {spd}</div>{t("pro.storm.maxGust")}</div>
@@ -357,7 +360,7 @@ export function ProBoard() {
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(vpd.peak, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa</span> {t("pro.lbl.peakToday")}</div>
             </div>
           </div>
-          <Sparkline values={vpd.series.length ? vpd.series : [0, 0]} color={vpd.color} height={44} interactive zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
+          <Sparkline values={vpd.series.length ? vpd.series : [0, 0]} color={vpd.color} height={44} interactive times={hourLabels} zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
         </GlassCard>
       </motion.div>
 
@@ -384,7 +387,7 @@ export function ProBoard() {
           </div>
           {/* 12h temp−dewpoint spread — the real fog predictor: as the curve
               approaches the zero baseline the air saturates and fog forms. */}
-          <Sparkline values={fog.series.length ? fog.series : [0, 0]} color={fog.color} height={40} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} />
+          <Sparkline values={fog.series.length ? fog.series : [0, 0]} color={fog.color} height={40} interactive times={hourLabels} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} />
           {fog.lowVis && (
             <div className="mt-2"><span className="rounded-full bg-warn/15 px-3 py-1 text-xs font-medium text-warn">{t("pro.fog.lowVis")} {fmtNum(Math.round(fog.visM), tag)} m</span></div>
           )}
@@ -400,7 +403,7 @@ export function ProBoard() {
               wind (cyan line) overlaid — each scaled to its own range so the
               SHAPE/timing of both renewables reads at a glance. */}
           <div className="relative mt-3 h-[60px]">
-            <Sparkline values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={60} zeroBaseline dot={false} live={false} />
+            <Sparkline values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={60} interactive times={hourLabels} zeroBaseline dot={false} live={false} formatValue={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
             <div className="pointer-events-none absolute inset-0">
               <Sparkline values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={60} zeroBaseline fill={false} dot={false} live={false} />
             </div>

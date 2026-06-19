@@ -13,6 +13,9 @@ export const PRO_CURRENT_FIELDS = [
   "wind_direction_10m",
   "wind_gusts_10m",
   "cloud_cover",
+  // Low-level cloud fraction: the deck that actually forms a flight ceiling, so
+  // the aviation estimate can reason about a ceiling instead of total cover.
+  "cloud_cover_low",
 ] as const;
 
 /** Open-Meteo `hourly` series the Pro board needs (next-48h arrays). */

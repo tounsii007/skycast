@@ -7,6 +7,7 @@ import {
   fmtNum,
   fmtTemp,
   fmtSpeed,
+  fmtClock,
   compass,
   dewPoint,
   aqiBand,
@@ -173,5 +174,36 @@ describe("inkOn", () => {
   });
   it("returns dark ink on bright (warm/amber) chips", () => {
     expect(inkOn(24)).toBe("#06122a");
+  });
+});
+
+describe("fmtClock — naive-local wall-clock formatting", () => {
+  it("renders a 24h locale as HH:MM straight from the string", () => {
+    expect(fmtClock("2026-06-19T22:00", "de")).toBe("22:00");
+    expect(fmtClock("2026-06-19T07:05", "de")).toBe("07:05");
+    expect(fmtClock("2026-06-19T00:00", "de")).toBe("00:00");
+  });
+
+  it("respects a 12h locale's AM/PM convention", () => {
+    const s = fmtClock("2026-06-19T22:00", "en-US");
+    expect(s).toMatch(/10[:.]00/);
+    expect(s.toUpperCase()).toContain("PM");
+  });
+
+  it("renders Arabic-Indic digits for ar (no Western digits)", () => {
+    expect(fmtClock("2026-06-19T14:00", "ar")).not.toMatch(/[0-9]/);
+  });
+
+  it("does NOT drift with the host timezone (UTC-pinned)", () => {
+    // The input is already local to the place, so the label must echo its own
+    // HH:MM regardless of the machine's zone — guards against a regression that
+    // re-introduces a `new Date(str)` + `timeZone` round-trip.
+    expect(fmtClock("2026-06-19T03:00", "de")).toBe("03:00");
+    expect(fmtClock("2026-06-19T23:30", "de")).toBe("23:30");
+  });
+
+  it("returns an empty string for an unparseable input", () => {
+    expect(fmtClock("not-a-time", "de")).toBe("");
+    expect(fmtClock("", "de")).toBe("");
   });
 });

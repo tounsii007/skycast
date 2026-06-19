@@ -83,21 +83,41 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("getProfessional — aviation flight category boundaries", () => {
-  const cases: Array<{ vis: number; cloud: number; expect: FlightCategory }> = [
-    { vis: 20000, cloud: 0, expect: "VFR" },
-    { vis: 6000, cloud: 0, expect: "MVFR" }, // <8km
-    { vis: 20000, cloud: 80, expect: "MVFR" }, // cloud >=75
-    { vis: 3000, cloud: 0, expect: "IFR" }, // <5km
-    { vis: 20000, cloud: 90, expect: "IFR" }, // cloud >=88
-    { vis: 1000, cloud: 0, expect: "LIFR" }, // <1.6km
-    { vis: 20000, cloud: 96, expect: "LIFR" }, // cloud >=95
+describe("getProfessional — aviation flight category (ceiling + visibility)", () => {
+  // The category is the MORE restrictive of the visibility band and an estimated
+  // CEILING band. A ceiling only exists with a broken/overcast LOW deck
+  // (cloud_cover_low ≥ 50%); its height ≈ 410 ft per °C of temperature−dewpoint
+  // spread (the Espy convective cloud-base rule). Total cloud cover is NO LONGER
+  // used as a ceiling proxy — high mid/high overcast over a clear low layer stays
+  // VFR, which is the whole point of the improvement.
+  const build = (o: { visM: number; lowCloud: number; temp: number; dew: number; cloud?: number }) =>
+    raw({
+      current: { cloud_cover: o.cloud ?? 0, cloud_cover_low: o.lowCloud, temperature_2m: o.temp },
+      hourly: {
+        visibility: Array.from({ length: 24 }, () => o.visM),
+        temperature_2m: Array.from({ length: 24 }, () => o.temp),
+        dew_point_2m: Array.from({ length: 24 }, () => o.dew),
+      },
+    });
+
+  const cases: Array<{ name: string; in: { visM: number; lowCloud: number; temp: number; dew: number; cloud?: number }; expect: FlightCategory }> = [
+    // Visibility-driven (no low deck → ceiling unlimited): vis sets the category.
+    { name: "clear & unlimited", in: { visM: 20000, lowCloud: 0, temp: 15, dew: 5 }, expect: "VFR" },
+    { name: "visibility ~3.7 mi", in: { visM: 6000, lowCloud: 0, temp: 15, dew: 5 }, expect: "MVFR" },
+    { name: "visibility ~1.9 mi", in: { visM: 3000, lowCloud: 0, temp: 15, dew: 5 }, expect: "IFR" },
+    { name: "visibility ~0.6 mi", in: { visM: 1000, lowCloud: 0, temp: 15, dew: 5 }, expect: "LIFR" },
+    // The fix: total overcast (cloud=100) with NO low deck stays VFR.
+    { name: "high overcast, no low deck → still VFR", in: { visM: 20000, lowCloud: 0, temp: 15, dew: 5, cloud: 100 }, expect: "VFR" },
+    // Ceiling-driven (low overcast present): spread → estimated cloud base.
+    { name: "low deck, 0.5° spread → ~205 ft → LIFR", in: { visM: 20000, lowCloud: 90, temp: 15, dew: 14.5 }, expect: "LIFR" },
+    { name: "low deck, 1.5° spread → ~615 ft → IFR", in: { visM: 20000, lowCloud: 90, temp: 15, dew: 13.5 }, expect: "IFR" },
+    { name: "low deck, 5° spread → ~2050 ft → MVFR", in: { visM: 20000, lowCloud: 90, temp: 15, dew: 10 }, expect: "MVFR" },
+    // Worst-of: MVFR visibility but an LIFR ceiling → LIFR.
+    { name: "worst-of ceiling vs visibility", in: { visM: 6000, lowCloud: 90, temp: 15, dew: 14.5 }, expect: "LIFR" },
   ];
   for (const c of cases) {
-    it(`vis=${c.vis}m cloud=${c.cloud}% → ${c.expect}`, async () => {
-      const hours = raw().hourly;
-      hours.visibility = Array.from({ length: 24 }, () => c.vis);
-      stubFetch(raw({ current: { cloud_cover: c.cloud }, hourly: { visibility: hours.visibility } }));
+    it(`${c.name} → ${c.expect}`, async () => {
+      stubFetch(build(c.in));
       const out = await getProfessional(0, 0);
       expect(out.aviation.category).toBe(c.expect);
     });
