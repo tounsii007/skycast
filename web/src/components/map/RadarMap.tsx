@@ -170,6 +170,15 @@ export function RadarMap() {
         // no animated fly (see the recenter effect below).
         zoom: 6,
         attributionControl: false,
+        cooperativeGestures: true, // one-finger pan; two-finger / Ctrl+wheel to zoom — never traps page scroll (matches the city map)
+        dragRotate: false, // flat raster basemap — no accidental rotation / pitch
+        pitchWithRotate: false,
+        touchPitch: false,
+        // Localize MapLibre's cooperative-gesture overlay (otherwise English-only).
+        locale: {
+          "CooperativeGesturesHandler.WindowsHelpText": t("map.zoomHint"),
+          "CooperativeGesturesHandler.MacHelpText": t("map.zoomHint"),
+        },
       });
       map.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");
       // Default zoom buttons replaced by custom glass controls in the overlay
@@ -617,7 +626,7 @@ export function RadarMap() {
 
       {/* Legend */}
       <div className="absolute end-4 top-4 z-10 rounded-2xl glass px-3 py-2 text-xs text-ink-soft">
-        {layer === "precip" && <Legend {...legendFor.precip} />}
+        {layer === "precip" && <Legend {...legendFor.precip} anchors={[t("map.scLight"), t("map.scHeavy")]} />}
         {layer === "clouds" && <Legend {...legendFor.clouds} />}
         {layer === "temp" && <Legend {...legendFor.temp} />}
         {layer === "wind" && <Legend {...legendFor.wind} />}
@@ -635,7 +644,7 @@ export function RadarMap() {
           just at one tapped point. A slim centred glass pill; hidden on phones
           where it would crowd the small map between the corner controls. */}
       {vp && (
-        <div className="pointer-events-none absolute left-1/2 top-4 z-10 hidden -translate-x-1/2 items-center gap-3 rounded-2xl glass px-3.5 py-2 text-xs md:flex">
+        <div className="pointer-events-none absolute left-1/2 top-4 z-10 hidden -translate-x-1/2 items-center gap-3 rounded-2xl glass px-3.5 py-2 text-xs lg:flex">
           <span className="flex items-center gap-1.5">
             <Thermometer className="size-3.5 text-warn" aria-hidden="true" />
             <span className="tnum font-semibold text-ink">{fmtTemp(vp.tMin, units, true, tag)}–{fmtTemp(vp.tMax, units, true, tag)}</span>
@@ -688,7 +697,7 @@ export function RadarMap() {
               onChange={(e) => { setPlaying(false); setFrame(Number(e.target.value)); }}
               aria-label={t("map.radarTime")}
               aria-valuetext={frameTime}
-              className="w-full accent-brand"
+              className="w-full rounded-full accent-brand outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
             />
             {/* Recording span — oldest frame → most-recent/forecast, so the loop length is legible. */}
             <div className="mt-1 flex items-center justify-between text-[10px] tnum text-ink-dim">
@@ -705,7 +714,7 @@ export function RadarMap() {
   );
 }
 
-function Legend({ title, stops, ticks, unit }: { title: string; stops: string[]; ticks: string[]; unit?: string }) {
+function Legend({ title, stops, ticks, unit, anchors }: { title: string; stops: string[]; ticks: string[]; unit?: string; anchors?: [string, string] }) {
   return (
     <div>
       <div className="mb-1 flex items-baseline justify-between gap-3">
@@ -718,6 +727,14 @@ function Legend({ title, stops, ticks, unit }: { title: string; stops: string[];
           <span key={i}>{tk}</span>
         ))}
       </div>
+      {/* Qualitative light→heavy anchor beneath the numeric ticks, so the ramp
+          reads as a scale and not just unlabelled numbers (precip only). */}
+      {anchors && (
+        <div className="mt-0.5 flex w-36 justify-between text-[10px] font-medium text-ink-dim/70">
+          <span>{anchors[0]}</span>
+          <span>{anchors[1]}</span>
+        </div>
+      )}
     </div>
   );
 }

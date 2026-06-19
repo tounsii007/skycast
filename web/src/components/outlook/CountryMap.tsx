@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { GridPoint, PointNow } from "@/lib/open-meteo";
 import type { City } from "@/lib/world-cities";
 import type { UnitSystem } from "@/lib/types";
@@ -70,6 +70,12 @@ export function CountryMap({
   headerDay,
 }: Props) {
   const { code, t, tag } = useLocale();
+  // Gate the framer-motion pill springs on reduced-motion. The global CSS
+  // reduced-motion block can't neutralise JS-driven transform springs, so
+  // without this, reduced-motion users still get springy pops on mount and on
+  // each day-switch / rotation swap. (The rotation interval + heatmap crossfade
+  // already honour the same preference via matchMedia.)
+  const reduceMotion = useReducedMotion() ?? false;
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
@@ -540,13 +546,13 @@ export function CountryMap({
           const accent = isHot ? "var(--color-hot)" : isCold ? "var(--color-cold)" : null;
           return (
             <motion.div
-              key={`${p.city.name}|${p.city.lat}`}
+              key={`${p.city.name}|${p.city.lat}|${p.city.lon}`}
               className="absolute"
               style={{ left: p.x, top: p.y }}
-              initial={{ opacity: 0 }}
+              initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0, scale: 0.7 }}
-              transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.7 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
             >
               {/* Exact location: a precise dot at the city's coordinate; the
                   label capsule floats just above it (pin style). */}
@@ -556,9 +562,9 @@ export function CountryMap({
                 aria-hidden="true"
               />
               <motion.div
-                initial={{ scale: 0.6, y: 6 }}
+                initial={reduceMotion ? false : { scale: 0.6, y: 6 }}
                 animate={{ scale: 1, y: 0 }}
-                transition={{ type: "spring", stiffness: 440, damping: 28, delay: Math.min(i * 0.035, 0.4) }}
+                transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 28, delay: Math.min(i * 0.035, 0.4) }}
                 className="absolute left-0 top-0 flex -translate-x-1/2 -translate-y-[calc(100%+7px)] items-center gap-1.5 rounded-2xl bg-bg-soft/85 py-1 ps-1 pe-2 shadow-[0_8px_22px_-8px_rgba(6,9,20,0.85)] ring-1 ring-white/15 backdrop-blur-md"
                 style={{
                   backgroundImage:
@@ -597,17 +603,25 @@ export function CountryMap({
                 </span>
               </span>
               {p.wind && (
-                <svg
-                  viewBox="0 0 16 16"
-                  className="ms-0.5 size-3.5 shrink-0 animate-float text-brand drop-shadow-[0_1px_2px_rgba(6,9,20,0.8)]"
-                  // Arrow points in the direction the wind FLOWS TO (radar
-                  // convention): meteorological "from" + 180°.
-                  style={{ transform: `rotate(${p.wind.windDirection + 180}deg)` }}
-                  role="img"
-                  aria-label={`${t("aria.windFrom")} ${Math.round(p.wind.windDirection)}°`}
-                >
-                  <path d="M8 1 L12 14 L8 11 L4 14 Z" fill="currentColor" />
-                </svg>
+                // The bob (animate-float = a translateY keyframe) lives on the
+                // WRAPPER; the inner SVG keeps the bearing rotate. Splitting them
+                // is essential: a running CSS transform animation fully overrides
+                // an inline transform, so with both on one element the arrow would
+                // bob but lose its bearing (pinned pointing up) while aria still
+                // reported the true degrees.
+                <span className="ms-0.5 inline-flex shrink-0 animate-float drop-shadow-[0_1px_2px_rgba(6,9,20,0.8)]">
+                  <svg
+                    viewBox="0 0 16 16"
+                    className="size-3.5 text-brand"
+                    // Arrow points in the direction the wind FLOWS TO (radar
+                    // convention): meteorological "from" + 180°.
+                    style={{ transform: `rotate(${p.wind.windDirection + 180}deg)` }}
+                    role="img"
+                    aria-label={`${t("aria.windFrom")} ${Math.round(p.wind.windDirection)}°`}
+                  >
+                    <path d="M8 1 L12 14 L8 11 L4 14 Z" fill="currentColor" />
+                  </svg>
+                </span>
               )}
               </motion.div>
             </motion.div>

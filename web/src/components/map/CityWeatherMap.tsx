@@ -406,9 +406,9 @@ export function CityWeatherMap() {
       <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
         {grid.map((p, i) => (
           <div key={`g${i}`} ref={setMarkerRef(`g${i}`, p.lon, p.lat, 46, 18, 0)} className="absolute left-0 top-0 will-change-transform">
-            <div className="flex items-center gap-0.5 rounded-full bg-bg-soft/70 px-1.5 py-0.5 ring-1 ring-white/10">
+            <div className="flex items-center gap-0.5 rounded-full bg-bg-soft/80 px-1.5 py-0.5 ring-1 ring-white/15">
               <WeatherIcon code={p.weatherCode} className="size-3 text-ink-soft" />
-              <span className="text-[10px] font-semibold tnum text-ink-soft">{fmtTemp(p.temperature, units, true, tag)}</span>
+              <span className="text-[10px] font-semibold tnum text-ink">{fmtTemp(p.temperature, units, true, tag)}</span>
             </div>
           </div>
         ))}
@@ -435,7 +435,7 @@ export function CityWeatherMap() {
                 initial={{ scale: 0.5, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ type: "spring", stiffness: 420, damping: 26 }}
-                className="flex items-center gap-1.5 rounded-full bg-bg-soft/85 px-2 py-1 shadow-lg ring-1 ring-white/12 backdrop-blur"
+                className="flex items-center gap-1.5 rounded-full bg-bg-soft/90 px-2 py-1 shadow-lg outline outline-1 -outline-offset-1 outline-black/25 ring-1 ring-white/15 backdrop-blur"
                 title={localizedCondition(m.w.weatherCode, code)}
               >
                 <AnimatedWeatherIcon code={m.w.weatherCode} isDay={m.w.isDay} temp={m.w.temperature} label={localizedCondition(m.w.weatherCode, code)} className="size-5 shrink-0" />
