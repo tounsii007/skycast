@@ -1,7 +1,39 @@
-import type { CSSProperties } from "react";
+import { useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { cn } from "@/lib/cn";
 
 export type CardEdgeVariant = "ring" | "breathe" | "spin" | "aurora" | "spotlight";
+
+/**
+ * Pointer handler for the `spotlight` edge variant: writes the cursor position
+ * (relative to the hovered card) into the `--mx`/`--my` CSS custom properties so
+ * the spotlight hotspot rides the ring toward the cursor. Returns one handler
+ * reused across a list of cards (only one is hovered at a time), so it is called
+ * ONCE at the top of a component and spread onto every card's `onPointerMove`.
+ *
+ * Refs only — no state, no re-render, no useMemo — so it is react-compiler-lint
+ * safe, and the work is rAF-coalesced to at most one style write per frame. It
+ * mutates `--mx`/`--my` imperatively (custom props React does not manage), so it
+ * never fights reconciliation the way a className/classList toggle would.
+ */
+export function useSpotlight() {
+  const frame = useRef(0);
+  const node = useRef<HTMLElement | null>(null);
+  const pos = useRef({ x: 0, y: 0 });
+  return (e: ReactPointerEvent<HTMLElement>) => {
+    node.current = e.currentTarget;
+    pos.current.x = e.clientX;
+    pos.current.y = e.clientY;
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      const el = node.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${pos.current.x - r.left}px`);
+      el.style.setProperty("--my", `${pos.current.y - r.top}px`);
+    });
+  };
+}
 
 /**
  * A modern, accent-tinted card border — rendered as an aria-hidden CHILD span,

@@ -31,6 +31,7 @@ import { fmtNum, fmtSpeed, fmtTemp, tempColor } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
+import { CardEdge, useSpotlight } from "@/components/ui/CardEdge";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -204,6 +205,10 @@ export function TravelExplorer() {
   const { units, setPlace, place, toggleFavorite, isFavorite } = useLocation();
   const { t, tag, code } = useLocale();
   const router = useRouter();
+  // One pointer handler shared across every ranked card (only one is hovered at
+  // a time) — drives the spotlight edge's --mx/--my so the hotspot follows the
+  // cursor along the card's border.
+  const onCardMove = useSpotlight();
   const [cat, setCat] = useState<Cat>("nearby");
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [radiusIdx, setRadiusIdx] = useState(1); // default 100 km
@@ -466,8 +471,10 @@ export function TravelExplorer() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: Math.min(i * 0.03, 0.3) }}
-                  className="group relative overflow-hidden rounded-3xl glass transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-brand/30"
+                  onPointerMove={onCardMove}
+                  className="group relative overflow-hidden rounded-3xl glass transition-[box-shadow,border-color] duration-300"
                 >
+                  <CardEdge variant="spotlight" color={sl.color} />
                   <button
                     type="button"
                     onClick={() => {
