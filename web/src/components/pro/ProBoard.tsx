@@ -177,6 +177,9 @@ export function ProBoard() {
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(aviation.windSpeed, units, tag)} {compass(aviation.windDir)}</div>{t("pro.aviation.wind")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(aviation.cloudCover, tag)}%</div>{t("pro.aviation.cloud")}</div>
           </div>
+          {/* 12h visibility trend — the deterioration story pilots actually fly by
+              (zero-baseline so 0 km reads as worst). */}
+          <Sparkline values={aviation.series.length ? aviation.series : [0, 0]} color={CAT_COLOR[aviation.category]} height={40} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(Math.round(toDistance(n, units)), tag)} ${distLabel}`} />
         </GlassCard>
       </motion.div>
 
@@ -376,6 +379,9 @@ export function ProBoard() {
               </div>
             </div>
           </div>
+          {/* 12h temp−dewpoint spread — the real fog predictor: as the curve
+              approaches the zero baseline the air saturates and fog forms. */}
+          <Sparkline values={fog.series.length ? fog.series : [0, 0]} color={fog.color} height={40} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} />
           {fog.lowVis && (
             <div className="mt-2"><span className="rounded-full bg-warn/15 px-3 py-1 text-xs font-medium text-warn">{t("pro.fog.lowVis")} {fmtNum(Math.round(fog.visM), tag)} m</span></div>
           )}

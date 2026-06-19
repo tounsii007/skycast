@@ -61,6 +61,7 @@ export interface ProInsights {
     windDir: number;
     gust: number;
     cloudCover: number;
+    series: number[]; // next-12h visibility (km) — the deterioration trend
   };
   marine: MarineNow;
   degreeDays: {
@@ -117,6 +118,7 @@ export interface ProInsights {
     onset: string;
     lowVis: boolean;
     visM: number;
+    series: number[]; // next-12h temp−dewpoint spread (°C); → 0 means fog forming
   };
 }
 
@@ -331,6 +333,7 @@ export async function getProfessional(
       windDir: n(d.current.wind_direction_10m),
       gust: n(d.current.wind_gusts_10m),
       cloudCover: cloud,
+      series: next24(d.hourly.visibility).slice(0, 12).map((v) => v / 1000),
     },
     marine,
     degreeDays: { hdd, cdd, mode: ddMode, trend: ddTrend, series: ddSeries },
@@ -381,6 +384,7 @@ export async function getProfessional(
       onset: fogOnset,
       lowVis: fogLowVis,
       visM: visNow,
+      series: tempHr.slice(0, 12).map((tt, i) => Math.max(0, tt - (dewSeries[i] ?? tt))),
     },
   };
 }
