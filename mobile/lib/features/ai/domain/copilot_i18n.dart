@@ -9,7 +9,7 @@ class CopilotL10n {
   static const _supported = [
     'en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ru', 'uk', 'ro', 'el',
     'cs', 'sk', 'hu', 'sv', 'da', 'fi', 'nb', 'bg', 'hr', 'sl', 'lt', 'lv',
-    'et', 'ca', 'is', 'tr', 'ar',
+    'et', 'ca', 'is', 'tr', 'ar', 'fa',
   ];
 
   String _g(Map<String, Map<String, String>> t, String k) => t[lang]?[k] ?? t['en']![k] ?? k;
@@ -71,6 +71,7 @@ const _conditions = {
   'is': {'clear': 'heiðskírt', 'partly': 'skýjað með köflum', 'cloudy': 'skýjað', 'fog': 'þoka', 'drizzle': 'súld', 'rain': 'rigning', 'snow': 'snjór', 'thunder': 'þrumuveður'},
   'tr': {'clear': 'açık', 'partly': 'parçalı bulutlu', 'cloudy': 'bulutlu', 'fog': 'sis', 'drizzle': 'çiseleme', 'rain': 'yağmur', 'snow': 'kar', 'thunder': 'gök gürültülü fırtına'},
   'ar': {'clear': 'صافٍ', 'partly': 'غائم جزئيًا', 'cloudy': 'غائم', 'fog': 'ضباب', 'drizzle': 'رذاذ', 'rain': 'مطر', 'snow': 'ثلج', 'thunder': 'عاصفة رعدية'},
+  'fa': {'clear': 'صاف', 'partly': 'کمی ابری', 'cloudy': 'ابری', 'fog': 'مه', 'drizzle': 'نم‌نم باران', 'rain': 'باران', 'snow': 'برف', 'thunder': 'رعد و برق'},
 };
 
 const _uvBands = {
@@ -103,6 +104,7 @@ const _uvBands = {
   'is': {'low': 'lágur', 'moderate': 'meðal', 'high': 'hár', 'veryHigh': 'mjög hár', 'extreme': 'öfgakenndur'},
   'tr': {'low': 'düşük', 'moderate': 'orta', 'high': 'yüksek', 'veryHigh': 'çok yüksek', 'extreme': 'aşırı'},
   'ar': {'low': 'منخفض', 'moderate': 'متوسط', 'high': 'مرتفع', 'veryHigh': 'مرتفع جدًا', 'extreme': 'شديد'},
+  'fa': {'low': 'کم', 'moderate': 'متوسط', 'high': 'زیاد', 'veryHigh': 'خیلی زیاد', 'extreme': 'شدید'},
 };
 
 const _aqiBands = {
@@ -135,6 +137,7 @@ const _aqiBands = {
   'is': {'good': 'góð', 'moderate': 'hófleg', 'unhealthy': 'óholl', 'veryUnhealthy': 'mjög óholl', 'hazardous': 'hættuleg'},
   'tr': {'good': 'iyi', 'moderate': 'orta', 'unhealthy': 'sağlıksız', 'veryUnhealthy': 'çok sağlıksız', 'hazardous': 'tehlikeli'},
   'ar': {'good': 'جيدة', 'moderate': 'متوسطة', 'unhealthy': 'غير صحية', 'veryUnhealthy': 'غير صحية جدًا', 'hazardous': 'خطيرة'},
+  'fa': {'good': 'خوب', 'moderate': 'متوسط', 'unhealthy': 'ناسالم', 'veryUnhealthy': 'بسیار ناسالم', 'hazardous': 'خطرناک'},
 };
 
 const _pollenLevels = {
@@ -167,6 +170,7 @@ const _pollenLevels = {
   'is': {'High': 'Hár', 'Moderate': 'Hóflegur', 'Low': 'Lágur', 'pollen': 'frjókorn', 'grain': 'Fjöldi ≈ {n}/m³.'},
   'tr': {'High': 'Yüksek', 'Moderate': 'Orta', 'Low': 'Düşük', 'pollen': 'polen', 'grain': 'Sayım ≈ {n}/m³.'},
   'ar': {'High': 'مرتفع', 'Moderate': 'متوسط', 'Low': 'منخفض', 'pollen': 'حبوب لقاح', 'grain': 'العدد ≈ {n}/م³.'},
+  'fa': {'High': 'زیاد', 'Moderate': 'متوسط', 'Low': 'کم', 'pollen': 'گرده', 'grain': 'تعداد دانه ≈ {n}/m³.'},
 };
 
 const _phrases = {

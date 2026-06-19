@@ -3,7 +3,9 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/alerts.dart';
 
@@ -20,7 +22,10 @@ class SevereScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: _bar(context, l.t('title.severe')),
-      body: ListView(
+      body: WeatherBackground(
+        kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
+        isDay: forecast?.current.isDay ?? true,
+        child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
           Text(l.t('sub.severe'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
@@ -48,6 +53,7 @@ class SevereScreen extends ConsumerWidget {
                 style: TextStyle(fontSize: 11.5, height: 1.4, color: AppColors.inkDim.withValues(alpha: 0.85))),
           ],
         ],
+      ),
       ),
     );
   }

@@ -26,6 +26,47 @@ class SkycastApi {
     }
   }
 
+  /// Air quality from the backend (same endpoint the web uses), or null on any
+  /// failure so the repository can fall back to Open-Meteo directly.
+  Future<AirQuality?> airQuality(double lat, double lon) async {
+    try {
+      final data = await client
+          .getJson('$base/air-quality', query: {'lat': lat, 'lon': lon})
+          .timeout(const Duration(seconds: 4));
+      final m = data as Map<String, dynamic>;
+      double dbl(dynamic v) => v == null ? 0 : (v as num).toDouble();
+      final pollen = <String, double>{};
+      (m['pollen'] as Map?)?.forEach((k, v) {
+        if (v != null) pollen['$k'] = dbl(v);
+      });
+      return AirQuality(
+        aqi: dbl(m['aqi']),
+        pm25: dbl(m['pm25']),
+        pm10: dbl(m['pm10']),
+        ozone: dbl(m['ozone']),
+        no2: dbl(m['no2']),
+        so2: dbl(m['so2']),
+        co: dbl(m['co']),
+        pollen: pollen,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Place search via the backend, or null on failure (→ Open-Meteo fallback).
+  /// The backend returns the same camelCase GeoPlace shape the app persists.
+  Future<List<GeoPlace>?> geocode(String q) async {
+    try {
+      final data = await client
+          .getJson('$base/geocode', query: {'q': q})
+          .timeout(const Duration(seconds: 4));
+      return (data as List).map((e) => GeoPlace.fromJson(e as Map<String, dynamic>)).toList();
+    } catch (_) {
+      return null;
+    }
+  }
+
   Forecast _parse(Map<String, dynamic> d) {
     final c = d['current'] as Map<String, dynamic>;
     double dbl(dynamic v) => v == null ? 0 : (v as num).toDouble();

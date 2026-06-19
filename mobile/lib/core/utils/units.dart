@@ -19,6 +19,8 @@ String fmtTemp(double c, UnitSystem u, {bool deg = true}) {
 
 String fmtSpeed(double kmh, UnitSystem u) => toSpeed(kmh, u).round().toString();
 
+String fmtDist(double km, UnitSystem u) => toDistance(km, u).toStringAsFixed(1);
+
 const _compass = [
   'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
   'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW',
@@ -86,6 +88,7 @@ const _uvLabels = {
   'is': ['Lágur', 'Meðal', 'Hár', 'Mjög hár', 'Öfgakenndur'],
   'tr': ['Düşük', 'Orta', 'Yüksek', 'Çok yüksek', 'Aşırı'],
   'ar': ['منخفض', 'متوسط', 'مرتفع', 'مرتفع جدًا', 'شديد'],
+  'fa': ['کم', 'متوسط', 'زیاد', 'خیلی زیاد', 'شدید'],
 };
 const _aqiLabels = {
   'en': ['Good', 'Moderate', 'Unhealthy (sens.)', 'Unhealthy', 'Very unhealthy', 'Hazardous'],
@@ -117,6 +120,7 @@ const _aqiLabels = {
   'is': ['Góð', 'Hófleg', 'Óholl (viðkv.)', 'Óholl', 'Mjög óholl', 'Hættuleg'],
   'tr': ['İyi', 'Orta', 'Sağlıksız (hass.)', 'Sağlıksız', 'Çok sağlıksız', 'Tehlikeli'],
   'ar': ['جيدة', 'متوسطة', 'غير صحية (حسّاس)', 'غير صحية', 'غير صحية جدًا', 'خطيرة'],
+  'fa': ['خوب', 'متوسط', 'ناسالم (حساس)', 'ناسالم', 'بسیار ناسالم', 'خطرناک'],
 };
 
 String localizedUvBand(double uv, String lang) {

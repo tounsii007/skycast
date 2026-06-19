@@ -10,8 +10,12 @@ class WeatherRepositoryImpl implements WeatherRepository {
   WeatherRepositoryImpl(this.api, this.backend);
 
   @override
-  Future<List<GeoPlace>> geocode(String query, {String language = 'en', CancelToken? cancel}) =>
-      api.geocode(query, language: language, cancel: cancel);
+  Future<List<GeoPlace>> geocode(String query, {String language = 'en', CancelToken? cancel}) async {
+    // Prefer the shared backend; fall back to direct Open-Meteo geocoding.
+    final viaBackend = await backend.geocode(query);
+    if (viaBackend != null && viaBackend.isNotEmpty) return viaBackend;
+    return api.geocode(query, language: language, cancel: cancel);
+  }
 
   @override
   Future<Forecast> getForecast(double lat, double lon, {CancelToken? cancel}) async {
@@ -25,6 +29,13 @@ class WeatherRepositoryImpl implements WeatherRepository {
       api.getCurrentBrief(lat, lon, cancel: cancel);
 
   @override
-  Future<AirQuality> getAirQuality(double lat, double lon, {CancelToken? cancel}) =>
-      api.getAirQuality(lat, lon, cancel: cancel);
+  Future<List<CurrentBrief?>> getCurrentBriefs(List<List<double>> coords, {CancelToken? cancel}) =>
+      api.getCurrentBriefs(coords, cancel: cancel);
+
+  @override
+  Future<AirQuality> getAirQuality(double lat, double lon, {CancelToken? cancel}) async {
+    // Prefer the shared backend; fall back to direct Open-Meteo.
+    final viaBackend = await backend.airQuality(lat, lon);
+    return viaBackend ?? await api.getAirQuality(lat, lon, cancel: cancel);
+  }
 }

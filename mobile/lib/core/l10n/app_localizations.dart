@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'strings_generated.dart';
 
 /// Lightweight, codegen-free localization. `context.l10n.t('key')` resolves a
 /// string for the active locale, falling back to English. Dates, times, months
 /// and weekdays are localized separately via `intl` (Intl.defaultLocale).
+///
+/// Lookup order: web-reviewed [generatedStrings] (30-locale, authoritative for
+/// the keys reused from the web app) → hand-maintained [_strings] (app chrome) →
+/// English fallback of each → the raw key.
 class AppLocalizations {
   final String code;
   const AppLocalizations(this.code);
@@ -11,7 +16,7 @@ class AppLocalizations {
   static const supportedCodes = [
     'en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ru', 'uk', 'ro', 'el',
     'cs', 'sk', 'hu', 'sv', 'da', 'fi', 'nb', 'bg', 'hr', 'sl', 'lt', 'lv',
-    'et', 'ca', 'is', 'tr', 'ar',
+    'et', 'ca', 'is', 'tr', 'ar', 'fa',
   ];
 
   static const supportedLocales = [
@@ -19,7 +24,7 @@ class AppLocalizations {
     Locale('nl'), Locale('pl'), Locale('ru'), Locale('uk'), Locale('ro'), Locale('el'),
     Locale('cs'), Locale('sk'), Locale('hu'), Locale('sv'), Locale('da'), Locale('fi'),
     Locale('nb'), Locale('bg'), Locale('hr'), Locale('sl'), Locale('lt'), Locale('lv'),
-    Locale('et'), Locale('ca'), Locale('is'), Locale('tr'), Locale('ar'),
+    Locale('et'), Locale('ca'), Locale('is'), Locale('tr'), Locale('ar'), Locale('fa'),
   ];
 
   static const languageNames = {
@@ -28,7 +33,7 @@ class AppLocalizations {
     'ro': 'Română', 'el': 'Ελληνικά', 'cs': 'Čeština', 'sk': 'Slovenčina', 'hu': 'Magyar',
     'sv': 'Svenska', 'da': 'Dansk', 'fi': 'Suomi', 'nb': 'Norsk', 'bg': 'Български',
     'hr': 'Hrvatski', 'sl': 'Slovenščina', 'lt': 'Lietuvių', 'lv': 'Latviešu', 'et': 'Eesti',
-    'ca': 'Català', 'is': 'Íslenska', 'tr': 'Türkçe', 'ar': 'العربية',
+    'ca': 'Català', 'is': 'Íslenska', 'tr': 'Türkçe', 'ar': 'العربية', 'fa': 'فارسی',
   };
 
   /// Representative country (for a flag) per language.
@@ -37,7 +42,7 @@ class AppLocalizations {
     'nl': 'NL', 'pl': 'PL', 'ru': 'RU', 'uk': 'UA', 'ro': 'RO', 'el': 'GR',
     'cs': 'CZ', 'sk': 'SK', 'hu': 'HU', 'sv': 'SE', 'da': 'DK', 'fi': 'FI',
     'nb': 'NO', 'bg': 'BG', 'hr': 'HR', 'sl': 'SI', 'lt': 'LT', 'lv': 'LV',
-    'et': 'EE', 'ca': 'ES', 'is': 'IS', 'tr': 'TR', 'ar': 'SA',
+    'et': 'EE', 'ca': 'ES', 'is': 'IS', 'tr': 'TR', 'ar': 'SA', 'fa': 'IR',
   };
 
   static AppLocalizations of(BuildContext context) =>
@@ -45,7 +50,12 @@ class AppLocalizations {
 
   static const LocalizationsDelegate<AppLocalizations> delegate = _Delegate();
 
-  String t(String key) => _strings[code]?[key] ?? _strings['en']![key] ?? key;
+  String t(String key) =>
+      generatedStrings[code]?[key] ??
+      _strings[code]?[key] ??
+      generatedStrings['en']?[key] ??
+      _strings['en']![key] ??
+      key;
 }
 
 extension AppLocalizationsX on BuildContext {
@@ -116,6 +126,27 @@ const Map<String, Map<String, String>> _strings = {
     'alert.uv.detail': 'UV index around {v}. Sunburn risk is high — use SPF 30+ and limit midday exposure.',
     'alert.air.title': 'Unhealthy air',
     'alert.air.detail': 'US AQI around {v}. Air is unhealthy — sensitive groups should stay indoors.',
+    'sec.hourlySuit': 'Hourly suitability', 'sec.bestWindow': 'Best window', 'cop.recommend': 'Recommendations',
+    'rec.clothing': 'Clothing', 'rec.activity': 'Activity', 'rec.health': 'Health', 'rec.allergy': 'Allergy',
+    'exp.nearby': 'Nearby', 'exp.middleEast': 'Middle East', 'exp.africa': 'Africa', 'exp.asia': 'Asia',
+    'exp.hottest': 'Hottest', 'exp.coldest': 'Coldest', 'exp.warnings': 'Warnings', 'exp.party': 'Party',
+    'exp.islands': 'Islands', 'exp.mountains': 'Mountains', 'exp.historic': 'Historic', 'exp.lake': 'Lakes',
+    'exp.worldcup': 'World Cup', 'exp.industrial': 'Industrial', 'exp.noResults': 'No matching destinations right now.',
+    'exp.r.worldwide': 'Worldwide', 'exp.r.europe': 'Europe', 'exp.r.americas': 'Americas',
+    'exp.r.asia': 'Asia', 'exp.r.africa': 'Africa', 'exp.r.oceania': 'Oceania',
+    'title.pro': 'Pro', 'sub.pro': 'Professional-grade forecasts & analytics.', 'center.pro': 'Pro analytics',
+    'pro.solar': 'Solar', 'pro.windEnergy': 'Wind energy', 'pro.windDir': 'Wind direction',
+    'pro.aviation': 'Aviation', 'pro.precip': 'Precipitation', 'pro.agri': 'Agriculture',
+    'pro.degreeDays': 'Degree days', 'pro.fire': 'Fire weather', 'pro.uvc': 'UV & sun',
+    'pro.storm': 'Storm risk', 'pro.vpd': 'Crop VPD', 'pro.fog': 'Fog risk', 'pro.temp48': 'Temperature · 48 h',
+    'pro.now': 'now', 'pro.peak': 'peak', 'pro.avg': 'avg', 'pro.hubWind': 'Hub wind', 'pro.prevailing': 'Prevailing',
+    'pro.frostRisk': 'Frost risk', 'pro.spray': 'Spray OK', 'pro.gdd': 'GDD', 'pro.et0': 'ET₀',
+    'pro.heating': 'Heating', 'pro.cooling': 'Cooling', 'pro.burnTime': 'Burn time', 'pro.redFlag': 'Red-flag',
+    'pro.lightning': 'Lightning risk', 'pro.optimalHours': 'Optimal hours', 'pro.onset': 'Onset',
+    'pro.ceiling': 'Ceiling', 'pro.yield': 'Yield', 'pro.yes': 'Yes', 'pro.no': 'No',
+    'title.cities': 'City Weather', 'sub.cities': 'Live conditions across cities.', 'center.cities': 'City map',
+    'title.outlook': 'Outlook', 'sub.outlook': 'Long-range country temperature.', 'center.outlook': 'Outlook',
+    'outlook.today': 'Today', 'outlook.tomorrow': 'Tomorrow', 'outlook.country': 'Country', 'outlook.day': 'Day',
   },
   'de': {
     'nav.home': 'Start', 'nav.radar': 'Radar', 'nav.ai': 'KI', 'nav.explore': 'Entdecken', 'nav.profile': 'Profil',
@@ -170,6 +201,27 @@ const Map<String, Map<String, String>> _strings = {
     'alert.uv.detail': 'UV-Index um {v}. Hohes Sonnenbrandrisiko — LSF 30+ verwenden und Mittagssonne meiden.',
     'alert.air.title': 'Ungesunde Luft',
     'alert.air.detail': 'US-AQI um {v}. Luft ist ungesund — empfindliche Gruppen sollten drinnen bleiben.',
+    'sec.hourlySuit': 'Stündliche Eignung', 'sec.bestWindow': 'Bestes Zeitfenster', 'cop.recommend': 'Empfehlungen',
+    'rec.clothing': 'Kleidung', 'rec.activity': 'Aktivität', 'rec.health': 'Gesundheit', 'rec.allergy': 'Allergie',
+    'exp.nearby': 'In der Nähe', 'exp.middleEast': 'Naher Osten', 'exp.africa': 'Afrika', 'exp.asia': 'Asien',
+    'exp.hottest': 'Heißeste', 'exp.coldest': 'Kälteste', 'exp.warnings': 'Warnungen', 'exp.party': 'Party',
+    'exp.islands': 'Inseln', 'exp.mountains': 'Berge', 'exp.historic': 'Historisch', 'exp.lake': 'Seen',
+    'exp.worldcup': 'WM-Städte', 'exp.industrial': 'Industrie', 'exp.noResults': 'Derzeit keine passenden Ziele.',
+    'exp.r.worldwide': 'Weltweit', 'exp.r.europe': 'Europa', 'exp.r.americas': 'Amerika',
+    'exp.r.asia': 'Asien', 'exp.r.africa': 'Afrika', 'exp.r.oceania': 'Ozeanien',
+    'title.pro': 'Pro', 'sub.pro': 'Profi-Vorhersagen & Analysen.', 'center.pro': 'Pro-Analysen',
+    'pro.solar': 'Solar', 'pro.windEnergy': 'Windenergie', 'pro.windDir': 'Windrichtung',
+    'pro.aviation': 'Luftfahrt', 'pro.precip': 'Niederschlag', 'pro.agri': 'Landwirtschaft',
+    'pro.degreeDays': 'Gradtage', 'pro.fire': 'Waldbrandgefahr', 'pro.uvc': 'UV & Sonne',
+    'pro.storm': 'Sturmrisiko', 'pro.vpd': 'VPD (Pflanzen)', 'pro.fog': 'Nebelrisiko', 'pro.temp48': 'Temperatur · 48 h',
+    'pro.now': 'jetzt', 'pro.peak': 'max', 'pro.avg': 'Ø', 'pro.hubWind': 'Nabenwind', 'pro.prevailing': 'Vorherrschend',
+    'pro.frostRisk': 'Frostgefahr', 'pro.spray': 'Sprühen OK', 'pro.gdd': 'GDD', 'pro.et0': 'ET₀',
+    'pro.heating': 'Heizen', 'pro.cooling': 'Kühlen', 'pro.burnTime': 'Brennzeit', 'pro.redFlag': 'Red-Flag',
+    'pro.lightning': 'Blitzrisiko', 'pro.optimalHours': 'Optimale Stunden', 'pro.onset': 'Beginn',
+    'pro.ceiling': 'Wolkenuntergrenze', 'pro.yield': 'Ertrag', 'pro.yes': 'Ja', 'pro.no': 'Nein',
+    'title.cities': 'Städtewetter', 'sub.cities': 'Live-Bedingungen in Städten.', 'center.cities': 'Städtekarte',
+    'title.outlook': 'Ausblick', 'sub.outlook': 'Langfrist-Ländertemperatur.', 'center.outlook': 'Ausblick',
+    'outlook.today': 'Heute', 'outlook.tomorrow': 'Morgen', 'outlook.country': 'Land', 'outlook.day': 'Tag',
   },
   'fr': {
     'nav.home': 'Accueil', 'nav.radar': 'Radar', 'nav.ai': 'IA', 'nav.explore': 'Explorer', 'nav.profile': 'Profil',
