@@ -7,6 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
+import { CardEdge } from "@/components/ui/CardEdge";
 import { answer, summarize, type CopilotContext } from "@/lib/copilot-engine";
 import { streamCopilot, type CopilotStatus, type CopilotTurn } from "@/lib/copilot-client";
 import { clearConversation, loadConversation, saveConversation } from "@/lib/copilot-chat-store";
@@ -532,6 +533,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
 
   return (
     <div className="relative flex h-[72vh] min-h-[520px] flex-col overflow-hidden rounded-3xl glass-strong">
+      <CardEdge variant="aurora" />
       <div className="flex items-center gap-3 border-b border-border px-5 py-4">
         <span className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-accent to-brand-2 shadow-lg shadow-accent/30">
           <Sparkles className="size-5 text-white" />

@@ -22,6 +22,7 @@ import { DaySelector } from "./DaySelector";
 import { OutlookStrip, type OutlookDay } from "./OutlookStrip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { CardEdge } from "@/components/ui/CardEdge";
 
 const CC_KEY = "skycast.outlookCountry";
 
@@ -220,6 +221,7 @@ export function OutlookView() {
         transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
         className="relative h-[58vh] min-h-[400px] w-full overflow-hidden rounded-3xl glass-strong"
       >
+        <CardEdge variant="aurora" />
         {hasData ? (
           <CountryMap
             shape={shape}

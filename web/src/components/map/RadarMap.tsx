@@ -22,6 +22,7 @@ import { useLocale } from "@/lib/i18n";
 import { localizedCondition } from "@/lib/weather-codes";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { CardEdge } from "@/components/ui/CardEdge";
 import { WeatherCanvas, type FieldBounds } from "./WeatherCanvas";
 
 type LayerKey = "precip" | "clouds" | "temp" | "wind" | "satellite";
@@ -493,6 +494,7 @@ export function RadarMap() {
 
   return (
     <div className="relative h-[78vh] min-h-[560px] overflow-hidden rounded-3xl glass-strong">
+      <CardEdge variant="ring" />
       <div ref={containerRef} role="img" aria-label={mapLabel} className="h-full w-full" />
 
       {/* Text equivalent for the canvas map: place + active overlay + zoom,

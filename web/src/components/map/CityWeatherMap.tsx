@@ -15,6 +15,7 @@ import { localizedCity } from "@/lib/place-i18n";
 import { WORLD_CITIES, type City } from "@/lib/world-cities";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { CardEdge } from "@/components/ui/CardEdge";
 import { MapWeatherFx } from "./MapWeatherFx";
 
 type StyleKey = "dark" | "light" | "satellite";
@@ -380,6 +381,7 @@ export function CityWeatherMap() {
 
   return (
     <div className="relative h-[80vh] min-h-[600px] overflow-hidden rounded-3xl glass-strong">
+      <CardEdge variant="ring" />
       <div ref={containerRef} role="img" aria-label={mapLabel} className="h-full w-full" />
 
       {/* Text equivalent for the canvas map: focused place + active basemap style
