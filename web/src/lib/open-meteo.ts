@@ -234,18 +234,21 @@ export async function getForecast(
     cloudCover: num(d.hourly.cloud_cover?.[i]),
   }));
 
-  const days = (d.daily.time as string[]) ?? [];
+  // `d.daily?.` throughout: assertForecastShape only guarantees current + hourly,
+  // so a valid-but-daily-less body (or daily:null) must degrade to daily:[] rather
+  // than crash — matching how mapBrief/mapDaily already treat the same shape.
+  const days = (d.daily?.time as string[]) ?? [];
   const daily: DayPoint[] = days.map((t, i) => ({
     date: t,
-    weatherCode: num(d.daily.weather_code?.[i]),
-    tempMax: num(d.daily.temperature_2m_max?.[i]),
-    tempMin: num(d.daily.temperature_2m_min?.[i]),
-    precipitationProbability: num(d.daily.precipitation_probability_max?.[i]),
-    precipitationSum: num(d.daily.precipitation_sum?.[i]),
-    sunrise: String(d.daily.sunrise?.[i] ?? ""),
-    sunset: String(d.daily.sunset?.[i] ?? ""),
-    uvIndexMax: num(d.daily.uv_index_max?.[i]),
-    windSpeedMax: num(d.daily.wind_speed_10m_max?.[i]),
+    weatherCode: num(d.daily?.weather_code?.[i]),
+    tempMax: num(d.daily?.temperature_2m_max?.[i]),
+    tempMin: num(d.daily?.temperature_2m_min?.[i]),
+    precipitationProbability: num(d.daily?.precipitation_probability_max?.[i]),
+    precipitationSum: num(d.daily?.precipitation_sum?.[i]),
+    sunrise: String(d.daily?.sunrise?.[i] ?? ""),
+    sunset: String(d.daily?.sunset?.[i] ?? ""),
+    uvIndexMax: num(d.daily?.uv_index_max?.[i]),
+    windSpeedMax: num(d.daily?.wind_speed_10m_max?.[i]),
   }));
 
   return {
@@ -294,7 +297,10 @@ function mapBrief(d: RawForecast): CurrentBrief {
     precipProbMax: num(d.daily?.precipitation_probability_max?.[0]),
     tempMax: num(d.daily?.temperature_2m_max?.[0]),
     tempMin: num(d.daily?.temperature_2m_min?.[0]),
-    timezone: d.timezone,
+    // Guard like every sibling field: a missing zone must stay a string (the type),
+    // so a downstream Intl.DateTimeFormat({timeZone:""}) throws and the clock shows
+    // its "—" placeholder, instead of `undefined` silently selecting the viewer's zone.
+    timezone: d.timezone ?? "",
   };
 }
 
@@ -597,7 +603,7 @@ function maybe(v: unknown): number | undefined {
 }
 
 function nearestHourIndex(times: string[], target: string): number {
-  if (!times?.length) return 0;
+  if (!times?.length || !target) return 0; // missing current.time → hour-0 fallback (not a crash)
   const t = target.slice(0, 13); // YYYY-MM-DDTHH
   const idx = times.findIndex((x) => x.slice(0, 13) === t);
   return idx >= 0 ? idx : 0;
