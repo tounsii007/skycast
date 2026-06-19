@@ -108,7 +108,7 @@ export function HourlyStrip() {
             </div>
             <div className="grid grid-cols-3 gap-3 gap-y-3 text-xs sm:grid-cols-6">
               <Stat icon={Thermometer} caption={t("lbl.feelsLike")} value={fmtTemp(sh.apparentTemperature, units, true, tag)} />
-              <Stat icon={Wind} caption={t("m.wind")} value={`${fmtSpeed(sh.windSpeed, units, tag)}–${fmtSpeed(sh.windGusts, units, tag)} ${spd}`} />
+              <Stat icon={Wind} caption={t("m.wind")} value={sh.windGusts > sh.windSpeed ? `${fmtSpeed(sh.windSpeed, units, tag)}–${fmtSpeed(sh.windGusts, units, tag)} ${spd}` : `${fmtSpeed(sh.windSpeed, units, tag)} ${spd}`} />
               <Stat icon={CloudRain} caption={`${sh.precipitation.toFixed(1)} mm`} value={`${fmtNum(sh.precipitationProbability, tag)}%`} />
               <Stat icon={Droplets} caption={t("m.humidity")} value={`${fmtNum(sh.humidity, tag)}%`} />
               <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(sh.uvIndex), tag)} />

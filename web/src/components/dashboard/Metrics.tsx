@@ -339,7 +339,10 @@ export function WindCard() {
       </div>
       <div className="mt-2 flex items-center gap-2 text-xs text-ink-soft">
         <Wind className="size-3.5 text-brand" />
-        {t("wind.from")} {compass(c.windDirection)} · {t("wind.gusts")} {fmtSpeed(c.windGusts, units, tag)} {spd}
+        {/* Gusts only shown when they exceed the mean wind; the met.no fallback
+            has none and floors gusts at the wind, so it reads "—" there. */}
+        {t("wind.from")} {compass(c.windDirection)} · {t("wind.gusts")}{" "}
+        {c.windGusts > c.windSpeed ? `${fmtSpeed(c.windGusts, units, tag)} ${spd}` : "—"}
       </div>
     </GlassCard>
   );

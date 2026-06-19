@@ -55,7 +55,10 @@ export function CurrentHero() {
 
   const chips = [
     { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd} ${compass(c.windDirection)}` },
-    { icon: Wind, label: t("wind.gusts"), value: `${fmtSpeed(c.windGusts, units, tag)} ${spd}` },
+    // Gusts only read as a gust when they EXCEED the mean wind. The MET Norway
+    // fallback carries no gust data and floors gusts at the sustained wind
+    // (gusts === wind), so show "—" rather than a number that just mirrors Wind.
+    { icon: Wind, label: t("wind.gusts"), value: c.windGusts > c.windSpeed ? `${fmtSpeed(c.windGusts, units, tag)} ${spd}` : "—" },
     { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%` },
     { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dewPoint(c.temperature, c.humidity), units, true, tag) },
     { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa` },

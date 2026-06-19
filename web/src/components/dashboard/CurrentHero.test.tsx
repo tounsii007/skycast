@@ -133,4 +133,25 @@ describe("CurrentHero", () => {
     const icon = screen.getByRole("img");
     expect(icon).toHaveAttribute("aria-label", "Partly cloudy");
   });
+
+  it("shows a real gust value (no dash) when gusts exceed the mean wind", () => {
+    renderHero();
+    // fixture: wind 14.2 < gusts 28.6 → the gusts chip shows a value, and nothing
+    // in the chip grid renders the unavailable dash (visibility 24 km, uv 4, etc.).
+    expect(screen.getByText("gusts")).toBeInTheDocument();
+    expect(screen.queryByText("—")).toBeNull();
+  });
+
+  it('shows "—" for gusts when they do not exceed the mean wind (the MET Norway fallback floors gusts at the wind)', () => {
+    const orig = FIXTURE.current.windGusts;
+    FIXTURE.current.windGusts = FIXTURE.current.windSpeed; // floored, as on the fallback
+    try {
+      renderHero();
+      expect(screen.getByText("gusts")).toBeInTheDocument();
+      // every other chip renders a real number, so the only "—" is the unavailable gust.
+      expect(screen.getByText("—")).toBeInTheDocument();
+    } finally {
+      FIXTURE.current.windGusts = orig;
+    }
+  });
 });
