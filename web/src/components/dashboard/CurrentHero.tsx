@@ -136,18 +136,23 @@ export function CurrentHero() {
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:grid-cols-4">
+        {/* Auto-fit columns: each tile is at least wide enough for a long metric
+            label (e.g. German "Luftfeuchtigkeit"), so the panel is never narrower
+            than its text — it just packs fewer columns on smaller screens. The
+            label sits on its OWN row (full tile width, not competing with the
+            icon) with compact tracking, and wraps (never clips) as a final
+            safeguard at any width / in any language. */}
+        <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2 sm:mt-6">
           {chips.map((chip) => (
-            <div
-              key={chip.label}
-              className="inset-surface flex items-center gap-2.5 rounded-2xl px-3 py-2.5"
-            >
-              <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-brand/10">
-                <chip.icon className="size-4 text-brand" strokeWidth={1.75} />
-              </span>
-              <div className="min-w-0">
-                <div className="eyebrow text-[10px] text-ink-dim">{chip.label}</div>
-                <div className="tnum truncate text-sm font-medium text-ink">{chip.value}</div>
+            <div key={chip.label} className="inset-surface rounded-2xl px-3 py-2.5">
+              <div className="text-[10px] font-semibold uppercase leading-tight tracking-[0.03em] text-ink-dim [overflow-wrap:anywhere]">
+                {chip.label}
+              </div>
+              <div className="mt-1.5 flex items-center gap-2">
+                <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-brand/10">
+                  <chip.icon className="size-4 text-brand" strokeWidth={1.75} />
+                </span>
+                <span className="tnum truncate text-sm font-medium text-ink">{chip.value}</span>
               </div>
             </div>
           ))}
