@@ -86,12 +86,18 @@ export interface Longrange {
   trend16: number; // °C: recent-half − earlier-half of the 16-day mean temp
 }
 
-/** Collect every member series (control + …_memberNN) for a base variable. */
+/** Collect every member series (control + …_memberNN) for a base variable.
+ *  Missing samples are kept as NaN (NOT coerced to 0): ensemble members are
+ *  ragged — they terminate at different leads, so a null tail must DROP out of
+ *  the quantiles, not enter as a spurious 0 °C that drags P10 down and inflates
+ *  the spread/confidence. The downstream Number.isFinite filters remove the NaNs. */
 function memberSeries(daily: Record<string, unknown>, base: string): number[][] {
   const re = new RegExp(`^${base}($|_member\\d+$)`);
   const out: number[][] = [];
   for (const key of Object.keys(daily)) {
-    if (re.test(key)) out.push((daily[key] as Array<number | null>).map((v) => num(v)));
+    if (re.test(key)) {
+      out.push((daily[key] as Array<number | null>).map((v) => (v == null || !Number.isFinite(Number(v)) ? NaN : Number(v))));
+    }
   }
   return out;
 }
@@ -179,6 +185,22 @@ export function confidenceBand(confidence: number): ConfidenceBand {
 export type TrendWord = "warming" | "cooling" | "steady";
 export function trendWord(trend16: number): TrendWord {
   return trend16 >= 0.5 ? "warming" : trend16 <= -0.5 ? "cooling" : "steady";
+}
+
+/**
+ * Keep whole sentences in the AI narrative: if the text doesn't already end on a
+ * sentence terminator (the copilot route caps a no-tool answer at the small
+ * intermediate budget, which a thinking model can overrun, leaving a dangling
+ * fragment like "… Die deterministische"), trim back to the last terminator
+ * followed by whitespace. Multi-script terminators (Latin/CJK/Arabic). Returns
+ * the input unchanged if it has no usable boundary.
+ */
+export function trimToSentence(s: string): string {
+  const t = s.trim();
+  if (!t) return "";
+  if (/[.!?。！？؟۔]["'”’)\]]?$/.test(t)) return t; // already complete
+  const m = t.match(/^[\s\S]*[.!?。！？؟۔](?=\s)/);
+  return m ? m[0].trim() : t;
 }
 
 /* -------------------------------- the loader ------------------------------- */

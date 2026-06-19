@@ -9,6 +9,7 @@ import {
   quantile,
   spreadK,
   trendWord,
+  trimToSentence,
   SKILL_HORIZON_DAY,
 } from "./longrange";
 import type { LrEnsembleResponse, LrForecastResponse } from "./longrange-fields";
@@ -51,6 +52,24 @@ describe("confidenceScore + bands", () => {
     expect(trendWord(2)).toBe("warming");
     expect(trendWord(-2)).toBe("cooling");
     expect(trendWord(0.1)).toBe("steady");
+  });
+});
+
+describe("trimToSentence — drops a token-cap fragment", () => {
+  it("trims a dangling incomplete sentence to the last complete one", () => {
+    expect(trimToSentence("Erwärmung von 3,2 K. Unsicherheit hoch, Spread 12,5 K. Die deterministische")).toBe(
+      "Erwärmung von 3,2 K. Unsicherheit hoch, Spread 12,5 K.",
+    );
+  });
+  it("leaves an already-complete answer untouched (and a closing quote)", () => {
+    expect(trimToSentence("Warmer trend with low confidence.")).toBe("Warmer trend with low confidence.");
+    expect(trimToSentence("It will be warm.”")).toBe("It will be warm.”");
+  });
+  it("does not cut mid-number (a decimal point is not a sentence end)", () => {
+    expect(trimToSentence("Trend is 3.2 K and rising")).toBe("Trend is 3.2 K and rising"); // no boundary → unchanged
+  });
+  it("handles empty / whitespace", () => {
+    expect(trimToSentence("   ")).toBe("");
   });
 });
 
@@ -126,6 +145,22 @@ describe("mapLongrange", () => {
     const lr = mapLongrange(forecast(), ensemble(20, 5));
     expect(lr.cone.length).toBe(20);
     expect(lr.cone[0].p50).toBeGreaterThan(0);
+  });
+  it("DROPS ragged null members from the cone (does not coerce them to 0 °C)", () => {
+    const ens = ensemble(35, 20);
+    // null out 5 members' tails from day 20 on (members terminate at different leads)
+    for (let mem = 1; mem <= 5; mem++) {
+      const suf = `_member${String(mem).padStart(2, "0")}`;
+      for (let d = 20; d < 35; d++) {
+        (ens.daily[`temperature_2m_max${suf}`] as Array<number | null>)[d] = null;
+        (ens.daily[`temperature_2m_min${suf}`] as Array<number | null>)[d] = null;
+      }
+    }
+    const lr = mapLongrange(forecast(), ens);
+    // day 30: the cone must reflect the ~15 remaining members (~21 °C), NOT be
+    // dragged toward 0 by the missing members (the pre-fix bug collapsed P10→0).
+    expect(lr.cone[30].p10).toBeGreaterThan(8);
+    expect(lr.cone[30].p50).toBeGreaterThan(8);
   });
 });
 

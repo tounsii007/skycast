@@ -1,13 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { Info, Sparkles } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useLongrange } from "@/lib/hooks";
-import { confidenceBand, trendWord, type ConeDay, type Longrange } from "@/lib/longrange";
+import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange } from "@/lib/longrange";
 import { fmtNum, fmtTemp, tempColor, toTemp } from "@/lib/units";
 import { ACCENTS, BRAND } from "@/lib/colors";
 import { cn } from "@/lib/cn";
@@ -50,7 +50,10 @@ export function LongrangeView() {
         </GlassCard>
       )}
       {lr.precipProb.length > 0 && <PrecipProb lr={lr} t={t} tag={tag} />}
-      <Narrative lr={lr} place={place} units={units} t={t} tag={tag} code={code} />
+      {/* Keyed by coordinate so a place switch REMOUNTS the AI narrative — its
+          state resets (no stale summary for the previous place) and any in-flight
+          copilot request from the old place is abandoned on unmount. */}
+      <Narrative key={`${place.latitude},${place.longitude}`} lr={lr} place={place} units={units} t={t} tag={tag} code={code} />
       <div className="flex items-start gap-2 rounded-2xl border border-sky-400/20 bg-sky-400/[0.06] px-4 py-3 text-xs text-ink-soft">
         <Info className="mt-0.5 size-4 shrink-0 text-sky-300/90" aria-hidden="true" />
         <span>{t("lr.disclaimer")}</span>
@@ -91,6 +94,7 @@ function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
 function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperial"; t: T; tag: string }) {
   const reduce = useReducedMotion();
   const days = lr.days;
+  if (days.length === 0) return null; // guard: no spine → no Infinity-based geometry
   const lo = Math.min(...days.map((d) => d.tmin));
   const hi = Math.max(...days.map((d) => d.tmax));
   const span = hi - lo || 1;
@@ -159,7 +163,12 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
   const medianPath = lineGen(cone) ?? "";
 
   const fmtDay = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-  const ticks = [0, Math.floor(cone.length / 2), cone.length - 1];
+  // De-dup so a 1- or 2-day cone doesn't emit duplicate React keys / labels.
+  const ticks = [...new Set([0, Math.floor(cone.length / 2), cone.length - 1])];
+  const last = cone[cone.length - 1];
+  const ariaLabel =
+    `${t("lr.cone")}: P50 ${n0(conv(cone[0].p50), tag)}° → ${n0(conv(last.p50), tag)}°, ` +
+    `P10–P90 ${n0(conv(last.p10), tag)}–${n0(conv(last.p90), tag)}°, ⌀ ${t("lr.spread")} ${n0(lr.meanSpreadK, tag)} K`;
 
   return (
     <GlassCard edge="aurora" edgeColor={BRAND}>
@@ -168,7 +177,9 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
         <span className="tnum text-xs text-ink-dim">⌀ {t("lr.spread")} {n0(lr.meanSpreadK, tag)} K</span>
       </div>
       <p className="mt-1 text-[11px] text-ink-dim">{t("lr.coneCaption")}</p>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} className="mt-2 block overflow-visible" role="img" aria-label={t("lr.cone")}>
+      {/* Responsive: viewBox + width:100% + matching aspect-ratio scales the cone
+          proportionally instead of stretching it vertically on a narrow phone. */}
+      <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 block w-full overflow-visible" style={{ aspectRatio: `${W} / ${H}` }} role="img" aria-label={ariaLabel}>
         <defs>
           <linearGradient id="coneFill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={BRAND} stopOpacity="0.28" />
@@ -226,6 +237,10 @@ interface PlaceLike {
 
 function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: PlaceLike; units: "metric" | "imperial"; t: T; tag: string; code: string }) {
   const [ai, setAi] = useState<{ loading: boolean; text: string | null; failed: boolean }>({ loading: false, text: null, failed: false });
+  // Abort an in-flight copilot request when this card unmounts (e.g. the keyed
+  // remount on a place change) so a stale response can't land on the new place.
+  const ctrlRef = useRef<AbortController | null>(null);
+  useEffect(() => () => ctrlRef.current?.abort(), []);
 
   const tw = trendWord(lr.trend16);
   const band = confidenceBand(lr.confidence);
@@ -248,16 +263,23 @@ function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: P
   const isAi = ai.text != null;
 
   const refine = async () => {
+    ctrlRef.current?.abort();
+    const ctrl = new AbortController();
+    ctrlRef.current = ctrl;
     setAi({ loading: true, text: null, failed: false });
     const question =
       `Long-range outlook facts for ${place.name}: 16-day temperature trend ${lr.trend16} K (${tw}); ` +
       `ensemble P90-P10 spread ~${lr.meanSpreadK} K; agreement ${Math.round(lr.confidence * 100)}%; ` +
       `deterministic skill horizon ~day ${lr.skillHorizonDay}, beyond which only the ensemble cone is meaningful. ` +
-      `Summarize this long-range trend, its drivers and the confidence in 2-3 sentences. Be honest about uncertainty; never present it as an official forecast.`;
+      // Keep it tight: the copilot route caps a no-tool answer at the small
+      // intermediate budget, and a thinking model spends part of it — so ask for
+      // a short answer that fits, and trim any trailing fragment below.
+      `Summarize this long-range trend and its confidence in TWO short sentences (max ~40 words total). Be honest about uncertainty; never present it as an official forecast.`;
     try {
       const res = await fetch("/api/copilot", {
         method: "POST",
         headers: { "content-type": "application/json" },
+        signal: ctrl.signal,
         body: JSON.stringify({
           question,
           lang: code,
@@ -265,10 +287,14 @@ function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: P
           place: { name: place.name, admin1: place.admin1, country: place.country, latitude: place.latitude, longitude: place.longitude },
         }),
       });
-      const text = res.ok ? (await res.text()).trim() : "";
-      setAi({ loading: false, text: text || null, failed: !text });
+      if (ctrl.signal.aborted) return;
+      const raw = res.ok ? (await res.text()).trim() : "";
+      // Drop a trailing INCOMPLETE sentence (a token-cap cut leaves "… Die
+      // deterministische") so the summary always reads as whole sentences.
+      const text = trimToSentence(raw);
+      if (!ctrl.signal.aborted) setAi({ loading: false, text: text || null, failed: !text });
     } catch {
-      setAi({ loading: false, text: null, failed: true });
+      if (!ctrl.signal.aborted) setAi({ loading: false, text: null, failed: true });
     }
   };
 
