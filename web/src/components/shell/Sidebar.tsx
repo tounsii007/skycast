@@ -7,6 +7,7 @@ import {
   LineChart,
   MapPinned,
   Plane,
+  PlaneTakeoff,
   Plus,
   Radar,
   Sparkles,
@@ -36,6 +37,7 @@ const NAV = [
   { href: "/copilot", key: "nav.ai", icon: Sparkles },
   { href: "/travel", key: "nav.travel", icon: Plane },
   { href: "/pro", key: "nav.pro", icon: Waves },
+  { href: "/flugwetter", key: "nav.flight", icon: PlaneTakeoff },
 ];
 
 export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {

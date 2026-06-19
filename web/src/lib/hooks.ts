@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getAirQuality, getBriefsForCoords, getForecast, type CurrentBrief } from "./open-meteo";
 import { getHistory, type History } from "./history";
+import { getFlugwetter, type Flugwetter } from "./flugwetter";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
 
@@ -314,6 +315,58 @@ export function useHistory(lat: number, lon: number, days = 30): HistoryResult {
           data: null,
           loading: false,
           error: e instanceof Error ? e.message : "Failed to load history",
+        });
+      });
+    return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [memKey, nonce]);
+
+  const retry = useCallback(() => {
+    memCache.delete(memKey);
+    setNonce((n) => n + 1);
+  }, [memKey]);
+  return { ...state, retry };
+}
+
+export type FlugwetterResult = AsyncState<Flugwetter> & { retry: () => void };
+
+/**
+ * Load the Flugwetter (aviation) brief for a coordinate. Mirrors useHistory: a
+ * per-coord in-memory TTL cache (namespaced `flugwetter:`), an AbortController
+ * that cancels in-flight work on change/unmount, and a retry() that evicts then
+ * refetches. The pressure-level payload is heavy, so the cache spares the upstream
+ * on remounts/revisits; a throttled upstream surfaces as a recoverable error the
+ * view renders as a retry card (the route's proxyJsonResilient also stale-serves).
+ */
+export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
+  const [state, setState] = useState<AsyncState<Flugwetter>>({
+    data: null,
+    loading: true,
+    error: null,
+  });
+  const [nonce, setNonce] = useState(0);
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const memKey = `flugwetter:${key}`;
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const cached = memGet<Flugwetter>(memKey);
+    if (cached) {
+      setState({ data: cached, loading: false, error: null });
+      return () => ctrl.abort();
+    }
+    setState((s) => ({ ...s, loading: true, error: null }));
+    getFlugwetter(lat, lon, ctrl.signal)
+      .then((data) => {
+        memSet(memKey, data);
+        setState({ data, loading: false, error: null });
+      })
+      .catch((e: unknown) => {
+        if (ctrl.signal.aborted) return;
+        setState({
+          data: null,
+          loading: false,
+          error: e instanceof Error ? e.message : "Failed to load aviation data",
         });
       });
     return () => ctrl.abort();

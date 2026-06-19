@@ -1,0 +1,490 @@
+"use client";
+
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  AlertTriangle,
+  ChevronDown,
+  ChevronUp,
+  Gauge as GaugeIcon,
+  Minus,
+  Mountain,
+  Plus,
+  Snowflake,
+  Wind,
+} from "lucide-react";
+import { useLocation } from "@/lib/location-context";
+import { useLocale } from "@/lib/i18n";
+import { useFlugwetter } from "@/lib/hooks";
+import {
+  categoryColor,
+  crosswindKt,
+  crosswindSide,
+  gustFactorKt,
+  headwindKt,
+  oktaLabel,
+  windShearKtPer1000,
+  type FlightCategory,
+  type Flugwetter,
+  type AloftLevel,
+} from "@/lib/flugwetter";
+import { compass, fmtNum } from "@/lib/units";
+import { ACCENTS } from "@/lib/colors";
+import { cn } from "@/lib/cn";
+import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Sparkline } from "@/components/ui/Sparkline";
+import { HeatStrip } from "@/components/ui/HeatStrip";
+import { CountUp } from "@/components/ui/CountUp";
+import { Segmented } from "@/components/ui/Segmented";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { ErrorState } from "@/components/ui/ErrorState";
+
+/** Wind-speed (kt) → calm→gale colour ramp, shared by the aloft arrows + sparkline. */
+function windColor(kt: number): string {
+  if (kt < 8) return ACCENTS.good;
+  if (kt < 16) return ACCENTS.teal;
+  if (kt < 25) return ACCENTS.mod;
+  if (kt < 40) return ACCENTS.warn;
+  return ACCENTS.bad;
+}
+
+// `+ 0` collapses a negative-zero (Math.round(-0.3) === -0) so a tiny sub-zero
+// value never renders a misleading "-0" ft/kt/°.
+const n0 = (v: number, tag: string) => fmtNum(Math.round(v) + 0, tag);
+
+export function FlugwetterView() {
+  const { place } = useLocation();
+  const { t, tag } = useLocale();
+  const { data: fw, loading, error, retry } = useFlugwetter(place.latitude, place.longitude);
+
+  if (loading) {
+    return (
+      <div className="space-y-4">
+        <Skeleton className="h-32 rounded-3xl glass" />
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <Skeleton className="h-80 rounded-3xl glass lg:col-span-2" />
+          <Skeleton className="h-80 rounded-3xl glass" />
+        </div>
+      </div>
+    );
+  }
+  if (error || !fw) {
+    return <ErrorState onRetry={retry} />;
+  }
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      <CategoryBanner fw={fw} t={t} />
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {/* Keyed by coordinate so the into-wind runway default re-seeds when the
+            user switches place (the card stays mounted across a cache-hit refetch). */}
+        <RunwayWind key={`${fw.latitude.toFixed(2)},${fw.longitude.toFixed(2)}`} fw={fw} t={t} tag={tag} />
+        <WindsAloft fw={fw} t={t} tag={tag} />
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <PerfTile
+          icon={Mountain}
+          color={fw.densityAltitudeFt > fw.elevationFt + 2000 ? ACCENTS.warn : ACCENTS.info}
+          label={t("fw.densityAltitude")}
+          value={<CountUp value={fw.densityAltitudeFt} format={(v) => `${n0(v, tag)} ft`} />}
+          caption={`${t("fw.fieldElev")} ${n0(fw.elevationFt, tag)} ft`}
+        />
+        <PerfTile
+          icon={Snowflake}
+          color={ACCENTS.cold}
+          label={t("fw.freezingLevel")}
+          value={<CountUp value={fw.freezingLevelFt} format={(v) => `${n0(v, tag)} ft`} />}
+          caption={`0 °C`}
+        />
+        <QnhTile fw={fw} t={t} tag={tag} />
+        <PerfTile
+          icon={Wind}
+          color={windColor(fw.surface.gustKt)}
+          label={t("fw.gustFactor")}
+          value={<CountUp value={gustFactorKt(fw.surface.windKt, fw.surface.gustKt)} format={(v) => `${n0(v, tag)} kt`} />}
+          caption={`${n0(fw.surface.windKt, tag)} / ${n0(fw.surface.gustKt, tag)} kt`}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <CategoryTimeline fw={fw} t={t} tag={tag} />
+        <CloudDecks fw={fw} t={t} tag={tag} />
+      </div>
+
+      {/* Honesty: this is a decision-support estimate, not a certified product. */}
+      <div className="flex items-start gap-2 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-xs text-ink-soft">
+        <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-300/90" aria-hidden="true" />
+        <span>{t("fw.disclaimer")}</span>
+      </div>
+    </div>
+  );
+}
+
+type T = (k: string) => string;
+
+/* ------------------------------- the banner ------------------------------- */
+
+function CategoryBanner({ fw, t }: { fw: Flugwetter; t: T }) {
+  const color = categoryColor(fw.category);
+  const decode =
+    fw.limitedBy === "ceiling"
+      ? t("fw.byCeiling")
+      : fw.limitedBy === "visibility"
+        ? t("fw.byVis")
+        : fw.limitedBy === "both"
+          ? t("fw.byBoth")
+          : t("fw.byNone");
+  const ceilTxt = Number.isFinite(fw.ceilingFt) ? `${Math.round(fw.ceilingFt)} ft` : t("fw.unlimited");
+  return (
+    <GlassCard edge="spotlight" edgeColor={color} className="overflow-hidden">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
+          <span
+            className="grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-bold tracking-tight sm:size-20 sm:text-3xl"
+            style={{ background: `${color}1f`, color, boxShadow: `0 0 24px ${color}44` }}
+          >
+            {fw.category}
+          </span>
+          <div className="min-w-0">
+            <CardLabel>{t("fw.category")}</CardLabel>
+            <div className="mt-0.5 text-lg font-semibold text-ink">{decode}</div>
+            <div className="tnum text-sm text-ink-dim">
+              {t("fw.ceiling")} {ceilTxt} · {t("m.visibility")} {Math.round(fw.surface.visibilityM / 100) / 10} km
+            </div>
+          </div>
+        </div>
+        <div className="flex gap-2">
+          {(["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[]).map((c) => (
+            <span
+              key={c}
+              className={cn(
+                "rounded-xl px-2.5 py-1 text-[11px] font-semibold transition",
+                c === fw.category ? "text-ink" : "text-ink-dim/60",
+              )}
+              style={c === fw.category ? { background: `${categoryColor(c)}26`, color: categoryColor(c) } : undefined}
+            >
+              {c}
+            </span>
+          ))}
+        </div>
+      </div>
+    </GlassCard>
+  );
+}
+
+/* --------------------------- runway wind analyzer -------------------------- */
+
+function designator(headingDeg: number): string {
+  const d = Math.round((((headingDeg % 360) + 360) % 360) / 10);
+  const num = d === 0 ? 36 : d;
+  return String(num).padStart(2, "0");
+}
+
+function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
+  const { windKt, gustKt, windDir } = fw.surface;
+  // Default the runway to point INTO the wind (max headwind, min crosswind),
+  // rounded to the nearest 10° (a runway designator). The user steps from there.
+  const [heading, setHeading] = useState(() => (Math.round(windDir / 10) * 10) % 360);
+  const xw = crosswindKt(windKt, windDir, heading);
+  const xwGust = crosswindKt(gustKt, windDir, heading);
+  const hw = headwindKt(windKt, windDir, heading);
+  const side = crosswindSide(windDir, heading);
+  const tail = hw < 0;
+  const step = (delta: number) => setHeading((h) => (((h + delta) % 360) + 360) % 360);
+
+  return (
+    <GlassCard edge="ring" className="lg:col-span-2">
+      <div className="flex items-center justify-between">
+        <CardLabel>{t("fw.runway")} {designator(heading)}/{designator(heading + 180)}</CardLabel>
+        <div className="flex items-center gap-1.5">
+          <button onClick={() => step(-10)} aria-label="-10°" className="grid size-9 place-items-center rounded-lg glass text-ink-soft transition hover:text-ink active:scale-95">
+            <Minus className="size-3.5" />
+          </button>
+          <span className="tnum w-12 text-center text-sm font-semibold text-ink">{n0(heading, tag)}°</span>
+          <button onClick={() => step(10)} aria-label="+10°" className="grid size-9 place-items-center rounded-lg glass text-ink-soft transition hover:text-ink active:scale-95">
+            <Plus className="size-3.5" />
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-1 items-center gap-4 sm:grid-cols-[160px_1fr]">
+        <RunwayDiagram heading={heading} windDir={windDir} windColor={windColor(windKt)} />
+        <div className="grid grid-cols-2 gap-3">
+          <WindComp label={t("fw.crosswind")} value={xw} gust={xwGust} unit="kt" tag={tag} color={xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good} sub={side === "none" ? "" : side === "left" ? "←" : "→"} />
+          <WindComp
+            label={tail ? t("fw.tailwind") : t("fw.headwind")}
+            value={Math.abs(hw)}
+            unit="kt"
+            tag={tag}
+            color={tail ? ACCENTS.bad : ACCENTS.good}
+            sub={tail ? "⚠" : ""}
+          />
+        </div>
+      </div>
+    </GlassCard>
+  );
+}
+
+function WindComp({ label, value, gust, unit, tag, color, sub }: { label: string; value: number; gust?: number; unit: string; tag: string; color: string; sub?: string }) {
+  return (
+    <div className="rounded-2xl inset-surface p-3">
+      <div className="flex items-center justify-between text-[11px] font-medium text-ink-dim">
+        <span>{label}</span>
+        {sub && <span aria-hidden="true" style={{ color }}>{sub}</span>}
+      </div>
+      <div className="tnum mt-1 text-2xl font-semibold leading-none" style={{ color }}>
+        <CountUp value={value} format={(v) => `${fmtNum(Math.round(v), tag)} ${unit}`} />
+      </div>
+      {gust != null && gust > value + 0.5 && (
+        <div className="tnum mt-1 text-[11px] text-ink-dim">G {fmtNum(Math.round(gust), tag)} {unit}</div>
+      )}
+    </div>
+  );
+}
+
+/** A small runway strip (rotated to heading) with the wind arrow over it. */
+function RunwayDiagram({ heading, windDir, windColor }: { heading: number; windDir: number; windColor: string }) {
+  const size = 150;
+  const c = size / 2;
+  return (
+    <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} className="mx-auto" aria-hidden="true">
+      <circle cx={c} cy={c} r={c - 4} fill="none" stroke="rgba(148,168,214,0.12)" strokeWidth={1} />
+      {/* compass ticks */}
+      {[0, 90, 180, 270].map((a) => {
+        const r = (a * Math.PI) / 180;
+        return <line key={a} x1={c + (c - 10) * Math.sin(r)} y1={c - (c - 10) * Math.cos(r)} x2={c + (c - 4) * Math.sin(r)} y2={c - (c - 4) * Math.cos(r)} stroke="rgba(148,168,214,0.3)" strokeWidth={1} />;
+      })}
+      {/* runway, rotated so heading points up */}
+      <g transform={`rotate(${heading} ${c} ${c})`}>
+        <rect x={c - 9} y={c - (c - 18)} width={18} height={2 * (c - 18)} rx={3} fill="rgba(230,238,255,0.16)" stroke="rgba(230,238,255,0.35)" strokeWidth={1} />
+        <line x1={c} y1={c - (c - 22)} x2={c} y2={c + (c - 22)} stroke="rgba(230,238,255,0.5)" strokeWidth={1} strokeDasharray="4 5" />
+      </g>
+      {/* wind arrow: points the way the wind BLOWS (from windDir toward center+180) */}
+      <g transform={`rotate(${(windDir + 180) % 360} ${c} ${c})`}>
+        <line x1={c} y1={c - (c - 8)} x2={c} y2={c + (c - 26)} stroke={windColor} strokeWidth={2.5} strokeLinecap="round" />
+        <path d={`M${c},${c + (c - 12)} l-5,-9 l10,0 z`} fill={windColor} />
+      </g>
+    </svg>
+  );
+}
+
+/* ------------------------------- winds aloft ------------------------------ */
+
+function WindsAloft({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
+  if (fw.levels.length === 0) {
+    return (
+      <GlassCard edge="ring">
+        <CardLabel>{t("fw.windsAloft")}</CardLabel>
+        <p className="mt-4 text-sm text-ink-dim">{t("fw.noLevels")}</p>
+      </GlassCard>
+    );
+  }
+  // top→down (highest level first) so the stack reads like an altitude column.
+  const ordered = [...fw.levels].sort((a, b) => b.altitudeFt - a.altitudeFt);
+  return (
+    <GlassCard edge="aurora" edgeColor={windColor(fw.surface.windKt)}>
+      <CardLabel>{t("fw.windsAloft")}</CardLabel>
+      <div className="mt-2 flex flex-col gap-1.5">
+        {ordered.map((lvl) => (
+          <AloftRow key={lvl.hPa} lvl={lvl} t={t} tag={tag} />
+        ))}
+      </div>
+    </GlassCard>
+  );
+}
+
+function AloftRow({ lvl, t, tag }: { lvl: AloftLevel; t: T; tag: string }) {
+  const col = windColor(lvl.windKt);
+  return (
+    <div className="grid grid-cols-[44px_28px_1fr_auto] items-center gap-2 rounded-xl px-2 py-1.5 transition hover:bg-white/[0.03]">
+      <div className="min-w-0">
+        <div className="tnum text-xs font-semibold text-ink">{lvl.hPa}</div>
+        <div className="tnum text-[10px] text-ink-dim">{n0(lvl.altitudeFt, tag)} ft</div>
+      </div>
+      {/* wind arrow pointing the way the wind blows */}
+      <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true">
+        <g transform={`rotate(${(lvl.windDir + 180) % 360} 12 12)`}>
+          <line x1={12} y1={3} x2={12} y2={20} stroke={col} strokeWidth={2} strokeLinecap="round" />
+          <path d="M12,21 l-3.5,-6 l7,0 z" fill={col} />
+        </g>
+      </svg>
+      <div className="tnum text-sm" style={{ color: col }}>
+        <span className="font-semibold">{n0(lvl.windKt, tag)}</span> <span className="text-[11px] text-ink-dim">kt {compass(lvl.windDir)}</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="tnum text-xs text-ink-soft">{Math.round(lvl.tempC) > 0 ? "+" : ""}{n0(lvl.tempC, tag)}°</span>
+        {lvl.icing !== "none" && (
+          <span
+            className="rounded-md px-1.5 py-0.5 text-[9px] font-semibold"
+            style={{ background: `${lvl.icing === "likely" ? ACCENTS.bad : ACCENTS.warn}22`, color: lvl.icing === "likely" ? ACCENTS.bad : ACCENTS.warn }}
+            title={t("fw.icing")}
+          >
+            {lvl.icing === "likely" ? t("fw.iceLikely") : t("fw.icePossible")}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------ QNH + perf tiles -------------------------- */
+
+function PerfTile({ icon: Icon, color, label, value, caption }: { icon: typeof Wind; color: string; label: string; value: React.ReactNode; caption: string }) {
+  return (
+    <GlassCard padded={false} className="p-3.5">
+      <div className="flex items-center gap-2">
+        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${color}1f`, color }}>
+          <Icon className="size-4" aria-hidden="true" />
+        </span>
+        <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
+      </div>
+      <div className="tnum mt-2 text-xl font-semibold leading-none text-ink">{value}</div>
+      <div className="mt-1 truncate text-[11px] text-ink-dim">{caption}</div>
+    </GlassCard>
+  );
+}
+
+function QnhTile({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
+  const TrendIcon = fw.qnhTrend === "rising" ? ChevronUp : fw.qnhTrend === "falling" ? ChevronDown : Minus;
+  const trendColor = fw.qnhTrend === "rising" ? ACCENTS.good : fw.qnhTrend === "falling" ? ACCENTS.warn : ACCENTS.info;
+  const trendWord = fw.qnhTrend === "rising" ? t("fw.rising") : fw.qnhTrend === "falling" ? t("fw.falling") : t("fw.steady");
+  return (
+    <GlassCard padded={false} className="p-3.5">
+      <div className="flex items-center gap-2">
+        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${ACCENTS.info}1f`, color: ACCENTS.info }}>
+          <GaugeIcon className="size-4" aria-hidden="true" />
+        </span>
+        <span className="truncate text-[11px] font-medium text-ink-dim">QNH</span>
+      </div>
+      <div className="tnum mt-2 flex items-baseline gap-1 text-xl font-semibold leading-none text-ink">
+        <CountUp value={fw.surface.qnhHpa} format={(v) => fmtNum(Math.round(v), tag)} />
+        <span className="text-[11px] font-medium text-ink-dim">hPa</span>
+        <TrendIcon className="size-4" style={{ color: trendColor }} aria-hidden="true" />
+      </div>
+      {fw.pressureSeriesHpa.length >= 2 ? (
+        <div className="mt-1">
+          <Sparkline values={fw.pressureSeriesHpa} color={trendColor} height={20} dot={false} live={false} fill={false} animate={false} />
+        </div>
+      ) : (
+        <div className="mt-1 truncate text-[11px]" style={{ color: trendColor }}>{trendWord}</div>
+      )}
+    </GlassCard>
+  );
+}
+
+/* --------------------------- 24h category timeline ------------------------ */
+
+function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
+  const [metric, setMetric] = useState<"cat" | "ceil" | "vis">("cat");
+  const hours = fw.hours;
+  const labels = hours.map((h) => h.time.slice(11, 16));
+  const tickEvery = Math.max(1, Math.ceil(hours.length / 6));
+  return (
+    <GlassCard edge="ring" className="lg:col-span-2">
+      <div className="flex items-center justify-between gap-3">
+        <CardLabel>{t("fw.timeline")}</CardLabel>
+        <Segmented
+          ariaLabel={t("fw.timeline")}
+          value={metric}
+          onChange={(m) => setMetric(m)}
+          items={[
+            { key: "cat", label: t("fw.category") },
+            { key: "ceil", label: t("fw.ceiling") },
+            { key: "vis", label: t("m.visibility") },
+          ]}
+        />
+      </div>
+      <div className="mt-3">
+        {metric === "cat" ? (
+          <HeatStrip
+            values={hours.map((h) => ({ VFR: 0, MVFR: 1, IFR: 2, LIFR: 3 })[h.category])}
+            colorFor={(v) => categoryColor((["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[])[Math.round(v)])}
+            times={labels}
+            isDay={hours.map((h) => h.isDay)}
+            height={36}
+            tickEvery={tickEvery}
+            tickLabel={(i) => labels[i]}
+            formatValue={(v) => (["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[])[Math.round(v)]}
+          />
+        ) : metric === "ceil" ? (
+          <Sparkline
+            values={hours.map((h) => Math.min(h.ceilingFt, 12000))}
+            times={labels}
+            color={ACCENTS.info}
+            height={120}
+            interactive
+            zeroBaseline
+            band={{ from: 0, to: 1000, color: ACCENTS.bad }}
+            formatValue={(v) => `${n0(v, tag)} ft`}
+          />
+        ) : (
+          <Sparkline
+            values={hours.map((h) => Math.min(h.visibilitySm, 10))}
+            times={labels}
+            color={ACCENTS.teal}
+            height={120}
+            interactive
+            zeroBaseline
+            band={{ from: 0, to: 3, color: ACCENTS.bad }}
+            formatValue={(v) => `${Math.round(v * 10) / 10} SM`}
+          />
+        )}
+      </div>
+    </GlassCard>
+  );
+}
+
+/* ------------------------------- cloud decks ------------------------------ */
+
+function CloudDecks({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
+  const reduce = useReducedMotion();
+  const decks: Array<{ key: string; label: string; cover: number }> = [
+    { key: "high", label: t("fw.deckHigh"), cover: fw.surface.cloudHigh },
+    { key: "mid", label: t("fw.deckMid"), cover: fw.surface.cloudMid },
+    { key: "low", label: t("fw.deckLow"), cover: fw.surface.cloudLow },
+  ];
+  return (
+    <GlassCard edge="breathe">
+      <CardLabel>{t("m.cloud")}</CardLabel>
+      <div className="mt-3 flex flex-col gap-2.5">
+        {decks.map((d, i) => (
+          <div key={d.key} className="flex items-center gap-3">
+            <span className="w-14 shrink-0 text-xs font-medium text-ink-dim">{d.label}</span>
+            <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+              <motion.div
+                className="absolute inset-y-0 left-0 rounded-full"
+                style={{ background: `linear-gradient(90deg, ${ACCENTS.info}99, ${ACCENTS.info})` }}
+                initial={reduce ? false : { width: 0 }}
+                animate={{ width: `${Math.max(0, Math.min(100, d.cover))}%` }}
+                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.2, 0.8, 0.2, 1] }}
+              />
+            </div>
+            <span className="tnum w-9 shrink-0 text-end text-xs font-semibold text-ink">{n0(d.cover, tag)}%</span>
+            <span className="w-9 shrink-0 text-end text-[10px] font-semibold text-ink-dim">{oktaLabel(d.cover)}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 border-t border-white/[0.06] pt-2.5 text-[11px] text-ink-dim">
+        {t("fw.spread")} {Math.round(fw.surface.spreadC * 10) / 10} °C
+        {fw.levels.length >= 2 && (() => {
+          // Turbulence cue = the WORST bulk shear across ADJACENT level pairs, each
+          // over its own thickness (a thin-layer measure). Averaging surface→300 hPa
+          // over ~28 kft washed out real shear; this is order-independent and keeps
+          // the cue meaningful next to a jet aloft.
+          const sorted = [...fw.levels].sort((a, b) => a.altitudeFt - b.altitudeFt);
+          const rank: Record<string, number> = { light: 0, moderate: 1, strong: 2 };
+          let band: "light" | "moderate" | "strong" = "light";
+          for (let i = 1; i < sorted.length; i++) {
+            const a = sorted[i - 1];
+            const b = sorted[i];
+            const s = windShearKtPer1000(a.windKt, a.windDir, b.windKt, b.windDir, b.altitudeFt - a.altitudeFt);
+            if (rank[s.band] > rank[band]) band = s.band;
+          }
+          return <> · {t("fw.turbulence")}: {band === "light" ? t("fw.shearLight") : band === "moderate" ? t("fw.shearMod") : t("fw.shearStrong")}</>;
+        })()}
+      </div>
+    </GlassCard>
+  );
+}

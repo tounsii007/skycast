@@ -37,7 +37,19 @@ export function CountUp({
       else fromRef.current = value; // next change tweens from here
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    // Safety net: a hidden / backgrounded tab pauses requestAnimationFrame, which
+    // would leave `display` frozen at its start (e.g. 0) indefinitely. Timers are
+    // only throttled (not paused), so this snaps to the final value once the
+    // animation window has elapsed — when rAF ran normally it's already there, so
+    // this is a no-op; when rAF was paused it recovers the real number.
+    const settle = setTimeout(() => {
+      setDisplay(value);
+      fromRef.current = value;
+    }, duration * 1000 + 250);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(settle);
+    };
   }, [value, duration, reduce]);
 
   return <>{format(reduce ? value : display)}</>;

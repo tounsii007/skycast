@@ -1,11 +1,14 @@
 import { getMarine, type MarineNow } from "./open-meteo";
 import { ACCENTS } from "./colors";
 import { type ProForecastResponse, type Sample } from "./pro-forecast";
+import { flightCategory, estimateCeilingFt, type FlightCategory } from "./flugwetter";
 
 // Same-origin route (proxies Open-Meteo server-side with the Pro variable set).
 const API_PRO = "/api/pro";
 
-export type FlightCategory = "VFR" | "MVFR" | "IFR" | "LIFR";
+// The aviation flight-category type now lives in lib/flugwetter (the shared
+// aviation core); re-export it so existing consumers keep importing it from here.
+export type { FlightCategory };
 
 /**
  * Shared risk-band palette. One canonical hex per qualitative level so every
@@ -263,16 +266,11 @@ export async function getProfessional(
      °C of spread) — the standard convective cloud-base approximation. */
   const t0 = tempHr[0] ?? tNow;
   const dew0 = dewSeries[0] ?? t0;
-  const spread0 = Math.max(0, t0 - dew0);
-  const lowCloud = n(d.current.cloud_cover_low);
-  const ceilingFt = lowCloud >= 50 ? 410 * spread0 : Infinity;
-  const visSm = visKm / 1.60934; // statute miles (METAR visibility unit)
-  const RANK: Record<FlightCategory, number> = { VFR: 0, MVFR: 1, IFR: 2, LIFR: 3 };
-  const catCeil: FlightCategory =
-    ceilingFt < 500 ? "LIFR" : ceilingFt < 1000 ? "IFR" : ceilingFt <= 3000 ? "MVFR" : "VFR";
-  const catVis: FlightCategory =
-    visSm < 1 ? "LIFR" : visSm < 3 ? "IFR" : visSm <= 5 ? "MVFR" : "VFR";
-  const category: FlightCategory = RANK[catCeil] >= RANK[catVis] ? catCeil : catVis;
+  // Flight category via the SHARED aviation rule (lib/flugwetter) so the /pro
+  // aviation card and the /flugwetter view can never drift. Ceiling is the
+  // Espy/LCL estimate gated on a BKN+ low deck; visibility in statute miles.
+  const ceilingFt = estimateCeilingFt(t0, dew0, n(d.current.cloud_cover_low));
+  const category = flightCategory(ceilingFt, visKm / 1.60934);
 
   /* Degree days (base 18 °C) — energy heating/cooling load. */
   const tmean0 = (tmax + minTonight) / 2;

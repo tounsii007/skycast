@@ -10,6 +10,7 @@ import {
   LineChart,
   MapPinned,
   Plane,
+  PlaneTakeoff,
   Radar,
   Sparkles,
   Waves,
@@ -56,6 +57,7 @@ const MOBILE_NAV = [
   { href: "/copilot", key: "nav.copilot", icon: Sparkles },
   { href: "/travel", key: "nav.travelShort", icon: Plane },
   { href: "/pro", key: "nav.proShort", icon: Waves },
+  { href: "/flugwetter", key: "nav.flightShort", icon: PlaneTakeoff },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
