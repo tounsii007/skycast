@@ -22,6 +22,7 @@ export const PRO_CURRENT_FIELDS = [
 export const PRO_HOURLY_FIELDS = [
   "shortwave_radiation",
   "wind_speed_120m",
+  "wind_direction_10m",
   "visibility",
   "precipitation",
   "temperature_2m",

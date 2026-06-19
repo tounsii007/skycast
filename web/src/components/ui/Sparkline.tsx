@@ -30,6 +30,9 @@ interface Props {
   times?: string[];
   /** Faint dashed reference line at the first value (default false). */
   baseline?: boolean;
+  /** A shaded reference band between two y-values (e.g. an optimal range), drawn
+   *  behind the curve so "is this in the good zone?" reads at a glance. */
+  band?: { from: number; to: number; color?: string };
   /** Anchor the y-axis at 0 so curve height reflects absolute magnitude (default
    *  false). Use for non-negative metrics so a flat-low series doesn't get
    *  stretched to fill the height and exaggerate tiny fluctuations. */
@@ -55,6 +58,7 @@ export function Sparkline({
   interactive = false,
   times,
   baseline = false,
+  band,
   zeroBaseline = false,
   formatValue,
 }: Props) {
@@ -139,6 +143,15 @@ export function Sparkline({
             <stop offset="100%" stopColor={color} stopOpacity="0" />
           </linearGradient>
         </defs>
+
+        {band && (() => {
+          const yFor = (v: number) => clamp(pad + (1 - (v - min) / span) * (height - pad * 2), 0, height);
+          const yA = yFor(band.from);
+          const yB = yFor(band.to);
+          return (
+            <rect x={0} y={Math.min(yA, yB)} width={w} height={Math.abs(yA - yB)} fill={band.color ?? color} fillOpacity={0.12} />
+          );
+        })()}
 
         {baseline && (
           <line

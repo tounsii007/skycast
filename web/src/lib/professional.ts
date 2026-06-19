@@ -59,6 +59,7 @@ export interface ProInsights {
     capacityFactorNow: number; // 0..1
     avgCF24h: number; // 0..1
     series: number[]; // next 24h CF %
+    rose: { freq: number; speed: number }[]; // 16 compass sectors (N..NNW), 24h
   };
   agri: {
     minTonight: number;
@@ -207,6 +208,17 @@ export async function getProfessional(
   const now100 = wind120Series[0] ?? 0;
   const capacityFactorNow = capacityFactor(now100);
   const avgCF24h = cfSeries.length ? cfSeries.reduce((a, b) => a + b, 0) / cfSeries.length / 100 : 0;
+  // 24h wind rose: frequency + mean hub speed per 16 compass sectors, from the
+  // hourly 10m direction and the ~120m hub speed already fetched.
+  const dir24 = next24(d.hourly.wind_direction_10m);
+  const ROSE = 16;
+  const roseAcc = Array.from({ length: ROSE }, () => ({ count: 0, sum: 0 }));
+  for (let i = 0; i < dir24.length; i++) {
+    const sector = Math.round(dir24[i] / (360 / ROSE)) % ROSE;
+    roseAcc[sector].count++;
+    roseAcc[sector].sum += wind120Series[i] ?? 0;
+  }
+  const windRose = roseAcc.map((r) => ({ freq: r.count, speed: r.count ? r.sum / r.count : 0 }));
 
   // Agriculture
   const minTonight = n(d.daily.temperature_2m_min?.[0]);
@@ -365,7 +377,7 @@ export async function getProfessional(
     times: hourTimes,
     outlook: { times: stripTimes, temp: tempStrip, pop: popStrip, isDay: isDayStrip },
     solar: { nowGHI, peakGHI, kWhPerKWp, peakSunHours, series: ghiSeries },
-    wind: { now100, capacityFactorNow, avgCF24h, series: cfSeries },
+    wind: { now100, capacityFactorNow, avgCF24h, series: cfSeries, rose: windRose },
     agri: {
       minTonight,
       frostRisk: minTonight <= 2,

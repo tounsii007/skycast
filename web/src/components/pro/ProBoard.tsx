@@ -6,6 +6,7 @@ import {
   CloudFog,
   CloudLightning,
   CloudRain,
+  Compass,
   Droplets,
   Flame,
   Plane,
@@ -26,6 +27,7 @@ import { Gauge } from "@/components/ui/Gauge";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { HeatStrip } from "@/components/ui/HeatStrip";
 import { BarSeries } from "@/components/ui/BarSeries";
+import { WindRose } from "@/components/ui/WindRose";
 import { CountUp } from "@/components/ui/CountUp";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -39,6 +41,10 @@ const CAT_COLOR: Record<string, string> = {
   IFR: BAND.bad,
   LIFR: BAND.extreme,
 };
+
+// Wind-speed (km/h) → colour ramp for the rose petals: calm→gale.
+const windColor = (kmh: number) =>
+  kmh >= 50 ? ACCENTS.bad : kmh >= 28 ? ACCENTS.warn : kmh >= 12 ? BRAND : ACCENTS.teal;
 
 // Signature easing used across the app's entrance animations.
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -101,6 +107,10 @@ export function ProBoard() {
   const tMax = outlook.temp.length ? Math.max(...outlook.temp) : 0;
   const pop24 = outlook.pop.slice(0, 24);
   const popPeak = pop24.length ? Math.max(...pop24) : 0;
+  // Wind-rose prevailing direction (the sector the wind blew from most often).
+  const prevailingIdx = wind.rose.reduce((b, r, i, a) => (r.freq > a[b].freq ? i : b), 0);
+  const prevailingDir = compass(prevailingIdx * 22.5);
+  const prevailingSpeed = wind.rose[prevailingIdx]?.speed ?? 0;
   const u = unitsFor(units);
   const spd = u.speed;
   const distLabel = u.distance; // "km" | "mi"
@@ -194,6 +204,26 @@ export function ProBoard() {
           <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(wind.now100, units, tag)} {spd}</div>{t("pro.wind.hubWind")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(wind.avgCF24h * 100), tag)}%</div>{t("pro.wind.avg24h")}</div>
+          </div>
+        </GlassCard>
+      </motion.div>
+
+      {/* Wind direction — a 24h wind rose. Petal length = how often the wind blew
+          from each sector; petal colour = mean speed. A NEW directional viz. */}
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+          <CardGlow color={ACCENTS.cold} />
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("m.wind")}</CardLabel>
+            <span className="grid size-7 place-items-center rounded-xl bg-cold/10 text-cold transition-transform duration-300 group-hover:scale-110"><Compass className="size-4" /></span>
+          </div>
+          <div className="mt-2 flex items-center gap-3">
+            <WindRose rose={wind.rose} colorFor={windColor} size={128} label={`${t("wind.from")} ${prevailingDir}`} />
+            <div className="flex-1 text-xs text-ink-dim">
+              <div className="tnum text-3xl font-semibold text-ink">{prevailingDir}</div>
+              <div className="mt-0.5">{t("wind.from")}</div>
+              <div className="mt-2"><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(prevailingSpeed, units, tag)} {spd}</span> {t("pro.lbl.peak")}</div>
+            </div>
           </div>
         </GlassCard>
       </motion.div>
@@ -429,7 +459,7 @@ export function ProBoard() {
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(vpd.peak, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa</span> {t("pro.lbl.peakToday")}</div>
             </div>
           </div>
-          <Sparkline values={vpd.series.length ? vpd.series : [0, 0]} color={vpd.color} height={44} interactive times={hourLabels} zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
+          <Sparkline values={vpd.series.length ? vpd.series : [0, 0]} color={vpd.color} height={44} interactive times={hourLabels} zeroBaseline band={{ from: 0.8, to: 1.2, color: BAND.good }} className="mt-2" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
         </GlassCard>
       </motion.div>
 
