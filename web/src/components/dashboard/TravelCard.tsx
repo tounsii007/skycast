@@ -16,9 +16,10 @@ import {
 import { comfortScore, destinationId, scoreLabel } from "@/lib/travel";
 import { fmtTemp } from "@/lib/units";
 import { localizedCity } from "@/lib/place-i18n";
+import { localizedCondition } from "@/lib/weather-codes";
 import type { GeoPlace } from "@/lib/types";
 import { Flag } from "@/components/ui/Flag";
-import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -160,7 +161,14 @@ export function TravelCard() {
                     <div className="truncate text-sm font-medium text-ink">{localizedCity(r.dest.name, code)}</div>
                     <div className="text-xs" style={{ color: sl.color }}>{t(sl.label)}</div>
                   </div>
-                  <WeatherIcon code={r.brief.weatherCode} isDay={r.brief.isDay} className="size-5 shrink-0 text-ink-soft" />
+                  <AnimatedWeatherIcon
+                    code={r.brief.weatherCode}
+                    isDay={r.brief.isDay}
+                    temp={r.brief.temperature}
+                    windSpeed={r.brief.windSpeed}
+                    label={localizedCondition(r.brief.weatherCode, code)}
+                    className="size-7 shrink-0"
+                  />
                   <span className="tnum w-9 text-end text-sm font-semibold text-ink">{fmtTemp(r.brief.temperature, units, true, tag)}</span>
                 </button>
                 <FavoriteStar
