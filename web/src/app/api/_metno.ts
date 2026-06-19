@@ -651,3 +651,45 @@ export async function fetchMetNoForecast(
     // clearly better than UTC for the daily-min/max day boundary.
     : mapMetNoToOpenMeteo(raw, lat, lon, "UTC", estimateOffsetHours(lon), Date.now());
 }
+
+/**
+ * Bounded MET Norway fallback for the MULTI-coordinate /api/briefs route. When
+ * Open-Meteo is throttled with a cold cache, the Travel ranking would otherwise
+ * show "no cities" — but met.no has no batch API, so we fetch it per point for
+ * only the FIRST `max` coordinates, concurrency-limited (`limit`), to stay within
+ * met.no's fair-use. Returns the leading CONTIGUOUS run of successes mapped into
+ * the Open-Meteo array shape the brief mapper reads, so the result stays
+ * index-aligned with the caller's destinations (met.no is reliable, so in
+ * practice this is the full `max`). Empty array ⇒ caller keeps its original 429.
+ */
+export async function fetchMetNoBriefs(
+  lats: number[],
+  lons: number[],
+  max: number,
+  limit: number,
+  signal?: AbortSignal,
+): Promise<OpenMeteoShaped[]> {
+  const n = Math.min(lats.length, lons.length, Math.max(0, max));
+  if (n === 0) return [];
+  const results: (OpenMeteoShaped | null)[] = new Array(n).fill(null);
+  let next = 0;
+  const worker = async () => {
+    while (next < n) {
+      const i = next++;
+      try {
+        results[i] = await fetchMetNoForecast(lats[i], lons[i], signal);
+      } catch {
+        results[i] = null; // a single flaky point shouldn't kill the whole list
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(limit, n)) }, worker));
+  // Keep the leading contiguous successes so the array stays index-aligned with
+  // dests[0..k-1] (a gap would mis-pair every city after it).
+  const out: OpenMeteoShaped[] = [];
+  for (let i = 0; i < n; i++) {
+    if (!results[i]) break;
+    out.push(results[i]!);
+  }
+  return out;
+}

@@ -10,6 +10,13 @@
 // MAX_BODY_BYTES guards (CWE-770/1284), and proxyJson's 429/502/504 passthrough.
 // The variable set matches /api/brief exactly so the same client mapper applies.
 import { OM, jsonError, proxyJsonResilient } from "../_upstream";
+import { fetchMetNoBriefs } from "../_metno";
+
+// MET Norway has no batch API, so the cold-throttle fallback is fetched per point
+// for only a small, concurrency-limited prefix of the list (enough to populate
+// the Travel ranking without abusing met.no's fair-use).
+const METNO_FALLBACK_MAX = 12;
+const METNO_FALLBACK_CONCURRENCY = 4;
 
 // Bound the request so a huge coordinate list can't hammer upstream (CWE-770).
 // 400 comfortably covers every category list (each ~100–130 destinations) in a
@@ -76,5 +83,34 @@ export async function POST(req: Request): Promise<Response> {
   // Short cache; this is current-conditions data. Mirrors /api/grid + /api/brief.
   // Resilient: on an Open-Meteo throttle the last good briefs for these coords are
   // served (slightly stale) so the Travel ranking + city temps don't error out.
-  return proxyJsonResilient(upstream, "public, max-age=60, s-maxage=60", req.signal);
+  const res = await proxyJsonResilient(upstream, "public, max-age=60, s-maxage=60", req.signal);
+  if (res.ok) return res; // 200 = live OR a fresh-enough stale cache hit
+
+  // Cold cache + Open-Meteo throttled/erroring → the Travel ranking would be
+  // empty ("no cities"). Fall back to a small, concurrency-limited MET Norway
+  // prefix so cities still appear (ranked on real, if slightly coarser, weather).
+  if (res.status === 429 || res.status >= 500) {
+    try {
+      const briefs = await fetchMetNoBriefs(
+        lats,
+        lons,
+        METNO_FALLBACK_MAX,
+        METNO_FALLBACK_CONCURRENCY,
+        req.signal,
+      );
+      if (briefs.length > 0) {
+        return new Response(JSON.stringify(briefs), {
+          status: 200,
+          headers: {
+            "content-type": "application/json",
+            "cache-control": "public, max-age=60",
+            "x-briefs-source": "metno",
+          },
+        });
+      }
+    } catch {
+      /* met.no also unavailable → fall through to the original status below */
+    }
+  }
+  return res;
 }

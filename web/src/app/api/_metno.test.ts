@@ -5,6 +5,7 @@ import {
   baseSymbol,
   estimateOffsetHours,
   estimateUvIndex,
+  fetchMetNoBriefs,
   fetchMetNoForecast,
   isDaylight,
   mapMetNoToOpenMeteo,
@@ -416,5 +417,53 @@ describe("fetchMetNoForecast", () => {
       vi.fn(async (): Promise<Response> => new Response("nope", { status: 503 })),
     );
     await expect(fetchMetNoForecast(1, 2)).rejects.toThrow(/metno_upstream_503/);
+  });
+});
+
+describe("fetchMetNoBriefs (bounded multi-coord fallback)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const ok = () =>
+    vi.fn(async (): Promise<Response> =>
+      new Response(JSON.stringify(fixture()), { status: 200, headers: { "content-type": "application/json" } }),
+    );
+
+  it("maps each coordinate into an Open-Meteo-shaped brief (current + daily present)", async () => {
+    vi.stubGlobal("fetch", ok());
+    const out = await fetchMetNoBriefs([59.9, 48.2, 51.5], [10.7, 16.4, -0.1], 12, 4);
+    expect(out).toHaveLength(3);
+    // current temp is one of the fixture's entries (which one depends on the
+    // now-alignment vs the run date — assert membership, not a pinned value).
+    expect([18.4, 21, 12.5]).toContain(out[0].current.temperature_2m);
+    expect(Array.isArray(out[0].daily.temperature_2m_max)).toBe(true);
+  });
+
+  it("caps the number of points fetched at `max` (met.no fair-use)", async () => {
+    const f = ok();
+    vi.stubGlobal("fetch", f);
+    const out = await fetchMetNoBriefs([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], 2, 4);
+    expect(out).toHaveLength(2);
+    expect(f).toHaveBeenCalledTimes(2); // only 2 upstream calls, not 5
+  });
+
+  it("returns the leading contiguous successes so the array stays index-aligned", async () => {
+    let call = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (): Promise<Response> => {
+        call += 1;
+        // first point ok, second errors → only the first survives (contiguous prefix)
+        return call === 2
+          ? new Response("err", { status: 500 })
+          : new Response(JSON.stringify(fixture()), { status: 200 });
+      }),
+    );
+    const out = await fetchMetNoBriefs([1, 2, 3], [1, 2, 3], 12, 1); // concurrency 1 → deterministic order
+    expect(out).toHaveLength(1);
+  });
+
+  it("returns [] for an empty coordinate list (caller keeps its 429)", async () => {
+    vi.stubGlobal("fetch", ok());
+    expect(await fetchMetNoBriefs([], [], 12, 4)).toEqual([]);
   });
 });
