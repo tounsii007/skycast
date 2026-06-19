@@ -38,6 +38,15 @@ export interface ProInsights {
    *  every `series` below (they all start at the current hour). Lets a chart
    *  label a hovered point with its wall-clock time. Up to 24 entries. */
   times: string[];
+  /** Glanceable 48-hour strips powering the aggregate visualizations (a
+   *  temperature heatmap ribbon + a precipitation-window bar series). All four
+   *  arrays are index-aligned and start at the current hour. */
+  outlook: {
+    times: string[];
+    temp: number[]; // °C
+    pop: number[]; // precipitation probability %
+    isDay: boolean[];
+  };
   solar: {
     nowGHI: number; // W/m² now
     peakGHI: number; // W/m² peak today
@@ -171,6 +180,15 @@ export async function getProfessional(
   // The matching wall-clock timestamps for index 0..23 of every series below
   // (all sliced from `idx`), so charts can label a hovered point with its time.
   const hourTimes = times.slice(idx, idx + 24);
+
+  // 48-hour aggregate strips (temperature heatmap + precipitation-window bars).
+  // forecast_days=2 gives up to 48 hourly samples; near the end of day 2 the
+  // forward window is naturally shorter — the strip just renders fewer cells.
+  const STRIP = 48;
+  const stripTimes = times.slice(idx, idx + STRIP);
+  const tempStrip = (d.hourly.temperature_2m ?? []).slice(idx, idx + STRIP).map(n);
+  const popStrip = (d.hourly.precipitation_probability ?? []).slice(idx, idx + STRIP).map(n);
+  const isDayStrip = (d.hourly.is_day ?? []).slice(idx, idx + STRIP).map((v) => n(v) === 1);
 
   const ghiSeries = next24(d.hourly.shortwave_radiation);
   const wind120Series = next24(d.hourly.wind_speed_120m);
@@ -345,6 +363,7 @@ export async function getProfessional(
 
   return {
     times: hourTimes,
+    outlook: { times: stripTimes, temp: tempStrip, pop: popStrip, isDay: isDayStrip },
     solar: { nowGHI, peakGHI, kWhPerKWp, peakSunHours, series: ghiSeries },
     wind: { now100, capacityFactorNow, avgCF24h, series: cfSeries },
     agri: {

@@ -1,0 +1,118 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { cn } from "@/lib/cn";
+
+interface Props {
+  /** One value per bar (e.g. hourly precipitation probability). */
+  values: number[];
+  /** Full-height value (default = max of values, min 1). Bars scale to this. */
+  max?: number;
+  /** Bar colour — a single colour or a per-value function (intensity ramp). */
+  color: string | ((v: number, i: number) => string);
+  times?: string[];
+  formatValue?: (v: number) => string;
+  /** Sparse axis ticks under the bars. */
+  tickEvery?: number;
+  tickLabel?: (i: number) => string;
+  height?: number;
+  className?: string;
+}
+
+const EASE = [0.2, 0.8, 0.2, 1] as const;
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+/**
+ * A compact vertical bar series — the "when does it happen" view (e.g. hourly
+ * rain probability across the next day). Bars grow in on mount (transform only,
+ * reduced-motion safe) and a scrub shows the value + time. A modern alternative
+ * to a line when each step is an independent magnitude rather than a continuous
+ * curve.
+ */
+export function BarSeries({
+  values,
+  max,
+  color,
+  times,
+  formatValue,
+  tickEvery,
+  tickLabel,
+  height = 44,
+  className,
+}: Props) {
+  const reduce = useReducedMotion();
+  const [hover, setHover] = useState<number | null>(null);
+  if (!values.length) return null;
+  const n = values.length;
+  const top = max ?? Math.max(1, ...values);
+  const colAt = (v: number, i: number) => (typeof color === "function" ? color(v, i) : color);
+
+  function onMove(e: React.PointerEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const frac = clamp((e.clientX - rect.left) / rect.width, 0, 0.9999);
+    setHover(Math.floor(frac * n));
+  }
+
+  return (
+    <div className={cn("relative", className)}>
+      <div
+        className="flex cursor-crosshair items-end gap-px"
+        style={{ height }}
+        onPointerMove={onMove}
+        onPointerLeave={() => setHover(null)}
+      >
+        {values.map((v, i) => {
+          const h = `${clamp((v / top) * 100, 2, 100)}%`;
+          return (
+            <div key={i} className="flex h-full flex-1 items-end">
+              <motion.div
+                className="w-full rounded-[2px]"
+                style={{
+                  background: colAt(v, i),
+                  opacity: hover === null || hover === i ? 1 : 0.55,
+                }}
+                initial={reduce ? false : { height: 0 }}
+                animate={{ height: h }}
+                transition={{ duration: 0.5, delay: reduce ? 0 : Math.min(i * 0.012, 0.3), ease: EASE }}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      {tickEvery && tickLabel && (
+        <div className="mt-1 flex text-[9px] text-ink-dim">
+          {values.map((_, i) =>
+            i % tickEvery === 0 ? (
+              <span key={i} className="tnum" style={{ flex: tickEvery, minWidth: 0 }}>
+                {tickLabel(i)}
+              </span>
+            ) : null,
+          )}
+        </div>
+      )}
+
+      <AnimatePresence>
+        {hover !== null && (
+          <motion.div
+            key="bs-tip"
+            className="pointer-events-none absolute z-10 flex -translate-x-1/2 -translate-y-[125%] items-baseline gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2 py-1 shadow-lg backdrop-blur"
+            style={{ left: `${clamp(((hover + 0.5) / n) * 100, 14, 86)}%`, top: 0 }}
+            initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.14, ease: EASE }}
+          >
+            <span className="text-[11px] font-semibold tabular-nums text-ink">
+              {formatValue ? formatValue(values[hover]) : values[hover]}
+            </span>
+            {times?.[hover] && (
+              <span className="text-[10px] font-medium tabular-nums text-ink-dim">{times[hover]}</span>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

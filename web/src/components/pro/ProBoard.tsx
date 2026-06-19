@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import {
   CloudFog,
   CloudLightning,
+  CloudRain,
   Droplets,
   Flame,
   Plane,
@@ -18,11 +19,13 @@ import {
 import { getProfessional, BAND, type ProInsights } from "@/lib/professional";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { compass, fmtClock, fmtNum, fmtSpeed, toDistance, unitsFor } from "@/lib/units";
+import { compass, fmtClock, fmtNum, fmtSpeed, fmtTemp, tempColor, toDistance, unitsFor } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { CardEdge, type CardEdgeVariant } from "@/components/ui/CardEdge";
 import { Gauge } from "@/components/ui/Gauge";
 import { Sparkline } from "@/components/ui/Sparkline";
+import { HeatStrip } from "@/components/ui/HeatStrip";
+import { BarSeries } from "@/components/ui/BarSeries";
 import { CountUp } from "@/components/ui/CountUp";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -86,10 +89,18 @@ export function ProBoard() {
     );
   }
 
-  const { solar, wind, agri, aviation, marine, degreeDays, fire, uv, storm, vpd, fog } = data;
+  const { solar, wind, agri, aviation, marine, degreeDays, fire, uv, storm, vpd, fog, outlook } = data;
   // Localized wall-clock labels parallel to every series (all start at the
   // current hour), so the Sparkline scrub tooltip can show "value · time".
   const hourLabels = data.times.map((s) => fmtClock(s, tag));
+
+  // Aggregate-strip derivations: the 48h temperature heatmap + the 24h
+  // precipitation-window bars share the outlook block's localized hour labels.
+  const outlookLabels = outlook.times.map((s) => fmtClock(s, tag));
+  const tMin = outlook.temp.length ? Math.min(...outlook.temp) : 0;
+  const tMax = outlook.temp.length ? Math.max(...outlook.temp) : 0;
+  const pop24 = outlook.pop.slice(0, 24);
+  const popPeak = pop24.length ? Math.max(...pop24) : 0;
   const u = unitsFor(units);
   const spd = u.speed;
   const distLabel = u.distance; // "km" | "mi"
@@ -114,6 +125,34 @@ export function ProBoard() {
       animate="show"
       className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
     >
+      {/* 48-hour temperature heatmap — a full-width "conditions ribbon" anchoring
+          the board. A NEW visualization type: one colour-ramped cell per hour,
+          night cells dimmed for the day/night rhythm; scrub for temp + time. */}
+      <motion.div variants={card} whileHover="hover" className="sm:col-span-2 lg:col-span-3">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+          <CardGlow color={ACCENTS.warn} />
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("chart.temp")} · 48 h</CardLabel>
+            <span className="grid size-7 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
+          </div>
+          <HeatStrip
+            values={outlook.temp}
+            colorFor={tempColor}
+            times={outlookLabels}
+            isDay={outlook.isDay}
+            height={34}
+            className="mt-3"
+            formatValue={(v) => fmtTemp(v, units, true, tag)}
+            tickEvery={6}
+            tickLabel={(i) => outlookLabels[i] ?? ""}
+          />
+          <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
+            <span className="tnum whitespace-nowrap">{t("chart.low")} <span className="font-semibold text-ink-soft">{fmtTemp(tMin, units, true, tag)}</span></span>
+            <span className="tnum whitespace-nowrap">{t("chart.high")} <span className="font-semibold text-ink-soft">{fmtTemp(tMax, units, true, tag)}</span></span>
+          </div>
+        </GlassCard>
+      </motion.div>
+
       {/* Solar */}
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
@@ -184,6 +223,35 @@ export function ProBoard() {
           {/* 12h visibility trend — the deterioration story pilots actually fly by
               (zero-baseline so 0 km reads as worst). */}
           <Sparkline values={aviation.series.length ? aviation.series : [0, 0]} color={CAT_COLOR[aviation.category]} height={40} interactive times={hourLabels} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(Math.round(toDistance(n, units)), tag)} ${distLabel}`} />
+        </GlassCard>
+      </motion.div>
+
+      {/* Precipitation window — when rain is likely over the next 24h. A NEW
+          visualization type: hourly probability bars (intensity-ramped blue). */}
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+          <CardGlow color={BRAND} />
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("chart.precip")}</CardLabel>
+            <span className="grid size-7 place-items-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-110"><CloudRain className="size-4" /></span>
+          </div>
+          <div className="mt-3 flex items-end gap-2">
+            <span className="text-4xl font-semibold text-ink">
+              <CountUp value={popPeak} format={(n) => fmtNum(Math.round(n), tag)} />
+            </span>
+            <span className="mb-1 text-sm text-ink-soft">% {t("pro.storm.rainChance")}</span>
+          </div>
+          <BarSeries
+            values={pop24}
+            max={100}
+            color={(v) => `rgba(76, 201, 255, ${(0.3 + (0.55 * Math.min(v, 100)) / 100).toFixed(2)})`}
+            times={outlookLabels}
+            height={48}
+            className="mt-3"
+            formatValue={(v) => `${fmtNum(Math.round(v), tag)}%`}
+            tickEvery={6}
+            tickLabel={(i) => outlookLabels[i] ?? ""}
+          />
         </GlassCard>
       </motion.div>
 
