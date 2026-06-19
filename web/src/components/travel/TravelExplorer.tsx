@@ -213,13 +213,33 @@ export function TravelExplorer() {
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [radiusIdx, setRadiusIdx] = useState(1); // default 100 km
 
+  // Category order is reshuffled on every page open / refresh so the chip row
+  // reads differently each visit. Client-only (after mount) so SSR and the first
+  // paint stay deterministic — no hydration mismatch; `null` is the stable SSR
+  // order. "Nearby" always leads (the location-based default); only the themed
+  // categories below it are shuffled.
+  const [catShuffle, setCatShuffle] = useState<number[] | null>(null);
+  useEffect(() => {
+    const idx = CATS.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [idx[i], idx[j]] = [idx[j], idx[i]];
+    }
+    setCatShuffle(idx);
+  }, []);
+
   // "Nearby" tab — the closest real places to the current location (worldwide,
   // via nearbyCandidates + sliceNearby), re-ranked below by weather. Its only control is the
   // distance picker: a smaller radius narrows the list, but if nothing falls
   // inside the radius the source relaxes to the nearest few so a user in a remote
   // spot still sees their surroundings. Recomputed when location or radius change.
-  const nearbyKm =
-    units === "imperial" ? Math.round(NEARBY_RADII_MI[radiusIdx] * 1.609344) : NEARBY_RADII_KM[radiusIdx];
+  const radii = units === "imperial" ? NEARBY_RADII_MI : NEARBY_RADII_KM;
+  const toKm = (v: number) => (units === "imperial" ? Math.round(v * 1.609344) : v);
+  const nearbyKm = toKm(radii[radiusIdx]);
+  // Lower bound = the PREVIOUS step, so each distance chip is a ring (50→0–50,
+  // 100→50–100, …) that reveals different cities at that range rather than
+  // repeating the nearest set every time the radius grows.
+  const nearbyMinKm = radiusIdx > 0 ? toKm(radii[radiusIdx - 1]) : 0;
   // The costly worldwide distance scan depends ONLY on location, so compute the
   // distance-sorted candidate list once per place; switching the radius is then a
   // cheap filter, not a re-scan of ~19k cities.
@@ -227,7 +247,10 @@ export function TravelExplorer() {
     () => nearbyCandidates(place.latitude, place.longitude),
     [place.latitude, place.longitude],
   );
-  const nearbyList = useMemo(() => sliceNearby(nearbyCands, nearbyKm), [nearbyCands, nearbyKm]);
+  const nearbyList = useMemo(
+    () => sliceNearby(nearbyCands, nearbyKm, { minKm: nearbyMinKm }),
+    [nearbyCands, nearbyKm, nearbyMinKm],
+  );
   const nearbyCat: CatDef = { key: "nearby", labelKey: "travel.nearby", icon: MapPin, list: nearbyList, score: comfortScoreWith };
 
   // Current calendar month (1–12), read INSIDE the component (never at module
@@ -262,9 +285,10 @@ export function TravelExplorer() {
 
   // Visible categories: the Ski tab is only present when it is ski season for the
   // displayed hemisphere, and then carries only that hemisphere's resorts.
+  const orderedCATS = catShuffle ? catShuffle.map((i) => CATS[i]) : CATS;
   const cats: CatDef[] = [
     nearbyCat,
-    ...CATS.flatMap((c) => {
+    ...orderedCATS.flatMap((c) => {
       if (c.key !== "ski") return [c];
       return skiHemisphere ? [{ ...c, list: skiList }] : [];
     }),

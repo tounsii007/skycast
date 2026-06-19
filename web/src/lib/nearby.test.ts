@@ -49,6 +49,34 @@ describe("sliceNearby — radius is authoritative, relax only when genuinely emp
     expect(at1500.length).toBeGreaterThan(at50.length);
   });
 
+  it("a distance RING (minKm..radiusKm) reveals DIFFERENT cities per step", () => {
+    const cands = nearbyCandidates(PARIS.lat, PARIS.lon);
+    const ring0_50 = sliceNearby(cands, 50, { minKm: 0 });
+    const ring50_100 = sliceNearby(cands, 100, { minKm: 50 });
+    expect(ring0_50.length).toBeGreaterThan(0);
+    expect(ring50_100.length).toBeGreaterThan(0);
+    // The 50–100 km ring is genuinely beyond 50 km and within 100 km…
+    for (const d of ring50_100) {
+      const km = distanceKm(PARIS.lat, PARIS.lon, d.lat, d.lon);
+      expect(km).toBeGreaterThan(50);
+      expect(km).toBeLessThanOrEqual(100.0001);
+    }
+    // …so the two rings are DISJOINT — the whole point: changing the step
+    // changes the list instead of repeating the same nearest cities.
+    const near = new Set(ring0_50.map((d) => d.name));
+    expect(ring50_100.some((d) => near.has(d.name))).toBe(false);
+  });
+
+  it("an empty ring falls back to within-radius (never blank, never beyond the radius)", () => {
+    // Reykjavik is sparse: an upper ring may be empty → widen to within radius.
+    const cands = nearbyCandidates(REYKJAVIK.lat, REYKJAVIK.lon);
+    const out = sliceNearby(cands, 150, { minKm: 100 });
+    expect(out.length).toBeGreaterThan(0);
+    for (const d of out) {
+      expect(distanceKm(REYKJAVIK.lat, REYKJAVIK.lon, d.lat, d.lon)).toBeLessThanOrEqual(150.0001);
+    }
+  });
+
   it("relaxes to the nearest few ONLY when the radius is truly empty (remote ocean)", () => {
     const cands = nearbyCandidates(REMOTE_PACIFIC.lat, REMOTE_PACIFIC.lon);
     const out = sliceNearby(cands, 50);

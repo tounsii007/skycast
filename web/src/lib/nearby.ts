@@ -124,19 +124,29 @@ export function nearbyCandidates(lat: number, lon: number, keep = KEEP): NearbyC
 }
 
 /**
- * Radius-preferred slice of a candidate list — the CHEAP pass (no distance maths,
- * just a filter). When the radius contains places, ONLY those are returned, so a
- * smaller radius genuinely narrows the list. The relaxation to the nearest few
- * fires ONLY when the radius is GENUINELY empty (a remote spot with nothing in
- * range) — never merely sparse — so the tab is never blank yet never labels a
- * far-away city as "within" the selected radius. Capped at `max`.
+ * Distance-RING slice of a candidate list — the CHEAP pass (no distance maths,
+ * just a filter). The selected step is the ring `(minKm, radiusKm]`, where
+ * `minKm` is the PREVIOUS step (0 for the smallest), so each distance chip
+ * reveals DIFFERENT cities at that range instead of repeating the nearest set
+ * every time the radius grows (50→0–50 km, 100→50–100 km, …). Works for any
+ * location worldwide.
+ *
+ * Fallbacks keep the tab honest and never blank: if the ring is empty
+ * (sparse/remote) it widens to everything within `radiusKm`, then — only if that
+ * too is empty — to the nearest {@link RELAX_COUNT} places. A city beyond the
+ * radius is never labelled as "within" it. Capped at `max`.
+ *
+ * `minKm` defaults to 0, so a bare `sliceNearby(cands, r)` is the legacy
+ * "within r km" behaviour.
  */
 export function sliceNearby(
   candidates: NearbyCandidate[],
   radiusKm: number,
-  max = 24,
+  opts: { minKm?: number; max?: number } = {},
 ): Destination[] {
-  const within = candidates.filter((c) => c.km <= radiusKm);
+  const { minKm = 0, max = 24 } = opts;
+  const inRing = candidates.filter((c) => c.km > minKm && c.km <= radiusKm);
+  const within = inRing.length > 0 ? inRing : candidates.filter((c) => c.km <= radiusKm);
   const base = within.length > 0 ? within : candidates.slice(0, RELAX_COUNT);
   // Cities first, then city sub-units ("umkreise"). Within each group the distance
   // order is preserved, so real cities lead and the query city's own districts
@@ -157,5 +167,5 @@ export function nearbyPlaces(
   lon: number,
   opts: { radiusKm: number; max?: number },
 ): Destination[] {
-  return sliceNearby(nearbyCandidates(lat, lon), opts.radiusKm, opts.max);
+  return sliceNearby(nearbyCandidates(lat, lon), opts.radiusKm, { max: opts.max });
 }
