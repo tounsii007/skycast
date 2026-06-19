@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { BRAND } from "@/lib/colors";
 import { cn } from "@/lib/cn";
@@ -56,28 +56,34 @@ export function Sparkline({
   const wrapRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
 
-  if (!values.length) return null;
+  // Geometry is pure in the props — memoize it so hover/scrub re-renders (which
+  // fire on every pointer move) don't recompute min/max, the point grid, the
+  // Catmull-Rom path and the area fill each frame.
+  const geo = useMemo(() => {
+    if (!values.length) return null;
+    const dataMin = Math.min(...values);
+    const dataMax = Math.max(...values);
+    // With zeroBaseline the y-axis starts at 0, so the curve height reflects the
+    // ABSOLUTE magnitude (a flat-low series stays low, a spike is proportionate),
+    // instead of the min–max stretch that exaggerates tiny fluctuations.
+    const min = zeroBaseline ? Math.min(0, dataMin) : dataMin;
+    const max = dataMax;
+    const span = max - min || 1;
+    const pad = strokeWidth + 2;
+    const stepX = (width - pad * 2) / (values.length - 1 || 1);
+    const pts = values.map((v, i) => {
+      const x = pad + i * stepX;
+      const y = pad + (1 - (v - min) / span) * (height - pad * 2);
+      return [x, y] as const;
+    });
+    const line = smoothPath(pts);
+    const last = pts[pts.length - 1];
+    const area = `${line} L${last[0].toFixed(2)},${height} L${pts[0][0].toFixed(2)},${height} Z`;
+    return { pts, line, area, pad };
+  }, [values, width, height, strokeWidth, zeroBaseline]);
 
-  const dataMin = Math.min(...values);
-  const dataMax = Math.max(...values);
-  // With zeroBaseline the y-axis starts at 0, so the curve height reflects the
-  // ABSOLUTE magnitude (a flat-low series stays low, a spike is proportionate),
-  // instead of the min–max stretch that exaggerates tiny fluctuations.
-  const min = zeroBaseline ? Math.min(0, dataMin) : dataMin;
-  const max = dataMax;
-  const span = max - min || 1;
-  const pad = strokeWidth + 2;
-  const stepX = (width - pad * 2) / (values.length - 1 || 1);
-
-  const pts = values.map((v, i) => {
-    const x = pad + i * stepX;
-    const y = pad + (1 - (v - min) / span) * (height - pad * 2);
-    return [x, y] as const;
-  });
-
-  const line = smoothPath(pts);
-  const last = pts[pts.length - 1];
-  const area = `${line} L${last[0].toFixed(2)},${height} L${pts[0][0].toFixed(2)},${height} Z`;
+  if (!geo) return null;
+  const { pts, line, area, pad } = geo;
   const id = `sp-${color.replace(/[^a-z0-9]/gi, "")}`;
   const animated = animate && !reduce;
 
@@ -147,21 +153,10 @@ export function Sparkline({
           />
         )}
 
-        {/* Soft glow underlay — a fatter, faint blurred copy for a neon feel. */}
-        <motion.path
-          d={line}
-          fill="none"
-          stroke={color}
-          strokeWidth={strokeWidth + 3}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-          style={{ filter: "blur(3px)" }}
-          initial={animated ? { pathLength: 0, opacity: 0 } : false}
-          animate={{ pathLength: 1, opacity: 0.5 }}
-          transition={{ duration: 1.05, ease: EASE }}
-        />
-
+        {/* Main curve with a soft neon glow. The glow is a cheap GPU-composited
+            drop-shadow on the single stroke — far lighter than the old second
+            blurred path that re-rasterized every animation frame across the ~12
+            simultaneous /pro sparklines. */}
         <motion.path
           d={line}
           fill="none"
@@ -170,6 +165,7 @@ export function Sparkline({
           strokeLinecap="round"
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
+          style={{ filter: `drop-shadow(0 0 2px ${color})` }}
           initial={animated ? { pathLength: 0 } : false}
           animate={{ pathLength: 1 }}
           transition={{ duration: 1.05, ease: EASE }}
