@@ -77,7 +77,7 @@ export function ProBoard() {
 
   if (loading || !data) {
     return (
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 5 }).map((_, i) => (
           <Skeleton key={i} className="h-52 rounded-3xl glass" />
         ))}
@@ -108,7 +108,7 @@ export function ProBoard() {
       variants={container}
       initial="hidden"
       animate="show"
-      className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
     >
       {/* Solar */}
       <motion.div variants={card} whileHover="hover">
@@ -126,9 +126,9 @@ export function ProBoard() {
           </div>
           <Sparkline values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={56} interactive zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
           <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
-            <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(solar.nowGHI), tag)}</div>{t("pro.solar.now")}</div>
-            <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(solar.peakGHI), tag)}</div>{t("pro.lbl.peak")}</div>
-            <div><div className="font-semibold text-ink-soft">{fmtNum(solar.peakSunHours, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>{t("pro.solar.sunHrs")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(solar.nowGHI), tag)}</div>{t("pro.solar.now")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(solar.peakGHI), tag)}</div>{t("pro.lbl.peak")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(solar.peakSunHours, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>{t("pro.solar.sunHrs")}</div>
           </div>
         </GlassCard>
       </motion.div>
@@ -149,8 +149,8 @@ export function ProBoard() {
           </div>
           <Sparkline values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={56} interactive zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} %`} />
           <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
-            <div><div className="font-semibold text-ink-soft">{fmtSpeed(wind.now100, units, tag)} {spd}</div>{t("pro.wind.hubWind")}</div>
-            <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(wind.avgCF24h * 100), tag)}%</div>{t("pro.wind.avg24h")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(wind.now100, units, tag)} {spd}</div>{t("pro.wind.hubWind")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(wind.avgCF24h * 100), tag)}%</div>{t("pro.wind.avg24h")}</div>
           </div>
         </GlassCard>
       </motion.div>
@@ -173,9 +173,9 @@ export function ProBoard() {
             <span className="text-xs text-ink-dim">{t("pro.aviation.category")}</span>
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
-            <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(visibility), tag)} {distLabel}</div>{t("pro.aviation.visibility")}</div>
-            <div><div className="font-semibold text-ink-soft">{fmtSpeed(aviation.windSpeed, units, tag)} {compass(aviation.windDir)}</div>{t("pro.aviation.wind")}</div>
-            <div><div className="font-semibold text-ink-soft">{fmtNum(aviation.cloudCover, tag)}%</div>{t("pro.aviation.cloud")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(visibility), tag)} {distLabel}</div>{t("pro.aviation.visibility")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(aviation.windSpeed, units, tag)} {compass(aviation.windDir)}</div>{t("pro.aviation.wind")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(aviation.cloudCover, tag)}%</div>{t("pro.aviation.cloud")}</div>
           </div>
         </GlassCard>
       </motion.div>
@@ -193,9 +193,9 @@ export function ProBoard() {
             <Pill ok={agri.sprayOk} okText={t("pro.agri.sprayOk")} badText={t("pro.agri.sprayPoor")} />
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
-            <div><div className="font-semibold text-ink-soft">{fmtNum(agri.et0Today, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.et0")}</div>
-            <div><div className="font-semibold text-ink-soft">{fmtNum(agri.gdd, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>{t("pro.agri.gdd")}</div>
-            <div><div className="font-semibold text-ink-soft">{fmtNum(agri.rainNext6h, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.rain6h")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.et0Today, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.et0")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.gdd, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>{t("pro.agri.gdd")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.rainNext6h, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.rain6h")}</div>
           </div>
         </GlassCard>
       </motion.div>
@@ -217,8 +217,8 @@ export function ProBoard() {
               <span className="mb-1 text-sm text-ink-soft">{waveUnit} {t("pro.marine.waveHeight")}</span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
-              <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(marine.wavePeriod), tag)} s</div>{t("pro.marine.period")}</div>
-              <div><div className="font-semibold text-ink-soft">{compass(marine.waveDirection)}</div>{t("pro.marine.direction")}</div>
+              <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(marine.wavePeriod), tag)} s</div>{t("pro.marine.period")}</div>
+              <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{compass(marine.waveDirection)}</div>{t("pro.marine.direction")}</div>
             </div>
           </GlassCard>
         </motion.div>
@@ -258,9 +258,9 @@ export function ProBoard() {
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={fire.risk} max={100} color={fire.color} size={104} label={fmtNum(fire.risk, tag)} sublabel={t(fire.categoryKey)} name={t("pro.sec.fire")} />
             <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
-              <div><span className="font-semibold text-ink-soft">{fmtNum(Math.round(fire.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
-              <div><span className="font-semibold text-ink-soft">{fmtSpeed(fire.gust, units, tag)} {spd}</span> {t("pro.lbl.gusts")}</div>
-              <div><span className="font-semibold text-ink-soft">{fmtNum(fire.antecedentRain, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</span> {t("pro.fire.rain48h")}</div>
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(fire.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(fire.gust, units, tag)} {spd}</span> {t("pro.lbl.gusts")}</div>
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(fire.antecedentRain, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</span> {t("pro.fire.rain48h")}</div>
             </div>
           </div>
           {fire.redFlag && (
@@ -283,9 +283,9 @@ export function ProBoard() {
               {/* Burn time only makes sense in daylight — at night the badge
                   below ("After dark") carries the state instead of a bare dash. */}
               {uv.isDay && (
-                <div><span className="font-semibold text-ink-soft">{fmtNum(uv.burnMin, tag)} min</span> {t("pro.uv.burnTime")}</div>
+                <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(uv.burnMin, tag)} min</span> {t("pro.uv.burnTime")}</div>
               )}
-              <div><span className="font-semibold text-ink-soft">{fmtNum(Math.round(uv.max), tag)}</span> {t("pro.lbl.peakToday")}</div>
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(uv.max), tag)}</span> {t("pro.lbl.peakToday")}</div>
             </div>
           </div>
           <Sparkline values={uv.series.length ? uv.series : [0, 0]} color={uv.color} height={44} interactive zeroBaseline className="mt-2" formatValue={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
@@ -307,21 +307,25 @@ export function ProBoard() {
       <motion.div variants={card} whileHover="hover">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-white/10">
           <CardGlow color={storm.color} />
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <CardLabel>{t("pro.sec.storm")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${storm.color}1a`, color: storm.color }}><CloudLightning className="size-4" /></span>
+            <div className="flex shrink-0 items-center gap-2">
+              {/* Tier badge lives in the header (not the value row) so a 4-digit
+                  CAPE + a long localized tier word can never collide. */}
+              <span className="rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: `${storm.color}1f`, color: storm.color }}>{t(storm.tierKey)}</span>
+              <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${storm.color}1a`, color: storm.color }}><CloudLightning className="size-4" /></span>
+            </div>
           </div>
           <div className="mt-3 flex items-end gap-2">
-            <span className="text-4xl font-semibold text-ink">
+            <span className="tnum text-4xl font-semibold text-ink">
               <CountUp value={storm.maxCape} format={(n) => fmtNum(Math.round(n), tag)} />
             </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.storm.cape")}</span>
-            <span className="mb-1 ms-auto rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: `${storm.color}1f`, color: storm.color }}>{t(storm.tierKey)}</span>
           </div>
           <Sparkline values={storm.series.length ? storm.series : [0, 0]} color={storm.color} height={48} interactive zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
           <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
-            <div><div className="font-semibold text-ink-soft">{fmtNum(Math.round(storm.peakProb), tag)}%</div>{t("pro.storm.rainChance")}</div>
-            <div><div className="font-semibold text-ink-soft">{fmtSpeed(storm.maxGust, units, tag)} {spd}</div>{t("pro.storm.maxGust")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(storm.peakProb), tag)}%</div>{t("pro.storm.rainChance")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(storm.maxGust, units, tag)} {spd}</div>{t("pro.storm.maxGust")}</div>
           </div>
           {storm.capped && (
             <div className="mt-2 text-xs text-ink-dim">{t("pro.storm.cappedNote")}</div>
@@ -343,8 +347,8 @@ export function ProBoard() {
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={vpd.now} max={2.5} color={vpd.color} size={104} label={fmtNum(vpd.now, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} sublabel={t(vpd.bandKey)} name={t("pro.sec.vpd")} />
             <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
-              <div><span className="font-semibold text-ink-soft">{fmtNum(vpd.hoursOptimal, tag)} h</span> {t("pro.vpd.inRange")}</div>
-              <div><span className="font-semibold text-ink-soft">{fmtNum(vpd.peak, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa</span> {t("pro.lbl.peakToday")}</div>
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(vpd.hoursOptimal, tag)} h</span> {t("pro.vpd.inRange")}</div>
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(vpd.peak, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa</span> {t("pro.lbl.peakToday")}</div>
             </div>
           </div>
           <Sparkline values={vpd.series.length ? vpd.series : [0, 0]} color={vpd.color} height={44} interactive zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
@@ -362,13 +366,13 @@ export function ProBoard() {
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={fog.risk} max={100} color={fog.color} size={104} label={fmtNum(fog.risk, tag)} sublabel={t(fog.categoryKey)} name={t("pro.sec.fog")} />
             <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
-              <div><span className="font-semibold text-ink-soft">{fmtNum(fog.spread, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}°</span> {t("pro.fog.spread")}</div>
-              <div><span className="font-semibold text-ink-soft">{fmtNum(Math.round(fog.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(fog.spread, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}°</span> {t("pro.fog.spread")}</div>
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(fog.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
               {/* "--" means no fog onset in the window — show a real state, not a dash. */}
               <div>
                 {fog.onset === "--"
-                  ? <span className="font-semibold text-ink-soft">{t("pro.fog.clear")}</span>
-                  : <><span className="font-semibold text-ink-soft">{fog.onset}</span> {t("pro.fog.onset")}</>}
+                  ? <span className="whitespace-nowrap font-semibold text-ink-soft tnum">{t("pro.fog.clear")}</span>
+                  : <><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fog.onset}</span> {t("pro.fog.onset")}</>}
               </div>
             </div>
           </div>
