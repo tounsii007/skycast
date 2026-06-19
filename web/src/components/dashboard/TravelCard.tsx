@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Plane } from "lucide-react";
 import Link from "next/link";
 import { useDestinationBriefs } from "@/lib/hooks";
@@ -9,17 +9,11 @@ import { useLocale } from "@/lib/i18n";
 import {
   AFRICA,
   ASIA,
-  BEACHES,
   CITIES,
-  HISTORIC,
-  INDUSTRIAL,
-  LAKE,
   MIDDLE_EAST,
-  MOUNTAINS,
-  TOWNS,
   type Destination,
 } from "@/lib/travel-data";
-import { comfortScore, destinationId, nearestDestinations, scoreLabel } from "@/lib/travel";
+import { comfortScore, destinationId, scoreLabel } from "@/lib/travel";
 import { fmtTemp } from "@/lib/units";
 import { localizedCity } from "@/lib/place-i18n";
 import type { GeoPlace } from "@/lib/types";
@@ -40,11 +34,12 @@ const EUROPEAN_CC = new Set([
 
 // Worldwide pool — a genuine global spread (CITIES is European-heavy at the
 // front, so mix in the regional lists). Europe pool — the European subset. The
-// nearby pool is the full city catalogue (distance filtering is free; only the
-// ≤24 within range actually fetch briefs).
+// "nearby" pool is computed on demand from the worldwide source in lib/nearby —
+// dynamically imported when (and only when) the Nearby tab is opened, so the
+// ~710KB world-cities dataset never weighs down the dashboard's main bundle.
 const WORLDWIDE: Destination[] = [...CITIES.slice(0, 16), ...MIDDLE_EAST.slice(0, 4), ...AFRICA.slice(0, 6), ...ASIA.slice(0, 8)];
 const EUROPE: Destination[] = CITIES.filter((d) => EUROPEAN_CC.has(d.countryCode)).slice(0, 32);
-const NEARBY_ALL: Destination[] = [...CITIES, ...TOWNS, ...MOUNTAINS, ...HISTORIC, ...LAKE, ...INDUSTRIAL, ...BEACHES, ...MIDDLE_EAST, ...AFRICA, ...ASIA];
+const NEARBY_RADIUS_KM = 150;
 
 type Tab = "worldwide" | "europe" | "nearby";
 
@@ -65,15 +60,40 @@ export function TravelCard() {
   const { t, tag, code } = useLocale();
   const [tab, setTab] = useState<Tab>("worldwide");
 
-  // Memoize the pool so the nearby distance scan (and the briefs request) only
-  // recompute when the tab or the user's location actually changes.
+  // The "Nearby" pool comes from the worldwide source (lib/nearby), but that
+  // module carries the ~710KB world-cities dataset — so it is loaded LAZILY via
+  // dynamic import the first time the Nearby tab is opened, keeping it out of the
+  // dashboard's main bundle. We stamp the loaded result with the location it was
+  // computed for; `nearbyPending` (the stamp not matching the current location)
+  // distinguishes "still importing/recomputing" from "genuinely empty" so the
+  // card shows skeletons, not the empty state, while the chunk loads.
+  const nearbyKey = `${place.latitude},${place.longitude}`;
+  const [nearby, setNearby] = useState<{ key: string; pool: Destination[] } | null>(null);
+  useEffect(() => {
+    if (tab !== "nearby" || nearby?.key === nearbyKey) return;
+    let cancelled = false;
+    import("@/lib/nearby")
+      .then(({ nearbyPlaces }) => {
+        if (cancelled) return;
+        setNearby({ key: nearbyKey, pool: nearbyPlaces(place.latitude, place.longitude, { radiusKm: NEARBY_RADIUS_KM, max: 24 }) });
+      })
+      .catch(() => {
+        if (!cancelled) setNearby({ key: nearbyKey, pool: [] }); // fail open → empty state
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [tab, nearbyKey, nearby?.key, place.latitude, place.longitude]);
+
+  const nearbyPending = tab === "nearby" && nearby?.key !== nearbyKey;
+
+  // Memoize the pool so the briefs request only recomputes when the tab, the
+  // user's location, or the lazily-loaded nearby list actually changes.
   const pool = useMemo<Destination[]>(() => {
     if (tab === "europe") return EUROPE;
-    if (tab === "nearby") {
-      return nearestDestinations(NEARBY_ALL, place.latitude, place.longitude, { radiusKm: 150, min: 0, max: 24, excludeSelf: true });
-    }
+    if (tab === "nearby") return nearby?.key === nearbyKey ? nearby.pool : [];
     return WORLDWIDE;
-  }, [tab, place.latitude, place.longitude]);
+  }, [tab, nearby, nearbyKey]);
 
   const { data, loading } = useDestinationBriefs(pool);
 
@@ -113,7 +133,7 @@ export function TravelCard() {
       </div>
 
       <div className="mt-3 flex flex-1 flex-col gap-1.5">
-        {loading && ranked.length === 0 ? (
+        {(loading || nearbyPending) && ranked.length === 0 ? (
           Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-2xl" />)
         ) : ranked.length === 0 ? (
           <div className="grid flex-1 place-items-center py-6 text-center text-xs text-ink-dim">{t("travel.noNearby")}</div>
