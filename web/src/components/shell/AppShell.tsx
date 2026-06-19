@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import {
   Globe2,
   LayoutDashboard,
+  LineChart,
   MapPinned,
   Plane,
   Radar,
@@ -51,6 +52,7 @@ const MOBILE_NAV = [
   { href: "/map", key: "nav.radarShort", icon: Radar },
   { href: "/cities", key: "nav.citiesShort", icon: MapPinned },
   { href: "/outlook", key: "nav.outlookShort", icon: Globe2 },
+  { href: "/history", key: "nav.trendsShort", icon: LineChart },
   { href: "/copilot", key: "nav.copilot", icon: Sparkles },
   { href: "/travel", key: "nav.travelShort", icon: Plane },
   { href: "/pro", key: "nav.proShort", icon: Waves },
@@ -105,9 +107,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      {/* Mobile bottom navigation. Seven tabs crowd a ~360px phone, so the label
+      {/* Mobile bottom navigation. Eight tabs crowd a ~360px phone, so the label
           is hidden on the smallest screens (icon-only, name still announced via
-          aria-label) and surfaces from `min-[400px]`. The active item gets a
+          aria-label) and surfaces from `min-[480px]`. The active item gets a
           brand pill so the target reads at a glance, and the bar clears the
           notched safe area. */}
       <nav

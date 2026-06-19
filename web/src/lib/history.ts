@@ -107,6 +107,7 @@ export interface HistoryTrends {
   windChange: number;
   meanTemp: number;
   totalPrecip: number;
+  totalSunshine: number; // h, summed over the window
   warmest: HistoryDay | null;
   coldest: HistoryDay | null;
   wettest: HistoryDay | null;
@@ -124,6 +125,7 @@ const EMPTY_TRENDS: HistoryTrends = {
   windChange: 0,
   meanTemp: 0,
   totalPrecip: 0,
+  totalSunshine: 0,
   warmest: null,
   coldest: null,
   wettest: null,
@@ -187,6 +189,7 @@ export function historyTrends(h: History): HistoryTrends {
     windChange,
     meanTemp: round1(mean(d, (x) => x.tempMean)),
     totalPrecip: round1(d.reduce((a, x) => a + x.precipitationSum, 0)),
+    totalSunshine: round1(d.reduce((a, x) => a + x.sunshineHours, 0)),
     warmest,
     coldest,
     wettest,
@@ -194,4 +197,31 @@ export function historyTrends(h: History): HistoryTrends {
     biggestTempJump,
     biggestWindJump,
   };
+}
+
+/** One compass sector of the wind rose: how often the wind blew from it over the
+ *  window (freq, in days) and the mean of those days' max wind (speed, km/h). */
+export interface RoseSector {
+  freq: number;
+  speed: number;
+}
+
+/**
+ * Aggregate the window's daily DOMINANT wind directions into the 16 compass
+ * sectors the WindRose renders (index 0 = N, going clockwise: N, NNE, NE, …).
+ * Each day is binned by its dominant direction; the sector tallies the day count
+ * (petal length) and the mean of those days' max wind (petal colour). Days with a
+ * non-finite direction or no wind are skipped, so a calm/garbled upstream simply
+ * yields shorter petals rather than a skewed rose.
+ */
+export function windRose(h: History): RoseSector[] {
+  const acc = Array.from({ length: 16 }, () => ({ freq: 0, sum: 0 }));
+  for (const day of h.days) {
+    if (!Number.isFinite(day.windDirection) || day.windMax <= 0) continue;
+    const norm = ((day.windDirection % 360) + 360) % 360; // wrap into [0,360)
+    const idx = Math.round(norm / 22.5) % 16; // nearest of 16 sectors
+    acc[idx].freq += 1;
+    acc[idx].sum += day.windMax;
+  }
+  return acc.map((s) => ({ freq: s.freq, speed: s.freq ? round1(s.sum / s.freq) : 0 }));
 }

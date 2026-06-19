@@ -1,0 +1,534 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  CalendarRange,
+  Droplets,
+  Flame,
+  Snowflake,
+  Sun,
+  ThermometerSun,
+  TrendingDown,
+  TrendingUp,
+  Wind,
+} from "lucide-react";
+import { useLocation } from "@/lib/location-context";
+import { useLocale } from "@/lib/i18n";
+import { useHistory } from "@/lib/hooks";
+import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
+import {
+  compass,
+  fmtNum,
+  fmtSpeed,
+  fmtTemp,
+  tempColor,
+  toSpeed,
+  toTemp,
+} from "@/lib/units";
+import { ACCENTS, BRAND } from "@/lib/colors";
+import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Sparkline } from "@/components/ui/Sparkline";
+import { BarSeries } from "@/components/ui/BarSeries";
+import { HeatStrip } from "@/components/ui/HeatStrip";
+import { WindRose } from "@/components/ui/WindRose";
+import { CountUp } from "@/components/ui/CountUp";
+import { Segmented } from "@/components/ui/Segmented";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { ErrorState } from "@/components/ui/ErrorState";
+
+const EASE = [0.2, 0.8, 0.2, 1] as const;
+type Range = "14" | "21" | "30";
+
+/** Wind-speed (km/h) → a calm→gale colour ramp, reused by the rose petals and
+ *  the wind sparkline so "how hard" reads the same everywhere on this view. */
+function windColor(kmh: number): string {
+  if (kmh < 12) return ACCENTS.good; // calm
+  if (kmh < 25) return ACCENTS.teal; // light breeze
+  if (kmh < 40) return ACCENTS.mod; // moderate
+  if (kmh < 60) return ACCENTS.warn; // strong
+  return ACCENTS.bad; // gale
+}
+
+export function HistoryView() {
+  const { place, units } = useLocation();
+  const { t, tag } = useLocale();
+  const [range, setRange] = useState<Range>("30");
+  const days = Number(range);
+  const { data: history, loading, error, retry } = useHistory(
+    place.latitude,
+    place.longitude,
+    days,
+  );
+
+  const rangeItems = useMemo(
+    () => (["14", "21", "30"] as Range[]).map((k) => ({ key: k, label: fmtNum(Number(k), tag) })),
+    [tag],
+  );
+
+  // The day-range switch stays mounted across loading/error so the user never
+  // loses the control while a refetch is in flight.
+  const header = (
+    <div className="mb-4 flex items-center justify-between gap-3">
+      <CardLabel as="h2" className="text-[11px]">
+        {t("hist.overview")}
+      </CardLabel>
+      <Segmented
+        items={rangeItems}
+        value={range}
+        onChange={(k) => setRange(k)}
+        ariaLabel={t("hist.windowDays").replace("{n}", fmtNum(days, tag))}
+      />
+    </div>
+  );
+
+  if (loading) {
+    return (
+      <div>
+        {header}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Skeleton key={i} className="h-24 rounded-3xl glass" />
+          ))}
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <Skeleton className="h-72 rounded-3xl glass lg:col-span-2" />
+          <Skeleton className="h-72 rounded-3xl glass" />
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !history || history.days.length === 0) {
+    return (
+      <div>
+        {header}
+        {error ? (
+          <ErrorState onRetry={retry} />
+        ) : (
+          <ErrorState message={t("hist.noData")} />
+        )}
+      </div>
+    );
+  }
+
+  const trends = historyTrends(history);
+  const rose = windRose(history);
+  const d = history.days;
+
+  // Format a "YYYY-MM-DD" calendar day. Pin to UTC so a negative-offset browser
+  // never shifts the label to the previous day (the date IS the local calendar
+  // day from Open-Meteo's timezone=auto).
+  const dayDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
+  const fmtDay = (iso: string) =>
+    new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(dayDate(iso));
+  const fmtDayShort = (iso: string) =>
+    new Intl.DateTimeFormat(tag, { day: "numeric", timeZone: "UTC" }).format(dayDate(iso));
+
+  const dates = d.map((x) => x.date);
+  const dayLabels = dates.map(fmtDay);
+  const tickEvery = Math.max(1, Math.ceil(d.length / 6));
+  const tickLabel = (i: number) => fmtDayShort(dates[i]);
+
+  // Temperature delta in display units (a DIFFERENCE scales but has no offset).
+  const tempDeltaDisp = units === "imperial" ? trends.tempChange * 1.8 : trends.tempChange;
+  const windDeltaDisp = toSpeed(trends.windChange, units);
+  const speedUnit = units === "imperial" ? "mph" : "km/h";
+
+  const prevailingIdx = rose.reduce((best, s, i) => (s.freq > rose[best].freq ? i : best), 0);
+  const prevailingDeg = prevailingIdx * 22.5;
+  const prevailing = rose[prevailingIdx];
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      {header}
+
+      {/* Overview tiles — the at-a-glance numbers + the two headline trends. */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+        <StatTile
+          icon={CalendarRange}
+          color={BRAND}
+          label={t("hist.dailyBreakdown")}
+          value={<CountUp value={trends.count} format={(n) => fmtNum(Math.round(n), tag)} />}
+          caption={t("hist.windowDays").replace("{n}", fmtNum(trends.count, tag))}
+        />
+        <StatTile
+          icon={ThermometerSun}
+          color={tempColor(trends.meanTemp)}
+          label={t("hist.avg")}
+          value={
+            <CountUp value={toTemp(trends.meanTemp, units)} format={(n) => `${fmtNum(Math.round(n), tag)}°`} />
+          }
+          caption={t("hist.temperature")}
+        />
+        <TrendTile
+          label={t("hist.temperature")}
+          delta={tempDeltaDisp}
+          unit="°"
+          up={t("hist.warming")}
+          down={t("hist.cooling")}
+          flat={t("hist.steady")}
+          upColor={ACCENTS.hot}
+          downColor={ACCENTS.cold}
+          tag={tag}
+        />
+        <TrendTile
+          label={t("m.wind")}
+          delta={windDeltaDisp}
+          unit={` ${speedUnit}`}
+          up={t("hist.windier")}
+          down={t("hist.calmer")}
+          flat={t("hist.steady")}
+          upColor={ACCENTS.warn}
+          downColor={ACCENTS.good}
+          tag={tag}
+        />
+        <StatTile
+          icon={Droplets}
+          color={BRAND}
+          label={t("hist.precip")}
+          value={
+            <CountUp value={trends.totalPrecip} format={(n) => fmtNum(Math.round(n), tag)} />
+          }
+          caption={`${t("hist.total")} · mm`}
+        />
+        <StatTile
+          icon={Sun}
+          color={ACCENTS.mod}
+          label={t("hist.sunshine")}
+          value={
+            <CountUp value={trends.totalSunshine} format={(n) => fmtNum(Math.round(n), tag)} />
+          }
+          caption={`${t("hist.total")} · h`}
+        />
+      </div>
+
+      {/* Temperature history (hero) + wind. */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <GlassCard edge="ring" className="lg:col-span-2">
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("hist.temperature")}</CardLabel>
+            <span className="tnum text-xs text-ink-dim">
+              {fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag)} ·{" "}
+              {fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)}
+            </span>
+          </div>
+          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} />
+        </GlassCard>
+
+        <GlassCard edge="aurora" edgeColor={windColor(prevailing?.speed ?? 0)}>
+          <CardLabel>{t("m.wind")}</CardLabel>
+          <div className="mt-2 flex flex-col items-center gap-1">
+            <WindRose
+              rose={rose}
+              colorFor={windColor}
+              size={150}
+              label={`${t("hist.prevailing")}: ${compass(prevailingDeg)}, ${fmtSpeed(prevailing?.speed ?? 0, units, tag)} ${speedUnit}`}
+            />
+            <div className="text-center">
+              <div className="text-sm font-semibold text-ink">
+                {t("hist.prevailing")} {compass(prevailingDeg)}
+              </div>
+              <div className="tnum text-xs text-ink-dim">
+                ⌀ {fmtSpeed(prevailing?.speed ?? 0, units, tag)} {speedUnit}
+              </div>
+            </div>
+          </div>
+          <div className="mt-3 border-t border-white/[0.06] pt-3">
+            <div className="mb-1 flex items-center justify-between text-xs text-ink-dim">
+              <span>{t("hist.dayOverDay")}</span>
+              <span className="tnum">{fmtSpeed(trends.windiest?.windGustMax ?? 0, units, tag)} {speedUnit}</span>
+            </div>
+            <Sparkline
+              values={d.map((x) => x.windMax)}
+              times={dayLabels}
+              color={windColor(prevailing?.speed ?? 0)}
+              height={48}
+              interactive
+              zeroBaseline
+              formatValue={(n) => `${fmtSpeed(n, units, tag)} ${speedUnit}`}
+            />
+          </div>
+        </GlassCard>
+      </div>
+
+      {/* Precipitation + highlights. */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <GlassCard edge="ring" className="lg:col-span-2">
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("hist.precip")}</CardLabel>
+            <span className="tnum text-xs text-ink-dim">
+              {t("hist.total")} {fmtNum(Math.round(trends.totalPrecip), tag)} mm
+            </span>
+          </div>
+          <div className="mt-3">
+            <BarSeries
+              values={d.map((x) => x.precipitationSum)}
+              color={(v) => (v <= 0 ? "rgba(120,150,210,0.18)" : v < 5 ? ACCENTS.cold : v < 15 ? BRAND : ACCENTS.info)}
+              times={dayLabels}
+              height={92}
+              tickEvery={tickEvery}
+              tickLabel={tickLabel}
+              formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} mm`}
+            />
+          </div>
+        </GlassCard>
+
+        <GlassCard edge="spin" edgeColor={ACCENTS.mod}>
+          <CardLabel>{t("hist.highlights")}</CardLabel>
+          <div className="mt-2 grid grid-cols-2 gap-2.5">
+            <Highlight icon={Flame} color={ACCENTS.hot} caption={t("hist.warmest")} day={trends.warmest} value={fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)} fmtDay={fmtDay} />
+            <Highlight icon={Snowflake} color={ACCENTS.cold} caption={t("hist.coldest")} day={trends.coldest} value={fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag)} fmtDay={fmtDay} />
+            <Highlight icon={Droplets} color={BRAND} caption={t("hist.wettest")} day={trends.wettest} value={`${fmtNum(Math.round((trends.wettest?.precipitationSum ?? 0) * 10) / 10, tag, { maximumFractionDigits: 1 })} mm`} fmtDay={fmtDay} />
+            <Highlight icon={Wind} color={ACCENTS.warn} caption={t("hist.windiest")} day={trends.windiest} value={`${fmtSpeed(trends.windiest?.windGustMax ?? 0, units, tag)} ${speedUnit}`} fmtDay={fmtDay} />
+          </div>
+          {trends.biggestTempJump && (
+            <div className="mt-3 flex items-center justify-between rounded-2xl inset-surface px-3 py-2 text-xs">
+              <span className="text-ink-dim">{t("hist.biggestSwing")}</span>
+              <span className="tnum font-semibold text-ink">
+                {trends.biggestTempJump.delta > 0 ? "+" : ""}
+                {fmtNum(units === "imperial" ? Math.round(trends.biggestTempJump.delta * 1.8 * 10) / 10 : trends.biggestTempJump.delta, tag, { maximumFractionDigits: 1 })}° · {fmtDay(trends.biggestTempJump.date)}
+              </span>
+            </div>
+          )}
+        </GlassCard>
+      </div>
+
+      {/* Day-by-day temperature ribbon — full width. */}
+      <GlassCard edge="breathe">
+        <div className="flex items-center justify-between">
+          <CardLabel>{t("hist.dailyBreakdown")}</CardLabel>
+          <span className="tnum text-xs text-ink-dim">{t("hist.avg")} {fmtTemp(trends.meanTemp, units, true, tag)}</span>
+        </div>
+        <div className="mt-3">
+          <HeatStrip
+            values={d.map((x) => x.tempMean)}
+            colorFor={tempColor}
+            times={dayLabels}
+            height={36}
+            tickEvery={tickEvery}
+            tickLabel={tickLabel}
+            formatValue={(v) => fmtTemp(v, units, true, tag)}
+          />
+        </div>
+      </GlassCard>
+    </div>
+  );
+}
+
+/** A compact overview tile: icon, label, big animated value, caption. */
+function StatTile({
+  icon: Icon,
+  color,
+  label,
+  value,
+  caption,
+}: {
+  icon: typeof Wind;
+  color: string;
+  label: string;
+  value: React.ReactNode;
+  caption: string;
+}) {
+  return (
+    <GlassCard padded={false} className="p-3.5">
+      <div className="flex items-center gap-2">
+        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${color}1f`, color }}>
+          <Icon className="size-4" aria-hidden="true" />
+        </span>
+        <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
+      </div>
+      <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">{value}</div>
+      <div className="mt-1 truncate text-[11px] text-ink-dim">{caption}</div>
+    </GlassCard>
+  );
+}
+
+/** A trend tile: a signed delta with a coloured up/down arrow and a verb
+ *  (warming / cooling / steady) describing the window's direction of change. */
+function TrendTile({
+  label,
+  delta,
+  unit,
+  up,
+  down,
+  flat,
+  upColor,
+  downColor,
+  tag,
+}: {
+  label: string;
+  delta: number;
+  unit: string;
+  up: string;
+  down: string;
+  flat: string;
+  upColor: string;
+  downColor: string;
+  tag: string;
+}) {
+  const rounded = Math.round(delta * 10) / 10;
+  const rising = rounded > 0.05;
+  const falling = rounded < -0.05;
+  const color = rising ? upColor : falling ? downColor : "var(--color-ink-dim, #94a8d6)";
+  const verb = rising ? up : falling ? down : flat;
+  const Icon = rising ? TrendingUp : falling ? TrendingDown : CalendarRange;
+  const signed = `${rounded > 0 ? "+" : ""}${fmtNum(rounded, tag, { maximumFractionDigits: 1 })}${unit}`;
+  return (
+    <GlassCard padded={false} className="p-3.5">
+      <div className="flex items-center gap-2">
+        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${color}1f`, color }}>
+          <Icon className="size-4" aria-hidden="true" />
+        </span>
+        <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
+      </div>
+      <div className="tnum mt-2 text-2xl font-semibold leading-none" style={{ color }}>
+        {signed}
+      </div>
+      <div className="mt-1 truncate text-[11px] font-medium" style={{ color }}>
+        {verb}
+      </div>
+    </GlassCard>
+  );
+}
+
+/** A single highlight (warmest / coldest / wettest / windiest) with its date. */
+function Highlight({
+  icon: Icon,
+  color,
+  caption,
+  day,
+  value,
+  fmtDay,
+}: {
+  icon: typeof Wind;
+  color: string;
+  caption: string;
+  day: HistoryDay | null;
+  value: string;
+  fmtDay: (iso: string) => string;
+}) {
+  return (
+    <div className="rounded-2xl inset-surface p-2.5">
+      <div className="flex items-center gap-1.5">
+        <Icon className="size-3.5 shrink-0" style={{ color }} aria-hidden="true" />
+        <span className="truncate text-[11px] font-medium text-ink-dim">{caption}</span>
+      </div>
+      <div className="tnum mt-1 text-sm font-semibold text-ink">{value}</div>
+      <div className="truncate text-[10px] text-ink-dim">{day ? fmtDay(day.date) : "—"}</div>
+    </div>
+  );
+}
+
+/**
+ * The signature temperature-history visual: one vertical bar per day spanning
+ * that day's min→max, positioned within the window's overall min/max and tinted
+ * with the temperature ramp. A mean dot rides each column. Bars grow in on mount
+ * (transform-only, reduced-motion safe) with a light left-to-right stagger; a
+ * crosshair scrub surfaces the exact day's high / mean / low.
+ */
+function TempRangeChart({
+  days,
+  units,
+  tag,
+  labels,
+  tickEvery,
+  tickLabel,
+}: {
+  days: HistoryDay[];
+  units: "metric" | "imperial";
+  tag: string;
+  labels: string[];
+  tickEvery: number;
+  tickLabel: (i: number) => string;
+}) {
+  const reduce = useReducedMotion();
+  const [hover, setHover] = useState<number | null>(null);
+  const height = 168;
+  const lo = Math.min(...days.map((x) => x.tempMin));
+  const hi = Math.max(...days.map((x) => x.tempMax));
+  const span = hi - lo || 1;
+  const n = days.length;
+  const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+  const yFrac = (tempC: number) => clamp((tempC - lo) / span, 0, 1); // 0 = bottom
+
+  function onMove(e: React.PointerEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const frac = clamp((e.clientX - rect.left) / rect.width, 0, 0.9999);
+    setHover(Math.floor(frac * n));
+  }
+
+  return (
+    <div className="mt-3">
+      <div
+        className="relative flex cursor-crosshair items-end gap-px"
+        style={{ height }}
+        onPointerMove={onMove}
+        onPointerLeave={() => setHover(null)}
+      >
+        {days.map((day, i) => {
+          const top = (1 - yFrac(day.tempMax)) * 100;
+          const bottom = (1 - yFrac(day.tempMin)) * 100;
+          const meanTop = (1 - yFrac(day.tempMean)) * 100;
+          const active = hover === i;
+          return (
+            <div key={day.date} className="relative h-full flex-1">
+              <motion.div
+                className="absolute left-1/2 w-[68%] -translate-x-1/2 rounded-full"
+                style={{
+                  top: `${top}%`,
+                  bottom: `${100 - bottom}%`,
+                  minHeight: 3,
+                  transformOrigin: "bottom",
+                  background: `linear-gradient(180deg, ${tempColor(day.tempMax)}, ${tempColor(day.tempMin)})`,
+                  opacity: hover === null || active ? 1 : 0.55,
+                  boxShadow: active ? `0 0 10px ${tempColor(day.tempMean)}88` : undefined,
+                }}
+                initial={reduce ? false : { scaleY: 0 }}
+                animate={{ scaleY: 1 }}
+                transition={{ duration: 0.5, delay: reduce ? 0 : Math.min(i * 0.015, 0.35), ease: EASE }}
+              />
+              {/* Mean marker. */}
+              <span
+                className="absolute left-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-black/30"
+                style={{ top: `${meanTop}%`, background: "#fff", opacity: hover === null || active ? 0.9 : 0.4 }}
+                aria-hidden="true"
+              />
+            </div>
+          );
+        })}
+
+        <AnimatePresence>
+          {hover !== null && days[hover] && (
+            <motion.div
+              key="tr-tip"
+              className="pointer-events-none absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2.5 py-1.5 shadow-lg backdrop-blur"
+              style={{ left: `${clamp(((hover + 0.5) / n) * 100, 12, 88)}%`, top: 0 }}
+              initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.14, ease: EASE }}
+            >
+              <div className="mb-0.5 text-[10px] font-medium text-ink-dim">{labels[hover]}</div>
+              <div className="tnum flex items-center gap-2 text-[11px] font-semibold">
+                <span style={{ color: tempColor(days[hover].tempMax) }}>↑{fmtTemp(days[hover].tempMax, units, true, tag)}</span>
+                <span className="text-ink-soft">⌀{fmtTemp(days[hover].tempMean, units, true, tag)}</span>
+                <span style={{ color: tempColor(days[hover].tempMin) }}>↓{fmtTemp(days[hover].tempMin, units, true, tag)}</span>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <div className="mt-1.5 flex text-[9px] text-ink-dim">
+        {days.map((_, i) =>
+          i % tickEvery === 0 ? (
+            <span key={i} className="tnum" style={{ flex: tickEvery, minWidth: 0 }}>
+              {tickLabel(i)}
+            </span>
+          ) : null,
+        )}
+      </div>
+    </div>
+  );
+}

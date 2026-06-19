@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getAirQuality, getBriefsForCoords, getForecast, type CurrentBrief } from "./open-meteo";
+import { getHistory, type History } from "./history";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
 
@@ -271,6 +272,59 @@ export function useDestinationBriefs(dests: Destination[]): {
   }, [key]);
 
   return { data, loading };
+}
+
+export type HistoryResult = AsyncState<History> & { retry: () => void };
+
+/**
+ * Load the weather HISTORY (last `days`, clamped 14–30) for a coordinate — the
+ * "Rückblick" view's data. Mirrors useForecast/useAirQuality: a per-(coord+days)
+ * in-memory TTL cache so a remount or a place revisit reuses the last result, an
+ * AbortController that cancels in-flight work on change/unmount, and a retry()
+ * that evicts the cache then refetches. History has no second provider, so a
+ * throttled upstream surfaces as an error the view renders as a recoverable card
+ * (no stale-while-error layer — daily aggregates don't move within a session).
+ */
+export function useHistory(lat: number, lon: number, days = 30): HistoryResult {
+  const [state, setState] = useState<AsyncState<History>>({
+    data: null,
+    loading: true,
+    error: null,
+  });
+  const [nonce, setNonce] = useState(0);
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const memKey = `history:${key}:${days}`;
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const cached = memGet<History>(memKey);
+    if (cached) {
+      setState({ data: cached, loading: false, error: null });
+      return () => ctrl.abort();
+    }
+    setState((s) => ({ ...s, loading: true, error: null }));
+    getHistory(lat, lon, days, ctrl.signal)
+      .then((data) => {
+        memSet(memKey, data);
+        setState({ data, loading: false, error: null });
+      })
+      .catch((e: unknown) => {
+        if (ctrl.signal.aborted) return;
+        setState({
+          data: null,
+          loading: false,
+          error: e instanceof Error ? e.message : "Failed to load history",
+        });
+      });
+    return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [memKey, nonce]);
+
+  const retry = useCallback(() => {
+    memCache.delete(memKey);
+    setNonce((n) => n + 1);
+  }, [memKey]);
+  return { ...state, retry };
 }
 
 export function useAirQuality(lat: number, lon: number): AirQualityResult {

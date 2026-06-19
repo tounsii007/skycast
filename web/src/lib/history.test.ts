@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getHistory, historyTrends, mapHistory, type History } from "./history";
+import { getHistory, historyTrends, mapHistory, windRose, type History } from "./history";
 
 // Complex, multi-location stress tests for the weather-history layer. We exercise
 // the mapper + trend math against several real-world locations (Arctic, desert,
@@ -218,6 +218,80 @@ describe("historyTrends — invariants across climates", () => {
       expect(tr.meanTemp).toBeCloseTo(p.base + 0.15 * 12, 0); // mean of the ramp
       expect(tr.warmest!.tempMax).toBeGreaterThanOrEqual(tr.coldest!.tempMax);
     }
+  });
+});
+
+describe("windRose — directional aggregation", () => {
+  const build = (windDir: number[], windMax: number[]): History =>
+    mapHistory(
+      payload({
+        lat: 52.5,
+        lon: 13.4,
+        timezone: "Europe/Berlin",
+        startDate: "2026-03-01",
+        tMax: ramp(windDir.length, 12, 0),
+        tMean: ramp(windDir.length, 10, 0),
+        windMax,
+        windDir,
+      }),
+    );
+
+  it("always returns 16 sectors, N=index 0 clockwise, with non-negative freq/speed", () => {
+    const n = 20;
+    const rose = windRose(build(ramp(n, 0, 18), ramp(n, 10, 0.5)));
+    expect(rose).toHaveLength(16);
+    expect(rose.every((s) => s.freq >= 0 && s.speed >= 0)).toBe(true);
+    // total petal frequency equals the number of days that had wind
+    expect(rose.reduce((a, s) => a + s.freq, 0)).toBe(n);
+  });
+
+  it("bins each cardinal direction into the right sector (N/E/S/W) and wraps 360→N", () => {
+    // 0°, 90°, 180°, 270° and a 358° (≈N) + 361° (≈N) wrap-around.
+    const rose = windRose(build([0, 90, 180, 270, 358, 361], [10, 10, 10, 10, 10, 10]));
+    expect(rose[0].freq).toBe(3); // N: 0°, 358°(→N), 361°(→1°→N)
+    expect(rose[4].freq).toBe(1); // E: 90°
+    expect(rose[8].freq).toBe(1); // S: 180°
+    expect(rose[12].freq).toBe(1); // W: 270°
+  });
+
+  it("petal speed is the MEAN max-wind of the days from that sector", () => {
+    // Three N-ish days with winds 10/20/30 → mean 20 in sector 0.
+    const rose = windRose(build([2, 1, 359], [10, 20, 30]));
+    expect(rose[0].freq).toBe(3);
+    expect(rose[0].speed).toBeCloseTo(20, 5);
+  });
+
+  it("skips calm (windMax<=0) and non-finite directions", () => {
+    const h = build([45, 45, 45, 45], [0, 12, 12, 12]);
+    h.days[3].windDirection = NaN; // corrupt one direction
+    const rose = windRose(h);
+    // day0 calm + day3 NaN dropped → only 2 days counted, both NE (sector 2)
+    expect(rose.reduce((a, s) => a + s.freq, 0)).toBe(2);
+    expect(rose[2].freq).toBe(2);
+  });
+
+  it("an all-calm / empty window yields an all-zero rose (no NaN)", () => {
+    expect(windRose({ latitude: 0, longitude: 0, timezone: "UTC", days: [] })).toHaveLength(16);
+    const calm = windRose(build([100, 200, 300], [0, 0, 0]));
+    expect(calm.every((s) => s.freq === 0 && s.speed === 0)).toBe(true);
+  });
+});
+
+describe("historyTrends — sunshine total", () => {
+  it("sums sunshine hours across the window", () => {
+    const n = 10;
+    const h = mapHistory(
+      payload({
+        lat: 40,
+        lon: -3,
+        timezone: "Europe/Madrid",
+        startDate: "2026-07-01",
+        tMax: ramp(n, 30, 0),
+        tMean: ramp(n, 27, 0),
+        sunshineSec: ramp(n, 36000, 0), // 10h/day
+      }),
+    );
+    expect(historyTrends(h).totalSunshine).toBeCloseTo(100, 1); // 10 days × 10h
   });
 });
 
