@@ -44,7 +44,10 @@ export function HourlyStrip() {
       <div
         role="group"
         aria-label={t("sec.hourly")}
-        className="-mx-2 mt-3 flex gap-1 overflow-x-auto px-2 pb-1 no-scrollbar"
+        // py-1 (not just pb-1): overflow-x-auto makes overflow-y clip too, so the
+        // active tile's `ring` needs vertical breathing room on BOTH edges or its
+        // top hairline gets shaved off against the container.
+        className="-mx-2 mt-3 flex gap-1 overflow-x-auto px-2 py-1 no-scrollbar"
       >
         {hours.map((h, idx) => {
           const d = new Date(h.time);
