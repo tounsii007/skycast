@@ -422,17 +422,27 @@ export function CityWeatherMap() {
             ref={setMarkerRef(m.key, m.city.lon, m.city.lat, 64 + Math.min(m.city.name.length, 12) * 6.4, 26, m.city.pop)}
             className="absolute left-0 top-0 will-change-transform"
           >
-            <motion.div
-              initial={{ scale: 0.5, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 420, damping: 26 }}
-              className="flex items-center gap-1.5 rounded-full bg-bg-soft/85 px-2 py-1 shadow-lg ring-1 ring-white/12 backdrop-blur"
-              title={localizedCondition(m.w.weatherCode, code)}
-            >
-              <AnimatedWeatherIcon code={m.w.weatherCode} isDay={m.w.isDay} temp={m.w.temperature} label={localizedCondition(m.w.weatherCode, code)} className="size-5 shrink-0" />
-              <span className="text-sm font-bold tnum text-ink">{fmtTemp(m.w.temperature, units, true, tag)}</span>
-              <span className="max-w-[120px] truncate text-xs font-medium text-ink-soft">{localizedCity(m.city.name, code)}</span>
-            </motion.div>
+            {/* Exact location: the reposition loop anchors this box's CENTRE on
+                the city's lon/lat, so a dot here marks the precise spot. The
+                label capsule floats above it (translated up by half its own
+                height + the gap) so the pin reads as "the weather right here". */}
+            <span
+              className="absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white"
+              style={{ boxShadow: "0 0 0 2px rgba(11,18,32,0.85), 0 0 6px rgba(0,0,0,0.55)" }}
+            />
+            <div className="-translate-y-[calc(50%+9px)]">
+              <motion.div
+                initial={{ scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 420, damping: 26 }}
+                className="flex items-center gap-1.5 rounded-full bg-bg-soft/85 px-2 py-1 shadow-lg ring-1 ring-white/12 backdrop-blur"
+                title={localizedCondition(m.w.weatherCode, code)}
+              >
+                <AnimatedWeatherIcon code={m.w.weatherCode} isDay={m.w.isDay} temp={m.w.temperature} label={localizedCondition(m.w.weatherCode, code)} className="size-5 shrink-0" />
+                <span className="text-sm font-bold tnum text-ink">{fmtTemp(m.w.temperature, units, true, tag)}</span>
+                <span className="max-w-[120px] truncate text-xs font-medium text-ink-soft">{localizedCity(m.city.name, code)}</span>
+              </motion.div>
+            </div>
           </div>
         ))}
       </div>
