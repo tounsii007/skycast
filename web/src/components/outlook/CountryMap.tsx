@@ -466,9 +466,18 @@ export function CountryMap({
         <Flag code={cc} className="text-xl" />
         <span className="text-sm font-semibold text-ink">{localizedCountry(cc, code, cc)}</span>
         {headerDay && (
-          <span className="text-sm font-bold tnum text-ink-soft">
-            {fmtTemp(headerDay.tempMin, units, true, tag)}–{fmtTemp(headerDay.tempMax, units, true, tag)}
-          </span>
+          <>
+            <span className="text-sm font-bold tnum text-ink-soft">
+              {fmtTemp(headerDay.tempMin, units, true, tag)}–{fmtTemp(headerDay.tempMax, units, true, tag)}
+            </span>
+            {/* Second dimension beyond temperature: the day's dominant condition,
+                so the broadcast header reads temp AND sky, not temp alone. */}
+            <span className="h-4 w-px shrink-0 rounded-full bg-white/15" aria-hidden="true" />
+            <span className="flex items-center gap-1.5">
+              <AnimatedWeatherIcon code={headerDay.weatherCode} isDay temp={headerDay.tempMax} label={localizedCondition(headerDay.weatherCode, code)} className="size-6 shrink-0" />
+              <span className="hidden text-sm font-medium text-ink-soft sm:inline">{localizedCondition(headerDay.weatherCode, code)}</span>
+            </span>
+          </>
         )}
       </div>
 
