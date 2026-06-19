@@ -113,32 +113,47 @@ export function ClimateView() {
 
 function AnomalyHero({ c, units, t, tag, monthLabels }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[] }) {
   const reduce = useReducedMotion();
+  const noData = c.refYearDays === 0; // empty-but-200 reference year → no-data state
   const anomDisp = units === "imperial" ? c.annualAnomaly * 1.8 : c.annualAnomaly;
   const color = c.annualAnomaly >= 0 ? WARM : COLD;
+  // A temperature DIFFERENCE scales ×1.8 (no +32 offset) — same as the headline.
+  const conv = (v: number) => (units === "imperial" ? v * 1.8 : v);
   // Diverging signed anomaly bars around a zero line.
   const present = c.monthlyAnomaly.filter((v): v is number => v != null);
   const maxAbs = Math.max(1, ...present.map((v) => Math.abs(v)));
+  const aboveN = present.filter((v) => v > 0).length;
+  const belowN = present.filter((v) => v < 0).length;
   return (
     <GlassCard edge="spotlight" edgeColor={color}>
       <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[180px_1fr]">
         <div>
           <CardLabel>{t("clim.anomaly")} {fmtNum(c.refYear, tag, { useGrouping: false })}</CardLabel>
-          <div className="tnum mt-1 text-4xl font-bold leading-none" style={{ color }}>
-            {c.annualAnomaly >= 0 ? "+" : ""}
-            <CountUp value={anomDisp} format={(v) => fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} />°
-          </div>
-          <div className="mt-1.5 text-xs font-medium" style={{ color: CLASS_COLOR[c.anomalyClass] }}>
-            {t(`clim.${c.anomalyClass}`)} · {t("clim.vsNormal")}
-          </div>
+          {noData ? (
+            <div className="tnum mt-1 text-4xl font-bold leading-none text-ink-dim">—</div>
+          ) : (
+            <>
+              <div className="tnum mt-1 text-4xl font-bold leading-none" style={{ color }}>
+                {c.annualAnomaly >= 0 ? "+" : ""}
+                <CountUp value={anomDisp} format={(v) => fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} />°
+              </div>
+              <div className="mt-1.5 text-xs font-medium" style={{ color: CLASS_COLOR[c.anomalyClass] }}>
+                {t(`clim.${c.anomalyClass}`)} · {t("clim.vsNormal")}
+              </div>
+            </>
+          )}
         </div>
         <div>
-          <div className="flex h-24 items-center gap-px sm:h-28">
+          <div
+            className="flex h-24 items-center gap-px sm:h-28"
+            role="img"
+            aria-label={`${t("clim.anomaly")} ${fmtNum(c.refYear, tag, { useGrouping: false })}: ${noData ? "—" : (c.annualAnomaly >= 0 ? "+" : "") + fmtNum(Math.round(anomDisp * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°, " + t(`clim.${c.anomalyClass}`)}`}
+          >
             {c.monthlyAnomaly.map((v, m) => {
               const val = v ?? 0;
               const frac = Math.min(1, Math.abs(val) / maxAbs);
               const up = val >= 0;
               return (
-                <div key={m} className="flex h-full flex-1 flex-col justify-center" title={`${monthLabels[m]} ${v == null ? "—" : (val >= 0 ? "+" : "") + fmtNum(Math.round(val * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°"}`}>
+                <div key={m} className="flex h-full flex-1 flex-col justify-center" title={`${monthLabels[m]} ${v == null ? "—" : (conv(val) >= 0 ? "+" : "") + fmtNum(Math.round(conv(val) * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°"}`}>
                   <div className="flex h-1/2 items-end">
                     {up && v != null && (
                       <motion.div className="w-full rounded-t-sm" style={{ background: WARM }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: 0.5, delay: m * 0.02 }} />
@@ -324,7 +339,9 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
   ];
   return (
     <GlassCard edge="spin" edgeColor={WARM}>
-      <CardLabel>{t("clim.records")} · {t("clim.recordsSince")}</CardLabel>
+      {/* Honest window: the scan covers the baseline + the reference year (the
+          gap years 2021..refYear-1 are not pulled), so label it exactly. */}
+      <CardLabel>{t("clim.records")} · {c.baseline} + {fmtNum(c.refYear, tag, { useGrouping: false })}</CardLabel>
       <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
         {tiles.map((tile) => {
           const Icon = tile.icon;

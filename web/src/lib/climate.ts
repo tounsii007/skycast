@@ -273,16 +273,25 @@ export function mapClimate(
   const coldest = extreme(recDates, [...nMin, ...yMin], "min");
   const wettest = extreme(recDates, [...nPrecip, ...yPrecip], "max");
 
-  // Degree days + threshold days: reference year vs the per-year baseline average.
+  // Degree days + threshold days: reference year vs the baseline average — but
+  // PERIOD-MATCHED. The reference year holds only `presentMonths` (year-to-date
+  // for the current year), so we accumulate the baseline over those SAME months
+  // too, otherwise a half-year's degree/threshold days are compared to a full
+  // year's normal (the same footgun the anomaly above guards against — e.g. June
+  // YTD has ~0 summer days yet would read "far below" a full-year normal).
+  const inPeriod = (i: number) => presentMonths.has(monthOf(nDates[i]));
+  const nMeanP = nMean.filter((_, i) => inPeriod(i));
+  const nMaxP = nMax.filter((_, i) => inPeriod(i));
+  const nMinP = nMin.filter((_, i) => inPeriod(i));
   const degreeDaysYear = degreeDays(nums(yMean), nums(yMax), nums(yMin));
-  const baseDD = degreeDays(nums(nMean), nums(nMax), nums(nMin));
+  const baseDD = degreeDays(nums(nMeanP), nums(nMaxP), nums(nMinP));
   const degreeDaysNormal: DegreeDays = {
     hdd: Math.round(baseDD.hdd / baseYears),
     cdd: Math.round(baseDD.cdd / baseYears),
     gdd: Math.round(baseDD.gdd / baseYears),
   };
   const thresholdYear = thresholdDays(nums(yMax), nums(yMin));
-  const baseTd = thresholdDays(nums(nMax), nums(nMin));
+  const baseTd = thresholdDays(nums(nMaxP), nums(nMinP));
   const thresholdNormal: ThresholdDays = {
     frost: Math.round(baseTd.frost / baseYears),
     ice: Math.round(baseTd.ice / baseYears),
@@ -317,7 +326,7 @@ export function mapClimate(
     timezone: normalsRaw?.timezone ?? "UTC",
     baseline: "1991–2020",
     refYear,
-    refYearDays: yDates.length,
+    refYearDays: nums(yMean).length, // days that actually have data (ERA5 lags ~5d)
     monthlyTempNormal,
     monthlyPrecipNormal: monthlyPrecipNorm,
     monthlyTempThisYear,
