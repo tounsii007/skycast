@@ -12,6 +12,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../cities/data/world_cities.dart';
+import '../data/country_outlines.dart';
 
 class _Sample {
   final double nx, ny, temp; // normalized 0..1 + °C
@@ -38,23 +39,40 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
   List<_Sample> _samples = [];
   List<({City city, double temp})> _pills = [];
   _Bbox? _bbox;
+  CountryRings? _rings;
   double _min = 0, _max = 0;
   int _seq = 0;
 
   List<City> _citiesOf(List<City> all, String cc) =>
       (all.where((c) => c.cc == cc).toList()..sort((a, b) => b.pop.compareTo(a.pop)));
 
-  Future<void> _load(List<City> all) async {
+  Future<void> _load(List<City> all, Map<String, CountryRings> outlines) async {
     final seq = ++_seq;
     setState(() => _loading = true);
     final cities = _citiesOf(all, _cc);
-    if (cities.isEmpty) {
+    final rings = outlines[_cc];
+    if (cities.isEmpty && (rings == null || rings.isEmpty)) {
       if (mounted) setState(() => _loading = false);
       return;
     }
-    final lats = cities.map((c) => c.lat).toList();
-    final lons = cities.map((c) => c.lon).toList();
-    final bbox = _Bbox(lats.reduce(math.min), lats.reduce(math.max), lons.reduce(math.min), lons.reduce(math.max));
+    // Prefer the country silhouette's bounds; fall back to the spread of cities.
+    final _Bbox bbox;
+    if (rings != null && rings.isNotEmpty) {
+      var minLon = 180.0, maxLon = -180.0, minLat = 90.0, maxLat = -90.0;
+      for (final ring in rings) {
+        for (final p in ring) {
+          minLon = math.min(minLon, p[0]);
+          maxLon = math.max(maxLon, p[0]);
+          minLat = math.min(minLat, p[1]);
+          maxLat = math.max(maxLat, p[1]);
+        }
+      }
+      bbox = _Bbox(minLat, maxLat, minLon, maxLon);
+    } else {
+      final lats = cities.map((c) => c.lat).toList();
+      final lons = cities.map((c) => c.lon).toList();
+      bbox = _Bbox(lats.reduce(math.min), lats.reduce(math.max), lons.reduce(math.min), lons.reduce(math.max));
+    }
 
     // 7x7 sample grid across the bounding box.
     const n = 7;
@@ -95,6 +113,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
       }).toList();
       setState(() {
         _bbox = bbox;
+        _rings = rings;
         _samples = samples;
         _pills = pills;
         _min = lo.isFinite ? lo : 0;
@@ -126,6 +145,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
     final units = ref.watch(unitsProvider);
     final place = ref.watch(selectedPlaceProvider);
     final citiesAsync = ref.watch(worldCitiesProvider);
+    final outlines = ref.watch(countryOutlinesProvider).asData?.value;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -141,11 +161,13 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
           data: (all) {
+            if (outlines == null) return const Center(child: CircularProgressIndicator());
             if (_cc.isEmpty) {
-              final candidates = all.map((c) => c.cc).toSet();
+              // Only offer countries that have a silhouette, so the map always renders a shape.
+              final candidates = all.map((c) => c.cc).toSet().where(outlines.containsKey).toSet();
               _cc = candidates.contains(place.countryCode) ? place.countryCode : (candidates.contains('DE') ? 'DE' : (candidates.isNotEmpty ? candidates.first : 'DE'));
               WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (mounted) _load(all);
+                if (mounted) _load(all, outlines);
               });
             }
             return ListView(
@@ -167,7 +189,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                   aspectRatio: 1.25,
                   child: _loading
                       ? const Center(child: CircularProgressIndicator())
-                      : _HeatmapView(samples: _samples, pills: _pills, bbox: _bbox, units: units)
+                      : _HeatmapView(samples: _samples, pills: _pills, bbox: _bbox, rings: _rings, units: units)
                           .animate(key: ValueKey('$_cc-$_day')).fadeIn(duration: 320.ms),
                 ),
                 const SizedBox(height: 12),
@@ -231,7 +253,8 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
           onTap: () {
             setState(() => _day = i);
             final all = ref.read(worldCitiesProvider).asData?.value;
-            if (all != null) _load(all);
+            final outlines = ref.read(countryOutlinesProvider).asData?.value;
+            if (all != null && outlines != null) _load(all, outlines);
           },
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
@@ -244,7 +267,8 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
   }
 
   void _pickCountry(BuildContext context, List<City> all) {
-    final ccs = all.map((c) => c.cc).toSet().toList()..sort();
+    final outlines = ref.read(countryOutlinesProvider).asData?.value ?? const {};
+    final ccs = all.map((c) => c.cc).toSet().where(outlines.containsKey).toList()..sort();
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -268,7 +292,8 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                         onTap: () {
                           setState(() => _cc = cc);
                           Navigator.of(context).pop();
-                          _load(all);
+                          final o = ref.read(countryOutlinesProvider).asData?.value;
+                          if (o != null) _load(all, o);
                         },
                         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                           Text(flagEmoji(cc), style: const TextStyle(fontSize: 26)),
@@ -289,21 +314,27 @@ class _HeatmapView extends StatelessWidget {
   final List<_Sample> samples;
   final List<({City city, double temp})> pills;
   final _Bbox? bbox;
+  final CountryRings? rings;
   final UnitSystem units;
-  const _HeatmapView({required this.samples, required this.pills, required this.bbox, required this.units});
+  const _HeatmapView({required this.samples, required this.pills, required this.bbox, required this.rings, required this.units});
 
   @override
   Widget build(BuildContext context) {
     if (samples.isEmpty || bbox == null) {
       return Center(child: Text(context.l10n.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim)));
     }
+    final hasShape = rings != null && rings!.isNotEmpty;
     return LayoutBuilder(builder: (context, c) {
       final w = c.maxWidth, h = c.maxHeight;
+      Widget heat = CustomPaint(painter: _HeatPainter(samples));
+      if (hasShape) heat = ClipPath(clipper: _CountryClipper(rings!, bbox!), child: heat);
       return ClipRRect(
         borderRadius: BorderRadius.circular(18),
         child: Stack(
           children: [
-            Positioned.fill(child: CustomPaint(painter: _HeatPainter(samples))),
+            Positioned.fill(child: heat),
+            if (hasShape)
+              Positioned.fill(child: CustomPaint(painter: _OutlinePainter(rings!, bbox!))),
             for (final p in pills)
               Positioned(
                 left: (bbox!.nx(p.city.lon) * w - 22).clamp(0, w - 44),
@@ -340,4 +371,57 @@ class _HeatPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HeatPainter old) => old.samples != samples;
+}
+
+Path _ringsPath(CountryRings rings, _Bbox bbox, Size size) {
+  final path = Path()..fillType = PathFillType.evenOdd;
+  for (final ring in rings) {
+    if (ring.isEmpty) continue;
+    path.moveTo(bbox.nx(ring[0][0]) * size.width, bbox.ny(ring[0][1]) * size.height);
+    for (var i = 1; i < ring.length; i++) {
+      path.lineTo(bbox.nx(ring[i][0]) * size.width, bbox.ny(ring[i][1]) * size.height);
+    }
+    path.close();
+  }
+  return path;
+}
+
+/// Clips the heatmap to the country silhouette.
+class _CountryClipper extends CustomClipper<Path> {
+  final CountryRings rings;
+  final _Bbox bbox;
+  _CountryClipper(this.rings, this.bbox);
+  @override
+  Path getClip(Size size) => _ringsPath(rings, bbox, size);
+  @override
+  bool shouldReclip(_CountryClipper old) => old.rings != rings;
+}
+
+/// Draws the country outline with a soft blue glow (mirrors the web silhouette).
+class _OutlinePainter extends CustomPainter {
+  final CountryRings rings;
+  final _Bbox bbox;
+  _OutlinePainter(this.rings, this.bbox);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = _ringsPath(rings, bbox, size);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..color = const Color(0x5A78AAFF)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+    );
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = const Color(0xE6FFFFFF),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_OutlinePainter old) => old.rings != rings;
 }

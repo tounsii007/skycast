@@ -8,6 +8,7 @@ import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/map_weather_fx.dart';
 import '../../../core/widgets/weather_glyph.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -97,6 +98,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     final units = ref.watch(unitsProvider);
     final place = ref.watch(selectedPlaceProvider);
     final citiesAsync = ref.watch(worldCitiesProvider);
+    final fc = ref.watch(forecastProvider).asData?.value;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -128,6 +130,8 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                   retinaMode: _style != 2,
                   userAgentPackageName: 'com.skycast.skycast_mobile',
                 ),
+                if (fc != null)
+                  MapWeatherFx(kind: weatherKind(fc.current.weatherCode), isDay: fc.current.isDay),
                 MarkerLayer(markers: [
                   for (final m in _marks)
                     Marker(

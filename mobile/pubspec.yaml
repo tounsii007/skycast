@@ -60,3 +60,4 @@ flutter:
   assets:
     - assets/travel_data.json
     - assets/world_cities.json
+    - assets/country_outlines.json
