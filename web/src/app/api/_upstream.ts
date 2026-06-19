@@ -113,6 +113,140 @@ export async function proxyJson(
   });
 }
 
+/* ===================================================================== *
+ *  Stale-while-throttled cache for the MULTI-point / pro data proxies.
+ *
+ *  Open-Meteo is the app's single data upstream. /api/forecast already gains
+ *  resilience from a real second provider (MET Norway), but the multi-coordinate
+ *  routes (/api/grid, /api/briefs) and the pro route can't use it: MET Norway has
+ *  no multi-point API (one grid = up to 100 separate calls, against its ToS) and
+ *  its free product carries none of the pro solar/agri/marine variables. So those
+ *  views had NO fallback — an Open-Meteo 429 (free-tier hourly cap) made /pro,
+ *  /outlook and the /cities pills hit a hard error wall.
+ *
+ *  This adds a provider-neutral safety net instead: cache each route's last good
+ *  upstream body (keyed by the exact upstream URL), and when a later request is
+ *  throttled / fails, serve that slightly-stale body instead of erroring. It is
+ *  best-effort + in-memory: it survives within a long-running server process and
+ *  on serverless cold starts simply behaves like the old proxy (no stale entry,
+ *  same status as before). Coverage is uniform across every multi-point/pro view.
+ * ===================================================================== */
+
+interface CacheEntry {
+  body: string;
+  contentType: string;
+  at: number; // _now() when stored
+}
+
+/** Serve a cached body on throttle/failure only while it's at most this old. */
+const STALE_MAX_MS = 30 * 60_000;
+/** Bound the cache so a long-lived server can't grow it without limit. */
+const MAX_CACHE_ENTRIES = 200;
+
+const resilientCache = new Map<string, CacheEntry>();
+
+// Injectable clock so the stale-window logic is unit-testable without real time.
+let _now: () => number = () => Date.now();
+/** TEST ONLY: override the clock used for cache freshness (null → real time). */
+export function __setUpstreamClock(fn: (() => number) | null): void {
+  _now = fn ?? (() => Date.now());
+}
+/** TEST ONLY: drop all cached entries (module state persists across cases). */
+export function __clearUpstreamCache(): void {
+  resilientCache.clear();
+}
+
+function cacheStore(key: string, body: string, contentType: string): void {
+  resilientCache.set(key, { body, contentType, at: _now() });
+  // FIFO eviction — Map preserves insertion order, so the first key is oldest.
+  if (resilientCache.size > MAX_CACHE_ENTRIES) {
+    const oldest = resilientCache.keys().next().value;
+    if (oldest !== undefined) resilientCache.delete(oldest);
+  }
+}
+
+/** A 200 carrying a stale cached body, flagged so observability can see it. */
+function staleResponse(hit: CacheEntry, upstreamStatus?: number): Response {
+  return new Response(hit.body, {
+    status: 200,
+    headers: {
+      "content-type": hit.contentType,
+      // Short browser cache — the data is stale, so re-check soon.
+      "cache-control": "public, max-age=30",
+      "x-data-source": "stale",
+      ...(upstreamStatus ? { "x-upstream-status": String(upstreamStatus) } : {}),
+    },
+  });
+}
+
+/**
+ * Like {@link proxyJson}, but with the stale-while-throttled net described above.
+ * On success it caches the body and returns it (x-data-source: live). On a 429 /
+ * 5xx / network failure it serves the last good body for the SAME upstream URL if
+ * one exists and is fresh enough; otherwise it falls back to EXACTLY proxyJson's
+ * status mapping (429 passthrough with Retry-After, 502/504 on failure), so the
+ * no-cache behaviour — and every existing route test — is unchanged. A genuine
+ * client abort is never answered from cache (the request is already gone).
+ */
+export async function proxyJsonResilient(
+  url: string,
+  cacheControl: string,
+  signal?: AbortSignal,
+): Promise<Response> {
+  const timeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
+  const composed = signal ? anySignal([signal, timeout]) : timeout;
+
+  let res: Response | undefined;
+  let errName: string | undefined;
+  try {
+    res = await fetch(url, { signal: composed, headers: { accept: "application/json" } });
+  } catch (e) {
+    errName = (e as { name?: string })?.name;
+    // A real client cancel: the caller is gone, so there's nothing to serve.
+    if (errName === "AbortError" && signal?.aborted) return jsonError("aborted", 504);
+  }
+
+  // --- success: cache + return live ---
+  if (res && res.ok) {
+    const body = await res.text();
+    const contentType = res.headers.get("content-type") ?? "application/json";
+    cacheStore(url, body, contentType);
+    return new Response(body, {
+      status: 200,
+      headers: {
+        "content-type": contentType,
+        "cache-control": cacheControl,
+        "x-data-source": "live",
+      },
+    });
+  }
+
+  // --- failure (throttle / upstream error / network): try the stale net ---
+  const hit = resilientCache.get(url);
+  if (hit && _now() - hit.at <= STALE_MAX_MS) {
+    return staleResponse(hit, res?.status);
+  }
+
+  // --- no usable cache: identical to proxyJson's mapping ---
+  if (res) {
+    if (res.status === 429) {
+      const ra = res.headers.get("retry-after");
+      return new Response(errBody("rate_limited"), {
+        status: 429,
+        headers: {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          ...(ra ? { "retry-after": ra } : {}),
+        },
+      });
+    }
+    return jsonError("upstream_error", 502);
+  }
+  if (errName === "TimeoutError") return jsonError("upstream_timeout", 504);
+  if (errName === "AbortError") return jsonError("aborted", 504);
+  return jsonError("upstream_unreachable", 502);
+}
+
 /** Combine multiple AbortSignals into one that aborts when any of them do.
  *  (AbortSignal.any exists in modern runtimes; this is a tiny safe fallback so
  *  the route never depends on its availability.) */

@@ -10,7 +10,7 @@
 // upstream params. The raw Open-Meteo array/object is returned verbatim, so the
 // client mappers (which already handle both the single-object and array forms)
 // are unchanged.
-import { OM, jsonError, proxyJson } from "../_upstream";
+import { OM, jsonError, proxyJsonResilient } from "../_upstream";
 
 // Bound the request so a huge coordinate list can't be used to hammer upstream
 // (CWE-770). Open-Meteo itself caps multi-coordinate requests; this is the
@@ -82,5 +82,8 @@ export async function POST(req: Request): Promise<Response> {
 
   // Short cache; the grid is current-conditions data. POST responses are not
   // cached by Next anyway, but the header is honoured by any shared cache.
-  return proxyJson(upstream, "public, max-age=60, s-maxage=60", req.signal);
+  // proxyJsonResilient serves the last good grid for these coords if Open-Meteo
+  // is throttling, so the outlook heatmap + city pills degrade to slightly-stale
+  // data instead of a hard error.
+  return proxyJsonResilient(upstream, "public, max-age=60, s-maxage=60", req.signal);
 }

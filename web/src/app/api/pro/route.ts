@@ -5,7 +5,7 @@
 // mapper. The requested variables come from the shared, typed field lists in
 // lib/pro-forecast, so the request can never drift from the parser's response
 // type. Short cache (~60s).
-import { OM, clampLat, clampLon, jsonError, proxyJson } from "../_upstream";
+import { OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
 import { proForecastQuery } from "@/lib/pro-forecast";
 
 export async function GET(req: Request): Promise<Response> {
@@ -18,5 +18,7 @@ export async function GET(req: Request): Promise<Response> {
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
     proForecastQuery() +
     `&timezone=auto&forecast_days=2`;
-  return proxyJson(upstream, "public, max-age=60, s-maxage=60", req.signal);
+  // Resilient: if Open-Meteo throttles, serve this location's last good pro
+  // payload (slightly stale) instead of erroring the whole Pro board.
+  return proxyJsonResilient(upstream, "public, max-age=60, s-maxage=60", req.signal);
 }

@@ -1,5 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { clampLat, clampLon, proxyJson, safeLang } from "./_upstream";
+import {
+  __clearUpstreamCache,
+  __setUpstreamClock,
+  clampLat,
+  clampLon,
+  proxyJson,
+  proxyJsonResilient,
+  safeLang,
+} from "./_upstream";
 
 // Unit tests for the shared upstream helper used by every same-origin DATA proxy
 // route. These cover the input-validation primitives (clampLat/clampLon/safeLang)
@@ -198,5 +206,86 @@ describe("proxyJson — status mapping", () => {
     expect((init.headers as Record<string, string>).accept).toBe("application/json");
     // A composed AbortSignal is always attached (our upstream timeout budget).
     expect(init.signal).toBeInstanceOf(AbortSignal);
+  });
+});
+
+describe("proxyJsonResilient — stale-while-throttled cache", () => {
+  const URL1 = "https://example.test/grid?lat=1&lon=2";
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    __clearUpstreamCache();
+    __setUpstreamClock(null);
+  });
+
+  it("returns a live 200, caches the body, and flags x-data-source: live", async () => {
+    const payload = JSON.stringify({ t: 1 });
+    vi.stubGlobal("fetch", vi.fn(async () => upstream(payload, 200)));
+    const res = await proxyJsonResilient(URL1, "public, max-age=60");
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe(payload);
+    expect(res.headers.get("x-data-source")).toBe("live");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=60");
+  });
+
+  it("serves the last good body (stale) when a later request for the SAME url is 429'd", async () => {
+    const payload = JSON.stringify({ t: 2 });
+    vi.stubGlobal("fetch", vi.fn(async () => upstream(payload, 200)));
+    await proxyJsonResilient(URL1, "public, max-age=60"); // prime the cache
+
+    vi.stubGlobal("fetch", vi.fn(async () => upstream("rate", 429, { "retry-after": "30" })));
+    const res = await proxyJsonResilient(URL1, "public, max-age=60");
+    expect(res.status).toBe(200); // stale-served instead of erroring
+    expect(await res.text()).toBe(payload);
+    expect(res.headers.get("x-data-source")).toBe("stale");
+    expect(res.headers.get("x-upstream-status")).toBe("429");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=30");
+  });
+
+  it("serves stale on a network error after a prior success", async () => {
+    const payload = JSON.stringify({ t: 3 });
+    vi.stubGlobal("fetch", vi.fn(async () => upstream(payload, 200)));
+    await proxyJsonResilient(URL1, "no-store");
+
+    vi.stubGlobal("fetch", vi.fn(async () => {
+      throw new TypeError("network down");
+    }));
+    const res = await proxyJsonResilient(URL1, "no-store");
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe(payload);
+    expect(res.headers.get("x-data-source")).toBe("stale");
+  });
+
+  it("passes a 429 through unchanged (with Retry-After) when nothing is cached", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => upstream("rate", 429, { "retry-after": "12" })));
+    const res = await proxyJsonResilient("https://example.test/never-cached", "public, max-age=60");
+    expect(res.status).toBe(429);
+    expect(res.headers.get("retry-after")).toBe("12");
+    expect(await res.json()).toEqual({ error: "rate_limited" });
+  });
+
+  it("does NOT serve a cache entry older than the 30-minute stale window", async () => {
+    let clock = 1_000_000;
+    __setUpstreamClock(() => clock);
+    const payload = JSON.stringify({ t: 4 });
+    vi.stubGlobal("fetch", vi.fn(async () => upstream(payload, 200)));
+    await proxyJsonResilient(URL1, "no-store"); // cached at clock=1_000_000
+
+    clock += 31 * 60_000; // advance past the stale window
+    vi.stubGlobal("fetch", vi.fn(async () => upstream("rate", 429)));
+    const res = await proxyJsonResilient(URL1, "no-store");
+    expect(res.status).toBe(429); // entry too old → falls back to the 429
+  });
+
+  it("maps uncached 5xx → 502 and a timeout → 504 exactly like proxyJson", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => upstream("boom", 500)));
+    expect((await proxyJsonResilient("https://example.test/u5xx", "no-store")).status).toBe(502);
+
+    vi.stubGlobal("fetch", vi.fn(async () => {
+      const e = new Error("timed out");
+      e.name = "TimeoutError";
+      throw e;
+    }));
+    expect((await proxyJsonResilient("https://example.test/utimeout", "no-store")).status).toBe(504);
   });
 });

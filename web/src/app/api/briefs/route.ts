@@ -9,7 +9,7 @@
 // client can't inject upstream params), coordinate clamping, the MAX_COORDS /
 // MAX_BODY_BYTES guards (CWE-770/1284), and proxyJson's 429/502/504 passthrough.
 // The variable set matches /api/brief exactly so the same client mapper applies.
-import { OM, jsonError, proxyJson } from "../_upstream";
+import { OM, jsonError, proxyJsonResilient } from "../_upstream";
 
 // Bound the request so a huge coordinate list can't hammer upstream (CWE-770).
 // 400 comfortably covers every category list (each ~100–130 destinations) in a
@@ -74,5 +74,7 @@ export async function POST(req: Request): Promise<Response> {
     `&timezone=auto&forecast_days=1`;
 
   // Short cache; this is current-conditions data. Mirrors /api/grid + /api/brief.
-  return proxyJson(upstream, "public, max-age=60, s-maxage=60", req.signal);
+  // Resilient: on an Open-Meteo throttle the last good briefs for these coords are
+  // served (slightly stale) so the Travel ranking + city temps don't error out.
+  return proxyJsonResilient(upstream, "public, max-age=60, s-maxage=60", req.signal);
 }
