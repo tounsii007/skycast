@@ -11,6 +11,7 @@ import {
   WindCard,
 } from "@/components/dashboard/Metrics";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
+import { NextHoursTempCard, NextHoursPrecipCard } from "@/components/dashboard/NextHours";
 import { StatsChart } from "@/components/dashboard/StatsChart";
 import { TravelCard } from "@/components/dashboard/TravelCard";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
@@ -44,6 +45,11 @@ export default function DashboardPage() {
               <PressureCard />
               <VisibilityCard />
             </div>
+            {/* A 48h temperature ribbon + a 24h rain-probability timeline fill the
+                space beside the tall 15-day list with glanceable, non-redundant
+                data (the dashboard had no compact hourly heatmap or precip bars). */}
+            <NextHoursTempCard />
+            <NextHoursPrecipCard />
           </div>
         </div>
         <StatsChart />
