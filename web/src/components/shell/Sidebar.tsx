@@ -17,6 +17,7 @@ import { usePathname } from "next/navigation";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useDestinationBriefs } from "@/lib/hooks";
+import { useForecastData } from "@/lib/forecast-context";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { cn } from "@/lib/cn";
@@ -57,6 +58,16 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { data: briefData } = useDestinationBriefs(tempDests);
   const tempByKey = new Map<string, number>();
   for (const d of briefData) tempByKey.set(coordKey(d.dest.lat, d.dest.lon), d.brief.temperature);
+
+  // Keep the ACTIVE place's row in lock-step with the hero. The rows read a
+  // separately-cached /api/briefs batch while the hero reads /api/forecast, so on
+  // a refresh the two fetches can land a degree apart (e.g. hero 28°, row 29°).
+  // Override the active place's row with the SAME forecast object CurrentHero
+  // shows, so the selected city never disagrees with the big number above it.
+  const { forecast: heroForecast } = useForecastData();
+  if (heroForecast) {
+    tempByKey.set(coordKey(place.latitude, place.longitude), heroForecast.current.temperature);
+  }
 
   // A single clickable place row: flag + localized name/country + live temp, plus
   // a star on the right that toggles favorite WITHOUT navigating (stopPropagation).
