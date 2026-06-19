@@ -492,6 +492,20 @@ export function RadarMap() {
   const zoomLabel = `${t("map.zoomLevel")} ${fmtNum(Math.round(zoom), tag)}`;
   const mapLabel = `${t("nav.radar")} — ${place.name} — ${activeLayerLabel} — ${zoomLabel}`;
 
+  // Quantitative legend ticks — real values + units per overlay (the legend was
+  // a bare gradient with only "light/heavy" before, the #1 UX gap on the maps).
+  // Built from the existing formatters so no new i18n key is needed; ranges are
+  // the rasters' nominal scales (RainViewer mm/h, the app temperature ramp, a
+  // 0-60 km/h wind band, % cloud cover) and respect the user's unit system.
+  const spdU = units === "imperial" ? "mph" : "km/h";
+  const tempU = units === "imperial" ? "°F" : "°C";
+  const legendFor = {
+    precip: { title: t("map.legPrecip"), unit: "mm/h", stops: ["#3fb6ff", "#39e0d0", "#7ee06a", "#ffd24c", "#ff5d6c", "#b69cff"], ticks: [0.2, 1, 5, 25].map((v) => fmtNum(v, tag, { maximumFractionDigits: 1 })) },
+    clouds: { title: t("map.legClouds"), unit: "%", stops: ["#0b1020", "#3a4a6a", "#8aa0c0", "#e2ecff"], ticks: [0, 50, 100].map((v) => fmtNum(v, tag)) },
+    temp: { title: t("map.layerTemp"), unit: tempU, stops: ["#7c5cff", "#3fb6ff", "#7ee06a", "#ffd24c", "#ff5d6c"], ticks: [-15, 3, 20, 38].map((c) => fmtTemp(c, units, true, tag)) },
+    wind: { title: t("map.legWind"), unit: spdU, stops: ["#78beff", "#78e6c8", "#ffd24c", "#ff5d6c"], ticks: [0, 20, 40, 60].map((k) => fmtSpeed(k, units, tag)) },
+  };
+
   return (
     <div className="relative h-[78vh] min-h-[560px] overflow-hidden rounded-3xl glass-strong">
       <CardEdge variant="ring" />
@@ -591,10 +605,10 @@ export function RadarMap() {
 
       {/* Legend */}
       <div className="absolute end-4 top-4 z-10 rounded-2xl glass px-3 py-2 text-xs text-ink-soft">
-        {layer === "precip" && <Legend title={t("map.legPrecip")} stops={["#3fb6ff", "#39e0d0", "#7ee06a", "#ffd24c", "#ff5d6c", "#b69cff"]} a={t("map.scLight")} b={t("map.scHeavy")} />}
-        {layer === "clouds" && <Legend title={t("map.legClouds")} stops={["#0b1020", "#3a4a6a", "#8aa0c0", "#e2ecff"]} a={t("map.scClear")} b={t("map.scOvercast")} />}
-        {layer === "temp" && <Legend title={t("map.layerTemp")} stops={["#7c5cff", "#3fb6ff", "#7ee06a", "#ffd24c", "#ff5d6c"]} a={t("map.scCold")} b={t("map.scHot")} />}
-        {layer === "wind" && <Legend title={t("map.legWind")} stops={["#78beff", "#78e6c8", "#ffd24c", "#ff5d6c"]} a={t("map.scCalm")} b={t("map.scStrong")} />}
+        {layer === "precip" && <Legend {...legendFor.precip} />}
+        {layer === "clouds" && <Legend {...legendFor.clouds} />}
+        {layer === "temp" && <Legend {...legendFor.temp} />}
+        {layer === "wind" && <Legend {...legendFor.wind} />}
         {layer === "satellite" && (
           <div>
             <div className="font-semibold text-ink">{t("map.layerSatellite")}</div>
@@ -658,12 +672,19 @@ export function RadarMap() {
   );
 }
 
-function Legend({ title, stops, a, b }: { title: string; stops: string[]; a: string; b: string }) {
+function Legend({ title, stops, ticks, unit }: { title: string; stops: string[]; ticks: string[]; unit?: string }) {
   return (
     <div>
-      <div className="mb-1 font-semibold text-ink">{title}</div>
-      <div className="h-2 w-32 rounded-full" style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }} />
-      <div className="mt-0.5 flex justify-between text-ink-dim"><span>{a}</span><span>{b}</span></div>
+      <div className="mb-1 flex items-baseline justify-between gap-3">
+        <span className="font-semibold text-ink">{title}</span>
+        {unit && <span className="text-[10px] font-medium text-ink-dim">{unit}</span>}
+      </div>
+      <div className="h-2 w-36 rounded-full" style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }} />
+      <div className="mt-0.5 flex w-36 justify-between tnum text-[10px] text-ink-dim">
+        {ticks.map((tk, i) => (
+          <span key={i}>{tk}</span>
+        ))}
+      </div>
     </div>
   );
 }
