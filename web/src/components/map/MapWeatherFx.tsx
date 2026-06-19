@@ -136,6 +136,13 @@ function Precipitation({ snow, heavy }: { snow: boolean; heavy: boolean }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
+    // Faint dark halo so the light, thin streaks/flakes stay legible over a
+    // BRIGHT satellite basemap as well as a dark one (the temp field carries a
+    // similar legibility cut in WeatherCanvas). Set once on the context — it
+    // persists across clearRect and applies to every subsequent fill/stroke.
+    ctx.shadowColor = "rgba(10,16,30,0.45)";
+    ctx.shadowBlur = snow ? 2 : 1.5;
+
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const count = snow ? 60 : heavy ? 180 : 110;
     let w = 0;

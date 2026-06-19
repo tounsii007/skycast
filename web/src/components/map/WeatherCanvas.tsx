@@ -425,6 +425,21 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
       rafRef.current = 0;
     };
 
+    // Reduced-motion wind: render a one-shot static streak snapshot (no rAF
+    // loop). Re-run on pan / resize / data-refresh so the snapshot can't drift
+    // out of geographic alignment after a pan or blank after a resize clears the
+    // backing store (the animated path re-projects every frame, so it never had
+    // this problem — this is reduced-motion-specific).
+    const renderStatic = () => {
+      if (stateRef.current.layer !== "wind") return;
+      cv.style.display = "block";
+      sizeCanvas();
+      ctx.clearRect(0, 0, cv.clientWidth, cv.clientHeight);
+      if (mode !== "wind" || particlesRef.current.length === 0) initParticles();
+      mode = "wind";
+      for (let i = 0; i < 26; i++) stepParticles(1);
+    };
+
     const start = () => {
       const ly = stateRef.current.layer;
       cancelAnimationFrame(rafRef.current);
@@ -458,7 +473,8 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
       const ly = stateRef.current.layer;
       if (ly === "wind") {
         initParticles();
-        startWind();
+        if (reducedMotion()) renderStatic();
+        else startWind();
       } else if (ly === "temp" || ly === "clouds") {
         drawField();
       }
@@ -469,7 +485,8 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
     const onMove = () => {
       const ly = stateRef.current.layer;
       if (ly === "temp" || ly === "clouds") scheduleField();
-      // wind re-projects every animation frame, so no work needed here
+      else if (ly === "wind" && reducedMotion()) renderStatic();
+      // animated wind re-projects every animation frame, so no work needed here
     };
     const onResize = () => {
       sizeCanvas();

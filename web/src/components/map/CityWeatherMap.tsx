@@ -115,7 +115,7 @@ export function CityWeatherMap() {
   const [zoom, setZoom] = useState(4);
   const [centerNow, setCenterNow] = useState<PointNow | null>(null);
   const [centerName, setCenterName] = useState<string | null>(null);
-  const [inspect, setInspect] = useState<{ lat: number; lon: number; brief: CurrentBrief | null } | null>(null);
+  const [inspect, setInspect] = useState<{ lat: number; lon: number; brief: CurrentBrief | null; failed?: boolean } | null>(null);
 
   /* ---- init map once ---- */
   useEffect(() => {
@@ -203,8 +203,14 @@ export function CityWeatherMap() {
           .then((b) => {
             if (inspectReqRef.current === reqId) setInspect({ lat, lon: lng, brief: b });
           })
-          .catch(() => {
-            /* aborted (superseded) or failed — keep the loading state until a retry tap */
+          .catch((err) => {
+            // A superseded tap (newer reqId) is ignored — its own request owns the
+            // popup now. Aborts aren't failures. Any real error (e.g. open-meteo
+            // 429) flips the popup to a clear unavailable readout instead of
+            // hanging on the "…" loading ellipsis forever (mirrors RadarMap).
+            if (inspectReqRef.current !== reqId) return;
+            if ((err as { name?: string })?.name === "AbortError") return;
+            setInspect({ lat, lon: lng, brief: null, failed: true });
           });
       });
     })();
@@ -483,13 +489,17 @@ export function CityWeatherMap() {
                 </div>
               </div>
             </>
+          ) : inspect.failed ? (
+            // Fetch failed — show a clear unavailable readout (leading "—")
+            // instead of an indefinite "…" loading placeholder.
+            <span className="px-2 text-sm text-ink-soft">— {t("map.unavailable")}</span>
           ) : (
             <span className="px-2 text-sm text-ink-soft">…</span>
           )}
           <button
             onClick={closeInspect}
             aria-label={t("act.close")}
-            className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg text-ink-dim transition hover:bg-white/10 hover:text-ink"
+            className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg bg-white/5 text-ink-dim transition hover:bg-white/10 hover:text-ink active:scale-95"
           >
             <X className="size-4" />
           </button>
@@ -505,7 +515,7 @@ export function CityWeatherMap() {
             aria-label={t(b.labelKey)}
             aria-pressed={style === b.key}
             title={t(b.labelKey)}
-            className={`grid size-9 place-items-center rounded-xl transition ${
+            className={`grid size-10 place-items-center rounded-xl transition ${
               style === b.key ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
             }`}
           >
@@ -520,7 +530,7 @@ export function CityWeatherMap() {
           onClick={() => mapRef.current?.zoomIn({ duration: 300 })}
           aria-label={t("map.zoomIn")}
           title={t("map.zoomIn")}
-          className="grid size-9 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95"
+          className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95"
         >
           <Plus className="size-5" />
         </button>
@@ -528,7 +538,7 @@ export function CityWeatherMap() {
           onClick={() => mapRef.current?.zoomOut({ duration: 300 })}
           aria-label={t("map.zoomOut")}
           title={t("map.zoomOut")}
-          className="grid size-9 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95"
+          className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95"
         >
           <Minus className="size-5" />
         </button>
@@ -546,7 +556,7 @@ export function CityWeatherMap() {
                   ? t("map.locating")
                   : t("map.myLocation")
           }
-          className={`grid size-9 place-items-center rounded-xl transition active:scale-95 ${
+          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${
             geoStatus === "denied" || geoStatus === "unavailable"
               ? "text-rose-300/80"
               : "text-ink-soft hover:bg-white/5 hover:text-ink"

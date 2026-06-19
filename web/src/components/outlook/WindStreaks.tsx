@@ -68,10 +68,16 @@ export function WindStreaks({ grid, gridN, projector, path, w, h, frame }: Props
     if (!ctx) return;
 
     const { minLat, maxLat, minLon, maxLon } = frame;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(w * dpr);
-    cv.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // dpr is read fresh in sizeCanvas() so a later density change (display move /
+    // browser zoom) can re-rasterise the backing store at the new ratio.
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const sizeCanvas = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    sizeCanvas();
     ctx.clearRect(0, 0, w, h);
 
     // Precompute u/v (km/h) per grid node — row-major, same convention as the
@@ -108,7 +114,7 @@ export function WindStreaks({ grid, gridN, projector, path, w, h, frame }: Props
     type P = { lng: number; lat: number; age: number; max: number; sx: number; sy: number };
     // Fixed cap (static panel) scaled by area, clamped tight — far below
     // WeatherCanvas's 2400 ceiling.
-    const COUNT = Math.max(350, Math.min(900, Math.round((w * h) / 900)));
+    const COUNT = Math.max(300, Math.min(650, Math.round((w * h) / 1100)));
     const respawn = (p: P) => {
       p.lng = minLon + Math.random() * (maxLon - minLon);
       p.lat = minLat + Math.random() * (maxLat - minLat);
@@ -128,11 +134,11 @@ export function WindStreaks({ grid, gridN, projector, path, w, h, frame }: Props
       ctx.save();
       ctx.clip(path); // streaks never spill past the coastline
       ctx.globalCompositeOperation = "destination-out";
-      ctx.globalAlpha = 0.12;
+      ctx.globalAlpha = 0.14;
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = "source-over";
-      ctx.globalAlpha = 0.7;
+      ctx.globalAlpha = 0.55;
       ctx.lineWidth = 1.2;
       ctx.lineCap = "round";
       const k = 0.06 * dt; // degrees/frame scaler tuned for this static panel
@@ -199,8 +205,10 @@ export function WindStreaks({ grid, gridN, projector, path, w, h, frame }: Props
     };
 
     if (reduced) {
-      // Reduced motion: render a short static streak snapshot, then stop.
-      for (let i = 0; i < 26; i++) step(1);
+      // Reduced motion: render a short static streak snapshot, then stop. A few
+      // more warm-up frames than the animated path needs, so the one-shot
+      // texture is clearly legible without ever starting a rAF loop.
+      for (let i = 0; i < 40; i++) step(1);
     } else {
       start();
     }
@@ -224,8 +232,37 @@ export function WindStreaks({ grid, gridN, projector, path, w, h, frame }: Props
       io.observe(cv);
     }
 
+    // devicePixelRatio can change without w/h changing (panel dragged to a
+    // different-density monitor, or browser zoom), and the effect deps wouldn't
+    // re-fire — leaving the backing store at a stale ratio (soft / over-sampled
+    // streaks). A one-shot media listener per captured ratio re-rasterises and
+    // redraws, then re-arms against the new ratio. matchMedia is already used
+    // above for prefers-reduced-motion.
+    let dprMql: MediaQueryList | null = null;
+    const onDprChange = () => {
+      dprMql?.removeEventListener("change", onDprChange);
+      sizeCanvas();
+      ctx.clearRect(0, 0, w, h);
+      if (reduced) {
+        for (let i = 0; i < 40; i++) step(1);
+      } else {
+        last = 0;
+        start();
+      }
+      watchDpr();
+    };
+    function watchDpr() {
+      if (typeof window === "undefined" || !window.matchMedia) return;
+      // Query the ACTUAL (uncapped) ratio so the listener fires on any density
+      // change, even above the dpr=2 sizing cap.
+      dprMql = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+      dprMql.addEventListener("change", onDprChange);
+    }
+    watchDpr();
+
     return () => {
       stop();
+      dprMql?.removeEventListener("change", onDprChange);
       document.removeEventListener("visibilitychange", onVis);
       io?.disconnect();
     };
