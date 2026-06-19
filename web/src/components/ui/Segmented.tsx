@@ -8,6 +8,9 @@ export interface SegmentedItem<T extends string> {
   label: string;
   /** Optional leading icon (lucide component or any SVG-returning component). */
   icon?: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  /** Optional per-item icon classes (e.g. a category-specific colour + animation).
+   *  When set, it replaces the default selected/unselected icon colour. */
+  iconClassName?: string;
 }
 
 interface Props<T extends string> {
@@ -102,7 +105,10 @@ export function Segmented<T extends string>({
           >
             {Icon && (
               <Icon
-                className={cn("size-4", variant === "pills" && selected ? "text-brand" : undefined)}
+                className={cn(
+                  "size-4 shrink-0",
+                  it.iconClassName ?? (variant === "pills" && selected ? "text-brand" : undefined),
+                )}
                 aria-hidden={true}
               />
             )}

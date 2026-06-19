@@ -225,6 +225,28 @@ body {
 .animate-rise { animation: rise 0.5s ease both; }
 .animate-glow-drift { animation: pro-glow-drift 9s ease-in-out infinite; }
 
+/* Gentle, low-amplitude icon animations for the travel category pills — kept
+   subtle so a bar of them never feels busy, and disabled under reduced-motion
+   by the global block below. */
+@keyframes icon-flicker {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  45% { opacity: 0.72; transform: scale(0.94); }
+  70% { opacity: 0.92; transform: scale(1.03); }
+}
+@keyframes icon-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-9deg); }
+  75% { transform: rotate(9deg); }
+}
+@keyframes icon-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+.animate-flicker { animation: icon-flicker 2.2s ease-in-out infinite; transform-origin: center; }
+.animate-spin-gentle { animation: spin-slow 9s linear infinite; transform-origin: center; }
+.animate-wiggle { animation: icon-wiggle 2.6s ease-in-out infinite; transform-origin: center; }
+.animate-bob { animation: icon-bob 3s ease-in-out infinite; }
+
 /* ---------- Interactive card affordance ----------
    CSS-driven hover lift + press feedback for clickable GlassCards. Transform +
    border only (compositor-friendly). Gated to real hover devices so touch

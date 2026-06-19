@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { AlertTriangle, Building2, ChevronDown, Clock, Compass, Droplets, Factory, Flame, Globe, Landmark, MapPin, Mountain, Palmtree, PartyPopper, Snowflake, Sun, Trophy, Umbrella, Wind } from "lucide-react";
+import { AlertTriangle, Building2, ChevronDown, Clock, Compass, Droplets, Factory, Flame, Globe, Landmark, MapPin, Mountain, Palmtree, PartyPopper, Snowflake, Sun, Trophy, Umbrella, Waves, Wind } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
@@ -166,7 +166,7 @@ const CATS: CatDef[] = [
   { key: "coldest", labelKey: "travel.coldest", icon: Snowflake, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: (b) => -b.temperature, tempBadge: true, limit: 36 },
   { key: "warnings", labelKey: "travel.warnings", icon: AlertTriangle, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: warningScore, filter: (b) => briefWarning(b) !== null, warnBadge: true, limit: 48 },
   { key: "party", labelKey: "travel.party", icon: PartyPopper, list: PARTY, score: comfortScoreWith },
-  { key: "beaches", labelKey: "travel.beaches", icon: Umbrella, list: BEACHES, score: beachScoreWith },
+  { key: "beaches", labelKey: "travel.beaches", icon: Waves, list: BEACHES, score: beachScoreWith },
   { key: "islands", labelKey: "travel.islands", icon: Palmtree, list: ISLANDS, score: comfortScoreWith },
   { key: "ski", labelKey: "travel.ski", icon: Snowflake, list: SKI, score: skiScoreWith },
   { key: "mountains", labelKey: "travel.mountains", icon: Mountain, list: MOUNTAINS, score: comfortScoreWith },
@@ -175,6 +175,30 @@ const CATS: CatDef[] = [
   { key: "worldcup", labelKey: "travel.worldcup", icon: Trophy, list: WORLDCUP, score: comfortScoreWith },
   { key: "industrial", labelKey: "travel.industrial", icon: Factory, list: INDUSTRIAL, score: comfortScoreWith },
 ];
+
+// Per-category icon colour (+ a gentle animation on a few thematic ones). Colours
+// come from the canonical accent palette so the pill row reads as a vivid legend
+// rather than a wall of grey. Animations stay subtle and are disabled under
+// prefers-reduced-motion (globals.css).
+const CAT_ICON_CLASS: Record<Cat, string> = {
+  nearby: "text-[#4cc9ff]",
+  cities: "text-[#9fb2d0]",
+  middleEast: "text-[#ffd24c] animate-spin-slow",
+  africa: "text-[#ff9f43]",
+  asia: "text-[#2dd4bf]",
+  hottest: "text-[#ff5d6c] animate-flicker",
+  coldest: "text-[#6fd6ff] animate-spin-gentle",
+  warnings: "text-[#ffb24c]",
+  party: "text-[#b06cff] animate-wiggle",
+  beaches: "text-[#4cc9ff] animate-bob",
+  islands: "text-[#38e08a]",
+  ski: "text-[#9fdcff] animate-spin-gentle",
+  mountains: "text-[#9bb0c9]",
+  historic: "text-[#ffd24c]",
+  lake: "text-[#6fd6ff]",
+  worldcup: "text-[#ffd24c]",
+  industrial: "text-[#9fb2d0]",
+};
 
 export function TravelExplorer() {
   const { units, setPlace, place, toggleFavorite, isFavorite } = useLocation();
@@ -281,7 +305,7 @@ export function TravelExplorer() {
   // Category tabs — the shared Segmented control owns the roving-tabindex +
   // arrow/Home/End keyboard a11y (added by hand in iteration 7) and the tablist
   // wiring to the panel below.
-  const tabItems = cats.map((c) => ({ key: c.key, label: t(c.labelKey), icon: c.icon }));
+  const tabItems = cats.map((c) => ({ key: c.key, label: t(c.labelKey), icon: c.icon, iconClassName: CAT_ICON_CLASS[c.key] }));
 
   // Collapsible category bar: 17 categories wrap to ~3 rows, so by default we show
   // a single leading row and tuck the rest behind a toggle. The active category is
