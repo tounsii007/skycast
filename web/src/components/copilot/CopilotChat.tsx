@@ -187,7 +187,7 @@ const MessageBubble = memo(function MessageBubble({
         </span>
       )}
       <div
-        className={`group relative max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+        className={`group relative max-w-[88%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed md:max-w-[36rem] ${
           m.role === "user" ? "bg-brand/20 text-ink" : "bg-white/[0.05] text-ink-soft"
         }`}
       >
