@@ -446,7 +446,7 @@ export function CityWeatherMap() {
 
       {/* Point inspector — tap the map to read that exact location's live weather */}
       {inspect && (
-        <div className="pointer-events-auto absolute left-1/2 top-4 z-20 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 shadow-xl">
+        <div className="pointer-events-auto absolute left-1/2 top-20 z-20 flex max-w-[min(88vw,400px)] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 shadow-xl sm:top-4">
           {inspect.brief ? (
             <>
               <AnimatedWeatherIcon

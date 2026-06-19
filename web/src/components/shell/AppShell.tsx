@@ -125,12 +125,14 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
+                "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
                 active ? "bg-brand/12 text-brand" : "text-ink-dim hover:text-ink-soft",
               )}
             >
-              <Icon className="size-5" aria-hidden="true" />
-              <span className="hidden min-[400px]:block">{label}</span>
+              <Icon className="size-5 shrink-0" aria-hidden="true" />
+              {/* Label reveals a touch later (480px) and truncates within its tab,
+                  so seven localized labels never wrap to two lines / clip. */}
+              <span className="hidden w-full truncate text-center min-[480px]:block">{label}</span>
             </Link>
           );
         })}

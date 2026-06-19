@@ -532,7 +532,7 @@ export function RadarMap() {
 
       {/* Point inspector — tap the map to read that location's live weather */}
       {inspect && (
-        <div className="pointer-events-auto absolute left-1/2 top-4 z-20 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 shadow-xl">
+        <div className="pointer-events-auto absolute left-1/2 top-20 z-20 flex max-w-[min(88vw,420px)] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 shadow-xl sm:top-4">
           {inspect.brief ? (
             <>
               <AnimatedWeatherIcon
@@ -602,9 +602,10 @@ export function RadarMap() {
         {sampling && <div className="mt-1 text-brand">{t("map.sampling")}</div>}
       </div>
 
-      {/* Zoom controls — restyled glass buttons, centered on the right so they
-          never sit behind the radar timeline or the legend. */}
-      <div className="pointer-events-auto absolute end-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
+      {/* Zoom controls — glass buttons pinned to the BOTTOM-right so they own that
+          corner: the legend keeps the top-right and the timeline spans the bottom,
+          so on short viewports nothing crowds the vertically-centred old position. */}
+      <div className="pointer-events-auto absolute bottom-24 end-4 z-10 flex flex-col gap-1.5">
         <button
           onClick={() => mapRef.current?.zoomIn({ duration: 300 })}
           aria-label={t("map.zoomIn")}
