@@ -9,6 +9,7 @@ import {
   isDaylight,
   mapMetNoToOpenMeteo,
   offsetLabel,
+  safeTimeZone,
   symbolToWmo,
 } from "./_metno";
 
@@ -246,8 +247,9 @@ describe("mapMetNoToOpenMeteo", () => {
     expect(h.temperature_2m).toHaveLength(3);
     expect(h.weather_code).toHaveLength(3);
     expect(h.wind_speed_10m).toHaveLength(3);
-    // time is trimmed to minute precision (Open-Meteo "YYYY-MM-DDTHH:mm").
-    expect(h.time[0]).toBe("2026-06-14T12:00");
+    // UTC instant kept to minute precision WITH the Z (so the client parses it as
+    // an absolute instant, not browser-local time).
+    expect(h.time[0]).toBe("2026-06-14T12:00Z");
   });
 
   it("maps hourly fields, symbol→WMO, and m/s→km/h", () => {
@@ -294,7 +296,7 @@ describe("mapMetNoToOpenMeteo", () => {
 
   it("derives current{} from the first timeseries entry (no nowMs)", () => {
     const c = mapped.current;
-    expect(c.time).toBe("2026-06-14T12:00");
+    expect(c.time).toBe("2026-06-14T12:00Z");
     expect(c.temperature_2m).toBe(18.4);
     expect(c.weather_code).toBe(2); // partlycloudy_day
     expect(c.wind_speed_10m).toBe(18); // 5 m/s
@@ -306,11 +308,11 @@ describe("mapMetNoToOpenMeteo", () => {
     // now ≈ the 2nd entry (13:00) → current derives from THAT step, not the older
     // series[0] (12:00). This is what stops a hero stuck an hour behind reality.
     const at13 = mapMetNoToOpenMeteo(fixture(), 59.91, 10.75, "UTC", undefined, Date.parse("2026-06-14T13:05:00Z"));
-    expect(at13.current.time).toBe("2026-06-14T13:00");
+    expect(at13.current.time).toBe("2026-06-14T13:00Z");
     expect(at13.current.temperature_2m).toBe(21);
     expect(at13.current.weather_code).toBe(65); // the 13:00 step (heavyrain), not 12:00's partlycloudy
     // Omitting nowMs keeps the deterministic series[0] behaviour.
-    expect(mapped.current.time).toBe("2026-06-14T12:00");
+    expect(mapped.current.time).toBe("2026-06-14T12:00Z");
   });
 
   it("aggregates daily buckets per LOCAL day with max/min/sum/code/wind", () => {
@@ -348,9 +350,39 @@ describe("mapMetNoToOpenMeteo", () => {
   });
 });
 
+describe("safeTimeZone", () => {
+  it("accepts real IANA / Etc / UTC zones", () => {
+    expect(safeTimeZone("Europe/Berlin")).toBe("Europe/Berlin");
+    expect(safeTimeZone("America/New_York")).toBe("America/New_York");
+    expect(safeTimeZone("Etc/GMT-2")).toBe("Etc/GMT-2");
+    expect(safeTimeZone("UTC")).toBe("UTC");
+  });
+
+  it("rejects empty / malformed / non-existent zones (→ undefined)", () => {
+    expect(safeTimeZone(null)).toBeUndefined();
+    expect(safeTimeZone("")).toBeUndefined();
+    expect(safeTimeZone("Not A Zone")).toBeUndefined(); // space → fails the charset guard
+    expect(safeTimeZone("Europe/Nowhere")).toBeUndefined(); // well-formed but Intl rejects it
+    expect(safeTimeZone("../../etc/passwd")).toBeUndefined();
+  });
+});
+
 describe("fetchMetNoForecast", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it("uses a valid IANA tz for the reported timezone; falls back to a longitude Etc/GMT otherwise", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (): Promise<Response> =>
+        new Response(JSON.stringify(fixture()), { status: 200, headers: { "content-type": "application/json" } }),
+      ),
+    );
+    // lon 10.75 → estimateOffsetHours = +1 → "Etc/GMT-1" when no/garbage tz is given.
+    expect((await fetchMetNoForecast(59.91, 10.75)).timezone).toBe("Etc/GMT-1");
+    expect((await fetchMetNoForecast(59.91, 10.75, undefined, "Europe/Oslo")).timezone).toBe("Europe/Oslo");
+    expect((await fetchMetNoForecast(59.91, 10.75, undefined, "garbage zone")).timezone).toBe("Etc/GMT-1");
   });
 
   it("sends a descriptive User-Agent and rounded coords, returns the mapped shape", async () => {

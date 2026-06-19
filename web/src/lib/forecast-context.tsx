@@ -28,7 +28,9 @@ function readPreview(): PreviewParams {
 
 export function ForecastProvider({ children }: { children: ReactNode }) {
   const { place } = useLocation();
-  const state = useForecast(place.latitude, place.longitude);
+  // Thread the place's IANA zone so a MET Norway fallback reports DST-correct
+  // local times (its compact product has no zone; longitude alone misses DST).
+  const state = useForecast(place.latitude, place.longitude, place.timezone);
   // Demo/QA preview override — a no-op unless a `?wx=` param is present, so real
   // forecasts are untouched. Read once; the initial (loading) render is param-
   // independent, so there is no hydration mismatch.

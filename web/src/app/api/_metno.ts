@@ -393,9 +393,13 @@ export function mapMetNoToOpenMeteo(
     const instant = entry.data?.instant?.details ?? {};
     const next1 = entry.data?.next_1_hours;
     const next6 = entry.data?.next_6_hours;
-    // Open-Meteo's hourly `time` has no seconds/zone ("YYYY-MM-DDTHH:mm"); met.no
-    // gives a Zulu instant ("...:00:00Z"). Trim to minute precision to match.
-    time.push(entry.time.slice(0, 16));
+    // met.no times are UTC instants ("...:00:00Z"). KEEP the Z (trim only the
+    // seconds) so the client reads them as the absolute UTC instant they are and
+    // formats them in the location's zone. Dropping the Z made `new Date()` parse
+    // them as browser-LOCAL time, shifting the whole hourly strip by the browser
+    // offset (≈2 h in CEST) — hours rendered ~3 h stale once the wrong fallback
+    // timezone was layered on top.
+    time.push(entry.time.slice(0, 16) + "Z");
     temperature_2m.push(nz(instant.air_temperature));
     // compact has no feels-like → estimate it from temp/humidity/wind.
     apparent_temperature.push(
@@ -521,7 +525,8 @@ export function mapMetNoToOpenMeteo(
     first?.data?.next_1_hours?.summary?.symbol_code ??
     first?.data?.next_6_hours?.summary?.symbol_code;
   const current: Record<string, number | string> = {
-    time: first ? first.time.slice(0, 16) : "",
+    // Keep the Z (UTC) for the same reason as the hourly times above.
+    time: first ? first.time.slice(0, 16) + "Z" : "",
     temperature_2m: nz(fi.air_temperature),
     apparent_temperature: apparentTemp(nz(fi.air_temperature), nz(fi.relative_humidity), fi.wind_speed ?? 0),
     weather_code: symbolToWmo(fSym),
@@ -591,17 +596,40 @@ export function mapMetNoToOpenMeteo(
 /* ------------------------------ the fetch ------------------------------- */
 
 /**
+ * Accept a client-supplied IANA/Etc time zone only if it's well-formed AND one
+ * `Intl.DateTimeFormat` actually accepts (it throws RangeError on bad zones, so
+ * Intl is the authority). Returns the zone, or undefined to fall back to the
+ * longitude offset. Guards against arbitrary strings reaching Intl downstream.
+ */
+export function safeTimeZone(tz: string | null | undefined): string | undefined {
+  if (!tz || !/^[A-Za-z][A-Za-z0-9_+\-/]{0,63}$/.test(tz)) return undefined;
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: tz });
+    return tz;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * Fetch MET Norway's compact forecast for (lat, lon) and return it already mapped
  * into the Open-Meteo shape. Throws on a non-ok upstream / network error so the
  * route's outer catch can map it to the existing 502/504 when BOTH providers fail.
  *
  * @param signal optional caller AbortSignal (composed with no internal timeout —
  *               the route owns the wall-clock budget for the fallback leg).
+ * @param tz optional IANA zone (the location's real timezone, threaded from the
+ *   client's `place.timezone`). met.no compact carries NO zone, so without this
+ *   the fallback could only derive a whole-hour offset from longitude — which
+ *   ignores DST (e.g. Germany reads UTC+1 instead of CEST UTC+2, shifting every
+ *   displayed hour by 1). When a valid zone is given it's used for both the daily
+ *   local-day bucketing AND the reported timezone, so times render correctly.
  */
 export async function fetchMetNoForecast(
   lat: number,
   lon: number,
   signal?: AbortSignal,
+  tz?: string,
 ): Promise<OpenMeteoShaped> {
   // met.no rounds coordinates to 4 dp and asks callers NOT to send more precision.
   const url = `${METNO_BASE}?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`;
@@ -613,11 +641,13 @@ export async function fetchMetNoForecast(
     throw new Error(`metno_upstream_${res.status}`);
   }
   const raw = (await res.json()) as MetNoResponse;
-  // met.no compact carries no timezone, so the default UTC bucketing would slice
-  // the daily min/max by the wrong day boundary for non-UTC longitudes. Derive a
-  // best-effort solar offset from longitude (15°/hour) and bucket the daily by
-  // that local-day boundary instead — clearly better than UTC.
   // Pass "now" so the CURRENT block aligns to the actual current hour rather than
   // met.no's possibly-lagged series[0] (an hour-old analysis step).
-  return mapMetNoToOpenMeteo(raw, lat, lon, "UTC", estimateOffsetHours(lon), Date.now());
+  const zone = safeTimeZone(tz);
+  return zone
+    // Real IANA zone available → DST-correct daily bucketing + reported timezone.
+    ? mapMetNoToOpenMeteo(raw, lat, lon, zone, undefined, Date.now())
+    // No zone → best-effort whole-hour solar offset from longitude (15°/hour),
+    // clearly better than UTC for the daily-min/max day boundary.
+    : mapMetNoToOpenMeteo(raw, lat, lon, "UTC", estimateOffsetHours(lon), Date.now());
 }

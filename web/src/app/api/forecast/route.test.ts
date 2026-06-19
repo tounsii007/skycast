@@ -131,7 +131,8 @@ describe("GET /api/forecast — MET Norway fallback", () => {
     };
     expect(body.latitude).toBe(35.68);
     expect(body.current.weather_code).toBe(2); // partlycloudy → WMO 2
-    expect(body.hourly.time).toEqual(["2026-06-14T12:00"]);
+    // met.no UTC instant kept WITH the Z (so the client reads it as absolute UTC).
+    expect(body.hourly.time).toEqual(["2026-06-14T12:00Z"]);
     expect(body.daily.time.length).toBeGreaterThan(0);
   });
 

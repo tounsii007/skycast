@@ -118,6 +118,11 @@ export async function GET(req: Request): Promise<Response> {
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
   if (lat == null || lon == null) return jsonError("bad_coords", 400);
+  // The client's known IANA zone for this place — only used if Open-Meteo fails
+  // and we fall back to MET Norway (whose compact product carries no zone).
+  // fetchMetNoForecast validates it; an absent/garbage value just falls back to
+  // the longitude-derived offset.
+  const tz = url.searchParams.get("tz") ?? undefined;
 
   const upstream =
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
@@ -154,7 +159,7 @@ export async function GET(req: Request): Promise<Response> {
   try {
     // Reuse the SAME shared deadline as the Open-Meteo leg (no fresh timeout), so
     // both legs together stay within the one ~12s budget.
-    const mapped = await fetchMetNoForecast(lat, lon, upstreamSignal);
+    const mapped = await fetchMetNoForecast(lat, lon, upstreamSignal, tz);
     return new Response(JSON.stringify(mapped), {
       status: 200,
       headers: {

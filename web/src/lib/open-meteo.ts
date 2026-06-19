@@ -171,6 +171,7 @@ export async function getForecast(
   lat: number,
   lon: number,
   signal?: AbortSignal,
+  tz?: string,
 ): Promise<Forecast> {
   // PRIMARY: the same-origin /api/forecast route. It proxies Open-Meteo and, when
   // that upstream is down/throttled, transparently falls back to MET Norway —
@@ -180,7 +181,10 @@ export async function getForecast(
   // unset, backendForecast() is a no-op and behavior is unchanged.
   let d: RawForecast;
   try {
-    const url = `${API_FORECAST}?lat=${lat}&lon=${lon}`;
+    // Pass the location's known IANA zone so a MET Norway fallback can report
+    // DST-correct local times (its compact product carries no zone of its own).
+    const tzParam = tz ? `&tz=${encodeURIComponent(tz)}` : "";
+    const url = `${API_FORECAST}?lat=${lat}&lon=${lon}${tzParam}`;
     d = await getJSON<RawForecast>(url, signal);
     assertForecastShape(d);
   } catch (e) {

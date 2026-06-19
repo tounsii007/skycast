@@ -152,7 +152,7 @@ function readCachedAir(coordKey: string): StaleAir | null {
   return null;
 }
 
-export function useForecast(lat: number, lon: number): ForecastResult {
+export function useForecast(lat: number, lon: number, tz?: string): ForecastResult {
   const [state, setState] = useState<AsyncState<Forecast>>({
     data: null,
     loading: true,
@@ -180,7 +180,7 @@ export function useForecast(lat: number, lon: number): ForecastResult {
       return () => ctrl.abort();
     }
     setState((s) => ({ ...s, loading: true, error: null }));
-    getForecast(lat, lon, ctrl.signal)
+    getForecast(lat, lon, ctrl.signal, tz)
       .then((data) => {
         lastKey.current = key;
         const ts = Date.now();
