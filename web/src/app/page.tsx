@@ -19,12 +19,17 @@ import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendati
 export default function DashboardPage() {
   return (
     <DashboardGate>
-    <div className="grid gap-3 pb-6 sm:gap-4 xl:grid-cols-3">
-      {/* Main column */}
-      <div className="grid content-start gap-3 sm:gap-4 xl:col-span-2">
+    <div className="grid gap-3 pb-6 sm:gap-4 lg:grid-cols-3">
+      {/* Main column. Goes 2/3-wide beside the sidebar from `lg` (tablet
+          landscape, when the nav rail appears) — not `xl` — so the tablet range
+          fills the width instead of stretching to one tall column. */}
+      <div className="grid content-start gap-3 sm:gap-4 lg:col-span-2">
         <CurrentHero />
         <HourlyStrip />
-        <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
+        {/* TenDay + the metric stack sit side-by-side on small/large screens but
+            STACK at `lg`, where the main column is narrower (3-col with the nav),
+            so the gauge metric cards keep a comfortable width instead of cramping. */}
+        <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <TenDay />
           <div className="grid content-start gap-3 sm:gap-4">
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
