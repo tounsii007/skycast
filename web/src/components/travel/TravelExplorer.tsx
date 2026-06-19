@@ -7,14 +7,13 @@ import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, ISLANDS, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, TOWNS, WORLDCUP, type Destination } from "@/lib/travel-data";
+import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, ISLANDS, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
 import {
   beachScoreWith,
   briefWarning,
   comfortScoreWith,
   destinationId,
   inRegion,
-  nearestDestinations,
   scoreLabel,
   skiScoreWith,
   skiSeasonActive,
@@ -24,6 +23,7 @@ import {
   type ScoreResult,
   type TravelRegion,
 } from "@/lib/travel";
+import { nearbyCandidates, sliceNearby } from "@/lib/nearby";
 import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { ACCENTS } from "@/lib/colors";
@@ -38,11 +38,9 @@ import { Segmented } from "@/components/ui/Segmented";
 
 type Cat = "nearby" | "cities" | "middleEast" | "africa" | "asia" | "hottest" | "coldest" | "warnings" | "party" | "beaches" | "islands" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
 
-// Pool for the "Nearby" tab — global headline cities PLUS the dense TOWNS list
-// (mid-size & small European cities) so a user sees several real towns and
-// surrounding cities within a short radius, not just the one nearest metropolis.
-// Deduped by name in nearestDestinations; activity-specific lists excluded.
-const NEARBY_POOL: Destination[] = [...CITIES, ...TOWNS, ...MOUNTAINS, ...HISTORIC, ...LAKE];
+// The "Nearby" tab draws from a worldwide source (every GeoNames city plus the
+// curated towns) via lib/nearby (nearbyCandidates + sliceNearby) so it surfaces
+// real neighbouring towns ANYWHERE on Earth, not just across Europe.
 
 // Live "weather-driven" pool for the dynamic categories (Hottest / Coldest /
 // Warnings). These must reflect CURRENT conditions across a broad, globally
@@ -186,17 +184,21 @@ export function TravelExplorer() {
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [radiusIdx, setRadiusIdx] = useState(1); // default 100 km
 
-  // "Nearby" tab — the closest city-like destinations to the current location,
-  // re-ranked below by weather. Its only control is the distance picker: the
-  // radius (stored as a unit-agnostic index) bounds the proximity scan, so a
-  // smaller radius really does narrow the list (min:0 → may be empty, handled
-  // by the empty state). Recomputed when the location or the radius changes.
+  // "Nearby" tab — the closest real places to the current location (worldwide,
+  // via nearbyCandidates + sliceNearby), re-ranked below by weather. Its only control is the
+  // distance picker: a smaller radius narrows the list, but if nothing falls
+  // inside the radius the source relaxes to the nearest few so a user in a remote
+  // spot still sees their surroundings. Recomputed when location or radius change.
   const nearbyKm =
     units === "imperial" ? Math.round(NEARBY_RADII_MI[radiusIdx] * 1.609344) : NEARBY_RADII_KM[radiusIdx];
-  const nearbyList = useMemo(
-    () => nearestDestinations(NEARBY_POOL, place.latitude, place.longitude, { radiusKm: nearbyKm, min: 0, max: 24, excludeSelf: true }),
-    [place.latitude, place.longitude, nearbyKm],
+  // The costly worldwide distance scan depends ONLY on location, so compute the
+  // distance-sorted candidate list once per place; switching the radius is then a
+  // cheap filter, not a re-scan of ~19k cities.
+  const nearbyCands = useMemo(
+    () => nearbyCandidates(place.latitude, place.longitude),
+    [place.latitude, place.longitude],
   );
+  const nearbyList = useMemo(() => sliceNearby(nearbyCands, nearbyKm), [nearbyCands, nearbyKm]);
   const nearbyCat: CatDef = { key: "nearby", labelKey: "travel.nearby", icon: MapPin, list: nearbyList, score: comfortScoreWith };
 
   // Current calendar month (1–12), read INSIDE the component (never at module
