@@ -118,14 +118,18 @@ export function OutlookView() {
           return;
         }
         const span = Math.max(sh.frame.maxLat - sh.frame.minLat, sh.frame.maxLon - sh.frame.minLon);
-        const top = citiesOf(cc).slice(0, 40);
-        const minDeg = span / 14 || 0.3;
+        const top = citiesOf(cc).slice(0, 120);
+        const minDeg = span / 22 || 0.18;
         // Curated places (e.g. Djerba / Tataouine / Douz in southern Tunisia)
         // always render — placed FIRST so CountryMap's overlap-pruning keeps them
         // — then fill the remaining pill slots with population-spread picks,
         // dropping any that duplicate or sit on top of a pinned place.
         const pinned = pinnedCitiesOf(cc);
-        const fill = spreadCities(top, Math.max(6, 12 - pinned.length), minDeg);
+        // A larger, well-spread pool (incl. smaller/regional cities like
+        // Freiburg / Husum / Rostock) — only a subset is shown at once and the
+        // map rotates through them, so the data is fetched once but the labels
+        // alternate. (Was a fixed ~12.)
+        const fill = spreadCities(top, Math.max(16, 26 - pinned.length), minDeg);
         const iconCities = mergePinned(pinned, fill, minDeg);
         const sample = spreadCities(top, 5, span / 3 || 0.5);
         const { minLat, maxLat, minLon, maxLon } = sh.frame;

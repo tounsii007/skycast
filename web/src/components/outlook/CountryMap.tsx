@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import type { GridPoint, PointNow } from "@/lib/open-meteo";
 import type { City } from "@/lib/world-cities";
 import type { UnitSystem } from "@/lib/types";
@@ -272,20 +272,43 @@ export function CountryMap({
   }, [projPts, path, w, h, projector, selectedDay]);
 
   /* ---- city pills: project, prune overlaps, attach nearest-grid wind ---- */
+  // City rotation: only a non-overlapping SUBSET of the (now larger) city pool is
+  // labelled at once; this offset rotates which cities win the slots, so crowded
+  // regions cycle through different cities every few seconds instead of showing a
+  // fixed handful. Paused under reduced-motion and while the tab is hidden.
+  const [rot, setRot] = useState(0);
+  useEffect(() => {
+    if (cities.length <= 10 || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => {
+      if (!document.hidden) setRot((r) => r + 1);
+    }, 6000);
+    return () => clearInterval(id);
+  }, [cities.length]);
+
   const { list: placed, hotI, coldI } = useMemo(() => {
     if (!projector) return { list: [], hotI: -1, coldI: -1 };
     const out: { city: City; now: PointNow; x: number; y: number; wind: GridPoint | null }[] = [];
     const boxes: { x: number; y: number }[] = [];
-    cities.forEach((city, i) => {
+    // Iterate in a partially-ROTATED order: the first PIN cities (the largest,
+    // listed first) always lead so the big anchors stay put, while the rest
+    // rotate each tick so crowded regions cycle through different smaller cities.
+    const n = cities.length;
+    const PIN = Math.min(5, n);
+    const rotN = n - PIN;
+    const off = rotN > 0 ? (rot * 3) % rotN : 0;
+    for (let k = 0; k < n; k++) {
+      const i = k < PIN ? k : PIN + ((k - PIN + off) % rotN);
+      const city = cities[i];
       const now = pills[i];
-      if (!now) return;
+      if (!now) continue;
       const [x, y] = projector.project([city.lon, city.lat]);
-      if (x < -10 || y < -10 || x > w + 10 || y > h + 10) return;
+      if (x < -10 || y < -10 || x > w + 10 || y > h + 10) continue;
       // Drop a pill that would overlap one already placed. The threshold matches
       // the rendered pill footprint (~96px wide incl. name, ~38px tall for the
       // stacked temp-over-name capsule) so close neighbours (e.g. Toronto/Québec)
       // no longer collide; pinned cities are fed first, so they win the slot.
-      if (boxes.some((b) => Math.abs(b.x - x) < 96 && Math.abs(b.y - y) < 38)) return;
+      if (boxes.some((b) => Math.abs(b.x - x) < 96 && Math.abs(b.y - y) < 38)) continue;
       boxes.push({ x, y });
       let wind: GridPoint | null = null;
       let best = Infinity;
@@ -297,7 +320,7 @@ export function CountryMap({
         }
       }
       out.push({ city, now, x, y, wind });
-    });
+    }
     // Hottest / coldest among the PLACED pills (so badges land on visible cities).
     let hot = -1;
     let cold = -1;
@@ -315,7 +338,7 @@ export function CountryMap({
       }
     });
     return { list: out, hotI: hot, coldI: cold };
-  }, [projector, cities, pills, grid, w, h]);
+  }, [projector, cities, pills, grid, w, h, rot]);
 
   // Identity-transform context for the inside-country hit-test. The heatmap
   // canvas carries a dpr transform (for clip/draw), but isPointInPath treats its
@@ -510,6 +533,7 @@ export function CountryMap({
           edge. The hottest / coldest placed cities carry an accent halo + a small
           corner badge. RTL-aware (ms-/me-, -start/-end). */}
       <div className="pointer-events-none absolute inset-0 z-[4]">
+        <AnimatePresence>
         {placed.map((p, i) => {
           const isHot = i === hotI;
           const isCold = i === coldI;
@@ -517,20 +541,33 @@ export function CountryMap({
           return (
             <motion.div
               key={`${p.city.name}|${p.city.lat}`}
-              initial={{ scale: 0.6, opacity: 0, y: 6 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              transition={{ type: "spring", stiffness: 440, damping: 28, delay: Math.min(i * 0.035, 0.4) }}
-              className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-2xl bg-bg-soft/85 py-1 ps-1 pe-2 shadow-[0_8px_22px_-8px_rgba(6,9,20,0.85)] ring-1 ring-white/15 backdrop-blur-md"
-              style={{
-                left: p.x,
-                top: p.y,
-                backgroundImage:
-                  "linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 55%)",
-                ...(accent
-                  ? { boxShadow: `0 0 0 1.5px ${accent}, 0 0 18px -2px ${accent}, 0 8px 22px -8px rgba(6,9,20,0.85)` }
-                  : {}),
-              }}
+              className="absolute"
+              style={{ left: p.x, top: p.y }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, scale: 0.7 }}
+              transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
             >
+              {/* Exact location: a precise dot at the city's coordinate; the
+                  label capsule floats just above it (pin style). */}
+              <span
+                className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white"
+                style={{ boxShadow: `0 0 0 2px ${accent ?? "rgba(11,18,32,0.9)"}, 0 0 7px rgba(0,0,0,0.6)` }}
+                aria-hidden="true"
+              />
+              <motion.div
+                initial={{ scale: 0.6, y: 6 }}
+                animate={{ scale: 1, y: 0 }}
+                transition={{ type: "spring", stiffness: 440, damping: 28, delay: Math.min(i * 0.035, 0.4) }}
+                className="absolute left-0 top-0 flex -translate-x-1/2 -translate-y-[calc(100%+7px)] items-center gap-1.5 rounded-2xl bg-bg-soft/85 py-1 ps-1 pe-2 shadow-[0_8px_22px_-8px_rgba(6,9,20,0.85)] ring-1 ring-white/15 backdrop-blur-md"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 55%)",
+                  ...(accent
+                    ? { boxShadow: `0 0 0 1.5px ${accent}, 0 0 18px -2px ${accent}, 0 8px 22px -8px rgba(6,9,20,0.85)` }
+                    : {}),
+                }}
+              >
               {accent && (
                 <span
                   className="absolute -top-1.5 -end-1.5 grid size-4 place-items-center rounded-full text-[9px] font-black leading-none text-[#06122a] shadow-sm"
@@ -572,9 +609,11 @@ export function CountryMap({
                   <path d="M8 1 L12 14 L8 11 L4 14 Z" fill="currentColor" />
                 </svg>
               )}
+              </motion.div>
             </motion.div>
           );
         })}
+        </AnimatePresence>
       </div>
     </div>
   );
