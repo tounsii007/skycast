@@ -466,7 +466,7 @@ export function TravelExplorer() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: Math.min(i * 0.03, 0.3) }}
-                  className="group relative overflow-hidden rounded-3xl glass transition hover:glass-strong hover:ring-1 hover:ring-brand/30"
+                  className="group relative overflow-hidden rounded-3xl glass transition-[box-shadow,border-color] duration-300 hover:ring-1 hover:ring-brand/30"
                 >
                   <button
                     type="button"
@@ -534,14 +534,12 @@ export function TravelExplorer() {
                         the live-temperature sort), and on Warnings the severity. */}
                     <div className="text-end">
                       {active.tempBadge ? (
-                        <>
-                          <div className="text-2xl font-semibold" style={{ color: tempColor(r.brief.temperature) }}>
-                            {fmtTemp(r.brief.temperature, units, true, tag)}
-                          </div>
-                          <div className="text-xs" style={{ color: tempColor(r.brief.temperature) }}>
-                            {t(tempBadgeKey(r.brief.temperature, active.key))}
-                          </div>
-                        </>
+                        // The temperature is already the hero on the left, so the
+                        // Hottest/Coldest badge shows only its rating word — no
+                        // duplicate number.
+                        <div className="text-lg font-semibold" style={{ color: tempColor(r.brief.temperature) }}>
+                          {t(tempBadgeKey(r.brief.temperature, active.key))}
+                        </div>
                       ) : active.warnBadge && warn ? (
                         <>
                           <div className="flex items-center justify-end gap-1 text-base font-semibold" style={{ color: warnColor }}>
