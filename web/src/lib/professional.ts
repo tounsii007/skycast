@@ -53,6 +53,7 @@ export interface ProInsights {
     gdd: number; // growing degree days (base 10)
     sprayOk: boolean;
     rainNext6h: number; // mm
+    rainSeries: number[]; // next-6h hourly precipitation (mm) — WHEN rain lands
   };
   aviation: {
     category: FlightCategory;
@@ -325,6 +326,7 @@ export async function getProfessional(
       gdd,
       sprayOk: windNow < 15 && rainNext6h < 0.2,
       rainNext6h,
+      rainSeries: next24(d.hourly.precipitation).slice(0, 6),
     },
     aviation: {
       category,

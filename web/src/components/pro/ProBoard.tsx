@@ -200,6 +200,9 @@ export function ProBoard() {
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.gdd, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>{t("pro.agri.gdd")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.rainNext6h, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.rain6h")}</div>
           </div>
+          {/* 6h rain micro-curve — growers care WHEN the rain lands, not just the
+              6h total (e.g. whether a spray window stays dry). */}
+          <Sparkline values={agri.rainSeries.length ? agri.rainSeries : [0, 0]} color={BRAND} height={36} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
         </GlassCard>
       </motion.div>
 
