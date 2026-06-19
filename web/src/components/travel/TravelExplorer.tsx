@@ -287,9 +287,9 @@ export function TravelExplorer() {
   // but disabled. If the active category has none in the selected region (e.g.
   // switching to Africa while "Americas" is picked) we fall back to Worldwide for
   // display without discarding the selection — it re-applies on a matching tab.
-  // Plain computed (the React Compiler auto-memoizes this) — cheap: ≤7 regions ×
-  // the active list. A manual useMemo keyed on `active.list` trips the compiler's
-  // preserve-manual-memoization rule, since that derived property may change.
+  // Plain computed (cheap: ≤7 regions × the active list). A manual useMemo is
+  // rejected here by the react-hooks v6 (React-Compiler) lint's
+  // preserve-manual-memoization rule, so we keep it inline.
   const regionCounts = {} as Record<TravelRegion, number>;
   for (const r of REGIONS) regionCounts[r.key] = active.list.filter((d) => inRegion(d.countryCode, r.key)).length;
   const effectiveRegion: TravelRegion =
@@ -560,9 +560,9 @@ export function TravelExplorer() {
                   </div>
 
                   <div className="mt-3 flex items-center gap-3 border-t border-white/[0.05] pt-3 text-xs text-ink-dim">
-                    <span className="flex items-center gap-1"><Umbrella className="size-3" />{fmtNum(r.brief.precipProbMax, tag)}%</span>
-                    <span className="flex items-center gap-1"><Wind className="size-3" />{fmtSpeed(r.brief.windSpeed, units, tag)} {units === "imperial" ? "mph" : "km/h"}</span>
-                    {r.dest.blurb && <span className="ms-auto truncate italic">{r.dest.blurb}</span>}
+                    <span className="flex shrink-0 items-center gap-1 whitespace-nowrap"><Umbrella className="size-3" />{fmtNum(r.brief.precipProbMax, tag)}%</span>
+                    <span className="flex shrink-0 items-center gap-1 whitespace-nowrap"><Wind className="size-3" />{fmtSpeed(r.brief.windSpeed, units, tag)} {units === "imperial" ? "mph" : "km/h"}</span>
+                    {r.dest.blurb && <span className="ms-auto min-w-0 truncate italic">{r.dest.blurb}</span>}
                   </div>
                   </button>
 
