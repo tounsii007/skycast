@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
+import { TOOLTIP_BOX, TooltipCard, type TipContent } from "./chart-tooltip";
 
 interface Props {
   /** One value per cell (e.g. hourly temperature). */
@@ -15,6 +16,9 @@ interface Props {
   isDay?: boolean[];
   /** Formats the hovered value for the tooltip (defaults to the raw number). */
   formatValue?: (v: number) => string;
+  /** Personalized tooltip content per cell (header + value + qualitative sub +
+   *  accent). Overrides the default time/value chip — use to add a descriptor. */
+  tip?: (i: number) => TipContent;
   /** Sparse axis ticks under the strip: label(i) for cells where i % every === 0. */
   tickEvery?: number;
   tickLabel?: (i: number) => string;
@@ -38,6 +42,7 @@ export function HeatStrip({
   times,
   isDay,
   formatValue,
+  tip,
   tickEvery,
   tickLabel,
   height = 30,
@@ -96,19 +101,20 @@ export function HeatStrip({
         {hover !== null && (
           <motion.div
             key="hs-tip"
-            className="pointer-events-none absolute z-10 flex -translate-x-1/2 -translate-y-[125%] items-baseline gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2 py-1 shadow-lg backdrop-blur"
+            className={cn(TOOLTIP_BOX, "-translate-x-1/2 -translate-y-[128%]")}
             style={{ left: `${clamp(((hover + 0.5) / n) * 100, 14, 86)}%`, top: 0 }}
             initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.14, ease: EASE }}
           >
-            <span className="text-[11px] font-semibold tabular-nums text-ink">
-              {formatValue ? formatValue(values[hover]) : values[hover]}
-            </span>
-            {times?.[hover] && (
-              <span className="text-[10px] font-medium tabular-nums text-ink-dim">{times[hover]}</span>
-            )}
+            <TooltipCard
+              content={
+                tip
+                  ? tip(hover)
+                  : { label: times?.[hover], value: formatValue ? formatValue(values[hover]) : String(values[hover]), accent: colorFor(values[hover]) }
+              }
+            />
           </motion.div>
         )}
       </AnimatePresence>

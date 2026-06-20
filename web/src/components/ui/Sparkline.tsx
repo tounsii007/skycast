@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { BRAND } from "@/lib/colors";
 import { cn } from "@/lib/cn";
+import { TOOLTIP_BOX, TooltipCard, type TipContent } from "./chart-tooltip";
 
 interface Props {
   values: number[];
@@ -43,6 +44,9 @@ interface Props {
   zeroBaseline?: boolean;
   /** Formats the scrubbed value for the tooltip. Defaults to the raw number. */
   formatValue?: (n: number) => string;
+  /** Personalized tooltip content per point (header + value + qualitative sub +
+   *  accent). Overrides the default time/value chip. */
+  tip?: (i: number) => TipContent;
 }
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -66,6 +70,7 @@ export function Sparkline({
   overlayLine,
   zeroBaseline = false,
   formatValue,
+  tip,
 }: Props) {
   const reduce = useReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -266,19 +271,20 @@ export function Sparkline({
         {hover !== null && (
           <motion.div
             key="sp-tip"
-            className="pointer-events-none absolute z-10 flex -translate-x-1/2 -translate-y-[155%] items-baseline gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2 py-1 shadow-lg backdrop-blur"
+            className={cn(TOOLTIP_BOX, "-translate-x-1/2 -translate-y-[155%]")}
             style={{ left: `${clamp((pts[hover][0] / w) * 100, 16, 84)}%`, top: topPx(hover) }}
             initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.14, ease: EASE }}
           >
-            <span className="text-[11px] font-semibold tabular-nums" style={{ color }}>
-              {formatValue ? formatValue(values[hover]) : values[hover]}
-            </span>
-            {times?.[hover] && (
-              <span className="text-[10px] font-medium tabular-nums text-ink-dim">{times[hover]}</span>
-            )}
+            <TooltipCard
+              content={
+                tip
+                  ? tip(hover)
+                  : { label: times?.[hover], value: formatValue ? formatValue(values[hover]) : String(values[hover]), accent: color }
+              }
+            />
           </motion.div>
         )}
       </AnimatePresence>
