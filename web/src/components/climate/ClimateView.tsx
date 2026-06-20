@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
@@ -234,20 +234,40 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
 function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[]; monthLong: string[] }) {
   const temps = c.monthlyTempNormal.map((v) => v ?? 0);
   const precip = c.monthlyPrecipNormal.map((v) => v ?? 0);
+  // Mount-gated so server and client agree (no hydration flash at a month edge);
+  // marks where "now" sits in the climatological year over the temp strip.
+  const [nowMonth, setNowMonth] = useState<number | null>(null);
+  useEffect(() => { setNowMonth(new Date().getUTCMonth()); }, []);
+  const nowLeft = nowMonth != null ? `${((nowMonth + 0.5) / 12) * 100}%` : null;
   return (
     <GlassCard edge="ring">
       <CardLabel>{t("clim.normals")} · {c.baseline}</CardLabel>
       <div className="mt-3">
-        <div className="mb-1 text-[11px] text-ink-dim">{t("hist.temperature")}</div>
-        <HeatStrip
-          values={temps}
-          colorFor={tempColor}
-          times={monthLong}
-          height={28}
-          tickEvery={1}
-          tickLabel={(i) => monthLabels[i]}
-          formatValue={(v) => fmtTemp(v, units, true, tag)}
-        />
+        <div className="mb-1 flex items-center justify-between text-[11px] text-ink-dim">
+          <span>{t("hist.temperature")}</span>
+          {nowMonth != null && <span className="font-medium" style={{ color: WARM }}>{monthLong[nowMonth]}</span>}
+        </div>
+        <div className="relative">
+          <HeatStrip
+            values={temps}
+            colorFor={tempColor}
+            times={monthLong}
+            height={28}
+            tickEvery={1}
+            tickLabel={(i) => monthLabels[i]}
+            formatValue={(v) => fmtTemp(v, units, true, tag)}
+          />
+          {nowLeft && (
+            <motion.span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1 z-10 size-2 -translate-x-1/2 rounded-full"
+              style={{ left: nowLeft, background: WARM, boxShadow: `0 0 8px ${WARM}` }}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+            />
+          )}
+        </div>
       </div>
       <div className="mt-4">
         <div className="mb-1 text-[11px] text-ink-dim">{t("hist.precip")} · mm</div>
