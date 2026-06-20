@@ -340,6 +340,7 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
 /* -------------------------------- warnings --------------------------------- */
 
 function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   return (
     <GlassCard edge="ring">
       <div className="flex items-center justify-between">
@@ -354,8 +355,14 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
         <p className="mt-3 text-sm text-ink-dim">{t("sev.noWarnings")}</p>
       ) : (
         <div className="mt-3 flex flex-col gap-2" aria-live="polite">
-          {warnings.map((w) => (
-            <div key={w.id} className="flex items-start gap-3 rounded-2xl inset-surface p-3">
+          {warnings.map((w, i) => (
+            <motion.div
+              key={w.id}
+              className="flex items-start gap-3 rounded-2xl inset-surface p-3"
+              initial={reduce ? false : { opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: reduce ? 0 : i * 0.06, duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+            >
               <span className="text-lg" aria-hidden="true">{w.icon}</span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -366,7 +373,7 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
                 </div>
                 <div className="mt-0.5 text-xs text-ink-soft">{w.detail}</div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       )}
