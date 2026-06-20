@@ -233,8 +233,24 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
               <stop offset="100%" stopColor={BRAND} stopOpacity="0.08" />
             </linearGradient>
           </defs>
-          <path d={bandPath} fill="url(#coneFill)" />
-          <path d={medianPath} fill="none" stroke={BRAND} strokeWidth={2} strokeLinecap="round" style={{ filter: `drop-shadow(0 0 2px ${BRAND})` }} />
+          <motion.path
+            d={bandPath}
+            fill="url(#coneFill)"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] }}
+          />
+          <motion.path
+            d={medianPath}
+            fill="none"
+            stroke={BRAND}
+            strokeWidth={2}
+            strokeLinecap="round"
+            style={{ filter: `drop-shadow(0 0 2px ${BRAND})` }}
+            initial={reduce ? false : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }}
+          />
           {hover !== null && cone[hover] && (
             <g>
               <line x1={x(hover)} y1={0} x2={x(hover)} y2={H} stroke={BRAND} strokeOpacity={0.4} strokeWidth={1} />
