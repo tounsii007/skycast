@@ -310,7 +310,7 @@ function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial";
         <>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="tnum text-3xl font-bold leading-none" style={{ color: tr.slopePerDecade >= 0 ? WARM : COLD }}>
-              {tr.slopePerDecade >= 0 ? "+" : ""}{fmtNum(Math.round(slopeDisp * 100) / 100, tag, { maximumFractionDigits: 2 })}°
+              <CountUp value={slopeDisp} format={(v) => `${v >= 0 ? "+" : ""}${fmtNum(Math.round(v * 100) / 100, tag, { maximumFractionDigits: 2 })}°`} />
             </span>
             <span className="text-xs text-ink-dim">{t("clim.perDecade")}</span>
           </div>
