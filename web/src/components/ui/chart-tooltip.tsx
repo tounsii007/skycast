@@ -102,7 +102,8 @@ export function HoverTip({
       onPointerLeave={() => setOpen(false)}
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
-      onClick={() => setOpen((o) => !o)}
+      // Tap opens (touch); never toggle-closes while a mouse still hovers.
+      onClick={() => setOpen(true)}
     >
       <AnimatePresence>
         {open && (

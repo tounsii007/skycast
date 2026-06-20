@@ -450,7 +450,7 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
       onPointerLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
       onBlur={() => setHover(false)}
-      onClick={() => setHover((o) => !o)}
+      onClick={() => setHover(true)}
     >
       <AnimatePresence>
         {hover && (
@@ -735,7 +735,12 @@ function CloudDecks({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
       <CardLabel>{t("m.cloud")}</CardLabel>
       <div className="mt-3 flex flex-col gap-2.5">
         {decks.map((d, i) => (
-          <div key={d.key} className="flex items-center gap-3">
+          <HoverTip
+            key={d.key}
+            className="flex items-center gap-3 rounded-lg"
+            ariaLabel={`${d.label}: ${n0(d.cover, tag)}% · ${oktaLabel(d.cover)}`}
+            tip={{ label: d.label, value: `${n0(d.cover, tag)} %`, sub: oktaLabel(d.cover), accent: ACCENTS.info }}
+          >
             <span className="w-14 shrink-0 text-xs font-medium text-ink-dim">{d.label}</span>
             <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
               <motion.div
@@ -748,7 +753,7 @@ function CloudDecks({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             </div>
             <span className="tnum w-9 shrink-0 text-end text-xs font-semibold text-ink">{n0(d.cover, tag)}%</span>
             <span className="w-9 shrink-0 text-end text-[10px] font-semibold text-ink-dim">{oktaLabel(d.cover)}</span>
-          </div>
+          </HoverTip>
         ))}
       </div>
       <div className="mt-3 border-t border-white/[0.06] pt-2.5 text-[11px] text-ink-dim">
