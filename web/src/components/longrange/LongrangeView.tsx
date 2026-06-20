@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { Info, Sparkles } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
@@ -146,6 +146,8 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
 /* ----------------------------- confidence cone ----------------------------- */
 
 function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperial"; t: T; tag: string }) {
+  const reduce = useReducedMotion();
+  const [hover, setHover] = useState<number | null>(null);
   const W = 700;
   const H = 200;
   const PAD = 6;
@@ -180,17 +182,53 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
       </div>
       <p className="mt-1 text-[11px] text-ink-dim">{t("lr.coneCaption")}</p>
       {/* Responsive: viewBox + width:100% + matching aspect-ratio scales the cone
-          proportionally instead of stretching it vertically on a narrow phone. */}
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 block w-full overflow-visible" style={{ aspectRatio: `${W} / ${H}` }} role="img" aria-label={ariaLabel}>
-        <defs>
-          <linearGradient id="coneFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={BRAND} stopOpacity="0.28" />
-            <stop offset="100%" stopColor={BRAND} stopOpacity="0.08" />
-          </linearGradient>
-        </defs>
-        <path d={bandPath} fill="url(#coneFill)" />
-        <path d={medianPath} fill="none" stroke={BRAND} strokeWidth={2} strokeLinecap="round" style={{ filter: `drop-shadow(0 0 2px ${BRAND})` }} />
-      </svg>
+          proportionally instead of stretching it vertically on a narrow phone.
+          A crosshair scrub reveals the exact P10/P50/P90 + date for any lead day. */}
+      <div
+        className="relative mt-2 cursor-crosshair"
+        onPointerMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+          setHover(Math.round(frac * (cone.length - 1)));
+        }}
+        onPointerLeave={() => setHover(null)}
+      >
+        <svg viewBox={`0 0 ${W} ${H}`} className="block w-full overflow-visible" style={{ aspectRatio: `${W} / ${H}` }} role="img" aria-label={ariaLabel}>
+          <defs>
+            <linearGradient id="coneFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={BRAND} stopOpacity="0.28" />
+              <stop offset="100%" stopColor={BRAND} stopOpacity="0.08" />
+            </linearGradient>
+          </defs>
+          <path d={bandPath} fill="url(#coneFill)" />
+          <path d={medianPath} fill="none" stroke={BRAND} strokeWidth={2} strokeLinecap="round" style={{ filter: `drop-shadow(0 0 2px ${BRAND})` }} />
+          {hover !== null && cone[hover] && (
+            <g>
+              <line x1={x(hover)} y1={0} x2={x(hover)} y2={H} stroke={BRAND} strokeOpacity={0.4} strokeWidth={1} />
+              <circle cx={x(hover)} cy={y(conv(cone[hover].p90))} r={2.5} fill={BRAND} fillOpacity={0.7} />
+              <circle cx={x(hover)} cy={y(conv(cone[hover].p10))} r={2.5} fill={BRAND} fillOpacity={0.7} />
+              <circle cx={x(hover)} cy={y(conv(cone[hover].p50))} r={3.5} fill={BRAND} stroke="#0b1220" strokeWidth={1.5} />
+            </g>
+          )}
+        </svg>
+        <AnimatePresence>
+          {hover !== null && cone[hover] && (
+            <motion.div
+              key="cone-tip"
+              className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2.5 py-1.5 text-center shadow-lg backdrop-blur"
+              style={{ left: `${Math.max(14, Math.min(86, (hover / (cone.length - 1 || 1)) * 100))}%` }}
+              initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              <div className="text-[10px] font-medium text-ink-dim">{fmtDay(cone[hover].date)}</div>
+              <div className="tnum text-[12px] font-semibold" style={{ color: BRAND }}>{n0(conv(cone[hover].p50), tag)}°</div>
+              <div className="tnum text-[10px] text-ink-dim">{n0(conv(cone[hover].p10), tag)}–{n0(conv(cone[hover].p90), tag)}°</div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
       <div className="mt-1 flex justify-between text-[9px] text-ink-dim">
         {ticks.map((i) => (
           <span key={i} className="tnum">{fmtDay(cone[i].date)}</span>
