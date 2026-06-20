@@ -34,7 +34,7 @@ import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { HeatStrip } from "@/components/ui/HeatStrip";
-import { TOOLTIP_BOX, TooltipCard, type TipContent } from "@/components/ui/chart-tooltip";
+import { HoverTip, TOOLTIP_BOX, TooltipCard, type TipContent } from "@/components/ui/chart-tooltip";
 import { CountUp } from "@/components/ui/CountUp";
 import { Segmented } from "@/components/ui/Segmented";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -154,7 +154,9 @@ export function FlugwetterView() {
             tip={{
               label: t("fw.gustFactor"),
               value: `${n0(gustFactorKt(fw.surface.windKt, fw.surface.gustKt), tag)} kt`,
-              sub: `${t("m.wind")} ${n0(fw.surface.windKt, tag)} · G ${n0(fw.surface.gustKt, tag)} kt`,
+              sub: `${t("m.wind")} ${n0(fw.surface.windKt, tag)} kt`,
+              delta: `G ${n0(fw.surface.gustKt, tag)} kt`,
+              deltaColor: windColor(fw.surface.gustKt),
               accent: windColor(fw.surface.gustKt),
             }}
           />
@@ -274,24 +276,18 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
       </div>
 
       <div className="mt-3 grid grid-cols-1 items-center gap-4 sm:grid-cols-[160px_1fr]">
-        <div
-          className="group relative mx-auto w-fit rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-          tabIndex={0}
-          role="img"
-          aria-label={`${t("fw.runway")} ${designator(heading)}/${designator(heading + 180)} · ${n0(windKt, tag)} kt ${compass(windDir)} · ${t("fw.crosswind")} ${n0(xw, tag)} · ${tail ? t("fw.tailwind") : t("fw.headwind")} ${n0(Math.abs(hw), tag)} kt`}
+        <HoverTip
+          className="mx-auto w-fit rounded-2xl"
+          ariaLabel={`${t("fw.runway")} ${designator(heading)}/${designator(heading + 180)} · ${n0(windKt, tag)} kt ${compass(windDir)} · ${t("fw.crosswind")} ${n0(xw, tag)} · ${tail ? t("fw.tailwind") : t("fw.headwind")} ${n0(Math.abs(hw), tag)} kt`}
+          tip={{
+            label: `${t("fw.runway")} ${designator(heading)}/${designator(heading + 180)}`,
+            value: `${n0(windKt, tag)} kt ${compass(windDir)}`,
+            sub: `${t("fw.crosswind")} ${n0(xw, tag)} · ${tail ? t("fw.tailwind") : t("fw.headwind")} ${n0(Math.abs(hw), tag)} kt`,
+            accent: windColor(windKt),
+          }}
         >
-          <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
-            <TooltipCard
-              content={{
-                label: `${t("fw.runway")} ${designator(heading)}/${designator(heading + 180)}`,
-                value: `${n0(windKt, tag)} kt ${compass(windDir)}`,
-                sub: `${t("fw.crosswind")} ${n0(xw, tag)} · ${tail ? t("fw.tailwind") : t("fw.headwind")} ${n0(Math.abs(hw), tag)} kt`,
-                accent: windColor(windKt),
-              }}
-            />
-          </div>
           <RunwayDiagram heading={heading} windDir={windDir} windColor={windColor(windKt)} />
-        </div>
+        </HoverTip>
         <div className="grid grid-cols-2 gap-3">
           <WindComp
             label={t("fw.crosswind")}
@@ -337,19 +333,12 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
 function WindComp({ label, value, gust, unit, tag, color, sub, alert, tip }: { label: string; value: number; gust?: number; unit: string; tag: string; color: string; sub?: string; alert?: boolean; tip?: TipContent }) {
   const reduce = useReducedMotion();
   const pulse = alert && !reduce;
-  return (
+  const card = (
     <motion.div
-      className="group relative rounded-2xl inset-surface p-3 outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+      className="rounded-2xl inset-surface p-3"
       animate={pulse ? { boxShadow: [`0 0 0 0 ${color}00`, `0 0 0 3px ${color}55`, `0 0 0 0 ${color}00`] } : undefined}
       transition={pulse ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
-      tabIndex={tip ? 0 : undefined}
-      aria-label={tip ? `${label}: ${tip.value}${tip.sub ? ` · ${tip.sub}` : ""}` : undefined}
     >
-      {tip && (
-        <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
-          <TooltipCard content={tip} />
-        </div>
-      )}
       <div className="flex items-center justify-between text-[11px] font-medium text-ink-dim">
         <span>{label}</span>
         {sub && <span aria-hidden="true" style={{ color }}>{sub}</span>}
@@ -361,6 +350,17 @@ function WindComp({ label, value, gust, unit, tag, color, sub, alert, tip }: { l
         <div className="tnum mt-1 text-[11px] text-ink-dim">G {fmtNum(Math.round(gust), tag)} {unit}</div>
       )}
     </motion.div>
+  );
+  return tip ? (
+    <HoverTip
+      tip={tip}
+      className="rounded-2xl"
+      ariaLabel={`${label}: ${tip.value}${tip.sub ? ` · ${tip.sub}` : ""}${tip.delta ? ` · ${tip.delta}` : ""}`}
+    >
+      {card}
+    </HoverTip>
+  ) : (
+    card
   );
 }
 
@@ -450,6 +450,7 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
       onPointerLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
       onBlur={() => setHover(false)}
+      onClick={() => setHover((o) => !o)}
     >
       <AnimatePresence>
         {hover && (
@@ -514,19 +515,12 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
 function PerfTile({ icon: Icon, color, label, value, caption, alert, tip }: { icon: typeof Wind; color: string; label: string; value: React.ReactNode; caption: string; alert?: boolean; tip?: TipContent }) {
   const reduce = useReducedMotion();
   const pulse = alert && !reduce;
-  return (
+  const card = (
     <motion.div
-      className="group relative h-full rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+      className="h-full rounded-3xl"
       animate={pulse ? { boxShadow: [`0 0 0 0 ${color}00`, `0 0 0 3px ${color}55`, `0 0 0 0 ${color}00`] } : undefined}
       transition={pulse ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
-      tabIndex={tip ? 0 : undefined}
-      aria-label={tip ? `${label}: ${tip.value}${tip.delta ? ` (${tip.delta})` : ""}` : undefined}
     >
-      {tip && (
-        <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
-          <TooltipCard content={tip} />
-        </div>
-      )}
       <GlassCard padded={false} className="h-full p-3.5">
         <div className="flex items-center gap-2">
           <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${color}1f`, color }}>
@@ -538,6 +532,17 @@ function PerfTile({ icon: Icon, color, label, value, caption, alert, tip }: { ic
         <div className="mt-1 truncate text-[11px] text-ink-dim">{caption}</div>
       </GlassCard>
     </motion.div>
+  );
+  return tip ? (
+    <HoverTip
+      tip={tip}
+      className="h-full rounded-3xl"
+      ariaLabel={`${label}: ${tip.value}${tip.sub ? ` · ${tip.sub}` : ""}${tip.delta ? ` · ${tip.delta}` : ""}`}
+    >
+      {card}
+    </HoverTip>
+  ) : (
+    card
   );
 }
 
@@ -672,12 +677,17 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                 zeroBaseline
                 band={{ from: 0, to: 1000, color: ACCENTS.bad }}
                 formatValue={(v) => `${n0(v, tag)} ft`}
-                tip={(i) => ({
-                  label: labels[i],
-                  value: `${n0(Math.min(hours[i].ceilingFt, 12000), tag)} ft`,
-                  sub: `${hours[i].category}${hours[i].ceilingFt < 1000 ? ` · ${t("fw.byCeiling")}` : ""}`,
-                  accent: categoryColor(hours[i].category),
-                })}
+                tip={(i) => {
+                  const dft = hours[i].ceilingFt - hours[0].ceilingFt;
+                  return {
+                    label: labels[i],
+                    value: `${n0(Math.min(hours[i].ceilingFt, 12000), tag)} ft`,
+                    sub: `${hours[i].category}${hours[i].ceilingFt < 1000 ? ` · ${t("fw.byCeiling")}` : ""}`,
+                    delta: i > 0 ? `${dft >= 0 ? "+" : ""}${n0(dft, tag)} ft` : undefined,
+                    deltaColor: categoryColor(hours[i].category),
+                    accent: categoryColor(hours[i].category),
+                  };
+                }}
                 ariaLabel={`${t("fw.timeline")} · ${t("fw.ceiling")}`}
               />
             ) : (
@@ -690,12 +700,17 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                 zeroBaseline
                 band={{ from: 0, to: 3, color: ACCENTS.bad }}
                 formatValue={(v) => `${Math.round(v * 10) / 10} SM`}
-                tip={(i) => ({
-                  label: labels[i],
-                  value: `${fmtNum(Math.round(hours[i].visibilitySm * 10) / 10, tag, { maximumFractionDigits: 1 })} SM`,
-                  sub: `${hours[i].category}${hours[i].visibilitySm < 3 ? ` · ${t("fw.byVis")}` : ""}`,
-                  accent: categoryColor(hours[i].category),
-                })}
+                tip={(i) => {
+                  const dsm = hours[i].visibilitySm - hours[0].visibilitySm;
+                  return {
+                    label: labels[i],
+                    value: `${fmtNum(Math.round(hours[i].visibilitySm * 10) / 10, tag, { maximumFractionDigits: 1 })} SM`,
+                    sub: `${hours[i].category}${hours[i].visibilitySm < 3 ? ` · ${t("fw.byVis")}` : ""}`,
+                    delta: i > 0 ? `${dsm >= 0 ? "+" : ""}${fmtNum(Math.round(dsm * 10) / 10, tag, { maximumFractionDigits: 1 })} SM` : undefined,
+                    deltaColor: categoryColor(hours[i].category),
+                    accent: categoryColor(hours[i].category),
+                  };
+                }}
                 ariaLabel={`${t("fw.timeline")} · ${t("m.visibility")}`}
               />
             )}

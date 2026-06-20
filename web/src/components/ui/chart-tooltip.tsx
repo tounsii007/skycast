@@ -1,5 +1,9 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { cn } from "@/lib/cn";
+
 /**
  * Shared scrub-tooltip presentation for the chart primitives (Sparkline,
  * HeatStrip, BarSeries) so every hover readout across the app looks identical:
@@ -64,6 +68,60 @@ export function TooltipCard({ content }: { content: TipContent }) {
           {content.delta}
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * Wraps a non-chart element (a stat tile, a gauge, an SVG) so it reveals a
+ * personalized TooltipCard on hover, keyboard focus AND touch tap — closing the
+ * hover-only trap. `anchor` flips the card below for tiles near the top edge.
+ */
+export function HoverTip({
+  tip,
+  children,
+  className,
+  ariaLabel,
+  anchor = "top",
+}: {
+  tip: TipContent;
+  children: ReactNode;
+  className?: string;
+  ariaLabel?: string;
+  anchor?: "top" | "bottom";
+}) {
+  const reduce = useReducedMotion();
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className={cn("group relative outline-none focus-visible:ring-2 focus-visible:ring-white/30", className)}
+      tabIndex={0}
+      role="img"
+      aria-label={ariaLabel}
+      onPointerEnter={() => setOpen(true)}
+      onPointerLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+      onClick={() => setOpen((o) => !o)}
+    >
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className={cn(
+              TOOLTIP_BOX,
+              "left-1/2 -translate-x-1/2",
+              anchor === "top" ? "-top-1 -translate-y-full" : "-bottom-1 translate-y-full",
+            )}
+            initial={reduce ? false : { opacity: 0, y: anchor === "top" ? 4 : -4, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            <TooltipCard content={tip} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {children}
     </div>
   );
 }
