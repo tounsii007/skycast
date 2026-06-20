@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { AlertTriangle, CloudRain, Droplets, Flame, Navigation, Snowflake, Wind, Zap } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -265,29 +266,38 @@ function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
 /* ------------------------------ hazard matrix ------------------------------ */
 
 function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const tierLabel = (s: number) => [t("sev.lvlNone"), t("sev.lvlLow"), t("sev.lvlElevated"), t("sev.lvlHigh")][hazardTier(s)];
   return (
     <div>
       <CardLabel as="h2" className="mb-3 text-[11px]">{t("sev.hazards")}</CardLabel>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {sv.hazards.map((h) => {
+        {sv.hazards.map((h, i) => {
           const Icon = HAZARD_ICON[h.key];
           const na = h.score == null;
           const score = h.score ?? 0;
           const color = na ? "rgba(148,168,214,0.4)" : sevColor(score);
           return (
-            <GlassCard key={h.key} padded={false} className="p-3" edge={!na && score >= 70 ? "spin" : undefined} edgeColor={color}>
-              <div className="flex items-center gap-1.5">
-                <Icon className="size-3.5 shrink-0" style={{ color }} aria-hidden="true" />
-                <span className="truncate text-[11px] font-medium text-ink-dim">{t(`sev.haz.${h.key}`)}</span>
-              </div>
-              <div className="mt-1.5 grid place-items-center">
-                <Gauge value={na ? 0 : score} max={100} color={color} size={76} thickness={7} label={na ? t("sev.naData") : n0(score, tag)} name={t(`sev.haz.${h.key}`)} />
-              </div>
-              <div className="mt-1 truncate text-center text-[10px] font-medium" style={{ color }}>
-                {na ? t("sev.naData") : tierLabel(score)}
-              </div>
-            </GlassCard>
+            <motion.div
+              key={h.key}
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: reduce ? 0 : i * 0.05, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+              whileHover={reduce ? undefined : { y: -3 }}
+            >
+              <GlassCard padded={false} className="p-3" edge={!na && score >= 70 ? "spin" : undefined} edgeColor={color}>
+                <div className="flex items-center gap-1.5">
+                  <Icon className="size-3.5 shrink-0" style={{ color }} aria-hidden="true" />
+                  <span className="truncate text-[11px] font-medium text-ink-dim">{t(`sev.haz.${h.key}`)}</span>
+                </div>
+                <div className="mt-1.5 grid place-items-center">
+                  <Gauge value={na ? 0 : score} max={100} color={color} size={76} thickness={7} label={na ? t("sev.naData") : n0(score, tag)} name={t(`sev.haz.${h.key}`)} />
+                </div>
+                <div className="mt-1 truncate text-center text-[10px] font-medium" style={{ color }}>
+                  {na ? t("sev.naData") : tierLabel(score)}
+                </div>
+              </GlassCard>
+            </motion.div>
           );
         })}
       </div>
