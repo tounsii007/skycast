@@ -11,6 +11,8 @@ import { fmtNum, fmtTemp, tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
+import { TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
+import { cn } from "@/lib/cn";
 import { HeatStrip } from "@/components/ui/HeatStrip";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { CountUp } from "@/components/ui/CountUp";
@@ -202,19 +204,25 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
             {hover !== null && (
               <motion.div
                 key="anom-tip"
-                className="pointer-events-none absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2.5 py-1.5 text-center shadow-lg backdrop-blur"
+                className={cn(TOOLTIP_BOX, "-translate-x-1/2")}
                 style={{ left: `${Math.max(12, Math.min(88, ((hover + 0.5) / 12) * 100))}%`, top: -6 }}
                 initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
               >
-                <div className="text-[10px] font-medium text-ink-dim">{monthLong[hover]}</div>
-                <div className="tnum text-[12px] font-semibold" style={{ color: (c.monthlyAnomaly[hover] ?? 0) >= 0 ? WARM : COLD }}>
-                  {c.monthlyAnomaly[hover] == null
-                    ? "—"
-                    : `${conv(c.monthlyAnomaly[hover] as number) >= 0 ? "+" : ""}${fmtNum(Math.round(conv(c.monthlyAnomaly[hover] as number) * 10) / 10, tag, { maximumFractionDigits: 1 })}°`}
-                </div>
+                <TooltipCard
+                  content={
+                    c.monthlyAnomaly[hover] == null
+                      ? { label: monthLong[hover], value: "—" }
+                      : {
+                          label: monthLong[hover],
+                          value: `${conv(c.monthlyAnomaly[hover] as number) >= 0 ? "+" : ""}${fmtNum(Math.round(conv(c.monthlyAnomaly[hover] as number) * 10) / 10, tag, { maximumFractionDigits: 1 })}°`,
+                          sub: t("clim.vsNormal"),
+                          accent: (c.monthlyAnomaly[hover] as number) >= 0 ? WARM : COLD,
+                        }
+                  }
+                />
               </motion.div>
             )}
           </AnimatePresence>
