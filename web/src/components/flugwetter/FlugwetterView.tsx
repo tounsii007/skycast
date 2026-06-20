@@ -296,18 +296,24 @@ function WindsAloft({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
     <GlassCard edge="aurora" edgeColor={windColor(fw.surface.windKt)}>
       <CardLabel>{t("fw.windsAloft")}</CardLabel>
       <div className="mt-2 flex flex-col gap-1.5">
-        {ordered.map((lvl) => (
-          <AloftRow key={lvl.hPa} lvl={lvl} t={t} tag={tag} />
+        {ordered.map((lvl, i) => (
+          <AloftRow key={lvl.hPa} lvl={lvl} t={t} tag={tag} index={i} />
         ))}
       </div>
     </GlassCard>
   );
 }
 
-function AloftRow({ lvl, t, tag }: { lvl: AloftLevel; t: T; tag: string }) {
+function AloftRow({ lvl, t, tag, index }: { lvl: AloftLevel; t: T; tag: string; index: number }) {
   const col = windColor(lvl.windKt);
+  const reduce = useReducedMotion();
   return (
-    <div className="grid grid-cols-[44px_28px_1fr_auto] items-center gap-2 rounded-xl px-2 py-1.5 transition hover:bg-white/[0.03]">
+    <motion.div
+      className="grid grid-cols-[44px_28px_1fr_auto] items-center gap-2 rounded-xl px-2 py-1.5 transition hover:bg-white/[0.03]"
+      initial={reduce ? false : { opacity: 0, x: -8 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.35, delay: reduce ? 0 : index * 0.05, ease: [0.2, 0.8, 0.2, 1] }}
+    >
       <div className="min-w-0">
         <div className="tnum text-xs font-semibold text-ink">{lvl.hPa}</div>
         <div className="tnum text-[10px] text-ink-dim">{n0(lvl.altitudeFt, tag)} ft</div>
@@ -334,7 +340,7 @@ function AloftRow({ lvl, t, tag }: { lvl: AloftLevel; t: T; tag: string }) {
           </span>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
