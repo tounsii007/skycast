@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -43,8 +43,15 @@ export function ClimateView() {
   const [refYear, setRefYear] = useState(() => years[0]);
   const { data: c, loading, error, retry } = useClimate(place.latitude, place.longitude, refYear);
 
+  // Localized month labels: SHORT (e.g. "Jan", "Mär") for the dense 12-column
+  // axes, and LONG (e.g. "Januar") for the hover tooltips — both via Intl so
+  // every locale reads naturally (the old single-letter "narrow" was ambiguous).
   const monthLabels = useMemo(
-    () => Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(tag, { month: "narrow", timeZone: "UTC" }).format(new Date(Date.UTC(2001, m, 1)))),
+    () => Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(tag, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2001, m, 1)))),
+    [tag],
+  );
+  const monthLong = useMemo(
+    () => Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(tag, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2001, m, 1)))),
     [tag],
   );
 
@@ -101,7 +108,7 @@ export function ClimateView() {
     <div className="space-y-4 sm:space-y-5">
       {header}
 
-      <AnomalyHero c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} />
+      <AnomalyHero c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} monthLong={monthLong} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Normals c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} />
@@ -124,8 +131,9 @@ export function ClimateView() {
 
 /* ------------------------------- anomaly hero ------------------------------ */
 
-function AnomalyHero({ c, units, t, tag, monthLabels }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[] }) {
+function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[]; monthLong: string[] }) {
   const reduce = useReducedMotion();
+  const [hover, setHover] = useState<number | null>(null);
   const noData = c.refYearDays === 0; // empty-but-200 reference year → no-data state
   const anomDisp = units === "imperial" ? c.annualAnomaly * 1.8 : c.annualAnomaly;
   const color = c.annualAnomaly >= 0 ? WARM : COLD;
@@ -155,36 +163,64 @@ function AnomalyHero({ c, units, t, tag, monthLabels }: { c: Climate; units: "me
             </>
           )}
         </div>
-        <div>
+        <div className="relative">
           <div
-            className="flex h-24 items-center gap-px sm:h-28"
+            className="flex h-24 cursor-crosshair items-center gap-px sm:h-28"
             role="img"
             aria-label={`${t("clim.anomaly")} ${fmtNum(c.refYear, tag, { useGrouping: false })}: ${noData ? "—" : (c.annualAnomaly >= 0 ? "+" : "") + fmtNum(Math.round(anomDisp * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°, " + t(`clim.${c.anomalyClass}`)}`}
+            onPointerMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
+              setHover(Math.floor(frac * 12));
+            }}
+            onPointerLeave={() => setHover(null)}
           >
             {c.monthlyAnomaly.map((v, m) => {
               const val = v ?? 0;
               const frac = Math.min(1, Math.abs(val) / maxAbs);
               const up = val >= 0;
+              const active = hover === m;
               return (
-                <div key={m} className="flex h-full flex-1 flex-col justify-center" title={`${monthLabels[m]} ${v == null ? "—" : (conv(val) >= 0 ? "+" : "") + fmtNum(Math.round(conv(val) * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°"}`}>
+                <div key={m} className="flex h-full flex-1 flex-col justify-center transition-opacity" style={{ opacity: hover === null || active ? 1 : 0.45 }}>
                   <div className="flex h-1/2 items-end">
                     {up && v != null && (
-                      <motion.div className="w-full rounded-t-sm" style={{ background: WARM }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
+                      <motion.div className="w-full rounded-t-sm" style={{ background: WARM, boxShadow: active ? `0 0 8px ${WARM}99` : undefined }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
                     )}
                   </div>
                   <div className="h-px bg-white/15" />
                   <div className="flex h-1/2 items-start">
                     {!up && v != null && (
-                      <motion.div className="w-full rounded-b-sm" style={{ background: COLD }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
+                      <motion.div className="w-full rounded-b-sm" style={{ background: COLD, boxShadow: active ? `0 0 8px ${COLD}99` : undefined }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
                     )}
                   </div>
                 </div>
               );
             })}
           </div>
+          {/* Animated scrub tooltip — the FULL localized month name + its anomaly. */}
+          <AnimatePresence>
+            {hover !== null && (
+              <motion.div
+                key="anom-tip"
+                className="pointer-events-none absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2.5 py-1.5 text-center shadow-lg backdrop-blur"
+                style={{ left: `${Math.max(12, Math.min(88, ((hover + 0.5) / 12) * 100))}%`, top: -6 }}
+                initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
+              >
+                <div className="text-[10px] font-medium text-ink-dim">{monthLong[hover]}</div>
+                <div className="tnum text-[12px] font-semibold" style={{ color: (c.monthlyAnomaly[hover] ?? 0) >= 0 ? WARM : COLD }}>
+                  {c.monthlyAnomaly[hover] == null
+                    ? "—"
+                    : `${conv(c.monthlyAnomaly[hover] as number) >= 0 ? "+" : ""}${fmtNum(Math.round(conv(c.monthlyAnomaly[hover] as number) * 10) / 10, tag, { maximumFractionDigits: 1 })}°`}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
           <div className="mt-1 flex text-[9px] text-ink-dim">
             {monthLabels.map((l, m) => (
-              <span key={m} className="flex-1 text-center">{l}</span>
+              <span key={m} className={`flex-1 truncate text-center transition ${hover === m ? "font-semibold text-ink-soft" : ""}`}>{l}</span>
             ))}
           </div>
         </div>
