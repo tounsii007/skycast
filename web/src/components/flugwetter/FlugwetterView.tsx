@@ -133,6 +133,7 @@ export function FlugwetterView() {
             label={t("fw.gustFactor")}
             value={<CountUp value={gustFactorKt(fw.surface.windKt, fw.surface.gustKt)} format={(v) => `${n0(v, tag)} kt`} />}
             caption={`${n0(fw.surface.windKt, tag)} / ${n0(fw.surface.gustKt, tag)} kt`}
+            alert={gustFactorKt(fw.surface.windKt, fw.surface.gustKt) >= 10}
           />
         </motion.div>
       </motion.div>
