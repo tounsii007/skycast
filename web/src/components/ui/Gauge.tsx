@@ -68,6 +68,7 @@ export function Gauge({
       onPointerLeave={tip ? () => setHover(false) : undefined}
       onFocus={tip ? () => setHover(true) : undefined}
       onBlur={tip ? () => setHover(false) : undefined}
+      onClick={tip ? () => setHover((o) => !o) : undefined}
     >
       {tip && (
         <AnimatePresence>

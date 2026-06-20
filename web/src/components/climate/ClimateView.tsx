@@ -11,7 +11,7 @@ import { fmtNum, fmtTemp, tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
-import { TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
+import { HoverTip, TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
 import { cn } from "@/lib/cn";
 import { HeatStrip } from "@/components/ui/HeatStrip";
 import { BarSeries } from "@/components/ui/BarSeries";
@@ -409,28 +409,26 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
           const Icon = r.icon;
           const delta = r.year - r.normal;
           return (
-            <motion.div
+            <HoverTip
               key={r.key}
-              className="group relative rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reduce ? 0 : i * 0.06, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-              whileHover={reduce ? undefined : { y: -3 }}
-              tabIndex={0}
-              aria-label={`${t(`clim.${r.key}`)}: ${fmtNum(Math.round(r.year), tag)} · ${t("clim.normalShort")} ${fmtNum(r.normal, tag)}`}
+              className="rounded-3xl"
+              ariaLabel={`${t(`clim.${r.key}`)}: ${fmtNum(Math.round(r.year), tag)} · ${t("clim.normalShort")} ${fmtNum(r.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
+              tip={{
+                label: t(`clim.${r.key}`),
+                value: fmtNum(Math.round(r.year), tag),
+                sub: `${t("clim.normalShort")} ${fmtNum(r.normal, tag)}`,
+                delta: `${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)} vs Ø`,
+                deltaColor: r.color,
+                accent: r.color,
+              }}
             >
-              <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
-                <TooltipCard
-                  content={{
-                    label: t(`clim.${r.key}`),
-                    value: fmtNum(Math.round(r.year), tag),
-                    sub: `${t("clim.normalShort")} ${fmtNum(r.normal, tag)}`,
-                    delta: `${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)} vs Ø`,
-                    deltaColor: r.color,
-                    accent: r.color,
-                  }}
-                />
-              </div>
+              <motion.div
+                className="rounded-3xl"
+                initial={reduce ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: reduce ? 0 : i * 0.06, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+                whileHover={reduce ? undefined : { y: -3 }}
+              >
               <GlassCard padded={false} className="p-3.5">
                 <div className="flex items-center gap-2">
                   <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${r.color}1f`, color: r.color }}>
@@ -462,7 +460,8 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
                   {t("clim.normalShort")} {fmtNum(r.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
                 </div>
               </GlassCard>
-            </motion.div>
+              </motion.div>
+            </HoverTip>
           );
         })}
       </div>
@@ -489,28 +488,26 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
           const Icon = it.icon;
           const delta = it.year - it.normal;
           return (
-            <motion.div
+            <HoverTip
               key={it.key}
-              className="group relative rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reduce ? 0 : i * 0.05, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-              whileHover={reduce ? undefined : { y: -3 }}
-              tabIndex={0}
-              aria-label={`${t(`clim.${it.key}`)}: ${fmtNum(Math.round(it.year), tag)} · ${t("clim.normalShort")} ${fmtNum(it.normal, tag)}`}
-            >
-              <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
-                <TooltipCard
-                  content={{
+              className="rounded-3xl"
+              ariaLabel={`${t(`clim.${it.key}`)}: ${fmtNum(Math.round(it.year), tag)} · ${t("clim.normalShort")} ${fmtNum(it.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
+              tip={{
                     label: t(`clim.${it.key}`),
                     value: `${fmtNum(Math.round(it.year), tag)} d`,
                     sub: `${t("clim.normalShort")} ${fmtNum(it.normal, tag)} d`,
                     delta: `${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)} vs Ø`,
                     deltaColor: Math.abs(delta) >= 1 ? (delta > 0 ? WARM : COLD) : undefined,
                     accent: it.color,
-                  }}
-                />
-              </div>
+              }}
+            >
+              <motion.div
+                className="rounded-3xl"
+                initial={reduce ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: reduce ? 0 : i * 0.05, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+                whileHover={reduce ? undefined : { y: -3 }}
+              >
               <GlassCard padded={false} className="p-3.5">
                 <div className="flex items-center gap-1.5">
                   <Icon className="size-3.5 shrink-0" style={{ color: it.color }} aria-hidden="true" />
@@ -538,7 +535,8 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
                   {t("clim.normalShort")} {fmtNum(it.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
                 </div>
               </GlassCard>
-            </motion.div>
+              </motion.div>
+            </HoverTip>
           );
         })}
       </div>
