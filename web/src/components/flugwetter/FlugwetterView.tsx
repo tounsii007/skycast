@@ -52,9 +52,15 @@ function windColor(kt: number): string {
 // value never renders a misleading "-0" ft/kt/°.
 const n0 = (v: number, tag: string) => fmtNum(Math.round(v) + 0, tag);
 
+const tileVariant = {
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.2, 0.8, 0.2, 1] } },
+} as const;
+
 export function FlugwetterView() {
   const { place } = useLocation();
   const { t, tag } = useLocale();
+  const reduce = useReducedMotion();
   const { data: fw, loading, error, retry } = useFlugwetter(place.latitude, place.longitude);
 
   if (loading) {
@@ -92,30 +98,43 @@ export function FlugwetterView() {
         <WindsAloft fw={fw} t={t} tag={tag} />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <PerfTile
-          icon={Mountain}
-          color={fw.densityAltitudeFt > fw.elevationFt + 2000 ? ACCENTS.warn : ACCENTS.info}
-          label={t("fw.densityAltitude")}
-          value={<CountUp value={fw.densityAltitudeFt} format={(v) => `${n0(v, tag)} ft`} />}
-          caption={`${t("fw.fieldElev")} ${n0(fw.elevationFt, tag)} ft`}
-        />
-        <PerfTile
-          icon={Snowflake}
-          color={ACCENTS.cold}
-          label={t("fw.freezingLevel")}
-          value={<CountUp value={fw.freezingLevelFt} format={(v) => `${n0(v, tag)} ft`} />}
-          caption={`0 °C`}
-        />
-        <QnhTile fw={fw} t={t} tag={tag} />
-        <PerfTile
-          icon={Wind}
-          color={windColor(fw.surface.gustKt)}
-          label={t("fw.gustFactor")}
-          value={<CountUp value={gustFactorKt(fw.surface.windKt, fw.surface.gustKt)} format={(v) => `${n0(v, tag)} kt`} />}
-          caption={`${n0(fw.surface.windKt, tag)} / ${n0(fw.surface.gustKt, tag)} kt`}
-        />
-      </div>
+      <motion.div
+        className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+        initial={reduce ? false : "hidden"}
+        animate="show"
+        variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.07 } } }}
+      >
+        <motion.div variants={tileVariant}>
+          <PerfTile
+            icon={Mountain}
+            color={fw.densityAltitudeFt > fw.elevationFt + 2000 ? ACCENTS.warn : ACCENTS.info}
+            label={t("fw.densityAltitude")}
+            value={<CountUp value={fw.densityAltitudeFt} format={(v) => `${n0(v, tag)} ft`} />}
+            caption={`${t("fw.fieldElev")} ${n0(fw.elevationFt, tag)} ft`}
+          />
+        </motion.div>
+        <motion.div variants={tileVariant}>
+          <PerfTile
+            icon={Snowflake}
+            color={ACCENTS.cold}
+            label={t("fw.freezingLevel")}
+            value={<CountUp value={fw.freezingLevelFt} format={(v) => `${n0(v, tag)} ft`} />}
+            caption={`0 °C`}
+          />
+        </motion.div>
+        <motion.div variants={tileVariant}>
+          <QnhTile fw={fw} t={t} tag={tag} />
+        </motion.div>
+        <motion.div variants={tileVariant}>
+          <PerfTile
+            icon={Wind}
+            color={windColor(fw.surface.gustKt)}
+            label={t("fw.gustFactor")}
+            value={<CountUp value={gustFactorKt(fw.surface.windKt, fw.surface.gustKt)} format={(v) => `${n0(v, tag)} kt`} />}
+            caption={`${n0(fw.surface.windKt, tag)} / ${n0(fw.surface.gustKt, tag)} kt`}
+          />
+        </motion.div>
+      </motion.div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <CategoryTimeline fw={fw} t={t} tag={tag} />
