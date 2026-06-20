@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   AlertTriangle,
   ChevronDown,
@@ -430,6 +430,7 @@ function QnhTile({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
 /* --------------------------- 24h category timeline ------------------------ */
 
 function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const [metric, setMetric] = useState<"cat" | "ceil" | "vis">("cat");
   const hours = fw.hours;
   const labels = hours.map((h) => h.time.slice(11, 16));
@@ -460,40 +461,50 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
         />
       </div>
       <div className="mt-3">
-        {metric === "cat" ? (
-          <HeatStrip
-            values={hours.map((h) => ({ VFR: 0, MVFR: 1, IFR: 2, LIFR: 3 })[h.category])}
-            colorFor={(v) => categoryColor((["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[])[Math.round(v)])}
-            times={labels}
-            isDay={hours.map((h) => h.isDay)}
-            height={36}
-            tickEvery={tickEvery}
-            tickLabel={(i) => labels[i]}
-            formatValue={(v) => (["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[])[Math.round(v)]}
-          />
-        ) : metric === "ceil" ? (
-          <Sparkline
-            values={hours.map((h) => Math.min(h.ceilingFt, 12000))}
-            times={labels}
-            color={ACCENTS.info}
-            height={120}
-            interactive
-            zeroBaseline
-            band={{ from: 0, to: 1000, color: ACCENTS.bad }}
-            formatValue={(v) => `${n0(v, tag)} ft`}
-          />
-        ) : (
-          <Sparkline
-            values={hours.map((h) => Math.min(h.visibilitySm, 10))}
-            times={labels}
-            color={ACCENTS.teal}
-            height={120}
-            interactive
-            zeroBaseline
-            band={{ from: 0, to: 3, color: ACCENTS.bad }}
-            formatValue={(v) => `${Math.round(v * 10) / 10} SM`}
-          />
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={metric}
+            initial={reduce ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            {metric === "cat" ? (
+              <HeatStrip
+                values={hours.map((h) => ({ VFR: 0, MVFR: 1, IFR: 2, LIFR: 3 })[h.category])}
+                colorFor={(v) => categoryColor((["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[])[Math.round(v)])}
+                times={labels}
+                isDay={hours.map((h) => h.isDay)}
+                height={36}
+                tickEvery={tickEvery}
+                tickLabel={(i) => labels[i]}
+                formatValue={(v) => (["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[])[Math.round(v)]}
+              />
+            ) : metric === "ceil" ? (
+              <Sparkline
+                values={hours.map((h) => Math.min(h.ceilingFt, 12000))}
+                times={labels}
+                color={ACCENTS.info}
+                height={120}
+                interactive
+                zeroBaseline
+                band={{ from: 0, to: 1000, color: ACCENTS.bad }}
+                formatValue={(v) => `${n0(v, tag)} ft`}
+              />
+            ) : (
+              <Sparkline
+                values={hours.map((h) => Math.min(h.visibilitySm, 10))}
+                times={labels}
+                color={ACCENTS.teal}
+                height={120}
+                interactive
+                zeroBaseline
+                band={{ from: 0, to: 3, color: ACCENTS.bad }}
+                formatValue={(v) => `${Math.round(v * 10) / 10} SM`}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </GlassCard>
   );
