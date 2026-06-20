@@ -116,7 +116,13 @@ export function SevereView() {
 
 /* --------------------------- convective outlook hero ----------------------- */
 
+const CHIP_VARIANT = {
+  hidden: { opacity: 0, y: 6 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.2, 0.8, 0.2, 1] } },
+} as const;
+
 function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const o = sv.outlook;
   const color = TIER_COLOR[o.tier];
   const driverText = o.drivers
@@ -132,15 +138,30 @@ function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
         <div className="min-w-0">
           {/* SPC-style categorical ladder. */}
           <SeverityScale active={o.tierIdx} t={t} />
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-dim">
-            <span className="tnum">CAPE <span className="font-semibold text-ink-soft">{n0(o.capePeak, tag)}</span> J/kg</span>
-            <span className="tnum">
+          <motion.div
+            className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-dim"
+            initial={reduce ? false : "hidden"}
+            animate="show"
+            variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.08, delayChildren: 0.1 } } }}
+          >
+            <motion.span className="tnum" variants={CHIP_VARIANT}>CAPE <span className="font-semibold text-ink-soft">{n0(o.capePeak, tag)}</span> J/kg</motion.span>
+            <motion.span className="tnum" variants={CHIP_VARIANT}>
               {t("sev.shear")}{" "}
               <span className="font-semibold text-ink-soft">{sv.shearKnown ? n0(o.shearMs, tag) : t("sev.naData")}</span>
               {sv.shearKnown ? " m/s" : ""}
-            </span>
-          </div>
-          {driverText && <div className="mt-1.5 text-xs font-medium" style={{ color }}>{driverText}</div>}
+            </motion.span>
+          </motion.div>
+          {driverText && (
+            <motion.div
+              className="mt-1.5 text-xs font-medium"
+              style={{ color }}
+              initial={reduce ? false : { opacity: 0, y: 3 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: reduce ? 0 : 0.3, duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              {driverText}
+            </motion.div>
+          )}
         </div>
       </div>
       {sv.capeSeries.some((c) => c > 0) && (
