@@ -136,6 +136,7 @@ type T = (k: string) => string;
 /* ------------------------------- the banner ------------------------------- */
 
 function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const color = categoryColor(fw.category);
   const decode =
     fw.limitedBy === "ceiling"
@@ -150,12 +151,14 @@ function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
     <GlassCard edge="spotlight" edgeColor={color} className="overflow-hidden">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
-          <span
+          <motion.span
             className="grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-bold tracking-tight sm:size-20 sm:text-3xl"
-            style={{ background: `${color}1f`, color, boxShadow: `0 0 24px ${color}44` }}
+            style={{ background: `${color}1f`, color }}
+            animate={reduce ? { boxShadow: `0 0 24px ${color}44` } : { boxShadow: [`0 0 18px ${color}33`, `0 0 32px ${color}66`, `0 0 18px ${color}33`] }}
+            transition={reduce ? undefined : { repeat: Infinity, duration: 3.2, ease: "easeInOut" }}
           >
             {fw.category}
-          </span>
+          </motion.span>
           <div className="min-w-0">
             <CardLabel>{t("fw.category")}</CardLabel>
             <div className="mt-0.5 text-lg font-semibold text-ink">{decode}</div>
