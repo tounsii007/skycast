@@ -195,9 +195,55 @@ export const PINNED_CITIES: Record<string, City[]> = {
   ],
 };
 
+// Curated REGIONAL cities to fold into a country's ROTATION pool. Unlike
+// PINNED_CITIES (always-on anchors), these are guaranteed to be AVAILABLE so the
+// map's label rotation cycles through a richer, geographically-spread set —
+// without them, population ranking keeps surfacing the same handful. Ordered to
+// interleave regions / federal states so each rotation tick reads as spread.
+export const OUTLOOK_CITIES: Record<string, City[]> = {
+  TN: [
+    { name: "Bizerte", countryCode: "TN", lat: 37.274, lon: 9.873, pop: 142000 }, // far N coast
+    { name: "Béja", countryCode: "TN", lat: 36.725, lon: 9.181, pop: 57000 }, // NW
+    { name: "Siliana", countryCode: "TN", lat: 36.085, lon: 9.371, pop: 26000 }, // N-central interior
+    { name: "Sousse", countryCode: "TN", lat: 35.825, lon: 10.636, pop: 271000 }, // E coast (Sahel)
+    { name: "Monastir", countryCode: "TN", lat: 35.778, lon: 10.826, pop: 93000 }, // E coast
+    { name: "Mahdia", countryCode: "TN", lat: 35.504, lon: 11.062, pop: 80000 }, // E coast
+    { name: "Kasserine", countryCode: "TN", lat: 35.167, lon: 8.836, pop: 81000 }, // W (Algeria border)
+    { name: "Gafsa", countryCode: "TN", lat: 34.425, lon: 8.784, pop: 111000 }, // SW mining basin
+    { name: "Tozeur", countryCode: "TN", lat: 33.920, lon: 8.134, pop: 36000 }, // SW oasis (Chott)
+    { name: "Gabès", countryCode: "TN", lat: 33.881, lon: 10.098, pop: 153000 }, // SE coast
+    { name: "Médenine", countryCode: "TN", lat: 33.354, lon: 10.505, pop: 77000 }, // SE
+    { name: "Metlaoui", countryCode: "TN", lat: 34.320, lon: 8.401, pop: 38000 }, // SW phosphate town
+  ],
+  DE: [
+    // Interleaved N → E → S → W → centre so the rotation spreads across Länder.
+    { name: "Rostock", countryCode: "DE", lat: 54.092, lon: 12.099, pop: 209000 }, // Meck.-Vorpommern (N coast)
+    { name: "Husum", countryCode: "DE", lat: 54.476, lon: 9.052, pop: 23000 }, // Schleswig-Holstein (N)
+    { name: "Bremen", countryCode: "DE", lat: 53.079, lon: 8.802, pop: 567000 }, // Bremen (NW)
+    { name: "Zwickau", countryCode: "DE", lat: 50.718, lon: 12.496, pop: 88000 }, // Sachsen (E)
+    { name: "Bayreuth", countryCode: "DE", lat: 49.948, lon: 11.578, pop: 74000 }, // Bayern (NE)
+    { name: "Regensburg", countryCode: "DE", lat: 49.013, lon: 12.101, pop: 153000 }, // Bayern (SE)
+    { name: "Ulm", countryCode: "DE", lat: 48.401, lon: 9.987, pop: 126000 }, // Baden-Württ. (S)
+    { name: "Stuttgart", countryCode: "DE", lat: 48.776, lon: 9.182, pop: 634000 }, // Baden-Württ. (SW)
+    { name: "Kaiserslautern", countryCode: "DE", lat: 49.444, lon: 7.769, pop: 100000 }, // Rheinl.-Pfalz (SW)
+    { name: "Trier", countryCode: "DE", lat: 49.750, lon: 6.637, pop: 111000 }, // Rheinl.-Pfalz (W)
+    { name: "Aachen", countryCode: "DE", lat: 50.776, lon: 6.084, pop: 249000 }, // NRW (far W)
+    { name: "Essen", countryCode: "DE", lat: 51.456, lon: 7.012, pop: 583000 }, // NRW (Ruhr)
+    { name: "Dortmund", countryCode: "DE", lat: 51.514, lon: 7.466, pop: 588000 }, // NRW (Ruhr)
+    { name: "Kassel", countryCode: "DE", lat: 51.312, lon: 9.480, pop: 201000 }, // Hessen (N-central)
+    { name: "Marburg", countryCode: "DE", lat: 50.809, lon: 8.770, pop: 77000 }, // Hessen (centre)
+    { name: "Mainz", countryCode: "DE", lat: 49.992, lon: 8.247, pop: 218000 }, // Rheinl.-Pfalz (SW-central)
+  ],
+};
+
 /** Curated must-show places for a country (empty if none are pinned). */
 export function pinnedCitiesOf(countryCode: string): City[] {
   return PINNED_CITIES[countryCode.toUpperCase()] ?? [];
+}
+
+/** Curated regional cities to fold into the rotation pool (empty if none). */
+export function curatedCitiesOf(countryCode: string): City[] {
+  return OUTLOOK_CITIES[countryCode.toUpperCase()] ?? [];
 }
 
 /** Merge curated pinned places (always kept, placed FIRST so the map's

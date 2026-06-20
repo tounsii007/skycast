@@ -15,7 +15,7 @@ import { useLocale } from "@/lib/i18n";
 import { localizedCountry } from "@/lib/place-i18n";
 import { resolveCountry, type CountryShape } from "@/lib/geo/topojson";
 import { citiesOf, pickInitialCountry, spreadCities } from "@/lib/country-geo";
-import { pinnedCitiesOf, mergePinned } from "@/lib/pinned-cities";
+import { pinnedCitiesOf, curatedCitiesOf, mergePinned } from "@/lib/pinned-cities";
 import type { City } from "@/lib/world-cities";
 import { CountryPicker } from "./CountryPicker";
 import { DaySelector } from "./DaySelector";
@@ -120,17 +120,19 @@ export function OutlookView() {
         const span = Math.max(sh.frame.maxLat - sh.frame.minLat, sh.frame.maxLon - sh.frame.minLon);
         const top = citiesOf(cc).slice(0, 120);
         const minDeg = span / 22 || 0.18;
-        // Curated places (e.g. Djerba / Tataouine / Douz in southern Tunisia)
-        // always render — placed FIRST so CountryMap's overlap-pruning keeps them
-        // — then fill the remaining pill slots with population-spread picks,
-        // dropping any that duplicate or sit on top of a pinned place.
+        // Pool order = ANCHORS first (CountryMap pins its leading ~5 so the big
+        // cities stay put), then the rotation set. Anchors = the ~5 biggest,
+        // well-spread cities. Then force-include the iconic PINNED places (Djerba…)
+        // and a curated REGIONAL set (e.g. for TN/DE: Tozeur, Médenine, Husum,
+        // Zwickau…) so the label rotation cycles a richer, region-spread set —
+        // topped up with population-spread fill and capped. Data is fetched once;
+        // CountryMap rotates which non-overlapping subset is labelled.
+        const big = spreadCities(top, 5, span / 4 || 0.5);
         const pinned = pinnedCitiesOf(cc);
-        // A larger, well-spread pool (incl. smaller/regional cities like
-        // Freiburg / Husum / Rostock) — only a subset is shown at once and the
-        // map rotates through them, so the data is fetched once but the labels
-        // alternate. (Was a fixed ~12.)
-        const fill = spreadCities(top, Math.max(16, 26 - pinned.length), minDeg);
-        const iconCities = mergePinned(pinned, fill, minDeg);
+        const curated = curatedCitiesOf(cc);
+        const forced = mergePinned(big, mergePinned(pinned, curated, minDeg), minDeg);
+        const fill = spreadCities(top, 24, minDeg);
+        const iconCities = mergePinned(forced, fill, minDeg).slice(0, 34);
         const sample = spreadCities(top, 5, span / 3 || 0.5);
         const { minLat, maxLat, minLon, maxLon } = sh.frame;
         const n = gridN(sh.frame);

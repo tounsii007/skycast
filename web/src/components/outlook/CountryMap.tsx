@@ -314,7 +314,7 @@ export function CountryMap({
       // the rendered pill footprint (~96px wide incl. name, ~38px tall for the
       // stacked temp-over-name capsule) so close neighbours (e.g. Toronto/Québec)
       // no longer collide; pinned cities are fed first, so they win the slot.
-      if (boxes.some((b) => Math.abs(b.x - x) < 96 && Math.abs(b.y - y) < 38)) continue;
+      if (boxes.some((b) => Math.abs(b.x - x) < 104 && Math.abs(b.y - y) < 38)) continue;
       boxes.push({ x, y });
       let wind: GridPoint | null = null;
       let best = Infinity;
@@ -594,11 +594,11 @@ export function CountryMap({
                   className="size-5"
                 />
               </span>
-              <span className="flex min-w-0 flex-col leading-none">
+              <span className="flex flex-col leading-none">
                 <span className="on-glass text-[15px] font-extrabold tracking-tight tnum text-ink">
                   {fmtTemp(p.now.temperature, units, true, tag)}
                 </span>
-                <span className="on-glass mt-0.5 max-w-[92px] truncate text-[11px] font-medium text-ink-soft">
+                <span className="on-glass mt-0.5 whitespace-nowrap text-[11px] font-medium text-ink-soft">
                   {localizedCity(p.city.name, code)}
                 </span>
               </span>
