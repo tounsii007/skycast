@@ -33,6 +33,10 @@ interface Props {
   /** A shaded reference band between two y-values (e.g. an optimal range), drawn
    *  behind the curve so "is this in the good zone?" reads at a glance. */
   band?: { from: number; to: number; color?: string };
+  /** A straight reference line across the full width (e.g. an OLS trend line),
+   *  given as its y-values at the first and last x. Drawn on top, dashed, using
+   *  the same y-scale as the series so it reads as "the fitted trend". */
+  overlayLine?: { from: number; to: number; color?: string };
   /** Anchor the y-axis at 0 so curve height reflects absolute magnitude (default
    *  false). Use for non-negative metrics so a flat-low series doesn't get
    *  stretched to fill the height and exaggerate tiny fluctuations. */
@@ -59,6 +63,7 @@ export function Sparkline({
   times,
   baseline = false,
   band,
+  overlayLine,
   zeroBaseline = false,
   formatValue,
 }: Props) {
@@ -102,6 +107,9 @@ export function Sparkline({
   const areaGen = d3area<[number, number]>().x((d) => d[0]).y0(height).y1((d) => d[1]).curve(curveMonotoneX);
   const line = lineGen(pts) ?? "";
   const area = areaGen(pts) ?? "";
+
+  // Shared y-mapping (value → pixel) so reference overlays line up with the curve.
+  const yOf = (v: number) => clamp(pad + (1 - (v - min) / span) * (height - pad * 2), 0, height);
 
   const id = `sp-${color.replace(/[^a-z0-9]/gi, "")}`;
   const animated = animate && !reduce;
@@ -190,6 +198,23 @@ export function Sparkline({
           animate={{ pathLength: 1 }}
           transition={{ duration: 1.05, ease: EASE }}
         />
+
+        {overlayLine && (
+          <motion.line
+            x1={pad}
+            y1={yOf(overlayLine.from)}
+            x2={w - pad}
+            y2={yOf(overlayLine.to)}
+            stroke={overlayLine.color ?? color}
+            strokeOpacity={0.75}
+            strokeWidth={1.5}
+            strokeDasharray="5 4"
+            strokeLinecap="round"
+            initial={animated ? { pathLength: 0, opacity: 0 } : false}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 1, delay: animated ? 0.35 : 0, ease: EASE }}
+          />
+        )}
 
         {hover !== null && (
           <line

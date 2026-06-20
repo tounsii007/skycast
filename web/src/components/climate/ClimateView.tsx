@@ -270,6 +270,19 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
 function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string }) {
   const tr = c.trend;
   const slopeDisp = tr ? (units === "imperial" ? tr.slopePerDecade * 1.8 : tr.slopePerDecade) : 0;
+  // OLS fit over the displayed annual means → the two endpoints of the trend
+  // line, in the same value space the sparkline plots (so it overlays exactly).
+  const fit = useMemo(() => {
+    if (!tr || tr.annualMeans.length < 2) return null;
+    const vals = tr.annualMeans.map((a) => (units === "imperial" ? a.value * 1.8 + 32 : a.value));
+    const yrs = tr.annualMeans.map((a) => a.year);
+    const mx = yrs.reduce((s, x) => s + x, 0) / yrs.length;
+    const my = vals.reduce((s, x) => s + x, 0) / vals.length;
+    let num = 0, den = 0;
+    for (let i = 0; i < yrs.length; i++) { num += (yrs[i] - mx) * (vals[i] - my); den += (yrs[i] - mx) ** 2; }
+    const slope = den ? num / den : 0;
+    return { from: my + slope * (yrs[0] - mx), to: my + slope * (yrs[yrs.length - 1] - mx) };
+  }, [tr, units]);
   return (
     <GlassCard edge="aurora" edgeColor={tr && tr.slopePerDecade >= 0 ? WARM : COLD}>
       <CardLabel>{t("clim.trend")}</CardLabel>
@@ -292,6 +305,7 @@ function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial";
               height={96}
               interactive
               baseline
+              overlayLine={fit ? { from: fit.from, to: fit.to, color: tr.slopePerDecade >= 0 ? WARM : COLD } : undefined}
               formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })}°`}
             />
           </div>
