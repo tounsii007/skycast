@@ -243,7 +243,7 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
       <div className="mt-3 grid grid-cols-1 items-center gap-4 sm:grid-cols-[160px_1fr]">
         <RunwayDiagram heading={heading} windDir={windDir} windColor={windColor(windKt)} />
         <div className="grid grid-cols-2 gap-3">
-          <WindComp label={t("fw.crosswind")} value={xw} gust={xwGust} unit="kt" tag={tag} color={xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good} sub={side === "none" ? "" : side === "left" ? "←" : "→"} />
+          <WindComp label={t("fw.crosswind")} value={xw} gust={xwGust} unit="kt" tag={tag} color={xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good} sub={side === "none" ? "" : side === "left" ? "←" : "→"} alert={xw >= 15} />
           <WindComp
             label={tail ? t("fw.tailwind") : t("fw.headwind")}
             value={Math.abs(hw)}
@@ -251,6 +251,7 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             tag={tag}
             color={tail ? ACCENTS.bad : ACCENTS.good}
             sub={tail ? "⚠" : ""}
+            alert={tail}
           />
         </div>
       </div>
@@ -258,9 +259,15 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
   );
 }
 
-function WindComp({ label, value, gust, unit, tag, color, sub }: { label: string; value: number; gust?: number; unit: string; tag: string; color: string; sub?: string }) {
+function WindComp({ label, value, gust, unit, tag, color, sub, alert }: { label: string; value: number; gust?: number; unit: string; tag: string; color: string; sub?: string; alert?: boolean }) {
+  const reduce = useReducedMotion();
+  const pulse = alert && !reduce;
   return (
-    <div className="rounded-2xl inset-surface p-3">
+    <motion.div
+      className="rounded-2xl inset-surface p-3"
+      animate={pulse ? { boxShadow: [`0 0 0 0 ${color}00`, `0 0 0 3px ${color}55`, `0 0 0 0 ${color}00`] } : undefined}
+      transition={pulse ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
+    >
       <div className="flex items-center justify-between text-[11px] font-medium text-ink-dim">
         <span>{label}</span>
         {sub && <span aria-hidden="true" style={{ color }}>{sub}</span>}
@@ -271,7 +278,7 @@ function WindComp({ label, value, gust, unit, tag, color, sub }: { label: string
       {gust != null && gust > value + 0.5 && (
         <div className="tnum mt-1 text-[11px] text-ink-dim">G {fmtNum(Math.round(gust), tag)} {unit}</div>
       )}
-    </div>
+    </motion.div>
   );
 }
 
