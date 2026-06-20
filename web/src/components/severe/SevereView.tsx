@@ -72,13 +72,19 @@ export function SevereView() {
 
   if (loading) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 sm:space-y-5">
         <Skeleton className="h-44 rounded-3xl glass" />
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <Skeleton className="h-56 rounded-3xl glass lg:col-span-2" />
+          <Skeleton className="h-56 rounded-3xl glass" />
+        </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-28 rounded-3xl glass" />
           ))}
         </div>
+        <Skeleton className="h-24 rounded-3xl glass" />
+        <Skeleton className="h-28 rounded-3xl glass" />
       </div>
     );
   }
@@ -97,7 +103,7 @@ export function SevereView() {
 
       <SeverityTimeline sv={sv} t={t} tag={tag} />
 
-      <Warnings warnings={warnings} t={t} />
+      <Warnings warnings={warnings} t={t} tag={tag} />
 
       <div className="flex items-start gap-2 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-xs text-ink-soft">
         <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-300/90" aria-hidden="true" />
@@ -120,7 +126,7 @@ function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
       <CardLabel>{t("sev.outlook")}</CardLabel>
       <div className="mt-2 grid grid-cols-1 items-center gap-4 sm:grid-cols-[150px_1fr]">
         <div className="mx-auto sm:mx-0">
-          <Gauge value={o.score} max={100} color={color} size={140} label={String(o.score)} sublabel={t(`sev.tier.${o.tier}`)} name={t("sev.outlook")} />
+          <Gauge value={o.score} max={100} color={color} size={140} label={n0(o.score, tag)} sublabel={t(`sev.tier.${o.tier}`)} name={t("sev.outlook")} />
         </div>
         <div className="min-w-0">
           {/* SPC-style categorical ladder. */}
@@ -314,10 +320,17 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
 
 /* -------------------------------- warnings --------------------------------- */
 
-function Warnings({ warnings, t }: { warnings: WeatherAlert[]; t: T }) {
+function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: string }) {
   return (
     <GlassCard edge="ring">
-      <CardLabel>{t("sev.warnings")}</CardLabel>
+      <div className="flex items-center justify-between">
+        <CardLabel>{t("sev.warnings")}</CardLabel>
+        {warnings.length > 0 && (
+          <span className="tnum rounded-md px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: `${ACCENTS.bad}22`, color: ACCENTS.bad }}>
+            {fmtNum(warnings.length, tag)}
+          </span>
+        )}
+      </div>
       {warnings.length === 0 ? (
         <p className="mt-3 text-sm text-ink-dim">{t("sev.noWarnings")}</p>
       ) : (

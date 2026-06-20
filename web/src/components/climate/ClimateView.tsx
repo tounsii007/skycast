@@ -67,10 +67,23 @@ export function ClimateView() {
     return (
       <div>
         {header}
-        <Skeleton className="h-40 rounded-3xl glass" />
-        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <Skeleton className="h-64 rounded-3xl glass" />
-          <Skeleton className="h-64 rounded-3xl glass" />
+        <div className="space-y-4 sm:space-y-5">
+          <Skeleton className="h-40 rounded-3xl glass" />
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Skeleton className="h-64 rounded-3xl glass" />
+            <Skeleton className="h-64 rounded-3xl glass" />
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <Skeleton key={i} className="h-24 rounded-3xl glass" />
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Skeleton key={i} className="h-[88px] rounded-3xl glass" />
+            ))}
+          </div>
+          <Skeleton className="h-28 rounded-3xl glass" />
         </div>
       </div>
     );
@@ -156,13 +169,13 @@ function AnomalyHero({ c, units, t, tag, monthLabels }: { c: Climate; units: "me
                 <div key={m} className="flex h-full flex-1 flex-col justify-center" title={`${monthLabels[m]} ${v == null ? "—" : (conv(val) >= 0 ? "+" : "") + fmtNum(Math.round(conv(val) * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°"}`}>
                   <div className="flex h-1/2 items-end">
                     {up && v != null && (
-                      <motion.div className="w-full rounded-t-sm" style={{ background: WARM }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: 0.5, delay: m * 0.02 }} />
+                      <motion.div className="w-full rounded-t-sm" style={{ background: WARM }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
                     )}
                   </div>
                   <div className="h-px bg-white/15" />
                   <div className="flex h-1/2 items-start">
                     {!up && v != null && (
-                      <motion.div className="w-full rounded-b-sm" style={{ background: COLD }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: 0.5, delay: m * 0.02 }} />
+                      <motion.div className="w-full rounded-b-sm" style={{ background: COLD }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
                     )}
                   </div>
                 </div>

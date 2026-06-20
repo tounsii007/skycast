@@ -59,11 +59,20 @@ export function FlugwetterView() {
 
   if (loading) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 sm:space-y-5">
         <Skeleton className="h-32 rounded-3xl glass" />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <Skeleton className="h-80 rounded-3xl glass lg:col-span-2" />
-          <Skeleton className="h-80 rounded-3xl glass" />
+          <Skeleton className="h-72 rounded-3xl glass lg:col-span-2" />
+          <Skeleton className="h-72 rounded-3xl glass" />
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-24 rounded-3xl glass" />
+          ))}
+        </div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <Skeleton className="h-64 rounded-3xl glass lg:col-span-2" />
+          <Skeleton className="h-64 rounded-3xl glass" />
         </div>
       </div>
     );
@@ -74,7 +83,7 @@ export function FlugwetterView() {
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      <CategoryBanner fw={fw} t={t} />
+      <CategoryBanner fw={fw} t={t} tag={tag} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Keyed by coordinate so the into-wind runway default re-seeds when the
@@ -126,7 +135,7 @@ type T = (k: string) => string;
 
 /* ------------------------------- the banner ------------------------------- */
 
-function CategoryBanner({ fw, t }: { fw: Flugwetter; t: T }) {
+function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
   const color = categoryColor(fw.category);
   const decode =
     fw.limitedBy === "ceiling"
@@ -136,7 +145,7 @@ function CategoryBanner({ fw, t }: { fw: Flugwetter; t: T }) {
         : fw.limitedBy === "both"
           ? t("fw.byBoth")
           : t("fw.byNone");
-  const ceilTxt = Number.isFinite(fw.ceilingFt) ? `${Math.round(fw.ceilingFt)} ft` : t("fw.unlimited");
+  const ceilTxt = Number.isFinite(fw.ceilingFt) ? `${n0(fw.ceilingFt, tag)} ft` : t("fw.unlimited");
   return (
     <GlassCard edge="spotlight" edgeColor={color} className="overflow-hidden">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -151,7 +160,7 @@ function CategoryBanner({ fw, t }: { fw: Flugwetter; t: T }) {
             <CardLabel>{t("fw.category")}</CardLabel>
             <div className="mt-0.5 text-lg font-semibold text-ink">{decode}</div>
             <div className="tnum text-sm text-ink-dim">
-              {t("fw.ceiling")} {ceilTxt} · {t("m.visibility")} {Math.round(fw.surface.visibilityM / 100) / 10} km
+              {t("fw.ceiling")} {ceilTxt} · {t("m.visibility")} {fmtNum(Math.round(fw.surface.visibilityM / 100) / 10, tag, { maximumFractionDigits: 1 })} km
             </div>
           </div>
         </div>
@@ -340,7 +349,7 @@ function PerfTile({ icon: Icon, color, label, value, caption }: { icon: typeof W
         </span>
         <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
       </div>
-      <div className="tnum mt-2 text-xl font-semibold leading-none text-ink">{value}</div>
+      <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">{value}</div>
       <div className="mt-1 truncate text-[11px] text-ink-dim">{caption}</div>
     </GlassCard>
   );
@@ -358,7 +367,7 @@ function QnhTile({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
         </span>
         <span className="truncate text-[11px] font-medium text-ink-dim">QNH</span>
       </div>
-      <div className="tnum mt-2 flex items-baseline gap-1 text-xl font-semibold leading-none text-ink">
+      <div className="tnum mt-2 flex items-baseline gap-1 text-2xl font-semibold leading-none text-ink">
         <CountUp value={fw.surface.qnhHpa} format={(v) => fmtNum(Math.round(v), tag)} />
         <span className="text-[11px] font-medium text-ink-dim">hPa</span>
         <TrendIcon className="size-4" style={{ color: trendColor }} aria-hidden="true" />
@@ -381,6 +390,16 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
   const hours = fw.hours;
   const labels = hours.map((h) => h.time.slice(11, 16));
   const tickEvery = Math.max(1, Math.ceil(hours.length / 6));
+  if (hours.length === 0) {
+    // Degrade gracefully (like WindsAloft) instead of a header + Segmented over a
+    // blank strip — the HeatStrip/Sparkline both early-return null when empty.
+    return (
+      <GlassCard edge="ring" className="lg:col-span-2">
+        <CardLabel>{t("fw.timeline")}</CardLabel>
+        <p className="mt-4 text-sm text-ink-dim">{t("fw.noLevels")}</p>
+      </GlassCard>
+    );
+  }
   return (
     <GlassCard edge="ring" className="lg:col-span-2">
       <div className="flex items-center justify-between gap-3">

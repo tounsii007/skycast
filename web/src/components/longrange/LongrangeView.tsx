@@ -8,7 +8,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useLongrange } from "@/lib/hooks";
 import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange } from "@/lib/longrange";
-import { fmtNum, fmtTemp, tempColor, toTemp } from "@/lib/units";
+import { fmtNum, fmtTemp, tempColor } from "@/lib/units";
 import { ACCENTS, BRAND } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -28,10 +28,12 @@ export function LongrangeView() {
 
   if (loading) {
     return (
-      <div className="space-y-4">
-        <Skeleton className="h-16 rounded-3xl glass" />
+      <div className="space-y-4 sm:space-y-5">
+        <Skeleton className="h-20 rounded-3xl glass" />
+        <Skeleton className="h-64 rounded-3xl glass" />
         <Skeleton className="h-72 rounded-3xl glass" />
-        <Skeleton className="h-72 rounded-3xl glass" />
+        <Skeleton className="h-44 rounded-3xl glass" />
+        <Skeleton className="h-40 rounded-3xl glass" />
       </div>
     );
   }
@@ -82,7 +84,7 @@ function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
       {lr.cone.length > 0 && (
         <div className="flex items-center gap-2">
           <span className="text-xs text-ink-dim">{t("lr.confidence")}</span>
-          <Gauge value={Math.round(lr.confidence * 100)} max={100} color={color} size={72} thickness={7} label={`${Math.round(lr.confidence * 100)}`} sublabel={t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`)} name={t("lr.confidence")} />
+          <Gauge value={Math.round(lr.confidence * 100)} max={100} color={color} size={72} thickness={7} label={fmtNum(Math.round(lr.confidence * 100), tag)} sublabel={t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`)} name={t("lr.confidence")} />
         </div>
       )}
     </GlassCard>
