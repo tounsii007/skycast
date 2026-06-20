@@ -127,7 +127,7 @@ function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
       <CardLabel>{t("sev.outlook")}</CardLabel>
       <div className="mt-2 grid grid-cols-1 items-center gap-4 sm:grid-cols-[150px_1fr]">
         <div className="mx-auto sm:mx-0">
-          <Gauge value={o.score} max={100} color={color} size={140} label={n0(o.score, tag)} sublabel={t(`sev.tier.${o.tier}`)} name={t("sev.outlook")} />
+          <Gauge value={o.score} max={100} color={color} size={140} label={n0(o.score, tag)} labelNode={<CountUp value={o.score} format={(v) => n0(v, tag)} />} sublabel={t(`sev.tier.${o.tier}`)} name={t("sev.outlook")} />
         </div>
         <div className="min-w-0">
           {/* SPC-style categorical ladder. */}
@@ -300,7 +300,7 @@ function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
                   <span className="truncate text-[11px] font-medium text-ink-dim">{t(`sev.haz.${h.key}`)}</span>
                 </div>
                 <div className="mt-1.5 grid place-items-center">
-                  <Gauge value={na ? 0 : score} max={100} color={color} size={76} thickness={7} label={na ? t("sev.naData") : n0(score, tag)} name={t(`sev.haz.${h.key}`)} />
+                  <Gauge value={na ? 0 : score} max={100} color={color} size={76} thickness={7} label={na ? t("sev.naData") : n0(score, tag)} labelNode={na ? undefined : <CountUp value={score} format={(v) => n0(v, tag)} />} name={t(`sev.haz.${h.key}`)} />
                 </div>
                 <div className="mt-1 truncate text-center text-[10px] font-medium" style={{ color }}>
                   {na ? t("sev.naData") : tierLabel(score)}

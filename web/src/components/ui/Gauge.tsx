@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface Props {
@@ -9,6 +10,9 @@ interface Props {
   size?: number;
   thickness?: number;
   label?: string;
+  /** Optional rich center label (e.g. an animated <CountUp/>). Rendered in
+   *  place of `label` visually; `label` is still used for the aria string. */
+  labelNode?: ReactNode;
   sublabel?: string;
   /** Accessible name for the gauge (e.g. "Fire weather"). Composed with the
    *  value/sublabel into the SVG's aria-label so screen readers get the data. */
@@ -25,6 +29,7 @@ export function Gauge({
   size = 132,
   thickness = 10,
   label,
+  labelNode,
   sublabel,
   name,
 }: Props) {
@@ -99,8 +104,8 @@ export function Gauge({
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
-          {label && (
-            <div className="tnum text-3xl font-semibold leading-none text-ink">{label}</div>
+          {(labelNode ?? label) != null && (
+            <div className="tnum text-3xl font-semibold leading-none text-ink">{labelNode ?? label}</div>
           )}
           {sublabel && (
             <div className="mt-1 text-xs font-medium" style={{ color }}>
