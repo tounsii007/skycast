@@ -398,6 +398,7 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
 /* --------------------------------- records --------------------------------- */
 
 function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const fmtDate = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const tiles: Array<{ key: string; icon: typeof Flame; color: string; rec: ClimateRecord | null; val: string }> = [
     { key: "hist.warmest", icon: Flame, color: WARM, rec: c.warmest, val: c.warmest ? fmtTemp(c.warmest.value, units, true, tag) : "—" },
@@ -410,17 +411,23 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
           gap years 2021..refYear-1 are not pulled), so label it exactly. */}
       <CardLabel>{t("clim.records")} · {c.baseline} + {fmtNum(c.refYear, tag, { useGrouping: false })}</CardLabel>
       <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-        {tiles.map((tile) => {
+        {tiles.map((tile, i) => {
           const Icon = tile.icon;
           return (
-            <div key={tile.key} className="rounded-2xl inset-surface p-3">
+            <motion.div
+              key={tile.key}
+              className="rounded-2xl inset-surface p-3"
+              initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: reduce ? 0 : i * 0.07, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+            >
               <div className="flex items-center gap-1.5">
                 <Icon className="size-3.5 shrink-0" style={{ color: tile.color }} aria-hidden="true" />
                 <span className="truncate text-[11px] font-medium text-ink-dim">{t(tile.key)}</span>
               </div>
               <div className="tnum mt-1 text-lg font-semibold text-ink">{tile.val}</div>
               <div className="truncate text-[10px] text-ink-dim">{tile.rec ? fmtDate(tile.rec.date) : "—"}</div>
-            </div>
+            </motion.div>
           );
         })}
       </div>
