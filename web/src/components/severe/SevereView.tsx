@@ -404,9 +404,15 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
       <div className="flex items-center justify-between">
         <CardLabel>{t("sev.warnings")}</CardLabel>
         {warnings.length > 0 && (
-          <span className="tnum rounded-md px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: `${ACCENTS.bad}22`, color: ACCENTS.bad }}>
+          <motion.span
+            className="tnum rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
+            style={{ background: `${ACCENTS.bad}22`, color: ACCENTS.bad }}
+            initial={reduce ? false : { scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 500, damping: 24 }}
+          >
             {fmtNum(warnings.length, tag)}
-          </span>
+          </motion.span>
         )}
       </div>
       {warnings.length === 0 ? (
