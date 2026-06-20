@@ -414,7 +414,22 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
                 <div className="tnum mt-1.5 text-xl font-semibold leading-none text-ink">
                   <CountUp value={it.year} format={(v) => fmtNum(Math.round(v), tag)} />
                 </div>
-                <div className="tnum mt-0.5 truncate text-[10px]" style={{ color: Math.abs(delta) >= 1 ? (delta > 0 ? WARM : COLD) : "var(--color-ink-dim,#94a8d6)" }}>
+                {(() => {
+                  const maxv = Math.max(it.year, it.normal, 1);
+                  return (
+                    <div className="relative mt-1.5 h-1.5 overflow-hidden rounded-full" style={{ background: "rgba(148,168,214,0.16)" }}>
+                      <motion.div
+                        className="h-full origin-left rounded-full"
+                        style={{ background: it.color }}
+                        initial={reduce ? false : { scaleX: 0 }}
+                        animate={{ scaleX: it.year / maxv }}
+                        transition={{ duration: 0.6, delay: reduce ? 0 : i * 0.05 + 0.12, ease: [0.2, 0.8, 0.2, 1] }}
+                      />
+                      <span className="absolute top-1/2 h-2.5 w-px -translate-y-1/2 bg-ink/60" style={{ left: `${(it.normal / maxv) * 100}%` }} aria-hidden="true" />
+                    </div>
+                  );
+                })()}
+                <div className="tnum mt-1 truncate text-[10px]" style={{ color: Math.abs(delta) >= 1 ? (delta > 0 ? WARM : COLD) : "var(--color-ink-dim,#94a8d6)" }}>
                   {t("clim.normalShort")} {fmtNum(it.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
                 </div>
               </GlassCard>
