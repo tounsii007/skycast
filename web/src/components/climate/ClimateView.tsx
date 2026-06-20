@@ -351,6 +351,23 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
                 <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">
                   <CountUp value={r.year} format={(v) => fmtNum(Math.round(v), tag)} />
                 </div>
+                {/* Year vs. normal at a glance: the colored fill is this year, the
+                    tick is the 1991-2020 normal — so over/under reads instantly. */}
+                {(() => {
+                  const maxv = Math.max(r.year, r.normal, 1);
+                  return (
+                    <div className="relative mt-2 h-1.5 overflow-hidden rounded-full" style={{ background: "rgba(148,168,214,0.16)" }}>
+                      <motion.div
+                        className="h-full origin-left rounded-full"
+                        style={{ background: r.color }}
+                        initial={reduce ? false : { scaleX: 0 }}
+                        animate={{ scaleX: r.year / maxv }}
+                        transition={{ duration: 0.6, delay: reduce ? 0 : i * 0.06 + 0.12, ease: [0.2, 0.8, 0.2, 1] }}
+                      />
+                      <span className="absolute top-1/2 h-2.5 w-px -translate-y-1/2 bg-ink/60" style={{ left: `${(r.normal / maxv) * 100}%` }} aria-hidden="true" />
+                    </div>
+                  );
+                })()}
                 <div className="tnum mt-1 truncate text-[11px] text-ink-dim">
                   {t("clim.normalShort")} {fmtNum(r.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
                 </div>
