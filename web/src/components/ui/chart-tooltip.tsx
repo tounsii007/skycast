@@ -17,6 +17,11 @@ export interface TipContent {
   value: string;
   /** A qualitative descriptor / context line (category, intensity, vs-normal). */
   sub?: string;
+  /** A first-class context line — typically a signed delta-vs-normal/average —
+   *  rendered as a tone-tinted pill below the sub (e.g. "+1.4° vs Ø"). */
+  delta?: string;
+  /** Colour for the delta pill (defaults to the accent). */
+  deltaColor?: string;
   /** Accent colour for the swatch + value (defaults to the series colour). */
   accent?: string;
 }
@@ -40,13 +45,25 @@ export function TooltipCard({ content }: { content: TipContent }) {
           <span className="text-[10px] font-medium tabular-nums leading-none text-ink-dim">{content.label}</span>
         </div>
       )}
-      <div
-        className="tnum mt-0.5 text-[13px] font-semibold leading-tight"
-        style={accent ? { color: accent } : undefined}
-      >
-        {content.value}
+      <div className="mt-0.5 flex items-center gap-1.5">
+        {/* When there is no header, the accent swatch rides next to the value so
+            it is never dropped (headerless tooltips still get the colour cue). */}
+        {accent && (content.label == null || content.label === "") && (
+          <span className="size-1.5 shrink-0 rounded-full" style={{ background: accent, boxShadow: `0 0 6px ${accent}` }} />
+        )}
+        <span className="tnum text-[13px] font-semibold leading-tight" style={accent ? { color: accent } : undefined}>
+          {content.value}
+        </span>
       </div>
       {content.sub && <div className="mt-0.5 text-[10px] font-medium leading-tight text-ink-soft">{content.sub}</div>}
+      {content.delta && (
+        <div
+          className="tnum mt-1 inline-block rounded px-1 py-px text-[9px] font-semibold leading-none"
+          style={{ background: `${content.deltaColor ?? accent ?? "#94a8d6"}22`, color: content.deltaColor ?? accent }}
+        >
+          {content.delta}
+        </div>
+      )}
     </div>
   );
 }

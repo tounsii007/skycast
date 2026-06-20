@@ -242,6 +242,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
 function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[]; monthLong: string[] }) {
   const temps = c.monthlyTempNormal.map((v) => v ?? 0);
   const precip = c.monthlyPrecipNormal.map((v) => v ?? 0);
+  const meanTemp = temps.reduce((s, v) => s + v, 0) / (temps.length || 1);
   // Mount-gated so server and client agree (no hydration flash at a month edge);
   // marks where "now" sits in the climatological year over the temp strip.
   const [nowMonth, setNowMonth] = useState<number | null>(null);
@@ -264,12 +265,17 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
             tickEvery={1}
             tickLabel={(i) => monthLabels[i]}
             formatValue={(v) => fmtTemp(v, units, true, tag)}
-            tip={(i) => ({
-              label: monthLong[i],
-              value: fmtTemp(temps[i], units, true, tag),
-              sub: `${fmtNum(Math.round(precip[i]), tag)} mm`,
-              accent: tempColor(temps[i]),
-            })}
+            tip={(i) => {
+              const dd = (units === "imperial" ? 1.8 : 1) * (temps[i] - meanTemp);
+              return {
+                label: monthLong[i],
+                value: fmtTemp(temps[i], units, true, tag),
+                sub: `${fmtNum(Math.round(precip[i]), tag)} mm`,
+                delta: `${dd >= 0 ? "+" : ""}${fmtNum(Math.round(dd * 10) / 10, tag, { maximumFractionDigits: 1 })}° vs Ø`,
+                deltaColor: dd >= 0 ? WARM : COLD,
+                accent: tempColor(temps[i]),
+              };
+            }}
             ariaLabel={`${t("clim.normals")} · ${t("hist.temperature")}`}
           />
           {nowLeft && (
@@ -355,7 +361,8 @@ function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial";
                 return {
                   label: fmtNum(tr.annualMeans[i].year, tag, { useGrouping: false }),
                   value: `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })}°`,
-                  sub: `${d >= 0 ? "+" : ""}${fmtNum(Math.round(d * 10) / 10, tag, { maximumFractionDigits: 1 })}° · Ø`,
+                  delta: `${d >= 0 ? "+" : ""}${fmtNum(Math.round(d * 10) / 10, tag, { maximumFractionDigits: 1 })}° vs Ø`,
+                  deltaColor: d >= 0 ? WARM : COLD,
                   accent: d >= 0 ? WARM : COLD,
                 };
               }}

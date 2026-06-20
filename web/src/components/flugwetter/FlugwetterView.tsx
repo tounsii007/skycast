@@ -486,7 +486,7 @@ function QnhTile({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             formatValue={(v) => `${fmtNum(Math.round(v), tag)} hPa`}
             tip={(i) => ({
               value: `${fmtNum(Math.round(fw.pressureSeriesHpa[i]), tag)} hPa`,
-              sub: i === fw.pressureSeriesHpa.length - 1 ? trendWord : undefined,
+              sub: trendWord,
               accent: trendColor,
             })}
           />
