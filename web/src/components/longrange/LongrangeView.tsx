@@ -407,9 +407,9 @@ function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: P
             key={ai.loading ? "__thinking" : shown}
             className="text-sm leading-relaxed text-ink-soft"
             initial={reduce ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: ai.loading ? 0.6 : 1, y: 0 }}
+            animate={ai.loading && !reduce ? { opacity: [0.4, 0.85, 0.4], y: 0 } : { opacity: ai.loading ? 0.6 : 1, y: 0 }}
             exit={reduce ? undefined : { opacity: 0, y: -4 }}
-            transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+            transition={ai.loading && !reduce ? { opacity: { repeat: Infinity, duration: 1.4, ease: "easeInOut" }, y: { duration: 0.35 } } : { duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
           >
             {ai.loading ? `${t("lr.aiThinking")}…` : shown}
           </motion.p>
