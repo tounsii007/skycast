@@ -283,8 +283,8 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
                 content={{
                   label: fmtDay(cone[hover].date),
                   value: `${n0(conv(cone[hover].p50), tag)}°`,
-                  sub: `${n0(conv(cone[hover].p10), tag)}–${n0(conv(cone[hover].p90), tag)}° · ⌀ ${n0(conv(cone[hover].p90) - conv(cone[hover].p10), tag)} K`,
-                  accent: BRAND,
+                  sub: `${n0(conv(cone[hover].p10), tag)}–${n0(conv(cone[hover].p90), tag)}° · ${t("lr.spread")} ${n0(cone[hover].p90 - cone[hover].p10, tag)} K`,
+                  accent: tempColor(cone[hover].p50),
                 }}
               />
             </motion.div>
@@ -330,11 +330,16 @@ function PrecipProb({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "i
           tickLabel={(i) => times[i] ?? ""}
           formatValue={(v) => `${n0(v, tag)}%`}
           tip={(i) => {
-            const p50 = lr.cone[i]?.p50;
+            // Cross-reference the deterministic median temp ONLY within the skill
+            // horizon — beyond it the cone p50 collapses toward 0 and would read as
+            // a bogus "0°". Past the horizon, show the day index context instead.
+            const day = lr.cone[i];
+            const inSkill = day != null && !day.beyondSkill;
+            const p50 = inSkill ? (units === "imperial" ? day.p50 * 1.8 + 32 : day.p50) : null;
             return {
               label: times[i],
               value: `${n0(lr.precipProb[i], tag)} %`,
-              sub: p50 != null ? `${t("lr.cone")} ${fmtNum(Math.round(units === "imperial" ? p50 * 1.8 + 32 : p50), tag)}°` : undefined,
+              sub: p50 != null ? `${t("lr.cone")} ${fmtNum(Math.round(p50), tag)}°` : (day?.beyondSkill ? t("lr.ensemble") : undefined),
               accent: precipColor(lr.precipProb[i]),
             };
           }}
