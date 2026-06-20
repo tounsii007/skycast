@@ -263,11 +263,18 @@ function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
             return <line key={a} x1={60 + 48 * Math.sin(r)} y1={60 - 48 * Math.cos(r)} x2={60 + 54 * Math.sin(r)} y2={60 - 54 * Math.cos(r)} stroke="rgba(148,168,214,0.3)" strokeWidth={1} />;
           })}
           {!indeterminate && (
-            <g transform={`rotate(${bearingDeg} 60 60)`}>
+            // Snaps in on mount, then rotates smoothly to the new steering bearing
+            // whenever the storm motion updates (no teleporting needle).
+            <motion.g
+              initial={false}
+              animate={{ rotate: bearingDeg }}
+              transition={reduce ? { duration: 0 } : { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+              style={{ transformBox: "view-box", transformOrigin: "center" }}
+            >
               {/* the storm-motion vector draws in (shaft sweeps, head pops). */}
               <motion.line x1={60} y1={88} x2={60} y2={32} stroke={ACCENTS.info} strokeWidth={3} strokeLinecap="round" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} />
               <motion.path d="M60,26 l-6,11 l12,0 z" fill={ACCENTS.info} style={{ transformOrigin: "60px 30px" }} initial={reduce ? false : { opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: reduce ? 0 : 0.5, duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }} />
-            </g>
+            </motion.g>
           )}
         </svg>
         <div className="text-center">
