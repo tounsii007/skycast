@@ -503,6 +503,12 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                 tickEvery={tickEvery}
                 tickLabel={(i) => labels[i]}
                 formatValue={(v) => (["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[])[Math.round(v)]}
+                tip={(i) => ({
+                  label: labels[i],
+                  value: hours[i].category,
+                  sub: `${n0(hours[i].ceilingFt, tag)} ft · ${fmtNum(Math.round(hours[i].visibilitySm * 10) / 10, tag, { maximumFractionDigits: 1 })} SM`,
+                  accent: categoryColor(hours[i].category),
+                })}
               />
             ) : metric === "ceil" ? (
               <Sparkline
@@ -514,6 +520,12 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                 zeroBaseline
                 band={{ from: 0, to: 1000, color: ACCENTS.bad }}
                 formatValue={(v) => `${n0(v, tag)} ft`}
+                tip={(i) => ({
+                  label: labels[i],
+                  value: `${n0(Math.min(hours[i].ceilingFt, 12000), tag)} ft`,
+                  sub: `${hours[i].category}${hours[i].ceilingFt < 1000 ? ` · ${t("fw.byCeiling")}` : ""}`,
+                  accent: categoryColor(hours[i].category),
+                })}
               />
             ) : (
               <Sparkline
@@ -525,6 +537,12 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                 zeroBaseline
                 band={{ from: 0, to: 3, color: ACCENTS.bad }}
                 formatValue={(v) => `${Math.round(v * 10) / 10} SM`}
+                tip={(i) => ({
+                  label: labels[i],
+                  value: `${fmtNum(Math.round(hours[i].visibilitySm * 10) / 10, tag, { maximumFractionDigits: 1 })} SM`,
+                  sub: `${hours[i].category}${hours[i].visibilitySm < 3 ? ` · ${t("fw.byVis")}` : ""}`,
+                  accent: categoryColor(hours[i].category),
+                })}
               />
             )}
           </motion.div>
