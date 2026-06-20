@@ -396,11 +396,26 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
           return (
             <motion.div
               key={r.key}
+              className="group relative rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-white/30"
               initial={reduce ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: reduce ? 0 : i * 0.06, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
               whileHover={reduce ? undefined : { y: -3 }}
+              tabIndex={0}
+              aria-label={`${t(`clim.${r.key}`)}: ${fmtNum(Math.round(r.year), tag)} · ${t("clim.normalShort")} ${fmtNum(r.normal, tag)}`}
             >
+              <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
+                <TooltipCard
+                  content={{
+                    label: t(`clim.${r.key}`),
+                    value: fmtNum(Math.round(r.year), tag),
+                    sub: `${t("clim.normalShort")} ${fmtNum(r.normal, tag)}`,
+                    delta: `${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)} vs Ø`,
+                    deltaColor: r.color,
+                    accent: r.color,
+                  }}
+                />
+              </div>
               <GlassCard padded={false} className="p-3.5">
                 <div className="flex items-center gap-2">
                   <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${r.color}1f`, color: r.color }}>
@@ -461,11 +476,26 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
           return (
             <motion.div
               key={it.key}
+              className="group relative rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-white/30"
               initial={reduce ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: reduce ? 0 : i * 0.05, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
               whileHover={reduce ? undefined : { y: -3 }}
+              tabIndex={0}
+              aria-label={`${t(`clim.${it.key}`)}: ${fmtNum(Math.round(it.year), tag)} · ${t("clim.normalShort")} ${fmtNum(it.normal, tag)}`}
             >
+              <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
+                <TooltipCard
+                  content={{
+                    label: t(`clim.${it.key}`),
+                    value: `${fmtNum(Math.round(it.year), tag)} d`,
+                    sub: `${t("clim.normalShort")} ${fmtNum(it.normal, tag)} d`,
+                    delta: `${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)} vs Ø`,
+                    deltaColor: Math.abs(delta) >= 1 ? (delta > 0 ? WARM : COLD) : undefined,
+                    accent: it.color,
+                  }}
+                />
+              </div>
               <GlassCard padded={false} className="p-3.5">
                 <div className="flex items-center gap-1.5">
                   <Icon className="size-3.5 shrink-0" style={{ color: it.color }} aria-hidden="true" />
@@ -522,11 +552,18 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
           return (
             <motion.div
               key={tile.key}
-              className="rounded-2xl inset-surface p-3"
+              className="group relative rounded-2xl inset-surface p-3 outline-none focus-visible:ring-2 focus-visible:ring-white/30"
               initial={reduce ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: reduce ? 0 : i * 0.07, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+              tabIndex={tile.rec ? 0 : undefined}
+              aria-label={tile.rec ? `${t(tile.key)}: ${tile.fmt(tile.rec.value)} · ${fmtDate(tile.rec.date)}` : undefined}
             >
+              {tile.rec && (
+                <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
+                  <TooltipCard content={{ label: t(tile.key), value: tile.fmt(tile.rec.value), sub: fmtDate(tile.rec.date), accent: tile.color }} />
+                </div>
+              )}
               <div className="flex items-center gap-1.5">
                 <Icon className="size-3.5 shrink-0" style={{ color: tile.color }} aria-hidden="true" />
                 <span className="truncate text-[11px] font-medium text-ink-dim">{t(tile.key)}</span>
