@@ -294,7 +294,10 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
 /* --------------------------- ensemble precip prob -------------------------- */
 
 function PrecipProb({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
-  const times = lr.cone.map((c) => c.date.slice(5)); // MM-DD
+  // Localized day + short month (e.g. "20. Juni" / "Jun 20") instead of a raw
+  // MM-DD ISO slice, so the axis reads correctly in every locale.
+  const fmtMd = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const times = lr.cone.map((c) => fmtMd(c.date));
   return (
     <GlassCard edge="breathe">
       <CardLabel>{t("lr.precipProb")}</CardLabel>
