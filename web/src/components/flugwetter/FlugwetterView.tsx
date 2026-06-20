@@ -356,12 +356,18 @@ function AloftRow({ lvl, t, tag, index }: { lvl: AloftLevel; t: T; tag: string; 
         <div className="tnum text-xs font-semibold text-ink">{lvl.hPa}</div>
         <div className="tnum text-[10px] text-ink-dim">{n0(lvl.altitudeFt, tag)} ft</div>
       </div>
-      {/* wind arrow pointing the way the wind blows */}
+      {/* wind arrow pointing the way the wind blows — rotates smoothly to the
+          level's direction (no snap when the data updates) */}
       <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true">
-        <g transform={`rotate(${(lvl.windDir + 180) % 360} 12 12)`}>
+        <motion.g
+          initial={false}
+          animate={{ rotate: (lvl.windDir + 180) % 360 }}
+          transition={reduce ? { duration: 0 } : { duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+          style={{ transformBox: "view-box", transformOrigin: "center" }}
+        >
           <line x1={12} y1={3} x2={12} y2={20} stroke={col} strokeWidth={2} strokeLinecap="round" />
           <path d="M12,21 l-3.5,-6 l7,0 z" fill={col} />
-        </g>
+        </motion.g>
       </svg>
       <div className="tnum text-sm" style={{ color: col }}>
         <span className="font-semibold">{n0(lvl.windKt, tag)}</span> <span className="text-[11px] text-ink-dim">kt {compass(lvl.windDir)}</span>
