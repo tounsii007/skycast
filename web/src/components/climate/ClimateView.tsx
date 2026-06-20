@@ -306,6 +306,7 @@ function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial";
 /* -------------------------------- degree days ------------------------------ */
 
 function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const rows: Array<{ key: string; icon: typeof Flame; color: string; year: number; normal: number }> = [
     { key: "hdd", icon: Flame, color: ACCENTS.warn, year: c.degreeDaysYear.hdd, normal: c.degreeDaysNormal.hdd },
     { key: "cdd", icon: Sun, color: ACCENTS.info, year: c.degreeDaysYear.cdd, normal: c.degreeDaysNormal.cdd },
@@ -315,24 +316,32 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
     <div>
       <CardLabel as="h2" className="mb-3 text-[11px]">{t("clim.degreeDays")}</CardLabel>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {rows.map((r) => {
+        {rows.map((r, i) => {
           const Icon = r.icon;
           const delta = r.year - r.normal;
           return (
-            <GlassCard key={r.key} padded={false} className="p-3.5">
-              <div className="flex items-center gap-2">
-                <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${r.color}1f`, color: r.color }}>
-                  <Icon className="size-4" aria-hidden="true" />
-                </span>
-                <span className="truncate text-[11px] font-medium text-ink-dim">{t(`clim.${r.key}`)}</span>
-              </div>
-              <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">
-                <CountUp value={r.year} format={(v) => fmtNum(Math.round(v), tag)} />
-              </div>
-              <div className="tnum mt-1 truncate text-[11px] text-ink-dim">
-                {t("clim.normalShort")} {fmtNum(r.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
-              </div>
-            </GlassCard>
+            <motion.div
+              key={r.key}
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: reduce ? 0 : i * 0.06, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+              whileHover={reduce ? undefined : { y: -3 }}
+            >
+              <GlassCard padded={false} className="p-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${r.color}1f`, color: r.color }}>
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className="truncate text-[11px] font-medium text-ink-dim">{t(`clim.${r.key}`)}</span>
+                </div>
+                <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">
+                  <CountUp value={r.year} format={(v) => fmtNum(Math.round(v), tag)} />
+                </div>
+                <div className="tnum mt-1 truncate text-[11px] text-ink-dim">
+                  {t("clim.normalShort")} {fmtNum(r.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
+                </div>
+              </GlassCard>
+            </motion.div>
           );
         })}
       </div>
@@ -343,6 +352,7 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
 /* ------------------------------- threshold days ---------------------------- */
 
 function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const items: Array<{ key: string; icon: typeof Flame; color: string; year: number; normal: number }> = [
     { key: "frost", icon: Snowflake, color: COLD, year: c.thresholdYear.frost, normal: c.thresholdNormal.frost },
     { key: "ice", icon: Snowflake, color: ACCENTS.info, year: c.thresholdYear.ice, normal: c.thresholdNormal.ice },
@@ -354,22 +364,30 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
     <div>
       <CardLabel as="h2" className="mb-3 text-[11px]">{t("clim.thresholdDays")}</CardLabel>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {items.map((it) => {
+        {items.map((it, i) => {
           const Icon = it.icon;
           const delta = it.year - it.normal;
           return (
-            <GlassCard key={it.key} padded={false} className="p-3.5">
-              <div className="flex items-center gap-1.5">
-                <Icon className="size-3.5 shrink-0" style={{ color: it.color }} aria-hidden="true" />
-                <span className="truncate text-[11px] font-medium text-ink-dim">{t(`clim.${it.key}`)}</span>
-              </div>
-              <div className="tnum mt-1.5 text-xl font-semibold leading-none text-ink">
-                <CountUp value={it.year} format={(v) => fmtNum(Math.round(v), tag)} />
-              </div>
-              <div className="tnum mt-0.5 truncate text-[10px]" style={{ color: Math.abs(delta) >= 1 ? (delta > 0 ? WARM : COLD) : "var(--color-ink-dim,#94a8d6)" }}>
-                {t("clim.normalShort")} {fmtNum(it.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
-              </div>
-            </GlassCard>
+            <motion.div
+              key={it.key}
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: reduce ? 0 : i * 0.05, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+              whileHover={reduce ? undefined : { y: -3 }}
+            >
+              <GlassCard padded={false} className="p-3.5">
+                <div className="flex items-center gap-1.5">
+                  <Icon className="size-3.5 shrink-0" style={{ color: it.color }} aria-hidden="true" />
+                  <span className="truncate text-[11px] font-medium text-ink-dim">{t(`clim.${it.key}`)}</span>
+                </div>
+                <div className="tnum mt-1.5 text-xl font-semibold leading-none text-ink">
+                  <CountUp value={it.year} format={(v) => fmtNum(Math.round(v), tag)} />
+                </div>
+                <div className="tnum mt-0.5 truncate text-[10px]" style={{ color: Math.abs(delta) >= 1 ? (delta > 0 ? WARM : COLD) : "var(--color-ink-dim,#94a8d6)" }}>
+                  {t("clim.normalShort")} {fmtNum(it.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
+                </div>
+              </GlassCard>
+            </motion.div>
           );
         })}
       </div>
