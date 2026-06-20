@@ -332,14 +332,14 @@ function PrecipProb({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "i
           tip={(i) => {
             // Cross-reference the deterministic median temp ONLY within the skill
             // horizon — beyond it the cone p50 collapses toward 0 and would read as
-            // a bogus "0°". Past the horizon, show the day index context instead.
+            // a bogus "0°". Past the horizon, show the ensemble descriptor instead.
             const day = lr.cone[i];
-            const inSkill = day != null && !day.beyondSkill;
-            const p50 = inSkill ? (units === "imperial" ? day.p50 * 1.8 + 32 : day.p50) : null;
+            const beyondSkill = i >= lr.skillHorizonDay;
+            const p50 = day != null && !beyondSkill ? (units === "imperial" ? day.p50 * 1.8 + 32 : day.p50) : null;
             return {
               label: times[i],
               value: `${n0(lr.precipProb[i], tag)} %`,
-              sub: p50 != null ? `${t("lr.cone")} ${fmtNum(Math.round(p50), tag)}°` : (day?.beyondSkill ? t("lr.ensemble") : undefined),
+              sub: p50 != null ? `${t("lr.cone")} ${fmtNum(Math.round(p50), tag)}°` : (beyondSkill ? t("lr.ensemble") : undefined),
               accent: precipColor(lr.precipProb[i]),
             };
           }}
