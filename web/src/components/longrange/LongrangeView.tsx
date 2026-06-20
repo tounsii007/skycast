@@ -308,6 +308,7 @@ interface PlaceLike {
 }
 
 function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: PlaceLike; units: "metric" | "imperial"; t: T; tag: string; code: string }) {
+  const reduce = useReducedMotion();
   const [ai, setAi] = useState<{ loading: boolean; text: string | null; failed: boolean }>({ loading: false, text: null, failed: false });
   // Abort an in-flight copilot request when this card unmounts (e.g. the keyed
   // remount on a place change) so a stale response can't land on the new place.
@@ -378,7 +379,20 @@ function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: P
           {isAi ? t("lr.aiTag") : t("lr.ruleTag")}
         </span>
       </div>
-      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{ai.loading ? `${t("lr.aiThinking")}…` : shown}</p>
+      <div className="mt-2 min-h-[2.5rem]">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.p
+            key={ai.loading ? "__thinking" : shown}
+            className="text-sm leading-relaxed text-ink-soft"
+            initial={reduce ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: ai.loading ? 0.6 : 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            {ai.loading ? `${t("lr.aiThinking")}…` : shown}
+          </motion.p>
+        </AnimatePresence>
+      </div>
       {ai.failed && <p className="mt-1 text-[11px] text-ink-dim">{t("lr.aiUnavailable")}</p>}
       <button
         onClick={refine}
