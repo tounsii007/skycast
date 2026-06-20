@@ -34,6 +34,7 @@ import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { HeatStrip } from "@/components/ui/HeatStrip";
+import { TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
 import { CountUp } from "@/components/ui/CountUp";
 import { Segmented } from "@/components/ui/Segmented";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -355,13 +356,43 @@ function WindsAloft({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
 function AloftRow({ lvl, t, tag, index }: { lvl: AloftLevel; t: T; tag: string; index: number }) {
   const col = windColor(lvl.windKt);
   const reduce = useReducedMotion();
+  const [hover, setHover] = useState(false);
+  const icingWord = lvl.icing === "likely" ? t("fw.iceLikely") : lvl.icing === "possible" ? t("fw.icePossible") : "";
+  const tempStr = `${Math.round(lvl.tempC) > 0 ? "+" : ""}${n0(lvl.tempC, tag)}°`;
   return (
     <motion.div
-      className="grid grid-cols-[44px_28px_1fr_auto] items-center gap-2 rounded-xl px-2 py-1.5 transition hover:bg-white/[0.03]"
+      className="relative grid grid-cols-[44px_28px_1fr_auto] items-center gap-2 rounded-xl px-2 py-1.5 outline-none transition hover:bg-white/[0.03] focus-visible:bg-white/[0.05] focus-visible:ring-1 focus-visible:ring-white/30"
       initial={reduce ? false : { opacity: 0, x: -8 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.35, delay: reduce ? 0 : index * 0.05, ease: [0.2, 0.8, 0.2, 1] }}
+      tabIndex={0}
+      role="group"
+      aria-label={`${lvl.hPa} hPa · ${n0(lvl.altitudeFt, tag)} ft · ${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir)} · ${tempStr}${icingWord ? ` · ${icingWord}` : ""}`}
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
+      onFocus={() => setHover(true)}
+      onBlur={() => setHover(false)}
     >
+      <AnimatePresence>
+        {hover && (
+          <motion.div
+            className={`${TOOLTIP_BOX} -top-1 left-3 -translate-y-full`}
+            initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            <TooltipCard
+              content={{
+                label: `${lvl.hPa} hPa · ${n0(lvl.altitudeFt, tag)} ft`,
+                value: `${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir)}`,
+                sub: `${tempStr}${icingWord ? ` · ${icingWord}` : ""}`,
+                accent: col,
+              }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
       <div className="min-w-0">
         <div className="tnum text-xs font-semibold text-ink">{lvl.hPa}</div>
         <div className="tnum text-[10px] text-ink-dim">{n0(lvl.altitudeFt, tag)} ft</div>
@@ -388,7 +419,7 @@ function AloftRow({ lvl, t, tag, index }: { lvl: AloftLevel; t: T; tag: string; 
           <span
             className="rounded-md px-1.5 py-0.5 text-[9px] font-semibold"
             style={{ background: `${lvl.icing === "likely" ? ACCENTS.bad : ACCENTS.warn}22`, color: lvl.icing === "likely" ? ACCENTS.bad : ACCENTS.warn }}
-            title={t("fw.icing")}
+            aria-hidden="true"
           >
             {lvl.icing === "likely" ? t("fw.iceLikely") : t("fw.icePossible")}
           </span>
@@ -519,12 +550,18 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                 tickEvery={tickEvery}
                 tickLabel={(i) => labels[i]}
                 formatValue={(v) => (["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[])[Math.round(v)]}
-                tip={(i) => ({
-                  label: labels[i],
-                  value: hours[i].category,
-                  sub: `${n0(hours[i].ceilingFt, tag)} ft · ${fmtNum(Math.round(hours[i].visibilitySm * 10) / 10, tag, { maximumFractionDigits: 1 })} SM`,
-                  accent: categoryColor(hours[i].category),
-                })}
+                tip={(i) => {
+                  const h = hours[i];
+                  const ceilLim = h.ceilingFt < 3000;
+                  const visLim = h.visibilitySm < 5;
+                  const lim = h.category === "VFR" ? "" : ceilLim && visLim ? t("fw.byBoth") : ceilLim ? t("fw.byCeiling") : visLim ? t("fw.byVis") : "";
+                  return {
+                    label: labels[i],
+                    value: h.category,
+                    sub: `${n0(h.ceilingFt, tag)} ft · ${fmtNum(Math.round(h.visibilitySm * 10) / 10, tag, { maximumFractionDigits: 1 })} SM${lim ? ` · ${lim}` : ""}`,
+                    accent: categoryColor(h.category),
+                  };
+                }}
                 ariaLabel={`${t("fw.timeline")} · ${t("fw.category")}`}
               />
             ) : metric === "ceil" ? (
