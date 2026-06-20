@@ -13,6 +13,7 @@ import { ACCENTS, BRAND } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
+import { CountUp } from "@/components/ui/CountUp";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -84,7 +85,7 @@ function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
       {lr.cone.length > 0 && (
         <div className="flex items-center gap-2">
           <span className="text-xs text-ink-dim">{t("lr.confidence")}</span>
-          <Gauge value={Math.round(lr.confidence * 100)} max={100} color={color} size={72} thickness={7} label={fmtNum(Math.round(lr.confidence * 100), tag)} sublabel={t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`)} name={t("lr.confidence")} />
+          <Gauge value={Math.round(lr.confidence * 100)} max={100} color={color} size={72} thickness={7} label={fmtNum(Math.round(lr.confidence * 100), tag)} labelNode={<CountUp value={Math.round(lr.confidence * 100)} format={(v) => fmtNum(Math.round(v), tag)} />} sublabel={t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`)} name={t("lr.confidence")} />
         </div>
       )}
     </GlassCard>
