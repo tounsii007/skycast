@@ -130,7 +130,14 @@ export function FlugwetterView() {
             label={t("fw.freezingLevel")}
             value={<CountUp value={fw.freezingLevelFt} format={(v) => `${n0(v, tag)} ft`} />}
             caption={`0 °C`}
-            tip={{ label: t("fw.freezingLevel"), value: `${n0(fw.freezingLevelFt, tag)} ft`, sub: "0 °C", accent: ACCENTS.cold }}
+            tip={{
+              label: t("fw.freezingLevel"),
+              value: `${n0(fw.freezingLevelFt, tag)} ft`,
+              sub: "0 °C",
+              delta: `${fw.freezingLevelFt - fw.elevationFt >= 0 ? "+" : ""}${n0(fw.freezingLevelFt - fw.elevationFt, tag)} ft · ${t("fw.fieldElev")}`,
+              deltaColor: ACCENTS.cold,
+              accent: ACCENTS.cold,
+            }}
           />
         </motion.div>
         <motion.div variants={tileVariant}>
@@ -299,6 +306,8 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
               label: tail ? t("fw.tailwind") : t("fw.headwind"),
               value: `${n0(Math.abs(hw), tag)} kt`,
               sub: `${t("m.wind")} ${n0(windKt, tag)} kt ${compass(windDir)}`,
+              delta: Math.abs(headwindKt(gustKt, windDir, heading)) > Math.abs(hw) + 0.5 ? `G ${n0(Math.abs(headwindKt(gustKt, windDir, heading)), tag)} kt` : undefined,
+              deltaColor: tail ? ACCENTS.bad : ACCENTS.good,
               accent: tail ? ACCENTS.bad : ACCENTS.good,
             }}
           />
@@ -545,11 +554,18 @@ function QnhTile({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             interactive
             ariaLabel="QNH · hPa"
             formatValue={(v) => `${fmtNum(Math.round(v), tag)} hPa`}
-            tip={(i) => ({
-              value: `${fmtNum(Math.round(fw.pressureSeriesHpa[i]), tag)} hPa`,
-              sub: trendWord,
-              accent: trendColor,
-            })}
+            tip={(i) => {
+              const n = fw.pressureSeriesHpa.length;
+              const dHpa = fw.pressureSeriesHpa[i] - fw.pressureSeriesHpa[0];
+              return {
+                label: `${i - (n - 1)} h`,
+                value: `${fmtNum(Math.round(fw.pressureSeriesHpa[i]), tag)} hPa`,
+                sub: trendWord,
+                delta: i > 0 ? `${dHpa >= 0 ? "+" : ""}${fmtNum(Math.round(dHpa * 10) / 10, tag, { maximumFractionDigits: 1 })} hPa` : undefined,
+                deltaColor: trendColor,
+                accent: trendColor,
+              };
+            }}
           />
         </div>
       ) : (
@@ -615,11 +631,15 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                   const h = hours[i];
                   const ceilLim = h.ceilingFt < 3000;
                   const visLim = h.visibilitySm < 5;
-                  const lim = h.category === "VFR" ? "" : ceilLim && visLim ? t("fw.byBoth") : ceilLim ? t("fw.byCeiling") : visLim ? t("fw.byVis") : "";
+                  // Always decode the 4-letter code into a human phrase (VFR →
+                  // fw.byNone "Clear — VFR"), reusing the banner's 30-locale keys.
+                  const lim = ceilLim && visLim ? t("fw.byBoth") : ceilLim ? t("fw.byCeiling") : visLim ? t("fw.byVis") : t("fw.byNone");
                   return {
                     label: labels[i],
                     value: h.category,
-                    sub: `${n0(h.ceilingFt, tag)} ft · ${fmtNum(Math.round(h.visibilitySm * 10) / 10, tag, { maximumFractionDigits: 1 })} SM${lim ? ` · ${lim}` : ""}`,
+                    sub: lim,
+                    delta: `${n0(h.ceilingFt, tag)} ft · ${fmtNum(Math.round(h.visibilitySm * 10) / 10, tag, { maximumFractionDigits: 1 })} SM`,
+                    deltaColor: categoryColor(h.category),
                     accent: categoryColor(h.category),
                   };
                 }}
