@@ -294,8 +294,15 @@ export function CountryMap({
 
   const { list: placed, hotI, coldI } = useMemo(() => {
     if (!projector) return { list: [], hotI: -1, coldI: -1 };
-    const out: { city: City; now: PointNow; x: number; y: number; wind: GridPoint | null }[] = [];
+    const out: { city: City; now: PointNow; x: number; y: number; wind: GridPoint | null; flipDown: boolean }[] = [];
     const boxes: { x: number; y: number }[] = [];
+    // Reserve the focal header card's footprint (top-right) so pills never land
+    // UNDER it; pills that sit just below it instead flip their label downward
+    // (see flipDown). headerW tracks the card's real-ish width across breakpoints.
+    const headerW = Math.min(360, w * 0.66);
+    for (let by = 26; by <= 58; by += 32) {
+      for (let bx = w - 28; bx > w - headerW; bx -= 92) boxes.push({ x: bx, y: by });
+    }
     // Iterate in a partially-ROTATED order: the first PIN cities (the largest,
     // listed first) always lead so the big anchors stay put, while the rest
     // rotate each tick so crowded regions cycle through different smaller cities.
@@ -325,7 +332,11 @@ export function CountryMap({
           wind = g;
         }
       }
-      out.push({ city, now, x, y, wind });
+      // Flip the label BELOW the pin when it would otherwise clip the panel top
+      // edge, or when it sits under/near the header card (top-right) and would
+      // float up into it. General across every country.
+      const flipDown = y < 52 || (x > w - headerW && y < 104);
+      out.push({ city, now, x, y, wind, flipDown });
     }
     // Hottest / coldest among the PLACED pills (so badges land on visible cities).
     let hot = -1;
@@ -544,6 +555,7 @@ export function CountryMap({
           const isHot = i === hotI;
           const isCold = i === coldI;
           const accent = isHot ? "var(--color-hot)" : isCold ? "var(--color-cold)" : null;
+          const flipDown = p.flipDown;
           return (
             <motion.div
               key={`${p.city.name}|${p.city.lat}|${p.city.lon}`}
@@ -555,17 +567,17 @@ export function CountryMap({
               transition={reduceMotion ? { duration: 0 } : { duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
             >
               {/* Exact location: a precise dot at the city's coordinate; the
-                  label capsule floats just above it (pin style). */}
+                  label capsule floats just above it (or below near the top edge). */}
               <span
                 className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white"
                 style={{ boxShadow: `0 0 0 2px ${accent ?? "rgba(11,18,32,0.9)"}, 0 0 7px rgba(0,0,0,0.6)` }}
                 aria-hidden="true"
               />
               <motion.div
-                initial={reduceMotion ? false : { scale: 0.6, y: 6 }}
+                initial={reduceMotion ? false : { scale: 0.6, y: flipDown ? -6 : 6 }}
                 animate={{ scale: 1, y: 0 }}
                 transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 28, delay: Math.min(i * 0.035, 0.4) }}
-                className="absolute left-0 top-0 flex -translate-x-1/2 -translate-y-[calc(100%+7px)] items-center gap-1.5 rounded-2xl bg-bg-soft/85 py-1 ps-1 pe-2 shadow-[0_8px_22px_-8px_rgba(6,9,20,0.85)] ring-1 ring-white/15 backdrop-blur-md"
+                className={`absolute left-0 top-0 flex -translate-x-1/2 ${flipDown ? "translate-y-[9px]" : "-translate-y-[calc(100%+7px)]"} items-center gap-1.5 rounded-2xl bg-bg-soft/85 py-1 ps-1 pe-2 shadow-[0_8px_22px_-8px_rgba(6,9,20,0.85)] ring-1 ring-white/15 backdrop-blur-md`}
                 style={{
                   backgroundImage:
                     "linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 55%)",
