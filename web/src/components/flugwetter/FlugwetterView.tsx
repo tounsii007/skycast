@@ -274,7 +274,24 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
       </div>
 
       <div className="mt-3 grid grid-cols-1 items-center gap-4 sm:grid-cols-[160px_1fr]">
-        <RunwayDiagram heading={heading} windDir={windDir} windColor={windColor(windKt)} />
+        <div
+          className="group relative mx-auto w-fit rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+          tabIndex={0}
+          role="img"
+          aria-label={`${t("fw.runway")} ${designator(heading)}/${designator(heading + 180)} · ${n0(windKt, tag)} kt ${compass(windDir)} · ${t("fw.crosswind")} ${n0(xw, tag)} · ${tail ? t("fw.tailwind") : t("fw.headwind")} ${n0(Math.abs(hw), tag)} kt`}
+        >
+          <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
+            <TooltipCard
+              content={{
+                label: `${t("fw.runway")} ${designator(heading)}/${designator(heading + 180)}`,
+                value: `${n0(windKt, tag)} kt ${compass(windDir)}`,
+                sub: `${t("fw.crosswind")} ${n0(xw, tag)} · ${tail ? t("fw.tailwind") : t("fw.headwind")} ${n0(Math.abs(hw), tag)} kt`,
+                accent: windColor(windKt),
+              }}
+            />
+          </div>
+          <RunwayDiagram heading={heading} windDir={windDir} windColor={windColor(windKt)} />
+        </div>
         <div className="grid grid-cols-2 gap-3">
           <WindComp
             label={t("fw.crosswind")}
