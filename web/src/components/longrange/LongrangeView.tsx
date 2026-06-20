@@ -68,17 +68,19 @@ export function LongrangeView() {
 /* ------------------------------- skill banner ------------------------------ */
 
 function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const band = confidenceBand(lr.confidence);
   const color = band === "high" ? ACCENTS.good : band === "mid" ? ACCENTS.mod : ACCENTS.warn;
+  const pulse = (delay: number) => (reduce ? undefined : { animate: { opacity: [1, 0.45, 1], scale: [1, 1.3, 1] }, transition: { repeat: Infinity, duration: 2.4, delay, ease: "easeInOut" as const } });
   return (
     <GlassCard padded={false} className="flex flex-col items-center gap-3 p-4 sm:flex-row sm:justify-between">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-2 rounded-full" style={{ background: ACCENTS.good }} />
+          <motion.span className="size-2 rounded-full" style={{ background: ACCENTS.good }} {...pulse(0)} />
           <span className="text-ink-soft">{t("lr.deterministic")}</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-2 rounded-full" style={{ background: BRAND }} />
+          <motion.span className="size-2 rounded-full" style={{ background: BRAND }} {...pulse(1.2)} />
           <span className="text-ink-soft">{t("lr.ensemble")}</span>
         </span>
       </div>
