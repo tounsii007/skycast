@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   getCurrentAndDailyForCoords,
@@ -14,7 +15,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { localizedCountry } from "@/lib/place-i18n";
 import { resolveCountry, type CountryShape } from "@/lib/geo/topojson";
-import { citiesOf, pickInitialCountry, spreadCities } from "@/lib/country-geo";
+import { citiesOf, pickInitialCountry, spreadCities, COUNTRY_CODES } from "@/lib/country-geo";
 import { pinnedCitiesOf, curatedCitiesOf, mergePinned } from "@/lib/pinned-cities";
 import type { City } from "@/lib/world-cities";
 import { CountryPicker } from "./CountryPicker";
@@ -25,6 +26,19 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { CardEdge } from "@/components/ui/CardEdge";
 
 const CC_KEY = "skycast.outlookCountry";
+
+// URL day segment ↔ selected-day index. The map shows 3 days (today / tomorrow /
+// +2), so the route reads /outlook/<cc>/<day> e.g. /outlook/tn/tomorrow.
+export const DAY_SLUGS = ["today", "tomorrow", "in-2-days"] as const;
+function daySlugToIndex(slug: string | undefined): number {
+  const i = (DAY_SLUGS as readonly string[]).indexOf((slug ?? "").toLowerCase());
+  return i >= 0 ? i : 0;
+}
+/** Uppercase ISO-2 if it's a renderable country, else null (invalid/missing). */
+function normCc(s: string | undefined | null): string | null {
+  const u = (s ?? "").toUpperCase();
+  return COUNTRY_CODES.includes(u) ? u : null;
+}
 
 // CountryMap is a heavy client-only canvas (window/document, requestAnimationFrame,
 // per-pixel IDW raster). Code-split it so its weight stays out of the shared
@@ -43,43 +57,49 @@ function gridN(frame: CountryShape["frame"]): number {
   return 9;
 }
 
-export function OutlookView() {
+export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?: string }) {
   const { place, units } = useLocation();
   const { t } = useLocale();
+  const router = useRouter();
 
-  // Start from an SSR-deterministic value. Reading localStorage during render
-  // would make the server HTML (no storage) and the first client render disagree
-  // and break hydration (the CountryPicker flag flips, e.g. US → EG). The saved
-  // pick is applied in the mount effect below instead.
-  const [cc, setCc] = useState<string>(() => pickInitialCountry(place.countryCode));
-  const userPicked = useRef(false);
+  // The URL is the source of truth: /outlook/<cc>/<day>. Country + day are
+  // derived from the route params (so links and back/forward just work).
+  const validCc = normCc(routeCc);
+  const selectedDay = daySlugToIndex(routeDay);
 
-  // Apply the persisted country AFTER mount (client-only), so SSR and the first
-  // client render agree before we swap in the saved pick.
+  // Seed cc SSR-deterministically: the validated route country, else the detected
+  // one (a bare/invalid /outlook is canonicalised to a real URL by the effect
+  // below). localStorage is read only AFTER mount to avoid a hydration mismatch.
+  const [cc, setCc] = useState<string>(() => validCc ?? pickInitialCountry(place.countryCode));
+
+  // Keep cc in sync with the route param (direct links, back/forward).
   useEffect(() => {
-    const saved = typeof window !== "undefined" ? localStorage.getItem(CC_KEY) : null;
-    if (saved) {
-      userPicked.current = true;
-      setCc(saved.toUpperCase());
-    }
-    // Mount-only — restoring the saved pick once.
+    if (validCc && validCc !== cc) setCc(validCc);
+    // cc intentionally omitted — we only react to the URL changing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [validCc]);
 
-  // Follow the detected country once it resolves (IP/GPS lands after mount),
-  // unless the user has already made an explicit pick.
+  // Bare or invalid /outlook → canonicalise to the saved/detected country + today.
   useEffect(() => {
-    if (!userPicked.current && place.countryCode) setCc(pickInitialCountry(place.countryCode));
-  }, [place.countryCode]);
+    if (validCc) return;
+    const saved = typeof window !== "undefined" ? localStorage.getItem(CC_KEY) : null;
+    const resolved = (normCc(saved) ?? pickInitialCountry(place.countryCode)).toLowerCase();
+    router.replace(`/outlook/${resolved}/${DAY_SLUGS[0]}`);
+  }, [validCc, place.countryCode, router]);
 
+  // Pick a country → persist + navigate (the new URL re-seeds cc and refetches).
   const selectCountry = (next: string) => {
-    userPicked.current = true;
-    setCc(next);
     try {
-      localStorage.setItem(CC_KEY, next);
+      localStorage.setItem(CC_KEY, next.toUpperCase());
     } catch {
       /* ignore */
     }
+    setCc(next.toUpperCase()); // instant feedback; the route sync confirms it
+    router.push(`/outlook/${next.toLowerCase()}/${DAY_SLUGS[selectedDay]}`);
+  };
+  // Switch day → replace the URL (no history spam); no refetch (data has 3 days).
+  const selectDay = (i: number) => {
+    router.replace(`/outlook/${cc.toLowerCase()}/${DAY_SLUGS[i] ?? DAY_SLUGS[0]}`);
   };
 
   const [shape, setShape] = useState<CountryShape | null>(null);
@@ -90,7 +110,7 @@ export function OutlookView() {
   const [dayTemps, setDayTemps] = useState<number[][]>([]);
   const [cityField, setCityField] = useState<PointNow[][]>([]);
   const [outlook, setOutlook] = useState<OutlookDay[]>([]);
-  const [selectedDay, setSelectedDay] = useState(0); // 0..2; pure UI state, no refetch
+  // selectedDay is derived from the route (see above), not local state.
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false); // real upstream failure (≠ no-silhouette)
   const [retryNonce, setRetryNonce] = useState(0); // bump → re-run the data effect
@@ -105,7 +125,6 @@ export function OutlookView() {
     setGrid([]);
     setDayTemps([]);
     setCityField([]);
-    setSelectedDay(0);
     (async () => {
       try {
         const sh = await resolveCountry(cc, localizedCountry(cc, "en", cc));
@@ -217,7 +236,7 @@ export function OutlookView() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <CountryPicker value={cc} onChange={selectCountry} />
-        <DaySelector value={selectedDay} onChange={setSelectedDay} disabled={!hasData} />
+        <DaySelector value={selectedDay} onChange={selectDay} disabled={!hasData} />
       </div>
 
       <motion.div
@@ -252,7 +271,7 @@ export function OutlookView() {
         )}
       </motion.div>
 
-      <OutlookStrip days={outlook} loading={loading} selectedDay={selectedDay} onSelect={setSelectedDay} />
+      <OutlookStrip days={outlook} loading={loading} selectedDay={selectedDay} onSelect={selectDay} />
     </div>
   );
 }
