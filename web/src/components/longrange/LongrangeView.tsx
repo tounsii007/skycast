@@ -88,7 +88,7 @@ function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
       {lr.cone.length > 0 && (
         <div className="flex items-center gap-2">
           <span className="text-xs text-ink-dim">{t("lr.confidence")}</span>
-          <Gauge value={Math.round(lr.confidence * 100)} max={100} color={color} size={72} thickness={7} label={fmtNum(Math.round(lr.confidence * 100), tag)} labelNode={<CountUp value={Math.round(lr.confidence * 100)} format={(v) => fmtNum(Math.round(v), tag)} />} sublabel={t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`)} name={t("lr.confidence")} />
+          <Gauge value={Math.round(lr.confidence * 100)} max={100} color={color} size={72} thickness={7} label={fmtNum(Math.round(lr.confidence * 100), tag)} labelNode={<CountUp value={Math.round(lr.confidence * 100)} format={(v) => fmtNum(Math.round(v), tag)} />} sublabel={t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`)} name={t("lr.confidence")} tip={{ label: t("lr.confidence"), value: `${fmtNum(Math.round(lr.confidence * 100), tag)} % · ${t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`)}`, sub: `${t("lr.spread")} ${n0(lr.meanSpreadK, tag)} K`, accent: color }} />
         </div>
       )}
     </GlassCard>

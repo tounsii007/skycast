@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { TOOLTIP_BOX, TooltipCard, type TipContent } from "./chart-tooltip";
 
 interface Props {
   value: number;
@@ -17,6 +18,9 @@ interface Props {
   /** Accessible name for the gauge (e.g. "Fire weather"). Composed with the
    *  value/sublabel into the SVG's aria-label so screen readers get the data. */
   name?: string;
+  /** Personalized hover/focus tooltip (header + value + qualitative sub +
+   *  accent). When set the gauge surfaces its driving numbers on interaction. */
+  tip?: TipContent;
 }
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -32,8 +36,10 @@ export function Gauge({
   labelNode,
   sublabel,
   name,
+  tip,
 }: Props) {
   const reduce = useReducedMotion();
+  const [hover, setHover] = useState(false);
   const r = (size - thickness) / 2;
   const cx = size / 2;
   const cy = size / 2;
@@ -54,7 +60,30 @@ export function Gauge({
     .join(": ");
 
   return (
-    <div className="relative inline-grid place-items-center" style={{ width: size, height: size }}>
+    <div
+      className={tip ? "relative inline-grid cursor-help place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/40" : "relative inline-grid place-items-center"}
+      style={{ width: size, height: size }}
+      tabIndex={tip ? 0 : undefined}
+      onPointerEnter={tip ? () => setHover(true) : undefined}
+      onPointerLeave={tip ? () => setHover(false) : undefined}
+      onFocus={tip ? () => setHover(true) : undefined}
+      onBlur={tip ? () => setHover(false) : undefined}
+    >
+      {tip && (
+        <AnimatePresence>
+          {hover && (
+            <motion.div
+              className={`${TOOLTIP_BOX} -top-1 left-1/2 -translate-x-1/2 -translate-y-full`}
+              initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.14, ease: EASE }}
+            >
+              <TooltipCard content={tip} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
       <svg
         width={size}
         height={size}
