@@ -289,7 +289,9 @@ export function Sparkline({
         {hover !== null && (
           <motion.div
             key="sp-tip"
-            className={cn(TOOLTIP_BOX, "-translate-x-1/2 -translate-y-[155%]")}
+            // Flip below the point when it sits high in the chart so the chip
+            // never overflows the top edge.
+            className={cn(TOOLTIP_BOX, "-translate-x-1/2", pts[hover][1] < height * 0.5 ? "translate-y-[35%]" : "-translate-y-[155%]")}
             style={{ left: `${clamp((pts[hover][0] / w) * 100, 16, 84)}%`, top: topPx(hover) }}
             initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

@@ -167,14 +167,29 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
         </div>
         <div className="relative">
           <div
-            className="flex h-24 cursor-crosshair items-center gap-px sm:h-28"
+            className="flex h-24 cursor-crosshair items-center gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/30 sm:h-28"
             role="img"
+            tabIndex={0}
+            style={{ touchAction: "pan-y" }}
             aria-label={`${t("clim.anomaly")} ${fmtNum(c.refYear, tag, { useGrouping: false })}: ${noData ? "—" : (c.annualAnomaly >= 0 ? "+" : "") + fmtNum(Math.round(anomDisp * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°, " + t(`clim.${c.anomalyClass}`)}`}
             onPointerMove={(e) => {
               const r = e.currentTarget.getBoundingClientRect();
               const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
               setHover(Math.floor(frac * 12));
             }}
+            onPointerDown={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
+              setHover(Math.floor(frac * 12));
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(11, (h ?? -1) + 1)); e.preventDefault(); }
+              else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? 12) - 1)); e.preventDefault(); }
+              else if (e.key === "Home") { setHover(0); e.preventDefault(); }
+              else if (e.key === "End") { setHover(11); e.preventDefault(); }
+              else if (e.key === "Escape") setHover(null);
+            }}
+            onBlur={() => setHover(null)}
             onPointerLeave={() => setHover(null)}
           >
             {c.monthlyAnomaly.map((v, m) => {
