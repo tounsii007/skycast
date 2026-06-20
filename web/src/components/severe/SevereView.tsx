@@ -163,16 +163,23 @@ function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
 
 /** The 6-tier SPC ladder; the active tier is filled + labelled. */
 function SeverityScale({ active, t }: { active: number; t: T }) {
+  const reduce = useReducedMotion();
   return (
     <div className="flex gap-1" role="img" aria-label={`${t(`sev.tier.${CONVECTIVE_TIERS[active]}`)}`}>
       {CONVECTIVE_TIERS.map((tier, i) => {
         const on = i <= active;
         return (
           <div key={tier} className="flex-1">
-            <div
-              className="h-1.5 rounded-full transition"
-              style={{ background: on ? TIER_COLOR[tier] : "rgba(148,168,214,0.16)" }}
-            />
+            <div className="h-1.5 overflow-hidden rounded-full" style={{ background: "rgba(148,168,214,0.16)" }}>
+              {/* The active ladder fills in left-to-right with a short stagger. */}
+              <motion.div
+                className="h-full origin-left rounded-full"
+                style={{ background: TIER_COLOR[tier] }}
+                initial={reduce ? false : { scaleX: 0 }}
+                animate={{ scaleX: on ? 1 : 0 }}
+                transition={{ duration: 0.4, delay: reduce ? 0 : i * 0.07, ease: [0.2, 0.8, 0.2, 1] }}
+              />
+            </div>
             <div
               className={cn(
                 "mt-1 truncate text-center text-[9px] font-medium transition",
@@ -231,6 +238,7 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
 /* ------------------------------- storm motion ------------------------------ */
 
 function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const { bearingDeg, speedKmh } = sv.storm;
   // A near-calm steering wind has no meaningful direction — show n/a, not a
   // confident arrow at 0 km/h on an arbitrary bearing.
@@ -247,8 +255,9 @@ function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           })}
           {!indeterminate && (
             <g transform={`rotate(${bearingDeg} 60 60)`}>
-              <line x1={60} y1={88} x2={60} y2={32} stroke={ACCENTS.info} strokeWidth={3} strokeLinecap="round" />
-              <path d="M60,26 l-6,11 l12,0 z" fill={ACCENTS.info} />
+              {/* the storm-motion vector draws in (shaft sweeps, head pops). */}
+              <motion.line x1={60} y1={88} x2={60} y2={32} stroke={ACCENTS.info} strokeWidth={3} strokeLinecap="round" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} />
+              <motion.path d="M60,26 l-6,11 l12,0 z" fill={ACCENTS.info} style={{ transformOrigin: "60px 30px" }} initial={reduce ? false : { opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: reduce ? 0 : 0.5, duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }} />
             </g>
           )}
         </svg>
