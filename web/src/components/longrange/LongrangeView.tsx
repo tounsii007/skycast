@@ -116,14 +116,30 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
         <span className="tnum text-xs text-ink-dim">{fmtTemp(lo, units, true, tag)} · {fmtTemp(hi, units, true, tag)}</span>
       </div>
       <div
-        className="relative mt-3 flex cursor-crosshair items-end gap-px"
-        style={{ height }}
+        className="relative mt-3 flex cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+        style={{ height, touchAction: "pan-y" }}
+        role="img"
+        aria-label={t("lr.spine")}
+        tabIndex={0}
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
           setHover(Math.floor(frac * days.length));
         }}
+        onPointerDown={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
+          setHover(Math.floor(frac * days.length));
+        }}
         onPointerLeave={() => setHover(null)}
+        onBlur={() => setHover(null)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(days.length - 1, (h ?? -1) + 1)); e.preventDefault(); }
+          else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? days.length) - 1)); e.preventDefault(); }
+          else if (e.key === "Home") { setHover(0); e.preventDefault(); }
+          else if (e.key === "End") { setHover(days.length - 1); e.preventDefault(); }
+          else if (e.key === "Escape") setHover(null);
+        }}
       >
         {/* skill-horizon marker */}
         <div className="pointer-events-none absolute inset-y-0 border-l border-dashed border-white/25" style={{ left: `${skillFrac * 100}%` }} aria-hidden="true" />
@@ -226,15 +242,33 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
           proportionally instead of stretching it vertically on a narrow phone.
           A crosshair scrub reveals the exact P10/P50/P90 + date for any lead day. */}
       <div
-        className="relative mt-2 cursor-crosshair"
+        className="relative mt-2 cursor-crosshair outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+        style={{ touchAction: "pan-y" }}
+        role="img"
+        aria-label={ariaLabel}
+        tabIndex={0}
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
           setHover(Math.round(frac * (cone.length - 1)));
         }}
+        onPointerDown={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+          setHover(Math.round(frac * (cone.length - 1)));
+        }}
         onPointerLeave={() => setHover(null)}
+        onBlur={() => setHover(null)}
+        onKeyDown={(e) => {
+          const last = cone.length - 1;
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(last, (h ?? -1) + 1)); e.preventDefault(); }
+          else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? cone.length) - 1)); e.preventDefault(); }
+          else if (e.key === "Home") { setHover(0); e.preventDefault(); }
+          else if (e.key === "End") { setHover(last); e.preventDefault(); }
+          else if (e.key === "Escape") setHover(null);
+        }}
       >
-        <svg viewBox={`0 0 ${W} ${H}`} className="block w-full overflow-visible" style={{ aspectRatio: `${W} / ${H}` }} role="img" aria-label={ariaLabel}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="block w-full overflow-visible" style={{ aspectRatio: `${W} / ${H}` }} aria-hidden="true">
           <defs>
             <linearGradient id="coneFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={BRAND} stopOpacity="0.28" />
