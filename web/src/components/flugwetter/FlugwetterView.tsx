@@ -111,6 +111,7 @@ export function FlugwetterView() {
             label={t("fw.densityAltitude")}
             value={<CountUp value={fw.densityAltitudeFt} format={(v) => `${n0(v, tag)} ft`} />}
             caption={`${t("fw.fieldElev")} ${n0(fw.elevationFt, tag)} ft`}
+            alert={fw.densityAltitudeFt > fw.elevationFt + 3000}
           />
         </motion.div>
         <motion.div variants={tileVariant}>
@@ -390,18 +391,26 @@ function AloftRow({ lvl, t, tag, index }: { lvl: AloftLevel; t: T; tag: string; 
 
 /* ------------------------------ QNH + perf tiles -------------------------- */
 
-function PerfTile({ icon: Icon, color, label, value, caption }: { icon: typeof Wind; color: string; label: string; value: React.ReactNode; caption: string }) {
+function PerfTile({ icon: Icon, color, label, value, caption, alert }: { icon: typeof Wind; color: string; label: string; value: React.ReactNode; caption: string; alert?: boolean }) {
+  const reduce = useReducedMotion();
+  const pulse = alert && !reduce;
   return (
-    <GlassCard padded={false} className="p-3.5">
-      <div className="flex items-center gap-2">
-        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${color}1f`, color }}>
-          <Icon className="size-4" aria-hidden="true" />
-        </span>
-        <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
-      </div>
-      <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">{value}</div>
-      <div className="mt-1 truncate text-[11px] text-ink-dim">{caption}</div>
-    </GlassCard>
+    <motion.div
+      className="h-full rounded-3xl"
+      animate={pulse ? { boxShadow: [`0 0 0 0 ${color}00`, `0 0 0 3px ${color}55`, `0 0 0 0 ${color}00`] } : undefined}
+      transition={pulse ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
+    >
+      <GlassCard padded={false} className="h-full p-3.5">
+        <div className="flex items-center gap-2">
+          <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${color}1f`, color }}>
+            <Icon className="size-4" aria-hidden="true" />
+          </span>
+          <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
+        </div>
+        <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">{value}</div>
+        <div className="mt-1 truncate text-[11px] text-ink-dim">{caption}</div>
+      </GlassCard>
+    </motion.div>
   );
 }
 
