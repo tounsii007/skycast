@@ -296,14 +296,18 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
 /* --------------------------- ensemble precip prob -------------------------- */
 
 function PrecipProb({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   // Localized day + short month (e.g. "20. Juni" / "Jun 20") instead of a raw
   // MM-DD ISO slice, so the axis reads correctly in every locale.
   const fmtMd = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const times = lr.cone.map((c) => fmtMd(c.date));
+  // Mark the wettest day in the outlook (only if it's actually a wet signal).
+  const peakIdx = lr.precipProb.reduce((best, v, i, arr) => (v > arr[best] ? i : best), 0);
+  const peak = lr.precipProb[peakIdx] ?? 0;
   return (
     <GlassCard edge="breathe">
       <CardLabel>{t("lr.precipProb")}</CardLabel>
-      <div className="mt-3">
+      <div className="relative mt-3">
         <BarSeries
           values={lr.precipProb}
           max={100}
@@ -314,6 +318,16 @@ function PrecipProb({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
           tickLabel={(i) => times[i] ?? ""}
           formatValue={(v) => `${n0(v, tag)}%`}
         />
+        {lr.precipProb.length > 0 && peak >= 50 && (
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-1 z-10 size-2 -translate-x-1/2 rounded-full"
+            style={{ left: `${((peakIdx + 0.5) / lr.precipProb.length) * 100}%`, background: ACCENTS.teal, boxShadow: `0 0 8px ${ACCENTS.teal}` }}
+            initial={reduce ? false : { scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.4, delay: reduce ? 0 : 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+          />
+        )}
       </div>
     </GlassCard>
   );
