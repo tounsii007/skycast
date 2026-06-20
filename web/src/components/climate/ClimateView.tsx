@@ -446,10 +446,10 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
 function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string }) {
   const reduce = useReducedMotion();
   const fmtDate = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-  const tiles: Array<{ key: string; icon: typeof Flame; color: string; rec: ClimateRecord | null; val: string }> = [
-    { key: "hist.warmest", icon: Flame, color: WARM, rec: c.warmest, val: c.warmest ? fmtTemp(c.warmest.value, units, true, tag) : "—" },
-    { key: "hist.coldest", icon: Snowflake, color: COLD, rec: c.coldest, val: c.coldest ? fmtTemp(c.coldest.value, units, true, tag) : "—" },
-    { key: "hist.wettest", icon: Droplets, color: ACCENTS.info, rec: c.wettest, val: c.wettest ? `${fmtNum(Math.round(c.wettest.value * 10) / 10, tag, { maximumFractionDigits: 1 })} mm` : "—" },
+  const tiles: Array<{ key: string; icon: typeof Flame; color: string; rec: ClimateRecord | null; fmt: (v: number) => string }> = [
+    { key: "hist.warmest", icon: Flame, color: WARM, rec: c.warmest, fmt: (v) => fmtTemp(v, units, true, tag) },
+    { key: "hist.coldest", icon: Snowflake, color: COLD, rec: c.coldest, fmt: (v) => fmtTemp(v, units, true, tag) },
+    { key: "hist.wettest", icon: Droplets, color: ACCENTS.info, rec: c.wettest, fmt: (v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} mm` },
   ];
   return (
     <GlassCard edge="spin" edgeColor={WARM}>
@@ -471,7 +471,7 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
                 <Icon className="size-3.5 shrink-0" style={{ color: tile.color }} aria-hidden="true" />
                 <span className="truncate text-[11px] font-medium text-ink-dim">{t(tile.key)}</span>
               </div>
-              <div className="tnum mt-1 text-lg font-semibold text-ink">{tile.val}</div>
+              <div className="tnum mt-1 text-lg font-semibold text-ink">{tile.rec ? <CountUp value={tile.rec.value} format={tile.fmt} /> : "—"}</div>
               <div className="truncate text-[10px] text-ink-dim">{tile.rec ? fmtDate(tile.rec.date) : "—"}</div>
             </motion.div>
           );
