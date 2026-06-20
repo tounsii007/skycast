@@ -11,6 +11,7 @@ import { severityColor as alertSeverityColor, type WeatherAlert } from "@/lib/al
 import {
   CONVECTIVE_TIERS,
   hazardTier,
+  rainCategory,
   type ConvectiveTier,
   type HazardKey,
   type Severe,
@@ -175,6 +176,16 @@ function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
             tickEvery={3}
             tickLabel={(i) => sv.capeTimes[i]?.slice(11, 16) ?? ""}
             formatValue={(v) => `${n0(v, tag)} J/kg`}
+            tip={(i) => {
+              const cape = sv.capeSeries[i];
+              const norm = Math.min(100, (cape / 3500) * 100);
+              return {
+                label: sv.capeTimes[i]?.slice(11, 16),
+                value: `${n0(cape, tag)} J/kg`,
+                sub: [t("sev.lvlNone"), t("sev.lvlLow"), t("sev.lvlElevated"), t("sev.lvlHigh")][hazardTier(norm)],
+                accent: sevColor(norm),
+              };
+            }}
           />
         </div>
       )}
@@ -259,6 +270,16 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           tickEvery={2}
           tickLabel={(i) => sv.nowcastTimes[i]?.slice(11, 16) ?? ""}
           formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h`}
+          tip={(i) => {
+            const r = nc.ratesMmH[i];
+            const cat = rainCategory(r);
+            return {
+              label: sv.nowcastTimes[i]?.slice(11, 16),
+              value: `${fmtNum(Math.round(r * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h`,
+              sub: cat === "none" ? t("sev.noRain") : t(`sev.rain.${cat}`),
+              accent: r <= 0 ? "rgba(140,165,220,0.7)" : r < 2.5 ? ACCENTS.info : r < 10 ? ACCENTS.warn : ACCENTS.bad,
+            };
+          }}
         />
       </div>
     </GlassCard>
@@ -374,11 +395,17 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
         <HeatStrip
           values={hours.map((h) => h.composite)}
           colorFor={sevColor}
-          times={hours.map((h, i) => `${labels[i]}${h.leading ? " · " + t(`sev.haz.${h.leading}`) : ""}`)}
+          times={labels}
           height={34}
           tickEvery={Math.max(1, Math.ceil(hours.length / 8))}
           tickLabel={(i) => labels[i]}
           formatValue={(v) => n0(v, tag)}
+          tip={(i) => ({
+            label: labels[i],
+            value: `${n0(hours[i].composite, tag)} · ${[t("sev.lvlNone"), t("sev.lvlLow"), t("sev.lvlElevated"), t("sev.lvlHigh")][hazardTier(hours[i].composite)]}`,
+            sub: hours[i].leading ? t(`sev.haz.${hours[i].leading}`) : undefined,
+            accent: sevColor(hours[i].composite),
+          })}
         />
         {hours.length > 0 && peak >= 40 && (
           <motion.span
