@@ -16,6 +16,7 @@ import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import type { GeoPlace } from "@/lib/types";
 import type { Destination } from "@/lib/travel-data";
 import { PRIMARY_NAV, PRO_NAV, isActive, type NavItem } from "./nav-items";
+import { APP_VERSION_LABEL } from "@/lib/version";
 
 export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const pathname = usePathname();
@@ -195,6 +196,11 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
       >
         <Plus className="size-4" /> {t("act.addCity")}
       </button>
+
+      {/* App version (single source of truth: lib/version.ts). */}
+      <div className="mt-2 text-center text-[10px] font-medium tabular-nums text-ink-dim/70">
+        SkyCast {APP_VERSION_LABEL}
+      </div>
     </aside>
   );
 }

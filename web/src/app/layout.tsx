@@ -5,6 +5,7 @@ import { Providers } from "./providers";
 import { AppShell } from "@/components/shell/AppShell";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { SITE_URL } from "@/lib/site";
+import { APP_VERSION } from "@/lib/version";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -48,6 +49,9 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   formatDetection: { telephone: false },
+  // Single-source app version (lib/version.ts) emitted server-side as
+  // <meta name="version" content="x.y.z"> for diagnostics/cache-busting.
+  other: { version: APP_VERSION },
 };
 
 export const viewport: Viewport = {
