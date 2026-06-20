@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AlertTriangle, CloudRain, Droplets, Flame, Navigation, Snowflake, Wind, Zap } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -23,6 +23,7 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
 import { HeatStrip } from "@/components/ui/HeatStrip";
 import { BarSeries } from "@/components/ui/BarSeries";
+import { TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
 import { CountUp } from "@/components/ui/CountUp";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -292,6 +293,7 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
 
 function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
   const reduce = useReducedMotion();
+  const [hover, setHover] = useState(false);
   const { bearingDeg, speedKmh } = sv.storm;
   // A near-calm steering wind has no meaningful direction — show n/a, not a
   // confident arrow at 0 km/h on an arbitrary bearing.
@@ -300,6 +302,36 @@ function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
     <GlassCard edge="aurora" edgeColor={ACCENTS.info}>
       <CardLabel>{t("sev.stormMotion")}</CardLabel>
       <div className="mt-3 flex flex-col items-center gap-2">
+        <div
+          className="relative rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+          tabIndex={indeterminate ? undefined : 0}
+          role={indeterminate ? undefined : "img"}
+          aria-label={indeterminate ? undefined : `${t("sev.stormMotion")}: ${compass(bearingDeg)} ${Math.round(bearingDeg)}° · ${n0(speedKmh, tag)} km/h`}
+          onPointerEnter={() => setHover(true)}
+          onPointerLeave={() => setHover(false)}
+          onFocus={() => setHover(true)}
+          onBlur={() => setHover(false)}
+        >
+          <AnimatePresence>
+            {hover && !indeterminate && (
+              <motion.div
+                className={`${TOOLTIP_BOX} -top-1 left-1/2 -translate-x-1/2 -translate-y-full`}
+                initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
+              >
+                <TooltipCard
+                  content={{
+                    label: t("sev.stormMotion"),
+                    value: `${compass(bearingDeg)} ${Math.round(bearingDeg)}°`,
+                    sub: `${n0(speedKmh, tag)} km/h · ${t("sev.estimated")}`,
+                    accent: ACCENTS.info,
+                  }}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         <svg viewBox="0 0 120 120" width={120} height={120} aria-hidden="true">
           <circle cx={60} cy={60} r={54} fill="none" stroke="rgba(148,168,214,0.14)" strokeWidth={1} />
           {[0, 90, 180, 270].map((a) => {
@@ -321,6 +353,7 @@ function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
             </motion.g>
           )}
         </svg>
+        </div>
         <div className="text-center">
           <div className="text-sm font-semibold text-ink">
             {indeterminate ? t("sev.naData") : `${compass(bearingDeg)} · ${n0(speedKmh, tag)} km/h`}
