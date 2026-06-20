@@ -442,7 +442,23 @@ function QnhTile({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
       </div>
       {fw.pressureSeriesHpa.length >= 2 ? (
         <div className="mt-1">
-          <Sparkline values={fw.pressureSeriesHpa} color={trendColor} height={20} dot={false} live={false} fill={false} animate={false} />
+          <Sparkline
+            values={fw.pressureSeriesHpa}
+            color={trendColor}
+            height={20}
+            dot={false}
+            live={false}
+            fill={false}
+            animate={false}
+            interactive
+            ariaLabel="QNH · hPa"
+            formatValue={(v) => `${fmtNum(Math.round(v), tag)} hPa`}
+            tip={(i) => ({
+              value: `${fmtNum(Math.round(fw.pressureSeriesHpa[i]), tag)} hPa`,
+              sub: i === fw.pressureSeriesHpa.length - 1 ? trendWord : undefined,
+              accent: trendColor,
+            })}
+          />
         </div>
       ) : (
         <div className="mt-1 truncate text-[11px]" style={{ color: trendColor }}>{trendWord}</div>
