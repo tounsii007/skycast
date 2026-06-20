@@ -255,6 +255,7 @@ function WindComp({ label, value, gust, unit, tag, color, sub }: { label: string
 
 /** A small runway strip (rotated to heading) with the wind arrow over it. */
 function RunwayDiagram({ heading, windDir, windColor }: { heading: number; windDir: number; windColor: string }) {
+  const reduce = useReducedMotion();
   const size = 150;
   const c = size / 2;
   return (
@@ -265,8 +266,16 @@ function RunwayDiagram({ heading, windDir, windColor }: { heading: number; windD
         const r = (a * Math.PI) / 180;
         return <line key={a} x1={c + (c - 10) * Math.sin(r)} y1={c - (c - 10) * Math.cos(r)} x2={c + (c - 4) * Math.sin(r)} y2={c - (c - 4) * Math.cos(r)} stroke="rgba(148,168,214,0.3)" strokeWidth={1} />;
       })}
-      {/* runway, rotated so heading points up */}
-      <g transform={`rotate(${heading} ${c} ${c})`}>
+      {/* runway, rotated so heading points up — smoothly rotates when the user
+          steps the heading (CSS transform around the viewBox centre). */}
+      <g
+        style={{
+          transformBox: "view-box",
+          transformOrigin: "center",
+          transform: `rotate(${heading}deg)`,
+          transition: reduce ? undefined : "transform 0.45s cubic-bezier(0.2,0.8,0.2,1)",
+        }}
+      >
         <rect x={c - 9} y={c - (c - 18)} width={18} height={2 * (c - 18)} rx={3} fill="rgba(230,238,255,0.16)" stroke="rgba(230,238,255,0.35)" strokeWidth={1} />
         <line x1={c} y1={c - (c - 22)} x2={c} y2={c + (c - 22)} stroke="rgba(230,238,255,0.5)" strokeWidth={1} strokeDasharray="4 5" />
       </g>
