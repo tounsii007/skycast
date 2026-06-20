@@ -256,6 +256,12 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
             tickEvery={1}
             tickLabel={(i) => monthLabels[i]}
             formatValue={(v) => fmtTemp(v, units, true, tag)}
+            tip={(i) => ({
+              label: monthLong[i],
+              value: fmtTemp(temps[i], units, true, tag),
+              sub: `${fmtNum(Math.round(precip[i]), tag)} mm`,
+              accent: tempColor(temps[i]),
+            })}
           />
           {nowLeft && (
             <motion.span
@@ -279,6 +285,12 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
           tickEvery={1}
           tickLabel={(i) => monthLabels[i]}
           formatValue={(v) => `${n0(v, tag)} mm`}
+          tip={(i) => ({
+            label: monthLong[i],
+            value: `${n0(precip[i], tag)} mm`,
+            sub: fmtTemp(temps[i], units, true, tag),
+            accent: precip[i] < 40 ? ACCENTS.cold : precip[i] < 80 ? ACCENTS.info : ACCENTS.teal,
+          })}
         />
       </div>
     </GlassCard>
@@ -301,7 +313,7 @@ function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial";
     let num = 0, den = 0;
     for (let i = 0; i < yrs.length; i++) { num += (yrs[i] - mx) * (vals[i] - my); den += (yrs[i] - mx) ** 2; }
     const slope = den ? num / den : 0;
-    return { from: my + slope * (yrs[0] - mx), to: my + slope * (yrs[yrs.length - 1] - mx) };
+    return { from: my + slope * (yrs[0] - mx), to: my + slope * (yrs[yrs.length - 1] - mx), mean: my, vals };
   }, [tr, units]);
   return (
     <GlassCard edge="aurora" edgeColor={tr && tr.slopePerDecade >= 0 ? WARM : COLD}>
@@ -327,6 +339,16 @@ function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial";
               baseline
               overlayLine={fit ? { from: fit.from, to: fit.to, color: tr.slopePerDecade >= 0 ? WARM : COLD } : undefined}
               formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })}°`}
+              tip={(i) => {
+                const v = fit ? fit.vals[i] : (units === "imperial" ? tr.annualMeans[i].value * 1.8 + 32 : tr.annualMeans[i].value);
+                const d = fit ? v - fit.mean : 0;
+                return {
+                  label: fmtNum(tr.annualMeans[i].year, tag, { useGrouping: false }),
+                  value: `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })}°`,
+                  sub: `${d >= 0 ? "+" : ""}${fmtNum(Math.round(d * 10) / 10, tag, { maximumFractionDigits: 1 })}° vs ⌀`,
+                  accent: d >= 0 ? WARM : COLD,
+                };
+              }}
             />
           </div>
         </>
