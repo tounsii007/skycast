@@ -270,6 +270,7 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
               sub: `${fmtNum(Math.round(precip[i]), tag)} mm`,
               accent: tempColor(temps[i]),
             })}
+            ariaLabel={`${t("clim.normals")} · ${t("hist.temperature")}`}
           />
           {nowLeft && (
             <motion.span
@@ -299,6 +300,7 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
             sub: fmtTemp(temps[i], units, true, tag),
             accent: precip[i] < 40 ? ACCENTS.cold : precip[i] < 80 ? ACCENTS.info : ACCENTS.teal,
           })}
+          ariaLabel={`${t("clim.normals")} · ${t("hist.precip")}`}
         />
       </div>
     </GlassCard>
@@ -353,10 +355,11 @@ function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial";
                 return {
                   label: fmtNum(tr.annualMeans[i].year, tag, { useGrouping: false }),
                   value: `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })}°`,
-                  sub: `${d >= 0 ? "+" : ""}${fmtNum(Math.round(d * 10) / 10, tag, { maximumFractionDigits: 1 })}° vs ⌀`,
+                  sub: `${d >= 0 ? "+" : ""}${fmtNum(Math.round(d * 10) / 10, tag, { maximumFractionDigits: 1 })}° · Ø`,
                   accent: d >= 0 ? WARM : COLD,
                 };
               }}
+              ariaLabel={t("clim.trend")}
             />
           </div>
         </>

@@ -47,6 +47,9 @@ interface Props {
   /** Personalized tooltip content per point (header + value + qualitative sub +
    *  accent). Overrides the default time/value chip. */
   tip?: (i: number) => TipContent;
+  /** Accessible name; when set (with `interactive`) the curve becomes a
+   *  focusable role="img" scrubbable with the arrow keys. */
+  ariaLabel?: string;
 }
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -71,6 +74,7 @@ export function Sparkline({
   zeroBaseline = false,
   formatValue,
   tip,
+  ariaLabel,
 }: Props) {
   const reduce = useReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -129,6 +133,15 @@ export function Sparkline({
     const frac = clamp((e.clientX - rect.left) / rect.width, 0, 1);
     setHover(Math.round(frac * (values.length - 1)));
   }
+  function onKey(e: React.KeyboardEvent<HTMLDivElement>) {
+    const last = values.length - 1;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(last, (h ?? -1) + 1)); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? values.length) - 1)); e.preventDefault(); }
+    else if (e.key === "Home") { setHover(0); e.preventDefault(); }
+    else if (e.key === "End") { setHover(last); e.preventDefault(); }
+    else if (e.key === "Escape") setHover(null);
+  }
+  const keyboard = interactive && !!ariaLabel;
 
   const showLive = dot && live && hover === null;
   const showEndDot = dot && hover === null;
@@ -136,11 +149,16 @@ export function Sparkline({
   return (
     <div
       ref={wrapRef}
-      className={cn("relative", interactive && "cursor-crosshair", className)}
+      className={cn("relative outline-none", interactive && "cursor-crosshair", keyboard && "focus-visible:ring-2 focus-visible:ring-white/40", className)}
       style={{ height, touchAction: interactive ? "pan-y" : undefined }}
+      role={ariaLabel ? "img" : undefined}
+      aria-label={ariaLabel}
+      tabIndex={keyboard ? 0 : undefined}
       onPointerMove={onMove}
       onPointerDown={onMove}
       onPointerLeave={() => setHover(null)}
+      onKeyDown={keyboard ? onKey : undefined}
+      onBlur={() => setHover(null)}
     >
       <svg
         width="100%"

@@ -17,6 +17,9 @@ interface Props {
   /** Personalized tooltip content per bar (header + value + qualitative sub +
    *  accent). Overrides the default time/value chip. */
   tip?: (i: number) => TipContent;
+  /** Accessible name for the series. When set the chart becomes a focusable
+   *  role="img" scrubbable with the arrow keys (touch + keyboard). */
+  ariaLabel?: string;
   /** Sparse axis ticks under the bars. */
   tickEvery?: number;
   tickLabel?: (i: number) => string;
@@ -41,6 +44,7 @@ export function BarSeries({
   times,
   formatValue,
   tip,
+  ariaLabel,
   tickEvery,
   tickLabel,
   height = 44,
@@ -58,14 +62,27 @@ export function BarSeries({
     const frac = clamp((e.clientX - rect.left) / rect.width, 0, 0.9999);
     setHover(Math.floor(frac * n));
   }
+  function onKey(e: React.KeyboardEvent<HTMLDivElement>) {
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(n - 1, (h ?? -1) + 1)); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? n) - 1)); e.preventDefault(); }
+    else if (e.key === "Home") { setHover(0); e.preventDefault(); }
+    else if (e.key === "End") { setHover(n - 1); e.preventDefault(); }
+    else if (e.key === "Escape") setHover(null);
+  }
 
   return (
     <div className={cn("relative", className)}>
       <div
-        className="flex cursor-crosshair items-end gap-px"
-        style={{ height }}
+        className="flex cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+        style={{ height, touchAction: "pan-y" }}
+        role={ariaLabel ? "img" : undefined}
+        aria-label={ariaLabel}
+        tabIndex={ariaLabel ? 0 : undefined}
         onPointerMove={onMove}
+        onPointerDown={onMove}
         onPointerLeave={() => setHover(null)}
+        onKeyDown={ariaLabel ? onKey : undefined}
+        onBlur={() => setHover(null)}
       >
         {values.map((v, i) => {
           const h = `${clamp((v / top) * 100, 2, 100)}%`;

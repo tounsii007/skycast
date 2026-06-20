@@ -343,6 +343,7 @@ function PrecipProb({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "i
               accent: precipColor(lr.precipProb[i]),
             };
           }}
+          ariaLabel={t("lr.precipProb")}
         />
         {lr.precipProb.length > 0 && peak >= 50 && (
           <motion.span

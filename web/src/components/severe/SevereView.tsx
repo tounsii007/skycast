@@ -186,6 +186,7 @@ function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
                 accent: sevColor(norm),
               };
             }}
+            ariaLabel="CAPE · 12 h"
           />
         </div>
       )}
@@ -280,6 +281,7 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
               accent: r <= 0 ? "rgba(140,165,220,0.7)" : r < 2.5 ? ACCENTS.info : r < 10 ? ACCENTS.warn : ACCENTS.bad,
             };
           }}
+          ariaLabel={t("sev.nowcast")}
         />
       </div>
     </GlassCard>
@@ -406,6 +408,7 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
             sub: hours[i].leading ? t(`sev.haz.${hours[i].leading}`) : undefined,
             accent: sevColor(hours[i].composite),
           })}
+          ariaLabel={t("sev.timeline")}
         />
         {hours.length > 0 && peak >= 40 && (
           <motion.span

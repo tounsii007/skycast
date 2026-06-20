@@ -509,6 +509,7 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                   sub: `${n0(hours[i].ceilingFt, tag)} ft · ${fmtNum(Math.round(hours[i].visibilitySm * 10) / 10, tag, { maximumFractionDigits: 1 })} SM`,
                   accent: categoryColor(hours[i].category),
                 })}
+                ariaLabel={`${t("fw.timeline")} · ${t("fw.category")}`}
               />
             ) : metric === "ceil" ? (
               <Sparkline
@@ -526,6 +527,7 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                   sub: `${hours[i].category}${hours[i].ceilingFt < 1000 ? ` · ${t("fw.byCeiling")}` : ""}`,
                   accent: categoryColor(hours[i].category),
                 })}
+                ariaLabel={`${t("fw.timeline")} · ${t("fw.ceiling")}`}
               />
             ) : (
               <Sparkline
@@ -543,6 +545,7 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                   sub: `${hours[i].category}${hours[i].visibilitySm < 3 ? ` · ${t("fw.byVis")}` : ""}`,
                   accent: categoryColor(hours[i].category),
                 })}
+                ariaLabel={`${t("fw.timeline")} · ${t("m.visibility")}`}
               />
             )}
           </motion.div>
