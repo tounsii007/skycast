@@ -198,6 +198,7 @@ function SeverityScale({ active, t }: { active: number; t: T }) {
 /* ------------------------------ precip nowcast ----------------------------- */
 
 function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const nc = sv.nowcast;
   const headline =
     nc.rainingNow && nc.stopsInMin != null
@@ -213,7 +214,15 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
       <CardLabel>{t("sev.nowcast")}</CardLabel>
       <div className="mt-2 flex items-baseline gap-2">
         <CloudRain className="size-5 self-center" style={{ color: catColor }} aria-hidden="true" />
-        <div className="text-lg font-semibold text-ink">{headline}</div>
+        <motion.div
+          key={headline}
+          className="text-lg font-semibold text-ink"
+          initial={reduce ? false : { opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }}
+        >
+          {headline}
+        </motion.div>
       </div>
       {nc.peakRateMmH > 0 && (
         <div className="tnum mt-0.5 text-xs text-ink-dim">
