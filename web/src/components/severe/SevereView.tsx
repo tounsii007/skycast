@@ -359,12 +359,18 @@ function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
 /* ----------------------------- severity timeline --------------------------- */
 
 function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+  const reduce = useReducedMotion();
   const hours = sv.timeline;
   const labels = hours.map((h) => h.time.slice(11, 16));
+  // Mark when severity peaks (only if it's actually elevated) so the worst
+  // window jumps out of the strip.
+  const peakIdx = hours.reduce((best, h, i, arr) => (h.composite > arr[best].composite ? i : best), 0);
+  const peak = hours[peakIdx]?.composite ?? 0;
+  const peakColor = sevColor(peak);
   return (
     <GlassCard edge="breathe">
       <CardLabel>{t("sev.timeline")}</CardLabel>
-      <div className="mt-3">
+      <div className="relative mt-3">
         <HeatStrip
           values={hours.map((h) => h.composite)}
           colorFor={sevColor}
@@ -374,6 +380,16 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           tickLabel={(i) => labels[i]}
           formatValue={(v) => n0(v, tag)}
         />
+        {hours.length > 0 && peak >= 40 && (
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-1 z-10 size-2 -translate-x-1/2 rounded-full"
+            style={{ left: `${((peakIdx + 0.5) / hours.length) * 100}%`, background: peakColor, boxShadow: `0 0 8px ${peakColor}` }}
+            initial={reduce ? false : { scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.4, delay: reduce ? 0 : 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+          />
+        )}
       </div>
     </GlassCard>
   );
