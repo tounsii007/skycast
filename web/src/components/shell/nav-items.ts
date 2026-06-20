@@ -39,7 +39,7 @@ export const PRIMARY_NAV: NavItem[] = [
 export const PRO_NAV: NavItem[] = [
   { href: "/pro", key: "nav.pro", shortKey: "nav.proShort", icon: Waves },
   { href: "/history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart },
-  { href: "/flugwetter", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff },
+  { href: "/aviation", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff },
   { href: "/severe", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren },
   { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History },
   { href: "/longrange", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock },

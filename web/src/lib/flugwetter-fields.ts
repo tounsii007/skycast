@@ -1,5 +1,5 @@
 // Typed contract for the Flugwetter (aviation) view's Open-Meteo forecast — the
-// SINGLE source of truth for BOTH the variable set the /api/flugwetter route
+// SINGLE source of truth for BOTH the variable set the /api/aviation route
 // requests AND the response shape mapFlugwetter() parses, so the request and the
 // parser can never drift apart (mirrors lib/pro-forecast.ts).
 //
@@ -70,7 +70,7 @@ export type FwHourlyField = (typeof FW_HOURLY_FIELDS)[number];
 export type Sample = number | null;
 
 /**
- * The exact Open-Meteo payload the /api/flugwetter route returns. `current`
+ * The exact Open-Meteo payload the /api/aviation route returns. `current`
  * carries the requested scalars plus `time`; `hourly` carries a parallel `time`
  * array plus one nullable-sample array per requested field. The mapped
  * Record<…Field, …> types are derived from the const field lists, so adding a

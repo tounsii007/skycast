@@ -267,7 +267,7 @@ export async function getProfessional(
   const t0 = tempHr[0] ?? tNow;
   const dew0 = dewSeries[0] ?? t0;
   // Flight category via the SHARED aviation rule (lib/flugwetter) so the /pro
-  // aviation card and the /flugwetter view can never drift. Ceiling is the
+  // aviation card and the /aviation view can never drift. Ceiling is the
   // Espy/LCL estimate gated on a BKN+ low deck; visibility in statute miles.
   const ceilingFt = estimateCeilingFt(t0, dew0, n(d.current.cloud_cover_low));
   const category = flightCategory(ceilingFt, visKm / 1.60934);

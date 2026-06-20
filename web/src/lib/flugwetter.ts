@@ -1,7 +1,7 @@
 // Flugwetter (aviation weather) — the pure, unit-tested aviation decode for the
-// /flugwetter view: flight category (VFR/MVFR/IFR/LIFR), runway crosswind/
+// /aviation view: flight category (VFR/MVFR/IFR/LIFR), runway crosswind/
 // headwind components, density altitude, icing/turbulence proxies, cloud oktas,
-// plus the mapper that turns the /api/flugwetter payload into a typed brief.
+// plus the mapper that turns the /api/aviation payload into a typed brief.
 //
 // Every derived metric here is a PURE function with the exact aviation formula /
 // threshold, so it is tested independently of React and shared with /pro's
@@ -45,7 +45,7 @@ export function visibilityCategory(visSm: number): FlightCategory {
  * Canonical FAA flight category = the MORE restrictive of the ceiling and
  * visibility bands (LIFR<500ft|<1SM, IFR<1000ft|<3SM, MVFR≤3000ft|≤5SM, else
  * VFR). Extracted from professional.ts so the /pro aviation card and the
- * /flugwetter view share one tested rule.
+ * /aviation view share one tested rule.
  */
 export function flightCategory(ceilingFt: number, visSm: number): FlightCategory {
   const c = ceilingCategory(ceilingFt);
@@ -262,7 +262,7 @@ function currentHourIndex(times: string[], currentTime: string): number {
 }
 
 /**
- * Map the /api/flugwetter payload into a typed aviation brief. Tolerates ragged /
+ * Map the /api/aviation payload into a typed aviation brief. Tolerates ragged /
  * null upstream samples (each field guarded) so a partial response never throws;
  * pressure-level data that a model omits degrades to an empty `levels` list rather
  * than crashing (the view keeps surface category + crosswind).
@@ -360,7 +360,7 @@ export function mapFlugwetter(raw: FwForecastResponse): Flugwetter {
   };
 }
 
-const API_FLUGWETTER = "/api/flugwetter";
+const API_FLUGWETTER = "/api/aviation";
 
 /** Fetch + map the aviation brief for a coordinate. Throws `flugwetter_<status>`
  *  on a non-ok upstream so the view can show a recoverable error state. */

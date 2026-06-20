@@ -166,7 +166,7 @@ describe("pressureTrend", () => {
 
 /* ------------------------------ mapper tests ------------------------------ */
 
-/** Build a synthetic /api/flugwetter payload. All requested fields are present so
+/** Build a synthetic /api/aviation payload. All requested fields are present so
  *  the typed Record<Field,…> is satisfied; per-level values ramp with altitude. */
 function payload(opts: {
   lat: number;
@@ -287,14 +287,14 @@ describe("mapFlugwetter — across conditions & locations", () => {
 describe("getFlugwetter — fetch contract (mocked)", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("forwards lat/lon to /api/flugwetter and maps a 200", async () => {
+  it("forwards lat/lon to /api/aviation and maps a 200", async () => {
     let seen = "";
     vi.stubGlobal("fetch", vi.fn(async (u: string | URL) => {
       seen = String(u);
       return new Response(JSON.stringify(payload({ lat: 48.2, lon: 16.37, tz: "Europe/Vienna", tempC: 20, dewC: 6, qnh: 1016, visM: 40000, cloudLow: 5, windKmh: 14, windDir: 280 })), { status: 200, headers: { "content-type": "application/json" } });
     }));
     const fw = await getFlugwetter(48.2, 16.37);
-    expect(seen).toContain("/api/flugwetter?lat=48.2&lon=16.37");
+    expect(seen).toContain("/api/aviation?lat=48.2&lon=16.37");
     expect(fw.timezone).toBe("Europe/Vienna");
     expect(fw.category).toBe("VFR");
   });

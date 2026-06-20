@@ -10870,7 +10870,7 @@ for (const [loc, dict] of Object.entries(HISTORY_EXTRA)) {
 }
 
 // ===========================================================================
-// Flugwetter (aviation) view (route /flugwetter). Flight-category decode,
+// Flugwetter (aviation) view (route /aviation). Flight-category decode,
 // runway-wind labels, winds-aloft / icing / turbulence terms. Native-quality
 // across all 30 locales; merged into EXTRA like HISTORY_EXTRA above. VFR/IFR/
 // METAR/QNH/kt/ft/hPa/SM stay untranslated (international aviation usage).
