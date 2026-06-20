@@ -15,6 +15,7 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
 import { CountUp } from "@/components/ui/CountUp";
 import { BarSeries } from "@/components/ui/BarSeries";
+import { TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
 
@@ -52,7 +53,7 @@ export function LongrangeView() {
           <p className="mt-3 text-sm text-ink-dim">{t("lr.noCone")}</p>
         </GlassCard>
       )}
-      {lr.precipProb.length > 0 && <PrecipProb lr={lr} t={t} tag={tag} />}
+      {lr.precipProb.length > 0 && <PrecipProb lr={lr} units={units} t={t} tag={tag} />}
       {/* Keyed by coordinate so a place switch REMOUNTS the AI narrative — its
           state resets (no stale summary for the previous place) and any in-flight
           copilot request from the old place is abandoned on unmount. */}
@@ -154,18 +155,23 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
           {hover !== null && days[hover] && (
             <motion.div
               key="spine-tip"
-              className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2.5 py-1.5 text-center shadow-lg backdrop-blur"
+              className={cn(TOOLTIP_BOX, "top-0 -translate-x-1/2")}
               style={{ left: `${Math.max(12, Math.min(88, ((hover + 0.5) / days.length) * 100))}%` }}
               initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.14, ease: EASE }}
+              aria-hidden="true"
             >
-              <div className="text-[10px] font-medium text-ink-dim">{fmtDay(days[hover].date)}{days[hover].beyondSkill ? " ·" : ""}</div>
-              <div className="tnum flex items-center gap-2 text-[11px] font-semibold">
+              <div className="flex items-center gap-1.5">
+                <span className="size-1.5 shrink-0 rounded-full" style={{ background: tempColor(days[hover].tmax), boxShadow: `0 0 6px ${tempColor(days[hover].tmax)}` }} />
+                <span className="text-[10px] font-medium tabular-nums leading-none text-ink-dim">{fmtDay(days[hover].date)}</span>
+              </div>
+              <div className="tnum mt-0.5 flex items-center gap-2 text-[12px] font-semibold leading-tight">
                 <span style={{ color: tempColor(days[hover].tmax) }}>↑{fmtTemp(days[hover].tmax, units, true, tag)}</span>
                 <span style={{ color: tempColor(days[hover].tmin) }}>↓{fmtTemp(days[hover].tmin, units, true, tag)}</span>
               </div>
+              {days[hover].beyondSkill && <div className="mt-0.5 text-[10px] font-medium leading-tight text-ink-soft">{t("lr.ensemble")}</div>}
             </motion.div>
           )}
         </AnimatePresence>
@@ -266,16 +272,21 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
           {hover !== null && cone[hover] && (
             <motion.div
               key="cone-tip"
-              className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2.5 py-1.5 text-center shadow-lg backdrop-blur"
+              className={cn(TOOLTIP_BOX, "top-0 -translate-x-1/2")}
               style={{ left: `${Math.max(14, Math.min(86, (hover / (cone.length - 1 || 1)) * 100))}%` }}
               initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
             >
-              <div className="text-[10px] font-medium text-ink-dim">{fmtDay(cone[hover].date)}</div>
-              <div className="tnum text-[12px] font-semibold" style={{ color: BRAND }}>{n0(conv(cone[hover].p50), tag)}°</div>
-              <div className="tnum text-[10px] text-ink-dim">{n0(conv(cone[hover].p10), tag)}–{n0(conv(cone[hover].p90), tag)}°</div>
+              <TooltipCard
+                content={{
+                  label: fmtDay(cone[hover].date),
+                  value: `${n0(conv(cone[hover].p50), tag)}°`,
+                  sub: `${n0(conv(cone[hover].p10), tag)}–${n0(conv(cone[hover].p90), tag)}° · ⌀ ${n0(conv(cone[hover].p90) - conv(cone[hover].p10), tag)} K`,
+                  accent: BRAND,
+                }}
+              />
             </motion.div>
           )}
         </AnimatePresence>
@@ -295,12 +306,13 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
 
 /* --------------------------- ensemble precip prob -------------------------- */
 
-function PrecipProb({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
+function PrecipProb({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperial"; t: T; tag: string }) {
   const reduce = useReducedMotion();
   // Localized day + short month (e.g. "20. Juni" / "Jun 20") instead of a raw
   // MM-DD ISO slice, so the axis reads correctly in every locale.
   const fmtMd = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const times = lr.cone.map((c) => fmtMd(c.date));
+  const precipColor = (v: number) => (v < 20 ? "rgba(140,165,220,0.7)" : v < 50 ? ACCENTS.info : v < 75 ? BRAND : ACCENTS.teal);
   // Mark the wettest day in the outlook (only if it's actually a wet signal).
   const peakIdx = lr.precipProb.reduce((best, v, i, arr) => (v > arr[best] ? i : best), 0);
   const peak = lr.precipProb[peakIdx] ?? 0;
@@ -317,6 +329,15 @@ function PrecipProb({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
           tickEvery={5}
           tickLabel={(i) => times[i] ?? ""}
           formatValue={(v) => `${n0(v, tag)}%`}
+          tip={(i) => {
+            const p50 = lr.cone[i]?.p50;
+            return {
+              label: times[i],
+              value: `${n0(lr.precipProb[i], tag)} %`,
+              sub: p50 != null ? `${t("lr.cone")} ${fmtNum(Math.round(units === "imperial" ? p50 * 1.8 + 32 : p50), tag)}°` : undefined,
+              accent: precipColor(lr.precipProb[i]),
+            };
+          }}
         />
         {lr.precipProb.length > 0 && peak >= 50 && (
           <motion.span
