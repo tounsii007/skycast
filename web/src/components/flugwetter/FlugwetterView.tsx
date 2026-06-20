@@ -34,7 +34,7 @@ import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { HeatStrip } from "@/components/ui/HeatStrip";
-import { TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
+import { TOOLTIP_BOX, TooltipCard, type TipContent } from "@/components/ui/chart-tooltip";
 import { CountUp } from "@/components/ui/CountUp";
 import { Segmented } from "@/components/ui/Segmented";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -113,6 +113,14 @@ export function FlugwetterView() {
             value={<CountUp value={fw.densityAltitudeFt} format={(v) => `${n0(v, tag)} ft`} />}
             caption={`${t("fw.fieldElev")} ${n0(fw.elevationFt, tag)} ft`}
             alert={fw.densityAltitudeFt > fw.elevationFt + 3000}
+            tip={{
+              label: t("fw.densityAltitude"),
+              value: `${n0(fw.densityAltitudeFt, tag)} ft`,
+              sub: `${t("fw.fieldElev")} ${n0(fw.elevationFt, tag)} ft`,
+              delta: `${fw.densityAltitudeFt - fw.elevationFt >= 0 ? "+" : ""}${n0(fw.densityAltitudeFt - fw.elevationFt, tag)} ft`,
+              deltaColor: fw.densityAltitudeFt > fw.elevationFt + 2000 ? ACCENTS.warn : ACCENTS.info,
+              accent: fw.densityAltitudeFt > fw.elevationFt + 2000 ? ACCENTS.warn : ACCENTS.info,
+            }}
           />
         </motion.div>
         <motion.div variants={tileVariant}>
@@ -122,6 +130,7 @@ export function FlugwetterView() {
             label={t("fw.freezingLevel")}
             value={<CountUp value={fw.freezingLevelFt} format={(v) => `${n0(v, tag)} ft`} />}
             caption={`0 °C`}
+            tip={{ label: t("fw.freezingLevel"), value: `${n0(fw.freezingLevelFt, tag)} ft`, sub: "0 °C", accent: ACCENTS.cold }}
           />
         </motion.div>
         <motion.div variants={tileVariant}>
@@ -135,6 +144,12 @@ export function FlugwetterView() {
             value={<CountUp value={gustFactorKt(fw.surface.windKt, fw.surface.gustKt)} format={(v) => `${n0(v, tag)} kt`} />}
             caption={`${n0(fw.surface.windKt, tag)} / ${n0(fw.surface.gustKt, tag)} kt`}
             alert={gustFactorKt(fw.surface.windKt, fw.surface.gustKt) >= 10}
+            tip={{
+              label: t("fw.gustFactor"),
+              value: `${n0(gustFactorKt(fw.surface.windKt, fw.surface.gustKt), tag)} kt`,
+              sub: `${t("m.wind")} ${n0(fw.surface.windKt, tag)} · G ${n0(fw.surface.gustKt, tag)} kt`,
+              accent: windColor(fw.surface.gustKt),
+            }}
           />
         </motion.div>
       </motion.div>
@@ -254,7 +269,24 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
       <div className="mt-3 grid grid-cols-1 items-center gap-4 sm:grid-cols-[160px_1fr]">
         <RunwayDiagram heading={heading} windDir={windDir} windColor={windColor(windKt)} />
         <div className="grid grid-cols-2 gap-3">
-          <WindComp label={t("fw.crosswind")} value={xw} gust={xwGust} unit="kt" tag={tag} color={xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good} sub={side === "none" ? "" : side === "left" ? "←" : "→"} alert={xw >= 15} />
+          <WindComp
+            label={t("fw.crosswind")}
+            value={xw}
+            gust={xwGust}
+            unit="kt"
+            tag={tag}
+            color={xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good}
+            sub={side === "none" ? "" : side === "left" ? "←" : "→"}
+            alert={xw >= 15}
+            tip={{
+              label: t("fw.crosswind"),
+              value: `${n0(xw, tag)} kt`,
+              sub: side === "none" ? undefined : `${side === "left" ? "←" : "→"} ${compass(windDir)}`,
+              delta: xwGust > xw + 0.5 ? `G ${n0(xwGust, tag)} kt` : undefined,
+              deltaColor: xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good,
+              accent: xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good,
+            }}
+          />
           <WindComp
             label={tail ? t("fw.tailwind") : t("fw.headwind")}
             value={Math.abs(hw)}
@@ -263,6 +295,12 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             color={tail ? ACCENTS.bad : ACCENTS.good}
             sub={tail ? "⚠" : ""}
             alert={tail}
+            tip={{
+              label: tail ? t("fw.tailwind") : t("fw.headwind"),
+              value: `${n0(Math.abs(hw), tag)} kt`,
+              sub: `${t("m.wind")} ${n0(windKt, tag)} kt ${compass(windDir)}`,
+              accent: tail ? ACCENTS.bad : ACCENTS.good,
+            }}
           />
         </div>
       </div>
@@ -270,15 +308,22 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
   );
 }
 
-function WindComp({ label, value, gust, unit, tag, color, sub, alert }: { label: string; value: number; gust?: number; unit: string; tag: string; color: string; sub?: string; alert?: boolean }) {
+function WindComp({ label, value, gust, unit, tag, color, sub, alert, tip }: { label: string; value: number; gust?: number; unit: string; tag: string; color: string; sub?: string; alert?: boolean; tip?: TipContent }) {
   const reduce = useReducedMotion();
   const pulse = alert && !reduce;
   return (
     <motion.div
-      className="rounded-2xl inset-surface p-3"
+      className="group relative rounded-2xl inset-surface p-3 outline-none focus-visible:ring-2 focus-visible:ring-white/30"
       animate={pulse ? { boxShadow: [`0 0 0 0 ${color}00`, `0 0 0 3px ${color}55`, `0 0 0 0 ${color}00`] } : undefined}
       transition={pulse ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
+      tabIndex={tip ? 0 : undefined}
+      aria-label={tip ? `${label}: ${tip.value}${tip.sub ? ` · ${tip.sub}` : ""}` : undefined}
     >
+      {tip && (
+        <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
+          <TooltipCard content={tip} />
+        </div>
+      )}
       <div className="flex items-center justify-between text-[11px] font-medium text-ink-dim">
         <span>{label}</span>
         {sub && <span aria-hidden="true" style={{ color }}>{sub}</span>}
@@ -345,19 +390,26 @@ function WindsAloft({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
     <GlassCard edge="aurora" edgeColor={windColor(fw.surface.windKt)}>
       <CardLabel>{t("fw.windsAloft")}</CardLabel>
       <div className="mt-2 flex flex-col gap-1.5">
-        {ordered.map((lvl, i) => (
-          <AloftRow key={lvl.hPa} lvl={lvl} t={t} tag={tag} index={i} />
-        ))}
+        {ordered.map((lvl, i) => {
+          // Bulk wind shear to the adjacent level (the layer below, or above for
+          // the lowest row) — the turbulence cue for that level.
+          const nb = ordered[i + 1] ?? ordered[i - 1];
+          const shearBand = nb && nb !== lvl
+            ? windShearKtPer1000(lvl.windKt, lvl.windDir, nb.windKt, nb.windDir, Math.abs(nb.altitudeFt - lvl.altitudeFt)).band
+            : undefined;
+          return <AloftRow key={lvl.hPa} lvl={lvl} t={t} tag={tag} index={i} shearBand={shearBand} />;
+        })}
       </div>
     </GlassCard>
   );
 }
 
-function AloftRow({ lvl, t, tag, index }: { lvl: AloftLevel; t: T; tag: string; index: number }) {
+function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; tag: string; index: number; shearBand?: "light" | "moderate" | "strong" }) {
   const col = windColor(lvl.windKt);
   const reduce = useReducedMotion();
   const [hover, setHover] = useState(false);
   const icingWord = lvl.icing === "likely" ? t("fw.iceLikely") : lvl.icing === "possible" ? t("fw.icePossible") : "";
+  const shearWord = shearBand === "strong" ? t("fw.shearStrong") : shearBand === "moderate" ? t("fw.shearMod") : shearBand === "light" ? t("fw.shearLight") : "";
   const tempStr = `${Math.round(lvl.tempC) > 0 ? "+" : ""}${n0(lvl.tempC, tag)}°`;
   return (
     <motion.div
@@ -387,6 +439,8 @@ function AloftRow({ lvl, t, tag, index }: { lvl: AloftLevel; t: T; tag: string; 
                 label: `${lvl.hPa} hPa · ${n0(lvl.altitudeFt, tag)} ft`,
                 value: `${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir)}`,
                 sub: `${tempStr}${icingWord ? ` · ${icingWord}` : ""}`,
+                delta: shearWord ? `${t("fw.turbulence")}: ${shearWord}` : undefined,
+                deltaColor: shearBand === "strong" ? ACCENTS.bad : shearBand === "moderate" ? ACCENTS.warn : ACCENTS.info,
                 accent: col,
               }}
             />
@@ -431,15 +485,22 @@ function AloftRow({ lvl, t, tag, index }: { lvl: AloftLevel; t: T; tag: string; 
 
 /* ------------------------------ QNH + perf tiles -------------------------- */
 
-function PerfTile({ icon: Icon, color, label, value, caption, alert }: { icon: typeof Wind; color: string; label: string; value: React.ReactNode; caption: string; alert?: boolean }) {
+function PerfTile({ icon: Icon, color, label, value, caption, alert, tip }: { icon: typeof Wind; color: string; label: string; value: React.ReactNode; caption: string; alert?: boolean; tip?: TipContent }) {
   const reduce = useReducedMotion();
   const pulse = alert && !reduce;
   return (
     <motion.div
-      className="h-full rounded-3xl"
+      className="group relative h-full rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-white/30"
       animate={pulse ? { boxShadow: [`0 0 0 0 ${color}00`, `0 0 0 3px ${color}55`, `0 0 0 0 ${color}00`] } : undefined}
       transition={pulse ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
+      tabIndex={tip ? 0 : undefined}
+      aria-label={tip ? `${label}: ${tip.value}${tip.delta ? ` (${tip.delta})` : ""}` : undefined}
     >
+      {tip && (
+        <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
+          <TooltipCard content={tip} />
+        </div>
+      )}
       <GlassCard padded={false} className="h-full p-3.5">
         <div className="flex items-center gap-2">
           <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${color}1f`, color }}>
