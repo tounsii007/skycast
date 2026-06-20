@@ -189,18 +189,26 @@ function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
           </div>
         </div>
         <div className="flex gap-2">
-          {(["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[]).map((c) => (
-            <span
-              key={c}
-              className={cn(
-                "rounded-xl px-2.5 py-1 text-[11px] font-semibold transition",
-                c === fw.category ? "text-ink" : "text-ink-dim/60",
-              )}
-              style={c === fw.category ? { background: `${categoryColor(c)}26`, color: categoryColor(c) } : undefined}
-            >
-              {c}
-            </span>
-          ))}
+          {(["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[]).map((c) => {
+            const on = c === fw.category;
+            return (
+              <span key={c} className="relative rounded-xl px-2.5 py-1 text-[11px] font-semibold">
+                {on && (
+                  // Shared-layout highlight: slides to the active category when it
+                  // changes (place switch) instead of hard-cutting. Off for reduced motion.
+                  <motion.span
+                    layoutId={reduce ? undefined : "fw-cat-active"}
+                    className="absolute inset-0 rounded-xl"
+                    style={{ background: `${categoryColor(c)}26` }}
+                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                  />
+                )}
+                <span className={cn("relative z-10", !on && "text-ink-dim/60")} style={on ? { color: categoryColor(c) } : undefined}>
+                  {c}
+                </span>
+              </span>
+            );
+          })}
         </div>
       </div>
     </GlassCard>
