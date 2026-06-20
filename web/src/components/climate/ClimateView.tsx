@@ -111,7 +111,7 @@ export function ClimateView() {
       <AnomalyHero c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} monthLong={monthLong} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Normals c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} />
+        <Normals c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} monthLong={monthLong} />
         <Trend c={c} units={units} t={t} tag={tag} />
       </div>
 
@@ -231,7 +231,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
 
 /* --------------------------------- normals --------------------------------- */
 
-function Normals({ c, units, t, tag, monthLabels }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[] }) {
+function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[]; monthLong: string[] }) {
   const temps = c.monthlyTempNormal.map((v) => v ?? 0);
   const precip = c.monthlyPrecipNormal.map((v) => v ?? 0);
   return (
@@ -242,7 +242,7 @@ function Normals({ c, units, t, tag, monthLabels }: { c: Climate; units: "metric
         <HeatStrip
           values={temps}
           colorFor={tempColor}
-          times={monthLabels}
+          times={monthLong}
           height={28}
           tickEvery={1}
           tickLabel={(i) => monthLabels[i]}
@@ -254,7 +254,7 @@ function Normals({ c, units, t, tag, monthLabels }: { c: Climate; units: "metric
         <BarSeries
           values={precip}
           color={(v) => (v < 40 ? ACCENTS.cold : v < 80 ? ACCENTS.info : ACCENTS.teal)}
-          times={monthLabels}
+          times={monthLong}
           height={56}
           tickEvery={1}
           tickLabel={(i) => monthLabels[i]}
