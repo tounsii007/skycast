@@ -95,6 +95,7 @@ function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
 
 function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperial"; t: T; tag: string }) {
   const reduce = useReducedMotion();
+  const [hover, setHover] = useState<number | null>(null);
   const days = lr.days;
   if (days.length === 0) return null; // guard: no spine → no Infinity-based geometry
   const lo = Math.min(...days.map((d) => d.tmin));
@@ -110,14 +111,24 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
         <CardLabel>{t("lr.spine")}</CardLabel>
         <span className="tnum text-xs text-ink-dim">{fmtTemp(lo, units, true, tag)} · {fmtTemp(hi, units, true, tag)}</span>
       </div>
-      <div className="relative mt-3 flex items-end gap-px" style={{ height }}>
+      <div
+        className="relative mt-3 flex cursor-crosshair items-end gap-px"
+        style={{ height }}
+        onPointerMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
+          setHover(Math.floor(frac * days.length));
+        }}
+        onPointerLeave={() => setHover(null)}
+      >
         {/* skill-horizon marker */}
         <div className="pointer-events-none absolute inset-y-0 border-l border-dashed border-white/25" style={{ left: `${skillFrac * 100}%` }} aria-hidden="true" />
         {days.map((d, i) => {
           const top = (1 - yFrac(d.tmax)) * 100;
           const bottom = (1 - yFrac(d.tmin)) * 100;
+          const active = hover === i;
           return (
-            <div key={d.date} className="relative h-full flex-1" title={`${fmtDay(d.date)} · ${fmtTemp(d.tmax, units, true, tag)} / ${fmtTemp(d.tmin, units, true, tag)}`}>
+            <div key={d.date} className="relative h-full flex-1">
               <motion.div
                 className="absolute left-1/2 w-[64%] -translate-x-1/2 rounded-full"
                 style={{
@@ -125,7 +136,9 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
                   bottom: `${100 - bottom}%`,
                   transformOrigin: "bottom",
                   background: `linear-gradient(180deg, ${tempColor(d.tmax)}, ${tempColor(d.tmin)})`,
-                  opacity: d.beyondSkill ? 0.42 : 1, // de-emphasise past the skill horizon
+                  // de-emphasise past the skill horizon; lift the hovered bar.
+                  opacity: hover !== null && !active ? 0.4 : d.beyondSkill ? 0.42 : 1,
+                  boxShadow: active ? `0 0 10px ${tempColor(d.tmean)}88` : undefined,
                 }}
                 initial={reduce ? false : { scaleY: 0 }}
                 animate={{ scaleY: 1 }}
@@ -134,6 +147,25 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
             </div>
           );
         })}
+        <AnimatePresence>
+          {hover !== null && days[hover] && (
+            <motion.div
+              key="spine-tip"
+              className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2.5 py-1.5 text-center shadow-lg backdrop-blur"
+              style={{ left: `${Math.max(12, Math.min(88, ((hover + 0.5) / days.length) * 100))}%` }}
+              initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.14, ease: EASE }}
+            >
+              <div className="text-[10px] font-medium text-ink-dim">{fmtDay(days[hover].date)}{days[hover].beyondSkill ? " ·" : ""}</div>
+              <div className="tnum flex items-center gap-2 text-[11px] font-semibold">
+                <span style={{ color: tempColor(days[hover].tmax) }}>↑{fmtTemp(days[hover].tmax, units, true, tag)}</span>
+                <span style={{ color: tempColor(days[hover].tmin) }}>↓{fmtTemp(days[hover].tmin, units, true, tag)}</span>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
       <div className="mt-1.5 flex text-[9px] text-ink-dim">
         {days.map((d, i) => (i % 3 === 0 ? <span key={d.date} className="tnum" style={{ flex: 3, minWidth: 0 }}>{fmtDay(d.date)}</span> : null))}
