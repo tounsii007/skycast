@@ -339,9 +339,14 @@ function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
                 <div className="mt-1.5 grid place-items-center">
                   <Gauge value={na ? 0 : score} max={100} color={color} size={76} thickness={7} label={na ? t("sev.naData") : n0(score, tag)} labelNode={na ? undefined : <CountUp value={score} format={(v) => n0(v, tag)} />} name={t(`sev.haz.${h.key}`)} />
                 </div>
-                <div className="mt-1 truncate text-center text-[10px] font-medium" style={{ color }}>
+                <motion.div
+                  className="mt-1 truncate text-center text-[10px] font-medium"
+                  style={{ color }}
+                  animate={!na && score >= 70 && !reduce ? { opacity: [1, 0.5, 1] } : undefined}
+                  transition={!na && score >= 70 && !reduce ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
+                >
                   {na ? t("sev.naData") : tierLabel(score)}
-                </div>
+                </motion.div>
               </GlassCard>
             </motion.div>
           );
