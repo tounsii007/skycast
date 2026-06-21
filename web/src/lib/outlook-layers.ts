@@ -106,7 +106,20 @@ export interface LayerSpec {
   rampHex: readonly string[];
   /** units-aware formatted value (for the legend, hover tooltip and summary). */
   fmt: (v: number, units: UnitSystem, tag: string) => string;
+  /** quantization band width in layer units — drives the BANDED raster + the
+   *  stepped legend swatches + (for temp) the isotherm thresholds. */
+  step: number;
+  /** Snap a continuous value to its band representative. Used for the raster
+   *  FILL + contour thresholds ONLY — never for the hover chip / readout, which
+   *  stay continuous (the two-colorizer invariant), so the tooltip keeps reading
+   *  the exact interpolated value. */
+  quantize: (v: number) => number;
 }
+
+/** A value→band snapper: rounds to the nearest multiple of `step` (the band
+ *  representative the ramp then colours). NaN-safe — passes non-finite through
+ *  so the caller's own guard handles empties. */
+const snapper = (step: number) => (v: number) => (Number.isFinite(v) ? Math.round(v / step) * step : v);
 
 const SPECS: Record<OutlookLayer, LayerSpec> = {
   temp: {
@@ -115,6 +128,8 @@ const SPECS: Record<OutlookLayer, LayerSpec> = {
     rgb: tempRamp,
     rampHex: TEMP_STOPS.map((s) => toHex(s[1])),
     fmt: (v, units, tag) => fmtTemp(v, units, true, tag),
+    step: 4, // 4 °C isotherm bands
+    quantize: snapper(4),
   },
   precip: {
     key: "precip",
@@ -122,6 +137,8 @@ const SPECS: Record<OutlookLayer, LayerSpec> = {
     rgb: precipRamp,
     rampHex: PRECIP_STOPS.map((s) => toHex(s[1])),
     fmt: (v, _u, tag) => `${fmtNum(Math.round(v), tag)}%`,
+    step: 20, // 0/20/40/60/80/100 % PoP buckets
+    quantize: snapper(20),
   },
   clouds: {
     key: "clouds",
@@ -129,6 +146,8 @@ const SPECS: Record<OutlookLayer, LayerSpec> = {
     rgb: cloudRamp,
     rampHex: CLOUD_STOPS.map((s) => toHex(s[1])),
     fmt: (v, _u, tag) => `${fmtNum(Math.round(v), tag)}%`,
+    step: 12.5, // 8-okta cloud bands
+    quantize: snapper(12.5),
   },
   wind: {
     key: "wind",
@@ -136,6 +155,8 @@ const SPECS: Record<OutlookLayer, LayerSpec> = {
     rgb: windRamp,
     rampHex: WIND_STOPS.map((s) => toHex(s[1])),
     fmt: (v, units, tag) => `${fmtSpeed(v, units, tag)} ${units === "imperial" ? "mph" : "km/h"}`,
+    step: 10, // 10 km/h wind bands
+    quantize: snapper(10),
   },
 };
 

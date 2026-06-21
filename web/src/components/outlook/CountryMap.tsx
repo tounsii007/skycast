@@ -51,6 +51,94 @@ function idwAt(cx: number, cy: number, pts: { x: number; y: number; t: number }[
   return wsum ? tsum / wsum : 0;
 }
 
+/** 4 °C band-edge thresholds strictly inside the field's range (capped at ~8 so
+ *  the contour set stays legible on a busy map). Empty when the spread is tiny. */
+function tempThresholds(raw: Float32Array): number[] {
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let i = 0; i < raw.length; i++) {
+    const v = raw[i];
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  if (!Number.isFinite(lo) || hi - lo < 2) return [];
+  const step = 4;
+  const out: number[] = [];
+  for (let t = Math.ceil((lo + 0.5) / step) * step; t < hi - 0.5 && out.length < 8; t += step) out.push(t);
+  return out;
+}
+
+/** Marching-squares isolines over a rw×rh lattice of RAW values, emitted as one
+ *  Path2D per threshold in CSS-px space (a cell centre sits at
+ *  ((x+0.5)*sx, (y+0.5)*sy) — the same mapping the raster fill uses). Saddles
+ *  (cases 5 & 10) are split into two segments; flat cells (0/15) skipped. */
+function buildIsolines(values: Float32Array, rw: number, rh: number, sx: number, sy: number, thresholds: number[]): Path2D[] {
+  const X = (cx: number) => (cx + 0.5) * sx;
+  const Y = (cy: number) => (cy + 0.5) * sy;
+  const out: Path2D[] = [];
+  for (const T of thresholds) {
+    const p = new Path2D();
+    for (let y = 0; y < rh - 1; y++) {
+      for (let x = 0; x < rw - 1; x++) {
+        const tl = values[y * rw + x];
+        const tr = values[y * rw + x + 1];
+        const br = values[(y + 1) * rw + x + 1];
+        const bl = values[(y + 1) * rw + x];
+        let idx = 0;
+        if (tl > T) idx |= 8;
+        if (tr > T) idx |= 4;
+        if (br > T) idx |= 2;
+        if (bl > T) idx |= 1;
+        if (idx === 0 || idx === 15) continue;
+        const top = (): [number, number] => [X(x + (T - tl) / (tr - tl)), Y(y)];
+        const bot = (): [number, number] => [X(x + (T - bl) / (br - bl)), Y(y + 1)];
+        const lft = (): [number, number] => [X(x), Y(y + (T - tl) / (bl - tl))];
+        const rgt = (): [number, number] => [X(x + 1), Y(y + (T - tr) / (br - tr))];
+        const seg = (a: [number, number], b: [number, number]) => {
+          p.moveTo(a[0], a[1]);
+          p.lineTo(b[0], b[1]);
+        };
+        switch (idx) {
+          case 1:
+          case 14:
+            seg(lft(), bot());
+            break;
+          case 2:
+          case 13:
+            seg(bot(), rgt());
+            break;
+          case 3:
+          case 12:
+            seg(lft(), rgt());
+            break;
+          case 4:
+          case 11:
+            seg(top(), rgt());
+            break;
+          case 5:
+            seg(lft(), top());
+            seg(bot(), rgt());
+            break;
+          case 6:
+          case 9:
+            seg(top(), bot());
+            break;
+          case 7:
+          case 8:
+            seg(lft(), top());
+            break;
+          case 10:
+            seg(lft(), bot());
+            seg(top(), rgt());
+            break;
+        }
+      }
+    }
+    out.push(p);
+  }
+  return out;
+}
+
 /**
  * The broadcast-style panel: a country silhouette filled with a temperature
  * heatmap (clipped canvas raster) for the selected day, an outline glow,
@@ -128,11 +216,17 @@ export function CountryMap({
     return [lo, hi] as const;
   }, [grid, field]);
 
-  // Legend gradient for the active layer (its ramp stops, evenly spaced).
+  // Legend gradient for the active layer — HARD-STOP swatches so the bar reads as
+  // discrete bands, matching the quantized raster (each ramp colour holds its
+  // slice with no blend), rather than a smooth blend that the field no longer is.
   const rampCss = useMemo(() => {
     const hex = spec.rampHex;
-    const stops = hex.map((c, i) => `${c} ${Math.round((i / (hex.length - 1 || 1)) * 100)}%`).join(", ");
-    return `linear-gradient(90deg, ${stops})`;
+    const n = hex.length;
+    const stops: string[] = [];
+    hex.forEach((c, i) => {
+      stops.push(`${c} ${Math.round((i / n) * 100)}%`, `${c} ${Math.round(((i + 1) / n) * 100)}%`);
+    });
+    return `linear-gradient(90deg, ${stops.join(", ")})`;
   }, [spec]);
 
   // National heatmap field statistics (min / mean / max) over the selected-day
@@ -226,29 +320,50 @@ export function CountryMap({
     const data = img.data;
     const sx = w / rw;
     const sy = h / rh;
+    const isTemp = layer === "temp";
+    // precip / clouds encode QUANTITY in the alpha channel (0 % ≈ see-through, a
+    // full deck ≈ opaque), so a dry/clear country shows the silhouette through
+    // it instead of a flat slab. temp / wind stay fully opaque.
+    const isAlpha = layer === "precip" || layer === "clouds";
+    // RAW (un-quantized) IDW value per cell, lifted into a typed array so the
+    // temp isotherms contour the SAME lattice the fill used — no second IDW pass.
+    const raw = new Float32Array(rw * rh);
     for (let py = 0; py < rh; py++) {
       for (let px = 0; px < rw; px++) {
-        const val = idwAt((px + 0.5) * sx, (py + 0.5) * sy, projPts);
-        const [r, g, b] = spec.rgb(val);
+        const v = idwAt((px + 0.5) * sx, (py + 0.5) * sy, projPts);
+        raw[py * rw + px] = v;
+        // BANDED fill: snap to the layer's band before colouring (the hover chip
+        // stays continuous, so tooltip parity is automatic).
+        const [r, g, b] = spec.rgb(spec.quantize(v));
         const o = (py * rw + px) * 4;
         data[o] = r;
         data[o + 1] = g;
         data[o + 2] = b;
-        data[o + 3] = 255;
+        const f = Math.min(1, Math.max(0, v / 100));
+        data[o + 3] = isAlpha ? Math.round(255 * (layer === "precip" ? 0.12 + 0.8 * f : 0.1 + 0.7 * f)) : 255;
       }
     }
     octx.putImageData(img, 0, 0);
 
-    // 1px box-blur on the tiny raster melts IDW banding (negligible cost).
-    const blurred = document.createElement("canvas");
-    blurred.width = rw;
-    blurred.height = rh;
-    const bctx = blurred.getContext("2d");
-    const src: CanvasImageSource = bctx ? blurred : off;
-    if (bctx) {
-      bctx.filter = "blur(1px)";
-      bctx.drawImage(off, 0, 0);
+    // Temp gets a hair of blur to melt residual band stair-steps beneath its
+    // isotherms; precip/clouds/wind stay crisp — their banding IS the signal.
+    let src: CanvasImageSource = off;
+    if (isTemp) {
+      const blurred = document.createElement("canvas");
+      blurred.width = rw;
+      blurred.height = rh;
+      const bctx = blurred.getContext("2d");
+      if (bctx) {
+        bctx.filter = "blur(0.6px)";
+        bctx.drawImage(off, 0, 0);
+        src = blurred;
+      }
     }
+
+    // Temp isotherms: marching-squares contours at each 4 °C band edge in the
+    // day's range, pre-built once (scaled to CSS px) and stroked each crossfade
+    // frame so they fade in with the raster.
+    const isolines = isTemp ? buildIsolines(raw, rw, rh, sx, sy, tempThresholds(raw)) : [];
 
     const reduced =
       typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -263,6 +378,14 @@ export function CountryMap({
       ctx.imageSmoothingQuality = "high";
       ctx.globalAlpha = 0.92 * a;
       ctx.drawImage(src, 0, 0, rw, rh, 0, 0, w, h);
+      // Isotherms over the temp fill — thin white contours, fading in with it.
+      if (isolines.length) {
+        ctx.globalAlpha = 0.34 * a;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1;
+        ctx.lineJoin = "round";
+        for (const iso of isolines) ctx.stroke(iso);
+      }
       ctx.restore();
     };
     // Paint the final frame immediately so the heatmap is never blank — even in
@@ -279,9 +402,9 @@ export function CountryMap({
     }
     return () => cancelAnimationFrame(fadeRaf);
     // selectedDay is in the deps so a day-switch always retriggers the crossfade
-    // even if two days happen to share an identical field; `spec` so the raster
-    // recolours when the layer changes.
-  }, [projPts, path, w, h, projector, selectedDay, spec]);
+    // even if two days happen to share an identical field; `spec`/`layer` so the
+    // raster recolours + re-bands when the layer changes.
+  }, [projPts, path, w, h, projector, selectedDay, spec, layer]);
 
   /* ---- city pills: project, prune overlaps, attach nearest-grid wind ---- */
   // City rotation: only a non-overlapping SUBSET of the (now larger) city pool is
