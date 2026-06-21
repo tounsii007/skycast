@@ -531,6 +531,78 @@ class _HeatPainter extends CustomPainter {
         canvas.drawRect(Rect.fromLTWH(x, y, step + 1, step + 1), paint);
       }
     }
+    if (layer == _Layer.temp) _isotherms(canvas, size);
+  }
+
+  // True isotherm contours via marching squares over a sampled lattice — thin
+  // white 4°C lines (mirrors the web CountryMap isolines).
+  void _isotherms(Canvas canvas, Size size) {
+    const gn = 48;
+    final lat = List<double>.generate(
+      gn * gn,
+      (i) => _OutlookScreenState._idw(samples, (i % gn) / (gn - 1), (i ~/ gn) / (gn - 1), _Layer.temp),
+    );
+    double v(int gx, int gy) => lat[gy * gn + gx];
+    var lo = double.infinity, hi = -double.infinity;
+    for (final x in lat) {
+      lo = math.min(lo, x);
+      hi = math.max(hi, x);
+    }
+    final thresholds = <double>[];
+    for (var th = (lo / 4).ceil() * 4.0; th < hi && thresholds.length < 8; th += 4) {
+      thresholds.add(th);
+    }
+    if (thresholds.isEmpty) return;
+    final cw = size.width / (gn - 1), ch = size.height / (gn - 1);
+    final line = Paint()
+      ..color = const Color(0x57FFFFFF)
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    double lerp(double a, double b, double th) => (b - a).abs() < 1e-9 ? 0.5 : (th - a) / (b - a);
+    for (final th in thresholds) {
+      for (var gy = 0; gy < gn - 1; gy++) {
+        for (var gx = 0; gx < gn - 1; gx++) {
+          final tl = v(gx, gy), tr = v(gx + 1, gy), br = v(gx + 1, gy + 1), bl = v(gx, gy + 1);
+          var idx = 0;
+          if (tl > th) idx |= 8;
+          if (tr > th) idx |= 4;
+          if (br > th) idx |= 2;
+          if (bl > th) idx |= 1;
+          if (idx == 0 || idx == 15) continue;
+          Offset top() => Offset((gx + lerp(tl, tr, th)) * cw, gy * ch);
+          Offset right() => Offset((gx + 1) * cw, (gy + lerp(tr, br, th)) * ch);
+          Offset bottom() => Offset((gx + lerp(bl, br, th)) * cw, (gy + 1) * ch);
+          Offset left() => Offset(gx * cw, (gy + lerp(tl, bl, th)) * ch);
+          switch (idx) {
+            case 1:
+            case 14:
+              canvas.drawLine(left(), bottom(), line);
+            case 2:
+            case 13:
+              canvas.drawLine(bottom(), right(), line);
+            case 3:
+            case 12:
+              canvas.drawLine(left(), right(), line);
+            case 4:
+            case 11:
+              canvas.drawLine(top(), right(), line);
+            case 6:
+            case 9:
+              canvas.drawLine(top(), bottom(), line);
+            case 7:
+            case 8:
+              canvas.drawLine(left(), top(), line);
+            case 5:
+              canvas.drawLine(left(), top(), line);
+              canvas.drawLine(bottom(), right(), line);
+            case 10:
+              canvas.drawLine(left(), bottom(), line);
+              canvas.drawLine(top(), right(), line);
+          }
+        }
+      }
+    }
   }
 
   @override
