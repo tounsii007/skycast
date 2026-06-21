@@ -14,6 +14,7 @@ import {
   type Recommendation,
 } from "@/lib/copilot-engine";
 import { weatherInfo } from "@/lib/weather-codes";
+import { fmtZoned } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -43,12 +44,11 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
   // (numbers, colors, Intl-localized hours), so no new translation strings.
   const hours = hourlyOutdoor(ctx, 14);
   const best = bestOutdoorWindow(hours, 3);
-  const fmtH = (iso: string) =>
-    new Intl.DateTimeFormat(tag, { hour: "numeric", hour12: false, timeZone: forecast.timezone }).format(new Date(iso));
+  // Location-local clocks, correct across the viewer's browser zone (fmtZoned).
+  const fmtH = (iso: string) => fmtZoned(iso, tag, { hour: "numeric", hour12: false }, forecast.timezone);
   const bestStart = best ? new Date(best.startTime).getTime() : 0;
   const bestEnd = best ? new Date(best.endTime).getTime() : 0;
-  const fmtClock = (iso: string) =>
-    new Intl.DateTimeFormat(tag, { hour: "numeric", minute: "2-digit", timeZone: forecast.timezone }).format(new Date(iso));
+  const fmtClock = (iso: string) => fmtZoned(iso, tag, { hour: "numeric", minute: "2-digit" }, forecast.timezone);
 
   // Sun window today (sunrise → now → sunset) — data only.
   const day0 = forecast.daily[0];

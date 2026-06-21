@@ -6,7 +6,7 @@ import { smoothPath } from "@/lib/smooth";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, toSpeed, toTemp } from "@/lib/units";
+import { fmtNum, fmtZoned, toSpeed, toTemp } from "@/lib/units";
 import { pluralFrom } from "@/lib/plural";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -63,9 +63,9 @@ export function StatsChart() {
     const step = days.length > 10 ? 3 : days.length > 6 ? 2 : 1;
     const labelled = (i: number) => i % step === 0 || i === days.length - 1;
 
-    const labels = days.map((d) =>
-      new Intl.DateTimeFormat(tag, { weekday: "short" }).format(new Date(d.date)),
-    );
+    // d.date is a date-only LOCAL day; fmtZoned UTC-pins it so the weekday tick
+    // never slips a day with the viewer's browser zone (was new Date()+no timeZone).
+    const labels = days.map((d) => fmtZoned(d.date, tag, { weekday: "short" }));
 
     const spdUnit = units === "imperial" ? "mph" : "km/h";
     const degUnit = units === "imperial" ? "°F" : "°C";

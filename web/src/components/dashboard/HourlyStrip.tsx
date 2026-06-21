@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, fmtZoned } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -30,9 +30,7 @@ export function HourlyStrip() {
     .slice(0, 24);
 
   const sh = hours[Math.min(sel, hours.length - 1)] ?? hours[0];
-  const selTime = sh
-    ? new Intl.DateTimeFormat(tag, { hour: "2-digit", minute: "2-digit", timeZone: forecast.timezone }).format(new Date(sh.time))
-    : "";
+  const selTime = sh ? fmtZoned(sh.time, tag, { hour: "2-digit", minute: "2-digit" }, forecast.timezone) : "";
 
   return (
     <GlassCard edge="ring">
@@ -50,11 +48,7 @@ export function HourlyStrip() {
         className="-mx-2 mt-3 flex gap-1 overflow-x-auto px-2 py-1 no-scrollbar"
       >
         {hours.map((h, idx) => {
-          const d = new Date(h.time);
-          const label =
-            idx === 0
-              ? t("lbl.now")
-              : new Intl.DateTimeFormat(tag, { hour: "numeric", timeZone: forecast.timezone }).format(d);
+          const label = idx === 0 ? t("lbl.now") : fmtZoned(h.time, tag, { hour: "numeric" }, forecast.timezone);
           const active = idx === sel;
           return (
             <motion.button

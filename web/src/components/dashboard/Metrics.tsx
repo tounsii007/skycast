@@ -7,7 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
-import { aqiBand, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, toDistance, uvBand } from "@/lib/units";
+import { aqiBand, clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
 import { weatherKind } from "@/lib/weather-codes";
 import { Gauge } from "@/components/ui/Gauge";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -200,24 +200,24 @@ export function SunriseSunsetCard() {
     return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
   const today = forecast.daily[0];
-  const rise = new Date(today.sunrise).getTime();
-  const set = new Date(today.sunset).getTime();
-  // Some fallback providers (e.g. MET Norway compact) omit sunrise/sunset; guard
-  // against Invalid Date / NaN so the card shows "—" instead of throwing
-  // "Invalid time value" or rendering "NaNh NaNm".
-  const sunValid = Number.isFinite(rise) && Number.isFinite(set) && set > rise;
-  const frac = !sunValid || now == null ? 0 : Math.max(0, Math.min(1, (now - rise) / (set - rise)));
-  const isUp = sunValid && now != null && frac > 0 && frac < 1;
+  // Sunrise/sunset are LOCAL wall-clocks (naive-local for Open-Meteo). Work in
+  // minutes-of-day IN THE LOCATION ZONE so the arc position + the day/night scene
+  // match local reality regardless of the VIEWER's browser timezone. (The old
+  // epoch subtraction parsed naive strings in the browser zone and mis-placed the
+  // sun — e.g. a near-night sun at the location's local noon when viewed cross-zone.)
+  // Some fallback providers (e.g. MET Norway compact) omit sunrise/sunset; the
+  // null guards keep the card showing "—" instead of NaN.
+  const riseMin = clockMinutes(today.sunrise);
+  const setMin = clockMinutes(today.sunset);
+  const nowMin = now == null ? null : minutesOfDayInZone(now, forecast.timezone);
+  const sunValid = riseMin != null && setMin != null && setMin > riseMin;
+  const frac = !sunValid || nowMin == null ? 0 : Math.max(0, Math.min(1, (nowMin - riseMin) / (setMin - riseMin)));
+  const isUp = sunValid && nowMin != null && frac > 0 && frac < 1;
 
-  const fmt = (iso: string) => {
-    const d = new Date(iso);
-    return Number.isNaN(d.getTime())
-      ? "—"
-      : new Intl.DateTimeFormat(tag, { hour: "numeric", minute: "2-digit", timeZone: forecast.timezone }).format(d);
-  };
-  const lengthMs = sunValid ? set - rise : NaN;
-  const h = Math.floor(lengthMs / 3600_000);
-  const m = Math.floor((lengthMs % 3600_000) / 60000);
+  const fmt = (iso: string) => fmtZoned(iso, tag, { hour: "numeric", minute: "2-digit" }, forecast.timezone) || "—";
+  const lengthMin = sunValid ? setMin - riseMin : NaN;
+  const h = Math.floor(lengthMin / 60);
+  const m = Math.floor(lengthMin % 60);
 
   // Sun position along the daylight arc (frac = elapsed daylight).
   const angle = Math.PI * (1 - frac);

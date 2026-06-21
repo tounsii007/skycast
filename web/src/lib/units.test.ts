@@ -8,6 +8,9 @@ import {
   fmtTemp,
   fmtSpeed,
   fmtClock,
+  fmtZoned,
+  clockMinutes,
+  minutesOfDayInZone,
   compass,
   dewPoint,
   aqiBand,
@@ -205,5 +208,44 @@ describe("fmtClock — naive-local wall-clock formatting", () => {
   it("returns an empty string for an unparseable input", () => {
     expect(fmtClock("not-a-time", "de")).toBe("");
     expect(fmtClock("", "de")).toBe("");
+  });
+});
+
+describe("fmtZoned — cross-zone-correct forecast time/day formatting", () => {
+  it("renders naive-local Open-Meteo strings VERBATIM, independent of any zone", () => {
+    // The viewer's browser zone (the `tz` arg here) must NOT shift a naive-local
+    // time — it is already the place's wall-clock. This is the bug the audit found.
+    expect(fmtZoned("2026-06-21T14:00", "de", { hour: "2-digit", minute: "2-digit" }, "America/New_York")).toBe("14:00");
+    expect(fmtZoned("2026-06-21T05:10", "de", { hour: "2-digit", minute: "2-digit" }, "Pacific/Auckland")).toBe("05:10");
+  });
+
+  it("renders absolute met.no UTC-Z instants in the LOCATION zone", () => {
+    // 12:00Z in New York (EDT, UTC-4 on this date) is 08:00 local.
+    expect(fmtZoned("2026-06-21T12:00Z", "de", { hour: "2-digit", minute: "2-digit" }, "America/New_York")).toBe("08:00");
+  });
+
+  it("renders a date-only string as that exact calendar day (no off-by-one)", () => {
+    expect(fmtZoned("2026-06-21", "en", { weekday: "short" })).toBe("Sun"); // Jun 21 2026 is a Sunday
+    expect(fmtZoned("2026-06-21", "en", { month: "short", day: "numeric" })).toBe("Jun 21");
+  });
+
+  it("returns empty for empty / unparseable input (callers keep their — fallback)", () => {
+    expect(fmtZoned("", "en", { hour: "numeric" })).toBe("");
+    expect(fmtZoned("nope", "en", { hour: "numeric" })).toBe("");
+  });
+});
+
+describe("clockMinutes / minutesOfDayInZone", () => {
+  it("clockMinutes pulls minutes-of-day from a naive string", () => {
+    expect(clockMinutes("2026-06-21T05:10")).toBe(310);
+    expect(clockMinutes("2026-06-21T00:00")).toBe(0);
+    expect(clockMinutes("2026-06-21")).toBeNull();
+  });
+
+  it("minutesOfDayInZone reads the wall-clock minute in a given zone", () => {
+    // 12:00Z → 14:00 in Berlin (CEST) = 840 minutes; → 08:00 in New York = 480.
+    const epoch = Date.UTC(2026, 5, 21, 12, 0);
+    expect(minutesOfDayInZone(epoch, "Europe/Berlin")).toBe(14 * 60);
+    expect(minutesOfDayInZone(epoch, "America/New_York")).toBe(8 * 60);
   });
 });

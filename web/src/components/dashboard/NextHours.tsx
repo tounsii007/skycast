@@ -4,7 +4,7 @@ import { CloudRain, Thermometer } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtTemp, tempColor } from "@/lib/units";
+import { fmtNum, fmtTemp, fmtZoned, tempColor } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { HeatStrip } from "@/components/ui/HeatStrip";
 import { BarSeries } from "@/components/ui/BarSeries";
@@ -13,15 +13,11 @@ import { Skeleton } from "@/components/ui/Skeleton";
 // Warm amber for the temperature card's breathing edge (matches the heatmap's hot end).
 const ACCENT_WARM = "#ff9f43";
 
-/** Localized HH:MM for a forecast hour, using the place's IANA timezone — the
- *  same approach HourlyStrip uses, so labels stay correct for the met.no
- *  fallback's Etc/GMT zones too. */
+/** Localized HH:MM for a forecast hour in the PLACE's local clock, correct for
+ *  both providers and the viewer's browser zone (see fmtZoned): naive-local
+ *  Open-Meteo strings render verbatim, met.no UTC-Z instants format in `timezone`. */
 function hourLabel(iso: string, timezone: string, tag: string): string {
-  try {
-    return new Intl.DateTimeFormat(tag, { hour: "2-digit", minute: "2-digit", timeZone: timezone }).format(new Date(iso));
-  } catch {
-    return "";
-  }
+  return fmtZoned(iso, tag, { hour: "2-digit", minute: "2-digit" }, timezone);
 }
 
 /** The forecast hours from "now" forward, capped at `count`. */

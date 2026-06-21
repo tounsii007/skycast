@@ -286,7 +286,7 @@ function nextRainHour(
     if (h.precipitationProbability >= 40 || [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(h.weatherCode)) {
       return {
         prob: Math.max(h.precipitationProbability, 40),
-        when: hourLabel(h.time, l.lang),
+        when: hourLabel(h.time, l.lang, f.timezone),
         label: l.condition(weatherInfo(h.weatherCode).kind),
       };
     }
@@ -295,10 +295,19 @@ function nextRainHour(
   return null;
 }
 
-function hourLabel(iso: string, lang: string): string {
+/** Hour label in the LOCATION's local clock, correct across the viewer's zone:
+ *  naive-local Open-Meteo strings render verbatim (UTC-pinned), met.no UTC-Z
+ *  instants format in `tz`. (Was browser-local for both → wrong cross-zone hour.) */
+function hourLabel(iso: string, lang: string, tz?: string): string {
   try {
-    return new Intl.DateTimeFormat(lang, { hour: "numeric" }).format(new Date(iso));
+    if (/(Z|[+-]\d\d:?\d\d)$/.test(iso)) {
+      return new Intl.DateTimeFormat(lang, { hour: "numeric", timeZone: tz }).format(new Date(iso));
+    }
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(iso);
+    if (!m) return "";
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] ?? "0"), +(m[5] ?? "0")));
+    return new Intl.DateTimeFormat(lang, { hour: "numeric", timeZone: "UTC" }).format(d);
   } catch {
-    return new Intl.DateTimeFormat("en", { hour: "numeric" }).format(new Date(iso));
+    return "";
   }
 }

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtSpeed, fmtTemp, tempColor } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, fmtZoned, tempColor } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -33,12 +33,9 @@ export function TenDay() {
   const rtf = new Intl.RelativeTimeFormat(tag, { numeric: "auto" });
   const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
-  const fmtTime = (iso: string) => {
-    const dt = new Date(iso);
-    return iso && !Number.isNaN(dt.getTime())
-      ? new Intl.DateTimeFormat(tag, { hour: "2-digit", minute: "2-digit", timeZone: forecast.timezone }).format(dt)
-      : "—";
-  };
+  // Location-local clock for sunrise/sunset, correct across viewer zones (fmtZoned
+  // renders naive-local Open-Meteo strings verbatim, met.no UTC-Z in the place zone).
+  const fmtTime = (iso: string) => fmtZoned(iso, tag, { hour: "2-digit", minute: "2-digit" }, forecast.timezone) || "—";
   const daylight = (a: string, b: string) => {
     const ms = new Date(b).getTime() - new Date(a).getTime();
     if (!Number.isFinite(ms) || ms <= 0) return "—";
@@ -56,14 +53,15 @@ export function TenDay() {
       </div>
       <div className="mt-2 flex flex-col">
         {days.map((d, i) => {
-          const date = new Date(d.date);
           const isToday = i === 0;
           const open = expanded === i;
+          // d.date is a date-only LOCAL day ("2026-06-21"); fmtZoned pins it to UTC
+          // so the weekday/date never slips a day with the viewer's browser zone.
           const name = isToday
             ? t("lbl.today")
             : i === 1
               ? cap(rtf.format(1, "day"))
-              : new Intl.DateTimeFormat(tag, { weekday: "short" }).format(date);
+              : fmtZoned(d.date, tag, { weekday: "short" }, forecast.timezone);
           const left = ((d.tempMin - weekMin) / span) * 100;
           const width = ((d.tempMax - d.tempMin) / span) * 100;
           const nowFrac = isToday && d.tempMax > d.tempMin
@@ -89,7 +87,7 @@ export function TenDay() {
                 <div>
                   <div className={`text-sm font-medium ${isToday ? "text-brand" : "text-ink"}`}>{name}</div>
                   <div className="text-xs text-ink-dim">
-                    {new Intl.DateTimeFormat(tag, { month: "short", day: "numeric" }).format(date)}
+                    {fmtZoned(d.date, tag, { month: "short", day: "numeric" }, forecast.timezone)}
                   </div>
                 </div>
                 <AnimatedWeatherIcon code={d.weatherCode} isDay label={localizedCondition(d.weatherCode, code)} className="size-6" />
