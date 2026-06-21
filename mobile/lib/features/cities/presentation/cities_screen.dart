@@ -366,6 +366,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
 }
 
 /// Draws the cached temperature-field image, reprojected to the live map camera.
+/// Web Mercator maps longitude linearly but latitude non-linearly, so the image
+/// is drawn in horizontal strips — each strip's source band mapped to its own
+/// projected screen band — to keep the field aligned at any zoom/latitude.
 class _FieldLayer extends StatelessWidget {
   final ui.Image image;
   final LatLngBounds bounds;
@@ -374,25 +377,38 @@ class _FieldLayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cam = MapCamera.of(context);
-    final nw = cam.latLngToScreenOffset(LatLng(bounds.north, bounds.west));
-    final se = cam.latLngToScreenOffset(LatLng(bounds.south, bounds.east));
-    return IgnorePointer(
-      child: CustomPaint(size: Size.infinite, painter: _FieldPainter(image, Rect.fromPoints(nw, se))),
-    );
+    const strips = 24;
+    final left = cam.latLngToScreenOffset(LatLng(bounds.north, bounds.west)).dx;
+    final right = cam.latLngToScreenOffset(LatLng(bounds.north, bounds.east)).dx;
+    final imgH = image.height.toDouble(), imgW = image.width.toDouble();
+    final segs = <(Rect, Rect)>[];
+    for (var i = 0; i < strips; i++) {
+      final latT = bounds.north + (bounds.south - bounds.north) * (i / strips);
+      final latB = bounds.north + (bounds.south - bounds.north) * ((i + 1) / strips);
+      final yT = cam.latLngToScreenOffset(LatLng(latT, bounds.west)).dy;
+      final yB = cam.latLngToScreenOffset(LatLng(latB, bounds.west)).dy;
+      segs.add((
+        Rect.fromLTRB(0, imgH * (i / strips), imgW, imgH * ((i + 1) / strips)),
+        Rect.fromLTRB(left, yT, right, yB),
+      ));
+    }
+    return IgnorePointer(child: CustomPaint(size: Size.infinite, painter: _FieldPainter(image, segs)));
   }
 }
 
 class _FieldPainter extends CustomPainter {
   final ui.Image image;
-  final Rect dst;
-  _FieldPainter(this.image, this.dst);
+  final List<(Rect, Rect)> segs;
+  _FieldPainter(this.image, this.segs);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final src = Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());
-    canvas.drawImageRect(image, src, dst, Paint()..filterQuality = FilterQuality.high);
+    final paint = Paint()..filterQuality = FilterQuality.high;
+    for (final (src, dst) in segs) {
+      canvas.drawImageRect(image, src, dst, paint);
+    }
   }
 
   @override
-  bool shouldRepaint(_FieldPainter old) => old.image != image || old.dst != dst;
+  bool shouldRepaint(_FieldPainter old) => old.image != image || old.segs != segs;
 }
