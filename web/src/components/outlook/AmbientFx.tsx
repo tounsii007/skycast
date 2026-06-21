@@ -112,7 +112,7 @@ export function AmbientFx({ layer, grid, field, path, w, h }: Props) {
   const active = layer === "precip" || layer === "clouds";
 
   const draw = useCallback(
-    (ctx: CanvasRenderingContext2D, dt: number, _t: number) => {
+    (ctx: CanvasRenderingContext2D, dt: number) => {
       ctx.clearRect(0, 0, w, h);
       if (layer === "precip") {
         const tile = getRainTile();

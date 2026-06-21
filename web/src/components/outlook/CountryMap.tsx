@@ -378,8 +378,10 @@ export function CountryMap({
     const prevRaster = prevRasterRef.current;
     const canCross = !!prevRaster && prevRaster.rw === rw && prevRaster.rh === rh;
 
-    const reduced =
-      typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    // Reuse the component's reactive reduced-motion flag (in the deps below), so
+    // a runtime preference change re-runs this effect and re-gates the crossfade
+    // — a bare matchMedia read here would freeze on its first value.
+    const reduced = reduceMotion;
     let fadeRaf = 0;
     const t0 = performance.now();
     const DUR = 320;
@@ -425,7 +427,7 @@ export function CountryMap({
     // selectedDay is in the deps so a day-switch always retriggers the crossfade
     // even if two days happen to share an identical field; `spec`/`layer` so the
     // raster recolours + re-bands when the layer changes.
-  }, [projPts, path, w, h, projector, selectedDay, spec, layer]);
+  }, [projPts, path, w, h, projector, selectedDay, spec, layer, reduceMotion]);
 
   /* ---- city pills: project, prune overlaps, attach nearest-grid wind ---- */
   // City rotation: only a non-overlapping SUBSET of the (now larger) city pool is
