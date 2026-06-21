@@ -578,8 +578,10 @@ export function CountryMap({
     if (tipRef.current) tipRef.current.style.opacity = "0";
   };
 
-  // sr-only per-city readout backing the role="img" heatmap.
-  const ariaLabel = `${t("aria.outlookMap")} — ${localizedCountry(cc, code, cc)}`;
+  // sr-only label backing the role="img" heatmap. Names the ACTIVE layer (the map
+  // paints temp / precip / clouds / wind) — not always "temperature" — so AT
+  // announces what's actually shown. Reuses the layer-name keys (no new i18n).
+  const ariaLabel = `${t(spec.labelKey)} — ${localizedCountry(cc, code, cc)}`;
 
   // Per-layer accent hue from the active ramp's mid stop — tints the coastline
   // glow so each layer (temp / precip / clouds / wind) reads with its own colour.
