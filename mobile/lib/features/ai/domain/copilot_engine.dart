@@ -91,6 +91,82 @@ int outdoorScore(CopilotContext ctx) {
   return s.clamp(0, 100).round();
 }
 
+/// A single hour's outdoor-suitability score (0-100) for the strip.
+class HourScore {
+  final DateTime time;
+  final int score;
+  final bool isDay;
+  const HourScore(this.time, this.score, this.isDay);
+}
+
+/// The best contiguous stretch of good outdoor conditions today.
+class OutdoorWindow {
+  final DateTime start;
+  final DateTime end;
+  final int score;
+  const OutdoorWindow(this.start, this.end, this.score);
+}
+
+/// Per-hour outdoor score for the next [n] hours (mirrors the web
+/// `hourlyOutdoor`): same weather/temp/wind penalties as [outdoorScore], plus
+/// a precipitation-probability penalty and a small night penalty.
+List<HourScore> hourlyOutdoor(CopilotContext ctx, [int n = 14]) {
+  final now = ctx.forecast.current.time;
+  final floor = DateTime(now.year, now.month, now.day, now.hour);
+  final future = ctx.forecast.hourly.where((h) => !h.time.isBefore(floor)).take(n);
+  return future.map((h) {
+    var s = 100.0;
+    switch (weatherKind(h.weatherCode)) {
+      case WeatherKind.thunder: s -= 70; break;
+      case WeatherKind.rain: s -= 45; break;
+      case WeatherKind.snow: s -= 40; break;
+      case WeatherKind.drizzle: s -= 25; break;
+      case WeatherKind.fog: s -= 20; break;
+      case WeatherKind.cloudy: s -= 8; break;
+      default: break;
+    }
+    final t = h.temperature;
+    if (t < -5 || t > 35) {
+      s -= 35;
+    } else if (t < 3 || t > 30) {
+      s -= 18;
+    } else if (t < 8 || t > 27) {
+      s -= 8;
+    }
+    if (h.windSpeed > 45) {
+      s -= 25;
+    } else if (h.windSpeed > 30) {
+      s -= 12;
+    }
+    if (h.precipitationProbability >= 60) {
+      s -= 22;
+    } else if (h.precipitationProbability >= 30) {
+      s -= 10;
+    }
+    if (!h.isDay) s -= 6;
+    return HourScore(h.time, s.clamp(0, 100).round(), h.isDay);
+  }).toList();
+}
+
+/// The highest-average contiguous window of length [len] across [hours].
+OutdoorWindow? bestOutdoorWindow(List<HourScore> hours, [int len = 3]) {
+  if (hours.length < len) return null;
+  var bestAvg = -1.0;
+  var bestI = 0;
+  for (var i = 0; i + len <= hours.length; i++) {
+    var sum = 0;
+    for (var j = i; j < i + len; j++) {
+      sum += hours[j].score;
+    }
+    final avg = sum / len;
+    if (avg > bestAvg) {
+      bestAvg = avg;
+      bestI = i;
+    }
+  }
+  return OutdoorWindow(hours[bestI].time, hours[bestI + len - 1].time, bestAvg.round());
+}
+
 Recommendations recommendations(CopilotContext ctx) {
   final l = CopilotL10n(ctx.lang);
   final c = ctx.forecast.current;

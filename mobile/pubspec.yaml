@@ -57,3 +57,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/travel_data.json
+    - assets/world_cities.json
+    - assets/country_outlines.json

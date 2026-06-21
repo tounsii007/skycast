@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/weather_codes.dart';
@@ -85,6 +86,38 @@ int skiScore(CurrentBrief b) {
   }
   if (b.windSpeed > 45) s -= 15;
   return _clamp(s).round();
+}
+
+/// Severity of an active warning for a brief: 2 = severe, 1 = notable, 0 = none.
+int briefWarning(CurrentBrief b) {
+  final kind = weatherKind(b.weatherCode);
+  if (kind == WeatherKind.thunder ||
+      b.windSpeed >= 60 ||
+      b.tempMax >= 38 ||
+      b.apparentTemperature <= -15) {
+    return 2;
+  }
+  final wet = kind == WeatherKind.rain || kind == WeatherKind.snow;
+  if ((wet && b.precipProbMax >= 70) ||
+      b.windSpeed >= 40 ||
+      b.tempMax >= 34 ||
+      b.apparentTemperature <= -8) {
+    return 1;
+  }
+  return 0;
+}
+
+/// Sortable warning intensity (higher = more dangerous); 0 when none.
+double warningScore(CurrentBrief b) {
+  final sev = briefWarning(b);
+  if (sev == 0) return 0;
+  var s = sev * 1000.0;
+  s += b.windSpeed;
+  s += math.max(0, b.tempMax - 30) * 3;
+  s += math.max(0, -b.apparentTemperature) * 3;
+  s += b.precipProbMax * 0.2;
+  if (weatherKind(b.weatherCode) == WeatherKind.thunder) s += 50;
+  return s;
 }
 
 ({String label, Color color}) scoreLabel(int s) {

@@ -106,7 +106,11 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
   @override
   Widget build(BuildContext context) {
     final recents = ref.watch(recentsProvider);
-    final list = _controller.text.trim().isEmpty ? recents : _results;
+    final favorites = ref.watch(favoritesProvider);
+    final favNotifier = ref.read(favoritesProvider.notifier);
+    final list = _controller.text.trim().isEmpty
+        ? [...favorites, ...recents.where((r) => !favNotifier.isFavorite(r))]
+        : _results;
     final bottom = MediaQuery.of(context).viewInsets.bottom;
 
     return Padding(
@@ -162,7 +166,15 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
                     leading: Text(flagEmoji(p.countryCode), style: const TextStyle(fontSize: 22)),
                     title: Text(p.name, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w500, color: AppColors.ink)),
                     subtitle: Text(p.subtitle, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
-                    trailing: Text(placeType(p.featureCode), style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
+                    trailing: IconButton(
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(
+                        favNotifier.isFavorite(p) ? Icons.star_rounded : Icons.star_outline_rounded,
+                        size: 20,
+                        color: favNotifier.isFavorite(p) ? AppColors.warning : AppColors.inkDim,
+                      ),
+                      onPressed: () => favNotifier.toggle(p),
+                    ),
                   );
                 },
               ),

@@ -5,7 +5,9 @@ import 'package:intl/intl.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
+import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/weather_background.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 
@@ -34,7 +36,10 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), onPressed: () => Navigator.of(context).pop()),
         title: Text(l.t('title.analytics'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
       ),
-      body: forecast == null
+      body: WeatherBackground(
+        kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
+        isDay: forecast?.current.isDay ?? true,
+        child: forecast == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
@@ -60,6 +65,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 _summary(forecast, units, l),
               ],
             ),
+      ),
     );
   }
 

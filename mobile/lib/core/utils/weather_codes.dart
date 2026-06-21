@@ -76,6 +76,7 @@ const _conditionLabels = <String, Map<WeatherKind, String>>{
   'is': {WeatherKind.clear: 'Heiðskírt', WeatherKind.partly: 'Skýjað með köflum', WeatherKind.cloudy: 'Skýjað', WeatherKind.fog: 'Þoka', WeatherKind.drizzle: 'Súld', WeatherKind.rain: 'Rigning', WeatherKind.snow: 'Snjór', WeatherKind.thunder: 'Þrumuveður'},
   'tr': {WeatherKind.clear: 'Açık', WeatherKind.partly: 'Parçalı bulutlu', WeatherKind.cloudy: 'Bulutlu', WeatherKind.fog: 'Sis', WeatherKind.drizzle: 'Çiseleme', WeatherKind.rain: 'Yağmur', WeatherKind.snow: 'Kar', WeatherKind.thunder: 'Gök gürültülü fırtına'},
   'ar': {WeatherKind.clear: 'صافٍ', WeatherKind.partly: 'غائم جزئيًا', WeatherKind.cloudy: 'غائم', WeatherKind.fog: 'ضباب', WeatherKind.drizzle: 'رذاذ', WeatherKind.rain: 'مطر', WeatherKind.snow: 'ثلج', WeatherKind.thunder: 'عاصفة رعدية'},
+  'fa': {WeatherKind.clear: 'صاف', WeatherKind.partly: 'کمی ابری', WeatherKind.cloudy: 'ابری', WeatherKind.fog: 'مه', WeatherKind.drizzle: 'نم‌نم باران', WeatherKind.rain: 'باران', WeatherKind.snow: 'برف', WeatherKind.thunder: 'رعد و برق'},
 };
 
 /// Localized condition label for UI display (single source of truth).

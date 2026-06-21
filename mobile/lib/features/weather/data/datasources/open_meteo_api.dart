@@ -140,6 +140,50 @@ class OpenMeteoApi {
     );
   }
 
+  /// Batched current briefs — one HTTP request for many coordinates (Open-Meteo
+  /// returns a JSON array when given comma-separated lat/lon). Results align to
+  /// [coords] order; an entry that fails to parse becomes null. Used by Explore
+  /// and the Cities map to rank/markup many places without N separate requests
+  /// (which would quickly hit the free-tier rate limit). Chunk large inputs.
+  Future<List<CurrentBrief?>> getCurrentBriefs(List<List<double>> coords, {CancelToken? cancel}) async {
+    if (coords.isEmpty) return [];
+    final data = await client.getJson(_forecast, query: {
+      'latitude': coords.map((c) => c[0].toStringAsFixed(4)).join(','),
+      'longitude': coords.map((c) => c[1].toStringAsFixed(4)).join(','),
+      'current': 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m',
+      'daily': 'uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min',
+      'timezone': 'auto',
+      'forecast_days': 1,
+    }, cancel: cancel);
+    final items = data is List ? data : [data];
+    final out = <CurrentBrief?>[];
+    for (final raw in items) {
+      try {
+        final m = raw as Map<String, dynamic>;
+        final c = m['current'] as Map<String, dynamic>;
+        final dy = m['daily'] as Map<String, dynamic>;
+        out.add(CurrentBrief(
+          temperature: _d(c['temperature_2m']),
+          apparentTemperature: _d(c['apparent_temperature']),
+          weatherCode: _i(c['weather_code']),
+          isDay: _i(c['is_day']) == 1,
+          windSpeed: _d(c['wind_speed_10m']),
+          humidity: _i(c['relative_humidity_2m']),
+          uvIndexMax: _d((dy['uv_index_max'] as List)[0]),
+          precipProbMax: _i((dy['precipitation_probability_max'] as List)[0]),
+          tempMax: _d((dy['temperature_2m_max'] as List)[0]),
+          tempMin: _d((dy['temperature_2m_min'] as List)[0]),
+        ));
+      } catch (_) {
+        out.add(null);
+      }
+    }
+    while (out.length < coords.length) {
+      out.add(null);
+    }
+    return out;
+  }
+
   Future<AirQuality> getAirQuality(double lat, double lon, {CancelToken? cancel}) async {
     final data = await client.getJson(_air, query: {
       'latitude': lat,

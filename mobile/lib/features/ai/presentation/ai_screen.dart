@@ -6,9 +6,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/copilot_backend.dart';
 import '../domain/copilot_engine.dart';
+import 'widgets/recommendations_panel.dart';
 
 class _Msg {
   final String text;
@@ -170,20 +173,32 @@ class _AiScreenState extends ConsumerState<AiScreen> {
               _messages.add(_Msg(summarize(ctx), false));
             }
             final score = outdoorScore(ctx);
-            return Column(
+            return WeatherBackground(
+              kind: weatherKind(f.current.weatherCode),
+              isDay: f.current.isDay,
+              child: Column(
               children: [
                 _header(score),
                 Expanded(
                   child: ListView.builder(
                     controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                    itemCount: _messages.length,
-                    itemBuilder: (_, i) => _bubble(_messages[i]),
+                    itemCount: _messages.length + 1,
+                    itemBuilder: (_, i) {
+                      if (i == 0) {
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: CopilotRecommendations(ctx: ctx),
+                        );
+                      }
+                      return _bubble(_messages[i - 1]);
+                    },
                   ),
                 ),
                 if (_messages.length <= 1) _suggestions(ctx),
                 _inputBar(ctx),
               ],
+            ),
             );
           },
         ),

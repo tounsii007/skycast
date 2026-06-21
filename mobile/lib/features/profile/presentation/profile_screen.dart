@@ -6,9 +6,14 @@ import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/flag.dart';
 import '../../../core/utils/units.dart';
+import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/weather_background.dart';
 import '../../analytics/presentation/analytics_screen.dart';
 import '../../air_quality/presentation/air_quality_screen.dart';
+import '../../cities/presentation/cities_screen.dart';
+import '../../outlook/presentation/outlook_screen.dart';
+import '../../pro/presentation/pro_screen.dart';
 import '../../severe/presentation/severe_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
@@ -23,10 +28,14 @@ class ProfileScreen extends ConsumerWidget {
     final recents = ref.watch(recentsProvider);
     final locale = ref.watch(localeProvider);
     final langName = locale == null ? l.t('set.system') : (AppLocalizations.languageNames[locale.languageCode] ?? locale.languageCode);
+    final fc = ref.watch(forecastProvider).asData?.value;
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
+      body: WeatherBackground(
+        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+        isDay: fc?.current.isDay ?? true,
+        child: SafeArea(
         bottom: false,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 120),
@@ -74,6 +83,15 @@ class ProfileScreen extends ConsumerWidget {
             GlassCard(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               child: Column(children: [
+                _tile(Icons.workspace_premium_rounded, l.t('center.pro'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ProScreen()))),
+                _divider(),
+                _tile(Icons.public_rounded, l.t('center.cities'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CitiesScreen()))),
+                _divider(),
+                _tile(Icons.calendar_month_rounded, l.t('center.outlook'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OutlookScreen()))),
+                _divider(),
                 _tile(Icons.bar_chart_rounded, l.t('title.analytics'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AnalyticsScreen()))),
                 _divider(),
@@ -99,6 +117,7 @@ class ProfileScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

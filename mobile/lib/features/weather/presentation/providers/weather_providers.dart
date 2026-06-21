@@ -115,6 +115,45 @@ class RecentsNotifier extends Notifier<List<GeoPlace>> {
 
 final recentsProvider = NotifierProvider<RecentsNotifier, List<GeoPlace>>(RecentsNotifier.new);
 
+/// Hand-starred favourite places — persisted separately from the auto-populated
+/// search [recentsProvider] (history). Mirrors the web's distinct Favorites vs
+/// Verlauf lists, so a place can be pinned without depending on recency.
+class FavoritesNotifier extends Notifier<List<GeoPlace>> {
+  static const _key = 'skycast.favorites';
+
+  @override
+  List<GeoPlace> build() {
+    final raw = ref.read(sharedPreferencesProvider).getString(_key);
+    if (raw != null) {
+      try {
+        return (jsonDecode(raw) as List)
+            .map((e) => GeoPlace.fromJson(e as Map<String, dynamic>))
+            .toList();
+      } catch (_) {}
+    }
+    return const [];
+  }
+
+  bool _sameSpot(GeoPlace a, GeoPlace b) =>
+      a.id == b.id ||
+      ((a.latitude - b.latitude).abs() < 0.01 && (a.longitude - b.longitude).abs() < 0.01);
+
+  bool isFavorite(GeoPlace p) => state.any((x) => _sameSpot(x, p));
+
+  void toggle(GeoPlace p) {
+    final next = isFavorite(p)
+        ? state.where((x) => !_sameSpot(x, p)).toList()
+        : [p, ...state].take(50).toList();
+    state = next;
+    ref.read(sharedPreferencesProvider).setString(
+          _key,
+          jsonEncode(next.map((x) => x.toJson()).toList()),
+        );
+  }
+}
+
+final favoritesProvider = NotifierProvider<FavoritesNotifier, List<GeoPlace>>(FavoritesNotifier.new);
+
 /// Re-localizes [p] to [lang] by reverse-geocoding its coordinates, so the
 /// name/region/country are refreshed from the lat/lon rather than the stored
 /// name. This is robust to the script the place is currently stored in (e.g.

@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
+import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/arc_gauge.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/weather_background.dart';
 import '../../ai/domain/copilot_engine.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 
@@ -27,7 +29,10 @@ class AirQualityScreen extends ConsumerWidget {
         leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), onPressed: () => Navigator.of(context).pop()),
         title: Text(l.t('title.airQuality'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
       ),
-      body: airAsync.when(
+      body: WeatherBackground(
+        kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
+        isDay: forecast?.current.isDay ?? true,
+        child: airAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
         data: (air) {
@@ -79,6 +84,7 @@ class AirQualityScreen extends ConsumerWidget {
             ],
           );
         },
+      ),
       ),
     );
   }
