@@ -245,7 +245,7 @@ describe("getGridSample / getGridSampleWithDaily", () => {
     const { grid, daily } = await getGridSampleWithDaily(0, 0, 0, 0, 1, 2);
     expect(grid).toHaveLength(1);
     expect(daily[0]).toHaveLength(2);
-    expect(daily[0][0]).toEqual({ date: "2026-06-14", tempMin: 10, tempMax: 20, weatherCode: 1 });
+    expect(daily[0][0]).toEqual({ date: "2026-06-14", tempMin: 10, tempMax: 20, weatherCode: 1, precipProb: 0, windMax: 0 });
     expect(calls[0].body).toMatchObject({ current: true, daily: true, days: 2 });
   });
 

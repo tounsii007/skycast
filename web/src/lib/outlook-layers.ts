@@ -1,0 +1,127 @@
+// Field layers for the country-outlook heatmap (CountryMap). The map can paint
+// the selected day's TEMPERATURE, PRECIPITATION probability, CLOUD cover or WIND
+// speed as an IDW raster; each layer brings its own colour ramp + value
+// formatter. Temperature reuses the app-wide temp ramp; the others are defined
+// here. Cloud cover is derived from the daily weather code (Open-Meteo has no
+// daily cloud aggregate), so no extra request is needed for it.
+
+import { fmtNum, fmtSpeed, fmtTemp, tempRgb, TEMP_RAMP_HEX } from "./units";
+import type { UnitSystem } from "./types";
+
+export type OutlookLayer = "temp" | "precip" | "clouds" | "wind";
+
+type RGB = readonly [number, number, number];
+
+const lerp = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
+
+/** Build a value→rgb interpolator from sorted [value, rgb] stops. */
+function makeRamp(stops: readonly (readonly [number, RGB])[]): (v: number) => RGB {
+  return (v: number): RGB => {
+    if (!Number.isFinite(v) || v <= stops[0][0]) return stops[0][1];
+    const last = stops[stops.length - 1];
+    if (v >= last[0]) return last[1];
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [v0, c0] = stops[i];
+      const [v1, c1] = stops[i + 1];
+      if (v >= v0 && v <= v1) {
+        const t = (v - v0) / (v1 - v0 || 1);
+        return [lerp(c0[0], c1[0], t), lerp(c0[1], c1[1], t), lerp(c0[2], c1[2], t)];
+      }
+    }
+    return last[1];
+  };
+}
+
+const toHex = (c: RGB) => `#${c.map((x) => x.toString(16).padStart(2, "0")).join("")}`;
+
+// Precipitation PROBABILITY (%): dry navy → blue → violet.
+const PRECIP_STOPS: readonly [number, RGB][] = [
+  [0, [26, 34, 54]],
+  [20, [63, 182, 255]],
+  [50, [120, 150, 255]],
+  [80, [150, 100, 255]],
+  [100, [120, 70, 220]],
+];
+// Cloud cover (%): clear dark → overcast white.
+const CLOUD_STOPS: readonly [number, RGB][] = [
+  [0, [24, 32, 52]],
+  [40, [80, 104, 150]],
+  [75, [150, 170, 205]],
+  [100, [226, 236, 255]],
+];
+// Wind speed (km/h): calm blue → teal → amber → red.
+const WIND_STOPS: readonly [number, RGB][] = [
+  [0, [90, 150, 230]],
+  [20, [90, 210, 180]],
+  [40, [255, 210, 76]],
+  [60, [255, 140, 66]],
+  [90, [255, 93, 108]],
+];
+
+const precipRamp = makeRamp(PRECIP_STOPS);
+const cloudRamp = makeRamp(CLOUD_STOPS);
+const windRamp = makeRamp(WIND_STOPS);
+
+/** Daily weather code → representative cloud-cover % (Open-Meteo daily carries no
+ *  cloud aggregate, so derive it from the day's dominant condition). */
+export function cloudFromCode(code: number): number {
+  const c = Math.round(code);
+  if (c === 0) return 5; // clear
+  if (c === 1) return 25; // mainly clear
+  if (c === 2) return 55; // partly cloudy
+  if (c === 3) return 95; // overcast
+  if (c === 45 || c === 48) return 100; // fog
+  if (c >= 51 && c <= 57) return 90; // drizzle
+  if (c >= 61 && c <= 67) return 95; // rain
+  if (c >= 71 && c <= 77) return 92; // snow
+  if (c >= 80 && c <= 82) return 80; // rain showers
+  if (c === 85 || c === 86) return 85; // snow showers
+  if (c >= 95) return 90; // thunderstorm
+  return 50;
+}
+
+export interface LayerSpec {
+  key: OutlookLayer;
+  /** i18n key for the layer's name (reuses the existing map.layer* keys). */
+  labelKey: string;
+  /** value → [r,g,b] for the raster. */
+  rgb: (v: number) => RGB;
+  /** legend gradient stops (low → high). */
+  rampHex: readonly string[];
+  /** units-aware formatted value (for the legend, hover tooltip and summary). */
+  fmt: (v: number, units: UnitSystem, tag: string) => string;
+}
+
+const SPECS: Record<OutlookLayer, LayerSpec> = {
+  temp: {
+    key: "temp",
+    labelKey: "map.layerTemp",
+    rgb: (v) => tempRgb(v) as RGB,
+    rampHex: TEMP_RAMP_HEX,
+    fmt: (v, units, tag) => fmtTemp(v, units, true, tag),
+  },
+  precip: {
+    key: "precip",
+    labelKey: "map.layerPrecip",
+    rgb: precipRamp,
+    rampHex: PRECIP_STOPS.map((s) => toHex(s[1])),
+    fmt: (v, _u, tag) => `${fmtNum(Math.round(v), tag)}%`,
+  },
+  clouds: {
+    key: "clouds",
+    labelKey: "map.layerClouds",
+    rgb: cloudRamp,
+    rampHex: CLOUD_STOPS.map((s) => toHex(s[1])),
+    fmt: (v, _u, tag) => `${fmtNum(Math.round(v), tag)}%`,
+  },
+  wind: {
+    key: "wind",
+    labelKey: "map.layerWind",
+    rgb: windRamp,
+    rampHex: WIND_STOPS.map((s) => toHex(s[1])),
+    fmt: (v, units, tag) => `${fmtSpeed(v, units, tag)} ${units === "imperial" ? "mph" : "km/h"}`,
+  },
+};
+
+export const OUTLOOK_LAYERS: OutlookLayer[] = ["temp", "precip", "clouds", "wind"];
+export const layerSpec = (layer: OutlookLayer): LayerSpec => SPECS[layer];

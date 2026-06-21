@@ -30,6 +30,8 @@ const dailyFixture = {
     temperature_2m_min: [12, 14, "13.5"],
     temperature_2m_max: [24, 26, 25],
     weather_code: [3, 61, 95],
+    precipitation_probability_max: [10, 80, 95],
+    wind_speed_10m_max: [18, 34, 40],
   },
 };
 
@@ -136,9 +138,9 @@ describe("mapDaily / getDailyForCoords mappers", () => {
     const out = await getDailyForCoords([48.2], [16.4]);
     expect(out).toHaveLength(1);
     expect(out[0]).toEqual([
-      { date: "2026-06-14", tempMin: 12, tempMax: 24, weatherCode: 3 },
-      { date: "2026-06-15", tempMin: 14, tempMax: 26, weatherCode: 61 },
-      { date: "2026-06-16", tempMin: 13.5, tempMax: 25, weatherCode: 95 },
+      { date: "2026-06-14", tempMin: 12, tempMax: 24, weatherCode: 3, precipProb: 10, windMax: 18 },
+      { date: "2026-06-15", tempMin: 14, tempMax: 26, weatherCode: 61, precipProb: 80, windMax: 34 },
+      { date: "2026-06-16", tempMin: 13.5, tempMax: 25, weatherCode: 95, precipProb: 95, windMax: 40 },
     ]);
   });
 

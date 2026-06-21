@@ -20,7 +20,7 @@ const MAX_BODY_BYTES = 32 * 1024;
 
 // Fixed variable sets — the superset each client mapper reads from.
 const CURRENT_VARS = "temperature_2m,wind_speed_10m,wind_direction_10m,weather_code,cloud_cover,is_day";
-const DAILY_VARS = "temperature_2m_min,temperature_2m_max,weather_code";
+const DAILY_VARS = "temperature_2m_min,temperature_2m_max,weather_code,precipitation_probability_max,wind_speed_10m_max";
 
 interface Body {
   lats?: unknown;

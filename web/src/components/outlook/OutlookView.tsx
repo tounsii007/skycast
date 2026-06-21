@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import { CloudRain, Cloudy, Thermometer, Wind } from "lucide-react";
 import {
   getCurrentAndDailyForCoords,
   getDailyForCoords,
@@ -17,6 +18,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { resolveCountry, type CountryShape } from "@/lib/geo/topojson";
 import { citiesOf, pickInitialCountry, spreadCities, COUNTRY_CODES } from "@/lib/country-geo";
 import { pinnedCitiesOf, curatedCitiesOf, mergePinned } from "@/lib/pinned-cities";
+import { OUTLOOK_LAYERS, cloudFromCode, layerSpec, type OutlookLayer } from "@/lib/outlook-layers";
 import type { City } from "@/lib/world-cities";
 import { CountryPicker } from "./CountryPicker";
 import { DaySelector } from "./DaySelector";
@@ -27,6 +29,14 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { CardEdge } from "@/components/ui/CardEdge";
 
 const CC_KEY = "skycast.outlookCountry";
+
+/** Icon per outlook field layer (matches the /map overlay switcher's icons). */
+const LAYER_ICON: Record<OutlookLayer, typeof CloudRain> = {
+  temp: Thermometer,
+  precip: CloudRain,
+  clouds: Cloudy,
+  wind: Wind,
+};
 
 // URL day segment ↔ selected-day index. The map shows 3 days (today / tomorrow /
 // +2), so the route reads /outlook/<cc>/<day> e.g. /outlook/tn/tomorrow.
@@ -107,8 +117,10 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   const [grid, setGrid] = useState<GridPoint[]>([]);
   const [gridSize, setGridSize] = useState(0); // n for the row-major n×n grid
   const [cities, setCities] = useState<City[]>([]);
-  // Per-day temperature field (3 × gridLen) and per-pill conditions (3 × cities).
-  const [dayTemps, setDayTemps] = useState<number[][]>([]);
+  // Per-day, per-LAYER grid field (each is 3 days × gridLen) + per-pill conditions.
+  const emptyFields: Record<OutlookLayer, number[][]> = { temp: [], precip: [], clouds: [], wind: [] };
+  const [dayFields, setDayFields] = useState<Record<OutlookLayer, number[][]>>(emptyFields);
+  const [layer, setLayer] = useState<OutlookLayer>("temp");
   const [cityField, setCityField] = useState<PointNow[][]>([]);
   const [outlook, setOutlook] = useState<OutlookDay[]>([]);
   // selectedDay is derived from the route (see above), not local state.
@@ -124,7 +136,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
     setError(false);
     // Clear so the panel never shows the old country/day under a new shape.
     setGrid([]);
-    setDayTemps([]);
+    setDayFields(emptyFields);
     setCityField([]);
     (async () => {
       try {
@@ -178,14 +190,20 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
         setGrid(g);
         setGridSize(n);
 
-        // Three per-grid temperature fields using daily tempMax UNIFORMLY (the
-        // TV-map afternoon-high convention). Null guard → fall back to the
-        // current-conditions sample so a data gap never paints 0 °C.
+        // Per-grid fields for EACH layer, 3 days × gridLen, index-aligned with the
+        // grid. Temp/precip/wind come from the daily endpoint (afternoon-high
+        // convention); clouds are derived from the daily weather code (Open-Meteo
+        // has no daily cloud aggregate). Each null-guards to the live current
+        // sample so a data gap never paints a spurious 0.
         const gLen = g.length;
-        const temps: number[][] = [0, 1, 2].map((d) =>
-          Array.from({ length: gLen }, (_, k) => gridDaily[k]?.[d]?.tempMax ?? g[k]?.temperature ?? 0),
-        );
-        setDayTemps(temps);
+        const fieldFor = (pick: (dp: (typeof gridDaily)[number][number] | undefined, gp: GridPoint | undefined) => number): number[][] =>
+          [0, 1, 2].map((d) => Array.from({ length: gLen }, (_, k) => pick(gridDaily[k]?.[d], g[k])));
+        setDayFields({
+          temp: fieldFor((dp, gp) => dp?.tempMax ?? gp?.temperature ?? 0),
+          precip: fieldFor((dp) => dp?.precipProb ?? 0),
+          clouds: fieldFor((dp, gp) => (dp ? cloudFromCode(dp.weatherCode) : (gp?.cloudCover ?? 0))),
+          wind: fieldFor((dp, gp) => dp?.windMax ?? gp?.windSpeed ?? 0),
+        });
 
         // Three per-pill condition fields (afternoon → isDay true). Fall back to
         // the live current reading where the daily endpoint has no value.
@@ -243,7 +261,32 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
               city labels, and no extra row is added. */}
           <OutlookSummary day={outlook[selectedDay] ?? null} units={units} />
         </div>
-        <DaySelector value={selectedDay} onChange={selectDay} disabled={!hasData} />
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Field-layer switcher: paint the map with the selected day's
+              temperature / precipitation / cloud / wind field. */}
+          <div className="flex items-center gap-1 rounded-2xl glass p-1">
+            {OUTLOOK_LAYERS.map((l) => {
+              const Icon = LAYER_ICON[l];
+              return (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLayer(l)}
+                  aria-pressed={layer === l}
+                  aria-label={t(layerSpec(l).labelKey)}
+                  title={t(layerSpec(l).labelKey)}
+                  className={`flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
+                    layer === l ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
+                  }`}
+                >
+                  <Icon className="size-3.5" />
+                  <span className="hidden sm:inline">{t(layerSpec(l).labelKey)}</span>
+                </button>
+              );
+            })}
+          </div>
+          <DaySelector value={selectedDay} onChange={selectDay} disabled={!hasData} />
+        </div>
       </div>
 
       <motion.div
@@ -261,7 +304,8 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
             gridN={gridSize}
             cities={cities}
             pills={cityField[selectedDay] ?? cityField[0] ?? []}
-            tempField={dayTemps[selectedDay] ?? dayTemps[0] ?? grid.map((g) => g.temperature)}
+            field={dayFields[layer][selectedDay] ?? dayFields[layer][0] ?? grid.map((g) => g.temperature)}
+            layer={layer}
             selectedDay={selectedDay}
             units={units}
             cc={cc}

@@ -446,6 +446,10 @@ export interface DailyPoint {
   tempMin: number | null;
   tempMax: number | null;
   weatherCode: number;
+  /** Max precipitation probability (%) — for the outlook precip layer. */
+  precipProb: number;
+  /** Daily peak sustained wind (km/h) — for the outlook wind layer. */
+  windMax: number;
 }
 
 // Daily min/max/weather for many coordinates in ONE multi-coordinate request
@@ -479,6 +483,8 @@ function mapDaily(d: RawForecast): DailyPoint[] {
     tempMin: maybe(d.daily?.temperature_2m_min?.[i]) ?? null,
     tempMax: maybe(d.daily?.temperature_2m_max?.[i]) ?? null,
     weatherCode: num(d.daily?.weather_code?.[i]),
+    precipProb: num(d.daily?.precipitation_probability_max?.[i]),
+    windMax: num(d.daily?.wind_speed_10m_max?.[i]),
   }));
 }
 

@@ -7,7 +7,8 @@ import type { City } from "@/lib/world-cities";
 import type { UnitSystem } from "@/lib/types";
 import type { CountryShape } from "@/lib/geo/topojson";
 import { buildPath2D, buildPathD, makeProjector } from "@/lib/geo/project";
-import { fmtTemp, tempColor, tempRgb, TEMP_RAMP_HEX, TEMP_RAMP_STOPS } from "@/lib/units";
+import { fmtTemp } from "@/lib/units";
+import { layerSpec, type OutlookLayer } from "@/lib/outlook-layers";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { useLocale } from "@/lib/i18n";
@@ -21,8 +22,10 @@ interface Props {
   cities: City[];
   /** Per-pill conditions for the SELECTED day (index-aligned with `cities`). */
   pills: PointNow[];
-  /** Per-grid temperature (°C) for the SELECTED day (index-aligned with `grid`). */
-  tempField: number[];
+  /** Per-grid value for the active LAYER + selected day (index-aligned with `grid`). */
+  field: number[];
+  /** Which weather field the heatmap paints (drives the colour ramp + units). */
+  layer: OutlookLayer;
   selectedDay: number;
   units: UnitSystem;
   cc: string;
@@ -60,12 +63,15 @@ export function CountryMap({
   gridN,
   cities,
   pills,
-  tempField,
+  field,
+  layer,
   selectedDay,
   units,
   cc,
 }: Props) {
   const { code, t, tag } = useLocale();
+  // Colour ramp + value formatter for the active layer (temp / precip / clouds / wind).
+  const spec = layerSpec(layer);
   // Gate the framer-motion pill springs on reduced-motion. The global CSS
   // reduced-motion block can't neutralise JS-driven transform springs, so
   // without this, reduced-motion users still get springy pops on mount and on
@@ -97,36 +103,34 @@ export function CountryMap({
   const path = useMemo(() => (projector ? buildPath2D(shape.rings, projector) : null), [shape, projector]);
   const pathD = useMemo(() => (projector ? buildPathD(shape.rings, projector) : ""), [shape, projector]);
 
-  // Projected grid points carrying the SELECTED day's temperature — shared by
+  // Projected grid points carrying the SELECTED day's + layer's value — shared by
   // the heatmap raster AND the hover tooltip so they stay pixel-identical.
   const projPts = useMemo(() => {
     if (!projector) return [];
     return grid.map((g, k) => {
       const [x, y] = projector.project([g.lon, g.lat]);
-      return { x, y, t: tempField[k] ?? g.temperature };
+      return { x, y, t: field[k] ?? 0 };
     });
-  }, [projector, grid, tempField]);
+  }, [projector, grid, field]);
 
   // Legend range from the selected-day field (guarded — grid can be empty mid-switch).
   const [tMin, tMax] = useMemo(() => {
     let lo = Infinity;
     let hi = -Infinity;
     for (let k = 0; k < grid.length; k++) {
-      const v = tempField[k] ?? grid[k].temperature;
+      const v = field[k] ?? 0;
       if (v < lo) lo = v;
       if (v > hi) hi = v;
     }
     return [lo, hi] as const;
-  }, [grid, tempField]);
+  }, [grid, field]);
 
+  // Legend gradient for the active layer (its ramp stops, evenly spaced).
   const rampCss = useMemo(() => {
-    const lo = TEMP_RAMP_STOPS[0];
-    const hi = TEMP_RAMP_STOPS[TEMP_RAMP_STOPS.length - 1];
-    const stops = TEMP_RAMP_HEX.map(
-      (c, i) => `${c} ${Math.round(((TEMP_RAMP_STOPS[i] - lo) / (hi - lo)) * 100)}%`,
-    ).join(", ");
+    const hex = spec.rampHex;
+    const stops = hex.map((c, i) => `${c} ${Math.round((i / (hex.length - 1 || 1)) * 100)}%`).join(", ");
     return `linear-gradient(90deg, ${stops})`;
-  }, []);
+  }, [spec]);
 
   // National heatmap field statistics (min / mean / max) over the selected-day
   // grid — the spoken equivalent of what the colour ramp shows the sighted user.
@@ -136,7 +140,7 @@ export function CountryMap({
     let sum = 0;
     let n = 0;
     for (let k = 0; k < grid.length; k++) {
-      const v = tempField[k] ?? grid[k].temperature;
+      const v = field[k] ?? 0;
       if (!Number.isFinite(v)) continue;
       if (v < lo) lo = v;
       if (v > hi) hi = v;
@@ -144,7 +148,7 @@ export function CountryMap({
       n += 1;
     }
     return n ? { min: lo, max: hi, mean: sum / n } : null;
-  }, [grid, tempField]);
+  }, [grid, field]);
 
   // Coldest / warmest city across the FULL set (not just the overlap-pruned
   // pills) so the spoken summary names the true extremes a sighted user infers
@@ -178,7 +182,7 @@ export function CountryMap({
     const parts: string[] = [`${localizedCountry(cc, code, cc)} — ${dayLabel}`];
     if (fieldStats) {
       parts.push(
-        `${t("outlook.legend")}: ${fmtTemp(fieldStats.min, units, true, tag)} – ${fmtTemp(fieldStats.mean, units, true, tag)} – ${fmtTemp(fieldStats.max, units, true, tag)}`,
+        `${t(spec.labelKey)}: ${spec.fmt(fieldStats.min, units, tag)} – ${spec.fmt(fieldStats.mean, units, tag)} – ${spec.fmt(fieldStats.max, units, tag)}`,
       );
     }
     if (cityExtremes.warm) {
@@ -192,7 +196,7 @@ export function CountryMap({
       );
     }
     return parts.join(". ");
-  }, [cc, code, dayLabel, fieldStats, cityExtremes, units, tag, t]);
+  }, [cc, code, dayLabel, fieldStats, cityExtremes, units, tag, t, spec]);
 
   /* ---- heatmap: low-res IDW raster, 1px-blurred, upscaled, clipped, crossfaded ---- */
   useEffect(() => {
@@ -219,8 +223,8 @@ export function CountryMap({
     const sy = h / rh;
     for (let py = 0; py < rh; py++) {
       for (let px = 0; px < rw; px++) {
-        const temp = idwAt((px + 0.5) * sx, (py + 0.5) * sy, projPts);
-        const [r, g, b] = tempRgb(temp);
+        const val = idwAt((px + 0.5) * sx, (py + 0.5) * sy, projPts);
+        const [r, g, b] = spec.rgb(val);
         const o = (py * rw + px) * 4;
         data[o] = r;
         data[o + 1] = g;
@@ -270,8 +274,9 @@ export function CountryMap({
     }
     return () => cancelAnimationFrame(fadeRaf);
     // selectedDay is in the deps so a day-switch always retriggers the crossfade
-    // even if two days happen to share an identical temperature field.
-  }, [projPts, path, w, h, projector, selectedDay]);
+    // even if two days happen to share an identical field; `spec` so the raster
+    // recolours when the layer changes.
+  }, [projPts, path, w, h, projector, selectedDay, spec]);
 
   /* ---- city pills: project, prune overlaps, attach nearest-grid wind ---- */
   // City rotation: only a non-overlapping SUBSET of the (now larger) city pool is
@@ -409,8 +414,11 @@ export function CountryMap({
     const chip = tip.querySelector<HTMLElement>("[data-chip]");
     const temp = tip.querySelector<HTMLElement>("[data-temp]");
     const nm = tip.querySelector<HTMLElement>("[data-name]");
-    if (chip) chip.style.background = tempColor(tC);
-    if (temp) temp.textContent = fmtTemp(tC, units, true, tag);
+    if (chip) {
+      const [cr, cg, cb] = spec.rgb(tC);
+      chip.style.background = `rgb(${cr},${cg},${cb})`;
+    }
+    if (temp) temp.textContent = spec.fmt(tC, units, tag);
     if (nm) nm.textContent = bestD < 60 * 60 ? name : "";
   };
   const hideTip = () => {
@@ -513,14 +521,14 @@ export function CountryMap({
         <span data-name className="text-ink-soft" />
       </div>
 
-      {/* Temperature legend */}
+      {/* Active-layer legend (min → mean → max of the painted field) */}
       {grid.length > 0 && Number.isFinite(tMin) && (
         <div
           className="pointer-events-none absolute bottom-3 left-3 z-[4] flex items-center gap-2 rounded-xl glass px-2.5 py-1.5"
           role="img"
-          aria-label={`${t("outlook.legend")}: ${fmtTemp(tMin, units, true, tag)} – ${fieldStats ? `${fmtTemp(fieldStats.mean, units, true, tag)} – ` : ""}${fmtTemp(tMax, units, true, tag)}`}
+          aria-label={`${t(spec.labelKey)}: ${spec.fmt(tMin, units, tag)} – ${fieldStats ? `${spec.fmt(fieldStats.mean, units, tag)} – ` : ""}${spec.fmt(tMax, units, tag)}`}
         >
-          <span className="on-glass text-[11px] font-bold tnum text-ink">{fmtTemp(tMin, units, true, tag)}</span>
+          <span className="on-glass text-[11px] font-bold tnum text-ink">{spec.fmt(tMin, units, tag)}</span>
           {/* Gradient with a dot marking where the national MEAN sits on the ramp,
               so the legend reads as min → average → max, not just the extremes. */}
           <span className="relative h-2 w-24 rounded-full ring-1 ring-white/15" style={{ background: rampCss }}>
@@ -532,7 +540,7 @@ export function CountryMap({
               />
             )}
           </span>
-          <span className="on-glass text-[11px] font-bold tnum text-ink">{fmtTemp(tMax, units, true, tag)}</span>
+          <span className="on-glass text-[11px] font-bold tnum text-ink">{spec.fmt(tMax, units, tag)}</span>
         </div>
       )}
 
