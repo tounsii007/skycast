@@ -213,7 +213,7 @@ export function HistoryView() {
               {fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)}
             </span>
           </div>
-          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} />
+          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} ariaLabel={`${t("hist.temperature")}: ${fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag)} – ${fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)}`} />
         </GlassCard>
 
         <GlassCard edge="aurora" edgeColor={windColor(prevailing?.speed ?? 0)}>
@@ -245,6 +245,7 @@ export function HistoryView() {
               color={windColor(prevailing?.speed ?? 0)}
               height={48}
               interactive
+              ariaLabel={t("m.wind")}
               zeroBaseline
               formatValue={(n) => `${fmtSpeed(n, units, tag)} ${speedUnit}`}
             />
@@ -270,6 +271,7 @@ export function HistoryView() {
               tickEvery={tickEvery}
               tickLabel={tickLabel}
               formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} mm`}
+              ariaLabel={t("hist.precip")}
             />
           </div>
         </GlassCard>
@@ -309,6 +311,7 @@ export function HistoryView() {
             tickEvery={tickEvery}
             tickLabel={tickLabel}
             formatValue={(v) => fmtTemp(v, units, true, tag)}
+            ariaLabel={t("hist.dailyBreakdown")}
           />
         </div>
       </GlassCard>
@@ -434,6 +437,7 @@ function TempRangeChart({
   labels,
   tickEvery,
   tickLabel,
+  ariaLabel,
 }: {
   days: HistoryDay[];
   units: "metric" | "imperial";
@@ -441,6 +445,7 @@ function TempRangeChart({
   labels: string[];
   tickEvery: number;
   tickLabel: (i: number) => string;
+  ariaLabel: string;
 }) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
@@ -457,14 +462,29 @@ function TempRangeChart({
     const frac = clamp((e.clientX - rect.left) / rect.width, 0, 0.9999);
     setHover(Math.floor(frac * n));
   }
+  // Keyboard scrub — mirrors the Sparkline a11y contract so the hero chart is
+  // focusable and the per-day high/mean/low is reachable without a pointer.
+  function onKey(e: React.KeyboardEvent<HTMLDivElement>) {
+    const last = n - 1;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(last, (h ?? -1) + 1)); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? n) - 1)); e.preventDefault(); }
+    else if (e.key === "Home") { setHover(0); e.preventDefault(); }
+    else if (e.key === "End") { setHover(last); e.preventDefault(); }
+    else if (e.key === "Escape") setHover(null);
+  }
 
   return (
     <div className="mt-3">
       <div
-        className="relative flex cursor-crosshair items-end gap-px"
+        className="relative flex cursor-crosshair items-end gap-px rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/40"
         style={{ height }}
+        role="img"
+        aria-label={ariaLabel}
+        tabIndex={0}
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
+        onKeyDown={onKey}
+        onBlur={() => setHover(null)}
       >
         {days.map((day, i) => {
           const top = (1 - yFrac(day.tempMax)) * 100;

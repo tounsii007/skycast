@@ -60,6 +60,7 @@ export function NextHoursTempCard() {
         formatValue={(v) => fmtTemp(v, units, true, tag)}
         tickEvery={8}
         tickLabel={(i) => labels[i] ?? ""}
+        ariaLabel={`${t("chart.temp")} · 48 h`}
       />
       <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
         <span className="tnum whitespace-nowrap">{t("chart.low")} <span className="font-semibold text-ink-soft">{fmtTemp(tMin, units, true, tag)}</span></span>
@@ -103,6 +104,7 @@ export function NextHoursPrecipCard() {
         formatValue={(v) => `${fmtNum(Math.round(v), tag)}%`}
         tickEvery={6}
         tickLabel={(i) => labels[i] ?? ""}
+        ariaLabel={t("chart.precip")}
       />
     </GlassCard>
   );

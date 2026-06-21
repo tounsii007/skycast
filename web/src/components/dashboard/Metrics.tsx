@@ -40,7 +40,7 @@ export function AirQualityCard() {
     <GlassCard edge="breathe" edgeColor={band.color} className="group flex flex-col items-center">
       <CardLabel>{t("m.airQuality")} · US AQI</CardLabel>
       <div className="mt-2">
-        <Gauge value={air.aqi} max={300} color={band.color} label={fmtNum(Math.round(air.aqi), tag)} sublabel={band.label} />
+        <Gauge value={air.aqi} max={300} color={band.color} label={fmtNum(Math.round(air.aqi), tag)} sublabel={band.label} name={t("m.airQuality")} />
       </div>
       <div className="mt-2 flex w-full justify-around text-center text-xs text-ink-dim">
         <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.pm25), tag)}</div>PM2.5</div>
@@ -64,7 +64,7 @@ export function UvCard() {
     <GlassCard edge="breathe" edgeColor={band.color} className="group flex flex-col items-center">
       <CardLabel>{t("m.uvIndex")}</CardLabel>
       <div className="mt-2">
-        <Gauge value={uv} max={12} color={band.color} label={fmtNum(Math.round(uv), tag)} sublabel={band.label} />
+        <Gauge value={uv} max={12} color={band.color} label={fmtNum(Math.round(uv), tag)} sublabel={band.label} name={t("m.uvIndex")} />
       </div>
       <p className="mt-2 text-center text-xs text-ink-dim">
         {uv >= 6 ? t("uv.adviceHigh") : t("uv.adviceLow")}

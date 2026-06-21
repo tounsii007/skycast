@@ -16,7 +16,8 @@ import {
   type HazardKey,
   type Severe,
 } from "@/lib/severe";
-import { compass, fmtNum } from "@/lib/units";
+import { compass, fmtNum, fmtSpeed } from "@/lib/units";
+import type { UnitSystem } from "@/lib/types";
 import { ACCENTS } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -58,8 +59,23 @@ const HAZARD_ICON: Record<HazardKey, typeof Wind> = {
 
 const n0 = (v: number, tag: string) => fmtNum(Math.round(v) + 0, tag);
 
+const MM_TO_IN = 0.0393701;
+/** Rain-rate string in the user's unit system: mm/h (metric) or in/h (imperial).
+ *  The category thresholds in severe.ts stay in mm — only the DISPLAY converts. */
+function fmtRate(mmh: number, units: UnitSystem, tag: string): string {
+  if (units === "imperial") {
+    const v = Math.round(mmh * MM_TO_IN * 100) / 100;
+    return `${fmtNum(v, tag, { maximumFractionDigits: 2 })} in/h`;
+  }
+  return `${fmtNum(Math.round(mmh * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h`;
+}
+/** Storm/steering speed in the user's unit system: km/h (metric) or mph (imperial). */
+function fmtWind(kmh: number, units: UnitSystem, tag: string): string {
+  return `${fmtSpeed(kmh, units, tag)} ${units === "imperial" ? "mph" : "km/h"}`;
+}
+
 export function SevereView() {
-  const { place } = useLocation();
+  const { place, units } = useLocation();
   const { t, tag } = useLocale();
   const { data: sv, loading, error, retry } = useSevere(place.latitude, place.longitude);
 
@@ -98,8 +114,8 @@ export function SevereView() {
       <ConvectiveOutlook sv={sv} t={t} tag={tag} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <PrecipNowcast sv={sv} t={t} tag={tag} />
-        <StormMotion sv={sv} t={t} tag={tag} />
+        <PrecipNowcast sv={sv} t={t} tag={tag} units={units} />
+        <StormMotion sv={sv} t={t} tag={tag} units={units} />
       </div>
 
       <HazardMatrix sv={sv} t={t} tag={tag} />
@@ -231,7 +247,7 @@ function SeverityScale({ active, t }: { active: number; t: T }) {
 
 /* ------------------------------ precip nowcast ----------------------------- */
 
-function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+function PrecipNowcast({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; units: UnitSystem }) {
   const reduce = useReducedMotion();
   const nc = sv.nowcast;
   const headline =
@@ -264,7 +280,7 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
       </div>
       {nc.peakRateMmH > 0 && (
         <div className="tnum mt-0.5 text-xs text-ink-dim">
-          {t(`sev.rain.${nc.category}`)} · {fmtNum(Math.round(nc.peakRateMmH * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h
+          {t(`sev.rain.${nc.category}`)} · {fmtRate(nc.peakRateMmH, units, tag)}
         </div>
       )}
       {/* Observed past (solid) → NOW divider → forecast future (muted), so a
@@ -282,13 +298,13 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           height={72}
           tickEvery={Math.max(2, Math.round(nc.ratesMmH.length / 4))}
           tickLabel={(i) => sv.nowcastTimes[i]?.slice(11, 16) ?? ""}
-          formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h`}
+          formatValue={(v) => fmtRate(v, units, tag)}
           tip={(i) => {
             const r = nc.ratesMmH[i];
             const cat = rainCategory(r);
             return {
               label: `${sv.nowcastTimes[i]?.slice(11, 16) ?? ""}${i < nc.nowIndex ? ` · ${t("lbl.recent")}` : ""}`,
-              value: `${fmtNum(Math.round(r * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h`,
+              value: fmtRate(r, units, tag),
               sub: cat === "none" ? t("sev.noRain") : t(`sev.rain.${cat}`),
               accent: r <= 0 ? "rgba(140,165,220,0.7)" : r < 2.5 ? ACCENTS.info : r < 10 ? ACCENTS.warn : ACCENTS.bad,
             };
@@ -314,7 +330,7 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
 
 /* ------------------------------- storm motion ------------------------------ */
 
-function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; units: UnitSystem }) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState(false);
   const { bearingDeg, speedKmh } = sv.storm;
@@ -329,7 +345,7 @@ function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           className="relative rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/40"
           tabIndex={indeterminate ? undefined : 0}
           role={indeterminate ? undefined : "img"}
-          aria-label={indeterminate ? undefined : `${t("sev.stormMotion")}: ${compass(bearingDeg)} ${Math.round(bearingDeg)}° · ${n0(speedKmh, tag)} km/h`}
+          aria-label={indeterminate ? undefined : `${t("sev.stormMotion")}: ${compass(bearingDeg)} ${Math.round(bearingDeg)}° · ${fmtWind(speedKmh, units, tag)}`}
           onPointerEnter={() => setHover(true)}
           onPointerLeave={() => setHover(false)}
           onFocus={() => setHover(true)}
@@ -348,7 +364,7 @@ function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
                   content={{
                     label: t("sev.stormMotion"),
                     value: `${compass(bearingDeg)} ${Math.round(bearingDeg)}°`,
-                    sub: `${n0(speedKmh, tag)} km/h · ${t("sev.estimated")}`,
+                    sub: `${fmtWind(speedKmh, units, tag)} · ${t("sev.estimated")}`,
                     accent: ACCENTS.info,
                   }}
                 />
@@ -379,7 +395,7 @@ function StormMotion({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
         </div>
         <div className="text-center">
           <div className="text-sm font-semibold text-ink">
-            {indeterminate ? t("sev.naData") : `${compass(bearingDeg)} · ${n0(speedKmh, tag)} km/h`}
+            {indeterminate ? t("sev.naData") : `${compass(bearingDeg)} · ${fmtWind(speedKmh, units, tag)}`}
           </div>
           <div className="text-[11px] text-ink-dim">{t("sev.estimated")}</div>
         </div>
