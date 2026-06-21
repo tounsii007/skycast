@@ -291,7 +291,25 @@ export function CountryMap({
   const { list: placed, hotI, coldI } = useMemo(() => {
     if (!projector) return { list: [], hotI: -1, coldI: -1 };
     const out: { city: City; now: PointNow; x: number; y: number; wind: GridPoint | null; flipDown: boolean }[] = [];
-    const boxes: { x: number; y: number }[] = [];
+    // Collisions are tested against each placed pill's CAPSULE rectangle (CSS px)
+    // — NOT its pin point. The label capsule is horizontally centred on the pin
+    // but floats ABOVE it (or just below, near the top edge) and is sized to its
+    // name. The old pin-distance test let two stacked capsules overlap whenever
+    // their pins sat ~38–44px apart (e.g. Husum's label clipping Hannover's) and
+    // ignored flip direction entirely; a real axis-aligned box test keeps every
+    // labelled city clear of the others in EVERY rotation phase, for any country.
+    const rects: { x0: number; y0: number; x1: number; y1: number }[] = [];
+    const GAP = 5; // min breathing space between capsules
+    const CAP_H = 44; // rendered capsule height (~36px) + headroom for the hot/cold badge
+    // Capsule width ≈ icon + paddings + inter-child gaps + the wind arrow, plus
+    // the temperature/name text. Deliberately OVER-estimates the real rendered
+    // width (cross-checked in-browser: actual ≤ this for every German city name,
+    // incl. wide-glyph ones like München/Regensburg) and is NOT length-capped, so
+    // long names (Kaiserslautern…) reserve their true footprint. An over-estimate
+    // can only DROP a borderline pill — never let two capsules actually overlap.
+    const capWidth = (name: string) => 64 + Math.max(34, name.length * 8);
+    const hits = (a: { x0: number; y0: number; x1: number; y1: number }, b: typeof a) =>
+      a.x0 < b.x1 + GAP && a.x1 + GAP > b.x0 && a.y0 < b.y1 + GAP && a.y1 + GAP > b.y0;
     // Iterate in a partially-ROTATED order: the first PIN cities (the largest,
     // listed first) always lead so the big anchors stay put, while the rest
     // rotate each tick so crowded regions cycle through different smaller cities.
@@ -306,12 +324,21 @@ export function CountryMap({
       if (!now) continue;
       const [x, y] = projector.project([city.lon, city.lat]);
       if (x < -10 || y < -10 || x > w + 10 || y > h + 10) continue;
-      // Drop a pill that would overlap one already placed. The threshold matches
-      // the rendered pill footprint (~96px wide incl. name, ~38px tall for the
-      // stacked temp-over-name capsule) so close neighbours (e.g. Toronto/Québec)
-      // no longer collide; pinned cities are fed first, so they win the slot.
-      if (boxes.some((b) => Math.abs(b.x - x) < 104 && Math.abs(b.y - y) < 38)) continue;
-      boxes.push({ x, y });
+      // Flip the label BELOW the pin when it would otherwise clip the panel top
+      // edge (the capsule floats above the pin). Computed BEFORE the overlap test
+      // so the rectangle reflects where the capsule actually lands. Across every country.
+      const flipDown = y < 52;
+      const cw = capWidth(localizedCity(city.name, code));
+      const rect = {
+        x0: x - cw / 2,
+        x1: x + cw / 2,
+        y0: flipDown ? y + 9 : y - 7 - CAP_H,
+        y1: flipDown ? y + 9 + CAP_H : y - 7,
+      };
+      // Drop a pill whose capsule would overlap one already placed; pinned cities
+      // (the largest, fed first) win the slot.
+      if (rects.some((r) => hits(rect, r))) continue;
+      rects.push(rect);
       let wind: GridPoint | null = null;
       let best = Infinity;
       for (const g of grid) {
@@ -321,9 +348,6 @@ export function CountryMap({
           wind = g;
         }
       }
-      // Flip the label BELOW the pin when it would otherwise clip the panel top
-      // edge (the capsule floats above the pin). General across every country.
-      const flipDown = y < 52;
       out.push({ city, now, x, y, wind, flipDown });
     }
     // Hottest / coldest among the PLACED pills (so badges land on visible cities).
@@ -343,7 +367,7 @@ export function CountryMap({
       }
     });
     return { list: out, hotI: hot, coldI: cold };
-  }, [projector, cities, pills, grid, w, h, rot]);
+  }, [projector, cities, pills, grid, w, h, rot, code]);
 
   // Identity-transform context for the inside-country hit-test. The heatmap
   // canvas carries a dpr transform (for clip/draw), but isPointInPath treats its
