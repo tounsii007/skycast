@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
@@ -13,7 +13,7 @@ import { Gauge } from "@/components/ui/Gauge";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { BRAND, ACCENTS } from "@/lib/colors";
+import { ACCENTS } from "@/lib/colors";
 
 /* ------------------------------ Air quality ------------------------------ */
 export function AirQualityCard() {
@@ -304,45 +304,184 @@ export function SunriseSunsetCard() {
 }
 
 /* --------------------------------- Wind ---------------------------------- */
+
+/** Wind speed (km/h, the canonical store unit) → Beaufort-ish accent colour:
+ *  calm blue → teal → amber → orange → red. Drives the needle, streaks and ring. */
+function windColor(kmh: number): string {
+  if (kmh < 5) return "#78beff"; // calm
+  if (kmh < 20) return "#5ad1c8"; // light breeze
+  if (kmh < 40) return "#ffd24c"; // fresh
+  if (kmh < 62) return "#ff8c42"; // strong
+  return "#ff5d6c"; // gale
+}
+
+/**
+ * Animated wind compass. The needle SPRINGS to the bearing the wind blows FROM
+ * (and re-settles when it changes); short streaks DRIFT across the dial along the
+ * flow direction at a cadence scaled to the wind speed (so the dial visibly moves
+ * faster in stronger wind); a soft ring PULSES when gusts exceed the mean; and a
+ * glow marks the rim the wind comes from. Everything is speed-coloured and fully
+ * gated on prefers-reduced-motion (static needle + dial, no drift/pulse).
+ */
+function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { direction: number; speedKmh: number; color: string; hasGust: boolean; reduce: boolean }) {
+  // Needle bearing as a spring-animated motion value bound to the SVG rotate()
+  // attribute (rotate(angle 60 60) is reliable about the dial centre in every
+  // browser, unlike CSS transform-origin on an SVG group).
+  const dirMV = useMotionValue(direction);
+  useEffect(() => {
+    const controls = animate(dirMV, direction, { type: "spring", stiffness: 55, damping: 13 });
+    return () => controls.stop();
+  }, [direction, dirMV]);
+  const needleTransform = useTransform(dirMV, (d) => `rotate(${d} 60 60)`);
+
+  // Streaks flow TOWARD direction+180 (wind blows away from where it comes from);
+  // rotate the streak group so its local +x aligns with that flow, then translate
+  // each streak along +x. Faster wind → shorter drift duration. Calm → no streaks.
+  const flowAngle = direction + 90;
+  const driftDur = Math.max(1.5, 6 - speedKmh / 12);
+  const streaks = reduce || speedKmh < 1.5 ? [] : [0, 1, 2, 3, 4];
+
+  return (
+    <svg viewBox="0 0 120 120" className="absolute inset-0" aria-hidden="true">
+      <defs>
+        <clipPath id="windDial">
+          <circle cx="60" cy="60" r="52" />
+        </clipPath>
+        <linearGradient id="windStreak" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={color} stopOpacity="0" />
+          <stop offset="50%" stopColor={color} stopOpacity="0.85" />
+          <stop offset="100%" stopColor={color} stopOpacity="0" />
+        </linearGradient>
+        <radialGradient id="windGlow">
+          <stop offset="0%" stopColor={color} stopOpacity="0.5" />
+          <stop offset="100%" stopColor={color} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* Gust pulse ring — only when gusts exceed the mean wind */}
+      {hasGust && !reduce && (
+        <motion.circle
+          cx="60"
+          cy="60"
+          r="50"
+          fill="none"
+          stroke={color}
+          strokeWidth="1.5"
+          style={{ transformOrigin: "60px 60px" }}
+          animate={{ scale: [0.9, 1.08], opacity: [0.55, 0] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
+        />
+      )}
+
+      {/* Dial ring + 12 tick marks (cardinals slightly longer) */}
+      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(148,168,214,0.16)" strokeWidth="1.5" />
+      {Array.from({ length: 12 }).map((_, i) => {
+        const a = (i * 30) * (Math.PI / 180);
+        const card = i % 3 === 0;
+        const r1 = card ? 45 : 48;
+        return (
+          <line
+            key={i}
+            x1={60 + r1 * Math.sin(a)}
+            y1={60 - r1 * Math.cos(a)}
+            x2={60 + 52 * Math.sin(a)}
+            y2={60 - 52 * Math.cos(a)}
+            stroke={card ? "rgba(170,180,207,0.5)" : "rgba(148,168,214,0.22)"}
+            strokeWidth={card ? 1.4 : 1}
+            strokeLinecap="round"
+          />
+        );
+      })}
+
+      {/* Flowing wind streaks (clipped to the dial) */}
+      <g clipPath="url(#windDial)">
+        <g transform={`rotate(${flowAngle} 60 60)`}>
+          {streaks.map((i) => {
+            const yOff = -28 + i * 14;
+            return (
+              <motion.line
+                key={i}
+                x1="52"
+                x2="68"
+                y1={60 + yOff}
+                y2={60 + yOff}
+                stroke="url(#windStreak)"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                initial={{ x: -64, opacity: 0 }}
+                animate={{ x: [-64, 64], opacity: [0, 1, 1, 0] }}
+                transition={{ duration: driftDur, repeat: Infinity, delay: (i * driftDur) / streaks.length, ease: "linear" }}
+              />
+            );
+          })}
+        </g>
+      </g>
+
+      {/* Cardinal labels — N emphasised in the speed colour */}
+      {([["N", 0], ["E", 90], ["S", 180], ["W", 270]] as Array<[string, number]>).map(([d, deg]) => {
+        const a = deg * (Math.PI / 180);
+        return (
+          <text
+            key={d}
+            x={60 + 38 * Math.sin(a)}
+            y={60 - 38 * Math.cos(a) + 3}
+            textAnchor="middle"
+            fontSize="8.5"
+            fontWeight={deg === 0 ? 700 : 500}
+            fill={deg === 0 ? color : "rgba(170,180,207,0.72)"}
+          >
+            {d}
+          </text>
+        );
+      })}
+
+      {/* Glow at the rim the wind comes FROM (rotates with the needle) */}
+      <motion.g transform={needleTransform}>
+        <circle cx="60" cy="13" r="11" fill="url(#windGlow)" />
+      </motion.g>
+
+      {/* Needle — coloured head (points FROM), faded tail */}
+      <motion.g transform={needleTransform}>
+        <path d="M60,19 L65.5,60 L60,53 L54.5,60 Z" fill={color} style={{ filter: `drop-shadow(0 0 4px ${color})` }} />
+        <path d="M60,101 L65,60 L60,67 L55,60 Z" fill="rgba(148,168,214,0.4)" />
+      </motion.g>
+
+      {/* Hub so the centred speed reads cleanly over the needle */}
+      <circle cx="60" cy="60" r="23" fill="rgba(8,12,24,0.85)" stroke="rgba(148,168,214,0.18)" strokeWidth="1" />
+    </svg>
+  );
+}
+
 export function WindCard() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
   const { t, tag } = useLocale();
+  const reduce = useReducedMotion() ?? false;
   if (loading || !forecast) {
     return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
   const c = forecast.current;
   const spd = units === "imperial" ? "mph" : "km/h";
+  const hasGust = c.windGusts > c.windSpeed;
+  const color = windColor(c.windSpeed);
   return (
-    <GlassCard edge="breathe" className="group flex flex-col items-center">
+    <GlassCard edge="breathe" edgeColor={color} className="group flex flex-col items-center">
       <CardLabel>{t("m.wind")}</CardLabel>
       <div className="relative mt-3 grid size-[120px] place-items-center">
-        <svg viewBox="0 0 120 120" className="absolute inset-0" aria-hidden="true">
-          <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(148,168,214,0.14)" strokeWidth="1.5" />
-          {["N", "E", "S", "W"].map((d, i) => {
-            const a = (i * 90 - 90) * (Math.PI / 180);
-            return (
-              <text key={d} x={60 + 46 * Math.cos(a)} y={60 + 46 * Math.sin(a) + 3} textAnchor="middle" fontSize="9" fill="rgba(170,180,207,0.8)">{d}</text>
-            );
-          })}
-          <g transform={`rotate(${c.windDirection} 60 60)`}>
-            <path d="M60,22 L66,60 L60,54 L54,60 Z" fill={BRAND} />
-            <path d="M60,98 L66,60 L60,66 L54,60 Z" fill="rgba(148,168,214,0.4)" />
-          </g>
-          {/* Central hub so the speed reads cleanly above the needle */}
-          <circle cx="60" cy="60" r="23" fill="rgba(8,12,24,0.82)" stroke="rgba(148,168,214,0.16)" strokeWidth="1" />
-        </svg>
+        <WindCompass direction={c.windDirection} speedKmh={c.windSpeed} color={color} hasGust={hasGust} reduce={reduce} />
         <div className="relative text-center">
           <div className="tnum text-[26px] font-semibold leading-none text-ink">{fmtSpeed(c.windSpeed, units, tag)}</div>
           <div className="eyebrow mt-1 text-[10px] text-ink-dim">{spd}</div>
         </div>
       </div>
       <div className="mt-2 flex items-center gap-2 text-xs text-ink-soft">
-        <Wind className="size-3.5 text-brand" />
+        <Wind className="size-3.5 shrink-0" style={{ color }} />
         {/* Gusts only shown when they exceed the mean wind; the met.no fallback
             has none and floors gusts at the wind, so it reads "—" there. */}
-        {t("wind.from")} {compass(c.windDirection)} · {t("wind.gusts")}{" "}
-        {c.windGusts > c.windSpeed ? `${fmtSpeed(c.windGusts, units, tag)} ${spd}` : "—"}
+        <span>
+          {t("wind.from")} <span className="font-semibold text-ink">{compass(c.windDirection)}</span> · {t("wind.gusts")}{" "}
+          {hasGust ? `${fmtSpeed(c.windGusts, units, tag)} ${spd}` : "—"}
+        </span>
       </div>
     </GlassCard>
   );
