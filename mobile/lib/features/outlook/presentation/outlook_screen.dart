@@ -213,8 +213,8 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
               gradient: const LinearGradient(colors: [
-                Color(0xFF7C5CFF), Color(0xFF4C7BFF), Color(0xFF3FB6FF), Color(0xFF39E0D0),
-                Color(0xFF7EE06A), Color(0xFFFFD24C), Color(0xFFFF9F43), Color(0xFFFF5D6C),
+                Color(0xFF7C5CFF), Color(0xFF4C7BFF), Color(0xFF39E0D0), Color(0xFF7EE06A),
+                Color(0xFFFFD24C), Color(0xFFFF8A38), Color(0xFFF63838), Color(0xFFBE101E),
               ]),
             ),
           ),
@@ -332,6 +332,8 @@ class _HeatmapView extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         child: Stack(
           children: [
+            if (hasShape)
+              Positioned.fill(child: CustomPaint(painter: _ShadowPainter(rings!, bbox!))),
             Positioned.fill(child: heat),
             if (hasShape)
               Positioned.fill(child: CustomPaint(painter: _OutlinePainter(rings!, bbox!))),
@@ -352,18 +354,43 @@ class _HeatmapView extends StatelessWidget {
   }
 }
 
+// Bold "broadcast" temperature ramp (mirrors the web outlook-layers ramp):
+// -10°C violet → 0 blue → 8 cyan → 16 lime → 22 gold → 28 orange → 34 red → 40 deep red.
+const _tempStops = <List<double>>[
+  [-10, 124, 92, 255], [0, 76, 123, 255], [8, 57, 224, 208], [16, 126, 224, 106],
+  [22, 255, 210, 76], [28, 255, 138, 56], [34, 246, 56, 56], [40, 190, 16, 30],
+];
+
+int _li(double a, double b, double t) => (a + (b - a) * t).round();
+
+/// Temperature → colour, quantized to 4°C isotherm bands (broadcast banding).
+Color broadcastTempColor(double c) {
+  final q = (c / 4).round() * 4.0;
+  final first = _tempStops.first, last = _tempStops.last;
+  if (q <= first[0]) return Color.fromARGB(255, first[1].toInt(), first[2].toInt(), first[3].toInt());
+  if (q >= last[0]) return Color.fromARGB(255, last[1].toInt(), last[2].toInt(), last[3].toInt());
+  for (var i = 0; i < _tempStops.length - 1; i++) {
+    final a = _tempStops[i], b = _tempStops[i + 1];
+    if (q >= a[0] && q <= b[0]) {
+      final t = (q - a[0]) / (b[0] - a[0]);
+      return Color.fromARGB(255, _li(a[1], b[1], t), _li(a[2], b[2], t), _li(a[3], b[3], t));
+    }
+  }
+  return const Color(0x00000000);
+}
+
 class _HeatPainter extends CustomPainter {
   final List<_Sample> samples;
   _HeatPainter(this.samples);
 
   @override
   void paint(Canvas canvas, Size size) {
-    const step = 10.0;
+    const step = 7.0;
     final paint = Paint();
     for (var y = 0.0; y < size.height; y += step) {
       for (var x = 0.0; x < size.width; x += step) {
         final t = _OutlookScreenState._idw(samples, x / size.width, y / size.height);
-        paint.color = tempColor(t);
+        paint.color = broadcastTempColor(t);
         canvas.drawRect(Rect.fromLTWH(x, y, step + 1, step + 1), paint);
       }
     }
@@ -371,6 +398,28 @@ class _HeatPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HeatPainter old) => old.samples != samples;
+}
+
+/// Soft cast shadow beneath the country silhouette (depth).
+class _ShadowPainter extends CustomPainter {
+  final CountryRings rings;
+  final _Bbox bbox;
+  _ShadowPainter(this.rings, this.bbox);
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.translate(0, 7);
+    canvas.drawPath(
+      _ringsPath(rings, bbox, size),
+      Paint()
+        ..color = const Color(0x99030610)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9),
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_ShadowPainter old) => old.rings != rings;
 }
 
 Path _ringsPath(CountryRings rings, _Bbox bbox, Size size) {
@@ -405,6 +454,20 @@ class _OutlinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final path = _ringsPath(rings, bbox, size);
+    // Inner vignette — a wide blurred dark stroke clipped inside the shape, so the
+    // silhouette reads as recessed (broadcast "depth"), without fighting the bands.
+    canvas.save();
+    canvas.clipPath(path);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 42
+        ..color = const Color(0x57060914)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 22),
+    );
+    canvas.restore();
+    // Layer-tinted outer glow.
     canvas.drawPath(
       path,
       Paint()
