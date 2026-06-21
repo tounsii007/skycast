@@ -45,11 +45,18 @@ export function StatsChart() {
     if (!days) return null;
 
     const W = 560;
-    const H = 170;
-    const padX = 16;
-    const padY = 18;
+    const H = 200;
+    const padX = 18;
+    // Asymmetric vertical padding: headroom up top for the high-temp labels that
+    // sit ABOVE the peak, and a reserved bottom BAND for the low-temp labels (they
+    // sit below the valley) PLUS the weekday axis — so neither the curves (which
+    // Catmull-Rom can overshoot) nor the value labels get clipped or collide with
+    // the day labels. `plotBottom` is the lowest y a curve/bar reaches.
+    const padTop = 26;
+    const padBottom = 38;
     const innerW = W - padX * 2;
-    const innerH = H - padY * 2;
+    const innerH = H - padTop - padBottom;
+    const plotBottom = padTop + innerH;
     const x = (i: number) => padX + (i / (days.length - 1 || 1)) * innerW;
     // With up to 15 points, per-point value labels collide. Thin them so only
     // every Nth point (plus the last) carries a label — keeps the chart readable.
@@ -99,7 +106,7 @@ export function StatsChart() {
       const lo = Math.min(...all);
       const hi = Math.max(...all);
       const sp = hi - lo || 1;
-      const y = (v: number) => padY + (1 - (v - lo) / sp) * innerH;
+      const y = (v: number) => padTop + (1 - (v - lo) / sp) * innerH;
       const yMax = maxV.map(y);
       const yMin = minV.map(y);
       const maxPts = maxV.map((v, i) => [x(i), y(v)] as const);
@@ -118,20 +125,20 @@ export function StatsChart() {
     } else {
       const vals = days.map((d) => toSpeed(d.windSpeedMax, units));
       const hi = Math.max(...vals) || 1;
-      const y = (v: number) => padY + (1 - v / hi) * innerH;
+      const y = (v: number) => padTop + (1 - v / hi) * innerH;
       const ys = vals.map(y);
       const line = smoothPath(vals.map((v, i) => [x(i), y(v)] as const));
       wind = { vals, line, ys };
     }
 
-    return { W, H, padX, padY, innerW, innerH, x, labelled, labels, spdUnit, degUnit, svgLabel, srRows, temp, precip, wind };
+    return { W, H, padX, padTop, plotBottom, innerW, innerH, x, labelled, labels, spdUnit, degUnit, svgLabel, srRows, temp, precip, wind };
   }, [days, units, tab, tag, t]);
 
   if (loading || !forecast || !geom) {
-    return <Skeleton className="h-[260px] rounded-3xl glass" />;
+    return <Skeleton className="h-[290px] rounded-3xl glass" />;
   }
 
-  const { W, H, padX, padY, innerW, innerH, x, labelled, labels, svgLabel, srRows } = geom;
+  const { W, H, padX, padTop, plotBottom, innerH, x, labelled, labels, svgLabel, srRows } = geom;
 
   // Pluralized, native-digit "Weather statistics · N day(s)" header.
   // `sec.statsRange` carries the full CLDR plural forms (one|other, plus
@@ -176,9 +183,11 @@ export function StatsChart() {
         />
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full" preserveAspectRatio="none" role="img" aria-label={svgLabel}>
+      {/* overflow-visible so a smooth curve that overshoots its data range is never
+          clipped at the plot edge (the asymmetric padding keeps labels in-bounds). */}
+      <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full overflow-visible" preserveAspectRatio="none" role="img" aria-label={svgLabel}>
         {[0.25, 0.5, 0.75].map((g) => (
-          <line key={g} x1={padX} x2={W - padX} y1={padY + g * innerH} y2={padY + g * innerH} stroke="rgba(148,168,214,0.08)" strokeWidth="1" />
+          <line key={g} x1={padX} x2={W - padX} y1={padTop + g * innerH} y2={padTop + g * innerH} stroke="rgba(148,168,214,0.08)" strokeWidth="1" />
         ))}
 
         {geom.temp &&
@@ -218,9 +227,9 @@ export function StatsChart() {
                   const h = heights[i];
                   return (
                     <g key={i}>
-                      <rect x={x(i) - bw / 2} y={padY + innerH - h} width={bw} height={h} rx="3" fill={v >= 50 ? ACCENTS.warn : "url(#pbar)"} />
+                      <rect x={x(i) - bw / 2} y={plotBottom - h} width={bw} height={h} rx="3" fill={v >= 50 ? ACCENTS.warn : "url(#pbar)"} />
                       {labelled(i) && (
-                        <text x={x(i)} y={padY + innerH - h - 4} textAnchor="middle" fontSize="9" fill={BRAND}>{fmtNum(v, tag)}%</text>
+                        <text x={x(i)} y={plotBottom - h - 4} textAnchor="middle" fontSize="9" fill={BRAND}>{fmtNum(v, tag)}%</text>
                       )}
                     </g>
                   );
@@ -240,7 +249,7 @@ export function StatsChart() {
             const { vals, line, ys } = geom.wind;
             return (
               <g>
-                <path d={`${line} L${x(vals.length - 1)},${padY + innerH} L${x(0)},${padY + innerH} Z`} fill={ACCENT} fillOpacity="0.12" />
+                <path d={`${line} L${x(vals.length - 1)},${plotBottom} L${x(0)},${plotBottom} Z`} fill={ACCENT} fillOpacity="0.12" />
                 <motion.path {...draw} d={line} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                 {vals.map((_, i) => (
                   <circle key={i} cx={x(i)} cy={ys[i]} r="2.5" fill={ACCENT} />
@@ -263,7 +272,7 @@ export function StatsChart() {
             <text
               key={i}
               x={x(i)}
-              y={H - 3}
+              y={H - 8}
               textAnchor="middle"
               fontSize="11"
               fontWeight="600"
