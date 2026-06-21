@@ -20,6 +20,7 @@ import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
 import {
   compass,
   fmtNum,
+  fmtPrecip,
   fmtSpeed,
   fmtTemp,
   tempColor,
@@ -259,7 +260,7 @@ export function HistoryView() {
           <div className="flex items-center justify-between">
             <CardLabel>{t("hist.precip")}</CardLabel>
             <span className="tnum text-xs text-ink-dim">
-              {t("hist.total")} {fmtNum(Math.round(trends.totalPrecip), tag)} mm
+              {t("hist.total")} {fmtPrecip(trends.totalPrecip, units, tag, 0)}
             </span>
           </div>
           <div className="mt-3">
@@ -270,7 +271,7 @@ export function HistoryView() {
               height={92}
               tickEvery={tickEvery}
               tickLabel={tickLabel}
-              formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} mm`}
+              formatValue={(v) => fmtPrecip(v, units, tag)}
               ariaLabel={t("hist.precip")}
             />
           </div>
@@ -281,7 +282,7 @@ export function HistoryView() {
           <div className="mt-2 grid grid-cols-2 gap-2.5">
             <Highlight icon={Flame} color={ACCENTS.hot} caption={t("hist.warmest")} day={trends.warmest} value={fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)} fmtDay={fmtDay} />
             <Highlight icon={Snowflake} color={ACCENTS.cold} caption={t("hist.coldest")} day={trends.coldest} value={fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag)} fmtDay={fmtDay} />
-            <Highlight icon={Droplets} color={BRAND} caption={t("hist.wettest")} day={trends.wettest} value={`${fmtNum(Math.round((trends.wettest?.precipitationSum ?? 0) * 10) / 10, tag, { maximumFractionDigits: 1 })} mm`} fmtDay={fmtDay} />
+            <Highlight icon={Droplets} color={BRAND} caption={t("hist.wettest")} day={trends.wettest} value={fmtPrecip(trends.wettest?.precipitationSum ?? 0, units, tag)} fmtDay={fmtDay} />
             <Highlight icon={Wind} color={ACCENTS.warn} caption={t("hist.windiest")} day={trends.windiest} value={`${fmtSpeed(trends.windiest?.windGustMax ?? 0, units, tag)} ${speedUnit}`} fmtDay={fmtDay} />
           </div>
           {trends.biggestTempJump && (

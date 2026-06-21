@@ -7,7 +7,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useClimate } from "@/lib/hooks";
 import type { Climate, ClimateRecord, PercentileClass } from "@/lib/climate";
-import { fmtNum, fmtTemp, tempColor } from "@/lib/units";
+import { fmtNum, fmtPrecip, fmtTemp, tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
@@ -23,7 +23,6 @@ import { ErrorState } from "@/components/ui/ErrorState";
 type T = (k: string) => string;
 const WARM = ACCENTS.hot;
 const COLD = ACCENTS.cold;
-const n0 = (v: number, tag: string) => fmtNum(Math.round(v) + 0, tag);
 
 const CLASS_COLOR: Record<PercentileClass, string> = {
   muchAbove: ACCENTS.bad,
@@ -285,7 +284,7 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
               return {
                 label: monthLong[i],
                 value: fmtTemp(temps[i], units, true, tag),
-                sub: `${fmtNum(Math.round(precip[i]), tag)} mm`,
+                sub: fmtPrecip(precip[i], units, tag, 0),
                 delta: `${dd >= 0 ? "+" : ""}${fmtNum(Math.round(dd * 10) / 10, tag, { maximumFractionDigits: 1 })}° vs Ø`,
                 deltaColor: dd >= 0 ? WARM : COLD,
                 accent: tempColor(temps[i]),
@@ -306,7 +305,7 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
         </div>
       </div>
       <div className="mt-4">
-        <div className="mb-1 text-[11px] text-ink-dim">{t("hist.precip")} · mm</div>
+        <div className="mb-1 text-[11px] text-ink-dim">{t("hist.precip")} · {units === "imperial" ? "in" : "mm"}</div>
         <BarSeries
           values={precip}
           color={(v) => (v < 40 ? ACCENTS.cold : v < 80 ? ACCENTS.info : ACCENTS.teal)}
@@ -314,10 +313,10 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
           height={56}
           tickEvery={1}
           tickLabel={(i) => monthLabels[i]}
-          formatValue={(v) => `${n0(v, tag)} mm`}
+          formatValue={(v) => fmtPrecip(v, units, tag, 0)}
           tip={(i) => ({
             label: monthLong[i],
-            value: `${n0(precip[i], tag)} mm`,
+            value: fmtPrecip(precip[i], units, tag, 0),
             sub: fmtTemp(temps[i], units, true, tag),
             accent: precip[i] < 40 ? ACCENTS.cold : precip[i] < 80 ? ACCENTS.info : ACCENTS.teal,
           })}
@@ -552,7 +551,7 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
   const tiles: Array<{ key: string; icon: typeof Flame; color: string; rec: ClimateRecord | null; fmt: (v: number) => string }> = [
     { key: "hist.warmest", icon: Flame, color: WARM, rec: c.warmest, fmt: (v) => fmtTemp(v, units, true, tag) },
     { key: "hist.coldest", icon: Snowflake, color: COLD, rec: c.coldest, fmt: (v) => fmtTemp(v, units, true, tag) },
-    { key: "hist.wettest", icon: Droplets, color: ACCENTS.info, rec: c.wettest, fmt: (v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} mm` },
+    { key: "hist.wettest", icon: Droplets, color: ACCENTS.info, rec: c.wettest, fmt: (v) => fmtPrecip(v, units, tag) },
   ];
   return (
     <GlassCard edge="spin" edgeColor={WARM}>

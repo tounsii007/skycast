@@ -112,9 +112,29 @@ const NEARBY_RADII_MI = [30, 60, 90, 125];
 function LocalClock({ timezone, tag }: { timezone: string; tag: string }) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
+    // Tick only while the tab is visible — a board of N destination cards would
+    // otherwise keep N 1-second intervals running in a backgrounded tab. Resumes
+    // with an immediate tick so the clock is fresh the moment the tab returns.
+    let id: ReturnType<typeof setInterval> | null = null;
+    const tick = () => setNow(Date.now());
+    const start = () => {
+      if (id != null) return;
+      tick();
+      id = setInterval(tick, 1000);
+    };
+    const stop = () => {
+      if (id != null) {
+        clearInterval(id);
+        id = null;
+      }
+    };
+    const onVis = () => (document.hidden ? stop() : start());
+    if (typeof document === "undefined" || !document.hidden) start();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVis);
+    };
   }, []);
   let text = "--:--:--";
   if (now != null) {

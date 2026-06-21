@@ -94,7 +94,9 @@ export function Segmented<T extends string>({
             className={
               variant === "track"
                 ? cn(
-                    "rounded-xl px-3 py-1 text-xs font-medium transition",
+                    // min-h-10 (40px) gives a comfortable TOUCH target on phones;
+                    // sm:min-h-0 reverts to the compact strip on pointer devices.
+                    "inline-flex min-h-10 items-center justify-center rounded-xl px-3 py-1 text-xs font-medium transition sm:min-h-0",
                     selected ? "bg-brand/20 text-brand" : "text-ink-dim hover:text-ink",
                   )
                 : cn(
