@@ -358,7 +358,6 @@ export function mapSevere(raw: SevForecastResponse): Severe {
   const apparentMaxC = num(daily.apparent_temperature_max?.[0]) || max(win(appt, idx, 24));
   const apparentArr = win(appt, idx, 24);
   const apparentMinC = num(daily.apparent_temperature_min?.[0]) || (apparentArr.length ? Math.min(...apparentArr) : 0);
-  const rate6 = win(precip, idx, 6);
   const freezingPrecip = win(code, idx, 12).some((c) => FREEZING_CODES.has(Math.round(c)));
   const lightningNow = lightningScore(
     num(cur.lightning_potential) || num(lp[idx]) || null,
@@ -368,8 +367,12 @@ export function mapSevere(raw: SevForecastResponse): Severe {
 
   const hazards: HazardScore[] = [
     { key: "wind", score: windHazardScore(gustMaxKmh) },
-    { key: "hail", score: hailProxyScore(capePeak, shearNow, freezingLevelM) },
-    { key: "flood", score: flashFloodScore(max(rate6), num(precip[idx]), win(precip, idx, 3).reduce((a, b) => a + b, 0)) },
+    // "Now" tiles use HOUR-ALIGNED inputs: hail with the current-hour CAPE (not the
+    // 12 h peak — pairing a late-afternoon CAPE peak with current shear/FL inflated
+    // a calm morning), matching the lightning-now convention; flood with the
+    // current-hour rate (not the 6 h-forward peak rate — that flagged a dry now).
+    { key: "hail", score: hailProxyScore(num(cur.cape) || num(cape[idx]), shearNow, freezingLevelM) },
+    { key: "flood", score: flashFloodScore(num(precip[idx]), num(precip[idx]), win(precip, idx, 3).reduce((a, b) => a + b, 0)) },
     { key: "lightning", score: lightningNow },
     { key: "heat", score: heatHazardScore(apparentMaxC) },
     { key: "cold", score: coldGlatteScore(apparentMinC, freezingLevelM, freezingPrecip) },

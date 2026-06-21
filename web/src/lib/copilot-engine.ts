@@ -21,8 +21,11 @@ export interface Recommendation {
 
 const uvKey = (uv: number) =>
   uv <= 2 ? "low" : uv <= 5 ? "moderate" : uv <= 7 ? "high" : uv <= 10 ? "veryHigh" : "extreme";
+// EPA 6-band (matches aqiBand / AQI_LABELS): 101–150 is "Unhealthy for sensitive
+// groups", NOT plain "unhealthy" (which starts at 151). The old 5-band scheme
+// mislabelled 101–150 and disagreed with the Air-Quality card for the same value.
 const aqiKey = (aqi: number) =>
-  aqi <= 50 ? "good" : aqi <= 100 ? "moderate" : aqi <= 200 ? "unhealthy" : aqi <= 300 ? "veryUnhealthy" : "hazardous";
+  aqi <= 50 ? "good" : aqi <= 100 ? "moderate" : aqi <= 150 ? "unhealthySens" : aqi <= 200 ? "unhealthy" : aqi <= 300 ? "veryUnhealthy" : "hazardous";
 const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 /* ----------------------- one-line situation summary ----------------------- */
@@ -202,7 +205,11 @@ export function outdoorScore(ctx: CopilotContext): number {
   if (t < -5 || t > 35) s -= 35;
   else if (t < 3 || t > 30) s -= 18;
   else if (t < 8 || t > 27) s -= 8;
-  if (c.windSpeed > 45) s -= 25;
+  // Escalating wind penalty (was a flat −25 for anything ≥46 km/h, so a 60 km/h
+  // near-gale tied the ≥75 "great" cutoff and a 120 km/h storm scored the same).
+  if (c.windSpeed > 88) s -= 60;
+  else if (c.windSpeed > 60) s -= 45;
+  else if (c.windSpeed > 45) s -= 30;
   else if (c.windSpeed > 30) s -= 12;
   if (c.uvIndex >= 9) s -= 12;
   return Math.max(0, Math.min(100, Math.round(s)));
@@ -248,7 +255,9 @@ function hourScore(h: HourPoint): number {
   if (t < -5 || t > 35) s -= 35;
   else if (t < 3 || t > 30) s -= 18;
   else if (t < 8 || t > 27) s -= 8;
-  if (h.windSpeed > 45) s -= 25;
+  if (h.windSpeed > 88) s -= 60;
+  else if (h.windSpeed > 60) s -= 45;
+  else if (h.windSpeed > 45) s -= 30;
   else if (h.windSpeed > 30) s -= 12;
   if (!h.isDay) s -= 6; // prefer daylight for "outdoor"
   return Math.max(0, Math.min(100, Math.round(s)));

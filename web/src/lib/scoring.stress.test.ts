@@ -113,7 +113,7 @@ const day = (over: Partial<DayPoint> = {}): DayPoint => ({
   sunrise: "",
   sunset: "",
   uvIndexMax: 4,
-  windSpeedMax: 12,
+  windSpeedMax: 12, windGustsMax: 12,
   ...over,
 });
 
@@ -563,11 +563,10 @@ describe("recommendations severity ordering is sane across the matrix", () => {
     expect(storm.activity[0].title).toBe("Better indoors");
   });
 
-  it.fails("WEAKNESS: a 60 km/h near-gale (clear-ish, mild) is still rated 'Great for the outdoors'", () => {
-    // outdoorScore only docks 25 for wind > 45 km/h, so a 60 km/h wind on an
-    // otherwise mild, partly-cloudy day lands at exactly 75 — the "great" cutoff.
-    // 60 km/h is Beaufort 7 (near gale): walking is difficult, branches break.
-    // Recommending a run/hike here is unsafe; the verdict should not be top-band.
+  it("a 60 km/h near-gale (clear-ish, mild) is NOT rated 'Great for the outdoors'", () => {
+    // FIXED: the wind penalty now escalates above 45 km/h (>45 −30), so a 60 km/h
+    // Beaufort-7 near-gale on an otherwise mild, partly-cloudy day scores 70 —
+    // below the ≥75 "great" cutoff — so the verdict is no longer the top band.
     const gale = recommendations(ctx({ apparentTemperature: 9, weatherCode: 2, windSpeed: 60 }, { place: place() }));
     expect(gale.activity[0].title).not.toBe("Great for the outdoors");
   });

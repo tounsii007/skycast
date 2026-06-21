@@ -423,17 +423,19 @@ function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: P
   const band = confidenceBand(lr.confidence);
   const trendStr = tw === "warming" ? t("lr.warming") : tw === "cooling" ? t("lr.cooling") : t("lr.steady");
   const confStr = t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`);
-  const deltaDisp = units === "imperial" ? lr.trend16 * 1.8 : lr.trend16;
   // Deterministic rule-based summary — always available, the offline fallback.
+  // {delta} is a temperature DIFFERENCE under a fixed "K" label, and a difference
+  // is identical in K and °C — so it must NOT be °F-scaled (the old ×1.8 in
+  // imperial printed e.g. "+3.6 K" for a +2 K trend). Matches {spread}/the LLM prompt.
   const ruleText = useMemo(
     () =>
       t("lr.fallback")
         .replace("{trend}", trendStr)
-        .replace("{delta}", `${deltaDisp >= 0 ? "+" : ""}${fmtNum(Math.round(deltaDisp * 10) / 10, tag, { maximumFractionDigits: 1 })}`)
+        .replace("{delta}", `${lr.trend16 >= 0 ? "+" : ""}${fmtNum(Math.round(lr.trend16 * 10) / 10, tag, { maximumFractionDigits: 1 })}`)
         .replace("{horizon}", fmtNum(lr.skillHorizonDay, tag))
         .replace("{spread}", fmtNum(lr.meanSpreadK, tag))
         .replace("{conf}", confStr),
-    [t, trendStr, deltaDisp, tag, lr.skillHorizonDay, lr.meanSpreadK, confStr],
+    [t, trendStr, lr.trend16, tag, lr.skillHorizonDay, lr.meanSpreadK, confStr],
   );
 
   const shown = ai.text ?? ruleText;

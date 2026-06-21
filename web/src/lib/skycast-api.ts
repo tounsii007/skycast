@@ -125,6 +125,7 @@ function map(d: RawBackend): Forecast {
     sunset: String(day.sunset),
     uvIndexMax: n(day.uvIndexMax),
     windSpeedMax: n(day.windSpeedMax),
+    windGustsMax: n(day.windGustsMax),
   }));
   return { latitude: d.latitude, longitude: d.longitude, timezone: d.timezone, current, hourly, daily };
 }

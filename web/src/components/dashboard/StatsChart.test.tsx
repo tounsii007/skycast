@@ -46,7 +46,7 @@ const FIXTURE: Forecast = {
       sunrise: "2026-06-04T05:48",
       sunset: "2026-06-04T20:52",
       uvIndexMax: 5,
-      windSpeedMax: 30,
+      windSpeedMax: 30, windGustsMax: 30,
     },
     {
       date: "2026-06-05",
@@ -58,7 +58,7 @@ const FIXTURE: Forecast = {
       sunrise: "2026-06-05T05:47",
       sunset: "2026-06-05T20:53",
       uvIndexMax: 6,
-      windSpeedMax: 45,
+      windSpeedMax: 45, windGustsMax: 45,
     },
     {
       date: "2026-06-06",
@@ -70,7 +70,7 @@ const FIXTURE: Forecast = {
       sunrise: "2026-06-06T05:47",
       sunset: "2026-06-06T20:54",
       uvIndexMax: 3,
-      windSpeedMax: 22,
+      windSpeedMax: 22, windGustsMax: 22,
     },
   ],
 };

@@ -249,6 +249,7 @@ export async function getForecast(
     sunset: String(d.daily?.sunset?.[i] ?? ""),
     uvIndexMax: num(d.daily?.uv_index_max?.[i]),
     windSpeedMax: num(d.daily?.wind_speed_10m_max?.[i]),
+    windGustsMax: num(d.daily?.wind_gusts_10m_max?.[i]),
   }));
 
   return {

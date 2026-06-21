@@ -57,7 +57,7 @@ const FIXTURE: Forecast = {
       sunrise: "2026-06-04T05:48",
       sunset: "2026-06-04T20:52",
       uvIndexMax: 5,
-      windSpeedMax: 30.4,
+      windSpeedMax: 30.4, windGustsMax: 30.4,
     },
   ],
 };

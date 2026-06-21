@@ -41,7 +41,7 @@ const day = (over: Partial<DayPoint> = {}): DayPoint => ({
   sunrise: "",
   sunset: "",
   uvIndexMax: 2,
-  windSpeedMax: 10,
+  windSpeedMax: 10, windGustsMax: 10,
   ...over,
 });
 
@@ -120,7 +120,7 @@ describe("deriveAlerts — flood", () => {
 
 describe("deriveAlerts — wind", () => {
   it("emits a wind watch at 60km/h and escalates to warning at 90km/h", () => {
-    const watch = deriveAlerts(forecast({ daily: [day({ windSpeedMax: 60 }), day(), day()] }));
+    const watch = deriveAlerts(forecast({ daily: [day({ windSpeedMax: 60, windGustsMax: 60 }), day(), day()] }));
     expect(watch.find((a) => a.id === "wind")?.severity).toBe("watch");
 
     const warn = deriveAlerts(forecast({ current: cur({ windGusts: 95 }) }));
@@ -128,7 +128,7 @@ describe("deriveAlerts — wind", () => {
   });
 
   it("uses the max of current gusts and the daily max wind", () => {
-    const f = forecast({ current: cur({ windGusts: 70 }), daily: [day({ windSpeedMax: 10 }), day(), day()] });
+    const f = forecast({ current: cur({ windGusts: 70 }), daily: [day({ windSpeedMax: 10, windGustsMax: 10 }), day(), day()] });
     expect(deriveAlerts(f).some((a) => a.id === "wind")).toBe(true);
   });
 

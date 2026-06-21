@@ -65,7 +65,11 @@ export function deriveAlerts(
     });
   }
 
-  const maxGust = Math.max(f.current.windGusts, today?.windSpeedMax ?? 0);
+  // A "gust" alert must use a GUST figure, not the daily SUSTAINED-wind max (the
+  // old today.windSpeedMax understated the hazard — real gusts run well above the
+  // sustained mean). Fall back to the live current gust when the provider omits a
+  // daily gust max (met.no → windGustsMax 0).
+  const maxGust = Math.max(f.current.windGusts, today?.windGustsMax ?? 0);
   if (maxGust >= 60) {
     out.push({
       id: "wind", severity: maxGust >= 90 ? "warning" : "watch", icon: "💨",

@@ -91,7 +91,7 @@ const day = (over: Partial<DayPoint> = {}): DayPoint => ({
   sunrise: "",
   sunset: "",
   uvIndexMax: 6,
-  windSpeedMax: 12,
+  windSpeedMax: 12, windGustsMax: 12,
   ...over,
 });
 

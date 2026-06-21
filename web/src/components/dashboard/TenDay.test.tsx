@@ -19,7 +19,7 @@ const day = (over: Partial<Forecast["daily"][number]>): Forecast["daily"][number
   sunrise: "2026-06-18T05:10",
   sunset: "2026-06-18T21:41",
   uvIndexMax: 7,
-  windSpeedMax: 12,
+  windSpeedMax: 12, windGustsMax: 12,
   ...over,
 });
 

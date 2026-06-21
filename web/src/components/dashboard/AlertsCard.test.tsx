@@ -8,7 +8,7 @@ const baseDaily = {
   date: "2026-06-18", weatherCode: 2, tempMax: 28, tempMin: 15,
   precipitationProbability: 10, precipitationSum: 0,
   sunrise: "2026-06-18T05:10", sunset: "2026-06-18T21:41",
-  uvIndexMax: 6, windSpeedMax: 20,
+  uvIndexMax: 6, windSpeedMax: 20, windGustsMax: 20,
 };
 const base: Forecast = {
   latitude: 50.8, longitude: 8.77, timezone: "Europe/Berlin",

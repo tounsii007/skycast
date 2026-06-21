@@ -34,7 +34,7 @@ const FIXTURE: Forecast = {
       date: "2026-06-18", weatherCode: 2, tempMax: 31, tempMin: 15,
       precipitationProbability: 0, precipitationSum: 0,
       sunrise: "2026-06-18T05:10", sunset: "2026-06-18T21:41",
-      uvIndexMax: 7, windSpeedMax: 14,
+      uvIndexMax: 7, windSpeedMax: 14, windGustsMax: 14,
     },
   ],
 };

@@ -10,18 +10,12 @@ import type { CurrentWeather, DayPoint, Forecast, GeoPlace, HourPoint } from "@/
 /**
  * Adversarial stress test for the travel-comfort / copilot outdoor-scoring path.
  *
- * Confirmed weakness (traced by hand against src/lib/copilot-engine.ts):
- *   outdoorScore() applies a FLAT -25 for any wind > 45 km/h with no further
- *   escalation. For partly-cloudy, mild (apparentTemperature in the no-penalty
- *   band), low-UV weather the base score is 100, so even a Beaufort-7 near-gale
- *   (60 km/h, walking difficult, running/cycling unsafe) lands at EXACTLY 75 —
- *   the >=75 cutoff that recommendations() and answer() both treat as the top
- *   "great" band. The verdict becomes "Great for the outdoors" / "Ideal for a
- *   run, hike or cycle." which is unsafe guidance.
- *
- * The boundary is razor-thin: 75 is inclusive of "great", and -25 lands you
- * precisely on it regardless of how far above 45 km/h the wind actually is —
- * 46 km/h and 200 km/h produce the identical 75.
+ * FIXED (was: outdoorScore() applied a FLAT −25 for any wind > 45 km/h, so a
+ * Beaufort-7 near-gale (60 km/h, running/cycling unsafe) on a mild partly-cloudy
+ * day landed at EXACTLY 75 — the ≥75 "great" cutoff — and 46 km/h vs 200 km/h
+ * scored identically). The penalty now ESCALATES (>30 −12, >45 −30, >60 −45,
+ * >88 −60), so the near-gale scores 70 (below "great") and a destructive storm
+ * scores strictly worse than a fresh gale. These tests assert the fixed behaviour.
  */
 
 // ----------------------------------------------------------------------------
@@ -109,7 +103,7 @@ const day = (date: string, over: Partial<DayPoint> = {}): DayPoint => ({
   sunrise: "",
   sunset: "",
   uvIndexMax: 4,
-  windSpeedMax: 12,
+  windSpeedMax: 12, windGustsMax: 12,
   ...over,
 });
 
@@ -142,66 +136,33 @@ const reykjavikGale = (): CopilotContext =>
 // 1. WEAKNESS — documented via it.fails (passes because the body throws).
 // ----------------------------------------------------------------------------
 
-describe("outdoorScore — near-gale wind weakness (Beaufort 7)", () => {
-  // CONFIRMED REAL BUG. The body asserts the BUG-FREE expectation; it throws
-  // against current code, so it.fails marks the suite GREEN while recording it.
-  it.fails(
-    "WEAKNESS: a 60 km/h near-gale on a mild partly-cloudy day must NOT be the top 'great' band",
-    () => {
-      const score = outdoorScore(reykjavikGale());
-      // Current code yields exactly 75. A near-gale (walking difficult, running
-      // unsafe) should fall below the 75 'great' cutoff. This expectation fails.
-      expect(score).toBeLessThan(75);
-    },
-  );
-
-  // Pin the exact present-day behavior so a future fix flips the it.fails above
-  // and someone notices this needs updating. 100 - 25 (wind>45) = 75.
-  it("currently scores the near-gale at EXACTLY the 75 'great' cutoff", () => {
-    expect(outdoorScore(reykjavikGale())).toBe(75);
+describe("outdoorScore — near-gale wind is below the 'great' band (Beaufort 7)", () => {
+  // FIXED: the wind penalty now escalates above 45 km/h, so a 60 km/h near-gale
+  // (walking difficult, running unsafe) on a mild partly-cloudy day scores
+  // 100 − 30 = 70, below the ≥75 "great" cutoff.
+  it("a 60 km/h near-gale does NOT reach the top 'great' band", () => {
+    expect(outdoorScore(reykjavikGale())).toBe(70);
+    expect(outdoorScore(reykjavikGale())).toBeLessThan(75);
   });
 
-  // WEAKNESS surfaced end-to-end through the recommendation set: the verdict
-  // the USER sees is the unsafe top band with "run / hike / cycle" wording.
-  it.fails(
-    "WEAKNESS: recommendations().activity[0] must not advise a run/hike/cycle in a near-gale",
-    () => {
-      const rec = recommendations(reykjavikGale());
-      expect(rec.activity[0].title).not.toBe("Great for the outdoors");
-    },
-  );
-
-  // Document the current (buggy) user-facing strings so the regression is legible.
-  it("currently surfaces the unsafe 'Great for the outdoors' card for the near-gale", () => {
+  it("recommendations().activity[0] does not advise a run/hike/cycle in a near-gale", () => {
     const rec = recommendations(reykjavikGale());
-    expect(rec.activity[0].title).toBe("Great for the outdoors");
-    expect(rec.activity[0].detail).toBe("Ideal for a run, hike or cycle.");
+    expect(rec.activity[0].title).not.toBe("Great for the outdoors");
   });
 
-  // And through the Q&A path: answer() bands on the same score, so a hike
-  // question gets the "great" verdict at 75/100.
-  it.fails(
-    "WEAKNESS: the 'good for a hike?' answer must not return the 'great' verdict in a near-gale",
-    () => {
-      const a = answer("Is it good for a hike?", reykjavikGale());
-      // answer() uses score >= 75 -> v.great ("great"). At 75 this reads "great".
-      expect(a).not.toContain("great");
-    },
-  );
-
-  it("currently answers a near-gale hike question with score 75/100 and 'great'", () => {
+  it("the 'good for a hike?' answer does not return the 'great' verdict in a near-gale", () => {
     const a = answer("Is it good for a hike?", reykjavikGale());
-    expect(a).toContain("75/100");
-    expect(a).toContain("great");
+    expect(a).not.toContain("great");
+    expect(a).not.toContain("75/100");
   });
 });
 
 // ----------------------------------------------------------------------------
-// 2. The flat penalty is location-independent — reproduce across every zone.
+// 2. The escalating penalty is location-independent — reproduce across every zone.
 // ----------------------------------------------------------------------------
 
-describe("near-gale weakness is location-independent", () => {
-  it("yields the identical 75 'great'-cutoff score at every extreme coordinate/zone", () => {
+describe("near-gale verdict is location-independent", () => {
+  it("scores the near-gale identically (70, below 'great') at every extreme coordinate/zone", () => {
     for (const place of PLACES) {
       for (const time of TIMES) {
         const score = outdoorScore(
@@ -210,61 +171,50 @@ describe("near-gale weakness is location-independent", () => {
         expect(
           score,
           `${place.name} (${place.latitude},${place.longitude} ${place.timezone}) @ ${time}`,
-        ).toBe(75);
+        ).toBe(70);
       }
     }
   });
 
-  it.fails(
-    "WEAKNESS: no extreme zone should rate the near-gale as 'great' — all do",
-    () => {
-      for (const place of PLACES) {
-        const rec = recommendations(
-          ctxFor(place, { apparentTemperature: 9, weatherCode: 2, windSpeed: 60, uvIndex: 1 }),
-        );
-        // This SHOULD hold once fixed; today every place returns the great card,
-        // so the loop's first iteration already violates it.
-        expect(rec.activity[0].title, place.name).not.toBe("Great for the outdoors");
-      }
-    },
-  );
+  it("no extreme zone rates the near-gale as 'great'", () => {
+    for (const place of PLACES) {
+      const rec = recommendations(
+        ctxFor(place, { apparentTemperature: 9, weatherCode: 2, windSpeed: 60, uvIndex: 1 }),
+      );
+      expect(rec.activity[0].title, place.name).not.toBe("Great for the outdoors");
+    }
+  });
 });
 
 // ----------------------------------------------------------------------------
-// 3. Property: wind penalty does not escalate above 45 km/h (the root cause).
+// 3. Property: the wind penalty escalates above 45 km/h (the fixed root cause).
 // ----------------------------------------------------------------------------
 
 describe("wind penalty escalation property", () => {
-  // The "great"-band collapse exists because the only thresholds are 30 and 45;
-  // beyond 45 the penalty is constant -25. We assert the present flatness AND
-  // record (via it.fails) that it OUGHT to escalate.
   const windScore = (windSpeed: number) =>
     outdoorScore(ctxFor(PLACES[10], { apparentTemperature: 18, weatherCode: 2, windSpeed, uvIndex: 1 }));
 
-  it("currently treats 46 km/h and a destructive 200 km/h hurricane identically", () => {
-    expect(windScore(46)).toBe(windScore(200));
-    // both land on the 'great' cutoff for mild partly-cloudy conditions
-    expect(windScore(46)).toBe(75);
-    expect(windScore(200)).toBe(75);
+  it("a destructive 200 km/h hurricane scores strictly worse than a 46 km/h fresh gale", () => {
+    expect(windScore(200)).toBeLessThan(windScore(46));
+    expect(windScore(46)).toBe(70); // 100 − 30 (>45 tier)
+    expect(windScore(200)).toBe(40); // 100 − 60 (>88 tier)
   });
 
-  it.fails(
-    "WEAKNESS: a 120 km/h storm must score strictly worse than a 46 km/h fresh gale",
-    () => {
-      expect(windScore(120)).toBeLessThan(windScore(46));
-    },
-  );
+  it("a 120 km/h storm scores strictly worse than a 46 km/h fresh gale", () => {
+    expect(windScore(120)).toBeLessThan(windScore(46));
+  });
 
-  // Sanity: below 45 the existing two-tier penalty IS monotone non-increasing.
   it("is monotonic non-increasing across the modelled wind tiers", () => {
     const tiers = [0, 10, 25, 31, 40, 46, 60, 100];
     const scores = tiers.map(windScore);
     for (let i = 1; i < scores.length; i++) {
       expect(scores[i]).toBeLessThanOrEqual(scores[i - 1]);
     }
-    // The two real steps: >30 (-12 vs -0) and >45 (-25 vs -12).
+    // The escalating steps: >30 (−12), >45 (−30), >60 (−45), >88 (−60).
     expect(windScore(20)).toBeGreaterThan(windScore(35)); // crosses 30
     expect(windScore(35)).toBeGreaterThan(windScore(50)); // crosses 45
+    expect(windScore(50)).toBeGreaterThan(windScore(70)); // crosses 60
+    expect(windScore(70)).toBeGreaterThan(windScore(100)); // crosses 88
   });
 });
 

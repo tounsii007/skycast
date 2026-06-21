@@ -66,6 +66,8 @@ export interface DayPoint {
   sunset: string;
   uvIndexMax: number;
   windSpeedMax: number;
+  /** Daily peak GUST (km/h). 0 when the provider omits it (e.g. met.no fallback). */
+  windGustsMax: number;
 }
 
 export interface Forecast {
