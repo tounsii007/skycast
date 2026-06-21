@@ -32,7 +32,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { localizedCondition, weatherKind } from "@/lib/weather-codes";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock } from "@/lib/units";
 import { layerSpec } from "@/lib/outlook-layers";
 import { WORLD_CITIES, type City } from "@/lib/world-cities";
@@ -95,6 +95,41 @@ function pillCap(zoom: number): number {
   const w = window.innerWidth;
   const factor = w < 640 ? 0.4 : w < 1024 ? 0.6 : 1;
   return Math.max(12, Math.round(base * factor));
+}
+
+/** Below this zoom the place-label layer shows COUNTRY names; at/above it, CITY
+ *  names. So zoomed out you see which country each coloured region is, and zoomed
+ *  in you see the towns near the view — always legible over a vivid overlay. */
+const COUNTRY_ZOOM = 5.2;
+
+/** One label anchor per country = the population-weighted centroid of its cities
+ *  (stays on populated land, unlike a bbox centre), with the country's total pop
+ *  for label priority. Computed once when this code-split chunk loads. */
+const COUNTRY_ANCHORS: { cc: string; lat: number; lon: number; pop: number }[] = (() => {
+  const acc = new Map<string, { lat: number; lon: number; pop: number }>();
+  for (const c of WORLD_CITIES) {
+    const a = acc.get(c.countryCode);
+    if (a) {
+      a.lat += c.lat * c.pop;
+      a.lon += c.lon * c.pop;
+      a.pop += c.pop;
+    } else {
+      acc.set(c.countryCode, { lat: c.lat * c.pop, lon: c.lon * c.pop, pop: c.pop });
+    }
+  }
+  return [...acc.entries()]
+    .map(([cc, a]) => ({ cc, lat: a.lat / a.pop, lon: a.lon / a.pop, pop: a.pop }))
+    .filter((x) => x.pop > 400_000)
+    .sort((a, b) => b.pop - a.pop);
+})();
+
+interface PlaceLabel {
+  key: string;
+  lat: number;
+  lon: number;
+  text: string;
+  prio: number;
+  country: boolean;
 }
 
 const carto = (layer: string): string[] => [`/api/tiles/carto/${layer}/{z}/{x}/{y}.png`];
@@ -246,6 +281,7 @@ export function WeatherMap() {
   const sampleRef = useRef<() => void>(() => {});
   const refreshRef = useRef<() => void>(() => {});
   const repositionRef = useRef<() => void>(() => {});
+  const computeLabelsRef = useRef<() => void>(() => {});
 
   const [ready, setReady] = useState(false);
   const [mapInstance, setMapInstance] = useState<MLMap | null>(null);
@@ -289,6 +325,9 @@ export function WeatherMap() {
 
   // City-pill state.
   const [cityMarks, setCityMarks] = useState<CityMark[]>([]);
+  // Always-legible place labels (country names zoomed out, nearby city names
+  // zoomed in) — app-rendered so they stay readable over a vivid overlay.
+  const [placeLabels, setPlaceLabels] = useState<PlaceLabel[]>([]);
   const [grid, setGrid] = useState<GridPoint[]>([]);
   const [citiesLoading, setCitiesLoading] = useState(false);
   const [centerNow, setCenterNow] = useState<PointNow | null>(null);
@@ -322,8 +361,10 @@ export function WeatherMap() {
   const radarFrontRef = useRef<0 | 1>(0);
   const radarFrameRef = useRef<[number, number]>([-1, -1]);
 
-  // City pill marker DOM refs (positioned imperatively each map move).
-  const markerRefs = useRef<Map<string, { el: HTMLDivElement; lng: number; lat: number; w: number; h: number; prio: number }>>(new Map());
+  // City pill + place-label DOM refs (positioned imperatively each map move).
+  // `pill` ranks markers in the overlap pass: weather pills always win over plain
+  // place labels, so a label only shows where no pill already sits.
+  const markerRefs = useRef<Map<string, { el: HTMLDivElement; lng: number; lat: number; w: number; h: number; prio: number; pill: boolean }>>(new Map());
 
   /* ---- init map once ---- */
   useEffect(() => {
@@ -369,7 +410,11 @@ export function WeatherMap() {
         if (!m) return;
         const cw = m.getContainer().clientWidth;
         const ch = m.getContainer().clientHeight;
-        const entries = [...markerRefs.current.values()].sort((a, b) => b.prio - a.prio);
+        // Pills are placed before labels (a → b when a.pill), so a place label
+        // is only shown where it doesn't collide with a weather pill.
+        const entries = [...markerRefs.current.values()].sort((a, b) =>
+          a.pill === b.pill ? b.prio - a.prio : a.pill ? -1 : 1,
+        );
         const placed: { x: number; y: number; w: number; h: number }[] = [];
         for (const en of entries) {
           const p = m.project([en.lng, en.lat]);
@@ -415,6 +460,7 @@ export function WeatherMap() {
           setZoom(m.getZoom());
           sampleRef.current();
           refreshRef.current();
+          computeLabelsRef.current();
         }, 420),
       );
 
@@ -733,18 +779,54 @@ export function WeatherMap() {
     }
   };
 
+  /* ---- place labels: country names zoomed out, nearby cities zoomed in ----
+     Reads the map directly so it sees the live zoom + bounds on every settle
+     (including pure pans, where the zoom state is unchanged). Reassigned each
+     render so it closes over the current locale + cities toggle. */
+  computeLabelsRef.current = () => {
+    const m = mapRef.current;
+    if (!m || !ready) return;
+    const z = m.getZoom();
+    const b = m.getBounds();
+    const west = b.getWest();
+    const east = b.getEast();
+    const south = b.getSouth();
+    const north = b.getNorth();
+    // East < west means the view straddles the antimeridian — accept either side.
+    const lonOk = (lon: number) => (east >= west ? lon >= west && lon <= east : lon >= west || lon <= east);
+    const inView = (lat: number, lon: number) => lat >= south && lat <= north && lonOk(lon);
+
+    let next: PlaceLabel[] = [];
+    if (z < COUNTRY_ZOOM) {
+      // Zoomed out: name each country (anchors are pre-sorted by population).
+      next = COUNTRY_ANCHORS.filter((a) => inView(a.lat, a.lon))
+        .slice(0, 26)
+        .map((a) => ({ key: `co:${a.cc}`, lat: a.lat, lon: a.lon, text: localizedCountry(a.cc, code, a.cc), prio: a.pop, country: true }));
+    } else if (!showCities) {
+      // Zoomed in with pills off: name the towns near the view (pills carry the
+      // city names when they're on, so labels would just duplicate them).
+      const floor = popFloor(z);
+      next = WORLD_CITIES.filter((c) => c.pop >= floor && inView(c.lat, c.lon))
+        .sort((a, c) => c.pop - a.pop)
+        .slice(0, 80)
+        .map((c) => ({ key: `ci:${c.name}:${c.countryCode}`, lat: c.lat, lon: c.lon, text: localizedCity(c.name, code), prio: c.pop, country: false }));
+    }
+    setPlaceLabels(next);
+  };
+
   /* ---- first load + re-fetch when cities toggle / ready changes ---- */
   useEffect(() => {
     if (!ready) return;
     refreshRef.current();
-  }, [ready, showCities]);
+    computeLabelsRef.current();
+  }, [ready, showCities, code]);
 
-  /* ---- reposition pills whenever the set changes ---- */
+  /* ---- reposition pills + labels whenever either set changes ---- */
   useEffect(() => {
     repositionRef.current();
     const id = requestAnimationFrame(() => repositionRef.current());
     return () => cancelAnimationFrame(id);
-  }, [cityMarks, grid]);
+  }, [cityMarks, grid, placeLabels]);
 
   const onLocate = async () => {
     const p = await locate();
@@ -778,9 +860,9 @@ export function WeatherMap() {
   };
 
   const setMarkerRef =
-    (key: string, lng: number, lat: number, w: number, h: number, prio: number) =>
+    (key: string, lng: number, lat: number, w: number, h: number, prio: number, pill = true) =>
     (el: HTMLDivElement | null) => {
-      if (el) markerRefs.current.set(key, { el, lng, lat, w, h, prio });
+      if (el) markerRefs.current.set(key, { el, lng, lat, w, h, prio, pill });
       else markerRefs.current.delete(key);
     };
 
@@ -881,6 +963,47 @@ export function WeatherMap() {
           ))}
         </div>
       )}
+
+      {/* Always-legible place labels — country names zoomed out, nearby city
+          names zoomed in. White text + dark halo so they read over any vivid
+          overlay; registered into the same overlap pass as the pills (pill=false)
+          so a label only appears where no weather pill already sits. */}
+      <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden" aria-hidden>
+        {placeLabels.map((l) => (
+          <div
+            key={l.key}
+            ref={setMarkerRef(
+              l.key,
+              l.lon,
+              l.lat,
+              (l.country ? 8.2 : 6.6) * Math.min(l.text.length, 18) + (l.country ? 12 : 16),
+              l.country ? 18 : 16,
+              l.prio,
+              false,
+            )}
+            className="absolute left-0 top-0 will-change-transform"
+          >
+            {l.country ? (
+              <span
+                className="whitespace-nowrap text-[13px] font-extrabold uppercase tracking-[0.14em] text-white/95"
+                style={{ textShadow: "0 1px 2px rgba(0,0,0,.95), 0 0 5px rgba(0,0,0,.85)" }}
+              >
+                {l.text}
+              </span>
+            ) : (
+              <span className="flex items-center gap-1 whitespace-nowrap">
+                <span className="size-1.5 shrink-0 rounded-full bg-white" style={{ boxShadow: "0 0 0 1.5px rgba(0,0,0,.7)" }} />
+                <span
+                  className="text-[11px] font-semibold text-white/95"
+                  style={{ textShadow: "0 1px 2px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.8)" }}
+                >
+                  {l.text}
+                </span>
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
 
       {/* Failure toast */}
       {(rvError || sampleError || cityError) && (
