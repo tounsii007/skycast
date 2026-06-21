@@ -907,7 +907,10 @@ export function WeatherMap() {
   return (
     <div className="relative h-[80vh] min-h-[600px] overflow-hidden rounded-3xl glass-strong">
       <CardEdge variant="ring" />
-      <div ref={containerRef} role="img" aria-label={mapLabel} className="h-full w-full" />
+      {/* A labelled GROUP, not role="img": this is an interactive pan/zoom/click
+          MapLibre canvas, not a static image. The group carries the accessible
+          name; the live state is mirrored in the sr-only aria-live region below. */}
+      <div ref={containerRef} role="group" aria-label={mapLabel} className="h-full w-full" />
 
       <div className="sr-only" aria-live="polite">
         {place.name} · {activeBasemapLabel} · {activeOverlayLabel} · {zoomLabel}
