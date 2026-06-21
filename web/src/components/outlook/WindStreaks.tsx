@@ -114,7 +114,7 @@ export function WindStreaks({ grid, gridN, projector, path, w, h, frame }: Props
     type P = { lng: number; lat: number; age: number; max: number; sx: number; sy: number };
     // Fixed cap (static panel) scaled by area, clamped tight — far below
     // WeatherCanvas's 2400 ceiling.
-    const COUNT = Math.max(300, Math.min(650, Math.round((w * h) / 1100)));
+    const COUNT = Math.max(340, Math.min(760, Math.round((w * h) / 920)));
     const respawn = (p: P) => {
       p.lng = minLon + Math.random() * (maxLon - minLon);
       p.lat = minLat + Math.random() * (maxLat - minLat);
@@ -134,14 +134,15 @@ export function WindStreaks({ grid, gridN, projector, path, w, h, frame }: Props
       ctx.save();
       ctx.clip(path); // streaks never spill past the coastline
       ctx.globalCompositeOperation = "destination-out";
-      ctx.globalAlpha = 0.14;
+      // Lower fade → longer-lived trails, so the wind motion reads clearly.
+      ctx.globalAlpha = 0.1;
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = "source-over";
-      ctx.globalAlpha = 0.55;
-      ctx.lineWidth = 1.2;
+      ctx.globalAlpha = 0.68; // brighter streaks for clearer movement
+      ctx.lineWidth = 1.5;
       ctx.lineCap = "round";
-      const k = 0.06 * dt; // degrees/frame scaler tuned for this static panel
+      const k = 0.07 * dt; // degrees/frame scaler tuned for this static panel
       let cur = "";
       for (const p of ps) {
         if (!sampleUV(p.lng, p.lat)) {

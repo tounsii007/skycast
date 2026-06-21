@@ -22,6 +22,8 @@ interface Props {
   cities: City[];
   /** Per-pill conditions for the SELECTED day (index-aligned with `cities`). */
   pills: PointNow[];
+  /** Per-pill VALUE for the active layer (°, %, km/h) — index-aligned with `cities`. */
+  pillValues: number[];
   /** Per-grid value for the active LAYER + selected day (index-aligned with `grid`). */
   field: number[];
   /** Which weather field the heatmap paints (drives the colour ramp + units). */
@@ -63,6 +65,7 @@ export function CountryMap({
   gridN,
   cities,
   pills,
+  pillValues,
   field,
   layer,
   selectedDay,
@@ -185,18 +188,20 @@ export function CountryMap({
         `${t(spec.labelKey)}: ${spec.fmt(fieldStats.min, units, tag)} – ${spec.fmt(fieldStats.mean, units, tag)} – ${spec.fmt(fieldStats.max, units, tag)}`,
       );
     }
-    if (cityExtremes.warm) {
+    // Warmest/coldest CITY only frames the temperature layer (the others already
+    // read their own value in the per-city list below).
+    if (layer === "temp" && cityExtremes.warm) {
       parts.push(
         `${t("outlook.hottest")}: ${cityExtremes.warm.name} ${fmtTemp(cityExtremes.warm.t, units, true, tag)}`,
       );
     }
-    if (cityExtremes.cold) {
+    if (layer === "temp" && cityExtremes.cold) {
       parts.push(
         `${t("outlook.coldest")}: ${cityExtremes.cold.name} ${fmtTemp(cityExtremes.cold.t, units, true, tag)}`,
       );
     }
     return parts.join(". ");
-  }, [cc, code, dayLabel, fieldStats, cityExtremes, units, tag, t, spec]);
+  }, [cc, code, dayLabel, fieldStats, cityExtremes, units, tag, t, spec, layer]);
 
   /* ---- heatmap: low-res IDW raster, 1px-blurred, upscaled, clipped, crossfaded ---- */
   useEffect(() => {
@@ -295,7 +300,7 @@ export function CountryMap({
 
   const { list: placed, hotI, coldI } = useMemo(() => {
     if (!projector) return { list: [], hotI: -1, coldI: -1 };
-    const out: { city: City; now: PointNow; x: number; y: number; wind: GridPoint | null; flipDown: boolean }[] = [];
+    const out: { city: City; now: PointNow; val: number; x: number; y: number; wind: GridPoint | null; flipDown: boolean }[] = [];
     // Collisions are tested against each placed pill's CAPSULE rectangle (CSS px)
     // — NOT its pin point. The label capsule is horizontally centred on the pin
     // but floats ABOVE it (or just below, near the top edge) and is sized to its
@@ -353,15 +358,17 @@ export function CountryMap({
           wind = g;
         }
       }
-      out.push({ city, now, x, y, wind, flipDown });
+      out.push({ city, now, val: pillValues[i] ?? 0, x, y, wind, flipDown });
     }
-    // Hottest / coldest among the PLACED pills (so badges land on visible cities).
+    // Highest / lowest among the PLACED pills FOR THE ACTIVE LAYER (so the accent
+    // badges mark the warmest/coldest, windiest/calmest, wettest/driest… visible
+    // city — matching the value each pill now prints).
     let hot = -1;
     let cold = -1;
     let hi = -Infinity;
     let lo = Infinity;
     out.forEach((p, i) => {
-      const tv = p.now.temperature;
+      const tv = p.val;
       if (tv > hi) {
         hi = tv;
         hot = i;
@@ -372,7 +379,7 @@ export function CountryMap({
       }
     });
     return { list: out, hotI: hot, coldI: cold };
-  }, [projector, cities, pills, grid, w, h, rot, code]);
+  }, [projector, cities, pills, pillValues, grid, w, h, rot, code]);
 
   // Identity-transform context for the inside-country hit-test. The heatmap
   // canvas carries a dpr transform (for clip/draw), but isPointInPath treats its
@@ -451,7 +458,7 @@ export function CountryMap({
             if (!now) return null;
             return (
               <li key={`${city.name}|${city.lat}|${city.lon}`}>
-                {localizedCity(city.name, code)}: {fmtTemp(now.temperature, units, true, tag)}, {localizedCondition(now.weatherCode, code)}
+                {localizedCity(city.name, code)}: {spec.fmt(pillValues[i] ?? 0, units, tag)}, {localizedCondition(now.weatherCode, code)}
               </li>
             );
           })}
@@ -608,7 +615,7 @@ export function CountryMap({
               </span>
               <span className="flex flex-col leading-none">
                 <span className="on-glass text-[15px] font-extrabold tracking-tight tnum text-ink">
-                  {fmtTemp(p.now.temperature, units, true, tag)}
+                  {spec.fmt(p.val, units, tag)}
                 </span>
                 <span className="on-glass mt-0.5 whitespace-nowrap text-[11px] font-medium text-ink-soft">
                   {localizedCity(p.city.name, code)}

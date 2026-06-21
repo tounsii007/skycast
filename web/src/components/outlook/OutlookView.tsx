@@ -9,6 +9,7 @@ import {
   getCurrentAndDailyForCoords,
   getDailyForCoords,
   getGridSampleWithDaily,
+  type DailyPoint,
   type GridPoint,
   type PointNow,
 } from "@/lib/open-meteo";
@@ -122,6 +123,9 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   const [dayFields, setDayFields] = useState<Record<OutlookLayer, number[][]>>(emptyFields);
   const [layer, setLayer] = useState<OutlookLayer>("temp");
   const [cityField, setCityField] = useState<PointNow[][]>([]);
+  // Per-city, per-LAYER pill VALUE (3 days × cities) — what each pill prints for
+  // the active layer (temp °, precip %, cloud %, wind km/h).
+  const [cityVals, setCityVals] = useState<Record<OutlookLayer, number[][]>>(emptyFields);
   const [outlook, setOutlook] = useState<OutlookDay[]>([]);
   // selectedDay is derived from the route (see above), not local state.
   const [loading, setLoading] = useState(true);
@@ -138,6 +142,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
     setGrid([]);
     setDayFields(emptyFields);
     setCityField([]);
+    setCityVals(emptyFields);
     (async () => {
       try {
         const sh = await resolveCountry(cc, localizedCountry(cc, "en", cc));
@@ -215,6 +220,17 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
               : (now[i] ?? { temperature: 0, weatherCode: 0, isDay: true });
           }),
         );
+
+        // Per-city, per-layer pill VALUE — so a pill prints km/h on the wind layer,
+        // % on precip/clouds, ° on temp (index-aligned with iconCities).
+        const cityValFor = (pick: (dp: DailyPoint | undefined, i: number) => number): number[][] =>
+          [0, 1, 2].map((d) => iconCities.map((_, i) => pick(cityDaily[i]?.[d], i)));
+        setCityVals({
+          temp: cityValFor((dp, i) => dp?.tempMax ?? now[i]?.temperature ?? 0),
+          precip: cityValFor((dp) => dp?.precipProb ?? 0),
+          clouds: cityValFor((dp, i) => cloudFromCode(dp?.weatherCode ?? now[i]?.weatherCode ?? 0)),
+          wind: cityValFor((dp) => dp?.windMax ?? 0),
+        });
         setCityField(pillField);
 
         // National outlook: min of mins, max of maxes, most-severe code per day.
@@ -304,6 +320,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
             gridN={gridSize}
             cities={cities}
             pills={cityField[selectedDay] ?? cityField[0] ?? []}
+            pillValues={cityVals[layer][selectedDay] ?? cityVals[layer][0] ?? []}
             field={dayFields[layer][selectedDay] ?? dayFields[layer][0] ?? grid.map((g) => g.temperature)}
             layer={layer}
             selectedDay={selectedDay}

@@ -5,7 +5,7 @@
 // here. Cloud cover is derived from the daily weather code (Open-Meteo has no
 // daily cloud aggregate), so no extra request is needed for it.
 
-import { fmtNum, fmtSpeed, fmtTemp, tempRgb, TEMP_RAMP_HEX } from "./units";
+import { fmtNum, fmtSpeed, fmtTemp } from "./units";
 import type { UnitSystem } from "./types";
 
 export type OutlookLayer = "temp" | "precip" | "clouds" | "wind";
@@ -58,9 +58,25 @@ const WIND_STOPS: readonly [number, RGB][] = [
   [90, [255, 93, 108]],
 ];
 
+// Temperature (°C) — a BOLD broadcast ramp for the outlook map: cold violet/blue
+// → green → yellow, then CLEAR RED from ~34 °C and deep red by 40 °C, so a hot
+// day reads unmistakably red (the app-wide tempRgb tops out at a soft coral and
+// is kept for the rest of the UI).
+const TEMP_STOPS: readonly [number, RGB][] = [
+  [-10, [124, 92, 255]],
+  [0, [76, 123, 255]],
+  [8, [57, 224, 208]],
+  [16, [126, 224, 106]],
+  [22, [255, 210, 76]],
+  [28, [255, 138, 56]],
+  [34, [246, 56, 56]],
+  [40, [190, 16, 30]],
+];
+
 const precipRamp = makeRamp(PRECIP_STOPS);
 const cloudRamp = makeRamp(CLOUD_STOPS);
 const windRamp = makeRamp(WIND_STOPS);
+const tempRamp = makeRamp(TEMP_STOPS);
 
 /** Daily weather code → representative cloud-cover % (Open-Meteo daily carries no
  *  cloud aggregate, so derive it from the day's dominant condition). */
@@ -96,8 +112,8 @@ const SPECS: Record<OutlookLayer, LayerSpec> = {
   temp: {
     key: "temp",
     labelKey: "map.layerTemp",
-    rgb: (v) => tempRgb(v) as RGB,
-    rampHex: TEMP_RAMP_HEX,
+    rgb: tempRamp,
+    rampHex: TEMP_STOPS.map((s) => toHex(s[1])),
     fmt: (v, units, tag) => fmtTemp(v, units, true, tag),
   },
   precip: {
