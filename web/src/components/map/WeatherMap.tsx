@@ -32,7 +32,7 @@ import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { localizedCondition, weatherKind } from "@/lib/weather-codes";
 import { localizedCity } from "@/lib/place-i18n";
-import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock } from "@/lib/units";
 import { WORLD_CITIES, type City } from "@/lib/world-cities";
 import {
   BASEMAPS,
@@ -212,6 +212,7 @@ export function WeatherMap() {
   // Failure toasts + retry.
   const [rvError, setRvError] = useState(false);
   const [sampleError, setSampleError] = useState(false);
+  const [cityError, setCityError] = useState(false);
   const [rvReload, setRvReload] = useState(0);
 
   // Request sequencing.
@@ -223,6 +224,7 @@ export function WeatherMap() {
   const inspectCtrlRef = useRef<AbortController | null>(null);
   const inspectMarkerRef = useRef<Marker | null>(null);
   const pendingZoomRef = useRef<number | null>(null);
+  const moveRafRef = useRef<number | null>(null);
 
   // Radar double-buffer bookkeeping.
   const radarFrontRef = useRef<0 | 1>(0);
@@ -291,7 +293,16 @@ export function WeatherMap() {
         }
       };
       repositionRef.current = reposition;
-      map.on("move", reposition);
+      // Coalesce 'move' to one reposition per animation frame (the overlap pass is
+      // O(n²) over up to ~150 pills — running it on every raw move event is wasteful).
+      const onMove = () => {
+        if (moveRafRef.current != null) return;
+        moveRafRef.current = requestAnimationFrame(() => {
+          moveRafRef.current = null;
+          reposition();
+        });
+      };
+      map.on("move", onMove);
 
       map.on("load", () => {
         if (disposed) return;
@@ -338,10 +349,20 @@ export function WeatherMap() {
             setInspect({ lat, lon: lng, brief: null, failed: true });
           });
       });
+
+      // Surface radar TILE failures (RainViewer 502/404) on the same retry toast —
+      // previously only the metadata fetch was monitored, so a tile-level outage
+      // (radar frames failing to load) was silent. Match the radar-a / radar-b
+      // SOURCE ids (tile-load errors carry sourceId, not the layer id).
+      map.on("error", (ev) => {
+        const sid = (ev as { sourceId?: string }).sourceId;
+        if (sid && sid.startsWith("radar-")) setRvError(true);
+      });
     })();
 
     return () => {
       disposed = true;
+      if (moveRafRef.current != null) cancelAnimationFrame(moveRafRef.current);
       sampleCtrlRef.current?.abort();
       cityCtrlRef.current?.abort();
       inspectCtrlRef.current?.abort();
@@ -529,6 +550,7 @@ export function WeatherMap() {
     const ctrl = new AbortController();
     cityCtrlRef.current = ctrl;
     setCitiesLoading(true);
+    setCityError(false);
     try {
       const b = map.getBounds();
       const z = map.getZoom();
@@ -563,7 +585,11 @@ export function WeatherMap() {
       setCenterName(nearest);
 
       // Close-in surroundings that ADD information (drop ones matching a city pill).
-      if (z >= 10) {
+      // Skipped while a field overlay is active: WeatherCanvas already samples and
+      // paints the same bbox grid, so a second getGridSample would be a redundant
+      // Open-Meteo round-trip on every pan.
+      const fieldActive = overlay === "clouds" || overlay === "temp" || overlay === "wind";
+      if (z >= 10 && !fieldActive) {
         const g = await getGridSample(s, n, w, e, 6, ctrl.signal);
         if (cityReqRef.current !== reqId) return;
         const centerT = cw[0] ? Math.round(cw[0].temperature) : null;
@@ -584,8 +610,10 @@ export function WeatherMap() {
       } else {
         setGrid([]);
       }
-    } catch {
-      /* aborted or failed */
+    } catch (e) {
+      // Aborted (superseded) requests are dropped silently; a real failure (e.g.
+      // open-meteo 429/502) surfaces the same retry toast as the field path.
+      if (cityReqRef.current === reqId && (e as { name?: string })?.name !== "AbortError") setCityError(true);
     } finally {
       if (cityReqRef.current === reqId) setCitiesLoading(false);
     }
@@ -629,6 +657,10 @@ export function WeatherMap() {
       setSampleError(false);
       sampleRef.current();
     }
+    if (cityError) {
+      setCityError(false);
+      refreshRef.current();
+    }
   };
 
   const setMarkerRef =
@@ -639,8 +671,7 @@ export function WeatherMap() {
     };
 
   /* ---- derived labels / legend / briefing ---- */
-  const fmtClock = (unix: number) =>
-    new Date(unix * 1000).toLocaleTimeString(tag, { hour: "numeric", minute: "2-digit" });
+  const fmtClock = (unix: number) => fmtUnixClock(unix, tag);
   const spd = units === "imperial" ? "mph" : "km/h";
   const spdU = spd;
   const tempU = units === "imperial" ? "°F" : "°C";
@@ -738,7 +769,7 @@ export function WeatherMap() {
       )}
 
       {/* Failure toast */}
-      {(rvError || sampleError) && (
+      {(rvError || sampleError || cityError) && (
         <div role="alert" className="pointer-events-auto absolute bottom-24 left-1/2 z-30 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 text-sm shadow-xl">
           <span className="text-ink-soft">{t("map.unavailable")}</span>
           <button onClick={retryLoad} className="shrink-0 rounded-lg bg-brand/20 px-2.5 py-1 text-xs font-semibold text-brand transition hover:bg-brand/30">
@@ -868,9 +899,10 @@ export function WeatherMap() {
         </button>
       </div>
 
-      {/* Radar timeline (precip) — sits ABOVE the basemap swatch row */}
+      {/* Radar timeline (precip) — sits ABOVE the basemap swatch row, and stops
+          short of the right-side nav cluster on phones (full width from sm up). */}
       {overlay === "precip" && rv && rv.radar.length > 0 && (
-        <div className="absolute inset-x-4 bottom-[4.75rem] z-10 flex items-center gap-3 rounded-2xl glass-strong px-3 py-2.5">
+        <div className="absolute start-4 end-20 bottom-24 z-10 flex items-center gap-3 rounded-2xl glass-strong px-3 py-2.5 sm:end-4">
           <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} title={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand active:scale-95">
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
           </button>
@@ -896,29 +928,32 @@ export function WeatherMap() {
         </div>
       )}
 
-      {/* Basemap style swatch row (bottom) — many great styles, live z3 thumbnails */}
+      {/* Basemap style swatch row (bottom) — many great styles, live z3 thumbnails.
+          Toggle buttons (aria-pressed) consistent with the overlay switcher; a
+          native scrollbar shows on phones (where the 8 styles overflow) so the
+          horizontal scroll is discoverable, and keyboard focus scrolls into view. */}
       <div className="pointer-events-auto absolute inset-x-3 bottom-3 z-10">
         <div
-          role="radiogroup"
+          role="group"
           aria-label={t("map.basemap")}
-          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl glass-strong p-1.5"
+          className="sm:no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl glass-strong p-1.5"
         >
           {BASEMAP_LIST.map((bm) => (
             <button
               key={bm.key}
               onClick={() => setBasemap(bm.key)}
-              role="radio"
-              aria-checked={basemap === bm.key}
+              onFocus={(e) => e.currentTarget.scrollIntoView({ inline: "nearest", block: "nearest" })}
+              aria-pressed={basemap === bm.key}
               aria-label={t(bm.labelKey)}
               title={t(bm.labelKey)}
-              className={`group relative flex shrink-0 flex-col items-center gap-1 rounded-xl p-1 transition ${basemap === bm.key ? "bg-brand/20" : "hover:bg-white/5"}`}
+              className={`group relative flex shrink-0 flex-col items-center gap-1 rounded-xl p-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${basemap === bm.key ? "bg-brand/20" : "hover:bg-white/5"}`}
             >
               <span
                 className={`block size-9 overflow-hidden rounded-lg bg-cover bg-center ring-1 transition ${basemap === bm.key ? "ring-2 ring-brand" : "ring-white/15 group-hover:ring-white/30"}`}
                 style={{ backgroundImage: `url("${swatchTile(bm.key)}")`, backgroundColor: bm.bg }}
                 aria-hidden="true"
               />
-              <span className={`max-w-[64px] truncate text-[10px] font-medium ${basemap === bm.key ? "text-brand" : "text-ink-dim"}`}>{t(bm.labelKey)}</span>
+              <span className={`max-w-[64px] truncate text-[10px] font-medium leading-tight ${basemap === bm.key ? "text-brand" : "text-ink-dim"}`}>{t(bm.labelKey)}</span>
             </button>
           ))}
         </div>
@@ -939,8 +974,10 @@ function MapPinnedIcon() {
 }
 
 function Legend({ title, stops, ticks, unit, anchors }: { title: string; stops: string[]; ticks: string[]; unit?: string; anchors?: [string, string] }) {
+  // Pinned LTR: the colour ramp is a fixed `linear-gradient(90deg, …)`, so its
+  // tick / anchor rows must lay out left-to-right too, or they desync in RTL.
   return (
-    <div>
+    <div dir="ltr">
       <div className="mb-1 flex items-baseline justify-between gap-3">
         <span className="font-semibold text-ink">{title}</span>
         {unit && <span className="text-[10px] font-medium text-ink-dim">{unit}</span>}

@@ -123,19 +123,19 @@ describe("WeatherMap overlay switcher", () => {
 });
 
 describe("WeatherMap basemap-style swatches", () => {
-  it("renders every basemap style as a radio, satellite selected by default", () => {
+  it("renders every basemap style as a toggle, satellite pressed by default", () => {
     render(<WeatherMap />, { wrapper: LocaleProvider });
     for (const label of BASEMAP_LABELS) {
-      expect(screen.getByRole("radio", { name: label })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
     }
-    expect(screen.getByRole("radio", { name: "Satellite" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("button", { name: "Satellite" })).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("selecting a different basemap moves the checked state", () => {
+  it("selecting a different basemap moves the pressed state", () => {
     render(<WeatherMap />, { wrapper: LocaleProvider });
-    const dark = screen.getByRole("radio", { name: "Dark map" });
+    const dark = screen.getByRole("button", { name: "Dark map" });
     fireEvent.click(dark);
-    expect(dark).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByRole("radio", { name: "Satellite" })).toHaveAttribute("aria-checked", "false");
+    expect(dark).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Satellite" })).toHaveAttribute("aria-pressed", "false");
   });
 });
