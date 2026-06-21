@@ -2,7 +2,16 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { describe, it, expect, vi, afterEach } from "vitest";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  // The map persists its axis choices to localStorage; clear so each test starts
+  // from the hard defaults (satellite + precip + cities-on), not a prior write.
+  try {
+    window.localStorage.clear();
+  } catch {
+    /* ignore */
+  }
+});
 
 // framer-motion → plain DOM (strip animation-only props).
 vi.mock("framer-motion", async () => {

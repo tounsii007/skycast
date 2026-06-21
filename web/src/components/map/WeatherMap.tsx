@@ -2,6 +2,7 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import type { Map as MLMap, Marker, RasterTileSource, StyleSpecification } from "maplibre-gl";
 import {
@@ -39,6 +40,7 @@ import {
   BASEMAP_LIST,
   DEFAULT_BASEMAP,
   baseTilesFor,
+  isBasemapKey,
   type BasemapKey,
 } from "@/lib/map-styles";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -133,26 +135,89 @@ function buildInitialStyle(key: BasemapKey): StyleSpecification {
  *  overlay layers). The base raster is removed + re-added at the very bottom with
  *  the new tiles + maxzoom; the labels raster is re-pointed or hidden; the
  *  background colour is repainted. Overlay + label layers above survive intact. */
-function applyBasemap(map: MLMap, key: BasemapKey) {
+function applyBasemap(
+  map: MLMap,
+  key: BasemapKey,
+  animate: boolean,
+  baseIdRef: { current: string },
+  fadeTimerRef: { current: ReturnType<typeof setTimeout> | null },
+) {
   const bm = BASEMAPS[key];
   if (map.getLayer("bg")) map.setPaintProperty("bg", "background-color", bm.bg);
-  if (map.getLayer("base")) map.removeLayer("base");
-  if (map.getSource("base")) map.removeSource("base");
-  map.addSource("base", {
+  // Labels: re-point or hide (self-labelled basemaps keep the carto layer off).
+  if (bm.labels) {
+    (map.getSource("labels") as RasterTileSource | undefined)?.setTiles?.(bm.labels);
+    if (map.getLayer("labels")) map.setLayoutProperty("labels", "visibility", "visible");
+  } else if (map.getLayer("labels")) {
+    map.setLayoutProperty("labels", "visibility", "none");
+  }
+
+  // Cross-fade between two alternating base layers ("base" ↔ "base-alt") instead
+  // of a hard tile pop, mirroring the radar double-buffer. The NEW base is added
+  // just above the OLD base but BELOW the overlay/label layers, faded in, then the
+  // old one is removed. A pending fade is cancelled on a rapid re-switch, and the
+  // target slot is cleared first so an interrupted fade can't orphan a layer.
+  if (fadeTimerRef.current) {
+    clearTimeout(fadeTimerRef.current);
+    fadeTimerRef.current = null;
+  }
+  const oldId = baseIdRef.current;
+  const newId = oldId === "base" ? "base-alt" : "base";
+  if (map.getLayer(newId)) map.removeLayer(newId);
+  if (map.getSource(newId)) map.removeSource(newId);
+  map.addSource(newId, {
     type: "raster",
     tiles: baseTilesFor(key),
     tileSize: 256,
     maxzoom: bm.maxzoom,
     attribution: bm.attribution,
   });
-  // Re-insert just above the background so every overlay / label layer stays on top.
-  const above = map.getStyle().layers.find((l) => l.id !== "bg");
-  map.addLayer({ id: "base", type: "raster", source: "base", paint: { "raster-opacity": 1 } }, above?.id);
-  if (bm.labels) {
-    (map.getSource("labels") as RasterTileSource | undefined)?.setTiles?.(bm.labels);
-    if (map.getLayer("labels")) map.setLayoutProperty("labels", "visibility", "visible");
-  } else if (map.getLayer("labels")) {
-    map.setLayoutProperty("labels", "visibility", "none");
+  // Insert above the OLD base but below everything else (overlays + labels on top).
+  const beforeId = map.getStyle().layers.find((l) => l.id !== "bg" && l.id !== oldId)?.id;
+  map.addLayer(
+    {
+      id: newId,
+      type: "raster",
+      source: newId,
+      paint: { "raster-opacity": animate ? 0 : 1, "raster-opacity-transition": { duration: animate ? 260 : 0 } },
+    },
+    beforeId,
+  );
+  baseIdRef.current = newId;
+  const removeOld = () => {
+    if (map.getLayer(oldId)) map.removeLayer(oldId);
+    if (map.getSource(oldId)) map.removeSource(oldId);
+  };
+  if (animate) {
+    requestAnimationFrame(() => {
+      if (map.getLayer(newId)) map.setPaintProperty(newId, "raster-opacity", 1);
+    });
+    fadeTimerRef.current = setTimeout(() => {
+      fadeTimerRef.current = null;
+      removeOld();
+    }, 320);
+  } else {
+    removeOld();
+  }
+}
+
+/** localStorage keys for the persisted map axes (sticky across visits). */
+const LS_STYLE = "skycast.mapStyle";
+const LS_OVERLAY = "skycast.mapOverlay";
+const LS_CITIES = "skycast.mapCities";
+const isOverlayKey = (v: string | null | undefined): v is OverlayKey => !!v && OVERLAYS.some((o) => o.key === v);
+function lsGet(key: string): string | null {
+  try {
+    return typeof window !== "undefined" ? window.localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+}
+function lsSet(key: string, val: string) {
+  try {
+    window.localStorage.setItem(key, val);
+  } catch {
+    /* quota / private mode — never break the map over a persistence write */
   }
 }
 
@@ -171,6 +236,7 @@ export function WeatherMap() {
   const { place, units, setPlace } = useLocation();
   const { t, code, tag } = useLocale();
   const { locate, status: geoStatus } = useGeolocate();
+  const sp = useSearchParams();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
@@ -183,10 +249,31 @@ export function WeatherMap() {
   const [ready, setReady] = useState(false);
   const [mapInstance, setMapInstance] = useState<MLMap | null>(null);
 
-  // Orthogonal axes.
-  const [basemap, setBasemap] = useState<BasemapKey>(DEFAULT_BASEMAP);
-  const [overlay, setOverlay] = useState<OverlayKey>("precip");
-  const [showCities, setShowCities] = useState(true);
+  // Orthogonal axes — seeded from the URL (?style=&overlay=&cities=) for shareable
+  // deep links, falling back to the last-used choice in localStorage, then the
+  // hard defaults. WeatherMap is client-only (loaded via dynamic ssr:false), so
+  // reading window/localStorage in the initialiser is safe (no hydration mismatch).
+  const [basemap, setBasemap] = useState<BasemapKey>(() => {
+    const u = sp?.get("style");
+    if (isBasemapKey(u)) return u;
+    const s = lsGet(LS_STYLE);
+    return isBasemapKey(s) ? s : DEFAULT_BASEMAP;
+  });
+  const [overlay, setOverlay] = useState<OverlayKey>(() => {
+    const u = sp?.get("overlay");
+    if (isOverlayKey(u)) return u;
+    const s = lsGet(LS_OVERLAY);
+    return isOverlayKey(s) ? s : "precip";
+  });
+  const [showCities, setShowCities] = useState<boolean>(() => {
+    const u = sp?.get("cities");
+    if (u === "off") return false;
+    if (u === "on") return true;
+    const s = lsGet(LS_CITIES);
+    if (s === "off") return false;
+    if (s === "on") return true;
+    return true;
+  });
 
   // Radar overlay state.
   const [rv, setRv] = useState<RainViewerData | null>(null);
@@ -225,6 +312,10 @@ export function WeatherMap() {
   const inspectMarkerRef = useRef<Marker | null>(null);
   const pendingZoomRef = useRef<number | null>(null);
   const moveRafRef = useRef<number | null>(null);
+  // Cross-fade bookkeeping: the live base layer id ("base" ↔ "base-alt") and the
+  // pending old-layer removal timer.
+  const baseIdRef = useRef<string>("base");
+  const baseFadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Radar double-buffer bookkeeping.
   const radarFrontRef = useRef<0 | 1>(0);
@@ -243,7 +334,10 @@ export function WeatherMap() {
       if (disposed || !containerRef.current) return;
       const map = new maplibre.Map({
         container: containerRef.current,
-        style: buildInitialStyle(DEFAULT_BASEMAP),
+        // Seed with the (possibly URL/localStorage-restored) basemap so a deep link
+        // renders the right style from the first frame — appliedBasemapRef matches
+        // it, so the apply-basemap effect is a no-op until the user switches.
+        style: buildInitialStyle(basemap),
         center: [place.longitude, place.latitude],
         zoom: 6,
         attributionControl: false,
@@ -363,6 +457,7 @@ export function WeatherMap() {
     return () => {
       disposed = true;
       if (moveRafRef.current != null) cancelAnimationFrame(moveRafRef.current);
+      if (baseFadeTimerRef.current != null) clearTimeout(baseFadeTimerRef.current);
       sampleCtrlRef.current?.abort();
       cityCtrlRef.current?.abort();
       inspectCtrlRef.current?.abort();
@@ -375,13 +470,31 @@ export function WeatherMap() {
   }, []);
 
   /* ---- apply basemap on change (skip the initial — built with DEFAULT_BASEMAP) ---- */
-  const appliedBasemapRef = useRef<BasemapKey>(DEFAULT_BASEMAP);
+  const appliedBasemapRef = useRef<BasemapKey>(basemap);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || appliedBasemapRef.current === basemap) return;
     appliedBasemapRef.current = basemap;
-    applyBasemap(map, basemap);
+    applyBasemap(map, basemap, !prefersReducedMotion(), baseIdRef, baseFadeTimerRef);
   }, [basemap, ready]);
+
+  /* ---- persist the axis choices + reflect them in a shareable URL ---- */
+  useEffect(() => lsSet(LS_STYLE, basemap), [basemap]);
+  useEffect(() => lsSet(LS_OVERLAY, overlay), [overlay]);
+  useEffect(() => lsSet(LS_CITIES, showCities ? "on" : "off"), [showCities]);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    // Only NON-default axes go in the query string so shared links stay clean.
+    const params = new URLSearchParams(window.location.search);
+    if (basemap === DEFAULT_BASEMAP) params.delete("style");
+    else params.set("style", basemap);
+    if (overlay === "precip") params.delete("overlay");
+    else params.set("overlay", overlay);
+    if (showCities) params.delete("cities");
+    else params.set("cities", "off");
+    const qs = params.toString();
+    window.history.replaceState(null, "", window.location.pathname + (qs ? `?${qs}` : ""));
+  }, [basemap, overlay, showCities]);
 
   /* ---- fetch radar frames (retried via rvReload) ---- */
   useEffect(() => {
