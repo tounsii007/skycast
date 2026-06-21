@@ -241,7 +241,11 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
         ? t("sev.rainNow")
         : nc.startsInMin != null
           ? t("sev.rainStartsIn").replace("{n}", fmtNum(nc.startsInMin, tag))
-          : t("sev.noRain");
+          : // Dry now but it rained in the observed window → say so, instead of a
+            // misleading "no rain" that ignores the shower that just passed.
+            nc.stoppedMinAgo != null
+            ? t("sev.rainStoppedAgo").replace("{n}", fmtNum(nc.stoppedMinAgo, tag))
+            : t("sev.noRain");
   const catColor = nc.category === "violent" ? ACCENTS.extreme : nc.category === "heavy" ? ACCENTS.bad : nc.category === "moderate" ? ACCENTS.warn : nc.category === "light" ? ACCENTS.info : ACCENTS.good;
   return (
     <GlassCard edge="ring" className="lg:col-span-2">
@@ -263,20 +267,27 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           {t(`sev.rain.${nc.category}`)} · {fmtNum(Math.round(nc.peakRateMmH * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h
         </div>
       )}
-      <div className="mt-3">
+      {/* Observed past (solid) → NOW divider → forecast future (muted), so a
+          shower that already passed is visible and clearly separated from the
+          forecast half. */}
+      <div className="relative mt-3">
         <BarSeries
           values={nc.ratesMmH}
-          color={(v) => (v <= 0 ? "rgba(120,150,210,0.18)" : v < 2.5 ? ACCENTS.info : v < 10 ? ACCENTS.warn : ACCENTS.bad)}
+          color={(v, i) => {
+            const base = v <= 0 ? "rgba(120,150,210,0.18)" : v < 2.5 ? ACCENTS.info : v < 10 ? ACCENTS.warn : ACCENTS.bad;
+            // Forecast (future) bars are muted so the observed past reads as real.
+            return i >= nc.nowIndex && v > 0 ? `color-mix(in srgb, ${base} 50%, transparent)` : base;
+          }}
           times={sv.nowcastTimes.map((x) => x.slice(11, 16))}
           height={72}
-          tickEvery={2}
+          tickEvery={Math.max(2, Math.round(nc.ratesMmH.length / 4))}
           tickLabel={(i) => sv.nowcastTimes[i]?.slice(11, 16) ?? ""}
           formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h`}
           tip={(i) => {
             const r = nc.ratesMmH[i];
             const cat = rainCategory(r);
             return {
-              label: sv.nowcastTimes[i]?.slice(11, 16),
+              label: `${sv.nowcastTimes[i]?.slice(11, 16) ?? ""}${i < nc.nowIndex ? ` · ${t("lbl.recent")}` : ""}`,
               value: `${fmtNum(Math.round(r * 10) / 10, tag, { maximumFractionDigits: 1 })} mm/h`,
               sub: cat === "none" ? t("sev.noRain") : t(`sev.rain.${cat}`),
               accent: r <= 0 ? "rgba(140,165,220,0.7)" : r < 2.5 ? ACCENTS.info : r < 10 ? ACCENTS.warn : ACCENTS.bad,
@@ -284,6 +295,18 @@ function PrecipNowcast({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           }}
           ariaLabel={t("sev.nowcast")}
         />
+        {nc.nowIndex > 0 && nc.nowIndex < nc.ratesMmH.length && (
+          <div
+            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2"
+            style={{ left: `${(nc.nowIndex / nc.ratesMmH.length) * 100}%` }}
+            aria-hidden="true"
+          >
+            <div className="h-[72px] w-px bg-gradient-to-b from-ink/0 via-ink/50 to-ink/0" />
+            <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-bg-soft/85 px-1 text-[9px] font-semibold uppercase tracking-wide text-ink-soft ring-1 ring-white/10">
+              {t("lbl.now")}
+            </span>
+          </div>
+        )}
       </div>
     </GlassCard>
   );

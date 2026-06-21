@@ -81,35 +81,59 @@ export function rainCategory(rateMmH: number): RainCategory {
 }
 
 export interface PrecipNowcast {
-  startsInMin: number | null; // minutes until rain begins (null = already raining or none in window)
+  startsInMin: number | null; // minutes until rain begins (null = already raining or none ahead)
   stopsInMin: number | null; // minutes until it ends
   rainingNow: boolean;
+  stoppedMinAgo: number | null; // minutes since rain last ended (dry now, but rained in the observed window)
   peakRateMmH: number;
-  peakInMin: number;
+  peakInMin: number; // minutes from NOW to the peak (negative = the peak already passed)
   category: RainCategory; // of the peak
-  ratesMmH: number[]; // per 15-min step, mm/h (for the bar chart)
+  ratesMmH: number[]; // per 15-min step, mm/h (for the bar chart) — OBSERVED past then FORECAST future
+  nowIndex: number; // boundary in ratesMmH: [0..nowIndex-1] observed, [nowIndex..] forecast
 }
 
 /**
  * Minute-grade nowcast from the minutely_15 precipitation series (mm per 15-min
- * step). Converts step index → minutes (×15) and to a rate (mm per 15 min × 4 =
- * mm/h). Reports when rain starts / stops within the window, the peak rate + its
- * timing, and a WMO category. A trace below 0.1 mm/15min is treated as dry.
+ * step). The series may carry OBSERVED past steps before the forecast: `nowIndex`
+ * marks the "now" step (index 0 = no past, the legacy all-future behaviour). Rain
+ * start/stop and "raining now" are read from the FUTURE half (nowIndex onward),
+ * while `stoppedMinAgo` looks BACK over the observed half so a shower that just
+ * ended is still surfaced (it would otherwise read as a misleading "no rain").
+ * Converts a step to a rate (mm/15min × 4 = mm/h); a trace < 0.1 mm/step is dry.
  */
-export function nowcastPrecip(precip15: Array<number | null | undefined>, stepMin = 15): PrecipNowcast {
+export function nowcastPrecip(
+  precip15: Array<number | null | undefined>,
+  nowIndex = 0,
+  stepMin = 15,
+): PrecipNowcast {
   const WET = 0.1; // mm per step
   const vals = precip15.map((x) => (Number.isFinite(Number(x)) ? Math.max(0, Number(x)) : 0));
   const rates = vals.map((v) => v * (60 / stepMin));
-  const rainingNow = vals.length > 0 && vals[0] >= WET;
+  const future = vals.slice(nowIndex);
+  const rainingNow = future.length > 0 && future[0] >= WET;
   let startsInMin: number | null = null;
   let stopsInMin: number | null = null;
   if (!rainingNow) {
-    const i = vals.findIndex((v) => v >= WET);
+    const i = future.findIndex((v) => v >= WET);
     startsInMin = i >= 0 ? i * stepMin : null;
   } else {
-    const i = vals.findIndex((v) => v < WET);
+    const i = future.findIndex((v) => v < WET);
     stopsInMin = i >= 0 ? i * stepMin : null;
   }
+  // Dry now → how long since it last rained (scan the observed half back from now).
+  let stoppedMinAgo: number | null = null;
+  if (!rainingNow) {
+    let lastWet = -1;
+    for (let i = nowIndex; i >= 0; i--) {
+      if (vals[i] >= WET) {
+        lastWet = i;
+        break;
+      }
+    }
+    if (lastWet >= 0 && lastWet < nowIndex) stoppedMinAgo = (nowIndex - lastWet) * stepMin;
+  }
+  // Peak over the WHOLE window (observed + forecast) so the intensity readout
+  // reflects whichever rain is notable — the shower that just passed or one ahead.
   let peakIdx = 0;
   for (let i = 1; i < vals.length; i++) if (vals[i] > vals[peakIdx]) peakIdx = i;
   const peakRateMmH = rates.length ? rates[peakIdx] : 0;
@@ -117,10 +141,12 @@ export function nowcastPrecip(precip15: Array<number | null | undefined>, stepMi
     startsInMin,
     stopsInMin,
     rainingNow,
+    stoppedMinAgo,
     peakRateMmH: Math.round(peakRateMmH * 10) / 10,
-    peakInMin: peakIdx * stepMin,
+    peakInMin: (peakIdx - nowIndex) * stepMin,
     category: rainCategory(peakRateMmH),
     ratesMmH: rates.map((r) => Math.round(r * 10) / 10),
+    nowIndex,
   };
 }
 
@@ -314,8 +340,17 @@ export function mapSevere(raw: SevForecastResponse): Severe {
   const curFull = String(cur.time ?? "");
   let mIdx = mt.findIndex((t) => t >= curFull); // ISO strings compare chronologically
   if (mIdx < 0) mIdx = 0;
-  const nowcast = nowcastPrecip(mp.slice(mIdx, mIdx + 8));
-  const nowcastTimes = mt.slice(mIdx, mIdx + 8);
+  // Window = up to 2 h of OBSERVED past (minutely_15 already carries today from
+  // 00:00) + the next 2 h FORECAST. Showing the recent past stops a shower that
+  // just ended from reading as a flat "no rain" (the user's last hour of rain was
+  // simply discarded before). `nowIndex` is the past/future boundary in the slice.
+  const PAST_STEPS = 8;
+  const FUTURE_STEPS = 8;
+  const winStart = Math.max(0, mIdx - PAST_STEPS);
+  const winEnd = Math.min(mt.length, mIdx + FUTURE_STEPS);
+  const nowIndex = mIdx - winStart;
+  const nowcast = nowcastPrecip(mp.slice(winStart, winEnd), nowIndex);
+  const nowcastTimes = mt.slice(winStart, winEnd);
 
   // --- current/peak hazard sub-scores ---
   const freezingLevelM = num(cur.freezing_level_height) || num(flh[idx]);

@@ -15794,3 +15794,43 @@ for (const [loc, dict] of Object.entries(MAP_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 // === MAP_EXTRA:end ===
+
+// === NOWCAST_EXTRA:start ===
+// The rain-nowcast "stopped {n} min ago" headline (shown when it is dry now but
+// recently rained). Its own merge block; {n} is the minute count.
+const NOWCAST_EXTRA: Record<string, Record<string, string>> = {
+  en: { "sev.rainStoppedAgo": "Rain stopped {n} min ago" },
+  de: { "sev.rainStoppedAgo": "Regen endete vor {n} Min" },
+  fr: { "sev.rainStoppedAgo": "Pluie terminée il y a {n} min" },
+  es: { "sev.rainStoppedAgo": "Lluvia cesó hace {n} min" },
+  it: { "sev.rainStoppedAgo": "Pioggia finita {n} min fa" },
+  pt: { "sev.rainStoppedAgo": "Chuva parou há {n} min" },
+  nl: { "sev.rainStoppedAgo": "Regen stopte {n} min geleden" },
+  pl: { "sev.rainStoppedAgo": "Deszcz ustał {n} min temu" },
+  ru: { "sev.rainStoppedAgo": "Дождь закончился {n} мин назад" },
+  uk: { "sev.rainStoppedAgo": "Дощ закінчився {n} хв тому" },
+  ro: { "sev.rainStoppedAgo": "Ploaia s-a oprit acum {n} min" },
+  el: { "sev.rainStoppedAgo": "Η βροχή σταμάτησε πριν {n} λεπτά" },
+  cs: { "sev.rainStoppedAgo": "Déšť ustal před {n} min" },
+  sk: { "sev.rainStoppedAgo": "Dážď ustal pred {n} min" },
+  hu: { "sev.rainStoppedAgo": "Az eső {n} perce elállt" },
+  sv: { "sev.rainStoppedAgo": "Regnet slutade för {n} min sedan" },
+  da: { "sev.rainStoppedAgo": "Regn stoppede for {n} min siden" },
+  fi: { "sev.rainStoppedAgo": "Sade loppui {n} min sitten" },
+  nb: { "sev.rainStoppedAgo": "Regnet sluttet for {n} min siden" },
+  bg: { "sev.rainStoppedAgo": "Дъждът спря преди {n} мин" },
+  hr: { "sev.rainStoppedAgo": "Kiša je prestala prije {n} min" },
+  sl: { "sev.rainStoppedAgo": "Dež je prenehal pred {n} min" },
+  lt: { "sev.rainStoppedAgo": "Lietus baigėsi prieš {n} min." },
+  lv: { "sev.rainStoppedAgo": "Lietus beidzās pirms {n} min" },
+  et: { "sev.rainStoppedAgo": "Vihm lakkas {n} min tagasi" },
+  ca: { "sev.rainStoppedAgo": "La pluja ha parat fa {n} min" },
+  is: { "sev.rainStoppedAgo": "Rigning hætti fyrir {n} mín" },
+  tr: { "sev.rainStoppedAgo": "Yağmur {n} dk önce durdu" },
+  ar: { "sev.rainStoppedAgo": "توقّف المطر قبل {n} دقيقة" },
+  fa: { "sev.rainStoppedAgo": "بارش {n} دقیقه پیش قطع شد" },
+};
+for (const [loc, dict] of Object.entries(NOWCAST_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+// === NOWCAST_EXTRA:end ===
