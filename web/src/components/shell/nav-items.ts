@@ -8,7 +8,6 @@ import {
   MapPinned,
   Plane,
   PlaneTakeoff,
-  Radar,
   Siren,
   Sparkles,
   Waves,
@@ -26,8 +25,9 @@ export interface NavItem {
 /** Everyday consumer views — always in the mobile bottom bar. */
 export const PRIMARY_NAV: NavItem[] = [
   { href: "/", key: "nav.overview", shortKey: "nav.home", icon: LayoutDashboard },
-  { href: "/map", key: "nav.radar", shortKey: "nav.radarShort", icon: Radar },
-  { href: "/cities", key: "nav.cities", shortKey: "nav.citiesShort", icon: MapPinned },
+  // The former radar (/map) and city (/cities) maps are now one unified view at
+  // /map (basemap-style × weather-overlay axes + a city-pills toggle).
+  { href: "/map", key: "nav.map", shortKey: "nav.mapShort", icon: MapPinned },
   { href: "/outlook", key: "nav.outlook", shortKey: "nav.outlookShort", icon: Globe2 },
   { href: "/copilot", key: "nav.ai", shortKey: "nav.copilot", icon: Sparkles },
   { href: "/travel", key: "nav.travel", shortKey: "nav.travelShort", icon: Plane },

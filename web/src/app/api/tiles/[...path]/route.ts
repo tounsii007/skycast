@@ -24,8 +24,26 @@ const UPSTREAM_TIMEOUT_MS = 12_000;
 const CARTO_LAYERS: Record<string, string> = {
   dark_only_labels: "dark_only_labels",
   dark_nolabels: "dark_nolabels",
+  light_only_labels: "light_only_labels",
+  light_nolabels: "light_nolabels",
   voyager_nolabels: "rastertiles/voyager_nolabels",
   voyager_only_labels: "rastertiles/voyager_only_labels",
+};
+
+// Esri (ArcGIS Online) MapServer raster basemaps — free, key-less, all served
+// from the SAME host under .../<service>/MapServer/tile/{z}/{y}/{x}. Exposed by a
+// SHORT internal key so the client never names a raw upstream service path, and
+// only these allowlisted services resolve (no SSRF / arbitrary service access).
+// These back the unified weather map's basemap-style palette.
+const ESRI_SERVICES: Record<string, string> = {
+  imagery: "World_Imagery", // true-colour satellite (app default)
+  street: "World_Street_Map", // self-labelled streets
+  topo: "World_Topo_Map", // self-labelled topographic / terrain
+  ocean: "Ocean/World_Ocean_Base", // bathymetry / ocean (under the Ocean/ service folder)
+  natgeo: "NatGeo_World_Map", // self-labelled National Geographic
+  physical: "World_Physical_Map", // shaded relief, label-less
+  graydark: "Canvas/World_Dark_Gray_Base", // muted dark canvas
+  graylight: "Canvas/World_Light_Gray_Base", // muted light canvas
 };
 
 const isInt = (s: string) => /^\d{1,3}$/.test(s);
@@ -55,11 +73,24 @@ function upstreamFor(parts: string[]): string | null {
   }
 
   if (provider === "arcgis") {
-    // arcgis/<z>/<y>/<x>  (Esri World Imagery — note z/y/x order)
-    if (rest.length !== 3) return null;
-    const [z, y, x] = rest;
-    if (!isZ(z) || !isInt(y) || !isInt(x)) return null;
-    return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+    // arcgis/<service>/<z>/<y>/<x>  (Esri MapServer rasters — note z/y/x order).
+    // Back-compat: arcgis/<z>/<y>/<x> with no service segment = World Imagery,
+    // so existing 3-segment callers keep working.
+    let service: string;
+    let z: string;
+    let y: string;
+    let x: string;
+    if (rest.length === 4) {
+      [service, z, y, x] = rest;
+    } else if (rest.length === 3) {
+      service = "imagery";
+      [z, y, x] = rest;
+    } else {
+      return null;
+    }
+    const svc = ESRI_SERVICES[service];
+    if (!svc || !isZ(z) || !isInt(y) || !isInt(x)) return null;
+    return `https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/${z}/${y}/${x}`;
   }
 
   if (provider === "gibs") {

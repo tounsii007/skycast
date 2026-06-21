@@ -1,0 +1,962 @@
+"use client";
+
+import "maplibre-gl/dist/maplibre-gl.css";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import type { Map as MLMap, Marker, RasterTileSource, StyleSpecification } from "maplibre-gl";
+import {
+  Ban,
+  CloudRain,
+  Cloudy,
+  Loader2,
+  LocateFixed,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  Thermometer,
+  Wind as WindIcon,
+  X,
+} from "lucide-react";
+import {
+  getCurrentBrief,
+  getCurrentForCoords,
+  getGridSample,
+  type CurrentBrief,
+  type GridPoint,
+  type PointNow,
+} from "@/lib/open-meteo";
+import { getRainViewer, radarTileUrl, type RainViewerData } from "@/lib/rainviewer";
+import { useLocation } from "@/lib/location-context";
+import { useLocale } from "@/lib/i18n";
+import { useGeolocate } from "@/lib/use-geolocate";
+import { localizedCondition, weatherKind } from "@/lib/weather-codes";
+import { localizedCity } from "@/lib/place-i18n";
+import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
+import { WORLD_CITIES, type City } from "@/lib/world-cities";
+import {
+  BASEMAPS,
+  BASEMAP_LIST,
+  DEFAULT_BASEMAP,
+  baseTilesFor,
+  type BasemapKey,
+} from "@/lib/map-styles";
+import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { CardEdge } from "@/components/ui/CardEdge";
+import { WeatherCanvas, type FieldBounds } from "./WeatherCanvas";
+import { MapWeatherFx } from "./MapWeatherFx";
+
+/** Weather overlay axis — orthogonal to the basemap style. */
+type OverlayKey = "none" | "precip" | "clouds" | "temp" | "wind";
+const OVERLAYS: { key: OverlayKey; labelKey: string; icon: typeof CloudRain }[] = [
+  { key: "none", labelKey: "map.overlayNone", icon: Ban },
+  { key: "precip", labelKey: "map.layerPrecip", icon: CloudRain },
+  { key: "clouds", labelKey: "map.layerClouds", icon: Cloudy },
+  { key: "temp", labelKey: "map.layerTemp", icon: Thermometer },
+  { key: "wind", labelKey: "map.layerWind", icon: WindIcon },
+];
+
+const GRID_N = 11;
+const RADAR_BUFFERS = ["a", "b"] as const;
+const PRECIP_OPACITY = 0.92;
+
+function debounce<A extends unknown[]>(fn: (...a: A) => void, ms: number) {
+  let t: ReturnType<typeof setTimeout> | undefined;
+  return (...a: A) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...a), ms);
+  };
+}
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+/** Population floor for showing a city pill, easing down as the user zooms in. */
+function popFloor(zoom: number): number {
+  if (zoom <= 3) return 3_000_000;
+  if (zoom <= 4) return 1_200_000;
+  if (zoom <= 5) return 500_000;
+  if (zoom <= 6) return 50_000;
+  return 0;
+}
+
+/** Cap on city pills, scaled by zoom and thinned on narrow viewports. */
+function pillCap(zoom: number): number {
+  const base = zoom >= 8 ? 120 : 50;
+  if (typeof window === "undefined") return base;
+  const w = window.innerWidth;
+  const factor = w < 640 ? 0.4 : w < 1024 ? 0.6 : 1;
+  return Math.max(12, Math.round(base * factor));
+}
+
+const carto = (layer: string): string[] => [`/api/tiles/carto/${layer}/{z}/{x}/{y}.png`];
+
+/** Initial MapLibre style: base + labels rasters for the default basemap. Radar /
+ *  field overlays are inserted later, BELOW the labels layer (so place names stay
+ *  readable through precipitation). Basemap switches re-add only the base layer. */
+function buildInitialStyle(key: BasemapKey): StyleSpecification {
+  const bm = BASEMAPS[key];
+  return {
+    version: 8,
+    sources: {
+      base: {
+        type: "raster",
+        tiles: baseTilesFor(key),
+        tileSize: 256,
+        maxzoom: bm.maxzoom,
+        attribution: bm.attribution,
+      },
+      // Seeded with dark labels; setTiles swaps these per style (or the layer is
+      // hidden for self-labelled basemaps like streets / NatGeo).
+      labels: { type: "raster", tiles: bm.labels ?? carto("dark_only_labels"), tileSize: 256 },
+    },
+    layers: [
+      { id: "bg", type: "background", paint: { "background-color": bm.bg } },
+      { id: "base", type: "raster", source: "base", paint: { "raster-opacity": 1 } },
+      {
+        id: "labels",
+        type: "raster",
+        source: "labels",
+        layout: { visibility: bm.labels ? "visible" : "none" },
+        paint: { "raster-opacity": 0.92 },
+      },
+    ],
+  };
+}
+
+/** Switch the basemap WITHOUT a full setStyle (which would wipe the radar/field
+ *  overlay layers). The base raster is removed + re-added at the very bottom with
+ *  the new tiles + maxzoom; the labels raster is re-pointed or hidden; the
+ *  background colour is repainted. Overlay + label layers above survive intact. */
+function applyBasemap(map: MLMap, key: BasemapKey) {
+  const bm = BASEMAPS[key];
+  if (map.getLayer("bg")) map.setPaintProperty("bg", "background-color", bm.bg);
+  if (map.getLayer("base")) map.removeLayer("base");
+  if (map.getSource("base")) map.removeSource("base");
+  map.addSource("base", {
+    type: "raster",
+    tiles: baseTilesFor(key),
+    tileSize: 256,
+    maxzoom: bm.maxzoom,
+    attribution: bm.attribution,
+  });
+  // Re-insert just above the background so every overlay / label layer stays on top.
+  const above = map.getStyle().layers.find((l) => l.id !== "bg");
+  map.addLayer({ id: "base", type: "raster", source: "base", paint: { "raster-opacity": 1 } }, above?.id);
+  if (bm.labels) {
+    (map.getSource("labels") as RasterTileSource | undefined)?.setTiles?.(bm.labels);
+    if (map.getLayer("labels")) map.setLayoutProperty("labels", "visibility", "visible");
+  } else if (map.getLayer("labels")) {
+    map.setLayoutProperty("labels", "visibility", "none");
+  }
+}
+
+/** A z3 tile from each basemap as a tiny live thumbnail for its style swatch. */
+function swatchTile(key: BasemapKey): string {
+  return baseTilesFor(key)[0].replace("{z}", "3").replace("{x}", "4").replace("{y}", "3");
+}
+
+interface CityMark {
+  key: string;
+  city: City;
+  w: PointNow;
+}
+
+export function WeatherMap() {
+  const { place, units, setPlace } = useLocation();
+  const { t, code, tag } = useLocale();
+  const { locate, status: geoStatus } = useGeolocate();
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MLMap | null>(null);
+  const markerRef = useRef<Marker | null>(null);
+  const rvRef = useRef<RainViewerData | null>(null);
+  const sampleRef = useRef<() => void>(() => {});
+  const refreshRef = useRef<() => void>(() => {});
+  const repositionRef = useRef<() => void>(() => {});
+
+  const [ready, setReady] = useState(false);
+  const [mapInstance, setMapInstance] = useState<MLMap | null>(null);
+
+  // Orthogonal axes.
+  const [basemap, setBasemap] = useState<BasemapKey>(DEFAULT_BASEMAP);
+  const [overlay, setOverlay] = useState<OverlayKey>("precip");
+  const [showCities, setShowCities] = useState(true);
+
+  // Radar overlay state.
+  const [rv, setRv] = useState<RainViewerData | null>(null);
+  const [frame, setFrame] = useState(0);
+  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+  const [opacity] = useState(0.78);
+
+  // Field-overlay (temp/clouds/wind) state.
+  const [sampling, setSampling] = useState(false);
+  const [points, setPoints] = useState<GridPoint[]>([]);
+  const [sampleBounds, setSampleBounds] = useState<FieldBounds | null>(null);
+
+  // City-pill state.
+  const [cityMarks, setCityMarks] = useState<CityMark[]>([]);
+  const [grid, setGrid] = useState<GridPoint[]>([]);
+  const [citiesLoading, setCitiesLoading] = useState(false);
+  const [centerNow, setCenterNow] = useState<PointNow | null>(null);
+  const [centerName, setCenterName] = useState<string | null>(null);
+
+  const [zoom, setZoom] = useState(6);
+  const [inspect, setInspect] = useState<{ lat: number; lon: number; brief: CurrentBrief | null; failed?: boolean } | null>(null);
+
+  // Failure toasts + retry.
+  const [rvError, setRvError] = useState(false);
+  const [sampleError, setSampleError] = useState(false);
+  const [rvReload, setRvReload] = useState(0);
+
+  // Request sequencing.
+  const sampleReqRef = useRef(0);
+  const sampleCtrlRef = useRef<AbortController | null>(null);
+  const cityReqRef = useRef(0);
+  const cityCtrlRef = useRef<AbortController | null>(null);
+  const inspectReqRef = useRef(0);
+  const inspectCtrlRef = useRef<AbortController | null>(null);
+  const inspectMarkerRef = useRef<Marker | null>(null);
+  const pendingZoomRef = useRef<number | null>(null);
+
+  // Radar double-buffer bookkeeping.
+  const radarFrontRef = useRef<0 | 1>(0);
+  const radarFrameRef = useRef<[number, number]>([-1, -1]);
+
+  // City pill marker DOM refs (positioned imperatively each map move).
+  const markerRefs = useRef<Map<string, { el: HTMLDivElement; lng: number; lat: number; w: number; h: number; prio: number }>>(new Map());
+
+  /* ---- init map once ---- */
+  useEffect(() => {
+    if (mapRef.current || !containerRef.current) return;
+    let disposed = false;
+
+    (async () => {
+      const maplibre = (await import("maplibre-gl")).default;
+      if (disposed || !containerRef.current) return;
+      const map = new maplibre.Map({
+        container: containerRef.current,
+        style: buildInitialStyle(DEFAULT_BASEMAP),
+        center: [place.longitude, place.latitude],
+        zoom: 6,
+        attributionControl: false,
+        cooperativeGestures: true,
+        dragRotate: false,
+        pitchWithRotate: false,
+        touchPitch: false,
+        keyboard: true,
+        locale: {
+          "CooperativeGesturesHandler.WindowsHelpText": t("map.zoomHint"),
+          "CooperativeGesturesHandler.MacHelpText": t("map.zoomHint"),
+        },
+      });
+      map.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");
+      mapRef.current = map;
+      if (!disposed) setMapInstance(map);
+
+      const el = document.createElement("div");
+      el.style.cssText =
+        "width:16px;height:16px;border-radius:50%;background:#4cc9ff;box-shadow:0 0 0 4px rgba(76,201,255,0.3),0 0 14px rgba(76,201,255,0.9);border:2px solid #fff";
+      markerRef.current = new maplibre.Marker({ element: el })
+        .setLngLat([place.longitude, place.latitude])
+        .addTo(map);
+
+      // Imperative city-pill repositioning + overlap pruning (priority = pop).
+      const reposition = () => {
+        const m = mapRef.current;
+        if (!m) return;
+        const cw = m.getContainer().clientWidth;
+        const ch = m.getContainer().clientHeight;
+        const entries = [...markerRefs.current.values()].sort((a, b) => b.prio - a.prio);
+        const placed: { x: number; y: number; w: number; h: number }[] = [];
+        for (const en of entries) {
+          const p = m.project([en.lng, en.lat]);
+          let hide = p.x < -60 || p.y < -40 || p.x > cw + 60 || p.y > ch + 40;
+          if (!hide) {
+            for (const q of placed) {
+              if (Math.abs(p.x - q.x) * 2 < en.w + q.w + 6 && Math.abs(p.y - q.y) * 2 < en.h + q.h + 4) {
+                hide = true;
+                break;
+              }
+            }
+          }
+          en.el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
+          en.el.style.opacity = hide ? "0" : "1";
+          if (!hide) placed.push({ x: p.x, y: p.y, w: en.w, h: en.h });
+        }
+      };
+      repositionRef.current = reposition;
+      map.on("move", reposition);
+
+      map.on("load", () => {
+        if (disposed) return;
+        map.resize();
+        setZoom(map.getZoom());
+        setReady(true);
+      });
+
+      // One settle handler drives all data: zoom readout, field sampling, city pills.
+      map.on(
+        "moveend",
+        debounce(() => {
+          const m = mapRef.current;
+          if (!m) return;
+          setZoom(m.getZoom());
+          sampleRef.current();
+          refreshRef.current();
+        }, 420),
+      );
+
+      // Tap anywhere to inspect that exact point's live weather.
+      map.on("click", (e) => {
+        const { lng, lat } = e.lngLat;
+        const reqId = ++inspectReqRef.current;
+        inspectCtrlRef.current?.abort();
+        const ctrl = new AbortController();
+        inspectCtrlRef.current = ctrl;
+        if (inspectMarkerRef.current) {
+          inspectMarkerRef.current.setLngLat([lng, lat]);
+        } else {
+          const dot = document.createElement("div");
+          dot.style.cssText =
+            "width:14px;height:14px;border-radius:50%;background:#ffd24c;box-shadow:0 0 0 3px rgba(255,210,76,0.35),0 0 10px rgba(255,210,76,0.85);border:2px solid #fff";
+          inspectMarkerRef.current = new maplibre.Marker({ element: dot }).setLngLat([lng, lat]).addTo(map);
+        }
+        setInspect({ lat, lon: lng, brief: null });
+        getCurrentBrief(lat, lng, ctrl.signal)
+          .then((b) => {
+            if (inspectReqRef.current === reqId) setInspect({ lat, lon: lng, brief: b });
+          })
+          .catch((err) => {
+            if (inspectReqRef.current !== reqId) return;
+            if ((err as { name?: string })?.name === "AbortError") return;
+            setInspect({ lat, lon: lng, brief: null, failed: true });
+          });
+      });
+    })();
+
+    return () => {
+      disposed = true;
+      sampleCtrlRef.current?.abort();
+      cityCtrlRef.current?.abort();
+      inspectCtrlRef.current?.abort();
+      mapRef.current?.remove();
+      mapRef.current = null;
+      inspectMarkerRef.current = null;
+      markerRefs.current.clear();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /* ---- apply basemap on change (skip the initial — built with DEFAULT_BASEMAP) ---- */
+  const appliedBasemapRef = useRef<BasemapKey>(DEFAULT_BASEMAP);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || appliedBasemapRef.current === basemap) return;
+    appliedBasemapRef.current = basemap;
+    applyBasemap(map, basemap);
+  }, [basemap, ready]);
+
+  /* ---- fetch radar frames (retried via rvReload) ---- */
+  useEffect(() => {
+    const ctrl = new AbortController();
+    getRainViewer(ctrl.signal)
+      .then((d) => {
+        rvRef.current = d;
+        setRv(d);
+        setFrame(Math.max(0, d.radar.length - 4));
+      })
+      .catch((e) => {
+        if ((e as { name?: string })?.name !== "AbortError") setRvError(true);
+      });
+    return () => ctrl.abort();
+  }, [rvReload]);
+
+  /* ---- recenter when the place changes ---- */
+  const framedRef = useRef(false);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    markerRef.current?.setLngLat([place.longitude, place.latitude]);
+    if (!framedRef.current) {
+      framedRef.current = true;
+      return;
+    }
+    map.flyTo({ center: [place.longitude, place.latitude], zoom: pendingZoomRef.current ?? 6, speed: 1.2 });
+    pendingZoomRef.current = null;
+  }, [place, ready]);
+
+  /* ---- build the two double-buffered radar raster layers once data is ready ---- */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || !rv) return;
+    radarFrontRef.current = 0;
+    radarFrameRef.current = [-1, -1];
+    RADAR_BUFFERS.forEach((b) => {
+      const sid = `radar-${b}`;
+      if (!map.getSource(sid)) {
+        map.addSource(sid, {
+          type: "raster",
+          tiles: [radarTileUrl(rv.host, rv.radar[0]?.path ?? "")],
+          tileSize: 256,
+          maxzoom: 7,
+        });
+      }
+      if (!map.getLayer(`radar-l-${b}`)) {
+        map.addLayer(
+          {
+            id: `radar-l-${b}`,
+            type: "raster",
+            source: sid,
+            layout: { visibility: "none" },
+            paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 220 } },
+          },
+          map.getLayer("labels") ? "labels" : undefined,
+        );
+      }
+    });
+  }, [ready, rv]);
+
+  /* ---- sampler for temp / clouds / wind fields ---- */
+  useEffect(() => {
+    sampleRef.current = async () => {
+      const map = mapRef.current;
+      if (!map || overlay === "precip" || overlay === "none") return;
+      const bb = map.getBounds();
+      const bounds: FieldBounds = {
+        minLat: bb.getSouth(),
+        maxLat: bb.getNorth(),
+        minLon: bb.getWest(),
+        maxLon: bb.getEast(),
+      };
+      const reqId = ++sampleReqRef.current;
+      sampleCtrlRef.current?.abort();
+      const ctrl = new AbortController();
+      sampleCtrlRef.current = ctrl;
+      setSampling(true);
+      setSampleError(false);
+      try {
+        const pts = await getGridSample(bounds.minLat, bounds.maxLat, bounds.minLon, bounds.maxLon, GRID_N, ctrl.signal);
+        if (sampleReqRef.current !== reqId) return;
+        setPoints(pts);
+        setSampleBounds(bounds);
+      } catch (e) {
+        if (sampleReqRef.current === reqId && (e as { name?: string })?.name !== "AbortError") setSampleError(true);
+      } finally {
+        if (sampleReqRef.current === reqId) setSampling(false);
+      }
+    };
+  }, [overlay]);
+
+  /* ---- react to active overlay ---- */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (ready) {
+      RADAR_BUFFERS.forEach(
+        (b) => map.getLayer(`radar-l-${b}`) && map.setLayoutProperty(`radar-l-${b}`, "visibility", "none"),
+      );
+    }
+    if (overlay !== "precip" && overlay !== "none") sampleRef.current();
+    else {
+      // Leaving a field overlay clears its sampled grid so the canvas blanks.
+      setPoints([]);
+    }
+  }, [overlay, ready]);
+
+  /* ---- active radar frame (double-buffered cross-fade) ---- */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || overlay !== "precip" || !rv) return;
+    const f = rv.radar[frame];
+    const backIdx = (radarFrontRef.current ^ 1) as 0 | 1;
+    const backB = RADAR_BUFFERS[backIdx];
+    const frontB = RADAR_BUFFERS[radarFrontRef.current];
+    const backLayer = `radar-l-${backB}`;
+    const frontLayer = `radar-l-${frontB}`;
+    if (!f || !map.getLayer(backLayer) || !map.getLayer(frontLayer)) return;
+    if (radarFrameRef.current[backIdx] !== frame) {
+      const src = map.getSource(`radar-${backB}`) as { setTiles?: (t: string[]) => void } | undefined;
+      src?.setTiles?.([radarTileUrl(rv.host, f.path)]);
+      radarFrameRef.current[backIdx] = frame;
+    }
+    map.setLayoutProperty(backLayer, "visibility", "visible");
+    map.setPaintProperty(backLayer, "raster-opacity", PRECIP_OPACITY);
+    map.setPaintProperty(frontLayer, "raster-opacity", 0);
+    radarFrontRef.current = backIdx;
+  }, [frame, overlay, ready, rv]);
+
+  /* ---- animation loop ---- */
+  useEffect(() => {
+    if (!playing || overlay !== "precip" || !rv || rv.radar.length === 0) return;
+    if (prefersReducedMotion()) return;
+    let id: ReturnType<typeof setInterval> | undefined;
+    const tick = () => setFrame((f) => (f + 1) % rv.radar.length);
+    const run = () => {
+      if (id || (typeof document !== "undefined" && document.hidden)) return;
+      id = setInterval(tick, 900);
+    };
+    const stop = () => {
+      if (id) clearInterval(id);
+      id = undefined;
+    };
+    const onVis = () => (document.hidden ? stop() : run());
+    run();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [playing, overlay, rv]);
+
+  /* ---- city pills data refresh ---- */
+  refreshRef.current = async () => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    if (!showCities) {
+      setCityMarks([]);
+      setGrid([]);
+      setCenterNow(null);
+      return;
+    }
+    const reqId = ++cityReqRef.current;
+    cityCtrlRef.current?.abort();
+    const ctrl = new AbortController();
+    cityCtrlRef.current = ctrl;
+    setCitiesLoading(true);
+    try {
+      const b = map.getBounds();
+      const z = map.getZoom();
+      const c0 = map.getCenter();
+      const w = b.getWest();
+      const e = b.getEast();
+      const s = b.getSouth();
+      const n = b.getNorth();
+      const floor = popFloor(z);
+      const inView = WORLD_CITIES.filter((c) => c.pop >= floor && c.lon >= w && c.lon <= e && c.lat >= s && c.lat <= n)
+        .sort((a, c) => c.pop - a.pop)
+        .slice(0, pillCap(z));
+      const lats = [c0.lat, ...inView.map((c) => c.lat)];
+      const lons = [c0.lng, ...inView.map((c) => c.lon)];
+      const cw = await getCurrentForCoords(lats, lons, ctrl.signal);
+      if (cityReqRef.current !== reqId) return;
+      const marks = inView
+        .map((c, i) => ({ key: `${c.name}|${c.countryCode}|${c.lat},${c.lon}`, city: c, w: cw[i + 1] }))
+        .filter((mk): mk is CityMark => !!mk.w);
+      setCenterNow(cw[0] ?? null);
+      setCityMarks(marks);
+
+      let nearest: string | null = null;
+      let best = Infinity;
+      for (const mk of marks) {
+        const d = (mk.city.lon - c0.lng) ** 2 + (mk.city.lat - c0.lat) ** 2;
+        if (d < best) {
+          best = d;
+          nearest = mk.city.name;
+        }
+      }
+      setCenterName(nearest);
+
+      // Close-in surroundings that ADD information (drop ones matching a city pill).
+      if (z >= 10) {
+        const g = await getGridSample(s, n, w, e, 6, ctrl.signal);
+        if (cityReqRef.current !== reqId) return;
+        const centerT = cw[0] ? Math.round(cw[0].temperature) : null;
+        const cityPx = marks.map((mk) => ({ p: map.project([mk.city.lon, mk.city.lat]), t: Math.round(mk.w.temperature) }));
+        const keptPx: { x: number; y: number; t: number }[] = [];
+        const kept: GridPoint[] = [];
+        for (const gp of g) {
+          const tp = Math.round(gp.temperature);
+          if (centerT !== null && tp === centerT) continue;
+          const px = map.project([gp.lon, gp.lat]);
+          if (cityPx.some((a) => Math.hypot(a.p.x - px.x, a.p.y - px.y) < 56)) continue;
+          if (cityPx.some((a) => a.t === tp && Math.hypot(a.p.x - px.x, a.p.y - px.y) < 120)) continue;
+          if (keptPx.some((k) => k.t === tp && Math.hypot(k.x - px.x, k.y - px.y) < 96)) continue;
+          kept.push(gp);
+          keptPx.push({ x: px.x, y: px.y, t: tp });
+        }
+        setGrid(kept);
+      } else {
+        setGrid([]);
+      }
+    } catch {
+      /* aborted or failed */
+    } finally {
+      if (cityReqRef.current === reqId) setCitiesLoading(false);
+    }
+  };
+
+  /* ---- first load + re-fetch when cities toggle / ready changes ---- */
+  useEffect(() => {
+    if (!ready) return;
+    refreshRef.current();
+  }, [ready, showCities]);
+
+  /* ---- reposition pills whenever the set changes ---- */
+  useEffect(() => {
+    repositionRef.current();
+    const id = requestAnimationFrame(() => repositionRef.current());
+    return () => cancelAnimationFrame(id);
+  }, [cityMarks, grid]);
+
+  const onLocate = async () => {
+    const p = await locate();
+    if (p) {
+      pendingZoomRef.current = 12;
+      setPlace(p);
+    }
+  };
+
+  const closeInspect = () => {
+    inspectCtrlRef.current?.abort();
+    inspectReqRef.current++;
+    inspectMarkerRef.current?.remove();
+    inspectMarkerRef.current = null;
+    setInspect(null);
+  };
+
+  const retryLoad = () => {
+    if (rvError) {
+      setRvError(false);
+      setRvReload((n) => n + 1);
+    }
+    if (sampleError) {
+      setSampleError(false);
+      sampleRef.current();
+    }
+  };
+
+  const setMarkerRef =
+    (key: string, lng: number, lat: number, w: number, h: number, prio: number) =>
+    (el: HTMLDivElement | null) => {
+      if (el) markerRefs.current.set(key, { el, lng, lat, w, h, prio });
+      else markerRefs.current.delete(key);
+    };
+
+  /* ---- derived labels / legend / briefing ---- */
+  const fmtClock = (unix: number) =>
+    new Date(unix * 1000).toLocaleTimeString(tag, { hour: "numeric", minute: "2-digit" });
+  const spd = units === "imperial" ? "mph" : "km/h";
+  const spdU = spd;
+  const tempU = units === "imperial" ? "°F" : "°C";
+
+  const activeFrame = rv?.radar[frame];
+  const frameTime = activeFrame ? fmtClock(activeFrame.time) : "";
+  const spanStart = rv?.radar.length ? fmtClock(rv.radar[0].time) : "";
+  const spanEnd = rv?.radar.length ? fmtClock(rv.radar[rv.radar.length - 1].time) : "";
+
+  const activeOverlayLabel = t(OVERLAYS.find((o) => o.key === overlay)?.labelKey ?? "map.overlayNone");
+  const activeBasemapLabel = t(BASEMAPS[basemap].labelKey);
+  const zoomLabel = `${t("map.zoomLevel")} ${fmtNum(Math.round(zoom), tag)}`;
+  const mapLabel = `${t("nav.map")} — ${place.name} — ${activeBasemapLabel} — ${activeOverlayLabel} — ${zoomLabel}`;
+
+  const legendFor = {
+    precip: { title: t("map.legPrecip"), unit: "mm/h", stops: ["#3fb6ff", "#39e0d0", "#7ee06a", "#ffd24c", "#ff5d6c", "#b69cff"], ticks: [0.2, 1, 5, 25].map((v) => fmtNum(v, tag, { maximumFractionDigits: 1 })) },
+    clouds: { title: t("map.legClouds"), unit: "%", stops: ["#0b1020", "#3a4a6a", "#8aa0c0", "#e2ecff"], ticks: [0, 50, 100].map((v) => fmtNum(v, tag)) },
+    temp: { title: t("map.layerTemp"), unit: tempU, stops: ["#7c5cff", "#3fb6ff", "#7ee06a", "#ffd24c", "#ff5d6c"], ticks: [-15, 3, 20, 38].map((c) => fmtTemp(c, units, true, tag)) },
+    wind: { title: t("map.legWind"), unit: spdU, stops: ["#78beff", "#78e6c8", "#ffd24c", "#ff5d6c"], ticks: [0, 20, 40, 60].map((k) => fmtSpeed(k, units, tag)) },
+  };
+
+  const vp = points.length
+    ? {
+        tMin: Math.min(...points.map((p) => p.temperature)),
+        tMax: Math.max(...points.map((p) => p.temperature)),
+        wMax: Math.max(...points.map((p) => p.windSpeed)),
+        cloud: Math.round(points.reduce((a, p) => a + p.cloudCover, 0) / points.length),
+      }
+    : null;
+
+  const fieldLayer: "clouds" | "temp" | "wind" | "precip" =
+    overlay === "clouds" || overlay === "temp" || overlay === "wind" ? overlay : "precip";
+
+  return (
+    <div className="relative h-[80vh] min-h-[600px] overflow-hidden rounded-3xl glass-strong">
+      <CardEdge variant="ring" />
+      <div ref={containerRef} role="img" aria-label={mapLabel} className="h-full w-full" />
+
+      <div className="sr-only" aria-live="polite">
+        {place.name} · {activeBasemapLabel} · {activeOverlayLabel} · {zoomLabel}
+      </div>
+
+      {/* Animated weather field overlay (temp / clouds / wind) */}
+      <WeatherCanvas map={mapInstance} layer={fieldLayer} points={points} gridN={GRID_N} bounds={sampleBounds} opacity={opacity} />
+
+      {/* Ambient weather animation for the focused area — only in the calm
+          "cities" mode (overlay none), so it never competes with radar/fields. */}
+      {ready && showCities && overlay === "none" && centerNow && (
+        <MapWeatherFx kind={weatherKind(centerNow.weatherCode)} isDay={centerNow.isDay} />
+      )}
+
+      {/* Grid surroundings (close-in temps that differ from the city centre) */}
+      {showCities && (
+        <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
+          {grid.map((p, i) => (
+            <div key={`g${i}`} ref={setMarkerRef(`g${i}`, p.lon, p.lat, 46, 18, 0)} className="absolute left-0 top-0 will-change-transform">
+              <div className="flex items-center gap-0.5 rounded-full bg-bg-soft/80 px-1.5 py-0.5 ring-1 ring-white/15">
+                <WeatherIcon code={p.weatherCode} className="size-3 text-ink-soft" />
+                <span className="text-[10px] font-semibold tnum text-ink">{fmtTemp(p.temperature, units, true, tag)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* City pills */}
+      {showCities && (
+        <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden">
+          {cityMarks.map((m) => (
+            <div
+              key={m.key}
+              ref={setMarkerRef(m.key, m.city.lon, m.city.lat, 64 + Math.min(m.city.name.length, 12) * 6.4, 26, m.city.pop)}
+              className="absolute left-0 top-0 will-change-transform"
+            >
+              <span
+                className="absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white"
+                style={{ boxShadow: "0 0 0 2px rgba(11,18,32,0.85), 0 0 6px rgba(0,0,0,0.55)" }}
+              />
+              <div className="-translate-y-[calc(50%+9px)]">
+                <motion.div
+                  initial={{ scale: 0.5, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 26 }}
+                  className="flex items-center gap-1.5 rounded-full bg-bg-soft/90 px-2 py-1 shadow-lg outline outline-1 -outline-offset-1 outline-black/25 ring-1 ring-white/15 backdrop-blur"
+                  title={localizedCondition(m.w.weatherCode, code)}
+                >
+                  <AnimatedWeatherIcon code={m.w.weatherCode} isDay={m.w.isDay} temp={m.w.temperature} label={localizedCondition(m.w.weatherCode, code)} className="size-5 shrink-0" />
+                  <span className="text-sm font-bold tnum text-ink">{fmtTemp(m.w.temperature, units, true, tag)}</span>
+                  <span className="max-w-[120px] truncate text-xs font-medium text-ink-soft">{localizedCity(m.city.name, code)}</span>
+                </motion.div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Failure toast */}
+      {(rvError || sampleError) && (
+        <div role="alert" className="pointer-events-auto absolute bottom-24 left-1/2 z-30 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 text-sm shadow-xl">
+          <span className="text-ink-soft">{t("map.unavailable")}</span>
+          <button onClick={retryLoad} className="shrink-0 rounded-lg bg-brand/20 px-2.5 py-1 text-xs font-semibold text-brand transition hover:bg-brand/30">
+            {t("map.retry")}
+          </button>
+        </div>
+      )}
+
+      {/* Point inspector */}
+      {inspect && (
+        <div className="pointer-events-auto absolute left-1/2 top-20 z-20 flex max-w-[min(88vw,420px)] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 shadow-xl sm:top-4">
+          {inspect.brief ? (
+            <>
+              <AnimatedWeatherIcon code={inspect.brief.weatherCode} isDay={inspect.brief.isDay} label={localizedCondition(inspect.brief.weatherCode, code)} className="size-9 shrink-0" />
+              <div className="min-w-0">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-xl font-semibold text-ink">{fmtTemp(inspect.brief.temperature, units, true, tag)}</span>
+                  <span className="truncate text-xs text-ink-soft">{localizedCondition(inspect.brief.weatherCode, code)}</span>
+                </div>
+                <div className="text-[11px] tnum text-ink-dim">
+                  {fmtSpeed(inspect.brief.windSpeed, units, tag)} {spd} · {fmtNum(inspect.brief.precipProbMax, tag)}% · {inspect.lat.toFixed(2)}, {inspect.lon.toFixed(2)}
+                </div>
+              </div>
+            </>
+          ) : inspect.failed ? (
+            <span className="px-2 text-sm text-ink-soft">— {t("map.unavailable")}</span>
+          ) : (
+            <span className="px-2 text-sm text-ink-soft">…</span>
+          )}
+          <button onClick={closeInspect} aria-label={t("act.close")} className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg bg-white/5 text-ink-dim transition hover:bg-white/10 hover:text-ink active:scale-95">
+            <X className="size-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Overlay switcher (top-left) */}
+      <div className="pointer-events-auto absolute start-4 top-4 z-10 flex flex-col gap-1 rounded-2xl glass-strong p-1.5">
+        {OVERLAYS.map((o) => (
+          <button
+            key={o.key}
+            onClick={() => setOverlay(o.key)}
+            title={t(o.labelKey)}
+            aria-label={t(o.labelKey)}
+            aria-pressed={overlay === o.key}
+            className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition ${
+              overlay === o.key ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
+            }`}
+          >
+            <o.icon className="size-4" />
+            <span className="hidden sm:inline">{t(o.labelKey)}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Legend (top-right) — only for weather overlays */}
+      {overlay !== "none" && (
+        <div className="absolute end-4 top-4 z-10 rounded-2xl glass px-3 py-2 text-xs text-ink-soft">
+          {overlay === "precip" && <Legend {...legendFor.precip} anchors={[t("map.scLight"), t("map.scHeavy")]} />}
+          {overlay === "clouds" && <Legend {...legendFor.clouds} />}
+          {overlay === "temp" && <Legend {...legendFor.temp} />}
+          {overlay === "wind" && <Legend {...legendFor.wind} />}
+          {sampling && <div className="mt-1 text-brand">{t("map.sampling")}</div>}
+        </div>
+      )}
+
+      {/* Focused-area "now" panel (cities mode) */}
+      {showCities && centerNow && (
+        <div className="pointer-events-none absolute start-4 top-1/2 z-10 flex -translate-y-1/2 items-center gap-2.5 rounded-2xl glass px-3 py-2 sm:start-auto sm:end-20 sm:top-4 sm:translate-y-0">
+          <AnimatedWeatherIcon code={centerNow.weatherCode} isDay={centerNow.isDay} temp={centerNow.temperature} label={localizedCondition(centerNow.weatherCode, code)} className="size-8 shrink-0" />
+          <div className="leading-tight">
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-lg font-bold tnum text-ink">{fmtTemp(centerNow.temperature, units, true, tag)}</span>
+              <span className="max-w-[150px] truncate text-sm font-medium text-ink-soft">{centerName ? localizedCity(centerName, code) : t("cities.nowCenter")}</span>
+            </div>
+            <div className="text-[11px] text-ink-dim">{localizedCondition(centerNow.weatherCode, code)}</div>
+          </div>
+          {citiesLoading && <Loader2 className="size-3.5 shrink-0 animate-spin text-brand" />}
+        </div>
+      )}
+
+      {/* Viewport briefing (field overlays, large screens) */}
+      {vp && (
+        <div className="pointer-events-none absolute left-1/2 top-4 z-10 hidden -translate-x-1/2 items-center gap-3 rounded-2xl glass px-3.5 py-2 text-xs lg:flex">
+          <span className="flex items-center gap-1.5">
+            <Thermometer className="size-3.5 text-warn" aria-hidden="true" />
+            <span className="tnum font-semibold text-ink">{fmtTemp(vp.tMin, units, true, tag)}–{fmtTemp(vp.tMax, units, true, tag)}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <WindIcon className="size-3.5 text-brand" aria-hidden="true" />
+            <span className="tnum font-semibold text-ink">{fmtSpeed(vp.wMax, units, tag)} {spdU}</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Cloudy className="size-3.5 text-ink-soft" aria-hidden="true" />
+            <span className="tnum font-semibold text-ink">{fmtNum(vp.cloud, tag)}%</span>
+          </span>
+        </div>
+      )}
+
+      {/* Navigation cluster (right) — zoom + cities toggle + locate */}
+      <div className="pointer-events-auto absolute end-4 bottom-24 z-10 flex flex-col gap-1 rounded-2xl glass p-1">
+        <button onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t("map.zoomIn")} title={t("map.zoomIn")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95">
+          <Plus className="size-5" />
+        </button>
+        <button onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t("map.zoomOut")} title={t("map.zoomOut")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95">
+          <Minus className="size-5" />
+        </button>
+        <div className="mx-auto my-0.5 h-px w-5 bg-white/10" />
+        <button
+          onClick={() => setShowCities((v) => !v)}
+          aria-label={t("map.toggleCities")}
+          aria-pressed={showCities}
+          title={t("map.toggleCities")}
+          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${showCities ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"}`}
+        >
+          <MapPinnedIcon />
+        </button>
+        <button
+          onClick={onLocate}
+          disabled={geoStatus === "locating"}
+          aria-label={t("map.myLocation")}
+          title={
+            geoStatus === "denied" ? t("map.locateDenied") : geoStatus === "unavailable" ? t("map.locateUnavailable") : geoStatus === "locating" ? t("map.locating") : t("map.myLocation")
+          }
+          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${geoStatus === "denied" || geoStatus === "unavailable" ? "text-rose-300/80" : "text-ink-soft hover:bg-white/5 hover:text-ink"}`}
+        >
+          {geoStatus === "locating" ? <Loader2 className="size-5 animate-spin text-brand" /> : <LocateFixed className="size-5" />}
+        </button>
+      </div>
+
+      {/* Radar timeline (precip) — sits ABOVE the basemap swatch row */}
+      {overlay === "precip" && rv && rv.radar.length > 0 && (
+        <div className="absolute inset-x-4 bottom-[4.75rem] z-10 flex items-center gap-3 rounded-2xl glass-strong px-3 py-2.5">
+          <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} title={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand active:scale-95">
+            {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+          </button>
+          <div className="min-w-0 flex-1">
+            <input
+              type="range"
+              min={0}
+              max={rv.radar.length - 1}
+              value={frame}
+              onChange={(e) => { setPlaying(false); setFrame(Number(e.target.value)); }}
+              aria-label={t("map.radarTime")}
+              aria-valuetext={frameTime}
+              className="w-full rounded-full accent-brand outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+            />
+            <div className="mt-1 flex items-center justify-between text-[10px] tnum text-ink-dim">
+              <span>{spanStart}</span>
+              <span>{spanEnd}</span>
+            </div>
+          </div>
+          <span className={`shrink-0 rounded-lg px-2 py-1 font-mono text-xs ${activeFrame?.kind === "nowcast" ? "bg-accent/20 text-accent" : "bg-white/8 text-ink-soft"}`}>
+            {activeFrame?.kind === "nowcast" ? "+" : ""}{frameTime}
+          </span>
+        </div>
+      )}
+
+      {/* Basemap style swatch row (bottom) — many great styles, live z3 thumbnails */}
+      <div className="pointer-events-auto absolute inset-x-3 bottom-3 z-10">
+        <div
+          role="radiogroup"
+          aria-label={t("map.basemap")}
+          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl glass-strong p-1.5"
+        >
+          {BASEMAP_LIST.map((bm) => (
+            <button
+              key={bm.key}
+              onClick={() => setBasemap(bm.key)}
+              role="radio"
+              aria-checked={basemap === bm.key}
+              aria-label={t(bm.labelKey)}
+              title={t(bm.labelKey)}
+              className={`group relative flex shrink-0 flex-col items-center gap-1 rounded-xl p-1 transition ${basemap === bm.key ? "bg-brand/20" : "hover:bg-white/5"}`}
+            >
+              <span
+                className={`block size-9 overflow-hidden rounded-lg bg-cover bg-center ring-1 transition ${basemap === bm.key ? "ring-2 ring-brand" : "ring-white/15 group-hover:ring-white/30"}`}
+                style={{ backgroundImage: `url("${swatchTile(bm.key)}")`, backgroundColor: bm.bg }}
+                aria-hidden="true"
+              />
+              <span className={`max-w-[64px] truncate text-[10px] font-medium ${basemap === bm.key ? "text-brand" : "text-ink-dim"}`}>{t(bm.labelKey)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Inline city-pin toggle icon (avoids importing the lucide MapPinned twice). */
+function MapPinnedIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
+      <path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0Z" />
+      <circle cx="12" cy="8" r="2" />
+      <path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712" />
+    </svg>
+  );
+}
+
+function Legend({ title, stops, ticks, unit, anchors }: { title: string; stops: string[]; ticks: string[]; unit?: string; anchors?: [string, string] }) {
+  return (
+    <div>
+      <div className="mb-1 flex items-baseline justify-between gap-3">
+        <span className="font-semibold text-ink">{title}</span>
+        {unit && <span className="text-[10px] font-medium text-ink-dim">{unit}</span>}
+      </div>
+      <div className="h-2 w-36 rounded-full" style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }} />
+      <div className="mt-0.5 flex w-36 justify-between tnum text-[10px] text-ink-dim">
+        {ticks.map((tk, i) => (
+          <span key={i}>{tk}</span>
+        ))}
+      </div>
+      {anchors && (
+        <div className="mt-0.5 flex w-36 justify-between text-[10px] font-medium text-ink-dim/70">
+          <span>{anchors[0]}</span>
+          <span>{anchors[1]}</span>
+        </div>
+      )}
+    </div>
+  );
+}
