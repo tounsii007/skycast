@@ -24,12 +24,15 @@ export function StatsChart() {
   const [tab, setTab] = useState<Tab>("temp");
   const reduce = useReducedMotion();
 
-  // Draw-in props for the trend lines (a left-to-right reveal via framer's
-  // pathLength). Each tab's line mounts fresh when selected, so it re-draws.
-  // Empty under reduced motion → the line renders statically.
+  // Reveal props for the trend lines. A simple opacity fade — NOT a pathLength
+  // draw-in: framer's pathLength sets strokeDasharray, which is incompatible with
+  // `vectorEffect="non-scaling-stroke"` + `preserveAspectRatio="none"` (the dash
+  // units get mis-measured under the non-uniform scale, leaving the line drawn
+  // only partway — the curve looked "cut off" mid-chart). Opacity always renders
+  // the complete path. Empty under reduced motion → the line renders statically.
   const draw = reduce
     ? {}
-    : { initial: { pathLength: 0 }, animate: { pathLength: 1 }, transition: { duration: 0.9, ease: EASE } };
+    : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.6, ease: EASE } };
 
   const days = forecast?.daily;
 
