@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/flag.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/map_weather_fx.dart';
@@ -14,6 +17,9 @@ import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../../shell/nav_provider.dart';
 import '../data/world_cities.dart';
+
+/// Below this zoom the map labels switch from cities to countries (web COUNTRY_ZOOM).
+const _countryZoom = 5.2;
 
 class _CityMark {
   final City city;
@@ -38,6 +44,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   final _map = MapController();
   int _style = 0;
   List<_CityMark> _marks = [];
+  ui.Image? _field;
+  LatLngBounds? _fieldBounds;
+  double _zoom = 5;
   ({LatLng pt, CurrentBrief brief})? _tap;
   Timer? _debounce;
   int _seq = 0;
@@ -58,7 +67,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     final cap = z >= 8 ? 48 : 36;
     final sel = visible.take(cap).toList();
     if (sel.isEmpty) {
-      if (mounted && seq == _seq) setState(() => _marks = []);
+      if (mounted && seq == _seq) setState(() { _marks = []; _field = null; _zoom = z; });
       return;
     }
     try {
@@ -69,8 +78,52 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
         final br = i < briefs.length ? briefs[i] : null;
         if (br != null) marks.add(_CityMark(sel[i], br));
       }
-      setState(() => _marks = marks);
+      final field = await _buildField(marks, b);
+      if (!mounted || seq != _seq) return;
+      setState(() {
+        _marks = marks;
+        _field = field;
+        _fieldBounds = b;
+        _zoom = z;
+      });
     } catch (_) {}
+  }
+
+  // Smooth IDW temperature raster (low-res image, upscaled by the GPU) over the
+  // visible bounds — the "modern temperature field" the web cities map renders.
+  Future<ui.Image?> _buildField(List<_CityMark> marks, LatLngBounds b) async {
+    if (marks.length < 3) return null;
+    final pts = [for (final m in marks) (lat: m.city.lat, lon: m.city.lon, t: m.brief.temperature)];
+    const gw = 72, gh = 72;
+    final px = Uint8List(gw * gh * 4);
+    for (var y = 0; y < gh; y++) {
+      final lat = b.north + (b.south - b.north) * (y / (gh - 1));
+      for (var x = 0; x < gw; x++) {
+        final lon = b.west + (b.east - b.west) * (x / (gw - 1));
+        final col = broadcastTempColor(_idwField(pts, lat, lon));
+        final i = (y * gw + x) * 4;
+        px[i] = (col.r * 255).round();
+        px[i + 1] = (col.g * 255).round();
+        px[i + 2] = (col.b * 255).round();
+        px[i + 3] = 150; // ~0.59 alpha — see-through over the basemap
+      }
+    }
+    final c = Completer<ui.Image>();
+    ui.decodeImageFromPixels(px, gw, gh, ui.PixelFormat.rgba8888, c.complete);
+    return c.future;
+  }
+
+  static double _idwField(List<({double lat, double lon, double t})> pts, double lat, double lon) {
+    var ws = 0.0, ts = 0.0;
+    for (final p in pts) {
+      final dla = p.lat - lat, dlo = p.lon - lon;
+      final d2 = dla * dla + dlo * dlo;
+      if (d2 < 1e-6) return p.t;
+      final w = 1 / d2;
+      ws += w;
+      ts += w * p.t;
+    }
+    return ws > 0 ? ts / ws : 0;
   }
 
   void _scheduleRefresh() {
@@ -86,6 +139,19 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     } catch (_) {}
   }
 
+  void _select(City c) {
+    ref.read(selectedPlaceProvider.notifier).select(GeoPlace(
+          id: (c.lat * 1000 + c.lon).round(),
+          name: c.name,
+          latitude: c.lat,
+          longitude: c.lon,
+          country: c.cc,
+          countryCode: c.cc,
+          timezone: 'auto',
+        ));
+    ref.read(navIndexProvider.notifier).set(0);
+  }
+
   @override
   void dispose() {
     _debounce?.cancel();
@@ -99,6 +165,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     final place = ref.watch(selectedPlaceProvider);
     final citiesAsync = ref.watch(worldCitiesProvider);
     final fc = ref.watch(forecastProvider).asData?.value;
+    final showCountries = _zoom < _countryZoom;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -130,17 +197,11 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                   retinaMode: _style != 2,
                   userAgentPackageName: 'com.skycast.skycast_mobile',
                 ),
+                if (_field != null && _fieldBounds != null)
+                  _FieldLayer(_field!, _fieldBounds!),
                 if (fc != null)
                   MapWeatherFx(kind: weatherKind(fc.current.weatherCode), isDay: fc.current.isDay),
-                MarkerLayer(markers: [
-                  for (final m in _marks)
-                    Marker(
-                      point: LatLng(m.city.lat, m.city.lon),
-                      width: 92,
-                      height: 30,
-                      child: _pill(m, units),
-                    ),
-                ]),
+                MarkerLayer(markers: showCountries ? _countryMarkers(units) : _cityMarkers(units)),
               ],
             ),
 
@@ -193,21 +254,28 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     );
   }
 
+  List<Marker> _cityMarkers(UnitSystem units) => [
+        for (final m in _marks)
+          Marker(point: LatLng(m.city.lat, m.city.lon), width: 92, height: 30, child: _pill(m, units)),
+      ];
+
+  // Zoomed out: one label per country (its largest visible city), flag + temp.
+  List<Marker> _countryMarkers(UnitSystem units) {
+    final byCc = <String, _CityMark>{};
+    for (final m in _marks) {
+      final ex = byCc[m.city.cc];
+      if (ex == null || m.city.pop > ex.city.pop) byCc[m.city.cc] = m;
+    }
+    return [
+      for (final m in byCc.values)
+        Marker(point: LatLng(m.city.lat, m.city.lon), width: 78, height: 30, child: _countryPill(m, units)),
+    ];
+  }
+
   Widget _pill(_CityMark m, UnitSystem units) {
     final accent = kindAccent(weatherKind(m.brief.weatherCode), isDay: m.brief.isDay);
     return GestureDetector(
-      onTap: () {
-        ref.read(selectedPlaceProvider.notifier).select(GeoPlace(
-              id: (m.city.lat * 1000 + m.city.lon).round(),
-              name: m.city.name,
-              latitude: m.city.lat,
-              longitude: m.city.lon,
-              country: m.city.cc,
-              countryCode: m.city.cc,
-              timezone: 'auto',
-            ));
-        ref.read(navIndexProvider.notifier).set(0);
-      },
+      onTap: () => _select(m.city),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
         decoration: BoxDecoration(
@@ -223,6 +291,28 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
             Text(fmtTemp(m.brief.temperature, units), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(width: 4),
             Flexible(child: Text(m.city.name, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, color: AppColors.inkSoft))),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _countryPill(_CityMark m, UnitSystem units) {
+    return GestureDetector(
+      onTap: () => _select(m.city),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+        decoration: BoxDecoration(
+          color: AppColors.surface.withValues(alpha: 0.92),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.borderStrong),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(flagEmoji(m.city.cc), style: const TextStyle(fontSize: 15)),
+            const SizedBox(width: 4),
+            Text(fmtTemp(m.brief.temperature, units), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.ink)),
           ],
         ),
       ),
@@ -273,4 +363,36 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
           child: Icon(icon, size: 19, color: AppColors.inkSoft),
         ),
       );
+}
+
+/// Draws the cached temperature-field image, reprojected to the live map camera.
+class _FieldLayer extends StatelessWidget {
+  final ui.Image image;
+  final LatLngBounds bounds;
+  const _FieldLayer(this.image, this.bounds);
+
+  @override
+  Widget build(BuildContext context) {
+    final cam = MapCamera.of(context);
+    final nw = cam.latLngToScreenOffset(LatLng(bounds.north, bounds.west));
+    final se = cam.latLngToScreenOffset(LatLng(bounds.south, bounds.east));
+    return IgnorePointer(
+      child: CustomPaint(size: Size.infinite, painter: _FieldPainter(image, Rect.fromPoints(nw, se))),
+    );
+  }
+}
+
+class _FieldPainter extends CustomPainter {
+  final ui.Image image;
+  final Rect dst;
+  _FieldPainter(this.image, this.dst);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final src = Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());
+    canvas.drawImageRect(image, src, dst, Paint()..filterQuality = FilterQuality.high);
+  }
+
+  @override
+  bool shouldRepaint(_FieldPainter old) => old.image != image || old.dst != dst;
 }
