@@ -12,9 +12,7 @@ import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { useLocale } from "@/lib/i18n";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
-import { Flag } from "@/components/ui/Flag";
 import { WindStreaks } from "./WindStreaks";
-import type { OutlookDay } from "./OutlookStrip";
 
 interface Props {
   shape: CountryShape;
@@ -28,7 +26,6 @@ interface Props {
   selectedDay: number;
   units: UnitSystem;
   cc: string;
-  headerDay: OutlookDay | null;
 }
 
 /** Shared inverse-distance-weighted interpolation in PIXEL space — identical
@@ -52,8 +49,8 @@ function idwAt(cx: number, cy: number, pts: { x: number; y: number; t: number }[
 /**
  * The broadcast-style panel: a country silhouette filled with a temperature
  * heatmap (clipped canvas raster) for the selected day, an outline glow,
- * animated wind streaks, a temperature legend, a focal header, and animated city
- * pills with a wind arrow. Everything is positioned through ONE shared projector
+ * animated wind streaks, a temperature legend, and animated city pills with a
+ * wind arrow. Everything is positioned through ONE shared projector
  * built from the country's mainland frame, so silhouette + heatmap + streaks +
  * pills line up exactly.
  */
@@ -67,7 +64,6 @@ export function CountryMap({
   selectedDay,
   units,
   cc,
-  headerDay,
 }: Props) {
   const { code, t, tag } = useLocale();
   // Gate the framer-motion pill springs on reduced-motion. The global CSS
@@ -296,13 +292,6 @@ export function CountryMap({
     if (!projector) return { list: [], hotI: -1, coldI: -1 };
     const out: { city: City; now: PointNow; x: number; y: number; wind: GridPoint | null; flipDown: boolean }[] = [];
     const boxes: { x: number; y: number }[] = [];
-    // Reserve the focal header card's footprint (top-right) so pills never land
-    // UNDER it; pills that sit just below it instead flip their label downward
-    // (see flipDown). headerW tracks the card's real-ish width across breakpoints.
-    const headerW = Math.min(360, w * 0.66);
-    for (let by = 26; by <= 58; by += 32) {
-      for (let bx = w - 28; bx > w - headerW; bx -= 92) boxes.push({ x: bx, y: by });
-    }
     // Iterate in a partially-ROTATED order: the first PIN cities (the largest,
     // listed first) always lead so the big anchors stay put, while the rest
     // rotate each tick so crowded regions cycle through different smaller cities.
@@ -333,9 +322,8 @@ export function CountryMap({
         }
       }
       // Flip the label BELOW the pin when it would otherwise clip the panel top
-      // edge, or when it sits under/near the header card (top-right) and would
-      // float up into it. General across every country.
-      const flipDown = y < 52 || (x > w - headerW && y < 104);
+      // edge (the capsule floats above the pin). General across every country.
+      const flipDown = y < 52;
       out.push({ city, now, x, y, wind, flipDown });
     }
     // Hottest / coldest among the PLACED pills (so badges land on visible cities).
@@ -499,26 +487,6 @@ export function CountryMap({
         <span data-chip className="size-3 rounded-full" />
         <span data-temp className="font-bold tnum text-ink" />
         <span data-name className="text-ink-soft" />
-      </div>
-
-      {/* Focal glass header — broadcast lower-third: Flag + name + day range */}
-      <div className="pointer-events-none absolute right-3 top-3 z-[4] flex items-center gap-2.5 rounded-2xl glass-strong px-3.5 py-2 shadow-lg">
-        <Flag code={cc} className="text-xl" />
-        <span className="text-sm font-semibold text-ink">{localizedCountry(cc, code, cc)}</span>
-        {headerDay && (
-          <>
-            <span className="text-sm font-bold tnum text-ink-soft">
-              {fmtTemp(headerDay.tempMin, units, true, tag)}–{fmtTemp(headerDay.tempMax, units, true, tag)}
-            </span>
-            {/* Second dimension beyond temperature: the day's dominant condition,
-                so the broadcast header reads temp AND sky, not temp alone. */}
-            <span className="h-4 w-px shrink-0 rounded-full bg-white/15" aria-hidden="true" />
-            <span className="flex items-center gap-1.5">
-              <AnimatedWeatherIcon code={headerDay.weatherCode} isDay temp={headerDay.tempMax} label={localizedCondition(headerDay.weatherCode, code)} className="size-6 shrink-0" />
-              <span className="hidden text-sm font-medium text-ink-soft sm:inline">{localizedCondition(headerDay.weatherCode, code)}</span>
-            </span>
-          </>
-        )}
       </div>
 
       {/* Temperature legend */}

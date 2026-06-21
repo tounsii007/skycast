@@ -21,6 +21,7 @@ import type { City } from "@/lib/world-cities";
 import { CountryPicker } from "./CountryPicker";
 import { DaySelector } from "./DaySelector";
 import { OutlookStrip, type OutlookDay } from "./OutlookStrip";
+import { OutlookSummary } from "./OutlookSummary";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { CardEdge } from "@/components/ui/CardEdge";
@@ -235,7 +236,13 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <CountryPicker value={cc} onChange={selectCountry} />
+        <div className="flex flex-wrap items-center gap-2.5">
+          <CountryPicker value={cc} onChange={selectCountry} />
+          {/* The day's national range + condition sits next to the picker (was an
+              overlay card in the map's corner) — off the canvas frees it for more
+              city labels, and no extra row is added. */}
+          <OutlookSummary day={outlook[selectedDay] ?? null} units={units} />
+        </div>
         <DaySelector value={selectedDay} onChange={selectDay} disabled={!hasData} />
       </div>
 
@@ -258,7 +265,6 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
             selectedDay={selectedDay}
             units={units}
             cc={cc}
-            headerDay={outlook[selectedDay] ?? null}
           />
         ) : loading ? (
           <Skeleton className="absolute inset-0 rounded-3xl" />
