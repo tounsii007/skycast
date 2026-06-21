@@ -74,6 +74,10 @@ class ProScreen extends ConsumerWidget {
                 _vpd(context, p),
                 _gap(),
                 _fog(context, p, u),
+                if (p.waveHeight != null && p.waveHeight! > 0) ...[
+                  _gap(),
+                  _marine(context, p, u),
+                ],
               ].animate(interval: 50.ms).fadeIn(duration: 280.ms).slideY(begin: 0.06, curve: Curves.easeOutCubic),
             );
           },
@@ -427,6 +431,26 @@ class ProScreen extends ConsumerWidget {
           ]),
           const SizedBox(height: 10),
           Sparkline(values: p.fogSeries, color: band.color, zeroBaseline: true),
+        ],
+      ),
+    );
+  }
+
+  Widget _marine(BuildContext c, ProInsights p, UnitSystem u) {
+    final l = c.l10n;
+    final imperial = u == UnitSystem.imperial;
+    final h = p.waveHeight ?? 0;
+    final hVal = imperial ? h * 3.28084 : h;
+    return _card(
+      title: l.t('pro.marine'),
+      edge: ProBand.info,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _big(hVal.toStringAsFixed(1), '${imperial ? 'ft' : 'm'} · ${l.t('pro.wave')}', ProBand.info),
+          const SizedBox(height: 6),
+          _meta('${l.t('pro.period')} ${(p.wavePeriod ?? 0).toStringAsFixed(0)} s'
+              '${p.waveDirection != null ? ' · ${l.t('pro.swell')} ${compass(p.waveDirection!)}' : ''}'),
         ],
       ),
     );

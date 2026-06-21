@@ -53,6 +53,10 @@ class ProData {
   final double gustNow;
   final int cloudNow;
   final int cloudLowNow;
+  // marine (coastal; null inland or when the marine API has no data)
+  final double? waveHeight; // m
+  final double? wavePeriod; // s
+  final double? waveDirection; // deg
 
   const ProData({
     required this.hourly,
@@ -68,12 +72,16 @@ class ProData {
     required this.gustNow,
     required this.cloudNow,
     required this.cloudLowNow,
+    this.waveHeight,
+    this.wavePeriod,
+    this.waveDirection,
   });
 
   static double _d(dynamic v) => v == null ? 0 : (v is num ? v.toDouble() : double.tryParse('$v') ?? 0);
   static int _i(dynamic v) => v == null ? 0 : (v is num ? v.toInt() : int.tryParse('$v') ?? 0);
 
-  factory ProData.parse(Map<String, dynamic> data) {
+  factory ProData.parse(Map<String, dynamic> data,
+      {double? waveHeight, double? wavePeriod, double? waveDirection}) {
     final c = (data['current'] as Map<String, dynamic>?) ?? {};
     final h = (data['hourly'] as Map<String, dynamic>?) ?? {};
     final dy = (data['daily'] as Map<String, dynamic>?) ?? {};
@@ -135,6 +143,9 @@ class ProData {
       gustNow: _d(c['wind_gusts_10m']),
       cloudNow: _i(c['cloud_cover']),
       cloudLowNow: _i(c['cloud_cover_low']),
+      waveHeight: waveHeight,
+      wavePeriod: wavePeriod,
+      waveDirection: waveDirection,
     );
   }
 }
@@ -158,5 +169,22 @@ final proDataProvider = FutureProvider<ProData>((ref) async {
       'forecast_days': 2,
     },
   );
-  return ProData.parse(data as Map<String, dynamic>);
+  // Best-effort marine fetch (separate Open-Meteo host; null inland or on error).
+  double? wh, wp, wdir;
+  try {
+    final md = await client.getJson('https://marine-api.open-meteo.com/v1/marine', query: {
+      'latitude': lat,
+      'longitude': lon,
+      'current': 'wave_height,wave_period,wave_direction',
+      'timezone': 'auto',
+    });
+    final mc = (md as Map<String, dynamic>)['current'] as Map<String, dynamic>?;
+    if (mc != null) {
+      wh = (mc['wave_height'] as num?)?.toDouble();
+      wp = (mc['wave_period'] as num?)?.toDouble();
+      wdir = (mc['wave_direction'] as num?)?.toDouble();
+    }
+  } catch (_) {}
+
+  return ProData.parse(data as Map<String, dynamic>, waveHeight: wh, wavePeriod: wp, waveDirection: wdir);
 });

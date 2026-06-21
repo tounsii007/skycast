@@ -92,6 +92,10 @@ class ProInsights {
   // 48h temp strip
   final List<double> temp48;
   final List<bool> isDay48;
+  // Marine (coastal)
+  final double? waveHeight;
+  final double? wavePeriod;
+  final double? waveDirection;
 
   const ProInsights({
     required this.solarSeries,
@@ -147,6 +151,9 @@ class ProInsights {
     required this.fogSeries,
     required this.temp48,
     required this.isDay48,
+    this.waveHeight,
+    this.wavePeriod,
+    this.waveDirection,
   });
 
   factory ProInsights.from(ProData d) {
@@ -307,6 +314,9 @@ class ProInsights {
       fogSeries: fogSeries,
       temp48: temp48,
       isDay48: isDay48,
+      waveHeight: d.waveHeight,
+      wavePeriod: d.wavePeriod,
+      waveDirection: d.waveDirection,
     );
   }
 
