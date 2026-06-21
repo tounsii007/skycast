@@ -212,10 +212,14 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                 const SizedBox(height: 14),
                 AspectRatio(
                   aspectRatio: 1.25,
-                  child: _loading
-                      ? const Center(child: CircularProgressIndicator())
-                      : _HeatmapView(samples: _samples, pills: _pills, bbox: _bbox, rings: _rings, layer: _layer, units: units)
-                          .animate(key: ValueKey('$_cc-$_day-${_layer.name}')).fadeIn(duration: 320.ms),
+                  child: Semantics(
+                    image: true,
+                    label: '${_layerName(l)} · $_cc',
+                    child: _loading
+                        ? const Center(child: CircularProgressIndicator())
+                        : _HeatmapView(samples: _samples, pills: _pills, bbox: _bbox, rings: _rings, layer: _layer, units: units)
+                            .animate(key: ValueKey('$_cc-$_day-${_layer.name}')).fadeIn(duration: 320.ms),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 _legend(units),
@@ -226,6 +230,13 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
       ),
     );
   }
+
+  String _layerName(AppLocalizations l) => switch (_layer) {
+        _Layer.temp => l.t('sec.temperature'),
+        _Layer.precip => l.t('sec.precipitation'),
+        _Layer.clouds => l.t('lbl.cloudCover'),
+        _Layer.wind => l.t('sec.wind'),
+      };
 
   Widget _layerSelector() {
     const items = [
