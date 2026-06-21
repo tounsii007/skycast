@@ -354,31 +354,6 @@ class _HeatmapView extends StatelessWidget {
   }
 }
 
-// Bold "broadcast" temperature ramp (mirrors the web outlook-layers ramp):
-// -10°C violet → 0 blue → 8 cyan → 16 lime → 22 gold → 28 orange → 34 red → 40 deep red.
-const _tempStops = <List<double>>[
-  [-10, 124, 92, 255], [0, 76, 123, 255], [8, 57, 224, 208], [16, 126, 224, 106],
-  [22, 255, 210, 76], [28, 255, 138, 56], [34, 246, 56, 56], [40, 190, 16, 30],
-];
-
-int _li(double a, double b, double t) => (a + (b - a) * t).round();
-
-/// Temperature → colour, quantized to 4°C isotherm bands (broadcast banding).
-Color broadcastTempColor(double c) {
-  final q = (c / 4).round() * 4.0;
-  final first = _tempStops.first, last = _tempStops.last;
-  if (q <= first[0]) return Color.fromARGB(255, first[1].toInt(), first[2].toInt(), first[3].toInt());
-  if (q >= last[0]) return Color.fromARGB(255, last[1].toInt(), last[2].toInt(), last[3].toInt());
-  for (var i = 0; i < _tempStops.length - 1; i++) {
-    final a = _tempStops[i], b = _tempStops[i + 1];
-    if (q >= a[0] && q <= b[0]) {
-      final t = (q - a[0]) / (b[0] - a[0]);
-      return Color.fromARGB(255, _li(a[1], b[1], t), _li(a[2], b[2], t), _li(a[3], b[3], t));
-    }
-  }
-  return const Color(0x00000000);
-}
-
 class _HeatPainter extends CustomPainter {
   final List<_Sample> samples;
   _HeatPainter(this.samples);

@@ -720,7 +720,10 @@ export function WeatherMap() {
       const s = b.getSouth();
       const n = b.getNorth();
       const floor = popFloor(z);
-      const inView = WORLD_CITIES.filter((c) => c.pop >= floor && c.lon >= w && c.lon <= e && c.lat >= s && c.lat <= n)
+      // east < west means the view straddles the antimeridian — accept either
+      // side (mirrors the place-label path so pills + labels agree at the dateline).
+      const lonOk = (lon: number) => (e >= w ? lon >= w && lon <= e : lon >= w || lon <= e);
+      const inView = WORLD_CITIES.filter((c) => c.pop >= floor && c.lat >= s && c.lat <= n && lonOk(c.lon))
         .sort((a, c) => c.pop - a.pop)
         .slice(0, pillCap(z));
       const lats = [c0.lat, ...inView.map((c) => c.lat)];

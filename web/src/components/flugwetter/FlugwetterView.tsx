@@ -580,7 +580,9 @@ function QnhTile({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
               const n = fw.pressureSeriesHpa.length;
               const dHpa = fw.pressureSeriesHpa[i] - fw.pressureSeriesHpa[0];
               return {
-                label: `${i - (n - 1)} h`,
+                // Past-pressure axis: anchor the latest sample as "now" and label
+                // the rest as localized hours-ago (−1 h, −2 h…) — no raw digits.
+                label: i === n - 1 ? t("lbl.now") : `−${fmtNum(n - 1 - i, tag)} h`,
                 value: `${fmtNum(Math.round(fw.pressureSeriesHpa[i]), tag)} hPa`,
                 sub: trendWord,
                 delta: i > 0 ? `${dHpa >= 0 ? "+" : ""}${fmtNum(Math.round(dHpa * 10) / 10, tag, { maximumFractionDigits: 1 })} hPa` : undefined,
