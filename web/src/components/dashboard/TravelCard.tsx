@@ -33,12 +33,35 @@ const EUROPEAN_CC = new Set([
   "LU", "MT", "CY", "AL", "MK", "BA", "ME",
 ]);
 
-// Worldwide pool — a genuine global spread (CITIES is European-heavy at the
-// front, so mix in the regional lists). Europe pool — the European subset. The
-// "nearby" pool is computed on demand from the worldwide source in lib/nearby —
-// dynamically imported when (and only when) the Nearby tab is opened, so the
-// ~710KB world-cities dataset never weighs down the dashboard's main bundle.
-const WORLDWIDE: Destination[] = [...CITIES.slice(0, 16), ...MIDDLE_EAST.slice(0, 4), ...AFRICA.slice(0, 6), ...ASIA.slice(0, 8)];
+/** Drop duplicate destinations by name (a few hubs like Dubai / Cairo appear in
+ *  both CITIES and a regional list), keeping first occurrence. */
+function dedupeByName(list: Destination[]): Destination[] {
+  const seen = new Set<string>();
+  return list.filter((d) => (seen.has(d.name) ? false : (seen.add(d.name), true)));
+}
+
+// Countries kept OUT of the worldwide list: the European set PLUS the
+// transcontinental RU / TR, whose curated cities here are European-side
+// (Istanbul, Moscow, Saint Petersburg) — the user wants the world tab to carry NO
+// European-perceived cities. So Turkey / Russia simply don't appear in "world".
+const NON_WORLD_CC = new Set([...EUROPEAN_CC, "RU", "TR"]);
+
+// Worldwide pool — every continent EXCEPT Europe. CITIES is European-heavy at the
+// FRONT, so the old `.slice(0, 16)` made the "world" list all-European (Madrid,
+// Rome, London…); filtering out the European set instead keeps those out and
+// surfaces the Americas / Asia / Oceania / Africa. The slice is wide enough to
+// reach past the Middle-East/Africa block into Asia, Oceania and the Americas,
+// and the regional lists round out coverage. Deduped by name so an overlapping
+// hub isn't ranked twice. Europe pool — the European subset. The "nearby" pool is
+// computed on demand from the worldwide source in lib/nearby — dynamically
+// imported when (and only when) the Nearby tab is opened, so the ~710KB
+// world-cities dataset never weighs down the dashboard's main bundle.
+const WORLDWIDE: Destination[] = dedupeByName([
+  ...CITIES.filter((d) => !NON_WORLD_CC.has(d.countryCode)).slice(0, 30),
+  ...MIDDLE_EAST.slice(0, 4),
+  ...AFRICA.slice(0, 6),
+  ...ASIA.slice(0, 8),
+]);
 const EUROPE: Destination[] = CITIES.filter((d) => EUROPEAN_CC.has(d.countryCode)).slice(0, 32);
 const NEARBY_RADIUS_KM = 150;
 
@@ -98,10 +121,25 @@ export function TravelCard() {
 
   const { data, loading } = useDestinationBriefs(pool);
 
-  const ranked = [...data]
-    .map((d) => ({ ...d, score: comfortScore(d.brief) }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, SHOW);
+  // Rank by comfort, then — for the broad tabs — cap each COUNTRY so the list
+  // spans many places instead of, say, four Egyptian cities in a row: "best
+  // weather today" should read like a tour of the world, not one hot country. The
+  // Nearby tab is exempt (showing same-region places is its whole purpose).
+  const ranked = useMemo(() => {
+    const scored = [...data].map((d) => ({ ...d, score: comfortScore(d.brief) })).sort((a, b) => b.score - a.score);
+    if (tab === "nearby") return scored.slice(0, SHOW);
+    const PER_COUNTRY = 2;
+    const seen = new Map<string, number>();
+    const out: typeof scored = [];
+    for (const d of scored) {
+      const n = seen.get(d.dest.countryCode) ?? 0;
+      if (n >= PER_COUNTRY) continue;
+      seen.set(d.dest.countryCode, n + 1);
+      out.push(d);
+      if (out.length >= SHOW) break;
+    }
+    return out;
+  }, [data, tab]);
 
   const tabs: Array<{ key: Tab; label: string }> = [
     { key: "worldwide", label: t("travel.worldwide") },
