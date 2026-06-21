@@ -14,9 +14,24 @@ import '../../weather/presentation/providers/weather_providers.dart';
 import '../../cities/data/world_cities.dart';
 import '../data/country_outlines.dart';
 
+/// Outlook broadcast layers (mirrors the web CountryMap layer axis).
+enum _Layer { temp, precip, clouds, wind }
+
 class _Sample {
-  final double nx, ny, temp; // normalized 0..1 + °C
-  const _Sample(this.nx, this.ny, this.temp);
+  final double nx, ny; // normalized 0..1
+  final double temp; // °C
+  final double precip; // % PoP
+  final double cloud; // % cover
+  final double wind; // km/h
+  final double windDir; // deg
+  const _Sample(this.nx, this.ny, this.temp, this.precip, this.cloud, this.wind, this.windDir);
+
+  double field(_Layer l) => switch (l) {
+        _Layer.temp => temp,
+        _Layer.precip => precip,
+        _Layer.clouds => cloud,
+        _Layer.wind => wind,
+      };
 }
 
 class _Bbox {
@@ -35,12 +50,12 @@ class OutlookScreen extends ConsumerStatefulWidget {
 class _OutlookScreenState extends ConsumerState<OutlookScreen> {
   String _cc = '';
   int _day = 0;
+  _Layer _layer = _Layer.temp;
   bool _loading = true;
   List<_Sample> _samples = [];
   List<({City city, double temp})> _pills = [];
   _Bbox? _bbox;
   CountryRings? _rings;
-  double _min = 0, _max = 0;
   int _seq = 0;
 
   List<City> _citiesOf(List<City> all, String cc) =>
@@ -90,24 +105,33 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
       final data = await client.getJson('https://api.open-meteo.com/v1/forecast', query: {
         'latitude': pts.map((p) => p[0].toStringAsFixed(3)).join(','),
         'longitude': pts.map((p) => p[1].toStringAsFixed(3)).join(','),
-        'daily': 'temperature_2m_max',
+        'daily': 'temperature_2m_max,precipitation_probability_max',
+        'current': 'cloud_cover,wind_speed_10m,wind_direction_10m',
         'timezone': 'auto',
         'forecast_days': 3,
       });
       if (!mounted || seq != _seq) return;
       final items = data is List ? data : [data];
       final samples = <_Sample>[];
-      var lo = double.infinity, hi = -double.infinity;
+      double num0(dynamic v) => v == null ? 0 : (v as num).toDouble();
       for (var i = 0; i < pts.length && i < items.length; i++) {
         final m = items[i] as Map<String, dynamic>;
-        final arr = (m['daily']?['temperature_2m_max'] as List?) ?? const [];
+        final daily = m['daily'] as Map<String, dynamic>?;
+        final cur = m['current'] as Map<String, dynamic>?;
+        final arr = (daily?['temperature_2m_max'] as List?) ?? const [];
         if (_day >= arr.length) continue;
-        final t = (arr[_day] as num).toDouble();
-        lo = math.min(lo, t);
-        hi = math.max(hi, t);
-        samples.add(_Sample(bbox.nx(pts[i][1]), bbox.ny(pts[i][0]), t));
+        final pop = daily?['precipitation_probability_max'] as List?;
+        samples.add(_Sample(
+          bbox.nx(pts[i][1]),
+          bbox.ny(pts[i][0]),
+          num0(arr[_day]),
+          (pop != null && _day < pop.length) ? num0(pop[_day]) : 0,
+          num0(cur?['cloud_cover']),
+          num0(cur?['wind_speed_10m']),
+          num0(cur?['wind_direction_10m']),
+        ));
       }
-      // City pills with IDW-interpolated temperature.
+      // City pills always show the interpolated temperature.
       final pills = cities.take(10).map((c) {
         return (city: c, temp: _idw(samples, bbox.nx(c.lon), bbox.ny(c.lat)));
       }).toList();
@@ -116,8 +140,6 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
         _rings = rings;
         _samples = samples;
         _pills = pills;
-        _min = lo.isFinite ? lo : 0;
-        _max = hi.isFinite ? hi : 0;
         _loading = false;
       });
     } catch (_) {
@@ -125,18 +147,19 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
     }
   }
 
-  static double _idw(List<_Sample> s, double nx, double ny) {
+  static double _idw(List<_Sample> s, double nx, double ny, [_Layer layer = _Layer.temp]) {
     if (s.isEmpty) return 0;
-    var wsum = 0.0, tsum = 0.0;
+    var wsum = 0.0, vsum = 0.0;
     for (final p in s) {
       final dx = p.nx - nx, dy = p.ny - ny;
       final d2 = dx * dx + dy * dy;
-      if (d2 < 1e-6) return p.temp;
+      final v = p.field(layer);
+      if (d2 < 1e-6) return v;
       final w = 1 / d2;
       wsum += w;
-      tsum += w * p.temp;
+      vsum += w * v;
     }
-    return wsum > 0 ? tsum / wsum : 0;
+    return wsum > 0 ? vsum / wsum : 0;
   }
 
   @override
@@ -184,13 +207,15 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                     _daySelector(context),
                   ],
                 ),
+                const SizedBox(height: 10),
+                _layerSelector(),
                 const SizedBox(height: 14),
                 AspectRatio(
                   aspectRatio: 1.25,
                   child: _loading
                       ? const Center(child: CircularProgressIndicator())
-                      : _HeatmapView(samples: _samples, pills: _pills, bbox: _bbox, rings: _rings, units: units)
-                          .animate(key: ValueKey('$_cc-$_day')).fadeIn(duration: 320.ms),
+                      : _HeatmapView(samples: _samples, pills: _pills, bbox: _bbox, rings: _rings, layer: _layer, units: units)
+                          .animate(key: ValueKey('$_cc-$_day-${_layer.name}')).fadeIn(duration: 320.ms),
                 ),
                 const SizedBox(height: 12),
                 _legend(units),
@@ -202,25 +227,73 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
     );
   }
 
+  Widget _layerSelector() {
+    const items = [
+      (_Layer.temp, Icons.thermostat_rounded),
+      (_Layer.precip, Icons.water_drop_rounded),
+      (_Layer.clouds, Icons.cloud_rounded),
+      (_Layer.wind, Icons.air_rounded),
+    ];
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
+      child: Row(
+        children: items.map((it) {
+          final active = _layer == it.$1;
+          return Expanded(
+            child: GestureDetector(
+              onTap: () => setState(() => _layer = it.$1),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(9)),
+                child: Icon(it.$2, size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
   Widget _legend(UnitSystem units) {
+    if (_samples.isEmpty) return const SizedBox.shrink();
+    final vals = _samples.map((s) => s.field(_layer)).toList();
+    var lo = vals.reduce(math.min), hi = vals.reduce(math.max);
+    final List<Color> grad;
+    String loLabel, hiLabel;
+    switch (_layer) {
+      case _Layer.temp:
+        grad = const [
+          Color(0xFF7C5CFF), Color(0xFF4C7BFF), Color(0xFF39E0D0), Color(0xFF7EE06A),
+          Color(0xFFFFD24C), Color(0xFFFF8A38), Color(0xFFF63838), Color(0xFFBE101E),
+        ];
+        loLabel = fmtTemp(lo, units);
+        hiLabel = fmtTemp(hi, units);
+      case _Layer.precip:
+        grad = const [Color(0xFF1A2236), Color(0xFF3FB6FF), Color(0xFF7896FF), Color(0xFF7846DC)];
+        loLabel = '0%';
+        hiLabel = '100%';
+      case _Layer.clouds:
+        grad = const [Color(0xFF182034), Color(0xFF506896), Color(0xFF96AACD), Color(0xFFE2ECFF)];
+        loLabel = '0%';
+        hiLabel = '100%';
+      case _Layer.wind:
+        grad = const [Color(0xFF78BEFF), Color(0xFF78E6C8), Color(0xFFFFD24C), Color(0xFFFF5D6C)];
+        loLabel = fmtSpeed(lo, units);
+        hiLabel = '${fmtSpeed(hi, units)} ${speedUnit(units)}';
+    }
     return Row(
       children: [
-        Text(fmtTemp(_min, units), style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+        Text(loLabel, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
         const SizedBox(width: 8),
         Expanded(
           child: Container(
             height: 8,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4),
-              gradient: const LinearGradient(colors: [
-                Color(0xFF7C5CFF), Color(0xFF4C7BFF), Color(0xFF39E0D0), Color(0xFF7EE06A),
-                Color(0xFFFFD24C), Color(0xFFFF8A38), Color(0xFFF63838), Color(0xFFBE101E),
-              ]),
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), gradient: LinearGradient(colors: grad)),
           ),
         ),
         const SizedBox(width: 8),
-        Text(fmtTemp(_max, units), style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+        Text(hiLabel, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
       ],
     );
   }
@@ -310,41 +383,94 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
   }
 }
 
-class _HeatmapView extends StatelessWidget {
+class _AParticle {
+  final double x, y, phase, speed, size;
+  const _AParticle(this.x, this.y, this.phase, this.speed, this.size);
+}
+
+class _HeatmapView extends StatefulWidget {
   final List<_Sample> samples;
   final List<({City city, double temp})> pills;
   final _Bbox? bbox;
   final CountryRings? rings;
+  final _Layer layer;
   final UnitSystem units;
-  const _HeatmapView({required this.samples, required this.pills, required this.bbox, required this.rings, required this.units});
+  const _HeatmapView({required this.samples, required this.pills, required this.bbox, required this.rings, required this.layer, required this.units});
+
+  @override
+  State<_HeatmapView> createState() => _HeatmapViewState();
+}
+
+class _HeatmapViewState extends State<_HeatmapView> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 8));
+  late final List<_AParticle> _particles = List.generate(110, (_) {
+    final r = _rng;
+    return _AParticle(r.nextDouble(), r.nextDouble(), r.nextDouble(), 0.5 + r.nextDouble(), 1 + r.nextDouble() * 2);
+  });
+  final _rng = math.Random(9);
+
+  bool get _animated => widget.layer != _Layer.temp;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_animated) _c.repeat();
+  }
+
+  @override
+  void didUpdateWidget(_HeatmapView old) {
+    super.didUpdateWidget(old);
+    if (_animated && !_c.isAnimating) {
+      _c.repeat();
+    } else if (!_animated && _c.isAnimating) {
+      _c.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final samples = widget.samples, bbox = widget.bbox, rings = widget.rings;
     if (samples.isEmpty || bbox == null) {
       return Center(child: Text(context.l10n.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim)));
     }
-    final hasShape = rings != null && rings!.isNotEmpty;
+    final hasShape = rings != null && rings.isNotEmpty;
     return LayoutBuilder(builder: (context, c) {
       final w = c.maxWidth, h = c.maxHeight;
-      Widget heat = CustomPaint(painter: _HeatPainter(samples));
-      if (hasShape) heat = ClipPath(clipper: _CountryClipper(rings!, bbox!), child: heat);
+      Widget heat = CustomPaint(painter: _HeatPainter(samples, widget.layer));
+      Widget? ambient = _animated
+          ? AnimatedBuilder(
+              animation: _c,
+              builder: (_, _) => CustomPaint(painter: _AmbientPainter(widget.layer, samples, _particles, _c.value)),
+            )
+          : null;
+      if (hasShape) {
+        heat = ClipPath(clipper: _CountryClipper(rings, bbox), child: heat);
+        if (ambient != null) ambient = ClipPath(clipper: _CountryClipper(rings, bbox), child: ambient);
+      }
       return ClipRRect(
         borderRadius: BorderRadius.circular(18),
         child: Stack(
           children: [
             if (hasShape)
-              Positioned.fill(child: CustomPaint(painter: _ShadowPainter(rings!, bbox!))),
+              Positioned.fill(child: CustomPaint(painter: _ShadowPainter(rings, bbox))),
             Positioned.fill(child: heat),
+            if (ambient != null) Positioned.fill(child: ambient),
             if (hasShape)
-              Positioned.fill(child: CustomPaint(painter: _OutlinePainter(rings!, bbox!))),
-            for (final p in pills)
+              Positioned.fill(child: CustomPaint(painter: _OutlinePainter(rings, bbox))),
+            for (final p in widget.pills)
               Positioned(
-                left: (bbox!.nx(p.city.lon) * w - 22).clamp(0, w - 44),
-                top: (bbox!.ny(p.city.lat) * h - 10).clamp(0, h - 20),
+                left: (bbox.nx(p.city.lon) * w - 22).clamp(0, w - 44),
+                top: (bbox.ny(p.city.lat) * h - 10).clamp(0, h - 20),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                   decoration: BoxDecoration(color: AppColors.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(8)),
-                  child: Text(fmtTemp(p.temp, units), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                  child: Text(fmtTemp(p.temp, widget.units), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ink)),
                 ),
               ),
           ],
@@ -354,9 +480,45 @@ class _HeatmapView extends StatelessWidget {
   }
 }
 
+/// Wind-speed colour ramp (km/h): calm-blue → teal → amber → red.
+Color _windRamp(double kmh, {double alpha = 1}) {
+  const stops = <List<double>>[
+    [0, 120, 190, 255], [20, 120, 230, 200], [40, 255, 210, 76], [65, 255, 93, 108],
+  ];
+  final v = kmh.clamp(0, 65).toDouble();
+  for (var i = 0; i < stops.length - 1; i++) {
+    final a = stops[i], b = stops[i + 1];
+    if (v >= a[0] && v <= b[0]) {
+      final t = (v - a[0]) / (b[0] - a[0]);
+      return Color.fromARGB((alpha * 255).round(), _bi(a[1], b[1], t), _bi(a[2], b[2], t), _bi(a[3], b[3], t));
+    }
+  }
+  final s = stops.last;
+  return Color.fromARGB((alpha * 255).round(), s[1].toInt(), s[2].toInt(), s[3].toInt());
+}
+
+int _bi(double a, double b, double t) => (a + (b - a) * t).round();
+
+Color _layerCellColor(_Layer layer, double v) {
+  switch (layer) {
+    case _Layer.temp:
+      return broadcastTempColor(v);
+    case _Layer.precip:
+      final f = (v / 100).clamp(0.0, 1.0);
+      return Color.lerp(const Color(0xFF3FB6FF), const Color(0xFF7846DC), f)!
+          .withValues(alpha: (0.12 + 0.8 * f).clamp(0.0, 0.92));
+    case _Layer.clouds:
+      final f = (v / 100).clamp(0.0, 1.0);
+      return const Color(0xFFE2ECFF).withValues(alpha: (0.1 + 0.7 * f).clamp(0.0, 0.8));
+    case _Layer.wind:
+      return _windRamp(v, alpha: 0.62);
+  }
+}
+
 class _HeatPainter extends CustomPainter {
   final List<_Sample> samples;
-  _HeatPainter(this.samples);
+  final _Layer layer;
+  _HeatPainter(this.samples, this.layer);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -364,15 +526,101 @@ class _HeatPainter extends CustomPainter {
     final paint = Paint();
     for (var y = 0.0; y < size.height; y += step) {
       for (var x = 0.0; x < size.width; x += step) {
-        final t = _OutlookScreenState._idw(samples, x / size.width, y / size.height);
-        paint.color = broadcastTempColor(t);
+        final v = _OutlookScreenState._idw(samples, x / size.width, y / size.height, layer);
+        paint.color = _layerCellColor(layer, v);
         canvas.drawRect(Rect.fromLTWH(x, y, step + 1, step + 1), paint);
       }
     }
   }
 
   @override
-  bool shouldRepaint(_HeatPainter old) => old.samples != samples;
+  bool shouldRepaint(_HeatPainter old) => old.samples != samples || old.layer != layer;
+}
+
+/// Animated ambient layer clipped to the silhouette: rain veil (precip),
+/// drifting overcast (clouds) or advected wind streaks (wind).
+class _AmbientPainter extends CustomPainter {
+  final _Layer layer;
+  final List<_Sample> samples;
+  final List<_AParticle> particles;
+  final double t;
+  _AmbientPainter(this.layer, this.samples, this.particles, this.t);
+
+  double _mean(_Layer l) {
+    if (samples.isEmpty) return 0;
+    var s = 0.0;
+    for (final p in samples) {
+      s += p.field(l);
+    }
+    return s / samples.length;
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    switch (layer) {
+      case _Layer.temp:
+        return;
+      case _Layer.precip:
+        final intensity = (0.05 + 0.2 * (_mean(_Layer.precip) / 100)).clamp(0.0, 0.26);
+        final p = Paint()
+          ..color = Color.fromRGBO(196, 220, 255, intensity)
+          ..strokeWidth = 1.2
+          ..strokeCap = StrokeCap.round;
+        const len = 14.0;
+        for (final part in particles) {
+          final y = ((t * part.speed * 1.5 + part.phase) % 1) * (size.height + len) - len;
+          final x = part.x * size.width + part.phase * 6 - 3;
+          canvas.drawLine(Offset(x, y), Offset(x - 3, y - len), p);
+        }
+      case _Layer.clouds:
+        final intensity = (0.04 + 0.12 * (_mean(_Layer.clouds) / 100)).clamp(0.0, 0.16);
+        final p = Paint()
+          ..color = Color.fromRGBO(234, 240, 255, intensity)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 24);
+        for (var i = 0; i < 6; i++) {
+          final drift = ((t * 0.22 + i * 0.17) % 1) * (size.width + 160) - 80;
+          final cy = size.height * (0.15 + 0.16 * i) + math.sin((t + i) * 2 * math.pi) * 6;
+          canvas.drawOval(Rect.fromCenter(center: Offset(drift, cy), width: 150, height: 60), p);
+        }
+      case _Layer.wind:
+        for (final part in particles) {
+          final nx0 = part.x, ny0 = part.y;
+          final dir = _OutlookScreenState._idw(samples, nx0, ny0, _Layer.wind); // speed
+          final dirDeg = _idwDir(nx0, ny0);
+          final a = dirDeg * math.pi / 180;
+          final fx = -math.sin(a), fy = math.cos(a); // flow vector (toward)
+          final off = (t * (0.4 + part.speed * 0.4) + part.phase) % 1;
+          final px = (nx0 + fx * (off * 0.22 - 0.11)) * size.width;
+          final py = (ny0 + fy * (off * 0.22 - 0.11)) * size.height;
+          final fade = math.sin(off * math.pi);
+          if (fade <= 0) continue;
+          final paint = Paint()
+            ..color = _windRamp(dir, alpha: 0.5 * fade)
+            ..strokeWidth = 1.5
+            ..strokeCap = StrokeCap.round;
+          canvas.drawLine(Offset(px, py), Offset(px - fx * 14, py - fy * 14), paint);
+        }
+    }
+  }
+
+  double _idwDir(double nx, double ny) {
+    // Circular IDW of wind direction (avg of unit vectors).
+    var sx = 0.0, sy = 0.0, ws = 0.0;
+    for (final p in samples) {
+      final dx = p.nx - nx, dy = p.ny - ny;
+      final d2 = dx * dx + dy * dy;
+      final w = d2 < 1e-6 ? 1e6 : 1 / d2;
+      final a = p.windDir * math.pi / 180;
+      sx += math.sin(a) * w;
+      sy += math.cos(a) * w;
+      ws += w;
+    }
+    if (ws == 0) return 0;
+    return (math.atan2(sx, sy) * 180 / math.pi) % 360;
+  }
+
+  @override
+  bool shouldRepaint(_AmbientPainter old) => true;
 }
 
 /// Soft cast shadow beneath the country silhouette (depth).
