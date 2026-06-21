@@ -4,7 +4,7 @@
 //
 // CONVENTION: bump APP_VERSION (and package.json) on EVERY change — patch for
 // fixes/copy, minor for features, major for breaking redesigns.
-export const APP_VERSION = "0.8.1";
+export const APP_VERSION = "0.8.2";
 
 /** Short display form, e.g. "v0.3.0". */
 export const APP_VERSION_LABEL = `v${APP_VERSION}`;

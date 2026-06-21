@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { Map as MLMap } from "maplibre-gl";
 import type { GridPoint } from "@/lib/open-meteo";
-import { tempColor } from "@/lib/units";
+import { layerSpec } from "@/lib/outlook-layers";
 import { adaptiveParticleBudget, emaFrameMs } from "@/lib/perf";
 import { advect } from "@/lib/particle-field";
 
@@ -208,64 +208,88 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
       particlesRef.current = ps;
     };
 
-    // Gradient cache keyed by color, valid for a single radius. The stops depend
-    // only on color + radius (not pan position), so during a pure pan the whole
-    // set is reused frame-to-frame; we build a gradient at the origin once per
-    // distinct color and translate the canvas to each point before filling.
-    let gradRadius = -1;
-    const gradCache = new Map<string, CanvasGradient>();
-    const gradientFor = (color: string, radius: number): CanvasGradient => {
-      if (radius !== gradRadius) {
-        gradCache.clear();
-        gradRadius = radius;
-      }
-      let g = gradCache.get(color);
-      if (!g) {
-        g = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
-        g.addColorStop(0, color);
-        g.addColorStop(1, "transparent");
-        gradCache.set(color, g);
-      }
-      return g;
-    };
+    // Reused offscreen canvas for the low-res IDW field raster.
+    let fieldOff: HTMLCanvasElement | null = null;
+    let fieldOctx: CanvasRenderingContext2D | null = null;
 
-    /* Smooth temperature/cloud field via overlapping radial gradients. */
+    /* Temperature / cloud field as a SMOOTH inverse-distance-weighted raster
+     * (1/d² over the projected grid), blurred + upscaled — a clean continuous
+     * gradient instead of the old overlapping radial blobs. Temperature uses the
+     * bold broadcast ramp (vivid, clear red on hot) at a strong opacity so it
+     * reads as a real heat layer over the basemap (place labels stay on top via
+     * the map's labels layer); clouds are white with a per-pixel coverage alpha. */
     const drawField = () => {
-      const { points: pts, gridN: n, opacity: op, layer: ly, bounds: b } = stateRef.current;
+      const { points: pts, opacity: op, layer: ly, bounds: b } = stateRef.current;
       const { w, h } = sizeCanvas();
       ctx.clearRect(0, 0, w, h);
       if (!pts.length || !b || (ly !== "temp" && ly !== "clouds")) return;
+      const ramp = layerSpec("temp").rgb;
 
-      const midLat = (b.minLat + b.maxLat) / 2;
-      const pA = map.project([b.minLon, midLat]);
-      const pB = map.project([b.maxLon, midLat]);
-      const spacing = Math.abs(pB.x - pA.x) / Math.max(1, n - 1);
-      const radius = Math.max(48, spacing * 1.4);
-      ctx.filter = `blur(${Math.min(14, spacing * 0.16)}px)`;
+      // The field lives in SCREEN space — project each grid point to CSS px.
+      const proj: { x: number; y: number; v: number }[] = [];
       for (const p of pts) {
-        const { x, y } = map.project([p.lon, p.lat]);
-        if (x < -radius || y < -radius || x > w + radius || y > h + radius) continue;
-        let color: string;
-        let alpha: number;
-        if (ly === "temp") {
-          color = tempColor(p.temperature);
-          // Lighter than the master opacity so the basemap + city labels read
-          // through the temperature tint (was a near-opaque blanket).
-          alpha = op * 0.6;
-        } else {
-          color = "#e2ecff";
-          alpha = (p.cloudCover / 100) * op;
-        }
-        if (alpha <= 0.02) continue;
-        const g = gradientFor(color, radius);
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = g;
-        ctx.translate(x, y);
-        ctx.beginPath();
-        ctx.arc(0, 0, radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.translate(-x, -y);
+        const pr = map.project([p.lon, p.lat]);
+        proj.push({ x: pr.x, y: pr.y, v: ly === "temp" ? p.temperature : p.cloudCover });
       }
+      const np = proj.length;
+      if (!np) return;
+
+      const CELL = 8; // px per raster cell (the blur + upscale hide the coarseness)
+      const rw = Math.max(2, Math.ceil(w / CELL));
+      const rh = Math.max(2, Math.ceil(h / CELL));
+      if (!fieldOff) {
+        fieldOff = document.createElement("canvas");
+        fieldOctx = fieldOff.getContext("2d");
+      }
+      if (!fieldOctx) return;
+      fieldOff.width = rw;
+      fieldOff.height = rh;
+      const img = fieldOctx.createImageData(rw, rh);
+      const data = img.data;
+      for (let py = 0; py < rh; py++) {
+        for (let px = 0; px < rw; px++) {
+          const cx = (px + 0.5) * CELL;
+          const cy = (py + 0.5) * CELL;
+          let wsum = 0;
+          let vsum = 0;
+          for (let k = 0; k < np; k++) {
+            const dx = proj[k].x - cx;
+            const dy = proj[k].y - cy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 1) {
+              wsum = 1;
+              vsum = proj[k].v;
+              break;
+            }
+            const wk = 1 / d2;
+            wsum += wk;
+            vsum += wk * proj[k].v;
+          }
+          const val = wsum ? vsum / wsum : 0;
+          const o = (py * rw + px) * 4;
+          if (ly === "temp") {
+            const [r, g, bl] = ramp(val);
+            data[o] = r;
+            data[o + 1] = g;
+            data[o + 2] = bl;
+            data[o + 3] = 255;
+          } else {
+            data[o] = 226;
+            data[o + 1] = 236;
+            data[o + 2] = 255;
+            data[o + 3] = Math.round(Math.max(0, Math.min(1, val / 100)) * 255);
+          }
+        }
+      }
+      fieldOctx.putImageData(img, 0, 0);
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.filter = `blur(${Math.min(9, CELL * 0.7)}px)`;
+      ctx.globalAlpha = ly === "temp" ? Math.min(0.88, 0.5 + op * 0.45) : Math.min(1, op + 0.1);
+      ctx.drawImage(fieldOff, 0, 0, rw, rh, 0, 0, w, h);
+      ctx.restore();
       ctx.globalAlpha = 1;
       ctx.filter = "none";
     };

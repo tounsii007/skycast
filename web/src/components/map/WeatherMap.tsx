@@ -34,6 +34,7 @@ import { useGeolocate } from "@/lib/use-geolocate";
 import { localizedCondition, weatherKind } from "@/lib/weather-codes";
 import { localizedCity } from "@/lib/place-i18n";
 import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock } from "@/lib/units";
+import { layerSpec } from "@/lib/outlook-layers";
 import { WORLD_CITIES, type City } from "@/lib/world-cities";
 import {
   BASEMAPS,
@@ -802,7 +803,7 @@ export function WeatherMap() {
   const legendFor = {
     precip: { title: t("map.legPrecip"), unit: "mm/h", stops: ["#3fb6ff", "#39e0d0", "#7ee06a", "#ffd24c", "#ff5d6c", "#b69cff"], ticks: [0.2, 1, 5, 25].map((v) => fmtNum(v, tag, { maximumFractionDigits: 1 })) },
     clouds: { title: t("map.legClouds"), unit: "%", stops: ["#0b1020", "#3a4a6a", "#8aa0c0", "#e2ecff"], ticks: [0, 50, 100].map((v) => fmtNum(v, tag)) },
-    temp: { title: t("map.layerTemp"), unit: tempU, stops: ["#7c5cff", "#3fb6ff", "#7ee06a", "#ffd24c", "#ff5d6c"], ticks: [-15, 3, 20, 38].map((c) => fmtTemp(c, units, true, tag)) },
+    temp: { title: t("map.layerTemp"), unit: tempU, stops: [...layerSpec("temp").rampHex], ticks: [-10, 10, 25, 40].map((c) => fmtTemp(c, units, true, tag)) },
     wind: { title: t("map.legWind"), unit: spdU, stops: ["#78beff", "#78e6c8", "#ffd24c", "#ff5d6c"], ticks: [0, 20, 40, 60].map((k) => fmtSpeed(k, units, tag)) },
   };
 
