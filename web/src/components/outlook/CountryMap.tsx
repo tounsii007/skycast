@@ -14,6 +14,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { useLocale } from "@/lib/i18n";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { WindStreaks } from "./WindStreaks";
+import { AmbientFx } from "./AmbientFx";
 
 interface Props {
   shape: CountryShape;
@@ -587,6 +588,12 @@ export function CountryMap({
           })}
         </ul>
       </div>
+
+      {/* Ambient layer motion — rain veil (precip) / drifting overcast (clouds),
+          above the heatmap, below the pills. Active layer only; null otherwise. */}
+      {path && (
+        <AmbientFx layer={layer} grid={grid} field={field} path={path} w={w} h={h} />
+      )}
 
       {/* Animated wind streaks — above heatmap (z-1), below pills (z-3) */}
       {projector && path && grid.length > 0 && (
