@@ -172,6 +172,9 @@ export function CountryMap({
   const reduceMotion = useReducedMotion() ?? false;
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // The previous run's upscaled raster, held so a day/layer switch can cross-fade
+  // the outgoing field into the incoming one (see the heatmap effect).
+  const prevRasterRef = useRef<{ canvas: HTMLCanvasElement; rw: number; rh: number } | null>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
 
@@ -348,7 +351,7 @@ export function CountryMap({
 
     // Temp gets a hair of blur to melt residual band stair-steps beneath its
     // isotherms; precip/clouds/wind stay crisp — their banding IS the signal.
-    let src: CanvasImageSource = off;
+    let src: HTMLCanvasElement = off;
     if (isTemp) {
       const blurred = document.createElement("canvas");
       blurred.width = rw;
@@ -366,6 +369,15 @@ export function CountryMap({
     // frame so they fade in with the raster.
     const isolines = isTemp ? buildIsolines(raw, rw, rh, sx, sy, tempThresholds(raw)) : [];
 
+    // TRUE crossfade: hold the PREVIOUS raster and dissolve to the new one, so a
+    // day/layer switch reads as one field morphing into the next instead of the
+    // map dimming to empty and refilling. Only when the dims match (same w/h —
+    // i.e. a field/layer/day change, NOT a resize); on a resize or first paint we
+    // fall back to the single fade-in. The previous raster is a persisted canvas,
+    // so this is one extra drawImage per frame.
+    const prevRaster = prevRasterRef.current;
+    const canCross = !!prevRaster && prevRaster.rw === rw && prevRaster.rh === rh;
+
     const reduced =
       typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     let fadeRaf = 0;
@@ -377,6 +389,11 @@ export function CountryMap({
       ctx.clip(path);
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
+      // Outgoing raster underneath, fading out as the new one fades in.
+      if (canCross && prevRaster && a < 1) {
+        ctx.globalAlpha = 0.92 * (1 - a);
+        ctx.drawImage(prevRaster.canvas, 0, 0, prevRaster.rw, prevRaster.rh, 0, 0, w, h);
+      }
       ctx.globalAlpha = 0.92 * a;
       ctx.drawImage(src, 0, 0, rw, rh, 0, 0, w, h);
       // Isotherms over the temp fill — thin white contours, fading in with it.
@@ -389,6 +406,9 @@ export function CountryMap({
       }
       ctx.restore();
     };
+    // This run's raster becomes NEXT run's outgoing frame (read into a local
+    // above, so reassigning here can't disturb the current crossfade).
+    prevRasterRef.current = { canvas: src, rw, rh };
     // Paint the final frame immediately so the heatmap is never blank — even in
     // a backgrounded tab where requestAnimationFrame is fully paused (the
     // crossfade below would otherwise never get its first tick).
@@ -559,8 +579,21 @@ export function CountryMap({
   // sr-only per-city readout backing the role="img" heatmap.
   const ariaLabel = `${t("aria.outlookMap")} — ${localizedCountry(cc, code, cc)}`;
 
+  // Per-layer accent hue from the active ramp's mid stop — tints the coastline
+  // glow so each layer (temp / precip / clouds / wind) reads with its own colour.
+  const accentHex = spec.rampHex[Math.min(spec.rampHex.length - 1, Math.floor(spec.rampHex.length / 2))] ?? "#78aaff";
+
   return (
     <div ref={wrapRef} className="absolute inset-0 overflow-hidden rounded-3xl">
+      {/* Cast shadow beneath the landmass — BELOW the heatmap (z-0) so it only
+          shows in the transparent margin around the silhouette, reading as the
+          country lifting off the panel floor. */}
+      {pathD && (
+        <svg className="pointer-events-none absolute inset-0 z-0" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden>
+          <path d={pathD} fill="rgba(3,6,14,0.6)" style={{ filter: "blur(9px)", transform: "translateY(7px)" }} />
+        </svg>
+      )}
+
       <canvas
         ref={canvasRef}
         className="absolute inset-0 z-[1] h-full w-full"
@@ -608,17 +641,19 @@ export function CountryMap({
         />
       )}
 
-      {/* Depth: radial sheen + inner vignette */}
+      {/* Depth: radial sheen + a SOFTENED inner vignette (lighter than before so
+          it no longer fights the isotherm contrast) + a 1px top specular line. */}
       <div
         className="pointer-events-none absolute inset-0 z-[2]"
         aria-hidden
         style={{
-          background: "radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,0.08), transparent 45%)",
-          boxShadow: "inset 0 0 120px 24px rgba(6,9,20,0.5)",
+          background:
+            "radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,0.09), transparent 46%), linear-gradient(180deg, rgba(255,255,255,0.10), transparent 3%)",
+          boxShadow: "inset 0 0 90px 8px rgba(6,9,20,0.34)",
         }}
       />
 
-      {/* Silhouette outline glow */}
+      {/* Lit coastline rim — a layer-tinted outer glow under a crisp white edge. */}
       {pathD && (
         <svg
           className="pointer-events-none absolute inset-0 z-[2]"
@@ -630,10 +665,18 @@ export function CountryMap({
           <path
             d={pathD}
             fill="none"
-            stroke="rgba(255,255,255,0.45)"
-            strokeWidth={1.5}
+            stroke={accentHex}
+            strokeOpacity={0.42}
+            strokeWidth={5}
             strokeLinejoin="round"
-            style={{ filter: "drop-shadow(0 0 14px rgba(120,170,255,0.35))" }}
+            style={{ filter: "blur(5px)" }}
+          />
+          <path
+            d={pathD}
+            fill="none"
+            stroke="rgba(255,255,255,0.72)"
+            strokeWidth={1.25}
+            strokeLinejoin="round"
           />
         </svg>
       )}
