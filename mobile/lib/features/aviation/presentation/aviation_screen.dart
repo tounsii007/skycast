@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -135,12 +136,19 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
           Expanded(child: SectionLabel('${l.t('fw.runway')} $rwy')),
           Text('${a.windDir.round()}° · ${windKt.round()} kt', style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
         ]),
-        Slider(value: _runway, min: 0, max: 360, divisions: 36, onChanged: (v) => setState(() => _runway = v)),
+        const SizedBox(height: 10),
         Row(children: [
-          Expanded(child: _miniStat(l.t('fw.crosswind'), '${cross.round()} kt', cross >= 20 ? AppColors.danger : cross >= 12 ? AppColors.warning : AppColors.success)),
-          const SizedBox(width: 10),
-          Expanded(child: _miniStat(head >= 0 ? l.t('fw.headwind') : l.t('fw.tailwind'), '${head.abs().round()} kt', head >= 0 ? AppColors.accent : AppColors.warning)),
+          _RunwayDiagram(runway: _runway, windDir: a.windDir, windKt: windKt, size: 108),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(children: [
+              _miniStat(l.t('fw.crosswind'), '${cross.round()} kt', cross >= 20 ? AppColors.danger : cross >= 12 ? AppColors.warning : AppColors.success),
+              const SizedBox(height: 10),
+              _miniStat(head >= 0 ? l.t('fw.headwind') : l.t('fw.tailwind'), '${head.abs().round()} kt', head >= 0 ? AppColors.accent : AppColors.warning),
+            ]),
+          ),
         ]),
+        Slider(value: _runway, min: 0, max: 360, divisions: 36, onChanged: (v) => setState(() => _runway = v)),
       ]),
     );
   }
@@ -287,4 +295,114 @@ class _ScalePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ScalePainter old) => old.value != value || old.frac != frac;
+}
+
+Color _windKtColor(double kt) {
+  if (kt >= 28) return AppColors.danger;
+  if (kt >= 16) return const Color(0xFFFF9F43);
+  if (kt >= 8) return AppColors.accent;
+  return const Color(0xFF78E6C8);
+}
+
+/// Runway diagram with the runway oriented to its heading + live wind-field
+/// streaks flowing in the wind direction (web aviation iter2).
+class _RunwayDiagram extends StatefulWidget {
+  final double runway, windDir, windKt, size;
+  const _RunwayDiagram({required this.runway, required this.windDir, required this.windKt, required this.size});
+  @override
+  State<_RunwayDiagram> createState() => _RunwayDiagramState();
+}
+
+class _RunwayDiagramState extends State<_RunwayDiagram> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 4))..repeat();
+  late final List<List<double>> _p = () {
+    final r = math.Random(5);
+    return List.generate(34, (_) => [r.nextDouble() * 2 - 1, r.nextDouble() * 2 - 1, r.nextDouble()]);
+  }();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: widget.size,
+      height: widget.size,
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (_, _) => CustomPaint(painter: _RunwayPainter(widget.runway, widget.windDir, widget.windKt, _c.value, _p)),
+      ),
+    );
+  }
+}
+
+class _RunwayPainter extends CustomPainter {
+  final double runway, windDir, windKt, t;
+  final List<List<double>> particles;
+  _RunwayPainter(this.runway, this.windDir, this.windKt, this.t, this.particles);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2, cy = size.height / 2;
+    final r = math.min(cx, cy) - 1;
+    final center = Offset(cx, cy);
+    canvas.drawCircle(center, r, Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = AppColors.border);
+    canvas.save();
+    canvas.clipPath(Path()..addOval(Rect.fromCircle(center: center, radius: r)));
+
+    // Runway strip oriented to the heading (vertical at heading 0, rotate by heading).
+    canvas.save();
+    canvas.translate(cx, cy);
+    canvas.rotate(runway * math.pi / 180);
+    final strip = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: r * 0.36, height: r * 1.7), const Radius.circular(4));
+    canvas.drawRRect(strip, Paint()..color = const Color(0xFF1A2336));
+    canvas.drawRRect(strip, Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = AppColors.borderStrong);
+    final dash = Paint()
+      ..color = const Color(0x88FFFFFF)
+      ..strokeWidth = 1.4;
+    for (var y = -r * 0.7; y < r * 0.7; y += 9) {
+      canvas.drawLine(Offset(0, y), Offset(0, y + 5), dash);
+    }
+    canvas.restore();
+
+    // Wind-field streaks flowing toward (windDir + 180).
+    final d = windDir * math.pi / 180;
+    final fx = -math.sin(d), fy = math.cos(d);
+    for (final p in particles) {
+      final off = ((t * 1.0 + p[2]) % 1) - 0.5;
+      final bx = cx + p[0] * r * 0.85 + fx * off * r * 1.6;
+      final by = cy + p[1] * r * 0.85 + fy * off * r * 1.6;
+      final fade = math.sin(((t + p[2]) % 1) * math.pi);
+      canvas.drawLine(
+        Offset(bx, by),
+        Offset(bx - fx * 9, by - fy * 9),
+        Paint()
+          ..color = _windKtColor(windKt).withValues(alpha: 0.5 * fade)
+          ..strokeWidth = 1.4
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+    canvas.restore();
+
+    // Wind direction arrow into the centre.
+    final fromRad = (windDir - 90) * math.pi / 180;
+    final tail = Offset(cx + math.cos(fromRad) * r * 0.92, cy + math.sin(fromRad) * r * 0.92);
+    canvas.drawCircle(tail, 3, Paint()..color = _windKtColor(windKt));
+    canvas.drawLine(tail, Offset(cx + fx * r * 0.2, cy + fy * r * 0.2), Paint()
+      ..color = _windKtColor(windKt)
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round);
+  }
+
+  @override
+  bool shouldRepaint(_RunwayPainter old) => true;
 }
