@@ -5,6 +5,7 @@
 // memoized per (coord, year), so the client opens the view instantly instead of
 // fetching three multi-decade archives and computing in the browser.
 import { getClimateBrief } from "@/lib/climate-server";
+import { ClimateFetchError } from "@/lib/climate";
 import { clampLat, clampLon, jsonError } from "../_upstream";
 
 export async function GET(req: Request): Promise<Response> {
@@ -29,7 +30,7 @@ export async function GET(req: Request): Promise<Response> {
     });
   } catch (e) {
     if (req.signal.aborted) return jsonError("aborted", 499);
-    const msg = e instanceof Error && /429/.test(e.message) ? "rate_limited" : "climate_brief_failed";
+    const msg = e instanceof ClimateFetchError && e.status === 429 ? "rate_limited" : "climate_brief_failed";
     return jsonError(msg, 502);
   }
 }

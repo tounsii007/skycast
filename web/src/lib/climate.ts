@@ -397,6 +397,16 @@ export function mapClimate(
 
 const API_CLIMATE = "/api/climate";
 
+/** Typed archive-fetch failure carrying the HTTP status, so callers can tell a
+ *  429 (throttled — retry/back off) from a 400/500 (client/server error) without
+ *  string-matching the message. */
+export class ClimateFetchError extends Error {
+  constructor(public readonly status: number) {
+    super(`climate_${status}`);
+    this.name = "ClimateFetchError";
+  }
+}
+
 async function fetchArchive(
   lat: number,
   lon: number,
@@ -410,7 +420,7 @@ async function fetchArchive(
   // when the server-side /api/climate-brief loader calls back into the cached
   // /api/climate proxy.
   const res = await fetch(`${base}${API_CLIMATE}?lat=${lat}&lon=${lon}&start=${start}&end=${end}&set=${set}`, { signal });
-  if (!res.ok) throw new Error(`climate_${res.status}`);
+  if (!res.ok) throw new ClimateFetchError(res.status);
   return (await res.json()) as ArchiveResponse;
 }
 
