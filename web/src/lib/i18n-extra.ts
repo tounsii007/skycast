@@ -10909,6 +10909,44 @@ for (const [loc, dict] of Object.entries(PROMPT_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 
+// Climate unit/label tokens that were hardcoded ("d" days, "vs \u00d8") — now
+// localized across all 30 locales. Merged like PROMPT_EXTRA above.
+const CLIM_LOC_EXTRA: Record<string, Dict> = {
+  en: { "clim.daysUnit": "days", "clim.vsAvg": "vs avg" },
+  de: { "clim.daysUnit": "Tage", "clim.vsAvg": "ggü. Ø" },
+  fr: { "clim.daysUnit": "j", "clim.vsAvg": "vs Ø" },
+  es: { "clim.daysUnit": "días", "clim.vsAvg": "vs Ø" },
+  it: { "clim.daysUnit": "gg", "clim.vsAvg": "vs Ø" },
+  pt: { "clim.daysUnit": "dias", "clim.vsAvg": "vs Ø" },
+  ca: { "clim.daysUnit": "dies", "clim.vsAvg": "vs Ø" },
+  ro: { "clim.daysUnit": "zile", "clim.vsAvg": "vs Ø" },
+  nl: { "clim.daysUnit": "dgn", "clim.vsAvg": "t.o.v. Ø" },
+  sv: { "clim.daysUnit": "dgr", "clim.vsAvg": "mot Ø" },
+  da: { "clim.daysUnit": "dage", "clim.vsAvg": "ift. Ø" },
+  fi: { "clim.daysUnit": "pv", "clim.vsAvg": "vrt. Ø" },
+  nb: { "clim.daysUnit": "dgr", "clim.vsAvg": "mot Ø" },
+  is: { "clim.daysUnit": "dagar", "clim.vsAvg": "v. Ø" },
+  pl: { "clim.daysUnit": "dni", "clim.vsAvg": "vs Ø" },
+  ru: { "clim.daysUnit": "дн.", "clim.vsAvg": "к Ø" },
+  uk: { "clim.daysUnit": "дн.", "clim.vsAvg": "до Ø" },
+  cs: { "clim.daysUnit": "dní", "clim.vsAvg": "vs Ø" },
+  sk: { "clim.daysUnit": "dní", "clim.vsAvg": "vs Ø" },
+  bg: { "clim.daysUnit": "дни", "clim.vsAvg": "спр. Ø" },
+  hr: { "clim.daysUnit": "dana", "clim.vsAvg": "vs Ø" },
+  sl: { "clim.daysUnit": "dni", "clim.vsAvg": "vs Ø" },
+  lt: { "clim.daysUnit": "d.", "clim.vsAvg": "vs Ø" },
+  lv: { "clim.daysUnit": "d.", "clim.vsAvg": "pret Ø" },
+  et: { "clim.daysUnit": "p", "clim.vsAvg": "vs Ø" },
+  hu: { "clim.daysUnit": "nap", "clim.vsAvg": "Ø-hoz" },
+  el: { "clim.daysUnit": "ημέρες", "clim.vsAvg": "vs Ø" },
+  tr: { "clim.daysUnit": "gün", "clim.vsAvg": "Ø'ye karşı" },
+  ar: { "clim.daysUnit": "يوم", "clim.vsAvg": "مقابل Ø" },
+  fa: { "clim.daysUnit": "روز", "clim.vsAvg": "نسبت به Ø" },
+};
+for (const [loc, dict] of Object.entries(CLIM_LOC_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+
 // ===========================================================================
 // Flugwetter (aviation) view (route /aviation). Flight-category decode,
 // runway-wind labels, winds-aloft / icing / turbulence terms. Native-quality

@@ -285,7 +285,7 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
                 label: monthLong[i],
                 value: fmtTemp(temps[i], units, true, tag),
                 sub: fmtPrecip(precip[i], units, tag, 0),
-                delta: `${dd >= 0 ? "+" : ""}${fmtNum(Math.round(dd * 10) / 10, tag, { maximumFractionDigits: 1 })}° vs Ø`,
+                delta: `${dd >= 0 ? "+" : ""}${fmtNum(Math.round(dd * 10) / 10, tag, { maximumFractionDigits: 1 })}° ${t("clim.vsAvg")}`,
                 deltaColor: dd >= 0 ? WARM : COLD,
                 accent: tempColor(temps[i]),
               };
@@ -375,7 +375,7 @@ function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial";
                 return {
                   label: fmtNum(tr.annualMeans[i].year, tag, { useGrouping: false }),
                   value: `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })}°`,
-                  delta: `${d >= 0 ? "+" : ""}${fmtNum(Math.round(d * 10) / 10, tag, { maximumFractionDigits: 1 })}° vs Ø`,
+                  delta: `${d >= 0 ? "+" : ""}${fmtNum(Math.round(d * 10) / 10, tag, { maximumFractionDigits: 1 })}° ${t("clim.vsAvg")}`,
                   deltaColor: d >= 0 ? WARM : COLD,
                   accent: d >= 0 ? WARM : COLD,
                 };
@@ -416,7 +416,7 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
                 label: t(`clim.${r.key}`),
                 value: fmtNum(Math.round(r.year), tag),
                 sub: `${t("clim.normalShort")} ${fmtNum(r.normal, tag)}`,
-                delta: `${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)} vs Ø`,
+                delta: `${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)} ${t("clim.vsAvg")}`,
                 deltaColor: r.color,
                 accent: r.color,
               }}
@@ -493,9 +493,9 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
               ariaLabel={`${t(`clim.${it.key}`)}: ${fmtNum(Math.round(it.year), tag)} · ${t("clim.normalShort")} ${fmtNum(it.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
               tip={{
                     label: t(`clim.${it.key}`),
-                    value: `${fmtNum(Math.round(it.year), tag)} d`,
-                    sub: `${t("clim.normalShort")} ${fmtNum(it.normal, tag)} d`,
-                    delta: `${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)} vs Ø`,
+                    value: `${fmtNum(Math.round(it.year), tag)} ${t("clim.daysUnit")}`,
+                    sub: `${t("clim.normalShort")} ${fmtNum(it.normal, tag)} ${t("clim.daysUnit")}`,
+                    delta: `${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)} ${t("clim.vsAvg")}`,
                     deltaColor: Math.abs(delta) >= 1 ? (delta > 0 ? WARM : COLD) : undefined,
                     accent: it.color,
               }}
