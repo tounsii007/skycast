@@ -181,6 +181,54 @@ type T = (k: string) => string;
 
 /* ------------------------------- the banner ------------------------------- */
 
+/** A thin scale split into the four flight-category bands (LIFR→IFR→MVFR→VFR)
+ *  with a marker animating to where the current ceiling / visibility sits — so a
+ *  pilot reads at a glance how close the limiting factor is to the next band. */
+function ThresholdScale({
+  label,
+  valueNode,
+  value,
+  max,
+  bounds,
+  colors,
+  reduce,
+}: {
+  label: string;
+  valueNode: React.ReactNode;
+  value: number;
+  max: number;
+  bounds: [number, number, number];
+  colors: [string, string, string, string];
+  reduce: boolean;
+}) {
+  const segs = [
+    { w: bounds[0] / max, c: colors[0] },
+    { w: (bounds[1] - bounds[0]) / max, c: colors[1] },
+    { w: (bounds[2] - bounds[1]) / max, c: colors[2] },
+    { w: (max - bounds[2]) / max, c: colors[3] },
+  ];
+  const pos = Math.max(0, Math.min(1, value / max)) * 100;
+  return (
+    <div>
+      <div className="flex items-baseline justify-between text-[11px]">
+        <span className="text-ink-dim">{label}</span>
+        <span className="tnum font-medium text-ink-soft">{valueNode}</span>
+      </div>
+      <div className="relative mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full" aria-hidden="true">
+        {segs.map((s, i) => (
+          <div key={i} style={{ width: `${s.w * 100}%`, background: `${s.c}59` }} />
+        ))}
+        <motion.span
+          className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-2 ring-bg"
+          initial={reduce ? false : { left: "0%" }}
+          animate={{ left: `${pos}%` }}
+          transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+        />
+      </div>
+    </div>
+  );
+}
+
 function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
   const reduce = useReducedMotion();
   const color = categoryColor(fw.category);
@@ -192,7 +240,15 @@ function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
         : fw.limitedBy === "both"
           ? t("fw.byBoth")
           : t("fw.byNone");
-  const ceilTxt = Number.isFinite(fw.ceilingFt) ? `${n0(fw.ceilingFt, tag)} ft` : t("fw.unlimited");
+  const ceilFinite = Number.isFinite(fw.ceilingFt);
+  const visKm = fw.surface.visibilityM / 1000;
+  // Band colours left→right = worst→best (LIFR, IFR, MVFR, VFR).
+  const catColors: [string, string, string, string] = [
+    categoryColor("LIFR"),
+    categoryColor("IFR"),
+    categoryColor("MVFR"),
+    categoryColor("VFR"),
+  ];
   return (
     <GlassCard edge="spotlight" edgeColor={color} className="overflow-hidden">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -208,9 +264,6 @@ function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
           <div className="min-w-0">
             <CardLabel>{t("fw.category")}</CardLabel>
             <div className="mt-0.5 text-lg font-semibold text-ink">{decode}</div>
-            <div className="tnum text-sm text-ink-dim">
-              {t("fw.ceiling")} {ceilTxt} · {t("m.visibility")} {fmtNum(Math.round(fw.surface.visibilityM / 100) / 10, tag, { maximumFractionDigits: 1 })} km
-            </div>
           </div>
         </div>
         <div className="flex gap-2">
@@ -235,6 +288,28 @@ function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             );
           })}
         </div>
+      </div>
+      {/* How close the limiting factor is to the next category — ceiling (ft) and
+          visibility (km), each with the four bands + an animated marker. */}
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <ThresholdScale
+          label={t("fw.ceiling")}
+          valueNode={ceilFinite ? <CountUp value={fw.ceilingFt} format={(n) => `${n0(n, tag)} ft`} /> : t("fw.unlimited")}
+          value={ceilFinite ? fw.ceilingFt : 4000}
+          max={4000}
+          bounds={[500, 1000, 3000]}
+          colors={catColors}
+          reduce={reduce ?? false}
+        />
+        <ThresholdScale
+          label={t("m.visibility")}
+          valueNode={<CountUp value={visKm} format={(n) => `${fmtNum(Math.round(n * 10) / 10, tag, { maximumFractionDigits: 1 })} km`} />}
+          value={visKm}
+          max={11}
+          bounds={[1.6, 4.8, 8]}
+          colors={catColors}
+          reduce={reduce ?? false}
+        />
       </div>
     </GlassCard>
   );
