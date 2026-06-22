@@ -54,7 +54,11 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   // A single clickable place row: flag + localized name/country + live temp, plus
   // a star on the right that toggles favorite WITHOUT navigating (stopPropagation).
   // Shared by both the Favoriten and the Verlauf (history) lists.
-  const PlaceRow = ({ c, keyHint }: { c: GeoPlace; keyHint: string }) => {
+  // A render HELPER (not an inner component): called directly so it doesn't
+  // create a fresh component type each parent render — which would unmount/remount
+  // every row (DOM churn, lost animation/layout state). The returned element keeps
+  // its own `key` for list reconciliation.
+  const renderPlaceRow = (c: GeoPlace, keyHint: string) => {
     const fav = isFavorite(c.id);
     const temp = tempByKey.get(coordKey(c.latitude, c.longitude));
     return (
@@ -109,7 +113,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
       {(() => {
         // One sidebar row, shared by the everyday + Profi groups. The active-rail
         // layoutId is shared so it springs between any two routes.
-        const NavRow = ({ item }: { item: NavItem }) => {
+        const renderNavRow = (item: NavItem) => {
           const { href, key, icon: Icon } = item;
           const active = isActive(pathname, href);
           return (
@@ -138,16 +142,12 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
         };
         return (
           <nav aria-label={t("aria.navPrimary")} className="flex flex-col gap-1">
-            {PRIMARY_NAV.map((item) => (
-              <NavRow key={item.href} item={item} />
-            ))}
+            {PRIMARY_NAV.map((item) => renderNavRow(item))}
             {/* Professional / fachlich views, grouped under a quiet heading. */}
             <div className="eyebrow on-glass mt-3 px-3.5 pb-1 text-[10px] font-semibold text-ink-dim">
               {t("nav.proGroup")}
             </div>
-            {PRO_NAV.map((item) => (
-              <NavRow key={item.href} item={item} />
-            ))}
+            {PRO_NAV.map((item) => renderNavRow(item))}
           </nav>
         );
       })()}
@@ -162,9 +162,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
           </div>
           {favorites.length > 0 ? (
             <div className="flex flex-col gap-1">
-              {favorites.map((c, i) => (
-                <PlaceRow key={`fav-${c.id}-${i}`} c={c} keyHint={`fav-${c.id}-${i}`} />
-              ))}
+              {favorites.map((c, i) => renderPlaceRow(c, `fav-${c.id}-${i}`))}
             </div>
           ) : (
             <p className="px-2 pb-1 text-xs text-ink-dim">{t("sidebar.favEmpty")}</p>
@@ -180,9 +178,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
           </div>
           {recents.length > 0 ? (
             <div className="flex flex-col gap-1">
-              {recents.map((c, i) => (
-                <PlaceRow key={`hist-${c.id}-${i}`} c={c} keyHint={`hist-${c.id}-${i}`} />
-              ))}
+              {recents.map((c, i) => renderPlaceRow(c, `hist-${c.id}-${i}`))}
             </div>
           ) : (
             <p className="px-2 pb-1 text-xs text-ink-dim">{t("sidebar.recentEmpty")}</p>
