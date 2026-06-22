@@ -13,6 +13,7 @@ import '../../analytics/presentation/analytics_screen.dart';
 import '../../air_quality/presentation/air_quality_screen.dart';
 import '../../aviation/presentation/aviation_screen.dart';
 import '../../cities/presentation/cities_screen.dart';
+import '../../climate/presentation/climate_screen.dart';
 import '../../history/presentation/history_screen.dart';
 import '../../longrange/presentation/longrange_screen.dart';
 import '../../outlook/presentation/outlook_screen.dart';
@@ -106,6 +107,9 @@ class ProfileScreen extends ConsumerWidget {
                 _divider(),
                 _tile(Icons.history_rounded, l.t('page.historyTitle'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HistoryScreen()))),
+                _divider(),
+                _tile(Icons.eco_outlined, l.t('page.climateTitle'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ClimateScreen()))),
                 _divider(),
                 _tile(Icons.eco_rounded, l.t('title.airQuality'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AirQualityScreen()))),
