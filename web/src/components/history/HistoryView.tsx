@@ -287,6 +287,32 @@ export function HistoryView() {
               ariaLabel={t("hist.precip")}
             />
           </div>
+          {/* Rain↔snow split — the data carried rainSum (mm) + snowfallSum (cm)
+              but only the combined total was shown. */}
+          {(() => {
+            const rain = d.reduce((s, x) => s + Math.max(0, x.rainSum || 0), 0);
+            const snow = d.reduce((s, x) => s + Math.max(0, x.snowfallSum || 0), 0);
+            if (rain <= 0 && snow <= 0) return null;
+            const snowTxt = `${fmtNum(Math.round(snow * 10) / 10, tag)} cm`;
+            return (
+              <div
+                className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft"
+                role="img"
+                aria-label={`${conditionLabel("rain", code)} ${fmtPrecip(rain, units, tag)}${snow > 0 ? `, ${conditionLabel("snow", code)} ${snowTxt}` : ""}`}
+              >
+                <span className="flex items-center gap-1.5" aria-hidden="true">
+                  <CloudRain className="size-3.5 shrink-0" style={{ color: BRAND }} />
+                  <span className="tnum font-medium text-ink">{fmtPrecip(rain, units, tag)}</span>
+                </span>
+                {snow > 0 && (
+                  <span className="flex items-center gap-1.5" aria-hidden="true">
+                    <Snowflake className="size-3.5 shrink-0" style={{ color: "#cfe8ff" }} />
+                    <span className="tnum font-medium text-ink">{snowTxt}</span>
+                  </span>
+                )}
+              </div>
+            );
+          })()}
         </GlassCard>
 
         <GlassCard edge="spin" edgeColor={ACCENTS.mod}>
