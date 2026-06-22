@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   CalendarRange,
+  Cloud,
+  CloudRain,
   Droplets,
   Flame,
   Snowflake,
@@ -15,6 +17,7 @@ import {
 } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { useHistory } from "@/lib/hooks";
 import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
 import {
@@ -53,7 +56,7 @@ function windColor(kmh: number): string {
 
 export function HistoryView() {
   const { place, units } = useLocation();
-  const { t, tag } = useLocale();
+  const { t, tag, code } = useLocale();
   const [range, setRange] = useState<Range>("30");
   const days = Number(range);
   const { data: history, loading, error, retry } = useHistory(
@@ -323,6 +326,38 @@ export function HistoryView() {
             formatValue={(v) => fmtTemp(v, units, true, tag)}
             ariaLabel={t("hist.dailyBreakdown")}
           />
+          {/* Condition mix over the window — surfaces the per-day weatherCode
+              (sunny vs grey vs wet vs snow) that the data carried but never showed. */}
+          {(() => {
+            const b = { sun: 0, cloud: 0, wet: 0, snow: 0 };
+            for (const x of d) {
+              const k = weatherInfo(x.weatherCode).kind;
+              if (k === "snow") b.snow++;
+              else if (k === "rain" || k === "drizzle" || k === "thunder") b.wet++;
+              else if (k === "clear" || k === "partly") b.sun++;
+              else b.cloud++;
+            }
+            const chips = [
+              { icon: Sun, n: b.sun, color: ACCENTS.warn, kind: "clear" as const },
+              { icon: Cloud, n: b.cloud, color: ACCENTS.info, kind: "cloudy" as const },
+              { icon: CloudRain, n: b.wet, color: ACCENTS.cold, kind: "rain" as const },
+              { icon: Snowflake, n: b.snow, color: "#cfe8ff", kind: "snow" as const },
+            ].filter((c) => c.n > 0);
+            return (
+              <div
+                className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft"
+                role="img"
+                aria-label={chips.map((c) => `${fmtNum(c.n, tag)} ${conditionLabel(c.kind, code)}`).join(", ")}
+              >
+                {chips.map((c) => (
+                  <span key={c.kind} className="flex items-center gap-1.5" aria-hidden="true">
+                    <c.icon className="size-3.5 shrink-0" style={{ color: c.color }} />
+                    <span className="tnum font-medium text-ink">{fmtNum(c.n, tag)}</span>
+                  </span>
+                ))}
+              </div>
+            );
+          })()}
         </div>
       </GlassCard>
     </div>
