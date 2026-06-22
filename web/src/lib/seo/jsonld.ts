@@ -19,6 +19,26 @@ export function breadcrumbLd(city: City): object {
   };
 }
 
+export function countryBreadcrumbLd(countryCode: string): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: countryName(countryCode), item: `${SITE_URL}/country/${countrySlug(countryCode)}` },
+    ],
+  };
+}
+
+export function countryLd(countryCode: string): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Country",
+    name: countryName(countryCode),
+    url: `${SITE_URL}/country/${countrySlug(countryCode)}`,
+  };
+}
+
 export function placeLd(city: City): object {
   return {
     "@context": "https://schema.org",

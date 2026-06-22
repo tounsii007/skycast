@@ -132,6 +132,26 @@ export function nearbyCities(c: City, n: number): City[] {
     .map((x) => x.b);
 }
 
+/** Resolve a country URL slug (canonical or alias) to its ISO code. */
+export function countryCodeFromSlug(slug: string): string | null {
+  build();
+  return countryBySlug!.get(slug) ?? null;
+}
+
+/** The top-N most populous cities of a country (for the country hub page). */
+export function topCitiesOf(countryCode: string, n: number): City[] {
+  return WORLD_CITIES.filter((c) => c.countryCode === countryCode)
+    .sort((a, b) => b.pop - a.pop)
+    .slice(0, n);
+}
+
+/** Distinct canonical country slugs present in the dataset (sitemap + SSG). */
+export function allCountrySlugs(): string[] {
+  const set = new Set<string>();
+  for (const c of WORLD_CITIES) set.add(countrySlug(c.countryCode));
+  return [...set];
+}
+
 /** Every DISTINCT canonical city path (deduped by slug) — drives the sitemap. */
 export function allCityPaths(): string[] {
   build();
