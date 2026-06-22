@@ -1,4 +1,5 @@
 import type { CopilotContext } from "./copilot-engine";
+import type { RateLimitedResponse } from "./api-types";
 
 export interface CopilotTurn {
   role: "user" | "assistant";
@@ -89,7 +90,7 @@ export async function streamCopilot(
       let secs = Number(res.headers.get("retry-after"));
       if (!Number.isFinite(secs) || secs <= 0) {
         try {
-          secs = Number(((await res.json()) as { retryAfter?: number }).retryAfter);
+          secs = Number(((await res.json()) as RateLimitedResponse).retryAfter);
         } catch {
           /* no/!JSON body */
         }
