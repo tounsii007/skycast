@@ -38,6 +38,11 @@ interface Props {
    *  given as its y-values at the first and last x. Drawn on top, dashed, using
    *  the same y-scale as the series so it reads as "the fitted trend". */
   overlayLine?: { from: number; to: number; color?: string };
+  /** A SECOND data series drawn over the first on its OWN y-scale (so two
+   *  differently-scaled renewables read by shape). On scrub it gets its own
+   *  crosshair dot, and the `tip` callback can surface both values at the hovered
+   *  index — i.e. one tooltip covering BOTH lines. */
+  overlaySeries?: { values: number[]; color: string };
   /** Anchor the y-axis at 0 so curve height reflects absolute magnitude (default
    *  false). Use for non-negative metrics so a flat-low series doesn't get
    *  stretched to fill the height and exaggerate tiny fluctuations. */
@@ -75,6 +80,7 @@ export function Sparkline({
   formatValue,
   tip,
   ariaLabel,
+  overlaySeries,
 }: Props) {
   const reduce = useReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -108,6 +114,21 @@ export function Sparkline({
     pad + i * stepX,
     pad + (1 - (v - min) / span) * (height - pad * 2),
   ]);
+
+  // Optional second series on its OWN y-scale (independent magnitude), so two
+  // differently-scaled renewables overlay by shape; same x-step as the primary.
+  const ovPts: [number, number][] | null =
+    overlaySeries && overlaySeries.values.length
+      ? (() => {
+          const oMin0 = Math.min(...overlaySeries.values);
+          const oMax = Math.max(...overlaySeries.values);
+          const oMin = zeroBaseline ? Math.min(0, oMin0) : oMin0;
+          const oSpan = oMax - oMin || 1;
+          return overlaySeries.values.map(
+            (v, i) => [pad + i * stepX, pad + (1 - (v - oMin) / oSpan) * (height - pad * 2)] as [number, number],
+          );
+        })()
+      : null;
 
   // d3-shape: a monotone-cubic curve (smooth, no overshoot — the sparkline
   // standard) for both the stroke and the gradient area. Always renders the
@@ -222,6 +243,21 @@ export function Sparkline({
           transition={{ duration: 1.05, ease: EASE }}
         />
 
+        {ovPts && (
+          <motion.path
+            d={lineGen(ovPts) ?? ""}
+            fill="none"
+            stroke={overlaySeries!.color}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ filter: `drop-shadow(0 0 2px ${overlaySeries!.color})` }}
+            initial={animated ? { pathLength: 0 } : false}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.05, delay: animated ? 0.1 : 0, ease: EASE }}
+          />
+        )}
+
         {overlayLine && (
           <motion.line
             x1={pad}
@@ -278,6 +314,13 @@ export function Sparkline({
         <span
           className="pointer-events-none absolute size-2 rounded-full ring-2 ring-[var(--surface,#0b1220)]"
           style={{ left: leftPct(hover), top: topPx(hover), translate: "-50% -50%", background: color, boxShadow: `0 0 8px 1px ${color}` }}
+        />
+      )}
+      {/* …and a matching dot on the OVERLAY series, so a scrub marks both lines. */}
+      {hover !== null && ovPts && (
+        <span
+          className="pointer-events-none absolute size-2 rounded-full ring-2 ring-[var(--surface,#0b1220)]"
+          style={{ left: `${(ovPts[hover][0] / w) * 100}%`, top: `${ovPts[hover][1]}px`, translate: "-50% -50%", background: overlaySeries!.color, boxShadow: `0 0 8px 1px ${overlaySeries!.color}` }}
         />
       )}
 

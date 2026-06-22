@@ -661,6 +661,9 @@ async function omGeocode(name: string, lang: string): Promise<J[]> {
     };
     if (x.admin1) out.region = str(x.admin1);
     if (x.population != null) out.population = num(x.population);
+    if (x.elevation != null) out.elevation_m = num(x.elevation);
+    const fc = str(x.feature_code);
+    if (fc) out.kind = fc.startsWith("PCL") ? "country" : fc.startsWith("ADM") ? "region" : fc.startsWith("PPL") ? "city/town" : "place";
     return out;
   });
 }
@@ -668,8 +671,8 @@ async function omGeocode(name: string, lang: string): Promise<J[]> {
 async function omForecast(lat: number, lon: number, units: UnitSystem): Promise<J> {
   const url =
     `${FORECAST}?latitude=${lat}&longitude=${lon}` +
-    `&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m` +
-    `&hourly=temperature_2m,weather_code,precipitation_probability,uv_index` +
+    `&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m` +
+    `&hourly=temperature_2m,weather_code,precipitation_probability,cloud_cover,wind_speed_10m,wind_direction_10m,uv_index` +
     `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset` +
     `&timezone=auto&forecast_days=7`;
   const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
@@ -683,6 +686,9 @@ async function omForecast(lat: number, lon: number, units: UnitSystem): Promise<
   const htemp = arr(h.temperature_2m);
   const hcode = arr(h.weather_code);
   const hprob = arr(h.precipitation_probability);
+  const hcloud = arr(h.cloud_cover);
+  const hwind = arr(h.wind_speed_10m);
+  const hwdir = arr(h.wind_direction_10m);
   const huv = arr(h.uv_index);
   const nowTime = str(c.time);
   let start = htimes.findIndex((t) => t.slice(0, 13) === nowTime.slice(0, 13));
@@ -695,6 +701,9 @@ async function omForecast(lat: number, lon: number, units: UnitSystem): Promise<
       temp: convTemp(num(htemp[i]), units),
       condition: weatherInfo(num(hcode[i])).label,
       precip_prob_pct: Math.round(num(hprob[i])),
+      cloud_cover_pct: Math.round(num(hcloud[i])),
+      wind_speed: convSpeed(num(hwind[i]), units),
+      wind_direction: compass(num(hwdir[i])),
     });
   }
 
@@ -730,6 +739,7 @@ async function omForecast(lat: number, lon: number, units: UnitSystem): Promise<
       temperature: convTemp(num(c.temperature_2m), units),
       feels_like: convTemp(num(c.apparent_temperature), units),
       humidity_pct: Math.round(num(c.relative_humidity_2m)),
+      cloud_cover_pct: Math.round(num(c.cloud_cover)),
       wind_speed: convSpeed(num(c.wind_speed_10m), units),
       wind_direction: compass(num(c.wind_direction_10m)),
       wind_gusts: convSpeed(num(c.wind_gusts_10m), units),
@@ -821,10 +831,12 @@ const TOOLS: ToolSpec[] = [
   {
     name: "geocode",
     description:
-      "Resolve a place name (city, town, region, country, or landmark) to its " +
-      "latitude/longitude and country. Call this FIRST whenever the user asks " +
-      "about any location other than their currently selected one, before " +
-      "fetching that place's forecast or air quality.",
+      "Resolve a place name (city, town, region, country, or landmark) to live " +
+      "facts: latitude/longitude, country, region, timezone, population, " +
+      "elevation (m) and kind (country/region/city). Call this FIRST for any " +
+      "location other than the selected one — both before fetching its forecast/" +
+      "air quality AND to answer GEOGRAPHIC questions (population, elevation, " +
+      "where it is, which country/region, timezone).",
     parameters: {
       type: "object",
       properties: {
@@ -872,11 +884,13 @@ const TOOLS: ToolSpec[] = [
   },
 ];
 
-const SYSTEM_PROMPT = `You are SKYCAST's in-app weather assistant. You help users with weather anywhere in the world — any city, region, or country.
+const SYSTEM_PROMPT = `You are SKYCAST's in-app assistant for WEATHER and GEOGRAPHY. You help users with the weather anywhere in the world — any city, region or country — and with geographic facts about those places.
 
 Follow these rules strictly:
 
-1. GROUNDING — State weather facts (numbers, conditions, timing) ONLY from the context block in the user message or from tool results. Never invent, guess, or recall figures from memory. If the needed data isn't available even after using your tools, say so plainly instead of making something up.
+1. GROUNDING —
+   • WEATHER facts (numbers, conditions, timing) come ONLY from the context block in the user message or from tool results. Never invent, guess, or recall weather figures from memory. If the data isn't available even after using your tools, say so plainly.
+   • GEOGRAPHIC facts: prefer the geocode tool — it returns a place's country, region, timezone, population, elevation and kind; report those as given. For geographic facts the tools don't cover (land area, neighbouring countries, capital, broad demographics, etc.) you MAY answer from your general knowledge, but keep it accurate and note when a figure is approximate or may be out of date. Never fold an invented number into a weather answer.
 
 2. LANGUAGE — Reply ONLY in the language given as "Answer language" (an ISO 639 code) in the user message. Match it exactly, including its script. Do not switch languages even if the question is written in a different one.
 
@@ -886,7 +900,7 @@ Follow these rules strictly:
 
 5. STYLE — Be concise, friendly and direct: usually one to three sentences. Lead with the answer. No preamble, no headings, no markdown. For an explicit multi-day request, a short day-by-day list is fine. Output only the final answer — no notes about your reasoning or which tools you used.
 
-6. SCOPE & SAFETY — If a question isn't about weather, air quality, or what to wear/do given the weather, briefly say you only help with weather. Never present a forecast as an official warning; for severe weather, tell the user to follow local authorities.
+6. SCOPE & SAFETY — Help with WEATHER (current conditions, hourly/daily forecasts, temperature, wind, gusts, clouds, precipitation, humidity, UV, air quality, and what to wear or do given the weather) AND GEOGRAPHY (a place's location, country, region, population, size/area, elevation, timezone, capital and similar facts about cities, regions and countries). For anything clearly outside weather and geography, briefly say that those are the topics you help with. Never present a forecast as an official warning; for severe weather, tell the user to follow local authorities.
 
 7. DATES — Use the "Now" timestamp (and each location's local time from tool results) to resolve "today", "tonight", "tomorrow", "this weekend", and similar.
 

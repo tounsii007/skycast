@@ -517,11 +517,29 @@ export function ProBoard() {
           {/* Modern dual 24h generation profile: solar (amber, filled area) and
               wind (cyan line) overlaid — each scaled to its own range so the
               SHAPE/timing of both renewables reads at a glance. */}
+          {/* ONE interactive chart: solar (amber, filled) + wind (cyan) overlaid
+              on their own scales. A scrub now marks BOTH curves and the tooltip
+              carries BOTH values at the hovered hour (solar W/m² + wind %). */}
           <div className="relative mt-3 h-[60px]">
-            <Sparkline values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={60} interactive ariaLabel={t("pro.sec.renewable")} times={hourLabels} zeroBaseline dot={false} live={false} formatValue={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
-            <div className="pointer-events-none absolute inset-0">
-              <Sparkline values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={60} zeroBaseline fill={false} dot={false} live={false} />
-            </div>
+            <Sparkline
+              values={solar.series.length ? solar.series : [0, 0]}
+              color={ACCENTS.mod}
+              height={60}
+              interactive
+              ariaLabel={t("pro.sec.renewable")}
+              times={hourLabels}
+              zeroBaseline
+              dot={false}
+              live={false}
+              overlaySeries={{ values: wind.series.length ? wind.series : [0, 0], color: BRAND }}
+              tip={(i) => ({
+                label: hourLabels[i],
+                value: `${fmtNum(Math.round(solar.series[i] ?? 0), tag)} W/m² · ${t("pro.sec.solar")}`,
+                accent: ACCENTS.mod,
+                delta: `${fmtNum(Math.round(wind.series[i] ?? 0), tag)} % · ${t("pro.sec.wind")}`,
+                deltaColor: BRAND,
+              })}
+            />
           </div>
           <div className="mt-1.5 flex items-center gap-4 text-[10px] text-ink-dim">
             <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-mod" />{t("pro.sec.solar")}</span>
