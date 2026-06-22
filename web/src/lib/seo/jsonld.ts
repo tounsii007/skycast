@@ -1,0 +1,49 @@
+// Schema.org JSON-LD builders for the SEO weather pages. Emitted into a
+// <script type="application/ld+json"> so Google can surface breadcrumb + FAQ rich
+// results and understand the place. Only valid schema.org types are used
+// (there is no schema.org/WeatherForecast — the live conditions live in the FAQ
+// answers + the page body instead).
+import { SITE_URL } from "@/lib/site";
+import type { City } from "@/lib/world-cities";
+import { countryName, countrySlug, cityPath } from "./locations";
+
+export function breadcrumbLd(city: City): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: countryName(city.countryCode), item: `${SITE_URL}/country/${countrySlug(city.countryCode)}` },
+      { "@type": "ListItem", position: 3, name: city.name, item: `${SITE_URL}${cityPath(city)}` },
+    ],
+  };
+}
+
+export function placeLd(city: City): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "City",
+    name: city.name,
+    url: `${SITE_URL}${cityPath(city)}`,
+    geo: { "@type": "GeoCoordinates", latitude: city.lat, longitude: city.lon },
+    containedInPlace: { "@type": "Country", name: countryName(city.countryCode) },
+  };
+}
+
+export function faqLd(qas: Array<{ q: string; a: string }>): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: qas.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+}
+
+/** Serialize a list of JSON-LD objects for a <script> tag, escaping `<` so a
+ *  value can never break out of the script element. */
+export function jsonLdScript(blocks: object[]): string {
+  return JSON.stringify(blocks).replace(/</g, "\\u003c");
+}

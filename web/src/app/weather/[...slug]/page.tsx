@@ -6,6 +6,7 @@ import { getForecastDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { compass } from "@/lib/units";
 import { SITE_URL } from "@/lib/site";
+import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
 export const revalidate = 1800;
@@ -57,6 +58,7 @@ export default async function CityWeatherPage({ params }: Props) {
   if (!fc) {
     return (
       <div className="pb-6">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city), placeLd(city)]) }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           Weather in {city.name}, {country}
         </h1>
@@ -101,8 +103,28 @@ export default async function CityWeatherPage({ params }: Props) {
   const fmtDay = (iso: string) =>
     new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
+  // FAQ rich-result data, built from the live conditions (unique per city).
+  const faqs: Array<{ q: string; a: string }> = [
+    { q: `What is the weather in ${city.name} today?`, a: summary },
+    {
+      q: `What is the temperature in ${city.name} right now?`,
+      a: `It is currently ${round(c.temperature)}°C in ${city.name}${feelsClause}, with ${cond.toLowerCase()}.`,
+    },
+  ];
+  if (today) {
+    faqs.push({
+      q: `Will it rain in ${city.name} today?`,
+      a:
+        today.precipitationProbability >= 30
+          ? `Yes — there is a ${round(today.precipitationProbability)}% chance of precipitation in ${city.name} today.`
+          : `Little to no precipitation is expected in ${city.name} today (a ${round(today.precipitationProbability)}% chance).`,
+    });
+  }
+  const ld = jsonLdScript([breadcrumbLd(city), placeLd(city), faqLd(faqs)]);
+
   return (
     <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href="/" className="transition hover:text-ink">Home</Link>
         <span className="mx-1.5 opacity-40">/</span>
