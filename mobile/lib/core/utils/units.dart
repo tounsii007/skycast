@@ -21,6 +21,11 @@ String fmtSpeed(double kmh, UnitSystem u) => toSpeed(kmh, u).round().toString();
 
 String fmtDist(double km, UnitSystem u) => toDistance(km, u).toStringAsFixed(1);
 
+double toPrecip(double mm, UnitSystem u) => u == UnitSystem.imperial ? mm / 25.4 : mm;
+String precipUnit(UnitSystem u) => u == UnitSystem.imperial ? 'in' : 'mm';
+String fmtPrecip(double mm, UnitSystem u) =>
+    u == UnitSystem.imperial ? toPrecip(mm, u).toStringAsFixed(2) : mm.toStringAsFixed(1);
+
 const _compass = [
   'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
   'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW',

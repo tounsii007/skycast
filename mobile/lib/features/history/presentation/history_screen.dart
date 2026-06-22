@@ -74,7 +74,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 _card(l.t('hist.precip'), BarSeries(
                   values: [for (final d in h.days) d.precipitationSum],
                   color: AppColors.accent,
-                  formatValue: (v) => '${v.toStringAsFixed(1)} mm',
+                  formatValue: (v) => '${fmtPrecip(v, units)} ${precipUnit(units)}',
                   tickEvery: (h.days.length / 5).ceil(),
                   tickLabel: (i) => DateFormat.Md().format(h.days[i].date),
                   height: 60,
@@ -127,7 +127,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       _stat(fmtTemp(t.meanTemp, units), l.t('hist.avg'), AppColors.accent),
       _stat(tempTrend.$1, l.t('hist.temperature'), tempTrend.$2),
       _stat(windTrend.$1, l.t('m.wind'), windTrend.$2),
-      _stat('${t.totalPrecip.toStringAsFixed(0)} mm', l.t('hist.precip'), AppColors.primary),
+      _stat('${fmtPrecip(t.totalPrecip, units)} ${precipUnit(units)}', l.t('hist.precip'), AppColors.primary),
       _stat('${t.totalSunshine.toStringAsFixed(0)} h', l.t('hist.sunshine'), AppColors.warning),
     ]);
   }
@@ -154,7 +154,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       Wrap(spacing: 10, runSpacing: 10, children: [
         if (t.warmest != null) _hi('🔥', l.t('hist.warmest'), '${fmtTemp(t.warmest!.tempMax, units)} · ${d(t.warmest!.date)}'),
         if (t.coldest != null) _hi('❄️', l.t('hist.coldest'), '${fmtTemp(t.coldest!.tempMin, units)} · ${d(t.coldest!.date)}'),
-        if (t.wettest != null) _hi('🌧️', l.t('hist.wettest'), '${t.wettest!.precipitationSum.toStringAsFixed(1)} mm · ${d(t.wettest!.date)}'),
+        if (t.wettest != null) _hi('🌧️', l.t('hist.wettest'), '${fmtPrecip(t.wettest!.precipitationSum, units)} ${precipUnit(units)} · ${d(t.wettest!.date)}'),
         if (t.windiest != null) _hi('💨', l.t('hist.windiest'), '${fmtSpeed(t.windiest!.windGustMax, units)} ${speedUnit(units)} · ${d(t.windiest!.date)}'),
       ]),
     ]);

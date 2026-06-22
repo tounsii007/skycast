@@ -96,7 +96,7 @@ class ClimateScreen extends ConsumerWidget {
         const SizedBox(height: 12),
         HeatStrip(values: temps, colorFor: tempColor, formatValue: (v) => fmtTemp(v, units), tickEvery: 1, tickLabel: mon, height: 30),
         const SizedBox(height: 14),
-        BarSeries(values: c.monthlyPrecipNormal, color: AppColors.accent, formatValue: (v) => '${v.round()} mm', tickEvery: 1, tickLabel: mon, height: 50),
+        BarSeries(values: c.monthlyPrecipNormal, color: AppColors.accent, formatValue: (v) => '${fmtPrecip(v, units)} ${precipUnit(units)}', tickEvery: 1, tickLabel: mon, height: 50),
       ]),
     );
   }
@@ -124,7 +124,7 @@ class ClimateScreen extends ConsumerWidget {
       const SizedBox(height: 10),
       if (c.warmest != null) _rec('🔥', l.t('clim.warmest'), '${fmtTemp(c.warmest!.value, units)} · ${d(c.warmest!.date)}'),
       if (c.coldest != null) _rec('❄️', l.t('clim.coldest'), '${fmtTemp(c.coldest!.value, units)} · ${d(c.coldest!.date)}'),
-      if (c.wettest != null) _rec('🌧️', l.t('clim.wettest'), '${c.wettest!.value.toStringAsFixed(1)} mm · ${d(c.wettest!.date)}'),
+      if (c.wettest != null) _rec('🌧️', l.t('clim.wettest'), '${fmtPrecip(c.wettest!.value, units)} ${precipUnit(units)} · ${d(c.wettest!.date)}'),
     ]);
   }
 

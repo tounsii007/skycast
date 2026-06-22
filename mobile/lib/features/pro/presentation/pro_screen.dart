@@ -277,7 +277,7 @@ class ProScreen extends ConsumerWidget {
             _chip('${l.t('pro.spray')}: ${p.sprayOk ? l.t('pro.yes') : l.t('pro.no')}', p.sprayOk ? ProBand.good : AppColors.warning, true),
           ]),
           const SizedBox(height: 10),
-          _meta('${l.t('pro.gdd')} ${p.gdd.toStringAsFixed(1)} · ${l.t('pro.et0')} ${p.et0.toStringAsFixed(1)} mm'),
+          _meta('${l.t('pro.gdd')} ${p.gdd.toStringAsFixed(1)} · ${l.t('pro.et0')} ${fmtPrecip(p.et0, u)} ${precipUnit(u)}'),
           const SizedBox(height: 10),
           Sparkline(values: p.rainSeries, color: ProBand.good, zeroBaseline: true, height: 44),
         ],
