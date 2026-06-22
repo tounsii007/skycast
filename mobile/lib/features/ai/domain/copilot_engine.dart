@@ -254,6 +254,7 @@ String detectIntent(String question, CopilotContext ctx) {
   bool has(String intent) => l.keywords(intent).any((w) => q.contains(w));
 
   if (has('rain')) return 'rain';
+  if (has('swim')) return 'swim';
   if (has('wear')) return 'wear';
   if (has('outdoor')) return 'outdoor';
   if (has('uv')) return 'uv';
@@ -325,6 +326,14 @@ String answerIntent(String intent, CopilotContext ctx) {
     case 'where':
       final loc = ctx.place.country.isNotEmpty ? '${ctx.place.name}, ${ctx.place.country}' : ctx.place.name;
       return l.fmt('a.location', {'place': loc});
+    case 'swim':
+      final kind = weatherKind(c.weatherCode);
+      final ok = c.temperature >= 24 &&
+          c.windSpeed < 25 &&
+          kind != WeatherKind.thunder &&
+          kind != WeatherKind.rain &&
+          kind != WeatherKind.drizzle;
+      return l.fmt(ok ? 'a.swimYes' : 'a.swimNo', {'place': ctx.place.name, 'temp': fmtTemp(c.temperature, ctx.units)});
     default:
       return l.fmt('a.fallback', {'place': ctx.place.name});
   }

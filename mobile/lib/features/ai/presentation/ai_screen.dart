@@ -30,6 +30,9 @@ const _prompts = <(String, String)>[
   ('air', 'sug.air'),
   ('allergy', 'sug.allergy'),
   ('uv', 'sug.uv'),
+  ('swim', 'sug.swim'),
+  ('week', 'sug.week'),
+  ('where', 'sug.where'),
 ];
 
 class AiScreen extends ConsumerStatefulWidget {

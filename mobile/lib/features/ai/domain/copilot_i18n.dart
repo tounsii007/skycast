@@ -185,6 +185,8 @@ const _phrases = {
     'a.umbrellaNo': 'You should be fine without an umbrella — no meaningful rain is expected in {place} for several hours.',
     'a.outdoor': 'Outdoor conditions look {verdict} right now (score {score}/100): {cond}, {temp}, wind {wind} {spd}.',
     'v.great': 'great', 'v.okay': 'okay', 'v.poor': 'poor',
+    'a.swimYes': 'Great for a swim in {place} — it\'s {temp} and calm.',
+    'a.swimNo': 'Not ideal for swimming in {place} right now ({temp}).',
     'a.uv': 'The UV index is {uv} ({band}). {advice}',
     'a.uvHigh': 'Wear SPF 30+, sunglasses and a hat, and seek shade at midday.',
     'a.uvLow': 'Low risk, but light protection never hurts.',
@@ -228,6 +230,8 @@ const _phrases = {
     'a.umbrellaNo': 'Ohne Regenschirm bist du gut dran — in {place} ist mehrere Stunden kein nennenswerter Regen zu erwarten.',
     'a.outdoor': 'Outdoor-Bedingungen sind gerade {verdict} (Wert {score}/100): {cond}, {temp}, Wind {wind} {spd}.',
     'v.great': 'super', 'v.okay': 'okay', 'v.poor': 'schlecht',
+    'a.swimYes': 'Gut zum Schwimmen in {place} — {temp} und ruhig.',
+    'a.swimNo': 'Gerade nicht ideal zum Schwimmen in {place} ({temp}).',
     'a.uv': 'Der UV-Index ist {uv} ({band}). {advice}',
     'a.uvHigh': 'LSF 30+, Sonnenbrille und Hut tragen und mittags Schatten suchen.',
     'a.uvLow': 'Geringes Risiko, aber leichter Schutz schadet nie.',
@@ -1431,6 +1435,7 @@ const _keywords = {
     'allergy': ['allergy', 'pollen', 'hay fever', 'sneez'], 'wind': ['wind', 'windy', 'gust'],
     'tomorrow': ['tomorrow'], 'week': ['week', 'coming days', 'forecast'], 'temp': ['hot', 'cold', 'warm', 'temperature', 'temp', 'degree'],
     'greeting': ['hello', 'hey', 'thanks', 'thank you', 'help', 'what can you'], 'where': ['where', 'which city', 'location'],
+    'swim': ['swim', 'swimming', 'beach', 'sea', 'pool', 'bathing'],
   },
   'de': {
     'rain': ['regen', 'schirm', 'nass', 'regnet'], 'wear': ['anziehen', 'kleidung', 'jacke', 'mantel', 'tragen'],
@@ -1439,6 +1444,7 @@ const _keywords = {
     'allergy': ['allergie', 'pollen', 'heuschnupfen'], 'wind': ['wind', 'windig', 'böen'],
     'tomorrow': ['morgen'], 'week': ['woche', 'nächsten tage', 'vorhersage'], 'temp': ['heiß', 'kalt', 'warm', 'temperatur', 'grad'],
     'greeting': ['hallo', 'hi', 'hey', 'danke', 'hilfe', 'was kannst du'], 'where': ['wo', 'welche stadt', 'standort'],
+    'swim': ['schwimm', 'baden', 'see', 'meer', 'pool', 'strand'],
   },
   'fr': {
     'rain': ['parapluie', 'pluie', 'mouillé', 'averse'], 'wear': ['porter', 'vêtement', 'veste', 'manteau', 'habiller'],
