@@ -20,16 +20,27 @@ export interface RainViewerData {
 // tilecache.rainviewer.com from its server-side allowlist.
 const TILE_PROXY = "/api/tiles/rainviewer";
 
+/** The (subset of the) raw RainViewer maps payload we consume, via /api/radar. */
+interface RawFrame {
+  time: number;
+  path: string;
+}
+interface RawRainViewer {
+  host?: string;
+  radar?: { past?: RawFrame[]; nowcast?: RawFrame[] };
+  satellite?: { infrared?: RawFrame[] };
+}
+
 export async function getRainViewer(signal?: AbortSignal): Promise<RainViewerData> {
   const res = await fetch("/api/radar", { signal });
   if (!res.ok) throw new Error("RainViewer unavailable");
-  const d = await res.json();
-  const past: RadarFrame[] = (d.radar?.past ?? []).map((f: { time: number; path: string }) => ({
+  const d = (await res.json()) as RawRainViewer;
+  const past: RadarFrame[] = (d.radar?.past ?? []).map((f) => ({
     time: f.time,
     path: f.path,
     kind: "past" as const,
   }));
-  const nowcast: RadarFrame[] = (d.radar?.nowcast ?? []).map((f: { time: number; path: string }) => ({
+  const nowcast: RadarFrame[] = (d.radar?.nowcast ?? []).map((f) => ({
     time: f.time,
     path: f.path,
     kind: "nowcast" as const,
