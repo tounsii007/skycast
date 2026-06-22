@@ -174,6 +174,15 @@ export default async function CityWeatherPage({ params }: Props) {
         </ul>
       </section>
 
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={cityPath(city).replace("/weather/", "/air-quality/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Air quality</Link>
+          <Link href={cityPath(city).replace("/weather/", "/pollen/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Pollen forecast</Link>
+          <Link href={`/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Best weather in {country}</Link>
+        </div>
+      </section>
+
       <section className="rounded-3xl glass p-5" aria-label="Nearby cities">
         <h2 className="text-sm font-semibold text-ink">Nearby Cities</h2>
         <div className="mt-3 flex flex-wrap gap-2">

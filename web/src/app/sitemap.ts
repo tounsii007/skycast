@@ -35,10 +35,18 @@ function seoPaths(): string[] {
   if (cachedPaths) return cachedPaths;
   const cities = allCityPaths(); // /weather/<country>/<city>
   const out: string[] = [...cities];
-  for (const s of allCountrySlugs()) out.push(`/country/${s}`);
+  for (const s of allCountrySlugs()) {
+    out.push(`/country/${s}`);
+    out.push(`/best-weather/${s}`); // live per-country ranking hub
+  }
   for (const p of allAirportPaths()) out.push(p); // /airport/<iata>
   for (const p of cities) out.push(p.replace("/weather/", "/air-quality/"));
   for (const p of cities) out.push(p.replace("/weather/", "/pollen/"));
+  // Curated comparison pages (the combinatorial space is unbounded, so only the
+  // showcase pairs are listed; the rest are reachable but not crawled wholesale).
+  for (const pair of ["london-vs-paris", "new-york-city-vs-los-angeles", "tokyo-vs-singapore", "dubai-vs-doha", "barcelona-vs-rome"]) {
+    out.push(`/compare/${pair}`);
+  }
   cachedPaths = out;
   return out;
 }

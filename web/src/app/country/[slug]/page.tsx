@@ -78,6 +78,13 @@ export default async function CountryWeatherPage({ params }: Props) {
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
       </header>
 
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">Explore {country}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={`/best-weather/${countrySlug(cc)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Best weather right now →</Link>
+        </div>
+      </section>
+
       <section className="rounded-3xl glass p-5" aria-label="Cities">
         <h2 className="text-sm font-semibold text-ink">Cities in {country}</h2>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
