@@ -12,11 +12,14 @@ import { cn } from "@/lib/cn";
  * Measured once per hover session (call `measure` on pointer-enter / focus, not
  * per move) so it stays allocation- and layout-thrash-free.
  */
-export function useTipFlip(estTipHeight = 76): {
+export function useTipFlip(estTipHeight = 100): {
   wrapRef: RefObject<HTMLDivElement | null>;
   flipBelow: boolean;
   measure: () => void;
 } {
+  // Charts pin their chip 128% of its height ABOVE the strip, so the clearance
+  // needed above is larger than the chip itself — the 100px default covers the
+  // tallest (label + value + sub + delta) chip. HoverTip passes a smaller value.
   const wrapRef = useRef<HTMLDivElement>(null);
   const [flipBelow, setFlipBelow] = useState(false);
   const measure = useCallback(() => {
