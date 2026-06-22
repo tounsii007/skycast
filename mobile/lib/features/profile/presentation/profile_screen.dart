@@ -14,6 +14,7 @@ import '../../air_quality/presentation/air_quality_screen.dart';
 import '../../aviation/presentation/aviation_screen.dart';
 import '../../cities/presentation/cities_screen.dart';
 import '../../history/presentation/history_screen.dart';
+import '../../longrange/presentation/longrange_screen.dart';
 import '../../outlook/presentation/outlook_screen.dart';
 import '../../pro/presentation/pro_screen.dart';
 import '../../severe/presentation/severe_screen.dart';
@@ -96,6 +97,9 @@ class ProfileScreen extends ConsumerWidget {
                 _divider(),
                 _tile(Icons.calendar_month_rounded, l.t('center.outlook'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OutlookScreen()))),
+                _divider(),
+                _tile(Icons.timeline_rounded, l.t('page.longrangeTitle'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LongrangeScreen()))),
                 _divider(),
                 _tile(Icons.bar_chart_rounded, l.t('title.analytics'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AnalyticsScreen()))),
