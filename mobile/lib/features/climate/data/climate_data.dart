@@ -26,6 +26,7 @@ class ClimateData {
   final int frost, ice, summer, hot, tropical;
   final ClimateRecord? warmest, coldest, wettest, warmestNight, coldestDay, biggestSwing;
   final int baselineStartYear, baselineEndYear;
+  final int refYearDays;
   final ClimateTrend? trend;
   const ClimateData({
     required this.monthlyTempNormal,
@@ -49,6 +50,7 @@ class ClimateData {
     required this.biggestSwing,
     required this.baselineStartYear,
     required this.baselineEndYear,
+    required this.refYearDays,
     required this.trend,
   });
 }
@@ -227,6 +229,7 @@ final climateProvider = FutureProvider<ClimateData>((ref) async {
     biggestSwing: biggestSwing,
     baselineStartYear: baseStartYear,
     baselineEndYear: baseEndYear,
+    refYearDays: refYear.mean.where((x) => !x.isNaN).length,
     trend: trend,
   );
 });

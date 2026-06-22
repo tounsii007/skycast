@@ -177,7 +177,11 @@ class ClimateScreen extends ConsumerWidget {
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Icon(Icons.info_outline_rounded, size: 18, color: AppColors.primary),
           const SizedBox(width: 10),
-          Expanded(child: Text('${l.t('clim.baseline')} ${c.baselineStartYear}–${c.baselineEndYear} · ERA5', style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
+          Expanded(child: Text(
+            '${l.t('clim.baseline')} ${c.baselineStartYear}–${c.baselineEndYear} · ERA5'
+            '${c.refYearDays > 0 && c.refYearDays < 360 ? ' · ${l.t('clim.ytd').replaceAll('{n}', '${c.refYearDays}')}' : ''}',
+            style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft),
+          )),
         ]),
       );
 }
