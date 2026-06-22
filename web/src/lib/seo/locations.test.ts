@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { slugify, countryName, countrySlug, resolveCityPath, cityPath, topCityParams, nearbyCities, allCityPaths, cityPathCount } from "./locations";
+import { slugify, countryName, countrySlug, resolveCityPath, resolveCityLoose, cityPath, topCityParams, nearbyCities, allCityPaths, cityPathCount } from "./locations";
 
 describe("seo/locations slugs", () => {
   it("slugifies with diacritic folding", () => {
@@ -63,9 +63,33 @@ describe("seo/locations SSG params + nearby", () => {
   it("exposes deduped city paths for the sitemap", () => {
     const paths = allCityPaths();
     expect(paths.length).toBe(cityPathCount());
-    expect(paths.length).toBeGreaterThan(10000);
+    expect(paths.length).toBeGreaterThan(100000);
     expect(new Set(paths).size).toBe(paths.length); // unique
     expect(paths.every((p) => p.startsWith("/weather/"))).toBe(true);
     expect(paths).toContain("/weather/france/paris");
+  });
+});
+
+describe("seo/locations worldwide village coverage (GeoNames cities500)", () => {
+  it("resolves small towns & villages, not just big cities", () => {
+    // pop ~7k / ~12k / ~25k / ~30k / ~17k — all below the old 30k cutoff.
+    expect(resolveCityPath(["germany", "colbe"])?.city.name).toBe("Cölbe");
+    expect(resolveCityPath(["germany", "langgons"])?.city.name).toBe("Langgöns");
+    expect(resolveCityPath(["germany", "butzbach"])?.city.name).toBe("Butzbach");
+    expect(resolveCityPath(["tunisia", "douz"])?.city.name).toBe("Douz");
+    expect(resolveCityPath(["tunisia", "carthage"])?.city.name).toBe("Carthage");
+  });
+
+  it("disambiguates Frankfurt am Main vs Frankfurt (Oder) by slug", () => {
+    expect(resolveCityPath(["germany", "frankfurt-am-main"])?.city.name).toBe("Frankfurt am Main");
+    expect(resolveCityPath(["germany", "frankfurt-oder"])?.city.name).toBe("Frankfurt (Oder)");
+  });
+
+  it("indexes the full worldwide place set (>100k)", () => {
+    expect(cityPathCount()).toBeGreaterThan(100000);
+  });
+
+  it("resolveCityLoose finds a bare village slug worldwide", () => {
+    expect(resolveCityLoose(["colbe"])?.city.name).toBe("Cölbe");
   });
 });

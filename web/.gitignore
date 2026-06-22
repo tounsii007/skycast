@@ -41,9 +41,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# raw GeoNames dumps used only to regenerate src/lib/world-cities.ts
+# raw GeoNames dumps used only to regenerate the place datasets
 /scripts/cities15000.txt
 /scripts/cities15000.zip
+/scripts/cities500.txt
+/scripts/cities500.zip
 
 # local dev-server runtime artifacts (start.ps1 / stop.ps1)
 /dev.log

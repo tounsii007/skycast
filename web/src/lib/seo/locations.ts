@@ -1,12 +1,15 @@
 // SERVER-ONLY (by convention — keep out of client bundles): this imports the
-// 727 KB WORLD_CITIES dataset. Only import from server components, route
+// ~8 MB WORLD_PLACES dataset. Only import from server components, route
 // handlers, sitemap.ts, and metadata — never from a "use client" module.
 //
-// The location → URL-slug layer for the SEO weather pages. Cities come from
-// WORLD_CITIES (GeoNames, pop ≥ 30 000, ~19.3 k). The dataset has no admin1, so
-// the canonical city URL is 2-level (/weather/<country>/<city>); a 3-level form
+// The location → URL-slug layer for the SEO weather pages. Places come from
+// WORLD_PLACES (GeoNames cities500 — EVERY town/village with pop ≥ 500 or an
+// admin seat, ~234 k worldwide). The dataset has no admin1, so the canonical city
+// URL is 2-level (/weather/<country>/<city>); a 3-level form
 // (/weather/<country>/<region>/<city>) also resolves (region is informational).
-import { WORLD_CITIES, type City } from "@/lib/world-cities";
+// On a name collision within a country the most-populous place wins.
+import { type City } from "@/lib/world-cities";
+import { WORLD_PLACES as WORLD_CITIES } from "@/lib/seo/world-places";
 
 const enRegion: Intl.DisplayNames | null = (() => {
   try {
