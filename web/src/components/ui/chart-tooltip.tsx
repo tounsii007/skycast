@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
 
 /**
@@ -154,34 +154,32 @@ export function TooltipCard({ content }: { content: TipContent }) {
 
 /**
  * Wraps a non-chart element (a stat tile, a gauge, an SVG) so it reveals a
- * personalized TooltipCard on hover, keyboard focus AND touch tap — closing the
- * hover-only trap. `anchor` flips the card below for tiles near the top edge.
+ * personalized tooltip on hover, keyboard focus AND touch tap — closing the
+ * hover-only trap. The chip renders in a body PORTAL (ChartTip), so it can never
+ * be clipped by the tile's overflow-hidden card; it sits above, flipping below
+ * only at the viewport edge.
  */
 export function HoverTip({
   tip,
   children,
   className,
   ariaLabel,
-  anchor = "top",
 }: {
   tip: TipContent;
   children: ReactNode;
   className?: string;
   ariaLabel?: string;
-  /** Preferred side; overridden to "bottom" when anchoring above would clip the
-   *  tile against its (overflow-hidden) card's top edge. */
-  anchor?: "top" | "bottom";
 }) {
-  const reduce = useReducedMotion();
-  const [open, setOpen] = useState(false);
-  const { wrapRef, flipBelow, measure } = useTipFlip(64);
-  // Default to the caller's preference, but force below when there isn't room
-  // above within the clipping card (so the chip is never cut off at the top).
-  const below = anchor === "bottom" || flipBelow;
-  const start = () => {
-    measure();
-    setOpen(true);
+  const reduce = useReducedMotion() ?? false;
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [anchor, setAnchor] = useState<{ x: number; top: number; bottom: number } | null>(null);
+  const open = () => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    setAnchor({ x: r.left + r.width / 2, top: r.top, bottom: r.bottom });
   };
+  const close = () => setAnchor(null);
   return (
     <div
       ref={wrapRef}
@@ -189,30 +187,13 @@ export function HoverTip({
       tabIndex={0}
       role="img"
       aria-label={ariaLabel}
-      onPointerEnter={start}
-      onPointerLeave={() => setOpen(false)}
-      onFocus={start}
-      onBlur={() => setOpen(false)}
-      // Tap opens (touch); never toggle-closes while a mouse still hovers.
-      onClick={start}
+      onPointerEnter={open}
+      onPointerLeave={close}
+      onFocus={open}
+      onBlur={close}
+      onClick={open}
     >
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className={cn(
-              TOOLTIP_BOX,
-              "left-1/2 -translate-x-1/2",
-              below ? "-bottom-1 translate-y-full" : "-top-1 -translate-y-full",
-            )}
-            initial={reduce ? false : { opacity: 0, y: below ? -4 : 4, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
-          >
-            <TooltipCard content={tip} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <ChartTip anchor={anchor} content={tip} reduced={reduce} />
       {children}
     </div>
   );

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
-import { TOOLTIP_BOX, TooltipCard, type TipContent } from "./chart-tooltip";
+import { ChartTip, type TipContent } from "./chart-tooltip";
 
 interface Props {
   /** 16 compass sectors, index 0 = N going clockwise (N, NNE, NE, …). */
@@ -20,8 +20,6 @@ interface Props {
 }
 
 const CARDINALS: Record<number, string> = { 0: "N", 4: "E", 8: "S", 12: "W" };
-const EASE = [0.2, 0.8, 0.2, 1] as const;
-const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
 /**
  * A wind rose — 16 petals radiating from the centre, petal length = how often
@@ -32,8 +30,10 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
  * hover chip (direction · speed · share). Idle state stays compositor-free.
  */
 export function WindRose({ rose, colorFor, size = 132, className, label, tip }: Props) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() ?? false;
+  const wrapRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
+  const [anchor, setAnchor] = useState<{ x: number; top: number; bottom: number } | null>(null);
   const cx = size / 2;
   const cy = size / 2;
   const pad = 14; // room for the N/E/S/W labels
@@ -48,8 +48,25 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip }: 
     return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
   };
 
+  // Highlight a petal AND anchor the body-portal chip at the petal's tip (mapped
+  // from SVG space to viewport px), so the chip never clips against the card.
+  const enter = (i: number) => {
+    setHover(i);
+    const el = wrapRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const len = Math.max(2, (rose[i].freq / maxFreq) * maxR);
+    const [px, py] = polar(i * step, Math.min(maxR, len + 6));
+    const y = r.top + py * (r.height / size);
+    setAnchor({ x: r.left + px * (r.width / size), top: y, bottom: y });
+  };
+  const leave = () => {
+    setHover(null);
+    setAnchor(null);
+  };
+
   return (
-    <div className={cn("relative inline-block", className)} style={{ width: size, height: size }}>
+    <div ref={wrapRef} className={cn("relative inline-block", className)} style={{ width: size, height: size }}>
       <svg
         viewBox={`0 0 ${size} ${size}`}
         width={size}
@@ -87,8 +104,8 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip }: 
               strokeWidth={active ? 1.5 : 0.75}
               strokeLinejoin="round"
               style={tip ? { cursor: "pointer", filter: active ? `drop-shadow(0 0 5px ${c})` : undefined } : undefined}
-              onPointerEnter={tip ? () => setHover(i) : undefined}
-              onPointerLeave={tip ? () => setHover(null) : undefined}
+              onPointerEnter={tip ? () => enter(i) : undefined}
+              onPointerLeave={tip ? leave : undefined}
             />
           );
         })}
@@ -106,29 +123,10 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip }: 
         })}
       </svg>
 
-      {/* Per-petal hover chip — positioned at the petal's tip, flipped to the
-          opposite half so it never leaves the dial's bounds. */}
+      {/* Per-petal hover chip — rendered in a body PORTAL (ChartTip) anchored at
+          the petal's tip, so it can never be clipped by the card. */}
       {tip && (
-        <AnimatePresence>
-          {hover !== null && rose[hover] && rose[hover].freq > 0 && (() => {
-            const len = Math.max(2, (rose[hover].freq / maxFreq) * maxR);
-            const [px, py] = polar(hover * step, Math.min(maxR, len + 6));
-            const below = py < size * 0.5; // upward petal → drop the chip below the tip
-            return (
-              <motion.div
-                key="wr-tip"
-                className={cn(TOOLTIP_BOX, "-translate-x-1/2", below ? "translate-y-2" : "-translate-y-[calc(100%+6px)]")}
-                style={{ left: `${clamp((px / size) * 100, 16, 84)}%`, top: py }}
-                initial={reduce ? false : { opacity: 0, y: below ? -4 : 4, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.14, ease: EASE }}
-              >
-                <TooltipCard content={tip(hover)} />
-              </motion.div>
-            );
-          })()}
-        </AnimatePresence>
+        <ChartTip anchor={anchor} reduced={reduce} content={hover !== null && rose[hover] ? tip(hover) : { value: "" }} />
       )}
     </div>
   );
