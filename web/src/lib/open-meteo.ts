@@ -338,7 +338,7 @@ export interface CurrentBrief {
  *  have the same shape. `?.` guards tolerate a partial upstream element. Each
  *  element carries its own `timezone` (timezone=auto), so every card keeps its
  *  own live local clock. */
-function mapBrief(d: RawForecast): CurrentBrief {
+export function mapBrief(d: RawForecast): CurrentBrief {
   const c = d.current ?? {};
   return {
     temperature: num(c.temperature_2m),

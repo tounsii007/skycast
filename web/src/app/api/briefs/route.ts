@@ -11,6 +11,7 @@
 // The variable set matches /api/brief exactly so the same client mapper applies.
 import { OM, jsonError, proxyJsonResilient } from "../_upstream";
 import { fetchMetNoBriefs } from "../_metno";
+import { BRIEF_CURRENT_VARS as CURRENT_VARS, BRIEF_DAILY_VARS as DAILY_VARS } from "@/lib/open-meteo-fields";
 
 // MET Norway has no batch API, so the cold-throttle fallback is fetched per point
 // for only a small, concurrency-limited prefix of the list (enough to populate
@@ -24,12 +25,8 @@ const METNO_FALLBACK_CONCURRENCY = 4;
 const MAX_COORDS = 400;
 const MAX_BODY_BYTES = 32 * 1024;
 
-// Fixed variable sets — the exact superset getCurrentBrief's mapper reads
-// (current.* + daily.*[0]). Identical to the single-coordinate /api/brief route.
-const CURRENT_VARS =
-  "temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m";
-const DAILY_VARS =
-  "uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min";
+// Fixed variable sets (imported above) — the exact superset getCurrentBrief's
+// mapper reads (current.* + daily.*[0]). Shared with /api/brief + getBriefsDirect.
 
 interface Body {
   lats?: unknown;

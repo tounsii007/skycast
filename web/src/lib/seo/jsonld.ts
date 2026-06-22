@@ -82,6 +82,20 @@ export function airportLd(a: AirportLike): object {
   };
 }
 
+export function itemListLd(name: string, items: Array<{ name: string; url: string }>): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      url: `${SITE_URL}${it.url}`,
+    })),
+  };
+}
+
 export function faqLd(qas: Array<{ q: string; a: string }>): object {
   return {
     "@context": "https://schema.org",

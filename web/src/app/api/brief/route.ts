@@ -19,6 +19,7 @@ import {
   jsonError,
 } from "../_upstream";
 import { fetchMetNoForecast } from "../_metno";
+import { BRIEF_CURRENT_VARS, BRIEF_DAILY_VARS } from "@/lib/open-meteo-fields";
 
 const CACHE_CONTROL = "public, max-age=60, s-maxage=60";
 
@@ -70,8 +71,7 @@ export async function GET(req: Request): Promise<Response> {
 
   const upstream =
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
-    `&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m` +
-    `&daily=uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min` +
+    `&current=${BRIEF_CURRENT_VARS}&daily=${BRIEF_DAILY_VARS}` +
     `&timezone=auto&forecast_days=1`;
 
   // --- primary: Open-Meteo (unchanged success path) ---
