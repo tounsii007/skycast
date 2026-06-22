@@ -1,0 +1,164 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { airportByIata, airportPath, nearbyAirports, topAirportParams } from "@/lib/seo/airports";
+import { countryName, countrySlug } from "@/lib/seo/locations";
+import { getForecastDirect } from "@/lib/forecast-server";
+import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
+import { dewPoint, compass } from "@/lib/units";
+import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import { SITE_URL } from "@/lib/site";
+import { airportLd, airportBreadcrumbLd, jsonLdScript } from "@/lib/seo/jsonld";
+
+export const revalidate = 1800;
+
+export async function generateStaticParams(): Promise<{ iata: string }[]> {
+  return topAirportParams(30);
+}
+
+interface Props {
+  params: Promise<{ iata: string }>;
+}
+
+const round = (n: number) => Math.round(n);
+
+const CAT_DESC: Record<string, string> = {
+  VFR: "good (visual flight rules)",
+  MVFR: "marginal (marginal VFR)",
+  IFR: "poor (instrument flight rules)",
+  LIFR: "very poor (low IFR)",
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { iata } = await params;
+  const a = airportByIata(iata);
+  if (!a) return { title: "Airport weather — not found | SKYCAST" };
+  const country = countryName(a.countryCode);
+  const title = `${a.name} Airport (${a.iata}) Weather — Conditions & Flight Category | SKYCAST`;
+  const description = `Live weather at ${a.name} Airport (${a.iata}), ${country}: visibility, wind, cloud ceiling, pressure and the current flight category (VFR/MVFR/IFR/LIFR).`;
+  const canonical = `${SITE_URL}${airportPath(a)}`;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function AirportWeatherPage({ params }: Props) {
+  const { iata } = await params;
+  const a = airportByIata(iata);
+  if (!a) notFound();
+  const country = countryName(a.countryCode);
+  const near = nearbyAirports(a.lat, a.lon, 6, a.iata);
+  const ld = jsonLdScript([airportBreadcrumbLd(a), airportLd(a)]);
+
+  let fc: Awaited<ReturnType<typeof getForecastDirect>> | null = null;
+  try {
+    fc = await getForecastDirect(a.lat, a.lon);
+  } catch {
+    fc = null;
+  }
+
+  if (!fc) {
+    return (
+      <div className="pb-6">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          {a.name} Airport ({a.iata}) Weather
+        </h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">Live conditions are temporarily unavailable. Please refresh in a moment.</p>
+      </div>
+    );
+  }
+
+  const c = fc.current;
+  const dew = dewPoint(c.temperature, c.humidity);
+  const ceilingFt = estimateCeilingFt(c.temperature, dew, c.cloudCover);
+  const visSm = c.visibility > 0 ? c.visibility / 1609.34 : 10;
+  const cat = flightCategory(ceilingFt, visSm);
+  const catColor = categoryColor(cat);
+  const cond = conditionLabel(weatherInfo(c.weatherCode).kind, "en");
+  const visKm = c.visibility > 0 ? round(c.visibility / 1000) : null;
+
+  const summary =
+    `Current conditions at ${a.name} Airport (${a.iata}), ${country}: ${round(c.temperature)}°C, ${cond.toLowerCase()}, ` +
+    `wind ${round(c.windSpeed)} km/h ${compass(c.windDirection)}` +
+    (visKm != null ? `, visibility ${visKm} km` : "") +
+    `. Flight conditions are ${CAT_DESC[cat]}.`;
+
+  const facts: Array<[string, string]> = [
+    ["Visibility", visKm != null ? `${visKm} km` : "—"],
+    ["Ceiling", Number.isFinite(ceilingFt) ? `${round(ceilingFt)} ft` : "Unlimited"],
+    ["Wind", `${round(c.windSpeed)} km/h ${compass(c.windDirection)}`],
+    ["Gusts", c.windGusts > c.windSpeed ? `${round(c.windGusts)} km/h` : "—"],
+    ["Cloud cover", `${round(c.cloudCover)}%`],
+    ["Temperature", `${round(c.temperature)}°C`],
+    ["Dew point", `${round(dew)}°C`],
+    ["Pressure", `${round(c.pressure)} hPa`],
+  ];
+
+  return (
+    <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href="/" className="transition hover:text-ink">Home</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`/country/${countrySlug(a.countryCode)}`} className="transition hover:text-ink">{country}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{a.iata}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          {a.name} Airport ({a.iata}) Weather
+        </h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      <section className="rounded-3xl glass p-5" aria-label="Flight conditions">
+        <div className="flex items-center gap-4">
+          <span
+            className="grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-bold tracking-tight"
+            style={{ background: `${catColor}1f`, color: catColor }}
+          >
+            {cat}
+          </span>
+          <div>
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">Flight category</div>
+            <div className="text-lg font-semibold text-ink">{cat}</div>
+            <div className="text-sm text-ink-dim">Conditions {CAT_DESC[cat]}</div>
+          </div>
+        </div>
+        <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {facts.map(([k, v]) => (
+            <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
+              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{k}</dt>
+              <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-3 text-[11px] text-ink-dim">
+          Flight category is estimated from model temperature, dew point, cloud cover and visibility — not an official METAR/TAF.
+        </p>
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label="Nearby airports">
+        <h2 className="text-sm font-semibold text-ink">Nearby Airports</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {near.map((n) => (
+            <Link
+              key={n.iata}
+              href={airportPath(n)}
+              className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+            >
+              {n.name} ({n.iata})
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

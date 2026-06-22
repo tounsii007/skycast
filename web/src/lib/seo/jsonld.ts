@@ -50,6 +50,38 @@ export function placeLd(city: City): object {
   };
 }
 
+interface AirportLike {
+  iata: string;
+  name: string;
+  countryCode: string;
+  lat: number;
+  lon: number;
+}
+
+export function airportBreadcrumbLd(a: AirportLike): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: countryName(a.countryCode), item: `${SITE_URL}/country/${countrySlug(a.countryCode)}` },
+      { "@type": "ListItem", position: 3, name: `${a.name} Airport (${a.iata})`, item: `${SITE_URL}/airport/${a.iata.toLowerCase()}` },
+    ],
+  };
+}
+
+export function airportLd(a: AirportLike): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Airport",
+    name: `${a.name} Airport`,
+    iataCode: a.iata,
+    address: { "@type": "PostalAddress", addressCountry: a.countryCode },
+    geo: { "@type": "GeoCoordinates", latitude: a.lat, longitude: a.lon },
+    url: `${SITE_URL}/airport/${a.iata.toLowerCase()}`,
+  };
+}
+
 export function faqLd(qas: Array<{ q: string; a: string }>): object {
   return {
     "@context": "https://schema.org",
