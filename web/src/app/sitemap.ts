@@ -1,14 +1,19 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { allCityPaths, cityPathCount } from "@/lib/seo/locations";
+import { allCityPaths, allCountrySlugs } from "@/lib/seo/locations";
+import { allAirportPaths } from "@/lib/seo/airports";
 
 /**
  * Split sitemap (App Router `generateSitemaps`). Google caps a sitemap at 50 000
- * URLs, so the ~19 k auto-generated city weather pages are chunked; a sitemap
- * INDEX at /sitemap.xml points at /sitemap/<id>.xml.
+ * URLs, so all the auto-generated SEO pages are chunked; a sitemap INDEX at
+ * /sitemap.xml points at /sitemap/<id>.xml.
  *
  *   id 0      → the app's primary interactive views
- *   id 1..N   → the /weather/<country>/<city> SEO pages, CHUNK at a time
+ *   id 1..N   → every SEO page (city weather + country + airport + air-quality +
+ *               pollen), CHUNK URLs at a time
+ *
+ * Coverage: ~19 k cities × (weather + air-quality + pollen) + ~8.6 k airports +
+ * ~200 countries ≈ 66 k URLs.
  */
 const CHUNK = 25000;
 
@@ -23,9 +28,24 @@ const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/history", priority: 0.6 },
 ];
 
+// Memoized so generateSitemaps() + each sitemap(id) call don't rebuild the ~66 k
+// list repeatedly during one build/revalidation.
+let cachedPaths: string[] | null = null;
+function seoPaths(): string[] {
+  if (cachedPaths) return cachedPaths;
+  const cities = allCityPaths(); // /weather/<country>/<city>
+  const out: string[] = [...cities];
+  for (const s of allCountrySlugs()) out.push(`/country/${s}`);
+  for (const p of allAirportPaths()) out.push(p); // /airport/<iata>
+  for (const p of cities) out.push(p.replace("/weather/", "/air-quality/"));
+  for (const p of cities) out.push(p.replace("/weather/", "/pollen/"));
+  cachedPaths = out;
+  return out;
+}
+
 export async function generateSitemaps(): Promise<{ id: number }[]> {
-  const cityChunks = Math.max(1, Math.ceil(cityPathCount() / CHUNK));
-  return Array.from({ length: 1 + cityChunks }, (_, id) => ({ id }));
+  const chunks = Math.max(1, Math.ceil(seoPaths().length / CHUNK));
+  return Array.from({ length: 1 + chunks }, (_, id) => ({ id }));
 }
 
 export default async function sitemap({ id }: { id: number }): Promise<MetadataRoute.Sitemap> {
@@ -36,8 +56,7 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
       priority,
     }));
   }
-  const paths = allCityPaths();
-  const slice = paths.slice((id - 1) * CHUNK, id * CHUNK);
+  const slice = seoPaths().slice((id - 1) * CHUNK, id * CHUNK);
   return slice.map((p) => ({
     url: `${SITE_URL}${p}`,
     changeFrequency: "daily",
