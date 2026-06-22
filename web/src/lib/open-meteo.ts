@@ -581,8 +581,35 @@ export async function getCurrentAndDailyForCoords(
 
 /* ---------------------------- Air quality ---------------------------- */
 
+// Explicit air-quality + marine response shapes (the fields the mappers read),
+// all optional — same rationale as the forecast shapes above.
+interface AirCurrent {
+  time?: string;
+  us_aqi?: number;
+  pm2_5?: number;
+  pm10?: number;
+  ozone?: number;
+  nitrogen_dioxide?: number;
+  sulphur_dioxide?: number;
+  carbon_monoxide?: number;
+  dust?: number;
+  alder_pollen?: number;
+  birch_pollen?: number;
+  grass_pollen?: number;
+  mugwort_pollen?: number;
+  olive_pollen?: number;
+  ragweed_pollen?: number;
+}
 interface RawAir {
-  current: Record<string, number | string>;
+  current: AirCurrent;
+}
+interface MarineCurrent {
+  wave_height?: number;
+  wave_direction?: number;
+  wave_period?: number;
+}
+interface RawMarine {
+  current: MarineCurrent;
 }
 
 export async function getAirQuality(
@@ -631,7 +658,7 @@ export async function getMarine(
 ): Promise<MarineNow> {
   try {
     const url = `${API_MARINE}?lat=${lat}&lon=${lon}`;
-    const d = await getJSON<RawAir>(url, signal);
+    const d = await getJSON<RawMarine>(url, signal);
     const c = d.current;
     const h = maybe(c.wave_height);
     return {
