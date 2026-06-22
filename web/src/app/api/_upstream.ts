@@ -5,6 +5,8 @@
 // 'self'. Each route validates/clamps its inputs, forwards an upstream timeout,
 // passes the client's AbortSignal, and maps upstream failure to a clean status.
 
+import type { ErrorResponse } from "@/lib/api-types";
+
 // Upstream Open-Meteo + reverse-geocode origins. These appear ONLY here and in
 // the other server-side route files — never in client code.
 export const OM = {
@@ -84,7 +86,7 @@ export function safeLang(raw: string | null): string {
   return /^[a-z]{2}(-[a-zA-Z]{2})?$/.test(v) ? v : "en";
 }
 
-const errBody = (msg: string) => JSON.stringify({ error: msg });
+const errBody = (msg: string): string => JSON.stringify({ error: msg } satisfies ErrorResponse);
 
 /** Clean JSON error with a no-store cache header. */
 export function jsonError(msg: string, status: number): Response {
