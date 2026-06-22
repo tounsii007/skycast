@@ -80,14 +80,18 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   height: 60,
                 )),
                 const SizedBox(height: 12),
-                _card(l.t('hist.dailyBreakdown'), HeatStrip(
-                  values: [for (final d in h.days) d.tempMean],
-                  colorFor: tempColor,
-                  formatValue: (v) => fmtTemp(v, units),
-                  tickEvery: (h.days.length / 5).ceil(),
-                  tickLabel: (i) => DateFormat.Md().format(h.days[i].date),
-                  height: 30,
-                )),
+                _card(l.t('hist.dailyBreakdown'), Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  HeatStrip(
+                    values: [for (final d in h.days) d.tempMean],
+                    colorFor: tempColor,
+                    formatValue: (v) => fmtTemp(v, units),
+                    tickEvery: (h.days.length / 5).ceil(),
+                    tickLabel: (i) => DateFormat.Md().format(h.days[i].date),
+                    height: 30,
+                  ),
+                  const SizedBox(height: 12),
+                  _conditionMix(context, h),
+                ])),
                 const SizedBox(height: 14),
                 _highlights(l, t, units),
               ],
@@ -174,6 +178,47 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           ])),
         ]),
       ),
+    );
+  }
+
+  Widget _conditionMix(BuildContext context, History h) {
+    final lang = Localizations.localeOf(context).languageCode;
+    var sun = 0, cloud = 0, wet = 0, snow = 0;
+    for (final d in h.days) {
+      switch (weatherKind(d.weatherCode)) {
+        case WeatherKind.clear:
+        case WeatherKind.partly:
+          sun++;
+        case WeatherKind.cloudy:
+        case WeatherKind.fog:
+          cloud++;
+        case WeatherKind.rain:
+        case WeatherKind.drizzle:
+        case WeatherKind.thunder:
+          wet++;
+        case WeatherKind.snow:
+          snow++;
+      }
+    }
+    final chips = <(IconData, int, Color, WeatherKind)>[
+      (Icons.wb_sunny_rounded, sun, AppColors.warning, WeatherKind.clear),
+      (Icons.cloud_rounded, cloud, AppColors.inkSoft, WeatherKind.cloudy),
+      (Icons.water_drop_rounded, wet, AppColors.accent, WeatherKind.rain),
+      (Icons.ac_unit_rounded, snow, const Color(0xFFCFE8FF), WeatherKind.snow),
+    ].where((c) => c.$2 > 0).toList();
+    return Wrap(
+      spacing: 14,
+      runSpacing: 8,
+      children: [
+        for (final c in chips)
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(c.$1, size: 15, color: c.$3),
+            const SizedBox(width: 4),
+            Text('${c.$2}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            const SizedBox(width: 3),
+            Text(localizedCondition(c.$4, lang), style: const TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
+          ]),
+      ],
     );
   }
 
