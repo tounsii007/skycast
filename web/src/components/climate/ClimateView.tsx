@@ -145,6 +145,15 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
   const maxAbs = Math.max(1, ...present.map((v) => Math.abs(v)));
   const aboveN = present.filter((v) => v > 0).length;
   const belowN = present.filter((v) => v < 0).length;
+  // Only render months that have actually occurred — i.e. up to the last month
+  // with data. For the current reference year that hides the empty future months
+  // (Jul–Dec while we're in June) and reveals each new month automatically as its
+  // ERA5 data lands; past years keep all 12. Data-derived so SSR and client agree
+  // (no wall-clock → no hydration mismatch). Falls back to 12 only if a year has
+  // no data at all.
+  const lastMonth = c.monthlyAnomaly.reduce<number>((last, v, i) => (v != null ? i : last), -1);
+  const visibleMonths = lastMonth >= 0 ? lastMonth + 1 : 12;
+  const months = c.monthlyAnomaly.slice(0, visibleMonths);
   return (
     <GlassCard edge="spotlight" edgeColor={color}>
       <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[180px_1fr]">
@@ -174,24 +183,24 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
             onPointerMove={(e) => {
               const r = e.currentTarget.getBoundingClientRect();
               const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
-              setHover(Math.floor(frac * 12));
+              setHover(Math.floor(frac * visibleMonths));
             }}
             onPointerDown={(e) => {
               const r = e.currentTarget.getBoundingClientRect();
               const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
-              setHover(Math.floor(frac * 12));
+              setHover(Math.floor(frac * visibleMonths));
             }}
             onKeyDown={(e) => {
-              if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(11, (h ?? -1) + 1)); e.preventDefault(); }
-              else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? 12) - 1)); e.preventDefault(); }
+              if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(visibleMonths - 1, (h ?? -1) + 1)); e.preventDefault(); }
+              else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? visibleMonths) - 1)); e.preventDefault(); }
               else if (e.key === "Home") { setHover(0); e.preventDefault(); }
-              else if (e.key === "End") { setHover(11); e.preventDefault(); }
+              else if (e.key === "End") { setHover(visibleMonths - 1); e.preventDefault(); }
               else if (e.key === "Escape") setHover(null);
             }}
             onBlur={() => setHover(null)}
             onPointerLeave={() => setHover(null)}
           >
-            {c.monthlyAnomaly.map((v, m) => {
+            {months.map((v, m) => {
               const val = v ?? 0;
               const frac = Math.min(1, Math.abs(val) / maxAbs);
               const up = val >= 0;
@@ -219,7 +228,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
               <motion.div
                 key="anom-tip"
                 className={cn(TOOLTIP_BOX, "-translate-x-1/2")}
-                style={{ left: `${Math.max(12, Math.min(88, ((hover + 0.5) / 12) * 100))}%`, top: -6 }}
+                style={{ left: `${Math.max(12, Math.min(88, ((hover + 0.5) / visibleMonths) * 100))}%`, top: -6 }}
                 initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
@@ -241,7 +250,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
             )}
           </AnimatePresence>
           <div className="mt-1 flex text-[9px] text-ink-dim">
-            {monthLabels.map((l, m) => (
+            {monthLabels.slice(0, visibleMonths).map((l, m) => (
               <span key={m} className={`flex-1 truncate text-center transition ${hover === m ? "font-semibold text-ink-soft" : ""}`}>{l}</span>
             ))}
           </div>
@@ -573,7 +582,7 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: reduce ? 0 : i * 0.07, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
               tabIndex={tile.rec ? 0 : undefined}
-              aria-label={tile.rec ? `${t(tile.key)}: ${tile.fmt(tile.rec.value)} · ${fmtDate(tile.rec.date)}` : undefined}
+              aria-label={tile.rec ? `${t(tile.key)}: ${tile.rec.top.map((o) => `${tile.fmt(o.value)} ${fmtDate(o.date)}`).join(", ")}` : undefined}
             >
               {tile.rec && (
                 <div className={cn(TOOLTIP_BOX, "-top-1 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100")}>
@@ -586,6 +595,23 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
               </div>
               <div className="tnum mt-1 text-lg font-semibold text-ink">{tile.rec ? <CountUp value={tile.rec.value} format={tile.fmt} /> : "—"}</div>
               <div className="truncate text-[10px] text-ink-dim">{tile.rec ? fmtDate(tile.rec.date) : "—"}</div>
+              {/* Further distinct days that reached this record across the window. */}
+              {tile.rec && tile.rec.top.length > 1 && (
+                <div className="mt-2 space-y-1 border-t border-white/[0.08] pt-1.5">
+                  {tile.rec.top.slice(1).map((o, k) => (
+                    <motion.div
+                      key={`${o.date}-${k}`}
+                      className="flex items-baseline justify-between gap-2 text-[10px]"
+                      initial={reduce ? false : { opacity: 0, x: -4 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: reduce ? 0 : i * 0.07 + 0.12 + k * 0.05, duration: 0.3 }}
+                    >
+                      <span className="tnum shrink-0 font-medium text-ink-soft">{tile.fmt(o.value)}</span>
+                      <span className="truncate text-ink-dim">{fmtDate(o.date)}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
             </motion.div>
           );
         })}

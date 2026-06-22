@@ -172,6 +172,10 @@ export function seasonOf(month: number): Season {
 export interface ClimateRecord {
   date: string;
   value: number;
+  /** The most-extreme DISTINCT occurrences (incl. the headline at [0]), each a
+   *  separate event ≥~10 days apart, most-extreme first — so a tile can list
+   *  several record days across the decade, not one heat-/cold-wave's run. */
+  top: Array<{ date: string; value: number }>;
 }
 export interface ClimateTrend {
   annualMeans: Array<{ year: number; value: number }>;
@@ -212,16 +216,35 @@ const arr = (a: ArchiveResponse, k: string): Array<number | null> =>
   ((a?.daily as unknown as Record<string, Array<number | null>> | undefined)?.[k]) ?? [];
 const nums = (a: Array<number | null>): number[] => a.map((x) => num(x)).filter((x) => Number.isFinite(x));
 
-/** argmax/argmin of values, returning the date + value. */
-function extreme(dates: string[], values: Array<number | null>, kind: "max" | "min"): ClimateRecord | null {
-  let best: ClimateRecord | null = null;
+/** The most-extreme value (argmax/argmin) plus up to `n` DISTINCT record events
+ *  (≥ `gapDays` apart) most-extreme first — so a record carries several dates
+ *  across the window, not consecutive days of one heatwave. */
+function extreme(
+  dates: string[],
+  values: Array<number | null>,
+  kind: "max" | "min",
+  n = 4,
+  gapDays = 10,
+): ClimateRecord | null {
+  const pts: Array<{ date: string; value: number; t: number }> = [];
   for (let i = 0; i < values.length; i++) {
     const v = values[i];
     if (v == null || !Number.isFinite(Number(v))) continue;
-    const nv = Number(v);
-    if (!best || (kind === "max" ? nv > best.value : nv < best.value)) best = { date: dates[i], value: round1(nv) };
+    pts.push({ date: dates[i], value: round1(Number(v)), t: Date.parse(`${dates[i]}T00:00:00Z`) });
   }
-  return best;
+  if (!pts.length) return null;
+  pts.sort((a, b) => (kind === "max" ? b.value - a.value : a.value - b.value));
+  const gapMs = gapDays * 86_400_000;
+  const top: Array<{ date: string; value: number }> = [];
+  const picked: number[] = [];
+  for (const p of pts) {
+    if (top.length >= n) break;
+    if (Number.isNaN(p.t) || picked.every((t) => Math.abs(t - p.t) >= gapMs)) {
+      top.push({ date: p.date, value: p.value });
+      picked.push(p.t);
+    }
+  }
+  return { date: top[0].date, value: top[0].value, top };
 }
 
 /** Build the typed climate brief from the baseline (1991-2020), reference-year,
