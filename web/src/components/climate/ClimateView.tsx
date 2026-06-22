@@ -63,7 +63,9 @@ function Freshness({ iso, t, tag }: { iso: string; t: T; tag: string }) {
     return null;
   }
   const tpl = t("clim.calculated");
-  const text = tpl === "clim.calculated" ? `Calculated ${rel}` : tpl.replace("{time}", rel);
+  // Robust to a missing key (raw key returned) AND to a translation that dropped
+  // the {time} placeholder — never show a bare template or a stray "{time}".
+  const text = !tpl || tpl === "clim.calculated" ? `Calculated ${rel}` : tpl.includes("{time}") ? tpl.replace("{time}", rel) : `${tpl} ${rel}`;
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-xl inset-surface px-3 py-1.5 text-[11px] font-medium text-ink-dim"
@@ -99,7 +101,7 @@ export function ClimateView() {
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-xl inset-surface px-3 py-1.5 text-[11px] font-medium text-ink-dim">
           {t("clim.source")} · {c?.baseline ?? "1991–2020"}
-          {c && c.refYear === years[0] && c.refYearDays < 360 ? ` · ${t("clim.ytd").replace("{n}", fmtNum(c.refYearDays, tag))}` : ""}
+          {c && c.refYear === years[0] && c.refYearDays > 0 && c.refYearDays < 360 ? ` · ${t("clim.ytd").replace("{n}", fmtNum(c.refYearDays, tag))}` : ""}
         </span>
         {c?.computedAt && <Freshness iso={c.computedAt} t={t} tag={tag} />}
       </div>
