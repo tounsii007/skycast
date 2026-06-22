@@ -359,7 +359,18 @@ function PrecipProb({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "i
   const peak = lr.precipProb[peakIdx] ?? 0;
   return (
     <GlassCard edge="breathe">
-      <CardLabel>{t("lr.precipProb")}</CardLabel>
+      {/* Header doubles as the legend for the in-chart peak dot: same teal marker
+          + the peak probability + its day, so the glowing dot is self-explanatory. */}
+      <div className="flex items-center justify-between gap-2">
+        <CardLabel>{t("lr.precipProb")}</CardLabel>
+        {peak >= 50 && (
+          <span className="tnum flex items-center gap-1.5 text-xs">
+            <span className="size-1.5 shrink-0 rounded-full" style={{ background: ACCENTS.teal, boxShadow: `0 0 6px ${ACCENTS.teal}` }} aria-hidden="true" />
+            <span className="font-semibold" style={{ color: ACCENTS.teal }}>{n0(peak, tag)}%</span>
+            <span className="text-ink-dim">{times[peakIdx]}</span>
+          </span>
+        )}
+      </div>
       <div className="relative mt-3">
         <BarSeries
           values={lr.precipProb}
