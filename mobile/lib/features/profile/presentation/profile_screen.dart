@@ -11,6 +11,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../analytics/presentation/analytics_screen.dart';
 import '../../air_quality/presentation/air_quality_screen.dart';
+import '../../aviation/presentation/aviation_screen.dart';
 import '../../cities/presentation/cities_screen.dart';
 import '../../history/presentation/history_screen.dart';
 import '../../outlook/presentation/outlook_screen.dart';
@@ -86,6 +87,9 @@ class ProfileScreen extends ConsumerWidget {
               child: Column(children: [
                 _tile(Icons.workspace_premium_rounded, l.t('center.pro'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ProScreen()))),
+                _divider(),
+                _tile(Icons.flight_rounded, l.t('page.flightTitle'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AviationScreen()))),
                 _divider(),
                 _tile(Icons.public_rounded, l.t('center.cities'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CitiesScreen()))),
