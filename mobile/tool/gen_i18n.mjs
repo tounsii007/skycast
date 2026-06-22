@@ -61,6 +61,12 @@ for (const [mk, wk] of Object.entries(MAP)) {
   else missing.push(`${mk} -> ${wk}`);
 }
 
+// Whole-namespace pull for the ported views (history/aviation/longrange/climate)
+// + page titles + shared metric labels — reused 1:1 by the mobile keys.
+const PREFIXES = ['hist.', 'fw.', 'lr.', 'clim.', 'page.', 'm.', 'an.'];
+const allEnKeys = new Set([...Object.keys(STRINGS.en ?? {}), ...Object.keys(EXTRA.en ?? {})]);
+const prefixKeys = [...allEnKeys].filter((k) => PREFIXES.some((p) => k.startsWith(p)));
+
 const out = {};
 for (const loc of LOCALES) {
   const m = {};
@@ -68,6 +74,10 @@ for (const loc of LOCALES) {
     const wk = MAP[mk];
     const v = web(loc, wk) ?? web('en', wk);
     if (v != null) m[mk] = v;
+  }
+  for (const k of prefixKeys) {
+    const v = web(loc, k) ?? web('en', k);
+    if (v != null) m[k] = v;
   }
   out[loc] = m;
 }

@@ -1,0 +1,235 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/units.dart';
+import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/charts.dart';
+import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/weather_background.dart';
+import '../../weather/presentation/providers/weather_providers.dart';
+import '../data/history_data.dart';
+
+Color _windColor(double kmh) {
+  if (kmh >= 50) return AppColors.danger;
+  if (kmh >= 28) return const Color(0xFFFF9F43);
+  if (kmh >= 12) return AppColors.accent;
+  return const Color(0xFF78E6C8);
+}
+
+class HistoryScreen extends ConsumerStatefulWidget {
+  const HistoryScreen({super.key});
+  @override
+  ConsumerState<HistoryScreen> createState() => _HistoryScreenState();
+}
+
+class _HistoryScreenState extends ConsumerState<HistoryScreen> {
+  int _days = 14;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final units = ref.watch(unitsProvider);
+    final fc = ref.watch(forecastProvider).asData?.value;
+    final async = ref.watch(historyProvider(_days));
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), onPressed: () => Navigator.of(context).pop()),
+        title: Text(l.t('page.historyTitle'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+      ),
+      body: WeatherBackground(
+        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+        isDay: fc?.current.isDay ?? true,
+        child: async.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
+          data: (h) {
+            if (h.days.isEmpty) {
+              return Center(child: Text(l.t('hist.noData'), style: const TextStyle(color: AppColors.inkDim)));
+            }
+            final t = h.trends;
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(l.t('page.historyDesc'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                ),
+                _rangeSelector(),
+                const SizedBox(height: 14),
+                _overview(l, t, units),
+                const SizedBox(height: 14),
+                _card(l.t('hist.temperature'), _TempRangeChart(h.days, units)),
+                const SizedBox(height: 12),
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(child: _card(l.t('m.wind'), Center(child: WindRose(rose: h.windRose(), colorFor: _windColor, size: 130)))),
+                ]),
+                const SizedBox(height: 12),
+                _card(l.t('hist.precip'), BarSeries(
+                  values: [for (final d in h.days) d.precipitationSum],
+                  color: AppColors.accent,
+                  formatValue: (v) => '${v.toStringAsFixed(1)} mm',
+                  tickEvery: (h.days.length / 5).ceil(),
+                  tickLabel: (i) => DateFormat.Md().format(h.days[i].date),
+                  height: 60,
+                )),
+                const SizedBox(height: 12),
+                _card(l.t('hist.dailyBreakdown'), HeatStrip(
+                  values: [for (final d in h.days) d.tempMean],
+                  colorFor: tempColor,
+                  formatValue: (v) => fmtTemp(v, units),
+                  tickEvery: (h.days.length / 5).ceil(),
+                  tickLabel: (i) => DateFormat.Md().format(h.days[i].date),
+                  height: 30,
+                )),
+                const SizedBox(height: 14),
+                _highlights(l, t, units),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _rangeSelector() {
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
+      child: Row(children: [14, 21, 30].map((d) {
+        final active = _days == d;
+        return Expanded(
+          child: GestureDetector(
+            onTap: () => setState(() => _days = d),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 9),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(9)),
+              child: Text('$d', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: active ? AppColors.primary : AppColors.inkDim)),
+            ),
+          ),
+        );
+      }).toList()),
+    );
+  }
+
+  Widget _overview(AppLocalizations l, HistoryTrends t, UnitSystem units) {
+    final tempTrend = t.tempChange > 0.5 ? (l.t('hist.warming'), AppColors.hot) : t.tempChange < -0.5 ? (l.t('hist.cooling'), AppColors.cold) : (l.t('hist.steady'), AppColors.inkSoft);
+    final windTrend = t.windChange > 1 ? (l.t('hist.windier'), AppColors.warning) : t.windChange < -1 ? (l.t('hist.calmer'), AppColors.success) : (l.t('hist.steady'), AppColors.inkSoft);
+    return Wrap(spacing: 10, runSpacing: 10, children: [
+      _stat('${t.count}', l.t('hist.windowDays'), AppColors.ink),
+      _stat(fmtTemp(t.meanTemp, units), l.t('hist.avg'), AppColors.accent),
+      _stat(tempTrend.$1, l.t('hist.temperature'), tempTrend.$2),
+      _stat(windTrend.$1, l.t('m.wind'), windTrend.$2),
+      _stat('${t.totalPrecip.toStringAsFixed(0)} mm', l.t('hist.precip'), AppColors.primary),
+      _stat('${t.totalSunshine.toStringAsFixed(0)} h', l.t('hist.sunshine'), AppColors.warning),
+    ]);
+  }
+
+  Widget _stat(String value, String label, Color color) {
+    return SizedBox(
+      width: (MediaQuery.of(context).size.width - 32 - 20) / 3,
+      child: GlassCard(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: color))),
+          const SizedBox(height: 2),
+          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
+        ]),
+      ),
+    );
+  }
+
+  Widget _highlights(AppLocalizations l, HistoryTrends t, UnitSystem units) {
+    String d(DateTime x) => DateFormat.MMMd().format(x);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      SectionLabel(l.t('hist.highlights')),
+      const SizedBox(height: 10),
+      Wrap(spacing: 10, runSpacing: 10, children: [
+        if (t.warmest != null) _hi('🔥', l.t('hist.warmest'), '${fmtTemp(t.warmest!.tempMax, units)} · ${d(t.warmest!.date)}'),
+        if (t.coldest != null) _hi('❄️', l.t('hist.coldest'), '${fmtTemp(t.coldest!.tempMin, units)} · ${d(t.coldest!.date)}'),
+        if (t.wettest != null) _hi('🌧️', l.t('hist.wettest'), '${t.wettest!.precipitationSum.toStringAsFixed(1)} mm · ${d(t.wettest!.date)}'),
+        if (t.windiest != null) _hi('💨', l.t('hist.windiest'), '${fmtSpeed(t.windiest!.windGustMax, units)} ${speedUnit(units)} · ${d(t.windiest!.date)}'),
+      ]),
+    ]);
+  }
+
+  Widget _hi(String icon, String label, String value) {
+    return SizedBox(
+      width: (MediaQuery.of(context).size.width - 32 - 10) / 2,
+      child: GlassCard(
+        padding: const EdgeInsets.all(12),
+        child: Row(children: [
+          Text(icon, style: const TextStyle(fontSize: 20)),
+          const SizedBox(width: 10),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label, style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
+            Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+          ])),
+        ]),
+      ),
+    );
+  }
+
+  Widget _card(String title, Widget child) {
+    return GlassCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SectionLabel(title),
+        const SizedBox(height: 12),
+        child,
+      ]),
+    ).animate().fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic);
+  }
+}
+
+/// Per-day min→max temperature bars, positioned in the window range, mean dot.
+class _TempRangeChart extends StatelessWidget {
+  final List<HistoryDay> days;
+  final UnitSystem units;
+  const _TempRangeChart(this.days, this.units);
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(height: 130, child: CustomPaint(size: Size.infinite, painter: _RangePainter(days)));
+  }
+}
+
+class _RangePainter extends CustomPainter {
+  final List<HistoryDay> days;
+  _RangePainter(this.days);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (days.isEmpty) return;
+    var lo = double.infinity, hi = -double.infinity;
+    for (final d in days) {
+      lo = lo > d.tempMin ? d.tempMin : lo;
+      hi = hi < d.tempMax ? d.tempMax : hi;
+    }
+    final span = (hi - lo).abs() < 1e-6 ? 1.0 : hi - lo;
+    final n = days.length;
+    final bw = size.width / n;
+    double y(double t) => size.height - ((t - lo) / span) * size.height;
+    for (var i = 0; i < n; i++) {
+      final d = days[i];
+      final cx = (i + 0.5) * bw;
+      final top = y(d.tempMax), bot = y(d.tempMin);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTRB(cx - bw * 0.3, top, cx + bw * 0.3, bot), const Radius.circular(3)),
+        Paint()..color = tempColor(d.tempMean).withValues(alpha: 0.85),
+      );
+      if (!d.tempMean.isNaN) {
+        canvas.drawCircle(Offset(cx, y(d.tempMean)), 2, Paint()..color = const Color(0xFFFFFFFF));
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RangePainter old) => old.days != days;
+}
