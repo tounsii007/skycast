@@ -10986,6 +10986,44 @@ for (const [loc, dict] of Object.entries(CLIMDESC_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 
+// 3 derived climate records (warmest night / coldest day / biggest diurnal
+// swing) added to the Records card — labels across all 30 locales.
+const CLIM_RECORDS_EXTRA: Record<string, Dict> = {
+  en: { "clim.warmestNight": "Warmest night", "clim.coldestDay": "Coldest day", "clim.biggestSwing": "Biggest swing" },
+  de: { "clim.warmestNight": "Wärmste Nacht", "clim.coldestDay": "Kältester Tag", "clim.biggestSwing": "Größter Tagesgang" },
+  fr: { "clim.warmestNight": "Nuit la plus chaude", "clim.coldestDay": "Jour le plus froid", "clim.biggestSwing": "Plus forte amplitude" },
+  es: { "clim.warmestNight": "Noche más cálida", "clim.coldestDay": "Día más frío", "clim.biggestSwing": "Mayor oscilación" },
+  it: { "clim.warmestNight": "Notte più calda", "clim.coldestDay": "Giorno più freddo", "clim.biggestSwing": "Maggiore escursione" },
+  pt: { "clim.warmestNight": "Noite mais quente", "clim.coldestDay": "Dia mais frio", "clim.biggestSwing": "Maior amplitude" },
+  ca: { "clim.warmestNight": "Nit més càlida", "clim.coldestDay": "Dia més fred", "clim.biggestSwing": "Major oscil·lació" },
+  ro: { "clim.warmestNight": "Cea mai caldă noapte", "clim.coldestDay": "Cea mai rece zi", "clim.biggestSwing": "Cea mai mare amplitudine" },
+  nl: { "clim.warmestNight": "Warmste nacht", "clim.coldestDay": "Koudste dag", "clim.biggestSwing": "Grootste verschil" },
+  sv: { "clim.warmestNight": "Varmaste natt", "clim.coldestDay": "Kallaste dag", "clim.biggestSwing": "Största variation" },
+  da: { "clim.warmestNight": "Varmeste nat", "clim.coldestDay": "Koldeste dag", "clim.biggestSwing": "Største udsving" },
+  fi: { "clim.warmestNight": "Lämpimin yö", "clim.coldestDay": "Kylmin päivä", "clim.biggestSwing": "Suurin vaihtelu" },
+  nb: { "clim.warmestNight": "Varmeste natt", "clim.coldestDay": "Kaldeste dag", "clim.biggestSwing": "Største svingning" },
+  is: { "clim.warmestNight": "Hlýjasta nótt", "clim.coldestDay": "Kaldasti dagur", "clim.biggestSwing": "Mestu sveiflur" },
+  pl: { "clim.warmestNight": "Najcieplejsza noc", "clim.coldestDay": "Najzimniejszy dzień", "clim.biggestSwing": "Największa amplituda" },
+  ru: { "clim.warmestNight": "Самая тёплая ночь", "clim.coldestDay": "Самый холодный день", "clim.biggestSwing": "Макс. перепад" },
+  uk: { "clim.warmestNight": "Найтепліша ніч", "clim.coldestDay": "Найхолодніший день", "clim.biggestSwing": "Макс. перепад" },
+  cs: { "clim.warmestNight": "Nejteplejší noc", "clim.coldestDay": "Nejchladnější den", "clim.biggestSwing": "Největší výkyv" },
+  sk: { "clim.warmestNight": "Najteplejšia noc", "clim.coldestDay": "Najchladnejší deň", "clim.biggestSwing": "Najväčší výkyv" },
+  bg: { "clim.warmestNight": "Най-топла нощ", "clim.coldestDay": "Най-студен ден", "clim.biggestSwing": "Най-голяма амплитуда" },
+  hr: { "clim.warmestNight": "Najtoplija noć", "clim.coldestDay": "Najhladniji dan", "clim.biggestSwing": "Najveća amplituda" },
+  sl: { "clim.warmestNight": "Najtoplejša noč", "clim.coldestDay": "Najhladnejši dan", "clim.biggestSwing": "Največje nihanje" },
+  lt: { "clim.warmestNight": "Šilčiausia naktis", "clim.coldestDay": "Šalčiausia diena", "clim.biggestSwing": "Didžiausias svyravimas" },
+  lv: { "clim.warmestNight": "Siltākā nakts", "clim.coldestDay": "Aukstākā diena", "clim.biggestSwing": "Lielākā amplitūda" },
+  et: { "clim.warmestNight": "Soojeim öö", "clim.coldestDay": "Külmim päev", "clim.biggestSwing": "Suurim kõikumine" },
+  hu: { "clim.warmestNight": "Legmelegebb éjszaka", "clim.coldestDay": "Leghidegebb nap", "clim.biggestSwing": "Legnagyobb ingadozás" },
+  el: { "clim.warmestNight": "Θερμότερη νύχτα", "clim.coldestDay": "Ψυχρότερη ημέρα", "clim.biggestSwing": "Μεγαλύτερη διακύμανση" },
+  tr: { "clim.warmestNight": "En sıcak gece", "clim.coldestDay": "En soğuk gün", "clim.biggestSwing": "En büyük fark" },
+  ar: { "clim.warmestNight": "أدفأ ليلة", "clim.coldestDay": "أبرد يوم", "clim.biggestSwing": "أكبر تباين" },
+  fa: { "clim.warmestNight": "گرم‌ترین شب", "clim.coldestDay": "سردترین روز", "clim.biggestSwing": "بیشترین نوسان" },
+};
+for (const [loc, dict] of Object.entries(CLIM_RECORDS_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+
 // ===========================================================================
 // Flugwetter (aviation) view (route /aviation). Flight-category decode,
 // runway-wind labels, winds-aloft / icing / turbulence terms. Native-quality

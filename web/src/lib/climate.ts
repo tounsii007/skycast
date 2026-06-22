@@ -198,6 +198,9 @@ export interface Climate {
   warmest: ClimateRecord | null;
   coldest: ClimateRecord | null;
   wettest: ClimateRecord | null;
+  warmestNight: ClimateRecord | null; // highest daily MIN temp
+  coldestDay: ClimateRecord | null; // lowest daily MAX temp ("never warmed up")
+  biggestSwing: ClimateRecord | null; // largest single-day max−min range (°C)
   degreeDaysYear: DegreeDays;
   degreeDaysNormal: DegreeDays; // per-year average over the baseline
   thresholdYear: ThresholdDays;
@@ -276,6 +279,19 @@ export function mapClimate(
   const warmest = extreme(nDates, nMax, "max");
   const coldest = extreme(nDates, nMin, "min");
   const wettest = extreme(nDates, nPrecip, "max");
+  // Derived records from the same series (no extra fetch): the warmest night
+  // (highest daily min), the coldest day (lowest daily max — never warmed up),
+  // and the day with the largest diurnal swing (max−min).
+  const warmestNight = extreme(nDates, nMin, "max");
+  const coldestDay = extreme(nDates, nMax, "min");
+  const swings = nDates.map((_, i) => {
+    const hi = nMax[i];
+    const lo = nMin[i];
+    return hi != null && lo != null && Number.isFinite(Number(hi)) && Number.isFinite(Number(lo))
+      ? Number(hi) - Number(lo)
+      : null;
+  });
+  const biggestSwing = extreme(nDates, swings, "max");
 
   // Degree days + threshold days: reference year vs the baseline average — but
   // PERIOD-MATCHED. The reference year holds only `presentMonths` (year-to-date
@@ -340,6 +356,9 @@ export function mapClimate(
     warmest,
     coldest,
     wettest,
+    warmestNight,
+    coldestDay,
+    biggestSwing,
     degreeDaysYear,
     degreeDaysNormal,
     thresholdYear,

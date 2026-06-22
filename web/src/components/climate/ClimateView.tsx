@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp } from "lucide-react";
+import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp, Moon, CloudSnow, ArrowUpDown } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useClimate } from "@/lib/hooks";
@@ -552,6 +552,10 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
     { key: "hist.warmest", icon: Flame, color: WARM, rec: c.warmest, fmt: (v) => fmtTemp(v, units, true, tag) },
     { key: "hist.coldest", icon: Snowflake, color: COLD, rec: c.coldest, fmt: (v) => fmtTemp(v, units, true, tag) },
     { key: "hist.wettest", icon: Droplets, color: ACCENTS.info, rec: c.wettest, fmt: (v) => fmtPrecip(v, units, tag) },
+    { key: "clim.warmestNight", icon: Moon, color: ACCENTS.bad, rec: c.warmestNight, fmt: (v) => fmtTemp(v, units, true, tag) },
+    { key: "clim.coldestDay", icon: CloudSnow, color: ACCENTS.info, rec: c.coldestDay, fmt: (v) => fmtTemp(v, units, true, tag) },
+    // Diurnal range is a temperature DELTA: scale ×1.8 for °F, no +32 offset.
+    { key: "clim.biggestSwing", icon: ArrowUpDown, color: WARM, rec: c.biggestSwing, fmt: (v) => `${fmtNum(Math.round((units === "imperial" ? v * 1.8 : v) * 10) / 10, tag, { maximumFractionDigits: 1 })}°` },
   ];
   return (
     <GlassCard edge="spin" edgeColor={WARM}>
