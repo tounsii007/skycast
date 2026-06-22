@@ -354,8 +354,11 @@ function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; uni
           <AnimatePresence>
             {hover && !indeterminate && (
               <motion.div
-                className={`${TOOLTIP_BOX} -top-1 left-1/2 -translate-x-1/2 -translate-y-full`}
-                initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+                // BELOW the dial (translate-y-full from the bottom): the card clips
+                // (overflow-hidden) and the dial sits just under the card label, so
+                // anchoring the tip above would cut it off at the card's top edge.
+                className={`${TOOLTIP_BOX} -bottom-1 left-1/2 -translate-x-1/2 translate-y-full`}
+                initial={reduce ? false : { opacity: 0, y: -4, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}

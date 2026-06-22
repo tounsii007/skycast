@@ -1,8 +1,40 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useCallback, useRef, useState, type ReactNode, type RefObject } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
+
+/**
+ * Auto-flip for a chart's scrub tooltip. The chart cards clip their content
+ * (`overflow-hidden`), so a tooltip pinned ABOVE a chart that sits near the
+ * card's top edge gets cut off. This measures the room above the chart up to its
+ * nearest CLIPPING ancestor and flips the tooltip BELOW when there isn't enough.
+ * Measured once per hover session (call `measure` on pointer-enter / focus, not
+ * per move) so it stays allocation- and layout-thrash-free.
+ */
+export function useTipFlip(estTipHeight = 76): {
+  wrapRef: RefObject<HTMLDivElement | null>;
+  flipBelow: boolean;
+  measure: () => void;
+} {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [flipBelow, setFlipBelow] = useState(false);
+  const measure = useCallback(() => {
+    const el = wrapRef.current;
+    if (!el || typeof window === "undefined") return;
+    // Walk up to the first ancestor that actually clips (the GlassCard).
+    let clip: HTMLElement | null = el.parentElement;
+    while (clip) {
+      const ov = window.getComputedStyle(clip).overflowY;
+      if (ov === "hidden" || ov === "auto" || ov === "scroll") break;
+      clip = clip.parentElement;
+    }
+    const boundTop = clip ? clip.getBoundingClientRect().top : 0;
+    const room = el.getBoundingClientRect().top - boundTop;
+    setFlipBelow(room < estTipHeight);
+  }, [estTipHeight]);
+  return { wrapRef, flipBelow, measure };
+}
 
 /**
  * Shared scrub-tooltip presentation for the chart primitives (Sparkline,

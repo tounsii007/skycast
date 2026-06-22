@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
-import { TOOLTIP_BOX, TooltipCard, type TipContent } from "./chart-tooltip";
+import { TOOLTIP_BOX, TooltipCard, useTipFlip, type TipContent } from "./chart-tooltip";
 
 interface Props {
   /** One value per cell (e.g. hourly temperature). */
@@ -54,10 +54,12 @@ export function HeatStrip({
 }: Props) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
+  const { wrapRef, flipBelow, measure } = useTipFlip();
   if (!values.length) return null;
   const n = values.length;
 
   function onMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (hover === null) measure(); // decide flip once, as the hover begins
     const rect = e.currentTarget.getBoundingClientRect();
     const frac = clamp((e.clientX - rect.left) / rect.width, 0, 0.9999);
     setHover(Math.floor(frac * n));
@@ -72,7 +74,7 @@ export function HeatStrip({
   }
 
   return (
-    <div className={cn("relative", className)}>
+    <div ref={wrapRef} className={cn("relative", className)}>
       <div
         className="flex cursor-crosshair gap-px overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/40"
         style={{ height, touchAction: "pan-y" }}
@@ -82,6 +84,7 @@ export function HeatStrip({
         onPointerMove={onMove}
         onPointerDown={onMove}
         onPointerLeave={() => setHover(null)}
+        onFocus={measure}
         onKeyDown={ariaLabel ? onKey : undefined}
         onBlur={() => setHover(null)}
       >
@@ -119,9 +122,9 @@ export function HeatStrip({
         {hover !== null && (
           <motion.div
             key="hs-tip"
-            className={cn(TOOLTIP_BOX, "-translate-x-1/2 -translate-y-[128%]")}
-            style={{ left: `${clamp(((hover + 0.5) / n) * 100, 14, 86)}%`, top: 0 }}
-            initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+            className={cn(TOOLTIP_BOX, "-translate-x-1/2", flipBelow ? "translate-y-[34%]" : "-translate-y-[128%]")}
+            style={{ left: `${clamp(((hover + 0.5) / n) * 100, 14, 86)}%`, top: flipBelow ? "100%" : 0 }}
+            initial={reduce ? false : { opacity: 0, y: flipBelow ? -4 : 4, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.14, ease: EASE }}

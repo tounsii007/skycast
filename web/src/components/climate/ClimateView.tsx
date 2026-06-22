@@ -200,13 +200,13 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
                 <div key={m} className="flex h-full flex-1 flex-col justify-center transition-opacity" style={{ opacity: hover === null || active ? 1 : 0.45 }}>
                   <div className="flex h-1/2 items-end">
                     {up && v != null && (
-                      <motion.div className="w-full rounded-t-sm" style={{ background: WARM, boxShadow: active ? `0 0 8px ${WARM}99` : undefined }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
+                      <motion.div className="w-full rounded-t-sm" style={{ background: WARM, boxShadow: active ? `0 0 8px ${WARM}99` : undefined }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 86}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
                     )}
                   </div>
                   <div className="h-px bg-white/15" />
                   <div className="flex h-1/2 items-start">
                     {!up && v != null && (
-                      <motion.div className="w-full rounded-b-sm" style={{ background: COLD, boxShadow: active ? `0 0 8px ${COLD}99` : undefined }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 100}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
+                      <motion.div className="w-full rounded-b-sm" style={{ background: COLD, boxShadow: active ? `0 0 8px ${COLD}99` : undefined }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 86}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
                     )}
                   </div>
                 </div>
