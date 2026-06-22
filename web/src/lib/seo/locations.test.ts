@@ -1,0 +1,62 @@
+import { describe, it, expect } from "vitest";
+import { slugify, countryName, countrySlug, resolveCityPath, cityPath, topCityParams, nearbyCities } from "./locations";
+
+describe("seo/locations slugs", () => {
+  it("slugifies with diacritic folding", () => {
+    expect(slugify("São Paulo")).toBe("sao-paulo");
+    expect(slugify("Marburg")).toBe("marburg");
+    expect(slugify("Xi’an")).toBe("xian");
+    expect(slugify("Washington, D.C.")).toBe("washington-dc");
+  });
+
+  it("maps ISO codes to English country names + slugs", () => {
+    expect(countryName("DE")).toBe("Germany");
+    expect(countrySlug("DE")).toBe("germany");
+    expect(countrySlug("FR")).toBe("france");
+    expect(countrySlug("US")).toBe("united-states");
+  });
+});
+
+describe("seo/locations path resolution", () => {
+  it("resolves canonical 2-level city paths", () => {
+    expect(resolveCityPath(["france", "paris"])?.city.name).toBe("Paris");
+    expect(resolveCityPath(["germany", "berlin"])?.city.name).toBe("Berlin");
+    expect(resolveCityPath(["united-states", "new-york-city"])?.city.name).toBe("New York City");
+  });
+
+  it("accepts a 3-level (region) form + country aliases", () => {
+    const r = resolveCityPath(["germany", "hessen", "frankfurt-am-main"]);
+    expect(r?.region).toBe("hessen");
+    expect(resolveCityPath(["usa", "new-york-city"])?.city.countryCode).toBe("US");
+    expect(resolveCityPath(["uk", "london"])?.city.name).toBe("London");
+  });
+
+  it("rejects bad paths", () => {
+    expect(resolveCityPath(["france"])).toBeNull();
+    expect(resolveCityPath(["nowhereland", "atlantis"])).toBeNull();
+    expect(resolveCityPath(["france", "a", "b", "c"])).toBeNull();
+  });
+
+  it("cityPath round-trips through the resolver", () => {
+    const r = resolveCityPath(["spain", "barcelona"]);
+    expect(r).not.toBeNull();
+    expect(cityPath(r!.city)).toBe("/weather/spain/barcelona");
+    expect(resolveCityPath(cityPath(r!.city).split("/").slice(2))?.city.name).toBe("Barcelona");
+  });
+});
+
+describe("seo/locations SSG params + nearby", () => {
+  it("returns N unique top-city params", () => {
+    const params = topCityParams(50);
+    expect(params).toHaveLength(50);
+    expect(new Set(params.map((p) => p.slug.join("/"))).size).toBe(50);
+    expect(params[0].slug).toHaveLength(2);
+  });
+
+  it("finds nearby cities for internal linking", () => {
+    const r = resolveCityPath(["france", "paris"])!;
+    const near = nearbyCities(r.city, 6);
+    expect(near).toHaveLength(6);
+    expect(near.every((c) => c.name !== "Paris")).toBe(true);
+  });
+});
