@@ -11023,6 +11023,43 @@ for (const [loc, dict] of Object.entries(LR_VS_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 
+// 'Calculated {time}' freshness pill for the /climate brief (server precompute).
+const CLIM_CALC_EXTRA: Record<string, Dict> = {
+  en: { "clim.calculated": "Calculated {time}" },
+  de: { "clim.calculated": "Berechnet {time}" },
+  fr: { "clim.calculated": "Calculé {time}" },
+  es: { "clim.calculated": "Calculado {time}" },
+  it: { "clim.calculated": "Calcolato {time}" },
+  pt: { "clim.calculated": "Calculado {time}" },
+  ca: { "clim.calculated": "Calculat {time}" },
+  ro: { "clim.calculated": "Calculat {time}" },
+  nl: { "clim.calculated": "Berekend {time}" },
+  sv: { "clim.calculated": "Beräknat {time}" },
+  da: { "clim.calculated": "Beregnet {time}" },
+  fi: { "clim.calculated": "Laskettu {time}" },
+  nb: { "clim.calculated": "Beregnet {time}" },
+  is: { "clim.calculated": "Reiknað {time}" },
+  pl: { "clim.calculated": "Obliczono {time}" },
+  ru: { "clim.calculated": "Рассчитано {time}" },
+  uk: { "clim.calculated": "Розраховано {time}" },
+  cs: { "clim.calculated": "Vypočítáno {time}" },
+  sk: { "clim.calculated": "Vypočítané {time}" },
+  bg: { "clim.calculated": "Изчислено {time}" },
+  hr: { "clim.calculated": "Izračunato {time}" },
+  sl: { "clim.calculated": "Izračunano {time}" },
+  lt: { "clim.calculated": "Apskaičiuota {time}" },
+  lv: { "clim.calculated": "Aprēķināts {time}" },
+  et: { "clim.calculated": "Arvutatud {time}" },
+  hu: { "clim.calculated": "Kiszámítva {time}" },
+  el: { "clim.calculated": "Υπολογίστηκε {time}" },
+  tr: { "clim.calculated": "Hesaplandı {time}" },
+  ar: { "clim.calculated": "تم الحساب {time}" },
+  fa: { "clim.calculated": "محاسبه‌شده {time}" },
+};
+for (const [loc, dict] of Object.entries(CLIM_CALC_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+
 // ===========================================================================
 // Flugwetter (aviation) view (route /aviation). Flight-category decode,
 // runway-wind labels, winds-aloft / icing / turbulence terms. Native-quality

@@ -5,7 +5,7 @@ import { getAirQuality, getBriefsForCoords, getForecast, type CurrentBrief } fro
 import { getHistory, type History } from "./history";
 import { getFlugwetter, type Flugwetter } from "./flugwetter";
 import { getSevere, type Severe } from "./severe";
-import { getClimate, type Climate } from "./climate";
+import { type Climate } from "./climate";
 import { getLongrange, type Longrange } from "./longrange";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
@@ -443,7 +443,11 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
       return () => ctrl.abort();
     }
     setState((s) => ({ ...s, loading: true, error: null }));
-    getClimate(lat, lon, refYear, ctrl.signal)
+    // Fetch the PRECOMPUTED brief — the server runs the 3 ERA5 pulls + buildClimate
+    // and caches the result, so the client opens the view instantly. The payload
+    // carries `computedAt` for the "calculated N minutes ago" freshness pill.
+    fetch(`/api/climate-brief?lat=${lat}&lon=${lon}&year=${refYear}`, { signal: ctrl.signal })
+      .then((r) => (r.ok ? (r.json() as Promise<Climate>) : Promise.reject(new Error(`climate_${r.status}`))))
       .then((data) => {
         memSet(memKey, data);
         setState({ data, loading: false, error: null });

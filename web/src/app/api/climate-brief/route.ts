@@ -1,0 +1,35 @@
+// Precomputed climate brief for the Historische Wetterdaten (/climate) view.
+// /api/climate-brief?lat&lon&year → the FULLY COMPUTED brief (normals, anomaly,
+// records, degree/threshold days, trend) + a `computedAt` timestamp. The heavy
+// 3-pull + maths runs server-side (reusing the cached /api/climate proxy) and is
+// memoized per (coord, year), so the client opens the view instantly instead of
+// fetching three multi-decade archives and computing in the browser.
+import { getClimateBrief } from "@/lib/climate-server";
+import { clampLat, clampLon, jsonError } from "../_upstream";
+
+export async function GET(req: Request): Promise<Response> {
+  const url = new URL(req.url);
+  const lat = clampLat(url.searchParams.get("lat"));
+  const lon = clampLon(url.searchParams.get("lon"));
+  if (lat == null || lon == null) return jsonError("bad_coords", 400);
+
+  // Reference year: baseline = year-10..year-1, and the ERA5 archive starts 1940,
+  // so the earliest sensible reference year is 1950. Cap one year ahead of now.
+  const year = Number(url.searchParams.get("year"));
+  const maxYear = new Date().getUTCFullYear() + 1;
+  if (!Number.isInteger(year) || year < 1950 || year > maxYear) return jsonError("bad_year", 400);
+
+  try {
+    const brief = await getClimateBrief(url.origin, lat, lon, year, req.signal);
+    return Response.json(brief, {
+      // Short browser cache + a longer shared/CDN cache; serve stale for a day
+      // while a background revalidation recomputes. `computedAt` inside the body
+      // marks when the served brief was actually calculated.
+      headers: { "Cache-Control": "public, max-age=120, s-maxage=1800, stale-while-revalidate=86400" },
+    });
+  } catch (e) {
+    if (req.signal.aborted) return jsonError("aborted", 499);
+    const msg = e instanceof Error && /429/.test(e.message) ? "rate_limited" : "climate_brief_failed";
+    return jsonError(msg, 502);
+  }
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp, Moon, CloudSnow, ArrowUpDown } from "lucide-react";
+import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp, Moon, CloudSnow, ArrowUpDown, Clock } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useClimate } from "@/lib/hooks";
@@ -37,6 +37,44 @@ function recentYears(): number[] {
   return [y, y - 1, y - 2, y - 3, y - 4, y - 5];
 }
 
+/** "Calculated N minutes ago" pill — when the brief was last computed server-side
+ *  (frozen per cache entry). Mount-gated so SSR and client agree; re-renders every
+ *  30 s so the relative time stays fresh. */
+function Freshness({ iso, t, tag }: { iso: string; t: T; tag: string }) {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  if (now == null) return null;
+  const ts = Date.parse(iso);
+  if (!Number.isFinite(ts)) return null;
+  const diffMin = Math.round((now - ts) / 60_000);
+  let rel: string;
+  try {
+    const rtf = new Intl.RelativeTimeFormat(tag, { numeric: "auto" });
+    if (Math.abs(diffMin) < 60) rel = rtf.format(-diffMin, "minute");
+    else {
+      const diffHr = Math.round(diffMin / 60);
+      rel = Math.abs(diffHr) < 24 ? rtf.format(-diffHr, "hour") : rtf.format(-Math.round(diffHr / 24), "day");
+    }
+  } catch {
+    return null;
+  }
+  const tpl = t("clim.calculated");
+  const text = tpl === "clim.calculated" ? `Calculated ${rel}` : tpl.replace("{time}", rel);
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-xl inset-surface px-3 py-1.5 text-[11px] font-medium text-ink-dim"
+      suppressHydrationWarning
+    >
+      <Clock className="size-3 shrink-0" aria-hidden="true" />
+      {text}
+    </span>
+  );
+}
+
 export function ClimateView() {
   const { place, units } = useLocation();
   const { t, tag } = useLocale();
@@ -58,10 +96,13 @@ export function ClimateView() {
 
   const header = (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-      <span className="rounded-xl inset-surface px-3 py-1.5 text-[11px] font-medium text-ink-dim">
-        {t("clim.source")} · {c?.baseline ?? "1991–2020"}
-        {c && c.refYear === years[0] && c.refYearDays < 360 ? ` · ${t("clim.ytd").replace("{n}", fmtNum(c.refYearDays, tag))}` : ""}
-      </span>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="rounded-xl inset-surface px-3 py-1.5 text-[11px] font-medium text-ink-dim">
+          {t("clim.source")} · {c?.baseline ?? "1991–2020"}
+          {c && c.refYear === years[0] && c.refYearDays < 360 ? ` · ${t("clim.ytd").replace("{n}", fmtNum(c.refYearDays, tag))}` : ""}
+        </span>
+        {c?.computedAt && <Freshness iso={c.computedAt} t={t} tag={tag} />}
+      </div>
       <Segmented
         ariaLabel={t("clim.refYear")}
         value={String(refYear)}

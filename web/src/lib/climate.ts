@@ -190,6 +190,9 @@ export interface Climate {
   latitude: number;
   longitude: number;
   timezone: string;
+  /** ISO timestamp of when this brief was computed server-side (set by the
+   *  /api/climate-brief route + its cache). Absent for a direct client compute. */
+  computedAt?: string;
   baseline: string; // "1991–2020"
   refYear: number;
   refYearDays: number; // N of days present for the reference year (partial-year guard)
@@ -401,8 +404,12 @@ async function fetchArchive(
   end: string,
   set: ClimateSet,
   signal?: AbortSignal,
+  base = "",
 ): Promise<ArchiveResponse> {
-  const res = await fetch(`${API_CLIMATE}?lat=${lat}&lon=${lon}&start=${start}&end=${end}&set=${set}`, { signal });
+  // `base` is "" in the browser (same-origin relative) and an absolute origin
+  // when the server-side /api/climate-brief loader calls back into the cached
+  // /api/climate proxy.
+  const res = await fetch(`${base}${API_CLIMATE}?lat=${lat}&lon=${lon}&start=${start}&end=${end}&set=${set}`, { signal });
   if (!res.ok) throw new Error(`climate_${res.status}`);
   return (await res.json()) as ArchiveResponse;
 }
@@ -420,6 +427,7 @@ export async function getClimate(
   refYear: number,
   signal?: AbortSignal,
   today: Date = new Date(),
+  base = "",
 ): Promise<Climate> {
   const currentYear = today.getUTCFullYear();
   const yearEnd = refYear < currentYear ? `${refYear}-12-31` : today.toISOString().slice(0, 10);
@@ -432,9 +440,9 @@ export async function getClimate(
   const baseEnd = `${refYear - 1}-12-31`;
 
   const [normals, year, trend] = await Promise.all([
-    fetchArchive(lat, lon, baseStart, baseEnd, "full", signal),
-    fetchArchive(lat, lon, `${refYear}-01-01`, yearEnd, "full", signal),
-    fetchArchive(lat, lon, "1960-01-01", trendEnd, "temp", signal).catch(() => null),
+    fetchArchive(lat, lon, baseStart, baseEnd, "full", signal, base),
+    fetchArchive(lat, lon, `${refYear}-01-01`, yearEnd, "full", signal, base),
+    fetchArchive(lat, lon, "1960-01-01", trendEnd, "temp", signal, base).catch(() => null),
   ]);
   return mapClimate(normals, year, trend, refYear);
 }
