@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState, type ReactNode, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
 
@@ -65,9 +66,53 @@ export interface TipContent {
   accent?: string;
 }
 
+/** The tooltip's VISUAL surface (no positioning) — shared by the in-flow boxes
+ *  and the portal so they look identical. */
+export const TOOLTIP_SURFACE =
+  "min-w-[58px] whitespace-nowrap rounded-xl border border-white/12 bg-[#0b1220]/92 px-2.5 py-1.5 text-left shadow-xl shadow-black/40 backdrop-blur-md";
+
 /** Positioned-box classes shared by every chart tooltip (translate added per-use). */
-export const TOOLTIP_BOX =
-  "pointer-events-none absolute z-20 min-w-[58px] whitespace-nowrap rounded-xl border border-white/12 bg-[#0b1220]/92 px-2.5 py-1.5 text-left shadow-xl shadow-black/40 backdrop-blur-md";
+export const TOOLTIP_BOX = `pointer-events-none absolute z-20 ${TOOLTIP_SURFACE}`;
+
+/**
+ * A scrub/hover tooltip rendered in a BODY PORTAL at fixed viewport coordinates,
+ * so it can never be clipped by a chart card's `overflow-hidden`. The caller
+ * passes the anchor's viewport rect (the hovered cell's centre-x plus the chart's
+ * top & bottom y); the chip sits above the anchor, flipping below only when the
+ * viewport itself lacks room. Positioned with the GPU transform (no layout) and
+ * pointer-events-none so it never eats hover.
+ */
+export function ChartTip({
+  anchor,
+  content,
+  reduced,
+}: {
+  anchor: { x: number; top: number; bottom: number } | null;
+  content: TipContent;
+  reduced: boolean;
+}) {
+  // No mount guard needed: `anchor` is only ever set by a client pointer/focus
+  // interaction, so on the server (and the first hydration pass) it's null and
+  // this renders nothing — no portal, no hydration mismatch.
+  if (!anchor || typeof document === "undefined") return null;
+  const EST = 96; // worst-case chip height (label + value + sub + delta)
+  const below = anchor.top - EST < 8; // not enough room above in the VIEWPORT
+  const left = Math.max(64, Math.min(window.innerWidth - 64, anchor.x));
+  const top = below ? anchor.bottom + 8 : anchor.top - 8;
+  return createPortal(
+    <motion.div
+      className={cn("pointer-events-none fixed z-[80]", TOOLTIP_SURFACE)}
+      style={{ left, top, transform: below ? "translate(-50%, 0)" : "translate(-50%, -100%)" }}
+      initial={reduced ? false : { opacity: 0, scale: 0.96 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.12, ease: [0.2, 0.8, 0.2, 1] }}
+    >
+      <TooltipCard content={content} />
+    </motion.div>,
+    document.body,
+  );
+}
 
 export function TooltipCard({ content }: { content: TipContent }) {
   const accent = content.accent;

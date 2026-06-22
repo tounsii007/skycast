@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { TOOLTIP_BOX, TooltipCard, type TipContent } from "./chart-tooltip";
+import { useRef, useState, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ChartTip, type TipContent } from "./chart-tooltip";
 
 interface Props {
   value: number;
@@ -38,8 +38,16 @@ export function Gauge({
   name,
   tip,
 }: Props) {
-  const reduce = useReducedMotion();
-  const [hover, setHover] = useState(false);
+  const reduce = useReducedMotion() ?? false;
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [anchor, setAnchor] = useState<{ x: number; top: number; bottom: number } | null>(null);
+  const openTip = () => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const rc = el.getBoundingClientRect();
+    setAnchor({ x: rc.left + rc.width / 2, top: rc.top, bottom: rc.bottom });
+  };
+  const closeTip = () => setAnchor(null);
   const r = (size - thickness) / 2;
   const cx = size / 2;
   const cy = size / 2;
@@ -61,30 +69,17 @@ export function Gauge({
 
   return (
     <div
+      ref={wrapRef}
       className={tip ? "relative inline-grid cursor-help place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/40" : "relative inline-grid place-items-center"}
       style={{ width: size, height: size }}
       tabIndex={tip ? 0 : undefined}
-      onPointerEnter={tip ? () => setHover(true) : undefined}
-      onPointerLeave={tip ? () => setHover(false) : undefined}
-      onFocus={tip ? () => setHover(true) : undefined}
-      onBlur={tip ? () => setHover(false) : undefined}
-      onClick={tip ? () => setHover((o) => !o) : undefined}
+      onPointerEnter={tip ? openTip : undefined}
+      onPointerLeave={tip ? closeTip : undefined}
+      onFocus={tip ? openTip : undefined}
+      onBlur={tip ? closeTip : undefined}
+      onClick={tip ? () => (anchor ? closeTip() : openTip()) : undefined}
     >
-      {tip && (
-        <AnimatePresence>
-          {hover && (
-            <motion.div
-              className={`${TOOLTIP_BOX} -top-1 left-1/2 -translate-x-1/2 -translate-y-full`}
-              initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.14, ease: EASE }}
-            >
-              <TooltipCard content={tip} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      )}
+      {tip && <ChartTip anchor={anchor} content={tip} reduced={reduce} />}
       <svg
         width={size}
         height={size}

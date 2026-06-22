@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { BRAND } from "@/lib/colors";
 import { cn } from "@/lib/cn";
-import { TOOLTIP_BOX, TooltipCard, type TipContent } from "./chart-tooltip";
+import { ChartTip, type TipContent } from "./chart-tooltip";
 
 interface Props {
   values: number[];
@@ -82,9 +82,10 @@ export function Sparkline({
   ariaLabel,
   overlaySeries,
 }: Props) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() ?? false;
   const wrapRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
+  const [anchor, setAnchor] = useState<{ x: number; top: number; bottom: number } | null>(null);
   // Measured render width → the SVG viewBox matches the pixel box 1:1, so the
   // curve is never stretched (the old preserveAspectRatio="none" + pathLength +
   // non-scaling-stroke combo under-drew the line and left it "interrupted").
@@ -146,21 +147,36 @@ export function Sparkline({
   const leftPct = (i: number) => `${(pts[i][0] / w) * 100}%`;
   const topPx = (i: number) => `${pts[i][1]}px`;
 
+  // Set the hovered index AND the body-portal anchor (the point's viewport
+  // position), so the readout chip can't be clipped by an overflow-hidden card.
+  const setAt = (i: number) => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    setHover(i);
+    const py = rect.top + pts[i][1];
+    setAnchor({ x: rect.left + (pts[i][0] / w) * rect.width, top: py, bottom: py });
+  };
+  const clearHover = () => {
+    setHover(null);
+    setAnchor(null);
+  };
   function onMove(e: React.PointerEvent<HTMLDivElement>) {
     if (!interactive) return;
     const el = wrapRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const frac = clamp((e.clientX - rect.left) / rect.width, 0, 1);
-    setHover(Math.round(frac * (values.length - 1)));
+    setAt(Math.round(frac * (values.length - 1)));
   }
   function onKey(e: React.KeyboardEvent<HTMLDivElement>) {
     const last = values.length - 1;
-    if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(last, (h ?? -1) + 1)); e.preventDefault(); }
-    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? values.length) - 1)); e.preventDefault(); }
-    else if (e.key === "Home") { setHover(0); e.preventDefault(); }
-    else if (e.key === "End") { setHover(last); e.preventDefault(); }
-    else if (e.key === "Escape") setHover(null);
+    const cur = hover ?? -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") { setAt(Math.min(last, cur + 1)); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setAt(Math.max(0, (hover ?? values.length) - 1)); e.preventDefault(); }
+    else if (e.key === "Home") { setAt(0); e.preventDefault(); }
+    else if (e.key === "End") { setAt(last); e.preventDefault(); }
+    else if (e.key === "Escape") clearHover();
   }
   const keyboard = interactive && !!ariaLabel;
 
@@ -177,9 +193,9 @@ export function Sparkline({
       tabIndex={keyboard ? 0 : undefined}
       onPointerMove={onMove}
       onPointerDown={onMove}
-      onPointerLeave={() => setHover(null)}
+      onPointerLeave={clearHover}
       onKeyDown={keyboard ? onKey : undefined}
-      onBlur={() => setHover(null)}
+      onBlur={clearHover}
     >
       <svg
         width="100%"
@@ -324,33 +340,20 @@ export function Sparkline({
         />
       )}
 
-      {/* Floating readout chip: the hovered value plus its wall-clock time (when
-          `times` is supplied). A single persistent chip (stable key) that just
-          repositions during the scrub, with a short framer fade in/out at the
-          start/end so it feels live rather than teleporting. */}
-      <AnimatePresence>
-        {hover !== null && (
-          <motion.div
-            key="sp-tip"
-            // Flip below the point when it sits high in the chart so the chip
-            // never overflows the top edge.
-            className={cn(TOOLTIP_BOX, "-translate-x-1/2", pts[hover][1] < height * 0.5 ? "translate-y-[35%]" : "-translate-y-[155%]")}
-            style={{ left: `${clamp((pts[hover][0] / w) * 100, 16, 84)}%`, top: topPx(hover) }}
-            initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.14, ease: EASE }}
-          >
-            <TooltipCard
-              content={
-                tip
-                  ? tip(hover)
-                  : { label: times?.[hover], value: formatValue ? formatValue(values[hover]) : String(values[hover]), accent: color }
-              }
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Floating readout chip — rendered in a body PORTAL (see ChartTip), so an
+          overflow-hidden card can never clip it; it sits above the hovered point,
+          flipping below only at the viewport edge. */}
+      <ChartTip
+        anchor={anchor}
+        reduced={reduce}
+        content={
+          hover !== null
+            ? tip
+              ? tip(hover)
+              : { label: times?.[hover], value: formatValue ? formatValue(values[hover]) : String(values[hover]), accent: color }
+            : { value: "" }
+        }
+      />
     </div>
   );
 }

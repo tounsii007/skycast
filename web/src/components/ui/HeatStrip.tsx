@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
-import { TOOLTIP_BOX, TooltipCard, useTipFlip, type TipContent } from "./chart-tooltip";
+import { ChartTip, type TipContent } from "./chart-tooltip";
 
 interface Props {
   /** One value per cell (e.g. hourly temperature). */
@@ -29,15 +29,16 @@ interface Props {
   className?: string;
 }
 
-const EASE = [0.2, 0.8, 0.2, 1] as const;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+type Hot = { i: number; x: number; top: number; bottom: number } | null;
 
 /**
  * A horizontal heatmap strip — one coloured cell per value, the compact
  * "conditions over time" view (e.g. a 48-hour temperature ribbon). Night cells
  * dim so the day/night rhythm reads at a glance; a crosshair scrub shows the
- * value + time. A modern alternative to a line chart when the SHAPE matters less
- * than the level at each step. Reduced-motion drops the scrub fade only.
+ * value + time. The scrub chip renders in a body PORTAL (see ChartTip), so an
+ * overflow-hidden card can never clip it. Reduced-motion drops the scrub fade.
  */
 export function HeatStrip({
   values,
@@ -52,30 +53,42 @@ export function HeatStrip({
   height = 30,
   className,
 }: Props) {
-  const reduce = useReducedMotion();
-  const [hover, setHover] = useState<number | null>(null);
-  const { wrapRef, flipBelow, measure } = useTipFlip();
+  const reduce = useReducedMotion() ?? false;
+  const [hot, setHot] = useState<Hot>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   if (!values.length) return null;
   const n = values.length;
 
+  const at = (i: number, rect: DOMRect) =>
+    setHot({ i, x: rect.left + ((i + 0.5) / n) * rect.width, top: rect.top, bottom: rect.bottom });
+
   function onMove(e: React.PointerEvent<HTMLDivElement>) {
-    if (hover === null) measure(); // decide flip once, as the hover begins
     const rect = e.currentTarget.getBoundingClientRect();
     const frac = clamp((e.clientX - rect.left) / rect.width, 0, 0.9999);
-    setHover(Math.floor(frac * n));
+    at(Math.floor(frac * n), rect);
   }
   // Arrow-key scrub so the chart is reachable without a pointer.
   function onKey(e: React.KeyboardEvent<HTMLDivElement>) {
-    if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(n - 1, (h ?? -1) + 1)); e.preventDefault(); }
-    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? n) - 1)); e.preventDefault(); }
-    else if (e.key === "Home") { setHover(0); e.preventDefault(); }
-    else if (e.key === "End") { setHover(n - 1); e.preventDefault(); }
-    else if (e.key === "Escape") setHover(null);
+    const rect = stripRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const cur = hot?.i ?? -1;
+    let ni: number | null = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") ni = Math.min(n - 1, cur + 1);
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") ni = Math.max(0, (hot?.i ?? n) - 1);
+    else if (e.key === "Home") ni = 0;
+    else if (e.key === "End") ni = n - 1;
+    else if (e.key === "Escape") {
+      setHot(null);
+      return;
+    } else return;
+    e.preventDefault();
+    at(ni, rect);
   }
 
   return (
-    <div ref={wrapRef} className={cn("relative", className)}>
+    <div className={cn("relative", className)}>
       <div
+        ref={stripRef}
         className="flex cursor-crosshair gap-px overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/40"
         style={{ height, touchAction: "pan-y" }}
         role={ariaLabel ? "img" : undefined}
@@ -83,10 +96,9 @@ export function HeatStrip({
         tabIndex={ariaLabel ? 0 : undefined}
         onPointerMove={onMove}
         onPointerDown={onMove}
-        onPointerLeave={() => setHover(null)}
-        onFocus={measure}
+        onPointerLeave={() => setHot(null)}
         onKeyDown={ariaLabel ? onKey : undefined}
-        onBlur={() => setHover(null)}
+        onBlur={() => setHot(null)}
       >
         {values.map((v, i) => {
           const night = isDay ? !isDay[i] : false;
@@ -98,7 +110,7 @@ export function HeatStrip({
                 background: colorFor(v),
                 opacity: night ? 0.5 : 1,
                 filter: night ? "saturate(0.7)" : undefined,
-                outline: hover === i ? "1.5px solid rgba(255,255,255,0.85)" : undefined,
+                outline: hot?.i === i ? "1.5px solid rgba(255,255,255,0.85)" : undefined,
                 outlineOffset: "-1.5px",
               }}
             />
@@ -118,27 +130,17 @@ export function HeatStrip({
         </div>
       )}
 
-      <AnimatePresence>
-        {hover !== null && (
-          <motion.div
-            key="hs-tip"
-            className={cn(TOOLTIP_BOX, "-translate-x-1/2", flipBelow ? "translate-y-[34%]" : "-translate-y-[128%]")}
-            style={{ left: `${clamp(((hover + 0.5) / n) * 100, 14, 86)}%`, top: flipBelow ? "100%" : 0 }}
-            initial={reduce ? false : { opacity: 0, y: flipBelow ? -4 : 4, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.14, ease: EASE }}
-          >
-            <TooltipCard
-              content={
-                tip
-                  ? tip(hover)
-                  : { label: times?.[hover], value: formatValue ? formatValue(values[hover]) : String(values[hover]), accent: colorFor(values[hover]) }
-              }
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <ChartTip
+        anchor={hot ? { x: hot.x, top: hot.top, bottom: hot.bottom } : null}
+        reduced={reduce}
+        content={
+          hot
+            ? tip
+              ? tip(hot.i)
+              : { label: times?.[hot.i], value: formatValue ? formatValue(values[hot.i]) : String(values[hot.i]), accent: colorFor(values[hot.i]) }
+            : { value: "" }
+        }
+      />
     </div>
   );
 }
