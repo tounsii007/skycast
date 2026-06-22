@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resolveCityPath, countryName, countrySlug, cityPath, nearbyCities } from "@/lib/seo/locations";
+import { resolveCityPath, countryName, countrySlug, cityPath, nearbyCities, topCityParams } from "@/lib/seo/locations";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { compass } from "@/lib/units";
@@ -9,6 +9,12 @@ import { SITE_URL } from "@/lib/site";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
 export const revalidate = 1800;
+
+// Pre-render the busiest cities at build (SSG); the long tail (~19 k) is generated
+// on-demand and cached (dynamicParams defaults to true).
+export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
+  return topCityParams(50);
+}
 
 interface Props {
   params: Promise<{ slug: string[] }>;

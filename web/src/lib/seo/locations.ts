@@ -131,3 +131,15 @@ export function nearbyCities(c: City, n: number): City[] {
     .slice(0, n)
     .map((x) => x.b);
 }
+
+/** Every DISTINCT canonical city path (deduped by slug) — drives the sitemap. */
+export function allCityPaths(): string[] {
+  build();
+  return [...bySlug!.keys()].map((key) => `/weather/${key}`);
+}
+
+/** Number of distinct city pages (for sitemap chunking). */
+export function cityPathCount(): number {
+  build();
+  return bySlug!.size;
+}

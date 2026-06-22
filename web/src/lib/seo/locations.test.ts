@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { slugify, countryName, countrySlug, resolveCityPath, cityPath, topCityParams, nearbyCities } from "./locations";
+import { slugify, countryName, countrySlug, resolveCityPath, cityPath, topCityParams, nearbyCities, allCityPaths, cityPathCount } from "./locations";
 
 describe("seo/locations slugs", () => {
   it("slugifies with diacritic folding", () => {
@@ -58,5 +58,14 @@ describe("seo/locations SSG params + nearby", () => {
     const near = nearbyCities(r.city, 6);
     expect(near).toHaveLength(6);
     expect(near.every((c) => c.name !== "Paris")).toBe(true);
+  });
+
+  it("exposes deduped city paths for the sitemap", () => {
+    const paths = allCityPaths();
+    expect(paths.length).toBe(cityPathCount());
+    expect(paths.length).toBeGreaterThan(10000);
+    expect(new Set(paths).size).toBe(paths.length); // unique
+    expect(paths.every((p) => p.startsWith("/weather/"))).toBe(true);
+    expect(paths).toContain("/weather/france/paris");
   });
 });
