@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -80,7 +81,7 @@ class MetricTiles extends StatelessWidget {
         mainAxisSpacing: 14,
         crossAxisSpacing: 14,
         childAspectRatio: 2.5,
-        children: tiles,
+        children: tiles.animate(interval: 40.ms).fadeIn(duration: 280.ms).slideY(begin: 0.1, curve: Curves.easeOutCubic),
       ),
     ]);
   }
