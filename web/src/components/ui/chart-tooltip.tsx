@@ -120,22 +120,33 @@ export function HoverTip({
   children: ReactNode;
   className?: string;
   ariaLabel?: string;
+  /** Preferred side; overridden to "bottom" when anchoring above would clip the
+   *  tile against its (overflow-hidden) card's top edge. */
   anchor?: "top" | "bottom";
 }) {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
+  const { wrapRef, flipBelow, measure } = useTipFlip(64);
+  // Default to the caller's preference, but force below when there isn't room
+  // above within the clipping card (so the chip is never cut off at the top).
+  const below = anchor === "bottom" || flipBelow;
+  const start = () => {
+    measure();
+    setOpen(true);
+  };
   return (
     <div
+      ref={wrapRef}
       className={cn("group relative outline-none focus-visible:ring-2 focus-visible:ring-white/30", className)}
       tabIndex={0}
       role="img"
       aria-label={ariaLabel}
-      onPointerEnter={() => setOpen(true)}
+      onPointerEnter={start}
       onPointerLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
+      onFocus={start}
       onBlur={() => setOpen(false)}
       // Tap opens (touch); never toggle-closes while a mouse still hovers.
-      onClick={() => setOpen(true)}
+      onClick={start}
     >
       <AnimatePresence>
         {open && (
@@ -143,9 +154,9 @@ export function HoverTip({
             className={cn(
               TOOLTIP_BOX,
               "left-1/2 -translate-x-1/2",
-              anchor === "top" ? "-top-1 -translate-y-full" : "-bottom-1 translate-y-full",
+              below ? "-bottom-1 translate-y-full" : "-top-1 -translate-y-full",
             )}
-            initial={reduce ? false : { opacity: 0, y: anchor === "top" ? 4 : -4, scale: 0.96 }}
+            initial={reduce ? false : { opacity: 0, y: below ? -4 : 4, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}

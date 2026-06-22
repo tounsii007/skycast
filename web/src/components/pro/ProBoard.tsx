@@ -219,7 +219,21 @@ export function ProBoard() {
             <span className="grid size-7 place-items-center rounded-xl bg-cold/10 text-cold transition-transform duration-300 group-hover:scale-110"><Compass className="size-4" /></span>
           </div>
           <div className="mt-2 flex items-center gap-3">
-            <WindRose rose={wind.rose} colorFor={windColor} size={128} label={`${t("wind.from")} ${prevailingDir}`} />
+            <WindRose
+              rose={wind.rose}
+              colorFor={windColor}
+              size={128}
+              label={`${t("wind.from")} ${prevailingDir}`}
+              tip={(i) => {
+                const total = wind.rose.reduce((s, r) => s + r.freq, 0) || 1;
+                return {
+                  label: `${compass(i * 22.5)} · ${t("wind.from")}`,
+                  value: `${fmtSpeed(wind.rose[i].speed, units, tag)} ${spd}`,
+                  sub: `${fmtNum(Math.round((wind.rose[i].freq / total) * 100), tag)} %`,
+                  accent: windColor(wind.rose[i].speed),
+                };
+              }}
+            />
             <div className="flex-1 text-xs text-ink-dim">
               <div className="tnum text-3xl font-semibold text-ink">{prevailingDir}</div>
               <div className="mt-0.5">{t("wind.from")}</div>

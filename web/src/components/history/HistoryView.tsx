@@ -225,6 +225,15 @@ export function HistoryView() {
               colorFor={windColor}
               size={150}
               label={`${t("hist.prevailing")}: ${compass(prevailingDeg)}, ${fmtSpeed(prevailing?.speed ?? 0, units, tag)} ${speedUnit}`}
+              tip={(i) => {
+                const total = rose.reduce((s, r) => s + r.freq, 0) || 1;
+                return {
+                  label: `${compass(i * 22.5)} · ${t("hist.prevailing")}`,
+                  value: `${fmtSpeed(rose[i].speed, units, tag)} ${speedUnit}`,
+                  sub: `${fmtNum(Math.round((rose[i].freq / total) * 100), tag)} %`,
+                  accent: windColor(rose[i].speed),
+                };
+              }}
             />
             <div className="text-center">
               <div className="text-sm font-semibold text-ink">
