@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Cloud, CloudRain, Droplet, Droplets, SunMedium, Thermometer, Wind } from "lucide-react";
+import { ArrowDown, ArrowUp, Cloud, CloudRain, Droplet, Droplets, SunMedium, Thermometer, Wind } from "lucide-react";
 import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
@@ -23,6 +23,9 @@ export function HourlyStrip() {
   }
 
   const spd = units === "imperial" ? "mph" : "km/h";
+  // Today's daily extremes (same source the hero shows), so the strip header
+  // frames each hour against the day's low / high.
+  const today = forecast.daily[0];
   const now = new Date(forecast.current.time).getTime();
   const hours = forecast.hourly
     .map((h, i) => ({ ...h, i }))
@@ -34,7 +37,25 @@ export function HourlyStrip() {
 
   return (
     <GlassCard edge="ring">
-      <CardLabel>{t("sec.hourly")}</CardLabel>
+      <div className="flex items-center justify-between gap-2">
+        <CardLabel>{t("sec.hourly")}</CardLabel>
+        {today && (
+          <div
+            className="flex items-center gap-3 text-xs text-ink-soft"
+            role="img"
+            aria-label={`${t("chart.low")} ${fmtTemp(today.tempMin, units, true, tag)}, ${t("chart.high")} ${fmtTemp(today.tempMax, units, true, tag)}`}
+          >
+            <span className="tnum flex items-center gap-1" aria-hidden="true">
+              <ArrowDown className="size-3.5 text-cold" />
+              {fmtTemp(today.tempMin, units, true, tag)}
+            </span>
+            <span className="tnum flex items-center gap-1" aria-hidden="true">
+              <ArrowUp className="size-3.5 text-hot" />
+              {fmtTemp(today.tempMax, units, true, tag)}
+            </span>
+          </div>
+        )}
+      </div>
       {/* Labelled group: the hour chips are honest aria-pressed toggle buttons
           (each re-renders the ONE shared detail panel below, no per-hour
           tabpanel), so role="group" + a localized name — mirroring DaySelector /
