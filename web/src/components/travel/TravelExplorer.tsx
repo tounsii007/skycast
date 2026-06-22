@@ -5,6 +5,7 @@ import { AlertTriangle, Building2, ChevronDown, Clock, Compass, Droplets, Factor
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
+import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, ISLANDS, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
@@ -139,7 +140,7 @@ function LocalClock({ timezone, tag }: { timezone: string; tag: string }) {
   let text = "--:--:--";
   if (now != null) {
     try {
-      text = new Intl.DateTimeFormat(tag, {
+      text = dtf(tag, {
         timeZone: timezone,
         hour: "2-digit",
         minute: "2-digit",

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useLocation } from "@/lib/location-context";
+import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
 import { fmtTemp, tempColor } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
@@ -56,7 +57,7 @@ export function OutlookStrip({
       ? t("lbl.today")
       : i === 1
         ? rtf.format(1, "day")
-        : new Intl.DateTimeFormat(tag, { weekday: "long" }).format(new Date(iso + "T00:00:00"));
+        : dtf(tag, { weekday: "long" }).format(new Date(iso + "T00:00:00"));
 
   return (
     <div role="group" aria-label={t("outlook.selectDay")} className="grid grid-cols-3 gap-3">

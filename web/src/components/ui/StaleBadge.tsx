@@ -2,6 +2,7 @@
 
 import { Clock } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
+import { dtf } from "@/lib/intl-cache";
 
 /** Format `ts` as a localized relative "time ago" (e.g. "5 minutes ago"),
  *  falling back to an absolute clock time when the gap is under a minute or
@@ -16,7 +17,7 @@ function timeAgo(ts: number, tag: string): string {
     if (Math.abs(diffHr) < 24) return rtf.format(-diffHr, "hour");
     return rtf.format(-Math.round(diffHr / 24), "day");
   } catch {
-    return new Intl.DateTimeFormat(tag, { hour: "2-digit", minute: "2-digit" }).format(ts);
+    return dtf(tag, { hour: "2-digit", minute: "2-digit" }).format(ts);
   }
 }
 

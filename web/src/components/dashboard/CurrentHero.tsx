@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUp, Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, SunMedium, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
+import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -50,13 +51,13 @@ export function CurrentHero() {
   const dist = units === "imperial" ? "mi" : "km";
 
   const stamp = now == null ? new Date() : new Date(now);
-  const dateStr = new Intl.DateTimeFormat(tag, {
+  const dateStr = dtf(tag, {
     weekday: "long",
     month: "long",
     day: "numeric",
     timeZone: forecast.timezone,
   }).format(stamp);
-  const timeStr = new Intl.DateTimeFormat(tag, {
+  const timeStr = dtf(tag, {
     hour: "numeric",
     minute: "2-digit",
     timeZone: forecast.timezone,

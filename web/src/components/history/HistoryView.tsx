@@ -16,6 +16,7 @@ import {
   Wind,
 } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
+import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { useHistory } from "@/lib/hooks";
@@ -125,9 +126,9 @@ export function HistoryView() {
   // day from Open-Meteo's timezone=auto).
   const dayDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
   const fmtDay = (iso: string) =>
-    new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(dayDate(iso));
+    dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(dayDate(iso));
   const fmtDayShort = (iso: string) =>
-    new Intl.DateTimeFormat(tag, { day: "numeric", timeZone: "UTC" }).format(dayDate(iso));
+    dtf(tag, { day: "numeric", timeZone: "UTC" }).format(dayDate(iso));
 
   const dates = d.map((x) => x.date);
   const dayLabels = dates.map(fmtDay);

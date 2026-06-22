@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp, Moon, CloudSnow, ArrowUpDown, Clock } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
+import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
 import { useClimate } from "@/lib/hooks";
 import type { Climate, ClimateRecord, PercentileClass } from "@/lib/climate";
@@ -88,11 +89,11 @@ export function ClimateView() {
   // axes, and LONG (e.g. "Januar") for the hover tooltips — both via Intl so
   // every locale reads naturally (the old single-letter "narrow" was ambiguous).
   const monthLabels = useMemo(
-    () => Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(tag, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2001, m, 1)))),
+    () => Array.from({ length: 12 }, (_, m) => dtf(tag, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2001, m, 1)))),
     [tag],
   );
   const monthLong = useMemo(
-    () => Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(tag, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2001, m, 1)))),
+    () => Array.from({ length: 12 }, (_, m) => dtf(tag, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2001, m, 1)))),
     [tag],
   );
 
@@ -599,7 +600,7 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
 
 function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string }) {
   const reduce = useReducedMotion();
-  const fmtDate = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const fmtDate = (iso: string) => dtf(tag, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const tiles: Array<{ key: string; icon: typeof Flame; color: string; rec: ClimateRecord | null; fmt: (v: number) => string }> = [
     { key: "hist.warmest", icon: Flame, color: WARM, rec: c.warmest, fmt: (v) => fmtTemp(v, units, true, tag) },
     { key: "hist.coldest", icon: Snowflake, color: COLD, rec: c.coldest, fmt: (v) => fmtTemp(v, units, true, tag) },
