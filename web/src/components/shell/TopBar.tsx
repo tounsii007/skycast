@@ -148,6 +148,14 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { forecast } = useForecastData();
   const { t, code } = useLocale();
   const info = forecast ? weatherInfo(forecast.current.weatherCode) : null;
+  // Platform-correct shortcut hint (⌘K on Mac, Ctrl K elsewhere). Resolved after
+  // mount so SSR and the first client render match (no hydration mismatch); the
+  // hint only shows on md+ where the search is a full-width field.
+  const [shortcut, setShortcut] = useState("");
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    setShortcut(/Mac|iPhone|iPad|iPod/.test(ua) ? "⌘K" : "Ctrl K");
+  }, []);
 
   return (
     <header className="sticky top-0 z-30 flex items-center gap-3 px-4 py-3.5 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
@@ -165,13 +173,20 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
       </div>
 
       <div className="ms-auto flex shrink-0 items-center gap-2">
+        {/* Responsive search: a compact icon button on mobile that grows into a
+            full search field (placeholder + ⌘K hint) as the viewport widens. */}
         <button
           onClick={onOpenSearch}
           aria-label={t("act.search")}
-          className="glass flex items-center gap-2 rounded-2xl px-3.5 py-2 text-sm text-ink-soft transition hover:text-ink active:scale-95"
+          className="glass group flex h-[38px] items-center gap-2 rounded-2xl px-3 text-sm text-ink-soft transition hover:text-ink active:scale-[0.98] sm:w-52 sm:px-3.5 md:w-72 lg:w-80"
         >
-          <Search className="size-4" aria-hidden="true" />
-          <span className="hidden sm:inline">{t("act.search")}</span>
+          <Search className="size-4 shrink-0 text-ink-dim transition group-hover:text-brand" aria-hidden="true" />
+          <span className="hidden flex-1 truncate text-start text-ink-dim group-hover:text-ink-soft sm:inline">{t("search.placeholder")}</span>
+          {shortcut && (
+            <kbd className="hidden shrink-0 rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-ink-dim md:inline">
+              {shortcut}
+            </kbd>
+          )}
         </button>
 
         <LanguagePicker />
