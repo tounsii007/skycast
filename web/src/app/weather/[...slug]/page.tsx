@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { resolveCityPath, countryName, countrySlug, cityPath, nearbyCities, topCityParams } from "@/lib/seo/locations";
-import { getForecastDirect } from "@/lib/forecast-server";
+import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { compass } from "@/lib/units";
+import { compass, aqiBand } from "@/lib/units";
 import { SITE_URL } from "@/lib/site";
 import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { CityHourly } from "./CityHourly";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
 export const revalidate = 1800;
@@ -48,12 +49,14 @@ export default async function CityWeatherPage({ params }: Props) {
   const country = countryName(city.countryCode);
   const near = nearbyCities(city, 8);
 
-  let fc: Awaited<ReturnType<typeof getForecastDirect>> | null = null;
-  try {
-    fc = await getForecastDirect(city.lat, city.lon);
-  } catch {
-    fc = null;
-  }
+  // Forecast + air-quality in parallel (independent upstreams) — AQI is optional
+  // enrichment, so its failure must not blank the page.
+  const [fcRes, airRes] = await Promise.allSettled([
+    getForecastDirect(city.lat, city.lon),
+    getAirQualityDirect(city.lat, city.lon),
+  ]);
+  const fc = fcRes.status === "fulfilled" ? fcRes.value : null;
+  const air = airRes.status === "fulfilled" ? airRes.value : null;
 
   if (!fc) {
     return (
@@ -73,6 +76,12 @@ export default async function CityWeatherPage({ params }: Props) {
   const info = weatherInfo(c.weatherCode);
   const cond = conditionLabel(info.kind, "en");
   const today = fc.daily[0];
+
+  // Next-24h window for the embedded interactive chart (ISO strings sort
+  // chronologically, so a string compare finds the current hour).
+  const startIdx = Math.max(0, fc.hourly.findIndex((h) => h.time >= c.time));
+  const hours = fc.hourly.slice(startIdx, startIdx + 24);
+  const aqi = air ? aqiBand(air.aqi, "en") : null;
 
   // Unique, location-specific SEO summary (no duplicate boilerplate across cities).
   const feelsClause =
@@ -157,6 +166,40 @@ export default async function CityWeatherPage({ params }: Props) {
           ))}
         </dl>
       </section>
+
+      {hours.length >= 6 && (
+        <section className="rounded-3xl glass p-5" aria-label="Hourly forecast">
+          <h2 className="text-sm font-semibold text-ink">Next 24 Hours in {city.name}</h2>
+          <div className="mt-3">
+            <CityHourly
+              times={hours.map((h) => h.time)}
+              temps={hours.map((h) => h.temperature)}
+              precip={hours.map((h) => h.precipitationProbability)}
+              label={city.name}
+            />
+          </div>
+        </section>
+      )}
+
+      {air && aqi && (
+        <section className="rounded-3xl glass p-5" aria-label="Air quality">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold text-ink">Air Quality &amp; Pollen</h2>
+            <Link href={cityPath(city).replace("/weather/", "/air-quality/")} className="text-xs text-ink-dim transition hover:text-ink">Details →</Link>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum" style={{ background: `${aqi.color}1f`, color: aqi.color }}>
+              {round(air.aqi)}
+            </span>
+            <div>
+              <div className="text-sm font-medium text-ink">US AQI · {aqi.label}</div>
+              <div className="text-xs text-ink-dim">
+                PM2.5 {round(air.pm25)} · PM10 {round(air.pm10)} · O₃ {round(air.ozone)} µg/m³
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="rounded-3xl glass p-5" aria-label="16-day forecast">
         <h2 className="text-sm font-semibold text-ink">16-Day Forecast</h2>
