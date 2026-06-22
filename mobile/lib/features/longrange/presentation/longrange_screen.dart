@@ -63,15 +63,7 @@ class LongrangeScreen extends ConsumerWidget {
                 else
                   _card(l.t('lr.cone'), Text(l.t('lr.noCone'), style: const TextStyle(fontSize: 12.5, color: AppColors.inkDim))),
                 const SizedBox(height: 12),
-                _card(l.t('lr.precipProb'), BarSeries(
-                  values: [for (final x in d.days) x.precipProb],
-                  max: 100,
-                  colorFor: (v, i) => const Color(0xFF4CC9FF).withValues(alpha: 0.3 + 0.55 * (v.clamp(0, 100)) / 100),
-                  formatValue: (v) => '${v.round()}%',
-                  tickEvery: 3,
-                  tickLabel: (i) => DateFormat.Md().format(d.days[i].date),
-                  height: 56,
-                )),
+                _precipCard(l, d),
                 const SizedBox(height: 14),
                 _disclaimer(l),
               ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
@@ -115,6 +107,48 @@ class LongrangeScreen extends ConsumerWidget {
         SectionLabel(title),
         const SizedBox(height: 12),
         child,
+      ]),
+    );
+  }
+
+  // Precip-probability card with a header chip that surfaces the wettest day —
+  // the peak probability + its date — shown only when peak >= 50% so the most
+  // opaque (peak) bar is self-documenting.
+  Widget _precipCard(AppLocalizations l, LongrangeData d) {
+    final probs = [for (final x in d.days) x.precipProb];
+    var peakIdx = 0;
+    for (var i = 1; i < probs.length; i++) {
+      if (probs[i] > probs[peakIdx]) peakIdx = i;
+    }
+    final peak = probs.isEmpty ? 0.0 : probs[peakIdx].toDouble();
+    const teal = Color(0xFF4CC9FF);
+    return GlassCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: SectionLabel(l.t('lr.precipProb'))),
+          if (peak >= 50)
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Container(
+                width: 7,
+                height: 7,
+                decoration: BoxDecoration(color: teal, shape: BoxShape.circle, boxShadow: [BoxShadow(color: teal.withValues(alpha: 0.7), blurRadius: 6)]),
+              ),
+              const SizedBox(width: 6),
+              Text('${peak.round()}%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: teal)),
+              const SizedBox(width: 5),
+              Text(DateFormat.Md().format(d.days[peakIdx].date), style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+            ]),
+        ]),
+        const SizedBox(height: 12),
+        BarSeries(
+          values: probs,
+          max: 100,
+          colorFor: (v, i) => teal.withValues(alpha: 0.3 + 0.55 * (v.clamp(0, 100)) / 100),
+          formatValue: (v) => '${v.round()}%',
+          tickEvery: 3,
+          tickLabel: (i) => DateFormat.Md().format(d.days[i].date),
+          height: 56,
+        ),
       ]),
     );
   }
