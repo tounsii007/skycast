@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
-import { Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
+import { ArrowDown, ArrowUp, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -10,7 +10,6 @@ import { useAirQuality } from "@/lib/hooks";
 import { aqiBand, clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
 import { weatherKind } from "@/lib/weather-codes";
 import { Gauge } from "@/components/ui/Gauge";
-import { DayHiLo } from "@/components/ui/DayHiLo";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -39,7 +38,6 @@ export function AirQualityCard() {
   const band = aqiBand(air.aqi, code);
   return (
     <GlassCard edge="breathe" edgeColor={band.color} className="group flex flex-col items-center">
-      <DayHiLo className="absolute end-4 top-4" />
       <CardLabel>{t("m.airQuality")} · US AQI</CardLabel>
       <div className="mt-2">
         <Gauge value={air.aqi} max={300} color={band.color} label={fmtNum(Math.round(air.aqi), tag)} sublabel={band.label} name={t("m.airQuality")} />
@@ -64,7 +62,6 @@ export function UvCard() {
   const band = uvBand(uv, code);
   return (
     <GlassCard edge="breathe" edgeColor={band.color} className="group flex flex-col items-center">
-      <DayHiLo className="absolute end-4 top-4" />
       <CardLabel>{t("m.uvIndex")}</CardLabel>
       <div className="mt-2">
         <Gauge value={uv} max={12} color={band.color} label={fmtNum(Math.round(uv), tag)} sublabel={band.label} name={t("m.uvIndex")} />
@@ -242,7 +239,6 @@ export function SunriseSunsetCard() {
 
   return (
     <GlassCard edge="breathe" className="group">
-      <DayHiLo className="absolute end-4 top-4 z-10" />
       <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset").toLowerCase()}</CardLabel>
       <div className="relative mt-3">
         <svg viewBox="0 0 100 62" className="w-full overflow-visible" aria-hidden="true">
@@ -468,10 +464,33 @@ export function WindCard() {
   const spd = units === "imperial" ? "mph" : "km/h";
   const hasGust = c.windGusts > c.windSpeed;
   const color = windColor(c.windSpeed);
+  // The DAY's wind range — min from today's hourly, max from the daily peak (and
+  // today's hourly + the current reading), so the header frames "how windy today".
+  const dayKey = c.time.slice(0, 10);
+  const hWinds = forecast.hourly.filter((h) => h.time.slice(0, 10) === dayKey).map((h) => h.windSpeed);
+  const wMax = Math.max(forecast.daily?.[0]?.windSpeedMax ?? 0, c.windSpeed, ...(hWinds.length ? hWinds : [c.windSpeed]));
+  const wMin = hWinds.length ? Math.min(...hWinds) : c.windSpeed;
   return (
     <GlassCard edge="breathe" edgeColor={color} className="group flex flex-col items-center">
-      <DayHiLo className="absolute end-4 top-4" />
-      <CardLabel>{t("m.wind")}</CardLabel>
+      {/* Header row: title left, the DAY's wind low/high right (justify-between so
+          the chip can never overlap the title — fixes the earlier collision). */}
+      <div className="flex w-full items-center justify-between gap-2">
+        <CardLabel>{t("m.wind")}</CardLabel>
+        <div
+          className="tnum flex shrink-0 items-center gap-2 text-[11px] text-ink-soft"
+          role="img"
+          aria-label={`${t("chart.low")} ${fmtSpeed(wMin, units, tag)} ${spd}, ${t("chart.high")} ${fmtSpeed(wMax, units, tag)} ${spd}`}
+        >
+          <span className="flex items-center gap-0.5" aria-hidden="true">
+            <ArrowDown className="size-3 text-ink-dim" />
+            {fmtSpeed(wMin, units, tag)}
+          </span>
+          <span className="flex items-center gap-0.5" aria-hidden="true" style={{ color: windColor(wMax) }}>
+            <ArrowUp className="size-3" />
+            {fmtSpeed(wMax, units, tag)} {spd}
+          </span>
+        </div>
+      </div>
       <div className="relative mt-3 grid size-[120px] place-items-center">
         <WindCompass direction={c.windDirection} speedKmh={c.windSpeed} color={color} hasGust={hasGust} reduce={reduce} />
         <div className="relative text-center">
@@ -504,7 +523,6 @@ export function HumidityCard() {
   const level = c.humidity >= 70 ? t("hum.high") : c.humidity >= 40 ? t("hum.comfortable") : t("hum.dry");
   return (
     <GlassCard edge="breathe" className="group flex flex-col">
-      <DayHiLo className="absolute end-4 top-4" />
       <CardLabel>{t("m.humidity")}</CardLabel>
       <div className="mt-3 flex items-end gap-2">
         <Droplets className="mb-1 size-6 text-brand" strokeWidth={1.75} />
@@ -538,7 +556,6 @@ export function PressureCard() {
   const pct = Math.max(0, Math.min(1, (p - lo) / (hi - lo))) * 100;
   return (
     <GlassCard edge="breathe" className="group flex flex-col">
-      <DayHiLo className="absolute end-4 top-4" />
       <CardLabel>{t("m.pressure")}</CardLabel>
       {/* Pressure is 4 digits — smaller number + shrink-0 unit so "hPa" never
           gets clipped to "hP" when this card sits in a narrow 2-up row. */}
@@ -583,7 +600,6 @@ export function VisibilityCard() {
   const pct = hasVis ? Math.max(0, Math.min(1, km / 24)) * 100 : 0;
   return (
     <GlassCard edge="breathe" className="group flex flex-col">
-      <DayHiLo className="absolute end-4 top-4" />
       <CardLabel>{t("m.visibility")}</CardLabel>
       <div className="mt-3 flex items-end gap-2">
         <Eye className="mb-1 size-6 text-brand" strokeWidth={1.75} />

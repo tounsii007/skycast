@@ -57,10 +57,8 @@ describe("Metrics cards", () => {
   it("HumidityCard shows the percentage and the dew-point + cloud footer", () => {
     const { container } = wrap(<HumidityCard />);
     expect(screen.getByText("58")).toBeInTheDocument();
-    // dew point (~16°C from 24°C / 58% RH) renders a °-temp in the footer (the
-    // card also carries the DayHiLo ↓/↑ chip, so there are several ° temps now)
-    // and cloud cover renders too.
-    expect(within(container).getAllByText(/°/).length).toBeGreaterThan(0);
+    // dew point (~16°C from 24°C / 58% RH) and cloud cover both render in the footer
+    expect(within(container).getByText(/°/)).toBeInTheDocument();
     expect(within(container).getByText(/40%/)).toBeInTheDocument();
   });
 
