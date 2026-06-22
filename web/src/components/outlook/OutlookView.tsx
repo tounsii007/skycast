@@ -26,6 +26,7 @@ import { DaySelector } from "./DaySelector";
 import { OutlookStrip, type OutlookDay } from "./OutlookStrip";
 import { OutlookSummary } from "./OutlookSummary";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { Tip } from "@/components/ui/chart-tooltip";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { CardEdge } from "@/components/ui/CardEdge";
 
@@ -284,20 +285,20 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
             {OUTLOOK_LAYERS.map((l) => {
               const Icon = LAYER_ICON[l];
               return (
-                <button
-                  key={l}
-                  type="button"
-                  onClick={() => setLayer(l)}
-                  aria-pressed={layer === l}
-                  aria-label={t(layerSpec(l).labelKey)}
-                  title={t(layerSpec(l).labelKey)}
-                  className={`flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
-                    layer === l ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
-                  }`}
-                >
-                  <Icon className="size-3.5" />
-                  <span className="hidden sm:inline">{t(layerSpec(l).labelKey)}</span>
-                </button>
+                <Tip key={l} label={t(layerSpec(l).labelKey)}>
+                  <button
+                    type="button"
+                    onClick={() => setLayer(l)}
+                    aria-pressed={layer === l}
+                    aria-label={t(layerSpec(l).labelKey)}
+                    className={`flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
+                      layer === l ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
+                    }`}
+                  >
+                    <Icon className="size-3.5" />
+                    <span className="hidden sm:inline">{t(layerSpec(l).labelKey)}</span>
+                  </button>
+                </Tip>
               );
             })}
           </div>

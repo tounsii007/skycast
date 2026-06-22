@@ -107,6 +107,23 @@ int briefWarning(CurrentBrief b) {
   return 0;
 }
 
+/// What drove the warning ('storm'/'wind'/'heat'/'cold'/'precip'), or null —
+/// lets the UI show the concrete cause + value instead of a bare "warning".
+/// Mirrors the exact branch order of [briefWarning] so the reason matches the sev.
+String? warnReason(CurrentBrief b) {
+  final kind = weatherKind(b.weatherCode);
+  if (kind == WeatherKind.thunder) return 'storm';
+  if (b.windSpeed >= 60) return 'wind';
+  if (b.tempMax >= 38) return 'heat';
+  if (b.apparentTemperature <= -15) return 'cold';
+  final wet = kind == WeatherKind.rain || kind == WeatherKind.snow;
+  if (wet && b.precipProbMax >= 70) return 'precip';
+  if (b.windSpeed >= 40) return 'wind';
+  if (b.tempMax >= 34) return 'heat';
+  if (b.apparentTemperature <= -8) return 'cold';
+  return null;
+}
+
 /// Sortable warning intensity (higher = more dangerous); 0 when none.
 double warningScore(CurrentBrief b) {
   final sev = briefWarning(b);

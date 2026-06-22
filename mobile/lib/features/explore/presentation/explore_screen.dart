@@ -331,11 +331,32 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                   ? 'score.fair'
                   : 'score.poor';
 
+  // The concrete cause + value behind a travel warning (e.g. "38°", "60 km/h",
+  // "Thunderstorm") — built from existing formatters/labels, zero new i18n.
+  String _warnCause(CurrentBrief b, UnitSystem units) {
+    switch (warnReason(b)) {
+      case 'storm':
+        return weatherInfo(b.weatherCode).short;
+      case 'wind':
+        return '${fmtSpeed(b.windSpeed, units)} ${speedUnit(units)}';
+      case 'heat':
+        return fmtTemp(b.tempMax, units);
+      case 'cold':
+        return fmtTemp(b.apparentTemperature, units);
+      case 'precip':
+        return '${b.precipProbMax}%';
+      default:
+        return context.l10n.t('travel.warning');
+    }
+  }
+
   Widget _card(_Ranked r, int i, UnitSystem units) {
     final sl = scoreLabel(r.score);
     final info = weatherInfo(r.brief.weatherCode);
     final showWarn = _cat == TravelCat.warnings;
     final warnSev = briefWarning(r.brief);
+    final warnColor = warnSev >= 2 ? AppColors.danger : AppColors.warning;
+    final warnCause = (showWarn && warnSev > 0) ? _warnCause(r.brief, units) : '';
     return GlassCard(
       onTap: () {
         ref.read(selectedPlaceProvider.notifier).select(GeoPlace(
@@ -363,10 +384,17 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 ]),
               ),
               if (showWarn && warnSev > 0)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                  decoration: BoxDecoration(color: (warnSev >= 2 ? AppColors.danger : AppColors.warning).withValues(alpha: 0.16), borderRadius: BorderRadius.circular(20)),
-                  child: Text(warnSev >= 2 ? context.l10n.t('sev.warning') : context.l10n.t('sev.watch'), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: warnSev >= 2 ? AppColors.danger : AppColors.warning)),
+                Tooltip(
+                  message: '${warnSev >= 2 ? context.l10n.t('sev.warning') : context.l10n.t('sev.watch')} · $warnCause',
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                    decoration: BoxDecoration(color: warnColor.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(20)),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.warning_amber_rounded, size: 11, color: warnColor),
+                      const SizedBox(width: 3),
+                      Text(warnCause, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: warnColor)),
+                    ]),
+                  ),
                 )
               else if (i == 0)
                 Container(
