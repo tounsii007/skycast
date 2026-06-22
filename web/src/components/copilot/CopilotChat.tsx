@@ -347,6 +347,16 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     return () => clearInterval(id);
   }, [reduceMotion, chipsPaused]);
 
+  // Freshen the follow-up suggestions after EVERY answer — so a different set
+  // comes up each turn, not only on the idle timer. Bump by the window width so
+  // the next visible chips don't repeat the ones the user just saw.
+  const answerCount = messages.reduce((n, m) => n + (m.role === "assistant" ? 1 : 0), 0);
+  const prevAnswers = useRef(answerCount);
+  useEffect(() => {
+    if (answerCount > prevAnswers.current) setChipPage((p) => p + 4);
+    prevAnswers.current = answerCount;
+  }, [answerCount]);
+
   // Stick to the bottom on new messages — but ONLY when the user is already near
   // it, so scrolling up to re-read isn't yanked back down by the next chunk.
   useEffect(() => {
