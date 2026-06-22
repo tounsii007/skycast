@@ -8,6 +8,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
 import { CardEdge } from "@/components/ui/CardEdge";
+import { Tip } from "@/components/ui/chart-tooltip";
 import { answer, summarize, type CopilotContext } from "@/lib/copilot-engine";
 import { streamCopilot, type CopilotStatus, type CopilotTurn } from "@/lib/copilot-client";
 import { clearConversation, loadConversation, saveConversation } from "@/lib/copilot-chat-store";
@@ -569,15 +570,16 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
           <div className="font-semibold text-ink">SKYCAST Copilot</div>
           <div className="truncate text-xs text-ink-dim">{t("chat.liveContext")} {place.name} · {t("chat.poweredBy")}</div>
         </div>
-        <button
-          type="button"
-          onClick={newChat}
-          aria-label={t("chat.newChat")}
-          title={t("chat.newChat")}
-          className="ms-auto grid size-7 place-items-center rounded-full border border-border text-ink-dim transition hover:border-brand/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
-        >
-          <Plus className="size-4" />
-        </button>
+        <Tip label={t("chat.newChat")} className="ms-auto">
+          <button
+            type="button"
+            onClick={newChat}
+            aria-label={t("chat.newChat")}
+            className="grid size-7 place-items-center rounded-full border border-border text-ink-dim transition hover:border-brand/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+          >
+            <Plus className="size-4" />
+          </button>
+        </Tip>
         <span
           className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${
             headerOnline ? "bg-good/12 text-good" : "bg-warn/12 text-warn"
@@ -667,15 +669,16 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
       })()}
 
       {!atBottom && messages.length > 1 && (
-        <button
-          type="button"
-          onClick={scrollToLatest}
-          aria-label={t("chat.scrollLatest")}
-          title={t("chat.scrollLatest")}
-          className="absolute bottom-[4.75rem] end-4 z-10 grid size-9 place-items-center rounded-full border border-border bg-bg-soft/90 text-ink-dim shadow-lg backdrop-blur transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
-        >
-          <ArrowDown className="size-4" />
-        </button>
+        <Tip label={t("chat.scrollLatest")} className="absolute bottom-[4.75rem] end-4 z-10">
+          <button
+            type="button"
+            onClick={scrollToLatest}
+            aria-label={t("chat.scrollLatest")}
+            className="grid size-9 place-items-center rounded-full border border-border bg-bg-soft/90 text-ink-dim shadow-lg backdrop-blur transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+          >
+            <ArrowDown className="size-4" />
+          </button>
+        </Tip>
       )}
 
       {cooldownActive && (
