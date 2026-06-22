@@ -1,27 +1,36 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowUp, Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, SunMedium, Wind } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowUp, Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, SunMedium, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
-import { compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, toDistance } from "@/lib/units";
+import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { CountUp } from "@/components/ui/CountUp";
+import { Sparkline } from "@/components/ui/Sparkline";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { BRAND } from "@/lib/colors";
+
+// Chip-grid stagger: tiles fade/rise in just after the headline scale-in settles.
+// Variant-based so it sidesteps the react-compiler manual-memo rule.
+const GRID_V = { hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.18 } } };
+const TILE_V = { hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: [0.2, 0.8, 0.2, 1] as const } } };
 
 export function CurrentHero() {
   const { forecast, loading } = useForecastData();
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
+  const reduce = useReducedMotion() ?? false;
 
   // Read the wall clock only on the client, after mount, so SSR and the first
   // client render emit identical markup (no hydration mismatch). `null` is the
   // neutral server / pre-hydration state; tick once a minute so the displayed
-  // local date/time stays accurate without drifting.
+  // local date/time + sun countdown stay accurate without drifting.
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     setNow(Date.now());
@@ -53,17 +62,58 @@ export function CurrentHero() {
     timeZone: forecast.timezone,
   }).format(stamp);
 
-  const chips = [
-    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd} ${compass(c.windDirection)}` },
-    // Gusts only read as a gust when they EXCEED the mean wind. The MET Norway
-    // fallback carries no gust data and floors gusts at the sustained wind
-    // (gusts === wind), so show "—" rather than a number that just mirrors Wind.
-    { icon: Wind, label: t("wind.gusts"), value: c.windGusts > c.windSpeed ? `${fmtSpeed(c.windGusts, units, tag)} ${spd}` : "—" },
+  // 12h temperature trend — anchored at the live reading so the curve grows out
+  // of the headline number; the apparent ("feels like") temp rides as a muted
+  // overlay on its own scale. Guarded so an empty hourly array renders nothing.
+  const hSlice = forecast.hourly.slice(0, 12);
+  const hasTrend = hSlice.length >= 2;
+  const tempSeries = [c.temperature, ...hSlice.map((h) => h.temperature)];
+  const apparentSeries = [c.apparentTemperature, ...hSlice.map((h) => h.apparentTemperature)];
+  const trendTimes = [t("lbl.local"), ...hSlice.map((h) => fmtZoned(h.time, tag, { hour: "numeric" }, forecast.timezone) || "")];
+
+  // Feels-like delta (signed, in the display unit; a temperature DIFFERENCE so it
+  // scales ×1.8 with no +32 offset). Shown only when it's a meaningful ≥1°.
+  const feelsDeltaC = Number.isFinite(c.apparentTemperature) ? Math.round(c.apparentTemperature - c.temperature) : 0;
+  const feelsDeltaDisp = Math.round(units === "imperial" ? feelsDeltaC * 1.8 : feelsDeltaC);
+
+  // Next sun event countdown (mount-gated via `now`, so SSR-safe).
+  const riseMin = clockMinutes(today?.sunrise ?? "");
+  const setMin = clockMinutes(today?.sunset ?? "");
+  const nowMin = now == null ? null : minutesOfDayInZone(now, forecast.timezone);
+  let sunNext: { Icon: typeof SunriseIcon; label: string; dur: string; cls: string } | null = null;
+  if (nowMin != null) {
+    const events = [
+      riseMin != null ? { Icon: SunriseIcon, label: t("m.sunrise"), min: riseMin, cls: "text-warn" } : null,
+      setMin != null ? { Icon: SunsetIcon, label: t("m.sunset"), min: setMin, cls: "text-hot" } : null,
+    ].filter((e): e is { Icon: typeof SunriseIcon; label: string; min: number; cls: string } => e != null && e.min > nowMin);
+    events.sort((a, b) => a.min - b.min);
+    const next = events[0];
+    if (next) {
+      const diff = next.min - nowMin;
+      const h = Math.floor(diff / 60);
+      const m = diff % 60;
+      sunNext = { Icon: next.Icon, label: next.label, dur: h > 0 ? `${h}h ${m}m` : `${m}m`, cls: next.cls };
+    }
+  }
+
+  // UV band drives a color-coded chip so a dangerous UV pre-attentively pops.
+  const uv = uvBand(c.uvIndex, code);
+
+  // Where the current temp sits within today's range (drives the hi/lo marker).
+  const hiLoFrac = today && today.tempMax > today.tempMin
+    ? Math.max(0, Math.min(1, (c.temperature - today.tempMin) / (today.tempMax - today.tempMin)))
+    : 0.5;
+
+  // Wind chip carries direction always + gusts only when they exceed the mean
+  // (the MET Norway fallback floors gusts at the wind, so it never shows a dash).
+  const windSubs = [`${t("wind.from")} ${compass(c.windDirection)}`];
+  if (c.windGusts > c.windSpeed) windSubs.push(`${t("wind.gusts")} ${fmtSpeed(c.windGusts, units, tag)} ${spd}`);
+
+  const chips: Array<{ icon: typeof Wind; label: string; value: string; subs?: string[]; valueColor?: string; iconColor?: string }> = [
+    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, subs: windSubs },
     { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%` },
     { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dewPoint(c.temperature, c.humidity), units, true, tag) },
     { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa` },
-    // A non-finite/non-positive visibility means the source didn't supply it (e.g.
-    // the MET Norway fallback) — show a dash, not a misleading "0 km" (zero-vis fog).
     {
       icon: Eye,
       label: t("m.visibility"),
@@ -73,14 +123,14 @@ export function CurrentHero() {
           : "—",
     },
     { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%` },
-    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag) },
+    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), subs: [uv.label], valueColor: uv.color, iconColor: uv.color },
   ];
 
   return (
     <GlassCard strong edge="aurora" className="overflow-hidden" padded={false}>
       <div className="relative p-5 sm:p-7">
         <motion.div
-          initial={{ y: 10 }}
+          initial={reduce ? false : { y: 10 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.5 }}
           className="flex items-start justify-between gap-4"
@@ -95,6 +145,12 @@ export function CurrentHero() {
             <p className="mt-0.5 text-xs text-ink-dim" suppressHydrationWarning>
               {dateStr} · {timeStr} {t("lbl.local")}
             </p>
+            {sunNext && (
+              <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-dim" suppressHydrationWarning>
+                <sunNext.Icon className={`size-3.5 shrink-0 ${sunNext.cls}`} aria-hidden="true" />
+                <span className="tnum">{sunNext.label} · {sunNext.dur}</span>
+              </p>
+            )}
           </div>
           <AnimatedWeatherIcon
             code={c.weatherCode}
@@ -108,36 +164,74 @@ export function CurrentHero() {
 
         <div className="mt-2 flex flex-wrap items-end gap-x-6 gap-y-2">
           <motion.div
-            initial={{ scale: 0.97 }}
+            initial={reduce ? false : { scale: 0.97 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.5, delay: 0.05 }}
             className="flex items-start"
           >
             <span className="tnum text-[5.5rem] font-light leading-[0.85] tracking-tighter text-ink sm:text-[6.5rem]">
-              {fmtTemp(c.temperature, units, false, tag)}
+              <CountUp value={c.temperature} format={(n) => fmtTemp(n, units, false, tag)} duration={0.9} />
             </span>
             <span className="mt-3 text-xl font-medium text-ink-soft">{u}</span>
           </motion.div>
 
           <div className="pb-2">
             <div className="text-xl font-medium text-ink">{conditionLabel(info.kind, code)}</div>
-            <div className="text-sm text-ink-soft">
-              {t("lbl.feelsLike")} <span className="tnum">{fmtTemp(c.apparentTemperature, units, true, tag)}</span>
+            <div className="flex items-center gap-2 text-sm text-ink-soft">
+              <span>
+                {t("lbl.feelsLike")} <span className="tnum">{fmtTemp(c.apparentTemperature, units, true, tag)}</span>
+              </span>
+              {Math.abs(feelsDeltaC) >= 1 && (
+                <span className={`tnum text-xs font-semibold ${feelsDeltaC > 0 ? "text-hot" : "text-cold"}`}>
+                  {feelsDeltaDisp > 0 ? "+" : ""}{fmtNum(feelsDeltaDisp, tag)}°
+                </span>
+              )}
             </div>
             {today && (
-              <div className="mt-1 flex items-center gap-3 text-sm text-ink-soft">
-                <span className="tnum flex items-center gap-1">
-                  <ArrowUp className="size-3.5 text-hot" />
-                  {fmtTemp(today.tempMax, units, true, tag)}
-                </span>
-                <span className="tnum flex items-center gap-1">
-                  <ArrowDown className="size-3.5 text-cold" />
-                  {fmtTemp(today.tempMin, units, true, tag)}
-                </span>
-              </div>
+              <>
+                <div className="mt-1 flex items-center gap-3 text-sm text-ink-soft">
+                  <span className="tnum flex items-center gap-1">
+                    <ArrowUp className="size-3.5 text-hot" />
+                    {fmtTemp(today.tempMax, units, true, tag)}
+                  </span>
+                  <span className="tnum flex items-center gap-1">
+                    <ArrowDown className="size-3.5 text-cold" />
+                    {fmtTemp(today.tempMin, units, true, tag)}
+                  </span>
+                </div>
+                {today.tempMax > today.tempMin && (
+                  <div className="relative mt-1.5 h-1 w-full max-w-[150px] overflow-hidden rounded-full bg-white/[0.08]" aria-hidden="true">
+                    <motion.span
+                      className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                      style={{ background: BRAND, boxShadow: `0 0 6px ${BRAND}` }}
+                      initial={reduce ? false : { left: "0%" }}
+                      animate={{ left: `${hiLoFrac * 100}%` }}
+                      transition={{ duration: 0.7, delay: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+                    />
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>
+
+        {/* 12h temperature trend — bridges the static headline to the animated
+            cards below; the muted overlay is the apparent ("feels like") temp. */}
+        {hasTrend && (
+          <Sparkline
+            values={tempSeries}
+            overlaySeries={{ values: apparentSeries, color: "rgba(148,168,214,0.55)" }}
+            color={BRAND}
+            height={40}
+            fill={false}
+            zeroBaseline={false}
+            interactive
+            ariaLabel={t("hist.temperature")}
+            times={trendTimes}
+            formatValue={(n) => fmtTemp(n, units, true, tag)}
+            className="mt-4"
+          />
+        )}
 
         {/* Auto-fit columns: each tile is at least wide enough for a long metric
             label (e.g. German "Luftfeuchtigkeit"), so the panel is never narrower
@@ -145,21 +239,47 @@ export function CurrentHero() {
             label sits on its OWN row (full tile width, not competing with the
             icon) with compact tracking, and wraps (never clips) as a final
             safeguard at any width / in any language. */}
-        <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2 sm:mt-6">
+        <motion.div
+          className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2 sm:mt-6"
+          variants={GRID_V}
+          initial={reduce ? false : "hidden"}
+          animate="show"
+        >
           {chips.map((chip) => (
-            <div key={chip.label} className="inset-surface rounded-2xl px-3 py-2.5">
+            <motion.div
+              key={chip.label}
+              variants={reduce ? undefined : TILE_V}
+              whileHover={reduce ? undefined : { y: -2, scale: 1.015 }}
+              whileTap={reduce ? undefined : { scale: 0.985 }}
+              transition={{ type: "spring", stiffness: 380, damping: 26 }}
+              className="inset-surface rounded-2xl px-3 py-2.5"
+            >
               <div className="text-[10px] font-semibold uppercase leading-tight tracking-[0.03em] text-ink-dim [overflow-wrap:anywhere]">
                 {chip.label}
               </div>
               <div className="mt-1.5 flex items-center gap-2">
-                <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-brand/10">
-                  <chip.icon className="size-4 text-brand" strokeWidth={1.75} />
+                <span
+                  className={`grid size-7 shrink-0 place-items-center rounded-xl ${chip.iconColor ? "" : "bg-brand/10"}`}
+                  style={chip.iconColor ? { background: `color-mix(in oklab, ${chip.iconColor} 16%, transparent)` } : undefined}
+                >
+                  <chip.icon
+                    className={`size-4 ${chip.iconColor ? "" : "text-brand"}`}
+                    style={chip.iconColor ? { color: chip.iconColor } : undefined}
+                    strokeWidth={1.75}
+                  />
                 </span>
-                <span className="tnum truncate text-sm font-medium text-ink">{chip.value}</span>
+                <span className="tnum truncate text-sm font-medium text-ink" style={chip.valueColor ? { color: chip.valueColor } : undefined}>
+                  {chip.value}
+                </span>
               </div>
-            </div>
+              {chip.subs?.map((s, i) => (
+                <div key={i} className="mt-0.5 truncate text-[10px] text-ink-dim">
+                  {s}
+                </div>
+              ))}
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </GlassCard>
   );

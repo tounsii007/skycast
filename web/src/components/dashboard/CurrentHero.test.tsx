@@ -21,6 +21,9 @@ vi.mock("framer-motion", async () => {
     motion: new Proxy({}, { get: (_t, tag: string) => make(tag) }),
     AnimatePresence: ({ children }: { children: unknown }) => children,
     MotionConfig: ({ children }: { children: unknown }) => children,
+    // CountUp + the hero gate animation on this; force the static/final render so
+    // the headline temperature and chips are deterministic in tests.
+    useReducedMotion: () => true,
   };
 });
 
@@ -134,22 +137,23 @@ describe("CurrentHero", () => {
     expect(icon).toHaveAttribute("aria-label", "Partly cloudy");
   });
 
-  it("shows a real gust value (no dash) when gusts exceed the mean wind", () => {
+  it("surfaces gusts as a Wind sub-line when they exceed the mean wind (no dash)", () => {
     renderHero();
-    // fixture: wind 14.2 < gusts 28.6 → the gusts chip shows a value, and nothing
-    // in the chip grid renders the unavailable dash (visibility 24 km, uv 4, etc.).
-    expect(screen.getByText("gusts")).toBeInTheDocument();
+    // fixture: wind 14.2 < gusts 28.6 → the Wind chip gains a "gusts …" sub-line,
+    // and nothing in the grid renders the unavailable dash (visibility 24 km, uv 4…).
+    expect(screen.getByText(/gusts/i)).toBeInTheDocument();
     expect(screen.queryByText("—")).toBeNull();
   });
 
-  it('shows "—" for gusts when they do not exceed the mean wind (the MET Norway fallback floors gusts at the wind)', () => {
+  it("omits the gusts sub-line when gusts do not exceed the mean wind (MET Norway fallback floors them)", () => {
     const orig = FIXTURE.current.windGusts;
     FIXTURE.current.windGusts = FIXTURE.current.windSpeed; // floored, as on the fallback
     try {
       renderHero();
-      expect(screen.getByText("gusts")).toBeInTheDocument();
-      // every other chip renders a real number, so the only "—" is the unavailable gust.
-      expect(screen.getByText("—")).toBeInTheDocument();
+      // No standalone Gusts tile anymore, and the sub-line is hidden rather than
+      // showing a dash — so neither "gusts" nor "—" appears.
+      expect(screen.queryByText(/gusts/i)).toBeNull();
+      expect(screen.queryByText("—")).toBeNull();
     } finally {
       FIXTURE.current.windGusts = orig;
     }
