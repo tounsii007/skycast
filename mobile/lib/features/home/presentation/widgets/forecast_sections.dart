@@ -26,7 +26,19 @@ class HourlyStrip extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: SectionLabel(context.l10n.t('sec.hourly'))),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(children: [
+              Expanded(child: SectionLabel(context.l10n.t('sec.hourly'))),
+              if (forecast.daily.isNotEmpty) ...[
+                const Icon(Icons.arrow_upward_rounded, size: 12, color: AppColors.hot),
+                Text(fmtTemp(forecast.daily.first.tempMax, units), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.hot)),
+                const SizedBox(width: 8),
+                const Icon(Icons.arrow_downward_rounded, size: 12, color: AppColors.cold),
+                Text(fmtTemp(forecast.daily.first.tempMin, units), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.cold)),
+              ],
+            ]),
+          ),
           const SizedBox(height: 12),
           SizedBox(
             height: 104,

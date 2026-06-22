@@ -51,6 +51,13 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   Timer? _debounce;
   int _seq = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    final s = ref.read(sharedPreferencesProvider).getInt('skycast.cities.style');
+    if (s != null && s >= 0 && s < _styles.length) _style = s;
+  }
+
   Future<void> _refresh() async {
     final seq = ++_seq;
     final cities = ref.read(worldCitiesProvider).asData?.value;
@@ -234,7 +241,10 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                   children: List.generate(_styles.length, (i) {
                     final active = _style == i;
                     return GestureDetector(
-                      onTap: () => setState(() => _style = i),
+                      onTap: () {
+                        setState(() => _style = i);
+                        ref.read(sharedPreferencesProvider).setInt('skycast.cities.style', i);
+                      },
                       child: Container(
                         margin: const EdgeInsets.symmetric(vertical: 2),
                         padding: const EdgeInsets.all(8),
