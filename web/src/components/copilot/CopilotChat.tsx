@@ -84,6 +84,18 @@ const PROMPT_KEYS = [
   "prompt.weekendOutlook",
   "prompt.drying",
   "prompt.inversion",
+  // Geography (leveraging the copilot's place facts) + swimming + time-range —
+  // localized across all 30 locales (PROMPT_EXTRA in i18n-extra.ts).
+  "prompt.population",
+  "prompt.cityElevation",
+  "prompt.whichCountry",
+  "prompt.cityFacts",
+  "prompt.timezoneThere",
+  "prompt.pool",
+  "prompt.swimOutside",
+  "prompt.rainToday",
+  "prompt.weekRain",
+  "prompt.openWindows",
 ];
 
 // Coarse touch detection — used to skip mount-focus on touch devices (where it
