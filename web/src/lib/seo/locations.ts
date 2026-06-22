@@ -53,18 +53,24 @@ const COUNTRY_ALIASES: Record<string, string> = {
 };
 
 let bySlug: Map<string, City[]> | null = null;
+let byCitySlug: Map<string, City[]> | null = null;
 let countryBySlug: Map<string, string> | null = null;
 function build(): void {
   if (bySlug) return;
   bySlug = new Map();
+  byCitySlug = new Map();
   countryBySlug = new Map();
   for (const c of WORLD_CITIES) {
     const cs = countrySlug(c.countryCode);
     if (!countryBySlug.has(cs)) countryBySlug.set(cs, c.countryCode);
-    const key = `${cs}/${citySlug(c)}`;
+    const cit = citySlug(c);
+    const key = `${cs}/${cit}`;
     const arr = bySlug.get(key);
     if (arr) arr.push(c);
     else bySlug.set(key, [c]);
+    const carr = byCitySlug.get(cit);
+    if (carr) carr.push(c);
+    else byCitySlug.set(cit, [c]);
   }
   for (const [alias, cc] of Object.entries(COUNTRY_ALIASES)) countryBySlug.set(alias, cc);
 }
@@ -96,6 +102,19 @@ export function resolveCityPath(segments: string[]): ResolvedCity | null {
 /** Canonical 2-level path for a city. */
 export function cityPath(c: City): string {
   return `/weather/${countrySlug(c.countryCode)}/${citySlug(c)}`;
+}
+
+/** Resolve an AQI/pollen slug: a BARE city slug (→ most populous city of that name
+ *  worldwide) OR the canonical country/city form. */
+export function resolveCityLoose(segments: string[]): ResolvedCity | null {
+  build();
+  if (segments.length === 1) {
+    const matches = byCitySlug!.get(segments[0]);
+    if (!matches || matches.length === 0) return null;
+    const city = matches.reduce((a, b) => (b.pop > a.pop ? b : a));
+    return { city, countrySlug: countrySlug(city.countryCode), citySlug: segments[0] };
+  }
+  return resolveCityPath(segments);
 }
 
 /** The top-N cities by population — for generateStaticParams (SSG); the long

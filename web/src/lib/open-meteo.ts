@@ -607,7 +607,7 @@ interface AirCurrent {
   olive_pollen?: number;
   ragweed_pollen?: number;
 }
-interface RawAir {
+export interface RawAir {
   current: AirCurrent;
 }
 interface MarineCurrent {
@@ -627,6 +627,12 @@ export async function getAirQuality(
   // The air-quality variable set lives SERVER-SIDE in the /api/air route.
   const url = `${API_AIR}?lat=${lat}&lon=${lon}`;
   const d = await getJSON<RawAir>(url, signal);
+  return mapRawAir(d);
+}
+
+/** Map a raw Open-Meteo air-quality body to the typed AirQuality — shared by the
+ *  client getAirQuality + the server-side SEO-page loader (forecast-server). */
+export function mapRawAir(d: RawAir): AirQuality {
   const c = d.current;
   return {
     time: String(c.time),

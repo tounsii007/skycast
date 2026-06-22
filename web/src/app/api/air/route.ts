@@ -9,23 +9,7 @@
 // sole viable upstream here; on its failure we surface the clean 429/502/504 from
 // proxyJson and let the client's localStorage cache serve the last-good reading.
 import { OM, clampLat, clampLon, jsonError, proxyJson } from "../_upstream";
-
-const VARS = [
-  "us_aqi",
-  "pm2_5",
-  "pm10",
-  "ozone",
-  "nitrogen_dioxide",
-  "sulphur_dioxide",
-  "carbon_monoxide",
-  "dust",
-  "alder_pollen",
-  "birch_pollen",
-  "grass_pollen",
-  "mugwort_pollen",
-  "olive_pollen",
-  "ragweed_pollen",
-].join(",");
+import { AIR_CURRENT_VARS as VARS } from "@/lib/open-meteo-fields";
 
 export async function GET(req: Request): Promise<Response> {
   const url = new URL(req.url);

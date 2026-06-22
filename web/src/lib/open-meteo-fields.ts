@@ -43,3 +43,21 @@ export const FORECAST_DAILY_VARS = [
   "wind_speed_10m_max",
   "wind_gusts_10m_max",
 ].join(",");
+
+// Air-quality `current` vars — shared by the /api/air proxy + the server loader.
+export const AIR_CURRENT_VARS = [
+  "us_aqi",
+  "pm2_5",
+  "pm10",
+  "ozone",
+  "nitrogen_dioxide",
+  "sulphur_dioxide",
+  "carbon_monoxide",
+  "dust",
+  "alder_pollen",
+  "birch_pollen",
+  "grass_pollen",
+  "mugwort_pollen",
+  "olive_pollen",
+  "ragweed_pollen",
+].join(",");
