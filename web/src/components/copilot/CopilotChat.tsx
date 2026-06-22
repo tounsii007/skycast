@@ -369,13 +369,18 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     prevAnswers.current = answerCount;
   }, [answerCount]);
 
-  // Stick to the bottom on new messages — but ONLY when the user is already near
-  // it, so scrolling up to re-read isn't yanked back down by the next chunk.
+  // Jump to the latest. A NEW message (the user just asked, or a fresh answer
+  // arrived) ALWAYS scrolls to the bottom so the reply is in view; a streaming
+  // update of the SAME message only follows when the user is already near the
+  // bottom, so scrolling up to re-read mid-stream isn't yanked back down.
+  const prevMsgCount = useRef(messages.length);
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
+    const isNewMessage = messages.length > prevMsgCount.current;
+    prevMsgCount.current = messages.length;
     const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
-    if (nearBottom) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+    if (isNewMessage || nearBottom) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
   }, [messages, reduceMotion]);
 
   const onScroll = () => {
