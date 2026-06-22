@@ -24,7 +24,8 @@ class ClimateData {
   // reference-year degree days + threshold days
   final double hdd, cdd, gdd;
   final int frost, ice, summer, hot, tropical;
-  final ClimateRecord? warmest, coldest, wettest;
+  final ClimateRecord? warmest, coldest, wettest, warmestNight, coldestDay, biggestSwing;
+  final int baselineStartYear, baselineEndYear;
   final ClimateTrend? trend;
   const ClimateData({
     required this.monthlyTempNormal,
@@ -43,6 +44,11 @@ class ClimateData {
     required this.warmest,
     required this.coldest,
     required this.wettest,
+    required this.warmestNight,
+    required this.coldestDay,
+    required this.biggestSwing,
+    required this.baselineStartYear,
+    required this.baselineEndYear,
     required this.trend,
   });
 }
@@ -143,7 +149,10 @@ final climateProvider = FutureProvider<ClimateData>((ref) async {
     return _Archive.parse(data as Map<String, dynamic>);
   }
 
-  final baseline = await pull('1991-01-01', '2020-12-31');
+  // Baseline = the last 10 complete calendar years (web changed from 1991–2020).
+  final baseEndYear = now.year - 1;
+  final baseStartYear = baseEndYear - 9;
+  final baseline = await pull('$baseStartYear-01-01', '$baseEndYear-12-31');
   final refEnd = now.subtract(const Duration(days: 6)); // ERA5 latency
   final refYear = await pull('${now.year}-01-01', '${refEnd.year}-${refEnd.month.toString().padLeft(2, '0')}-${refEnd.day.toString().padLeft(2, '0')}');
 
@@ -174,12 +183,18 @@ final climateProvider = FutureProvider<ClimateData>((ref) async {
   }
 
   // Records over the baseline.
-  ClimateRecord? warmest, coldest, wettest;
+  ClimateRecord? warmest, coldest, wettest, warmestNight, coldestDay, biggestSwing;
   for (var i = 0; i < baseline.dates.length; i++) {
     final mx = baseline.max[i], mn = baseline.min[i], pr = baseline.precip[i];
-    if (!mx.isNaN && (warmest == null || mx > warmest.value)) warmest = ClimateRecord(baseline.dates[i], mx);
-    if (!mn.isNaN && (coldest == null || mn < coldest.value)) coldest = ClimateRecord(baseline.dates[i], mn);
-    if (!pr.isNaN && (wettest == null || pr > wettest.value)) wettest = ClimateRecord(baseline.dates[i], pr);
+    final date = baseline.dates[i];
+    if (!mx.isNaN && (warmest == null || mx > warmest.value)) warmest = ClimateRecord(date, mx);
+    if (!mn.isNaN && (coldest == null || mn < coldest.value)) coldest = ClimateRecord(date, mn);
+    if (!pr.isNaN && (wettest == null || pr > wettest.value)) wettest = ClimateRecord(date, pr);
+    if (!mn.isNaN && (warmestNight == null || mn > warmestNight.value)) warmestNight = ClimateRecord(date, mn);
+    if (!mx.isNaN && (coldestDay == null || mx < coldestDay.value)) coldestDay = ClimateRecord(date, mx);
+    if (!mx.isNaN && !mn.isNaN && (biggestSwing == null || (mx - mn) > biggestSwing.value)) {
+      biggestSwing = ClimateRecord(date, mx - mn);
+    }
   }
 
   // Optional long trend (best-effort).
@@ -207,6 +222,11 @@ final climateProvider = FutureProvider<ClimateData>((ref) async {
     warmest: warmest,
     coldest: coldest,
     wettest: wettest,
+    warmestNight: warmestNight,
+    coldestDay: coldestDay,
+    biggestSwing: biggestSwing,
+    baselineStartYear: baseStartYear,
+    baselineEndYear: baseEndYear,
     trend: trend,
   );
 });

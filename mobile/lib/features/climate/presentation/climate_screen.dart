@@ -57,7 +57,7 @@ class ClimateScreen extends ConsumerWidget {
                 _trend(l, c.trend!),
               ],
               const SizedBox(height: 14),
-              _source(l),
+              _source(l, c),
             ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
           ),
         ),
@@ -125,6 +125,11 @@ class ClimateScreen extends ConsumerWidget {
       if (c.warmest != null) _rec('🔥', l.t('clim.warmest'), '${fmtTemp(c.warmest!.value, units)} · ${d(c.warmest!.date)}'),
       if (c.coldest != null) _rec('❄️', l.t('clim.coldest'), '${fmtTemp(c.coldest!.value, units)} · ${d(c.coldest!.date)}'),
       if (c.wettest != null) _rec('🌧️', l.t('clim.wettest'), '${fmtPrecip(c.wettest!.value, units)} ${precipUnit(units)} · ${d(c.wettest!.date)}'),
+      if (c.warmestNight != null) _rec('🌙', l.t('clim.warmestNight'), '${fmtTemp(c.warmestNight!.value, units)} · ${d(c.warmestNight!.date)}'),
+      if (c.coldestDay != null) _rec('🥶', l.t('clim.coldestDay'), '${fmtTemp(c.coldestDay!.value, units)} · ${d(c.coldestDay!.date)}'),
+      if (c.biggestSwing != null)
+        _rec('🌡️', l.t('clim.biggestSwing'),
+            '${(c.biggestSwing!.value * (units == UnitSystem.imperial ? 1.8 : 1)).toStringAsFixed(1)} ${units == UnitSystem.imperial ? '°F' : 'K'} · ${d(c.biggestSwing!.date)}'),
     ]);
   }
 
@@ -167,12 +172,12 @@ class ClimateScreen extends ConsumerWidget {
         ),
       );
 
-  Widget _source(AppLocalizations l) => GlassCard(
+  Widget _source(AppLocalizations l, ClimateData c) => GlassCard(
         borderColor: AppColors.primary.withValues(alpha: 0.3),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Icon(Icons.info_outline_rounded, size: 18, color: AppColors.primary),
           const SizedBox(width: 10),
-          Expanded(child: Text('${l.t('clim.baseline')} 1991–2020 · ERA5', style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
+          Expanded(child: Text('${l.t('clim.baseline')} ${c.baselineStartYear}–${c.baselineEndYear} · ERA5', style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
         ]),
       );
 }
