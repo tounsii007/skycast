@@ -9,6 +9,7 @@ import { useLocale } from "@/lib/i18n";
 import { useLongrange } from "@/lib/hooks";
 import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange } from "@/lib/longrange";
 import { fmtNum, fmtTemp, tempColor } from "@/lib/units";
+import { dtf } from "@/lib/intl-cache";
 import { ACCENTS, BRAND } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -107,7 +108,7 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
   const span = hi - lo || 1;
   const height = 150;
   const yFrac = (v: number) => Math.max(0, Math.min(1, (v - lo) / span));
-  const fmtDay = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const skillFrac = lr.skillHorizonDay / days.length;
   return (
     <GlassCard edge="ring">
@@ -223,7 +224,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
   const bandPath = areaGen(bandPts) ?? "";
   const medianPath = lineGen(cone) ?? "";
 
-  const fmtDay = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   // De-dup so a 1- or 2-day cone doesn't emit duplicate React keys / labels.
   const ticks = [...new Set([0, Math.floor(cone.length / 2), cone.length - 1])];
   const last = cone[cone.length - 1];
@@ -351,7 +352,7 @@ function PrecipProb({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "i
   const reduce = useReducedMotion();
   // Localized day + short month (e.g. "20. Juni" / "Jun 20") instead of a raw
   // MM-DD ISO slice, so the axis reads correctly in every locale.
-  const fmtMd = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const fmtMd = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const times = lr.cone.map((c) => fmtMd(c.date));
   const precipColor = (v: number) => (v < 20 ? "rgba(140,165,220,0.7)" : v < 50 ? ACCENTS.info : v < 75 ? BRAND : ACCENTS.teal);
   // Mark the wettest day in the outlook (only if it's actually a wet signal).
