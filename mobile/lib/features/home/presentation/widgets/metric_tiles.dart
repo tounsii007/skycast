@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/units.dart';
@@ -64,23 +64,147 @@ class MetricTiles extends StatelessWidget {
     final c = forecast.current;
     final l = context.l10n;
     final tiles = [
-      _Tile(Icons.air_rounded, l.t('sec.wind'), '${fmtSpeed(c.windSpeed, units)} ${speedUnit(units)}', compass(c.windDirection)),
       _Tile(Icons.water_drop_outlined, l.t('sec.humidity'), '${c.humidity}%', ''),
       _Tile(Icons.thermostat_rounded, l.t('lbl.dewPoint'), fmtTemp(dewPoint(c.temperature, c.humidity), units), ''),
       _Tile(Icons.cloud_outlined, l.t('lbl.cloudCover'), '${c.cloudCover}%', ''),
       _Tile(Icons.speed_rounded, l.t('lbl.pressure'), '${c.pressure.round()}', 'hPa'),
       _Tile(Icons.visibility_outlined, l.t('lbl.visibility'), toDistance(c.visibility / 1000, units).round().toString(), distUnit(units)),
     ];
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 14,
-      crossAxisSpacing: 14,
-      childAspectRatio: 2.5,
-      children: tiles,
+    return Column(children: [
+      WindCompassCard(forecast: forecast, units: units),
+      const SizedBox(height: 14),
+      GridView.count(
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        mainAxisSpacing: 14,
+        crossAxisSpacing: 14,
+        childAspectRatio: 2.5,
+        children: tiles,
+      ),
+    ]);
+  }
+}
+
+/// Animated wind compass — a rotating needle to the wind bearing (gentle sway),
+/// speed in the centre, gusts + cardinal direction alongside.
+class WindCompassCard extends StatefulWidget {
+  final Forecast forecast;
+  final UnitSystem units;
+  const WindCompassCard({super.key, required this.forecast, required this.units});
+
+  @override
+  State<WindCompassCard> createState() => _WindCompassCardState();
+}
+
+class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 5))..repeat();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.forecast.current;
+    final l = context.l10n;
+    return GlassCard(
+      child: Row(
+        children: [
+          SizedBox(
+            width: 92,
+            height: 92,
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (_, _) => CustomPaint(
+                painter: _CompassPainter(c.windDirection, math.sin(_c.value * 2 * math.pi) * 3),
+                child: Center(
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(fmtSpeed(c.windSpeed, widget.units), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.ink, height: 1)),
+                    Text(speedUnit(widget.units), style: const TextStyle(fontSize: 9, color: AppColors.inkDim)),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SectionLabel(l.t('sec.wind')),
+                const SizedBox(height: 8),
+                Row(children: [
+                  const Icon(Icons.navigation_rounded, size: 15, color: AppColors.accent),
+                  const SizedBox(width: 6),
+                  Text(compass(c.windDirection), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                  Text(' · ${c.windDirection.round()}°', style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                ]),
+                const SizedBox(height: 6),
+                Row(children: [
+                  const Icon(Icons.air_rounded, size: 15, color: AppColors.inkSoft),
+                  const SizedBox(width: 6),
+                  Text('${fmtSpeed(c.windGusts, widget.units)} ${speedUnit(widget.units)}', style: const TextStyle(fontSize: 13, color: AppColors.inkSoft)),
+                ]),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
+}
+
+class _CompassPainter extends CustomPainter {
+  final double dir, sway;
+  _CompassPainter(this.dir, this.sway);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2, cy = size.height / 2;
+    final r = math.min(cx, cy) - 2;
+    canvas.drawCircle(Offset(cx, cy), r, Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..color = AppColors.border);
+    // Ticks.
+    final tick = Paint()
+      ..color = const Color(0x33FFFFFF)
+      ..strokeWidth = 1;
+    for (var a = 0; a < 360; a += 30) {
+      final rad = a * math.pi / 180;
+      canvas.drawLine(
+        Offset(cx + (r - 5) * math.cos(rad), cy + (r - 5) * math.sin(rad)),
+        Offset(cx + r * math.cos(rad), cy + r * math.sin(rad)),
+        tick,
+      );
+    }
+    // Cardinal labels.
+    const labels = [('N', -90.0), ('E', 0.0), ('S', 90.0), ('W', 180.0)];
+    for (final (t, deg) in labels) {
+      final rad = deg * math.pi / 180;
+      final tp = TextPainter(
+        text: TextSpan(text: t, style: TextStyle(fontSize: 8, fontWeight: FontWeight.w700, color: t == 'N' ? AppColors.danger.withValues(alpha: 0.8) : const Color(0x99AAB4CF))),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, Offset(cx + (r - 11) * math.cos(rad) - tp.width / 2, cy + (r - 11) * math.sin(rad) - tp.height / 2));
+    }
+    // Needle (points to the bearing the wind comes from), with sway.
+    final rad = (dir + sway - 90) * math.pi / 180;
+    final tip = Offset(cx + (r - 8) * math.cos(rad), cy + (r - 8) * math.sin(rad));
+    final tail = Offset(cx - (r - 16) * math.cos(rad), cy - (r - 16) * math.sin(rad));
+    canvas.drawLine(tail, tip, Paint()
+      ..color = AppColors.accent
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round);
+    canvas.drawCircle(tip, 3.5, Paint()..color = AppColors.accent);
+    canvas.drawCircle(Offset(cx, cy), 2.5, Paint()..color = AppColors.inkSoft);
+  }
+
+  @override
+  bool shouldRepaint(_CompassPainter old) => old.dir != dir || old.sway != sway;
 }
 
 class _Tile extends StatelessWidget {
