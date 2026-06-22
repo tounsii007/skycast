@@ -71,14 +71,17 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   Expanded(child: _card(l.t('m.wind'), Center(child: WindRose(rose: h.windRose(), colorFor: _windColor, size: 130)))),
                 ]),
                 const SizedBox(height: 12),
-                _card(l.t('hist.precip'), BarSeries(
-                  values: [for (final d in h.days) d.precipitationSum],
-                  color: AppColors.accent,
-                  formatValue: (v) => '${fmtPrecip(v, units)} ${precipUnit(units)}',
-                  tickEvery: (h.days.length / 5).ceil(),
-                  tickLabel: (i) => DateFormat.Md().format(h.days[i].date),
-                  height: 60,
-                )),
+                _card(l.t('hist.precip'), Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  BarSeries(
+                    values: [for (final d in h.days) d.precipitationSum],
+                    color: AppColors.accent,
+                    formatValue: (v) => '${fmtPrecip(v, units)} ${precipUnit(units)}',
+                    tickEvery: (h.days.length / 5).ceil(),
+                    tickLabel: (i) => DateFormat.Md().format(h.days[i].date),
+                    height: 60,
+                  ),
+                  _rainSnowSplit(context, h, units),
+                ])),
                 const SizedBox(height: 12),
                 _card(l.t('hist.dailyBreakdown'), Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   HeatStrip(
@@ -178,6 +181,38 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           ])),
         ]),
       ),
+    );
+  }
+
+  // Rain↔snow split under the precip bars — the data carries rainSum (mm) +
+  // snowfallSum (cm) per day but the bars only show the combined total.
+  Widget _rainSnowSplit(BuildContext context, History h, UnitSystem units) {
+    final lang = Localizations.localeOf(context).languageCode;
+    var rain = 0.0, snow = 0.0;
+    for (final d in h.days) {
+      if (d.rainSum > 0) rain += d.rainSum;
+      if (d.snowfallSum > 0) snow += d.snowfallSum;
+    }
+    if (rain <= 0 && snow <= 0) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Wrap(spacing: 16, runSpacing: 6, children: [
+        Row(mainAxisSize: MainAxisSize.min, children: [
+          const Icon(Icons.water_drop_rounded, size: 15, color: AppColors.accent),
+          const SizedBox(width: 5),
+          Text('${fmtPrecip(rain, units)} ${precipUnit(units)}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+          const SizedBox(width: 3),
+          Text(localizedCondition(WeatherKind.rain, lang), style: const TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
+        ]),
+        if (snow > 0)
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.ac_unit_rounded, size: 15, color: Color(0xFFCFE8FF)),
+            const SizedBox(width: 5),
+            Text('${snow.toStringAsFixed(1)} cm', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            const SizedBox(width: 3),
+            Text(localizedCondition(WeatherKind.snow, lang), style: const TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
+          ]),
+      ]),
     );
   }
 
