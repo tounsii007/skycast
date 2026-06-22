@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -67,7 +68,7 @@ class LocalNotificationService implements NotificationService {
     }
     try {
       tz_data.initializeTimeZones();
-      _configureLocalTimeZone();
+      await _configureLocalTimeZone();
 
       const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
       // Permissions are requested explicitly via requestPermission(), not here.
@@ -87,14 +88,21 @@ class LocalNotificationService implements NotificationService {
     }
   }
 
-  void _configureLocalTimeZone() {
-    // Without a platform timezone plugin we can't read the device zone name
-    // here, so anchor scheduling to the timezone DB's UTC location. The daily
-    // briefing therefore fires at the chosen wall-clock time in UTC; wiring a
-    // device-local zone is a documented follow-up (see TODO).
+  Future<void> _configureLocalTimeZone() async {
+    // Resolve the device's IANA zone via flutter_timezone so the daily briefing
+    // fires at the chosen wall-clock time in the user's ACTUAL timezone. The
+    // plugin returns a TimezoneInfo whose `identifier` is a standard IANA name
+    // (e.g. "Europe/Berlin") that the timezone DB can look up directly.
     try {
-      tz.setLocalLocation(tz.getLocation('UTC'));
-    } catch (_) {/* tz.local already defaults sensibly */}
+      final info = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(info.identifier));
+    } catch (_) {
+      // Fallback: anchor to UTC if the platform lookup or the zone name fails,
+      // so scheduling never throws (the briefing then fires at UTC wall-clock).
+      try {
+        tz.setLocalLocation(tz.getLocation('UTC'));
+      } catch (_) {/* tz.local already defaults sensibly */}
+    }
   }
 
   Future<void> _createChannels() async {
@@ -290,44 +298,27 @@ class LocalNotificationService implements NotificationService {
 }
 
 // =============================================================================
-// NATIVE CONFIG REQUIRED FOR ON-DEVICE DELIVERY
+// NATIVE CONFIG FOR ON-DEVICE DELIVERY — status
 // -----------------------------------------------------------------------------
-// The Dart layer above is complete and compiles, but real delivery on a device
-// needs the following platform wiring. These are additive and have been applied
-// where noted; the rest are documented for the maintainer:
+// The Dart layer above is complete and the platform wiring it needs is in place:
 //
-// ANDROID (android/app/src/main/AndroidManifest.xml):
-//   * <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>   [APPLIED]
-//   * For the daily briefing to survive reboot / fire while idle, also add:
-//       <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-//       <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>  (only if you switch to exact modes)
-//     and the receivers from the flutter_local_notifications README:
-//       <receiver android:exported="false"
-//           android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"/>
-//       <receiver android:exported="false"
-//           android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
-//         <intent-filter>
-//           <action android:name="android.intent.action.BOOT_COMPLETED"/>
-//           <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
-//           <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
-//           <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
-//         </intent-filter>
-//       </receiver>
-//   * The default '@mipmap/ic_launcher' icon is used; supply a dedicated
-//     monochrome status-bar icon for best results.
+// ANDROID (android/app/src/main/AndroidManifest.xml) — [APPLIED]:
+//   * POST_NOTIFICATIONS (requested at runtime on Android 13+).
+//   * RECEIVE_BOOT_COMPLETED so the daily briefing reschedules after a reboot.
+//   * The flutter_local_notifications ScheduledNotificationReceiver +
+//     ScheduledNotificationBootReceiver (with BOOT_COMPLETED / MY_PACKAGE_REPLACED
+//     / QUICKBOOT_POWERON intent filters) are registered.
+//   * The briefing uses an INEXACT alarm (AndroidScheduleMode.inexactAllowWhileIdle),
+//     so SCHEDULE_EXACT_ALARM is intentionally NOT required.
+//   * The default '@mipmap/ic_launcher' icon is used; a dedicated monochrome
+//     status-bar icon could be supplied for best results (cosmetic only).
 //
-// iOS (ios/Runner/AppDelegate.swift + Info.plist):
-//   * On iOS < 10 only, register for local notifications in AppDelegate. On
-//     iOS 10+ the plugin handles presentation. To show notifications while the
-//     app is in the foreground, set the UNUserNotificationCenter delegate:
-//       if #available(iOS 10.0, *) {
-//         UNUserNotificationCenter.current().delegate = self as? UNUserNotificationCenterDelegate
-//       }
-//   * No Info.plist permission string is required for local notifications, but
-//     the app must call requestPermission() (wired via the Settings tile).
+// iOS: this Flutter project ships Android (+ web) only — there is no ios/ runner
+//   to wire. If an iOS target is added later, set the UNUserNotificationCenter
+//   delegate in AppDelegate for foreground presentation; the Dart layer already
+//   passes DarwinNotificationDetails and requests permission via requestPermission().
 //
-// TIMEZONE: _configureLocalTimeZone() currently pins tz.local to UTC because no
-// device-timezone plugin is present. For a true device-local briefing time, add
-// `flutter_timezone` and set:
-//     tz.setLocalLocation(tz.getLocation(await FlutterTimezone.getLocalTimezone()));
+// TIMEZONE — [RESOLVED]: _configureLocalTimeZone() now resolves the device's IANA
+//   zone via flutter_timezone, so the daily briefing fires at the user's real
+//   wall-clock time (falling back to UTC only if the platform lookup fails).
 // =============================================================================
