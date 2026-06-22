@@ -148,6 +148,14 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
                   const SizedBox(width: 6),
                   Text('${fmtSpeed(c.windGusts, widget.units)} ${speedUnit(widget.units)}', style: const TextStyle(fontSize: 13, color: AppColors.inkSoft)),
                 ]),
+                if (widget.forecast.daily.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Row(children: [
+                    const Icon(Icons.unfold_more_rounded, size: 15, color: AppColors.inkDim),
+                    const SizedBox(width: 6),
+                    Text('${fmtSpeed(widget.forecast.daily.first.windSpeedMax, widget.units)} ${speedUnit(widget.units)}', style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                  ]),
+                ],
               ],
             ),
           ),
