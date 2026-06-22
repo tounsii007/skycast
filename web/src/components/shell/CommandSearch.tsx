@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, MapPin, Navigation, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { geocode } from "@/lib/open-meteo";
+import type { RevGeoResponse } from "@/lib/types";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { coarsenCoord } from "@/lib/geo-relocalize";
@@ -136,7 +137,8 @@ export function CommandSearch({ open, onClose }: Props) {
           const r = await fetch(
             `/api/revgeo?lat=${coarsenCoord(latitude)}&lon=${coarsenCoord(longitude)}&lang=${encodeURIComponent(lang)}`,
           );
-          const j = await r.json();
+          if (!r.ok) throw new Error(`revgeo ${r.status}`);
+          const j = (await r.json()) as RevGeoResponse;
           name = j.city || j.locality || j.principalSubdivision || name;
           country = j.countryName || "";
           cc = j.countryCode || "";

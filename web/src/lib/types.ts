@@ -107,3 +107,12 @@ export interface Units {
   speed: "km/h" | "mph";
   distance: "km" | "mi";
 }
+
+/** BigDataCloud reverse-geocode response (the subset we read), via /api/revgeo. */
+export interface RevGeoResponse {
+  city?: string;
+  locality?: string;
+  principalSubdivision?: string;
+  countryCode?: string;
+  countryName?: string;
+}
