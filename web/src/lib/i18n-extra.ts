@@ -10947,6 +10947,45 @@ for (const [loc, dict] of Object.entries(CLIM_LOC_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 
+// Reworded /climate page subtitle to match the last-10-year baseline (no fixed
+// 1991-2020 range, records are last-10-year). OVERRIDES the value in the EXTRA
+// blocks above (merge puts this last). Native across all 30 locales.
+const CLIMDESC_EXTRA: Record<string, Dict> = {
+  en: { "page.climateDesc": "A deep ERA5 climatology for this place — the last-10-year normals and records, this year's anomaly, degree-days and the warming trend across decades." },
+  de: { "page.climateDesc": "Tiefgehende ERA5-Klimatologie für diesen Ort — Normalwerte und Rekorde der letzten 10 Jahre, die Anomalie des Jahres, Gradtage und der Erwärmungstrend über Jahrzehnte." },
+  fr: { "page.climateDesc": "Climatologie ERA5 approfondie pour ce lieu — les normales et records des dix dernières années, l'anomalie de l'année, les degrés-jours et la tendance au réchauffement sur plusieurs décennies." },
+  es: { "page.climateDesc": "Climatología ERA5 en profundidad para este lugar — los valores normales y récords de los últimos diez años, la anomalía del año, los grados-día y la tendencia de calentamiento a lo largo de varias décadas." },
+  it: { "page.climateDesc": "Climatologia ERA5 approfondita per questa località — i valori normali e i record degli ultimi dieci anni, l'anomalia dell'anno, i gradi giorno e il trend di riscaldamento pluridecennale." },
+  pt: { "page.climateDesc": "Climatologia ERA5 aprofundada para este local — as normais e os recordes dos últimos dez anos, a anomalia do ano, os graus-dia e a tendência de aquecimento ao longo de décadas." },
+  ca: { "page.climateDesc": "Climatologia ERA5 detallada d'aquest lloc — els valors normals i els rècords dels darrers deu anys, l'anomalia de l'any, els graus-dia i la tendència d'escalfament al llarg de diverses dècades." },
+  ro: { "page.climateDesc": "Climatologie ERA5 detaliată pentru acest loc — normalele și recordurile din ultimii zece ani, anomalia anului, gradele-zile și tendința de încălzire pe mai multe decenii." },
+  nl: { "page.climateDesc": "Diepgaande ERA5-klimatologie voor deze locatie — de normalen en records van de afgelopen tien jaar, de anomalie van dit jaar, graaddagen en de opwarmingstrend over meerdere decennia." },
+  sv: { "page.climateDesc": "Djupgående ERA5-klimatologi för platsen — normalvärden och rekord för de senaste tio åren, årets anomali, gradtimmar och uppvärmningstrenden över flera decennier." },
+  da: { "page.climateDesc": "Dybdegående ERA5-klimatologi for dette sted — normalværdier og rekorder for de seneste ti år, årets anomali, graddage og opvarmningstendensen over flere årtier." },
+  fi: { "page.climateDesc": "Syvällinen ERA5-ilmastologia tälle paikalle — viimeisten kymmenen vuoden normaaliarvot ja ennätykset, kuluvan vuoden anomalia, astevuorokaudet ja vuosikymmenten lämpenemistrendi." },
+  nb: { "page.climateDesc": "Detaljert ERA5-klimatologi for dette stedet — normaler og rekorder for de siste ti årene, årets anomali, gradtall og oppvarmingstrenden over flere tiår." },
+  is: { "page.climateDesc": "Ítarleg ERA5-veðurfarsfræði fyrir þennan stað — meðallög og met síðustu tíu ára, frávik ársins, gráðudagar og hlýnunarleitnin yfir marga áratugi." },
+  pl: { "page.climateDesc": "Szczegółowa klimatologia ERA5 dla tego miejsca — normy klimatyczne i rekordy z ostatnich dziesięciu lat, anomalia roku, stopniodni i wieloletni trend ocieplenia." },
+  ru: { "page.climateDesc": "Подробная климатология ERA5 для этого места — нормы и рекорды за последние десять лет, аномалия года, градусо-дни и тренд потепления за несколько десятилетий." },
+  uk: { "page.climateDesc": "Поглиблена кліматологія ERA5 для цього місця — норми та рекорди за останні десять років, річна аномалія, градусо-дні та багатодесятилітній тренд потепління." },
+  cs: { "page.climateDesc": "Podrobná klimatologie ERA5 pro toto místo — normály a rekordy za posledních deset let, letošní anomálie, denostupně a trend oteplování za několik desetiletí." },
+  sk: { "page.climateDesc": "Podrobná klimatológia ERA5 pre toto miesto — normály a rekordy za posledných desať rokov, anomália tohto roka, denostupne a trend otepľovania za viacero desaťročí." },
+  bg: { "page.climateDesc": "Задълбочена ERA5 климатология за това място — норми и рекорди за последните десет години, тазгодишна аномалия, градусо-дни и многодесетилетната тенденция на затопляне." },
+  hr: { "page.climateDesc": "Detaljna ERA5 klimatologija za ovo mjesto — normale i rekordi posljednjih deset godina, ovogodišnja anomalija, stupanj-dani i višedesetljetni trend zatopljenja." },
+  sl: { "page.climateDesc": "Poglobljena klimatologija ERA5 za ta kraj — normalne vrednosti in rekordi zadnjih desetih let, letna anomalija, stopinjski dnevi in večdesetletni trend segrevanja." },
+  lt: { "page.climateDesc": "Išsami ERA5 klimatologija šiai vietai — pastarųjų dešimties metų normos ir rekordai, šių metų anomalija, laipsnio dienos ir kelių dešimtmečių šiltėjimo tendencija." },
+  lv: { "page.climateDesc": "Detalizēta ERA5 klimatoloģija šai vietai — pēdējo desmit gadu normas un rekordi, šī gada anomālija, grādu dienas un daudzu desmitgažu sasilšanas tendence." },
+  et: { "page.climateDesc": "Põhjalik ERA5 kliimastatistika selle koha kohta — viimase kümne aasta normväärtused ja rekordid, käesoleva aasta anomaalia, kraadpäevad ja mitme aastakümne soojenemistrend." },
+  hu: { "page.climateDesc": "Részletes ERA5-klimatológia erre a helyre — az elmúlt tíz év normálértékei és rekordjai, az idei év anomáliája, foknapok és a több évtizedes felmelegedési trend." },
+  el: { "page.climateDesc": "Εις βάθος κλιματολογία ERA5 για την τοποθεσία — οι κανονικές τιμές και τα ρεκόρ της τελευταίας δεκαετίας, η ανωμαλία της φετινής χρονιάς, οι βαθμοημέρες και η πολυδεκαετής τάση θέρμανσης." },
+  tr: { "page.climateDesc": "Bu konum için derinlemesine ERA5 klimatolojisi — son on yılın normalleri ve rekorları, bu yılın anomalisi, gün dereceleri ve onlarca yıllık ısınma eğilimi." },
+  ar: { "page.climateDesc": "علم مناخ ERA5 المتعمّق لهذا الموقع — المعدلات المناخية والسجلات القياسية لآخر عشر سنوات، شذوذ هذا العام، الدرجات-اليوم، واتجاه الاحترار على مدى عقود." },
+  fa: { "page.climateDesc": "اقلیم‌شناسی عمیق ERA5 برای این مکان — نرمال‌ها و رکوردهای ده سال اخیر، ناهنجاری امسال، روزدرجه‌ها و روند گرمایش چنددهه‌ای." },
+};
+for (const [loc, dict] of Object.entries(CLIMDESC_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+
 // ===========================================================================
 // Flugwetter (aviation) view (route /aviation). Flight-category decode,
 // runway-wind labels, winds-aloft / icing / turbulence terms. Native-quality
