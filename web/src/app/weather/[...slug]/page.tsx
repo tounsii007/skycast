@@ -1,0 +1,165 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { resolveCityPath, countryName, countrySlug, cityPath, nearbyCities } from "@/lib/seo/locations";
+import { getForecastDirect } from "@/lib/forecast-server";
+import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import { compass } from "@/lib/units";
+import { SITE_URL } from "@/lib/site";
+
+// ISR: each city page is generated on first request and re-validated every 30 min.
+export const revalidate = 1800;
+
+interface Props {
+  params: Promise<{ slug: string[] }>;
+}
+
+const round = (n: number) => Math.round(n);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const r = resolveCityPath(slug);
+  if (!r) return { title: "Weather — location not found | SKYCAST" };
+  const country = countryName(r.city.countryCode);
+  const title = `${r.city.name} Weather — Today, Hourly & 16-Day Forecast | SKYCAST`;
+  const description = `Live weather for ${r.city.name}, ${country}: current temperature, feels-like, humidity, wind, the hourly and 16-day forecast, air quality, pollen and UV.`;
+  const canonical = `${SITE_URL}${cityPath(r.city)}`;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function CityWeatherPage({ params }: Props) {
+  const { slug } = await params;
+  const r = resolveCityPath(slug);
+  if (!r) notFound();
+  const { city } = r;
+  const country = countryName(city.countryCode);
+  const near = nearbyCities(city, 8);
+
+  let fc: Awaited<ReturnType<typeof getForecastDirect>> | null = null;
+  try {
+    fc = await getForecastDirect(city.lat, city.lon);
+  } catch {
+    fc = null;
+  }
+
+  if (!fc) {
+    return (
+      <div className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          Weather in {city.name}, {country}
+        </h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">
+          Live weather data for {city.name} is temporarily unavailable. Please refresh in a moment.
+        </p>
+      </div>
+    );
+  }
+
+  const c = fc.current;
+  const info = weatherInfo(c.weatherCode);
+  const cond = conditionLabel(info.kind, "en");
+  const today = fc.daily[0];
+
+  // Unique, location-specific SEO summary (no duplicate boilerplate across cities).
+  const feelsClause =
+    Number.isFinite(c.apparentTemperature) && Math.abs(c.apparentTemperature - c.temperature) >= 1
+      ? `, feels like ${round(c.apparentTemperature)}°C`
+      : "";
+  const todayClause = today
+    ? ` Today's range is ${round(today.tempMin)}–${round(today.tempMax)}°C` +
+      (today.precipitationProbability > 0
+        ? ` with a ${round(today.precipitationProbability)}% chance of precipitation.`
+        : `, with little precipitation expected.`)
+    : "";
+  const summary =
+    `Current weather in ${city.name}, ${country}: ${round(c.temperature)}°C and ${cond.toLowerCase()}${feelsClause}. ` +
+    `Humidity ${round(c.humidity)}%, wind ${round(c.windSpeed)} km/h ${compass(c.windDirection)}.${todayClause}`;
+
+  const facts: Array<[string, string]> = [
+    ["Temperature", `${round(c.temperature)}°C`],
+    ["Feels like", `${round(c.apparentTemperature)}°C`],
+    ["Humidity", `${round(c.humidity)}%`],
+    ["Pressure", `${round(c.pressure)} hPa`],
+    ["Wind", `${round(c.windSpeed)} km/h ${compass(c.windDirection)}`],
+    ["Cloud cover", `${round(c.cloudCover)}%`],
+    ["UV index", `${round(c.uvIndex)}`],
+    ["Visibility", c.visibility > 0 ? `${round(c.visibility / 1000)} km` : "—"],
+  ];
+
+  const fmtDay = (iso: string) =>
+    new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+
+  return (
+    <div className="space-y-5 pb-6">
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href="/" className="transition hover:text-ink">Home</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{country}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{city.name}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          Weather in {city.name}, {country}
+        </h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      <section className="rounded-3xl glass p-5" aria-label="Current conditions">
+        <div className="flex items-end gap-4">
+          <span className="tnum text-6xl font-light leading-none text-ink">{round(c.temperature)}°</span>
+          <div className="pb-1">
+            <div className="text-lg font-medium text-ink">{cond}</div>
+            <div className="text-sm text-ink-soft">Feels like {round(c.apparentTemperature)}°C</div>
+          </div>
+        </div>
+        <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {facts.map(([k, v]) => (
+            <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
+              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{k}</dt>
+              <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label="16-day forecast">
+        <h2 className="text-sm font-semibold text-ink">16-Day Forecast</h2>
+        <ul className="mt-3 divide-y divide-white/5">
+          {fc.daily.map((d) => (
+            <li key={d.date} className="flex items-center justify-between gap-3 py-2 text-sm">
+              <span className="w-28 shrink-0 text-ink-soft">{fmtDay(d.date)}</span>
+              <span className="flex-1 truncate text-ink-dim">{conditionLabel(weatherInfo(d.weatherCode).kind, "en")}</span>
+              <span className="tnum w-10 text-right text-ink-dim">{round(d.precipitationProbability)}%</span>
+              <span className="tnum w-20 text-right font-medium text-ink">
+                {round(d.tempMin)}° / {round(d.tempMax)}°
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label="Nearby cities">
+        <h2 className="text-sm font-semibold text-ink">Nearby Cities</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {near.map((n) => (
+            <Link
+              key={`${n.name}-${n.lat}-${n.lon}`}
+              href={cityPath(n)}
+              className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+            >
+              {n.name}
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
