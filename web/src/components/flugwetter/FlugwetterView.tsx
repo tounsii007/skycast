@@ -53,6 +53,12 @@ function windColor(kt: number): string {
 // value never renders a misleading "-0" ft/kt/°.
 const n0 = (v: number, tag: string) => fmtNum(Math.round(v) + 0, tag);
 
+const CAT_ORDER = ["VFR", "MVFR", "IFR", "LIFR"] as const;
+/** Map a (possibly-interpolated) category rank back to a FlightCategory, clamped
+ *  to [0,3] so an out-of-range round never yields undefined (→ broken colour /
+ *  "undefined" tooltip). */
+const catAt = (v: number): FlightCategory => CAT_ORDER[Math.max(0, Math.min(3, Math.round(v)))];
+
 const tileVariant = {
   hidden: { opacity: 0, y: 10 },
   show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.2, 0.8, 0.2, 1] } },
@@ -751,13 +757,13 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
             {metric === "cat" ? (
               <HeatStrip
                 values={hours.map((h) => ({ VFR: 0, MVFR: 1, IFR: 2, LIFR: 3 })[h.category])}
-                colorFor={(v) => categoryColor((["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[])[Math.round(v)])}
+                colorFor={(v) => categoryColor(catAt(v))}
                 times={labels}
                 isDay={hours.map((h) => h.isDay)}
                 height={36}
                 tickEvery={tickEvery}
                 tickLabel={(i) => labels[i]}
-                formatValue={(v) => (["VFR", "MVFR", "IFR", "LIFR"] as FlightCategory[])[Math.round(v)]}
+                formatValue={(v) => catAt(v)}
                 tip={(i) => {
                   const h = hours[i];
                   const ceilLim = h.ceilingFt < 3000;
