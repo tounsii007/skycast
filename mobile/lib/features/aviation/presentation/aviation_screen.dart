@@ -74,24 +74,53 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
 
   Widget _categoryBanner(AppLocalizations l, AviationData a, int cat, Color color) {
     final ceil = a.ceilingFt.isFinite ? '${a.ceilingFt.round()} ft' : '∞';
+    final visSm = mToSm(a.visibility);
+    // Worst→best band colours: LIFR, IFR, MVFR, VFR.
+    const bandColors = [AppColors.violet, AppColors.danger, AppColors.accent, AppColors.success];
     return GlassCard(
       strong: true,
       borderColor: color.withValues(alpha: 0.5),
-      child: Row(children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: BoxDecoration(color: color.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(14)),
-          child: Text(flightCatNames[cat], style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: color)),
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${l.t('fw.ceiling')}: $ceil', style: const TextStyle(fontSize: 13, color: AppColors.inkSoft)),
-            const SizedBox(height: 2),
-            Text('${l.t('fw.visibility')}: ${mToSm(a.visibility).toStringAsFixed(1)} SM', style: const TextStyle(fontSize: 13, color: AppColors.inkSoft)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              decoration: BoxDecoration(color: color.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(14)),
+              child: Text(flightCatNames[cat], style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: color)),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('${l.t('fw.ceiling')}: $ceil', style: const TextStyle(fontSize: 13, color: AppColors.inkSoft)),
+                const SizedBox(height: 2),
+                Text('${l.t('fw.visibility')}: ${visSm.toStringAsFixed(1)} SM', style: const TextStyle(fontSize: 13, color: AppColors.inkSoft)),
+              ]),
+            ),
           ]),
+          const SizedBox(height: 14),
+          _thresholdScale(l.t('fw.ceiling'), a.ceilingFt.isFinite ? a.ceilingFt : 3500, 3500, const [500, 1000, 3000], bandColors),
+          const SizedBox(height: 10),
+          _thresholdScale(l.t('fw.visibility'), visSm, 6, const [1, 3, 5], bandColors),
+        ],
+      ),
+    );
+  }
+
+  // Animated band scale (LIFR→VFR) with a marker at the current value.
+  Widget _thresholdScale(String label, double value, double max, List<double> bounds, List<Color> colors) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label.toUpperCase(), style: const TextStyle(fontSize: 9.5, letterSpacing: 1, color: AppColors.inkDim)),
+        const SizedBox(height: 5),
+        TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: const Duration(milliseconds: 700),
+          curve: Curves.easeOutCubic,
+          builder: (_, t, _) => SizedBox(height: 12, width: double.infinity, child: CustomPaint(painter: _ScalePainter(value, max, bounds, colors, t))),
         ),
-      ]),
+      ],
     );
   }
 
@@ -226,4 +255,36 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
           Expanded(child: Text(l.t('fw.disclaimer'), style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
         ]),
       );
+}
+
+/// Category band scale (LIFR→VFR segments) with an animated marker at the value.
+class _ScalePainter extends CustomPainter {
+  final double value, max, frac;
+  final List<double> bounds;
+  final List<Color> colors;
+  _ScalePainter(this.value, this.max, this.bounds, this.colors, this.frac);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    var prev = 0.0;
+    for (var i = 0; i < colors.length; i++) {
+      final end = i < bounds.length ? bounds[i] : max;
+      final x0 = (prev / max).clamp(0.0, 1.0) * w;
+      final x1 = (end / max).clamp(0.0, 1.0) * w;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTRB(x0 + (i == 0 ? 0 : 0.5), 2, x1 - 0.5, h - 2), const Radius.circular(2)),
+        Paint()..color = colors[i].withValues(alpha: 0.55),
+      );
+      prev = end;
+    }
+    final mx = (value.clamp(0, max) / max) * w * frac;
+    canvas.drawLine(Offset(mx, 0), Offset(mx, h), Paint()
+      ..color = const Color(0xFFFFFFFF)
+      ..strokeWidth = 2);
+    canvas.drawCircle(Offset(mx, h / 2), 3.5, Paint()..color = const Color(0xFFFFFFFF));
+  }
+
+  @override
+  bool shouldRepaint(_ScalePainter old) => old.value != value || old.frac != frac;
 }
