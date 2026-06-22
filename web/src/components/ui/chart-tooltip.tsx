@@ -114,6 +114,36 @@ export function ChartTip({
   );
 }
 
+/**
+ * A modern replacement for the native `title=` tooltip: wraps an interactive
+ * element (icon button, control) and shows a small styled label in the body
+ * portal on hover OR keyboard focus — so it's consistent with the rest of the
+ * app and never the bare OS tooltip. The child keeps its own aria-label; this
+ * chip is purely visual. Pass the SAME text you'd have put in `title`.
+ */
+export function Tip({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [anchor, setAnchor] = useState<{ x: number; top: number; bottom: number } | null>(null);
+  const open = () => {
+    const r = ref.current?.getBoundingClientRect();
+    if (r) setAnchor({ x: r.left + r.width / 2, top: r.top, bottom: r.bottom });
+  };
+  const close = () => setAnchor(null);
+  return (
+    <span
+      ref={ref}
+      className={cn("inline-flex", className)}
+      onPointerEnter={open}
+      onPointerLeave={close}
+      onFocusCapture={open}
+      onBlurCapture={close}
+    >
+      {children}
+      <ChartTip anchor={anchor} content={{ value: label }} reduced={false} />
+    </span>
+  );
+}
+
 export function TooltipCard({ content }: { content: TipContent }) {
   const accent = content.accent;
   return (

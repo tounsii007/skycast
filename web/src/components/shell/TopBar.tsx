@@ -8,6 +8,7 @@ import { useLocale, LOCALES, REVIEWED_LOCALES } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { Flag } from "@/components/ui/Flag";
+import { Tip } from "@/components/ui/chart-tooltip";
 
 function LanguagePicker() {
   const { code, locale, setCode, t } = useLocale();
@@ -80,12 +81,12 @@ function LanguagePicker() {
 
   return (
     <div className="relative">
+      <Tip label={t("lbl.language")}>
       <button
         ref={triggerRef}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onTriggerKey}
         className="glass flex h-[38px] items-center gap-1.5 rounded-2xl px-3 text-sm font-semibold text-ink-soft transition hover:text-ink"
-        title={t("lbl.language")}
         aria-label={t("lbl.language")}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -95,6 +96,7 @@ function LanguagePicker() {
         <span className="hidden uppercase sm:inline">{code}</span>
         <ChevronDown className="size-3.5 text-ink-dim" aria-hidden="true" />
       </button>
+      </Tip>
 
       {open && (
         <>

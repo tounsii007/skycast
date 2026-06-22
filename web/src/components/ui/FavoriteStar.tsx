@@ -2,6 +2,7 @@
 
 import { Star } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { Tip } from "./chart-tooltip";
 
 /**
  * Small accessible star toggle used to mark a place as a favorite.
@@ -35,12 +36,12 @@ export function FavoriteStar({
   className?: string;
 }) {
   return (
+    <Tip label={label}>
     <button
       type="button"
       onClick={onToggle}
       aria-label={label}
       aria-pressed={active}
-      title={label}
       className={cn(
         "grid size-8 shrink-0 place-items-center rounded-full transition",
         "text-ink-dim hover:bg-white/10 hover:text-warn",
@@ -67,5 +68,6 @@ export function FavoriteStar({
         }
       />
     </button>
+    </Tip>
   );
 }
