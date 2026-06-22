@@ -446,7 +446,39 @@ function RunwayDiagram({ heading, windDir, windColor }: { heading: number; windD
   const c = size / 2;
   return (
     <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} className="mx-auto" aria-hidden="true">
+      <defs>
+        <clipPath id="rwClip">
+          <circle cx={c} cy={c} r={c - 4} />
+        </clipPath>
+      </defs>
       <circle cx={c} cy={c} r={c - 4} fill="none" stroke="rgba(148,168,214,0.12)" strokeWidth={1} />
+      {/* Flowing wind streaks drifting along the wind axis (toward where the wind
+          blows) — makes the static diagram read as a live wind field. Off for
+          reduced motion. Mirrors the dashboard WindCompass streak idiom. */}
+      {!reduce && (
+        <g clipPath="url(#rwClip)">
+          <g style={{ transformBox: "view-box", transformOrigin: "center", transform: `rotate(${(windDir + 90) % 360}deg)` }}>
+            {[0, 1, 2, 3, 4].map((i) => {
+              const yOff = -32 + i * 16;
+              return (
+                <motion.line
+                  key={i}
+                  x1={c - 11}
+                  x2={c + 11}
+                  y1={c + yOff}
+                  y2={c + yOff}
+                  stroke={windColor}
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  initial={{ x: -c, opacity: 0 }}
+                  animate={{ x: [-c, c], opacity: [0, 0.55, 0.55, 0] }}
+                  transition={{ duration: 3, repeat: Infinity, delay: i * 0.55, ease: "linear" }}
+                />
+              );
+            })}
+          </g>
+        </g>
+      )}
       {/* compass ticks */}
       {[0, 90, 180, 270].map((a) => {
         const r = (a * Math.PI) / 180;
