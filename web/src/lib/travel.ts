@@ -242,21 +242,25 @@ export function nearestDestinations(
 /** A lightweight, per-destination weather WARNING derived from the current brief
  *  (no extra network call). `sev` 2 = severe, 1 = notable; null = nothing to
  *  flag. Drives the warning badge on travel cards ("warnungen je nach Stadt"). */
+/** What drove the warning — lets the UI show the concrete cause + value in a
+ *  tooltip instead of a bare "Warning". */
+export type WarnReason = "storm" | "wind" | "heat" | "cold" | "precip";
 export interface BriefWarn {
   sev: 1 | 2;
+  reason: WarnReason;
 }
 export function briefWarning(b: CurrentBrief): BriefWarn | null {
   const kind = weatherKind(b.weatherCode);
   // Severe: thunderstorm, gale-force wind, extreme heat / cold.
-  if (kind === "thunder") return { sev: 2 };
-  if (b.windSpeed >= 60) return { sev: 2 };
-  if (b.tempMax >= 38) return { sev: 2 };
-  if (b.apparentTemperature <= -15) return { sev: 2 };
+  if (kind === "thunder") return { sev: 2, reason: "storm" };
+  if (b.windSpeed >= 60) return { sev: 2, reason: "wind" };
+  if (b.tempMax >= 38) return { sev: 2, reason: "heat" };
+  if (b.apparentTemperature <= -15) return { sev: 2, reason: "cold" };
   // Notable: heavy precip, strong wind, hot / cold.
-  if ((kind === "rain" || kind === "snow") && b.precipProbMax >= 70) return { sev: 1 };
-  if (b.windSpeed >= 40) return { sev: 1 };
-  if (b.tempMax >= 34) return { sev: 1 };
-  if (b.apparentTemperature <= -8) return { sev: 1 };
+  if ((kind === "rain" || kind === "snow") && b.precipProbMax >= 70) return { sev: 1, reason: "precip" };
+  if (b.windSpeed >= 40) return { sev: 1, reason: "wind" };
+  if (b.tempMax >= 34) return { sev: 1, reason: "heat" };
+  if (b.apparentTemperature <= -8) return { sev: 1, reason: "cold" };
   return null;
 }
 

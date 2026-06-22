@@ -261,17 +261,17 @@ describe("nearestDestinations", () => {
 
 describe("briefWarning", () => {
   it("flags SEVERE (sev 2) for storms, gales and temperature extremes", () => {
-    expect(briefWarning(brief({ weatherCode: 95 }))).toEqual({ sev: 2 }); // thunderstorm
-    expect(briefWarning(brief({ windSpeed: 65 }))).toEqual({ sev: 2 }); // gale
-    expect(briefWarning(brief({ tempMax: 40 }))).toEqual({ sev: 2 }); // extreme heat
-    expect(briefWarning(brief({ apparentTemperature: -18 }))).toEqual({ sev: 2 }); // extreme cold
+    expect(briefWarning(brief({ weatherCode: 95 }))).toEqual({ sev: 2, reason: "storm" }); // thunderstorm
+    expect(briefWarning(brief({ windSpeed: 65 }))).toEqual({ sev: 2, reason: "wind" }); // gale
+    expect(briefWarning(brief({ tempMax: 40 }))).toEqual({ sev: 2, reason: "heat" }); // extreme heat
+    expect(briefWarning(brief({ apparentTemperature: -18 }))).toEqual({ sev: 2, reason: "cold" }); // extreme cold
   });
 
   it("flags NOTABLE (sev 1) for heavy precip, strong wind and hot/cold", () => {
-    expect(briefWarning(brief({ weatherCode: 65, precipProbMax: 80 }))).toEqual({ sev: 1 }); // heavy rain
-    expect(briefWarning(brief({ windSpeed: 45 }))).toEqual({ sev: 1 }); // strong wind
-    expect(briefWarning(brief({ tempMax: 35 }))).toEqual({ sev: 1 }); // hot
-    expect(briefWarning(brief({ apparentTemperature: -10 }))).toEqual({ sev: 1 }); // cold
+    expect(briefWarning(brief({ weatherCode: 65, precipProbMax: 80 }))).toEqual({ sev: 1, reason: "precip" }); // heavy rain
+    expect(briefWarning(brief({ windSpeed: 45 }))).toEqual({ sev: 1, reason: "wind" }); // strong wind
+    expect(briefWarning(brief({ tempMax: 35 }))).toEqual({ sev: 1, reason: "heat" }); // hot
+    expect(briefWarning(brief({ apparentTemperature: -10 }))).toEqual({ sev: 1, reason: "cold" }); // cold
   });
 
   it("returns null for a calm, mild day", () => {

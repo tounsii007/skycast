@@ -32,6 +32,7 @@ import { fmtNum, fmtSpeed, fmtTemp, tempColor } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
+import { Tip } from "@/components/ui/chart-tooltip";
 import { CardEdge, useSpotlight } from "@/components/ui/CardEdge";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -588,13 +589,26 @@ export function TravelExplorer() {
                             </span>
                           )}
                           {warn && !active.warnBadge && (
-                            <span
-                              className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
-                              style={{ background: `${warnColor}22`, color: warnColor }}
-                              title={t("travel.warning")}
+                            <Tip
+                              label={`${t(warn.sev >= 2 ? "warn.critical" : "warn.moderate")} · ${
+                                warn.reason === "storm"
+                                  ? localizedCondition(r.brief.weatherCode, code)
+                                  : warn.reason === "wind"
+                                    ? `${fmtSpeed(r.brief.windSpeed, units, tag)} ${units === "imperial" ? "mph" : "km/h"}`
+                                    : warn.reason === "heat"
+                                      ? fmtTemp(r.brief.tempMax, units, true, tag)
+                                      : warn.reason === "cold"
+                                        ? fmtTemp(r.brief.apparentTemperature, units, true, tag)
+                                        : `${fmtNum(r.brief.precipProbMax, tag)}%`
+                              }`}
                             >
-                              <AlertTriangle className="size-3" aria-hidden="true" /> {t("travel.warning")}
-                            </span>
+                              <span
+                                className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                                style={{ background: `${warnColor}22`, color: warnColor }}
+                              >
+                                <AlertTriangle className="size-3" aria-hidden="true" /> {t("travel.warning")}
+                              </span>
+                            </Tip>
                           )}
                         </div>
                       )}
