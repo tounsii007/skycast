@@ -135,13 +135,59 @@ export async function geocode(
 
 /* ------------------------------ Forecast ----------------------------- */
 
+// Explicit Open-Meteo response shapes (the exact fields the mappers read) instead
+// of a loose Record<string, …>, so a field-name typo is a compile error rather
+// than a silent `undefined`. All fields optional: the upstream/MET-Norway fallback
+// can omit any of them, which the mappers already handle via `num()` + `?.`.
+interface ForecastCurrent {
+  time?: string;
+  temperature_2m?: number;
+  apparent_temperature?: number;
+  weather_code?: number;
+  is_day?: number;
+  wind_speed_10m?: number;
+  wind_direction_10m?: number;
+  wind_gusts_10m?: number;
+  relative_humidity_2m?: number;
+  pressure_msl?: number;
+  precipitation?: number;
+  cloud_cover?: number;
+}
+interface ForecastHourly {
+  time?: string[];
+  temperature_2m?: number[];
+  apparent_temperature?: number[];
+  weather_code?: number[];
+  precipitation_probability?: number[];
+  is_day?: number[];
+  wind_speed_10m?: number[];
+  wind_gusts_10m?: number[];
+  relative_humidity_2m?: number[];
+  precipitation?: number[];
+  uv_index?: number[];
+  cloud_cover?: number[];
+  visibility?: number[];
+}
+interface ForecastDaily {
+  time?: string[];
+  weather_code?: number[];
+  temperature_2m_max?: number[];
+  temperature_2m_min?: number[];
+  precipitation_probability_max?: number[];
+  precipitation_sum?: number[];
+  sunrise?: string[];
+  sunset?: string[];
+  uv_index_max?: number[];
+  wind_speed_10m_max?: number[];
+  wind_gusts_10m_max?: number[];
+}
 interface RawForecast {
   latitude: number;
   longitude: number;
   timezone: string;
-  current: Record<string, number | string>;
-  hourly: Record<string, (number | string)[]>;
-  daily: Record<string, (number | string)[]>;
+  current: ForecastCurrent;
+  hourly: ForecastHourly;
+  daily?: ForecastDaily;
 }
 
 // The exact current/hourly/daily variable sets now live SERVER-SIDE in the
