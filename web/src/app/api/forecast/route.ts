@@ -19,49 +19,7 @@ import {
   jsonError,
 } from "../_upstream";
 import { fetchMetNoForecast } from "../_metno";
-
-// The forecast variable lists must match what getForecast() expects to map.
-const CURRENT_VARS = [
-  "temperature_2m",
-  "relative_humidity_2m",
-  "apparent_temperature",
-  "is_day",
-  "precipitation",
-  "weather_code",
-  "cloud_cover",
-  "pressure_msl",
-  "wind_speed_10m",
-  "wind_direction_10m",
-  "wind_gusts_10m",
-].join(",");
-
-const HOURLY_VARS = [
-  "temperature_2m",
-  "weather_code",
-  "precipitation_probability",
-  "is_day",
-  "wind_speed_10m",
-  "uv_index",
-  "visibility",
-  "apparent_temperature",
-  "relative_humidity_2m",
-  "wind_gusts_10m",
-  "precipitation",
-  "cloud_cover",
-].join(",");
-
-const DAILY_VARS = [
-  "weather_code",
-  "temperature_2m_max",
-  "temperature_2m_min",
-  "sunrise",
-  "sunset",
-  "uv_index_max",
-  "precipitation_probability_max",
-  "precipitation_sum",
-  "wind_speed_10m_max",
-  "wind_gusts_10m_max",
-].join(",");
+import { FORECAST_CURRENT_VARS, FORECAST_HOURLY_VARS, FORECAST_DAILY_VARS } from "@/lib/open-meteo-fields";
 
 const CACHE_CONTROL = "public, max-age=60, s-maxage=60";
 
@@ -128,7 +86,7 @@ export async function GET(req: Request): Promise<Response> {
 
   const upstream =
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
-    `&current=${CURRENT_VARS}&hourly=${HOURLY_VARS}&daily=${DAILY_VARS}` +
+    `&current=${FORECAST_CURRENT_VARS}&hourly=${FORECAST_HOURLY_VARS}&daily=${FORECAST_DAILY_VARS}` +
     `&timezone=auto&forecast_days=15`;
 
   // ONE shared budget for BOTH upstream legs. Open-Meteo and the MET Norway

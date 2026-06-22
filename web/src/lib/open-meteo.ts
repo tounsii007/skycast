@@ -181,7 +181,7 @@ interface ForecastDaily {
   wind_speed_10m_max?: number[];
   wind_gusts_10m_max?: number[];
 }
-interface RawForecast {
+export interface RawForecast {
   latitude: number;
   longitude: number;
   timezone: string;
@@ -241,6 +241,12 @@ export async function getForecast(
     throw e;
   }
 
+  return mapRawForecast(d);
+}
+
+/** Map a raw Open-Meteo forecast body to the typed Forecast — shared by the
+ *  client getForecast and the server-side SEO-page loader (forecast-server). */
+export function mapRawForecast(d: RawForecast): Forecast {
   const c = d.current;
   // UV + visibility live in hourly; align to the current hour.
   const nowIdx = nearestHourIndex(d.hourly.time as string[], c.time as string);
@@ -307,6 +313,7 @@ export async function getForecast(
     daily,
   };
 }
+
 
 /* --------------------------- Current brief --------------------------- */
 
