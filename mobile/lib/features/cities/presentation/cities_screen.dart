@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:latlong2/latlong.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/app_providers.dart';
@@ -16,10 +17,96 @@ import '../../../core/widgets/weather_glyph.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../../shell/nav_provider.dart';
+import '../../radar/data/rainviewer_api.dart';
 import '../data/world_cities.dart';
 
 /// Below this zoom the map labels switch from cities to countries (web COUNTRY_ZOOM).
 const _countryZoom = 5.2;
+
+/// Weather overlay axis — orthogonal to the basemap style (mirrors the web
+/// unified WeatherMap: none / precip (radar) / clouds (satellite) / temp / wind).
+enum MapOverlay { none, precip, clouds, temp, wind }
+
+extension on MapOverlay {
+  bool get isField => this == MapOverlay.temp || this == MapOverlay.wind;
+  String get labelKey => switch (this) {
+        MapOverlay.none => 'map.overlayNone',
+        MapOverlay.precip => 'map.layerPrecip',
+        MapOverlay.clouds => 'map.layerClouds',
+        MapOverlay.temp => 'map.layerTemp',
+        MapOverlay.wind => 'map.layerWind',
+      };
+  IconData get icon => switch (this) {
+        MapOverlay.none => Icons.layers_clear_rounded,
+        MapOverlay.precip => Icons.water_drop_rounded,
+        MapOverlay.clouds => Icons.cloud_rounded,
+        MapOverlay.temp => Icons.thermostat_rounded,
+        MapOverlay.wind => Icons.air_rounded,
+      };
+}
+
+const _cartoDarkLabels = 'https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png';
+const _cartoLightLabels = 'https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png';
+
+/// One basemap style = a base raster + an optional separate labels raster (kept
+/// readable over a vivid overlay). Order mirrors the web BASEMAP_LIST; index 0
+/// (satellite) is the default. Mobile talks to the upstreams directly (no CORS),
+/// so these are the real Esri / CARTO / NASA-GIBS tile URLs.
+class _Basemap {
+  final String labelKey;
+  final IconData icon;
+  final String url;
+  final List<String> sub;
+  final bool retina;
+  final String? labels;
+  final int maxNativeZoom;
+  final bool live; // livesat: inject yesterday's date into {date}
+  const _Basemap(this.labelKey, this.icon, this.url,
+      {this.sub = const ['a', 'b', 'c', 'd'], this.retina = true, this.labels, this.maxNativeZoom = 19, this.live = false});
+}
+
+const _basemaps = <_Basemap>[
+  _Basemap('map.layerSatellite', Icons.satellite_alt_rounded,
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      sub: [], retina: false, labels: _cartoDarkLabels),
+  _Basemap('map.styleDark', Icons.dark_mode_rounded,
+      'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',
+      labels: _cartoDarkLabels, maxNativeZoom: 20),
+  _Basemap('map.styleLight', Icons.light_mode_rounded,
+      'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
+      labels: _cartoLightLabels, maxNativeZoom: 20),
+  _Basemap('map.styleStreets', Icons.map_rounded,
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      sub: [], retina: false),
+  _Basemap('map.styleTerrain', Icons.terrain_rounded,
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+      sub: [], retina: false),
+  _Basemap('map.styleOcean', Icons.water_rounded,
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
+      sub: [], retina: false, labels: _cartoDarkLabels, maxNativeZoom: 13),
+  _Basemap('map.styleNatGeo', Icons.public_rounded,
+      'https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}',
+      sub: [], retina: false, maxNativeZoom: 16),
+  _Basemap('map.styleLiveSat', Icons.brightness_5_rounded,
+      'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/{date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',
+      sub: [], retina: false, labels: _cartoDarkLabels, maxNativeZoom: 9, live: true),
+];
+
+/// Wind-speed colour ramp (km/h) — mirrors the web wind legend stops.
+Color _windColor(double kmh) {
+  const stops = [
+    (0.0, Color(0xFF78BEFF)),
+    (20.0, Color(0xFF78E6C8)),
+    (40.0, Color(0xFFFFD24C)),
+    (60.0, Color(0xFFFF5D6C)),
+  ];
+  final v = kmh.clamp(0.0, 60.0);
+  for (var i = 0; i < stops.length - 1; i++) {
+    final a = stops[i], b = stops[i + 1];
+    if (v <= b.$1) return Color.lerp(a.$2, b.$2, (v - a.$1) / (b.$1 - a.$1))!;
+  }
+  return stops.last.$2;
+}
 
 class _CityMark {
   final City city;
@@ -27,13 +114,10 @@ class _CityMark {
   _CityMark(this.city, this.brief);
 }
 
-const _styles = [
-  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-  'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-];
-const _styleIcons = [Icons.dark_mode_rounded, Icons.light_mode_rounded, Icons.satellite_alt_rounded];
-
+/// The unified weather map — the mobile counterpart of the web `/map` route,
+/// which merged the former radar + cities views into ONE map with two orthogonal
+/// axes: basemap STYLE × weather OVERLAY. Kept the `CitiesScreen` name so the
+/// existing nav + profile entry points stay valid.
 class CitiesScreen extends ConsumerStatefulWidget {
   const CitiesScreen({super.key});
   @override
@@ -43,6 +127,7 @@ class CitiesScreen extends ConsumerStatefulWidget {
 class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   final _map = MapController();
   int _style = 0;
+  MapOverlay _overlay = MapOverlay.precip;
   List<_CityMark> _marks = [];
   ui.Image? _field;
   LatLngBounds? _fieldBounds;
@@ -51,11 +136,54 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   Timer? _debounce;
   int _seq = 0;
 
+  // RainViewer (precip radar + satellite clouds).
+  RainViewerData? _rv;
+  int _frame = 0;
+  bool _playing = true;
+  Timer? _radarTimer;
+
   @override
   void initState() {
     super.initState();
-    final s = ref.read(sharedPreferencesProvider).getInt('skycast.cities.style');
-    if (s != null && s >= 0 && s < _styles.length) _style = s;
+    final prefs = ref.read(sharedPreferencesProvider);
+    final s = prefs.getInt('skycast.map.style');
+    if (s != null && s >= 0 && s < _basemaps.length) _style = s;
+    final o = prefs.getInt('skycast.map.overlay');
+    if (o != null && o >= 0 && o < MapOverlay.values.length) _overlay = MapOverlay.values[o];
+    _loadRadar();
+  }
+
+  Future<void> _loadRadar() async {
+    try {
+      final data = await RainViewerApi(ref.read(dioClientProvider)).fetch();
+      if (!mounted) return;
+      setState(() {
+        _rv = data;
+        _frame = (data.radar.length - 4).clamp(0, data.radar.isEmpty ? 0 : data.radar.length - 1);
+      });
+      _manageTimer();
+    } catch (_) {}
+  }
+
+  void _manageTimer() {
+    _radarTimer?.cancel();
+    if (_overlay != MapOverlay.precip) return;
+    _radarTimer = Timer.periodic(const Duration(milliseconds: 800), (_) {
+      final d = _rv;
+      if (!_playing || d == null || d.radar.isEmpty || _overlay != MapOverlay.precip) return;
+      setState(() => _frame = (_frame + 1) % d.radar.length);
+    });
+  }
+
+  void _setOverlay(MapOverlay o) {
+    setState(() => _overlay = o);
+    ref.read(sharedPreferencesProvider).setInt('skycast.map.overlay', o.index);
+    if (o.isField) {
+      _rebuildField();
+    } else {
+      setState(() => _field = null);
+    }
+    _manageTimer();
   }
 
   Future<void> _refresh() async {
@@ -85,7 +213,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
         final br = i < briefs.length ? briefs[i] : null;
         if (br != null) marks.add(_CityMark(sel[i], br));
       }
-      final field = await _buildField(marks, b);
+      final field = _overlay.isField ? await _buildField(marks, b, _overlay) : null;
       if (!mounted || seq != _seq) return;
       setState(() {
         _marks = marks;
@@ -96,18 +224,32 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     } catch (_) {}
   }
 
-  // Smooth IDW temperature raster (low-res image, upscaled by the GPU) over the
-  // visible bounds — the "modern temperature field" the web cities map renders.
-  Future<ui.Image?> _buildField(List<_CityMark> marks, LatLngBounds b) async {
+  // Rebuild the field overlay from the marks already in hand (no re-fetch) — used
+  // when the user flips to temp/wind without panning.
+  Future<void> _rebuildField() async {
+    final b = _fieldBounds;
+    if (_marks.length < 3 || b == null) {
+      _refresh();
+      return;
+    }
+    final f = await _buildField(_marks, b, _overlay);
+    if (mounted) setState(() => _field = f);
+  }
+
+  // Smooth IDW raster (low-res image, upscaled by the GPU) over the visible
+  // bounds — temperature or wind depending on the active field overlay.
+  Future<ui.Image?> _buildField(List<_CityMark> marks, LatLngBounds b, MapOverlay ov) async {
     if (marks.length < 3) return null;
-    final pts = [for (final m in marks) (lat: m.city.lat, lon: m.city.lon, t: m.brief.temperature)];
+    double valOf(_CityMark m) => ov == MapOverlay.wind ? m.brief.windSpeed : m.brief.temperature;
+    Color colOf(double v) => ov == MapOverlay.wind ? _windColor(v) : broadcastTempColor(v);
+    final pts = [for (final m in marks) (lat: m.city.lat, lon: m.city.lon, t: valOf(m))];
     const gw = 72, gh = 72;
     final px = Uint8List(gw * gh * 4);
     for (var y = 0; y < gh; y++) {
       final lat = b.north + (b.south - b.north) * (y / (gh - 1));
       for (var x = 0; x < gw; x++) {
         final lon = b.west + (b.east - b.west) * (x / (gw - 1));
-        final col = broadcastTempColor(_idwField(pts, lat, lon));
+        final col = colOf(_idwField(pts, lat, lon));
         final i = (y * gw + x) * 4;
         px[i] = (col.r * 255).round();
         px[i + 1] = (col.g * 255).round();
@@ -159,9 +301,16 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     ref.read(navIndexProvider.notifier).set(0);
   }
 
+  String _liveUrl(String tmpl) {
+    final d = DateTime.now().toUtc().subtract(const Duration(days: 1));
+    final date = '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    return tmpl.replaceAll('{date}', date);
+  }
+
   @override
   void dispose() {
     _debounce?.cancel();
+    _radarTimer?.cancel();
     super.dispose();
   }
 
@@ -173,6 +322,10 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     final citiesAsync = ref.watch(worldCitiesProvider);
     final fc = ref.watch(forecastProvider).asData?.value;
     final showCountries = _zoom < _countryZoom;
+    final bm = _basemaps[_style];
+    final pad = MediaQuery.of(context).padding;
+    final d = _rv;
+    final activeFrame = (d != null && d.radar.isNotEmpty) ? d.radar[_frame.clamp(0, d.radar.length - 1)] : null;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -198,15 +351,47 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                 },
               ),
               children: [
+                // Base raster.
                 TileLayer(
-                  urlTemplate: _styles[_style],
-                  subdomains: _style == 2 ? const [] : const ['a', 'b', 'c', 'd'],
-                  retinaMode: _style != 2,
+                  key: ValueKey('base-$_style'),
+                  urlTemplate: bm.live ? _liveUrl(bm.url) : bm.url,
+                  subdomains: bm.sub,
+                  retinaMode: bm.retina,
+                  maxNativeZoom: bm.maxNativeZoom,
                   userAgentPackageName: 'com.skycast.skycast_mobile',
                 ),
-                if (_field != null && _fieldBounds != null)
+                // Separate labels raster (kept above the base, below overlays).
+                if (bm.labels != null)
+                  TileLayer(
+                    key: ValueKey('labels-$_style'),
+                    urlTemplate: bm.labels!,
+                    subdomains: const ['a', 'b', 'c', 'd'],
+                    retinaMode: true,
+                    tileDisplay: const TileDisplay.fadeIn(),
+                    userAgentPackageName: 'com.skycast.skycast_mobile',
+                  ),
+                // Precip radar overlay (animated frame).
+                if (_overlay == MapOverlay.precip && d != null && activeFrame != null)
+                  TileLayer(
+                    key: ValueKey('radar-${activeFrame.time}'),
+                    urlTemplate: RainViewerApi.radarTile(d.host, activeFrame.path),
+                    tileDisplay: const TileDisplay.fadeIn(),
+                    userAgentPackageName: 'com.skycast.skycast_mobile',
+                  ),
+                // Clouds overlay (latest infrared satellite frame).
+                if (_overlay == MapOverlay.clouds && d != null && d.satellite.isNotEmpty)
+                  TileLayer(
+                    key: ValueKey('sat-${d.satellite.last.time}'),
+                    urlTemplate: RainViewerApi.satelliteTile(d.host, d.satellite.last.path),
+                    tileDisplay: const TileDisplay.fadeIn(),
+                    userAgentPackageName: 'com.skycast.skycast_mobile',
+                  ),
+                // Field overlay (temp / wind IDW raster).
+                if (_overlay.isField && _field != null && _fieldBounds != null)
                   _FieldLayer(_field!, _fieldBounds!),
-                if (fc != null)
+                // Ambient weather animation — only in the calm "none" overlay, so
+                // it never competes with radar / satellite / field overlays.
+                if (_overlay == MapOverlay.none && fc != null)
                   MapWeatherFx(kind: weatherKind(fc.current.weatherCode), isDay: fc.current.isDay),
                 MarkerLayer(markers: showCountries ? _countryMarkers(units) : _cityMarkers(units)),
               ],
@@ -219,8 +404,12 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: Row(
                   children: [
-                    Text(l.t('title.cities'), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink)),
-                    const Spacer(),
+                    Expanded(
+                      child: Text(l.t('page.mapTitle'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                    ),
                     _roundBtn(Icons.my_location_rounded, () {
                       _map.move(LatLng(place.latitude, place.longitude), 7);
                       _scheduleRefresh();
@@ -230,34 +419,60 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
               ),
             ),
 
-            // Style selector
+            // Overlay selector (top-start)
             PositionedDirectional(
-              top: MediaQuery.of(context).padding.top + 54,
+              top: pad.top + 54,
               start: 16,
-              child: Container(
-                padding: const EdgeInsets.all(5),
-                decoration: BoxDecoration(color: AppColors.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
-                child: Column(
-                  children: List.generate(_styles.length, (i) {
-                    final active = _style == i;
-                    return GestureDetector(
-                      onTap: () {
-                        setState(() => _style = i);
-                        ref.read(sharedPreferencesProvider).setInt('skycast.cities.style', i);
-                      },
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(vertical: 2),
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(11)),
-                        child: Icon(_styleIcons[i], size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
-                      ),
-                    );
-                  }),
+              child: _OverlaySelector(overlay: _overlay, onChange: _setOverlay),
+            ),
+
+            // Legend (top-end) — for weather overlays
+            if (_overlay != MapOverlay.none)
+              PositionedDirectional(
+                top: pad.top + 54,
+                end: 16,
+                child: _legend(l, units),
+              ),
+
+            // Radar timeline (precip)
+            if (_overlay == MapOverlay.precip && d != null && d.radar.isNotEmpty)
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 162,
+                child: _Timeline(
+                  playing: _playing,
+                  frame: _frame.clamp(0, d.radar.length - 1),
+                  count: d.radar.length,
+                  label: activeFrame == null ? '' : DateFormat.jm().format(DateTime.fromMillisecondsSinceEpoch(activeFrame.time * 1000)),
+                  nowcast: activeFrame?.nowcast ?? false,
+                  onPlay: () => setState(() => _playing = !_playing),
+                  onSeek: (v) => setState(() { _playing = false; _frame = v; }),
                 ),
+              ),
+
+            // Basemap style row (bottom)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 90,
+              child: _BasemapRow(
+                index: _style,
+                onChange: (i) {
+                  setState(() => _style = i);
+                  ref.read(sharedPreferencesProvider).setInt('skycast.map.style', i);
+                },
               ),
             ),
 
-            if (_tap != null) _tapCard(context, _tap!, units),
+            // Point inspector
+            if (_tap != null)
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: (_overlay == MapOverlay.precip && d != null && d.radar.isNotEmpty) ? 234 : 162,
+                child: _tapCard(context, _tap!, units),
+              ),
           ],
         ),
       ),
@@ -329,37 +544,97 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     );
   }
 
+  Widget _legend(AppLocalizations l, UnitSystem units) {
+    final (String title, List<Color> colors, List<String> ticks) = switch (_overlay) {
+      MapOverlay.temp => (
+          l.t('map.layerTemp'),
+          [for (final c in const [-12.0, -4.0, 4.0, 12.0, 20.0, 28.0, 36.0]) broadcastTempColor(c)],
+          [fmtTemp(-10, units), fmtTemp(15, units), fmtTemp(38, units)],
+        ),
+      MapOverlay.wind => (
+          l.t('map.legWind'),
+          [_windColor(0), _windColor(20), _windColor(40), _windColor(60)],
+          [fmtSpeed(0, units), fmtSpeed(30, units), fmtSpeed(60, units)],
+        ),
+      MapOverlay.precip => (
+          l.t('map.legPrecip'),
+          const [Color(0xFF3FB6FF), Color(0xFF39E0D0), Color(0xFF7EE06A), Color(0xFFFFD24C), Color(0xFFFF5D6C), Color(0xFFB69CFF)],
+          [l.t('map.scLight'), l.t('map.scHeavy')],
+        ),
+      MapOverlay.clouds => (
+          l.t('map.legClouds'),
+          const [Color(0xFF0B1020), Color(0xFF3A4A6A), Color(0xFF8AA0C0), Color(0xFFE2ECFF)],
+          const ['0%', '100%'],
+        ),
+      MapOverlay.none => ('', <Color>[], <String>[]),
+    };
+    if (title.isEmpty) return const SizedBox.shrink();
+    return Container(
+      width: 132,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.surface.withValues(alpha: 0.85),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ink)),
+          const SizedBox(height: 6),
+          // Pinned LTR so the colour ramp + ticks never desync in RTL.
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  height: 8,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4),
+                    gradient: LinearGradient(colors: colors),
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [for (final t in ticks) Text(t, style: const TextStyle(fontSize: 9, color: AppColors.inkDim))],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _tapCard(BuildContext context, ({LatLng pt, CurrentBrief brief}) t, UnitSystem units) {
     final info = weatherInfo(t.brief.weatherCode);
-    return Positioned(
-      left: 16,
-      right: 16,
-      bottom: 24,
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppColors.surface.withValues(alpha: 0.95),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Row(
-          children: [
-            WeatherGlyph(code: t.brief.weatherCode, isDay: t.brief.isDay, size: 36, glow: true),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${fmtTemp(t.brief.temperature, units)} · ${info.short}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
-                  Text('${t.pt.latitude.toStringAsFixed(2)}, ${t.pt.longitude.toStringAsFixed(2)} · '
-                      '${fmtSpeed(t.brief.windSpeed, units)} ${speedUnit(units)} · ${t.brief.precipProbMax}%',
-                      style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
-                ],
-              ),
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.surface.withValues(alpha: 0.95),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        children: [
+          WeatherGlyph(code: t.brief.weatherCode, isDay: t.brief.isDay, size: 36, glow: true),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('${fmtTemp(t.brief.temperature, units)} · ${info.short}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                Text('${t.pt.latitude.toStringAsFixed(2)}, ${t.pt.longitude.toStringAsFixed(2)} · '
+                    '${fmtSpeed(t.brief.windSpeed, units)} ${speedUnit(units)} · ${t.brief.precipProbMax}%',
+                    style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+              ],
             ),
-            IconButton(onPressed: () => setState(() => _tap = null), icon: const Icon(Icons.close_rounded, color: AppColors.inkDim)),
-          ],
-        ),
+          ),
+          IconButton(onPressed: () => setState(() => _tap = null), icon: const Icon(Icons.close_rounded, color: AppColors.inkDim)),
+        ],
       ),
     );
   }
@@ -375,10 +650,146 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
       );
 }
 
-/// Draws the cached temperature-field image, reprojected to the live map camera.
-/// Web Mercator maps longitude linearly but latitude non-linearly, so the image
-/// is drawn in horizontal strips — each strip's source band mapped to its own
-/// projected screen band — to keep the field aligned at any zoom/latitude.
+/// Vertical overlay-axis switcher (none / precip / clouds / temp / wind).
+class _OverlaySelector extends StatelessWidget {
+  final MapOverlay overlay;
+  final ValueChanged<MapOverlay> onChange;
+  const _OverlaySelector({required this.overlay, required this.onChange});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Container(
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(color: AppColors.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
+      child: Column(
+        children: MapOverlay.values.map((o) {
+          final active = overlay == o;
+          return Tooltip(
+            message: l.t(o.labelKey),
+            child: GestureDetector(
+              onTap: () => onChange(o),
+              child: Container(
+                margin: const EdgeInsets.symmetric(vertical: 2),
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(11)),
+                child: Icon(o.icon, size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+}
+
+/// Horizontal basemap-style swatch row (8 styles, scrollable).
+class _BasemapRow extends StatelessWidget {
+  final int index;
+  final ValueChanged<int> onChange;
+  const _BasemapRow({required this.index, required this.onChange});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      child: Container(
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(color: AppColors.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(18), border: Border.all(color: AppColors.border)),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(_basemaps.length, (i) {
+              final active = index == i;
+              final b = _basemaps[i];
+              return GestureDetector(
+                onTap: () => onChange(i),
+                child: Container(
+                  width: 60,
+                  margin: const EdgeInsets.symmetric(horizontal: 2),
+                  padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+                  decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(12)),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(b.icon, size: 19, color: active ? AppColors.primary : AppColors.inkSoft),
+                      const SizedBox(height: 3),
+                      Text(l.t(b.labelKey),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 9, fontWeight: FontWeight.w600, color: active ? AppColors.primary : AppColors.inkDim)),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Radar timeline (play/pause + scrub + frame clock).
+class _Timeline extends StatelessWidget {
+  final bool playing;
+  final int frame;
+  final int count;
+  final String label;
+  final bool nowcast;
+  final VoidCallback onPlay;
+  final ValueChanged<int> onSeek;
+  const _Timeline({
+    required this.playing,
+    required this.frame,
+    required this.count,
+    required this.label,
+    required this.nowcast,
+    required this.onPlay,
+    required this.onSeek,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(color: AppColors.surface.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(18), border: Border.all(color: AppColors.border)),
+      child: Row(
+        children: [
+          GestureDetector(
+            onTap: onPlay,
+            child: Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
+              child: Icon(playing ? Icons.pause_rounded : Icons.play_arrow_rounded, color: AppColors.primary),
+            ),
+          ),
+          Expanded(
+            child: Slider(
+              value: frame.toDouble(),
+              min: 0,
+              max: (count - 1).toDouble(),
+              onChanged: (v) => onSeek(v.round()),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+            decoration: BoxDecoration(color: nowcast ? AppColors.accent.withValues(alpha: 0.2) : AppColors.border, borderRadius: BorderRadius.circular(9)),
+            child: Text('${nowcast ? '+' : ''}$label', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: nowcast ? AppColors.accent : AppColors.inkSoft)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Draws the cached field image, reprojected to the live map camera. Web Mercator
+/// maps longitude linearly but latitude non-linearly, so the image is drawn in
+/// horizontal strips — each strip's source band mapped to its own projected
+/// screen band — to keep the field aligned at any zoom/latitude.
 class _FieldLayer extends StatelessWidget {
   final ui.Image image;
   final LatLngBounds bounds;

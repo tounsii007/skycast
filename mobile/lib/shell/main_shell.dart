@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/l10n/app_localizations.dart';
 import '../core/theme/app_colors.dart';
 import '../features/home/presentation/home_screen.dart';
-import '../features/radar/presentation/radar_screen.dart';
+import '../features/cities/presentation/cities_screen.dart';
 import '../features/ai/presentation/ai_screen.dart';
 import '../features/explore/presentation/explore_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
@@ -21,7 +21,7 @@ class MainShell extends ConsumerStatefulWidget {
 class _MainShellState extends ConsumerState<MainShell> {
   static const _screens = [
     HomeScreen(),
-    RadarScreen(),
+    CitiesScreen(), // the unified weather map (radar + clouds + temp + wind × 8 basemaps)
     AiScreen(),
     ExploreScreen(),
     ProfileScreen(),
