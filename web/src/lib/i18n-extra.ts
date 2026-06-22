@@ -11024,6 +11024,44 @@ for (const [loc, dict] of Object.entries(CLIM_RECORDS_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 
+// 'vs <day>' comparison connector for the longrange cone tooltip — localized
+// across all 30 locales (same connectors as clim.vsAvg, minus the Ø glyph).
+const LR_VS_EXTRA: Record<string, Dict> = {
+  en: { "lr.vsDay": "vs" },
+  de: { "lr.vsDay": "ggü." },
+  fr: { "lr.vsDay": "vs" },
+  es: { "lr.vsDay": "vs" },
+  it: { "lr.vsDay": "vs" },
+  pt: { "lr.vsDay": "vs" },
+  ca: { "lr.vsDay": "vs" },
+  ro: { "lr.vsDay": "vs" },
+  nl: { "lr.vsDay": "t.o.v." },
+  sv: { "lr.vsDay": "mot" },
+  da: { "lr.vsDay": "ift." },
+  fi: { "lr.vsDay": "vrt." },
+  nb: { "lr.vsDay": "mot" },
+  is: { "lr.vsDay": "v." },
+  pl: { "lr.vsDay": "vs" },
+  ru: { "lr.vsDay": "к" },
+  uk: { "lr.vsDay": "до" },
+  cs: { "lr.vsDay": "vs" },
+  sk: { "lr.vsDay": "vs" },
+  bg: { "lr.vsDay": "спр." },
+  hr: { "lr.vsDay": "vs" },
+  sl: { "lr.vsDay": "vs" },
+  lt: { "lr.vsDay": "vs" },
+  lv: { "lr.vsDay": "pret" },
+  et: { "lr.vsDay": "vs" },
+  hu: { "lr.vsDay": "vs" },
+  el: { "lr.vsDay": "vs" },
+  tr: { "lr.vsDay": "vs" },
+  ar: { "lr.vsDay": "مقابل" },
+  fa: { "lr.vsDay": "نسبت به" },
+};
+for (const [loc, dict] of Object.entries(LR_VS_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+
 // ===========================================================================
 // Flugwetter (aviation) view (route /aviation). Flight-category decode,
 // runway-wind labels, winds-aloft / icing / turbulence terms. Native-quality

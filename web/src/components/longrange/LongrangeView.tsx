@@ -321,7 +321,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
                       label: fmtDay(cone[hover].date),
                       value: `${n0(conv(cone[hover].p50), tag)}°`,
                       sub: `${n0(conv(cone[hover].p10), tag)}–${n0(conv(cone[hover].p90), tag)}° · ${t("lr.spread")} ${n0(cone[hover].p90 - cone[hover].p10, tag)} K`,
-                      delta: hover > 0 ? `${dd >= 0 ? "+" : ""}${n0(dd, tag)}° vs ${fmtDay(cone[0].date)}` : undefined,
+                      delta: hover > 0 ? `${dd >= 0 ? "+" : ""}${n0(dd, tag)}° ${t("lr.vsDay")} ${fmtDay(cone[0].date)}` : undefined,
                       deltaColor: dd >= 0 ? tempColor(28) : tempColor(0),
                       accent: tempColor(cone[hover].p50),
                     }}
