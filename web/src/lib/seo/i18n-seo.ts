@@ -118,13 +118,13 @@ const DICTS: Record<PageLang, SeoDict> = {
     metaTitle: (c) => `Wetter ${c} — Heute, stündlich & 16-Tage-Vorhersage | SKYCAST`,
     metaDesc: (c, co) =>
       `Aktuelles Wetter für ${c}, ${co}: Temperatur, gefühlte Temperatur, Luftfeuchtigkeit, Wind, die stündliche und 16-Tage-Vorhersage, Luftqualität, Pollen und UV.`,
-    facts: { temperature: "Temperatur", feelsLike: "Gefühlt", humidity: "Luftfeuchte", pressure: "Luftdruck", wind: "Wind", cloud: "Bewölkung", uv: "UV-Index", visibility: "Sichtweite" },
+    facts: { temperature: "Temperatur", feelsLike: "Gefühlt", humidity: "Luftfeuchtigkeit", pressure: "Luftdruck", wind: "Wind", cloud: "Bewölkung", uv: "UV-Index", visibility: "Sichtweite" },
     summary: (p) =>
       `Aktuelles Wetter in ${p.city}, ${p.country}: ${r(p.temp)} °C und ${p.cond.toLowerCase()}` +
       (p.feels != null ? `, gefühlt ${r(p.feels)} °C` : "") +
       `. Luftfeuchtigkeit ${r(p.humidity)} %, Wind ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Die heutige Spanne liegt bei ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` mit ${r(p.precipProb)} % Niederschlagswahrscheinlichkeit.` : `, kaum Niederschlag erwartet.`)
+        ? ` Die heutige Spanne liegt bei ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` mit ${r(p.precipProb)} % Niederschlagswahrscheinlichkeit.` : `, dabei kaum Niederschlag.`)
         : ""),
     faqWeatherToday: (c) => `Wie ist das Wetter heute in ${c}?`,
     faqTempNow: (c) => `Wie warm ist es gerade in ${c}?`,
@@ -135,7 +135,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     feelsLike: "Sensación",
     next24h: (c) => `Próximas 24 horas en ${c}`,
     airPollen: "Calidad del aire y polen",
-    forecast16: "Pronóstico a 16 días",
+    forecast16: "Predicción a 16 días",
     nearbyCities: "Ciudades cercanas",
     moreFor: (c) => `Más sobre ${c}`,
     airQuality: "Calidad del aire",
@@ -144,7 +144,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     details: "Detalles →",
     usAqi: "AQI (EE. UU.)",
     h1: (c, co) => `El tiempo en ${c}, ${co}`,
-    metaTitle: (c) => `El tiempo en ${c} — Hoy, por horas y 16 días | SKYCAST`,
+    metaTitle: (c) => `El tiempo en ${c} — Hoy, por horas y predicción a 16 días | SKYCAST`,
     metaDesc: (c, co) =>
       `El tiempo en directo para ${c}, ${co}: temperatura actual, sensación térmica, humedad, viento, el pronóstico por horas y a 16 días, calidad del aire, polen y UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Sensación", humidity: "Humedad", pressure: "Presión", wind: "Viento", cloud: "Nubosidad", uv: "Índice UV", visibility: "Visibilidad" },
@@ -182,7 +182,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, ressenti ${r(p.feels)} °C` : "") +
       `. Humidité ${r(p.humidity)} %, vent ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Aujourd’hui de ${r(p.tMin)} à ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` avec ${r(p.precipProb)} % de risque de précipitations.` : `, avec peu de précipitations prévues.`)
+        ? ` Aujourd’hui de ${r(p.tMin)} à ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` avec ${r(p.precipProb)} % de probabilité de précipitations.` : `, avec peu de précipitations prévues.`)
         : ""),
     faqWeatherToday: (c) => `Quel temps fait-il aujourd’hui à ${c} ?`,
     faqTempNow: (c) => `Quelle température fait-il à ${c} en ce moment ?`,
@@ -202,7 +202,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     details: "Dettagli →",
     usAqi: "AQI (USA)",
     h1: (c, co) => `Meteo a ${c}, ${co}`,
-    metaTitle: (c) => `Meteo ${c} — Oggi, orario e a 16 giorni | SKYCAST`,
+    metaTitle: (c) => `Meteo ${c} — Oggi, ora per ora e a 16 giorni | SKYCAST`,
     metaDesc: (c, co) =>
       `Meteo in tempo reale per ${c}, ${co}: temperatura attuale, percepita, umidità, vento, le previsioni orarie e a 16 giorni, qualità dell’aria, polline e UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Percepita", humidity: "Umidità", pressure: "Pressione", wind: "Vento", cloud: "Nuvolosità", uv: "Indice UV", visibility: "Visibilità" },
@@ -267,7 +267,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     summary: (p) =>
       `Huidig weer in ${p.city}, ${p.country}: ${r(p.temp)} °C en ${p.cond.toLowerCase()}` +
       (p.feels != null ? `, voelt als ${r(p.feels)} °C` : "") +
-      `. Luchtvochtigheid ${r(p.humidity)} %, wind ${r(p.wind)} km/h ${p.compass}.` +
+      `. Luchtvochtigheid ${r(p.humidity)} %, wind ${r(p.wind)} km/u ${p.compass}.` +
       (p.tMin != null && p.tMax != null
         ? ` Vandaag tussen ${r(p.tMin)} en ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` met ${r(p.precipProb)} % kans op neerslag.` : `, met weinig neerslag verwacht.`)
         : ""),

@@ -59,12 +59,13 @@ export async function CityWeather({ city, lang }: { city: City; lang: PageLang }
     precipProb: today ? today.precipitationProbability : null,
   });
 
+  const kmh = lang === "nl" ? "km/u" : "km/h"; // Dutch uses km/u
   const facts: Array<[string, string]> = [
     [t.facts.temperature, `${round(c.temperature)}°C`],
     [t.facts.feelsLike, `${round(c.apparentTemperature)}°C`],
     [t.facts.humidity, `${round(c.humidity)}%`],
     [t.facts.pressure, `${round(c.pressure)} hPa`],
-    [t.facts.wind, `${round(c.windSpeed)} km/h ${compass(c.windDirection)}`],
+    [t.facts.wind, `${round(c.windSpeed)} ${kmh} ${compass(c.windDirection)}`],
     [t.facts.cloud, `${round(c.cloudCover)}%`],
     [t.facts.uv, `${round(c.uvIndex)}`],
     [t.facts.visibility, c.visibility > 0 ? `${round(c.visibility / 1000)} km` : "—"],
