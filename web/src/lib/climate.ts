@@ -239,7 +239,6 @@ export function mapClimate(
   const yMean = arr(yearRaw, "temperature_2m_mean");
   const yMax = arr(yearRaw, "temperature_2m_max");
   const yMin = arr(yearRaw, "temperature_2m_min");
-  const yPrecip = arr(yearRaw, "precipitation_sum");
 
   const monthlyTempNormal = monthlyMeans(nDates, nMean);
   const monthlyPrecipNorm = monthlyPrecipNormal(nDates, nPrecip);
@@ -265,13 +264,18 @@ export function mapClimate(
   const baselineSamePeriodMean = baseSamePeriodMeans.length ? mean(baseSamePeriodMeans) : refYearMean;
   const annualAnomaly = round1(refYearMean - baselineSamePeriodMean);
   const anomalyClass = percentileClass(refYearMean, baseSamePeriodMeans);
-  const baseYears = Math.max(1, new Set(nDates.map(yearOf)).size);
+  const baseYearNums = [...new Set(nDates.map(yearOf))].sort((a, b) => a - b);
+  const baseYears = Math.max(1, baseYearNums.length);
+  // Label the actual fetched window (e.g. "2016–2025") rather than a fixed CLINO.
+  const baselineLabel = baseYearNums.length
+    ? `${baseYearNums[0]}–${baseYearNums[baseYearNums.length - 1]}`
+    : `${refYear - 10}–${refYear - 1}`;
 
-  // Records over the data we hold (baseline + reference year) — labelled "since 1991".
-  const recDates = [...nDates, ...yDates];
-  const warmest = extreme(recDates, [...nMax, ...yMax], "max");
-  const coldest = extreme(recDates, [...nMin, ...yMin], "min");
-  const wettest = extreme(recDates, [...nPrecip, ...yPrecip], "max");
+  // Records over the BASELINE window only (the last 10 complete years) — not the
+  // partial reference year — so "records" means exactly "in the last 10 years".
+  const warmest = extreme(nDates, nMax, "max");
+  const coldest = extreme(nDates, nMin, "min");
+  const wettest = extreme(nDates, nPrecip, "max");
 
   // Degree days + threshold days: reference year vs the baseline average — but
   // PERIOD-MATCHED. The reference year holds only `presentMonths` (year-to-date
@@ -324,7 +328,7 @@ export function mapClimate(
     latitude: num(normalsRaw?.latitude),
     longitude: num(normalsRaw?.longitude),
     timezone: normalsRaw?.timezone ?? "UTC",
-    baseline: "1991–2020",
+    baseline: baselineLabel,
     refYear,
     refYearDays: nums(yMean).length, // days that actually have data (ERA5 lags ~5d)
     monthlyTempNormal,
@@ -378,9 +382,15 @@ export async function getClimate(
   const currentYear = today.getUTCFullYear();
   const yearEnd = refYear < currentYear ? `${refYear}-12-31` : today.toISOString().slice(0, 10);
   const trendEnd = `${currentYear - 1}-12-31`;
+  // Baseline = the 10 COMPLETE years immediately before the reference year, so
+  // every comparison (normals, anomaly, records, threshold/degree days) is framed
+  // against the recent decade rather than the fixed 1991–2020 CLINO. A 10-year
+  // pull is also ~3× smaller/faster than the 30-year one.
+  const baseStart = `${refYear - 10}-01-01`;
+  const baseEnd = `${refYear - 1}-12-31`;
 
   const [normals, year, trend] = await Promise.all([
-    fetchArchive(lat, lon, "1991-01-01", "2020-12-31", "full", signal),
+    fetchArchive(lat, lon, baseStart, baseEnd, "full", signal),
     fetchArchive(lat, lon, `${refYear}-01-01`, yearEnd, "full", signal),
     fetchArchive(lat, lon, "1960-01-01", trendEnd, "temp", signal).catch(() => null),
   ]);

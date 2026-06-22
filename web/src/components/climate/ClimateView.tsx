@@ -159,7 +159,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
                 <CountUp value={anomDisp} format={(v) => fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} />°
               </div>
               <div className="mt-1.5 text-xs font-medium" style={{ color: CLASS_COLOR[c.anomalyClass] }}>
-                {t(`clim.${c.anomalyClass}`)} · {t("clim.vsNormal")}
+                {t(`clim.${c.anomalyClass}`)} · {t("clim.vsAvg")} {c.baseline}
               </div>
             </>
           )}
@@ -232,7 +232,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
                       : {
                           label: monthLong[hover],
                           value: `${conv(c.monthlyAnomaly[hover] as number) >= 0 ? "+" : ""}${fmtNum(Math.round(conv(c.monthlyAnomaly[hover] as number) * 10) / 10, tag, { maximumFractionDigits: 1 })}°`,
-                          sub: t("clim.vsNormal"),
+                          sub: `${t("clim.vsAvg")} ${c.baseline}`,
                           accent: (c.monthlyAnomaly[hover] as number) >= 0 ? WARM : COLD,
                         }
                   }
@@ -555,9 +555,9 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
   ];
   return (
     <GlassCard edge="spin" edgeColor={WARM}>
-      {/* Honest window: the scan covers the baseline + the reference year (the
-          gap years 2021..refYear-1 are not pulled), so label it exactly. */}
-      <CardLabel>{t("clim.records")} · {c.baseline} + {fmtNum(c.refYear, tag, { useGrouping: false })}</CardLabel>
+      {/* Records are scanned over the baseline window only (the last 10 complete
+          years), so the label is exactly that window. */}
+      <CardLabel>{t("clim.records")} · {c.baseline}</CardLabel>
       <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
         {tiles.map((tile, i) => {
           const Icon = tile.icon;

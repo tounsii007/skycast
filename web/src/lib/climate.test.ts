@@ -181,13 +181,14 @@ describe("getClimate — fetch orchestration (mocked)", () => {
       seen.push(url);
       const body = url.includes("set=temp")
         ? { latitude: 50, longitude: 8, timezone: "Europe/Berlin", daily: daily(1960, 2023, { trendPerYear: 0.02 }) }
-        : url.includes("start=1991")
-          ? archive(1991, 2020)
+        : url.includes("start=2014")
+          ? archive(2014, 2023)
           : archive(2024, 2024, { base: 11 });
       return new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
     }));
     const c = await getClimate(50, 8, 2024, undefined, new Date(Date.UTC(2025, 0, 15)));
-    expect(seen.some((u) => u.includes("start=1991-01-01"))).toBe(true);
+    // Baseline = the 10 complete years before the reference year (2014–2023).
+    expect(seen.some((u) => u.includes("start=2014-01-01"))).toBe(true);
     expect(seen.some((u) => u.includes("start=2024-01-01"))).toBe(true);
     expect(seen.some((u) => u.includes("set=temp"))).toBe(true);
     expect(c.trend).not.toBeNull();
@@ -196,7 +197,7 @@ describe("getClimate — fetch orchestration (mocked)", () => {
   it("still resolves when the trend pull 429s (optional)", async () => {
     vi.stubGlobal("fetch", vi.fn(async (u: string | URL) => {
       if (String(u).includes("set=temp")) return new Response("rate", { status: 429 });
-      return new Response(JSON.stringify(String(u).includes("start=1991") ? archive(1991, 2020) : archive(2023, 2023)), { status: 200 });
+      return new Response(JSON.stringify(String(u).includes("start=2013") ? archive(2013, 2022) : archive(2023, 2023)), { status: 200 });
     }));
     const c = await getClimate(50, 8, 2023, undefined, new Date(Date.UTC(2025, 0, 15)));
     expect(c.trend).toBeNull();
