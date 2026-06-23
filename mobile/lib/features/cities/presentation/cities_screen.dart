@@ -11,6 +11,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/flag.dart';
+import '../../../core/utils/log.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/map_weather_fx.dart';
@@ -166,7 +167,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
         _frame = (data.radar.length - 4).clamp(0, data.radar.isEmpty ? 0 : data.radar.length - 1);
       });
       _manageTimer();
-    } catch (_) {}
+    } catch (e, st) {
+      logError('cities', e, st);
+    }
   }
 
   void _manageTimer() {
@@ -228,7 +231,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
         _fieldBounds = b;
         _zoom = z;
       });
-    } catch (_) {}
+    } catch (e, st) {
+      logError('cities', e, st);
+    }
   }
 
   // Rebuild the field overlay from the marks already in hand (no re-fetch) — used
@@ -292,7 +297,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
       final br = await ref.read(weatherRepositoryProvider).getCurrentBrief(pt.latitude, pt.longitude);
       if (!mounted) return;
       setState(() => _tap = (pt: pt, brief: br));
-    } catch (_) {}
+    } catch (e, st) {
+      logError('cities', e, st);
+    }
   }
 
   void _select(City c) {

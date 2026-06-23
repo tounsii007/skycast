@@ -7,6 +7,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/flag.dart';
+import '../../../core/utils/log.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
@@ -168,7 +169,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       final part = base.sublist(i, math.min(i + chunk, base.length));
       try {
         briefs.addAll(await repo.getCurrentBriefs(part.map((d) => [d.lat, d.lon]).toList()));
-      } catch (_) {
+      } catch (e, st) {
+        logError('explore.briefs', e, st);
         briefs.addAll(List.filled(part.length, null));
       }
     }

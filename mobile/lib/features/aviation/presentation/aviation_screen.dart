@@ -4,8 +4,10 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/log.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/charts.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
@@ -42,7 +44,10 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
         isDay: fc?.current.isDay ?? true,
         child: async.when(
           loading: () => const SkeletonList(),
-          error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
+          error: (e, st) {
+            logError('aviation', e, st);
+            return ErrorRetry(onRetry: () => ref.invalidate(aviationProvider));
+          },
           data: (a) {
             final cat = a.category;
             final color = _catColors[cat];
