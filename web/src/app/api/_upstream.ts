@@ -16,7 +16,7 @@ import type { ErrorResponse } from "@/lib/api-types";
 // any commercial key. Unset ⇒ the Next server proxies Open-Meteo itself (the default
 // build, which contacts no backend). One switch flips every weather route, because
 // every route builds its upstream URL from this object.
-const BACKEND = (process.env.SKYCAST_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
+export const BACKEND = (process.env.SKYCAST_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
 export const OM = BACKEND
   ? {
       forecast: `${BACKEND}/api/v1/om/forecast`,
@@ -40,8 +40,10 @@ export const OM = BACKEND
       ensemble: "https://ensemble-api.open-meteo.com/v1/ensemble",
     };
 
-export const REVGEO = "https://api.bigdatacloud.net/data/reverse-geocode-client";
-export const RADAR = "https://api.rainviewer.com/public/weather-maps.json";
+// Reverse-geocode (BigDataCloud) + radar tile index (RainViewer) — also routed through
+// the backend passthrough when SKYCAST_BACKEND_ORIGIN is set, so no provider is hit directly.
+export const REVGEO = BACKEND ? `${BACKEND}/api/v1/ext/revgeo` : "https://api.bigdatacloud.net/data/reverse-geocode-client";
+export const RADAR = BACKEND ? `${BACKEND}/api/v1/ext/radar` : "https://api.rainviewer.com/public/weather-maps.json";
 export const ATLAS = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
 // Optional Open-Meteo commercial key (OPEN_METEO_API_KEY in .env.local). When set,

@@ -10,25 +10,31 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 /**
- * Generic same-shape passthrough to the keyless Open-Meteo host family. The SKYCAST
- * web app routes its weather-data fetches through here (instead of calling Open-Meteo
- * directly) so a browser — and the web server itself — never touches a weather
- * provider: all provider access, connection pooling, retry and circuit-breaking is
- * centralised in this backend. The returned body is the RAW upstream JSON (status +
- * payload forwarded verbatim), so the web app's existing mappers consume it unchanged.
+ * Generic same-shape passthrough to the keyless upstream providers the SKYCAST clients
+ * use. The web app (and mobile) route their data fetches through here instead of calling
+ * a provider directly, so no client — browser, web server or device — ever touches a
+ * weather/geocode provider: all provider access, the contact User-Agent, connection
+ * pooling, retry and circuit-breaking is centralised in this backend. The body is the
+ * RAW upstream JSON (status + payload forwarded verbatim), so each client's existing
+ * mapper consumes it unchanged.
  */
 @Slf4j
 @Service
-public class OpenMeteoProxyService {
+public class UpstreamProxyService {
 
-    /** The keyless Open-Meteo endpoints the web app builds its requests from (mirrors web `OM` in _upstream.ts). */
+    /** Keyless upstream endpoints the clients build requests from (mirrors web `OM`/`RADAR`/`REVGEO`/met.no). */
     public enum Host {
+        // Open-Meteo family
         FORECAST("https://api.open-meteo.com/v1/forecast"),
         AIR_QUALITY("https://air-quality-api.open-meteo.com/v1/air-quality"),
         MARINE("https://marine-api.open-meteo.com/v1/marine"),
         ARCHIVE("https://archive-api.open-meteo.com/v1/archive"),
         ENSEMBLE("https://ensemble-api.open-meteo.com/v1/ensemble"),
-        GEOCODING("https://geocoding-api.open-meteo.com/v1/search");
+        GEOCODING("https://geocoding-api.open-meteo.com/v1/search"),
+        // Other keyless providers
+        MET_NO("https://api.met.no/weatherapi/locationforecast/2.0/compact"),
+        RAINVIEWER("https://api.rainviewer.com/public/weather-maps.json"),
+        REVGEO("https://api.bigdatacloud.net/data/reverse-geocode-client");
 
         private final String base;
 
@@ -39,7 +45,7 @@ public class OpenMeteoProxyService {
 
     private final RestClient http;
 
-    public OpenMeteoProxyService(RestClient.Builder builder) {
+    public UpstreamProxyService(RestClient.Builder builder) {
         this.http = builder.build();
     }
 
@@ -60,7 +66,7 @@ public class OpenMeteoProxyService {
                     .onStatus(status -> true, (req, res) -> { /* forward all statuses; do not throw */ })
                     .toEntity(String.class);
         } catch (RestClientException e) {
-            throw new UpstreamException("open-meteo proxy failed: " + host);
+            throw new UpstreamException("upstream proxy failed: " + host);
         }
     }
 }

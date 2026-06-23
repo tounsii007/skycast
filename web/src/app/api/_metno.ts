@@ -19,8 +19,13 @@
 
 /* ----------------------------- upstream URL ----------------------------- */
 
-const METNO_BASE =
-  "https://api.met.no/weatherapi/locationforecast/2.0/compact";
+import { BACKEND } from "./_upstream";
+
+// Routed through the Java backend's passthrough when SKYCAST_BACKEND_ORIGIN is set
+// (the backend sends met.no's mandatory contact User-Agent), else hit met.no directly.
+const METNO_BASE = BACKEND
+  ? `${BACKEND}/api/v1/ext/met-no`
+  : "https://api.met.no/weatherapi/locationforecast/2.0/compact";
 
 // met.no asks every client to identify itself with a contact; the default fetch
 // User-Agent is rejected with 403. Set METNO_CONTACT (a URL or email) in
