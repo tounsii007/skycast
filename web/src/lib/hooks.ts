@@ -423,7 +423,7 @@ export function useSevere(lat: number, lon: number): SevereResult {
   return { ...state, retry };
 }
 
-export type ClimateResult = AsyncState<Climate> & { retry: () => void };
+export type ClimateResult = AsyncState<Climate> & { retry: () => void; refresh: () => void };
 
 /** Load the Historische Wetterdaten (climate) brief for a coordinate + reference
  *  year. Per-(coord+year) TTL cache (namespaced `climate:`), AbortController,
@@ -432,21 +432,28 @@ export type ClimateResult = AsyncState<Climate> & { retry: () => void };
 export function useClimate(lat: number, lon: number, refYear: number): ClimateResult {
   const [state, setState] = useState<AsyncState<Climate>>({ data: null, loading: true, error: null });
   const [nonce, setNonce] = useState(0);
+  // Set by refresh() — the next fetch appends &refresh=1 so the server recomputes
+  // the brief (fresh `computedAt`) instead of serving its warm cache. Consumed once.
+  const forceRef = useRef(false);
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `climate:${key}:${refYear}`;
 
   useEffect(() => {
     const ctrl = new AbortController();
-    const cached = memGet<Climate>(memKey);
-    if (cached) {
-      setState({ data: cached, loading: false, error: null });
-      return () => ctrl.abort();
+    const force = forceRef.current;
+    forceRef.current = false;
+    if (!force) {
+      const cached = memGet<Climate>(memKey);
+      if (cached) {
+        setState({ data: cached, loading: false, error: null });
+        return () => ctrl.abort();
+      }
     }
     setState((s) => ({ ...s, loading: true, error: null }));
     // Fetch the PRECOMPUTED brief — the server runs the 3 ERA5 pulls + buildClimate
     // and caches the result, so the client opens the view instantly. The payload
     // carries `computedAt` for the "calculated N minutes ago" freshness pill.
-    fetch(`/api/climate-brief?lat=${lat}&lon=${lon}&year=${refYear}`, { signal: ctrl.signal })
+    fetch(`/api/climate-brief?lat=${lat}&lon=${lon}&year=${refYear}${force ? "&refresh=1" : ""}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? (r.json() as Promise<Climate>) : Promise.reject(new Error(`climate_${r.status}`))))
       .then((data) => {
         memSet(memKey, data);
@@ -464,7 +471,12 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
     memCache.delete(memKey);
     setNonce((n) => n + 1);
   }, [memKey]);
-  return { ...state, retry };
+  const refresh = useCallback(() => {
+    forceRef.current = true;
+    memCache.delete(memKey);
+    setNonce((n) => n + 1);
+  }, [memKey]);
+  return { ...state, retry, refresh };
 }
 
 export type LongrangeResult = AsyncState<Longrange> & { retry: () => void };

@@ -16063,3 +16063,41 @@ for (const [loc, dict] of Object.entries(TRAVELSORT_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 // === TRAVELSORT_EXTRA:end ===
+
+// === CLIM_REFRESH_EXTRA:start ===
+const CLIM_REFRESH_EXTRA: Record<string, Dict> = {
+  en: { "clim.recompute": "Recompute" },
+  de: { "clim.recompute": "Neu berechnen" },
+  fr: { "clim.recompute": "Recalculer" },
+  es: { "clim.recompute": "Recalcular" },
+  it: { "clim.recompute": "Ricalcola" },
+  pt: { "clim.recompute": "Recalcular" },
+  nl: { "clim.recompute": "Herberekenen" },
+  pl: { "clim.recompute": "Przelicz ponownie" },
+  ru: { "clim.recompute": "Пересчитать" },
+  uk: { "clim.recompute": "Перерахувати" },
+  ro: { "clim.recompute": "Recalculează" },
+  el: { "clim.recompute": "Επανυπολογισμός" },
+  cs: { "clim.recompute": "Přepočítat" },
+  sk: { "clim.recompute": "Prepočítať" },
+  hu: { "clim.recompute": "Újraszámítás" },
+  sv: { "clim.recompute": "Räkna om" },
+  da: { "clim.recompute": "Genberegn" },
+  fi: { "clim.recompute": "Laske uudelleen" },
+  nb: { "clim.recompute": "Beregn på nytt" },
+  bg: { "clim.recompute": "Преизчисли" },
+  hr: { "clim.recompute": "Ponovno izračunaj" },
+  sl: { "clim.recompute": "Ponovno izračunaj" },
+  lt: { "clim.recompute": "Perskaičiuoti" },
+  lv: { "clim.recompute": "Pārrēķināt" },
+  et: { "clim.recompute": "Arvuta uuesti" },
+  ca: { "clim.recompute": "Recalcular" },
+  is: { "clim.recompute": "Endurreikna" },
+  tr: { "clim.recompute": "Yeniden hesapla" },
+  ar: { "clim.recompute": "إعادة الحساب" },
+  fa: { "clim.recompute": "محاسبهٔ مجدد" },
+};
+for (const [loc, dict] of Object.entries(CLIM_REFRESH_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+// === CLIM_REFRESH_EXTRA:end ===

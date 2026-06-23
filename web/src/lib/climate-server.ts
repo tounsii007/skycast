@@ -37,11 +37,14 @@ export async function getClimateBrief(
   lon: number,
   year: number,
   signal?: AbortSignal,
+  force = false,
 ): Promise<ClimateBrief> {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)},${year}`;
   const now = Date.now();
+  // `force` (user hit "recompute") skips the warm cache so the ERA5 pulls + maths
+  // run fresh and the served brief carries a new `computedAt`.
   const hit = cache.get(key);
-  if (hit && hit.expires > now) return hit.brief;
+  if (!force && hit && hit.expires > now) return hit.brief;
 
   const climate: Climate = await getClimate(lat, lon, year, signal, new Date(), origin);
   const brief: ClimateBrief = { ...climate, computedAt: new Date().toISOString() };

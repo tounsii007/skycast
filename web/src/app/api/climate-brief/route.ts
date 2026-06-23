@@ -20,13 +20,17 @@ export async function GET(req: Request): Promise<Response> {
   const maxYear = new Date().getUTCFullYear() + 1;
   if (!Number.isInteger(year) || year < 1950 || year > maxYear) return jsonError("bad_year", 400);
 
+  // `refresh=1` (user pressed "recompute") bypasses the warm cache and is served
+  // no-store so neither the browser nor a CDN hands back a stale copy.
+  const force = url.searchParams.get("refresh") === "1";
+
   try {
-    const brief = await getClimateBrief(url.origin, lat, lon, year, req.signal);
+    const brief = await getClimateBrief(url.origin, lat, lon, year, req.signal, force);
     return Response.json(brief, {
       // Short browser cache + a longer shared/CDN cache; serve stale for a day
       // while a background revalidation recomputes. `computedAt` inside the body
       // marks when the served brief was actually calculated.
-      headers: { "Cache-Control": "public, max-age=120, s-maxage=1800, stale-while-revalidate=86400" },
+      headers: { "Cache-Control": force ? "no-store" : "public, max-age=120, s-maxage=1800, stale-while-revalidate=86400" },
     });
   } catch (e) {
     if (req.signal.aborted) return jsonError("aborted", 499);

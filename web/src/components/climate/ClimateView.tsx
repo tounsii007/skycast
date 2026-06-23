@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp, Moon, CloudSnow, ArrowUpDown, Clock } from "lucide-react";
+import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp, Moon, CloudSnow, ArrowUpDown, Clock, RefreshCw } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
@@ -83,7 +83,7 @@ export function ClimateView() {
   const { t, tag } = useLocale();
   const years = useMemo(() => recentYears(), []);
   const [refYear, setRefYear] = useState(() => years[0]);
-  const { data: c, loading, error, retry } = useClimate(place.latitude, place.longitude, refYear);
+  const { data: c, loading, error, retry, refresh } = useClimate(place.latitude, place.longitude, refYear);
 
   // Localized month labels: SHORT (e.g. "Jan", "Mär") for the dense 12-column
   // axes, and LONG (e.g. "Januar") for the hover tooltips — both via Intl so
@@ -105,6 +105,19 @@ export function ClimateView() {
           {c && c.refYear === years[0] && c.refYearDays > 0 && c.refYearDays < 360 ? ` · ${t("clim.ytd").replace("{n}", fmtNum(c.refYearDays, tag))}` : ""}
         </span>
         {c?.computedAt && <Freshness iso={c.computedAt} t={t} tag={tag} />}
+        {c?.computedAt && (
+          <button
+            type="button"
+            onClick={refresh}
+            disabled={loading}
+            aria-label={t("clim.recompute")}
+            title={t("clim.recompute")}
+            className="inline-flex items-center gap-1.5 rounded-xl inset-surface px-2.5 py-1.5 text-[11px] font-medium text-ink-dim transition hover:text-ink disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+          >
+            <RefreshCw className={`size-3 shrink-0 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+            <span className="hidden sm:inline">{t("clim.recompute")}</span>
+          </button>
+        )}
       </div>
       <Segmented
         ariaLabel={t("clim.refYear")}
