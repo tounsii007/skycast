@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/charts.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
@@ -45,10 +46,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         isDay: fc?.current.isDay ?? true,
         child: async.when(
           loading: () => const SkeletonList(),
-          error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: TextStyle(color: AppColors.inkDim))),
+          error: (_, _) => ErrorRetry(onRetry: () => ref.invalidate(historyProvider(_days))),
           data: (h) {
             if (h.days.isEmpty) {
-              return Center(child: Text(l.t('hist.noData'), style: TextStyle(color: AppColors.inkDim)));
+              return ErrorRetry(message: l.t('hist.noData'), icon: Icons.history_rounded);
             }
             final t = h.trends;
             return ListView(

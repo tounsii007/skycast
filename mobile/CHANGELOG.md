@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.5
+- History: error and empty states now use the modern, animated ErrorRetry
+  (actionable retry on error; a clear empty state for no-data) instead of bare
+  centred text. Verified with a web build.
+
 ## 1.4.4
 - Analytics: summary rows slide/fade in (staggered) and the chart is isolated in
   a RepaintBoundary so tab switches don't repaint the whole screen.
