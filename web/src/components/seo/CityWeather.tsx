@@ -8,6 +8,7 @@ import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { compass, aqiBand } from "@/lib/units";
 import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -290,6 +291,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           ))}
         </div>
       </section>
+    <FaqList faqs={faqs} lang={lang} />
     </div>
   );
 }

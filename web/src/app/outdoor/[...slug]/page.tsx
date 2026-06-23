@@ -7,6 +7,7 @@ import { ACTIVITIES, ACTIVITY_META, activityScore, activityBand } from "@/lib/se
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 
 export const revalidate = 1800;
@@ -130,6 +131,7 @@ export default async function OutdoorPage({ params }: Props) {
       </section>
 
       <p className="text-[11px] text-ink-dim">Scores blend the ideal temperature for each activity with rain probability, wind and cloud cover. 100 = perfect conditions.</p>
+    <FaqList faqs={faqs} />
     </div>
   );
 }

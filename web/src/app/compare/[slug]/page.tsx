@@ -10,6 +10,7 @@ import type { CurrentBrief } from "@/lib/open-meteo";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 
 export const revalidate = 1800;
 
@@ -125,12 +126,11 @@ export default async function ComparePage({ params }: Props) {
     : `${a.name} and ${b.name} are nearly tied today (${sa}/100 vs ${sb}/100).`;
   const summary = `Comparing the weather in ${a.name}, ${countryName(a.countryCode)} and ${b.name}, ${countryName(b.countryCode)} right now. ${verdict}`;
 
-  const ld = jsonLdScript([
-    faqLd([
-      { q: `Is the weather better in ${a.name} or ${b.name}?`, a: verdict },
-      { q: `What is the temperature in ${a.name} vs ${b.name}?`, a: `${a.name}: ${round(ba.temperature)}°C. ${b.name}: ${round(bb.temperature)}°C.` },
-    ]),
-  ]);
+  const faqs = [
+    { q: `Is the weather better in ${a.name} or ${b.name}?`, a: verdict },
+    { q: `What is the temperature in ${a.name} vs ${b.name}?`, a: `${a.name}: ${round(ba.temperature)}°C. ${b.name}: ${round(bb.temperature)}°C.` },
+  ];
+  const ld = jsonLdScript([faqLd(faqs)]);
 
   const head = (city: City, score: number, isWinner: boolean) => (
     <div className={`flex-1 rounded-2xl p-4 text-center ${isWinner ? "ring-1 ring-white/20" : ""}`} style={{ background: isWinner ? `${scoreColorOf(score)}14` : undefined }}>
@@ -177,6 +177,7 @@ export default async function ComparePage({ params }: Props) {
         </table>
       </section>
       <p className="text-[11px] text-ink-dim">Green marks the more favourable value (less rain, lighter wind). The score blends comfortable temperature, low rain chance and clear skies.</p>
+    <FaqList faqs={faqs} />
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
 export const revalidate = 3600;
@@ -113,6 +114,7 @@ export default async function SkiPage({ params }: Props) {
         </div>
         <p className="mt-3 text-[11px] text-ink-dim">Lift status varies by operator and date — check the resort&rsquo;s own report for open lifts and pistes.</p>
       </section>
+    <FaqList faqs={faqs} />
     </div>
   );
 }

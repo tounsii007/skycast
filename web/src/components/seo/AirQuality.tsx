@@ -6,6 +6,7 @@ import { countryName, cityPath } from "@/lib/seo/locations";
 import { getAirQualityDirect } from "@/lib/forecast-server";
 import { aqiBand } from "@/lib/units";
 import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -99,6 +100,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
           <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.pollenForecast")}</Link>
         </div>
       </section>
+    <FaqList faqs={faqs} lang={lang} />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { getClimateBrief } from "@/lib/climate-server";
 import { SITE_URL } from "@/lib/site";
 import { ACCENTS } from "@/lib/colors";
 import { faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
 // Climate normals change slowly — long ISR. Pure on-demand (the climate brief is
@@ -117,6 +118,7 @@ export default async function BestTimeToVisitPage({ params }: Props) {
         </div>
         <p className="mt-3 text-[11px] text-ink-dim">Green months are the most comfortable to visit (mild temperatures and lower rainfall). Based on the {clim.baseline} climate normals.</p>
       </section>
+    <FaqList faqs={faqs} />
     </div>
   );
 }

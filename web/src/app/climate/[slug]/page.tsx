@@ -8,6 +8,7 @@ import { tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
 export const revalidate = 86400;
@@ -140,6 +141,7 @@ export default async function ClimateCityPage({ params }: Props) {
           <Link href={`/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Best time to visit</Link>
         </div>
       </section>
+    <FaqList faqs={faqs} />
     </div>
   );
 }
