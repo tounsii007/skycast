@@ -7,7 +7,8 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, countrySlug, cityPath, citySlug, nearbyCities } from "@/lib/seo/locations";
 import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { compass, aqiBand } from "@/lib/units";
+import { compass, aqiBand, fmtZoned, clockMinutes } from "@/lib/units";
+import { STRINGS } from "@/lib/i18n-strings";
 import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
@@ -15,7 +16,7 @@ import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, levelLabel, LEVEL_COLORS, type FactMetric } from "@/lib/seo/fact-levels";
-import { Wind } from "lucide-react";
+import { Sunrise, Sunset, Wind } from "lucide-react";
 import type { ForecastVariant } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
 
@@ -232,6 +233,38 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           })}
         </dl>
       </section>
+
+      {today?.sunrise && today?.sunset && (() => {
+        const sStr = (k: string) => STRINGS[lang]?.[k] ?? STRINGS.en?.[k] ?? k;
+        const fmtT = (iso: string) => fmtZoned(iso, bcp, { hour: "2-digit", minute: "2-digit", hour12: false }, fc.timezone) || "—";
+        const rise = clockMinutes(today.sunrise);
+        const set = clockMinutes(today.sunset);
+        const dayMin = rise != null && set != null && set > rise ? set - rise : null;
+        return (
+          <section className="rounded-3xl glass p-5" aria-label={`${sStr("m.sunrise")} / ${sStr("m.sunset")}`}>
+            <div className="flex items-center justify-around gap-3 text-center">
+              <div className="flex items-center gap-2.5">
+                <Sunrise className="size-6 shrink-0 text-warn" aria-hidden="true" />
+                <div className="text-start">
+                  <div className="tnum text-sm font-medium text-ink">{fmtT(today.sunrise)}</div>
+                  <div className="text-xs text-ink-dim">{sStr("m.sunrise")}</div>
+                </div>
+              </div>
+              <div>
+                <div className="tnum text-sm font-medium text-ink-soft">{dayMin != null ? `${Math.floor(dayMin / 60)}h ${dayMin % 60}m` : "—"}</div>
+                <div className="text-xs text-ink-dim">{sStr("m.daylight")}</div>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <div className="text-end">
+                  <div className="tnum text-sm font-medium text-ink">{fmtT(today.sunset)}</div>
+                  <div className="text-xs text-ink-dim">{sStr("m.sunset")}</div>
+                </div>
+                <Sunset className="size-6 shrink-0 text-hot" aria-hidden="true" />
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {hours.length >= 6 && (
         <section className="rounded-3xl glass p-5" aria-label="Hourly forecast">
