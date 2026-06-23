@@ -47,6 +47,7 @@ function seoPaths(): string[] {
   for (const p of cities) out.push(p.replace("/weather/", "/air-quality/"));
   for (const p of cities) out.push(p.replace("/weather/", "/pollen/"));
   for (const p of cities) out.push(p.replace("/weather/", "/outdoor/")); // activity scores
+  for (const p of cities) out.push(p.replace("/weather/", "/faq/")); // auto FAQ pages
   // Global activity rankings.
   for (const a of ["hiking", "running", "cycling", "camping", "grilling"]) out.push(`/best-weather-for-${a}`);
   for (const s of skiSlugs()) out.push(`/ski/${s}`); // ski resorts

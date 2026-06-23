@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
+import { getForecastDirect } from "@/lib/forecast-server";
+import { generateCityFaqs } from "@/lib/seo/faq-gen";
+import { SITE_URL } from "@/lib/site";
+import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { FaqAccordion } from "@/components/seo/FaqAccordion";
+
+export const revalidate = 1800;
+
+interface Props {
+  params: Promise<{ slug: string[] }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const r = resolveCityLoose(slug);
+  if (!r) return { title: "Weather FAQ — location not found | SKYCAST" };
+  const country = countryName(r.city.countryCode);
+  const title = `${r.city.name} Weather FAQ — Your Questions Answered | SKYCAST`;
+  const description = `Common weather questions for ${r.city.name}, ${country}, answered from the live forecast: today's weather, will it rain, what to wear, the UV index and forecast accuracy.`;
+  const path = cityPath(r.city).replace("/weather/", "/faq/");
+  const canonical = `${SITE_URL}${path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function FaqPage({ params }: Props) {
+  const { slug } = await params;
+  const r = resolveCityLoose(slug);
+  if (!r) notFound();
+  const { city } = r;
+  const country = countryName(city.countryCode);
+
+  let fc: Awaited<ReturnType<typeof getForecastDirect>> | null = null;
+  try {
+    fc = await getForecastDirect(city.lat, city.lon);
+  } catch {
+    fc = null;
+  }
+
+  if (!fc) {
+    return (
+      <div className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{city.name} Weather FAQ</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">Live data is temporarily unavailable. Please refresh in a moment.</p>
+      </div>
+    );
+  }
+
+  const faqs = generateCityFaqs(city.name, country, fc);
+  const ld = jsonLdScript([placeLd(city), faqLd(faqs)]);
+
+  return (
+    <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href="/" className="transition hover:text-ink">Home</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={cityPath(city)} className="transition hover:text-ink">{city.name}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">FAQ</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{city.name} Weather — Frequently Asked Questions</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">Live answers to the most common weather questions for {city.name}, {country} — updated from the current forecast.</p>
+      </header>
+
+      <FaqAccordion items={faqs} />
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather forecast</Link>
+          <Link href={cityPath(city).replace("/weather/", "/outdoor/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Outdoor score</Link>
+        </div>
+      </section>
+    </div>
+  );
+}
