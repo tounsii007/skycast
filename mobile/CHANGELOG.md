@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.3
+- Accessibility: tappable glass cards are now announced as buttons (optional
+  labels), the AQI/UV gauges expose a combined screen-reader value
+  (e.g. "Air quality 42, Good") with their decorative paint hidden from AT, and
+  bottom-nav items are proper selected/labelled buttons (incl. the icon-only
+  centre item).
+
 ## 1.3.2
 - Security hardening: release signing now reads an untracked `key.properties`
   (no more debug-signed releases); R8 minify + resource shrinking enabled with

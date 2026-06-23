@@ -11,6 +11,11 @@ class GlassCard extends StatelessWidget {
   final Color? borderColor;
   final VoidCallback? onTap;
 
+  /// Accessibility label. On a tappable card it names the button for screen
+  /// readers; on a static card it adds a grouping label. Optional — content
+  /// text is still read either way.
+  final String? semanticLabel;
+
   const GlassCard({
     super.key,
     required this.child,
@@ -19,6 +24,7 @@ class GlassCard extends StatelessWidget {
     this.radius = 26,
     this.borderColor,
     this.onTap,
+    this.semanticLabel,
   });
 
   @override
@@ -51,10 +57,16 @@ class GlassCard extends StatelessWidget {
         ),
       ),
     );
-    if (onTap == null) return card;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(borderRadius: br, onTap: onTap, child: card),
+    if (onTap == null) {
+      return semanticLabel == null ? card : Semantics(label: semanticLabel, child: card);
+    }
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(borderRadius: br, onTap: onTap, child: card),
+      ),
     );
   }
 }

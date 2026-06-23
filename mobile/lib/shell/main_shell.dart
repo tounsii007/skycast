@@ -91,7 +91,12 @@ class _GlassNavBar extends ConsumerWidget {
                 final active = index == i;
                 final isCenter = i == 2;
                 return Expanded(
-                  child: GestureDetector(
+                  child: Semantics(
+                    button: true,
+                    selected: active,
+                    label: context.l10n.t(item.label),
+                    excludeSemantics: true,
+                    child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () {
                       HapticFeedback.selectionClick();
@@ -107,6 +112,7 @@ class _GlassNavBar extends ConsumerWidget {
                               Text(context.l10n.t(item.label), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: active ? AppColors.primary : AppColors.inkDim)),
                             ],
                           ),
+                    ),
                   ),
                 );
               }),

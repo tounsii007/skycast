@@ -12,6 +12,10 @@ class ArcGauge extends StatelessWidget {
   final String label;
   final String? sublabel;
 
+  /// Screen-reader label (e.g. "Air quality 42, Good"). When set, the gauge is
+  /// announced as one node and its decorative painter/number are hidden from AT.
+  final String? semanticLabel;
+
   const ArcGauge({
     super.key,
     required this.value,
@@ -19,13 +23,19 @@ class ArcGauge extends StatelessWidget {
     required this.color,
     required this.label,
     this.sublabel,
+    this.semanticLabel,
     this.size = 130,
     this.thickness = 10,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Semantics(
+      label: semanticLabel,
+      container: semanticLabel != null,
+      child: ExcludeSemantics(
+        excluding: semanticLabel != null,
+        child: SizedBox(
       width: size,
       height: size,
       child: TweenAnimationBuilder<double>(
@@ -47,6 +57,8 @@ class ArcGauge extends StatelessWidget {
               ],
             ),
           ),
+        ),
+      ),
         ),
       ),
     );

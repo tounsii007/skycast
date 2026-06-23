@@ -37,6 +37,9 @@ class AqiUvRow extends StatelessWidget {
                 color: aqiB?.color ?? AppColors.inkDim,
                 label: aqiVal?.round().toString() ?? '—',
                 sublabel: aqiVal == null ? '…' : localizedAqiBand(aqiVal, lang),
+                semanticLabel: aqiVal == null
+                    ? context.l10n.t('sec.airQuality')
+                    : '${context.l10n.t('sec.airQuality')} ${aqiVal.round()}, ${localizedAqiBand(aqiVal, lang)}',
               ),
             ]),
           ),
@@ -47,7 +50,8 @@ class AqiUvRow extends StatelessWidget {
             child: Column(children: [
               Align(alignment: AlignmentDirectional.centerStart, child: SectionLabel(context.l10n.t('sec.uv'))),
               const SizedBox(height: 8),
-              ArcGauge(value: uv, max: 12, color: uvB.color, label: uv.round().toString(), sublabel: localizedUvBand(uv, lang)),
+              ArcGauge(value: uv, max: 12, color: uvB.color, label: uv.round().toString(), sublabel: localizedUvBand(uv, lang),
+                  semanticLabel: '${context.l10n.t('sec.uv')} ${uv.round()}, ${localizedUvBand(uv, lang)}'),
             ]),
           ),
         ),
