@@ -45,6 +45,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    // The pair space is combinatorial/unbounded; only the curated showcase pairs are
+    // indexable (the rest are noindex,follow — reachable + crawlable, not a doorway).
+    robots: PAIRS.includes(slug) ? undefined : { index: false, follow: true },
     alternates: { canonical },
     openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
     twitter: { card: "summary_large_image", title, description },

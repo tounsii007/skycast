@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
+import { seoRobots } from "@/lib/seo/robots";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang } from "@/lib/seo/i18n-seo";
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = cityPath(r.city).replace("/weather/", "/air-quality/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   return {
+    robots: seoRobots(r.city.pop),
     title,
     description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
