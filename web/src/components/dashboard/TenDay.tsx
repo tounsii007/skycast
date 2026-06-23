@@ -11,6 +11,7 @@ import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { Tip } from "@/components/ui/chart-tooltip";
 
 export function TenDay() {
   const { forecast, loading } = useForecastData();
@@ -82,7 +83,6 @@ export function TenDay() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: Math.min(i * 0.03, 0.24), duration: 0.25 }}
                 className="grid w-full grid-cols-[58px_28px_42px_1fr_auto] items-center gap-3 rounded-xl py-2.5 text-start transition hover:bg-white/[0.03]"
-                title={localizedCondition(d.weatherCode, code)}
               >
                 <div>
                   <div className={`text-sm font-medium ${isToday ? "text-brand" : "text-ink"}`}>{name}</div>
@@ -90,7 +90,11 @@ export function TenDay() {
                     {fmtZoned(d.date, tag, { month: "short", day: "numeric" }, forecast.timezone)}
                   </div>
                 </div>
-                <AnimatedWeatherIcon code={d.weatherCode} isDay label={localizedCondition(d.weatherCode, code)} className="size-6" />
+                {/* Condition surfaced on hover via the modern styled Tip (replaces
+                    the bare native title=); the icon keeps its own a11y label. */}
+                <Tip label={localizedCondition(d.weatherCode, code)}>
+                  <AnimatedWeatherIcon code={d.weatherCode} isDay label={localizedCondition(d.weatherCode, code)} className="size-6" />
+                </Tip>
                 {/* Precip probability — ALWAYS shown so the column is consistent
                     (an empty cell read as a bug). Dimmed when low/zero, brand-
                     coloured once it's worth noticing. */}

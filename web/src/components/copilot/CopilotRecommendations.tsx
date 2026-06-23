@@ -125,7 +125,6 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
                         opacity: h.isDay ? 1 : 0.4,
                         boxShadow: inBest ? "0 0 0 1.5px rgba(255,255,255,0.7)" : undefined,
                       }}
-                      title={`${h.score}`}
                     />
                     <span className="h-3 text-[9px] tnum text-ink-dim">
                       {i % 3 === 0 ? fmtH(h.time) : ""}
