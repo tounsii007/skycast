@@ -1,4 +1,6 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../core/l10n/app_localizations.dart';
@@ -14,6 +16,7 @@ import '../../severe/domain/alerts.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
+import '../../cities/data/world_cities.dart';
 import 'widgets/current_hero.dart';
 import 'widgets/forecast_sections.dart';
 import 'widgets/insight_cards.dart';
@@ -86,6 +89,7 @@ class HomeScreen extends ConsumerWidget {
                           DailyForecast(forecast: f, units: units),
                           const SizedBox(height: 14),
                           const _Favorites(),
+                          const _NearbyCities(),
                         ],
                       ),
                     );
@@ -208,6 +212,110 @@ class _Favorites extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// "Cities nearby" strip — tappable chips for cities within [_radiusKm] that
+/// switch the live location (mirrors the web dashboard). Reads the shared
+/// world-cities asset lazily via [worldCitiesProvider]; renders nothing until
+/// it's loaded, so it never blocks the home first paint.
+class _NearbyCities extends ConsumerWidget {
+  const _NearbyCities();
+
+  static const _radiusKm = 70.0;
+  static const _max = 12;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final place = ref.watch(selectedPlaceProvider);
+    final cities = ref.watch(worldCitiesProvider).asData?.value;
+    if (cities == null) return const SizedBox.shrink();
+
+    final near = _nearby(cities, place.latitude, place.longitude);
+    if (near.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: GlassCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SectionLabel(context.l10n.t('sec.nearbyCities')),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final c in near)
+                  _NearbyChip(
+                    label: c.name,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      ref.read(selectedPlaceProvider.notifier).select(GeoPlace(
+                            id: (c.lat * 1000 + c.lon).round(),
+                            name: c.name,
+                            latitude: c.lat,
+                            longitude: c.lon,
+                            country: '',
+                            countryCode: c.cc,
+                            timezone: 'auto',
+                          ));
+                    },
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Closest [_max] cities within [_radiusKm] (excluding the current spot).
+  List<City> _nearby(List<City> all, double lat, double lon) {
+    final hits = <({City city, double km})>[];
+    for (final c in all) {
+      final km = _haversineKm(lat, lon, c.lat, c.lon);
+      if (km > 0.5 && km <= _radiusKm) hits.add((city: c, km: km));
+    }
+    hits.sort((a, b) => a.km.compareTo(b.km));
+    return [for (final h in hits.take(_max)) h.city];
+  }
+}
+
+class _NearbyChip extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+  const _NearbyChip({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            decoration: BoxDecoration(
+              color: AppColors.surfaceHi,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Icons.place_outlined, size: 13, color: AppColors.inkDim),
+              const SizedBox(width: 5),
+              Text(label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AppColors.inkSoft)),
+            ]),
+          ),
+        ),
+      );
+}
+
+double _haversineKm(double lat1, double lon1, double lat2, double lon2) {
+  const r = 6371.0;
+  final dLat = (lat2 - lat1) * math.pi / 180;
+  final dLon = (lon2 - lon1) * math.pi / 180;
+  final a = math.sin(dLat / 2) * math.sin(dLat / 2) +
+      math.cos(lat1 * math.pi / 180) * math.cos(lat2 * math.pi / 180) * math.sin(dLon / 2) * math.sin(dLon / 2);
+  return r * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
 }
 
 class _OfflineBanner extends StatelessWidget {

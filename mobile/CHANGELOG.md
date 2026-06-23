@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+- "Cities nearby" strip on the home overview (web parity): tappable chips for
+  the closest cities (≤70 km) that switch the live location. Reads the shared
+  world-cities asset lazily so it never blocks first paint; `sec.nearbyCities`
+  localized across all 30 locales. Modern Dart: records + collection-for.
+
 ## 1.3.7
 - Modernization: the ArcGauge (AQI/UV, Pro fire/fog) now has a glowing dot at
   its arc's leading tip — a modern progress accent.
