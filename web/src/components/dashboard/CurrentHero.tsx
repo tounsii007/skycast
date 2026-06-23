@@ -116,7 +116,7 @@ export function CurrentHero() {
   const hasVis = Number.isFinite(visKm) && visKm > 0;
   // Each chip carries a low/normal/high/very-high band so its value is colour-coded
   // + status-tagged, matching the SEO city pages (uv keeps its own descriptive band).
-  const chips: Array<{ icon: typeof Wind; label: string; value: string; subs?: string[]; valueColor?: string; iconColor?: string; level?: FactLevel }> = [
+  const chips: Array<{ icon: typeof Wind; label: string; value: string; subs?: string[]; level?: FactLevel; tone?: { label: string; color: string } }> = [
     { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, subs: windSubs, level: factLevel("wind", c.windSpeed) },
     { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, level: factLevel("humidity", c.humidity) },
     { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), level: factLevel("temp", dew) },
@@ -128,7 +128,7 @@ export function CurrentHero() {
       level: hasVis ? factLevel("visibility", visKm) : undefined,
     },
     { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, level: factLevel("cloud", c.cloudCover) },
-    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), subs: [uv.label], valueColor: uv.color, iconColor: uv.color },
+    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), tone: { label: uv.label, color: uv.color } },
   ];
 
   return (
@@ -250,7 +250,12 @@ export function CurrentHero() {
           initial={reduce ? false : "hidden"}
           animate="show"
         >
-          {chips.map((chip) => (
+          {chips.map((chip) => {
+            // Unified status tone — from the metric's level band, or the chip's own
+            // descriptive band (UV). Drives BOTH the value colour and the pill so every
+            // tile renders identically per status.
+            const tone = chip.tone ?? (chip.level != null ? { label: levelLabel(code, chip.level), color: LEVEL_COLORS[chip.level] } : null);
+            return (
             <motion.div
               key={chip.label}
               variants={reduce ? undefined : TILE_V}
@@ -263,30 +268,23 @@ export function CurrentHero() {
                 {chip.label}
               </div>
               <div className="mt-1.5 flex items-center gap-2">
-                <span
-                  className={`grid size-7 shrink-0 place-items-center rounded-xl ${chip.iconColor ? "" : "bg-brand/10"}`}
-                  style={chip.iconColor ? { background: `color-mix(in oklab, ${chip.iconColor} 16%, transparent)` } : undefined}
-                >
-                  <chip.icon
-                    className={`size-4 ${chip.iconColor ? "" : "text-brand"}`}
-                    style={chip.iconColor ? { color: chip.iconColor } : undefined}
-                    strokeWidth={1.75}
-                  />
+                <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-brand/10">
+                  <chip.icon className="size-4 text-brand" strokeWidth={1.75} />
                 </span>
                 <span
-                  className={`tnum truncate text-sm font-semibold ${chip.valueColor || chip.level != null ? "" : "text-ink"}`}
-                  style={{ color: chip.valueColor ?? (chip.level != null ? LEVEL_COLORS[chip.level] : undefined) }}
+                  className={`tnum truncate text-sm font-semibold ${tone ? "" : "text-ink"}`}
+                  style={{ color: tone?.color }}
                 >
                   {chip.value}
                 </span>
               </div>
-              {chip.level != null && !chip.valueColor && (
+              {tone && (
                 <span
                   className="mt-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold"
-                  style={{ background: `${LEVEL_COLORS[chip.level]}1f`, color: LEVEL_COLORS[chip.level] }}
+                  style={{ background: `${tone.color}1f`, color: tone.color }}
                 >
-                  <span className="size-1 rounded-full" style={{ background: LEVEL_COLORS[chip.level] }} aria-hidden="true" />
-                  {levelLabel(code, chip.level)}
+                  <span className="size-1 rounded-full" style={{ background: tone.color }} aria-hidden="true" />
+                  {tone.label}
                 </span>
               )}
               {chip.subs?.map((s, i) => (
@@ -295,7 +293,8 @@ export function CurrentHero() {
                 </div>
               ))}
             </motion.div>
-          ))}
+            );
+          })}
         </motion.div>
       </div>
     </GlassCard>

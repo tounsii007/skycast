@@ -557,7 +557,7 @@ export function TravelExplorer() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: Math.min(i * 0.03, 0.3) }}
                   onPointerMove={onCardMove}
-                  className="group relative overflow-hidden rounded-3xl glass transition-[box-shadow,border-color] duration-300"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl glass transition-[box-shadow,border-color] duration-300"
                 >
                   <CardEdge variant="spotlight" color={sl.color} />
                   <button
@@ -566,7 +566,7 @@ export function TravelExplorer() {
                       setPlace(gp);
                       router.push("/");
                     }}
-                    className="block w-full cursor-pointer p-5 text-start"
+                    className="flex w-full flex-1 cursor-pointer flex-col p-5 text-start"
                   >
                   {/* pe-8 reserves the top-right corner for the absolute favourite
                       star so the name/badges never slide under it. */}
@@ -631,7 +631,10 @@ export function TravelExplorer() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-end justify-between">
+                  {/* The temp + score + footer block is pinned to the card bottom (mt-auto)
+                      so it aligns across every card regardless of how tall the header grew
+                      (Top-pick / Warning badges, or a wrapped 2-line city name). */}
+                  <div className="mt-auto flex items-end justify-between pt-4">
                     <div>
                       <div className="flex items-center gap-2">
                         <AnimatedWeatherIcon code={r.brief.weatherCode} isDay={r.brief.isDay} temp={r.brief.temperature} windSpeed={r.brief.windSpeed} label={localizedCondition(r.brief.weatherCode, code)} className="size-10" />
