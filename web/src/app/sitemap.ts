@@ -35,6 +35,7 @@ const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/severe", priority: 0.6 },
   { path: "/longrange", priority: 0.6 },
   { path: "/about", priority: 0.5 },
+  { path: "/countries", priority: 0.6 },
 ];
 
 // Memoized so generateSitemaps() + each sitemap(id) call don't rebuild the ~66 k

@@ -337,6 +337,21 @@ export function citiesInRegion(countryCode: string, regionSlug: string, n: numbe
     .slice(0, n);
 }
 
+/** The admin1 regions of a country that have ≥1 city, for the country-hub region tier
+ *  (so region pages aren't reachable only via a single city's breadcrumb). */
+export function regionsOf(countryCode: string, n = 24): Array<{ slug: string; name: string }> {
+  build();
+  const cs = countrySlug(countryCode);
+  const out: Array<{ slug: string; name: string }> = [];
+  for (const key of regionsWithCities!) {
+    if (key.startsWith(`${cs}/`)) {
+      const slug = key.slice(cs.length + 1);
+      out.push({ slug, name: REGION_NAMES[key] ?? slug });
+    }
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name)).slice(0, n);
+}
+
 /** Every region-hub path (regions with ≥1 city) — for the sitemap + SSG. */
 export function allRegionPaths(): string[] {
   build();
@@ -348,6 +363,19 @@ export function allCountrySlugs(): string[] {
   const set = new Set<string>();
   for (const c of WORLD_CITIES) set.add(countrySlug(c.countryCode));
   return [...set];
+}
+
+/** Every country present in the dataset as { slug, name }, name-sorted — for the
+ *  /countries index hub that flattens the ~200-country long tail. */
+export function allCountries(): Array<{ slug: string; name: string }> {
+  const seen = new Set<string>();
+  const out: Array<{ slug: string; name: string }> = [];
+  for (const c of WORLD_CITIES) {
+    if (seen.has(c.countryCode)) continue;
+    seen.add(c.countryCode);
+    out.push({ slug: countrySlug(c.countryCode), name: countryName(c.countryCode) });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /** Every DISTINCT canonical city path (deduped by slug) — drives the sitemap. */

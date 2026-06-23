@@ -47,6 +47,17 @@ export function airportCount(): number {
   return byIata!.size;
 }
 
+/** Up to n airports in a country (major HUBS first), for the country-hub airport tier —
+ *  gives the airport family real inbound HTML links instead of being sitemap-only. */
+export function airportsOf(countryCode: string, n = 6): Airport[] {
+  build();
+  const hubSet = new Set(HUBS);
+  return [...byIata!.values()]
+    .filter((a) => a.countryCode === countryCode)
+    .sort((a, b) => (hubSet.has(b.iata.toLowerCase()) ? 1 : 0) - (hubSet.has(a.iata.toLowerCase()) ? 1 : 0))
+    .slice(0, n);
+}
+
 /** Curated major hubs to pre-render (SSG) — the dataset carries no traffic
  *  figures, so a hand-picked hub list stands in for "busiest". */
 const HUBS = [

@@ -2,7 +2,8 @@
 // /<lang>/country/<slug>. A navigational hub (city list + localized lead), so it
 // needs no live fetch. Server component.
 import Link from "next/link";
-import { countryName, countrySlug, topCitiesOf, cityPath } from "@/lib/seo/locations";
+import { countryName, countrySlug, topCitiesOf, cityPath, regionsOf } from "@/lib/seo/locations";
+import { airportsOf, airportPath } from "@/lib/seo/airports";
 import { countryBreadcrumbLd, countryLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
@@ -11,6 +12,8 @@ export function Country({ countryCode, lang }: { countryCode: string; lang: Page
   const country = countryName(countryCode);
   const cs = countrySlug(countryCode);
   const cities = topCitiesOf(countryCode, 60);
+  const regions = regionsOf(countryCode, 24);
+  const airports = airportsOf(countryCode, 6); // EN-only family; shown on the EN hub
   const prefix = lang === "en" ? "" : `/${lang}`;
   const ld = jsonLdScript([countryBreadcrumbLd(countryCode, prefix), countryLd(countryCode, prefix)]);
 
@@ -50,6 +53,36 @@ export function Country({ countryCode, lang }: { countryCode: string; lang: Page
           ))}
         </div>
       </section>
+
+      {/* Region tier — so admin1 region hubs aren't reachable only via a single city's
+          breadcrumb. Localized (the region hub has a /<lang>/ variant). */}
+      {regions.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label="Regions">
+          <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.regions", { country })}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {regions.map((r) => (
+              <Link key={r.slug} href={`${prefix}/weather/${cs}/${r.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {r.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Airport tier — EN-only family, so emitted on the EN hub (gives the airport
+          pages a real inbound HTML link instead of being sitemap-only). */}
+      {lang === "en" && airports.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label="Airports">
+          <h2 className="text-sm font-semibold text-ink">Airports in {country}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {airports.map((a) => (
+              <Link key={a.iata} href={airportPath(a)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {a.name} ({a.iata})
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
