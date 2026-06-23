@@ -11,6 +11,7 @@
 import { type City } from "@/lib/world-cities";
 import { WORLD_PLACES as WORLD_CITIES } from "@/lib/seo/world-places";
 import { PLACE_ALIASES } from "@/lib/seo/world-place-aliases";
+import { REGION_NAMES } from "@/lib/seo/world-regions";
 
 const enRegion: Intl.DisplayNames | null = (() => {
   try {
@@ -63,14 +64,19 @@ let countryBySlug: Map<string, string> | null = null;
 // → koln); and a bare aliasSlug → most-populous {countrySlug, citySlug} worldwide.
 let aliasBySlug: Map<string, string> | null = null;
 let cityAlias: Map<string, { cs: string; citySlug: string }> | null = null;
+// `${countrySlug}/${regionSlug}` for every region that actually has ≥1 city — so a
+// region-hub URL only resolves when it has something to show.
+let regionsWithCities: Set<string> | null = null;
 function build(): void {
   if (bySlug) return;
   bySlug = new Map();
   byCitySlug = new Map();
   countryBySlug = new Map();
+  regionsWithCities = new Set();
   for (const c of WORLD_CITIES) {
     const cs = countrySlug(c.countryCode);
     if (!countryBySlug.has(cs)) countryBySlug.set(cs, c.countryCode);
+    if (c.region) regionsWithCities.add(`${cs}/${c.region}`);
     const cit = citySlug(c);
     const key = `${cs}/${cit}`;
     const arr = bySlug.get(key);
@@ -210,6 +216,45 @@ export function topCitiesOf(countryCode: string, n: number): City[] {
   return WORLD_CITIES.filter((c) => c.countryCode === countryCode)
     .sort((a, b) => b.pop - a.pop)
     .slice(0, n);
+}
+
+export interface ResolvedRegion {
+  countryCode: string;
+  countrySlug: string;
+  regionSlug: string;
+  regionName: string;
+}
+
+/** Resolve a /weather/<country>/<region> hub URL (2 segments, where the 2nd is an
+ *  admin1 region that has cities) — or null. Only called after resolveCityPath
+ *  misses, so a real city of that slug always wins. */
+export function resolveRegion(segments: string[]): ResolvedRegion | null {
+  build();
+  if (segments.length !== 2) return null;
+  const cc = countryBySlug!.get(segments[0]);
+  if (!cc) return null;
+  const cs = countrySlug(cc);
+  const key = `${cs}/${segments[1]}`;
+  if (!regionsWithCities!.has(key)) return null;
+  return { countryCode: cc, countrySlug: cs, regionSlug: segments[1], regionName: REGION_NAMES[key] ?? segments[1] };
+}
+
+/** Display name for a region slug (English admin1 name), or the slug as fallback. */
+export function regionDisplayName(cs: string, regionSlug: string): string {
+  return REGION_NAMES[`${cs}/${regionSlug}`] ?? regionSlug;
+}
+
+/** Top-N most populous cities of an admin1 region (for the region hub page). */
+export function citiesInRegion(countryCode: string, regionSlug: string, n: number): City[] {
+  return WORLD_CITIES.filter((c) => c.countryCode === countryCode && c.region === regionSlug)
+    .sort((a, b) => b.pop - a.pop)
+    .slice(0, n);
+}
+
+/** Every region-hub path (regions with ≥1 city) — for the sitemap + SSG. */
+export function allRegionPaths(): string[] {
+  build();
+  return [...regionsWithCities!].map((k) => `/weather/${k}`);
 }
 
 /** Distinct canonical country slugs present in the dataset (sitemap + SSG). */

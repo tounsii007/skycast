@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { slugify, countryName, countrySlug, resolveCityPath, resolveCityLoose, cityPath, topCityParams, nearbyCities, allCityPaths, cityPathCount, shadowedCityPaths } from "./locations";
+import { slugify, countryName, countrySlug, resolveCityPath, resolveCityLoose, resolveRegion, citiesInRegion, allRegionPaths, cityPath, topCityParams, nearbyCities, allCityPaths, cityPathCount, shadowedCityPaths } from "./locations";
 
 describe("seo/locations slugs", () => {
   it("slugifies with diacritic folding", () => {
@@ -125,6 +125,28 @@ describe("seo/locations region disambiguation + exonyms", () => {
     expect(paths).toContain("/weather/germany/hesse/friedberg");
     expect(new Set(paths).size).toBe(paths.length); // deduped
     expect(paths.length).toBeGreaterThan(1000); // many same-name twins worldwide
+  });
+
+  it("resolves region-hub URLs and lists their cities", () => {
+    const reg = resolveRegion(["germany", "hesse"]);
+    expect(reg?.regionName).toBe("Hesse");
+    expect(reg?.countryCode).toBe("DE");
+    const cities = citiesInRegion("DE", "hesse", 80);
+    expect(cities.length).toBeGreaterThan(3);
+    expect(cities.every((c) => c.region === "hesse")).toBe(true);
+    // Frankfurt am Main is in Hesse → should appear in the region's cities.
+    expect(cities.some((c) => c.name === "Frankfurt am Main")).toBe(true);
+    // A made-up 2nd segment / unknown country doesn't resolve as a region.
+    expect(resolveRegion(["germany", "not-a-real-region"])).toBeNull();
+    expect(resolveRegion(["nowhereland", "atlantis"])).toBeNull();
+    expect(resolveRegion(["germany"])).toBeNull(); // needs exactly 2 segments
+  });
+
+  it("exposes region-hub paths for the sitemap", () => {
+    const paths = allRegionPaths();
+    expect(paths).toContain("/weather/germany/hesse");
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(paths.every((p) => p.startsWith("/weather/"))).toBe(true);
   });
 
   it("resolves a bare exonym slug when no real city has that exact name", () => {

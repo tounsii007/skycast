@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { allCityPaths, allCountrySlugs, shadowedCityPaths } from "@/lib/seo/locations";
+import { allCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
 
 /**
@@ -37,6 +37,7 @@ function seoPaths(): string[] {
   const cities = allCityPaths(); // /weather/<country>/<city>
   const out: string[] = [...cities];
   for (const p of shadowedCityPaths()) out.push(p); // region-qualified same-name twins
+  for (const p of allRegionPaths()) out.push(p); // /weather/<country>/<region> hubs
   for (const s of allCountrySlugs()) {
     out.push(`/country/${s}`);
     out.push(`/best-weather/${s}`); // live per-country ranking hub
