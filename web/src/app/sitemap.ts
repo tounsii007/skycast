@@ -31,7 +31,6 @@ const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/copilot", priority: 0.7 },
   { path: "/climate", priority: 0.6 },
   { path: "/history", priority: 0.6 },
-  { path: "/cities", priority: 0.7 },
   { path: "/aviation", priority: 0.6 },
   { path: "/severe", priority: 0.6 },
   { path: "/longrange", priority: 0.6 },

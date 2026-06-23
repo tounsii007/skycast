@@ -60,7 +60,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
     { q: ps(lang, "pollen.faqQ1", { city: city.name }), a: advice },
     { q: ps(lang, "pollen.faqQ2", { city: city.name }), a: advice },
   ];
-  const ld = jsonLdScript([placeLd(city), faqLd(faqs)]);
+  const ld = jsonLdScript([placeLd(city, prefix), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

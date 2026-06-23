@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import type { QA } from "@/lib/seo/faq-gen";
 
@@ -30,19 +30,18 @@ export function FaqAccordion({ items }: { items: QA[] }) {
               <span className="text-sm font-medium text-ink">{it.q}</span>
               <ChevronDown className={`size-4 shrink-0 text-ink-dim transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.26, ease: [0.2, 0.8, 0.2, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-4 pb-4 text-sm leading-relaxed text-ink-soft">{it.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* The answer stays mounted (height-animated 0↔auto) so EVERY answer is in
+                the rendered DOM — the FAQPage JSON-LD must match what's on the page, and
+                crawlers index the collapsed text. Hidden from AT + tab order when closed. */}
+            <motion.div
+              initial={false}
+              animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+              transition={{ duration: 0.26, ease: [0.2, 0.8, 0.2, 1] }}
+              className="overflow-hidden"
+              aria-hidden={!isOpen}
+            >
+              <p className="px-4 pb-4 text-sm leading-relaxed text-ink-soft">{it.a}</p>
+            </motion.div>
           </motion.div>
         );
       })}

@@ -1,11 +1,11 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 /**
- * The standalone city map was merged into the unified weather map at /map (city
- * weather pills are now a toggle there, alongside the radar/temp/wind overlays
- * and the basemap-style palette). This route stays as a permanent-feeling 307
- * redirect so old links and bookmarks keep working.
+ * The standalone city map was merged into the unified weather map at /map. This route
+ * is a PERMANENT 308 redirect so old links/bookmarks keep working AND search engines
+ * pass link equity to /map and drop /cities from the index (it is no longer listed in
+ * the sitemap either).
  */
 export default function CitiesPage() {
-  redirect("/map");
+  permanentRedirect("/map");
 }
