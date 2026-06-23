@@ -1,0 +1,131 @@
+"use client";
+
+// Client view for /compare/<a>-vs-<b>. The server resolves the pair + briefs and emits
+// English JSON-LD for SEO; this renders the side-by-side comparison in the APP language
+// (useLocale) — labels, verdict, table and FAQ — with unit-aware values. SSR (default
+// 'en') matches the JSON-LD for Googlebot; the user sees their language.
+import Link from "next/link";
+import { useLocale } from "@/lib/i18n";
+import { useLocation } from "@/lib/location-context";
+import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedCondition } from "@/lib/weather-codes";
+import { ACCENTS } from "@/lib/colors";
+
+export interface CompareSide {
+  name: string;
+  countryCode: string;
+  country: string;
+  path: string;
+  temp: number;
+  apparent: number;
+  tempMax: number;
+  tempMin: number;
+  code: number;
+  precip: number;
+  wind: number;
+  humidity: number;
+  uv: number;
+  score: number;
+}
+
+const round = (n: number) => Math.round(n);
+const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+const scoreColorOf = (s: number) => (s >= 80 ? ACCENTS.good : s >= 65 ? ACCENTS.mod : s >= 50 ? ACCENTS.warn : ACCENTS.bad);
+
+type Better = "a" | "b" | "none";
+
+export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
+  const { t, code, tag } = useLocale();
+  const { units } = useLocation();
+  const spd = units === "imperial" ? "mph" : "km/h";
+  const aName = localizedCity(a.name, code);
+  const bName = localizedCity(b.name, code);
+
+  const cmp = (x: number, y: number): Better => (Math.abs(x - y) < 0.5 ? "none" : x < y ? "a" : "b"); // lower is better (rain/wind)
+  const tmp = (n: number) => fmtTemp(n, units, true, tag);
+  const rows: Array<{ label: string; a: string; b: string; better: Better }> = [
+    { label: t("cmp.temperature"), a: tmp(a.temp), b: tmp(b.temp), better: "none" },
+    { label: t("cmp.feelsLike"), a: tmp(a.apparent), b: tmp(b.apparent), better: "none" },
+    { label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: "none" },
+    { label: t("cmp.condition"), a: localizedCondition(a.code, code), b: localizedCondition(b.code, code), better: "none" },
+    { label: t("cmp.rain"), a: `${fmtNum(round(a.precip), tag)}%`, b: `${fmtNum(round(b.precip), tag)}%`, better: cmp(a.precip, b.precip) },
+    { label: t("m.wind"), a: `${fmtSpeed(a.wind, units, tag)} ${spd}`, b: `${fmtSpeed(b.wind, units, tag)} ${spd}`, better: cmp(a.wind, b.wind) },
+    { label: t("m.humidity"), a: `${fmtNum(round(a.humidity), tag)}%`, b: `${fmtNum(round(b.humidity), tag)}%`, better: "none" },
+    { label: t("m.uvIndex"), a: fmtNum(round(a.uv), tag), b: fmtNum(round(b.uv), tag), better: "none" },
+  ];
+
+  const tie = Math.abs(a.score - b.score) < 4;
+  const winner = tie ? null : a.score > b.score ? a : b;
+  const verdict = winner
+    ? interp(t("cmp.verdict"), { winner: localizedCity(winner.name, code), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) })
+    : interp(t("cmp.tie"), { a: aName, b: bName, sa: fmtNum(a.score, tag), sb: fmtNum(b.score, tag) });
+  const summary = `${interp(t("cmp.summary"), { a: aName, b: bName })} ${verdict}`;
+
+  const faqs = [
+    { q: interp(t("cmp.faqQ1"), { a: aName, b: bName }), a: verdict },
+    { q: interp(t("cmp.faqQ2"), { a: aName, b: bName }), a: interp(t("cmp.faqA2"), { a: aName, b: bName, ta: tmp(a.temp), tb: tmp(b.temp) }) },
+  ];
+
+  const head = (side: CompareSide, label: string, isWinner: boolean) => (
+    <div className={`flex-1 rounded-2xl p-4 text-center ${isWinner ? "ring-1 ring-white/20" : ""}`} style={{ background: isWinner ? `${scoreColorOf(side.score)}14` : undefined }}>
+      <Link href={side.path} className="text-sm font-semibold text-ink transition hover:underline">{label}</Link>
+      <div className="text-[11px] text-ink-dim">{localizedCountry(side.countryCode, code, side.country)}</div>
+      <div className="mt-1 text-2xl font-bold tnum" style={{ color: scoreColorOf(side.score) }}>{fmtNum(side.score, tag)}<span className="text-xs font-normal text-ink-dim">/100</span></div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-5 pb-6">
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{aName} vs {bName}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{interp(t("cmp.title"), { a: aName, b: bName })}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      <div className="flex items-stretch gap-3 rounded-3xl glass p-3">
+        {head(a, aName, winner === a)}
+        <div className="grid shrink-0 place-items-center px-1 text-xs font-semibold text-ink-dim">vs</div>
+        {head(b, bName, winner === b)}
+      </div>
+
+      <section className="overflow-hidden rounded-3xl glass" aria-label={interp(t("cmp.title"), { a: aName, b: bName })}>
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-white/10 text-left text-[10px] uppercase tracking-wide text-ink-dim">
+              <th className="px-4 py-2 font-semibold">{t("cmp.metric")}</th>
+              <th className="px-4 py-2 text-right font-semibold">{aName}</th>
+              <th className="px-4 py-2 text-right font-semibold">{bName}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.label} className="border-b border-white/5 last:border-0">
+                <td className="px-4 py-2.5 text-ink-dim">{r.label}</td>
+                <td className={`px-4 py-2.5 text-right tnum ${r.better === "a" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.better === "a" ? { color: ACCENTS.good } : undefined}>{r.a}</td>
+                <td className={`px-4 py-2.5 text-right tnum ${r.better === "b" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.better === "b" ? { color: ACCENTS.good } : undefined}>{r.b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+      <p className="text-[11px] text-ink-dim">{t("cmp.scoreNote")}</p>
+
+      <section className="rounded-3xl glass p-5" aria-label="FAQ">
+        <div className="divide-y divide-white/[0.06]">
+          {faqs.map((f, i) => (
+            <details key={i} className="group py-3 first:pt-0 last:pb-0">
+              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
