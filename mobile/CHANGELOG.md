@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.9
+- Performance: the History temperature-range chart and the Long-range cone +
+  spine charts are now isolated in RepaintBoundary layers, so list scrolling no
+  longer repaints them.
+
 ## 1.4.8
 - Explore: travel-result cards now fade/rise in with a staggered (capped) delay
   for a more polished list reveal. Verified with a web build.

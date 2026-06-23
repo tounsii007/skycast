@@ -274,7 +274,7 @@ class _TempRangeChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(height: 130, child: CustomPaint(size: Size.infinite, painter: _RangePainter(days)));
+    return SizedBox(height: 130, child: RepaintBoundary(child: CustomPaint(size: Size.infinite, painter: _RangePainter(days))));
   }
 }
 

@@ -65,7 +65,7 @@ class LongrangeScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 if (d.cone.isNotEmpty)
                   _card(l.t('lr.cone'), Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    SizedBox(height: 120, child: CustomPaint(size: Size.infinite, painter: _ConePainter(d.cone))),
+                    SizedBox(height: 120, child: RepaintBoundary(child: CustomPaint(size: Size.infinite, painter: _ConePainter(d.cone)))),
                     const SizedBox(height: 6),
                     Text(l.t('lr.coneCaption'), style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
                   ]))
@@ -181,7 +181,7 @@ class _Spine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      SizedBox(height: 130, child: CustomPaint(size: Size.infinite, painter: _SpinePainter(days))),
+      SizedBox(height: 130, child: RepaintBoundary(child: CustomPaint(size: Size.infinite, painter: _SpinePainter(days)))),
       const SizedBox(height: 6),
       _Ticks(days),
     ]);
