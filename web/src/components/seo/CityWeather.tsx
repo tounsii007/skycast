@@ -86,9 +86,8 @@ export async function CityWeather({ city, lang }: { city: City; lang: PageLang }
   }
   const ld = jsonLdScript([breadcrumbLd(city), placeLd(city), faqLd(faqs)]);
 
-  // Weather, air-quality and pollen are all localized, so their links keep the
-  // language prefix; country / best-weather (not yet localized) link to their
-  // English route to avoid 404s. Home → "/".
+  // Weather, air-quality, pollen, country and best-weather are all localized, so
+  // their links keep the language prefix. Home → "/" (no localized landing page).
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
   const aqiHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/air-quality/")}`;
   const pollenHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/pollen/")}`;
@@ -99,7 +98,7 @@ export async function CityWeather({ city, lang }: { city: City; lang: PageLang }
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href="/" className="transition hover:text-ink">{t.home}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{country}</Link>
+        <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{country}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{city.name}</span>
       </nav>
@@ -171,7 +170,7 @@ export async function CityWeather({ city, lang }: { city: City; lang: PageLang }
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.airQuality}</Link>
           <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.pollenForecast}</Link>
-          <Link href={`/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.bestWeatherIn(country)}</Link>
+          <Link href={`${weatherPrefix}/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.bestWeatherIn(country)}</Link>
         </div>
       </section>
 

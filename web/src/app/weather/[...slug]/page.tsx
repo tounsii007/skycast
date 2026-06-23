@@ -60,6 +60,6 @@ export default async function CityWeatherPage({ params }: Props) {
   const r = resolveCityPath(slug);
   if (r) return <CityWeather city={r.city} lang="en" />;
   const reg = resolveRegion(slug);
-  if (reg) return <RegionHub region={reg} />;
+  if (reg) return <RegionHub region={reg} lang="en" />;
   notFound();
 }

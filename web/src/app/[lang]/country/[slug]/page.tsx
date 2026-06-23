@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { countryCodeFromSlug, countryName, countrySlug } from "@/lib/seo/locations";
+import { SITE_URL } from "@/lib/site";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { pathHreflang, isSeoLang } from "@/lib/seo/i18n-seo";
+import { Country } from "@/components/seo/Country";
+
+export const revalidate = 3600;
+
+interface Props {
+  params: Promise<{ lang: string; slug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!isSeoLang(lang)) return { title: "Country weather — not found | SKYCAST" };
+  const cc = countryCodeFromSlug(slug);
+  if (!cc) return { title: "Country weather — not found | SKYCAST" };
+  const country = countryName(cc);
+  const path = `/country/${countrySlug(cc)}`;
+  const canonical = `${SITE_URL}/${lang}${path}`;
+  const title = ps(lang, "country.metaTitle", { country });
+  const description = ps(lang, "country.metaDesc", { country });
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
+    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function LocalizedCountryPage({ params }: Props) {
+  const { lang, slug } = await params;
+  if (!isSeoLang(lang)) notFound();
+  const cc = countryCodeFromSlug(slug);
+  if (!cc) notFound();
+  return <Country countryCode={cc} lang={lang} />;
+}

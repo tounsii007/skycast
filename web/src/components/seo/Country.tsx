@@ -1,0 +1,51 @@
+// Locale-aware country hub — rendered by /country/<slug> (en) and
+// /<lang>/country/<slug>. A navigational hub (city list + localized lead), so it
+// needs no live fetch. Server component.
+import Link from "next/link";
+import { countryName, countrySlug, topCitiesOf, cityPath } from "@/lib/seo/locations";
+import { countryBreadcrumbLd, countryLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import type { PageLang } from "@/lib/seo/i18n-seo";
+
+export function Country({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
+  const country = countryName(countryCode);
+  const cs = countrySlug(countryCode);
+  const cities = topCitiesOf(countryCode, 60);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const ld = jsonLdScript([countryBreadcrumbLd(countryCode), countryLd(countryCode)]);
+
+  return (
+    <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{country}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "country.h1", { country })}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{ps(lang, "country.metaDesc", { country })}</p>
+      </header>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.explore", { country })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={`${prefix}/best-weather/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.bestWeatherNow")} →</Link>
+        </div>
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label="Cities">
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.cities", { country })}</h2>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          {cities.map((c) => (
+            <Link key={`${c.name}-${c.lat}-${c.lon}`} href={`${prefix}${cityPath(c)}`} className="inset-surface rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:text-ink">
+              {c.name}
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

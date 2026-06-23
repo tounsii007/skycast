@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { resolveCityPath, countryName, cityPath } from "@/lib/seo/locations";
+import { resolveCityPath, resolveRegion, countryName, cityPath } from "@/lib/seo/locations";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang } from "@/lib/seo/i18n-seo";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 import { CityWeather } from "@/components/seo/CityWeather";
+import { RegionHub } from "@/components/seo/RegionHub";
 
 // Localized city pages /<lang>/weather/<country>/<city>. The [lang] segment is a
 // dynamic root sibling of the static routes (weather, country, …), which win for
@@ -24,26 +26,46 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isSeoLang(lang)) return { title: "Weather — not found | SKYCAST" };
   const r = resolveCityPath(slug);
-  if (!r) return { title: "Weather — location not found | SKYCAST" };
-  const t = seoDict(lang);
-  const country = countryName(r.city.countryCode);
-  const title = t.metaTitle(r.city.name);
-  const description = t.metaDesc(r.city.name, country);
-  const path = cityPath(r.city);
-  const canonical = `${SITE_URL}/${lang}${path}`;
-  return {
-    title,
-    description,
-    alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  if (r) {
+    const t = seoDict(lang);
+    const country = countryName(r.city.countryCode);
+    const title = t.metaTitle(r.city.name);
+    const description = t.metaDesc(r.city.name, country);
+    const path = cityPath(r.city);
+    const canonical = `${SITE_URL}/${lang}${path}`;
+    return {
+      title,
+      description,
+      alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
+      openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+      twitter: { card: "summary_large_image", title, description },
+    };
+  }
+  const reg = resolveRegion(slug);
+  if (reg) {
+    const country = countryName(reg.countryCode);
+    const vars = { region: reg.regionName, country };
+    const path = `/weather/${reg.countrySlug}/${reg.regionSlug}`;
+    const canonical = `${SITE_URL}/${lang}${path}`;
+    const title = ps(lang, "region.metaTitle", vars);
+    const description = ps(lang, "region.metaDesc", vars);
+    return {
+      title,
+      description,
+      alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
+      openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+      twitter: { card: "summary_large_image", title, description },
+    };
+  }
+  return { title: "Weather — location not found | SKYCAST" };
 }
 
 export default async function LocalizedCityWeatherPage({ params }: Props) {
   const { lang, slug } = await params;
   if (!isSeoLang(lang)) notFound();
   const r = resolveCityPath(slug);
-  if (!r) notFound();
-  return <CityWeather city={r.city} lang={lang} />;
+  if (r) return <CityWeather city={r.city} lang={lang} />;
+  const reg = resolveRegion(slug);
+  if (reg) return <RegionHub region={reg} lang={lang} />;
+  notFound();
 }
