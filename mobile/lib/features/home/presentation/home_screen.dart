@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/flag.dart';
@@ -101,6 +102,7 @@ class _TopBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final fc = ref.watch(forecastProvider).asData?.value;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
       child: Row(
@@ -115,6 +117,10 @@ class _TopBar extends ConsumerWidget {
             ]),
           ),
           const Spacer(),
+          if (fc != null) ...[
+            _circleButton(Icons.ios_share_rounded, () => _share(context, fc)),
+            const SizedBox(width: 8),
+          ],
           _circleButton(Icons.search_rounded, () => showCitySearch(context)),
           const SizedBox(width: 8),
           GestureDetector(
@@ -145,6 +151,20 @@ class _TopBar extends ConsumerWidget {
           child: Icon(icon, size: 18, color: AppColors.inkSoft),
         ),
       );
+
+  // Share the current conditions as plain text (native share sheet / Web Share).
+  void _share(BuildContext context, Forecast fc) {
+    final l = context.l10n;
+    final lang = Localizations.localeOf(context).languageCode;
+    final c = fc.current;
+    final cond = localizedCondition(weatherKind(c.weatherCode), lang);
+    final today = fc.daily.isNotEmpty ? fc.daily.first : null;
+    final hl = today != null ? ' · ${fmtTemp(today.tempMax, units)} / ${fmtTemp(today.tempMin, units)}' : '';
+    final text = '${place.name}: ${fmtTemp(c.temperature, units)} $cond$hl'
+        ' · ${l.t('m.wind')} ${fmtSpeed(c.windSpeed, units)} ${speedUnit(units)}'
+        '\nSKYCAST';
+    SharePlus.instance.share(ShareParams(text: text));
+  }
 }
 
 class _Favorites extends ConsumerWidget {
