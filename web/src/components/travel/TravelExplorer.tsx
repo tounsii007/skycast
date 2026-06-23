@@ -571,6 +571,16 @@ export function TravelExplorer() {
                   {/* pe-8 reserves the top-right corner for the absolute favourite
                       star so the name/badges never slide under it. */}
                   <div className="flex items-start gap-3 pe-8">
+                    {/* Explicit rank in the live ranking (1 = best for this tab's
+                        criterion) — the leaderboard position, paired with the
+                        Top-pick badge on #1. Tinted by the card's score colour. */}
+                    <span
+                      className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold tabular-nums"
+                      style={{ background: `${sl.color}1f`, color: sl.color }}
+                      aria-hidden="true"
+                    >
+                      {i + 1}
+                    </span>
                     <Flag code={r.dest.countryCode} className="mt-0.5 shrink-0 text-2xl" />
                     <div className="min-w-0 flex-1">
                       {/* Full city name — wraps instead of truncating so even long
