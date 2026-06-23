@@ -73,6 +73,12 @@ export const EXTRA: Record<string, Dict> = {
     "sec.nearbyCities": "Nearby cities",
     "nav.countries": "Countries",
     "nav.countriesShort": "Countries",
+    "nav.airQuality": "Air quality",
+    "nav.airQualityShort": "Air",
+    "nav.pollen": "Pollen",
+    "nav.pollenShort": "Pollen",
+    "nav.bestWeather": "Best weather",
+    "nav.bestWeatherShort": "Best",
     "nav.favorites": "Favorites",
     "nav.history": "History",
     "act.addFavorite": "Add to favorites",
@@ -406,6 +412,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sector-specific intelligence at a glance — solar and wind energy yield, aviation, agriculture and marine conditions."
   },
   "de": {
+    "nav.airQuality": "Luftqualität",
+    "nav.airQualityShort": "Luft",
+    "nav.pollen": "Pollen",
+    "nav.pollenShort": "Pollen",
+    "nav.bestWeather": "Bestes Wetter",
+    "nav.bestWeatherShort": "Top",
     "sec.nearbyCities": "Städte in der Nähe",
     "cmp.title": "{a} vs. {b} — Wetter",
     "cmp.metric": "Messwert",
@@ -799,6 +811,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Branchenspezifische Erkenntnisse auf einen Blick — Ertrag aus Solar- und Windenergie, Luftfahrt, Landwirtschaft und maritime Bedingungen."
   },
   "fr": {
+    "nav.airQuality": "Qualité de l'air",
+    "nav.airQualityShort": "Air",
+    "nav.pollen": "Pollen",
+    "nav.pollenShort": "Pollen",
+    "nav.bestWeather": "Meilleur temps",
+    "nav.bestWeatherShort": "Top",
     "sec.nearbyCities": "Villes à proximité",
     "cmp.title": "{a} vs {b} — Météo",
     "cmp.metric": "Critère",
@@ -1192,6 +1210,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Renseignements sectoriels — production solaire et éolienne, aviation, agriculture et conditions maritimes.",
   },
   "es": {
+    "nav.airQuality": "Calidad del aire",
+    "nav.airQualityShort": "Aire",
+    "nav.pollen": "Polen",
+    "nav.pollenShort": "Polen",
+    "nav.bestWeather": "Mejor tiempo",
+    "nav.bestWeatherShort": "Mejor",
     "sec.nearbyCities": "Ciudades cercanas",
     "cmp.title": "{a} vs {b} — El tiempo",
     "cmp.metric": "Métrica",
@@ -1585,6 +1609,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Inteligencia sectorial: producción de energía solar y eólica, aviación, agricultura y condiciones marinas."
   },
   "it": {
+    "nav.airQuality": "Qualità dell'aria",
+    "nav.airQualityShort": "Aria",
+    "nav.pollen": "Pollini",
+    "nav.pollenShort": "Pollini",
+    "nav.bestWeather": "Meteo migliore",
+    "nav.bestWeatherShort": "Migliore",
     "sec.nearbyCities": "Città nelle vicinanze",
     "cmp.title": "{a} vs {b} — Meteo",
     "cmp.metric": "Parametro",
@@ -1978,6 +2008,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informazioni per settori specifici — resa energetica solare ed eolica, aviazione, agricoltura e condizioni marine."
   },
   "pt": {
+    "nav.airQuality": "Qualidade do Ar",
+    "nav.airQualityShort": "Ar",
+    "nav.pollen": "Pólen",
+    "nav.pollenShort": "Pólen",
+    "nav.bestWeather": "Melhor Tempo",
+    "nav.bestWeatherShort": "Melhor",
     "sec.nearbyCities": "Cidades próximas",
     "cmp.title": "{a} vs {b} — Tempo",
     "cmp.metric": "Métrica",
@@ -2371,6 +2407,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informação específica por setor — produção de energia solar e eólica, aviação, agricultura e condições marítimas."
   },
   "nl": {
+    "nav.airQuality": "Luchtkwaliteit",
+    "nav.airQualityShort": "Lucht",
+    "nav.pollen": "Pollen",
+    "nav.pollenShort": "Pollen",
+    "nav.bestWeather": "Beste weer",
+    "nav.bestWeatherShort": "Beste",
     "sec.nearbyCities": "Steden in de buurt",
     "cmp.title": "{a} vs {b} — Weer",
     "cmp.metric": "Waarde",
@@ -2764,6 +2806,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sectorspecifieke informatie — opbrengst van zonne- en windenergie, luchtvaart, landbouw en omstandigheden op zee."
   },
   "pl": {
+    "nav.airQuality": "Jakość powietrza",
+    "nav.airQualityShort": "Powietrze",
+    "nav.pollen": "Pyłki",
+    "nav.pollenShort": "Pyłki",
+    "nav.bestWeather": "Najlepsza pogoda",
+    "nav.bestWeatherShort": "Najlepsze",
     "sec.nearbyCities": "Pobliskie miasta",
     "cmp.title": "{a} vs {b} — pogoda",
     "cmp.metric": "Parametr",
@@ -3157,6 +3205,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Wiedza dostosowana do branży — uzysk energii słonecznej i wiatrowej, lotnictwo, rolnictwo i warunki morskie."
   },
   "ru": {
+    "nav.airQuality": "Качество воздуха",
+    "nav.airQualityShort": "Воздух",
+    "nav.pollen": "Пыльца",
+    "nav.pollenShort": "Пыльца",
+    "nav.bestWeather": "Лучшая погода",
+    "nav.bestWeatherShort": "Лучшее",
     "sec.nearbyCities": "Города поблизости",
     "cmp.title": "{a} и {b} — погода",
     "cmp.metric": "Показатель",
@@ -3549,6 +3603,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Отраслевая аналитика — выработка солнечной и ветровой энергии, авиация, сельское хозяйство и морские условия."
   },
   "uk": {
+    "nav.airQuality": "Якість повітря",
+    "nav.airQualityShort": "Повітря",
+    "nav.pollen": "Пилок",
+    "nav.pollenShort": "Пилок",
+    "nav.bestWeather": "Найкраща погода",
+    "nav.bestWeatherShort": "Топ",
     "sec.nearbyCities": "Міста поблизу",
     "cmp.title": "{a} проти {b} — погода",
     "cmp.metric": "Показник",
@@ -3941,6 +4001,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Галузева аналітика — вироблення сонячної та вітрової енергії, авіація, сільське господарство та морські умови."
   },
   "ro": {
+    "nav.airQuality": "Calitatea aerului",
+    "nav.airQualityShort": "Aer",
+    "nav.pollen": "Polen",
+    "nav.pollenShort": "Polen",
+    "nav.bestWeather": "Cea mai bună vreme",
+    "nav.bestWeatherShort": "Top vreme",
     "sec.nearbyCities": "Orașe din apropiere",
     "cmp.title": "{a} vs {b} — Vremea",
     "cmp.metric": "Parametru",
@@ -4333,6 +4399,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informații specifice fiecărui sector — randament energetic solar și eolian, aviație, agricultură și condiții maritime."
   },
   "el": {
+    "nav.airQuality": "Ποιότητα αέρα",
+    "nav.airQualityShort": "Αέρας",
+    "nav.pollen": "Γύρη",
+    "nav.pollenShort": "Γύρη",
+    "nav.bestWeather": "Καλύτερος καιρός",
+    "nav.bestWeatherShort": "Κορυφαία",
     "sec.nearbyCities": "Κοντινές πόλεις",
     "cmp.title": "{a} vs {b} — Καιρός",
     "cmp.metric": "Μέγεθος",
@@ -4725,6 +4797,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Εξειδικευμένες πληροφορίες ανά τομέα — απόδοση ηλιακής & αιολικής ενέργειας, αεροπορία, γεωργία και θαλάσσιες συνθήκες."
   },
   "cs": {
+    "nav.airQuality": "Kvalita ovzduší",
+    "nav.airQualityShort": "Ovzduší",
+    "nav.pollen": "Pyl",
+    "nav.pollenShort": "Pyl",
+    "nav.bestWeather": "Nejlepší počasí",
+    "nav.bestWeatherShort": "Nejlepší",
     "sec.nearbyCities": "Města v okolí",
     "cmp.title": "{a} vs {b} — Počasí",
     "cmp.metric": "Veličina",
@@ -5117,6 +5195,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informace pro konkrétní obory – výnos solární a větrné energie, letectví, zemědělství a podmínky na moři."
   },
   "sk": {
+    "nav.airQuality": "Kvalita ovzdušia",
+    "nav.airQualityShort": "Ovzdušie",
+    "nav.pollen": "Peľ",
+    "nav.pollenShort": "Peľ",
+    "nav.bestWeather": "Najlepšie počasie",
+    "nav.bestWeatherShort": "Najlepšie",
     "sec.nearbyCities": "Mestá v okolí",
     "cmp.title": "{a} verzus {b} — počasie",
     "cmp.metric": "Ukazovateľ",
@@ -5509,6 +5593,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informácie pre konkrétne odvetvia — výnos solárnej a veternej energie, letectvo, poľnohospodárstvo a námorné podmienky."
   },
   "hu": {
+    "nav.airQuality": "Levegőminőség",
+    "nav.airQualityShort": "Levegő",
+    "nav.pollen": "Pollen",
+    "nav.pollenShort": "Pollen",
+    "nav.bestWeather": "Legjobb idő",
+    "nav.bestWeatherShort": "Legjobb",
     "sec.nearbyCities": "Közeli városok",
     "cmp.title": "{a} vs {b} — Időjárás",
     "cmp.metric": "Mérőszám",
@@ -5901,6 +5991,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Ágazatspecifikus információk – nap- és szélenergia-hozam, légi közlekedés, mezőgazdaság és tengeri viszonyok.",
   },
   "sv": {
+    "nav.airQuality": "Luftkvalitet",
+    "nav.airQualityShort": "Luft",
+    "nav.pollen": "Pollen",
+    "nav.pollenShort": "Pollen",
+    "nav.bestWeather": "Bästa vädret",
+    "nav.bestWeatherShort": "Bäst",
     "sec.nearbyCities": "Städer i närheten",
     "cmp.title": "{a} vs {b} – Väder",
     "cmp.metric": "Värde",
@@ -6293,6 +6389,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorsspecifik information – energiutbyte från sol- och vindkraft, flyg, jordbruk och förhållanden till sjöss.",
   },
   "da": {
+    "nav.airQuality": "Luftkvalitet",
+    "nav.airQualityShort": "Luft",
+    "nav.pollen": "Pollen",
+    "nav.pollenShort": "Pollen",
+    "nav.bestWeather": "Bedste vejr",
+    "nav.bestWeatherShort": "Bedst",
     "sec.nearbyCities": "Byer i nærheden",
     "cmp.title": "{a} vs {b} — Vejr",
     "cmp.metric": "Måling",
@@ -6685,6 +6787,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorspecifik viden — udbytte fra sol- og vindenergi, luftfart, landbrug og maritime forhold."
   },
   "fi": {
+    "nav.airQuality": "Ilmanlaatu",
+    "nav.airQualityShort": "Ilma",
+    "nav.pollen": "Siitepöly",
+    "nav.pollenShort": "Siitepöly",
+    "nav.bestWeather": "Paras sää",
+    "nav.bestWeatherShort": "Paras",
     "sec.nearbyCities": "Lähellä olevat kaupungit",
     "cmp.title": "{a} vs {b} — sää",
     "cmp.metric": "Mittari",
@@ -7077,6 +7185,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Toimialakohtaista tietoa – aurinko- ja tuulienergian tuotto, ilmailu, maatalous ja meriolosuhteet."
   },
   "nb": {
+    "nav.airQuality": "Luftkvalitet",
+    "nav.airQualityShort": "Luft",
+    "nav.pollen": "Pollen",
+    "nav.pollenShort": "Pollen",
+    "nav.bestWeather": "Best vær",
+    "nav.bestWeatherShort": "Best",
     "sec.nearbyCities": "Byer i nærheten",
     "cmp.title": "{a} vs {b} — vær",
     "cmp.metric": "Måling",
@@ -7469,6 +7583,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Bransjespesifikk innsikt — produksjon fra sol- og vindenergi, luftfart, landbruk og forhold til sjøs."
   },
   "bg": {
+    "nav.airQuality": "Качество на въздуха",
+    "nav.airQualityShort": "Въздух",
+    "nav.pollen": "Прашец",
+    "nav.pollenShort": "Прашец",
+    "nav.bestWeather": "Най-добро време",
+    "nav.bestWeatherShort": "Най-добро",
     "sec.nearbyCities": "Близки градове",
     "cmp.title": "{a} срещу {b} — Време",
     "cmp.metric": "Показател",
@@ -7861,6 +7981,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Специализирана информация по сектори — добив на слънчева и вятърна енергия, авиация, селско стопанство и морски условия.",
   },
   "hr": {
+    "nav.airQuality": "Kvaliteta zraka",
+    "nav.airQualityShort": "Zrak",
+    "nav.pollen": "Pelud",
+    "nav.pollenShort": "Pelud",
+    "nav.bestWeather": "Najbolje vrijeme",
+    "nav.bestWeatherShort": "Najbolje",
     "sec.nearbyCities": "Gradovi u blizini",
     "cmp.title": "{a} vs {b} — Vrijeme",
     "cmp.metric": "Mjera",
@@ -8253,6 +8379,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informacije za pojedine sektore — prinos energije sunca i vjetra, zrakoplovstvo, poljoprivreda i uvjeti na moru.",
   },
   "sl": {
+    "nav.airQuality": "Kakovost zraka",
+    "nav.airQualityShort": "Zrak",
+    "nav.pollen": "Cvetni prah",
+    "nav.pollenShort": "Pelod",
+    "nav.bestWeather": "Najboljše vreme",
+    "nav.bestWeatherShort": "Najboljše",
     "sec.nearbyCities": "Bližnja mesta",
     "cmp.title": "{a} proti {b} — vreme",
     "cmp.metric": "Meritev",
@@ -8645,6 +8777,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorsko prilagojeni vpogledi — donos sončne in vetrne energije, letalstvo, kmetijstvo in razmere na morju."
   },
   "lt": {
+    "nav.airQuality": "Oro kokybė",
+    "nav.airQualityShort": "Oras",
+    "nav.pollen": "Žiedadulkės",
+    "nav.pollenShort": "Žiedadulkės",
+    "nav.bestWeather": "Geriausias oras",
+    "nav.bestWeatherShort": "Geriausi",
     "sec.nearbyCities": "Netoliese esantys miestai",
     "cmp.title": "{a} prieš {b} — orai",
     "cmp.metric": "Rodiklis",
@@ -9037,6 +9175,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektoriui pritaikyta informacija — saulės ir vėjo energijos gamyba, aviacijos, žemės ūkio ir jūrų sąlygos.",
   },
   "lv": {
+    "nav.airQuality": "Gaisa kvalitāte",
+    "nav.airQualityShort": "Gaiss",
+    "nav.pollen": "Putekšņi",
+    "nav.pollenShort": "Putekšņi",
+    "nav.bestWeather": "Labākie laikapstākļi",
+    "nav.bestWeatherShort": "Labākie",
     "sec.nearbyCities": "Tuvējās pilsētas",
     "cmp.title": "{a} pret {b} — laikapstākļi",
     "cmp.metric": "Rādītājs",
@@ -9429,6 +9573,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Nozarei specifiska informācija — saules un vēja enerģijas ražīgums, aviācija, lauksaimniecība un jūras apstākļi."
   },
   "et": {
+    "nav.airQuality": "Õhukvaliteet",
+    "nav.airQualityShort": "Õhk",
+    "nav.pollen": "Õietolm",
+    "nav.pollenShort": "Õietolm",
+    "nav.bestWeather": "Parim ilm",
+    "nav.bestWeatherShort": "Parim",
     "sec.nearbyCities": "Lähedal asuvad linnad",
     "cmp.title": "{a} vs {b} — ilm",
     "cmp.metric": "Näitaja",
@@ -9821,6 +9971,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Valdkonnapõhine teave — päikese- ja tuuleenergia toodang, lennundus, põllumajandus ja meretingimused."
   },
   "ca": {
+    "nav.airQuality": "Qualitat de l'aire",
+    "nav.airQualityShort": "Aire",
+    "nav.pollen": "Pol·len",
+    "nav.pollenShort": "Pol·len",
+    "nav.bestWeather": "Millor temps",
+    "nav.bestWeatherShort": "Millor",
     "sec.nearbyCities": "Ciutats properes",
     "cmp.title": "{a} vs {b} — El temps",
     "cmp.metric": "Mesura",
@@ -10213,6 +10369,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Intel·ligència per sectors: producció d'energia solar i eòlica, aviació, agricultura i condicions marítimes."
   },
   "is": {
+    "nav.airQuality": "Loftgæði",
+    "nav.airQualityShort": "Loft",
+    "nav.pollen": "Frjókorn",
+    "nav.pollenShort": "Frjó",
+    "nav.bestWeather": "Besta veðrið",
+    "nav.bestWeatherShort": "Best",
     "sec.nearbyCities": "Borgir í nágrenninu",
     "cmp.title": "{a} vs {b} — Veður",
     "cmp.metric": "Mæling",
@@ -10605,6 +10767,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sérsniðin greining eftir geirum — orkuframleiðsla sólar og vinds, flug, landbúnaður og aðstæður á sjó."
   },
   "tr": {
+    "nav.airQuality": "Hava Kalitesi",
+    "nav.airQualityShort": "Hava",
+    "nav.pollen": "Polen",
+    "nav.pollenShort": "Polen",
+    "nav.bestWeather": "En İyi Hava",
+    "nav.bestWeatherShort": "En İyi",
     "sec.nearbyCities": "Yakındaki şehirler",
     "cmp.title": "{a} - {b} — Hava Durumu",
     "cmp.metric": "Ölçüt",
@@ -10997,6 +11165,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektöre özel bilgiler — güneş ve rüzgâr enerjisi verimi, havacılık, tarım ve deniz koşulları.",
   },
   "ar": {
+    "nav.airQuality": "جودة الهواء",
+    "nav.airQualityShort": "الهواء",
+    "nav.pollen": "حبوب اللقاح",
+    "nav.pollenShort": "اللقاح",
+    "nav.bestWeather": "أفضل طقس",
+    "nav.bestWeatherShort": "الأفضل",
     "sec.nearbyCities": "مدن قريبة",
     "cmp.title": "{a} ضد {b} — الطقس",
     "cmp.metric": "المقياس",
@@ -11389,6 +11563,12 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "معلومات متخصصة حسب القطاع — إنتاج الطاقة الشمسية وطاقة الرياح، والطيران، والزراعة، والأحوال البحرية."
   },
   "fa": {
+    "nav.airQuality": "کیفیت هوا",
+    "nav.airQualityShort": "هوا",
+    "nav.pollen": "گرده",
+    "nav.pollenShort": "گرده",
+    "nav.bestWeather": "بهترین آب‌وهوا",
+    "nav.bestWeatherShort": "بهترین",
     "sec.nearbyCities": "شهرهای نزدیک",
     "cmp.title": "{a} در برابر {b} — آب‌وهوا",
     "cmp.metric": "شاخص",
