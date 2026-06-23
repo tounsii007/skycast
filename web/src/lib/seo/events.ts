@@ -11,8 +11,12 @@ export interface SkyEvent {
   slug: string;
   name: string;
   country: string;
+  countryCode: string; // ISO-2, for localizing the country name
   when: string;
   blurb: string;
+  /** Calendar months the event spans (1-12). Drives the "typical weather during the
+   *  event" climatology, since most events fall outside the 16-day live forecast. */
+  months: number[];
   primary: EventLoc;
   locations?: EventLoc[];
 }
@@ -22,7 +26,9 @@ export const EVENTS: Record<string, SkyEvent> = {
     slug: "oktoberfest",
     name: "Oktoberfest",
     country: "Germany",
+    countryCode: "DE",
     when: "mid-September to early October",
+    months: [9, 10],
     blurb: "the world's largest Volksfest, held each year on Munich's Theresienwiese",
     primary: { city: "Munich", lat: 48.131, lon: 11.549 },
   },
@@ -30,7 +36,9 @@ export const EVENTS: Record<string, SkyEvent> = {
     slug: "formula-1-monaco",
     name: "Formula 1 Monaco Grand Prix",
     country: "Monaco",
+    countryCode: "MC",
     when: "late May",
+    months: [5],
     blurb: "the most prestigious race on the Formula 1 calendar, run through the streets of Monte Carlo",
     primary: { city: "Monaco", lat: 43.738, lon: 7.424 },
   },
@@ -38,7 +46,9 @@ export const EVENTS: Record<string, SkyEvent> = {
     slug: "world-cup",
     name: "FIFA World Cup 2026",
     country: "USA, Canada & Mexico",
+    countryCode: "US",
     when: "June to July 2026",
+    months: [6, 7],
     blurb: "the FIFA World Cup, co-hosted across North America",
     primary: { city: "New York / New Jersey", lat: 40.81, lon: -74.07 },
     locations: [

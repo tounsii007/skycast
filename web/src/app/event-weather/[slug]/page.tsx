@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EVENTS, EVENT_SLUGS } from "@/lib/seo/events";
 import { getForecastDirect, getBriefsDirect } from "@/lib/forecast-server";
-import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { compass } from "@/lib/units";
+import { getClimateBrief } from "@/lib/climate-server";
+import { weatherKind } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
 import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { EXTRA } from "@/lib/i18n-extra";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
-import { FaqList } from "@/components/seo/FaqList";
+import { EventView, type ClimMonth, type EventLive } from "@/components/seo/EventView";
 
 export const revalidate = 1800;
 
@@ -21,13 +21,16 @@ interface Props {
 }
 
 const round = (n: number) => Math.round(n);
+const EN = EXTRA["en"];
+const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+const enMonth = (m: number) => new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" }).format(Date.UTC(2001, m - 1, 1));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const e = EVENTS[slug];
   if (!e) return { title: "Event weather — not found" };
-  const title = `${e.name} Weather — Live Forecast & Conditions`;
-  const description = `Weather for ${e.name} in ${e.primary.city}, ${e.country} (${e.when}): live temperature, conditions, rain chance and wind to plan around the event.`;
+  const title = `${e.name} Weather — Forecast & Typical Conditions`;
+  const description = `Weather for ${e.name} in ${e.primary.city}, ${e.country} (${e.when}): the typical climate during the event plus live conditions when it is within range.`;
   const canonical = `${SITE_URL}/event-weather/${slug}`;
   return {
     title,
@@ -43,104 +46,94 @@ export default async function EventWeatherPage({ params }: Props) {
   const e = EVENTS[slug];
   if (!e) notFound();
 
-  // Multi-city event → batched briefs; single-location → full current forecast.
+  const year = new Date().getUTCFullYear();
+
+  // Climate normals for the event months in the host city — the headline "weather to
+  // expect", since most events fall outside the 16-day live forecast window.
+  let climate: ClimMonth[] = [];
+  let baseline: string | null = null;
+  try {
+    const clim = await getClimateBrief(SITE_URL, e.primary.lat, e.primary.lon, year);
+    if (clim) {
+      baseline = clim.baseline;
+      climate = e.months.map((m) => ({ month: m, temp: clim.monthlyTempNormal[m - 1] ?? null, precip: clim.monthlyPrecipNormal[m - 1] ?? null }));
+    }
+  } catch {
+    climate = [];
+  }
+
+  // Live conditions — only meaningful when the event is within the forecast window.
   const multi = e.locations && e.locations.length > 0;
-  let single: Awaited<ReturnType<typeof getForecastDirect>> | null = null;
-  let hosts: Array<{ city: string; temp: number; code: number; precip: number }> = [];
+  let live: EventLive | null = null;
+  let hosts: Array<{ city: string; temp: number; kind: string; precip: number }> = [];
   if (multi) {
     try {
       const briefs = await getBriefsDirect(e.locations!.map((l) => ({ lat: l.lat, lon: l.lon })));
-      hosts = e.locations!.map((l, i) => {
-        const b = briefs[i];
-        return b ? { city: l.city, temp: b.temperature, code: b.weatherCode, precip: b.precipProbMax } : null;
-      }).filter((x): x is NonNullable<typeof x> => x !== null);
+      hosts = e.locations!
+        .map((l, i) => {
+          const b = briefs[i];
+          return b ? { city: l.city, temp: b.temperature, kind: weatherKind(b.weatherCode), precip: b.precipProbMax } : null;
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null);
     } catch {
       hosts = [];
     }
   } else {
     try {
-      single = await getForecastDirect(e.primary.lat, e.primary.lon);
+      const f = await getForecastDirect(e.primary.lat, e.primary.lon);
+      if (f) {
+        const c = f.current;
+        const today = f.daily[0];
+        live = {
+          temp: c.temperature,
+          apparent: c.apparentTemperature,
+          kind: weatherKind(c.weatherCode),
+          tempMin: today?.tempMin ?? c.temperature,
+          tempMax: today?.tempMax ?? c.temperature,
+          precipProb: today?.precipitationProbability ?? 0,
+          windSpeed: c.windSpeed,
+          windDir: c.windDirection,
+          uv: c.uvIndex,
+        };
+      }
     } catch {
-      single = null;
+      live = null;
     }
   }
 
-  const lead = `${e.name} takes place in ${e.primary.city}, ${e.country} (${e.when}) — ${e.blurb}. Here is the live weather where it happens.`;
+  // English FAQ for the JSON-LD, built from the SAME templates the EN locale renders, so
+  // the structured data matches what a default-'en' crawler sees on the page.
+  const enMonths = e.months.map(enMonth).join("–");
+  const cTemps = climate.map((c) => c.temp).filter((x): x is number => x != null);
+  const cPrecs = climate.map((c) => c.precip).filter((x): x is number => x != null);
+  const enTemp = cTemps.length ? `${round(cTemps.reduce((a, b) => a + b, 0) / cTemps.length)}°C` : "—";
+  const enRain = cPrecs.length ? `${round(cPrecs.reduce((a, b) => a + b, 0) / cPrecs.length)} mm` : "—";
+  const fp = { name: e.name, city: e.primary.city, country: e.country, months: enMonths, temp: enTemp, rain: enRain };
   const faqs = [
-    { q: `What is the weather like for ${e.name}?`, a: lead },
-    { q: `When does ${e.name} take place?`, a: `${e.name} runs ${e.when} in ${e.primary.city}, ${e.country}.` },
+    { q: interp(EN["ev.faqQ1"], fp), a: interp(EN["ev.faqA1"], fp) },
+    { q: interp(EN["ev.faqQ2"], fp), a: interp(EN["ev.faqA2"], fp) },
   ];
-  const ld = jsonLdScript([trailLd([{ name: "Home", url: "" }, { name: `${e.name} weather`, url: `/event-weather/${slug}` }]), faqLd(faqs)]);
+  const ld = jsonLdScript([
+    trailLd([{ name: "Home", url: "" }, { name: `${e.name} weather`, url: `/event-weather/${slug}` }]),
+    faqLd(faqs),
+  ]);
 
   return (
-    <div className="space-y-5 pb-6">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href="/" className="transition hover:text-ink">Home</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">Event · {e.name}</span>
-      </nav>
-
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{e.name} Weather</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
-      </header>
-
-      {!multi && single && (
-        (() => {
-          const c = single.current;
-          const today = single.daily[0];
-          const cond = conditionLabel(weatherInfo(c.weatherCode).kind, "en");
-          return (
-            <section className="rounded-3xl glass p-5" aria-label="Current conditions">
-              <div className="flex items-end gap-4">
-                <span className="tnum text-6xl font-light leading-none text-ink">{round(c.temperature)}°</span>
-                <div className="pb-1">
-                  <div className="text-lg font-medium text-ink">{cond}</div>
-                  <div className="text-sm text-ink-soft">{e.primary.city} · feels like {round(c.apparentTemperature)}°C</div>
-                </div>
-              </div>
-              <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                {([
-                  ["Today", today ? `${round(today.tempMin)}–${round(today.tempMax)}°C` : "—"],
-                  ["Rain chance", `${round(today?.precipitationProbability ?? 0)}%`],
-                  ["Wind", `${round(c.windSpeed)} km/h ${compass(c.windDirection)}`],
-                  ["UV index", `${round(c.uvIndex)}`],
-                ] as const).map(([k, v]) => (
-                  <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
-                    <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{k}</dt>
-                    <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          );
-        })()
-      )}
-
-      {multi && hosts.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label="Host cities">
-          <h2 className="text-sm font-semibold text-ink">Weather across the host cities</h2>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {hosts.map((h) => (
-              <div key={h.city} className="inset-surface flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
-                <div className="min-w-0">
-                  <div className="truncate text-sm font-medium text-ink">{h.city}</div>
-                  <div className="truncate text-xs text-ink-dim">{conditionLabel(weatherInfo(h.code).kind, "en")} · {round(h.precip)}% rain</div>
-                </div>
-                <span className="tnum text-lg font-semibold text-ink">{round(h.temp)}°</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {((multi && hosts.length === 0) || (!multi && !single)) && (
-        <p className="text-sm text-ink-dim">Live weather is temporarily unavailable. Please refresh in a moment.</p>
-      )}
-      <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} />
-    <FaqList faqs={faqs} />
-    </div>
+      <EventView
+        name={e.name}
+        city={e.primary.city}
+        countryCode={e.countryCode}
+        country={e.country}
+        months={e.months}
+        climate={climate}
+        baseline={baseline}
+        live={live}
+        hosts={hosts}
+      >
+        <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} countryCode={e.countryCode} />
+      </EventView>
+    </>
   );
 }
