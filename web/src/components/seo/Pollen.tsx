@@ -6,7 +6,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
 import { getAirQualityDirect } from "@/lib/forecast-server";
 import { ACCENTS } from "@/lib/colors";
-import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -60,7 +60,12 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
     { q: ps(lang, "pollen.faqQ1", { city: city.name }), a: advice },
     { q: ps(lang, "pollen.faqQ2", { city: city.name }), a: advice },
   ];
-  const ld = jsonLdScript([placeLd(city, prefix), faqLd(faqs)]);
+  const updatedIso = new Date().toISOString();
+  const ld = jsonLdScript([
+    placeLd(city, prefix),
+    webPageLd({ path: `${prefix}/pollen/${slug.join("/")}`, name: `${city.name} Pollen Forecast`, dateModified: updatedIso, inLanguage: lang }),
+    faqLd(faqs),
+  ]);
 
   return (
     <div className="space-y-5 pb-6">
@@ -105,6 +110,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
         </div>
       </section>
     <FaqList faqs={faqs} lang={lang} />
+      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
   );
 }

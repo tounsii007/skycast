@@ -71,6 +71,26 @@ export function countryLd(countryCode: string, prefix = ""): object {
   };
 }
 
+/**
+ * Per-page WebPage node — carries the freshness (dateModified) + publisher/isPartOf
+ * links into the brand entity graph (#website/#org from the root layout). Added to the
+ * live data pages (weather/AQI/pollen) so each URL advertises when it was last updated
+ * and who publishes it (an E-E-A-T + Helpful-Content signal at 1.15M-page scale).
+ */
+export function webPageLd(opts: { path: string; name: string; dateModified?: string; inLanguage?: string }): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}${opts.path}#webpage`,
+    url: `${SITE_URL}${opts.path}`,
+    name: opts.name,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    publisher: { "@id": `${SITE_URL}/#org` },
+    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+    ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
+  };
+}
+
 export function placeLd(city: City, prefix = ""): object {
   return {
     "@context": "https://schema.org",

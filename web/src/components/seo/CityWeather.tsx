@@ -8,7 +8,7 @@ import { countryName, countrySlug, cityPath, citySlug, nearbyCities } from "@/li
 import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { compass, aqiBand } from "@/lib/units";
-import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
@@ -144,7 +144,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       a: today.precipitationProbability >= 30 ? `${round(today.precipitationProbability)}%.` : `${round(today.precipitationProbability)}%.`,
     });
   }
-  const ld = jsonLdScript([breadcrumbLd(city, weatherPrefix), placeLd(city, weatherPrefix), faqLd(faqs)]);
+  const updatedIso = new Date().toISOString(); // ISR render/revalidation time
+  const ld = jsonLdScript([
+    breadcrumbLd(city, weatherPrefix),
+    placeLd(city, weatherPrefix),
+    webPageLd({ path: `${weatherPrefix}${cityPath(city)}`, name: `${city.name} Weather Forecast`, dateModified: updatedIso, inLanguage: lang }),
+    faqLd(faqs),
+  ]);
 
   // Weather, air-quality, pollen, country and best-weather are all localized, so
   // their links keep the language prefix (weatherPrefix defined above).
@@ -306,6 +312,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </div>
       </section>
     <FaqList faqs={faqs} lang={lang} />
+      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
     </div>
   );
 }

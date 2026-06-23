@@ -39,6 +39,7 @@ export interface SummaryParts {
 
 export interface SeoDict {
   home: string;
+  freshness: string;
   feelsLike: string;
   next24h: (city: string) => string;
   airPollen: string;
@@ -74,6 +75,7 @@ const r = (n: number) => Math.round(n);
 const DICTS: Record<PageLang, SeoDict> = {
   en: {
     home: "Home",
+    freshness: "Live forecast, updated continuously. Data: Open-Meteo & MET Norway.",
     feelsLike: "Feels like",
     next24h: (c) => `Next 24 Hours in ${c}`,
     airPollen: "Air Quality & Pollen",
@@ -103,6 +105,7 @@ const DICTS: Record<PageLang, SeoDict> = {
   },
   de: {
     home: "Startseite",
+    freshness: "Live-Vorhersage, laufend aktualisiert. Daten: Open-Meteo & MET Norway.",
     feelsLike: "Gefühlt",
     next24h: (c) => `Nächste 24 Stunden in ${c}`,
     airPollen: "Luftqualität & Pollen",
@@ -132,6 +135,7 @@ const DICTS: Record<PageLang, SeoDict> = {
   },
   es: {
     home: "Inicio",
+    freshness: "Pronóstico en directo, actualizado continuamente. Datos: Open-Meteo y MET Norway.",
     feelsLike: "Sensación",
     next24h: (c) => `Próximas 24 horas en ${c}`,
     airPollen: "Calidad del aire y polen",
@@ -161,6 +165,7 @@ const DICTS: Record<PageLang, SeoDict> = {
   },
   fr: {
     home: "Accueil",
+    freshness: "Prévisions en direct, mises à jour en continu. Données : Open-Meteo et MET Norway.",
     feelsLike: "Ressenti",
     next24h: (c) => `Prochaines 24 heures à ${c}`,
     airPollen: "Qualité de l’air et pollen",
@@ -190,6 +195,7 @@ const DICTS: Record<PageLang, SeoDict> = {
   },
   it: {
     home: "Home",
+    freshness: "Previsioni in tempo reale, aggiornate di continuo. Dati: Open-Meteo e MET Norway.",
     feelsLike: "Percepita",
     next24h: (c) => `Prossime 24 ore a ${c}`,
     airPollen: "Qualità dell’aria e polline",
@@ -219,6 +225,7 @@ const DICTS: Record<PageLang, SeoDict> = {
   },
   pt: {
     home: "Início",
+    freshness: "Previsão ao vivo, atualizada continuamente. Dados: Open-Meteo e MET Norway.",
     feelsLike: "Sensação",
     next24h: (c) => `Próximas 24 horas em ${c}`,
     airPollen: "Qualidade do ar e pólen",
@@ -248,6 +255,7 @@ const DICTS: Record<PageLang, SeoDict> = {
   },
   nl: {
     home: "Home",
+    freshness: "Live verwachting, doorlopend bijgewerkt. Bron: Open-Meteo & MET Norway.",
     feelsLike: "Gevoelstemperatuur",
     next24h: (c) => `Komende 24 uur in ${c}`,
     airPollen: "Luchtkwaliteit & pollen",

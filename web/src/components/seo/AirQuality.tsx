@@ -6,7 +6,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
 import { getAirQualityDirect } from "@/lib/forecast-server";
 import { aqiBand } from "@/lib/units";
-import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
@@ -58,7 +58,12 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
     { q: ps(lang, "aqi.faqQ1", { city: city.name }), a: summary },
     { q: ps(lang, "aqi.faqQ2", { city: city.name }), a: advice },
   ];
-  const ld = jsonLdScript([placeLd(city, prefix), faqLd(faqs)]);
+  const updatedIso = new Date().toISOString();
+  const ld = jsonLdScript([
+    placeLd(city, prefix),
+    webPageLd({ path: `${prefix}/air-quality/${slug.join("/")}`, name: `${city.name} Air Quality`, dateModified: updatedIso, inLanguage: lang }),
+    faqLd(faqs),
+  ]);
 
   return (
     <div className="space-y-5 pb-6">
@@ -123,6 +128,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
         </div>
       </section>
     <FaqList faqs={faqs} lang={lang} />
+      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
   );
 }

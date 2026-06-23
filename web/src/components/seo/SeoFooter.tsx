@@ -83,6 +83,9 @@ export function SeoFooter() {
           {[...EXPLORE, ...more].map(([label, href]) => <FootLink key={href} href={href} label={label} />)}
         </Column>
       </div>
+      <div className="mx-auto mt-8 max-w-5xl border-t border-white/5 pt-4 text-xs text-ink-dim">
+        <Link href="/about" className="transition hover:text-ink">About &amp; data sources</Link>
+      </div>
     </footer>
   );
 }
