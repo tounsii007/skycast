@@ -375,6 +375,16 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
         children: [
           Row(
             children: [
+              // Explicit leaderboard rank (1 = best for this tab's criterion),
+              // score-tinted — pairs with the Top-pick badge on #1.
+              Container(
+                width: 22,
+                height: 22,
+                margin: const EdgeInsets.only(right: 10),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: sl.color.withValues(alpha: 0.14), shape: BoxShape.circle),
+                child: Text('${i + 1}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: sl.color)),
+              ),
               Text(flagEmoji(r.dest.countryCode), style: const TextStyle(fontSize: 26)),
               const SizedBox(width: 12),
               Expanded(
