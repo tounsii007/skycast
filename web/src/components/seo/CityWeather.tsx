@@ -10,6 +10,8 @@ import { compass, aqiBand } from "@/lib/units";
 import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
+import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { Wind } from "lucide-react";
 import type { ForecastVariant } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
 
@@ -44,6 +46,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
   const startIdx = Math.max(0, fc.hourly.findIndex((h) => h.time >= c.time));
   const hours = fc.hourly.slice(startIdx, startIdx + 24);
+  // Per-day wind range (min–max sustained km/h) folded out of the hourly series,
+  // keyed by ISO date — the daily payload only carries the max, so the low end is
+  // derived here. Falls back to windSpeedMax for days the hourly window misses.
+  const windByDay = new Map<string, { min: number; max: number }>();
+  for (const h of fc.hourly) {
+    const day = h.time.slice(0, 10);
+    const cur = windByDay.get(day);
+    if (!cur) windByDay.set(day, { min: h.windSpeed, max: h.windSpeed });
+    else {
+      if (h.windSpeed < cur.min) cur.min = h.windSpeed;
+      if (h.windSpeed > cur.max) cur.max = h.windSpeed;
+    }
+  }
   const aqi = air ? aqiBand(air.aqi, lang) : null;
 
   const summary = t.summary({
@@ -216,14 +231,24 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <section className="rounded-3xl glass p-5" aria-label="16-day forecast">
         <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
         <ul className="mt-3 divide-y divide-white/5">
-          {fc.daily.map((d) => (
-            <li key={d.date} className="flex items-center justify-between gap-3 py-2 text-sm">
-              <span className="w-28 shrink-0 text-ink-soft">{fmtDay(d.date)}</span>
-              <span className="flex-1 truncate text-ink-dim">{conditionLabel(weatherInfo(d.weatherCode).kind, lang)}</span>
-              <span className="tnum w-10 text-right text-ink-dim">{round(d.precipitationProbability)}%</span>
-              <span className="tnum w-20 text-right font-medium text-ink">{round(d.tempMin)}° / {round(d.tempMax)}°</span>
-            </li>
-          ))}
+          {fc.daily.map((d) => {
+            const dayCond = conditionLabel(weatherInfo(d.weatherCode).kind, lang);
+            const w = windByDay.get(d.date);
+            const wMin = round(w ? w.min : d.windSpeedMax);
+            const wMax = round(w ? Math.max(w.max, d.windSpeedMax) : d.windSpeedMax);
+            return (
+              <li key={d.date} className="flex items-center gap-3 py-2 text-sm">
+                <span className="w-16 shrink-0 text-ink-soft sm:w-24">{fmtDay(d.date)}</span>
+                <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} windSpeed={wMax} label={dayCond} className="size-7 shrink-0" />
+                <span className="min-w-0 flex-1 truncate text-ink-dim">{dayCond}</span>
+                <span className="hidden items-center gap-1 tnum text-xs text-ink-dim sm:flex" title={`${t.facts.wind}: ${wMin}–${wMax} ${kmh}`}>
+                  <Wind className="size-3 shrink-0" aria-hidden="true" />{wMin}–{wMax} {kmh}
+                </span>
+                <span className="tnum w-9 shrink-0 text-right text-ink-dim">{round(d.precipitationProbability)}%</span>
+                <span className="tnum w-16 shrink-0 text-right font-medium text-ink sm:w-20">{round(d.tempMin)}° / {round(d.tempMax)}°</span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
