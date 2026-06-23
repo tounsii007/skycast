@@ -10,6 +10,7 @@ import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
+import { factLevel, levelLabel, LEVEL_COLORS, type FactLevel } from "@/lib/seo/fact-levels";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { CountUp } from "@/components/ui/CountUp";
 import { Sparkline } from "@/components/ui/Sparkline";
@@ -110,20 +111,23 @@ export function CurrentHero() {
   const windSubs = [`${t("wind.from")} ${compass(c.windDirection)}`];
   if (c.windGusts > c.windSpeed) windSubs.push(`${t("wind.gusts")} ${fmtSpeed(c.windGusts, units, tag)} ${spd}`);
 
-  const chips: Array<{ icon: typeof Wind; label: string; value: string; subs?: string[]; valueColor?: string; iconColor?: string }> = [
-    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, subs: windSubs },
-    { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%` },
-    { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dewPoint(c.temperature, c.humidity), units, true, tag) },
-    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa` },
+  const dew = dewPoint(c.temperature, c.humidity);
+  const visKm = c.visibility / 1000;
+  const hasVis = Number.isFinite(visKm) && visKm > 0;
+  // Each chip carries a low/normal/high/very-high band so its value is colour-coded
+  // + status-tagged, matching the SEO city pages (uv keeps its own descriptive band).
+  const chips: Array<{ icon: typeof Wind; label: string; value: string; subs?: string[]; valueColor?: string; iconColor?: string; level?: FactLevel }> = [
+    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, subs: windSubs, level: factLevel("wind", c.windSpeed) },
+    { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, level: factLevel("humidity", c.humidity) },
+    { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), level: factLevel("temp", dew) },
+    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, level: factLevel("pressure", c.pressure) },
     {
       icon: Eye,
       label: t("m.visibility"),
-      value:
-        Number.isFinite(c.visibility) && c.visibility > 0
-          ? `${fmtNum(Math.round(toDistance(c.visibility / 1000, units)), tag)} ${dist}`
-          : "—",
+      value: hasVis ? `${fmtNum(Math.round(toDistance(visKm, units)), tag)} ${dist}` : "—",
+      level: hasVis ? factLevel("visibility", visKm) : undefined,
     },
-    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%` },
+    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, level: factLevel("cloud", c.cloudCover) },
     { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), subs: [uv.label], valueColor: uv.color, iconColor: uv.color },
   ];
 
@@ -269,10 +273,22 @@ export function CurrentHero() {
                     strokeWidth={1.75}
                   />
                 </span>
-                <span className="tnum truncate text-sm font-medium text-ink" style={chip.valueColor ? { color: chip.valueColor } : undefined}>
+                <span
+                  className={`tnum truncate text-sm font-semibold ${chip.valueColor || chip.level != null ? "" : "text-ink"}`}
+                  style={{ color: chip.valueColor ?? (chip.level != null ? LEVEL_COLORS[chip.level] : undefined) }}
+                >
                   {chip.value}
                 </span>
               </div>
+              {chip.level != null && !chip.valueColor && (
+                <span
+                  className="mt-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold"
+                  style={{ background: `${LEVEL_COLORS[chip.level]}1f`, color: LEVEL_COLORS[chip.level] }}
+                >
+                  <span className="size-1 rounded-full" style={{ background: LEVEL_COLORS[chip.level] }} aria-hidden="true" />
+                  {levelLabel(code, chip.level)}
+                </span>
+              )}
               {chip.subs?.map((s, i) => (
                 <div key={i} className="mt-0.5 truncate text-[10px] text-ink-dim">
                   {s}
