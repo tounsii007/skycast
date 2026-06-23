@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import { allCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths, topWorldCities, citySlug } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
+import { EVENT_SLUGS } from "@/lib/seo/events";
 
 /**
  * Split sitemap (App Router `generateSitemaps`). Google caps a sitemap at 50 000
@@ -50,6 +51,7 @@ function seoPaths(): string[] {
   for (const p of cities) out.push(p.replace("/weather/", "/faq/")); // auto FAQ pages
   // Global activity rankings.
   for (const a of ["hiking", "running", "cycling", "camping", "grilling"]) out.push(`/best-weather-for-${a}`);
+  for (const ev of EVENT_SLUGS) out.push(`/event-weather/${ev}`); // curated events
   for (const s of skiSlugs()) out.push(`/ski/${s}`); // ski resorts
   for (const s of beachSlugs()) out.push(`/beach/${s}`); // beaches
   // Climate + best-time pages are ERA5-backed (rate-limited), so only the top
