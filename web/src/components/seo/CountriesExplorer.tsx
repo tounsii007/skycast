@@ -5,7 +5,7 @@
 // names, shows a flag + live min/max temperature per country, and adds a search box +
 // continent filter. SSR (default 'en') renders the English title for SEO; the user sees
 // their language.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Search } from "lucide-react";
@@ -57,9 +57,15 @@ export function CountriesExplorer({ countries }: { countries: Country[] }) {
     return m;
   }, [data]);
 
+  // localizedCountry uses Intl.DisplayNames, whose ICU data differs between Node (SSR)
+  // and the browser for some regions (e.g. "Falkland Islands" vs "Falkland Islands
+  // (Islas Malvinas)") — which would hydration-mismatch. So render the deterministic
+  // English name on SSR + the first client paint, then localize after mount.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const localized = useMemo(
-    () => countries.map((c) => ({ ...c, label: localizedCountry(c.cc, code, c.name) })),
-    [countries, code],
+    () => countries.map((c) => ({ ...c, label: mounted ? localizedCountry(c.cc, code, c.name) : c.name })),
+    [countries, code, mounted],
   );
   const q = query.trim().toLowerCase();
   const filtered = localized
