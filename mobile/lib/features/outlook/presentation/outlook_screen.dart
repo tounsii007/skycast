@@ -455,7 +455,7 @@ class _HeatmapViewState extends State<_HeatmapView> with SingleTickerProviderSta
   Widget build(BuildContext context) {
     final samples = widget.samples, bbox = widget.bbox, rings = widget.rings;
     if (samples.isEmpty || bbox == null) {
-      return Center(child: Text(context.l10n.t('lbl.couldntLoad'), style: TextStyle(color: AppColors.inkDim)));
+      return ErrorRetry(message: context.l10n.t('lbl.couldntLoad'));
     }
     final hasShape = rings != null && rings.isNotEmpty;
     return LayoutBuilder(builder: (context, c) {

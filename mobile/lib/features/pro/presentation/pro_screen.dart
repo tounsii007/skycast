@@ -45,7 +45,7 @@ class ProScreen extends ConsumerWidget {
           },
           data: (d) {
             if (d.hourly.isEmpty) {
-              return Center(child: Text(l.t('lbl.couldntLoad'), style: TextStyle(color: AppColors.inkDim)));
+              return ErrorRetry(onRetry: () => ref.invalidate(proDataProvider));
             }
             final p = ProInsights.from(d);
             return ListView(

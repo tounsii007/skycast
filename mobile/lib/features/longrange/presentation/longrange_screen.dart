@@ -41,7 +41,7 @@ class LongrangeScreen extends ConsumerWidget {
           },
           data: (d) {
             if (d.days.isEmpty) {
-              return Center(child: Text(l.t('lbl.couldntLoad'), style: TextStyle(color: AppColors.inkDim)));
+              return ErrorRetry(onRetry: () => ref.invalidate(longrangeProvider));
             }
             final tr = d.trend16;
             final trend = tr > 0.5 ? (l.t('lr.warming'), AppColors.hot) : tr < -0.5 ? (l.t('lr.cooling'), AppColors.cold) : (l.t('lr.steady'), AppColors.inkSoft);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.6
+- Consistent empty/error states: Pro, Long-range and Outlook now use the modern
+  animated ErrorRetry (with retry where a provider is available) instead of bare
+  centred text.
+
 ## 1.4.5
 - History: error and empty states now use the modern, animated ErrorRetry
   (actionable retry on error; a clear empty state for no-data) instead of bare
