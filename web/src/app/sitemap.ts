@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { allCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths } from "@/lib/seo/locations";
+import { allCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths, topWorldCities, citySlug } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
 
@@ -51,6 +51,16 @@ function seoPaths(): string[] {
   for (const a of ["hiking", "running", "cycling", "camping", "grilling"]) out.push(`/best-weather-for-${a}`);
   for (const s of skiSlugs()) out.push(`/ski/${s}`); // ski resorts
   for (const s of beachSlugs()) out.push(`/beach/${s}`); // beaches
+  // Climate + best-time pages are ERA5-backed (rate-limited), so only the top
+  // cities are listed; the long tail is ISR-reachable via internal links.
+  const climSeen = new Set<string>();
+  for (const c of topWorldCities(200)) {
+    const s = citySlug(c);
+    if (climSeen.has(s)) continue;
+    climSeen.add(s);
+    out.push(`/climate/${s}`);
+    out.push(`/best-time-to-visit/${s}`);
+  }
   // Curated comparison pages (the combinatorial space is unbounded, so only the
   // showcase pairs are listed; the rest are reachable but not crawled wholesale).
   for (const pair of ["london-vs-paris", "new-york-city-vs-los-angeles", "tokyo-vs-singapore", "dubai-vs-doha", "barcelona-vs-rome"]) {

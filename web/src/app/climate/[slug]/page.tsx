@@ -1,0 +1,145 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
+import { getClimateBrief } from "@/lib/climate-server";
+import type { ClimateRecord } from "@/lib/climate";
+import { tempColor } from "@/lib/units";
+import { ACCENTS } from "@/lib/colors";
+import { SITE_URL } from "@/lib/site";
+import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { AnimatedBars } from "@/components/seo/AnimatedBars";
+
+export const revalidate = 86400;
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+const round = (n: number) => Math.round(n);
+const MONTHS_SHORT = Array.from({ length: 12 }, (_, m) => new Date(Date.UTC(2001, m, 1)).toLocaleDateString("en", { month: "short", timeZone: "UTC" }));
+const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => new Date(Date.UTC(2001, m, 1)).toLocaleDateString("en", { month: "long", timeZone: "UTC" }));
+const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const r = resolveCityLoose([slug]);
+  if (!r) return { title: "Climate — location not found | SKYCAST" };
+  const country = countryName(r.city.countryCode);
+  const title = `${r.city.name} Climate — Monthly Averages, Records & Trends | SKYCAST`;
+  const description = `The climate of ${r.city.name}, ${country}: month-by-month temperature and rainfall averages, all-time records and the warming trend, from 10 years of ERA5 reanalysis.`;
+  const canonical = `${SITE_URL}/climate/${slug}`;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function ClimateCityPage({ params }: Props) {
+  const { slug } = await params;
+  const r = resolveCityLoose([slug]);
+  if (!r) notFound();
+  const { city } = r;
+  const country = countryName(city.countryCode);
+
+  const year = new Date().getUTCFullYear();
+  let clim: Awaited<ReturnType<typeof getClimateBrief>> | null = null;
+  try {
+    clim = await getClimateBrief(SITE_URL, city.lat, city.lon, year);
+  } catch {
+    clim = null;
+  }
+
+  if (!clim) {
+    return (
+      <div className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Climate of {city.name}, {country}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">Climate data is temporarily unavailable. Please refresh in a moment.</p>
+      </div>
+    );
+  }
+
+  const temps = clim.monthlyTempNormal;
+  const valid = temps.map((t, m) => ({ t, m })).filter((x): x is { t: number; m: number } => x.t != null);
+  const warmest = valid.reduce((a, b) => (b.t > a.t ? b : a), valid[0]);
+  const coolest = valid.reduce((a, b) => (b.t < a.t ? b : a), valid[0]);
+  const bars = temps.map((t, m) => ({ label: MONTHS_SHORT[m], value: t != null ? round(t) : 0, color: t != null ? tempColor(t) : "#5b6b8c" }));
+
+  const anomaly = clim.annualAnomaly;
+  const anomalyText = Number.isFinite(anomaly)
+    ? `${year} has been running ${Math.abs(anomaly).toFixed(1)}°C ${anomaly >= 0 ? "above" : "below"} the ${clim.baseline} average`
+    : "";
+  const summary =
+    `The climate of ${city.name}, ${country}: the warmest month is ${MONTHS_LONG[warmest.m]} (avg ${round(warmest.t)}°C) and the coolest is ${MONTHS_LONG[coolest.m]} (avg ${round(coolest.t)}°C). ` +
+    (anomalyText ? `${anomalyText}. ` : "") +
+    `Monthly averages and all-time records below are computed from ${clim.baseline} ERA5 reanalysis.`;
+
+  const records: Array<{ label: string; rec: ClimateRecord | null; unit: string; accent: string }> = [
+    { label: "Hottest day", rec: clim.warmest, unit: "°C", accent: ACCENTS.bad },
+    { label: "Coldest day", rec: clim.coldest, unit: "°C", accent: "#56b4e9" },
+    { label: "Wettest day", rec: clim.wettest, unit: " mm", accent: ACCENTS.mod },
+    { label: "Warmest night", rec: clim.warmestNight, unit: "°C", accent: ACCENTS.warn },
+  ];
+
+  const faqs = [
+    { q: `What is the climate like in ${city.name}?`, a: summary },
+    { q: `What is the hottest month in ${city.name}?`, a: `The warmest month in ${city.name} is ${MONTHS_LONG[warmest.m]}, with an average temperature of ${round(warmest.t)}°C.` },
+  ];
+  const ld = jsonLdScript([placeLd(city), faqLd(faqs)]);
+
+  return (
+    <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href="/" className="transition hover:text-ink">Home</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={cityPath(city)} className="transition hover:text-ink">{city.name}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">Climate</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Climate of {city.name}, {country}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">Average monthly temperature</h2>
+        <div className="mt-3">
+          <AnimatedBars bars={bars} unit="°" height={72} />
+        </div>
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label="Climate records">
+        <h2 className="text-sm font-semibold text-ink">Records (last 10 years)</h2>
+        <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {records.map(({ label, rec, unit, accent }) => (
+            <div key={label} className="inset-surface rounded-2xl px-3 py-3">
+              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</dt>
+              {rec ? (
+                <>
+                  <dd className="tnum mt-1 text-lg font-semibold" style={{ color: accent }}>{round(rec.value)}{unit}</dd>
+                  <dd className="text-[10px] text-ink-dim">{fmtDate(rec.date)}</dd>
+                </>
+              ) : (
+                <dd className="mt-1 text-sm text-ink-dim">—</dd>
+              )}
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather forecast</Link>
+          <Link href={`/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Best time to visit</Link>
+        </div>
+      </section>
+    </div>
+  );
+}

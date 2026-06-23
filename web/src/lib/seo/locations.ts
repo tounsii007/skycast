@@ -211,6 +211,28 @@ export function countryCodeFromSlug(slug: string): string | null {
   return countryBySlug!.get(slug) ?? null;
 }
 
+export interface ResolvedPlace {
+  lat: number;
+  lon: number;
+  name: string; // display name (city or country)
+  countryCode: string;
+  isCountry: boolean;
+}
+
+/** Resolve a loose place slug to representative coordinates: a city (or its
+ *  exonym) first, else a country (→ its largest city's coordinates, country name).
+ *  Powers /best-time-to-visit/<place> which accepts cities AND countries. */
+export function resolvePlaceLoose(slug: string): ResolvedPlace | null {
+  const city = resolveCityLoose([slug]);
+  if (city) return { lat: city.city.lat, lon: city.city.lon, name: city.city.name, countryCode: city.city.countryCode, isCountry: false };
+  const cc = countryCodeFromSlug(slug);
+  if (cc) {
+    const top = topCitiesOf(cc, 1)[0];
+    if (top) return { lat: top.lat, lon: top.lon, name: countryName(cc), countryCode: cc, isCountry: true };
+  }
+  return null;
+}
+
 /** The top-N most populous cities worldwide, deduped by canonical slug — the pool
  *  the global activity / best-weather rankings score. */
 let topWorld: City[] | null = null;
