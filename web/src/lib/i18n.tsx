@@ -8,8 +8,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { EXTRA } from "./i18n-extra";
 import { STRINGS } from "./i18n-strings";
+import { SEO_LANGS } from "./seo/i18n-seo";
 
 /** A supported UI language: BCP-47 code, native name, and ISO country for its flag. */
 export interface Locale {
@@ -135,12 +137,19 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Keep <html lang/dir> in sync so the document and RTL languages render right.
+  // On a localized SEO route (/de/…, /es/…) the PAGE language wins — those pages are
+  // server-rendered in the route language, so <html lang> must match the rendered
+  // content, not the visitor's app-locale preference. Elsewhere the app locale drives
+  // it. (Reading the pathname here keeps this the SINGLE owner of <html lang>, so it is
+  // not clobbered by — nor clobbers — any per-route effect.)
+  const pathname = usePathname();
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = code;
-      document.documentElement.dir = RTL.has(code) ? "rtl" : "ltr";
-    }
-  }, [code]);
+    if (typeof document === "undefined") return;
+    const seg = (pathname ?? "").split("/")[1] ?? "";
+    const effective = (SEO_LANGS as readonly string[]).includes(seg) ? seg : code;
+    document.documentElement.lang = effective;
+    document.documentElement.dir = RTL.has(effective) ? "rtl" : "ltr";
+  }, [code, pathname]);
 
   const setCode = (c: string) => {
     const next = SUPPORTED.has(c) ? c : "en";
