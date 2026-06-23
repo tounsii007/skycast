@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.10
+- Performance: remaining CustomPaint renders isolated in RepaintBoundary — the
+  home sun-arc, the aviation flight-category scale, and the outlook country
+  silhouette/shadow overlays.
+
 ## 1.4.9
 - Performance: the History temperature-range chart and the Long-range cone +
   spine charts are now isolated in RepaintBoundary layers, so list scrolling no

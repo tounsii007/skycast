@@ -135,7 +135,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
           tween: Tween(begin: 0, end: 1),
           duration: const Duration(milliseconds: 700),
           curve: Curves.easeOutCubic,
-          builder: (_, t, _) => SizedBox(height: 12, width: double.infinity, child: CustomPaint(painter: _ScalePainter(value, max, bounds, colors, t))),
+          builder: (_, t, _) => SizedBox(height: 12, width: double.infinity, child: RepaintBoundary(child: CustomPaint(painter: _ScalePainter(value, max, bounds, colors, t)))),
         ),
       ],
     );

@@ -308,7 +308,7 @@ class SunriseCard extends StatelessWidget {
         children: [
           SectionLabel(context.l10n.t('sec.sunriseSunset')),
           const SizedBox(height: 10),
-          SizedBox(height: 70, child: CustomPaint(size: Size.infinite, painter: _SunArcPainter(frac))),
+          SizedBox(height: 70, child: RepaintBoundary(child: CustomPaint(size: Size.infinite, painter: _SunArcPainter(frac)))),
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

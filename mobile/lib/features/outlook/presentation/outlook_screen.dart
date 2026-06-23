@@ -476,11 +476,11 @@ class _HeatmapViewState extends State<_HeatmapView> with SingleTickerProviderSta
         child: Stack(
           children: [
             if (hasShape)
-              Positioned.fill(child: CustomPaint(painter: _ShadowPainter(rings, bbox))),
+              Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: _ShadowPainter(rings, bbox)))),
             Positioned.fill(child: heat),
             if (ambient != null) Positioned.fill(child: ambient),
             if (hasShape)
-              Positioned.fill(child: CustomPaint(painter: _OutlinePainter(rings, bbox))),
+              Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: _OutlinePainter(rings, bbox)))),
             for (final p in widget.pills)
               Positioned(
                 left: (bbox.nx(p.city.lon) * w - 22).clamp(0, w - 44),
