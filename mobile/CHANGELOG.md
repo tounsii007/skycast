@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+- Home metric tiles now colour-code their value by magnitude band (low/normal/
+  high/very-high) and show a status pill — matching the web city pages. Ported
+  the web `fact-levels` thresholds (humidity, dew point, cloud, pressure,
+  visibility); band labels localized across all 30 locales.
+
 ## 1.3.0
 - Light theme: a full daylight palette alongside the original dark one, switchable
   in Settings → Appearance (System / Light / Dark, persisted). The whole UI —

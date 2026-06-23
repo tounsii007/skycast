@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/fact_levels.dart';
 import '../../../../core/utils/units.dart';
 import '../../../../core/widgets/arc_gauge.dart';
 import '../../../../core/widgets/glass_card.dart';
@@ -64,12 +65,21 @@ class MetricTiles extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = forecast.current;
     final l = context.l10n;
+    final visKm = c.visibility / 1000;
+    final dew = dewPoint(c.temperature, c.humidity);
+    // Each tile colour-codes its value + shows a status pill by magnitude band
+    // (mobile port of the web city-page fact cards — see fact_levels.dart).
+    _Tile band(IconData icon, String label, String value, String sub, FactMetric m, double v) {
+      final lvl = factLevel(m, v);
+      return _Tile(icon, label, value, sub, tone: levelColors[lvl], toneLabel: l.t(levelLabelKey(lvl)));
+    }
+
     final tiles = [
-      _Tile(Icons.water_drop_outlined, l.t('sec.humidity'), '${c.humidity}%', ''),
-      _Tile(Icons.thermostat_rounded, l.t('lbl.dewPoint'), fmtTemp(dewPoint(c.temperature, c.humidity), units), ''),
-      _Tile(Icons.cloud_outlined, l.t('lbl.cloudCover'), '${c.cloudCover}%', ''),
-      _Tile(Icons.speed_rounded, l.t('lbl.pressure'), '${c.pressure.round()}', 'hPa'),
-      _Tile(Icons.visibility_outlined, l.t('lbl.visibility'), toDistance(c.visibility / 1000, units).round().toString(), distUnit(units)),
+      band(Icons.water_drop_outlined, l.t('sec.humidity'), '${c.humidity}%', '', FactMetric.humidity, c.humidity.toDouble()),
+      band(Icons.thermostat_rounded, l.t('lbl.dewPoint'), fmtTemp(dew, units), '', FactMetric.temp, dew),
+      band(Icons.cloud_outlined, l.t('lbl.cloudCover'), '${c.cloudCover}%', '', FactMetric.cloud, c.cloudCover.toDouble()),
+      band(Icons.speed_rounded, l.t('lbl.pressure'), '${c.pressure.round()}', 'hPa', FactMetric.pressure, c.pressure),
+      band(Icons.visibility_outlined, l.t('lbl.visibility'), toDistance(visKm, units).round().toString(), distUnit(units), FactMetric.visibility, visKm),
     ];
     return Column(children: [
       WindCompassCard(forecast: forecast, units: units),
@@ -80,7 +90,7 @@ class MetricTiles extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         mainAxisSpacing: 14,
         crossAxisSpacing: 14,
-        childAspectRatio: 2.5,
+        childAspectRatio: 1.95,
         children: tiles.animate(interval: 40.ms).fadeIn(duration: 280.ms).slideY(begin: 0.1, curve: Curves.easeOutCubic),
       ),
     ]);
@@ -221,12 +231,14 @@ class _Tile extends StatelessWidget {
   final String label;
   final String value;
   final String sub;
-  const _Tile(this.icon, this.label, this.value, this.sub);
+  final Color? tone; // magnitude-band colour for the value + status pill
+  final String? toneLabel; // band label; null → no pill
+  const _Tile(this.icon, this.label, this.value, this.sub, {this.tone, this.toneLabel});
 
   @override
   Widget build(BuildContext context) {
     return GlassCard(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: Row(
         children: [
           Container(
@@ -244,10 +256,22 @@ class _Tile extends StatelessWidget {
                 Text(label.toUpperCase(), style: TextStyle(fontSize: 9.5, letterSpacing: 1, color: AppColors.inkDim)),
                 const SizedBox(height: 2),
                 Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-                  Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink))),
+                  Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: tone ?? AppColors.ink))),
                   const SizedBox(width: 4),
                   Flexible(child: Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: AppColors.inkSoft))),
                 ]),
+                if (toneLabel != null && tone != null) ...[
+                  const SizedBox(height: 4),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                    decoration: BoxDecoration(color: tone!.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(20)),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Container(width: 4, height: 4, decoration: BoxDecoration(color: tone, shape: BoxShape.circle)),
+                      const SizedBox(width: 4),
+                      Text(toneLabel!, style: TextStyle(fontSize: 8.5, fontWeight: FontWeight.w700, color: tone)),
+                    ]),
+                  ),
+                ],
               ],
             ),
           ),
