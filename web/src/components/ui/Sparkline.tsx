@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { BRAND } from "@/lib/colors";
@@ -101,51 +101,71 @@ export function Sparkline({
     return () => ro.disconnect();
   }, []);
 
-  if (!values.length) return null;
+  // All curve geometry (point map + d3 paths + y-scale) is memoized so it is
+  // computed ONCE per data/size change — not on every scrub-hover re-render, which
+  // is the hot path (a pointer move sets `hover`/`anchor` and would otherwise
+  // re-run Math.min/max + two d3 path generators each frame). Keyed on the inputs
+  // that actually change the shape; `hover`/`anchor` are intentionally excluded.
+  const geom = useMemo(() => {
+    if (!values.length) return null;
+    const dataMin = Math.min(...values);
+    const dataMax = Math.max(...values);
+    const min = zeroBaseline ? Math.min(0, dataMin) : dataMin;
+    const max = dataMax;
+    const span = max - min || 1;
+    const pad = strokeWidth + 2;
+    const stepX = (w - pad * 2) / (values.length - 1 || 1);
 
-  const dataMin = Math.min(...values);
-  const dataMax = Math.max(...values);
-  const min = zeroBaseline ? Math.min(0, dataMin) : dataMin;
-  const max = dataMax;
-  const span = max - min || 1;
-  const pad = strokeWidth + 2;
-  const stepX = (w - pad * 2) / (values.length - 1 || 1);
+    const pts: [number, number][] = values.map((v, i) => [
+      pad + i * stepX,
+      pad + (1 - (v - min) / span) * (height - pad * 2),
+    ]);
 
-  const pts: [number, number][] = values.map((v, i) => [
-    pad + i * stepX,
-    pad + (1 - (v - min) / span) * (height - pad * 2),
-  ]);
+    // Optional second series on its OWN y-scale (independent magnitude), so two
+    // differently-scaled renewables overlay by shape; same x-step as the primary.
+    const ovPts: [number, number][] | null =
+      overlaySeries && overlaySeries.values.length
+        ? (() => {
+            const oMin0 = Math.min(...overlaySeries.values);
+            const oMax = Math.max(...overlaySeries.values);
+            const oMin = zeroBaseline ? Math.min(0, oMin0) : oMin0;
+            const oSpan = oMax - oMin || 1;
+            return overlaySeries.values.map(
+              (v, i) => [pad + i * stepX, pad + (1 - (v - oMin) / oSpan) * (height - pad * 2)] as [number, number],
+            );
+          })()
+        : null;
 
-  // Optional second series on its OWN y-scale (independent magnitude), so two
-  // differently-scaled renewables overlay by shape; same x-step as the primary.
-  const ovPts: [number, number][] | null =
-    overlaySeries && overlaySeries.values.length
-      ? (() => {
-          const oMin0 = Math.min(...overlaySeries.values);
-          const oMax = Math.max(...overlaySeries.values);
-          const oMin = zeroBaseline ? Math.min(0, oMin0) : oMin0;
-          const oSpan = oMax - oMin || 1;
-          return overlaySeries.values.map(
-            (v, i) => [pad + i * stepX, pad + (1 - (v - oMin) / oSpan) * (height - pad * 2)] as [number, number],
-          );
-        })()
-      : null;
+    // d3-shape: a monotone-cubic curve (smooth, no overshoot — the sparkline
+    // standard) for both the stroke and the gradient area. Always renders the
+    // FULL series, edge to edge.
+    const lineGen = d3line<[number, number]>().x((d) => d[0]).y((d) => d[1]).curve(curveMonotoneX);
+    const areaGen = d3area<[number, number]>().x((d) => d[0]).y0(height).y1((d) => d[1]).curve(curveMonotoneX);
+    const line = lineGen(pts) ?? "";
+    const area = areaGen(pts) ?? "";
+    const ovLine = ovPts ? (lineGen(ovPts) ?? "") : "";
 
-  // d3-shape: a monotone-cubic curve (smooth, no overshoot — the sparkline
-  // standard) for both the stroke and the gradient area. Always renders the
-  // FULL series, edge to edge.
-  const lineGen = d3line<[number, number]>().x((d) => d[0]).y((d) => d[1]).curve(curveMonotoneX);
-  const areaGen = d3area<[number, number]>().x((d) => d[0]).y0(height).y1((d) => d[1]).curve(curveMonotoneX);
-  const line = lineGen(pts) ?? "";
-  const area = areaGen(pts) ?? "";
+    // Shared y-mapping (value → pixel) so reference overlays line up with the curve.
+    const yOf = (v: number) => clamp(pad + (1 - (v - min) / span) * (height - pad * 2), 0, height);
 
-  // Shared y-mapping (value → pixel) so reference overlays line up with the curve.
-  const yOf = (v: number) => clamp(pad + (1 - (v - min) / span) * (height - pad * 2), 0, height);
+    return {
+      pts,
+      ovPts,
+      line,
+      area,
+      ovLine,
+      yOf,
+      pad,
+      leftPct: (i: number) => `${(pts[i][0] / w) * 100}%`,
+      topPx: (i: number) => `${pts[i][1]}px`,
+    };
+  }, [values, overlaySeries, height, w, zeroBaseline, strokeWidth]);
+
+  if (!geom) return null;
+  const { pts, ovPts, line, area, ovLine, yOf, pad, leftPct, topPx } = geom;
 
   const id = `sp-${color.replace(/[^a-z0-9]/gi, "")}`;
   const animated = animate && !reduce;
-  const leftPct = (i: number) => `${(pts[i][0] / w) * 100}%`;
-  const topPx = (i: number) => `${pts[i][1]}px`;
 
   // Set the hovered index AND the body-portal anchor (the point's viewport
   // position), so the readout chip can't be clipped by an overflow-hidden card.
@@ -213,9 +233,8 @@ export function Sparkline({
         </defs>
 
         {band && (() => {
-          const yFor = (v: number) => clamp(pad + (1 - (v - min) / span) * (height - pad * 2), 0, height);
-          const yA = yFor(band.from);
-          const yB = yFor(band.to);
+          const yA = yOf(band.from);
+          const yB = yOf(band.to);
           return (
             <rect x={0} y={Math.min(yA, yB)} width={w} height={Math.abs(yA - yB)} fill={band.color ?? color} fillOpacity={0.12} />
           );
@@ -261,7 +280,7 @@ export function Sparkline({
 
         {ovPts && (
           <motion.path
-            d={lineGen(ovPts) ?? ""}
+            d={ovLine}
             fill="none"
             stroke={overlaySeries!.color}
             strokeWidth={strokeWidth}
