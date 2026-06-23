@@ -34,7 +34,7 @@ export interface History {
   days: HistoryDay[];
 }
 
-interface RawHistory {
+export interface RawHistory {
   latitude?: number;
   longitude?: number;
   timezone?: string;

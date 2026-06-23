@@ -11,8 +11,10 @@ import {
   AIR_CURRENT_VARS,
   BRIEF_CURRENT_VARS,
   BRIEF_DAILY_VARS,
+  HISTORY_DAILY_VARS,
 } from "@/lib/open-meteo-fields";
 import { mapRawForecast, mapRawAir, mapBrief, type RawForecast, type RawAir, type CurrentBrief } from "@/lib/open-meteo";
+import { mapHistory, type History, type RawHistory } from "@/lib/history";
 import type { Forecast, AirQuality } from "@/lib/types";
 
 /** Fetch + map the 15-day forecast for a coordinate, server-side, ISR-cached for
@@ -130,4 +132,17 @@ export async function getSnowDirect(lat: number, lon: number, revalidate = 1800)
     tempMax: days[0]?.tempMax ?? Number(cur.temperature_2m ?? 0),
     weatherCode: Number(cur.weather_code ?? 0),
   };
+}
+
+/** Recent daily history (last 14–30 days) for a coordinate via the forecast
+ *  endpoint's past_days look-back, server-side, ISR-cached. Reuses mapHistory so it
+ *  matches the /history view. Throws on a non-ok upstream. */
+export async function getHistoryDirect(lat: number, lon: number, days = 21, revalidate = 3600): Promise<History> {
+  const d = Math.max(14, Math.min(30, Math.round(Number.isFinite(days) ? days : 21)));
+  const url = applyOpenMeteoKey(
+    `${OM.forecast}?latitude=${lat}&longitude=${lon}&daily=${HISTORY_DAILY_VARS}&past_days=${d}&forecast_days=1&timezone=auto`,
+  );
+  const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+  if (!res.ok) throw new Error(`history_${res.status}`);
+  return mapHistory((await res.json()) as RawHistory);
 }

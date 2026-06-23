@@ -49,6 +49,25 @@ export const FORECAST_DAILY_VARS = [
 export const BRIEF_CURRENT_VARS = "temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m,cloud_cover";
 export const BRIEF_DAILY_VARS = "uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min";
 
+// History daily-aggregate vars — shared by the /api/history proxy + the server
+// loader (getHistoryDirect). past_days look-back on the forecast endpoint.
+export const HISTORY_DAILY_VARS = [
+  "weather_code",
+  "temperature_2m_max",
+  "temperature_2m_min",
+  "temperature_2m_mean",
+  "apparent_temperature_max",
+  "apparent_temperature_min",
+  "precipitation_sum",
+  "rain_sum",
+  "snowfall_sum",
+  "precipitation_hours",
+  "wind_speed_10m_max",
+  "wind_gusts_10m_max",
+  "wind_direction_10m_dominant",
+  "sunshine_duration",
+].join(",");
+
 // Air-quality `current` vars — shared by the /api/air proxy + the server loader.
 export const AIR_CURRENT_VARS = [
   "us_aqi",

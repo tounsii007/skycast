@@ -1,0 +1,133 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { countryCodeFromSlug, countryName, countrySlug, topCitiesOf, allCountrySlugs } from "@/lib/seo/locations";
+import { getBriefsDirect } from "@/lib/forecast-server";
+import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import { ACCENTS } from "@/lib/colors";
+import { SITE_URL } from "@/lib/site";
+import { countryBreadcrumbLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+
+export const revalidate = 3600;
+
+const N = 50;
+
+export async function generateStaticParams(): Promise<{ country: string }[]> {
+  return allCountrySlugs().slice(0, 40).map((country) => ({ country }));
+}
+
+interface Props {
+  params: Promise<{ country: string }>;
+}
+
+const round = (n: number) => Math.round(n);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { country: slug } = await params;
+  const cc = countryCodeFromSlug(slug);
+  if (!cc) return { title: "Weather records — country not found | SKYCAST" };
+  const country = countryName(cc);
+  const title = `${country} Weather Extremes — Hottest & Coldest Cities Right Now | SKYCAST`;
+  const description = `Live weather extremes across ${country}: where it is hottest, coldest, windiest and wettest right now, ranked across its major cities.`;
+  const canonical = `${SITE_URL}/weather-records/${countrySlug(cc)}`;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function WeatherRecordsPage({ params }: Props) {
+  const { country: slug } = await params;
+  const cc = countryCodeFromSlug(slug);
+  if (!cc) notFound();
+  const country = countryName(cc);
+  const cities = topCitiesOf(cc, N);
+
+  let scored: Array<{ name: string; temp: number; wind: number; precip: number; code: number }> = [];
+  try {
+    const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
+    scored = cities
+      .map((c, i) => {
+        const b = briefs[i];
+        return b ? { name: c.name, temp: b.temperature, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode } : null;
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null);
+  } catch {
+    scored = [];
+  }
+
+  const breadcrumb = (
+    <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <Link href="/" className="transition hover:text-ink">Home</Link>
+      <span className="mx-1.5 opacity-40">/</span>
+      <Link href={`/country/${countrySlug(cc)}`} className="transition hover:text-ink">{country}</Link>
+      <span className="mx-1.5 opacity-40">/</span>
+      <span className="text-ink-soft">Weather extremes</span>
+    </nav>
+  );
+
+  if (scored.length === 0) {
+    return (
+      <div className="space-y-4 pb-6">
+        {breadcrumb}
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Weather Extremes in {country}</h1>
+        <p className="max-w-2xl text-sm text-ink-dim">Live data is temporarily unavailable. Please refresh in a moment.</p>
+      </div>
+    );
+  }
+
+  const hottest = scored.reduce((a, b) => (b.temp > a.temp ? b : a));
+  const coldest = scored.reduce((a, b) => (b.temp < a.temp ? b : a));
+  const windiest = scored.reduce((a, b) => (b.wind > a.wind ? b : a));
+  const wettest = scored.reduce((a, b) => (b.precip > a.precip ? b : a));
+  const ranked = [...scored].sort((a, b) => b.temp - a.temp);
+
+  const extremes: Array<{ label: string; city: string; value: string; accent: string }> = [
+    { label: "Hottest", city: hottest.name, value: `${round(hottest.temp)}°C`, accent: ACCENTS.bad },
+    { label: "Coldest", city: coldest.name, value: `${round(coldest.temp)}°C`, accent: "#56b4e9" },
+    { label: "Windiest", city: windiest.name, value: `${round(windiest.wind)} km/h`, accent: ACCENTS.warn },
+    { label: "Wettest", city: wettest.name, value: `${round(wettest.precip)}%`, accent: ACCENTS.mod },
+  ];
+
+  const summary = `Right now across ${country}, ${hottest.name} is the hottest city at ${round(hottest.temp)}°C and ${coldest.name} the coldest at ${round(coldest.temp)}°C — a ${round(hottest.temp - coldest.temp)}°C spread across ${scored.length} cities.`;
+  const ld = jsonLdScript([countryBreadcrumbLd(cc), itemListLd(`Weather extremes in ${country}`, ranked.map((r) => ({ name: r.name, url: `/weather/${countrySlug(cc)}/${r.name}` })))]);
+
+  return (
+    <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      {breadcrumb}
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Weather Extremes in {country} Right Now</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label="Current extremes">
+        {extremes.map((e) => (
+          <div key={e.label} className="rounded-3xl glass p-4">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{e.label}</div>
+            <div className="tnum mt-1 text-2xl font-bold" style={{ color: e.accent }}>{e.value}</div>
+            <div className="truncate text-xs text-ink-soft">{e.city}</div>
+          </div>
+        ))}
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label="Temperature ranking">
+        <h2 className="text-sm font-semibold text-ink">Cities by temperature</h2>
+        <ol className="mt-3 divide-y divide-white/5">
+          {ranked.slice(0, 20).map((r, i) => (
+            <li key={r.name} className="flex items-center justify-between gap-3 py-2 text-sm">
+              <span className="w-5 shrink-0 text-center text-xs text-ink-dim">{i + 1}</span>
+              <span className="flex-1 truncate text-ink">{r.name}</span>
+              <span className="flex-1 truncate text-xs text-ink-dim">{conditionLabel(weatherInfo(r.code).kind, "en")}</span>
+              <span className="tnum w-12 text-right font-medium text-ink">{round(r.temp)}°C</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  );
+}

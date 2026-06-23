@@ -43,6 +43,7 @@ function seoPaths(): string[] {
   for (const s of allCountrySlugs()) {
     out.push(`/country/${s}`);
     out.push(`/best-weather/${s}`); // live per-country ranking hub
+    out.push(`/weather-records/${s}`); // live country weather extremes
   }
   for (const p of allAirportPaths()) out.push(p); // /airport/<iata>
   // Secondary per-city page types are listed only for the top cities (by pop) to
@@ -54,6 +55,7 @@ function seoPaths(): string[] {
   for (const p of topCities) out.push(p.replace("/weather/", "/pollen/"));
   for (const p of topCities) out.push(p.replace("/weather/", "/outdoor/")); // activity scores
   for (const p of topCities) out.push(p.replace("/weather/", "/faq/")); // auto FAQ pages
+  for (const p of topCities) out.push(p.replace("/weather/", "/history/")); // recent history
   // Global activity rankings.
   for (const a of ["hiking", "running", "cycling", "camping", "grilling"]) out.push(`/best-weather-for-${a}`);
   for (const ev of EVENT_SLUGS) out.push(`/event-weather/${ev}`); // curated events
