@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
@@ -71,17 +72,17 @@ class AirQualityScreen extends ConsumerWidget {
                     Text(p.$2.toStringAsFixed(p.$2 < 10 ? 1 : 0), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink)),
                     FittedBox(fit: BoxFit.scaleDown, child: Text(p.$3, style: TextStyle(fontSize: 12, color: AppColors.inkDim))),
                   ]),
-                )).toList(),
+                )).toList().animate(interval: 50.ms).fadeIn(duration: 280.ms).slideY(begin: 0.12, end: 0, curve: Curves.easeOutCubic),
               ),
               if (ctx != null) ...[
                 const SizedBox(height: 18),
                 SectionLabel(l.t('sec.pollen')),
                 const SizedBox(height: 10),
-                ...recommendations(ctx).allergy.map(_recRow),
+                ...recommendations(ctx).allergy.map(_recRow).toList().animate(interval: 60.ms).fadeIn(duration: 260.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
                 const SizedBox(height: 18),
                 SectionLabel(l.t('sec.health')),
                 const SizedBox(height: 10),
-                ...recommendations(ctx).health.map(_recRow),
+                ...recommendations(ctx).health.map(_recRow).toList().animate(interval: 60.ms).fadeIn(duration: 260.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
               ],
             ],
           );

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3
+- Air Quality: staggered entrance animations — pollutant tiles fade/rise in,
+  pollen + health recommendation rows slide in — for a more polished feel.
+
 ## 1.4.2
 - Modern, consistent error/empty states: ErrorRetry now supports a subtitle +
   custom icon and fades/rises in; the home screen's bespoke error view was
