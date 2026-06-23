@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.4
+- Analytics: summary rows slide/fade in (staggered) and the chart is isolated in
+  a RepaintBoundary so tab switches don't repaint the whole screen.
+
 ## 1.4.3
 - Air Quality: staggered entrance animations — pollutant tiles fade/rise in,
   pollen + health recommendation rows slide in — for a more polished feel.

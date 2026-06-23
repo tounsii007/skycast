@@ -1,5 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../core/l10n/app_localizations.dart';
@@ -53,7 +54,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                         _legend(l),
                         const SizedBox(height: 8),
                       ],
-                      SizedBox(height: 240, child: _chart(forecast, units)),
+                      SizedBox(height: 240, child: RepaintBoundary(child: _chart(forecast, units))),
                     ],
                   ),
                 ),
@@ -200,7 +201,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
             Text(it.$2, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: it.$4)),
           ]),
         ),
-      )).toList(),
+      )).toList().animate(interval: 70.ms).fadeIn(duration: 280.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
     );
   }
 }
