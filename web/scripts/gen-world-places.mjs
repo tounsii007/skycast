@@ -1,20 +1,22 @@
-// AUTO-GENERATES src/lib/seo/world-places.ts from the GeoNames `cities500` dump —
-// EVERY town and village worldwide (population >= 500, plus admin seats), ~234k
-// places. This is the SERVER-ONLY dataset behind the SEO location resolver
-// (city / air-quality / pollen pages + sitemap).
+// AUTO-GENERATES src/lib/seo/world-places.ts + src/lib/seo/world-place-aliases.ts
+// from the GeoNames `cities500` dump (every town/village, pop >= 500 or admin
+// seat, ~234k) plus `admin1CodesASCII` (region names).
 //
-// It is deliberately SEPARATE from src/lib/world-cities.ts: that file stays a lean
-// 19k (pop >= 30k) because it is dynamic-imported by the client Travel/Nearby
-// features, where a 234k bundle would be ruinous. Only lib/seo/locations.ts (a
-// server-only module) imports this one.
+// world-places.ts : the place set, now WITH a region slug per place (admin1) so
+//                   same-name cities can be disambiguated by a 3-level URL
+//                   (/weather/germany/hesse/friedberg vs .../bavaria/friedberg).
+// world-place-aliases.ts : Latin-script exonyms / alternate names (Nizza→Nice,
+//                   Cologne→Köln, …) for cities >= ALIAS_MIN_POP, so a city is
+//                   reachable by its name in any language. Country-scoped; never
+//                   shadows a real city; most-populous wins a clash.
 //
-// To keep `tsc` cheap at this scale the rows are packed into ONE tab/newline
-// string literal (a single string node) rather than a 1.2M-node array literal,
-// and split once at module load.
+// Both are packed into ONE TSV string literal each (one cheap string node for
+// tsc) and expanded once at module load. SERVER-ONLY.
 //
 // Refresh the source data first:
 //   curl -s -o scripts/cities500.zip https://download.geonames.org/export/dump/cities500.zip
 //   cd scripts && unzip -o cities500.zip && cd ..
+//   curl -s -o scripts/admin1.txt https://download.geonames.org/export/dump/admin1CodesASCII.txt
 //   node scripts/gen-world-places.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -22,10 +24,54 @@ import { dirname, join } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SRC = join(__dirname, "cities500.txt");
+const ADMIN1 = join(__dirname, "admin1.txt");
 const OUT = join(__dirname, "..", "src", "lib", "seo", "world-places.ts");
+const OUT_ALIAS = join(__dirname, "..", "src", "lib", "seo", "world-place-aliases.ts");
+
+const ALIAS_MIN_POP = 50000; // only well-known cities carry exonyms
+const ALIAS_CAP = 60; // max alternate slugs per city (big cities list 100+ variants)
+
+// Must match lib/seo/locations.ts slugify EXACTLY.
+function slugify(s) {
+  return s
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[’'.]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+const enRegion = new Intl.DisplayNames(["en"], { type: "region" });
+const ccSlugCache = new Map();
+function countrySlug(cc) {
+  let s = ccSlugCache.get(cc);
+  if (s === undefined) {
+    let name = cc;
+    try {
+      name = enRegion.of(cc.toUpperCase()) ?? cc;
+    } catch {
+      name = cc;
+    }
+    s = slugify(name);
+    ccSlugCache.set(cc, s);
+  }
+  return s;
+}
+
+// admin1 code ("DE.05") -> region slug ("hesse").
+const regionSlug = new Map();
+for (const line of readFileSync(ADMIN1, "utf8").split("\n")) {
+  if (!line) continue;
+  const f = line.split("\t");
+  if (f[0] && f[1]) regionSlug.set(f[0], slugify(f[1]));
+}
 
 const lines = readFileSync(SRC, "utf8").split("\n");
+
+// Pass 1: the place rows + the canonical slug set (for collision avoidance).
 const rows = [];
+const canonical = new Set(); // `${countrySlug}/${citySlug}`
 for (const line of lines) {
   if (!line) continue;
   const f = line.split("\t");
@@ -35,35 +81,70 @@ for (const line of lines) {
   const cc = f[8];
   const pop = Number(f[14]);
   if (!name || !cc || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-  // Names/cc never contain a tab or newline in the GeoNames dump, so a TSV pack
-  // is lossless. Round coords to 2 dp (≈1 km) to shrink the payload.
-  rows.push([name, cc, Math.round(lat * 100) / 100, Math.round(lon * 100) / 100, Number.isFinite(pop) ? pop : 0]);
+  const reg = regionSlug.get(`${cc}.${f[10]}`) ?? "";
+  rows.push({ name, cc, lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100, pop: Number.isFinite(pop) ? pop : 0, reg, alt: f[3] || "" });
+  canonical.add(`${countrySlug(cc)}/${slugify(name)}`);
 }
 
-// Biggest first so the most-populous place wins a name collision (the resolver's
-// tiebreak) and the top-N SSG slice keeps the prominent cities.
-rows.sort((a, b) => b[4] - a[4]);
+// Biggest first → most-populous wins a name/alias collision + leads the SSG slice.
+rows.sort((a, b) => b.pop - a.pop);
 
-const packed = rows.map((r) => r.join("\t")).join("\n");
+// Pass 2: exonym aliases for the prominent cities.
+// alias key `${countrySlug}/${aliasSlug}` -> { citySlug, pop }
+const aliasMap = new Map();
+for (const row of rows) {
+  if (row.pop < ALIAS_MIN_POP || !row.alt) continue;
+  const cs = countrySlug(row.cc);
+  const citySlug = slugify(row.name);
+  let added = 0;
+  for (const raw of row.alt.split(",")) {
+    if (added >= ALIAS_CAP) break;
+    const aSlug = slugify(raw);
+    if (!aSlug || aSlug.length < 2 || aSlug === citySlug) continue;
+    if (!/^[a-z][a-z0-9-]*$/.test(aSlug)) continue; // Latin-script only
+    const key = `${cs}/${aSlug}`;
+    if (canonical.has(key)) continue; // never shadow a real city
+    const prev = aliasMap.get(key);
+    if (prev && prev.pop >= row.pop) continue; // most-populous wins
+    aliasMap.set(key, { citySlug, pop: row.pop, cs, aSlug });
+    if (!prev) added++;
+  }
+}
+
+const packed = rows.map((r) => [r.name, r.cc, r.lat, r.lon, r.pop, r.reg].join("\t")).join("\n");
+const aliasPacked = [...aliasMap.values()].map((a) => [a.aSlug, a.cs, a.citySlug].join("\t")).join("\n");
 
 const body = `// AUTO-GENERATED by scripts/gen-world-places.mjs — do not edit by hand.
-// Source: GeoNames cities500 (CC BY 4.0) — every town/village with pop >= 500 or
-// an admin seat, ${rows.length.toLocaleString("en")} places.
+// Source: GeoNames cities500 + admin1CodesASCII (CC BY 4.0) — every town/village
+// with pop >= 500 or an admin seat, ${rows.length.toLocaleString("en")} places, each with a region (admin1) slug.
 //
-// SERVER-ONLY: this is the large SEO place dataset. NEVER import it from a
-// "use client" or shared module — only lib/seo/locations.ts (server) reads it.
-// The rows are packed into one TSV string literal (one cheap string node for tsc)
-// and expanded once at module load.
+// SERVER-ONLY: the large SEO place dataset. NEVER import from a "use client" or
+// shared module — only lib/seo/locations.ts (server) reads it. Packed into one TSV
+// string literal (one cheap string node for tsc) and expanded once at module load.
 import type { City } from "@/lib/world-cities";
 
 const PACKED = ${JSON.stringify(packed)};
 
 export const WORLD_PLACES: City[] = PACKED.split("\\n").map((line) => {
   const t = line.split("\\t");
-  return { name: t[0], countryCode: t[1], lat: +t[2], lon: +t[3], pop: +t[4] };
+  return { name: t[0], countryCode: t[1], lat: +t[2], lon: +t[3], pop: +t[4], region: t[5] || undefined };
+});
+`;
+
+const aliasBody = `// AUTO-GENERATED by scripts/gen-world-places.mjs — do not edit by hand.
+// Exonyms / alternate-language names (Nizza→Nice, Cologne→Köln, Niza→Nice, …) for
+// cities with pop >= ${ALIAS_MIN_POP}, so a city resolves by its name in any language.
+// Each row: aliasSlug, countrySlug, canonicalCitySlug. Country-scoped; never shadows
+// a real city. SERVER-ONLY (read only by lib/seo/locations.ts).
+const PACKED = ${JSON.stringify(aliasPacked)};
+
+/** [aliasSlug, countrySlug, canonicalCitySlug] */
+export const PLACE_ALIASES: Array<[string, string, string]> = PACKED.split("\\n").map((line) => {
+  const t = line.split("\\t");
+  return [t[0], t[1], t[2]];
 });
 `;
 
 writeFileSync(OUT, body, "utf8");
-const bytes = Buffer.byteLength(body, "utf8");
-console.log(`wrote ${rows.length} places — ${(bytes / 1024 / 1024).toFixed(2)} MB`);
+writeFileSync(OUT_ALIAS, aliasBody, "utf8");
+console.log(`wrote ${rows.length} places (${(Buffer.byteLength(body) / 1048576).toFixed(2)} MB) + ${aliasMap.size} aliases (${(Buffer.byteLength(aliasBody) / 1048576).toFixed(2)} MB)`);

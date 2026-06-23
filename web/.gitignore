@@ -46,6 +46,7 @@ next-env.d.ts
 /scripts/cities15000.zip
 /scripts/cities500.txt
 /scripts/cities500.zip
+/scripts/admin1.txt
 
 # local dev-server runtime artifacts (start.ps1 / stop.ps1)
 /dev.log

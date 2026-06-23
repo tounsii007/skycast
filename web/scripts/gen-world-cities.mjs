@@ -50,6 +50,9 @@ export interface City {
   lat: number;
   lon: number;
   pop: number;
+  /** admin1 region slug (e.g. "hesse") — only populated for the SEO world-places
+   *  dataset, to disambiguate same-name cities via a 3-level URL. */
+  region?: string;
 }
 
 // Compact tuples [name, countryCode, lat, lon, pop] expanded at load — avoids
