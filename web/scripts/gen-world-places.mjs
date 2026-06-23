@@ -78,6 +78,16 @@ for (const line of readFileSync(ADMIN1, "utf8").split("\n")) {
 // villages) from their full GeoNames dump, not just the worldwide pop>=500 tier.
 //   Refresh: curl -s -o scripts/DE.zip https://download.geonames.org/export/dump/DE.zip (etc.) && unzip
 const PRIORITY = ["DE", "US", "GB", "CA", "FR", "NL", "AT", "CH", "AU", "SE"];
+// Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
+// Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
+// population) so the bundled dataset stays deployable; cities500 already covers
+// their pop>=500 towns, so the cap mainly trims a mega-country's tiny-hamlet tail.
+const PRIORITY2 = [
+  "NO", "DK", "FI", "IS", "GL", "NZ", "AR", "CL", "CO", "PE", "EC", "UY", "VE", "BO", "PY",
+  "ZA", "EG", "NG", "KE", "MA", "GH", "TN", "DZ", "ET", "TZ", "UG", "SN", "JP", "KR", "TH",
+  "VN", "PH", "MY", "ES", "IT", "PT", "GR", "PL", "RO", "CZ", "HU", "SA", "RU", "BR", "ID", "TR", "MX",
+];
+const CAP2 = 18000; // max settlements per second-tier country
 // Real settlements (drop PPLX sections + historical/abandoned PPLH/PPLQ/PPLW).
 const KEEP_FCODE = new Set(["PPL", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPLA5", "PPLC", "PPLG", "PPLF", "PPLL", "PPLS", "PPLR"]);
 
@@ -126,6 +136,29 @@ for (const cc of PRIORITY) {
   deeper += rows.length - before;
 }
 console.log(`base cities500 + ${deeper} deeper village rows from ${PRIORITY.length} countries`);
+
+// Pass 1c: second-tier countries — top-CAP2 settlements by population each.
+let deeper2 = 0;
+for (const cc of PRIORITY2) {
+  let txt;
+  try {
+    txt = readFileSync(join(__dirname, `${cc}.txt`), "utf8");
+  } catch {
+    console.warn(`  (skip ${cc} — no dump present)`);
+    continue;
+  }
+  const settlements = [];
+  for (const line of txt.split("\n")) {
+    if (!line) continue;
+    const f = line.split("\t");
+    if (f[6] === "P" && KEEP_FCODE.has(f[7])) settlements.push(f);
+  }
+  settlements.sort((a, b) => (Number(b[14]) || 0) - (Number(a[14]) || 0)); // pop desc
+  const before = rows.length;
+  for (let i = 0; i < Math.min(settlements.length, CAP2); i++) addRow(settlements[i]);
+  deeper2 += rows.length - before;
+}
+console.log(`+ ${deeper2} second-tier rows from ${PRIORITY2.length} countries (cap ${CAP2})`);
 
 // Biggest first → most-populous wins a name/alias collision + leads the SSG slice.
 rows.sort((a, b) => b.pop - a.pop);

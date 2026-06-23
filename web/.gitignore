@@ -83,3 +83,5 @@ next-env.d.ts
 /scripts/AU.zip
 /scripts/SE.txt
 /scripts/SE.zip
+/scripts/??.txt
+/scripts/??.zip
