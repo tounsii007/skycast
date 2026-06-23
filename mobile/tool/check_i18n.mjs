@@ -1,0 +1,56 @@
+// i18n coverage audit. Reports keys that resolve in English but fall back to
+// English for some locale (i.e. missing from BOTH generatedStrings and _strings
+// for that locale). Run: node tool/check_i18n.mjs
+import fs from 'node:fs';
+
+const LOCALES = ['en','de','fr','es','it','pt','nl','pl','ru','uk','ro','el','cs','sk','hu','sv','da','fi','nb','bg','hr','sl','lt','lv','et','ca','is','tr','ar','fa'];
+
+// Extract per-locale KEY SETS from a `{ 'loc': { 'key': 'val', ... }, ... }`
+// region. We only read key NAMES (robust to value contents). `q` is the quote.
+function keysByLocale(src, q) {
+  const out = {};
+  // locale headers like  'en': {   (2-3 char code)
+  const head = new RegExp(`${q}([a-z]{2,3})${q}\\s*:\\s*\\{`, 'g');
+  const marks = [];
+  let m;
+  while ((m = head.exec(src))) {
+    if (LOCALES.includes(m[1])) marks.push({ loc: m[1], at: m.index, body: m.index + m[0].length });
+  }
+  for (let i = 0; i < marks.length; i++) {
+    const start = marks[i].body;
+    const end = i + 1 < marks.length ? marks[i + 1].at : src.length;
+    const block = src.slice(start, end);
+    const keyRe = new RegExp(`${q}([\\w.]+)${q}\\s*:`, 'g');
+    const set = new Set();
+    let k;
+    while ((k = keyRe.exec(block))) set.add(k[1]);
+    out[marks[i].loc] = set;
+  }
+  return out;
+}
+
+const gen = fs.readFileSync('lib/core/l10n/strings_generated.dart', 'utf8');
+const app = fs.readFileSync('lib/core/l10n/app_localizations.dart', 'utf8');
+const stringsRegion = app.slice(app.indexOf('_strings = {'));
+
+const G = keysByLocale(gen, '"');
+const S = keysByLocale(stringsRegion, "'");
+
+const has = (map, loc, key) => !!(map[loc] && map[loc].has(key));
+const enKeys = new Set([...(G.en ?? []), ...(S.en ?? [])]);
+
+const gaps = {}; // key -> [locales missing]
+for (const key of enKeys) {
+  for (const loc of LOCALES) {
+    if (loc === 'en') continue;
+    if (!has(G, loc, key) && !has(S, loc, key)) {
+      (gaps[key] ??= []).push(loc);
+    }
+  }
+}
+
+const keys = Object.keys(gaps).sort();
+console.log(`locales: ${LOCALES.length}; en keys: ${enKeys.size}; keys with gaps: ${keys.length}`);
+for (const k of keys) {
+  console.log(`  ${k}  ->  missing in ${gaps[k].length}: ${gaps[k].join(',')}`);
+}

@@ -52,6 +52,16 @@ const MAP = {
   'pro.fog.clear': 'pro.fog.clear', 'pro.fog.low': 'pro.fog.low', 'pro.fog.moderate': 'pro.fog.moderate', 'pro.fog.high': 'pro.fog.high',
   'rec.clothing': 'cop.grpClothing', 'rec.activity': 'cop.grpActivity', 'rec.health': 'cop.grpHealth', 'rec.allergy': 'cop.grpAllergy',
   'outlook.today': 'outlook.today', 'outlook.tomorrow': 'outlook.tomorrow', 'title.outlook': 'nav.outlook', 'title.cities': 'page.citiesTitle',
+  // Alias mobile-only keys onto reviewed web translations (30-locale) instead of
+  // leaving them English-only — severe-weather alerts + a couple of Pro labels.
+  'pro.marine': 'pro.sec.marine', 'pro.ceiling': 'fw.ceiling',
+  'alert.storm.title': 'alert.storm.t', 'alert.storm.detail': 'alert.storm.d',
+  'alert.flood.title': 'alert.flood.t', 'alert.flood.detail': 'alert.flood.d',
+  'alert.wind.title': 'alert.wind.t', 'alert.wind.detail': 'alert.wind.d',
+  'alert.heat.title': 'alert.heat.t', 'alert.heat.detail': 'alert.heat.d',
+  'alert.cold.title': 'alert.cold.t', 'alert.cold.detail': 'alert.cold.d',
+  'alert.uv.title': 'alert.uv.t', 'alert.uv.detail': 'alert.uv.d',
+  'alert.air.title': 'alert.air.t', 'alert.air.detail': 'alert.air.d',
 };
 
 const found = [];
