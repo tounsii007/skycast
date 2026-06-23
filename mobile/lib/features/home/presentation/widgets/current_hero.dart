@@ -43,7 +43,7 @@ class CurrentHero extends StatelessWidget {
                       place.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ink,
@@ -52,7 +52,7 @@ class CurrentHero extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       place.subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         color: AppColors.inkSoft,
                       ),
@@ -61,7 +61,7 @@ class CurrentHero extends StatelessWidget {
                       '${DateFormat.MMMMEEEEd().format(c.time)} · ${DateFormat.jm().format(c.time)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: AppColors.inkDim,
                       ),
@@ -96,7 +96,7 @@ class CurrentHero extends StatelessWidget {
             children: [
               Text(
                 fmtTemp(c.temperature, units, deg: false),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 86,
                   fontWeight: FontWeight.w200,
                   height: 0.95,
@@ -108,7 +108,7 @@ class CurrentHero extends StatelessWidget {
                 padding: const EdgeInsetsDirectional.only(top: 14, start: 2),
                 child: Text(
                   tempUnit(units),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w300,
                     color: AppColors.inkSoft,
@@ -126,7 +126,7 @@ class CurrentHero extends StatelessWidget {
                         localizedCondition(info.kind, context.l10n.code),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
                           color: AppColors.ink,
@@ -136,7 +136,7 @@ class CurrentHero extends StatelessWidget {
                         '${context.l10n.t('lbl.feelsLike')} ${fmtTemp(c.apparentTemperature, units)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           color: AppColors.inkSoft,
                         ),
@@ -146,27 +146,27 @@ class CurrentHero extends StatelessWidget {
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.arrow_upward_rounded,
                               size: 14,
                               color: AppColors.hot,
                             ),
                             Text(
                               fmtTemp(today.tempMax, units),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
                                 color: AppColors.inkSoft,
                               ),
                             ),
                             const SizedBox(width: 8),
-                            const Icon(
+                            Icon(
                               Icons.arrow_downward_rounded,
                               size: 14,
                               color: AppColors.cold,
                             ),
                             Text(
                               fmtTemp(today.tempMin, units),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
                                 color: AppColors.inkSoft,
                               ),

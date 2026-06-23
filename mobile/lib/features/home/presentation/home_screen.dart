@@ -115,10 +115,10 @@ class _TopBar extends ConsumerWidget {
           GestureDetector(
             onTap: () => showCitySearch(context),
             child: Row(children: [
-              const Icon(Icons.location_on_rounded, size: 18, color: AppColors.primary),
+              Icon(Icons.location_on_rounded, size: 18, color: AppColors.primary),
               const SizedBox(width: 6),
-              Text(place.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
-              const Icon(Icons.expand_more_rounded, size: 18, color: AppColors.inkSoft),
+              Text(place.name, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
+              Icon(Icons.expand_more_rounded, size: 18, color: AppColors.inkSoft),
             ]),
           ),
           const Spacer(),
@@ -137,7 +137,7 @@ class _TopBar extends ConsumerWidget {
               alignment: Alignment.center,
               child: Text.rich(TextSpan(children: [
                 TextSpan(text: '°C', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: units == UnitSystem.metric ? AppColors.primary : AppColors.inkDim)),
-                const TextSpan(text: ' / ', style: TextStyle(color: AppColors.inkDim)),
+                TextSpan(text: ' / ', style: TextStyle(color: AppColors.inkDim)),
                 TextSpan(text: '°F', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: units == UnitSystem.imperial ? AppColors.primary : AppColors.inkDim)),
               ])),
             ),
@@ -197,8 +197,8 @@ class _Favorites extends ConsumerWidget {
                   Text(flagEmoji(p.countryCode), style: const TextStyle(fontSize: 22)),
                   const SizedBox(width: 10),
                   Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(p.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ink)),
-                    FittedBox(fit: BoxFit.scaleDown, child: Text(p.country, style: const TextStyle(fontSize: 12, color: AppColors.inkDim))),
+                    Text(p.name, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ink)),
+                    FittedBox(fit: BoxFit.scaleDown, child: Text(p.country, style: TextStyle(fontSize: 12, color: AppColors.inkDim))),
                   ]),
                 ]),
               );
@@ -221,12 +221,12 @@ class _OfflineBanner extends StatelessWidget {
           border: Border.all(color: AppColors.warning.withValues(alpha: 0.4)),
         ),
         child: Row(children: [
-          const Icon(Icons.cloud_off_rounded, size: 16, color: AppColors.warning),
+          Icon(Icons.cloud_off_rounded, size: 16, color: AppColors.warning),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               context.l10n.t('lbl.offlineCached'),
-              style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.warning),
+              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.warning),
             ),
           ),
         ]),
@@ -258,11 +258,11 @@ class _ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cloud_off_rounded, size: 44, color: AppColors.inkDim),
+            Icon(Icons.cloud_off_rounded, size: 44, color: AppColors.inkDim),
             const SizedBox(height: 12),
-            Text(context.l10n.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.ink, fontSize: 16)),
+            Text(context.l10n.t('lbl.couldntLoad'), style: TextStyle(color: AppColors.ink, fontSize: 16)),
             const SizedBox(height: 4),
-            Text(context.l10n.t('lbl.checkConnection'), style: const TextStyle(color: AppColors.inkDim, fontSize: 13)),
+            Text(context.l10n.t('lbl.checkConnection'), style: TextStyle(color: AppColors.inkDim, fontSize: 13)),
             const SizedBox(height: 16),
             FilledButton(onPressed: onRetry, child: Text(context.l10n.t('lbl.retry'))),
           ],

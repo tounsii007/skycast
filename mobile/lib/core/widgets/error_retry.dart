@@ -18,12 +18,12 @@ class ErrorRetry extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cloud_off_rounded, size: 40, color: AppColors.inkDim),
+            Icon(Icons.cloud_off_rounded, size: 40, color: AppColors.inkDim),
             const SizedBox(height: 12),
             Text(
               message ?? l.t('lbl.couldntLoad'),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.ink, fontSize: 15),
+              style: TextStyle(color: AppColors.ink, fontSize: 15),
             ),
             if (onRetry != null) ...[
               const SizedBox(height: 14),

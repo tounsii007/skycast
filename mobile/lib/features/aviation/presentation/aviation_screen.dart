@@ -14,7 +14,7 @@ import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/aviation_data.dart';
 
-const _catColors = [AppColors.success, AppColors.accent, AppColors.danger, AppColors.violet];
+List<Color> get _catColors => [AppColors.success, AppColors.accent, AppColors.danger, AppColors.violet];
 
 class AviationScreen extends ConsumerStatefulWidget {
   const AviationScreen({super.key});
@@ -36,7 +36,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
+        leading: IconButton(icon: Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
         title: Text(l.t('page.flightTitle'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
       ),
       body: WeatherBackground(
@@ -63,7 +63,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('page.flightDesc'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                  child: Text(l.t('page.flightDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
                 ),
                 _categoryBanner(l, a, cat, color),
                 const SizedBox(height: 12),
@@ -90,7 +90,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     final ceil = a.ceilingFt.isFinite ? '${a.ceilingFt.round()} ft' : '∞';
     final visSm = mToSm(a.visibility);
     // Worst→best band colours: LIFR, IFR, MVFR, VFR.
-    const bandColors = [AppColors.violet, AppColors.danger, AppColors.accent, AppColors.success];
+    final bandColors = [AppColors.violet, AppColors.danger, AppColors.accent, AppColors.success];
     return GlassCard(
       strong: true,
       borderColor: color.withValues(alpha: 0.5),
@@ -113,9 +113,9 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
             const SizedBox(width: 16),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${l.t('fw.ceiling')}: $ceil', style: const TextStyle(fontSize: 13, color: AppColors.inkSoft)),
+                Text('${l.t('fw.ceiling')}: $ceil', style: TextStyle(fontSize: 13, color: AppColors.inkSoft)),
                 const SizedBox(height: 2),
-                Text('${l.t('fw.visibility')}: ${visSm.toStringAsFixed(1)} SM', style: const TextStyle(fontSize: 13, color: AppColors.inkSoft)),
+                Text('${l.t('fw.visibility')}: ${visSm.toStringAsFixed(1)} SM', style: TextStyle(fontSize: 13, color: AppColors.inkSoft)),
               ]),
             ),
           ]),
@@ -133,7 +133,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label.toUpperCase(), style: const TextStyle(fontSize: 9.5, letterSpacing: 1, color: AppColors.inkDim)),
+        Text(label.toUpperCase(), style: TextStyle(fontSize: 9.5, letterSpacing: 1, color: AppColors.inkDim)),
         const SizedBox(height: 5),
         TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: 1),
@@ -154,7 +154,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(child: SectionLabel('${l.t('fw.runway')} $rwy')),
-          Text('${a.windDir.round()}° · ${windKt.round()} kt', style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+          Text('${a.windDir.round()}° · ${windKt.round()} kt', style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
         ]),
         const SizedBox(height: 10),
         Row(children: [
@@ -195,12 +195,12 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 5),
             child: Row(children: [
-              SizedBox(width: 56, child: Text('${lvl.hpa} hPa', style: const TextStyle(fontSize: 12, color: AppColors.inkDim))),
-              Transform.rotate(angle: (lvl.dir + 180) * 3.14159 / 180, child: const Icon(Icons.navigation_rounded, size: 16, color: AppColors.inkSoft)),
+              SizedBox(width: 56, child: Text('${lvl.hpa} hPa', style: TextStyle(fontSize: 12, color: AppColors.inkDim))),
+              Transform.rotate(angle: (lvl.dir + 180) * 3.14159 / 180, child: Icon(Icons.navigation_rounded, size: 16, color: AppColors.inkSoft)),
               const SizedBox(width: 8),
-              Text('${kmhToKt(lvl.speed).round()} kt', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.ink)),
+              Text('${kmhToKt(lvl.speed).round()} kt', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.ink)),
               const Spacer(),
-              Text('${lvl.temp.round()}°', style: const TextStyle(fontSize: 12, color: AppColors.inkSoft)),
+              Text('${lvl.temp.round()}°', style: TextStyle(fontSize: 12, color: AppColors.inkSoft)),
               const SizedBox(width: 10),
               if (ice > 0)
                 Container(
@@ -220,7 +220,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 5),
         child: Row(children: [
-          SizedBox(width: 64, child: Text(label, style: const TextStyle(fontSize: 12, color: AppColors.inkDim))),
+          SizedBox(width: 64, child: Text(label, style: TextStyle(fontSize: 12, color: AppColors.inkDim))),
           Expanded(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(6),
@@ -228,7 +228,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
             ),
           ),
           const SizedBox(width: 10),
-          SizedBox(width: 44, child: Text(oktaLabel(cover), textAlign: TextAlign.end, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.ink))),
+          SizedBox(width: 44, child: Text(oktaLabel(cover), textAlign: TextAlign.end, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.ink))),
         ]),
       );
     }
@@ -268,7 +268,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     return GlassCard(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
+        Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
         const SizedBox(height: 3),
         FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(value, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: color))),
       ]),
@@ -278,9 +278,9 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
   Widget _disclaimer(AppLocalizations l) => GlassCard(
         borderColor: AppColors.warning.withValues(alpha: 0.4),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.info_outline_rounded, size: 18, color: AppColors.warning),
+          Icon(Icons.info_outline_rounded, size: 18, color: AppColors.warning),
           const SizedBox(width: 10),
-          Expanded(child: Text(l.t('fw.disclaimer'), style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
+          Expanded(child: Text(l.t('fw.disclaimer'), style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
         ]),
       );
 }

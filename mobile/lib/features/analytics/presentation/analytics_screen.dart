@@ -33,8 +33,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
-        title: Text(l.t('title.analytics'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
+        leading: IconButton(icon: Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
+        title: Text(l.t('title.analytics'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
       ),
       body: WeatherBackground(
         kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
@@ -44,7 +44,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
-                Text(l.t('sub.analytics'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                Text(l.t('sub.analytics'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
                 const SizedBox(height: 14),
                 _tabs(l),
                 const SizedBox(height: 16),
@@ -112,7 +112,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
           const SizedBox(width: 5),
           Icon(icon, size: 13, color: color),
           const SizedBox(width: 3),
-          Text(label, style: const TextStyle(fontSize: 12, color: AppColors.inkSoft)),
+          Text(label, style: TextStyle(fontSize: 12, color: AppColors.inkSoft)),
         ],
       );
 
@@ -128,7 +128,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         getTitlesWidget: (v, meta) {
           final i = v.toInt();
           if (i < 0 || i >= days.length) return const SizedBox.shrink();
-          return Padding(padding: const EdgeInsets.only(top: 6), child: Text(DateFormat('E').format(days[i].date), style: const TextStyle(fontSize: 9, color: AppColors.inkDim)));
+          return Padding(padding: const EdgeInsets.only(top: 6), child: Text(DateFormat('E').format(days[i].date), style: TextStyle(fontSize: 9, color: AppColors.inkDim)));
         },
       )),
     );
@@ -179,7 +179,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
   }
 
   static Widget _leftLabel(double value, TitleMeta meta) =>
-      Text(value.toInt().toString(), style: const TextStyle(fontSize: 9, color: AppColors.inkDim));
+      Text(value.toInt().toString(), style: TextStyle(fontSize: 9, color: AppColors.inkDim));
 
   Widget _summary(Forecast f, UnitSystem units, AppLocalizations l) {
     final warmest = f.daily.reduce((a, b) => a.tempMax >= b.tempMax ? a : b);
@@ -198,8 +198,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
           child: Row(children: [
             Container(width: 8, height: 8, decoration: BoxDecoration(color: it.$4, shape: BoxShape.circle)),
             const SizedBox(width: 12),
-            Expanded(child: Text(it.$1, style: const TextStyle(fontSize: 14, color: AppColors.inkSoft))),
-            if (it.$3.isNotEmpty) Flexible(child: Text(it.$3, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AppColors.inkDim))),
+            Expanded(child: Text(it.$1, style: TextStyle(fontSize: 14, color: AppColors.inkSoft))),
+            if (it.$3.isNotEmpty) Flexible(child: Text(it.$3, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: AppColors.inkDim))),
             const SizedBox(width: 10),
             Text(it.$2, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: it.$4)),
           ]),

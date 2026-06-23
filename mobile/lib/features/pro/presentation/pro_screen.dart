@@ -45,7 +45,7 @@ class ProScreen extends ConsumerWidget {
           },
           data: (d) {
             if (d.hourly.isEmpty) {
-              return Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim)));
+              return Center(child: Text(l.t('lbl.couldntLoad'), style: TextStyle(color: AppColors.inkDim)));
             }
             final p = ProInsights.from(d);
             return ListView(
@@ -53,7 +53,7 @@ class ProScreen extends ConsumerWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('sub.pro'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                  child: Text(l.t('sub.pro'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
                 ),
                 _temp48(context, p, u),
                 _gap(),
@@ -117,7 +117,7 @@ class ProScreen extends ConsumerWidget {
       );
 
   Widget _meta(String text) =>
-      Text(text, style: const TextStyle(fontSize: 12, color: AppColors.inkDim));
+      Text(text, style: TextStyle(fontSize: 12, color: AppColors.inkDim));
 
   Widget _chip(String text, Color color, bool on) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
@@ -207,8 +207,8 @@ class ProScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l.t('pro.prevailing'), style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
-                Text(dir, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                Text(l.t('pro.prevailing'), style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                Text(dir, style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.ink)),
                 const SizedBox(height: 4),
                 _meta('${fmtSpeed(spd, u)} ${speedUnit(u)}'),
               ],
@@ -316,7 +316,7 @@ class ProScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(color: AppColors.glassFill, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(label, style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
+          Text(label, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
           Text(v.toStringAsFixed(1), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: color)),
         ]),
       );

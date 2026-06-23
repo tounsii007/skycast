@@ -4,6 +4,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/theme_mode_provider.dart';
 import '../../../core/utils/flag.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
@@ -33,6 +34,7 @@ class ProfileScreen extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final langName = locale == null ? l.t('set.system') : (AppLocalizations.languageNames[locale.languageCode] ?? locale.languageCode);
     final fc = ref.watch(forecastProvider).asData?.value;
+    final themeMode = ref.watch(themeModeProvider);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -44,7 +46,7 @@ class ProfileScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 120),
           children: [
-            Text(l.t('title.settings'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            Text(l.t('title.settings'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(height: 16),
             GlassCard(
               strong: true,
@@ -58,9 +60,9 @@ class ProfileScreen extends ConsumerWidget {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('SKYCAST User', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                    Text('SKYCAST User', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.ink)),
                     const SizedBox(height: 2),
-                    Text(l.t('set.allFeaturesFree'), style: const TextStyle(fontSize: 12.5, color: AppColors.accent)),
+                    Text(l.t('set.allFeaturesFree'), style: TextStyle(fontSize: 12.5, color: AppColors.accent)),
                   ]),
                 ),
               ]),
@@ -74,7 +76,7 @@ class ProfileScreen extends ConsumerWidget {
                 _divider(),
                 _tile(Icons.translate_rounded, l.t('set.language'), trailing: langName, onTap: () => _pickLanguage(context, ref)),
                 _divider(),
-                _tile(Icons.palette_outlined, l.t('set.appearance'), trailing: l.t('set.darkLuxury')),
+                _tile(Icons.palette_outlined, l.t('set.appearance'), trailing: _themeLabel(l, themeMode), onTap: () => _pickTheme(context, ref)),
                 _divider(),
                 _tile(Icons.notifications_none_rounded, l.t('set.notifications'),
                     trailing: l.t('set.smartAlerts'), onTap: () => _enableNotifications(context, ref)),
@@ -196,9 +198,50 @@ class ProfileScreen extends ConsumerWidget {
       },
       leading: Text(flag, style: const TextStyle(fontSize: 22)),
       title: Text(name, style: TextStyle(fontSize: 15, color: AppColors.ink, fontWeight: active ? FontWeight.w700 : FontWeight.w400)),
-      trailing: active ? const Icon(Icons.check_rounded, color: AppColors.primary) : null,
+      trailing: active ? Icon(Icons.check_rounded, color: AppColors.primary) : null,
     );
   }
+
+  String _themeLabel(AppLocalizations l, ThemeMode m) => switch (m) {
+        ThemeMode.light => l.t('set.themeLight'),
+        ThemeMode.dark => l.t('set.themeDark'),
+        ThemeMode.system => l.t('set.system'),
+      };
+
+  void _pickTheme(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final current = ref.read(themeModeProvider);
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (_) => GlassCard(
+        strong: true,
+        radius: 28,
+        padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
+            const SizedBox(height: 10),
+            Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: SectionLabel(l.t('set.appearance'))),
+            _themeOption(context, ref, ThemeMode.system, Icons.brightness_auto_rounded, l.t('set.system'), current == ThemeMode.system),
+            _themeOption(context, ref, ThemeMode.light, Icons.light_mode_rounded, l.t('set.themeLight'), current == ThemeMode.light),
+            _themeOption(context, ref, ThemeMode.dark, Icons.dark_mode_rounded, l.t('set.themeDark'), current == ThemeMode.dark),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _themeOption(BuildContext context, WidgetRef ref, ThemeMode mode, IconData icon, String name, bool active) => ListTile(
+        onTap: () {
+          ref.read(themeModeProvider.notifier).setMode(mode);
+          Navigator.of(context).pop();
+        },
+        leading: Icon(icon, color: active ? AppColors.primary : AppColors.inkDim),
+        title: Text(name, style: TextStyle(fontSize: 15, color: AppColors.ink, fontWeight: active ? FontWeight.w700 : FontWeight.w400)),
+        trailing: active ? Icon(Icons.check_rounded, color: AppColors.primary) : null,
+      );
 
   void _showPrivacy(BuildContext context) {
     final l = context.l10n;
@@ -207,7 +250,7 @@ class ProfileScreen extends ConsumerWidget {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surface,
         title: Text(l.t('set.privacy')),
-        content: Text(l.t('set.privacyBody'), style: const TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.inkSoft)),
+        content: Text(l.t('set.privacyBody'), style: TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.inkSoft)),
         actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(MaterialLocalizations.of(ctx).okButtonLabel))],
       ),
     );
@@ -215,14 +258,14 @@ class ProfileScreen extends ConsumerWidget {
 
   Widget _section(String t) => Padding(padding: const EdgeInsetsDirectional.only(start: 6, bottom: 10), child: SectionLabel(t));
 
-  Widget _divider() => const Divider(color: AppColors.border, height: 1, indent: 56);
+  Widget _divider() => Divider(color: AppColors.border, height: 1, indent: 56);
 
   Widget _tile(IconData icon, String title, {String? trailing, VoidCallback? onTap}) => ListTile(
         onTap: onTap,
         leading: Icon(icon, color: AppColors.inkSoft, size: 22),
-        title: Text(title, style: const TextStyle(fontSize: 14.5, color: AppColors.ink)),
+        title: Text(title, style: TextStyle(fontSize: 14.5, color: AppColors.ink)),
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-          if (trailing != null) Text(trailing, style: const TextStyle(fontSize: 12.5, color: AppColors.inkDim)),
+          if (trailing != null) Text(trailing, style: TextStyle(fontSize: 12.5, color: AppColors.inkDim)),
           const SizedBox(width: 4),
           Builder(
             builder: (context) => Icon(
@@ -243,8 +286,8 @@ class _UnitsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: const Icon(Icons.straighten_rounded, color: AppColors.inkSoft, size: 22),
-      title: Text(context.l10n.t('set.units'), style: const TextStyle(fontSize: 14.5, color: AppColors.ink)),
+      leading: Icon(Icons.straighten_rounded, color: AppColors.inkSoft, size: 22),
+      title: Text(context.l10n.t('set.units'), style: TextStyle(fontSize: 14.5, color: AppColors.ink)),
       trailing: Container(
         padding: const EdgeInsets.all(3),
         decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(10)),

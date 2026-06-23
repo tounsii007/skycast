@@ -23,7 +23,7 @@ void _drawTooltip(
   final span = TextSpan(children: [
     TextSpan(
       text: value,
-      style: const TextStyle(
+      style: TextStyle(
         color: AppColors.ink,
         fontSize: 12,
         fontWeight: FontWeight.w700,
@@ -33,7 +33,7 @@ void _drawTooltip(
     if (time != null)
       TextSpan(
         text: '\n$time',
-        style: const TextStyle(
+        style: TextStyle(
           color: AppColors.inkDim,
           fontSize: 10,
           fontWeight: FontWeight.w500,
@@ -105,7 +105,7 @@ class SparklineBand {
 
 class Sparkline extends StatefulWidget {
   final List<double> values;
-  final Color color;
+  final Color? color;
   final bool fill;
   final double height;
   final double strokeWidth;
@@ -119,7 +119,7 @@ class Sparkline extends StatefulWidget {
   const Sparkline({
     super.key,
     required this.values,
-    this.color = AppColors.accent,
+    this.color,
     this.fill = true,
     this.height = 56,
     this.strokeWidth = 2,
@@ -168,7 +168,7 @@ class _SparklineState extends State<Sparkline>
             size: Size(width, widget.height),
             painter: _SparkPainter(
               values: widget.values,
-              color: widget.color,
+              color: widget.color ?? AppColors.accent,
               fill: widget.fill,
               strokeWidth: widget.strokeWidth,
               dot: widget.dot,
@@ -185,7 +185,7 @@ class _SparklineState extends State<Sparkline>
             size: Size(width, widget.height),
             painter: _SparkOverlay(
               values: widget.values,
-              color: widget.color,
+              color: widget.color ?? AppColors.accent,
               zeroBaseline: widget.zeroBaseline,
               hover: _hover!,
               times: widget.times,
@@ -812,7 +812,7 @@ class _Ticks extends StatelessWidget {
               ? Text(
                   label(i),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 9, color: AppColors.inkDim),
+                  style: TextStyle(fontSize: 9, color: AppColors.inkDim),
                 )
               : const SizedBox.shrink(),
         );

@@ -421,7 +421,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                       child: Text(l.t('page.mapTitle'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink)),
                     ),
                     _roundBtn(Icons.my_location_rounded, () {
                       _map.move(LatLng(place.latitude, place.longitude), 7);
@@ -528,9 +528,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
           children: [
             WeatherGlyph(code: m.brief.weatherCode, isDay: m.brief.isDay, size: 16),
             const SizedBox(width: 3),
-            Text(fmtTemp(m.brief.temperature, units), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            Text(fmtTemp(m.brief.temperature, units), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(width: 4),
-            Flexible(child: Text(m.city.name, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, color: AppColors.inkSoft))),
+            Flexible(child: Text(m.city.name, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 10, color: AppColors.inkSoft))),
           ],
         ),
       ),
@@ -553,7 +553,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
           children: [
             Text(flagEmoji(m.city.cc), style: const TextStyle(fontSize: 15)),
             const SizedBox(width: 4),
-            Text(fmtTemp(m.brief.temperature, units), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.ink)),
+            Text(fmtTemp(m.brief.temperature, units), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.ink)),
           ],
         ),
       ),
@@ -594,7 +594,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(height: 6),
             // Pinned LTR so the colour ramp + ticks never desync in RTL.
             Directionality(
@@ -612,7 +612,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                   const SizedBox(height: 3),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [for (final t in ticks) Text(t, style: const TextStyle(fontSize: 9, color: AppColors.inkDim))],
+                    children: [for (final t in ticks) Text(t, style: TextStyle(fontSize: 9, color: AppColors.inkDim))],
                   ),
                 ],
               ),
@@ -647,14 +647,14 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('${fmtTemp(t.brief.temperature, units)} · ${info.short}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                  Text('${fmtTemp(t.brief.temperature, units)} · ${info.short}', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
                   Text('${t.pt.latitude.toStringAsFixed(2)}, ${t.pt.longitude.toStringAsFixed(2)} · '
                       '${fmtSpeed(t.brief.windSpeed, units)} ${speedUnit(units)} · ${t.brief.precipProbMax}%',
-                      style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                      style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
                 ],
               ),
             ),
-            IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, onPressed: () => setState(() => _tap = null), icon: const Icon(Icons.close_rounded, color: AppColors.inkDim)),
+            IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, onPressed: () => setState(() => _tap = null), icon: Icon(Icons.close_rounded, color: AppColors.inkDim)),
           ],
         ),
       ),

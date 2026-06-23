@@ -32,11 +32,11 @@ class HourlyStrip extends StatelessWidget {
             child: Row(children: [
               Expanded(child: SectionLabel(context.l10n.t('sec.hourly'))),
               if (forecast.daily.isNotEmpty) ...[
-                const Icon(Icons.arrow_upward_rounded, size: 12, color: AppColors.hot),
-                Text(fmtTemp(forecast.daily.first.tempMax, units), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.hot)),
+                Icon(Icons.arrow_upward_rounded, size: 12, color: AppColors.hot),
+                Text(fmtTemp(forecast.daily.first.tempMax, units), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.hot)),
                 const SizedBox(width: 8),
-                const Icon(Icons.arrow_downward_rounded, size: 12, color: AppColors.cold),
-                Text(fmtTemp(forecast.daily.first.tempMin, units), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.cold)),
+                Icon(Icons.arrow_downward_rounded, size: 12, color: AppColors.cold),
+                Text(fmtTemp(forecast.daily.first.tempMin, units), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.cold)),
               ],
             ]),
           ),
@@ -76,14 +76,14 @@ class HourlyStrip extends StatelessWidget {
                             isNow ? context.l10n.t('lbl.now') : DateFormat.j().format(h.time),
                             maxLines: 1,
                             softWrap: false,
-                            style: const TextStyle(fontSize: 12, color: AppColors.inkSoft, fontWeight: FontWeight.w500),
+                            style: TextStyle(fontSize: 12, color: AppColors.inkSoft, fontWeight: FontWeight.w500),
                           ),
                         ),
                       ),
                       const SizedBox(height: 8),
                       WeatherGlyph(code: h.weatherCode, isDay: h.isDay, size: 24),
                       const SizedBox(height: 8),
-                      Text(fmtTemp(h.temperature, units), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ink)),
+                      Text(fmtTemp(h.temperature, units), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ink)),
                       const SizedBox(height: 4),
                       Row(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
                         Icon(Icons.water_drop, size: 9, color: h.precipitationProbability >= 30 ? AppColors.accent : AppColors.inkDim),
@@ -130,7 +130,7 @@ class DailyForecast extends StatelessWidget {
             children: [
               SectionLabel(context.l10n.t('sec.day15')),
               Text('${fmtTemp(weekMin, units)}  ·  ${fmtTemp(weekMax, units)}',
-                  style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                  style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
             ],
           ),
           const SizedBox(height: 6),
@@ -159,7 +159,7 @@ class DailyForecast extends StatelessWidget {
                           alignment: AlignmentDirectional.centerStart,
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
-                            child: Text(DateFormat.MMMd().format(d.date), maxLines: 1, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                            child: Text(DateFormat.MMMd().format(d.date), maxLines: 1, style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
                           ),
                         ),
                       ],
@@ -171,18 +171,18 @@ class DailyForecast extends StatelessWidget {
                     width: 38,
                     child: d.precipitationProbability > 0
                         ? Row(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
-                            const Icon(Icons.water_drop, size: 9, color: AppColors.accent),
+                            Icon(Icons.water_drop, size: 9, color: AppColors.accent),
                             const SizedBox(width: 1),
                             Flexible(
                               child: Text('${d.precipitationProbability}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(fontSize: 12, color: AppColors.accent)),
+                                  style: TextStyle(fontSize: 12, color: AppColors.accent)),
                             ),
                           ])
                         : const SizedBox.shrink(),
                   ),
-                  SizedBox(width: 30, child: Text(fmtTemp(d.tempMin, units), textAlign: TextAlign.end, style: const TextStyle(fontSize: 12.5, color: AppColors.inkDim))),
+                  SizedBox(width: 30, child: Text(fmtTemp(d.tempMin, units), textAlign: TextAlign.end, style: TextStyle(fontSize: 12.5, color: AppColors.inkDim))),
                   const SizedBox(width: 8),
                   Expanded(
                     child: LayoutBuilder(builder: (_, cons) {
@@ -229,7 +229,7 @@ class DailyForecast extends StatelessWidget {
                     }),
                   ),
                   const SizedBox(width: 8),
-                  SizedBox(width: 30, child: Text(fmtTemp(d.tempMax, units), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.ink))),
+                  SizedBox(width: 30, child: Text(fmtTemp(d.tempMax, units), style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.ink))),
                 ],
               ),
             ).animate().fadeIn(duration: 350.ms, delay: (i * 35).ms).slideX(begin: 0.08, end: 0, curve: Curves.easeOut);

@@ -38,7 +38,7 @@ class ArcGauge extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(label, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w600, color: AppColors.ink, height: 1)),
+                Text(label, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600, color: AppColors.ink, height: 1)),
                 if (sublabel != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 3),

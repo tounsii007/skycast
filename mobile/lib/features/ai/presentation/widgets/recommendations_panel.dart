@@ -77,7 +77,7 @@ class CopilotRecommendations extends StatelessWidget {
                   children: [
                     Text(
                       l.t('sec.outdoor'),
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink),
                     ),
                     const SizedBox(height: 6),
                     Text(
@@ -89,7 +89,7 @@ class CopilotRecommendations extends StatelessWidget {
                       summarize(ctx),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 12, height: 1.35, color: AppColors.inkSoft),
+                      style: TextStyle(fontSize: 12, height: 1.35, color: AppColors.inkSoft),
                     ),
                   ],
                 ),
@@ -153,7 +153,7 @@ class CopilotRecommendations extends StatelessWidget {
                         child: i % 3 == 0
                             ? Text(
                                 DateFormat.j().format(h.time),
-                                style: const TextStyle(fontSize: 8.5, color: AppColors.inkDim),
+                                style: TextStyle(fontSize: 8.5, color: AppColors.inkDim),
                               )
                             : null,
                       ),
@@ -200,8 +200,8 @@ class CopilotRecommendations extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(r.title, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.ink)),
-                                  Text(r.detail, style: const TextStyle(fontSize: 12, height: 1.3, color: AppColors.inkSoft)),
+                                  Text(r.title, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.ink)),
+                                  Text(r.detail, style: TextStyle(fontSize: 12, height: 1.3, color: AppColors.inkSoft)),
                                 ],
                               ),
                             ),

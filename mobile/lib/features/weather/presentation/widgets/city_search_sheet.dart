@@ -130,11 +130,11 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
               controller: _controller,
               autofocus: true,
               onChanged: _onChanged,
-              style: const TextStyle(color: AppColors.ink),
+              style: TextStyle(color: AppColors.ink),
               decoration: InputDecoration(
                 hintText: context.l10n.t('lbl.searchHint'),
-                hintStyle: const TextStyle(color: AppColors.inkDim),
-                prefixIcon: const Icon(Icons.search_rounded, color: AppColors.inkDim),
+                hintStyle: TextStyle(color: AppColors.inkDim),
+                prefixIcon: Icon(Icons.search_rounded, color: AppColors.inkDim),
                 suffixIcon: _loading ? const Padding(padding: EdgeInsets.all(14), child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))) : null,
                 filled: true,
                 fillColor: AppColors.surface,
@@ -151,9 +151,9 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
                 decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(12)),
                 child: _locating
                     ? const Padding(padding: EdgeInsets.all(10), child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Icon(Icons.my_location_rounded, size: 18, color: AppColors.primary),
+                    : Icon(Icons.my_location_rounded, size: 18, color: AppColors.primary),
               ),
-              title: Text(context.l10n.t('lbl.useMyLocation'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.ink)),
+              title: Text(context.l10n.t('lbl.useMyLocation'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.ink)),
             ),
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.42),
@@ -166,8 +166,8 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
                     onTap: () => _select(p),
                     contentPadding: EdgeInsets.zero,
                     leading: Text(flagEmoji(p.countryCode), style: const TextStyle(fontSize: 22)),
-                    title: Text(p.name, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w500, color: AppColors.ink)),
-                    subtitle: Text(p.subtitle, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                    title: Text(p.name, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w500, color: AppColors.ink)),
+                    subtitle: Text(p.subtitle, style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
                     trailing: IconButton(
                       visualDensity: VisualDensity.compact,
                       icon: Icon(

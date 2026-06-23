@@ -30,7 +30,7 @@ class ClimateScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
+        leading: IconButton(icon: Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
         title: Text(l.t('page.climateTitle'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
       ),
       body: WeatherBackground(
@@ -54,7 +54,7 @@ class ClimateScreen extends ConsumerWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: Text(l.t('page.climateDesc'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                child: Text(l.t('page.climateDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
               ),
               _anomalyHero(l, c, units),
               const SizedBox(height: 12),
@@ -87,7 +87,7 @@ class ClimateScreen extends ConsumerWidget {
       borderColor: color.withValues(alpha: 0.45),
       child: Row(children: [
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(l.t('clim.anomaly'), style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+          Text(l.t('clim.anomaly'), style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
           const SizedBox(height: 2),
           Text('${warm ? '+' : '−'}$delta ${units == UnitSystem.imperial ? '°F' : 'K'}',
               style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: color)),
@@ -157,7 +157,7 @@ class ClimateScreen extends ConsumerWidget {
         const SizedBox(height: 12),
         Sparkline(values: [for (final a in t.annual) a.value], color: per >= 0 ? AppColors.hot : AppColors.cold, interactive: true, formatValue: (v) => '${v.toStringAsFixed(1)}°'),
         const SizedBox(height: 4),
-        Text('${t.annual.first.year}–${t.annual.last.year} · R² ${t.r2.toStringAsFixed(2)}', style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
+        Text('${t.annual.first.year}–${t.annual.last.year} · R² ${t.r2.toStringAsFixed(2)}', style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
       ]),
     );
   }
@@ -166,7 +166,7 @@ class ClimateScreen extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color)),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
+          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
         ]),
       );
 
@@ -178,8 +178,8 @@ class ClimateScreen extends ConsumerWidget {
             Text(icon, style: const TextStyle(fontSize: 20)),
             const SizedBox(width: 12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(label, style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
-              Text(value, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+              Text(label, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
+              Text(value, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
             ])),
           ]),
         ),
@@ -188,12 +188,12 @@ class ClimateScreen extends ConsumerWidget {
   Widget _source(AppLocalizations l, ClimateData c) => GlassCard(
         borderColor: AppColors.primary.withValues(alpha: 0.3),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.info_outline_rounded, size: 18, color: AppColors.primary),
+          Icon(Icons.info_outline_rounded, size: 18, color: AppColors.primary),
           const SizedBox(width: 10),
           Expanded(child: Text(
             '${l.t('clim.baseline')} ${c.baselineStartYear}–${c.baselineEndYear} · ERA5'
             '${c.refYearDays > 0 && c.refYearDays < 360 ? ' · ${l.t('clim.ytd').replaceAll('{n}', '${c.refYearDays}')}' : ''}',
-            style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft),
+            style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft),
           )),
         ]),
       );

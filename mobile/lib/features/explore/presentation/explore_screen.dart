@@ -214,11 +214,11 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
-                    child: Text(context.l10n.t('title.explore'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                    child: Text(context.l10n.t('title.explore'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ink)),
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    child: Text(context.l10n.t('sub.explore'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                    child: Text(context.l10n.t('sub.explore'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
                   ),
                   SizedBox(
                     height: 38,
@@ -244,7 +244,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                             children: const [Skeleton(height: 120), SizedBox(height: 14), Skeleton(height: 120), SizedBox(height: 14), Skeleton(height: 120)],
                           )
                         : _ranked.isEmpty
-                            ? Center(child: Text(context.l10n.t('exp.noResults'), style: const TextStyle(color: AppColors.inkDim)))
+                            ? Center(child: Text(context.l10n.t('exp.noResults'), style: TextStyle(color: AppColors.inkDim)))
                             : RefreshIndicator(
                                 color: AppColors.primary,
                                 backgroundColor: AppColors.surface,
@@ -446,8 +446,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(r.dest.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
-                  Text(r.dest.country, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                  Text(r.dest.name, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                  Text(r.dest.country, style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
                 ]),
               ),
               if (showWarn && warnSev > 0)
@@ -467,7 +467,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                   decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(20)),
-                  child: Text(context.l10n.t('exp.topPick'), style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.success)),
+                  child: Text(context.l10n.t('exp.topPick'), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.success)),
                 ),
             ],
           ),
@@ -477,7 +477,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             children: [
               WeatherGlyph(code: r.brief.weatherCode, isDay: r.brief.isDay, size: 34, glow: true),
               const SizedBox(width: 10),
-              Text(fmtTemp(r.brief.temperature, units), style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w300, color: AppColors.ink)),
+              Text(fmtTemp(r.brief.temperature, units), style: TextStyle(fontSize: 34, fontWeight: FontWeight.w300, color: AppColors.ink)),
               const Spacer(),
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                 Text('${r.score}', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: sl.color)),
@@ -486,22 +486,22 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             ],
           ),
           const SizedBox(height: 10),
-          const Divider(color: AppColors.border, height: 1),
+          Divider(color: AppColors.border, height: 1),
           const SizedBox(height: 10),
           Row(children: [
-            const Icon(Icons.water_drop_outlined, size: 13, color: AppColors.inkDim),
+            Icon(Icons.water_drop_outlined, size: 13, color: AppColors.inkDim),
             const SizedBox(width: 4),
-            Text('${r.brief.precipProbMax}%', style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+            Text('${r.brief.precipProbMax}%', style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
             const SizedBox(width: 14),
-            const Icon(Icons.air_rounded, size: 13, color: AppColors.inkDim),
+            Icon(Icons.air_rounded, size: 13, color: AppColors.inkDim),
             const SizedBox(width: 4),
-            Text('${fmtSpeed(r.brief.windSpeed, units)} ${speedUnit(units)}', style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+            Text('${fmtSpeed(r.brief.windSpeed, units)} ${speedUnit(units)}', style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
             const Spacer(),
             Flexible(
               child: Text('${info.short}${r.dest.blurb != null ? ' · ${r.dest.blurb}' : ''}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: AppColors.inkDim)),
+                  style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: AppColors.inkDim)),
             ),
           ]),
         ],

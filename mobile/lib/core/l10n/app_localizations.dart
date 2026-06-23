@@ -74,6 +74,7 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
 
 const Map<String, Map<String, String>> _strings = {
   'fa': {
+    'set.themeLight': 'روشن', 'set.themeDark': 'تیره',
     'set.privacy': 'حریم خصوصی', 'set.privacyBody': 'موقعیت شما فقط به Open-Meteo (آب‌وهوا) و BigDataCloud (نام مکان‌ها) ارسال می‌شود. بدون ردیابی، بدون تبلیغات، بدون حساب کاربری. مکان‌های ذخیره‌شده و آخرین پیش‌بینی روی دستگاه شما می‌مانند.',
     'lbl.couldntLoad': 'بارگیری آب‌وهوا ناموفق بود',
     'an.average': 'میانگین',
@@ -197,6 +198,7 @@ const Map<String, Map<String, String>> _strings = {
   },
 
   'en': {
+    'set.themeLight': 'Light', 'set.themeDark': 'Dark',
     'set.privacy': 'Privacy', 'set.privacyBody': 'Your location is sent only to Open-Meteo (weather) and BigDataCloud (place names). No tracking, no ads, no account. Saved places and the last forecast stay on your device.',
     'nav.home': 'Home', 'nav.radar': 'Radar', 'nav.ai': 'AI', 'nav.explore': 'Explore', 'nav.profile': 'Profile',
     'title.liveRadar': 'Live Radar', 'title.copilot': 'AI Weather Copilot', 'title.explore': 'Explore', 'title.settings': 'Settings',
@@ -275,6 +277,7 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Today', 'outlook.tomorrow': 'Tomorrow', 'outlook.country': 'Country', 'outlook.day': 'Day',
   },
   'de': {
+    'set.themeLight': 'Hell', 'set.themeDark': 'Dunkel',
     'set.privacy': 'Datenschutz', 'set.privacyBody': 'Dein Standort wird nur an Open-Meteo (Wetter) und BigDataCloud (Ortsnamen) gesendet. Kein Tracking, keine Werbung, kein Konto. Gespeicherte Orte und die letzte Vorhersage bleiben auf deinem Gerät.',
     'nav.home': 'Start', 'nav.radar': 'Radar', 'nav.ai': 'KI', 'nav.explore': 'Entdecken', 'nav.profile': 'Profil',
     'title.liveRadar': 'Live-Radar', 'title.copilot': 'KI-Wetter-Copilot', 'title.explore': 'Entdecken', 'title.settings': 'Einstellungen',
@@ -353,6 +356,7 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Heute', 'outlook.tomorrow': 'Morgen', 'outlook.country': 'Land', 'outlook.day': 'Tag',
   },
   'fr': {
+    'set.themeLight': 'Clair', 'set.themeDark': 'Sombre',
     'center.cities': 'Carte des villes',
     'center.outlook': 'Aperçu',
     'center.pro': 'Analyses Pro',
@@ -432,6 +436,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'IQA US autour de {v}. Air malsain — les personnes sensibles devraient rester à l’intérieur.',
   },
   'es': {
+    'set.themeLight': 'Claro', 'set.themeDark': 'Oscuro',
     'center.cities': 'Mapa de ciudades',
     'center.outlook': 'Perspectiva',
     'center.pro': 'Analítica Pro',
@@ -511,6 +516,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'ICA EE. UU. en torno a {v}. El aire es insalubre — los grupos sensibles deben quedarse dentro.',
   },
   'it': {
+    'set.themeLight': 'Chiaro', 'set.themeDark': 'Scuro',
     'center.cities': 'Mappa città',
     'center.outlook': 'Panoramica',
     'center.pro': 'Analisi Pro',
@@ -575,6 +581,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com\'è la qualità dell\'aria?', 'sug.uv': 'Qual è l\'indice UV?',
   },
   'pt': {
+    'set.themeLight': 'Claro', 'set.themeDark': 'Escuro',
     'center.cities': 'Mapa de cidades',
     'center.outlook': 'Perspetiva',
     'center.pro': 'Análises Pro',
@@ -639,6 +646,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Como está a qualidade do ar?', 'sug.uv': 'Qual é o índice UV?',
   },
   'nl': {
+    'set.themeLight': 'Licht', 'set.themeDark': 'Donker',
     'center.cities': 'Stedenkaart',
     'center.outlook': 'Vooruitzicht',
     'center.pro': 'Pro-analyse',
@@ -703,6 +711,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hoe is de luchtkwaliteit?', 'sug.uv': 'Wat is de UV-index?',
   },
   'pl': {
+    'set.themeLight': 'Jasny', 'set.themeDark': 'Ciemny',
     'center.cities': 'Mapa miast',
     'center.outlook': 'Prognoza',
     'center.pro': 'Analizy Pro',
@@ -767,6 +776,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaka jest jakość powietrza?', 'sug.uv': 'Jaki jest indeks UV?',
   },
   'ru': {
+    'set.themeLight': 'Светлая', 'set.themeDark': 'Тёмная',
     'center.cities': 'Карта городов',
     'center.outlook': 'Обзор',
     'center.pro': 'Pro-аналитика',
@@ -831,6 +841,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какое качество воздуха?', 'sug.uv': 'Какой УФ-индекс?',
   },
   'uk': {
+    'set.themeLight': 'Світла', 'set.themeDark': 'Темна',
     'center.cities': 'Карта міст',
     'center.outlook': 'Огляд',
     'center.pro': 'Pro-аналітика',
@@ -895,6 +906,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Яка якість повітря?', 'sug.uv': 'Який УФ-індекс?',
   },
   'ro': {
+    'set.themeLight': 'Luminos', 'set.themeDark': 'Întunecat',
     'center.cities': 'Hartă orașe',
     'center.outlook': 'Perspectivă',
     'center.pro': 'Analize Pro',
@@ -959,6 +971,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Cum e calitatea aerului?', 'sug.uv': 'Care e indicele UV?',
   },
   'el': {
+    'set.themeLight': 'Φωτεινό', 'set.themeDark': 'Σκούρο',
     'center.cities': 'Χάρτης πόλεων',
     'center.outlook': 'Προοπτική',
     'center.pro': 'Αναλύσεις Pro',
@@ -1023,6 +1036,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Πώς είναι η ποιότητα του αέρα;', 'sug.uv': 'Ποιος είναι ο δείκτης UV;',
   },
   'cs': {
+    'set.themeLight': 'Světlý', 'set.themeDark': 'Tmavý',
     'center.cities': 'Mapa měst',
     'center.outlook': 'Výhled',
     'center.pro': 'Pro analytika',
@@ -1087,6 +1101,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaká je kvalita ovzduší?', 'sug.uv': 'Jaký je UV index?',
   },
   'sk': {
+    'set.themeLight': 'Svetlý', 'set.themeDark': 'Tmavý',
     'center.cities': 'Mapa miest',
     'center.outlook': 'Výhľad',
     'center.pro': 'Pro analytika',
@@ -1151,6 +1166,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Aká je kvalita ovzdušia?', 'sug.uv': 'Aký je UV index?',
   },
   'hu': {
+    'set.themeLight': 'Világos', 'set.themeDark': 'Sötét',
     'center.cities': 'Várostérkép',
     'center.outlook': 'Kilátás',
     'center.pro': 'Pro elemzések',
@@ -1215,6 +1231,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milyen a levegőminőség?', 'sug.uv': 'Mennyi az UV-index?',
   },
   'sv': {
+    'set.themeLight': 'Ljust', 'set.themeDark': 'Mörkt',
     'center.cities': 'Stadskarta',
     'center.outlook': 'Utsikt',
     'center.pro': 'Pro-analys',
@@ -1279,6 +1296,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hur är luftkvaliteten?', 'sug.uv': 'Vad är UV-indexet?',
   },
   'da': {
+    'set.themeLight': 'Lyst', 'set.themeDark': 'Mørkt',
     'center.cities': 'Bykort',
     'center.outlook': 'Udsigt',
     'center.pro': 'Pro-analyse',
@@ -1343,6 +1361,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hvad er UV-indekset?',
   },
   'fi': {
+    'set.themeLight': 'Vaalea', 'set.themeDark': 'Tumma',
     'center.cities': 'Kaupunkikartta',
     'center.outlook': 'Näkymä',
     'center.pro': 'Pro-analytiikka',
@@ -1407,6 +1426,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Millainen ilmanlaatu on?', 'sug.uv': 'Mikä on UV-indeksi?',
   },
   'nb': {
+    'set.themeLight': 'Lyst', 'set.themeDark': 'Mørkt',
     'center.cities': 'Bykart',
     'center.outlook': 'Utsikt',
     'center.pro': 'Pro-analyse',
@@ -1471,6 +1491,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hva er UV-indeksen?',
   },
   'bg': {
+    'set.themeLight': 'Светла', 'set.themeDark': 'Тъмна',
     'center.cities': 'Карта на градове',
     'center.outlook': 'Преглед',
     'center.pro': 'Pro анализи',
@@ -1535,6 +1556,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какво е качеството на въздуха?', 'sug.uv': 'Какъв е UV индексът?',
   },
   'hr': {
+    'set.themeLight': 'Svijetlo', 'set.themeDark': 'Tamno',
     'center.cities': 'Karta gradova',
     'center.outlook': 'Pregled',
     'center.pro': 'Pro analitika',
@@ -1599,6 +1621,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakva je kvaliteta zraka?', 'sug.uv': 'Koliki je UV indeks?',
   },
   'sl': {
+    'set.themeLight': 'Svetlo', 'set.themeDark': 'Temno',
     'center.cities': 'Zemljevid mest',
     'center.outlook': 'Napoved',
     'center.pro': 'Pro analitika',
@@ -1663,6 +1686,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakšna je kakovost zraka?', 'sug.uv': 'Kakšen je UV indeks?',
   },
   'lt': {
+    'set.themeLight': 'Šviesi', 'set.themeDark': 'Tamsi',
     'center.cities': 'Miestų žemėlapis',
     'center.outlook': 'Apžvalga',
     'center.pro': 'Pro analizė',
@@ -1727,6 +1751,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kokia oro kokybė?', 'sug.uv': 'Koks UV indeksas?',
   },
   'lv': {
+    'set.themeLight': 'Gaišs', 'set.themeDark': 'Tumšs',
     'center.cities': 'Pilsētu karte',
     'center.outlook': 'Pārskats',
     'center.pro': 'Pro analītika',
@@ -1791,6 +1816,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kāda ir gaisa kvalitāte?', 'sug.uv': 'Kāds ir UV indekss?',
   },
   'et': {
+    'set.themeLight': 'Hele', 'set.themeDark': 'Tume',
     'center.cities': 'Linnakaart',
     'center.outlook': 'Ülevaade',
     'center.pro': 'Pro analüütika',
@@ -1855,6 +1881,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milline on õhukvaliteet?', 'sug.uv': 'Mis on UV-indeks?',
   },
   'ca': {
+    'set.themeLight': 'Clar', 'set.themeDark': 'Fosc',
     'center.cities': 'Mapa de ciutats',
     'center.outlook': 'Perspectiva',
     'center.pro': 'Analítica Pro',
@@ -1919,6 +1946,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com és la qualitat de l\'aire?', 'sug.uv': 'Quin és l\'índex UV?',
   },
   'is': {
+    'set.themeLight': 'Ljóst', 'set.themeDark': 'Dökkt',
     'center.cities': 'Borgakort',
     'center.outlook': 'Yfirlit',
     'center.pro': 'Pro greining',
@@ -1983,6 +2011,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvernig eru loftgæðin?', 'sug.uv': 'Hver er UV-stuðullinn?',
   },
   'tr': {
+    'set.themeLight': 'Açık', 'set.themeDark': 'Koyu',
     'center.cities': 'Şehir haritası',
     'center.outlook': 'Genel görünüm',
     'center.pro': 'Pro analiz',
@@ -2047,6 +2076,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hava kalitesi nasıl?', 'sug.uv': 'UV indeksi kaç?',
   },
   'ar': {
+    'set.themeLight': 'فاتح', 'set.themeDark': 'داكن',
     'center.cities': 'خريطة المدن',
     'center.outlook': 'النظرة العامة',
     'center.pro': 'تحليلات Pro',

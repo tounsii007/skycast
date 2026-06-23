@@ -29,8 +29,8 @@ class AirQualityScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
-        title: Text(l.t('title.airQuality'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
+        leading: IconButton(icon: Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
+        title: Text(l.t('title.airQuality'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
       ),
       body: WeatherBackground(
         kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
@@ -51,7 +51,7 @@ class AirQualityScreen extends ConsumerWidget {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             children: [
-              Text(l.t('sub.airQuality'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+              Text(l.t('sub.airQuality'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
               const SizedBox(height: 16),
               GlassCard(
                 strong: true,
@@ -70,10 +70,10 @@ class AirQualityScreen extends ConsumerWidget {
                 children: pollutants.map((p) => GlassCard(
                   padding: const EdgeInsets.all(12),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(p.$1, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                    Text(p.$1, style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
                     const SizedBox(height: 4),
-                    Text(p.$2.toStringAsFixed(p.$2 < 10 ? 1 : 0), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink)),
-                    FittedBox(fit: BoxFit.scaleDown, child: Text(p.$3, style: const TextStyle(fontSize: 12, color: AppColors.inkDim))),
+                    Text(p.$2.toStringAsFixed(p.$2 < 10 ? 1 : 0), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                    FittedBox(fit: BoxFit.scaleDown, child: Text(p.$3, style: TextStyle(fontSize: 12, color: AppColors.inkDim))),
                   ]),
                 )).toList(),
               ),
@@ -103,8 +103,8 @@ class AirQualityScreen extends ConsumerWidget {
             Text(r.icon, style: const TextStyle(fontSize: 20)),
             const SizedBox(width: 12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(r.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ink)),
-              Text(r.detail, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+              Text(r.title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ink)),
+              Text(r.detail, style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
             ])),
           ]),
         ),

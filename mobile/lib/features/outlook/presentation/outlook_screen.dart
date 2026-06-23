@@ -205,7 +205,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('sub.outlook'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                  child: Text(l.t('sub.outlook'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
                 ),
                 Row(
                   children: [
@@ -302,7 +302,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
     }
     return Row(
       children: [
-        Text(loLabel, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+        Text(loLabel, style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
         const SizedBox(width: 8),
         Expanded(
           child: Container(
@@ -311,7 +311,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
           ),
         ),
         const SizedBox(width: 8),
-        Text(hiLabel, style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+        Text(hiLabel, style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
       ],
     );
   }
@@ -325,8 +325,8 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Text(flagEmoji(_cc), style: const TextStyle(fontSize: 20)),
           const SizedBox(width: 8),
-          Text(_cc, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.ink)),
-          const Icon(Icons.expand_more_rounded, color: AppColors.inkDim, size: 20),
+          Text(_cc, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.ink)),
+          Icon(Icons.expand_more_rounded, color: AppColors.inkDim, size: 20),
         ]),
       ),
     );
@@ -455,7 +455,7 @@ class _HeatmapViewState extends State<_HeatmapView> with SingleTickerProviderSta
   Widget build(BuildContext context) {
     final samples = widget.samples, bbox = widget.bbox, rings = widget.rings;
     if (samples.isEmpty || bbox == null) {
-      return Center(child: Text(context.l10n.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim)));
+      return Center(child: Text(context.l10n.t('lbl.couldntLoad'), style: TextStyle(color: AppColors.inkDim)));
     }
     final hasShape = rings != null && rings.isNotEmpty;
     return LayoutBuilder(builder: (context, c) {
@@ -488,7 +488,7 @@ class _HeatmapViewState extends State<_HeatmapView> with SingleTickerProviderSta
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                   decoration: BoxDecoration(color: AppColors.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(8)),
-                  child: Text(fmtTemp(p.temp, widget.units), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                  child: Text(fmtTemp(p.temp, widget.units), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ink)),
                 ),
               ),
           ],

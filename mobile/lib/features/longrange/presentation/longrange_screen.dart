@@ -31,7 +31,7 @@ class LongrangeScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
+        leading: IconButton(icon: Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
         title: Text(l.t('page.longrangeTitle'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
       ),
       body: WeatherBackground(
@@ -45,7 +45,7 @@ class LongrangeScreen extends ConsumerWidget {
           },
           data: (d) {
             if (d.days.isEmpty) {
-              return Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim)));
+              return Center(child: Text(l.t('lbl.couldntLoad'), style: TextStyle(color: AppColors.inkDim)));
             }
             final tr = d.trend16;
             final trend = tr > 0.5 ? (l.t('lr.warming'), AppColors.hot) : tr < -0.5 ? (l.t('lr.cooling'), AppColors.cold) : (l.t('lr.steady'), AppColors.inkSoft);
@@ -61,7 +61,7 @@ class LongrangeScreen extends ConsumerWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('page.longrangeDesc'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                  child: Text(l.t('page.longrangeDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
                 ),
                 _skillCard(l, d, trend),
                 const SizedBox(height: 12),
@@ -71,10 +71,10 @@ class LongrangeScreen extends ConsumerWidget {
                   _card(l.t('lr.cone'), Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     SizedBox(height: 120, child: CustomPaint(size: Size.infinite, painter: _ConePainter(d.cone))),
                     const SizedBox(height: 6),
-                    Text(l.t('lr.coneCaption'), style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
+                    Text(l.t('lr.coneCaption'), style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
                   ]))
                 else
-                  _card(l.t('lr.cone'), Text(l.t('lr.noCone'), style: const TextStyle(fontSize: 12.5, color: AppColors.inkDim))),
+                  _card(l.t('lr.cone'), Text(l.t('lr.noCone'), style: TextStyle(fontSize: 12.5, color: AppColors.inkDim))),
                 const SizedBox(height: 12),
                 _precipCard(l, d),
                 const SizedBox(height: 14),
@@ -101,7 +101,7 @@ class LongrangeScreen extends ConsumerWidget {
         const SizedBox(width: 16),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(l.t('lr.deterministic'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            Text(l.t('lr.deterministic'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(height: 4),
             Row(children: [
               Icon(Icons.trending_up_rounded, size: 16, color: trend.$2),
@@ -149,7 +149,7 @@ class LongrangeScreen extends ConsumerWidget {
               const SizedBox(width: 6),
               Text('${peak.round()}%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: teal)),
               const SizedBox(width: 5),
-              Text(DateFormat.Md().format(d.days[peakIdx].date), style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+              Text(DateFormat.Md().format(d.days[peakIdx].date), style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
             ]),
         ]),
         const SizedBox(height: 12),
@@ -169,9 +169,9 @@ class LongrangeScreen extends ConsumerWidget {
   Widget _disclaimer(AppLocalizations l) => GlassCard(
         borderColor: AppColors.accent.withValues(alpha: 0.35),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.info_outline_rounded, size: 18, color: AppColors.accent),
+          Icon(Icons.info_outline_rounded, size: 18, color: AppColors.accent),
           const SizedBox(width: 10),
-          Expanded(child: Text(l.t('lr.disclaimer'), style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
+          Expanded(child: Text(l.t('lr.disclaimer'), style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
         ]),
       );
 }
@@ -200,7 +200,7 @@ class _Ticks extends StatelessWidget {
     return Row(children: List.generate(days.length, (i) {
       return Expanded(
         child: i % 3 == 0
-            ? Text(DateFormat.Md().format(days[i].date), textAlign: TextAlign.center, style: const TextStyle(fontSize: 8.5, color: AppColors.inkDim))
+            ? Text(DateFormat.Md().format(days[i].date), textAlign: TextAlign.center, style: TextStyle(fontSize: 8.5, color: AppColors.inkDim))
             : const SizedBox.shrink(),
       );
     }));

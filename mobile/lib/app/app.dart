@@ -5,7 +5,9 @@ import 'package:intl/intl.dart';
 import '../core/l10n/app_localizations.dart';
 import '../core/l10n/locale_provider.dart';
 import '../core/notifications/notification_controller.dart';
+import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
+import '../core/theme/theme_mode_provider.dart';
 import '../features/weather/presentation/providers/weather_providers.dart';
 import '../shell/main_shell.dart';
 
@@ -15,6 +17,7 @@ class SkycastApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider);
+    final themeMode = ref.watch(themeModeProvider);
 
     // Keep intl (dates, months, weekdays, numbers) in sync with the active
     // language — falling back to the system locale, then English.
@@ -35,8 +38,9 @@ class SkycastApp extends ConsumerWidget {
     return MaterialApp(
       title: 'SKYCAST',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
-      themeMode: ThemeMode.dark,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: themeMode,
       locale: locale, // null → follow the device language automatically
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
@@ -48,7 +52,28 @@ class SkycastApp extends ConsumerWidget {
       // NotificationController sits just below MaterialApp so it can read the
       // active Localizations; it raises severe-alert + daily-briefing
       // notifications as live weather data arrives, then renders the shell.
-      home: const NotificationController(child: MainShell()),
+      home: const _Root(),
+    );
+  }
+}
+
+/// Binds the runtime [AppColors] palette to the brightness MaterialApp actually
+/// resolved (manual choice or, for ThemeMode.system, the device setting) and
+/// remounts the shell when it flips so every AppColors-based widget — which read
+/// a static getter, not an InheritedWidget — re-reads the new palette.
+class _Root extends StatelessWidget {
+  const _Root();
+
+  @override
+  Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
+    AppColors.active =
+        brightness == Brightness.light ? AppColors.light : AppColors.dark;
+    return NotificationController(
+      child: KeyedSubtree(
+        key: ValueKey(brightness),
+        child: const MainShell(),
+      ),
     );
   }
 }

@@ -168,7 +168,7 @@ class _AiScreenState extends ConsumerState<AiScreen> {
         bottom: false,
         child: forecastAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => Center(child: Text(context.l10n.t('lbl.copilotUnavailable'), style: const TextStyle(color: AppColors.inkDim))),
+          error: (_, _) => Center(child: Text(context.l10n.t('lbl.copilotUnavailable'), style: TextStyle(color: AppColors.inkDim))),
           data: (f) {
             final ctx = CopilotContext(place: place, forecast: f, air: air, units: units, lang: Localizations.localeOf(context).languageCode);
             if (!_greeted) {
@@ -222,14 +222,14 @@ class _AiScreenState extends ConsumerState<AiScreen> {
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(context.l10n.t('title.copilot'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.ink)),
-                Text(context.l10n.t('sub.copilot'), style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                Text(context.l10n.t('title.copilot'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                Text(context.l10n.t('sub.copilot'), style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
               ]),
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
-              child: Text('Outdoor $score', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.success)),
+              child: Text('Outdoor $score', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.success)),
             ),
           ],
         ),
@@ -272,7 +272,7 @@ class _AiScreenState extends ConsumerState<AiScreen> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                 decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppColors.border)),
-                child: Text(label, style: const TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
+                child: Text(label, style: TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
               ),
             );
           }).toList(),
@@ -281,18 +281,18 @@ class _AiScreenState extends ConsumerState<AiScreen> {
 
   Widget _inputBar(CopilotContext ctx) => Container(
         padding: EdgeInsets.fromLTRB(14, 10, 14, MediaQuery.of(context).padding.bottom + 90),
-        decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.border))),
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: AppColors.border))),
         child: Row(
           children: [
             Expanded(
               child: TextField(
                 controller: _input,
-                style: const TextStyle(color: AppColors.ink),
+                style: TextStyle(color: AppColors.ink),
                 textInputAction: TextInputAction.send,
                 onSubmitted: (v) => _send(v, ctx),
                 decoration: InputDecoration(
                   hintText: context.l10n.t('lbl.askAnything'),
-                  hintStyle: const TextStyle(color: AppColors.inkDim),
+                  hintStyle: TextStyle(color: AppColors.inkDim),
                   filled: true,
                   fillColor: AppColors.surface,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
@@ -326,7 +326,7 @@ class _TypingDots extends StatelessWidget {
           width: 7,
           height: 7,
           margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
-          decoration: const BoxDecoration(color: AppColors.inkDim, shape: BoxShape.circle),
+          decoration: BoxDecoration(color: AppColors.inkDim, shape: BoxShape.circle),
         ).animate(onPlay: (c) => c.repeat()).fadeIn(duration: 400.ms, delay: (i * 150).ms).then().fadeOut(duration: 400.ms);
       }),
     );

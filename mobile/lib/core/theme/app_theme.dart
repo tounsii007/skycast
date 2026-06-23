@@ -4,19 +4,30 @@ import 'app_colors.dart';
 import 'app_typography.dart';
 
 abstract class AppTheme {
-  static ThemeData get dark {
-    final base = ThemeData.dark(useMaterial3: true);
+  static ThemeData get dark => _build(AppColors.dark);
+  static ThemeData get light => _build(AppColors.light);
+
+  /// Builds a ThemeData from a specific [SkycastPalette] — independent of the
+  /// currently-active palette, so `theme`/`darkTheme` are always correct and
+  /// MaterialApp can switch between them on its own.
+  static ThemeData _build(SkycastPalette p) {
+    final isDark = p.brightness == Brightness.dark;
+    final base = ThemeData(brightness: p.brightness, useMaterial3: true);
+    final onBrand = isDark ? const Color(0xFF04102A) : Colors.white;
     return base.copyWith(
-      scaffoldBackgroundColor: AppColors.background,
-      colorScheme: const ColorScheme.dark(
-        primary: AppColors.primary,
-        secondary: AppColors.accent,
-        surface: AppColors.surface,
-        error: AppColors.danger,
-        onPrimary: Color(0xFF04102A),
-        onSurface: AppColors.ink,
+      scaffoldBackgroundColor: p.background,
+      colorScheme: ColorScheme(
+        brightness: p.brightness,
+        primary: p.primary,
+        onPrimary: onBrand,
+        secondary: p.accent,
+        onSecondary: onBrand,
+        surface: p.surface,
+        onSurface: p.ink,
+        error: p.danger,
+        onError: Colors.white,
       ),
-      textTheme: AppType.textTheme(base.textTheme),
+      textTheme: AppType.textTheme(base.textTheme, p),
       splashFactory: InkSparkle.splashFactory,
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
@@ -24,19 +35,22 @@ abstract class AppTheme {
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
         },
       ),
-      sliderTheme: const SliderThemeData(
-        activeTrackColor: AppColors.primary,
-        inactiveTrackColor: AppColors.border,
-        thumbColor: AppColors.accent,
+      sliderTheme: SliderThemeData(
+        activeTrackColor: p.primary,
+        inactiveTrackColor: p.border,
+        thumbColor: p.accent,
         trackHeight: 3,
-        overlayShape: RoundSliderOverlayShape(overlayRadius: 14),
+        overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
       ),
     );
   }
 
-  static const overlayStyle = SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.light,
-    statusBarBrightness: Brightness.dark,
-  );
+  /// Status-bar style for the active palette (dark icons on the light theme).
+  static SystemUiOverlayStyle get overlayStyle => SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness:
+            AppColors.isLight ? Brightness.dark : Brightness.light,
+        statusBarBrightness:
+            AppColors.isLight ? Brightness.light : Brightness.dark,
+      );
 }

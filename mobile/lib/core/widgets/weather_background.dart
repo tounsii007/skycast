@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import '../utils/weather_codes.dart';
 
 /// Dynamic, weather-reactive background: gradient + animated particles + glow.
@@ -97,17 +98,20 @@ class _WeatherBackgroundState extends State<WeatherBackground>
                 heavy: widget.kind == WeatherKind.rain || thunder,
                 precip: precip,
                 thunder: thunder,
+                light: AppColors.isLight,
               ),
             ),
           ),
-        // Vignette
-        const DecoratedBox(
+        // Vignette — darkens the edges on dark, a soft cool wash on light.
+        DecoratedBox(
           decoration: BoxDecoration(
             gradient: RadialGradient(
               center: Alignment.topCenter,
               radius: 1.3,
-              colors: [Color(0x00000000), Color(0x8C020409)],
-              stops: [0.55, 1],
+              colors: AppColors.isLight
+                  ? const [Color(0x00000000), Color(0x141B3A6B)]
+                  : const [Color(0x00000000), Color(0x8C020409)],
+              stops: const [0.55, 1],
             ),
           ),
         ),
@@ -116,7 +120,9 @@ class _WeatherBackgroundState extends State<WeatherBackground>
     );
   }
 
-  Gradient _gradient() {
+  Gradient _gradient() => AppColors.isLight ? _lightGradient() : _darkGradient();
+
+  Gradient _darkGradient() {
     final day = widget.isDay;
     switch (widget.kind) {
       case WeatherKind.clear:
@@ -162,6 +168,55 @@ class _WeatherBackgroundState extends State<WeatherBackground>
         );
     }
   }
+
+  /// Airy daytime skies for the light theme (a darkening to a near-white base so
+  /// the frosted-white cards still read). Sky hue follows the weather kind.
+  Gradient _lightGradient() {
+    final day = widget.isDay;
+    switch (widget.kind) {
+      case WeatherKind.clear:
+        return RadialGradient(
+          center: const Alignment(0.6, -1.1),
+          radius: 1.5,
+          colors: day
+              ? const [Color(0xFF6FAAF5), Color(0xFFB9D8FB), Color(0xFFEAF3FF)]
+              : const [Color(0xFF8FA6D8), Color(0xFFC3D3EE), Color(0xFFEAF0FA)],
+          stops: const [0, 0.45, 1],
+        );
+      case WeatherKind.partly:
+        return const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF8FBDF2), Color(0xFFC4DDF7), Color(0xFFEAF2FB)],
+        );
+      case WeatherKind.snow:
+        return const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFBFD0E8), Color(0xFFDBE6F4), Color(0xFFF0F5FC)],
+        );
+      case WeatherKind.thunder:
+        return const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF8088A6), Color(0xFFAEB7D0), Color(0xFFD9DEEC)],
+        );
+      case WeatherKind.rain:
+      case WeatherKind.drizzle:
+        return const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF93A8C8), Color(0xFFBFCEE2), Color(0xFFE6EDF6)],
+        );
+      case WeatherKind.fog:
+      case WeatherKind.cloudy:
+        return const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFB3BED2), Color(0xFFD3DBE8), Color(0xFFEEF2F8)],
+        );
+    }
+  }
 }
 
 class _Particle {
@@ -188,6 +243,7 @@ class _WeatherPainter extends CustomPainter {
   final bool heavy;
   final bool precip;
   final bool thunder;
+  final bool light;
   _WeatherPainter({
     required this.t,
     required this.particles,
@@ -195,6 +251,7 @@ class _WeatherPainter extends CustomPainter {
     required this.heavy,
     required this.precip,
     required this.thunder,
+    required this.light,
   });
 
   @override
@@ -211,7 +268,8 @@ class _WeatherPainter extends CustomPainter {
 
     final count = snow ? 90 : (heavy ? 150 : 90);
     if (snow) {
-      final p = Paint()..color = const Color(0xE0E1EEFF);
+      // White flakes vanish on a light sky — use a soft blue-grey there.
+      final p = Paint()..color = light ? const Color(0xCC6E8CBE) : const Color(0xE0E1EEFF);
       for (var i = 0; i < count; i++) {
         final part = particles[i % particles.length];
         final y = ((t * part.speed + part.phase) % 1) * size.height;
@@ -220,7 +278,9 @@ class _WeatherPainter extends CustomPainter {
       }
     } else if (precip) {
       final p = Paint()
-        ..color = Color.fromRGBO(150, 190, 255, heavy ? 0.45 : 0.35)
+        ..color = light
+            ? Color.fromRGBO(64, 104, 168, heavy ? 0.55 : 0.42)
+            : Color.fromRGBO(150, 190, 255, heavy ? 0.45 : 0.35)
         ..strokeWidth = 1.3
         ..strokeCap = StrokeCap.round;
       final len = heavy ? 18.0 : 12.0;

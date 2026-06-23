@@ -41,7 +41,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
+        leading: IconButton(icon: Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
         title: Text(l.t('page.historyTitle'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
       ),
       body: WeatherBackground(
@@ -49,10 +49,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         isDay: fc?.current.isDay ?? true,
         child: async.when(
           loading: () => const SkeletonList(),
-          error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
+          error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: TextStyle(color: AppColors.inkDim))),
           data: (h) {
             if (h.days.isEmpty) {
-              return Center(child: Text(l.t('hist.noData'), style: const TextStyle(color: AppColors.inkDim)));
+              return Center(child: Text(l.t('hist.noData'), style: TextStyle(color: AppColors.inkDim)));
             }
             final t = h.trends;
             return ListView(
@@ -60,7 +60,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('page.historyDesc'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                  child: Text(l.t('page.historyDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
                 ),
                 _rangeSelector(),
                 const SizedBox(height: 14),
@@ -148,7 +148,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: color))),
           const SizedBox(height: 2),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
+          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
         ]),
       ),
     );
@@ -177,8 +177,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           Text(icon, style: const TextStyle(fontSize: 20)),
           const SizedBox(width: 10),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(label, style: const TextStyle(fontSize: 11, color: AppColors.inkDim)),
-            Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            Text(label, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
+            Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
           ])),
         ]),
       ),
@@ -199,19 +199,19 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       padding: const EdgeInsets.only(top: 10),
       child: Wrap(spacing: 16, runSpacing: 6, children: [
         Row(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.water_drop_rounded, size: 15, color: AppColors.accent),
+          Icon(Icons.water_drop_rounded, size: 15, color: AppColors.accent),
           const SizedBox(width: 5),
-          Text('${fmtPrecip(rain, units)} ${precipUnit(units)}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+          Text('${fmtPrecip(rain, units)} ${precipUnit(units)}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
           const SizedBox(width: 3),
-          Text(localizedCondition(WeatherKind.rain, lang), style: const TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
+          Text(localizedCondition(WeatherKind.rain, lang), style: TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
         ]),
         if (snow > 0)
           Row(mainAxisSize: MainAxisSize.min, children: [
             const Icon(Icons.ac_unit_rounded, size: 15, color: Color(0xFFCFE8FF)),
             const SizedBox(width: 5),
-            Text('${snow.toStringAsFixed(1)} cm', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            Text('${snow.toStringAsFixed(1)} cm', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(width: 3),
-            Text(localizedCondition(WeatherKind.snow, lang), style: const TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
+            Text(localizedCondition(WeatherKind.snow, lang), style: TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
           ]),
       ]),
     );
@@ -250,9 +250,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(c.$1, size: 15, color: c.$3),
             const SizedBox(width: 4),
-            Text('${c.$2}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            Text('${c.$2}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(width: 3),
-            Text(localizedCondition(c.$4, lang), style: const TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
+            Text(localizedCondition(c.$4, lang), style: TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
           ]),
       ],
     );

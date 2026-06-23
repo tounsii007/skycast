@@ -123,8 +123,8 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
                 painter: _CompassPainter(c.windDirection, math.sin(_c.value * 2 * math.pi) * 3),
                 child: Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text(fmtSpeed(c.windSpeed, widget.units), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.ink, height: 1)),
-                    Text(speedUnit(widget.units), style: const TextStyle(fontSize: 9, color: AppColors.inkDim)),
+                    Text(fmtSpeed(c.windSpeed, widget.units), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.ink, height: 1)),
+                    Text(speedUnit(widget.units), style: TextStyle(fontSize: 9, color: AppColors.inkDim)),
                   ]),
                 ),
               ),
@@ -138,23 +138,23 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
                 SectionLabel(l.t('sec.wind')),
                 const SizedBox(height: 8),
                 Row(children: [
-                  const Icon(Icons.navigation_rounded, size: 15, color: AppColors.accent),
+                  Icon(Icons.navigation_rounded, size: 15, color: AppColors.accent),
                   const SizedBox(width: 6),
-                  Text(compass(c.windDirection), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.ink)),
-                  Text(' · ${c.windDirection.round()}°', style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                  Text(compass(c.windDirection), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                  Text(' · ${c.windDirection.round()}°', style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
                 ]),
                 const SizedBox(height: 6),
                 Row(children: [
-                  const Icon(Icons.air_rounded, size: 15, color: AppColors.inkSoft),
+                  Icon(Icons.air_rounded, size: 15, color: AppColors.inkSoft),
                   const SizedBox(width: 6),
-                  Text('${fmtSpeed(c.windGusts, widget.units)} ${speedUnit(widget.units)}', style: const TextStyle(fontSize: 13, color: AppColors.inkSoft)),
+                  Text('${fmtSpeed(c.windGusts, widget.units)} ${speedUnit(widget.units)}', style: TextStyle(fontSize: 13, color: AppColors.inkSoft)),
                 ]),
                 if (widget.forecast.daily.isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Row(children: [
-                    const Icon(Icons.unfold_more_rounded, size: 15, color: AppColors.inkDim),
+                    Icon(Icons.unfold_more_rounded, size: 15, color: AppColors.inkDim),
                     const SizedBox(width: 6),
-                    Text('${fmtSpeed(widget.forecast.daily.first.windSpeedMax, widget.units)} ${speedUnit(widget.units)}', style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                    Text('${fmtSpeed(widget.forecast.daily.first.windSpeedMax, widget.units)} ${speedUnit(widget.units)}', style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
                   ]),
                 ],
               ],
@@ -241,12 +241,12 @@ class _Tile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(label.toUpperCase(), style: const TextStyle(fontSize: 9.5, letterSpacing: 1, color: AppColors.inkDim)),
+                Text(label.toUpperCase(), style: TextStyle(fontSize: 9.5, letterSpacing: 1, color: AppColors.inkDim)),
                 const SizedBox(height: 2),
                 Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-                  Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink))),
+                  Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink))),
                   const SizedBox(width: 4),
-                  Flexible(child: Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AppColors.inkSoft))),
+                  Flexible(child: Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: AppColors.inkSoft))),
                 ]),
               ],
             ),
@@ -285,8 +285,8 @@ class SunriseCard extends StatelessWidget {
             children: [
               _time(Icons.wb_twilight_rounded, AppColors.warning, DateFormat.jm().format(d.sunrise), context.l10n.t('lbl.sunrise')),
               Column(children: [
-                Text('${hours}h ${mins}m', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.inkSoft)),
-                FittedBox(fit: BoxFit.scaleDown, child: Text(context.l10n.t('lbl.daylight'), style: const TextStyle(fontSize: 12, color: AppColors.inkDim))),
+                Text('${hours}h ${mins}m', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.inkSoft)),
+                FittedBox(fit: BoxFit.scaleDown, child: Text(context.l10n.t('lbl.daylight'), style: TextStyle(fontSize: 12, color: AppColors.inkDim))),
               ]),
               _time(Icons.nightlight_round, AppColors.hot, DateFormat.jm().format(d.sunset), context.l10n.t('lbl.sunset')),
             ],
@@ -300,8 +300,8 @@ class SunriseCard extends StatelessWidget {
         Icon(icon, size: 16, color: color),
         const SizedBox(width: 6),
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(t, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.ink)),
-          FittedBox(fit: BoxFit.scaleDown, child: Text(label, style: const TextStyle(fontSize: 12, color: AppColors.inkDim))),
+          Text(t, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.ink)),
+          FittedBox(fit: BoxFit.scaleDown, child: Text(label, style: TextStyle(fontSize: 12, color: AppColors.inkDim))),
         ]),
       ]);
 }
@@ -332,7 +332,7 @@ class _SunArcPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.5
       ..strokeCap = StrokeCap.round
-      ..shader = const LinearGradient(colors: [AppColors.warning, AppColors.hot]).createShader(Offset.zero & size);
+      ..shader = LinearGradient(colors: [AppColors.warning, AppColors.hot]).createShader(Offset.zero & size);
     final litPath = Path();
     final end = 180 + 180 * frac;
     for (var a = 180.0; a <= end; a += 4) {

@@ -28,7 +28,7 @@ class SevereScreen extends ConsumerWidget {
         child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          Text(l.t('sub.severe'), style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+          Text(l.t('sub.severe'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
           const SizedBox(height: 14),
           if (forecast != null) ...[
             _disclaimer(l),
@@ -61,14 +61,14 @@ class SevereScreen extends ConsumerWidget {
   Widget _disclaimer(AppLocalizations l) => GlassCard(
         borderColor: AppColors.warning.withValues(alpha: 0.45),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 1),
             child: Icon(Icons.info_outline_rounded, size: 18, color: AppColors.warning),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(l.t('severe.disclaimer'),
-                style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft)),
+                style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft)),
           ),
         ]),
       );
@@ -79,12 +79,12 @@ class SevereScreen extends ConsumerWidget {
           Container(
             width: 64, height: 64,
             decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
-            child: const Icon(Icons.verified_user_rounded, color: AppColors.success, size: 32),
+            child: Icon(Icons.verified_user_rounded, color: AppColors.success, size: 32),
           ),
           const SizedBox(height: 14),
-          Text(l.t('lbl.allClear'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
+          Text(l.t('lbl.allClear'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
           const SizedBox(height: 4),
-          Text(l.t('lbl.noAlerts'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, color: AppColors.inkDim)),
+          Text(l.t('lbl.noAlerts'), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
         ]),
       );
 
@@ -108,7 +108,7 @@ class SevereScreen extends ConsumerWidget {
             ),
           ]),
           const SizedBox(height: 8),
-          Text(detail, style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),
+          Text(detail, style: TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),
         ]),
       ),
     ).animate().fadeIn(duration: 300.ms, delay: (i * 60).ms).slideY(begin: 0.1, end: 0);
@@ -117,16 +117,16 @@ class SevereScreen extends ConsumerWidget {
   Widget _safetyTip(String text) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.check_circle_outline_rounded, size: 18, color: AppColors.success)),
+          Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.check_circle_outline_rounded, size: 18, color: AppColors.success)),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: const TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.inkSoft))),
+          Expanded(child: Text(text, style: TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.inkSoft))),
         ]),
       );
 
   static PreferredSizeWidget _bar(BuildContext context, String title) => AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
-        title: Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
+        leading: IconButton(icon: Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
+        title: Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
       );
 }

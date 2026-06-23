@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+- Light theme: a full daylight palette alongside the original dark one, switchable
+  in Settings → Appearance (System / Light / Dark, persisted). The whole UI —
+  surfaces, text, frosted-glass cards, status colors, weather backgrounds and
+  particle effects — adapts; the temperature ramp stays identical in both.
+- Theme is bound to the resolved brightness (manual or, for System, the device
+  setting) and follows live OS dark/light changes.
+
 ## 1.2.4
 - Accessibility: localized tooltips / screen-reader labels on every icon-only
   control (back, close, favourite) across the data screens — the back/close
