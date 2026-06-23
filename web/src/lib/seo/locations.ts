@@ -9,6 +9,8 @@
 // (/weather/<country>/<region>/<city>) also resolves (region is informational).
 // On a name collision within a country the most-populous place wins.
 import { type City } from "@/lib/world-cities";
+import { slugify } from "@/lib/slug";
+import { CURATED_CITIES } from "@/lib/seo/curated-cities";
 import { WORLD_PLACES as WORLD_CITIES } from "@/lib/seo/world-places";
 import { PLACE_ALIASES } from "@/lib/seo/world-place-aliases";
 import { REGION_NAMES } from "@/lib/seo/world-regions";
@@ -26,16 +28,9 @@ export function countryName(cc: string): string {
   return enRegion?.of(cc.toUpperCase()) ?? cc;
 }
 
-/** URL-safe slug: diacritics folded, lowercased, non-alphanumerics → single dash. */
-export function slugify(s: string): string {
-  return s
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[’'.]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+// URL-safe slug — canonical impl in lib/slug (client-safe; imported at top). Re-exported
+// so existing `import { slugify } from "@/lib/seo/locations"` call sites keep working.
+export { slugify };
 
 export function countrySlug(cc: string): string {
   return slugify(countryName(cc));
@@ -329,9 +324,34 @@ export function topWorldCities(n: number): City[] {
 
 /** The top-N most populous cities of a country (for the country hub page). */
 export function topCitiesOf(countryCode: string, n: number): City[] {
-  return WORLD_CITIES.filter((c) => c.countryCode === countryCode)
-    .sort((a, b) => b.pop - a.pop)
-    .slice(0, n);
+  const byPop = WORLD_CITIES.filter((c) => c.countryCode === countryCode).sort((a, b) => b.pop - a.pop);
+  const curated = CURATED_CITIES[countryCode];
+  if (!curated?.length) return byPop.slice(0, n);
+  // Most-populous city for each name (so "Tunis" resolves the real city, not a hamlet).
+  const byName = new Map<string, City>();
+  for (const c of byPop) {
+    const k = c.name.toLowerCase();
+    if (!byName.has(k)) byName.set(k, c);
+  }
+  const seen = new Set<string>();
+  const out: City[] = [];
+  for (const name of curated) {
+    const c = byName.get(name.toLowerCase());
+    if (c && !seen.has(c.name.toLowerCase())) {
+      out.push(c);
+      seen.add(c.name.toLowerCase());
+    }
+  }
+  // Always keep every curated city, then fill the rest with the most populous.
+  const target = Math.max(n, out.length);
+  for (const c of byPop) {
+    if (out.length >= target) break;
+    if (!seen.has(c.name.toLowerCase())) {
+      out.push(c);
+      seen.add(c.name.toLowerCase());
+    }
+  }
+  return out.slice(0, target);
 }
 
 export interface ResolvedRegion {

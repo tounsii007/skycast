@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirQualityDirect } from "@/lib/forecast-server";
 import { aqiBand } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -18,7 +19,8 @@ const round = (n: number) => Math.round(n);
 const bandIndex = (aqi: number) => (aqi <= 50 ? 0 : aqi <= 100 ? 1 : aqi <= 150 ? 2 : aqi <= 200 ? 3 : aqi <= 300 ? 4 : 5);
 
 export async function AirQuality({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
-  const country = countryName(city.countryCode);
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityName = localizedCity(city.name, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const weatherHref = `${prefix}${cityPath(city)}`;
   const pollenHref = `${prefix}/pollen/${slug.join("/")}`;
@@ -33,7 +35,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   if (!air) {
     return (
       <div className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: city.name, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: cityName, country })}</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">{ps(lang, "aqi.unavailable")}</p>
       </div>
     );
@@ -55,8 +57,8 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const dominant = pollutants.reduce((a, b) => (pollutantLevel(b.p, b.value) > pollutantLevel(a.p, a.value) ? b : a));
 
   const faqs = [
-    { q: ps(lang, "aqi.faqQ1", { city: city.name }), a: summary },
-    { q: ps(lang, "aqi.faqQ2", { city: city.name }), a: advice },
+    { q: ps(lang, "aqi.faqQ1", { city: cityName }), a: summary },
+    { q: ps(lang, "aqi.faqQ2", { city: cityName }), a: advice },
   ];
   const updatedIso = new Date().toISOString();
   const ld = jsonLdScript([
@@ -78,13 +80,13 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={weatherHref} className="transition hover:text-ink">{city.name}</Link>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{ps(lang, "aqi.breadcrumb")}</span>
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: city.name, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: cityName, country })}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
       </header>
 
@@ -126,7 +128,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
       </section>
 
       <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: city.name })}</h2>
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
           <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.pollenForecast")}</Link>

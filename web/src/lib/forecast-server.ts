@@ -4,7 +4,7 @@
 // and lets Next cache the result via `next.revalidate` (ISR). Reuses the shared
 // field lists + mapRawForecast so it can't drift from the rest of the app.
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
-import { fetchMetNoForecast, fetchMetNoBriefs } from "@/app/api/_metno";
+import { fetchMetNoForecast, fetchMetNoBriefs, fetchMetNoBriefsSparse } from "@/app/api/_metno";
 import {
   FORECAST_CURRENT_VARS,
   FORECAST_HOURLY_VARS,
@@ -88,6 +88,54 @@ export async function getBriefsDirect(
       arr = metno as unknown as RawForecast[];
     }
     for (const el of arr) out.push(mapBrief(el));
+  }
+  return out;
+}
+
+/** Best-effort briefs for a GRID of independent points (one per country / per city), where
+ *  a gap is fine — returns `(CurrentBrief | null)[]`, index-aligned, with `null` for any
+ *  point that could not be fetched. Open-Meteo multi-coordinate first (chunked); on a 429 it
+ *  falls back to a per-point MET Norway sweep that tolerates gaps (does NOT truncate at the
+ *  first failure) and is uncapped up to `metnoCap` — so the /countries + /country grids fill
+ *  ~every tile instead of only the leading ~30. Never throws (a dead upstream → all nulls). */
+export async function getBriefsSparse(
+  points: Array<{ lat: number; lon: number }>,
+  opts: { revalidate?: number; metnoCap?: number; metnoConcurrency?: number } = {},
+): Promise<(CurrentBrief | null)[]> {
+  const { revalidate = 1800, metnoCap = 400, metnoConcurrency = 12 } = opts;
+  if (!points.length) return [];
+  const CHUNK = 200;
+  const out: (CurrentBrief | null)[] = [];
+  for (let i = 0; i < points.length; i += CHUNK) {
+    const slice = points.slice(i, i + CHUNK);
+    const lats = slice.map((p) => p.lat).join(",");
+    const lons = slice.map((p) => p.lon).join(",");
+    const url = applyOpenMeteoKey(
+      `${OM.forecast}?latitude=${lats}&longitude=${lons}` +
+        `&current=${BRIEF_CURRENT_VARS}&daily=${BRIEF_DAILY_VARS}&timezone=auto&forecast_days=1`,
+    );
+    let arr: (RawForecast | null)[] | null = null;
+    try {
+      const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+      if (res.ok) {
+        const data = (await res.json()) as RawForecast | RawForecast[];
+        arr = Array.isArray(data) ? data : [data];
+      }
+    } catch {
+      /* network error → MET Norway below */
+    }
+    if (!arr) {
+      arr = (await fetchMetNoBriefsSparse(
+        slice.map((p) => p.lat),
+        slice.map((p) => p.lon),
+        Math.min(slice.length, metnoCap),
+        metnoConcurrency,
+      )) as unknown as (RawForecast | null)[];
+    }
+    for (let j = 0; j < slice.length; j++) {
+      const el = arr[j];
+      out.push(el ? mapBrief(el) : null);
+    }
   }
   return out;
 }

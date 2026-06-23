@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirQualityDirect } from "@/lib/forecast-server";
 import { ACCENTS } from "@/lib/colors";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -27,7 +28,8 @@ const RANK_COLOR = ["#5b6b8c", ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.
 const TYPES = ["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const;
 
 export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
-  const country = countryName(city.countryCode);
+  const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
+  const cityName = localizedCity(city.name, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const weatherHref = `${prefix}${cityPath(city)}`;
   const aqiHref = `${prefix}/air-quality/${slug.join("/")}`;
@@ -49,7 +51,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   const worst = rows.reduce((a, b) => (b.rank > a.rank ? b : a), rows[0]);
 
   const advice = !hasData
-    ? ps(lang, "pollen.adviceNone", { city: city.name })
+    ? ps(lang, "pollen.adviceNone", { city: cityName })
     : worst.rank <= 1
       ? ps(lang, "pollen.adviceLow")
       : worst.rank === 2
@@ -57,8 +59,8 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
         : ps(lang, "pollen.adviceHigh", { type: worst.label });
 
   const faqs = [
-    { q: ps(lang, "pollen.faqQ1", { city: city.name }), a: advice },
-    { q: ps(lang, "pollen.faqQ2", { city: city.name }), a: advice },
+    { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: advice },
+    { q: ps(lang, "pollen.faqQ2", { city: cityName }), a: advice },
   ];
   const updatedIso = new Date().toISOString();
   const ld = jsonLdScript([
@@ -80,13 +82,13 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={weatherHref} className="transition hover:text-ink">{city.name}</Link>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityName}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{ps(lang, "pollen.breadcrumb")}</span>
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "pollen.h1", { city: city.name, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "pollen.h1", { city: cityName, country })}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{advice}</p>
       </header>
 
@@ -108,7 +110,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
       </section>
 
       <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: city.name })}</h2>
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
           <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>

@@ -699,3 +699,35 @@ export async function fetchMetNoBriefs(
   }
   return out;
 }
+
+/**
+ * Like fetchMetNoBriefs, but for INDEPENDENT points (e.g. one per country/city in a
+ * grid) where a single flaky point must NOT truncate the rest. Returns a full-length
+ * array with `null` for any point that failed — the caller pairs by position and simply
+ * skips the gaps. Lets the /countries + /country grids populate ~every tile under an
+ * Open-Meteo 429 instead of stopping at the first MET Norway hiccup.
+ */
+export async function fetchMetNoBriefsSparse(
+  lats: number[],
+  lons: number[],
+  max: number,
+  limit: number,
+  signal?: AbortSignal,
+): Promise<(OpenMeteoShaped | null)[]> {
+  const n = Math.min(lats.length, lons.length, Math.max(0, max));
+  if (n === 0) return [];
+  const results: (OpenMeteoShaped | null)[] = new Array(n).fill(null);
+  let next = 0;
+  const worker = async () => {
+    while (next < n) {
+      const i = next++;
+      try {
+        results[i] = await fetchMetNoForecast(lats[i], lons[i], signal);
+      } catch {
+        results[i] = null; // gaps are tolerated by the grid callers
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(limit, n)) }, worker));
+  return results;
+}

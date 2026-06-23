@@ -1,17 +1,16 @@
 "use client";
 
 // Interactive /countries explorer. The server page passes the full country list (with a
-// representative coordinate + ISO-2 per country); this client component localizes the
-// names, shows a flag + live min/max temperature per country, and adds a search box +
-// continent filter. SSR (default 'en') renders the English title for SEO; the user sees
-// their language.
+// representative coordinate + ISO-2 per country) AND a precomputed live min/max temp per
+// country — fetched server-side in one chunked, met.no-backed batch so EVERY country has a
+// temperature (the old client /api/briefs batch was capped and dropped the long tail). This
+// client component localizes the names, shows a flag + temp, and adds search + a continent
+// filter. SSR (default 'en') renders the English title for SEO; the user sees their language.
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
-import { useDestinationBriefs } from "@/lib/hooks";
 import { inRegion, type TravelRegion } from "@/lib/travel";
 import { fmtTemp } from "@/lib/units";
 import { localizedCountry } from "@/lib/place-i18n";
@@ -26,6 +25,8 @@ interface Country {
   lon: number;
 }
 
+type Temp = { min: number; max: number };
+
 // Reuse the existing travel.* region labels (already localized in all 30 app locales).
 const REGIONS: Array<{ key: TravelRegion; labelKey: string }> = [
   { key: "worldwide", labelKey: "travel.worldwide" },
@@ -37,25 +38,24 @@ const REGIONS: Array<{ key: TravelRegion; labelKey: string }> = [
   { key: "oceania", labelKey: "travel.oceania" },
 ];
 
-export function CountriesExplorer({ countries }: { countries: Country[] }) {
+// Default ordering: the best-known countries first (the user expects USA / Germany / UK /
+// France / Spain / Italy … up top, NOT an A–Z wall), then the rest alphabetically. The
+// alphabetical order kicks in only while SEARCHING. Spread across continents so each
+// continent filter still surfaces its familiar countries first.
+const POPULAR_CC = [
+  "US", "GB", "DE", "FR", "ES", "IT", "NL", "CH", "AT", "BE", "PT", "IE", "SE", "NO", "DK", "FI", "PL", "GR", "CZ",
+  "CA", "MX", "BR", "AR",
+  "JP", "CN", "IN", "KR", "TH", "SG", "ID", "AE", "SA", "TR", "QA", "IL", "EG", "MA", "TN", "DZ",
+  "ZA", "NG", "KE", "AU", "NZ", "RU", "UA",
+];
+const POP_RANK = new Map(POPULAR_CC.map((cc, i) => [cc, i]));
+
+export function CountriesExplorer({ countries, temps }: { countries: Country[]; temps?: Record<string, Temp> }) {
   const { t, code, tag } = useLocale();
   const { units } = useLocation();
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [query, setQuery] = useState("");
   const seoPrefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
-
-  // One batched briefs call across every country's representative coordinate → a live
-  // today min/max per country (graceful when the upstream is rate-limited: no temp shown).
-  const pool = useMemo(
-    () => countries.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, country: c.name, countryCode: c.cc })),
-    [countries],
-  );
-  const { data } = useDestinationBriefs(pool);
-  const tempByCc = useMemo(() => {
-    const m = new Map<string, { min: number; max: number }>();
-    for (const d of data) m.set(d.dest.countryCode, { min: d.brief.tempMin, max: d.brief.tempMax });
-    return m;
-  }, [data]);
 
   // localizedCountry uses Intl.DisplayNames, whose ICU data differs between Node (SSR)
   // and the browser for some regions (e.g. "Falkland Islands" vs "Falkland Islands
@@ -67,10 +67,23 @@ export function CountriesExplorer({ countries }: { countries: Country[] }) {
     () => countries.map((c) => ({ ...c, label: mounted ? localizedCountry(c.cc, code, c.name) : c.name })),
     [countries, code, mounted],
   );
+
   const q = query.trim().toLowerCase();
-  const filtered = localized
-    .filter((c) => (region === "worldwide" || inRegion(c.cc, region)) && (!q || c.label.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)))
-    .sort((a, b) => a.label.localeCompare(b.label, tag));
+  const searching = q.length > 0;
+  const filtered = useMemo(() => {
+    const base = localized.filter(
+      (c) =>
+        (region === "worldwide" || inRegion(c.cc, region)) &&
+        (!searching || c.label.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)),
+    );
+    // While searching → A–Z. Otherwise → best-known first, then A–Z.
+    if (searching) return base.sort((a, b) => a.label.localeCompare(b.label, tag));
+    return base.sort((a, b) => {
+      const ra = POP_RANK.get(a.cc) ?? 999;
+      const rb = POP_RANK.get(b.cc) ?? 999;
+      return ra !== rb ? ra - rb : a.label.localeCompare(b.label, tag);
+    });
+  }, [localized, region, q, searching, tag]);
 
   return (
     <div className="space-y-5 pb-6">
@@ -116,28 +129,30 @@ export function CountriesExplorer({ countries }: { countries: Country[] }) {
       {filtered.length === 0 ? (
         <p className="py-10 text-center text-sm text-ink-dim">{t("ctry.none")}</p>
       ) : (
+        // Plain (non-glass) cards: glass carries a backdrop-blur + a film-grain ::after that
+        // is fine for a few panels but, multiplied across ~250 cards, turned the page grainy
+        // and janky. inset-surface is a cheap recessed surface — crisp + fast at this scale.
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {filtered.map((c) => {
-            const temp = tempByCc.get(c.cc);
+            const temp = temps?.[c.cc];
             return (
-              <motion.div key={c.slug} layout transition={{ duration: 0.2 }}>
-                <Link
-                  href={`${seoPrefix}/country/${c.slug}`}
-                  className="group flex items-center justify-between gap-2 rounded-2xl glass px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)] hover:ring-1 hover:ring-brand/40"
-                >
-                  <span className="flex min-w-0 items-center gap-2">
-                    <Flag code={c.cc} className="shrink-0 text-base transition group-hover:scale-110" />
-                    <span className="truncate text-sm text-ink-soft transition group-hover:text-ink">{c.label}</span>
+              <Link
+                key={c.slug}
+                href={`${seoPrefix}/country/${c.slug}`}
+                className="group inset-surface flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:ring-1 hover:ring-brand/40"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <Flag code={c.cc} className="shrink-0 text-base transition group-hover:scale-110" />
+                  <span className="truncate text-sm text-ink-soft transition group-hover:text-ink">{c.label}</span>
+                </span>
+                {temp && (
+                  <span className="tnum shrink-0 text-xs" aria-label={`${fmtTemp(temp.max, units, true, tag)} / ${fmtTemp(temp.min, units, true, tag)}`}>
+                    <span className="text-hot">{fmtTemp(temp.max, units, false, tag)}°</span>
+                    <span className="text-ink-dim">/</span>
+                    <span className="text-cold">{fmtTemp(temp.min, units, false, tag)}°</span>
                   </span>
-                  {temp && (
-                    <span className="tnum shrink-0 text-xs" aria-label={`${fmtTemp(temp.max, units, true, tag)} / ${fmtTemp(temp.min, units, true, tag)}`}>
-                      <span className="text-hot">{fmtTemp(temp.max, units, false, tag)}°</span>
-                      <span className="text-ink-dim">/</span>
-                      <span className="text-cold">{fmtTemp(temp.min, units, false, tag)}°</span>
-                    </span>
-                  )}
-                </Link>
-              </motion.div>
+                )}
+              </Link>
             );
           })}
         </div>

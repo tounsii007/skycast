@@ -47,7 +47,7 @@ interface LocationState {
 
 const Ctx = createContext<LocationState | null>(null);
 
-const PLACE_KEY = "skycast.place";
+export const PLACE_KEY = "skycast.place";
 const UNITS_KEY = "skycast.units";
 // Search history (the places the user has navigated to), newest first.
 const RECENT_KEY = "skycast.recents";

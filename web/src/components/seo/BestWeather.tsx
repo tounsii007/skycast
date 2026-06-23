@@ -7,7 +7,7 @@ import { countryName, countrySlug, topCitiesOf, cityPath } from "@/lib/seo/locat
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherScore } from "@/lib/seo/weather-score";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ACCENTS } from "@/lib/colors";
 import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -21,7 +21,10 @@ function scoreColor(s: number): string {
 }
 
 export async function BestWeather({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
-  const country = countryName(countryCode);
+  const countryEn = countryName(countryCode);
+  // Visible country name follows the page language (Tunisia → Tunesien / Tunisie …),
+  // consistent with the rest of the page's ps(lang, …) localization.
+  const country = localizedCountry(countryCode, lang, countryEn);
   const cs = countrySlug(countryCode);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const cities = topCitiesOf(countryCode, N);
@@ -75,7 +78,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
       { name: country, url: `${prefix}/country/${cs}` },
       { name: ps(lang, "best.breadcrumb"), url: `${prefix}/best-weather/${cs}` },
     ]),
-    itemListLd(`Best weather in ${country}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) })), prefix),
+    itemListLd(`Best weather in ${countryEn}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) })), prefix),
   ]);
 
   return (

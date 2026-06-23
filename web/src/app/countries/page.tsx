@@ -4,11 +4,14 @@
 // CountriesExplorer (localized names, flags, live min/max temps, search + continent filter).
 import type { Metadata } from "next";
 import { allCountriesDetailed } from "@/lib/seo/locations";
+import { getBriefsSparse } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
 import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
 import { CountriesExplorer } from "@/components/seo/CountriesExplorer";
 
-export const revalidate = 86400;
+// 30 min so the per-country temperatures stay reasonably live (they are fetched on each
+// regeneration). The country link set itself rarely changes.
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: "Weather by Country — Every Country Worldwide",
@@ -24,14 +27,23 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CountriesPage() {
+export default async function CountriesPage() {
   const countries = allCountriesDetailed();
+  // One chunked, met.no-backed batch (getBriefsDirect chunks at 200) gives EVERY country a
+  // live today min/max — so no country in the grid is ever left without a temperature, which
+  // the capped client /api/briefs batch could not guarantee for ~250 coordinates.
+  const temps: Record<string, { min: number; max: number }> = {};
+  const briefs = await getBriefsSparse(countries.map((c) => ({ lat: c.lat, lon: c.lon })));
+  countries.forEach((c, i) => {
+    const b = briefs[i];
+    if (b) temps[c.cc] = { min: b.tempMin, max: b.tempMax };
+  });
   const ld = jsonLdScript([trailLd([{ name: "Home", url: "" }, { name: "Countries", url: "/countries" }])]);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <CountriesExplorer countries={countries} />
+      <CountriesExplorer countries={countries} temps={temps} />
     </>
   );
 }

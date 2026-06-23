@@ -3,16 +3,26 @@
 // needs no live fetch. Server component.
 import Link from "next/link";
 import { countryName, countrySlug, topCitiesOf, cityPath, regionsOf } from "@/lib/seo/locations";
+import { getBriefsSparse } from "@/lib/forecast-server";
 import { airportsOf, airportPath } from "@/lib/seo/airports";
 import { trailLd, countryLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { CountryCities } from "@/components/seo/CountryCities";
 
-export function Country({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
+export async function Country({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
   const country = countryName(countryCode);
   const cs = countrySlug(countryCode);
   const cities = topCitiesOf(countryCode, 60);
+  // Live today min/max per city, fetched here in one chunked + met.no-backed batch so EVERY
+  // city in the grid has a temperature (the capped client batch dropped the long tail). Keyed
+  // by "lat,lon" to match the client component's lookup.
+  const cityTemps: Record<string, { min: number; max: number }> = {};
+  const briefs = await getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
+  cities.forEach((c, i) => {
+    const b = briefs[i];
+    if (b) cityTemps[`${c.lat},${c.lon}`] = { min: b.tempMin, max: b.tempMax };
+  });
   const regions = regionsOf(countryCode, 24);
   const airports = airportsOf(countryCode, 6); // EN-only family; shown on the EN hub
   const prefix = lang === "en" ? "" : `/${lang}`;
@@ -57,6 +67,7 @@ export function Country({ countryCode, lang }: { countryCode: string; lang: Page
             component never imports the 50MB place dataset. */}
         <CountryCities
           cities={cities.map((c) => ({ name: c.name, path: cityPath(c), lat: c.lat, lon: c.lon, cc: c.countryCode }))}
+          temps={cityTemps}
           prefix={prefix}
         />
       </section>
