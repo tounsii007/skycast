@@ -7,6 +7,8 @@ import { getAirQualityDirect } from "@/lib/forecast-server";
 import { aqiBand } from "@/lib/units";
 import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { LevelBar } from "@/components/seo/LevelBar";
+import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -40,14 +42,16 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const advice = ps(lang, `aqi.advice.${bandIndex(air.aqi)}`);
   const summary = `${band.label} — ${ps(lang, "aqi.usAqi")} ${round(air.aqi)}. ${advice}`;
 
-  const pollutants: Array<[string, string]> = [
-    ["PM2.5", `${round(air.pm25)} µg/m³`],
-    ["PM10", `${round(air.pm10)} µg/m³`],
-    ["Ozone (O₃)", `${round(air.ozone)} µg/m³`],
-    ["NO₂", `${round(air.no2)} µg/m³`],
-    ["SO₂", `${round(air.so2)} µg/m³`],
-    ["CO", `${round(air.co)} µg/m³`],
+  const pollutants: Array<{ label: string; value: number; p: Pollutant }> = [
+    { label: "PM2.5", value: air.pm25, p: "pm25" },
+    { label: "PM10", value: air.pm10, p: "pm10" },
+    { label: "Ozone (O₃)", value: air.ozone, p: "ozone" },
+    { label: "NO₂", value: air.no2, p: "no2" },
+    { label: "SO₂", value: air.so2, p: "so2" },
+    { label: "CO", value: air.co, p: "co" },
   ];
+  // The pollutant sitting in the highest band drives the overall reading.
+  const dominant = pollutants.reduce((a, b) => (pollutantLevel(b.p, b.value) > pollutantLevel(a.p, a.value) ? b : a));
 
   const faqs = [
     { q: ps(lang, "aqi.faqQ1", { city: city.name }), a: summary },
@@ -77,20 +81,36 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
           <span className="grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-bold tracking-tight" style={{ background: `${band.color}1f`, color: band.color }}>
             {round(air.aqi)}
           </span>
-          <div>
+          <div className="min-w-0">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "aqi.usAqi")}</div>
             <div className="text-lg font-semibold text-ink">{band.label}</div>
             <div className="max-w-md text-sm text-ink-dim">{advice}</div>
           </div>
         </div>
+        {/* AQI position on the 0–300+ health scale. */}
+        <div className="mt-4">
+          <div className="relative h-2 overflow-hidden rounded-full" style={{ background: "linear-gradient(to right, #4ade80, #fbbf24, #fb923c, #f43f5e, #a855f7)" }}>
+            <span className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow" style={{ left: `${Math.min(100, (air.aqi / 300) * 100)}%`, background: band.color }} aria-hidden="true" />
+          </div>
+          <div className="mt-1 flex justify-between text-[9px] text-ink-dim tnum"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span></div>
+        </div>
         <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          {pollutants.map(([k, v]) => (
-            <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{k}</dt>
-              <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
-            </div>
-          ))}
+          {pollutants.map((pl) => {
+            const lvl = pollutantLevel(pl.p, pl.value);
+            const color = AQ_COLORS[lvl];
+            return (
+              <div key={pl.label} className="inset-surface rounded-2xl px-3 py-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pl.label}</dt>
+                  <span className="rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: `${color}22`, color }}>{aqLevelLabel(lang, lvl)}</span>
+                </div>
+                <dd className="tnum mt-1 text-sm font-semibold" style={{ color }}>{round(pl.value)} <span className="text-[11px] font-normal text-ink-dim">µg/m³</span></dd>
+                <LevelBar level={lvl} color={color} />
+              </div>
+            );
+          })}
         </dl>
+        <p className="mt-3 text-[11px] text-ink-dim">{ps(lang, "aqi.usAqi")}: {round(air.aqi)} · {dominant.label} {aqLevelLabel(lang, pollutantLevel(dominant.p, dominant.value)).toLowerCase()}</p>
       </section>
 
       <section className="rounded-3xl glass p-5">

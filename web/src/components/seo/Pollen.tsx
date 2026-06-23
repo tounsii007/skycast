@@ -7,6 +7,7 @@ import { getAirQualityDirect } from "@/lib/forecast-server";
 import { ACCENTS } from "@/lib/colors";
 import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -84,9 +85,10 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
               <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{row.label}</dt>
               <dd className="mt-1 flex items-center gap-2">
                 <span className="size-2 shrink-0 rounded-full" style={{ background: row.color }} aria-hidden="true" />
-                <span className="text-sm font-medium text-ink">{row.riskLabel}</span>
+                <span className="text-sm font-semibold" style={{ color: row.rank > 0 ? row.color : undefined }}>{row.riskLabel}</span>
                 {row.grains != null && <span className="tnum text-[11px] text-ink-dim">{round(row.grains)}/m³</span>}
               </dd>
+              <LevelBar level={Math.min(3, row.rank) as 0 | 1 | 2 | 3} color={row.color} />
             </div>
           ))}
         </dl>

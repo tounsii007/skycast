@@ -43,3 +43,35 @@ const LEVEL_LABELS: Record<string, readonly [string, string, string, string]> = 
 export function levelLabel(lang: string, level: FactLevel): string {
   return (LEVEL_LABELS[lang] ?? LEVEL_LABELS.en)[level];
 }
+
+// ── Air quality ─────────────────────────────────────────────────────────────
+// Pollutants read "more = worse", so the scale runs good → hazardous (green→red),
+// unlike the magnitude scale above. Bands are µg/m³ breakpoints per pollutant.
+export type Pollutant = "pm25" | "pm10" | "ozone" | "no2" | "so2" | "co";
+const POLLUTANT_BANDS: Record<Pollutant, [number, number, number]> = {
+  pm25: [10, 25, 50],
+  pm10: [20, 50, 100],
+  ozone: [60, 120, 180],
+  no2: [40, 90, 150],
+  so2: [20, 80, 250],
+  co: [4000, 10000, 30000],
+};
+export function pollutantLevel(p: Pollutant, v: number): FactLevel {
+  const [a, b, c] = POLLUTANT_BANDS[p];
+  return v < a ? 0 : v < b ? 1 : v < c ? 2 : 3;
+}
+
+export const AQ_COLORS: readonly [string, string, string, string] = ["#4ade80", "#fbbf24", "#fb923c", "#f43f5e"];
+
+const AQ_LABELS: Record<string, readonly [string, string, string, string]> = {
+  en: ["Good", "Moderate", "High", "Very high"],
+  de: ["Gut", "Mäßig", "Hoch", "Sehr hoch"],
+  es: ["Buena", "Moderada", "Alta", "Muy alta"],
+  fr: ["Bonne", "Modérée", "Élevée", "Très élevée"],
+  it: ["Buona", "Moderata", "Alta", "Molto alta"],
+  pt: ["Boa", "Moderada", "Alta", "Muito alta"],
+  nl: ["Goed", "Matig", "Hoog", "Zeer hoog"],
+};
+export function aqLevelLabel(lang: string, level: FactLevel): string {
+  return (AQ_LABELS[lang] ?? AQ_LABELS.en)[level];
+}

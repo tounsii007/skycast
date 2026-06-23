@@ -91,7 +91,7 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
             const col = scoreColor(r.score);
             return (
               <li key={`${r.city.name}-${r.city.lat}`}>
-                <Link href={`${cityPath(r.city).replace("/weather/", "/outdoor/")}`} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition hover:bg-white/5">
+                <Link href={cityPath(r.city)} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition hover:bg-white/5 hover:ring-1 hover:ring-white/15">
                   <span className="w-6 shrink-0 text-center text-sm font-semibold text-ink-dim">{i + 1}</span>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium text-ink">{r.city.name}<span className="ml-1.5 text-xs font-normal text-ink-dim">{countryName(r.city.countryCode)}</span></div>
@@ -102,14 +102,14 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
                       <span className="block h-full rounded-full" style={{ width: `${r.score}%`, background: col }} />
                     </span>
                   </div>
-                  <span className="w-12 shrink-0 text-right text-sm font-semibold tnum" style={{ color: col }}>{r.score}</span>
+                  <span className="w-14 shrink-0 text-right text-sm font-semibold tnum" style={{ color: col }}>{r.score}<span className="text-[10px] font-normal text-ink-dim">/100</span></span>
                 </Link>
               </li>
             );
           })}
         </ol>
       )}
-      <p className="text-[11px] text-ink-dim">Each city is scored for {lower} from the ideal temperature band plus rain probability, wind and cloud cover. Tap a city for its full outdoor breakdown.</p>
+      <p className="text-[11px] text-ink-dim">Each city is scored for {lower} from the ideal temperature band plus rain probability, wind and cloud cover. Tap a city for its full weather forecast.</p>
     </div>
   );
 }
