@@ -52,6 +52,7 @@ function makeBrief(temp: number): CurrentBrief {
     isDay: true,
     windSpeed: 5,
     humidity: 50,
+    cloudCover: 50,
     uvIndexMax: 3,
     precipProbMax: 10,
     tempMax: temp + 2,

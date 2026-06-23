@@ -46,7 +46,7 @@ export const FORECAST_DAILY_VARS = [
 
 // Brief vars (current + 1-day) — shared by the /api/brief(s) proxies + the
 // server-side batched loader (getBriefsDirect). Exactly the superset mapBrief reads.
-export const BRIEF_CURRENT_VARS = "temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m";
+export const BRIEF_CURRENT_VARS = "temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m,cloud_cover";
 export const BRIEF_DAILY_VARS = "uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min";
 
 // Air-quality `current` vars — shared by the /api/air proxy + the server loader.

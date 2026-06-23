@@ -34,6 +34,7 @@ const brief = (over: Partial<CurrentBrief> = {}): CurrentBrief => ({
   isDay: true,
   windSpeed: 5,
   humidity: 50,
+  cloudCover: 50,
   uvIndexMax: 5,
   precipProbMax: 0,
   tempMax: 24,

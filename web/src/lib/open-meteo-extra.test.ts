@@ -167,6 +167,7 @@ describe("getCurrentBrief", () => {
         is_day: 1,
         wind_speed_10m: 12,
         relative_humidity_2m: 45,
+        cloud_cover: 40,
       },
       daily: {
         uv_index_max: [8],
@@ -184,6 +185,7 @@ describe("getCurrentBrief", () => {
       isDay: true,
       windSpeed: 12,
       humidity: 45,
+      cloudCover: 40,
       uvIndexMax: 8,
       precipProbMax: 5,
       tempMax: 28,

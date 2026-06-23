@@ -16025,3 +16025,41 @@ for (const [loc, dict] of Object.entries(NOWCAST_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 // === NOWCAST_EXTRA:end ===
+
+// === TRAVELSORT_EXTRA:start ===
+const TRAVELSORT_EXTRA: Record<string, Dict> = {
+  en: {"sort.by":"Sort by","sort.comfort":"Comfort","sort.warm":"Warmest","sort.clear":"Sunniest","sort.dry":"Driest","sort.calm":"Calmest","sort.dayHigh":"Day high","sort.dayLow":"Day low"},
+  de: {"sort.by":"Sortieren nach","sort.comfort":"Komfort","sort.warm":"Wärmste","sort.clear":"Sonnigste","sort.dry":"Trockenste","sort.calm":"Windstillste","sort.dayHigh":"Tageshoch","sort.dayLow":"Tagestief"},
+  fr: {"sort.by":"Trier par","sort.comfort":"Confort","sort.warm":"Plus chaud","sort.clear":"Plus ensoleillé","sort.dry":"Plus sec","sort.calm":"Moins venteux","sort.dayHigh":"Maximale","sort.dayLow":"Minimale"},
+  es: {"sort.by":"Ordenar por","sort.comfort":"Confort","sort.warm":"Más cálido","sort.clear":"Más soleado","sort.dry":"Más seco","sort.calm":"Más calmado","sort.dayHigh":"Máxima","sort.dayLow":"Mínima"},
+  it: {"sort.by":"Ordina per","sort.comfort":"Comfort","sort.warm":"Più caldi","sort.clear":"Più soleggiati","sort.dry":"Più asciutti","sort.calm":"Meno vento","sort.dayHigh":"Massima","sort.dayLow":"Minima"},
+  pt: {"sort.by":"Ordenar por","sort.comfort":"Conforto","sort.warm":"Mais quente","sort.clear":"Mais sol","sort.dry":"Mais seco","sort.calm":"Mais calmo","sort.dayHigh":"Máxima","sort.dayLow":"Mínima"},
+  nl: {"sort.by":"Sorteren op","sort.comfort":"Comfort","sort.warm":"Warmst","sort.clear":"Zonnigst","sort.dry":"Droogst","sort.calm":"Windstilst","sort.dayHigh":"Maximum","sort.dayLow":"Minimum"},
+  pl: {"sort.by":"Sortuj wg","sort.comfort":"Komfort","sort.warm":"Najcieplej","sort.clear":"Najsłoneczniej","sort.dry":"Najsuszej","sort.calm":"Najspokojniej","sort.dayHigh":"Maks. dnia","sort.dayLow":"Min. dnia"},
+  ru: {"sort.by":"Сортировать","sort.comfort":"Комфорт","sort.warm":"Теплее всего","sort.clear":"Солнечнее","sort.dry":"Суше всего","sort.calm":"Тише всего","sort.dayHigh":"Максимум дня","sort.dayLow":"Минимум дня"},
+  uk: {"sort.by":"Сортувати","sort.comfort":"Комфорт","sort.warm":"Найтепліші","sort.clear":"Найсонячніші","sort.dry":"Найсухіші","sort.calm":"Найтихіші","sort.dayHigh":"Макс. удень","sort.dayLow":"Мін. удень"},
+  ro: {"sort.by":"Sortează după","sort.comfort":"Confort","sort.warm":"Cele mai calde","sort.clear":"Cele mai însorite","sort.dry":"Cele mai uscate","sort.calm":"Cele mai liniștite","sort.dayHigh":"Maxima zilei","sort.dayLow":"Minima zilei"},
+  el: {"sort.by":"Ταξινόμηση","sort.comfort":"Άνεση","sort.warm":"Πιο ζεστά","sort.clear":"Πιο ηλιόλουστα","sort.dry":"Πιο στεγνά","sort.calm":"Πιο άπνοα","sort.dayHigh":"Μέγιστη","sort.dayLow":"Ελάχιστη"},
+  cs: {"sort.by":"Seřadit podle","sort.comfort":"Pohodlí","sort.warm":"Nejteplejší","sort.clear":"Nejjasnější","sort.dry":"Nejsušší","sort.calm":"Nejklidnější","sort.dayHigh":"Max. denní","sort.dayLow":"Min. denní"},
+  sk: {"sort.by":"Zoradiť podľa","sort.comfort":"Pohodlie","sort.warm":"Najteplejšie","sort.clear":"Najslnečnejšie","sort.dry":"Najsuchšie","sort.calm":"Najtichšie","sort.dayHigh":"Denné maximum","sort.dayLow":"Denné minimum"},
+  hu: {"sort.by":"Rendezés","sort.comfort":"Kellemes","sort.warm":"Legmelegebb","sort.clear":"Legnaposabb","sort.dry":"Legszárazabb","sort.calm":"Legszélcsendesebb","sort.dayHigh":"Napi max.","sort.dayLow":"Napi min."},
+  sv: {"sort.by":"Sortera efter","sort.comfort":"Komfort","sort.warm":"Varmast","sort.clear":"Soligast","sort.dry":"Torrast","sort.calm":"Lugnast","sort.dayHigh":"Dagshögsta","sort.dayLow":"Dagslägsta"},
+  da: {"sort.by":"Sortér efter","sort.comfort":"Komfort","sort.warm":"Varmest","sort.clear":"Mest sol","sort.dry":"Tørrest","sort.calm":"Mest vindstille","sort.dayHigh":"Dagshøj","sort.dayLow":"Dagslav"},
+  fi: {"sort.by":"Lajittele","sort.comfort":"Mukavuus","sort.warm":"Lämpimin","sort.clear":"Aurinkoisin","sort.dry":"Kuivin","sort.calm":"Tyynin","sort.dayHigh":"Päivän ylin","sort.dayLow":"Päivän alin"},
+  nb: {"sort.by":"Sorter etter","sort.comfort":"Komfort","sort.warm":"Varmest","sort.clear":"Soligst","sort.dry":"Tørrest","sort.calm":"Vindstillest","sort.dayHigh":"Dagshøy","sort.dayLow":"Dagslav"},
+  bg: {"sort.by":"Сортирай по","sort.comfort":"Комфорт","sort.warm":"Най-топло","sort.clear":"Най-слънчево","sort.dry":"Най-сухо","sort.calm":"Най-тихо","sort.dayHigh":"Дневен максимум","sort.dayLow":"Дневен минимум"},
+  hr: {"sort.by":"Razvrstaj po","sort.comfort":"Ugoda","sort.warm":"Najtoplije","sort.clear":"Najsunčanije","sort.dry":"Najsuše","sort.calm":"Najmirnije","sort.dayHigh":"Dnevni maks.","sort.dayLow":"Dnevni min."},
+  sl: {"sort.by":"Razvrsti po","sort.comfort":"Udobje","sort.warm":"Najtopleje","sort.clear":"Najbolj sončno","sort.dry":"Najbolj suho","sort.calm":"Najbolj mirno","sort.dayHigh":"Najvišja dnevna","sort.dayLow":"Najnižja dnevna"},
+  lt: {"sort.by":"Rūšiuoti pagal","sort.comfort":"Komfortas","sort.warm":"Šilčiausi","sort.clear":"Saulėčiausi","sort.dry":"Sausiausi","sort.calm":"Ramiausi","sort.dayHigh":"Dienos maks.","sort.dayLow":"Dienos min."},
+  lv: {"sort.by":"Kārtot pēc","sort.comfort":"Komforts","sort.warm":"Siltākie","sort.clear":"Saulainākie","sort.dry":"Sausākie","sort.calm":"Mierīgākie","sort.dayHigh":"Dienas maks.","sort.dayLow":"Dienas min."},
+  et: {"sort.by":"Sorteeri","sort.comfort":"Mugavus","sort.warm":"Soojim","sort.clear":"Päikselisim","sort.dry":"Kuivim","sort.calm":"Tuulevaiksim","sort.dayHigh":"Päeva max","sort.dayLow":"Päeva min"},
+  ca: {"sort.by":"Ordena per","sort.comfort":"Confort","sort.warm":"Més càlid","sort.clear":"Més assolellat","sort.dry":"Més sec","sort.calm":"Més calmat","sort.dayHigh":"Màxima","sort.dayLow":"Mínima"},
+  is: {"sort.by":"Raða eftir","sort.comfort":"Þægindi","sort.warm":"Hlýjast","sort.clear":"Sólríkast","sort.dry":"Þurrast","sort.calm":"Lygnast","sort.dayHigh":"Dagshámark","sort.dayLow":"Daglágmark"},
+  tr: {"sort.by":"Sırala","sort.comfort":"Konfor","sort.warm":"En Sıcak","sort.clear":"En Güneşli","sort.dry":"En Kuru","sort.calm":"En Sakin","sort.dayHigh":"En Yüksek","sort.dayLow":"En Düşük"},
+  ar: {"sort.by":"ترتيب حسب","sort.comfort":"الراحة","sort.warm":"الأدفأ","sort.clear":"الأكثر إشمساً","sort.dry":"الأكثر جفافاً","sort.calm":"الأهدأ","sort.dayHigh":"العظمى","sort.dayLow":"الصغرى"},
+  fa: {"sort.by":"مرتب‌سازی","sort.comfort":"آسایش","sort.warm":"گرم‌ترین","sort.clear":"آفتابی‌ترین","sort.dry":"خشک‌ترین","sort.calm":"آرام‌ترین","sort.dayHigh":"بیشینه روز","sort.dayLow":"کمینه روز"},
+};
+for (const [loc, dict] of Object.entries(TRAVELSORT_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+// === TRAVELSORT_EXTRA:end ===

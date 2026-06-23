@@ -324,6 +324,7 @@ export interface CurrentBrief {
   isDay: boolean;
   windSpeed: number;
   humidity: number;
+  cloudCover: number;
   uvIndexMax: number;
   precipProbMax: number;
   tempMax: number;
@@ -347,6 +348,7 @@ export function mapBrief(d: RawForecast): CurrentBrief {
     isDay: num(c.is_day) === 1,
     windSpeed: num(c.wind_speed_10m),
     humidity: num(c.relative_humidity_2m),
+    cloudCover: num(c.cloud_cover),
     uvIndexMax: num(d.daily?.uv_index_max?.[0]),
     precipProbMax: num(d.daily?.precipitation_probability_max?.[0]),
     tempMax: num(d.daily?.temperature_2m_max?.[0]),

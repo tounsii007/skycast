@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Plane } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, Droplet, Plane, Sparkles, Sun, Thermometer, Wind } from "lucide-react";
 import Link from "next/link";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useLocation } from "@/lib/location-context";
@@ -9,14 +9,17 @@ import { useLocale } from "@/lib/i18n";
 import {
   AFRICA,
   ASIA,
+  BEACHES,
   CITIES,
+  ISLANDS,
   MIDDLE_EAST,
   type Destination,
 } from "@/lib/travel-data";
 import { comfortScore, destinationId, scoreLabel } from "@/lib/travel";
-import { fmtTemp } from "@/lib/units";
+import { fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCity } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
+import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { Flag } from "@/components/ui/Flag";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -24,48 +27,59 @@ import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 
-const SHOW = 12;
+const SHOW = 18;
 
-// Europe by ISO alpha-2 — used to build the "Europe" pool from the global list.
+// Europe by ISO alpha-2 — used to build the "Europe" pool from the global lists.
 const EUROPEAN_CC = new Set([
   "PT", "ES", "IT", "GR", "FR", "GB", "IE", "NL", "BE", "DE", "AT", "CH", "CZ", "HU", "PL",
   "DK", "SE", "NO", "FI", "IS", "RO", "BG", "HR", "RS", "SI", "SK", "LT", "LV", "EE", "UA",
   "LU", "MT", "CY", "AL", "MK", "BA", "ME",
 ]);
 
-/** Drop duplicate destinations by name (a few hubs like Dubai / Cairo appear in
- *  both CITIES and a regional list), keeping first occurrence. */
+/** Drop duplicate destinations by name, keeping first occurrence. */
 function dedupeByName(list: Destination[]): Destination[] {
   const seen = new Set<string>();
   return list.filter((d) => (seen.has(d.name) ? false : (seen.add(d.name), true)));
 }
 
 // Countries kept OUT of the worldwide list: the European set PLUS the
-// transcontinental RU / TR, whose curated cities here are European-side
-// (Istanbul, Moscow, Saint Petersburg) — the user wants the world tab to carry NO
-// European-perceived cities. So Turkey / Russia simply don't appear in "world".
+// transcontinental RU / TR (their curated cities here are European-side).
 const NON_WORLD_CC = new Set([...EUROPEAN_CC, "RU", "TR"]);
 
-// Worldwide pool — every continent EXCEPT Europe. CITIES is European-heavy at the
-// FRONT, so the old `.slice(0, 16)` made the "world" list all-European (Madrid,
-// Rome, London…); filtering out the European set instead keeps those out and
-// surfaces the Americas / Asia / Oceania / Africa. The slice is wide enough to
-// reach past the Middle-East/Africa block into Asia, Oceania and the Americas,
-// and the regional lists round out coverage. Deduped by name so an overlapping
-// hub isn't ranked twice. Europe pool — the European subset. The "nearby" pool is
-// computed on demand from the worldwide source in lib/nearby — dynamically
-// imported when (and only when) the Nearby tab is opened, so the ~710KB
-// world-cities dataset never weighs down the dashboard's main bundle.
+// Worldwide pool — EVERY continent except Europe, drawn generously from the
+// Americas/Asia/Oceania/Africa/Middle-East lists so the criteria sorts have a deep
+// field to rank (one batched briefs call covers it). Deduped by name.
 const WORLDWIDE: Destination[] = dedupeByName([
-  ...CITIES.filter((d) => !NON_WORLD_CC.has(d.countryCode)).slice(0, 30),
-  ...MIDDLE_EAST.slice(0, 4),
-  ...AFRICA.slice(0, 6),
-  ...ASIA.slice(0, 8),
-]);
-const EUROPE: Destination[] = CITIES.filter((d) => EUROPEAN_CC.has(d.countryCode)).slice(0, 32);
-const NEARBY_RADIUS_KM = 150;
+  ...CITIES.filter((d) => !NON_WORLD_CC.has(d.countryCode)),
+  ...MIDDLE_EAST.slice(0, 24),
+  ...AFRICA,
+  ...ASIA,
+  ...ISLANDS.filter((d) => !NON_WORLD_CC.has(d.countryCode)).slice(0, 20),
+]).slice(0, 180);
+
+// Europe pool — the European subset across the city + beach lists.
+const EUROPE: Destination[] = dedupeByName([
+  ...CITIES.filter((d) => EUROPEAN_CC.has(d.countryCode)),
+  ...BEACHES.filter((d) => EUROPEAN_CC.has(d.countryCode)).slice(0, 30),
+]).slice(0, 90);
+
+const NEARBY_RADIUS_KM = 250;
 
 type Tab = "worldwide" | "europe" | "nearby";
+type Crit = "comfort" | "warm" | "clear" | "dry" | "calm" | "dayHigh" | "dayLow";
+
+// Each criterion maps a brief to a sort key (sorted DESCENDING). Favourable
+// metrics are negated so the nicest value ranks first; dayLow surfaces the lowest
+// daily lows (coolest nights) as its own distinct view.
+const CRITERIA: Array<{ key: Crit; labelKey: string; icon: typeof Sun; val: (b: CurrentBrief) => number }> = [
+  { key: "comfort", labelKey: "sort.comfort", icon: Sparkles, val: (b) => comfortScore(b) },
+  { key: "warm", labelKey: "sort.warm", icon: Thermometer, val: (b) => b.temperature },
+  { key: "clear", labelKey: "sort.clear", icon: Sun, val: (b) => -b.cloudCover },
+  { key: "dry", labelKey: "sort.dry", icon: Droplet, val: (b) => -b.precipProbMax },
+  { key: "calm", labelKey: "sort.calm", icon: Wind, val: (b) => -b.windSpeed },
+  { key: "dayHigh", labelKey: "sort.dayHigh", icon: ArrowUp, val: (b) => b.tempMax },
+  { key: "dayLow", labelKey: "sort.dayLow", icon: ArrowDown, val: (b) => -b.tempMin },
+];
 
 function geoFrom(dest: Destination, timezone: string): GeoPlace {
   return {
@@ -83,14 +97,8 @@ export function TravelCard() {
   const { units, place, setPlace, toggleFavorite, isFavorite } = useLocation();
   const { t, tag, code } = useLocale();
   const [tab, setTab] = useState<Tab>("worldwide");
+  const [crit, setCrit] = useState<Crit>("comfort");
 
-  // The "Nearby" pool comes from the worldwide source (lib/nearby), but that
-  // module carries the ~710KB world-cities dataset — so it is loaded LAZILY via
-  // dynamic import the first time the Nearby tab is opened, keeping it out of the
-  // dashboard's main bundle. We stamp the loaded result with the location it was
-  // computed for; `nearbyPending` (the stamp not matching the current location)
-  // distinguishes "still importing/recomputing" from "genuinely empty" so the
-  // card shows skeletons, not the empty state, while the chunk loads.
   const nearbyKey = `${place.latitude},${place.longitude}`;
   const [nearby, setNearby] = useState<{ key: string; pool: Destination[] } | null>(null);
   useEffect(() => {
@@ -99,10 +107,10 @@ export function TravelCard() {
     import("@/lib/nearby")
       .then(({ nearbyPlaces }) => {
         if (cancelled) return;
-        setNearby({ key: nearbyKey, pool: nearbyPlaces(place.latitude, place.longitude, { radiusKm: NEARBY_RADIUS_KM, max: 24 }) });
+        setNearby({ key: nearbyKey, pool: nearbyPlaces(place.latitude, place.longitude, { radiusKm: NEARBY_RADIUS_KM, max: 40 }) });
       })
       .catch(() => {
-        if (!cancelled) setNearby({ key: nearbyKey, pool: [] }); // fail open → empty state
+        if (!cancelled) setNearby({ key: nearbyKey, pool: [] });
       });
     return () => {
       cancelled = true;
@@ -111,8 +119,6 @@ export function TravelCard() {
 
   const nearbyPending = tab === "nearby" && nearby?.key !== nearbyKey;
 
-  // Memoize the pool so the briefs request only recomputes when the tab, the
-  // user's location, or the lazily-loaded nearby list actually changes.
   const pool = useMemo<Destination[]>(() => {
     if (tab === "europe") return EUROPE;
     if (tab === "nearby") return nearby?.key === nearbyKey ? nearby.pool : [];
@@ -121,14 +127,17 @@ export function TravelCard() {
 
   const { data, loading } = useDestinationBriefs(pool);
 
-  // Rank by comfort, then — for the broad tabs — cap each COUNTRY so the list
-  // spans many places instead of, say, four Egyptian cities in a row: "best
-  // weather today" should read like a tour of the world, not one hot country. The
-  // Nearby tab is exempt (showing same-region places is its whole purpose).
+  const active = CRITERIA.find((c) => c.key === crit) ?? CRITERIA[0];
+
+  // Sort by the active criterion, then cap each COUNTRY (broad tabs) so the list
+  // spans many places — the comfort default reads like a tour of the world, the
+  // metric sorts surface the standout cities without one country dominating.
   const ranked = useMemo(() => {
-    const scored = [...data].map((d) => ({ ...d, score: comfortScore(d.brief) })).sort((a, b) => b.score - a.score);
+    const scored = [...data]
+      .map((d) => ({ ...d, score: comfortScore(d.brief), sortVal: active.val(d.brief) }))
+      .sort((a, b) => b.sortVal - a.sortVal);
     if (tab === "nearby") return scored.slice(0, SHOW);
-    const PER_COUNTRY = 2;
+    const PER_COUNTRY = 3;
     const seen = new Map<string, number>();
     const out: typeof scored = [];
     for (const d of scored) {
@@ -139,13 +148,15 @@ export function TravelCard() {
       if (out.length >= SHOW) break;
     }
     return out;
-  }, [data, tab]);
+  }, [data, tab, active]);
 
   const tabs: Array<{ key: Tab; label: string }> = [
     { key: "worldwide", label: t("travel.worldwide") },
     { key: "europe", label: t("travel.europe") },
     { key: "nearby", label: t("travel.nearby") },
   ];
+
+  const spd = units === "imperial" ? "mph" : "km/h";
 
   return (
     <GlassCard edge="breathe" className="group flex h-full flex-col">
@@ -171,9 +182,32 @@ export function TravelCard() {
         ))}
       </div>
 
-      <div className="mt-3 flex flex-col gap-1.5 overflow-y-auto no-scrollbar xl:max-h-96">
+      {/* Criteria chips — sort the list by temperature, clouds, rain, wind or the
+          day's high / low. Horizontally scrollable so all fit on a narrow card. */}
+      <div className="mt-2 flex gap-1 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label={t("sort.by")}>
+        {CRITERIA.map((c) => {
+          const on = c.key === crit;
+          const Icon = c.icon;
+          return (
+            <button
+              key={c.key}
+              type="button"
+              aria-pressed={on}
+              onClick={() => setCrit(c.key)}
+              className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
+                on ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "bg-white/[0.03] text-ink-dim hover:bg-white/[0.07] hover:text-ink-soft"
+              }`}
+            >
+              <Icon className="size-3" aria-hidden="true" />
+              {t(c.labelKey)}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-2.5 flex flex-col gap-1.5 overflow-y-auto no-scrollbar xl:max-h-[28rem]">
         {(loading || nearbyPending) && ranked.length === 0 ? (
-          Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-2xl" />)
+          Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-14 rounded-2xl" />)
         ) : ranked.length === 0 ? (
           <div className="grid flex-1 place-items-center py-6 text-center text-xs text-ink-dim">{t("travel.noNearby")}</div>
         ) : (
@@ -186,9 +220,6 @@ export function TravelCard() {
                 <button
                   type="button"
                   onClick={() => {
-                    // Set as the active location (this also pushes it onto the
-                    // search history / "Verlauf"), then jump to the top to read
-                    // the city's overview.
                     setPlace(gp);
                     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
@@ -196,8 +227,20 @@ export function TravelCard() {
                 >
                   <Flag code={r.dest.countryCode} className="text-base" />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-medium text-ink">{localizedCity(r.dest.name, code)}</div>
-                    <div className="text-xs" style={{ color: sl.color }}>{t(sl.label)}</div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="truncate text-sm font-medium text-ink">{localizedCity(r.dest.name, code)}</span>
+                      <span className="shrink-0 text-[11px]" style={{ color: sl.color }}>· {t(sl.label)}</span>
+                    </div>
+                    {/* More detail: day high / low, wind, rain chance. */}
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-ink-dim tnum">
+                      <span className="inline-flex items-center gap-0.5">
+                        <ArrowUp className="size-2.5 text-hot" />{fmtTemp(r.brief.tempMax, units, true, tag)}
+                        <ArrowDown className="ms-0.5 size-2.5 text-cold" />{fmtTemp(r.brief.tempMin, units, true, tag)}
+                      </span>
+                      <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" />{fmtSpeed(r.brief.windSpeed, units, tag)} {spd}</span>
+                      <span className="inline-flex items-center gap-0.5"><Droplet className="size-2.5" />{Math.round(r.brief.precipProbMax)}%</span>
+                      <span className="inline-flex items-center gap-0.5"><Sun className="size-2.5" />{Math.round(100 - r.brief.cloudCover)}%</span>
+                    </div>
                   </div>
                   <AnimatedWeatherIcon
                     code={r.brief.weatherCode}
