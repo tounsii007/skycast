@@ -1,0 +1,22 @@
+# Changelog
+
+## 1.2.0
+- Unified weather map: overlay axis (radar / clouds / temperature / wind) x 8
+  basemap styles, frosted-glass controls and live tile-thumbnail style swatches.
+- Explore: multi-criteria sort (comfort / warmest / sunniest / driest / calmest
+  / day high / day low) and the concrete cause shown on the warning badge.
+- Offline: the forecast and air quality fall back to a last-good cache, with a
+  saved-data banner so stale data is clearly labelled.
+- Share the current conditions from the home screen (native / Web Share).
+- Haptic feedback, skeleton loading and pull-to-refresh across the data screens.
+- Device-local timezone for the scheduled daily-briefing notification.
+- Performance: lazy RainViewer fetch, memoized + lower-resolution IDW field,
+  ambient map animation isolated in a RepaintBoundary.
+- Quality: central logging and actionable error/retry states; map and explore
+  logic extracted into pure, unit-tested domain functions.
+
+## 1.1.0
+- ~100% feature parity with the web app: Pro board, unified Cities/Outlook maps,
+  Climate, History (Rückblick), Aviation (Flugwetter), Longrange, full Explore,
+  the Copilot recommendations panel, real favourites, Farsi + RTL, and reviewed
+  30-locale localization sourced from the web translations.
