@@ -34,7 +34,8 @@ public class UpstreamProxyService {
         // Other keyless providers
         MET_NO("https://api.met.no/weatherapi/locationforecast/2.0/compact"),
         RAINVIEWER("https://api.rainviewer.com/public/weather-maps.json"),
-        REVGEO("https://api.bigdatacloud.net/data/reverse-geocode-client");
+        REVGEO("https://api.bigdatacloud.net/data/reverse-geocode-client"),
+        ATLAS("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
 
         private final String base;
 
@@ -67,6 +68,61 @@ public class UpstreamProxyService {
                     .toEntity(String.class);
         } catch (RestClientException e) {
             throw new UpstreamException("upstream proxy failed: " + host);
+        }
+    }
+
+    /** MeteoAlarm legacy ATOM feed — the country slug is part of the path (no query). */
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchMeteoalarm(String slug) {
+        if (slug == null || !slug.matches("[a-z-]{2,40}")) {
+            return ResponseEntity.notFound().build();
+        }
+        String url = "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-" + slug;
+        try {
+            return http.get()
+                    .uri(url)
+                    .retrieve()
+                    .onStatus(status -> true, (req, res) -> { })
+                    .toEntity(String.class);
+        } catch (RestClientException e) {
+            throw new UpstreamException("meteoalarm proxy failed");
+        }
+    }
+
+    /** Hostnames the tile proxy may stream from — map basemaps + the RainViewer radar
+     *  tile cache. A strict host allow-list keeps the {@code ?url=} streamer from ever
+     *  becoming an open relay (no SSRF to arbitrary hosts). */
+    private static boolean tileHostAllowed(String host) {
+        if (host == null) return false;
+        return host.endsWith(".basemaps.cartocdn.com")
+                || host.equals("server.arcgisonline.com")
+                || host.endsWith(".earthdata.nasa.gov")
+                || host.equals("tilecache.rainviewer.com")
+                || host.equals("flagcdn.com");
+    }
+
+    /** Streams a single map/radar tile from an allow-listed host, body + content type forwarded. */
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<byte[]> fetchTile(String url) {
+        java.net.URI u;
+        try {
+            u = java.net.URI.create(url);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.notFound().build();
+        }
+        if (!"https".equalsIgnoreCase(u.getScheme()) || !tileHostAllowed(u.getHost())) {
+            return ResponseEntity.notFound().build();
+        }
+        try {
+            return http.get()
+                    .uri(url)
+                    .retrieve()
+                    .onStatus(status -> true, (req, res) -> { })
+                    .toEntity(byte[].class);
+        } catch (RestClientException e) {
+            throw new UpstreamException("tile proxy failed");
         }
     }
 }

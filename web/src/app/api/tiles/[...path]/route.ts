@@ -12,6 +12,8 @@
 //   /api/tiles/rainviewer/<rest...>               → tilecache.rainviewer.com
 //   /api/tiles/flag/<cc>.svg                       → flagcdn.com (country flags)
 
+import { BACKEND } from "../../_upstream";
+
 // Cache hard: a tile for a given path never changes (rainviewer paths are
 // timestamped, carto/arcgis/gibs are spatially fixed).
 const TILE_CACHE = "public, max-age=86400, s-maxage=86400, immutable";
@@ -141,10 +143,14 @@ export async function GET(
     return new Response("not_found", { status: 404, headers: { "cache-control": "no-store" } });
   }
 
+  // Route the tile fetch through the backend's allow-listed tile streamer when a
+  // backend origin is configured, so no client (server included) touches a tile host
+  // directly; else fetch the upstream tile directly (default).
+  const fetchUrl = BACKEND ? `${BACKEND}/api/v1/tiles?url=${encodeURIComponent(upstream)}` : upstream;
   const timeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
   let res: Response;
   try {
-    res = await fetch(upstream, {
+    res = await fetch(fetchUrl, {
       signal: timeout,
       // A couple of upstreams (notably RainViewer/jsDelivr-style CDNs) are picky
       // about a missing/odd UA; send a stable identifying one.

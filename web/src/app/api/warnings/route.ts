@@ -8,7 +8,7 @@
 //           area is simply not shown).
 // Output is normalized to the app's WeatherAlert shape. Fully keyless.
 
-import { anySignal, UPSTREAM_TIMEOUT_MS } from "../_upstream";
+import { anySignal, UPSTREAM_TIMEOUT_MS, BACKEND } from "../_upstream";
 
 export const dynamic = "force-dynamic";
 
@@ -87,7 +87,10 @@ const cache = new Map<string, { at: number; text: string }>();
 async function maFeed(slug: string, signal?: AbortSignal): Promise<string> {
   const hit = cache.get(slug);
   if (hit && Date.now() - hit.at < 300_000) return hit.text;
-  const res = await fetch(`https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-${slug}`, {
+  const maUrl = BACKEND
+    ? `${BACKEND}/api/v1/ext/meteoalarm/${slug}`
+    : `https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-${slug}`;
+  const res = await fetch(maUrl, {
     signal: upstreamSignal(signal),
   });
   if (!res.ok) throw new Error(`meteoalarm ${res.status}`);

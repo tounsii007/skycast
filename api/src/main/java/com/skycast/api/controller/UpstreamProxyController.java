@@ -11,7 +11,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -87,10 +89,35 @@ public class UpstreamProxyController {
         return json(proxy.fetch(Host.REVGEO, request.getQueryString()));
     }
 
-    /** Re-wrap the upstream response with a JSON content type + a short shared cache. */
-    private static ResponseEntity<String> json(ResponseEntity<String> upstream) {
+    @GetMapping("/ext/atlas")
+    @Operation(summary = "world-atlas country geometry passthrough (jsDelivr)")
+    public ResponseEntity<String> atlas() {
+        return json(proxy.fetch(Host.ATLAS, null));
+    }
+
+    @GetMapping("/ext/meteoalarm/{slug}")
+    @Operation(summary = "MeteoAlarm legacy ATOM feed passthrough (severe-weather alerts)")
+    public ResponseEntity<String> meteoalarm(@PathVariable String slug) {
+        return json(proxy.fetchMeteoalarm(slug));
+    }
+
+    @GetMapping("/tiles")
+    @Operation(summary = "Map/radar tile stream (allow-listed hosts only)")
+    public ResponseEntity<byte[]> tiles(@RequestParam String url) {
+        ResponseEntity<byte[]> upstream = proxy.fetchTile(url);
+        MediaType ct = upstream.getHeaders().getContentType();
         return ResponseEntity.status(upstream.getStatusCode())
-                .contentType(MediaType.APPLICATION_JSON)
+                .contentType(ct != null ? ct : MediaType.APPLICATION_OCTET_STREAM)
+                .header("Cache-Control", "public, max-age=86400, s-maxage=86400, immutable")
+                .body(upstream.getBody());
+    }
+
+    /** Re-wrap the upstream response, FORWARDING its content type (JSON for most, ATOM/XML for
+     *  meteoalarm) so XML feeds are not mislabelled as JSON; short shared cache. */
+    private static ResponseEntity<String> json(ResponseEntity<String> upstream) {
+        MediaType ct = upstream.getHeaders().getContentType();
+        return ResponseEntity.status(upstream.getStatusCode())
+                .contentType(ct != null ? ct : MediaType.APPLICATION_JSON)
                 .header("Cache-Control", "public, max-age=60, s-maxage=60")
                 .body(upstream.getBody());
     }

@@ -44,7 +44,7 @@ export const OM = BACKEND
 // the backend passthrough when SKYCAST_BACKEND_ORIGIN is set, so no provider is hit directly.
 export const REVGEO = BACKEND ? `${BACKEND}/api/v1/ext/revgeo` : "https://api.bigdatacloud.net/data/reverse-geocode-client";
 export const RADAR = BACKEND ? `${BACKEND}/api/v1/ext/radar` : "https://api.rainviewer.com/public/weather-maps.json";
-export const ATLAS = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
+export const ATLAS = BACKEND ? `${BACKEND}/api/v1/ext/atlas` : "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
 // Optional Open-Meteo commercial key (OPEN_METEO_API_KEY in .env.local). When set,
 // Open-Meteo DATA requests are routed to the customer-* host with &apikey= appended,
