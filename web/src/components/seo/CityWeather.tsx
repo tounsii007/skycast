@@ -3,6 +3,7 @@
 // there is one implementation. Server component: fetches forecast + air-quality
 // directly (ISR) and renders localized SEO content + an embedded interactive chart.
 import Link from "next/link";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, countrySlug, cityPath, nearbyCities } from "@/lib/seo/locations";
 import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
@@ -152,6 +153,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
   return (
     <div className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href="/" className="transition hover:text-ink">{t.home}</Link>

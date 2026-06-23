@@ -2,6 +2,7 @@
 // /<lang>/pollen/<…>. Server component, ISR. All strings via the ps() secondary-page
 // table; pollen-type + risk-band names localize per language.
 import Link from "next/link";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
 import { getAirQualityDirect } from "@/lib/forecast-server";
 import { ACCENTS } from "@/lib/colors";
@@ -63,6 +64,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
 
   return (
     <div className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">

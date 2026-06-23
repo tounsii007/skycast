@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Check, ChevronDown, MapPin, Search } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
+import { pagePlaceStore } from "@/lib/page-place";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocale, LOCALES, REVIEWED_LOCALES } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -148,6 +149,9 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { forecast } = useForecastData();
   const { t, code } = useLocale();
   const info = forecast ? weatherInfo(forecast.current.weatherCode) : null;
+  // The place this SEO page is about (set by SetPagePlace); overrides the saved
+  // place in the header so deep-link arrivals show the city they landed on.
+  const pageCity = useSyncExternalStore(pagePlaceStore.subscribe, pagePlaceStore.get, () => null);
   // Platform-correct shortcut hint (⌘K on Mac, Ctrl K elsewhere). Resolved after
   // mount so SSR and the first client render match (no hydration mismatch); the
   // hint only shows on md+ where the search is a full-width field.
@@ -160,12 +164,22 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   return (
     <header className="sticky top-0 z-30 flex items-center gap-3 px-4 py-3.5 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
       <div className="flex min-w-0 items-center gap-2 text-sm">
-        <MapPin className="size-4 shrink-0 text-brand" />
-        <span className="truncate font-semibold text-ink">{localizedCity(place.name, code)}</span>
+        {/* On a city SEO page (deep link / Google) show ITS city + country flag;
+            otherwise the visitor's saved place with a map-pin. */}
+        {pageCity ? (
+          <Flag code={pageCity.countryCode} className="shrink-0 text-base" />
+        ) : place.countryCode ? (
+          <Flag code={place.countryCode} className="shrink-0 text-base" />
+        ) : (
+          <MapPin className="size-4 shrink-0 text-brand" />
+        )}
+        <span className="truncate font-semibold text-ink">{pageCity ? pageCity.name : localizedCity(place.name, code)}</span>
         <span className="hidden truncate text-ink-dim sm:inline">
-          {[place.admin1, localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
+          {pageCity
+            ? [pageCity.admin1, localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
+            : [place.admin1, localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
         </span>
-        {info && (
+        {info && !pageCity && (
           <span className="ms-1 hidden rounded-full bg-white/5 px-2.5 py-0.5 text-xs text-ink-soft md:inline">
             {conditionLabel(info.kind, code)}
           </span>
