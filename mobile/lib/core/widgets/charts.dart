@@ -498,12 +498,15 @@ class _HeatPainter extends CustomPainter {
       var color = colorFor(values[i]);
       final night = isDay != null && i < isDay!.length && !isDay![i];
       if (night) color = color.withValues(alpha: 0.5);
-      canvas.drawRect(Rect.fromLTWH(x, 0, cellW, size.height), Paint()..color = color);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTWH(x, 0, cellW, size.height), const Radius.circular(3)),
+        Paint()..color = color,
+      );
     }
     if (hover != null && hover! < n) {
       final x = hover! * (cellW + gap);
-      canvas.drawRect(
-        Rect.fromLTWH(x, 0, cellW, size.height),
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Rect.fromLTWH(x, 0, cellW, size.height), const Radius.circular(3)),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5
@@ -773,7 +776,13 @@ class _RosePainter extends CustomPainter {
             ..arcToPoint(p1, radius: Radius.circular(len), clockwise: true)
             ..close();
           final color = colorFor(s.speed);
-          canvas.drawPath(path, Paint()..color = color.withValues(alpha: 0.85));
+          canvas.drawPath(
+            path,
+            Paint()
+              ..shader = RadialGradient(
+                colors: [color.withValues(alpha: 0.5), color.withValues(alpha: 0.95)],
+              ).createShader(Rect.fromCircle(center: center, radius: len)),
+          );
           canvas.drawPath(
             path,
             Paint()
