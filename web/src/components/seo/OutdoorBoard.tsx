@@ -44,7 +44,7 @@ export function OutdoorBoard({ items }: { items: OutdoorItem[] }) {
                 size={104}
                 thickness={9}
                 name={it.label}
-                labelNode={<span className="tnum text-2xl font-bold" style={{ color: it.color }}>{it.today}</span>}
+                labelNode={<span className="tnum text-2xl font-bold" style={{ color: it.color }}>{it.today}<span className="text-[11px] font-normal text-ink-dim">/100</span></span>}
                 sublabel={it.bandLabel}
               />
               <div className="min-w-0 flex-1">
@@ -56,7 +56,7 @@ export function OutdoorBoard({ items }: { items: OutdoorItem[] }) {
                 {/* 7-day score strip — animated bars, height = score. */}
                 <div className="mt-2 flex items-end gap-1" aria-hidden="true">
                   {it.days.map((d, di) => (
-                    <div key={di} className="flex flex-1 flex-col items-center gap-1">
+                    <div key={di} className="flex flex-1 flex-col items-center gap-1" title={`${d.label}: ${d.score}/100`}>
                       <div className="flex h-10 w-full items-end overflow-hidden rounded-[3px] bg-white/[0.05]">
                         <motion.div
                           className="w-full rounded-[3px]"

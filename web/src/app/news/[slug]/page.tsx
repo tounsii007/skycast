@@ -6,6 +6,7 @@ import { getBriefsDirect } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
 import { jsonLdScript } from "@/lib/seo/jsonld";
 import { NewsRanking } from "./NewsRanking";
+import { NewsHeader } from "./NewsHeader";
 
 export const revalidate = 3600;
 
@@ -120,10 +121,7 @@ export default async function NewsPage({ params }: Props) {
         <span className="text-ink-soft">News</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{meta.title}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
-      </header>
+      <NewsHeader topic={slug} lead={ranked[0] ? { city: ranked[0].name, value: isWind ? ranked[0].wind : ranked[0].temp, count: ranked.length } : {}} />
 
       {ranked.length > 0 ? (
         <NewsRanking rows={ranked.slice(0, 30)} metric={isWind ? "wind" : "heat"} />
