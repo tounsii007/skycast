@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { allCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
+import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
 
 /**
  * Split sitemap (App Router `generateSitemaps`). Google caps a sitemap at 50 000
@@ -48,6 +49,8 @@ function seoPaths(): string[] {
   for (const p of cities) out.push(p.replace("/weather/", "/outdoor/")); // activity scores
   // Global activity rankings.
   for (const a of ["hiking", "running", "cycling", "camping", "grilling"]) out.push(`/best-weather-for-${a}`);
+  for (const s of skiSlugs()) out.push(`/ski/${s}`); // ski resorts
+  for (const s of beachSlugs()) out.push(`/beach/${s}`); // beaches
   // Curated comparison pages (the combinatorial space is unbounded, so only the
   // showcase pairs are listed; the rest are reachable but not crawled wholesale).
   for (const pair of ["london-vs-paris", "new-york-city-vs-los-angeles", "tokyo-vs-singapore", "dubai-vs-doha", "barcelona-vs-rome"]) {

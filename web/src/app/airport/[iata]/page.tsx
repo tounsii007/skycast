@@ -31,7 +31,7 @@ const CAT_DESC: Record<string, string> = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { iata } = await params;
-  const a = airportByIata(iata);
+  const a = airportByIata(iata.replace(/-airport$/i, "")); // accept /airport/lhr-airport too
   if (!a) return { title: "Airport weather — not found | SKYCAST" };
   const country = countryName(a.countryCode);
   const title = `${a.name} Airport (${a.iata}) Weather — Conditions & Flight Category | SKYCAST`;
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function AirportWeatherPage({ params }: Props) {
   const { iata } = await params;
-  const a = airportByIata(iata);
+  const a = airportByIata(iata.replace(/-airport$/i, "")); // accept /airport/lhr-airport too
   if (!a) notFound();
   const country = countryName(a.countryCode);
   const near = nearbyAirports(a.lat, a.lon, 6, a.iata);

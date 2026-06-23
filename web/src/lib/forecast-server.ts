@@ -68,3 +68,66 @@ export async function getBriefsDirect(
   }
   return out;
 }
+
+export interface MarineNowDirect {
+  waterTemp: number | null;
+  waveHeight: number | null;
+  wavePeriod: number | null;
+}
+
+/** Current sea state for a beach coordinate (sea-surface temperature + waves),
+ *  server-side, ISR-cached. Returns nulls (not a throw) on a non-ok upstream —
+ *  many inland/edge points have no marine grid, which is a normal "no data" case. */
+export async function getMarineDirect(lat: number, lon: number, revalidate = 1800): Promise<MarineNowDirect> {
+  try {
+    const url = applyOpenMeteoKey(`${OM.marine}?latitude=${lat}&longitude=${lon}&current=sea_surface_temperature,wave_height,wave_period&timezone=auto`);
+    const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+    if (!res.ok) return { waterTemp: null, waveHeight: null, wavePeriod: null };
+    const c = ((await res.json()) as { current?: Record<string, number> }).current ?? {};
+    const fin = (v: number | undefined) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+    return { waterTemp: fin(c.sea_surface_temperature), waveHeight: fin(c.wave_height), wavePeriod: fin(c.wave_period) };
+  } catch {
+    return { waterTemp: null, waveHeight: null, wavePeriod: null };
+  }
+}
+
+export interface SnowDirect {
+  snowDepthCm: number | null;
+  freshSnow7dCm: number;
+  days: Array<{ date: string; snowfallCm: number; tempMax: number; weatherCode: number }>;
+  tempMax: number;
+  weatherCode: number;
+}
+
+/** Snow report for a ski coordinate — current snow depth + the next 7 days of
+ *  fresh snow, server-side, ISR-cached. Throws on a non-ok upstream. */
+export async function getSnowDirect(lat: number, lon: number, revalidate = 1800): Promise<SnowDirect> {
+  const url = applyOpenMeteoKey(
+    `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
+      `&current=temperature_2m,weather_code,snow_depth&daily=snowfall_sum,temperature_2m_max,weather_code&timezone=auto&forecast_days=7`,
+  );
+  const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+  if (!res.ok) throw new Error(`snow_${res.status}`);
+  const d = (await res.json()) as {
+    current?: { temperature_2m?: number; weather_code?: number; snow_depth?: number };
+    daily?: { time?: string[]; snowfall_sum?: number[]; temperature_2m_max?: number[]; weather_code?: number[] };
+  };
+  const cur = d.current ?? {};
+  const dl = d.daily ?? {};
+  const times = dl.time ?? [];
+  const days = times.map((date, i) => ({
+    date,
+    snowfallCm: Number.isFinite(dl.snowfall_sum?.[i]) ? (dl.snowfall_sum![i] as number) : 0,
+    tempMax: Number.isFinite(dl.temperature_2m_max?.[i]) ? (dl.temperature_2m_max![i] as number) : 0,
+    weatherCode: Number.isFinite(dl.weather_code?.[i]) ? (dl.weather_code![i] as number) : 0,
+  }));
+  const freshSnow7dCm = days.reduce((s, x) => s + x.snowfallCm, 0);
+  return {
+    // Open-Meteo snow_depth is in metres → cm.
+    snowDepthCm: Number.isFinite(cur.snow_depth) ? Math.round((cur.snow_depth as number) * 100) : null,
+    freshSnow7dCm: Math.round(freshSnow7dCm),
+    days,
+    tempMax: days[0]?.tempMax ?? Number(cur.temperature_2m ?? 0),
+    weatherCode: Number(cur.weather_code ?? 0),
+  };
+}
