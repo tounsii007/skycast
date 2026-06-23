@@ -4,9 +4,12 @@
 //  1. RuleCopilotBackend.answer/answerIntent return byte-identical strings to
 //     the top-level answer()/answerIntent() for every intent and a set of
 //     free-typed questions, in several languages.
-//  2. resolveCopilotBackend() returns a RuleCopilotBackend by default.
-//  3. LlmCopilotBackend, when unconfigured, never touches the network — its sync
-//     methods and the streaming path both yield the rule engine's answer.
+//  2. resolveCopilotBackend() returns an LlmCopilotBackend by default — the
+//     copilot routes through the backend's keyed passthrough (real key stays
+//     server-side), so the default build is LLM-backed.
+//  3. LlmCopilotBackend, when explicitly unconfigured (empty key), never touches
+//     the network — its sync methods and the streaming path both yield the rule
+//     engine's answer.
 //  4. The LLM streaming tool-use loop (SSE transport): geocode → get_forecast →
 //     a token-streamed grounded answer, conversation memory, transient retries,
 //     and graceful fallback — all against a scripted fake transport (no key).
@@ -265,12 +268,17 @@ void main() {
     }
   });
 
-  test('resolveCopilotBackend defaults to RuleCopilotBackend', () {
-    expect(resolveCopilotBackend(), isA<RuleCopilotBackend>());
+  test('resolveCopilotBackend defaults to LlmCopilotBackend (via backend passthrough)', () {
+    // Copilot now routes through the keyed backend passthrough, so the default
+    // build is LLM-backed (the backend injects the real key). The rule engine is
+    // used only when explicitly unconfigured (COPILOT_LLM_API_KEY="").
+    expect(resolveCopilotBackend(), isA<LlmCopilotBackend>());
   });
 
   group('LlmCopilotBackend stays on the rule engine when unconfigured', () {
-    final llm = LlmCopilotBackend();
+    // Force the unconfigured state (empty key) — with the backend-passthrough
+    // defaults LlmCopilotBackend() would otherwise be "configured".
+    final llm = LlmCopilotBackend(apiKey: '');
     final ctx = buildContext('en');
 
     test('sync answer / answerIntent fall back to the rule engine', () {
