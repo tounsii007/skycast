@@ -98,7 +98,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
           // Podium colours for the top three so the leaders read at a glance (gold/silver/bronze).
           const medal = i === 0 ? "#f5c451" : i === 1 ? "#cdd5e0" : i === 2 ? "#cd8e57" : null;
           return (
-            <li key={`${r.city.name}-${r.city.lat}`}>
+            <li key={`${r.city.name}-${r.city.lat}`} className="animate-rise" style={{ animationDelay: `${Math.min(i * 0.035, 0.6)}s` }}>
               <Link href={`${prefix}${cityPath(r.city)}`} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition duration-200 hover:-translate-y-0.5 hover:bg-white/5 hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-white/10">
                 <span className={`w-6 shrink-0 text-center text-sm tnum ${medal ? "font-bold" : "font-semibold text-ink-dim"}`} style={medal ? { color: medal, textShadow: `0 0 10px ${medal}55` } : undefined}>{i + 1}</span>
                 <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-9 shrink-0" />
