@@ -17,9 +17,9 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const r = resolveCityLoose(slug);
-  if (!r) return { title: "Weather FAQ — location not found | SKYCAST" };
+  if (!r) return { title: "Weather FAQ — location not found" };
   const country = countryName(r.city.countryCode);
-  const title = `${r.city.name} Weather FAQ — Your Questions Answered | SKYCAST`;
+  const title = `${r.city.name} Weather FAQ — Your Questions Answered`;
   const description = `Common weather questions for ${r.city.name}, ${country}, answered from the live forecast: today's weather, will it rain, what to wear, the UV index and forecast accuracy.`;
   const path = cityPath(r.city).replace("/weather/", "/faq/");
   const canonical = `${SITE_URL}${path}`;

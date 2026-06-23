@@ -25,9 +25,9 @@ const round = (n: number) => Math.round(n);
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { country: slug } = await params;
   const cc = countryCodeFromSlug(slug);
-  if (!cc) return { title: "Weather records — country not found | SKYCAST" };
+  if (!cc) return { title: "Weather records — country not found" };
   const country = countryName(cc);
-  const title = `${country} Weather Extremes — Hottest & Coldest Cities Right Now | SKYCAST`;
+  const title = `${country} Weather Extremes — Hottest & Coldest Cities Right Now`;
   const description = `Live weather extremes across ${country}: where it is hottest, coldest, windiest and wettest right now, ranked across its major cities.`;
   const canonical = `${SITE_URL}/weather-records/${countrySlug(cc)}`;
   return {

@@ -43,9 +43,9 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (!isTopic(slug)) return { title: "Weather news — not found | SKYCAST" };
+  if (!isTopic(slug)) return { title: "Weather news — not found" };
   const t = TOPICS[slug];
-  const title = `${t.title} | SKYCAST`;
+  const title = `${t.title}`;
   const canonical = `${SITE_URL}/news/${slug}`;
   return {
     title,
@@ -89,7 +89,21 @@ export default async function NewsPage({ params }: Props) {
     if (ranked[0]) lead = `The windiest German city right now is ${ranked[0].name} at ${round(ranked[0].wind)} km/h. Here is the live wind & rain ranking across ${ranked.length} German cities, updated hourly.`;
   }
 
-  const ld = jsonLdScript([{ "@context": "https://schema.org", "@type": "NewsArticle", headline: meta.title, description: lead, url: `${SITE_URL}/news/${slug}` }]);
+  const nowIso = new Date().toISOString(); // live page; refreshed each ISR revalidation
+  const ld = jsonLdScript([
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      headline: meta.title,
+      description: lead,
+      url: `${SITE_URL}/news/${slug}`,
+      datePublished: nowIso,
+      dateModified: nowIso,
+      image: [`${SITE_URL}/opengraph-image`],
+      author: { "@type": "Organization", name: "SkyCast", url: SITE_URL },
+      publisher: { "@type": "Organization", name: "SkyCast", logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` } },
+    },
+  ]);
   const isWind = slug === "storm-germany";
 
   return (

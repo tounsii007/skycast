@@ -23,9 +23,9 @@ const fmtDay = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const r = resolveCityLoose(slug);
-  if (!r) return { title: "Weather history — location not found | SKYCAST" };
+  if (!r) return { title: "Weather history — location not found" };
   const country = countryName(r.city.countryCode);
-  const title = `${r.city.name} Weather History — Past 3 Weeks | SKYCAST`;
+  const title = `${r.city.name} Weather History — Past 3 Weeks`;
   const description = `Recent weather history for ${r.city.name}, ${country}: daily highs and lows, total rainfall and the warmest, coldest and wettest days of the last three weeks.`;
   const path = cityPath(r.city).replace("/weather/", "/history/");
   const canonical = `${SITE_URL}${path}`;

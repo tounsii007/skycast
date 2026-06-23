@@ -24,6 +24,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const bcp = BCP47[lang];
   const country = countryName(city.countryCode);
   const near = nearbyCities(city, 8);
+  // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
+  // structured-data URLs match the page's own canonical (en pages use "").
+  const weatherPrefix = lang === "en" ? "" : `/${lang}`;
 
   const [fcRes, airRes] = await Promise.allSettled([
     getForecastDirect(city.lat, city.lon),
@@ -35,7 +38,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   if (!fc) {
     return (
       <div className="pb-6">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city), placeLd(city)]) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix), placeLd(city, weatherPrefix)]) }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(city.name, country)}</h1>
       </div>
     );
@@ -139,11 +142,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       a: today.precipitationProbability >= 30 ? `${round(today.precipitationProbability)}%.` : `${round(today.precipitationProbability)}%.`,
     });
   }
-  const ld = jsonLdScript([breadcrumbLd(city), placeLd(city), faqLd(faqs)]);
+  const ld = jsonLdScript([breadcrumbLd(city, weatherPrefix), placeLd(city, weatherPrefix), faqLd(faqs)]);
 
   // Weather, air-quality, pollen, country and best-weather are all localized, so
-  // their links keep the language prefix. Home → "/" (no localized landing page).
-  const weatherPrefix = lang === "en" ? "" : `/${lang}`;
+  // their links keep the language prefix (weatherPrefix defined above).
   const aqiHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/air-quality/")}`;
   const pollenHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/pollen/")}`;
 

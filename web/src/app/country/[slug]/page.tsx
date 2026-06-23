@@ -19,7 +19,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const cc = countryCodeFromSlug(slug);
-  if (!cc) return { title: "Country weather — not found | SKYCAST" };
+  if (!cc) return { title: "Country weather — not found" };
   const country = countryName(cc);
   const path = `/country/${countrySlug(cc)}`;
   const canonical = `${SITE_URL}${path}`;

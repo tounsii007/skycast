@@ -25,8 +25,8 @@ const band = (v: number, lo: number, hi: number, f: number) => (v >= lo && v <= 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const r = resolveBeach(slug);
-  if (!r) return { title: "Beach weather — not found | SKYCAST" };
-  const title = `${r.name} Beach Weather — Water Temperature, UV & Waves | SKYCAST`;
+  if (!r) return { title: "Beach weather — not found" };
+  const title = `${r.name} Beach Weather — Water Temperature, UV & Waves`;
   const description = `Live beach weather for ${r.name}, ${r.country}: sea temperature, air temperature, UV index, wave height and conditions for a day at the beach.`;
   const canonical = `${SITE_URL}/beach/${curatedSlug(r.name)}`;
   return {

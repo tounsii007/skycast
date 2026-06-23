@@ -14,9 +14,9 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
-  if (!isSeoLang(lang)) return { title: "Air quality — not found | SKYCAST" };
+  if (!isSeoLang(lang)) return { title: "Air quality — not found" };
   const r = resolveCityLoose(slug);
-  if (!r) return { title: "Air quality — location not found | SKYCAST" };
+  if (!r) return { title: "Air quality — location not found" };
   const country = countryName(r.city.countryCode);
   const title = ps(lang, "aqi.metaTitle", { city: r.city.name });
   const description = ps(lang, "aqi.metaDesc", { city: r.city.name, country });

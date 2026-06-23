@@ -259,18 +259,21 @@ export interface ResolvedPlace {
   name: string; // display name (city or country)
   countryCode: string;
   isCountry: boolean;
+  slug: string; // canonical slug (citySlug for cities, countrySlug for countries)
 }
 
 /** Resolve a loose place slug to representative coordinates: a city (or its
  *  exonym) first, else a country (→ its largest city's coordinates, country name).
- *  Powers /best-time-to-visit/<place> which accepts cities AND countries. */
+ *  Powers /best-time-to-visit/<place> which accepts cities AND countries. The
+ *  returned `slug` is the canonical one, so callers can fold exonym/alias inputs
+ *  (nizza→nice, usa→united-states) onto a single canonical URL. */
 export function resolvePlaceLoose(slug: string): ResolvedPlace | null {
   const city = resolveCityLoose([slug]);
-  if (city) return { lat: city.city.lat, lon: city.city.lon, name: city.city.name, countryCode: city.city.countryCode, isCountry: false };
+  if (city) return { lat: city.city.lat, lon: city.city.lon, name: city.city.name, countryCode: city.city.countryCode, isCountry: false, slug: citySlug(city.city) };
   const cc = countryCodeFromSlug(slug);
   if (cc) {
     const top = topCitiesOf(cc, 1)[0];
-    if (top) return { lat: top.lat, lon: top.lon, name: countryName(cc), countryCode: cc, isCountry: true };
+    if (top) return { lat: top.lat, lon: top.lon, name: countryName(cc), countryCode: cc, isCountry: true, slug: countrySlug(cc) };
   }
   return null;
 }

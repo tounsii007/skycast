@@ -24,8 +24,8 @@ const round = (n: number) => Math.round(n);
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const r = resolveSki(slug);
-  if (!r) return { title: "Ski weather — resort not found | SKYCAST" };
-  const title = `${r.name} Snow Report & Ski Weather — Snow Depth & Fresh Snow | SKYCAST`;
+  if (!r) return { title: "Ski weather — resort not found" };
+  const title = `${r.name} Snow Report & Ski Weather — Snow Depth & Fresh Snow`;
   const description = `Live ski weather for ${r.name}, ${r.country}: snow depth, fresh snowfall this week, temperature and conditions on the slopes.`;
   const canonical = `${SITE_URL}/ski/${curatedSlug(r.name)}`;
   return {

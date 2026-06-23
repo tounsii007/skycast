@@ -23,8 +23,8 @@ const round = (n: number) => Math.round(n);
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const e = EVENTS[slug];
-  if (!e) return { title: "Event weather — not found | SKYCAST" };
-  const title = `${e.name} Weather — Live Forecast & Conditions | SKYCAST`;
+  if (!e) return { title: "Event weather — not found" };
+  const title = `${e.name} Weather — Live Forecast & Conditions`;
   const description = `Weather for ${e.name} in ${e.primary.city}, ${e.country} (${e.when}): live temperature, conditions, rain chance and wind to plan around the event.`;
   const canonical = `${SITE_URL}/event-weather/${slug}`;
   return {

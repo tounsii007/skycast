@@ -14,9 +14,9 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, region } = await params;
-  if (!isSeoLang(lang)) return { title: "Best weather — not found | SKYCAST" };
+  if (!isSeoLang(lang)) return { title: "Best weather — not found" };
   const cc = countryCodeFromSlug(region);
-  if (!cc) return { title: "Best weather — region not found | SKYCAST" };
+  if (!cc) return { title: "Best weather — region not found" };
   const country = countryName(cc);
   const path = `/best-weather/${countrySlug(cc)}`;
   const canonical = `${SITE_URL}/${lang}${path}`;

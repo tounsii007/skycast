@@ -36,9 +36,9 @@ function parsePair(slug: string): [City, City] | null {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const pair = parsePair(slug);
-  if (!pair) return { title: "Compare weather — not found | SKYCAST" };
+  if (!pair) return { title: "Compare weather — not found" };
   const [a, b] = pair;
-  const title = `${a.name} vs ${b.name} Weather — Side-by-Side Comparison | SKYCAST`;
+  const title = `${a.name} vs ${b.name} Weather — Side-by-Side Comparison`;
   const description = `Compare the weather in ${a.name} and ${b.name} right now: temperature, feels-like, wind, humidity, UV and rain — see which has the better conditions today.`;
   const canonical = `${SITE_URL}/compare/${slug}`;
   return {

@@ -23,9 +23,9 @@ const cloudFromCode = (c: number) => (c <= 1 ? 10 : c === 2 ? 45 : c === 3 ? 85 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const r = resolveCityLoose(slug);
-  if (!r) return { title: "Outdoor weather — location not found | SKYCAST" };
+  if (!r) return { title: "Outdoor weather — location not found" };
   const country = countryName(r.city.countryCode);
-  const title = `${r.city.name} Outdoor Weather Score — Hiking, Running, Cycling & BBQ | SKYCAST`;
+  const title = `${r.city.name} Outdoor Weather Score — Hiking, Running, Cycling & BBQ`;
   const description = `Is it good weather to be outside in ${r.city.name}, ${country}? Live outdoor activity scores for hiking, running, cycling, camping and grilling, plus the best day this week.`;
   const path = cityPath(r.city).replace("/weather/", "/outdoor/");
   const canonical = `${SITE_URL}${path}`;

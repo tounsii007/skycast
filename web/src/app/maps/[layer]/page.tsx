@@ -61,8 +61,8 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { layer } = await params;
   const d = LAYERS[layer];
-  if (!d) return { title: "Weather map — not found | SKYCAST" };
-  const title = `${d.title} | SKYCAST`;
+  if (!d) return { title: "Weather map — not found" };
+  const title = `${d.title}`;
   const canonical = `${SITE_URL}/maps/${layer}`;
   return {
     title,

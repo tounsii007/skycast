@@ -7,14 +7,14 @@ import { SITE_URL } from "@/lib/site";
 import type { City } from "@/lib/world-cities";
 import { countryName, countrySlug, cityPath } from "./locations";
 
-export function breadcrumbLd(city: City): object {
+export function breadcrumbLd(city: City, prefix = ""): object {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: countryName(city.countryCode), item: `${SITE_URL}/country/${countrySlug(city.countryCode)}` },
-      { "@type": "ListItem", position: 3, name: city.name, item: `${SITE_URL}${cityPath(city)}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}${prefix || ""}` },
+      { "@type": "ListItem", position: 2, name: countryName(city.countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(city.countryCode)}` },
+      { "@type": "ListItem", position: 3, name: city.name, item: `${SITE_URL}${prefix}${cityPath(city)}` },
     ],
   };
 }
@@ -39,13 +39,14 @@ export function countryLd(countryCode: string): object {
   };
 }
 
-export function placeLd(city: City): object {
+export function placeLd(city: City, prefix = ""): object {
   return {
     "@context": "https://schema.org",
     "@type": "City",
     name: city.name,
-    url: `${SITE_URL}${cityPath(city)}`,
+    url: `${SITE_URL}${prefix}${cityPath(city)}`,
     geo: { "@type": "GeoCoordinates", latitude: city.lat, longitude: city.lon },
+    address: { "@type": "PostalAddress", addressCountry: city.countryCode },
     containedInPlace: { "@type": "Country", name: countryName(city.countryCode) },
   };
 }

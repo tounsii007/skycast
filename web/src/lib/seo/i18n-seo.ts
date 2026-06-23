@@ -86,7 +86,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     details: "Details →",
     usAqi: "US AQI",
     h1: (c, co) => `Weather in ${c}, ${co}`,
-    metaTitle: (c) => `${c} Weather — Today, Hourly & 16-Day Forecast | SKYCAST`,
+    metaTitle: (c) => `${c} Weather — Today, Hourly & 16-Day Forecast`,
     metaDesc: (c, co) =>
       `Live weather for ${c}, ${co}: current temperature, feels-like, humidity, wind, the hourly and 16-day forecast, air quality, pollen and UV.`,
     facts: { temperature: "Temperature", feelsLike: "Feels like", humidity: "Humidity", pressure: "Pressure", wind: "Wind", cloud: "Cloud cover", uv: "UV index", visibility: "Visibility" },
@@ -115,7 +115,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     details: "Details →",
     usAqi: "US-AQI",
     h1: (c, co) => `Wetter in ${c}, ${co}`,
-    metaTitle: (c) => `Wetter ${c} — Heute, stündlich & 16-Tage-Vorhersage | SKYCAST`,
+    metaTitle: (c) => `Wetter ${c} — Heute, stündlich & 16-Tage-Vorhersage`,
     metaDesc: (c, co) =>
       `Aktuelles Wetter für ${c}, ${co}: Temperatur, gefühlte Temperatur, Luftfeuchtigkeit, Wind, die stündliche und 16-Tage-Vorhersage, Luftqualität, Pollen und UV.`,
     facts: { temperature: "Temperatur", feelsLike: "Gefühlt", humidity: "Luftfeuchtigkeit", pressure: "Luftdruck", wind: "Wind", cloud: "Bewölkung", uv: "UV-Index", visibility: "Sichtweite" },
@@ -144,7 +144,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     details: "Detalles →",
     usAqi: "AQI (EE. UU.)",
     h1: (c, co) => `El tiempo en ${c}, ${co}`,
-    metaTitle: (c) => `El tiempo en ${c} — Hoy, por horas y predicción a 16 días | SKYCAST`,
+    metaTitle: (c) => `El tiempo en ${c} — Hoy, por horas y predicción a 16 días`,
     metaDesc: (c, co) =>
       `El tiempo en directo para ${c}, ${co}: temperatura actual, sensación térmica, humedad, viento, el pronóstico por horas y a 16 días, calidad del aire, polen y UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Sensación", humidity: "Humedad", pressure: "Presión", wind: "Viento", cloud: "Nubosidad", uv: "Índice UV", visibility: "Visibilidad" },
@@ -173,7 +173,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     details: "Détails →",
     usAqi: "AQI (É.-U.)",
     h1: (c, co) => `Météo à ${c}, ${co}`,
-    metaTitle: (c) => `Météo ${c} — Aujourd’hui, par heure et sur 16 jours | SKYCAST`,
+    metaTitle: (c) => `Météo ${c} — Aujourd’hui, par heure et sur 16 jours`,
     metaDesc: (c, co) =>
       `Météo en direct pour ${c}, ${co} : température actuelle, ressenti, humidité, vent, les prévisions horaires et sur 16 jours, qualité de l’air, pollens et UV.`,
     facts: { temperature: "Température", feelsLike: "Ressenti", humidity: "Humidité", pressure: "Pression", wind: "Vent", cloud: "Nébulosité", uv: "Indice UV", visibility: "Visibilité" },
@@ -202,7 +202,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     details: "Dettagli →",
     usAqi: "AQI (USA)",
     h1: (c, co) => `Meteo a ${c}, ${co}`,
-    metaTitle: (c) => `Meteo ${c} — Oggi, ora per ora e a 16 giorni | SKYCAST`,
+    metaTitle: (c) => `Meteo ${c} — Oggi, ora per ora e a 16 giorni`,
     metaDesc: (c, co) =>
       `Meteo in tempo reale per ${c}, ${co}: temperatura attuale, percepita, umidità, vento, le previsioni orarie e a 16 giorni, qualità dell’aria, polline e UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Percepita", humidity: "Umidità", pressure: "Pressione", wind: "Vento", cloud: "Nuvolosità", uv: "Indice UV", visibility: "Visibilità" },
@@ -231,7 +231,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     details: "Detalhes →",
     usAqi: "AQI (EUA)",
     h1: (c, co) => `Tempo em ${c}, ${co}`,
-    metaTitle: (c) => `Tempo ${c} — Hoje, por hora e 16 dias | SKYCAST`,
+    metaTitle: (c) => `Tempo ${c} — Hoje, por hora e 16 dias`,
     metaDesc: (c, co) =>
       `Tempo em direto para ${c}, ${co}: temperatura atual, sensação térmica, humidade, vento, a previsão horária e de 16 dias, qualidade do ar, pólen e UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Sensação", humidity: "Humidade", pressure: "Pressão", wind: "Vento", cloud: "Nebulosidade", uv: "Índice UV", visibility: "Visibilidade" },
@@ -260,7 +260,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     details: "Details →",
     usAqi: "US AQI",
     h1: (c, co) => `Weer in ${c}, ${co}`,
-    metaTitle: (c) => `Weer ${c} — Vandaag, per uur en 16-daags | SKYCAST`,
+    metaTitle: (c) => `Weer ${c} — Vandaag, per uur en 16-daags`,
     metaDesc: (c, co) =>
       `Live weer voor ${c}, ${co}: huidige temperatuur, gevoelstemperatuur, luchtvochtigheid, wind, de verwachting per uur en 16-daags, luchtkwaliteit, pollen en UV.`,
     facts: { temperature: "Temperatuur", feelsLike: "Gevoelstemp.", humidity: "Luchtvochtigheid", pressure: "Luchtdruk", wind: "Wind", cloud: "Bewolking", uv: "UV-index", visibility: "Zicht" },

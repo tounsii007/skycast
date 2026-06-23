@@ -27,7 +27,7 @@ const SLUG: Record<Activity, string> = {
 export function activityMetadata(a: Activity): Metadata {
   const name = ACTIVITY_META[a].en;
   const lower = name.toLowerCase();
-  const title = `Best Weather for ${name} Right Now — Live City Ranking | SKYCAST`;
+  const title = `Best Weather for ${name} Right Now — Live City Ranking`;
   const description = `Where is the weather best for ${lower} today? A live worldwide ranking of cities by the ideal ${lower} conditions — temperature, rain, wind and sky.`;
   const canonical = `${SITE_URL}/${SLUG[a]}`;
   return {

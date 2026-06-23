@@ -23,19 +23,19 @@ interface Props {
 // Time-variant titles/descriptions (EN). {c}=city, {co}=country.
 const VARIANT_META: Record<ForecastVariant, { title: (c: string) => string; desc: (c: string, co: string) => string }> = {
   tomorrow: {
-    title: (c) => `${c} Weather Tomorrow — Hourly Forecast | SKYCAST`,
+    title: (c) => `${c} Weather Tomorrow — Hourly Forecast`,
     desc: (c, co) => `Tomorrow's weather for ${c}, ${co}: temperature, conditions, rain chance, wind and UV — plus the full hourly and 16-day forecast.`,
   },
   weekend: {
-    title: (c) => `${c} Weekend Weather Forecast | SKYCAST`,
+    title: (c) => `${c} Weekend Weather Forecast`,
     desc: (c, co) => `This weekend's weather for ${c}, ${co}: Saturday and Sunday highs, lows, conditions and rain chance.`,
   },
   "14-days": {
-    title: (c) => `${c} 14-Day Weather Forecast | SKYCAST`,
+    title: (c) => `${c} 14-Day Weather Forecast`,
     desc: (c, co) => `The 14-day weather forecast for ${c}, ${co}: daily highs, lows, conditions, rain chance and UV for the next two weeks.`,
   },
   hourly: {
-    title: (c) => `${c} Hourly Weather Forecast | SKYCAST`,
+    title: (c) => `${c} Hourly Weather Forecast`,
     desc: (c, co) => `Hour-by-hour weather for ${c}, ${co}: temperature, rain chance and conditions through the next 24 hours.`,
   },
 };
@@ -83,7 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const reg = variant ? null : resolveRegion(slug);
   if (reg) {
     const country = countryName(reg.countryCode);
-    const title = `${reg.regionName} Weather — Forecasts for Every City | SKYCAST`;
+    const title = `${reg.regionName} Weather — Forecasts for Every City`;
     const description = `Weather across ${reg.regionName}, ${country}: current conditions and the 16-day forecast for every city in the region.`;
     const canonical = `${SITE_URL}/weather/${reg.countrySlug}/${reg.regionSlug}`;
     return {
@@ -94,7 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: "summary_large_image", title, description },
     };
   }
-  return { title: "Weather — location not found | SKYCAST" };
+  return { title: "Weather — location not found" };
 }
 
 export default async function CityWeatherPage({ params }: Props) {

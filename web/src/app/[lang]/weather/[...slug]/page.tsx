@@ -24,7 +24,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
-  if (!isSeoLang(lang)) return { title: "Weather — not found | SKYCAST" };
+  if (!isSeoLang(lang)) return { title: "Weather — not found" };
   const r = resolveCityPath(slug);
   if (r) {
     const t = seoDict(lang);
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: "summary_large_image", title, description },
     };
   }
-  return { title: "Weather — location not found | SKYCAST" };
+  return { title: "Weather — location not found" };
 }
 
 export default async function LocalizedCityWeatherPage({ params }: Props) {

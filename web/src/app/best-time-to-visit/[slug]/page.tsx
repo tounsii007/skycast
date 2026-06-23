@@ -29,10 +29,10 @@ function listMonths(names: string[]): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = resolvePlaceLoose(slug);
-  if (!p) return { title: "Best time to visit — not found | SKYCAST" };
-  const title = `Best Time to Visit ${p.name} — Month-by-Month Weather | SKYCAST`;
+  if (!p) return { title: "Best time to visit — not found" };
+  const title = `Best Time to Visit ${p.name} — Month-by-Month Weather`;
   const description = `When is the best time to visit ${p.name}? A month-by-month guide to temperature and rainfall, with the ideal months to travel based on 10 years of climate data.`;
-  const canonical = `${SITE_URL}/best-time-to-visit/${slug}`;
+  const canonical = `${SITE_URL}/best-time-to-visit/${p.slug}`; // canonical slug folds exonym/alias inputs onto one URL
   return {
     title,
     description,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
+import { resolveCityLoose, countryName, cityPath, citySlug } from "@/lib/seo/locations";
 import { getClimateBrief } from "@/lib/climate-server";
 import type { ClimateRecord } from "@/lib/climate";
 import { tempColor } from "@/lib/units";
@@ -24,11 +24,11 @@ const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const r = resolveCityLoose([slug]);
-  if (!r) return { title: "Climate — location not found | SKYCAST" };
+  if (!r) return { title: "Climate — location not found" };
   const country = countryName(r.city.countryCode);
-  const title = `${r.city.name} Climate — Monthly Averages, Records & Trends | SKYCAST`;
+  const title = `${r.city.name} Climate — Monthly Averages, Records & Trends`;
   const description = `The climate of ${r.city.name}, ${country}: month-by-month temperature and rainfall averages, all-time records and the warming trend, from 10 years of ERA5 reanalysis.`;
-  const canonical = `${SITE_URL}/climate/${slug}`;
+  const canonical = `${SITE_URL}/climate/${citySlug(r.city)}`; // canonical slug folds exonym/alias inputs onto one URL
   return {
     title,
     description,
