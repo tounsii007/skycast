@@ -6,7 +6,7 @@ import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
-import { countryBreadcrumbLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 
 export const revalidate = 3600;
 
@@ -93,7 +93,14 @@ export default async function WeatherRecordsPage({ params }: Props) {
   ];
 
   const summary = `Right now across ${country}, ${hottest.name} is the hottest city at ${round(hottest.temp)}°C and ${coldest.name} the coldest at ${round(coldest.temp)}°C — a ${round(hottest.temp - coldest.temp)}°C spread across ${scored.length} cities.`;
-  const ld = jsonLdScript([countryBreadcrumbLd(cc), itemListLd(`Weather extremes in ${country}`, ranked.map((r) => ({ name: r.name, url: `/weather/${countrySlug(cc)}/${r.name}` })))]);
+  const ld = jsonLdScript([
+    trailLd([
+      { name: "Home", url: "/" },
+      { name: country, url: `/country/${countrySlug(cc)}` },
+      { name: "Weather extremes", url: `/weather-records/${countrySlug(cc)}` },
+    ]),
+    itemListLd(`Weather extremes in ${country}`, ranked.map((r) => ({ name: r.name, url: `/weather/${countrySlug(cc)}/${r.name}` }))),
+  ]);
 
   return (
     <div className="space-y-5 pb-6">

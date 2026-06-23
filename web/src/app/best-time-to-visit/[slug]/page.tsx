@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { ACCENTS } from "@/lib/colors";
 import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoRobots } from "@/lib/seo/robots";
+import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
@@ -60,14 +61,9 @@ export default async function BestTimeToVisitPage({ params }: Props) {
     clim = null;
   }
 
-  if (!clim) {
-    return (
-      <div className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Best Time to Visit {p.name}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">Climate data is temporarily unavailable. Please refresh in a moment.</p>
-      </div>
-    );
-  }
+  // No ERA5 data → 404 rather than a thin, indexable near-empty page (consistent with
+  // the climate page; self-heals on the next ISR revalidation).
+  if (!clim) notFound();
 
   const temps = clim.monthlyTempNormal;
   const precs = clim.monthlyPrecipNormal;
@@ -126,6 +122,7 @@ export default async function BestTimeToVisitPage({ params }: Props) {
         </div>
         <p className="mt-3 text-[11px] text-ink-dim">Green months are the most comfortable to visit (mild temperatures and lower rainfall). Based on the {clim.baseline} climate normals.</p>
       </section>
+      <NearbyCityLink lat={p.lat} lon={p.lon} countryCode={p.countryCode} />
     <FaqList faqs={faqs} />
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">Travel-timing guidance from 10 years of climate normals · Data: Open-Meteo / ECMWF ERA5.</Link>
     </div>

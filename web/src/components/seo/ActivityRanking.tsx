@@ -9,7 +9,7 @@ import { activityScore, activityBand, ACTIVITY_META, type Activity } from "@/lib
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
-import { itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 
 const N = 60;
 const round = (n: number) => Math.round(n);
@@ -65,7 +65,10 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
   const summary = best
     ? `Right now the best weather for ${lower} is in ${best.city.name} — ${best.score}/100. A live worldwide ranking of major cities by ideal ${lower} conditions, updated hourly.`
     : `A live worldwide ranking of cities by ideal ${lower} conditions.`;
-  const ld = jsonLdScript([itemListLd(`Best weather for ${lower}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) })))]);
+  const ld = jsonLdScript([
+    trailLd([{ name: "Home", url: "/" }, { name: `Best weather for ${lower}`, url: `/${SLUG[activity]}` }]),
+    itemListLd(`Best weather for ${lower}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) }))),
+  ]);
 
   return (
     <div className="space-y-5 pb-6">

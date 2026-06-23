@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { topCitiesOf, cityPath } from "@/lib/seo/locations";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
-import { jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { NewsRanking } from "./NewsRanking";
 import { NewsHeader } from "./NewsHeader";
 
@@ -96,6 +96,7 @@ export default async function NewsPage({ params }: Props) {
 
   const nowIso = new Date().toISOString(); // live page; refreshed each ISR revalidation
   const ld = jsonLdScript([
+    trailLd([{ name: "Home", url: "/" }, { name: "News", url: `/news/${slug}` }]),
     {
       "@context": "https://schema.org",
       "@type": "NewsArticle",

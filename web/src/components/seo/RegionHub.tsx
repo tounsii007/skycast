@@ -4,7 +4,7 @@
 // segment is a region rather than a city.
 import Link from "next/link";
 import { countryName, cityPath, citiesInRegion, type ResolvedRegion } from "@/lib/seo/locations";
-import { countryBreadcrumbLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 
@@ -14,7 +14,11 @@ export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: Page
   const prefix = lang === "en" ? "" : `/${lang}`;
   const vars = { region: region.regionName, country };
   const ld = jsonLdScript([
-    countryBreadcrumbLd(region.countryCode, prefix),
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: country, url: `${prefix}/country/${region.countrySlug}` },
+      { name: region.regionName, url: `${prefix}/weather/${region.countrySlug}/${region.regionSlug}` },
+    ]),
     itemListLd(`Cities in ${region.regionName}`, cities.map((c) => ({ name: c.name, url: cityPath(c) })), prefix),
   ]);
 

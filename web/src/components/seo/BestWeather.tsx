@@ -7,7 +7,7 @@ import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherScore } from "@/lib/seo/weather-score";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
-import { countryBreadcrumbLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 
@@ -62,7 +62,11 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
   }
 
   const ld = jsonLdScript([
-    countryBreadcrumbLd(countryCode, prefix),
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: country, url: `${prefix}/country/${cs}` },
+      { name: ps(lang, "best.breadcrumb"), url: `${prefix}/best-weather/${cs}` },
+    ]),
     itemListLd(`Best weather in ${country}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) })), prefix),
   ]);
 

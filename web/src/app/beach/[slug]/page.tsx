@@ -8,6 +8,7 @@ import { uvBand } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 
 export const revalidate = 1800;
@@ -123,6 +124,7 @@ export default async function BeachPage({ params }: Props) {
         </dl>
         {water == null && <p className="mt-3 text-[11px] text-ink-dim">Sea-temperature and wave data cover coastal points; some spots have no marine grid.</p>}
       </section>
+      <NearbyCityLink lat={r.lat} lon={r.lon} />
     <FaqList faqs={faqs} />
     </div>
   );

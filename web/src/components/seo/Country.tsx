@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { countryName, countrySlug, topCitiesOf, cityPath, regionsOf } from "@/lib/seo/locations";
 import { airportsOf, airportPath } from "@/lib/seo/airports";
-import { countryBreadcrumbLd, countryLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, countryLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 
@@ -15,7 +15,13 @@ export function Country({ countryCode, lang }: { countryCode: string; lang: Page
   const regions = regionsOf(countryCode, 24);
   const airports = airportsOf(countryCode, 6); // EN-only family; shown on the EN hub
   const prefix = lang === "en" ? "" : `/${lang}`;
-  const ld = jsonLdScript([countryBreadcrumbLd(countryCode, prefix), countryLd(countryCode, prefix)]);
+  const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: country, url: `${prefix}/country/${cs}` },
+    ]),
+    countryLd(countryCode, prefix),
+  ]);
 
   return (
     <div className="space-y-5 pb-6">

@@ -9,7 +9,7 @@ import type { City } from "@/lib/world-cities";
 import type { CurrentBrief } from "@/lib/open-meteo";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
-import { faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 
 export const revalidate = 1800;
@@ -133,7 +133,10 @@ export default async function ComparePage({ params }: Props) {
     { q: `Is the weather better in ${a.name} or ${b.name}?`, a: verdict },
     { q: `What is the temperature in ${a.name} vs ${b.name}?`, a: `${a.name}: ${round(ba.temperature)}°C. ${b.name}: ${round(bb.temperature)}°C.` },
   ];
-  const ld = jsonLdScript([faqLd(faqs)]);
+  const ld = jsonLdScript([
+    trailLd([{ name: "Home", url: "/" }, { name: `${a.name} vs ${b.name}`, url: `/compare/${slug}` }]),
+    faqLd(faqs),
+  ]);
 
   const head = (city: City, score: number, isWinner: boolean) => (
     <div className={`flex-1 rounded-2xl p-4 text-center ${isWinner ? "ring-1 ring-white/20" : ""}`} style={{ background: isWinner ? `${scoreColorOf(score)}14` : undefined }}>

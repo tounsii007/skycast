@@ -7,6 +7,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { compass } from "@/lib/units";
 import { SITE_URL } from "@/lib/site";
 import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 
 export const revalidate = 1800;
@@ -138,6 +139,7 @@ export default async function EventWeatherPage({ params }: Props) {
       {((multi && hosts.length === 0) || (!multi && !single)) && (
         <p className="text-sm text-ink-dim">Live weather is temporarily unavailable. Please refresh in a moment.</p>
       )}
+      <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} />
     <FaqList faqs={faqs} />
     </div>
   );

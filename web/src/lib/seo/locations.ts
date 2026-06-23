@@ -408,10 +408,22 @@ export function allCountries(): Array<{ slug: string; name: string }> {
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** Every DISTINCT canonical city path (deduped by slug) — drives the sitemap. */
+/** Every DISTINCT canonical city path (deduped by slug). */
 export function allCityPaths(): string[] {
   build();
   return [...bySlug!.keys()].map((key) => `/weather/${key}`);
+}
+
+/** Distinct city paths whose canonical place has population ≥ 1 — i.e. the INDEXABLE
+ *  cities (the /weather page noindexes pop=0 placeholder entries via seoRobots(pop,1)).
+ *  Drives the sitemap, so it never submits a URL that carries meta-robots noindex. */
+export function indexableCityPaths(): string[] {
+  build();
+  const out: string[] = [];
+  for (const [key, arr] of bySlug!) {
+    if (arr.reduce((m, c) => Math.max(m, c.pop), 0) >= 1) out.push(`/weather/${key}`);
+  }
+  return out;
 }
 
 /** Number of distinct city pages (for sitemap chunking). */

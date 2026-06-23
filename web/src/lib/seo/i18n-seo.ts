@@ -23,6 +23,18 @@ export const BCP47: Record<PageLang, string> = {
   nl: "nl-NL",
 };
 
+// OpenGraph's og:locale spec uses the UNDERSCORE form (language_TERRITORY), NOT the
+// hyphenated BCP-47 tag that <html lang>/Intl/hreflang use. Keep them separate.
+export const OG_LOCALE: Record<PageLang, string> = {
+  en: "en_US",
+  de: "de_DE",
+  es: "es_ES",
+  fr: "fr_FR",
+  it: "it_IT",
+  pt: "pt_PT",
+  nl: "nl_NL",
+};
+
 export interface SummaryParts {
   city: string;
   country: string;
@@ -292,11 +304,11 @@ export function seoDict(lang: PageLang): SeoDict {
 /** hreflang alternates for a city weather page across every supported language
  *  (+ x-default → the un-prefixed English URL). For generateMetadata's
  *  alternates.languages. */
-/** og:locale:alternate set — the BCP-47 tags of the OTHER languages in the cluster
- *  (en + the SEO langs, minus the current one), for openGraph.alternateLocale. */
+/** og:locale:alternate set — the OG underscore-form locales of the OTHER languages in
+ *  the cluster (en + the SEO langs, minus the current one), for openGraph.alternateLocale. */
 export function altLocales(lang: PageLang): string[] {
   const all: PageLang[] = ["en", ...SEO_LANGS];
-  return all.filter((l) => l !== lang).map((l) => BCP47[l]);
+  return all.filter((l) => l !== lang).map((l) => OG_LOCALE[l]);
 }
 
 export function pathHreflang(pathEn: string, siteUrl: string): Record<string, string> {

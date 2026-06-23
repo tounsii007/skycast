@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { allCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths, topWorldCities, topCityPaths, citySlug } from "@/lib/seo/locations";
+import { indexableCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths, topWorldCities, topCityPaths, citySlug } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
 import { EVENT_SLUGS } from "@/lib/seo/events";
@@ -50,7 +50,7 @@ function localizableSet(): Set<string> {
 }
 function seoPaths(): string[] {
   if (cachedPaths) return cachedPaths;
-  const cities = allCityPaths(); // /weather/<country>/<city>
+  const cities = indexableCityPaths(); // /weather/<country>/<city>, pop≥1 only (pop=0 is noindex)
   const out: string[] = [...cities];
   for (const p of shadowedCityPaths()) out.push(p); // region-qualified same-name twins
   for (const p of allRegionPaths()) out.push(p); // /weather/<country>/<region> hubs
