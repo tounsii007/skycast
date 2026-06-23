@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.7
+- More consistent states: the AI copilot error and the Explore "no results"
+  empty state now use the modern animated ErrorRetry (search-off icon for the
+  empty case; retry for the copilot error).
+
 ## 1.4.6
 - Consistent empty/error states: Pro, Long-range and Outlook now use the modern
   animated ErrorRetry (with retry where a provider is available) instead of bare

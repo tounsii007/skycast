@@ -244,7 +244,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                             children: const [Skeleton(height: 120), SizedBox(height: 14), Skeleton(height: 120), SizedBox(height: 14), Skeleton(height: 120)],
                           )
                         : _ranked.isEmpty
-                            ? Center(child: Text(context.l10n.t('exp.noResults'), style: TextStyle(color: AppColors.inkDim)))
+                            ? ErrorRetry(message: context.l10n.t('exp.noResults'), icon: Icons.search_off_rounded)
                             : RefreshIndicator(
                                 color: AppColors.primary,
                                 backgroundColor: AppColors.surface,

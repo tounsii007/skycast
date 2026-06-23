@@ -7,6 +7,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/copilot_backend.dart';
@@ -168,7 +169,11 @@ class _AiScreenState extends ConsumerState<AiScreen> {
         bottom: false,
         child: forecastAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => Center(child: Text(context.l10n.t('lbl.copilotUnavailable'), style: TextStyle(color: AppColors.inkDim))),
+          error: (_, _) => ErrorRetry(
+            message: context.l10n.t('lbl.copilotUnavailable'),
+            icon: Icons.smart_toy_outlined,
+            onRetry: () => ref.invalidate(forecastProvider),
+          ),
           data: (f) {
             final ctx = CopilotContext(place: place, forecast: f, air: air, units: units, lang: Localizations.localeOf(context).languageCode);
             if (!_greeted) {
