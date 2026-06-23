@@ -151,7 +151,10 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     if (s != null && s >= 0 && s < _basemaps.length) _style = s;
     final o = prefs.getInt('skycast.map.overlay');
     if (o != null && o >= 0 && o < MapOverlay.values.length) _overlay = MapOverlay.values[o];
-    _loadRadar();
+    // Lazy: only fetch RainViewer when the active overlay actually needs it
+    // (precip radar / clouds satellite) — saves a network round-trip + timer
+    // for users who open the map on temp/wind/none.
+    if (_overlay == MapOverlay.precip || _overlay == MapOverlay.clouds) _loadRadar();
   }
 
   Future<void> _loadRadar() async {
@@ -185,6 +188,8 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     } else {
       setState(() => _field = null);
     }
+    // Fetch RainViewer on first switch to a layer that needs it.
+    if ((o == MapOverlay.precip || o == MapOverlay.clouds) && _rv == null) _loadRadar();
     _manageTimer();
   }
 
@@ -394,7 +399,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                 // Ambient weather animation — only in the calm "none" overlay, so
                 // it never competes with radar / satellite / field overlays.
                 if (_overlay == MapOverlay.none && fc != null)
-                  MapWeatherFx(kind: weatherKind(fc.current.weatherCode), isDay: fc.current.isDay),
+                  RepaintBoundary(child: MapWeatherFx(kind: weatherKind(fc.current.weatherCode), isDay: fc.current.isDay)),
                 MarkerLayer(markers: showCountries ? _countryMarkers(units) : _cityMarkers(units)),
               ],
             ),
