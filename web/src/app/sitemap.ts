@@ -59,6 +59,8 @@ function seoPaths(): string[] {
   // Global activity rankings.
   for (const a of ["hiking", "running", "cycling", "camping", "grilling"]) out.push(`/best-weather-for-${a}`);
   for (const ev of EVENT_SLUGS) out.push(`/event-weather/${ev}`); // curated events
+  for (const m of ["rain", "wind", "clouds", "temperature", "lightning"]) out.push(`/maps/${m}`); // weather maps
+  for (const t of ["weather", "heatwave-europe", "storm-germany"]) out.push(`/news/${t}`); // weather news
   for (const s of skiSlugs()) out.push(`/ski/${s}`); // ski resorts
   for (const s of beachSlugs()) out.push(`/beach/${s}`); // beaches
   // Climate + best-time pages are ERA5-backed (rate-limited), so only the top
