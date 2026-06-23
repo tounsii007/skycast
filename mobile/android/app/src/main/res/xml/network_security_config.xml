@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All production upstreams (Open-Meteo, CARTO, Esri, NASA GIBS, RainViewer,
+     BigDataCloud, the SKYCAST backend) are HTTPS. Cleartext is blocked app-wide
+     and allowed ONLY for local dev hosts, so a release can never silently talk
+     cleartext HTTP. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

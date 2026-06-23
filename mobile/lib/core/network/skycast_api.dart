@@ -1,5 +1,14 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'dio_client.dart';
+import '../utils/log.dart';
 import '../../features/weather/domain/entities/weather_entities.dart';
+
+/// True when a release build would talk cleartext HTTP to the backend — a
+/// misconfiguration. Set SKYCAST_API to an https:// URL for production
+/// (cleartext is also blocked by the Android network-security config except for
+/// local dev hosts). Pure + unit-tested.
+bool cleartextBaseInRelease(String base, {required bool release}) =>
+    release && base.startsWith('http://');
 
 /// Client for the shared SKYCAST Spring Boot backend (the same API the web app
 /// uses). Every call is best-effort: on any failure the repository falls back to
@@ -11,7 +20,13 @@ class SkycastApi {
   );
 
   final DioClient client;
-  SkycastApi(this.client);
+  SkycastApi(this.client) {
+    if (!_warned && cleartextBaseInRelease(base, release: kReleaseMode)) {
+      _warned = true;
+      logError('SkycastApi', 'release build pointed at a cleartext base ($base) — set SKYCAST_API to an https:// URL');
+    }
+  }
+  static bool _warned = false;
 
   /// Aggregated forecast from the backend (Open-Meteo + MET Norway consensus),
   /// or null if the backend is unreachable.
