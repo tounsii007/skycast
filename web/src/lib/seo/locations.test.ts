@@ -93,3 +93,38 @@ describe("seo/locations worldwide village coverage (GeoNames cities500)", () => 
     expect(resolveCityLoose(["colbe"])?.city.name).toBe("Cölbe");
   });
 });
+
+describe("seo/locations region disambiguation + exonyms", () => {
+  it("disambiguates same-name cities by region (Friedberg Hesse vs Bavaria)", () => {
+    const h = resolveCityPath(["germany", "hesse", "friedberg"]);
+    const b = resolveCityPath(["germany", "bavaria", "friedberg"]);
+    expect(h?.city.region).toBe("hesse");
+    expect(b?.city.region).toBe("bavaria");
+    expect(h?.city.lat).not.toBe(b?.city.lat); // genuinely two different towns
+    // bare /germany/friedberg → the most-populous (Bavaria, ~30k)
+    expect(resolveCityPath(["germany", "friedberg"])?.city.region).toBe("bavaria");
+  });
+
+  it("gives the shadowed same-name city a region-qualified canonical path", () => {
+    const h = resolveCityPath(["germany", "hesse", "friedberg"])!;
+    const b = resolveCityPath(["germany", "bavaria", "friedberg"])!;
+    expect(cityPath(b.city)).toBe("/weather/germany/friedberg"); // most-populous keeps clean URL
+    expect(cityPath(h.city)).toBe("/weather/germany/hesse/friedberg"); // shadowed → region-qualified
+  });
+
+  it("resolves cities by exonym / alternate-language name", () => {
+    expect(resolveCityPath(["france", "nizza"])?.city.name).toBe("Nice"); // German exonym
+    expect(resolveCityPath(["france", "niza"])?.city.name).toBe("Nice"); // Spanish exonym
+    expect(resolveCityPath(["germany", "cologne"])?.city.name).toBe("Köln");
+    expect(resolveCityPath(["austria", "wien"])?.city.name).toBe("Vienna"); // local name → English canonical
+    expect(resolveCityPath(["germany", "munchen"])?.city.name).toBe("Munich");
+  });
+
+  it("resolves a bare exonym slug when no real city has that exact name", () => {
+    // No city is literally named "Nizza", so the bare slug falls through to the
+    // exonym table → Nice. (A bare "cologne" instead matches the real US town of
+    // that name — exact-name cities rightly win over exonyms for bare slugs; the
+    // German city stays reachable via the country-scoped /germany/cologne.)
+    expect(resolveCityLoose(["nizza"])?.city.name).toBe("Nice");
+  });
+});

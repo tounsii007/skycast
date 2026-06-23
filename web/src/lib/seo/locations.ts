@@ -10,6 +10,7 @@
 // On a name collision within a country the most-populous place wins.
 import { type City } from "@/lib/world-cities";
 import { WORLD_PLACES as WORLD_CITIES } from "@/lib/seo/world-places";
+import { PLACE_ALIASES } from "@/lib/seo/world-place-aliases";
 
 const enRegion: Intl.DisplayNames | null = (() => {
   try {
@@ -58,6 +59,10 @@ const COUNTRY_ALIASES: Record<string, string> = {
 let bySlug: Map<string, City[]> | null = null;
 let byCitySlug: Map<string, City[]> | null = null;
 let countryBySlug: Map<string, string> | null = null;
+// Exonyms: `${countrySlug}/${aliasSlug}` → canonical citySlug (e.g. germany/cologne
+// → koln); and a bare aliasSlug → most-populous {countrySlug, citySlug} worldwide.
+let aliasBySlug: Map<string, string> | null = null;
+let cityAlias: Map<string, { cs: string; citySlug: string }> | null = null;
 function build(): void {
   if (bySlug) return;
   bySlug = new Map();
@@ -76,6 +81,19 @@ function build(): void {
     else byCitySlug.set(cit, [c]);
   }
   for (const [alias, cc] of Object.entries(COUNTRY_ALIASES)) countryBySlug.set(alias, cc);
+
+  aliasBySlug = new Map();
+  cityAlias = new Map();
+  const bestPop = new Map<string, number>(); // aliasSlug → best pop seen
+  for (const [aSlug, cs, citS] of PLACE_ALIASES) {
+    aliasBySlug.set(`${cs}/${aSlug}`, citS);
+    const canon = bySlug.get(`${cs}/${citS}`);
+    const pop = canon && canon.length ? canon.reduce((a, b) => Math.max(a, b.pop), 0) : 0;
+    if (pop > (bestPop.get(aSlug) ?? -1)) {
+      bestPop.set(aSlug, pop);
+      cityAlias.set(aSlug, { cs, citySlug: citS });
+    }
+  }
 }
 
 export interface ResolvedCity {
@@ -86,8 +104,11 @@ export interface ResolvedCity {
   region?: string;
 }
 
-/** Resolve a /weather/<…> path's segments to a city (most populous on a name
- *  collision), or null if it doesn't match. Accepts 2 or 3 segments. */
+/** Resolve a /weather/<…> path's segments to a city. Accepts 2 segments
+ *  (country/city) or 3 (country/region/city). On a same-name collision the region
+ *  segment disambiguates (germany/hesse/friedberg vs germany/bavaria/friedberg);
+ *  with no region, the most-populous wins. A 2-level slug that doesn't match a
+ *  canonical name falls back to the exonym table (france/nizza → Nice). */
 export function resolveCityPath(segments: string[]): ResolvedCity | null {
   build();
   if (segments.length < 2 || segments.length > 3) return null;
@@ -96,23 +117,47 @@ export function resolveCityPath(segments: string[]): ResolvedCity | null {
   const cc = countryBySlug!.get(segments[0]);
   if (!cc) return null;
   const cSlug = countrySlug(cc);
-  const matches = bySlug!.get(`${cSlug}/${citS}`);
+  let matches = bySlug!.get(`${cSlug}/${citS}`);
+  if (!matches || matches.length === 0) {
+    const canon = aliasBySlug!.get(`${cSlug}/${citS}`); // exonym → canonical slug
+    if (canon) matches = bySlug!.get(`${cSlug}/${canon}`);
+  }
   if (!matches || matches.length === 0) return null;
-  const city = matches.reduce((a, b) => (b.pop > a.pop ? b : a));
+  // Prefer candidates in the requested region; fall back to all if none match.
+  let pool = matches;
+  if (region) {
+    const inRegion = matches.filter((m) => m.region === region);
+    if (inRegion.length) pool = inRegion;
+  }
+  const city = pool.reduce((a, b) => (b.pop > a.pop ? b : a));
   return { city, countrySlug: cSlug, citySlug: citS, region };
 }
 
-/** Canonical 2-level path for a city. */
+/** Canonical path for a city. The most-populous city of a name in its country gets
+ *  the clean 2-level URL; a shadowed same-name city (e.g. the smaller Friedberg)
+ *  gets a region-qualified 3-level URL so it has a distinct, stable canonical. */
 export function cityPath(c: City): string {
-  return `/weather/${countrySlug(c.countryCode)}/${citySlug(c)}`;
+  build();
+  const cs = countrySlug(c.countryCode);
+  const slug = citySlug(c);
+  const matches = bySlug!.get(`${cs}/${slug}`);
+  const top = matches && matches.length ? matches.reduce((a, b) => (b.pop > a.pop ? b : a)) : null;
+  if (top && c.region && (top.lat !== c.lat || top.lon !== c.lon)) {
+    return `/weather/${cs}/${c.region}/${slug}`;
+  }
+  return `/weather/${cs}/${slug}`;
 }
 
-/** Resolve an AQI/pollen slug: a BARE city slug (→ most populous city of that name
- *  worldwide) OR the canonical country/city form. */
+/** Resolve an AQI/pollen/compare slug: a BARE city slug (→ most populous city of
+ *  that name worldwide, or its exonym) OR the canonical country/city form. */
 export function resolveCityLoose(segments: string[]): ResolvedCity | null {
   build();
   if (segments.length === 1) {
-    const matches = byCitySlug!.get(segments[0]);
+    let matches = byCitySlug!.get(segments[0]);
+    if (!matches || matches.length === 0) {
+      const a = cityAlias!.get(segments[0]); // bare exonym (nizza → Nice)
+      if (a) matches = bySlug!.get(`${a.cs}/${a.citySlug}`);
+    }
     if (!matches || matches.length === 0) return null;
     const city = matches.reduce((a, b) => (b.pop > a.pop ? b : a));
     return { city, countrySlug: countrySlug(city.countryCode), citySlug: segments[0] };
