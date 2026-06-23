@@ -187,7 +187,22 @@ final unitsProvider = NotifierProvider<UnitsNotifier, UnitSystem>(UnitsNotifier.
 /// never triggers a redundant refetch.
 final forecastProvider = FutureProvider<Forecast>((ref) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
-  return ref.watch(weatherRepositoryProvider).getForecast(lat, lon);
+  final prefs = ref.read(sharedPreferencesProvider);
+  final key = 'skycast.cache.forecast.${lat.toStringAsFixed(2)},${lon.toStringAsFixed(2)}';
+  try {
+    final f = await ref.watch(weatherRepositoryProvider).getForecast(lat, lon);
+    // Persist the last good forecast so the place can still render offline.
+    prefs.setString(key, jsonEncode(f.toJson()));
+    return f;
+  } catch (e) {
+    final cached = prefs.getString(key);
+    if (cached != null) {
+      try {
+        return Forecast.fromJson(jsonDecode(cached) as Map<String, dynamic>);
+      } catch (_) {/* corrupt cache — fall through to rethrow */}
+    }
+    rethrow;
+  }
 });
 
 final airQualityProvider = FutureProvider<AirQuality>((ref) async {

@@ -89,6 +89,40 @@ class CurrentWeather {
     required this.uvIndex,
     required this.visibility,
   });
+
+  Map<String, dynamic> toJson() => {
+        'time': time.toIso8601String(),
+        'temperature': temperature,
+        'apparentTemperature': apparentTemperature,
+        'weatherCode': weatherCode,
+        'isDay': isDay,
+        'windSpeed': windSpeed,
+        'windDirection': windDirection,
+        'windGusts': windGusts,
+        'humidity': humidity,
+        'pressure': pressure,
+        'precipitation': precipitation,
+        'cloudCover': cloudCover,
+        'uvIndex': uvIndex,
+        'visibility': visibility,
+      };
+
+  factory CurrentWeather.fromJson(Map<String, dynamic> j) => CurrentWeather(
+        time: DateTime.parse(j['time'] as String),
+        temperature: (j['temperature'] as num).toDouble(),
+        apparentTemperature: (j['apparentTemperature'] as num).toDouble(),
+        weatherCode: j['weatherCode'] as int,
+        isDay: j['isDay'] as bool,
+        windSpeed: (j['windSpeed'] as num).toDouble(),
+        windDirection: (j['windDirection'] as num).toDouble(),
+        windGusts: (j['windGusts'] as num).toDouble(),
+        humidity: j['humidity'] as int,
+        pressure: (j['pressure'] as num).toDouble(),
+        precipitation: (j['precipitation'] as num).toDouble(),
+        cloudCover: j['cloudCover'] as int,
+        uvIndex: (j['uvIndex'] as num).toDouble(),
+        visibility: (j['visibility'] as num).toDouble(),
+      );
 }
 
 class HourPoint {
@@ -100,6 +134,24 @@ class HourPoint {
   final double windSpeed;
   const HourPoint(this.time, this.temperature, this.weatherCode,
       this.precipitationProbability, this.isDay, this.windSpeed);
+
+  Map<String, dynamic> toJson() => {
+        'time': time.toIso8601String(),
+        'temperature': temperature,
+        'weatherCode': weatherCode,
+        'precipitationProbability': precipitationProbability,
+        'isDay': isDay,
+        'windSpeed': windSpeed,
+      };
+
+  factory HourPoint.fromJson(Map<String, dynamic> j) => HourPoint(
+        DateTime.parse(j['time'] as String),
+        (j['temperature'] as num).toDouble(),
+        j['weatherCode'] as int,
+        j['precipitationProbability'] as int,
+        j['isDay'] as bool,
+        (j['windSpeed'] as num).toDouble(),
+      );
 }
 
 class DayPoint {
@@ -125,6 +177,32 @@ class DayPoint {
     required this.uvIndexMax,
     required this.windSpeedMax,
   });
+
+  Map<String, dynamic> toJson() => {
+        'date': date.toIso8601String(),
+        'weatherCode': weatherCode,
+        'tempMax': tempMax,
+        'tempMin': tempMin,
+        'precipitationProbability': precipitationProbability,
+        'precipitationSum': precipitationSum,
+        'sunrise': sunrise.toIso8601String(),
+        'sunset': sunset.toIso8601String(),
+        'uvIndexMax': uvIndexMax,
+        'windSpeedMax': windSpeedMax,
+      };
+
+  factory DayPoint.fromJson(Map<String, dynamic> j) => DayPoint(
+        date: DateTime.parse(j['date'] as String),
+        weatherCode: j['weatherCode'] as int,
+        tempMax: (j['tempMax'] as num).toDouble(),
+        tempMin: (j['tempMin'] as num).toDouble(),
+        precipitationProbability: j['precipitationProbability'] as int,
+        precipitationSum: (j['precipitationSum'] as num).toDouble(),
+        sunrise: DateTime.parse(j['sunrise'] as String),
+        sunset: DateTime.parse(j['sunset'] as String),
+        uvIndexMax: (j['uvIndexMax'] as num).toDouble(),
+        windSpeedMax: (j['windSpeedMax'] as num).toDouble(),
+      );
 }
 
 class Forecast {
@@ -142,6 +220,24 @@ class Forecast {
     required this.hourly,
     required this.daily,
   });
+
+  Map<String, dynamic> toJson() => {
+        'latitude': latitude,
+        'longitude': longitude,
+        'timezone': timezone,
+        'current': current.toJson(),
+        'hourly': [for (final h in hourly) h.toJson()],
+        'daily': [for (final d in daily) d.toJson()],
+      };
+
+  factory Forecast.fromJson(Map<String, dynamic> j) => Forecast(
+        latitude: (j['latitude'] as num).toDouble(),
+        longitude: (j['longitude'] as num).toDouble(),
+        timezone: j['timezone'] as String,
+        current: CurrentWeather.fromJson(j['current'] as Map<String, dynamic>),
+        hourly: [for (final h in (j['hourly'] as List)) HourPoint.fromJson(h as Map<String, dynamic>)],
+        daily: [for (final d in (j['daily'] as List)) DayPoint.fromJson(d as Map<String, dynamic>)],
+      );
 }
 
 class AirQuality {
