@@ -182,23 +182,38 @@ class UnitsNotifier extends Notifier<UnitSystem> {
 
 final unitsProvider = NotifierProvider<UnitsNotifier, UnitSystem>(UnitsNotifier.new);
 
+/// Whether the last forecast load was served from the offline cache (true) or
+/// fresh from the network (false). Drives the "showing saved data" banner.
+class OfflineNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+  void set(bool v) {
+    if (state != v) state = v;
+  }
+}
+
+final offlineProvider = NotifierProvider<OfflineNotifier, bool>(OfflineNotifier.new);
+
 /// Live forecast for the selected place. Watches only the coordinates so a
 /// language-only re-localization of the place (same spot, translated text)
-/// never triggers a redundant refetch.
+/// never triggers a redundant refetch. Caches the last good result and falls
+/// back to it offline, flagging [offlineProvider] so the UI can say so.
 final forecastProvider = FutureProvider<Forecast>((ref) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
   final prefs = ref.read(sharedPreferencesProvider);
   final key = 'skycast.cache.forecast.${lat.toStringAsFixed(2)},${lon.toStringAsFixed(2)}';
   try {
     final f = await ref.watch(weatherRepositoryProvider).getForecast(lat, lon);
-    // Persist the last good forecast so the place can still render offline.
     prefs.setString(key, jsonEncode(f.toJson()));
+    ref.read(offlineProvider.notifier).set(false);
     return f;
   } catch (e) {
     final cached = prefs.getString(key);
     if (cached != null) {
       try {
-        return Forecast.fromJson(jsonDecode(cached) as Map<String, dynamic>);
+        final f = Forecast.fromJson(jsonDecode(cached) as Map<String, dynamic>);
+        ref.read(offlineProvider.notifier).set(true);
+        return f;
       } catch (_) {/* corrupt cache — fall through to rethrow */}
     }
     rethrow;
@@ -207,5 +222,19 @@ final forecastProvider = FutureProvider<Forecast>((ref) async {
 
 final airQualityProvider = FutureProvider<AirQuality>((ref) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
-  return ref.watch(weatherRepositoryProvider).getAirQuality(lat, lon);
+  final prefs = ref.read(sharedPreferencesProvider);
+  final key = 'skycast.cache.aqi.${lat.toStringAsFixed(2)},${lon.toStringAsFixed(2)}';
+  try {
+    final a = await ref.watch(weatherRepositoryProvider).getAirQuality(lat, lon);
+    prefs.setString(key, jsonEncode(a.toJson()));
+    return a;
+  } catch (e) {
+    final cached = prefs.getString(key);
+    if (cached != null) {
+      try {
+        return AirQuality.fromJson(jsonDecode(cached) as Map<String, dynamic>);
+      } catch (_) {/* corrupt cache — fall through to rethrow */}
+    }
+    rethrow;
+  }
 });

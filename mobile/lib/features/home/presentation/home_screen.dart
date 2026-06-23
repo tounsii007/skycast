@@ -28,6 +28,7 @@ class HomeScreen extends ConsumerWidget {
     final units = ref.watch(unitsProvider);
     final forecastAsync = ref.watch(forecastProvider);
     final airAsync = ref.watch(airQualityProvider);
+    final offline = ref.watch(offlineProvider);
 
     final kind = forecastAsync.maybeWhen(
       data: (f) => weatherKind(f.current.weatherCode),
@@ -64,6 +65,10 @@ class HomeScreen extends ConsumerWidget {
                       child: ListView(
                         padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
                         children: [
+                          if (offline) ...[
+                            const _OfflineBanner(),
+                            const SizedBox(height: 14),
+                          ],
                           CurrentHero(forecast: f, place: place, units: units),
                           const SizedBox(height: 14),
                           HourlyStrip(forecast: f, units: units),
@@ -203,6 +208,29 @@ class _Favorites extends ConsumerWidget {
       ],
     );
   }
+}
+
+class _OfflineBanner extends StatelessWidget {
+  const _OfflineBanner();
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: AppColors.warning.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.warning.withValues(alpha: 0.4)),
+        ),
+        child: Row(children: [
+          const Icon(Icons.cloud_off_rounded, size: 16, color: AppColors.warning),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              context.l10n.t('lbl.offlineCached'),
+              style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.warning),
+            ),
+          ),
+        ]),
+      );
 }
 
 class _Loading extends StatelessWidget {

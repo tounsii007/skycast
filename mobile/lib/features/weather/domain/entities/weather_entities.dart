@@ -259,6 +259,30 @@ class AirQuality {
     required this.co,
     required this.pollen,
   });
+
+  Map<String, dynamic> toJson() => {
+        'aqi': aqi,
+        'pm25': pm25,
+        'pm10': pm10,
+        'ozone': ozone,
+        'no2': no2,
+        'so2': so2,
+        'co': co,
+        'pollen': pollen,
+      };
+
+  factory AirQuality.fromJson(Map<String, dynamic> j) => AirQuality(
+        aqi: (j['aqi'] as num).toDouble(),
+        pm25: (j['pm25'] as num).toDouble(),
+        pm10: (j['pm10'] as num).toDouble(),
+        ozone: (j['ozone'] as num).toDouble(),
+        no2: (j['no2'] as num).toDouble(),
+        so2: (j['so2'] as num).toDouble(),
+        co: (j['co'] as num).toDouble(),
+        pollen: {
+          for (final e in (j['pollen'] as Map).entries) e.key as String: (e.value as num).toDouble(),
+        },
+      );
 }
 
 class CurrentBrief {
