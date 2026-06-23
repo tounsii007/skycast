@@ -10,6 +10,7 @@ import '../../../core/utils/flag.dart';
 import '../../../core/utils/log.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
@@ -192,7 +193,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
           bottom: false,
           child: tdAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => Center(child: Text(context.l10n.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
+            error: (e, st) {
+              logError('explore', e, st);
+              return ErrorRetry(onRetry: () => ref.invalidate(travelDataProvider));
+            },
             data: (td) {
               final key = _selKey(place);
               if (key != _lastKey) {

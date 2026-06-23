@@ -14,6 +14,7 @@ import '../../../core/utils/flag.dart';
 import '../../../core/utils/log.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/map_weather_fx.dart';
 import '../../../core/widgets/weather_glyph.dart';
 import '../../weather/domain/entities/weather_entities.dart';
@@ -340,7 +341,10 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
       backgroundColor: AppColors.background,
       body: citiesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
+        error: (e, st) {
+          logError('cities', e, st);
+          return ErrorRetry(onRetry: () => ref.invalidate(worldCitiesProvider));
+        },
         data: (_) => Stack(
           children: [
             FlutterMap(

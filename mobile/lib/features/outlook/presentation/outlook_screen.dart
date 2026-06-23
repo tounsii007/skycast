@@ -6,8 +6,10 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/flag.dart';
+import '../../../core/utils/log.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -183,7 +185,10 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
         isDay: true,
         child: citiesAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
+          error: (e, st) {
+            logError('outlook', e, st);
+            return ErrorRetry(onRetry: () => ref.invalidate(worldCitiesProvider));
+          },
           data: (all) {
             if (outlines == null) return const Center(child: CircularProgressIndicator());
             if (_cc.isEmpty) {
