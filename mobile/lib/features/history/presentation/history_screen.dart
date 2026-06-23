@@ -8,6 +8,7 @@ import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/history_data.dart';
@@ -47,7 +48,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
         isDay: fc?.current.isDay ?? true,
         child: async.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonList(),
           error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
           data: (h) {
             if (h.days.isEmpty) {

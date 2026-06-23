@@ -6,6 +6,7 @@ import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/arc_gauge.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../ai/domain/copilot_engine.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -33,7 +34,7 @@ class AirQualityScreen extends ConsumerWidget {
         kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
         isDay: forecast?.current.isDay ?? true,
         child: airAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SkeletonList(),
         error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
         data: (air) {
           final band = aqiBand(air.aqi);

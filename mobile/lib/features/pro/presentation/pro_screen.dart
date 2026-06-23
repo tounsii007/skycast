@@ -9,6 +9,7 @@ import '../../../core/widgets/arc_gauge.dart';
 import '../../../core/widgets/card_edge.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/pro_data.dart';
@@ -35,7 +36,7 @@ class ProScreen extends ConsumerWidget {
         kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
         isDay: fc?.current.isDay ?? true,
         child: dataAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonList(),
           error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
           data: (d) {
             if (d.hourly.isEmpty) {
