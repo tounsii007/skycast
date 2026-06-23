@@ -7,21 +7,38 @@
 
 import type { ErrorResponse } from "@/lib/api-types";
 
-// Upstream Open-Meteo + reverse-geocode origins. These appear ONLY here and in
-// the other server-side route files — never in client code.
-export const OM = {
-  forecast: "https://api.open-meteo.com/v1/forecast",
-  geocode: "https://geocoding-api.open-meteo.com/v1/search",
-  air: "https://air-quality-api.open-meteo.com/v1/air-quality",
-  marine: "https://marine-api.open-meteo.com/v1/marine",
-  // ERA5 reanalysis archive (1940→, ~5-day latency) for the /climate view.
-  archive: "https://archive-api.open-meteo.com/v1/archive",
-  // Ensemble forecast (icon_seamless, ~35 days of members) for the /longrange
-  // confidence cone. NOTE: ensemble-api has NO customer-* host, so a commercial
-  // OPEN_METEO_API_KEY does NOT lift its free-tier limit (applyOpenMeteoKey
-  // leaves it untouched) — verify sparingly.
-  ensemble: "https://ensemble-api.open-meteo.com/v1/ensemble",
-} as const;
+// Upstream Open-Meteo origins. These appear ONLY here and in the other server-side
+// route files — never in client code.
+//
+// When SKYCAST_BACKEND_ORIGIN is set, ALL Open-Meteo access is routed through the
+// Java backend's keyless passthrough (/api/v1/om/*) so the web server never calls a
+// weather provider directly — the backend owns provider access, pooling, retries and
+// any commercial key. Unset ⇒ the Next server proxies Open-Meteo itself (the default
+// build, which contacts no backend). One switch flips every weather route, because
+// every route builds its upstream URL from this object.
+const BACKEND = (process.env.SKYCAST_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
+export const OM = BACKEND
+  ? {
+      forecast: `${BACKEND}/api/v1/om/forecast`,
+      geocode: `${BACKEND}/api/v1/om/geocoding`,
+      air: `${BACKEND}/api/v1/om/air-quality`,
+      marine: `${BACKEND}/api/v1/om/marine`,
+      archive: `${BACKEND}/api/v1/om/archive`,
+      ensemble: `${BACKEND}/api/v1/om/ensemble`,
+    }
+  : {
+      forecast: "https://api.open-meteo.com/v1/forecast",
+      geocode: "https://geocoding-api.open-meteo.com/v1/search",
+      air: "https://air-quality-api.open-meteo.com/v1/air-quality",
+      // ERA5 reanalysis archive (1940→, ~5-day latency) for the /climate view.
+      archive: "https://archive-api.open-meteo.com/v1/archive",
+      marine: "https://marine-api.open-meteo.com/v1/marine",
+      // Ensemble forecast (icon_seamless, ~35 days of members) for the /longrange
+      // confidence cone. NOTE: ensemble-api has NO customer-* host, so a commercial
+      // OPEN_METEO_API_KEY does NOT lift its free-tier limit (applyOpenMeteoKey
+      // leaves it untouched) — verify sparingly.
+      ensemble: "https://ensemble-api.open-meteo.com/v1/ensemble",
+    };
 
 export const REVGEO = "https://api.bigdatacloud.net/data/reverse-geocode-client";
 export const RADAR = "https://api.rainviewer.com/public/weather-maps.json";
