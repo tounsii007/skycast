@@ -100,6 +100,23 @@ class _GaugePainter extends CustomPainter {
         transform: const GradientRotation(_start),
       ).createShader(rect);
     canvas.drawArc(rect, _start, _sweep * frac, false, arc);
+
+    // Glowing dot at the arc's leading tip — a modern progress accent.
+    if (frac > 0.02) {
+      final ang = _start + _sweep * frac;
+      final tip = Offset(
+        rect.center.dx + rect.width / 2 * math.cos(ang),
+        rect.center.dy + rect.height / 2 * math.sin(ang),
+      );
+      canvas.drawCircle(
+        tip,
+        thickness * 0.9,
+        Paint()
+          ..color = color.withValues(alpha: 0.35)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+      );
+      canvas.drawCircle(tip, thickness * 0.34, Paint()..color = color);
+    }
   }
 
   @override

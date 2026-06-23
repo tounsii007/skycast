@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.7
+- Modernization: the ArcGauge (AQI/UV, Pro fire/fog) now has a glowing dot at
+  its arc's leading tip — a modern progress accent.
+
 ## 1.3.6
 - Modernization: app-wide tooltips are now glass-tinted, rounded and themed
   (per light/dark palette) instead of the default black box. Charts got a
