@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.6
+- Modernization: app-wide tooltips are now glass-tinted, rounded and themed
+  (per light/dark palette) instead of the default black box. Charts got a
+  gradient line stroke (Sparkline) and vertical-gradient bars (BarSeries), and
+  both animated chart painters are now isolated in RepaintBoundary layers.
+
 ## 1.3.5
 - Maintainability: the seven byte-identical secondary-screen app bars are now a
   single `SkyAppBar` widget (one source of truth for the back button + title);

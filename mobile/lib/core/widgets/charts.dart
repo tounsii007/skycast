@@ -194,6 +194,7 @@ class _SparklineState extends State<Sparkline>
           ),
         ]);
       }
+      chart = RepaintBoundary(child: chart);
       if (!widget.interactive) {
         return SizedBox(width: width, height: widget.height, child: chart);
       }
@@ -315,7 +316,11 @@ class _SparkPainter extends CustomPainter {
         ..strokeWidth = strokeWidth
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
-        ..color = color,
+        ..shader = LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: [color.withValues(alpha: 0.6), color],
+        ).createShader(Offset.zero & size),
     );
 
     if (dot) {
@@ -583,7 +588,8 @@ class _BarSeriesState extends State<BarSeries>
             SizedBox(
               height: widget.height,
               width: width,
-              child: AnimatedBuilder(
+              child: RepaintBoundary(
+                child: AnimatedBuilder(
                 animation: _grow,
                 builder: (_, _) => CustomPaint(
                   painter: _BarPainter(
@@ -597,6 +603,7 @@ class _BarSeriesState extends State<BarSeries>
                     format: widget.formatValue,
                   ),
                 ),
+              ),
               ),
             ),
             if (showTicks)
@@ -654,7 +661,18 @@ class _BarPainter extends CustomPainter {
         topLeft: const Radius.circular(2),
         topRight: const Radius.circular(2),
       );
-      canvas.drawRRect(rect, Paint()..color = c.withValues(alpha: faded ? 0.55 : 1));
+      canvas.drawRRect(
+        rect,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              c.withValues(alpha: faded ? 0.6 : 1),
+              c.withValues(alpha: faded ? 0.3 : 0.6),
+            ],
+          ).createShader(rect.outerRect),
+      );
     }
     if (hover != null && hover! < n) {
       final x = hover! * (barW + gap);

@@ -42,6 +42,21 @@ abstract class AppTheme {
         trackHeight: 3,
         overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
       ),
+      // Modern, glass-tinted, rounded tooltips app-wide (back buttons, favourite
+      // star, chart hints, …) — themed per palette instead of the default black box.
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: (isDark ? p.surfaceHi : p.surface).withValues(alpha: 0.97),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: p.borderStrong),
+          boxShadow: const [BoxShadow(color: Color(0x33020610), blurRadius: 14, offset: Offset(0, 4))],
+        ),
+        textStyle: TextStyle(color: p.ink, fontSize: 12, fontWeight: FontWeight.w500),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+        margin: const EdgeInsets.symmetric(horizontal: 14),
+        waitDuration: const Duration(milliseconds: 350),
+        preferBelow: true,
+      ),
     );
   }
 
