@@ -4,6 +4,7 @@ import { allCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths, topWo
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
 import { EVENT_SLUGS } from "@/lib/seo/events";
+import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
 /**
  * Split sitemap (App Router `generateSitemaps`). Google caps a sitemap at 50 000
@@ -15,8 +16,9 @@ import { EVENT_SLUGS } from "@/lib/seo/events";
  *               best-weather + airport + air-quality + pollen + compare), CHUNK
  *               URLs at a time
  *
- * Coverage: ~234 k cities × (weather + air-quality + pollen) + shadowed same-name
- * twins + ~8.6 k airports + ~200 countries × 2 ≈ 700 k+ URLs.
+ * Coverage: ~1.15 M places (weather, all) + per-top-city air-quality/pollen/outdoor/
+ * faq/history + shadowed same-name twins + region hubs + ~8.6 k airports + ~200
+ * countries × 3 + localized /<lang>/ weather & country for the top cities ≈ 1.4 M+ URLs.
  */
 const CHUNK = 25000;
 
@@ -29,6 +31,10 @@ const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/copilot", priority: 0.7 },
   { path: "/climate", priority: 0.6 },
   { path: "/history", priority: 0.6 },
+  { path: "/cities", priority: 0.7 },
+  { path: "/aviation", priority: 0.6 },
+  { path: "/severe", priority: 0.6 },
+  { path: "/longrange", priority: 0.6 },
 ];
 
 // Memoized so generateSitemaps() + each sitemap(id) call don't rebuild the ~66 k
@@ -40,10 +46,19 @@ function seoPaths(): string[] {
   const out: string[] = [...cities];
   for (const p of shadowedCityPaths()) out.push(p); // region-qualified same-name twins
   for (const p of allRegionPaths()) out.push(p); // /weather/<country>/<region> hubs
-  for (const s of allCountrySlugs()) {
+  const countrySlugs = allCountrySlugs();
+  for (const s of countrySlugs) {
     out.push(`/country/${s}`);
     out.push(`/best-weather/${s}`); // live per-country ranking hub
     out.push(`/weather-records/${s}`); // live country weather extremes
+  }
+  // Localized footprint: the /<lang>/ variants are otherwise only discoverable via
+  // metadata hreflang. List localized weather for the top cities (bounded so the
+  // sitemap doesn't 6×) plus every localized country hub, across the SEO languages.
+  const topForLocale = topCityPaths(3000); // /weather/<cc>/<city>
+  for (const lang of SEO_LANGS) {
+    for (const p of topForLocale) out.push(`/${lang}${p}`);
+    for (const s of countrySlugs) out.push(`/${lang}/country/${s}`);
   }
   for (const p of allAirportPaths()) out.push(p); // /airport/<iata>
   // Secondary per-city page types are listed only for the top cities (by pop) to
