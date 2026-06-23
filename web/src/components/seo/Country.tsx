@@ -33,6 +33,10 @@ export function Country({ countryCode, lang }: { countryCode: string; lang: Page
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.explore", { country })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={`${prefix}/best-weather/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.bestWeatherNow")} →</Link>
+          {/* weather-records is an EN-only family — link it from every country hub (EN). */}
+          {lang === "en" && (
+            <Link href={`/weather-records/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather extremes in {country} →</Link>
+          )}
         </div>
       </section>
 
