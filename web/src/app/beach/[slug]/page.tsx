@@ -7,7 +7,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { uvBand } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
-import { faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 
 export const revalidate = 1800;
@@ -88,7 +88,7 @@ export default async function BeachPage({ params }: Props) {
     { q: `What is the sea temperature at ${r.name}?`, a: water != null ? `The sea temperature at ${r.name} is currently ${round(water)}°C.` : `Sea-temperature data is not available for ${r.name} right now.` },
     { q: `Is it a good beach day at ${r.name}?`, a: summary },
   ];
-  const ld = jsonLdScript([faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "" }, { name: `${r.name} beach weather`, url: `/beach/${slug}` }]), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

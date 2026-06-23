@@ -5,7 +5,7 @@ import { resolvePlaceLoose } from "@/lib/seo/locations";
 import { getClimateBrief } from "@/lib/climate-server";
 import { SITE_URL } from "@/lib/site";
 import { ACCENTS } from "@/lib/colors";
-import { faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
@@ -86,7 +86,7 @@ export default async function BestTimeToVisitPage({ params }: Props) {
     { q: `When is the best time to visit ${p.name}?`, a: summary },
     { q: `What is the weather like in ${p.name} year-round?`, a: `Average monthly temperatures in ${p.name} range from ${round(Math.min(...temps.filter((t): t is number => t != null)))}°C to ${round(Math.max(...temps.filter((t): t is number => t != null)))}°C across the year.` },
   ];
-  const ld = jsonLdScript([faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "" }, { name: `Best time to visit ${p.name}`, url: `/best-time-to-visit/${p.slug}` }]), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

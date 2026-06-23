@@ -6,7 +6,7 @@ import { getSnowDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
-import { faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
@@ -79,7 +79,7 @@ export default async function SkiPage({ params }: Props) {
     { q: `How much snow is there at ${r.name}?`, a: summary },
     { q: `Is there fresh snow coming to ${r.name}?`, a: `${snow.freshSnow7dCm} cm of fresh snow is forecast for ${r.name} over the next 7 days.` },
   ];
-  const ld = jsonLdScript([faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "" }, { name: `${r.name} ski weather`, url: `/ski/${slug}` }]), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

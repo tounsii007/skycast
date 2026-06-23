@@ -14,8 +14,8 @@ export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: Page
   const prefix = lang === "en" ? "" : `/${lang}`;
   const vars = { region: region.regionName, country };
   const ld = jsonLdScript([
-    countryBreadcrumbLd(region.countryCode),
-    itemListLd(`Cities in ${region.regionName}`, cities.map((c) => ({ name: c.name, url: cityPath(c) }))),
+    countryBreadcrumbLd(region.countryCode, prefix),
+    itemListLd(`Cities in ${region.regionName}`, cities.map((c) => ({ name: c.name, url: cityPath(c) })), prefix),
   ]);
 
   return (

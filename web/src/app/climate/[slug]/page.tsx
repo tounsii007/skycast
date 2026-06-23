@@ -7,7 +7,7 @@ import type { ClimateRecord } from "@/lib/climate";
 import { tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
-import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
@@ -89,7 +89,7 @@ export default async function ClimateCityPage({ params }: Props) {
     { q: `What is the climate like in ${city.name}?`, a: summary },
     { q: `What is the hottest month in ${city.name}?`, a: `The warmest month in ${city.name} is ${MONTHS_LONG[warmest.m]}, with an average temperature of ${round(warmest.t)}°C.` },
   ];
-  const ld = jsonLdScript([placeLd(city), faqLd(faqs)]);
+  const ld = jsonLdScript([breadcrumbLd(city), placeLd(city), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

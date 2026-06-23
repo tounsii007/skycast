@@ -6,7 +6,7 @@ import { getForecastDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { compass } from "@/lib/units";
 import { SITE_URL } from "@/lib/site";
-import { faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 
 export const revalidate = 1800;
@@ -69,7 +69,7 @@ export default async function EventWeatherPage({ params }: Props) {
     { q: `What is the weather like for ${e.name}?`, a: lead },
     { q: `When does ${e.name} take place?`, a: `${e.name} runs ${e.when} in ${e.primary.city}, ${e.country}.` },
   ];
-  const ld = jsonLdScript([faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "" }, { name: `${e.name} weather`, url: `/event-weather/${slug}` }]), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

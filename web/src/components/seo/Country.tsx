@@ -12,7 +12,7 @@ export function Country({ countryCode, lang }: { countryCode: string; lang: Page
   const cs = countrySlug(countryCode);
   const cities = topCitiesOf(countryCode, 60);
   const prefix = lang === "en" ? "" : `/${lang}`;
-  const ld = jsonLdScript([countryBreadcrumbLd(countryCode), countryLd(countryCode)]);
+  const ld = jsonLdScript([countryBreadcrumbLd(countryCode, prefix), countryLd(countryCode, prefix)]);
 
   return (
     <div className="space-y-5 pb-6">

@@ -62,8 +62,8 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
   }
 
   const ld = jsonLdScript([
-    countryBreadcrumbLd(countryCode),
-    itemListLd(`Best weather in ${country}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) }))),
+    countryBreadcrumbLd(countryCode, prefix),
+    itemListLd(`Best weather in ${country}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) })), prefix),
   ]);
 
   return (

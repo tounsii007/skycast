@@ -51,23 +51,23 @@ export function breadcrumbLd(city: City, prefix = ""): object {
   };
 }
 
-export function countryBreadcrumbLd(countryCode: string): object {
+export function countryBreadcrumbLd(countryCode: string, prefix = ""): object {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: countryName(countryCode), item: `${SITE_URL}/country/${countrySlug(countryCode)}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}${prefix || ""}` },
+      { "@type": "ListItem", position: 2, name: countryName(countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(countryCode)}` },
     ],
   };
 }
 
-export function countryLd(countryCode: string): object {
+export function countryLd(countryCode: string, prefix = ""): object {
   return {
     "@context": "https://schema.org",
     "@type": "Country",
     name: countryName(countryCode),
-    url: `${SITE_URL}/country/${countrySlug(countryCode)}`,
+    url: `${SITE_URL}${prefix}/country/${countrySlug(countryCode)}`,
   };
 }
 
@@ -115,7 +115,7 @@ export function airportLd(a: AirportLike): object {
   };
 }
 
-export function itemListLd(name: string, items: Array<{ name: string; url: string }>): object {
+export function itemListLd(name: string, items: Array<{ name: string; url: string }>, prefix = ""): object {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -124,7 +124,22 @@ export function itemListLd(name: string, items: Array<{ name: string; url: strin
       "@type": "ListItem",
       position: i + 1,
       name: it.name,
-      url: `${SITE_URL}${it.url}`,
+      url: `${SITE_URL}${prefix}${it.url}`,
+    })),
+  };
+}
+
+/** Generic BreadcrumbList from an explicit trail. Each url is relative ("/x") and
+ *  resolved against SITE_URL (or absolute if it already starts with http). */
+export function trailLd(items: Array<{ name: string; url: string }>): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: it.url.startsWith("http") ? it.url : `${SITE_URL}${it.url}`,
     })),
   };
 }
