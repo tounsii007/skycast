@@ -1,46 +1,44 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
+import { useLocale } from "@/lib/i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
 /**
- * Site-wide SEO footer — the crawl bridge from the app root into the ~1.15M-page
- * weather tree. Without it the SEO pages are reachable only via the XML sitemap
- * (Google heavily discounts sitemap-only URLs). Light by design — hardcoded links +
- * the small curated ski/beach lists only (NO import from locations.ts, which eagerly
- * pulls in the 50MB world-places dataset). It also gives the otherwise sitemap-only
- * vertical families (ski/beach/event/compare/best-time) a real inbound link.
- * Country hubs list their cities, so root → country → city covers the whole tree.
+ * Site-wide SEO footer + crawl bridge into the ~1.15M-page weather tree. Now a CLIENT
+ * component so it can (a) localize every label to the app language and (b) ROTATE which
+ * cities/countries it surfaces on each refresh / view change, so the footer feels alive
+ * and — over repeated crawls — exposes MORE of the tree. The initial (SSR) render is a
+ * stable slice (deterministic crawl bridge); the rotation kicks in client-side. Links to
+ * localized routes (weather / country) are prefixed with the SEO locale when the app
+ * language has one. Light by design — NO import from locations.ts (the 50MB dataset).
  */
-const CITIES: Array<[string, string]> = [
-  ["London", "/weather/united-kingdom/london"],
-  ["New York", "/weather/united-states/new-york-city"],
-  ["Paris", "/weather/france/paris"],
-  ["Tokyo", "/weather/japan/tokyo"],
-  ["Berlin", "/weather/germany/berlin"],
-  ["Sydney", "/weather/australia/sydney"],
-  ["Madrid", "/weather/spain/madrid"],
-  ["Rome", "/weather/italy/rome"],
-  ["Toronto", "/weather/canada/toronto"],
-  ["Amsterdam", "/weather/netherlands/amsterdam"],
+
+// City pool — {English name (for localizedCity), canonical EN path}. Rotated 10-at-a-time.
+const CITY_POOL: Array<[string, string]> = [
+  ["London", "/weather/united-kingdom/london"], ["New York City", "/weather/united-states/new-york-city"],
+  ["Paris", "/weather/france/paris"], ["Tokyo", "/weather/japan/tokyo"], ["Berlin", "/weather/germany/berlin"],
+  ["Sydney", "/weather/australia/sydney"], ["Madrid", "/weather/spain/madrid"], ["Rome", "/weather/italy/rome"],
+  ["Toronto", "/weather/canada/toronto"], ["Amsterdam", "/weather/netherlands/amsterdam"],
+  ["Dubai", "/weather/united-arab-emirates/dubai"], ["Singapore", "/weather/singapore/singapore"],
+  ["Istanbul", "/weather/turkey/istanbul"], ["Barcelona", "/weather/spain/barcelona"],
+  ["Vienna", "/weather/austria/vienna"], ["Munich", "/weather/germany/munich"],
+  ["Los Angeles", "/weather/united-states/los-angeles"], ["Hong Kong", "/weather/hong-kong/hong-kong"],
+  ["Lisbon", "/weather/portugal/lisbon"], ["Prague", "/weather/czechia/prague"],
+  ["Bangkok", "/weather/thailand/bangkok"], ["Cairo", "/weather/egypt/cairo"],
+  ["Stockholm", "/weather/sweden/stockholm"], ["Athens", "/weather/greece/athens"],
 ];
-const COUNTRIES: Array<[string, string]> = [
-  ["United States", "united-states"],
-  ["Germany", "germany"],
-  ["United Kingdom", "united-kingdom"],
-  ["France", "france"],
-  ["Spain", "spain"],
-  ["Italy", "italy"],
-  ["Canada", "canada"],
-  ["Australia", "australia"],
-  ["Japan", "japan"],
-  ["Netherlands", "netherlands"],
-];
-const EXPLORE: Array<[string, string]> = [
-  ["Best weather for hiking", "/best-weather-for-hiking"],
-  ["Best weather for cycling", "/best-weather-for-cycling"],
-  ["Live rain radar map", "/maps/rain"],
-  ["Live temperature map", "/maps/temperature"],
-  ["Live wind map", "/maps/wind"],
-  ["Weather news", "/news/weather"],
+// Country pool — {ISO-2 (for localizedCountry), English name, slug}.
+const COUNTRY_POOL: Array<[string, string, string]> = [
+  ["US", "United States", "united-states"], ["DE", "Germany", "germany"], ["GB", "United Kingdom", "united-kingdom"],
+  ["FR", "France", "france"], ["ES", "Spain", "spain"], ["IT", "Italy", "italy"], ["CA", "Canada", "canada"],
+  ["AU", "Australia", "australia"], ["JP", "Japan", "japan"], ["NL", "Netherlands", "netherlands"],
+  ["BR", "Brazil", "brazil"], ["IN", "India", "india"], ["MX", "Mexico", "mexico"], ["TR", "Turkey", "turkey"],
+  ["AE", "United Arab Emirates", "united-arab-emirates"], ["ZA", "South Africa", "south-africa"],
 ];
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
@@ -58,34 +56,64 @@ const FootLink = ({ href, label }: { href: string; label: string }) => (
   </li>
 );
 
+// Rotate a pool by `off`, take `n` — wraps around so every refresh shows a fresh slice.
+function rotate<T>(pool: T[], n: number, off: number): T[] {
+  const o = ((off % pool.length) + pool.length) % pool.length;
+  return pool.slice(o).concat(pool.slice(0, o)).slice(0, n);
+}
+
+const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+
 export function SeoFooter() {
-  // Real inbound links for the otherwise sitemap-only vertical families (ski/beach use a
-  // guaranteed-valid curated slug; the rest are curated showcase slugs).
+  const { t, code } = useLocale();
+  const pathname = usePathname();
+  // Localized routes exist only for the SEO languages; otherwise link the EN route.
+  const seoPrefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
+
+  // SSR + first client render use offset 0 (stable crawl bridge / no hydration
+  // mismatch); after mount, and on every route change, pick a fresh slice.
+  const [off, setOff] = useState(0);
+  useEffect(() => {
+    setOff(Math.floor(Math.random() * CITY_POOL.length));
+  }, [pathname]);
+
   const ski = skiSlugs()[0];
   const beach = beachSlugs()[0];
-  const more: Array<[string, string]> = [
-    ["Best time to visit Spain", "/best-time-to-visit/spain"],
-    ["Compare London vs Paris", "/compare/london-vs-paris"],
-    ["Oktoberfest weather", "/event-weather/oktoberfest"],
-    ...(ski ? ([[`Ski weather`, `/ski/${ski}`]] as Array<[string, string]>) : []),
-    ...(beach ? ([[`Beach weather`, `/beach/${beach}`]] as Array<[string, string]>) : []),
+  const cityWeather = t("foot.cityWeather");
+  const explore: Array<[string, string]> = [
+    [t("foot.bestHiking"), "/best-weather-for-hiking"],
+    [t("foot.bestCycling"), "/best-weather-for-cycling"],
+    [t("foot.rainMap"), "/maps/rain"],
+    [t("foot.tempMap"), "/maps/temperature"],
+    [t("foot.windMap"), "/maps/wind"],
+    [t("foot.news"), "/news/weather"],
+    [t("foot.bestTimeSpain"), "/best-time-to-visit/spain"],
+    [t("foot.compareLP"), "/compare/london-vs-paris"],
+    [t("foot.oktoberfest"), "/event-weather/oktoberfest"],
+    ...(ski ? ([[t("foot.ski"), `/ski/${ski}`]] as Array<[string, string]>) : []),
+    ...(beach ? ([[t("foot.beach"), `/beach/${beach}`]] as Array<[string, string]>) : []),
   ];
+
   return (
-    <footer className="mt-8 border-t border-white/5 px-4 pb-28 pt-8 text-sm sm:px-6 lg:pb-10" aria-label="Explore SkyCast">
+    <footer className="mt-8 border-t border-white/5 px-4 pb-28 pt-8 text-sm sm:px-6 lg:pb-10" aria-label={t("foot.explore")}>
       <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-3">
-        <Column title="Popular cities">
-          {CITIES.map(([label, href]) => <FootLink key={href} href={href} label={`${label} weather`} />)}
+        <Column title={t("foot.popularCities")}>
+          {rotate(CITY_POOL, 10, off).map(([name, path]) => (
+            <FootLink key={path} href={`${seoPrefix}${path}`} label={interp(cityWeather, { city: localizedCity(name, code) })} />
+          ))}
         </Column>
-        <Column title="Top countries">
-          {COUNTRIES.map(([label, slug]) => <FootLink key={slug} href={`/country/${slug}`} label={label} />)}
+        <Column title={t("foot.topCountries")}>
+          {rotate(COUNTRY_POOL, 10, off).map(([cc, name, slug]) => (
+            <FootLink key={slug} href={`${seoPrefix}/country/${slug}`} label={localizedCountry(cc, code, name)} />
+          ))}
         </Column>
-        <Column title="Explore">
-          {[...EXPLORE, ...more].map(([label, href]) => <FootLink key={href} href={href} label={label} />)}
+        <Column title={t("foot.explore")}>
+          {explore.map(([label, href]) => <FootLink key={href} href={href} label={label} />)}
         </Column>
       </div>
       <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
-        <Link href="/countries" className="transition hover:text-ink">All countries</Link>
-        <Link href="/about" className="transition hover:text-ink">About &amp; data sources</Link>
+        <Link href="/countries" className="transition hover:text-ink">{t("foot.allCountries")}</Link>
+        <Link href="/about" className="transition hover:text-ink">{t("foot.about")}</Link>
       </div>
     </footer>
   );
