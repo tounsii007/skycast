@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.2
+- Security hardening: release signing now reads an untracked `key.properties`
+  (no more debug-signed releases); R8 minify + resource shrinking enabled with
+  keep rules; app backups disabled (`allowBackup=false` + data-extraction rules)
+  so on-device location/place data can't be extracted via backup; location
+  permission minimized to `ACCESS_COARSE_LOCATION` only (FINE dropped) and the
+  geolocation fix lowered to medium accuracy (city-level, less battery).
+
 ## 1.3.1
 - Home metric tiles now colour-code their value by magnitude band (low/normal/
   high/very-high) and show a status pill — matching the web city pages. Ported

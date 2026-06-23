@@ -16,9 +16,10 @@ Future<GeoPlace?> detectCurrentPlace(DioClient client, {String lang = 'en'}) asy
       return null;
     }
 
-    // High accuracy for a precise fix.
+    // City-level accuracy is enough for weather and matches the COARSE-only
+    // permission (data minimization) — no precise GPS needed.
     final pos = await Geolocator.getCurrentPosition(
-      locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+      locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium),
     );
 
     final geo = await reverseGeocode(client, pos.latitude, pos.longitude, lang: lang);

@@ -78,7 +78,9 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
         setState(() => _locating = false);
         return;
       }
-      final pos = await Geolocator.getCurrentPosition();
+      final pos = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium),
+      );
       String name = 'Current location';
       String country = '';
       String cc = '';

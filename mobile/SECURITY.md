@@ -4,13 +4,15 @@ This documents the app's security posture and the requirements for a safe
 production build. Audited 2026-06.
 
 ## Data & privacy
-- **Location**: the device's precise coordinates are used to fetch weather. They
+- **Location**: the device's approximate (coarse) coordinates are used to fetch weather. They
   are sent to **Open-Meteo** (forecast / air quality) and to **BigDataCloud**
   (reverse-geocoding the coordinates to a place name). No other party receives
   them.
 - **Stored on device** (unencrypted `SharedPreferences`, low sensitivity): the
   selected place, recents, favourites, units, and a last-good forecast/air cache
-  for offline display. No account, no credentials.
+  for offline display. No account, no credentials. **App backups are disabled**
+  (`allowBackup=false` + data-extraction rules) so this on-device data cannot be
+  pulled off via `adb backup` or cloud / device-transfer backup.
 - **No analytics, no tracking, no ads, no third-party SDKs** beyond the weather
   data sources above.
 
@@ -43,10 +45,22 @@ production build. Audited 2026-06.
   if required.
 
 ## Android permissions
-`ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` (auto-detect current city),
+`ACCESS_COARSE_LOCATION` (auto-detect current city — coarse is enough for city
+weather, so `ACCESS_FINE_LOCATION` is intentionally NOT requested),
 `INTERNET`, `POST_NOTIFICATIONS` + `RECEIVE_BOOT_COMPLETED` (severe-weather /
 daily-briefing notifications). No camera, contacts, storage, microphone. Only
 the launcher activity is exported; the notification receivers are not.
+
+## Release signing
+- The release build is signed from an **untracked** `android/key.properties`
+  (template: `android/key.properties.example`); the keystore + passwords are
+  gitignored (`key.properties`, `*.jks`, `*.keystore`). Without that file the
+  build falls back to **debug** signing for local `flutter run --release` only —
+  a publishable build MUST provide a real keystore (debug keys are public, so a
+  debug-signed release is impersonable on update and rejected by the store).
+- `isMinifyEnabled` + `isShrinkResources` (R8) are enabled for release; keep
+  rules live in `android/app/proguard-rules.pro`. Re-verify a clean
+  `flutter build apk --release` after dependency bumps.
 
 ## Release build checklist
 ```sh

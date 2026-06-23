@@ -1,6 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Precise location for auto-detecting the current city on app open -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- Coarse location only — auto-detecting the current city for weather does
+         not need precise GPS, so ACCESS_FINE_LOCATION is intentionally not
+         requested (data minimization). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Local notifications (severe-weather alerts + daily briefing).
@@ -15,6 +16,9 @@
         android:label="skycast_mobile"
         android:name="${applicationName}"
         android:networkSecurityConfig="@xml/network_security_config"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

@@ -1,0 +1,12 @@
+# Release signing — copy this file to `android/key.properties` (which is
+# gitignored) and fill in your own values. NEVER commit the real file or the
+# keystore itself.
+#
+# Generate a keystore once:
+#   keytool -genkey -v -keystore /absolute/path/skycast-release.jks \
+#           -keyalg RSA -keysize 2048 -validity 10000 -alias skycast
+#
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=skycast
+storeFile=/absolute/path/to/skycast-release.jks
