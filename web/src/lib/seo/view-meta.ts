@@ -1,0 +1,18 @@
+// Shared metadata builder for the app-view layouts (/map, /pro, /outlook, …). Emits a
+// self-canonical plus MATCHING OpenGraph + Twitter cards from one {title, description,
+// path} triple, so the X/Twitter preview never diverges from the OG preview (and the
+// brand/casing can't drift). The root layout's title template appends " — SkyCast" to
+// the <title>; OG/Twitter titles stay clean (siteName carries the brand).
+import type { Metadata } from "next";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
+
+export function viewMetadata(opts: { title: string; description: string; path: string }): Metadata {
+  const url = `${SITE_URL}${opts.path}`;
+  return {
+    title: opts.title,
+    description: opts.description,
+    alternates: { canonical: url },
+    openGraph: { title: opts.title, description: opts.description, url, siteName: SITE_NAME, type: "website" },
+    twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
+  };
+}

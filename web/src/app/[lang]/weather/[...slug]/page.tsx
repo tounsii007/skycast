@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveCityPath, resolveRegion, countryName, cityPath } from "@/lib/seo/locations";
 import { SITE_URL } from "@/lib/site";
-import { seoDict, pathHreflang, isSeoLang, BCP47 } from "@/lib/seo/i18n-seo";
+import { seoDict, pathHreflang, isSeoLang, BCP47, altLocales } from "@/lib/seo/i18n-seo";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: BCP47[lang], type: "website" },
+      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: BCP47[lang], alternateLocale: altLocales(lang), type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
   }
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: BCP47[lang], type: "website" },
+      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: BCP47[lang], alternateLocale: altLocales(lang), type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
   }

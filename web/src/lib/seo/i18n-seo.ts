@@ -292,6 +292,13 @@ export function seoDict(lang: PageLang): SeoDict {
 /** hreflang alternates for a city weather page across every supported language
  *  (+ x-default → the un-prefixed English URL). For generateMetadata's
  *  alternates.languages. */
+/** og:locale:alternate set — the BCP-47 tags of the OTHER languages in the cluster
+ *  (en + the SEO langs, minus the current one), for openGraph.alternateLocale. */
+export function altLocales(lang: PageLang): string[] {
+  const all: PageLang[] = ["en", ...SEO_LANGS];
+  return all.filter((l) => l !== lang).map((l) => BCP47[l]);
+}
+
 export function pathHreflang(pathEn: string, siteUrl: string): Record<string, string> {
   const langs: Record<string, string> = { "x-default": `${siteUrl}${pathEn}`, en: `${siteUrl}${pathEn}` };
   for (const l of SEO_LANGS) langs[l] = `${siteUrl}/${l}${pathEn}`;
