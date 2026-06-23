@@ -45,6 +45,9 @@ function seoPaths(): string[] {
   for (const p of allAirportPaths()) out.push(p); // /airport/<iata>
   for (const p of cities) out.push(p.replace("/weather/", "/air-quality/"));
   for (const p of cities) out.push(p.replace("/weather/", "/pollen/"));
+  for (const p of cities) out.push(p.replace("/weather/", "/outdoor/")); // activity scores
+  // Global activity rankings.
+  for (const a of ["hiking", "running", "cycling", "camping", "grilling"]) out.push(`/best-weather-for-${a}`);
   // Curated comparison pages (the combinatorial space is unbounded, so only the
   // showcase pairs are listed; the rest are reachable but not crawled wholesale).
   for (const pair of ["london-vs-paris", "new-york-city-vs-los-angeles", "tokyo-vs-singapore", "dubai-vs-doha", "barcelona-vs-rome"]) {

@@ -1,0 +1,135 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
+import { getForecastDirect } from "@/lib/forecast-server";
+import { ACTIVITIES, ACTIVITY_META, activityScore, activityBand } from "@/lib/seo/activity-score";
+import { ACCENTS } from "@/lib/colors";
+import { SITE_URL } from "@/lib/site";
+import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
+
+export const revalidate = 1800;
+
+interface Props {
+  params: Promise<{ slug: string[] }>;
+}
+
+const BAND_LABEL: Record<string, string> = { excellent: "Excellent", good: "Good", fair: "Fair", poor: "Poor" };
+const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
+// Daily cloud proxy from the WMO code (the daily payload carries no cloud-cover).
+const cloudFromCode = (c: number) => (c <= 1 ? 10 : c === 2 ? 45 : c === 3 ? 85 : c < 48 ? 92 : c < 60 ? 70 : 85);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const r = resolveCityLoose(slug);
+  if (!r) return { title: "Outdoor weather — location not found | SKYCAST" };
+  const country = countryName(r.city.countryCode);
+  const title = `${r.city.name} Outdoor Weather Score — Hiking, Running, Cycling & BBQ | SKYCAST`;
+  const description = `Is it good weather to be outside in ${r.city.name}, ${country}? Live outdoor activity scores for hiking, running, cycling, camping and grilling, plus the best day this week.`;
+  const path = cityPath(r.city).replace("/weather/", "/outdoor/");
+  const canonical = `${SITE_URL}${path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function OutdoorPage({ params }: Props) {
+  const { slug } = await params;
+  const r = resolveCityLoose(slug);
+  if (!r) notFound();
+  const { city } = r;
+  const country = countryName(city.countryCode);
+
+  let fc: Awaited<ReturnType<typeof getForecastDirect>> | null = null;
+  try {
+    fc = await getForecastDirect(city.lat, city.lon);
+  } catch {
+    fc = null;
+  }
+
+  if (!fc) {
+    return (
+      <div className="pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Outdoor Weather in {city.name}, {country}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">Live data is temporarily unavailable. Please refresh in a moment.</p>
+      </div>
+    );
+  }
+
+  const c = fc.current;
+  const today = fc.daily[0];
+  const week = fc.daily.slice(0, 7);
+  const fmtDay = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { weekday: "short", timeZone: "UTC" });
+
+  const items: OutdoorItem[] = ACTIVITIES.map((a) => {
+    const todayScore = activityScore(a, {
+      temp: c.temperature,
+      windSpeed: c.windSpeed,
+      precipProb: today ? today.precipitationProbability : 0,
+      cloudCover: c.cloudCover,
+      weatherCode: c.weatherCode,
+    });
+    const days = week.map((d) => {
+      const s = activityScore(a, { temp: d.tempMax, windSpeed: d.windSpeedMax, precipProb: d.precipitationProbability, cloudCover: cloudFromCode(d.weatherCode), weatherCode: d.weatherCode });
+      return { label: fmtDay(d.date), score: s, color: scoreColor(s) };
+    });
+    const best = days.reduce((x, y) => (y.score > x.score ? y : x), days[0]);
+    return {
+      key: a,
+      label: ACTIVITY_META[a].en,
+      today: todayScore,
+      color: scoreColor(todayScore),
+      bandLabel: BAND_LABEL[activityBand(todayScore)],
+      bestDayLabel: best ? best.label : "—",
+      days,
+    };
+  });
+
+  const top = [...items].sort((a, b) => b.today - a.today)[0];
+  const summary =
+    `Outdoor conditions in ${city.name}, ${country} right now. ${top.label} scores best today — ${top.today}/100 (${top.bandLabel.toLowerCase()}). ` +
+    `Live scores for hiking, running, cycling, camping and grilling, each with the best day this week.`;
+
+  const aqiHref = cityPath(city).replace("/weather/", "/air-quality/");
+  const faqs = [
+    { q: `What is the best outdoor activity in ${city.name} today?`, a: summary },
+    { q: `Is it good weather for hiking in ${city.name}?`, a: `Hiking scores ${items[0].today}/100 in ${city.name} today (${items[0].bandLabel.toLowerCase()}).` },
+  ];
+  const ld = jsonLdScript([placeLd(city), faqLd(faqs)]);
+
+  return (
+    <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href="/" className="transition hover:text-ink">Home</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={cityPath(city)} className="transition hover:text-ink">{city.name}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">Outdoor</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Outdoor Weather Score for {city.name}, {country}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      <OutdoorBoard items={items} />
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather forecast</Link>
+          <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Air quality</Link>
+        </div>
+      </section>
+
+      <p className="text-[11px] text-ink-dim">Scores blend the ideal temperature for each activity with rain probability, wind and cloud cover. 100 = perfect conditions.</p>
+    </div>
+  );
+}

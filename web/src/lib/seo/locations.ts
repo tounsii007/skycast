@@ -211,6 +211,25 @@ export function countryCodeFromSlug(slug: string): string | null {
   return countryBySlug!.get(slug) ?? null;
 }
 
+/** The top-N most populous cities worldwide, deduped by canonical slug — the pool
+ *  the global activity / best-weather rankings score. */
+let topWorld: City[] | null = null;
+export function topWorldCities(n: number): City[] {
+  if (!topWorld) {
+    build();
+    const seen = new Set<string>();
+    topWorld = [];
+    for (const c of [...WORLD_CITIES].sort((a, b) => b.pop - a.pop)) {
+      const key = `${countrySlug(c.countryCode)}/${citySlug(c)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      topWorld.push(c);
+      if (topWorld.length >= 200) break; // cache a generous prefix; callers slice
+    }
+  }
+  return topWorld.slice(0, n);
+}
+
 /** The top-N most populous cities of a country (for the country hub page). */
 export function topCitiesOf(countryCode: string, n: number): City[] {
   return WORLD_CITIES.filter((c) => c.countryCode === countryCode)

@@ -1,0 +1,115 @@
+// Global "best weather for <activity> right now" ranking — shared by the
+// /best-weather-for-hiking|running|cycling|camping|grilling routes. Scores the
+// world's major cities by the activity engine off one batched briefs call.
+import type { Metadata } from "next";
+import Link from "next/link";
+import { topWorldCities, cityPath, countryName } from "@/lib/seo/locations";
+import { getBriefsDirect } from "@/lib/forecast-server";
+import { activityScore, activityBand, ACTIVITY_META, type Activity } from "@/lib/seo/activity-score";
+import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import { ACCENTS } from "@/lib/colors";
+import { SITE_URL } from "@/lib/site";
+import { itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+
+const N = 60;
+const round = (n: number) => Math.round(n);
+const BAND_LABEL: Record<string, string> = { excellent: "Excellent", good: "Good", fair: "Fair", poor: "Poor" };
+const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
+
+const SLUG: Record<Activity, string> = {
+  hiking: "best-weather-for-hiking",
+  running: "best-weather-for-running",
+  cycling: "best-weather-for-cycling",
+  camping: "best-weather-for-camping",
+  grilling: "best-weather-for-grilling",
+};
+
+export function activityMetadata(a: Activity): Metadata {
+  const name = ACTIVITY_META[a].en;
+  const lower = name.toLowerCase();
+  const title = `Best Weather for ${name} Right Now — Live City Ranking | SKYCAST`;
+  const description = `Where is the weather best for ${lower} today? A live worldwide ranking of cities by the ideal ${lower} conditions — temperature, rain, wind and sky.`;
+  const canonical = `${SITE_URL}/${SLUG[a]}`;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export async function ActivityRanking({ activity }: { activity: Activity }) {
+  const name = ACTIVITY_META[activity].en;
+  const lower = name.toLowerCase();
+  const cities = topWorldCities(N);
+
+  let ranked: Array<{ city: (typeof cities)[number]; score: number; temp: number; code: number }> = [];
+  try {
+    const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
+    ranked = cities
+      .map((city, i) => {
+        const b = briefs[i];
+        if (!b) return null;
+        const score = activityScore(activity, { temp: b.temperature, windSpeed: b.windSpeed, precipProb: b.precipProbMax, cloudCover: b.cloudCover, weatherCode: b.weatherCode });
+        return { city, score, temp: b.temperature, code: b.weatherCode };
+      })
+      .filter((r): r is NonNullable<typeof r> => r !== null)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 30);
+  } catch {
+    ranked = [];
+  }
+
+  const best = ranked[0];
+  const summary = best
+    ? `Right now the best weather for ${lower} is in ${best.city.name} — ${best.score}/100. A live worldwide ranking of major cities by ideal ${lower} conditions, updated hourly.`
+    : `A live worldwide ranking of cities by ideal ${lower} conditions.`;
+  const ld = jsonLdScript([itemListLd(`Best weather for ${lower}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) })))]);
+
+  return (
+    <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href="/" className="transition hover:text-ink">Home</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">Best weather for {lower}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Best Weather for {name} Right Now</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      </header>
+
+      {ranked.length === 0 ? (
+        <p className="text-sm text-ink-dim">The live ranking is temporarily unavailable. Please refresh in a moment.</p>
+      ) : (
+        <ol className="space-y-2">
+          {ranked.map((r, i) => {
+            const cond = conditionLabel(weatherInfo(r.code).kind, "en");
+            const col = scoreColor(r.score);
+            return (
+              <li key={`${r.city.name}-${r.city.lat}`}>
+                <Link href={`${cityPath(r.city).replace("/weather/", "/outdoor/")}`} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition hover:bg-white/5">
+                  <span className="w-6 shrink-0 text-center text-sm font-semibold text-ink-dim">{i + 1}</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-medium text-ink">{r.city.name}<span className="ml-1.5 text-xs font-normal text-ink-dim">{countryName(r.city.countryCode)}</span></div>
+                    <div className="truncate text-xs text-ink-dim">{cond} · {round(r.temp)}°C · {BAND_LABEL[activityBand(r.score)]}</div>
+                  </div>
+                  <div className="flex w-24 shrink-0 items-center gap-2" aria-hidden="true">
+                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                      <span className="block h-full rounded-full" style={{ width: `${r.score}%`, background: col }} />
+                    </span>
+                  </div>
+                  <span className="w-12 shrink-0 text-right text-sm font-semibold tnum" style={{ color: col }}>{r.score}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      <p className="text-[11px] text-ink-dim">Each city is scored for {lower} from the ideal temperature band plus rain probability, wind and cloud cover. Tap a city for its full outdoor breakdown.</p>
+    </div>
+  );
+}
