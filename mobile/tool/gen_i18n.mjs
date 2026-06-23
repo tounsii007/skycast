@@ -55,6 +55,7 @@ const MAP = {
   // Alias mobile-only keys onto reviewed web translations (30-locale) instead of
   // leaving them English-only — severe-weather alerts + a couple of Pro labels.
   'pro.marine': 'pro.sec.marine', 'pro.ceiling': 'fw.ceiling', 'pro.precip': 'map.layerPrecip',
+  'pro.wave': 'pro.marine.waveHeight', 'pro.period': 'pro.marine.period',
   'alert.storm.title': 'alert.storm.t', 'alert.storm.detail': 'alert.storm.d',
   'alert.flood.title': 'alert.flood.t', 'alert.flood.detail': 'alert.flood.d',
   'alert.wind.title': 'alert.wind.t', 'alert.wind.detail': 'alert.wind.d',
