@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -507,6 +508,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
           color: AppColors.surface.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: accent.withValues(alpha: 0.7)),
+          boxShadow: const [BoxShadow(color: Color(0x33020610), blurRadius: 8, offset: Offset(0, 3))],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -531,6 +533,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
           color: AppColors.surface.withValues(alpha: 0.92),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: AppColors.borderStrong),
+          boxShadow: const [BoxShadow(color: Color(0x33020610), blurRadius: 8, offset: Offset(0, 3))],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -569,83 +572,91 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
       MapOverlay.none => ('', <Color>[], <String>[]),
     };
     if (title.isEmpty) return const SizedBox.shrink();
-    return Container(
-      width: 132,
+    return _GlassPanel(
+      radius: 14,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: AppColors.surface.withValues(alpha: 0.85),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ink)),
-          const SizedBox(height: 6),
-          // Pinned LTR so the colour ramp + ticks never desync in RTL.
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  height: 8,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    gradient: LinearGradient(colors: colors),
+      child: SizedBox(
+        width: 112,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            const SizedBox(height: 6),
+            // Pinned LTR so the colour ramp + ticks never desync in RTL.
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    height: 8,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      gradient: LinearGradient(colors: colors),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 3),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [for (final t in ticks) Text(t, style: const TextStyle(fontSize: 9, color: AppColors.inkDim))],
-                ),
-              ],
+                  const SizedBox(height: 3),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [for (final t in ticks) Text(t, style: const TextStyle(fontSize: 9, color: AppColors.inkDim))],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
   Widget _tapCard(BuildContext context, ({LatLng pt, CurrentBrief brief}) t, UnitSystem units) {
     final info = weatherInfo(t.brief.weatherCode);
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.surface.withValues(alpha: 0.95),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.border),
+    // One-shot fade+slide entrance keyed by the tapped point, so it animates
+    // once per new tap but survives the rebuilds a pan triggers.
+    return TweenAnimationBuilder<double>(
+      key: ValueKey('${t.pt.latitude},${t.pt.longitude}'),
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+      builder: (context, v, child) => Opacity(
+        opacity: v.clamp(0, 1),
+        child: Transform.translate(offset: Offset(0, (1 - v) * 12), child: child),
       ),
-      child: Row(
-        children: [
-          WeatherGlyph(code: t.brief.weatherCode, isDay: t.brief.isDay, size: 36, glow: true),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('${fmtTemp(t.brief.temperature, units)} · ${info.short}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
-                Text('${t.pt.latitude.toStringAsFixed(2)}, ${t.pt.longitude.toStringAsFixed(2)} · '
-                    '${fmtSpeed(t.brief.windSpeed, units)} ${speedUnit(units)} · ${t.brief.precipProbMax}%',
-                    style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
-              ],
+      child: _GlassPanel(
+        radius: 18,
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            WeatherGlyph(code: t.brief.weatherCode, isDay: t.brief.isDay, size: 36, glow: true),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${fmtTemp(t.brief.temperature, units)} · ${info.short}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                  Text('${t.pt.latitude.toStringAsFixed(2)}, ${t.pt.longitude.toStringAsFixed(2)} · '
+                      '${fmtSpeed(t.brief.windSpeed, units)} ${speedUnit(units)} · ${t.brief.precipProbMax}%',
+                      style: const TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                ],
+              ),
             ),
-          ),
-          IconButton(onPressed: () => setState(() => _tap = null), icon: const Icon(Icons.close_rounded, color: AppColors.inkDim)),
-        ],
+            IconButton(onPressed: () => setState(() => _tap = null), icon: const Icon(Icons.close_rounded, color: AppColors.inkDim)),
+          ],
+        ),
       ),
     );
   }
 
   Widget _roundBtn(IconData icon, VoidCallback onTap) => GestureDetector(
         onTap: onTap,
-        child: Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(color: AppColors.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(13), border: Border.all(color: AppColors.border)),
-          child: Icon(icon, size: 19, color: AppColors.inkSoft),
+        child: _GlassPanel(
+          radius: 13,
+          child: SizedBox(
+            width: 42,
+            height: 42,
+            child: Center(child: Icon(icon, size: 19, color: AppColors.inkSoft)),
+          ),
         ),
       );
 }
@@ -659,21 +670,32 @@ class _OverlaySelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Container(
+    return _GlassPanel(
+      radius: 16,
       padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(color: AppColors.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: MapOverlay.values.map((o) {
           final active = overlay == o;
           return Tooltip(
             message: l.t(o.labelKey),
             child: GestureDetector(
               onTap: () => onChange(o),
-              child: Container(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOut,
                 margin: const EdgeInsets.symmetric(vertical: 2),
                 padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(11)),
-                child: Icon(o.icon, size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
+                decoration: BoxDecoration(
+                  color: active ? AppColors.primary.withValues(alpha: 0.22) : Colors.transparent,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: AnimatedScale(
+                  scale: active ? 1.12 : 1,
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOut,
+                  child: Icon(o.icon, size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
+                ),
               ),
             ),
           );
@@ -694,9 +716,9 @@ class _BasemapRow extends StatelessWidget {
     final l = context.l10n;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
-      child: Container(
-        padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(color: AppColors.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(18), border: Border.all(color: AppColors.border)),
+      child: _GlassPanel(
+        radius: 18,
+        padding: const EdgeInsets.all(7),
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -706,15 +728,35 @@ class _BasemapRow extends StatelessWidget {
               return GestureDetector(
                 onTap: () => onChange(i),
                 child: Container(
-                  width: 60,
-                  margin: const EdgeInsets.symmetric(horizontal: 2),
-                  padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-                  decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(12)),
+                  width: 62,
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(b.icon, size: 19, color: active ? AppColors.primary : AppColors.inkSoft),
-                      const SizedBox(height: 3),
+                      // Live z3 tile thumbnail (cached) — a real preview of each
+                      // style, with an animated accent ring on the active one.
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        curve: Curves.easeOut,
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: active ? AppColors.primary : Colors.transparent, width: 2),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(9),
+                          child: CachedNetworkImage(
+                            imageUrl: _basemapSwatch(b),
+                            width: 42,
+                            height: 42,
+                            fit: BoxFit.cover,
+                            fadeInDuration: const Duration(milliseconds: 250),
+                            placeholder: (_, _) => Container(width: 42, height: 42, color: AppColors.surface, child: Icon(b.icon, size: 16, color: AppColors.inkDim)),
+                            errorWidget: (_, _, _) => Container(width: 42, height: 42, color: AppColors.surface, child: Icon(b.icon, size: 16, color: AppColors.inkSoft)),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
                       Text(l.t(b.labelKey),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -753,9 +795,9 @@ class _Timeline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return _GlassPanel(
+      radius: 18,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(color: AppColors.surface.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(18), border: Border.all(color: AppColors.border)),
       child: Row(
         children: [
           GestureDetector(
@@ -832,4 +874,49 @@ class _FieldPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_FieldPainter old) => old.image != image || old.segs != segs;
+}
+
+/// Frosted-glass control panel (translucent fill + backdrop blur + hairline
+/// border + soft shadow) — the modern chrome shared by the map's overlay
+/// selector, basemap row, legend, timeline, tap card and round buttons.
+class _GlassPanel extends StatelessWidget {
+  final Widget child;
+  final double radius;
+  final EdgeInsetsGeometry? padding;
+  const _GlassPanel({required this.child, this.radius = 16, this.padding});
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+        child: Container(
+          padding: padding,
+          decoration: BoxDecoration(
+            color: AppColors.surface.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(color: AppColors.border),
+            boxShadow: const [BoxShadow(color: Color(0x55020610), blurRadius: 22, offset: Offset(0, 10))],
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+/// A representative z3 tile URL for a basemap, used as its live style thumbnail.
+String _basemapSwatch(_Basemap b) {
+  var u = b.url;
+  if (b.live) {
+    final d = DateTime.now().toUtc().subtract(const Duration(days: 1));
+    u = u.replaceAll('{date}', '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}');
+  }
+  return u
+      .replaceAll('{s}', b.sub.isNotEmpty ? b.sub.first : 'a')
+      .replaceAll('{z}', '3')
+      .replaceAll('{x}', '4')
+      .replaceAll('{y}', '3')
+      .replaceAll('{r}', '');
 }
