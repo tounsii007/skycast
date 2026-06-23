@@ -10,3 +10,6 @@
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://skycast.app"
 ).replace(/\/$/, "");
+
+/** The brand display name — single source so OG/JSON-LD casing can never drift. */
+export const SITE_NAME = "SkyCast";

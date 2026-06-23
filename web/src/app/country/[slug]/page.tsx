@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: ps("en", "country.metaTitle", { country }),
     description: ps("en", "country.metaDesc", { country }),
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-    openGraph: { title: ps("en", "country.metaTitle", { country }), description: ps("en", "country.metaDesc", { country }), url: canonical, siteName: "SKYCAST", type: "website" },
+    openGraph: { title: ps("en", "country.metaTitle", { country }), description: ps("en", "country.metaDesc", { country }), url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title: ps("en", "country.metaTitle", { country }), description: ps("en", "country.metaDesc", { country }) },
   };
 }

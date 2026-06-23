@@ -29,7 +29,7 @@ const EUROPE_CITIES: Array<{ name: string; lat: number; lon: number }> = [
 
 type Topic = "weather" | "heatwave-europe" | "storm-germany";
 const TOPICS: Record<Topic, { title: string; desc: string }> = {
-  weather: { title: "Weather News & Live Conditions", desc: "The latest live weather across the world — current extremes, rankings and interactive maps from SKYCAST." },
+  weather: { title: "Weather News & Live Conditions", desc: "The latest live weather across the world — current extremes, rankings and interactive maps from SkyCast." },
   "heatwave-europe": { title: "Heatwave in Europe — Live Temperatures", desc: "Tracking the current heat across Europe: the hottest cities right now, live and updated hourly." },
   "storm-germany": { title: "Storms in Germany — Live Wind & Rain", desc: "Tracking stormy weather across Germany: the windiest and wettest cities right now, live and updated hourly." },
 };
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: t.desc,
     alternates: { canonical },
-    openGraph: { title, description: t.desc, url: canonical, siteName: "SKYCAST", type: "article" },
+    openGraph: { title, description: t.desc, url: canonical, siteName: "SkyCast", type: "article" },
     twitter: { card: "summary_large_image", title, description: t.desc },
   };
 }

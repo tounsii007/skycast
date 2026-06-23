@@ -1,7 +1,7 @@
 // Second forecast provider — MET Norway (Yr) Locationforecast 2.0 *compact*.
 //
 // Open-Meteo is the app's primary upstream (see ../_upstream.ts + forecast/route.ts).
-// MET Norway has historically been CONSENSUS-only inside the SKYCAST backend; the
+// MET Norway has historically been CONSENSUS-only inside the SkyCast backend; the
 // audit flagged Open-Meteo as a single point of failure for the web app, so this
 // module turns met.no into a real *fallback* the /api/forecast route can swap in
 // when Open-Meteo is down/throttled.

@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: d.desc,
     alternates: { canonical },
-    openGraph: { title, description: d.desc, url: canonical, siteName: "SKYCAST", type: "website" },
+    openGraph: { title, description: d.desc, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description: d.desc },
   };
 }

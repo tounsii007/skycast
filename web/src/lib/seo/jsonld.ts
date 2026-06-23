@@ -3,9 +3,41 @@
 // results and understand the place. Only valid schema.org types are used
 // (there is no schema.org/WeatherForecast — the live conditions live in the FAQ
 // answers + the page body instead).
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import type { City } from "@/lib/world-cities";
 import { countryName, countrySlug, cityPath } from "./locations";
+
+/**
+ * Site-wide identity graph — emitted ONCE in the root layout. The Organization is
+ * the brand's entity home (enables a knowledge panel + the logo in rich results);
+ * the WebSite carries a SearchAction so Google can render the sitelinks search box
+ * (→ /search?q=…). The two nodes are @id-linked so they reference one entity.
+ */
+export function siteIdentityLd(): object[] {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#org`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      publisher: { "@id": `${SITE_URL}/#org` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ];
+}
 
 export function breadcrumbLd(city: City, prefix = ""): object {
   return {

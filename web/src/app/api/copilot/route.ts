@@ -884,7 +884,7 @@ const TOOLS: ToolSpec[] = [
   },
 ];
 
-const SYSTEM_PROMPT = `You are SKYCAST's in-app assistant for WEATHER and GEOGRAPHY. You help users with the weather anywhere in the world — any city, region or country — and with geographic facts about those places.
+const SYSTEM_PROMPT = `You are SkyCast's in-app assistant for WEATHER and GEOGRAPHY. You help users with the weather anywhere in the world — any city, region or country — and with geographic facts about those places.
 
 Follow these rules strictly:
 

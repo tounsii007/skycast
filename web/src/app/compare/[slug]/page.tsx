@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // indexable (the rest are noindex,follow — reachable + crawlable, not a doorway).
     robots: PAIRS.includes(slug) ? undefined : { index: false, follow: true },
     alternates: { canonical },
-    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+    openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
 }

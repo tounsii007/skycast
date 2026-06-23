@@ -6,6 +6,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { SeoFooter } from "@/components/seo/SeoFooter";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { SITE_URL } from "@/lib/site";
+import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { APP_VERSION } from "@/lib/version";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -15,6 +16,9 @@ export const metadata: Metadata = {
   // Resolves all relative metadata URLs (OG/Twitter images, canonical) against
   // the canonical origin so social/SEO tags emit absolute URLs in every env.
   metadataBase: new URL(SITE_URL),
+  // Default self-canonical for the homepage (and any page that doesn't set its own).
+  // Every SEO route + app view overrides alternates.canonical, so this only governs /.
+  alternates: { canonical: "/" },
   // Per-page titles (where set) render as "<Page> — SkyCast"; the home/default
   // keeps the full marketing title.
   title: {
@@ -70,6 +74,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body>
+        {/* Site-wide Organization + WebSite(SearchAction) identity graph — one entity
+            home for the whole 1.15M-page footprint; enables the sitelinks searchbox. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteIdentityLd()) }} />
         <Providers>
           <AppShell footer={<SeoFooter />}>{children}</AppShell>
         </Providers>

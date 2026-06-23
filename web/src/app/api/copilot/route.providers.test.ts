@@ -240,7 +240,7 @@ describe("copilot · Gemini adapter", () => {
     expect(seen[0].headers["x-goog-api-key"]).toBe("gmk");
     expect(seen[0].url).toContain(":generateContent");
     // systemInstruction is present, contents start with the user preamble
-    expect(JSON.stringify(seen[0].body.systemInstruction)).toContain("SKYCAST");
+    expect(JSON.stringify(seen[0].body.systemInstruction)).toContain("SkyCast");
 
     // Gemini's OpenAPI-subset schema must NOT carry additionalProperties (it
     // rejects it → HTTP 400), but must keep the real properties + required.

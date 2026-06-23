@@ -34,7 +34,7 @@ export function activityMetadata(a: Activity): Metadata {
     title,
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+    openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
 }
