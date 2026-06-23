@@ -21,6 +21,7 @@ import '../../weather/presentation/providers/weather_providers.dart';
 import '../../../shell/nav_provider.dart';
 import '../../radar/data/rainviewer_api.dart';
 import '../data/world_cities.dart';
+import '../domain/map_field.dart';
 
 /// Below this zoom the map labels switch from cities to countries (web COUNTRY_ZOOM).
 const _countryZoom = 5.2;
@@ -93,22 +94,6 @@ const _basemaps = <_Basemap>[
       'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/{date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',
       sub: [], retina: false, labels: _cartoDarkLabels, maxNativeZoom: 9, live: true),
 ];
-
-/// Wind-speed colour ramp (km/h) — mirrors the web wind legend stops.
-Color _windColor(double kmh) {
-  const stops = [
-    (0.0, Color(0xFF78BEFF)),
-    (20.0, Color(0xFF78E6C8)),
-    (40.0, Color(0xFFFFD24C)),
-    (60.0, Color(0xFFFF5D6C)),
-  ];
-  final v = kmh.clamp(0.0, 60.0);
-  for (var i = 0; i < stops.length - 1; i++) {
-    final a = stops[i], b = stops[i + 1];
-    if (v <= b.$1) return Color.lerp(a.$2, b.$2, (v - a.$1) / (b.$1 - a.$1))!;
-  }
-  return stops.last.$2;
-}
 
 class _CityMark {
   final City city;
@@ -253,38 +238,22 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   Future<ui.Image?> _buildField(List<_CityMark> marks, LatLngBounds b, MapOverlay ov) async {
     if (marks.length < 3) return null;
     double valOf(_CityMark m) => ov == MapOverlay.wind ? m.brief.windSpeed : m.brief.temperature;
-    Color colOf(double v) => ov == MapOverlay.wind ? _windColor(v) : broadcastTempColor(v);
+    Color colOf(double v) => ov == MapOverlay.wind ? windColor(v) : broadcastTempColor(v);
     final pts = [for (final m in marks) (lat: m.city.lat, lon: m.city.lon, t: valOf(m))];
     const gw = 72, gh = 72;
-    final px = Uint8List(gw * gh * 4);
-    for (var y = 0; y < gh; y++) {
-      final lat = b.north + (b.south - b.north) * (y / (gh - 1));
-      for (var x = 0; x < gw; x++) {
-        final lon = b.west + (b.east - b.west) * (x / (gw - 1));
-        final col = colOf(_idwField(pts, lat, lon));
-        final i = (y * gw + x) * 4;
-        px[i] = (col.r * 255).round();
-        px[i + 1] = (col.g * 255).round();
-        px[i + 2] = (col.b * 255).round();
-        px[i + 3] = 150; // ~0.59 alpha — see-through over the basemap
-      }
-    }
+    final px = buildFieldPixels(
+      pts: pts,
+      north: b.north,
+      south: b.south,
+      west: b.west,
+      east: b.east,
+      colorFor: colOf,
+      gw: gw,
+      gh: gh,
+    );
     final c = Completer<ui.Image>();
     ui.decodeImageFromPixels(px, gw, gh, ui.PixelFormat.rgba8888, c.complete);
     return c.future;
-  }
-
-  static double _idwField(List<({double lat, double lon, double t})> pts, double lat, double lon) {
-    var ws = 0.0, ts = 0.0;
-    for (final p in pts) {
-      final dla = p.lat - lat, dlo = p.lon - lon;
-      final d2 = dla * dla + dlo * dlo;
-      if (d2 < 1e-6) return p.t;
-      final w = 1 / d2;
-      ws += w;
-      ts += w * p.t;
-    }
-    return ws > 0 ? ts / ws : 0;
   }
 
   void _scheduleRefresh() {
@@ -570,7 +539,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
         ),
       MapOverlay.wind => (
           l.t('map.legWind'),
-          [_windColor(0), _windColor(20), _windColor(40), _windColor(60)],
+          [windColor(0), windColor(20), windColor(40), windColor(60)],
           [fmtSpeed(0, units), fmtSpeed(30, units), fmtSpeed(60, units)],
         ),
       MapOverlay.precip => (
