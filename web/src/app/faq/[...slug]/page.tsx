@@ -6,7 +6,7 @@ import { seoRobots } from "@/lib/seo/robots";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
 import { SITE_URL } from "@/lib/site";
-import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
 
 export const revalidate = 1800;
@@ -58,7 +58,7 @@ export default async function FaqPage({ params }: Props) {
   }
 
   const faqs = generateCityFaqs(city.name, country, fc);
-  const ld = jsonLdScript([breadcrumbLd(city), placeLd(city), faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "FAQ", url: cityPath(city).replace("/weather/", "/faq/") }]), placeLd(city), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

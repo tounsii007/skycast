@@ -7,7 +7,7 @@ import { getForecastDirect } from "@/lib/forecast-server";
 import { ACTIVITIES, ACTIVITY_META, activityScore, activityBand } from "@/lib/seo/activity-score";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
-import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 
@@ -103,7 +103,7 @@ export default async function OutdoorPage({ params }: Props) {
     { q: `What is the best outdoor activity in ${city.name} today?`, a: summary },
     { q: `Is it good weather for hiking in ${city.name}?`, a: `Hiking scores ${items[0].today}/100 in ${city.name} today (${items[0].bandLabel.toLowerCase()}).` },
   ];
-  const ld = jsonLdScript([breadcrumbLd(city), placeLd(city), faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Outdoor", url: cityPath(city).replace("/weather/", "/outdoor/") }]), placeLd(city), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

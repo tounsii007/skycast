@@ -148,7 +148,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const ld = jsonLdScript([
     breadcrumbLd(city, weatherPrefix),
     placeLd(city, weatherPrefix),
-    webPageLd({ path: `${weatherPrefix}${cityPath(city)}`, name: `${city.name} Weather Forecast`, dateModified: updatedIso, inLanguage: lang }),
+    webPageLd({ path: `${weatherPrefix}${cityPath(city)}`, name: `${city.name} Weather Forecast`, dateModified: updatedIso, inLanguage: bcp }),
     faqLd(faqs),
   ]);
 

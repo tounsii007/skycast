@@ -6,11 +6,11 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
 import { getAirQualityDirect } from "@/lib/forecast-server";
 import { ACCENTS } from "@/lib/colors";
-import { placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import type { PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
 const round = (n: number) => Math.round(n);
@@ -62,8 +62,13 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   ];
   const updatedIso = new Date().toISOString();
   const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: ps(lang, "pollen.breadcrumb"), url: `${prefix}/pollen/${slug.join("/")}` },
+    ]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/pollen/${slug.join("/")}`, name: `${city.name} Pollen Forecast`, dateModified: updatedIso, inLanguage: lang }),
+    webPageLd({ path: `${prefix}/pollen/${slug.join("/")}`, name: `${city.name} Pollen Forecast`, dateModified: updatedIso, inLanguage: BCP47[lang] }),
     faqLd(faqs),
   ]);
 

@@ -8,7 +8,7 @@ import { historyTrends } from "@/lib/history";
 import { tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
-import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
@@ -85,7 +85,7 @@ export default async function HistoryPage({ params }: Props) {
     { q: `What has the weather been like in ${city.name} recently?`, a: summary },
     { q: `How much has it rained in ${city.name} in the last 3 weeks?`, a: `${city.name} has had ${round(t.totalPrecip)} mm of rain over the last ${h.days.length} days.` },
   ];
-  const ld = jsonLdScript([breadcrumbLd(city), placeLd(city), faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "History", url: cityPath(city).replace("/weather/", "/history/") }]), placeLd(city), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

@@ -6,12 +6,12 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
 import { getAirQualityDirect } from "@/lib/forecast-server";
 import { aqiBand } from "@/lib/units";
-import { placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import type { PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
 const round = (n: number) => Math.round(n);
@@ -60,8 +60,13 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   ];
   const updatedIso = new Date().toISOString();
   const ld = jsonLdScript([
+    trailLd([
+      { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+      { name: city.name, url: `${prefix}${cityPath(city)}` },
+      { name: ps(lang, "aqi.breadcrumb"), url: `${prefix}/air-quality/${slug.join("/")}` },
+    ]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/air-quality/${slug.join("/")}`, name: `${city.name} Air Quality`, dateModified: updatedIso, inLanguage: lang }),
+    webPageLd({ path: `${prefix}/air-quality/${slug.join("/")}`, name: `${city.name} Air Quality`, dateModified: updatedIso, inLanguage: BCP47[lang] }),
     faqLd(faqs),
   ]);
 
