@@ -18,8 +18,10 @@ import 'notification_service.dart';
 ///  - The daily briefing posts to the default-importance `skycast_briefing`
 ///    channel under a single fixed id ([_briefingId]).
 ///
-/// Native config still required for on-device delivery — see the TODO block at
-/// the bottom of this file and `android/app/src/main/AndroidManifest.xml`.
+/// Native config for on-device delivery is wired:
+/// `android/app/src/main/AndroidManifest.xml` (notification receivers +
+/// POST_NOTIFICATIONS) and `ios/Runner/AppDelegate.swift`
+/// (UNUserNotificationCenter delegate).
 class LocalNotificationService implements NotificationService {
   LocalNotificationService(this._prefs);
 
