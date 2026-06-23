@@ -253,7 +253,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
                                   itemCount: _ranked.length,
                                   separatorBuilder: (_, _) => const SizedBox(height: 12),
-                                  itemBuilder: (_, i) => _card(_ranked[i], i, units),
+                                  itemBuilder: (_, i) => _card(_ranked[i], i, units)
+                                      .animate()
+                                      .fadeIn(duration: 280.ms, delay: (i.clamp(0, 12) * 30).ms)
+                                      .slideY(begin: 0.08, end: 0, curve: Curves.easeOutCubic),
                                 ),
                               ),
                   ),

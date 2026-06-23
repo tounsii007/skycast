@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.8
+- Explore: travel-result cards now fade/rise in with a staggered (capped) delay
+  for a more polished list reveal. Verified with a web build.
+
 ## 1.4.7
 - More consistent states: the AI copilot error and the Explore "no results"
   empty state now use the modern animated ErrorRetry (search-off icon for the
