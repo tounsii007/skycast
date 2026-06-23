@@ -176,6 +176,7 @@ class CurrentBrief {
   final int precipProbMax;
   final double tempMax;
   final double tempMin;
+  final int cloudCover; // % — drives the "sunniest" travel sort + clouds field
   const CurrentBrief({
     required this.temperature,
     required this.apparentTemperature,
@@ -187,5 +188,6 @@ class CurrentBrief {
     required this.precipProbMax,
     required this.tempMax,
     required this.tempMin,
+    this.cloudCover = 0,
   });
 }

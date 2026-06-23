@@ -119,7 +119,7 @@ class OpenMeteoApi {
     final data = await client.getJson(_forecast, query: {
       'latitude': lat,
       'longitude': lon,
-      'current': 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m',
+      'current': 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m,cloud_cover',
       'daily': 'uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min',
       'timezone': 'auto',
       'forecast_days': 1,
@@ -137,6 +137,7 @@ class OpenMeteoApi {
       precipProbMax: _i((dy['precipitation_probability_max'] as List)[0]),
       tempMax: _d((dy['temperature_2m_max'] as List)[0]),
       tempMin: _d((dy['temperature_2m_min'] as List)[0]),
+      cloudCover: _i(c['cloud_cover']),
     );
   }
 
@@ -150,7 +151,7 @@ class OpenMeteoApi {
     final data = await client.getJson(_forecast, query: {
       'latitude': coords.map((c) => c[0].toStringAsFixed(4)).join(','),
       'longitude': coords.map((c) => c[1].toStringAsFixed(4)).join(','),
-      'current': 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m',
+      'current': 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m,cloud_cover',
       'daily': 'uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min',
       'timezone': 'auto',
       'forecast_days': 1,
@@ -173,6 +174,7 @@ class OpenMeteoApi {
           precipProbMax: _i((dy['precipitation_probability_max'] as List)[0]),
           tempMax: _d((dy['temperature_2m_max'] as List)[0]),
           tempMin: _d((dy['temperature_2m_min'] as List)[0]),
+          cloudCover: _i(c['cloud_cover']),
         ));
       } catch (_) {
         out.add(null);

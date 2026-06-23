@@ -63,6 +63,10 @@ const _regionKeys = {
 bool _skiSeasonActive(int month, double lat) =>
     lat >= 0 ? (month >= 11 || month <= 4) : (month >= 6 && month <= 10);
 
+/// Client-side re-sort axis for travel results (web iter51) — applied after the
+/// briefs are fetched, no refetch. `comfort` = the category's natural order.
+enum SortCrit { comfort, warm, clear, dry, calm, dayHigh, dayLow }
+
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});
   @override
@@ -74,6 +78,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   TravelRegion _region = TravelRegion.worldwide;
   int _radiusIdx = 1;
   int _wcYear = 2026;
+  SortCrit _sort = SortCrit.comfort;
   List<_Ranked> _ranked = [];
   bool _loading = true;
   String _lastKey = '';
@@ -119,6 +124,38 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     }
   }
 
+  double _sortKey(CurrentBrief b, SortCrit s) => switch (s) {
+        SortCrit.comfort => _score(b).toDouble(),
+        SortCrit.warm => b.temperature,
+        SortCrit.clear => -b.cloudCover.toDouble(),
+        SortCrit.dry => -b.precipProbMax.toDouble(),
+        SortCrit.calm => -b.windSpeed,
+        SortCrit.dayHigh => b.tempMax,
+        SortCrit.dayLow => -b.tempMin,
+      };
+
+  // Order a ranked list by the active sort criterion. warnings keeps its severity
+  // filter+sort; comfort honours the hottest/coldest categories' intrinsic order.
+  List<_Ranked> _order(List<_Ranked> list) {
+    if (_cat == TravelCat.warnings) {
+      return list.where((r) => warningScore(r.brief) > 0).toList()
+        ..sort((a, b) => warningScore(b.brief).compareTo(warningScore(a.brief)));
+    }
+    if (_sort != SortCrit.comfort) {
+      return list..sort((a, b) => _sortKey(b.brief, _sort).compareTo(_sortKey(a.brief, _sort)));
+    }
+    switch (_cat) {
+      case TravelCat.hottest:
+        return list..sort((a, b) => b.brief.tempMax.compareTo(a.brief.tempMax));
+      case TravelCat.coldest:
+        return list..sort((a, b) => a.brief.tempMax.compareTo(b.brief.tempMax));
+      default:
+        return list..sort((a, b) => b.score.compareTo(a.score));
+    }
+  }
+
+  void _resort() => setState(() => _ranked = _order([..._ranked]));
+
   Future<void> _fetch(TravelData td, GeoPlace place, UnitSystem units) async {
     final seq = ++_fetchSeq;
     setState(() => _loading = true);
@@ -142,20 +179,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       if (b == null) continue;
       ranked.add(_Ranked(base[i], b, _score(b)));
     }
-    switch (_cat) {
-      case TravelCat.hottest:
-        ranked.sort((a, b) => b.brief.tempMax.compareTo(a.brief.tempMax));
-        break;
-      case TravelCat.coldest:
-        ranked.sort((a, b) => a.brief.tempMax.compareTo(b.brief.tempMax));
-        break;
-      case TravelCat.warnings:
-        ranked = ranked.where((r) => warningScore(r.brief) > 0).toList()
-          ..sort((a, b) => warningScore(b.brief).compareTo(warningScore(a.brief)));
-        break;
-      default:
-        ranked.sort((a, b) => b.score.compareTo(a.score));
-    }
+    ranked = _order(ranked);
     setState(() {
       _ranked = ranked;
       _loading = false;
@@ -212,6 +236,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                           .toList(),
                     ),
                   ),
+                  if (_cat != TravelCat.warnings) ...[
+                    const SizedBox(height: 8),
+                    _sortRow(context),
+                  ],
                   const SizedBox(height: 8),
                   _secondaryControls(context, td, units),
                   const SizedBox(height: 8),
@@ -240,6 +268,35 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             },
           ),
         ),
+      ),
+    );
+  }
+
+  // Multi-criteria sort axis (web iter51) — re-sorts the visible results
+  // client-side, no refetch. Hidden for warnings (severity-ordered).
+  Widget _sortRow(BuildContext context) {
+    const items = [
+      (SortCrit.comfort, 'sort.comfort'),
+      (SortCrit.warm, 'sort.warm'),
+      (SortCrit.clear, 'sort.clear'),
+      (SortCrit.dry, 'sort.dry'),
+      (SortCrit.calm, 'sort.calm'),
+      (SortCrit.dayHigh, 'sort.dayHigh'),
+      (SortCrit.dayLow, 'sort.dayLow'),
+    ];
+    return SizedBox(
+      height: 32,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        children: [
+          for (final (s, key) in items)
+            _pill(context.l10n.t(key), _sort == s, () {
+              if (_sort == s) return;
+              setState(() => _sort = s);
+              _resort();
+            }),
+        ],
       ),
     );
   }
