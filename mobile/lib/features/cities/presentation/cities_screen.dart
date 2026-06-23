@@ -117,6 +117,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   MapOverlay _overlay = MapOverlay.precip;
   List<_CityMark> _marks = [];
   ui.Image? _field;
+  String? _fieldKey; // memo: skip rebuilding the field when nothing changed
   LatLngBounds? _fieldBounds;
   double _zoom = 5;
   ({LatLng pt, CurrentBrief brief})? _tap;
@@ -208,7 +209,16 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
         final br = i < briefs.length ? briefs[i] : null;
         if (br != null) marks.add(_CityMark(sel[i], br));
       }
-      final field = _overlay.isField ? await _buildField(marks, b, _overlay) : null;
+      ui.Image? field;
+      if (_overlay.isField) {
+        final key = _fieldKeyOf(marks, b);
+        // Reuse the cached field image when nothing affecting it changed —
+        // avoids a redundant IDW pass + GPU decode on a no-op settle.
+        field = (key == _fieldKey && _field != null) ? _field : await _buildField(marks, b, _overlay);
+        _fieldKey = key;
+      } else {
+        _fieldKey = null;
+      }
       if (!mounted || seq != _seq) return;
       setState(() {
         _marks = marks;
@@ -230,7 +240,23 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
       return;
     }
     final f = await _buildField(_marks, b, _overlay);
-    if (mounted) setState(() => _field = f);
+    if (mounted) {
+      setState(() {
+        _field = f;
+        _fieldKey = _fieldKeyOf(_marks, b);
+      });
+    }
+  }
+
+  // Cache key for the field image: overlay + rounded bounds + a cheap signature
+  // of the marks' values, so a settle that produces the same field is skipped.
+  String _fieldKeyOf(List<_CityMark> ms, LatLngBounds b) {
+    var sig = 0;
+    for (final m in ms) {
+      sig = sig * 31 + m.brief.temperature.round() + m.brief.windSpeed.round() * 7;
+    }
+    return '${_overlay.index}|${b.north.toStringAsFixed(2)}/${b.south.toStringAsFixed(2)}'
+        '/${b.west.toStringAsFixed(2)}/${b.east.toStringAsFixed(2)}|${ms.length}|$sig';
   }
 
   // Smooth IDW raster (low-res image, upscaled by the GPU) over the visible
@@ -240,7 +266,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     double valOf(_CityMark m) => ov == MapOverlay.wind ? m.brief.windSpeed : m.brief.temperature;
     Color colOf(double v) => ov == MapOverlay.wind ? windColor(v) : broadcastTempColor(v);
     final pts = [for (final m in marks) (lat: m.city.lat, lon: m.city.lon, t: valOf(m))];
-    const gw = 72, gh = 72;
+    const gw = 56, gh = 56;
     final px = buildFieldPixels(
       pts: pts,
       north: b.north,
