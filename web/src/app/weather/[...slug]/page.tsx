@@ -88,11 +88,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const country = countryName(reg.countryCode);
     const title = `${reg.regionName} Weather — Forecasts for Every City`;
     const description = `Weather across ${reg.regionName}, ${country}: current conditions and the 16-day forecast for every city in the region.`;
-    const canonical = `${SITE_URL}/weather/${reg.countrySlug}/${reg.regionSlug}`;
+    const regPath = `/weather/${reg.countrySlug}/${reg.regionSlug}`;
+    const canonical = `${SITE_URL}${regPath}`;
     return {
       title,
       description,
-      alternates: { canonical },
+      alternates: { canonical, languages: pathHreflang(regPath, SITE_URL) },
       openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };

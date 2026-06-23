@@ -4,7 +4,7 @@ import { allCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths, topWo
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
 import { EVENT_SLUGS } from "@/lib/seo/events";
-import { SEO_LANGS } from "@/lib/seo/i18n-seo";
+import { pathHreflang } from "@/lib/seo/i18n-seo";
 
 /**
  * Split sitemap (App Router `generateSitemaps`). Google caps a sitemap at 50 000
@@ -41,6 +41,13 @@ const STATIC: Array<{ path: string; priority: number }> = [
 // Memoized so generateSitemaps() + each sitemap(id) call don't rebuild the ~66 k
 // list repeatedly during one build/revalidation.
 let cachedPaths: string[] | null = null;
+// The subset of EN paths that have /<lang>/ variants — these entries carry hreflang
+// <xhtml:link> alternates instead of being emitted as N separate localized URLs.
+let cachedLocalizable: Set<string> | null = null;
+function localizableSet(): Set<string> {
+  seoPaths();
+  return cachedLocalizable!;
+}
 function seoPaths(): string[] {
   if (cachedPaths) return cachedPaths;
   const cities = allCityPaths(); // /weather/<country>/<city>
@@ -53,14 +60,18 @@ function seoPaths(): string[] {
     out.push(`/best-weather/${s}`); // live per-country ranking hub
     out.push(`/weather-records/${s}`); // live country weather extremes
   }
-  // Localized footprint: the /<lang>/ variants are otherwise only discoverable via
-  // metadata hreflang. List localized weather for the top cities (bounded so the
-  // sitemap doesn't 6×) plus every localized country hub, across the SEO languages.
-  const topForLocale = topCityPaths(3000); // /weather/<cc>/<city>
-  for (const lang of SEO_LANGS) {
-    for (const p of topForLocale) out.push(`/${lang}${p}`);
-    for (const s of countrySlugs) out.push(`/${lang}/country/${s}`);
+  // Localized footprint: rather than emit N separate /<lang>/ URLs (which Google must
+  // then cluster on its own), the EN entry for each localizable path carries hreflang
+  // <xhtml:link> alternates (attached in sitemap() below). One <url> entry per place,
+  // every language declared — and the alternates don't count against the 50k/file cap.
+  // Localizable = the top cities (bounded) + every country & best-weather hub.
+  const localizable = new Set<string>();
+  for (const p of topCityPaths(3000)) localizable.add(p);
+  for (const s of countrySlugs) {
+    localizable.add(`/country/${s}`);
+    localizable.add(`/best-weather/${s}`);
   }
+  cachedLocalizable = localizable;
   for (const p of allAirportPaths()) out.push(p); // /airport/<iata>
   // Secondary per-city page types are listed only for the top cities (by pop) to
   // keep the sitemap a reasonable size with ~630 k places — the long-tail villages
@@ -121,11 +132,15 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
       priority,
     }));
   }
+  const localizable = localizableSet();
   const slice = seoPaths().slice((id - 1) * CHUNK, id * CHUNK);
   return slice.map((p) => ({
     url: `${SITE_URL}${p}`,
     lastModified,
-    changeFrequency: "daily",
+    changeFrequency: "daily" as const,
     priority: 0.6,
+    // Declare the /<lang>/ variants as hreflang alternates (incl. x-default + en) for
+    // the localizable paths, so Google clusters the language cluster from the sitemap.
+    ...(localizable.has(p) ? { alternates: { languages: pathHreflang(p, SITE_URL) } } : {}),
   }));
 }
