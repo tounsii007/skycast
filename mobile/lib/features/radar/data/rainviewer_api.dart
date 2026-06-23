@@ -36,6 +36,10 @@ class RainViewerApi {
     return RainViewerData(host, radar, sat);
   }
 
-  static String radarTile(String host, String path) => '$host$path/256/{z}/{x}/{y}/4/1_1.png';
-  static String satelliteTile(String host, String path) => '$host$path/256/{z}/{x}/{y}/0/0_0.png';
+  // Tiles stream through the backend's allow-listed proxy: encode the host+path
+  // prefix, keep {z}/{x}/{y} raw for flutter_map (the server decodes it back).
+  static String radarTile(String host, String path) =>
+      '${Upstream.tileBase}?url=${Uri.encodeComponent('$host$path/256/')}{z}/{x}/{y}/4/1_1.png';
+  static String satelliteTile(String host, String path) =>
+      '${Upstream.tileBase}?url=${Uri.encodeComponent('$host$path/256/')}{z}/{x}/{y}/0/0_0.png';
 }

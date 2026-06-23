@@ -21,6 +21,11 @@ class Upstream {
   static const radarIndex = '$_b/ext/radar';
   static const revgeo = '$_b/ext/revgeo';
 
+  /// Backend tile-streamer base. For flutter_map url templates, encode the fixed
+  /// host+path PREFIX and append the raw `{z}/{x}/{y}…` so the placeholders survive
+  /// (Spring decodes the encoded prefix back to a valid tile URL on the server).
+  static const tileBase = '$_b/tiles';
+
   /// Wraps a map/radar tile URL so it streams through the backend's allow-listed
   /// tile proxy instead of hitting the tile host directly.
   static String tile(String url) => '$_b/tiles?url=${Uri.encodeComponent(url)}';
