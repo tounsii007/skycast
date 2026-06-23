@@ -381,15 +381,13 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     );
   }
 
-  String _scoreKey(int s) => s >= 80
-      ? 'score.excellent'
-      : s >= 65
-          ? 'score.great'
-          : s >= 50
-              ? 'score.good'
-              : s >= 35
-                  ? 'score.fair'
-                  : 'score.poor';
+  String _scoreKey(int s) => switch (s) {
+        >= 80 => 'score.excellent',
+        >= 65 => 'score.great',
+        >= 50 => 'score.good',
+        >= 35 => 'score.fair',
+        _ => 'score.poor',
+      };
 
   // The concrete cause + value behind a travel warning (e.g. "38°", "60 km/h",
   // "Thunderstorm") — built from existing formatters/labels, zero new i18n.

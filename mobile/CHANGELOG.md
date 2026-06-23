@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.11
+- Code modernization: replaced nested ternary chains with Dart 3 switch
+  expressions (relational patterns) in the Explore score label and the
+  world-cities population floor — same behaviour, clearer code. Web build verified.
+
 ## 1.4.10
 - Performance: remaining CustomPaint renders isolated in RepaintBoundary — the
   home sun-arc, the aviation flight-category scale, and the outlook country

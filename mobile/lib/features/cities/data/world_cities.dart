@@ -24,10 +24,10 @@ final worldCitiesProvider = FutureProvider<List<City>>((ref) async {
 });
 
 /// Minimum population shown at a given zoom (mirrors the web cities floor).
-int popFloor(double zoom) {
-  if (zoom <= 3) return 3000000;
-  if (zoom <= 4) return 1200000;
-  if (zoom <= 5) return 500000;
-  if (zoom <= 6) return 50000;
-  return 0;
-}
+int popFloor(double zoom) => switch (zoom) {
+      <= 3 => 3000000,
+      <= 4 => 1200000,
+      <= 5 => 500000,
+      <= 6 => 50000,
+      _ => 0,
+    };
