@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { allCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths, topWorldCities, citySlug } from "@/lib/seo/locations";
+import { allCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths, topWorldCities, topCityPaths, citySlug } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
 import { EVENT_SLUGS } from "@/lib/seo/events";
@@ -45,10 +45,15 @@ function seoPaths(): string[] {
     out.push(`/best-weather/${s}`); // live per-country ranking hub
   }
   for (const p of allAirportPaths()) out.push(p); // /airport/<iata>
-  for (const p of cities) out.push(p.replace("/weather/", "/air-quality/"));
-  for (const p of cities) out.push(p.replace("/weather/", "/pollen/"));
-  for (const p of cities) out.push(p.replace("/weather/", "/outdoor/")); // activity scores
-  for (const p of cities) out.push(p.replace("/weather/", "/faq/")); // auto FAQ pages
+  // Secondary per-city page types are listed only for the top cities (by pop) to
+  // keep the sitemap a reasonable size with ~630 k places — the long-tail villages
+  // still expose their /weather page (above) and reach these types via ISR +
+  // internal links from the city page.
+  const topCities = topCityPaths(100_000);
+  for (const p of topCities) out.push(p.replace("/weather/", "/air-quality/"));
+  for (const p of topCities) out.push(p.replace("/weather/", "/pollen/"));
+  for (const p of topCities) out.push(p.replace("/weather/", "/outdoor/")); // activity scores
+  for (const p of topCities) out.push(p.replace("/weather/", "/faq/")); // auto FAQ pages
   // Global activity rankings.
   for (const a of ["hiking", "running", "cycling", "camping", "grilling"]) out.push(`/best-weather-for-${a}`);
   for (const ev of EVENT_SLUGS) out.push(`/event-weather/${ev}`); // curated events

@@ -124,9 +124,18 @@ export function resolveCityPath(segments: string[]): ResolvedCity | null {
   if (!cc) return null;
   const cSlug = countrySlug(cc);
   let matches = bySlug!.get(`${cSlug}/${citS}`);
-  if (!matches || matches.length === 0) {
-    const canon = aliasBySlug!.get(`${cSlug}/${citS}`); // exonym → canonical slug
-    if (canon) matches = bySlug!.get(`${cSlug}/${canon}`);
+  // Exonym: if an alias for this slug points to a MORE prominent city than any
+  // literal match, prefer it — so a famous city's local name (munchen → Munich)
+  // wins over a tiny hamlet that happens to be spelled that way, and a pure exonym
+  // (france/nizza → Nice) still resolves when there is no literal match at all.
+  const aliasCanon = aliasBySlug!.get(`${cSlug}/${citS}`);
+  if (aliasCanon) {
+    const am = bySlug!.get(`${cSlug}/${aliasCanon}`);
+    if (am && am.length) {
+      const aTop = am.reduce((a, b) => (b.pop > a.pop ? b : a)).pop;
+      const cTop = matches && matches.length ? matches.reduce((a, b) => (b.pop > a.pop ? b : a)).pop : -1;
+      if (aTop > cTop) matches = am;
+    }
   }
   if (!matches || matches.length === 0) return null;
   // Prefer candidates in the requested region; fall back to all if none match.
@@ -188,9 +197,27 @@ export function topCityParams(n: number): { slug: string[] }[] {
   return out;
 }
 
-/** Nearest other cities to a place (great-circle), for internal linking. */
+// Spatial grid (1° lat/lon buckets) over the ~630 k places, so nearbyCities scans
+// only a handful of nearby buckets instead of the whole dataset on every render.
+const GRID_DEG = 1;
+let geoGrid: Map<string, City[]> | null = null;
+const gkey = (lat: number, lon: number) => `${Math.floor(lat / GRID_DEG)},${Math.floor(lon / GRID_DEG)}`;
+function buildGrid(): void {
+  if (geoGrid) return;
+  geoGrid = new Map();
+  for (const c of WORLD_CITIES) {
+    const k = gkey(c.lat, c.lon);
+    const arr = geoGrid.get(k);
+    if (arr) arr.push(c);
+    else geoGrid.set(k, [c]);
+  }
+}
+
+/** Nearest other cities to a place (great-circle), for internal linking. O(local
+ *  buckets) via the spatial grid, not O(all places). */
 export function nearbyCities(c: City, n: number): City[] {
   build();
+  buildGrid();
   const R = (d: number) => (d * Math.PI) / 180;
   const dist = (b: City) => {
     const dLat = R(b.lat - c.lat);
@@ -198,7 +225,22 @@ export function nearbyCities(c: City, n: number): City[] {
     const a = Math.sin(dLat / 2) ** 2 + Math.cos(R(c.lat)) * Math.cos(R(b.lat)) * Math.sin(dLon / 2) ** 2;
     return 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   };
-  return WORLD_CITIES.filter((b) => b !== c && b.name !== c.name)
+  const blat = Math.floor(c.lat / GRID_DEG);
+  const blon = Math.floor(c.lon / GRID_DEG);
+  // Widen the bucket ring until there are enough candidates to rank (or we hit the
+  // radius cap — handles sparse regions like oceans/deserts).
+  let cands: City[] = [];
+  for (let r = 1; r <= 8; r++) {
+    cands = [];
+    for (let dx = -r; dx <= r; dx++) {
+      for (let dy = -r; dy <= r; dy++) {
+        const arr = geoGrid!.get(`${blat + dx},${blon + dy}`);
+        if (arr) for (const b of arr) if (b !== c && b.name !== c.name) cands.push(b);
+      }
+    }
+    if (cands.length >= n * 3) break;
+  }
+  return cands
     .map((b) => ({ b, d: dist(b) }))
     .sort((x, y) => x.d - y.d)
     .slice(0, n)
@@ -315,6 +357,25 @@ export function allCityPaths(): string[] {
 export function cityPathCount(): number {
   build();
   return bySlug!.size;
+}
+
+// Distinct city paths ordered by population (cached) — the sitemap lists the
+// secondary per-city page types (air-quality/pollen/outdoor/faq) only for the top
+// slice to stay a reasonable size; the long-tail villages are ISR + internal-link
+// discovered.
+let popSortedPaths: string[] | null = null;
+export function topCityPaths(n: number): string[] {
+  if (!popSortedPaths) {
+    build();
+    const best = new Map<string, number>();
+    for (const c of WORLD_CITIES) {
+      const key = `${countrySlug(c.countryCode)}/${citySlug(c)}`;
+      const prev = best.get(key);
+      if (prev == null || c.pop > prev) best.set(key, c.pop);
+    }
+    popSortedPaths = [...best.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => `/weather/${k}`);
+  }
+  return popSortedPaths.slice(0, n);
 }
 
 /** Region-qualified 3-level paths for SHADOWED same-name cities (the non-most-

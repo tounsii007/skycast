@@ -74,24 +74,58 @@ for (const line of readFileSync(ADMIN1, "utf8").split("\n")) {
   if (!(key in regionNames)) regionNames[key] = f[1];
 }
 
-const lines = readFileSync(SRC, "utf8").split("\n");
+// Priority countries get DEEPER coverage — every settlement (incl. sub-500
+// villages) from their full GeoNames dump, not just the worldwide pop>=500 tier.
+//   Refresh: curl -s -o scripts/DE.zip https://download.geonames.org/export/dump/DE.zip (etc.) && unzip
+const PRIORITY = ["DE", "US", "GB", "CA", "FR", "NL", "AT", "CH", "AU", "SE"];
+// Real settlements (drop PPLX sections + historical/abandoned PPLH/PPLQ/PPLW).
+const KEEP_FCODE = new Set(["PPL", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPLA5", "PPLC", "PPLG", "PPLF", "PPLL", "PPLS", "PPLR"]);
 
-// Pass 1: the place rows + the canonical slug set (for collision avoidance).
 const rows = [];
 const canonical = new Set(); // `${countrySlug}/${citySlug}`
-for (const line of lines) {
-  if (!line) continue;
-  const f = line.split("\t");
+const seenIds = new Set(); // GeoNames ids, to dedupe cities500 vs the country dumps
+
+function addRow(f) {
   const name = f[1];
   const lat = Number(f[4]);
   const lon = Number(f[5]);
   const cc = f[8];
   const pop = Number(f[14]);
-  if (!name || !cc || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+  if (!name || !cc || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  if (f[0]) {
+    if (seenIds.has(f[0])) return;
+    seenIds.add(f[0]);
+  }
   const reg = regionSlug.get(`${cc}.${f[10]}`) ?? "";
   rows.push({ name, cc, lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100, pop: Number.isFinite(pop) ? pop : 0, reg, alt: f[3] || "" });
   canonical.add(`${countrySlug(cc)}/${slugify(name)}`);
 }
+
+// Pass 1: worldwide cities500 (pop >= 500 or an admin seat).
+for (const line of readFileSync(SRC, "utf8").split("\n")) {
+  if (line) addRow(line.split("\t"));
+}
+
+// Pass 1b: deeper coverage — ALL settlements for the priority countries, deduped
+// against cities500 by GeoNames id.
+let deeper = 0;
+for (const cc of PRIORITY) {
+  let txt;
+  try {
+    txt = readFileSync(join(__dirname, `${cc}.txt`), "utf8");
+  } catch {
+    console.warn(`  (skip ${cc} — no dump present)`);
+    continue;
+  }
+  const before = rows.length;
+  for (const line of txt.split("\n")) {
+    if (!line) continue;
+    const f = line.split("\t");
+    if (f[6] === "P" && KEEP_FCODE.has(f[7])) addRow(f);
+  }
+  deeper += rows.length - before;
+}
+console.log(`base cities500 + ${deeper} deeper village rows from ${PRIORITY.length} countries`);
 
 // Biggest first → most-populous wins a name/alias collision + leads the SSG slice.
 rows.sort((a, b) => b.pop - a.pop);
@@ -110,7 +144,9 @@ for (const row of rows) {
     if (!aSlug || aSlug.length < 2 || aSlug === citySlug) continue;
     if (!/^[a-z][a-z0-9-]*$/.test(aSlug)) continue; // Latin-script only
     const key = `${cs}/${aSlug}`;
-    if (canonical.has(key)) continue; // never shadow a real city
+    // Note: an alias MAY share a slug with a (usually tiny) real place — the
+    // resolver picks the most-populous of {literal match, exonym target} at
+    // runtime, so a famous city's local name (munchen → Munich) still wins.
     const prev = aliasMap.get(key);
     if (prev && prev.pop >= row.pop) continue; // most-populous wins
     aliasMap.set(key, { citySlug, pop: row.pop, cs, aSlug });
