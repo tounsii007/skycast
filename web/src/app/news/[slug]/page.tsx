@@ -135,6 +135,16 @@ export default async function NewsPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      {/* Interlink the three news topics so none is orphaned. */}
+      <section className="rounded-3xl glass p-5" aria-label="More news">
+        <h2 className="text-sm font-semibold text-ink">More weather news</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {(Object.keys(TOPICS) as Topic[]).filter((tp) => tp !== slug).map((tp) => (
+            <Link key={tp} href={`/news/${tp}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{TOPICS[tp].title}</Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

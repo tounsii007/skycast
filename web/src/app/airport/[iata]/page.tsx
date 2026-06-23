@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { airportByIata, airportPath, nearbyAirports, topAirportParams } from "@/lib/seo/airports";
-import { countryName, countrySlug } from "@/lib/seo/locations";
+import { countryName, countrySlug, nearestCityToCoord, cityPath } from "@/lib/seo/locations";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
 import { dewPoint, compass } from "@/lib/units";
@@ -53,6 +53,7 @@ export default async function AirportWeatherPage({ params }: Props) {
   if (!a) notFound();
   const country = countryName(a.countryCode);
   const near = nearbyAirports(a.lat, a.lon, 6, a.iata);
+  const nearCity = nearestCityToCoord(a.lat, a.lon); // onward link into the city tree
   const ld = jsonLdScript([airportBreadcrumbLd(a), airportLd(a)]);
 
   let fc: Awaited<ReturnType<typeof getForecastDirect>> | null = null;
@@ -163,6 +164,17 @@ export default async function AirportWeatherPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      {/* Onward edge into the city weather tree (so the airport family isn't a leaf). */}
+      {nearCity && (
+        <section className="rounded-3xl glass p-5" aria-label="Nearby city weather">
+          <h2 className="text-sm font-semibold text-ink">Weather near {a.name} Airport</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Link href={cityPath(nearCity)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{nearCity.name} weather</Link>
+            <Link href={`/country/${countrySlug(a.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">All {country} cities</Link>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

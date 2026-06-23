@@ -110,6 +110,18 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
         </ol>
       )}
       <p className="text-[11px] text-ink-dim">Each city is scored for {lower} from the ideal temperature band plus rain probability, wind and cloud cover. Tap a city for its full weather forecast.</p>
+
+      {/* Interlink the activity family so none of the five rankings is orphaned. */}
+      <section className="rounded-3xl glass p-5" aria-label="Other activities">
+        <h2 className="text-sm font-semibold text-ink">Best weather for other activities</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {(Object.keys(SLUG) as Activity[]).filter((a) => a !== activity).map((a) => (
+            <Link key={a} href={`/${SLUG[a]}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              Best weather for {ACTIVITY_META[a].en.toLowerCase()}
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

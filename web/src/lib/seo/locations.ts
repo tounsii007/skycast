@@ -247,6 +247,35 @@ export function nearbyCities(c: City, n: number): City[] {
     .map((x) => x.b);
 }
 
+/** The single nearest city to arbitrary coordinates (e.g. an airport), via the spatial
+ *  grid — links the airport family into the city tree instead of dead-ending. */
+export function nearestCityToCoord(lat: number, lon: number): City | null {
+  build();
+  buildGrid();
+  const R = (d: number) => (d * Math.PI) / 180;
+  const dist = (b: City) => {
+    const dLat = R(b.lat - lat);
+    const dLon = R(b.lon - lon);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(R(lat)) * Math.cos(R(b.lat)) * Math.sin(dLon / 2) ** 2;
+    return 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  };
+  const blat = Math.floor(lat / GRID_DEG);
+  const blon = Math.floor(lon / GRID_DEG);
+  let cands: City[] = [];
+  for (let r = 1; r <= 8; r++) {
+    cands = [];
+    for (let dx = -r; dx <= r; dx++) {
+      for (let dy = -r; dy <= r; dy++) {
+        const arr = geoGrid!.get(`${blat + dx},${blon + dy}`);
+        if (arr) for (const b of arr) cands.push(b);
+      }
+    }
+    if (cands.length >= 3) break;
+  }
+  if (!cands.length) return null;
+  return cands.reduce((best, b) => (dist(b) < dist(best) ? b : best), cands[0]);
+}
+
 /** Resolve a country URL slug (canonical or alias) to its ISO code. */
 export function countryCodeFromSlug(slug: string): string | null {
   build();
