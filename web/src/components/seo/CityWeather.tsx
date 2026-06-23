@@ -11,6 +11,8 @@ import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { AirportPlanes } from "./AirportPlanes";
+import { factLevel, levelLabel, LEVEL_COLORS, type FactMetric } from "@/lib/seo/fact-levels";
 import { Wind } from "lucide-react";
 import type { ForecastVariant } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
@@ -76,16 +78,20 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   });
 
   const kmh = lang === "nl" ? "km/u" : "km/h"; // Dutch uses km/u
-  const facts: Array<[string, string]> = [
-    [t.facts.temperature, `${round(c.temperature)}°C`],
-    [t.facts.feelsLike, `${round(c.apparentTemperature)}°C`],
-    [t.facts.humidity, `${round(c.humidity)}%`],
-    [t.facts.pressure, `${round(c.pressure)} hPa`],
-    [t.facts.wind, `${round(c.windSpeed)} ${kmh} ${compass(c.windDirection)}`],
-    [t.facts.cloud, `${round(c.cloudCover)}%`],
-    [t.facts.uv, `${round(c.uvIndex)}`],
-    [t.facts.visibility, c.visibility > 0 ? `${round(c.visibility / 1000)} km` : "—"],
+  // Each fact carries its metric + raw value so the card can colour-code the value
+  // by interval (low / normal / high / very high) via fact-levels.
+  const facts: Array<{ label: string; value: string; metric?: FactMetric; raw?: number }> = [
+    { label: t.facts.temperature, value: `${round(c.temperature)}°C`, metric: "temp", raw: c.temperature },
+    { label: t.facts.feelsLike, value: `${round(c.apparentTemperature)}°C`, metric: "temp", raw: c.apparentTemperature },
+    { label: t.facts.humidity, value: `${round(c.humidity)}%`, metric: "humidity", raw: c.humidity },
+    { label: t.facts.pressure, value: `${round(c.pressure)} hPa`, metric: "pressure", raw: c.pressure },
+    { label: t.facts.wind, value: `${round(c.windSpeed)} ${kmh} ${compass(c.windDirection)}`, metric: "wind", raw: c.windSpeed },
+    { label: t.facts.cloud, value: `${round(c.cloudCover)}%`, metric: "cloud", raw: c.cloudCover },
+    { label: t.facts.uv, value: `${round(c.uvIndex)}`, metric: "uv", raw: c.uvIndex },
+    { label: t.facts.visibility, value: c.visibility > 0 ? `${round(c.visibility / 1000)} km` : "—", ...(c.visibility > 0 ? { metric: "visibility" as const, raw: c.visibility / 1000 } : {}) },
   ];
+  // Airport / airfield places get the ambient flying-aircraft hero animation.
+  const isAirport = /flughafen|airport|a[ée]roport|aeropuerto|aeroporto|luchthaven|lufthavn|flygplats|airfield/i.test(city.name);
 
   const fmtDay = (iso: string) =>
     new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
@@ -152,9 +158,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <span className="text-ink-soft">{city.name}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(city.name, country)}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{vLead ?? summary}</p>
+      <header className={isAirport ? "relative min-h-[7.5rem]" : undefined}>
+        {isAirport && <AirportPlanes />}
+        <div className="relative z-10">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(city.name, country)}</h1>
+          <p className="mt-2 max-w-3xl text-sm text-ink-soft">{vLead ?? summary}</p>
+        </div>
       </header>
 
       {lang === "en" && !variant && (
@@ -194,12 +203,22 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           </div>
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {facts.map(([k, v]) => (
-            <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{k}</dt>
-              <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
-            </div>
-          ))}
+          {facts.map((f) => {
+            const lvl = f.metric != null && f.raw != null ? factLevel(f.metric, f.raw) : null;
+            const color = lvl != null ? LEVEL_COLORS[lvl] : null;
+            return (
+              <div key={f.label} className="inset-surface rounded-2xl px-3 py-2.5">
+                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{f.label}</dt>
+                <dd className={`tnum mt-1 text-sm font-semibold ${color ? "" : "text-ink"}`} style={color ? { color } : undefined}>{f.value}</dd>
+                {lvl != null && color && (
+                  <span className="mt-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide" style={{ background: `${color}1f`, color }}>
+                    <span className="size-1 rounded-full" style={{ background: color }} />
+                    {levelLabel(lang, lvl)}
+                  </span>
+                )}
+              </div>
+            );
+          })}
         </dl>
       </section>
 

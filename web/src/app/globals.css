@@ -504,3 +504,17 @@ body {
   outline-offset: 2px;
   border-radius: 8px;
 }
+
+/* Ambient flying aircraft on airport place pages (AirportPlanes). Each airframe
+   translates across its band on a contrail; the global reduced-motion rule above
+   pauses it for users who opt out. */
+@keyframes skycast-fly {
+  from { transform: translateX(-30%); }
+  to { transform: translateX(150%); }
+}
+.skycast-airplane {
+  animation-name: skycast-fly;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}

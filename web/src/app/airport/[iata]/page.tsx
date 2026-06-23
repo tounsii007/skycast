@@ -7,6 +7,7 @@ import { getForecastDirect } from "@/lib/forecast-server";
 import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
 import { dewPoint, compass } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import { AirportPlanes } from "@/components/seo/AirportPlanes";
 import { SITE_URL } from "@/lib/site";
 import { airportLd, airportBreadcrumbLd, jsonLdScript } from "@/lib/seo/jsonld";
 
@@ -111,11 +112,14 @@ export default async function AirportWeatherPage({ params }: Props) {
         <span className="text-ink-soft">{a.iata}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          {a.name} Airport ({a.iata}) Weather
-        </h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      <header className="relative min-h-[7.5rem]">
+        <AirportPlanes accent={categoryColor(cat)} />
+        <div className="relative z-10">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            {a.name} Airport ({a.iata}) Weather
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+        </div>
       </header>
 
       <section className="rounded-3xl glass p-5" aria-label="Flight conditions">
