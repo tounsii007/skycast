@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.4
+- Performance: off-screen tabs no longer animate — `TickerMode` mutes the four
+  hidden `IndexedStack` tabs so only the visible one spends frames/battery
+  (the weather background + wind compass previously ticked on all five at once).
+  The continuous painters (weather particles, wind compass) are now isolated in
+  `RepaintBoundary` layers so their per-frame repaint can't dirty the screen.
+
 ## 1.3.3
 - Accessibility: tappable glass cards are now announced as buttons (optional
   labels), the AQI/UV gauges expose a combined screen-reader value

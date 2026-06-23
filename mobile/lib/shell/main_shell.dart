@@ -45,7 +45,16 @@ class _MainShellState extends ConsumerState<MainShell> {
     return Scaffold(
       extendBody: true,
       backgroundColor: AppColors.background,
-      body: IndexedStack(index: index, children: _screens),
+      // IndexedStack keeps all tabs alive for instant switching; TickerMode
+      // mutes the off-screen tabs' animations (weather background, compass) so
+      // only the visible tab spends frames/battery.
+      body: IndexedStack(
+        index: index,
+        children: [
+          for (var i = 0; i < _screens.length; i++)
+            TickerMode(enabled: index == i, child: _screens[i]),
+        ],
+      ),
       bottomNavigationBar: const _GlassNavBar(),
     );
   }

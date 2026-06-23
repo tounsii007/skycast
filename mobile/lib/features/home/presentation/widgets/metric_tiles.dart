@@ -131,7 +131,8 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
           SizedBox(
             width: 92,
             height: 92,
-            child: AnimatedBuilder(
+            child: RepaintBoundary(
+              child: AnimatedBuilder(
               animation: _c,
               builder: (_, _) => CustomPaint(
                 painter: _CompassPainter(c.windDirection, math.sin(_c.value * 2 * math.pi) * 3),
@@ -142,6 +143,7 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
                   ]),
                 ),
               ),
+            ),
             ),
           ),
           const SizedBox(width: 16),

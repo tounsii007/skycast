@@ -88,17 +88,19 @@ class _WeatherBackgroundState extends State<WeatherBackground>
           ),
         // Particles + lightning
         if (precip || snow || thunder)
-          AnimatedBuilder(
-            animation: _c,
-            builder: (_, _) => CustomPaint(
-              painter: _WeatherPainter(
-                t: _c.value,
-                particles: _particles,
-                snow: snow,
-                heavy: widget.kind == WeatherKind.rain || thunder,
-                precip: precip,
-                thunder: thunder,
-                light: AppColors.isLight,
+          RepaintBoundary(
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (_, _) => CustomPaint(
+                painter: _WeatherPainter(
+                  t: _c.value,
+                  particles: _particles,
+                  snow: snow,
+                  heavy: widget.kind == WeatherKind.rain || thunder,
+                  precip: precip,
+                  thunder: thunder,
+                  light: AppColors.isLight,
+                ),
               ),
             ),
           ),
