@@ -3,10 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { topCitiesOf, cityPath } from "@/lib/seo/locations";
 import { getBriefsDirect } from "@/lib/forecast-server";
-import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { jsonLdScript } from "@/lib/seo/jsonld";
+import { NewsRanking } from "./NewsRanking";
 
 export const revalidate = 3600;
 
@@ -20,6 +19,11 @@ const EUROPE_CITIES: Array<{ name: string; lat: number; lon: number }> = [
   { name: "Berlin", lat: 52.52, lon: 13.4 }, { name: "London", lat: 51.51, lon: -0.13 }, { name: "Vienna", lat: 48.21, lon: 16.37 },
   { name: "Naples", lat: 40.85, lon: 14.27 }, { name: "Barcelona", lat: 41.39, lon: 2.17 }, { name: "Marseille", lat: 43.3, lon: 5.37 },
   { name: "Budapest", lat: 47.5, lon: 19.04 }, { name: "Bucharest", lat: 44.43, lon: 26.1 }, { name: "Belgrade", lat: 44.8, lon: 20.47 },
+  { name: "Milan", lat: 45.46, lon: 9.19 }, { name: "Munich", lat: 48.14, lon: 11.58 }, { name: "Hamburg", lat: 53.55, lon: 9.99 },
+  { name: "Warsaw", lat: 52.23, lon: 21.01 }, { name: "Prague", lat: 50.08, lon: 14.44 }, { name: "Amsterdam", lat: 52.37, lon: 4.9 },
+  { name: "Brussels", lat: 50.85, lon: 4.35 }, { name: "Zagreb", lat: 45.81, lon: 15.98 }, { name: "Sofia", lat: 42.7, lon: 23.32 },
+  { name: "Lyon", lat: 45.76, lon: 4.84 }, { name: "Valencia", lat: 39.47, lon: -0.38 }, { name: "Porto", lat: 41.15, lon: -8.61 },
+  { name: "Thessaloniki", lat: 40.64, lon: 22.94 }, { name: "Kraków", lat: 50.06, lon: 19.94 }, { name: "Stockholm", lat: 59.33, lon: 18.07 },
 ];
 
 type Topic = "weather" | "heatwave-europe" | "storm-germany";
@@ -62,26 +66,26 @@ export default async function NewsPage({ params }: Props) {
   const meta = TOPICS[slug];
 
   // Live data for the two tracked topics.
-  let ranked: Array<{ name: string; temp: number; wind: number; precip: number; code: number; href?: string }> = [];
+  let ranked: Array<{ name: string; temp: number; tempMax: number; tempMin: number; wind: number; precip: number; code: number; href?: string }> = [];
   let lead = meta.desc;
   if (slug === "heatwave-europe") {
     try {
       const briefs = await getBriefsDirect(EUROPE_CITIES.map((c) => ({ lat: c.lat, lon: c.lon })));
       ranked = EUROPE_CITIES.map((c, i) => {
         const b = briefs[i];
-        return b ? { name: c.name, temp: b.temperature, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode } : null;
+        return b ? { name: c.name, temp: b.temperature, tempMax: b.tempMax, tempMin: b.tempMin, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode } : null;
       }).filter((x): x is NonNullable<typeof x> => x !== null).sort((a, b) => b.temp - a.temp);
     } catch {
       ranked = [];
     }
     if (ranked[0]) lead = `Europe's hottest major city right now is ${ranked[0].name} at ${round(ranked[0].temp)}°C. Here is the live heat ranking across ${ranked.length} European cities, updated hourly.`;
   } else if (slug === "storm-germany") {
-    const cities = topCitiesOf("DE", 40);
+    const cities = topCitiesOf("DE", 30);
     try {
       const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
       ranked = cities.map((c, i) => {
         const b = briefs[i];
-        return b ? { name: c.name, temp: b.temperature, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode, href: cityPath(c) } : null;
+        return b ? { name: c.name, temp: b.temperature, tempMax: b.tempMax, tempMin: b.tempMin, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode, href: cityPath(c) } : null;
       }).filter((x): x is NonNullable<typeof x> => x !== null).sort((a, b) => b.wind - a.wind);
     } catch {
       ranked = [];
@@ -122,22 +126,7 @@ export default async function NewsPage({ params }: Props) {
       </header>
 
       {ranked.length > 0 ? (
-        <section className="rounded-3xl glass p-5" aria-label="Live ranking">
-          <h2 className="text-sm font-semibold text-ink">{isWind ? "Windiest cities right now" : "Hottest cities right now"}</h2>
-          <ol className="mt-3 divide-y divide-white/5">
-            {ranked.slice(0, 15).map((r, i) => {
-              const headline = isWind ? `${round(r.wind)} km/h` : `${round(r.temp)}°C`;
-              return (
-                <li key={r.name} className="flex items-center justify-between gap-3 py-2 text-sm">
-                  <span className="w-5 shrink-0 text-center text-xs text-ink-dim">{i + 1}</span>
-                  <span className="flex-1 truncate text-ink">{r.href ? <Link href={r.href} className="transition hover:underline">{r.name}</Link> : r.name}</span>
-                  <span className="flex-1 truncate text-xs text-ink-dim">{conditionLabel(weatherInfo(r.code).kind, "en")}</span>
-                  <span className="tnum w-16 text-right font-semibold" style={{ color: i === 0 ? (isWind ? ACCENTS.warn : ACCENTS.bad) : undefined }}>{headline}</span>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
+        <NewsRanking rows={ranked.slice(0, 30)} metric={isWind ? "wind" : "heat"} />
       ) : (
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">Explore live weather</h2>
