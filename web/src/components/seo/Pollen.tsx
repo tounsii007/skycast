@@ -1,0 +1,104 @@
+// Locale-aware pollen page body — rendered by both /pollen/<…> (en) and
+// /<lang>/pollen/<…>. Server component, ISR. All strings via the ps() secondary-page
+// table; pollen-type + risk-band names localize per language.
+import Link from "next/link";
+import { countryName, cityPath } from "@/lib/seo/locations";
+import { getAirQualityDirect } from "@/lib/forecast-server";
+import { ACCENTS } from "@/lib/colors";
+import { placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import type { PageLang } from "@/lib/seo/i18n-seo";
+import type { City } from "@/lib/world-cities";
+
+const round = (n: number) => Math.round(n);
+
+// Generic grains/m³ banding (Open-Meteo pollen) → a 0–4 risk rank.
+function pollenRank(grains: number | undefined): number {
+  if (grains == null || grains <= 0) return 0;
+  if (grains < 10) return 1;
+  if (grains < 30) return 2;
+  if (grains < 100) return 3;
+  return 4;
+}
+const RANK_COLOR = ["#5b6b8c", ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad];
+const TYPES = ["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const;
+
+export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+  const country = countryName(city.countryCode);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const aqiHref = `${prefix}/air-quality/${slug.join("/")}`;
+
+  let air: Awaited<ReturnType<typeof getAirQualityDirect>> | null = null;
+  try {
+    air = await getAirQualityDirect(city.lat, city.lon);
+  } catch {
+    air = null;
+  }
+
+  const p = air?.pollen;
+  const rows = TYPES.map((key) => {
+    const grains = p?.[key];
+    const rank = pollenRank(grains);
+    return { key, label: ps(lang, `pollen.type.${key}`), grains, rank, color: RANK_COLOR[rank], riskLabel: ps(lang, `pollen.risk.${rank}`) };
+  });
+  const hasData = rows.some((row) => row.grains != null);
+  const worst = rows.reduce((a, b) => (b.rank > a.rank ? b : a), rows[0]);
+
+  const advice = !hasData
+    ? ps(lang, "pollen.adviceNone", { city: city.name })
+    : worst.rank <= 1
+      ? ps(lang, "pollen.adviceLow")
+      : worst.rank === 2
+        ? ps(lang, "pollen.adviceMod", { type: worst.label })
+        : ps(lang, "pollen.adviceHigh", { type: worst.label });
+
+  const faqs = [
+    { q: ps(lang, "pollen.faqQ1", { city: city.name }), a: advice },
+    { q: ps(lang, "pollen.faqQ2", { city: city.name }), a: advice },
+  ];
+  const ld = jsonLdScript([placeLd(city), faqLd(faqs)]);
+
+  return (
+    <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={weatherHref} className="transition hover:text-ink">{city.name}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{ps(lang, "pollen.breadcrumb")}</span>
+      </nav>
+
+      <header>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "pollen.h1", { city: city.name, country })}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{advice}</p>
+      </header>
+
+      <section className="rounded-3xl glass p-5" aria-label={ps(lang, "pollen.heading")}>
+        <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {rows.map((row) => (
+            <div key={row.key} className="inset-surface rounded-2xl px-3 py-2.5">
+              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{row.label}</dt>
+              <dd className="mt-1 flex items-center gap-2">
+                <span className="size-2 shrink-0 rounded-full" style={{ background: row.color }} aria-hidden="true" />
+                <span className="text-sm font-medium text-ink">{row.riskLabel}</span>
+                {row.grains != null && <span className="tnum text-[11px] text-ink-dim">{round(row.grains)}/m³</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {!hasData && <p className="mt-3 text-[11px] text-ink-dim">{ps(lang, "pollen.noData")}</p>}
+      </section>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: city.name })}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
+        </div>
+      </section>
+    </div>
+  );
+}

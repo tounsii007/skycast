@@ -86,12 +86,12 @@ export async function CityWeather({ city, lang }: { city: City; lang: PageLang }
   }
   const ld = jsonLdScript([breadcrumbLd(city), placeLd(city), faqLd(faqs)]);
 
-  // Only the /<lang>/weather/... route is localized, so nearby-city links keep the
-  // language prefix; every other page type (country, AQI, pollen, best-weather,
-  // home) links to its English route to avoid 404s on not-yet-localized types.
+  // Weather, air-quality and pollen are all localized, so their links keep the
+  // language prefix; country / best-weather (not yet localized) link to their
+  // English route to avoid 404s. Home → "/".
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
-  const aqiHref = cityPath(city).replace("/weather/", "/air-quality/");
-  const pollenHref = cityPath(city).replace("/weather/", "/pollen/");
+  const aqiHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/air-quality/")}`;
+  const pollenHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/pollen/")}`;
 
   return (
     <div className="space-y-5 pb-6">

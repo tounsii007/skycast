@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveCityPath, countryName, cityPath } from "@/lib/seo/locations";
 import { SITE_URL } from "@/lib/site";
-import { seoDict, cityHreflang, isSeoLang } from "@/lib/seo/i18n-seo";
+import { seoDict, pathHreflang, isSeoLang } from "@/lib/seo/i18n-seo";
 import { CityWeather } from "@/components/seo/CityWeather";
 
 // Localized city pages /<lang>/weather/<country>/<city>. The [lang] segment is a
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical, languages: cityHreflang(path, SITE_URL) },
+    alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };

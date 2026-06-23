@@ -284,7 +284,7 @@ export function seoDict(lang: PageLang): SeoDict {
 /** hreflang alternates for a city weather page across every supported language
  *  (+ x-default → the un-prefixed English URL). For generateMetadata's
  *  alternates.languages. */
-export function cityHreflang(pathEn: string, siteUrl: string): Record<string, string> {
+export function pathHreflang(pathEn: string, siteUrl: string): Record<string, string> {
   const langs: Record<string, string> = { "x-default": `${siteUrl}${pathEn}`, en: `${siteUrl}${pathEn}` };
   for (const l of SEO_LANGS) langs[l] = `${siteUrl}/${l}${pathEn}`;
   return langs;

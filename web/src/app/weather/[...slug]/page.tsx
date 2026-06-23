@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveCityPath, resolveRegion, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
 import { SITE_URL } from "@/lib/site";
-import { seoDict, cityHreflang } from "@/lib/seo/i18n-seo";
+import { seoDict, pathHreflang } from "@/lib/seo/i18n-seo";
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title,
       description,
-      alternates: { canonical, languages: cityHreflang(path, SITE_URL) },
+      alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
       openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
