@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import {
   CalendarClock,
+  Flag,
   Globe2,
   History,
   LayoutDashboard,
@@ -43,6 +44,7 @@ export const PRO_NAV: NavItem[] = [
   { href: "/severe", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren },
   { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History },
   { href: "/longrange", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock },
+  { href: "/countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag },
 ];
 
 /** True when the current path belongs to a nav item (exact for "/", prefix else). */

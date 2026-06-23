@@ -408,6 +408,21 @@ export function allCountries(): Array<{ slug: string; name: string }> {
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** Every country as { slug, name, cc, lat, lon } — coords are the country's most
+ *  populous city, so the /countries explorer can show a live temperature per country
+ *  and a flag. cc is the ISO-2 (for the Flag component + localizedCountry + region filter). */
+export function allCountriesDetailed(): Array<{ slug: string; name: string; cc: string; lat: number; lon: number }> {
+  build();
+  const best = new Map<string, City>();
+  for (const c of WORLD_CITIES) {
+    const cur = best.get(c.countryCode);
+    if (!cur || c.pop > cur.pop) best.set(c.countryCode, c);
+  }
+  const out: Array<{ slug: string; name: string; cc: string; lat: number; lon: number }> = [];
+  for (const [cc, city] of best) out.push({ slug: countrySlug(cc), name: countryName(cc), cc, lat: city.lat, lon: city.lon });
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
 /** Every DISTINCT canonical city path (deduped by slug). */
 export function allCityPaths(): string[] {
   build();

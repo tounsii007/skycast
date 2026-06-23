@@ -61,9 +61,26 @@ export default async function BestTimeToVisitPage({ params }: Props) {
     clim = null;
   }
 
-  // No ERA5 data → 404 rather than a thin, indexable near-empty page (consistent with
-  // the climate page; self-heals on the next ISR revalidation).
-  if (!clim) notFound();
+  // No ERA5 data (climate upstream briefly unreachable) → render a useful fallback that
+  // links onward, NOT a 404 (a transient failure should never produce a 404).
+  if (!clim) {
+    return (
+      <div className="space-y-5 pb-6">
+        <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+          <Link href="/" className="transition hover:text-ink">Home</Link>
+          <span className="mx-1.5 opacity-40">/</span>
+          <span className="text-ink-soft">Best time to visit · {p.name}</span>
+        </nav>
+        <header>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Best Time to Visit {p.name}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-ink-soft">The travel-timing guide for {p.name} is being prepared — meanwhile, explore the live weather.</p>
+        </header>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Climate &amp; averages</Link>
+        </div>
+      </div>
+    );
+  }
 
   const temps = clim.monthlyTempNormal;
   const precs = clim.monthlyPrecipNormal;

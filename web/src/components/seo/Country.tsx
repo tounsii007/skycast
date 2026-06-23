@@ -7,6 +7,7 @@ import { airportsOf, airportPath } from "@/lib/seo/airports";
 import { trailLd, countryLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
+import { CountryCities } from "@/components/seo/CountryCities";
 
 export function Country({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
   const country = countryName(countryCode);
@@ -50,14 +51,14 @@ export function Country({ countryCode, lang }: { countryCode: string; lang: Page
       </section>
 
       <section className="rounded-3xl glass p-5" aria-label="Cities">
-        <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.cities", { country })}</h2>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {cities.map((c) => (
-            <Link key={`${c.name}-${c.lat}-${c.lon}`} href={`${prefix}${cityPath(c)}`} className="inset-surface rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:text-ink">
-              {c.name}
-            </Link>
-          ))}
-        </div>
+        <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "country.cities", { country })}</h2>
+        {/* Client grid: localizes city names to the app language + shows a live min/max
+            temperature per city + animates in. Paths are precomputed here so the client
+            component never imports the 50MB place dataset. */}
+        <CountryCities
+          cities={cities.map((c) => ({ name: c.name, path: cityPath(c), lat: c.lat, lon: c.lon, cc: c.countryCode }))}
+          prefix={prefix}
+        />
       </section>
 
       {/* Region tier — so admin1 region hubs aren't reachable only via a single city's

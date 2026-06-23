@@ -58,9 +58,29 @@ export default async function ClimateCityPage({ params }: Props) {
     clim = null;
   }
 
-  // No ERA5 data → return a 404 rather than a thin, indexable near-empty page (the
-  // page self-heals on the next ISR revalidation once the climate brief is available).
-  if (!clim) notFound();
+  // No ERA5 data (e.g. the climate upstream is briefly unreachable) → render a useful
+  // fallback that links onward, NOT a 404 (which a transient failure should never cause).
+  if (!clim) {
+    return (
+      <div className="space-y-5 pb-6">
+        <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+          <Link href="/" className="transition hover:text-ink">Home</Link>
+          <span className="mx-1.5 opacity-40">/</span>
+          <Link href={cityPath(city)} className="transition hover:text-ink">{city.name}</Link>
+          <span className="mx-1.5 opacity-40">/</span>
+          <span className="text-ink-soft">Climate</span>
+        </nav>
+        <header>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Climate of {city.name}, {country}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-ink-soft">The climate averages for {city.name} are being prepared — meanwhile, explore the live forecast and travel guide.</p>
+        </header>
+        <div className="flex flex-wrap gap-2">
+          <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather forecast</Link>
+          <Link href={`/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Best time to visit</Link>
+        </div>
+      </div>
+    );
+  }
 
   const temps = clim.monthlyTempNormal;
   const valid = temps.map((t, m) => ({ t, m })).filter((x): x is { t: number; m: number } => x.t != null);
