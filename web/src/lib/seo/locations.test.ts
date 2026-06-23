@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { slugify, countryName, countrySlug, resolveCityPath, resolveCityLoose, cityPath, topCityParams, nearbyCities, allCityPaths, cityPathCount } from "./locations";
+import { slugify, countryName, countrySlug, resolveCityPath, resolveCityLoose, cityPath, topCityParams, nearbyCities, allCityPaths, cityPathCount, shadowedCityPaths } from "./locations";
 
 describe("seo/locations slugs", () => {
   it("slugifies with diacritic folding", () => {
@@ -118,6 +118,13 @@ describe("seo/locations region disambiguation + exonyms", () => {
     expect(resolveCityPath(["germany", "cologne"])?.city.name).toBe("Köln");
     expect(resolveCityPath(["austria", "wien"])?.city.name).toBe("Vienna"); // local name → English canonical
     expect(resolveCityPath(["germany", "munchen"])?.city.name).toBe("Munich");
+  });
+
+  it("emits crawlable region-qualified paths for shadowed same-name cities", () => {
+    const paths = shadowedCityPaths();
+    expect(paths).toContain("/weather/germany/hesse/friedberg");
+    expect(new Set(paths).size).toBe(paths.length); // deduped
+    expect(paths.length).toBeGreaterThan(1000); // many same-name twins worldwide
   });
 
   it("resolves a bare exonym slug when no real city has that exact name", () => {

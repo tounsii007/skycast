@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { allCityPaths, allCountrySlugs } from "@/lib/seo/locations";
+import { allCityPaths, allCountrySlugs, shadowedCityPaths } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
 
 /**
@@ -9,11 +9,12 @@ import { allAirportPaths } from "@/lib/seo/airports";
  * /sitemap.xml points at /sitemap/<id>.xml.
  *
  *   id 0      → the app's primary interactive views
- *   id 1..N   → every SEO page (city weather + country + airport + air-quality +
- *               pollen), CHUNK URLs at a time
+ *   id 1..N   → every SEO page (city weather + region-qualified twins + country +
+ *               best-weather + airport + air-quality + pollen + compare), CHUNK
+ *               URLs at a time
  *
- * Coverage: ~19 k cities × (weather + air-quality + pollen) + ~8.6 k airports +
- * ~200 countries ≈ 66 k URLs.
+ * Coverage: ~234 k cities × (weather + air-quality + pollen) + shadowed same-name
+ * twins + ~8.6 k airports + ~200 countries × 2 ≈ 700 k+ URLs.
  */
 const CHUNK = 25000;
 
@@ -35,6 +36,7 @@ function seoPaths(): string[] {
   if (cachedPaths) return cachedPaths;
   const cities = allCityPaths(); // /weather/<country>/<city>
   const out: string[] = [...cities];
+  for (const p of shadowedCityPaths()) out.push(p); // region-qualified same-name twins
   for (const s of allCountrySlugs()) {
     out.push(`/country/${s}`);
     out.push(`/best-weather/${s}`); // live per-country ranking hub

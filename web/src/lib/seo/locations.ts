@@ -230,3 +230,24 @@ export function cityPathCount(): number {
   build();
   return bySlug!.size;
 }
+
+/** Region-qualified 3-level paths for SHADOWED same-name cities (the non-most-
+ *  populous of a name in a country). allCityPaths() only emits the clean 2-level
+ *  slug, which the most-populous owns; these give every shadowed twin (e.g. the
+ *  Hessian Friedberg) its own crawlable, region-qualified URL. Deduped. */
+export function shadowedCityPaths(): string[] {
+  build();
+  const out = new Set<string>();
+  for (const [key, arr] of bySlug!) {
+    if (arr.length < 2) continue;
+    const top = arr.reduce((a, b) => (b.pop > a.pop ? b : a));
+    const slash = key.indexOf("/");
+    const cs = key.slice(0, slash);
+    const slug = key.slice(slash + 1);
+    for (const c of arr) {
+      if (c === top || !c.region) continue;
+      out.add(`/weather/${cs}/${c.region}/${slug}`);
+    }
+  }
+  return [...out];
+}
