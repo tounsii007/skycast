@@ -72,6 +72,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Lock the canonical URL form: no trailing slash (so /weather/x/ 308-redirects to
+  // /weather/x rather than relying on the implicit default).
+  trailingSlash: false,
   // Same-origin proxy to airwatch-api so the browser never makes a cross-origin
   // request (no CORS setup needed on the airwatch side). `/airwatch/api/flights`
   // → `http://localhost:18080/api/flights`.

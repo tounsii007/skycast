@@ -101,10 +101,20 @@ export async function generateSitemaps(): Promise<{ id: number }[]> {
   return Array.from({ length: 1 + chunks }, (_, id) => ({ id }));
 }
 
-export default async function sitemap({ id }: { id: number }): Promise<MetadataRoute.Sitemap> {
+// NEXT 16 BREAKING CHANGE (v16.0.0): the `id` from generateSitemaps is passed as a
+// Promise that resolves to a STRING — it MUST be awaited + coerced. The old
+// `{ id }: { id: number }` + `id === 0` silently produced EMPTY sitemaps (a Promise is
+// never === 0, and `(Promise - 1) * CHUNK` is NaN → slice(NaN) → []).
+export default async function sitemap(props: { id: Promise<string> }): Promise<MetadataRoute.Sitemap> {
+  const id = Number(await props.id);
+  // Daily-stable lastmod (start of today UTC) — honoured by crawlers without churning
+  // 1.4M timestamps every minute.
+  const now = new Date();
+  const lastModified = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   if (id === 0) {
     return STATIC.map(({ path, priority }) => ({
       url: `${SITE_URL}${path}`,
+      lastModified,
       changeFrequency: "daily",
       priority,
     }));
@@ -112,6 +122,7 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
   const slice = seoPaths().slice((id - 1) * CHUNK, id * CHUNK);
   return slice.map((p) => ({
     url: `${SITE_URL}${p}`,
+    lastModified,
     changeFrequency: "daily",
     priority: 0.6,
   }));
