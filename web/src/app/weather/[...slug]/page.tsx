@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { resolveCityPath, resolveRegion, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
+import { resolveCityLoose, resolveRegion, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang } from "@/lib/seo/i18n-seo";
+import { isForecastVariant, type ForecastVariant } from "@/lib/seo/forecast-variant";
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
 export const revalidate = 1800;
 
-// Pre-render the busiest cities at build (SSG); the long tail (~234 k) is generated
-// on-demand and cached (dynamicParams defaults to true).
+// Pre-render the busiest cities at build (SSG); the long tail (~234 k) + the
+// time-variants are generated on-demand and cached.
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   return topCityParams(50);
 }
@@ -19,26 +20,67 @@ interface Props {
   params: Promise<{ slug: string[] }>;
 }
 
+// Time-variant titles/descriptions (EN). {c}=city, {co}=country.
+const VARIANT_META: Record<ForecastVariant, { title: (c: string) => string; desc: (c: string, co: string) => string }> = {
+  tomorrow: {
+    title: (c) => `${c} Weather Tomorrow — Hourly Forecast | SKYCAST`,
+    desc: (c, co) => `Tomorrow's weather for ${c}, ${co}: temperature, conditions, rain chance, wind and UV — plus the full hourly and 16-day forecast.`,
+  },
+  weekend: {
+    title: (c) => `${c} Weekend Weather Forecast | SKYCAST`,
+    desc: (c, co) => `This weekend's weather for ${c}, ${co}: Saturday and Sunday highs, lows, conditions and rain chance.`,
+  },
+  "14-days": {
+    title: (c) => `${c} 14-Day Weather Forecast | SKYCAST`,
+    desc: (c, co) => `The 14-day weather forecast for ${c}, ${co}: daily highs, lows, conditions, rain chance and UV for the next two weeks.`,
+  },
+  hourly: {
+    title: (c) => `${c} Hourly Weather Forecast | SKYCAST`,
+    desc: (c, co) => `Hour-by-hour weather for ${c}, ${co}: temperature, rain chance and conditions through the next 24 hours.`,
+  },
+};
+
+// Split a slug into an optional trailing time-variant + the city segments.
+function parse(slug: string[]): { variant: ForecastVariant | null; citySegs: string[] } {
+  const last = slug[slug.length - 1];
+  if (slug.length >= 2 && isForecastVariant(last)) return { variant: last, citySegs: slug.slice(0, -1) };
+  return { variant: null, citySegs: slug };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const r = resolveCityPath(slug);
+  const { variant, citySegs } = parse(slug);
+  const r = resolveCityLoose(citySegs);
   if (r) {
-    const t = seoDict("en");
     const country = countryName(r.city.countryCode);
+    const basePath = cityPath(r.city);
+    if (variant) {
+      const vm = VARIANT_META[variant];
+      const title = vm.title(r.city.name);
+      const description = vm.desc(r.city.name, country);
+      const canonical = `${SITE_URL}${basePath}/${variant}`;
+      return {
+        title,
+        description,
+        alternates: { canonical },
+        openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
+        twitter: { card: "summary_large_image", title, description },
+      };
+    }
+    const t = seoDict("en");
     const title = t.metaTitle(r.city.name);
     const description = t.metaDesc(r.city.name, country);
-    const path = cityPath(r.city);
-    const canonical = `${SITE_URL}${path}`;
+    const canonical = `${SITE_URL}${basePath}`;
     return {
       title,
       description,
-      alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
+      alternates: { canonical, languages: pathHreflang(basePath, SITE_URL) },
       openGraph: { title, description, url: canonical, siteName: "SKYCAST", type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
   }
   // /weather/<country>/<region> hub (no city of that slug).
-  const reg = resolveRegion(slug);
+  const reg = variant ? null : resolveRegion(slug);
   if (reg) {
     const country = countryName(reg.countryCode);
     const title = `${reg.regionName} Weather — Forecasts for Every City | SKYCAST`;
@@ -57,9 +99,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CityWeatherPage({ params }: Props) {
   const { slug } = await params;
-  const r = resolveCityPath(slug);
-  if (r) return <CityWeather city={r.city} lang="en" />;
-  const reg = resolveRegion(slug);
-  if (reg) return <RegionHub region={reg} lang="en" />;
+  const { variant, citySegs } = parse(slug);
+  const r = resolveCityLoose(citySegs);
+  if (r) return <CityWeather city={r.city} lang="en" variant={variant ?? undefined} />;
+  if (!variant) {
+    const reg = resolveRegion(slug);
+    if (reg) return <RegionHub region={reg} lang="en" />;
+  }
   notFound();
 }

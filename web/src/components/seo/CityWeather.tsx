@@ -10,11 +10,12 @@ import { compass, aqiBand } from "@/lib/units";
 import { breadcrumbLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
+import type { ForecastVariant } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
 
 const round = (n: number) => Math.round(n);
 
-export async function CityWeather({ city, lang }: { city: City; lang: PageLang }) {
+export async function CityWeather({ city, lang, variant }: { city: City; lang: PageLang; variant?: ForecastVariant }) {
   const t = seoDict(lang);
   const bcp = BCP47[lang];
   const country = countryName(city.countryCode);
@@ -73,6 +74,39 @@ export async function CityWeather({ city, lang }: { city: City; lang: PageLang }
 
   const fmtDay = (iso: string) =>
     new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const condOf = (wc: number) => conditionLabel(weatherInfo(wc).kind, lang);
+
+  // Time-variant SEO pages (/weather/<city>/tomorrow|weekend|14-days|hourly) lead
+  // with a variant-specific H1 + summary; tomorrow/weekend also get a focused card.
+  let vH1: string | null = null;
+  let vLead: string | null = null;
+  let vDays: typeof fc.daily = [];
+  if (variant === "tomorrow") {
+    const d = fc.daily[1];
+    vH1 = `Weather in ${city.name} Tomorrow`;
+    if (d) {
+      vLead = `Tomorrow in ${city.name}, ${country}: ${condOf(d.weatherCode).toLowerCase()}, ${round(d.tempMin)}–${round(d.tempMax)}°C, ${round(d.precipitationProbability)}% chance of precipitation.`;
+      vDays = [d];
+    }
+  } else if (variant === "weekend") {
+    const we = fc.daily.filter((d) => {
+      const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay();
+      return wd === 6 || wd === 0;
+    }).slice(0, 2);
+    vH1 = `Weekend Weather in ${city.name}`;
+    if (we.length) {
+      vLead = `Weekend forecast for ${city.name}, ${country}: ` + we.map((d) => `${fmtDay(d.date)} ${round(d.tempMin)}–${round(d.tempMax)}°C, ${condOf(d.weatherCode).toLowerCase()}`).join("; ") + ".";
+      vDays = we;
+    }
+  } else if (variant === "14-days") {
+    const lo = Math.min(...fc.daily.map((d) => d.tempMin));
+    const hi = Math.max(...fc.daily.map((d) => d.tempMax));
+    vH1 = `${city.name} 14-Day Weather Forecast`;
+    vLead = `The 14-day weather forecast for ${city.name}, ${country}: daily highs and lows, conditions and rain chance. Temperatures range from ${round(lo)}°C to ${round(hi)}°C over the next two weeks.`;
+  } else if (variant === "hourly") {
+    vH1 = `Hourly Weather in ${city.name}`;
+    vLead = `Hour-by-hour weather for ${city.name}, ${country} over the next 24 hours: temperature, rain chance and conditions. Currently ${round(c.temperature)}°C and ${cond.toLowerCase()}.`;
+  }
 
   const faqs = [
     { q: t.faqWeatherToday(city.name), a: summary },
@@ -104,9 +138,37 @@ export async function CityWeather({ city, lang }: { city: City; lang: PageLang }
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(city.name, country)}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(city.name, country)}</h1>
+        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{vLead ?? summary}</p>
       </header>
+
+      {lang === "en" && !variant && (
+        <nav className="flex flex-wrap gap-2" aria-label="Forecast ranges">
+          {([["tomorrow", "Tomorrow"], ["weekend", "Weekend"], ["14-days", "14-Day"], ["hourly", "Hourly"]] as const).map(([v, label]) => (
+            <Link key={v} href={`${cityPath(city)}/${v}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{label}</Link>
+          ))}
+        </nav>
+      )}
+
+      {vDays.length > 0 && (
+        <section className="grid gap-3 sm:grid-cols-2" aria-label={vH1 ?? undefined}>
+          {vDays.map((d) => (
+            <div key={d.date} className="rounded-3xl glass p-5">
+              <div className="text-sm font-semibold text-ink">{fmtDay(d.date)}</div>
+              <div className="mt-2 flex items-end gap-3">
+                <span className="tnum text-4xl font-light text-ink">{round(d.tempMax)}°</span>
+                <span className="tnum pb-1 text-lg text-ink-dim">{round(d.tempMin)}°</span>
+                <span className="pb-1 text-sm text-ink-soft">{condOf(d.weatherCode)}</span>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-dim tnum">
+                <span>↻ {round(d.precipitationProbability)}% rain</span>
+                <span>UV {round(d.uvIndexMax)}</span>
+                <span>wind {round(d.windSpeedMax)} {kmh}</span>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
 
       <section className="rounded-3xl glass p-5" aria-label="Current conditions">
         <div className="flex items-end gap-4">
