@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 
 import '../../../core/config/app_config.dart';
 import '../../../core/utils/units.dart';
@@ -10,6 +11,18 @@ import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/domain/repositories/weather_repository.dart';
 import 'copilot_engine.dart';
 import 'copilot_engine.dart' as engine;
+
+/// Whether the LLM path may run with the given [endpoint]/[apiKey]. Guards the
+/// key-embedding foot-gun: in a [release] build we refuse to send a key straight
+/// to the first-party Anthropic API (that key would be extractable from the
+/// shipped bundle) — production must route via a key-injecting proxy set through
+/// COPILOT_LLM_ENDPOINT. Debug/profile builds may call the API directly so the
+/// copilot can be developed locally. Pure + unit-tested.
+bool llmKeyAllowed(String endpoint, String apiKey, {required bool release}) {
+  if (endpoint.isEmpty || apiKey.isEmpty) return false;
+  if (release && endpoint.contains('api.anthropic.com')) return false;
+  return true;
+}
 
 /// One prior conversation turn, passed to the LLM as memory so follow-up
 /// questions ("and tomorrow?", "what about there?") resolve in context.
@@ -172,7 +185,7 @@ class LlmCopilotBackend extends CopilotBackend {
         _maxRetries = maxRetries,
         _retryBaseMs = retryBaseMs;
 
-  bool get _configured => _endpoint.isNotEmpty && _apiKey.isNotEmpty;
+  bool get _configured => llmKeyAllowed(_endpoint, _apiKey, release: kReleaseMode);
 
   @override
   String answer(String question, CopilotContext ctx) =>
