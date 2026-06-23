@@ -33,6 +33,7 @@ import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { localizedCondition, weatherKind } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { prunePillOverlaps } from "@/lib/pill-overlap";
 import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock } from "@/lib/units";
 import { layerSpec } from "@/lib/outlook-layers";
 import { WORLD_CITIES, type City } from "@/lib/world-cities";
@@ -415,26 +416,23 @@ export function WeatherMap() {
         const entries = [...markerRefs.current.values()].sort((a, b) =>
           a.pill === b.pill ? b.prio - a.prio : a.pill ? -1 : 1,
         );
-        const placed: { x: number; y: number; w: number; h: number }[] = [];
-        for (const en of entries) {
+        // Project every pill, then prune overlaps with the O(n) spatial hash —
+        // prunePillOverlaps is property-tested identical to the old all-pairs pass,
+        // so labels keep the exact same visibility, just computed far cheaper.
+        const proj = entries.map((en) => {
           const p = m.project([en.lng, en.lat]);
-          let hide = p.x < -60 || p.y < -40 || p.x > cw + 60 || p.y > ch + 40;
-          if (!hide) {
-            for (const q of placed) {
-              if (Math.abs(p.x - q.x) * 2 < en.w + q.w + 6 && Math.abs(p.y - q.y) * 2 < en.h + q.h + 4) {
-                hide = true;
-                break;
-              }
-            }
-          }
-          en.el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
-          en.el.style.opacity = hide ? "0" : "1";
-          if (!hide) placed.push({ x: p.x, y: p.y, w: en.w, h: en.h });
-        }
+          return { x: p.x, y: p.y, w: en.w, h: en.h, onScreen: !(p.x < -60 || p.y < -40 || p.x > cw + 60 || p.y > ch + 40) };
+        });
+        const hidden = prunePillOverlaps(proj);
+        entries.forEach((en, i) => {
+          const pr = proj[i];
+          en.el.style.transform = `translate(${pr.x}px, ${pr.y}px) translate(-50%, -50%)`;
+          en.el.style.opacity = hidden[i] ? "0" : "1";
+        });
       };
       repositionRef.current = reposition;
-      // Coalesce 'move' to one reposition per animation frame (the overlap pass is
-      // O(n²) over up to ~150 pills — running it on every raw move event is wasteful).
+      // Coalesce 'move' to one reposition per animation frame (still wasteful to run
+      // the projection + O(n) prune on every raw move event; one per frame is plenty).
       const onMove = () => {
         if (moveRafRef.current != null) return;
         moveRafRef.current = requestAnimationFrame(() => {
