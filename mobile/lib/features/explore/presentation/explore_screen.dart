@@ -19,6 +19,7 @@ import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/travel_data.dart';
 import '../domain/travel_scoring.dart';
+import '../domain/travel_sort.dart';
 
 class _Ranked {
   final Destination dest;
@@ -64,10 +65,6 @@ const _regionKeys = {
 
 bool _skiSeasonActive(int month, double lat) =>
     lat >= 0 ? (month >= 11 || month <= 4) : (month >= 6 && month <= 10);
-
-/// Client-side re-sort axis for travel results (web iter51) — applied after the
-/// briefs are fetched, no refetch. `comfort` = the category's natural order.
-enum SortCrit { comfort, warm, clear, dry, calm, dayHigh, dayLow }
 
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});
@@ -126,16 +123,6 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     }
   }
 
-  double _sortKey(CurrentBrief b, SortCrit s) => switch (s) {
-        SortCrit.comfort => _score(b).toDouble(),
-        SortCrit.warm => b.temperature,
-        SortCrit.clear => -b.cloudCover.toDouble(),
-        SortCrit.dry => -b.precipProbMax.toDouble(),
-        SortCrit.calm => -b.windSpeed,
-        SortCrit.dayHigh => b.tempMax,
-        SortCrit.dayLow => -b.tempMin,
-      };
-
   // Order a ranked list by the active sort criterion. warnings keeps its severity
   // filter+sort; comfort honours the hottest/coldest categories' intrinsic order.
   List<_Ranked> _order(List<_Ranked> list) {
@@ -144,7 +131,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
         ..sort((a, b) => warningScore(b.brief).compareTo(warningScore(a.brief)));
     }
     if (_sort != SortCrit.comfort) {
-      return list..sort((a, b) => _sortKey(b.brief, _sort).compareTo(_sortKey(a.brief, _sort)));
+      return list..sort((a, b) => sortValue(b.brief, _sort, 0).compareTo(sortValue(a.brief, _sort, 0)));
     }
     switch (_cat) {
       case TravelCat.hottest:
