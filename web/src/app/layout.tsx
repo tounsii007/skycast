@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { AppShell } from "@/components/shell/AppShell";
 import { SeoFooter } from "@/components/seo/SeoFooter";
+import { LocaleRedirect } from "@/components/seo/LocaleRedirect";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { SITE_URL } from "@/lib/site";
 import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -78,6 +79,9 @@ export default function RootLayout({
             home for the whole 1.15M-page footprint; enables the sitelinks searchbox. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteIdentityLd()) }} />
         <Providers>
+          {/* On an EN SEO route, sends SEO-language visitors to the localized /<lang>/
+              route (title + body in their language); no-ops elsewhere + for Googlebot. */}
+          <LocaleRedirect />
           <AppShell footer={<SeoFooter />}>{children}</AppShell>
         </Providers>
         <ServiceWorker />
