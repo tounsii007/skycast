@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:skycast_mobile/core/providers/app_providers.dart';
+import 'package:skycast_mobile/features/air_quality/presentation/air_quality_screen.dart';
+import 'package:skycast_mobile/features/home/presentation/home_screen.dart';
+import 'package:skycast_mobile/features/weather/domain/entities/weather_entities.dart';
+import 'package:skycast_mobile/features/weather/presentation/providers/weather_providers.dart';
+
+Forecast _fc() {
+  final now = DateTime(2026, 6, 23, 12);
+  final cur = CurrentWeather(
+    time: now, temperature: 22, apparentTemperature: 22, weatherCode: 1, isDay: true,
+    windSpeed: 10, windDirection: 200, windGusts: 18, humidity: 55, pressure: 1015,
+    precipitation: 0, cloudCover: 20, uvIndex: 4, visibility: 12000,
+  );
+  return Forecast(
+    latitude: 0, longitude: 0, timezone: 'UTC', current: cur,
+    hourly: [for (var i = 0; i < 24; i++) HourPoint(now.add(Duration(hours: i)), 20 + (i % 5), 1, 10, true, 8)],
+    daily: [
+      for (var i = 0; i < 7; i++)
+        DayPoint(
+          date: now.add(Duration(days: i)), weatherCode: 1, tempMax: 26, tempMin: 14,
+          precipitationProbability: 10, precipitationSum: 0, sunrise: now,
+          sunset: now.add(const Duration(hours: 9)), uvIndexMax: 5, windSpeedMax: 20,
+        ),
+    ],
+  );
+}
+
+AirQuality _aq() => const AirQuality(aqi: 30, pm25: 5, pm10: 8, ozone: 40, no2: 10, so2: 2, co: 100, pollen: {});
+
+Future<void> _pumpScreen(WidgetTester t, Widget screen) async {
+  SharedPreferences.setMockInitialValues({});
+  final prefs = await SharedPreferences.getInstance();
+  await t.pumpWidget(ProviderScope(
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      forecastProvider.overrideWith((ref) async => _fc()),
+      airQualityProvider.overrideWith((ref) async => _aq()),
+    ],
+    child: MaterialApp(home: screen),
+  ));
+  await t.pump(); // resolve the overridden futures
+  await t.pump(const Duration(seconds: 1)); // advance entrance animations
+  expect(t.takeException(), isNull);
+}
+
+void main() {
+  testWidgets('HomeScreen renders with a fixture forecast', (t) async {
+    await _pumpScreen(t, const HomeScreen());
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('AirQualityScreen renders with fixture data', (t) async {
+    await _pumpScreen(t, const AirQualityScreen());
+    expect(find.byType(AirQualityScreen), findsOneWidget);
+  });
+}
