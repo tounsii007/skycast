@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
+import { seoRobots } from "@/lib/seo/robots";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { ACTIVITIES, ACTIVITY_META, activityScore, activityBand } from "@/lib/seo/activity-score";
 import { ACCENTS } from "@/lib/colors";
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = cityPath(r.city).replace("/weather/", "/outdoor/");
   const canonical = `${SITE_URL}${path}`;
   return {
+    robots: seoRobots(r.city.pop),
     title,
     description,
     alternates: { canonical },

@@ -39,7 +39,7 @@ function ACCENT_FOR_KIND(kind: WeatherKind, isDay: boolean): string {
   }
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   const { forecast } = useForecastData();
   const [searchOpen, setSearchOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -135,6 +135,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <main id="main-content" tabIndex={-1} className="flex-1 px-4 pb-8 outline-none sm:px-6">
             <PageTransition>{children}</PageTransition>
           </main>
+          {footer}
         </div>
       </div>
 

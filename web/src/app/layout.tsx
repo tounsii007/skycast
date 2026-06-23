@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { AppShell } from "@/components/shell/AppShell";
+import { SeoFooter } from "@/components/seo/SeoFooter";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { SITE_URL } from "@/lib/site";
 import { APP_VERSION } from "@/lib/version";
@@ -70,7 +71,7 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body>
         <Providers>
-          <AppShell>{children}</AppShell>
+          <AppShell footer={<SeoFooter />}>{children}</AppShell>
         </Providers>
         <ServiceWorker />
       </body>

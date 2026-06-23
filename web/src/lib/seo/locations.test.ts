@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { slugify, countryName, countrySlug, resolveCityPath, resolveCityLoose, resolveRegion, citiesInRegion, allRegionPaths, cityPath, topCityParams, nearbyCities, allCityPaths, cityPathCount, shadowedCityPaths } from "./locations";
 
 describe("seo/locations slugs", () => {
@@ -18,6 +18,14 @@ describe("seo/locations slugs", () => {
 });
 
 describe("seo/locations path resolution", () => {
+  // Warm the lazy index once: the first resolver call parses the ~50MB / 1.15M-place
+  // dataset + builds the slug/grid maps, which can exceed a single test's default
+  // 20s timeout under full-suite parallel load. Pay it here with headroom so the
+  // individual assertions stay fast.
+  beforeAll(() => {
+    resolveCityPath(["france", "paris"]);
+  }, 90_000);
+
   it("resolves canonical 2-level city paths", () => {
     expect(resolveCityPath(["france", "paris"])?.city.name).toBe("Paris");
     expect(resolveCityPath(["germany", "berlin"])?.city.name).toBe("Berlin");
