@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/network/upstream.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -57,7 +58,7 @@ final longrangeProvider = FutureProvider<LongrangeData>((ref) async {
   final client = ref.read(dioClientProvider);
 
   // Deterministic 16-day spine (required).
-  final data = await client.getJson('https://api.open-meteo.com/v1/forecast', query: {
+  final data = await client.getJson(Upstream.forecast, query: {
     'latitude': lat,
     'longitude': lon,
     'daily': 'temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,'
@@ -87,7 +88,7 @@ final longrangeProvider = FutureProvider<LongrangeData>((ref) async {
   // Ensemble confidence cone (best-effort; hidden on any failure).
   final cone = <LrConePoint>[];
   try {
-    final ed = await client.getJson('https://ensemble-api.open-meteo.com/v1/ensemble', query: {
+    final ed = await client.getJson(Upstream.ensemble, query: {
       'latitude': lat,
       'longitude': lon,
       'daily': 'temperature_2m_max',

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/network/upstream.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -105,7 +106,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
 
     try {
       final client = ref.read(dioClientProvider);
-      final data = await client.getJson('https://api.open-meteo.com/v1/forecast', query: {
+      final data = await client.getJson(Upstream.forecast, query: {
         'latitude': pts.map((p) => p[0].toStringAsFixed(3)).join(','),
         'longitude': pts.map((p) => p[1].toStringAsFixed(3)).join(','),
         'daily': 'temperature_2m_max,precipitation_probability_max',

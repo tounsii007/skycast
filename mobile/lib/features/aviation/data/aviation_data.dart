@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/network/upstream.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -97,7 +98,7 @@ final aviationProvider = FutureProvider<AviationData>((ref) async {
     for (final p in aviationLevels) ...['wind_speed_${p}hPa', 'wind_direction_${p}hPa', 'temperature_${p}hPa'],
     for (final p in [925, 850, 700, 500]) 'relative_humidity_${p}hPa',
   ];
-  final data = await client.getJson('https://api.open-meteo.com/v1/forecast', query: {
+  final data = await client.getJson(Upstream.forecast, query: {
     'latitude': lat,
     'longitude': lon,
     'current': 'temperature_2m,dew_point_2m,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,'

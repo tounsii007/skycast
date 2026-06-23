@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../../../core/network/upstream.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -83,7 +84,7 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
       String cc = '';
       try {
         final j = await ref.read(dioClientProvider).getJson(
-          'https://api.bigdatacloud.net/data/reverse-geocode-client',
+          Upstream.revgeo,
           query: {'latitude': pos.latitude, 'longitude': pos.longitude, 'localityLanguage': lang},
         ) as Map<String, dynamic>;
         name = (j['city'] ?? j['locality'] ?? j['principalSubdivision'] ?? name) as String;

@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import '../../../core/network/upstream.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../../core/network/dio_client.dart';
 import '../domain/entities/weather_entities.dart';
@@ -64,7 +65,7 @@ Future<ReverseGeo?> reverseGeocode(
 }) async {
   try {
     final j = await client.getJson(
-      'https://api.bigdatacloud.net/data/reverse-geocode-client',
+      Upstream.revgeo,
       query: {'latitude': latitude, 'longitude': longitude, 'localityLanguage': lang},
       cancel: cancel,
     ) as Map<String, dynamic>;

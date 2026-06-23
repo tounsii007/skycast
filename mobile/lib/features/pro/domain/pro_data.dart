@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/network/upstream.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 
@@ -156,7 +157,7 @@ final proDataProvider = FutureProvider<ProData>((ref) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
   final client = ref.read(dioClientProvider);
   final data = await client.getJson(
-    'https://api.open-meteo.com/v1/forecast',
+    Upstream.forecast,
     query: {
       'latitude': lat,
       'longitude': lon,
@@ -172,7 +173,7 @@ final proDataProvider = FutureProvider<ProData>((ref) async {
   // Best-effort marine fetch (separate Open-Meteo host; null inland or on error).
   double? wh, wp, wdir;
   try {
-    final md = await client.getJson('https://marine-api.open-meteo.com/v1/marine', query: {
+    final md = await client.getJson(Upstream.marine, query: {
       'latitude': lat,
       'longitude': lon,
       'current': 'wave_height,wave_period,wave_direction',

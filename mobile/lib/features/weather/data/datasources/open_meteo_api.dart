@@ -1,20 +1,22 @@
 import 'package:dio/dio.dart';
 import '../../../../core/network/dio_client.dart';
+import '../../../../core/network/upstream.dart';
 import '../../domain/entities/weather_entities.dart';
 
-/// Open-Meteo client — keyless geocoding, forecast, air quality.
+/// Weather client — keyless geocoding, forecast, air quality, ALL via the SKYCAST
+/// backend passthrough (Upstream.*), never a provider directly.
 class OpenMeteoApi {
   final DioClient client;
   OpenMeteoApi(this.client);
 
-  static const _geo = 'https://geocoding-api.open-meteo.com/v1';
-  static const _forecast = 'https://api.open-meteo.com/v1/forecast';
-  static const _air = 'https://air-quality-api.open-meteo.com/v1/air-quality';
+  static const _geo = Upstream.geocoding; // == geocoding-api/v1/search
+  static const _forecast = Upstream.forecast;
+  static const _air = Upstream.airQuality;
 
   Future<List<GeoPlace>> geocode(String query, {String language = 'en', CancelToken? cancel}) async {
     final q = query.trim();
     if (q.length < 2) return [];
-    final data = await client.getJson('$_geo/search', query: {
+    final data = await client.getJson(_geo, query: {
       'name': q,
       'count': 10,
       'language': language, // localized place names

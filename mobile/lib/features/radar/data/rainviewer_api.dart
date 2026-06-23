@@ -1,4 +1,5 @@
 import '../../../core/network/dio_client.dart';
+import '../../../core/network/upstream.dart';
 
 class RadarFrame {
   final int time;
@@ -19,7 +20,7 @@ class RainViewerApi {
   RainViewerApi(this.client);
 
   Future<RainViewerData> fetch() async {
-    final data = await client.getJson('https://api.rainviewer.com/public/weather-maps.json');
+    final data = await client.getJson(Upstream.radarIndex);
     final host = data['host'] ?? 'https://tilecache.rainviewer.com';
     final radar = <RadarFrame>[];
     for (final f in (data['radar']?['past'] as List? ?? [])) {

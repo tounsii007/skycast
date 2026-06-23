@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/network/upstream.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers/app_providers.dart';
@@ -140,7 +141,7 @@ final climateProvider = FutureProvider<ClimateData>((ref) async {
   final client = ref.read(dioClientProvider);
   final now = DateTime.now();
   Future<_Archive> pull(String start, String end) async {
-    final data = await client.getJson('https://archive-api.open-meteo.com/v1/archive', query: {
+    final data = await client.getJson(Upstream.archive, query: {
       'latitude': lat,
       'longitude': lon,
       'start_date': start,

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/network/upstream.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/widgets/charts.dart' show RoseSector;
@@ -139,7 +140,7 @@ class History {
 final historyProvider = FutureProvider.family<History, int>((ref, days) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
   final client = ref.read(dioClientProvider);
-  final data = await client.getJson('https://api.open-meteo.com/v1/forecast', query: {
+  final data = await client.getJson(Upstream.forecast, query: {
     'latitude': lat,
     'longitude': lon,
     'daily': 'weather_code,temperature_2m_max,temperature_2m_min,temperature_2m_mean,'
