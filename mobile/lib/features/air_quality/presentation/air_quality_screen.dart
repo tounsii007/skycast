@@ -8,6 +8,7 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/arc_gauge.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../ai/domain/copilot_engine.dart';
@@ -26,12 +27,7 @@ class AirQualityScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(icon: Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
-        title: Text(l.t('title.airQuality'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
-      ),
+      appBar: SkyAppBar(l.t('title.airQuality')),
       body: WeatherBackground(
         kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
         isDay: forecast?.current.isDay ?? true,

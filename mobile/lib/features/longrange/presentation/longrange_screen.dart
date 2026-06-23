@@ -11,6 +11,7 @@ import '../../../core/widgets/arc_gauge.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -28,12 +29,7 @@ class LongrangeScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(icon: Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
-        title: Text(l.t('page.longrangeTitle'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-      ),
+      appBar: SkyAppBar(l.t('page.longrangeTitle')),
       body: WeatherBackground(
         kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
         isDay: fc?.current.isDay ?? true,

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.5
+- Maintainability: the seven byte-identical secondary-screen app bars are now a
+  single `SkyAppBar` widget (one source of truth for the back button + title);
+  removed the duplicated `_bar` helper in the severe screen. Build-config TODOs
+  (application id, signing) resolved in 1.3.2.
+
 ## 1.3.4
 - Performance: off-screen tabs no longer animate — `TickerMode` mutes the four
   hidden `IndexedStack` tabs so only the visible one spends frames/battery
