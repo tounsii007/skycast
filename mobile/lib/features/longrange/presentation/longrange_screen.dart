@@ -9,6 +9,7 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/arc_gauge.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/longrange_data.dart';
@@ -35,7 +36,7 @@ class LongrangeScreen extends ConsumerWidget {
         kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
         isDay: fc?.current.isDay ?? true,
         child: async.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonList(),
           error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
           data: (d) {
             if (d.days.isEmpty) {
@@ -43,7 +44,14 @@ class LongrangeScreen extends ConsumerWidget {
             }
             final tr = d.trend16;
             final trend = tr > 0.5 ? (l.t('lr.warming'), AppColors.hot) : tr < -0.5 ? (l.t('lr.cooling'), AppColors.cold) : (l.t('lr.steady'), AppColors.inkSoft);
-            return ListView(
+            return RefreshIndicator(
+              color: AppColors.primary,
+              backgroundColor: AppColors.surface,
+              onRefresh: () async {
+                ref.invalidate(longrangeProvider);
+                await ref.read(longrangeProvider.future);
+              },
+              child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
               children: [
                 Padding(
@@ -67,7 +75,7 @@ class LongrangeScreen extends ConsumerWidget {
                 const SizedBox(height: 14),
                 _disclaimer(l),
               ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
-            );
+            ));
           },
         ),
       ),

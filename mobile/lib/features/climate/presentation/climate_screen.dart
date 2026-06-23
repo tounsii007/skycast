@@ -8,6 +8,7 @@ import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/climate_data.dart';
@@ -34,9 +35,16 @@ class ClimateScreen extends ConsumerWidget {
         kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
         isDay: fc?.current.isDay ?? true,
         child: async.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonList(),
           error: (_, _) => Center(child: Text(l.t('lbl.couldntLoad'), style: const TextStyle(color: AppColors.inkDim))),
-          data: (c) => ListView(
+          data: (c) => RefreshIndicator(
+            color: AppColors.primary,
+            backgroundColor: AppColors.surface,
+            onRefresh: () async {
+              ref.invalidate(climateProvider);
+              await ref.read(climateProvider.future);
+            },
+            child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
             children: [
               Padding(
@@ -59,7 +67,7 @@ class ClimateScreen extends ConsumerWidget {
               const SizedBox(height: 14),
               _source(l, c),
             ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
-          ),
+          )),
         ),
       ),
     );
