@@ -1,8 +1,8 @@
 import 'dart:async';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' hide TextDirection;
@@ -177,6 +177,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   }
 
   void _setOverlay(MapOverlay o) {
+    HapticFeedback.selectionClick();
     setState(() => _overlay = o);
     ref.read(sharedPreferencesProvider).setInt('skycast.map.overlay', o.index);
     if (o.isField) {
@@ -460,6 +461,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
               child: _BasemapRow(
                 index: _style,
                 onChange: (i) {
+                  HapticFeedback.selectionClick();
                   setState(() => _style = i);
                   ref.read(sharedPreferencesProvider).setInt('skycast.map.style', i);
                 },

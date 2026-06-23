@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -173,7 +174,10 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
                         size: 20,
                         color: favNotifier.isFavorite(p) ? AppColors.warning : AppColors.inkDim,
                       ),
-                      onPressed: () => favNotifier.toggle(p),
+                      onPressed: () {
+                        HapticFeedback.selectionClick();
+                        favNotifier.toggle(p);
+                      },
                     ),
                   );
                 },

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
@@ -342,7 +343,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   Widget _pill(String label, bool active, VoidCallback onTap) => Padding(
         padding: const EdgeInsetsDirectional.only(end: 8),
         child: GestureDetector(
-          onTap: onTap,
+          onTap: () {
+            HapticFeedback.selectionClick();
+            onTap();
+          },
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             decoration: BoxDecoration(
@@ -360,7 +364,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: 8),
       child: GestureDetector(
-        onTap: () => setState(() => _cat = c),
+        onTap: () {
+          HapticFeedback.selectionClick();
+          setState(() => _cat = c);
+        },
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
