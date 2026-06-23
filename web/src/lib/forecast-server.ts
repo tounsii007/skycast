@@ -4,6 +4,7 @@
 // and lets Next cache the result via `next.revalidate` (ISR). Reuses the shared
 // field lists + mapRawForecast so it can't drift from the rest of the app.
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
+import { fetchMetNoForecast, fetchMetNoBriefs } from "@/app/api/_metno";
 import {
   FORECAST_CURRENT_VARS,
   FORECAST_HOURLY_VARS,
@@ -26,10 +27,16 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
       `&current=${FORECAST_CURRENT_VARS}&hourly=${FORECAST_HOURLY_VARS}&daily=${FORECAST_DAILY_VARS}` +
       `&timezone=auto&forecast_days=15`,
   );
-  const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
-  if (!res.ok) throw new Error(`forecast_${res.status}`);
-  const d = (await res.json()) as RawForecast;
-  return mapRawForecast(d);
+  try {
+    const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+    if (res.ok) return mapRawForecast((await res.json()) as RawForecast);
+  } catch {
+    /* network error → MET Norway below */
+  }
+  // Open-Meteo down/throttled (429) → MET Norway, mapped into the same shape, so the
+  // SEO page stays populated instead of falling back to a 404 / "unavailable".
+  const metno = await fetchMetNoForecast(lat, lon);
+  return mapRawForecast(metno as unknown as RawForecast);
 }
 
 /** Fetch + map the current air-quality (AQI, pollutants, pollen) for a coordinate,
@@ -62,10 +69,24 @@ export async function getBriefsDirect(
       `${OM.forecast}?latitude=${lats}&longitude=${lons}` +
         `&current=${BRIEF_CURRENT_VARS}&daily=${BRIEF_DAILY_VARS}&timezone=auto&forecast_days=1`,
     );
-    const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
-    if (!res.ok) throw new Error(`briefs_${res.status}`);
-    const data = (await res.json()) as RawForecast | RawForecast[];
-    const arr = Array.isArray(data) ? data : [data];
+    let arr: RawForecast[] | null = null;
+    try {
+      const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+      if (res.ok) {
+        const data = (await res.json()) as RawForecast | RawForecast[];
+        arr = Array.isArray(data) ? data : [data];
+      }
+    } catch {
+      /* network error → MET Norway below */
+    }
+    if (!arr) {
+      // Open-Meteo throttled → bounded per-point MET Norway fallback (the leading
+      // contiguous run stays index-aligned with the caller's points), so the
+      // /best-weather rankings + /compare populate under a 429 instead of going empty.
+      const metno = await fetchMetNoBriefs(slice.map((p) => p.lat), slice.map((p) => p.lon), Math.min(slice.length, 30), 8);
+      if (!metno.length) throw new Error("briefs_429");
+      arr = metno as unknown as RawForecast[];
+    }
     for (const el of arr) out.push(mapBrief(el));
   }
   return out;
