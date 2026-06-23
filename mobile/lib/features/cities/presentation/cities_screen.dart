@@ -654,7 +654,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                 ],
               ),
             ),
-            IconButton(onPressed: () => setState(() => _tap = null), icon: const Icon(Icons.close_rounded, color: AppColors.inkDim)),
+            IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, onPressed: () => setState(() => _tap = null), icon: const Icon(Icons.close_rounded, color: AppColors.inkDim)),
           ],
         ),
       ),

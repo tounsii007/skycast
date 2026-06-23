@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.4
+- Accessibility: localized tooltips / screen-reader labels on every icon-only
+  control (back, close, favourite) across the data screens — the back/close
+  labels come from the platform's own translations (all 30 locales).
+- Localization: complete 30-language coverage — every UI string now resolves in
+  all locales, no English fallbacks (verified by `tool/check_i18n.mjs`).
+
 ## 1.2.0
 - Unified weather map: overlay axis (radar / clouds / temperature / wind) x 8
   basemap styles, frosted-glass controls and live tile-thumbnail style swatches.

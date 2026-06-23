@@ -31,7 +31,7 @@ class LongrangeScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), onPressed: () => Navigator.of(context).pop()),
+        leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: () => Navigator.of(context).pop()),
         title: Text(l.t('page.longrangeTitle'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
       ),
       body: WeatherBackground(
