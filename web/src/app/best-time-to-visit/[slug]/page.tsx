@@ -5,7 +5,8 @@ import { resolvePlaceLoose } from "@/lib/seo/locations";
 import { getClimateBrief } from "@/lib/climate-server";
 import { SITE_URL } from "@/lib/site";
 import { ACCENTS } from "@/lib/colors";
-import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { seoRobots } from "@/lib/seo/robots";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
@@ -37,6 +38,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    // Cities resolve with their population; countries pass (pop=MAX). noindex the
+    // small-town long tail so only substantive destinations carry an indexable guide.
+    robots: seoRobots(p.pop),
     alternates: { canonical },
     openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
@@ -86,7 +90,11 @@ export default async function BestTimeToVisitPage({ params }: Props) {
     { q: `When is the best time to visit ${p.name}?`, a: summary },
     { q: `What is the weather like in ${p.name} year-round?`, a: `Average monthly temperatures in ${p.name} range from ${round(Math.min(...temps.filter((t): t is number => t != null)))}°C to ${round(Math.max(...temps.filter((t): t is number => t != null)))}°C across the year.` },
   ];
-  const ld = jsonLdScript([trailLd([{ name: "Home", url: "" }, { name: `Best time to visit ${p.name}`, url: `/best-time-to-visit/${p.slug}` }]), faqLd(faqs)]);
+  const ld = jsonLdScript([
+    trailLd([{ name: "Home", url: "" }, { name: `Best time to visit ${p.name}`, url: `/best-time-to-visit/${p.slug}` }]),
+    webPageLd({ path: `/best-time-to-visit/${p.slug}`, name: `Best Time to Visit ${p.name}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    faqLd(faqs),
+  ]);
 
   return (
     <div className="space-y-5 pb-6">
@@ -119,6 +127,7 @@ export default async function BestTimeToVisitPage({ params }: Props) {
         <p className="mt-3 text-[11px] text-ink-dim">Green months are the most comfortable to visit (mild temperatures and lower rainfall). Based on the {clim.baseline} climate normals.</p>
       </section>
     <FaqList faqs={faqs} />
+      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">Travel-timing guidance from 10 years of climate normals · Data: Open-Meteo / ECMWF ERA5.</Link>
     </div>
   );
 }

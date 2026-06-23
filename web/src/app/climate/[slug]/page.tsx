@@ -7,7 +7,8 @@ import type { ClimateRecord } from "@/lib/climate";
 import { tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
-import { trailLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { seoRobots } from "@/lib/seo/robots";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
@@ -33,6 +34,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    // ERA5-backed deep tier: noindex the small-population long tail (same 500 gate as
+    // air-quality/pollen) so only substantive cities carry an indexable climate page.
+    robots: seoRobots(r.city.pop),
     alternates: { canonical },
     openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
@@ -54,14 +58,9 @@ export default async function ClimateCityPage({ params }: Props) {
     clim = null;
   }
 
-  if (!clim) {
-    return (
-      <div className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Climate of {city.name}, {country}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-ink-dim">Climate data is temporarily unavailable. Please refresh in a moment.</p>
-      </div>
-    );
-  }
+  // No ERA5 data → return a 404 rather than a thin, indexable near-empty page (the
+  // page self-heals on the next ISR revalidation once the climate brief is available).
+  if (!clim) notFound();
 
   const temps = clim.monthlyTempNormal;
   const valid = temps.map((t, m) => ({ t, m })).filter((x): x is { t: number; m: number } => x.t != null);
@@ -89,7 +88,12 @@ export default async function ClimateCityPage({ params }: Props) {
     { q: `What is the climate like in ${city.name}?`, a: summary },
     { q: `What is the hottest month in ${city.name}?`, a: `The warmest month in ${city.name} is ${MONTHS_LONG[warmest.m]}, with an average temperature of ${round(warmest.t)}°C.` },
   ];
-  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Climate", url: `/climate/${citySlug(city)}` }]), placeLd(city), faqLd(faqs)]);
+  const ld = jsonLdScript([
+    trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Climate", url: `/climate/${citySlug(city)}` }]),
+    placeLd(city),
+    webPageLd({ path: `/climate/${citySlug(city)}`, name: `${city.name} Climate`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    faqLd(faqs),
+  ]);
 
   return (
     <div className="space-y-5 pb-6">
@@ -142,6 +146,7 @@ export default async function ClimateCityPage({ params }: Props) {
         </div>
       </section>
     <FaqList faqs={faqs} />
+      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">Climate averages from 10 years of ERA5 reanalysis · updated daily · Data: Open-Meteo / ECMWF ERA5.</Link>
     </div>
   );
 }

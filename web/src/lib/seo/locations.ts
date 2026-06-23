@@ -260,6 +260,7 @@ export interface ResolvedPlace {
   countryCode: string;
   isCountry: boolean;
   slug: string; // canonical slug (citySlug for cities, countrySlug for countries)
+  pop: number; // population (countries → MAX, so they always pass the noindex gate)
 }
 
 /** Resolve a loose place slug to representative coordinates: a city (or its
@@ -269,11 +270,11 @@ export interface ResolvedPlace {
  *  (nizza→nice, usa→united-states) onto a single canonical URL. */
 export function resolvePlaceLoose(slug: string): ResolvedPlace | null {
   const city = resolveCityLoose([slug]);
-  if (city) return { lat: city.city.lat, lon: city.city.lon, name: city.city.name, countryCode: city.city.countryCode, isCountry: false, slug: citySlug(city.city) };
+  if (city) return { lat: city.city.lat, lon: city.city.lon, name: city.city.name, countryCode: city.city.countryCode, isCountry: false, slug: citySlug(city.city), pop: city.city.pop };
   const cc = countryCodeFromSlug(slug);
   if (cc) {
     const top = topCitiesOf(cc, 1)[0];
-    if (top) return { lat: top.lat, lon: top.lon, name: countryName(cc), countryCode: cc, isCountry: true, slug: countrySlug(cc) };
+    if (top) return { lat: top.lat, lon: top.lon, name: countryName(cc), countryCode: cc, isCountry: true, slug: countrySlug(cc), pop: Number.MAX_SAFE_INTEGER };
   }
   return null;
 }
