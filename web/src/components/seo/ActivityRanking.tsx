@@ -3,6 +3,7 @@
 // world's major cities by the activity engine off one batched briefs call.
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowDown, ArrowUp, Droplet, Wind } from "lucide-react";
 import { topWorldCities, cityPath, countryName } from "@/lib/seo/locations";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { activityScore, activityBand, ACTIVITY_META, type Activity } from "@/lib/seo/activity-score";
@@ -10,6 +11,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 
 const N = 60;
 const round = (n: number) => Math.round(n);
@@ -44,7 +46,7 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
   const lower = name.toLowerCase();
   const cities = topWorldCities(N);
 
-  let ranked: Array<{ city: (typeof cities)[number]; score: number; temp: number; code: number }> = [];
+  let ranked: Array<{ city: (typeof cities)[number]; score: number; temp: number; tempMin: number; tempMax: number; code: number; isDay: boolean; windSpeed: number; precip: number }> = [];
   try {
     const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
     ranked = cities
@@ -52,7 +54,7 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
         const b = briefs[i];
         if (!b) return null;
         const score = activityScore(activity, { temp: b.temperature, windSpeed: b.windSpeed, precipProb: b.precipProbMax, cloudCover: b.cloudCover, weatherCode: b.weatherCode });
-        return { city, score, temp: b.temperature, code: b.weatherCode };
+        return { city, score, temp: b.temperature, tempMin: b.tempMin, tempMax: b.tempMax, code: b.weatherCode, isDay: b.isDay, windSpeed: b.windSpeed, precip: b.precipProbMax };
       })
       .filter((r): r is NonNullable<typeof r> => r !== null)
       .sort((a, b) => b.score - a.score)
@@ -96,11 +98,20 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
               <li key={`${r.city.name}-${r.city.lat}`}>
                 <Link href={cityPath(r.city)} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition hover:bg-white/5 hover:ring-1 hover:ring-white/15">
                   <span className="w-6 shrink-0 text-center text-sm font-semibold text-ink-dim">{i + 1}</span>
+                  <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-9 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium text-ink">{r.city.name}<span className="ml-1.5 text-xs font-normal text-ink-dim">{countryName(r.city.countryCode)}</span></div>
-                    <div className="truncate text-xs text-ink-dim">{cond} · {round(r.temp)}°C · {BAND_LABEL[activityBand(r.score)]}</div>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-dim tnum">
+                      <span className="text-ink-soft">{cond} · {BAND_LABEL[activityBand(r.score)]}</span>
+                      <span className="inline-flex items-center gap-0.5">
+                        <ArrowUp className="size-2.5 text-hot" aria-hidden="true" />{round(r.tempMax)}°
+                        <ArrowDown className="ms-0.5 size-2.5 text-cold" aria-hidden="true" />{round(r.tempMin)}°
+                      </span>
+                      <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{round(r.windSpeed)} km/h</span>
+                      <span className="inline-flex items-center gap-0.5"><Droplet className="size-2.5" aria-hidden="true" />{round(r.precip)}%</span>
+                    </div>
                   </div>
-                  <div className="flex w-24 shrink-0 items-center gap-2" aria-hidden="true">
+                  <div className="hidden w-24 shrink-0 items-center sm:flex" aria-hidden="true">
                     <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
                       <span className="block h-full rounded-full" style={{ width: `${r.score}%`, background: col }} />
                     </span>
