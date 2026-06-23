@@ -85,10 +85,17 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(color: color.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(14)),
-              child: Text(flightCatNames[cat], style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: color)),
+            // The category encoded severity in colour only — give it an explicit
+            // screen-reader label ("Flight category: VFR") instead of just "VFR".
+            Semantics(
+              label: '${l.t('fw.category')}: ${flightCatNames[cat]}',
+              image: true,
+              excludeSemantics: true,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                decoration: BoxDecoration(color: color.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(14)),
+                child: Text(flightCatNames[cat], style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: color)),
+              ),
             ),
             const SizedBox(width: 16),
             Expanded(

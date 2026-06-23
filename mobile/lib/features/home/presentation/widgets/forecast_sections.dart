@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/units.dart';
+import '../../../../core/utils/weather_codes.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/widgets/weather_glyph.dart';
 import '../../../weather/domain/entities/weather_entities.dart';
@@ -50,7 +51,15 @@ class HourlyStrip extends StatelessWidget {
               itemBuilder: (_, i) {
                 final h = hours[i];
                 final isNow = i == 0;
-                return Container(
+                final timeLabel = isNow ? context.l10n.t('lbl.now') : DateFormat.j().format(h.time);
+                // One merged screen-reader announcement per chip (time, temp,
+                // condition, precip-prob) instead of disjoint fragments.
+                return Semantics(
+                  label: '$timeLabel, ${fmtTemp(h.temperature, units)}, '
+                      '${localizedCondition(weatherKind(h.weatherCode), Localizations.localeOf(context).languageCode)}, '
+                      '${h.precipitationProbability}%',
+                  excludeSemantics: true,
+                  child: Container(
                   width: 60,
                   decoration: BoxDecoration(
                     color: isNow ? AppColors.primary.withValues(alpha: 0.14) : Colors.transparent,
@@ -88,7 +97,7 @@ class HourlyStrip extends StatelessWidget {
                       ]),
                     ],
                   ),
-                );
+                ));
               },
             ),
           ),
