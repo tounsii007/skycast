@@ -16,11 +16,13 @@ import { StatsChart } from "@/components/dashboard/StatsChart";
 import { TravelCard } from "@/components/dashboard/TravelCard";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
+import { NearbyCities } from "@/components/dashboard/NearbyCities";
 
 export default function DashboardPage() {
   return (
     <DashboardGate>
-    <div className="grid gap-3 pb-6 sm:gap-4 lg:grid-cols-3">
+    <div className="grid content-start gap-3 pb-6 sm:gap-4">
+    <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
       {/* Main column. Goes 2/3-wide beside the sidebar from `lg` (tablet
           landscape, when the nav rail appears) — not `xl` — so the tablet range
           fills the width instead of stretching to one tall column. */}
@@ -69,6 +71,10 @@ export default function DashboardPage() {
         <SunriseSunsetCard />
         <TravelCard />
       </div>
+    </div>
+    {/* Cities nearby — full-width strip at the very bottom of the overview, like the
+        SEO city page. Lazy (dynamic world-cities import); click switches the live city. */}
+    <NearbyCities />
     </div>
     </DashboardGate>
   );

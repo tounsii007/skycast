@@ -70,6 +70,7 @@ export const EXTRA: Record<string, Dict> = {
     "cmp.faqQ1": "Is the weather better in {a} or {b}?",
     "cmp.faqQ2": "What is the temperature in {a} vs {b}?",
     "cmp.faqA2": "{a}: {ta}. {b}: {tb}.",
+    "sec.nearbyCities": "Nearby cities",
     "nav.countries": "Countries",
     "nav.countriesShort": "Countries",
     "nav.favorites": "Favorites",
@@ -405,6 +406,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sector-specific intelligence at a glance — solar and wind energy yield, aviation, agriculture and marine conditions."
   },
   "de": {
+    "sec.nearbyCities": "Städte in der Nähe",
     "cmp.title": "{a} vs. {b} — Wetter",
     "cmp.metric": "Messwert",
     "cmp.temperature": "Temperatur",
@@ -797,6 +799,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Branchenspezifische Erkenntnisse auf einen Blick — Ertrag aus Solar- und Windenergie, Luftfahrt, Landwirtschaft und maritime Bedingungen."
   },
   "fr": {
+    "sec.nearbyCities": "Villes à proximité",
     "cmp.title": "{a} vs {b} — Météo",
     "cmp.metric": "Critère",
     "cmp.temperature": "Température",
@@ -1189,6 +1192,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Renseignements sectoriels — production solaire et éolienne, aviation, agriculture et conditions maritimes.",
   },
   "es": {
+    "sec.nearbyCities": "Ciudades cercanas",
     "cmp.title": "{a} vs {b} — El tiempo",
     "cmp.metric": "Métrica",
     "cmp.temperature": "Temperatura",
@@ -1581,6 +1585,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Inteligencia sectorial: producción de energía solar y eólica, aviación, agricultura y condiciones marinas."
   },
   "it": {
+    "sec.nearbyCities": "Città nelle vicinanze",
     "cmp.title": "{a} vs {b} — Meteo",
     "cmp.metric": "Parametro",
     "cmp.temperature": "Temperatura",
@@ -1973,6 +1978,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informazioni per settori specifici — resa energetica solare ed eolica, aviazione, agricoltura e condizioni marine."
   },
   "pt": {
+    "sec.nearbyCities": "Cidades próximas",
     "cmp.title": "{a} vs {b} — Tempo",
     "cmp.metric": "Métrica",
     "cmp.temperature": "Temperatura",
@@ -2365,6 +2371,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informação específica por setor — produção de energia solar e eólica, aviação, agricultura e condições marítimas."
   },
   "nl": {
+    "sec.nearbyCities": "Steden in de buurt",
     "cmp.title": "{a} vs {b} — Weer",
     "cmp.metric": "Waarde",
     "cmp.temperature": "Temperatuur",
@@ -2757,6 +2764,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sectorspecifieke informatie — opbrengst van zonne- en windenergie, luchtvaart, landbouw en omstandigheden op zee."
   },
   "pl": {
+    "sec.nearbyCities": "Pobliskie miasta",
     "cmp.title": "{a} vs {b} — pogoda",
     "cmp.metric": "Parametr",
     "cmp.temperature": "Temperatura",
@@ -3149,6 +3157,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Wiedza dostosowana do branży — uzysk energii słonecznej i wiatrowej, lotnictwo, rolnictwo i warunki morskie."
   },
   "ru": {
+    "sec.nearbyCities": "Города поблизости",
     "cmp.title": "{a} и {b} — погода",
     "cmp.metric": "Показатель",
     "cmp.temperature": "Температура",
@@ -3540,6 +3549,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Отраслевая аналитика — выработка солнечной и ветровой энергии, авиация, сельское хозяйство и морские условия."
   },
   "uk": {
+    "sec.nearbyCities": "Міста поблизу",
     "cmp.title": "{a} проти {b} — погода",
     "cmp.metric": "Показник",
     "cmp.temperature": "Температура",
@@ -3931,6 +3941,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Галузева аналітика — вироблення сонячної та вітрової енергії, авіація, сільське господарство та морські умови."
   },
   "ro": {
+    "sec.nearbyCities": "Orașe din apropiere",
     "cmp.title": "{a} vs {b} — Vremea",
     "cmp.metric": "Parametru",
     "cmp.temperature": "Temperatură",
@@ -4322,6 +4333,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informații specifice fiecărui sector — randament energetic solar și eolian, aviație, agricultură și condiții maritime."
   },
   "el": {
+    "sec.nearbyCities": "Κοντινές πόλεις",
     "cmp.title": "{a} vs {b} — Καιρός",
     "cmp.metric": "Μέγεθος",
     "cmp.temperature": "Θερμοκρασία",
@@ -4713,6 +4725,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Εξειδικευμένες πληροφορίες ανά τομέα — απόδοση ηλιακής & αιολικής ενέργειας, αεροπορία, γεωργία και θαλάσσιες συνθήκες."
   },
   "cs": {
+    "sec.nearbyCities": "Města v okolí",
     "cmp.title": "{a} vs {b} — Počasí",
     "cmp.metric": "Veličina",
     "cmp.temperature": "Teplota",
@@ -5104,6 +5117,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informace pro konkrétní obory – výnos solární a větrné energie, letectví, zemědělství a podmínky na moři."
   },
   "sk": {
+    "sec.nearbyCities": "Mestá v okolí",
     "cmp.title": "{a} verzus {b} — počasie",
     "cmp.metric": "Ukazovateľ",
     "cmp.temperature": "Teplota",
@@ -5495,6 +5509,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informácie pre konkrétne odvetvia — výnos solárnej a veternej energie, letectvo, poľnohospodárstvo a námorné podmienky."
   },
   "hu": {
+    "sec.nearbyCities": "Közeli városok",
     "cmp.title": "{a} vs {b} — Időjárás",
     "cmp.metric": "Mérőszám",
     "cmp.temperature": "Hőmérséklet",
@@ -5886,6 +5901,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Ágazatspecifikus információk – nap- és szélenergia-hozam, légi közlekedés, mezőgazdaság és tengeri viszonyok.",
   },
   "sv": {
+    "sec.nearbyCities": "Städer i närheten",
     "cmp.title": "{a} vs {b} – Väder",
     "cmp.metric": "Värde",
     "cmp.temperature": "Temperatur",
@@ -6277,6 +6293,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorsspecifik information – energiutbyte från sol- och vindkraft, flyg, jordbruk och förhållanden till sjöss.",
   },
   "da": {
+    "sec.nearbyCities": "Byer i nærheden",
     "cmp.title": "{a} vs {b} — Vejr",
     "cmp.metric": "Måling",
     "cmp.temperature": "Temperatur",
@@ -6668,6 +6685,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorspecifik viden — udbytte fra sol- og vindenergi, luftfart, landbrug og maritime forhold."
   },
   "fi": {
+    "sec.nearbyCities": "Lähellä olevat kaupungit",
     "cmp.title": "{a} vs {b} — sää",
     "cmp.metric": "Mittari",
     "cmp.temperature": "Lämpötila",
@@ -7059,6 +7077,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Toimialakohtaista tietoa – aurinko- ja tuulienergian tuotto, ilmailu, maatalous ja meriolosuhteet."
   },
   "nb": {
+    "sec.nearbyCities": "Byer i nærheten",
     "cmp.title": "{a} vs {b} — vær",
     "cmp.metric": "Måling",
     "cmp.temperature": "Temperatur",
@@ -7450,6 +7469,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Bransjespesifikk innsikt — produksjon fra sol- og vindenergi, luftfart, landbruk og forhold til sjøs."
   },
   "bg": {
+    "sec.nearbyCities": "Близки градове",
     "cmp.title": "{a} срещу {b} — Време",
     "cmp.metric": "Показател",
     "cmp.temperature": "Температура",
@@ -7841,6 +7861,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Специализирана информация по сектори — добив на слънчева и вятърна енергия, авиация, селско стопанство и морски условия.",
   },
   "hr": {
+    "sec.nearbyCities": "Gradovi u blizini",
     "cmp.title": "{a} vs {b} — Vrijeme",
     "cmp.metric": "Mjera",
     "cmp.temperature": "Temperatura",
@@ -8232,6 +8253,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informacije za pojedine sektore — prinos energije sunca i vjetra, zrakoplovstvo, poljoprivreda i uvjeti na moru.",
   },
   "sl": {
+    "sec.nearbyCities": "Bližnja mesta",
     "cmp.title": "{a} proti {b} — vreme",
     "cmp.metric": "Meritev",
     "cmp.temperature": "Temperatura",
@@ -8623,6 +8645,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorsko prilagojeni vpogledi — donos sončne in vetrne energije, letalstvo, kmetijstvo in razmere na morju."
   },
   "lt": {
+    "sec.nearbyCities": "Netoliese esantys miestai",
     "cmp.title": "{a} prieš {b} — orai",
     "cmp.metric": "Rodiklis",
     "cmp.temperature": "Temperatūra",
@@ -9014,6 +9037,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektoriui pritaikyta informacija — saulės ir vėjo energijos gamyba, aviacijos, žemės ūkio ir jūrų sąlygos.",
   },
   "lv": {
+    "sec.nearbyCities": "Tuvējās pilsētas",
     "cmp.title": "{a} pret {b} — laikapstākļi",
     "cmp.metric": "Rādītājs",
     "cmp.temperature": "Temperatūra",
@@ -9405,6 +9429,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Nozarei specifiska informācija — saules un vēja enerģijas ražīgums, aviācija, lauksaimniecība un jūras apstākļi."
   },
   "et": {
+    "sec.nearbyCities": "Lähedal asuvad linnad",
     "cmp.title": "{a} vs {b} — ilm",
     "cmp.metric": "Näitaja",
     "cmp.temperature": "Temperatuur",
@@ -9796,6 +9821,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Valdkonnapõhine teave — päikese- ja tuuleenergia toodang, lennundus, põllumajandus ja meretingimused."
   },
   "ca": {
+    "sec.nearbyCities": "Ciutats properes",
     "cmp.title": "{a} vs {b} — El temps",
     "cmp.metric": "Mesura",
     "cmp.temperature": "Temperatura",
@@ -10187,6 +10213,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Intel·ligència per sectors: producció d'energia solar i eòlica, aviació, agricultura i condicions marítimes."
   },
   "is": {
+    "sec.nearbyCities": "Borgir í nágrenninu",
     "cmp.title": "{a} vs {b} — Veður",
     "cmp.metric": "Mæling",
     "cmp.temperature": "Hitastig",
@@ -10578,6 +10605,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sérsniðin greining eftir geirum — orkuframleiðsla sólar og vinds, flug, landbúnaður og aðstæður á sjó."
   },
   "tr": {
+    "sec.nearbyCities": "Yakındaki şehirler",
     "cmp.title": "{a} - {b} — Hava Durumu",
     "cmp.metric": "Ölçüt",
     "cmp.temperature": "Sıcaklık",
@@ -10969,6 +10997,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektöre özel bilgiler — güneş ve rüzgâr enerjisi verimi, havacılık, tarım ve deniz koşulları.",
   },
   "ar": {
+    "sec.nearbyCities": "مدن قريبة",
     "cmp.title": "{a} ضد {b} — الطقس",
     "cmp.metric": "المقياس",
     "cmp.temperature": "درجة الحرارة",
@@ -11360,6 +11389,7 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "معلومات متخصصة حسب القطاع — إنتاج الطاقة الشمسية وطاقة الرياح، والطيران، والزراعة، والأحوال البحرية."
   },
   "fa": {
+    "sec.nearbyCities": "شهرهای نزدیک",
     "cmp.title": "{a} در برابر {b} — آب‌وهوا",
     "cmp.metric": "شاخص",
     "cmp.temperature": "دما",
