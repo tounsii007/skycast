@@ -4,7 +4,7 @@
 // directly (ISR) and renders localized SEO content + an embedded interactive chart.
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
-import { countryName, countrySlug, cityPath, nearbyCities } from "@/lib/seo/locations";
+import { countryName, countrySlug, cityPath, citySlug, nearbyCities } from "@/lib/seo/locations";
 import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { compass, aqiBand } from "@/lib/units";
@@ -282,6 +282,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.airQuality}</Link>
           <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.pollenForecast}</Link>
           <Link href={`${weatherPrefix}/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.bestWeatherIn(country)}</Link>
+          {/* The vertical/secondary families are EN-only routes, so contextual links to
+              them are emitted on the EN city page (avoids de→en cross-language links on
+              the localized pages) — giving every one of those families rich inbound links. */}
+          {lang === "en" && (
+            <>
+              <Link href={cityPath(city).replace("/weather/", "/outdoor/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Outdoor activity weather</Link>
+              <Link href={cityPath(city).replace("/weather/", "/history/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather history</Link>
+              <Link href={cityPath(city).replace("/weather/", "/faq/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather FAQ</Link>
+              <Link href={`/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Climate &amp; averages</Link>
+              <Link href={`/best-time-to-visit/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Best time to visit</Link>
+            </>
+          )}
         </div>
       </section>
 
