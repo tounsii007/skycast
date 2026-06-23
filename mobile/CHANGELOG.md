@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.2
+- Modern, consistent error/empty states: ErrorRetry now supports a subtitle +
+  custom icon and fades/rises in; the home screen's bespoke error view was
+  folded into it (one source of truth, less duplication).
+
 ## 1.4.1
 - Chart polish: HeatStrip cells are now rounded, and WindRose sectors use a
   radial gradient (lighter centre → fuller edge) for depth.

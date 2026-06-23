@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/flag.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
@@ -52,7 +53,10 @@ class HomeScreen extends ConsumerWidget {
               Expanded(
                 child: forecastAsync.when(
                   loading: () => const _Loading(),
-                  error: (e, _) => _ErrorView(onRetry: () => ref.invalidate(forecastProvider)),
+                  error: (e, _) => ErrorRetry(
+                    subtitle: context.l10n.t('lbl.checkConnection'),
+                    onRetry: () => ref.invalidate(forecastProvider),
+                  ),
                   data: (f) {
                     final air = airAsync.asData?.value;
                     final ctx = CopilotContext(place: place, forecast: f, air: air, units: units, lang: Localizations.localeOf(context).languageCode);
@@ -358,22 +362,3 @@ class _Loading extends StatelessWidget {
       );
 }
 
-class _ErrorView extends StatelessWidget {
-  final VoidCallback onRetry;
-  const _ErrorView({required this.onRetry});
-  @override
-  Widget build(BuildContext context) => Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.cloud_off_rounded, size: 44, color: AppColors.inkDim),
-            const SizedBox(height: 12),
-            Text(context.l10n.t('lbl.couldntLoad'), style: TextStyle(color: AppColors.ink, fontSize: 16)),
-            const SizedBox(height: 4),
-            Text(context.l10n.t('lbl.checkConnection'), style: TextStyle(color: AppColors.inkDim, fontSize: 13)),
-            const SizedBox(height: 16),
-            FilledButton(onPressed: onRetry, child: Text(context.l10n.t('lbl.retry'))),
-          ],
-        ),
-      );
-}

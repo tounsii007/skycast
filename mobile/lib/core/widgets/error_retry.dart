@@ -1,13 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_colors.dart';
 
-/// A consistent, actionable error state — icon + message + optional retry —
-/// so a failed screen is never a dead end (replaces bare "couldnt load" text).
+/// A consistent, actionable error/empty state — icon + message + optional
+/// subtitle + optional retry — so a failed screen is never a dead end. Fades and
+/// rises in for a modern feel. The single source of truth for error states.
 class ErrorRetry extends StatelessWidget {
   final String? message;
+  final String? subtitle;
+  final IconData icon;
   final VoidCallback? onRetry;
-  const ErrorRetry({super.key, this.message, this.onRetry});
+  const ErrorRetry({
+    super.key,
+    this.message,
+    this.subtitle,
+    this.icon = Icons.cloud_off_rounded,
+    this.onRetry,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,15 +28,23 @@ class ErrorRetry extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.cloud_off_rounded, size: 40, color: AppColors.inkDim),
+            Icon(icon, size: 44, color: AppColors.inkDim),
             const SizedBox(height: 12),
             Text(
               message ?? l.t('lbl.couldntLoad'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.ink, fontSize: 15),
+              style: TextStyle(color: AppColors.ink, fontSize: 16),
             ),
+            if (subtitle != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                subtitle!,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppColors.inkDim, fontSize: 13),
+              ),
+            ],
             if (onRetry != null) ...[
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               FilledButton.tonalIcon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh_rounded, size: 18),
@@ -36,6 +54,6 @@ class ErrorRetry extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ).animate().fadeIn(duration: 350.ms).slideY(begin: 0.08, end: 0, curve: Curves.easeOutCubic);
   }
 }
