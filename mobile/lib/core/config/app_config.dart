@@ -27,16 +27,29 @@
 class AppConfig {
   const AppConfig._();
 
-  /// Anthropic Messages API endpoint the [LlmCopilotBackend] POSTs to. Defaults
-  /// to the first-party API; override to target a proxy.
-  static const String copilotLlmEndpoint = String.fromEnvironment(
-    'COPILOT_LLM_ENDPOINT',
-    defaultValue: 'https://api.anthropic.com/v1/messages',
+  /// SKYCAST backend base (mirrors SkycastApi.base) — the app routes its copilot
+  /// LLM call through the backend's keyed passthrough so the Anthropic key lives ONLY
+  /// in the backend, never in the app bundle.
+  static const String _apiBase = String.fromEnvironment(
+    'SKYCAST_API',
+    defaultValue: 'http://localhost:8080/api/v1',
   );
 
-  /// API key sent as the `x-api-key` header. Empty = LLM disabled (rule engine).
-  static const String copilotLlmApiKey =
-      String.fromEnvironment('COPILOT_LLM_API_KEY');
+  /// Anthropic Messages endpoint the [LlmCopilotBackend] POSTs to. Defaults to the
+  /// backend's keyed passthrough (/llm/anthropic); set COPILOT_LLM_ENDPOINT to hit a
+  /// provider directly (not recommended — would put the key in the bundle).
+  static const String copilotLlmEndpoint = String.fromEnvironment(
+    'COPILOT_LLM_ENDPOINT',
+    defaultValue: '$_apiBase/llm/anthropic',
+  );
+
+  /// Sent as the `x-api-key` header. When the endpoint is the backend passthrough the
+  /// backend injects the REAL key and ignores this, so a non-empty placeholder simply
+  /// keeps the LLM backend "configured". Set COPILOT_LLM_API_KEY="" to force the rule engine.
+  static const String copilotLlmApiKey = String.fromEnvironment(
+    'COPILOT_LLM_API_KEY',
+    defaultValue: 'via-skycast-backend',
+  );
 
   /// Claude model id. Defaults to the most capable model; can be lowered to
   /// `claude-sonnet-4-6` or `claude-haiku-4-5` for lower latency/cost.

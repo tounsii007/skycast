@@ -232,7 +232,31 @@ export function soonestAvailableMs(all: Provider[], now = Date.now()): number {
   return soonest === Infinity ? 0 : soonest; // Infinity → all down but none recoverable
 }
 
+// When SKYCAST_BACKEND_ORIGIN is set, the chat providers are reached through the Java
+// backend's keyed LLM passthrough (/api/v1/llm/*) — the API key lives ONLY in the
+// backend, never in the web env. The adapters build the SAME provider-shaped body; only
+// the endpoint changes + a placeholder key keeps the provider "configured" (the backend
+// injects the real key + ignores this one). Failover/cooldown stays here, unchanged.
+const COPILOT_BACKEND = (process.env.SKYCAST_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
+const BACKEND_PLACEHOLDER_KEY = "via-skycast-backend";
+const BACKEND_PROVIDERS: Record<string, { kind: ProviderKind; model: string; tokenField?: "max_tokens" | "max_completion_tokens" }> = {
+  anthropic: { kind: "anthropic", model: process.env.COPILOT_LLM_MODEL ?? "claude-opus-4-8" },
+  gemini: { kind: "gemini", model: process.env.COPILOT_GEMINI_MODEL ?? "gemini-2.5-flash" },
+  groq: { kind: "openai", model: process.env.COPILOT_GROQ_MODEL ?? "llama-3.3-70b-versatile", tokenField: "max_completion_tokens" },
+  openrouter: { kind: "openai", model: process.env.COPILOT_OPENROUTER_MODEL ?? "openai/gpt-oss-20b:free", tokenField: "max_tokens" },
+};
+
 function buildProvider(name: string): Provider | null {
+  if (COPILOT_BACKEND) {
+    const b = BACKEND_PROVIDERS[name];
+    if (!b) return null;
+    const endpoint =
+      name === "gemini"
+        ? `${COPILOT_BACKEND}/api/v1/llm/gemini?model=${encodeURIComponent(b.model)}`
+        : `${COPILOT_BACKEND}/api/v1/llm/${name}`;
+    // The backend injects OpenRouter's ranking headers, so none are needed here.
+    return { name, kind: b.kind, endpoint, model: b.model, apiKey: BACKEND_PLACEHOLDER_KEY, ...(b.tokenField ? { tokenField: b.tokenField } : {}) };
+  }
   if (name === "anthropic") {
     const apiKey = process.env.ANTHROPIC_API_KEY ?? process.env.COPILOT_LLM_API_KEY ?? "";
     if (!apiKey) return null;
