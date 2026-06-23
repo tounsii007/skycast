@@ -74,6 +74,7 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
 
 const Map<String, Map<String, String>> _strings = {
   'fa': {
+    'set.privacy': 'حریم خصوصی', 'set.privacyBody': 'موقعیت شما فقط به Open-Meteo (آب‌وهوا) و BigDataCloud (نام مکان‌ها) ارسال می‌شود. بدون ردیابی، بدون تبلیغات، بدون حساب کاربری. مکان‌های ذخیره‌شده و آخرین پیش‌بینی روی دستگاه شما می‌مانند.',
     'lbl.couldntLoad': 'بارگیری آب‌وهوا ناموفق بود',
     'an.average': 'میانگین',
     'an.coldest': 'سردترین',
@@ -196,6 +197,7 @@ const Map<String, Map<String, String>> _strings = {
   },
 
   'en': {
+    'set.privacy': 'Privacy', 'set.privacyBody': 'Your location is sent only to Open-Meteo (weather) and BigDataCloud (place names). No tracking, no ads, no account. Saved places and the last forecast stay on your device.',
     'nav.home': 'Home', 'nav.radar': 'Radar', 'nav.ai': 'AI', 'nav.explore': 'Explore', 'nav.profile': 'Profile',
     'title.liveRadar': 'Live Radar', 'title.copilot': 'AI Weather Copilot', 'title.explore': 'Explore', 'title.settings': 'Settings',
     'title.airQuality': 'Air Quality & Health', 'title.analytics': 'Weather Analytics', 'title.severe': 'Severe Weather',
@@ -273,6 +275,7 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Today', 'outlook.tomorrow': 'Tomorrow', 'outlook.country': 'Country', 'outlook.day': 'Day',
   },
   'de': {
+    'set.privacy': 'Datenschutz', 'set.privacyBody': 'Dein Standort wird nur an Open-Meteo (Wetter) und BigDataCloud (Ortsnamen) gesendet. Kein Tracking, keine Werbung, kein Konto. Gespeicherte Orte und die letzte Vorhersage bleiben auf deinem Gerät.',
     'nav.home': 'Start', 'nav.radar': 'Radar', 'nav.ai': 'KI', 'nav.explore': 'Entdecken', 'nav.profile': 'Profil',
     'title.liveRadar': 'Live-Radar', 'title.copilot': 'KI-Wetter-Copilot', 'title.explore': 'Entdecken', 'title.settings': 'Einstellungen',
     'title.airQuality': 'Luftqualität & Gesundheit', 'title.analytics': 'Wetter-Analyse', 'title.severe': 'Unwetter',

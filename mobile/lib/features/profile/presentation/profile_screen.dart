@@ -123,7 +123,9 @@ class ProfileScreen extends ConsumerWidget {
             GlassCard(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               child: Column(children: [
-                _tile(Icons.info_outline_rounded, l.t('set.about'), trailing: 'v1.0.0'),
+                _tile(Icons.privacy_tip_outlined, l.t('set.privacy'), onTap: () => _showPrivacy(context)),
+                _divider(),
+                _tile(Icons.info_outline_rounded, l.t('set.about'), trailing: 'v1.2.0'),
               ]),
             ),
             const SizedBox(height: 18),
@@ -195,6 +197,19 @@ class ProfileScreen extends ConsumerWidget {
       leading: Text(flag, style: const TextStyle(fontSize: 22)),
       title: Text(name, style: TextStyle(fontSize: 15, color: AppColors.ink, fontWeight: active ? FontWeight.w700 : FontWeight.w400)),
       trailing: active ? const Icon(Icons.check_rounded, color: AppColors.primary) : null,
+    );
+  }
+
+  void _showPrivacy(BuildContext context) {
+    final l = context.l10n;
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: Text(l.t('set.privacy')),
+        content: Text(l.t('set.privacyBody'), style: const TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.inkSoft)),
+        actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(MaterialLocalizations.of(ctx).okButtonLabel))],
+      ),
     );
   }
 
