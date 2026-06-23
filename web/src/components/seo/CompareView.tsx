@@ -5,6 +5,7 @@
 // (useLocale) — labels, verdict, table and FAQ — with unit-aware values. SSR (default
 // 'en') matches the JSON-LD for Googlebot; the user sees their language.
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
@@ -38,6 +39,7 @@ type Better = "a" | "b" | "none";
 export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
   const { t, code, tag } = useLocale();
   const { units } = useLocation();
+  const reduce = useReducedMotion() ?? false;
   const spd = units === "imperial" ? "mph" : "km/h";
   const aName = localizedCity(a.name, code);
   const bName = localizedCity(b.name, code);
@@ -67,13 +69,39 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
     { q: interp(t("cmp.faqQ2"), { a: aName, b: bName }), a: interp(t("cmp.faqA2"), { a: aName, b: bName, ta: tmp(a.temp), tb: tmp(b.temp) }) },
   ];
 
-  const head = (side: CompareSide, label: string, isWinner: boolean) => (
-    <div className={`flex-1 rounded-2xl p-4 text-center ${isWinner ? "ring-1 ring-white/20" : ""}`} style={{ background: isWinner ? `${scoreColorOf(side.score)}14` : undefined }}>
-      <Link href={side.path} className="text-sm font-semibold text-ink transition hover:underline">{label}</Link>
-      <div className="text-[11px] text-ink-dim">{localizedCountry(side.countryCode, code, side.country)}</div>
-      <div className="mt-1 text-2xl font-bold tnum" style={{ color: scoreColorOf(side.score) }}>{fmtNum(side.score, tag)}<span className="text-xs font-normal text-ink-dim">/100</span></div>
-    </div>
-  );
+  const head = (side: CompareSide, label: string, isWinner: boolean) => {
+    const col = scoreColorOf(side.score);
+    const pct = Math.max(0, Math.min(100, side.score));
+    return (
+      <div
+        className={`relative flex-1 overflow-hidden rounded-2xl p-4 text-center transition ${isWinner ? "ring-1 ring-white/20" : ""}`}
+        style={{ background: isWinner ? `${col}14` : undefined }}
+      >
+        {/* Winner gets a soft accent hairline across the top. */}
+        {isWinner && (
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${col}, transparent)` }} aria-hidden="true" />
+        )}
+        <Link href={side.path} className="text-sm font-semibold text-ink transition hover:underline">{label}</Link>
+        <div className="text-[11px] text-ink-dim">{localizedCountry(side.countryCode, code, side.country)}</div>
+        <div className="mt-1 text-2xl font-bold tnum" style={{ color: col }}>
+          {fmtNum(side.score, tag)}
+          <span className="text-xs font-normal text-ink-dim">/100</span>
+        </div>
+        {/* Animated score bar — the headline number made glanceable. */}
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+          <motion.div
+            className="h-full rounded-full"
+            style={{ background: col, boxShadow: `0 0 8px ${col}66` }}
+            initial={reduce ? false : { width: 0 }}
+            whileInView={{ width: `${pct}%` }}
+            viewport={{ once: true }}
+            animate={reduce ? { width: `${pct}%` } : undefined}
+            transition={{ duration: 0.85, ease: [0.2, 0.8, 0.2, 1], delay: 0.12 }}
+          />
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-5 pb-6">
@@ -104,12 +132,19 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
-              <tr key={r.label} className="border-b border-white/5 last:border-0">
+            {rows.map((r, i) => (
+              <motion.tr
+                key={r.label}
+                className="border-b border-white/5 last:border-0"
+                initial={reduce ? false : { opacity: 0, y: 4 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-20px" }}
+                transition={{ delay: reduce ? 0 : Math.min(i * 0.04, 0.32), duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+              >
                 <td className="px-4 py-2.5 text-ink-dim">{r.label}</td>
                 <td className={`px-4 py-2.5 text-right tnum ${r.better === "a" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.better === "a" ? { color: ACCENTS.good } : undefined}>{r.a}</td>
                 <td className={`px-4 py-2.5 text-right tnum ${r.better === "b" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.better === "b" ? { color: ACCENTS.good } : undefined}>{r.b}</td>
-              </tr>
+              </motion.tr>
             ))}
           </tbody>
         </table>
