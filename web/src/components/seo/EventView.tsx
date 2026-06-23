@@ -7,9 +7,11 @@
 // matches the JSON-LD. Most events fall outside the 16-day live window, so the climate
 // normals for the event months are the headline "weather to expect".
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { CloudRain, Thermometer } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
+import { Tip } from "@/components/ui/chart-tooltip";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum, fmtSpeed, fmtTemp, compass } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
@@ -43,9 +45,17 @@ const round = (n: number) => Math.round(n);
 // caller (same convention as StaleBadge).
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
+// Staggered entrance: each block fades up as the view mounts (reduced-motion safe).
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
+
 export function EventView({ name, city, countryCode, country, months, climate, baseline, live, hosts, children }: EventViewProps) {
   const { t, tag, code } = useLocale();
   const { units } = useLocation();
+  const reduce = useReducedMotion() ?? false;
+  const item = {
+    hidden: { opacity: reduce ? 1 : 0, y: reduce ? 0 : 10 },
+    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: [0.2, 0.8, 0.2, 1] as const } },
+  };
 
   const lCity = localizedCity(city, code);
   const lCountry = localizedCountry(countryCode, code, country);
@@ -66,20 +76,20 @@ export function EventView({ name, city, countryCode, country, months, climate, b
   ];
 
   return (
-    <div className="space-y-5 pb-6">
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+    <motion.div className="space-y-5 pb-6" variants={container} initial="hidden" animate="show">
+      <motion.nav variants={item} className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t("ev.crumb")} · {name}</span>
-      </nav>
+      </motion.nav>
 
-      <header>
+      <motion.header variants={item}>
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{name}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
-      </header>
+      </motion.header>
 
       {live && (
-        <section className="rounded-3xl glass p-5" aria-label={interp(t("ev.live"), { city: lCity })}>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.live"), { city: lCity })}>
           <div className="flex items-end gap-4">
             <span className="tnum text-6xl font-light leading-none text-ink">{fmtTemp(live.temp, units, false, tag)}°</span>
             <div className="pb-1">
@@ -100,11 +110,11 @@ export function EventView({ name, city, countryCode, country, months, climate, b
               </div>
             ))}
           </dl>
-        </section>
+        </motion.section>
       )}
 
       {hosts.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={t("ev.hosts")}>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("ev.hosts")}>
           <h2 className="text-sm font-semibold text-ink">{t("ev.hosts")}</h2>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {hosts.map((h) => (
@@ -117,7 +127,7 @@ export function EventView({ name, city, countryCode, country, months, climate, b
               </div>
             ))}
           </div>
-        </section>
+        </motion.section>
       )}
 
       {!live && hosts.length === 0 && (
@@ -126,7 +136,7 @@ export function EventView({ name, city, countryCode, country, months, climate, b
 
       {/* Typical weather for the event months — climate normals for the host city. */}
       {climate.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={interp(t("ev.typical"), { name })}>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.typical"), { name })}>
           <h2 className="text-sm font-semibold text-ink">{interp(t("ev.typical"), { name })}</h2>
           <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.typicalSub"), { city: lCity, months: monthsLabel, baseline: baseline ? ` · ${baseline}` : "" })}</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -134,20 +144,20 @@ export function EventView({ name, city, countryCode, country, months, climate, b
               <div key={cm.month} className="inset-surface rounded-2xl px-4 py-3">
                 <div className="text-sm font-medium text-ink">{monthLong(cm.month)}</div>
                 <div className="mt-1.5 flex items-center gap-5 text-sm">
-                  <span className="flex items-center gap-1.5 text-ink-soft" title={t("ev.avgTemp")}>
+                  <Tip label={t("ev.avgTemp")} className="items-center gap-1.5 text-ink-soft">
                     <Thermometer className="size-4 text-hot" aria-hidden="true" />{cm.temp != null ? fmtTemp(cm.temp, units, true, tag) : "—"}
-                  </span>
-                  <span className="flex items-center gap-1.5 text-ink-soft" title={t("ev.rain")}>
+                  </Tip>
+                  <Tip label={t("ev.rain")} className="items-center gap-1.5 text-ink-soft">
                     <CloudRain className="size-4 text-brand" aria-hidden="true" />{cm.precip != null ? `${fmtNum(round(cm.precip), tag)} mm` : "—"}
-                  </span>
+                  </Tip>
                 </div>
               </div>
             ))}
           </div>
-        </section>
+        </motion.section>
       )}
 
-      <section className="rounded-3xl glass p-5" aria-label={t("ev.faqHeading")}>
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("ev.faqHeading")}>
         <h2 className="text-sm font-semibold text-ink">{t("ev.faqHeading")}</h2>
         <div className="mt-3 divide-y divide-white/[0.06]">
           {faqs.map((f, i) => (
@@ -157,10 +167,10 @@ export function EventView({ name, city, countryCode, country, months, climate, b
             </details>
           ))}
         </div>
-      </section>
+      </motion.section>
 
-      {children}
-    </div>
+      {children && <motion.div variants={item}>{children}</motion.div>}
+    </motion.div>
   );
 }
 
