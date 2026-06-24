@@ -41,7 +41,7 @@ export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: Page
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{ps(lang, "region.metaDesc", vars)}</p>
       </header>
 
-      <section className="rounded-3xl glass p-5" aria-label="Cities">
+      <section className="rounded-3xl glass p-5" aria-label={ps(lang, "region.cities", vars)}>
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "region.cities", vars)}</h2>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {cities.map((c, i) => (

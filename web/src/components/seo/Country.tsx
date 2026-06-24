@@ -62,7 +62,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
         </div>
       </section>
 
-      <section className="rounded-3xl glass p-5" aria-label="Cities">
+      <section className="rounded-3xl glass p-5" aria-label={ps(lang, "country.cities", { country })}>
         <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "country.cities", { country })}</h2>
         {/* Client grid: localizes city names to the app language + shows a live min/max
             temperature per city + animates in. Paths are precomputed here so the client
@@ -77,7 +77,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       {/* Region tier — so admin1 region hubs aren't reachable only via a single city's
           breadcrumb. Localized (the region hub has a /<lang>/ variant). */}
       {regions.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label="Regions">
+        <section className="rounded-3xl glass p-5" aria-label={ps(lang, "country.regions", { country })}>
           <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.regions", { country })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {regions.map((r) => (
