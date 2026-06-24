@@ -54,7 +54,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
     { label: "SO₂", value: air.so2, p: "so2" },
     { label: "CO", value: air.co, p: "co" },
     // Saharan / desert dust — only present (and relevant) in affected regions, so shown on demand.
-    ...(air.dust > 0 ? [{ label: "Dust", value: air.dust, p: "dust" as Pollutant }] : []),
+    ...(air.dust > 0 ? [{ label: ps(lang, "aqi.pollutant.dust"), value: air.dust, p: "dust" as Pollutant }] : []),
   ];
   // The pollutant sitting in the highest band drives the overall reading.
   const dominant = pollutants.reduce((a, b) => (pollutantLevel(b.p, b.value) > pollutantLevel(a.p, a.value) ? b : a));
@@ -93,7 +93,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
       </header>
 
-      <section className="rounded-3xl glass p-5" aria-label="Air quality index">
+      <section className="rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
         <div className="flex items-center gap-4">
           <span className="grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-bold tracking-tight" style={{ background: `${band.color}1f`, color: band.color }}>
             {fmtNum(round(air.aqi), bcp)}
