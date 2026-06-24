@@ -97,12 +97,13 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   const { code } = useLocale();
   const relocalizedKey = useRef<string>("");
 
-  // Hydrate from localStorage on mount, then auto-detect the current location
-  // with an instant, prompt-free IP lookup so the real city shows immediately
-  // (the San Francisco default never lingers). Precise device geolocation is
-  // PRIVACY-sensitive and is therefore NOT requested here: it must come only
-  // from an explicit user gesture (the "use my location" / "locate me" buttons,
-  // via useGeolocate / CommandSearch), never automatically on load.
+  // Hydrate from localStorage on mount, then auto-detect the CURRENT location.
+  // IP geolocation (keyless, no prompt) lands first as an instant placeholder so a
+  // city shows immediately; then PRECISE device geolocation is requested and, when
+  // granted, supersedes it — IP resolves to the ISP hub (e.g. Frankfurt) while the
+  // browser fix is the user's actual city (e.g. Marburg). Denied/unavailable → the
+  // IP placeholder stands. Requesting precise location on load is intentional here
+  // (the user wants their exact location); the browser remembers the grant/deny.
   useEffect(() => {
     try {
       const p = localStorage.getItem(PLACE_KEY);
@@ -138,11 +139,40 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       }
     };
 
-    // Coarse IP geolocation — keyless, no permission prompt. Precise GPS is
-    // opt-in via a user gesture (see useGeolocate), not auto-requested.
+    // 1) Coarse IP geolocation — instant placeholder (overridden by the precise fix).
+    let preciseApplied = false;
     detectIpLocation(ctrl.signal).then((ip) => {
-      if (ip) apply(ip);
+      if (ip && !preciseApplied) apply(ip);
     });
+
+    // 2) Precise device geolocation — the accurate source. Reverse-geocoded to a
+    //    localized place and applied over the IP placeholder. The browser caches the
+    //    permission, so a granted user is never re-prompted on later loads.
+    if (typeof navigator !== "undefined" && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          if (cancelled) return;
+          const { latitude, longitude } = pos.coords;
+          const seed: GeoPlace = {
+            id: Math.round(latitude * 1000 + longitude),
+            name: "Current location",
+            latitude,
+            longitude,
+            country: "",
+            countryCode: "",
+            timezone: "auto",
+          };
+          const precise = await reverseLocalizePlace(seed, code, ctrl.signal);
+          if (cancelled) return;
+          preciseApplied = true;
+          apply(precise);
+        },
+        () => {
+          /* denied / unavailable → the IP placeholder stands */
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 },
+      );
+    }
 
     return () => {
       cancelled = true;
