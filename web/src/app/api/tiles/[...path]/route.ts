@@ -147,24 +147,36 @@ export async function GET(
   // backend origin is configured, so no client (server included) touches a tile host
   // directly; else fetch the upstream tile directly (default).
   const fetchUrl = BACKEND ? `${BACKEND}/api/v1/tiles?url=${encodeURIComponent(upstream)}` : upstream;
-  const timeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
-  let res: Response;
-  try {
-    res = await fetch(fetchUrl, {
-      signal: timeout,
-      // A couple of upstreams (notably RainViewer/jsDelivr-style CDNs) are picky
-      // about a missing/odd UA; send a stable identifying one.
-      headers: { "user-agent": "skycast-suite (open-source weather app)" },
-    });
-  } catch (e) {
-    const name = (e as { name?: string })?.name;
+  // Flags are small + stable and a page like /travel requests dozens at once, so the
+  // upstream occasionally drops one under that burst — retry a few times (with a short
+  // backoff) so every country resolves. Map tiles fetch once (a retry storm there is worse
+  // than a single dropped tile, which the map re-requests on the next pan anyway).
+  const isFlag = parts[0] === "flag";
+  const attempts = isFlag ? 4 : 1;
+  let res: Response | null = null;
+  let lastName: string | undefined;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const r = await fetch(fetchUrl, {
+        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+        // A couple of upstreams (notably RainViewer/jsDelivr-style CDNs) are picky
+        // about a missing/odd UA; send a stable identifying one.
+        headers: { "user-agent": "skycast-suite (open-source weather app)" },
+      });
+      if (r.ok && r.body) {
+        res = r;
+        break;
+      }
+    } catch (e) {
+      lastName = (e as { name?: string })?.name;
+    }
+    if (isFlag && i < attempts - 1) await new Promise((s) => setTimeout(s, 150 * (i + 1)));
+  }
+  if (!res) {
     return new Response("upstream_error", {
-      status: name === "TimeoutError" ? 504 : 502,
+      status: lastName === "TimeoutError" ? 504 : 502,
       headers: { "cache-control": "no-store" },
     });
-  }
-  if (!res.ok || !res.body) {
-    return new Response("upstream_error", { status: 502, headers: { "cache-control": "no-store" } });
   }
 
   // Stream the bytes straight through with the upstream content-type and our

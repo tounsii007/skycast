@@ -29,6 +29,7 @@ import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { ACCENTS } from "@/lib/colors";
 import { fmtNum, fmtSpeed, fmtTemp, tempColor } from "@/lib/units";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
@@ -613,7 +614,7 @@ export function TravelExplorer() {
                               }`}
                             >
                               <span
-                                className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                                className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${warn.sev >= 2 ? "skycast-alarm" : ""}`}
                                 style={{ background: `${warnColor}22`, color: warnColor }}
                               >
                                 <AlertTriangle className="size-3" aria-hidden="true" /> {t("travel.warning")}
@@ -638,7 +639,7 @@ export function TravelExplorer() {
                     <div>
                       <div className="flex items-center gap-2">
                         <AnimatedWeatherIcon code={r.brief.weatherCode} isDay={r.brief.isDay} temp={r.brief.temperature} windSpeed={r.brief.windSpeed} label={localizedCondition(r.brief.weatherCode, code)} className="size-10" />
-                        <span className="text-4xl font-light text-ink">{fmtTemp(r.brief.temperature, units, true, tag)}</span>
+                        <span className={hotCls("text-4xl font-light text-ink", r.brief.temperature)} style={hotStyle(r.brief.temperature)}>{fmtTemp(r.brief.temperature, units, true, tag)}</span>
                       </div>
                       <div className="mt-1 text-xs text-ink-soft">
                         {localizedCondition(r.brief.weatherCode, code)} · {fmtTemp(r.brief.tempMin, units, true, tag)}/{fmtTemp(r.brief.tempMax, units, true, tag)}
@@ -660,7 +661,7 @@ export function TravelExplorer() {
                         </div>
                       ) : active.warnBadge && warn ? (
                         <>
-                          <div className="flex items-center justify-end gap-1 text-base font-semibold" style={{ color: warnColor }}>
+                          <div className={`flex items-center justify-end gap-1 text-base font-semibold ${warn.sev >= 2 ? "skycast-alarm" : ""}`} style={{ color: warnColor }}>
                             <AlertTriangle className="size-4" aria-hidden="true" />
                             {t(warn.sev >= 2 ? "warn.critical" : "warn.moderate")}
                           </div>
