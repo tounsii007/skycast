@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.4
+- UX consistency: snackbars are now themed app-wide (floating, rounded,
+  glass-tinted, light/dark-aware) via a central `SnackBarThemeData`, so every
+  toast (location set, favourite, notifications …) looks consistent.
+
 ## 1.11.3
 - UX polish: the Analytics chart and its legend now cross-fade smoothly when you
   switch between Temperature / Precipitation / Wind, instead of swapping abruptly.

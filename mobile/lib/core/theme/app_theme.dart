@@ -58,6 +58,20 @@ abstract class AppTheme {
         waitDuration: const Duration(milliseconds: 350),
         preferBelow: true,
       ),
+      // Consistent floating, rounded, glass-tinted snackbars app-wide (location
+      // set, favourite added, notifications …) — no per-call styling needed.
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: (isDark ? p.surfaceHi : p.surface).withValues(alpha: 0.98),
+        contentTextStyle: TextStyle(color: p.ink, fontSize: 13, fontWeight: FontWeight.w500),
+        actionTextColor: p.primary,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: p.border),
+        ),
+        insetPadding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        elevation: 6,
+      ),
     );
   }
 
