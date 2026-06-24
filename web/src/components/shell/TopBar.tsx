@@ -175,7 +175,7 @@ function LanguagePicker() {
 }
 
 export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
-  const { place, units, toggleUnits } = useLocation();
+  const { place, units, toggleUnits, resolved } = useLocation();
   const { forecast } = useForecastData();
   const { t, code } = useLocale();
   const info = forecast ? weatherInfo(forecast.current.weatherCode) : null;
@@ -189,18 +189,29 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
             otherwise the visitor's saved place with a map-pin. */}
         {pageCity ? (
           <Flag code={pageCity.countryCode} className="shrink-0 text-base" />
+        ) : !resolved ? (
+          <span className="size-4 shrink-0 animate-pulse rounded-full bg-white/10" aria-hidden="true" />
         ) : place.countryCode ? (
           <Flag code={place.countryCode} className="shrink-0 text-base" />
         ) : (
           <MapPin className="size-4 shrink-0 text-brand" />
         )}
-        <span className="truncate font-semibold text-ink">{pageCity ? pageCity.name : localizedCity(place.name, code)}</span>
-        <span className="hidden truncate text-ink-dim sm:inline">
-          {pageCity
-            ? [pageCity.admin1, localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
-            : [place.admin1, localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
-        </span>
-        {info && !pageCity && (
+        {pageCity ? (
+          <span className="truncate font-semibold text-ink">{pageCity.name}</span>
+        ) : !resolved ? (
+          // Neutral placeholder while the place resolves — never the SF default.
+          <span className="h-3.5 w-28 animate-pulse rounded bg-white/10" aria-hidden="true" />
+        ) : (
+          <span className="truncate font-semibold text-ink">{localizedCity(place.name, code)}</span>
+        )}
+        {(pageCity || resolved) && (
+          <span className="hidden truncate text-ink-dim sm:inline">
+            {pageCity
+              ? [pageCity.admin1, localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
+              : [place.admin1, localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
+          </span>
+        )}
+        {info && !pageCity && resolved && (
           <span className="ms-1 hidden rounded-full bg-white/5 px-2.5 py-0.5 text-xs text-ink-soft md:inline">
             {conditionLabel(info.kind, code)}
           </span>

@@ -43,6 +43,10 @@ interface LocationState {
   units: UnitSystem;
   setUnits: (u: UnitSystem) => void;
   toggleUnits: () => void;
+  /** False until a REAL place is known (saved, IP or device geolocation). The
+   *  header uses it to avoid flashing the San-Francisco default place on first
+   *  paint of a deep link — it shows a neutral placeholder until this is true. */
+  resolved: boolean;
 }
 
 const Ctx = createContext<LocationState | null>(null);
@@ -91,6 +95,10 @@ function localeDefaultUnits(): UnitSystem {
 
 export function LocationProvider({ children }: { children: ReactNode }) {
   const [place, setPlaceState] = useState<GeoPlace>(DEFAULT_PLACE);
+  // Stays false (→ header shows a placeholder, never the SF default) until a real
+  // place lands from localStorage / IP / device geolocation. SSR + first client
+  // render both see false, so there is no hydration mismatch.
+  const [resolved, setResolved] = useState(false);
   const [units, setUnitsState] = useState<UnitSystem>("metric");
   const [recents, setRecents] = useState<GeoPlace[]>([]);
   const [favorites, setFavorites] = useState<GeoPlace[]>([]);
@@ -107,7 +115,10 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const p = localStorage.getItem(PLACE_KEY);
-      if (p) setPlaceState(JSON.parse(p));
+      if (p) {
+        setPlaceState(JSON.parse(p));
+        setResolved(true); // a saved place is a real place → reveal it immediately
+      }
       // The user's saved choice is authoritative; only when there is none do we
       // derive the initial default from the locale/region (US, LR, MM →
       // imperial, else metric). Computed here in the mount effect so it stays
@@ -132,6 +143,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     const apply = (p: GeoPlace) => {
       if (cancelled) return;
       setPlaceState(p);
+      setResolved(true); // IP / device geolocation is a real place → reveal it
       try {
         localStorage.setItem(PLACE_KEY, JSON.stringify(p));
       } catch {
@@ -260,8 +272,9 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       units,
       setUnits,
       toggleUnits: () => setUnits(units === "metric" ? "imperial" : "metric"),
+      resolved,
     }),
-    [place, recents, favorites, units],
+    [place, recents, favorites, units, resolved],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
