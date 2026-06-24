@@ -123,12 +123,22 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let next = "en";
     try {
-      const saved = localStorage.getItem(LOCALE_KEY);
-      if (saved && SUPPORTED.has(saved)) {
-        next = saved;
-      } else if (typeof navigator !== "undefined") {
-        const sys = (navigator.language || "en").split("-")[0].toLowerCase();
-        if (SUPPORTED.has(sys)) next = sys;
+      // On a localized SEO route (/de/…, /fr/…) the URL's language is the SOURCE OF
+      // TRUTH: the page is server-rendered in it, so the app locale (the picker +
+      // every client island) must match, and persisting it keeps the rest of the app
+      // consistent. Off the SEO routes, a saved choice wins, then the browser language.
+      const seg = (typeof window !== "undefined" ? window.location.pathname : "").split("/")[1] ?? "";
+      if ((SEO_LANGS as readonly string[]).includes(seg)) {
+        next = seg;
+        localStorage.setItem(LOCALE_KEY, next);
+      } else {
+        const saved = localStorage.getItem(LOCALE_KEY);
+        if (saved && SUPPORTED.has(saved)) {
+          next = saved;
+        } else if (typeof navigator !== "undefined") {
+          const sys = (navigator.language || "en").split("-")[0].toLowerCase();
+          if (SUPPORTED.has(sys)) next = sys;
+        }
       }
     } catch {
       /* ignore */

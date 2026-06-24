@@ -14,16 +14,23 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 const LOCALIZABLE = ["/weather/", "/country/", "/best-weather/", "/air-quality/", "/pollen/"];
 
 export function LocaleRedirect() {
-  const { code } = useLocale();
+  const { code, setCode } = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   useEffect(() => {
-    if (!(SEO_LANGS as readonly string[]).includes(code)) return; // 'en' / non-SEO locale → stay
     const p = pathname ?? "";
     const seg = p.split("/")[1] ?? "";
-    if ((SEO_LANGS as readonly string[]).includes(seg)) return; // already on /<lang>/…
+    // URL → app language: on a /<lang>/… route the URL's language is the source of
+    // truth, so editing the browser URL (or any nav between languages) switches the
+    // whole app to it — keeping the picker + every client island in sync with the page.
+    if ((SEO_LANGS as readonly string[]).includes(seg)) {
+      if (seg !== code) setCode(seg);
+      return;
+    }
+    // EN (un-prefixed) route + a localized saved language → go to the /<lang>/… route.
+    if (!(SEO_LANGS as readonly string[]).includes(code)) return; // 'en' / non-SEO locale → stay
     if (!LOCALIZABLE.some((r) => p.startsWith(r))) return;
     router.replace(`/${code}${p}`);
-  }, [code, pathname, router]);
+  }, [code, pathname, router, setCode]);
   return null;
 }
