@@ -272,3 +272,23 @@ export function useLocation(): LocationState {
   if (!ctx) throw new Error("useLocation must be used within LocationProvider");
   return ctx;
 }
+
+/**
+ * Overrides ONLY the active `place` for its subtree, inheriting the visitor's
+ * units / favorites / recents / setters from the real LocationProvider above it.
+ * Lets an SEO city page drive the shared dashboard cards (air-quality, copilot,
+ * alerts) off the PAGE's city instead of the visitor's geolocation, while the
+ * °C/°F preference still follows the visitor. Must be rendered inside the app's
+ * LocationProvider.
+ */
+export function CityLocationProvider({
+  place,
+  children,
+}: {
+  place: GeoPlace;
+  children: ReactNode;
+}) {
+  const parent = useLocation();
+  const value = useMemo<LocationState>(() => ({ ...parent, place }), [parent, place]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

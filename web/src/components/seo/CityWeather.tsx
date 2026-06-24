@@ -23,6 +23,7 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { MapPin } from "lucide-react";
 import type { ForecastVariant } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
+import type { GeoPlace } from "@/lib/types";
 
 const round = (n: number) => Math.round(n);
 
@@ -66,6 +67,21 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const c = fc.current;
   const cond = conditionLabel(weatherInfo(c.weatherCode).kind, lang);
   const today = fc.daily[0];
+
+  // A GeoPlace for THIS city so the seeded dashboard cards (air-quality, copilot,
+  // alerts) fetch ITS air + warnings, not the visitor's geolocation. The id is a
+  // stable lat/lon hash (drives the warnings re-fetch effect).
+  const cityPlace: GeoPlace = {
+    id: Math.round((city.lat + 90) * 1000) * 1_000_000 + Math.round((city.lon + 180) * 1000),
+    name: city.name,
+    latitude: city.lat,
+    longitude: city.lon,
+    country,
+    countryCode: city.countryCode,
+    admin1: city.region,
+    timezone: fc.timezone,
+    population: city.pop,
+  };
   const feels = Number.isFinite(c.apparentTemperature) && Math.abs(c.apparentTemperature - c.temperature) >= 1 ? c.apparentTemperature : null;
 
   const startIdx = Math.max(0, fc.hourly.findIndex((h) => h.time >= c.time));
@@ -323,7 +339,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
       {/* Rich dashboard cards (gauges, wind rose, sunrise arc, 48h heatstrip, precip,
           15-day stats), fed with this city's forecast — see CityLiveCards. */}
-      <CityLiveCards forecast={fc} />
+      <CityLiveCards forecast={fc} place={cityPlace} />
 
       {hours.length >= 6 && (
         <section className="rounded-3xl glass p-5" aria-label="Hourly forecast">
