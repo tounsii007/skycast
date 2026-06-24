@@ -46,22 +46,22 @@ class Band {
   const Band(this.label, this.color);
 }
 
-Band aqiBand(double aqi) {
-  if (aqi <= 50) return Band('Good', AppColors.success);
-  if (aqi <= 100) return Band('Moderate', AppColors.warning);
-  if (aqi <= 150) return const Band('Unhealthy (sensitive)', Color(0xFFFF9F43));
-  if (aqi <= 200) return Band('Unhealthy', AppColors.danger);
-  if (aqi <= 300) return Band('Very unhealthy', AppColors.violet);
-  return const Band('Hazardous', Color(0xFFA23B4E));
-}
+Band aqiBand(double aqi) => switch (aqi) {
+      <= 50 => Band('Good', AppColors.success),
+      <= 100 => Band('Moderate', AppColors.warning),
+      <= 150 => const Band('Unhealthy (sensitive)', Color(0xFFFF9F43)),
+      <= 200 => Band('Unhealthy', AppColors.danger),
+      <= 300 => Band('Very unhealthy', AppColors.violet),
+      _ => const Band('Hazardous', Color(0xFFA23B4E)),
+    };
 
-Band uvBand(double uv) {
-  if (uv <= 2) return Band('Low', AppColors.success);
-  if (uv <= 5) return Band('Moderate', AppColors.warning);
-  if (uv <= 7) return const Band('High', Color(0xFFFF9F43));
-  if (uv <= 10) return Band('Very high', AppColors.danger);
-  return Band('Extreme', AppColors.violet);
-}
+Band uvBand(double uv) => switch (uv) {
+      <= 2 => Band('Low', AppColors.success),
+      <= 5 => Band('Moderate', AppColors.warning),
+      <= 7 => const Band('High', Color(0xFFFF9F43)),
+      <= 10 => Band('Very high', AppColors.danger),
+      _ => Band('Extreme', AppColors.violet),
+    };
 
 const _uvLabels = {
   'en': ['Low', 'Moderate', 'High', 'Very high', 'Extreme'],

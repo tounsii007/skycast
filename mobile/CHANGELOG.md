@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.12
+- Code modernization: aqiBand/uvBand converted from if-chains to Dart 3 switch
+  expressions (same thresholds, verified by the units tests).
+
 ## 1.4.11
 - Code modernization: replaced nested ternary chains with Dart 3 switch
   expressions (relational patterns) in the Explore score label and the
