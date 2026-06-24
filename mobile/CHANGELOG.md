@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.17
+- Profile "About" now shows the real app version read at runtime from the bundle
+  (package_info_plus) instead of a hardcoded string that had drifted to v1.2.0.
+  Web build verified with the new dependency.
+
 ## 1.4.16
 - Docs: README rewritten to match the current app — light/dark themes, 30 locales,
   the unified weather map, all weather centers, backend-routed data, and the

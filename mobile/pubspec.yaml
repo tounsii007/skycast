@@ -1,7 +1,7 @@
 name: skycast_mobile
 description: "SKYCAST — AI-powered Weather Intelligence Platform."
 publish_to: 'none'
-version: 1.4.16+32
+version: 1.4.17+33
 
 environment:
   sdk: ^3.11.5
@@ -51,6 +51,7 @@ dependencies:
   timezone: ^0.11.0
   flutter_timezone: ^5.1.0
   share_plus: ^13.1.0
+  package_info_plus: ^10.1.0
 
 dev_dependencies:
   flutter_test:

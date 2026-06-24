@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/providers/app_providers.dart';
@@ -22,6 +23,10 @@ import '../../pro/presentation/pro_screen.dart';
 import '../../severe/presentation/severe_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
+
+/// App version read from the bundle (pubspec) at runtime — never goes stale.
+final appVersionProvider =
+    FutureProvider<String>((ref) async => (await PackageInfo.fromPlatform()).version);
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -127,7 +132,7 @@ class ProfileScreen extends ConsumerWidget {
               child: Column(children: [
                 _tile(Icons.privacy_tip_outlined, l.t('set.privacy'), onTap: () => _showPrivacy(context)),
                 _divider(),
-                _tile(Icons.info_outline_rounded, l.t('set.about'), trailing: 'v1.2.0'),
+                _tile(Icons.info_outline_rounded, l.t('set.about'), trailing: 'v${ref.watch(appVersionProvider).asData?.value ?? ''}'),
               ]),
             ),
             const SizedBox(height: 18),
