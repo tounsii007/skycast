@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.21
+- Test coverage: added unit tests for `flagEmoji` (ISO→regional-indicator flags,
+  case-insensitivity, invalid-code fallback) and `placeType` (GeoNames feature
+  codes).
+
 ## 1.4.20
 - Verification checkpoint (no functional change): analyze (lib+test) clean,
   257 tests green, web build succeeds — the modernization pass is in a stable,
