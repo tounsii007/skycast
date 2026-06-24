@@ -7,7 +7,7 @@
 // inherited by the whole content subtree. The client LocaleProvider additionally
 // corrects <html lang> after hydration; the SSR hreflang <link>s + og:locale carry the
 // machine-readable cluster.
-import { isSeoLang, BCP47 } from "@/lib/seo/i18n-seo";
+import { isSeoLang, isRtlLang, BCP47 } from "@/lib/seo/i18n-seo";
 
 export default async function LangLayout({
   children,
@@ -18,8 +18,12 @@ export default async function LangLayout({
 }) {
   const { lang } = await params;
   const bcp = isSeoLang(lang) ? BCP47[lang] : "en";
+  // Arabic/Persian must read right-to-left already in the SSR markup (crawlers +
+  // no-JS), not only after the client sets <html dir>. `dir` is inherited by the
+  // subtree just like `lang`, so it works even with display:contents.
+  const dir = isRtlLang(lang) ? "rtl" : undefined;
   return (
-    <div lang={bcp} style={{ display: "contents" }}>
+    <div lang={bcp} dir={dir} style={{ display: "contents" }}>
       {children}
     </div>
   );

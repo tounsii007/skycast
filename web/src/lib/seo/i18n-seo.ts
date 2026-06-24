@@ -12,6 +12,14 @@ export function isSeoLang(v: string): v is SeoLang {
   return (SEO_LANGS as readonly string[]).includes(v);
 }
 
+/** Right-to-left SEO languages — drive the server-rendered `dir` so Arabic/Persian
+ *  pages read correctly for crawlers and no-JS clients (the client LocaleProvider
+ *  also sets <html dir> after hydration). Mirrors the RTL set in lib/i18n.tsx. */
+export const RTL_LANGS = new Set<PageLang>(["ar", "fa"]);
+export function isRtlLang(v: string): boolean {
+  return RTL_LANGS.has(v as PageLang);
+}
+
 /** BCP-47 tag for Intl formatting / the <html lang> + og:locale. */
 export const BCP47: Record<PageLang, string> = {
   en: "en",
