@@ -107,19 +107,29 @@ async function meteoalarm(
 ): Promise<Warn[]> {
   const xml = await maFeed(slug, signal);
   const now = Date.now();
-  const cityN = norm(city);
-  const cityTok = cityN.split(/[\s,(]/)[0]; // "frankfurt am main" → "frankfurt"
-  const adminN = norm(admin1);
-  // Names long enough to match safely (avoid spurious substring hits).
-  const needles = [cityN, cityTok, adminN].filter((n) => n.length >= 4);
-  if (needles.length === 0) return [];
+  // Tokenize a normalized name into whole words, dropping German place-name
+  // connectors ("am", "an", "der", "im", ...) and any <2-char crumbs so the
+  // match keys off the DISTINCTIVE words only.
+  const STOP = new Set(["am", "an", "auf", "bei", "der", "den", "im", "in", "ob", "vor", "zur", "zum", "ad"]);
+  const words = (s: string): string[] =>
+    norm(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !STOP.has(w));
+
+  const cityWords = words(city);          // ["frankfurt","main"] / ["frankfurt","oder"]
+  const adminWords = words(admin1);       // ["hesse"] etc.
+  if (cityWords.length === 0 && adminWords.length === 0) return [];
 
   const out: Warn[] = [];
   const seen = new Set<string>();
   for (const e of xml.split("<entry>").slice(1)) {
     const area = grab(e, /<cap:areaDesc>([^<]*)</);
-    const areaN = norm(area);
-    if (!needles.some((n) => areaN.includes(n))) continue;
+    const areaWords = new Set(words(area));
+    // City match: EVERY significant city word must appear as a whole word in the
+    // area — "frankfurt am main" needs both "frankfurt" AND "main", so it can no
+    // longer collide with "Stadt Frankfurt (Oder)" (and vice-versa). Region match:
+    // every admin1 word present. Either fully-satisfied set is a hit.
+    const cityHit = cityWords.length > 0 && cityWords.every((w) => areaWords.has(w));
+    const adminHit = adminWords.length > 0 && adminWords.every((w) => areaWords.has(w));
+    if (!cityHit && !adminHit) continue;
 
     const expires = Date.parse(grab(e, /<cap:expires>([^<]*)</));
     const onset = Date.parse(grab(e, /<cap:onset>([^<]*)</));

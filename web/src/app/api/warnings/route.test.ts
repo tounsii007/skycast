@@ -283,6 +283,35 @@ describe("GET /api/warnings — Meteoalarm parsing + matching", () => {
     expect(warnings).toHaveLength(1);
   });
 
+  it("does not cross-contaminate like-named cities (Frankfurt am Main vs Oder)", async () => {
+    // country LU → slug "luxembourg" (distinct cache key). Feed carries BOTH
+    // Frankfurts; whole-word ALL-city-words matching must keep them separate.
+    const xml = maFeed([
+      maEntry({ identifier: "fo", area: "Stadt Frankfurt (Oder)", event: "Wind", title: "Yellow", expires: future }),
+      maEntry({ identifier: "fm", area: "Stadt Frankfurt am Main", event: "Thunderstorm", title: "Orange", expires: future }),
+    ]);
+    vi.stubGlobal("fetch", vi.fn(async () => okText(xml)));
+    const res = await GET(req({ country: "LU", name: "Frankfurt am Main", admin1: "Hesse" }));
+    const { warnings } = (await res.json()) as { warnings: Array<Record<string, string>> };
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0].detail).toContain("Frankfurt am Main");
+    expect(warnings[0].detail).not.toContain("(Oder)");
+  });
+
+  it("matches Frankfurt (Oder) to its own area, not am Main", async () => {
+    // country MT → slug "malta" (distinct cache key).
+    const xml = maFeed([
+      maEntry({ identifier: "fo", area: "Stadt Frankfurt (Oder)", event: "Wind", title: "Yellow", expires: future }),
+      maEntry({ identifier: "fm", area: "Stadt Frankfurt am Main", event: "Thunderstorm", title: "Orange", expires: future }),
+    ]);
+    vi.stubGlobal("fetch", vi.fn(async () => okText(xml)));
+    const res = await GET(req({ country: "MT", name: "Frankfurt (Oder)", admin1: "Brandenburg" }));
+    const { warnings } = (await res.json()) as { warnings: Array<Record<string, string>> };
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0].detail).toContain("(Oder)");
+    expect(warnings[0].detail).not.toContain("am Main");
+  });
+
   it("returns [] when the place name is too short to match safely", async () => {
     const xml = maFeed([maEntry({ area: "Oslo", title: "Yellow", event: "Snow", expires: future })]);
     vi.stubGlobal("fetch", vi.fn(async () => okText(xml)));
