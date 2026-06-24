@@ -527,13 +527,14 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
           {warnings.map((w, i) => (
             <motion.div
               key={w.id}
-              className="flex items-start gap-3 rounded-2xl inset-surface p-3"
+              className="metric-tile flex items-start gap-3 p-3"
               initial={reduce ? false : { opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: reduce ? 0 : i * 0.06, duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
             >
-              <span className="text-lg" aria-hidden="true">{w.icon}</span>
-              <div className="min-w-0 flex-1">
+              <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-30 blur-2xl" style={{ background: alertSeverityColor[w.severity] }} />
+              <span className="relative text-lg" aria-hidden="true">{w.icon}</span>
+              <div className="relative min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-semibold text-ink">{w.title}</span>
                   <span className="rounded-md px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: `${alertSeverityColor[w.severity]}22`, color: alertSeverityColor[w.severity] }}>
