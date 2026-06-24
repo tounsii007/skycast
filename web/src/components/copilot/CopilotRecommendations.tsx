@@ -17,6 +17,7 @@ import { weatherInfo } from "@/lib/weather-codes";
 import { fmtZoned, fmtTemp } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
+import { CountUp } from "@/components/ui/CountUp";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -128,6 +129,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
             max={100}
             color={scoreColor}
             label={`${score}`}
+            labelNode={<CountUp value={score} format={(n) => `${Math.round(n)}`} />}
             sublabel={t("cop.outOf100")}
             name={t("cop.outdoor")}
             tip={{
