@@ -8,6 +8,7 @@
 // on SSR / the first paint (so it adds no hydration-sensitive markup and the page's crawlable
 // SEO content is untouched), then mounts the live cards client-side.
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { StaleForecastProvider } from "@/lib/forecast-context";
 import { CityLocationProvider } from "@/lib/location-context";
 import {
@@ -27,38 +28,52 @@ import type { Forecast, GeoPlace } from "@/lib/types";
 
 export function CityLiveCards({ forecast, place }: { forecast: Forecast; place: GeoPlace }) {
   const [mounted, setMounted] = useState(false);
+  const reduce = useReducedMotion();
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
+
+  // Subtle staggered entrance: each section fades + rises in after the mount gate,
+  // so the rich card stack assembles elegantly instead of popping. Reduced-motion
+  // collapses the variants to an instant reveal (no offset, no duration).
+  const container = { hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.07 } } };
+  const item = {
+    hidden: { opacity: reduce ? 1 : 0, y: reduce ? 0 : 10 },
+    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: [0.2, 0.8, 0.2, 1] as const } },
+  };
 
   return (
     <CityLocationProvider place={place}>
       <StaleForecastProvider stale={{ forecast, ts: 0 }} retry={() => {}}>
-        <div className="space-y-4">
+        <motion.div className="space-y-4" variants={container} initial="hidden" animate="show">
           {/* Air-quality + UV + the core metric gauges. */}
-          <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div variants={item} className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <AirQualityCard />
             <UvCard />
             <WindCard />
             <HumidityCard />
             <PressureCard />
             <VisibilityCard />
-          </div>
+          </motion.div>
           {/* 48h temperature heatstrip + 24h precip bars. */}
-          <div className="grid items-start gap-4 lg:grid-cols-2">
+          <motion.div variants={item} className="grid items-start gap-4 lg:grid-cols-2">
             <NextHoursTempCard />
             <NextHoursPrecipCard />
-          </div>
+          </motion.div>
           {/* Sunrise/sunset arc + official severe-weather warnings. */}
-          <div className="grid items-start gap-4 lg:grid-cols-2">
+          <motion.div variants={item} className="grid items-start gap-4 lg:grid-cols-2">
             <SunriseSunsetCard />
             <AlertsCard />
-          </div>
+          </motion.div>
           {/* Outdoor-conditions score + hourly suitability + activity / allergy advice
               (showSun off — the arc above already covers sunrise/sunset). */}
-          <CopilotRecommendations showSun={false} />
+          <motion.div variants={item}>
+            <CopilotRecommendations showSun={false} />
+          </motion.div>
           {/* 15-day temperature / precip / wind statistics chart. */}
-          <StatsChart />
-        </div>
+          <motion.div variants={item}>
+            <StatsChart />
+          </motion.div>
+        </motion.div>
       </StaleForecastProvider>
     </CityLocationProvider>
   );
