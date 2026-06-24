@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.18
+- Consistency: Pro and Outlook now use the shared SkyAppBar (explicit, localized
+  back button + unified title styling) like the other weather centers, instead of
+  a bare default app bar.
+
 ## 1.4.17
 - Profile "About" now shows the real app version read at runtime from the bundle
   (package_info_plus) instead of a hardcoded string that had drifted to v1.2.0.

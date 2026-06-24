@@ -12,6 +12,7 @@ import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../cities/data/world_cities.dart';
@@ -176,11 +177,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Text(l.t('title.outlook'), style: const TextStyle(fontWeight: FontWeight.w700)),
-      ),
+      appBar: SkyAppBar(l.t('title.outlook')),
       body: WeatherBackground(
         kind: WeatherKind.clear,
         isDay: true,
