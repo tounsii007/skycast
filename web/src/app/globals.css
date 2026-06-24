@@ -132,6 +132,38 @@ body {
     0 24px 60px -24px rgba(0, 0, 0, 0.8);
 }
 
+/* ---------- Metric tile ----------
+   The shared "floating glass panel" used by every per-metric weather card across
+   the app (home hero, city page, weather centers) so they read identically: a
+   soft top-lit fill (top reflection), a near-invisible neutral hairline, an inset
+   top highlight + a soft drop shadow for depth, light backdrop blur. The category
+   accent (icon/value/corner glow) is applied per-card via inline style. */
+@utility metric-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.022) 46%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 12px 32px -20px rgba(2, 6, 16, 0.85);
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+@media (hover: hover) {
+  .metric-tile:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 16px 38px -16px rgba(2, 6, 16, 0.9);
+  }
+}
+
 /* Faint film grain on every glass surface. A static tiling SVG-noise image at
    ~3% — reduced-motion safe (no animation) and cheap. `position` is provided by
    the cards (all `relative overflow-hidden`); the layer is non-interactive. */

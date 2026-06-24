@@ -48,7 +48,7 @@ export function levelLabel(lang: string, level: FactLevel): string {
 // Premium, human badge copy per metric+band ("Light Wind", "Comfortable Air",
 // "Above Average") instead of the technical Low/Normal/High. Same 7-locale depth
 // as the labels above; falls back to English for the long-tail locales.
-export type FactDescriptorKey = "wind" | "humidity" | "dew" | "pressure" | "cloud" | "visibility";
+export type FactDescriptorKey = "temp" | "wind" | "humidity" | "dew" | "pressure" | "cloud" | "uv" | "visibility";
 type DescTable = Record<FactDescriptorKey, readonly [string, string, string, string]>;
 const FACT_DESCRIPTORS: Record<string, DescTable> = {
   en: {
@@ -58,6 +58,8 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
     pressure: ["Below Average", "Steady", "Above Average", "High Pressure"],
     cloud: ["Clear", "Partly Cloudy", "Cloudy", "Overcast"],
     visibility: ["Poor", "Moderate", "Good", "Excellent"],
+    temp: ["Cold", "Mild", "Warm", "Hot"],
+    uv: ["Low", "Moderate", "High", "Very High"],
   },
   de: {
     wind: ["Windstill", "Leichter Wind", "Frische Brise", "Starker Wind"],
@@ -66,6 +68,8 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
     pressure: ["Unter Normal", "Stabil", "Über Normal", "Hochdruck"],
     cloud: ["Klar", "Leicht bewölkt", "Bewölkt", "Bedeckt"],
     visibility: ["Schlecht", "Mäßig", "Gut", "Ausgezeichnet"],
+    temp: ["Kalt", "Mild", "Warm", "Heiß"],
+    uv: ["Niedrig", "Mäßig", "Hoch", "Sehr hoch"],
   },
   es: {
     wind: ["En calma", "Viento ligero", "Brisa", "Viento fuerte"],
@@ -74,6 +78,8 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
     pressure: ["Bajo lo normal", "Estable", "Sobre lo normal", "Alta presión"],
     cloud: ["Despejado", "Parcialmente nublado", "Nublado", "Cubierto"],
     visibility: ["Mala", "Moderada", "Buena", "Excelente"],
+    temp: ["Frío", "Templado", "Cálido", "Caluroso"],
+    uv: ["Bajo", "Moderado", "Alto", "Muy alto"],
   },
   fr: {
     wind: ["Calme", "Vent léger", "Brise", "Vent fort"],
@@ -82,6 +88,8 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
     pressure: ["Sous la normale", "Stable", "Au-dessus de la normale", "Haute pression"],
     cloud: ["Dégagé", "Partiellement nuageux", "Nuageux", "Couvert"],
     visibility: ["Mauvaise", "Modérée", "Bonne", "Excellente"],
+    temp: ["Froid", "Doux", "Chaud", "Très chaud"],
+    uv: ["Faible", "Modéré", "Élevé", "Très élevé"],
   },
   it: {
     wind: ["Calmo", "Vento leggero", "Brezza", "Vento forte"],
@@ -90,6 +98,8 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
     pressure: ["Sotto la media", "Stabile", "Sopra la media", "Alta pressione"],
     cloud: ["Sereno", "Parzialmente nuvoloso", "Nuvoloso", "Coperto"],
     visibility: ["Scarsa", "Moderata", "Buona", "Eccellente"],
+    temp: ["Freddo", "Mite", "Caldo", "Molto caldo"],
+    uv: ["Basso", "Moderato", "Alto", "Molto alto"],
   },
   pt: {
     wind: ["Calmo", "Vento fraco", "Brisa", "Vento forte"],
@@ -98,6 +108,8 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
     pressure: ["Abaixo da média", "Estável", "Acima da média", "Alta pressão"],
     cloud: ["Limpo", "Parcialmente nublado", "Nublado", "Encoberto"],
     visibility: ["Fraca", "Moderada", "Boa", "Excelente"],
+    temp: ["Frio", "Ameno", "Quente", "Muito quente"],
+    uv: ["Baixo", "Moderado", "Alto", "Muito alto"],
   },
   nl: {
     wind: ["Windstil", "Lichte wind", "Briesje", "Harde wind"],
@@ -106,6 +118,8 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
     pressure: ["Onder normaal", "Stabiel", "Boven normaal", "Hoge druk"],
     cloud: ["Helder", "Half bewolkt", "Bewolkt", "Betrokken"],
     visibility: ["Slecht", "Matig", "Goed", "Uitstekend"],
+    temp: ["Koud", "Mild", "Warm", "Heet"],
+    uv: ["Laag", "Matig", "Hoog", "Zeer hoog"],
   },
 };
 

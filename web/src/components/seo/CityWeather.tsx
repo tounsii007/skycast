@@ -18,9 +18,21 @@ import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
-import { factLevel, levelLabel, LEVEL_COLORS, type FactMetric } from "@/lib/seo/fact-levels";
+import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-levels";
+import { METRIC, ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { MapPin } from "lucide-react";
+import { Cloud, Droplets, Eye, Gauge as GaugeIcon, MapPin, SunMedium, Thermometer, Wind } from "lucide-react";
+
+// Per-metric category colour + icon — shared language so the city-page facts read
+// identically to the home hero tiles (uniform across the app).
+const METRIC_COLOR: Record<FactMetric, string> = {
+  temp: METRIC.temp, humidity: METRIC.humidity, pressure: METRIC.pressure,
+  wind: METRIC.wind, cloud: METRIC.cloud, uv: METRIC.uv, visibility: METRIC.visibility,
+};
+const METRIC_ICON: Record<FactMetric, typeof Wind> = {
+  temp: Thermometer, humidity: Droplets, pressure: GaugeIcon,
+  wind: Wind, cloud: Cloud, uv: SunMedium, visibility: Eye,
+};
 import type { ForecastVariant } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
 import type { GeoPlace } from "@/lib/types";
@@ -382,15 +394,31 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {facts.map((f) => {
             const lvl = f.metric != null && f.raw != null ? factLevel(f.metric, f.raw) : null;
-            const color = lvl != null ? LEVEL_COLORS[lvl] : null;
+            const accent = f.metric ? METRIC_COLOR[f.metric] : null;
+            const Icon = f.metric ? METRIC_ICON[f.metric] : null;
+            const badge = f.metric != null && lvl != null ? factDescriptor(f.metric, lang, lvl) : null;
+            // Calm badge palette — neutral for low/normal, amber high, red very-high.
+            const badgeColor = lvl === 3 ? ACCENTS.bad : lvl === 2 ? ACCENTS.warn : null;
             return (
-              <div key={f.label} className="inset-surface rounded-2xl px-3 py-2.5">
-                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{f.label}</dt>
-                <dd className={`tnum mt-1 text-sm font-semibold ${lvl === 3 ? "skycast-alarm" : color ? "" : "text-ink"}`} style={color ? { color } : undefined}>{f.value}</dd>
-                {lvl != null && color && (
-                  <span className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${lvl === 3 ? "skycast-alarm" : ""}`} style={{ background: `${color}1f`, color }}>
-                    <span className="size-1 rounded-full" style={{ background: color }} />
-                    {levelLabel(lang, lvl)}
+              <div key={f.label} className="metric-tile px-3.5 py-3">
+                {accent && (
+                  <span aria-hidden className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: accent }} />
+                )}
+                <dt className="relative text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{f.label}</dt>
+                <dd className="relative mt-2 flex items-center gap-2.5">
+                  {Icon && accent && (
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}33` }}>
+                      <Icon className="size-5" strokeWidth={1.9} style={{ color: accent }} />
+                    </span>
+                  )}
+                  <span className="tnum truncate text-base font-semibold" style={accent ? { color: accent } : undefined}>{f.value}</span>
+                </dd>
+                {badge && (
+                  <span
+                    className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "skycast-alarm" : ""}`}
+                    style={badgeColor ? { background: `${badgeColor}22`, color: badgeColor } : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }}
+                  >
+                    {badge}
                   </span>
                 )}
               </div>
