@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.12.0
+- Modern card surfaces: the frosted-glass cards now use the theme's own glass
+  fill (light/dark-aware — fixing dark-looking cards on the light theme), with a
+  soft top sheen so light catches the upper edge, a stronger background blur, and
+  a softer, theme-appropriate drop shadow. A cleaner, more premium glass look
+  across every screen.
+
 ## 1.11.5
 - UX: the city search field now has a clear (✕) button while you're typing
   (matching the Countries search) to wipe the query and results in one tap.

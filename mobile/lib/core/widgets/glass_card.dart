@@ -31,10 +31,17 @@ class GlassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final br = BorderRadius.circular(radius);
+    final isLight = AppColors.isLight;
+    // Theme-aware frosted fill (the palette already defines light/dark glass) with
+    // a soft top sheen so the light catches the upper edge — a modern glass look.
+    final base = strong ? AppColors.glassFillStrong : AppColors.glassFill;
+    final sheen = isLight
+        ? Colors.white.withValues(alpha: strong ? 0.85 : 0.7)
+        : Colors.white.withValues(alpha: strong ? 0.14 : 0.09);
     final card = ClipRRect(
       borderRadius: br,
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+        filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
         child: Container(
           padding: padding,
           decoration: BoxDecoration(
@@ -42,16 +49,19 @@ class GlassCard extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: strong
-                  ? const [Color(0x40142840), Color(0x18101C30)]
-                  : const [Color(0x18121E36), Color(0x0E0C1626)],
+              colors: [sheen, base, base],
+              stops: const [0.0, 0.32, 1.0],
             ),
             border: Border.all(
               color: borderColor ?? (strong ? AppColors.borderStrong : AppColors.border),
               width: 1,
             ),
-            boxShadow: const [
-              BoxShadow(color: Color(0x66020610), blurRadius: 30, offset: Offset(0, 18)),
+            boxShadow: [
+              BoxShadow(
+                color: isLight ? const Color(0x14143A6B) : const Color(0x66020610),
+                blurRadius: isLight ? 18 : 30,
+                offset: Offset(0, isLight ? 8 : 18),
+              ),
             ],
           ),
           child: child,
