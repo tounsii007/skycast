@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.1
+- Countries browser now shows a **live current temperature** on every country
+  (its representative city), tinted by the temperature ramp — fetched in batched
+  (≤50-coord) requests, session-cached, and degrading gracefully if a chunk is
+  rate-limited (those countries simply show no temperature rather than erroring
+  the view). Makes the index feel alive, matching the web `/countries` grid.
+
 ## 1.7.0
 - New **Countries** browser (web `/countries` parity): an interactive index of
   every country we know (195), each with its flag, most-populous city and city

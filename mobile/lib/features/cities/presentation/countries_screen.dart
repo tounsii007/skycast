@@ -1,10 +1,13 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/flag.dart';
 import '../../../core/utils/log.dart';
+import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
@@ -20,6 +23,30 @@ import '../domain/countries.dart';
 final countriesProvider = FutureProvider<List<CountrySummary>>((ref) async {
   final cities = await ref.watch(worldCitiesProvider.future);
   return buildCountries(cities);
+});
+
+/// Live current temperature for each country's representative city, keyed by cc.
+/// Fetched in batched (≤50-coord) requests — one shot, then session-cached — and
+/// degrades gracefully: a chunk that fails (e.g. a rate-limit 429) just leaves
+/// those countries without a temperature instead of erroring the whole view.
+final countryBriefsProvider = FutureProvider<Map<String, CurrentBrief>>((ref) async {
+  final countries = await ref.watch(countriesProvider.future);
+  final repo = ref.read(weatherRepositoryProvider);
+  final out = <String, CurrentBrief>{};
+  const chunk = 50;
+  for (var i = 0; i < countries.length; i += chunk) {
+    final part = countries.sublist(i, math.min(i + chunk, countries.length));
+    try {
+      final briefs = await repo.getCurrentBriefs(part.map((c) => [c.capital.lat, c.capital.lon]).toList());
+      for (var j = 0; j < part.length; j++) {
+        final b = j < briefs.length ? briefs[j] : null;
+        if (b != null) out[part[j].cc] = b;
+      }
+    } catch (_) {
+      // graceful — skip this chunk's temperatures
+    }
+  }
+  return out;
 });
 
 /// Interactive country browser (web `/countries` parity): every country we know,
@@ -84,6 +111,8 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
           },
           data: (all) {
             final list = filterCountries(all, _query, _continent);
+            final briefs = ref.watch(countryBriefsProvider).asData?.value ?? const <String, CurrentBrief>{};
+            final units = ref.watch(unitsProvider);
             return Column(children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -108,7 +137,13 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
                           childAspectRatio: 2.5,
                         ),
                         itemCount: list.length,
-                        itemBuilder: (_, i) => _CountryCard(country: list[i], l: l, onTap: () => _open(list[i])),
+                        itemBuilder: (_, i) => _CountryCard(
+                          country: list[i],
+                          brief: briefs[list[i].cc],
+                          units: units,
+                          l: l,
+                          onTap: () => _open(list[i]),
+                        ),
                       ),
               ),
             ]);
@@ -177,16 +212,19 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
 
 class _CountryCard extends StatelessWidget {
   final CountrySummary country;
+  final CurrentBrief? brief;
+  final UnitSystem units;
   final AppLocalizations l;
   final VoidCallback onTap;
-  const _CountryCard({required this.country, required this.l, required this.onTap});
+  const _CountryCard({required this.country, required this.brief, required this.units, required this.l, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
+    final b = brief;
     return GlassCard(
       padding: EdgeInsets.zero,
       onTap: onTap,
-      semanticLabel: country.name,
+      semanticLabel: b == null ? country.name : '${country.name}, ${fmtTemp(b.temperature, units)}',
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         child: Row(children: [
@@ -202,8 +240,33 @@ class _CountryCard extends StatelessWidget {
                   style: TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
             ]),
           ),
+          if (b != null) ...[
+            const SizedBox(width: 8),
+            _TempChip(b: b, units: units),
+          ],
         ]),
       ),
+    );
+  }
+}
+
+/// Live current-temperature pill, tinted by the temperature ramp.
+class _TempChip extends StatelessWidget {
+  final CurrentBrief b;
+  final UnitSystem units;
+  const _TempChip({required this.b, required this.units});
+  @override
+  Widget build(BuildContext context) {
+    final c = tempColor(b.temperature);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(color: c.withValues(alpha: 0.4)),
+      ),
+      child: Text(fmtTemp(b.temperature, units),
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: c)),
     );
   }
 }
