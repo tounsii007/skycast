@@ -79,7 +79,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   ]);
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="mx-auto max-w-5xl space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -128,11 +128,12 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
       )}
 
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "pollen.heading")}>
-        <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+        <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "pollen.heading")}</h2>
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {rows.map((row) => (
-            <div key={row.key} className="inset-surface rounded-2xl px-3 py-2.5">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{row.label}</dt>
-              <dd className="mt-1 flex items-center gap-2">
+            <div key={row.key} className="inset-surface flex flex-col rounded-2xl px-3 py-3">
+              <dt className="truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{row.label}</dt>
+              <dd className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span className="size-2 shrink-0 rounded-full" style={{ background: row.color }} aria-hidden="true" />
                 <span className="text-sm font-semibold" style={{ color: row.rank > 0 ? row.color : undefined }}>{row.riskLabel}</span>
                 {row.grains != null && <span className="tnum text-[11px] text-ink-dim">{round(row.grains)}/m³</span>}

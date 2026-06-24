@@ -11,6 +11,7 @@ import { aqiBand, clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fm
 import { weatherKind } from "@/lib/weather-codes";
 import { Gauge } from "@/components/ui/Gauge";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Tip } from "@/components/ui/chart-tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { ACCENTS } from "@/lib/colors";
@@ -481,14 +482,18 @@ export function WindCard() {
           role="img"
           aria-label={`${t("chart.low")} ${fmtSpeed(wMin, units, tag)} ${spd}, ${t("chart.high")} ${fmtSpeed(wMax, units, tag)} ${spd}`}
         >
-          <span className="flex items-center gap-0.5" aria-hidden="true">
-            <ArrowDown className="size-3 text-ink-dim" />
-            {fmtSpeed(wMin, units, tag)}
-          </span>
-          <span className="flex items-center gap-0.5" aria-hidden="true" style={{ color: windColor(wMax) }}>
-            <ArrowUp className="size-3" />
-            {fmtSpeed(wMax, units, tag)} {spd}
-          </span>
+          <Tip label={`${t("chart.low")} ${t("m.wind").toLowerCase()}: ${fmtSpeed(wMin, units, tag)} ${spd}`}>
+            <span className="flex items-center gap-0.5" aria-hidden="true">
+              <ArrowDown className="size-3 text-ink-dim" />
+              {fmtSpeed(wMin, units, tag)}
+            </span>
+          </Tip>
+          <Tip label={`${t("chart.high")} ${t("m.wind").toLowerCase()}: ${fmtSpeed(wMax, units, tag)} ${spd}`}>
+            <span className="flex items-center gap-0.5" aria-hidden="true" style={{ color: windColor(wMax) }}>
+              <ArrowUp className="size-3" />
+              {fmtSpeed(wMax, units, tag)} {spd}
+            </span>
+          </Tip>
         </div>
       </div>
       <div className="relative mt-3 grid size-[120px] place-items-center">
@@ -562,7 +567,13 @@ export function PressureCard() {
       <div className="mt-3 flex items-end gap-2">
         <GaugeIcon className="mb-1 size-6 shrink-0 text-brand" strokeWidth={1.75} />
         <span className="tnum text-3xl font-semibold text-ink">{fmtNum(Math.round(p), tag)}</span>
-        <span className="mb-1 shrink-0 text-base text-ink-soft">hPa</span>
+        <span
+          className="mb-1 shrink-0 cursor-help text-base text-ink-soft"
+          title={`hPa (${t("m.hPaFull")})`}
+          aria-label={`hPa — ${t("m.hPaFull")}`}
+        >
+          hPa
+        </span>
       </div>
       <div className="relative mt-3 h-2 rounded-full bg-gradient-to-r from-cold/70 via-brand/70 to-warn/70">
         <motion.div

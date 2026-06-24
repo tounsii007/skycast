@@ -47,7 +47,9 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
   const hours = hourlyOutdoor(ctx, 14);
   const best = bestOutdoorWindow(hours, 3);
   // Location-local clocks, correct across the viewer's browser zone (fmtZoned).
-  const fmtH = (iso: string) => fmtZoned(iso, tag, { hour: "numeric", hour12: false }, forecast.timezone);
+  // Omitting hour12 lets Intl emit the locale's own spoken hour label so the bare
+  // "19" reads clearly as a clock time — de "19 Uhr", fr "19 h", en "7 PM", etc.
+  const fmtH = (iso: string) => fmtZoned(iso, tag, { hour: "numeric" }, forecast.timezone);
   const bestStart = best ? new Date(best.startTime).getTime() : 0;
   const bestEnd = best ? new Date(best.endTime).getTime() : 0;
   const fmtClock = (iso: string) => fmtZoned(iso, tag, { hour: "numeric", minute: "2-digit" }, forecast.timezone);
