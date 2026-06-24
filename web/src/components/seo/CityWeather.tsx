@@ -365,7 +365,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <section className="rounded-3xl glass p-5" aria-label="Hourly forecast">
           <h2 className="text-sm font-semibold text-ink">{t.next24h(city.name)}</h2>
           <div className="mt-3">
-            <CityHourly times={hours.map((h) => h.time)} temps={hours.map((h) => h.temperature)} precip={hours.map((h) => h.precipitationProbability)} label={city.name} />
+            <CityHourly times={hours.map((h) => h.time)} temps={hours.map((h) => h.temperature)} precip={hours.map((h) => h.precipitationProbability)} label={city.name} timezone={fc.timezone} />
           </div>
         </section>
       )}
