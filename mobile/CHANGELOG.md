@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.0
+- New **Countries** browser (web `/countries` parity): an interactive index of
+  every country we know (195), each with its flag, most-populous city and city
+  count. **Search** by name/code and filter by **continent** (All / Africa /
+  Asia / Europe / North/South America / Oceania); tapping a country sets the live
+  location to its largest city (with a confirming snackbar). New tested
+  `cities/domain/countries.dart` (grouping, sort, filter) and a generated
+  `country_names.dart` (ISO-3166 names from the same source the web uses +
+  continent map); 11 new strings localized across all 30 locales. Reachable from
+  the profile hub.
+
 ## 1.6.0
 - New **Pollen** view (web `/pollen` parity): a dedicated allergen screen that
   distills the six Open-Meteo allergens into the three groups people react to —
