@@ -14,6 +14,7 @@ import { factLevel, factDescriptor, type FactLevel, type FactDescriptorKey } fro
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { CountUp } from "@/components/ui/CountUp";
 import { Sparkline } from "@/components/ui/Sparkline";
+import { CompassDial, RingGauge, ScaleBar, UV_GRADIENT } from "./MetricViz";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { BRAND, METRIC, ACCENTS } from "@/lib/colors";
@@ -115,23 +116,46 @@ export function CurrentHero() {
   const dew = dewPoint(c.temperature, c.humidity);
   const visKm = c.visibility / 1000;
   const hasVis = Number.isFinite(visKm) && visKm > 0;
-  // Each chip carries a low/normal/high/very-high band so its value is colour-coded
-  // + status-tagged, matching the SEO city pages (uv keeps its own descriptive band).
-  const chips: Array<{ icon: typeof Wind; label: string; value: string; accent: string; subs?: string[]; level?: FactLevel; desc?: FactDescriptorKey; tone?: { label: string; color: string } }> = [
-    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind" },
-    { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity" },
+  // Intraday pressure trend for the pressure card's mini chart (hourly pressure is
+  // provider-optional, so filter to the finite points and anchor at the live read).
+  const pSeries = [c.pressure, ...hSlice.map((h) => h.pressure)].filter(
+    (p): p is number => typeof p === "number" && Number.isFinite(p),
+  );
+  // Each chip carries its own band + a per-metric VISUALIZATION (compass / ring /
+  // mini-chart / scale) so a card is recognisable even without its value (iter 3).
+  const chips: Array<{
+    icon: typeof Wind;
+    label: string;
+    value: string;
+    accent: string;
+    subs?: string[];
+    level?: FactLevel;
+    desc?: FactDescriptorKey;
+    tone?: { label: string; color: string };
+    viz?: "compass" | "ring" | "sparkline" | "uvscale" | "scale";
+    dir?: number;
+    ringVal?: number;
+    series?: number[];
+    frac?: number;
+    fallback?: boolean;
+  }> = [
+    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind", viz: "compass", dir: c.windDirection },
+    { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity", viz: "ring", ringVal: c.humidity },
     { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew" },
-    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, level: factLevel("pressure", c.pressure), desc: "pressure" },
+    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries },
     {
       icon: Eye,
       label: t("m.visibility"),
-      value: hasVis ? `${fmtNum(Math.round(toDistance(visKm, units)), tag)} ${dist}` : "—",
+      value: hasVis ? `${fmtNum(Math.round(toDistance(visKm, units)), tag)} ${dist}` : t("lbl.unavailable"),
       accent: METRIC.visibility,
       level: hasVis ? factLevel("visibility", visKm) : undefined,
-      desc: "visibility",
+      desc: hasVis ? "visibility" : undefined,
+      viz: hasVis ? "scale" : undefined,
+      frac: hasVis ? Math.min(1, visKm / 20) : 0,
+      fallback: !hasVis,
     },
-    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud" },
-    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), accent: METRIC.uv, tone: { label: uv.label, color: uv.color } },
+    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud", viz: "ring", ringVal: c.cloudCover },
+    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), accent: METRIC.uv, tone: { label: uv.label, color: uv.color }, viz: "uvscale", frac: Math.min(1, c.uvIndex / 11) },
   ];
 
   return (
@@ -291,16 +315,39 @@ export function CurrentHero() {
                 {chip.label}
               </div>
               <div className="relative mt-2 flex items-center gap-2.5">
+                {chip.viz === "compass" ? (
+                  <CompassDial dir={chip.dir ?? 0} color={chip.accent} />
+                ) : chip.viz === "ring" ? (
+                  <RingGauge value={chip.ringVal ?? 0} max={100} color={chip.accent} />
+                ) : (
+                  <span
+                    className="grid size-9 shrink-0 place-items-center rounded-xl"
+                    style={{ background: `${chip.accent}1f`, boxShadow: `inset 0 0 0 1px ${chip.accent}33` }}
+                  >
+                    <chip.icon className="size-5" strokeWidth={1.9} style={{ color: chip.accent }} />
+                  </span>
+                )}
                 <span
-                  className="grid size-9 shrink-0 place-items-center rounded-xl"
-                  style={{ background: `${chip.accent}1f`, boxShadow: `inset 0 0 0 1px ${chip.accent}33` }}
+                  className={`tnum truncate font-semibold ${chip.fallback ? "text-sm text-ink-dim" : "text-base"}`}
+                  style={{ color: chip.fallback ? undefined : chip.accent }}
                 >
-                  <chip.icon className="size-5" strokeWidth={1.9} style={{ color: chip.accent }} />
-                </span>
-                <span className="tnum truncate text-base font-semibold" style={{ color: chip.accent }}>
                   {chip.value}
                 </span>
               </div>
+              {/* per-metric mini chart / scale (iter 3 + 5) */}
+              {chip.viz === "sparkline" && chip.series && chip.series.length >= 2 && (
+                <Sparkline
+                  values={chip.series}
+                  color={chip.accent}
+                  height={26}
+                  fill
+                  zeroBaseline={false}
+                  ariaLabel={chip.label}
+                  className="relative mt-2"
+                />
+              )}
+              {chip.viz === "uvscale" && <ScaleBar frac={chip.frac ?? 0} color={chip.accent} gradient={UV_GRADIENT} />}
+              {chip.viz === "scale" && <ScaleBar frac={chip.frac ?? 0} color={chip.accent} />}
               {badgeText && (
                 <span
                   className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${alarm ? "skycast-alarm" : ""}`}
