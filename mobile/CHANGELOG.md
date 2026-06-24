@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.15
+- Severe weather now supports pull-to-refresh (re-derives alerts from a fresh
+  forecast + air-quality fetch) — completing consistent refresh across all
+  scrollable screens.
+
 ## 1.4.14
 - Pull-to-refresh added to Pro and Analytics — every data screen now refreshes
   consistently with a downward swipe. Web build verified.

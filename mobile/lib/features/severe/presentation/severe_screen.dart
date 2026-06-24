@@ -26,7 +26,15 @@ class SevereScreen extends ConsumerWidget {
       body: WeatherBackground(
         kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
         isDay: forecast?.current.isDay ?? true,
-        child: ListView(
+        child: RefreshIndicator(
+          color: AppColors.primary,
+          backgroundColor: AppColors.surface,
+          onRefresh: () async {
+            ref.invalidate(forecastProvider);
+            ref.invalidate(airQualityProvider);
+            await ref.read(forecastProvider.future);
+          },
+          child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
           Text(l.t('sub.severe'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
@@ -54,6 +62,7 @@ class SevereScreen extends ConsumerWidget {
                 style: TextStyle(fontSize: 11.5, height: 1.4, color: AppColors.inkDim.withValues(alpha: 0.85))),
           ],
         ],
+      ),
       ),
       ),
     );
