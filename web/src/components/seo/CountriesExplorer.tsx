@@ -50,6 +50,21 @@ const POPULAR_CC = [
 ];
 const POP_RANK = new Map(POPULAR_CC.map((cc, i) => [cc, i]));
 
+// Israel is always placed in the very last group of the list (so it lands among the final
+// entries), per request — independent of its popularity rank.
+const TAIL_CC = new Set(["IL"]);
+
+// Stable-per-render pseudo-random key, reshuffled whenever `seed` changes (i.e. on each page
+// open). Drives the alternating order of BOTH the popular block and the long tail so the list
+// feels fresh on every visit; SSR + the first client paint keep a deterministic order (seed 0)
+// to stay crawlable + avoid a hydration mismatch.
+function shuffleKey(cc: string, seed: number): number {
+  let h = (seed ^ 0x9e3779b9) >>> 0;
+  for (let i = 0; i < cc.length; i++) h = Math.imul(h ^ cc.charCodeAt(i), 0x85ebca6b) >>> 0;
+  h ^= h >>> 13;
+  return h >>> 0;
+}
+
 export function CountriesExplorer({ countries, temps }: { countries: Country[]; temps?: Record<string, Temp> }) {
   const { t, code, tag } = useLocale();
   const { units } = useLocation();
@@ -62,7 +77,13 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
   // (Islas Malvinas)") — which would hydration-mismatch. So render the deterministic
   // English name on SSR + the first client paint, then localize after mount.
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // `seed` is 0 for SSR + the first client paint (deterministic, crawlable), then a random
+  // value on mount → the popular block + the long tail reshuffle on every page open.
+  const [seed, setSeed] = useState(0);
+  useEffect(() => {
+    setMounted(true);
+    setSeed((Math.floor(Math.random() * 0xffffffff) >>> 0) || 1);
+  }, []);
   const localized = useMemo(
     () => countries.map((c) => ({ ...c, label: mounted ? localizedCountry(c.cc, code, c.name) : c.name })),
     [countries, code, mounted],
@@ -76,14 +97,23 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
         (region === "worldwide" || inRegion(c.cc, region)) &&
         (!searching || c.label.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)),
     );
-    // While searching → A–Z. Otherwise → best-known first, then A–Z.
+    // While searching → A–Z. Otherwise three groups: popular (0) → long tail (1) → Israel (2,
+    // always last). WITHIN the popular and tail groups the order alternates on every open
+    // (seed); SSR + the first paint (seed 0) keep the stable popular-by-rank / A–Z order so the
+    // page stays crawlable and hydrates without a mismatch.
     if (searching) return base.sort((a, b) => a.label.localeCompare(b.label, tag));
+    const groupOf = (cc: string) => (TAIL_CC.has(cc) ? 2 : POP_RANK.has(cc) ? 0 : 1);
     return base.sort((a, b) => {
-      const ra = POP_RANK.get(a.cc) ?? 999;
-      const rb = POP_RANK.get(b.cc) ?? 999;
-      return ra !== rb ? ra - rb : a.label.localeCompare(b.label, tag);
+      const ga = groupOf(a.cc);
+      const gb = groupOf(b.cc);
+      if (ga !== gb) return ga - gb;
+      if (seed === 0) {
+        if (ga === 0) return (POP_RANK.get(a.cc) ?? 999) - (POP_RANK.get(b.cc) ?? 999);
+        return a.label.localeCompare(b.label, tag);
+      }
+      return shuffleKey(a.cc, seed) - shuffleKey(b.cc, seed);
     });
-  }, [localized, region, q, searching, tag]);
+  }, [localized, region, q, searching, tag, seed]);
 
   return (
     <div className="space-y-5 pb-6">
