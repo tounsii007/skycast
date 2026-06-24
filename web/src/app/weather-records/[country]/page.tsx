@@ -113,10 +113,10 @@ export default async function WeatherRecordsPage({ params }: Props) {
       </header>
 
       <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label="Current extremes">
-        {extremes.map((e) => (
-          <div key={e.label} className="rounded-3xl glass p-4">
+        {extremes.map((e, i) => (
+          <div key={e.label} className="animate-rise rounded-3xl glass p-4 transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-white/10" style={{ animationDelay: `${i * 0.06}s` }}>
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{e.label}</div>
-            <div className="tnum mt-1 text-2xl font-bold" style={{ color: e.accent }}>{e.value}</div>
+            <div className="tnum mt-1 text-2xl font-bold" style={{ color: e.accent, textShadow: `0 0 16px ${e.accent}33` }}>{e.value}</div>
             <div className="truncate text-xs text-ink-soft">{e.city}</div>
           </div>
         ))}
@@ -125,14 +125,17 @@ export default async function WeatherRecordsPage({ params }: Props) {
       <section className="rounded-3xl glass p-5" aria-label="Temperature ranking">
         <h2 className="text-sm font-semibold text-ink">Cities by temperature</h2>
         <ol className="mt-3 divide-y divide-white/5">
-          {ranked.slice(0, 20).map((r, i) => (
-            <li key={r.name} className="flex items-center justify-between gap-3 py-2 text-sm">
-              <span className="w-5 shrink-0 text-center text-xs text-ink-dim">{i + 1}</span>
-              <span className="flex-1 truncate text-ink">{r.name}</span>
-              <span className="flex-1 truncate text-xs text-ink-dim">{conditionLabel(weatherInfo(r.code).kind, "en")}</span>
-              <span className="tnum w-12 text-right font-medium text-ink">{round(r.temp)}°C</span>
-            </li>
-          ))}
+          {ranked.slice(0, 20).map((r, i) => {
+            const medal = i === 0 ? "#f5c451" : i === 1 ? "#cdd5e0" : i === 2 ? "#cd8e57" : null;
+            return (
+              <li key={r.name} className="animate-rise -mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-2 text-sm transition hover:bg-white/[0.035]" style={{ animationDelay: `${Math.min(i * 0.025, 0.5)}s` }}>
+                <span className={`w-5 shrink-0 text-center text-xs tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{i + 1}</span>
+                <span className="flex-1 truncate text-ink">{r.name}</span>
+                <span className="flex-1 truncate text-xs text-ink-dim">{conditionLabel(weatherInfo(r.code).kind, "en")}</span>
+                <span className="tnum w-12 text-right font-medium text-ink">{round(r.temp)}°C</span>
+              </li>
+            );
+          })}
         </ol>
       </section>
     </div>
