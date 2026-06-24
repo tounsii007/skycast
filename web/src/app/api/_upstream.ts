@@ -79,6 +79,19 @@ export function applyOpenMeteoKey(url: string): string {
 /** Wall-clock budget for a single upstream call before we give up with a 504. */
 export const UPSTREAM_TIMEOUT_MS = 12_000;
 
+/**
+ * Cache-Control policies for the same-origin data routes — the ONE place to tune
+ * each data class's freshness. `stale-while-revalidate` lets a CDN hand back the
+ * cached copy instantly and refresh in the background, so a longer TTL never makes
+ * the user wait on Open-Meteo.
+ */
+export const CACHE = {
+  /** Live weather: current conditions, hourly/daily forecast, air quality, marine,
+   *  the city-pill grid, pro + aviation feeds. 15 min — fresh enough for "now"
+   *  conditions while sharply cutting upstream load (and the free-tier 429s). */
+  WEATHER: "public, max-age=900, s-maxage=900, stale-while-revalidate=900",
+} as const;
+
 /** Finite-number guard: returns the parsed number or null (so callers can 400). */
 export function finiteNum(raw: string | null): number | null {
   if (raw == null || raw.trim() === "") return null;

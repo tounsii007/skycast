@@ -10,6 +10,7 @@
 // so callers/observability can see which upstream answered. If BOTH fail we return
 // the same 502/504 the single-source proxy used to.
 import {
+  CACHE,
   OM,
   UPSTREAM_TIMEOUT_MS,
   anySignal,
@@ -21,7 +22,8 @@ import {
 import { fetchMetNoForecast } from "../_metno";
 import { FORECAST_CURRENT_VARS, FORECAST_HOURLY_VARS, FORECAST_DAILY_VARS } from "@/lib/open-meteo-fields";
 
-const CACHE_CONTROL = "public, max-age=60, s-maxage=60";
+// Live weather → 15 min (see CACHE.WEATHER). met.no fallback responses below reuse it.
+const CACHE_CONTROL = CACHE.WEATHER;
 
 /** Result of the Open-Meteo leg: either a passthrough body, or a signal to fall
  *  back (transient failure), or a hard 429 we must surface verbatim. */

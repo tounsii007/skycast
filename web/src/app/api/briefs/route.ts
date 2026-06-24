@@ -9,7 +9,7 @@
 // client can't inject upstream params), coordinate clamping, the MAX_COORDS /
 // MAX_BODY_BYTES guards (CWE-770/1284), and proxyJson's 429/502/504 passthrough.
 // The variable set matches /api/brief exactly so the same client mapper applies.
-import { OM, jsonError, proxyJsonResilient } from "../_upstream";
+import { CACHE, OM, jsonError, proxyJsonResilient } from "../_upstream";
 import { fetchMetNoBriefs } from "../_metno";
 import { BRIEF_CURRENT_VARS as CURRENT_VARS, BRIEF_DAILY_VARS as DAILY_VARS } from "@/lib/open-meteo-fields";
 
@@ -80,7 +80,7 @@ export async function POST(req: Request): Promise<Response> {
   // Short cache; this is current-conditions data. Mirrors /api/grid + /api/brief.
   // Resilient: on an Open-Meteo throttle the last good briefs for these coords are
   // served (slightly stale) so the Travel ranking + city temps don't error out.
-  const res = await proxyJsonResilient(upstream, "public, max-age=60, s-maxage=60", req.signal);
+  const res = await proxyJsonResilient(upstream, CACHE.WEATHER, req.signal);
   if (res.ok) return res; // 200 = live OR a fresh-enough stale cache hit
 
   // Cold cache + Open-Meteo throttled/erroring → the Travel ranking would be

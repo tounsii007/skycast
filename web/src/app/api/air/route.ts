@@ -8,7 +8,7 @@
 // drop-in fallback to map into this shape. Open-Meteo's air-quality API is the
 // sole viable upstream here; on its failure we surface the clean 429/502/504 from
 // proxyJson and let the client's localStorage cache serve the last-good reading.
-import { OM, clampLat, clampLon, jsonError, proxyJson } from "../_upstream";
+import { CACHE, OM, clampLat, clampLon, jsonError, proxyJson } from "../_upstream";
 import { AIR_CURRENT_VARS as VARS } from "@/lib/open-meteo-fields";
 
 export async function GET(req: Request): Promise<Response> {
@@ -18,5 +18,5 @@ export async function GET(req: Request): Promise<Response> {
   if (lat == null || lon == null) return jsonError("bad_coords", 400);
 
   const upstream = `${OM.air}?latitude=${lat}&longitude=${lon}&current=${VARS}&timezone=auto`;
-  return proxyJson(upstream, "public, max-age=60, s-maxage=60", req.signal);
+  return proxyJson(upstream, CACHE.WEATHER, req.signal);
 }

@@ -7,7 +7,7 @@
 // drift from the parser's response type. Short cache (~60s); resilient so an
 // Open-Meteo throttle serves this location's last good brief (stale) instead of
 // erroring the whole view.
-import { OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
+import { CACHE, OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
 import { flugwetterQuery } from "@/lib/flugwetter-fields";
 
 export async function GET(req: Request): Promise<Response> {
@@ -20,5 +20,5 @@ export async function GET(req: Request): Promise<Response> {
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
     flugwetterQuery() +
     `&timezone=auto&forecast_days=2`;
-  return proxyJsonResilient(upstream, "public, max-age=60, s-maxage=60", req.signal);
+  return proxyJsonResilient(upstream, CACHE.WEATHER, req.signal);
 }

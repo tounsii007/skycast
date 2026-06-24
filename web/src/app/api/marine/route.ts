@@ -2,7 +2,7 @@
 // by the Pro board. /api/marine?lat&lon → the upstream current payload verbatim.
 // Short cache (~60s). Note the client (getMarine) already tolerates a failure
 // here and degrades to "unavailable".
-import { OM, clampLat, clampLon, jsonError, proxyJson } from "../_upstream";
+import { CACHE, OM, clampLat, clampLon, jsonError, proxyJson } from "../_upstream";
 
 export async function GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
@@ -13,5 +13,5 @@ export async function GET(req: Request): Promise<Response> {
   const upstream =
     `${OM.marine}?latitude=${lat}&longitude=${lon}` +
     `&current=wave_height,wave_direction,wave_period&timezone=auto`;
-  return proxyJson(upstream, "public, max-age=60, s-maxage=60", req.signal);
+  return proxyJson(upstream, CACHE.WEATHER, req.signal);
 }
