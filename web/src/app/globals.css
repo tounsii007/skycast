@@ -220,6 +220,31 @@ body {
   66% { transform: translate(8px, -6px) scale(0.96); }
 }
 
+/* ---------- Gauge ambient (radar) ----------
+   A permanent, hover-independent radar sweep for the outdoor-conditions gauge: a
+   soft accent wedge that orbits like a radar beam, masked to a ring so only the rim
+   glows. Collapsed by the global prefers-reduced-motion block, so no per-rule guard
+   is needed. --gauge-accent carries the score color from the component. */
+@keyframes gauge-radar-sweep { to { transform: rotate(360deg); } }
+.gauge-radar {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in oklab, var(--gauge-accent, #4cc9ff) 55%, transparent) 0deg,
+    color-mix(in oklab, var(--gauge-accent, #4cc9ff) 12%, transparent) 42deg,
+    transparent 95deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 62%, #fff 66%, #fff 100%);
+  mask: radial-gradient(closest-side, transparent 62%, #fff 66%, #fff 100%);
+  opacity: 0.55;
+  animation: gauge-radar-sweep 6s linear infinite;
+  will-change: transform;
+}
+
 .animate-float { animation: float-y 6s ease-in-out infinite; }
 .animate-spin-slow { animation: spin-slow 60s linear infinite; }
 .animate-rise { animation: rise 0.5s ease both; }

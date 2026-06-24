@@ -1,6 +1,6 @@
 {
   "name": "skycast",
-  "version": "0.9.188",
+  "version": "0.9.189",
   "private": true,
   "scripts": {
     "dev": "next dev",

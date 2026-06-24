@@ -119,7 +119,10 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
     <div className="grid content-start gap-4">
       <GlassCard edge="breathe" edgeColor={scoreColor} className="group flex flex-col items-center">
         <CardLabel>{t("cop.outdoor")}</CardLabel>
-        <div className="mt-2">
+        {/* Always-on radar sweep behind the score gauge — ambient motion (like radar)
+            while the card is displayed, reduced-motion-safe. Scoped to THIS gauge. */}
+        <div className="relative mt-2 inline-grid place-items-center">
+          <span className="gauge-radar" style={{ "--gauge-accent": scoreColor } as React.CSSProperties} aria-hidden="true" />
           <Gauge value={score} max={100} color={scoreColor} label={`${score}`} sublabel={t("cop.outOf100")} />
         </div>
         <p className="mt-1 text-center text-xs text-ink-dim">
