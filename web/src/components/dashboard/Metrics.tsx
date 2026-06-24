@@ -612,7 +612,9 @@ export function HumidityCard() {
       <CardLabel>{t("m.humidity")}</CardLabel>
       <div className="mt-3 flex items-end gap-2">
         <Droplets className="mb-1 size-6 text-brand" strokeWidth={1.75} />
-        <span className="tnum text-4xl font-semibold text-ink">{fmtNum(c.humidity, tag)}</span>
+        <span className="tnum text-4xl font-semibold text-ink">
+          <CountUp value={c.humidity} format={(n) => fmtNum(Math.round(n), tag)} />
+        </span>
         <span className="mb-1 text-lg text-ink-soft">%</span>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.06]">
@@ -749,7 +751,9 @@ export function VisibilityCard() {
         <Eye className="mb-1 size-6 text-brand" strokeWidth={1.75} />
         {hasVis ? (
           <>
-            <span className="tnum text-4xl font-semibold text-ink">{fmtNum(Math.round(val), tag)}</span>
+            <span className="tnum text-4xl font-semibold text-ink">
+              <CountUp value={val} format={(n) => fmtNum(Math.round(n), tag)} />
+            </span>
             <span className="mb-1 text-lg text-ink-soft">{dist}</span>
           </>
         ) : (
