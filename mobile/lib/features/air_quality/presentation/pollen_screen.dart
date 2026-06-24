@@ -1,0 +1,232 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/log.dart';
+import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/arc_gauge.dart';
+import '../../../core/widgets/error_retry.dart';
+import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/sky_app_bar.dart';
+import '../../../core/widgets/skeleton.dart';
+import '../../../core/widgets/weather_background.dart';
+import '../../ai/domain/copilot_engine.dart';
+import '../../weather/presentation/providers/weather_providers.dart';
+import '../domain/pollen.dart';
+
+/// Dedicated Pollen view (web `/pollen` parity): the six Open-Meteo allergens
+/// distilled into the three groups a person reacts to — trees / grasses / weeds —
+/// each with a severity band, a gradient meter and its contributing species,
+/// plus a dominant-allergen hero and localized allergy tips.
+class PollenScreen extends ConsumerWidget {
+  const PollenScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final place = ref.watch(selectedPlaceProvider);
+    final units = ref.watch(unitsProvider);
+    final airAsync = ref.watch(airQualityProvider);
+    final forecast = ref.watch(forecastProvider).asData?.value;
+    final lang = Localizations.localeOf(context).languageCode;
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: SkyAppBar(l.t('sec.pollen')),
+      body: WeatherBackground(
+        kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
+        isDay: forecast?.current.isDay ?? true,
+        child: airAsync.when(
+          loading: () => const SkeletonList(),
+          error: (e, st) {
+            logError('pollen', e, st);
+            return ErrorRetry(onRetry: () => ref.invalidate(airQualityProvider));
+          },
+          data: (air) {
+            final pollen = air.pollen;
+            final overall = overallLevel(pollen);
+            final dominant = dominantAllergen(pollen);
+            final ctx = forecast == null
+                ? null
+                : CopilotContext(place: place, forecast: forecast, air: air, units: units, lang: lang);
+
+            return RefreshIndicator(
+              color: AppColors.primary,
+              backgroundColor: AppColors.surface,
+              onRefresh: () async {
+                ref.invalidate(airQualityProvider);
+                ref.invalidate(forecastProvider);
+                await ref.read(airQualityProvider.future);
+              },
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+                children: [
+                  Text(l.t('sub.pollen'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                  const SizedBox(height: 16),
+                  _hero(l, overall, dominant),
+                  const SizedBox(height: 18),
+                  ...PollenGroup.values.map((g) {
+                    final v = groupValue(pollen, g);
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: _GroupCard(group: g, value: v, pollen: pollen, l: l),
+                    );
+                  }).toList().animate(interval: 80.ms).fadeIn(duration: 320.ms).slideY(begin: 0.1, end: 0, curve: Curves.easeOutCubic),
+                  if (ctx != null) ...[
+                    const SizedBox(height: 6),
+                    SectionLabel(l.t('pollen.tips')),
+                    const SizedBox(height: 10),
+                    ...recommendations(ctx).allergy.map(_recRow).toList()
+                        .animate(interval: 60.ms).fadeIn(duration: 260.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
+                  ],
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _hero(AppLocalizations l, int overall, MapEntry<String, double>? dominant) {
+    final color = pollenColors[overall];
+    final bandLabel = l.t(pollenLevelKeys[overall]);
+    final hasPollen = dominant != null;
+    final value = dominant?.value ?? 0;
+    final name = hasPollen ? (allergenNames[dominant.key] ?? dominant.key) : null;
+    return GlassCard(
+      strong: true,
+      child: Column(children: [
+        RepaintBoundary(
+          child: ArcGauge(
+            value: value,
+            max: 150,
+            color: color,
+            size: 174,
+            thickness: 14,
+            label: hasPollen ? value.round().toString() : '0',
+            sublabel: bandLabel,
+            semanticLabel: '${l.t('sec.pollen')} $bandLabel',
+          ),
+        ),
+        const SizedBox(height: 10),
+        if (hasPollen)
+          Text.rich(TextSpan(children: [
+            TextSpan(text: '$name · ', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+            TextSpan(text: 'grains/m³', style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
+          ]))
+        else
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Icon(Icons.spa_rounded, size: 16, color: AppColors.primary),
+            const SizedBox(width: 6),
+            Flexible(child: Text(l.t('pollen.none'), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: AppColors.inkSoft))),
+          ]),
+      ]),
+    );
+  }
+
+  Widget _recRow(Recommendation r) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: GlassCard(
+          padding: const EdgeInsets.all(12),
+          child: Row(children: [
+            Text(r.icon, style: const TextStyle(fontSize: 20)),
+            const SizedBox(width: 12),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(r.title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ink)),
+              Text(r.detail, style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
+            ])),
+          ]),
+        ),
+      );
+}
+
+/// One botanical group: icon, name, severity pill, a gradient meter and chips
+/// for the contributing species (only those with a non-zero reading).
+class _GroupCard extends StatelessWidget {
+  final PollenGroup group;
+  final double value;
+  final Map<String, double> pollen;
+  final AppLocalizations l;
+  const _GroupCard({required this.group, required this.value, required this.pollen, required this.l});
+
+  @override
+  Widget build(BuildContext context) {
+    final level = pollenLevel(value);
+    final color = pollenColors[level];
+    final frac = (value / 100).clamp(0.0, 1.0);
+    final species = [
+      for (final k in pollenGroupKeys[group]!)
+        if ((pollen[k] ?? 0) > 0) (allergenNames[k] ?? k, pollen[k]!),
+    ];
+    return GlassCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Container(
+            width: 38, height: 38,
+            decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(11)),
+            child: Icon(pollenGroupIcon(group), color: color, size: 21),
+          ),
+          const SizedBox(width: 12),
+          Expanded(child: Text(l.t(pollenGroupKey(group)), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.ink))),
+          _pill(l.t(pollenLevelKeys[level]), color),
+        ]),
+        const SizedBox(height: 12),
+        // Gradient severity meter.
+        ClipRRect(
+          borderRadius: BorderRadius.circular(99),
+          child: Stack(children: [
+            Container(height: 8, color: AppColors.border.withValues(alpha: 0.5)),
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: frac),
+              duration: const Duration(milliseconds: 800),
+              curve: Curves.easeOutCubic,
+              builder: (_, f, _) => FractionallySizedBox(
+                widthFactor: f == 0 ? 0.02 : f,
+                child: Container(
+                  height: 8,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(colors: [color.withValues(alpha: 0.55), color]),
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
+              ),
+            ),
+          ]),
+        ),
+        const SizedBox(height: 8),
+        Row(children: [
+          Text('${value.round()}', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: color)),
+          const SizedBox(width: 4),
+          Padding(padding: const EdgeInsets.only(bottom: 2), child: Text('grains/m³', style: TextStyle(fontSize: 11, color: AppColors.inkDim))),
+          const Spacer(),
+          if (species.isNotEmpty)
+            Flexible(
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 6, runSpacing: 6,
+                children: [for (final s in species) _chip('${s.$1} ${s.$2.round()}')],
+              ),
+            ),
+        ]),
+      ]),
+    );
+  }
+
+  Widget _pill(String text, Color color) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+        decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(99)),
+        child: Text(text, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
+      );
+
+  Widget _chip(String text) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceHi.withValues(alpha: 0.6),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Text(text, style: TextStyle(fontSize: 10.5, color: AppColors.inkSoft, fontWeight: FontWeight.w600)),
+      );
+}

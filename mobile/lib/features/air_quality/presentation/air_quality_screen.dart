@@ -14,6 +14,7 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../ai/domain/copilot_engine.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
+import 'pollen_screen.dart';
 
 class AirQualityScreen extends ConsumerWidget {
   const AirQualityScreen({super.key});
@@ -84,8 +85,16 @@ class AirQualityScreen extends ConsumerWidget {
               ),
               if (ctx != null) ...[
                 const SizedBox(height: 18),
-                SectionLabel(l.t('sec.pollen')),
-                const SizedBox(height: 10),
+                Row(children: [
+                  Expanded(child: SectionLabel(l.t('sec.pollen'))),
+                  TextButton.icon(
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PollenScreen())),
+                    icon: const Icon(Icons.local_florist_rounded, size: 16),
+                    label: Text(l.t('act.details')),
+                    style: TextButton.styleFrom(foregroundColor: AppColors.primary, visualDensity: VisualDensity.compact),
+                  ),
+                ]),
+                const SizedBox(height: 4),
                 ...recommendations(ctx).allergy.map(_recRow).toList().animate(interval: 60.ms).fadeIn(duration: 260.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
                 const SizedBox(height: 18),
                 SectionLabel(l.t('sec.health')),

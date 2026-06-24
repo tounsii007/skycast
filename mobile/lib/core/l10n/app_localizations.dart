@@ -74,6 +74,7 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
 
 const Map<String, Map<String, String>> _strings = {
   'fa': {
+    'act.details': 'جزئیات', 'sub.pollen': 'سطوح آلرژن‌ها در نزدیکی شما', 'pollen.trees': 'درختان', 'pollen.grasses': 'علف‌ها', 'pollen.weeds': 'علف‌های هرز', 'pollen.none': 'در حال حاضر گرده قابل‌توجهی وجود ندارد', 'pollen.tips': 'نکات آلرژی',
     'sec.nearbyCities': 'شهرهای نزدیک',
     'lvl.low': 'کم', 'lvl.normal': 'عادی', 'lvl.high': 'زیاد', 'lvl.veryHigh': 'خیلی زیاد',
     'set.themeLight': 'روشن', 'set.themeDark': 'تیره',
@@ -200,6 +201,7 @@ const Map<String, Map<String, String>> _strings = {
   },
 
   'en': {
+    'act.details': 'Details', 'sub.pollen': 'Allergen levels near you', 'pollen.trees': 'Trees', 'pollen.grasses': 'Grasses', 'pollen.weeds': 'Weeds', 'pollen.none': 'No significant pollen right now', 'pollen.tips': 'Allergy tips',
     'sec.nearbyCities': 'Nearby cities',
     'lvl.low': 'Low', 'lvl.normal': 'Normal', 'lvl.high': 'High', 'lvl.veryHigh': 'Very high',
     'set.themeLight': 'Light', 'set.themeDark': 'Dark',
@@ -281,6 +283,7 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Today', 'outlook.tomorrow': 'Tomorrow', 'outlook.country': 'Country', 'outlook.day': 'Day',
   },
   'de': {
+    'act.details': 'Details', 'sub.pollen': 'Allergenwerte in deiner Nähe', 'pollen.trees': 'Bäume', 'pollen.grasses': 'Gräser', 'pollen.weeds': 'Kräuter', 'pollen.none': 'Aktuell keine nennenswerten Pollen', 'pollen.tips': 'Allergie-Tipps',
     'sec.nearbyCities': 'Städte in der Nähe',
     'lvl.low': 'Niedrig', 'lvl.normal': 'Normal', 'lvl.high': 'Hoch', 'lvl.veryHigh': 'Sehr hoch',
     'set.themeLight': 'Hell', 'set.themeDark': 'Dunkel',
@@ -362,6 +365,7 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Heute', 'outlook.tomorrow': 'Morgen', 'outlook.country': 'Land', 'outlook.day': 'Tag',
   },
   'fr': {
+    'act.details': 'Détails', 'sub.pollen': 'Niveaux d\'allergènes près de vous', 'pollen.trees': 'Arbres', 'pollen.grasses': 'Graminées', 'pollen.weeds': 'Herbacées', 'pollen.none': 'Pas de pollen significatif actuellement', 'pollen.tips': 'Conseils allergies',
     'sec.nearbyCities': 'Villes à proximité',
     'lvl.low': 'Bas', 'lvl.normal': 'Normal', 'lvl.high': 'Élevé', 'lvl.veryHigh': 'Très élevé',
     'set.themeLight': 'Clair', 'set.themeDark': 'Sombre',
@@ -444,6 +448,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'IQA US autour de {v}. Air malsain — les personnes sensibles devraient rester à l’intérieur.',
   },
   'es': {
+    'act.details': 'Detalles', 'sub.pollen': 'Niveles de alérgenos cerca de ti', 'pollen.trees': 'Árboles', 'pollen.grasses': 'Gramíneas', 'pollen.weeds': 'Malezas', 'pollen.none': 'Sin polen significativo ahora mismo', 'pollen.tips': 'Consejos para alergias',
     'sec.nearbyCities': 'Ciudades cercanas',
     'lvl.low': 'Bajo', 'lvl.normal': 'Normal', 'lvl.high': 'Alto', 'lvl.veryHigh': 'Muy alto',
     'set.themeLight': 'Claro', 'set.themeDark': 'Oscuro',
@@ -526,6 +531,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'ICA EE. UU. en torno a {v}. El aire es insalubre — los grupos sensibles deben quedarse dentro.',
   },
   'it': {
+    'act.details': 'Dettagli', 'sub.pollen': 'Livelli di allergeni vicino a te', 'pollen.trees': 'Alberi', 'pollen.grasses': 'Graminacee', 'pollen.weeds': 'Erbe infestanti', 'pollen.none': 'Nessun polline significativo al momento', 'pollen.tips': 'Consigli per le allergie',
     'sec.nearbyCities': 'Città nelle vicinanze',
     'lvl.low': 'Basso', 'lvl.normal': 'Normale', 'lvl.high': 'Alto', 'lvl.veryHigh': 'Molto alto',
     'set.themeLight': 'Chiaro', 'set.themeDark': 'Scuro',
@@ -593,6 +599,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com\'è la qualità dell\'aria?', 'sug.uv': 'Qual è l\'indice UV?',
   },
   'pt': {
+    'act.details': 'Detalhes', 'sub.pollen': 'Níveis de alérgenos perto de você', 'pollen.trees': 'Árvores', 'pollen.grasses': 'Gramíneas', 'pollen.weeds': 'Ervas daninhas', 'pollen.none': 'Sem pólen significativo no momento', 'pollen.tips': 'Dicas para alergias',
     'sec.nearbyCities': 'Cidades próximas',
     'lvl.low': 'Baixo', 'lvl.normal': 'Normal', 'lvl.high': 'Alto', 'lvl.veryHigh': 'Muito alto',
     'set.themeLight': 'Claro', 'set.themeDark': 'Escuro',
@@ -660,6 +667,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Como está a qualidade do ar?', 'sug.uv': 'Qual é o índice UV?',
   },
   'nl': {
+    'act.details': 'Details', 'sub.pollen': 'Allergeenniveaus bij jou in de buurt', 'pollen.trees': 'Bomen', 'pollen.grasses': 'Grassen', 'pollen.weeds': 'Onkruid', 'pollen.none': 'Momenteel geen noemenswaardig pollen', 'pollen.tips': 'Allergietips',
     'sec.nearbyCities': 'Steden in de buurt',
     'lvl.low': 'Laag', 'lvl.normal': 'Normaal', 'lvl.high': 'Hoog', 'lvl.veryHigh': 'Zeer hoog',
     'set.themeLight': 'Licht', 'set.themeDark': 'Donker',
@@ -727,6 +735,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hoe is de luchtkwaliteit?', 'sug.uv': 'Wat is de UV-index?',
   },
   'pl': {
+    'act.details': 'Szczegóły', 'sub.pollen': 'Poziomy alergenów w pobliżu', 'pollen.trees': 'Drzewa', 'pollen.grasses': 'Trawy', 'pollen.weeds': 'Chwasty', 'pollen.none': 'Obecnie brak istotnego pyłku', 'pollen.tips': 'Porady dla alergików',
     'sec.nearbyCities': 'Pobliskie miasta',
     'lvl.low': 'Niski', 'lvl.normal': 'Normalny', 'lvl.high': 'Wysoki', 'lvl.veryHigh': 'Bardzo wysoki',
     'set.themeLight': 'Jasny', 'set.themeDark': 'Ciemny',
@@ -794,6 +803,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaka jest jakość powietrza?', 'sug.uv': 'Jaki jest indeks UV?',
   },
   'ru': {
+    'act.details': 'Подробнее', 'sub.pollen': 'Уровни аллергенов рядом с вами', 'pollen.trees': 'Деревья', 'pollen.grasses': 'Травы', 'pollen.weeds': 'Сорняки', 'pollen.none': 'Сейчас нет значимой пыльцы', 'pollen.tips': 'Советы при аллергии',
     'sec.nearbyCities': 'Города поблизости',
     'lvl.low': 'Низкий', 'lvl.normal': 'Норма', 'lvl.high': 'Высокий', 'lvl.veryHigh': 'Очень высокий',
     'set.themeLight': 'Светлая', 'set.themeDark': 'Тёмная',
@@ -861,6 +871,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какое качество воздуха?', 'sug.uv': 'Какой УФ-индекс?',
   },
   'uk': {
+    'act.details': 'Докладніше', 'sub.pollen': 'Рівні алергенів поруч із вами', 'pollen.trees': 'Дерева', 'pollen.grasses': 'Трави', 'pollen.weeds': 'Бур\'яни', 'pollen.none': 'Зараз немає значного пилку', 'pollen.tips': 'Поради при алергії',
     'sec.nearbyCities': 'Міста поблизу',
     'lvl.low': 'Низький', 'lvl.normal': 'Норма', 'lvl.high': 'Високий', 'lvl.veryHigh': 'Дуже високий',
     'set.themeLight': 'Світла', 'set.themeDark': 'Темна',
@@ -928,6 +939,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Яка якість повітря?', 'sug.uv': 'Який УФ-індекс?',
   },
   'ro': {
+    'act.details': 'Detalii', 'sub.pollen': 'Niveluri de alergeni în apropiere', 'pollen.trees': 'Copaci', 'pollen.grasses': 'Graminee', 'pollen.weeds': 'Buruieni', 'pollen.none': 'Momentan fără polen semnificativ', 'pollen.tips': 'Sfaturi pentru alergii',
     'sec.nearbyCities': 'Orașe din apropiere',
     'lvl.low': 'Scăzut', 'lvl.normal': 'Normal', 'lvl.high': 'Ridicat', 'lvl.veryHigh': 'Foarte ridicat',
     'set.themeLight': 'Luminos', 'set.themeDark': 'Întunecat',
@@ -995,6 +1007,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Cum e calitatea aerului?', 'sug.uv': 'Care e indicele UV?',
   },
   'el': {
+    'act.details': 'Λεπτομέρειες', 'sub.pollen': 'Επίπεδα αλλεργιογόνων κοντά σας', 'pollen.trees': 'Δέντρα', 'pollen.grasses': 'Αγρωστώδη', 'pollen.weeds': 'Ζιζάνια', 'pollen.none': 'Προς το παρόν χωρίς σημαντική γύρη', 'pollen.tips': 'Συμβουλές για αλλεργίες',
     'sec.nearbyCities': 'Κοντινές πόλεις',
     'lvl.low': 'Χαμηλό', 'lvl.normal': 'Κανονικό', 'lvl.high': 'Υψηλό', 'lvl.veryHigh': 'Πολύ υψηλό',
     'set.themeLight': 'Φωτεινό', 'set.themeDark': 'Σκούρο',
@@ -1062,6 +1075,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Πώς είναι η ποιότητα του αέρα;', 'sug.uv': 'Ποιος είναι ο δείκτης UV;',
   },
   'cs': {
+    'act.details': 'Podrobnosti', 'sub.pollen': 'Úrovně alergenů ve vašem okolí', 'pollen.trees': 'Stromy', 'pollen.grasses': 'Trávy', 'pollen.weeds': 'Plevele', 'pollen.none': 'Aktuálně žádný významný pyl', 'pollen.tips': 'Tipy při alergii',
     'sec.nearbyCities': 'Města v okolí',
     'lvl.low': 'Nízká', 'lvl.normal': 'Normální', 'lvl.high': 'Vysoká', 'lvl.veryHigh': 'Velmi vysoká',
     'set.themeLight': 'Světlý', 'set.themeDark': 'Tmavý',
@@ -1129,6 +1143,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaká je kvalita ovzduší?', 'sug.uv': 'Jaký je UV index?',
   },
   'sk': {
+    'act.details': 'Podrobnosti', 'sub.pollen': 'Úrovne alergénov vo vašom okolí', 'pollen.trees': 'Stromy', 'pollen.grasses': 'Trávy', 'pollen.weeds': 'Buriny', 'pollen.none': 'Aktuálne žiadny významný peľ', 'pollen.tips': 'Tipy pri alergii',
     'sec.nearbyCities': 'Mestá v okolí',
     'lvl.low': 'Nízka', 'lvl.normal': 'Normálna', 'lvl.high': 'Vysoká', 'lvl.veryHigh': 'Veľmi vysoká',
     'set.themeLight': 'Svetlý', 'set.themeDark': 'Tmavý',
@@ -1196,6 +1211,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Aká je kvalita ovzdušia?', 'sug.uv': 'Aký je UV index?',
   },
   'hu': {
+    'act.details': 'Részletek', 'sub.pollen': 'Allergénszintek a közelben', 'pollen.trees': 'Fák', 'pollen.grasses': 'Füvek', 'pollen.weeds': 'Gyomok', 'pollen.none': 'Jelenleg nincs jelentős pollen', 'pollen.tips': 'Allergiás tippek',
     'sec.nearbyCities': 'Közeli városok',
     'lvl.low': 'Alacsony', 'lvl.normal': 'Normál', 'lvl.high': 'Magas', 'lvl.veryHigh': 'Nagyon magas',
     'set.themeLight': 'Világos', 'set.themeDark': 'Sötét',
@@ -1263,6 +1279,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milyen a levegőminőség?', 'sug.uv': 'Mennyi az UV-index?',
   },
   'sv': {
+    'act.details': 'Detaljer', 'sub.pollen': 'Allergennivåer nära dig', 'pollen.trees': 'Träd', 'pollen.grasses': 'Gräs', 'pollen.weeds': 'Ogräs', 'pollen.none': 'Inget betydande pollen just nu', 'pollen.tips': 'Allergitips',
     'sec.nearbyCities': 'Städer i närheten',
     'lvl.low': 'Låg', 'lvl.normal': 'Normal', 'lvl.high': 'Hög', 'lvl.veryHigh': 'Mycket hög',
     'set.themeLight': 'Ljust', 'set.themeDark': 'Mörkt',
@@ -1330,6 +1347,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hur är luftkvaliteten?', 'sug.uv': 'Vad är UV-indexet?',
   },
   'da': {
+    'act.details': 'Detaljer', 'sub.pollen': 'Allergenniveauer nær dig', 'pollen.trees': 'Træer', 'pollen.grasses': 'Græs', 'pollen.weeds': 'Ukrudt', 'pollen.none': 'Ingen væsentlig pollen lige nu', 'pollen.tips': 'Allergiråd',
     'sec.nearbyCities': 'Byer i nærheden',
     'lvl.low': 'Lav', 'lvl.normal': 'Normal', 'lvl.high': 'Høj', 'lvl.veryHigh': 'Meget høj',
     'set.themeLight': 'Lyst', 'set.themeDark': 'Mørkt',
@@ -1397,6 +1415,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hvad er UV-indekset?',
   },
   'fi': {
+    'act.details': 'Tiedot', 'sub.pollen': 'Allergeenitasot lähelläsi', 'pollen.trees': 'Puut', 'pollen.grasses': 'Heinät', 'pollen.weeds': 'Rikkakasvit', 'pollen.none': 'Ei merkittävää siitepölyä juuri nyt', 'pollen.tips': 'Allergiavinkkejä',
     'sec.nearbyCities': 'Lähellä olevat kaupungit',
     'lvl.low': 'Matala', 'lvl.normal': 'Normaali', 'lvl.high': 'Korkea', 'lvl.veryHigh': 'Erittäin korkea',
     'set.themeLight': 'Vaalea', 'set.themeDark': 'Tumma',
@@ -1464,6 +1483,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Millainen ilmanlaatu on?', 'sug.uv': 'Mikä on UV-indeksi?',
   },
   'nb': {
+    'act.details': 'Detaljer', 'sub.pollen': 'Allergennivåer nær deg', 'pollen.trees': 'Trær', 'pollen.grasses': 'Gress', 'pollen.weeds': 'Ugress', 'pollen.none': 'Ingen betydelig pollen akkurat nå', 'pollen.tips': 'Allergiråd',
     'sec.nearbyCities': 'Byer i nærheten',
     'lvl.low': 'Lav', 'lvl.normal': 'Normal', 'lvl.high': 'Høy', 'lvl.veryHigh': 'Svært høy',
     'set.themeLight': 'Lyst', 'set.themeDark': 'Mørkt',
@@ -1531,6 +1551,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hva er UV-indeksen?',
   },
   'bg': {
+    'act.details': 'Подробности', 'sub.pollen': 'Нива на алергени близо до вас', 'pollen.trees': 'Дървета', 'pollen.grasses': 'Треви', 'pollen.weeds': 'Плевели', 'pollen.none': 'Понастоящем няма значителен прашец', 'pollen.tips': 'Съвети при алергия',
     'sec.nearbyCities': 'Близки градове',
     'lvl.low': 'Нисък', 'lvl.normal': 'Нормален', 'lvl.high': 'Висок', 'lvl.veryHigh': 'Много висок',
     'set.themeLight': 'Светла', 'set.themeDark': 'Тъмна',
@@ -1598,6 +1619,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какво е качеството на въздуха?', 'sug.uv': 'Какъв е UV индексът?',
   },
   'hr': {
+    'act.details': 'Pojedinosti', 'sub.pollen': 'Razine alergena u blizini', 'pollen.trees': 'Drveće', 'pollen.grasses': 'Trave', 'pollen.weeds': 'Korovi', 'pollen.none': 'Trenutačno nema značajnog peluda', 'pollen.tips': 'Savjeti za alergije',
     'sec.nearbyCities': 'Gradovi u blizini',
     'lvl.low': 'Nisko', 'lvl.normal': 'Normalno', 'lvl.high': 'Visoko', 'lvl.veryHigh': 'Vrlo visoko',
     'set.themeLight': 'Svijetlo', 'set.themeDark': 'Tamno',
@@ -1665,6 +1687,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakva je kvaliteta zraka?', 'sug.uv': 'Koliki je UV indeks?',
   },
   'sl': {
+    'act.details': 'Podrobnosti', 'sub.pollen': 'Ravni alergenov blizu vas', 'pollen.trees': 'Drevesa', 'pollen.grasses': 'Trave', 'pollen.weeds': 'Pleveli', 'pollen.none': 'Trenutno ni pomembnega cvetnega prahu', 'pollen.tips': 'Nasveti za alergije',
     'sec.nearbyCities': 'Bližnja mesta',
     'lvl.low': 'Nizko', 'lvl.normal': 'Normalno', 'lvl.high': 'Visoko', 'lvl.veryHigh': 'Zelo visoko',
     'set.themeLight': 'Svetlo', 'set.themeDark': 'Temno',
@@ -1732,6 +1755,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakšna je kakovost zraka?', 'sug.uv': 'Kakšen je UV indeks?',
   },
   'lt': {
+    'act.details': 'Išsamiau', 'sub.pollen': 'Alergenų lygiai netoli jūsų', 'pollen.trees': 'Medžiai', 'pollen.grasses': 'Žolės', 'pollen.weeds': 'Piktžolės', 'pollen.none': 'Šiuo metu reikšmingų žiedadulkių nėra', 'pollen.tips': 'Patarimai alergiškiems',
     'sec.nearbyCities': 'Netoliese esantys miestai',
     'lvl.low': 'Žemas', 'lvl.normal': 'Normalus', 'lvl.high': 'Aukštas', 'lvl.veryHigh': 'Labai aukštas',
     'set.themeLight': 'Šviesi', 'set.themeDark': 'Tamsi',
@@ -1799,6 +1823,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kokia oro kokybė?', 'sug.uv': 'Koks UV indeksas?',
   },
   'lv': {
+    'act.details': 'Sīkāk', 'sub.pollen': 'Alergēnu līmeņi tuvumā', 'pollen.trees': 'Koki', 'pollen.grasses': 'Zāles', 'pollen.weeds': 'Nezāles', 'pollen.none': 'Pašlaik nav būtiska ziedputekšņu daudzuma', 'pollen.tips': 'Padomi alerģijas gadījumā',
     'sec.nearbyCities': 'Tuvējās pilsētas',
     'lvl.low': 'Zems', 'lvl.normal': 'Normāls', 'lvl.high': 'Augsts', 'lvl.veryHigh': 'Ļoti augsts',
     'set.themeLight': 'Gaišs', 'set.themeDark': 'Tumšs',
@@ -1866,6 +1891,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kāda ir gaisa kvalitāte?', 'sug.uv': 'Kāds ir UV indekss?',
   },
   'et': {
+    'act.details': 'Üksikasjad', 'sub.pollen': 'Allergeenide tasemed sinu lähedal', 'pollen.trees': 'Puud', 'pollen.grasses': 'Kõrrelised', 'pollen.weeds': 'Umbrohud', 'pollen.none': 'Praegu olulist õietolmu pole', 'pollen.tips': 'Allergianõuanded',
     'sec.nearbyCities': 'Lähedal asuvad linnad',
     'lvl.low': 'Madal', 'lvl.normal': 'Normaalne', 'lvl.high': 'Kõrge', 'lvl.veryHigh': 'Väga kõrge',
     'set.themeLight': 'Hele', 'set.themeDark': 'Tume',
@@ -1933,6 +1959,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milline on õhukvaliteet?', 'sug.uv': 'Mis on UV-indeks?',
   },
   'ca': {
+    'act.details': 'Detalls', 'sub.pollen': 'Nivells d\'al·lèrgens a prop teu', 'pollen.trees': 'Arbres', 'pollen.grasses': 'Gramínies', 'pollen.weeds': 'Males herbes', 'pollen.none': 'Ara mateix sense pol·len significatiu', 'pollen.tips': 'Consells per a al·lèrgies',
     'sec.nearbyCities': 'Ciutats properes',
     'lvl.low': 'Baix', 'lvl.normal': 'Normal', 'lvl.high': 'Alt', 'lvl.veryHigh': 'Molt alt',
     'set.themeLight': 'Clar', 'set.themeDark': 'Fosc',
@@ -2000,6 +2027,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com és la qualitat de l\'aire?', 'sug.uv': 'Quin és l\'índex UV?',
   },
   'is': {
+    'act.details': 'Nánar', 'sub.pollen': 'Ofnæmisvaldar nálægt þér', 'pollen.trees': 'Tré', 'pollen.grasses': 'Grös', 'pollen.weeds': 'Illgresi', 'pollen.none': 'Engin marktæk frjókorn núna', 'pollen.tips': 'Ofnæmisráð',
     'sec.nearbyCities': 'Borgir í nágrenninu',
     'lvl.low': 'Lágt', 'lvl.normal': 'Eðlilegt', 'lvl.high': 'Hátt', 'lvl.veryHigh': 'Mjög hátt',
     'set.themeLight': 'Ljóst', 'set.themeDark': 'Dökkt',
@@ -2067,6 +2095,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvernig eru loftgæðin?', 'sug.uv': 'Hver er UV-stuðullinn?',
   },
   'tr': {
+    'act.details': 'Ayrıntılar', 'sub.pollen': 'Yakınınızdaki alerjen seviyeleri', 'pollen.trees': 'Ağaçlar', 'pollen.grasses': 'Çimenler', 'pollen.weeds': 'Yabani otlar', 'pollen.none': 'Şu anda önemli polen yok', 'pollen.tips': 'Alerji ipuçları',
     'sec.nearbyCities': 'Yakındaki şehirler',
     'lvl.low': 'Düşük', 'lvl.normal': 'Normal', 'lvl.high': 'Yüksek', 'lvl.veryHigh': 'Çok yüksek',
     'set.themeLight': 'Açık', 'set.themeDark': 'Koyu',
@@ -2134,6 +2163,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hava kalitesi nasıl?', 'sug.uv': 'UV indeksi kaç?',
   },
   'ar': {
+    'act.details': 'التفاصيل', 'sub.pollen': 'مستويات مسببات الحساسية بالقرب منك', 'pollen.trees': 'الأشجار', 'pollen.grasses': 'الأعشاب', 'pollen.weeds': 'الأعشاب الضارة', 'pollen.none': 'لا يوجد حبوب لقاح ملحوظة حالياً', 'pollen.tips': 'نصائح للحساسية',
     'sec.nearbyCities': 'مدن قريبة',
     'lvl.low': 'منخفض', 'lvl.normal': 'عادي', 'lvl.high': 'مرتفع', 'lvl.veryHigh': 'مرتفع جدًا',
     'set.themeLight': 'فاتح', 'set.themeDark': 'داكن',

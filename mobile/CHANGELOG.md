@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.6.0
+- New **Pollen** view (web `/pollen` parity): a dedicated allergen screen that
+  distills the six Open-Meteo allergens into the three groups people react to —
+  **trees / grasses / weeds** — each with a four-step severity band (European
+  pollen-index thresholds), an animated gradient meter and chips for the
+  contributing species (alder/birch/olive, grass, mugwort/ragweed). A
+  dominant-allergen hero gauge headlines the worst offender, with localized
+  allergy tips below. Reachable from the profile hub and a "details" link on the
+  Air-Quality screen. New tested `air_quality/domain/pollen.dart` (bands, group
+  aggregation, dominant/overall); 7 new strings localized across all 30 locales.
+
 ## 1.5.2
 - Modern Flutter features: Android **predictive-back** gesture
   (`PredictiveBackPageTransitionsBuilder`, graceful fallback on older OS) and the

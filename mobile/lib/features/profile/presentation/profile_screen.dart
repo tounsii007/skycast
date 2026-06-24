@@ -13,6 +13,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../analytics/presentation/analytics_screen.dart';
 import '../../air_quality/presentation/air_quality_screen.dart';
+import '../../air_quality/presentation/pollen_screen.dart';
 import '../../aviation/presentation/aviation_screen.dart';
 import '../../cities/presentation/cities_screen.dart';
 import '../../climate/presentation/climate_screen.dart';
@@ -120,6 +121,9 @@ class ProfileScreen extends ConsumerWidget {
                 _divider(),
                 _tile(Icons.eco_rounded, l.t('title.airQuality'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AirQualityScreen()))),
+                _divider(),
+                _tile(Icons.local_florist_rounded, l.t('sec.pollen'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PollenScreen()))),
                 _divider(),
                 _tile(Icons.warning_amber_rounded, l.t('title.severe'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SevereScreen()))),
