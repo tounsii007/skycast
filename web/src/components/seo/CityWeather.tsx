@@ -48,7 +48,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const t = seoDict(lang);
   const bcp = BCP47[lang];
   const country = countryName(city.countryCode);
-  const near = nearbyCities(city, 12);
+  // Over-fetch a WIDER nearby candidate pool than we show: the geographically
+  // nearest towns are often within ~10 km and share the page city's exact rounded
+  // temperature, which looks broken ("every town shows 33°"). Briefs for this wider
+  // set ride the SAME combined batch (no extra upstream call); below we keep only
+  // towns whose weather DIFFERS, ranked by divergence.
+  const NEAR_SHOW = 12;
+  const NEAR_CANDIDATES = 36;
+  const nearCandidates = nearbyCities(city, NEAR_CANDIDATES);
   // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
   // structured-data URLs match the page's own canonical (en pages use "").
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
@@ -58,7 +65,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // main forecast, so the extra cost is light + 429-safe (getBriefsDirect falls back to met.no).
   const bwWorld = topWorldCities(10);
   const bwEurope = topEuropeCities(10);
-  const bwPool = [...bwWorld, ...bwEurope, ...near];
+  const bwPool = [...bwWorld, ...bwEurope, ...nearCandidates];
 
   const [fcRes, airRes, bwRes] = await Promise.allSettled([
     getForecastDirect(city.lat, city.lon),
@@ -70,7 +77,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const bwBriefs = bwRes.status === "fulfilled" ? bwRes.value : [];
   const bwWorldBriefs = bwBriefs.slice(0, bwWorld.length);
   const bwEuropeBriefs = bwBriefs.slice(bwWorld.length, bwWorld.length + bwEurope.length);
-  const bwNearBriefs = bwBriefs.slice(bwWorld.length + bwEurope.length);
+  const nearCandBriefs = bwBriefs.slice(bwWorld.length + bwEurope.length); // CurrentBrief[], index-aligned with nearCandidates
 
   if (!fc) {
     return (
@@ -82,6 +89,35 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   }
 
   const c = fc.current;
+
+  // ── Nearby DIVERGENCE selection ──────────────────────────────────────────────
+  // Show nearby towns whose weather actually DIFFERS from this page's city: drop any
+  // candidate whose ROUNDED temp equals the page city's (so we never render a "same
+  // 33°" example), rank the rest by divergence (temp gap first, different condition
+  // family as a tiebreaker), keep the closest NEAR_SHOW. Falls back to a different
+  // condition, then to the nearest candidates, so the section never empties.
+  const pageTempR = round(c.temperature);
+  const pageKind = weatherInfo(c.weatherCode).kind;
+  const nearScored = nearCandidates
+    .map((n, i) => ({ n, b: nearCandBriefs[i] }))
+    .filter((x) => x.b != null) // tail candidates can be missing under a partial met.no batch
+    .map((x) => ({
+      n: x.n,
+      b: x.b,
+      dTemp: Math.abs(round(x.b.temperature) - pageTempR),
+      dKind: weatherInfo(x.b.weatherCode).kind !== pageKind ? 1 : 0,
+    }));
+  let nearPicked = nearScored.filter((x) => x.dTemp > 0);
+  if (!nearPicked.length) {
+    const byCond = nearScored.filter((x) => x.dKind > 0);
+    nearPicked = byCond.length ? byCond : nearScored;
+  }
+  nearPicked.sort((a, b) => b.dTemp - a.dTemp || b.dKind - a.dKind);
+  const nearSel = nearPicked.slice(0, NEAR_SHOW);
+  // Two index-aligned arrays the chips + BestWeatherRanking consume in lockstep.
+  const near = nearSel.map((x) => x.n);
+  const bwNearBriefs = nearSel.map((x) => x.b);
+
   const cond = conditionLabel(weatherInfo(c.weatherCode).kind, lang);
   const today = fc.daily[0];
 
