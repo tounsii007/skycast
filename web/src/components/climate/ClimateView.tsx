@@ -634,7 +634,14 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
           return (
             <motion.div
               key={tile.key}
-              className="group relative rounded-2xl inset-surface p-3 outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+              className="group card-interactive relative rounded-2xl p-3 outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+              // Unified floating-glass look (matches .metric-tile) but WITHOUT
+              // overflow:hidden so the hover tooltip above the tile isn't clipped.
+              style={{
+                background: "linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.022) 46%)",
+                border: "1px solid rgba(255,255,255,0.06)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 32px -20px rgba(2,6,16,0.85)",
+              }}
               initial={reduce ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: reduce ? 0 : i * 0.07, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
