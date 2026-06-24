@@ -161,9 +161,9 @@ export function TravelCard() {
 
   return (
     <GlassCard edge="breathe" className="group flex h-full flex-col">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <CardLabel>{t("sec.bestToday")}</CardLabel>
-        <Plane className="size-4 text-brand" />
+        <Plane className="size-4 shrink-0 text-brand" />
       </div>
 
       <div className="mt-3 flex gap-1" role="tablist" aria-label={t("sec.bestToday")}>
@@ -184,8 +184,9 @@ export function TravelCard() {
       </div>
 
       {/* Criteria chips — sort the list by temperature, clouds, rain, wind or the
-          day's high / low. Horizontally scrollable so all fit on a narrow card. */}
-      <div className="mt-2 flex gap-1 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label={t("sort.by")}>
+          day's high / low. WRAP to multiple rows so every chip stays fully visible
+          at any card width (horizontal scroll clipped the last chips on narrow cards). */}
+      <div className="mt-2 flex flex-wrap gap-1 pb-0.5" role="group" aria-label={t("sort.by")}>
         {CRITERIA.map((c) => {
           const on = c.key === crit;
           const Icon = c.icon;
