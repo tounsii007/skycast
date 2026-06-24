@@ -48,7 +48,14 @@ class ProScreen extends ConsumerWidget {
               return ErrorRetry(onRetry: () => ref.invalidate(proDataProvider));
             }
             final p = ProInsights.from(d);
-            return ListView(
+            return RefreshIndicator(
+              color: AppColors.primary,
+              backgroundColor: AppColors.surface,
+              onRefresh: () async {
+                ref.invalidate(proDataProvider);
+                await ref.read(proDataProvider.future);
+              },
+              child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
               children: [
                 Padding(
@@ -85,6 +92,7 @@ class ProScreen extends ConsumerWidget {
                   _marine(context, p, u),
                 ],
               ].animate(interval: 50.ms).fadeIn(duration: 280.ms).slideY(begin: 0.06, curve: Curves.easeOutCubic),
+            ),
             );
           },
         ),

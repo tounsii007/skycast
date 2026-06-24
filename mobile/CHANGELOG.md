@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.14
+- Pull-to-refresh added to Pro and Analytics — every data screen now refreshes
+  consistently with a downward swipe. Web build verified.
+
 ## 1.4.13
 - Air Quality now supports pull-to-refresh (re-fetches air + forecast), matching
   the other data screens for a consistent UX.

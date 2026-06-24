@@ -38,7 +38,14 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         isDay: forecast?.current.isDay ?? true,
         child: forecast == null
           ? const Center(child: CircularProgressIndicator())
-          : ListView(
+          : RefreshIndicator(
+              color: AppColors.primary,
+              backgroundColor: AppColors.surface,
+              onRefresh: () async {
+                ref.invalidate(forecastProvider);
+                await ref.read(forecastProvider.future);
+              },
+              child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
                 Text(l.t('sub.analytics'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
@@ -61,6 +68,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 const SizedBox(height: 16),
                 _summary(forecast, units, l),
               ],
+            ),
             ),
       ),
     );
