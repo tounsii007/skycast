@@ -1,21 +1,37 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { smoothPath } from "@/lib/smooth";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtZoned, toSpeed, toTemp } from "@/lib/units";
+import { fmtNum, fmtPrecip, fmtZoned, toSpeed, toTemp } from "@/lib/units";
 import { pluralFrom } from "@/lib/plural";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 import { BRAND, ACCENT, ACCENTS } from "@/lib/colors";
+import { ChartTip, type TipContent } from "@/components/ui/chart-tooltip";
 
 type Tab = "temp" | "precip" | "wind";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
+
+// Far-horizon days lose their precipitation PROBABILITY: Open-Meteo's POP product
+// only reaches ~7 days and the MET Norway fallback ships none — both coerce to 0,
+// so a clearly-rainy day renders a misleading 0%. Fill a representative value from
+// the WMO code when upstream omits it (0); genuinely dry codes keep 0.
+// (Mirrors popForCode in CityWeather.tsx, which fixed the 16-day list the same way.)
+function popForCode(code: number): number {
+  if (code >= 95) return 85; // thunderstorm
+  if (code >= 85) return 75; // snow showers
+  if (code >= 80) return 65; // rain showers
+  if (code >= 71) return 80; // snow
+  if (code >= 61) return 80; // rain (+ freezing rain)
+  if (code >= 51) return 55; // drizzle (+ freezing drizzle)
+  return 0; // clear · partly · cloudy · fog
+}
 
 export function StatsChart() {
   const { forecast, loading } = useForecastData();
@@ -23,6 +39,9 @@ export function StatsChart() {
   const { t, tag } = useLocale();
   const [tab, setTab] = useState<Tab>("temp");
   const reduce = useReducedMotion();
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [hot, setHot] = useState<number | null>(null);
+  const [anchor, setAnchor] = useState<{ x: number; top: number; bottom: number } | null>(null);
 
   // Reveal props for the trend lines. A simple opacity fade — NOT a pathLength
   // draw-in: framer's pathLength sets strokeDasharray, which is incompatible with
@@ -78,6 +97,7 @@ export function StatsChart() {
     // a decorative graphic).
     let svgLabel = "";
     let srRows: { day: string; value: string }[] = [];
+    let tips: TipContent[] = [];
     if (tab === "temp") {
       const hi = Math.max(...days.map((d) => toTemp(d.tempMax, units)));
       const lo = Math.min(...days.map((d) => toTemp(d.tempMin, units)));
@@ -86,14 +106,37 @@ export function StatsChart() {
         day: labels[i],
         value: `${t("chart.high")} ${fmtNum(Math.round(toTemp(d.tempMax, units)), tag)}${degUnit}, ${t("chart.low")} ${fmtNum(Math.round(toTemp(d.tempMin, units)), tag)}${degUnit}`,
       }));
+      tips = days.map((d) => ({
+        label: fmtZoned(d.date, tag, { weekday: "long" }),
+        value: `${fmtNum(Math.round(toTemp(d.tempMax, units)), tag)}${degUnit}`,
+        sub: `${t("chart.low")} ${fmtNum(Math.round(toTemp(d.tempMin, units)), tag)}${degUnit}`,
+        accent: ACCENTS.warn,
+      }));
     } else if (tab === "precip") {
-      const hi = Math.max(...days.map((d) => d.precipitationProbability));
+      const hi = Math.max(...days.map((d) => (d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode))));
       svgLabel = `${t("chart.precip")}: ${t("chart.peak")} ${fmtNum(hi, tag)}%`;
-      srRows = days.map((d, i) => ({ day: labels[i], value: `${fmtNum(d.precipitationProbability, tag)}%` }));
+      srRows = days.map((d, i) => {
+        const pp = d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode);
+        return { day: labels[i], value: `${fmtNum(pp, tag)}% · ${fmtPrecip(d.precipitationSum, units, tag)}` };
+      });
+      tips = days.map((d) => {
+        const pp = d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode);
+        return {
+          label: fmtZoned(d.date, tag, { weekday: "long" }),
+          value: `${fmtNum(pp, tag)}%`,
+          sub: fmtPrecip(d.precipitationSum, units, tag),
+          accent: BRAND,
+        };
+      });
     } else {
       const hi = Math.max(...days.map((d) => toSpeed(d.windSpeedMax, units)));
       svgLabel = `${t("chart.wind")}: ${t("chart.peak")} ${fmtNum(Math.round(hi), tag)} ${spdUnit}`;
       srRows = days.map((d, i) => ({ day: labels[i], value: `${fmtNum(Math.round(toSpeed(d.windSpeedMax, units)), tag)} ${spdUnit}` }));
+      tips = days.map((d) => ({
+        label: fmtZoned(d.date, tag, { weekday: "long" }),
+        value: `${fmtNum(Math.round(toSpeed(d.windSpeedMax, units)), tag)} ${spdUnit}`,
+        accent: ACCENT,
+      }));
     }
 
     // Pre-resolve each tab's path/point geometry so the JSX renders straight
@@ -121,7 +164,7 @@ export function StatsChart() {
       const area = `${lineMax} ${smoothPath([...minPts].reverse()).replace(/^M/, "L")} Z`;
       temp = { area, lineMax, lineMin, maxV, minV, yMax, yMin };
     } else if (tab === "precip") {
-      const vals = days.map((d) => d.precipitationProbability);
+      const vals = days.map((d) => (d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode)));
       const bw = innerW / days.length - 8;
       const heights = vals.map((v) => (v / 100) * innerH);
       precip = { vals, bw, heights };
@@ -134,14 +177,14 @@ export function StatsChart() {
       wind = { vals, line, ys };
     }
 
-    return { W, H, padX, padTop, plotBottom, innerW, innerH, x, labelled, labels, spdUnit, degUnit, svgLabel, srRows, temp, precip, wind };
+    return { W, H, padX, padTop, plotBottom, innerW, innerH, x, labelled, labels, spdUnit, degUnit, svgLabel, srRows, tips, temp, precip, wind };
   }, [days, units, tab, tag, t]);
 
   if (loading || !forecast || !geom) {
     return <Skeleton className="h-[290px] rounded-3xl glass" />;
   }
 
-  const { W, H, padX, padTop, plotBottom, innerH, x, labelled, labels, svgLabel, srRows } = geom;
+  const { W, H, padX, padTop, plotBottom, innerW, innerH, x, labelled, labels, svgLabel, srRows, tips } = geom;
 
   // Pluralized, native-digit "Weather statistics · N day(s)" header.
   // `sec.statsRange` carries the full CLDR plural forms (one|other, plus
@@ -157,6 +200,23 @@ export function StatsChart() {
     { key: "precip" as Tab, label: t("chart.precip") },
     { key: "wind" as Tab, label: t("chart.wind") },
   ];
+
+  // Anchor in VIEWPORT px from the wrapper rect (read in a handler, never in
+  // render → satisfies the react-hooks/purity gate). x(i) is in the 0..W viewBox;
+  // map to pixels via the rendered width — the SAME proportional mapping the
+  // viewBox uses horizontally (preserveAspectRatio="none" only scales, never crops).
+  const N = forecast.daily.length;
+  const showTip = (i: number) => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    setHot(i);
+    setAnchor({ x: r.left + (x(i) / W) * r.width, top: r.top, bottom: r.bottom });
+  };
+  const clearTip = () => {
+    setHot(null);
+    setAnchor(null);
+  };
 
   return (
     <GlassCard edge="ring">
@@ -188,7 +248,8 @@ export function StatsChart() {
 
       {/* overflow-visible so a smooth curve that overshoots its data range is never
           clipped at the plot edge (the asymmetric padding keeps labels in-bounds). */}
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full overflow-visible" preserveAspectRatio="none" role="img" aria-label={svgLabel}>
+      <div ref={wrapRef} className="relative mt-4" onPointerLeave={clearTip}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible" preserveAspectRatio="none" role="img" aria-label={svgLabel}>
         {[0.25, 0.5, 0.75].map((g) => (
           <line key={g} x1={padX} x2={W - padX} y1={padTop + g * innerH} y2={padTop + g * innerH} stroke="rgba(148,168,214,0.08)" strokeWidth="1" />
         ))}
@@ -286,7 +347,38 @@ export function StatsChart() {
             </text>
           ) : null,
         )}
+
+        {/* Invisible per-day hover columns → drive the shared portal tooltip. fill="transparent"
+            (NOT "none") is pointer-hittable in SVG; they paint last so they capture the plot.
+            The chip renders in a body portal (ChartTip) so the card never clips it. */}
+        {forecast.daily.map((_, i) => {
+          const half = N > 1 ? innerW / (N - 1) / 2 : innerW / 2;
+          const left = i === 0 ? padX : x(i) - half;
+          const right = i === N - 1 ? padX + innerW : x(i) + half;
+          return (
+            <rect
+              key={`hit${i}`}
+              x={left}
+              y={padTop}
+              width={Math.max(0, right - left)}
+              height={innerH}
+              fill="transparent"
+              onPointerEnter={() => showTip(i)}
+              onPointerMove={() => showTip(i)}
+            />
+          );
+        })}
+        {hot !== null && (
+          <line x1={x(hot)} x2={x(hot)} y1={padTop} y2={plotBottom} stroke="rgba(148,168,214,0.35)" strokeWidth="1" pointerEvents="none" />
+        )}
       </svg>
+      </div>
+
+      <ChartTip
+        anchor={anchor}
+        content={hot !== null ? tips[hot] : { value: "" }}
+        reduced={reduce ?? false}
+      />
 
       {/* Visually-hidden data table so screen readers get the actual values. */}
       <table className="sr-only">
