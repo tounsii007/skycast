@@ -7,6 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtSpeed, fmtTemp, fmtZoned } from "@/lib/units";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -49,7 +50,7 @@ export function HourlyStrip() {
               <ArrowDown className="size-3.5 text-cold" />
               {fmtTemp(today.tempMin, units, true, tag)}
             </span>
-            <span className="tnum flex items-center gap-1" aria-hidden="true">
+            <span className={hotCls("tnum flex items-center gap-1", today.tempMax)} style={hotStyle(today.tempMax)} aria-hidden="true">
               <ArrowUp className="size-3.5 text-hot" />
               {fmtTemp(today.tempMax, units, true, tag)}
             </span>
@@ -92,7 +93,7 @@ export function HourlyStrip() {
                 label={localizedCondition(h.weatherCode, code)}
                 className="size-8"
               />
-              <span className="tnum text-sm font-semibold text-ink">{fmtTemp(h.temperature, units, true, tag)}</span>
+              <span className={hotCls("tnum text-sm font-semibold text-ink", h.temperature)} style={hotStyle(h.temperature)}>{fmtTemp(h.temperature, units, true, tag)}</span>
               <span className={`tnum flex items-center gap-0.5 text-xs ${h.precipitationProbability >= 30 ? "text-brand" : "text-ink-dim"}`}>
                 <Droplet className="size-2.5" />
                 {fmtNum(h.precipitationProbability, tag)}%

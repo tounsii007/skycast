@@ -281,7 +281,7 @@ export function CurrentHero() {
               </div>
               {tone && (
                 <span
-                  className="mt-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold"
+                  className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${chip.level === 3 ? "skycast-alarm" : ""}`}
                   style={{ background: `${tone.color}1f`, color: tone.color }}
                 >
                   <span className="size-1 rounded-full" style={{ background: tone.color }} aria-hidden="true" />
