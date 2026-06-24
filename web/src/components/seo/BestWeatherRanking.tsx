@@ -31,9 +31,8 @@ export interface RankBrief {
 const round = (n: number) => Math.round(n);
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 65 ? ACCENTS.mod : s >= 50 ? ACCENTS.warn : ACCENTS.bad);
 
-// Section titles. Curated for the major SEO languages; any other locale falls back
-// to English at the call site (kept local so no app-i18n coverage gate applies).
-const TITLES: Partial<Record<PageLang, Record<BestPool, string>>> = {
+// Section titles for all 30 SEO languages (kept local so no app-i18n coverage gate applies).
+const TITLES: Record<PageLang, Record<BestPool, string>> = {
   en: { world: "Best weather worldwide today", europe: "Best weather in Europe today", nearby: "Best weather nearby today" },
   de: { world: "Bestes Wetter weltweit heute", europe: "Bestes Wetter in Europa heute", nearby: "Bestes Wetter in der Nähe heute" },
   es: { world: "Mejor tiempo del mundo hoy", europe: "Mejor tiempo de Europa hoy", nearby: "Mejor tiempo cerca de ti hoy" },
@@ -41,6 +40,29 @@ const TITLES: Partial<Record<PageLang, Record<BestPool, string>>> = {
   it: { world: "Miglior meteo nel mondo oggi", europe: "Miglior meteo in Europa oggi", nearby: "Miglior meteo nelle vicinanze oggi" },
   pt: { world: "Melhor tempo do mundo hoje", europe: "Melhor tempo na Europa hoje", nearby: "Melhor tempo perto de si hoje" },
   nl: { world: "Beste weer wereldwijd vandaag", europe: "Beste weer in Europa vandaag", nearby: "Beste weer in de buurt vandaag" },
+  pl: { world: "Najlepsza pogoda dziś na świecie", europe: "Najlepsza pogoda dziś w Europie", nearby: "Najlepsza pogoda dziś w pobliżu" },
+  ru: { world: "Лучшая погода сегодня в мире", europe: "Лучшая погода сегодня в Европе", nearby: "Лучшая погода сегодня рядом" },
+  uk: { world: "Найкраща погода у світі сьогодні", europe: "Найкраща погода в Європі сьогодні", nearby: "Найкраща погода поблизу сьогодні" },
+  ro: { world: "Cea mai bună vreme din lume azi", europe: "Cea mai bună vreme din Europa azi", nearby: "Cea mai bună vreme din apropiere azi" },
+  el: { world: "Ο καλύτερος καιρός στον κόσμο σήμερα", europe: "Ο καλύτερος καιρός στην Ευρώπη σήμερα", nearby: "Ο καλύτερος καιρός κοντά σας σήμερα" },
+  sk: { world: "Najlepšie počasie vo svete dnes", europe: "Najlepšie počasie v Európe dnes", nearby: "Najlepšie počasie v okolí dnes" },
+  sv: { world: "Bäst väder i världen idag", europe: "Bäst väder i Europa idag", nearby: "Bäst väder i närheten idag" },
+  fi: { world: "Maailman parhaat säät tänään", europe: "Euroopan parhaat säät tänään", nearby: "Parhaat säät lähistöllä tänään" },
+  nb: { world: "Best vær i verden i dag", europe: "Best vær i Europa i dag", nearby: "Best vær i nærheten i dag" },
+  bg: { world: "Най-добро време в света днес", europe: "Най-добро време в Европа днес", nearby: "Най-добро време наблизо днес" },
+  hr: { world: "Danas najbolje vrijeme u svijetu", europe: "Danas najbolje vrijeme u Europi", nearby: "Danas najbolje vrijeme u blizini" },
+  lv: { world: "Vislabākie laikapstākļi pasaulē šodien", europe: "Vislabākie laikapstākļi Eiropā šodien", nearby: "Vislabākie laikapstākļi tuvumā šodien" },
+  et: { world: "Maailma parim ilm täna", europe: "Euroopa parim ilm täna", nearby: "Parim ilm lähedal täna" },
+  ca: { world: "El millor temps del món avui", europe: "El millor temps d'Europa avui", nearby: "El millor temps a prop avui" },
+  is: { world: "Besta veðrið í heiminum í dag", europe: "Besta veðrið í Evrópu í dag", nearby: "Besta veðrið í nágrenninu í dag" },
+  tr: { world: "Bugün dünyada en iyi hava", europe: "Bugün Avrupa'da en iyi hava", nearby: "Bugün yakında en iyi hava" },
+  ar: { world: "أفضل طقس في العالم اليوم", europe: "أفضل طقس في أوروبا اليوم", nearby: "أفضل طقس بالقرب منك اليوم" },
+  cs: { world: "Nejlepší počasí na světě dnes", europe: "Nejlepší počasí v Evropě dnes", nearby: "Nejlepší počasí v okolí dnes" },
+  hu: { world: "A világ legjobb időjárása ma", europe: "Európa legjobb időjárása ma", nearby: "A környék legjobb időjárása ma" },
+  da: { world: "Bedst vejr i verden i dag", europe: "Bedst vejr i Europa i dag", nearby: "Bedst vejr i nærheden i dag" },
+  sl: { world: "Danes najlepše vreme po svetu", europe: "Danes najlepše vreme v Evropi", nearby: "Danes najlepše vreme v bližini" },
+  lt: { world: "Geriausias oras pasaulyje šiandien", europe: "Geriausias oras Europoje šiandien", nearby: "Geriausias oras netoliese šiandien" },
+  fa: { world: "بهترین آب‌وهوای جهان امروز", europe: "بهترین آب‌وهوای اروپا امروز", nearby: "بهترین آب‌وهوای اطراف شما امروز" },
 };
 
 export function BestWeatherRanking({
@@ -58,7 +80,7 @@ export function BestWeatherRanking({
 }) {
   if (!cities.length || !briefs.length) return null;
   const prefix = lang === "en" ? "" : `/${lang}`;
-  const title = (TITLES[lang] ?? TITLES.en!)[pool];
+  const title = TITLES[lang][pool];
 
   const ranked = cities
     .map((city, i) => {
