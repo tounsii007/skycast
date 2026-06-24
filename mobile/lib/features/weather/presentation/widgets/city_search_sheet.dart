@@ -137,7 +137,18 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
                 hintText: context.l10n.t('lbl.searchHint'),
                 hintStyle: TextStyle(color: AppColors.inkDim),
                 prefixIcon: Icon(Icons.search_rounded, color: AppColors.inkDim),
-                suffixIcon: _loading ? const Padding(padding: EdgeInsets.all(14), child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))) : null,
+                suffixIcon: _loading
+                    ? const Padding(padding: EdgeInsets.all(14), child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)))
+                    : (_controller.text.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: Icon(Icons.close_rounded, color: AppColors.inkDim, size: 18),
+                            tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+                            onPressed: () {
+                              _controller.clear();
+                              _onChanged('');
+                            },
+                          )),
                 filled: true,
                 fillColor: AppColors.surface,
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),

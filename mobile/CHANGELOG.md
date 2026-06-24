@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.5
+- UX: the city search field now has a clear (✕) button while you're typing
+  (matching the Countries search) to wipe the query and results in one tap.
+
 ## 1.11.4
 - UX consistency: snackbars are now themed app-wide (floating, rounded,
   glass-tinted, light/dark-aware) via a central `SnackBarThemeData`, so every
