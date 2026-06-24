@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/log.dart';
 import '../../../core/utils/weather_codes.dart';
@@ -12,8 +14,15 @@ import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../ai/domain/copilot_engine.dart';
+import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/pollen.dart';
+
+/// Multi-day pollen outlook for the selected location (one cheap hourly request).
+final pollenForecastProvider = FutureProvider<PollenForecast>((ref) async {
+  final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
+  return ref.read(weatherRepositoryProvider).getPollenDaily(lat, lon);
+});
 
 /// Dedicated Pollen view (web `/pollen` parity): the six Open-Meteo allergens
 /// distilled into the three groups a person reacts to — trees / grasses / weeds —
@@ -73,6 +82,17 @@ class PollenScreen extends ConsumerWidget {
                       child: _GroupCard(group: g, value: v, pollen: pollen, l: l),
                     );
                   }).toList().animate(interval: 80.ms).fadeIn(duration: 320.ms).slideY(begin: 0.1, end: 0, curve: Curves.easeOutCubic),
+                  ...() {
+                    final fc = ref.watch(pollenForecastProvider).asData?.value;
+                    if (fc == null || fc.days.length < 2) return const <Widget>[];
+                    return [
+                      const SizedBox(height: 2),
+                      SectionLabel(l.t('pollen.forecast')),
+                      const SizedBox(height: 10),
+                      _ForecastStrip(forecast: fc),
+                      const SizedBox(height: 14),
+                    ];
+                  }(),
                   if (ctx != null) ...[
                     const SizedBox(height: 6),
                     SectionLabel(l.t('pollen.tips')),
@@ -229,4 +249,69 @@ class _GroupCard extends StatelessWidget {
         ),
         child: Text(text, style: TextStyle(fontSize: 10.5, color: AppColors.inkSoft, fontWeight: FontWeight.w600)),
       );
+}
+
+/// Multi-day pollen outlook: one band-coloured bar per day (overall worst pollen
+/// that day), with the peak day marked. A compact, offline-after-fetch forecast.
+class _ForecastStrip extends StatelessWidget {
+  final PollenForecast forecast;
+  const _ForecastStrip({required this.forecast});
+
+  @override
+  Widget build(BuildContext context) {
+    final series = overallDailySeries(forecast);
+    final peak = peakDayIndex(series);
+    final maxV = series.fold<double>(1, (m, v) => v > m ? v : m);
+    return GlassCard(
+      child: SizedBox(
+        height: 116,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            for (var i = 0; i < forecast.days.length; i++)
+              Expanded(child: _bar(context, i, series[i], maxV, i == peak)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _bar(BuildContext context, int i, double value, double maxV, bool isPeak) {
+    final level = pollenLevel(value);
+    final color = pollenColors[level];
+    final frac = (value / maxV).clamp(0.0, 1.0);
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Text(value.round().toString(), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: color)),
+        const SizedBox(height: 3),
+        Expanded(
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: frac),
+              duration: Duration(milliseconds: 600 + i * 90),
+              curve: Curves.easeOutCubic,
+              builder: (_, f, _) => FractionallySizedBox(
+                heightFactor: f == 0 ? 0.02 : f,
+                child: Container(
+                  width: 12,
+                  margin: const EdgeInsets.symmetric(horizontal: 2),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(begin: Alignment.bottomCenter, end: Alignment.topCenter, colors: [color, color.withValues(alpha: 0.55)]),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 5),
+        Icon(isPeak ? Icons.keyboard_arrow_up_rounded : Icons.circle, size: isPeak ? 14 : 4, color: isPeak ? color : AppColors.inkDim.withValues(alpha: 0.4)),
+        const SizedBox(height: 2),
+        Text(DateFormat('E').format(forecast.days[i]),
+            style: TextStyle(fontSize: 10.5, fontWeight: isPeak ? FontWeight.w800 : FontWeight.w500, color: isPeak ? AppColors.ink : AppColors.inkDim)),
+      ],
+    );
+  }
 }

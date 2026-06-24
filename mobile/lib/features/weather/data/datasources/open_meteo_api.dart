@@ -214,6 +214,28 @@ class OpenMeteoApi {
     );
   }
 
+  /// Multi-day pollen outlook for one location — one cheap request (hourly pollen
+  /// reduced to per-day maxima). Used by the dedicated Pollen view's trend strip.
+  Future<PollenForecast> getPollenDaily(double lat, double lon, {int days = 4, CancelToken? cancel}) async {
+    const keys = ['alder_pollen', 'birch_pollen', 'grass_pollen', 'mugwort_pollen', 'olive_pollen', 'ragweed_pollen'];
+    final data = await client.getJson(_air, query: {
+      'latitude': lat,
+      'longitude': lon,
+      'hourly': keys.join(','),
+      'timezone': 'auto',
+      'forecast_days': days,
+    }, cancel: cancel);
+    final h = data['hourly'] as Map<String, dynamic>?;
+    if (h == null || h['time'] == null) return const PollenForecast(days: [], daily: {});
+    final times = (h['time'] as List).map((e) => e.toString()).toList();
+    final hourly = <String, List<double>>{};
+    for (final k in keys) {
+      final arr = h[k];
+      if (arr is List) hourly[k.replaceAll('_pollen', '')] = [for (final v in arr) _d(v)];
+    }
+    return PollenForecast.fromHourly(times, hourly);
+  }
+
   static double _d(dynamic v) => v == null ? 0 : (v is num ? v.toDouble() : double.tryParse('$v') ?? 0);
   static int _i(dynamic v) => v == null ? 0 : (v is num ? v.toInt() : int.tryParse('$v') ?? 0);
   static int _nearestHour(List<String> times, String target) {

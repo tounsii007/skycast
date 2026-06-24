@@ -285,6 +285,39 @@ class AirQuality {
       );
 }
 
+/// Multi-day pollen outlook: the daily maximum per allergen over the next few
+/// days, reduced from the Open-Meteo hourly pollen series.
+class PollenForecast {
+  final List<DateTime> days;
+  final Map<String, List<double>> daily; // allergen key -> per-day max (aligned to [days])
+  const PollenForecast({required this.days, required this.daily});
+
+  bool get isEmpty => days.isEmpty;
+
+  /// Reduces hourly series (ISO times + allergen->hourly values) to per-day maxima.
+  factory PollenForecast.fromHourly(List<String> times, Map<String, List<double>> hourly) {
+    final dayKeys = <String>[];
+    final idxByDay = <String, List<int>>{};
+    for (var i = 0; i < times.length; i++) {
+      final k = times[i].length >= 10 ? times[i].substring(0, 10) : times[i];
+      if (!idxByDay.containsKey(k)) {
+        dayKeys.add(k);
+        idxByDay[k] = [];
+      }
+      idxByDay[k]!.add(i);
+    }
+    final days = [for (final k in dayKeys) DateTime.tryParse('${k}T00:00') ?? DateTime(1970)];
+    final daily = <String, List<double>>{};
+    hourly.forEach((allergen, vals) {
+      daily[allergen] = [
+        for (final k in dayKeys)
+          idxByDay[k]!.fold<double>(0, (m, i) => (i < vals.length && vals[i].isFinite && vals[i] > m) ? vals[i] : m),
+      ];
+    });
+    return PollenForecast(days: days, daily: daily);
+  }
+}
+
 class CurrentBrief {
   final double temperature;
   final double apparentTemperature;

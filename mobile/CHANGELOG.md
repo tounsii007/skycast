@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.0
+- Pollen view now has a **multi-day outlook**: a compact band-coloured bar per
+  day (the worst pollen that day) with the peak day marked, from one cheap hourly
+  request reduced to per-day maxima. New `PollenForecast` entity + tested reducer
+  (`fromHourly`, `overallDailySeries`, `peakDayIndex`); repository/API method
+  `getPollenDaily`; `pollen.forecast` localized across all 30 locales.
+
 ## 1.7.1
 - Countries browser now shows a **live current temperature** on every country
   (its representative city), tinted by the temperature ramp — fetched in batched

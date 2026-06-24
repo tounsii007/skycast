@@ -38,4 +38,8 @@ class WeatherRepositoryImpl implements WeatherRepository {
     final viaBackend = await backend.airQuality(lat, lon);
     return viaBackend ?? await api.getAirQuality(lat, lon, cancel: cancel);
   }
+
+  @override
+  Future<PollenForecast> getPollenDaily(double lat, double lon, {int days = 4, CancelToken? cancel}) =>
+      api.getPollenDaily(lat, lon, days: days, cancel: cancel);
 }

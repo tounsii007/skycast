@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:skycast_mobile/features/air_quality/domain/pollen.dart';
+import 'package:skycast_mobile/features/weather/domain/entities/weather_entities.dart';
 
 void main() {
   group('pollenLevel', () {
@@ -63,5 +64,43 @@ void main() {
   test('palette + keys are 4-band aligned', () {
     expect(pollenColors.length, 4);
     expect(pollenLevelKeys.length, 4);
+  });
+
+  group('PollenForecast.fromHourly', () {
+    test('reduces hourly to per-day maxima', () {
+      final times = ['2026-06-24T00:00', '2026-06-24T12:00', '2026-06-25T00:00', '2026-06-25T12:00'];
+      final f = PollenForecast.fromHourly(times, {
+        'grass': [10, 80, 5, 30],
+        'birch': [0, 0, 60, 20],
+      });
+      expect(f.days.length, 2);
+      expect(f.days[0].year, 2026);
+      expect(f.days[0].month, 6);
+      expect(f.days[0].day, 24);
+      expect(f.daily['grass'], [80, 30]); // per-day max
+      expect(f.daily['birch'], [0, 60]);
+    });
+    test('empty input', () {
+      final f = PollenForecast.fromHourly(const [], const {});
+      expect(f.isEmpty, isTrue);
+    });
+  });
+
+  group('forecast helpers', () {
+    final f = PollenForecast.fromHourly(
+      ['2026-06-24T00:00', '2026-06-25T00:00', '2026-06-26T00:00'],
+      {
+        'grass': [10, 90, 20],
+        'birch': [50, 5, 5],
+      },
+    );
+    test('overallDailySeries = worst allergen each day', () {
+      expect(overallDailySeries(f), [50, 90, 20]);
+    });
+    test('peakDayIndex finds the worst day', () {
+      expect(peakDayIndex(overallDailySeries(f)), 1);
+      expect(peakDayIndex(const [0, 0, 0]), -1);
+      expect(peakDayIndex(const []), -1);
+    });
   });
 }

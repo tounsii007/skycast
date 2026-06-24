@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../weather/domain/entities/weather_entities.dart';
 
 /// Pollen domain — turns the six Open-Meteo allergen concentrations
 /// (alder, birch, grass, mugwort, olive, ragweed, all in grains/m³) into the
@@ -88,6 +89,32 @@ int overallLevel(Map<String, double> pollen) {
     if (lvl > worst) worst = lvl;
   }
   return worst;
+}
+
+/// Per-day overall max across all allergens (the worst reading each day),
+/// aligned to [f.days]. Drives the multi-day outlook strip.
+List<double> overallDailySeries(PollenForecast f) {
+  final n = f.days.length;
+  final out = List<double>.filled(n, 0);
+  for (final s in f.daily.values) {
+    for (var i = 0; i < n && i < s.length; i++) {
+      if (s[i] > out[i]) out[i] = s[i];
+    }
+  }
+  return out;
+}
+
+/// Index of the worst day in [series] (-1 if empty or all zero).
+int peakDayIndex(List<double> series) {
+  var idx = -1;
+  var m = 0.0;
+  for (var i = 0; i < series.length; i++) {
+    if (series[i] > m) {
+      m = series[i];
+      idx = i;
+    }
+  }
+  return idx;
 }
 
 /// Display name for a raw allergen key (botanical, kept stable across locales —
