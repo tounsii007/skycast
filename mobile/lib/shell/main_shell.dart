@@ -89,10 +89,23 @@ class _GlassNavBar extends ConsumerWidget {
           child: Container(
             height: 68,
             decoration: BoxDecoration(
-              color: AppColors.surface.withValues(alpha: 0.72),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  (AppColors.isLight ? Colors.white : AppColors.surfaceHi).withValues(alpha: AppColors.isLight ? 0.95 : 0.86),
+                  AppColors.surface.withValues(alpha: AppColors.isLight ? 0.82 : 0.70),
+                ],
+              ),
               borderRadius: BorderRadius.circular(26),
-              border: Border.all(color: AppColors.border),
-              boxShadow: const [BoxShadow(color: Color(0x66020610), blurRadius: 30, offset: Offset(0, 12))],
+              border: Border.all(color: AppColors.borderStrong),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.isLight ? const Color(0x1A143A6B) : const Color(0x66020610),
+                  blurRadius: AppColors.isLight ? 22 : 30,
+                  offset: const Offset(0, 12),
+                ),
+              ],
             ),
             child: Row(
               children: List.generate(_items.length, (i) {
@@ -113,13 +126,22 @@ class _GlassNavBar extends ConsumerWidget {
                     },
                     child: isCenter
                         ? _centerItem(active)
-                        : Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(item.icon, size: 23, color: active ? AppColors.primary : AppColors.inkDim),
-                              const SizedBox(height: 3),
-                              Text(context.l10n.t(item.label), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: active ? AppColors.primary : AppColors.inkDim)),
-                            ],
+                        : AnimatedContainer(
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOut,
+                            margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
+                            decoration: BoxDecoration(
+                              color: active ? AppColors.primary.withValues(alpha: 0.13) : Colors.transparent,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(item.icon, size: 22, color: active ? AppColors.primary : AppColors.inkDim),
+                                const SizedBox(height: 3),
+                                Text(context.l10n.t(item.label), style: TextStyle(fontSize: 10, fontWeight: active ? FontWeight.w700 : FontWeight.w500, color: active ? AppColors.primary : AppColors.inkDim)),
+                              ],
+                            ),
                           ),
                     ),
                   ),

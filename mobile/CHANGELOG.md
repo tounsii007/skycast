@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.1
+- Modern bottom navigation: the glass nav bar now has a subtle top-lit gradient
+  and a theme-appropriate shadow (lighter on the light theme), and the active tab
+  sits in a soft rounded highlight pill (animated) with a bolder label.
+
 ## 1.12.0
 - Modern card surfaces: the frosted-glass cards now use the theme's own glass
   fill (light/dark-aware — fixing dark-looking cards on the light theme), with a
