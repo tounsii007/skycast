@@ -138,8 +138,8 @@ export default async function AirportWeatherPage({ params }: Props) {
           </div>
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {facts.map(([k, v]) => (
-            <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
+          {facts.map(([k, v], i) => (
+            <div key={k} className="inset-surface animate-rise rounded-2xl px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.05]" style={{ animationDelay: `${i * 0.05}s` }}>
               <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{k}</dt>
               <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
             </div>
@@ -157,7 +157,7 @@ export default async function AirportWeatherPage({ params }: Props) {
             <Link
               key={n.iata}
               href={airportPath(n)}
-              className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+              className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
             >
               {n.name} ({n.iata})
             </Link>
@@ -170,8 +170,8 @@ export default async function AirportWeatherPage({ params }: Props) {
         <section className="rounded-3xl glass p-5" aria-label="Nearby city weather">
           <h2 className="text-sm font-semibold text-ink">Weather near {a.name} Airport</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Link href={cityPath(nearCity)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{nearCity.name} weather</Link>
-            <Link href={`/country/${countrySlug(a.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">All {country} cities</Link>
+            <Link href={cityPath(nearCity)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{nearCity.name} weather</Link>
+            <Link href={`/country/${countrySlug(a.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">All {country} cities</Link>
           </div>
         </section>
       )}
