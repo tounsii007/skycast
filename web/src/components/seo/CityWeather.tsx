@@ -11,6 +11,7 @@ import { compass, aqiBand, fmtZoned, clockMinutes } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { CityForecastDays, type DayDetail, type DayLabels, type DayHours } from "@/components/seo/CityForecastDays";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -102,6 +103,65 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const fmtDay = (iso: string) =>
     new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
   const condOf = (wc: number) => conditionLabel(weatherInfo(wc).kind, lang);
+
+  // ── Expandable 16-day detail data (precomputed server-side so the SSR markup stays
+  // crawlable + SEO-localized; CityForecastDays only adds the click-to-expand panel). ──
+  const hourlyByDay = new Map<string, DayHours>();
+  for (const hr of fc.hourly) {
+    const day = hr.time.slice(0, 10);
+    let slot = hourlyByDay.get(day);
+    if (!slot) {
+      slot = { labels: [], temps: [], feels: [], precipProb: [], humidity: [], cloud: [] };
+      hourlyByDay.set(day, slot);
+    }
+    slot.labels.push(fmtZoned(hr.time, bcp, { hour: "2-digit" }, fc.timezone) || hr.time.slice(11, 16));
+    slot.temps.push(hr.temperature);
+    slot.feels.push(hr.apparentTemperature);
+    slot.precipProb.push(hr.precipitationProbability);
+    slot.humidity.push(hr.humidity);
+    slot.cloud.push(hr.cloudCover);
+  }
+  const fmtClock = (iso: string) => fmtZoned(iso, bcp, { hour: "2-digit", minute: "2-digit" }, fc.timezone) || "—";
+  const daylightStr = (a: string, b: string) => {
+    const ms = new Date(b).getTime() - new Date(a).getTime();
+    if (!Number.isFinite(ms) || ms <= 0) return "—";
+    const m = Math.round(ms / 60000);
+    return `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
+  };
+  const appS = (STRINGS[lang] ?? STRINGS.en) as Record<string, string>;
+  const dayLabels: DayLabels = {
+    feelsLike: t.facts.feelsLike,
+    wind: t.facts.wind,
+    uv: t.facts.uv,
+    humidity: t.facts.humidity,
+    cloud: t.facts.cloud,
+    sunrise: appS["m.sunrise"],
+    sunset: appS["m.sunset"],
+    daylight: appS["m.daylight"],
+    expand: t.details,
+  };
+  const forecastDays: DayDetail[] = fc.daily.map((d) => {
+    const w = windByDay.get(d.date);
+    const hrs = hourlyByDay.get(d.date);
+    return {
+      date: d.date,
+      dayLabel: fmtDay(d.date),
+      condLabel: condOf(d.weatherCode),
+      weatherCode: d.weatherCode,
+      tempMin: d.tempMin,
+      tempMax: d.tempMax,
+      precipSum: d.precipitationSum,
+      precipProb: d.precipitationProbability,
+      uvMax: d.uvIndexMax,
+      windMin: w ? w.min : d.windSpeedMax,
+      windMax: w ? Math.max(w.max, d.windSpeedMax) : d.windSpeedMax,
+      gusts: d.windGustsMax,
+      sunrise: fmtClock(d.sunrise),
+      sunset: fmtClock(d.sunset),
+      daylight: daylightStr(d.sunrise, d.sunset),
+      hours: hrs && hrs.temps.length > 2 ? hrs : undefined,
+    };
+  });
 
   // Time-variant SEO pages (/weather/<city>/tomorrow|weekend|14-days|hourly) lead
   // with a variant-specific H1 + summary; tomorrow/weekend also get a focused card.
@@ -293,26 +353,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
       <section className="rounded-3xl glass p-5" aria-label="16-day forecast">
         <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
-        <ul className="mt-3 divide-y divide-white/5">
-          {fc.daily.map((d) => {
-            const dayCond = conditionLabel(weatherInfo(d.weatherCode).kind, lang);
-            const w = windByDay.get(d.date);
-            const wMin = round(w ? w.min : d.windSpeedMax);
-            const wMax = round(w ? Math.max(w.max, d.windSpeedMax) : d.windSpeedMax);
-            return (
-              <li key={d.date} className="flex items-center gap-3 py-2 text-sm">
-                <span className="w-16 shrink-0 text-ink-soft sm:w-24">{fmtDay(d.date)}</span>
-                <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} windSpeed={wMax} label={dayCond} className="size-7 shrink-0" />
-                <span className="min-w-0 flex-1 truncate text-ink-dim">{dayCond}</span>
-                <span className="hidden items-center gap-1 tnum text-xs text-ink-dim sm:flex" title={`${t.facts.wind}: ${wMin}–${wMax} ${kmh}`}>
-                  <Wind className="size-3 shrink-0" aria-hidden="true" />{wMin}–{wMax} {kmh}
-                </span>
-                <span className="tnum w-9 shrink-0 text-right text-ink-dim">{round(d.precipitationProbability)}%</span>
-                <span className="tnum w-16 shrink-0 text-right font-medium text-ink sm:w-20">{round(d.tempMin)}° / {round(d.tempMax)}°</span>
-              </li>
-            );
-          })}
-        </ul>
+        <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} />
       </section>
 
       <section className="rounded-3xl glass p-5">
