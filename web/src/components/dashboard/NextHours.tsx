@@ -5,6 +5,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtTemp, fmtZoned, tempColor } from "@/lib/units";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { HeatStrip } from "@/components/ui/HeatStrip";
@@ -72,7 +73,7 @@ export function NextHoursTempCard() {
       />
       <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
         <span className="tnum whitespace-nowrap">{t("chart.low")} <span className="font-semibold text-ink-soft">{fmtTemp(tMin, units, true, tag)}</span></span>
-        <span className="tnum whitespace-nowrap">{t("chart.high")} <span className="font-semibold text-ink-soft">{fmtTemp(tMax, units, true, tag)}</span></span>
+        <span className="tnum whitespace-nowrap">{t("chart.high")} <span className={hotCls("font-semibold text-ink-soft", tMax)} style={hotStyle(tMax)}>{fmtTemp(tMax, units, true, tag)}</span></span>
       </div>
     </GlassCard>
   );

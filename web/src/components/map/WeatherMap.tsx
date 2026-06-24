@@ -35,6 +35,7 @@ import { localizedCondition, weatherKind } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { prunePillOverlaps } from "@/lib/pill-overlap";
 import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock } from "@/lib/units";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { layerSpec } from "@/lib/outlook-layers";
 import { WORLD_CITIES, type City } from "@/lib/world-cities";
 import {
@@ -930,7 +931,7 @@ export function WeatherMap() {
             <div key={`g${i}`} ref={setMarkerRef(`g${i}`, p.lon, p.lat, 46, 18, 0)} className="absolute left-0 top-0 will-change-transform">
               <div className="flex items-center gap-0.5 rounded-full bg-bg-soft/80 px-1.5 py-0.5 ring-1 ring-white/15">
                 <WeatherIcon code={p.weatherCode} className="size-3 text-ink-soft" />
-                <span className="text-[10px] font-semibold tnum text-ink">{fmtTemp(p.temperature, units, true, tag)}</span>
+                <span className={hotCls("text-[10px] font-semibold tnum text-ink", p.temperature)} style={hotStyle(p.temperature)}>{fmtTemp(p.temperature, units, true, tag)}</span>
               </div>
             </div>
           ))}
@@ -959,7 +960,7 @@ export function WeatherMap() {
                   title={localizedCondition(m.w.weatherCode, code)}
                 >
                   <AnimatedWeatherIcon code={m.w.weatherCode} isDay={m.w.isDay} temp={m.w.temperature} label={localizedCondition(m.w.weatherCode, code)} className="size-5 shrink-0" />
-                  <span className="text-sm font-bold tnum text-ink">{fmtTemp(m.w.temperature, units, true, tag)}</span>
+                  <span className={hotCls("text-sm font-bold tnum text-ink", m.w.temperature)} style={hotStyle(m.w.temperature)}>{fmtTemp(m.w.temperature, units, true, tag)}</span>
                   <span className="max-w-[120px] truncate text-xs font-medium text-ink-soft">{localizedCity(m.city.name, code)}</span>
                 </motion.div>
               </div>
@@ -1027,7 +1028,7 @@ export function WeatherMap() {
               <AnimatedWeatherIcon code={inspect.brief.weatherCode} isDay={inspect.brief.isDay} label={localizedCondition(inspect.brief.weatherCode, code)} className="size-9 shrink-0" />
               <div className="min-w-0">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-xl font-semibold text-ink">{fmtTemp(inspect.brief.temperature, units, true, tag)}</span>
+                  <span className={hotCls("text-xl font-semibold text-ink", inspect.brief.temperature)} style={hotStyle(inspect.brief.temperature)}>{fmtTemp(inspect.brief.temperature, units, true, tag)}</span>
                   <span className="truncate text-xs text-ink-soft">{localizedCondition(inspect.brief.weatherCode, code)}</span>
                 </div>
                 <div className="text-[11px] tnum text-ink-dim">
@@ -1082,7 +1083,7 @@ export function WeatherMap() {
           <AnimatedWeatherIcon code={centerNow.weatherCode} isDay={centerNow.isDay} temp={centerNow.temperature} label={localizedCondition(centerNow.weatherCode, code)} className="size-8 shrink-0" />
           <div className="leading-tight">
             <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold tnum text-ink">{fmtTemp(centerNow.temperature, units, true, tag)}</span>
+              <span className={hotCls("text-lg font-bold tnum text-ink", centerNow.temperature)} style={hotStyle(centerNow.temperature)}>{fmtTemp(centerNow.temperature, units, true, tag)}</span>
               <span className="max-w-[150px] truncate text-sm font-medium text-ink-soft">{centerName ? localizedCity(centerName, code) : t("cities.nowCenter")}</span>
             </div>
             <div className="text-[11px] text-ink-dim">{localizedCondition(centerNow.weatherCode, code)}</div>

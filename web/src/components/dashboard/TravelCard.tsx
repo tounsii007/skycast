@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { hotCls, hotStyle } from "@/lib/hot";
 import {
   AFRICA,
   ASIA,
@@ -234,7 +235,7 @@ export function TravelCard() {
                     {/* More detail: day high / low, wind, rain chance. */}
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-ink-dim tnum">
                       <span className="inline-flex items-center gap-0.5">
-                        <ArrowUp className="size-2.5 text-hot" />{fmtTemp(r.brief.tempMax, units, true, tag)}
+                        <ArrowUp className="size-2.5 text-hot" /><span className={hotCls("", r.brief.tempMax)} style={hotStyle(r.brief.tempMax)}>{fmtTemp(r.brief.tempMax, units, true, tag)}</span>
                         <ArrowDown className="ms-0.5 size-2.5 text-cold" />{fmtTemp(r.brief.tempMin, units, true, tag)}
                       </span>
                       <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" />{fmtSpeed(r.brief.windSpeed, units, tag)} {spd}</span>

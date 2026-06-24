@@ -5,6 +5,7 @@ import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
 import { fmtTemp, tempColor } from "@/lib/units";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -129,7 +130,7 @@ export function OutlookStrip({
                 }}
                 aria-hidden
               />
-              <span className="on-glass tnum shrink-0 text-lg font-extrabold text-ink">
+              <span className={hotCls("on-glass tnum shrink-0 text-lg font-extrabold text-ink", d.tempMax)} style={hotStyle(d.tempMax)}>
                 {fmtTemp(d.tempMax, units, true, tag)}
               </span>
             </div>

@@ -116,7 +116,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
               <div key={pl.label} className="inset-surface rounded-2xl px-3 py-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pl.label}</dt>
-                  <span className="rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: `${color}22`, color }}>{aqLevelLabel(lang, lvl)}</span>
+                  <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${lvl === 3 ? "skycast-alarm" : ""}`} style={{ background: `${color}22`, color }}>{aqLevelLabel(lang, lvl)}</span>
                 </div>
                 <dd className="tnum mt-1 text-sm font-semibold" style={{ color }}>{round(pl.value)} <span className="text-[11px] font-normal text-ink-dim">µg/m³</span></dd>
                 <LevelBar level={lvl} color={color} />
