@@ -333,7 +333,26 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
     const controls = animate(dirMV, direction, { type: "spring", stiffness: 55, damping: 13 });
     return () => controls.stop();
   }, [direction, dirMV]);
-  const needleTransform = useTransform(dirMV, (d) => `rotate(${d} 60 60)`);
+  // Continuous micro-sway: real wind is never perfectly steady, so the needle
+  // breathes a few degrees either side of the bearing (wider + a touch quicker in
+  // stronger wind), keeping the dial alive even at a constant reading. The sprung
+  // bearing + the sway are summed onto one rotate(). Gated on reduced-motion.
+  const sway = useMotionValue(0);
+  useEffect(() => {
+    if (reduce) {
+      sway.set(0);
+      return;
+    }
+    const amp = Math.min(4.5, 1.4 + speedKmh / 16);
+    const controls = animate(sway, [-amp, amp], {
+      duration: Math.max(1.7, 4.2 - speedKmh / 22),
+      repeat: Infinity,
+      repeatType: "mirror",
+      ease: "easeInOut",
+    });
+    return () => controls.stop();
+  }, [speedKmh, reduce, sway]);
+  const needleTransform = useTransform([dirMV, sway], ([d, w]) => `rotate(${(d as number) + (w as number)} 60 60)`);
 
   // Streaks flow TOWARD direction+180 (wind blows away from where it comes from);
   // rotate the streak group so its local +x aligns with that flow, then translate
@@ -357,6 +376,11 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
           <stop offset="0%" stopColor={color} stopOpacity="0.5" />
           <stop offset="100%" stopColor={color} stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="windSweep" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity="0.3" />
+          <stop offset="55%" stopColor={color} stopOpacity="0.06" />
+          <stop offset="100%" stopColor={color} stopOpacity="0" />
+        </linearGradient>
       </defs>
 
       {/* Gust pulse ring — only when gusts exceed the mean wind */}
@@ -393,6 +417,19 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
           />
         );
       })}
+
+      {/* Ambient radar scan — a soft wedge that orbits the dial continuously, so
+          the instrument always reads "live" even at a steady/low wind. */}
+      {!reduce && (
+        <motion.g
+          clipPath="url(#windDial)"
+          style={{ transformOrigin: "60px 60px" }}
+          animate={{ rotate: 360 }}
+          transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+        >
+          <path d="M60 60 L60 8 A52 52 0 0 1 96 23 Z" fill="url(#windSweep)" />
+        </motion.g>
+      )}
 
       {/* Flowing wind streaks (clipped to the dial) */}
       <g clipPath="url(#windDial)">
@@ -453,6 +490,22 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
   );
 }
 
+/** The centred wind-speed reading, counting smoothly up to the value on mount and
+ *  easing to it when it changes (static under reduced-motion). */
+function WindSpeedNumber({ speed, system, tag, reduce }: { speed: number; system: "metric" | "imperial"; tag: string; reduce: boolean }) {
+  const mv = useMotionValue(reduce ? speed : 0);
+  useEffect(() => {
+    if (reduce) {
+      mv.set(speed);
+      return;
+    }
+    const controls = animate(mv, speed, { duration: 0.9, ease: "easeOut" });
+    return () => controls.stop();
+  }, [speed, reduce, mv]);
+  const text = useTransform(mv, (v) => fmtSpeed(v, system, tag));
+  return <motion.span>{text}</motion.span>;
+}
+
 export function WindCard() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
@@ -499,7 +552,9 @@ export function WindCard() {
       <div className="relative mt-3 grid size-[120px] place-items-center">
         <WindCompass direction={c.windDirection} speedKmh={c.windSpeed} color={color} hasGust={hasGust} reduce={reduce} />
         <div className="relative text-center">
-          <div className="tnum text-[26px] font-semibold leading-none text-ink">{fmtSpeed(c.windSpeed, units, tag)}</div>
+          <div className="tnum text-[26px] font-semibold leading-none text-ink">
+            <WindSpeedNumber speed={c.windSpeed} system={units} tag={tag} reduce={reduce} />
+          </div>
           <div className="eyebrow mt-1 text-[10px] text-ink-dim">{spd}</div>
         </div>
       </div>
