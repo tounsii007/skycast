@@ -8,7 +8,7 @@ import { countryName, countrySlug, cityPath, citySlug, nearbyCities, topWorldCit
 import { getForecastDirect, getAirQualityDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { compass, aqiBand, fmtZoned, fmtNum } from "@/lib/units";
+import { compass, aqiBand, fmtZoned, fmtNum, localizeDigits } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
@@ -154,7 +154,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   }
   const aqi = air ? aqiBand(air.aqi, lang) : null;
 
-  const summary = t.summary({
+  const summary = localizeDigits(t.summary({
     city: city.name,
     country,
     temp: c.temperature,
@@ -166,7 +166,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     tMin: today ? today.tempMin : null,
     tMax: today ? today.tempMax : null,
     precipProb: today ? today.precipitationProbability : null,
-  });
+  }), lang);
 
   const kmh = lang === "nl" ? "km/u" : "km/h"; // Dutch uses km/u
   // Each fact carries its metric + raw value so the card can colour-code the value
@@ -284,12 +284,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
   const faqs = [
     { q: t.faqWeatherToday(city.name), a: summary },
-    { q: t.faqTempNow(city.name), a: t.faqTempA(city.name, round(c.temperature), cond, feels != null ? round(feels) : null) },
+    { q: t.faqTempNow(city.name), a: localizeDigits(t.faqTempA(city.name, round(c.temperature), cond, feels != null ? round(feels) : null), lang) },
   ];
   if (today) {
     faqs.push({
       q: t.faqRain(city.name),
-      a: t.faqRainA(city.name, round(today.precipitationProbability)),
+      a: localizeDigits(t.faqRainA(city.name, round(today.precipitationProbability)), lang),
     });
   }
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
@@ -414,7 +414,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             ariaLabel={t.hourlyAria(city.name)}
             peakRain={(() => {
               const mp = Math.max(...hours.map((h) => h.precipitationProbability), 0);
-              return mp > 0 ? t.peakRain(round(mp)) : null;
+              return mp > 0 ? localizeDigits(t.peakRain(round(mp)), lang) : null;
             })()}
           />
           </div>
