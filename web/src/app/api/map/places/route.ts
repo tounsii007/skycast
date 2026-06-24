@@ -1,8 +1,9 @@
 // Same-origin endpoint for the map's in-view city selection. The bbox + zoom →
-// top-N populated cities query runs SERVER-SIDE over the worldwide dataset
-// (lib/map-cities), so the browser never ships or scans the ~19 k-entry array.
-// Purely a function of the query string (no upstream call), so it caches hard.
-import { selectCitiesInView, type MapBBox } from "@/lib/map-cities";
+// top-N populated places query runs SERVER-SIDE against Postgres (the indexed
+// `places` table), so the browser never ships or scans the dataset and the server
+// holds none of it in RAM. Cached hard at the edge (data changes only on reload).
+import { selectPlacesInView } from "@/lib/db/places";
+import type { MapBBox } from "@/lib/map-common";
 import { finiteNum, jsonError } from "../../_upstream";
 
 // Selection is deterministic for a (bbox, zoom, cap) and the dataset only changes
@@ -27,6 +28,11 @@ export async function GET(req: Request): Promise<Response> {
   const cap = Math.max(1, Math.min(MAX_CAP, Math.round(capRaw ?? 60)));
 
   const bbox: MapBBox = { w, s, e, n };
-  const cities = selectCitiesInView(bbox, z, cap);
-  return Response.json({ cities }, { headers: { "cache-control": CACHE } });
+  try {
+    const cities = await selectPlacesInView(bbox, z, cap);
+    return Response.json({ cities }, { headers: { "cache-control": CACHE } });
+  } catch (err) {
+    console.error("[/api/map/places] db error:", (err as Error).message);
+    return jsonError("db_unavailable", 503);
+  }
 }

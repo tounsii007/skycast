@@ -62,3 +62,15 @@ CREATE INDEX IF NOT EXISTS places_slug           ON places (slug);              
 CREATE INDEX IF NOT EXISTS places_country_region ON places (country_code, region_slug);   -- region hub
 CREATE INDEX IF NOT EXISTS regions_country       ON regions (country_code);
 CREATE INDEX IF NOT EXISTS aliases_lookup        ON place_aliases (country_code, alias_slug);
+
+-- Per-country map label anchors (population-weighted centroids). Materialised so
+-- every app instance reads the ~200-row summary instantly instead of aggregating
+-- millions of rows on each cold start. The loader REFRESHes it after a data load.
+CREATE MATERIALIZED VIEW IF NOT EXISTS country_anchors AS
+  SELECT country_code AS cc,
+         SUM(latitude * population)  / NULLIF(SUM(population), 0) AS lat,
+         SUM(longitude * population) / NULLIF(SUM(population), 0) AS lon,
+         SUM(population) AS pop
+    FROM places
+   GROUP BY country_code
+  HAVING SUM(population) > 400000;

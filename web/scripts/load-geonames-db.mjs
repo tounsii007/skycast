@@ -231,6 +231,8 @@ async function main() {
   console.log(`aliases: ${aliasLines.length}`);
 
   await client.query("ANALYZE places");
+  // Rebuild the per-country anchor summary from the freshly loaded places.
+  await client.query("REFRESH MATERIALIZED VIEW country_anchors");
   const { rows } = await client.query("SELECT count(*)::bigint AS n FROM places");
   console.log(`done — places in DB: ${rows[0].n}`);
   await client.end();

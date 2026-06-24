@@ -3,7 +3,7 @@
 // client bundle. `City`/`CountryAnchor` are TYPE-only imports (erased at build),
 // so importing this module ships no data — just two tiny fetch helpers.
 import type { City } from "@/lib/world-cities";
-import type { CountryAnchor } from "@/lib/map-cities";
+import type { CountryAnchor } from "@/lib/map-common";
 
 export type { CountryAnchor };
 
