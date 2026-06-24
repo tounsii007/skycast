@@ -5,8 +5,10 @@ import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/units.dart';
 import '../../../../core/utils/weather_codes.dart';
+import '../../../../core/utils/hot.dart';
 import '../../../../core/widgets/animated_weather_icon.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../../core/widgets/pulse.dart';
 import '../../../weather/domain/entities/weather_entities.dart';
 
 class CurrentHero extends StatelessWidget {
@@ -94,14 +96,17 @@ class CurrentHero extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(
-                fmtTemp(c.temperature, units, deg: false),
-                style: TextStyle(
-                  fontSize: 86,
-                  fontWeight: FontWeight.w200,
-                  height: 0.95,
-                  color: AppColors.ink,
-                  letterSpacing: -3,
+              Pulse(
+                active: isHotC(c.temperature),
+                child: Text(
+                  fmtTemp(c.temperature, units, deg: false),
+                  style: TextStyle(
+                    fontSize: 86,
+                    fontWeight: FontWeight.w200,
+                    height: 0.95,
+                    color: isHotC(c.temperature) ? AppColors.danger : AppColors.ink,
+                    letterSpacing: -3,
+                  ),
                 ),
               ),
               Padding(
@@ -155,7 +160,7 @@ class CurrentHero extends StatelessWidget {
                               fmtTemp(today.tempMax, units),
                               style: TextStyle(
                                 fontSize: 13,
-                                color: AppColors.inkSoft,
+                                color: isHotC(today.tempMax) ? AppColors.danger : AppColors.inkSoft,
                               ),
                             ),
                             const SizedBox(width: 8),

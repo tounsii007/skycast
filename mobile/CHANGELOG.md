@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+- Hot-temp alarm (web parity): temperatures ≥ 33 °C (raw Celsius) now render in
+  red across the home hero (with a gentle, reduce-motion-safe pulse), the daily
+  forecast highs, and the hourly strip — a clear extreme-heat warning. New
+  `core/utils/hot.dart` (tested) + reusable `Pulse` widget.
+
 ## 1.4.21
 - Test coverage: added unit tests for `flagEmoji` (ISO→regional-indicator flags,
   case-insensitivity, invalid-code fallback) and `placeType` (GeoNames feature
