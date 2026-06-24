@@ -8,8 +8,9 @@ import { countryName, countrySlug, COUNTRY_ALIASES } from "@/lib/seo/country";
 
 export { slugify, countryName, countrySlug };
 
-/** A resolved place. `isPrimary` = the most-populous place of its (country, slug),
- *  which owns the clean 2-level URL (see cityPath). */
+/** A resolved place. `isShadowed` = a non-most-populous same-name place in its
+ *  country, which gets a region-qualified 3-level URL (see cityPath). The default
+ *  (false / undefined) owns the clean 2-level URL. */
 export interface DbCity {
   name: string;
   countryCode: string;
@@ -17,7 +18,7 @@ export interface DbCity {
   lon: number;
   pop: number;
   region?: string;
-  isPrimary?: boolean;
+  isShadowed?: boolean;
 }
 
 export interface ResolvedCity {
@@ -34,7 +35,7 @@ interface Row {
   longitude: number;
   population: string | number;
   region_slug: string | null;
-  is_primary: boolean;
+  is_shadowed: boolean;
 }
 
 const toCity = (r: Row): DbCity => ({
@@ -44,23 +45,23 @@ const toCity = (r: Row): DbCity => ({
   lon: Number(r.longitude),
   pop: Number(r.population),
   region: r.region_slug || undefined,
-  isPrimary: r.is_primary,
+  isShadowed: r.is_shadowed,
 });
 
-const SELECT = "name, country_code, latitude, longitude, population, region_slug, is_primary";
+const SELECT = "name, country_code, latitude, longitude, population, region_slug, is_shadowed";
 
 /** URL slug for a place's name. */
 export function citySlug(c: { name: string }): string {
   return slugify(c.name);
 }
 
-/** Canonical path for a place. The most-populous place of a name in its country
- *  gets the clean 2-level URL; a shadowed same-name place gets a region-qualified
- *  3-level URL. Sync — uses the resolved `isPrimary` flag (no query). */
-export function cityPath(c: { countryCode: string; name: string; region?: string; isPrimary?: boolean }): string {
+/** Canonical path for a place. A shadowed same-name place gets a region-qualified
+ *  3-level URL; everything else (the default) gets the clean 2-level URL. Sync —
+ *  uses the resolved `isShadowed` flag (no query). */
+export function cityPath(c: { countryCode: string; name: string; region?: string; isShadowed?: boolean }): string {
   const cs = countrySlug(c.countryCode);
   const slug = slugify(c.name);
-  if (c.isPrimary === false && c.region) return `/weather/${cs}/${c.region}/${slug}`;
+  if (c.isShadowed && c.region) return `/weather/${cs}/${c.region}/${slug}`;
   return `/weather/${cs}/${slug}`;
 }
 

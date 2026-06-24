@@ -93,8 +93,8 @@ async function main() {
 
   console.log("applying schema…");
   await client.query(readFileSync(SCHEMA, "utf8"));
-  // Idempotent: add is_primary to a places table created before this column existed.
-  await client.query("ALTER TABLE places ADD COLUMN IF NOT EXISTS is_primary BOOLEAN NOT NULL DEFAULT false");
+  // Idempotent: add is_shadowed to a places table created before this column existed.
+  await client.query("ALTER TABLE places ADD COLUMN IF NOT EXISTS is_shadowed BOOLEAN NOT NULL DEFAULT false");
   await client.query("TRUNCATE places, regions, countries, place_aliases");
 
   // ---- regions (admin1) ----
@@ -249,10 +249,20 @@ async function main() {
 
   // Mark the most-populous place of each (country_code, slug) as primary — it owns
   // the clean 2-level URL; same-name shadows get a region-qualified URL (cityPath).
-  console.log("marking primary places…");
-  await client.query(`UPDATE places SET is_primary = true WHERE id IN (
-    SELECT DISTINCT ON (country_code, slug) id FROM places ORDER BY country_code, slug, population DESC
-  )`);
+  // Mark only the SHADOW minority (the non-most-populous same-name places) — a tiny
+  // fraction of rows, so this stays light even at planet scale. The default (false)
+  // already gives every unique slug the correct clean 2-level URL, so this is a
+  // best-effort refinement: a failure (e.g. memory pressure) never aborts the load.
+  console.log("marking shadowed places…");
+  try {
+    await client.query(`UPDATE places p SET is_shadowed = true FROM (
+      SELECT id FROM (
+        SELECT id, row_number() OVER (PARTITION BY country_code, slug ORDER BY population DESC) AS rn FROM places
+      ) x WHERE rn > 1
+    ) t WHERE p.id = t.id`);
+  } catch (e) {
+    console.warn(`  (skipped is_shadowed refinement: ${e.message})`);
+  }
   await client.query("ANALYZE places");
   // Rebuild the per-country anchor summary from the freshly loaded places.
   await client.query("REFRESH MATERIALIZED VIEW country_anchors");

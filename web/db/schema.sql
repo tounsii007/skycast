@@ -44,10 +44,11 @@ CREATE TABLE IF NOT EXISTS places (
   population    BIGINT NOT NULL DEFAULT 0,
   elevation     INTEGER,                     -- metres (NULL if unknown)
   timezone      TEXT,
-  -- TRUE for the most-populous place of its (country_code, slug) — it owns the
-  -- clean 2-level URL; shadowed same-name places get a region-qualified URL.
-  -- Set by the loader after each load (see set-is_primary UPDATE).
-  is_primary    BOOLEAN NOT NULL DEFAULT false
+  -- TRUE only for a non-most-populous same-name place in its country (a "shadow") —
+  -- it gets a region-qualified 3-level URL. The default (false) owns the clean
+  -- 2-level URL, so resolution is correct without touching the millions of unique
+  -- slugs. Set by the loader after each load (only the small shadow minority).
+  is_shadowed   BOOLEAN NOT NULL DEFAULT false
 );
 
 -- Exonyms / alternate-language names (Nizza -> Nice). country-scoped.
@@ -64,6 +65,7 @@ CREATE INDEX IF NOT EXISTS places_pop            ON places (population DESC);   
 CREATE INDEX IF NOT EXISTS places_country_slug   ON places (country_code, slug);          -- resolveCityPath
 CREATE INDEX IF NOT EXISTS places_slug           ON places (slug);                        -- resolveCityLoose (bare slug)
 CREATE INDEX IF NOT EXISTS places_country_region ON places (country_code, region_slug);   -- region hub
+CREATE INDEX IF NOT EXISTS places_country_slug_pop ON places (country_code, slug, population DESC); -- resolveCityPath + is_primary pass
 CREATE INDEX IF NOT EXISTS regions_country       ON regions (country_code);
 CREATE INDEX IF NOT EXISTS aliases_lookup        ON place_aliases (country_code, alias_slug);
 
