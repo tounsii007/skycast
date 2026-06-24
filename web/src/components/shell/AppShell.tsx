@@ -148,7 +148,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
         className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-3xl glass-strong px-1.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
         style={{ "--accent-now": accentNow } as CSSProperties}
       >
-        {PRIMARY_NAV.map(({ href, shortKey, icon: Icon }) => {
+        {PRIMARY_NAV.map(({ href, shortKey, icon: Icon, accent }) => {
           const active = isActive(pathname, href);
           const label = t(shortKey);
           return (
@@ -158,11 +158,15 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
+                "group flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
                 active ? "bg-brand/12 text-brand" : "text-ink-dim hover:text-ink-soft",
               )}
             >
-              <Icon className="size-5 shrink-0" aria-hidden="true" />
+              <Icon
+                className="size-5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110"
+                style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 6px currentColor)" : undefined }}
+                aria-hidden="true"
+              />
               <span className="hidden w-full truncate text-center min-[480px]:block">{label}</span>
             </Link>
           );
@@ -223,7 +227,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                 </button>
               </div>
               <div className="grid grid-cols-3 gap-2.5">
-                {PRO_NAV.map(({ href, key, icon: Icon }) => {
+                {PRO_NAV.map(({ href, key, icon: Icon, accent }, i) => {
                   const active = isActive(pathname, href);
                   return (
                     <Link
@@ -232,11 +236,16 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMoreOpen(false)}
                       className={cn(
-                        "flex flex-col items-center gap-2 rounded-2xl px-2 py-4 text-center text-xs font-medium transition",
+                        "group animate-rise flex flex-col items-center gap-2 rounded-2xl px-2 py-4 text-center text-xs font-medium transition active:scale-95",
                         active ? "bg-brand/12 text-brand" : "glass text-ink-soft hover:text-ink",
                       )}
+                      style={{ animationDelay: `${i * 0.035}s` }}
                     >
-                      <Icon className="size-6 shrink-0" aria-hidden="true" />
+                      <Icon
+                        className="size-6 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110"
+                        style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 7px currentColor)" : undefined }}
+                        aria-hidden="true"
+                      />
                       <span className="w-full truncate leading-tight">{t(key)}</span>
                     </Link>
                   );

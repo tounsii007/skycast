@@ -10,6 +10,7 @@ import { useDestinationBriefs } from "@/lib/hooks";
 import { useForecastData } from "@/lib/forecast-context";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
+import { ACCENTS } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { Flag } from "@/components/ui/Flag";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
@@ -113,8 +114,8 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
       {(() => {
         // One sidebar row, shared by the everyday + Profi groups. The active-rail
         // layoutId is shared so it springs between any two routes.
-        const renderNavRow = (item: NavItem) => {
-          const { href, key, icon: Icon } = item;
+        const renderNavRow = (item: NavItem, i: number) => {
+          const { href, key, icon: Icon, accent } = item;
           const active = isActive(pathname, href);
           return (
             <Link
@@ -122,9 +123,10 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
               href={href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition",
+                "group animate-rise relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition",
                 active ? "glass text-ink" : "text-ink-soft hover:bg-white/5 hover:text-ink",
               )}
+              style={{ animationDelay: `${i * 0.03}s` }}
             >
               {active && (
                 <motion.span
@@ -135,19 +137,25 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
                   aria-hidden="true"
                 />
               )}
-              <Icon className={cn("size-[18px]", active ? "text-brand" : "")} aria-hidden="true" />
+              {/* Per-item accent tint + a tasteful icon pop on hover (active rows glow a
+                  touch brighter). Reduced-motion users keep the colour, lose the motion. */}
+              <Icon
+                className="size-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110"
+                style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 6px currentColor)" : undefined }}
+                aria-hidden="true"
+              />
               {t(key)}
             </Link>
           );
         };
         return (
           <nav aria-label={t("aria.navPrimary")} className="flex flex-col gap-1">
-            {PRIMARY_NAV.map((item) => renderNavRow(item))}
+            {PRIMARY_NAV.map((item, i) => renderNavRow(item, i))}
             {/* Professional / fachlich views, grouped under a quiet heading. */}
             <div className="eyebrow on-glass mt-3 px-3.5 pb-1 text-[10px] font-semibold text-ink-dim">
               {t("nav.proGroup")}
             </div>
-            {PRO_NAV.map((item) => renderNavRow(item))}
+            {PRO_NAV.map((item, i) => renderNavRow(item, PRIMARY_NAV.length + i))}
           </nav>
         );
       })()}

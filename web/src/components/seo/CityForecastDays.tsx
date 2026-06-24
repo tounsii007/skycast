@@ -14,6 +14,11 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { tempColor } from "@/lib/units";
+import { ACCENTS } from "@/lib/colors";
+
+// At/above this daily high (°C) the temperature turns red and pulses like a heat alarm —
+// same threshold as the news heat ranking. Reduced-motion users keep the red, lose the blink.
+const HOT_C = 33;
 
 export interface DayHours {
   labels: string[];
@@ -87,7 +92,11 @@ export function CityForecastDays({ days, labels, kmh }: { days: DayDetail[]; lab
                 {round(d.windMin)}–{round(d.windMax)} {kmh}
               </span>
               <span className={`tnum w-9 shrink-0 text-right text-xs ${d.precipProb >= 30 ? "text-brand" : "text-ink-dim"}`}>{round(d.precipProb)}%</span>
-              <span className="tnum w-16 shrink-0 text-right font-medium text-ink sm:w-20">{round(d.tempMin)}° / {round(d.tempMax)}°</span>
+              <span className="tnum w-16 shrink-0 text-right font-medium sm:w-20">
+                <span className="text-ink">{round(d.tempMin)}°</span>
+                <span className="text-ink-dim"> / </span>
+                <span className={d.tempMax >= HOT_C ? "skycast-alarm" : "text-ink"} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{round(d.tempMax)}°</span>
+              </span>
               <ChevronDown className={`size-4 shrink-0 text-ink-dim transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
             </button>
 
@@ -129,7 +138,7 @@ function DayPanel({ d, labels, kmh, left, width }: { d: DayDetail; labels: DayLa
             style={{ left: `${left}%`, width: `${width}%`, background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})` }}
           />
         </div>
-        <span className="tnum w-9 text-xs font-medium text-ink">{round(d.tempMax)}°</span>
+        <span className={`tnum w-9 text-xs font-medium ${d.tempMax >= HOT_C ? "skycast-alarm" : "text-ink"}`} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{round(d.tempMax)}°</span>
       </div>
 
       {/* Intraday curves — only when the hourly window reaches this day. */}

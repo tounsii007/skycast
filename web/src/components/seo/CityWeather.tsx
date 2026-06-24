@@ -268,6 +268,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
       <section className="rounded-3xl glass p-5" aria-label="Current conditions">
         <div className="flex items-end gap-4">
+          {/* Live animated condition icon (sun rays / drifting clouds / falling rain or
+              snow / lightning), matching the dashboard hero. Client component; reduced-
+              motion-safe. */}
+          <AnimatedWeatherIcon
+            code={c.weatherCode}
+            isDay={c.isDay}
+            temp={c.temperature}
+            windSpeed={c.windSpeed}
+            glow
+            label={cond}
+            className="size-16 shrink-0 self-center text-ink sm:size-20"
+          />
           <span className="tnum text-6xl font-light leading-none text-ink">{round(c.temperature)}°</span>
           <div className="pb-1">
             <div className="text-lg font-medium text-ink">{cond}</div>
