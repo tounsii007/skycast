@@ -133,14 +133,15 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
         <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "pollen.heading")}</h2>
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {rows.map((row) => (
-            <div key={row.key} className="inset-surface flex flex-col rounded-2xl px-3 py-3">
-              <dt className="truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{row.label}</dt>
-              <dd className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <div key={row.key} className="metric-tile flex flex-col px-3.5 py-3">
+              {row.rank > 0 && <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: row.color }} />}
+              <dt className="relative truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{row.label}</dt>
+              <dd className="relative mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span className="size-2 shrink-0 rounded-full" style={{ background: row.color }} aria-hidden="true" />
                 <span className="text-sm font-semibold" style={{ color: row.rank > 0 ? row.color : undefined }}>{row.riskLabel}</span>
                 {row.grains != null && <span className="tnum text-[11px] text-ink-dim">{fmtNum(round(row.grains), bcp)}/m³</span>}
               </dd>
-              <LevelBar level={Math.min(3, row.rank) as 0 | 1 | 2 | 3} color={row.color} />
+              <div className="relative"><LevelBar level={Math.min(3, row.rank) as 0 | 1 | 2 | 3} color={row.color} /></div>
             </div>
           ))}
         </dl>
