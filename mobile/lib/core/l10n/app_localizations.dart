@@ -74,6 +74,7 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
 
 const Map<String, Map<String, String>> _strings = {
   'fa': {
+    'sort.population': 'جمعیت', 'sort.name': 'نام',
     'title.countries': 'کشورها', 'sub.countries': 'آب‌وهوا بر اساس کشور', 'countries.search': 'جستجوی کشورها', 'countries.cities': 'شهر', 'cont.all': 'همه', 'cont.africa': 'آفریقا', 'cont.asia': 'آسیا', 'cont.europe': 'اروپا', 'cont.northAmerica': 'آمریکای شمالی', 'cont.southAmerica': 'آمریکای جنوبی', 'cont.oceania': 'اقیانوسیه',
     'act.details': 'جزئیات', 'sub.pollen': 'سطوح آلرژن‌ها در نزدیکی شما', 'pollen.trees': 'درختان', 'pollen.grasses': 'علف‌ها', 'pollen.weeds': 'علف‌های هرز', 'pollen.none': 'در حال حاضر گرده قابل‌توجهی وجود ندارد', 'pollen.tips': 'نکات آلرژی', 'pollen.forecast': 'پیش‌بینی گرده',
     'sec.nearbyCities': 'شهرهای نزدیک',
@@ -202,6 +203,7 @@ const Map<String, Map<String, String>> _strings = {
   },
 
   'en': {
+    'sort.population': 'Population', 'sort.name': 'Name',
     'pollen.forecast': 'Pollen outlook',
     'title.countries': 'Countries', 'sub.countries': 'Browse weather by country', 'countries.search': 'Search countries', 'countries.cities': 'cities', 'cont.all': 'All', 'cont.africa': 'Africa', 'cont.asia': 'Asia', 'cont.europe': 'Europe', 'cont.northAmerica': 'North America', 'cont.southAmerica': 'South America', 'cont.oceania': 'Oceania',
     'act.details': 'Details', 'sub.pollen': 'Allergen levels near you', 'pollen.trees': 'Trees', 'pollen.grasses': 'Grasses', 'pollen.weeds': 'Weeds', 'pollen.none': 'No significant pollen right now', 'pollen.tips': 'Allergy tips',
@@ -286,6 +288,7 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Today', 'outlook.tomorrow': 'Tomorrow', 'outlook.country': 'Country', 'outlook.day': 'Day',
   },
   'de': {
+    'sort.population': 'Bevölkerung', 'sort.name': 'Name',
     'pollen.forecast': 'Pollen-Vorschau',
     'title.countries': 'Länder', 'sub.countries': 'Wetter nach Land entdecken', 'countries.search': 'Länder suchen', 'countries.cities': 'Städte', 'cont.all': 'Alle', 'cont.africa': 'Afrika', 'cont.asia': 'Asien', 'cont.europe': 'Europa', 'cont.northAmerica': 'Nordamerika', 'cont.southAmerica': 'Südamerika', 'cont.oceania': 'Ozeanien',
     'act.details': 'Details', 'sub.pollen': 'Allergenwerte in deiner Nähe', 'pollen.trees': 'Bäume', 'pollen.grasses': 'Gräser', 'pollen.weeds': 'Kräuter', 'pollen.none': 'Aktuell keine nennenswerten Pollen', 'pollen.tips': 'Allergie-Tipps',
@@ -370,6 +373,7 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Heute', 'outlook.tomorrow': 'Morgen', 'outlook.country': 'Land', 'outlook.day': 'Tag',
   },
   'fr': {
+    'sort.population': 'Population', 'sort.name': 'Nom',
     'pollen.forecast': 'Prévisions polliniques',
     'title.countries': 'Pays', 'sub.countries': 'Parcourir la météo par pays', 'countries.search': 'Rechercher un pays', 'countries.cities': 'villes', 'cont.all': 'Tous', 'cont.africa': 'Afrique', 'cont.asia': 'Asie', 'cont.europe': 'Europe', 'cont.northAmerica': 'Amérique du Nord', 'cont.southAmerica': 'Amérique du Sud', 'cont.oceania': 'Océanie',
     'act.details': 'Détails', 'sub.pollen': 'Niveaux d\'allergènes près de vous', 'pollen.trees': 'Arbres', 'pollen.grasses': 'Graminées', 'pollen.weeds': 'Herbacées', 'pollen.none': 'Pas de pollen significatif actuellement', 'pollen.tips': 'Conseils allergies',
@@ -455,6 +459,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'IQA US autour de {v}. Air malsain — les personnes sensibles devraient rester à l’intérieur.',
   },
   'es': {
+    'sort.population': 'Población', 'sort.name': 'Nombre',
     'pollen.forecast': 'Pronóstico de polen',
     'title.countries': 'Países', 'sub.countries': 'Explora el clima por país', 'countries.search': 'Buscar países', 'countries.cities': 'ciudades', 'cont.all': 'Todos', 'cont.africa': 'África', 'cont.asia': 'Asia', 'cont.europe': 'Europa', 'cont.northAmerica': 'América del Norte', 'cont.southAmerica': 'América del Sur', 'cont.oceania': 'Oceanía',
     'act.details': 'Detalles', 'sub.pollen': 'Niveles de alérgenos cerca de ti', 'pollen.trees': 'Árboles', 'pollen.grasses': 'Gramíneas', 'pollen.weeds': 'Malezas', 'pollen.none': 'Sin polen significativo ahora mismo', 'pollen.tips': 'Consejos para alergias',
@@ -540,6 +545,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'ICA EE. UU. en torno a {v}. El aire es insalubre — los grupos sensibles deben quedarse dentro.',
   },
   'it': {
+    'sort.population': 'Popolazione', 'sort.name': 'Nome',
     'pollen.forecast': 'Previsioni pollini',
     'title.countries': 'Paesi', 'sub.countries': 'Esplora il meteo per paese', 'countries.search': 'Cerca paesi', 'countries.cities': 'città', 'cont.all': 'Tutti', 'cont.africa': 'Africa', 'cont.asia': 'Asia', 'cont.europe': 'Europa', 'cont.northAmerica': 'America del Nord', 'cont.southAmerica': 'America del Sud', 'cont.oceania': 'Oceania',
     'act.details': 'Dettagli', 'sub.pollen': 'Livelli di allergeni vicino a te', 'pollen.trees': 'Alberi', 'pollen.grasses': 'Graminacee', 'pollen.weeds': 'Erbe infestanti', 'pollen.none': 'Nessun polline significativo al momento', 'pollen.tips': 'Consigli per le allergie',
@@ -610,6 +616,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com\'è la qualità dell\'aria?', 'sug.uv': 'Qual è l\'indice UV?',
   },
   'pt': {
+    'sort.population': 'População', 'sort.name': 'Nome',
     'pollen.forecast': 'Previsão de pólen',
     'title.countries': 'Países', 'sub.countries': 'Explore o clima por país', 'countries.search': 'Buscar países', 'countries.cities': 'cidades', 'cont.all': 'Todos', 'cont.africa': 'África', 'cont.asia': 'Ásia', 'cont.europe': 'Europa', 'cont.northAmerica': 'América do Norte', 'cont.southAmerica': 'América do Sul', 'cont.oceania': 'Oceania',
     'act.details': 'Detalhes', 'sub.pollen': 'Níveis de alérgenos perto de você', 'pollen.trees': 'Árvores', 'pollen.grasses': 'Gramíneas', 'pollen.weeds': 'Ervas daninhas', 'pollen.none': 'Sem pólen significativo no momento', 'pollen.tips': 'Dicas para alergias',
@@ -680,6 +687,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Como está a qualidade do ar?', 'sug.uv': 'Qual é o índice UV?',
   },
   'nl': {
+    'sort.population': 'Bevolking', 'sort.name': 'Naam',
     'pollen.forecast': 'Pollenverwachting',
     'title.countries': 'Landen', 'sub.countries': 'Weer per land verkennen', 'countries.search': 'Landen zoeken', 'countries.cities': 'steden', 'cont.all': 'Alle', 'cont.africa': 'Afrika', 'cont.asia': 'Azië', 'cont.europe': 'Europa', 'cont.northAmerica': 'Noord-Amerika', 'cont.southAmerica': 'Zuid-Amerika', 'cont.oceania': 'Oceanië',
     'act.details': 'Details', 'sub.pollen': 'Allergeenniveaus bij jou in de buurt', 'pollen.trees': 'Bomen', 'pollen.grasses': 'Grassen', 'pollen.weeds': 'Onkruid', 'pollen.none': 'Momenteel geen noemenswaardig pollen', 'pollen.tips': 'Allergietips',
@@ -750,6 +758,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hoe is de luchtkwaliteit?', 'sug.uv': 'Wat is de UV-index?',
   },
   'pl': {
+    'sort.population': 'Populacja', 'sort.name': 'Nazwa',
     'pollen.forecast': 'Prognoza pyłków',
     'title.countries': 'Kraje', 'sub.countries': 'Pogoda według kraju', 'countries.search': 'Szukaj krajów', 'countries.cities': 'miasta', 'cont.all': 'Wszystkie', 'cont.africa': 'Afryka', 'cont.asia': 'Azja', 'cont.europe': 'Europa', 'cont.northAmerica': 'Ameryka Północna', 'cont.southAmerica': 'Ameryka Południowa', 'cont.oceania': 'Oceania',
     'act.details': 'Szczegóły', 'sub.pollen': 'Poziomy alergenów w pobliżu', 'pollen.trees': 'Drzewa', 'pollen.grasses': 'Trawy', 'pollen.weeds': 'Chwasty', 'pollen.none': 'Obecnie brak istotnego pyłku', 'pollen.tips': 'Porady dla alergików',
@@ -820,6 +829,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaka jest jakość powietrza?', 'sug.uv': 'Jaki jest indeks UV?',
   },
   'ru': {
+    'sort.population': 'Население', 'sort.name': 'Название',
     'pollen.forecast': 'Прогноз пыльцы',
     'title.countries': 'Страны', 'sub.countries': 'Погода по странам', 'countries.search': 'Поиск стран', 'countries.cities': 'города', 'cont.all': 'Все', 'cont.africa': 'Африка', 'cont.asia': 'Азия', 'cont.europe': 'Европа', 'cont.northAmerica': 'Северная Америка', 'cont.southAmerica': 'Южная Америка', 'cont.oceania': 'Океания',
     'act.details': 'Подробнее', 'sub.pollen': 'Уровни аллергенов рядом с вами', 'pollen.trees': 'Деревья', 'pollen.grasses': 'Травы', 'pollen.weeds': 'Сорняки', 'pollen.none': 'Сейчас нет значимой пыльцы', 'pollen.tips': 'Советы при аллергии',
@@ -890,6 +900,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какое качество воздуха?', 'sug.uv': 'Какой УФ-индекс?',
   },
   'uk': {
+    'sort.population': 'Населення', 'sort.name': 'Назва',
     'pollen.forecast': 'Прогноз пилку',
     'title.countries': 'Країни', 'sub.countries': 'Погода за країнами', 'countries.search': 'Пошук країн', 'countries.cities': 'міста', 'cont.all': 'Усі', 'cont.africa': 'Африка', 'cont.asia': 'Азія', 'cont.europe': 'Європа', 'cont.northAmerica': 'Північна Америка', 'cont.southAmerica': 'Південна Америка', 'cont.oceania': 'Океанія',
     'act.details': 'Докладніше', 'sub.pollen': 'Рівні алергенів поруч із вами', 'pollen.trees': 'Дерева', 'pollen.grasses': 'Трави', 'pollen.weeds': 'Бур\'яни', 'pollen.none': 'Зараз немає значного пилку', 'pollen.tips': 'Поради при алергії',
@@ -960,6 +971,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Яка якість повітря?', 'sug.uv': 'Який УФ-індекс?',
   },
   'ro': {
+    'sort.population': 'Populație', 'sort.name': 'Nume',
     'pollen.forecast': 'Prognoza polenului',
     'title.countries': 'Țări', 'sub.countries': 'Vremea pe țări', 'countries.search': 'Caută țări', 'countries.cities': 'orașe', 'cont.all': 'Toate', 'cont.africa': 'Africa', 'cont.asia': 'Asia', 'cont.europe': 'Europa', 'cont.northAmerica': 'America de Nord', 'cont.southAmerica': 'America de Sud', 'cont.oceania': 'Oceania',
     'act.details': 'Detalii', 'sub.pollen': 'Niveluri de alergeni în apropiere', 'pollen.trees': 'Copaci', 'pollen.grasses': 'Graminee', 'pollen.weeds': 'Buruieni', 'pollen.none': 'Momentan fără polen semnificativ', 'pollen.tips': 'Sfaturi pentru alergii',
@@ -1030,6 +1042,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Cum e calitatea aerului?', 'sug.uv': 'Care e indicele UV?',
   },
   'el': {
+    'sort.population': 'Πληθυσμός', 'sort.name': 'Όνομα',
     'pollen.forecast': 'Πρόγνωση γύρης',
     'title.countries': 'Χώρες', 'sub.countries': 'Καιρός ανά χώρα', 'countries.search': 'Αναζήτηση χωρών', 'countries.cities': 'πόλεις', 'cont.all': 'Όλες', 'cont.africa': 'Αφρική', 'cont.asia': 'Ασία', 'cont.europe': 'Ευρώπη', 'cont.northAmerica': 'Βόρεια Αμερική', 'cont.southAmerica': 'Νότια Αμερική', 'cont.oceania': 'Ωκεανία',
     'act.details': 'Λεπτομέρειες', 'sub.pollen': 'Επίπεδα αλλεργιογόνων κοντά σας', 'pollen.trees': 'Δέντρα', 'pollen.grasses': 'Αγρωστώδη', 'pollen.weeds': 'Ζιζάνια', 'pollen.none': 'Προς το παρόν χωρίς σημαντική γύρη', 'pollen.tips': 'Συμβουλές για αλλεργίες',
@@ -1100,6 +1113,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Πώς είναι η ποιότητα του αέρα;', 'sug.uv': 'Ποιος είναι ο δείκτης UV;',
   },
   'cs': {
+    'sort.population': 'Populace', 'sort.name': 'Název',
     'pollen.forecast': 'Předpověď pylu',
     'title.countries': 'Země', 'sub.countries': 'Počasí podle zemí', 'countries.search': 'Hledat země', 'countries.cities': 'města', 'cont.all': 'Vše', 'cont.africa': 'Afrika', 'cont.asia': 'Asie', 'cont.europe': 'Evropa', 'cont.northAmerica': 'Severní Amerika', 'cont.southAmerica': 'Jižní Amerika', 'cont.oceania': 'Oceánie',
     'act.details': 'Podrobnosti', 'sub.pollen': 'Úrovně alergenů ve vašem okolí', 'pollen.trees': 'Stromy', 'pollen.grasses': 'Trávy', 'pollen.weeds': 'Plevele', 'pollen.none': 'Aktuálně žádný významný pyl', 'pollen.tips': 'Tipy při alergii',
@@ -1170,6 +1184,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaká je kvalita ovzduší?', 'sug.uv': 'Jaký je UV index?',
   },
   'sk': {
+    'sort.population': 'Populácia', 'sort.name': 'Názov',
     'pollen.forecast': 'Predpoveď peľu',
     'title.countries': 'Krajiny', 'sub.countries': 'Počasie podľa krajín', 'countries.search': 'Hľadať krajiny', 'countries.cities': 'mestá', 'cont.all': 'Všetky', 'cont.africa': 'Afrika', 'cont.asia': 'Ázia', 'cont.europe': 'Európa', 'cont.northAmerica': 'Severná Amerika', 'cont.southAmerica': 'Južná Amerika', 'cont.oceania': 'Oceánia',
     'act.details': 'Podrobnosti', 'sub.pollen': 'Úrovne alergénov vo vašom okolí', 'pollen.trees': 'Stromy', 'pollen.grasses': 'Trávy', 'pollen.weeds': 'Buriny', 'pollen.none': 'Aktuálne žiadny významný peľ', 'pollen.tips': 'Tipy pri alergii',
@@ -1240,6 +1255,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Aká je kvalita ovzdušia?', 'sug.uv': 'Aký je UV index?',
   },
   'hu': {
+    'sort.population': 'Népesség', 'sort.name': 'Név',
     'pollen.forecast': 'Pollen-előrejelzés',
     'title.countries': 'Országok', 'sub.countries': 'Időjárás országonként', 'countries.search': 'Országok keresése', 'countries.cities': 'város', 'cont.all': 'Összes', 'cont.africa': 'Afrika', 'cont.asia': 'Ázsia', 'cont.europe': 'Európa', 'cont.northAmerica': 'Észak-Amerika', 'cont.southAmerica': 'Dél-Amerika', 'cont.oceania': 'Óceánia',
     'act.details': 'Részletek', 'sub.pollen': 'Allergénszintek a közelben', 'pollen.trees': 'Fák', 'pollen.grasses': 'Füvek', 'pollen.weeds': 'Gyomok', 'pollen.none': 'Jelenleg nincs jelentős pollen', 'pollen.tips': 'Allergiás tippek',
@@ -1310,6 +1326,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milyen a levegőminőség?', 'sug.uv': 'Mennyi az UV-index?',
   },
   'sv': {
+    'sort.population': 'Befolkning', 'sort.name': 'Namn',
     'pollen.forecast': 'Pollenprognos',
     'title.countries': 'Länder', 'sub.countries': 'Väder per land', 'countries.search': 'Sök länder', 'countries.cities': 'städer', 'cont.all': 'Alla', 'cont.africa': 'Afrika', 'cont.asia': 'Asien', 'cont.europe': 'Europa', 'cont.northAmerica': 'Nordamerika', 'cont.southAmerica': 'Sydamerika', 'cont.oceania': 'Oceanien',
     'act.details': 'Detaljer', 'sub.pollen': 'Allergennivåer nära dig', 'pollen.trees': 'Träd', 'pollen.grasses': 'Gräs', 'pollen.weeds': 'Ogräs', 'pollen.none': 'Inget betydande pollen just nu', 'pollen.tips': 'Allergitips',
@@ -1380,6 +1397,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hur är luftkvaliteten?', 'sug.uv': 'Vad är UV-indexet?',
   },
   'da': {
+    'sort.population': 'Befolkning', 'sort.name': 'Navn',
     'pollen.forecast': 'Pollenprognose',
     'title.countries': 'Lande', 'sub.countries': 'Vejr efter land', 'countries.search': 'Søg lande', 'countries.cities': 'byer', 'cont.all': 'Alle', 'cont.africa': 'Afrika', 'cont.asia': 'Asien', 'cont.europe': 'Europa', 'cont.northAmerica': 'Nordamerika', 'cont.southAmerica': 'Sydamerika', 'cont.oceania': 'Oceanien',
     'act.details': 'Detaljer', 'sub.pollen': 'Allergenniveauer nær dig', 'pollen.trees': 'Træer', 'pollen.grasses': 'Græs', 'pollen.weeds': 'Ukrudt', 'pollen.none': 'Ingen væsentlig pollen lige nu', 'pollen.tips': 'Allergiråd',
@@ -1450,6 +1468,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hvad er UV-indekset?',
   },
   'fi': {
+    'sort.population': 'Väkiluku', 'sort.name': 'Nimi',
     'pollen.forecast': 'Siitepölyennuste',
     'title.countries': 'Maat', 'sub.countries': 'Sää maittain', 'countries.search': 'Hae maita', 'countries.cities': 'kaupunkia', 'cont.all': 'Kaikki', 'cont.africa': 'Afrikka', 'cont.asia': 'Aasia', 'cont.europe': 'Eurooppa', 'cont.northAmerica': 'Pohjois-Amerikka', 'cont.southAmerica': 'Etelä-Amerikka', 'cont.oceania': 'Oseania',
     'act.details': 'Tiedot', 'sub.pollen': 'Allergeenitasot lähelläsi', 'pollen.trees': 'Puut', 'pollen.grasses': 'Heinät', 'pollen.weeds': 'Rikkakasvit', 'pollen.none': 'Ei merkittävää siitepölyä juuri nyt', 'pollen.tips': 'Allergiavinkkejä',
@@ -1520,6 +1539,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Millainen ilmanlaatu on?', 'sug.uv': 'Mikä on UV-indeksi?',
   },
   'nb': {
+    'sort.population': 'Befolkning', 'sort.name': 'Navn',
     'pollen.forecast': 'Pollenvarsel',
     'title.countries': 'Land', 'sub.countries': 'Vær etter land', 'countries.search': 'Søk land', 'countries.cities': 'byer', 'cont.all': 'Alle', 'cont.africa': 'Afrika', 'cont.asia': 'Asia', 'cont.europe': 'Europa', 'cont.northAmerica': 'Nord-Amerika', 'cont.southAmerica': 'Sør-Amerika', 'cont.oceania': 'Oseania',
     'act.details': 'Detaljer', 'sub.pollen': 'Allergennivåer nær deg', 'pollen.trees': 'Trær', 'pollen.grasses': 'Gress', 'pollen.weeds': 'Ugress', 'pollen.none': 'Ingen betydelig pollen akkurat nå', 'pollen.tips': 'Allergiråd',
@@ -1590,6 +1610,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hva er UV-indeksen?',
   },
   'bg': {
+    'sort.population': 'Население', 'sort.name': 'Име',
     'pollen.forecast': 'Прогноза за прашец',
     'title.countries': 'Държави', 'sub.countries': 'Времето по държави', 'countries.search': 'Търсене на държави', 'countries.cities': 'града', 'cont.all': 'Всички', 'cont.africa': 'Африка', 'cont.asia': 'Азия', 'cont.europe': 'Европа', 'cont.northAmerica': 'Северна Америка', 'cont.southAmerica': 'Южна Америка', 'cont.oceania': 'Океания',
     'act.details': 'Подробности', 'sub.pollen': 'Нива на алергени близо до вас', 'pollen.trees': 'Дървета', 'pollen.grasses': 'Треви', 'pollen.weeds': 'Плевели', 'pollen.none': 'Понастоящем няма значителен прашец', 'pollen.tips': 'Съвети при алергия',
@@ -1660,6 +1681,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какво е качеството на въздуха?', 'sug.uv': 'Какъв е UV индексът?',
   },
   'hr': {
+    'sort.population': 'Stanovništvo', 'sort.name': 'Naziv',
     'pollen.forecast': 'Prognoza peluda',
     'title.countries': 'Države', 'sub.countries': 'Vrijeme po državama', 'countries.search': 'Pretraži države', 'countries.cities': 'gradova', 'cont.all': 'Sve', 'cont.africa': 'Afrika', 'cont.asia': 'Azija', 'cont.europe': 'Europa', 'cont.northAmerica': 'Sjeverna Amerika', 'cont.southAmerica': 'Južna Amerika', 'cont.oceania': 'Oceanija',
     'act.details': 'Pojedinosti', 'sub.pollen': 'Razine alergena u blizini', 'pollen.trees': 'Drveće', 'pollen.grasses': 'Trave', 'pollen.weeds': 'Korovi', 'pollen.none': 'Trenutačno nema značajnog peluda', 'pollen.tips': 'Savjeti za alergije',
@@ -1730,6 +1752,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakva je kvaliteta zraka?', 'sug.uv': 'Koliki je UV indeks?',
   },
   'sl': {
+    'sort.population': 'Prebivalstvo', 'sort.name': 'Ime',
     'pollen.forecast': 'Napoved cvetnega prahu',
     'title.countries': 'Države', 'sub.countries': 'Vreme po državah', 'countries.search': 'Iskanje držav', 'countries.cities': 'mest', 'cont.all': 'Vse', 'cont.africa': 'Afrika', 'cont.asia': 'Azija', 'cont.europe': 'Evropa', 'cont.northAmerica': 'Severna Amerika', 'cont.southAmerica': 'Južna Amerika', 'cont.oceania': 'Oceanija',
     'act.details': 'Podrobnosti', 'sub.pollen': 'Ravni alergenov blizu vas', 'pollen.trees': 'Drevesa', 'pollen.grasses': 'Trave', 'pollen.weeds': 'Pleveli', 'pollen.none': 'Trenutno ni pomembnega cvetnega prahu', 'pollen.tips': 'Nasveti za alergije',
@@ -1800,6 +1823,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakšna je kakovost zraka?', 'sug.uv': 'Kakšen je UV indeks?',
   },
   'lt': {
+    'sort.population': 'Gyventojai', 'sort.name': 'Pavadinimas',
     'pollen.forecast': 'Žiedadulkių prognozė',
     'title.countries': 'Šalys', 'sub.countries': 'Orai pagal šalis', 'countries.search': 'Ieškoti šalių', 'countries.cities': 'miestų', 'cont.all': 'Visos', 'cont.africa': 'Afrika', 'cont.asia': 'Azija', 'cont.europe': 'Europa', 'cont.northAmerica': 'Šiaurės Amerika', 'cont.southAmerica': 'Pietų Amerika', 'cont.oceania': 'Okeanija',
     'act.details': 'Išsamiau', 'sub.pollen': 'Alergenų lygiai netoli jūsų', 'pollen.trees': 'Medžiai', 'pollen.grasses': 'Žolės', 'pollen.weeds': 'Piktžolės', 'pollen.none': 'Šiuo metu reikšmingų žiedadulkių nėra', 'pollen.tips': 'Patarimai alergiškiems',
@@ -1870,6 +1894,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kokia oro kokybė?', 'sug.uv': 'Koks UV indeksas?',
   },
   'lv': {
+    'sort.population': 'Iedzīvotāji', 'sort.name': 'Nosaukums',
     'pollen.forecast': 'Ziedputekšņu prognoze',
     'title.countries': 'Valstis', 'sub.countries': 'Laikapstākļi pa valstīm', 'countries.search': 'Meklēt valstis', 'countries.cities': 'pilsētas', 'cont.all': 'Visas', 'cont.africa': 'Āfrika', 'cont.asia': 'Āzija', 'cont.europe': 'Eiropa', 'cont.northAmerica': 'Ziemeļamerika', 'cont.southAmerica': 'Dienvidamerika', 'cont.oceania': 'Okeānija',
     'act.details': 'Sīkāk', 'sub.pollen': 'Alergēnu līmeņi tuvumā', 'pollen.trees': 'Koki', 'pollen.grasses': 'Zāles', 'pollen.weeds': 'Nezāles', 'pollen.none': 'Pašlaik nav būtiska ziedputekšņu daudzuma', 'pollen.tips': 'Padomi alerģijas gadījumā',
@@ -1940,6 +1965,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kāda ir gaisa kvalitāte?', 'sug.uv': 'Kāds ir UV indekss?',
   },
   'et': {
+    'sort.population': 'Rahvaarv', 'sort.name': 'Nimi',
     'pollen.forecast': 'Õietolmu prognoos',
     'title.countries': 'Riigid', 'sub.countries': 'Ilm riikide kaupa', 'countries.search': 'Otsi riike', 'countries.cities': 'linna', 'cont.all': 'Kõik', 'cont.africa': 'Aafrika', 'cont.asia': 'Aasia', 'cont.europe': 'Euroopa', 'cont.northAmerica': 'Põhja-Ameerika', 'cont.southAmerica': 'Lõuna-Ameerika', 'cont.oceania': 'Okeaania',
     'act.details': 'Üksikasjad', 'sub.pollen': 'Allergeenide tasemed sinu lähedal', 'pollen.trees': 'Puud', 'pollen.grasses': 'Kõrrelised', 'pollen.weeds': 'Umbrohud', 'pollen.none': 'Praegu olulist õietolmu pole', 'pollen.tips': 'Allergianõuanded',
@@ -2010,6 +2036,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milline on õhukvaliteet?', 'sug.uv': 'Mis on UV-indeks?',
   },
   'ca': {
+    'sort.population': 'Població', 'sort.name': 'Nom',
     'pollen.forecast': 'Previsió de pol·len',
     'title.countries': 'Països', 'sub.countries': 'Explora el temps per país', 'countries.search': 'Cerca països', 'countries.cities': 'ciutats', 'cont.all': 'Tots', 'cont.africa': 'Àfrica', 'cont.asia': 'Àsia', 'cont.europe': 'Europa', 'cont.northAmerica': 'Amèrica del Nord', 'cont.southAmerica': 'Amèrica del Sud', 'cont.oceania': 'Oceania',
     'act.details': 'Detalls', 'sub.pollen': 'Nivells d\'al·lèrgens a prop teu', 'pollen.trees': 'Arbres', 'pollen.grasses': 'Gramínies', 'pollen.weeds': 'Males herbes', 'pollen.none': 'Ara mateix sense pol·len significatiu', 'pollen.tips': 'Consells per a al·lèrgies',
@@ -2080,6 +2107,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com és la qualitat de l\'aire?', 'sug.uv': 'Quin és l\'índex UV?',
   },
   'is': {
+    'sort.population': 'Mannfjöldi', 'sort.name': 'Nafn',
     'pollen.forecast': 'Frjókornaspá',
     'title.countries': 'Lönd', 'sub.countries': 'Veður eftir löndum', 'countries.search': 'Leita að löndum', 'countries.cities': 'borgir', 'cont.all': 'Allt', 'cont.africa': 'Afríka', 'cont.asia': 'Asía', 'cont.europe': 'Evrópa', 'cont.northAmerica': 'Norður-Ameríka', 'cont.southAmerica': 'Suður-Ameríka', 'cont.oceania': 'Eyjaálfa',
     'act.details': 'Nánar', 'sub.pollen': 'Ofnæmisvaldar nálægt þér', 'pollen.trees': 'Tré', 'pollen.grasses': 'Grös', 'pollen.weeds': 'Illgresi', 'pollen.none': 'Engin marktæk frjókorn núna', 'pollen.tips': 'Ofnæmisráð',
@@ -2150,6 +2178,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvernig eru loftgæðin?', 'sug.uv': 'Hver er UV-stuðullinn?',
   },
   'tr': {
+    'sort.population': 'Nüfus', 'sort.name': 'Ad',
     'pollen.forecast': 'Polen tahmini',
     'title.countries': 'Ülkeler', 'sub.countries': 'Ülkeye göre hava durumu', 'countries.search': 'Ülke ara', 'countries.cities': 'şehir', 'cont.all': 'Tümü', 'cont.africa': 'Afrika', 'cont.asia': 'Asya', 'cont.europe': 'Avrupa', 'cont.northAmerica': 'Kuzey Amerika', 'cont.southAmerica': 'Güney Amerika', 'cont.oceania': 'Okyanusya',
     'act.details': 'Ayrıntılar', 'sub.pollen': 'Yakınınızdaki alerjen seviyeleri', 'pollen.trees': 'Ağaçlar', 'pollen.grasses': 'Çimenler', 'pollen.weeds': 'Yabani otlar', 'pollen.none': 'Şu anda önemli polen yok', 'pollen.tips': 'Alerji ipuçları',
@@ -2220,6 +2249,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hava kalitesi nasıl?', 'sug.uv': 'UV indeksi kaç?',
   },
   'ar': {
+    'sort.population': 'عدد السكان', 'sort.name': 'الاسم',
     'pollen.forecast': 'توقعات حبوب اللقاح',
     'title.countries': 'الدول', 'sub.countries': 'تصفح الطقس حسب الدولة', 'countries.search': 'ابحث عن دولة', 'countries.cities': 'مدن', 'cont.all': 'الكل', 'cont.africa': 'أفريقيا', 'cont.asia': 'آسيا', 'cont.europe': 'أوروبا', 'cont.northAmerica': 'أمريكا الشمالية', 'cont.southAmerica': 'أمريكا الجنوبية', 'cont.oceania': 'أوقيانوسيا',
     'act.details': 'التفاصيل', 'sub.pollen': 'مستويات مسببات الحساسية بالقرب منك', 'pollen.trees': 'الأشجار', 'pollen.grasses': 'الأعشاب', 'pollen.weeds': 'الأعشاب الضارة', 'pollen.none': 'لا يوجد حبوب لقاح ملحوظة حالياً', 'pollen.tips': 'نصائح للحساسية',

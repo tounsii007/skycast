@@ -58,10 +58,19 @@ class CountriesScreen extends ConsumerStatefulWidget {
   ConsumerState<CountriesScreen> createState() => _CountriesScreenState();
 }
 
+enum _Sort { population, name, temp }
+
 class _CountriesScreenState extends ConsumerState<CountriesScreen> {
   String _query = '';
   String _continent = 'all';
+  _Sort _sort = _Sort.population;
   final _searchCtrl = TextEditingController();
+
+  String _sortLabel(AppLocalizations l, _Sort s) => switch (s) {
+        _Sort.population => l.t('sort.population'),
+        _Sort.name => l.t('sort.name'),
+        _Sort.temp => l.t('sec.temperature'),
+      };
 
   @override
   void dispose() {
@@ -110,9 +119,19 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
             return ErrorRetry(onRetry: () => ref.invalidate(countriesProvider));
           },
           data: (all) {
-            final list = filterCountries(all, _query, _continent);
+            final filtered = filterCountries(all, _query, _continent);
             final briefs = ref.watch(countryBriefsProvider).asData?.value ?? const <String, CurrentBrief>{};
             final units = ref.watch(unitsProvider);
+            final list = [...filtered];
+            switch (_sort) {
+              case _Sort.population:
+                break; // already population-desc from buildCountries
+              case _Sort.name:
+                list.sort((a, b) => a.name.compareTo(b.name));
+              case _Sort.temp:
+                list.sort((a, b) => (briefs[b.cc]?.temperature ?? double.negativeInfinity)
+                    .compareTo(briefs[a.cc]?.temperature ?? double.negativeInfinity));
+            }
             return Column(children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -122,9 +141,17 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
                   _searchField(l),
                   const SizedBox(height: 10),
                   _continentRow(l),
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    Text('${list.length}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.inkSoft)),
+                    const SizedBox(width: 4),
+                    Text(l.t('title.countries').toLowerCase(), style: TextStyle(fontSize: 12.5, color: AppColors.inkDim)),
+                    const Spacer(),
+                    _sortButton(l),
+                  ]),
                 ]),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
               Expanded(
                 child: list.isEmpty
                     ? ErrorRetry(message: l.t('exp.noResults'), icon: Icons.travel_explore_rounded)
@@ -178,6 +205,32 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
           enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.border)),
           focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.primary)),
         ),
+      );
+
+  Widget _sortButton(AppLocalizations l) => PopupMenuButton<_Sort>(
+        initialValue: _sort,
+        onSelected: (s) => setState(() => _sort = s),
+        tooltip: l.t('sort.population'),
+        color: AppColors.surfaceHi,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        itemBuilder: (_) => [
+          for (final s in _Sort.values)
+            PopupMenuItem(
+              value: s,
+              child: Row(children: [
+                Icon(s == _sort ? Icons.check_rounded : Icons.sort_rounded,
+                    size: 16, color: s == _sort ? AppColors.primary : AppColors.inkDim),
+                const SizedBox(width: 8),
+                Text(_sortLabel(l, s), style: TextStyle(color: AppColors.ink, fontSize: 13)),
+              ]),
+            ),
+        ],
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(Icons.sort_rounded, size: 16, color: AppColors.primary),
+          const SizedBox(width: 5),
+          Text(_sortLabel(l, _sort), style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.primary)),
+          Icon(Icons.arrow_drop_down_rounded, size: 18, color: AppColors.primary),
+        ]),
       );
 
   Widget _continentRow(AppLocalizations l) => SizedBox(

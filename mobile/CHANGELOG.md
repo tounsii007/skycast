@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.1
+- Countries browser is now **sortable** — by population (default), name (A–Z) or
+  live temperature (hottest first), so you can instantly find the warmest/coolest
+  countries right now. Shows the result count; `sort.population` / `sort.name`
+  localized across all 30 locales (temperature reuses the existing label).
+
 ## 1.8.0
 - Pollen view now has a **multi-day outlook**: a compact band-coloured bar per
   day (the worst pollen that day) with the peak day marked, from one cheap hourly
