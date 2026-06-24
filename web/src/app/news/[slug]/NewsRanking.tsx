@@ -55,9 +55,11 @@ export function NewsRanking({ rows, metric }: { rows: NewsRow[]; metric: "heat" 
           {rows.map((r, i) => {
             const lead = isWind ? `${round(r.wind)} km/h` : `${round(r.temp)}°C`;
             const isAlarm = alarm(r);
+            // Podium colours for the top three, consistent with the best-weather rankings.
+            const medal = i === 0 ? "#f5c451" : i === 1 ? "#cdd5e0" : i === 2 ? "#cd8e57" : null;
             return (
               <tr key={r.name} className="border-t border-white/5 transition hover:bg-white/[0.03]">
-                <td className="py-2.5 pl-5 pr-2 text-xs text-ink-dim tnum">{i + 1}</td>
+                <td className={`py-2.5 pl-5 pr-2 text-xs tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{i + 1}</td>
                 <td className="px-2 py-2.5 font-medium text-ink">
                   {r.href ? <Link href={r.href} className="transition hover:underline">{r.name}</Link> : r.name}
                 </td>
