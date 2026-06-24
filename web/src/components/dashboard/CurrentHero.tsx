@@ -10,13 +10,13 @@ import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
-import { factLevel, levelLabel, LEVEL_COLORS, type FactLevel } from "@/lib/seo/fact-levels";
+import { factLevel, factDescriptor, type FactLevel, type FactDescriptorKey } from "@/lib/seo/fact-levels";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { CountUp } from "@/components/ui/CountUp";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { BRAND, METRIC } from "@/lib/colors";
+import { BRAND, METRIC, ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 
 // Chip-grid stagger: tiles fade/rise in just after the headline scale-in settles.
@@ -117,19 +117,20 @@ export function CurrentHero() {
   const hasVis = Number.isFinite(visKm) && visKm > 0;
   // Each chip carries a low/normal/high/very-high band so its value is colour-coded
   // + status-tagged, matching the SEO city pages (uv keeps its own descriptive band).
-  const chips: Array<{ icon: typeof Wind; label: string; value: string; accent: string; subs?: string[]; level?: FactLevel; tone?: { label: string; color: string } }> = [
-    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed) },
-    { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity) },
-    { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew) },
-    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, level: factLevel("pressure", c.pressure) },
+  const chips: Array<{ icon: typeof Wind; label: string; value: string; accent: string; subs?: string[]; level?: FactLevel; desc?: FactDescriptorKey; tone?: { label: string; color: string } }> = [
+    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind" },
+    { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity" },
+    { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew" },
+    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, level: factLevel("pressure", c.pressure), desc: "pressure" },
     {
       icon: Eye,
       label: t("m.visibility"),
       value: hasVis ? `${fmtNum(Math.round(toDistance(visKm, units)), tag)} ${dist}` : "—",
       accent: METRIC.visibility,
       level: hasVis ? factLevel("visibility", visKm) : undefined,
+      desc: "visibility",
     },
-    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover) },
+    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud" },
     { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), accent: METRIC.uv, tone: { label: uv.label, color: uv.color } },
   ];
 
@@ -256,7 +257,13 @@ export function CurrentHero() {
             // Unified status tone — from the metric's level band, or the chip's own
             // descriptive band (UV). Drives BOTH the value colour and the pill so every
             // tile renders identically per status.
-            const tone = chip.tone ?? (chip.level != null ? { label: levelLabel(code, chip.level), color: LEVEL_COLORS[chip.level] } : null);
+            const lvl = chip.level;
+            // Natural-language badge ("Light Wind", "Comfortable Air"). Calm palette:
+            // neutral for low/normal, amber for high, red for very-high — status colour
+            // only where it matters. UV keeps its own descriptive band colour.
+            const badgeText = chip.tone ? chip.tone.label : chip.desc != null && lvl != null ? factDescriptor(chip.desc, code, lvl) : null;
+            const badgeColor = chip.tone ? chip.tone.color : lvl === 3 ? ACCENTS.bad : lvl === 2 ? ACCENTS.warn : null;
+            const alarm = !chip.tone && lvl === 3;
             return (
             <motion.div
               key={chip.label}
@@ -287,19 +294,16 @@ export function CurrentHero() {
                   {chip.value}
                 </span>
               </div>
-              {tone && (
+              {badgeText && (
                 <span
-                  className={`relative mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${chip.level === 3 ? "skycast-alarm" : ""}`}
-                  style={{ background: `${tone.color}24`, color: tone.color }}
+                  className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${alarm ? "skycast-alarm" : ""}`}
+                  style={
+                    badgeColor
+                      ? { background: `${badgeColor}22`, color: badgeColor }
+                      : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }
+                  }
                 >
-                  {chip.level != null && chip.level >= 2 ? (
-                    <ArrowUp className="size-2.5" strokeWidth={2.5} aria-hidden="true" />
-                  ) : chip.level === 0 ? (
-                    <ArrowDown className="size-2.5" strokeWidth={2.5} aria-hidden="true" />
-                  ) : (
-                    <span className="size-1 rounded-full" style={{ background: tone.color }} aria-hidden="true" />
-                  )}
-                  {tone.label}
+                  {badgeText}
                 </span>
               )}
               {chip.subs?.map((s, i) => (

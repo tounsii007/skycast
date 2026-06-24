@@ -39,11 +39,13 @@ export const METRIC = {
   temp: "#ff8a5b", // orange
   wind: "#22d3ee", // cyan
   humidity: "#2dd4bf", // turquoise
-  dew: "#5ec8ff", // soft blue (comfort)
   pressure: "#6c8cff", // blue
   uv: "#b06cff", // purple
-  cloud: "#9ec5ff", // light blue
-  visibility: "#dbe6ff", // near-white
+  // Secondary metrics stay neutral white — a restrained palette (cyan/blue/purple
+  // + the few above) reads more premium than one loud hue per card.
+  dew: "#e6edfb",
+  cloud: "#e6edfb",
+  visibility: "#e6edfb",
   precip: "#4cc9ff", // brand cyan-blue
 } as const;
 

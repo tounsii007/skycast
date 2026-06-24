@@ -44,6 +44,76 @@ export function levelLabel(lang: string, level: FactLevel): string {
   return (LEVEL_LABELS[lang] ?? LEVEL_LABELS.en)[level];
 }
 
+// ── Natural-language descriptors ─────────────────────────────────────────────
+// Premium, human badge copy per metric+band ("Light Wind", "Comfortable Air",
+// "Above Average") instead of the technical Low/Normal/High. Same 7-locale depth
+// as the labels above; falls back to English for the long-tail locales.
+export type FactDescriptorKey = "wind" | "humidity" | "dew" | "pressure" | "cloud" | "visibility";
+type DescTable = Record<FactDescriptorKey, readonly [string, string, string, string]>;
+const FACT_DESCRIPTORS: Record<string, DescTable> = {
+  en: {
+    wind: ["Calm", "Light Wind", "Breezy", "Strong Wind"],
+    humidity: ["Dry", "Comfortable", "Humid", "Muggy"],
+    dew: ["Dry Air", "Comfortable Air", "Humid Air", "Muggy Air"],
+    pressure: ["Below Average", "Steady", "Above Average", "High Pressure"],
+    cloud: ["Clear", "Partly Cloudy", "Cloudy", "Overcast"],
+    visibility: ["Poor", "Moderate", "Good", "Excellent"],
+  },
+  de: {
+    wind: ["Windstill", "Leichter Wind", "Frische Brise", "Starker Wind"],
+    humidity: ["Trocken", "Angenehm", "Feucht", "Schwül"],
+    dew: ["Trockene Luft", "Angenehme Luft", "Feuchte Luft", "Schwüle Luft"],
+    pressure: ["Unter Normal", "Stabil", "Über Normal", "Hochdruck"],
+    cloud: ["Klar", "Leicht bewölkt", "Bewölkt", "Bedeckt"],
+    visibility: ["Schlecht", "Mäßig", "Gut", "Ausgezeichnet"],
+  },
+  es: {
+    wind: ["En calma", "Viento ligero", "Brisa", "Viento fuerte"],
+    humidity: ["Seco", "Agradable", "Húmedo", "Bochornoso"],
+    dew: ["Aire seco", "Aire agradable", "Aire húmedo", "Aire bochornoso"],
+    pressure: ["Bajo lo normal", "Estable", "Sobre lo normal", "Alta presión"],
+    cloud: ["Despejado", "Parcialmente nublado", "Nublado", "Cubierto"],
+    visibility: ["Mala", "Moderada", "Buena", "Excelente"],
+  },
+  fr: {
+    wind: ["Calme", "Vent léger", "Brise", "Vent fort"],
+    humidity: ["Sec", "Agréable", "Humide", "Lourd"],
+    dew: ["Air sec", "Air agréable", "Air humide", "Air lourd"],
+    pressure: ["Sous la normale", "Stable", "Au-dessus de la normale", "Haute pression"],
+    cloud: ["Dégagé", "Partiellement nuageux", "Nuageux", "Couvert"],
+    visibility: ["Mauvaise", "Modérée", "Bonne", "Excellente"],
+  },
+  it: {
+    wind: ["Calmo", "Vento leggero", "Brezza", "Vento forte"],
+    humidity: ["Secco", "Confortevole", "Umido", "Afoso"],
+    dew: ["Aria secca", "Aria confortevole", "Aria umida", "Aria afosa"],
+    pressure: ["Sotto la media", "Stabile", "Sopra la media", "Alta pressione"],
+    cloud: ["Sereno", "Parzialmente nuvoloso", "Nuvoloso", "Coperto"],
+    visibility: ["Scarsa", "Moderata", "Buona", "Eccellente"],
+  },
+  pt: {
+    wind: ["Calmo", "Vento fraco", "Brisa", "Vento forte"],
+    humidity: ["Seco", "Confortável", "Úmido", "Abafado"],
+    dew: ["Ar seco", "Ar confortável", "Ar úmido", "Ar abafado"],
+    pressure: ["Abaixo da média", "Estável", "Acima da média", "Alta pressão"],
+    cloud: ["Limpo", "Parcialmente nublado", "Nublado", "Encoberto"],
+    visibility: ["Fraca", "Moderada", "Boa", "Excelente"],
+  },
+  nl: {
+    wind: ["Windstil", "Lichte wind", "Briesje", "Harde wind"],
+    humidity: ["Droog", "Aangenaam", "Vochtig", "Drukkend"],
+    dew: ["Droge lucht", "Aangename lucht", "Vochtige lucht", "Drukkende lucht"],
+    pressure: ["Onder normaal", "Stabiel", "Boven normaal", "Hoge druk"],
+    cloud: ["Helder", "Half bewolkt", "Bewolkt", "Betrokken"],
+    visibility: ["Slecht", "Matig", "Goed", "Uitstekend"],
+  },
+};
+
+/** Natural-language descriptor for a metric's band (e.g. "Light Wind"). */
+export function factDescriptor(key: FactDescriptorKey, lang: string, level: FactLevel): string {
+  return (FACT_DESCRIPTORS[lang] ?? FACT_DESCRIPTORS.en)[key][level];
+}
+
 // ── Air quality ─────────────────────────────────────────────────────────────
 // Pollutants read "more = worse", so the scale runs good → hazardous (green→red),
 // unlike the magnitude scale above. Bands are µg/m³ breakpoints per pollutant.
