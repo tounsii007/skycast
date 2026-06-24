@@ -83,7 +83,7 @@ export function generateCityFaqs(cityName: string, country: string, fc: Forecast
 
   out.push({
     q: `How accurate is the weather forecast for ${cityName}?`,
-    a: `SKYCAST blends leading global models (Open-Meteo / ECMWF & GFS). Forecasts for ${cityName} are highly reliable for the next 1–3 days, dependable to about 7 days, and indicative beyond that — accuracy naturally decreases the further ahead you look.`,
+    a: `SkyCast blends leading global models (Open-Meteo / ECMWF & GFS). Forecasts for ${cityName} are highly reliable for the next 1–3 days, dependable to about 7 days, and indicative beyond that — accuracy naturally decreases the further ahead you look.`,
   });
 
   return out;
