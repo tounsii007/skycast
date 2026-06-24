@@ -47,7 +47,7 @@ export function levelLabel(lang: string, level: FactLevel): string {
 // ── Air quality ─────────────────────────────────────────────────────────────
 // Pollutants read "more = worse", so the scale runs good → hazardous (green→red),
 // unlike the magnitude scale above. Bands are µg/m³ breakpoints per pollutant.
-export type Pollutant = "pm25" | "pm10" | "ozone" | "no2" | "so2" | "co";
+export type Pollutant = "pm25" | "pm10" | "ozone" | "no2" | "so2" | "co" | "dust";
 const POLLUTANT_BANDS: Record<Pollutant, [number, number, number]> = {
   pm25: [10, 25, 50],
   pm10: [20, 50, 100],
@@ -55,6 +55,7 @@ const POLLUTANT_BANDS: Record<Pollutant, [number, number, number]> = {
   no2: [40, 90, 150],
   so2: [20, 80, 250],
   co: [4000, 10000, 30000],
+  dust: [25, 75, 200], // Saharan/desert dust (µg/m³) — coarse particulate, PM10-like banding.
 };
 export function pollutantLevel(p: Pollutant, v: number): FactLevel {
   const [a, b, c] = POLLUTANT_BANDS[p];

@@ -52,6 +52,8 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
     { label: "NO₂", value: air.no2, p: "no2" },
     { label: "SO₂", value: air.so2, p: "so2" },
     { label: "CO", value: air.co, p: "co" },
+    // Saharan / desert dust — only present (and relevant) in affected regions, so shown on demand.
+    ...(air.dust > 0 ? [{ label: "Dust", value: air.dust, p: "dust" as Pollutant }] : []),
   ];
   // The pollutant sitting in the highest band drives the overall reading.
   const dominant = pollutants.reduce((a, b) => (pollutantLevel(b.p, b.value) > pollutantLevel(a.p, a.value) ? b : a));
@@ -112,8 +114,9 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
           {pollutants.map((pl) => {
             const lvl = pollutantLevel(pl.p, pl.value);
             const color = AQ_COLORS[lvl];
+            const isMain = pl.p === dominant.p;
             return (
-              <div key={pl.label} className="inset-surface rounded-2xl px-3 py-2.5">
+              <div key={pl.label} className="inset-surface rounded-2xl px-3 py-2.5" style={isMain ? { boxShadow: `0 0 0 1.5px ${color}` } : undefined}>
                 <div className="flex items-center justify-between gap-2">
                   <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pl.label}</dt>
                   <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${lvl === 3 ? "skycast-alarm" : ""}`} style={{ background: `${color}22`, color }}>{aqLevelLabel(lang, lvl)}</span>
@@ -124,7 +127,15 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
             );
           })}
         </dl>
-        <p className="mt-3 text-[11px] text-ink-dim">{ps(lang, "aqi.usAqi")}: {round(air.aqi)} · {dominant.label} {aqLevelLabel(lang, pollutantLevel(dominant.p, dominant.value)).toLowerCase()}</p>
+        {/* Prominent "what's driving the air quality" callout — the dominant pollutant. */}
+        <div className="mt-4 flex items-center gap-2.5 rounded-2xl px-3 py-2.5" style={{ background: `${AQ_COLORS[pollutantLevel(dominant.p, dominant.value)]}14` }}>
+          <span className="size-2.5 shrink-0 rounded-full" style={{ background: AQ_COLORS[pollutantLevel(dominant.p, dominant.value)] }} aria-hidden="true" />
+          <span className="min-w-0 text-xs text-ink-soft">
+            <span className="font-semibold text-ink">{dominant.label}</span>
+            {" · "}{aqLevelLabel(lang, pollutantLevel(dominant.p, dominant.value))}
+            {" · "}<span className="tnum">{round(dominant.value)} µg/m³</span>
+          </span>
+        </div>
       </section>
 
       <section className="rounded-3xl glass p-5">
