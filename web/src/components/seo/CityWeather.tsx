@@ -19,7 +19,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, levelLabel, LEVEL_COLORS, type FactMetric } from "@/lib/seo/fact-levels";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { Sunrise, Sunset, Wind } from "lucide-react";
+import { MapPin, Sunrise, Sunset, Wind } from "lucide-react";
 import type { ForecastVariant } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
 
@@ -29,7 +29,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const t = seoDict(lang);
   const bcp = BCP47[lang];
   const country = countryName(city.countryCode);
-  const near = nearbyCities(city, 8);
+  const near = nearbyCities(city, 12);
   // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
   // structured-data URLs match the page's own canonical (en pages use "").
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
@@ -414,9 +414,20 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <section className="rounded-3xl glass p-5" aria-label="Nearby cities">
         <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          {near.map((n) => (
-            <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{n.name}</Link>
-          ))}
+          {near.map((n, i) => {
+            const b = bwNearBriefs[i];
+            return (
+              <Link
+                key={`${n.name}-${n.lat}-${n.lon}`}
+                href={`${weatherPrefix}${cityPath(n)}`}
+                className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink"
+              >
+                <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
+                {n.name}
+                {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
+              </Link>
+            );
+          })}
         </div>
       </section>
     <FaqList faqs={faqs} lang={lang} />
