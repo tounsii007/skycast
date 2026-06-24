@@ -122,102 +122,52 @@ class _WeatherBackgroundState extends State<WeatherBackground>
     );
   }
 
-  Gradient _gradient() => AppColors.isLight ? _lightGradient() : _darkGradient();
-
-  Gradient _darkGradient() {
-    final day = widget.isDay;
-    switch (widget.kind) {
-      case WeatherKind.clear:
-        return RadialGradient(
-          center: const Alignment(0.6, -1.1),
-          radius: 1.5,
-          colors: day
-              ? const [Color(0xFF2A4A95), Color(0xFF0B1430), Color(0xFF040B18)]
-              : const [Color(0xFF131F46), Color(0xFF0A1130), Color(0xFF040813)],
-          stops: const [0, 0.45, 1],
-        );
-      case WeatherKind.partly:
-        return const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF1B2A52), Color(0xFF0C1730), Color(0xFF040B18)],
-        );
-      case WeatherKind.snow:
-        return const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF22325A), Color(0xFF13203B), Color(0xFF070E1E)],
-        );
-      case WeatherKind.thunder:
-        return const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF121734), Color(0xFF0A0F24), Color(0xFF04060F)],
-        );
-      case WeatherKind.rain:
-      case WeatherKind.drizzle:
-        return const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF142039), Color(0xFF0C1628), Color(0xFF050A16)],
-        );
-      case WeatherKind.fog:
-      case WeatherKind.cloudy:
-        return const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF1B2236), Color(0xFF111A2D), Color(0xFF060B16)],
-        );
+  /// Page gradient: a weather-tinted hue at the TOP that settles into the palette's
+  /// own [backgroundAlt] → [background] toward the bottom — so the area behind the
+  /// (palette-derived) glass cards always shares their colour family and the whole
+  /// page reads as one cohesive surface in both light and dark themes.
+  Gradient _gradient() {
+    final top = _topColor();
+    final mid = AppColors.backgroundAlt;
+    final base = AppColors.background;
+    if (widget.kind == WeatherKind.clear) {
+      return RadialGradient(
+        center: const Alignment(0.6, -1.1),
+        radius: 1.5,
+        colors: [top, mid, base],
+        stops: const [0, 0.5, 1],
+      );
     }
+    return LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [top, mid, base],
+      stops: const [0, 0.45, 1],
+    );
   }
 
-  /// Airy daytime skies for the light theme (a darkening to a near-white base so
-  /// the frosted-white cards still read). Sky hue follows the weather kind.
-  Gradient _lightGradient() {
+  /// The weather + theme mood colour for the top of the page (everything below it
+  /// blends to the shared palette base). Day/night only matters for clear skies.
+  Color _topColor() {
     final day = widget.isDay;
-    switch (widget.kind) {
-      case WeatherKind.clear:
-        return RadialGradient(
-          center: const Alignment(0.6, -1.1),
-          radius: 1.5,
-          colors: day
-              ? const [Color(0xFF6FAAF5), Color(0xFFB9D8FB), Color(0xFFEAF3FF)]
-              : const [Color(0xFF8FA6D8), Color(0xFFC3D3EE), Color(0xFFEAF0FA)],
-          stops: const [0, 0.45, 1],
-        );
-      case WeatherKind.partly:
-        return const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF8FBDF2), Color(0xFFC4DDF7), Color(0xFFEAF2FB)],
-        );
-      case WeatherKind.snow:
-        return const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFBFD0E8), Color(0xFFDBE6F4), Color(0xFFF0F5FC)],
-        );
-      case WeatherKind.thunder:
-        return const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF8088A6), Color(0xFFAEB7D0), Color(0xFFD9DEEC)],
-        );
-      case WeatherKind.rain:
-      case WeatherKind.drizzle:
-        return const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF93A8C8), Color(0xFFBFCEE2), Color(0xFFE6EDF6)],
-        );
-      case WeatherKind.fog:
-      case WeatherKind.cloudy:
-        return const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFB3BED2), Color(0xFFD3DBE8), Color(0xFFEEF2F8)],
-        );
+    if (AppColors.isLight) {
+      return switch (widget.kind) {
+        WeatherKind.clear => day ? const Color(0xFF7FB2F2) : const Color(0xFF9DB2DD),
+        WeatherKind.partly => const Color(0xFF96C0F0),
+        WeatherKind.snow => const Color(0xFFC2D2E8),
+        WeatherKind.thunder => const Color(0xFF8C95B2),
+        WeatherKind.rain || WeatherKind.drizzle => const Color(0xFF9DB0CD),
+        WeatherKind.fog || WeatherKind.cloudy => const Color(0xFFBAC5D8),
+      };
     }
+    return switch (widget.kind) {
+      WeatherKind.clear => day ? const Color(0xFF274C9C) : const Color(0xFF15224C),
+      WeatherKind.partly => const Color(0xFF1D2D58),
+      WeatherKind.snow => const Color(0xFF243763),
+      WeatherKind.thunder => const Color(0xFF141A3A),
+      WeatherKind.rain || WeatherKind.drizzle => const Color(0xFF16233F),
+      WeatherKind.fog || WeatherKind.cloudy => const Color(0xFF1D263C),
+    };
   }
 }
 

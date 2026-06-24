@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.0
+- Cohesive backgrounds: the page gradient now carries the weather mood only at the
+  top and settles into the palette's own background tones toward the bottom — so
+  the area behind the glass cards shares their exact colour family and the whole
+  screen reads as one harmonious surface (light + dark). The cards and the page
+  background now match by construction instead of being two separate colour sets.
+
 ## 1.12.2
 - Consistency: the country detail sheet now uses the same modern top-lit gradient
   surface as the rest of the app (the city search sheet already inherits it via
