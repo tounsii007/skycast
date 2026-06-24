@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.2
+- Consistency: the country detail sheet now uses the same modern top-lit gradient
+  surface as the rest of the app (the city search sheet already inherits it via
+  the refreshed GlassCard).
+
 ## 1.12.1
 - Modern bottom navigation: the glass nav bar now has a subtle top-lit gradient
   and a theme-appropriate shadow (lighter on the light theme), and the active tab
