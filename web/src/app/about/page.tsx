@@ -27,9 +27,9 @@ const SOURCES: Array<{ name: string; url: string; role: string }> = [
   { name: "GeoNames", url: "https://www.geonames.org", role: "The gazetteer of 1.15M+ cities, towns and villages worldwide, with population and admin regions." },
 ];
 
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
+function Card({ title, children, delay = 0 }: { title: string; children: React.ReactNode; delay?: number }) {
   return (
-    <section className="rounded-3xl glass p-5">
+    <section className="animate-rise rounded-3xl glass p-5" style={{ animationDelay: `${delay * 0.08}s` }}>
       <h2 className="text-sm font-semibold text-ink">{title}</h2>
       <div className="mt-2 space-y-2 text-sm leading-relaxed text-ink-soft">{children}</div>
     </section>
@@ -60,7 +60,7 @@ export default function AboutPage() {
         <span className="text-ink-soft">About</span>
       </nav>
 
-      <header>
+      <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">About SkyCast</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">
           SkyCast is an independent weather-intelligence platform covering 1.15&nbsp;million+ cities,
@@ -70,7 +70,7 @@ export default function AboutPage() {
         </p>
       </header>
 
-      <Card title="Where the data comes from">
+      <Card title="Where the data comes from" delay={1}>
         <ul className="space-y-2">
           {SOURCES.map((s) => (
             <li key={s.name}>
@@ -81,7 +81,7 @@ export default function AboutPage() {
         </ul>
       </Card>
 
-      <Card title="How often it updates">
+      <Card title="How often it updates" delay={2}>
         <p>
           Live conditions and the hourly/16-day forecast refresh on a rolling 30-minute cycle; air
           quality and pollen refresh hourly. Climate averages are recomputed from the full ERA5
@@ -89,7 +89,7 @@ export default function AboutPage() {
         </p>
       </Card>
 
-      <Card title="How the scores are calculated">
+      <Card title="How the scores are calculated" delay={3}>
         <p>
           The comfort and activity scores (the 0–100 numbers on the outdoor, best-weather and compare
           pages) blend the variables that actually decide whether conditions are pleasant for a given
@@ -100,7 +100,7 @@ export default function AboutPage() {
         </p>
       </Card>
 
-      <Card title="Coverage & languages">
+      <Card title="Coverage & languages" delay={4}>
         <p>
           Search any of 1.15&nbsp;million+ places for the live forecast, or explore{" "}
           <Link href="/maps/rain" className="text-ink transition hover:underline">interactive maps</Link>,{" "}
