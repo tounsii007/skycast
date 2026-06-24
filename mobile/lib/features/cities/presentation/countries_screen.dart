@@ -181,25 +181,36 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
               ),
               const SizedBox(height: 4),
               Expanded(
-                child: list.isEmpty
-                    ? ErrorRetry(message: l.t('exp.noResults'), icon: Icons.travel_explore_rounded)
-                    : GridView.builder(
-                        padding: const EdgeInsets.fromLTRB(16, 6, 16, 32),
-                        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 220,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          childAspectRatio: 2.5,
+                child: RefreshIndicator(
+                  color: AppColors.primary,
+                  backgroundColor: AppColors.surface,
+                  onRefresh: () async {
+                    ref.invalidate(countryBriefsProvider);
+                    await ref.read(countryBriefsProvider.future);
+                  },
+                  child: list.isEmpty
+                      ? ListView(children: [
+                          const SizedBox(height: 80),
+                          ErrorRetry(message: l.t('exp.noResults'), icon: Icons.travel_explore_rounded),
+                        ])
+                      : GridView.builder(
+                          padding: const EdgeInsets.fromLTRB(16, 6, 16, 32),
+                          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                            maxCrossAxisExtent: 220,
+                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 12,
+                            childAspectRatio: 2.5,
+                          ),
+                          itemCount: list.length,
+                          itemBuilder: (_, i) => _CountryCard(
+                            country: list[i],
+                            brief: briefs[list[i].cc],
+                            units: units,
+                            l: l,
+                            onTap: () => _showSheet(list[i], briefs[list[i].cc], units),
+                          ),
                         ),
-                        itemCount: list.length,
-                        itemBuilder: (_, i) => _CountryCard(
-                          country: list[i],
-                          brief: briefs[list[i].cc],
-                          units: units,
-                          l: l,
-                          onTap: () => _showSheet(list[i], briefs[list[i].cc], units),
-                        ),
-                      ),
+                ),
               ),
             ]);
           },

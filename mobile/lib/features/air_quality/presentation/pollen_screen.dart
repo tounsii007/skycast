@@ -66,6 +66,7 @@ class PollenScreen extends ConsumerWidget {
               onRefresh: () async {
                 ref.invalidate(airQualityProvider);
                 ref.invalidate(forecastProvider);
+                ref.invalidate(pollenForecastProvider);
                 await ref.read(airQualityProvider.future);
               },
               child: ListView(

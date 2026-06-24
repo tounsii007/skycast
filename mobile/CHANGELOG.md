@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.1
+- Pull-to-refresh consistency on the new views: the Countries browser now
+  supports pull-to-refresh (re-fetches the live per-country temperatures), and
+  the Pollen refresh also refreshes the multi-day outlook.
+
 ## 1.10.0
 - Pollen view gains a **typical-season calendar**: a 12-month intensity strip per
   group (trees / grasses / weeds) showing when each allergen usually peaks, with
