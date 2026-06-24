@@ -304,6 +304,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // their links keep the language prefix (weatherPrefix defined above).
   const aqiHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/air-quality/")}`;
   const pollenHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/pollen/")}`;
+  // Only surface the pollen link where the air source actually returns pollen (e.g.
+  // Europe). Mirrors the Pollen page's own hasData check (grains != null), so we
+  // never link to a page that would just show "no data".
+  const hasPollen =
+    air != null &&
+    (["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const).some((k) => air.pollen?.[k] != null);
 
   return (
     <div className="space-y-5 pb-6">
@@ -448,7 +454,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <h2 className="text-sm font-semibold text-ink">{t.moreFor(city.name)}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.airQuality}</Link>
-          <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.pollenForecast}</Link>
+          {hasPollen && (
+            <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.pollenForecast}</Link>
+          )}
           <Link href={`${weatherPrefix}/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.bestWeatherIn(country)}</Link>
           {/* The vertical/secondary families are EN-only routes, so contextual links to
               them are emitted on the EN city page (avoids de→en cross-language links on
