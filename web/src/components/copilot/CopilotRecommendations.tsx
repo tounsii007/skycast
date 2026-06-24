@@ -123,7 +123,20 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
             while the card is displayed, reduced-motion-safe. Scoped to THIS gauge. */}
         <div className="relative mt-2 inline-grid place-items-center">
           <span className="gauge-radar" style={{ "--gauge-accent": scoreColor } as React.CSSProperties} aria-hidden="true" />
-          <Gauge value={score} max={100} color={scoreColor} label={`${score}`} sublabel={t("cop.outOf100")} />
+          <Gauge
+            value={score}
+            max={100}
+            color={scoreColor}
+            label={`${score}`}
+            sublabel={t("cop.outOf100")}
+            name={t("cop.outdoor")}
+            tip={{
+              label: t("cop.outdoor"),
+              value: `${score} / 100`,
+              sub: score >= 75 ? t("cop.scoreGreat") : score >= 50 ? t("cop.scoreOkay") : t("cop.scorePoor"),
+              accent: scoreColor,
+            }}
+          />
         </div>
         <p className="mt-1 text-center text-xs text-ink-dim">
           {score >= 75 ? t("cop.scoreGreat") : score >= 50 ? t("cop.scoreOkay") : t("cop.scorePoor")}

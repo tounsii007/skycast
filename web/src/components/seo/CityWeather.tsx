@@ -416,7 +416,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       )}
 
       {air && aqi && (
-        <section className="rounded-3xl glass p-5" aria-label="Air quality">
+        <section className="rounded-3xl glass p-5" aria-label={t.airPollen}>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold text-ink">{t.airPollen}</h2>
             <Link href={aqiHref} className="text-xs text-ink-dim transition hover:text-ink">{t.details}</Link>
@@ -431,7 +431,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </section>
       )}
 
-      <section className="rounded-3xl glass p-5" aria-label="16-day forecast">
+      <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
         <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
         <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} />
       </section>
@@ -465,7 +465,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </div>
       </section>
 
-      <section className="rounded-3xl glass p-5" aria-label="Nearby cities">
+      <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
         <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {near.map((n, i) => {

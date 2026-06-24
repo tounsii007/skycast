@@ -10,6 +10,7 @@ import { useAirQuality } from "@/lib/hooks";
 import { aqiBand, clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
 import { weatherKind } from "@/lib/weather-codes";
 import { Gauge } from "@/components/ui/Gauge";
+import { CountUp } from "@/components/ui/CountUp";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -41,7 +42,15 @@ export function AirQualityCard() {
     <GlassCard edge="breathe" edgeColor={band.color} className="group flex flex-col items-center">
       <CardLabel>{t("m.airQuality")} · US AQI</CardLabel>
       <div className="mt-2">
-        <Gauge value={air.aqi} max={300} color={band.color} label={fmtNum(Math.round(air.aqi), tag)} sublabel={band.label} name={t("m.airQuality")} />
+        <Gauge
+          value={air.aqi}
+          max={300}
+          color={band.color}
+          label={fmtNum(Math.round(air.aqi), tag)}
+          labelNode={<CountUp value={air.aqi} format={(n) => fmtNum(Math.round(n), tag)} />}
+          sublabel={band.label}
+          name={t("m.airQuality")}
+        />
       </div>
       <div className="mt-2 flex w-full justify-around text-center text-xs text-ink-dim">
         <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.pm25), tag)}</div>PM2.5</div>
@@ -65,7 +74,21 @@ export function UvCard() {
     <GlassCard edge="breathe" edgeColor={band.color} className="group flex flex-col items-center">
       <CardLabel>{t("m.uvIndex")}</CardLabel>
       <div className="mt-2">
-        <Gauge value={uv} max={12} color={band.color} label={fmtNum(Math.round(uv), tag)} sublabel={band.label} name={t("m.uvIndex")} />
+        <Gauge
+          value={uv}
+          max={12}
+          color={band.color}
+          label={fmtNum(Math.round(uv), tag)}
+          labelNode={<CountUp value={uv} format={(n) => fmtNum(Math.round(n), tag)} />}
+          sublabel={band.label}
+          name={t("m.uvIndex")}
+          tip={{
+            label: t("m.uvIndex"),
+            value: `${fmtNum(Math.round(uv), tag)} · ${band.label}`,
+            sub: uv >= 6 ? t("uv.adviceHigh") : t("uv.adviceLow"),
+            accent: band.color,
+          }}
+        />
       </div>
       <p className="mt-2 text-center text-xs text-ink-dim">
         {uv >= 6 ? t("uv.adviceHigh") : t("uv.adviceLow")}
@@ -580,7 +603,10 @@ export function HumidityCard() {
     return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
   const c = forecast.current;
-  const level = c.humidity >= 70 ? t("hum.high") : c.humidity >= 40 ? t("hum.comfortable") : t("hum.dry");
+  const dp = dewPoint(c.temperature, c.humidity); // °C — the real mugginess signal
+  // Dew point is how muggy the air actually feels (RH alone misleads: 30 °C/50 %
+  // reads "comfortable" but feels muggy). >16 °C → oppressive, <10 °C → dry/crisp.
+  const level = dp >= 16 ? t("hum.high") : dp >= 10 ? t("hum.comfortable") : t("hum.dry");
   return (
     <GlassCard edge="breathe" className="group flex flex-col">
       <CardLabel>{t("m.humidity")}</CardLabel>
@@ -596,7 +622,7 @@ export function HumidityCard() {
           clipped — "Bewölkung" → "Be…" — on a narrow card). */}
       <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-dim">
         <span className="whitespace-nowrap">{level}</span>
-        <span className="whitespace-nowrap">{t("m.dewPt")} {fmtTemp(dewPoint(c.temperature, c.humidity), units, true, tag)}</span>
+        <span className="whitespace-nowrap">{t("m.dewPt")} {fmtTemp(dp, units, true, tag)}</span>
         <span className="whitespace-nowrap">{t("m.cloud")} {fmtNum(c.cloudCover, tag)}%</span>
       </div>
     </GlassCard>
