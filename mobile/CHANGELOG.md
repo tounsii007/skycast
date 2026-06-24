@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.2
+- Modern Flutter features: Android **predictive-back** gesture
+  (`PredictiveBackPageTransitionsBuilder`, graceful fallback on older OS) and the
+  Analytics tab selector rebuilt on Material 3 **`SegmentedButton`** (proper
+  segmented-control semantics + animation; `WidgetStateProperty` API).
+- Dependencies: verified up-to-date — all direct packages are at their newest
+  resolvable versions for the pinned Flutter 3.41 SDK (`pub upgrade`: no changes;
+  remaining transitive bumps are SDK-gated, and latlong2 0.10 is held by
+  flutter_map 8.3).
+
 ## 1.5.1
 - Expandable 15-day forecast (web parity): tap any day row to reveal a per-day
   detail panel — precipitation sum + probability, max wind, UV index, sunrise,

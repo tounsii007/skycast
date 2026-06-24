@@ -75,29 +75,27 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
   }
 
   Widget _tabs(AppLocalizations l) {
-    final tabs = [
-      (_Tab.temperature, l.t('sec.temperature')),
-      (_Tab.precipitation, l.t('sec.precipitation')),
-      (_Tab.wind, l.t('sec.wind')),
-    ];
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14)),
-      child: Row(
-        children: tabs.map((t) {
-          final active = _tab == t.$1;
-          return Expanded(
-            child: GestureDetector(
-              onTap: () => setState(() => _tab = t.$1),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 9),
-                decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(10)),
-                alignment: Alignment.center,
-                child: Text(t.$2, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: active ? AppColors.primary : AppColors.inkDim)),
-              ),
-            ),
-          );
-        }).toList(),
+    return SizedBox(
+      width: double.infinity,
+      child: SegmentedButton<_Tab>(
+        segments: [
+          ButtonSegment(value: _Tab.temperature, label: Text(l.t('sec.temperature'))),
+          ButtonSegment(value: _Tab.precipitation, label: Text(l.t('sec.precipitation'))),
+          ButtonSegment(value: _Tab.wind, label: Text(l.t('sec.wind'))),
+        ],
+        selected: {_tab},
+        onSelectionChanged: (s) => setState(() => _tab = s.first),
+        showSelectedIcon: false,
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith((st) =>
+              st.contains(WidgetState.selected) ? AppColors.primary.withValues(alpha: 0.2) : AppColors.surface),
+          foregroundColor: WidgetStateProperty.resolveWith((st) =>
+              st.contains(WidgetState.selected) ? AppColors.primary : AppColors.inkDim),
+          textStyle: WidgetStateProperty.all(const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
+          side: WidgetStateProperty.all(BorderSide(color: AppColors.border)),
+          shape: WidgetStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+          visualDensity: VisualDensity.compact,
+        ),
       ),
     );
   }
