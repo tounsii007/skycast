@@ -102,17 +102,17 @@ export default async function MapLayerPage({ params }: Props) {
 
       <Link
         href={mapHref}
-        className="flex items-center justify-between gap-3 rounded-3xl p-5 text-ink transition hover:brightness-110"
+        className="group flex items-center justify-between gap-3 rounded-3xl p-5 text-ink transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
         style={{ background: `linear-gradient(135deg, ${d.accent}28, ${d.accent}10)`, border: `1px solid ${d.accent}40` }}
       >
         <span className="font-semibold">Open the live {layer} map</span>
-        <ArrowRight className="size-5 shrink-0 rtl:-scale-x-100" style={{ color: d.accent }} />
+        <ArrowRight className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100" style={{ color: d.accent }} />
       </Link>
 
       <section className="grid gap-3 sm:grid-cols-3">
-        {d.features.map((f) => (
-          <div key={f} className="rounded-3xl glass p-4 text-sm text-ink-soft">
-            <span className="mb-2 block size-1.5 rounded-full" style={{ background: d.accent }} />
+        {d.features.map((f, i) => (
+          <div key={f} className="animate-rise rounded-3xl glass p-4 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-white/10" style={{ animationDelay: `${i * 0.06}s` }}>
+            <span className="mb-2 block size-1.5 rounded-full" style={{ background: d.accent, boxShadow: `0 0 8px ${d.accent}` }} />
             {f}
           </div>
         ))}
@@ -122,7 +122,7 @@ export default async function MapLayerPage({ params }: Props) {
         <h2 className="text-sm font-semibold text-ink">Other weather maps</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {Object.entries(LAYERS).filter(([k]) => k !== layer).map(([k, v]) => (
-            <Link key={k} href={`/maps/${k}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft capitalize transition hover:text-ink">{k} map</Link>
+            <Link key={k} href={`/maps/${k}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft capitalize transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{k} map</Link>
           ))}
         </div>
       </section>
