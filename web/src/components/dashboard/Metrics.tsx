@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUp, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
+import { ArrowDown, ArrowUp, Droplets, Eye, Gauge as GaugeIcon, Minus, Sunrise as SunriseIcon, Sunset as SunsetIcon, TrendingDown, TrendingUp, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -640,9 +640,35 @@ export function PressureCard() {
   const lo = 980;
   const hi = 1040;
   const pct = Math.max(0, Math.min(1, (p - lo) / (hi - lo))) * 100;
+  // Barometric tendency over the next ~3h from the hourly series (rising → improving,
+  // falling → worsening weather). Shown as a language-neutral arrow + Δ hPa, so no new
+  // i18n. Guarded: older fixtures / partial data may omit the hourly pressure field.
+  const nowMs = new Date(forecast.current.time).getTime();
+  const withP = forecast.hourly.filter((h) => Number.isFinite(h.pressure));
+  const iNow = withP.findIndex((h) => new Date(h.time).getTime() >= nowMs);
+  const pNow = iNow >= 0 ? withP[iNow].pressure : undefined;
+  const pNext = iNow >= 0 && withP[iNow + 3] ? withP[iNow + 3].pressure : undefined;
+  const trend = pNow != null && pNext != null ? pNext - pNow : null;
+  const trendShown = trend != null && Math.abs(trend) >= 0.6;
+  const TrendIcon = trend != null && trend > 0 ? TrendingUp : trend != null && trend < 0 ? TrendingDown : Minus;
+  const trendColor = trend != null ? (trend > 0 ? ACCENTS.good : ACCENTS.bad) : undefined;
   return (
     <GlassCard edge="breathe" className="group flex flex-col">
-      <CardLabel>{t("m.pressure")}</CardLabel>
+      <div className="flex w-full items-center justify-between gap-2">
+        <CardLabel>{t("m.pressure")}</CardLabel>
+        {trendShown && (
+          <span
+            className="tnum flex shrink-0 items-center gap-1 text-[11px] font-medium"
+            style={{ color: trendColor }}
+            role="img"
+            aria-label={`${trend! > 0 ? "+" : "−"}${fmtNum(Math.abs(Math.round(trend!)), tag)} hPa / 3h`}
+          >
+            <TrendIcon className="size-3.5" />
+            {trend! > 0 ? "+" : "−"}
+            {fmtNum(Math.abs(Math.round(trend!)), tag)} hPa
+          </span>
+        )}
+      </div>
       {/* Pressure is 4 digits — smaller number + shrink-0 unit so "hPa" never
           gets clipped to "hP" when this card sits in a narrow 2-up row. */}
       <div className="mt-3 flex items-end gap-2">
@@ -690,9 +716,35 @@ export function VisibilityCard() {
   const dist = units === "imperial" ? "mi" : "km";
   const val = toDistance(km, units);
   const pct = hasVis ? Math.max(0, Math.min(1, km / 24)) * 100 : 0;
+  // Today's hourly visibility range (mirrors WindCard's day-range chip). Empty on
+  // the met.no fallback (no hourly visibility) → the chip is simply omitted.
+  const visDay = forecast.current.time.slice(0, 10);
+  const hVis = forecast.hourly
+    .filter((h) => h.time.slice(0, 10) === visDay && Number.isFinite(h.visibility) && (h.visibility ?? 0) > 0)
+    .map((h) => (h.visibility as number) / 1000);
+  const visLo = hVis.length ? Math.min(...hVis) : null;
+  const visHi = hVis.length ? Math.max(...hVis) : null;
   return (
     <GlassCard edge="breathe" className="group flex flex-col">
-      <CardLabel>{t("m.visibility")}</CardLabel>
+      <div className="flex w-full items-center justify-between gap-2">
+        <CardLabel>{t("m.visibility")}</CardLabel>
+        {visLo != null && visHi != null && visHi > visLo && (
+          <div
+            className="tnum flex shrink-0 items-center gap-2 text-[11px] text-ink-soft"
+            role="img"
+            aria-label={`${t("chart.low")} ${fmtNum(Math.round(toDistance(visLo, units)), tag)} ${dist}, ${t("chart.high")} ${fmtNum(Math.round(toDistance(visHi, units)), tag)} ${dist}`}
+          >
+            <span className="flex items-center gap-0.5" aria-hidden="true">
+              <ArrowDown className="size-3 text-ink-dim" />
+              {fmtNum(Math.round(toDistance(visLo, units)), tag)}
+            </span>
+            <span className="flex items-center gap-0.5" aria-hidden="true">
+              <ArrowUp className="size-3 text-ink-dim" />
+              {fmtNum(Math.round(toDistance(visHi, units)), tag)} {dist}
+            </span>
+          </div>
+        )}
+      </div>
       <div className="mt-3 flex items-end gap-2">
         <Eye className="mb-1 size-6 text-brand" strokeWidth={1.75} />
         {hasVis ? (

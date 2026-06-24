@@ -53,6 +53,12 @@ export interface HourPoint {
   precipitation: number;
   uvIndex: number;
   cloudCover: number;
+  /** Sea-level pressure (hPa). Optional: present from both providers' hourly, but
+   *  older test fixtures may omit it — consumers must guard. Enables a barometric trend. */
+  pressure?: number;
+  /** Visibility (m). Optional — Open-Meteo provides it; the met.no fallback does not
+   *  (→ 0/absent), so consumers must guard. Enables a day visibility range. */
+  visibility?: number;
 }
 
 export interface DayPoint {

@@ -167,6 +167,7 @@ interface ForecastHourly {
   uv_index?: number[];
   cloud_cover?: number[];
   visibility?: number[];
+  pressure_msl?: number[];
 }
 interface ForecastDaily {
   time?: string[];
@@ -284,6 +285,8 @@ export function mapRawForecast(d: RawForecast): Forecast {
     precipitation: num(d.hourly.precipitation?.[i]),
     uvIndex: num(d.hourly.uv_index?.[i]),
     cloudCover: num(d.hourly.cloud_cover?.[i]),
+    pressure: num(d.hourly.pressure_msl?.[i]),
+    visibility: num(d.hourly.visibility?.[i]),
   }));
 
   // `d.daily?.` throughout: assertForecastShape only guarantees current + hourly,
