@@ -1,15 +1,24 @@
-# SkyCast — container orchestration.
+# SkyCast — container orchestration (3 tiers, defence-in-depth).
 #
-# Iteration 1 brings up Postgres (the worldwide place store the app reads at
-# runtime). The app server instances + reverse-proxy / frontend port land in a
-# later iteration; the env knobs for them already live in .env.example so the
-# topology (POSTGRES_PORT, APP_PORT, FRONTEND_PORT, APP_INSTANCES) is configured
-# in one place.
+#   proxy (nginx)            ── the ONLY publicly-published service (FRONTEND_PORT)
+#     └─ edge network ──────────┐
+#   app (Next.js / backend)  ───┤  reverse-proxied; NOT published
+#     └─ internal network ──────┘  ── talks DIRECTLY to Postgres
+#   postgres                  ── on the internal network only; host port bound to
+#                                127.0.0.1 (loader/admin), never to 0.0.0.0
+#
+# Why this is safe from external attackers: inter-container traffic rides private
+# docker bridge networks that are not externally routable; only the proxy is
+# reachable from outside; the app is never published; Postgres is published solely
+# to loopback (the host) for the loader. For a hardened multi-host deploy, drop the
+# Postgres host-port mapping entirely and run the loader as a one-off on `internal`.
 #
 # Quick start:
-#   cp .env.example .env          # adjust ports / credentials if needed
-#   docker compose up -d postgres
-#   (cd web && npm run db:load)   # load the GeoNames dumps from web/scripts/
+#   cp .env.example .env
+#   docker compose up -d --build                 # postgres + app + proxy
+#   (cd web && POSTGRES_PORT=${POSTGRES_PORT:-5432} npm run db:load)   # load the data
+#   open http://localhost:${FRONTEND_PORT:-8080}
+#   docker compose up -d --scale app=${APP_INSTANCES:-2}   # run N app instances
 services:
   postgres:
     image: postgres:17-alpine
@@ -18,19 +27,63 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
       POSTGRES_USER: ${POSTGRES_USER:-skycast}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
+    # Loopback-only publish: the host (loader/admin) can reach it; the internet cannot.
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - skycast-pgdata:/var/lib/postgresql/data
-      # Applied once when the data volume is first created (the loader also applies
-      # it idempotently, so a manual `npm run db:load` works against any DB).
       - ./web/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skycast} -d ${POSTGRES_DB:-skycast}"]
       interval: 5s
       timeout: 5s
       retries: 12
+    networks: [internal]
     restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # No `container_name` + no published ports → scalable and unreachable except via proxy.
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      POSTGRES_HOST: postgres          # the service name on the internal network
+      POSTGRES_PORT: "5432"            # the in-network port (NOT the host publish)
+      POSTGRES_DB: ${POSTGRES_DB:-skycast}
+      POSTGRES_USER: ${POSTGRES_USER:-skycast}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
+      POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-10}
+      APP_PORT: ${APP_PORT:-3000}
+    # Optional local secrets (weather-API keys); absent in a clean checkout.
+    env_file:
+      - path: ./web/.env.local
+        required: false
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [edge, internal]
+    restart: unless-stopped
+
+  proxy:
+    image: nginx:1.27-alpine
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app
+    networks: [edge]
+    restart: unless-stopped
+
+networks:
+  # Public-facing tier: proxy <-> app. (The proxy is the only published service.)
+  edge:
+    driver: bridge
+  # Private tier: app <-> postgres. Not reachable from the proxy or the outside.
+  internal:
+    driver: bridge
 
 volumes:
   skycast-pgdata:

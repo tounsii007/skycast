@@ -72,6 +72,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Self-contained server bundle (.next/standalone/server.js) for a slim runtime
+  // container image — see the root Dockerfile.
+  output: "standalone",
   // Lock the canonical URL form: no trailing slash (so /weather/x/ 308-redirects to
   // /weather/x rather than relying on the implicit default).
   trailingSlash: false,
