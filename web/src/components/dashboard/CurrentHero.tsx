@@ -16,7 +16,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { BRAND } from "@/lib/colors";
+import { BRAND, METRIC } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 
 // Chip-grid stagger: tiles fade/rise in just after the headline scale-in settles.
@@ -117,19 +117,20 @@ export function CurrentHero() {
   const hasVis = Number.isFinite(visKm) && visKm > 0;
   // Each chip carries a low/normal/high/very-high band so its value is colour-coded
   // + status-tagged, matching the SEO city pages (uv keeps its own descriptive band).
-  const chips: Array<{ icon: typeof Wind; label: string; value: string; subs?: string[]; level?: FactLevel; tone?: { label: string; color: string } }> = [
-    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, subs: windSubs, level: factLevel("wind", c.windSpeed) },
-    { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, level: factLevel("humidity", c.humidity) },
-    { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), level: factLevel("temp", dew) },
-    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, level: factLevel("pressure", c.pressure) },
+  const chips: Array<{ icon: typeof Wind; label: string; value: string; accent: string; subs?: string[]; level?: FactLevel; tone?: { label: string; color: string } }> = [
+    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed) },
+    { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity) },
+    { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew) },
+    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, level: factLevel("pressure", c.pressure) },
     {
       icon: Eye,
       label: t("m.visibility"),
       value: hasVis ? `${fmtNum(Math.round(toDistance(visKm, units)), tag)} ${dist}` : "—",
+      accent: METRIC.visibility,
       level: hasVis ? factLevel("visibility", visKm) : undefined,
     },
-    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, level: factLevel("cloud", c.cloudCover) },
-    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), tone: { label: uv.label, color: uv.color } },
+    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover) },
+    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), accent: METRIC.uv, tone: { label: uv.label, color: uv.color } },
   ];
 
   return (
@@ -260,36 +261,49 @@ export function CurrentHero() {
             <motion.div
               key={chip.label}
               variants={reduce ? undefined : TILE_V}
-              whileHover={reduce ? undefined : { y: -2, scale: 1.015 }}
+              whileHover={reduce ? undefined : { y: -3, boxShadow: `0 10px 28px -12px ${chip.accent}66`, borderColor: `${chip.accent}55` }}
               whileTap={reduce ? undefined : { scale: 0.985 }}
               transition={{ type: "spring", stiffness: 380, damping: 26 }}
-              className="inset-surface rounded-2xl px-3 py-2.5"
+              className="relative overflow-hidden rounded-2xl px-3.5 py-3"
+              style={{ background: "rgba(255,255,255,0.045)", border: `1px solid ${chip.accent}24` }}
             >
-              <div className="text-[10px] font-semibold uppercase leading-tight tracking-[0.03em] text-ink-dim [overflow-wrap:anywhere]">
+              {/* faint category wash in the corner for identity + depth */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-6 -top-6 size-16 rounded-full opacity-50 blur-2xl"
+                style={{ background: chip.accent }}
+              />
+              <div className="relative text-[10px] font-semibold uppercase leading-tight tracking-[0.04em] text-ink-dim [overflow-wrap:anywhere]">
                 {chip.label}
               </div>
-              <div className="mt-1.5 flex items-center gap-2">
-                <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-brand/10">
-                  <chip.icon className="size-4 text-brand" strokeWidth={1.75} />
-                </span>
+              <div className="relative mt-2 flex items-center gap-2.5">
                 <span
-                  className={`tnum truncate text-sm font-semibold ${tone ? "" : "text-ink"}`}
-                  style={{ color: tone?.color }}
+                  className="grid size-9 shrink-0 place-items-center rounded-xl"
+                  style={{ background: `${chip.accent}1f`, boxShadow: `inset 0 0 0 1px ${chip.accent}33` }}
                 >
+                  <chip.icon className="size-5" strokeWidth={1.9} style={{ color: chip.accent }} />
+                </span>
+                <span className="tnum truncate text-base font-semibold" style={{ color: chip.accent }}>
                   {chip.value}
                 </span>
               </div>
               {tone && (
                 <span
-                  className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${chip.level === 3 ? "skycast-alarm" : ""}`}
-                  style={{ background: `${tone.color}1f`, color: tone.color }}
+                  className={`relative mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${chip.level === 3 ? "skycast-alarm" : ""}`}
+                  style={{ background: `${tone.color}24`, color: tone.color }}
                 >
-                  <span className="size-1 rounded-full" style={{ background: tone.color }} aria-hidden="true" />
+                  {chip.level != null && chip.level >= 2 ? (
+                    <ArrowUp className="size-2.5" strokeWidth={2.5} aria-hidden="true" />
+                  ) : chip.level === 0 ? (
+                    <ArrowDown className="size-2.5" strokeWidth={2.5} aria-hidden="true" />
+                  ) : (
+                    <span className="size-1 rounded-full" style={{ background: tone.color }} aria-hidden="true" />
+                  )}
                   {tone.label}
                 </span>
               )}
               {chip.subs?.map((s, i) => (
-                <div key={i} className="mt-0.5 truncate text-[10px] text-ink-dim">
+                <div key={i} className="relative mt-1 truncate text-[10px] text-ink-dim">
                   {s}
                 </div>
               ))}

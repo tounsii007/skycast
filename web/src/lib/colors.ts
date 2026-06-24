@@ -30,6 +30,24 @@ export const ACCENTS = {
 } as const;
 
 /**
+ * Per-metric CATEGORY colours — each weather metric gets its own hue so a card
+ * communicates its category pre-attentively (before the value is read), the way
+ * Apple Weather / Flighty colour-code their widgets. Tuned to sit on the dark
+ * glass while staying distinct from each other and from the status ramp above.
+ */
+export const METRIC = {
+  temp: "#ff8a5b", // orange
+  wind: "#22d3ee", // cyan
+  humidity: "#2dd4bf", // turquoise
+  dew: "#5ec8ff", // soft blue (comfort)
+  pressure: "#6c8cff", // blue
+  uv: "#b06cff", // purple
+  cloud: "#9ec5ff", // light blue
+  visibility: "#dbe6ff", // near-white
+  precip: "#4cc9ff", // brand cyan-blue
+} as const;
+
+/**
  * Weather-icon palette (AnimatedWeatherIcon). Distinct, slightly brighter tints
  * tuned for the small animated glyph — kept verbatim so the icon renders pixel-
  * identically (its unit test asserts these exact hex strings).
