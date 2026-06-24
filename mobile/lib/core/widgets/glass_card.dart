@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../theme/app_colors.dart';
 
 /// Premium frosted-glass surface.
@@ -65,7 +66,14 @@ class GlassCard extends StatelessWidget {
       label: semanticLabel,
       child: Material(
         color: Colors.transparent,
-        child: InkWell(borderRadius: br, onTap: onTap, child: card),
+        child: InkWell(
+          borderRadius: br,
+          onTap: () {
+            HapticFeedback.selectionClick();
+            onTap!();
+          },
+          child: card,
+        ),
       ),
     );
   }

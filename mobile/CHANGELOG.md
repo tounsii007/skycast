@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.2
+- UX polish: every tappable frosted-glass card now gives a light haptic tick on
+  tap (centralized in `GlassCard`) — consistent touch feedback across the home
+  metric cards, weather-center cards, country cards and more.
+
 ## 1.11.1
 - UX consistency: Analytics and Explore now show the shared shimmer skeleton
   while loading (matching the other data screens) instead of a bare spinner, and

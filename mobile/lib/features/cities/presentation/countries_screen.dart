@@ -103,7 +103,6 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
   }
 
   void _showSheet(CountrySummary c, CurrentBrief? brief, UnitSystem units) {
-    HapticFeedback.selectionClick();
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
