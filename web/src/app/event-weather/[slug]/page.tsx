@@ -9,6 +9,7 @@ import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { EXTRA } from "@/lib/i18n-extra";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { EventView, type ClimMonth, type EventLive } from "@/components/seo/EventView";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 1800;
 
@@ -120,6 +121,7 @@ export default async function EventWeatherPage({ params }: Props) {
 
   return (
     <>
+      <SetPagePlace name={e.primary.city} countryCode={e.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <EventView
         name={e.name}

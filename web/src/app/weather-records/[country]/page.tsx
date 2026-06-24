@@ -7,6 +7,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 3600;
 
@@ -72,6 +73,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
   if (scored.length === 0) {
     return (
       <div className="space-y-4 pb-6">
+        <SetPagePlace name={country} countryCode={cc} />
         {breadcrumb}
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Weather Extremes in {country}</h1>
         <p className="max-w-2xl text-sm text-ink-dim">Live data is temporarily unavailable. Please refresh in a moment.</p>
@@ -104,6 +106,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
 
   return (
     <div className="space-y-5 pb-6">
+      <SetPagePlace name={country} countryCode={cc} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {breadcrumb}
 

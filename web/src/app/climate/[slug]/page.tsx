@@ -11,6 +11,7 @@ import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/json
 import { seoRobots } from "@/lib/seo/robots";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 86400;
 
@@ -63,6 +64,7 @@ export default async function ClimateCityPage({ params }: Props) {
   if (!clim) {
     return (
       <div className="space-y-5 pb-6">
+        <SetPagePlace name={city.name} countryCode={city.countryCode} />
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
           <Link href="/" className="transition hover:text-ink">Home</Link>
           <span className="mx-1.5 opacity-40">/</span>
@@ -117,6 +119,7 @@ export default async function ClimateCityPage({ params }: Props) {
 
   return (
     <div className="space-y-5 pb-6">
+      <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">

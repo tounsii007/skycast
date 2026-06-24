@@ -8,6 +8,7 @@ import { localizedCity } from "@/lib/place-i18n";
 import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: PageLang }) {
   const country = countryName(region.countryCode);
@@ -25,6 +26,7 @@ export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: Page
 
   return (
     <div className="space-y-5 pb-6">
+      <SetPagePlace name={region.regionName} countryCode={region.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>

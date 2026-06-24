@@ -9,6 +9,7 @@ import { trailLd, countryLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { CountryCities } from "@/components/seo/CountryCities";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export async function Country({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
   const country = countryName(countryCode);
@@ -36,6 +37,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
 
   return (
     <div className="space-y-5 pb-6">
+      <SetPagePlace name={country} countryCode={countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">

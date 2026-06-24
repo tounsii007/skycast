@@ -10,6 +10,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { AirportPlanes } from "@/components/seo/AirportPlanes";
 import { SITE_URL } from "@/lib/site";
 import { airportLd, airportBreadcrumbLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 1800;
 
@@ -66,6 +67,7 @@ export default async function AirportWeatherPage({ params }: Props) {
   if (!fc) {
     return (
       <div className="pb-6">
+        <SetPagePlace name={`${a.name} (${a.iata})`} countryCode={a.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           {a.name} Airport ({a.iata}) Weather
@@ -103,6 +105,7 @@ export default async function AirportWeatherPage({ params }: Props) {
 
   return (
     <div className="space-y-5 pb-6">
+      <SetPagePlace name={`${a.name} (${a.iata})`} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">

@@ -10,6 +10,7 @@ import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 3600;
 
@@ -54,6 +55,7 @@ export default async function SkiPage({ params }: Props) {
   if (!snow) {
     return (
       <div className="pb-6">
+        <SetPagePlace name={r.name} countryCode={r.countryCode} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{r.name} Ski Weather</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">Live snow data is temporarily unavailable. Please refresh in a moment.</p>
       </div>
@@ -84,6 +86,7 @@ export default async function SkiPage({ params }: Props) {
 
   return (
     <div className="space-y-5 pb-6">
+      <SetPagePlace name={r.name} countryCode={r.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">

@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { EXTRA } from "@/lib/i18n-extra";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 1800;
 
@@ -69,6 +70,7 @@ export default async function ComparePage({ params }: Props) {
   if (!ba || !bb) {
     return (
       <div className="space-y-4 pb-6">
+        <SetPagePlace name={a.name} countryCode={a.countryCode} />
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
           <Link href="/" className="transition hover:text-ink">Home</Link>
           <span className="mx-1.5 opacity-40">/</span>
@@ -108,6 +110,7 @@ export default async function ComparePage({ params }: Props) {
 
   return (
     <>
+      <SetPagePlace name={a.name} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <CompareView a={mkSide(a, ba, sa)} b={mkSide(b, bb, sb)} />
     </>

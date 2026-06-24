@@ -14,6 +14,7 @@ import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 const N = 24;
 const round = (n: number) => Math.round(n);
@@ -62,6 +63,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
   if (!ranked.length) {
     return (
       <div className="space-y-4 pb-6">
+        <SetPagePlace name={countryEn} countryCode={countryCode} />
         {breadcrumb}
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
         <div className="flex flex-wrap gap-2">
@@ -84,6 +86,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
 
   return (
     <div className="space-y-5 pb-6">
+      <SetPagePlace name={countryEn} countryCode={countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {breadcrumb}
 

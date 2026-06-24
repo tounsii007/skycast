@@ -10,6 +10,7 @@ import { seoRobots } from "@/lib/seo/robots";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 // Climate normals change slowly — long ISR. Pure on-demand (the climate brief is
 // fetched via the live origin at request time, so it must not be SSG'd at build).
@@ -66,6 +67,7 @@ export default async function BestTimeToVisitPage({ params }: Props) {
   if (!clim) {
     return (
       <div className="space-y-5 pb-6">
+        <SetPagePlace name={p.name} countryCode={p.countryCode} />
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
           <Link href="/" className="transition hover:text-ink">Home</Link>
           <span className="mx-1.5 opacity-40">/</span>
@@ -111,6 +113,7 @@ export default async function BestTimeToVisitPage({ params }: Props) {
 
   return (
     <div className="space-y-5 pb-6">
+      <SetPagePlace name={p.name} countryCode={p.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
