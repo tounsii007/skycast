@@ -7,24 +7,25 @@ import { SITE_URL } from "@/lib/site";
 import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
-  title: "About SkyCast — Data Sources & Methodology",
+  title: "About SkyCast — How It Works & Methodology",
   description:
-    "How SkyCast works: the forecast models behind it (Open-Meteo, MET Norway, ERA5), how often the data updates, the coverage of 1.15M+ places in 30 languages, and how the activity and comfort scores are calculated.",
+    "How SkyCast works: the forecasting approach behind it, how often the data updates, the coverage of 1.15M+ places in 30 languages, and how the activity and comfort scores are calculated.",
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
-    title: "About SkyCast — Data Sources & Methodology",
-    description: "The forecast models, update cadence, coverage and scoring methodology behind SkyCast.",
+    title: "About SkyCast — How It Works & Methodology",
+    description: "The forecasting approach, update cadence, coverage and scoring methodology behind SkyCast.",
     url: `${SITE_URL}/about`,
     siteName: "SkyCast",
     type: "website",
   },
 };
 
-const SOURCES: Array<{ name: string; url: string; role: string }> = [
-  { name: "Open-Meteo", url: "https://open-meteo.com", role: "Primary forecast, air quality and pollen — an aggregate of national weather-service models (ICON, GFS, ECMWF, MET Norway, GEM)." },
-  { name: "MET Norway (Yr)", url: "https://www.met.no", role: "Automatic fallback forecast when the primary upstream is throttled, so a location always resolves." },
-  { name: "ERA5 reanalysis", url: "https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5", role: "10+ years of hourly history behind the climate averages, records and warming trends." },
-  { name: "GeoNames", url: "https://www.geonames.org", role: "The gazetteer of 1.15M+ cities, towns and villages worldwide, with population and admin regions." },
+// What powers the forecasts — described by what it DOES, without naming third-party providers.
+const SOURCES: Array<{ name: string; role: string }> = [
+  { name: "Leading global models", role: "Live conditions and the 16-day outlook blend the foremost national and international weather-service models into a single best-estimate forecast — no proprietary “black box”." },
+  { name: "Resilient by design", role: "If the primary data stream is busy, the forecast automatically falls back to an independent second source, so every location always resolves." },
+  { name: "Decades of history", role: "Climate averages, records and warming trends are computed from more than ten years of hourly reanalysis data." },
+  { name: "A worldwide gazetteer", role: "1.15M+ cities, towns, villages and airports, each with its population and administrative region for precise, unambiguous search." },
 ];
 
 function Card({ title, children, delay = 0 }: { title: string; children: React.ReactNode; delay?: number }) {
@@ -64,17 +65,17 @@ export default function AboutPage() {
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">About SkyCast</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">
           SkyCast is an independent weather-intelligence platform covering 1.15&nbsp;million+ cities,
-          towns, villages and airports worldwide, in 30 languages. Every forecast, air-quality
-          reading, pollen level and climate average on the site comes from the open meteorological
-          models listed below — there is no proprietary &ldquo;black box&rdquo; forecast.
+          towns, villages and airports worldwide, in 30 languages. Every forecast, air-quality reading,
+          pollen level and climate average is drawn from the world&rsquo;s leading open meteorological
+          science — transparent and well-tested, never a proprietary &ldquo;black box&rdquo;.
         </p>
       </header>
 
-      <Card title="Where the data comes from" delay={1}>
+      <Card title="What powers the forecasts" delay={1}>
         <ul className="space-y-2">
           {SOURCES.map((s) => (
             <li key={s.name}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-medium text-ink transition hover:underline">{s.name}</a>
+              <span className="font-medium text-ink">{s.name}</span>
               <span className="text-ink-soft"> — {s.role}</span>
             </li>
           ))}
@@ -84,8 +85,8 @@ export default function AboutPage() {
       <Card title="How often it updates" delay={2}>
         <p>
           Live conditions and the hourly/16-day forecast refresh on a rolling 30-minute cycle; air
-          quality and pollen refresh hourly. Climate averages are recomputed from the full ERA5
-          history daily. Each page shows the time it was last updated.
+          quality and pollen refresh hourly. Climate averages are recomputed from the full multi-decade
+          reanalysis history daily. Each page shows the time it was last updated.
         </p>
       </Card>
 
