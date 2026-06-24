@@ -45,7 +45,15 @@ class AirQualityScreen extends ConsumerWidget {
             ('PM2.5', air.pm25, 'µg/m³'), ('PM10', air.pm10, 'µg/m³'), ('O₃', air.ozone, 'µg/m³'),
             ('NO₂', air.no2, 'µg/m³'), ('SO₂', air.so2, 'µg/m³'), ('CO', air.co, 'µg/m³'),
           ];
-          return ListView(
+          return RefreshIndicator(
+            color: AppColors.primary,
+            backgroundColor: AppColors.surface,
+            onRefresh: () async {
+              ref.invalidate(airQualityProvider);
+              ref.invalidate(forecastProvider);
+              await ref.read(airQualityProvider.future);
+            },
+            child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             children: [
               Text(l.t('sub.airQuality'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
@@ -85,6 +93,7 @@ class AirQualityScreen extends ConsumerWidget {
                 ...recommendations(ctx).health.map(_recRow).toList().animate(interval: 60.ms).fadeIn(duration: 260.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
               ],
             ],
+          ),
           );
         },
       ),

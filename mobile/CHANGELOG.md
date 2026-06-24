@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.13
+- Air Quality now supports pull-to-refresh (re-fetches air + forecast), matching
+  the other data screens for a consistent UX.
+
 ## 1.4.12
 - Code modernization: aqiBand/uvBand converted from if-chains to Dart 3 switch
   expressions (same thresholds, verified by the units tests).
