@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "db:load": "node scripts/load-geonames-db.mjs",
     "lint": "eslint",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",

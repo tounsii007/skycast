@@ -41,12 +41,17 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# raw GeoNames dumps used only to regenerate the place datasets
+# raw GeoNames dumps used only to load the place DB / regenerate datasets
 /scripts/cities15000.txt
 /scripts/cities15000.zip
 /scripts/cities500.txt
 /scripts/cities500.zip
 /scripts/admin1.txt
+/scripts/countryInfo.txt
+# every per-country dump (DE.txt, IN.txt, …) + its zip — generic, so the ~190
+# dumps added for the full 5M load are ignored automatically
+/scripts/[A-Z][A-Z].txt
+/scripts/[A-Z][A-Z].zip
 
 # local dev-server runtime artifacts (start.ps1 / stop.ps1)
 /dev.log

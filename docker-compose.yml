@@ -1,0 +1,36 @@
+# SkyCast — container orchestration.
+#
+# Iteration 1 brings up Postgres (the worldwide place store the app reads at
+# runtime). The app server instances + reverse-proxy / frontend port land in a
+# later iteration; the env knobs for them already live in .env.example so the
+# topology (POSTGRES_PORT, APP_PORT, FRONTEND_PORT, APP_INSTANCES) is configured
+# in one place.
+#
+# Quick start:
+#   cp .env.example .env          # adjust ports / credentials if needed
+#   docker compose up -d postgres
+#   (cd web && npm run db:load)   # load the GeoNames dumps from web/scripts/
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: skycast-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-skycast}
+      POSTGRES_USER: ${POSTGRES_USER:-skycast}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - skycast-pgdata:/var/lib/postgresql/data
+      # Applied once when the data volume is first created (the loader also applies
+      # it idempotently, so a manual `npm run db:load` works against any DB).
+      - ./web/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skycast} -d ${POSTGRES_DB:-skycast}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  skycast-pgdata:
