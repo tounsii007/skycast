@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1
+- Expandable 15-day forecast (web parity): tap any day row to reveal a per-day
+  detail panel — precipitation sum + probability, max wind, UV index, sunrise,
+  sunset and daylight length — with a rotating chevron and smooth expand.
+
 ## 1.5.0
 - Hot-temp alarm (web parity): temperatures ≥ 33 °C (raw Celsius) now render in
   red across the home hero (with a gentle, reduce-motion-safe pulse), the daily
