@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.1
+- UX consistency: Analytics and Explore now show the shared shimmer skeleton
+  while loading (matching the other data screens) instead of a bare spinner, and
+  the History view gained pull-to-refresh.
+
 ## 1.11.0
 - Home overview now shows a compact **Pollen** glance card (dominant allergen +
   severity) when pollen is present, tapping through to the dedicated Pollen view

@@ -192,7 +192,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
         child: SafeArea(
           bottom: false,
           child: tdAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, st) {
               logError('explore', e, st);
               return ErrorRetry(onRetry: () => ref.invalidate(travelDataProvider));

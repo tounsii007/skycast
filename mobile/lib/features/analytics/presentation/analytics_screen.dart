@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/domain/entities/weather_entities.dart';
@@ -37,7 +38,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
         isDay: forecast?.current.isDay ?? true,
         child: forecast == null
-          ? const Center(child: CircularProgressIndicator())
+          ? const SkeletonList()
           : RefreshIndicator(
               color: AppColors.primary,
               backgroundColor: AppColors.surface,

@@ -52,7 +52,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               return ErrorRetry(message: l.t('hist.noData'), icon: Icons.history_rounded);
             }
             final t = h.trends;
-            return ListView(
+            return RefreshIndicator(
+              color: AppColors.primary,
+              backgroundColor: AppColors.surface,
+              onRefresh: () async {
+                ref.invalidate(historyProvider(_days));
+                await ref.read(historyProvider(_days).future);
+              },
+              child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
               children: [
                 Padding(
@@ -96,6 +103,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 const SizedBox(height: 14),
                 _highlights(l, t, units),
               ],
+            ),
             );
           },
         ),
