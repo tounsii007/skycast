@@ -484,13 +484,14 @@ function Highlight({
   fmtDay: (iso: string) => string;
 }) {
   return (
-    <div className="rounded-2xl inset-surface p-2.5">
-      <div className="flex items-center gap-1.5">
+    <div className="metric-tile p-3">
+      <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: color }} />
+      <div className="relative flex items-center gap-1.5">
         <Icon className="size-3.5 shrink-0" style={{ color }} aria-hidden="true" />
         <span className="truncate text-[11px] font-medium text-ink-dim">{caption}</span>
       </div>
-      <div className="tnum mt-1 text-sm font-semibold text-ink">{value}</div>
-      <div className="truncate text-[10px] text-ink-dim">{day ? fmtDay(day.date) : "—"}</div>
+      <div className="relative tnum mt-1 text-base font-semibold text-ink">{value}</div>
+      <div className="relative truncate text-[10px] text-ink-dim">{day ? fmtDay(day.date) : "—"}</div>
     </div>
   );
 }
