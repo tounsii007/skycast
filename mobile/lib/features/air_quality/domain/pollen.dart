@@ -91,6 +91,23 @@ int overallLevel(Map<String, double> pollen) {
   return worst;
 }
 
+/// Typical Northern-Hemisphere seasonal intensity (0..1) per month (Jan..Dec)
+/// for each group — a clearly-labelled "typical season" guide, not a forecast.
+/// Trees peak in spring, grasses early/mid-summer, weeds late summer/autumn.
+const Map<PollenGroup, List<double>> _seasonNorth = {
+  PollenGroup.trees: [0.1, 0.3, 0.7, 1.0, 0.8, 0.3, 0.1, 0.0, 0.0, 0.0, 0.0, 0.1],
+  PollenGroup.grasses: [0.0, 0.0, 0.1, 0.3, 0.8, 1.0, 0.9, 0.6, 0.3, 0.1, 0.0, 0.0],
+  PollenGroup.weeds: [0.0, 0.0, 0.0, 0.0, 0.1, 0.3, 0.6, 0.9, 1.0, 0.6, 0.2, 0.0],
+};
+
+/// Typical seasonal intensity per month for [g], shifted by six months for the
+/// southern hemisphere ([southern] = latitude < 0).
+List<double> pollenSeason(PollenGroup g, {required bool southern}) {
+  final base = _seasonNorth[g]!;
+  if (!southern) return base;
+  return [for (var i = 0; i < 12; i++) base[(i + 6) % 12]];
+}
+
 /// Per-day overall max across all allergens (the worst reading each day),
 /// aligned to [f.days]. Drives the multi-day outlook strip.
 List<double> overallDailySeries(PollenForecast f) {

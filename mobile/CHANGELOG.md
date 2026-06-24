@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.0
+- Pollen view gains a **typical-season calendar**: a 12-month intensity strip per
+  group (trees / grasses / weeds) showing when each allergen usually peaks, with
+  the current month outlined. **Hemisphere-aware** — the season shifts six months
+  for southern-hemisphere locations. Pure, tested season model in `pollen.dart`;
+  `pollen.season` localized across all 30 locales.
+
 ## 1.9.0
 - Countries: tapping a country now opens a **detail sheet** instead of switching
   immediately — the capital's live weather (icon, condition, hi/lo), the

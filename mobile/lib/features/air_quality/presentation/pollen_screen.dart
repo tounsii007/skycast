@@ -93,6 +93,11 @@ class PollenScreen extends ConsumerWidget {
                       const SizedBox(height: 14),
                     ];
                   }(),
+                  const SizedBox(height: 2),
+                  SectionLabel(l.t('pollen.season')),
+                  const SizedBox(height: 10),
+                  _SeasonCalendar(southern: place.latitude < 0, month: forecast?.current.time.month ?? 0),
+                  const SizedBox(height: 14),
                   if (ctx != null) ...[
                     const SizedBox(height: 6),
                     SectionLabel(l.t('pollen.tips')),
@@ -313,5 +318,61 @@ class _ForecastStrip extends StatelessWidget {
             style: TextStyle(fontSize: 10.5, fontWeight: isPeak ? FontWeight.w800 : FontWeight.w500, color: isPeak ? AppColors.ink : AppColors.inkDim)),
       ],
     );
+  }
+}
+
+/// Typical pollen season: a 12-month intensity strip per group, hemisphere-aware,
+/// with the current month outlined. A guide to when each allergen usually peaks.
+class _SeasonCalendar extends StatelessWidget {
+  final bool southern;
+  final int month; // 1..12, or 0 when unknown
+  const _SeasonCalendar({required this.southern, required this.month});
+
+  @override
+  Widget build(BuildContext context) {
+    final initials = [for (var m = 1; m <= 12; m++) DateFormat('MMM').format(DateTime(2024, m)).characters.first];
+    return GlassCard(
+      child: Column(children: [
+        Row(children: [
+          const SizedBox(width: 26),
+          for (var m = 1; m <= 12; m++)
+            Expanded(
+              child: Center(
+                child: Text(initials[m - 1],
+                    style: TextStyle(fontSize: 9, fontWeight: m == month ? FontWeight.w800 : FontWeight.w500, color: m == month ? AppColors.ink : AppColors.inkDim)),
+              ),
+            ),
+        ]),
+        const SizedBox(height: 6),
+        for (final g in PollenGroup.values) ...[
+          _row(context, g),
+          if (g != PollenGroup.weeds) const SizedBox(height: 6),
+        ],
+      ]),
+    );
+  }
+
+  Widget _row(BuildContext context, PollenGroup g) {
+    final season = pollenSeason(g, southern: southern);
+    final base = switch (g) {
+      PollenGroup.trees => pollenColors[1],
+      PollenGroup.grasses => pollenColors[2],
+      PollenGroup.weeds => pollenColors[3],
+    };
+    return Row(children: [
+      SizedBox(width: 26, child: Icon(pollenGroupIcon(g), size: 16, color: base)),
+      for (var m = 1; m <= 12; m++)
+        Expanded(
+          child: Container(
+            height: 16,
+            margin: const EdgeInsets.symmetric(horizontal: 1.5),
+            decoration: BoxDecoration(
+              color: base.withValues(alpha: season[m - 1] <= 0 ? 0.06 : 0.2 + season[m - 1] * 0.65),
+              borderRadius: BorderRadius.circular(4),
+              border: m == month ? Border.all(color: AppColors.ink, width: 1.4) : null,
+            ),
+          ),
+        ),
+    ]);
   }
 }

@@ -86,6 +86,21 @@ void main() {
     });
   });
 
+  group('pollenSeason', () {
+    test('northern hemisphere: trees peak in April', () {
+      final t = pollenSeason(PollenGroup.trees, southern: false);
+      expect(t.length, 12);
+      expect(t[3], 1.0); // April index 3
+    });
+    test('southern hemisphere shifts by 6 months', () {
+      final n = pollenSeason(PollenGroup.grasses, southern: false);
+      final s = pollenSeason(PollenGroup.grasses, southern: true);
+      for (var i = 0; i < 12; i++) {
+        expect(s[i], n[(i + 6) % 12]);
+      }
+    });
+  });
+
   group('forecast helpers', () {
     final f = PollenForecast.fromHourly(
       ['2026-06-24T00:00', '2026-06-25T00:00', '2026-06-26T00:00'],
