@@ -492,9 +492,9 @@ describe("recommendations — coherent, non-empty advice for each extreme", () =
     expect(r.health.some((h) => h.title.toLowerCase().includes("uv"))).toBe(true);
   });
 
-  it("thunderstorm → 'better indoors' activity advice", () => {
+  it("thunderstorm → indoor activity ideas (museum first)", () => {
     const r = recommendations(ctx({ apparentTemperature: 27, weatherCode: 95, windSpeed: 25 }, { place: place() }));
-    expect(r.activity[0].title).toBe("Better indoors");
+    expect(r.activity[0].title).toBe("Visit a museum");
   });
 
   it("rainy/wet day → adds rain gear to the clothing advice", () => {
@@ -502,17 +502,29 @@ describe("recommendations — coherent, non-empty advice for each extreme", () =
     expect(r.clothing.some((cl) => cl.title === "Bring rain gear")).toBe(true);
   });
 
-  it("perfect mild day → 'great for the outdoors' and a clean bill of health", () => {
+  it("perfect mild day → outdoor activity ideas (run first) and a clean bill of health", () => {
     const r = recommendations(ctx({ apparentTemperature: 22, temperature: 22, weatherCode: 0, windSpeed: 6, uvIndex: 4 }, { place: place() }));
-    expect(r.activity[0].title).toBe("Great for the outdoors");
+    expect(r.activity[0].title).toBe("Go for a run");
     expect(r.health[0].title).toBe("No health flags"); // nothing to flag
   });
 
-  it("activity verdict tracks the outdoorScore band (great ≥75 > decent ≥50 > indoor)", () => {
-    const great = recommendations(ctx({ apparentTemperature: 22, weatherCode: 0, windSpeed: 5 }, { place: place() }));
-    const indoor = recommendations(ctx({ apparentTemperature: 27, weatherCode: 95, windSpeed: 25 }, { place: place() }));
-    expect(great.activity[0].title).toBe("Great for the outdoors");
-    expect(indoor.activity[0].title).toBe("Better indoors");
+  it("activity advice is weather-specific (clear → run, thunderstorm → indoors)", () => {
+    const clear = recommendations(ctx({ apparentTemperature: 22, weatherCode: 0, windSpeed: 5 }, { place: place() }));
+    const storm = recommendations(ctx({ apparentTemperature: 27, weatherCode: 95, windSpeed: 25 }, { place: place() }));
+    expect(clear.activity[0].title).toBe("Go for a run");
+    expect(storm.activity[0].title).toBe("Visit a museum");
+  });
+
+  it("activity ideas are condition-specific across weather kinds (3 per condition)", () => {
+    const snow = recommendations(ctx({ apparentTemperature: -5, weatherCode: 75, windSpeed: 8 }, { place: place() }));
+    expect(snow.activity[0].title).toBe("Skiing or sledding");
+    expect(snow.activity.length).toBe(3);
+    const fog = recommendations(ctx({ apparentTemperature: 10, weatherCode: 45, windSpeed: 5 }, { place: place() }));
+    expect(fog.activity[0].title).toBe("Atmospheric walk");
+    const heat = recommendations(ctx({ apparentTemperature: 33, temperature: 33, weatherCode: 0, uvIndex: 6, windSpeed: 5 }, { place: place() }));
+    expect(heat.activity[0].title).toBe("Go swimming");
+    const wind = recommendations(ctx({ apparentTemperature: 12, weatherCode: 2, windSpeed: 60 }, { place: place() }));
+    expect(wind.activity[0].title).toBe("Fly a kite");
   });
 
   it("clothing warmth advice is monotonic in feels-like temperature", () => {
@@ -559,9 +571,9 @@ describe("recommendations severity ordering is sane across the matrix", () => {
     expect(polar).toBeGreaterThan(mild);
   });
 
-  it("the storm pushes activity advice to 'Better indoors'", () => {
+  it("the storm pushes activity advice indoors (museum)", () => {
     const storm = recommendations(ctx({ apparentTemperature: 27, weatherCode: 95, windSpeed: 25 }, { place: place() }));
-    expect(storm.activity[0].title).toBe("Better indoors");
+    expect(storm.activity[0].title).toBe("Visit a museum");
   });
 
   it("a 60 km/h near-gale (clear-ish, mild) is NOT rated 'Great for the outdoors'", () => {

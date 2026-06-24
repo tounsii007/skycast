@@ -79,11 +79,7 @@ export function recommendations(ctx: CopilotContext): {
   else clothing.push(r("🥵", "r.cloth.minimal"));
   if (wet) clothing.push(r("☔", "r.cloth.rain"));
 
-  const activity: Recommendation[] = [];
-  const score = outdoorScore(ctx);
-  if (score >= 75) activity.push(r("🏃", "r.act.great"));
-  else if (score >= 50) activity.push(r("🚶", "r.act.decent"));
-  else activity.push(r("🏠", "r.act.indoor"));
+  const activity: Recommendation[] = activityRecs(ctx, l);
 
   const health: Recommendation[] = [];
   if (c.uvIndex >= 6) {
@@ -99,6 +95,40 @@ export function recommendations(ctx: CopilotContext): {
   if (health.length === 0) health.push(r("✅", "r.hlth.none"));
 
   return { clothing, activity, health, allergy: pollenAdvice(air, l) };
+}
+
+/** Weather-appropriate activity ideas (three per condition) — keyed off the
+ *  current weather kind + feels-like temperature + wind + UV, so a thunderstorm
+ *  suggests indoor plans, a snowy day winter activities, a hot day swimming and
+ *  shade, etc. Replaces the old single score-only "great / decent / indoors" line.
+ *  Pure + synchronous over already-fetched fields → SSR-safe. */
+function activityRecs(ctx: CopilotContext, l: CopilotL10n): Recommendation[] {
+  const c = ctx.forecast.current;
+  const kind = weatherInfo(c.weatherCode).kind;
+  const feels = c.apparentTemperature;
+  const wind = c.windSpeed; // km/h
+  const uv = c.uvIndex;
+  const out: Recommendation[] = [];
+  const r = (icon: string, key: string) => out.push(rec(icon, l.p(`${key}.t`), l.p(`${key}.d`)));
+  if (kind === "thunder") { r("🏛️", "r.act2.museum"); r("☕", "r.act2.cafe"); r("🎬", "r.act2.movie"); return out; }
+  if (kind === "rain") { r("🖼️", "r.act2.gallery"); r("🛍️", "r.act2.shop"); r("🍳", "r.act2.cook"); return out; }
+  if (kind === "drizzle") { r("☂️", "r.act2.briskwalk"); r("☕", "r.act2.cafe"); r("📚", "r.act2.library"); return out; }
+  if (kind === "snow") {
+    if (feels <= -2) { r("⛷️", "r.act2.ski"); r("☃️", "r.act2.snowman"); r("🍫", "r.act2.cocoa"); }
+    else { r("🥾", "r.act2.snowwalk"); r("📸", "r.act2.snowphoto"); r("☕", "r.act2.cafe"); }
+    return out;
+  }
+  if (kind === "fog") { r("🚶", "r.act2.fogwalk"); r("📷", "r.act2.fogphoto"); r("🧘", "r.act2.yoga"); return out; }
+  if (wind > 50) { r("🪁", "r.act2.kite"); r("🏛️", "r.act2.museum"); r("🧗", "r.act2.climbgym"); return out; }
+  if (feels >= 30) {
+    r("🏊", "r.act2.swim"); r("🌳", "r.act2.shadepark");
+    if (uv >= 8) r("🌅", "r.act2.dawnwalk"); else r("🍦", "r.act2.icecream");
+    return out;
+  }
+  if (feels <= 0) { r("⛸️", "r.act2.skate"); r("🥾", "r.act2.briskhike"); r("☕", "r.act2.cafe"); return out; }
+  if (feels <= 8) { r("🥾", "r.act2.hike"); r("🚴", "r.act2.cycle"); r("📷", "r.act2.photo"); return out; }
+  if (kind === "cloudy") { r("🚶", "r.act2.walk"); r("🚴", "r.act2.cycle"); r("🏃", "r.act2.run"); return out; }
+  r("🏃", "r.act2.run"); r("🥾", "r.act2.hike"); r("🧺", "r.act2.picnic"); return out;
 }
 
 function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n): Recommendation[] {
