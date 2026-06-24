@@ -14,6 +14,7 @@ import { useLocation } from "@/lib/location-context";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum, fmtSpeed, fmtTemp, compass } from "@/lib/units";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 
@@ -91,7 +92,7 @@ export function EventView({ name, city, countryCode, country, months, climate, b
       {live && (
         <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.live"), { city: lCity })}>
           <div className="flex items-end gap-4">
-            <span className="tnum text-6xl font-light leading-none text-ink">{fmtTemp(live.temp, units, false, tag)}°</span>
+            <span className={hotCls("tnum text-6xl font-light leading-none text-ink", live.temp)} style={hotStyle(live.temp)}>{fmtTemp(live.temp, units, false, tag)}°</span>
             <div className="pb-1">
               <div className="text-lg font-medium text-ink">{localizedCondition(weatherCodeFromKind(live.kind), code)}</div>
               <div className="text-sm text-ink-soft">{lCity} · {interp(t("ev.feels"), { temp: fmtTemp(live.apparent, units, true, tag) })}</div>
@@ -123,7 +124,7 @@ export function EventView({ name, city, countryCode, country, months, climate, b
                   <div className="truncate text-sm font-medium text-ink">{localizedCity(h.city, code)}</div>
                   <div className="truncate text-xs text-ink-dim">{localizedCondition(weatherCodeFromKind(h.kind), code)} · {fmtNum(round(h.precip), tag)}%</div>
                 </div>
-                <span className="tnum text-lg font-semibold text-ink">{fmtTemp(h.temp, units, false, tag)}°</span>
+                <span className={hotCls("tnum text-lg font-semibold text-ink", h.temp)} style={hotStyle(h.temp)}>{fmtTemp(h.temp, units, false, tag)}°</span>
               </div>
             ))}
           </div>

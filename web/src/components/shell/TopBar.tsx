@@ -152,15 +152,6 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   // The place this SEO page is about (set by SetPagePlace); overrides the saved
   // place in the header so deep-link arrivals show the city they landed on.
   const pageCity = useSyncExternalStore(pagePlaceStore.subscribe, pagePlaceStore.get, () => null);
-  // Platform-correct shortcut hint (⌘K on Mac, Ctrl K elsewhere). Resolved after
-  // mount so SSR and the first client render match (no hydration mismatch); the
-  // hint only shows on md+ where the search is a full-width field.
-  const [shortcut, setShortcut] = useState("");
-  useEffect(() => {
-    const ua = navigator.userAgent;
-    setShortcut(/Mac|iPhone|iPad|iPod/.test(ua) ? "⌘K" : "Ctrl K");
-  }, []);
-
   return (
     <header className="sticky top-0 z-30 flex items-center gap-3 px-4 py-3.5 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
       <div className="flex min-w-0 items-center gap-2 text-sm">
@@ -196,11 +187,6 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         >
           <Search className="size-4 shrink-0 text-ink-dim transition group-hover:text-brand" aria-hidden="true" />
           <span className="hidden flex-1 truncate text-start text-ink-dim group-hover:text-ink-soft sm:inline">{t("search.placeholder")}</span>
-          {shortcut && (
-            <kbd className="hidden shrink-0 rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-ink-dim md:inline">
-              {shortcut}
-            </kbd>
-          )}
         </button>
 
         <LanguagePicker />

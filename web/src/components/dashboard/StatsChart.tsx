@@ -209,7 +209,7 @@ export function StatsChart() {
                 <motion.path {...draw} d={lineMin} fill="none" stroke={BRAND} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                 {maxV.map((v, i) =>
                   labelled(i) ? (
-                    <text key={`hi${i}`} x={x(i)} y={yMax[i] - 7} textAnchor="middle" fontSize="9" fill={ACCENTS.warn}>{fmtNum(Math.round(v), tag)}°</text>
+                    <text key={`hi${i}`} x={x(i)} y={yMax[i] - 7} textAnchor="middle" fontSize="9" fill={v >= 33 ? ACCENTS.bad : ACCENTS.warn} className={v >= 33 ? "skycast-alarm" : undefined}>{fmtNum(Math.round(v), tag)}°</text>
                   ) : null,
                 )}
                 {minV.map((v, i) =>
