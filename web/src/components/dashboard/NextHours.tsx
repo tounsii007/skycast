@@ -85,7 +85,7 @@ export function NextHoursTempCard() {
  */
 export function NextHoursPrecipCard() {
   const { forecast, loading } = useForecastData();
-  const { t, tag } = useLocale();
+  const { t, tag, code } = useLocale();
   if (loading || !forecast) return <Skeleton className="h-[132px] rounded-3xl glass" />;
   const hours = forwardHours(forecast, 24);
   if (!hours.length) return null;
@@ -110,6 +110,13 @@ export function NextHoursPrecipCard() {
         height={40}
         className="mt-2"
         formatValue={(v) => `${fmtNum(Math.round(v), tag)}%`}
+        // Enriched tooltip: time + rain-chance% + the hour's condition (localized, no new i18n).
+        tip={(i) => ({
+          label: labels[i],
+          value: `${fmtNum(Math.round(pop[i]), tag)}%`,
+          sub: localizedCondition(hours[i].weatherCode, code),
+          accent: "#4cc9ff",
+        })}
         tickEvery={6}
         tickLabel={(i) => labels[i] ?? ""}
         ariaLabel={t("chart.precip")}
