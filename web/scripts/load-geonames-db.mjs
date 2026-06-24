@@ -11,7 +11,8 @@
 // Connection comes from the same env vars the app uses (POSTGRES_* or DATABASE_URL).
 // Run:  node scripts/load-geonames-db.mjs            (uses env / .env)
 //   or: DATABASE_URL=postgres://... node scripts/load-geonames-db.mjs
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, createReadStream } from "node:fs";
+import { createInterface } from "node:readline";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
@@ -65,11 +66,12 @@ const esc = (v) =>
     : String(v).replace(/\\/g, "\\\\").replace(/\t/g, "\\t").replace(/\n/g, "\\n").replace(/\r/g, "\\r");
 const num = (v) => (v === null || v === undefined || v === "" ? "\\N" : String(v));
 
-/** Stream an array of pre-formatted TSV lines into a table via COPY FROM STDIN,
- *  respecting backpressure so millions of rows don't buffer in memory. */
+/** Stream pre-formatted TSV lines into a table via COPY FROM STDIN, respecting
+ *  backpressure so millions of rows never buffer in memory. Accepts a sync OR
+ *  async iterable of lines (`for await` handles both). */
 async function copyInto(client, sql, lines) {
   const stream = client.query(copyFrom(sql));
-  for (const line of lines) {
+  for await (const line of lines) {
     if (!stream.write(line)) await new Promise((r) => stream.once("drain", r));
   }
   await new Promise((res, rej) => {
@@ -91,6 +93,8 @@ async function main() {
 
   console.log("applying schema…");
   await client.query(readFileSync(SCHEMA, "utf8"));
+  // Idempotent: add is_primary to a places table created before this column existed.
+  await client.query("ALTER TABLE places ADD COLUMN IF NOT EXISTS is_primary BOOLEAN NOT NULL DEFAULT false");
   await client.query("TRUNCATE places, regions, countries, place_aliases");
 
   // ---- regions (admin1) ----
@@ -152,36 +156,49 @@ async function main() {
   const aliasBest = new Map(); // `${cc}|${aSlug}` -> { id, pop }
   let placeCount = 0;
 
-  function* placeLines(txt) {
-    for (const line of txt.split("\n")) {
-      if (!line) continue;
-      const f = line.split("\t");
-      if (f[6] !== "P" || !KEEP_FCODE.has(f[7])) continue;
-      const id = f[0];
-      if (!id || seenId.has(id)) continue;
-      const name = f[1];
-      const lat = +f[4];
-      const lon = +f[5];
-      const cc = f[8];
-      if (!name || !cc || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-      seenId.add(id);
-      const admin1Code = f[10] ? `${cc}.${f[10]}` : "";
-      const regSlug = regionSlug.get(admin1Code) ?? "";
-      const pop = Number(f[14]) || 0;
-      // slug must be non-empty (NOT NULL + the URL segment). A non-Latin name
-      // (e.g. "Октябрьский") slugifies to "" → fall back to the ASCII name
-      // GeoNames ships ("Oktjabr'skij" → "oktjabrskij"), then to the id, so every
-      // place stays addressable.
-      const slug = slugify(name) || slugify(f[2] || "") || id;
-      if (pop >= ALIAS_MIN_POP && f[3]) collectAliases(id, cc, name, f[3], pop);
-      placeCount++;
-      yield (
-        [
-          num(id), esc(name), esc(f[2]), esc(slug), esc(cc), esc(admin1Code), esc(regSlug),
-          esc(f[11]), esc(f[7]), num(Math.round(lat * 1e5) / 1e5), num(Math.round(lon * 1e5) / 1e5),
-          num(pop), num(f[15]), esc(f[17]),
-        ].join("\t") + "\n"
-      );
+  // Parse ONE tab-split GeoNames row → a COPY TSV line (or null to skip). Dedupes
+  // by GeoNames id and collects exonym aliases as a side effect.
+  function placeLine(f) {
+    if (f[6] !== "P" || !KEEP_FCODE.has(f[7])) return null;
+    const id = f[0];
+    if (!id || seenId.has(id)) return null;
+    const name = f[1];
+    const lat = +f[4];
+    const lon = +f[5];
+    const cc = f[8];
+    if (!name || !cc || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+    seenId.add(id);
+    const admin1Code = f[10] ? `${cc}.${f[10]}` : "";
+    const regSlug = regionSlug.get(admin1Code) ?? "";
+    const pop = Number(f[14]) || 0;
+    // slug must be non-empty (NOT NULL + the URL segment). A non-Latin name
+    // (e.g. "Октябрьский") slugifies to "" → fall back to the ASCII name GeoNames
+    // ships ("Oktjabr'skij" → "oktjabrskij"), then to the id, so every place stays
+    // addressable.
+    const slug = slugify(name) || slugify(f[2] || "") || id;
+    if (pop >= ALIAS_MIN_POP && f[3]) collectAliases(id, cc, name, f[3], pop);
+    placeCount++;
+    return (
+      [
+        num(id), esc(name), esc(f[2]), esc(slug), esc(cc), esc(admin1Code), esc(regSlug),
+        esc(f[11]), esc(f[7]), num(Math.round(lat * 1e5) / 1e5), num(Math.round(lon * 1e5) / 1e5),
+        num(pop), num(f[15]), esc(f[17]),
+      ].join("\t") + "\n"
+    );
+  }
+
+  // Stream every source file line-by-line (createReadStream + readline) so a 1.5 GB
+  // allCountries.txt is never read into memory at once.
+  async function* streamPlaceLines(srcFiles) {
+    for (const src of srcFiles) {
+      const p = join(__dirname, src);
+      if (!existsSync(p)) continue;
+      const rl = createInterface({ input: createReadStream(p, "utf8"), crlfDelay: Infinity });
+      for await (const line of rl) {
+        if (!line) continue;
+        const out = placeLine(line.split("\t"));
+        if (out) yield out;
+      }
     }
   }
 
@@ -204,19 +221,19 @@ async function main() {
   const PLACES_COLS =
     "COPY places (id, name, ascii_name, slug, country_code, admin1_code, region_slug, admin2_code, feature_code, latitude, longitude, population, elevation, timezone) FROM STDIN";
 
-  // cities500 first (global base), then every per-country dump present.
-  const sources = [];
-  if (existsSync(join(__dirname, "cities500.txt"))) sources.push("cities500.txt");
-  for (const f of readdirSync(__dirname)) if (/^[A-Z]{2}\.txt$/.test(f)) sources.push(f);
-
-  // One COPY over a generator that walks every source — streams, never buffers all.
-  function* allPlaceLines() {
-    for (const src of sources) {
-      const txt = read(src);
-      if (txt) yield* placeLines(txt);
-    }
+  // Source selection: allCountries.txt is the full planet (every settlement, ~4.5M
+  // P-class) — when present it's the single superset source. Otherwise fall back to
+  // cities500 + every per-country dump present. Deduped by id either way.
+  let sources;
+  if (existsSync(join(__dirname, "allCountries.txt"))) {
+    sources = ["allCountries.txt"];
+    console.log("source: allCountries.txt (full planet)");
+  } else {
+    sources = [];
+    if (existsSync(join(__dirname, "cities500.txt"))) sources.push("cities500.txt");
+    for (const f of readdirSync(__dirname)) if (/^[A-Z]{2}\.txt$/.test(f)) sources.push(f);
   }
-  await copyInto(client, PLACES_COLS, allPlaceLines());
+  await copyInto(client, PLACES_COLS, streamPlaceLines(sources));
   console.log(`places: ${placeCount} from ${sources.length} source file(s)`);
 
   // ---- place_aliases ----
@@ -230,6 +247,12 @@ async function main() {
   }
   console.log(`aliases: ${aliasLines.length}`);
 
+  // Mark the most-populous place of each (country_code, slug) as primary — it owns
+  // the clean 2-level URL; same-name shadows get a region-qualified URL (cityPath).
+  console.log("marking primary places…");
+  await client.query(`UPDATE places SET is_primary = true WHERE id IN (
+    SELECT DISTINCT ON (country_code, slug) id FROM places ORDER BY country_code, slug, population DESC
+  )`);
   await client.query("ANALYZE places");
   // Rebuild the per-country anchor summary from the freshly loaded places.
   await client.query("REFRESH MATERIALIZED VIEW country_anchors");

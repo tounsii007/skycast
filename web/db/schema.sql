@@ -43,7 +43,11 @@ CREATE TABLE IF NOT EXISTS places (
   longitude     DOUBLE PRECISION NOT NULL,
   population    BIGINT NOT NULL DEFAULT 0,
   elevation     INTEGER,                     -- metres (NULL if unknown)
-  timezone      TEXT
+  timezone      TEXT,
+  -- TRUE for the most-populous place of its (country_code, slug) — it owns the
+  -- clean 2-level URL; shadowed same-name places get a region-qualified URL.
+  -- Set by the loader after each load (see set-is_primary UPDATE).
+  is_primary    BOOLEAN NOT NULL DEFAULT false
 );
 
 -- Exonyms / alternate-language names (Nizza -> Nice). country-scoped.
