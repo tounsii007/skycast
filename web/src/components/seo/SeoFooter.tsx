@@ -96,8 +96,10 @@ export function SeoFooter() {
   ];
 
   return (
-    <footer className="mt-8 border-t border-white/5 px-4 pb-28 pt-8 text-sm sm:px-6 lg:pb-10" aria-label={t("foot.explore")}>
-      <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-3">
+    <footer className="mt-8 border-t border-white/5 px-4 pb-28 pt-8 text-[13px] sm:px-6 sm:text-sm lg:pb-10" aria-label={t("foot.explore")}>
+      {/* Two compact columns on phones (was one long stack that pushed the page far past the
+          bottom bar), three on ≥sm. */}
+      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 sm:gap-8">
         <Column title={t("foot.popularCities")}>
           {rotate(CITY_POOL, 10, off).map(([name, path]) => (
             <FootLink key={path} href={`${seoPrefix}${path}`} label={interp(cityWeather, { city: localizedCity(name, code) })} />
