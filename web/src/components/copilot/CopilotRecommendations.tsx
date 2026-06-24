@@ -14,9 +14,11 @@ import {
   type Recommendation,
 } from "@/lib/copilot-engine";
 import { weatherInfo } from "@/lib/weather-codes";
-import { fmtZoned } from "@/lib/units";
+import { fmtZoned, fmtTemp } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
+import { BarSeries } from "@/components/ui/BarSeries";
+import { Sparkline } from "@/components/ui/Sparkline";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ACCENTS } from "@/lib/colors";
 
@@ -89,6 +91,28 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
     { key: "allergy", title: t("cop.grpAllergy"), recs: recs.allergy, sev: sevAllergy },
   ].sort((a, b) => b.sev - a.sev);
 
+  // Hourly strip data (drop-ins for the shared chart primitives). The current
+  // hour is index 0 (hourlyOutdoor starts there). Night hours are dimmed via an
+  // alpha suffix; the tooltip carries the localized hour + score + temperature
+  // (+ precip % when non-zero) — all data-only, so no new translation strings.
+  const scoreVals = hours.map((h) => h.score);
+  const tempVals = hours.map((h) => h.temp);
+  const nowIdx = 0;
+  const barColor = (v: number, i: number) => {
+    const base = v >= 75 ? ACCENTS.good : v >= 60 ? "#9ad94c" : v >= 45 ? ACCENTS.mod : v >= 30 ? ACCENTS.warn : ACCENTS.bad;
+    return hours[i].isDay ? base : `${base}8c`;
+  };
+  const barTip = (i: number) => {
+    const h = hours[i];
+    const temp = fmtTemp(h.temp, units, true, tag);
+    return {
+      label: fmtH(h.time),
+      value: `${h.score}`,
+      sub: h.pop > 0 ? `${temp} · ${Math.round(h.pop)}%` : temp,
+      accent: scoreHue(h.score),
+    };
+  };
+
   return (
     <div className="grid content-start gap-4">
       <GlassCard edge="breathe" edgeColor={scoreColor} className="group flex flex-col items-center">
@@ -111,27 +135,48 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
                 </span>
               )}
             </div>
-            <div className="flex h-14 items-end justify-between gap-[3px]">
-              {hours.map((h, i) => {
-                const ms = new Date(h.time).getTime();
-                const inBest = best != null && ms >= bestStart && ms <= bestEnd;
-                return (
-                  <div key={h.time} className="flex flex-1 flex-col items-center justify-end gap-1">
-                    <div
-                      className="w-full rounded-t-[3px] transition-all"
-                      style={{
-                        height: `${Math.max(8, h.score)}%`,
-                        background: scoreHue(h.score),
-                        opacity: h.isDay ? 1 : 0.4,
-                        boxShadow: inBest ? "0 0 0 1.5px rgba(255,255,255,0.7)" : undefined,
-                      }}
-                    />
-                    <span className="h-3 text-[9px] tnum text-ink-dim">
-                      {i % 3 === 0 ? fmtH(h.time) : ""}
-                    </span>
-                  </div>
-                );
-              })}
+            <div className="relative">
+              {/* Best-window band — a soft green column behind the bars. */}
+              {best && (
+                <div
+                  className="pointer-events-none absolute inset-y-0 z-0 rounded-lg"
+                  style={{
+                    left: `${(Math.max(0, hours.findIndex((h) => new Date(h.time).getTime() >= bestStart)) / hours.length) * 100}%`,
+                    width: `${(hours.filter((h) => { const m = new Date(h.time).getTime(); return m >= bestStart && m <= bestEnd; }).length / hours.length) * 100}%`,
+                    background: "linear-gradient(180deg, rgba(56,224,138,0.16), rgba(56,224,138,0.02))",
+                    boxShadow: "inset 0 0 0 1px rgba(56,224,138,0.35)",
+                  }}
+                />
+              )}
+              {/* "Now" marker at the leading edge (index 0 = current hour). */}
+              <div
+                className="pointer-events-none absolute inset-y-0 z-10 w-px bg-white/60"
+                style={{ left: `${((nowIdx + 0.5) / hours.length) * 100}%`, boxShadow: "0 0 6px rgba(255,255,255,0.6)" }}
+              />
+              {/* Score bars — per-hour color, scrub tooltip + arrow-key a11y (BarSeries). */}
+              <BarSeries
+                className="relative z-[5]"
+                values={scoreVals}
+                max={100}
+                color={barColor}
+                height={72}
+                ariaLabel={t("sec.hourly")}
+                tickEvery={3}
+                tickLabel={(i) => fmtH(hours[i].time)}
+                tip={barTip}
+              />
+              {/* Temperature shape overlaid on the bar area (decorative, no scrub). */}
+              <Sparkline
+                className="pointer-events-none absolute inset-x-0 top-0 z-[6]"
+                values={tempVals}
+                height={72}
+                color={ACCENTS.hot}
+                fill={false}
+                dot={false}
+                live={false}
+                animate={false}
+                strokeWidth={1.5}
+              />
             </div>
             {best && (
               <div className="mt-1.5 text-center text-[11px] text-ink-dim">

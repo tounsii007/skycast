@@ -221,6 +221,11 @@ export interface HourScore {
   time: string;
   score: number;
   isDay: boolean;
+  /** Hour temperature (°C), weather code and precip probability — carried so the
+   *  hourly strip can overlay a temperature line + a richer per-hour tooltip. */
+  temp: number;
+  code: number;
+  pop: number;
 }
 
 /** Per-hour outdoor-suitability score (0-100) for the next `n` hours, starting
@@ -234,7 +239,7 @@ export function hourlyOutdoor(ctx: CopilotContext, n = 14): HourScore[] {
     // Skip only hours strictly before the current one (matches nextRainHour),
     // so the current hour's bar stays for the whole hour.
     if (new Date(h.time).getTime() < now - 3600_000) continue;
-    out.push({ time: h.time, score: hourScore(h), isDay: h.isDay });
+    out.push({ time: h.time, score: hourScore(h), isDay: h.isDay, temp: h.temperature, code: h.weatherCode, pop: h.precipitationProbability });
     if (out.length >= n) break;
   }
   return out;
