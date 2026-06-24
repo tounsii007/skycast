@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.3
+- UX polish: the Analytics chart and its legend now cross-fade smoothly when you
+  switch between Temperature / Precipitation / Wind, instead of swapping abruptly.
+
 ## 1.11.2
 - UX polish: every tappable frosted-glass card now gives a light haptic tick on
   tap (centralized in `GlassCard`) — consistent touch feedback across the home

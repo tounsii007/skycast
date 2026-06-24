@@ -58,11 +58,22 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (_tab == _Tab.temperature) ...[
-                        _legend(l),
-                        const SizedBox(height: 8),
-                      ],
-                      SizedBox(height: 240, child: RepaintBoundary(child: _chart(forecast, units))),
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        child: _tab == _Tab.temperature
+                            ? Column(key: const ValueKey('legend'), crossAxisAlignment: CrossAxisAlignment.start, children: [_legend(l), const SizedBox(height: 8)])
+                            : const SizedBox.shrink(key: ValueKey('nolegend')),
+                      ),
+                      SizedBox(
+                        height: 240,
+                        child: RepaintBoundary(
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 350),
+                            switchInCurve: Curves.easeOutCubic,
+                            child: KeyedSubtree(key: ValueKey(_tab), child: _chart(forecast, units)),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
