@@ -14,6 +14,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../outlook/presentation/outlook_screen.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/world_cities.dart';
@@ -78,27 +79,54 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
     super.dispose();
   }
 
-  void _open(CountrySummary c) {
+  /// Sets the live location to [city] (in country [c]) and returns to the root.
+  void _selectCity(City city, CountrySummary c) {
     HapticFeedback.selectionClick();
-    final cap = c.capital;
     ref.read(selectedPlaceProvider.notifier).select(GeoPlace(
           id: 0,
-          name: cap.name,
-          latitude: cap.lat,
-          longitude: cap.lon,
+          name: city.name,
+          latitude: city.lat,
+          longitude: city.lon,
           country: c.name,
           countryCode: c.cc,
           timezone: 'auto',
-          population: cap.pop,
+          population: city.pop,
         ));
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(SnackBar(
-        content: Text('${flagEmoji(c.cc)}  ${cap.name}, ${c.name}'),
+        content: Text('${flagEmoji(c.cc)}  ${city.name}, ${c.name}'),
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
       ));
     Navigator.of(context).popUntil((r) => r.isFirst);
+  }
+
+  void _showSheet(CountrySummary c, CurrentBrief? brief, UnitSystem units) {
+    HapticFeedback.selectionClick();
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (_) => _CountrySheet(
+        country: c,
+        brief: brief,
+        units: units,
+        onSelectCity: (city) {
+          Navigator.of(context).pop();
+          _selectCity(city, c);
+        },
+        onOutlook: () {
+          Navigator.of(context).pop();
+          // Set location to the capital so Outlook opens on this country.
+          ref.read(selectedPlaceProvider.notifier).select(GeoPlace(
+                id: 0, name: c.capital.name, latitude: c.capital.lat, longitude: c.capital.lon,
+                country: c.name, countryCode: c.cc, timezone: 'auto', population: c.capital.pop,
+              ));
+          Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OutlookScreen()));
+        },
+      ),
+    );
   }
 
   @override
@@ -169,7 +197,7 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
                           brief: briefs[list[i].cc],
                           units: units,
                           l: l,
-                          onTap: () => _open(list[i]),
+                          onTap: () => _showSheet(list[i], briefs[list[i].cc], units),
                         ),
                       ),
               ),
@@ -322,4 +350,106 @@ class _TempChip extends StatelessWidget {
           style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: c)),
     );
   }
+}
+
+/// Country detail sheet: capital live weather + the country's biggest cities as
+/// tappable chips (each sets the live location) + an "Outlook" shortcut.
+class _CountrySheet extends ConsumerWidget {
+  final CountrySummary country;
+  final CurrentBrief? brief;
+  final UnitSystem units;
+  final void Function(City) onSelectCity;
+  final VoidCallback onOutlook;
+  const _CountrySheet({required this.country, required this.brief, required this.units, required this.onSelectCity, required this.onOutlook});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final lang = Localizations.localeOf(context).languageCode;
+    final b = brief;
+    final cities = [
+      for (final c in (ref.watch(worldCitiesProvider).asData?.value ?? const <City>[]))
+        if (c.cc == country.cc) c,
+    ]..sort((x, y) => y.pop.compareTo(x.pop));
+    final top = cities.take(12).toList();
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 10, 18, 18),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Center(child: Container(width: 40, height: 4, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(99)))),
+            Row(children: [
+              Text(flagEmoji(country.cc), style: const TextStyle(fontSize: 38)),
+              const SizedBox(width: 12),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(country.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.ink)),
+                Text('${country.capital.name} · ${country.cityCount} ${l.t('countries.cities')}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: AppColors.inkDim)),
+              ])),
+              if (b != null) _TempChip(b: b, units: units),
+            ]),
+            if (b != null) ...[
+              const SizedBox(height: 12),
+              Row(children: [
+                Icon(weatherIconData(b.weatherCode, isDay: b.isDay), size: 20, color: AppColors.inkSoft),
+                const SizedBox(width: 8),
+                Expanded(child: Text(localizedCondition(weatherKind(b.weatherCode), lang), style: TextStyle(fontSize: 13, color: AppColors.inkSoft))),
+                Icon(Icons.arrow_upward_rounded, size: 14, color: AppColors.hot),
+                Text(fmtTemp(b.tempMax, units), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.hot)),
+                const SizedBox(width: 10),
+                Icon(Icons.arrow_downward_rounded, size: 14, color: AppColors.cold),
+                Text(fmtTemp(b.tempMin, units), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.cold)),
+              ]),
+            ],
+            const SizedBox(height: 14),
+            Divider(color: AppColors.border, height: 1),
+            const SizedBox(height: 14),
+            if (top.isNotEmpty)
+              Wrap(
+                spacing: 8, runSpacing: 8,
+                children: [for (final c in top) _cityChip(c)],
+              ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: onOutlook,
+                icon: const Icon(Icons.calendar_month_rounded, size: 18),
+                label: Text(l.t('center.outlook')),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.primary.withValues(alpha: 0.18),
+                  foregroundColor: AppColors.primary,
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                ),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _cityChip(City c) => Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(10),
+          onTap: () => onSelectCity(c),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.surfaceHi.withValues(alpha: 0.6),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Text(c.name, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.ink)),
+          ),
+        ),
+      );
 }

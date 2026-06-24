@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.0
+- Countries: tapping a country now opens a **detail sheet** instead of switching
+  immediately — the capital's live weather (icon, condition, hi/lo), the
+  country's biggest cities as tappable chips (each sets the live location to that
+  city), and an **Outlook** shortcut that opens the country heat-map. More
+  discoverable and interactive; no new strings (reuses existing labels + icons).
+
 ## 1.8.1
 - Countries browser is now **sortable** — by population (default), name (A–Z) or
   live temperature (hottest first), so you can instantly find the warmest/coolest
