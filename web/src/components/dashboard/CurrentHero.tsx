@@ -138,8 +138,9 @@ export function CurrentHero() {
     series?: number[];
     frac?: number;
     fallback?: boolean;
+    wide?: boolean;
   }> = [
-    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind", viz: "compass", dir: c.windDirection },
+    { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind", viz: "compass", dir: c.windDirection, wide: true },
     { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity", viz: "ring", ringVal: c.humidity },
     { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew" },
     { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries },
@@ -155,7 +156,7 @@ export function CurrentHero() {
       fallback: !hasVis,
     },
     { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud", viz: "ring", ringVal: c.cloudCover },
-    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), accent: METRIC.uv, tone: { label: uv.label, color: uv.color }, viz: "uvscale", frac: Math.min(1, c.uvIndex / 11) },
+    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), accent: METRIC.uv, tone: { label: uv.label, color: uv.color }, viz: "uvscale", frac: Math.min(1, c.uvIndex / 11), wide: true },
   ];
 
   return (
@@ -272,7 +273,7 @@ export function CurrentHero() {
             icon) with compact tracking, and wraps (never clips) as a final
             safeguard at any width / in any language. */}
         <motion.div
-          className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2 sm:mt-6"
+          className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-4 sm:gap-3 [grid-auto-flow:row_dense]"
           variants={GRID_V}
           initial={reduce ? false : "hidden"}
           animate="show"
@@ -295,7 +296,7 @@ export function CurrentHero() {
               whileHover={reduce ? undefined : { y: -3, boxShadow: `inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 38px -16px ${chip.accent}55`, borderColor: `${chip.accent}40` }}
               whileTap={reduce ? undefined : { scale: 0.985 }}
               transition={{ type: "spring", stiffness: 380, damping: 26 }}
-              className="relative overflow-hidden rounded-2xl px-3.5 py-3 [backdrop-filter:blur(8px)]"
+              className={`relative overflow-hidden rounded-2xl px-3.5 py-3 [backdrop-filter:blur(8px)] ${chip.wide ? "sm:col-span-2" : ""}`}
               // Floating glass panel (iter 2): a soft top-lit fill (top reflection),
               // a near-invisible neutral hairline (~60% dimmer than the old tinted
               // outline), an inset top highlight + a soft drop shadow for depth.
@@ -328,7 +329,7 @@ export function CurrentHero() {
                   </span>
                 )}
                 <span
-                  className={`tnum truncate font-semibold ${chip.fallback ? "text-sm text-ink-dim" : "text-base"}`}
+                  className={`tnum truncate font-semibold ${chip.fallback ? "text-sm text-ink-dim" : chip.wide ? "text-xl" : "text-base"}`}
                   style={{ color: chip.fallback ? undefined : chip.accent }}
                 >
                   {chip.value}
