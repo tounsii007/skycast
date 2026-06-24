@@ -95,12 +95,14 @@ export default function WeatherBackground({ kind, isDay }: Props) {
       {kind === "fog" && <Fog />}
       {kind === "thunder" && <Lightning />}
 
-      {/* Vignette to anchor the UI */}
+      {/* Vignette to anchor the UI — fades the edges toward the app's OWN base
+          token (not an off-palette black) so the frame stays colour-cohesive with
+          the gradient base and the cards. */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(130% 100% at 50% 0%, transparent 55%, rgba(2,4,10,0.55) 100%)",
+            "radial-gradient(130% 100% at 50% 0%, transparent 58%, color-mix(in srgb, var(--color-bg) 72%, transparent) 100%)",
         }}
       />
     </div>
