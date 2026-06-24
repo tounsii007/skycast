@@ -69,6 +69,19 @@ export default function WeatherBackground({ kind, isDay }: Props) {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       style={{ background: grad }}
     >
+      {/* Shared film grain — the SAME tiling noise the glass cards use, at a low
+          opacity over the page gradient. Unifies the page + card texture (one
+          cohesive material) and kills banding on the large background gradient.
+          Static image → reduced-motion safe and effectively free to composite. */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: "var(--grain)",
+          backgroundSize: "120px 120px",
+          opacity: 0.025,
+          mixBlendMode: "overlay",
+        }}
+      />
       {/* Sun / moon glow */}
       {(kind === "clear" || kind === "partly") && (
         <div
