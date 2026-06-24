@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.16
+- Docs: README rewritten to match the current app — light/dark themes, 30 locales,
+  the unified weather map, all weather centers, backend-routed data, and the
+  quality posture (a11y/perf/resilience/tests). Removed the stale "next phase"
+  roadmap of features that have long since shipped.
+
 ## 1.4.15
 - Severe weather now supports pull-to-refresh (re-derives alerts from a fresh
   forecast + air-quality fetch) — completing consistent refresh across all
