@@ -13,6 +13,8 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47 } from "@/lib/seo/i18n-seo";
+import { fmtNum } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
@@ -29,6 +31,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
   const country = localizedCountry(countryCode, lang, countryEn);
   const cs = countrySlug(countryCode);
   const prefix = lang === "en" ? "" : `/${lang}`;
+  const bcp = BCP47[lang];
   const cities = topCitiesOf(countryCode, N);
 
   let ranked: Array<{
@@ -68,7 +71,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
         <div className="flex flex-wrap gap-2">
           {cities.map((c) => (
-            <Link key={c.name} href={`${prefix}${cityPath(c)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{c.name}</Link>
+            <Link key={c.name} href={`${prefix}${cityPath(c)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{localizedCity(c.name, lang)}</Link>
           ))}
         </div>
       </div>
@@ -111,11 +114,11 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-dim tnum">
                     <span className="text-ink-soft">{cond}</span>
                     <span className="inline-flex items-center gap-0.5">
-                      <ArrowUp className="size-2.5 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{round(r.tempMax)}°</span>
-                      <ArrowDown className="ms-0.5 size-2.5 text-cold" aria-hidden="true" />{round(r.tempMin)}°
+                      <ArrowUp className="size-2.5 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{fmtNum(round(r.tempMax), bcp)}°</span>
+                      <ArrowDown className="ms-0.5 size-2.5 text-cold" aria-hidden="true" />{fmtNum(round(r.tempMin), bcp)}°
                     </span>
-                    <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{round(r.windSpeed)} km/h</span>
-                    <span className="inline-flex items-center gap-0.5"><Droplet className="size-2.5" aria-hidden="true" />{round(r.precip)}%</span>
+                    <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{fmtNum(round(r.windSpeed), bcp)} km/h</span>
+                    <span className="inline-flex items-center gap-0.5"><Droplet className="size-2.5" aria-hidden="true" />{fmtNum(round(r.precip), bcp)}%</span>
                   </div>
                 </div>
                 <div className="hidden w-24 shrink-0 items-center sm:flex" aria-hidden="true">
@@ -123,9 +126,9 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
                     <span className="block h-full rounded-full" style={{ width: `${r.score}%`, background: col }} />
                   </span>
                 </div>
-                <span className="w-14 shrink-0 text-right text-sm font-semibold tnum" style={{ color: col }}>
-                  {r.score}
-                  <span className="ml-0.5 text-[10px] font-normal text-ink-dim">/100</span>
+                <span className="w-14 shrink-0 text-end text-sm font-semibold tnum" style={{ color: col }}>
+                  {fmtNum(round(r.score), bcp)}
+                  <span className="ms-0.5 text-[10px] font-normal text-ink-dim">/100</span>
                 </span>
               </Link>
             </li>

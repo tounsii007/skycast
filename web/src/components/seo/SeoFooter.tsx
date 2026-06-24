@@ -53,7 +53,7 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 const FootLink = ({ href, label }: { href: string; label: string }) => (
   <li>
     {/* Subtle slide-on-hover for a modern footer feel (transform-only, no layout shift). */}
-    <Link href={href} className="inline-block text-ink-soft transition-all duration-200 hover:translate-x-1 hover:text-ink">{label}</Link>
+    <Link href={href} className="inline-block text-ink-soft transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{label}</Link>
   </li>
 );
 
@@ -115,8 +115,8 @@ export function SeoFooter() {
         </Column>
       </div>
       <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
-        <Link href="/countries" className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-ink">{t("foot.allCountries")}</Link>
-        <Link href="/about" className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-ink">{t("foot.about")}</Link>
+        <Link href="/countries" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.allCountries")}</Link>
+        <Link href="/about" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.about")}</Link>
       </div>
     </footer>
   );

@@ -8,6 +8,7 @@ import { countryName, cityPath } from "@/lib/seo/locations";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirQualityDirect } from "@/lib/forecast-server";
 import { ACCENTS } from "@/lib/colors";
+import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { LevelBar } from "@/components/seo/LevelBar";
@@ -29,6 +30,7 @@ const RANK_COLOR = ["#5b6b8c", ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.
 const TYPES = ["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const;
 
 export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+  const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
@@ -108,9 +110,9 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
             <div className="flex shrink-0 items-center gap-3 text-xs text-ink-dim">
               <span className="inline-flex items-center gap-1.5">
                 <Flower2 className="size-4" style={{ color: ACCENTS.good }} aria-hidden="true" />
-                <span className="tnum text-sm font-semibold text-ink">{activeCount}/{TYPES.length}</span>
+                <span className="tnum text-sm font-semibold text-ink">{fmtNum(activeCount, bcp)}/{TYPES.length}</span>
               </span>
-              <span className="tnum">{round(totalGrains)}/m³</span>
+              <span className="tnum">{fmtNum(round(totalGrains), bcp)}/m³</span>
             </div>
           </div>
           {/* Composition bar — each allergen contributes a slice proportional to its risk rank. */}
@@ -136,7 +138,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
               <dd className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span className="size-2 shrink-0 rounded-full" style={{ background: row.color }} aria-hidden="true" />
                 <span className="text-sm font-semibold" style={{ color: row.rank > 0 ? row.color : undefined }}>{row.riskLabel}</span>
-                {row.grains != null && <span className="tnum text-[11px] text-ink-dim">{round(row.grains)}/m³</span>}
+                {row.grains != null && <span className="tnum text-[11px] text-ink-dim">{fmtNum(round(row.grains), bcp)}/m³</span>}
               </dd>
               <LevelBar level={Math.min(3, row.rank) as 0 | 1 | 2 | 3} color={row.color} />
             </div>

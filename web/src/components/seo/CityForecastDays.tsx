@@ -13,7 +13,7 @@ import { useState } from "react";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
-import { tempColor } from "@/lib/units";
+import { tempColor, fmtNum } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 
 // At/above this daily high (°C) the temperature turns red and pulses like a heat alarm —
@@ -63,7 +63,7 @@ export interface DayLabels {
 const round = (n: number) => Math.round(n);
 const avg = (a: number[]) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0);
 
-export function CityForecastDays({ days, labels, kmh }: { days: DayDetail[]; labels: DayLabels; kmh: string }) {
+export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]; labels: DayLabels; kmh: string; tag: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const weekMin = Math.min(...days.map((d) => d.tempMin));
   const weekMax = Math.max(...days.map((d) => d.tempMax));
@@ -89,13 +89,13 @@ export function CityForecastDays({ days, labels, kmh }: { days: DayDetail[]; lab
               <span className="min-w-0 flex-1 truncate text-ink-dim">{d.condLabel}</span>
               <span className="hidden items-center gap-1 tnum text-xs text-ink-dim sm:flex">
                 <Wind className="size-3 shrink-0" aria-hidden="true" />
-                {round(d.windMin)}–{round(d.windMax)} {kmh}
+                {fmtNum(round(d.windMin), tag)}–{fmtNum(round(d.windMax), tag)} {kmh}
               </span>
-              <span className={`tnum w-9 shrink-0 text-right text-xs ${d.precipProb >= 30 ? "text-brand" : "text-ink-dim"}`}>{round(d.precipProb)}%</span>
+              <span className={`tnum w-9 shrink-0 text-right text-xs ${d.precipProb >= 30 ? "text-brand" : "text-ink-dim"}`}>{fmtNum(round(d.precipProb), tag)}%</span>
               <span className="tnum w-16 shrink-0 text-right font-medium sm:w-20">
-                <span className="text-ink">{round(d.tempMin)}°</span>
+                <span className="text-ink">{fmtNum(round(d.tempMin), tag)}°</span>
                 <span className="text-ink-dim"> / </span>
-                <span className={d.tempMax >= HOT_C ? "skycast-alarm" : "text-ink"} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{round(d.tempMax)}°</span>
+                <span className={d.tempMax >= HOT_C ? "skycast-alarm" : "text-ink"} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{fmtNum(round(d.tempMax), tag)}°</span>
               </span>
               <ChevronDown className={`size-4 shrink-0 text-ink-dim transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
             </button>
@@ -109,7 +109,7 @@ export function CityForecastDays({ days, labels, kmh }: { days: DayDetail[]; lab
                   transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
                   className="overflow-hidden"
                 >
-                  <DayPanel d={d} labels={labels} kmh={kmh} weekMin={weekMin} span={span} left={left} width={width} />
+                  <DayPanel d={d} labels={labels} kmh={kmh} tag={tag} weekMin={weekMin} span={span} left={left} width={width} />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -120,7 +120,7 @@ export function CityForecastDays({ days, labels, kmh }: { days: DayDetail[]; lab
   );
 }
 
-function DayPanel({ d, labels, kmh, left, width }: { d: DayDetail; labels: DayLabels; kmh: string; weekMin: number; span: number; left: number; width: number }) {
+function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: DayLabels; kmh: string; tag: string; weekMin: number; span: number; left: number; width: number }) {
   const h = d.hours;
   const feelsLo = h && h.feels.length ? round(Math.min(...h.feels)) : null;
   const feelsHi = h && h.feels.length ? round(Math.max(...h.feels)) : null;
@@ -131,14 +131,14 @@ function DayPanel({ d, labels, kmh, left, width }: { d: DayDetail; labels: DayLa
     <div className="inset-surface mb-2 mt-1 rounded-2xl p-4">
       {/* Day temperature span, positioned within the 16-day min/max scale. */}
       <div className="flex items-center gap-2.5">
-        <span className="tnum w-9 text-end text-xs text-ink-dim">{round(d.tempMin)}°</span>
+        <span className="tnum w-9 text-end text-xs text-ink-dim">{fmtNum(round(d.tempMin), tag)}°</span>
         <div className="relative h-2 flex-1 rounded-full bg-white/[0.06]">
           <div
             className="absolute h-full rounded-full"
             style={{ left: `${left}%`, width: `${width}%`, background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})` }}
           />
         </div>
-        <span className={`tnum w-9 text-xs font-medium ${d.tempMax >= HOT_C ? "skycast-alarm" : "text-ink"}`} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{round(d.tempMax)}°</span>
+        <span className={`tnum w-9 text-xs font-medium ${d.tempMax >= HOT_C ? "skycast-alarm" : "text-ink"}`} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{fmtNum(round(d.tempMax), tag)}°</span>
       </div>
 
       {/* Intraday curves — only when the hourly window reaches this day. */}
@@ -150,8 +150,8 @@ function DayPanel({ d, labels, kmh, left, width }: { d: DayDetail; labels: DayLa
               overlaySeries={{ values: h.feels, color: "rgba(255,255,255,0.28)" }}
               height={56}
               fill
-              ariaLabel={`${d.dayLabel}: ${round(d.tempMin)}–${round(d.tempMax)}°`}
-              tip={(i) => ({ label: h.labels[i], value: `${round(h.temps[i])}°`, sub: `${labels.feelsLike} ${round(h.feels[i])}°`, accent: tempColor(h.temps[i]) })}
+              ariaLabel={`${d.dayLabel}: ${fmtNum(round(d.tempMin), tag)}–${fmtNum(round(d.tempMax), tag)}°`}
+              tip={(i) => ({ label: h.labels[i], value: `${fmtNum(round(h.temps[i]), tag)}°`, sub: `${labels.feelsLike} ${fmtNum(round(h.feels[i]), tag)}°`, accent: tempColor(h.temps[i]) })}
             />
           </div>
           {h.precipProb.some((p) => p > 0) && (
@@ -163,8 +163,8 @@ function DayPanel({ d, labels, kmh, left, width }: { d: DayDetail; labels: DayLa
                   max={100}
                   height={28}
                   color="var(--brand)"
-                  ariaLabel={`${round(d.precipProb)}%`}
-                  tip={(i) => ({ label: h.labels[i], value: `${round(h.precipProb[i])}%`, accent: "var(--brand)" })}
+                  ariaLabel={`${fmtNum(round(d.precipProb), tag)}%`}
+                  tip={(i) => ({ label: h.labels[i], value: `${fmtNum(round(h.precipProb[i]), tag)}%`, accent: "var(--brand)" })}
                 />
               </div>
             </div>
@@ -175,13 +175,13 @@ function DayPanel({ d, labels, kmh, left, width }: { d: DayDetail; labels: DayLa
       {/* Full stat grid — every detail the daily payload (and hourly, where present) carries. */}
       <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-xs sm:grid-cols-3">
         {feelsLo !== null && feelsHi !== null && (
-          <Stat icon={SunMedium} value={feelsLo === feelsHi ? `${feelsLo}°` : `${feelsLo}–${feelsHi}°`} caption={labels.feelsLike} />
+          <Stat icon={SunMedium} value={feelsLo === feelsHi ? `${fmtNum(feelsLo, tag)}°` : `${fmtNum(feelsLo, tag)}–${fmtNum(feelsHi, tag)}°`} caption={labels.feelsLike} />
         )}
-        <Stat icon={Droplets} value={`${d.precipSum.toFixed(1)} mm`} caption={`${round(d.precipProb)}%`} />
-        <Stat icon={Wind} value={`${round(d.windMin)}–${round(d.windMax)} ${kmh}`} caption={labels.wind} />
-        <Stat icon={SunMedium} value={`${round(d.uvMax)}`} caption={labels.uv} />
-        {humAvg !== null && <Stat icon={Droplet} value={`${humAvg}%`} caption={labels.humidity} />}
-        {cloudAvg !== null && <Stat icon={Cloud} value={`${cloudAvg}%`} caption={labels.cloud} />}
+        <Stat icon={Droplets} value={`${fmtNum(d.precipSum, tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mm`} caption={`${fmtNum(round(d.precipProb), tag)}%`} />
+        <Stat icon={Wind} value={`${fmtNum(round(d.windMin), tag)}–${fmtNum(round(d.windMax), tag)} ${kmh}`} caption={labels.wind} />
+        <Stat icon={SunMedium} value={`${fmtNum(round(d.uvMax), tag)}`} caption={labels.uv} />
+        {humAvg !== null && <Stat icon={Droplet} value={`${fmtNum(humAvg, tag)}%`} caption={labels.humidity} />}
+        {cloudAvg !== null && <Stat icon={Cloud} value={`${fmtNum(cloudAvg, tag)}%`} caption={labels.cloud} />}
         <Stat icon={Sunrise} value={d.sunrise} caption={labels.sunrise} />
         <Stat icon={Sunset} value={d.sunset} caption={labels.sunset} />
         <Stat icon={Clock} value={d.daylight} caption={labels.daylight} />

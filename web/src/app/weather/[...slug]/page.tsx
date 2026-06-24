@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveCityLoose, resolveRegion, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
 import { SITE_URL } from "@/lib/site";
-import { seoDict, pathHreflang } from "@/lib/seo/i18n-seo";
+import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { isForecastVariant, type ForecastVariant } from "@/lib/seo/forecast-variant";
 import { seoRobots } from "@/lib/seo/robots";
 import { CityWeather } from "@/components/seo/CityWeather";
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description,
         robots: seoRobots(r.city.pop, 1),
         alternates: { canonical },
-        openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
+        openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
         twitter: { card: "summary_large_image", title, description },
       };
     }
@@ -78,7 +78,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       robots: seoRobots(r.city.pop, 1),
       alternates: { canonical, languages: pathHreflang(basePath, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
+      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
   }
@@ -94,7 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       alternates: { canonical, languages: pathHreflang(regPath, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
+      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
   }

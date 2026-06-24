@@ -8,7 +8,7 @@ import { countryName, countrySlug, cityPath, citySlug, nearbyCities, topWorldCit
 import { getForecastDirect, getAirQualityDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { compass, aqiBand, fmtZoned } from "@/lib/units";
+import { compass, aqiBand, fmtZoned, fmtNum } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
@@ -172,14 +172,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Each fact carries its metric + raw value so the card can colour-code the value
   // by interval (low / normal / high / very high) via fact-levels.
   const facts: Array<{ label: string; value: string; metric?: FactMetric; raw?: number }> = [
-    { label: t.facts.temperature, value: `${round(c.temperature)}°C`, metric: "temp", raw: c.temperature },
-    { label: t.facts.feelsLike, value: `${round(c.apparentTemperature)}°C`, metric: "temp", raw: c.apparentTemperature },
-    { label: t.facts.humidity, value: `${round(c.humidity)}%`, metric: "humidity", raw: c.humidity },
-    { label: t.facts.pressure, value: `${round(c.pressure)} hPa`, metric: "pressure", raw: c.pressure },
-    { label: t.facts.wind, value: `${round(c.windSpeed)} ${kmh} ${compass(c.windDirection)}`, metric: "wind", raw: c.windSpeed },
-    { label: t.facts.cloud, value: `${round(c.cloudCover)}%`, metric: "cloud", raw: c.cloudCover },
-    { label: t.facts.uv, value: `${round(c.uvIndex)}`, metric: "uv", raw: c.uvIndex },
-    { label: t.facts.visibility, value: c.visibility > 0 ? `${round(c.visibility / 1000)} km` : "—", ...(c.visibility > 0 ? { metric: "visibility" as const, raw: c.visibility / 1000 } : {}) },
+    { label: t.facts.temperature, value: `${fmtNum(round(c.temperature), bcp)}°C`, metric: "temp", raw: c.temperature },
+    { label: t.facts.feelsLike, value: `${fmtNum(round(c.apparentTemperature), bcp)}°C`, metric: "temp", raw: c.apparentTemperature },
+    { label: t.facts.humidity, value: `${fmtNum(round(c.humidity), bcp)}%`, metric: "humidity", raw: c.humidity },
+    { label: t.facts.pressure, value: `${fmtNum(round(c.pressure), bcp)} hPa`, metric: "pressure", raw: c.pressure },
+    { label: t.facts.wind, value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh} ${compass(c.windDirection)}`, metric: "wind", raw: c.windSpeed },
+    { label: t.facts.cloud, value: `${fmtNum(round(c.cloudCover), bcp)}%`, metric: "cloud", raw: c.cloudCover },
+    { label: t.facts.uv, value: `${fmtNum(round(c.uvIndex), bcp)}`, metric: "uv", raw: c.uvIndex },
+    { label: t.facts.visibility, value: c.visibility > 0 ? `${fmtNum(round(c.visibility / 1000), bcp)} km` : "—", ...(c.visibility > 0 ? { metric: "visibility" as const, raw: c.visibility / 1000 } : {}) },
   ];
   // Airport / airfield places get the ambient flying-aircraft hero animation.
   const isAirport = /flughafen|airport|a[ée]roport|aeropuerto|aeroporto|luchthaven|lufthavn|flygplats|airfield/i.test(city.name);
@@ -439,7 +439,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
       <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
         <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
-        <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} />
+        <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} tag={bcp} />
       </section>
 
       {/* "Best weather today" — worldwide, Europe and near this city (one combined briefs

@@ -4,7 +4,7 @@ import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
 import { seoRobots } from "@/lib/seo/robots";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { pathHreflang } from "@/lib/seo/i18n-seo";
+import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { AirQuality } from "@/components/seo/AirQuality";
 
 export const revalidate = 1800;
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
+    openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
 }

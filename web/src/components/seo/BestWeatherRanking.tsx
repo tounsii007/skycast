@@ -122,9 +122,9 @@ export function BestWeatherRanking({
                     <span className="inline-flex items-center gap-0.5"><Droplet className="size-2.5" aria-hidden="true" />{round(r.precip)}%</span>
                   </div>
                 </div>
-                <span className="w-12 shrink-0 text-right text-sm font-semibold tnum" style={{ color: col }}>
+                <span className="w-12 shrink-0 text-end text-sm font-semibold tnum" style={{ color: col }}>
                   {r.score}
-                  <span className="ml-0.5 text-[10px] font-normal text-ink-dim">/100</span>
+                  <span className="ms-0.5 text-[10px] font-normal text-ink-dim">/100</span>
                 </span>
               </Link>
             </li>
