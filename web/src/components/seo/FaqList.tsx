@@ -22,7 +22,7 @@ export function FaqList({ faqs, lang = "en" }: { faqs: Array<{ q: string; a: str
       <h2 className="text-sm font-semibold text-ink">{heading}</h2>
       <div className="mt-2 divide-y divide-white/5">
         {faqs.map((f, i) => (
-          <details key={i} className="group py-2.5">
+          <details key={i} className="faq-item group py-2.5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
               <span>{f.q}</span>
               <span className="shrink-0 text-ink-dim transition group-open:rotate-180" aria-hidden="true">⌄</span>

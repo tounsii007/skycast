@@ -223,6 +223,13 @@ body {
 .animate-float { animation: float-y 6s ease-in-out infinite; }
 .animate-spin-slow { animation: spin-slow 60s linear infinite; }
 .animate-rise { animation: rise 0.5s ease both; }
+/* FAQ answer reveal — native <details> opens instantly; fade the answer in on open.
+   Scoped to .faq-item so it never touches other <details> on the site. */
+@keyframes faq-reveal {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.faq-item[open] > p { animation: faq-reveal 0.26s ease both; }
 .animate-glow-drift { animation: pro-glow-drift 9s ease-in-out infinite; }
 
 /* Gentle, low-amplitude icon animations for the travel category pills — kept
