@@ -117,7 +117,7 @@ export default async function OutdoorPage({ params }: Props) {
         <span className="text-ink-soft">Outdoor</span>
       </nav>
 
-      <header>
+      <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Outdoor Weather Score for {city.name}, {country}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
       </header>
@@ -127,8 +127,8 @@ export default async function OutdoorPage({ params }: Props) {
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather forecast</Link>
-          <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Air quality</Link>
+          <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">Weather forecast</Link>
+          <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">Air quality</Link>
         </div>
       </section>
 
