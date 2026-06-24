@@ -322,6 +322,20 @@ export function topWorldCities(n: number): City[] {
   return topWorld.slice(0, n);
 }
 
+/** European country codes (geographic Europe incl. nearby transcontinental states) —
+ *  used to carve a Europe pool out of the populous-world list for the city page's
+ *  "best weather in Europe today" ranking. */
+const EUROPE_CC = new Set([
+  "DE", "FR", "IT", "ES", "GB", "PL", "RO", "NL", "BE", "CZ", "GR", "PT", "SE", "HU", "AT",
+  "CH", "BG", "DK", "FI", "SK", "NO", "IE", "HR", "RS", "LT", "SI", "LV", "EE", "IS", "LU",
+  "MT", "CY", "UA", "BA", "AL", "MK", "ME", "MD", "BY", "RU", "TR", "XK",
+]);
+
+/** The top-N most populous European cities, scored for the city-page Europe ranking. */
+export function topEuropeCities(n: number): City[] {
+  return topWorldCities(200).filter((c) => EUROPE_CC.has(c.countryCode)).slice(0, n);
+}
+
 /** The top-N most populous cities of a country (for the country hub page). */
 export function topCitiesOf(countryCode: string, n: number): City[] {
   const byPop = WORLD_CITIES.filter((c) => c.countryCode === countryCode).sort((a, b) => b.pop - a.pop);

@@ -4,8 +4,9 @@
 // directly (ISR) and renders localized SEO content + an embedded interactive chart.
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
-import { countryName, countrySlug, cityPath, citySlug, nearbyCities } from "@/lib/seo/locations";
-import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
+import { countryName, countrySlug, cityPath, citySlug, nearbyCities, topWorldCities, topEuropeCities } from "@/lib/seo/locations";
+import { getForecastDirect, getAirQualityDirect, getBriefsDirect } from "@/lib/forecast-server";
+import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { compass, aqiBand, fmtZoned, clockMinutes } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
@@ -32,12 +33,24 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // structured-data URLs match the page's own canonical (en pages use "").
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
 
-  const [fcRes, airRes] = await Promise.allSettled([
+  // "Best weather today" pools — worldwide, Europe and nearby. Their conditions come from a
+  // SINGLE combined briefs batch (one upstream call, not three) fetched in parallel with the
+  // main forecast, so the extra cost is light + 429-safe (getBriefsDirect falls back to met.no).
+  const bwWorld = topWorldCities(10);
+  const bwEurope = topEuropeCities(10);
+  const bwPool = [...bwWorld, ...bwEurope, ...near];
+
+  const [fcRes, airRes, bwRes] = await Promise.allSettled([
     getForecastDirect(city.lat, city.lon),
     getAirQualityDirect(city.lat, city.lon),
+    getBriefsDirect(bwPool.map((c) => ({ lat: c.lat, lon: c.lon }))),
   ]);
   const fc = fcRes.status === "fulfilled" ? fcRes.value : null;
   const air = airRes.status === "fulfilled" ? airRes.value : null;
+  const bwBriefs = bwRes.status === "fulfilled" ? bwRes.value : [];
+  const bwWorldBriefs = bwBriefs.slice(0, bwWorld.length);
+  const bwEuropeBriefs = bwBriefs.slice(bwWorld.length, bwWorld.length + bwEurope.length);
+  const bwNearBriefs = bwBriefs.slice(bwWorld.length + bwEurope.length);
 
   if (!fc) {
     return (
@@ -367,6 +380,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
         <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} />
       </section>
+
+      {/* "Best weather today" — worldwide, Europe and near this city (one combined briefs
+          batch, ranked by weatherScore). Each section self-hides if its briefs are empty. */}
+      <div className="grid gap-4 lg:grid-cols-3">
+        <BestWeatherRanking cities={bwWorld} briefs={bwWorldBriefs} lang={lang} pool="world" />
+        <BestWeatherRanking cities={bwEurope} briefs={bwEuropeBriefs} lang={lang} pool="europe" />
+        <BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />
+      </div>
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{t.moreFor(city.name)}</h2>
