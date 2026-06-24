@@ -86,6 +86,10 @@ class HomeScreen extends ConsumerWidget {
                           const SizedBox(height: 14),
                           AqiUvRow(forecast: f, air: air),
                           const SizedBox(height: 14),
+                          if (air != null && air.pollen.values.any((v) => v.isFinite && v > 0)) ...[
+                            PollenMiniCard(air: air),
+                            const SizedBox(height: 14),
+                          ],
                           MetricTiles(forecast: f, units: units),
                           const SizedBox(height: 14),
                           SunriseCard(forecast: f),

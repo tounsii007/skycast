@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0
+- Home overview now shows a compact **Pollen** glance card (dominant allergen +
+  severity) when pollen is present, tapping through to the dedicated Pollen view
+  — so the new view is discoverable from the dashboard, not just the menu. Reuses
+  the already-fetched air-quality data; no new strings.
+
 ## 1.10.2
 - Test coverage: widget smoke tests for the new Pollen and Countries screens
   (render with fixture providers, assert no exceptions) so regressions in either

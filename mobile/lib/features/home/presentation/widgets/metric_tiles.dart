@@ -8,7 +8,9 @@ import '../../../../core/utils/fact_levels.dart';
 import '../../../../core/utils/units.dart';
 import '../../../../core/widgets/arc_gauge.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../air_quality/domain/pollen.dart';
 import '../../../air_quality/presentation/air_quality_screen.dart';
+import '../../../air_quality/presentation/pollen_screen.dart';
 import '../../../weather/domain/entities/weather_entities.dart';
 
 class AqiUvRow extends StatelessWidget {
@@ -56,6 +58,48 @@ class AqiUvRow extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Compact pollen glance on the home overview — dominant allergen + severity,
+/// tapping through to the dedicated Pollen view. Shown only when there is pollen.
+class PollenMiniCard extends StatelessWidget {
+  final AirQuality air;
+  const PollenMiniCard({super.key, required this.air});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final dom = dominantAllergen(air.pollen);
+    if (dom == null) return const SizedBox.shrink();
+    final overall = overallLevel(air.pollen);
+    final color = pollenColors[overall];
+    final name = allergenNames[dom.key] ?? dom.key;
+    final band = l.t(pollenLevelKeys[overall]);
+    return GlassCard(
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PollenScreen())),
+      semanticLabel: '${l.t('sec.pollen')} $band',
+      child: Row(children: [
+        Container(
+          width: 40, height: 40,
+          decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(12)),
+          child: Icon(Icons.local_florist_rounded, color: color, size: 22),
+        ),
+        const SizedBox(width: 12),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(l.t('sec.pollen'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.ink)),
+          Text('$name · ${dom.value.round()} grains/m³', maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
+        ])),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(99)),
+          child: Text(band, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: color)),
+        ),
+        Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+            size: 20, color: AppColors.inkDim),
+      ]),
     );
   }
 }
