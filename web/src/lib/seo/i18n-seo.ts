@@ -4,7 +4,7 @@
 // curated set of major languages we can render to a native quality; English is
 // the x-default served at the un-prefixed /weather/... route.
 
-export const SEO_LANGS = ["de", "es", "fr", "it", "pt", "nl"] as const;
+export const SEO_LANGS = ["de", "es", "fr", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg", "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa"] as const;
 export type SeoLang = (typeof SEO_LANGS)[number];
 export type PageLang = "en" | SeoLang;
 
@@ -21,6 +21,29 @@ export const BCP47: Record<PageLang, string> = {
   it: "it-IT",
   pt: "pt-PT",
   nl: "nl-NL",
+  pl: "pl-PL",
+  ru: "ru-RU",
+  uk: "uk-UA",
+  ro: "ro-RO",
+  el: "el-GR",
+  sk: "sk-SK",
+  sv: "sv-SE",
+  fi: "fi-FI",
+  nb: "nb-NO",
+  bg: "bg-BG",
+  hr: "hr-HR",
+  lv: "lv-LV",
+  et: "et-EE",
+  ca: "ca-ES",
+  is: "is-IS",
+  tr: "tr-TR",
+  ar: "ar-SA",
+  cs: "cs-CZ",
+  hu: "hu-HU",
+  da: "da-DK",
+  sl: "sl-SI",
+  lt: "lt-LT",
+  fa: "fa-IR",
 };
 
 // OpenGraph's og:locale spec uses the UNDERSCORE form (language_TERRITORY), NOT the
@@ -33,6 +56,29 @@ export const OG_LOCALE: Record<PageLang, string> = {
   it: "it_IT",
   pt: "pt_PT",
   nl: "nl_NL",
+  pl: "pl_PL",
+  ru: "ru_RU",
+  uk: "uk_UA",
+  ro: "ro_RO",
+  el: "el_GR",
+  sk: "sk_SK",
+  sv: "sv_SE",
+  fi: "fi_FI",
+  nb: "nb_NO",
+  bg: "bg_BG",
+  hr: "hr_HR",
+  lv: "lv_LV",
+  et: "et_EE",
+  ca: "ca_ES",
+  is: "is_IS",
+  tr: "tr_TR",
+  ar: "ar_SA",
+  cs: "cs_CZ",
+  hu: "hu_HU",
+  da: "da_DK",
+  sl: "sl_SI",
+  lt: "lt_LT",
+  fa: "fa_IR",
 };
 
 export interface SummaryParts {
@@ -327,6 +373,789 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRain: (c) => `Gaat het vandaag regenen in ${c}?`,
     faqTempA: (c, t, cond, f) => `In ${c} is het nu ${t} °C — ${cond}${f != null ? `, gevoelstemperatuur ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Vandaag is er ${p} % kans op regen in ${c}, dus een paraplu is aan te raden.` : `Regen is vandaag onwaarschijnlijk in ${c} — de kans op neerslag is slechts ${p} %, dus het blijft waarschijnlijk droog.`),
+  },
+  pl: {
+    home: "Strona główna",
+    freshness: "Prognoza na żywo, aktualizowana na bieżąco. Dane: Open-Meteo & MET Norway.",
+    feelsLike: "Temperatura odczuwalna",
+    next24h: (c) => `Najbliższe 24 godziny w ${c}`,
+    peakRain: (p) => `Najwyższa szansa na deszcz w ciągu najbliższych 24 h: ${p}%.`,
+    hourlyAria: (c) => `Godzinowa prognoza temperatury dla ${c}`,
+    airPollen: "Jakość powietrza i pyłki",
+    forecast16: "Prognoza 16-dniowa",
+    nearbyCities: "Pobliskie miasta",
+    moreFor: (c) => `Więcej dla ${c}`,
+    airQuality: "Jakość powietrza",
+    pollenForecast: "Prognoza pyłkowa",
+    bestWeatherIn: (c) => `Najlepsza pogoda w ${c}`,
+    details: "Szczegóły →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Pogoda w ${c}, ${co}`,
+    metaTitle: (c) => `Pogoda ${c} — dziś, godzinowo i prognoza 16-dniowa`,
+    metaDesc: (c, co) =>
+      `Pogoda na żywo dla ${c}, ${co}: aktualna temperatura, temperatura odczuwalna, wilgotność, wiatr, prognoza godzinowa i 16-dniowa, jakość powietrza, pyłki i UV.`,
+    facts: { temperature: "Temperatura", feelsLike: "Temperatura odczuwalna", humidity: "Wilgotność", pressure: "Ciśnienie", wind: "Wiatr", cloud: "Zachmurzenie", uv: "Indeks UV", visibility: "Widoczność" },
+    summary: (p) =>
+      `Aktualna pogoda w ${p.city}, ${p.country}: ${r(p.temp)}°C i ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, odczuwalna ${r(p.feels)}°C` : "") +
+      `. Wilgotność ${r(p.humidity)}%, wiatr ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Dzisiejszy zakres to ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  z ${r(p.precipProb)}% szansą na opady.` : `, przy niewielkich spodziewanych opadach.`)
+        : ""),
+    faqWeatherToday: (c) => `Jaka jest dziś pogoda w ${c}?`,
+    faqTempNow: (c) => `Jaka jest teraz temperatura w ${c}?`,
+    faqRain: (c) => `Czy będzie dziś padać w ${c}?`,
+    faqTempA: (c, t, cond, f) => `Obecnie w ${c} jest ${t}°C — ${cond}${f != null ? `, a temperatura odczuwalna wynosi ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Dziś w ${c} jest ${p}% szansy na deszcz, więc warto mieć pod ręką parasol.` : `Deszcz w ${c} jest dziś mało prawdopodobny — szansa na opady wynosi tylko ${p}%, więc powinno być sucho.`),
+  },
+  ru: {
+    home: "Главная",
+    freshness: "Прогноз в реальном времени, обновляется непрерывно. Данные: Open-Meteo & MET Norway.",
+    feelsLike: "Ощущается как",
+    next24h: (c) => `Ближайшие 24 часа в городе ${c}`,
+    peakRain: (p) => `Максимальная вероятность дождя в ближайшие 24 ч: ${p}%.`,
+    hourlyAria: (c) => `Почасовой прогноз температуры для города ${c}`,
+    airPollen: "Качество воздуха и пыльца",
+    forecast16: "Прогноз на 16 дней",
+    nearbyCities: "Города поблизости",
+    moreFor: (c) => `Подробнее о городе ${c}`,
+    airQuality: "Качество воздуха",
+    pollenForecast: "Прогноз пыльцы",
+    bestWeatherIn: (c) => `Лучшая погода в городе ${c}`,
+    details: "Подробнее →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Погода в городе ${c}, ${co}`,
+    metaTitle: (c) => `Погода в городе ${c} — сегодня, почасовой прогноз и прогноз на 16 дней`,
+    metaDesc: (c, co) =>
+      `Погода в реальном времени для города ${c}, ${co}: текущая температура, ощущаемая температура, влажность, ветер, почасовой прогноз и прогноз на 16 дней, качество воздуха, пыльца и УФ-индекс.`,
+    facts: { temperature: "Температура", feelsLike: "Ощущается как", humidity: "Влажность", pressure: "Давление", wind: "Ветер", cloud: "Облачность", uv: "УФ-индекс", visibility: "Видимость" },
+    summary: (p) =>
+      `Текущая погода в городе ${p.city}, ${p.country}: ${r(p.temp)}°C, ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, ощущается как ${r(p.feels)}°C` : "") +
+      `. Влажность ${r(p.humidity)}%, ветер ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Сегодня диапазон ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  с вероятностью осадков ${r(p.precipProb)}%.` : `, осадков почти не ожидается.`)
+        : ""),
+    faqWeatherToday: (c) => `Какая погода сегодня в городе ${c}?`,
+    faqTempNow: (c) => `Какая сейчас температура в городе ${c}?`,
+    faqRain: (c) => `Будет ли сегодня дождь в городе ${c}?`,
+    faqTempA: (c, t, cond, f) => `Сейчас в городе ${c} ${t}°C — ${cond}${f != null ? `, ощущается как ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Сегодня в городе ${c} вероятность дождя составляет ${p}%, поэтому стоит держать зонт под рукой.` : `Сегодня в городе ${c} дождь маловероятен — вероятность осадков всего ${p}%, так что должно остаться сухо.`),
+  },
+  uk: {
+    home: "Головна",
+    freshness: "Прогноз у реальному часі, оновлюється безперервно. Дані: Open-Meteo & MET Norway.",
+    feelsLike: "Відчувається як",
+    next24h: (c) => `Наступні 24 години в місті ${c}`,
+    peakRain: (p) => `Найбільша ймовірність дощу в найближчі 24 год: ${p}%.`,
+    hourlyAria: (c) => `Погодинний прогноз температури для міста ${c}`,
+    airPollen: "Якість повітря та пилок",
+    forecast16: "Прогноз на 16 днів",
+    nearbyCities: "Міста поблизу",
+    moreFor: (c) => `Більше про місто ${c}`,
+    airQuality: "Якість повітря",
+    pollenForecast: "Прогноз пилку",
+    bestWeatherIn: (c) => `Найкраща погода в місті ${c}`,
+    details: "Докладніше →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Погода в місті ${c}, ${co}`,
+    metaTitle: (c) => `Погода ${c} — сьогодні, погодинний і 16-денний прогноз`,
+    metaDesc: (c, co) =>
+      `Погода в реальному часі для міста ${c}, ${co}: поточна температура, відчуття, вологість, вітер, погодинний і 16-денний прогноз, якість повітря, пилок та УФ.`,
+    facts: { temperature: "Температура", feelsLike: "Відчувається як", humidity: "Вологість", pressure: "Тиск", wind: "Вітер", cloud: "Хмарність", uv: "УФ-індекс", visibility: "Видимість" },
+    summary: (p) =>
+      `Поточна погода в місті ${p.city}, ${p.country}: ${r(p.temp)}°C, ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, відчувається як ${r(p.feels)}°C` : "") +
+      `. Вологість ${r(p.humidity)}%, вітер ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Сьогоднішній діапазон ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  з ймовірністю опадів ${r(p.precipProb)}%.` : `, опадів майже не очікується.`)
+        : ""),
+    faqWeatherToday: (c) => `Яка погода в місті ${c} сьогодні?`,
+    faqTempNow: (c) => `Яка зараз температура в місті ${c}?`,
+    faqRain: (c) => `Чи буде сьогодні дощ у місті ${c}?`,
+    faqTempA: (c, t, cond, f) => `Зараз у місті ${c} ${t}°C — ${cond}${f != null ? `, відчувається як ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Сьогодні ймовірність дощу в місті ${c} становить ${p}%, тож варто мати парасольку напоготові.` : `Дощ сьогодні в місті ${c} малоймовірний — ймовірність опадів лише ${p}%, тож має залишатися сухо.`),
+  },
+  ro: {
+    home: "Acasă",
+    freshness: "Prognoză în timp real, actualizată continuu. Date: Open-Meteo & MET Norway.",
+    feelsLike: "Temperatură resimțită",
+    next24h: (c) => `Următoarele 24 de ore în ${c}`,
+    peakRain: (p) => `Probabilitatea maximă de ploaie în următoarele 24 h: ${p}%.`,
+    hourlyAria: (c) => `Prognoza orară a temperaturii pentru ${c}`,
+    airPollen: "Calitatea aerului și polenul",
+    forecast16: "Prognoză pe 16 zile",
+    nearbyCities: "Orașe din apropiere",
+    moreFor: (c) => `Mai multe pentru ${c}`,
+    airQuality: "Calitatea aerului",
+    pollenForecast: "Prognoza polenului",
+    bestWeatherIn: (c) => `Cea mai bună vreme în ${c}`,
+    details: "Detalii →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Vremea în ${c}, ${co}`,
+    metaTitle: (c) => `Vremea în ${c} — astăzi, prognoză orară și pe 16 zile`,
+    metaDesc: (c, co) =>
+      `Vremea în timp real pentru ${c}, ${co}: temperatura actuală, temperatura resimțită, umiditatea, vântul, prognoza orară și pe 16 zile, calitatea aerului, polenul și UV.`,
+    facts: { temperature: "Temperatură", feelsLike: "Temperatură resimțită", humidity: "Umiditate", pressure: "Presiune", wind: "Vânt", cloud: "Nebulozitate", uv: "Indice UV", visibility: "Vizibilitate" },
+    summary: (p) =>
+      `Vremea actuală în ${p.city}, ${p.country}: ${r(p.temp)}°C și ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, se resimt ${r(p.feels)}°C` : "") +
+      `. Umiditate ${r(p.humidity)}%, vânt ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Intervalul de astăzi este ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  cu o probabilitate de precipitații de ${r(p.precipProb)}%.` : `, fără precipitații semnificative așteptate.`)
+        : ""),
+    faqWeatherToday: (c) => `Cum este vremea în ${c} astăzi?`,
+    faqTempNow: (c) => `Cât este temperatura în ${c} chiar acum?`,
+    faqRain: (c) => `Va ploua în ${c} astăzi?`,
+    faqTempA: (c, t, cond, f) => `În acest moment sunt ${t}°C în ${c} — ${cond}${f != null ? `, iar temperatura resimțită este de ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Există o probabilitate de ${p}% de ploaie în ${c} astăzi, așa că merită să ai o umbrelă la îndemână.` : `Ploaia este puțin probabilă în ${c} astăzi — probabilitatea de precipitații este de doar ${p}%, așa că ar trebui să rămână uscat.`),
+  },
+  el: {
+    home: "Αρχική",
+    freshness: "Ζωντανή πρόγνωση, ενημερώνεται διαρκώς. Δεδομένα: Open-Meteo & MET Norway.",
+    feelsLike: "Αίσθηση",
+    next24h: (c) => `Επόμενες 24 ώρες σε ${c}`,
+    peakRain: (p) => `Μέγιστη πιθανότητα βροχής τις επόμενες 24 ώρες: ${p}%.`,
+    hourlyAria: (c) => `Ωριαία πρόγνωση θερμοκρασίας για ${c}`,
+    airPollen: "Ποιότητα αέρα & γύρη",
+    forecast16: "Πρόγνωση 16 ημερών",
+    nearbyCities: "Κοντινές πόλεις",
+    moreFor: (c) => `Περισσότερα για ${c}`,
+    airQuality: "Ποιότητα αέρα",
+    pollenForecast: "Πρόγνωση γύρης",
+    bestWeatherIn: (c) => `Καλύτερος καιρός σε ${c}`,
+    details: "Λεπτομέρειες →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Καιρός σε ${c}, ${co}`,
+    metaTitle: (c) => `Καιρός ${c} — Σήμερα, ωριαία & πρόγνωση 16 ημερών`,
+    metaDesc: (c, co) =>
+      `Ζωντανός καιρός για ${c}, ${co}: τρέχουσα θερμοκρασία, αίσθηση, υγρασία, άνεμος, η ωριαία πρόγνωση και η πρόγνωση 16 ημερών, ποιότητα αέρα, γύρη και UV.`,
+    facts: { temperature: "Θερμοκρασία", feelsLike: "Αίσθηση", humidity: "Υγρασία", pressure: "Πίεση", wind: "Άνεμος", cloud: "Νέφωση", uv: "Δείκτης UV", visibility: "Ορατότητα" },
+    summary: (p) =>
+      `Τρέχων καιρός σε ${p.city}, ${p.country}: ${r(p.temp)}°C και ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, με αίσθηση ${r(p.feels)}°C` : "") +
+      `. Υγρασία ${r(p.humidity)}%, άνεμος ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Το σημερινό εύρος είναι ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  με ${r(p.precipProb)}% πιθανότητα κατακρημνισμάτων.` : `, με ελάχιστα κατακρημνίσματα να αναμένονται.`)
+        : ""),
+    faqWeatherToday: (c) => `Πώς είναι ο καιρός σε ${c} σήμερα;`,
+    faqTempNow: (c) => `Ποια είναι η θερμοκρασία σε ${c} αυτή τη στιγμή;`,
+    faqRain: (c) => `Θα βρέξει σε ${c} σήμερα;`,
+    faqTempA: (c, t, cond, f) => `Αυτή τη στιγμή είναι ${t}°C σε ${c} — ${cond}${f != null ? `, και η αίσθηση είναι ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Υπάρχει ${p}% πιθανότητα βροχής σε ${c} σήμερα, οπότε αξίζει να έχετε μια ομπρέλα πρόχειρη.` : `Η βροχή είναι απίθανη σε ${c} σήμερα — η πιθανότητα κατακρημνισμάτων είναι μόλις ${p}%, οπότε θα πρέπει να παραμείνει στεγνά.`),
+  },
+  sk: {
+    home: "Domov",
+    freshness: "Živá predpoveď, priebežne aktualizovaná. Údaje: Open-Meteo & MET Norway.",
+    feelsLike: "Pocitová teplota",
+    next24h: (c) => `Najbližších 24 hodín v meste ${c}`,
+    peakRain: (p) => `Najvyššia pravdepodobnosť dažďa v najbližších 24 h: ${p}%.`,
+    hourlyAria: (c) => `Hodinová predpoveď teploty pre mesto ${c}`,
+    airPollen: "Kvalita ovzdušia a peľ",
+    forecast16: "16-dňová predpoveď",
+    nearbyCities: "Mestá v okolí",
+    moreFor: (c) => `Viac o meste ${c}`,
+    airQuality: "Kvalita ovzdušia",
+    pollenForecast: "Peľová predpoveď",
+    bestWeatherIn: (c) => `Najlepšie počasie v meste ${c}`,
+    details: "Podrobnosti →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Počasie v meste ${c}, ${co}`,
+    metaTitle: (c) => `Počasie ${c} — dnes, hodinová a 16-dňová predpoveď`,
+    metaDesc: (c, co) =>
+      `Živé počasie pre mesto ${c}, ${co}: aktuálna teplota, pocitová teplota, vlhkosť, vietor, hodinová a 16-dňová predpoveď, kvalita ovzdušia, peľ a UV.`,
+    facts: { temperature: "Teplota", feelsLike: "Pocitová teplota", humidity: "Vlhkosť", pressure: "Tlak", wind: "Vietor", cloud: "Oblačnosť", uv: "UV index", visibility: "Viditeľnosť" },
+    summary: (p) =>
+      `Aktuálne počasie v meste ${p.city}, ${p.country}: ${r(p.temp)}°C a ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, pocitovo ${r(p.feels)}°C` : "") +
+      `. Vlhkosť ${r(p.humidity)}%, vietor ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Dnešné rozpätie je ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  s ${r(p.precipProb)}% pravdepodobnosťou zrážok.` : `, pričom sa očakáva málo zrážok.`)
+        : ""),
+    faqWeatherToday: (c) => `Aké je dnes počasie v meste ${c}?`,
+    faqTempNow: (c) => `Aká je teraz teplota v meste ${c}?`,
+    faqRain: (c) => `Bude dnes v meste ${c} pršať?`,
+    faqTempA: (c, t, cond, f) => `V meste ${c} je aktuálne ${t}°C — ${cond}${f != null ? `, pocitovo ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Pravdepodobnosť dažďa v meste ${c} je dnes ${p}%, takže sa oplatí mať dáždnik poruke.` : `Dážď je v meste ${c} dnes nepravdepodobný — pravdepodobnosť zrážok je len ${p}%, takže by malo zostať sucho.`),
+  },
+  sv: {
+    home: "Hem",
+    freshness: "Liveprognos, uppdateras kontinuerligt. Data: Open-Meteo & MET Norway.",
+    feelsLike: "Känns som",
+    next24h: (c) => `Kommande 24 timmar i ${c}`,
+    peakRain: (p) => `Högsta regnrisk under de kommande 24 h: ${p}%.`,
+    hourlyAria: (c) => `Timvis temperaturprognos för ${c}`,
+    airPollen: "Luftkvalitet & pollen",
+    forecast16: "16-dygnsprognos",
+    nearbyCities: "Närliggande städer",
+    moreFor: (c) => `Mer om ${c}`,
+    airQuality: "Luftkvalitet",
+    pollenForecast: "Pollenprognos",
+    bestWeatherIn: (c) => `Bäst väder i ${c}`,
+    details: "Detaljer →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Väder i ${c}, ${co}`,
+    metaTitle: (c) => `Väder i ${c} — idag, timvis & 16-dygnsprognos`,
+    metaDesc: (c, co) =>
+      `Liveväder för ${c}, ${co}: aktuell temperatur, känns som, luftfuktighet, vind, timvis prognos och 16-dygnsprognos, luftkvalitet, pollen och UV.`,
+    facts: { temperature: "Temperatur", feelsLike: "Känns som", humidity: "Luftfuktighet", pressure: "Lufttryck", wind: "Vind", cloud: "Molntäcke", uv: "UV-index", visibility: "Sikt" },
+    summary: (p) =>
+      `Aktuellt väder i ${p.city}, ${p.country}: ${r(p.temp)}°C och ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, känns som ${r(p.feels)}°C` : "") +
+      `. Luftfuktighet ${r(p.humidity)}%, vind ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Dagens intervall är ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  med ${r(p.precipProb)}% risk för nederbörd.` : `, med liten nederbörd att vänta.`)
+        : ""),
+    faqWeatherToday: (c) => `Hur är vädret i ${c} idag?`,
+    faqTempNow: (c) => `Vad är temperaturen i ${c} just nu?`,
+    faqRain: (c) => `Kommer det att regna i ${c} idag?`,
+    faqTempA: (c, t, cond, f) => `Det är just nu ${t}°C i ${c} — ${cond}${f != null ? `, och det känns som ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Det är ${p}% risk för regn i ${c} idag, så det kan vara värt att ha ett paraply till hands.` : `Regn är osannolikt i ${c} idag — risken för nederbörd är bara ${p}%, så det bör förbli torrt.`),
+  },
+  fi: {
+    home: "Etusivu",
+    freshness: "Reaaliaikainen ennuste, päivittyy jatkuvasti. Tiedot: Open-Meteo & MET Norway.",
+    feelsLike: "Tuntuu kuin",
+    next24h: (c) => `Seuraavat 24 tuntia – ${c}`,
+    peakRain: (p) => `Sateen suurin todennäköisyys seuraavan 24 t aikana: ${p} %.`,
+    hourlyAria: (c) => `Tuntikohtainen lämpötilaennuste – ${c}`,
+    airPollen: "Ilmanlaatu ja siitepöly",
+    forecast16: "16 päivän ennuste",
+    nearbyCities: "Lähikaupungit",
+    moreFor: (c) => `Lisää – ${c}`,
+    airQuality: "Ilmanlaatu",
+    pollenForecast: "Siitepölyennuste",
+    bestWeatherIn: (c) => `Parhaat säät – ${c}`,
+    details: "Lisätiedot →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Sää – ${c}, ${co}`,
+    metaTitle: (c) => `${c} sää — tänään, tunneittain ja 16 päivän ennuste`,
+    metaDesc: (c, co) =>
+      `Reaaliaikainen sää kohteessa ${c}, ${co}: nykyinen lämpötila, tuntuu kuin -arvo, ilmankosteus, tuuli, tunti- ja 16 päivän ennuste, ilmanlaatu, siitepöly ja UV.`,
+    facts: { temperature: "Lämpötila", feelsLike: "Tuntuu kuin", humidity: "Ilmankosteus", pressure: "Ilmanpaine", wind: "Tuuli", cloud: "Pilvisyys", uv: "UV-indeksi", visibility: "Näkyvyys" },
+    summary: (p) =>
+      `Sää tällä hetkellä kohteessa ${p.city}, ${p.country}: ${r(p.temp)}°C ja ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, tuntuu kuin ${r(p.feels)}°C` : "") +
+      `. Ilmankosteus ${r(p.humidity)}%, tuuli ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Tämän päivän vaihteluväli on ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  ja sateen todennäköisyys on ${r(p.precipProb)}%.` : `, ja sadetta on odotettavissa vähän.`)
+        : ""),
+    faqWeatherToday: (c) => `Millainen sää on kohteessa ${c} tänään?`,
+    faqTempNow: (c) => `Mikä on lämpötila kohteessa ${c} juuri nyt?`,
+    faqRain: (c) => `Sataako kohteessa ${c} tänään?`,
+    faqTempA: (c, t, cond, f) => `Kohteessa ${c} on tällä hetkellä ${t}°C — ${cond}${f != null ? `, ja tuntuu kuin ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Sateen todennäköisyys kohteessa ${c} on tänään ${p} %, joten sateenvarjo kannattaa pitää mukana.` : `Sade on epätodennäköistä kohteessa ${c} tänään — sateen todennäköisyys on vain ${p} %, joten sään pitäisi pysyä poutaisena.`),
+  },
+  nb: {
+    home: "Hjem",
+    freshness: "Sanntidsvarsel, oppdateres fortløpende. Data: Open-Meteo & MET Norway.",
+    feelsLike: "Føles som",
+    next24h: (c) => `Neste 24 timer i ${c}`,
+    peakRain: (p) => `Høyeste nedbørsjanse de neste 24 t: ${p}%.`,
+    hourlyAria: (c) => `Timesvis temperaturvarsel for ${c}`,
+    airPollen: "Luftkvalitet og pollen",
+    forecast16: "16-dagersvarsel",
+    nearbyCities: "Byer i nærheten",
+    moreFor: (c) => `Mer for ${c}`,
+    airQuality: "Luftkvalitet",
+    pollenForecast: "Pollenvarsel",
+    bestWeatherIn: (c) => `Best vær i ${c}`,
+    details: "Detaljer →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Vær i ${c}, ${co}`,
+    metaTitle: (c) => `${c} vær — i dag, time for time og 16-dagersvarsel`,
+    metaDesc: (c, co) =>
+      `Sanntidsvær for ${c}, ${co}: aktuell temperatur, føles-som, luftfuktighet, vind, varsel time for time og 16-dagersvarsel, luftkvalitet, pollen og UV.`,
+    facts: { temperature: "Temperatur", feelsLike: "Føles som", humidity: "Luftfuktighet", pressure: "Lufttrykk", wind: "Vind", cloud: "Skydekke", uv: "UV-indeks", visibility: "Sikt" },
+    summary: (p) =>
+      `Aktuelt vær i ${p.city}, ${p.country}: ${r(p.temp)}°C og ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, føles som ${r(p.feels)}°C` : "") +
+      `. Luftfuktighet ${r(p.humidity)}%, vind ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Dagens temperaturspenn er ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  med ${r(p.precipProb)}% sjanse for nedbør.` : `, med lite nedbør ventet.`)
+        : ""),
+    faqWeatherToday: (c) => `Hvordan er været i ${c} i dag?`,
+    faqTempNow: (c) => `Hva er temperaturen i ${c} akkurat nå?`,
+    faqRain: (c) => `Blir det regn i ${c} i dag?`,
+    faqTempA: (c, t, cond, f) => `Det er for øyeblikket ${t}°C i ${c} — ${cond}${f != null ? `, og det føles som ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Det er ${p}% sjanse for regn i ${c} i dag, så det er lurt å ha paraplyen for hånden.` : `Det er lite sannsynlig med regn i ${c} i dag — nedbørsjansen er bare ${p}%, så det bør holde seg tørt.`),
+  },
+  bg: {
+    home: "Начало",
+    freshness: "Прогноза на живо, обновявана непрекъснато. Данни: Open-Meteo & MET Norway.",
+    feelsLike: "Усеща се като",
+    next24h: (c) => `Следващите 24 часа в ${c}`,
+    peakRain: (p) => `Максимална вероятност за дъжд през следващите 24 ч: ${p}%.`,
+    hourlyAria: (c) => `Почасова прогноза за температурата в ${c}`,
+    airPollen: "Качество на въздуха и полен",
+    forecast16: "16-дневна прогноза",
+    nearbyCities: "Близки градове",
+    moreFor: (c) => `Още за ${c}`,
+    airQuality: "Качество на въздуха",
+    pollenForecast: "Прогноза за полена",
+    bestWeatherIn: (c) => `Най-доброто време в ${c}`,
+    details: "Подробности →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Времето в ${c}, ${co}`,
+    metaTitle: (c) => `Времето в ${c} — днес, почасова и 16-дневна прогноза`,
+    metaDesc: (c, co) =>
+      `Времето на живо за ${c}, ${co}: текуща температура, усещане, влажност, вятър, почасова и 16-дневна прогноза, качество на въздуха, полен и UV.`,
+    facts: { temperature: "Температура", feelsLike: "Усеща се като", humidity: "Влажност", pressure: "Налягане", wind: "Вятър", cloud: "Облачност", uv: "UV индекс", visibility: "Видимост" },
+    summary: (p) =>
+      `Текущо време в ${p.city}, ${p.country}: ${r(p.temp)}°C и ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, усеща се като ${r(p.feels)}°C` : "") +
+      `. Влажност ${r(p.humidity)}%, вятър ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Днешният диапазон е ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  с ${r(p.precipProb)}% вероятност за валежи.` : `, като се очакват слаби валежи.`)
+        : ""),
+    faqWeatherToday: (c) => `Какво е времето в ${c} днес?`,
+    faqTempNow: (c) => `Каква е температурата в ${c} в момента?`,
+    faqRain: (c) => `Ще вали ли дъжд в ${c} днес?`,
+    faqTempA: (c, t, cond, f) => `В момента в ${c} е ${t}°C — ${cond}${f != null ? `, а се усеща като ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Има ${p}% вероятност за дъжд в ${c} днес, така че си струва да носите чадър.` : `Дъжд в ${c} днес е малко вероятен — вероятността за валежи е едва ${p}%, така че би трябвало да остане сухо.`),
+  },
+  hr: {
+    home: "Početna",
+    freshness: "Prognoza uživo, neprekidno ažurirana. Podaci: Open-Meteo & MET Norway.",
+    feelsLike: "Osjeća se kao",
+    next24h: (c) => `Sljedećih 24 sata u gradu ${c}`,
+    peakRain: (p) => `Najveća vjerojatnost kiše u sljedeća 24 h: ${p}%.`,
+    hourlyAria: (c) => `Prognoza temperature po satima za grad ${c}`,
+    airPollen: "Kvaliteta zraka i pelud",
+    forecast16: "16-dnevna prognoza",
+    nearbyCities: "Obližnji gradovi",
+    moreFor: (c) => `Više za grad ${c}`,
+    airQuality: "Kvaliteta zraka",
+    pollenForecast: "Prognoza peludi",
+    bestWeatherIn: (c) => `Najbolje vrijeme u gradu ${c}`,
+    details: "Pojedinosti →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Vrijeme u gradu ${c}, ${co}`,
+    metaTitle: (c) => `${c} vremenska prognoza — danas, po satima i za 16 dana`,
+    metaDesc: (c, co) =>
+      `Vrijeme uživo za ${c}, ${co}: trenutna temperatura, osjet topline, vlažnost, vjetar, prognoza po satima i za 16 dana, kvaliteta zraka, pelud i UV.`,
+    facts: { temperature: "Temperatura", feelsLike: "Osjeća se kao", humidity: "Vlažnost", pressure: "Tlak", wind: "Vjetar", cloud: "Naoblaka", uv: "UV indeks", visibility: "Vidljivost" },
+    summary: (p) =>
+      `Trenutno vrijeme u gradu ${p.city}, ${p.country}: ${r(p.temp)}°C i ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, osjeća se kao ${r(p.feels)}°C` : "") +
+      `. Vlažnost ${r(p.humidity)}%, vjetar ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Današnji raspon je ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  uz ${r(p.precipProb)}% vjerojatnosti oborina.` : `, uz malo očekivanih oborina.`)
+        : ""),
+    faqWeatherToday: (c) => `Kakvo je vrijeme danas u gradu ${c}?`,
+    faqTempNow: (c) => `Kolika je trenutna temperatura u gradu ${c}?`,
+    faqRain: (c) => `Hoće li danas padati kiša u gradu ${c}?`,
+    faqTempA: (c, t, cond, f) => `Trenutno je ${t}°C u gradu ${c} — ${cond}${f != null ? `, a osjeća se kao ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Vjerojatnost kiše danas u gradu ${c} iznosi ${p}%, pa je vrijedno imati kišobran pri ruci.` : `Kiša je danas malo vjerojatna u gradu ${c} — vjerojatnost oborina je samo ${p}%, pa bi trebalo ostati suho.`),
+  },
+  lv: {
+    home: "Sākums",
+    freshness: "Tiešraides prognoze, tiek nepārtraukti atjaunināta. Dati: Open-Meteo & MET Norway.",
+    feelsLike: "Sajūtas temperatūra",
+    next24h: (c) => `Nākamās 24 stundas: ${c}`,
+    peakRain: (p) => `Maksimālā lietus iespējamība nākamajās 24 h: ${p}%.`,
+    hourlyAria: (c) => `Stundu temperatūras prognoze pilsētai ${c}`,
+    airPollen: "Gaisa kvalitāte un ziedputekšņi",
+    forecast16: "16 dienu prognoze",
+    nearbyCities: "Tuvākās pilsētas",
+    moreFor: (c) => `Vairāk par ${c}`,
+    airQuality: "Gaisa kvalitāte",
+    pollenForecast: "Ziedputekšņu prognoze",
+    bestWeatherIn: (c) => `Labākie laikapstākļi: ${c}`,
+    details: "Sīkāk →",
+    usAqi: "ASV AQI",
+    h1: (c, co) => `Laikapstākļi: ${c}, ${co}`,
+    metaTitle: (c) => `${c} laikapstākļi — šodien, stundu un 16 dienu prognoze`,
+    metaDesc: (c, co) =>
+      `Tiešraides laikapstākļi: ${c}, ${co}: pašreizējā temperatūra, sajūtas temperatūra, mitrums, vējš, stundu un 16 dienu prognoze, gaisa kvalitāte, ziedputekšņi un UV.`,
+    facts: { temperature: "Temperatūra", feelsLike: "Sajūtas temperatūra", humidity: "Mitrums", pressure: "Spiediens", wind: "Vējš", cloud: "Mākoņainība", uv: "UV indekss", visibility: "Redzamība" },
+    summary: (p) =>
+      `Pašreizējie laikapstākļi: ${p.city}, ${p.country}: ${r(p.temp)}°C un ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, sajūtas temperatūra ${r(p.feels)}°C` : "") +
+      `. Mitrums ${r(p.humidity)}%, vējš ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Šodienas amplitūda ir ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  ar ${r(p.precipProb)}% nokrišņu iespējamību.` : `, ar nelieliem gaidāmiem nokrišņiem.`)
+        : ""),
+    faqWeatherToday: (c) => `Kādi laikapstākļi šodien ir ${c}?`,
+    faqTempNow: (c) => `Kāda šobrīd ir temperatūra ${c}?`,
+    faqRain: (c) => `Vai ${c} šodien līs?`,
+    faqTempA: (c, t, cond, f) => `Šobrīd ${c} ir ${t}°C — ${cond}${f != null ? `, un sajūtas temperatūra ir ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Šodien ${c} ir ${p}% lietus iespējamība, tāpēc ir vērts paņemt līdzi lietussargu.` : `Šodien ${c} lietus ir maz ticams — nokrišņu iespējamība ir tikai ${p}%, tāpēc vajadzētu palikt sausam.`),
+
+  },
+  et: {
+    home: "Avaleht",
+    freshness: "Reaalajas prognoos, pidevalt uuendatav. Andmed: Open-Meteo & MET Norway.",
+    feelsLike: "Tundub nagu",
+    next24h: (c) => `Järgmised 24 tundi linnas ${c}`,
+    peakRain: (p) => `Suurim vihmatõenäosus järgmise 24 tunni jooksul: ${p}%.`,
+    hourlyAria: (c) => `Tunnipõhine temperatuuriprognoos linnale ${c}`,
+    airPollen: "Õhukvaliteet ja õietolm",
+    forecast16: "16 päeva prognoos",
+    nearbyCities: "Lähedased linnad",
+    moreFor: (c) => `Rohkem linna ${c} kohta`,
+    airQuality: "Õhukvaliteet",
+    pollenForecast: "Õietolmuprognoos",
+    bestWeatherIn: (c) => `Parim ilm linnas ${c}`,
+    details: "Üksikasjad →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Ilm linnas ${c}, ${co}`,
+    metaTitle: (c) => `${c} ilm — täna, tunnipõhine ja 16 päeva prognoos`,
+    metaDesc: (c, co) =>
+      `Reaalajas ilm linnale ${c}, ${co}: praegune temperatuur, tunnetuslik temperatuur, õhuniiskus, tuul, tunnipõhine ja 16 päeva prognoos, õhukvaliteet, õietolm ja UV.`,
+    facts: { temperature: "Temperatuur", feelsLike: "Tundub nagu", humidity: "Õhuniiskus", pressure: "Õhurõhk", wind: "Tuul", cloud: "Pilvisus", uv: "UV-indeks", visibility: "Nähtavus" },
+    summary: (p) =>
+      `Praegune ilm linnas ${p.city}, ${p.country}: ${r(p.temp)}°C ja ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, tundub nagu ${r(p.feels)}°C` : "") +
+      `. Õhuniiskus ${r(p.humidity)}%, tuul ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Tänane vahemik on ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  ja sademete tõenäosus on ${r(p.precipProb)}%.` : `, sademeid on oodata vähe.`)
+        : ""),
+    faqWeatherToday: (c) => `Milline on täna ilm linnas ${c}?`,
+    faqTempNow: (c) => `Kui palju on praegu kraade linnas ${c}?`,
+    faqRain: (c) => `Kas täna sajab linnas ${c}?`,
+    faqTempA: (c, t, cond, f) => `Praegu on linnas ${c} ${t}°C — ${cond}${f != null ? `, ja tundub nagu ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Täna on vihma tõenäosus linnas ${c} ${p}%, seega tasub vihmavari kaasa võtta.` : `Täna on vihm linnas ${c} ebatõenäoline — sademete tõenäosus on vaid ${p}%, seega peaks ilm kuivaks jääma.`),
+  },
+  ca: {
+    home: "Inici",
+    freshness: "Previsió en directe, actualitzada contínuament. Dades: Open-Meteo & MET Norway.",
+    feelsLike: "Sensació tèrmica",
+    next24h: (c) => `Pròximes 24 hores a ${c}`,
+    peakRain: (p) => `Probabilitat màxima de pluja en les pròximes 24 h: ${p}%.`,
+    hourlyAria: (c) => `Previsió de temperatura horària per a ${c}`,
+    airPollen: "Qualitat de l'aire i pol·len",
+    forecast16: "Previsió a 16 dies",
+    nearbyCities: "Ciutats properes",
+    moreFor: (c) => `Més sobre ${c}`,
+    airQuality: "Qualitat de l'aire",
+    pollenForecast: "Previsió de pol·len",
+    bestWeatherIn: (c) => `El millor temps a ${c}`,
+    details: "Detalls →",
+    usAqi: "US AQI",
+    h1: (c, co) => `El temps a ${c}, ${co}`,
+    metaTitle: (c) => `Temps a ${c} — Avui, previsió horària i a 16 dies`,
+    metaDesc: (c, co) =>
+      `El temps en directe a ${c}, ${co}: temperatura actual, sensació tèrmica, humitat, vent, la previsió horària i a 16 dies, qualitat de l'aire, pol·len i UV.`,
+    facts: { temperature: "Temperatura", feelsLike: "Sensació tèrmica", humidity: "Humitat", pressure: "Pressió", wind: "Vent", cloud: "Nuvolositat", uv: "Índex UV", visibility: "Visibilitat" },
+    summary: (p) =>
+      `Temps actual a ${p.city}, ${p.country}: ${r(p.temp)}°C i ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, amb una sensació de ${r(p.feels)}°C` : "") +
+      `. Humitat ${r(p.humidity)}%, vent ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Avui les temperatures oscil·len entre ${r(p.tMin)} i ${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  amb un ${r(p.precipProb)}% de probabilitat de precipitació.` : `, amb poca precipitació prevista.`)
+        : ""),
+    faqWeatherToday: (c) => `Quin temps fa a ${c} avui?`,
+    faqTempNow: (c) => `Quina temperatura fa a ${c} ara mateix?`,
+    faqRain: (c) => `Plourà a ${c} avui?`,
+    faqTempA: (c, t, cond, f) => `Actualment fa ${t}°C a ${c} — ${cond}${f != null ? `, i la sensació és de ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Hi ha un ${p}% de probabilitat de pluja a ${c} avui, així que val la pena tenir un paraigua a mà.` : `És poc probable que plogui a ${c} avui — la probabilitat de precipitació és només del ${p}%, així que hauria de quedar-se sec.`),
+  },
+  is: {
+    home: "Heim",
+    freshness: "Rauntímaspá, uppfærð stöðugt. Gögn: Open-Meteo & MET Norway.",
+    feelsLike: "Upplifað hitastig",
+    next24h: (c) => `Næstu 24 klukkustundir í ${c}`,
+    peakRain: (p) => `Mestar líkur á rigningu næstu 24 klst.: ${p}%.`,
+    hourlyAria: (c) => `Klukkustundarleg hitaspá fyrir ${c}`,
+    airPollen: "Loftgæði og frjókorn",
+    forecast16: "16 daga spá",
+    nearbyCities: "Nálægar borgir",
+    moreFor: (c) => `Meira fyrir ${c}`,
+    airQuality: "Loftgæði",
+    pollenForecast: "Frjókornaspá",
+    bestWeatherIn: (c) => `Besta veðrið í ${c}`,
+    details: "Nánar →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Veður í ${c}, ${co}`,
+    metaTitle: (c) => `Veður í ${c} — í dag, klukkustundarleg og 16 daga spá`,
+    metaDesc: (c, co) =>
+      `Rauntímaveður fyrir ${c}, ${co}: núverandi hitastig, upplifað hitastig, raki, vindur, klukkustundarleg og 16 daga spá, loftgæði, frjókorn og UV.`,
+    facts: { temperature: "Hitastig", feelsLike: "Upplifað hitastig", humidity: "Raki", pressure: "Loftþrýstingur", wind: "Vindur", cloud: "Skýjahula", uv: "UV-stuðull", visibility: "Skyggni" },
+    summary: (p) =>
+      `Núverandi veður í ${p.city}, ${p.country}: ${r(p.temp)}°C og ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, upplifað sem ${r(p.feels)}°C` : "") +
+      `. Raki ${r(p.humidity)}%, vindur ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Hitabilið í dag er ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  með ${r(p.precipProb)}% líkur á úrkomu.` : `, með lítilli úrkomu í vændum.`)
+        : ""),
+    faqWeatherToday: (c) => `Hvernig er veðrið í ${c} í dag?`,
+    faqTempNow: (c) => `Hvert er hitastigið í ${c} núna?`,
+    faqRain: (c) => `Mun rigna í ${c} í dag?`,
+    faqTempA: (c, t, cond, f) => `Núna eru ${t}°C í ${c} — ${cond}${f != null ? `, og það er upplifað sem ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Það eru ${p}% líkur á rigningu í ${c} í dag, svo það borgar sig að hafa regnhlíf við höndina.` : `Ólíklegt er að rigni í ${c} í dag — líkurnar á úrkomu eru aðeins ${p}%, svo það ætti að haldast þurrt.`),
+  },
+  tr: {
+    home: "Ana Sayfa",
+    freshness: "Canlı hava tahmini, sürekli güncellenir. Veri: Open-Meteo & MET Norway.",
+    feelsLike: "Hissedilen",
+    next24h: (c) => `${c} İçin Önümüzdeki 24 Saat`,
+    peakRain: (p) => `Önümüzdeki 24 saatteki en yüksek yağmur olasılığı: %${p}.`,
+    hourlyAria: (c) => `${c} için saatlik sıcaklık tahmini`,
+    airPollen: "Hava Kalitesi ve Polen",
+    forecast16: "16 Günlük Tahmin",
+    nearbyCities: "Yakındaki Şehirler",
+    moreFor: (c) => `${c} için daha fazlası`,
+    airQuality: "Hava kalitesi",
+    pollenForecast: "Polen tahmini",
+    bestWeatherIn: (c) => `${c} şehrinde en iyi hava`,
+    details: "Ayrıntılar →",
+    usAqi: "US AQI",
+    h1: (c, co) => `${c}, ${co} Hava Durumu`,
+    metaTitle: (c) => `${c} Hava Durumu — Bugün, Saatlik ve 16 Günlük Tahmin`,
+    metaDesc: (c, co) =>
+      `${c}, ${co} için canlı hava durumu: güncel sıcaklık, hissedilen, nem, rüzgâr, saatlik ve 16 günlük tahmin, hava kalitesi, polen ve UV.`,
+    facts: { temperature: "Sıcaklık", feelsLike: "Hissedilen", humidity: "Nem", pressure: "Basınç", wind: "Rüzgâr", cloud: "Bulutluluk", uv: "UV indeksi", visibility: "Görüş mesafesi" },
+    summary: (p) =>
+      `${p.city}, ${p.country} şehrinde güncel hava durumu: ${r(p.temp)}°C ve ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, hissedilen ${r(p.feels)}°C` : "") +
+      `. Nem %${r(p.humidity)}, rüzgâr ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Bugünkü aralık ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  ve %${r(p.precipProb)} yağış olasılığı var.` : `, çok az yağış bekleniyor.`)
+        : ""),
+    faqWeatherToday: (c) => `${c} şehrinde bugün hava nasıl?`,
+    faqTempNow: (c) => `${c} şehrinde şu anda sıcaklık kaç derece?`,
+    faqRain: (c) => `${c} şehrinde bugün yağmur yağacak mı?`,
+    faqTempA: (c, t, cond, f) => `${c} şehrinde şu anda hava ${t}°C — ${cond}${f != null ? `, ve hissedilen ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `${c} şehrinde bugün %${p} yağmur olasılığı var, bu yüzden yanınızda bir şemsiye bulundurmanızda fayda var.` : `${c} şehrinde bugün yağmur olası değil — yağış olasılığı yalnızca %${p}, bu yüzden hava kuru kalmalı.`),
+  },
+  ar: {
+    home: "الرئيسية",
+    freshness: "توقعات حية، تُحدَّث باستمرار. البيانات: Open-Meteo & MET Norway.",
+    feelsLike: "تبدو وكأنها",
+    next24h: (c) => `الـ 24 ساعة القادمة في ${c}`,
+    peakRain: (p) => `أعلى احتمال للمطر خلال الـ 24 ساعة القادمة: ${p}%.`,
+    hourlyAria: (c) => `توقعات درجة الحرارة بالساعة لـ ${c}`,
+    airPollen: "جودة الهواء وحبوب اللقاح",
+    forecast16: "توقعات 16 يومًا",
+    nearbyCities: "المدن القريبة",
+    moreFor: (c) => `المزيد عن ${c}`,
+    airQuality: "جودة الهواء",
+    pollenForecast: "توقعات حبوب اللقاح",
+    bestWeatherIn: (c) => `أفضل طقس في ${c}`,
+    details: "التفاصيل →",
+    usAqi: "US AQI",
+    h1: (c, co) => `الطقس في ${c}، ${co}`,
+    metaTitle: (c) => `طقس ${c} — اليوم وبالساعة وتوقعات 16 يومًا`,
+    metaDesc: (c, co) =>
+      `طقس حي لـ ${c}، ${co}: درجة الحرارة الحالية، الإحساس الحراري، الرطوبة، الرياح، التوقعات بالساعة ولـ 16 يومًا، جودة الهواء، حبوب اللقاح والأشعة فوق البنفسجية.`,
+    facts: { temperature: "درجة الحرارة", feelsLike: "تبدو وكأنها", humidity: "الرطوبة", pressure: "الضغط الجوي", wind: "الرياح", cloud: "الغطاء السحابي", uv: "مؤشر الأشعة فوق البنفسجية", visibility: "مدى الرؤية" },
+    summary: (p) =>
+      `الطقس الحالي في ${p.city}، ${p.country}: ${r(p.temp)}°C و${p.cond.toLowerCase()}` +
+      (p.feels != null ? `، ويبدو وكأنه ${r(p.feels)}°C` : "") +
+      `. الرطوبة ${r(p.humidity)}%، الرياح ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  مدى درجات الحرارة اليوم من ${r(p.tMin)} إلى ${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  مع احتمال هطول بنسبة ${r(p.precipProb)}%.` : `، مع توقع هطول ضئيل.`)
+        : ""),
+    faqWeatherToday: (c) => `كيف هو الطقس في ${c} اليوم؟`,
+    faqTempNow: (c) => `كم درجة الحرارة في ${c} الآن؟`,
+    faqRain: (c) => `هل ستمطر في ${c} اليوم؟`,
+    faqTempA: (c, t, cond, f) => `درجة الحرارة حاليًا ${t}°C في ${c} — ${cond}${f != null ? `، وتبدو وكأنها ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `هناك احتمال ${p}% لهطول المطر في ${c} اليوم، لذا يُستحسن إبقاء مظلة في متناول اليد.` : `هطول المطر غير مرجَّح في ${c} اليوم — احتمال الهطول لا يتجاوز ${p}%، لذا من المتوقع أن يبقى الجو جافًا.`),
+  },
+  cs: {
+    home: "Domů",
+    freshness: "Živá předpověď, průběžně aktualizovaná. Data: Open-Meteo & MET Norway.",
+    feelsLike: "Pocitová teplota",
+    next24h: (c) => `Příštích 24 hodin v ${c}`,
+    peakRain: (p) => `Nejvyšší pravděpodobnost deště v příštích 24 h: ${p} %.`,
+    hourlyAria: (c) => `Hodinová předpověď teploty pro ${c}`,
+    airPollen: "Kvalita ovzduší a pyl",
+    forecast16: "16denní předpověď",
+    nearbyCities: "Města v okolí",
+    moreFor: (c) => `Více pro ${c}`,
+    airQuality: "Kvalita ovzduší",
+    pollenForecast: "Pylová předpověď",
+    bestWeatherIn: (c) => `Nejlepší počasí v ${c}`,
+    details: "Podrobnosti →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Počasí v ${c}, ${co}`,
+    metaTitle: (c) => `Počasí ${c} — dnes, hodinová a 16denní předpověď`,
+    metaDesc: (c, co) =>
+      `Živé počasí pro ${c}, ${co}: aktuální teplota, pocitová teplota, vlhkost, vítr, hodinová a 16denní předpověď, kvalita ovzduší, pyl a UV.`,
+    facts: { temperature: "Teplota", feelsLike: "Pocitová teplota", humidity: "Vlhkost", pressure: "Tlak", wind: "Vítr", cloud: "Oblačnost", uv: "UV index", visibility: "Viditelnost" },
+    summary: (p) =>
+      `Aktuální počasí v ${p.city}, ${p.country}: ${r(p.temp)} °C a ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, pocitově ${r(p.feels)} °C` : "") +
+      `. Vlhkost ${r(p.humidity)} %, vítr ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Dnešní rozmezí je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? `  s ${r(p.precipProb)}% pravděpodobností srážek.` : `, přičemž se očekává jen málo srážek.`)
+        : ""),
+    faqWeatherToday: (c) => `Jaké je dnes počasí v ${c}?`,
+    faqTempNow: (c) => `Jaká je právě teď teplota v ${c}?`,
+    faqRain: (c) => `Bude dnes v ${c} pršet?`,
+    faqTempA: (c, t, cond, f) => `V ${c} je momentálně ${t} °C — ${cond}${f != null ? `, pocitově ${f} °C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Dnes je v ${c} ${p}% pravděpodobnost deště, takže se vyplatí mít deštník po ruce.` : `Déšť je dnes v ${c} nepravděpodobný — pravděpodobnost srážek je jen ${p} %, takže by mělo zůstat sucho.`),
+  },
+  hu: {
+    home: "Főoldal",
+    freshness: "Élő előrejelzés, folyamatosan frissül. Adatok: Open-Meteo & MET Norway.",
+    feelsLike: "Hőérzet",
+    next24h: (c) => `A következő 24 óra itt: ${c}`,
+    peakRain: (p) => `Legnagyobb esőesély a következő 24 órában: ${p}%.`,
+    hourlyAria: (c) => `Óránkénti hőmérséklet-előrejelzés erre: ${c}`,
+    airPollen: "Levegőminőség és pollen",
+    forecast16: "16 napos előrejelzés",
+    nearbyCities: "Közeli városok",
+    moreFor: (c) => `Továbbiak itt: ${c}`,
+    airQuality: "Levegőminőség",
+    pollenForecast: "Pollenelőrejelzés",
+    bestWeatherIn: (c) => `A legjobb idő itt: ${c}`,
+    details: "Részletek →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Időjárás itt: ${c}, ${co}`,
+    metaTitle: (c) => `${c} időjárása — mai, óránkénti és 16 napos előrejelzés`,
+    metaDesc: (c, co) =>
+      `Élő időjárás itt: ${c}, ${co}: aktuális hőmérséklet, hőérzet, páratartalom, szél, az óránkénti és 16 napos előrejelzés, levegőminőség, pollen és UV.`,
+    facts: { temperature: "Hőmérséklet", feelsLike: "Hőérzet", humidity: "Páratartalom", pressure: "Légnyomás", wind: "Szél", cloud: "Felhőzet", uv: "UV-index", visibility: "Látótávolság" },
+    summary: (p) =>
+      `Aktuális időjárás itt: ${p.city}, ${p.country}: ${r(p.temp)}°C és ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, hőérzet ${r(p.feels)}°C` : "") +
+      `. Páratartalom ${r(p.humidity)}%, szél ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  A mai tartomány ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  ${r(p.precipProb)}%-os csapadékeséllyel.` : `, alig várható csapadék.`)
+        : ""),
+    faqWeatherToday: (c) => `Milyen idő van ma itt: ${c}?`,
+    faqTempNow: (c) => `Mennyi most a hőmérséklet itt: ${c}?`,
+    faqRain: (c) => `Esni fog ma itt: ${c}?`,
+    faqTempA: (c, t, cond, f) => `Jelenleg ${t}°C van itt: ${c} — ${cond}${f != null ? `, a hőérzet pedig ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `${p}% az esély az esőre ma itt: ${c}, ezért érdemes esernyőt magunknál tartani.` : `Ma valószínűleg nem lesz eső itt: ${c} — a csapadékesély mindössze ${p}%, így várhatóan száraz marad.`),
+  },
+  da: {
+    home: "Hjem",
+    freshness: "Live-prognose, opdateres løbende. Data: Open-Meteo & MET Norway.",
+    feelsLike: "Føles som",
+    next24h: (c) => `De næste 24 timer i ${c}`,
+    peakRain: (p) => `Højeste regnsandsynlighed i de næste 24 t: ${p}%.`,
+    hourlyAria: (c) => `Time-for-time temperaturprognose for ${c}`,
+    airPollen: "Luftkvalitet & pollen",
+    forecast16: "16-dages prognose",
+    nearbyCities: "Byer i nærheden",
+    moreFor: (c) => `Mere for ${c}`,
+    airQuality: "Luftkvalitet",
+    pollenForecast: "Pollenprognose",
+    bestWeatherIn: (c) => `Bedste vejr i ${c}`,
+    details: "Detaljer →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Vejret i ${c}, ${co}`,
+    metaTitle: (c) => `${c} vejr — i dag, time-for-time & 16-dages prognose`,
+    metaDesc: (c, co) =>
+      `Live-vejr for ${c}, ${co}: aktuel temperatur, føles-som, luftfugtighed, vind, time-for-time- og 16-dages prognosen, luftkvalitet, pollen og UV.`,
+    facts: { temperature: "Temperatur", feelsLike: "Føles som", humidity: "Luftfugtighed", pressure: "Lufttryk", wind: "Vind", cloud: "Skydække", uv: "UV-indeks", visibility: "Sigtbarhed" },
+    summary: (p) =>
+      `Aktuelt vejr i ${p.city}, ${p.country}: ${r(p.temp)}°C og ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, føles som ${r(p.feels)}°C` : "") +
+      `. Luftfugtighed ${r(p.humidity)}%, vind ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Dagens interval er ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  med ${r(p.precipProb)}% sandsynlighed for nedbør.` : `, og der ventes kun lidt nedbør.`)
+        : ""),
+    faqWeatherToday: (c) => `Hvordan er vejret i ${c} i dag?`,
+    faqTempNow: (c) => `Hvad er temperaturen i ${c} lige nu?`,
+    faqRain: (c) => `Kommer det til at regne i ${c} i dag?`,
+    faqTempA: (c, t, cond, f) => `Det er i øjeblikket ${t}°C i ${c} — ${cond}${f != null ? `, og det føles som ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Der er ${p}% sandsynlighed for regn i ${c} i dag, så det kan betale sig at have en paraply med.` : `Regn er usandsynligt i ${c} i dag — sandsynligheden for nedbør er kun ${p}%, så det burde holde tørt.`),
+  },
+  sl: {
+    home: "Domov",
+    freshness: "Napoved v živo, posodobljena sproti. Podatki: Open-Meteo & MET Norway.",
+    feelsLike: "Občutek kot",
+    next24h: (c) => `Naslednjih 24 ur v mestu ${c}`,
+    peakRain: (p) => `Največja verjetnost dežja v naslednjih 24 h: ${p}%.`,
+    hourlyAria: (c) => `Urna napoved temperature za ${c}`,
+    airPollen: "Kakovost zraka in cvetni prah",
+    forecast16: "16-dnevna napoved",
+    nearbyCities: "Bližnja mesta",
+    moreFor: (c) => `Več za ${c}`,
+    airQuality: "Kakovost zraka",
+    pollenForecast: "Napoved cvetnega prahu",
+    bestWeatherIn: (c) => `Najlepše vreme v mestu ${c}`,
+    details: "Podrobnosti →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Vreme v mestu ${c}, ${co}`,
+    metaTitle: (c) => `Vreme ${c} — danes, urna in 16-dnevna napoved`,
+    metaDesc: (c, co) =>
+      `Vreme v živo za ${c}, ${co}: trenutna temperatura, občutek, vlažnost, veter, urna in 16-dnevna napoved, kakovost zraka, cvetni prah in UV.`,
+    facts: { temperature: "Temperatura", feelsLike: "Občutek kot", humidity: "Vlažnost", pressure: "Zračni tlak", wind: "Veter", cloud: "Oblačnost", uv: "UV-indeks", visibility: "Vidljivost" },
+    summary: (p) =>
+      `Trenutno vreme v mestu ${p.city}, ${p.country}: ${r(p.temp)}°C in ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, občutek kot ${r(p.feels)}°C` : "") +
+      `. Vlažnost ${r(p.humidity)}%, veter ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Današnji razpon je ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  z ${r(p.precipProb)}% verjetnostjo padavin.` : `, s pričakovanimi le malo padavinami.`)
+        : ""),
+    faqWeatherToday: (c) => `Kakšno je danes vreme v mestu ${c}?`,
+    faqTempNow: (c) => `Kakšna je trenutno temperatura v mestu ${c}?`,
+    faqRain: (c) => `Bo danes v mestu ${c} deževalo?`,
+    faqTempA: (c, t, cond, f) => `Trenutno je v mestu ${c} ${t}°C — ${cond}${f != null ? `, občutek kot ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Danes je v mestu ${c} ${p}% verjetnost dežja, zato je dobro imeti dežnik pri roki.` : `Dež je danes v mestu ${c} malo verjeten — verjetnost padavin je le ${p}%, zato bo najbrž ostalo suho.`),
+  },
+  lt: {
+    home: "Pradžia",
+    freshness: "Tiesioginė prognozė, nuolat atnaujinama. Duomenys: Open-Meteo & MET Norway.",
+    feelsLike: "Juntama temperatūra",
+    next24h: (c) => `Artimiausios 24 valandos – ${c}`,
+    peakRain: (p) => `Didžiausia lietaus tikimybė per artimiausias 24 val.: ${p}%.`,
+    hourlyAria: (c) => `Valandinė temperatūros prognozė miestui ${c}`,
+    airPollen: "Oro kokybė ir žiedadulkės",
+    forecast16: "16 dienų prognozė",
+    nearbyCities: "Netoliese esantys miestai",
+    moreFor: (c) => `Daugiau apie ${c}`,
+    airQuality: "Oro kokybė",
+    pollenForecast: "Žiedadulkių prognozė",
+    bestWeatherIn: (c) => `Geriausias oras mieste ${c}`,
+    details: "Išsamiau →",
+    usAqi: "US AQI",
+    h1: (c, co) => `Oras mieste ${c}, ${co}`,
+    metaTitle: (c) => `${c} oras — šiandien, valandinė ir 16 dienų prognozė`,
+    metaDesc: (c, co) =>
+      `Tiesioginis oras mieste ${c}, ${co}: dabartinė temperatūra, juntama temperatūra, drėgmė, vėjas, valandinė ir 16 dienų prognozė, oro kokybė, žiedadulkės ir UV.`,
+    facts: { temperature: "Temperatūra", feelsLike: "Juntama temperatūra", humidity: "Drėgmė", pressure: "Slėgis", wind: "Vėjas", cloud: "Debesuotumas", uv: "UV indeksas", visibility: "Matomumas" },
+    summary: (p) =>
+      `Dabartinis oras mieste ${p.city}, ${p.country}: ${r(p.temp)}°C, ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `, juntama kaip ${r(p.feels)}°C` : "") +
+      `. Drėgmė ${r(p.humidity)}%, vėjas ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  Šiandienos amplitudė ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? `  su ${r(p.precipProb)}% kritulių tikimybe.` : `, kritulių beveik nesitikima.`)
+        : ""),
+    faqWeatherToday: (c) => `Koks oras mieste ${c} šiandien?`,
+    faqTempNow: (c) => `Kokia dabar temperatūra mieste ${c}?`,
+    faqRain: (c) => `Ar mieste ${c} šiandien lis?`,
+    faqTempA: (c, t, cond, f) => `Šiuo metu mieste ${c} yra ${t}°C — ${cond}${f != null ? `, o juntama kaip ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Šiandien mieste ${c} lietaus tikimybė siekia ${p}%, todėl verta turėti skėtį po ranka.` : `Šiandien mieste ${c} lietus mažai tikėtinas — kritulių tikimybė tesiekia ${p}%, tad turėtų likti sausa.`),
+  },
+  fa: {
+    home: "خانه",
+    freshness: "پیش‌بینی زنده، به‌طور پیوسته به‌روزرسانی می‌شود. داده‌ها: Open-Meteo & MET Norway.",
+    feelsLike: "دمای محسوس",
+    next24h: (c) => `۲۴ ساعت آینده در ${c}`,
+    peakRain: (p) => `بیشترین احتمال بارش در ۲۴ ساعت آینده: ${p}%.`,
+    hourlyAria: (c) => `پیش‌بینی ساعتی دما برای ${c}`,
+    airPollen: "کیفیت هوا و گرده",
+    forecast16: "پیش‌بینی ۱۶ روزه",
+    nearbyCities: "شهرهای نزدیک",
+    moreFor: (c) => `بیشتر درباره ${c}`,
+    airQuality: "کیفیت هوا",
+    pollenForecast: "پیش‌بینی گرده",
+    bestWeatherIn: (c) => `بهترین آب‌وهوا در ${c}`,
+    details: "جزئیات →",
+    usAqi: "US AQI",
+    h1: (c, co) => `آب‌وهوای ${c}، ${co}`,
+    metaTitle: (c) => `آب‌وهوای ${c} — امروز، ساعتی و پیش‌بینی ۱۶ روزه`,
+    metaDesc: (c, co) =>
+      `آب‌وهوای زنده برای ${c}، ${co}: دمای کنونی، دمای محسوس، رطوبت، باد، پیش‌بینی ساعتی و ۱۶ روزه، کیفیت هوا، گرده و اشعه فرابنفش.`,
+    facts: { temperature: "دما", feelsLike: "دمای محسوس", humidity: "رطوبت", pressure: "فشار", wind: "باد", cloud: "پوشش ابر", uv: "شاخص فرابنفش", visibility: "دید افقی" },
+    summary: (p) =>
+      `آب‌وهوای کنونی در ${p.city}، ${p.country}: ${r(p.temp)}°C و ${p.cond.toLowerCase()}` +
+      (p.feels != null ? `، دمای محسوس ${r(p.feels)}°C` : "") +
+      `. رطوبت ${r(p.humidity)}%، باد ${r(p.wind)} km/h ${p.compass}.` +
+      (p.tMin != null && p.tMax != null
+        ? `  بازه دمایی امروز ${r(p.tMin)}–${r(p.tMax)}°C است` + (p.precipProb && p.precipProb > 0 ? `  با ${r(p.precipProb)}% احتمال بارش.` : `، و بارش اندکی پیش‌بینی می‌شود.`)
+        : ""),
+    faqWeatherToday: (c) => `آب‌وهوای ${c} امروز چگونه است؟`,
+    faqTempNow: (c) => `دمای ${c} در حال حاضر چقدر است؟`,
+    faqRain: (c) => `آیا امروز در ${c} باران می‌بارد؟`,
+    faqTempA: (c, t, cond, f) => `دمای کنونی در ${c} برابر ${t}°C است — ${cond}${f != null ? `، و دمای محسوس ${f}°C است` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `امروز ${p}% احتمال باران در ${c} وجود دارد، پس بهتر است چتری همراه داشته باشید.` : `بارش باران امروز در ${c} بعید است — احتمال بارش تنها ${p}% است، پس هوا احتمالاً خشک می‌ماند.`),
   },
 };
 

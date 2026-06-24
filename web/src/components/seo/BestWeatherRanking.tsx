@@ -31,8 +31,9 @@ export interface RankBrief {
 const round = (n: number) => Math.round(n);
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 65 ? ACCENTS.mod : s >= 50 ? ACCENTS.warn : ACCENTS.bad);
 
-// Section titles in the 7 SEO languages (kept local so no app-i18n coverage gate applies).
-const TITLES: Record<PageLang, Record<BestPool, string>> = {
+// Section titles. Curated for the major SEO languages; any other locale falls back
+// to English at the call site (kept local so no app-i18n coverage gate applies).
+const TITLES: Partial<Record<PageLang, Record<BestPool, string>>> = {
   en: { world: "Best weather worldwide today", europe: "Best weather in Europe today", nearby: "Best weather nearby today" },
   de: { world: "Bestes Wetter weltweit heute", europe: "Bestes Wetter in Europa heute", nearby: "Bestes Wetter in der Nähe heute" },
   es: { world: "Mejor tiempo del mundo hoy", europe: "Mejor tiempo de Europa hoy", nearby: "Mejor tiempo cerca de ti hoy" },
@@ -57,7 +58,7 @@ export function BestWeatherRanking({
 }) {
   if (!cities.length || !briefs.length) return null;
   const prefix = lang === "en" ? "" : `/${lang}`;
-  const title = (TITLES[lang] ?? TITLES.en)[pool];
+  const title = (TITLES[lang] ?? TITLES.en!)[pool];
 
   const ranked = cities
     .map((city, i) => {
