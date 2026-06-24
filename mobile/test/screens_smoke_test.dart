@@ -4,6 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:skycast_mobile/core/providers/app_providers.dart';
 import 'package:skycast_mobile/features/air_quality/presentation/air_quality_screen.dart';
+import 'package:skycast_mobile/features/air_quality/presentation/pollen_screen.dart';
+import 'package:skycast_mobile/features/cities/data/world_cities.dart';
+import 'package:skycast_mobile/features/cities/presentation/countries_screen.dart';
 import 'package:skycast_mobile/features/home/presentation/home_screen.dart';
 import 'package:skycast_mobile/features/weather/domain/entities/weather_entities.dart';
 import 'package:skycast_mobile/features/weather/presentation/providers/weather_providers.dart';
@@ -56,5 +59,50 @@ void main() {
   testWidgets('AirQualityScreen renders with fixture data', (t) async {
     await _pumpScreen(t, const AirQualityScreen());
     expect(find.byType(AirQualityScreen), findsOneWidget);
+  });
+
+  testWidgets('PollenScreen renders with fixture data', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        forecastProvider.overrideWith((ref) async => _fc()),
+        airQualityProvider.overrideWith((ref) async =>
+            const AirQuality(aqi: 30, pm25: 5, pm10: 8, ozone: 40, no2: 10, so2: 2, co: 100,
+                pollen: {'grass': 35, 'birch': 12, 'ragweed': 0})),
+        pollenForecastProvider.overrideWith((ref) async => PollenForecast.fromHourly(
+              ['2026-06-23T00:00', '2026-06-24T00:00'],
+              {'grass': [10, 40], 'birch': [5, 2]},
+            )),
+      ],
+      child: const MaterialApp(home: PollenScreen()),
+    ));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(t.takeException(), isNull);
+    expect(find.byType(PollenScreen), findsOneWidget);
+  });
+
+  testWidgets('CountriesScreen renders with fixture data', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        worldCitiesProvider.overrideWith((ref) async => const [
+              City('Berlin', 'DE', 52.5, 13.4, 3600000),
+              City('Munich', 'DE', 48.1, 11.6, 1500000),
+              City('Paris', 'FR', 48.9, 2.3, 2100000),
+            ]),
+        countryBriefsProvider.overrideWith((ref) async => const <String, CurrentBrief>{}),
+      ],
+      child: const MaterialApp(home: CountriesScreen()),
+    ));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(t.takeException(), isNull);
+    expect(find.byType(CountriesScreen), findsOneWidget);
+    expect(find.text('Germany'), findsOneWidget);
   });
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.2
+- Test coverage: widget smoke tests for the new Pollen and Countries screens
+  (render with fixture providers, assert no exceptions) so regressions in either
+  view are caught by `flutter test`.
+
 ## 1.10.1
 - Pull-to-refresh consistency on the new views: the Countries browser now
   supports pull-to-refresh (re-fetches the live per-country temperatures), and
