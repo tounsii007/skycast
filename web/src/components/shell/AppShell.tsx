@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutGrid, X } from "lucide-react";
 import WeatherBackground from "@/components/backgrounds/WeatherBackground";
 import { useForecastData } from "@/lib/forecast-context";
+import { pagePlaceStore } from "@/lib/page-place";
 import { useT } from "@/lib/i18n";
 import { weatherKind } from "@/lib/weather-codes";
 import type { WeatherKind } from "@/lib/types";
@@ -95,8 +96,14 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
     };
   }, [moreOpen]);
 
-  const kind = forecast ? weatherKind(forecast.current.weatherCode) : "partly";
-  const isDay = forecast ? forecast.current.isDay : true;
+  // The animated background + the --accent-now menu tint follow the PAGE place's weather when
+  // an SEO page has published it (SetPagePlace), otherwise the visitor's own forecast. So a
+  // /weather/<city> page tints the whole shell to THAT city's conditions, and switching place
+  // re-tints it. (getServerSnapshot is null → SSR uses the forecast/partly fallback, no mismatch.)
+  const pagePlace = useSyncExternalStore(pagePlaceStore.subscribe, pagePlaceStore.get, () => null);
+  const pageWx = pagePlace?.weatherCode != null ? pagePlace.weatherCode : null;
+  const kind = pageWx != null ? weatherKind(pageWx) : forecast ? weatherKind(forecast.current.weatherCode) : "partly";
+  const isDay = pagePlace?.weatherCode != null ? pagePlace.isDay ?? true : forecast ? forecast.current.isDay : true;
 
   // Weather-reactive accent: map the live condition to one of the canonical
   // accents and publish it as `--accent-now` on the shell. The glass sheen

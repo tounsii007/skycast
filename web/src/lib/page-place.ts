@@ -8,7 +8,16 @@
  * Mutated only from client effects; on the server get() returns null (the header
  * falls back to the saved place), so there is no cross-request leakage.
  */
-export type PagePlace = { name: string; countryCode: string; admin1?: string } | null;
+export type PagePlace = {
+  name: string;
+  countryCode: string;
+  admin1?: string;
+  /** The page place's CURRENT weather — lets the shell's animated background + accent follow
+   *  the viewed/searched location (not the visitor's geolocated home). Omitted by pages that
+   *  only want the header pill (then the bg keeps following the user's own forecast). */
+  weatherCode?: number;
+  isDay?: boolean;
+} | null;
 
 let current: PagePlace = null;
 const listeners = new Set<() => void>();

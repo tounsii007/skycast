@@ -234,7 +234,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
   return (
     <div className="space-y-5 pb-6">
-      <SetPagePlace name={city.name} countryCode={city.countryCode} />
+      <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href="/" className="transition hover:text-ink">{t.home}</Link>
