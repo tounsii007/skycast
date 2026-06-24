@@ -71,6 +71,8 @@ export const EXTRA: Record<string, Dict> = {
     "cmp.faqQ2": "What is the temperature in {a} vs {b}?",
     "cmp.faqA2": "{a}: {ta}. {b}: {tb}.",
     "sec.nearbyCities": "Nearby cities",
+    "nf.body": "This forecast drifted off the map — the page you're looking for doesn't exist, but the weather everywhere else is just a click away.",
+    "nf.search": "Search a city",
     "nav.countries": "Countries",
     "nav.countriesShort": "Countries",
     "nav.airQuality": "Air quality",
@@ -412,6 +414,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sector-specific intelligence at a glance — solar and wind energy yield, aviation, agriculture and marine conditions."
   },
   "de": {
+    "nf.body": "Diese Vorhersage ist von der Karte abgedriftet – die gesuchte Seite gibt es nicht, doch das Wetter überall sonst ist nur einen Klick entfernt.",
+    "nf.search": "Stadt suchen",
     "nav.airQuality": "Luftqualität",
     "nav.airQualityShort": "Luft",
     "nav.pollen": "Pollen",
@@ -811,6 +815,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Branchenspezifische Erkenntnisse auf einen Blick — Ertrag aus Solar- und Windenergie, Luftfahrt, Landwirtschaft und maritime Bedingungen."
   },
   "fr": {
+    "nf.body": "Cette prévision s'est égarée hors de la carte — la page que vous cherchez n'existe pas, mais la météo du monde entier n'est qu'à un clic.",
+    "nf.search": "Rechercher une ville",
     "nav.airQuality": "Qualité de l'air",
     "nav.airQualityShort": "Air",
     "nav.pollen": "Pollen",
@@ -1210,6 +1216,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Renseignements sectoriels — production solaire et éolienne, aviation, agriculture et conditions maritimes.",
   },
   "es": {
+    "nf.body": "Parece que este pronóstico se perdió en el mapa: la página que buscas no existe, pero el tiempo de cualquier otro lugar está a solo un clic.",
+    "nf.search": "Buscar una ciudad",
     "nav.airQuality": "Calidad del aire",
     "nav.airQualityShort": "Aire",
     "nav.pollen": "Polen",
@@ -1609,6 +1617,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Inteligencia sectorial: producción de energía solar y eólica, aviación, agricultura y condiciones marinas."
   },
   "it": {
+    "nf.body": "Questa previsione è finita fuori rotta: la pagina che cerchi non esiste, ma il meteo di ogni altro angolo del mondo è a un solo clic.",
+    "nf.search": "Cerca una città",
     "nav.airQuality": "Qualità dell'aria",
     "nav.airQualityShort": "Aria",
     "nav.pollen": "Pollini",
@@ -2008,6 +2018,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informazioni per settori specifici — resa energetica solare ed eolica, aviazione, agricoltura e condizioni marine."
   },
   "pt": {
+    "nf.body": "Esta previsão saiu do mapa — a página que procura não existe, mas o tempo de todos os outros lugares está a um clique de distância.",
+    "nf.search": "Procurar uma cidade",
     "nav.airQuality": "Qualidade do Ar",
     "nav.airQualityShort": "Ar",
     "nav.pollen": "Pólen",
@@ -2407,6 +2419,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informação específica por setor — produção de energia solar e eólica, aviação, agricultura e condições marítimas."
   },
   "nl": {
+    "nf.body": "Deze voorspelling is van de kaart gewaaid: de pagina die je zoekt bestaat niet, maar het weer overal elders is maar één klik verwijderd.",
+    "nf.search": "Zoek een stad",
     "nav.airQuality": "Luchtkwaliteit",
     "nav.airQualityShort": "Lucht",
     "nav.pollen": "Pollen",
@@ -2806,6 +2820,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sectorspecifieke informatie — opbrengst van zonne- en windenergie, luchtvaart, landbouw en omstandigheden op zee."
   },
   "pl": {
+    "nf.body": "Ta prognoza odpłynęła gdzieś poza mapę — strona, której szukasz, nie istnieje, ale pogoda z każdego innego zakątka świata jest o jedno kliknięcie stąd.",
+    "nf.search": "Wyszukaj miasto",
     "nav.airQuality": "Jakość powietrza",
     "nav.airQualityShort": "Powietrze",
     "nav.pollen": "Pyłki",
@@ -3205,6 +3221,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Wiedza dostosowana do branży — uzysk energii słonecznej i wiatrowej, lotnictwo, rolnictwo i warunki morskie."
   },
   "ru": {
+    "nf.body": "Похоже, этот прогноз унесло за пределы карты — нужной страницы здесь нет, зато погода всего остального мира всего в одном клике.",
+    "nf.search": "Найти город",
     "nav.airQuality": "Качество воздуха",
     "nav.airQualityShort": "Воздух",
     "nav.pollen": "Пыльца",
@@ -3603,6 +3621,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Отраслевая аналитика — выработка солнечной и ветровой энергии, авиация, сельское хозяйство и морские условия."
   },
   "uk": {
+    "nf.body": "Цей прогноз загубився десь за межами карти — сторінки, яку ви шукаете, не існує, але погода в усіх інших куточках світу всього за один клік.",
+    "nf.search": "Знайти місто",
     "nav.airQuality": "Якість повітря",
     "nav.airQualityShort": "Повітря",
     "nav.pollen": "Пилок",
@@ -4001,6 +4021,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Галузева аналітика — вироблення сонячної та вітрової енергії, авіація, сільське господарство та морські умови."
   },
   "ro": {
+    "nf.body": "Se pare că această prognoză s-a rătăcit de pe hartă — pagina pe care o cauți nu există, dar vremea din restul lumii e la doar un clic distanță.",
+    "nf.search": "Caută un oraș",
     "nav.airQuality": "Calitatea aerului",
     "nav.airQualityShort": "Aer",
     "nav.pollen": "Polen",
@@ -4399,6 +4421,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informații specifice fiecărui sector — randament energetic solar și eolian, aviație, agricultură și condiții maritime."
   },
   "el": {
+    "nf.body": "Αυτή η πρόγνωση ξέφυγε από τον χάρτη — η σελίδα που ψάχνεις δεν υπάρχει, αλλά ο καιρός παντού αλλού απέχει μόλις ένα κλικ.",
+    "nf.search": "Αναζήτηση πόλης",
     "nav.airQuality": "Ποιότητα αέρα",
     "nav.airQualityShort": "Αέρας",
     "nav.pollen": "Γύρη",
@@ -4797,6 +4821,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Εξειδικευμένες πληροφορίες ανά τομέα — απόδοση ηλιακής & αιολικής ενέργειας, αεροπορία, γεωργία και θαλάσσιες συνθήκες."
   },
   "cs": {
+    "nf.body": "Tahle předpověď se nám zatoulala mimo mapu – stránka, kterou hledáte, neexistuje, ale počasí všude jinde máte na dosah jediného kliknutí.",
+    "nf.search": "Najít město",
     "nav.airQuality": "Kvalita ovzduší",
     "nav.airQualityShort": "Ovzduší",
     "nav.pollen": "Pyl",
@@ -5195,6 +5221,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informace pro konkrétní obory – výnos solární a větrné energie, letectví, zemědělství a podmínky na moři."
   },
   "sk": {
+    "nf.body": "Táto predpoveď sa nám stratila z mapy — stránka, ktorú hľadáte, neexistuje, no počasie všade inde máte na jeden klik.",
+    "nf.search": "Vyhľadať mesto",
     "nav.airQuality": "Kvalita ovzdušia",
     "nav.airQualityShort": "Ovzdušie",
     "nav.pollen": "Peľ",
@@ -5593,6 +5621,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informácie pre konkrétne odvetvia — výnos solárnej a veternej energie, letectvo, poľnohospodárstvo a námorné podmienky."
   },
   "hu": {
+    "nf.body": "Úgy tűnik, ez az előrejelzés lesodródott a térképről – a keresett oldal nem létezik, de a világ többi részének időjárása csupán egy kattintásnyira van.",
+    "nf.search": "Város keresése",
     "nav.airQuality": "Levegőminőség",
     "nav.airQualityShort": "Levegő",
     "nav.pollen": "Pollen",
@@ -5991,6 +6021,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Ágazatspecifikus információk – nap- és szélenergia-hozam, légi közlekedés, mezőgazdaság és tengeri viszonyok.",
   },
   "sv": {
+    "nf.body": "Den här prognosen har blåst bort från kartan – sidan du letar efter finns inte, men vädret överallt annars är bara ett klick bort.",
+    "nf.search": "Sök efter en stad",
     "nav.airQuality": "Luftkvalitet",
     "nav.airQualityShort": "Luft",
     "nav.pollen": "Pollen",
@@ -6389,6 +6421,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorsspecifik information – energiutbyte från sol- och vindkraft, flyg, jordbruk och förhållanden till sjöss.",
   },
   "da": {
+    "nf.body": "Denne prognose er drevet ud af kortet – siden, du leder efter, findes ikke, men vejret alle andre steder er kun et klik væk.",
+    "nf.search": "Søg efter en by",
     "nav.airQuality": "Luftkvalitet",
     "nav.airQualityShort": "Luft",
     "nav.pollen": "Pollen",
@@ -6787,6 +6821,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorspecifik viden — udbytte fra sol- og vindenergi, luftfart, landbrug og maritime forhold."
   },
   "fi": {
+    "nf.body": "Tämä ennuste ajelehti kartan ulkopuolelle – etsimääsi sivua ei ole olemassa, mutta muun maailman sää on vain klikkauksen päässä.",
+    "nf.search": "Hae kaupunkia",
     "nav.airQuality": "Ilmanlaatu",
     "nav.airQualityShort": "Ilma",
     "nav.pollen": "Siitepöly",
@@ -7185,6 +7221,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Toimialakohtaista tietoa – aurinko- ja tuulienergian tuotto, ilmailu, maatalous ja meriolosuhteet."
   },
   "nb": {
+    "nf.body": "Dette værvarselet har drevet av sted utenfor kartet – siden du leter etter finnes ikke, men været overalt ellers er bare ett klikk unna.",
+    "nf.search": "Søk etter en by",
     "nav.airQuality": "Luftkvalitet",
     "nav.airQualityShort": "Luft",
     "nav.pollen": "Pollen",
@@ -7583,6 +7621,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Bransjespesifikk innsikt — produksjon fra sol- og vindenergi, luftfart, landbruk og forhold til sjøs."
   },
   "bg": {
+    "nf.body": "Тази прогноза се е изгубила някъде извън картата — страницата, която търсите, не съществува, но времето навсякъде другаде е само на един клик разстояние.",
+    "nf.search": "Търси град",
     "nav.airQuality": "Качество на въздуха",
     "nav.airQualityShort": "Въздух",
     "nav.pollen": "Прашец",
@@ -7981,6 +8021,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Специализирана информация по сектори — добив на слънчева и вятърна енергия, авиация, селско стопанство и морски условия.",
   },
   "hr": {
+    "nf.body": "Čini se da je ova prognoza odlutala s karte — stranica koju tražite ne postoji, ali vrijeme bilo gdje drugdje udaljeno je samo jedan klik.",
+    "nf.search": "Pretraži grad",
     "nav.airQuality": "Kvaliteta zraka",
     "nav.airQualityShort": "Zrak",
     "nav.pollen": "Pelud",
@@ -8379,6 +8421,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informacije za pojedine sektore — prinos energije sunca i vjetra, zrakoplovstvo, poljoprivreda i uvjeti na moru.",
   },
   "sl": {
+    "nf.body": "Zdi se, da je ta napoved odplula z zemljevida — strani, ki jo iščete, ni, a vreme povsod drugod je le klik stran.",
+    "nf.search": "Poišči mesto",
     "nav.airQuality": "Kakovost zraka",
     "nav.airQualityShort": "Zrak",
     "nav.pollen": "Cvetni prah",
@@ -8777,6 +8821,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorsko prilagojeni vpogledi — donos sončne in vetrne energije, letalstvo, kmetijstvo in razmere na morju."
   },
   "lt": {
+    "nf.body": "Atrodo, kad ši prognozė nuklydo nuo žemėlapio — ieškomo puslapio nėra, bet visų kitų vietų orai vos per vieną spustelėjimą.",
+    "nf.search": "Ieškoti miesto",
     "nav.airQuality": "Oro kokybė",
     "nav.airQualityShort": "Oras",
     "nav.pollen": "Žiedadulkės",
@@ -9175,6 +9221,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektoriui pritaikyta informacija — saulės ir vėjo energijos gamyba, aviacijos, žemės ūkio ir jūrų sąlygos.",
   },
   "lv": {
+    "nf.body": "Šī prognoze ir aizdreifējusi prom no kartes — meklētās lapas nav, taču laikapstākļi visur citur ir tikai viena klikšķa attālumā.",
+    "nf.search": "Meklēt pilsētu",
     "nav.airQuality": "Gaisa kvalitāte",
     "nav.airQualityShort": "Gaiss",
     "nav.pollen": "Putekšņi",
@@ -9573,6 +9621,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Nozarei specifiska informācija — saules un vēja enerģijas ražīgums, aviācija, lauksaimniecība un jūras apstākļi."
   },
   "et": {
+    "nf.body": "See ilmaennustus triivis kaardilt minema — otsitavat lehte pole olemas, kuid mujal valitsev ilm on vaid ühe kliki kaugusel.",
+    "nf.search": "Otsi linna",
     "nav.airQuality": "Õhukvaliteet",
     "nav.airQualityShort": "Õhk",
     "nav.pollen": "Õietolm",
@@ -9971,6 +10021,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Valdkonnapõhine teave — päikese- ja tuuleenergia toodang, lennundus, põllumajandus ja meretingimused."
   },
   "ca": {
+    "nf.body": "Aquesta predicció s'ha esfumat del mapa: la pàgina que busques no existeix, però el temps de la resta del món és a només un clic.",
+    "nf.search": "Cerca una ciutat",
     "nav.airQuality": "Qualitat de l'aire",
     "nav.airQualityShort": "Aire",
     "nav.pollen": "Pol·len",
@@ -10369,6 +10421,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Intel·ligència per sectors: producció d'energia solar i eòlica, aviació, agricultura i condicions marítimes."
   },
   "is": {
+    "nf.body": "Þessi spá hefur fokið út af kortinu — síðan sem þú leitar að er ekki til, en veðrið alls staðar annars staðar er aðeins einum smelli í burtu.",
+    "nf.search": "Leita að borg",
     "nav.airQuality": "Loftgæði",
     "nav.airQualityShort": "Loft",
     "nav.pollen": "Frjókorn",
@@ -10767,6 +10821,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sérsniðin greining eftir geirum — orkuframleiðsla sólar og vinds, flug, landbúnaður og aðstæður á sjó."
   },
   "tr": {
+    "nf.body": "Bu tahmin haritadan kayıp gitmiş — aradığınız sayfa mevcut değil, ama dünyanın geri kalanının hava durumu sadece bir tık uzakta.",
+    "nf.search": "Şehir ara",
     "nav.airQuality": "Hava Kalitesi",
     "nav.airQualityShort": "Hava",
     "nav.pollen": "Polen",
@@ -11165,6 +11221,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektöre özel bilgiler — güneş ve rüzgâr enerjisi verimi, havacılık, tarım ve deniz koşulları.",
   },
   "ar": {
+    "nf.body": "يبدو أنّ هذه التوقعات قد ضلّت طريقها خارج الخريطة — الصفحة التي تبحث عنها غير موجودة، لكنّ طقس بقية العالم على بُعد نقرة واحدة.",
+    "nf.search": "ابحث عن مدينة",
     "nav.airQuality": "جودة الهواء",
     "nav.airQualityShort": "الهواء",
     "nav.pollen": "حبوب اللقاح",
@@ -11563,6 +11621,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "معلومات متخصصة حسب القطاع — إنتاج الطاقة الشمسية وطاقة الرياح، والطيران، والزراعة، والأحوال البحرية."
   },
   "fa": {
+    "nf.body": "انگار این پیش‌بینی از روی نقشه دور افتاده — صفحه‌ای که دنبالش هستید وجود ندارد، اما هوای همه‌جای دیگر فقط یک کلیک با شما فاصله دارد.",
+    "nf.search": "جستجوی شهر",
     "nav.airQuality": "کیفیت هوا",
     "nav.airQualityShort": "هوا",
     "nav.pollen": "گرده",
