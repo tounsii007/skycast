@@ -80,6 +80,9 @@ export interface SeoDict {
   faqWeatherToday: (city: string) => string;
   faqTempNow: (city: string) => string;
   faqRain: (city: string) => string;
+  /** Fuller, nicely-phrased ANSWERS (the matching questions above are short). */
+  faqTempA: (city: string, temp: number, cond: string, feels: number | null) => string;
+  faqRainA: (city: string, prob: number) => string;
 }
 
 const r = (n: number) => Math.round(n);
@@ -114,6 +117,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqWeatherToday: (c) => `What is the weather in ${c} today?`,
     faqTempNow: (c) => `What is the temperature in ${c} right now?`,
     faqRain: (c) => `Will it rain in ${c} today?`,
+    faqTempA: (c, t, cond, f) => `It is currently ${t}°C in ${c} — ${cond}${f != null ? `, and it feels like ${f}°C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `There is a ${p}% chance of rain in ${c} today, so it is worth keeping an umbrella handy.` : `Rain is unlikely in ${c} today — the chance of precipitation is only ${p}%, so it should stay dry.`),
   },
   de: {
     home: "Startseite",
@@ -144,6 +149,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqWeatherToday: (c) => `Wie ist das Wetter heute in ${c}?`,
     faqTempNow: (c) => `Wie warm ist es gerade in ${c}?`,
     faqRain: (c) => `Regnet es heute in ${c}?`,
+    faqTempA: (c, t, cond, f) => `In ${c} sind es derzeit ${t} °C — ${cond}${f != null ? `, gefühlt ${f} °C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Heute liegt die Regenwahrscheinlichkeit in ${c} bei ${p} % — ein Schirm kann sich lohnen.` : `In ${c} ist heute kaum Regen zu erwarten — die Regenwahrscheinlichkeit liegt bei nur ${p} %.`),
   },
   es: {
     home: "Inicio",
@@ -174,6 +181,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqWeatherToday: (c) => `¿Qué tiempo hace hoy en ${c}?`,
     faqTempNow: (c) => `¿Qué temperatura hace ahora en ${c}?`,
     faqRain: (c) => `¿Lloverá hoy en ${c}?`,
+    faqTempA: (c, t, cond, f) => `Ahora mismo en ${c} hace ${t} °C — ${cond}${f != null ? `, con una sensación de ${f} °C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Hoy hay un ${p} % de probabilidad de lluvia en ${c}, así que conviene llevar paraguas.` : `Hoy es poco probable que llueva en ${c}: la probabilidad de precipitación es de solo ${p} %, así que debería permanecer seco.`),
   },
   fr: {
     home: "Accueil",
@@ -204,6 +213,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqWeatherToday: (c) => `Quel temps fait-il aujourd’hui à ${c} ?`,
     faqTempNow: (c) => `Quelle température fait-il à ${c} en ce moment ?`,
     faqRain: (c) => `Va-t-il pleuvoir aujourd’hui à ${c} ?`,
+    faqTempA: (c, t, cond, f) => `Il fait actuellement ${t} °C à ${c} — ${cond}${f != null ? `, ressenti ${f} °C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Il y a aujourd’hui ${p} % de risque de pluie à ${c} — mieux vaut prévoir un parapluie.` : `La pluie est peu probable à ${c} aujourd’hui : la probabilité de précipitations n’est que de ${p} %, le temps devrait rester sec.`),
   },
   it: {
     home: "Home",
@@ -234,6 +245,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqWeatherToday: (c) => `Che tempo fa oggi a ${c}?`,
     faqTempNow: (c) => `Che temperatura c’è ora a ${c}?`,
     faqRain: (c) => `Pioverà oggi a ${c}?`,
+    faqTempA: (c, t, cond, f) => `A ${c} ci sono attualmente ${t} °C — ${cond}${f != null ? `, percepiti ${f} °C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Oggi a ${c} c’è il ${p} % di probabilità di pioggia, meglio tenere a portata un ombrello.` : `Oggi a ${c} è improbabile che piova: la probabilità di precipitazioni è solo del ${p} %, quindi dovrebbe restare asciutto.`),
   },
   pt: {
     home: "Início",
@@ -264,6 +277,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqWeatherToday: (c) => `Como está o tempo hoje em ${c}?`,
     faqTempNow: (c) => `Qual é a temperatura agora em ${c}?`,
     faqRain: (c) => `Vai chover hoje em ${c}?`,
+    faqTempA: (c, t, cond, f) => `Neste momento estão ${t} °C em ${c} — ${cond}${f != null ? `, com sensação de ${f} °C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Hoje há ${p} % de probabilidade de chuva em ${c}, por isso convém levar guarda-chuva.` : `Hoje é pouco provável que chova em ${c} — a probabilidade de precipitação é de apenas ${p} %, por isso deve permanecer seco.`),
   },
   nl: {
     home: "Home",
@@ -294,6 +309,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqWeatherToday: (c) => `Wat voor weer is het vandaag in ${c}?`,
     faqTempNow: (c) => `Hoe warm is het nu in ${c}?`,
     faqRain: (c) => `Gaat het vandaag regenen in ${c}?`,
+    faqTempA: (c, t, cond, f) => `In ${c} is het nu ${t} °C — ${cond}${f != null ? `, gevoelstemperatuur ${f} °C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Vandaag is er ${p} % kans op regen in ${c}, dus een paraplu is aan te raden.` : `Regen is vandaag onwaarschijnlijk in ${c} — de kans op neerslag is slechts ${p} %, dus het blijft waarschijnlijk droog.`),
   },
 };
 

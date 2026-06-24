@@ -211,12 +211,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
   const faqs = [
     { q: t.faqWeatherToday(city.name), a: summary },
-    { q: t.faqTempNow(city.name), a: `${round(c.temperature)}°C, ${cond.toLowerCase()}.` },
+    { q: t.faqTempNow(city.name), a: t.faqTempA(city.name, round(c.temperature), cond, feels != null ? round(feels) : null) },
   ];
   if (today) {
     faqs.push({
       q: t.faqRain(city.name),
-      a: today.precipitationProbability >= 30 ? `${round(today.precipitationProbability)}%.` : `${round(today.precipitationProbability)}%.`,
+      a: t.faqRainA(city.name, round(today.precipitationProbability)),
     });
   }
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
