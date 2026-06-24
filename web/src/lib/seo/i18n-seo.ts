@@ -54,6 +54,8 @@ export interface SeoDict {
   freshness: string;
   feelsLike: string;
   next24h: (city: string) => string;
+  peakRain: (p: number) => string;
+  hourlyAria: (city: string) => string;
   airPollen: string;
   forecast16: string;
   nearbyCities: string;
@@ -93,6 +95,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     freshness: "Live forecast, updated continuously. Data: Open-Meteo & MET Norway.",
     feelsLike: "Feels like",
     next24h: (c) => `Next 24 Hours in ${c}`,
+    peakRain: (p) => `Peak rain chance in the next 24 h: ${p}%.`,
+    hourlyAria: (c) => `Hourly temperature forecast for ${c}`,
     airPollen: "Air Quality & Pollen",
     forecast16: "16-Day Forecast",
     nearbyCities: "Nearby Cities",
@@ -125,6 +129,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     freshness: "Live-Vorhersage, laufend aktualisiert. Daten: Open-Meteo & MET Norway.",
     feelsLike: "Gefühlt",
     next24h: (c) => `Nächste 24 Stunden in ${c}`,
+    peakRain: (p) => `Höchste Regenwahrscheinlichkeit in den nächsten 24 Std.: ${p} %.`,
+    hourlyAria: (c) => `Stündliche Temperaturvorhersage für ${c}`,
     airPollen: "Luftqualität & Pollen",
     forecast16: "16-Tage-Vorhersage",
     nearbyCities: "Städte in der Nähe",
@@ -157,6 +163,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     freshness: "Pronóstico en directo, actualizado continuamente. Datos: Open-Meteo y MET Norway.",
     feelsLike: "Sensación",
     next24h: (c) => `Próximas 24 horas en ${c}`,
+    peakRain: (p) => `Probabilidad máxima de lluvia en las próximas 24 h: ${p} %.`,
+    hourlyAria: (c) => `Pronóstico de temperatura por horas para ${c}`,
     airPollen: "Calidad del aire y polen",
     forecast16: "Predicción a 16 días",
     nearbyCities: "Ciudades cercanas",
@@ -189,6 +197,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     freshness: "Prévisions en direct, mises à jour en continu. Données : Open-Meteo et MET Norway.",
     feelsLike: "Ressenti",
     next24h: (c) => `Prochaines 24 heures à ${c}`,
+    peakRain: (p) => `Probabilité de pluie maximale sur 24 h : ${p} %.`,
+    hourlyAria: (c) => `Prévisions de température horaires pour ${c}`,
     airPollen: "Qualité de l’air et pollen",
     forecast16: "Prévisions sur 16 jours",
     nearbyCities: "Villes à proximité",
@@ -221,6 +231,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     freshness: "Previsioni in tempo reale, aggiornate di continuo. Dati: Open-Meteo e MET Norway.",
     feelsLike: "Percepita",
     next24h: (c) => `Prossime 24 ore a ${c}`,
+    peakRain: (p) => `Probabilità massima di pioggia nelle prossime 24 h: ${p} %.`,
+    hourlyAria: (c) => `Previsioni orarie della temperatura per ${c}`,
     airPollen: "Qualità dell’aria e polline",
     forecast16: "Previsioni a 16 giorni",
     nearbyCities: "Città vicine",
@@ -253,6 +265,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     freshness: "Previsão ao vivo, atualizada continuamente. Dados: Open-Meteo e MET Norway.",
     feelsLike: "Sensação",
     next24h: (c) => `Próximas 24 horas em ${c}`,
+    peakRain: (p) => `Probabilidade máxima de chuva nas próximas 24 h: ${p} %.`,
+    hourlyAria: (c) => `Previsão de temperatura por hora para ${c}`,
     airPollen: "Qualidade do ar e pólen",
     forecast16: "Previsão de 16 dias",
     nearbyCities: "Cidades próximas",
@@ -285,6 +299,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     freshness: "Live verwachting, doorlopend bijgewerkt. Bron: Open-Meteo & MET Norway.",
     feelsLike: "Gevoelstemperatuur",
     next24h: (c) => `Komende 24 uur in ${c}`,
+    peakRain: (p) => `Hoogste regenkans in de komende 24 uur: ${p}%.`,
+    hourlyAria: (c) => `Uurlijkse temperatuurvoorspelling voor ${c}`,
     airPollen: "Luchtkwaliteit & pollen",
     forecast16: "16-daagse verwachting",
     nearbyCities: "Steden in de buurt",

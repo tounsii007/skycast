@@ -401,7 +401,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <section className="rounded-3xl glass p-5" aria-label="Hourly forecast">
           <h2 className="text-sm font-semibold text-ink">{t.next24h(city.name)}</h2>
           <div className="mt-3">
-            <CityHourly times={hours.map((h) => h.time)} temps={hours.map((h) => h.temperature)} precip={hours.map((h) => h.precipitationProbability)} label={city.name} timezone={fc.timezone} />
+            <CityHourly
+            times={hours.map((h) => h.time)}
+            temps={hours.map((h) => h.temperature)}
+            timezone={fc.timezone}
+            ariaLabel={t.hourlyAria(city.name)}
+            peakRain={(() => {
+              const mp = Math.max(...hours.map((h) => h.precipitationProbability), 0);
+              return mp > 0 ? t.peakRain(round(mp)) : null;
+            })()}
+          />
           </div>
         </section>
       )}
