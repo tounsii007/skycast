@@ -9,6 +9,7 @@ import { weatherScore } from "@/lib/seo/weather-score";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ACCENTS } from "@/lib/colors";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
@@ -107,7 +108,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-dim tnum">
                     <span className="text-ink-soft">{cond}</span>
                     <span className="inline-flex items-center gap-0.5">
-                      <ArrowUp className="size-2.5 text-hot" aria-hidden="true" />{round(r.tempMax)}°
+                      <ArrowUp className="size-2.5 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{round(r.tempMax)}°</span>
                       <ArrowDown className="ms-0.5 size-2.5 text-cold" aria-hidden="true" />{round(r.tempMin)}°
                     </span>
                     <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{round(r.windSpeed)} km/h</span>

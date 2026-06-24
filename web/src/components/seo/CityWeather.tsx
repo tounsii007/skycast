@@ -18,6 +18,7 @@ import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, levelLabel, LEVEL_COLORS, type FactMetric } from "@/lib/seo/fact-levels";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { Sunrise, Sunset, Wind } from "lucide-react";
 import type { ForecastVariant } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
@@ -293,7 +294,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             label={cond}
             className="size-16 shrink-0 self-center text-ink sm:size-20"
           />
-          <span className="tnum text-6xl font-light leading-none text-ink">{round(c.temperature)}°</span>
+          <span className={hotCls("tnum text-6xl font-light leading-none text-ink", c.temperature)} style={hotStyle(c.temperature)}>{round(c.temperature)}°</span>
           <div className="pb-1">
             <div className="text-lg font-medium text-ink">{cond}</div>
             <div className="text-sm text-ink-soft">{t.feelsLike} {round(c.apparentTemperature)}°C</div>
@@ -306,9 +307,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             return (
               <div key={f.label} className="inset-surface rounded-2xl px-3 py-2.5">
                 <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{f.label}</dt>
-                <dd className={`tnum mt-1 text-sm font-semibold ${color ? "" : "text-ink"}`} style={color ? { color } : undefined}>{f.value}</dd>
+                <dd className={`tnum mt-1 text-sm font-semibold ${lvl === 3 ? "skycast-alarm" : color ? "" : "text-ink"}`} style={color ? { color } : undefined}>{f.value}</dd>
                 {lvl != null && color && (
-                  <span className="mt-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide" style={{ background: `${color}1f`, color }}>
+                  <span className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${lvl === 3 ? "skycast-alarm" : ""}`} style={{ background: `${color}1f`, color }}>
                     <span className="size-1 rounded-full" style={{ background: color }} />
                     {levelLabel(lang, lvl)}
                   </span>

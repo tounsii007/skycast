@@ -11,6 +11,7 @@ import { motion } from "framer-motion";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { fmtTemp } from "@/lib/units";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCity } from "@/lib/place-i18n";
 
 export interface CityData {
@@ -46,7 +47,7 @@ export function CountryCities({
               <span className="truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(c.name, code)}</span>
               {temp && (
                 <span className="tnum shrink-0 text-xs" aria-label={`${fmtTemp(temp.max, units, true, tag)} / ${fmtTemp(temp.min, units, true, tag)}`}>
-                  <span className="text-hot">{fmtTemp(temp.max, units, false, tag)}°</span>
+                  <span className={hotCls("text-hot", temp.max)} style={hotStyle(temp.max)}>{fmtTemp(temp.max, units, false, tag)}°</span>
                   <span className="text-ink-dim">/</span>
                   <span className="text-cold">{fmtTemp(temp.min, units, false, tag)}°</span>
                 </span>

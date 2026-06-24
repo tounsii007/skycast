@@ -7,6 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtSpeed, fmtTemp, fmtZoned, tempColor } from "@/lib/units";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -49,7 +50,7 @@ export function TenDay() {
       <div className="flex items-center justify-between">
         <CardLabel>{t("sec.fifteenDay")}</CardLabel>
         <span className="tnum text-xs text-ink-dim">
-          {fmtTemp(weekMin, units, true, tag)} · {fmtTemp(weekMax, units, true, tag)}
+          {fmtTemp(weekMin, units, true, tag)} · <span className={hotCls("", weekMax)} style={hotStyle(weekMax)}>{fmtTemp(weekMax, units, true, tag)}</span>
         </span>
       </div>
       <div className="mt-2 flex flex-col">
@@ -123,7 +124,7 @@ export function TenDay() {
                       />
                     )}
                   </div>
-                  <span className="tnum w-7 text-xs font-medium text-ink">{fmtTemp(d.tempMax, units, true, tag)}</span>
+                  <span className={hotCls("tnum w-7 text-xs font-medium text-ink", d.tempMax)} style={hotStyle(d.tempMax)}>{fmtTemp(d.tempMax, units, true, tag)}</span>
                   {/* Warmer / cooler than the previous day — a glanceable trend
                       column (fixed width so the bars stay aligned). */}
                   <span className="flex w-3 shrink-0 justify-center" aria-hidden="true">

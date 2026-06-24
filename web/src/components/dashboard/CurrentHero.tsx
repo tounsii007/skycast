@@ -17,6 +17,7 @@ import { Sparkline } from "@/components/ui/Sparkline";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { BRAND } from "@/lib/colors";
+import { hotCls, hotStyle } from "@/lib/hot";
 
 // Chip-grid stagger: tiles fade/rise in just after the headline scale-in settles.
 // Variant-based so it sidesteps the react-compiler manual-memo rule.
@@ -174,7 +175,7 @@ export function CurrentHero() {
             transition={{ duration: 0.5, delay: 0.05 }}
             className="flex items-start"
           >
-            <span className="tnum text-[5.5rem] font-light leading-[0.85] tracking-tighter text-ink sm:text-[6.5rem]">
+            <span className={hotCls("tnum text-[5.5rem] font-light leading-[0.85] tracking-tighter text-ink sm:text-[6.5rem]", c.temperature)} style={hotStyle(c.temperature)}>
               <CountUp value={c.temperature} format={(n) => fmtTemp(n, units, false, tag)} duration={0.9} />
             </span>
             <span className="mt-3 text-xl font-medium text-ink-soft">{u}</span>
@@ -195,7 +196,7 @@ export function CurrentHero() {
             {today && (
               <>
                 <div className="mt-1 flex items-center gap-3 text-sm text-ink-soft">
-                  <span className="tnum flex items-center gap-1">
+                  <span className={hotCls("tnum flex items-center gap-1", today.tempMax)} style={hotStyle(today.tempMax)}>
                     <ArrowUp className="size-3.5 text-hot" />
                     {fmtTemp(today.tempMax, units, true, tag)}
                   </span>
