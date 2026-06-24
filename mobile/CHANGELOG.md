@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.20
+- Verification checkpoint (no functional change): analyze (lib+test) clean,
+  257 tests green, web build succeeds — the modernization pass is in a stable,
+  releasable state.
+
 ## 1.4.19
 - Maintainability: extracted the Haversine distance into a testable
   `core/utils/geo.dart` (used by the home "nearby cities" strip) with unit tests
