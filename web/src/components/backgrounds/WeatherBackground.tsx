@@ -12,40 +12,45 @@ interface Props {
 // Each weather state has a visibly DISTINCT colour, brightest by day, so the whole app's
 // backdrop reads the current conditions at a glance: clear → bright sky-blue, partly → softer
 // blue, cloudy/fog → grey, drizzle/rain → deeper steel-grey, snow → pale icy white-blue,
-// thunder → dark slate. The top band carries the colour while the bottom always settles to a
-// dark anchor so the glass UI + text keep their contrast. Night variants stay deep + moody.
+// thunder → dark slate. The top band carries the colour while the bottom always settles into
+// the app's OWN base tokens (--color-bg-soft → --color-bg) — the same dark-navy family the
+// glass cards (--color-panel) are built on — so the page background and the cards read as one
+// cohesive surface by construction. Panel opacity is left untouched (contrast-load-bearing,
+// pinned by contrast.test.ts). Night variants stay deep + moody.
+const BASE = "var(--color-bg-soft)";
+const ANCHOR = "var(--color-bg)";
 const GRADIENTS: Record<WeatherKind, { day: string; night: string }> = {
   clear: {
-    day: "radial-gradient(135% 100% at 72% -16%, #7cb4f5 0%, #4f8be6 22%, #2c5bb0 46%, #16244e 74%, #080f24 100%)",
-    night: "radial-gradient(120% 90% at 80% -10%, #18234d 0%, #0a1130 45%, #05080f 100%)",
+    day: `radial-gradient(135% 100% at 72% -16%, #7cb4f5 0%, #4f8be6 20%, #2c5bb0 40%, #14224c 60%, ${BASE} 80%, ${ANCHOR} 100%)`,
+    night: `radial-gradient(120% 90% at 80% -10%, #18234d 0%, #0b1430 44%, ${BASE} 74%, ${ANCHOR} 100%)`,
   },
   partly: {
-    day: "radial-gradient(135% 100% at 70% -14%, #6aa1ea 0%, #3f6cc4 26%, #233f86 52%, #131f44 78%, #080d20 100%)",
-    night: "radial-gradient(120% 90% at 78% -8%, #14223f 0%, #0a1228 48%, #05080f 100%)",
+    day: `radial-gradient(135% 100% at 70% -14%, #6aa1ea 0%, #3f6cc4 24%, #233f86 46%, #131f44 64%, ${BASE} 84%, ${ANCHOR} 100%)`,
+    night: `radial-gradient(120% 90% at 78% -8%, #14223f 0%, #0a1228 46%, ${BASE} 76%, ${ANCHOR} 100%)`,
   },
   cloudy: {
-    day: "linear-gradient(180deg, #46506a 0%, #2b3650 38%, #161e34 70%, #0a0f1d 100%)",
-    night: "linear-gradient(180deg, #131a2e 0%, #0b1120 50%, #05080f 100%)",
+    day: `linear-gradient(180deg, #46506a 0%, #2b3650 32%, #161e34 56%, ${BASE} 80%, ${ANCHOR} 100%)`,
+    night: `linear-gradient(180deg, #131a2e 0%, #0b1120 48%, ${BASE} 78%, ${ANCHOR} 100%)`,
   },
   fog: {
-    day: "linear-gradient(180deg, #525c6e 0%, #353e50 42%, #1b2230 72%, #0c111b 100%)",
-    night: "linear-gradient(180deg, #1a2030 0%, #11151f 50%, #080a12 100%)",
+    day: `linear-gradient(180deg, #525c6e 0%, #353e50 34%, #1b2230 58%, ${BASE} 82%, ${ANCHOR} 100%)`,
+    night: `linear-gradient(180deg, #1a2030 0%, #11151f 48%, ${BASE} 78%, ${ANCHOR} 100%)`,
   },
   drizzle: {
-    day: "linear-gradient(180deg, #3a4660 0%, #232f48 44%, #131c32 72%, #080d1b 100%)",
-    night: "linear-gradient(180deg, #121b32 0%, #0b1222 50%, #05080f 100%)",
+    day: `linear-gradient(180deg, #3a4660 0%, #232f48 34%, #131c32 58%, ${BASE} 82%, ${ANCHOR} 100%)`,
+    night: `linear-gradient(180deg, #121b32 0%, #0b1222 48%, ${BASE} 78%, ${ANCHOR} 100%)`,
   },
   rain: {
-    day: "linear-gradient(180deg, #353f56 0%, #1f2940 46%, #111a2e 72%, #070c18 100%)",
-    night: "linear-gradient(180deg, #101931 0%, #0a1120 50%, #04070f 100%)",
+    day: `linear-gradient(180deg, #353f56 0%, #1f2940 36%, #111a2e 58%, ${BASE} 82%, ${ANCHOR} 100%)`,
+    night: `linear-gradient(180deg, #101931 0%, #0a1120 48%, ${BASE} 78%, ${ANCHOR} 100%)`,
   },
   snow: {
-    day: "linear-gradient(180deg, #aebfde 0%, #6979a0 30%, #36436a 60%, #18223c 100%)",
-    night: "linear-gradient(180deg, #16213d 0%, #0e1830 50%, #070c1a 100%)",
+    day: `linear-gradient(180deg, #aebfde 0%, #6979a0 26%, #36436a 50%, #18223c 70%, ${BASE} 88%, ${ANCHOR} 100%)`,
+    night: `linear-gradient(180deg, #16213d 0%, #0e1830 48%, ${BASE} 78%, ${ANCHOR} 100%)`,
   },
   thunder: {
-    day: "linear-gradient(180deg, #2b3048 0%, #181d34 44%, #0d1124 72%, #05070f 100%)",
-    night: "linear-gradient(180deg, #0f1430 0%, #090e22 50%, #04060d 100%)",
+    day: `linear-gradient(180deg, #2b3048 0%, #181d34 36%, #0d1124 60%, ${BASE} 84%, ${ANCHOR} 100%)`,
+    night: `linear-gradient(180deg, #0f1430 0%, #090e22 48%, ${BASE} 78%, ${ANCHOR} 100%)`,
   },
 };
 
