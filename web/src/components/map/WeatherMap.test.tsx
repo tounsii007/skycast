@@ -89,6 +89,13 @@ vi.mock("@/lib/open-meteo", () => ({
   getCurrentBrief: vi.fn().mockResolvedValue(null),
 }));
 vi.mock("@/lib/world-cities", () => ({ WORLD_CITIES: [] }));
+// The map now selects in-view cities/anchors via same-origin API routes (the
+// worldwide dataset stays server-side). Stub the client fetchers so the headless
+// mount neither hits the network nor needs the dataset.
+vi.mock("@/lib/map-cities-client", () => ({
+  fetchMapCities: vi.fn().mockResolvedValue([]),
+  fetchCountryAnchors: vi.fn().mockResolvedValue([]),
+}));
 vi.mock("@/lib/use-geolocate", () => ({ useGeolocate: () => ({ locate: vi.fn(), status: "idle" }) }));
 vi.mock("@/lib/location-context", () => ({
   useLocation: () => ({

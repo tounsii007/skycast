@@ -37,7 +37,8 @@ import { prunePillOverlaps } from "@/lib/pill-overlap";
 import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { layerSpec } from "@/lib/outlook-layers";
-import { WORLD_CITIES, type City } from "@/lib/world-cities";
+import type { City } from "@/lib/world-cities";
+import { fetchMapCities, fetchCountryAnchors, type CountryAnchor } from "@/lib/map-cities-client";
 import {
   BASEMAPS,
   BASEMAP_LIST,
@@ -81,15 +82,6 @@ function prefersReducedMotion(): boolean {
   );
 }
 
-/** Population floor for showing a city pill, easing down as the user zooms in. */
-function popFloor(zoom: number): number {
-  if (zoom <= 3) return 3_000_000;
-  if (zoom <= 4) return 1_200_000;
-  if (zoom <= 5) return 500_000;
-  if (zoom <= 6) return 50_000;
-  return 0;
-}
-
 /** Cap on city pills, scaled by zoom and thinned on narrow viewports. */
 function pillCap(zoom: number): number {
   const base = zoom >= 8 ? 120 : 50;
@@ -103,27 +95,6 @@ function pillCap(zoom: number): number {
  *  names. So zoomed out you see which country each coloured region is, and zoomed
  *  in you see the towns near the view — always legible over a vivid overlay. */
 const COUNTRY_ZOOM = 5.2;
-
-/** One label anchor per country = the population-weighted centroid of its cities
- *  (stays on populated land, unlike a bbox centre), with the country's total pop
- *  for label priority. Computed once when this code-split chunk loads. */
-const COUNTRY_ANCHORS: { cc: string; lat: number; lon: number; pop: number }[] = (() => {
-  const acc = new Map<string, { lat: number; lon: number; pop: number }>();
-  for (const c of WORLD_CITIES) {
-    const a = acc.get(c.countryCode);
-    if (a) {
-      a.lat += c.lat * c.pop;
-      a.lon += c.lon * c.pop;
-      a.pop += c.pop;
-    } else {
-      acc.set(c.countryCode, { lat: c.lat * c.pop, lon: c.lon * c.pop, pop: c.pop });
-    }
-  }
-  return [...acc.entries()]
-    .map(([cc, a]) => ({ cc, lat: a.lat / a.pop, lon: a.lon / a.pop, pop: a.pop }))
-    .filter((x) => x.pop > 400_000)
-    .sort((a, b) => b.pop - a.pop);
-})();
 
 interface PlaceLabel {
   key: string;
@@ -349,6 +320,13 @@ export function WeatherMap() {
   const sampleCtrlRef = useRef<AbortController | null>(null);
   const cityReqRef = useRef(0);
   const cityCtrlRef = useRef<AbortController | null>(null);
+  // Place-label (zoomed-in city names) fetch sequencing — its own controller so a
+  // pan supersedes the previous label query without touching the pill request.
+  const labelReqRef = useRef(0);
+  const labelCtrlRef = useRef<AbortController | null>(null);
+  // Per-country label anchors, loaded once from the server (a small derived
+  // summary — NOT the worldwide dataset) and filtered to the view client-side.
+  const countryAnchorsRef = useRef<CountryAnchor[]>([]);
   const inspectReqRef = useRef(0);
   const inspectCtrlRef = useRef<AbortController | null>(null);
   const inspectMarkerRef = useRef<Marker | null>(null);
@@ -506,6 +484,7 @@ export function WeatherMap() {
       if (baseFadeTimerRef.current != null) clearTimeout(baseFadeTimerRef.current);
       sampleCtrlRef.current?.abort();
       cityCtrlRef.current?.abort();
+      labelCtrlRef.current?.abort();
       inspectCtrlRef.current?.abort();
       mapRef.current?.remove();
       mapRef.current = null;
@@ -556,6 +535,20 @@ export function WeatherMap() {
       });
     return () => ctrl.abort();
   }, [rvReload]);
+
+  /* ---- load the per-country label anchors once (server-selected, not bundled) ---- */
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetchCountryAnchors(ctrl.signal)
+      .then((a) => {
+        countryAnchorsRef.current = a;
+        computeLabelsRef.current(); // re-label now that anchors exist (no-op until ready)
+      })
+      .catch(() => {
+        /* anchors are decorative — a failed load just means no country labels */
+      });
+    return () => ctrl.abort();
+  }, []);
 
   /* ---- recenter when the place changes ---- */
   const framedRef = useRef(false);
@@ -718,13 +711,11 @@ export function WeatherMap() {
       const e = b.getEast();
       const s = b.getSouth();
       const n = b.getNorth();
-      const floor = popFloor(z);
-      // east < west means the view straddles the antimeridian — accept either
-      // side (mirrors the place-label path so pills + labels agree at the dateline).
-      const lonOk = (lon: number) => (e >= w ? lon >= w && lon <= e : lon >= w || lon <= e);
-      const inView = WORLD_CITIES.filter((c) => c.pop >= floor && c.lat >= s && c.lat <= n && lonOk(c.lon))
-        .sort((a, c) => c.pop - a.pop)
-        .slice(0, pillCap(z));
+      // The bbox + population selection runs SERVER-SIDE over the worldwide dataset
+      // (/api/map/places) — the browser never ships or scans it. pillCap is
+      // viewport-derived, so the client passes it as the cap.
+      const inView = await fetchMapCities({ w, s, e, n }, z, pillCap(z), ctrl.signal);
+      if (cityReqRef.current !== reqId) return;
       const lats = [c0.lat, ...inView.map((c) => c.lat)];
       const lons = [c0.lng, ...inView.map((c) => c.lon)];
       const cw = await getCurrentForCoords(lats, lons, ctrl.signal);
@@ -785,7 +776,7 @@ export function WeatherMap() {
      Reads the map directly so it sees the live zoom + bounds on every settle
      (including pure pans, where the zoom state is unchanged). Reassigned each
      render so it closes over the current locale + cities toggle. */
-  computeLabelsRef.current = () => {
+  computeLabelsRef.current = async () => {
     const m = mapRef.current;
     if (!m || !ready) return;
     const z = m.getZoom();
@@ -794,26 +785,42 @@ export function WeatherMap() {
     const east = b.getEast();
     const south = b.getSouth();
     const north = b.getNorth();
-    // East < west means the view straddles the antimeridian — accept either side.
-    const lonOk = (lon: number) => (east >= west ? lon >= west && lon <= east : lon >= west || lon <= east);
-    const inView = (lat: number, lon: number) => lat >= south && lat <= north && lonOk(lon);
 
-    let next: PlaceLabel[] = [];
     if (z < COUNTRY_ZOOM) {
-      // Zoomed out: name each country (anchors are pre-sorted by population).
-      next = COUNTRY_ANCHORS.filter((a) => inView(a.lat, a.lon))
+      // Zoomed out: name each country from the server-loaded anchors (a small
+      // ~200-entry summary, NOT the worldwide dataset). East < west straddles the
+      // antimeridian — accept either side.
+      const lonOk = (lon: number) => (east >= west ? lon >= west && lon <= east : lon >= west || lon <= east);
+      const next: PlaceLabel[] = countryAnchorsRef.current
+        .filter((a) => a.lat >= south && a.lat <= north && lonOk(a.lon))
         .slice(0, 26)
         .map((a) => ({ key: `co:${a.cc}`, lat: a.lat, lon: a.lon, text: localizedCountry(a.cc, code, a.cc), prio: a.pop, country: true }));
+      labelReqRef.current++; // supersede any in-flight city-label fetch
+      labelCtrlRef.current?.abort();
+      setPlaceLabels(next);
     } else if (!showCities) {
       // Zoomed in with pills off: name the towns near the view (pills carry the
-      // city names when they're on, so labels would just duplicate them).
-      const floor = popFloor(z);
-      next = WORLD_CITIES.filter((c) => c.pop >= floor && inView(c.lat, c.lon))
-        .sort((a, c) => c.pop - a.pop)
-        .slice(0, 80)
-        .map((c) => ({ key: `ci:${c.name}:${c.countryCode}`, lat: c.lat, lon: c.lon, text: localizedCity(c.name, code), prio: c.pop, country: false }));
+      // city names when they're on, so labels would just duplicate them). The
+      // bbox + population selection runs SERVER-SIDE over the worldwide dataset.
+      const reqId = ++labelReqRef.current;
+      labelCtrlRef.current?.abort();
+      const ctrl = new AbortController();
+      labelCtrlRef.current = ctrl;
+      try {
+        const cities = await fetchMapCities({ w: west, s: south, e: east, n: north }, z, 80, ctrl.signal);
+        if (labelReqRef.current !== reqId) return;
+        setPlaceLabels(
+          cities.map((c) => ({ key: `ci:${c.name}:${c.countryCode}`, lat: c.lat, lon: c.lon, text: localizedCity(c.name, code), prio: c.pop, country: false })),
+        );
+      } catch (err) {
+        if ((err as { name?: string })?.name !== "AbortError" && labelReqRef.current === reqId) setPlaceLabels([]);
+      }
+    } else {
+      // Zoomed in with pills ON: the pills carry the city names, so no labels.
+      labelReqRef.current++;
+      labelCtrlRef.current?.abort();
+      setPlaceLabels([]);
     }
-    setPlaceLabels(next);
   };
 
   /* ---- first load + re-fetch when cities toggle / ready changes ---- */
