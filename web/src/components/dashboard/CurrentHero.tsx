@@ -268,16 +268,23 @@ export function CurrentHero() {
             <motion.div
               key={chip.label}
               variants={reduce ? undefined : TILE_V}
-              whileHover={reduce ? undefined : { y: -3, boxShadow: `0 10px 28px -12px ${chip.accent}66`, borderColor: `${chip.accent}55` }}
+              whileHover={reduce ? undefined : { y: -3, boxShadow: `inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 38px -16px ${chip.accent}55`, borderColor: `${chip.accent}40` }}
               whileTap={reduce ? undefined : { scale: 0.985 }}
               transition={{ type: "spring", stiffness: 380, damping: 26 }}
-              className="relative overflow-hidden rounded-2xl px-3.5 py-3"
-              style={{ background: "rgba(255,255,255,0.045)", border: `1px solid ${chip.accent}24` }}
+              className="relative overflow-hidden rounded-2xl px-3.5 py-3 [backdrop-filter:blur(8px)]"
+              // Floating glass panel (iter 2): a soft top-lit fill (top reflection),
+              // a near-invisible neutral hairline (~60% dimmer than the old tinted
+              // outline), an inset top highlight + a soft drop shadow for depth.
+              style={{
+                background: "linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.022) 46%)",
+                border: "1px solid rgba(255,255,255,0.06)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 32px -20px rgba(2,6,16,0.85)",
+              }}
             >
-              {/* faint category wash in the corner for identity + depth */}
+              {/* faint category wash in the corner — subtle internal glow for identity + depth */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-6 -top-6 size-16 rounded-full opacity-50 blur-2xl"
+                className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl"
                 style={{ background: chip.accent }}
               />
               <div className="relative text-[10px] font-semibold uppercase leading-tight tracking-[0.04em] text-ink-dim [overflow-wrap:anywhere]">
