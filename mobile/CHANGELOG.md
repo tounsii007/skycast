@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.19
+- Maintainability: extracted the Haversine distance into a testable
+  `core/utils/geo.dart` (used by the home "nearby cities" strip) with unit tests
+  (Berlin–Munich, London–Paris, symmetry).
+
 ## 1.4.18
 - Consistency: Pro and Outlook now use the shared SkyAppBar (explicit, localized
   back button + unified title styling) like the other weather centers, instead of

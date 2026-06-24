@@ -1,7 +1,7 @@
 name: skycast_mobile
 description: "SKYCAST — AI-powered Weather Intelligence Platform."
 publish_to: 'none'
-version: 1.4.18+34
+version: 1.4.19+35
 
 environment:
   sdk: ^3.11.5

@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +16,7 @@ import '../../severe/domain/alerts.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
+import '../../../core/utils/geo.dart';
 import '../../cities/data/world_cities.dart';
 import 'widgets/current_hero.dart';
 import 'widgets/forecast_sections.dart';
@@ -277,7 +277,7 @@ class _NearbyCities extends ConsumerWidget {
   List<City> _nearby(List<City> all, double lat, double lon) {
     final hits = <({City city, double km})>[];
     for (final c in all) {
-      final km = _haversineKm(lat, lon, c.lat, c.lon);
+      final km = haversineKm(lat, lon, c.lat, c.lon);
       if (km > 0.5 && km <= _radiusKm) hits.add((city: c, km: km));
     }
     hits.sort((a, b) => a.km.compareTo(b.km));
@@ -311,15 +311,6 @@ class _NearbyChip extends StatelessWidget {
           ),
         ),
       );
-}
-
-double _haversineKm(double lat1, double lon1, double lat2, double lon2) {
-  const r = 6371.0;
-  final dLat = (lat2 - lat1) * math.pi / 180;
-  final dLon = (lon2 - lon1) * math.pi / 180;
-  final a = math.sin(dLat / 2) * math.sin(dLat / 2) +
-      math.cos(lat1 * math.pi / 180) * math.cos(lat2 * math.pi / 180) * math.sin(dLon / 2) * math.sin(dLon / 2);
-  return r * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
 }
 
 class _OfflineBanner extends StatelessWidget {
