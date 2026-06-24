@@ -119,15 +119,15 @@ export default async function BestTimeToVisitPage({ params }: Props) {
         <span className="text-ink-soft">Best time to visit · {p.name}</span>
       </nav>
 
-      <header>
+      <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Best Time to Visit {p.name}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
       </header>
 
       {bestNames.length > 0 && (
         <div className="flex flex-wrap gap-2">
-          {bestNames.map((n) => (
-            <span key={n} className="rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: `${ACCENTS.good}1f`, color: ACCENTS.good }}>{n}</span>
+          {bestNames.map((n, i) => (
+            <span key={n} className="animate-rise rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: `${ACCENTS.good}1f`, color: ACCENTS.good, boxShadow: `0 0 12px ${ACCENTS.good}22`, animationDelay: `${i * 0.05}s` }}>{n}</span>
           ))}
         </div>
       )}
