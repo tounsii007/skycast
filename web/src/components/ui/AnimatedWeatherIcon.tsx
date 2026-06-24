@@ -138,8 +138,8 @@ function Rain({ heavy = false }: { heavy?: boolean }) {
   );
 }
 
-function Snow() {
-  const xs = [25, 32, 39];
+function Snow({ heavy = false }: { heavy?: boolean }) {
+  const xs = heavy ? [22, 28, 34, 40, 46] : [25, 32, 39];
   return (
     <g>
       {xs.map((x, i) => (
@@ -147,10 +147,44 @@ function Snow() {
           key={i}
           cx={x}
           cy={47}
-          r={1.9}
+          r={heavy ? 2.1 : 1.9}
           fill={ICON.snow}
           animate={{ y: [0, 13], x: [0, 2.5, -2.5, 0], opacity: [0, 1, 1, 0] }}
-          transition={{ duration: 2.4, delay: i * 0.45, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: heavy ? 1.8 : 2.4, delay: i * (heavy ? 0.26 : 0.45), repeat: Infinity, ease: "linear" }}
+        />
+      ))}
+    </g>
+  );
+}
+
+// Sleet / freezing rain — a mix of falling rain streaks and snow grains, for the WMO
+// freezing-drizzle / freezing-rain codes that otherwise looked like plain rain.
+function Sleet() {
+  return (
+    <g>
+      {[26, 38].map((x, i) => (
+        <motion.line
+          key={`r${i}`}
+          x1={x}
+          y1={46}
+          x2={x - 2}
+          y2={51}
+          stroke={ICON.rain}
+          strokeWidth={2.4}
+          strokeLinecap="round"
+          animate={{ y: [0, 11], opacity: [0, 1, 0] }}
+          transition={{ duration: 0.9, delay: i * 0.3, repeat: Infinity, ease: "easeIn" }}
+        />
+      ))}
+      {[32, 44].map((x, i) => (
+        <motion.circle
+          key={`s${i}`}
+          cx={x}
+          cy={47}
+          r={1.7}
+          fill={ICON.snow}
+          animate={{ y: [0, 12], x: [0, 2, -2, 0], opacity: [0, 1, 1, 0] }}
+          transition={{ duration: 2.2, delay: 0.2 + i * 0.5, repeat: Infinity, ease: "linear" }}
         />
       ))}
     </g>
@@ -217,6 +251,8 @@ export function AnimatedWeatherIcon({
   const kind = weatherKind(code);
   const gid = useId();
   const heavy = code === 65 || code === 82 || code === 99;
+  const heavySnow = code === 75 || code === 86; // heavy snow / heavy snow showers
+  const sleet = code === 56 || code === 57 || code === 66 || code === 67; // freezing drizzle / rain
   const hot = kind === "clear" && isDay && temp != null && temp >= 30;
   const windy = windSpeed != null && windSpeed >= 26 && kind !== "thunder";
 
@@ -267,21 +303,21 @@ export function AnimatedWeatherIcon({
       {kind === "drizzle" && (
         <g>
           <Cloud gid={gid} />
-          <Rain />
+          {sleet ? <Sleet /> : <Rain />}
         </g>
       )}
 
       {kind === "rain" && (
         <g>
           <Cloud gid={gid} />
-          <Rain heavy={heavy} />
+          {sleet ? <Sleet /> : <Rain heavy={heavy} />}
         </g>
       )}
 
       {kind === "snow" && (
         <g>
           <Cloud gid={gid} />
-          <Snow />
+          <Snow heavy={heavySnow} />
         </g>
       )}
 
