@@ -117,13 +117,14 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
             const color = AQ_COLORS[lvl];
             const isMain = pl.p === dominant.p;
             return (
-              <div key={pl.label} className="inset-surface rounded-2xl px-3 py-2.5" style={isMain ? { boxShadow: `0 0 0 1.5px ${color}` } : undefined}>
-                <div className="flex items-center justify-between gap-2">
+              <div key={pl.label} className="metric-tile px-3.5 py-3" style={isMain ? { borderColor: `${color}66` } : undefined}>
+                <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: color }} />
+                <div className="relative flex items-center justify-between gap-2">
                   <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pl.label}</dt>
-                  <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${lvl === 3 ? "skycast-alarm" : ""}`} style={{ background: `${color}22`, color }}>{aqLevelLabel(lang, lvl)}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "skycast-alarm" : ""}`} style={{ background: `${color}22`, color }}>{aqLevelLabel(lang, lvl)}</span>
                 </div>
-                <dd className="tnum mt-1 text-sm font-semibold" style={{ color }}>{fmtNum(round(pl.value), bcp)} <span className="text-[11px] font-normal text-ink-dim">µg/m³</span></dd>
-                <LevelBar level={lvl} color={color} />
+                <dd className="relative tnum mt-1.5 text-base font-semibold" style={{ color }}>{fmtNum(round(pl.value), bcp)} <span className="text-[11px] font-normal text-ink-dim">µg/m³</span></dd>
+                <div className="relative"><LevelBar level={lvl} color={color} /></div>
               </div>
             );
           })}
