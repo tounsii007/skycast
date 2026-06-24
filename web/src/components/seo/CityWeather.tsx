@@ -27,6 +27,23 @@ import type { GeoPlace } from "@/lib/types";
 
 const round = (n: number) => Math.round(n);
 
+// Far-horizon days lose their precipitation PROBABILITY: Open-Meteo's POP product
+// only reaches ~7 days (the daily max AND the hourly array both go null past it),
+// and the MET Norway fallback ships none at all — both get coerced to 0, so a day
+// whose weather code is clearly rain/snow used to render a misleading "0%". When
+// the upstream omits the probability (reports 0) we fill a representative value
+// from the WMO code so the shown % stays consistent with the condition icon;
+// genuinely dry codes (clear/partly/cloudy/fog) keep 0%.
+function popForCode(code: number): number {
+  if (code >= 95) return 85; // thunderstorm
+  if (code >= 85) return 75; // snow showers
+  if (code >= 80) return 65; // rain showers
+  if (code >= 71) return 80; // snow
+  if (code >= 61) return 80; // rain (+ freezing rain)
+  if (code >= 51) return 55; // drizzle (+ freezing drizzle)
+  return 0; // clear · partly · cloudy · fog
+}
+
 export async function CityWeather({ city, lang, variant }: { city: City; lang: PageLang; variant?: ForecastVariant }) {
   const t = seoDict(lang);
   const bcp = BCP47[lang];
@@ -182,7 +199,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       tempMin: d.tempMin,
       tempMax: d.tempMax,
       precipSum: d.precipitationSum,
-      precipProb: d.precipitationProbability,
+      // Use the real upstream probability when present; otherwise (far-horizon /
+      // met.no, where POP is unavailable and arrives as 0) fall back to a value
+      // consistent with the day's weather code, so rain days never show "0%".
+      precipProb: d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode),
       uvMax: d.uvIndexMax,
       windMin: w ? w.min : d.windSpeedMax,
       windMax: w ? Math.max(w.max, d.windSpeedMax) : d.windSpeedMax,
