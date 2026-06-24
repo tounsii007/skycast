@@ -5,6 +5,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtTemp, fmtZoned, tempColor } from "@/lib/units";
+import { localizedCondition } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { HeatStrip } from "@/components/ui/HeatStrip";
 import { BarSeries } from "@/components/ui/BarSeries";
@@ -35,7 +36,7 @@ function forwardHours(forecast: NonNullable<ReturnType<typeof useForecastData>["
 export function NextHoursTempCard() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
-  const { t, tag } = useLocale();
+  const { t, tag, code } = useLocale();
   if (loading || !forecast) return <Skeleton className="h-[132px] rounded-3xl glass" />;
   const hours = forwardHours(forecast, 48);
   if (!hours.length) return null;
@@ -57,7 +58,14 @@ export function NextHoursTempCard() {
         isDay={isDay}
         height={32}
         className="mt-3"
-        formatValue={(v) => fmtTemp(v, units, true, tag)}
+        // Enriched scrub tooltip: time + temperature + the hour's weather condition
+        // (localized, reusing localizedCondition — no new i18n), in the temp ramp colour.
+        tip={(i) => ({
+          label: labels[i],
+          value: fmtTemp(temps[i], units, true, tag),
+          sub: localizedCondition(hours[i].weatherCode, code),
+          accent: tempColor(temps[i]),
+        })}
         tickEvery={8}
         tickLabel={(i) => labels[i] ?? ""}
         ariaLabel={`${t("chart.temp")} · 48 h`}
