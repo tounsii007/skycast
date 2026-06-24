@@ -4,6 +4,7 @@
 // segment is a region rather than a city.
 import Link from "next/link";
 import { countryName, cityPath, citiesInRegion, type ResolvedRegion } from "@/lib/seo/locations";
+import { localizedCity } from "@/lib/place-i18n";
 import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
@@ -41,9 +42,14 @@ export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: Page
       <section className="rounded-3xl glass p-5" aria-label="Cities">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "region.cities", vars)}</h2>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {cities.map((c) => (
-            <Link key={`${c.name}-${c.lat}-${c.lon}`} href={`${prefix}${cityPath(c)}`} className="inset-surface rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:text-ink">
-              {c.name}
+          {cities.map((c, i) => (
+            <Link
+              key={`${c.name}-${c.lat}-${c.lon}`}
+              href={`${prefix}${cityPath(c)}`}
+              className="inset-surface animate-rise rounded-xl px-3 py-2 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+              style={{ animationDelay: `${Math.min(i * 0.02, 0.5)}s` }}
+            >
+              {localizedCity(c.name, lang)}
             </Link>
           ))}
         </div>
