@@ -17,6 +17,7 @@ import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import type { GeoPlace } from "@/lib/types";
 import type { Destination } from "@/lib/travel-data";
 import { PRIMARY_NAV, PRO_NAV, isActive, type NavItem } from "./nav-items";
+import { isPollenRegion } from "@/lib/pollen-region";
 import { APP_VERSION_LABEL } from "@/lib/version";
 
 export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
@@ -155,7 +156,8 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
             <div className="eyebrow on-glass mt-3 px-3.5 pb-1 text-[10px] font-semibold text-ink-dim">
               {t("nav.proGroup")}
             </div>
-            {PRO_NAV.map((item, i) => renderNavRow(item, PRIMARY_NAV.length + i))}
+            {/* Pollen is Europe-only data → hide the entry where there is no coverage. */}
+            {(isPollenRegion(place?.countryCode) ? PRO_NAV : PRO_NAV.filter((it) => it.href !== "/pollen")).map((item, i) => renderNavRow(item, PRIMARY_NAV.length + i))}
           </nav>
         );
       })()}

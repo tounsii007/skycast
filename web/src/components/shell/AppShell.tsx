@@ -7,7 +7,9 @@ import { usePathname } from "next/navigation";
 import { LayoutGrid, X } from "lucide-react";
 import WeatherBackground from "@/components/backgrounds/WeatherBackground";
 import { useForecastData } from "@/lib/forecast-context";
+import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
+import { isPollenRegion } from "@/lib/pollen-region";
 import { useT } from "@/lib/i18n";
 import { weatherKind } from "@/lib/weather-codes";
 import type { WeatherKind } from "@/lib/types";
@@ -42,6 +44,9 @@ function ACCENT_FOR_KIND(kind: WeatherKind, isDay: boolean): string {
 
 export function AppShell({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   const { forecast } = useForecastData();
+  const { place } = useLocation();
+  // Pollen data is Europe-only — drop the entry from the overflow grid where there is no coverage.
+  const proNav = isPollenRegion(place?.countryCode) ? PRO_NAV : PRO_NAV.filter((it) => it.href !== "/pollen");
   const [searchOpen, setSearchOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const pathname = usePathname();
@@ -234,7 +239,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                 </button>
               </div>
               <div className="grid grid-cols-3 gap-2.5">
-                {PRO_NAV.map(({ href, key, icon: Icon, accent }, i) => {
+                {proNav.map(({ href, key, icon: Icon, accent }, i) => {
                   const active = isActive(pathname, href);
                   return (
                     <Link

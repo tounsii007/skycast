@@ -2,6 +2,7 @@
 // /<lang>/pollen/<…>. Server component, ISR. All strings via the ps() secondary-page
 // table; pollen-type + risk-band names localize per language.
 import Link from "next/link";
+import { Flower2 } from "lucide-react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -49,6 +50,9 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   });
   const hasData = rows.some((row) => row.grains != null);
   const worst = rows.reduce((a, b) => (b.rank > a.rank ? b : a), rows[0]);
+  // Aggregate stats across all allergens today.
+  const activeCount = rows.filter((row) => row.rank >= 1).length;
+  const totalGrains = rows.reduce((s, row) => s + (row.grains ?? 0), 0);
 
   const advice = !hasData
     ? ps(lang, "pollen.adviceNone", { city: cityName })
@@ -91,6 +95,37 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "pollen.h1", { city: cityName, country })}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{advice}</p>
       </header>
+
+      {hasData && (
+        <section className="rounded-3xl glass p-5">
+          <div className="flex items-center justify-between gap-3">
+            {/* Dominant allergen + overall risk today. */}
+            <div className="min-w-0">
+              <div className="text-2xl font-semibold leading-tight" style={{ color: worst.color }}>{worst.riskLabel}</div>
+              <div className="mt-0.5 truncate text-xs text-ink-dim">{worst.label}</div>
+            </div>
+            {/* Aggregate counts: how many allergens are active + the total grain load. */}
+            <div className="flex shrink-0 items-center gap-3 text-xs text-ink-dim">
+              <span className="inline-flex items-center gap-1.5">
+                <Flower2 className="size-4" style={{ color: ACCENTS.good }} aria-hidden="true" />
+                <span className="tnum text-sm font-semibold text-ink">{activeCount}/{TYPES.length}</span>
+              </span>
+              <span className="tnum">{round(totalGrains)}/m³</span>
+            </div>
+          </div>
+          {/* Composition bar — each allergen contributes a slice proportional to its risk rank. */}
+          <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-white/[0.06]">
+            {rows.map((r) => (
+              <span
+                key={r.key}
+                title={`${r.label}: ${r.riskLabel}`}
+                className="transition-all"
+                style={{ flexGrow: r.rank > 0 ? r.rank : 0.1, background: r.rank > 0 ? r.color : "transparent" }}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "pollen.heading")}>
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
