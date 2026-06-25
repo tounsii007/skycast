@@ -18,6 +18,7 @@ import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { ACCENTS } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { CityPicker } from "@/components/seo/CityPicker";
+import { Flag } from "@/components/ui/Flag";
 import type { GeoPlace } from "@/lib/types";
 
 export interface CompareSide {
@@ -148,8 +149,12 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
           <thead>
             <tr className="border-b border-white/10 text-left text-[10px] uppercase tracking-wide text-ink-dim">
               <th className="px-4 py-2 font-semibold">{t("cmp.metric")}</th>
-              <th className="px-4 py-2 text-right font-semibold">{aName}</th>
-              <th className="px-4 py-2 text-right font-semibold">{bName}</th>
+              <th className="px-4 py-2 font-semibold">
+                <span className="flex items-center justify-end gap-1.5"><Flag code={a.countryCode} className="text-sm" />{aName}</span>
+              </th>
+              <th className="px-4 py-2 font-semibold">
+                <span className="flex items-center justify-end gap-1.5"><Flag code={b.countryCode} className="text-sm" />{bName}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -168,8 +173,8 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
                     {r.label}
                   </span>
                 </td>
-                <td className={`px-4 py-2.5 text-right tnum ${r.aHot ? "skycast-alarm font-semibold" : r.better === "a" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.aHot ? { color: ACCENTS.bad } : r.better === "a" ? { color: ACCENTS.good } : undefined}>{r.a}</td>
-                <td className={`px-4 py-2.5 text-right tnum ${r.bHot ? "skycast-alarm font-semibold" : r.better === "b" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.bHot ? { color: ACCENTS.bad } : r.better === "b" ? { color: ACCENTS.good } : undefined}>{r.b}</td>
+                <td className={`px-4 py-2.5 text-right tnum ${r.aHot ? "skycast-alarm font-semibold" : r.better === "a" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.aHot ? { color: ACCENTS.bad } : r.better === "a" ? { color: ACCENTS.good, background: `${ACCENTS.good}12` } : undefined}>{r.a}</td>
+                <td className={`px-4 py-2.5 text-right tnum ${r.bHot ? "skycast-alarm font-semibold" : r.better === "b" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.bHot ? { color: ACCENTS.bad } : r.better === "b" ? { color: ACCENTS.good, background: `${ACCENTS.good}12` } : undefined}>{r.b}</td>
               </motion.tr>
             ))}
           </tbody>
