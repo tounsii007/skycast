@@ -1,0 +1,29 @@
+// SERVER-ONLY: dataset-first city resolution with a LIVE-GEOCODE fallback, so no real
+// location 404s. The curated SEO dataset (~1.15M places) covers the vast majority, but a
+// reverse-geocoded admin name ("délégation de Djerba - Midoun"), an alias, or a hamlet
+// below the dataset floor can miss it. When the dataset misses we geocode the slug —
+// Open-Meteo can't match a messy multi-word admin name, but the distinctive town is the
+// tail, so we try progressively shorter queries (full → last two words → last word →
+// "midoun" → Midoun, TN), filtered to the token's country. Shared by the compare page +
+// both city-weather routes (EN and /<lang>/) so resolution behaves identically everywhere.
+import { resolveCityLoose } from "@/lib/seo/locations";
+import { geocodeDirect } from "@/lib/forecast-server";
+import { countrySlugFromCode } from "@/lib/slug";
+import type { City } from "@/lib/world-cities";
+
+export async function resolveCityServer(segments: string[]): Promise<City | null> {
+  const dataset = resolveCityLoose(segments)?.city ?? null;
+  if (dataset) return dataset;
+
+  const countrySeg = segments.length > 1 ? segments[0] : null;
+  const words = (segments[segments.length - 1] ?? "").split("-").filter(Boolean);
+  if (!words.length) return null;
+  const candidates = Array.from(new Set([words.join(" "), words.slice(-2).join(" "), words.slice(-1).join(" ")]));
+  for (const q of candidates) {
+    const results = await geocodeDirect(q);
+    if (!results.length) continue;
+    const hit = countrySeg ? results.find((r) => countrySlugFromCode(r.countryCode) === countrySeg) : results[0];
+    if (hit) return { name: hit.name, countryCode: hit.countryCode, lat: hit.latitude, lon: hit.longitude, pop: hit.population ?? 0 };
+  }
+  return null;
+}

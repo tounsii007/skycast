@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
-import { countrySlugFromCode } from "@/lib/slug";
-import { getBriefsDirect, geocodeDirect } from "@/lib/forecast-server";
+import { countryName, cityPath } from "@/lib/seo/locations";
+import { resolveCityServer } from "@/lib/seo/resolve-city-server";
+import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherScore } from "@/lib/seo/weather-score";
 import type { City } from "@/lib/world-cities";
 import { SITE_URL } from "@/lib/site";
@@ -33,25 +33,9 @@ const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g,
 // curated SEO dataset (fast, canonical). If the token names a place NOT in it — e.g. a
 // reverse-geocoded admin division like "tunisia_delegation-de-djerba-midoun" — we fall
 // back to a live geocode so the compare page resolves ANY real location instead of 404ing.
-async function tokenToCity(token: string): Promise<City | null> {
+function tokenToCity(token: string): Promise<City | null> {
   const segs = token.includes("_") ? token.split("_").filter(Boolean) : [token];
-  const dataset = resolveCityLoose(segs)?.city ?? null;
-  if (dataset) return dataset;
-
-  const countrySeg = segs.length > 1 ? segs[0] : null;
-  const words = segs[segs.length - 1].split("-").filter(Boolean);
-  if (!words.length) return null;
-  // Open-Meteo can't match a messy admin name ("delegation de djerba midoun" → []),
-  // but the distinctive town is usually the tail — so try progressively shorter
-  // queries: full → last two words → last word ("midoun" → Midoun, TN).
-  const candidates = Array.from(new Set([words.join(" "), words.slice(-2).join(" "), words.slice(-1).join(" ")]));
-  for (const q of candidates) {
-    const results = await geocodeDirect(q);
-    if (!results.length) continue;
-    const hit = countrySeg ? results.find((r) => countrySlugFromCode(r.countryCode) === countrySeg) : results[0];
-    if (hit) return { name: hit.name, countryCode: hit.countryCode, lat: hit.latitude, lon: hit.longitude, pop: hit.population ?? 0 };
-  }
-  return null;
+  return resolveCityServer(segs); // dataset-first, live-geocode fallback for non-dataset places
 }
 
 async function parsePair(slug: string): Promise<[City, City] | null> {

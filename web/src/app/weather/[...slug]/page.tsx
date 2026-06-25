@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveCityLoose, resolveRegion, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
+import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { isForecastVariant, type ForecastVariant } from "@/lib/seo/forecast-variant";
@@ -98,6 +99,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: "summary_large_image", title, description },
     };
   }
+  // Not in the curated dataset (e.g. a reverse-geocoded admin name like
+  // "delegation-de-djerba-midoun") — geocode it so the page is reachable + (if
+  // populated) indexable instead of 404ing. Canonical points at the resolved city's
+  // clean path so Google consolidates any messy alias onto the real page.
+  const fb = reg ? null : await resolveCityServer(citySegs);
+  if (fb) {
+    const country = countryName(fb.countryCode);
+    const basePath = cityPath(fb);
+    const canonical = `${SITE_URL}${basePath}${variant ? `/${variant}` : ""}`;
+    const title = variant ? VARIANT_META[variant].title(fb.name) : seoDict("en").metaTitle(fb.name);
+    const description = variant ? VARIANT_META[variant].desc(fb.name, country) : seoDict("en").metaDesc(fb.name, country);
+    return {
+      title,
+      description,
+      robots: seoRobots(fb.pop, 1),
+      alternates: { canonical, languages: pathHreflang(basePath, SITE_URL) },
+      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
+      twitter: { card: "summary_large_image", title, description },
+    };
+  }
   return { title: "Weather — location not found" };
 }
 
@@ -110,5 +131,7 @@ export default async function CityWeatherPage({ params }: Props) {
     const reg = resolveRegion(slug);
     if (reg) return <RegionHub region={reg} lang="en" />;
   }
+  const fb = await resolveCityServer(citySegs);
+  if (fb) return <CityWeather city={fb} lang="en" variant={variant ?? undefined} />;
   notFound();
 }

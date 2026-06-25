@@ -4,6 +4,7 @@ import { resolveCityPath, resolveRegion, countryName, cityPath } from "@/lib/seo
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { seoRobots } from "@/lib/seo/robots";
+import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
@@ -61,6 +62,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: "summary_large_image", title, description },
     };
   }
+  // Not in the curated dataset (e.g. a reverse-geocoded admin name) — geocode it so the
+  // localized page is reachable + (if populated) indexable instead of 404ing. Canonical
+  // points at the resolved city's clean path so Google consolidates messy aliases.
+  const fb = await resolveCityServer(slug);
+  if (fb) {
+    const t = seoDict(lang);
+    const country = countryName(fb.countryCode);
+    const path = cityPath(fb);
+    const canonical = `${SITE_URL}/${lang}${path}`;
+    const title = t.metaTitle(fb.name);
+    const description = t.metaDesc(fb.name, country);
+    return {
+      title,
+      description,
+      robots: seoRobots(fb.pop, 1),
+      alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
+      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
+      twitter: { card: "summary_large_image", title, description },
+    };
+  }
   return { title: "Weather — location not found" };
 }
 
@@ -71,5 +92,7 @@ export default async function LocalizedCityWeatherPage({ params }: Props) {
   if (r) return <CityWeather city={r.city} lang={lang} />;
   const reg = resolveRegion(slug);
   if (reg) return <RegionHub region={reg} lang={lang} />;
+  const fb = await resolveCityServer(slug);
+  if (fb) return <CityWeather city={fb} lang={lang} />;
   notFound();
 }
