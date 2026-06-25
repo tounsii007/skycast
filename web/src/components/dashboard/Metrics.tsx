@@ -526,7 +526,17 @@ function WindSpeedNumber({ speed, system, tag, reduce }: { speed: number; system
     return () => controls.stop();
   }, [speed, reduce, mv]);
   const text = useTransform(mv, (v) => fmtSpeed(v, system, tag));
-  return <motion.span>{text}</motion.span>;
+  // Count up + a subtle spring pop on mount (static for reduced motion).
+  return (
+    <motion.span
+      initial={reduce ? false : { scale: 0.6, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 260, damping: 18 }}
+      style={{ display: "inline-block" }}
+    >
+      {text}
+    </motion.span>
+  );
 }
 
 export function WindCard() {
@@ -575,10 +585,10 @@ export function WindCard() {
       <div className="relative mt-3 grid size-[120px] place-items-center">
         <WindCompass direction={c.windDirection} speedKmh={c.windSpeed} color={color} hasGust={hasGust} reduce={reduce} />
         <div className="relative text-center">
-          <div className="tnum text-[26px] font-semibold leading-none text-ink">
+          <div className="tnum text-[28px] font-bold leading-none" style={{ color, textShadow: `0 0 14px ${color}55` }}>
             <WindSpeedNumber speed={c.windSpeed} system={units} tag={tag} reduce={reduce} />
           </div>
-          <div className="eyebrow mt-1 text-[10px] text-ink-dim">{spd}</div>
+          <div className="mt-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-dim">{spd}</div>
         </div>
       </div>
       <div className="mt-2 flex items-center gap-2 text-xs text-ink-soft">
