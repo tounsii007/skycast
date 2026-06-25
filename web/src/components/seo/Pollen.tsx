@@ -2,7 +2,7 @@
 // /<lang>/pollen/<…>. Server component, ISR. All strings via the ps() secondary-page
 // table; pollen-type + risk-band names localize per language.
 import Link from "next/link";
-import { Flower2 } from "lucide-react";
+import { Flower2, Leaf, Sprout, TreeDeciduous, TreePine, Trees, Wheat, type LucideIcon } from "lucide-react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -28,6 +28,16 @@ function pollenRank(grains: number | undefined): number {
 }
 const RANK_COLOR = ["#5b6b8c", ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad];
 const TYPES = ["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const;
+// A distinct botanical icon per allergen so each card has its own identity at a glance
+// (grasses vs. trees vs. weeds). Icons are language-neutral → no i18n impact.
+const TYPE_ICON: Record<(typeof TYPES)[number], LucideIcon> = {
+  grass: Wheat,
+  birch: TreeDeciduous,
+  mugwort: Leaf,
+  ragweed: Sprout,
+  olive: Trees,
+  alder: TreePine,
+};
 
 export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
@@ -132,10 +142,15 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "pollen.heading")}>
         <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "pollen.heading")}</h2>
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {rows.map((row) => (
+          {rows.map((row) => {
+            const Icon = TYPE_ICON[row.key];
+            return (
             <div key={row.key} className="metric-tile flex flex-col px-3.5 py-3">
               {row.rank > 0 && <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: row.color }} />}
-              <dt className="relative truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{row.label}</dt>
+              <dt className="relative flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
+                <Icon className="size-3.5 shrink-0" style={{ color: row.rank > 0 ? row.color : undefined }} aria-hidden="true" />
+                <span className="truncate">{row.label}</span>
+              </dt>
               <dd className="relative mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span className="size-2 shrink-0 rounded-full" style={{ background: row.color }} aria-hidden="true" />
                 <span className="text-sm font-semibold" style={{ color: row.rank > 0 ? row.color : undefined }}>{row.riskLabel}</span>
@@ -143,7 +158,8 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
               </dd>
               <div className="relative"><LevelBar level={Math.min(3, row.rank) as 0 | 1 | 2 | 3} color={row.color} /></div>
             </div>
-          ))}
+            );
+          })}
         </dl>
         {!hasData && <p className="mt-3 text-[11px] text-ink-dim">{ps(lang, "pollen.noData")}</p>}
       </section>
