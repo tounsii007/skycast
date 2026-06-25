@@ -112,6 +112,14 @@ export function HeatStrip({
                 filter: night ? "saturate(0.7)" : undefined,
                 outline: hot?.i === i ? "1.5px solid rgba(255,255,255,0.85)" : undefined,
                 outlineOffset: "-1.5px",
+                // Staggered grow-up reveal on mount (transform-only → no clash with
+                // the night opacity/hover outline). Skipped for reduced motion.
+                ...(reduce
+                  ? null
+                  : {
+                      transformOrigin: "bottom",
+                      animation: `heat-cell-in 0.45s cubic-bezier(0.2,0.8,0.2,1) ${Math.min(i * 0.012, 0.35)}s backwards`,
+                    }),
               }}
             />
           );

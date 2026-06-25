@@ -643,3 +643,18 @@ button.inset-surface:focus-visible {
   animation: skycast-alarm 3.2s ease-in-out infinite;
   will-change: filter;
 }
+
+/* Chart draw-in reveals (reduced-motion: callers omit the animation entirely).
+   heat-cell-in: a heat-strip cell grows up from its baseline — staggered per
+   cell it reads as a left-to-right "fill". Transform-only, so it never fights a
+   cell's night-dim opacity or hover outline. */
+@keyframes heat-cell-in {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+/* wind-bloom: the wind-rose petals settle in — a gentle scale-up + slight
+   rotation into place, like the rose orienting itself. */
+@keyframes wind-bloom {
+  from { transform: rotate(-16deg) scale(0.62); opacity: 0; }
+  to { transform: rotate(0deg) scale(1); opacity: 1; }
+}

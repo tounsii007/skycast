@@ -84,7 +84,10 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip }: 
           return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="rgba(148,168,214,0.1)" strokeWidth={1} />;
         })}
 
-        {/* Petals — one wedge per sector, length ∝ frequency, colour ∝ mean speed. */}
+        {/* Petals — one wedge per sector, length ∝ frequency, colour ∝ mean speed.
+            The group settles in on mount (scale-up + slight rotation); skipped
+            for reduced motion. */}
+        <g style={reduce ? undefined : { animation: "wind-bloom 0.8s cubic-bezier(0.2,0.8,0.2,1) both", transformBox: "fill-box", transformOrigin: "center" }}>
         {rose.map((r, i) => {
           if (r.freq <= 0) return null;
           const len = Math.max(2, (r.freq / maxFreq) * maxR);
@@ -109,6 +112,7 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip }: 
             />
           );
         })}
+        </g>
 
         <circle cx={cx} cy={cy} r={2.4} fill="rgba(255,255,255,0.65)" />
 
