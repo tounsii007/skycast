@@ -736,6 +736,20 @@ button.inset-surface:focus-visible {
   50% { opacity: 0.55; box-shadow: 0 0 0 3px rgba(124, 240, 198, 0); }
 }
 
+/* Hottest city pill on the Country Outlook map "gently pulses" (ITER-8 intent):
+   a calm hot-orange glow swells and settles every ~3s. Uses `filter` so it never
+   fights the pill's inline accent box-shadow; stilled by the global reduced-motion
+   block. The matching coldest pill gets a steady cool glow (no pulse — cold reads
+   as calm), set inline in the component. */
+.sc-hot-pulse {
+  animation: sc-hot-breathe 3.2s ease-in-out infinite;
+  will-change: filter;
+}
+@keyframes sc-hot-breathe {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 138, 91, 0)); }
+  50% { filter: drop-shadow(0 0 9px rgba(255, 138, 91, 0.6)); }
+}
+
 /* "Locate me" button while a GPS fix is being acquired: a soft brand-cyan sonar
    ring radiates out from the button so the search reads as active. The ring is a
    pseudo-element so it never shifts the button's layout. Global reduced-motion

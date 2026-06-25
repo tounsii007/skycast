@@ -761,7 +761,7 @@ export function CountryMap({
                 initial={reduceMotion ? false : { scale: 0.6, y: flipDown ? -6 : 6 }}
                 animate={{ scale: 1, y: 0 }}
                 transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 28, delay: Math.min(i * 0.035, 0.4) }}
-                className={`absolute left-0 top-0 flex -translate-x-1/2 ${flipDown ? "translate-y-[9px]" : "-translate-y-[calc(100%+7px)]"} items-center gap-1.5 rounded-2xl bg-bg-soft/85 py-1 ps-1 pe-2 shadow-[0_8px_22px_-8px_rgba(6,9,20,0.85)] ring-1 ring-white/15 backdrop-blur-md`}
+                className={`absolute left-0 top-0 flex -translate-x-1/2 ${flipDown ? "translate-y-[9px]" : "-translate-y-[calc(100%+7px)]"} ${isHot ? "sc-hot-pulse" : ""} items-center gap-1.5 rounded-2xl bg-bg-soft/85 py-1 ps-1 pe-2 shadow-[0_8px_22px_-8px_rgba(6,9,20,0.85)] ring-1 ring-white/15 backdrop-blur-md`}
                 style={{
                   backgroundImage:
                     "linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 55%)",
