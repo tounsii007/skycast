@@ -119,6 +119,10 @@ export interface SeoDict {
   bestWeatherIn: (country: string) => string;
   details: string;
   usAqi: string;
+  breadcrumb: string;
+  forecastRanges: string;
+  currentConditions: string;
+  hourlyForecast: string;
   h1: (city: string, country: string) => string;
   metaTitle: (city: string) => string;
   metaDesc: (city: string, country: string) => string;
@@ -160,6 +164,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Best weather in ${c}`,
     details: "Details →",
     usAqi: "US AQI",
+    breadcrumb: "Breadcrumb",
+    forecastRanges: "Forecast ranges",
+    currentConditions: "Current conditions",
+    hourlyForecast: "Hourly forecast",
     h1: (c, co) => `Weather in ${c}, ${co}`,
     metaTitle: (c) => `${c} Weather — Today, Hourly & 16-Day Forecast`,
     metaDesc: (c, co) =>
@@ -194,6 +202,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Bestes Wetter in ${c}`,
     details: "Details →",
     usAqi: "US-AQI",
+    breadcrumb: "Navigationspfad",
+    forecastRanges: "Vorhersagezeiträume",
+    currentConditions: "Aktuelle Bedingungen",
+    hourlyForecast: "Stündliche Vorhersage",
     h1: (c, co) => `Wetter in ${c}, ${co}`,
     metaTitle: (c) => `Wetter ${c} — Heute, stündlich & 16-Tage-Vorhersage`,
     metaDesc: (c, co) =>
@@ -228,6 +240,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Mejor tiempo en ${c}`,
     details: "Detalles →",
     usAqi: "AQI (EE. UU.)",
+    breadcrumb: "Ruta de navegación",
+    forecastRanges: "Períodos de pronóstico",
+    currentConditions: "Condiciones actuales",
+    hourlyForecast: "Pronóstico por horas",
     h1: (c, co) => `El tiempo en ${c}, ${co}`,
     metaTitle: (c) => `El tiempo en ${c} — Hoy, por horas y predicción a 16 días`,
     metaDesc: (c, co) =>
@@ -262,6 +278,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Meilleure météo en ${c}`,
     details: "Détails →",
     usAqi: "AQI (É.-U.)",
+    breadcrumb: "Fil d'Ariane",
+    forecastRanges: "Périodes de prévision",
+    currentConditions: "Conditions actuelles",
+    hourlyForecast: "Prévisions horaires",
     h1: (c, co) => `Météo à ${c}, ${co}`,
     metaTitle: (c) => `Météo ${c} — Aujourd’hui, par heure et sur 16 jours`,
     metaDesc: (c, co) =>
@@ -296,6 +316,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Miglior meteo in ${c}`,
     details: "Dettagli →",
     usAqi: "AQI (USA)",
+    breadcrumb: "Percorso di navigazione",
+    forecastRanges: "Periodi di previsione",
+    currentConditions: "Condizioni attuali",
+    hourlyForecast: "Previsioni orarie",
     h1: (c, co) => `Meteo a ${c}, ${co}`,
     metaTitle: (c) => `Meteo ${c} — Oggi, ora per ora e a 16 giorni`,
     metaDesc: (c, co) =>
@@ -330,6 +354,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Melhor tempo em ${c}`,
     details: "Detalhes →",
     usAqi: "AQI (EUA)",
+    breadcrumb: "Caminho de navegação",
+    forecastRanges: "Períodos de previsão",
+    currentConditions: "Condições atuais",
+    hourlyForecast: "Previsão por hora",
     h1: (c, co) => `Tempo em ${c}, ${co}`,
     metaTitle: (c) => `Tempo ${c} — Hoje, por hora e 16 dias`,
     metaDesc: (c, co) =>
@@ -364,6 +392,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Beste weer in ${c}`,
     details: "Details →",
     usAqi: "US AQI",
+    breadcrumb: "Kruimelpad",
+    forecastRanges: "Voorspellingsperioden",
+    currentConditions: "Huidige omstandigheden",
+    hourlyForecast: "Voorspelling per uur",
     h1: (c, co) => `Weer in ${c}, ${co}`,
     metaTitle: (c) => `Weer ${c} — Vandaag, per uur en 16-daags`,
     metaDesc: (c, co) =>
@@ -398,6 +430,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Najlepsza pogoda w ${c}`,
     details: "Szczegóły →",
     usAqi: "US AQI",
+    breadcrumb: "Ścieżka nawigacyjna",
+    forecastRanges: "Zakresy prognozy",
+    currentConditions: "Aktualne warunki",
+    hourlyForecast: "Prognoza godzinowa",
     h1: (c, co) => `Pogoda w ${c}, ${co}`,
     metaTitle: (c) => `Pogoda ${c} — dziś, godzinowo i prognoza 16-dniowa`,
     metaDesc: (c, co) =>
@@ -432,6 +468,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Лучшая погода в городе ${c}`,
     details: "Подробнее →",
     usAqi: "US AQI",
+    breadcrumb: "Навигационная цепочка",
+    forecastRanges: "Периоды прогноза",
+    currentConditions: "Текущие условия",
+    hourlyForecast: "Почасовой прогноз",
     h1: (c, co) => `Погода в городе ${c}, ${co}`,
     metaTitle: (c) => `Погода в городе ${c} — сегодня, почасовой прогноз и прогноз на 16 дней`,
     metaDesc: (c, co) =>
@@ -466,6 +506,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Найкраща погода в місті ${c}`,
     details: "Докладніше →",
     usAqi: "US AQI",
+    breadcrumb: "Навігаційний ланцюжок",
+    forecastRanges: "Періоди прогнозу",
+    currentConditions: "Поточні умови",
+    hourlyForecast: "Погодинний прогноз",
     h1: (c, co) => `Погода в місті ${c}, ${co}`,
     metaTitle: (c) => `Погода ${c} — сьогодні, погодинний і 16-денний прогноз`,
     metaDesc: (c, co) =>
@@ -500,6 +544,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Cea mai bună vreme în ${c}`,
     details: "Detalii →",
     usAqi: "US AQI",
+    breadcrumb: "Cale de navigare",
+    forecastRanges: "Intervale de prognoză",
+    currentConditions: "Condiții actuale",
+    hourlyForecast: "Prognoză orară",
     h1: (c, co) => `Vremea în ${c}, ${co}`,
     metaTitle: (c) => `Vremea în ${c} — astăzi, prognoză orară și pe 16 zile`,
     metaDesc: (c, co) =>
@@ -534,6 +582,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Καλύτερος καιρός σε ${c}`,
     details: "Λεπτομέρειες →",
     usAqi: "US AQI",
+    breadcrumb: "Διαδρομή πλοήγησης",
+    forecastRanges: "Περίοδοι πρόγνωσης",
+    currentConditions: "Τρέχουσες συνθήκες",
+    hourlyForecast: "Ωριαία πρόγνωση",
     h1: (c, co) => `Καιρός σε ${c}, ${co}`,
     metaTitle: (c) => `Καιρός ${c} — Σήμερα, ωριαία & πρόγνωση 16 ημερών`,
     metaDesc: (c, co) =>
@@ -568,6 +620,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Najlepšie počasie v meste ${c}`,
     details: "Podrobnosti →",
     usAqi: "US AQI",
+    breadcrumb: "Navigačná cesta",
+    forecastRanges: "Obdobia predpovede",
+    currentConditions: "Aktuálne podmienky",
+    hourlyForecast: "Hodinová predpoveď",
     h1: (c, co) => `Počasie v meste ${c}, ${co}`,
     metaTitle: (c) => `Počasie ${c} — dnes, hodinová a 16-dňová predpoveď`,
     metaDesc: (c, co) =>
@@ -602,6 +658,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Bäst väder i ${c}`,
     details: "Detaljer →",
     usAqi: "US AQI",
+    breadcrumb: "Sökväg",
+    forecastRanges: "Prognosperioder",
+    currentConditions: "Aktuella förhållanden",
+    hourlyForecast: "Prognos per timme",
     h1: (c, co) => `Väder i ${c}, ${co}`,
     metaTitle: (c) => `Väder i ${c} — idag, timvis & 16-dygnsprognos`,
     metaDesc: (c, co) =>
@@ -636,6 +696,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Parhaat säät – ${c}`,
     details: "Lisätiedot →",
     usAqi: "US AQI",
+    breadcrumb: "Navigointipolku",
+    forecastRanges: "Ennustejaksot",
+    currentConditions: "Nykyiset olosuhteet",
+    hourlyForecast: "Tuntiennuste",
     h1: (c, co) => `Sää – ${c}, ${co}`,
     metaTitle: (c) => `${c} sää — tänään, tunneittain ja 16 päivän ennuste`,
     metaDesc: (c, co) =>
@@ -670,6 +734,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Best vær i ${c}`,
     details: "Detaljer →",
     usAqi: "US AQI",
+    breadcrumb: "Brødsmulesti",
+    forecastRanges: "Varslingsperioder",
+    currentConditions: "Gjeldende forhold",
+    hourlyForecast: "Værvarsel per time",
     h1: (c, co) => `Vær i ${c}, ${co}`,
     metaTitle: (c) => `${c} vær — i dag, time for time og 16-dagersvarsel`,
     metaDesc: (c, co) =>
@@ -704,6 +772,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Най-доброто време в ${c}`,
     details: "Подробности →",
     usAqi: "US AQI",
+    breadcrumb: "Навигационна пътека",
+    forecastRanges: "Периоди на прогнозата",
+    currentConditions: "Текущи условия",
+    hourlyForecast: "Почасова прогноза",
     h1: (c, co) => `Времето в ${c}, ${co}`,
     metaTitle: (c) => `Времето в ${c} — днес, почасова и 16-дневна прогноза`,
     metaDesc: (c, co) =>
@@ -738,6 +810,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Najbolje vrijeme u gradu ${c}`,
     details: "Pojedinosti →",
     usAqi: "US AQI",
+    breadcrumb: "Navigacijska putanja",
+    forecastRanges: "Razdoblja prognoze",
+    currentConditions: "Trenutačni uvjeti",
+    hourlyForecast: "Satna prognoza",
     h1: (c, co) => `Vrijeme u gradu ${c}, ${co}`,
     metaTitle: (c) => `${c} vremenska prognoza — danas, po satima i za 16 dana`,
     metaDesc: (c, co) =>
@@ -772,6 +848,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Labākie laikapstākļi: ${c}`,
     details: "Sīkāk →",
     usAqi: "ASV AQI",
+    breadcrumb: "Navigācijas ceļš",
+    forecastRanges: "Prognozes periodi",
+    currentConditions: "Pašreizējie apstākļi",
+    hourlyForecast: "Stundas prognoze",
     h1: (c, co) => `Laikapstākļi: ${c}, ${co}`,
     metaTitle: (c) => `${c} laikapstākļi — šodien, stundu un 16 dienu prognoze`,
     metaDesc: (c, co) =>
@@ -807,6 +887,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Parim ilm linnas ${c}`,
     details: "Üksikasjad →",
     usAqi: "US AQI",
+    breadcrumb: "Navigeerimisrada",
+    forecastRanges: "Prognoosi vahemikud",
+    currentConditions: "Praegused tingimused",
+    hourlyForecast: "Tunniprognoos",
     h1: (c, co) => `Ilm linnas ${c}, ${co}`,
     metaTitle: (c) => `${c} ilm — täna, tunnipõhine ja 16 päeva prognoos`,
     metaDesc: (c, co) =>
@@ -841,6 +925,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `El millor temps a ${c}`,
     details: "Detalls →",
     usAqi: "US AQI",
+    breadcrumb: "Ruta de navegació",
+    forecastRanges: "Períodes de previsió",
+    currentConditions: "Condicions actuals",
+    hourlyForecast: "Previsió per hores",
     h1: (c, co) => `El temps a ${c}, ${co}`,
     metaTitle: (c) => `Temps a ${c} — Avui, previsió horària i a 16 dies`,
     metaDesc: (c, co) =>
@@ -875,6 +963,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Besta veðrið í ${c}`,
     details: "Nánar →",
     usAqi: "US AQI",
+    breadcrumb: "Brauðmolaslóð",
+    forecastRanges: "Spátímabil",
+    currentConditions: "Núverandi aðstæður",
+    hourlyForecast: "Spá á klukkutíma fresti",
     h1: (c, co) => `Veður í ${c}, ${co}`,
     metaTitle: (c) => `Veður í ${c} — í dag, klukkustundarleg og 16 daga spá`,
     metaDesc: (c, co) =>
@@ -909,6 +1001,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `${c} şehrinde en iyi hava`,
     details: "Ayrıntılar →",
     usAqi: "US AQI",
+    breadcrumb: "Gezinme yolu",
+    forecastRanges: "Tahmin aralıkları",
+    currentConditions: "Güncel koşullar",
+    hourlyForecast: "Saatlik tahmin",
     h1: (c, co) => `${c}, ${co} Hava Durumu`,
     metaTitle: (c) => `${c} Hava Durumu — Bugün, Saatlik ve 16 Günlük Tahmin`,
     metaDesc: (c, co) =>
@@ -943,6 +1039,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `أفضل طقس في ${c}`,
     details: "التفاصيل ←",
     usAqi: "US AQI",
+    breadcrumb: "شريط التنقل",
+    forecastRanges: "نطاقات التوقعات",
+    currentConditions: "الأحوال الحالية",
+    hourlyForecast: "التوقعات الساعية",
     h1: (c, co) => `الطقس في ${c}، ${co}`,
     metaTitle: (c) => `طقس ${c} — اليوم وبالساعة وتوقعات 16 يومًا`,
     metaDesc: (c, co) =>
@@ -977,6 +1077,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Nejlepší počasí v ${c}`,
     details: "Podrobnosti →",
     usAqi: "US AQI",
+    breadcrumb: "Drobečková navigace",
+    forecastRanges: "Období předpovědi",
+    currentConditions: "Aktuální podmínky",
+    hourlyForecast: "Hodinová předpověď",
     h1: (c, co) => `Počasí v ${c}, ${co}`,
     metaTitle: (c) => `Počasí ${c} — dnes, hodinová a 16denní předpověď`,
     metaDesc: (c, co) =>
@@ -1011,6 +1115,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `A legjobb idő itt: ${c}`,
     details: "Részletek →",
     usAqi: "US AQI",
+    breadcrumb: "Morzsamenü",
+    forecastRanges: "Előrejelzési időszakok",
+    currentConditions: "Aktuális viszonyok",
+    hourlyForecast: "Órás előrejelzés",
     h1: (c, co) => `Időjárás itt: ${c}, ${co}`,
     metaTitle: (c) => `${c} időjárása — mai, óránkénti és 16 napos előrejelzés`,
     metaDesc: (c, co) =>
@@ -1045,6 +1153,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Bedste vejr i ${c}`,
     details: "Detaljer →",
     usAqi: "US AQI",
+    breadcrumb: "Brødkrummesti",
+    forecastRanges: "Prognoseperioder",
+    currentConditions: "Aktuelle forhold",
+    hourlyForecast: "Prognose pr. time",
     h1: (c, co) => `Vejret i ${c}, ${co}`,
     metaTitle: (c) => `${c} vejr — i dag, time-for-time & 16-dages prognose`,
     metaDesc: (c, co) =>
@@ -1079,6 +1191,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Najlepše vreme v mestu ${c}`,
     details: "Podrobnosti →",
     usAqi: "US AQI",
+    breadcrumb: "Drobtinična pot",
+    forecastRanges: "Obdobja napovedi",
+    currentConditions: "Trenutne razmere",
+    hourlyForecast: "Urna napoved",
     h1: (c, co) => `Vreme v mestu ${c}, ${co}`,
     metaTitle: (c) => `Vreme ${c} — danes, urna in 16-dnevna napoved`,
     metaDesc: (c, co) =>
@@ -1113,6 +1229,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `Geriausias oras mieste ${c}`,
     details: "Išsamiau →",
     usAqi: "US AQI",
+    breadcrumb: "Naršymo kelias",
+    forecastRanges: "Prognozės laikotarpiai",
+    currentConditions: "Dabartinės sąlygos",
+    hourlyForecast: "Valandinė prognozė",
     h1: (c, co) => `Oras mieste ${c}, ${co}`,
     metaTitle: (c) => `${c} oras — šiandien, valandinė ir 16 dienų prognozė`,
     metaDesc: (c, co) =>
@@ -1147,6 +1267,10 @@ const DICTS: Record<PageLang, SeoDict> = {
     bestWeatherIn: (c) => `بهترین آب‌وهوا در ${c}`,
     details: "جزئیات ←",
     usAqi: "US AQI",
+    breadcrumb: "مسیر ناوبری",
+    forecastRanges: "بازه‌های پیش‌بینی",
+    currentConditions: "شرایط فعلی",
+    hourlyForecast: "پیش‌بینی ساعتی",
     h1: (c, co) => `آب‌وهوای ${c}، ${co}`,
     metaTitle: (c) => `آب‌وهوای ${c} — امروز، ساعتی و پیش‌بینی ۱۶ روزه`,
     metaDesc: (c, co) =>

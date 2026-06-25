@@ -327,7 +327,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     <div className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
         <Link href="/" className="transition hover:text-ink">{t.home}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{country}</Link>
@@ -344,7 +344,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       </header>
 
       {lang === "en" && !variant && (
-        <nav className="flex flex-wrap gap-2" aria-label="Forecast ranges">
+        <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
           {([["tomorrow", "Tomorrow"], ["weekend", "Weekend"], ["14-days", "14-Day"], ["hourly", "Hourly"]] as const).map(([v, label]) => (
             <Link key={v} href={`${cityPath(city)}/${v}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{label}</Link>
           ))}
@@ -371,7 +371,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </section>
       )}
 
-      <section className="rounded-3xl glass p-5" aria-label="Current conditions">
+      <section className="rounded-3xl glass p-5" aria-label={t.currentConditions}>
         <div className="flex items-end gap-4">
           {/* Live animated condition icon (sun rays / drifting clouds / falling rain or
               snow / lightning), matching the dashboard hero. Client component; reduced-
@@ -432,7 +432,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <CityLiveCards forecast={fc} place={cityPlace} />
 
       {hours.length >= 6 && (
-        <section className="rounded-3xl glass p-5" aria-label="Hourly forecast">
+        <section className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>
           <h2 className="text-sm font-semibold text-ink">{t.next24h(city.name)}</h2>
           <div className="mt-3">
             <CityHourly
