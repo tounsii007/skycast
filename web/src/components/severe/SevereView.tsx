@@ -28,6 +28,7 @@ import { TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
 import { CountUp } from "@/components/ui/CountUp";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { StaleBadge } from "@/components/ui/StaleBadge";
 
 type T = (k: string) => string;
 
@@ -77,7 +78,7 @@ function fmtWind(kmh: number, units: UnitSystem, tag: string): string {
 export function SevereView() {
   const { place, units } = useLocation();
   const { t, tag } = useLocale();
-  const { data: sv, loading, error, retry } = useSevere(place.latitude, place.longitude);
+  const { data: sv, loading, error, retry, staleTs } = useSevere(place.latitude, place.longitude);
 
   // Official government warnings (NWS / Meteoalarm) — best-effort, never blocks.
   const [warnings, setWarnings] = useState<WeatherAlert[]>([]);
@@ -111,6 +112,11 @@ export function SevereView() {
 
   return (
     <div className="space-y-4 sm:space-y-5">
+      {staleTs != null && (
+        <div className="flex justify-end">
+          <StaleBadge ts={staleTs} />
+        </div>
+      )}
       <ConvectiveOutlook sv={sv} t={t} tag={tag} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">

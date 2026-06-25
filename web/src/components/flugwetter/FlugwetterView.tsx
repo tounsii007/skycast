@@ -39,6 +39,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Segmented } from "@/components/ui/Segmented";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { StaleBadge } from "@/components/ui/StaleBadge";
 
 /** Wind-speed (kt) → calm→gale colour ramp, shared by the aloft arrows + sparkline. */
 function windColor(kt: number): string {
@@ -68,7 +69,7 @@ export function FlugwetterView() {
   const { place } = useLocation();
   const { t, tag } = useLocale();
   const reduce = useReducedMotion();
-  const { data: fw, loading, error, retry } = useFlugwetter(place.latitude, place.longitude);
+  const { data: fw, loading, error, retry, staleTs } = useFlugwetter(place.latitude, place.longitude);
 
   if (loading) {
     return (
@@ -96,6 +97,11 @@ export function FlugwetterView() {
 
   return (
     <div className="space-y-4 sm:space-y-5">
+      {staleTs != null && (
+        <div className="flex justify-end">
+          <StaleBadge ts={staleTs} />
+        </div>
+      )}
       <CategoryBanner fw={fw} t={t} tag={tag} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">

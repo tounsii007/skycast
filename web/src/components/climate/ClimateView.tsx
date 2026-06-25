@@ -20,6 +20,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Segmented } from "@/components/ui/Segmented";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { StaleBadge } from "@/components/ui/StaleBadge";
 
 type T = (k: string) => string;
 const WARM = ACCENTS.hot;
@@ -83,7 +84,7 @@ export function ClimateView() {
   const { t, tag } = useLocale();
   const years = useMemo(() => recentYears(), []);
   const [refYear, setRefYear] = useState(() => years[0]);
-  const { data: c, loading, error, retry, refresh } = useClimate(place.latitude, place.longitude, refYear);
+  const { data: c, loading, error, retry, refresh, staleTs } = useClimate(place.latitude, place.longitude, refYear);
 
   // Localized month labels: SHORT (e.g. "Jan", "Mär") for the dense 12-column
   // axes, and LONG (e.g. "Januar") for the hover tooltips — both via Intl so
@@ -171,6 +172,11 @@ export function ClimateView() {
   return (
     <div className="space-y-4 sm:space-y-5">
       {header}
+      {staleTs != null && (
+        <div className="flex justify-end">
+          <StaleBadge ts={staleTs} />
+        </div>
+      )}
 
       <AnomalyHero c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} monthLong={monthLong} />
 

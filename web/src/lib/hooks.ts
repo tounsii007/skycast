@@ -53,6 +53,37 @@ function memSet<T>(key: string, data: T): void {
   memCache.set(key, { data, ts: Date.now() });
 }
 
+// ── Last-known-good persistence (stale-while-error) ─────────────────────────
+// The aggregate views (aviation, severe, climate, long-range) fetch heavy multi-
+// point payloads from rate-limited upstreams; a transient 429 used to blank the
+// whole view. We persist each view's last successful payload to localStorage and,
+// on a later fetch failure, serve that stale copy (flagged `stale`) instead of an
+// error — so a hiccup degrades to "slightly old data" rather than an empty screen.
+const LKG_PREFIX = "skycast.lkg:";
+const LKG_TTL_MS = 24 * 60 * 60 * 1000; // serve stale up to a day old
+
+function lkgGet<T>(memKey: string): { data: T; ts: number } | null {
+  if (typeof localStorage === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(LKG_PREFIX + memKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { data: T; ts: number };
+    if (Date.now() - parsed.ts > LKG_TTL_MS) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function lkgSet<T>(memKey: string, data: T): void {
+  if (typeof localStorage === "undefined") return;
+  try {
+    localStorage.setItem(LKG_PREFIX + memKey, JSON.stringify({ data, ts: Date.now() }));
+  } catch {
+    /* quota / serialization — last-good is best-effort */
+  }
+}
+
 /** Last-known-good forecast surfaced when a refetch fails, so consumers can
  *  render stale data instead of nothing (stale-while-error). */
 export interface StaleForecast {
@@ -331,7 +362,7 @@ export function useHistory(lat: number, lon: number, days = 30): HistoryResult {
   return { ...state, retry };
 }
 
-export type FlugwetterResult = AsyncState<Flugwetter> & { retry: () => void };
+export type FlugwetterResult = AsyncState<Flugwetter> & { retry: () => void; staleTs: number | null };
 
 /**
  * Load the Flugwetter (aviation) brief for a coordinate. Mirrors useHistory: a
@@ -347,6 +378,7 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
     loading: true,
     error: null,
   });
+  const [staleTs, setStaleTs] = useState<number | null>(null);
   const [nonce, setNonce] = useState(0);
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `flugwetter:${key}`;
@@ -355,6 +387,7 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
     const ctrl = new AbortController();
     const cached = memGet<Flugwetter>(memKey);
     if (cached) {
+      setStaleTs(null);
       setState({ data: cached, loading: false, error: null });
       return () => ctrl.abort();
     }
@@ -362,10 +395,19 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
     getFlugwetter(lat, lon, ctrl.signal)
       .then((data) => {
         memSet(memKey, data);
+        lkgSet(memKey, data);
+        setStaleTs(null);
         setState({ data, loading: false, error: null });
       })
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;
+        const lkg = lkgGet<Flugwetter>(memKey);
+        if (lkg) {
+          setStaleTs(lkg.ts);
+          setState({ data: lkg.data, loading: false, error: null });
+          return;
+        }
+        setStaleTs(null);
         setState({
           data: null,
           loading: false,
@@ -380,10 +422,10 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
     memCache.delete(memKey);
     setNonce((n) => n + 1);
   }, [memKey]);
-  return { ...state, retry };
+  return { ...state, retry, staleTs };
 }
 
-export type SevereResult = AsyncState<Severe> & { retry: () => void };
+export type SevereResult = AsyncState<Severe> & { retry: () => void; staleTs: number | null };
 
 /** Load the Unwetter-Zentrale (severe) brief for a coordinate. Mirrors
  *  useFlugwetter: per-coord TTL cache (namespaced `severe:`), AbortController,
@@ -391,6 +433,7 @@ export type SevereResult = AsyncState<Severe> & { retry: () => void };
  *  as a recoverable error (the route's proxyJsonResilient also stale-serves). */
 export function useSevere(lat: number, lon: number): SevereResult {
   const [state, setState] = useState<AsyncState<Severe>>({ data: null, loading: true, error: null });
+  const [staleTs, setStaleTs] = useState<number | null>(null);
   const [nonce, setNonce] = useState(0);
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `severe:${key}`;
@@ -399,6 +442,7 @@ export function useSevere(lat: number, lon: number): SevereResult {
     const ctrl = new AbortController();
     const cached = memGet<Severe>(memKey);
     if (cached) {
+      setStaleTs(null);
       setState({ data: cached, loading: false, error: null });
       return () => ctrl.abort();
     }
@@ -406,10 +450,19 @@ export function useSevere(lat: number, lon: number): SevereResult {
     getSevere(lat, lon, ctrl.signal)
       .then((data) => {
         memSet(memKey, data);
+        lkgSet(memKey, data);
+        setStaleTs(null);
         setState({ data, loading: false, error: null });
       })
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;
+        const lkg = lkgGet<Severe>(memKey);
+        if (lkg) {
+          setStaleTs(lkg.ts);
+          setState({ data: lkg.data, loading: false, error: null });
+          return;
+        }
+        setStaleTs(null);
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load severe weather" });
       });
     return () => ctrl.abort();
@@ -420,10 +473,10 @@ export function useSevere(lat: number, lon: number): SevereResult {
     memCache.delete(memKey);
     setNonce((n) => n + 1);
   }, [memKey]);
-  return { ...state, retry };
+  return { ...state, retry, staleTs };
 }
 
-export type ClimateResult = AsyncState<Climate> & { retry: () => void; refresh: () => void };
+export type ClimateResult = AsyncState<Climate> & { retry: () => void; refresh: () => void; staleTs: number | null };
 
 /** Load the Historische Wetterdaten (climate) brief for a coordinate + reference
  *  year. Per-(coord+year) TTL cache (namespaced `climate:`), AbortController,
@@ -431,6 +484,7 @@ export type ClimateResult = AsyncState<Climate> & { retry: () => void; refresh: 
  *  stale-serves, and the trend pull degrades to null on a throttle. */
 export function useClimate(lat: number, lon: number, refYear: number): ClimateResult {
   const [state, setState] = useState<AsyncState<Climate>>({ data: null, loading: true, error: null });
+  const [staleTs, setStaleTs] = useState<number | null>(null);
   const [nonce, setNonce] = useState(0);
   // Set by refresh() — the next fetch appends &refresh=1 so the server recomputes
   // the brief (fresh `computedAt`) instead of serving its warm cache. Consumed once.
@@ -445,6 +499,7 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
     if (!force) {
       const cached = memGet<Climate>(memKey);
       if (cached) {
+        setStaleTs(null);
         setState({ data: cached, loading: false, error: null });
         return () => ctrl.abort();
       }
@@ -457,10 +512,19 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
       .then((r) => (r.ok ? (r.json() as Promise<Climate>) : Promise.reject(new Error(`climate_${r.status}`))))
       .then((data) => {
         memSet(memKey, data);
+        lkgSet(memKey, data);
+        setStaleTs(null);
         setState({ data, loading: false, error: null });
       })
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;
+        const lkg = lkgGet<Climate>(memKey);
+        if (lkg) {
+          setStaleTs(lkg.ts);
+          setState({ data: lkg.data, loading: false, error: null });
+          return;
+        }
+        setStaleTs(null);
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load climate data" });
       });
     return () => ctrl.abort();
@@ -476,16 +540,17 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
     memCache.delete(memKey);
     setNonce((n) => n + 1);
   }, [memKey]);
-  return { ...state, retry, refresh };
+  return { ...state, retry, refresh, staleTs };
 }
 
-export type LongrangeResult = AsyncState<Longrange> & { retry: () => void };
+export type LongrangeResult = AsyncState<Longrange> & { retry: () => void; staleTs: number | null };
 
 /** Load the Langfristige Prognosen (long-range) brief for a coordinate. Per-coord
  *  TTL cache (namespaced `longrange:`), AbortController, retry. The deterministic
  *  16-day spine is required; the ensemble pull degrades to an empty cone. */
 export function useLongrange(lat: number, lon: number): LongrangeResult {
   const [state, setState] = useState<AsyncState<Longrange>>({ data: null, loading: true, error: null });
+  const [staleTs, setStaleTs] = useState<number | null>(null);
   const [nonce, setNonce] = useState(0);
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `longrange:${key}`;
@@ -494,6 +559,7 @@ export function useLongrange(lat: number, lon: number): LongrangeResult {
     const ctrl = new AbortController();
     const cached = memGet<Longrange>(memKey);
     if (cached) {
+      setStaleTs(null);
       setState({ data: cached, loading: false, error: null });
       return () => ctrl.abort();
     }
@@ -501,10 +567,19 @@ export function useLongrange(lat: number, lon: number): LongrangeResult {
     getLongrange(lat, lon, ctrl.signal)
       .then((data) => {
         memSet(memKey, data);
+        lkgSet(memKey, data);
+        setStaleTs(null);
         setState({ data, loading: false, error: null });
       })
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;
+        const lkg = lkgGet<Longrange>(memKey);
+        if (lkg) {
+          setStaleTs(lkg.ts);
+          setState({ data: lkg.data, loading: false, error: null });
+          return;
+        }
+        setStaleTs(null);
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load long-range data" });
       });
     return () => ctrl.abort();
@@ -515,7 +590,7 @@ export function useLongrange(lat: number, lon: number): LongrangeResult {
     memCache.delete(memKey);
     setNonce((n) => n + 1);
   }, [memKey]);
-  return { ...state, retry };
+  return { ...state, retry, staleTs };
 }
 
 export function useAirQuality(lat: number, lon: number): AirQualityResult {

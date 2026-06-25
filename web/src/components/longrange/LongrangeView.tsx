@@ -19,6 +19,7 @@ import { BarSeries } from "@/components/ui/BarSeries";
 import { TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { StaleBadge } from "@/components/ui/StaleBadge";
 
 type T = (k: string) => string;
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -27,7 +28,7 @@ const n0 = (v: number, tag: string) => fmtNum(Math.round(v) + 0, tag);
 export function LongrangeView() {
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
-  const { data: lr, loading, error, retry } = useLongrange(place.latitude, place.longitude);
+  const { data: lr, loading, error, retry, staleTs } = useLongrange(place.latitude, place.longitude);
 
   if (loading) {
     return (
@@ -44,6 +45,11 @@ export function LongrangeView() {
 
   return (
     <div className="space-y-4 sm:space-y-5">
+      {staleTs != null && (
+        <div className="flex justify-end">
+          <StaleBadge ts={staleTs} />
+        </div>
+      )}
       <SkillBanner lr={lr} t={t} tag={tag} />
       <Spine lr={lr} units={units} t={t} tag={tag} />
       {lr.cone.length > 0 ? (

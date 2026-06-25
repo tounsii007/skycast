@@ -11,10 +11,11 @@ import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 // TTL in beforeEach — that guarantees no entry written by an earlier test is
 // still "fresh" when the next one reads, keeping the suite order-independent.
 
-const { getForecast, getAirQuality, getBriefsForCoords } = vi.hoisted(() => ({
+const { getForecast, getAirQuality, getBriefsForCoords, getFlugwetter } = vi.hoisted(() => ({
   getForecast: vi.fn(),
   getAirQuality: vi.fn(),
   getBriefsForCoords: vi.fn(),
+  getFlugwetter: vi.fn(),
 }));
 
 vi.mock("@/lib/open-meteo", () => ({
@@ -23,10 +24,13 @@ vi.mock("@/lib/open-meteo", () => ({
   getBriefsForCoords,
 }));
 
+vi.mock("@/lib/flugwetter", () => ({ getFlugwetter }));
+
 import {
   useForecast,
   useAirQuality,
   useDestinationBriefs,
+  useFlugwetter,
 } from "./hooks";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
@@ -130,6 +134,7 @@ beforeEach(() => {
   getForecast.mockReset();
   getAirQuality.mockReset();
   getBriefsForCoords.mockReset();
+  getFlugwetter.mockReset();
   // Fresh, working localStorage per test so a prior test's persisted forecast/air
   // can't leak into the stale-while-error assertions.
   vi.stubGlobal("localStorage", makeStorage());
@@ -407,5 +412,53 @@ describe("useAirQuality", () => {
     expect(result.current.data).toBeNull();
     expect(result.current.stale?.air.aqi).toBe(88);
     expect(result.current.stale?.ts).toBe(555);
+  });
+});
+
+/* ------------------------------ useFlugwetter ---------------------------- */
+// Representative of the four aggregate hooks (aviation/severe/climate/long-range)
+// that share the generic last-known-good (lkg) layer: a rate-limited upstream now
+// degrades to the last successful payload (flagged via `staleTs`) instead of
+// blanking the whole view to an error.
+
+describe("useFlugwetter stale-while-error", () => {
+  const lkgKey = (lat: number, lon: number) => `skycast.lkg:flugwetter:${lat.toFixed(3)},${lon.toFixed(3)}`;
+
+  it("on success, persists the payload to last-known-good and reports fresh (staleTs null)", async () => {
+    const { lat, lon } = freshCoord();
+    getFlugwetter.mockResolvedValueOnce({ marker: 7 });
+
+    const { result } = renderHook(() => useFlugwetter(lat, lon));
+    await waitFor(() => expect(result.current.data).not.toBeNull());
+
+    expect(result.current.staleTs).toBeNull();
+    expect((result.current.data as unknown as { marker: number }).marker).toBe(7);
+    const stored = JSON.parse(localStorage.getItem(lkgKey(lat, lon))!);
+    expect(stored.data.marker).toBe(7);
+  });
+
+  it("on error WITH a last-known-good entry, serves the stale payload and sets staleTs (no error)", async () => {
+    const { lat, lon } = freshCoord();
+    const ts = Date.now() - 60_000; // 1 min ago — well within the 24h lkg window
+    localStorage.setItem(lkgKey(lat, lon), JSON.stringify({ data: { marker: 42 }, ts }));
+    getFlugwetter.mockRejectedValueOnce(new Error("429"));
+
+    const { result } = renderHook(() => useFlugwetter(lat, lon));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(result.current.error).toBeNull();
+    expect(result.current.staleTs).toBe(ts);
+    expect((result.current.data as unknown as { marker: number }).marker).toBe(42);
+  });
+
+  it("on error WITHOUT a last-known-good entry, surfaces the error (staleTs null)", async () => {
+    const { lat, lon } = freshCoord();
+    getFlugwetter.mockRejectedValueOnce(new Error("429"));
+
+    const { result } = renderHook(() => useFlugwetter(lat, lon));
+    await waitFor(() => expect(result.current.error).not.toBeNull());
+
+    expect(result.current.data).toBeNull();
+    expect(result.current.staleTs).toBeNull();
   });
 });
