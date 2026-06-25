@@ -28,6 +28,7 @@ import { nearbyCandidates, sliceNearby } from "@/lib/nearby";
 import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { ACCENTS } from "@/lib/colors";
+import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum, fmtSpeed, fmtTemp, tempColor } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
@@ -668,10 +669,15 @@ export function TravelExplorer() {
                           <div className="text-xs" style={{ color: warnColor }}>{t("travel.warning")}</div>
                         </>
                       ) : (
-                        <>
-                          <div className="text-2xl font-semibold" style={{ color: sl.color }}>{fmtNum(r.result.score, tag)}</div>
-                          <div className="text-xs" style={{ color: sl.color }}>{t(sl.label)}</div>
-                        </>
+                        // Comfort score as a radial gauge — the same ring language as
+                        // the overview page's metric gauges (value centred, score colour).
+                        <div className="flex flex-col items-end">
+                          <span className="relative grid place-items-center">
+                            <RingGauge value={r.result.score} max={100} color={sl.color} size={54} />
+                            <span className="absolute text-lg font-semibold tnum" style={{ color: sl.color }}>{fmtNum(r.result.score, tag)}</span>
+                          </span>
+                          <div className="mt-1 text-xs" style={{ color: sl.color }}>{t(sl.label)}</div>
+                        </div>
                       )}
                     </div>
                   </div>
