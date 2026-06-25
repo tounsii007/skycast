@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeftRight, CloudSun, Droplets, SunMedium, Thermometer, ThermometerSun, Umbrella, Wind } from "lucide-react";
+import { ArrowLeftRight, CloudSun, Crown, Droplets, SunMedium, Thermometer, ThermometerSun, Umbrella, Wind } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
@@ -101,9 +101,14 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
         className={`relative flex-1 rounded-2xl p-4 text-center transition ${isWinner ? "ring-1 ring-white/20" : ""}`}
         style={{ background: isWinner ? `${col}14` : undefined }}
       >
-        {/* Winner gets a soft accent hairline across the top. */}
+        {/* Winner gets a soft accent hairline across the top + a gold crown badge. */}
         {isWinner && (
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${col}, transparent)` }} aria-hidden="true" />
+          <>
+            <span className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${col}, transparent)` }} aria-hidden="true" />
+            <span className="absolute -top-2.5 left-1/2 grid size-5 -translate-x-1/2 place-items-center rounded-full bg-[#f5c451] shadow-[0_0_12px_#f5c45199]" aria-hidden="true">
+              <Crown className="size-3 text-[#3a2a05]" />
+            </span>
+          </>
         )}
         {/* City name (with flag) is an inline picker — tap to search + swap in any city worldwide. */}
         <CityPicker label={label} flagCode={side.countryCode} onSelect={onPick} />
