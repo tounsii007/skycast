@@ -186,10 +186,12 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
                   {hasBar ? (
                     <span className="relative h-2 flex-1 rounded-full bg-white/[0.05]" aria-hidden="true">
                       <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/15" />
-                      {/* Bars grow out from the centre when the row scrolls into view. */}
+                      {/* Bars grow out from the centre when the row scrolls into view. The
+                          side with the HIGHER value gets the full, glowing colour; the
+                          lower side is muted — so the difference reads at a glance. */}
                       <motion.span
                         className="absolute right-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-l-full"
-                        style={{ background: r.color, opacity: r.better === "b" ? 0.4 : 1 }}
+                        style={{ background: r.color, opacity: r.va! >= r.vb! ? 1 : 0.3, boxShadow: r.va! > r.vb! ? `0 0 8px ${r.color}aa` : "none" }}
                         initial={reduce ? false : { width: 0 }}
                         whileInView={{ width: `${frac(r.va!) * 50}%` }}
                         viewport={{ once: true, margin: "-20px" }}
@@ -197,7 +199,7 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
                       />
                       <motion.span
                         className="absolute left-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-r-full"
-                        style={{ background: r.color, opacity: r.better === "a" ? 0.4 : 1 }}
+                        style={{ background: r.color, opacity: r.vb! >= r.va! ? 1 : 0.3, boxShadow: r.vb! > r.va! ? `0 0 8px ${r.color}aa` : "none" }}
                         initial={reduce ? false : { width: 0 }}
                         whileInView={{ width: `${frac(r.vb!) * 50}%` }}
                         viewport={{ once: true, margin: "-20px" }}
