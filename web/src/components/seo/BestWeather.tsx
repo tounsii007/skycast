@@ -54,7 +54,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
   }
 
   const breadcrumb = (
-    <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+    <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
       <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
       <span className="mx-1.5 opacity-40">/</span>
       <Link href={`${prefix}/country/${cs}`} className="transition hover:text-ink">{country}</Link>

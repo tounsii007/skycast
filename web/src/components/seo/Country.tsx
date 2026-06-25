@@ -40,7 +40,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       <SetPagePlace name={country} countryCode={countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{country}</span>

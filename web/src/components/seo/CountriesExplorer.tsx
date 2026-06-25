@@ -117,7 +117,7 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
 
   return (
     <div className="space-y-5 pb-6">
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
         <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t("ctry.title")}</span>

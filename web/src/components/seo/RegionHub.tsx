@@ -28,7 +28,7 @@ export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: Page
     <div className="space-y-5 pb-6">
       <SetPagePlace name={region.regionName} countryCode={region.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <Link href={`${prefix}/country/${region.countrySlug}`} className="transition hover:text-ink">{country}</Link>
