@@ -17,6 +17,7 @@ import { BCP47 } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { RingGauge } from "@/components/dashboard/MetricViz";
 
 const N = 24;
 const round = (n: number) => Math.round(n);
@@ -133,9 +134,12 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
                   <span className="inline-flex items-center gap-0.5"><Droplet className="size-3" aria-hidden="true" />{fmtNum(round(r.precip), bcp)}%</span>
                 </div>
               </div>
-              <div className="shrink-0 text-end">
-                <div className="text-4xl font-bold leading-none tnum" style={{ color: col }}>{fmtNum(round(r.score), bcp)}</div>
-                <div className="mt-0.5 text-[10px] text-ink-dim">/100</div>
+              <div className="shrink-0">
+                {/* Winner score as a radial gauge — unifies with the Travel/AQI/Compare ring language. */}
+                <span className="relative grid place-items-center">
+                  <RingGauge value={r.score} max={100} color={col} size={64} />
+                  <span className="absolute text-xl font-bold tnum" style={{ color: col }}>{fmtNum(round(r.score), bcp)}</span>
+                </span>
               </div>
             </div>
           </Link>

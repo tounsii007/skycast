@@ -13,6 +13,7 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
 import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { RingGauge } from "@/components/dashboard/MetricViz";
 
 const N = 60;
 const round = (n: number) => Math.round(n);
@@ -125,9 +126,12 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
                       <span className="inline-flex items-center gap-0.5"><Droplet className="size-3" aria-hidden="true" />{round(r.precip)}%</span>
                     </div>
                   </div>
-                  <div className="shrink-0 text-end">
-                    <div className="text-4xl font-bold leading-none tnum" style={{ color: col }}>{r.score}</div>
-                    <div className="mt-0.5 text-[10px] text-ink-dim">/100</div>
+                  <div className="shrink-0">
+                    {/* Winner score as a radial gauge — unifies with the Travel/AQI/Compare ring language. */}
+                    <span className="relative grid place-items-center">
+                      <RingGauge value={r.score} max={100} color={col} size={64} />
+                      <span className="absolute text-xl font-bold tnum" style={{ color: col }}>{r.score}</span>
+                    </span>
                   </div>
                 </div>
               </Link>
