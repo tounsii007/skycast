@@ -11,6 +11,7 @@ import {
   MapPinned,
   Plane,
   PlaneTakeoff,
+  Scale,
   Siren,
   Sparkles,
   Trophy,
@@ -52,6 +53,9 @@ export const PRO_NAV: NavItem[] = [
   { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History, accent: "hot" },
   { href: "/longrange", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock, accent: "extreme" },
   { href: "/countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag, accent: "good" },
+  // Compare two cities head-to-head — /compare redirects to the user's city vs a
+  // random European capital; the in-page pickers swap in any city worldwide.
+  { href: "/compare", key: "nav.compare", shortKey: "nav.compareShort", icon: Scale, accent: "teal" },
   // Location-aware entries: each redirects (LocationRedirect) to the SEO page for the user's
   // current place — air quality + pollen for the city, best weather for the whole country.
   { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind, accent: "warn" },
