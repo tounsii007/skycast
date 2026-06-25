@@ -15,6 +15,7 @@ import {
   Pause,
   Play,
   Plus,
+  Repeat,
   Thermometer,
   Wind as WindIcon,
   X,
@@ -289,6 +290,10 @@ export function WeatherMap() {
   const [rv, setRv] = useState<RainViewerData | null>(null);
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+  // Playback speed (1×/2×/4×) and whether the loop wraps at the end or stops on the
+  // newest nowcast frame. Premium radar-player controls (Windy/Ventusky feel).
+  const [speed, setSpeed] = useState<1 | 2 | 4>(1);
+  const [loop, setLoop] = useState(true);
   const [opacity] = useState(0.78);
 
   // Field-overlay (temp/clouds/wind) state.
@@ -674,10 +679,21 @@ export function WeatherMap() {
     if (!playing || overlay !== "precip" || !rv || rv.radar.length === 0) return;
     if (prefersReducedMotion()) return;
     let id: ReturnType<typeof setInterval> | undefined;
-    const tick = () => setFrame((f) => (f + 1) % rv.radar.length);
+    const last = rv.radar.length - 1;
+    const tick = () =>
+      setFrame((f) => {
+        if (f >= last) {
+          // End of the loop: wrap when looping, otherwise rest on the newest frame.
+          if (loop) return 0;
+          setPlaying(false);
+          return f;
+        }
+        return f + 1;
+      });
     const run = () => {
       if (id || (typeof document !== "undefined" && document.hidden)) return;
-      id = setInterval(tick, 900);
+      // 900 ms at 1×; faster steps at 2×/4× for a quick scrub through the loop.
+      id = setInterval(tick, 900 / speed);
     };
     const stop = () => {
       if (id) clearInterval(id);
@@ -690,7 +706,7 @@ export function WeatherMap() {
       stop();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [playing, overlay, rv]);
+  }, [playing, overlay, rv, speed, loop]);
 
   /* ---- city pills data refresh ---- */
   refreshRef.current = async () => {
@@ -890,6 +906,14 @@ export function WeatherMap() {
   const frameTime = activeFrame ? fmtClock(activeFrame.time) : "";
   const spanStart = rv?.radar.length ? fmtClock(rv.radar[0].time) : "";
   const spanEnd = rv?.radar.length ? fmtClock(rv.radar[rv.radar.length - 1].time) : "";
+  // "Live" = the newest real observation: the last past frame (everything after it
+  // is nowcast/forecast). Used by the Live button + its lit-when-current state.
+  const liveFrame = rv ? Math.max(0, rv.radar.filter((f) => f.kind === "past").length - 1) : 0;
+  const atLive = !!activeFrame && frame === liveFrame;
+  const jumpToLive = () => {
+    setFrame(liveFrame);
+    setPlaying(false);
+  };
 
   const activeOverlayLabel = t(OVERLAYS.find((o) => o.key === overlay)?.labelKey ?? "map.overlayNone");
   const activeBasemapLabel = t(BASEMAPS[basemap].labelKey);
@@ -1156,9 +1180,20 @@ export function WeatherMap() {
       {/* Radar timeline (precip) — sits ABOVE the basemap swatch row, and stops
           short of the right-side nav cluster on phones (full width from sm up). */}
       {overlay === "precip" && rv && rv.radar.length > 0 && (
-        <div className="absolute start-4 end-20 bottom-24 z-10 flex items-center gap-3 rounded-2xl glass-strong px-3 py-2.5 sm:end-4">
-          <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} title={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand active:scale-95">
+        <div className="absolute start-4 end-20 bottom-24 z-10 flex items-center gap-2 rounded-2xl glass-strong px-3 py-2.5 sm:end-4 sm:gap-3">
+          <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} title={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand transition hover:bg-brand/30 active:scale-95">
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+          </button>
+          {/* Live: jump to the newest real observation; lit with a pulsing dot when
+              the current frame IS live. Visible "LIVE" doubles as the a11y name. */}
+          <button
+            onClick={jumpToLive}
+            aria-pressed={atLive}
+            title={t("map.radarLive")}
+            className={`hidden shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide transition active:scale-95 sm:inline-flex ${atLive ? "bg-accent/20 text-accent" : "text-ink-soft hover:bg-white/5 hover:text-ink"}`}
+          >
+            <span className={`size-1.5 rounded-full ${atLive ? "bg-accent sc-live-dot" : "bg-ink-dim"}`} />
+            {t("map.radarLive")}
           </button>
           <div className="min-w-0 flex-1">
             <input
@@ -1176,7 +1211,24 @@ export function WeatherMap() {
               <span>{spanEnd}</span>
             </div>
           </div>
-          <span className={`shrink-0 rounded-lg px-2 py-1 font-mono text-xs ${activeFrame?.kind === "nowcast" ? "bg-accent/20 text-accent" : "bg-white/8 text-ink-soft"}`}>
+          {/* Loop toggle + speed cycle (1×/2×/4×) — the speed text is its own a11y name. */}
+          <button
+            onClick={() => setLoop((v) => !v)}
+            aria-pressed={loop}
+            aria-label={t("map.radarLoop")}
+            title={t("map.radarLoop")}
+            className={`hidden size-9 shrink-0 place-items-center rounded-xl transition active:scale-95 sm:grid ${loop ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"}`}
+          >
+            <Repeat className="size-4" />
+          </button>
+          <button
+            onClick={() => setSpeed((s) => (s === 1 ? 2 : s === 2 ? 4 : 1))}
+            title={t("map.radarSpeed")}
+            className="grid h-9 w-10 shrink-0 place-items-center rounded-xl font-mono text-xs font-semibold text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95"
+          >
+            {speed}×
+          </button>
+          <span className={`hidden shrink-0 rounded-lg px-2 py-1 font-mono text-xs sm:inline ${activeFrame?.kind === "nowcast" ? "bg-accent/20 text-accent" : "bg-white/8 text-ink-soft"}`}>
             {activeFrame?.kind === "nowcast" ? "+" : ""}{frameTime}
           </span>
         </div>

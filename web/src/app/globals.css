@@ -725,3 +725,13 @@ button.inset-surface:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .sc-geo-pulse { display: none; }
 }
+
+/* The "LIVE" badge dot on the radar timeline gently breathes while the current
+   frame is the newest real observation. Stilled by the global reduced-motion block. */
+.sc-live-dot {
+  animation: sc-live-blink 1.8s ease-in-out infinite;
+}
+@keyframes sc-live-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(124, 240, 198, 0.5); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 3px rgba(124, 240, 198, 0); }
+}
