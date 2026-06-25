@@ -30,8 +30,6 @@ export function factLevel(metric: FactMetric, v: number): FactLevel {
   return v < a ? 0 : v < b ? 1 : v < c ? 2 : 3;
 }
 
-export const LEVEL_COLORS: readonly [string, string, string, string] = ["#5cc8ff", "#4ade80", "#fbbf24", "#fb7185"];
-
 const LEVEL_LABELS: Record<string, readonly [string, string, string, string]> = {
   en: ["Low", "Normal", "High", "Very high"],
   de: ["Niedrig", "Normal", "Hoch", "Sehr hoch"],
