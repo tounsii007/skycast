@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp, Moon, CloudSnow, ArrowUpDown, Clock, RefreshCw } from "lucide-react";
+import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp, Moon, CloudSnow, ArrowUpDown, Clock, RefreshCw, Loader2 } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
@@ -133,6 +133,12 @@ export function ClimateView() {
       <div>
         {header}
         <div className="space-y-4 sm:space-y-5">
+          {/* ERA5 is a slow, rate-limited reanalysis (multi-second load) — say so, so the
+              skeleton reads as "fetching climate data", never a blank/stuck screen. */}
+          <div className="flex items-center justify-center gap-2 py-1 text-sm text-ink-soft" role="status" aria-live="polite">
+            <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />
+            {t("clim.loading")}
+          </div>
           <Skeleton className="h-40 rounded-3xl glass" />
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Skeleton className="h-64 rounded-3xl glass" />
