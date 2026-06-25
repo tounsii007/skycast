@@ -542,6 +542,37 @@ body {
     inset 0 -1px 2px rgba(0, 0, 0, 0.25);
 }
 
+/* Interactive pill/button states — scoped to actual <a>/<button> so static
+   recessed surfaces are untouched. Subtle lift + glow on hover, a quick press
+   settle, and an accent focus ring (live weather accent). Keyboard + pointer. */
+a.inset-surface,
+button.inset-surface {
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+@media (hover: hover) {
+  a.inset-surface:hover,
+  button.inset-surface:hover {
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 6px 16px -10px rgba(2, 6, 16, 0.75);
+  }
+}
+a.inset-surface:active,
+button.inset-surface:active {
+  transform: scale(0.97);
+  transition-duration: 0.07s;
+}
+a.inset-surface:focus-visible,
+button.inset-surface:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-now) 48%, transparent);
+}
+
 /* Loading shimmer skeleton */
 .skeleton {
   position: relative;
