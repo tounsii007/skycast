@@ -572,6 +572,18 @@ button.inset-surface:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-now) 48%, transparent);
 }
+/* Touch devices: comfortable ≥40px tap targets for the small pill/chip controls.
+   Scoped to coarse pointers (hover:none) so desktop chip sizing is unchanged, and
+   to .rounded-full so full-width flex rows (rounded-xl/2xl) keep their layout. */
+@media (hover: none) {
+  a.inset-surface.rounded-full,
+  button.inset-surface.rounded-full {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
 
 /* Loading shimmer skeleton */
 .skeleton {
