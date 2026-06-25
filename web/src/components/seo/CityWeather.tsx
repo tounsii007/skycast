@@ -14,6 +14,7 @@ import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo
 import { FaqList } from "@/components/seo/FaqList";
 import { CityForecastDays, type DayDetail, type DayLabels, type DayHours } from "@/components/seo/CityForecastDays";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -61,6 +62,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const t = seoDict(lang);
   const bcp = BCP47[lang];
   const country = countryName(city.countryCode);
+  // Localized city + country for the VISIBLE title/breadcrumb (the English `country`
+  // stays for the SEO leads + JSON-LD that a default-'en' crawler renders).
+  const cityLoc = localizedCity(city.name, lang);
+  const countryLoc = localizedCountry(city.countryCode, lang, country);
   // Over-fetch a WIDER nearby candidate pool than we show: the geographically
   // nearest towns are often within ~10 km and share the page city's exact rounded
   // temperature, which looks broken ("every town shows 33°"). Briefs for this wider
@@ -96,7 +101,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     return (
       <div className="pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix), placeLd(city, weatherPrefix)]) }} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(city.name, country)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLoc, countryLoc)}</h1>
       </div>
     );
   }
@@ -168,8 +173,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const aqi = air ? aqiBand(air.aqi, lang) : null;
 
   const summary = localizeDigits(t.summary({
-    city: city.name,
-    country,
+    city: cityLoc,
+    country: countryLoc,
     temp: c.temperature,
     cond,
     feels,
@@ -331,15 +336,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
         <Link href="/" className="transition hover:text-ink">{t.home}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{country}</Link>
+        <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{countryLoc}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{city.name}</span>
+        <span className="text-ink-soft">{cityLoc}</span>
       </nav>
 
       <header className={isAirport ? "relative min-h-[7.5rem]" : undefined}>
         {isAirport && <AirportPlanes />}
         <div className="relative z-10">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(city.name, country)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLoc, countryLoc)}</h1>
           <p className="mt-2 max-w-3xl text-sm text-ink-soft">{vLead ?? summary}</p>
         </div>
       </header>
