@@ -104,9 +104,10 @@ describe("summarize", () => {
     const s = summarize(ctx());
     expect(s).toContain("Clear");
     expect(s).toContain("Vienna");
-    // The lead clause renders the rounded temperature ("Clear and 20 in Vienna").
-    expect(s).toMatch(/Clear and 20 in Vienna/);
-    // The day high/low clause does carry the degree sign.
+    // The lead clause renders the temperature WITH the degree sign, consistent with
+    // the day-range clause below ("Clear and 20° in Vienna").
+    expect(s).toMatch(/Clear and 20° in Vienna/);
+    // The day high/low clause also carries the degree sign.
     expect(s).toContain("24°");
   });
 

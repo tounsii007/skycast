@@ -40,9 +40,12 @@ export function summarize(ctx: CopilotContext): string {
   const kind = weatherInfo(c.weatherCode).kind;
 
   const parts: string[] = [
-    l.fmt("s.condTemp", { cond: cap(l.condition(kind)), temp, place: ctx.place.name }),
+    // Degree-format the current temp ("16°") so the lead reads consistently with the
+    // day-range clause below — a bare "16" next to "16°" looks like a typo. (`temp`/
+    // `feels` stay numeric above for the >=3 gap comparison.)
+    l.fmt("s.condTemp", { cond: cap(l.condition(kind)), temp: fmtTemp(c.temperature, units, true, tag), place: ctx.place.name }),
   ];
-  if (Math.abs(feels - temp) >= 3) parts.push(l.fmt("s.feels", { feels }));
+  if (Math.abs(feels - temp) >= 3) parts.push(l.fmt("s.feels", { feels: fmtTemp(c.apparentTemperature, units, true, tag) }));
 
   const rain = nextRainHour(f, l);
   if (rain) parts.push(l.fmt("s.rain", { prob: rain.prob, label: rain.label, when: rain.when }));
