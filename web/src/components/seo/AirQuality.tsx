@@ -11,6 +11,7 @@ import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/json
 import { FaqList } from "@/components/seo/FaqList";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
+import { ACCENTS } from "@/lib/colors";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -106,7 +107,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
         </div>
         {/* AQI position on the 0–300+ health scale. */}
         <div className="mt-4" dir="ltr">
-          <div className="relative h-2 overflow-hidden rounded-full" style={{ background: "linear-gradient(to right, #4ade80, #fbbf24, #fb923c, #f43f5e, #a855f7)" }}>
+          <div className="relative h-2 overflow-hidden rounded-full" style={{ background: `linear-gradient(to right, ${ACCENTS.good}, ${ACCENTS.mod}, ${ACCENTS.warn}, ${ACCENTS.bad}, ${ACCENTS.extreme})` }}>
             <span className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow" style={{ left: `${Math.min(100, (air.aqi / 300) * 100)}%`, background: band.color }} aria-hidden="true" />
           </div>
           <div className="mt-1 flex justify-between text-[9px] text-ink-dim tnum"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span></div>

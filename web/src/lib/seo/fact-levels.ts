@@ -9,6 +9,8 @@
  * tracks the number's height, which is the intuitive reading for temperature,
  * wind, UV, etc.).
  */
+import { ACCENTS } from "@/lib/colors";
+
 export type FactMetric = "temp" | "humidity" | "pressure" | "wind" | "cloud" | "uv" | "visibility";
 export type FactLevel = 0 | 1 | 2 | 3;
 
@@ -146,7 +148,10 @@ export function pollutantLevel(p: Pollutant, v: number): FactLevel {
   return v < a ? 0 : v < b ? 1 : v < c ? 2 : 3;
 }
 
-export const AQ_COLORS: readonly [string, string, string, string] = ["#4ade80", "#fbbf24", "#fb923c", "#f43f5e"];
+// Air-quality band ramp — drawn from the app's shared ACCENTS palette (good →
+// very-high) so the AQI/pollutant cards speak the SAME colour language as the
+// AQI marker (units AQI_COLORS), the Pollen risk ramp, and the rest of the app.
+export const AQ_COLORS: readonly [string, string, string, string] = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad];
 
 const AQ_LABELS: Record<string, readonly [string, string, string, string]> = {
   en: ["Good", "Moderate", "High", "Very high"],
