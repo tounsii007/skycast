@@ -181,8 +181,23 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
                   {hasBar ? (
                     <span className="relative h-2 flex-1 rounded-full bg-white/[0.05]" aria-hidden="true">
                       <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/15" />
-                      <span className="absolute right-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-l-full transition-[width] duration-500" style={{ width: `${frac(r.va!) * 50}%`, background: r.color, opacity: r.better === "b" ? 0.4 : 1 }} />
-                      <span className="absolute left-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-r-full transition-[width] duration-500" style={{ width: `${frac(r.vb!) * 50}%`, background: r.color, opacity: r.better === "a" ? 0.4 : 1 }} />
+                      {/* Bars grow out from the centre when the row scrolls into view. */}
+                      <motion.span
+                        className="absolute right-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-l-full"
+                        style={{ background: r.color, opacity: r.better === "b" ? 0.4 : 1 }}
+                        initial={reduce ? false : { width: 0 }}
+                        whileInView={{ width: `${frac(r.va!) * 50}%` }}
+                        viewport={{ once: true, margin: "-20px" }}
+                        transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay: reduce ? 0 : 0.1 }}
+                      />
+                      <motion.span
+                        className="absolute left-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-r-full"
+                        style={{ background: r.color, opacity: r.better === "a" ? 0.4 : 1 }}
+                        initial={reduce ? false : { width: 0 }}
+                        whileInView={{ width: `${frac(r.vb!) * 50}%` }}
+                        viewport={{ once: true, margin: "-20px" }}
+                        transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay: reduce ? 0 : 0.1 }}
+                      />
                     </span>
                   ) : (
                     <span className="shrink-0 px-2 text-[10px] uppercase tracking-wide text-ink-dim/60">vs</span>
