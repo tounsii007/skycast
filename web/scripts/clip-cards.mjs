@@ -1,0 +1,16 @@
+import { chromium } from "playwright";
+const r2 = (n) => Math.round(n * 10) / 10, CODES = [0, 1, 2, 3, 45, 61, 63, 80, 95, 71], pad = (n) => String(n).padStart(2, "0");
+const dateStr = (o) => { const d = new Date(Date.UTC(2026, 5, 25) + o * 86400000); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; };
+const mk = (lat, lon, idx, cur, da, days) => { const bT = 31 - Math.abs(lat) * 0.45 + Math.sin(lon * 0.7 + idx) * 3.2; const o = { latitude: lat, longitude: lon }; if (cur) o.current = { temperature_2m: r2(bT + 2), wind_speed_10m: r2(8 + (Math.sin(lon + idx) + 1) * 11), wind_direction_10m: (idx * 47) % 360, weather_code: CODES[idx % CODES.length], cloud_cover: Math.round(((Math.sin(lat + lon) + 1) / 2) * 100), is_day: 1 }; if (da) { const time = [], tmax = [], tmin = [], wc = [], pp = [], wmax = []; for (let d = 0; d < days; d++) { time.push(dateStr(d)); tmax.push(r2(bT + 5 - d * 1.5)); tmin.push(r2(bT - 7 - d)); wc.push(CODES[(idx + d * 3) % CODES.length]); pp.push(Math.round(((Math.sin(idx * 1.3 + d) + 1) / 2) * 100)); wmax.push(r2(14 + (Math.sin(idx + d) + 1) * 19)); } o.daily = { time, temperature_2m_max: tmax, temperature_2m_min: tmin, weather_code: wc, precipitation_probability_max: pp, wind_speed_10m_max: wmax }; } return o; };
+const route = process.argv[2] || "/outlook/de/today";
+const out = process.argv[3] || "C:/tmp/sc/cards_zoom.png";
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 1400 }, colorScheme: "dark" });
+const p = await ctx.newPage();
+await p.route("**/api/grid", async (r) => { let bd = {}; try { bd = JSON.parse(r.request().postData() || "{}"); } catch {} const arr = (bd.lats || []).map((lat, i) => mk(lat, bd.lons[i], i, !!bd.current, !!bd.daily, Number(bd.days) || 3)); await r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(arr) }); });
+await p.goto("http://localhost:3333" + route, { waitUntil: "domcontentloaded" }).catch(() => {});
+await p.waitForTimeout(7500);
+const box = await p.evaluate(() => { const groups = [...document.querySelectorAll("[role=group]")].filter((e) => e.querySelectorAll(":scope > button").length === 3); let best = null; for (const g of groups) { const r = g.getBoundingClientRect(); if (!best || r.top > best.top) best = { x: r.x, y: r.y, w: r.width, h: r.height, top: r.top }; } return best; });
+console.log(JSON.stringify(box));
+if (box) await p.screenshot({ path: out, clip: { x: Math.max(0, box.x - 6), y: Math.max(0, box.y - 6), width: box.w + 12, height: box.h + 12 } });
+await b.close();

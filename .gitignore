@@ -23,6 +23,10 @@ mobile/android/.gradle/
 .env
 .env.local
 .env*.local
+# Local/dev TLS material — gen-cert.sh writes a self-signed pair into deploy/certs/;
+# private keys are never committed (real certs are mounted in prod by docker-compose).
+deploy/certs/
+*.pem
 
 # ── OS / editor ──────────────────────────────────────────────────────────
 .DS_Store

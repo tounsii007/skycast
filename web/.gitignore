@@ -48,6 +48,9 @@ next-env.d.ts
 /scripts/cities500.zip
 /scripts/admin1.txt
 /scripts/countryInfo.txt
+# the worldwide dump (1.7 GB txt / 401 MB zip) — far too large to ever commit
+/scripts/allCountries.txt
+/scripts/allCountries.zip
 # every per-country dump (DE.txt, IN.txt, …) + its zip — generic, so the ~190
 # dumps added for the full 5M load are ignored automatically
 /scripts/[A-Z][A-Z].txt
