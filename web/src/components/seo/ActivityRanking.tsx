@@ -3,7 +3,7 @@
 // world's major cities by the activity engine off one batched briefs call.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowUp, Droplet, Wind } from "lucide-react";
+import { ArrowDown, ArrowUp, Droplet, Trophy, Wind } from "lucide-react";
 import { topWorldCities, cityPath, countryName } from "@/lib/seo/locations";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { activityScore, activityBand, ACTIVITY_META, type Activity } from "@/lib/seo/activity-score";
@@ -91,40 +91,85 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
       {ranked.length === 0 ? (
         <p className="text-sm text-ink-dim">The live ranking is temporarily unavailable. Please refresh in a moment.</p>
       ) : (
-        <ol className="space-y-2">
-          {ranked.map((r, i) => {
+        <>
+          {/* #1 — featured winner card, matching the /best-weather ranking hero. */}
+          {(() => {
+            const r = ranked[0];
             const cond = conditionLabel(weatherInfo(r.code).kind, "en");
             const col = scoreColor(r.score);
-            // Podium colours for the top three (gold/silver/bronze), matching the /best-weather ranking.
-            const medal = i === 0 ? "#f5c451" : i === 1 ? "#cdd5e0" : i === 2 ? "#cd8e57" : null;
             return (
-              <li key={`${r.city.name}-${r.city.lat}`} className="animate-rise" style={{ animationDelay: `${Math.min(i * 0.035, 0.6)}s` }}>
-                <Link href={cityPath(r.city)} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition duration-200 hover:-translate-y-0.5 hover:bg-white/5 hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-white/15">
-                  <span className={`w-6 shrink-0 text-center text-sm tnum ${medal ? "font-bold" : "font-semibold text-ink-dim"}`} style={medal ? { color: medal, textShadow: `0 0 10px ${medal}55` } : undefined}>{i + 1}</span>
-                  <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-9 shrink-0" />
+              <Link
+                href={cityPath(r.city)}
+                className="group animate-rise relative block overflow-hidden rounded-3xl glass p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-22px_rgba(0,0,0,0.8)]"
+                style={{ boxShadow: `inset 0 0 0 1px ${col}3a` }}
+                aria-label={`#1 ${r.city.name}`}
+              >
+                <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full opacity-25 blur-3xl" style={{ background: col }} />
+                <div className="relative flex items-center gap-4">
+                  <div className="relative shrink-0">
+                    <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-16" />
+                    <span className="absolute -left-1.5 -top-1.5 grid size-6 place-items-center rounded-full text-[11px] font-bold tnum" style={{ background: "#f5c451", color: "#3a2a05", boxShadow: "0 0 12px #f5c45188" }}>1</span>
+                  </div>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-medium text-ink">{r.city.name}<span className="ml-1.5 text-xs font-normal text-ink-dim">{countryName(r.city.countryCode)}</span></div>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-dim tnum">
+                    <div className="flex items-center gap-1.5">
+                      <Trophy className="size-4 shrink-0" style={{ color: "#f5c451" }} aria-hidden="true" />
+                      <span className="truncate text-xl font-semibold text-ink">{r.city.name}<span className="ml-1.5 text-sm font-normal text-ink-dim">{countryName(r.city.countryCode)}</span></span>
+                    </div>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-ink-dim tnum">
                       <span className="text-ink-soft">{cond} · {BAND_LABEL[activityBand(r.score)]}</span>
                       <span className="inline-flex items-center gap-0.5">
-                        <ArrowUp className="size-2.5 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{round(r.tempMax)}°</span>
-                        <ArrowDown className="ms-0.5 size-2.5 text-cold" aria-hidden="true" />{round(r.tempMin)}°
+                        <ArrowUp className="size-3 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{round(r.tempMax)}°</span>
+                        <ArrowDown className="ms-0.5 size-3 text-cold" aria-hidden="true" />{round(r.tempMin)}°
                       </span>
-                      <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{round(r.windSpeed)} km/h</span>
-                      <span className="inline-flex items-center gap-0.5"><Droplet className="size-2.5" aria-hidden="true" />{round(r.precip)}%</span>
+                      <span className="inline-flex items-center gap-0.5"><Wind className="size-3" aria-hidden="true" />{round(r.windSpeed)} km/h</span>
+                      <span className="inline-flex items-center gap-0.5"><Droplet className="size-3" aria-hidden="true" />{round(r.precip)}%</span>
                     </div>
                   </div>
-                  <div className="hidden w-24 shrink-0 items-center sm:flex" aria-hidden="true">
-                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                      <span className="block h-full rounded-full" style={{ width: `${r.score}%`, background: col }} />
-                    </span>
+                  <div className="shrink-0 text-end">
+                    <div className="text-4xl font-bold leading-none tnum" style={{ color: col }}>{r.score}</div>
+                    <div className="mt-0.5 text-[10px] text-ink-dim">/100</div>
                   </div>
-                  <span className="w-14 shrink-0 text-right text-sm font-semibold tnum" style={{ color: col }}>{r.score}<span className="text-[10px] font-normal text-ink-dim">/100</span></span>
-                </Link>
-              </li>
+                </div>
+              </Link>
             );
-          })}
-        </ol>
+          })()}
+
+          <ol className="space-y-2" start={2}>
+            {ranked.slice(1).map((r, i) => {
+              const rank = i + 2;
+              const cond = conditionLabel(weatherInfo(r.code).kind, "en");
+              const col = scoreColor(r.score);
+              // Podium colours (silver/bronze here; gold is the hero card).
+              const medal = rank === 2 ? "#cdd5e0" : rank === 3 ? "#cd8e57" : null;
+              return (
+                <li key={`${r.city.name}-${r.city.lat}`} className="animate-rise" style={{ animationDelay: `${Math.min(i * 0.035, 0.6)}s` }}>
+                  <Link href={cityPath(r.city)} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition duration-200 hover:-translate-y-0.5 hover:bg-white/5 hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-white/15">
+                    <span className={`w-6 shrink-0 text-center text-sm tnum ${medal ? "font-bold" : "font-semibold text-ink-dim"}`} style={medal ? { color: medal, textShadow: `0 0 10px ${medal}55` } : undefined}>{rank}</span>
+                    <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-9 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-sm font-medium text-ink">{r.city.name}<span className="ml-1.5 text-xs font-normal text-ink-dim">{countryName(r.city.countryCode)}</span></div>
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-dim tnum">
+                        <span className="text-ink-soft">{cond} · {BAND_LABEL[activityBand(r.score)]}</span>
+                        <span className="inline-flex items-center gap-0.5">
+                          <ArrowUp className="size-2.5 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{round(r.tempMax)}°</span>
+                          <ArrowDown className="ms-0.5 size-2.5 text-cold" aria-hidden="true" />{round(r.tempMin)}°
+                        </span>
+                        <span className="inline-flex items-center gap-0.5"><Wind className="size-2.5" aria-hidden="true" />{round(r.windSpeed)} km/h</span>
+                        <span className="inline-flex items-center gap-0.5"><Droplet className="size-2.5" aria-hidden="true" />{round(r.precip)}%</span>
+                      </div>
+                    </div>
+                    <div className="hidden w-24 shrink-0 items-center sm:flex" aria-hidden="true">
+                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                        <span className="block h-full rounded-full" style={{ width: `${r.score}%`, background: col }} />
+                      </span>
+                    </div>
+                    <span className="w-14 shrink-0 text-right text-sm font-semibold tnum" style={{ color: col }}>{r.score}<span className="text-[10px] font-normal text-ink-dim">/100</span></span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </>
       )}
       <p className="text-[11px] text-ink-dim">Each city is scored for {lower} from the ideal temperature band plus rain probability, wind and cloud cover. Tap a city for its full weather forecast.</p>
 
