@@ -15,3 +15,15 @@ export function slugify(s: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
+
+/** English country slug from an ISO-2 code — MUST match the server's
+ *  countrySlug() (slugify of the Intl 'en' region name), so client-built routes
+ *  (compare tokens, location redirects) resolve to the same SEO paths. */
+export function countrySlugFromCode(cc: string): string {
+  try {
+    const en = new Intl.DisplayNames(["en"], { type: "region" }).of((cc || "").toUpperCase());
+    return en ? slugify(en) : "";
+  } catch {
+    return "";
+  }
+}

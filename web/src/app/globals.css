@@ -671,6 +671,15 @@ button.inset-surface:focus-visible {
   to { transform: rotate(0deg) scale(1); opacity: 1; }
 }
 
+/* Indeterminate progress sweep (Compare loading bar). */
+@keyframes compare-progress {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(260%); }
+}
+.compare-progress {
+  animation: compare-progress 1.15s ease-in-out infinite;
+}
+
 /* ---------- Live location marker (radar map) ----------
    The "you are here" point on the Global Radar map: a breathing core dot with two
    staggered sonar rings that expand and fade outward — Apple-Maps / Find-My feel.

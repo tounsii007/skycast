@@ -4,30 +4,40 @@
 // comparison of the USER's current city vs a random European capital — so "Compare"
 // in the menu always opens something relevant to where they are (e.g. Marburg vs
 // Paris). From there the in-page pickers let them swap either city. Reads the saved
-// place from storage first (cold-load safe) and builds slug tokens with the
-// client-safe slugify (NOT lib/seo/locations, which pulls the 50 MB world dataset).
+// place from storage first (cold-load safe) and builds COUNTRY-SCOPED slug tokens
+// (<countrySlug>_<citySlug>) so a same-name city resolves to the RIGHT one (Marburg
+// an der Lahn, DE — not Marburg, AU). Client-safe slug helpers only (no 50 MB dataset).
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Scale } from "lucide-react";
 import { useLocation, PLACE_KEY } from "@/lib/location-context";
-import { slugify } from "@/lib/slug";
+import { useLocale } from "@/lib/i18n";
+import { localizedCity } from "@/lib/place-i18n";
+import { slugify, countrySlugFromCode } from "@/lib/slug";
 import type { GeoPlace } from "@/lib/types";
 
-// Well-known European capitals whose English name slugifies to a token
-// resolveCityLoose() resolves server-side. The user's city is compared against a
-// random one of these (never itself).
-const EURO_CAPITALS = [
-  "Paris", "Berlin", "Madrid", "Rome", "Vienna", "Amsterdam", "Lisbon", "Prague",
-  "Athens", "Warsaw", "Budapest", "Brussels", "Copenhagen", "Stockholm", "Dublin",
-  "Oslo", "Helsinki", "London",
+// Random European capital that isn't the user's own city — [English name, ISO-2].
+const EURO_CAPITALS: Array<[string, string]> = [
+  ["Paris", "FR"], ["Berlin", "DE"], ["Madrid", "ES"], ["Rome", "IT"], ["Vienna", "AT"],
+  ["Amsterdam", "NL"], ["Lisbon", "PT"], ["Prague", "CZ"], ["Athens", "GR"], ["Warsaw", "PL"],
+  ["Budapest", "HU"], ["Copenhagen", "DK"], ["Stockholm", "SE"], ["Dublin", "IE"], ["Oslo", "NO"],
+  ["Helsinki", "FI"], ["London", "GB"],
 ];
+
+// Country-scoped compare token; falls back to the bare city slug if the country is unknown.
+const tokenFor = (name: string, cc: string): string => {
+  const city = slugify(name || "");
+  const cs = countrySlugFromCode(cc || "");
+  return cs && city ? `${cs}_${city}` : city;
+};
 
 export function CompareRedirect() {
   const { place } = useLocation();
-  const router = useRouter();
-  const [label, setLabel] = useState(place.name);
+  const { t, code } = useLocale();
+  const [label, setLabel] = useState(() => localizedCity(place.name, code));
 
+  const router = useRouter();
   useEffect(() => {
-    // Authoritative saved place first (cold load may still hold the default for a tick).
     let p: GeoPlace = place;
     try {
       const saved = localStorage.getItem(PLACE_KEY);
@@ -35,18 +45,27 @@ export function CompareRedirect() {
     } catch {
       /* use context place */
     }
-    setLabel(p.name);
-    const mine = slugify(p.name || "") || "london";
-    // Random European capital that isn't the user's own city.
-    const pool = EURO_CAPITALS.filter((c) => slugify(c) !== mine);
-    const other = slugify(pool[Math.floor(Math.random() * pool.length)] ?? "Paris");
-    router.replace(`/compare/${mine}-vs-${other}`);
-  }, [place, router]);
+    setLabel(localizedCity(p.name, code));
+    const mine = tokenFor(p.name, p.countryCode);
+    const pool = EURO_CAPITALS.filter(([n, cc]) => tokenFor(n, cc) !== mine);
+    const [cn, cc] = pool[Math.floor(Math.random() * pool.length)] ?? ["Paris", "FR"];
+    router.replace(`/compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`);
+  }, [place, code, router]);
 
   return (
-    <div className="flex min-h-[55vh] flex-col items-center justify-center gap-3 text-center">
-      <div className="size-8 animate-spin rounded-full border-2 border-white/15 border-t-brand" aria-hidden="true" />
-      <p className="text-sm text-ink-dim">{label}</p>
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-5 px-6 text-center">
+      {/* Premium loading state — a pulsing compare badge + the city we're opening. */}
+      <span className="relative grid size-16 place-items-center rounded-3xl glass">
+        <span className="absolute inset-0 animate-ping rounded-3xl bg-brand/10" aria-hidden="true" />
+        <Scale className="relative size-7 text-brand" aria-hidden="true" />
+      </span>
+      <div>
+        <div className="text-lg font-semibold text-ink">{label}</div>
+        <div className="mt-0.5 text-xs uppercase tracking-wide text-ink-dim">{t("nav.compare")}</div>
+      </div>
+      <span className="h-1 w-44 max-w-[60vw] overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+        <span className="block h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-brand to-transparent compare-progress" />
+      </span>
     </div>
   );
 }

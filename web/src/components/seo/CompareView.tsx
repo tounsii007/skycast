@@ -14,7 +14,7 @@ import { useLocation } from "@/lib/location-context";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
-import { slugify } from "@/lib/slug";
+import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { ACCENTS } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { CityPicker } from "@/components/seo/CityPicker";
@@ -51,7 +51,15 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
   // Rebuild the canonical /compare/<a>-vs-<b> route from two city names (English
   // names → slug tokens, the same tokens resolveCityLoose() parses server-side), so
   // swapping a city or the two sides updates the URL + re-renders the comparison.
-  const go = (an: string, bn: string) => router.push(`/compare/${slugify(an)}-vs-${slugify(bn)}`);
+  // Country-scoped token (<countrySlug>_<citySlug>) so same-name cities resolve to
+  // the right one (Marburg DE vs Marburg AU); falls back to the bare city slug.
+  const tok = (name: string, cc: string) => {
+    const city = slugify(name);
+    const cs = countrySlugFromCode(cc);
+    return cs && city ? `${cs}_${city}` : city;
+  };
+  const go = (an: string, acc: string, bn: string, bcc: string) =>
+    router.push(`/compare/${tok(an, acc)}-vs-${tok(bn, bcc)}`);
   const spd = units === "imperial" ? "mph" : "km/h";
   const aName = localizedCity(a.name, code);
   const bName = localizedCity(b.name, code);
@@ -122,17 +130,17 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
       </header>
 
       <div className="flex items-stretch gap-2 rounded-3xl glass p-3 sm:gap-3">
-        {head(a, aName, winner === a, (p) => go(p.name, b.name))}
+        {head(a, aName, winner === a, (p) => go(p.name, p.countryCode, b.name, b.countryCode))}
         {/* Swap the two sides — keeps both cities, flips which is left/right. */}
         <button
           type="button"
-          onClick={() => go(b.name, a.name)}
+          onClick={() => go(b.name, b.countryCode, a.name, a.countryCode)}
           aria-label={`${aName} ⇄ ${bName}`}
           className="group grid size-9 shrink-0 cursor-pointer select-none place-items-center self-center rounded-full bg-white/5 text-ink-dim outline-none transition hover:bg-white/10 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-90"
         >
           <ArrowLeftRight className="size-4 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
         </button>
-        {head(b, bName, winner === b, (p) => go(a.name, p.name))}
+        {head(b, bName, winner === b, (p) => go(a.name, a.countryCode, p.name, p.countryCode))}
       </div>
 
       <section className="overflow-hidden rounded-3xl glass" aria-label={interp(t("cmp.title"), { a: aName, b: bName })}>

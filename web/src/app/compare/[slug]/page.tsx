@@ -26,13 +26,22 @@ const round = (n: number) => Math.round(n);
 const EN = EXTRA["en"];
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
+// A compare token is either a legacy single city slug ("london") or a
+// country-scoped "<countrySlug>_<citySlug>" ("germany_marburg") — the latter
+// disambiguates same-name cities (Marburg DE vs Marburg AU) by resolving the
+// city WITHIN its country instead of picking the most populous namesake.
+function tokenToCity(token: string): City | null {
+  const segs = token.includes("_") ? token.split("_").filter(Boolean) : [token];
+  return resolveCityLoose(segs)?.city ?? null;
+}
+
 function parsePair(slug: string): [City, City] | null {
   const parts = slug.split("-vs-");
   if (parts.length !== 2) return null;
-  const a = resolveCityLoose([parts[0]]);
-  const b = resolveCityLoose([parts[1]]);
+  const a = tokenToCity(parts[0]);
+  const b = tokenToCity(parts[1]);
   if (!a || !b) return null;
-  return [a.city, b.city];
+  return [a, b];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
