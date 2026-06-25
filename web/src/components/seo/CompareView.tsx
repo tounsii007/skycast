@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeftRight, CloudSun, Crown, Droplets, SunMedium, Thermometer, ThermometerSun, Umbrella, Wind } from "lucide-react";
+import { ArrowLeftRight, CloudSun, Crown, Droplets, Globe2, SunMedium, Thermometer, ThermometerSun, Trophy, Umbrella, Wind } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
@@ -43,6 +43,55 @@ const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g,
 const scoreColorOf = (s: number) => (s >= 80 ? ACCENTS.good : s >= 65 ? ACCENTS.mod : s >= 50 ? ACCENTS.warn : ACCENTS.bad);
 
 type Better = "a" | "b" | "none";
+
+// Suggested comparisons shown at the bottom — [English city name, ISO-2]. These resolve
+// via the country-scoped compare token (<countrySlug>_<citySlug>), same as the picker.
+const EURO_SUGGESTIONS: Array<[string, string]> = [
+  ["Paris", "FR"], ["London", "GB"], ["Berlin", "DE"], ["Madrid", "ES"], ["Rome", "IT"],
+  ["Amsterdam", "NL"], ["Vienna", "AT"], ["Lisbon", "PT"], ["Prague", "CZ"], ["Barcelona", "ES"],
+  ["Copenhagen", "DK"], ["Athens", "GR"],
+];
+// FIFA World Cup 2026 host cities — USA, Canada, Mexico.
+const WC2026_SUGGESTIONS: Array<[string, string]> = [
+  ["New York City", "US"], ["Los Angeles", "US"], ["Miami", "US"], ["Dallas", "US"],
+  ["Atlanta", "US"], ["Seattle", "US"], ["Boston", "US"], ["Houston", "US"], ["Philadelphia", "US"], ["Kansas City", "US"],
+  ["Toronto", "CA"], ["Vancouver", "CA"],
+  ["Mexico City", "MX"], ["Guadalajara", "MX"], ["Monterrey", "MX"],
+];
+// Two section headers, localized via a local table (no app-i18n coverage gate), the same
+// pattern as BestWeatherRanking TITLES.
+const SUGGEST_LABELS: Record<string, { euro: string; wc: string }> = {
+  en: { euro: "More European comparisons", wc: "World Cup 2026 host cities" },
+  de: { euro: "Weitere Vergleiche in Europa", wc: "WM-Gastgeberstädte 2026" },
+  fr: { euro: "Autres comparaisons en Europe", wc: "Villes hôtes de la Coupe du monde 2026" },
+  es: { euro: "Más comparaciones en Europa", wc: "Sedes del Mundial 2026" },
+  it: { euro: "Altri confronti in Europa", wc: "Città ospitanti dei Mondiali 2026" },
+  pt: { euro: "Mais comparações na Europa", wc: "Cidades-sede do Mundial 2026" },
+  nl: { euro: "Meer vergelijkingen in Europa", wc: "WK 2026-speelsteden" },
+  pl: { euro: "Więcej porównań w Europie", wc: "Miasta-gospodarze MŚ 2026" },
+  ru: { euro: "Другие сравнения по Европе", wc: "Города ЧМ-2026" },
+  uk: { euro: "Інші порівняння в Європі", wc: "Міста-господарі ЧС-2026" },
+  ro: { euro: "Mai multe comparații în Europa", wc: "Orașe-gazdă Cupa Mondială 2026" },
+  el: { euro: "Περισσότερες συγκρίσεις στην Ευρώπη", wc: "Πόλεις Παγκοσμίου Κυπέλλου 2026" },
+  cs: { euro: "Další srovnání v Evropě", wc: "Hostitelská města MS 2026" },
+  sk: { euro: "Ďalšie porovnania v Európe", wc: "Hostiteľské mestá MS 2026" },
+  hu: { euro: "További európai összehasonlítások", wc: "2026-os vb-helyszínek" },
+  sv: { euro: "Fler jämförelser i Europa", wc: "VM 2026-värdstäder" },
+  da: { euro: "Flere sammenligninger i Europa", wc: "VM 2026-værtsbyer" },
+  fi: { euro: "Lisää vertailuja Euroopassa", wc: "MM 2026 -isäntäkaupungit" },
+  nb: { euro: "Flere sammenligninger i Europa", wc: "VM 2026-vertsbyer" },
+  bg: { euro: "Още сравнения в Европа", wc: "Домакини на Световното 2026" },
+  hr: { euro: "Više usporedbi u Europi", wc: "Domaćini SP-a 2026." },
+  sl: { euro: "Več primerjav v Evropi", wc: "Gostiteljska mesta SP 2026" },
+  lt: { euro: "Daugiau palyginimų Europoje", wc: "2026 m. PČ miestai" },
+  lv: { euro: "Vairāk salīdzinājumu Eiropā", wc: "2026. gada PK pilsētas" },
+  et: { euro: "Veel võrdlusi Euroopas", wc: "2026. aasta MM-i linnad" },
+  ca: { euro: "Més comparacions a Europa", wc: "Seus del Mundial 2026" },
+  is: { euro: "Fleiri samanburðir í Evrópu", wc: "Gestgjafaborgir HM 2026" },
+  tr: { euro: "Avrupa'da daha fazla karşılaştırma", wc: "2026 Dünya Kupası ev sahibi şehirleri" },
+  ar: { euro: "مزيد من المقارنات في أوروبا", wc: "مدن كأس العالم 2026" },
+  fa: { euro: "مقایسه‌های بیشتر در اروپا", wc: "شهرهای میزبان جام جهانی ۲۰۲۶" },
+};
 
 export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
   const { t, code, tag } = useLocale();
@@ -217,6 +266,47 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
         </div>
       </section>
       <p className="text-[11px] text-ink-dim">{t("cmp.scoreNote")}</p>
+
+      {/* Suggested comparisons: the current city vs other European cities + the 2026
+          World Cup host cities (USA / Canada / Mexico). Each links to the country-scoped
+          compare route; the current two cities are skipped. */}
+      {(() => {
+        const labels = SUGGEST_LABELS[code] ?? SUGGEST_LABELS.en;
+        const aTok = tok(a.name, a.countryCode);
+        const bTok = tok(b.name, b.countryCode);
+        const pill = (name: string, cc: string) => {
+          const tk = tok(name, cc);
+          if (!tk || tk === aTok || tk === bTok) return null;
+          return (
+            <Link
+              key={`${name}-${cc}`}
+              href={`/compare/${aTok}-vs-${tk}`}
+              className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+            >
+              <Flag code={cc} className="text-sm" />
+              {localizedCity(name, code)}
+            </Link>
+          );
+        };
+        return (
+          <>
+            <section className="rounded-3xl glass p-5" aria-label={labels.euro}>
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <Globe2 className="size-4 shrink-0 text-brand" aria-hidden="true" />
+                {labels.euro}
+              </h2>
+              <div className="mt-3 flex flex-wrap gap-2">{EURO_SUGGESTIONS.map(([n, c]) => pill(n, c))}</div>
+            </section>
+            <section className="rounded-3xl glass p-5" aria-label={labels.wc}>
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <Trophy className="size-4 shrink-0" style={{ color: "#f5c451" }} aria-hidden="true" />
+                {labels.wc}
+              </h2>
+              <div className="mt-3 flex flex-wrap gap-2">{WC2026_SUGGESTIONS.map(([n, c]) => pill(n, c))}</div>
+            </section>
+          </>
+        );
+      })()}
 
       <section className="rounded-3xl glass p-5" aria-label="FAQ">
         <div className="divide-y divide-white/[0.06]">
