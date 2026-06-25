@@ -312,6 +312,9 @@ export function WeatherMap() {
   const [centerName, setCenterName] = useState<string | null>(null);
 
   const [zoom, setZoom] = useState(6);
+  // True while the camera is mid-zoom — fades the app-rendered labels/pills so they
+  // don't snap to new positions during the zoom (cinematic; see the map effect).
+  const [zooming, setZooming] = useState(false);
   const [inspect, setInspect] = useState<{ lat: number; lon: number; brief: CurrentBrief | null; failed?: boolean } | null>(null);
 
   // Failure toasts + retry.
@@ -430,6 +433,13 @@ export function WeatherMap() {
         });
       };
       map.on("move", onMove);
+
+      // Cinematic zoom: while the camera is zooming, fade the app-rendered labels
+      // and pills out (and let them re-settle + fade back in on zoomend) so they
+      // don't visibly snap to new positions mid-zoom. Reduced motion: the CSS
+      // transition collapses, so it's an instant hide/show.
+      map.on("zoomstart", () => setZooming(true));
+      map.on("zoomend", () => setZooming(false));
 
       map.on("load", () => {
         if (disposed) return;
@@ -962,7 +972,7 @@ export function WeatherMap() {
 
       {/* Grid surroundings (close-in temps that differ from the city centre) */}
       {showCities && (
-        <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
+        <div className={`pointer-events-none absolute inset-0 z-[2] overflow-hidden transition-[opacity,filter] duration-200 ${zooming ? "opacity-30 blur-[1px]" : "opacity-100"}`}>
           {grid.map((p, i) => (
             <div key={`g${i}`} ref={setMarkerRef(`g${i}`, p.lon, p.lat, 46, 18, 0)} className="absolute left-0 top-0 will-change-transform">
               <div className="flex items-center gap-0.5 rounded-full bg-bg-soft/80 px-1.5 py-0.5 ring-1 ring-white/15">
@@ -976,7 +986,7 @@ export function WeatherMap() {
 
       {/* City pills */}
       {showCities && (
-        <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden">
+        <div className={`pointer-events-none absolute inset-0 z-[3] overflow-hidden transition-[opacity,filter] duration-200 ${zooming ? "opacity-30 blur-[1px]" : "opacity-100"}`}>
           {cityMarks.map((m) => (
             <div
               key={m.key}
@@ -1009,7 +1019,7 @@ export function WeatherMap() {
           names zoomed in. White text + dark halo so they read over any vivid
           overlay; registered into the same overlap pass as the pills (pill=false)
           so a label only appears where no weather pill already sits. */}
-      <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden" aria-hidden>
+      <div className={`pointer-events-none absolute inset-0 z-[3] overflow-hidden transition-[opacity,filter] duration-200 ${zooming ? "opacity-30 blur-[1px]" : "opacity-100"}`} aria-hidden>
         {placeLabels.map((l) => (
           <div
             key={l.key}
