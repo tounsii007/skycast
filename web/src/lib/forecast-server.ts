@@ -16,7 +16,7 @@ import {
 } from "@/lib/open-meteo-fields";
 import { mapRawForecast, mapRawAir, mapBrief, type RawForecast, type RawAir, type CurrentBrief } from "@/lib/open-meteo";
 import { mapHistory, type History, type RawHistory } from "@/lib/history";
-import type { Forecast, AirQuality } from "@/lib/types";
+import type { Forecast, AirQuality, GeoPlace } from "@/lib/types";
 
 /** Fetch + map the 15-day forecast for a coordinate, server-side, ISR-cached for
  *  `revalidate` seconds. Throws on a non-ok upstream so the page can render a
@@ -37,6 +37,37 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
   // SEO page stays populated instead of falling back to a 404 / "unavailable".
   const metno = await fetchMetNoForecast(lat, lon);
   return mapRawForecast(metno as unknown as RawForecast);
+}
+
+/** SERVER-ONLY geocoding (mirrors the /api/geocode proxy, so it honours
+ *  SKYCAST_BACKEND_ORIGIN) for SSR resolution of places that are NOT in the curated
+ *  SEO dataset — e.g. a reverse-geocoded admin division like "délégation de Djerba –
+ *  Midoun". Returns [] on any error so callers fall back gracefully (never throws). */
+export async function geocodeDirect(query: string, language = "en", revalidate = 86400): Promise<GeoPlace[]> {
+  const q = query.trim();
+  if (q.length < 2 || q.length > 120) return [];
+  const url = `${OM.geocode}?name=${encodeURIComponent(q)}&count=10&language=${encodeURIComponent(language)}&format=json`;
+  try {
+    const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      results?: Array<{ id?: number; name: string; latitude: number; longitude: number; country?: string; country_code?: string; admin1?: string; timezone?: string; population?: number; feature_code?: string }>;
+    };
+    return (data.results ?? []).map((r) => ({
+      id: r.id ?? 0,
+      name: r.name,
+      latitude: r.latitude,
+      longitude: r.longitude,
+      country: r.country ?? "",
+      countryCode: r.country_code ?? "",
+      admin1: r.admin1,
+      timezone: r.timezone ?? "",
+      population: r.population,
+      featureCode: r.feature_code,
+    }));
+  } catch {
+    return [];
+  }
 }
 
 /** Fetch + map the current air-quality (AQI, pollutants, pollen) for a coordinate,

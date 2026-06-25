@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
-import { getBriefsDirect } from "@/lib/forecast-server";
+import { countrySlugFromCode } from "@/lib/slug";
+import { getBriefsDirect, geocodeDirect } from "@/lib/forecast-server";
 import { weatherScore } from "@/lib/seo/weather-score";
 import type { City } from "@/lib/world-cities";
 import { SITE_URL } from "@/lib/site";
@@ -26,27 +27,44 @@ const round = (n: number) => Math.round(n);
 const EN = EXTRA["en"];
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
-// A compare token is either a legacy single city slug ("london") or a
-// country-scoped "<countrySlug>_<citySlug>" ("germany_marburg") — the latter
-// disambiguates same-name cities (Marburg DE vs Marburg AU) by resolving the
-// city WITHIN its country instead of picking the most populous namesake.
-function tokenToCity(token: string): City | null {
+// A compare token is either a legacy single city slug ("london") or a country-scoped
+// "<countrySlug>_<citySlug>" ("germany_marburg") — the latter disambiguates same-name
+// cities (Marburg DE vs Marburg AU) by resolving WITHIN the country. We FIRST try the
+// curated SEO dataset (fast, canonical). If the token names a place NOT in it — e.g. a
+// reverse-geocoded admin division like "tunisia_delegation-de-djerba-midoun" — we fall
+// back to a live geocode so the compare page resolves ANY real location instead of 404ing.
+async function tokenToCity(token: string): Promise<City | null> {
   const segs = token.includes("_") ? token.split("_").filter(Boolean) : [token];
-  return resolveCityLoose(segs)?.city ?? null;
+  const dataset = resolveCityLoose(segs)?.city ?? null;
+  if (dataset) return dataset;
+
+  const countrySeg = segs.length > 1 ? segs[0] : null;
+  const words = segs[segs.length - 1].split("-").filter(Boolean);
+  if (!words.length) return null;
+  // Open-Meteo can't match a messy admin name ("delegation de djerba midoun" → []),
+  // but the distinctive town is usually the tail — so try progressively shorter
+  // queries: full → last two words → last word ("midoun" → Midoun, TN).
+  const candidates = Array.from(new Set([words.join(" "), words.slice(-2).join(" "), words.slice(-1).join(" ")]));
+  for (const q of candidates) {
+    const results = await geocodeDirect(q);
+    if (!results.length) continue;
+    const hit = countrySeg ? results.find((r) => countrySlugFromCode(r.countryCode) === countrySeg) : results[0];
+    if (hit) return { name: hit.name, countryCode: hit.countryCode, lat: hit.latitude, lon: hit.longitude, pop: hit.population ?? 0 };
+  }
+  return null;
 }
 
-function parsePair(slug: string): [City, City] | null {
+async function parsePair(slug: string): Promise<[City, City] | null> {
   const parts = slug.split("-vs-");
   if (parts.length !== 2) return null;
-  const a = tokenToCity(parts[0]);
-  const b = tokenToCity(parts[1]);
+  const [a, b] = await Promise.all([tokenToCity(parts[0]), tokenToCity(parts[1])]);
   if (!a || !b) return null;
   return [a, b];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const pair = parsePair(slug);
+  const pair = await parsePair(slug);
   if (!pair) return { title: "Compare weather — not found" };
   const [a, b] = pair;
   const title = `${a.name} vs ${b.name} Weather — Side-by-Side Comparison`;
@@ -64,7 +82,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ComparePage({ params }: Props) {
   const { slug } = await params;
-  const pair = parsePair(slug);
+  const pair = await parsePair(slug);
   if (!pair) notFound();
   const [a, b] = pair;
 
