@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+
 /**
  * Compact per-metric visualizations for the home weather cards — each metric gets
  * its own visual personality (compass, ring, scale) so a card is recognisable even
@@ -28,14 +31,23 @@ export function RingGauge({ value, max, color, size = 38, label }: { value: numb
   const r = 15;
   const circ = 2 * Math.PI * r;
   const frac = Math.max(0, Math.min(1, value / max));
+  const reduce = useReducedMotion() ?? false;
+  // Grow the arc from empty → value on mount (reduced motion renders it filled).
+  const [grown, setGrown] = useState(reduce);
+  useEffect(() => {
+    if (reduce) return;
+    const id = requestAnimationFrame(() => setGrown(true));
+    return () => cancelAnimationFrame(id);
+  }, [reduce]);
+  const offset = grown ? circ * (1 - frac) : circ;
   return (
     <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="-rotate-90">
         <circle cx="20" cy="20" r={r} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="3.5" />
         <circle
           cx="20" cy="20" r={r} fill="none" stroke={color} strokeWidth="3.5" strokeLinecap="round"
-          strokeDasharray={circ} strokeDashoffset={circ * (1 - frac)}
-          style={{ transition: "stroke-dashoffset 0.8s cubic-bezier(0.2,0.8,0.2,1)" }}
+          strokeDasharray={circ} strokeDashoffset={offset}
+          style={{ transition: "stroke-dashoffset 0.9s cubic-bezier(0.2,0.8,0.2,1)" }}
         />
       </svg>
       {label != null && <span className="absolute text-[9px] font-semibold text-ink-soft">{label}</span>}
