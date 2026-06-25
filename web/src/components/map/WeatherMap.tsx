@@ -1148,10 +1148,10 @@ export function WeatherMap() {
 
       {/* Navigation cluster (right) — zoom + cities toggle + locate */}
       <div className="pointer-events-auto absolute end-4 bottom-24 z-10 flex flex-col gap-1 rounded-2xl glass p-1">
-        <button onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t("map.zoomIn")} title={t("map.zoomIn")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95">
+        <button onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t("map.zoomIn")} title={t("map.zoomIn")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink hover:scale-110 active:scale-95">
           <Plus className="size-5" />
         </button>
-        <button onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t("map.zoomOut")} title={t("map.zoomOut")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95">
+        <button onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t("map.zoomOut")} title={t("map.zoomOut")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink hover:scale-110 active:scale-95">
           <Minus className="size-5" />
         </button>
         <div className="mx-auto my-0.5 h-px w-5 bg-white/10" />
@@ -1160,7 +1160,7 @@ export function WeatherMap() {
           aria-label={t("map.toggleCities")}
           aria-pressed={showCities}
           title={t("map.toggleCities")}
-          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${showCities ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"}`}
+          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${showCities ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink hover:scale-110"}`}
         >
           <MapPinnedIcon />
         </button>
@@ -1171,7 +1171,7 @@ export function WeatherMap() {
           title={
             geoStatus === "denied" ? t("map.locateDenied") : geoStatus === "unavailable" ? t("map.locateUnavailable") : geoStatus === "locating" ? t("map.locating") : t("map.myLocation")
           }
-          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${geoStatus === "denied" || geoStatus === "unavailable" ? "text-rose-300/80" : "text-ink-soft hover:bg-white/5 hover:text-ink"}`}
+          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${geoStatus === "locating" ? "sc-locating bg-brand/15 text-brand" : geoStatus === "denied" || geoStatus === "unavailable" ? "text-rose-300/80" : "text-ink-soft hover:bg-white/5 hover:text-ink hover:scale-110"}`}
         >
           {geoStatus === "locating" ? <Loader2 className="size-5 animate-spin text-brand" /> : <LocateFixed className="size-5" />}
         </button>

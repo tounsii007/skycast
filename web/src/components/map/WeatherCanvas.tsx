@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Map as MLMap } from "maplibre-gl";
 import type { GridPoint } from "@/lib/open-meteo";
 import { layerSpec } from "@/lib/outlook-layers";
@@ -561,9 +561,16 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
     };
   }, [map]);
 
-  // Switch render mode when the active layer changes.
+  // Switch render mode when the active layer changes — and crossfade rather than
+  // hard-cut: drop the canvas to transparent for one frame, then let the CSS
+  // opacity transition (below) ease the freshly-rendered layer back in. Under
+  // reduced motion the global transition-collapse makes this instant.
+  const [shown, setShown] = useState(true);
   useEffect(() => {
     apiRef.current?.start();
+    setShown(false);
+    const id = requestAnimationFrame(() => setShown(true));
+    return () => cancelAnimationFrame(id);
   }, [layer]);
 
   // Rebuild field / repopulate particles when fresh samples arrive.
@@ -575,7 +582,8 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
+      style={{ opacity: shown ? 1 : 0 }}
+      className="pointer-events-none absolute inset-0 z-[2] h-full w-full transition-opacity duration-[400ms] ease-out"
     />
   );
 }

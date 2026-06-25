@@ -735,3 +735,24 @@ button.inset-surface:focus-visible {
   0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(124, 240, 198, 0.5); }
   50% { opacity: 0.55; box-shadow: 0 0 0 3px rgba(124, 240, 198, 0); }
 }
+
+/* "Locate me" button while a GPS fix is being acquired: a soft brand-cyan sonar
+   ring radiates out from the button so the search reads as active. The ring is a
+   pseudo-element so it never shifts the button's layout. Global reduced-motion
+   block stops the pulse (the spinner inside still signals the busy state). */
+.sc-locating {
+  position: relative;
+}
+.sc-locating::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(76, 201, 255, 0.55);
+  animation: sc-locate-pulse 1.5s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes sc-locate-pulse {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
