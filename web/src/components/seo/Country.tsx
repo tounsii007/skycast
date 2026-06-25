@@ -71,6 +71,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
           cities={cities.map((c) => ({ name: c.name, path: cityPath(c), lat: c.lat, lon: c.lon, cc: c.countryCode }))}
           temps={cityTemps}
           prefix={prefix}
+          countryCode={countryCode}
         />
       </section>
 
