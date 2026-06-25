@@ -12,6 +12,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
 import { ACCENTS } from "@/lib/colors";
+import { RingGauge } from "@/components/dashboard/MetricViz";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -96,8 +97,11 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
 
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
         <div className="flex items-center gap-4">
-          <span className="grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-bold tracking-tight" style={{ background: `${band.color}1f`, color: band.color }}>
-            {fmtNum(round(air.aqi), bcp)}
+          {/* AQI as a radial gauge (value centred) on the 0–300 health scale — the
+              same metric-ring language as the overview page. */}
+          <span className="relative grid size-16 shrink-0 place-items-center">
+            <RingGauge value={air.aqi} max={300} color={band.color} size={64} />
+            <span className="absolute text-xl font-bold tracking-tight tnum" style={{ color: band.color }}>{fmtNum(round(air.aqi), bcp)}</span>
           </span>
           <div className="min-w-0">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "aqi.usAqi")}</div>
