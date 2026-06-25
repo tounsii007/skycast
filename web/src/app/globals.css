@@ -163,6 +163,20 @@ body {
       0 16px 38px -16px rgba(2, 6, 16, 0.9);
   }
 }
+/* Pressed: a quick, subtle settle (only meaningful on clickable tiles). */
+.metric-tile:active {
+  transform: translateY(-1px) scale(0.99);
+  transition-duration: 0.08s;
+}
+/* Keyboard focus: an accent ring in the live weather accent (focusable tiles). */
+.metric-tile:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent-now) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 2px color-mix(in srgb, var(--accent-now) 45%, transparent),
+    0 16px 38px -16px rgba(2, 6, 16, 0.9);
+}
 
 /* Faint film grain on every glass surface. A static tiling SVG-noise image at
    ~3% — reduced-motion safe (no animation) and cheap. `position` is provided by
