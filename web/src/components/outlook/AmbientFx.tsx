@@ -78,6 +78,42 @@ function getCloudTile(): HTMLCanvasElement | null {
   return c;
 }
 
+const HAZE_TILE = 128;
+const hazeTiles: Record<"warm" | "cool", HTMLCanvasElement | null> = { warm: null, cool: null };
+/** Soft, tileable atmospheric "haze" texture — same two-octave sine noise as the
+ *  cloud deck but tinted (warm amber for hot regions, cool blue for cold). Drifted
+ *  slowly under very low alpha it reads as heat shimmer / a cold atmospheric glow
+ *  over the temperature field, without ever obscuring it. */
+function getHazeTile(kind: "warm" | "cool"): HTMLCanvasElement | null {
+  if (hazeTiles[kind] || typeof document === "undefined") return hazeTiles[kind];
+  const S = HAZE_TILE;
+  const c = document.createElement("canvas");
+  c.width = S;
+  c.height = S;
+  const x = c.getContext("2d");
+  if (!x) return null;
+  const im = x.createImageData(S, S);
+  const d = im.data;
+  const TAU = Math.PI * 2;
+  // Warm = soft amber; cool = soft blue. RGB stays constant; the noise drives alpha.
+  const [rr, gg, bb] = kind === "warm" ? [255, 196, 138] : [150, 198, 255];
+  for (let y = 0; y < S; y++) {
+    for (let px = 0; px < S; px++) {
+      const a = 0.5 + 0.5 * Math.sin((TAU * px) / S) * Math.sin((TAU * y) / S);
+      const b = 0.5 + 0.5 * Math.sin((2 * TAU * px) / S + 1.7) * Math.sin((2 * TAU * y) / S + 0.6);
+      const v = Math.max(0, Math.min(1, 0.6 * a + 0.5 * b - 0.12));
+      const o = (y * S + px) * 4;
+      d[o] = rr;
+      d[o + 1] = gg;
+      d[o + 2] = bb;
+      d[o + 3] = Math.round(v * 255);
+    }
+  }
+  x.putImageData(im, 0, 0);
+  hazeTiles[kind] = c;
+  return c;
+}
+
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const mean = (a: number[]) => (a.length ? a.reduce((s, v) => s + (Number.isFinite(v) ? v : 0), 0) / a.length : 0);
 
@@ -86,12 +122,16 @@ const mean = (a: number[]) => (a.length ? a.reduce((s, v) => s + (Number.isFinit
  * owning one guarded rAF loop (via useAmbientMotion), painting motion for the
  * ACTIVE layer only:
  *   • precip → a drifting rain veil, opacity from mean PoP, slant from mean wind;
- *   • clouds → a slowly drifting overcast texture, alpha from mean cover.
- * Temp & wind return null (the isotherms + WindStreaks already carry those).
+ *   • clouds → a slowly drifting overcast texture, alpha from mean cover;
+ *   • temp   → a faint drifting + breathing atmospheric haze (warm amber when the
+ *              country runs hot, cool blue when cold) so the heat field feels alive.
+ * Wind returns null (WindStreaks already carries it); temp also no-ops in the mild
+ * comfort band (no haze worth drawing).
  */
 export function AmbientFx({ layer, grid, field, path, w, h }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const offRef = useRef(0); // scroll accumulator (px)
+  const breathRef = useRef(0); // slow phase accumulator for the temp-haze alpha breath
 
   // Field/wind summaries that parameterise the veil — recomputed only when the
   // field changes, so the memoised `draw` stays stable between frames.
@@ -106,10 +146,20 @@ export function AmbientFx({ layer, grid, field, path, w, h }: Props) {
       n += 1;
     }
     const meanU = n ? u / n : 0;
-    return { meanVal, slantDeg: clamp(meanU * 0.5, -24, 24) };
+    // Temperature haze: warm amber when the country runs hot, cool blue when cold,
+    // alpha scaling with distance from a ~18°C comfort point. `field` here is °C
+    // for the temp layer (the active-layer value), so meanVal is the mean temp.
+    const warmth = meanVal - 18;
+    const tempHaze =
+      warmth > 2
+        ? { kind: "warm" as const, alpha: clamp(((warmth - 2) / 22) * 0.13, 0, 0.13) }
+        : warmth < -4
+          ? { kind: "cool" as const, alpha: clamp(((-warmth - 4) / 22) * 0.11, 0, 0.11) }
+          : null;
+    return { meanVal, slantDeg: clamp(meanU * 0.5, -24, 24), tempHaze };
   }, [field, grid]);
 
-  const active = layer === "precip" || layer === "clouds";
+  const active = layer === "precip" || layer === "clouds" || (layer === "temp" && !!params.tempHaze);
 
   const draw = useCallback(
     (ctx: CanvasRenderingContext2D, dt: number) => {
@@ -145,9 +195,28 @@ export function AmbientFx({ layer, grid, field, path, w, h }: Props) {
         ctx.fillStyle = pat;
         ctx.fillRect(0, 0, w, h);
         ctx.restore();
+      } else if (layer === "temp" && params.tempHaze) {
+        const tile = getHazeTile(params.tempHaze.kind);
+        if (!tile) return;
+        // Drift very slowly (slower than clouds) so it reads as atmospheric, not
+        // moving weather; a gentle ~6s alpha breath makes hot regions "pulse".
+        offRef.current = (offRef.current + dt * 0.12) % HAZE_TILE;
+        breathRef.current = (breathRef.current + dt * 0.012) % (Math.PI * 2);
+        const pat = ctx.createPattern(tile, "repeat");
+        if (!pat) return;
+        const m = new DOMMatrix();
+        m.translateSelf(Math.round(offRef.current), Math.round(-offRef.current * 0.12));
+        pat.setTransform(m);
+        ctx.save();
+        ctx.clip(path);
+        const breath = 0.8 + 0.2 * Math.sin(breathRef.current);
+        ctx.globalAlpha = params.tempHaze.alpha * breath;
+        ctx.fillStyle = pat;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
       }
     },
-    [layer, w, h, path, params.slantDeg, params.meanVal],
+    [layer, w, h, path, params.slantDeg, params.meanVal, params.tempHaze],
   );
 
   useAmbientMotion(canvasRef, { w, h, enabled: active, draw });
