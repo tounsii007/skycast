@@ -222,7 +222,7 @@ export const STRINGS: Record<string, Dict> = {
     "sec.fifteenDay": "Prévisions sur 15 jours",
     "sec.severe": "Intempéries",
     "sec.allClear": "Aucune alerte",
-    "sec.bestToday": "Meilleur temps aujourd'hui",
+    "sec.bestToday": "Meilleure météo aujourd'hui",
     "sec.exploreTravel": "Explorer le mode voyage",
     "cop.title": "Copilot SKYCAST",
     "cop.subtitle": "Assistant météo IA",
