@@ -670,3 +670,58 @@ button.inset-surface:focus-visible {
   from { transform: rotate(-16deg) scale(0.62); opacity: 0; }
   to { transform: rotate(0deg) scale(1); opacity: 1; }
 }
+
+/* ---------- Live location marker (radar map) ----------
+   The "you are here" point on the Global Radar map: a breathing core dot with two
+   staggered sonar rings that expand and fade outward — Apple-Maps / Find-My feel.
+   The root is a 0×0 anchor so MapLibre's positioning transform never fights the
+   children's animation transforms; every visible piece is an absolutely-centred
+   child. The global reduced-motion block above stills the breath and the sonar. */
+.sc-geo-marker {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+.sc-geo-marker > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.sc-geo-dot {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  background: #4cc9ff;
+  border: 2px solid #fff;
+  box-shadow:
+    0 0 0 4px rgba(76, 201, 255, 0.28),
+    0 0 14px rgba(76, 201, 255, 0.9);
+  animation: sc-geo-breathe 3s ease-in-out infinite;
+  will-change: transform;
+}
+.sc-geo-pulse {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid rgba(76, 201, 255, 0.6);
+  animation: sc-geo-sonar 3s ease-out infinite;
+  will-change: transform, opacity;
+}
+.sc-geo-pulse--delay {
+  animation-delay: 1.5s;
+}
+@keyframes sc-geo-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+@keyframes sc-geo-sonar {
+  0% { transform: scale(0.7); opacity: 0.85; }
+  100% { transform: scale(3.6); opacity: 0; }
+}
+/* Reduced motion: rest the dot at full size, hide the (now-frozen) sonar rings so
+   they don't sit as static circles. */
+@media (prefers-reduced-motion: reduce) {
+  .sc-geo-pulse { display: none; }
+}

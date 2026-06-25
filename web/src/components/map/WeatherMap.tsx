@@ -377,9 +377,14 @@ export function WeatherMap() {
       mapRef.current = map;
       if (!disposed) setMapInstance(map);
 
+      // Living "you are here" marker: a breathing core dot with two staggered
+      // sonar rings (styles + reduced-motion handling in globals.css). The root is
+      // a 0×0 anchor so MapLibre's positioning transform never collides with the
+      // children's animation transforms.
       const el = document.createElement("div");
-      el.style.cssText =
-        "width:16px;height:16px;border-radius:50%;background:#4cc9ff;box-shadow:0 0 0 4px rgba(76,201,255,0.3),0 0 14px rgba(76,201,255,0.9);border:2px solid #fff";
+      el.className = "sc-geo-marker";
+      el.innerHTML =
+        '<span class="sc-geo-pulse"></span><span class="sc-geo-pulse sc-geo-pulse--delay"></span><span class="sc-geo-dot"></span>';
       markerRef.current = new maplibre.Marker({ element: el })
         .setLngLat([place.longitude, place.latitude])
         .addTo(map);
