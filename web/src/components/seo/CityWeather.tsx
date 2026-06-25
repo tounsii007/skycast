@@ -19,6 +19,7 @@ import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-levels";
+import { LevelBar } from "@/components/seo/LevelBar";
 import { METRIC, ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { Cloud, Droplets, Eye, Gauge as GaugeIcon, MapPin, SunMedium, Thermometer, Wind } from "lucide-react";
@@ -420,6 +421,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                   >
                     {badge}
                   </span>
+                )}
+                {/* Where the value sits in its band — matches the AQI + Pollen sibling cards. */}
+                {lvl != null && accent && (
+                  <div className="relative mt-2"><LevelBar level={Math.min(3, lvl) as 0 | 1 | 2 | 3} color={accent} /></div>
                 )}
               </div>
             );
