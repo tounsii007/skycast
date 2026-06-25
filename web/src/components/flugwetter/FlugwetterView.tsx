@@ -418,19 +418,20 @@ function WindComp({ label, value, gust, unit, tag, color, sub, alert, tip }: { l
   const pulse = alert && !reduce;
   const card = (
     <motion.div
-      className="rounded-2xl inset-surface p-3"
+      className="metric-tile p-3"
       animate={pulse ? { boxShadow: [`0 0 0 0 ${color}00`, `0 0 0 3px ${color}55`, `0 0 0 0 ${color}00`] } : undefined}
       transition={pulse ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
     >
-      <div className="flex items-center justify-between text-[11px] font-medium text-ink-dim">
+      <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: color }} />
+      <div className="relative flex items-center justify-between text-[11px] font-medium text-ink-dim">
         <span>{label}</span>
         {sub && <span aria-hidden="true" style={{ color }}>{sub}</span>}
       </div>
-      <div className="tnum mt-1 text-2xl font-semibold leading-none" style={{ color }}>
+      <div className="relative tnum mt-1 text-2xl font-semibold leading-none" style={{ color }}>
         <CountUp value={value} format={(v) => `${fmtNum(Math.round(v), tag)} ${unit}`} />
       </div>
       {gust != null && gust > value + 0.5 && (
-        <div className="tnum mt-1 text-[11px] text-ink-dim">G {fmtNum(Math.round(gust), tag)} {unit}</div>
+        <div className="relative tnum mt-1 text-[11px] text-ink-dim">G {fmtNum(Math.round(gust), tag)} {unit}</div>
       )}
     </motion.div>
   );
