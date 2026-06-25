@@ -41,11 +41,14 @@ const COUNTRY_POOL: Array<[string, string, string]> = [
   ["AE", "United Arab Emirates", "united-arab-emirates"], ["ZA", "South Africa", "south-africa"],
 ];
 
-function Column({ title, children }: { title: string; children: React.ReactNode }) {
+function Column({ title, children, wide = false }: { title: string; children: React.ReactNode; wide?: boolean }) {
   return (
-    <div>
+    // `wide` (the Explore column): below the 3-col breakpoint it spans BOTH columns
+    // and lays its links out in 2 sub-columns, so the footer reads as one balanced
+    // block instead of a lopsided second tier with an empty cell beside it.
+    <div className={wide ? "col-span-2 sm:col-span-1" : undefined}>
       <h2 className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{title}</h2>
-      <ul className="mt-3 space-y-1.5">{children}</ul>
+      <ul className={wide ? "mt-3 grid grid-cols-2 gap-x-5 gap-y-1.5 sm:block sm:space-y-1.5" : "mt-3 space-y-1.5"}>{children}</ul>
     </div>
   );
 }
@@ -110,7 +113,7 @@ export function SeoFooter() {
             <FootLink key={slug} href={`${seoPrefix}/country/${slug}`} label={localizedCountry(cc, code, name)} />
           ))}
         </Column>
-        <Column title={t("foot.explore")}>
+        <Column title={t("foot.explore")} wide>
           {explore.map(([label, href]) => <FootLink key={href} href={href} label={label} />)}
         </Column>
       </div>
