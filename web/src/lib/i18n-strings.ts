@@ -12,6 +12,9 @@ type Dict = Record<string, string>;
 export const STRINGS: Record<string, Dict> = {
   en: {
     "search.placeholder": "Search any city, town or village…",
+    "search.h1": "Search weather",
+    "search.intro": "Find the live weather and 16-day forecast for any city worldwide.",
+    "search.noMatch": "No city matched “{query}”. Try one of these, or search again:",
     "place.place": "Place",
     "place.capital": "Capital",
     "place.city": "City",
@@ -80,6 +83,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   de: {
     "search.placeholder": "Stadt, Ort oder Dorf suchen…",
+    "search.h1": "Wetter suchen",
+    "search.intro": "Finde das Live-Wetter und die 16-Tage-Vorhersage für jede Stadt weltweit.",
+    "search.noMatch": "Keine Stadt für „{query}“ gefunden. Probiere eine davon oder suche erneut:",
     "place.place": "Ort",
     "place.capital": "Hauptstadt",
     "place.city": "Stadt",
@@ -147,6 +153,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   fr: {
     "search.placeholder": "Rechercher une ville, un village…",
+    "search.h1": "Rechercher la météo",
+    "search.intro": "Trouvez la météo en direct et les prévisions à 16 jours pour n'importe quelle ville du monde.",
+    "search.noMatch": "Aucune ville ne correspond à « {query} ». Essayez l'une d'elles ou relancez la recherche :",
     "place.place": "Lieu",
     "place.capital": "Capitale",
     "place.city": "Ville",
@@ -214,6 +223,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   es: {
     "search.placeholder": "Busca una ciudad o pueblo…",
+    "search.h1": "Buscar el tiempo",
+    "search.intro": "Encuentra el tiempo en vivo y la previsión de 16 días para cualquier ciudad del mundo.",
+    "search.noMatch": "Ninguna ciudad coincide con «{query}». Prueba una de estas o busca de nuevo:",
     "place.place": "Lugar",
     "place.capital": "Capital",
     "place.city": "Ciudad",
@@ -281,6 +293,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   it: {
     "search.placeholder": "Cerca città, paese o villaggio…",
+    "search.h1": "Cerca il meteo",
+    "search.intro": "Trova il meteo in tempo reale e le previsioni a 16 giorni per qualsiasi città del mondo.",
+    "search.noMatch": "Nessuna città corrisponde a «{query}». Prova una di queste o cerca di nuovo:",
     "place.place": "Luogo",
     "place.capital": "Capitale",
     "place.city": "Città",
@@ -348,6 +363,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   pt: {
     "search.placeholder": "Procurar cidade, vila ou aldeia…",
+    "search.h1": "Pesquisar o tempo",
+    "search.intro": "Encontre o tempo ao vivo e a previsão de 16 dias para qualquer cidade do mundo.",
+    "search.noMatch": "Nenhuma cidade corresponde a “{query}”. Tente uma destas ou pesquise novamente:",
     "place.place": "Local",
     "place.capital": "Capital",
     "place.city": "Cidade",
@@ -415,6 +433,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   nl: {
     "search.placeholder": "Zoek een stad, dorp of plaats…",
+    "search.h1": "Weer zoeken",
+    "search.intro": "Vind het live weer en de 16-daagse voorspelling voor elke stad ter wereld.",
+    "search.noMatch": "Geen stad gevonden voor “{query}”. Probeer er een, of zoek opnieuw:",
     "place.place": "Plaats",
     "place.capital": "Hoofdstad",
     "place.city": "Stad",
@@ -482,6 +503,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   pl: {
     "search.placeholder": "Szukaj miasta, miejscowości lub wsi…",
+    "search.h1": "Szukaj pogody",
+    "search.intro": "Znajdź pogodę na żywo i prognozę 16-dniową dla dowolnego miasta na świecie.",
+    "search.noMatch": "Żadne miasto nie pasuje do „{query}”. Wypróbuj jedno z nich lub wyszukaj ponownie:",
     "place.place": "Miejsce",
     "place.capital": "Stolica",
     "place.city": "Miasto",
@@ -549,6 +573,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   ru: {
     "search.placeholder": "Поиск города, посёлка или села…",
+    "search.h1": "Поиск погоды",
+    "search.intro": "Узнайте погоду в реальном времени и прогноз на 16 дней для любого города мира.",
+    "search.noMatch": "Не найдено города по запросу «{query}». Попробуйте один из этих или повторите поиск:",
     "place.place": "Место",
     "place.capital": "Столица",
     "place.city": "Город",
@@ -617,6 +644,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   uk: {
     "search.placeholder": "Пошук міста, селища чи села…",
+    "search.h1": "Пошук погоди",
+    "search.intro": "Дізнайтеся погоду в реальному часі та прогноз на 16 днів для будь-якого міста світу.",
+    "search.noMatch": "Не знайдено міста за запитом «{query}». Спробуйте одне з цих або повторіть пошук:",
     "place.place": "Місце",
     "place.capital": "Столиця",
     "place.city": "Місто",
@@ -685,6 +715,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   ro: {
     "search.placeholder": "Caută un oraș, o comună sau un sat…",
+    "search.h1": "Caută vremea",
+    "search.intro": "Găsește vremea în timp real și prognoza pe 16 zile pentru orice oraș din lume.",
+    "search.noMatch": "Niciun oraș nu se potrivește cu „{query}”. Încearcă unul dintre acestea sau caută din nou:",
     "place.place": "Loc",
     "place.capital": "Capitală",
     "place.city": "Oraș",
@@ -753,6 +786,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   el: {
     "search.placeholder": "Αναζήτηση πόλης, κωμόπολης ή χωριού…",
+    "search.h1": "Αναζήτηση καιρού",
+    "search.intro": "Βρείτε τον ζωντανό καιρό και την πρόγνωση 16 ημερών για οποιαδήποτε πόλη στον κόσμο.",
+    "search.noMatch": "Καμία πόλη δεν ταιριάζει με «{query}». Δοκιμάστε μία από αυτές ή αναζητήστε ξανά:",
     "place.place": "Τοποθεσία",
     "place.capital": "Πρωτεύουσα",
     "place.city": "Πόλη",
@@ -821,6 +857,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   cs: {
     "search.placeholder": "Hledat město, obec nebo vesnici…",
+    "search.h1": "Hledat počasí",
+    "search.intro": "Najděte aktuální počasí a 16denní předpověď pro libovolné město na světě.",
+    "search.noMatch": "Žádné město neodpovídá „{query}”. Zkuste jedno z těchto nebo hledejte znovu:",
     "place.place": "Místo",
     "place.capital": "Hlavní město",
     "place.city": "Město",
@@ -889,6 +928,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   sk: {
     "search.placeholder": "Hľadať mesto, obec alebo dedinu…",
+    "search.h1": "Hľadať počasie",
+    "search.intro": "Nájdite aktuálne počasie a 16-dňovú predpoveď pre ľubovoľné mesto na svete.",
+    "search.noMatch": "Žiadne mesto nezodpovedá „{query}”. Skúste jedno z týchto alebo hľadajte znova:",
     "place.place": "Miesto",
     "place.capital": "Hlavné mesto",
     "place.city": "Mesto",
@@ -957,6 +999,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   hu: {
     "search.placeholder": "Város, település vagy falu keresése…",
+    "search.h1": "Időjárás keresése",
+    "search.intro": "Találd meg az élő időjárást és a 16 napos előrejelzést a világ bármely városához.",
+    "search.noMatch": "Egyetlen város sem egyezik ezzel: „{query}”. Próbálj ki egyet, vagy keress újra:",
     "place.place": "Hely",
     "place.capital": "Főváros",
     "place.city": "Város",
@@ -1025,6 +1070,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   sv: {
     "search.placeholder": "Sök stad, ort eller by…",
+    "search.h1": "Sök väder",
+    "search.intro": "Hitta livevädret och 16-dagarsprognosen för vilken stad som helst i världen.",
+    "search.noMatch": "Ingen stad matchade ”{query}”. Prova någon av dessa, eller sök igen:",
     "place.place": "Plats",
     "place.capital": "Huvudstad",
     "place.city": "Stad",
@@ -1093,6 +1141,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   da: {
     "search.placeholder": "Søg efter by, sted eller landsby…",
+    "search.h1": "Søg vejr",
+    "search.intro": "Find livevejret og 16-dages udsigten for enhver by i verden.",
+    "search.noMatch": "Ingen by matchede “{query}”. Prøv en af disse, eller søg igen:",
     "place.place": "Sted",
     "place.capital": "Hovedstad",
     "place.city": "By",
@@ -1161,6 +1212,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   fi: {
     "search.placeholder": "Etsi kaupunki tai kylä…",
+    "search.h1": "Hae säätä",
+    "search.intro": "Löydä reaaliaikainen sää ja 16 päivän ennuste mille tahansa maailman kaupungille.",
+    "search.noMatch": "Mikään kaupunki ei vastannut hakua ”{query}”. Kokeile jotakin näistä tai hae uudelleen:",
     "place.place": "Paikka",
     "place.capital": "Pääkaupunki",
     "place.city": "Kaupunki",
@@ -1229,6 +1283,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   nb: {
     "search.placeholder": "Søk by, sted eller bygd…",
+    "search.h1": "Søk vær",
+    "search.intro": "Finn livværet og 16-dagersvarselet for enhver by i verden.",
+    "search.noMatch": "Ingen by samsvarte med «{query}». Prøv en av disse, eller søk på nytt:",
     "place.place": "Sted",
     "place.capital": "Hovedstad",
     "place.city": "By",
@@ -1297,6 +1354,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   bg: {
     "search.placeholder": "Търсене на град, село…",
+    "search.h1": "Търсене на времето",
+    "search.intro": "Открийте времето в реално време и 16-дневната прогноза за всеки град по света.",
+    "search.noMatch": "Няма съвпадащ град за „{query}“. Опитайте някой от тези или потърсете отново:",
     "place.place": "Място",
     "place.capital": "Столица",
     "place.city": "Град",
@@ -1365,6 +1425,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   hr: {
     "search.placeholder": "Pretraži grad, mjesto ili selo…",
+    "search.h1": "Pretraži vrijeme",
+    "search.intro": "Pronađite vrijeme uživo i 16-dnevnu prognozu za bilo koji grad na svijetu.",
+    "search.noMatch": "Nijedan grad ne odgovara upitu „{query}”. Pokušajte s jednim od ovih ili pretražite ponovno:",
     "place.place": "Mjesto",
     "place.capital": "Glavni grad",
     "place.city": "Grad",
@@ -1433,6 +1496,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   sl: {
     "search.placeholder": "Iskanje mesta ali vasi…",
+    "search.h1": "Iskanje vremena",
+    "search.intro": "Poiščite vreme v živo in 16-dnevno napoved za katero koli mesto na svetu.",
+    "search.noMatch": "Nobeno mesto se ne ujema z »{query}«. Poskusite eno od teh ali znova poiščite:",
     "place.place": "Kraj",
     "place.capital": "Glavno mesto",
     "place.city": "Mesto",
@@ -1501,6 +1567,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   lt: {
     "search.placeholder": "Ieškoti miesto ar kaimo…",
+    "search.h1": "Ieškoti orų",
+    "search.intro": "Raskite orą realiu laiku ir 16 dienų prognozę bet kuriam pasaulio miestui.",
+    "search.noMatch": "Joks miestas neatitiko „{query}”. Išbandykite vieną iš jų arba ieškokite dar kartą:",
     "place.place": "Vieta",
     "place.capital": "Sostinė",
     "place.city": "Miestas",
@@ -1569,6 +1638,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   lv: {
     "search.placeholder": "Meklēt pilsētu vai ciematu…",
+    "search.h1": "Meklēt laikapstākļus",
+    "search.intro": "Atrodiet reāllaika laikapstākļus un 16 dienu prognozi jebkurai pilsētai pasaulē.",
+    "search.noMatch": "Neviena pilsēta neatbilst “{query}”. Izmēģiniet kādu no šīm vai meklējiet vēlreiz:",
     "place.place": "Vieta",
     "place.capital": "Galvaspilsēta",
     "place.city": "Pilsēta",
@@ -1637,6 +1709,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   et: {
     "search.placeholder": "Otsi linna või küla…",
+    "search.h1": "Otsi ilma",
+    "search.intro": "Leia reaalajas ilm ja 16 päeva prognoos mis tahes maailma linnale.",
+    "search.noMatch": "Ükski linn ei vastanud päringule „{query}”. Proovige üht neist või otsige uuesti:",
     "place.place": "Koht",
     "place.capital": "Pealinn",
     "place.city": "Linn",
@@ -1705,6 +1780,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   ca: {
     "search.placeholder": "Cerca una ciutat, vila o poble…",
+    "search.h1": "Cerca el temps",
+    "search.intro": "Troba el temps en directe i la previsió de 16 dies per a qualsevol ciutat del món.",
+    "search.noMatch": "Cap ciutat coincideix amb «{query}». Prova'n una o torna a cercar:",
     "place.place": "Lloc",
     "place.capital": "Capital",
     "place.city": "Ciutat",
@@ -1773,6 +1851,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   is: {
     "search.placeholder": "Leita að borg eða bæ…",
+    "search.h1": "Leita að veðri",
+    "search.intro": "Finndu rauntímaveðrið og 16 daga spá fyrir hvaða borg sem er í heiminum.",
+    "search.noMatch": "Engin borg passaði við „{query}”. Prófaðu eina af þessum eða leitaðu aftur:",
     "place.place": "Staður",
     "place.capital": "Höfuðborg",
     "place.city": "Borg",
@@ -1841,6 +1922,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   tr: {
     "search.placeholder": "Şehir, kasaba veya köy ara…",
+    "search.h1": "Hava durumu ara",
+    "search.intro": "Dünyadaki herhangi bir şehir için canlı hava durumunu ve 16 günlük tahmini bulun.",
+    "search.noMatch": "“{query}” ile eşleşen şehir yok. Bunlardan birini deneyin veya tekrar arayın:",
     "place.place": "Yer",
     "place.capital": "Başkent",
     "place.city": "Şehir",
@@ -1909,6 +1993,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   ar: {
     "search.placeholder": "ابحث عن أي مدينة أو بلدة أو قرية…",
+    "search.h1": "البحث عن الطقس",
+    "search.intro": "اعثر على الطقس المباشر وتوقعات 16 يومًا لأي مدينة في العالم.",
+    "search.noMatch": "لا توجد مدينة مطابقة لـ «{query}». جرّب إحدى هذه المدن أو ابحث مرة أخرى:",
     "place.place": "مكان",
     "place.capital": "عاصمة",
     "place.city": "مدينة",
@@ -1977,6 +2064,9 @@ export const STRINGS: Record<string, Dict> = {
   },
   fa: {
     "search.placeholder": "جستجوی هر شهر، شهرک یا روستا…",
+    "search.h1": "جستجوی آب‌وهوا",
+    "search.intro": "آب‌وهوای زنده و پیش‌بینی ۱۶ روزه را برای هر شهری در جهان بیابید.",
+    "search.noMatch": "هیچ شهری با «{query}» مطابقت نداشت. یکی از این‌ها را امتحان کنید یا دوباره جستجو کنید:",
     "place.place": "مکان",
     "place.capital": "پایتخت",
     "place.city": "شهر",
