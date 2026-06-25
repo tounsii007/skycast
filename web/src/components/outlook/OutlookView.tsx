@@ -241,6 +241,8 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
           let lo = Infinity;
           let hi = -Infinity;
           let codeMax = 0;
+          let precipMax = 0;
+          let windMax = 0;
           let date = "";
           for (const cityDays of daily) {
             const d = cityDays[i];
@@ -248,10 +250,15 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
             if (d.tempMin != null) lo = Math.min(lo, d.tempMin);
             if (d.tempMax != null) hi = Math.max(hi, d.tempMax);
             codeMax = Math.max(codeMax, d.weatherCode);
+            precipMax = Math.max(precipMax, d.precipProb);
+            windMax = Math.max(windMax, d.windMax);
             date = d.date;
           }
           if (date && Number.isFinite(lo) && Number.isFinite(hi)) {
-            agg.push({ date, tempMin: lo, tempMax: hi, weatherCode: codeMax });
+            // Cloud cover has no daily aggregate from Open-Meteo — derive a
+            // representative % from the day's most-severe weather code (same
+            // mapping the cloud layer uses), so the card carries it from existing data.
+            agg.push({ date, tempMin: lo, tempMax: hi, weatherCode: codeMax, precipProb: precipMax, windMax, cloudCover: cloudFromCode(codeMax) });
           }
         }
         setOutlook(agg);

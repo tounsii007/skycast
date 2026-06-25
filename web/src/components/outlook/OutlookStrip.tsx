@@ -1,20 +1,93 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { animate, motion, useReducedMotion } from "framer-motion";
+import { Cloud, Droplets, Wind } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
-import { fmtTemp, tempColor } from "@/lib/units";
+import { fmtTemp, tempColor, toSpeed } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
+
+/** A number that eases up from 0 to `value` on mount (premium "count-up"). Honours
+ *  reduced motion by rendering the final value immediately. */
+function CountUp({ value, delay = 0 }: { value: number; delay?: number }) {
+  const reduce = useReducedMotion();
+  const [n, setN] = useState(reduce ? value : 0);
+  useEffect(() => {
+    if (reduce) {
+      setN(value);
+      return;
+    }
+    const controls = animate(0, value, {
+      duration: 0.8,
+      delay,
+      ease: [0.2, 0.8, 0.2, 1],
+      onUpdate: (v) => setN(v),
+    });
+    return () => controls.stop();
+  }, [value, delay, reduce]);
+  return <>{Math.round(n)}</>;
+}
+
+/** One compact stat in a forecast card's footer: a tinted icon, a count-up value
+ *  with unit, and a thin bar that fills from 0 to `pct`%. */
+function MiniStat({
+  Icon,
+  value,
+  suffix,
+  pct,
+  tone,
+  delay,
+  label,
+}: {
+  Icon: typeof Droplets;
+  value: number;
+  suffix: string;
+  pct: number;
+  tone: string;
+  delay: number;
+  label: string;
+}) {
+  const clamped = Math.max(0, Math.min(100, pct));
+  return (
+    <div className="flex min-w-0 flex-col items-center gap-1" title={label}>
+      <Icon className="size-3.5 shrink-0" style={{ color: tone }} aria-hidden />
+      <span className="on-glass tnum whitespace-nowrap text-[11px] font-semibold text-ink-soft">
+        <CountUp value={value} delay={delay} />
+        {suffix}
+      </span>
+      <span className="h-1 w-full overflow-hidden rounded-full bg-white/10" aria-hidden>
+        <motion.span
+          className="block h-full rounded-full"
+          style={{ background: tone }}
+          initial={{ width: 0 }}
+          animate={{ width: `${clamped}%` }}
+          transition={{ delay, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+        />
+      </span>
+      <span className="sr-only">
+        {label}: {Math.round(value)}
+        {suffix}
+      </span>
+    </div>
+  );
+}
 
 export interface OutlookDay {
   date: string;
   tempMin: number;
   tempMax: number;
   weatherCode: number;
+  /** Nationwide peak rain probability (%) for the day. */
+  precipProb?: number;
+  /** Nationwide peak sustained wind (km/h) for the day. */
+  windMax?: number;
+  /** Representative cloud cover (%) derived from the day's weather code. */
+  cloudCover?: number;
 }
 
 /** ZDF-style 3-day strip: animated icon, two-tone Lo|Hi temperature chips
@@ -140,6 +213,42 @@ export function OutlookStrip({
             <span className="sr-only">
               {t("chart.low")} {fmtTemp(d.tempMin, units, true, tag)}, {t("chart.high")} {fmtTemp(d.tempMax, units, true, tag)}
             </span>
+
+            {/* Metrics footer — rain chance / peak wind / cloud cover, all from the
+                already-fetched daily data. Each value counts up and its bar fills
+                from zero (staggered after the card slides in). Fills the card that
+                used to end at the temp bar, without a single new request. */}
+            {(d.precipProb != null || d.windMax != null || d.cloudCover != null) && (
+              <div className="mt-0.5 grid w-full grid-cols-3 gap-2 border-t border-white/10 pt-3">
+                <MiniStat
+                  Icon={Droplets}
+                  value={d.precipProb ?? 0}
+                  suffix="%"
+                  pct={d.precipProb ?? 0}
+                  tone="#3fb6ff"
+                  delay={i * 0.07 + 0.28}
+                  label={t("cmp.rain")}
+                />
+                <MiniStat
+                  Icon={Wind}
+                  value={Math.round(toSpeed(d.windMax ?? 0, units))}
+                  suffix={units === "imperial" ? " mph" : " km/h"}
+                  pct={((d.windMax ?? 0) / 60) * 100}
+                  tone="#7ee0c0"
+                  delay={i * 0.07 + 0.36}
+                  label={t("m.wind")}
+                />
+                <MiniStat
+                  Icon={Cloud}
+                  value={d.cloudCover ?? 0}
+                  suffix="%"
+                  pct={d.cloudCover ?? 0}
+                  tone="#aab4cf"
+                  delay={i * 0.07 + 0.44}
+                  label={t("m.cloud")}
+                />
+              </div>
+            )}
           </motion.button>
         );
       })}
