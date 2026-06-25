@@ -15,7 +15,7 @@ import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, METRIC } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { CityPicker } from "@/components/seo/CityPicker";
 import { Flag } from "@/components/ui/Flag";
@@ -67,15 +67,19 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
 
   const cmp = (x: number, y: number): Better => (Math.abs(x - y) < 0.5 ? "none" : x < y ? "a" : "b"); // lower is better (rain/wind)
   const tmp = (n: number) => fmtTemp(n, units, true, tag);
-  const rows: Array<{ icon: LucideIcon; label: string; a: string; b: string; better: Better; aHot?: boolean; bHot?: boolean }> = [
-    { icon: Thermometer, label: t("cmp.temperature"), a: tmp(a.temp), b: tmp(b.temp), better: "none", aHot: a.temp >= 33, bHot: b.temp >= 33 },
-    { icon: ThermometerSun, label: t("cmp.feelsLike"), a: tmp(a.apparent), b: tmp(b.apparent), better: "none", aHot: a.apparent >= 33, bHot: b.apparent >= 33 },
-    { icon: Thermometer, label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: "none", aHot: a.tempMax >= 33, bHot: b.tempMax >= 33 },
+  // `va/vb` (raw) + `lo/hi` (a sensible fixed scale per metric) drive a head-to-head
+  // bar; `color` is the metric's category accent. Rows without va/vb (condition)
+  // render no bar.
+  type Row = { icon: LucideIcon; label: string; a: string; b: string; better: Better; aHot?: boolean; bHot?: boolean; va?: number; vb?: number; lo?: number; hi?: number; color?: string };
+  const rows: Row[] = [
+    { icon: Thermometer, label: t("cmp.temperature"), a: tmp(a.temp), b: tmp(b.temp), better: "none", aHot: a.temp >= 33, bHot: b.temp >= 33, va: a.temp, vb: b.temp, lo: -15, hi: 45, color: METRIC.temp },
+    { icon: ThermometerSun, label: t("cmp.feelsLike"), a: tmp(a.apparent), b: tmp(b.apparent), better: "none", aHot: a.apparent >= 33, bHot: b.apparent >= 33, va: a.apparent, vb: b.apparent, lo: -15, hi: 45, color: METRIC.temp },
+    { icon: Thermometer, label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: "none", aHot: a.tempMax >= 33, bHot: b.tempMax >= 33, va: a.tempMax, vb: b.tempMax, lo: -15, hi: 45, color: METRIC.temp },
     { icon: CloudSun, label: t("cmp.condition"), a: localizedCondition(a.code, code), b: localizedCondition(b.code, code), better: "none" },
-    { icon: Umbrella, label: t("cmp.rain"), a: `${fmtNum(round(a.precip), tag)}%`, b: `${fmtNum(round(b.precip), tag)}%`, better: cmp(a.precip, b.precip) },
-    { icon: Wind, label: t("m.wind"), a: `${fmtSpeed(a.wind, units, tag)} ${spd}`, b: `${fmtSpeed(b.wind, units, tag)} ${spd}`, better: cmp(a.wind, b.wind) },
-    { icon: Droplets, label: t("m.humidity"), a: `${fmtNum(round(a.humidity), tag)}%`, b: `${fmtNum(round(b.humidity), tag)}%`, better: "none" },
-    { icon: SunMedium, label: t("m.uvIndex"), a: fmtNum(round(a.uv), tag), b: fmtNum(round(b.uv), tag), better: "none" },
+    { icon: Umbrella, label: t("cmp.rain"), a: `${fmtNum(round(a.precip), tag)}%`, b: `${fmtNum(round(b.precip), tag)}%`, better: cmp(a.precip, b.precip), va: a.precip, vb: b.precip, lo: 0, hi: 100, color: METRIC.precip },
+    { icon: Wind, label: t("m.wind"), a: `${fmtSpeed(a.wind, units, tag)} ${spd}`, b: `${fmtSpeed(b.wind, units, tag)} ${spd}`, better: cmp(a.wind, b.wind), va: a.wind, vb: b.wind, lo: 0, hi: 50, color: METRIC.wind },
+    { icon: Droplets, label: t("m.humidity"), a: `${fmtNum(round(a.humidity), tag)}%`, b: `${fmtNum(round(b.humidity), tag)}%`, better: "none", va: a.humidity, vb: b.humidity, lo: 0, hi: 100, color: METRIC.humidity },
+    { icon: SunMedium, label: t("m.uvIndex"), a: fmtNum(round(a.uv), tag), b: fmtNum(round(b.uv), tag), better: "none", va: a.uv, vb: b.uv, lo: 0, hi: 11, color: METRIC.uv },
   ];
 
   const tie = Math.abs(a.score - b.score) < 4;
@@ -144,41 +148,51 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
         {head(b, bName, winner === b, (p) => go(a.name, a.countryCode, p.name, p.countryCode))}
       </div>
 
-      <section className="overflow-hidden rounded-3xl glass" aria-label={interp(t("cmp.title"), { a: aName, b: bName })}>
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-white/10 text-left text-[10px] uppercase tracking-wide text-ink-dim">
-              <th className="px-4 py-2 font-semibold">{t("cmp.metric")}</th>
-              <th className="px-4 py-2 font-semibold">
-                <span className="flex items-center justify-end gap-1.5"><Flag code={a.countryCode} className="text-sm" />{aName}</span>
-              </th>
-              <th className="px-4 py-2 font-semibold">
-                <span className="flex items-center justify-end gap-1.5"><Flag code={b.countryCode} className="text-sm" />{bName}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, i) => (
-              <motion.tr
+      <section className="rounded-3xl glass p-4 sm:p-5" aria-label={interp(t("cmp.title"), { a: aName, b: bName })}>
+        {/* Column orientation: which flag is the left value vs the right value. */}
+        <div className="mb-2 flex items-center gap-2.5 px-1 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
+          <span className="flex-1">{t("cmp.metric")}</span>
+          <span className="inline-flex items-center gap-1.5"><Flag code={a.countryCode} className="text-sm" /><span className="hidden text-ink-soft sm:inline">{aName}</span></span>
+          <span className="opacity-40">·</span>
+          <span className="inline-flex items-center gap-1.5"><Flag code={b.countryCode} className="text-sm" /><span className="hidden text-ink-soft sm:inline">{bName}</span></span>
+        </div>
+        <div className="divide-y divide-white/[0.06]">
+          {rows.map((r, i) => {
+            const span = r.hi != null && r.lo != null ? r.hi - r.lo : 1;
+            const frac = (v: number) => Math.max(0.03, Math.min(1, (v - (r.lo ?? 0)) / (span || 1)));
+            const hasBar = r.va != null && r.vb != null;
+            const valCls = (hot?: boolean, win?: boolean) => `${hasBar ? "w-[4.25rem] shrink-0" : "flex-1 min-w-0 truncate"} text-sm tnum ${hot ? "skycast-alarm font-semibold" : win ? "font-semibold" : "text-ink-soft"}`;
+            const valColor = (hot?: boolean, win?: boolean) => (hot ? ACCENTS.bad : win ? ACCENTS.good : undefined);
+            return (
+              <motion.div
                 key={r.label}
-                className="border-b border-white/5 transition-colors last:border-0 hover:bg-white/[0.03]"
+                className="py-2.5"
                 initial={reduce ? false : { opacity: 0, y: 4 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-20px" }}
                 transition={{ delay: reduce ? 0 : Math.min(i * 0.04, 0.32), duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
               >
-                <td className="px-4 py-2.5 text-ink-dim">
-                  <span className="flex items-center gap-2">
-                    <r.icon className="size-3.5 shrink-0 text-ink-dim/80" aria-hidden="true" />
-                    {r.label}
-                  </span>
-                </td>
-                <td className={`px-4 py-2.5 text-right tnum ${r.aHot ? "skycast-alarm font-semibold" : r.better === "a" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.aHot ? { color: ACCENTS.bad } : r.better === "a" ? { color: ACCENTS.good, background: `${ACCENTS.good}12` } : undefined}>{r.a}</td>
-                <td className={`px-4 py-2.5 text-right tnum ${r.bHot ? "skycast-alarm font-semibold" : r.better === "b" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.bHot ? { color: ACCENTS.bad } : r.better === "b" ? { color: ACCENTS.good, background: `${ACCENTS.good}12` } : undefined}>{r.b}</td>
-              </motion.tr>
-            ))}
-          </tbody>
-        </table>
+                <div className="mb-1.5 flex items-center gap-2 px-1 text-[11px] uppercase tracking-wide text-ink-dim">
+                  <r.icon className="size-3.5 shrink-0 text-ink-dim/80" aria-hidden="true" />
+                  {r.label}
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className={`${valCls(r.aHot, r.better === "a")} text-right`} style={valColor(r.aHot, r.better === "a") ? { color: valColor(r.aHot, r.better === "a") } : undefined}>{r.a}</span>
+                  {hasBar ? (
+                    <span className="relative h-2 flex-1 rounded-full bg-white/[0.05]" aria-hidden="true">
+                      <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/15" />
+                      <span className="absolute right-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-l-full transition-[width] duration-500" style={{ width: `${frac(r.va!) * 50}%`, background: r.color, opacity: r.better === "b" ? 0.4 : 1 }} />
+                      <span className="absolute left-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-r-full transition-[width] duration-500" style={{ width: `${frac(r.vb!) * 50}%`, background: r.color, opacity: r.better === "a" ? 0.4 : 1 }} />
+                    </span>
+                  ) : (
+                    <span className="shrink-0 px-2 text-[10px] uppercase tracking-wide text-ink-dim/60">vs</span>
+                  )}
+                  <span className={valCls(r.bHot, r.better === "b")} style={valColor(r.bHot, r.better === "b") ? { color: valColor(r.bHot, r.better === "b") } : undefined}>{r.b}</span>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </section>
       <p className="text-[11px] text-ink-dim">{t("cmp.scoreNote")}</p>
 
