@@ -170,12 +170,27 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
-                active ? "bg-brand/12 text-brand" : "text-ink-dim hover:text-ink-soft",
+                "group relative isolate flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
+                active ? "text-brand" : "text-ink-dim hover:text-ink-soft",
               )}
             >
+              {/* Floating active highlight — a single shared element (layoutId) that
+                  glides + reshapes from the old tab to the new one on navigation,
+                  instead of the highlight popping. Reduced motion: the global config
+                  collapses the spring so it just appears under the active tab. */}
+              {active && (
+                <motion.span
+                  layoutId="mobileNavActive"
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 rounded-2xl bg-brand/12 ring-1 ring-brand/20"
+                  transition={{ type: "spring", stiffness: 480, damping: 34 }}
+                />
+              )}
               <Icon
-                className="size-5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110"
+                className={cn(
+                  "size-5 shrink-0 transition-transform duration-200",
+                  active ? "-translate-y-0.5 scale-110" : "group-hover:-translate-y-0.5 group-hover:scale-110",
+                )}
                 style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 6px currentColor)" : undefined }}
                 aria-hidden="true"
               />
@@ -192,11 +207,25 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
           aria-controls="more-sheet"
           aria-current={proActive ? "page" : undefined}
           className={cn(
-            "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
-            proActive || moreOpen ? "bg-brand/12 text-brand" : "text-ink-dim hover:text-ink-soft",
+            "group relative isolate flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
+            proActive || moreOpen ? "text-brand" : "text-ink-dim hover:text-ink-soft",
           )}
         >
-          <LayoutGrid className="size-5 shrink-0" aria-hidden="true" />
+          {(proActive || moreOpen) && (
+            <motion.span
+              layoutId="mobileNavActive"
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 rounded-2xl bg-brand/12 ring-1 ring-brand/20"
+              transition={{ type: "spring", stiffness: 480, damping: 34 }}
+            />
+          )}
+          <LayoutGrid
+            className={cn(
+              "size-5 shrink-0 transition-transform duration-200",
+              proActive || moreOpen ? "-translate-y-0.5 scale-110" : "group-hover:-translate-y-0.5 group-hover:scale-110",
+            )}
+            aria-hidden="true"
+          />
           <span className="hidden w-full truncate text-center min-[480px]:block">{t("nav.more")}</span>
         </button>
       </nav>
