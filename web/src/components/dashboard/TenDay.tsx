@@ -94,7 +94,7 @@ export function TenDay() {
                 {/* Condition surfaced on hover via the modern styled Tip (replaces
                     the bare native title=); the icon keeps its own a11y label. */}
                 <Tip label={localizedCondition(d.weatherCode, code)}>
-                  <AnimatedWeatherIcon code={d.weatherCode} isDay label={localizedCondition(d.weatherCode, code)} className="size-6" />
+                  <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} label={localizedCondition(d.weatherCode, code)} className="size-6" />
                 </Tip>
                 {/* Precip probability — ALWAYS shown so the column is consistent
                     (an empty cell read as a bug). Dimmed when low/zero, brand-

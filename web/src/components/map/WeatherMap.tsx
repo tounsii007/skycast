@@ -1032,7 +1032,7 @@ export function WeatherMap() {
         <div className="pointer-events-auto absolute left-1/2 top-20 z-20 flex max-w-[min(88vw,420px)] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 shadow-xl sm:top-4">
           {inspect.brief ? (
             <>
-              <AnimatedWeatherIcon code={inspect.brief.weatherCode} isDay={inspect.brief.isDay} label={localizedCondition(inspect.brief.weatherCode, code)} className="size-9 shrink-0" />
+              <AnimatedWeatherIcon code={inspect.brief.weatherCode} isDay={inspect.brief.isDay} temp={inspect.brief.temperature} label={localizedCondition(inspect.brief.weatherCode, code)} className="size-9 shrink-0" />
               <div className="min-w-0">
                 <div className="flex items-baseline gap-2">
                   <span className={hotCls("text-xl font-semibold text-ink", inspect.brief.temperature)} style={hotStyle(inspect.brief.temperature)}>{fmtTemp(inspect.brief.temperature, units, true, tag)}</span>

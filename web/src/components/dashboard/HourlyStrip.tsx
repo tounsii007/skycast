@@ -122,7 +122,7 @@ export function HourlyStrip() {
             className="inset-surface mt-3 rounded-2xl p-3"
           >
             <div className="mb-2.5 flex items-center gap-2">
-              <AnimatedWeatherIcon code={sh.weatherCode} isDay={sh.isDay} label={localizedCondition(sh.weatherCode, code)} className="size-6" />
+              <AnimatedWeatherIcon code={sh.weatherCode} isDay={sh.isDay} temp={sh.temperature} windSpeed={sh.windSpeed} label={localizedCondition(sh.weatherCode, code)} className="size-6" />
               <span className="tnum text-sm font-semibold text-ink">{selTime}</span>
               <span className="truncate text-xs text-ink-soft">· {localizedCondition(sh.weatherCode, code)}</span>
             </div>
