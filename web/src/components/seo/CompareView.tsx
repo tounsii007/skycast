@@ -5,14 +5,19 @@
 // (useLocale) — labels, verdict, table and FAQ — with unit-aware values. SSR (default
 // 'en') matches the JSON-LD for Googlebot; the user sees their language.
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowLeftRight } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
+import { slugify } from "@/lib/slug";
 import { ACCENTS } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
+import { CityPicker } from "@/components/seo/CityPicker";
+import type { GeoPlace } from "@/lib/types";
 
 export interface CompareSide {
   name: string;
@@ -41,6 +46,11 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
   const { t, code, tag } = useLocale();
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
+  const router = useRouter();
+  // Rebuild the canonical /compare/<a>-vs-<b> route from two city names (English
+  // names → slug tokens, the same tokens resolveCityLoose() parses server-side), so
+  // swapping a city or the two sides updates the URL + re-renders the comparison.
+  const go = (an: string, bn: string) => router.push(`/compare/${slugify(an)}-vs-${slugify(bn)}`);
   const spd = units === "imperial" ? "mph" : "km/h";
   const aName = localizedCity(a.name, code);
   const bName = localizedCity(b.name, code);
@@ -70,19 +80,20 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
     { q: interp(t("cmp.faqQ2"), { a: aName, b: bName }), a: interp(t("cmp.faqA2"), { a: aName, b: bName, ta: tmp(a.temp), tb: tmp(b.temp) }) },
   ];
 
-  const head = (side: CompareSide, label: string, isWinner: boolean) => {
+  const head = (side: CompareSide, label: string, isWinner: boolean, onPick: (p: GeoPlace) => void) => {
     const col = scoreColorOf(side.score);
     return (
       <div
-        className={`relative flex-1 overflow-hidden rounded-2xl p-4 text-center transition ${isWinner ? "ring-1 ring-white/20" : ""}`}
+        className={`relative flex-1 rounded-2xl p-4 text-center transition ${isWinner ? "ring-1 ring-white/20" : ""}`}
         style={{ background: isWinner ? `${col}14` : undefined }}
       >
         {/* Winner gets a soft accent hairline across the top. */}
         {isWinner && (
           <span className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${col}, transparent)` }} aria-hidden="true" />
         )}
-        <Link href={side.path} className="text-sm font-semibold text-ink transition hover:underline">{label}</Link>
-        <div className="text-[11px] text-ink-dim">{localizedCountry(side.countryCode, code, side.country)}</div>
+        {/* City name is an inline picker — tap to search + swap in any city worldwide. */}
+        <CityPicker label={label} onSelect={onPick} />
+        <Link href={side.path} className="mt-0.5 block text-[11px] text-ink-dim transition hover:text-ink-soft">{localizedCountry(side.countryCode, code, side.country)}</Link>
         {/* Comfort score as a radial gauge — the same ring language as the overview,
             Travel and air-quality pages. Two heads = a head-to-head of rings. */}
         <div className="mt-2 grid place-items-center">
@@ -109,10 +120,18 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
       </header>
 
-      <div className="flex items-stretch gap-3 rounded-3xl glass p-3">
-        {head(a, aName, winner === a)}
-        <div className="grid shrink-0 place-items-center px-1 text-xs font-semibold text-ink-dim">vs</div>
-        {head(b, bName, winner === b)}
+      <div className="flex items-stretch gap-2 rounded-3xl glass p-3 sm:gap-3">
+        {head(a, aName, winner === a, (p) => go(p.name, b.name))}
+        {/* Swap the two sides — keeps both cities, flips which is left/right. */}
+        <button
+          type="button"
+          onClick={() => go(b.name, a.name)}
+          aria-label={`${aName} ⇄ ${bName}`}
+          className="group grid size-9 shrink-0 cursor-pointer select-none place-items-center self-center rounded-full bg-white/5 text-ink-dim outline-none transition hover:bg-white/10 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-90"
+        >
+          <ArrowLeftRight className="size-4 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
+        </button>
+        {head(b, bName, winner === b, (p) => go(a.name, p.name))}
       </div>
 
       <section className="overflow-hidden rounded-3xl glass" aria-label={interp(t("cmp.title"), { a: aName, b: bName })}>
