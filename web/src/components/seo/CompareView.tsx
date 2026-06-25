@@ -7,7 +7,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeftRight } from "lucide-react";
+import { ArrowLeftRight, CloudSun, Droplets, SunMedium, Thermometer, ThermometerSun, Umbrella, Wind } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
@@ -57,15 +58,15 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
 
   const cmp = (x: number, y: number): Better => (Math.abs(x - y) < 0.5 ? "none" : x < y ? "a" : "b"); // lower is better (rain/wind)
   const tmp = (n: number) => fmtTemp(n, units, true, tag);
-  const rows: Array<{ label: string; a: string; b: string; better: Better; aHot?: boolean; bHot?: boolean }> = [
-    { label: t("cmp.temperature"), a: tmp(a.temp), b: tmp(b.temp), better: "none", aHot: a.temp >= 33, bHot: b.temp >= 33 },
-    { label: t("cmp.feelsLike"), a: tmp(a.apparent), b: tmp(b.apparent), better: "none", aHot: a.apparent >= 33, bHot: b.apparent >= 33 },
-    { label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: "none", aHot: a.tempMax >= 33, bHot: b.tempMax >= 33 },
-    { label: t("cmp.condition"), a: localizedCondition(a.code, code), b: localizedCondition(b.code, code), better: "none" },
-    { label: t("cmp.rain"), a: `${fmtNum(round(a.precip), tag)}%`, b: `${fmtNum(round(b.precip), tag)}%`, better: cmp(a.precip, b.precip) },
-    { label: t("m.wind"), a: `${fmtSpeed(a.wind, units, tag)} ${spd}`, b: `${fmtSpeed(b.wind, units, tag)} ${spd}`, better: cmp(a.wind, b.wind) },
-    { label: t("m.humidity"), a: `${fmtNum(round(a.humidity), tag)}%`, b: `${fmtNum(round(b.humidity), tag)}%`, better: "none" },
-    { label: t("m.uvIndex"), a: fmtNum(round(a.uv), tag), b: fmtNum(round(b.uv), tag), better: "none" },
+  const rows: Array<{ icon: LucideIcon; label: string; a: string; b: string; better: Better; aHot?: boolean; bHot?: boolean }> = [
+    { icon: Thermometer, label: t("cmp.temperature"), a: tmp(a.temp), b: tmp(b.temp), better: "none", aHot: a.temp >= 33, bHot: b.temp >= 33 },
+    { icon: ThermometerSun, label: t("cmp.feelsLike"), a: tmp(a.apparent), b: tmp(b.apparent), better: "none", aHot: a.apparent >= 33, bHot: b.apparent >= 33 },
+    { icon: Thermometer, label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: "none", aHot: a.tempMax >= 33, bHot: b.tempMax >= 33 },
+    { icon: CloudSun, label: t("cmp.condition"), a: localizedCondition(a.code, code), b: localizedCondition(b.code, code), better: "none" },
+    { icon: Umbrella, label: t("cmp.rain"), a: `${fmtNum(round(a.precip), tag)}%`, b: `${fmtNum(round(b.precip), tag)}%`, better: cmp(a.precip, b.precip) },
+    { icon: Wind, label: t("m.wind"), a: `${fmtSpeed(a.wind, units, tag)} ${spd}`, b: `${fmtSpeed(b.wind, units, tag)} ${spd}`, better: cmp(a.wind, b.wind) },
+    { icon: Droplets, label: t("m.humidity"), a: `${fmtNum(round(a.humidity), tag)}%`, b: `${fmtNum(round(b.humidity), tag)}%`, better: "none" },
+    { icon: SunMedium, label: t("m.uvIndex"), a: fmtNum(round(a.uv), tag), b: fmtNum(round(b.uv), tag), better: "none" },
   ];
 
   const tie = Math.abs(a.score - b.score) < 4;
@@ -147,13 +148,18 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
             {rows.map((r, i) => (
               <motion.tr
                 key={r.label}
-                className="border-b border-white/5 last:border-0"
+                className="border-b border-white/5 transition-colors last:border-0 hover:bg-white/[0.03]"
                 initial={reduce ? false : { opacity: 0, y: 4 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-20px" }}
                 transition={{ delay: reduce ? 0 : Math.min(i * 0.04, 0.32), duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
               >
-                <td className="px-4 py-2.5 text-ink-dim">{r.label}</td>
+                <td className="px-4 py-2.5 text-ink-dim">
+                  <span className="flex items-center gap-2">
+                    <r.icon className="size-3.5 shrink-0 text-ink-dim/80" aria-hidden="true" />
+                    {r.label}
+                  </span>
+                </td>
                 <td className={`px-4 py-2.5 text-right tnum ${r.aHot ? "skycast-alarm font-semibold" : r.better === "a" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.aHot ? { color: ACCENTS.bad } : r.better === "a" ? { color: ACCENTS.good } : undefined}>{r.a}</td>
                 <td className={`px-4 py-2.5 text-right tnum ${r.bHot ? "skycast-alarm font-semibold" : r.better === "b" ? "font-semibold text-ink" : "text-ink-soft"}`} style={r.bHot ? { color: ACCENTS.bad } : r.better === "b" ? { color: ACCENTS.good } : undefined}>{r.b}</td>
               </motion.tr>
