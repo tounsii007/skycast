@@ -101,8 +101,8 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
         {isWinner && (
           <span className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${col}, transparent)` }} aria-hidden="true" />
         )}
-        {/* City name is an inline picker — tap to search + swap in any city worldwide. */}
-        <CityPicker label={label} onSelect={onPick} />
+        {/* City name (with flag) is an inline picker — tap to search + swap in any city worldwide. */}
+        <CityPicker label={label} flagCode={side.countryCode} onSelect={onPick} />
         <Link href={side.path} className="mt-0.5 block text-[11px] text-ink-dim transition hover:text-ink-soft">{localizedCountry(side.countryCode, code, side.country)}</Link>
         {/* Comfort score as a radial gauge — the same ring language as the overview,
             Travel and air-quality pages. Two heads = a head-to-head of rings. */}

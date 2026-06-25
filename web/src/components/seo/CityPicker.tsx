@@ -1,19 +1,20 @@
 "use client";
 
-// Inline city picker for the Compare page: the city name is a button that opens a
-// small search popover (same keyless geocoder as the header CommandSearch). Picking a
-// city fires onSelect with the GeoPlace; the parent rebuilds the /compare/<a>-vs-<b>
-// route. Reuses only existing i18n keys (search.placeholder / act.search). The popover
-// is a normal absolute layer — the Compare hero cards must NOT be overflow-hidden.
+// Inline city picker for the Compare page: the city name (with its flag) is a button
+// that opens a modern search popover (same keyless geocoder as the header
+// CommandSearch). Picking a city fires onSelect with the GeoPlace; the parent rebuilds
+// the /compare/<a>-vs-<b> route. Reuses only existing i18n keys (search.placeholder /
+// act.search / search.emptyHint). The popover is a normal absolute layer — the Compare
+// hero cards must NOT be overflow-hidden.
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Loader2, Search } from "lucide-react";
+import { ChevronDown, Loader2, MapPin, Search } from "lucide-react";
 import { geocode } from "@/lib/open-meteo";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 import type { GeoPlace } from "@/lib/types";
 
-export function CityPicker({ label, onSelect }: { label: string; onSelect: (p: GeoPlace) => void }) {
+export function CityPicker({ label, flagCode, onSelect }: { label: string; flagCode?: string; onSelect: (p: GeoPlace) => void }) {
   const { t, code } = useLocale();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -64,6 +65,8 @@ export function CityPicker({ label, onSelect }: { label: string; onSelect: (p: G
     };
   }, [q, open, code]);
 
+  const term = q.trim();
+
   return (
     <div ref={wrapRef} className="relative inline-block">
       <button
@@ -71,15 +74,17 @@ export function CityPicker({ label, onSelect }: { label: string; onSelect: (p: G
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={t("act.search")}
-        className="group inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-sm font-semibold text-ink outline-none transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-brand/60"
+        className="group inline-flex max-w-full items-center gap-1.5 rounded-full px-2 py-0.5 text-base font-semibold text-ink outline-none transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-brand/60"
       >
+        {flagCode && <Flag code={flagCode} className="shrink-0 text-base" />}
         <span className="truncate">{label}</span>
-        <ChevronDown className={`size-3.5 shrink-0 text-ink-dim transition-transform group-hover:text-ink ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        <ChevronDown className={`size-4 shrink-0 text-ink-dim transition-transform group-hover:text-ink ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
 
       {open && (
-        <div className="absolute left-1/2 top-full z-30 mt-2 w-64 max-w-[78vw] -translate-x-1/2 rounded-2xl glass-strong p-2 text-left shadow-2xl">
-          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] px-2.5 py-1.5">
+        <div className="absolute left-1/2 top-full z-40 mt-2 w-72 max-w-[82vw] -translate-x-1/2 rounded-2xl glass-strong p-2.5 text-left shadow-[0_24px_60px_-20px_rgba(2,6,16,0.9)] ring-1 ring-white/10">
+          {/* Search field */}
+          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] px-3 py-2.5 ring-1 ring-white/10 transition focus-within:ring-brand/50">
             <Search className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />
             <input
               ref={inputRef}
@@ -88,29 +93,42 @@ export function CityPicker({ label, onSelect }: { label: string; onSelect: (p: G
               placeholder={t("search.placeholder")}
               className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-dim"
             />
-            {loading && <Loader2 className="size-3.5 shrink-0 animate-spin text-ink-dim" aria-hidden="true" />}
+            {loading && <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />}
           </div>
-          <div className="mt-1.5 max-h-64 overflow-y-auto">
-            {results.map((p, i) => (
-              <button
-                key={`${p.name}-${p.latitude}-${i}`}
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  setQ("");
-                  onSelect(p);
-                }}
-                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition hover:bg-white/[0.08]"
-              >
-                <Flag code={p.countryCode} className="shrink-0 text-base" />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm text-ink">{localizedCity(p.name, code)}</span>
-                  <span className="block truncate text-[11px] text-ink-dim">
-                    {[p.admin1, localizedCountry(p.countryCode, code, p.country)].filter(Boolean).join(", ")}
+
+          {/* Results / states */}
+          <div className="mt-2 max-h-72 overflow-y-auto">
+            {term.length < 2 ? (
+              <p className="flex items-center gap-2 px-2 py-3 text-xs text-ink-dim">
+                <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                {t("search.emptyHint")}
+              </p>
+            ) : results.length === 0 && !loading ? (
+              <p className="px-2 py-3 text-center text-xs text-ink-dim">{t("search.emptyHint")}</p>
+            ) : (
+              results.map((p, i) => (
+                <button
+                  key={`${p.name}-${p.latitude}-${i}`}
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    setQ("");
+                    onSelect(p);
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition hover:bg-white/[0.08] hover:ring-1 hover:ring-white/10"
+                >
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-base">
+                    <Flag code={p.countryCode} />
                   </span>
-                </span>
-              </button>
-            ))}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium text-ink">{localizedCity(p.name, code)}</span>
+                    <span className="block truncate text-[11px] text-ink-dim">
+                      {[p.admin1, localizedCountry(p.countryCode, code, p.country)].filter(Boolean).join(", ")}
+                    </span>
+                  </span>
+                </button>
+              ))
+            )}
           </div>
         </div>
       )}
