@@ -1092,10 +1092,20 @@ export function WeatherMap() {
             title={t(o.labelKey)}
             aria-label={t(o.labelKey)}
             aria-pressed={overlay === o.key}
-            className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition ${
-              overlay === o.key ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
+            className={`relative flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+              overlay === o.key ? "text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
             }`}
           >
+            {/* Gliding active pill — one indicator slides between overlays, the same
+                motion language as the outlook day/layer switchers. */}
+            {overlay === o.key && (
+              <motion.span
+                layoutId="map-overlay-indicator"
+                aria-hidden
+                className="absolute inset-0 -z-[1] rounded-xl bg-brand/20 ring-1 ring-brand/30"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              />
+            )}
             <o.icon className="size-4" />
             <span className="hidden sm:inline">{t(o.labelKey)}</span>
           </button>

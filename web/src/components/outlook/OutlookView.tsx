@@ -298,10 +298,20 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
                     onClick={() => setLayer(l)}
                     aria-pressed={layer === l}
                     aria-label={t(layerSpec(l).labelKey)}
-                    className={`flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
-                      layer === l ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
+                    className={`relative flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
+                      layer === l ? "text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
                     }`}
                   >
+                    {/* Gliding active pill — shares the day-selector's motion
+                        language: one indicator slides between layers on switch. */}
+                    {layer === l && (
+                      <motion.span
+                        layoutId="outlook-layer-indicator"
+                        aria-hidden
+                        className="absolute inset-0 -z-[1] rounded-xl bg-brand/20 ring-1 ring-brand/30"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      />
+                    )}
                     <Icon className="size-3.5" />
                     <span className="hidden sm:inline">{t(layerSpec(l).labelKey)}</span>
                   </button>
