@@ -1,4 +1,5 @@
 import { CurrentHero } from "@/components/dashboard/CurrentHero";
+import { TodayInsights } from "@/components/dashboard/TodayInsights";
 import { HourlyStrip } from "@/components/dashboard/HourlyStrip";
 import { TenDay } from "@/components/dashboard/TenDay";
 import {
@@ -28,6 +29,7 @@ export default function DashboardPage() {
           fills the width instead of stretching to one tall column. */}
       <div className="grid content-start gap-3 sm:gap-4 lg:col-span-2">
         <CurrentHero />
+        <TodayInsights />
         <HourlyStrip />
         {/* TenDay + the metric stack sit side-by-side on small/large screens but
             STACK at `lg`, where the main column is narrower (3-col with the nav),
