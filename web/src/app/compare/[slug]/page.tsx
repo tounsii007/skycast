@@ -9,15 +9,18 @@ import type { City } from "@/lib/world-cities";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { SHOWCASE_PAIRS, isIndexableComparePair } from "@/lib/seo/compare-pairs";
 import { EXTRA } from "@/lib/i18n-extra";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 1800;
 
-const PAIRS = ["london-vs-paris", "new-york-city-vs-los-angeles", "tokyo-vs-singapore", "dubai-vs-doha", "barcelona-vs-rome"];
+// Prerender only the established showcase pairs at build (cheap). The full ~9.7k curated
+// set of major-city / capital comparisons is indexable (see robots below) + listed in the
+// sitemap, so Google crawls them and they render on-demand via ISR.
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  return PAIRS.map((slug) => ({ slug }));
+  return SHOWCASE_PAIRS.map((slug) => ({ slug }));
 }
 
 interface Props {
@@ -58,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    robots: PAIRS.includes(slug) ? undefined : { index: false, follow: true },
+    robots: isIndexableComparePair(slug) ? undefined : { index: false, follow: true },
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
