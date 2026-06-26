@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { slugify, countrySlugFromCode } from "./slug";
+import { slugify, countrySlugFromCode, comparePairSlug } from "./slug";
 
 // slugify is the shared client+server SEO-path builder — a drift here would route
 // the location-redirect menus / compare tokens to a different URL than the server
@@ -47,5 +47,18 @@ describe("countrySlugFromCode", () => {
 
   it("returns an empty string for empty input (never throws)", () => {
     expect(countrySlugFromCode("")).toBe("");
+  });
+});
+
+describe("comparePairSlug", () => {
+  it("always produces the SAME alphabetically-ordered slug regardless of argument order", () => {
+    expect(comparePairSlug("delhi", "tokyo")).toBe("delhi-vs-tokyo");
+    expect(comparePairSlug("tokyo", "delhi")).toBe("delhi-vs-tokyo"); // reverse → same URL
+    expect(comparePairSlug("paris", "london")).toBe("london-vs-paris");
+  });
+
+  it("works for country-scoped tokens too (one canonical URL per comparison)", () => {
+    expect(comparePairSlug("japan_tokyo", "india_delhi")).toBe("india_delhi-vs-japan_tokyo");
+    expect(comparePairSlug("india_delhi", "japan_tokyo")).toBe("india_delhi-vs-japan_tokyo");
   });
 });

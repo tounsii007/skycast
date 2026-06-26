@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, topCitiesOf } from "@/lib/seo/locations";
+import { countryName, cityPath, topCitiesOf, citySlug } from "@/lib/seo/locations";
+import { comparePairSlug } from "@/lib/slug";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherScore } from "@/lib/seo/weather-score";
@@ -57,11 +58,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [a, b] = pair;
   const title = `${a.name} vs ${b.name} Weather — Side-by-Side Comparison`;
   const description = `Compare the weather in ${a.name} and ${b.name} right now: temperature, feels-like, wind, humidity, UV and rain — see which has the better conditions today.`;
-  const canonical = `${SITE_URL}/compare/${slug}`;
+  // Canonicalize EVERY form of an indexable comparison (either order, bare or country-
+  // scoped tokens) onto the ONE indexed bare-sorted URL — so internal links + the sitemap
+  // all consolidate to a single page (no duplicates). Showcase pairs stay self-canonical.
+  const bareSlug = comparePairSlug(citySlug(a), citySlug(b));
+  const indexedSlug = SHOWCASE_PAIRS.includes(slug) ? slug : isIndexableComparePair(bareSlug) ? bareSlug : null;
+  const canonical = `${SITE_URL}/compare/${indexedSlug ?? slug}`;
   return {
     title,
     description,
-    robots: isIndexableComparePair(slug) ? undefined : { index: false, follow: true },
+    robots: indexedSlug ? undefined : { index: false, follow: true },
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },

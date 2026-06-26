@@ -27,3 +27,11 @@ export function countrySlugFromCode(cc: string): string {
     return "";
   }
 }
+
+/** Canonical compare slug for two tokens: ALWAYS alphabetically ordered, so the same
+ *  pair maps to ONE URL regardless of which city is "current" or the click order
+ *  (a-vs-b and b-vs-a collapse to one). Pure — shared by the client compare view and
+ *  the server compare-pairs / canonical logic so they never diverge. */
+export function comparePairSlug(tokenA: string, tokenB: string): string {
+  return tokenA <= tokenB ? `${tokenA}-vs-${tokenB}` : `${tokenB}-vs-${tokenA}`;
+}

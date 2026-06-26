@@ -11,6 +11,7 @@
 //  • the established showcase pairs are kept verbatim (they may already rank); generation
 //    skips any pair whose two cities equal a showcase pair, so there is never a duplicate.
 import { topWorldCities, citySlug } from "./locations";
+import { comparePairSlug } from "@/lib/slug";
 
 // Established, already-known comparison URLs — kept as the canonical form for their pair.
 export const SHOWCASE_PAIRS = [
@@ -63,7 +64,7 @@ export function comparePairSlugs(): string[] {
       const k = key(a, b);
       if (skip.has(k)) continue;
       skip.add(k);
-      out.push(a < b ? `${a}-vs-${b}` : `${b}-vs-${a}`);
+      out.push(comparePairSlug(a, b));
     }
   }
   pairsCache = out;
