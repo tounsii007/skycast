@@ -68,17 +68,20 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
   const term = q.trim();
 
   return (
-    <div ref={wrapRef} className="relative inline-block">
+    <div ref={wrapRef} className="relative block w-full">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={t("act.search")}
-        className="group inline-flex max-w-full items-center gap-1.5 rounded-full px-2 py-0.5 text-base font-semibold text-ink outline-none transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-brand/60"
+        className="group mx-auto flex w-full max-w-full items-center justify-center gap-1 rounded-full px-1 py-0.5 text-sm font-semibold text-ink outline-none transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-brand/60 sm:text-base"
       >
         {flagCode && <Flag code={flagCode} className="shrink-0 text-base" />}
-        <span className="truncate">{label}</span>
-        <ChevronDown className={`size-4 shrink-0 text-ink-dim transition-transform group-hover:text-ink ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        {/* Long names (e.g. "Marburg an der Lahn", "Frankfurt-Flughafen") wrap to TWO
+            lines instead of truncating, so the full name stays readable; short names
+            (Rom) stay on one line. */}
+        <span className="min-w-0 flex-1 break-words text-center leading-tight [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden">{label}</span>
+        <ChevronDown className={`size-3.5 shrink-0 text-ink-dim transition-transform group-hover:text-ink ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
 
       {open && (

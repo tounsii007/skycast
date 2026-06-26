@@ -192,7 +192,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
     const col = scoreColorOf(side.score);
     return (
       <div
-        className={`relative min-w-0 flex-1 rounded-2xl p-3 text-center transition sm:p-4 ${isWinner ? "ring-1 ring-white/20" : ""}`}
+        className={`relative min-w-0 flex-1 rounded-2xl p-2 text-center transition sm:p-4 ${isWinner ? "ring-1 ring-white/20" : ""}`}
         style={{ background: isWinner ? `${col}14` : undefined }}
       >
         {/* Winner gets a soft accent hairline across the top + a gold crown badge. */}
@@ -204,8 +204,12 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
             </span>
           </>
         )}
-        {/* City name (with flag) is an inline picker — tap to search + swap in any city worldwide. */}
-        <CityPicker label={label} flagCode={side.countryCode} onSelect={onPick} />
+        {/* City name (with flag) is an inline picker — tap to search + swap in any city worldwide.
+            Reserve two text lines so a long name (wrapping to 2 lines) and a short one (Rom, 1 line)
+            keep their score rings vertically aligned across both cards. */}
+        <div className="flex min-h-[2.9rem] w-full items-center">
+          <CityPicker label={label} flagCode={side.countryCode} onSelect={onPick} />
+        </div>
         <Link href={side.path} className="mx-auto mt-0.5 block max-w-full truncate text-[11px] text-ink-dim transition hover:text-ink-soft">{localizedCountry(side.countryCode, code, side.country)}</Link>
         {/* Comfort score as a radial gauge — the same ring language as the overview,
             Travel and air-quality pages. Two heads = a head-to-head of rings. */}
@@ -245,14 +249,14 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
         </button>
       </header>
 
-      <div className="flex items-stretch gap-2 rounded-3xl glass p-3 sm:gap-3">
+      <div className="flex items-stretch gap-1 rounded-3xl glass p-2 sm:gap-3 sm:p-3">
         {head(a, aName, winner === a, (p) => go(p.name, p.countryCode, b.name, b.countryCode))}
         {/* Swap the two sides — keeps both cities, flips which is left/right. */}
         <button
           type="button"
           onClick={() => go(b.name, b.countryCode, a.name, a.countryCode)}
           aria-label={`${aName} ⇄ ${bName}`}
-          className="group grid size-9 shrink-0 cursor-pointer select-none place-items-center self-center rounded-full bg-white/5 text-ink-dim outline-none transition hover:bg-white/10 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-90"
+          className="group grid size-8 shrink-0 cursor-pointer select-none place-items-center self-center rounded-full bg-white/5 text-ink-dim outline-none transition hover:bg-white/10 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-90 sm:size-9"
         >
           <ArrowLeftRight className="size-4 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
         </button>
