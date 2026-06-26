@@ -1,24 +1,25 @@
-# SkyCast — container orchestration (3 tiers, defence-in-depth).
+# SkyCast — container orchestration (4 tiers, defence-in-depth).
 #
-#   proxy (nginx)            ── the ONLY publicly-published service (FRONTEND_PORT)
-#     └─ edge network ──────────┐
-#   app (Next.js / backend)  ───┤  reverse-proxied; NOT published
-#     └─ internal network ──────┘  ── talks DIRECTLY to Postgres
-#   postgres                  ── on the internal network only; host port bound to
-#                                127.0.0.1 (loader/admin), never to 0.0.0.0
+#   proxy (nginx)              ── the ONLY publicly-published service (FRONTEND_PORT, HTTPS)
+#     ├─ edge ─→ frontend      ── serves the pages/UI (SSR); NOT published; no DB
+#     └─ edge ─→ backend       ── serves /api/* ; NOT published
+#                  └─ internal ─→ postgres   (the ONLY tier that talks to the DB)
+#   postgres                   ── internal network only; host port bound to 127.0.0.1
 #
-# Why this is safe from external attackers: inter-container traffic rides private
-# docker bridge networks that are not externally routable; only the proxy is
-# reachable from outside; the app is never published; Postgres is published solely
-# to loopback (the host) for the loader. For a hardened multi-host deploy, drop the
-# Postgres host-port mapping entirely and run the loader as a one-off on `internal`.
+# Frontend and backend run as SEPARATE containers from the same image: the proxy
+# sends /api/* to `backend` (which alone reaches Postgres on the private `internal`
+# network) and everything else to `frontend`. The proxy terminates TLS (HTTPS).
+# Inter-container traffic rides private docker bridge networks (not externally
+# routable); only the proxy is reachable from outside; Postgres is published solely
+# to loopback (the host) for the loader.
 #
 # Quick start:
 #   cp .env.example .env
-#   docker compose up -d --build                 # postgres + app + proxy
-#   (cd web && POSTGRES_PORT=${POSTGRES_PORT:-5432} npm run db:load)   # load the data
-#   open http://localhost:${FRONTEND_PORT:-8080}
-#   docker compose up -d --scale app=${APP_INSTANCES:-2}   # run N app instances
+#   bash deploy/gen-cert.sh                       # self-signed cert for local HTTPS
+#   docker compose up -d --build
+#   (cd web && POSTGRES_PORT=${POSTGRES_PORT:-5432} npm run db:load)
+#   open https://localhost:${FRONTEND_PORT:-8080}
+#   docker compose up -d --scale backend=2 --scale frontend=2   # scale either tier
 services:
   postgres:
     image: postgres:17-alpine
@@ -41,22 +42,22 @@ services:
     networks: [internal]
     restart: unless-stopped
 
-  app:
+  # BACKEND — serves /api/* and is the ONLY tier that talks to Postgres directly.
+  backend:
     build:
       context: .
       dockerfile: Dockerfile
-    # No `container_name` + no published ports → scalable and unreachable except via proxy.
+    image: skycast-app:latest
     environment:
       NODE_ENV: production
       PORT: "3000"
-      POSTGRES_HOST: postgres          # the service name on the internal network
-      POSTGRES_PORT: "5432"            # the in-network port (NOT the host publish)
+      APP_ROLE: backend
+      POSTGRES_HOST: postgres          # service name on the internal network
+      POSTGRES_PORT: "5432"            # in-network port (NOT the host publish)
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
       POSTGRES_USER: ${POSTGRES_USER:-skycast}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
       POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-10}
-      APP_PORT: ${APP_PORT:-3000}
-    # Optional local secrets (weather-API keys); absent in a clean checkout.
     env_file:
       - path: ./web/.env.local
         required: false
@@ -66,22 +67,43 @@ services:
     networks: [edge, internal]
     restart: unless-stopped
 
+  # FRONTEND — serves the pages/UI (SSR). Edge network only: no Postgres access.
+  frontend:
+    image: skycast-app:latest
+    pull_policy: never
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      APP_ROLE: frontend
+    env_file:
+      - path: ./web/.env.local
+        required: false
+    depends_on:
+      - backend            # ensures the shared image is built before frontend starts
+    networks: [edge]
+    restart: unless-stopped
+
   proxy:
     image: nginx:1.27-alpine
+    # HTTPS only — the published host port maps to nginx's TLS port (443). Plain
+    # HTTP on it is redirected to HTTPS. Generate the local cert first:
+    #   bash deploy/gen-cert.sh   (deploy/certs/ is gitignored; mount real certs in prod)
     ports:
-      - "${FRONTEND_PORT:-8080}:8080"
+      - "${FRONTEND_PORT:-8080}:443"
     volumes:
       - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
     depends_on:
-      - app
+      - frontend
+      - backend
     networks: [edge]
     restart: unless-stopped
 
 networks:
-  # Public-facing tier: proxy <-> app. (The proxy is the only published service.)
+  # Public-facing tier: proxy <-> frontend/backend. (The proxy is the only published service.)
   edge:
     driver: bridge
-  # Private tier: app <-> postgres. Not reachable from the proxy or the outside.
+  # Private tier: backend <-> postgres. Not reachable from the frontend, proxy or outside.
   internal:
     driver: bridge
 
