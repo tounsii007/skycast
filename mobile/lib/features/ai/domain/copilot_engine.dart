@@ -214,15 +214,7 @@ Recommendations recommendations(CopilotContext ctx) {
   }
   if (wet) clothing.add(r('☔', 'r.cloth.rain'));
 
-  final activity = <Recommendation>[];
-  final score = outdoorScore(ctx);
-  if (score >= 75) {
-    activity.add(r('🏃', 'r.act.great'));
-  } else if (score >= 50) {
-    activity.add(r('🚶', 'r.act.decent'));
-  } else {
-    activity.add(r('🏠', 'r.act.indoor'));
-  }
+  final activity = _activityRecs(ctx, l);
 
   final health = <Recommendation>[];
   if (c.uvIndex >= 6) {
@@ -239,6 +231,71 @@ Recommendations recommendations(CopilotContext ctx) {
   if (health.isEmpty) health.add(r('✅', 'r.hlth.none'));
 
   return Recommendations(clothing, activity, health, _pollen(ctx.air, l));
+}
+
+/// Three weather-appropriate activity ideas (mirrors the web copilot's
+/// activityRecs): keyed off the current weather kind + feels-like + wind + UV,
+/// so a thunderstorm suggests indoor plans, a snowy day winter activities, a
+/// hot day swimming and shade, etc. Replaces the old single score-only line.
+/// Pure + synchronous over already-fetched fields. Uses the shared `r.act2.*`
+/// phrase set so both apps name the same activities.
+List<Recommendation> _activityRecs(CopilotContext ctx, CopilotL10n l) {
+  final c = ctx.forecast.current;
+  final kind = weatherKind(c.weatherCode);
+  final feels = c.apparentTemperature;
+  final wind = c.windSpeed; // km/h
+  final uv = c.uvIndex;
+  final out = <Recommendation>[];
+  void r(String icon, String key) =>
+      out.add(Recommendation(icon, l.p('$key.t'), l.p('$key.d')));
+
+  // Precipitation/visibility hazards take precedence over temperature.
+  switch (kind) {
+    case WeatherKind.thunder:
+      r('🏛️', 'r.act2.museum'); r('☕', 'r.act2.cafe'); r('🎬', 'r.act2.movie');
+      return out;
+    case WeatherKind.rain:
+      r('🖼️', 'r.act2.gallery'); r('🛍️', 'r.act2.shop'); r('🍳', 'r.act2.cook');
+      return out;
+    case WeatherKind.drizzle:
+      r('☂️', 'r.act2.briskwalk'); r('☕', 'r.act2.cafe'); r('📚', 'r.act2.library');
+      return out;
+    case WeatherKind.snow:
+      if (feels <= -2) {
+        r('⛷️', 'r.act2.ski'); r('☃️', 'r.act2.snowman'); r('🍫', 'r.act2.cocoa');
+      } else {
+        r('🥾', 'r.act2.snowwalk'); r('📸', 'r.act2.snowphoto'); r('☕', 'r.act2.cafe');
+      }
+      return out;
+    case WeatherKind.fog:
+      r('🚶', 'r.act2.fogwalk'); r('📷', 'r.act2.fogphoto'); r('🧘', 'r.act2.yoga');
+      return out;
+    default:
+      break;
+  }
+  if (wind > 50) {
+    r('🪁', 'r.act2.kite'); r('🏛️', 'r.act2.museum'); r('🧗', 'r.act2.climbgym');
+    return out;
+  }
+  if (feels >= 30) {
+    r('🏊', 'r.act2.swim'); r('🌳', 'r.act2.shadepark');
+    uv >= 8 ? r('🌅', 'r.act2.dawnwalk') : r('🍦', 'r.act2.icecream');
+    return out;
+  }
+  if (feels <= 0) {
+    r('⛸️', 'r.act2.skate'); r('🥾', 'r.act2.briskhike'); r('☕', 'r.act2.cafe');
+    return out;
+  }
+  if (feels <= 8) {
+    r('🥾', 'r.act2.hike'); r('🚴', 'r.act2.cycle'); r('📷', 'r.act2.photo');
+    return out;
+  }
+  if (kind == WeatherKind.cloudy) {
+    r('🚶', 'r.act2.walk'); r('🚴', 'r.act2.cycle'); r('🏃', 'r.act2.run');
+    return out;
+  }
+  r('🏃', 'r.act2.run'); r('🥾', 'r.act2.hike'); r('🧺', 'r.act2.picnic');
+  return out;
 }
 
 List<Recommendation> _pollen(AirQuality? air, CopilotL10n l) {

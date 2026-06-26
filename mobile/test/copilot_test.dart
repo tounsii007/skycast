@@ -438,4 +438,68 @@ void main() {
       );
     });
   });
+
+  group('activity recommendations — rich per-weather set (web parity)', () {
+    CopilotContext ctxWith({
+      required int code,
+      required double feels,
+      double wind = 10,
+      double uv = 3,
+    }) {
+      final now = DateTime(2026, 6, 3, 12);
+      return CopilotContext(
+        lang: 'en',
+        units: UnitSystem.metric,
+        place: const GeoPlace(
+          id: 1,
+          name: 'Berlin',
+          latitude: 52.52,
+          longitude: 13.40,
+          country: 'Germany',
+          countryCode: 'DE',
+          timezone: 'Europe/Berlin',
+        ),
+        forecast: Forecast(
+          latitude: 52.52,
+          longitude: 13.40,
+          timezone: 'Europe/Berlin',
+          current: CurrentWeather(
+            time: now,
+            temperature: feels,
+            apparentTemperature: feels,
+            weatherCode: code,
+            isDay: true,
+            windSpeed: wind,
+            windDirection: 200,
+            windGusts: wind + 5,
+            humidity: 50,
+            pressure: 1015,
+            precipitation: 0,
+            cloudCover: 50,
+            uvIndex: uv,
+            visibility: 20000,
+          ),
+          hourly: const [],
+          daily: const [],
+        ),
+      );
+    }
+
+    test('returns three contextual ideas, not a single verdict', () {
+      expect(recommendations(ctxWith(code: 95, feels: 18)).activity.length, 3);
+      expect(recommendations(ctxWith(code: 0, feels: 20)).activity.length, 3);
+    });
+
+    test('thunder suggests indoor plans', () {
+      final acts = recommendations(ctxWith(code: 95, feels: 18)).activity;
+      expect(acts.map((a) => a.title),
+          containsAll(<String>['Visit a museum', 'Catch a movie']));
+    });
+
+    test('a hot clear day suggests swimming + shade', () {
+      final acts = recommendations(ctxWith(code: 0, feels: 32, uv: 5)).activity;
+      expect(acts.first.title, 'Go swimming');
+      expect(acts.map((a) => a.title), contains('Relax in the shade'));
+    });
+  });
 }
