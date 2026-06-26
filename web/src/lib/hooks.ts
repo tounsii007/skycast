@@ -7,6 +7,7 @@ import { getFlugwetter, type Flugwetter } from "./flugwetter";
 import { getSevere, type Severe } from "./severe";
 import { type Climate } from "./climate";
 import { getLongrange, type Longrange } from "./longrange";
+import { lkgGet, lkgSet } from "./lkg";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
 
@@ -53,36 +54,8 @@ function memSet<T>(key: string, data: T): void {
   memCache.set(key, { data, ts: Date.now() });
 }
 
-// ── Last-known-good persistence (stale-while-error) ─────────────────────────
-// The aggregate views (aviation, severe, climate, long-range) fetch heavy multi-
-// point payloads from rate-limited upstreams; a transient 429 used to blank the
-// whole view. We persist each view's last successful payload to localStorage and,
-// on a later fetch failure, serve that stale copy (flagged `stale`) instead of an
-// error — so a hiccup degrades to "slightly old data" rather than an empty screen.
-const LKG_PREFIX = "skycast.lkg:";
-const LKG_TTL_MS = 24 * 60 * 60 * 1000; // serve stale up to a day old
-
-function lkgGet<T>(memKey: string): { data: T; ts: number } | null {
-  if (typeof localStorage === "undefined") return null;
-  try {
-    const raw = localStorage.getItem(LKG_PREFIX + memKey);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as { data: T; ts: number };
-    if (Date.now() - parsed.ts > LKG_TTL_MS) return null;
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-function lkgSet<T>(memKey: string, data: T): void {
-  if (typeof localStorage === "undefined") return;
-  try {
-    localStorage.setItem(LKG_PREFIX + memKey, JSON.stringify({ data, ts: Date.now() }));
-  } catch {
-    /* quota / serialization — last-good is best-effort */
-  }
-}
+// Last-known-good (stale-while-error) persistence lives in ./lkg so the inline-fetch
+// views (Outlook, Pro) can reuse the exact same store + 24h TTL the aggregate hooks use.
 
 /** Last-known-good forecast surfaced when a refetch fails, so consumers can
  *  render stale data instead of nothing (stale-while-error). */
