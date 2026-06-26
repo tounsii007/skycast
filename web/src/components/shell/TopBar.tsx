@@ -10,6 +10,43 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocale, LOCALES, REVIEWED_LOCALES } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
+import { cn } from "@/lib/cn";
+import { TOOLTIP_BOX } from "@/components/ui/chart-tooltip";
+
+// Explains the °C / °F toggle to the user (a hover/focus tooltip). Local 30-locale
+// table — Celsius/Fahrenheit are proper nouns; only the system word + hint localize.
+const UNIT_TIP: Record<string, { c: string; f: string; hint: string }> = {
+  en: { c: "Celsius · metric", f: "Fahrenheit · imperial", hint: "Tap to switch units" },
+  de: { c: "Celsius · metrisch", f: "Fahrenheit · imperial", hint: "Zum Umschalten tippen" },
+  fr: { c: "Celsius · métrique", f: "Fahrenheit · impérial", hint: "Toucher pour changer" },
+  es: { c: "Celsius · métrico", f: "Fahrenheit · imperial", hint: "Toca para cambiar" },
+  it: { c: "Celsius · metrico", f: "Fahrenheit · imperiale", hint: "Tocca per cambiare" },
+  pt: { c: "Celsius · métrico", f: "Fahrenheit · imperial", hint: "Toque para alternar" },
+  nl: { c: "Celsius · metrisch", f: "Fahrenheit · imperiaal", hint: "Tik om te wisselen" },
+  pl: { c: "Celsjusz · metryczny", f: "Fahrenheit · imperialny", hint: "Dotknij, aby zmienić" },
+  ru: { c: "Цельсий · метрическая", f: "Фаренгейт · имперская", hint: "Нажмите для переключения" },
+  uk: { c: "Цельсій · метрична", f: "Фаренгейт · імперська", hint: "Натисніть, щоб змінити" },
+  ro: { c: "Celsius · metric", f: "Fahrenheit · imperial", hint: "Atinge pentru a comuta" },
+  el: { c: "Κελσίου · μετρικό", f: "Φαρενάιτ · αυτοκρατορικό", hint: "Πατήστε για εναλλαγή" },
+  cs: { c: "Celsia · metrická", f: "Fahrenheita · imperiální", hint: "Klepnutím přepnete" },
+  sk: { c: "Celzia · metrická", f: "Fahrenheita · imperiálna", hint: "Ťuknutím prepnete" },
+  hu: { c: "Celsius · metrikus", f: "Fahrenheit · birodalmi", hint: "Koppintson a váltáshoz" },
+  sv: { c: "Celsius · metriskt", f: "Fahrenheit · imperialt", hint: "Tryck för att byta" },
+  da: { c: "Celsius · metrisk", f: "Fahrenheit · imperial", hint: "Tryk for at skifte" },
+  fi: { c: "Celsius · metrinen", f: "Fahrenheit · brittiläinen", hint: "Vaihda napauttamalla" },
+  nb: { c: "Celsius · metrisk", f: "Fahrenheit · imperial", hint: "Trykk for å bytte" },
+  bg: { c: "Целзий · метрична", f: "Фаренхайт · имперска", hint: "Докоснете за смяна" },
+  hr: { c: "Celzij · metrički", f: "Fahrenheit · imperijalni", hint: "Dodirnite za promjenu" },
+  sl: { c: "Celzij · metrični", f: "Fahrenheit · imperialni", hint: "Tapnite za preklop" },
+  lt: { c: "Celsijus · metrinė", f: "Farenheitas · imperinė", hint: "Bakstelėkite, kad pakeistumėte" },
+  lv: { c: "Celsijs · metriskā", f: "Fārenheits · impērijas", hint: "Pieskarieties, lai mainītu" },
+  et: { c: "Celsius · meetriline", f: "Fahrenheit · impeeriumi", hint: "Vahetamiseks puudutage" },
+  ca: { c: "Celsius · mètric", f: "Fahrenheit · imperial", hint: "Toca per canviar" },
+  is: { c: "Celsíus · metrakerfi", f: "Fahrenheit · breskt kerfi", hint: "Ýttu til að skipta" },
+  tr: { c: "Celsius · metrik", f: "Fahrenheit · imparatorluk", hint: "Değiştirmek için dokun" },
+  ar: { c: "مئوية · متري", f: "فهرنهايت · إمبراطوري", hint: "اضغط للتبديل" },
+  fa: { c: "سلسیوس · متریک", f: "فارنهایت · امپریال", hint: "برای تغییر بزنید" },
+};
 import { Flag } from "@/components/ui/Flag";
 import { Tip } from "@/components/ui/chart-tooltip";
 
@@ -215,7 +252,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
         <button
           onClick={toggleUnits}
-          className="glass grid h-[38px] place-items-center rounded-2xl px-3 text-sm font-semibold text-ink-soft transition hover:text-ink active:scale-95"
+          className="group relative glass grid h-[38px] place-items-center rounded-2xl px-3 text-sm font-semibold text-ink-soft transition hover:text-ink active:scale-95"
           aria-label={units === "metric" ? t("aria.toFahrenheit") : t("aria.toCelsius")}
           aria-pressed={units === "imperial"}
         >
@@ -224,6 +261,25 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
             <span className="text-ink-dim">/</span>
             <span className={units === "imperial" ? "text-brand" : ""}>°F</span>
           </span>
+          {/* Explains both units on hover / keyboard focus. Anchored to the right so it
+              can't spill off the viewport edge; pure CSS, no runtime cost. */}
+          {(() => {
+            const tip = UNIT_TIP[code] ?? UNIT_TIP.en;
+            return (
+              <span
+                role="tooltip"
+                aria-hidden="true"
+                className={cn(
+                  TOOLTIP_BOX,
+                  "end-0 top-full mt-2 flex w-max max-w-[75vw] flex-col gap-1 text-start text-xs leading-snug opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100",
+                )}
+              >
+                <span className="text-ink"><span className="font-semibold text-brand">°C</span> — {tip.c}</span>
+                <span className="text-ink"><span className="font-semibold text-brand">°F</span> — {tip.f}</span>
+                <span className="mt-0.5 text-[11px] text-ink-dim">{tip.hint}</span>
+              </span>
+            );
+          })()}
         </button>
       </div>
     </header>
