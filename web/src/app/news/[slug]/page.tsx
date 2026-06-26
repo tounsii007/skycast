@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { topCitiesOf, cityPath } from "@/lib/seo/locations";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { NewsRanking } from "./NewsRanking";
 import { NewsHeader } from "./NewsHeader";
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: t.desc,
-    alternates: { canonical },
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description: t.desc, url: canonical, siteName: "SkyCast", type: "article" },
     twitter: { card: "summary_large_image", title, description: t.desc },
   };

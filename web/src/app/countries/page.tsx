@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { allCountriesDetailed } from "@/lib/seo/locations";
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
 import { CountriesExplorer } from "@/components/seo/CountriesExplorer";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: "Weather by Country — Every Country Worldwide",
   description:
     "Browse the live weather and 16-day forecast by country — every country worldwide, with its major cities, regions and airports.",
-  alternates: { canonical: `${SITE_URL}/countries` },
+  alternates: { canonical: `${SITE_URL}/countries`, languages: selfHreflang(`${SITE_URL}/countries`, SITE_URL) },
   openGraph: {
     title: "Weather by Country — Every Country Worldwide",
     description: "Live weather and forecasts for every country worldwide.",

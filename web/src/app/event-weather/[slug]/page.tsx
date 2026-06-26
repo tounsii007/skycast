@@ -5,6 +5,7 @@ import { getForecastDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { getClimateBrief } from "@/lib/climate-server";
 import { weatherKind } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { EXTRA } from "@/lib/i18n-extra";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };

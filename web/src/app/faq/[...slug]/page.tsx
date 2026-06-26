@@ -6,6 +6,7 @@ import { seoRobots } from "@/lib/seo/robots";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
 import { SITE_URL } from "@/lib/site";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: seoRobots(r.city.pop),
     title,
     description,
-    alternates: { canonical },
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };

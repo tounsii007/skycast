@@ -9,6 +9,7 @@ import { dewPoint, compass } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { AirportPlanes } from "@/components/seo/AirportPlanes";
 import { SITE_URL } from "@/lib/site";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { airportLd, airportBreadcrumbLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };

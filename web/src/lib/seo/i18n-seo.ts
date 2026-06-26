@@ -1310,3 +1310,14 @@ export function pathHreflang(pathEn: string, siteUrl: string): Record<string, st
   for (const l of SEO_LANGS) langs[l] = `${siteUrl}/${l}${pathEn}`;
   return langs;
 }
+
+/**
+ * Self-referential hreflang for an EN-ONLY page (no /<lang>/ variant exists). Emits
+ * `en` + `x-default` pointing at the page's own canonical URL — the correct, valid
+ * annotation for a single-language page (do NOT use pathHreflang here, which would
+ * advertise 29 /<lang>/ URLs that 404). Accepts a full URL or a site-relative path.
+ */
+export function selfHreflang(canonical: string, siteUrl: string): Record<string, string> {
+  const url = canonical.startsWith("http") ? canonical : `${siteUrl}${canonical}`;
+  return { "x-default": url, en: url };
+}

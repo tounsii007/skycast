@@ -7,6 +7,7 @@ import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherScore } from "@/lib/seo/weather-score";
 import type { City } from "@/lib/world-cities";
 import { SITE_URL } from "@/lib/site";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { EXTRA } from "@/lib/i18n-extra";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     robots: PAIRS.includes(slug) ? undefined : { index: false, follow: true },
-    alternates: { canonical },
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };

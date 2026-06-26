@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { resolvePlaceLoose } from "@/lib/seo/locations";
 import { getClimateBrief } from "@/lib/climate-server";
 import { SITE_URL } from "@/lib/site";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { ACCENTS } from "@/lib/colors";
 import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoRobots } from "@/lib/seo/robots";
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Cities resolve with their population; countries pass (pop=MAX). noindex the
     // small-town long tail so only substantive destinations carry an indexable guide.
     robots: seoRobots(p.pop),
-    alternates: { canonical },
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
