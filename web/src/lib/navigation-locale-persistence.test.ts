@@ -49,3 +49,16 @@ describe("language persists across navigation (seoUrlForLang ∘ resolveInitialL
     }
   });
 });
+
+// Mirrors the live "_nav_langswitch" e2e (open in de → switch to fr mid-session →
+// fr carries across /pro /map /travel /history) at the logic level: on app-shell
+// routes (first segment is a VIEW name, not a locale) the saved choice the picker
+// persisted wins over the browser language + stored country.
+describe("app-shell language switch persists across navigation", () => {
+  it("honours a mid-session switch on every following app-shell view (saved beats browser/geo)", () => {
+    const saved = "fr"; // user switched de → fr
+    for (const seg of ["pro", "map", "travel", "history", "cities", "outlook"]) {
+      expect(resolveInitialLocale({ seg, saved, nav: "de-DE", countryCode: "DE" })).toBe("fr");
+    }
+  });
+});
