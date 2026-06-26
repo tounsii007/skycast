@@ -80,27 +80,11 @@ describe("shared/i18n canonical ↔ web (drift guard)", () => {
   // are ported and enforced against the canonical like every other phrase.
   const PHRASE_SKIP = new Set<string>([]);
 
-  // Reconciliation backlog: copilot prose where the web port lags later mobile
-  // edits. These are KNOWN and tolerated so CI stays green; the guard still
-  // fails on any *new* divergence beyond this set. To reconcile, conform the web
-  // value to the canonical (mobile) and delete the entry — shrinking the set is
-  // always allowed (it never reddens).
-  const KNOWN_PHRASE_DRIFT = new Set([
-    "ar/a.location", "ar/s.uv", "bg/a.location", "ca/a.location", "ca/s.feels",
-    "cs/a.location", "cs/r.cloth.breathable.d", "da/a.greeting", "da/a.location",
-    "de/a.location", "el/a.location", "en/a.location", "es/a.location",
-    "et/a.location", "et/r.act.decent.t", "fi/a.location", "fr/a.location",
-    "hr/a.location", "hu/a.greeting", "hu/a.location", "hu/r.cloth.breathable.d",
-    "is/a.greeting", "is/a.location", "is/r.cloth.rain.d", "it/a.location",
-    "lt/a.greeting", "lt/a.location", "lt/a.temp", "lt/a.uvHigh",
-    "lt/r.act.decent.t", "lt/r.cloth.breathable.d", "lt/r.hlth.uv.d", "lt/s.feels",
-    "lv/a.greeting", "lv/a.location", "nb/a.location", "nl/a.location",
-    "pl/a.location", "pt/a.location", "ro/a.location", "ro/r.cloth.breathable.d",
-    "ru/a.location", "ru/r.cloth.breathable.t", "ru/r.hlth.cold.d", "sk/a.location",
-    "sk/a.uvHigh", "sk/r.hlth.uv.d", "sl/a.greeting", "sl/a.location",
-    "sl/r.cloth.jacket.d", "sl/s.feels", "sv/a.location", "sv/r.cloth.breathable.t",
-    "tr/a.location", "tr/r.act.decent.t", "uk/a.location", "uk/r.cloth.breathable.d",
-  ]);
+  // Reconciliation backlog: EMPTY. The web copilot prose was conformed to the
+  // canonical (mobile) value-for-value, so there is no tolerated drift left —
+  // every lang × key must match exactly. The guard reddens on ANY divergence.
+  // (If a future mobile edit lands first, conform web and keep this empty.)
+  const KNOWN_PHRASE_DRIFT = new Set<string>([]);
 
   it("copilot phrases match the canonical, aside from the known backlog", () => {
     const canon = readJson<Record<string, Dict>>("copilot-phrases.json");
