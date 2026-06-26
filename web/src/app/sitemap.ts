@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import { indexableCityPaths, allCountrySlugs, shadowedCityPaths, allRegionPaths, topWorldCities, topCityPaths, citySlug } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
+import { comparePairSlugs } from "@/lib/seo/compare-pairs";
 import { EVENT_SLUGS } from "@/lib/seo/events";
 import { pathHreflang } from "@/lib/seo/i18n-seo";
 
@@ -100,11 +101,10 @@ function seoPaths(): string[] {
     out.push(`/climate/${s}`);
     out.push(`/best-time-to-visit/${s}`);
   }
-  // Curated comparison pages (the combinatorial space is unbounded, so only the
-  // showcase pairs are listed; the rest are reachable but not crawled wholesale).
-  for (const pair of ["london-vs-paris", "new-york-city-vs-los-angeles", "tokyo-vs-singapore", "dubai-vs-doha", "barcelona-vs-rome"]) {
-    out.push(`/compare/${pair}`);
-  }
+  // Comparison pages: the full INDEXABLE curated set (~9.7k major-city / capital pairs,
+  // canonically ordered so no duplicates) — see lib/seo/compare-pairs. The combinatorial
+  // tail beyond this set stays noindex and is intentionally not listed.
+  for (const pair of comparePairSlugs()) out.push(`/compare/${pair}`);
   cachedPaths = out;
   return out;
 }
