@@ -7,7 +7,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 3600;
@@ -103,6 +103,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
       { name: "Weather extremes", url: `/weather-records/${countrySlug(cc)}` },
     ]),
     itemListLd(`Weather extremes in ${country}`, ranked.map((r) => ({ name: r.name, url: `/weather/${countrySlug(cc)}/${r.name}` }))),
+    webPageLd({ path: `/weather-records/${countrySlug(cc)}`, name: `Weather Extremes in ${country}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
   ]);
 
   return (
