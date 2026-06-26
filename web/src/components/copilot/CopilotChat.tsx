@@ -10,6 +10,7 @@ import { useAirQuality } from "@/lib/hooks";
 import { CardEdge } from "@/components/ui/CardEdge";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { answer, summarize, type CopilotContext } from "@/lib/copilot-engine";
+import { orderIntroPrompts } from "@/lib/copilot-prompts";
 import { streamCopilot, type CopilotStatus, type CopilotTurn } from "@/lib/copilot-client";
 import { clearConversation, loadConversation, saveConversation } from "@/lib/copilot-chat-store";
 
@@ -298,17 +299,24 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
       const now = new Date(forecast.current.time).getTime();
       return ms >= now - 3600_000 && ms <= now + 14 * 3600_000 && h.precipitationProbability >= 40;
     });
-  const contextKeys = PROMPT_KEYS.filter((k) => {
-    if (k === "prompt.air" && !air) return false;
-    if ((k === "prompt.uv" || k === "prompt.sunscreen") && (!forecast || forecast.current.uvIndex < 3)) return false;
-    if (k === "prompt.rain" && !rainSoon) return false;
-    // Season-sensitive prompts: drop the ones that don't fit the conditions so a
-    // beach question never shows in a frost and vice-versa.
-    if ((k === "prompt.frost" || k === "prompt.groundFrost" || k === "prompt.snowLine") && (!forecast || (forecast.daily[0]?.tempMin ?? 99) > 4)) return false;
-    if (k === "prompt.beach" && (!forecast || (forecast.daily[0]?.tempMax ?? 0) < 20)) return false;
-    if (k === "prompt.heatWarn" && (!forecast || (forecast.daily[0]?.tempMax ?? 0) < 28)) return false;
-    return true;
-  });
+  const highUv = !!forecast && forecast.current.uvIndex >= 6;
+  // Filtered + priority-ordered prompt pool: drop prompts that don't apply right now,
+  // then float the most context-relevant one to the FRONT (umbrella/rain when rain is
+  // near, UV when it's high) so the first intro quick-prompt chip is actionable.
+  const introPool = useMemo(() => {
+    const ck = PROMPT_KEYS.filter((k) => {
+      if (k === "prompt.air" && !air) return false;
+      if ((k === "prompt.uv" || k === "prompt.sunscreen") && (!forecast || forecast.current.uvIndex < 3)) return false;
+      if (k === "prompt.rain" && !rainSoon) return false;
+      // Season-sensitive prompts: drop the ones that don't fit so a beach question
+      // never shows in a frost and vice-versa.
+      if ((k === "prompt.frost" || k === "prompt.groundFrost" || k === "prompt.snowLine") && (!forecast || (forecast.daily[0]?.tempMin ?? 99) > 4)) return false;
+      if (k === "prompt.beach" && (!forecast || (forecast.daily[0]?.tempMax ?? 0) < 20)) return false;
+      if (k === "prompt.heatWarn" && (!forecast || (forecast.daily[0]?.tempMax ?? 0) < 28)) return false;
+      return true;
+    });
+    return orderIntroPrompts(ck.length >= 6 ? ck : PROMPT_KEYS, { rainSoon, highUv });
+  }, [forecast, air, rainSoon, highUv]);
 
   // Restore the saved conversation once, on mount. Done in an effect (not the
   // initial state) so the SSR markup stays empty and hydration doesn't mismatch;
@@ -628,7 +636,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
         const idle = !last || (last.role === "assistant" && !last.thinking);
         if (!idle || cooldownActive) return null;
         const intro = messages.length <= 1;
-        const pool = contextKeys.length >= 6 ? contextKeys : PROMPT_KEYS;
+        const pool = introPool;
         // A rotating window of the pool for BOTH the intro (6 chips) and the
         // post-answer follow-ups (4 chips), auto-cycled by the effect above so the
         // user always has several fresh suggestions to tap.
