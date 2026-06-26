@@ -281,3 +281,28 @@ describe("hourlyOutdoor / bestOutdoorWindow", () => {
     expect(bestOutdoorWindow([], 3)).toBeNull();
   });
 });
+
+describe("answer — week + swim (mobile parity)", () => {
+  it("week lists the next few days with localized weekday names", () => {
+    const a = answer("show me the week ahead", ctx());
+    expect(a).toContain("next few days");
+    expect(a).toContain("Vienna");
+    expect(a).toContain("Sun"); // 2026-06-14 is a Sunday
+    expect(a).toContain("\n"); // one line per day
+    expect(a).toContain("%"); // each day carries a rain probability
+  });
+
+  it("swim says yes on a warm, calm, dry day", () => {
+    const f = forecast({ current: cur({ temperature: 28, windSpeed: 8, weatherCode: 0 }) });
+    const a = answer("can I go swimming?", ctx({ forecast: f }));
+    expect(a.toLowerCase()).toContain("swim");
+    expect(a).toContain("Great for a swim");
+  });
+
+  it("swim says no when it's cold, windy or wet", () => {
+    const cold = answer("good for a swim?", ctx({ forecast: forecast({ current: cur({ temperature: 15 }) }) }));
+    expect(cold).toContain("Not ideal for swimming");
+    const stormy = answer("swimming?", ctx({ forecast: forecast({ current: cur({ temperature: 28, weatherCode: 95 }) }) }));
+    expect(stormy).toContain("Not ideal for swimming");
+  });
+});

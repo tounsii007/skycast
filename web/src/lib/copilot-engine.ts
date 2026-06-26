@@ -1,6 +1,6 @@
 import type { AirQuality, Forecast, GeoPlace, HourPoint, UnitSystem } from "./types";
 import { weatherInfo } from "./weather-codes";
-import { compass, fmtNum, fmtSpeed, fmtTemp, toTemp } from "./units";
+import { compass, fmtNum, fmtSpeed, fmtTemp, fmtZoned, toTemp } from "./units";
 import { CopilotL10n } from "./copilot-i18n";
 import { localeTag } from "./i18n";
 
@@ -177,6 +177,11 @@ export function answer(question: string, ctx: CopilotContext): string {
       ? l.fmt("a.umbrellaYes", { prob: r.prob, label: r.label, when: r.when, place: ctx.place.name })
       : l.fmt("a.umbrellaNo", { place: ctx.place.name });
   }
+  if (has("swim")) {
+    const kind = weatherInfo(c.weatherCode).kind;
+    const ok = c.temperature >= 24 && c.windSpeed < 25 && !["thunder", "rain", "drizzle"].includes(kind);
+    return l.fmt(ok ? "a.swimYes" : "a.swimNo", { place: ctx.place.name, temp: fmtTemp(c.temperature, units, true, tag) });
+  }
   if (has("wear")) {
     return recommendations(ctx).clothing.map((r) => `${r.icon} ${r.title} — ${r.detail}`).join("  ");
   }
@@ -204,6 +209,21 @@ export function answer(question: string, ctx: CopilotContext): string {
   if (has("tomorrow") && f.daily.length > 1) {
     const d = f.daily[1];
     return l.fmt("a.tomorrow", { place: ctx.place.name, cond: l.condition(weatherInfo(d.weatherCode).kind), min: fmtTemp(d.tempMin, units, true, tag), max: fmtTemp(d.tempMax, units, true, tag), prob: d.precipitationProbability });
+  }
+  if (has("week") && f.daily.length > 0) {
+    // Mirrors the mobile copilot's 'week' branch: the next 5 days, one line
+    // each, with the weekday in the LOCATION's zone (fmtZoned) so it reads
+    // correctly across the viewer's timezone.
+    const lines = f.daily.slice(0, 5).map((d) =>
+      l.fmt("a.weekDay", {
+        day: cap(fmtZoned(d.date, tag, { weekday: "short" }, f.timezone)),
+        cond: l.condition(weatherInfo(d.weatherCode).kind),
+        min: fmtTemp(d.tempMin, units, true, tag),
+        max: fmtTemp(d.tempMax, units, true, tag),
+        prob: d.precipitationProbability,
+      }),
+    ).join("\n");
+    return l.fmt("a.week", { place: ctx.place.name, days: lines });
   }
   if (has("temp")) {
     return l.fmt("a.temp", { temp: fmtTemp(c.temperature, units, true, tag), place: ctx.place.name, feels: fmtTemp(c.apparentTemperature, units, true, tag), cond: l.condition(weatherInfo(c.weatherCode).kind) });

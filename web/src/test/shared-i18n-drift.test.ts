@@ -75,11 +75,10 @@ describe("shared/i18n canonical ↔ web (drift guard)", () => {
     }
   });
 
-  // a.week / a.weekDay and a.swimYes / a.swimNo are mobile-only rule-engine
-  // features — the web rule engine has no 'week' or 'swim' branch yet, so those
-  // phrases were never ported. Excluded entirely until the feature lands on web
-  // (the LLM copilot already answers both). See the swim/week parity backlog.
-  const PHRASE_SKIP = new Set(["a.week", "a.weekDay", "a.swimYes", "a.swimNo"]);
+  // No phrase keys are skipped: the web rule engine now answers 'week' and
+  // 'swim' too (previously mobile-only), so a.week/a.weekDay/a.swimYes/a.swimNo
+  // are ported and enforced against the canonical like every other phrase.
+  const PHRASE_SKIP = new Set<string>([]);
 
   // Reconciliation backlog: copilot prose where the web port lags later mobile
   // edits. These are KNOWN and tolerated so CI stays green; the guard still
