@@ -58,6 +58,26 @@ const SUPPORTED = new Set(LOCALES.map((l) => l.code));
 const RTL = new Set(["ar", "fa"]);
 
 /**
+ * Resolve the app's initial language from the available signals, in priority order:
+ *   1. a localized SEO route prefix (/de, /fr, …) — the page is server-rendered in
+ *      that language, so the URL is the source of truth;
+ *   2. an explicit saved choice (localStorage), when still supported;
+ *   3. the browser's primary language subtag, when supported;
+ *   4. English.
+ * Pure (no DOM / storage access) so the open-language contract is unit-tested.
+ */
+export function resolveInitialLocale(opts: { seg?: string | null; saved?: string | null; nav?: string | null }): string {
+  const { seg, saved, nav } = opts;
+  if (seg && (SEO_LANGS as readonly string[]).includes(seg)) return seg;
+  if (saved && SUPPORTED.has(saved)) return saved;
+  if (nav) {
+    const sys = nav.split("-")[0].toLowerCase();
+    if (SUPPORTED.has(sys)) return sys;
+  }
+  return "en";
+}
+
+/**
  * Languages whose translations are review-validated — the core set authored
  * natively, the rest validated from the shared mobile app and since refined by
  * native-quality review passes (incl. dedicated MSA/Farsi/Turkish/Greek/Czech
@@ -124,22 +144,17 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     let next = "en";
     try {
       // On a localized SEO route (/de/…, /fr/…) the URL's language is the SOURCE OF
-      // TRUTH: the page is server-rendered in it, so the app locale (the picker +
-      // every client island) must match, and persisting it keeps the rest of the app
-      // consistent. Off the SEO routes, a saved choice wins, then the browser language.
+      // TRUTH (server-rendered in it) — the app locale (picker + every client island)
+      // must match, and persisting it keeps the rest of the app consistent. Off the
+      // SEO routes a saved choice wins, then the browser language. (Logic lives in the
+      // pure resolveInitialLocale so it is unit-tested.)
       const seg = (typeof window !== "undefined" ? window.location.pathname : "").split("/")[1] ?? "";
-      if ((SEO_LANGS as readonly string[]).includes(seg)) {
-        next = seg;
-        localStorage.setItem(LOCALE_KEY, next);
-      } else {
-        const saved = localStorage.getItem(LOCALE_KEY);
-        if (saved && SUPPORTED.has(saved)) {
-          next = saved;
-        } else if (typeof navigator !== "undefined") {
-          const sys = (navigator.language || "en").split("-")[0].toLowerCase();
-          if (SUPPORTED.has(sys)) next = sys;
-        }
-      }
+      next = resolveInitialLocale({
+        seg,
+        saved: typeof localStorage !== "undefined" ? localStorage.getItem(LOCALE_KEY) : null,
+        nav: typeof navigator !== "undefined" ? navigator.language : null,
+      });
+      if ((SEO_LANGS as readonly string[]).includes(seg)) localStorage.setItem(LOCALE_KEY, next);
     } catch {
       /* ignore */
     }
