@@ -35,8 +35,27 @@ class Recommendations {
 }
 
 String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
-String _uvKey(double uv) => uv <= 2 ? 'low' : uv <= 5 ? 'moderate' : uv <= 7 ? 'high' : uv <= 10 ? 'veryHigh' : 'extreme';
-String _aqiKey(double aqi) => aqi <= 50 ? 'good' : aqi <= 100 ? 'moderate' : aqi <= 200 ? 'unhealthy' : aqi <= 300 ? 'veryUnhealthy' : 'hazardous';
+
+String _uvKey(double uv) => switch (uv) {
+      <= 2 => 'low',
+      <= 5 => 'moderate',
+      <= 7 => 'high',
+      <= 10 => 'veryHigh',
+      _ => 'extreme',
+    };
+
+// EPA 6-band scheme, identical to the web copilot's aqiKey: 101–150 is
+// "unhealthy for sensitive groups" (unhealthySens), NOT plain "unhealthy"
+// (151–200). The old 5-band scheme mislabelled 101–150 and disagreed with the
+// Air-Quality card / units.dart's aqiBand for the same value.
+String _aqiKey(double aqi) => switch (aqi) {
+      <= 50 => 'good',
+      <= 100 => 'moderate',
+      <= 150 => 'unhealthySens',
+      <= 200 => 'unhealthy',
+      <= 300 => 'veryUnhealthy',
+      _ => 'hazardous',
+    };
 
 String summarize(CopilotContext ctx) {
   final l = CopilotL10n(ctx.lang);

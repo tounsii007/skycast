@@ -330,4 +330,53 @@ void main() {
       });
     });
   });
+
+  group('AQI banding — copilot uses the 6-band EPA scheme (web parity)', () {
+    // Reuses buildContext('en') and only varies the AQI, so the assertions
+    // read the copilot's `a.air` prose, whose {cat} comes from _aqiKey(aqi).
+    CopilotContext ctxForAqi(double aqi) => buildContext(
+          'en',
+          air: AirQuality(
+            aqi: aqi,
+            pm25: 12,
+            pm10: 18,
+            ozone: 30,
+            no2: 20,
+            so2: 5,
+            co: 0.3,
+            pollen: const {},
+          ),
+        );
+
+    test('101–150 is "unhealthy (sens.)", not plain "unhealthy"', () {
+      expect(answerIntent('air', ctxForAqi(125)), contains('unhealthy (sens.)'));
+    });
+
+    test('boundary: 150 → sensitive, 151 → plain unhealthy', () {
+      expect(answerIntent('air', ctxForAqi(150)), contains('(sens.)'));
+      final s151 = answerIntent('air', ctxForAqi(151));
+      expect(s151, contains('unhealthy'));
+      expect(s151, isNot(contains('(sens.)')));
+    });
+
+    test('the full band ladder maps to the expected label', () {
+      final ladder = <double, String>{
+        25: 'good',
+        75: 'moderate',
+        125: 'unhealthy (sens.)',
+        175: 'unhealthy',
+        250: 'very unhealthy',
+        400: 'hazardous',
+      };
+      ladder.forEach((aqi, label) {
+        expect(answerIntent('air', ctxForAqi(aqi)), contains(label),
+            reason: 'AQI $aqi should be labelled "$label"');
+      });
+    });
+
+    test('the health recommendation card reuses the sensitive band', () {
+      final health = recommendations(ctxForAqi(125)).health;
+      expect(health.any((r) => r.title.contains('unhealthy (sens.)')), isTrue);
+    });
+  });
 }
