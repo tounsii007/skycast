@@ -57,6 +57,12 @@ export const LOCALES: Locale[] = [
 const SUPPORTED = new Set(LOCALES.map((l) => l.code));
 const RTL = new Set(["ar", "fa"]);
 
+/** Whether a locale is written right-to-left — drives <html dir> for the app shell.
+ *  Pure so the direction contract is unit-tested. */
+export function isRtlLang(code: string): boolean {
+  return RTL.has(code);
+}
+
 // Primary supported app language per country (ISO-3166 alpha-2 → locale). Used only as a
 // geo fallback when neither the URL, a saved choice, nor a supported browser language gives
 // one — so a visitor in, say, France with an unsupported browser language still opens in
@@ -219,7 +225,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     const seg = (pathname ?? "").split("/")[1] ?? "";
     const effective = (SEO_LANGS as readonly string[]).includes(seg) ? seg : code;
     document.documentElement.lang = effective;
-    document.documentElement.dir = RTL.has(effective) ? "rtl" : "ltr";
+    document.documentElement.dir = isRtlLang(effective) ? "rtl" : "ltr";
   }, [code, pathname]);
 
   const setCode = (c: string) => {
