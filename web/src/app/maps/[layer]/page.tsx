@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, CloudRain, Cloudy, Thermometer, Wind, Zap } from "lucide-react";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
+import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 
 export const revalidate = 86400;
 
@@ -81,8 +82,19 @@ export default async function MapLayerPage({ params }: Props) {
   const Icon = d.icon;
   const mapHref = `/map?overlay=${d.overlay}`;
 
+  const faqs = [
+    { q: `What does the ${layer} map show?`, a: `${d.desc} ${d.blurb}` },
+    { q: `Is the ${layer} map live?`, a: `Yes — open the live ${layer} map to see the latest worldwide ${layer} layer, animated and updated continuously.` },
+  ];
+  const ld = jsonLdScript([
+    trailLd([{ name: "Home", url: "/" }, { name: "Maps", url: "/map" }, { name: d.h1, url: `/maps/${layer}` }]),
+    webPageLd({ path: `/maps/${layer}`, name: d.h1, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    faqLd(faqs),
+  ]);
+
   return (
     <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href="/" className="transition hover:text-ink">Home</Link>
         <span className="mx-1.5 opacity-40">/</span>
@@ -119,10 +131,22 @@ export default async function MapLayerPage({ params }: Props) {
         ))}
       </section>
 
+      <section className="rounded-3xl glass p-5" aria-label="FAQ">
+        <h2 className="text-sm font-semibold text-ink">FAQ</h2>
+        <div className="mt-2 divide-y divide-white/[0.06]">
+          {faqs.map((f, i) => (
+            <details key={i} className="group py-3 first:pt-0 last:pb-0">
+              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">Other weather maps</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          {Object.entries(LAYERS).filter(([k]) => k !== layer).map(([k, v]) => (
+          {Object.keys(LAYERS).filter((k) => k !== layer).map((k) => (
             <Link key={k} href={`/maps/${k}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft capitalize transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{k} map</Link>
           ))}
         </div>
