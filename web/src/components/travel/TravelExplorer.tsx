@@ -37,6 +37,7 @@ import { Flag } from "@/components/ui/Flag";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { CardEdge, useSpotlight } from "@/components/ui/CardEdge";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
+import { RankBadge } from "@/components/ui/RankBadge";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
@@ -548,10 +549,6 @@ export function TravelExplorer() {
           ranked.map((r, i) => {
               const sl = scoreLabel(r.result.score);
               const rank = i + 1;
-              // Podium: top-3 get medal tints (gold/silver/bronze) so the leaderboard
-              // reads at a glance; ranks 4+ get a quiet neutral chip — the score colour
-              // is already carried by the score ring, so the rank badge is position-only.
-              const medal = rank <= 3 ? ["#F4C84B", "#C8D2E0", "#D98E54"][rank - 1] : null;
               const rationale = r.result.factors.map((f) => t(f)).join(" · ");
               const warn = briefWarning(r.brief);
               const warnColor = warn && warn.sev >= 2 ? ACCENTS.bad : ACCENTS.mod;
@@ -581,22 +578,7 @@ export function TravelExplorer() {
                     {/* Explicit rank in the live ranking (1 = best for this tab's
                         criterion) — the leaderboard position, paired with the
                         Top-pick badge on #1. Tinted by the card's score colour. */}
-                    {medal ? (
-                      <span
-                        className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold tabular-nums"
-                        style={{ background: `${medal}26`, color: medal, boxShadow: `inset 0 0 0 1.5px ${medal}73, 0 2px 12px -3px ${medal}80` }}
-                        aria-hidden="true"
-                      >
-                        {rank}
-                      </span>
-                    ) : (
-                      <span
-                        className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-white/[0.06] text-[11px] font-bold tabular-nums text-ink-dim ring-1 ring-white/10"
-                        aria-hidden="true"
-                      >
-                        {rank}
-                      </span>
-                    )}
+                    <RankBadge rank={rank} className="mt-0.5" />
                     <Flag code={r.dest.countryCode} className="mt-0.5 shrink-0 text-2xl" />
                     <div className="min-w-0 flex-1">
                       {/* Full city name — wraps instead of truncating so even long
