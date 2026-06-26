@@ -1,6 +1,8 @@
-// SERVER-ONLY (by convention — keep out of client bundles): this imports the
-// ~8 MB WORLD_PLACES dataset. Only import from server components, route
-// handlers, sitemap.ts, and metadata — never from a "use client" module.
+// SERVER-ONLY (ENFORCED): this imports the ~50 MB WORLD_PLACES dataset (the sole
+// importer of world-places / world-place-aliases / world-regions). The `server-only`
+// guard fails the BUILD if a "use client" module ever imports this — protecting LCP/TBT
+// from a catastrophic bundle regression. Client code must use lib/slug.ts instead.
+import "server-only";
 //
 // The location → URL-slug layer for the SEO weather pages. Places come from
 // WORLD_PLACES (GeoNames cities500 — EVERY town/village with pop ≥ 500 or an
