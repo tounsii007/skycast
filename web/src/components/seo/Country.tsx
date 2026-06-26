@@ -5,7 +5,8 @@ import Link from "next/link";
 import { countryName, countrySlug, topCitiesOf, cityPath, regionsOf } from "@/lib/seo/locations";
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { airportsOf, airportPath } from "@/lib/seo/airports";
-import { trailLd, countryLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, countryLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { localizedCity } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { CountryCities } from "@/components/seo/CountryCities";
@@ -33,6 +34,13 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       { name: country, url: `${prefix}/country/${cs}` },
     ]),
     countryLd(countryCode, prefix),
+    // ItemList of the country's cities — surfaces the city grid to crawlers + makes
+    // the hub eligible for a richer result, instead of only a breadcrumb.
+    itemListLd(
+      ps(lang, "country.cities", { country }),
+      cities.map((c) => ({ name: localizedCity(c.name, lang), url: cityPath(c) })),
+      prefix,
+    ),
   ]);
 
   return (
