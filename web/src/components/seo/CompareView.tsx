@@ -4,11 +4,13 @@
 // English JSON-LD for SEO; this renders the side-by-side comparison in the APP language
 // (useLocale) — labels, verdict, table and FAQ — with unit-aware values. SSR (default
 // 'en') matches the JSON-LD for Googlebot; the user sees their language.
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeftRight, CloudSun, Crown, Droplets, Globe2, SunMedium, Thermometer, ThermometerSun, Trophy, Umbrella, Wind } from "lucide-react";
+import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMedium, Thermometer, ThermometerSun, Trophy, Umbrella, Wind } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { compareShareText } from "@/lib/share";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
@@ -93,8 +95,51 @@ const SUGGEST_LABELS: Record<string, { euro: string; wc: string }> = {
   fa: { euro: "مقایسه‌های بیشتر در اروپا", wc: "شهرهای میزبان جام جهانی ۲۰۲۶" },
 };
 
+// Local 30-locale labels for the share button + copied feedback (avoids a new
+// app-i18n key for two short words; mirrors the BestWeatherRanking TITLES pattern).
+const SHARE_I18N: Record<string, { share: string; copied: string }> = {
+  en: { share: "Share", copied: "Copied!" }, de: { share: "Teilen", copied: "Kopiert!" },
+  fr: { share: "Partager", copied: "Copié !" }, es: { share: "Compartir", copied: "¡Copiado!" },
+  it: { share: "Condividi", copied: "Copiato!" }, pt: { share: "Partilhar", copied: "Copiado!" },
+  nl: { share: "Delen", copied: "Gekopieerd!" }, pl: { share: "Udostępnij", copied: "Skopiowano!" },
+  ru: { share: "Поделиться", copied: "Скопировано!" }, uk: { share: "Поділитися", copied: "Скопійовано!" },
+  ro: { share: "Distribuie", copied: "Copiat!" }, el: { share: "Κοινοποίηση", copied: "Αντιγράφηκε!" },
+  cs: { share: "Sdílet", copied: "Zkopírováno!" }, sk: { share: "Zdieľať", copied: "Skopírované!" },
+  hu: { share: "Megosztás", copied: "Másolva!" }, sv: { share: "Dela", copied: "Kopierat!" },
+  da: { share: "Del", copied: "Kopieret!" }, fi: { share: "Jaa", copied: "Kopioitu!" },
+  nb: { share: "Del", copied: "Kopiert!" }, bg: { share: "Сподели", copied: "Копирано!" },
+  hr: { share: "Podijeli", copied: "Kopirano!" }, sl: { share: "Deli", copied: "Kopirano!" },
+  lt: { share: "Bendrinti", copied: "Nukopijuota!" }, lv: { share: "Kopīgot", copied: "Nokopēts!" },
+  et: { share: "Jaga", copied: "Kopeeritud!" }, ca: { share: "Comparteix", copied: "Copiat!" },
+  is: { share: "Deila", copied: "Afritað!" }, tr: { share: "Paylaş", copied: "Kopyalandı!" },
+  ar: { share: "مشاركة", copied: "تم النسخ!" }, fa: { share: "اشتراک‌گذاری", copied: "کپی شد!" },
+};
+
 export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
   const { t, code, tag } = useLocale();
+  const [copied, setCopied] = useState(false);
+  const share = SHARE_I18N[code] ?? SHARE_I18N.en;
+  const onShare = async () => {
+    const { title, text } = compareShareText(a.name, b.name);
+    const url = typeof window !== "undefined" ? window.location.href : "";
+    // Native share sheet where available (mobile); cancel/error is swallowed (no copy
+    // fallback on an intentional cancel). Otherwise copy the link with brief feedback.
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+      } catch {
+        /* user dismissed the sheet, or share unsupported mid-flight */
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      /* clipboard blocked (insecure context / permissions) — no-op */
+    }
+  };
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
   const router = useRouter();
@@ -183,9 +228,21 @@ export function CompareView({ a, b }: { a: CompareSide; b: CompareSide }) {
         <span className="text-ink-soft">{aName} vs {bName}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{interp(t("cmp.title"), { a: aName, b: bName })}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{interp(t("cmp.title"), { a: aName, b: bName })}</h1>
+          <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+        </div>
+        <button
+          type="button"
+          onClick={onShare}
+          aria-label={share.share}
+          title={share.share}
+          className="group inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-white/5 px-3 py-1.5 text-xs font-medium text-ink-soft outline-none transition hover:bg-white/10 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-95"
+        >
+          {copied ? <Check className="size-3.5 text-good" aria-hidden="true" /> : <Share2 className="size-3.5" aria-hidden="true" />}
+          <span className="hidden sm:inline">{copied ? share.copied : share.share}</span>
+        </button>
       </header>
 
       <div className="flex items-stretch gap-2 rounded-3xl glass p-3 sm:gap-3">
