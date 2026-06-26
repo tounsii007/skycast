@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { resolveInitialLocale } from "./i18n";
+import { resolveInitialLocale, localeForCountry } from "./i18n";
 
 // The language a visitor sees on FIRST open, per the documented priority:
 // localized URL prefix > saved choice > browser language > English.
@@ -40,5 +40,41 @@ describe("resolveInitialLocale (language on open)", () => {
   it("falls back to English when there is no signal at all", () => {
     expect(resolveInitialLocale({})).toBe("en");
     expect(resolveInitialLocale({ seg: "", saved: null, nav: null })).toBe("en");
+  });
+
+  it("uses the saved-location country as a geo fallback when the browser language is unsupported", () => {
+    // Browser is Thai (unsupported) but the saved place is in France → open in French.
+    expect(resolveInitialLocale({ seg: "", saved: null, nav: "th-TH", countryCode: "FR" })).toBe("fr");
+    expect(resolveInitialLocale({ seg: "", saved: null, nav: null, countryCode: "BR" })).toBe("pt");
+  });
+
+  it("does NOT let geo override a saved choice or a supported browser language", () => {
+    expect(resolveInitialLocale({ saved: "de", countryCode: "FR" })).toBe("de"); // saved wins
+    expect(resolveInitialLocale({ nav: "es-ES", countryCode: "FR" })).toBe("es"); // browser wins
+  });
+
+  it("falls back to English when the country is unmapped", () => {
+    expect(resolveInitialLocale({ seg: "", saved: null, nav: "th-TH", countryCode: "TH" })).toBe("en");
+  });
+});
+
+describe("localeForCountry (geo → language)", () => {
+  it("maps countries to their primary supported locale (case-insensitive)", () => {
+    expect(localeForCountry("FR")).toBe("fr");
+    expect(localeForCountry("at")).toBe("de"); // Austria → German
+    expect(localeForCountry("MX")).toBe("es");
+    expect(localeForCountry("BR")).toBe("pt");
+    expect(localeForCountry("UA")).toBe("uk");
+    expect(localeForCountry("AD")).toBe("ca"); // Andorra → Catalan
+    expect(localeForCountry("EG")).toBe("ar");
+  });
+
+  it("returns null for English-default / unmapped / empty countries", () => {
+    expect(localeForCountry("US")).toBeNull();
+    expect(localeForCountry("GB")).toBeNull();
+    expect(localeForCountry("TH")).toBeNull();
+    expect(localeForCountry("")).toBeNull();
+    expect(localeForCountry(null)).toBeNull();
+    expect(localeForCountry(undefined)).toBeNull();
   });
 });

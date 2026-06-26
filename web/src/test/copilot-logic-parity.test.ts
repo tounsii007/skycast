@@ -50,7 +50,7 @@ function ctxFor(c: Case, air: AirQuality | null = null): CopilotContext {
 }
 
 const airWith = (aqi: number): AirQuality => ({
-  aqi, pm25: 12, pm10: 18, ozone: 30, no2: 20, so2: 5, co: 0.3, pollen: {},
+  time: "2026-06-14T12:00", aqi, pm25: 12, pm10: 18, ozone: 30, no2: 20, so2: 5, co: 0.3, dust: 0, pollen: {},
 });
 
 describe("copilot logic parity (shared fixture)", () => {

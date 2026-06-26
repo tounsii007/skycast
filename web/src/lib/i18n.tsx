@@ -57,23 +57,59 @@ export const LOCALES: Locale[] = [
 const SUPPORTED = new Set(LOCALES.map((l) => l.code));
 const RTL = new Set(["ar", "fa"]);
 
+// Primary supported app language per country (ISO-3166 alpha-2 → locale). Used only as a
+// geo fallback when neither the URL, a saved choice, nor a supported browser language gives
+// one — so a visitor in, say, France with an unsupported browser language still opens in
+// French. Countries not listed fall through to English (the global default).
+const COUNTRY_LOCALE: Record<string, string> = {
+  DE: "de", AT: "de", CH: "de", LI: "de",
+  FR: "fr", LU: "fr", MC: "fr",
+  ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", VE: "es", EC: "es", GT: "es",
+  CU: "es", BO: "es", DO: "es", HN: "es", PY: "es", SV: "es", NI: "es", CR: "es", PA: "es", UY: "es",
+  PT: "pt", BR: "pt", AO: "pt", MZ: "pt",
+  IT: "it", SM: "it", VA: "it",
+  NL: "nl", BE: "nl",
+  PL: "pl",
+  RU: "ru", BY: "ru",
+  UA: "uk",
+  RO: "ro", MD: "ro",
+  GR: "el", CY: "el",
+  CZ: "cs", SK: "sk", HU: "hu",
+  SE: "sv", DK: "da", FI: "fi", NO: "nb",
+  BG: "bg", HR: "hr", SI: "sl", LT: "lt", LV: "lv", EE: "et",
+  AD: "ca", IS: "is", TR: "tr",
+  SA: "ar", EG: "ar", AE: "ar", MA: "ar", DZ: "ar", TN: "ar", IQ: "ar", JO: "ar", KW: "ar",
+  QA: "ar", OM: "ar", BH: "ar", LB: "ar", LY: "ar", SD: "ar", SY: "ar", YE: "ar", PS: "ar",
+  IR: "fa", AF: "fa",
+};
+
+/** The supported app locale for a country code, or null (→ English) when unmapped. */
+export function localeForCountry(cc?: string | null): string | null {
+  if (!cc) return null;
+  const loc = COUNTRY_LOCALE[cc.toUpperCase()];
+  return loc && SUPPORTED.has(loc) ? loc : null;
+}
+
 /**
  * Resolve the app's initial language from the available signals, in priority order:
  *   1. a localized SEO route prefix (/de, /fr, …) — the page is server-rendered in
  *      that language, so the URL is the source of truth;
  *   2. an explicit saved choice (localStorage), when still supported;
  *   3. the browser's primary language subtag, when supported;
- *   4. English.
+ *   4. the country of the saved location (geo fallback, "by location");
+ *   5. English.
  * Pure (no DOM / storage access) so the open-language contract is unit-tested.
  */
-export function resolveInitialLocale(opts: { seg?: string | null; saved?: string | null; nav?: string | null }): string {
-  const { seg, saved, nav } = opts;
+export function resolveInitialLocale(opts: { seg?: string | null; saved?: string | null; nav?: string | null; countryCode?: string | null }): string {
+  const { seg, saved, nav, countryCode } = opts;
   if (seg && (SEO_LANGS as readonly string[]).includes(seg)) return seg;
   if (saved && SUPPORTED.has(saved)) return saved;
   if (nav) {
     const sys = nav.split("-")[0].toLowerCase();
     if (SUPPORTED.has(sys)) return sys;
   }
+  const geo = localeForCountry(countryCode);
+  if (geo) return geo;
   return "en";
 }
 
@@ -149,10 +185,20 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       // SEO routes a saved choice wins, then the browser language. (Logic lives in the
       // pure resolveInitialLocale so it is unit-tested.)
       const seg = (typeof window !== "undefined" ? window.location.pathname : "").split("/")[1] ?? "";
+      // Geo fallback "by location": the saved place's country (no new fetch) — only used
+      // when neither URL, saved locale nor a supported browser language applies.
+      let countryCode: string | null = null;
+      try {
+        const raw = typeof localStorage !== "undefined" ? localStorage.getItem("skycast.place") : null;
+        if (raw) countryCode = (JSON.parse(raw) as { countryCode?: string }).countryCode ?? null;
+      } catch {
+        /* corrupt place storage → no geo signal */
+      }
       next = resolveInitialLocale({
         seg,
         saved: typeof localStorage !== "undefined" ? localStorage.getItem(LOCALE_KEY) : null,
         nav: typeof navigator !== "undefined" ? navigator.language : null,
+        countryCode,
       });
       if ((SEO_LANGS as readonly string[]).includes(seg)) localStorage.setItem(LOCALE_KEY, next);
     } catch {
