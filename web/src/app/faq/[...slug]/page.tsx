@@ -7,7 +7,7 @@ import { getForecastDirect } from "@/lib/forecast-server";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
 
 export const revalidate = 1800;
@@ -54,8 +54,14 @@ export default async function FaqPage({ params }: Props) {
   }
 
   if (!fc) {
+    const fbLd = jsonLdScript([
+      trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "FAQ", url: cityPath(city).replace("/weather/", "/faq/") }]),
+      placeLd(city),
+      webPageLd({ path: cityPath(city).replace("/weather/", "/faq/"), name: `${city.name} Weather FAQ`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    ]);
     return (
       <div className="pb-6">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{city.name} Weather FAQ</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">Live data is temporarily unavailable. Please refresh in a moment.</p>
       </div>
@@ -63,7 +69,7 @@ export default async function FaqPage({ params }: Props) {
   }
 
   const faqs = generateCityFaqs(city.name, country, fc);
-  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "FAQ", url: cityPath(city).replace("/weather/", "/faq/") }]), placeLd(city), faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "FAQ", url: cityPath(city).replace("/weather/", "/faq/") }]), placeLd(city), webPageLd({ path: cityPath(city).replace("/weather/", "/faq/"), name: `${city.name} Weather FAQ`, dateModified: new Date().toISOString(), inLanguage: "en" }), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

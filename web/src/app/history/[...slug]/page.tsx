@@ -9,7 +9,7 @@ import { tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 
@@ -61,8 +61,14 @@ export default async function HistoryPage({ params }: Props) {
   }
 
   if (!h || h.days.length === 0) {
+    const fbLd = jsonLdScript([
+      trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "History", url: cityPath(city).replace("/weather/", "/history/") }]),
+      placeLd(city),
+      webPageLd({ path: cityPath(city).replace("/weather/", "/history/"), name: `${city.name} Weather History`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    ]);
     return (
       <div className="pb-6">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{city.name} Weather History</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">Recent history is temporarily unavailable. Please refresh in a moment.</p>
       </div>
@@ -90,7 +96,7 @@ export default async function HistoryPage({ params }: Props) {
     { q: `What has the weather been like in ${city.name} recently?`, a: summary },
     { q: `How much has it rained in ${city.name} in the last 3 weeks?`, a: `${city.name} has had ${round(t.totalPrecip)} mm of rain over the last ${h.days.length} days.` },
   ];
-  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "History", url: cityPath(city).replace("/weather/", "/history/") }]), placeLd(city), faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "History", url: cityPath(city).replace("/weather/", "/history/") }]), placeLd(city), webPageLd({ path: cityPath(city).replace("/weather/", "/history/"), name: `${city.name} Weather History`, dateModified: new Date().toISOString(), inLanguage: "en" }), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">

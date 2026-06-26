@@ -9,7 +9,7 @@ import { weatherScore } from "@/lib/seo/weather-score";
 import type { City } from "@/lib/world-cities";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SHOWCASE_PAIRS, isIndexableComparePair } from "@/lib/seo/compare-pairs";
 import { EXTRA } from "@/lib/i18n-extra";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
@@ -92,6 +92,13 @@ export default async function ComparePage({ params }: Props) {
     return (
       <div className="space-y-4 pb-6">
         <SetPagePlace name={a.name} countryCode={a.countryCode} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdScript([
+            trailLd([{ name: "Home", url: "/" }, { name: `${a.name} vs ${b.name}`, url: `/compare/${slug}` }]),
+            webPageLd({ path: `/compare/${slug}`, name: `${a.name} vs ${b.name} Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+          ]) }}
+        />
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
           <Link href="/" className="transition hover:text-ink">Home</Link>
           <span className="mx-1.5 opacity-40">/</span>
@@ -126,6 +133,7 @@ export default async function ComparePage({ params }: Props) {
   ];
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "/" }, { name: `${a.name} vs ${b.name}`, url: `/compare/${slug}` }]),
+    webPageLd({ path: `/compare/${slug}`, name: `${a.name} vs ${b.name} Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
     faqLd(faqs),
   ]);
 

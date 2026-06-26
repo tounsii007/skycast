@@ -8,7 +8,7 @@ import { ACTIVITIES, ACTIVITY_META, activityScore, activityBand } from "@/lib/se
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, placeLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -62,9 +62,15 @@ export default async function OutdoorPage({ params }: Props) {
   }
 
   if (!fc) {
+    const fbLd = jsonLdScript([
+      trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Outdoor", url: cityPath(city).replace("/weather/", "/outdoor/") }]),
+      placeLd(city),
+      webPageLd({ path: cityPath(city).replace("/weather/", "/outdoor/"), name: `Outdoor Weather in ${city.name}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    ]);
     return (
       <div className="pb-6">
         <SetPagePlace name={city.name} countryCode={city.countryCode} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Outdoor Weather in {city.name}, {country}</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">Live data is temporarily unavailable. Please refresh in a moment.</p>
       </div>
@@ -110,7 +116,7 @@ export default async function OutdoorPage({ params }: Props) {
     { q: `What is the best outdoor activity in ${city.name} today?`, a: summary },
     { q: `Is it good weather for hiking in ${city.name}?`, a: `Hiking scores ${items[0].today}/100 in ${city.name} today (${items[0].bandLabel.toLowerCase()}).` },
   ];
-  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Outdoor", url: cityPath(city).replace("/weather/", "/outdoor/") }]), placeLd(city), faqLd(faqs)]);
+  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Outdoor", url: cityPath(city).replace("/weather/", "/outdoor/") }]), placeLd(city), webPageLd({ path: cityPath(city).replace("/weather/", "/outdoor/"), name: `Outdoor Weather in ${city.name}`, dateModified: new Date().toISOString(), inLanguage: "en" }), faqLd(faqs)]);
 
   return (
     <div className="space-y-5 pb-6">
