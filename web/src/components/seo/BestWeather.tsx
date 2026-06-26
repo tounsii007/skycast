@@ -10,7 +10,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { BCP47 } from "@/lib/seo/i18n-seo";
@@ -86,6 +86,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
       { name: ps(lang, "best.breadcrumb"), url: `${prefix}/best-weather/${cs}` },
     ]),
     itemListLd(`Best weather in ${countryEn}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) })), prefix),
+    webPageLd({ path: `${prefix}/best-weather/${cs}`, name: ps(lang, "best.h1", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
   ]);
 
   return (

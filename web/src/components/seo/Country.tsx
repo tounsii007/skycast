@@ -5,10 +5,10 @@ import Link from "next/link";
 import { countryName, countrySlug, topCitiesOf, cityPath, regionsOf } from "@/lib/seo/locations";
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { airportsOf, airportPath } from "@/lib/seo/airports";
-import { trailLd, countryLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, countryLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import type { PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { CountryCities } from "@/components/seo/CountryCities";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
@@ -41,6 +41,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       cities.map((c) => ({ name: localizedCity(c.name, lang), url: cityPath(c) })),
       prefix,
     ),
+    webPageLd({ path: `${prefix}/country/${cs}`, name: `${country} Weather`, dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
   ]);
 
   return (
