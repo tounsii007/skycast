@@ -7,7 +7,8 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { countryName, countrySlug } from "@/lib/seo/locations";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
@@ -83,7 +84,16 @@ export default async function SkiPage({ params }: Props) {
     { q: `How much snow is there at ${r.name}?`, a: summary },
     { q: `Is there fresh snow coming to ${r.name}?`, a: `${snow.freshSnow7dCm} cm of fresh snow is forecast for ${r.name} over the next 7 days.` },
   ];
-  const ld = jsonLdScript([trailLd([{ name: "Home", url: "" }, { name: `${r.name} ski weather`, url: `/ski/${slug}` }]), faqLd(faqs)]);
+  const ld = jsonLdScript([
+    trailLd([
+      { name: "Home", url: "" },
+      { name: countryName(r.countryCode), url: `/country/${countrySlug(r.countryCode)}` },
+      { name: `${r.name} ski weather`, url: `/ski/${slug}` },
+    ]),
+    geoPlaceLd({ type: "SkiResort", name: r.name, path: `/ski/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
+    webPageLd({ path: `/ski/${slug}`, name: `${r.name} Ski Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    faqLd(faqs),
+  ]);
 
   return (
     <div className="space-y-5 pb-6">

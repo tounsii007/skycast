@@ -91,6 +91,21 @@ export function webPageLd(opts: { path: string; name: string; dateModified?: str
   };
 }
 
+/** Generic geo Place node for non-city leaf pages (beach / ski / event venue). Unlike
+ *  placeLd it takes an explicit canonical path + schema.org @type, so the URL points at
+ *  the leaf page itself rather than a /weather city path. */
+export function geoPlaceLd(opts: { type?: string; name: string; path: string; lat: number; lon: number; countryCode: string }): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": opts.type ?? "Place",
+    name: opts.name,
+    url: `${SITE_URL}${opts.path}`,
+    geo: { "@type": "GeoCoordinates", latitude: opts.lat, longitude: opts.lon },
+    address: { "@type": "PostalAddress", addressCountry: opts.countryCode },
+    containedInPlace: { "@type": "Country", name: countryName(opts.countryCode) },
+  };
+}
+
 export function placeLd(city: City, prefix = ""): object {
   return {
     "@context": "https://schema.org",

@@ -8,7 +8,8 @@ import { uvBand } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { countryName, countrySlug } from "@/lib/seo/locations";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -92,7 +93,16 @@ export default async function BeachPage({ params }: Props) {
     { q: `What is the sea temperature at ${r.name}?`, a: water != null ? `The sea temperature at ${r.name} is currently ${round(water)}°C.` : `Sea-temperature data is not available for ${r.name} right now.` },
     { q: `Is it a good beach day at ${r.name}?`, a: summary },
   ];
-  const ld = jsonLdScript([trailLd([{ name: "Home", url: "" }, { name: `${r.name} beach weather`, url: `/beach/${slug}` }]), faqLd(faqs)]);
+  const ld = jsonLdScript([
+    trailLd([
+      { name: "Home", url: "" },
+      { name: countryName(r.countryCode), url: `/country/${countrySlug(r.countryCode)}` },
+      { name: `${r.name} beach weather`, url: `/beach/${slug}` },
+    ]),
+    geoPlaceLd({ type: "Beach", name: r.name, path: `/beach/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
+    webPageLd({ path: `/beach/${slug}`, name: `${r.name} Beach Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    faqLd(faqs),
+  ]);
 
   return (
     <div className="space-y-5 pb-6">

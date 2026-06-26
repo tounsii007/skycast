@@ -6,7 +6,8 @@ import { getClimateBrief } from "@/lib/climate-server";
 import { weatherKind } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { countryName, countrySlug } from "@/lib/seo/locations";
 import { EXTRA } from "@/lib/i18n-extra";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { EventView, type ClimMonth, type EventLive } from "@/components/seo/EventView";
@@ -116,7 +117,13 @@ export default async function EventWeatherPage({ params }: Props) {
     { q: interp(EN["ev.faqQ2"], fp), a: interp(EN["ev.faqA2"], fp) },
   ];
   const ld = jsonLdScript([
-    trailLd([{ name: "Home", url: "" }, { name: `${e.name} weather`, url: `/event-weather/${slug}` }]),
+    trailLd([
+      { name: "Home", url: "" },
+      { name: countryName(e.countryCode), url: `/country/${countrySlug(e.countryCode)}` },
+      { name: `${e.name} weather`, url: `/event-weather/${slug}` },
+    ]),
+    geoPlaceLd({ type: "Place", name: e.name, path: `/event-weather/${slug}`, lat: e.primary.lat, lon: e.primary.lon, countryCode: e.countryCode }),
+    webPageLd({ path: `/event-weather/${slug}`, name: `${e.name} Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
     faqLd(faqs),
   ]);
 
