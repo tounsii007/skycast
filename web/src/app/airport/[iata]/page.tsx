@@ -10,7 +10,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { AirportPlanes } from "@/components/seo/AirportPlanes";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { airportLd, airportBreadcrumbLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { airportLd, airportBreadcrumbLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 1800;
@@ -104,10 +104,25 @@ export default async function AirportWeatherPage({ params }: Props) {
     ["Pressure", `${round(c.pressure)} hPa`],
   ];
 
+  // FAQ — rendered visibly below AND emitted as FAQPage JSON-LD (Google requires the
+  // answers to be present on the page). Plus WebPage(dateModified) for E-E-A-T freshness.
+  const faqs = [
+    { q: `What is the current flight category at ${a.name} Airport (${a.iata})?`, a: `Conditions are currently ${cat} — ${CAT_DESC[cat]}, estimated from model visibility, cloud ceiling, wind and cloud cover (not an official METAR/TAF).` },
+    { q: `What is the weather at ${a.name} Airport right now?`, a: summary },
+    { q: `Where is ${a.name} Airport located?`, a: `${a.name} Airport (${a.iata}) is in ${country}${nearCity ? `, near ${nearCity.name}` : ""}.` },
+  ];
+  const updatedIso = new Date().toISOString(); // ISR render/revalidation time
+  const ldFull = jsonLdScript([
+    airportBreadcrumbLd(a),
+    airportLd(a),
+    webPageLd({ path: airportPath(a), name: `${a.name} Airport (${a.iata}) Weather`, dateModified: updatedIso, inLanguage: "en" }),
+    faqLd(faqs),
+  ]);
+
   return (
     <div className="space-y-5 pb-6">
       <SetPagePlace name={`${a.name} (${a.iata})`} countryCode={a.countryCode} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldFull }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href="/" className="transition hover:text-ink">Home</Link>
@@ -179,6 +194,18 @@ export default async function AirportWeatherPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <section className="rounded-3xl glass p-5" aria-label="FAQ">
+        <h2 className="text-sm font-semibold text-ink">FAQ</h2>
+        <div className="mt-2 divide-y divide-white/[0.06]">
+          {faqs.map((f, i) => (
+            <details key={i} className="group py-3 first:pt-0 last:pb-0">
+              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
