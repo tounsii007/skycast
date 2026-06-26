@@ -10,8 +10,9 @@
 //    b-vs-a stays noindex (handled by the page) → no duplicate content.
 //  • the established showcase pairs are kept verbatim (they may already rank); generation
 //    skips any pair whose two cities equal a showcase pair, so there is never a duplicate.
-import { topWorldCities, citySlug } from "./locations";
+import { topWorldCities, citySlug, primaryCityPerCountry } from "./locations";
 import { comparePairSlug } from "@/lib/slug";
+import type { City } from "@/lib/world-cities";
 
 // Established, already-known comparison URLs — kept as the canonical form for their pair.
 export const SHOWCASE_PAIRS = [
@@ -22,9 +23,16 @@ export const SHOWCASE_PAIRS = [
   "barcelona-vs-rome",
 ];
 
-// Size of the global city pool that gets paired exhaustively. 140 cities → C(140,2) ≈
-// 9 730 indexable comparison pages (plus the showcase pairs).
-const POOL = 140;
+// Size of the global city pool that gets paired exhaustively. 180 cities → C(180,2) ≈
+// 16 110 indexable comparison pages (plus the showcase + capital-vs-reference pairs).
+const POOL = 180;
+// The most-COMPARED-against cities (by search demand, not raw population) that every
+// country's primary city is also paired with — so even a small capital gets useful pages
+// like "Reykjavik vs London". Bare slugs; each is validated for resolvability before use.
+const REFERENCE_SLUGS = [
+  "london", "paris", "new-york-city", "tokyo", "dubai", "singapore", "los-angeles",
+  "hong-kong", "sydney", "rome", "barcelona", "berlin", "madrid", "istanbul", "bangkok", "amsterdam",
+];
 
 let pairsCache: string[] | null = null;
 let pairSet: Set<string> | null = null;
@@ -43,6 +51,26 @@ function poolSlugs(): string[] {
     if (out.length >= POOL) break;
   }
   return out;
+}
+
+// slug → the globally most-populous city of that slug. A bare slug only resolves
+// correctly (resolveCityServer → most populous) if THIS city is that top — so a small
+// capital whose bare slug is shadowed by a bigger same-name city is skipped (it would
+// otherwise compare the wrong city). Built once over a broad set incl. all primaries.
+let topBySlugCache: Map<string, City> | null = null;
+function topBySlug(): Map<string, City> {
+  if (topBySlugCache) return topBySlugCache;
+  const m = new Map<string, City>();
+  const add = (c: City) => {
+    const s = citySlug(c);
+    if (!s) return;
+    const cur = m.get(s);
+    if (!cur || c.pop > cur.pop) m.set(s, c);
+  };
+  for (const c of topWorldCities(4000)) add(c);
+  for (const c of primaryCityPerCountry()) add(c);
+  topBySlugCache = m;
+  return m;
 }
 
 /** All indexable compare slugs: the showcase pairs first, then every canonical
@@ -65,6 +93,26 @@ export function comparePairSlugs(): string[] {
       if (skip.has(k)) continue;
       skip.add(k);
       out.push(comparePairSlug(a, b));
+    }
+  }
+  // Capital / primary-city × global-reference pairs — so every country (incl. those
+  // whose main city is outside the pool) gets comparison pages. Only primaries whose
+  // bare slug is globally unambiguous are added (else the bare URL would resolve to a
+  // bigger same-name city).
+  const poolSet = new Set(slugs);
+  const top = topBySlug();
+  // Use only reference cities that actually resolve (present in the global slug map).
+  const refs = REFERENCE_SLUGS.filter((r) => top.has(r));
+  for (const city of primaryCityPerCountry()) {
+    const s = citySlug(city);
+    if (!s || poolSet.has(s)) continue; // already paired exhaustively in the pool
+    if (top.get(s) !== city) continue; // bare slug would resolve to a bigger same-name city → skip
+    for (const r of refs) {
+      if (s === r) continue;
+      const k = key(s, r);
+      if (skip.has(k)) continue;
+      skip.add(k);
+      out.push(comparePairSlug(s, r));
     }
   }
   pairsCache = out;

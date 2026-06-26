@@ -459,6 +459,19 @@ export function allCountriesDetailed(): Array<{ slug: string; name: string; cc: 
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** The single most-populous city of EVERY country (≈ its capital/primary city), as City
+ *  objects — used to give every country a comparison page even when its main city is
+ *  outside the global top-N pool. */
+export function primaryCityPerCountry(): City[] {
+  build();
+  const best = new Map<string, City>();
+  for (const c of WORLD_CITIES) {
+    const cur = best.get(c.countryCode);
+    if (!cur || c.pop > cur.pop) best.set(c.countryCode, c);
+  }
+  return [...best.values()];
+}
+
 /** Every DISTINCT canonical city path (deduped by slug). */
 export function allCityPaths(): string[] {
   build();

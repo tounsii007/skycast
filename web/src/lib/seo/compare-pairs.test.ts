@@ -5,8 +5,8 @@ describe("comparePairSlugs (indexable compare set)", () => {
   const pairs = comparePairSlugs();
 
   it("produces a large but bounded set of comparison slugs", () => {
-    expect(pairs.length).toBeGreaterThan(2000);
-    expect(pairs.length).toBeLessThan(20000); // bounded — not the full N² explosion
+    expect(pairs.length).toBeGreaterThan(10000); // top-180 pairwise + capital×reference
+    expect(pairs.length).toBeLessThan(30000); // bounded — not the full N² explosion
   });
 
   it("includes every established showcase pair verbatim (kept canonical)", () => {
