@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryName, cityPath } from "@/lib/seo/locations";
+import { countryName, cityPath, topCitiesOf } from "@/lib/seo/locations";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherScore } from "@/lib/seo/weather-score";
@@ -119,11 +119,26 @@ export default async function ComparePage({ params }: Props) {
     faqLd(faqs),
   ]);
 
+  // Major cities of the PRIMARY city's country (population-ranked), for the third
+  // suggestion list ("more cities in <country>"). Computed server-side so the 230k-place
+  // dataset never reaches the client bundle. Exclude the two compared cities + dedupe by
+  // name; the client also de-dupes these out of the Europe / World-Cup lists.
+  const skip = new Set([a.name.toLowerCase(), b.name.toLowerCase()]);
+  const seen = new Set<string>();
+  const countryCities: Array<[string, string]> = [];
+  for (const c of topCitiesOf(a.countryCode, 30)) {
+    const k = c.name.toLowerCase();
+    if (skip.has(k) || seen.has(k)) continue;
+    seen.add(k);
+    countryCities.push([c.name, c.countryCode]);
+    if (countryCities.length >= 14) break;
+  }
+
   return (
     <>
       <SetPagePlace name={a.name} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <CompareView a={mkSide(a, ba, sa)} b={mkSide(b, bb, sb)} />
+      <CompareView a={mkSide(a, ba, sa)} b={mkSide(b, bb, sb)} countryCities={countryCities} />
     </>
   );
 }
