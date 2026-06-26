@@ -192,7 +192,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
     const col = scoreColorOf(side.score);
     return (
       <div
-        className={`relative flex-1 rounded-2xl p-4 text-center transition ${isWinner ? "ring-1 ring-white/20" : ""}`}
+        className={`relative min-w-0 flex-1 rounded-2xl p-3 text-center transition sm:p-4 ${isWinner ? "ring-1 ring-white/20" : ""}`}
         style={{ background: isWinner ? `${col}14` : undefined }}
       >
         {/* Winner gets a soft accent hairline across the top + a gold crown badge. */}
@@ -206,7 +206,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
         )}
         {/* City name (with flag) is an inline picker — tap to search + swap in any city worldwide. */}
         <CityPicker label={label} flagCode={side.countryCode} onSelect={onPick} />
-        <Link href={side.path} className="mt-0.5 block text-[11px] text-ink-dim transition hover:text-ink-soft">{localizedCountry(side.countryCode, code, side.country)}</Link>
+        <Link href={side.path} className="mx-auto mt-0.5 block max-w-full truncate text-[11px] text-ink-dim transition hover:text-ink-soft">{localizedCountry(side.countryCode, code, side.country)}</Link>
         {/* Comfort score as a radial gauge — the same ring language as the overview,
             Travel and air-quality pages. Two heads = a head-to-head of rings. */}
         <div className="mt-2 grid place-items-center">
