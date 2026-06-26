@@ -678,12 +678,19 @@ export function TravelExplorer() {
                       ) : (
                         // Comfort score as a radial gauge — the same ring language as
                         // the overview page's metric gauges (value centred, score colour).
-                        <div className="flex flex-col items-end">
+                        <div className="flex flex-col items-end gap-1.5">
                           <span className="relative grid place-items-center">
-                            <RingGauge value={r.result.score} max={100} color={sl.color} size={54} />
-                            <span className="absolute text-lg font-semibold tnum" style={{ color: sl.color }}>{fmtNum(r.result.score, tag)}</span>
+                            <RingGauge value={r.result.score} max={100} color={sl.color} size={60} />
+                            {/* Digit-adaptive size so a 3-digit "100" keeps breathing room
+                                inside the ring while 2-digit scores stay bold + prominent. */}
+                            <span
+                              className={`absolute font-bold tabular-nums tracking-tight ${r.result.score >= 100 ? "text-[15px]" : "text-lg"}`}
+                              style={{ color: sl.color }}
+                            >
+                              {fmtNum(r.result.score, tag)}
+                            </span>
                           </span>
-                          <div className="mt-1 text-xs" style={{ color: sl.color }}>{t(sl.label)}</div>
+                          <div className="text-[11px] font-medium tracking-wide" style={{ color: sl.color }}>{t(sl.label)}</div>
                         </div>
                       )}
                     </div>
