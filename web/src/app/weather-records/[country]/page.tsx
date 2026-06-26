@@ -7,7 +7,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, countryLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 3600;
@@ -72,9 +72,21 @@ export default async function WeatherRecordsPage({ params }: Props) {
   );
 
   if (scored.length === 0) {
+    // Keep the page indexable + structurally described even if the live batch fails — the
+    // country + page entities don't depend on the ranking data.
+    const fbLd = jsonLdScript([
+      trailLd([
+        { name: "Home", url: "/" },
+        { name: country, url: `/country/${countrySlug(cc)}` },
+        { name: "Weather extremes", url: `/weather-records/${countrySlug(cc)}` },
+      ]),
+      countryLd(cc),
+      webPageLd({ path: `/weather-records/${countrySlug(cc)}`, name: `Weather Extremes in ${country}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    ]);
     return (
       <div className="space-y-4 pb-6">
         <SetPagePlace name={country} countryCode={cc} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         {breadcrumb}
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Weather Extremes in {country}</h1>
         <p className="max-w-2xl text-sm text-ink-dim">Live data is temporarily unavailable. Please refresh in a moment.</p>
@@ -103,6 +115,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
       { name: "Weather extremes", url: `/weather-records/${countrySlug(cc)}` },
     ]),
     itemListLd(`Weather extremes in ${country}`, ranked.map((r) => ({ name: r.name, url: `/weather/${countrySlug(cc)}/${r.name}` }))),
+    countryLd(cc),
     webPageLd({ path: `/weather-records/${countrySlug(cc)}`, name: `Weather Extremes in ${country}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
   ]);
 
