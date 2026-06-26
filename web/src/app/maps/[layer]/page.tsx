@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CloudRain, Cloudy, Thermometer, Wind, Zap } from "lucide-react";
 import { SITE_URL } from "@/lib/site";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 
 export const revalidate = 86400;
 
@@ -67,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: d.desc,
-    alternates: { canonical },
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description: d.desc, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description: d.desc },
   };

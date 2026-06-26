@@ -7,7 +7,7 @@ import { allCountriesDetailed } from "@/lib/seo/locations";
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { jsonLdScript, trailLd, itemListLd } from "@/lib/seo/jsonld";
+import { jsonLdScript, trailLd, itemListLd, webPageLd } from "@/lib/seo/jsonld";
 import { CountriesExplorer } from "@/components/seo/CountriesExplorer";
 
 // 30 min so the per-country temperatures stay reasonably live (they are fetched on each
@@ -44,6 +44,7 @@ export default async function CountriesPage() {
     // ItemList of all ~200 countries — surfaces the full crawl bridge to search engines
     // as structured data, not just a breadcrumb.
     itemListLd("Countries", countries.map((c) => ({ name: c.name, url: `/country/${c.slug}` }))),
+    webPageLd({ path: "/countries", name: "Weather by Country", dateModified: new Date().toISOString(), inLanguage: "en" }),
   ]);
 
   return (
