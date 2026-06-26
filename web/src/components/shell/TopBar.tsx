@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Check, ChevronDown, MapPin, Search } from "lucide-react";
-import { isSeoLang } from "@/lib/seo/i18n-seo";
+import { seoUrlForLang } from "@/lib/seo-url";
 import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
 import { useForecastData } from "@/lib/forecast-context";
@@ -13,27 +13,8 @@ import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { Flag } from "@/components/ui/Flag";
 import { Tip } from "@/components/ui/chart-tooltip";
 
-// The SEO page families that exist as BOTH an EN un-prefixed route (/weather/…) and a
-// localized /<lang>/weather/… route (kept in sync with LocaleRedirect.LOCALIZABLE). On
-// those routes the page BODY is server-rendered from the URL's lang segment, so switching
-// language must NAVIGATE — flipping the client locale alone can't re-localize the server
-// output (facts labels, level badges, condition text, best-weather, FAQ).
-const SEO_FAMILIES = ["/weather/", "/country/", "/best-weather/", "/air-quality/", "/pollen/"];
-
-/**
- * If `pathname` is a localizable SEO route, return the equivalent URL for `lang`
- * (EN ⇒ un-prefixed, an SEO lang ⇒ /<lang>-prefixed). Returns null when the route is
- * not an SEO family (the app shell) — the caller then just flips the client locale.
- */
-function seoUrlForLang(pathname: string, lang: string): string | null {
-  const seg = pathname.split("/")[1] ?? "";
-  // Strip any existing lang prefix to get the canonical EN path (e.g. /de/weather/… → /weather/…).
-  const bare = isSeoLang(seg) ? pathname.slice(seg.length + 1) || "/" : pathname;
-  if (!SEO_FAMILIES.some((r) => bare.startsWith(r))) return null; // not an SEO page → no nav
-  // EN has no prefix; an SEO lang gets /<lang> in front; a non-SEO app locale (no localized
-  // route exists, e.g. ru) falls back to the EN route so the server still renders something.
-  return isSeoLang(lang) ? `/${lang}${bare}` : bare;
-}
+// seoUrlForLang (the "language change must navigate on server-rendered SEO routes"
+// contract) lives in @/lib/seo-url so it is unit-tested independently of this component.
 
 function LanguagePicker() {
   const { code, locale, setCode, t } = useLocale();
