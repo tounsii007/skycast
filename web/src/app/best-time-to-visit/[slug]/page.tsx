@@ -6,7 +6,7 @@ import { getClimateBrief } from "@/lib/climate-server";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { ACCENTS } from "@/lib/colors";
-import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoRobots } from "@/lib/seo/robots";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
@@ -66,9 +66,17 @@ export default async function BestTimeToVisitPage({ params }: Props) {
   // No ERA5 data (climate upstream briefly unreachable) → render a useful fallback that
   // links onward, NOT a 404 (a transient failure should never produce a 404).
   if (!clim) {
+    // Even without ERA5 data, emit the structural LD (place + page + breadcrumb) so the
+    // page is never SEO-empty during a transient upstream rate-limit.
+    const fbLd = jsonLdScript([
+      trailLd([{ name: "Home", url: "" }, { name: `Best time to visit ${p.name}`, url: `/best-time-to-visit/${p.slug}` }]),
+      geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
+      webPageLd({ path: `/best-time-to-visit/${p.slug}`, name: `Best Time to Visit ${p.name}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    ]);
     return (
       <div className="space-y-5 pb-6">
         <SetPagePlace name={p.name} countryCode={p.countryCode} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
           <Link href="/" className="transition hover:text-ink">Home</Link>
           <span className="mx-1.5 opacity-40">/</span>
@@ -108,6 +116,7 @@ export default async function BestTimeToVisitPage({ params }: Props) {
   ];
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "" }, { name: `Best time to visit ${p.name}`, url: `/best-time-to-visit/${p.slug}` }]),
+    geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
     webPageLd({ path: `/best-time-to-visit/${p.slug}`, name: `Best Time to Visit ${p.name}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
     faqLd(faqs),
   ]);

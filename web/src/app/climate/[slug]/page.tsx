@@ -63,9 +63,17 @@ export default async function ClimateCityPage({ params }: Props) {
   // No ERA5 data (e.g. the climate upstream is briefly unreachable) → render a useful
   // fallback that links onward, NOT a 404 (which a transient failure should never cause).
   if (!clim) {
+    // Even without ERA5 data, emit the structural LD (place + page + breadcrumb) so the
+    // page is never SEO-empty during a transient upstream rate-limit.
+    const fbLd = jsonLdScript([
+      trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Climate", url: `/climate/${citySlug(city)}` }]),
+      placeLd(city),
+      webPageLd({ path: `/climate/${citySlug(city)}`, name: `${city.name} Climate`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    ]);
     return (
       <div className="space-y-5 pb-6">
         <SetPagePlace name={city.name} countryCode={city.countryCode} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
           <Link href="/" className="transition hover:text-ink">Home</Link>
           <span className="mx-1.5 opacity-40">/</span>
