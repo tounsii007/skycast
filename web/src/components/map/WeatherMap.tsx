@@ -32,6 +32,7 @@ import { getRainViewer, radarTileUrl, type RainViewerData } from "@/lib/rainview
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
+import { legendAriaLabel } from "@/lib/legend";
 import { localizedCondition, weatherKind } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { prunePillOverlaps } from "@/lib/pill-overlap";
@@ -1308,7 +1309,7 @@ function Legend({ title, stops, ticks, unit, anchors }: { title: string; stops: 
         <span className="font-semibold text-ink">{title}</span>
         {unit && <span className="text-[10px] font-medium text-ink-dim">{unit}</span>}
       </div>
-      <div className="h-2 w-36 rounded-full" style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }} />
+      <div role="img" aria-label={legendAriaLabel(title, ticks, unit)} className="h-2 w-36 rounded-full" style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }} />
       <div className="mt-0.5 flex w-36 justify-between tnum text-[10px] text-ink-dim">
         {ticks.map((tk, i) => (
           <span key={i}>{tk}</span>
