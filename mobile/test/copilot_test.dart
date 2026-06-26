@@ -379,4 +379,63 @@ void main() {
       expect(health.any((r) => r.title.contains('unhealthy (sens.)')), isTrue);
     });
   });
+
+  group('outdoor score — escalating wind penalty (web parity)', () {
+    // Clear sky, mild feels-like, low UV → no weather/temp/UV penalty, so the
+    // score is exactly 100 minus the banded wind penalty. Isolates escalation.
+    CopilotContext calmCtxWithWind(double windKmh) {
+      final now = DateTime(2026, 6, 3, 12);
+      return CopilotContext(
+        lang: 'en',
+        units: UnitSystem.metric,
+        place: const GeoPlace(
+          id: 1,
+          name: 'Berlin',
+          latitude: 52.52,
+          longitude: 13.40,
+          country: 'Germany',
+          countryCode: 'DE',
+          timezone: 'Europe/Berlin',
+        ),
+        forecast: Forecast(
+          latitude: 52.52,
+          longitude: 13.40,
+          timezone: 'Europe/Berlin',
+          current: CurrentWeather(
+            time: now,
+            temperature: 20,
+            apparentTemperature: 20,
+            weatherCode: 0, // clear -> no weather penalty
+            isDay: true,
+            windSpeed: windKmh,
+            windDirection: 220,
+            windGusts: windKmh + 10,
+            humidity: 50,
+            pressure: 1015,
+            precipitation: 0,
+            cloudCover: 0,
+            uvIndex: 3, // < 9 -> no UV penalty
+            visibility: 20000,
+          ),
+          hourly: const [],
+          daily: const [],
+        ),
+      );
+    }
+
+    test('score is 100 minus the banded wind penalty', () {
+      expect(outdoorScore(calmCtxWithWind(20)), 100); // calm   -> 0
+      expect(outdoorScore(calmCtxWithWind(35)), 88); //  breeze -> -12
+      expect(outdoorScore(calmCtxWithWind(50)), 70); //  strong -> -30
+      expect(outdoorScore(calmCtxWithWind(70)), 55); //  gale   -> -45
+      expect(outdoorScore(calmCtxWithWind(100)), 40); // storm  -> -60
+    });
+
+    test('a storm scores strictly lower than a near-gale', () {
+      expect(
+        outdoorScore(calmCtxWithWind(120)),
+        lessThan(outdoorScore(calmCtxWithWind(60))),
+      );
+    });
+  });
 }

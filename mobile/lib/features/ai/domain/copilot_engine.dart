@@ -80,6 +80,17 @@ String summarize(CopilotContext ctx) {
   return parts.join(' ');
 }
 
+/// Escalating wind penalty (km/h), shared by [outdoorScore] + [hourlyOutdoor]
+/// so the two can never drift. Mirrors the web copilot: the old flat −25 for
+/// anything ≥46 km/h let a 120 km/h storm score like a 60 km/h near-gale.
+double _windPenalty(double kmh) => switch (kmh) {
+      > 88 => 60,
+      > 60 => 45,
+      > 45 => 30,
+      > 30 => 12,
+      _ => 0,
+    };
+
 int outdoorScore(CopilotContext ctx) {
   final c = ctx.forecast.current;
   final kind = weatherKind(c.weatherCode);
@@ -101,11 +112,7 @@ int outdoorScore(CopilotContext ctx) {
   } else if (t < 8 || t > 27) {
     s -= 8;
   }
-  if (c.windSpeed > 45) {
-    s -= 25;
-  } else if (c.windSpeed > 30) {
-    s -= 12;
-  }
+  s -= _windPenalty(c.windSpeed);
   if (c.uvIndex >= 9) s -= 12;
   return s.clamp(0, 100).round();
 }
@@ -152,11 +159,7 @@ List<HourScore> hourlyOutdoor(CopilotContext ctx, [int n = 14]) {
     } else if (t < 8 || t > 27) {
       s -= 8;
     }
-    if (h.windSpeed > 45) {
-      s -= 25;
-    } else if (h.windSpeed > 30) {
-      s -= 12;
-    }
+    s -= _windPenalty(h.windSpeed);
     if (h.precipitationProbability >= 60) {
       s -= 22;
     } else if (h.precipitationProbability >= 30) {
