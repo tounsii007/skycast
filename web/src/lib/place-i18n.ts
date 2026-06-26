@@ -256,15 +256,31 @@ for (const entry of CITY_EXONYMS) {
   }
 }
 
+// Trailing locative qualifier on a full canonical name ("Frankfurt am Main",
+// "Frankfurt (Oder)", "Marburg an der Lahn") — stripped to recover the base city
+// so it still localizes when the dataset/geocoder returns the long form.
+const LOCATIVE = /\s+(?:\(.*\)|(?:am|an der|an dem|an|ob der|im|in der|auf|bei)\s+\S.*)$/i;
+
 /**
  * Localized city name for the active language. Returns the input unchanged when
  * the city has no known exonym (the common case, e.g. "Marburg"), falling back
  * to English then to the original spelling for languages not in the entry.
+ *
+ * A resolved place often carries the FULL canonical name ("Frankfurt am Main"),
+ * which the exonym table keys by its base ("Frankfurt"). So on an exact miss we
+ * retry with the locative qualifier stripped — "Frankfurt am Main" → "Francfort"
+ * in French — while a base with no entry (e.g. "Marburg an der Lahn") is returned
+ * unchanged. Only curated cities are affected; everything else is untouched.
  */
 export function localizedCity(name: string | undefined, locale: string): string {
   const raw = (name || "").trim();
   if (!raw) return raw;
   const entry = CITY_LOOKUP.get(raw.toLowerCase());
-  if (!entry) return raw;
-  return entry[locale] ?? entry.en ?? raw;
+  if (entry) return entry[locale] ?? entry.en ?? raw;
+  const base = raw.replace(LOCATIVE, "").trim();
+  if (base && base.toLowerCase() !== raw.toLowerCase()) {
+    const baseEntry = CITY_LOOKUP.get(base.toLowerCase());
+    if (baseEntry) return baseEntry[locale] ?? baseEntry.en ?? raw;
+  }
+  return raw;
 }

@@ -215,7 +215,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           <MapPin className="size-4 shrink-0 text-brand" />
         )}
         {pageCity ? (
-          <span className="truncate font-semibold text-ink">{pageCity.name}</span>
+          <span className="truncate font-semibold text-ink">{localizedCity(pageCity.name, code)}</span>
         ) : !resolved ? (
           // Neutral placeholder while the place resolves — never the SF default.
           <span className="h-3.5 w-28 animate-pulse rounded bg-white/10" aria-hidden="true" />

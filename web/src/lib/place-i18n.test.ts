@@ -79,6 +79,23 @@ describe("city exonyms localize per language", () => {
     }
   });
 
+  it("localizes the FULL canonical name by stripping a locative qualifier", () => {
+    // The compare picker resolved "Frankfurt am Main" but showed it in German under a
+    // French UI — the exonym table keys "Frankfurt", so the long form missed. Now it
+    // strips the qualifier and localizes the base.
+    expect(localizedCity("Frankfurt am Main", "fr")).toBe("Francfort");
+    expect(localizedCity("Frankfurt am Main", "es")).toBe("Fráncfort");
+    expect(localizedCity("Frankfurt am Main", "de")).toBe("Frankfurt");
+    expect(localizedCity("Frankfurt (Oder)", "fr")).toBe("Francfort");
+  });
+
+  it("leaves a full name unchanged when its base has no exonym", () => {
+    // Marburg an der Lahn / Marburg have no exonym → returned verbatim in every language.
+    for (const lang of LANGS) {
+      expect(localizedCity("Marburg an der Lahn", lang), `Marburg an der Lahn in ${lang}`).toBe("Marburg an der Lahn");
+    }
+  });
+
   it("unknown / empty input is returned unchanged", () => {
     expect(localizedCity("Nowhereville", "fr")).toBe("Nowhereville");
     expect(localizedCity("", "fr")).toBe("");
