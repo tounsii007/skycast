@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, countryName, cityPath, citySlug } from "@/lib/seo/locations";
+import { resolveCityLoose, countryName, cityPath, citySlug, topCityParams } from "@/lib/seo/locations";
 import { seoRobots } from "@/lib/seo/robots";
 import { getHistoryDirect } from "@/lib/forecast-server";
 import { historyTrends } from "@/lib/history";
@@ -22,6 +22,10 @@ interface Props {
 const round = (n: number) => Math.round(n);
 const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "short", timeZone: "UTC" });
 const fmtDay = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { weekday: "narrow", timeZone: "UTC" });
+
+export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
+  return topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

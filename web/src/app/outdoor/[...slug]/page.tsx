@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
+import { resolveCityLoose, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
 import { seoRobots } from "@/lib/seo/robots";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { ACTIVITIES, ACTIVITY_META, activityScore, activityBand } from "@/lib/seo/activity-score";
@@ -23,6 +23,10 @@ const BAND_LABEL: Record<string, string> = { excellent: "Excellent", good: "Good
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
 // Daily cloud proxy from the WMO code (the daily payload carries no cloud-cover).
 const cloudFromCode = (c: number) => (c <= 1 ? 10 : c === 2 ? 45 : c === 3 ? 85 : c < 48 ? 92 : c < 60 ? 70 : 85);
+
+export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
+  return topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

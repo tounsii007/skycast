@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, countryName, cityPath } from "@/lib/seo/locations";
+import { resolveCityLoose, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
 import { seoRobots } from "@/lib/seo/robots";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -11,6 +11,10 @@ export const revalidate = 1800;
 
 interface Props {
   params: Promise<{ slug: string[] }>;
+}
+
+export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
+  return topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
