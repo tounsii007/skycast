@@ -5,10 +5,11 @@
 // AND a precomputed live min/max temp keyed by "lat,lon". It localizes the city name to the
 // app language and animates the cards in. A search box filters to cities IN THIS COUNTRY
 // ONLY (keyless geocoder + countryCode filter) so any town in the country is reachable.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Loader2, Search } from "lucide-react";
+import { ArrowDownAZ, Loader2, Search, Thermometer } from "lucide-react";
+import { sortCities, type CitySortMode } from "@/lib/sort-cities";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { fmtTemp } from "@/lib/units";
@@ -45,6 +46,13 @@ export function CountryCities({
   const searching = q.trim().length >= 2;
   const cc = (countryCode || "").toUpperCase();
   const inputRef = useRef<HTMLInputElement>(null);
+  // null = the server's population order (most relevant first); A–Z or warmest are
+  // opt-in. Pure client re-sort over the already-loaded list — instant, no fetch.
+  const [sortMode, setSortMode] = useState<CitySortMode | null>(null);
+  const sorted = useMemo(
+    () => (sortMode ? sortCities(cities, temps, sortMode, (c) => localizedCity(c.name, code)) : cities),
+    [cities, temps, sortMode, code],
+  );
 
   // Debounced keyless geocode, filtered to THIS country only.
   useEffect(() => {
@@ -106,8 +114,30 @@ export function CountryCities({
           <p className="px-1 py-6 text-center text-xs text-ink-dim">{t("search.emptyHint")}</p>
         ) : null
       ) : (
-        <div className={gridCls}>
-          {cities.map((c, i) => {
+        <>
+          <div className="flex flex-wrap items-center justify-end gap-1.5 text-xs">
+            <span className="text-ink-dim">{t("sort.by")}</span>
+            <button
+              type="button"
+              onClick={() => setSortMode((m) => (m === "name" ? null : "name"))}
+              aria-pressed={sortMode === "name"}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium transition ${sortMode === "name" ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "text-ink-dim hover:bg-white/5 hover:text-ink"}`}
+            >
+              <ArrowDownAZ className="size-3.5" aria-hidden="true" />
+              A–Z
+            </button>
+            <button
+              type="button"
+              onClick={() => setSortMode((m) => (m === "temp" ? null : "temp"))}
+              aria-pressed={sortMode === "temp"}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium transition ${sortMode === "temp" ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "text-ink-dim hover:bg-white/5 hover:text-ink"}`}
+            >
+              <Thermometer className="size-3.5" aria-hidden="true" />
+              {t("sort.warm")}
+            </button>
+          </div>
+          <div className={gridCls}>
+            {sorted.map((c, i) => {
             const temp = temps?.[`${c.lat},${c.lon}`];
             return (
               <motion.div key={c.path} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i < 20 ? i * 0.012 : 0, duration: 0.25 }}>
@@ -124,7 +154,8 @@ export function CountryCities({
               </motion.div>
             );
           })}
-        </div>
+          </div>
+        </>
       )}
     </div>
   );
