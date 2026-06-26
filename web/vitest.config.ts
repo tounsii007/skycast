@@ -71,6 +71,11 @@ export default defineConfig({
   // JSX runtime by default — the old `esbuild: { jsx: "automatic" }` option is
   // now a no-op and emits a warning, so it has been removed.
   resolve: {
-    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      // Next.js resolves `server-only` via a built-in bundler alias; vitest (plain Node)
+      // can't, so stub it to a no-op — server-only-guarded modules stay unit-testable.
+      "server-only": fileURLToPath(new URL("./src/test/server-only-stub.ts", import.meta.url)),
+    },
   },
 });
