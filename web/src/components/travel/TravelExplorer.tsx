@@ -38,6 +38,17 @@ import { Tip } from "@/components/ui/chart-tooltip";
 import { CardEdge, useSpotlight } from "@/components/ui/CardEdge";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import { RankBadge } from "@/components/ui/RankBadge";
+
+// Localized "Rank" word for the rank-badge aria-label. The Travel grid is NOT an
+// <ol>, so the leaderboard position needs an explicit accessible name; a local
+// 30-locale table avoids a new app-i18n key for a single screen-reader word.
+const RANK_WORD: Record<string, string> = {
+  en: "Rank", de: "Rang", fr: "Rang", es: "Puesto", it: "Posizione", pt: "Posição",
+  nl: "Rang", pl: "Pozycja", ru: "Место", uk: "Місце", ro: "Locul", el: "Θέση",
+  cs: "Pořadí", sk: "Poradie", hu: "Helyezés", sv: "Placering", da: "Placering",
+  fi: "Sija", nb: "Plassering", bg: "Място", hr: "Mjesto", sl: "Mesto", lt: "Vieta",
+  lv: "Vieta", et: "Koht", ca: "Posició", is: "Sæti", tr: "Sıra", ar: "المرتبة", fa: "رتبه",
+};
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
@@ -578,7 +589,7 @@ export function TravelExplorer() {
                     {/* Explicit rank in the live ranking (1 = best for this tab's
                         criterion) — the leaderboard position, paired with the
                         Top-pick badge on #1. Tinted by the card's score colour. */}
-                    <RankBadge rank={rank} className="mt-0.5" />
+                    <RankBadge rank={rank} className="mt-0.5" label={`${RANK_WORD[code] ?? RANK_WORD.en} ${rank}`} />
                     <Flag code={r.dest.countryCode} className="mt-0.5 shrink-0 text-2xl" />
                     <div className="min-w-0 flex-1">
                       {/* Full city name — wraps instead of truncating so even long

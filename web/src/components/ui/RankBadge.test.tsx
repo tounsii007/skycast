@@ -40,4 +40,20 @@ describe("RankBadge", () => {
     const { getByText } = render(<RankBadge rank={5} size="sm" />);
     expect(getByText("5").className).toContain("size-5");
   });
+
+  it("is decorative (aria-hidden, no role) without a label — for ranks inside an <ol>", () => {
+    const { getByText } = render(<RankBadge rank={2} />);
+    const el = getByText("2");
+    expect(el.getAttribute("aria-hidden")).toBe("true");
+    expect(el.getAttribute("role")).toBeNull();
+    expect(el.getAttribute("aria-label")).toBeNull();
+  });
+
+  it("exposes role=img + the label to AT when a label is given — for non-list grids", () => {
+    const { getByText } = render(<RankBadge rank={1} label="Rang 1" />);
+    const el = getByText("1");
+    expect(el.getAttribute("role")).toBe("img");
+    expect(el.getAttribute("aria-label")).toBe("Rang 1");
+    expect(el.getAttribute("aria-hidden")).toBeNull();
+  });
 });

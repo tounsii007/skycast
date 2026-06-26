@@ -13,28 +13,34 @@ export function RankBadge({
   rank,
   size = "md",
   className = "",
+  label,
 }: {
   rank: number;
   /** md = spacious card grids (Travel); sm = compact ranking rows. */
   size?: "sm" | "md";
   className?: string;
+  /** When the badge carries meaning NOT already conveyed by an enclosing <ol>
+   *  (e.g. the Travel card grid), pass a localized label ("Rang 3") so it reads as
+   *  an image to assistive tech. Inside an <ol> leave it unset → decorative. */
+  label?: string;
 }) {
   const medal = rankMedal(rank);
   const dim = size === "sm" ? "size-5 text-[10px]" : "size-6 text-[11px]";
   const base = `grid shrink-0 place-items-center rounded-full font-bold tabular-nums ${dim} ${className}`;
+  const a11y = label ? ({ role: "img", "aria-label": label } as const) : ({ "aria-hidden": true } as const);
   if (medal) {
     return (
       <span
         className={base}
         style={{ background: `${medal}26`, color: medal, boxShadow: `inset 0 0 0 1.5px ${medal}73, 0 2px 12px -3px ${medal}80` }}
-        aria-hidden="true"
+        {...a11y}
       >
         {rank}
       </span>
     );
   }
   return (
-    <span className={`${base} bg-white/[0.06] text-ink-dim ring-1 ring-white/10`} aria-hidden="true">
+    <span className={`${base} bg-white/[0.06] text-ink-dim ring-1 ring-white/10`} {...a11y}>
       {rank}
     </span>
   );

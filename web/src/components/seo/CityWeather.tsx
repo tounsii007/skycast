@@ -488,7 +488,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />
       </div>
 
-      <section className="rounded-3xl glass p-5">
+      <section className="rounded-3xl glass p-5" aria-label={t.moreFor(city.name)}>
         <h2 className="text-sm font-semibold text-ink">{t.moreFor(city.name)}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.airQuality}</Link>
