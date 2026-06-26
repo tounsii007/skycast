@@ -1,15 +1,19 @@
 import type { WeatherAlert } from "./alerts";
 import type { GeoPlace } from "./types";
+import { localizeWarning } from "./warn-i18n";
 
 /**
  * CLIENT-SIDE: ask our own same-origin `/api/warnings` route for OFFICIAL
  * government severe-weather warnings (NWS for the US, Meteoalarm for Europe),
  * resolved server-side to avoid the feeds' missing CORS headers. The place's
  * city/region name is sent so EU warnings can be matched to the user's area.
+ * The upstream feeds are English-only, so each warning is localized into `lang`
+ * here (title from its classified kind + severity level, detail = the area).
  * Returns the app's WeatherAlert shape (with a `source` tag) or [].
  */
 export async function fetchOfficialWarnings(
   place: GeoPlace,
+  lang: string,
   signal?: AbortSignal,
 ): Promise<WeatherAlert[]> {
   if (!place.countryCode) return [];
@@ -24,7 +28,8 @@ export async function fetchOfficialWarnings(
     const res = await fetch(`/api/warnings?${q.toString()}`, { signal });
     if (!res.ok) return [];
     const j = (await res.json()) as { warnings?: WeatherAlert[] };
-    return Array.isArray(j.warnings) ? j.warnings : [];
+    if (!Array.isArray(j.warnings)) return [];
+    return j.warnings.map((w) => ({ ...w, ...localizeWarning(w, lang) }));
   } catch {
     return [];
   }

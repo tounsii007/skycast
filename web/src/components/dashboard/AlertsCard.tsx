@@ -25,12 +25,12 @@ export function AlertsCard() {
   const [official, setOfficial] = useState<WeatherAlert[]>([]);
   useEffect(() => {
     const ctrl = new AbortController();
-    fetchOfficialWarnings(place, ctrl.signal)
+    fetchOfficialWarnings(place, code, ctrl.signal)
       .then(setOfficial)
       .catch(() => setOfficial([]));
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [place.id]);
+  }, [place.id, code]);
 
   // Screen-reader announcement for the severe-weather region. We must notify SR
   // users when an official warning appears or escalates — but NOT re-announce on

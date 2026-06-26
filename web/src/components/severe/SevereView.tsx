@@ -77,18 +77,18 @@ function fmtWind(kmh: number, units: UnitSystem, tag: string): string {
 
 export function SevereView() {
   const { place, units } = useLocation();
-  const { t, tag } = useLocale();
+  const { t, tag, code } = useLocale();
   const { data: sv, loading, error, retry, staleTs } = useSevere(place.latitude, place.longitude);
 
   // Official government warnings (NWS / Meteoalarm) — best-effort, never blocks.
   const [warnings, setWarnings] = useState<WeatherAlert[]>([]);
   useEffect(() => {
     const ctrl = new AbortController();
-    fetchOfficialWarnings(place, ctrl.signal)
+    fetchOfficialWarnings(place, code, ctrl.signal)
       .then((w) => { if (!ctrl.signal.aborted) setWarnings(w); })
       .catch(() => { if (!ctrl.signal.aborted) setWarnings([]); });
     return () => ctrl.abort();
-  }, [place]);
+  }, [place, code]);
 
   if (loading) {
     return (

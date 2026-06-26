@@ -21,6 +21,8 @@ function upstreamSignal(signal?: AbortSignal): AbortSignal {
   return signal ? anySignal([signal, timeout]) : timeout;
 }
 
+import { classifyWarnKind, type WarnKind } from "@/lib/warn-i18n";
+
 type Severity = "advisory" | "watch" | "warning";
 interface Warn {
   id: string;
@@ -29,6 +31,10 @@ interface Warn {
   title: string;
   detail: string;
   source: string;
+  // Classified awareness type + proper-noun area, so the CLIENT can render a
+  // localized "<kind> · <level>" title (the upstream feeds are English-only).
+  kind: WarnKind;
+  area: string;
 }
 
 // countryCode → Meteoalarm feed slug (English country name); EUMETNET members.
@@ -149,6 +155,8 @@ async function meteoalarm(
       title: title.replace(/\s+issued for[\s\S]*$/i, "").trim() || event,
       detail: `${area} — ${event}`,
       source: "Meteoalarm",
+      kind: classifyWarnKind(`${event} ${title}`),
+      area,
     });
   }
   return out.sort((a, b) => SEV_RANK[b.severity] - SEV_RANK[a.severity]).slice(0, 6);
@@ -171,6 +179,8 @@ async function nws(lat: number, lon: number, signal?: AbortSignal): Promise<Warn
       title: p.event ?? "Weather alert",
       detail: (p.headline ?? p.areaDesc ?? "").slice(0, 180),
       source: "NWS",
+      kind: classifyWarnKind(`${p.event ?? ""} ${p.headline ?? ""}`),
+      area: p.areaDesc ?? "",
     });
     if (out.length >= 6) break;
   }

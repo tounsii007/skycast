@@ -3,6 +3,7 @@ import { toSpeed, toTemp } from "./units";
 import { weatherKind } from "./weather-codes";
 import { EXTRA } from "./i18n-extra";
 import { ACCENTS } from "./colors";
+import type { WarnKind } from "./warn-i18n";
 
 export type Severity = "advisory" | "watch" | "warning";
 
@@ -14,6 +15,10 @@ export interface WeatherAlert {
   detail: string;
   /** Official-source tag (e.g. "Meteoalarm", "NWS"); absent for derived advisories. */
   source?: string;
+  /** Classified awareness type (official warnings) so the title can be localized. */
+  kind?: WarnKind;
+  /** Proper-noun area the warning covers (kept verbatim, used as the localized detail). */
+  area?: string;
 }
 
 const SEV_RANK: Record<Severity, number> = { warning: 3, watch: 2, advisory: 1 };

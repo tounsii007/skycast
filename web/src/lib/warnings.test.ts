@@ -40,7 +40,7 @@ describe("fetchOfficialWarnings", () => {
     });
     vi.stubGlobal("fetch", f);
 
-    const res = await fetchOfficialWarnings(place());
+    const res = await fetchOfficialWarnings(place(), "en");
     expect(res).toEqual([alert]);
     expect(url.startsWith("/api/warnings?")).toBe(true);
     const q = new URLSearchParams(url.split("?")[1]);
@@ -51,10 +51,30 @@ describe("fetchOfficialWarnings", () => {
     expect(q.get("admin1")).toBe("Hesse");
   });
 
+  it("localizes a classified warning into the active language (title from kind+level, detail=area)", async () => {
+    const raw: WeatherAlert = {
+      id: "h1", severity: "warning", icon: "🥵",
+      title: "Red High-temperature Warning", detail: "Kreis Marburg-Biedenkopf — extreme heat",
+      source: "Meteoalarm", kind: "heat", area: "Kreis Marburg-Biedenkopf",
+    };
+    vi.stubGlobal("fetch", vi.fn(async () => okJson({ warnings: [raw] })));
+    const [de] = await fetchOfficialWarnings(place(), "de");
+    expect(de.title).toBe("Hitze · Rot"); // warning → red level
+    expect(de.detail).toBe("Kreis Marburg-Biedenkopf"); // proper-noun area, verbatim
+    expect(de.severity).toBe("warning"); // other fields preserved
+  });
+
+  it("falls back to the upstream English text when the kind is unknown", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => okJson({ warnings: [alert] })));
+    const [en] = await fetchOfficialWarnings(place(), "de");
+    expect(en.title).toBe("Red Warning"); // no kind → unchanged
+    expect(en.detail).toBe("Severe Thunderstorm");
+  });
+
   it("returns [] immediately (no fetch) when the place has no country code", async () => {
     const f = vi.fn();
     vi.stubGlobal("fetch", f);
-    expect(await fetchOfficialWarnings(place({ countryCode: "" }))).toEqual([]);
+    expect(await fetchOfficialWarnings(place({ countryCode: "" }), "en")).toEqual([]);
     expect(f).not.toHaveBeenCalled();
   });
 
@@ -67,7 +87,7 @@ describe("fetchOfficialWarnings", () => {
         return okJson({ warnings: [] });
       }),
     );
-    await fetchOfficialWarnings(place({ name: undefined as unknown as string, admin1: undefined }));
+    await fetchOfficialWarnings(place({ name: undefined as unknown as string, admin1: undefined }), "en");
     const q = new URLSearchParams(url.split("?")[1]);
     expect(q.get("name")).toBe("");
     expect(q.get("admin1")).toBe("");
@@ -75,29 +95,29 @@ describe("fetchOfficialWarnings", () => {
 
   it("returns [] on a non-ok response", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => ({ ok: false, json: async () => ({}) })));
-    expect(await fetchOfficialWarnings(place())).toEqual([]);
+    expect(await fetchOfficialWarnings(place(), "en")).toEqual([]);
   });
 
   it("returns [] when the payload shape is unexpected (warnings not an array)", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => okJson({ warnings: "boom" })));
-    expect(await fetchOfficialWarnings(place())).toEqual([]);
+    expect(await fetchOfficialWarnings(place(), "en")).toEqual([]);
   });
 
   it("returns [] when warnings is absent from the payload", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => okJson({})));
-    expect(await fetchOfficialWarnings(place())).toEqual([]);
+    expect(await fetchOfficialWarnings(place(), "en")).toEqual([]);
   });
 
   it("swallows fetch rejections and returns []", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new Error("offline"))));
-    expect(await fetchOfficialWarnings(place())).toEqual([]);
+    expect(await fetchOfficialWarnings(place(), "en")).toEqual([]);
   });
 
   it("forwards the AbortSignal to fetch", async () => {
     const f = vi.fn(async (_url: string, _init?: RequestInit) => okJson({ warnings: [] }));
     vi.stubGlobal("fetch", f);
     const ctrl = new AbortController();
-    await fetchOfficialWarnings(place(), ctrl.signal);
+    await fetchOfficialWarnings(place(), "en", ctrl.signal);
     expect(f.mock.calls[0][1]).toMatchObject({ signal: ctrl.signal });
   });
 });
