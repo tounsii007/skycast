@@ -433,6 +433,23 @@ describe("POST /api/copilot (abuse gates)", () => {
     expect(await res.json()).toEqual({ error: "payload_too_large" });
   });
 
+  it("rejects an oversized STREAMED body that omits content-length (413, CWE-770)", async () => {
+    stubOkAnthropic();
+    const { POST } = await import("./route");
+    const big = JSON.stringify(reqBody("x".repeat(40 * 1024), "en"));
+    const body = new ReadableStream<Uint8Array>({
+      start(c) {
+        c.enqueue(new TextEncoder().encode(big));
+        c.close();
+      },
+    });
+    // Stream body → no content-length, so only the streamed byte-cap can catch it.
+    const init = { method: "POST", headers: { "content-type": "application/json" }, body, duplex: "half" } as unknown as RequestInit;
+    const res = await POST(new Request("http://test/api/copilot", init));
+    expect(res.status).toBe(413);
+    expect(await res.json()).toEqual({ error: "payload_too_large" });
+  });
+
   it("rejects an over-long question (400)", async () => {
     stubOkAnthropic();
     const { POST } = await import("./route");

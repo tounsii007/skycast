@@ -129,6 +129,49 @@ const MAX_BODY_BYTES = 32 * 1024; // 32KB request body.
 const MAX_QUESTION_CHARS = 2000; // trimmed question length.
 const MAX_TURN_CHARS = 4000; // per prior-turn text, truncated.
 
+/**
+ * Read the request body as text, ABORTING once it exceeds `maxBytes` (CWE-770/1284).
+ * The up-front content-length check is a fast reject for honest clients, but that
+ * header is client-controlled — a missing/forged length (e.g. chunked) makes
+ * `Number(null) === 0` slip past it, after which `request.json()` would read an
+ * unbounded body. Streaming with a running byte cap closes that gap and bounds memory
+ * to ~one chunk over the limit. Returns null when the cap is exceeded. Exported for tests.
+ */
+export async function readBodyCapped(req: Request, maxBytes: number): Promise<string | null> {
+  const stream = req.body;
+  if (!stream) {
+    // No readable stream (some runtimes/tests) — read fully, then guard by byte size.
+    const t = await req.text();
+    return new TextEncoder().encode(t).byteLength > maxBytes ? null : t;
+  }
+  const reader = stream.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        try {
+          await reader.cancel();
+        } catch {}
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    try {
+      reader.releaseLock();
+    } catch {}
+  }
+  const dec = new TextDecoder();
+  let out = "";
+  for (const c of chunks) out += dec.decode(c, { stream: true });
+  return out + dec.decode();
+}
+
 // Exported only so tests can reset the per-instance limiter state between cases
 // (module state would otherwise leak across the suite). Not part of the route.
 export function __resetRateLimitForTests(): void {
@@ -269,9 +312,11 @@ export async function POST(request: Request): Promise<Response> {
     return jsonError("payload_too_large", 413);
   }
 
+  const raw = await readBodyCapped(request, MAX_BODY_BYTES);
+  if (raw === null) return jsonError("payload_too_large", 413);
   let body: ReqBody;
   try {
-    body = (await request.json()) as ReqBody;
+    body = JSON.parse(raw) as ReqBody;
   } catch {
     return new Response("bad_request", { status: 400 });
   }
