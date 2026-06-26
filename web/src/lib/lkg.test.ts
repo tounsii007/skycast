@@ -41,6 +41,23 @@ describe("lkg (last-known-good store)", () => {
     expect(lkgGet("absent")).toBeNull();
   });
 
+  it("round-trips a nested Outlook-style bundle (per-layer field matrices + shape)", () => {
+    const bundle = {
+      shape: { frame: { minLat: 0, maxLat: 1, minLon: 0, maxLon: 1 } },
+      grid: [{ temperature: 20 }],
+      gridSize: 4,
+      dayFields: { temp: [[1, 2], [3, 4]], precip: [[0]], clouds: [[]], wind: [[5]] },
+      cityVals: { temp: [[10]], precip: [[]], clouds: [[]], wind: [[]] },
+      cityField: [[{ temperature: 21, weatherCode: 1, isDay: true }]],
+      outlook: [{ date: "2026-06-26", tempMin: 10, tempMax: 20 }],
+    };
+    lkgSet("outlook:DE", bundle);
+    const got = lkgGet<typeof bundle>("outlook:DE");
+    expect(got?.data.dayFields.temp).toEqual([[1, 2], [3, 4]]);
+    expect(got?.data.outlook[0].tempMax).toBe(20);
+    expect(got?.data.shape?.frame.maxLon).toBe(1);
+  });
+
   it("returns null once the entry is older than the 24h TTL", () => {
     localStorage.setItem("skycast.lkg:old", JSON.stringify({ data: { x: 1 }, ts: Date.now() - 25 * 60 * 60 * 1000 }));
     expect(lkgGet("old")).toBeNull();

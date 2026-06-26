@@ -29,6 +29,21 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { CardEdge } from "@/components/ui/CardEdge";
+import { StaleBadge } from "@/components/ui/StaleBadge";
+import { lkgGet, lkgSet } from "@/lib/lkg";
+
+// The full derived panel payload — cached as last-known-good so a rate-limited
+// upstream serves the previous country snapshot (flagged stale) instead of blanking.
+interface OutlookBundle {
+  shape: CountryShape | null;
+  cities: City[];
+  grid: GridPoint[];
+  gridSize: number;
+  dayFields: Record<OutlookLayer, number[][]>;
+  cityVals: Record<OutlookLayer, number[][]>;
+  cityField: PointNow[][];
+  outlook: OutlookDay[];
+}
 
 const CC_KEY = "skycast.outlookCountry";
 
@@ -131,6 +146,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   // selectedDay is derived from the route (see above), not local state.
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false); // real upstream failure (≠ no-silhouette)
+  const [staleTs, setStaleTs] = useState<number | null>(null); // serving cached snapshot
   const [retryNonce, setRetryNonce] = useState(0); // bump → re-run the data effect
   const reqRef = useRef(0);
 
@@ -144,6 +160,18 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
     setDayFields(emptyFields);
     setCityField([]);
     setCityVals(emptyFields);
+    const memKey = `outlook:${cc}`;
+    // Apply a (fresh or cached/stale) bundle to the panel state.
+    const applyBundle = (b: OutlookBundle) => {
+      setShape(b.shape);
+      setCities(b.cities);
+      setGrid(b.grid);
+      setGridSize(b.gridSize);
+      setDayFields(b.dayFields);
+      setCityVals(b.cityVals);
+      setCityField(b.cityField);
+      setOutlook(b.outlook);
+    };
     (async () => {
       try {
         const sh = await resolveCountry(cc, localizedCountry(cc, "en", cc));
@@ -153,6 +181,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
           // Genuine "this country has no 110m silhouette" — not an error.
           setCities([]);
           setOutlook([]);
+          setStaleTs(null);
           return;
         }
         const span = Math.max(sh.frame.maxLat - sh.frame.minLat, sh.frame.maxLon - sh.frame.minLon);
@@ -204,12 +233,13 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
         const gLen = g.length;
         const fieldFor = (pick: (dp: (typeof gridDaily)[number][number] | undefined, gp: GridPoint | undefined) => number): number[][] =>
           [0, 1, 2].map((d) => Array.from({ length: gLen }, (_, k) => pick(gridDaily[k]?.[d], g[k])));
-        setDayFields({
+        const dayFieldsVal: Record<OutlookLayer, number[][]> = {
           temp: fieldFor((dp, gp) => dp?.tempMax ?? gp?.temperature ?? 0),
           precip: fieldFor((dp) => dp?.precipProb ?? 0),
           clouds: fieldFor((dp, gp) => (dp ? cloudFromCode(dp.weatherCode) : (gp?.cloudCover ?? 0))),
           wind: fieldFor((dp, gp) => dp?.windMax ?? gp?.windSpeed ?? 0),
-        });
+        };
+        setDayFields(dayFieldsVal);
 
         // Three per-pill condition fields (afternoon → isDay true). Fall back to
         // the live current reading where the daily endpoint has no value.
@@ -226,12 +256,13 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
         // % on precip/clouds, ° on temp (index-aligned with iconCities).
         const cityValFor = (pick: (dp: DailyPoint | undefined, i: number) => number): number[][] =>
           [0, 1, 2].map((d) => iconCities.map((_, i) => pick(cityDaily[i]?.[d], i)));
-        setCityVals({
+        const cityValsVal: Record<OutlookLayer, number[][]> = {
           temp: cityValFor((dp, i) => dp?.tempMax ?? now[i]?.temperature ?? 0),
           precip: cityValFor((dp) => dp?.precipProb ?? 0),
           clouds: cityValFor((dp, i) => cloudFromCode(dp?.weatherCode ?? now[i]?.weatherCode ?? 0)),
           wind: cityValFor((dp) => dp?.windMax ?? 0),
-        });
+        };
+        setCityVals(cityValsVal);
         setCityField(pillField);
 
         // National outlook: min of mins, max of maxes, most-severe code per day.
@@ -262,10 +293,22 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
           }
         }
         setOutlook(agg);
+        // Cache the full derived snapshot so a later rate-limit serves it stale.
+        lkgSet(memKey, { shape: sh, cities: iconCities, grid: g, gridSize: n, dayFields: dayFieldsVal, cityVals: cityValsVal, cityField: pillField, outlook: agg });
+        setStaleTs(null);
       } catch {
-        // Superseded/aborted runs stay silent; a real upstream failure
-        // (429/network, after the fetch-layer backoff) shows a retry affordance.
-        if (reqRef.current === reqId && !ctrl.signal.aborted) setError(true);
+        // Superseded/aborted runs stay silent. A real upstream failure (429/network,
+        // after the fetch-layer backoff) serves the last good country snapshot
+        // (flagged stale) when we have one, else a retry affordance.
+        if (reqRef.current === reqId && !ctrl.signal.aborted) {
+          const cached = lkgGet<OutlookBundle>(memKey);
+          if (cached) {
+            applyBundle(cached.data);
+            setStaleTs(cached.ts);
+          } else {
+            setError(true);
+          }
+        }
       } finally {
         if (reqRef.current === reqId) setLoading(false);
       }
@@ -284,6 +327,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
               overlay card in the map's corner) — off the canvas frees it for more
               city labels, and no extra row is added. */}
           <OutlookSummary day={outlook[selectedDay] ?? null} units={units} />
+          {staleTs != null && <StaleBadge ts={staleTs} />}
         </div>
         <div className="flex flex-wrap items-center gap-3">
           {/* Field-layer switcher: paint the map with the selected day's
