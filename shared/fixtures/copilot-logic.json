@@ -1,0 +1,42 @@
+{
+  "_comment": "Cross-engine LOGIC drift guard. Both the web (vitest) and mobile (flutter) copilot engines are asserted against these expected outputs, so their ALGORITHMS — outdoor scoring, the per-weather activity set, clothing thresholds, AQI banding — can't silently diverge the way they did before (the shared/i18n drift gate only locks DATA, not logic). Inputs are current-weather fields; expectations are language-independent: numeric scores, ordered emoji icons, and English AQI band labels. If you intentionally change a formula, update this file in the same commit and both engines stay locked.",
+  "scoreCases": [
+    { "name": "calm clear mild", "weatherCode": 0, "apparentTemperature": 20, "windSpeed": 20, "uvIndex": 3, "score": 100 },
+    { "name": "breeze -12", "weatherCode": 0, "apparentTemperature": 20, "windSpeed": 35, "uvIndex": 3, "score": 88 },
+    { "name": "strong wind -30", "weatherCode": 0, "apparentTemperature": 20, "windSpeed": 50, "uvIndex": 3, "score": 70 },
+    { "name": "gale -45", "weatherCode": 0, "apparentTemperature": 20, "windSpeed": 70, "uvIndex": 3, "score": 55 },
+    { "name": "storm wind -60", "weatherCode": 0, "apparentTemperature": 20, "windSpeed": 100, "uvIndex": 3, "score": 40 },
+    { "name": "thunder", "weatherCode": 95, "apparentTemperature": 18, "windSpeed": 10, "uvIndex": 3, "score": 30 },
+    { "name": "hot + high UV", "weatherCode": 0, "apparentTemperature": 36, "windSpeed": 10, "uvIndex": 10, "score": 53 }
+  ],
+  "activityCases": [
+    { "name": "thunder", "weatherCode": 95, "apparentTemperature": 18, "windSpeed": 10, "uvIndex": 3, "icons": ["🏛️", "☕", "🎬"] },
+    { "name": "rain", "weatherCode": 61, "apparentTemperature": 14, "windSpeed": 10, "uvIndex": 2, "icons": ["🖼️", "🛍️", "🍳"] },
+    { "name": "drizzle", "weatherCode": 51, "apparentTemperature": 12, "windSpeed": 10, "uvIndex": 2, "icons": ["☂️", "☕", "📚"] },
+    { "name": "snow cold", "weatherCode": 71, "apparentTemperature": -5, "windSpeed": 10, "uvIndex": 1, "icons": ["⛷️", "☃️", "🍫"] },
+    { "name": "snow mild", "weatherCode": 71, "apparentTemperature": 0, "windSpeed": 10, "uvIndex": 1, "icons": ["🥾", "📸", "☕"] },
+    { "name": "fog", "weatherCode": 45, "apparentTemperature": 10, "windSpeed": 10, "uvIndex": 2, "icons": ["🚶", "📷", "🧘"] },
+    { "name": "windy", "weatherCode": 0, "apparentTemperature": 18, "windSpeed": 60, "uvIndex": 3, "icons": ["🪁", "🏛️", "🧗"] },
+    { "name": "hot low UV", "weatherCode": 0, "apparentTemperature": 32, "windSpeed": 10, "uvIndex": 5, "icons": ["🏊", "🌳", "🍦"] },
+    { "name": "hot high UV", "weatherCode": 0, "apparentTemperature": 32, "windSpeed": 10, "uvIndex": 9, "icons": ["🏊", "🌳", "🌅"] },
+    { "name": "freezing clear", "weatherCode": 0, "apparentTemperature": -3, "windSpeed": 10, "uvIndex": 1, "icons": ["⛸️", "🥾", "☕"] },
+    { "name": "cool", "weatherCode": 0, "apparentTemperature": 5, "windSpeed": 10, "uvIndex": 2, "icons": ["🥾", "🚴", "📷"] },
+    { "name": "cloudy", "weatherCode": 3, "apparentTemperature": 20, "windSpeed": 10, "uvIndex": 3, "icons": ["🚶", "🚴", "🏃"] },
+    { "name": "mild default", "weatherCode": 0, "apparentTemperature": 20, "windSpeed": 10, "uvIndex": 3, "icons": ["🏃", "🥾", "🧺"] }
+  ],
+  "clothingCases": [
+    { "name": "freezing", "weatherCode": 0, "apparentTemperature": -2, "icon": "🧥" },
+    { "name": "light", "weatherCode": 0, "apparentTemperature": 12, "icon": "🧶" },
+    { "name": "mild", "weatherCode": 0, "apparentTemperature": 20, "icon": "👕" },
+    { "name": "breathable", "weatherCode": 0, "apparentTemperature": 27, "icon": "🩳" },
+    { "name": "hot", "weatherCode": 0, "apparentTemperature": 33, "icon": "🥵" }
+  ],
+  "aqiCases": [
+    { "aqi": 25, "labelEn": "good" },
+    { "aqi": 75, "labelEn": "moderate" },
+    { "aqi": 125, "labelEn": "unhealthy (sens.)" },
+    { "aqi": 175, "labelEn": "unhealthy" },
+    { "aqi": 250, "labelEn": "very unhealthy" },
+    { "aqi": 400, "labelEn": "hazardous" }
+  ]
+}

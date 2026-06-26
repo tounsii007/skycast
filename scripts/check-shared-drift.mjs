@@ -46,8 +46,22 @@ ok =
     env: { ...process.env, SKYCAST_SHARED: SHARED },
   }) && ok;
 
+// 4. Logic-parity guards: both copilot engines must agree with the shared
+//    behavioural fixture (shared/fixtures/copilot-logic.json). The i18n guards
+//    above lock DATA; these lock the ALGORITHMS (scoring, activity set, AQI
+//    banding) so they can't silently diverge the way they did before.
+ok =
+  step("mobile logic-parity guard", "flutter", ["test", "test/copilot_logic_parity_test.dart"], {
+    cwd: MOBILE,
+  }) && ok;
+ok =
+  step("web logic-parity guard", "npx", ["vitest", "run", "src/test/copilot-logic-parity.test.ts"], {
+    cwd: WEB,
+    env: { ...process.env, SKYCAST_SHARED: SHARED },
+  }) && ok;
+
 if (!ok) {
-  console.error("\n✗ shared-i18n drift: mobile and web disagree with the canonical.");
+  console.error("\n✗ shared drift: mobile and web disagree with the canonical or the logic fixture.");
   process.exit(1);
 }
-console.log("\n✓ mobile and web agree with the shared canonical.");
+console.log("\n✓ mobile and web agree with the shared canonical + logic fixture.");
