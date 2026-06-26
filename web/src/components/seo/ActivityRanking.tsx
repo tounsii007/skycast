@@ -11,7 +11,8 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
-import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RankBadge } from "@/components/ui/RankBadge";
 import { RingGauge } from "@/components/dashboard/MetricViz";
@@ -38,7 +39,7 @@ export function activityMetadata(a: Activity): Metadata {
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
@@ -70,9 +71,16 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
   const summary = best
     ? `Right now the best weather for ${lower} is in ${best.city.name} — ${best.score}/100. A live worldwide ranking of major cities by ideal ${lower} conditions, updated hourly.`
     : `A live worldwide ranking of cities by ideal ${lower} conditions.`;
+  const faqs = [
+    { q: `Where is the weather best for ${lower} right now?`, a: summary },
+    { q: `How is the ${lower} weather score calculated?`, a: `Each city is scored 0–100 from its live conditions — temperature, rain probability, wind and cloud cover — weighted for ${lower}. The ranking refreshes hourly.` },
+    { q: `Which cities are included in the ${lower} ranking?`, a: `A live worldwide ranking of major cities by ideal ${lower} conditions, updated hourly.` },
+  ];
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "/" }, { name: `Best weather for ${lower}`, url: `/${SLUG[activity]}` }]),
     itemListLd(`Best weather for ${lower}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) }))),
+    webPageLd({ path: `/${SLUG[activity]}`, name: `Best Weather for ${name}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    faqLd(faqs),
   ]);
 
   return (
@@ -184,6 +192,18 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
             <Link key={a} href={`/${SLUG[a]}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
               Best weather for {ACTIVITY_META[a].en.toLowerCase()}
             </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label="FAQ">
+        <h2 className="text-sm font-semibold text-ink">FAQ</h2>
+        <div className="mt-2 divide-y divide-white/[0.06]">
+          {faqs.map((f, i) => (
+            <details key={i} className="group py-3 first:pt-0 last:pb-0">
+              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
+            </details>
           ))}
         </div>
       </section>
