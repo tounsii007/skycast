@@ -33,3 +33,23 @@ export function lkgSet<T>(memKey: string, data: T): void {
     /* quota / serialization — last-good is best-effort */
   }
 }
+
+/**
+ * Run a fetch with stale-while-error: on success, cache + return `{data, staleTs:null}`;
+ * on failure, serve the last-known-good as `{data, staleTs:<original ts>}`; if there is
+ * no cache, re-throw so the caller can show its error state. An AbortError (superseded /
+ * unmounted request) is re-thrown verbatim and never falls back to stale data.
+ * Shared by the inline-fetch views (Outlook, Pro) so they behave like the hooks.
+ */
+export async function fetchWithLkg<T>(memKey: string, run: () => Promise<T>): Promise<{ data: T; staleTs: number | null }> {
+  try {
+    const data = await run();
+    lkgSet(memKey, data);
+    return { data, staleTs: null };
+  } catch (e) {
+    if ((e as { name?: string } | null)?.name === "AbortError") throw e;
+    const cached = lkgGet<T>(memKey);
+    if (cached) return { data: cached.data, staleTs: cached.ts };
+    throw e;
+  }
+}

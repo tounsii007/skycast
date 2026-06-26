@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { lkgGet, lkgSet } from "./lkg";
+import { lkgGet, lkgSet, fetchWithLkg } from "./lkg";
 
 // In-memory Storage stub (the default node env has no localStorage).
 function makeStorage(): Storage {
@@ -76,5 +76,40 @@ describe("lkg (last-known-good store)", () => {
       length: 0,
     } as unknown as Storage);
     expect(() => lkgSet("k", { big: "x".repeat(10) })).not.toThrow();
+  });
+});
+
+describe("fetchWithLkg (stale-while-error)", () => {
+  it("on success, caches the payload and reports fresh (staleTs null)", async () => {
+    const res = await fetchWithLkg("pro:1,2", async () => ({ marker: 7 }));
+    expect(res).toEqual({ data: { marker: 7 }, staleTs: null });
+    expect(lkgGet<{ marker: number }>("pro:1,2")?.data.marker).toBe(7);
+  });
+
+  it("on failure WITH a cached entry, serves the stale payload + its timestamp", async () => {
+    const ts = Date.now() - 60_000;
+    localStorage.setItem("skycast.lkg:pro:3,4", JSON.stringify({ data: { marker: 42 }, ts }));
+    const res = await fetchWithLkg<{ marker: number }>("pro:3,4", async () => {
+      throw new Error("429");
+    });
+    expect(res).toEqual({ data: { marker: 42 }, staleTs: ts });
+  });
+
+  it("on failure WITHOUT a cached entry, re-throws so the caller shows an error", async () => {
+    await expect(
+      fetchWithLkg("pro:5,6", async () => {
+        throw new Error("boom");
+      }),
+    ).rejects.toThrow("boom");
+  });
+
+  it("re-throws an AbortError without falling back to stale data", async () => {
+    localStorage.setItem("skycast.lkg:pro:7,8", JSON.stringify({ data: { marker: 1 }, ts: Date.now() }));
+    const abort = Object.assign(new Error("aborted"), { name: "AbortError" });
+    await expect(
+      fetchWithLkg("pro:7,8", async () => {
+        throw abort;
+      }),
+    ).rejects.toMatchObject({ name: "AbortError" });
   });
 });

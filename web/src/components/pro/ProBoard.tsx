@@ -30,6 +30,8 @@ import { BarSeries } from "@/components/ui/BarSeries";
 import { WindRose } from "@/components/ui/WindRose";
 import { CountUp } from "@/components/ui/CountUp";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { StaleBadge } from "@/components/ui/StaleBadge";
+import { fetchWithLkg } from "@/lib/lkg";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { BRAND, ACCENTS } from "@/lib/colors";
 
@@ -64,17 +66,24 @@ export function ProBoard() {
   const [data, setData] = useState<ProInsights | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [staleTs, setStaleTs] = useState<number | null>(null);
   const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
     const ctrl = new AbortController();
+    const memKey = `pro:${place.latitude.toFixed(3)},${place.longitude.toFixed(3)}`;
     setLoading(true);
     setError(false);
-    getProfessional(place.latitude, place.longitude, ctrl.signal)
-      .then((d) => setData(d))
+    // Stale-while-error: on a rate-limited / network failure, serve the last good
+    // board (flagged stale) instead of blanking; only a first-ever load with no cache
+    // shows the recoverable error card.
+    fetchWithLkg(memKey, () => getProfessional(place.latitude, place.longitude, ctrl.signal))
+      .then(({ data, staleTs }) => {
+        setStaleTs(staleTs);
+        setData(data);
+      })
       .catch((e) => {
-        // A cancelled in-flight request (place change / unmount) is not a failure.
-        if (e?.name === "AbortError") return;
+        if (e?.name === "AbortError") return; // superseded / unmounted
         setError(true);
       })
       .finally(() => setLoading(false));
@@ -129,12 +138,18 @@ export function ProBoard() {
   const ddMode = degreeDays.mode === "heating" ? t("pro.dd.modeHeating") : t("pro.dd.modeCooling");
 
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-    >
+    <>
+      {staleTs != null && (
+        <div className="mb-3 flex justify-end">
+          <StaleBadge ts={staleTs} />
+        </div>
+      )}
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      >
       {/* 48-hour temperature heatmap — a full-width "conditions ribbon" anchoring
           the board. A NEW visualization type: one colour-ramped cell per hour,
           night cells dimmed for the day/night rhythm; scrub for temp + time. */}
@@ -561,6 +576,7 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
     </motion.div>
+    </>
   );
 }
 
