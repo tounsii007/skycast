@@ -108,7 +108,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
           <CloudSun className="size-5 text-[#06122a]" strokeWidth={2.2} />
         </span>
         <span className="text-lg font-semibold tracking-tight text-ink">
-          SKY<span className="text-brand">CAST</span>
+          Weather<span className="text-brand">vio</span>
         </span>
       </Link>
 
