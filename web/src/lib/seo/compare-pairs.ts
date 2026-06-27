@@ -26,14 +26,14 @@ export const SHOWCASE_PAIRS = [
   "barcelona-vs-rome",
 ];
 
-// Size of the global city pool that gets paired exhaustively. 500 cities → C(500,2) ≈
-// 124 750 indexable comparison pages (all are major world cities with real demand),
+// Size of the global city pool that gets paired exhaustively. 700 cities → C(700,2) ≈
+// 244 650 indexable comparison pages (all are major world cities with real demand),
 // plus the within-country pairs, showcase + capital-vs-reference pairs.
-const POOL = 500;
+const POOL = 700;
 // Top cities WITHIN each country that get paired with each other — so even mid-size
 // cities get useful in-country pages ("Lyon vs Marseille"). Pairs are still bare-slug
 // and guarded for global resolvability, so only unambiguously-named cities qualify.
-const WITHIN_COUNTRY_K = 14;
+const WITHIN_COUNTRY_K = 20;
 // How deep to look per country when collecting that country's top cities (and the pool
 // for the global topBySlug map). Bounded by the topWorldCities cache prefix.
 const COUNTRY_SCAN = 6000;
@@ -44,6 +44,7 @@ const REFERENCE_SLUGS = [
   "london", "paris", "new-york-city", "tokyo", "dubai", "singapore", "los-angeles",
   "hong-kong", "sydney", "rome", "barcelona", "berlin", "madrid", "istanbul", "bangkok", "amsterdam",
   "moscow", "toronto", "chicago", "miami", "mumbai", "cairo", "shanghai", "sao-paulo",
+  "delhi", "beijing", "seoul", "mexico-city", "jakarta", "lagos", "vienna", "munich",
 ];
 
 let pairsCache: string[] | null = null;
