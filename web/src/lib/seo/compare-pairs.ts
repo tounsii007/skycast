@@ -26,10 +26,10 @@ export const SHOWCASE_PAIRS = [
   "barcelona-vs-rome",
 ];
 
-// Size of the global city pool that gets paired exhaustively. 700 cities → C(700,2) ≈
-// 244 650 indexable comparison pages (all are major world cities with real demand),
+// Size of the global city pool that gets paired exhaustively. 1000 cities → C(1000,2) ≈
+// 499 500 indexable comparison pages (all are major world cities with real demand),
 // plus the within-country pairs, showcase + capital-vs-reference pairs.
-const POOL = 700;
+const POOL = 1000;
 // Top cities WITHIN each country that get paired with each other — so even mid-size
 // cities get useful in-country pages ("Lyon vs Marseille"). Pairs are still bare-slug
 // and guarded for global resolvability, so only unambiguously-named cities qualify.
