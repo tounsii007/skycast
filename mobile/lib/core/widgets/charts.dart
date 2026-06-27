@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
-/// Shared chart primitives — faithful Flutter ports of the SKYCAST web
+/// Shared chart primitives — faithful Flutter ports of the WEATHERVIO web
 /// `ui/Sparkline`, `ui/HeatStrip`, `ui/BarSeries` and `ui/WindRose` components.
 /// The radial `Gauge` already lives in `arc_gauge.dart` (ArcGauge).
 

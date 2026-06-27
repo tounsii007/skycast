@@ -1,7 +1,7 @@
 // Second forecast provider — MET Norway (Yr) Locationforecast 2.0 *compact*.
 //
 // Open-Meteo is the app's primary upstream (see ../_upstream.ts + forecast/route.ts).
-// MET Norway has historically been CONSENSUS-only inside the SkyCast backend; the
+// MET Norway has historically been CONSENSUS-only inside the Weathervio backend; the
 // audit flagged Open-Meteo as a single point of failure for the web app, so this
 // module turns met.no into a real *fallback* the /api/forecast route can swap in
 // when Open-Meteo is down/throttled.
@@ -21,7 +21,7 @@
 
 import { BACKEND } from "./_upstream";
 
-// Routed through the Java backend's passthrough when SKYCAST_BACKEND_ORIGIN is set
+// Routed through the Java backend's passthrough when WEATHERVIO_BACKEND_ORIGIN is set
 // (the backend sends met.no's mandatory contact User-Agent), else hit met.no directly.
 const METNO_BASE = BACKEND
   ? `${BACKEND}/api/v1/ext/met-no`
@@ -30,7 +30,7 @@ const METNO_BASE = BACKEND
 // met.no asks every client to identify itself with a contact; the default fetch
 // User-Agent is rejected with 403. Set METNO_CONTACT (a URL or email) in
 // .env.local to identify your deployment; falls back to a generic project URL.
-const USER_AGENT = `SkyCast/1.0 ${(process.env.METNO_CONTACT ?? "github.com/skycast").trim()}`;
+const USER_AGENT = `Weathervio/1.0 ${(process.env.METNO_CONTACT ?? "github.com/weathervio").trim()}`;
 
 /* --------------------------- symbol → WMO map --------------------------- */
 

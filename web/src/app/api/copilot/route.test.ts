@@ -358,8 +358,8 @@ describe("POST /api/copilot (abuse gates)", () => {
     const { POST } = await import("./route");
     const res = await POST(
       post(reqBody("is it hot", "en"), {
-        host: "skycast.example",
-        origin: "https://skycast.example",
+        host: "weathervio.example",
+        origin: "https://weathervio.example",
       }),
     );
     expect(res.status).toBe(200);
@@ -371,7 +371,7 @@ describe("POST /api/copilot (abuse gates)", () => {
     const { POST } = await import("./route");
     const res = await POST(
       post(reqBody("is it hot", "en"), {
-        host: "skycast.example",
+        host: "weathervio.example",
         origin: "https://evil.example",
       }),
     );
@@ -385,8 +385,8 @@ describe("POST /api/copilot (abuse gates)", () => {
     const res = await POST(
       post(reqBody("is it hot", "en"), {
         host: "internal:3000",
-        "x-forwarded-host": "skycast.example",
-        referer: "https://skycast.example/app",
+        "x-forwarded-host": "weathervio.example",
+        referer: "https://weathervio.example/app",
       }),
     );
     expect(res.status).toBe(200);

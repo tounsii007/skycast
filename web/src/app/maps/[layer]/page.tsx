@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: d.desc,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description: d.desc, url: canonical, siteName: "SkyCast", type: "website" },
+    openGraph: { title, description: d.desc, url: canonical, siteName: "Weathervio", type: "website" },
     twitter: { card: "summary_large_image", title, description: d.desc },
   };
 }

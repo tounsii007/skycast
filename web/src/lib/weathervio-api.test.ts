@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 
-// Optional SKYCAST Spring Boot backend client. The web app's primary source is
-// Open-Meteo directly; the backend is consulted ONLY when NEXT_PUBLIC_SKYCAST_API
+// Optional WEATHERVIO Spring Boot backend client. The web app's primary source is
+// Open-Meteo directly; the backend is consulted ONLY when NEXT_PUBLIC_WEATHERVIO_API
 // is set (read at module load), and any failure returns null so callers fall back
 // transparently. BASE is captured at import, so the configured cases re-import
 // the module under a stubbed env to exercise the mapper.
@@ -60,8 +60,8 @@ const sample = {
 
 async function loadConfigured() {
   vi.resetModules();
-  vi.stubEnv("NEXT_PUBLIC_SKYCAST_API", "https://backend.test/api");
-  return import("@/lib/skycast-api");
+  vi.stubEnv("NEXT_PUBLIC_WEATHERVIO_API", "https://backend.test/api");
+  return import("@/lib/weathervio-api");
 }
 
 describe("backendForecast — unconfigured (default build)", () => {
@@ -71,12 +71,12 @@ describe("backendForecast — unconfigured (default build)", () => {
     vi.resetModules();
   });
 
-  it("returns null without fetching when NEXT_PUBLIC_SKYCAST_API is unset", async () => {
+  it("returns null without fetching when NEXT_PUBLIC_WEATHERVIO_API is unset", async () => {
     vi.resetModules();
-    vi.stubEnv("NEXT_PUBLIC_SKYCAST_API", "");
+    vi.stubEnv("NEXT_PUBLIC_WEATHERVIO_API", "");
     const f = vi.fn();
     vi.stubGlobal("fetch", f);
-    const { backendForecast } = await import("@/lib/skycast-api");
+    const { backendForecast } = await import("@/lib/weathervio-api");
     expect(await backendForecast(1, 2)).toBeNull();
     expect(f).not.toHaveBeenCalled();
   });

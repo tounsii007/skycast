@@ -117,6 +117,6 @@ void main() {
     skip: _present
         ? false
         : 'shared/i18n canonical incomplete — run gen_shared_i18n_test.dart '
-            'with --dart-define=SKYCAST_GEN=true',
+            'with --dart-define=WEATHERVIO_GEN=true',
   );
 }

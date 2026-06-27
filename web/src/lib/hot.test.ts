@@ -4,7 +4,7 @@ import { ACCENTS } from "./colors";
 
 // The dangerous-heat alarm threshold + helpers. The contract: ALWAYS in raw Celsius
 // (before any °F conversion), finite-guarded, and at/above HOT_C it adds the
-// reduced-motion-safe .skycast-alarm class + the "bad" accent colour.
+// reduced-motion-safe .weathervio-alarm class + the "bad" accent colour.
 describe("isHotC", () => {
   it("treats HOT_C and above as hot", () => {
     expect(HOT_C).toBe(33);
@@ -24,7 +24,7 @@ describe("isHotC", () => {
 
 describe("hotCls", () => {
   it("appends the alarm class only when hot", () => {
-    expect(hotCls("text-lg", 35)).toBe("text-lg skycast-alarm");
+    expect(hotCls("text-lg", 35)).toBe("text-lg weathervio-alarm");
     expect(hotCls("text-lg", 20)).toBe("text-lg");
   });
 });

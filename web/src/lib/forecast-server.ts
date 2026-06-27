@@ -40,7 +40,7 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
 }
 
 /** SERVER-ONLY geocoding (mirrors the /api/geocode proxy, so it honours
- *  SKYCAST_BACKEND_ORIGIN) for SSR resolution of places that are NOT in the curated
+ *  WEATHERVIO_BACKEND_ORIGIN) for SSR resolution of places that are NOT in the curated
  *  SEO dataset — e.g. a reverse-geocoded admin division like "délégation de Djerba –
  *  Midoun". Returns [] on any error so callers fall back gracefully (never throws). */
 export async function geocodeDirect(query: string, language = "en", revalidate = 86400): Promise<GeoPlace[]> {

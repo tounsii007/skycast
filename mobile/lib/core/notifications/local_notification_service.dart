@@ -172,7 +172,7 @@ class LocalNotificationService implements NotificationService {
           channelDescription: _alertChannelDesc,
           importance: severity == Severity.warning ? Importance.max : Importance.high,
           priority: severity == Severity.warning ? Priority.max : Priority.high,
-          ticker: 'SKYCAST alert',
+          ticker: 'WEATHERVIO alert',
         ),
         iOS: const DarwinNotificationDetails(
           presentAlert: true,

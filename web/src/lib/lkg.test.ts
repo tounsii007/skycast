@@ -31,9 +31,9 @@ describe("lkg (last-known-good store)", () => {
     expect(typeof got?.ts).toBe("number");
   });
 
-  it("namespaces keys with the skycast.lkg: prefix", () => {
+  it("namespaces keys with the weathervio.lkg: prefix", () => {
     lkgSet("k", 1);
-    expect(localStorage.getItem("skycast.lkg:k")).not.toBeNull();
+    expect(localStorage.getItem("weathervio.lkg:k")).not.toBeNull();
     expect(localStorage.getItem("k")).toBeNull();
   });
 
@@ -59,19 +59,19 @@ describe("lkg (last-known-good store)", () => {
   });
 
   it("returns null once the entry is older than the 24h TTL", () => {
-    localStorage.setItem("skycast.lkg:old", JSON.stringify({ data: { x: 1 }, ts: Date.now() - 25 * 60 * 60 * 1000 }));
+    localStorage.setItem("weathervio.lkg:old", JSON.stringify({ data: { x: 1 }, ts: Date.now() - 25 * 60 * 60 * 1000 }));
     expect(lkgGet("old")).toBeNull();
   });
 
   it("serves an entry that is still within the TTL", () => {
-    localStorage.setItem("skycast.lkg:fresh", JSON.stringify({ data: { x: 9 }, ts: Date.now() - 60_000 }));
+    localStorage.setItem("weathervio.lkg:fresh", JSON.stringify({ data: { x: 9 }, ts: Date.now() - 60_000 }));
     expect(lkgGet<{ x: number }>("fresh")?.data.x).toBe(9);
   });
 
   it("swallows malformed JSON and an entry without a numeric ts", () => {
-    localStorage.setItem("skycast.lkg:bad", "{ not json");
+    localStorage.setItem("weathervio.lkg:bad", "{ not json");
     expect(lkgGet("bad")).toBeNull();
-    localStorage.setItem("skycast.lkg:nots", JSON.stringify({ data: 1 }));
+    localStorage.setItem("weathervio.lkg:nots", JSON.stringify({ data: 1 }));
     expect(lkgGet("nots")).toBeNull();
   });
 
@@ -105,7 +105,7 @@ describe("fetchWithLkg (stale-while-error)", () => {
 
   it("on failure WITH a cached entry, serves the stale payload + its timestamp", async () => {
     const ts = Date.now() - 60_000;
-    localStorage.setItem("skycast.lkg:pro:3,4", JSON.stringify({ data: { marker: 42 }, ts }));
+    localStorage.setItem("weathervio.lkg:pro:3,4", JSON.stringify({ data: { marker: 42 }, ts }));
     const res = await fetchWithLkg<{ marker: number }>("pro:3,4", async () => {
       throw new Error("429");
     });
@@ -121,7 +121,7 @@ describe("fetchWithLkg (stale-while-error)", () => {
   });
 
   it("re-throws an AbortError without falling back to stale data", async () => {
-    localStorage.setItem("skycast.lkg:pro:7,8", JSON.stringify({ data: { marker: 1 }, ts: Date.now() }));
+    localStorage.setItem("weathervio.lkg:pro:7,8", JSON.stringify({ data: { marker: 1 }, ts: Date.now() }));
     const abort = Object.assign(new Error("aborted"), { name: "AbortError" });
     await expect(
       fetchWithLkg("pro:7,8", async () => {

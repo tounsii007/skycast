@@ -179,7 +179,7 @@ class _TopBar extends ConsumerWidget {
     final hl = today != null ? ' · ${fmtTemp(today.tempMax, units)} / ${fmtTemp(today.tempMin, units)}' : '';
     final text = '${place.name}: ${fmtTemp(c.temperature, units)} $cond$hl'
         ' · ${l.t('m.wind')} ${fmtSpeed(c.windSpeed, units)} ${speedUnit(units)}'
-        '\nSKYCAST';
+        '\nWEATHERVIO';
     SharePlus.instance.share(ShareParams(text: text));
   }
 }

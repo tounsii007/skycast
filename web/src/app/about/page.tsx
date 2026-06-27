@@ -1,4 +1,4 @@
-// About / methodology — the E-E-A-T anchor for the SEO footprint: who runs SkyCast, the
+// About / methodology — the E-E-A-T anchor for the SEO footprint: who runs Weathervio, the
 // forecasting approach, update cadence and how the scores are computed. The visible prose is
 // the client AboutView (localized to all 30 UI languages); the <head> + JSON-LD stay English
 // for crawlers (this is a single English route).
@@ -9,15 +9,15 @@ import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
 import { AboutView } from "@/components/seo/AboutView";
 
 export const metadata: Metadata = {
-  title: "About SkyCast — How It Works & Methodology",
+  title: "About Weathervio — How It Works & Methodology",
   description:
-    "How SkyCast works: the forecasting approach behind it, how often the data updates, the coverage of 1.15M+ places in 30 languages, and how the activity and comfort scores are calculated.",
+    "How Weathervio works: the forecasting approach behind it, how often the data updates, the coverage of 1.15M+ places in 30 languages, and how the activity and comfort scores are calculated.",
   alternates: { canonical: `${SITE_URL}/about`, languages: selfHreflang(`${SITE_URL}/about`, SITE_URL) },
   openGraph: {
-    title: "About SkyCast — How It Works & Methodology",
-    description: "The forecasting approach, update cadence, coverage and scoring methodology behind SkyCast.",
+    title: "About Weathervio — How It Works & Methodology",
+    description: "The forecasting approach, update cadence, coverage and scoring methodology behind Weathervio.",
     url: `${SITE_URL}/about`,
-    siteName: "SkyCast",
+    siteName: "Weathervio",
     type: "website",
   },
 };
@@ -30,7 +30,7 @@ export default function AboutPage() {
       "@type": "AboutPage",
       "@id": `${SITE_URL}/about#webpage`,
       url: `${SITE_URL}/about`,
-      name: "About SkyCast — How It Works & Methodology",
+      name: "About Weathervio — How It Works & Methodology",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       publisher: { "@id": `${SITE_URL}/#org` },
     },

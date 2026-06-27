@@ -205,7 +205,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
       {/* App version (single source of truth: lib/version.ts). */}
       <div className="mt-2 text-center text-[10px] font-medium tabular-nums text-ink-dim/70">
-        SkyCast {APP_VERSION_LABEL}
+        Weathervio {APP_VERSION_LABEL}
       </div>
     </aside>
   );

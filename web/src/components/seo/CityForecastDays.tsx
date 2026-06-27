@@ -95,7 +95,7 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
               <span className="tnum w-16 shrink-0 text-right font-medium sm:w-20">
                 <span className="text-ink">{fmtNum(round(d.tempMin), tag)}°</span>
                 <span className="text-ink-dim"> / </span>
-                <span className={d.tempMax >= HOT_C ? "skycast-alarm" : "text-ink"} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{fmtNum(round(d.tempMax), tag)}°</span>
+                <span className={d.tempMax >= HOT_C ? "weathervio-alarm" : "text-ink"} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{fmtNum(round(d.tempMax), tag)}°</span>
               </span>
               <ChevronDown className={`size-4 shrink-0 text-ink-dim transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
             </button>
@@ -138,7 +138,7 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
             style={{ left: `${left}%`, width: `${width}%`, background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})` }}
           />
         </div>
-        <span className={`tnum w-9 text-xs font-medium ${d.tempMax >= HOT_C ? "skycast-alarm" : "text-ink"}`} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{fmtNum(round(d.tempMax), tag)}°</span>
+        <span className={`tnum w-9 text-xs font-medium ${d.tempMax >= HOT_C ? "weathervio-alarm" : "text-ink"}`} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{fmtNum(round(d.tempMax), tag)}°</span>
       </div>
 
       {/* Intraday curves — only when the hourly window reaches this day. */}

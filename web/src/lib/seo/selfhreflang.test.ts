@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { selfHreflang, pathHreflang } from "./i18n-seo";
 
-const SITE = "https://skycast.app";
+const SITE = "https://weathervio.com";
 
 // EN-only SEO pages (airport/beach/ski/event/compare/climate/faq/history/outdoor/
 // records/news/countries/about/…) must still carry a valid self-referential hreflang

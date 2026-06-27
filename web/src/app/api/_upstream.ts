@@ -10,13 +10,13 @@ import type { ErrorResponse } from "@/lib/api-types";
 // Upstream Open-Meteo origins. These appear ONLY here and in the other server-side
 // route files — never in client code.
 //
-// When SKYCAST_BACKEND_ORIGIN is set, ALL Open-Meteo access is routed through the
+// When WEATHERVIO_BACKEND_ORIGIN is set, ALL Open-Meteo access is routed through the
 // Java backend's keyless passthrough (/api/v1/om/*) so the web server never calls a
 // weather provider directly — the backend owns provider access, pooling, retries and
 // any commercial key. Unset ⇒ the Next server proxies Open-Meteo itself (the default
 // build, which contacts no backend). One switch flips every weather route, because
 // every route builds its upstream URL from this object.
-export const BACKEND = (process.env.SKYCAST_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
+export const BACKEND = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
 export const OM = BACKEND
   ? {
       forecast: `${BACKEND}/api/v1/om/forecast`,
@@ -41,7 +41,7 @@ export const OM = BACKEND
     };
 
 // Reverse-geocode (BigDataCloud) + radar tile index (RainViewer) — also routed through
-// the backend passthrough when SKYCAST_BACKEND_ORIGIN is set, so no provider is hit directly.
+// the backend passthrough when WEATHERVIO_BACKEND_ORIGIN is set, so no provider is hit directly.
 export const REVGEO = BACKEND ? `${BACKEND}/api/v1/ext/revgeo` : "https://api.bigdatacloud.net/data/reverse-geocode-client";
 export const RADAR = BACKEND ? `${BACKEND}/api/v1/ext/radar` : "https://api.rainviewer.com/public/weather-maps.json";
 export const ATLAS = BACKEND ? `${BACKEND}/api/v1/ext/atlas` : "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";

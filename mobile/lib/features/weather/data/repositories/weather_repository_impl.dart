@@ -19,7 +19,7 @@ class WeatherRepositoryImpl implements WeatherRepository {
 
   @override
   Future<Forecast> getForecast(double lat, double lon, {CancelToken? cancel}) async {
-    // Prefer the shared SKYCAST backend (richer, multi-model); fall back to direct.
+    // Prefer the shared WEATHERVIO backend (richer, multi-model); fall back to direct.
     final viaBackend = await backend.forecast(lat, lon);
     return viaBackend ?? await api.getForecast(lat, lon, cancel: cancel);
   }

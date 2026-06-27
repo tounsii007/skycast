@@ -175,7 +175,7 @@ interface LocaleState {
 }
 
 const Ctx = createContext<LocaleState | null>(null);
-const LOCALE_KEY = "skycast.locale";
+const LOCALE_KEY = "weathervio.locale";
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [code, setCodeState] = useState("en");
@@ -195,7 +195,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       // when neither URL, saved locale nor a supported browser language applies.
       let countryCode: string | null = null;
       try {
-        const raw = typeof localStorage !== "undefined" ? localStorage.getItem("skycast.place") : null;
+        const raw = typeof localStorage !== "undefined" ? localStorage.getItem("weathervio.place") : null;
         if (raw) countryCode = (JSON.parse(raw) as { countryCode?: string }).countryCode ?? null;
       } catch {
         /* corrupt place storage → no geo signal */

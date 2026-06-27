@@ -3,5 +3,5 @@
 // and falls back to clipboard when navigator.share is unavailable.
 export function compareShareText(aName: string, bName: string): { title: string; text: string } {
   const pair = `${aName} vs ${bName}`;
-  return { title: pair, text: `${pair} — SkyCast` };
+  return { title: pair, text: `${pair} — Weathervio` };
 }

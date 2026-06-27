@@ -28,9 +28,9 @@ export const dbConfig = {
   url: process.env.DATABASE_URL || "",
   host: str("POSTGRES_HOST", "localhost"),
   port: int("POSTGRES_PORT", 5432),
-  database: str("POSTGRES_DB", "skycast"),
-  user: str("POSTGRES_USER", "skycast"),
-  password: str("POSTGRES_PASSWORD", "skycast"),
+  database: str("POSTGRES_DB", "weathervio"),
+  user: str("POSTGRES_USER", "weathervio"),
+  password: str("POSTGRES_PASSWORD", "weathervio"),
   /** Max pooled connections PER app instance. With N instances the DB sees up to
    *  N × poolMax, so size it against the server's max_connections. */
   poolMax: int("POSTGRES_POOL_MAX", 10),

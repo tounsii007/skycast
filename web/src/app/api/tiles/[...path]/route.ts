@@ -53,7 +53,7 @@ export async function GET(
         signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
         // A couple of upstreams (notably RainViewer/jsDelivr-style CDNs) are picky
         // about a missing/odd UA; send a stable identifying one.
-        headers: { "user-agent": "skycast-suite (open-source weather app)" },
+        headers: { "user-agent": "weathervio-suite (open-source weather app)" },
       });
       if (r.ok && r.body) {
         res = r;

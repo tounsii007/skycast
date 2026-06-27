@@ -7,16 +7,16 @@ import { jsonLdScript, trailLd, webPageLd } from "@/lib/seo/jsonld";
 import { ImprintView } from "@/components/legal/LegalViews";
 
 export const metadata: Metadata = {
-  title: "Imprint — SkyCast",
-  description: "Provider identification and legal notice for SkyCast (§ 5 TMG): operator, contact and liability information.",
+  title: "Imprint — Weathervio",
+  description: "Provider identification and legal notice for Weathervio (§ 5 TMG): operator, contact and liability information.",
   alternates: { canonical: `${SITE_URL}/imprint`, languages: selfHreflang(`${SITE_URL}/imprint`, SITE_URL) },
-  openGraph: { title: "Imprint — SkyCast", description: "Provider identification and legal notice for SkyCast.", url: `${SITE_URL}/imprint`, siteName: "SkyCast", type: "website" },
+  openGraph: { title: "Imprint — Weathervio", description: "Provider identification and legal notice for Weathervio.", url: `${SITE_URL}/imprint`, siteName: "Weathervio", type: "website" },
 };
 
 export default function ImprintPage() {
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "" }, { name: "Imprint", url: "/imprint" }]),
-    webPageLd({ path: "/imprint", name: "Imprint — SkyCast" }),
+    webPageLd({ path: "/imprint", name: "Imprint — Weathervio" }),
   ]);
   return (
     <div className="space-y-5 pb-6">

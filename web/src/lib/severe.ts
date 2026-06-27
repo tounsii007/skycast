@@ -7,7 +7,7 @@
 // bands, DWD warn steps), locked by boundary tests. This is decision-support, not
 // an official warning — the view defers to government feeds for that.
 
-import { num } from "./skycast-api";
+import { num } from "./weathervio-api";
 import type { SevForecastResponse } from "./severe-fields";
 
 const rad = (deg: number) => (deg * Math.PI) / 180;

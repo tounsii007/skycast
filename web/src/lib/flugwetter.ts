@@ -8,7 +8,7 @@
 // aviation card (flightCategory + estimateCeilingFt are imported there too, so
 // the two views can never drift). NOT an operational product — the ceiling is an
 // LCL estimate, not a ceilometer reading; the view labels it accordingly.
-import { num } from "./skycast-api";
+import { num } from "./weathervio-api";
 import { ACCENTS } from "./colors";
 import {
   PRESSURE_LEVELS,

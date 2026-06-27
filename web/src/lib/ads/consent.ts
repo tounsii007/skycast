@@ -4,7 +4,7 @@
 // the loader runs) and a non-personalized-ads fallback.
 export type Consent = "all" | "essential";
 
-const KEY = "skycast-consent";
+const KEY = "weathervio-consent";
 
 /** The stored choice, or null if the visitor hasn't chosen yet (→ show the banner). */
 export function getConsent(): Consent | null {
@@ -47,5 +47,5 @@ export function setConsent(c: Consent): void {
     /* private mode / storage disabled — consent still applies for this page view */
   }
   applyConsentMode(c);
-  window.dispatchEvent(new Event("skycast-consent"));
+  window.dispatchEvent(new Event("weathervio-consent"));
 }

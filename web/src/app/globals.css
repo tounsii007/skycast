@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   SkyCast — design system
+   Weathervio — design system
    Dark, premium, glassmorphic. Weather-reactive accents.
    ============================================================ */
 
@@ -629,12 +629,12 @@ button.inset-surface:focus-visible {
 /* Ambient flying aircraft on airport place pages (AirportPlanes). Each airframe
    translates across its band on a contrail; the global reduced-motion rule above
    pauses it for users who opt out. */
-@keyframes skycast-fly {
+@keyframes weathervio-fly {
   from { transform: translateX(-30%); }
   to { transform: translateX(150%); }
 }
-.skycast-airplane {
-  animation-name: skycast-fly;
+.weathervio-airplane {
+  animation-name: weathervio-fly;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
@@ -646,13 +646,13 @@ button.inset-surface:focus-visible {
    The value stays fully opaque (readable); only a soft red glow swells once, then
    rests ~2s — a quiet "flare → settle" rhythm (no flashing, no disco). The colour
    itself is set by the caller (hotStyle → ACCENTS.bad). */
-@keyframes skycast-alarm {
+@keyframes weathervio-alarm {
   0%, 60%, 100% { filter: drop-shadow(0 0 0 rgba(255, 93, 108, 0)); }
   18% { filter: drop-shadow(0 0 7px rgba(255, 93, 108, 0.72)); }
   40% { filter: drop-shadow(0 0 3px rgba(255, 93, 108, 0.3)); }
 }
-.skycast-alarm {
-  animation: skycast-alarm 3.2s ease-in-out infinite;
+.weathervio-alarm {
+  animation: weathervio-alarm 3.2s ease-in-out infinite;
   will-change: filter;
 }
 

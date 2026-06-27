@@ -30,7 +30,7 @@ const EUROPE_CITIES: Array<{ name: string; lat: number; lon: number }> = [
 
 type Topic = "weather" | "heatwave-europe" | "storm-germany";
 const TOPICS: Record<Topic, { title: string; desc: string }> = {
-  weather: { title: "Weather News & Live Conditions", desc: "The latest live weather across the world — current extremes, rankings and interactive maps from SkyCast." },
+  weather: { title: "Weather News & Live Conditions", desc: "The latest live weather across the world — current extremes, rankings and interactive maps from Weathervio." },
   "heatwave-europe": { title: "Heatwave in Europe — Live Temperatures", desc: "Tracking the current heat across Europe: the hottest cities right now, live and updated hourly." },
   "storm-germany": { title: "Storms in Germany — Live Wind & Rain", desc: "Tracking stormy weather across Germany: the windiest and wettest cities right now, live and updated hourly." },
 };
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: t.desc,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description: t.desc, url: canonical, siteName: "SkyCast", type: "article" },
+    openGraph: { title, description: t.desc, url: canonical, siteName: "Weathervio", type: "article" },
     twitter: { card: "summary_large_image", title, description: t.desc },
   };
 }
@@ -107,8 +107,8 @@ export default async function NewsPage({ params }: Props) {
       datePublished: nowIso,
       dateModified: nowIso,
       image: [`${SITE_URL}/opengraph-image`],
-      author: { "@type": "Organization", name: "SkyCast", url: SITE_URL },
-      publisher: { "@type": "Organization", name: "SkyCast", logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` } },
+      author: { "@type": "Organization", name: "Weathervio", url: SITE_URL },
+      publisher: { "@type": "Organization", name: "Weathervio", logo: { "@type": "ImageObject", url: `${SITE_URL}/pwa-icon.svg` } },
     },
   ]);
   const isWind = slug === "storm-germany";

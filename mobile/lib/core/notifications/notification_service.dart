@@ -40,7 +40,7 @@ class AlertNotification {
   }
 }
 
-/// Local-notification surface for SKYCAST.
+/// Local-notification surface for WEATHERVIO.
 ///
 /// Two responsibilities:
 ///  1. Raise a notification when a freshly derived severe-weather [WeatherAlert]

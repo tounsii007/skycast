@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { dewPoint } from "@/lib/units";
-import { num } from "@/lib/skycast-api";
+import { num } from "@/lib/weathervio-api";
 
 // ===========================================================================
 // dewPoint — supersaturation (RH > 100 %) is now CLAMPED (fixed)
@@ -26,7 +26,7 @@ import { num } from "@/lib/skycast-api";
 //   1. the bare unit invariant Td <= T (the cited input),
 //   2. a property sweep across a location-diverse temperature grid,
 //   3. the END-TO-END path: even though the API coercion helper `num()`
-//      (skycast-api.ts:77) passes RH through UNCLAMPED, dewPoint itself clamps,
+//      (weathervio-api.ts:77) passes RH through UNCLAMPED, dewPoint itself clamps,
 //      so CurrentHero.tsx:63 / Metrics.tsx:376 render a physical dew point.
 // ===========================================================================
 
@@ -112,7 +112,7 @@ describe("dewPoint — supersaturation (RH > 100) breaks Td <= T", () => {
 
 describe("dewPoint — END-TO-END: unclamped RH flows from the API parser into Td", () => {
   // The API mappers (open-meteo.ts:213, _metno.ts) build `humidity` as
-  // `num(relative_humidity_2m)`. `num` (skycast-api.ts:77) only coerces to a
+  // `num(relative_humidity_2m)`. `num` (weathervio-api.ts:77) only coerces to a
   // finite number — it does NOT clamp to [0,100]. CurrentHero.tsx:63 then calls
   // dewPoint(c.temperature, c.humidity) verbatim. So a raw 102 % survives the
   // whole pipeline. These tests reproduce that exact chain with the real `num`.

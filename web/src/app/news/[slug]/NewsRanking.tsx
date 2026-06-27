@@ -91,7 +91,7 @@ export function NewsRanking({ rows, metric }: { rows: NewsRow[]; metric: "heat" 
                 <td className="hidden px-2 py-2.5 text-right tnum text-ink-dim sm:table-cell">{round(r.wind)} km/h</td>
                 <td className="py-2.5 pl-2 pr-5 text-right">
                   <span
-                    className={`tnum font-semibold ${isAlarm ? "skycast-alarm" : ""}`}
+                    className={`tnum font-semibold ${isAlarm ? "weathervio-alarm" : ""}`}
                     style={{ color: isAlarm ? ACCENTS.bad : i === 0 ? (isWind ? ACCENTS.warn : ACCENTS.bad) : undefined }}
                   >
                     {lead}

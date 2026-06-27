@@ -617,7 +617,7 @@ final List<Map<String, dynamic>> _toolDefs = [
 /// Stable system prompt (part of the cached prefix). English instructions; the
 /// *answer* language is dictated per-request via the user message.
 const String _systemPrompt = '''
-You are SKYCAST's in-app weather assistant. You help users with weather anywhere in the world — any city, region, or country.
+You are WEATHERVIO's in-app weather assistant. You help users with weather anywhere in the world — any city, region, or country.
 
 Follow these rules strictly:
 

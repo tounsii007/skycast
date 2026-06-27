@@ -79,7 +79,7 @@ export type AirQualityResult = AsyncState<AirQuality> & {
 };
 
 /** Single localStorage slot holding the most recent successful forecast. */
-const LAST_FORECAST_KEY = "skycast.lastForecast";
+const LAST_FORECAST_KEY = "weathervio.lastForecast";
 
 interface CachedForecast {
   coordKey: string;
@@ -127,7 +127,7 @@ export interface StaleAir {
 }
 
 /** Single localStorage slot holding the most recent successful air quality. */
-const LAST_AIR_KEY = "skycast.lastAir";
+const LAST_AIR_KEY = "weathervio.lastAir";
 
 interface CachedAir {
   coordKey: string;

@@ -49,7 +49,7 @@ const SYSTEMS: UnitSystem[] = ["metric", "imperial"];
 
 // ---------------------------------------------------------------------------
 // Ground truth: confirm the two JS coercion paths really disagree on -0,
-// independent of any SkyCast code. If this ever stops holding, the whole
+// independent of any Weathervio code. If this ever stops holding, the whole
 // premise of the weakness is void and these tests should be revisited.
 // ---------------------------------------------------------------------------
 describe("signed-zero ground truth (platform behaviour the bug rests on)", () => {

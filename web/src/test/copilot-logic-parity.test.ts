@@ -10,8 +10,8 @@ import { describe, it, expect } from "vitest";
 import { answer, outdoorScore, recommendations, type CopilotContext } from "@/lib/copilot-engine";
 import type { AirQuality, CurrentWeather, Forecast, GeoPlace } from "@/lib/types";
 
-const FIXTURE = process.env.SKYCAST_SHARED
-  ? resolve(process.env.SKYCAST_SHARED, "../fixtures/copilot-logic.json")
+const FIXTURE = process.env.WEATHERVIO_SHARED
+  ? resolve(process.env.WEATHERVIO_SHARED, "../fixtures/copilot-logic.json")
   : resolve(process.cwd(), "../shared/fixtures/copilot-logic.json");
 
 type Case = Record<string, number | string | string[]>;

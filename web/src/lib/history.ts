@@ -3,7 +3,7 @@
 // daily-aggregate arrays into a typed, gap-free series, plus `historyTrends` which
 // derives the day-over-day + whole-window changes the view highlights ("was it
 // warmer / windier than before?").
-import { num } from "./skycast-api";
+import { num } from "./weathervio-api";
 
 const API_HISTORY = "/api/history";
 

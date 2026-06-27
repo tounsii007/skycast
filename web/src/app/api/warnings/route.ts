@@ -164,7 +164,7 @@ async function meteoalarm(
 
 async function nws(lat: number, lon: number, signal?: AbortSignal): Promise<Warn[]> {
   const res = await fetch(`https://api.weather.gov/alerts/active?point=${lat.toFixed(4)},${lon.toFixed(4)}`, {
-    headers: { "User-Agent": "skycast-suite (open-source weather app)", Accept: "application/geo+json" },
+    headers: { "User-Agent": "weathervio-suite (open-source weather app)", Accept: "application/geo+json" },
     signal: upstreamSignal(signal),
   });
   if (!res.ok) return [];

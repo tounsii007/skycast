@@ -209,7 +209,7 @@ describe("getForecast — shape guard + primary path (R3 / A1)", () => {
   };
 
   it("hits the same-origin /api/forecast route as the PRIMARY path (backend unset)", async () => {
-    // NEXT_PUBLIC_SKYCAST_API unset → backendForecast is a no-op; the route is primary.
+    // NEXT_PUBLIC_WEATHERVIO_API unset → backendForecast is a no-op; the route is primary.
     const calls: string[] = [];
     vi.stubGlobal(
       "fetch",
@@ -242,16 +242,16 @@ describe("getForecast — shape guard + primary path (R3 / A1)", () => {
   });
 });
 
-// The SKYCAST backend (NEXT_PUBLIC_SKYCAST_API) is consulted only as a FALLBACK
-// after the same-origin /api/forecast route, and skycast-api.ts captures BASE at
+// The WEATHERVIO backend (NEXT_PUBLIC_WEATHERVIO_API) is consulted only as a FALLBACK
+// after the same-origin /api/forecast route, and weathervio-api.ts captures BASE at
 // module load — so these cases stub the env and re-import the module graph fresh.
 // (Backend UNSET is covered above; this block exercises the configured path so
 // the A1 reorder + the abort guard are actually discriminated, not vacuous.)
-describe("getForecast — SKYCAST backend configured (fallback path)", () => {
-  const ORIGIN = "https://api.skycast.test";
-  // The SKYCAST backend returns its OWN already-mapped shape (camelCase fields,
+describe("getForecast — WEATHERVIO backend configured (fallback path)", () => {
+  const ORIGIN = "https://api.weathervio.test";
+  // The WEATHERVIO backend returns its OWN already-mapped shape (camelCase fields,
   // hourly/daily as arrays) — distinct from Open-Meteo's raw shape (see
-  // skycast-api.ts mapper). backendForecast() consumes exactly this.
+  // weathervio-api.ts mapper). backendForecast() consumes exactly this.
   const backendForecast = {
     latitude: 48.2,
     longitude: 16.37,
@@ -275,7 +275,7 @@ describe("getForecast — SKYCAST backend configured (fallback path)", () => {
 
   async function loadConfigured() {
     vi.resetModules();
-    vi.stubEnv("NEXT_PUBLIC_SKYCAST_API", ORIGIN);
+    vi.stubEnv("NEXT_PUBLIC_WEATHERVIO_API", ORIGIN);
     return import("@/lib/open-meteo");
   }
   afterEach(() => {

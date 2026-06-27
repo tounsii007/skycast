@@ -16,7 +16,7 @@ export interface StoredMsg {
   query?: string;
 }
 
-const KEY = "skycast.copilot.conversation";
+const KEY = "weathervio.copilot.conversation";
 // Cap retained turns so a marathon session can't bloat storage; the tail is what
 // matters for context + scrollback.
 export const MAX_STORED = 40;

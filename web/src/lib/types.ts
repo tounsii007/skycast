@@ -1,4 +1,4 @@
-// Shared domain types for SKYCAST.
+// Shared domain types for WEATHERVIO.
 
 export type WeatherKind =
   | "clear"

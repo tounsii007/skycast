@@ -1,9 +1,9 @@
 import 'skycast_api.dart';
 
 /// Backend passthrough URLs. The mobile app routes EVERY provider fetch through the
-/// SKYCAST backend (never a weather/geocode provider directly), mirroring the web app's
+/// WEATHERVIO backend (never a weather/geocode provider directly), mirroring the web app's
 /// `OM` gating in web/src/app/api/_upstream.ts. Derived from [SkycastApi.base]
-/// (SKYCAST_API env; default http://localhost:8080/api/v1).
+/// (WEATHERVIO_API env; default http://localhost:8080/api/v1).
 class Upstream {
   Upstream._();
 

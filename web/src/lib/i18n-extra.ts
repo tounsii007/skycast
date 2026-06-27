@@ -74,8 +74,8 @@ export const EXTRA: Record<string, Dict> = {
     "sec.nearbyCities": "Nearby cities",
     "nf.body": "This forecast drifted off the map — the page you're looking for doesn't exist, but the weather everywhere else is just a click away.",
     "nf.search": "Search a city",
-    "about.h1": "About SkyCast",
-    "about.intro": "SkyCast is an independent weather-intelligence platform covering 1.15 million+ cities, towns, villages and airports worldwide, in 30 languages. Every forecast, air-quality reading, pollen level and climate average is drawn from the world's leading open meteorological science — transparent and well-tested, never a proprietary black box.",
+    "about.h1": "About Weathervio",
+    "about.intro": "Weathervio is an independent weather-intelligence platform covering 1.15 million+ cities, towns, villages and airports worldwide, in 30 languages. Every forecast, air-quality reading, pollen level and climate average is drawn from the world's leading open meteorological science — transparent and well-tested, never a proprietary black box.",
     "about.h2power": "What powers the forecasts",
     "about.power1t": "Leading global models",
     "about.power1b": "Live conditions and the 16-day outlook blend the foremost national and international weather-service models into a single best-estimate forecast.",
@@ -435,8 +435,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sector-specific intelligence at a glance — solar and wind energy yield, aviation, agriculture and marine conditions."
   },
   "de": {
-    "about.h1": "Über SkyCast",
-    "about.intro": "SkyCast ist eine unabhängige Plattform für Wetterintelligenz, die weltweit über 1,15 Millionen Städte, Gemeinden, Dörfer und Flughäfen in 30 Sprachen abdeckt. Jede Vorhersage, jeder Luftqualitätswert, jeder Pollenwert und jeder Klimadurchschnitt stützt sich auf die führende offene meteorologische Wissenschaft – transparent und gründlich erprobt, niemals eine proprietäre Blackbox.",
+    "about.h1": "Über Weathervio",
+    "about.intro": "Weathervio ist eine unabhängige Plattform für Wetterintelligenz, die weltweit über 1,15 Millionen Städte, Gemeinden, Dörfer und Flughäfen in 30 Sprachen abdeckt. Jede Vorhersage, jeder Luftqualitätswert, jeder Pollenwert und jeder Klimadurchschnitt stützt sich auf die führende offene meteorologische Wissenschaft – transparent und gründlich erprobt, niemals eine proprietäre Blackbox.",
     "about.h2power": "Was die Vorhersagen antreibt",
     "about.power1t": "Führende globale Modelle",
     "about.power1b": "Aktuelle Bedingungen und der 16-Tage-Ausblick verbinden die wichtigsten nationalen und internationalen Wetterdienstmodelle zu einer einzigen bestmöglichen Vorhersage.",
@@ -857,8 +857,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Branchenspezifische Erkenntnisse auf einen Blick — Ertrag aus Solar- und Windenergie, Luftfahrt, Landwirtschaft und maritime Bedingungen."
   },
   "fr": {
-    "about.h1": "À propos de SkyCast",
-    "about.intro": "SkyCast est une plateforme indépendante d'intelligence météorologique couvrant plus de 1,15 million de villes, communes, villages et aéroports dans le monde, en 30 langues. Chaque prévision, mesure de la qualité de l'air, taux de pollen et moyenne climatique provient des meilleures sciences météorologiques ouvertes au monde — transparentes et rigoureusement éprouvées, jamais une boîte noire propriétaire.",
+    "about.h1": "À propos de Weathervio",
+    "about.intro": "Weathervio est une plateforme indépendante d'intelligence météorologique couvrant plus de 1,15 million de villes, communes, villages et aéroports dans le monde, en 30 langues. Chaque prévision, mesure de la qualité de l'air, taux de pollen et moyenne climatique provient des meilleures sciences météorologiques ouvertes au monde — transparentes et rigoureusement éprouvées, jamais une boîte noire propriétaire.",
     "about.h2power": "Sur quoi reposent les prévisions",
     "about.power1t": "Les meilleurs modèles mondiaux",
     "about.power1b": "Les conditions en temps réel et les prévisions à 16 jours combinent les principaux modèles des services météorologiques nationaux et internationaux en une seule prévision optimale.",
@@ -1279,8 +1279,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Renseignements sectoriels — production solaire et éolienne, aviation, agriculture et conditions maritimes.",
   },
   "es": {
-    "about.h1": "Acerca de SkyCast",
-    "about.intro": "SkyCast es una plataforma independiente de inteligencia meteorológica que cubre más de 1,15 millones de ciudades, pueblos, aldeas y aeropuertos de todo el mundo, en 30 idiomas. Cada pronóstico, lectura de calidad del aire, nivel de polen y promedio climático procede de la ciencia meteorológica abierta más avanzada del mundo: transparente y rigurosamente probada, nunca una caja negra propietaria.",
+    "about.h1": "Acerca de Weathervio",
+    "about.intro": "Weathervio es una plataforma independiente de inteligencia meteorológica que cubre más de 1,15 millones de ciudades, pueblos, aldeas y aeropuertos de todo el mundo, en 30 idiomas. Cada pronóstico, lectura de calidad del aire, nivel de polen y promedio climático procede de la ciencia meteorológica abierta más avanzada del mundo: transparente y rigurosamente probada, nunca una caja negra propietaria.",
     "about.h2power": "Qué hay detrás de los pronósticos",
     "about.power1t": "Modelos globales de referencia",
     "about.power1b": "Las condiciones en directo y la previsión a 16 días combinan los principales modelos de los servicios meteorológicos nacionales e internacionales en un único pronóstico de máxima precisión.",
@@ -1701,8 +1701,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Inteligencia sectorial: producción de energía solar y eólica, aviación, agricultura y condiciones marinas."
   },
   "it": {
-    "about.h1": "Informazioni su SkyCast",
-    "about.intro": "SkyCast è una piattaforma indipendente di meteo-intelligence che copre oltre 1,15 milioni di città, paesi, villaggi e aeroporti in tutto il mondo, in 30 lingue. Ogni previsione, rilevazione della qualità dell'aria, livello di pollini e media climatica attinge alla più autorevole scienza meteorologica aperta del mondo: trasparente e accuratamente testata, mai una scatola nera proprietaria.",
+    "about.h1": "Informazioni su Weathervio",
+    "about.intro": "Weathervio è una piattaforma indipendente di meteo-intelligence che copre oltre 1,15 milioni di città, paesi, villaggi e aeroporti in tutto il mondo, in 30 lingue. Ogni previsione, rilevazione della qualità dell'aria, livello di pollini e media climatica attinge alla più autorevole scienza meteorologica aperta del mondo: trasparente e accuratamente testata, mai una scatola nera proprietaria.",
     "about.h2power": "Cosa alimenta le previsioni",
     "about.power1t": "Modelli globali di riferimento",
     "about.power1b": "Le condizioni in tempo reale e l'outlook a 16 giorni combinano i principali modelli dei servizi meteorologici nazionali e internazionali in un'unica previsione di massima attendibilità.",
@@ -2123,8 +2123,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informazioni per settori specifici — resa energetica solare ed eolica, aviazione, agricoltura e condizioni marine."
   },
   "pt": {
-    "about.h1": "Sobre o SkyCast",
-    "about.intro": "O SkyCast é uma plataforma independente de inteligência meteorológica que abrange mais de 1,15 milhão de cidades, vilas, povoações e aeroportos em todo o mundo, em 30 idiomas. Cada previsão, leitura de qualidade do ar, nível de pólen e média climática provém da ciência meteorológica aberta de referência mundial — transparente e rigorosamente testada, nunca uma caixa preta proprietária.",
+    "about.h1": "Sobre o Weathervio",
+    "about.intro": "O Weathervio é uma plataforma independente de inteligência meteorológica que abrange mais de 1,15 milhão de cidades, vilas, povoações e aeroportos em todo o mundo, em 30 idiomas. Cada previsão, leitura de qualidade do ar, nível de pólen e média climática provém da ciência meteorológica aberta de referência mundial — transparente e rigorosamente testada, nunca uma caixa preta proprietária.",
     "about.h2power": "O que sustenta as previsões",
     "about.power1t": "Os principais modelos globais",
     "about.power1b": "As condições em tempo real e a previsão a 16 dias combinam os principais modelos dos serviços meteorológicos nacionais e internacionais numa única previsão consolidada.",
@@ -2545,8 +2545,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informação específica por setor — produção de energia solar e eólica, aviação, agricultura e condições marítimas."
   },
   "nl": {
-    "about.h1": "Over SkyCast",
-    "about.intro": "SkyCast is een onafhankelijk weerintelligentieplatform dat wereldwijd meer dan 1,15 miljoen steden, dorpen, gehuchten en luchthavens bestrijkt, in 30 talen. Elke voorspelling, luchtkwaliteitsmeting, pollenwaarde en klimaatgemiddelde komt voort uit de toonaangevende open meteorologische wetenschap ter wereld — transparant en grondig getest, nooit een gesloten propriëtaire black box.",
+    "about.h1": "Over Weathervio",
+    "about.intro": "Weathervio is een onafhankelijk weerintelligentieplatform dat wereldwijd meer dan 1,15 miljoen steden, dorpen, gehuchten en luchthavens bestrijkt, in 30 talen. Elke voorspelling, luchtkwaliteitsmeting, pollenwaarde en klimaatgemiddelde komt voort uit de toonaangevende open meteorologische wetenschap ter wereld — transparant en grondig getest, nooit een gesloten propriëtaire black box.",
     "about.h2power": "Waarop de voorspellingen draaien",
     "about.power1t": "Toonaangevende wereldmodellen",
     "about.power1b": "De actuele omstandigheden en de 16-daagse vooruitzichten combineren de belangrijkste nationale en internationale weerdienstmodellen tot één optimale voorspelling.",
@@ -2967,8 +2967,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sectorspecifieke informatie — opbrengst van zonne- en windenergie, luchtvaart, landbouw en omstandigheden op zee."
   },
   "pl": {
-    "about.h1": "O SkyCast",
-    "about.intro": "SkyCast to niezależna platforma analiz pogodowych obejmująca ponad 1,15 miliona miast, miasteczek, wsi i lotnisk na całym świecie, w 30 językach. Każda prognoza, pomiar jakości powietrza, poziom pyłków i średnia klimatyczna pochodzą z czołowej światowej, otwartej nauki meteorologicznej — przejrzystej i dobrze przetestowanej, nigdy z zamkniętej, własnościowej czarnej skrzynki.",
+    "about.h1": "O Weathervio",
+    "about.intro": "Weathervio to niezależna platforma analiz pogodowych obejmująca ponad 1,15 miliona miast, miasteczek, wsi i lotnisk na całym świecie, w 30 językach. Każda prognoza, pomiar jakości powietrza, poziom pyłków i średnia klimatyczna pochodzą z czołowej światowej, otwartej nauki meteorologicznej — przejrzystej i dobrze przetestowanej, nigdy z zamkniętej, własnościowej czarnej skrzynki.",
     "about.h2power": "Co napędza prognozy",
     "about.power1t": "Czołowe modele globalne",
     "about.power1b": "Bieżące warunki i prognoza 16-dniowa łączą najważniejsze krajowe i międzynarodowe modele służb meteorologicznych w jedną, najlepiej oszacowaną prognozę.",
@@ -3389,8 +3389,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Wiedza dostosowana do branży — uzysk energii słonecznej i wiatrowej, lotnictwo, rolnictwo i warunki morskie."
   },
   "ru": {
-    "about.h1": "О SkyCast",
-    "about.intro": "SkyCast — независимая платформа метеорологической аналитики, охватывающая более 1,15 млн городов, посёлков, деревень и аэропортов по всему миру на 30 языках. Каждый прогноз, замер качества воздуха, уровень пыльцы и климатическая норма берутся из ведущей мировой открытой метеонауки — прозрачной и тщательно проверенной, а не из закрытого «чёрного ящика».",
+    "about.h1": "О Weathervio",
+    "about.intro": "Weathervio — независимая платформа метеорологической аналитики, охватывающая более 1,15 млн городов, посёлков, деревень и аэропортов по всему миру на 30 языках. Каждый прогноз, замер качества воздуха, уровень пыльцы и климатическая норма берутся из ведущей мировой открытой метеонауки — прозрачной и тщательно проверенной, а не из закрытого «чёрного ящика».",
     "about.h2power": "Что лежит в основе прогнозов",
     "about.power1t": "Ведущие глобальные модели",
     "about.power1b": "Текущая погода и прогноз на 16 дней объединяют важнейшие национальные и международные модели метеослужб в единый наиболее точный прогноз.",
@@ -3810,8 +3810,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Отраслевая аналитика — выработка солнечной и ветровой энергии, авиация, сельское хозяйство и морские условия."
   },
   "uk": {
-    "about.h1": "Про SkyCast",
-    "about.intro": "SkyCast — незалежна платформа метеорологічної аналітики, що охоплює понад 1,15 мільйона міст, містечок, сіл та аеропортів по всьому світу 30 мовами. Кожен прогноз, показник якості повітря, рівень пилку та кліматичні середні значення спираються на провідну світову відкриту метеорологічну науку — прозору й ретельно перевірену, а не на закритий пропрієтарний алгоритм.",
+    "about.h1": "Про Weathervio",
+    "about.intro": "Weathervio — незалежна платформа метеорологічної аналітики, що охоплює понад 1,15 мільйона міст, містечок, сіл та аеропортів по всьому світу 30 мовами. Кожен прогноз, показник якості повітря, рівень пилку та кліматичні середні значення спираються на провідну світову відкриту метеорологічну науку — прозору й ретельно перевірену, а не на закритий пропрієтарний алгоритм.",
     "about.h2power": "На чому ґрунтуються прогнози",
     "about.power1t": "Провідні світові моделі",
     "about.power1b": "Поточні умови та прогноз на 16 днів поєднують найкращі національні та міжнародні моделі метеослужб в єдиний оптимальний прогноз.",
@@ -4231,8 +4231,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Галузева аналітика — вироблення сонячної та вітрової енергії, авіація, сільське господарство та морські умови."
   },
   "ro": {
-    "about.h1": "Despre SkyCast",
-    "about.intro": "SkyCast este o platformă independentă de inteligență meteorologică care acoperă peste 1,15 milioane de orașe, localități, sate și aeroporturi din întreaga lume, în 30 de limbi. Fiecare prognoză, valoare a calității aerului, nivel de polen și medie climatică provine din cele mai avansate cercetări meteorologice deschise din lume — transparente și testate temeinic, niciodată o cutie neagră proprietară.",
+    "about.h1": "Despre Weathervio",
+    "about.intro": "Weathervio este o platformă independentă de inteligență meteorologică care acoperă peste 1,15 milioane de orașe, localități, sate și aeroporturi din întreaga lume, în 30 de limbi. Fiecare prognoză, valoare a calității aerului, nivel de polen și medie climatică provine din cele mai avansate cercetări meteorologice deschise din lume — transparente și testate temeinic, niciodată o cutie neagră proprietară.",
     "about.h2power": "Ce stă la baza prognozelor",
     "about.power1t": "Modele globale de top",
     "about.power1b": "Condițiile în timp real și prognoza pe 16 zile îmbină cele mai performante modele ale serviciilor meteorologice naționale și internaționale într-o singură prognoză cu cea mai bună estimare.",
@@ -4652,8 +4652,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informații specifice fiecărui sector — randament energetic solar și eolian, aviație, agricultură și condiții maritime."
   },
   "el": {
-    "about.h1": "Σχετικά με το SkyCast",
-    "about.intro": "Το SkyCast είναι μια ανεξάρτητη πλατφόρμα μετεωρολογικής ευφυΐας που καλύπτει πάνω από 1,15 εκατομμύρια πόλεις, κωμοπόλεις, χωριά και αεροδρόμια σε όλον τον κόσμο, σε 30 γλώσσες. Κάθε πρόγνωση, μέτρηση ποιότητας αέρα, επίπεδο γύρης και κλιματικός μέσος όρος αντλείται από την κορυφαία ανοιχτή μετεωρολογική επιστήμη παγκοσμίως — διαφανής και καλά ελεγμένη, ποτέ ένα κλειστό, ιδιόκτητο μαύρο κουτί.",
+    "about.h1": "Σχετικά με το Weathervio",
+    "about.intro": "Το Weathervio είναι μια ανεξάρτητη πλατφόρμα μετεωρολογικής ευφυΐας που καλύπτει πάνω από 1,15 εκατομμύρια πόλεις, κωμοπόλεις, χωριά και αεροδρόμια σε όλον τον κόσμο, σε 30 γλώσσες. Κάθε πρόγνωση, μέτρηση ποιότητας αέρα, επίπεδο γύρης και κλιματικός μέσος όρος αντλείται από την κορυφαία ανοιχτή μετεωρολογική επιστήμη παγκοσμίως — διαφανής και καλά ελεγμένη, ποτέ ένα κλειστό, ιδιόκτητο μαύρο κουτί.",
     "about.h2power": "Τι τροφοδοτεί τις προγνώσεις",
     "about.power1t": "Κορυφαία παγκόσμια μοντέλα",
     "about.power1b": "Οι ζωντανές συνθήκες και η πρόγνωση 16 ημερών συνδυάζουν τα κορυφαία εθνικά και διεθνή μετεωρολογικά μοντέλα σε μία ενιαία, βέλτιστη εκτίμηση πρόγνωσης.",
@@ -5073,8 +5073,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Εξειδικευμένες πληροφορίες ανά τομέα — απόδοση ηλιακής & αιολικής ενέργειας, αεροπορία, γεωργία και θαλάσσιες συνθήκες."
   },
   "cs": {
-    "about.h1": "O aplikaci SkyCast",
-    "about.intro": "SkyCast je nezávislá platforma meteorologické inteligence, která pokrývá více než 1,15 milionu měst, městeček, vesnic a letišť po celém světě ve 30 jazycích. Každá předpověď, hodnota kvality ovzduší, hladina pylu i klimatický průměr vychází z předních otevřených meteorologických věd světa — transparentně a důkladně ověřeno, nikdy ne jako uzavřená černá skříňka.",
+    "about.h1": "O aplikaci Weathervio",
+    "about.intro": "Weathervio je nezávislá platforma meteorologické inteligence, která pokrývá více než 1,15 milionu měst, městeček, vesnic a letišť po celém světě ve 30 jazycích. Každá předpověď, hodnota kvality ovzduší, hladina pylu i klimatický průměr vychází z předních otevřených meteorologických věd světa — transparentně a důkladně ověřeno, nikdy ne jako uzavřená černá skříňka.",
     "about.h2power": "Na čem stojí předpovědi",
     "about.power1t": "Přední globální modely",
     "about.power1b": "Aktuální podmínky i šestnáctidenní výhled spojují nejlepší národní a mezinárodní modely meteorologických služeb do jediné optimální předpovědi.",
@@ -5494,8 +5494,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informace pro konkrétní obory – výnos solární a větrné energie, letectví, zemědělství a podmínky na moři."
   },
   "sk": {
-    "about.h1": "O aplikácii SkyCast",
-    "about.intro": "SkyCast je nezávislá platforma pre meteorologickú inteligenciu, ktorá pokrýva viac než 1,15 milióna miest, obcí, dedín a letísk po celom svete v 30 jazykoch. Každá predpoveď, údaj o kvalite ovzdušia, hladina peľu i klimatický priemer vychádzajú zo špičkovej svetovej otvorenej meteorologickej vedy — transparentne a dôkladne overené, nikdy nie ako uzavretá čierna skrinka.",
+    "about.h1": "O aplikácii Weathervio",
+    "about.intro": "Weathervio je nezávislá platforma pre meteorologickú inteligenciu, ktorá pokrýva viac než 1,15 milióna miest, obcí, dedín a letísk po celom svete v 30 jazykoch. Každá predpoveď, údaj o kvalite ovzdušia, hladina peľu i klimatický priemer vychádzajú zo špičkovej svetovej otvorenej meteorologickej vedy — transparentne a dôkladne overené, nikdy nie ako uzavretá čierna skrinka.",
     "about.h2power": "Na čom stoja predpovede",
     "about.power1t": "Špičkové globálne modely",
     "about.power1b": "Aktuálne podmienky a 16-dňový výhľad spájajú popredné národné aj medzinárodné modely meteorologických služieb do jednej najlepšej odhadovanej predpovede.",
@@ -5915,8 +5915,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informácie pre konkrétne odvetvia — výnos solárnej a veternej energie, letectvo, poľnohospodárstvo a námorné podmienky."
   },
   "hu": {
-    "about.h1": "A SkyCastról",
-    "about.intro": "A SkyCast egy független időjárás-intelligencia platform, amely világszerte több mint 1,15 millió várost, kisvárost, falut és repülőteret fed le, 30 nyelven. Minden előrejelzés, levegőminőség-érték, pollenszint és éghajlati átlag a világ vezető, nyílt meteorológiai tudományából származik – átlátható és alaposan tesztelt, soha nem egy zárt, átláthatatlan rendszer.",
+    "about.h1": "A Weathervioról",
+    "about.intro": "A Weathervio egy független időjárás-intelligencia platform, amely világszerte több mint 1,15 millió várost, kisvárost, falut és repülőteret fed le, 30 nyelven. Minden előrejelzés, levegőminőség-érték, pollenszint és éghajlati átlag a világ vezető, nyílt meteorológiai tudományából származik – átlátható és alaposan tesztelt, soha nem egy zárt, átláthatatlan rendszer.",
     "about.h2power": "Mi hajtja az előrejelzéseket",
     "about.power1t": "Vezető globális modellek",
     "about.power1b": "Az aktuális viszonyok és a 16 napos kilátás a legjelentősebb nemzeti és nemzetközi időjárás-szolgálati modelleket egyetlen, legjobb becslésű előrejelzéssé ötvözi.",
@@ -6336,8 +6336,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Ágazatspecifikus információk – nap- és szélenergia-hozam, légi közlekedés, mezőgazdaság és tengeri viszonyok.",
   },
   "sv": {
-    "about.h1": "Om SkyCast",
-    "about.intro": "SkyCast är en oberoende plattform för väderintelligens som täcker fler än 1,15 miljoner städer, orter, byar och flygplatser världen över, på 30 språk. Varje prognos, luftkvalitetsmätning, pollennivå och klimatnormal hämtas från världens ledande öppna meteorologiska vetenskap – transparent och väl beprövad, aldrig en låst svart låda.",
+    "about.h1": "Om Weathervio",
+    "about.intro": "Weathervio är en oberoende plattform för väderintelligens som täcker fler än 1,15 miljoner städer, orter, byar och flygplatser världen över, på 30 språk. Varje prognos, luftkvalitetsmätning, pollennivå och klimatnormal hämtas från världens ledande öppna meteorologiska vetenskap – transparent och väl beprövad, aldrig en låst svart låda.",
     "about.h2power": "Vad som driver prognoserna",
     "about.power1t": "Ledande globala modeller",
     "about.power1b": "Aktuella förhållanden och 16-dygnsprognosen kombinerar de främsta nationella och internationella vädertjänsternas modeller till en enda bästa samlade prognos.",
@@ -6757,8 +6757,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorsspecifik information – energiutbyte från sol- och vindkraft, flyg, jordbruk och förhållanden till sjöss.",
   },
   "da": {
-    "about.h1": "Om SkyCast",
-    "about.intro": "SkyCast er en uafhængig platform for vejrintelligens, der dækker mere end 1,15 millioner byer, landsbyer og lufthavne verden over på 30 sprog. Hver vejrudsigt, luftkvalitetsmåling, pollental og klimagennemsnit bygger på verdens førende åbne meteorologiske forskning - gennemsigtig og grundigt testet, aldrig en lukket sort boks.",
+    "about.h1": "Om Weathervio",
+    "about.intro": "Weathervio er en uafhængig platform for vejrintelligens, der dækker mere end 1,15 millioner byer, landsbyer og lufthavne verden over på 30 sprog. Hver vejrudsigt, luftkvalitetsmåling, pollental og klimagennemsnit bygger på verdens førende åbne meteorologiske forskning - gennemsigtig og grundigt testet, aldrig en lukket sort boks.",
     "about.h2power": "Det driver vejrudsigterne",
     "about.power1t": "Førende globale modeller",
     "about.power1b": "Aktuelle forhold og 16-dages udsigten kombinerer de fremmeste nationale og internationale vejrtjenesters modeller til én samlet bedste vejrudsigt.",
@@ -7178,8 +7178,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorspecifik viden — udbytte fra sol- og vindenergi, luftfart, landbrug og maritime forhold."
   },
   "fi": {
-    "about.h1": "Tietoa SkyCastista",
-    "about.intro": "SkyCast on riippumaton sääälypalvelu, joka kattaa yli 1,15 miljoonaa kaupunkia, taajamaa, kylää ja lentoasemaa ympäri maailman 30 kielellä. Jokainen ennuste, ilmanlaadun lukema, siitepölytaso ja ilmaston keskiarvo perustuu maailman johtavaan avoimeen meteorologiseen tieteeseen — läpinäkyvään ja hyvin testattuun, ei koskaan suljettuun mustaan laatikkoon.",
+    "about.h1": "Tietoa Weathervioista",
+    "about.intro": "Weathervio on riippumaton sääälypalvelu, joka kattaa yli 1,15 miljoonaa kaupunkia, taajamaa, kylää ja lentoasemaa ympäri maailman 30 kielellä. Jokainen ennuste, ilmanlaadun lukema, siitepölytaso ja ilmaston keskiarvo perustuu maailman johtavaan avoimeen meteorologiseen tieteeseen — läpinäkyvään ja hyvin testattuun, ei koskaan suljettuun mustaan laatikkoon.",
     "about.h2power": "Mihin ennusteet perustuvat",
     "about.power1t": "Johtavat globaalit mallit",
     "about.power1b": "Reaaliaikaiset olosuhteet ja 16 päivän näkymä yhdistävät kansallisten ja kansainvälisten sääpalvelujen huippumallit yhdeksi parhaaksi mahdolliseksi ennusteeksi.",
@@ -7599,8 +7599,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Toimialakohtaista tietoa – aurinko- ja tuulienergian tuotto, ilmailu, maatalous ja meriolosuhteet."
   },
   "nb": {
-    "about.h1": "Om SkyCast",
-    "about.intro": "SkyCast er en uavhengig værdataplattform som dekker over 1,15 millioner byer, tettsteder, landsbyer og flyplasser over hele verden, på 30 språk. Hvert varsel, hver luftkvalitetsmåling, pollennivå og klimanormal er hentet fra verdens ledende åpne meteorologiske forskning – transparent og grundig testet, aldri en lukket, proprietær løsning.",
+    "about.h1": "Om Weathervio",
+    "about.intro": "Weathervio er en uavhengig værdataplattform som dekker over 1,15 millioner byer, tettsteder, landsbyer og flyplasser over hele verden, på 30 språk. Hvert varsel, hver luftkvalitetsmåling, pollennivå og klimanormal er hentet fra verdens ledende åpne meteorologiske forskning – transparent og grundig testet, aldri en lukket, proprietær løsning.",
     "about.h2power": "Hva som driver værvarslene",
     "about.power1t": "Ledende globale modeller",
     "about.power1b": "Sanntidsforhold og 16-dagersutsikten kombinerer de fremste nasjonale og internasjonale værtjenestemodellene til ett samlet, best mulig varsel.",
@@ -8020,8 +8020,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Bransjespesifikk innsikt — produksjon fra sol- og vindenergi, luftfart, landbruk og forhold til sjøs."
   },
   "bg": {
-    "about.h1": "За SkyCast",
-    "about.intro": "SkyCast е независима платформа за метеорологична информация, която обхваща над 1,15 милиона градове, населени места, села и летища по целия свят, на 30 езика. Всяка прогноза, всяко измерване на качеството на въздуха, всяко ниво на полен и всяка климатична норма се основават на водещата световна открита метеорологична наука — прозрачна и добре проверена, а не затворена частна система.",
+    "about.h1": "За Weathervio",
+    "about.intro": "Weathervio е независима платформа за метеорологична информация, която обхваща над 1,15 милиона градове, населени места, села и летища по целия свят, на 30 езика. Всяка прогноза, всяко измерване на качеството на въздуха, всяко ниво на полен и всяка климатична норма се основават на водещата световна открита метеорологична наука — прозрачна и добре проверена, а не затворена частна система.",
     "about.h2power": "На какво се основават прогнозите",
     "about.power1t": "Водещи световни модели",
     "about.power1b": "Текущите условия и 16-дневната прогноза съчетават най-добрите национални и международни модели на метеорологичните служби в една обобщена прогноза с най-точна оценка.",
@@ -8441,8 +8441,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Специализирана информация по сектори — добив на слънчева и вятърна енергия, авиация, селско стопанство и морски условия.",
   },
   "hr": {
-    "about.h1": "O aplikaciji SkyCast",
-    "about.intro": "SkyCast je neovisna platforma za vremensku inteligenciju koja pokriva više od 1,15 milijuna gradova, mjesta, sela i zračnih luka diljem svijeta, na 30 jezika. Svaka prognoza, mjerenje kvalitete zraka, razina peludi i klimatski prosjek temelje se na vodećoj svjetskoj otvorenoj meteorološkoj znanosti — transparentnoj i temeljito provjerenoj, nikada na zatvorenoj vlasničkoj crnoj kutiji.",
+    "about.h1": "O aplikaciji Weathervio",
+    "about.intro": "Weathervio je neovisna platforma za vremensku inteligenciju koja pokriva više od 1,15 milijuna gradova, mjesta, sela i zračnih luka diljem svijeta, na 30 jezika. Svaka prognoza, mjerenje kvalitete zraka, razina peludi i klimatski prosjek temelje se na vodećoj svjetskoj otvorenoj meteorološkoj znanosti — transparentnoj i temeljito provjerenoj, nikada na zatvorenoj vlasničkoj crnoj kutiji.",
     "about.h2power": "Što pokreće prognoze",
     "about.power1t": "Vodeći globalni modeli",
     "about.power1b": "Trenutačni uvjeti i 16-dnevna prognoza spajaju najistaknutije nacionalne i međunarodne modele meteoroloških službi u jednu najbolju procjenu prognoze.",
@@ -8862,8 +8862,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Informacije za pojedine sektore — prinos energije sunca i vjetra, zrakoplovstvo, poljoprivreda i uvjeti na moru.",
   },
   "sl": {
-    "about.h1": "O platformi SkyCast",
-    "about.intro": "SkyCast je neodvisna platforma za vremensko obveščanje, ki v 30 jezikih pokriva več kot 1,15 milijona mest, krajev, vasi in letališč po vsem svetu. Vsaka napoved, meritev kakovosti zraka, raven cvetnega prahu in podnebno povprečje izhajajo iz vodilne svetovne odprte meteorološke znanosti — pregledne in temeljito preverjene, nikoli iz zaprte, lastniške črne skrinjice.",
+    "about.h1": "O platformi Weathervio",
+    "about.intro": "Weathervio je neodvisna platforma za vremensko obveščanje, ki v 30 jezikih pokriva več kot 1,15 milijona mest, krajev, vasi in letališč po vsem svetu. Vsaka napoved, meritev kakovosti zraka, raven cvetnega prahu in podnebno povprečje izhajajo iz vodilne svetovne odprte meteorološke znanosti — pregledne in temeljito preverjene, nikoli iz zaprte, lastniške črne skrinjice.",
     "about.h2power": "Na čem temeljijo napovedi",
     "about.power1t": "Vodilni globalni modeli",
     "about.power1b": "Trenutne razmere in 16-dnevna napoved združujejo najpomembnejše modele nacionalnih in mednarodnih vremenskih služb v eno samo najboljšo oceno napovedi.",
@@ -9283,8 +9283,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektorsko prilagojeni vpogledi — donos sončne in vetrne energije, letalstvo, kmetijstvo in razmere na morju."
   },
   "lt": {
-    "about.h1": "Apie „SkyCast“",
-    "about.intro": "„SkyCast“ – tai nepriklausoma orų analizės platforma, apimanti daugiau nei 1,15 mln. miestų, miestelių, kaimų ir oro uostų visame pasaulyje 30 kalbų. Kiekviena prognozė, oro kokybės rodmuo, žiedadulkių kiekis ir klimato vidurkis remiasi pažangiausiu pasaulio atviruoju meteorologijos mokslu – skaidriu ir kruopščiai patikrintu, o ne uždara nuosava sistema.",
+    "about.h1": "Apie „Weathervio“",
+    "about.intro": "„Weathervio“ – tai nepriklausoma orų analizės platforma, apimanti daugiau nei 1,15 mln. miestų, miestelių, kaimų ir oro uostų visame pasaulyje 30 kalbų. Kiekviena prognozė, oro kokybės rodmuo, žiedadulkių kiekis ir klimato vidurkis remiasi pažangiausiu pasaulio atviruoju meteorologijos mokslu – skaidriu ir kruopščiai patikrintu, o ne uždara nuosava sistema.",
     "about.h2power": "Kuo grindžiamos prognozės",
     "about.power1t": "Pirmaujantys pasaulio modeliai",
     "about.power1b": "Esamos sąlygos ir 16 dienų prognozė sujungia žymiausius nacionalinių ir tarptautinių orų tarnybų modelius į vieną tiksliausią prognozę.",
@@ -9704,8 +9704,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektoriui pritaikyta informacija — saulės ir vėjo energijos gamyba, aviacijos, žemės ūkio ir jūrų sąlygos.",
   },
   "lv": {
-    "about.h1": "Par SkyCast",
-    "about.intro": "SkyCast ir neatkarīga laikapstākļu izlūkošanas platforma, kas aptver vairāk nekā 1,15 miljonus pilsētu, mazpilsētu, ciematu un lidostu visā pasaulē 30 valodās. Katra prognoze, gaisa kvalitātes rādījums, putekšņu līmenis un klimata vidējais rādītājs balstās uz pasaulē vadošo atklāto meteoroloģijas zinātni — caurskatāmu un rūpīgi pārbaudītu, nekad nevis slēgtu, patentētu melno kasti.",
+    "about.h1": "Par Weathervio",
+    "about.intro": "Weathervio ir neatkarīga laikapstākļu izlūkošanas platforma, kas aptver vairāk nekā 1,15 miljonus pilsētu, mazpilsētu, ciematu un lidostu visā pasaulē 30 valodās. Katra prognoze, gaisa kvalitātes rādījums, putekšņu līmenis un klimata vidējais rādītājs balstās uz pasaulē vadošo atklāto meteoroloģijas zinātni — caurskatāmu un rūpīgi pārbaudītu, nekad nevis slēgtu, patentētu melno kasti.",
     "about.h2power": "Kas nodrošina prognozes",
     "about.power1t": "Vadošie globālie modeļi",
     "about.power1b": "Pašreizējie apstākļi un 16 dienu prognoze apvieno galvenos nacionālo un starptautisko meteoroloģijas dienestu modeļus vienā labākā novērtējuma prognozē.",
@@ -10125,8 +10125,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Nozarei specifiska informācija — saules un vēja enerģijas ražīgums, aviācija, lauksaimniecība un jūras apstākļi."
   },
   "et": {
-    "about.h1": "SkyCastist",
-    "about.intro": "SkyCast on sõltumatu ilmaintelligentsuse platvorm, mis hõlmab üle 1,15 miljoni linna, aleviku, küla ja lennujaama kogu maailmas ning töötab 30 keeles. Iga prognoos, õhukvaliteedi näit, õietolmu tase ja kliimakeskmine põhineb maailma juhtival avatud meteoroloogiateadusel — läbipaistval ja põhjalikult testitul, mitte kunagi suletud kinnisel mustal kastil.",
+    "about.h1": "Weathervioist",
+    "about.intro": "Weathervio on sõltumatu ilmaintelligentsuse platvorm, mis hõlmab üle 1,15 miljoni linna, aleviku, küla ja lennujaama kogu maailmas ning töötab 30 keeles. Iga prognoos, õhukvaliteedi näit, õietolmu tase ja kliimakeskmine põhineb maailma juhtival avatud meteoroloogiateadusel — läbipaistval ja põhjalikult testitul, mitte kunagi suletud kinnisel mustal kastil.",
     "about.h2power": "Mis prognoose toidab",
     "about.power1t": "Juhtivad globaalsed mudelid",
     "about.power1b": "Hetkeolud ja 16-päevane prognoos ühendavad juhtivad riiklikud ja rahvusvahelised ilmateenistuste mudelid üheks parima hinnangu prognoosiks.",
@@ -10546,8 +10546,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Valdkonnapõhine teave — päikese- ja tuuleenergia toodang, lennundus, põllumajandus ja meretingimused."
   },
   "ca": {
-    "about.h1": "Sobre SkyCast",
-    "about.intro": "SkyCast és una plataforma independent d'intel·ligència meteorològica que cobreix més d'1,15 milions de ciutats, pobles, viles i aeroports de tot el món, en 30 idiomes. Cada predicció, lectura de qualitat de l'aire, nivell de pol·len i mitjana climàtica prové de la ciència meteorològica oberta més puntera del món: transparent i ben provada, mai una caixa negra propietària.",
+    "about.h1": "Sobre Weathervio",
+    "about.intro": "Weathervio és una plataforma independent d'intel·ligència meteorològica que cobreix més d'1,15 milions de ciutats, pobles, viles i aeroports de tot el món, en 30 idiomes. Cada predicció, lectura de qualitat de l'aire, nivell de pol·len i mitjana climàtica prové de la ciència meteorològica oberta més puntera del món: transparent i ben provada, mai una caixa negra propietària.",
     "about.h2power": "Què hi ha darrere de les prediccions",
     "about.power1t": "Models globals de referència",
     "about.power1b": "Les condicions en directe i la previsió a 16 dies combinen els principals models dels serveis meteorològics nacionals i internacionals en una única predicció de millor estimació.",
@@ -10967,8 +10967,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Intel·ligència per sectors: producció d'energia solar i eòlica, aviació, agricultura i condicions marítimes."
   },
   "is": {
-    "about.h1": "Um SkyCast",
-    "about.intro": "SkyCast er sjálfstæður veðurupplýsingavettvangur sem nær yfir meira en 1,15 milljónir borga, bæja, þorpa og flugvalla um allan heim, á 30 tungumálum. Hver veðurspá, loftgæðamæling, frjókornastig og loftslagsmeðaltal er sótt í fremstu opnu veðurfræðivísindi heims — gegnsætt og vel prófað, aldrei lokaður og leyndur svartur kassi.",
+    "about.h1": "Um Weathervio",
+    "about.intro": "Weathervio er sjálfstæður veðurupplýsingavettvangur sem nær yfir meira en 1,15 milljónir borga, bæja, þorpa og flugvalla um allan heim, á 30 tungumálum. Hver veðurspá, loftgæðamæling, frjókornastig og loftslagsmeðaltal er sótt í fremstu opnu veðurfræðivísindi heims — gegnsætt og vel prófað, aldrei lokaður og leyndur svartur kassi.",
     "about.h2power": "Hvað knýr veðurspárnar",
     "about.power1t": "Fremstu heimslíkön",
     "about.power1b": "Núverandi aðstæður og 16 daga horfurnar sameina fremstu líkön innlendra og alþjóðlegra veðurstofa í eina bestu mögulegu veðurspá.",
@@ -11388,8 +11388,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sérsniðin greining eftir geirum — orkuframleiðsla sólar og vinds, flug, landbúnaður og aðstæður á sjó."
   },
   "tr": {
-    "about.h1": "SkyCast Hakkında",
-    "about.intro": "SkyCast, dünya genelinde 1,15 milyondan fazla şehri, kasabayı, köyü ve havalimanını 30 dilde kapsayan bağımsız bir hava durumu zekâsı platformudur. Her hava tahmini, hava kalitesi ölçümü, polen düzeyi ve iklim ortalaması, dünyanın önde gelen açık meteoroloji biliminden alınır; şeffaf ve iyi test edilmiştir, asla kapalı bir kara kutu değildir.",
+    "about.h1": "Weathervio Hakkında",
+    "about.intro": "Weathervio, dünya genelinde 1,15 milyondan fazla şehri, kasabayı, köyü ve havalimanını 30 dilde kapsayan bağımsız bir hava durumu zekâsı platformudur. Her hava tahmini, hava kalitesi ölçümü, polen düzeyi ve iklim ortalaması, dünyanın önde gelen açık meteoroloji biliminden alınır; şeffaf ve iyi test edilmiştir, asla kapalı bir kara kutu değildir.",
     "about.h2power": "Tahminlere güç veren nedir",
     "about.power1t": "Önde gelen küresel modeller",
     "about.power1b": "Anlık koşullar ve 16 günlük görünüm, önde gelen ulusal ve uluslararası hava durumu kurumu modellerini tek bir en iyi tahminde harmanlar.",
@@ -11809,8 +11809,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "Sektöre özel bilgiler — güneş ve rüzgâr enerjisi verimi, havacılık, tarım ve deniz koşulları.",
   },
   "ar": {
-    "about.h1": "عن SkyCast",
-    "about.intro": "‏SkyCast منصة مستقلة للذكاء الجوي تغطي أكثر من 1.15 مليون مدينة وبلدة وقرية ومطار حول العالم، بثلاثين لغة. كل توقع جوي وقراءة لجودة الهواء ومستوى لحبوب اللقاح ومعدل مناخي مستمدّ من أرقى علوم الأرصاد المفتوحة في العالم — شفّاف ومُختبَر بعناية، لا صندوق أسود احتكاري.",
+    "about.h1": "عن Weathervio",
+    "about.intro": "‏Weathervio منصة مستقلة للذكاء الجوي تغطي أكثر من 1.15 مليون مدينة وبلدة وقرية ومطار حول العالم، بثلاثين لغة. كل توقع جوي وقراءة لجودة الهواء ومستوى لحبوب اللقاح ومعدل مناخي مستمدّ من أرقى علوم الأرصاد المفتوحة في العالم — شفّاف ومُختبَر بعناية، لا صندوق أسود احتكاري.",
     "about.h2power": "ما الذي يقف خلف التوقعات",
     "about.power1t": "نماذج عالمية رائدة",
     "about.power1b": "تمزج الأحوال اللحظية وتوقعات الستة عشر يومًا أبرز نماذج خدمات الأرصاد الوطنية والدولية في توقع واحد يمثّل أفضل تقدير ممكن.",
@@ -12230,8 +12230,8 @@ export const EXTRA: Record<string, Dict> = {
     "page.proDesc": "معلومات متخصصة حسب القطاع — إنتاج الطاقة الشمسية وطاقة الرياح، والطيران، والزراعة، والأحوال البحرية."
   },
   "fa": {
-    "about.h1": "درباره SkyCast",
-    "about.intro": "SkyCast یک سکوی مستقل هواشناسی هوشمند است که بیش از ۱٫۱۵ میلیون شهر، شهرک، روستا و فرودگاه را در سراسر جهان و به ۳۰ زبان پوشش می‌دهد. هر پیش‌بینی، شاخص کیفیت هوا، سطح گرده و میانگین اقلیمی بر پایه پیشروترین دانش بازِ هواشناسی جهان به‌دست می‌آید؛ شفاف و به‌خوبی آزموده‌شده، نه یک جعبه سیاه اختصاصی.",
+    "about.h1": "درباره Weathervio",
+    "about.intro": "Weathervio یک سکوی مستقل هواشناسی هوشمند است که بیش از ۱٫۱۵ میلیون شهر، شهرک، روستا و فرودگاه را در سراسر جهان و به ۳۰ زبان پوشش می‌دهد. هر پیش‌بینی، شاخص کیفیت هوا، سطح گرده و میانگین اقلیمی بر پایه پیشروترین دانش بازِ هواشناسی جهان به‌دست می‌آید؛ شفاف و به‌خوبی آزموده‌شده، نه یک جعبه سیاه اختصاصی.",
     "about.h2power": "پشتوانه پیش‌بینی‌ها چیست",
     "about.power1t": "پیشروترین مدل‌های جهانی",
     "about.power1b": "شرایط زنده و چشم‌انداز ۱۶ روزه، برترین مدل‌های سرویس‌های هواشناسی ملی و بین‌المللی را در یک پیش‌بینی واحد و بهینه درهم می‌آمیزند.",

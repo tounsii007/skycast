@@ -240,7 +240,7 @@ describe("copilot · Gemini adapter", () => {
     expect(seen[0].headers["x-goog-api-key"]).toBe("gmk");
     expect(seen[0].url).toContain(":generateContent");
     // systemInstruction is present, contents start with the user preamble
-    expect(JSON.stringify(seen[0].body.systemInstruction)).toContain("SkyCast");
+    expect(JSON.stringify(seen[0].body.systemInstruction)).toContain("Weathervio");
 
     // Gemini's OpenAPI-subset schema must NOT carry additionalProperties (it
     // rejects it → HTTP 400), but must keep the real properties + required.
@@ -313,7 +313,7 @@ describe("copilot · OpenAI-compatible adapters (Groq / OpenRouter)", () => {
     const res = await POST(post(reqBody("Tunis?", "en")));
     await res.text();
     expect(seen[0].headers["authorization"]).toBe("Bearer ork");
-    expect(seen[0].headers["X-Title"]).toBe("SkyCast");
+    expect(seen[0].headers["X-Title"]).toBe("Weathervio");
     expect(seen[0].body.max_tokens).toBeDefined();
     expect(seen[0].body.model).toContain(":free");
   });

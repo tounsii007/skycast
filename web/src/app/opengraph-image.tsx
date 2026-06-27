@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 // file-convention metadata — absolute URLs are resolved by the framework, so no
 // metadataBase guess is needed. Mirrors the app shell palette (--color-bg
 // #060914, brand #4cc9ff, accent #8b7bff) so a shared link looks like the app.
-export const alt = "SkyCast — Weather Intelligence";
+export const alt = "Weathervio — Weather Intelligence";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,9 +49,9 @@ export default function OpengraphImage() {
           Global Weather Intelligence
         </div>
 
-        <div style={{ display: "flex", marginTop: 36, fontSize: 168, fontWeight: 700, letterSpacing: "-4px" }}>
-          <span style={{ color: "#4cc9ff" }}>Sky</span>
-          <span style={{ color: "#8b7bff" }}>Cast</span>
+        <div style={{ display: "flex", marginTop: 34, fontSize: 132, fontWeight: 700, letterSpacing: "-3px" }}>
+          <span style={{ color: "#4cc9ff" }}>Weather</span>
+          <span style={{ color: "#8b7bff" }}>vio</span>
         </div>
 
         <div style={{ display: "flex", marginTop: 24, fontSize: 46, color: "#e6edf7", fontWeight: 500 }}>

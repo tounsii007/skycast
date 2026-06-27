@@ -36,7 +36,7 @@ class SkycastApp extends ConsumerWidget {
     });
 
     return MaterialApp(
-      title: 'SKYCAST',
+      title: 'WEATHERVIO',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,

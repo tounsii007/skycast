@@ -1,4 +1,4 @@
-// Generates Flutter JSON assets from the SKYCAST web data sources:
+// Generates Flutter JSON assets from the WEATHERVIO web data sources:
 //   - assets/travel_data.json : { CATEGORY: [ {name,country,countryCode,lat,lon,blurb?}, ... ] }
 //   - assets/world_cities.json: [ [name, countryCode, lat, lon, pop], ... ]  (compact tuples)
 // Run from anywhere: node tool/gen_assets.mjs

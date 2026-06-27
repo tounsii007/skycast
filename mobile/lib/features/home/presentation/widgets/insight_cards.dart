@@ -30,7 +30,7 @@ class AiSummaryCard extends ConsumerWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(context.l10n.t('sec.aiSummary'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ink)),
-                Text('SKYCAST Copilot', style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
+                Text('WEATHERVIO Copilot', style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
               ]),
             ),
           ]),

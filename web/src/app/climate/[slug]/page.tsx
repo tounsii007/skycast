@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // air-quality/pollen) so only substantive cities carry an indexable climate page.
     robots: seoRobots(r.city.pop),
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "SkyCast", type: "website" },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
 }

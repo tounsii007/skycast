@@ -16,8 +16,8 @@ import {
 // single-coord forecast mapper, the brief, the grid builders, air + marine.
 // Every external origin is mocked via a stubbed fetch — no network.
 //
-// NOTE: getForecast first consults the optional SKYCAST backend; with
-// NEXT_PUBLIC_SKYCAST_API unset in the test env it returns null and falls
+// NOTE: getForecast first consults the optional WEATHERVIO backend; with
+// NEXT_PUBLIC_WEATHERVIO_API unset in the test env it returns null and falls
 // through to /api/forecast, which is what we assert against here.
 
 const ok = (json: unknown) =>

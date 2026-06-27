@@ -67,7 +67,7 @@ class ProfileScreen extends ConsumerWidget {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('SKYCAST User', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                    Text('WEATHERVIO User', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.ink)),
                     const SizedBox(height: 2),
                     Text(l.t('set.allFeaturesFree'), style: TextStyle(fontSize: 12.5, color: AppColors.accent)),
                   ]),
@@ -145,7 +145,7 @@ class ProfileScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 18),
             Center(
-              child: Text('SKYCAST · Weather Intelligence\nData by Open-Meteo · MET Norway · RainViewer',
+              child: Text('WEATHERVIO · Weather Intelligence\nData by Open-Meteo · MET Norway · RainViewer',
                   textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: AppColors.inkDim.withValues(alpha: 0.8), height: 1.5)),
             ),
           ],

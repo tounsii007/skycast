@@ -3,7 +3,7 @@ import '../../../../core/network/dio_client.dart';
 import '../../../../core/network/upstream.dart';
 import '../../domain/entities/weather_entities.dart';
 
-/// Weather client — keyless geocoding, forecast, air quality, ALL via the SKYCAST
+/// Weather client — keyless geocoding, forecast, air quality, ALL via the WEATHERVIO
 /// backend passthrough (Upstream.*), never a provider directly.
 class OpenMeteoApi {
   final DioClient client;

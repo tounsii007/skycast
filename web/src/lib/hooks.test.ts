@@ -115,7 +115,7 @@ function makeAir(aqi: number): AirQuality {
 // or no-op, and the hooks' own try/catch swallows that. The stale-while-error
 // branches need a REAL store to seed a fixture into, so install a tiny in-memory
 // Storage stub for the duration of the suite. (The hooks read/write
-// "skycast.lastForecast" / "skycast.lastAir".)
+// "weathervio.lastForecast" / "weathervio.lastAir".)
 function makeStorage(): Storage {
   const map = new Map<string, string>();
   return {
@@ -315,7 +315,7 @@ describe("useForecast", () => {
     const coordKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
     const staleForecast = makeForecast(7);
     localStorage.setItem(
-      "skycast.lastForecast",
+      "weathervio.lastForecast",
       JSON.stringify({ coordKey, forecast: staleForecast, ts: 1234 }),
     );
     getForecast.mockRejectedValue(new Error("offline"));
@@ -334,7 +334,7 @@ describe("useForecast", () => {
     const { lat, lon } = freshCoord();
     // localStorage holds a DIFFERENT coordinate's forecast → must not be served.
     localStorage.setItem(
-      "skycast.lastForecast",
+      "weathervio.lastForecast",
       JSON.stringify({ coordKey: "0.000,0.000", forecast: makeForecast(7), ts: 1 }),
     );
     getForecast.mockRejectedValue(new Error("offline"));
@@ -400,7 +400,7 @@ describe("useAirQuality", () => {
     const { lat, lon } = freshCoord();
     const coordKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
     localStorage.setItem(
-      "skycast.lastAir",
+      "weathervio.lastAir",
       JSON.stringify({ coordKey, air: makeAir(88), ts: 555 }),
     );
     getAirQuality.mockRejectedValue(new Error("air offline"));
@@ -422,7 +422,7 @@ describe("useAirQuality", () => {
 // blanking the whole view to an error.
 
 describe("useFlugwetter stale-while-error", () => {
-  const lkgKey = (lat: number, lon: number) => `skycast.lkg:flugwetter:${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const lkgKey = (lat: number, lon: number) => `weathervio.lkg:flugwetter:${lat.toFixed(3)},${lon.toFixed(3)}`;
 
   it("on success, persists the payload to last-known-good and reports fresh (staleTs null)", async () => {
     const { lat, lon } = freshCoord();

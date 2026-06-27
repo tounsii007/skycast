@@ -45,7 +45,7 @@ interface OutlookBundle {
   outlook: OutlookDay[];
 }
 
-const CC_KEY = "skycast.outlookCountry";
+const CC_KEY = "weathervio.outlookCountry";
 
 /** Icon per outlook field layer (matches the /map overlay switcher's icons). */
 const LAYER_ICON: Record<OutlookLayer, typeof CloudRain> = {

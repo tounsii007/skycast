@@ -1,6 +1,6 @@
-# SKYCAST shared source of truth
+# WEATHERVIO shared source of truth
 
-Language-neutral, app-neutral data that **both** SKYCAST codebases consume, so
+Language-neutral, app-neutral data that **both** WEATHERVIO codebases consume, so
 the two can't silently drift apart:
 
 - `skycast_mobile` — Flutter app (this repo, the authoritative producer)
@@ -29,7 +29,7 @@ disagree with mobile by construction. After intentionally changing a label /
 phrase in mobile source, regenerate and commit:
 
 ```sh
-flutter test --dart-define=SKYCAST_GEN=true test/gen_shared_i18n_test.dart
+flutter test --dart-define=WEATHERVIO_GEN=true test/gen_shared_i18n_test.dart
 ```
 
 ## Consumers + drift guards
@@ -59,7 +59,7 @@ canonical + deleting its entry is always allowed (never reddens).
 
 `skycast/scripts/check-shared-drift.mjs` regenerates the canonical from mobile
 and runs **both** guards, failing the build if either app diverges. It is
-layout-independent via `SKYCAST_MOBILE_DIR` and `SKYCAST_SHARED`:
+layout-independent via `WEATHERVIO_MOBILE_DIR` and `WEATHERVIO_SHARED`:
 
 ```sh
 node scripts/check-shared-drift.mjs      # from the web repo, mobile as sibling

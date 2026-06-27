@@ -6,7 +6,7 @@
 //
 // Distinct from the 14-30 day Rückblick (/history): this works on the multi-decade
 // archive and frames everything against a fixed 1991-2020 baseline (CLINO).
-import { num } from "./skycast-api";
+import { num } from "./weathervio-api";
 import type { ArchiveResponse, ClimateSet } from "./climate-fields";
 
 /* ------------------------------ pure helpers ------------------------------- */

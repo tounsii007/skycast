@@ -7,7 +7,7 @@ import { Plane, PlaneTakeoff, PlaneLanding } from "lucide-react";
  * distinct lucide airframes (cruise / take-off / landing) drift across the
  * top-right of the hero on their own contrails, at different altitudes, speeds
  * and sizes. Purely decorative (aria-hidden, pointer-events-none) and paused
- * under prefers-reduced-motion. Keyframes live in globals.css (.skycast-airplane).
+ * under prefers-reduced-motion. Keyframes live in globals.css (.weathervio-airplane).
  */
 const PLANES = [
   { Icon: Plane, top: "14%", size: 26, dur: 15, delay: 0, opacity: 0.55, rotate: -45, trail: 96 },
@@ -26,7 +26,7 @@ export function AirportPlanes({ accent = "#7cc4ff" }: { accent?: string }) {
         return (
           <span
             key={i}
-            className="skycast-airplane absolute left-0 flex items-center gap-0"
+            className="weathervio-airplane absolute left-0 flex items-center gap-0"
             style={{ top: p.top, opacity: p.opacity, color: accent, animationDuration: `${p.dur}s`, animationDelay: `${p.delay}s` }}
           >
             <span className="block h-px rounded-full" style={{ width: p.trail, background: `linear-gradient(to right, transparent, ${accent})` }} />

@@ -622,7 +622,7 @@ export function TravelExplorer() {
                               }`}
                             >
                               <span
-                                className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${warn.sev >= 2 ? "skycast-alarm" : ""}`}
+                                className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${warn.sev >= 2 ? "weathervio-alarm" : ""}`}
                                 style={{ background: `${warnColor}22`, color: warnColor }}
                               >
                                 <AlertTriangle className="size-3" aria-hidden="true" /> {t("travel.warning")}
@@ -669,7 +669,7 @@ export function TravelExplorer() {
                         </div>
                       ) : active.warnBadge && warn ? (
                         <>
-                          <div className={`flex items-center justify-end gap-1 text-base font-semibold ${warn.sev >= 2 ? "skycast-alarm" : ""}`} style={{ color: warnColor }}>
+                          <div className={`flex items-center justify-end gap-1 text-base font-semibold ${warn.sev >= 2 ? "weathervio-alarm" : ""}`} style={{ color: warnColor }}>
                             <AlertTriangle className="size-4" aria-hidden="true" />
                             {t(warn.sev >= 2 ? "warn.critical" : "warn.moderate")}
                           </div>

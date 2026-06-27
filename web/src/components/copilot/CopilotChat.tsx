@@ -575,7 +575,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
           <Sparkles className="size-5 text-white" />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="font-semibold text-ink">SKYCAST Copilot</div>
+          <div className="font-semibold text-ink">WEATHERVIO Copilot</div>
           <div className="truncate text-xs text-ink-dim">{t("chat.liveContext")} {place.name} · {t("chat.poweredBy")}</div>
         </div>
         <Tip label={t("chat.newChat")} className="ms-auto">

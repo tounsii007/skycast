@@ -351,7 +351,7 @@ export function CurrentHero() {
               {chip.viz === "scale" && <ScaleBar frac={chip.frac ?? 0} color={chip.accent} />}
               {badgeText && (
                 <span
-                  className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${alarm ? "skycast-alarm" : ""}`}
+                  className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${alarm ? "weathervio-alarm" : ""}`}
                   style={
                     badgeColor
                       ? { background: `${badgeColor}22`, color: badgeColor }

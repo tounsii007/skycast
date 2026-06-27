@@ -407,7 +407,7 @@ describe("fetchMetNoForecast", () => {
     expect(seenUrl).toContain("lat=59.9135");
     expect(seenUrl).toContain("lon=10.7522");
     expect(seenUa).toBeTruthy();
-    expect(seenUa).toContain("SkyCast");
+    expect(seenUa).toContain("Weathervio");
     expect(out.hourly.temperature_2m[0]).toBe(18.4);
   });
 

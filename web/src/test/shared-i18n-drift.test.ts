@@ -1,11 +1,11 @@
 // Drift guard: the web app's shared data must stay byte-identical to the
-// canonical produced by the mobile app (skycast_mobile/shared/i18n/*.json).
+// canonical produced by the mobile app (weathervio_mobile/shared/i18n/*.json).
 // Covers UI labels (conditions / uv / aqi), copilot prose (phrases / pollen),
 // and the WMO code→kind mapping. Together with the mobile-side guard this locks
 // the two codebases so they can't silently diverge.
 //
-// The canonical dir is taken from SKYCAST_SHARED (set by the combined-CI script,
-// layout-independent) or the sibling repo (../skycast_mobile) for local dev.
+// The canonical dir is taken from WEATHERVIO_SHARED (set by the combined-CI script,
+// layout-independent) or the sibling repo (../weathervio_mobile) for local dev.
 // The repo ships this canonical dir, so the guard is expected to RUN and PASS.
 // If the dir (or any canonical file) is missing, the suite FAILS LOUDLY rather
 // than skipping: a silent skip would let a future path/layout misconfig turn the
@@ -18,8 +18,8 @@ import { AQI_LABELS, CONDITIONS, UV_LABELS } from "@/lib/weather-i18n";
 import { CopilotL10n } from "@/lib/copilot-i18n";
 import { weatherInfo } from "@/lib/weather-codes";
 
-const CANON = process.env.SKYCAST_SHARED
-  ? resolve(process.env.SKYCAST_SHARED)
+const CANON = process.env.WEATHERVIO_SHARED
+  ? resolve(process.env.WEATHERVIO_SHARED)
   : resolve(process.cwd(), "../shared/i18n");
 
 const FILES = [
@@ -46,7 +46,7 @@ describe("shared/i18n canonical ↔ web (drift guard)", () => {
     expect(
       missing,
       `Canonical shared/i18n files are missing from ${CANON}: [${missing.join(", ")}]. ` +
-        `Set SKYCAST_SHARED to the canonical dir (skycast_mobile/shared/i18n) or ` +
+        `Set WEATHERVIO_SHARED to the canonical dir (weathervio_mobile/shared/i18n) or ` +
         `check out the sibling mobile repo — this drift guard must run, not skip.`,
     ).toEqual([]);
   });

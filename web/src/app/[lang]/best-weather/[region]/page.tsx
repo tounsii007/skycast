@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
 }

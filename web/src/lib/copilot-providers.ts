@@ -232,13 +232,13 @@ export function soonestAvailableMs(all: Provider[], now = Date.now()): number {
   return soonest === Infinity ? 0 : soonest; // Infinity → all down but none recoverable
 }
 
-// When SKYCAST_BACKEND_ORIGIN is set, the chat providers are reached through the Java
+// When WEATHERVIO_BACKEND_ORIGIN is set, the chat providers are reached through the Java
 // backend's keyed LLM passthrough (/api/v1/llm/*) — the API key lives ONLY in the
 // backend, never in the web env. The adapters build the SAME provider-shaped body; only
 // the endpoint changes + a placeholder key keeps the provider "configured" (the backend
 // injects the real key + ignores this one). Failover/cooldown stays here, unchanged.
-const COPILOT_BACKEND = (process.env.SKYCAST_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
-const BACKEND_PLACEHOLDER_KEY = "via-skycast-backend";
+const COPILOT_BACKEND = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
+const BACKEND_PLACEHOLDER_KEY = "via-weathervio-backend";
 const BACKEND_PROVIDERS: Record<string, { kind: ProviderKind; model: string; tokenField?: "max_tokens" | "max_completion_tokens" }> = {
   anthropic: { kind: "anthropic", model: process.env.COPILOT_LLM_MODEL ?? "claude-opus-4-8" },
   gemini: { kind: "gemini", model: process.env.COPILOT_GEMINI_MODEL ?? "gemini-2.5-flash" },
@@ -308,8 +308,8 @@ function buildProvider(name: string): Provider | null {
       tokenField: "max_tokens",
       // Optional ranking headers (recommended by OpenRouter, not required).
       extraHeaders: {
-        "HTTP-Referer": process.env.COPILOT_OPENROUTER_REFERER ?? "https://skycast.app",
-        "X-Title": "SkyCast",
+        "HTTP-Referer": process.env.COPILOT_OPENROUTER_REFERER ?? "https://weathervio.com",
+        "X-Title": "Weathervio",
       },
     };
   }

@@ -27,11 +27,11 @@
 class AppConfig {
   const AppConfig._();
 
-  /// SKYCAST backend base (mirrors SkycastApi.base) — the app routes its copilot
+  /// WEATHERVIO backend base (mirrors SkycastApi.base) — the app routes its copilot
   /// LLM call through the backend's keyed passthrough so the Anthropic key lives ONLY
   /// in the backend, never in the app bundle.
   static const String _apiBase = String.fromEnvironment(
-    'SKYCAST_API',
+    'WEATHERVIO_API',
     defaultValue: 'http://localhost:8080/api/v1',
   );
 

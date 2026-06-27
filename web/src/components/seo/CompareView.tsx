@@ -277,7 +277,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
             const span = r.hi != null && r.lo != null ? r.hi - r.lo : 1;
             const frac = (v: number) => Math.max(0.03, Math.min(1, (v - (r.lo ?? 0)) / (span || 1)));
             const hasBar = r.va != null && r.vb != null;
-            const valCls = (hot?: boolean, win?: boolean) => `${hasBar ? "w-[4.25rem] shrink-0" : "flex-1 min-w-0 truncate"} text-sm tnum ${hot ? "skycast-alarm font-semibold" : win ? "font-semibold" : "text-ink-soft"}`;
+            const valCls = (hot?: boolean, win?: boolean) => `${hasBar ? "w-[4.25rem] shrink-0" : "flex-1 min-w-0 truncate"} text-sm tnum ${hot ? "weathervio-alarm font-semibold" : win ? "font-semibold" : "text-ink-soft"}`;
             const valColor = (hot?: boolean, win?: boolean) => (hot ? ACCENTS.bad : win ? ACCENTS.good : undefined);
             return (
               <motion.div

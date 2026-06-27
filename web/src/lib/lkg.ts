@@ -4,7 +4,7 @@
 // this stale copy (with the original timestamp) instead of blanking to an error,
 // so a rate-limited upstream degrades to "slightly old data". localStorage-backed,
 // best-effort (never throws), 24h TTL. Keep payloads modest — it writes synchronously.
-const LKG_PREFIX = "skycast.lkg:";
+const LKG_PREFIX = "weathervio.lkg:";
 const LKG_TTL_MS = 24 * 60 * 60 * 1000; // serve stale up to a day old
 
 /** Read the last-known-good entry for `memKey`, or null when absent, expired, or

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// A full SKYCAST color set. Two instances exist — [_dark] (the original "dark
+/// A full WEATHERVIO color set. Two instances exist — [_dark] (the original "dark
 /// luxury" look) and [_light] — and [AppColors] delegates to whichever is
 /// currently [AppColors.active]. Because the active palette is chosen at runtime
 /// the [AppColors.*] members are getters, not `const`; widgets that paint with
@@ -96,7 +96,7 @@ const SkycastPalette _light = SkycastPalette(
   hot: Color(0xFFFF8A5B),
 );
 
-/// SKYCAST palette accessor. All members delegate to the [active] palette so a
+/// WEATHERVIO palette accessor. All members delegate to the [active] palette so a
 /// single assignment (in the root, driven by the theme-mode provider) re-skins
 /// the whole app on the next rebuild.
 abstract class AppColors {

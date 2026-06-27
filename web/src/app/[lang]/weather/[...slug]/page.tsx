@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // 6× larger, so the leak this prevents is 6× too).
       robots: seoRobots(r.city.pop, 1),
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
   }
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
   }
@@ -78,7 +78,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       robots: seoRobots(fb.pop, 1),
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "SkyCast", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
   }

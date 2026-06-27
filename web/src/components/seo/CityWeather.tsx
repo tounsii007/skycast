@@ -422,7 +422,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 </dd>
                 {badge && (
                   <span
-                    className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "skycast-alarm" : ""}`}
+                    className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "weathervio-alarm" : ""}`}
                     style={badgeColor ? { background: `${badgeColor}22`, color: badgeColor } : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }}
                   >
                     {badge}

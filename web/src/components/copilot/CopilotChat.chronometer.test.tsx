@@ -177,7 +177,7 @@ describe("CopilotChat · rate-limit chronometer", () => {
   });
 });
 
-const STORE_KEY = "skycast.copilot.conversation";
+const STORE_KEY = "weathervio.copilot.conversation";
 
 describe("CopilotChat · conversation persistence", () => {
   it("restores a saved conversation on mount (and suppresses the fresh greeting)", async () => {

@@ -7,16 +7,16 @@ import { jsonLdScript, trailLd, webPageLd } from "@/lib/seo/jsonld";
 import { PrivacyView } from "@/components/legal/LegalViews";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — SkyCast",
-  description: "How SkyCast processes personal data: minimal data, no accounts, server logs, cookies, advertising (Google AdSense) and your GDPR rights.",
+  title: "Privacy Policy — Weathervio",
+  description: "How Weathervio processes personal data: minimal data, no accounts, server logs, cookies, advertising (Google AdSense) and your GDPR rights.",
   alternates: { canonical: `${SITE_URL}/privacy`, languages: selfHreflang(`${SITE_URL}/privacy`, SITE_URL) },
-  openGraph: { title: "Privacy Policy — SkyCast", description: "How SkyCast processes personal data and your GDPR rights.", url: `${SITE_URL}/privacy`, siteName: "SkyCast", type: "website" },
+  openGraph: { title: "Privacy Policy — Weathervio", description: "How Weathervio processes personal data and your GDPR rights.", url: `${SITE_URL}/privacy`, siteName: "Weathervio", type: "website" },
 };
 
 export default function PrivacyPage() {
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "" }, { name: "Privacy Policy", url: "/privacy" }]),
-    webPageLd({ path: "/privacy", name: "Privacy Policy — SkyCast" }),
+    webPageLd({ path: "/privacy", name: "Privacy Policy — Weathervio" }),
   ]);
   return (
     <div className="space-y-5 pb-6">

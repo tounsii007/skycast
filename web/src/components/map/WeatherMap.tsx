@@ -213,9 +213,9 @@ function applyBasemap(
 }
 
 /** localStorage keys for the persisted map axes (sticky across visits). */
-const LS_STYLE = "skycast.mapStyle";
-const LS_OVERLAY = "skycast.mapOverlay";
-const LS_CITIES = "skycast.mapCities";
+const LS_STYLE = "weathervio.mapStyle";
+const LS_OVERLAY = "weathervio.mapOverlay";
+const LS_CITIES = "weathervio.mapCities";
 const isOverlayKey = (v: string | null | undefined): v is OverlayKey => !!v && OVERLAYS.some((o) => o.key === v);
 function lsGet(key: string): string | null {
   try {

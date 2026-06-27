@@ -192,7 +192,7 @@ describe("answer — intent routing (English)", () => {
 
   it("greets and offers help for a greeting", () => {
     const a = answer("hello there", ctx());
-    expect(a).toContain("SKYCAST");
+    expect(a).toContain("WEATHERVIO");
     expect(a).toContain("Vienna");
   });
 

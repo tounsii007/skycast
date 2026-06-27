@@ -1,12 +1,12 @@
 import type { CurrentWeather, DayPoint, Forecast, HourPoint } from "./types";
 
-// Shared SKYCAST Spring Boot backend — the same API the mobile app calls.
+// Shared WEATHERVIO Spring Boot backend — the same API the mobile app calls.
 // OPTIONAL: the web app's primary source is Open-Meteo directly. The backend is
-// used ONLY when explicitly configured via NEXT_PUBLIC_SKYCAST_API, so a default
+// used ONLY when explicitly configured via NEXT_PUBLIC_WEATHERVIO_API, so a default
 // build never fires a cross-origin request at a backend that may not be running
 // (which would surface as a CSP / connection-refused error in the console). When
 // set, its origin must also be in the connect-src allowlist (next.config.ts).
-const BASE = process.env.NEXT_PUBLIC_SKYCAST_API;
+const BASE = process.env.NEXT_PUBLIC_WEATHERVIO_API;
 
 /** Combine signals into one that aborts when any does. Prefers the native
  *  AbortSignal.any, with a tiny fallback so we never depend on its availability
@@ -49,7 +49,7 @@ interface RawBackend {
 }
 
 /**
- * Best-effort fetch from the SKYCAST backend (Open-Meteo + MET Norway consensus).
+ * Best-effort fetch from the WEATHERVIO backend (Open-Meteo + MET Norway consensus).
  * Returns null on any failure so callers transparently fall back to direct APIs.
  */
 export async function backendForecast(

@@ -3,7 +3,7 @@
 // days), per-day ensemble precip probability, a confidence/agreement score, and a
 // rule-based narrative (the AI fallback). Communicates UNCERTAINTY honestly: a
 // deterministic line only to its skill horizon, the cone where chaos dominates.
-import { num } from "./skycast-api";
+import { num } from "./weathervio-api";
 import type { LrEnsembleResponse, LrForecastResponse } from "./longrange-fields";
 
 /** Deterministic skill horizon (days): past it the spine is rendered de-emphasised. */

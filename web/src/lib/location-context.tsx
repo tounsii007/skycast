@@ -51,12 +51,12 @@ interface LocationState {
 
 const Ctx = createContext<LocationState | null>(null);
 
-export const PLACE_KEY = "skycast.place";
-const UNITS_KEY = "skycast.units";
+export const PLACE_KEY = "weathervio.place";
+const UNITS_KEY = "weathervio.units";
 // Search history (the places the user has navigated to), newest first.
-const RECENT_KEY = "skycast.recents";
+const RECENT_KEY = "weathervio.recents";
 // Starred favorites — persisted separately from the search history.
-const FAVORITES_KEY = "skycast.favorites";
+const FAVORITES_KEY = "weathervio.favorites";
 
 // The three regions that use US-customary/imperial units for weather: the
 // United States, Liberia and Myanmar. Everywhere else defaults to metric.

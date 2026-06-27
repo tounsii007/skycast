@@ -1,4 +1,4 @@
-import { backendForecast, num } from "./skycast-api";
+import { backendForecast, num } from "./weathervio-api";
 import type {
   AirQuality,
   CurrentWeather,
@@ -223,8 +223,8 @@ export async function getForecast(
   // PRIMARY: the same-origin /api/forecast route. It proxies Open-Meteo and, when
   // that upstream is down/throttled, transparently falls back to MET Norway —
   // so this is the path that carries our real resilience story. The optional
-  // SKYCAST backend (direct cross-origin, multi-model) is consulted ONLY if this
-  // primary path fails AND a backend is configured; with NEXT_PUBLIC_SKYCAST_API
+  // WEATHERVIO backend (direct cross-origin, multi-model) is consulted ONLY if this
+  // primary path fails AND a backend is configured; with NEXT_PUBLIC_WEATHERVIO_API
   // unset, backendForecast() is a no-op and behavior is unchanged.
   let d: RawForecast;
   try {
@@ -513,7 +513,7 @@ export interface DailyPoint {
 // Daily min/max/weather for many coordinates in ONE multi-coordinate request
 // (Open-Meteo returns an index-aligned array). Goes through the same-origin
 // /api/grid route (daily only) — unlike getForecast, which proxies the
-// single-coordinate SKYCAST backend and so can't be batched. Used by the country
+// single-coordinate WEATHERVIO backend and so can't be batched. Used by the country
 // outlook to aggregate a nationwide min/max.
 export async function getDailyForCoords(
   lats: number[],
@@ -692,7 +692,7 @@ export async function getMarine(
 
 /* ------------------------------ helpers ------------------------------ */
 
-// `num` (finite-or-0 coercion) is shared with skycast-api.ts — see its export.
+// `num` (finite-or-0 coercion) is shared with weathervio-api.ts — see its export.
 
 function maybe(v: unknown): number | undefined {
   if (v == null) return undefined;

@@ -5,7 +5,7 @@
 // The web app consumes the same JSON; drift tests on both sides keep them locked.
 //
 // SKIPPED in normal runs so CI never rewrites tracked files. Regenerate with:
-//   flutter test --dart-define=SKYCAST_GEN=true test/gen_shared_i18n_test.dart
+//   flutter test --dart-define=WEATHERVIO_GEN=true test/gen_shared_i18n_test.dart
 // then commit the updated shared/i18n/*.json.
 
 import 'dart:convert';
@@ -32,7 +32,7 @@ const _wmoCodes = <int>[
 ];
 
 void main() {
-  const enabled = bool.fromEnvironment('SKYCAST_GEN');
+  const enabled = bool.fromEnvironment('WEATHERVIO_GEN');
 
   test(
     'regenerate shared/i18n canonical from mobile data',
@@ -103,6 +103,6 @@ void main() {
     },
     skip: enabled
         ? false
-        : 'manual generator — run with --dart-define=SKYCAST_GEN=true',
+        : 'manual generator — run with --dart-define=WEATHERVIO_GEN=true',
   );
 }

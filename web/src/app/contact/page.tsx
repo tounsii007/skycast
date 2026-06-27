@@ -7,16 +7,16 @@ import { jsonLdScript, trailLd, webPageLd } from "@/lib/seo/jsonld";
 import { ContactView } from "@/components/legal/LegalViews";
 
 export const metadata: Metadata = {
-  title: "Contact — SkyCast",
-  description: "Get in touch with SkyCast: questions, feedback, data-protection requests or corrections to a place.",
+  title: "Contact — Weathervio",
+  description: "Get in touch with Weathervio: questions, feedback, data-protection requests or corrections to a place.",
   alternates: { canonical: `${SITE_URL}/contact`, languages: selfHreflang(`${SITE_URL}/contact`, SITE_URL) },
-  openGraph: { title: "Contact — SkyCast", description: "Get in touch with SkyCast.", url: `${SITE_URL}/contact`, siteName: "SkyCast", type: "website" },
+  openGraph: { title: "Contact — Weathervio", description: "Get in touch with Weathervio.", url: `${SITE_URL}/contact`, siteName: "Weathervio", type: "website" },
 };
 
 export default function ContactPage() {
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "" }, { name: "Contact", url: "/contact" }]),
-    webPageLd({ path: "/contact", name: "Contact — SkyCast" }),
+    webPageLd({ path: "/contact", name: "Contact — Weathervio" }),
   ]);
   return (
     <div className="space-y-5 pb-6">

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     title: "Weather by Country — Every Country Worldwide",
     description: "Live weather and forecasts for every country worldwide.",
     url: `${SITE_URL}/countries`,
-    siteName: "SkyCast",
+    siteName: "Weathervio",
     type: "website",
   },
 };

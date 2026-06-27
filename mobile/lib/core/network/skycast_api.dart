@@ -4,18 +4,18 @@ import '../utils/log.dart';
 import '../../features/weather/domain/entities/weather_entities.dart';
 
 /// True when a release build would talk cleartext HTTP to the backend — a
-/// misconfiguration. Set SKYCAST_API to an https:// URL for production
+/// misconfiguration. Set WEATHERVIO_API to an https:// URL for production
 /// (cleartext is also blocked by the Android network-security config except for
 /// local dev hosts). Pure + unit-tested.
 bool cleartextBaseInRelease(String base, {required bool release}) =>
     release && base.startsWith('http://');
 
-/// Client for the shared SKYCAST Spring Boot backend (the same API the web app
+/// Client for the shared WEATHERVIO Spring Boot backend (the same API the web app
 /// uses). Every call is best-effort: on any failure the repository falls back to
 /// calling the weather providers directly, so the app works with or without it.
 class SkycastApi {
   static const base = String.fromEnvironment(
-    'SKYCAST_API',
+    'WEATHERVIO_API',
     defaultValue: 'http://localhost:8080/api/v1',
   );
 
@@ -23,7 +23,7 @@ class SkycastApi {
   SkycastApi(this.client) {
     if (!_warned && cleartextBaseInRelease(base, release: kReleaseMode)) {
       _warned = true;
-      logError('SkycastApi', 'release build pointed at a cleartext base ($base) — set SKYCAST_API to an https:// URL');
+      logError('SkycastApi', 'release build pointed at a cleartext base ($base) — set WEATHERVIO_API to an https:// URL');
     }
   }
   static bool _warned = false;

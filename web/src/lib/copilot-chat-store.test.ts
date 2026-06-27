@@ -100,16 +100,16 @@ describe("copilot-chat-store", () => {
 
   it("ignores a corrupt / non-array payload", () => {
     const fs = useStorage();
-    fs.map.set("skycast.copilot.conversation", "{not json");
+    fs.map.set("weathervio.copilot.conversation", "{not json");
     expect(loadConversation()).toEqual([]);
-    fs.map.set("skycast.copilot.conversation", JSON.stringify({ nope: true }));
+    fs.map.set("weathervio.copilot.conversation", JSON.stringify({ nope: true }));
     expect(loadConversation()).toEqual([]);
   });
 
   it("filters out malformed entries but keeps valid ones", () => {
     const fs = useStorage();
     fs.map.set(
-      "skycast.copilot.conversation",
+      "weathervio.copilot.conversation",
       JSON.stringify([{ id: 0, role: "user", text: "ok" }, { id: "x", role: "user", text: "bad" }, { role: "assistant", text: "noid" }, { id: 2, role: "assistant", text: "ok2" }]),
     );
     expect(loadConversation().map((m) => m.id)).toEqual([0, 2]);

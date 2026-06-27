@@ -1,4 +1,4 @@
-// AUTO-PORTED from skycast_mobile (weather_codes.dart _conditionLabels, units.dart
+// AUTO-PORTED from weathervio_mobile (weather_codes.dart _conditionLabels, units.dart
 // _uvLabels/_aqiLabels). Kind-level conditions + UV/AQI band labels in all 30
 // languages (every i18n.tsx LOCALES code, incl. fa), reused verbatim from the
 // Flutter app for mobile<->web parity.
