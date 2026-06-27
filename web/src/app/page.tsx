@@ -18,6 +18,7 @@ import { TravelCard } from "@/components/dashboard/TravelCard";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
+import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
 export default function DashboardPage() {
   return (
@@ -31,6 +32,10 @@ export default function DashboardPage() {
         <CurrentHero />
         <TodayInsights />
         <HourlyStrip />
+        {/* Ad — between the hourly forecast and the 10-day/metrics block. Never
+            over the hero or live weather data; hidden on mobile (see the inline
+            mobile banner before the footer instead). */}
+        <AdBanner />
         {/* TenDay + the metric stack sit side-by-side on small/large screens but
             STACK at `lg`, where the main column is narrower (3-col with the nav),
             so the gauge metric cards keep a comfortable width instead of cramping.
@@ -39,7 +44,13 @@ export default function DashboardPage() {
             which forecasts ~10 days, not 15) it sizes to its content instead of
             stretching to the taller column and showing a tall empty card tail. */}
         <div className="grid items-start gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-          <TenDay />
+          {/* Left cell: the 15-day list + a rectangle ad that fills the free
+              space beneath it (the list is shorter than the metric stack beside
+              it). Tablet/desktop only — hidden on mobile. */}
+          <div className="grid content-start gap-3 sm:gap-4">
+            <TenDay />
+            <AdRectangle />
+          </div>
           <div className="grid content-start gap-3 sm:gap-4">
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <AirQualityCard />
@@ -77,6 +88,10 @@ export default function DashboardPage() {
     {/* Cities nearby — full-width strip at the very bottom of the overview, like the
         SEO city page. Lazy (dynamic world-cities import); click switches the live city. */}
     <NearbyCities />
+    {/* Final ad before the footer: a wide banner on tablet/desktop, an inline
+        mobile banner on phones (never sticky — the bottom nav stays clear). */}
+    <AdBanner />
+    <AdMobileBanner />
     </div>
     </DashboardGate>
   );

@@ -12,6 +12,7 @@ import { compass, aqiBand, fmtZoned, fmtNum, localizeDigits } from "@/lib/units"
 import { STRINGS } from "@/lib/i18n-strings";
 import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle } from "@/components/ads";
 import { CityForecastDays, type DayDetail, type DayLabels, type DayHours } from "@/components/seo/CityForecastDays";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -475,6 +476,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </section>
       )}
 
+      {/* Ad — after the hourly + air/pollen blocks, before the 15-day forecast. */}
+      <AdBanner />
+
       <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
         <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
         <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} tag={bcp} />
@@ -530,7 +534,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           })}
         </div>
       </section>
+      {/* Native in-article unit before the FAQ — the single mobile ad on this
+          page (banners are hidden on mobile), placed deep in the content. */}
+      <AdInArticle />
     <FaqList faqs={faqs} lang={lang} />
+      {/* Final banner before the footer (tablet/desktop). */}
+      <AdBanner />
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
     </div>
   );

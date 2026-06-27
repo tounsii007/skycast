@@ -20,6 +20,7 @@ import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { ACCENTS, METRIC } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { CityPicker } from "@/components/seo/CityPicker";
+import { AdBanner, AdInArticle } from "@/components/ads";
 import { Flag } from "@/components/ui/Flag";
 import type { GeoPlace } from "@/lib/types";
 
@@ -328,6 +329,9 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
       </section>
       <p className="text-[11px] text-ink-dim">{t("cmp.scoreNote")}</p>
 
+      {/* Ad — after the side-by-side comparison block, before the suggestions. */}
+      <AdBanner />
+
       {/* Suggested comparisons: the primary city's own country (major cities, population-
           ranked) FIRST, then other European cities + the 2026 World Cup host cities. Each
           links to the country-scoped compare route. The current two cities are always
@@ -384,6 +388,9 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
           </>
         );
       })()}
+
+      {/* Native in-article unit before the FAQ — the single mobile ad here. */}
+      <AdInArticle />
 
       <section className="rounded-3xl glass p-5" aria-label="FAQ">
         <div className="divide-y divide-white/[0.06]">

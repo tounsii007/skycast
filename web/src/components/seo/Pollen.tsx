@@ -11,6 +11,7 @@ import { ACCENTS } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle } from "@/components/ads";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
@@ -171,7 +172,9 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
           <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
         </div>
       </section>
+      <AdInArticle />
     <FaqList faqs={faqs} lang={lang} />
+      <AdBanner />
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
   );

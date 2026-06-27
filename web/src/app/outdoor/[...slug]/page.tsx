@@ -10,6 +10,7 @@ import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle } from "@/components/ads";
 import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
@@ -147,7 +148,9 @@ export default async function OutdoorPage({ params }: Props) {
       </section>
 
       <p className="text-[11px] text-ink-dim">Scores blend the ideal temperature for each activity with rain probability, wind and cloud cover. 100 = perfect conditions.</p>
+      <AdInArticle />
     <FaqList faqs={faqs} />
+      <AdBanner />
     </div>
   );
 }

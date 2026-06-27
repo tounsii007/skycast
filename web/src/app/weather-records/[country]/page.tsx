@@ -8,6 +8,7 @@ import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, itemListLd, countryLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 3600;
@@ -156,6 +157,9 @@ export default async function WeatherRecordsPage({ params }: Props) {
           })}
         </ol>
       </section>
+      {/* Pre-footer ad — after the live extremes ranking. */}
+      <AdBanner />
+      <AdMobileBanner />
     </div>
   );
 }

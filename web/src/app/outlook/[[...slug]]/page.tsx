@@ -1,5 +1,6 @@
 import { OutlookView } from "@/components/outlook/OutlookView";
 import { PageHeading } from "@/components/shell/PageHeading";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 /**
  * Country outlook with a shareable URL. The optional catch-all serves:
@@ -20,6 +21,9 @@ export default async function OutlookPage({
     <div className="pb-6">
       <PageHeading titleKey="page.outlookTitle" descKey="page.outlookDesc" className="mb-3" />
       <OutlookView routeCc={slug?.[0]} routeDay={slug?.[1]} />
+      {/* Ad — below the country outlook heatmap + day cards, never over the map. */}
+      <AdBanner />
+      <AdMobileBanner />
     </div>
   );
 }

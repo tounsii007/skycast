@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { WeatherMapLoader } from "@/components/map/WeatherMapLoader";
 import { PageHeading } from "@/components/shell/PageHeading";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export default function MapPage() {
   return (
@@ -14,6 +15,9 @@ export default function MapPage() {
       <Suspense>
         <WeatherMapLoader />
       </Suspense>
+      {/* Ad — below the map + layer controls, never over them. */}
+      <AdBanner />
+      <AdMobileBanner />
     </div>
   );
 }

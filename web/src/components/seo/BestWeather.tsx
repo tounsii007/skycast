@@ -13,6 +13,7 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { BCP47 } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -186,6 +187,9 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
         })}
       </ol>
       <p className="text-[11px] text-ink-dim">{ps(lang, "best.scoreNote")}</p>
+      {/* Pre-footer ad — after the full ranking list. */}
+      <AdBanner />
+      <AdMobileBanner />
     </div>
   );
 }
