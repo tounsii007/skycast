@@ -20,7 +20,7 @@ import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { ACCENTS, METRIC } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { CityPicker } from "@/components/seo/CityPicker";
-import { AdBanner, AdInArticle } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { Flag } from "@/components/ui/Flag";
 import type { GeoPlace } from "@/lib/types";
 
@@ -389,8 +389,10 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
         );
       })()}
 
-      {/* Native in-article unit before the FAQ — the single mobile ad here. */}
+      {/* Two mobile ads on this content-heavy page: the native in-article unit
+          before the FAQ + a mobile banner right after it. */}
       <AdInArticle />
+      <AdMobileBanner />
 
       <section className="rounded-3xl glass p-5" aria-label="FAQ">
         <div className="divide-y divide-white/[0.06]">

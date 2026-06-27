@@ -13,7 +13,7 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
-import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { BCP47 } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -100,6 +100,9 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{ps(lang, "best.metaDesc", { country })}</p>
       </header>
+
+      {/* Mid-content ad — this content page shows 2 ads on small/medium. */}
+      <AdInArticle />
 
       {/* #1 — a featured "winner" card so the leader reads at a glance: bigger
           icon, a trophy, the metric chips, and a prominent score, lifted above the

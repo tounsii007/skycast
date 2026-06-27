@@ -12,7 +12,7 @@ import { compass, aqiBand, fmtZoned, fmtNum, localizeDigits } from "@/lib/units"
 import { STRINGS } from "@/lib/i18n-strings";
 import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
-import { AdBanner, AdInArticle } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { CityForecastDays, type DayDetail, type DayLabels, type DayHours } from "@/components/seo/CityForecastDays";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -534,12 +534,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           })}
         </div>
       </section>
-      {/* Native in-article unit before the FAQ — the single mobile ad on this
-          page (banners are hidden on mobile), placed deep in the content. */}
+      {/* Native in-article unit before the FAQ — one of two mobile ads on this
+          long, content-heavy page, placed deep in the content. */}
       <AdInArticle />
     <FaqList faqs={faqs} lang={lang} />
-      {/* Final banner before the footer (tablet/desktop). */}
+      {/* Final banner before the footer (tablet/desktop) + a SECOND mobile ad
+          (this is a long page, so it carries 2 ads on small/medium: the in-article
+          unit above + this mobile banner). */}
       <AdBanner />
+      <AdMobileBanner />
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
     </div>
   );

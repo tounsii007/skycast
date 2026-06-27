@@ -8,7 +8,7 @@ import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, itemListLd, countryLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
 export const revalidate = 3600;
@@ -140,6 +140,9 @@ export default async function WeatherRecordsPage({ params }: Props) {
           </div>
         ))}
       </section>
+
+      {/* Mid-content ad — this content page shows 2 ads on small/medium. */}
+      <AdInArticle />
 
       <section className="rounded-3xl glass p-5" aria-label="Temperature ranking">
         <h2 className="text-sm font-semibold text-ink">Cities by temperature</h2>

@@ -11,7 +11,7 @@ import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoRobots } from "@/lib/seo/robots";
 import { FaqList } from "@/components/seo/FaqList";
-import { AdBanner, AdInArticle } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
@@ -181,6 +181,8 @@ export default async function ClimateCityPage({ params }: Props) {
       <AdInArticle />
     <FaqList faqs={faqs} />
       <AdBanner />
+      {/* second mobile ad — content-heavy page shows 2 on small/medium */}
+      <AdMobileBanner />
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">Climate averages from 10 years of ERA5 reanalysis · updated daily · Data: Open-Meteo / ECMWF ERA5.</Link>
     </div>
   );

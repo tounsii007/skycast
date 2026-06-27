@@ -9,7 +9,7 @@ import { getAirQualityDirect } from "@/lib/forecast-server";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
-import { AdBanner, AdInArticle } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
 import { ACCENTS } from "@/lib/colors";
@@ -153,9 +153,12 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
           <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.pollenForecast")}</Link>
         </div>
       </section>
+      {/* 2 ads on small/medium for this content page: in-article (above) + a
+          mobile banner here (the desktop banner is hidden on mobile). */}
       <AdInArticle />
     <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
+      <AdMobileBanner />
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
   );

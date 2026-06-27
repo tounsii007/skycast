@@ -72,6 +72,10 @@ export default function DashboardPage() {
           </div>
         </div>
         <StatsChart />
+        {/* A SECOND mobile-only ad mid-dashboard — this is a long overview, so
+            phones show 2 ads (this + the one before the footer). Hidden ≥sm, where
+            the banner + rectangle already provide the tablet/desktop coverage. */}
+        <AdMobileBanner />
       </div>
 
       {/* Sidebar column — ordered most→least urgent: warnings, then the

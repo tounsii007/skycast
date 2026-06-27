@@ -10,7 +10,7 @@ import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/j
 import { seoRobots } from "@/lib/seo/robots";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
-import { AdBanner, AdInArticle } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 
@@ -157,6 +157,8 @@ export default async function BestTimeToVisitPage({ params }: Props) {
       <AdInArticle />
     <FaqList faqs={faqs} />
       <AdBanner />
+      {/* second mobile ad — content-heavy page shows 2 on small/medium */}
+      <AdMobileBanner />
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">Travel-timing guidance from 10 years of climate normals · Data: Open-Meteo / ECMWF ERA5.</Link>
     </div>
   );

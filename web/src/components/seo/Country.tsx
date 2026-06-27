@@ -11,7 +11,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { CountryCities } from "@/components/seo/CountryCities";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
-import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 
 export async function Country({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
   const country = countryName(countryCode);
@@ -84,6 +84,9 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
           countryCode={countryCode}
         />
       </section>
+
+      {/* Mid-content ad — this content page shows 2 ads on small/medium. */}
+      <AdInArticle />
 
       {/* Region tier — so admin1 region hubs aren't reachable only via a single city's
           breadcrumb. Localized (the region hub has a /<lang>/ variant). */}
