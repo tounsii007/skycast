@@ -72,7 +72,7 @@ describe("GET /api/forecast — Open-Meteo primary path", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual(omPayload);
     expect(res.headers.get("x-forecast-source")).toBe("open-meteo");
-    expect(res.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=60");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=900, s-maxage=900, stale-while-revalidate=900");
     // Open-Meteo was hit with the requested coordinates and 15-day window.
     expect(calledUrl).toContain(OM_HOST);
     expect(calledUrl).toContain("latitude=35.68");
@@ -117,7 +117,7 @@ describe("GET /api/forecast — MET Norway fallback", () => {
     const res = await GET(get("lat=35.68&lon=139.69"));
     expect(res.status).toBe(200);
     expect(res.headers.get("x-forecast-source")).toBe("metno");
-    expect(res.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=60");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=900, s-maxage=900, stale-while-revalidate=900");
     expect(omCalls).toBe(1);
     expect(metnoCalls).toBe(1);
 

@@ -34,7 +34,7 @@ describe("GET /api/marine", () => {
     const res = await GET(get("lat=43.3&lon=5.4"));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual(upstream);
-    expect(res.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=60");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=900, s-maxage=900, stale-while-revalidate=900");
     expect(calledUrl).toContain(MARINE_URL);
     expect(calledUrl).toContain("wave_height");
   });

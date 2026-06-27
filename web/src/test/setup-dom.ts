@@ -5,9 +5,12 @@ import "@testing-library/jest-dom/vitest";
 
 if (typeof window !== "undefined") {
   if (!window.matchMedia) {
-    // Minimal matchMedia stub (used by reduced-motion checks, etc.).
+    // Minimal matchMedia stub. Report prefers-reduced-motion = true so motion-gated
+    // components (e.g. CountUp via useReducedMotion) render their FINAL value
+    // synchronously instead of a rAF tween that never ticks under jsdom — keeps
+    // value assertions deterministic. All other queries stay unmatched.
     window.matchMedia = ((query: string) => ({
-      matches: false,
+      matches: /prefers-reduced-motion/.test(query),
       media: query,
       onchange: null,
       addListener() {},

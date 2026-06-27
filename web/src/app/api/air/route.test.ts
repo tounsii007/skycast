@@ -35,7 +35,7 @@ describe("GET /api/air", () => {
     const res = await GET(get("lat=48.2&lon=16.37"));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual(upstream);
-    expect(res.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=60");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=900, s-maxage=900, stale-while-revalidate=900");
     // The route hit the air-quality upstream with the (clamped) coordinates.
     expect(calledUrl).toContain(AIR_URL);
     expect(calledUrl).toContain("latitude=48.2");

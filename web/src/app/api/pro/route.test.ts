@@ -37,7 +37,7 @@ describe("GET /api/pro", () => {
     const res = await GET(get({ lat: "48.2", lon: "16.37" }));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual(payload);
-    expect(res.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=60");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=900, s-maxage=900, stale-while-revalidate=900");
 
     // Hits the Open-Meteo forecast origin with the coords forwarded.
     expect(calledUrl).toContain("api.open-meteo.com/v1/forecast");

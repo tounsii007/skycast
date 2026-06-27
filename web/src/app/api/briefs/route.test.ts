@@ -45,7 +45,7 @@ describe("POST /api/briefs", () => {
     const body = await res.json();
     expect(Array.isArray(body)).toBe(true);
     expect(body).toEqual(upstream);
-    expect(res.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=60");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=900, s-maxage=900, stale-while-revalidate=900");
 
     // Both coordinates forwarded, formatted to 3 decimals & index-aligned.
     expect(calledUrl).toContain("latitude=38.720,41.390");

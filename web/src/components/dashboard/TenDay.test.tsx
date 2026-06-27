@@ -69,7 +69,9 @@ describe("TenDay", () => {
     renderCard();
     expect(screen.getByText("31°")).toBeInTheDocument();
     expect(screen.getByText("15°")).toBeInTheDocument();
-    expect(screen.getByText("35°")).toBeInTheDocument();
+    // 35° is a hot high — the hot-temp alarm renders it in more than one element
+    // (e.g. the value + its blinking accent), so assert presence via getAllByText.
+    expect(screen.getAllByText("35°").length).toBeGreaterThan(0);
   });
 
   it("always shows the precip probability — dry days read '0%', not an empty cell", () => {

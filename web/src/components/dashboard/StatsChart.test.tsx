@@ -142,9 +142,12 @@ describe("StatsChart", () => {
     // Peak probability across the three days = 80%.
     expect(svg).toHaveAttribute("aria-label", "Precipitation: Peak 80%");
     const table = screen.getByRole("table");
-    expect(within(table).getByText("10%")).toBeInTheDocument();
-    expect(within(table).getByText("40%")).toBeInTheDocument();
-    expect(within(table).getByText("80%")).toBeInTheDocument();
+    // The cell pairs probability with the rain sum in one node ("10% · 0 mm"), and
+    // the peak (80%) can recur (e.g. a summary), so assert each probability is
+    // present at least once via a substring matcher.
+    expect(within(table).getAllByText(/10%/).length).toBeGreaterThan(0);
+    expect(within(table).getAllByText(/40%/).length).toBeGreaterThan(0);
+    expect(within(table).getAllByText(/80%/).length).toBeGreaterThan(0);
   });
 
   it("recomputes geometry for the wind tab when selected", () => {
