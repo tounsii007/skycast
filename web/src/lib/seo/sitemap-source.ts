@@ -82,7 +82,7 @@ export function seoPaths(): string[] {
   // Secondary page types follow the secondary indexability gate (seoRobots, pop>=500),
   // capped so the sitemap stays a sane size. cityPathsAbovePop guarantees every entry
   // is pop>=500 → no noindex URLs ever land in the sitemap.
-  const topCities = cityPathsAbovePop(500, 180_000);
+  const topCities = cityPathsAbovePop(500, 250_000);
   for (const p of topCities) out.push(p.replace("/weather/", "/air-quality/"));
   for (const p of topCities) out.push(p.replace("/weather/", "/pollen/"));
   for (const p of topCities) out.push(p.replace("/weather/", "/outdoor/")); // activity scores
@@ -92,7 +92,7 @@ export function seoPaths(): string[] {
   // each is a self-canonical, distinct-title page (seoRobots threshold 1) with real
   // "<city> weather tomorrow / hourly / weekend" search demand. Top cities by pop only,
   // so the variant set stays demand-weighted rather than 4× every hamlet.
-  const variantCities = cityPathsAbovePop(1, 100_000);
+  const variantCities = cityPathsAbovePop(1, 150_000);
   for (const p of variantCities) {
     for (const v of FORECAST_VARIANTS) out.push(`${p}/${v}`);
   }
