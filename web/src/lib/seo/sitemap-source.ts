@@ -10,6 +10,7 @@ import {
   allRegionPaths,
   topWorldCities,
   topCityPaths,
+  cityPathsAbovePop,
   citySlug,
 } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
@@ -77,7 +78,10 @@ export function seoPaths(): string[] {
   // keep the sitemap a reasonable size with ~630 k places — the long-tail villages
   // still expose their /weather page (above) and reach these types via ISR +
   // internal links from the city page.
-  const topCities = topCityPaths(100_000);
+  // Secondary page types follow the secondary indexability gate (seoRobots, pop>=500),
+  // capped so the sitemap stays a sane size. cityPathsAbovePop guarantees every entry
+  // is pop>=500 → no noindex URLs ever land in the sitemap.
+  const topCities = cityPathsAbovePop(500, 180_000);
   for (const p of topCities) out.push(p.replace("/weather/", "/air-quality/"));
   for (const p of topCities) out.push(p.replace("/weather/", "/pollen/"));
   for (const p of topCities) out.push(p.replace("/weather/", "/outdoor/")); // activity scores

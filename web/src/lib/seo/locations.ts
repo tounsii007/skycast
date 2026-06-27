@@ -515,6 +515,32 @@ export function topCityPaths(n: number): string[] {
   return popSortedPaths.slice(0, n);
 }
 
+// Pop-sorted (path, pop) pairs — cached so cityPathsAbovePop can apply a population
+// floor without rebuilding the per-slug max-pop map.
+let popSortedPairs: Array<[string, number]> | null = null;
+/** Up to `cap` city paths, sorted by population, ALL with pop >= minPop. Used for the
+ *  secondary page types (air-quality/pollen/outdoor/faq/history) whose pages noindex
+ *  below pop 500 (seoRobots) — so the sitemap must never list a sub-threshold one. */
+export function cityPathsAbovePop(minPop: number, cap: number): string[] {
+  if (!popSortedPairs) {
+    build();
+    const best = new Map<string, number>();
+    for (const c of WORLD_CITIES) {
+      const key = `${countrySlug(c.countryCode)}/${citySlug(c)}`;
+      const prev = best.get(key);
+      if (prev == null || c.pop > prev) best.set(key, c.pop);
+    }
+    popSortedPairs = [...best.entries()].sort((a, b) => b[1] - a[1]);
+  }
+  const out: string[] = [];
+  for (const [k, pop] of popSortedPairs) {
+    if (pop < minPop) break;
+    out.push(`/weather/${k}`);
+    if (out.length >= cap) break;
+  }
+  return out;
+}
+
 /** Region-qualified 3-level paths for SHADOWED same-name cities (the non-most-
  *  populous of a name in a country). allCityPaths() only emits the clean 2-level
  *  slug, which the most-populous owns; these give every shadowed twin (e.g. the
