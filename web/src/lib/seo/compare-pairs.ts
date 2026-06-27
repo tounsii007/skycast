@@ -33,7 +33,7 @@ const POOL = 1000;
 // Top cities WITHIN each country that get paired with each other — so even mid-size
 // cities get useful in-country pages ("Lyon vs Marseille"). Pairs are still bare-slug
 // and guarded for global resolvability, so only unambiguously-named cities qualify.
-const WITHIN_COUNTRY_K = 20;
+const WITHIN_COUNTRY_K = 30;
 // How deep to look per country when collecting that country's top cities (and the pool
 // for the global topBySlug map). Bounded by the topWorldCities cache prefix.
 const COUNTRY_SCAN = 6000;
@@ -45,6 +45,8 @@ const REFERENCE_SLUGS = [
   "hong-kong", "sydney", "rome", "barcelona", "berlin", "madrid", "istanbul", "bangkok", "amsterdam",
   "moscow", "toronto", "chicago", "miami", "mumbai", "cairo", "shanghai", "sao-paulo",
   "delhi", "beijing", "seoul", "mexico-city", "jakarta", "lagos", "vienna", "munich",
+  "zurich", "milan", "lisbon", "athens", "prague", "warsaw", "stockholm", "copenhagen",
+  "kuala-lumpur", "manila", "buenos-aires", "santiago",
 ];
 
 let pairsCache: string[] | null = null;
