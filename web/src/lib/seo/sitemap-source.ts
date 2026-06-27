@@ -17,6 +17,7 @@ import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
 import { comparePairSlugs } from "@/lib/seo/compare-pairs";
 import { EVENT_SLUGS } from "@/lib/seo/events";
+import { FORECAST_VARIANTS } from "@/lib/seo/forecast-variant";
 
 // Google caps a sitemap at 50 000 URLs; we chunk well under that.
 export const CHUNK = 25000;
@@ -87,6 +88,14 @@ export function seoPaths(): string[] {
   for (const p of topCities) out.push(p.replace("/weather/", "/outdoor/")); // activity scores
   for (const p of topCities) out.push(p.replace("/weather/", "/faq/")); // auto FAQ pages
   for (const p of topCities) out.push(p.replace("/weather/", "/history/")); // recent history
+  // Time-window forecast variants (/weather/<city>/{tomorrow,weekend,14-days,hourly}) —
+  // each is a self-canonical, distinct-title page (seoRobots threshold 1) with real
+  // "<city> weather tomorrow / hourly / weekend" search demand. Top cities by pop only,
+  // so the variant set stays demand-weighted rather than 4× every hamlet.
+  const variantCities = cityPathsAbovePop(1, 100_000);
+  for (const p of variantCities) {
+    for (const v of FORECAST_VARIANTS) out.push(`${p}/${v}`);
+  }
   // Global activity rankings.
   for (const a of ["hiking", "running", "cycling", "camping", "grilling"]) out.push(`/best-weather-for-${a}`);
   for (const ev of EVENT_SLUGS) out.push(`/event-weather/${ev}`); // curated events
