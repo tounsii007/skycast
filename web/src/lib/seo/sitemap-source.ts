@@ -92,7 +92,7 @@ export function seoPaths(): string[] {
   // each is a self-canonical, distinct-title page (seoRobots threshold 1) with real
   // "<city> weather tomorrow / hourly / weekend" search demand. Top cities by pop only,
   // so the variant set stays demand-weighted rather than 4× every hamlet.
-  const variantCities = cityPathsAbovePop(1, 200_000);
+  const variantCities = cityPathsAbovePop(1, 250_000);
   for (const p of variantCities) {
     for (const v of FORECAST_VARIANTS) out.push(`${p}/${v}`);
   }
