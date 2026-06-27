@@ -18,7 +18,8 @@
 //   cd scripts && unzip -o cities500.zip && cd ..
 //   curl -s -o scripts/admin1.txt https://download.geonames.org/export/dump/admin1CodesASCII.txt
 //   node scripts/gen-world-places.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, createReadStream } from "node:fs";
+import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -88,8 +89,13 @@ const PRIORITY2 = [
   "VN", "PH", "MY", "ES", "IT", "PT", "GR", "PL", "RO", "CZ", "HU", "SA", "RU", "BR", "ID", "TR", "MX",
 ];
 const CAP2 = 18000; // max settlements per second-tier country
-// Real settlements (drop PPLX sections + historical/abandoned PPLH/PPLQ/PPLW).
+// Real settlements (drop historical/abandoned PPLH/PPLQ/PPLW). PPLX (sections of a
+// city = districts/Stadtteile) are EXCLUDED from the priority-country deep passes
+// (they'd add mostly pop=0 noise there) but INCLUDED in the worldwide pop>=1 pass
+// below, so populated city districts (Eimsbüttel, Altona, …) get their own pages.
 const KEEP_FCODE = new Set(["PPL", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPLA5", "PPLC", "PPLG", "PPLF", "PPLL", "PPLS", "PPLR"]);
+// The worldwide pass additionally keeps PPLX (populated city districts).
+const KEEP_FCODE_WW = new Set([...KEEP_FCODE, "PPLX"]);
 
 const rows = [];
 const canonical = new Set(); // `${countrySlug}/${citySlug}`
@@ -159,6 +165,31 @@ for (const cc of PRIORITY2) {
   deeper2 += rows.length - before;
 }
 console.log(`+ ${deeper2} second-tier rows from ${PRIORITY2.length} countries (cap ${CAP2})`);
+
+// Pass 1d: WORLDWIDE populated coverage — every class-P place with pop >= 1 from the
+// full GeoNames `allCountries` dump (deduped by id against everything above), so EVERY
+// country gets its pop 1–499 settlements AND its populated city districts (PPLX), not
+// just cities500's pop >= 500 tier. pop=0 is skipped (it would be noindex anyway → pure
+// bloat). The file is ~1.8 GB — far over Node's max string length — so it MUST be
+// streamed line-by-line, not readFileSync'd.
+//   Refresh: curl -s -o scripts/allCountries.zip https://download.geonames.org/export/dump/allCountries.zip && (cd scripts && unzip -o allCountries.zip)
+const ALL = join(__dirname, "allCountries.txt");
+let worldwide = 0;
+if (existsSync(ALL)) {
+  const before = rows.length;
+  const rl = createInterface({ input: createReadStream(ALL, "utf8"), crlfDelay: Infinity });
+  for await (const line of rl) {
+    if (!line) continue;
+    const f = line.split("\t");
+    if (f[6] !== "P" || !KEEP_FCODE_WW.has(f[7])) continue;
+    if ((Number(f[14]) || 0) < 1) continue; // pop>=1 only — pop=0 is noindex, skip the bloat
+    addRow(f);
+  }
+  worldwide = rows.length - before;
+  console.log(`+ ${worldwide} worldwide pop>=1 rows (incl. populated PPLX districts) from allCountries`);
+} else {
+  console.warn("  (skip allCountries — not present; run with the full GeoNames dump for worldwide coverage)");
+}
 
 // Biggest first → most-populous wins a name/alias collision + leads the SSG slice.
 rows.sort((a, b) => b.pop - a.pop);
