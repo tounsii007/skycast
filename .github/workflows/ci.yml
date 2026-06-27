@@ -41,7 +41,12 @@ jobs:
         # test:coverage runs the full vitest suite AND enforces the per-directory
         # coverage thresholds (vitest.config.ts) — so the gates actually block PRs.
       - run: npm run test:coverage
+        # The SEO footprint is ~4.1M sitemap URLs across ~170 chunks; give Node ample
+        # heap so prerendering the sitemap routes never GC-thrashes past the per-route
+        # timeout on the runner (ubuntu-latest has 16 GB).
       - run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
 
   api:
     name: API (Spring Boot)

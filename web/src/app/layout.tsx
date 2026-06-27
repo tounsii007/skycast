@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Providers } from "./providers";
 import { AppShell } from "@/components/shell/AppShell";
@@ -7,6 +8,7 @@ import { SeoFooter } from "@/components/seo/SeoFooter";
 import { LocaleRedirect } from "@/components/seo/LocaleRedirect";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { AdSenseScript } from "@/components/ads";
+import { CookieConsent } from "@/components/legal/CookieConsent";
 import { SITE_URL } from "@/lib/site";
 import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { APP_VERSION } from "@/lib/version";
@@ -76,6 +78,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body>
+        {/* Google Consent Mode v2 defaults — MUST run before the AdSense loader so ad
+            cookies are denied until the visitor consents (carried over from any prior
+            choice in localStorage). The cookie banner calls consent 'update' on choice. */}
+        <Script id="consent-default" strategy="beforeInteractive">{`
+          window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+          var c=null;try{c=localStorage.getItem('skycast-consent');}catch(e){}
+          var g=c==='all'?'granted':'denied';
+          gtag('consent','default',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:'denied',wait_for_update:500});
+        `}</Script>
         {/* Site-wide Organization + WebSite(SearchAction) identity graph — one entity
             home for the whole 1.15M-page footprint; enables the sitelinks searchbox. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteIdentityLd()) }} />
@@ -84,6 +95,8 @@ export default function RootLayout({
               route (title + body in their language); no-ops elsewhere + for Googlebot. */}
           <LocaleRedirect />
           <AppShell footer={<SeoFooter />}>{children}</AppShell>
+          {/* GDPR consent banner — localized; drives Consent Mode for AdSense. */}
+          <CookieConsent />
         </Providers>
         <ServiceWorker />
         {/* Google AdSense loader — renders nothing unless ads are enabled AND a
