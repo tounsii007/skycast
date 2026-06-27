@@ -36,6 +36,9 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/longrange", priority: 0.6 },
   { path: "/about", priority: 0.5 },
   { path: "/countries", priority: 0.6 },
+  { path: "/privacy", priority: 0.3 },
+  { path: "/imprint", priority: 0.3 },
+  { path: "/contact", priority: 0.3 },
 ];
 
 // Memoized so generateSitemaps() + each sitemap(id) call + the index route don't

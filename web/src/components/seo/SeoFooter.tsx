@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
 import { useLocale } from "@/lib/i18n";
+import { legalT } from "@/lib/legal-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
@@ -120,6 +121,9 @@ export function SeoFooter() {
       <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
         <Link href="/countries" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.allCountries")}</Link>
         <Link href="/about" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.about")}</Link>
+        <Link href="/imprint" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.imprint")}</Link>
+        <Link href="/privacy" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.privacy")}</Link>
+        <Link href="/contact" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.contact")}</Link>
       </div>
     </footer>
   );
