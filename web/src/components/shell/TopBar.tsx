@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Check, ChevronDown, MapPin, Search } from "lucide-react";
+import Link from "next/link";
+import { Check, ChevronDown, Info, MapPin, Search } from "lucide-react";
 import { seoUrlForLang } from "@/lib/seo-url";
+import { legalT } from "@/lib/legal-i18n";
 import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
 import { useForecastData } from "@/lib/forecast-context";
@@ -192,6 +194,62 @@ function LanguagePicker() {
   );
 }
 
+// Top-right "info" menu — makes the About + legal pages (imprint / privacy /
+// contact) reachable from the header, not only the footer. Labels: About uses the
+// gated UI string; the legal labels come from legalT (English fallback). Closes on
+// outside-click or Escape; links are real <Link>s so they're focusable + crawlable.
+function InfoMenu() {
+  const { code, t } = useLocale();
+  const [open, setOpen] = useState(false);
+  const menuLabel = legalT(code, "foot.legal");
+  const items: Array<{ href: string; label: string }> = [
+    { href: "/about", label: t("foot.about") },
+    { href: "/imprint", label: legalT(code, "foot.imprint") },
+    { href: "/privacy", label: legalT(code, "foot.privacy") },
+    { href: "/contact", label: legalT(code, "foot.contact") },
+  ];
+  return (
+    <div className="relative">
+      <Tip label={menuLabel}>
+        <button
+          onClick={() => setOpen((o) => !o)}
+          onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(true); } }}
+          className="glass grid h-[38px] place-items-center rounded-2xl px-3 text-ink-soft transition hover:text-ink active:scale-95"
+          aria-label={menuLabel}
+          aria-haspopup="menu"
+          aria-expanded={open}
+        >
+          <Info className="size-4" aria-hidden="true" />
+        </button>
+      </Tip>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} aria-hidden="true" />
+          <div
+            role="menu"
+            aria-label={menuLabel}
+            onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); setOpen(false); } }}
+            className="absolute end-0 top-[46px] z-50 w-52 rounded-2xl border border-white/10 bg-[#0e1626]/97 p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
+          >
+            <p className="eyebrow -mx-1.5 -mt-1.5 px-4.5 pb-2 pt-3 text-[11px] font-semibold text-ink-dim" aria-hidden="true">{menuLabel}</p>
+            {items.map((it) => (
+              <Link
+                key={it.href}
+                href={it.href}
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className="block rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:bg-white/5 hover:text-ink"
+              >
+                {it.label}
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { place, units, toggleUnits, resolved } = useLocation();
   const { forecast } = useForecastData();
@@ -281,6 +339,8 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
             );
           })()}
         </button>
+
+        <InfoMenu />
       </div>
     </header>
   );
