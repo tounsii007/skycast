@@ -79,10 +79,10 @@ const en: LegalDict = {
   "privacy.contactBody": "For any privacy question or request, please use the contact details in the Imprint.",
 
   // ── Cookie consent banner ────────────────────────────────────────────────────
-  "cookie.title": "We value your privacy",
-  "cookie.msg": "We use local storage for your settings. With your consent, we and Google also use cookies to show personalised ads and measure them. You can change your choice anytime.",
+  "cookie.title": "Privacy & cookies",
+  "cookie.msg": "SkyCast keeps your settings on your device and doesn't track you. Only with your consent do we and Google use cookies for personalised ads — otherwise you still see non-personalised ones. Change this anytime.",
   "cookie.accept": "Accept all",
-  "cookie.reject": "Reject non-essential",
+  "cookie.reject": "Only essential",
   "cookie.learnMore": "Privacy Policy",
 };
 
@@ -146,10 +146,10 @@ const de: LegalDict = {
   "privacy.contactH": "Kontakt",
   "privacy.contactBody": "Für Datenschutzfragen oder -anliegen nutzen Sie bitte die Kontaktdaten im Impressum.",
 
-  "cookie.title": "Ihre Privatsphäre ist uns wichtig",
-  "cookie.msg": "Wir nutzen Local Storage für Ihre Einstellungen. Mit Ihrer Einwilligung verwenden wir und Google außerdem Cookies, um personalisierte Werbung anzuzeigen und zu messen. Sie können Ihre Wahl jederzeit ändern.",
+  "cookie.title": "Datenschutz & Cookies",
+  "cookie.msg": "SkyCast speichert Ihre Einstellungen auf Ihrem Gerät und trackt Sie nicht. Nur mit Ihrer Einwilligung setzen wir und Google Cookies für personalisierte Werbung – sonst sehen Sie nicht-personalisierte Anzeigen. Jederzeit änderbar.",
   "cookie.accept": "Alle akzeptieren",
-  "cookie.reject": "Nicht notwendige ablehnen",
+  "cookie.reject": "Nur notwendige",
   "cookie.learnMore": "Datenschutz",
 };
 
@@ -201,7 +201,7 @@ const fr: LegalDict = {
   "privacy.contactH": "Contact", "privacy.contactBody": "Pour toute question ou demande de confidentialité, utilisez les coordonnées des mentions légales.",
   "cookie.title": "Votre vie privée compte",
   "cookie.msg": "Nous utilisons le stockage local pour vos réglages. Avec votre consentement, Google et nous utilisons aussi des cookies pour afficher des publicités personnalisées et les mesurer. Vous pouvez changer votre choix à tout moment.",
-  "cookie.accept": "Tout accepter", "cookie.reject": "Refuser le non-essentiel", "cookie.learnMore": "Confidentialité",
+  "cookie.accept": "Tout accepter", "cookie.reject": "Uniquement l’essentiel", "cookie.learnMore": "Confidentialité",
 };
 
 const es: LegalDict = {
@@ -252,7 +252,7 @@ const es: LegalDict = {
   "privacy.contactH": "Contacto", "privacy.contactBody": "Para cualquier consulta o solicitud de privacidad, use los datos de contacto del aviso legal.",
   "cookie.title": "Su privacidad nos importa",
   "cookie.msg": "Usamos almacenamiento local para sus ajustes. Con su consentimiento, Google y nosotros también usamos cookies para mostrar anuncios personalizados y medirlos. Puede cambiar su elección en cualquier momento.",
-  "cookie.accept": "Aceptar todo", "cookie.reject": "Rechazar lo no esencial", "cookie.learnMore": "Privacidad",
+  "cookie.accept": "Aceptar todo", "cookie.reject": "Solo esenciales", "cookie.learnMore": "Privacidad",
 };
 
 const it: LegalDict = {
@@ -303,7 +303,7 @@ const it: LegalDict = {
   "privacy.contactH": "Contatti", "privacy.contactBody": "Per qualsiasi domanda o richiesta sulla privacy, usa i recapiti nelle note legali.",
   "cookie.title": "La tua privacy è importante",
   "cookie.msg": "Usiamo l'archiviazione locale per le tue impostazioni. Con il tuo consenso, noi e Google usiamo anche cookie per mostrare annunci personalizzati e misurarli. Puoi cambiare la tua scelta in qualsiasi momento.",
-  "cookie.accept": "Accetta tutto", "cookie.reject": "Rifiuta non essenziali", "cookie.learnMore": "Privacy",
+  "cookie.accept": "Accetta tutto", "cookie.reject": "Solo essenziali", "cookie.learnMore": "Privacy",
 };
 
 const pt: LegalDict = {
@@ -354,7 +354,7 @@ const pt: LegalDict = {
   "privacy.contactH": "Contacto", "privacy.contactBody": "Para qualquer questão ou pedido de privacidade, use os contactos da informação legal.",
   "cookie.title": "A sua privacidade é importante",
   "cookie.msg": "Usamos armazenamento local para as suas definições. Com o seu consentimento, nós e a Google também usamos cookies para mostrar anúncios personalizados e medi-los. Pode alterar a sua escolha a qualquer momento.",
-  "cookie.accept": "Aceitar tudo", "cookie.reject": "Recusar não essenciais", "cookie.learnMore": "Privacidade",
+  "cookie.accept": "Aceitar tudo", "cookie.reject": "Apenas essenciais", "cookie.learnMore": "Privacidade",
 };
 
 const nl: LegalDict = {
@@ -405,7 +405,7 @@ const nl: LegalDict = {
   "privacy.contactH": "Contact", "privacy.contactBody": "Gebruik voor privacyvragen of -verzoeken de contactgegevens in het colofon.",
   "cookie.title": "Uw privacy is belangrijk",
   "cookie.msg": "We gebruiken lokale opslag voor uw instellingen. Met uw toestemming gebruiken wij en Google ook cookies om gepersonaliseerde advertenties te tonen en te meten. U kunt uw keuze altijd wijzigen.",
-  "cookie.accept": "Alles accepteren", "cookie.reject": "Niet-essentiële weigeren", "cookie.learnMore": "Privacy",
+  "cookie.accept": "Alles accepteren", "cookie.reject": "Alleen essentiële", "cookie.learnMore": "Privacy",
 };
 
 const pl: LegalDict = {
@@ -456,7 +456,7 @@ const pl: LegalDict = {
   "privacy.contactH": "Kontakt", "privacy.contactBody": "W sprawach prywatności skorzystaj z danych kontaktowych z noty prawnej.",
   "cookie.title": "Twoja prywatność jest ważna",
   "cookie.msg": "Używamy pamięci lokalnej do Twoich ustawień. Za Twoją zgodą my i Google używamy też plików cookie, aby wyświetlać spersonalizowane reklamy i je mierzyć. Możesz zmienić wybór w każdej chwili.",
-  "cookie.accept": "Akceptuj wszystko", "cookie.reject": "Odrzuć zbędne", "cookie.learnMore": "Prywatność",
+  "cookie.accept": "Akceptuj wszystko", "cookie.reject": "Tylko niezbędne", "cookie.learnMore": "Prywatność",
 };
 
 const ru: LegalDict = {
@@ -507,7 +507,7 @@ const ru: LegalDict = {
   "privacy.contactH": "Контакты", "privacy.contactBody": "По любым вопросам конфиденциальности используйте контактные данные в выходных данных.",
   "cookie.title": "Ваша конфиденциальность важна",
   "cookie.msg": "Мы используем локальное хранилище для ваших настроек. С вашего согласия мы и Google также используем cookie для показа персонализированной рекламы и её измерения. Вы можете изменить выбор в любое время.",
-  "cookie.accept": "Принять все", "cookie.reject": "Отклонить необязательные", "cookie.learnMore": "Конфиденциальность",
+  "cookie.accept": "Принять все", "cookie.reject": "Только необходимые", "cookie.learnMore": "Конфиденциальность",
 };
 
 const uk: LegalDict = {
@@ -558,7 +558,7 @@ const uk: LegalDict = {
   "privacy.contactH": "Контакти", "privacy.contactBody": "З будь-яких питань конфіденційності використовуйте контактні дані у вихідних даних.",
   "cookie.title": "Ваша конфіденційність важлива",
   "cookie.msg": "Ми використовуємо локальне сховище для ваших налаштувань. За вашою згодою ми й Google також використовуємо cookie для показу персоналізованої реклами та її вимірювання. Ви можете змінити вибір будь-коли.",
-  "cookie.accept": "Прийняти все", "cookie.reject": "Відхилити необов’язкові", "cookie.learnMore": "Конфіденційність",
+  "cookie.accept": "Прийняти все", "cookie.reject": "Лише необхідні", "cookie.learnMore": "Конфіденційність",
 };
 
 const ro: LegalDict = {
@@ -609,7 +609,7 @@ const ro: LegalDict = {
   "privacy.contactH": "Contact", "privacy.contactBody": "Pentru orice întrebare sau solicitare de confidențialitate, folosiți datele de contact din datele legale.",
   "cookie.title": "Confidențialitatea dvs. contează",
   "cookie.msg": "Folosim stocarea locală pentru setările dvs. Cu consimțământul dvs., noi și Google folosim și cookie-uri pentru a afișa reclame personalizate și a le măsura. Vă puteți schimba alegerea oricând.",
-  "cookie.accept": "Acceptă tot", "cookie.reject": "Respinge neesențiale", "cookie.learnMore": "Confidențialitate",
+  "cookie.accept": "Acceptă tot", "cookie.reject": "Doar esențiale", "cookie.learnMore": "Confidențialitate",
 };
 
 const el: LegalDict = {
@@ -660,7 +660,7 @@ const el: LegalDict = {
   "privacy.contactH": "Επικοινωνία", "privacy.contactBody": "Για οποιοδήποτε ερώτημα ή αίτημα απορρήτου, χρησιμοποιήστε τα στοιχεία επικοινωνίας στα νομικά στοιχεία.",
   "cookie.title": "Το απόρρητό σας έχει σημασία",
   "cookie.msg": "Χρησιμοποιούμε τοπική αποθήκευση για τις ρυθμίσεις σας. Με τη συγκατάθεσή σας, εμείς και η Google χρησιμοποιούμε επίσης cookies για εμφάνιση εξατομικευμένων διαφημίσεων και μέτρησή τους. Μπορείτε να αλλάξετε την επιλογή σας οποτεδήποτε.",
-  "cookie.accept": "Αποδοχή όλων", "cookie.reject": "Απόρριψη μη απαραίτητων", "cookie.learnMore": "Απόρρητο",
+  "cookie.accept": "Αποδοχή όλων", "cookie.reject": "Μόνο απαραίτητα", "cookie.learnMore": "Απόρρητο",
 };
 
 const cs: LegalDict = {
@@ -711,7 +711,7 @@ const cs: LegalDict = {
   "privacy.contactH": "Kontakt", "privacy.contactBody": "Pro jakýkoli dotaz nebo žádost o soukromí použijte kontaktní údaje v tiráži.",
   "cookie.title": "Na vašem soukromí záleží",
   "cookie.msg": "Pro vaše nastavení používáme místní úložiště. S vaším souhlasem my a Google používáme také cookies k zobrazování personalizovaných reklam a jejich měření. Volbu můžete kdykoli změnit.",
-  "cookie.accept": "Přijmout vše", "cookie.reject": "Odmítnout nepodstatné", "cookie.learnMore": "Soukromí",
+  "cookie.accept": "Přijmout vše", "cookie.reject": "Jen nezbytné", "cookie.learnMore": "Soukromí",
 };
 
 const sk: LegalDict = {
@@ -762,7 +762,7 @@ const sk: LegalDict = {
   "privacy.contactH": "Kontakt", "privacy.contactBody": "Pri akejkoľvek otázke alebo žiadosti o súkromie použite kontaktné údaje v tiráži.",
   "cookie.title": "Na vašom súkromí záleží",
   "cookie.msg": "Pre vaše nastavenia používame lokálne úložisko. S vaším súhlasom my a Google používame aj cookies na zobrazovanie personalizovaných reklám a ich meranie. Voľbu môžete kedykoľvek zmeniť.",
-  "cookie.accept": "Prijať všetko", "cookie.reject": "Odmietnuť nepodstatné", "cookie.learnMore": "Súkromie",
+  "cookie.accept": "Prijať všetko", "cookie.reject": "Len nevyhnutné", "cookie.learnMore": "Súkromie",
 };
 
 const hu: LegalDict = {
@@ -813,7 +813,7 @@ const hu: LegalDict = {
   "privacy.contactH": "Kapcsolat", "privacy.contactBody": "Bármilyen adatvédelmi kérdéshez vagy kérelemhez használja az impresszum elérhetőségeit.",
   "cookie.title": "Fontos az adatvédelme",
   "cookie.msg": "Beállításaihoz helyi tárolót használunk. Hozzájárulásával mi és a Google sütiket is használunk személyre szabott hirdetések megjelenítéséhez és méréséhez. Választását bármikor módosíthatja.",
-  "cookie.accept": "Összes elfogadása", "cookie.reject": "Nem alapvetők elutasítása", "cookie.learnMore": "Adatvédelem",
+  "cookie.accept": "Összes elfogadása", "cookie.reject": "Csak a szükségesek", "cookie.learnMore": "Adatvédelem",
 };
 
 const sv: LegalDict = {
@@ -864,7 +864,7 @@ const sv: LegalDict = {
   "privacy.contactH": "Kontakt", "privacy.contactBody": "För integritetsfrågor eller förfrågningar, använd kontaktuppgifterna i informationen.",
   "cookie.title": "Din integritet är viktig",
   "cookie.msg": "Vi använder lokal lagring för dina inställningar. Med ditt samtycke använder vi och Google även cookies för att visa personanpassade annonser och mäta dem. Du kan ändra ditt val när som helst.",
-  "cookie.accept": "Acceptera alla", "cookie.reject": "Avvisa icke-nödvändiga", "cookie.learnMore": "Integritet",
+  "cookie.accept": "Acceptera alla", "cookie.reject": "Endast nödvändiga", "cookie.learnMore": "Integritet",
 };
 
 const da: LegalDict = {
@@ -915,7 +915,7 @@ const da: LegalDict = {
   "privacy.contactH": "Kontakt", "privacy.contactBody": "Til ethvert privatlivsspørgsmål eller -anmodning, brug kontaktoplysningerne i kolofonen.",
   "cookie.title": "Dit privatliv er vigtigt",
   "cookie.msg": "Vi bruger lokal lagring til dine indstillinger. Med dit samtykke bruger vi og Google også cookies til at vise personaliserede annoncer og måle dem. Du kan ændre dit valg når som helst.",
-  "cookie.accept": "Accepter alle", "cookie.reject": "Afvis ikke-nødvendige", "cookie.learnMore": "Privatliv",
+  "cookie.accept": "Accepter alle", "cookie.reject": "Kun nødvendige", "cookie.learnMore": "Privatliv",
 };
 
 const fi: LegalDict = {
@@ -966,7 +966,7 @@ const fi: LegalDict = {
   "privacy.contactH": "Yhteystiedot", "privacy.contactBody": "Kaikissa tietosuojakysymyksissä tai -pyynnöissä käytä julkaisutietojen yhteystietoja.",
   "cookie.title": "Yksityisyytesi on tärkeä",
   "cookie.msg": "Käytämme paikallista tallennusta asetuksiisi. Suostumuksellasi me ja Google käytämme myös evästeitä personoitujen mainosten näyttämiseen ja mittaamiseen. Voit muuttaa valintaasi milloin tahansa.",
-  "cookie.accept": "Hyväksy kaikki", "cookie.reject": "Hylkää ei-välttämättömät", "cookie.learnMore": "Tietosuoja",
+  "cookie.accept": "Hyväksy kaikki", "cookie.reject": "Vain välttämättömät", "cookie.learnMore": "Tietosuoja",
 };
 
 const nb: LegalDict = {
@@ -1017,7 +1017,7 @@ const nb: LegalDict = {
   "privacy.contactH": "Kontakt", "privacy.contactBody": "For ethvert personvernspørsmål eller -forespørsel, bruk kontaktopplysningene i kolofonen.",
   "cookie.title": "Personvernet ditt er viktig",
   "cookie.msg": "Vi bruker lokal lagring for innstillingene dine. Med ditt samtykke bruker vi og Google også informasjonskapsler for å vise persontilpassede annonser og måle dem. Du kan endre valget ditt når som helst.",
-  "cookie.accept": "Godta alle", "cookie.reject": "Avvis ikke-nødvendige", "cookie.learnMore": "Personvern",
+  "cookie.accept": "Godta alle", "cookie.reject": "Kun nødvendige", "cookie.learnMore": "Personvern",
 };
 
 const bg: LegalDict = {
@@ -1068,7 +1068,7 @@ const bg: LegalDict = {
   "privacy.contactH": "Контакт", "privacy.contactBody": "За всеки въпрос или искане относно поверителността използвайте данните за контакт в информацията за доставчика.",
   "cookie.title": "Поверителността ви е важна",
   "cookie.msg": "Използваме локално хранилище за настройките ви. С вашето съгласие ние и Google също използваме бисквитки за показване на персонализирани реклами и измерването им. Можете да промените избора си по всяко време.",
-  "cookie.accept": "Приемане на всички", "cookie.reject": "Отхвърляне на незадължителните", "cookie.learnMore": "Поверителност",
+  "cookie.accept": "Приемане на всички", "cookie.reject": "Само необходими", "cookie.learnMore": "Поверителност",
 };
 
 const hr: LegalDict = {
@@ -1119,7 +1119,7 @@ const hr: LegalDict = {
   "privacy.contactH": "Kontakt", "privacy.contactBody": "Za sva pitanja ili zahtjeve o privatnosti koristite kontaktne podatke iz impresuma.",
   "cookie.title": "Vaša privatnost nam je važna",
   "cookie.msg": "Koristimo lokalnu pohranu za vaše postavke. Uz vašu privolu mi i Google koristimo i kolačiće za prikaz personaliziranih oglasa i njihovo mjerenje. Svoj izbor možete promijeniti u bilo kojem trenutku.",
-  "cookie.accept": "Prihvati sve", "cookie.reject": "Odbij nebitne", "cookie.learnMore": "Privatnost",
+  "cookie.accept": "Prihvati sve", "cookie.reject": "Samo nužni", "cookie.learnMore": "Privatnost",
 };
 
 const sl: LegalDict = {
@@ -1170,7 +1170,7 @@ const sl: LegalDict = {
   "privacy.contactH": "Stik", "privacy.contactBody": "Za vsa vprašanja ali zahteve glede zasebnosti uporabite kontaktne podatke iz pravnih informacij.",
   "cookie.title": "Vaša zasebnost je pomembna",
   "cookie.msg": "Za vaše nastavitve uporabljamo lokalno shrambo. Z vašo privolitvijo mi in Google uporabljamo tudi piškotke za prikaz prilagojenih oglasov in njihovo merjenje. Izbiro lahko kadar koli spremenite.",
-  "cookie.accept": "Sprejmi vse", "cookie.reject": "Zavrni nepotrebne", "cookie.learnMore": "Zasebnost",
+  "cookie.accept": "Sprejmi vse", "cookie.reject": "Samo nujni", "cookie.learnMore": "Zasebnost",
 };
 
 const lt: LegalDict = {
@@ -1221,7 +1221,7 @@ const lt: LegalDict = {
   "privacy.contactH": "Kontaktai", "privacy.contactBody": "Visais privatumo klausimais ar prašymais naudokite teisinės informacijos kontaktus.",
   "cookie.title": "Jūsų privatumas svarbus",
   "cookie.msg": "Jūsų nustatymams naudojame vietinę saugyklą. Su jūsų sutikimu mes ir Google taip pat naudojame slapukus suasmenintai reklamai rodyti ir matuoti. Pasirinkimą galite bet kada pakeisti.",
-  "cookie.accept": "Priimti viską", "cookie.reject": "Atmesti nebūtinus", "cookie.learnMore": "Privatumas",
+  "cookie.accept": "Priimti viską", "cookie.reject": "Tik būtini", "cookie.learnMore": "Privatumas",
 };
 
 const lv: LegalDict = {
@@ -1272,7 +1272,7 @@ const lv: LegalDict = {
   "privacy.contactH": "Kontakti", "privacy.contactBody": "Visos privātuma jautājumos vai pieprasījumos izmantojiet juridiskās informācijas kontaktus.",
   "cookie.title": "Jūsu privātums ir svarīgs",
   "cookie.msg": "Jūsu iestatījumiem izmantojam lokālo krātuvi. Ar jūsu piekrišanu mēs un Google izmantojam arī sīkdatnes, lai rādītu personalizētas reklāmas un tās mērītu. Savu izvēli varat jebkurā laikā mainīt.",
-  "cookie.accept": "Pieņemt visu", "cookie.reject": "Noraidīt nebūtiskos", "cookie.learnMore": "Privātums",
+  "cookie.accept": "Pieņemt visu", "cookie.reject": "Tikai nepieciešamie", "cookie.learnMore": "Privātums",
 };
 
 const et: LegalDict = {
@@ -1323,7 +1323,7 @@ const et: LegalDict = {
   "privacy.contactH": "Kontakt", "privacy.contactBody": "Kõigi privaatsusküsimuste või -taotluste korral kasutage õiguslikus teabes toodud kontakte.",
   "cookie.title": "Teie privaatsus on oluline",
   "cookie.msg": "Kasutame teie seadete jaoks kohalikku salvestust. Teie nõusolekul kasutame meie ja Google ka küpsiseid isikupärastatud reklaamide kuvamiseks ja mõõtmiseks. Saate oma valikut igal ajal muuta.",
-  "cookie.accept": "Nõustu kõigega", "cookie.reject": "Lükka mittevajalikud tagasi", "cookie.learnMore": "Privaatsus",
+  "cookie.accept": "Nõustu kõigega", "cookie.reject": "Ainult vajalikud", "cookie.learnMore": "Privaatsus",
 };
 
 const ca: LegalDict = {
@@ -1374,7 +1374,7 @@ const ca: LegalDict = {
   "privacy.contactH": "Contacte", "privacy.contactBody": "Per a qualsevol consulta o sol·licitud de privadesa, feu servir les dades de contacte de l'avís legal.",
   "cookie.title": "La vostra privadesa importa",
   "cookie.msg": "Fem servir l'emmagatzematge local per a la vostra configuració. Amb el vostre consentiment, nosaltres i Google també fem servir galetes per mostrar anuncis personalitzats i mesurar-los. Podeu canviar la vostra elecció en qualsevol moment.",
-  "cookie.accept": "Accepta-ho tot", "cookie.reject": "Rebutja les no essencials", "cookie.learnMore": "Privadesa",
+  "cookie.accept": "Accepta-ho tot", "cookie.reject": "Només essencials", "cookie.learnMore": "Privadesa",
 };
 
 const is_: LegalDict = {
@@ -1425,7 +1425,7 @@ const is_: LegalDict = {
   "privacy.contactH": "Hafa samband", "privacy.contactBody": "Fyrir hvers kyns persónuverndarspurningar eða beiðnir notaðu tengiliðaupplýsingarnar í lögboðnum upplýsingum.",
   "cookie.title": "Persónuvernd þín skiptir máli",
   "cookie.msg": "Við notum staðbundna geymslu fyrir stillingar þínar. Með samþykki þínu notum við og Google einnig kökur til að birta sérsniðnar auglýsingar og mæla þær. Þú getur breytt vali þínu hvenær sem er.",
-  "cookie.accept": "Samþykkja allt", "cookie.reject": "Hafna ónauðsynlegum", "cookie.learnMore": "Persónuvernd",
+  "cookie.accept": "Samþykkja allt", "cookie.reject": "Aðeins nauðsynlegar", "cookie.learnMore": "Persónuvernd",
 };
 
 const tr: LegalDict = {
@@ -1476,7 +1476,7 @@ const tr: LegalDict = {
   "privacy.contactH": "İletişim", "privacy.contactBody": "Her türlü gizlilik sorusu veya talebi için künyedeki iletişim bilgilerini kullanın.",
   "cookie.title": "Gizliliğiniz önemlidir",
   "cookie.msg": "Ayarlarınız için yerel depolama kullanırız. Onayınızla biz ve Google ayrıca kişiselleştirilmiş reklam göstermek ve ölçmek için çerezler kullanırız. Seçiminizi istediğiniz zaman değiştirebilirsiniz.",
-  "cookie.accept": "Tümünü kabul et", "cookie.reject": "Gerekli olmayanları reddet", "cookie.learnMore": "Gizlilik",
+  "cookie.accept": "Tümünü kabul et", "cookie.reject": "Yalnızca gerekli", "cookie.learnMore": "Gizlilik",
 };
 
 const ar: LegalDict = {
@@ -1527,7 +1527,7 @@ const ar: LegalDict = {
   "privacy.contactH": "اتصل بنا", "privacy.contactBody": "لأي سؤال أو طلب يتعلق بالخصوصية، استخدم بيانات الاتصال الواردة في بيانات الناشر.",
   "cookie.title": "خصوصيتك تهمّنا",
   "cookie.msg": "نستخدم التخزين المحلي لإعداداتك. بموافقتك، نستخدم نحن وGoogle أيضًا ملفات تعريف الارتباط لعرض إعلانات مخصّصة وقياسها. يمكنك تغيير اختيارك في أي وقت.",
-  "cookie.accept": "قبول الكل", "cookie.reject": "رفض غير الضروري", "cookie.learnMore": "الخصوصية",
+  "cookie.accept": "قبول الكل", "cookie.reject": "الضرورية فقط", "cookie.learnMore": "الخصوصية",
 };
 
 const fa: LegalDict = {
@@ -1578,7 +1578,7 @@ const fa: LegalDict = {
   "privacy.contactH": "تماس", "privacy.contactBody": "برای هر پرسش یا درخواست حریم خصوصی از اطلاعات تماس مندرج در اطلاعات ناشر استفاده کنید.",
   "cookie.title": "حریم خصوصی شما مهم است",
   "cookie.msg": "برای تنظیمات شما از حافظه محلی استفاده می‌کنیم. با رضایت شما، ما و Google نیز از کوکی‌ها برای نمایش تبلیغات شخصی‌سازی‌شده و اندازه‌گیری آن‌ها استفاده می‌کنیم. می‌توانید انتخابتان را هر زمان تغییر دهید.",
-  "cookie.accept": "پذیرش همه", "cookie.reject": "رد موارد غیرضروری", "cookie.learnMore": "حریم خصوصی",
+  "cookie.accept": "پذیرش همه", "cookie.reject": "فقط ضروری", "cookie.learnMore": "حریم خصوصی",
 };
 
 /** Per-locale dictionaries. English is complete and the fallback for everything. (30/30) */

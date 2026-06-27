@@ -37,7 +37,10 @@ export function CookieConsent() {
       // tall, lg:hidden); on lg+ the nav is a sidebar so the banner drops to bottom-3.
       className="animate-rise fixed inset-x-0 bottom-[6.5rem] z-[60] px-3 lg:bottom-3"
     >
-      <div className="mx-auto max-w-3xl rounded-3xl border border-[--color-border] bg-[--color-panel]/95 p-4 shadow-2xl backdrop-blur-xl sm:p-5">
+      {/* SOLID, fully opaque background — a consent banner must never let the page
+          behind it show through. --color-panel is only ~70% opaque, so use the solid
+          app surface (--color-bg-soft) + a hairline ring for definition. */}
+      <div className="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-[var(--color-bg-soft)] p-4 shadow-2xl ring-1 ring-black/40 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-ink">{tt("cookie.title")}</p>
