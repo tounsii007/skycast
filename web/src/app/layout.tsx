@@ -6,6 +6,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { SeoFooter } from "@/components/seo/SeoFooter";
 import { LocaleRedirect } from "@/components/seo/LocaleRedirect";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
+import { AdSenseScript } from "@/components/ads";
 import { SITE_URL } from "@/lib/site";
 import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { APP_VERSION } from "@/lib/version";
@@ -85,6 +86,9 @@ export default function RootLayout({
           <AppShell footer={<SeoFooter />}>{children}</AppShell>
         </Providers>
         <ServiceWorker />
+        {/* Google AdSense loader — renders nothing unless ads are enabled AND a
+            publisher id is configured (NEXT_PUBLIC_ADSENSE_CLIENT_ID). */}
+        <AdSenseScript />
       </body>
     </html>
   );

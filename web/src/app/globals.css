@@ -779,3 +779,16 @@ button.inset-surface:focus-visible {
   0% { transform: scale(0.9); opacity: 0.8; }
   100% { transform: scale(1.7); opacity: 0; }
 }
+
+/* --- Ads (Google AdSense) -------------------------------------------------
+   The <ins> AdSense injects must be a block box. The .ad-slot wrapper already
+   reserves a min-height per format so a late-filling ad never shifts layout
+   (CLS = 0). Ads are hidden in print. */
+.adsbygoogle {
+  display: block;
+}
+@media print {
+  .ad-slot {
+    display: none !important;
+  }
+}
