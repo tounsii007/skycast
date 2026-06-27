@@ -76,8 +76,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <body>
+    // suppressHydrationWarning on <html>/<body>: browser extensions (password
+    // managers, form scanners, Grammarly, …) inject attributes here before React
+    // hydrates; this keeps those extension-only diffs from logging a hydration
+    // warning. It only suppresses each element's own attributes, not app markup.
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body suppressHydrationWarning>
         {/* Google Consent Mode v2 defaults — MUST run before the AdSense loader so ad
             cookies are denied until the visitor consents (carried over from any prior
             choice in localStorage). The cookie banner calls consent 'update' on choice. */}

@@ -19,7 +19,7 @@ export function SearchView({ query, popular }: { query: string; popular: { name:
       </header>
 
       <form action="/search" className="flex gap-2">
-        <input
+        <input suppressHydrationWarning
           name="q"
           defaultValue={query}
           placeholder={t("search.placeholder")}

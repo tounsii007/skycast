@@ -119,7 +119,7 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
         <div className="absolute z-30 mt-1 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-2xl glass-strong p-1.5" onKeyDown={onListKey}>
           <div className="flex items-center gap-2 rounded-xl bg-white/5 px-2.5 py-1.5">
             <Search className="size-4 text-ink-dim" />
-            <input
+            <input suppressHydrationWarning
               ref={inputRef}
               value={q}
               onChange={(e) => setQ(e.target.value)}

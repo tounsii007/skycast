@@ -259,7 +259,7 @@ export function CommandSearch({ open, onClose }: Props) {
           >
             <div className="flex items-center gap-3 border-b border-border px-4 py-3.5">
               <Search className="size-5 shrink-0 text-ink-dim" />
-              <input
+              <input suppressHydrationWarning
                 ref={inputRef}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}

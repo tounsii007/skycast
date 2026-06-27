@@ -85,7 +85,7 @@ export function CountryCities({
       {/* Search — this country only. */}
       <div className="flex items-center gap-2 rounded-xl bg-white/[0.05] px-3 py-2 ring-1 ring-white/10 transition focus-within:ring-brand/50">
         <Search className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />
-        <input
+        <input suppressHydrationWarning
           ref={inputRef}
           value={q}
           onChange={(e) => setQ(e.target.value)}

@@ -131,7 +131,7 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
 
       <div className="relative">
         <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
-        <input
+        <input suppressHydrationWarning
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("ctry.search")}
