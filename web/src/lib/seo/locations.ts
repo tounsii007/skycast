@@ -318,7 +318,7 @@ export function topWorldCities(n: number): City[] {
       if (seen.has(key)) continue;
       seen.add(key);
       topWorld.push(c);
-      if (topWorld.length >= 200) break; // cache a generous prefix; callers slice
+      if (topWorld.length >= 6000) break; // cache a generous prefix; callers slice
     }
   }
   return topWorld.slice(0, n);
