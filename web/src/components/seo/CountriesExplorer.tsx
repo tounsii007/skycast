@@ -66,12 +66,35 @@ function shuffleKey(cc: string, seed: number): number {
   return h >>> 0;
 }
 
+// Durable client cache of the explorer payload. The country LIST is static + server-
+// rendered (already permanent via ISR), but the live min/max TEMPS come from an ISR regen
+// that can return partial under Open-Meteo throttling — so we persist a last-known-good
+// snapshot keyed here.
+const COUNTRIES_CACHE_KEY = "countries:snapshot:v1";
+
 export function CountriesExplorer({ countries, temps }: { countries: Country[]; temps?: Record<string, Temp> }) {
   const { t, code, tag } = useLocale();
   const { units } = useLocation();
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [query, setQuery] = useState("");
   const seoPrefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
+
+  // Effective temps = SSR values (fresh, win per country) merged OVER the last-known-good
+  // cache (fills any country the latest regen dropped), then written back. Returning
+  // visitors always see a fully-populated grid instantly, even if this regen was throttled.
+  // Seeded from the SSR prop so the first client paint matches the server (no hydration gap).
+  const [effTemps, setEffTemps] = useState<Record<string, Temp>>(() => temps ?? {});
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(COUNTRIES_CACHE_KEY);
+      const cached = raw ? (JSON.parse(raw) as { temps?: Record<string, Temp> }) : null;
+      const merged = { ...(cached?.temps ?? {}), ...(temps ?? {}) };
+      setEffTemps(merged);
+      localStorage.setItem(COUNTRIES_CACHE_KEY, JSON.stringify({ temps: merged, at: Date.now() }));
+    } catch {
+      // localStorage unavailable / quota / corrupt JSON — fall back to the SSR temps.
+    }
+  }, [temps]);
 
   // localizedCountry uses Intl.DisplayNames, whose ICU data differs between Node (SSR)
   // and the browser for some regions (e.g. "Falkland Islands" vs "Falkland Islands
@@ -165,7 +188,7 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
         // and janky. inset-surface is a cheap recessed surface — crisp + fast at this scale.
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {filtered.map((c) => {
-            const temp = temps?.[c.cc];
+            const temp = effTemps[c.cc];
             return (
               <Link
                 key={c.slug}

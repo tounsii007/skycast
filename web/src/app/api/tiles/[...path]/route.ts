@@ -18,6 +18,10 @@ import { upstreamFor } from "@/lib/tile-allowlist";
 // Cache hard: a tile for a given path never changes (rainviewer paths are
 // timestamped, carto/arcgis/gibs are spatially fixed).
 const TILE_CACHE = "public, max-age=86400, s-maxage=86400, immutable";
+// Country flags are TRULY immutable (the image at /flag/<cc>.svg never changes) and are
+// requested across many views (countries, travel, outlook, compare…), so cache them for a
+// full year — once a flag is fetched it is never re-requested over the wire again.
+const FLAG_CACHE = "public, max-age=31536000, s-maxage=31536000, immutable";
 
 const UPSTREAM_TIMEOUT_MS = 12_000;
 
@@ -77,7 +81,7 @@ export async function GET(
     status: 200,
     headers: {
       "content-type": res.headers.get("content-type") ?? "image/png",
-      "cache-control": TILE_CACHE,
+      "cache-control": isFlag ? FLAG_CACHE : TILE_CACHE,
     },
   });
 }
