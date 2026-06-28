@@ -1,6 +1,6 @@
 {
   "name": "weathervio",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -17,8 +17,8 @@
   "dependencies": {
     "@types/pg": "^8.20.0",
     "d3-shape": "^3.2.0",
-    "framer-motion": "^12.40.0",
-    "lucide-react": "^1.20.0",
+    "framer-motion": "^12.42.0",
+    "lucide-react": "^1.21.0",
     "maplibre-gl": "^5.24.0",
     "next": "16.2.9",
     "pg": "^8.22.0",
@@ -27,21 +27,21 @@
     "react-dom": "19.2.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.0",
-    "@tailwindcss/postcss": "^4",
+    "@playwright/test": "^1.61.1",
+    "@tailwindcss/postcss": "^4.3.1",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@types/d3-shape": "^3.1.8",
-    "@types/node": "^25",
-    "@types/react": "^19",
+    "@types/node": "^25.9.4",
+    "@types/react": "^19.2.17",
     "@types/react-dom": "^19",
     "@vitest/coverage-v8": "^4.1.9",
     "axe-core": "^4.12.1",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "jsdom": "^29.1.1",
-    "tailwindcss": "^4",
+    "tailwindcss": "^4.3.1",
     "typescript": "^6",
     "vitest": "^4.1.9"
   },
