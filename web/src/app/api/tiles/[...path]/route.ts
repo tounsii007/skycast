@@ -20,8 +20,10 @@ import { upstreamFor } from "@/lib/tile-allowlist";
 const TILE_CACHE = "public, max-age=86400, s-maxage=86400, immutable";
 // Country flags are TRULY immutable (the image at /flag/<cc>.svg never changes) and are
 // requested across many views (countries, travel, outlook, compare…), so cache them for a
-// full year — once a flag is fetched it is never re-requested over the wire again.
-const FLAG_CACHE = "public, max-age=31536000, s-maxage=31536000, immutable";
+// DECADE — once a flag is fetched it is never re-requested over the wire again. They are
+// vector SVG streamed through verbatim (no transcoding/resampling), so caching never
+// affects their quality — they stay pixel-perfect crisp at any zoom.
+const FLAG_CACHE = "public, max-age=315360000, s-maxage=315360000, immutable";
 
 const UPSTREAM_TIMEOUT_MS = 12_000;
 
