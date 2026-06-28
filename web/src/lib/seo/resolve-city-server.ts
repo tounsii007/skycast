@@ -18,12 +18,44 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
   const countrySeg = segments.length > 1 ? segments[0] : null;
   const words = (segments[segments.length - 1] ?? "").split("-").filter(Boolean);
   if (!words.length) return null;
-  const candidates = Array.from(new Set([words.join(" "), words.slice(-2).join(" "), words.slice(-1).join(" ")]));
+  // Facility/transport words carry no place location — drop them so the distinctive
+  // place token survives (e.g. "Djerba-Zarzis International Airport" → "Djerba").
+  const STOP = new Set([
+    "international", "intl", "airport", "aeroport", "flughafen", "aeropuerto", "aeroporto",
+    "bahnhof", "hauptbahnhof", "station", "gare", "airbase", "aerodrome", "heliport", "terminal", "regional", "municipal",
+  ]);
+  const core = words.filter((w) => !STOP.has(w));
+  // Try the FULL name, the facility-stripped core, the LEADING tokens (airports &
+  // "X Airport"/"Aéroport de Y" are head-distinctive) AND the TRAILING tokens
+  // (reverse-geocoded admin names like "délégation de Djerba - Midoun" are
+  // tail-distinctive) — so either shape resolves instead of 404ing.
+  const candidates = Array.from(
+    new Set(
+      [
+        words.join(" "),
+        core.join(" "),
+        core.slice(0, 2).join(" "),
+        core[0] ?? "",
+        words.slice(-2).join(" "),
+        words.slice(-1).join(" "),
+      ]
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 2),
+    ),
+  );
+  // A token built from a LOCALIZED name ("Flughafen Singapur") only matches when
+  // geocoded in that language — Open-Meteo's `language` affects matching, so
+  // "singapur" in en wrongly returns Singāpur (IN), but in de returns Singapur (SG).
+  // Try the canonical English first, then German (the primary non-English UI lang),
+  // breaking on the first hit that matches the token's country.
+  const LANGS = ["en", "de"];
   for (const q of candidates) {
-    const results = await geocodeDirect(q);
-    if (!results.length) continue;
-    const hit = countrySeg ? results.find((r) => countrySlugFromCode(r.countryCode) === countrySeg) : results[0];
-    if (hit) return { name: hit.name, countryCode: hit.countryCode, lat: hit.latitude, lon: hit.longitude, pop: hit.population ?? 0 };
+    for (const lang of LANGS) {
+      const results = await geocodeDirect(q, lang);
+      if (!results.length) continue;
+      const hit = countrySeg ? results.find((r) => countrySlugFromCode(r.countryCode) === countrySeg) : results[0];
+      if (hit) return { name: hit.name, countryCode: hit.countryCode, lat: hit.latitude, lon: hit.longitude, pop: hit.population ?? 0 };
+    }
   }
   return null;
 }
