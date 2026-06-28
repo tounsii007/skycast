@@ -8,7 +8,7 @@ import type { RevGeoResponse } from "@/lib/types";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { coarsenCoord } from "@/lib/geo-relocalize";
-import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, placeContext } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import type { GeoPlace } from "@/lib/types";
@@ -354,7 +354,7 @@ export function CommandSearch({ open, onClose }: Props) {
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-medium text-ink">{localizedCity(p.name, lang)}</span>
                           <span className="block truncate text-xs text-ink-dim">
-                            {[p.admin1, localizedCountry(p.countryCode, lang, p.country)].filter(Boolean).join(", ")}
+                            {[placeContext(p), p.admin1, localizedCountry(p.countryCode, lang, p.country)].filter(Boolean).join(", ")}
                           </span>
                         </span>
                         <span className="flex items-center gap-2 text-xs text-ink-dim">

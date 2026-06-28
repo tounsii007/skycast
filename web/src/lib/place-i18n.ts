@@ -284,3 +284,24 @@ export function localizedCity(name: string | undefined, locale: string): string 
   }
   return raw;
 }
+
+/** A disambiguating locality for same-name places — e.g. searching "Höchst"
+ *  returns several towns; this resolves "Frankfurt am Main" vs "Odenwaldkreis" vs
+ *  "Wetteraukreis". Picks the most useful admin level BELOW the state: admin3
+ *  (Kreis / city) first, then admin2 (region), then admin4 (municipality),
+ *  skipping any value equal to the place name or the state so it never repeats
+ *  what's already shown. Returns undefined when nothing extra distinguishes it. */
+export function placeContext(p: {
+  name?: string;
+  admin1?: string;
+  admin2?: string;
+  admin3?: string;
+  admin4?: string;
+}): string | undefined {
+  const skip = new Set([p.name, p.admin1].filter(Boolean).map((s) => (s as string).toLowerCase()));
+  for (const a of [p.admin3, p.admin2, p.admin4]) {
+    const v = a?.trim();
+    if (v && !skip.has(v.toLowerCase())) return v;
+  }
+  return undefined;
+}

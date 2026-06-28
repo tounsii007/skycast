@@ -14,7 +14,7 @@ import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { fmtTemp } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, placeContext } from "@/lib/place-i18n";
 import { geocode } from "@/lib/open-meteo";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
 import type { GeoPlace } from "@/lib/types";
@@ -104,7 +104,10 @@ export function CountryCities({
                 <Link href={`${prefix}/weather/${countrySlugFromCode(p.countryCode)}/${slugify(p.name)}`} className={cardCls}>
                   <span className="min-w-0">
                     <span className="block truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(p.name, code)}</span>
-                    {p.admin1 && <span className="block truncate text-[11px] text-ink-dim">{p.admin1}</span>}
+                    {(() => {
+                      const sub = [placeContext(p), p.admin1].filter(Boolean).join(", ");
+                      return sub ? <span className="block truncate text-[11px] text-ink-dim">{sub}</span> : null;
+                    })()}
                   </span>
                 </Link>
               </motion.div>

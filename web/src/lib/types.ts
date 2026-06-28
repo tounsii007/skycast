@@ -18,6 +18,11 @@ export interface GeoPlace {
   country: string;
   countryCode: string;
   admin1?: string;
+  /** Finer admin levels (Open-Meteo admin2–4: county/Kreis, district,
+   *  municipality) — used to disambiguate same-name places in search results. */
+  admin2?: string;
+  admin3?: string;
+  admin4?: string;
   timezone: string;
   population?: number;
   featureCode?: string;

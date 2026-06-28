@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Loader2, MapPin, Search } from "lucide-react";
 import { geocode } from "@/lib/open-meteo";
 import { useLocale } from "@/lib/i18n";
-import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, placeContext } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 import type { GeoPlace } from "@/lib/types";
 
@@ -126,7 +126,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium text-ink">{localizedCity(p.name, code)}</span>
                     <span className="block truncate text-[11px] text-ink-dim">
-                      {[p.admin1, localizedCountry(p.countryCode, code, p.country)].filter(Boolean).join(", ")}
+                      {[placeContext(p), p.admin1, localizedCountry(p.countryCode, code, p.country)].filter(Boolean).join(", ")}
                     </span>
                   </span>
                 </button>

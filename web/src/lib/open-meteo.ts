@@ -99,6 +99,9 @@ interface RawGeo {
     country?: string;
     country_code?: string;
     admin1?: string;
+    admin2?: string;
+    admin3?: string;
+    admin4?: string;
     timezone: string;
     population?: number;
     feature_code?: string;
@@ -114,6 +117,9 @@ function mapGeo(r: NonNullable<RawGeo["results"]>[number]): GeoPlace {
     country: r.country ?? "",
     countryCode: r.country_code ?? "",
     admin1: r.admin1,
+    admin2: r.admin2,
+    admin3: r.admin3,
+    admin4: r.admin4,
     timezone: r.timezone,
     population: r.population,
     featureCode: r.feature_code,
