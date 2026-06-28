@@ -9,10 +9,16 @@
 // route additionally sets `s-maxage` so a CDN caches the response. `computedAt`
 // is stamped once per entry and frozen, so the client can show "calculated N
 // minutes ago" — the freshness of the last real computation.
-import { getClimate, ClimateFetchError, type Climate } from "./climate";
+import { getClimate, getClimateTrend, ClimateFetchError, type Climate, type ClimateTrend } from "./climate";
 
 export interface ClimateBrief extends Climate {
   /** ISO timestamp of when THIS cached brief was actually computed. */
+  computedAt: string;
+}
+
+/** Phase-2 payload: just the (year-independent) warming trend + its compute time. */
+export interface ClimateTrendBrief {
+  trend: ClimateTrend | null;
   computedAt: string;
 }
 
@@ -51,8 +57,11 @@ export async function getClimateBrief(
   year: number,
   signal?: AbortSignal,
   force = false,
+  core = false,
 ): Promise<ClimateBrief> {
-  const key = `${lat.toFixed(3)},${lon.toFixed(3)},${year}`;
+  // `core` = the two-phase FAST brief (skips the slow 1960→ trend pull, trend null).
+  // It is cached under a separate key so it never overwrites the full brief.
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)},${year}${core ? ":core" : ""}`;
   const now = Date.now();
   // `force` (user hit "recompute") skips the warm cache so the ERA5 pulls + maths
   // run fresh and the served brief carries a new `computedAt`.
@@ -69,7 +78,7 @@ export async function getClimateBrief(
     if (signal?.aborted) throw new DOMException("aborted", "AbortError");
     if (delays[i]) await sleep(delays[i], signal);
     try {
-      climate = await getClimate(lat, lon, year, signal, new Date(), origin);
+      climate = await getClimate(lat, lon, year, signal, new Date(), origin, core ? { skipTrend: true } : undefined);
       break;
     } catch (e) {
       const retriable = e instanceof ClimateFetchError && (e.status === 429 || e.status >= 500);
@@ -88,7 +97,42 @@ export async function getClimateBrief(
   return brief;
 }
 
+/** Trend brief cache — keyed by coordinate only (the 1960→ trend is year-independent). */
+const trendCache = new Map<string, { brief: ClimateTrendBrief; expires: number }>();
+/** A computed trend stays valid a week (it only shifts when a new year completes). */
+const TREND_TTL_MS = 7 * 24 * 60 * 60_000;
+
+/**
+ * Phase-2 loader for the /climate view: ONLY the long (1960→) warming-trend pull + fit,
+ * so the core brief renders first and the trend chart fills in after. Coordinate-keyed
+ * (year-independent) and memoized. getClimateTrend() returns null on a throttled pull, so
+ * a null result is cached only briefly (retry next visit) while a real trend is kept a week.
+ */
+export async function getClimateTrendBrief(
+  origin: string,
+  lat: number,
+  lon: number,
+  signal?: AbortSignal,
+  force = false,
+): Promise<ClimateTrendBrief> {
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const now = Date.now();
+  const hit = trendCache.get(key);
+  if (!force && hit && hit.expires > now) return hit.brief;
+
+  const trend = await getClimateTrend(lat, lon, signal, new Date(), origin);
+  const brief: ClimateTrendBrief = { trend, computedAt: new Date().toISOString() };
+
+  if (trendCache.size >= MAX_ENTRIES) {
+    const oldest = trendCache.keys().next().value;
+    if (oldest !== undefined) trendCache.delete(oldest);
+  }
+  trendCache.set(key, { brief, expires: now + (trend ? TREND_TTL_MS : 60_000) });
+  return brief;
+}
+
 /** Test seam: clear the warm cache between cases. */
 export function __clearClimateBriefCache(): void {
   cache.clear();
+  trendCache.clear();
 }

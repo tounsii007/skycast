@@ -449,7 +449,14 @@ export function useSevere(lat: number, lon: number): SevereResult {
   return { ...state, retry, staleTs };
 }
 
-export type ClimateResult = AsyncState<Climate> & { retry: () => void; refresh: () => void; staleTs: number | null };
+export type ClimateResult = AsyncState<Climate> & {
+  retry: () => void;
+  refresh: () => void;
+  staleTs: number | null;
+  /** True while the phase-2 warming-trend pull is still loading (the core brief is
+   *  already shown). Lets the view show a small loader in the trend card only. */
+  trendPending: boolean;
+};
 
 /** Load the Historische Wetterdaten (climate) brief for a coordinate + reference
  *  year. Per-(coord+year) TTL cache (namespaced `climate:`), AbortController,
@@ -458,6 +465,7 @@ export type ClimateResult = AsyncState<Climate> & { retry: () => void; refresh: 
 export function useClimate(lat: number, lon: number, refYear: number): ClimateResult {
   const [state, setState] = useState<AsyncState<Climate>>({ data: null, loading: true, error: null });
   const [staleTs, setStaleTs] = useState<number | null>(null);
+  const [trendPending, setTrendPending] = useState(false);
   const [nonce, setNonce] = useState(0);
   // Set by refresh() — the next fetch appends &refresh=1 so the server recomputes
   // the brief (fresh `computedAt`) instead of serving its warm cache. Consumed once.
@@ -473,6 +481,7 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
       const cached = memGet<Climate>(memKey);
       if (cached) {
         setStaleTs(null);
+        setTrendPending(false);
         setState({ data: cached, loading: false, error: null });
         return () => ctrl.abort();
       }
@@ -489,26 +498,54 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
     } else {
       setState((s) => ({ ...s, loading: true, error: null }));
     }
-    // Fetch the PRECOMPUTED brief — the server runs the 3 ERA5 pulls + buildClimate
-    // and caches the result, so the client opens the view instantly. The payload
-    // carries `computedAt` for the "calculated N minutes ago" freshness pill.
-    fetch(`/api/climate-brief?lat=${lat}&lon=${lon}&year=${refYear}${force ? "&refresh=1" : ""}`, { signal: ctrl.signal })
+    const q = `lat=${lat}&lon=${lon}${force ? "&refresh=1" : ""}`;
+    // TWO-PHASE load. Phase 1: the CORE brief (normals + reference year, no trend) —
+    // it skips the slow 1960→ archive pull, so the view opens ~2× faster. Phase 2 then
+    // fetches ONLY the warming trend and merges it in, so the trend chart fills after.
+    fetch(`/api/climate-brief?${q}&year=${refYear}&part=core`, { signal: ctrl.signal })
       .then((r) => (r.ok ? (r.json() as Promise<Climate>) : Promise.reject(new Error(`climate_${r.status}`))))
-      .then((data) => {
-        memSet(memKey, data);
-        lkgSet(memKey, data);
+      .then((core) => {
+        if (ctrl.signal.aborted) return;
         setStaleTs(null);
-        setState({ data, loading: false, error: null });
+        // Preserve an already-shown trend (from LKG) so it doesn't flash out while the
+        // fresh one loads.
+        setState((s) => ({ data: s.data?.trend ? { ...core, trend: s.data.trend } : core, loading: false, error: null }));
+        setTrendPending(true);
+        // Phase 2 — the slow trend (year-independent). On success merge + cache the
+        // FULL brief; on failure keep the core brief (trend chart shows N/A).
+        fetch(`/api/climate-brief?${q}&part=trend`, { signal: ctrl.signal })
+          .then((r) => (r.ok ? (r.json() as Promise<{ trend: Climate["trend"] }>) : Promise.reject(new Error("trend"))))
+          .then((tb) => {
+            if (ctrl.signal.aborted) return;
+            setState((s) => {
+              if (!s.data) return s;
+              const merged = { ...s.data, trend: tb.trend };
+              memSet(memKey, merged);
+              lkgSet(memKey, merged);
+              return { data: merged, loading: false, error: null };
+            });
+            setTrendPending(false);
+          })
+          .catch(() => {
+            if (ctrl.signal.aborted) return;
+            setState((s) => {
+              if (s.data) { memSet(memKey, s.data); lkgSet(memKey, s.data); }
+              return s;
+            });
+            setTrendPending(false);
+          });
       })
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;
         const lkg = lkgGet<Climate>(memKey);
         if (lkg) {
           setStaleTs(lkg.ts);
+          setTrendPending(false);
           setState({ data: lkg.data, loading: false, error: null });
           return;
         }
         setStaleTs(null);
+        setTrendPending(false);
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load climate data" });
       });
     return () => ctrl.abort();
@@ -524,7 +561,7 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
     memCache.delete(memKey);
     setNonce((n) => n + 1);
   }, [memKey]);
-  return { ...state, retry, refresh, staleTs };
+  return { ...state, retry, refresh, staleTs, trendPending };
 }
 
 export type LongrangeResult = AsyncState<Longrange> & { retry: () => void; staleTs: number | null };

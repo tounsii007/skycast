@@ -84,7 +84,7 @@ export function ClimateView() {
   const { t, tag } = useLocale();
   const years = useMemo(() => recentYears(), []);
   const [refYear, setRefYear] = useState(() => years[0]);
-  const { data: c, loading, error, retry, refresh, staleTs } = useClimate(place.latitude, place.longitude, refYear);
+  const { data: c, loading, error, retry, refresh, staleTs, trendPending } = useClimate(place.latitude, place.longitude, refYear);
 
   // Localized month labels: SHORT (e.g. "Jan", "Mär") for the dense 12-column
   // axes, and LONG (e.g. "Januar") for the hover tooltips — both via Intl so
@@ -182,7 +182,7 @@ export function ClimateView() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Normals c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} monthLong={monthLong} />
-        <Trend c={c} units={units} t={t} tag={tag} />
+        <Trend c={c} units={units} t={t} tag={tag} trendPending={trendPending} />
       </div>
 
       <DegreeDays c={c} t={t} tag={tag} />
@@ -407,7 +407,7 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
 
 /* ---------------------------------- trend ---------------------------------- */
 
-function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string }) {
+function Trend({ c, units, t, tag, trendPending }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; trendPending?: boolean }) {
   const tr = c.trend;
   const slopeDisp = tr ? (units === "imperial" ? tr.slopePerDecade * 1.8 : tr.slopePerDecade) : 0;
   // OLS fit over the displayed annual means → the two endpoints of the trend
@@ -462,6 +462,13 @@ function Trend({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial";
             />
           </div>
         </>
+      ) : trendPending ? (
+        // Phase 2 still loading: the 1960→ trend pull is the slowest part, so the core
+        // brief is already shown and the trend chart fills in here.
+        <div className="mt-4 flex items-center gap-2 py-10 text-sm text-ink-soft" role="status" aria-live="polite">
+          <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />
+          {t("clim.loading")}
+        </div>
       ) : (
         <p className="mt-4 text-sm text-ink-dim">{t("clim.trendNa")}</p>
       )}

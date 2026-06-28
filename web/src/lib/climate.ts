@@ -250,6 +250,28 @@ function extreme(
   return { date: top[0].date, value: top[0].value, top };
 }
 
+/** Decadal warming trend from the long (1960→) temp-mean pull. Extracted so it can be
+ *  computed on its own — the /climate view loads the core brief first, then fills the
+ *  trend in a second phase (the long pull is the slowest of the three). null when the
+ *  pull is absent or too short to fit a line. */
+export function buildTrend(trendRaw: ArchiveResponse | null): ClimateTrend | null {
+  if (!trendRaw) return null;
+  const tDates = (trendRaw.daily?.time as string[] | undefined) ?? [];
+  const tMean = arr(trendRaw, "temperature_2m_mean");
+  const yearly = annualMeans(tDates, tMean);
+  if (yearly.length < 5) return null;
+  const ols = olsTrend(yearly.map((p) => ({ x: p.year, y: p.value })));
+  const span = yearly[yearly.length - 1].year - yearly[0].year;
+  return {
+    annualMeans: yearly,
+    slopePerDecade: ols.slopePerDecade,
+    r2: ols.r2,
+    totalChange: round1(ols.slopePerYear * span),
+    firstYear: yearly[0].year,
+    lastYear: yearly[yearly.length - 1].year,
+  };
+}
+
 /** Build the typed climate brief from the baseline (1991-2020), reference-year,
  *  and optional long-trend archive responses. Tolerant of ragged/partial data. */
 export function mapClimate(
@@ -347,24 +369,7 @@ export function mapClimate(
   };
 
   // Decadal trend from the long temp-mean pull (optional).
-  let trend: ClimateTrend | null = null;
-  if (trendRaw) {
-    const tDates = (trendRaw.daily?.time as string[] | undefined) ?? [];
-    const tMean = arr(trendRaw, "temperature_2m_mean");
-    const yearly = annualMeans(tDates, tMean);
-    if (yearly.length >= 5) {
-      const ols = olsTrend(yearly.map((p) => ({ x: p.year, y: p.value })));
-      const span = yearly[yearly.length - 1].year - yearly[0].year;
-      trend = {
-        annualMeans: yearly,
-        slopePerDecade: ols.slopePerDecade,
-        r2: ols.r2,
-        totalChange: round1(ols.slopePerYear * span),
-        firstYear: yearly[0].year,
-        lastYear: yearly[yearly.length - 1].year,
-      };
-    }
-  }
+  const trend = buildTrend(trendRaw);
 
   return {
     latitude: num(normalsRaw?.latitude),
@@ -438,6 +443,7 @@ export async function getClimate(
   signal?: AbortSignal,
   today: Date = new Date(),
   base = "",
+  opts?: { skipTrend?: boolean },
 ): Promise<Climate> {
   const currentYear = today.getUTCFullYear();
   const yearEnd = refYear < currentYear ? `${refYear}-12-31` : today.toISOString().slice(0, 10);
@@ -452,7 +458,25 @@ export async function getClimate(
   const [normals, year, trend] = await Promise.all([
     fetchArchive(lat, lon, baseStart, baseEnd, "full", signal, base),
     fetchArchive(lat, lon, `${refYear}-01-01`, yearEnd, "full", signal, base),
-    fetchArchive(lat, lon, "1960-01-01", trendEnd, "temp", signal, base).catch(() => null),
+    // The long 1960→ trend pull is the slowest of the three. When skipTrend is set
+    // (the /climate two-phase core), omit it entirely so the core brief returns fast;
+    // the trend is then fetched separately via getClimateTrend().
+    opts?.skipTrend ? Promise.resolve(null) : fetchArchive(lat, lon, "1960-01-01", trendEnd, "temp", signal, base).catch(() => null),
   ]);
   return mapClimate(normals, year, trend, refYear);
+}
+
+/** Phase-2 of the /climate load: ONLY the long (1960→) decadal-trend pull + fit, so the
+ *  core brief can render first and the warming-trend chart fills in after. Year-independent
+ *  (always 1960 → last complete year). Returns null if the pull throttles or is too short. */
+export async function getClimateTrend(
+  lat: number,
+  lon: number,
+  signal?: AbortSignal,
+  today: Date = new Date(),
+  base = "",
+): Promise<ClimateTrend | null> {
+  const trendEnd = `${today.getUTCFullYear() - 1}-12-31`;
+  const trendRaw = await fetchArchive(lat, lon, "1960-01-01", trendEnd, "temp", signal, base).catch(() => null);
+  return buildTrend(trendRaw);
 }
