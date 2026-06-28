@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath, topCitiesOf, citySlug } from "@/lib/seo/locations";
 import { comparePairSlug } from "@/lib/slug";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { getBriefsDirect } from "@/lib/forecast-server";
+import { getBriefsDirect, reverseGeocodeDirect } from "@/lib/forecast-server";
+import { canonicalCityName } from "@/lib/place-i18n";
 import { weatherScore } from "@/lib/seo/weather-score";
 import type { City } from "@/lib/world-cities";
 import { SITE_URL } from "@/lib/site";
@@ -116,8 +117,22 @@ export default async function ComparePage({ params }: Props) {
 
   const sa = weatherScore(ba);
   const sb = weatherScore(bb);
-  const mkSide = (city: City, brief: typeof ba, score: number): CompareSide => ({
-    name: city.name, countryCode: city.countryCode, country: countryName(city.countryCode), path: cityPath(city),
+
+  // Parent city for a district / surrounding (e.g. "Höchst" → "Frankfurt am Main") so
+  // it's clear WHICH same-name place is compared. One long-cached reverse-geocode per
+  // side (parent of a fixed coordinate is static); skip when the parent is the place
+  // itself or one name contains the other (avoids "Höchst im Odenwald, Höchst").
+  const [ra, rb] = await Promise.all([reverseGeocodeDirect(a.lat, a.lon), reverseGeocodeDirect(b.lat, b.lon)]);
+  const parentOf = (city: City, rev: Awaited<ReturnType<typeof reverseGeocodeDirect>>): string | undefined => {
+    const p = (rev?.city || rev?.locality || "").trim();
+    if (!p) return undefined;
+    const nl = city.name.toLowerCase(), pl = p.toLowerCase();
+    if (pl === nl || nl.includes(pl) || pl.includes(nl)) return undefined;
+    return canonicalCityName(p, { admin1: rev?.principalSubdivision, countryCode: city.countryCode, lon: city.lon });
+  };
+
+  const mkSide = (city: City, brief: typeof ba, score: number, context?: string): CompareSide => ({
+    name: city.name, context, countryCode: city.countryCode, country: countryName(city.countryCode), path: cityPath(city),
     temp: brief.temperature, apparent: brief.apparentTemperature, tempMax: brief.tempMax, tempMin: brief.tempMin,
     code: brief.weatherCode, precip: brief.precipProbMax, wind: brief.windSpeed, humidity: brief.humidity, uv: brief.uvIndexMax, score,
   });
@@ -156,7 +171,7 @@ export default async function ComparePage({ params }: Props) {
     <>
       <SetPagePlace name={a.name} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <CompareView a={mkSide(a, ba, sa)} b={mkSide(b, bb, sb)} countryCities={countryCities} />
+      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} />
     </>
   );
 }

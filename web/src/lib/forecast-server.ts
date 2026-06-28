@@ -3,7 +3,7 @@
 // unreachable at build time and origin-dependent), this hits Open-Meteo directly
 // and lets Next cache the result via `next.revalidate` (ISR). Reuses the shared
 // field lists + mapRawForecast so it can't drift from the rest of the app.
-import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
+import { OM, REVGEO, applyOpenMeteoKey } from "@/app/api/_upstream";
 import { fetchMetNoForecast, fetchMetNoBriefs, fetchMetNoBriefsSparse } from "@/app/api/_metno";
 import {
   FORECAST_CURRENT_VARS,
@@ -67,6 +67,29 @@ export async function geocodeDirect(query: string, language = "en", revalidate =
     }));
   } catch {
     return [];
+  }
+}
+
+/** SERVER-ONLY reverse-geocode (BigDataCloud via REVGEO, honours the backend origin)
+ *  → the parent city / locality / region for a coordinate. Used to label a district
+ *  with its parent city ("Höchst" → "Frankfurt am Main"). The parent of a fixed
+ *  coordinate never changes, so it is cached for a WEEK; returns null on any error
+ *  (rate limit / network) so callers degrade gracefully (no parent shown, no break).
+ *  Never call this per-item over a large list — it's one cheap, long-cached call. */
+export async function reverseGeocodeDirect(
+  lat: number,
+  lon: number,
+  language = "en",
+  revalidate = 604800,
+): Promise<{ city?: string; locality?: string; principalSubdivision?: string } | null> {
+  const url = `${REVGEO}?latitude=${lat}&longitude=${lon}&localityLanguage=${encodeURIComponent(language)}`;
+  try {
+    const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+    if (!res.ok) return null;
+    const j = (await res.json()) as { city?: string; locality?: string; principalSubdivision?: string };
+    return { city: j.city, locality: j.locality, principalSubdivision: j.principalSubdivision };
+  } catch {
+    return null;
   }
 }
 

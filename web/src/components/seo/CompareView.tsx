@@ -26,6 +26,9 @@ import type { GeoPlace } from "@/lib/types";
 
 export interface CompareSide {
   name: string;
+  /** Parent city / locality for a district (e.g. "Frankfurt am Main" for "Höchst"),
+   *  so it's clear WHICH same-name place is meant. Empty for normal cities. */
+  context?: string;
   countryCode: string;
   country: string;
   path: string;
@@ -159,6 +162,11 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
   const spd = units === "imperial" ? "mph" : "km/h";
   const aName = localizedCity(a.name, code);
   const bName = localizedCity(b.name, code);
+  // Card label disambiguates a district with its parent city ("Höchst, Frankfurt am
+  // Main"); the short name stays for titles/breadcrumb/FAQ. The CityPicker wraps it
+  // to a second line when long, so it never overflows.
+  const aLabel = a.context ? `${aName}, ${localizedCity(a.context, code)}` : aName;
+  const bLabel = b.context ? `${bName}, ${localizedCity(b.context, code)}` : bName;
 
   const cmp = (x: number, y: number): Better => (Math.abs(x - y) < 0.5 ? "none" : x < y ? "a" : "b"); // lower is better (rain/wind)
   const tmp = (n: number) => fmtTemp(n, units, true, tag);
@@ -251,7 +259,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
       </header>
 
       <div className="flex items-stretch gap-1 rounded-3xl glass p-2 sm:gap-3 sm:p-3">
-        {head(a, aName, winner === a, (p) => go(p.name, p.countryCode, b.name, b.countryCode))}
+        {head(a, aLabel, winner === a, (p) => go(p.name, p.countryCode, b.name, b.countryCode))}
         {/* Swap the two sides — keeps both cities, flips which is left/right. */}
         <button
           type="button"
@@ -261,7 +269,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
         >
           <ArrowLeftRight className="size-4 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
         </button>
-        {head(b, bName, winner === b, (p) => go(a.name, a.countryCode, p.name, p.countryCode))}
+        {head(b, bLabel, winner === b, (p) => go(a.name, a.countryCode, p.name, p.countryCode))}
       </div>
 
       <section className="rounded-3xl glass p-4 sm:p-5" aria-label={interp(t("cmp.title"), { a: aName, b: bName })}>
