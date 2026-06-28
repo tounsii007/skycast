@@ -56,6 +56,12 @@ const EURO_SUGGESTIONS: Array<[string, string]> = [
   ["Paris", "FR"], ["London", "GB"], ["Berlin", "DE"], ["Madrid", "ES"], ["Rome", "IT"],
   ["Amsterdam", "NL"], ["Vienna", "AT"], ["Lisbon", "PT"], ["Prague", "CZ"], ["Barcelona", "ES"],
   ["Copenhagen", "DK"], ["Athens", "GR"],
+  // Broader European capitals (incl. small states + Eastern Europe) so the list
+  // isn't only Western metros — canonical English names → resolvable compare tokens.
+  ["Brussels", "BE"], ["Dublin", "IE"], ["Stockholm", "SE"], ["Oslo", "NO"], ["Helsinki", "FI"],
+  ["Warsaw", "PL"], ["Budapest", "HU"], ["Bucharest", "RO"], ["Bern", "CH"], ["Luxembourg", "LU"],
+  ["Valletta", "MT"], ["Nicosia", "CY"], ["Bratislava", "SK"], ["Ljubljana", "SI"], ["Zagreb", "HR"],
+  ["Reykjavik", "IS"], ["Tallinn", "EE"], ["Riga", "LV"], ["Vilnius", "LT"], ["Moscow", "RU"], ["Kyiv", "UA"],
 ];
 // FIFA World Cup 2026 host cities — USA, Canada, Mexico.
 const WC2026_SUGGESTIONS: Array<[string, string]> = [
