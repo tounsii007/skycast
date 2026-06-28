@@ -30,7 +30,11 @@
   /* Second-level (card-on-card) surface fill — the named replacement for the
      scattered `bg-white/[0.03]` literals on nested panels. Paired with the
      `.inset-surface` utility's inner shadow it reads as a believable recess. */
-  --color-panel-inset: rgba(255, 255, 255, 0.028);
+  /* Recessed control fill (chips, segmented tracks, pill buttons). A DARK
+     translucent (not a faint white) so the labels stay readable not just over the
+     dark app bg but also over a bright "clear sky" WeatherBackground gradient —
+     the white 2.8% tint vanished over bright headers and grey labels washed out. */
+  --color-panel-inset: rgba(10, 14, 27, 0.42);
 
   --color-ink: #eef2fb;
   --color-ink-soft: #aab4cf;

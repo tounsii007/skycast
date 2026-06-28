@@ -19,8 +19,10 @@ export function PageHeading({
   const t = useT();
   return (
     <div className={className}>
-      <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t(titleKey)}</h1>
-      <p className="mt-0.5 text-sm text-ink-soft">{t(descKey)}</p>
+      {/* text-shadow scrim keeps the heading legible over a bright "clear sky"
+          WeatherBackground gradient; it's imperceptible over the dark app bg. */}
+      <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl [text-shadow:0_1px_12px_rgba(2,6,18,0.55)]">{t(titleKey)}</h1>
+      <p className="mt-0.5 text-sm text-ink-soft [text-shadow:0_1px_10px_rgba(2,6,18,0.5)]">{t(descKey)}</p>
     </div>
   );
 }

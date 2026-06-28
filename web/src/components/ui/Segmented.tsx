@@ -97,7 +97,7 @@ export function Segmented<T extends string>({
                     // min-h-10 (40px) gives a comfortable TOUCH target on phones;
                     // sm:min-h-0 reverts to the compact strip on pointer devices.
                     "inline-flex min-h-10 items-center justify-center rounded-xl px-3 py-1 text-xs font-medium transition sm:min-h-0",
-                    selected ? "bg-brand/20 text-brand" : "text-ink-dim hover:text-ink",
+                    selected ? "bg-brand/25 text-brand" : "text-ink-soft hover:text-ink",
                   )
                 : cn(
                     "flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium transition",

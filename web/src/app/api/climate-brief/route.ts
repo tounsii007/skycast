@@ -26,12 +26,16 @@ export async function GET(req: Request): Promise<Response> {
 
   try {
     const brief = await getClimateBrief(url.origin, lat, lon, year, req.signal, force);
-    return Response.json(brief, {
-      // Short browser cache + a longer shared/CDN cache; serve stale for a day
-      // while a background revalidation recomputes. `computedAt` inside the body
-      // marks when the served brief was actually calculated.
-      headers: { "Cache-Control": force ? "no-store" : "public, max-age=120, s-maxage=1800, stale-while-revalidate=86400" },
-    });
+    // Past reference years are immutable (a finished year's ERA5 reanalysis never
+    // changes) → cache them aggressively on the CDN so they never re-hit the
+    // rate-limited archive. The current/future year keeps a short window.
+    const isPast = year < new Date().getUTCFullYear();
+    const cacheControl = force
+      ? "no-store"
+      : isPast
+        ? "public, max-age=86400, s-maxage=31536000, immutable"
+        : "public, max-age=120, s-maxage=1800, stale-while-revalidate=86400";
+    return Response.json(brief, { headers: { "Cache-Control": cacheControl } });
   } catch (e) {
     if (req.signal.aborted) return jsonError("aborted", 499);
     const msg = e instanceof ClimateFetchError && e.status === 429 ? "rate_limited" : "climate_brief_failed";
