@@ -109,7 +109,7 @@ export function seoPaths(): string[] {
   // Climate + best-time pages are ERA5-backed (rate-limited), so only the top
   // cities are listed; the long tail is ISR-reachable via internal links.
   const climSeen = new Set<string>();
-  for (const c of topWorldCities(200)) {
+  for (const c of topWorldCities(2000)) {
     const s = citySlug(c);
     if (climSeen.has(s)) continue;
     climSeen.add(s);
