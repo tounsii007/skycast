@@ -18,7 +18,7 @@ import { TravelCard } from "@/components/dashboard/TravelCard";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
-import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+import { AdBanner, AdRectangle, AdMobileBanner, AdSidebar } from "@/components/ads";
 
 export default function DashboardPage() {
   return (
@@ -87,6 +87,11 @@ export default function DashboardPage() {
         <CopilotRecommendations showSun={false} />
         <SunriseSunsetCard />
         <TravelCard />
+        {/* Fills the sidebar's spare vertical space below the travel card — the
+            sidebar column is shorter than the 2/3 main column on large screens, so
+            a 300×600 sidebar unit fits exactly. Desktop only (hidden lg:block), so
+            it never appears on mobile/tablet where the columns stack. */}
+        <AdSidebar />
       </div>
     </div>
     {/* Cities nearby — full-width strip at the very bottom of the overview, like the
