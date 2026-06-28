@@ -267,6 +267,15 @@ export function CurrentHero() {
             ariaLabel={t("hist.temperature")}
             times={trendTimes}
             formatValue={(n) => fmtTemp(n, units, true, tag)}
+            // One tooltip covering BOTH lines: the bright line = actual temperature
+            // (headline, brand-coloured), the muted line = "feels like" (sub-line),
+            // so a hover reads out both values at the scrubbed hour, clearly labelled.
+            tip={(i) => ({
+              label: trendTimes[i],
+              value: `${t("hist.temperature")} ${fmtTemp(tempSeries[i], units, true, tag)}`,
+              sub: `${t("lbl.feelsLike")} ${fmtTemp(apparentSeries[i], units, true, tag)}`,
+              accent: BRAND,
+            })}
             className="mt-4"
           />
         )}
