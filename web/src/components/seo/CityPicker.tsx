@@ -80,7 +80,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
         {/* Long names (e.g. "Marburg an der Lahn", "Frankfurt-Flughafen") wrap to TWO
             lines instead of truncating, so the full name stays readable; short names
             (Rom) stay on one line. */}
-        <span className="min-w-0 flex-1 break-words text-center leading-tight [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden">{label}</span>
+        <span className="min-w-0 break-words text-center leading-tight [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden">{label}</span>
         <ChevronDown className={`size-3.5 shrink-0 text-ink-dim transition-transform group-hover:text-ink ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
 
