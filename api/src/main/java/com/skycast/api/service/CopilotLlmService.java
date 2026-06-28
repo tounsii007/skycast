@@ -39,7 +39,7 @@ public class CopilotLlmService {
     private String groqKey;
     @Value("${OPENROUTER_API_KEY:}")
     private String openrouterKey;
-    @Value("${COPILOT_OPENROUTER_REFERER:https://skycast.app}")
+    @Value("${COPILOT_OPENROUTER_REFERER:https://weathervio.com}")
     private String openrouterReferer;
 
     public CopilotLlmService(RestClient.Builder builder) {
@@ -75,7 +75,7 @@ public class CopilotLlmService {
         return post("https://openrouter.ai/api/v1/chat/completions", body, h -> {
             h.setBearerAuth(openrouterKey);
             h.set("HTTP-Referer", openrouterReferer);
-            h.set("X-Title", "SkyCast");
+            h.set("X-Title", "Weathervio");
         });
     }
 

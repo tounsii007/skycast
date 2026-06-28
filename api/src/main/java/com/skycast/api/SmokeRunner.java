@@ -32,7 +32,7 @@ public class SmokeRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        log.info("================ SKYCAST API — live aggregation smoke ================");
+        log.info("================ Weathervio API — live aggregation smoke ================");
 
         var places = geocoding.search("San Francisco");
         log.info("geocode 'San Francisco' -> {} hits; first = {}", places.size(),

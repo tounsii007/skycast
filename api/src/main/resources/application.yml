@@ -32,13 +32,13 @@ logging:
 
 # Upstream weather providers (all keyless).
 skycast:
-  user-agent: "skycast-api/1.0 (https://skycast.app)"
+  user-agent: "weathervio-api/1.0 (https://weathervio.com)"
   # Allowed browser origins for the public read API (comma-separated). Defaults to the real known
-  # SKYCAST front-ends — the production web app and the Next.js dev server — NOT a "*" wildcard, so a
+  # Weathervio front-ends — the production web app and the Next.js dev server — NOT a "*" wildcard, so a
   # browser on an arbitrary origin can't read responses. Override per-environment via the
   # SKYCAST_CORS_ORIGINS env var (e.g. add a staging/preview origin). Credentials stay disabled
   # (WebConfig does not allowCredentials), so this is an allow-list of read-only origins only.
-  cors-origins: "${SKYCAST_CORS_ORIGINS:https://skycast.app,https://www.skycast.app,http://localhost:3000}"
+  cors-origins: "${SKYCAST_CORS_ORIGINS:https://weathervio.com,https://www.weathervio.com,http://localhost:3000}"
   upstream:
     forecast: https://api.open-meteo.com/v1/forecast
     geocoding: https://geocoding-api.open-meteo.com/v1/search

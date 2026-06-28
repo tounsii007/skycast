@@ -10,7 +10,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 /**
- * Generic same-shape passthrough to the keyless upstream providers the SKYCAST clients
+ * Generic same-shape passthrough to the keyless upstream providers the Weathervio clients
  * use. The web app (and mobile) route their data fetches through here instead of calling
  * a provider directly, so no client — browser, web server or device — ever touches a
  * weather/geocode provider: all provider access, the contact User-Agent, connection

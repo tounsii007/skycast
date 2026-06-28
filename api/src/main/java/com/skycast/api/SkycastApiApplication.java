@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.cache.annotation.EnableCaching;
 
 /**
- * SKYCAST API — a single weather-intelligence backend shared by the SKYCAST
+ * Weathervio API — a single weather-intelligence backend shared by the SKYCAST
  * web and mobile apps. It fuses several keyless upstream providers
  * (Open-Meteo, MET Norway, RainViewer) into one rich, cached, CORS-friendly
  * REST surface, documented live at {@code /swagger-ui.html}.

@@ -11,7 +11,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.Arrays;
 
-/** Opens the API up to the SKYCAST web &amp; mobile front-ends and registers query-param binders. */
+/** Opens the API up to the Weathervio web &amp; mobile front-ends and registers query-param binders. */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
@@ -25,9 +25,9 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(@NonNull CorsRegistry registry) {
         // Single source of truth: the typed properties record, not a second @Value binding.
         // Trim entries so " https://a, https://b" doesn't yield a bogus leading-space origin.
-        // The default (application.yml) is the real SKYCAST front-end origins, not "*", so the browser
+        // The default (application.yml) is the real Weathervio front-end origins, not "*", so the browser
         // grant is scoped to known callers; allowedOriginPatterns still permits a wildcard subdomain
-        // pattern (e.g. https://*.skycast.app) if an operator configures one. Credentials are left
+        // pattern (e.g. https://*.weathervio.com) if an operator configures one. Credentials are left
         // disabled — a read-only public weather API needs no cookie/Authorization echo.
         String[] origins = Arrays.stream(props.corsOrigins().split(","))
                 .map(String::trim)
