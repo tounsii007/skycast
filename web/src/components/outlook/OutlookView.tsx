@@ -78,6 +78,10 @@ const CountryMap = dynamic(() => import("./CountryMap").then((m) => m.CountryMap
   loading: () => <Skeleton className="absolute inset-0 rounded-3xl" />,
 });
 
+// One retry (not the default 3) for the heavy 429-prone grid calls — they degrade to
+// the cached/stale snapshot, so a long retry-backoff would only delay that fallback.
+const OUTLOOK_GRID_RETRIES = 1;
+
 function gridN(frame: CountryShape["frame"]): number {
   const span = Math.max(frame.maxLat - frame.minLat, frame.maxLon - frame.minLon);
   if (span > 22) return 10;
@@ -153,13 +157,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   useEffect(() => {
     const reqId = ++reqRef.current;
     const ctrl = new AbortController();
-    setLoading(true);
     setError(false);
-    // Clear so the panel never shows the old country/day under a new shape.
-    setGrid([]);
-    setDayFields(emptyFields);
-    setCityField([]);
-    setCityVals(emptyFields);
     const memKey = `outlook:${cc}`;
     // Apply a (fresh or cached/stale) bundle to the panel state.
     const applyBundle = (b: OutlookBundle) => {
@@ -172,6 +170,24 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
       setCityField(b.cityField);
       setOutlook(b.outlook);
     };
+    // Proactive stale-while-revalidate: if a cached snapshot for THIS country exists,
+    // show it INSTANTLY and revalidate in the background — so a repeat visit (or a
+    // rate-limited Open-Meteo, where the grid calls 429 and retry with backoff) never
+    // makes the user wait behind the heatmap skeleton. No snapshot → clear + skeleton
+    // (a genuine first-ever load of this country).
+    const warm = lkgGet<OutlookBundle>(memKey);
+    if (warm) {
+      applyBundle(warm.data);
+      setStaleTs(warm.ts);
+      setLoading(false);
+    } else {
+      setLoading(true);
+      // Clear so the panel never shows the old country/day under a new shape.
+      setGrid([]);
+      setDayFields(emptyFields);
+      setCityField([]);
+      setCityVals(emptyFields);
+    }
     (async () => {
       try {
         const sh = await resolveCountry(cc, localizedCountry(cc, "en", cc));
@@ -211,10 +227,14 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
         // into ONE call (halving the heavy ~n×n request), the icon cities'
         // current + daily into one, plus the national-aggregation sample. Far
         // more resilient to Open-Meteo rate-limiting (the all-countries concern).
+        // Cap each at ONE retry (not the default 3): these are heavy, 429-prone calls
+        // that already degrade to the cached/stale snapshot, so a long retry-backoff
+        // (which can honour an 8s Retry-After × 3 → tens of seconds) would just make
+        // the user wait instead of falling back fast.
         const [gridRes, iconRes, daily] = await Promise.all([
-          getGridSampleWithDaily(minLat, maxLat, minLon, maxLon, n, 3, ctrl.signal),
-          getCurrentAndDailyForCoords(iconLats, iconLons, 3, ctrl.signal),
-          getDailyForCoords(sample.map((c) => c.lat), sample.map((c) => c.lon), 3, ctrl.signal),
+          getGridSampleWithDaily(minLat, maxLat, minLon, maxLon, n, 3, ctrl.signal, OUTLOOK_GRID_RETRIES),
+          getCurrentAndDailyForCoords(iconLats, iconLons, 3, ctrl.signal, OUTLOOK_GRID_RETRIES),
+          getDailyForCoords(sample.map((c) => c.lat), sample.map((c) => c.lon), 3, ctrl.signal, OUTLOOK_GRID_RETRIES),
         ]);
         if (reqRef.current !== reqId) return;
         const g = gridRes.grid;

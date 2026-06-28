@@ -66,7 +66,7 @@ function sleep(ms: number, signal?: AbortSignal): Promise<void> {
 // behaves exactly as before. An optional JSON `body` switches to POST — used by
 // the multi-coordinate /api/grid route, whose coordinate lists are too long for
 // a GET query string.
-async function getJSON<T>(url: string, signal?: AbortSignal, body?: unknown): Promise<T> {
+async function getJSON<T>(url: string, signal?: AbortSignal, body?: unknown, maxRetries: number = MAX_RETRIES): Promise<T> {
   const init: RequestInit = body !== undefined
     ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal }
     : { signal };
@@ -75,12 +75,12 @@ async function getJSON<T>(url: string, signal?: AbortSignal, body?: unknown): Pr
     try {
       res = await fetch(url, init);
     } catch (err) {
-      if ((err as { name?: string })?.name === "AbortError" || attempt >= MAX_RETRIES) throw err;
+      if ((err as { name?: string })?.name === "AbortError" || attempt >= maxRetries) throw err;
       await sleep(backoffMs(attempt), signal);
       continue;
     }
     if (res.ok) return (await res.json()) as T;
-    if (RETRYABLE.has(res.status) && attempt < MAX_RETRIES) {
+    if (RETRYABLE.has(res.status) && attempt < maxRetries) {
       await sleep(retryAfterMs(res.headers.get("retry-after")) ?? backoffMs(attempt), signal);
       continue;
     }
@@ -526,12 +526,14 @@ export async function getDailyForCoords(
   lons: number[],
   days = 3,
   signal?: AbortSignal,
+  maxRetries?: number,
 ): Promise<DailyPoint[][]> {
   if (!lats.length) return [];
   const data = await getJSON<RawForecast | RawForecast[]>(
     API_GRID,
     signal,
     { lats, lons, daily: true, days },
+    maxRetries,
   );
   const arr = Array.isArray(data) ? data : [data];
   return arr.map(mapDaily);
@@ -567,12 +569,14 @@ export async function getGridSampleWithDaily(
   n: number,
   days = 3,
   signal?: AbortSignal,
+  maxRetries?: number,
 ): Promise<{ grid: GridPoint[]; daily: DailyPoint[][] }> {
   const { lats, lons } = buildGridCoords(minLat, maxLat, minLon, maxLon, n);
   const data = await getJSON<RawForecast | RawForecast[]>(
     API_GRID,
     signal,
     { lats, lons, current: true, daily: true, days },
+    maxRetries,
   );
   const arr = Array.isArray(data) ? data : [data];
   return { grid: arr.map(mapGridPoint), daily: arr.map(mapDaily) };
@@ -586,12 +590,14 @@ export async function getCurrentAndDailyForCoords(
   lons: number[],
   days = 3,
   signal?: AbortSignal,
+  maxRetries?: number,
 ): Promise<{ now: PointNow[]; daily: DailyPoint[][] }> {
   if (!lats.length) return { now: [], daily: [] };
   const data = await getJSON<RawForecast | RawForecast[]>(
     API_GRID,
     signal,
     { lats, lons, current: true, daily: true, days },
+    maxRetries,
   );
   const arr = Array.isArray(data) ? data : [data];
   return { now: arr.map(mapPointNow), daily: arr.map(mapDaily) };
