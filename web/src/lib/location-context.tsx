@@ -210,10 +210,16 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     (async () => {
       const np = await reverseLocalizePlace(place, code, ctrl.signal);
       if (cancelled) return;
-      relocalizedKey.current = `${np.id}:${code}`;
-      setPlaceState(np);
+      // Keep the user-selected SPECIFIC name — a district / PPLX like "Höchst"
+      // (a part of Frankfurt). reverseLocalizePlace resolves by COORDINATES and
+      // returns the parent municipality, which would erase "Höchst" → "Frankfurt".
+      // The display layer already translates the name via localizedCity(); here we
+      // only adopt the language-localized region/country.
+      const merged: GeoPlace = { ...np, name: place.name };
+      relocalizedKey.current = `${merged.id}:${code}`;
+      setPlaceState(merged);
       try {
-        localStorage.setItem(PLACE_KEY, JSON.stringify(np));
+        localStorage.setItem(PLACE_KEY, JSON.stringify(merged));
       } catch {
         /* ignore */
       }
@@ -226,6 +232,11 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   }, [code, place.id]);
 
   const setPlace = (p: GeoPlace) => {
+    // A place chosen from search is already named in the active language (geocode
+    // ran with `code`), so mark it localized — the language-relocalize effect then
+    // leaves its specific name (e.g. the district "Höchst") untouched instead of
+    // reverse-geocoding it back to the parent city.
+    relocalizedKey.current = `${p.id}:${code}`;
     setPlaceState(p);
     try {
       localStorage.setItem(PLACE_KEY, JSON.stringify(p));
