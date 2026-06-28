@@ -10,7 +10,7 @@ import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocale, LOCALES, REVIEWED_LOCALES } from "@/lib/i18n";
-import { localizedCity, localizedCountry, canonicalCityName } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, canonicalCityName, placeContext } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { cn } from "@/lib/cn";
 import { TOOLTIP_BOX } from "@/components/ui/chart-tooltip";
@@ -283,8 +283,8 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         {(pageCity || resolved) && (
           <span className="hidden truncate text-ink-dim sm:inline">
             {pageCity
-              ? [pageCity.admin1, localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
-              : [place.admin1, localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
+              ? [placeContext(pageCity), pageCity.admin1, localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
+              : [placeContext(place), place.admin1, localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
           </span>
         )}
         {info && !pageCity && resolved && (
