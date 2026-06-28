@@ -71,7 +71,7 @@ export function seoPaths(): string[] {
   // every language declared — and the alternates don't count against the 50k/file cap.
   // Localizable = the top cities (bounded) + every country & best-weather hub.
   const localizable = new Set<string>();
-  for (const p of topCityPaths(3000)) localizable.add(p);
+  for (const p of topCityPaths(10000)) localizable.add(p);
   for (const s of countrySlugs) {
     localizable.add(`/country/${s}`);
     localizable.add(`/best-weather/${s}`);
