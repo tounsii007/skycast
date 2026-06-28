@@ -477,7 +477,18 @@ export function useClimate(lat: number, lon: number, refYear: number): ClimateRe
         return () => ctrl.abort();
       }
     }
-    setState((s) => ({ ...s, loading: true, error: null }));
+    // No in-memory hit. If a last-known-good snapshot exists for this exact
+    // coord+year, show it IMMEDIATELY (stale-while-revalidate) so a returning
+    // visitor never waits behind the multi-second ERA5 skeleton — then refresh in
+    // the background. A genuine first-ever visit (or an explicit refresh) still
+    // shows the loader.
+    const lkgWarm = !force ? lkgGet<Climate>(memKey) : null;
+    if (lkgWarm) {
+      setStaleTs(lkgWarm.ts);
+      setState({ data: lkgWarm.data, loading: false, error: null });
+    } else {
+      setState((s) => ({ ...s, loading: true, error: null }));
+    }
     // Fetch the PRECOMPUTED brief — the server runs the 3 ERA5 pulls + buildClimate
     // and caches the result, so the client opens the view instantly. The payload
     // carries `computedAt` for the "calculated N minutes ago" freshness pill.

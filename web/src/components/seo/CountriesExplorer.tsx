@@ -170,7 +170,12 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
               <Link
                 key={c.slug}
                 href={`${seoPrefix}/country/${c.slug}`}
-                className="group inset-surface flex items-center justify-between gap-2 rounded-2xl px-2.5 py-2 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-brand/40"
+                // content-visibility:auto cheaply "virtualizes" this ~250-card grid:
+                // the browser skips layout/paint AND defers the flag <img> for cards
+                // outside the viewport, so the initial render + load event no longer
+                // wait on ~220 offscreen cards. contain-intrinsic-size reserves each
+                // card's height so the scrollbar stays stable and find-in-page works.
+                className="group inset-surface flex items-center justify-between gap-2 rounded-2xl px-2.5 py-2 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_44px] hover:-translate-y-0.5 hover:bg-white/[0.06] hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-brand/40"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-base ring-1 ring-white/10 transition group-hover:scale-105 group-hover:ring-brand/30">

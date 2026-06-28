@@ -81,9 +81,15 @@ export async function POST(req: Request): Promise<Response> {
   if (wantDaily) upstream += `&daily=${DAILY_VARS}&forecast_days=${days}`;
 
   // Short cache; the grid is current-conditions data. POST responses are not
-  // cached by Next anyway, but the header is honoured by any shared cache.
-  // proxyJsonResilient serves the last good grid for these coords if Open-Meteo
-  // is throttling, so the outlook heatmap + city pills degrade to slightly-stale
-  // data instead of a hard error.
-  return proxyJsonResilient(upstream, CACHE.WEATHER, req.signal);
+  // cached by Next/CDN, so the in-memory POSITIVE cache below is what makes repeat
+  // visits fast. proxyJsonResilient also serves the last good grid for these coords
+  // if Open-Meteo is throttling, so the outlook heatmap + city pills degrade to
+  // slightly-stale data instead of a hard error.
+  //
+  // 10-min positive TTL: the outlook grid + map IDW field are slow-changing overview
+  // data whose coordinates are deterministic per country/view, so the SAME upstream
+  // URL repeats on every visit. Serving it from server memory turns the ~n×n grid
+  // (the heaviest, 429-prone call) into an instant cache hit on repeat loads.
+  const GRID_POSITIVE_TTL_MS = 10 * 60 * 1000;
+  return proxyJsonResilient(upstream, CACHE.WEATHER, req.signal, GRID_POSITIVE_TTL_MS);
 }

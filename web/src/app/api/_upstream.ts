@@ -263,7 +263,24 @@ export async function proxyJsonResilient(
   url: string,
   cacheControl: string,
   signal?: AbortSignal,
+  positiveTtlMs?: number,
 ): Promise<Response> {
+  // Positive cache (opt-in): for slow-changing OVERVIEW data (the country-outlook
+  // grid, the map IDW field) the SAME coordinates re-request identically on every
+  // visit. When the caller passes a TTL and a fresh-enough cached body exists,
+  // serve it WITHOUT touching Open-Meteo — instant on repeat visits, and far fewer
+  // upstream hits (the all-countries 429 concern). Callers that omit the TTL keep
+  // the exact previous behaviour (cache consulted only on a live failure).
+  if (positiveTtlMs && positiveTtlMs > 0) {
+    const fresh = resilientCache.get(url);
+    if (fresh && _now() - fresh.at <= positiveTtlMs) {
+      return new Response(fresh.body, {
+        status: 200,
+        headers: { "content-type": fresh.contentType, "cache-control": cacheControl, "x-data-source": "cached" },
+      });
+    }
+  }
+
   const timeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
   const composed = signal ? anySignal([signal, timeout]) : timeout;
 
