@@ -62,7 +62,10 @@ export function CityLiveCards({ forecast, place }: { forecast: Forecast; place: 
           {/* Sunrise/sunset arc + official severe-weather warnings. */}
           <motion.div variants={item} className="grid items-start gap-4 lg:grid-cols-2">
             <SunriseSunsetCard />
-            <AlertsCard />
+            {/* When there are no active warnings this severe-weather slot becomes an
+                ad (it sits beside the tall sunrise arc and is otherwise empty); falls
+                back to the all-clear card when ads are off/premium. */}
+            <AlertsCard adWhenClear />
           </motion.div>
           {/* Outdoor-conditions score + hourly suitability + activity / allergy advice
               (showSun off — the arc above already covers sunrise/sunset). */}

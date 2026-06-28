@@ -13,12 +13,25 @@ import { deriveAlerts, severityColor, type WeatherAlert } from "@/lib/alerts";
 import { fetchOfficialWarnings } from "@/lib/warnings";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { AdUnit } from "@/components/ads";
+import { isAdFormatConfigured } from "@/lib/ads/shouldShowAds";
+import { usePremium } from "@/lib/ads/usePremium";
 
-export function AlertsCard() {
+const IS_DEV = process.env.NODE_ENV !== "production";
+
+/**
+ * @param adWhenClear When there are no active warnings, fill this slot with an ad
+ *   instead of the tall, near-empty "all-clear" card (opt-in per view — used on the
+ *   SEO city page, where the severe-weather card sits beside the sunrise arc and is
+ *   usually empty). The dashboard leaves it false so its sidebar keeps the
+ *   reassuring all-clear and is never double-stacked with ads.
+ */
+export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = {}) {
   const { forecast } = useForecastData();
   const { place, units } = useLocation();
   const { t, code, tag } = useLocale();
   const { data: air } = useAirQuality(place.latitude, place.longitude);
+  const isPremium = usePremium();
 
   // Real official government warnings (NWS for the US, Meteoalarm for Europe),
   // merged ahead of the locally-derived advisories.
@@ -66,6 +79,14 @@ export function AlertsCard() {
   }
 
   if (alerts.length === 0) {
+    // No active warnings. On opted-in views (adWhenClear), use this freed slot for
+    // an ad instead of a tall, near-empty all-clear card — but ONLY when an ad will
+    // really render (live in prod, or the dev placeholder). When ads are off or the
+    // user is premium we keep the reassuring all-clear so the slot is never blank.
+    // The ad REPLACES the all-clear entirely (no shield-on-top + ad-below stack).
+    if (adWhenClear && !isPremium && (IS_DEV || isAdFormatConfigured("rectangle"))) {
+      return <AdUnit format="rectangle" visibilityClassName="block" />;
+    }
     return (
       <GlassCard edge="breathe" className="group flex h-full flex-col">
         <CardLabel>{t("sec.severe")}</CardLabel>
