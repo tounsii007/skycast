@@ -10,7 +10,7 @@ import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocale, LOCALES, REVIEWED_LOCALES } from "@/lib/i18n";
-import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, canonicalCityName } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { cn } from "@/lib/cn";
 import { TOOLTIP_BOX } from "@/components/ui/chart-tooltip";
@@ -278,7 +278,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           // Neutral placeholder while the place resolves — never the SF default.
           <span className="h-3.5 w-28 animate-pulse rounded bg-white/10" aria-hidden="true" />
         ) : (
-          <span className="truncate font-semibold text-ink">{localizedCity(place.name, code)}</span>
+          <span className="truncate font-semibold text-ink">{localizedCity(canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude }), code)}</span>
         )}
         {(pageCity || resolved) && (
           <span className="hidden truncate text-ink-dim sm:inline">

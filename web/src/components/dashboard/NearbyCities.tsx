@@ -19,7 +19,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useForecastData } from "@/lib/forecast-context";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, canonicalCityName } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
 import type { Destination } from "@/lib/travel-data";
@@ -68,16 +68,19 @@ export function NearbyCities() {
 
   const rawPool = data?.key === key ? data.pool : [];
 
-  // De-duplicate by localized display name — the pool is distance-sorted, so the
-  // nearest same-name place wins (fixes "Frankfurt" appearing twice).
+  // Canonicalize the name (bare "Frankfurt" → "Frankfurt am Main") THEN de-duplicate
+  // by localized display name — the pool mixes sources (a short "Frankfurt" from
+  // travel-data + "Frankfurt am Main" from world-cities) and is distance-sorted, so
+  // the nearest wins and the two collapse to one canonical chip.
   const pool = useMemo(() => {
     const seen = new Set<string>();
     const out: Destination[] = [];
     for (const d of rawPool) {
-      const n = localizedCity(d.name, code).toLowerCase();
-      if (seen.has(n)) continue;
-      seen.add(n);
-      out.push(d);
+      const cname = canonicalCityName(d.name, { countryCode: d.countryCode, lon: d.lon });
+      const k = localizedCity(cname, code).toLowerCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push({ ...d, name: cname });
     }
     return out;
   }, [rawPool, code]);

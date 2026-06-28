@@ -7,7 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, canonicalCityName } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
 import { factLevel, factDescriptor, type FactLevel, type FactDescriptorKey } from "@/lib/seo/fact-levels";
@@ -170,7 +170,7 @@ export function CurrentHero() {
         >
           <div className="min-w-0">
             <h1 className="truncate text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              {localizedCity(place.name, code)}
+              {localizedCity(canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude }), code)}
             </h1>
             <p className="mt-0.5 text-sm text-ink-soft">
               {[place.admin1, localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}

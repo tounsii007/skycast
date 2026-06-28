@@ -280,7 +280,37 @@ export function localizedCity(name: string | undefined, locale: string): string 
   const base = raw.replace(LOCATIVE, "").trim();
   if (base && base.toLowerCase() !== raw.toLowerCase()) {
     const baseEntry = CITY_LOOKUP.get(base.toLowerCase());
-    if (baseEntry) return baseEntry[locale] ?? baseEntry.en ?? raw;
+    if (baseEntry) {
+      const localizedBase = baseEntry[locale] ?? baseEntry.en ?? base;
+      // PRESERVE the disambiguating locative qualifier that was stripped to find the
+      // exonym, so "Frankfurt am Main" stays "Frankfurt am Main" (NOT shortened to
+      // "Frankfurt") and "Frankfurt (Oder)" keeps its "(Oder)" — only the base is
+      // translated (de "Frankfurt", fr "Francfort", …).
+      const m = raw.match(LOCATIVE);
+      const qualifier = m ? m[0].trim() : "";
+      return qualifier ? `${localizedBase} ${qualifier}` : localizedBase;
+    }
+  }
+  return raw;
+}
+
+/** Canonical, unambiguous city name. Some sources emit a bare, ambiguous short
+ *  form (Open-Meteo admin3 "Frankfurt", a travel-data "Frankfurt") for places that
+ *  have an established full name. This maps them to the disambiguated form using the
+ *  region (admin1) or longitude. Currently the two German Frankfurts; extend as
+ *  more ambiguous names surface. Non-matching names pass through unchanged. */
+export function canonicalCityName(
+  name: string | undefined,
+  opts: { admin1?: string; countryCode?: string; lon?: number } = {},
+): string {
+  const raw = (name ?? "").trim();
+  if (!raw) return raw;
+  if ((opts.countryCode ?? "").toUpperCase() === "DE" && /^frankfurt$/i.test(raw)) {
+    const a1 = (opts.admin1 ?? "").toLowerCase();
+    if (a1.includes("brandenburg")) return "Frankfurt (Oder)";
+    if (a1.includes("hess")) return "Frankfurt am Main";
+    if (typeof opts.lon === "number") return opts.lon > 13 ? "Frankfurt (Oder)" : "Frankfurt am Main";
+    return "Frankfurt am Main"; // the major one by default
   }
   return raw;
 }
@@ -288,20 +318,27 @@ export function localizedCity(name: string | undefined, locale: string): string 
 /** A disambiguating locality for same-name places — e.g. searching "Höchst"
  *  returns several towns; this resolves "Frankfurt am Main" vs "Odenwaldkreis" vs
  *  "Wetteraukreis". Picks the most useful admin level BELOW the state: admin3
- *  (Kreis / city) first, then admin2 (region), then admin4 (municipality),
- *  skipping any value equal to the place name or the state so it never repeats
- *  what's already shown. Returns undefined when nothing extra distinguishes it. */
+ *  (Kreis / city) first, then admin2 (region), then admin4 (municipality). The
+ *  value is canonicalized (bare "Frankfurt" → "Frankfurt am Main") and any value
+ *  equal to the place name (after canonicalization) or the state is skipped, so it
+ *  never repeats what's already shown. Returns undefined when nothing distinguishes. */
 export function placeContext(p: {
   name?: string;
   admin1?: string;
   admin2?: string;
   admin3?: string;
   admin4?: string;
+  countryCode?: string;
 }): string | undefined {
-  const skip = new Set([p.name, p.admin1].filter(Boolean).map((s) => (s as string).toLowerCase()));
+  const nameLow = (p.name ?? "").trim().toLowerCase();
+  const stateLow = (p.admin1 ?? "").trim().toLowerCase();
   for (const a of [p.admin3, p.admin2, p.admin4]) {
-    const v = a?.trim();
-    if (v && !skip.has(v.toLowerCase())) return v;
+    const raw = a?.trim();
+    if (!raw) continue;
+    const v = canonicalCityName(raw, { admin1: p.admin1, countryCode: p.countryCode });
+    const low = v.toLowerCase();
+    if (low === nameLow || low === stateLow) continue;
+    return v;
   }
   return undefined;
 }
