@@ -36,6 +36,13 @@ class WeatherWidgetProvider : HomeWidgetProvider() {
                 val updated = widgetData.getString("updated", "") ?: ""
                 setTextViewText(R.id.widget_updated, if (updated.isEmpty()) "" else "⟳ $updated")
 
+                // Accessibility: a spoken summary of the whole widget for TalkBack.
+                val place = widgetData.getString("place", "") ?: ""
+                val temp = widgetData.getString("temp", "") ?: ""
+                val condition = widgetData.getString("condition", "") ?: ""
+                val a11y = listOf(place, temp, condition).filter { it.isNotEmpty() }.joinToString(", ")
+                setContentDescription(R.id.widget_root, a11y)
+
                 // Tap anywhere → open the app.
                 val launch = HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java)
                 setOnClickPendingIntent(R.id.widget_root, launch)

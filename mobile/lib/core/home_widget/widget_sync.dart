@@ -47,6 +47,25 @@ class WidgetSync {
     }
   }
 
+  /// Asks the launcher to pin (add) the home-screen widget. Supported only on
+  /// Android 8+ launchers that allow programmatic pinning; returns false (a no-op)
+  /// on iOS, web, older Android, or unsupported launchers — the caller then guides
+  /// the user to add it manually. Best-effort; never throws.
+  static Future<bool> requestPin() async {
+    if (kIsWeb) return false;
+    try {
+      final supported = await HomeWidget.isRequestPinWidgetSupported() ?? false;
+      if (!supported) return false;
+      await HomeWidget.requestPinWidget(
+        qualifiedAndroidName: 'com.weathervio.weathervio_mobile.$_androidProvider',
+      );
+      return true;
+    } catch (e) {
+      if (kDebugMode) debugPrint('[WidgetSync] requestPin failed: $e');
+      return false;
+    }
+  }
+
   /// Test seam: reset the change-detection cache.
   static void resetForTest() => _lastSignature = null;
 }

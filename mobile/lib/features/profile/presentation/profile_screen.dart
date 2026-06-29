@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import '../../../core/home_widget/widget_sync.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/providers/app_providers.dart';
@@ -88,6 +89,8 @@ class ProfileScreen extends ConsumerWidget {
                 _tile(Icons.notifications_none_rounded, l.t('set.notifications'),
                     trailing: l.t('set.smartAlerts'), onTap: () => _enableNotifications(context, ref)),
                 _divider(),
+                _tile(Icons.widgets_outlined, l.t('set.addWidget'), onTap: () => _addWidget(context)),
+                _divider(),
                 _tile(Icons.location_on_outlined, l.t('set.savedLocations'), trailing: '${recents.length}', onTap: () => showCitySearch(context)),
               ]),
             ),
@@ -165,6 +168,20 @@ class ProfileScreen extends ConsumerWidget {
     if (!context.mounted) return;
     messenger.showSnackBar(SnackBar(
       content: Text(granted ? l.t('set.smartAlerts') : l.t('set.notifications')),
+      behavior: SnackBarBehavior.floating,
+    ));
+  }
+
+  /// Requests pinning the home-screen widget. On launchers/platforms that don't
+  /// support programmatic pinning (iOS, older Android), guide the user to add it
+  /// manually from the home-screen widget menu.
+  Future<void> _addWidget(BuildContext context) async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final pinned = await WidgetSync.requestPin();
+    if (!context.mounted || pinned) return;
+    messenger.showSnackBar(SnackBar(
+      content: Text(l.t('widget.addManual')),
       behavior: SnackBarBehavior.floating,
     ));
   }

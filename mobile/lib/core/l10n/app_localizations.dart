@@ -74,6 +74,8 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
 
 const Map<String, Map<String, String>> _strings = {
   'fa': {
+    'set.addWidget': 'افزودن ابزارک آب‌وهوا',
+    'widget.addManual': 'از منوی ابزارک‌ها اضافه کنید.',
     'sec.officialWarnings': 'هشدارهای رسمی',
     'pollen.season': 'فصل معمول',
     'sort.population': 'جمعیت', 'sort.name': 'نام',
@@ -205,6 +207,8 @@ const Map<String, Map<String, String>> _strings = {
   },
 
   'en': {
+    'set.addWidget': 'Add weather widget',
+    'widget.addManual': 'Add it from your home screen widget menu.',
     'sec.officialWarnings': 'Official warnings',
     'pollen.season': 'Typical season',
     'sort.population': 'Population', 'sort.name': 'Name',
@@ -292,6 +296,8 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Today', 'outlook.tomorrow': 'Tomorrow', 'outlook.country': 'Country', 'outlook.day': 'Day',
   },
   'de': {
+    'set.addWidget': 'Wetter-Widget hinzufügen',
+    'widget.addManual': 'Über das Widget-Menü des Startbildschirms hinzufügen.',
     'sec.officialWarnings': 'Amtliche Warnungen',
     'pollen.season': 'Typische Saison',
     'sort.population': 'Bevölkerung', 'sort.name': 'Name',
@@ -379,6 +385,8 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Heute', 'outlook.tomorrow': 'Morgen', 'outlook.country': 'Land', 'outlook.day': 'Tag',
   },
   'fr': {
+    'set.addWidget': 'Ajouter le widget météo',
+    'widget.addManual': 'À ajouter depuis le menu des widgets.',
     'sec.officialWarnings': 'Alertes officielles',
     'pollen.season': 'Saison typique',
     'sort.population': 'Population', 'sort.name': 'Nom',
@@ -467,6 +475,8 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'IQA US autour de {v}. Air malsain — les personnes sensibles devraient rester à l’intérieur.',
   },
   'es': {
+    'set.addWidget': 'Añadir widget del tiempo',
+    'widget.addManual': 'Añádelo desde el menú de widgets.',
     'sec.officialWarnings': 'Avisos oficiales',
     'pollen.season': 'Temporada típica',
     'sort.population': 'Población', 'sort.name': 'Nombre',
@@ -555,6 +565,8 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'ICA EE. UU. en torno a {v}. El aire es insalubre — los grupos sensibles deben quedarse dentro.',
   },
   'it': {
+    'set.addWidget': 'Aggiungi widget meteo',
+    'widget.addManual': 'Aggiungilo dal menu dei widget.',
     'sec.officialWarnings': 'Allerte ufficiali',
     'pollen.season': 'Stagione tipica',
     'sort.population': 'Popolazione', 'sort.name': 'Nome',
@@ -628,6 +640,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com\'è la qualità dell\'aria?', 'sug.uv': 'Qual è l\'indice UV?',
   },
   'pt': {
+    'set.addWidget': 'Adicionar widget do tempo',
+    'widget.addManual': 'Adicione-o no menu de widgets.',
     'sec.officialWarnings': 'Avisos oficiais',
     'pollen.season': 'Estação típica',
     'sort.population': 'População', 'sort.name': 'Nome',
@@ -701,6 +715,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Como está a qualidade do ar?', 'sug.uv': 'Qual é o índice UV?',
   },
   'nl': {
+    'set.addWidget': 'Weerwidget toevoegen',
+    'widget.addManual': 'Voeg toe via het widgetmenu.',
     'sec.officialWarnings': 'Officiële waarschuwingen',
     'pollen.season': 'Typisch seizoen',
     'sort.population': 'Bevolking', 'sort.name': 'Naam',
@@ -774,6 +790,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hoe is de luchtkwaliteit?', 'sug.uv': 'Wat is de UV-index?',
   },
   'pl': {
+    'set.addWidget': 'Dodaj widget pogody',
+    'widget.addManual': 'Dodaj z menu widżetów.',
     'sec.officialWarnings': 'Oficjalne ostrzeżenia',
     'pollen.season': 'Typowy sezon',
     'sort.population': 'Populacja', 'sort.name': 'Nazwa',
@@ -847,6 +865,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaka jest jakość powietrza?', 'sug.uv': 'Jaki jest indeks UV?',
   },
   'ru': {
+    'set.addWidget': 'Добавить виджет погоды',
+    'widget.addManual': 'Добавьте из меню виджетов.',
     'sec.officialWarnings': 'Официальные предупреждения',
     'pollen.season': 'Типичный сезон',
     'sort.population': 'Население', 'sort.name': 'Название',
@@ -920,6 +940,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какое качество воздуха?', 'sug.uv': 'Какой УФ-индекс?',
   },
   'uk': {
+    'set.addWidget': 'Додати віджет погоди',
+    'widget.addManual': 'Додайте з меню віджетів.',
     'sec.officialWarnings': 'Офіційні попередження',
     'pollen.season': 'Типовий сезон',
     'sort.population': 'Населення', 'sort.name': 'Назва',
@@ -993,6 +1015,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Яка якість повітря?', 'sug.uv': 'Який УФ-індекс?',
   },
   'ro': {
+    'set.addWidget': 'Adaugă widget meteo',
+    'widget.addManual': 'Adaugă din meniul de widgeturi.',
     'sec.officialWarnings': 'Avertizări oficiale',
     'pollen.season': 'Sezon tipic',
     'sort.population': 'Populație', 'sort.name': 'Nume',
@@ -1066,6 +1090,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Cum e calitatea aerului?', 'sug.uv': 'Care e indicele UV?',
   },
   'el': {
+    'set.addWidget': 'Προσθήκη widget καιρού',
+    'widget.addManual': 'Πρόσθεσέ το από το μενού widget.',
     'sec.officialWarnings': 'Επίσημες προειδοποιήσεις',
     'pollen.season': 'Τυπική εποχή',
     'sort.population': 'Πληθυσμός', 'sort.name': 'Όνομα',
@@ -1139,6 +1165,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Πώς είναι η ποιότητα του αέρα;', 'sug.uv': 'Ποιος είναι ο δείκτης UV;',
   },
   'cs': {
+    'set.addWidget': 'Přidat widget počasí',
+    'widget.addManual': 'Přidej z nabídky widgetů.',
     'sec.officialWarnings': 'Oficiální výstrahy',
     'pollen.season': 'Typická sezóna',
     'sort.population': 'Populace', 'sort.name': 'Název',
@@ -1212,6 +1240,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaká je kvalita ovzduší?', 'sug.uv': 'Jaký je UV index?',
   },
   'sk': {
+    'set.addWidget': 'Pridať widget počasia',
+    'widget.addManual': 'Pridaj z ponuky widgetov.',
     'sec.officialWarnings': 'Oficiálne výstrahy',
     'pollen.season': 'Typická sezóna',
     'sort.population': 'Populácia', 'sort.name': 'Názov',
@@ -1285,6 +1315,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Aká je kvalita ovzdušia?', 'sug.uv': 'Aký je UV index?',
   },
   'hu': {
+    'set.addWidget': 'Időjárás-widget hozzáadása',
+    'widget.addManual': 'Add hozzá a widget menüből.',
     'sec.officialWarnings': 'Hivatalos figyelmeztetések',
     'pollen.season': 'Jellemző szezon',
     'sort.population': 'Népesség', 'sort.name': 'Név',
@@ -1358,6 +1390,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milyen a levegőminőség?', 'sug.uv': 'Mennyi az UV-index?',
   },
   'sv': {
+    'set.addWidget': 'Lägg till väderwidget',
+    'widget.addManual': 'Lägg till via widgetmenyn.',
     'sec.officialWarnings': 'Officiella varningar',
     'pollen.season': 'Typisk säsong',
     'sort.population': 'Befolkning', 'sort.name': 'Namn',
@@ -1431,6 +1465,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hur är luftkvaliteten?', 'sug.uv': 'Vad är UV-indexet?',
   },
   'da': {
+    'set.addWidget': 'Tilføj vejrwidget',
+    'widget.addManual': 'Tilføj via widgetmenuen.',
     'sec.officialWarnings': 'Officielle varsler',
     'pollen.season': 'Typisk sæson',
     'sort.population': 'Befolkning', 'sort.name': 'Navn',
@@ -1504,6 +1540,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hvad er UV-indekset?',
   },
   'fi': {
+    'set.addWidget': 'Lisää sääwidget',
+    'widget.addManual': 'Lisää widget-valikosta.',
     'sec.officialWarnings': 'Viralliset varoitukset',
     'pollen.season': 'Tyypillinen kausi',
     'sort.population': 'Väkiluku', 'sort.name': 'Nimi',
@@ -1577,6 +1615,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Millainen ilmanlaatu on?', 'sug.uv': 'Mikä on UV-indeksi?',
   },
   'nb': {
+    'set.addWidget': 'Legg til værwidget',
+    'widget.addManual': 'Legg til fra widget-menyen.',
     'sec.officialWarnings': 'Offisielle varsler',
     'pollen.season': 'Typisk sesong',
     'sort.population': 'Befolkning', 'sort.name': 'Navn',
@@ -1650,6 +1690,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hva er UV-indeksen?',
   },
   'bg': {
+    'set.addWidget': 'Добави widget за времето',
+    'widget.addManual': 'Добави от менюто за widget-и.',
     'sec.officialWarnings': 'Официални предупреждения',
     'pollen.season': 'Типичен сезон',
     'sort.population': 'Население', 'sort.name': 'Име',
@@ -1723,6 +1765,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какво е качеството на въздуха?', 'sug.uv': 'Какъв е UV индексът?',
   },
   'hr': {
+    'set.addWidget': 'Dodaj widget vremena',
+    'widget.addManual': 'Dodaj iz izbornika widgeta.',
     'sec.officialWarnings': 'Službena upozorenja',
     'pollen.season': 'Tipična sezona',
     'sort.population': 'Stanovništvo', 'sort.name': 'Naziv',
@@ -1796,6 +1840,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakva je kvaliteta zraka?', 'sug.uv': 'Koliki je UV indeks?',
   },
   'sl': {
+    'set.addWidget': 'Dodaj vremenski pripomoček',
+    'widget.addManual': 'Dodaj iz menija pripomočkov.',
     'sec.officialWarnings': 'Uradna opozorila',
     'pollen.season': 'Tipična sezona',
     'sort.population': 'Prebivalstvo', 'sort.name': 'Ime',
@@ -1869,6 +1915,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakšna je kakovost zraka?', 'sug.uv': 'Kakšen je UV indeks?',
   },
   'lt': {
+    'set.addWidget': 'Pridėti orų valdiklį',
+    'widget.addManual': 'Pridėk iš valdiklių meniu.',
     'sec.officialWarnings': 'Oficialūs įspėjimai',
     'pollen.season': 'Tipiškas sezonas',
     'sort.population': 'Gyventojai', 'sort.name': 'Pavadinimas',
@@ -1942,6 +1990,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kokia oro kokybė?', 'sug.uv': 'Koks UV indeksas?',
   },
   'lv': {
+    'set.addWidget': 'Pievienot laika logrīku',
+    'widget.addManual': 'Pievieno no logrīku izvēlnes.',
     'sec.officialWarnings': 'Oficiāli brīdinājumi',
     'pollen.season': 'Tipiska sezona',
     'sort.population': 'Iedzīvotāji', 'sort.name': 'Nosaukums',
@@ -2015,6 +2065,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kāda ir gaisa kvalitāte?', 'sug.uv': 'Kāds ir UV indekss?',
   },
   'et': {
+    'set.addWidget': 'Lisa ilmavidin',
+    'widget.addManual': 'Lisa vidinate menüüst.',
     'sec.officialWarnings': 'Ametlikud hoiatused',
     'pollen.season': 'Tüüpiline hooaeg',
     'sort.population': 'Rahvaarv', 'sort.name': 'Nimi',
@@ -2088,6 +2140,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milline on õhukvaliteet?', 'sug.uv': 'Mis on UV-indeks?',
   },
   'ca': {
+    'set.addWidget': 'Afegeix el widget del temps',
+    'widget.addManual': 'Afegeix-lo des del menú de widgets.',
     'sec.officialWarnings': 'Avisos oficials',
     'pollen.season': 'Temporada típica',
     'sort.population': 'Població', 'sort.name': 'Nom',
@@ -2161,6 +2215,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com és la qualitat de l\'aire?', 'sug.uv': 'Quin és l\'índex UV?',
   },
   'is': {
+    'set.addWidget': 'Bæta við veðurgræju',
+    'widget.addManual': 'Bættu því við úr græjuvalmynd.',
     'sec.officialWarnings': 'Opinberar viðvaranir',
     'pollen.season': 'Dæmigert tímabil',
     'sort.population': 'Mannfjöldi', 'sort.name': 'Nafn',
@@ -2234,6 +2290,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvernig eru loftgæðin?', 'sug.uv': 'Hver er UV-stuðullinn?',
   },
   'tr': {
+    'set.addWidget': 'Hava durumu widget’ı ekle',
+    'widget.addManual': 'Widget menüsünden ekle.',
     'sec.officialWarnings': 'Resmi uyarılar',
     'pollen.season': 'Tipik mevsim',
     'sort.population': 'Nüfus', 'sort.name': 'Ad',
@@ -2307,6 +2365,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hava kalitesi nasıl?', 'sug.uv': 'UV indeksi kaç?',
   },
   'ar': {
+    'set.addWidget': 'إضافة أداة الطقس',
+    'widget.addManual': 'أضِفه من قائمة الأدوات.',
     'sec.officialWarnings': 'تحذيرات رسمية',
     'pollen.season': 'الموسم النموذجي',
     'sort.population': 'عدد السكان', 'sort.name': 'الاسم',
