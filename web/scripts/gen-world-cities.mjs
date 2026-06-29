@@ -41,6 +41,7 @@ const DEEP = {
   US: 0,
   NL: 0,
   DK: 0,
+  TN: 0,
 };
 
 // Real settlements only — feature_class "P" with a populated-place code. Drops
