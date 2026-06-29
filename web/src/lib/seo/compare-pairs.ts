@@ -13,7 +13,7 @@
 //    b-vs-a stays noindex (handled by the page) → no duplicate content.
 //  • the established showcase pairs are kept verbatim (they may already rank); generation
 //    skips any pair whose two cities equal a showcase pair, so there is never a duplicate.
-import { topWorldCities, citySlug, primaryCityPerCountry } from "./locations";
+import { topWorldCities, citySlug, primaryCityPerCountry, topCitiesOf, resolveCityLoose } from "./locations";
 import { comparePairSlug } from "@/lib/slug";
 import type { City } from "@/lib/world-cities";
 
@@ -37,6 +37,16 @@ const WITHIN_COUNTRY_K = 40;
 // How deep to look per country when collecting that country's top cities (and the pool
 // for the global topBySlug map). Bounded by the topWorldCities cache prefix.
 const COUNTRY_SCAN = 6000;
+// DEEP coverage countries: their small + medium towns (far below the global POOL) get
+// indexable /compare pages too — paired with each other AND with the global reference
+// cities — so the freshly-added settlements for these countries are comparable, not just
+// their top handful. Each candidate slug is still validated for global bare-slug
+// resolvability (resolveCityLoose → most-populous wins), so a bare URL never points at a
+// bigger same-name city elsewhere.
+const DEEP_COUNTRIES = ["AU", "CA", "NZ", "US", "NL", "DK", "TN", "DE"];
+// Top-N cities per deep country that enter the compare set (by population). C(N,2) within
+// pairs + N×references per country — bounded, demand-weighted (all pop≥1, real towns).
+const DEEP_WITHIN_K = 300;
 // The most-COMPARED-against cities (by search demand, not raw population) that every
 // country's primary city is also paired with — so even a small capital gets useful pages
 // like "Reykjavik vs London". Bare slugs; each is validated for resolvability before use.
@@ -134,6 +144,32 @@ export function comparePairSlugs(): string[] {
   for (const cities of byCountry.values()) {
     for (let i = 0; i < cities.length; i++) {
       for (let j = i + 1; j < cities.length; j++) addPair(cities[i], cities[j]);
+    }
+  }
+  // 2b) DEEP per-country coverage — the top DEEP_WITHIN_K cities of each deep country
+  //     (well past the global pool + the 40-deep within-country tier) paired with each
+  //     other AND with the global reference cities, so their small/medium towns get
+  //     useful, indexable comparison pages. Bare slugs only when resolveCityLoose maps
+  //     the slug back to THIS exact city (so it never compares a bigger same-name place).
+  const drefs = REFERENCE_SLUGS.filter((r) => {
+    const m = resolveCityLoose([r]);
+    return m != null;
+  });
+  for (const cc of DEEP_COUNTRIES) {
+    const deepSlugs: string[] = [];
+    const seenDeep = new Set<string>();
+    for (const c of topCitiesOf(cc, DEEP_WITHIN_K)) {
+      const s = citySlug(c);
+      if (!s || seenDeep.has(s)) continue;
+      if (resolveCityLoose([s])?.city !== c) continue; // bare slug must resolve to THIS city
+      seenDeep.add(s);
+      deepSlugs.push(s);
+    }
+    for (let i = 0; i < deepSlugs.length; i++) {
+      for (let j = i + 1; j < deepSlugs.length; j++) addPair(deepSlugs[i], deepSlugs[j]);
+    }
+    for (const s of deepSlugs) {
+      for (const r of drefs) addPair(s, r);
     }
   }
   // 3) Capital / primary-city × global-reference pairs — so every country (incl. those
