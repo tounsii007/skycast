@@ -24,7 +24,7 @@ import {
   type ScoreResult,
   type TravelRegion,
 } from "@/lib/travel";
-import { nearbyCandidates, sliceNearby } from "@/lib/nearby";
+import { sliceNearby, fetchNearbyCandidates, type NearbyCandidate } from "@/lib/nearby-slice";
 import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { ACCENTS } from "@/lib/colors";
@@ -276,15 +276,24 @@ export function TravelExplorer() {
   // 100→50–100, …) that reveals different cities at that range rather than
   // repeating the nearest set every time the radius grows.
   const nearbyMinKm = radiusIdx > 0 ? toKm(radii[radiusIdx - 1]) : 0;
-  // The costly worldwide distance scan depends ONLY on location, so compute the
-  // distance-sorted candidate list once per place; switching the radius is then a
-  // cheap filter, not a re-scan of ~19k cities.
-  const nearbyCands = useMemo(
-    () => nearbyCandidates(place.latitude, place.longitude),
-    [place.latitude, place.longitude],
-  );
+  // The costly worldwide distance scan runs SERVER-SIDE (/api/travel/nearby) so the
+  // multi-MB WORLD_CITIES dataset never enters this client bundle. It depends ONLY on
+  // location, so we fetch the distance-sorted candidate list once per place; switching
+  // the radius is then a cheap client-side filter (sliceNearby), not a re-scan. `null`
+  // = not loaded yet (drives the skeleton on the Nearby tab); [] = loaded but empty.
+  const [nearbyCands, setNearbyCands] = useState<NearbyCandidate[] | null>(null);
+  useEffect(() => {
+    setNearbyCands(null);
+    const ctrl = new AbortController();
+    fetchNearbyCandidates(place.latitude, place.longitude, ctrl.signal)
+      .then((c) => setNearbyCands(c))
+      .catch(() => {
+        /* aborted (location changed) or offline — keep prior list */
+      });
+    return () => ctrl.abort();
+  }, [place.latitude, place.longitude]);
   const nearbyList = useMemo(
-    () => sliceNearby(nearbyCands, nearbyKm, { minKm: nearbyMinKm }),
+    () => sliceNearby(nearbyCands ?? [], nearbyKm, { minKm: nearbyMinKm }),
     [nearbyCands, nearbyKm, nearbyMinKm],
   );
   const nearbyCat: CatDef = { key: "nearby", labelKey: "travel.nearby", icon: MapPin, list: nearbyList, score: comfortScoreWith };
@@ -550,7 +559,7 @@ export function TravelExplorer() {
         aria-labelledby={`travel-tab-${active.key}`}
         className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
       >
-        {loading && ranked.length === 0 ? (
+        {(loading || (isNearby && nearbyCands === null)) && ranked.length === 0 ? (
           Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-3xl glass" />)
         ) : ranked.length === 0 ? (
           <div className="col-span-full grid place-items-center py-12 text-center text-sm text-ink-dim">

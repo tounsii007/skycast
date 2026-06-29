@@ -17,6 +17,7 @@ import {
   type Destination,
 } from "@/lib/travel-data";
 import { comfortScore, destinationId, scoreLabel } from "@/lib/travel";
+import { sliceNearby, fetchNearbyCandidates } from "@/lib/nearby-slice";
 import { fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCity } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
@@ -104,18 +105,13 @@ export function TravelCard() {
   const [nearby, setNearby] = useState<{ key: string; pool: Destination[] } | null>(null);
   useEffect(() => {
     if (tab !== "nearby" || nearby?.key === nearbyKey) return;
-    let cancelled = false;
-    import("@/lib/nearby")
-      .then(({ nearbyPlaces }) => {
-        if (cancelled) return;
-        setNearby({ key: nearbyKey, pool: nearbyPlaces(place.latitude, place.longitude, { radiusKm: NEARBY_RADIUS_KM, max: 40 }) });
-      })
-      .catch(() => {
-        if (!cancelled) setNearby({ key: nearbyKey, pool: [] });
+    const ctrl = new AbortController();
+    fetchNearbyCandidates(place.latitude, place.longitude, ctrl.signal)
+      .then((cands) => setNearby({ key: nearbyKey, pool: sliceNearby(cands, NEARBY_RADIUS_KM, { max: 40 }) }))
+      .catch((e) => {
+        if ((e as { name?: string })?.name !== "AbortError") setNearby({ key: nearbyKey, pool: [] });
       });
-    return () => {
-      cancelled = true;
-    };
+    return () => ctrl.abort();
   }, [tab, nearbyKey, nearby?.key, place.latitude, place.longitude]);
 
   const nearbyPending = tab === "nearby" && nearby?.key !== nearbyKey;

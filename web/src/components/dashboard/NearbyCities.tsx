@@ -2,10 +2,10 @@
 
 // "Cities nearby" strip at the very bottom of the dashboard — mirrors the SEO city
 // page's nearby section, but switches the LIVE location on click (setPlace) instead of
-// linking out. The world-cities index is heavy (~50MB), so lib/nearby is DYNAMIC-
-// imported (lazily, after the page opens) only here + in TravelCard — never statically
-// into the main bundle. Names localize to the app language; districts are included
-// (same as the SEO list: Shinjuku, Nakano, … around Tokyo).
+// linking out. The worldwide proximity scan runs SERVER-SIDE (/api/travel/nearby) so
+// the multi-MB world-cities dataset never enters the client bundle; we fetch the
+// candidate list (fetchNearbyCandidates) and slice it client-side (sliceNearby). Names
+// localize to the app language; districts are included (Shinjuku, Nakano, … near Tokyo).
 //
 // Each chip carries its LIVE temperature (one batched /api/briefs round-trip via
 // useDestinationBriefs, cached by coordinate). Two cleanups requested by users:
@@ -22,6 +22,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { localizedCity, canonicalCityName } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
+import { sliceNearby, fetchNearbyCandidates } from "@/lib/nearby-slice";
 import type { Destination } from "@/lib/travel-data";
 import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -52,18 +53,13 @@ export function NearbyCities() {
 
   useEffect(() => {
     if (data?.key === key) return;
-    let cancelled = false;
-    import("@/lib/nearby")
-      .then(({ nearbyPlaces }) => {
-        if (cancelled) return;
-        setData({ key, pool: nearbyPlaces(place.latitude, place.longitude, { radiusKm: RADIUS_KM, max: MAX }) });
-      })
-      .catch(() => {
-        if (!cancelled) setData({ key, pool: [] });
+    const ctrl = new AbortController();
+    fetchNearbyCandidates(place.latitude, place.longitude, ctrl.signal)
+      .then((cands) => setData({ key, pool: sliceNearby(cands, RADIUS_KM, { max: MAX }) }))
+      .catch((e) => {
+        if ((e as { name?: string })?.name !== "AbortError") setData({ key, pool: [] });
       });
-    return () => {
-      cancelled = true;
-    };
+    return () => ctrl.abort();
   }, [key, place.latitude, place.longitude, data?.key]);
 
   const rawPool = data?.key === key ? data.pool : [];

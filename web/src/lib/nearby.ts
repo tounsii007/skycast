@@ -1,11 +1,15 @@
+import "server-only";
 import { CITIES, HISTORIC, LAKE, MOUNTAINS, TOWNS, type Destination } from "./travel-data";
 import { distanceKm } from "./travel";
 import { WORLD_CITIES } from "./world-cities";
+import { isDistrict, sliceNearby, type NearbyCandidate } from "./nearby-slice";
 
-// NOTE ON BUNDLING: this module pulls in WORLD_CITIES (~19k entries). It is
-// imported ONLY by the Travel explorer (/travel route), never by travel-data /
-// travel (which the dashboard shares), so the large dataset stays code-split to
-// the one route that needs worldwide proximity.
+// SERVER-ONLY: this module pulls in WORLD_CITIES (the multi-MB worldwide dataset),
+// so it must NEVER enter a client bundle. The Travel explorer (a "use client"
+// component) reaches the worldwide proximity scan through /api/travel/nearby and
+// slices the result with lib/nearby-slice (which carries no dataset). The cheap
+// slice helpers are re-exported here so server callers + tests keep one import.
+export { isDistrict, sliceNearby, type NearbyCandidate };
 
 // 2-letter country code → English name, cached. The travel card localises the
 // country from the code at render time (localizedCountry), so this only seeds a
@@ -34,14 +38,22 @@ const codeToCountry = (() => {
   };
 })();
 
-// Every GeoNames city (population ≥ 30k) as a travel Destination — the worldwide
-// backbone for the "Nearby" tab so a user ANYWHERE sees the real towns around
-// them, not only the Euro-centric curated lists. Israel (IL) is excluded to
+// Population floor for the "Nearby" worldwide pool. world-cities.ts now carries the
+// FULL per-country settlement depth (every hamlet, incl. pop 0) for the deep
+// countries — great for the SEO place set + map DB, but flooding "Nearby" with
+// thousands of sub-km hamlets would bury the real towns AND overrun the KEEP cap so
+// the 50–200 km rings collapse to the first few km. So Nearby keeps the original
+// "real town" pool (pop ≥ 30k); the long tail is reachable via the map + city pages.
+const NEARBY_MIN_POP = 30000;
+
+// Every GeoNames city (population ≥ NEARBY_MIN_POP) as a travel Destination — the
+// worldwide backbone for the "Nearby" tab so a user ANYWHERE sees the real towns
+// around them, not only the Euro-centric curated lists. Israel (IL) is excluded to
 // match the rest of the travel catalogue (see travel-data.test.ts); Palestinian
 // (PS) cities are intentionally kept — they are real Arab-world places and the
 // only documented exclusion is IL.
 const WORLD_DESTINATIONS: Destination[] = WORLD_CITIES
-  .filter((c) => c.countryCode !== "IL")
+  .filter((c) => c.countryCode !== "IL" && c.pop >= NEARBY_MIN_POP)
   .map((c) => ({
     name: c.name,
     country: codeToCountry(c.countryCode),
@@ -63,25 +75,7 @@ const NEARBY_POOL: Destination[] = [
 ];
 
 const SELF_KM = 1.5; // anything closer than this IS the query location → dropped
-const RELAX_COUNT = 6; // when nothing is in-radius, surface this many nearest
 const KEEP = 240; // candidates retained per location (≫ any display cap)
-
-// A city SUB-unit ("Stadtkreis"/arrondissement/borough) rather than a standalone
-// city — GeoNames lists these as separate entries (e.g. "Paris 19 Buttes-Chaumont",
-// "Marseille 13e Arrondissement", "Wien 01"). We keep them, but rank them AFTER
-// real cities so a user near Paris sees Versailles/Reims first and the city's own
-// districts only as fill / fallback. Heuristic: a standalone 1–2 digit number in
-// the name, or an explicit district word.
-const DISTRICT_RE =
-  /(?:^|[\s,-])\d{1,2}(?:e|er|ère|ème|º|st|nd|rd|th)?(?:[\s,.-]|$)|arrondissement|\bbezirk\b|\bdistrict\b|\bborough\b|\bdistrito\b|\bdzielnica\b/i;
-export function isDistrict(name: string): boolean {
-  return DISTRICT_RE.test(name);
-}
-
-export interface NearbyCandidate {
-  dest: Destination;
-  km: number;
-}
 
 /**
  * The nearest real places to a coordinate, distance-sorted and de-duplicated —
@@ -121,39 +115,6 @@ export function nearbyCandidates(lat: number, lon: number, keep = KEEP): NearbyC
     if (out.length >= keep) break;
   }
   return out;
-}
-
-/**
- * Distance-RING slice of a candidate list — the CHEAP pass (no distance maths,
- * just a filter). The selected step is the ring `(minKm, radiusKm]`, where
- * `minKm` is the PREVIOUS step (0 for the smallest), so each distance chip
- * reveals DIFFERENT cities at that range instead of repeating the nearest set
- * every time the radius grows (50→0–50 km, 100→50–100 km, …). Works for any
- * location worldwide.
- *
- * Fallbacks keep the tab honest and never blank: if the ring is empty
- * (sparse/remote) it widens to everything within `radiusKm`, then — only if that
- * too is empty — to the nearest {@link RELAX_COUNT} places. A city beyond the
- * radius is never labelled as "within" it. Capped at `max`.
- *
- * `minKm` defaults to 0, so a bare `sliceNearby(cands, r)` is the legacy
- * "within r km" behaviour.
- */
-export function sliceNearby(
-  candidates: NearbyCandidate[],
-  radiusKm: number,
-  opts: { minKm?: number; max?: number } = {},
-): Destination[] {
-  const { minKm = 0, max = 24 } = opts;
-  const inRing = candidates.filter((c) => c.km > minKm && c.km <= radiusKm);
-  const within = inRing.length > 0 ? inRing : candidates.filter((c) => c.km <= radiusKm);
-  const base = within.length > 0 ? within : candidates.slice(0, RELAX_COUNT);
-  // Cities first, then city sub-units ("umkreise"). Within each group the distance
-  // order is preserved, so real cities lead and the query city's own districts
-  // fill in afterwards (or stand in entirely when no full city is in range).
-  const cities = base.filter((c) => !isDistrict(c.dest.name));
-  const districts = base.filter((c) => isDistrict(c.dest.name));
-  return [...cities, ...districts].slice(0, max).map((c) => c.dest);
 }
 
 /**
