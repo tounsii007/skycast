@@ -22,6 +22,7 @@ import {
 import { fetchMetNoForecast } from "../_metno";
 import { FORECAST_CURRENT_VARS, FORECAST_HOURLY_VARS, FORECAST_DAILY_VARS } from "@/lib/open-meteo-fields";
 import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
+import { applyNowcastToBody } from "@/lib/nowcast-blend";
 
 // Live weather → 15 min (see CACHE.WEATHER). met.no fallback responses below reuse it.
 const CACHE_CONTROL = CACHE.WEATHER;
@@ -90,6 +91,7 @@ export async function GET(req: Request): Promise<Response> {
   const upstream =
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
     `&current=${FORECAST_CURRENT_VARS}&hourly=${FORECAST_HOURLY_VARS}&daily=${FORECAST_DAILY_VARS}` +
+    `&minutely_15=precipitation` + // radar nowcast for the near-term blend (stripped below)
     `&models=${FORECAST_MODELS}` +
     `&timezone=auto&forecast_days=15`;
 
@@ -104,11 +106,16 @@ export async function GET(req: Request): Promise<Response> {
   // --- primary: Open-Meteo (unchanged success path) ---
   const om = await fetchOpenMeteo(upstream, upstreamSignal, req.signal);
   if (om.kind === "ok") {
-    // Collapse the per-model keys into blended base keys so the client mapper is
-    // unchanged. Defensive: on any parse hiccup, fall back to the raw body.
+    // Collapse the per-model keys into blended base keys, then blend the radar
+    // nowcast (minutely_15) into the near-term hourly precip and STRIP minutely_15
+    // (consumed server-side — the client response stays lean + same-shape). Defensive:
+    // on any parse hiccup, fall back to the raw body.
     let body = om.body;
     try {
-      body = JSON.stringify(blendForecastBody(JSON.parse(om.body)));
+      const parsed = blendForecastBody(JSON.parse(om.body)) as Record<string, unknown>;
+      applyNowcastToBody(parsed);
+      delete parsed.minutely_15;
+      body = JSON.stringify(parsed);
     } catch {
       /* keep raw body */
     }

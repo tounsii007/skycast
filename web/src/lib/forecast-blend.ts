@@ -134,7 +134,7 @@ function collapseBlock(block: Record<string, unknown>, spreadFor?: string): void
 export function blendForecastBody(body: unknown): unknown {
   if (!body || typeof body !== "object") return body;
   const b = body as Record<string, unknown>;
-  for (const blk of ["current", "hourly", "daily"]) {
+  for (const blk of ["current", "hourly", "daily", "minutely_15"]) {
     const block = b[blk];
     if (block && typeof block === "object" && !Array.isArray(block)) {
       // Surface the current-temperature model spread → forecast confidence.

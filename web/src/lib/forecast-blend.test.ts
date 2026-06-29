@@ -85,6 +85,17 @@ describe("blendForecastBody", () => {
     expect(body.current.temperature_2m_spread).toBe(4); // 14 − 10
   });
 
+  it("collapses minutely_15 per-model precip (for the nowcast blend)", () => {
+    const body = blendForecastBody({
+      minutely_15: {
+        time: ["t0", "t1"],
+        precipitation_ecmwf_ifs025: [2, 4],
+        precipitation_icon_seamless: [4, 6],
+      },
+    }) as { minutely_15: Record<string, unknown> };
+    expect(body.minutely_15.precipitation).toEqual([3, 5]);
+  });
+
   it("passes a single-model body through unchanged (no per-model keys)", () => {
     const input = { current: { temperature_2m: 9, time: "t" }, hourly: { temperature_2m: [9, 8] } };
     const body = blendForecastBody(structuredClone(input));
