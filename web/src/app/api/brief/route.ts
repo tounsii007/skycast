@@ -21,6 +21,7 @@ import {
 } from "../_upstream";
 import { fetchMetNoForecast } from "../_metno";
 import { BRIEF_CURRENT_VARS, BRIEF_DAILY_VARS } from "@/lib/open-meteo-fields";
+import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
 
 // Live weather → 15 min (see CACHE.WEATHER). met.no fallback responses below reuse it.
 const CACHE_CONTROL = CACHE.WEATHER;
@@ -74,17 +75,26 @@ export async function GET(req: Request): Promise<Response> {
   const upstream =
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
     `&current=${BRIEF_CURRENT_VARS}&daily=${BRIEF_DAILY_VARS}` +
+    `&models=${FORECAST_MODELS}` + // single-location brief → multi-model blend (cheap)
     `&timezone=auto&forecast_days=1`;
 
   // --- primary: Open-Meteo (unchanged success path) ---
   const om = await fetchOpenMeteo(upstream, req.signal);
   if (om.kind === "ok") {
-    return new Response(om.body, {
+    // Collapse per-model keys → blended base keys (transparent to mapBrief).
+    let body = om.body;
+    try {
+      body = JSON.stringify(blendForecastBody(JSON.parse(om.body)));
+    } catch {
+      /* keep raw body */
+    }
+    return new Response(body, {
       status: 200,
       headers: {
-        "content-type": om.contentType,
+        "content-type": "application/json",
         "cache-control": CACHE_CONTROL,
         "x-forecast-source": "open-meteo",
+        "x-forecast-blend": "multi-model",
       },
     });
   }
