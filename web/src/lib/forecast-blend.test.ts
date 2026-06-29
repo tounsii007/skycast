@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+import { blendForecastBody, FORECAST_MODELS } from "./forecast-blend";
+
+// Server-side multi-model blend: collapses per-model suffixed keys into base keys
+// (mean for continuous, consensus for codes, first for deterministic), transparently
+// so downstream mappers see normal base keys.
+
+describe("blendForecastBody", () => {
+  it("collapses per-model current scalars to their mean", () => {
+    const body = blendForecastBody({
+      current: {
+        time: "2026-06-29T09:00",
+        temperature_2m_best_match: 10,
+        temperature_2m_ecmwf_ifs025: 12,
+        temperature_2m_icon_seamless: 14,
+      },
+    }) as { current: Record<string, unknown> };
+    expect(body.current.temperature_2m).toBe(12);
+    expect(body.current.time).toBe("2026-06-29T09:00"); // shared key untouched
+    expect(body.current.temperature_2m_best_match).toBeUndefined(); // suffixed keys removed
+  });
+
+  it("blends hourly arrays element-wise", () => {
+    const body = blendForecastBody({
+      hourly: {
+        time: ["t0", "t1"],
+        temperature_2m_ecmwf_ifs025: [10, 20],
+        temperature_2m_icon_seamless: [12, 22],
+      },
+    }) as { hourly: Record<string, unknown> };
+    expect(body.hourly.temperature_2m).toEqual([11, 21]);
+    expect(body.hourly.time).toEqual(["t0", "t1"]);
+  });
+
+  it("takes the CONSENSUS (mode) for weather_code, not the average", () => {
+    const body = blendForecastBody({
+      hourly: {
+        weather_code_best_match: [3, 95],
+        weather_code_ecmwf_ifs025: [3, 80],
+        weather_code_icon_seamless: [45, 95],
+      },
+    }) as { hourly: Record<string, unknown> };
+    expect(body.hourly.weather_code).toEqual([3, 95]); // modal per hour
+  });
+
+  it("takes the first model for deterministic fields (is_day/sunrise/sunset)", () => {
+    const body = blendForecastBody({
+      daily: {
+        sunrise_best_match: ["06:00"],
+        sunrise_ecmwf_ifs025: ["06:01"],
+        is_day_best_match: [1],
+        is_day_ecmwf_ifs025: [0],
+      },
+    }) as { daily: Record<string, unknown> };
+    expect(body.daily.sunrise).toEqual(["06:00"]);
+    expect(body.daily.is_day).toEqual([1]);
+  });
+
+  it("ignores a model that reported null in the mean", () => {
+    const body = blendForecastBody({
+      current: { wind_speed_10m_best_match: 10, wind_speed_10m_ecmwf_ifs025: null, wind_speed_10m_icon_seamless: 14 },
+    }) as { current: Record<string, unknown> };
+    expect(body.current.wind_speed_10m).toBe(12);
+  });
+
+  it("passes a single-model body through unchanged (no per-model keys)", () => {
+    const input = { current: { temperature_2m: 9, time: "t" }, hourly: { temperature_2m: [9, 8] } };
+    const body = blendForecastBody(structuredClone(input));
+    expect(body).toEqual(input);
+  });
+
+  it("never throws on odd shapes", () => {
+    expect(() => blendForecastBody(null)).not.toThrow();
+    expect(() => blendForecastBody({ current: 5, hourly: [] })).not.toThrow();
+    expect(blendForecastBody("x")).toBe("x");
+  });
+
+  it("exposes the model list used by the route", () => {
+    expect(FORECAST_MODELS).toContain("ecmwf_ifs025");
+    expect(FORECAST_MODELS.split(",").length).toBe(5);
+  });
+});
