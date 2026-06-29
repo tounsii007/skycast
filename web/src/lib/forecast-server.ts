@@ -15,6 +15,7 @@ import {
   HISTORY_DAILY_VARS,
 } from "@/lib/open-meteo-fields";
 import { mapRawForecast, mapRawAir, mapBrief, type RawForecast, type RawAir, type CurrentBrief } from "@/lib/open-meteo";
+import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
 import { mapHistory, type History, type RawHistory } from "@/lib/history";
 import type { Forecast, AirQuality, GeoPlace } from "@/lib/types";
 
@@ -25,11 +26,13 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
   const url = applyOpenMeteoKey(
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
       `&current=${FORECAST_CURRENT_VARS}&hourly=${FORECAST_HOURLY_VARS}&daily=${FORECAST_DAILY_VARS}` +
+      `&models=${FORECAST_MODELS}` + // multi-model blend (collapsed below) — also for SEO pages
       `&timezone=auto&forecast_days=15`,
   );
   try {
     const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
-    if (res.ok) return mapRawForecast((await res.json()) as RawForecast);
+    // Collapse per-model keys → blended base keys before the (unchanged) mapper.
+    if (res.ok) return mapRawForecast(blendForecastBody(await res.json()) as RawForecast);
   } catch {
     /* network error → MET Norway below */
   }
