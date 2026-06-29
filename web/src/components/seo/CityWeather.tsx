@@ -109,12 +109,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
   const c = fc.current;
 
-  // ── Nearby DIVERGENCE selection ──────────────────────────────────────────────
-  // Show nearby towns whose weather actually DIFFERS from this page's city: drop any
-  // candidate whose ROUNDED temp equals the page city's (so we never render a "same
-  // 33°" example), rank the rest by divergence (temp gap first, different condition
-  // family as a tiebreaker), keep the closest NEAR_SHOW. Falls back to a different
-  // condition, then to the nearest candidates, so the section never empties.
+  // ── Nearby DIVERGENCE ranking ────────────────────────────────────────────────
+  // PREFER nearby towns whose weather differs from this page's city (so the list
+  // doesn't read as a wall of identical "38°" clones) — but never collapse the
+  // section to one or two entries. We rank EVERY candidate by divergence (temp gap
+  // first, a different condition family as a tiebreaker) and keep the top NEAR_SHOW;
+  // same-temp neighbours still fill the remaining slots (stable sort keeps them in
+  // nearest-first order). This guarantees a full nearby ranking + chip set for every
+  // city, including hot spells where most neighbours share the page city's temp.
   const pageTempR = round(c.temperature);
   const pageKind = weatherInfo(c.weatherCode).kind;
   const nearScored = nearCandidates
@@ -126,13 +128,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       dTemp: Math.abs(round(x.b.temperature) - pageTempR),
       dKind: weatherInfo(x.b.weatherCode).kind !== pageKind ? 1 : 0,
     }));
-  let nearPicked = nearScored.filter((x) => x.dTemp > 0);
-  if (!nearPicked.length) {
-    const byCond = nearScored.filter((x) => x.dKind > 0);
-    nearPicked = byCond.length ? byCond : nearScored;
-  }
-  nearPicked.sort((a, b) => b.dTemp - a.dTemp || b.dKind - a.dKind);
-  const nearSel = nearPicked.slice(0, NEAR_SHOW);
+  nearScored.sort((a, b) => b.dTemp - a.dTemp || b.dKind - a.dKind);
+  const nearSel = nearScored.slice(0, NEAR_SHOW);
   // Two index-aligned arrays the chips + BestWeatherRanking consume in lockstep.
   const near = nearSel.map((x) => x.n);
   const bwNearBriefs = nearSel.map((x) => x.b);
