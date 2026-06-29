@@ -163,23 +163,29 @@ class OpenMeteoApi {
       'longitude': lon,
       'current': 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m,cloud_cover',
       'daily': 'uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min',
+      'models': _modelsParam, // single-location brief → multi-model blend (graceful fallback)
       'timezone': 'auto',
       'forecast_days': 1,
     }, cancel: cancel);
     final c = data['current'] as Map<String, dynamic>;
     final dy = data['daily'] as Map<String, dynamic>;
+    double d0(String name) {
+      final s = blendSeries(dy, name, _models);
+      return s.isNotEmpty ? s[0] : 0;
+    }
+
     return CurrentBrief(
-      temperature: _d(c['temperature_2m']),
-      apparentTemperature: _d(c['apparent_temperature']),
-      weatherCode: _i(c['weather_code']),
-      isDay: _i(c['is_day']) == 1,
-      windSpeed: _d(c['wind_speed_10m']),
-      humidity: _i(c['relative_humidity_2m']),
-      uvIndexMax: _d((dy['uv_index_max'] as List)[0]),
-      precipProbMax: _i((dy['precipitation_probability_max'] as List)[0]),
-      tempMax: _d((dy['temperature_2m_max'] as List)[0]),
-      tempMin: _d((dy['temperature_2m_min'] as List)[0]),
-      cloudCover: _i(c['cloud_cover']),
+      temperature: blendScalar(c, 'temperature_2m', _models),
+      apparentTemperature: blendScalar(c, 'apparent_temperature', _models),
+      weatherCode: blendCodeScalar(c, 'weather_code', _models),
+      isDay: _i(firstOf(c, 'is_day', _models)) == 1,
+      windSpeed: blendScalar(c, 'wind_speed_10m', _models),
+      humidity: blendScalar(c, 'relative_humidity_2m', _models).round(),
+      uvIndexMax: d0('uv_index_max'),
+      precipProbMax: d0('precipitation_probability_max').round(),
+      tempMax: d0('temperature_2m_max'),
+      tempMin: d0('temperature_2m_min'),
+      cloudCover: blendScalar(c, 'cloud_cover', _models).round(),
     );
   }
 
