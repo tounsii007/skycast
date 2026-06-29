@@ -1,0 +1,71 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { resolveCapFeed } from "./capFeed";
+import { __clearWarnCache } from "./http";
+import type { WarnCtx } from "./types";
+
+// Shared CAP-feed resolver (MetService / WMO): index → linked CAP XML → point-in-polygon,
+// with a name fallback when an alert carries no geometry.
+
+const okText = (t: string) => new Response(t, { status: 200, headers: { "content-type": "application/xml" } });
+const future = new Date(Date.now() + 3 * 3600_000).toISOString();
+const past = new Date(Date.now() - 3600_000).toISOString();
+const ctx = (over: Partial<WarnCtx> = {}): WarnCtx =>
+  ({ country: "NZ", name: "Wellington", admin1: "", lat: 47.5, lon: 11.5, ...over });
+
+// A CAP alert over the square (47..48 lat, 11..12 lon).
+const square = "47,11 47,12 48,12 48,11 47,11";
+const capAlert = (o: { id: string; expires?: string; polygon?: string; areaDesc?: string; event?: string }) =>
+  `<alert><identifier>${o.id}</identifier><info><language>en</language>` +
+  `<event>${o.event ?? "Severe Thunderstorm"}</event><severity>Severe</severity>` +
+  `<expires>${o.expires ?? future}</expires><headline>${o.event ?? "Severe Thunderstorm"} Warning</headline>` +
+  `<area><areaDesc>${o.areaDesc ?? "Test Region"}</areaDesc>` +
+  (o.polygon ? `<polygon>${o.polygon}</polygon>` : "") +
+  `</area></info></alert>`;
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  __clearWarnCache();
+});
+
+describe("resolveCapFeed", () => {
+  it("matches an INLINE CAP alert whose polygon contains the point", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => okText(`<feed>${capAlert({ id: "a1", polygon: square })}</feed>`)));
+    const out = await resolveCapFeed("https://x/feed", ctx(), { source: "MetService" });
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ id: "a1", source: "MetService", kind: "thunderstorm" });
+  });
+
+  it("dereferences a LINKED CAP document and point-matches it", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (i: string | URL | Request) => {
+      const u = String(i);
+      if (u.endsWith(".xml") && u.includes("alert1")) return okText(capAlert({ id: "L1", polygon: square }));
+      return okText(`<feed><entry><link href="https://x/alert1.xml"/></entry></feed>`);
+    }));
+    const out = await resolveCapFeed("https://x/feed.atom", ctx(), { source: "WMO" });
+    expect(out).toHaveLength(1);
+    expect(out[0].id).toBe("L1");
+  });
+
+  it("excludes an alert whose polygon does NOT contain the point", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => okText(`<feed>${capAlert({ id: "a1", polygon: square })}</feed>`)));
+    const out = await resolveCapFeed("https://x/feed", ctx({ lat: 10, lon: 10 }), { source: "MetService" });
+    expect(out).toEqual([]);
+  });
+
+  it("excludes an expired alert", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => okText(`<feed>${capAlert({ id: "a1", polygon: square, expires: past })}</feed>`)));
+    expect(await resolveCapFeed("https://x/feed", ctx(), { source: "MetService" })).toEqual([]);
+  });
+
+  it("falls back to name match when an alert has no geometry", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => okText(`<feed>${capAlert({ id: "a1", areaDesc: "Wellington Region" })}</feed>`)));
+    const out = await resolveCapFeed("https://x/feed", ctx(), { source: "MetService" });
+    expect(out).toHaveLength(1);
+    expect(out[0].id).toBe("a1");
+  });
+
+  it("does NOT name-match an unrelated area with no geometry", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => okText(`<feed>${capAlert({ id: "a1", areaDesc: "Auckland" })}</feed>`)));
+    expect(await resolveCapFeed("https://x/feed", ctx(), { source: "MetService" })).toEqual([]);
+  });
+});
