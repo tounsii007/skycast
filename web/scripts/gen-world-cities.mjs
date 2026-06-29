@@ -36,6 +36,7 @@ const MIN_POP = 30000;
 // to grow their large/medium/small-town coverage.
 const DEEP = {
   AU: 0,
+  CA: 0,
 };
 
 // Real settlements only — feature_class "P" with a populated-place code. Drops
