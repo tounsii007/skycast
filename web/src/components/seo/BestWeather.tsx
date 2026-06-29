@@ -18,6 +18,7 @@ import { BCP47 } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 
 const N = 24;
@@ -193,6 +194,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
       {/* Pre-footer ad — after the full ranking list. */}
       <AdBanner />
       <AdMobileBanner />
+      <FreshnessNote lang={lang} />
     </div>
   );
 }

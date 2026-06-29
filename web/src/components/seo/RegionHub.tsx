@@ -9,6 +9,7 @@ import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: PageLang }) {
   const country = countryName(region.countryCode);
@@ -56,6 +57,7 @@ export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: Page
           ))}
         </div>
       </section>
+      <FreshnessNote lang={lang} />
     </div>
   );
 }

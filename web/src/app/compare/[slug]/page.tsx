@@ -15,6 +15,7 @@ import { SHOWCASE_PAIRS, isIndexableComparePair } from "@/lib/seo/compare-pairs"
 import { EXTRA } from "@/lib/i18n-extra";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const revalidate = 1800;
 
@@ -172,6 +173,7 @@ export default async function ComparePage({ params }: Props) {
       <SetPagePlace name={a.name} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} />
+      <FreshnessNote lang="en" />
     </>
   );
 }

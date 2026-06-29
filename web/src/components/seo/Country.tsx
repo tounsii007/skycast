@@ -10,6 +10,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { CountryCities } from "@/components/seo/CountryCities";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 
@@ -122,6 +123,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       {/* Pre-footer ad — after the country's city/region/airport lists. */}
       <AdBanner />
       <AdMobileBanner />
+      <FreshnessNote lang={lang} />
     </div>
   );
 }
