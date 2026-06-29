@@ -10,6 +10,7 @@ import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, itemListLd, countryLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const revalidate = 3600;
 
@@ -163,6 +164,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
       {/* Pre-footer ad — after the live extremes ranking. */}
       <AdBanner />
       <AdMobileBanner />
+      <FreshnessNote lang="en" />
     </div>
   );
 }

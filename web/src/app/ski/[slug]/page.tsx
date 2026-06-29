@@ -13,6 +13,7 @@ import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const revalidate = 3600;
 
@@ -131,6 +132,7 @@ export default async function SkiPage({ params }: Props) {
       </section>
       <NearbyCityLink lat={r.lat} lon={r.lon} />
     <FaqList faqs={faqs} />
+      <FreshnessNote lang="en" />
     </div>
   );
 }

@@ -13,6 +13,7 @@ import { countryName, countrySlug } from "@/lib/seo/locations";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const revalidate = 1800;
 
@@ -140,6 +141,7 @@ export default async function BeachPage({ params }: Props) {
       </section>
       <NearbyCityLink lat={r.lat} lon={r.lon} />
     <FaqList faqs={faqs} />
+      <FreshnessNote lang="en" />
     </div>
   );
 }

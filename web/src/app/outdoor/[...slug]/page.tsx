@@ -13,6 +13,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const revalidate = 1800;
 
@@ -153,6 +154,7 @@ export default async function OutdoorPage({ params }: Props) {
       <AdBanner />
       {/* second mobile ad — content-heavy page shows 2 on small/medium */}
       <AdMobileBanner />
+      <FreshnessNote lang="en" />
     </div>
   );
 }

@@ -22,6 +22,20 @@ export function siteIdentityLd(): object[] {
       name: SITE_NAME,
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/pwa-icon.svg` },
+      // Entity description + topical authority signals (knowsAbout) — help Google build
+      // the brand's knowledge entity and understand the site's subject expertise (E-E-A-T).
+      description:
+        "Weathervio is a fast, ad-light, multilingual weather platform — live forecasts, radar, air quality, pollen, climate records and side-by-side city comparisons for over a million places worldwide, in 30 languages. Data from Open-Meteo and MET Norway.",
+      slogan: "Modern weather intelligence for every place on Earth",
+      knowsAbout: [
+        "Weather forecasting",
+        "Meteorology",
+        "Climate data",
+        "Air quality",
+        "Pollen forecast",
+        "Severe weather",
+        "Weather radar",
+      ],
     },
     {
       "@context": "https://schema.org",

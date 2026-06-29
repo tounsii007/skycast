@@ -13,6 +13,7 @@ import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/json
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const revalidate = 3600;
 
@@ -150,6 +151,7 @@ export default async function HistoryPage({ params }: Props) {
       <AdBanner />
       {/* second mobile ad — content-heavy page shows 2 on small/medium */}
       <AdMobileBanner />
+      <FreshnessNote lang="en" />
     </div>
   );
 }

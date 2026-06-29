@@ -12,6 +12,7 @@ import { EXTRA } from "@/lib/i18n-extra";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { EventView, type ClimMonth, type EventLive } from "@/components/seo/EventView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const revalidate = 1800;
 
@@ -144,6 +145,7 @@ export default async function EventWeatherPage({ params }: Props) {
       >
         <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} countryCode={e.countryCode} />
       </EventView>
+      <FreshnessNote lang="en" />
     </>
   );
 }

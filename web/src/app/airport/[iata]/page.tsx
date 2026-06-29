@@ -12,6 +12,7 @@ import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { airportLd, airportBreadcrumbLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const revalidate = 1800;
 
@@ -206,6 +207,7 @@ export default async function AirportWeatherPage({ params }: Props) {
           ))}
         </div>
       </section>
+      <FreshnessNote lang="en" />
     </div>
   );
 }
