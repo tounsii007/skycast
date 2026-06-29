@@ -7,6 +7,7 @@
 // SECURITY-relevant: it must degrade to an empty list, never throw, on any failure.
 import { anySignal, UPSTREAM_TIMEOUT_MS } from "../_upstream";
 import { resolveWarnings } from "@/lib/warnings/dispatch";
+import { localizeWarning } from "@/lib/warn-i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,11 @@ export async function GET(req: Request) {
   const country = (url.searchParams.get("country") || "").toUpperCase();
   const name = url.searchParams.get("name") || "";
   const admin1 = url.searchParams.get("admin1") || "";
+  // Optional: localize each warning's title/detail server-side (kind+severity →
+  // "<kind> · <level>") so non-browser clients (the mobile app) get localized text
+  // without re-implementing the warn-i18n table. Browser callers omit `lang` and
+  // localize client-side as before, so this is purely additive.
+  const lang = url.searchParams.get("lang") || "";
   try {
     const warnings = await resolveWarnings({
       lat,
@@ -33,7 +39,8 @@ export async function GET(req: Request) {
       admin1,
       signal: upstreamSignal(req.signal),
     });
-    return Response.json({ warnings });
+    const out = lang ? warnings.map((w) => ({ ...w, ...localizeWarning(w, lang) })) : warnings;
+    return Response.json({ warnings: out });
   } catch {
     return Response.json({ warnings: [] });
   }

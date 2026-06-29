@@ -1,7 +1,10 @@
 import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/providers/app_providers.dart';
+import '../../../../core/l10n/locale_provider.dart';
 import '../../../../core/utils/units.dart';
+import '../../../severe/domain/official_warning.dart';
 import '../../data/geolocation.dart';
 import '../../domain/entities/weather_entities.dart';
 
@@ -218,6 +221,18 @@ final forecastProvider = FutureProvider<Forecast>((ref) async {
     }
     rethrow;
   }
+});
+
+/// Official government severe-weather warnings for the selected place, localized
+/// into the active app language (server-side). Best-effort: yields [] on any
+/// failure, so the severe screen / notifications fall back to derived estimates.
+/// Watches only the coordinates + language, so a language-only re-localization of
+/// the place text doesn't refetch.
+final officialWarningsProvider = FutureProvider<List<OfficialWarning>>((ref) async {
+  final place = ref.watch(selectedPlaceProvider);
+  final lang = ref.watch(localeProvider)?.languageCode ??
+      PlatformDispatcher.instance.locale.languageCode;
+  return ref.read(warningsApiProvider).fetch(place, lang);
 });
 
 final airQualityProvider = FutureProvider<AirQuality>((ref) async {

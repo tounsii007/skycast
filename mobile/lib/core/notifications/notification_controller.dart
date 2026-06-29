@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/severe/domain/alerts.dart';
+import '../../features/severe/domain/official_warning.dart';
 import '../../features/weather/domain/entities/weather_entities.dart';
 import '../../features/weather/presentation/providers/weather_providers.dart';
 import '../l10n/app_localizations.dart';
@@ -94,6 +95,14 @@ class _NotificationControllerState extends ConsumerState<NotificationController>
       if (next.asData?.value == null) return;
       final f = ref.read(forecastProvider).asData?.value;
       if (f != null) _onData(f);
+    });
+    // Push OFFICIAL warnings as soon as they arrive — these are real government
+    // warnings (deduped inside the service), separate from the derived estimates.
+    ref.listen<AsyncValue<List<OfficialWarning>>>(officialWarningsProvider, (prev, next) {
+      final warnings = next.asData?.value;
+      if (warnings == null || warnings.isEmpty) return;
+      final place = ref.read(selectedPlaceProvider);
+      ref.read(notificationServiceProvider).syncWarnings(warnings, placeName: place.name);
     });
 
     return widget.child;

@@ -102,6 +102,19 @@ describe("GET /api/warnings — country routing", () => {
     expect(s.urls.some((u) => u.includes("severeweather.wmo.int/json/sources.json"))).toBe(true);
   });
 
+  it("localizes title/detail server-side when lang is given (kind+severity)", async () => {
+    routeStub([[/maps\.dwd\.de/, () => okJson({ features: [{ properties: {
+      IDENTIFIER: "d1", EVENT: "STARKES GEWITTER", EC_GROUP: "THUNDERSTORM", SEVERITY: "Severe",
+      HEADLINE: "Amtliche UNWETTERWARNUNG", AREADESC: "Kreis X", EXPIRES: new Date(Date.now() + 3.6e6).toISOString(),
+    } }] })]]);
+    const res = await GET(req({ country: "DE", lat: "50.8", lon: "8.77", name: "Marburg", lang: "de" }));
+    const { warnings } = (await res.json()) as { warnings: Array<Record<string, string>> };
+    expect(warnings).toHaveLength(1);
+    // thunderstorm + warning(red) → German "Gewitter · Rot"; detail = the area.
+    expect(warnings[0].title).toBe("Gewitter · Rot");
+    expect(warnings[0].detail).toBe("Kreis X");
+  });
+
   it("does not call NWS when US coords are missing/non-finite", async () => {
     const f = vi.fn();
     vi.stubGlobal("fetch", f);

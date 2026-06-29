@@ -74,6 +74,7 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
 
 const Map<String, Map<String, String>> _strings = {
   'fa': {
+    'sec.officialWarnings': 'هشدارهای رسمی',
     'pollen.season': 'فصل معمول',
     'sort.population': 'جمعیت', 'sort.name': 'نام',
     'title.countries': 'کشورها', 'sub.countries': 'آب‌وهوا بر اساس کشور', 'countries.search': 'جستجوی کشورها', 'countries.cities': 'شهر', 'cont.all': 'همه', 'cont.africa': 'آفریقا', 'cont.asia': 'آسیا', 'cont.europe': 'اروپا', 'cont.northAmerica': 'آمریکای شمالی', 'cont.southAmerica': 'آمریکای جنوبی', 'cont.oceania': 'اقیانوسیه',
@@ -204,6 +205,7 @@ const Map<String, Map<String, String>> _strings = {
   },
 
   'en': {
+    'sec.officialWarnings': 'Official warnings',
     'pollen.season': 'Typical season',
     'sort.population': 'Population', 'sort.name': 'Name',
     'pollen.forecast': 'Pollen outlook',
@@ -290,6 +292,7 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Today', 'outlook.tomorrow': 'Tomorrow', 'outlook.country': 'Country', 'outlook.day': 'Day',
   },
   'de': {
+    'sec.officialWarnings': 'Amtliche Warnungen',
     'pollen.season': 'Typische Saison',
     'sort.population': 'Bevölkerung', 'sort.name': 'Name',
     'pollen.forecast': 'Pollen-Vorschau',
@@ -376,6 +379,7 @@ const Map<String, Map<String, String>> _strings = {
     'outlook.today': 'Heute', 'outlook.tomorrow': 'Morgen', 'outlook.country': 'Land', 'outlook.day': 'Tag',
   },
   'fr': {
+    'sec.officialWarnings': 'Alertes officielles',
     'pollen.season': 'Saison typique',
     'sort.population': 'Population', 'sort.name': 'Nom',
     'pollen.forecast': 'Prévisions polliniques',
@@ -463,6 +467,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'IQA US autour de {v}. Air malsain — les personnes sensibles devraient rester à l’intérieur.',
   },
   'es': {
+    'sec.officialWarnings': 'Avisos oficiales',
     'pollen.season': 'Temporada típica',
     'sort.population': 'Población', 'sort.name': 'Nombre',
     'pollen.forecast': 'Pronóstico de polen',
@@ -550,6 +555,7 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'ICA EE. UU. en torno a {v}. El aire es insalubre — los grupos sensibles deben quedarse dentro.',
   },
   'it': {
+    'sec.officialWarnings': 'Allerte ufficiali',
     'pollen.season': 'Stagione tipica',
     'sort.population': 'Popolazione', 'sort.name': 'Nome',
     'pollen.forecast': 'Previsioni pollini',
@@ -622,6 +628,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com\'è la qualità dell\'aria?', 'sug.uv': 'Qual è l\'indice UV?',
   },
   'pt': {
+    'sec.officialWarnings': 'Avisos oficiais',
     'pollen.season': 'Estação típica',
     'sort.population': 'População', 'sort.name': 'Nome',
     'pollen.forecast': 'Previsão de pólen',
@@ -694,6 +701,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Como está a qualidade do ar?', 'sug.uv': 'Qual é o índice UV?',
   },
   'nl': {
+    'sec.officialWarnings': 'Officiële waarschuwingen',
     'pollen.season': 'Typisch seizoen',
     'sort.population': 'Bevolking', 'sort.name': 'Naam',
     'pollen.forecast': 'Pollenverwachting',
@@ -766,6 +774,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hoe is de luchtkwaliteit?', 'sug.uv': 'Wat is de UV-index?',
   },
   'pl': {
+    'sec.officialWarnings': 'Oficjalne ostrzeżenia',
     'pollen.season': 'Typowy sezon',
     'sort.population': 'Populacja', 'sort.name': 'Nazwa',
     'pollen.forecast': 'Prognoza pyłków',
@@ -838,6 +847,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaka jest jakość powietrza?', 'sug.uv': 'Jaki jest indeks UV?',
   },
   'ru': {
+    'sec.officialWarnings': 'Официальные предупреждения',
     'pollen.season': 'Типичный сезон',
     'sort.population': 'Население', 'sort.name': 'Название',
     'pollen.forecast': 'Прогноз пыльцы',
@@ -910,6 +920,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какое качество воздуха?', 'sug.uv': 'Какой УФ-индекс?',
   },
   'uk': {
+    'sec.officialWarnings': 'Офіційні попередження',
     'pollen.season': 'Типовий сезон',
     'sort.population': 'Населення', 'sort.name': 'Назва',
     'pollen.forecast': 'Прогноз пилку',
@@ -982,6 +993,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Яка якість повітря?', 'sug.uv': 'Який УФ-індекс?',
   },
   'ro': {
+    'sec.officialWarnings': 'Avertizări oficiale',
     'pollen.season': 'Sezon tipic',
     'sort.population': 'Populație', 'sort.name': 'Nume',
     'pollen.forecast': 'Prognoza polenului',
@@ -1054,6 +1066,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Cum e calitatea aerului?', 'sug.uv': 'Care e indicele UV?',
   },
   'el': {
+    'sec.officialWarnings': 'Επίσημες προειδοποιήσεις',
     'pollen.season': 'Τυπική εποχή',
     'sort.population': 'Πληθυσμός', 'sort.name': 'Όνομα',
     'pollen.forecast': 'Πρόγνωση γύρης',
@@ -1126,6 +1139,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Πώς είναι η ποιότητα του αέρα;', 'sug.uv': 'Ποιος είναι ο δείκτης UV;',
   },
   'cs': {
+    'sec.officialWarnings': 'Oficiální výstrahy',
     'pollen.season': 'Typická sezóna',
     'sort.population': 'Populace', 'sort.name': 'Název',
     'pollen.forecast': 'Předpověď pylu',
@@ -1198,6 +1212,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaká je kvalita ovzduší?', 'sug.uv': 'Jaký je UV index?',
   },
   'sk': {
+    'sec.officialWarnings': 'Oficiálne výstrahy',
     'pollen.season': 'Typická sezóna',
     'sort.population': 'Populácia', 'sort.name': 'Názov',
     'pollen.forecast': 'Predpoveď peľu',
@@ -1270,6 +1285,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Aká je kvalita ovzdušia?', 'sug.uv': 'Aký je UV index?',
   },
   'hu': {
+    'sec.officialWarnings': 'Hivatalos figyelmeztetések',
     'pollen.season': 'Jellemző szezon',
     'sort.population': 'Népesség', 'sort.name': 'Név',
     'pollen.forecast': 'Pollen-előrejelzés',
@@ -1342,6 +1358,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milyen a levegőminőség?', 'sug.uv': 'Mennyi az UV-index?',
   },
   'sv': {
+    'sec.officialWarnings': 'Officiella varningar',
     'pollen.season': 'Typisk säsong',
     'sort.population': 'Befolkning', 'sort.name': 'Namn',
     'pollen.forecast': 'Pollenprognos',
@@ -1414,6 +1431,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hur är luftkvaliteten?', 'sug.uv': 'Vad är UV-indexet?',
   },
   'da': {
+    'sec.officialWarnings': 'Officielle varsler',
     'pollen.season': 'Typisk sæson',
     'sort.population': 'Befolkning', 'sort.name': 'Navn',
     'pollen.forecast': 'Pollenprognose',
@@ -1486,6 +1504,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hvad er UV-indekset?',
   },
   'fi': {
+    'sec.officialWarnings': 'Viralliset varoitukset',
     'pollen.season': 'Tyypillinen kausi',
     'sort.population': 'Väkiluku', 'sort.name': 'Nimi',
     'pollen.forecast': 'Siitepölyennuste',
@@ -1558,6 +1577,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Millainen ilmanlaatu on?', 'sug.uv': 'Mikä on UV-indeksi?',
   },
   'nb': {
+    'sec.officialWarnings': 'Offisielle varsler',
     'pollen.season': 'Typisk sesong',
     'sort.population': 'Befolkning', 'sort.name': 'Navn',
     'pollen.forecast': 'Pollenvarsel',
@@ -1630,6 +1650,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hva er UV-indeksen?',
   },
   'bg': {
+    'sec.officialWarnings': 'Официални предупреждения',
     'pollen.season': 'Типичен сезон',
     'sort.population': 'Население', 'sort.name': 'Име',
     'pollen.forecast': 'Прогноза за прашец',
@@ -1702,6 +1723,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какво е качеството на въздуха?', 'sug.uv': 'Какъв е UV индексът?',
   },
   'hr': {
+    'sec.officialWarnings': 'Službena upozorenja',
     'pollen.season': 'Tipična sezona',
     'sort.population': 'Stanovništvo', 'sort.name': 'Naziv',
     'pollen.forecast': 'Prognoza peluda',
@@ -1774,6 +1796,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakva je kvaliteta zraka?', 'sug.uv': 'Koliki je UV indeks?',
   },
   'sl': {
+    'sec.officialWarnings': 'Uradna opozorila',
     'pollen.season': 'Tipična sezona',
     'sort.population': 'Prebivalstvo', 'sort.name': 'Ime',
     'pollen.forecast': 'Napoved cvetnega prahu',
@@ -1846,6 +1869,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakšna je kakovost zraka?', 'sug.uv': 'Kakšen je UV indeks?',
   },
   'lt': {
+    'sec.officialWarnings': 'Oficialūs įspėjimai',
     'pollen.season': 'Tipiškas sezonas',
     'sort.population': 'Gyventojai', 'sort.name': 'Pavadinimas',
     'pollen.forecast': 'Žiedadulkių prognozė',
@@ -1918,6 +1942,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kokia oro kokybė?', 'sug.uv': 'Koks UV indeksas?',
   },
   'lv': {
+    'sec.officialWarnings': 'Oficiāli brīdinājumi',
     'pollen.season': 'Tipiska sezona',
     'sort.population': 'Iedzīvotāji', 'sort.name': 'Nosaukums',
     'pollen.forecast': 'Ziedputekšņu prognoze',
@@ -1990,6 +2015,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kāda ir gaisa kvalitāte?', 'sug.uv': 'Kāds ir UV indekss?',
   },
   'et': {
+    'sec.officialWarnings': 'Ametlikud hoiatused',
     'pollen.season': 'Tüüpiline hooaeg',
     'sort.population': 'Rahvaarv', 'sort.name': 'Nimi',
     'pollen.forecast': 'Õietolmu prognoos',
@@ -2062,6 +2088,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milline on õhukvaliteet?', 'sug.uv': 'Mis on UV-indeks?',
   },
   'ca': {
+    'sec.officialWarnings': 'Avisos oficials',
     'pollen.season': 'Temporada típica',
     'sort.population': 'Població', 'sort.name': 'Nom',
     'pollen.forecast': 'Previsió de pol·len',
@@ -2134,6 +2161,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com és la qualitat de l\'aire?', 'sug.uv': 'Quin és l\'índex UV?',
   },
   'is': {
+    'sec.officialWarnings': 'Opinberar viðvaranir',
     'pollen.season': 'Dæmigert tímabil',
     'sort.population': 'Mannfjöldi', 'sort.name': 'Nafn',
     'pollen.forecast': 'Frjókornaspá',
@@ -2206,6 +2234,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvernig eru loftgæðin?', 'sug.uv': 'Hver er UV-stuðullinn?',
   },
   'tr': {
+    'sec.officialWarnings': 'Resmi uyarılar',
     'pollen.season': 'Tipik mevsim',
     'sort.population': 'Nüfus', 'sort.name': 'Ad',
     'pollen.forecast': 'Polen tahmini',
@@ -2278,6 +2307,7 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hava kalitesi nasıl?', 'sug.uv': 'UV indeksi kaç?',
   },
   'ar': {
+    'sec.officialWarnings': 'تحذيرات رسمية',
     'pollen.season': 'الموسم النموذجي',
     'sort.population': 'عدد السكان', 'sort.name': 'الاسم',
     'pollen.forecast': 'توقعات حبوب اللقاح',

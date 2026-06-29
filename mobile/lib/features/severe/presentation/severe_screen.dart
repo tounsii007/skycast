@@ -9,6 +9,7 @@ import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/alerts.dart';
+import '../domain/official_warning.dart';
 
 class SevereScreen extends ConsumerWidget {
   const SevereScreen({super.key});
@@ -19,6 +20,7 @@ class SevereScreen extends ConsumerWidget {
     final forecast = ref.watch(forecastProvider).asData?.value;
     final air = ref.watch(airQualityProvider).asData?.value;
     final alerts = forecast == null ? <WeatherAlert>[] : deriveAlerts(forecast, air);
+    final official = ref.watch(officialWarningsProvider).asData?.value ?? const <OfficialWarning>[];
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -39,18 +41,25 @@ class SevereScreen extends ConsumerWidget {
         children: [
           Text(l.t('sub.severe'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
           const SizedBox(height: 14),
-          if (forecast != null) ...[
-            _disclaimer(l),
-            const SizedBox(height: 16),
-          ],
           if (forecast == null)
             const Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))
-          else if (alerts.isEmpty)
-            _allClear(l)
           else ...[
-            SectionLabel(l.t('sec.activeAlerts')),
-            const SizedBox(height: 10),
-            ...alerts.asMap().entries.map((e) => _alertCard(l, e.value, e.key)),
+            // OFFICIAL government warnings first — these are real, not estimates.
+            if (official.isNotEmpty) ...[
+              SectionLabel(l.t('sec.officialWarnings')),
+              const SizedBox(height: 10),
+              ...official.asMap().entries.map((e) => _officialCard(l, e.value, e.key)),
+              const SizedBox(height: 22),
+            ],
+            _disclaimer(l),
+            const SizedBox(height: 16),
+            if (alerts.isEmpty && official.isEmpty)
+              _allClear(l)
+            else if (alerts.isNotEmpty) ...[
+              SectionLabel(l.t('sec.activeAlerts')),
+              const SizedBox(height: 10),
+              ...alerts.asMap().entries.map((e) => _alertCard(l, e.value, e.key)),
+            ],
           ],
           const SizedBox(height: 22),
           SectionLabel(l.t('sec.safety')),
@@ -119,6 +128,38 @@ class SevereScreen extends ConsumerWidget {
           ]),
           const SizedBox(height: 8),
           Text(detail, style: TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),
+        ]),
+      ),
+    ).animate().fadeIn(duration: 300.ms, delay: (i * 60).ms).slideY(begin: 0.1, end: 0);
+  }
+
+  /// An OFFICIAL warning card — badged with the issuing authority (e.g. "DWD",
+  /// "NWS") rather than the "estimated" label the derived cards carry.
+  Widget _officialCard(AppLocalizations l, OfficialWarning w, int i) {
+    final color = severityColor(w.severity);
+    final badge = w.source.isEmpty
+        ? l.t('sev.${w.severity.name}')
+        : '${w.source} · ${l.t('sev.${w.severity.name}')}';
+    final body = w.detail.isNotEmpty ? w.detail : w.area;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: GlassCard(
+        borderColor: color.withValues(alpha: 0.6),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Text(w.icon, style: const TextStyle(fontSize: 22)),
+            const SizedBox(width: 10),
+            Expanded(child: Text(w.title, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: color))),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(20)),
+              child: Text(badge, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: color)),
+            ),
+          ]),
+          if (body.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(body, style: TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),
+          ],
         ]),
       ),
     ).animate().fadeIn(duration: 300.ms, delay: (i * 60).ms).slideY(begin: 0.1, end: 0);

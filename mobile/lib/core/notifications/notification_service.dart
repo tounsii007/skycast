@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../features/severe/domain/alerts.dart';
+import '../../features/severe/domain/official_warning.dart';
 
 /// Resolves an l10n key (e.g. `alert.storm.title`) to a string in the active
 /// language. The notification layer is intentionally UI-string-agnostic: the
@@ -37,6 +38,17 @@ class AlertNotification {
         ? '${a.icon} ${t(a.titleKey)}'
         : '${a.icon} ${t(a.titleKey)} · $prefix';
     return AlertNotification(id: a.id, severity: a.severity, title: title, body: detail);
+  }
+
+  /// Builds the notification for an OFFICIAL warning. Its title/detail are already
+  /// localized by the server, so no l10n lookup is needed — only the icon + place
+  /// prefix are added (mirroring [fromAlert]).
+  factory AlertNotification.fromWarning(OfficialWarning w, {String? prefix}) {
+    final title = prefix == null || prefix.isEmpty
+        ? '${w.icon} ${w.title}'
+        : '${w.icon} ${w.title} · $prefix';
+    final body = w.detail.isNotEmpty ? w.detail : w.area;
+    return AlertNotification(id: w.id, severity: w.severity, title: title, body: body);
   }
 }
 
@@ -78,6 +90,13 @@ abstract class NotificationService {
   /// storm doesn't re-notify on every refresh. [translate] localizes titles and
   /// details. [placeName] is appended to the title for context when given.
   Future<void> syncAlerts(List<WeatherAlert> alerts, L10n translate, {String? placeName});
+
+  /// Diffs OFFICIAL [warnings] against those already notified today and raises a
+  /// notification only for newly-appeared ids (on a dedicated high-importance
+  /// channel, separate from the forecast-derived alerts). Warnings arrive already
+  /// localized, so no translate callback is needed. [placeName] is appended to the
+  /// title for context when given. Best-effort; safe to call before init.
+  Future<void> syncWarnings(List<OfficialWarning> warnings, {String? placeName});
 
   /// (Re)schedules a daily briefing notification at [hour]:[minute] local time
   /// with the given [title]/[body]. Pass an empty/identical schedule to refresh
@@ -125,6 +144,10 @@ class NoopNotificationService implements NotificationService {
   @override
   Future<void> syncAlerts(List<WeatherAlert> alerts, L10n translate, {String? placeName}) async =>
       _log('syncAlerts ${alerts.map((a) => a.id).toList()} @ ${placeName ?? '-'}');
+
+  @override
+  Future<void> syncWarnings(List<OfficialWarning> warnings, {String? placeName}) async =>
+      _log('syncWarnings ${warnings.map((w) => w.id).toList()} @ ${placeName ?? '-'}');
 
   @override
   Future<void> scheduleDailyBriefing({

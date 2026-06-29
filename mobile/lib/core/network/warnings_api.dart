@@ -1,0 +1,47 @@
+import 'dio_client.dart';
+import '../../features/severe/domain/official_warning.dart';
+import '../../features/weather/domain/entities/weather_entities.dart';
+
+/// Client for OFFICIAL severe-weather warnings. These live on the Next.js WEB app
+/// (`/api/warnings`), which resolves them server-side from the national authorities
+/// (NWS, Meteoalarm, DWD, ECCC, JMA, BOM, MetService, WMO). Warnings are KEYLESS,
+/// so — unlike the copilot, which must hop through the Java backend to keep the
+/// Anthropic key server-side — the app calls the public web endpoint directly.
+///
+/// Set the web origin with `--dart-define=WEATHERVIO_WEB=https://app.example.com`.
+/// Every call is best-effort: any failure yields an empty list so the severe screen
+/// and notifications simply fall back to the forecast-derived estimates.
+class WarningsApi {
+  static const webBase = String.fromEnvironment(
+    'WEATHERVIO_WEB',
+    defaultValue: 'http://localhost:3000',
+  );
+
+  final DioClient client;
+  WarningsApi(this.client);
+
+  /// Official warnings covering [place], localized into [lang] by the server, or
+  /// [] on any failure. The country is sent as an ISO code (what the endpoint
+  /// routes on); admin1 is forwarded for name-matched sources (Meteoalarm, JMA).
+  Future<List<OfficialWarning>> fetch(GeoPlace place, String lang) async {
+    try {
+      final data = await client.getJson('$webBase/api/warnings', query: {
+        'lat': place.latitude,
+        'lon': place.longitude,
+        'country': place.countryCode.isNotEmpty ? place.countryCode : place.country,
+        'name': place.name,
+        if (place.admin1 != null && place.admin1!.isNotEmpty) 'admin1': place.admin1,
+        'lang': lang,
+      }).timeout(const Duration(seconds: 6));
+      final list = (data as Map<String, dynamic>)['warnings'];
+      if (list is! List) return const [];
+      return list
+          .whereType<Map<String, dynamic>>()
+          .map(OfficialWarning.fromJson)
+          .where((w) => w.id.isNotEmpty)
+          .toList();
+    } catch (_) {
+      return const [];
+    }
+  }
+}

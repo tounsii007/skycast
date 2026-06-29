@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../network/dio_client.dart';
 import '../network/weathervio_api.dart';
+import '../network/warnings_api.dart';
 import '../notifications/notification_service.dart';
 import '../../features/ai/domain/copilot_backend.dart';
 import '../../features/weather/data/datasources/open_meteo_api.dart';
@@ -29,6 +30,11 @@ final openMeteoApiProvider = Provider<OpenMeteoApi>(
 
 final weathervioApiProvider = Provider<WeathervioApi>(
   (ref) => WeathervioApi(ref.read(dioClientProvider)),
+);
+
+/// Client for OFFICIAL warnings (the keyless Next.js `/api/warnings` endpoint).
+final warningsApiProvider = Provider<WarningsApi>(
+  (ref) => WarningsApi(ref.read(dioClientProvider)),
 );
 
 final weatherRepositoryProvider = Provider<WeatherRepository>(
