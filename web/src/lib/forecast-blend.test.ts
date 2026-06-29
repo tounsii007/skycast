@@ -63,6 +63,20 @@ describe("blendForecastBody", () => {
     expect(body.current.wind_speed_10m).toBe(12);
   });
 
+  it("blends wind direction CIRCULARLY (350° and 10° → 0°, not 180°)", () => {
+    const body = blendForecastBody({
+      current: { wind_direction_10m_ecmwf_ifs025: 350, wind_direction_10m_icon_seamless: 10 },
+    }) as { current: Record<string, number> };
+    expect(body.current.wind_direction_10m).toBeCloseTo(0, 5);
+  });
+
+  it("still arithmetic-means non-direction scalars", () => {
+    const body = blendForecastBody({
+      current: { wind_speed_10m_ecmwf_ifs025: 10, wind_speed_10m_icon_seamless: 20 },
+    }) as { current: Record<string, number> };
+    expect(body.current.wind_speed_10m).toBe(15);
+  });
+
   it("passes a single-model body through unchanged (no per-model keys)", () => {
     const input = { current: { temperature_2m: 9, time: "t" }, hourly: { temperature_2m: [9, 8] } };
     const body = blendForecastBody(structuredClone(input));

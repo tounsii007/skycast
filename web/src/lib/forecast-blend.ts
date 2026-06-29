@@ -16,12 +16,36 @@ export const FORECAST_MODELS = "best_match,ecmwf_ifs025,icon_seamless,gfs_seamle
 const MODELS = ["best_match", "ecmwf_ifs025", "icon_seamless", "gfs_seamless", "gem_seamless"];
 const CODE_VARS = new Set(["weather_code"]);
 const DETERMINISTIC = new Set(["is_day", "sunrise", "sunset"]);
+/** Bearing variables must use a CIRCULAR mean (averaging 350° and 10° is 0°, not 180°). */
+const isDirection = (base: string): boolean => base.includes("direction");
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
 function mean(xs: unknown[]): number {
   const f = xs.filter(isNum);
   return f.length ? f.reduce((a, b) => a + b, 0) / f.length : NaN;
+}
+
+/** Circular mean of bearings in degrees (vector average), normalized to [0, 360). */
+function circularMean(xs: unknown[]): number {
+  const f = xs.filter(isNum);
+  if (!f.length) return NaN;
+  let sx = 0;
+  let sy = 0;
+  for (const d of f) {
+    const r = (d * Math.PI) / 180;
+    sx += Math.cos(r);
+    sy += Math.sin(r);
+  }
+  const a = (Math.atan2(sy, sx) * 180) / Math.PI;
+  return (a + 360) % 360;
+}
+
+/** Blend one set of per-model values for [base]: consensus for codes, circular mean
+ *  for bearings, arithmetic mean otherwise. */
+function blendValues(base: string, vals: unknown[]): number | undefined {
+  if (CODE_VARS.has(base)) return mode(vals);
+  return isDirection(base) ? circularMean(vals) : mean(vals);
 }
 
 /** Most frequent finite value; ties favour the first (highest-priority) model. */
@@ -72,8 +96,7 @@ function collapseBlock(block: Record<string, unknown>): void {
         const n = Math.min(...arrays.map((a) => a.length));
         const out: number[] = new Array(n);
         for (let i = 0; i < n; i++) {
-          const vals = arrays.map((a) => a[i]);
-          const v = CODE_VARS.has(base) ? mode(vals) : mean(vals);
+          const v = blendValues(base, arrays.map((a) => a[i]));
           out[i] = Number.isFinite(v as number) ? (v as number) : 0;
         }
         block[base] = out;
@@ -82,11 +105,9 @@ function collapseBlock(block: Record<string, unknown>): void {
       // Scalar (current).
       if (DETERMINISTIC.has(base)) {
         block[base] = series.find((v) => v != null) ?? null;
-      } else if (CODE_VARS.has(base)) {
-        block[base] = mode(series) ?? 0;
       } else {
-        const m = mean(series);
-        block[base] = Number.isFinite(m) ? m : 0;
+        const v = blendValues(base, series);
+        block[base] = Number.isFinite(v as number) ? (v as number) : 0;
       }
     }
 
