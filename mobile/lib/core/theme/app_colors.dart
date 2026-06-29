@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 /// them therefore cannot be `const` (a const widget would freeze the dark color
 /// and never follow a theme switch).
 @immutable
-class SkycastPalette {
+class WeathervioPalette {
   final Brightness brightness;
   // Brand
   final Color primary, accent;
@@ -22,7 +22,7 @@ class SkycastPalette {
   // Temperature ramp anchors (data colors — identical in both themes)
   final Color cold, hot;
 
-  const SkycastPalette({
+  const WeathervioPalette({
     required this.brightness,
     required this.primary,
     required this.accent,
@@ -47,7 +47,7 @@ class SkycastPalette {
 }
 
 /// Dark luxury — deep navy, soft blue glow. (The original palette, unchanged.)
-const SkycastPalette _dark = SkycastPalette(
+const WeathervioPalette _dark = WeathervioPalette(
   brightness: Brightness.dark,
   primary: Color(0xFF4F8CFF),
   accent: Color(0xFF00D4FF),
@@ -73,7 +73,7 @@ const SkycastPalette _dark = SkycastPalette(
 /// Light — airy daylight blue on near-white, frosted-white glass. Text/status
 /// hues are darkened for WCAG-AA contrast on light surfaces; the temperature
 /// ramp anchors stay identical so charts read the same in both themes.
-const SkycastPalette _light = SkycastPalette(
+const WeathervioPalette _light = WeathervioPalette(
   brightness: Brightness.light,
   primary: Color(0xFF2563EB),
   accent: Color(0xFF0091B5),
@@ -102,10 +102,10 @@ const SkycastPalette _light = SkycastPalette(
 abstract class AppColors {
   /// The palette every getter below reads from. Assign this BEFORE the widget
   /// tree rebuilds (the root does it from the resolved [ThemeMode]).
-  static SkycastPalette active = _dark;
+  static WeathervioPalette active = _dark;
 
-  static const SkycastPalette dark = _dark;
-  static const SkycastPalette light = _light;
+  static const WeathervioPalette dark = _dark;
+  static const WeathervioPalette light = _light;
 
   static bool get isLight => active.brightness == Brightness.light;
 

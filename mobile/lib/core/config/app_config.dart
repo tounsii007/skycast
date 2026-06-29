@@ -27,7 +27,7 @@
 class AppConfig {
   const AppConfig._();
 
-  /// WEATHERVIO backend base (mirrors SkycastApi.base) — the app routes its copilot
+  /// WEATHERVIO backend base (mirrors WeathervioApi.base) — the app routes its copilot
   /// LLM call through the backend's keyed passthrough so the Anthropic key lives ONLY
   /// in the backend, never in the app bundle.
   static const String _apiBase = String.fromEnvironment(
@@ -48,7 +48,7 @@ class AppConfig {
   /// keeps the LLM backend "configured". Set COPILOT_LLM_API_KEY="" to force the rule engine.
   static const String copilotLlmApiKey = String.fromEnvironment(
     'COPILOT_LLM_API_KEY',
-    defaultValue: 'via-skycast-backend',
+    defaultValue: 'via-weathervio-backend',
   );
 
   /// Claude model id. Defaults to the most capable model; can be lowered to

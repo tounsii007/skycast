@@ -14,7 +14,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/widgets/animated_weather_icon.dart';
+import 'package:weathervio_mobile/core/widgets/animated_weather_icon.dart';
 
 Future<Uint8List> _capture(
   WidgetTester tester,

@@ -4,7 +4,7 @@ import 'app_colors.dart';
 
 /// Premium typography. Sora for display numerals, Inter for body.
 abstract class AppType {
-  static TextTheme textTheme(TextTheme base, SkycastPalette p) {
+  static TextTheme textTheme(TextTheme base, WeathervioPalette p) {
     final inter = GoogleFonts.interTextTheme(base);
     return inter.copyWith(
       displayLarge: GoogleFonts.sora(

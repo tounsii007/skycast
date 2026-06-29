@@ -7,10 +7,10 @@ abstract class AppTheme {
   static ThemeData get dark => _build(AppColors.dark);
   static ThemeData get light => _build(AppColors.light);
 
-  /// Builds a ThemeData from a specific [SkycastPalette] — independent of the
+  /// Builds a ThemeData from a specific [WeathervioPalette] — independent of the
   /// currently-active palette, so `theme`/`darkTheme` are always correct and
   /// MaterialApp can switch between them on its own.
-  static ThemeData _build(SkycastPalette p) {
+  static ThemeData _build(WeathervioPalette p) {
     final isDark = p.brightness == Brightness.dark;
     final base = ThemeData(brightness: p.brightness, useMaterial3: true);
     final onBrand = isDark ? const Color(0xFF04102A) : Colors.white;

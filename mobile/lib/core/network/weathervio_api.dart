@@ -13,17 +13,17 @@ bool cleartextBaseInRelease(String base, {required bool release}) =>
 /// Client for the shared WEATHERVIO Spring Boot backend (the same API the web app
 /// uses). Every call is best-effort: on any failure the repository falls back to
 /// calling the weather providers directly, so the app works with or without it.
-class SkycastApi {
+class WeathervioApi {
   static const base = String.fromEnvironment(
     'WEATHERVIO_API',
     defaultValue: 'http://localhost:8080/api/v1',
   );
 
   final DioClient client;
-  SkycastApi(this.client) {
+  WeathervioApi(this.client) {
     if (!_warned && cleartextBaseInRelease(base, release: kReleaseMode)) {
       _warned = true;
-      logError('SkycastApi', 'release build pointed at a cleartext base ($base) — set WEATHERVIO_API to an https:// URL');
+      logError('WeathervioApi', 'release build pointed at a cleartext base ($base) — set WEATHERVIO_API to an https:// URL');
     }
   }
   static bool _warned = false;

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/utils/geo.dart';
+import 'package:weathervio_mobile/core/utils/geo.dart';
 
 void main() {
   test('zero distance for identical points', () {

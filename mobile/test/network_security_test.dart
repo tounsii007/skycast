@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/network/skycast_api.dart';
+import 'package:weathervio_mobile/core/network/weathervio_api.dart';
 
 void main() {
   group('cleartextBaseInRelease', () {

@@ -1,12 +1,12 @@
 import 'package:dio/dio.dart';
-import '../../../../core/network/skycast_api.dart';
+import '../../../../core/network/weathervio_api.dart';
 import '../../domain/entities/weather_entities.dart';
 import '../../domain/repositories/weather_repository.dart';
 import '../datasources/open_meteo_api.dart';
 
 class WeatherRepositoryImpl implements WeatherRepository {
   final OpenMeteoApi api;
-  final SkycastApi backend;
+  final WeathervioApi backend;
   WeatherRepositoryImpl(this.api, this.backend);
 
   @override

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/features/explore/domain/travel_scoring.dart';
-import 'package:skycast_mobile/features/weather/domain/entities/weather_entities.dart';
+import 'package:weathervio_mobile/features/explore/domain/travel_scoring.dart';
+import 'package:weathervio_mobile/features/weather/domain/entities/weather_entities.dart';
 
 CurrentBrief brief({
   double temp = 20,

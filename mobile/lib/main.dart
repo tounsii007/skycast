@@ -30,7 +30,7 @@ Future<void> main() async {
         sharedPreferencesProvider.overrideWithValue(prefs),
         notificationServiceProvider.overrideWithValue(notifications),
       ],
-      child: const SkycastApp(),
+      child: const WeathervioApp(),
     ),
   );
 }

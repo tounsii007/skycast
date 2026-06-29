@@ -6,6 +6,6 @@ import 'package:flutter/foundation.dart';
 /// is at least visible while developing instead of vanishing without a trace.
 void logError(String where, Object error, [StackTrace? stack]) {
   if (kDebugMode) {
-    debugPrint('[skycast] $where — $error');
+    debugPrint('[weathervio] $where — $error');
   }
 }

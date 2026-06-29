@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/utils/flag.dart';
+import 'package:weathervio_mobile/core/utils/flag.dart';
 
 void main() {
   group('flagEmoji', () {

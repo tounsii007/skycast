@@ -20,10 +20,10 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:skycast_mobile/core/utils/units.dart';
-import 'package:skycast_mobile/features/ai/domain/copilot_backend.dart';
-import 'package:skycast_mobile/features/ai/domain/copilot_engine.dart';
-import 'package:skycast_mobile/features/weather/domain/entities/weather_entities.dart';
+import 'package:weathervio_mobile/core/utils/units.dart';
+import 'package:weathervio_mobile/features/ai/domain/copilot_backend.dart';
+import 'package:weathervio_mobile/features/ai/domain/copilot_engine.dart';
+import 'package:weathervio_mobile/features/weather/domain/entities/weather_entities.dart';
 
 const _intents = <String>[
   'rain', 'wear', 'outdoor', 'uv', 'air', 'allergy', 'wind',

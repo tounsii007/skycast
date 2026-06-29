@@ -18,9 +18,9 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:skycast_mobile/core/utils/units.dart';
-import 'package:skycast_mobile/features/ai/domain/copilot_engine.dart';
-import 'package:skycast_mobile/features/weather/domain/entities/weather_entities.dart';
+import 'package:weathervio_mobile/core/utils/units.dart';
+import 'package:weathervio_mobile/features/ai/domain/copilot_engine.dart';
+import 'package:weathervio_mobile/features/weather/domain/entities/weather_entities.dart';
 
 /// The complete set of intent keys that [answerIntent] has an explicit
 /// `case` for, plus the implicit `default` ('fallback'). Kept in sync with

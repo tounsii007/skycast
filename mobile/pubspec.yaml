@@ -1,5 +1,5 @@
-name: skycast_mobile
-description: "SKYCAST — AI-powered Weather Intelligence Platform."
+name: weathervio_mobile
+description: "Weathervio — AI-powered Weather Intelligence Platform."
 publish_to: 'none'
 version: 1.13.0+59
 

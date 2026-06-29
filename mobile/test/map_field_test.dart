@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/features/cities/domain/map_field.dart';
+import 'package:weathervio_mobile/features/cities/domain/map_field.dart';
 
 void main() {
   group('idw', () {

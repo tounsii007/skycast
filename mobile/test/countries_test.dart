@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/features/cities/data/world_cities.dart';
-import 'package:skycast_mobile/features/cities/data/country_names.dart';
-import 'package:skycast_mobile/features/cities/domain/countries.dart';
+import 'package:weathervio_mobile/features/cities/data/world_cities.dart';
+import 'package:weathervio_mobile/features/cities/data/country_names.dart';
+import 'package:weathervio_mobile/features/cities/domain/countries.dart';
 
 void main() {
   const cities = [

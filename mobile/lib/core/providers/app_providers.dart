@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../network/dio_client.dart';
-import '../network/skycast_api.dart';
+import '../network/weathervio_api.dart';
 import '../notifications/notification_service.dart';
 import '../../features/ai/domain/copilot_backend.dart';
 import '../../features/weather/data/datasources/open_meteo_api.dart';
@@ -27,12 +27,12 @@ final openMeteoApiProvider = Provider<OpenMeteoApi>(
   (ref) => OpenMeteoApi(ref.read(dioClientProvider)),
 );
 
-final skycastApiProvider = Provider<SkycastApi>(
-  (ref) => SkycastApi(ref.read(dioClientProvider)),
+final weathervioApiProvider = Provider<WeathervioApi>(
+  (ref) => WeathervioApi(ref.read(dioClientProvider)),
 );
 
 final weatherRepositoryProvider = Provider<WeatherRepository>(
-  (ref) => WeatherRepositoryImpl(ref.read(openMeteoApiProvider), ref.read(skycastApiProvider)),
+  (ref) => WeatherRepositoryImpl(ref.read(openMeteoApiProvider), ref.read(weathervioApiProvider)),
 );
 
 /// The active copilot answer backend. With no key configured it resolves to

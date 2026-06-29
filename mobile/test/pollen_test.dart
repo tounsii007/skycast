@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/features/air_quality/domain/pollen.dart';
-import 'package:skycast_mobile/features/weather/domain/entities/weather_entities.dart';
+import 'package:weathervio_mobile/features/air_quality/domain/pollen.dart';
+import 'package:weathervio_mobile/features/weather/domain/entities/weather_entities.dart';
 
 void main() {
   group('pollenLevel', () {

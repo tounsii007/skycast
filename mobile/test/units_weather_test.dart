@@ -24,8 +24,8 @@
 //   String localizedCondition(WeatherKind kind, String lang)
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/utils/units.dart';
-import 'package:skycast_mobile/core/utils/weather_codes.dart';
+import 'package:weathervio_mobile/core/utils/units.dart';
+import 'package:weathervio_mobile/core/utils/weather_codes.dart';
 
 void main() {
   // ───────────────────────── Temperature conversion ─────────────────────────

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/features/outlook/domain/contour.dart';
+import 'package:weathervio_mobile/features/outlook/domain/contour.dart';
 
 void main() {
   group('contourLevels', () {

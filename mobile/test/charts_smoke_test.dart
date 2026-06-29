@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/widgets/charts.dart';
+import 'package:weathervio_mobile/core/widgets/charts.dart';
 
 Future<void> _pump(WidgetTester t, Widget child) async {
   await t.pumpWidget(MaterialApp(home: Scaffold(body: Center(child: child))));

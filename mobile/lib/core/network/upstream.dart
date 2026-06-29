@@ -1,13 +1,13 @@
-import 'skycast_api.dart';
+import 'weathervio_api.dart';
 
 /// Backend passthrough URLs. The mobile app routes EVERY provider fetch through the
 /// WEATHERVIO backend (never a weather/geocode provider directly), mirroring the web app's
-/// `OM` gating in web/src/app/api/_upstream.ts. Derived from [SkycastApi.base]
+/// `OM` gating in web/src/app/api/_upstream.ts. Derived from [WeathervioApi.base]
 /// (WEATHERVIO_API env; default http://localhost:8080/api/v1).
 class Upstream {
   Upstream._();
 
-  static const _b = SkycastApi.base;
+  static const _b = WeathervioApi.base;
 
   // Open-Meteo family — same-shape passthrough at /om/*.
   static const forecast = '$_b/om/forecast';

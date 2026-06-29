@@ -371,7 +371,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                   subdomains: bm.sub,
                   retinaMode: bm.retina,
                   maxNativeZoom: bm.maxNativeZoom,
-                  userAgentPackageName: 'com.skycast.skycast_mobile',
+                  userAgentPackageName: 'com.weathervio.weathervio_mobile',
                 ),
                 // Separate labels raster (kept above the base, below overlays).
                 if (bm.labels != null)
@@ -381,7 +381,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                     subdomains: const ['a', 'b', 'c', 'd'],
                     retinaMode: true,
                     tileDisplay: const TileDisplay.fadeIn(),
-                    userAgentPackageName: 'com.skycast.skycast_mobile',
+                    userAgentPackageName: 'com.weathervio.weathervio_mobile',
                   ),
                 // Precip radar overlay (animated frame).
                 if (_overlay == MapOverlay.precip && d != null && activeFrame != null)
@@ -389,7 +389,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                     key: ValueKey('radar-${activeFrame.time}'),
                     urlTemplate: RainViewerApi.radarTile(d.host, activeFrame.path),
                     tileDisplay: const TileDisplay.fadeIn(),
-                    userAgentPackageName: 'com.skycast.skycast_mobile',
+                    userAgentPackageName: 'com.weathervio.weathervio_mobile',
                   ),
                 // Clouds overlay (latest infrared satellite frame).
                 if (_overlay == MapOverlay.clouds && d != null && d.satellite.isNotEmpty)
@@ -397,7 +397,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                     key: ValueKey('sat-${d.satellite.last.time}'),
                     urlTemplate: RainViewerApi.satelliteTile(d.host, d.satellite.last.path),
                     tileDisplay: const TileDisplay.fadeIn(),
-                    userAgentPackageName: 'com.skycast.skycast_mobile',
+                    userAgentPackageName: 'com.weathervio.weathervio_mobile',
                   ),
                 // Field overlay (temp / wind IDW raster).
                 if (_overlay.isField && _field != null && _fieldBounds != null)

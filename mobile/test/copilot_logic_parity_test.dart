@@ -7,9 +7,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/utils/units.dart';
-import 'package:skycast_mobile/features/ai/domain/copilot_engine.dart';
-import 'package:skycast_mobile/features/weather/domain/entities/weather_entities.dart';
+import 'package:weathervio_mobile/core/utils/units.dart';
+import 'package:weathervio_mobile/features/ai/domain/copilot_engine.dart';
+import 'package:weathervio_mobile/features/weather/domain/entities/weather_entities.dart';
 
 /// Strip emoji variation selectors so the icon compare is selector-agnostic.
 String _noVS(String s) => s.replaceAll('️', '');

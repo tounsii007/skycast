@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/features/pro/domain/pro_insights.dart';
+import 'package:weathervio_mobile/features/pro/domain/pro_insights.dart';
 
 void main() {
   group('capacityFactor (turbine power curve)', () {

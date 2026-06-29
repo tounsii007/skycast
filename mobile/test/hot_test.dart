@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/utils/hot.dart';
+import 'package:weathervio_mobile/core/utils/hot.dart';
 
 void main() {
   test('isHotC: at or above 33C is hot', () {

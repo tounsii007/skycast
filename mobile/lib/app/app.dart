@@ -11,8 +11,8 @@ import '../core/theme/theme_mode_provider.dart';
 import '../features/weather/presentation/providers/weather_providers.dart';
 import '../shell/main_shell.dart';
 
-class SkycastApp extends ConsumerWidget {
-  const SkycastApp({super.key});
+class WeathervioApp extends ConsumerWidget {
+  const WeathervioApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skycast_mobile/core/providers/app_providers.dart';
-import 'package:skycast_mobile/features/air_quality/presentation/air_quality_screen.dart';
-import 'package:skycast_mobile/features/air_quality/presentation/pollen_screen.dart';
-import 'package:skycast_mobile/features/cities/data/world_cities.dart';
-import 'package:skycast_mobile/features/cities/presentation/countries_screen.dart';
-import 'package:skycast_mobile/features/home/presentation/home_screen.dart';
-import 'package:skycast_mobile/features/weather/domain/entities/weather_entities.dart';
-import 'package:skycast_mobile/features/weather/presentation/providers/weather_providers.dart';
+import 'package:weathervio_mobile/core/providers/app_providers.dart';
+import 'package:weathervio_mobile/features/air_quality/presentation/air_quality_screen.dart';
+import 'package:weathervio_mobile/features/air_quality/presentation/pollen_screen.dart';
+import 'package:weathervio_mobile/features/cities/data/world_cities.dart';
+import 'package:weathervio_mobile/features/cities/presentation/countries_screen.dart';
+import 'package:weathervio_mobile/features/home/presentation/home_screen.dart';
+import 'package:weathervio_mobile/features/weather/domain/entities/weather_entities.dart';
+import 'package:weathervio_mobile/features/weather/presentation/providers/weather_providers.dart';
 
 Forecast _fc() {
   final now = DateTime(2026, 6, 23, 12);

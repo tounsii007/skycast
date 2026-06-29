@@ -3,10 +3,10 @@
 # keystore itself.
 #
 # Generate a keystore once:
-#   keytool -genkey -v -keystore /absolute/path/skycast-release.jks \
-#           -keyalg RSA -keysize 2048 -validity 10000 -alias skycast
+#   keytool -genkey -v -keystore /absolute/path/weathervio-release.jks \
+#           -keyalg RSA -keysize 2048 -validity 10000 -alias weathervio
 #
 storePassword=CHANGE_ME
 keyPassword=CHANGE_ME
-keyAlias=skycast
-storeFile=/absolute/path/to/skycast-release.jks
+keyAlias=weathervio
+storeFile=/absolute/path/to/weathervio-release.jks

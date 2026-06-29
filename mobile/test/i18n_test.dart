@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/l10n/app_localizations.dart';
+import 'package:weathervio_mobile/core/l10n/app_localizations.dart';
 
 void main() {
   group('AppLocalizations.t', () {

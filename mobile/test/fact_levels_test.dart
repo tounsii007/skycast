@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/utils/fact_levels.dart';
+import 'package:weathervio_mobile/core/utils/fact_levels.dart';
 
 void main() {
   test('factLevel classifies by band boundary (v < boundary → lower band)', () {

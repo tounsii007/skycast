@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/features/severe/domain/alerts.dart';
-import 'package:skycast_mobile/features/weather/domain/entities/weather_entities.dart';
+import 'package:weathervio_mobile/features/severe/domain/alerts.dart';
+import 'package:weathervio_mobile/features/weather/domain/entities/weather_entities.dart';
 
 // "now" is deliberately far from the real device clock (2030) so these tests
 // pin the time contract: deriveAlerts must measure the forecast window from

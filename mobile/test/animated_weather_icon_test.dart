@@ -12,7 +12,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/widgets/animated_weather_icon.dart';
+import 'package:weathervio_mobile/core/widgets/animated_weather_icon.dart';
 
 Widget _host(Widget child) =>
     MaterialApp(home: Scaffold(body: Center(child: child)));

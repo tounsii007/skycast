@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/features/ai/domain/copilot_backend.dart';
+import 'package:weathervio_mobile/features/ai/domain/copilot_backend.dart';
 
 void main() {
   const direct = 'https://api.anthropic.com/v1/messages';

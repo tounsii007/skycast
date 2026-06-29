@@ -15,9 +15,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skycast_mobile/core/utils/units.dart';
-import 'package:skycast_mobile/core/utils/weather_codes.dart';
-import 'package:skycast_mobile/features/ai/domain/copilot_i18n.dart';
+import 'package:weathervio_mobile/core/utils/units.dart';
+import 'package:weathervio_mobile/core/utils/weather_codes.dart';
+import 'package:weathervio_mobile/features/ai/domain/copilot_i18n.dart';
 
 const _uvReps = <double>[1, 4, 6, 9, 12];
 const _aqiReps = <double>[25, 75, 125, 175, 250, 400];
