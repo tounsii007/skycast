@@ -67,8 +67,10 @@ export function CountryCities({
     const ctrl = new AbortController();
     setLoading(true);
     const id = setTimeout(() => {
-      geocode(term, ctrl.signal, code)
-        .then((r) => setResults(r.filter((p) => (p.countryCode || "").toUpperCase() === cc).slice(0, 16)))
+      // Ask for many results (100) because we then keep only this ONE country — with the
+      // default 10, a mid-sized town is starved out by same-name places in other countries.
+      geocode(term, ctrl.signal, code, 100)
+        .then((r) => setResults(r.filter((p) => (p.countryCode || "").toUpperCase() === cc).slice(0, 24)))
         .catch(() => {})
         .finally(() => setLoading(false));
     }, 220);

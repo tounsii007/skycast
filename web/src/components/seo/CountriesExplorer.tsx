@@ -8,7 +8,7 @@
 // filter. SSR (default 'en') renders the English title for SEO; the user sees their language.
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { Search, ArrowDownAZ, Thermometer } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
@@ -149,6 +149,18 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
     return sorted;
   }, [localized, region, q, searching, tag, seed]);
 
+  // Optional explicit sort (A–Z / warmest) — same affordance as the city list. When set it
+  // overrides the curated popular/centered browse order; off → the default order (Israel
+  // centered). Pure client re-sort over the already-filtered list, instant, no fetch.
+  const [sortMode, setSortMode] = useState<"name" | "temp" | null>(null);
+  const displayed = useMemo(() => {
+    if (searching || !sortMode) return filtered;
+    const arr = [...filtered];
+    if (sortMode === "name") arr.sort((a, b) => a.label.localeCompare(b.label, tag));
+    else arr.sort((a, b) => (effTemps[b.cc]?.max ?? -Infinity) - (effTemps[a.cc]?.max ?? -Infinity));
+    return arr;
+  }, [filtered, sortMode, searching, tag, effTemps]);
+
   return (
     <div className="space-y-5 pb-6">
       <nav className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
@@ -190,14 +202,40 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
         })}
       </div>
 
-      {filtered.length === 0 ? (
+      {/* Sort toggle — same affordance as the city list (A–Z / warmest). Hidden while
+          searching (results are already relevance-ordered). */}
+      {!searching && filtered.length > 0 && (
+        <div className="flex flex-wrap items-center justify-end gap-1.5 text-xs">
+          <span className="text-ink-dim">{t("sort.by")}</span>
+          <button
+            type="button"
+            onClick={() => setSortMode((m) => (m === "name" ? null : "name"))}
+            aria-pressed={sortMode === "name"}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium transition ${sortMode === "name" ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "text-ink-dim hover:bg-white/5 hover:text-ink"}`}
+          >
+            <ArrowDownAZ className="size-3.5" aria-hidden="true" />
+            A–Z
+          </button>
+          <button
+            type="button"
+            onClick={() => setSortMode((m) => (m === "temp" ? null : "temp"))}
+            aria-pressed={sortMode === "temp"}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium transition ${sortMode === "temp" ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "text-ink-dim hover:bg-white/5 hover:text-ink"}`}
+          >
+            <Thermometer className="size-3.5" aria-hidden="true" />
+            {t("sort.warm")}
+          </button>
+        </div>
+      )}
+
+      {displayed.length === 0 ? (
         <p className="py-10 text-center text-sm text-ink-dim">{t("ctry.none")}</p>
       ) : (
         // Plain (non-glass) cards: glass carries a backdrop-blur + a film-grain ::after that
         // is fine for a few panels but, multiplied across ~250 cards, turned the page grainy
         // and janky. inset-surface is a cheap recessed surface — crisp + fast at this scale.
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {filtered.map((c) => {
+          {displayed.map((c) => {
             const temp = effTemps[c.cc];
             return (
               <Link

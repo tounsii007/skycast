@@ -131,10 +131,13 @@ export async function geocode(
   query: string,
   signal?: AbortSignal,
   language = "en",
+  count?: number,
 ): Promise<GeoPlace[]> {
   const q = query.trim();
   if (q.length < 2) return [];
-  const url = `${API_GEOCODE}?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(language)}`;
+  const url =
+    `${API_GEOCODE}?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(language)}` +
+    (count ? `&count=${count}` : "");
   const data = await getJSON<RawGeo>(url, signal);
   return (data.results ?? []).map(mapGeo);
 }

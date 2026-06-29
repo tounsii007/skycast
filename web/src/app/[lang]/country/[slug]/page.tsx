@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryCodeFromSlug, countryName, countrySlug } from "@/lib/seo/locations";
+import { localizedCountry } from "@/lib/place-i18n";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isSeoLang(lang)) return { title: "Country weather — not found" };
   const cc = countryCodeFromSlug(slug);
   if (!cc) return { title: "Country weather — not found" };
-  const country = countryName(cc);
+  const country = localizedCountry(cc, lang, countryName(cc));
   const path = `/country/${countrySlug(cc)}`;
   const canonical = `${SITE_URL}/${lang}${path}`;
   const title = ps(lang, "country.metaTitle", { country });

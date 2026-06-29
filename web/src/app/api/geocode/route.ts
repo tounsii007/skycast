@@ -12,8 +12,15 @@ export async function GET(req: Request): Promise<Response> {
   if (q.length > MAX_Q) return jsonError("query_too_long", 400);
   const lang = safeLang(url.searchParams.get("lang"));
 
+  // Result count (default 10, clamped 1–100). The country-scoped city search asks for many
+  // more, because it filters the results down to ONE country afterwards — with only 10 a
+  // mid-sized town (Marburg, Gießen…) is often starved out by same-name places elsewhere.
+  const countParam = url.searchParams.get("count");
+  const countRaw = countParam != null ? Number(countParam) : NaN;
+  const count = Number.isFinite(countRaw) && countRaw >= 1 ? Math.min(100, Math.round(countRaw)) : 10;
+
   const upstream =
-    `${OM.geocode}?name=${encodeURIComponent(q)}&count=10` +
+    `${OM.geocode}?name=${encodeURIComponent(q)}&count=${count}` +
     `&language=${encodeURIComponent(lang)}&format=json`;
   return proxyJson(upstream, "public, max-age=3600, s-maxage=3600", req.signal);
 }

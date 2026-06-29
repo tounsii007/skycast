@@ -6,7 +6,7 @@ import { countryName, countrySlug, topCitiesOf, cityPath, regionsOf } from "@/li
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { airportsOf, airportPath } from "@/lib/seo/airports";
 import { trailLd, countryLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { CountryCities } from "@/components/seo/CountryCities";
@@ -14,7 +14,9 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 
 export async function Country({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
-  const country = countryName(countryCode);
+  // Localized country name for the page language ("Germany" → "Deutschland" on /de) — drives
+  // the h1, intro, "Cities in …", "Explore …", regions headings. Falls back to the English name.
+  const country = localizedCountry(countryCode, lang, countryName(countryCode));
   const cs = countrySlug(countryCode);
   const cities = topCitiesOf(countryCode, 60);
   // Live today min/max per city, fetched here in one chunked + met.no-backed batch so EVERY
