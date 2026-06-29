@@ -389,10 +389,12 @@ class LocalNotificationService implements NotificationService {
 //   * The default '@mipmap/ic_launcher' icon is used; a dedicated monochrome
 //     status-bar icon could be supplied for best results (cosmetic only).
 //
-// iOS: this Flutter project ships Android (+ web) only — there is no ios/ runner
-//   to wire. If an iOS target is added later, set the UNUserNotificationCenter
-//   delegate in AppDelegate for foreground presentation; the Dart layer already
-//   passes DarwinNotificationDetails and requests permission via requestPermission().
+// iOS (ios/Runner) — [WIRED]: AppDelegate.swift sets the UNUserNotificationCenter
+//   delegate (foreground presentation) and Info.plist carries the usage strings; the
+//   Dart layer passes DarwinNotificationDetails and requests permission via
+//   requestPermission(). Official-warning + alert + briefing notifications therefore
+//   deliver on iOS once built on macOS/Xcode (local notifications need no background
+//   modes). Remote/push (APNs) is not used — all notifications are local.
 //
 // TIMEZONE — [RESOLVED]: _configureLocalTimeZone() now resolves the device's IANA
 //   zone via flutter_timezone, so the daily briefing fires at the user's real
