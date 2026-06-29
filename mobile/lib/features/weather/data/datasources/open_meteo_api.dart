@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/network/upstream.dart';
 import '../../domain/entities/weather_entities.dart';
+import 'forecast_blend.dart';
 
 /// Weather client — keyless geocoding, forecast, air quality, ALL via the WEATHERVIO
 /// backend passthrough (Upstream.*), never a provider directly.
@@ -12,6 +13,13 @@ class OpenMeteoApi {
   static const _geo = Upstream.geocoding; // == geocoding-api/v1/search
   static const _forecast = Upstream.forecast;
   static const _air = Upstream.airQuality;
+
+  /// Global models blended for accuracy. `best_match` is kept FIRST so every
+  /// variable is always available (uv/visibility aren't in every model) and so
+  /// weather-code ties favour it; the others (ECMWF/ICON/GFS/GEM) cancel each
+  /// model's idiosyncratic error. One request — multi-model costs no extra calls.
+  static const _models = ['best_match', 'ecmwf_ifs025', 'icon_seamless', 'gfs_seamless', 'gem_seamless'];
+  static const _modelsParam = 'best_match,ecmwf_ifs025,icon_seamless,gfs_seamless,gem_seamless';
 
   Future<List<GeoPlace>> geocode(String query, {String language = 'en', CancelToken? cancel}) async {
     final q = query.trim();
@@ -50,60 +58,90 @@ class OpenMeteoApi {
           'temperature_2m,weather_code,precipitation_probability,is_day,wind_speed_10m,uv_index,visibility',
       'daily':
           'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,precipitation_sum,wind_speed_10m_max',
+      'models': _modelsParam, // multi-model blend (see _models) — gracefully single when absent
       'timezone': 'auto',
       'forecast_days': 15,
     }, cancel: cancel);
 
+    return _parseBlended(data as Map<String, dynamic>);
+  }
+
+  /// Parses a (possibly multi-model) forecast response, blending per-model values
+  /// for accuracy. Every read goes through the blend helpers, which fall back to
+  /// the plain base key when no per-model keys exist — so a single-model response
+  /// parses identically to before (no regression).
+  Forecast _parseBlended(Map<String, dynamic> data) {
     final c = data['current'] as Map<String, dynamic>;
     final h = data['hourly'] as Map<String, dynamic>;
     final dy = data['daily'] as Map<String, dynamic>;
 
+    // Blend the hourly series once, then index them.
     final hTimes = (h['time'] as List).cast<String>();
+    final hTemp = blendSeries(h, 'temperature_2m', _models);
+    final hCode = blendCodeSeries(h, 'weather_code', _models);
+    final hPop = blendSeries(h, 'precipitation_probability', _models);
+    final hIsDay = firstListOf(h, 'is_day', _models);
+    final hWind = blendSeries(h, 'wind_speed_10m', _models);
+    final hUv = blendSeries(h, 'uv_index', _models);
+    final hVis = blendSeries(h, 'visibility', _models);
+    double at(List<double> a, int i) => i >= 0 && i < a.length ? a[i] : 0;
+    bool dayAt(int i) => i >= 0 && i < hIsDay.length ? _i(hIsDay[i]) == 1 : true;
+
     final nowIdx = _nearestHour(hTimes, c['time'] as String);
 
     final current = CurrentWeather(
       time: DateTime.parse(c['time']),
-      temperature: _d(c['temperature_2m']),
-      apparentTemperature: _d(c['apparent_temperature']),
-      weatherCode: _i(c['weather_code']),
-      isDay: _i(c['is_day']) == 1,
-      windSpeed: _d(c['wind_speed_10m']),
-      windDirection: _d(c['wind_direction_10m']),
-      windGusts: _d(c['wind_gusts_10m']),
-      humidity: _i(c['relative_humidity_2m']),
-      pressure: _d(c['pressure_msl']),
-      precipitation: _d(c['precipitation']),
-      cloudCover: _i(c['cloud_cover']),
-      uvIndex: _d((h['uv_index'] as List)[nowIdx]),
-      visibility: _d((h['visibility'] as List)[nowIdx]),
+      temperature: blendScalar(c, 'temperature_2m', _models),
+      apparentTemperature: blendScalar(c, 'apparent_temperature', _models),
+      weatherCode: blendCodeScalar(c, 'weather_code', _models),
+      isDay: _i(firstOf(c, 'is_day', _models)) == 1,
+      windSpeed: blendScalar(c, 'wind_speed_10m', _models),
+      windDirection: _d(firstOf(c, 'wind_direction_10m', _models)), // circular → take a model, don't average
+      windGusts: blendScalar(c, 'wind_gusts_10m', _models),
+      humidity: blendScalar(c, 'relative_humidity_2m', _models).round(),
+      pressure: blendScalar(c, 'pressure_msl', _models),
+      precipitation: blendScalar(c, 'precipitation', _models),
+      cloudCover: blendScalar(c, 'cloud_cover', _models).round(),
+      uvIndex: at(hUv, nowIdx),
+      visibility: at(hVis, nowIdx),
     );
 
     final hourly = <HourPoint>[];
     for (var i = 0; i < hTimes.length; i++) {
       hourly.add(HourPoint(
         DateTime.parse(hTimes[i]),
-        _d((h['temperature_2m'] as List)[i]),
-        _i((h['weather_code'] as List)[i]),
-        _i((h['precipitation_probability'] as List)[i]),
-        _i((h['is_day'] as List)[i]) == 1,
-        _d((h['wind_speed_10m'] as List)[i]),
+        at(hTemp, i),
+        i < hCode.length ? hCode[i] : 0,
+        at(hPop, i).round(),
+        dayAt(i),
+        at(hWind, i),
       ));
     }
 
     final dTimes = (dy['time'] as List).cast<String>();
+    final dCode = blendCodeSeries(dy, 'weather_code', _models);
+    final dMax = blendSeries(dy, 'temperature_2m_max', _models);
+    final dMin = blendSeries(dy, 'temperature_2m_min', _models);
+    final dPop = blendSeries(dy, 'precipitation_probability_max', _models);
+    final dSum = blendSeries(dy, 'precipitation_sum', _models);
+    final dUv = blendSeries(dy, 'uv_index_max', _models);
+    final dWind = blendSeries(dy, 'wind_speed_10m_max', _models);
+    final dSunrise = firstListOf(dy, 'sunrise', _models);
+    final dSunset = firstListOf(dy, 'sunset', _models);
+
     final daily = <DayPoint>[];
     for (var i = 0; i < dTimes.length; i++) {
       daily.add(DayPoint(
         date: DateTime.parse(dTimes[i]),
-        weatherCode: _i((dy['weather_code'] as List)[i]),
-        tempMax: _d((dy['temperature_2m_max'] as List)[i]),
-        tempMin: _d((dy['temperature_2m_min'] as List)[i]),
-        precipitationProbability: _i((dy['precipitation_probability_max'] as List)[i]),
-        precipitationSum: _d((dy['precipitation_sum'] as List)[i]),
-        sunrise: DateTime.parse((dy['sunrise'] as List)[i]),
-        sunset: DateTime.parse((dy['sunset'] as List)[i]),
-        uvIndexMax: _d((dy['uv_index_max'] as List)[i]),
-        windSpeedMax: _d((dy['wind_speed_10m_max'] as List)[i]),
+        weatherCode: i < dCode.length ? dCode[i] : 0,
+        tempMax: at(dMax, i),
+        tempMin: at(dMin, i),
+        precipitationProbability: at(dPop, i).round(),
+        precipitationSum: at(dSum, i),
+        sunrise: DateTime.parse((i < dSunrise.length ? dSunrise[i] : dTimes[i]).toString()),
+        sunset: DateTime.parse((i < dSunset.length ? dSunset[i] : dTimes[i]).toString()),
+        uvIndexMax: at(dUv, i),
+        windSpeedMax: at(dWind, i),
       ));
     }
 
