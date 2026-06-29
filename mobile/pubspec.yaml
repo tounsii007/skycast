@@ -53,6 +53,10 @@ dependencies:
   share_plus: ^13.1.0
   package_info_plus: ^10.1.0
 
+  # Native home-screen / lock-screen widgets (Android AppWidget + iOS WidgetKit),
+  # fed from Dart via a shared store. Display-only here (no interactive callbacks).
+  home_widget: ^0.7.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

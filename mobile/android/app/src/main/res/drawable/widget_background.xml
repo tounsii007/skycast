@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded glass-blue background for the home-screen widget, matching the app's
+     gradient aesthetic. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:startColor="#1E3A8A"
+        android:endColor="#2563EB"
+        android:angle="135" />
+    <corners android:radius="24dp" />
+</shape>

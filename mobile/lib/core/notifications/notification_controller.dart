@@ -5,6 +5,7 @@ import '../../features/severe/domain/alerts.dart';
 import '../../features/severe/domain/official_warning.dart';
 import '../../features/weather/domain/entities/weather_entities.dart';
 import '../../features/weather/presentation/providers/weather_providers.dart';
+import '../home_widget/widget_sync.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/app_providers.dart';
 
@@ -51,6 +52,8 @@ class _NotificationControllerState extends ConsumerState<NotificationController>
     // Raise notifications for newly-appeared alerts (deduped inside the service).
     service.syncAlerts(alerts, _t, placeName: place.name);
     _maybeScheduleBriefing(forecast, alerts);
+    // Refresh the home-screen widget (change-diffed inside WidgetSync).
+    WidgetSync.update(forecast, place, ref.read(unitsProvider), _lang);
   }
 
   void _maybeScheduleBriefing(Forecast forecast, List<WeatherAlert> alerts) {
