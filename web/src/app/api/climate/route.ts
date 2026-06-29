@@ -38,5 +38,20 @@ export async function GET(req: Request): Promise<Response> {
     `&start_date=${start}&end_date=${end}` +
     climateQuery(set) +
     `&timezone=auto`;
-  return proxyJsonResilient(upstream, "public, max-age=86400, s-maxage=86400", req.signal);
+
+  // ERA5 reanalysis of a FINISHED period never changes; only the most recent ~week can
+  // still be backfilled (the archive lags ~5 days). So a range whose end is well in the
+  // past is IMMUTABLE — cache it for MONTHS. This is what keeps the records, normals,
+  // degree days and the 1960→ trend (all built from completed-range pulls) cached instead
+  // of re-hitting the rate-limited archive; only ranges touching the last week stay short.
+  const endTs = Date.parse(`${end}T00:00:00Z`);
+  const FINAL_AFTER_MS = 8 * 24 * 60 * 60_000; // ERA5 ~5-day lag + margin
+  const completed = Number.isFinite(endTs) && Date.now() - endTs > FINAL_AFTER_MS;
+  const NINETY_DAYS = 90 * 24 * 60 * 60; // seconds
+  const cacheControl = completed
+    ? `public, max-age=${NINETY_DAYS}, s-maxage=${NINETY_DAYS}, immutable`
+    : "public, max-age=86400, s-maxage=86400";
+  // Completed ranges also get a long server-side positive cache (skip the upstream
+  // entirely on a hit), so repeat briefs never re-pull a finished decade.
+  return proxyJsonResilient(upstream, cacheControl, req.signal, completed ? NINETY_DAYS * 1000 : undefined);
 }

@@ -17,15 +17,24 @@ describe("GET /api/climate", () => {
     __clearUpstreamCache();
   });
 
-  it("proxies the archive payload with a 24h cache + the validated date range", async () => {
+  it("caches a COMPLETED (immutable) date range for months + passes the validated range", async () => {
     let calledUrl = "";
     vi.stubGlobal("fetch", vi.fn(async (i: string | URL | Request) => { calledUrl = String(i); return ok({ daily: {} }); }));
     const res = await GET(get("lat=48.2&lon=16.37&start=2000-01-01&end=2010-12-31"));
     expect(res.status).toBe(200);
-    expect(res.headers.get("cache-control")).toBe("public, max-age=86400, s-maxage=86400");
+    // end well in the past → finished ERA5 → 90-day immutable cache (records/normals/trend).
+    expect(res.headers.get("cache-control")).toBe("public, max-age=7776000, s-maxage=7776000, immutable");
     expect(calledUrl).toContain("archive");
     expect(calledUrl).toContain("start_date=2000-01-01");
     expect(calledUrl).toContain("end_date=2010-12-31");
+  });
+
+  it("caches a RECENT range (end within the last week) only 24h — it may still backfill", async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    vi.stubGlobal("fetch", vi.fn(async () => ok({ daily: {} })));
+    const res = await GET(get(`lat=48.2&lon=16.37&start=2024-01-01&end=${today}`));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toBe("public, max-age=86400, s-maxage=86400");
   });
 
   it("returns 400 bad_coords for invalid coordinates (no upstream call)", async () => {
