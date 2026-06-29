@@ -77,6 +77,14 @@ describe("blendForecastBody", () => {
     expect(body.current.wind_speed_10m).toBe(15);
   });
 
+  it("exposes the current-temperature model spread (max−min) as confidence", () => {
+    const body = blendForecastBody({
+      current: { temperature_2m_best_match: 10, temperature_2m_ecmwf_ifs025: 14, temperature_2m_icon_seamless: 11 },
+    }) as { current: Record<string, number> };
+    expect(body.current.temperature_2m).toBeCloseTo(11.667, 2);
+    expect(body.current.temperature_2m_spread).toBe(4); // 14 − 10
+  });
+
   it("passes a single-model body through unchanged (no per-model keys)", () => {
     const input = { current: { temperature_2m: 9, time: "t" }, hourly: { temperature_2m: [9, 8] } };
     const body = blendForecastBody(structuredClone(input));

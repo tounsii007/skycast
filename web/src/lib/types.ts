@@ -88,6 +88,9 @@ export interface Forecast {
   current: CurrentWeather;
   hourly: HourPoint[];
   daily: DayPoint[];
+  /** Spread (°C) of the blended models' current temperature — a confidence signal
+   *  (small = models agree). Absent/0 when unknown (single-model / MET Norway fallback). */
+  tempSpread?: number;
 }
 
 export interface AirQuality {

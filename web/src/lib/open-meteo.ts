@@ -161,6 +161,7 @@ interface ForecastCurrent {
   pressure_msl?: number;
   precipitation?: number;
   cloud_cover?: number;
+  temperature_2m_spread?: number; // injected by the multi-model blend (confidence)
 }
 interface ForecastHourly {
   time?: string[];
@@ -323,6 +324,7 @@ export function mapRawForecast(d: RawForecast): Forecast {
     current,
     hourly,
     daily,
+    tempSpread: num(d.current.temperature_2m_spread),
   };
 }
 

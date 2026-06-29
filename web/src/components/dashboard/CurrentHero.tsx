@@ -8,6 +8,7 @@ import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry, canonicalCityName, placeContext } from "@/lib/place-i18n";
+import { confidenceFromSpread, confidenceLabelKey } from "@/lib/forecast-confidence";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
 import { factLevel, factDescriptor, type FactLevel, type FactDescriptorKey } from "@/lib/seo/fact-levels";
@@ -49,6 +50,14 @@ export function CurrentHero() {
   const c = forecast.current;
   const info = weatherInfo(c.weatherCode);
   const today = forecast.daily[0];
+  // Multi-model agreement → forecast confidence (hidden when single-model).
+  const confidence = confidenceFromSpread(forecast.tempSpread);
+  const confCls = {
+    high: "text-emerald-400 bg-emerald-400/15",
+    medium: "text-amber-400 bg-amber-400/15",
+    low: "text-rose-400 bg-rose-400/15",
+    unknown: "",
+  }[confidence];
   const u = units === "imperial" ? "°F" : "°C";
   const spd = units === "imperial" ? "mph" : "km/h";
   const dist = units === "imperial" ? "mi" : "km";
@@ -225,6 +234,15 @@ export function CurrentHero() {
                 </span>
               )}
             </div>
+            {confidence !== "unknown" && (
+              <div
+                className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ${confCls}`}
+                title={t("conf.modelAgreement")}
+              >
+                <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
+                {t("conf.modelAgreement")} · {t(confidenceLabelKey(confidence))}
+              </div>
+            )}
             {today && (
               <>
                 <div className="mt-1 flex items-center gap-3 text-sm text-ink-soft">

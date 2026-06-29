@@ -48,6 +48,14 @@ function blendValues(base: string, vals: unknown[]): number | undefined {
   return isDirection(base) ? circularMean(vals) : mean(vals);
 }
 
+/** Spread (max−min) of the finite per-model values — a confidence signal. 0 with
+ *  fewer than two contributing models. */
+function spread(xs: unknown[]): number {
+  const f = xs.filter(isNum);
+  if (f.length < 2) return 0;
+  return Math.max(...f) - Math.min(...f);
+}
+
 /** Most frequent finite value; ties favour the first (highest-priority) model. */
 function mode(xs: unknown[]): number | undefined {
   const f = xs.filter(isNum);
@@ -83,10 +91,16 @@ function groupByBase(block: Record<string, unknown>): Map<string, string[]> {
   return groups;
 }
 
-function collapseBlock(block: Record<string, unknown>): void {
+function collapseBlock(block: Record<string, unknown>, spreadFor?: string): void {
   for (const [base, keys] of groupByBase(block)) {
     const series = keys.map((k) => block[k]);
     const arrays = series.filter(Array.isArray) as unknown[][];
+
+    // Expose the model spread for a designated scalar (e.g. current temperature) as
+    // a confidence signal, BEFORE the per-model keys are deleted below.
+    if (spreadFor && base === spreadFor && arrays.length === 0) {
+      block[`${base}_spread`] = spread(series);
+    }
 
     if (arrays.length > 0) {
       // Series (hourly/daily).
@@ -123,7 +137,8 @@ export function blendForecastBody(body: unknown): unknown {
   for (const blk of ["current", "hourly", "daily"]) {
     const block = b[blk];
     if (block && typeof block === "object" && !Array.isArray(block)) {
-      collapseBlock(block as Record<string, unknown>);
+      // Surface the current-temperature model spread → forecast confidence.
+      collapseBlock(block as Record<string, unknown>, blk === "current" ? "temperature_2m" : undefined);
     }
   }
   return body;
