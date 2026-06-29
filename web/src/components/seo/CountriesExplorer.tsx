@@ -17,6 +17,8 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { Flag } from "@/components/ui/Flag";
+import { InViewWeatherIcon } from "@/components/ui/InViewWeatherIcon";
+import { localizedCondition } from "@/lib/weather-codes";
 
 interface Country {
   slug: string;
@@ -26,7 +28,7 @@ interface Country {
   lon: number;
 }
 
-type Temp = { min: number; max: number };
+type Temp = { min: number; max: number; code?: number; isDay?: boolean };
 
 // Reuse the existing travel.* region labels (already localized in all 30 app locales).
 const REGIONS: Array<{ key: TravelRegion; labelKey: string }> = [
@@ -51,9 +53,9 @@ const POPULAR_CC = [
 ];
 const POP_RANK = new Map(POPULAR_CC.map((cc, i) => [cc, i]));
 
-// Israel is always placed in the very last group of the list (so it lands among the final
-// entries), per request — independent of its popularity rank.
-const TAIL_CC = new Set(["IL"]);
+// Israel is pinned to the MIDDLE of the browse list (always visible, never last) — see the
+// centering splice in `filtered` below. Per request.
+const CENTER_CC = "IL";
 
 // Stable-per-render pseudo-random key, reshuffled whenever `seed` changes (i.e. on each page
 // open). Drives the alternating order of BOTH the popular block and the long tail so the list
@@ -121,13 +123,13 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
         (region === "worldwide" || inRegion(c.cc, region)) &&
         (!searching || c.label.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)),
     );
-    // While searching → A–Z. Otherwise three groups: popular (0) → long tail (1) → Israel (2,
-    // always last). WITHIN the popular and tail groups the order alternates on every open
-    // (seed); SSR + the first paint (seed 0) keep the stable popular-by-rank / A–Z order so the
-    // page stays crawlable and hydrates without a mismatch.
+    // While searching → A–Z. Otherwise two groups: popular (0) → long tail (1). WITHIN each
+    // group the order alternates on every open (seed); SSR + the first paint (seed 0) keep the
+    // stable popular-by-rank / A–Z order so the page stays crawlable and hydrates without a
+    // mismatch.
     if (searching) return base.sort((a, b) => a.label.localeCompare(b.label, tag));
-    const groupOf = (cc: string) => (TAIL_CC.has(cc) ? 2 : POP_RANK.has(cc) ? 0 : 1);
-    return base.sort((a, b) => {
+    const groupOf = (cc: string) => (POP_RANK.has(cc) ? 0 : 1);
+    const sorted = base.sort((a, b) => {
       const ga = groupOf(a.cc);
       const gb = groupOf(b.cc);
       if (ga !== gb) return ga - gb;
@@ -137,6 +139,14 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
       }
       return shuffleKey(a.cc, seed) - shuffleKey(b.cc, seed);
     });
+    // Pin Israel to the MIDDLE of the list (per request — always visible, never last).
+    // Deterministic, so SSR + the first client paint agree (no hydration mismatch).
+    const ilIdx = sorted.findIndex((c) => c.cc === CENTER_CC);
+    if (ilIdx >= 0) {
+      const [il] = sorted.splice(ilIdx, 1);
+      sorted.splice(Math.floor(sorted.length / 2), 0, il);
+    }
+    return sorted;
   }, [localized, region, q, searching, tag, seed]);
 
   return (
@@ -207,10 +217,15 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
                   <span className="truncate text-sm font-medium text-ink-soft transition group-hover:text-ink">{c.label}</span>
                 </span>
                 {temp && (
-                  <span className="tnum flex shrink-0 items-baseline gap-0.5 text-xs" aria-label={`${fmtTemp(temp.max, units, true, tag)} / ${fmtTemp(temp.min, units, true, tag)}`}>
-                    <span className={hotCls("font-semibold text-hot", temp.max)} style={hotStyle(temp.max)}>{fmtTemp(temp.max, units, false, tag)}°</span>
-                    <span className="text-ink-dim/50">/</span>
-                    <span className="text-cold">{fmtTemp(temp.min, units, false, tag)}°</span>
+                  <span className="flex shrink-0 items-center gap-1.5">
+                    {temp.code != null && (
+                      <InViewWeatherIcon code={temp.code} isDay={temp.isDay} temp={temp.max} label={localizedCondition(temp.code, code)} className="size-5" />
+                    )}
+                    <span className="tnum flex items-baseline gap-0.5 text-xs" aria-label={`${fmtTemp(temp.max, units, true, tag)} / ${fmtTemp(temp.min, units, true, tag)}`}>
+                      <span className={hotCls("font-semibold text-hot", temp.max)} style={hotStyle(temp.max)}>{fmtTemp(temp.max, units, false, tag)}°</span>
+                      <span className="text-ink-dim/50">/</span>
+                      <span className="text-cold">{fmtTemp(temp.min, units, false, tag)}°</span>
+                    </span>
                   </span>
                 )}
               </Link>

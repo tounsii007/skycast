@@ -15,6 +15,8 @@ import { useLocation } from "@/lib/location-context";
 import { fmtTemp } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCity, placeContext } from "@/lib/place-i18n";
+import { InViewWeatherIcon } from "@/components/ui/InViewWeatherIcon";
+import { localizedCondition } from "@/lib/weather-codes";
 import { geocode } from "@/lib/open-meteo";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
 import type { GeoPlace } from "@/lib/types";
@@ -34,7 +36,7 @@ export function CountryCities({
   countryCode,
 }: {
   cities: CityData[];
-  temps?: Record<string, { min: number; max: number }>;
+  temps?: Record<string, { min: number; max: number; code?: number; isDay?: boolean }>;
   prefix: string;
   countryCode: string;
 }) {
@@ -147,10 +149,15 @@ export function CountryCities({
                 <Link href={`${prefix}${c.path}`} className={cardCls}>
                   <span className="truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(c.name, code)}</span>
                   {temp && (
-                    <span className="tnum shrink-0 text-xs" aria-label={`${fmtTemp(temp.max, units, true, tag)} / ${fmtTemp(temp.min, units, true, tag)}`}>
-                      <span className={hotCls("text-hot", temp.max)} style={hotStyle(temp.max)}>{fmtTemp(temp.max, units, false, tag)}°</span>
-                      <span className="text-ink-dim">/</span>
-                      <span className="text-cold">{fmtTemp(temp.min, units, false, tag)}°</span>
+                    <span className="flex shrink-0 items-center gap-1.5">
+                      {temp.code != null && (
+                        <InViewWeatherIcon code={temp.code} isDay={temp.isDay} temp={temp.max} label={localizedCondition(temp.code, code)} className="size-5" />
+                      )}
+                      <span className="tnum text-xs" aria-label={`${fmtTemp(temp.max, units, true, tag)} / ${fmtTemp(temp.min, units, true, tag)}`}>
+                        <span className={hotCls("text-hot", temp.max)} style={hotStyle(temp.max)}>{fmtTemp(temp.max, units, false, tag)}°</span>
+                        <span className="text-ink-dim">/</span>
+                        <span className="text-cold">{fmtTemp(temp.min, units, false, tag)}°</span>
+                      </span>
                     </span>
                   )}
                 </Link>

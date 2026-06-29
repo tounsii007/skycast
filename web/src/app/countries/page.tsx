@@ -33,11 +33,11 @@ export default async function CountriesPage() {
   // One chunked, met.no-backed batch (getBriefsDirect chunks at 200) gives EVERY country a
   // live today min/max — so no country in the grid is ever left without a temperature, which
   // the capped client /api/briefs batch could not guarantee for ~250 coordinates.
-  const temps: Record<string, { min: number; max: number }> = {};
+  const temps: Record<string, { min: number; max: number; code: number; isDay: boolean }> = {};
   const briefs = await getBriefsSparse(countries.map((c) => ({ lat: c.lat, lon: c.lon })));
   countries.forEach((c, i) => {
     const b = briefs[i];
-    if (b) temps[c.cc] = { min: b.tempMin, max: b.tempMax };
+    if (b) temps[c.cc] = { min: b.tempMin, max: b.tempMax, code: b.weatherCode, isDay: b.isDay };
   });
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "" }, { name: "Countries", url: "/countries" }]),

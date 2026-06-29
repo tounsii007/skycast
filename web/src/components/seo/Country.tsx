@@ -20,11 +20,11 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
   // Live today min/max per city, fetched here in one chunked + met.no-backed batch so EVERY
   // city in the grid has a temperature (the capped client batch dropped the long tail). Keyed
   // by "lat,lon" to match the client component's lookup.
-  const cityTemps: Record<string, { min: number; max: number }> = {};
+  const cityTemps: Record<string, { min: number; max: number; code: number; isDay: boolean }> = {};
   const briefs = await getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
   cities.forEach((c, i) => {
     const b = briefs[i];
-    if (b) cityTemps[`${c.lat},${c.lon}`] = { min: b.tempMin, max: b.tempMax };
+    if (b) cityTemps[`${c.lat},${c.lon}`] = { min: b.tempMin, max: b.tempMax, code: b.weatherCode, isDay: b.isDay };
   });
   const regions = regionsOf(countryCode, 24);
   const airports = airportsOf(countryCode, 6); // EN-only family; shown on the EN hub
