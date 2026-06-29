@@ -167,3 +167,52 @@ self.addEventListener("fetch", (event) => {
   // Everything else same-origin (icons, svg, fonts, manifest) → SWR.
   event.respondWith(staleWhileRevalidate(request, RUNTIME));
 });
+
+/*
+ * WEB PUSH — severe-weather alerts.
+ *
+ * The server (see /api/push/send) sends a JSON payload describing the top alert
+ * for a subscribed location. We render it as a system notification; a tap focuses
+ * an open tab (or opens the deep link). Both handlers fail safe: a malformed or
+ * bodyless push still shows a generic notification rather than throwing.
+ */
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+  const title = data.title || "Weathervio";
+  const options = {
+    body: data.body || "",
+    tag: data.tag || "weathervio-alert", // collapse repeat alerts for the same place
+    renotify: Boolean(data.renotify),
+    icon: data.icon || "/icon-192.png",
+    badge: "/icon-192.png",
+    data: { url: data.url || "/" },
+    requireInteraction: data.severity === "warning",
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = (event.notification.data && event.notification.data.url) || "/";
+  event.waitUntil(
+    (async () => {
+      const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      // Reuse a tab already on our origin if one is open.
+      for (const client of all) {
+        if (client.url && new URL(client.url).origin === self.location.origin && "focus" in client) {
+          await client.focus();
+          if ("navigate" in client && target !== "/") {
+            try { await client.navigate(target); } catch { /* cross-doc nav blocked — ignore */ }
+          }
+          return;
+        }
+      }
+      if (self.clients.openWindow) await self.clients.openWindow(target);
+    })(),
+  );
+});

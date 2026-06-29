@@ -12,6 +12,7 @@ import {
   WindCard,
 } from "@/components/dashboard/Metrics";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
+import { WeatherAlertsOptIn } from "@/components/shell/WeatherAlertsOptIn";
 import { NextHoursTempCard, NextHoursPrecipCard } from "@/components/dashboard/NextHours";
 import { StatsChart } from "@/components/dashboard/StatsChart";
 import { TravelCard } from "@/components/dashboard/TravelCard";
@@ -84,6 +85,7 @@ export default function DashboardPage() {
           times, then the travel ranking. */}
       <div className="grid content-start gap-3 sm:gap-4">
         <AlertsCard />
+        <WeatherAlertsOptIn />
         <CopilotRecommendations showSun={false} />
         <SunriseSunsetCard />
         <TravelCard />
