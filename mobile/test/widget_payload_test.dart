@@ -75,7 +75,7 @@ void main() {
       expect(d['low'], '14°');
       expect(d['condition'], 'Gewitter'); // WMO 95 → thunder, German
       expect(d['icon'], '⛈️');
-      expect(d['updated'], '09:05');
+      expect(d['updated'], '09:05'); // init-free 24h HH:mm
     });
 
     test('respects imperial units', () {

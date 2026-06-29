@@ -47,6 +47,8 @@ Map<String, String> buildWidgetData(
     'high': today != null ? fmtTemp(today.tempMax, units) : '',
     'low': today != null ? fmtTemp(today.tempMin, units) : '',
     'icon': widgetEmoji(c.weatherCode, isDay: c.isDay),
+    // 24h HH:mm — locale-independent and init-free, so this best-effort payload
+    // never throws (DateFormat.jm(lang) needs locale data that may be absent).
     'updated': '${two(t.hour)}:${two(t.minute)}',
   };
 }
