@@ -6,6 +6,8 @@ import '../../features/severe/domain/official_warning.dart';
 import '../../features/weather/domain/entities/weather_entities.dart';
 import '../../features/weather/presentation/providers/weather_providers.dart';
 import '../home_widget/widget_sync.dart';
+import '../l10n/locale_provider.dart';
+import '../../core/utils/units.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/app_providers.dart';
 
@@ -52,8 +54,17 @@ class _NotificationControllerState extends ConsumerState<NotificationController>
     // Raise notifications for newly-appeared alerts (deduped inside the service).
     service.syncAlerts(alerts, _t, placeName: place.name);
     _maybeScheduleBriefing(forecast, alerts);
-    // Refresh the home-screen widget (change-diffed inside WidgetSync).
-    WidgetSync.update(forecast, place, ref.read(unitsProvider), _lang);
+    _refreshWidget();
+  }
+
+  /// Pushes the latest forecast to the home-screen widget (change-diffed inside
+  /// WidgetSync, so a no-op when nothing visible changed). Called on new forecast
+  /// data AND when units/language change — those reformat the widget text without
+  /// refetching the forecast.
+  void _refreshWidget() {
+    final f = ref.read(forecastProvider).asData?.value;
+    if (f == null) return;
+    WidgetSync.update(f, ref.read(selectedPlaceProvider), ref.read(unitsProvider), _lang);
   }
 
   void _maybeScheduleBriefing(Forecast forecast, List<WeatherAlert> alerts) {
@@ -107,6 +118,9 @@ class _NotificationControllerState extends ConsumerState<NotificationController>
       final place = ref.read(selectedPlaceProvider);
       ref.read(notificationServiceProvider).syncWarnings(warnings, placeName: place.name);
     });
+    // Reformat the widget when the user switches units or language (no refetch).
+    ref.listen<UnitSystem>(unitsProvider, (_, _) => _refreshWidget());
+    ref.listen<Locale?>(localeProvider, (_, _) => _refreshWidget());
 
     return widget.child;
   }
