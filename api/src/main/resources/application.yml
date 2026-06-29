@@ -9,7 +9,7 @@ server:
 
 spring:
   application:
-    name: skycast-api
+    name: weathervio-api
   # Java 21+ virtual threads — one carrier thread per upstream call, cheap fan-out.
   threads:
     virtual:
@@ -118,7 +118,7 @@ resilience4j:
         record-exceptions:
           - org.springframework.web.client.ResourceAccessException
           - org.springframework.web.client.HttpServerErrorException
-          - com.skycast.api.exception.UpstreamException
+          - com.weathervio.api.exception.UpstreamException
       rainviewer:
         sliding-window-type: COUNT_BASED
         sliding-window-size: 20
@@ -130,7 +130,7 @@ resilience4j:
         record-exceptions:
           - org.springframework.web.client.ResourceAccessException
           - org.springframework.web.client.HttpServerErrorException
-          - com.skycast.api.exception.UpstreamException
+          - com.weathervio.api.exception.UpstreamException
 
 springdoc:
   swagger-ui:
