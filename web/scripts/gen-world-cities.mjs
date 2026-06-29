@@ -37,6 +37,7 @@ const MIN_POP = 30000;
 const DEEP = {
   AU: 0,
   CA: 0,
+  NZ: 0,
 };
 
 // Real settlements only — feature_class "P" with a populated-place code. Drops
