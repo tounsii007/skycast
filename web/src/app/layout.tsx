@@ -9,6 +9,7 @@ import { LocaleRedirect } from "@/components/seo/LocaleRedirect";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { AdSenseScript } from "@/components/ads";
 import { CookieConsent } from "@/components/legal/CookieConsent";
+import { InstallPrompt } from "@/components/shell/InstallPrompt";
 import { SITE_URL } from "@/lib/site";
 import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { APP_VERSION } from "@/lib/version";
@@ -101,6 +102,8 @@ export default function RootLayout({
           <AppShell footer={<SeoFooter />}>{children}</AppShell>
           {/* GDPR consent banner — localized; drives Consent Mode for AdSense. */}
           <CookieConsent />
+          {/* PWA "add to home screen" prompt — retention lever (installed users return more). */}
+          <InstallPrompt />
         </Providers>
         <ServiceWorker />
         {/* Google AdSense loader — renders nothing unless ads are enabled AND a

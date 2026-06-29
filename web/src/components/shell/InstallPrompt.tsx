@@ -1,0 +1,100 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Download, X } from "lucide-react";
+import { useLocale } from "@/lib/i18n";
+import { SITE_NAME } from "@/lib/site";
+
+/**
+ * Tasteful "Add to home screen" (PWA install) prompt — a retention lever: an installed
+ * weather app gets opened far more often than a bookmark, which lifts return visits (and so
+ * pageviews). Uses the standard `beforeinstallprompt` (Android / desktop Chrome+Edge); iOS
+ * Safari doesn't fire it, so iOS simply never sees this (no nag). Shows ONCE, never again
+ * once installed or dismissed (localStorage), and sits above the mobile bottom nav.
+ */
+const DISMISS_KEY = "weathervio.install.dismissed";
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+export function InstallPrompt() {
+  const { t } = useLocale();
+  const [evt, setEvt] = useState<BeforeInstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    // Already installed (standalone display mode / iOS standalone) → never show.
+    const nav = navigator as Navigator & { standalone?: boolean };
+    const standalone = window.matchMedia?.("(display-mode: standalone)").matches || nav.standalone === true;
+    if (standalone) return;
+    try {
+      if (localStorage.getItem(DISMISS_KEY) === "1") return;
+    } catch {
+      /* storage blocked — fine, just show */
+    }
+    const onBip = (e: Event) => {
+      e.preventDefault(); // keep the browser's mini-infobar; we render our own UI
+      setEvt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener("beforeinstallprompt", onBip);
+    return () => window.removeEventListener("beforeinstallprompt", onBip);
+  }, []);
+
+  if (!evt) return null;
+
+  const remember = () => {
+    try {
+      localStorage.setItem(DISMISS_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+  };
+  const dismiss = () => {
+    setEvt(null);
+    remember();
+  };
+  const install = async () => {
+    setEvt(null);
+    remember();
+    try {
+      await evt.prompt();
+      await evt.userChoice;
+    } catch {
+      /* user cancelled / unsupported — nothing to do */
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-md rounded-2xl glass-strong p-3 shadow-2xl ring-1 ring-white/10 lg:bottom-4"
+      role="dialog"
+      aria-label={SITE_NAME}
+    >
+      <div className="flex items-center gap-3">
+        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/15 text-brand">
+          <Download className="size-5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-ink">{SITE_NAME}</p>
+          <p className="line-clamp-2 text-xs text-ink-soft">{t("install.body")}</p>
+        </div>
+        <button
+          type="button"
+          onClick={install}
+          className="shrink-0 rounded-full bg-brand px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+        >
+          {t("install.cta")}
+        </button>
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label={t("act.close") || "Close"}
+          className="shrink-0 rounded-full p-1.5 text-ink-dim transition hover:bg-white/5 hover:text-ink"
+        >
+          <X className="size-4" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
