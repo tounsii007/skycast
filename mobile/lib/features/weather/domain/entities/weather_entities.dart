@@ -212,6 +212,12 @@ class Forecast {
   final CurrentWeather current;
   final List<HourPoint> hourly;
   final List<DayPoint> daily;
+
+  /// Spread (°C) between the blended models' current temperature — a confidence
+  /// signal (small = models agree = high confidence). 0 when unknown (single-model
+  /// response or the backend consensus path). See forecast_confidence.dart.
+  final double tempSpread;
+
   const Forecast({
     required this.latitude,
     required this.longitude,
@@ -219,12 +225,14 @@ class Forecast {
     required this.current,
     required this.hourly,
     required this.daily,
+    this.tempSpread = 0,
   });
 
   Map<String, dynamic> toJson() => {
         'latitude': latitude,
         'longitude': longitude,
         'timezone': timezone,
+        'tempSpread': tempSpread,
         'current': current.toJson(),
         'hourly': [for (final h in hourly) h.toJson()],
         'daily': [for (final d in daily) d.toJson()],
@@ -234,6 +242,7 @@ class Forecast {
         latitude: (j['latitude'] as num).toDouble(),
         longitude: (j['longitude'] as num).toDouble(),
         timezone: j['timezone'] as String,
+        tempSpread: (j['tempSpread'] as num?)?.toDouble() ?? 0,
         current: CurrentWeather.fromJson(j['current'] as Map<String, dynamic>),
         hourly: [for (final h in (j['hourly'] as List)) HourPoint.fromJson(h as Map<String, dynamic>)],
         daily: [for (final d in (j['daily'] as List)) DayPoint.fromJson(d as Map<String, dynamic>)],

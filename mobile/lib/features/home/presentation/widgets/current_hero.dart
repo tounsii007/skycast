@@ -10,6 +10,8 @@ import '../../../../core/widgets/animated_weather_icon.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/widgets/pulse.dart';
 import '../../../weather/domain/entities/weather_entities.dart';
+import '../../../weather/domain/forecast_confidence.dart';
+import '../../../weather/presentation/widgets/confidence_chip.dart';
 
 class CurrentHero extends StatelessWidget {
   final Forecast forecast;
@@ -185,6 +187,15 @@ class CurrentHero extends StatelessWidget {
               ),
             ],
           ),
+          // Multi-model agreement → forecast confidence (hidden when single-model).
+          if (confidenceFromSpread(forecast.tempSpread) != ForecastConfidence.unknown) ...[
+            const SizedBox(height: 12),
+            ConfidenceChip(
+              level: confidenceFromSpread(forecast.tempSpread),
+              label: '${context.l10n.t('conf.modelAgreement')} · '
+                  '${context.l10n.t(confidenceLabelKey(confidenceFromSpread(forecast.tempSpread)))}',
+            ),
+          ],
         ],
       ),
     ).animate().fadeIn(duration: 450.ms).moveY(begin: 10, end: 0);

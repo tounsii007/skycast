@@ -152,6 +152,8 @@ class OpenMeteoApi {
       current: current,
       hourly: hourly,
       daily: daily,
+      // Model disagreement on the current temperature → a confidence signal.
+      tempSpread: modelSpread(c, 'temperature_2m', _models),
     );
   }
 
