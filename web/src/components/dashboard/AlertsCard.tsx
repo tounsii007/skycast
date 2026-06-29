@@ -105,11 +105,15 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
   }
 
   const top = alerts[0];
-  return (
+  // On opted-in views (adWhenClear) the panel sizes to its content — one warning
+  // yields a short card instead of stretching to match the tall sunrise arc — so
+  // an ad can fill the space freed below (see the wrapper at the return). On the
+  // dashboard sidebar (adWhenClear false) it keeps h-full to fill its column.
+  const card = (
     <GlassCard
       edge="spin"
       edgeColor={severityColor[top.severity]}
-      className="group flex h-full flex-col"
+      className={`group flex flex-col${adWhenClear ? "" : " h-full"}`}
       style={{ borderColor: `${severityColor[top.severity]}55` } as React.CSSProperties}
     >
       {/* Labelled landmark wrapping the alert content (GlassCard renders a plain
@@ -172,4 +176,19 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
       </div>
     </GlassCard>
   );
+
+  // Opted-in views: keep the panel at its content height and let an ad take the
+  // space freed beside the tall sunrise arc (only when an ad will really render —
+  // live in prod or the dev placeholder, and never for premium users).
+  if (adWhenClear && !isPremium && (IS_DEV || isAdFormatConfigured("rectangle"))) {
+    return (
+      <div className="flex h-full flex-col gap-4">
+        {card}
+        <div className="flex-1">
+          <AdUnit format="rectangle" visibilityClassName="block" />
+        </div>
+      </div>
+    );
+  }
+  return card;
 }
