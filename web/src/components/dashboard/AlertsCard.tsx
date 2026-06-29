@@ -141,12 +141,12 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
           </span>
         </div>
         <div className="mt-3 flex flex-col gap-2">
-          {alerts.slice(0, 3).map((a, i) => (
+          {alerts.map((a, i) => (
             <motion.div
               key={a.id}
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: i * 0.06 }}
+              transition={{ delay: Math.min(i, 6) * 0.06 }}
               className="rounded-2xl p-3"
               style={{ background: `${severityColor[a.severity]}12` }}
             >
