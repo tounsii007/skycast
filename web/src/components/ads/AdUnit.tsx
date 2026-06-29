@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import {
@@ -49,18 +49,37 @@ export function AdUnit({ format, className, visibilityClassName }: Props) {
   const isPremium = usePremium();
   const { code: localeCode } = useLocale();
   const pushed = useRef(false);
+  const containerRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
 
   const live = shouldShowAds({ format, isPremium }) && Boolean(slot);
 
+  // LAZY-LOAD: only request the ad once its slot scrolls within ~600px of the viewport.
+  // Raises the viewable-impression rate (AdSense rewards viewability with better fill/CPM →
+  // higher RPM) and protects Core Web Vitals (off-screen ad fetches no longer compete with
+  // the LCP). A display:none slot (responsive `hidden md:block` etc.) never intersects, so a
+  // hidden unit never fires a wasted request. No IntersectionObserver → load immediately.
   useEffect(() => {
-    if (!live || pushed.current) return;
+    if (!live) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") { setInView(true); return; }
+    const io = new IntersectionObserver(
+      (entries) => { for (const e of entries) if (e.isIntersecting) { setInView(true); io.disconnect(); break; } },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [live]);
+
+  useEffect(() => {
+    if (!live || !inView || pushed.current) return;
     pushed.current = true;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
       // AdSense not loaded / blocked by an ad-blocker — never break the page.
     }
-  }, [live]);
+  }, [live, inView]);
 
   // Premium → no ads, ever.
   if (isPremium) return null;
@@ -82,7 +101,7 @@ export function AdUnit({ format, className, visibilityClassName }: Props) {
 
   // Live ad.
   return (
-    <AdFrame format={format} label={adLabel(localeCode)} className={className} visibilityClassName={visibilityClassName}>
+    <AdFrame format={format} label={adLabel(localeCode)} className={className} visibilityClassName={visibilityClassName} containerRef={containerRef}>
       <ins
         className="adsbygoogle"
         style={meta.fixed ? { display: "inline-block", width: meta.fixed.width, height: meta.fixed.height } : { display: "block" }}
@@ -107,6 +126,7 @@ function AdFrame({
   className,
   visibilityClassName,
   placeholder,
+  containerRef,
   children,
 }: {
   format: AdFormat;
@@ -114,11 +134,13 @@ function AdFrame({
   className?: string;
   visibilityClassName?: string;
   placeholder?: boolean;
+  containerRef?: React.Ref<HTMLElement>;
   children: React.ReactNode;
 }) {
   const meta = AD_FORMAT[format];
   return (
     <aside
+      ref={containerRef}
       role="complementary"
       aria-label={label}
       className={cn("ad-slot my-6", visibilityClassName ?? meta.visibilityClass, meta.maxWidthClass, className)}
