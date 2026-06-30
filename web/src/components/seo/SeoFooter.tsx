@@ -21,7 +21,7 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
 // City pool — {English name (for localizedCity), canonical EN path}. Rotated 10-at-a-time.
 const CITY_POOL: Array<[string, string]> = [
-  ["London", "/weather/united-kingdom/london"], ["New York City", "/weather/united-states/new-york-city"],
+  ["London", "/weather/united-kingdom/london"], ["New York", "/weather/united-states/new-york-city"],
   ["Paris", "/weather/france/paris"], ["Tokyo", "/weather/japan/tokyo"], ["Berlin", "/weather/germany/berlin"],
   ["Sydney", "/weather/australia/sydney"], ["Madrid", "/weather/spain/madrid"], ["Rome", "/weather/italy/rome"],
   ["Toronto", "/weather/canada/toronto"], ["Amsterdam", "/weather/netherlands/amsterdam"],

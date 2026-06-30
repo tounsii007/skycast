@@ -26,11 +26,16 @@ import type { UnitSystem } from "@/lib/types";
 // Bengali numeral systems + RTL scripts. Each carries its EXPECTED native
 // numbering system so the cross-locale glyph checks below are grounded, not
 // guessed.
+// `ar`/`fa` carry nu="latn": by product decision the app forces Western digits
+// for the RTL locales (see withDigits in lib/units.ts), so their formatted output
+// is Latin even though the script is RTL. `bn` keeps its native Bengali digits —
+// only ar/fa are forced — so the round-trip helper still exercises a non-Western
+// numbering system.
 const LOCALES: { tag: string; nu: "latn" | "arab" | "arabext" | "beng"; rtl: boolean }[] = [
   { tag: "de", nu: "latn", rtl: false },
   { tag: "en", nu: "latn", rtl: false },
-  { tag: "ar", nu: "arab", rtl: true },
-  { tag: "fa", nu: "arabext", rtl: true },
+  { tag: "ar", nu: "latn", rtl: true }, // RTL, but digits forced to Western (latn)
+  { tag: "fa", nu: "latn", rtl: true }, // RTL, but digits forced to Western (latn)
   { tag: "hi", nu: "latn", rtl: false }, // Hindi defaults to Western digits in ICU
   { tag: "bn", nu: "beng", rtl: false },
 ];
@@ -327,13 +332,13 @@ describe("fmtNum across numeral systems — value preserved, only glyphs differ"
     }
   });
 
-  it("honours caller fraction-digit options consistently in native scripts", () => {
+  it("honours caller fraction-digit options for the RTL locales (Western digits)", () => {
     const en = fmtNum(3.14159, "en", { maximumFractionDigits: 2 });
     expect(en).toBe("3.14");
-    // ar with 2 fraction digits → "٣٫١٤" (Arabic decimal separator U+066B).
+    // ar renders Western digits ("3٫14" — Latin numerals, Arabic decimal sep U+066B).
     const ar = fmtNum(3.14159, "ar", { maximumFractionDigits: 2 });
-    expect(ar).not.toMatch(/[0-9]/); // fully native digits
-    expect(toWesternDigits(ar, "arab").replace(/[^\d.]/g, "")).toMatch(/^3.?14$/);
+    expect(ar).toMatch(/[0-9]/); // Western digits, not Arabic-Indic
+    expect(ar.replace(/[^\d.]/g, "")).toMatch(/^3.?14$/);
   });
 
   it("keeps an explicit -u-nu- override (latn) verbatim even for RTL bases", () => {
@@ -455,10 +460,16 @@ describe("fmtClock — locales, numeral systems, extreme zones (no drift)", () =
     expect(fmtClock("2024-02-29T23:59", "de")).toBe("23:59"); // leap day, no overflow
   });
 
-  it("renders native digits for ar/fa/bn and keeps Western for de/en/hi", () => {
-    // ar / fa / bn are native-numeral; the HH:MM digits must NOT be ASCII 0-9.
-    expect(fmtClock("2026-06-19T14:05", "ar")).not.toMatch(/[0-9]/);
-    expect(fmtClock("2026-06-19T14:05", "fa")).not.toMatch(/[0-9]/);
+  it("forces Western digits for ar/fa (and keeps them for de/en/hi); only bn stays native", () => {
+    // ar / fa are RTL but their HH:MM digits are forced to Western (latn). Their
+    // CLDR clock convention (ar-SA is 12h, "م"/"ص") is irrelevant — assert the
+    // DIGIT SCRIPT: Western numerals present, Arabic-Indic/Persian absent.
+    for (const tag of ["ar", "fa"]) {
+      const s = fmtClock("2026-06-19T14:05", tag);
+      expect(s).toMatch(/[0-9]/);
+      expect(s).not.toMatch(/[٠-٩۰-۹]/);
+    }
+    // bn keeps its native Bengali numerals — NOT ASCII 0-9.
     expect(fmtClock("2026-06-19T14:05", "bn")).not.toMatch(/[0-9]/);
     // Western-numeral locales DO contain ASCII digits.
     expect(fmtClock("2026-06-19T14:05", "de")).toMatch(/[0-9]/);

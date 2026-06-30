@@ -211,9 +211,9 @@ describe("answer — localization", () => {
     expect(a).not.toContain("without an umbrella");
   });
 
-  it("renders native Arabic-Indic digits in temperature answers (lang=ar)", () => {
+  it("renders Western digits in temperature answers (lang=ar — RTL forced to latn)", () => {
     const a = answer("ما درجة الحرارة؟", ctx({ lang: "ar", forecast: forecast({ current: cur({ temperature: 23 }) }) }));
-    expect(a).toContain("٢٣");
+    expect(a).toContain("23");
   });
 });
 

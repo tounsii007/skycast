@@ -3,6 +3,7 @@ import { weatherInfo } from "./weather-codes";
 import { compass, fmtNum, fmtSpeed, fmtTemp, fmtZoned, toTemp } from "./units";
 import { CopilotL10n } from "./copilot-i18n";
 import { localeTag } from "./i18n";
+import { latnDigits } from "./intl-cache";
 
 export interface CopilotContext {
   place: GeoPlace;
@@ -366,14 +367,17 @@ function nextRainHour(
  *  naive-local Open-Meteo strings render verbatim (UTC-pinned), met.no UTC-Z
  *  instants format in `tz`. (Was browser-local for both → wrong cross-zone hour.) */
 function hourLabel(iso: string, lang: string, tz?: string): string {
+  // Force Western digits for ar/fa (latnDigits) so the hour matches the rest of
+  // the UI's Latin numerals instead of rendering Arabic-Indic / Persian.
+  const tag = latnDigits(lang);
   try {
     if (/(Z|[+-]\d\d:?\d\d)$/.test(iso)) {
-      return new Intl.DateTimeFormat(lang, { hour: "numeric", timeZone: tz }).format(new Date(iso));
+      return new Intl.DateTimeFormat(tag, { hour: "numeric", timeZone: tz }).format(new Date(iso));
     }
     const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(iso);
     if (!m) return "";
     const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] ?? "0"), +(m[5] ?? "0")));
-    return new Intl.DateTimeFormat(lang, { hour: "numeric", timeZone: "UTC" }).format(d);
+    return new Intl.DateTimeFormat(tag, { hour: "numeric", timeZone: "UTC" }).format(d);
   } catch {
     return "";
   }

@@ -200,8 +200,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Airport / airfield places get the ambient flying-aircraft hero animation.
   const isAirport = /flughafen|airport|a[ée]roport|aeropuerto|aeroporto|luchthaven|lufthavn|flygplats|airfield/i.test(city.name);
 
+  // Via fmtZoned (not a bare toLocaleDateString) so ar/fa render Western day
+  // numbers — fmtZoned routes through withDigits, which forces Latin digits for
+  // the RTL locales. A bare toLocaleDateString(bcp, …) would emit Arabic-Indic.
   const fmtDay = (iso: string) =>
-    new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+    fmtZoned(iso, bcp, { weekday: "short", day: "numeric", month: "short" });
   const condOf = (wc: number) => conditionLabel(weatherInfo(wc).kind, lang);
 
   // ── Expandable 16-day detail data (precomputed server-side so the SSR markup stays
@@ -298,14 +301,17 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     vLead = `Hour-by-hour weather for ${city.name}, ${country} over the next 24 hours: temperature, rain chance and conditions. Currently ${round(c.temperature)}°C and ${cond.toLowerCase()}.`;
   }
 
+  // Use the LOCALIZED city name inside the FAQ question/answer templates so an
+  // ar/fa page reads "…في دبي…" not "…في Dubai…" (the template is translated, the
+  // interpolated name must be too).
   const faqs = [
-    { q: t.faqWeatherToday(city.name), a: summary },
-    { q: t.faqTempNow(city.name), a: localizeDigits(t.faqTempA(city.name, round(c.temperature), cond, feels != null ? round(feels) : null), lang) },
+    { q: t.faqWeatherToday(cityLoc), a: summary },
+    { q: t.faqTempNow(cityLoc), a: localizeDigits(t.faqTempA(cityLoc, round(c.temperature), cond, feels != null ? round(feels) : null), lang) },
   ];
   if (today) {
     faqs.push({
-      q: t.faqRain(city.name),
-      a: localizeDigits(t.faqRainA(city.name, round(today.precipitationProbability)), lang),
+      q: t.faqRain(cityLoc),
+      a: localizeDigits(t.faqRainA(cityLoc, round(today.precipitationProbability)), lang),
     });
   }
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
@@ -441,13 +447,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
       {hours.length >= 6 && (
         <section className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>
-          <h2 className="text-sm font-semibold text-ink">{t.next24h(city.name)}</h2>
+          <h2 className="text-sm font-semibold text-ink">{t.next24h(cityLoc)}</h2>
           <div className="mt-3">
             <CityHourly
             times={hours.map((h) => h.time)}
             temps={hours.map((h) => h.temperature)}
             timezone={fc.timezone}
-            ariaLabel={t.hourlyAria(city.name)}
+            ariaLabel={t.hourlyAria(cityLoc)}
             peakRain={(() => {
               const mp = Math.max(...hours.map((h) => h.precipitationProbability), 0);
               return mp > 0 ? localizeDigits(t.peakRain(round(mp)), lang) : null;
@@ -489,14 +495,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />
       </div>
 
-      <section className="rounded-3xl glass p-5" aria-label={t.moreFor(city.name)}>
-        <h2 className="text-sm font-semibold text-ink">{t.moreFor(city.name)}</h2>
+      <section className="rounded-3xl glass p-5" aria-label={t.moreFor(cityLoc)}>
+        <h2 className="text-sm font-semibold text-ink">{t.moreFor(cityLoc)}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.airQuality}</Link>
           {hasPollen && (
             <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.pollenForecast}</Link>
           )}
-          <Link href={`${weatherPrefix}/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.bestWeatherIn(country)}</Link>
+          <Link href={`${weatherPrefix}/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.bestWeatherIn(countryLoc)}</Link>
           {/* The vertical/secondary families are EN-only routes, so contextual links to
               them are emitted on the EN city page (avoids de→en cross-language links on
               the localized pages) — giving every one of those families rich inbound links. */}
@@ -524,7 +530,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink"
               >
                 <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
-                {n.name}
+                {localizedCity(n.name, lang)}
                 {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
               </Link>
             );

@@ -56,11 +56,11 @@ describe("fmtNum", () => {
   it("honors caller-supplied fraction-digit options", () => {
     expect(fmtNum(3.14159, "en", { maximumFractionDigits: 2 })).toBe("3.14");
   });
-  it("renders Arabic-Indic digits for the ar locale (native-digit path)", () => {
-    expect(fmtNum(23, "ar")).toBe("٢٣");
+  it("renders Western digits for the ar locale (RTL forced to latn)", () => {
+    expect(fmtNum(23, "ar")).toBe("23");
   });
-  it("renders extended Persian digits for the fa locale", () => {
-    expect(fmtNum(23, "fa")).toBe("۲۳");
+  it("renders Western digits for the fa locale (RTL forced to latn)", () => {
+    expect(fmtNum(23, "fa")).toBe("23");
   });
   it("keeps an explicit -u-nu- numbering-system tag untouched", () => {
     // A tag that already carries a numbering-system extension should be used
@@ -80,8 +80,8 @@ describe("fmtTemp", () => {
   it("omits the degree sign when withDeg is false", () => {
     expect(fmtTemp(20, "metric", false)).toBe("20");
   });
-  it("renders native digits when a locale tag is supplied", () => {
-    expect(fmtTemp(23, "metric", true, "ar")).toBe("٢٣°");
+  it("renders Western digits for an RTL locale tag (ar forced to latn)", () => {
+    expect(fmtTemp(23, "metric", true, "ar")).toBe("23°");
   });
   it("uses the byte-identical Latin path when no tag is given", () => {
     expect(fmtTemp(-5, "metric", false)).toBe("-5");
@@ -95,8 +95,8 @@ describe("fmtSpeed", () => {
   it("converts to mph for imperial", () => {
     expect(fmtSpeed(100, "imperial")).toBe("62");
   });
-  it("renders native digits when a locale tag is supplied", () => {
-    expect(fmtSpeed(23, "metric", "ar")).toBe("٢٣");
+  it("renders Western digits for an RTL locale tag (ar forced to latn)", () => {
+    expect(fmtSpeed(23, "metric", "ar")).toBe("23");
   });
 });
 
@@ -193,8 +193,12 @@ describe("fmtClock — naive-local wall-clock formatting", () => {
     expect(s.toUpperCase()).toContain("PM");
   });
 
-  it("renders Arabic-Indic digits for ar (no Western digits)", () => {
-    expect(fmtClock("2026-06-19T14:00", "ar")).not.toMatch(/[0-9]/);
+  it("renders Western digits for ar (RTL forced to latn)", () => {
+    // ar-SA defaults to a 12-hour clock ("02:00 م"), so assert the DIGIT SCRIPT,
+    // not the clock convention: Western numerals present, no Arabic-Indic ones.
+    const s = fmtClock("2026-06-19T14:00", "ar");
+    expect(s).toMatch(/[0-9]/);
+    expect(s).not.toMatch(/[٠-٩]/);
   });
 
   it("does NOT drift with the host timezone (UTC-pinned)", () => {
