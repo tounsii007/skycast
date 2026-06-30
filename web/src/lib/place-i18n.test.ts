@@ -128,4 +128,14 @@ describe("city exonyms localize per language", () => {
     expect(localizedCity("Nowhereville", "fr")).toBe("Nowhereville");
     expect(localizedCity("", "fr")).toBe("");
   });
+
+  it("localizes curated neighbourhoods/districts for ar/fa (incl. diacritics)", () => {
+    expect(localizedCity("Downtown Dubai", "ar")).toBe("وسط مدينة دبي");
+    expect(localizedCity("Business Bay", "fa")).toBe("خلیج تجاری");
+    expect(localizedCity("Jumayrā", "ar")).toBe("جميرا");
+    expect(localizedCity("As Saţwah", "ar")).toBe("السطوة");
+    expect(localizedCity("Al Bada'a", "fa")).toBe("البدع");
+    // LTR locales are unaffected (no entry → unchanged).
+    expect(localizedCity("Business Bay", "de")).toBe("Business Bay");
+  });
 });

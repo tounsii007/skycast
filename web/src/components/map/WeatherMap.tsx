@@ -111,7 +111,13 @@ const carto = (layer: string): string[] => [`/api/tiles/carto/${layer}/{z}/{x}/{
 
 /** Initial MapLibre style: base + labels rasters for the default basemap. Radar /
  *  field overlays are inserted later, BELOW the labels layer (so place names stay
- *  readable through precipitation). Basemap switches re-add only the base layer. */
+ *  readable through precipitation). Basemap switches re-add only the base layer.
+ *
+ *  NOTE on i18n: the basemap label RASTER (Carto) bakes place names into the tile
+ *  image, so they render in the provider's script (mostly local/English) and CANNOT
+ *  be localized client-side — localizing them would require a VECTOR basemap with
+ *  per-language label layers. The interactive overlays WE draw (city/country pills
+ *  and labels) ARE localized via localizedCity/localizedCountry below. */
 function buildInitialStyle(key: BasemapKey): StyleSpecification {
   const bm = BASEMAPS[key];
   return {

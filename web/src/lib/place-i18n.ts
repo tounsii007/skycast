@@ -248,9 +248,38 @@ const CITY_EXONYMS: Names[] = [
   { en: "Melbourne", fr: "Melbourne", de: "Melbourne", es: "Melbourne", it: "Melbourne", ru: "Мельбурн", uk: "Мельбурн", el: "Μελβούρνη", ar: "ملبورن", fa: "ملبورن" },
 ];
 
-/** alias (lower-cased spelling) → names record. */
+/**
+ * Curated exonyms for NEIGHBOURHOODS / city districts (the "nearby" chips and map
+ * pins surface these for big metros). Geocoders return them in English/transliterated
+ * form with no ar/fa, so without a curated entry an Arabic Dubai page lists its own
+ * districts in Latin. Keyed by the EXACT spelling the dataset emits (incl. diacritics:
+ * "Jumayrā", "As Saţwah"). Seeded with Dubai; extend per metro as needed. Folded into
+ * the same lookup as cities, so localizedCity() resolves them transparently.
+ */
+const LOCALITY_EXONYMS: Names[] = [
+  { en: "Downtown Dubai", ar: "وسط مدينة دبي", fa: "مرکز شهر دبی" },
+  { en: "Business Bay", ar: "الخليج التجاري", fa: "خلیج تجاری" },
+  { en: "Dubai International Financial Centre", ar: "مركز دبي المالي العالمي", fa: "مرکز مالی بین‌المللی دبی" },
+  { en: "Al Wasl", ar: "الوصل", fa: "الوصل" },
+  { en: "Al Safa", ar: "الصفا", fa: "الصفا" },
+  { en: "Jumayrā", ar: "جميرا", fa: "جمیرا" },
+  { en: "As Saţwah", ar: "السطوة", fa: "ستوه" },
+  { en: "Al Bada'a", ar: "البدع", fa: "البدع" },
+  { en: "Umm Suqaym", ar: "أم سقيم", fa: "ام‌سقیم" },
+  { en: "Umm Al Sheif", ar: "أم الشيف", fa: "ام‌الشیف" },
+  { en: "Al Safouh", ar: "الصفوح", fa: "صفوح" },
+  { en: "International City", ar: "المدينة العالمية", fa: "شهر بین‌المللی" },
+  { en: "Dubai Silicon Oasis", ar: "واحة دبي للسيليكون", fa: "واحه سیلیکون دبی" },
+  { en: "Al Karama", ar: "الكرامة", fa: "کرامه" },
+  { en: "Oud Metha", ar: "عود ميثاء", fa: "عود متا" },
+  { en: "Za'abeel", ar: "زعبيل", fa: "زعبیل" },
+  { en: "Al Hudaiba", ar: "الحديبة", fa: "حدیبه" },
+];
+
+/** alias (lower-cased spelling) → names record. Cities first, then localities, so a
+ *  city always wins a same-spelling collision (e.g. a town that shares a district name). */
 const CITY_LOOKUP = new Map<string, Names>();
-for (const entry of CITY_EXONYMS) {
+for (const entry of [...CITY_EXONYMS, ...LOCALITY_EXONYMS]) {
   for (const spelling of Object.values(entry)) {
     const key = spelling.toLowerCase();
     if (!CITY_LOOKUP.has(key)) CITY_LOOKUP.set(key, entry);
