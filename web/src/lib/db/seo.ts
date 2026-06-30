@@ -108,6 +108,17 @@ export async function resolveCountryCity(
   return alias.length ? toCity(alias[0]) : null;
 }
 
+/** Resolve a /weather or /compare path's segments → a city, via the DB. Mirrors
+ *  lib/seo/locations.ts resolveCityLoose semantics: 1 segment = bare slug (most-
+ *  populous of that name worldwide, exonym fallback); 2 = country/city; 3 =
+ *  country/region/city (region disambiguates a same-name collision). */
+export async function resolveCityDb(segments: string[]): Promise<City | null> {
+  if (segments.length === 1) return resolveBareSlug(segments[0]);
+  if (segments.length === 2) return resolveCountryCity(segments[0], segments[1]);
+  if (segments.length === 3) return resolveCountryCity(segments[0], segments[2], segments[1]);
+  return null;
+}
+
 /** Top-N most-populous places worldwide (pop-desc). Mirrors topWorldCities. */
 export async function topWorldCities(n: number): Promise<City[]> {
   const rows = await query<PlaceRow>(`SELECT ${COLS} FROM places ORDER BY population DESC LIMIT $1`, [n]);

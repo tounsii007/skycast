@@ -6,13 +6,17 @@
 // tail, so we try progressively shorter queries (full → last two words → last word →
 // "midoun" → Midoun, TN), filtered to the token's country. Shared by the compare page +
 // both city-weather routes (EN and /<lang>/) so resolution behaves identically everywhere.
-import { resolveCityLoose } from "@/lib/seo/locations";
+import { resolveCityDb } from "@/lib/db/seo";
 import { geocodeDirect } from "@/lib/forecast-server";
 import { countrySlugFromCode } from "@/lib/slug";
 import type { City } from "@/lib/world-cities";
 
 export async function resolveCityServer(segments: string[]): Promise<City | null> {
-  const dataset = resolveCityLoose(segments)?.city ?? null;
+  // Dataset-first resolution now hits Postgres (lib/db/seo) instead of the 62MB
+  // in-memory WORLD_PLACES array — same semantics (most-populous wins, exonym +
+  // region disambiguation), but no giant file in RAM. Live-geocode fallback below
+  // is unchanged so no real location 404s.
+  const dataset = await resolveCityDb(segments);
   if (dataset) return dataset;
 
   const countrySeg = segments.length > 1 ? segments[0] : null;
