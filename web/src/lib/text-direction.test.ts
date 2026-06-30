@@ -20,9 +20,11 @@ describe("saved-locale round trip (persistence after a change)", () => {
   it("honours each persisted choice on the next open, regardless of browser language", () => {
     // setCode persists `code`; on the next mount resolveInitialLocale reads that saved
     // value (priority over the browser language) → the picked language sticks.
+    // Browser is en-GB (not en-US) so the unsupported-saved fallback lands on bare
+    // "en", isolating this from the en-US exact-tag match (covered separately).
     for (const picked of ["fr", "de", "ar", "ja-unsupported-falls-through"]) {
       const expected = ["fr", "de", "ar"].includes(picked) ? picked : "en";
-      expect(resolveInitialLocale({ seg: "", saved: picked, nav: "en-US" })).toBe(expected);
+      expect(resolveInitialLocale({ seg: "", saved: picked, nav: "en-GB" })).toBe(expected);
     }
   });
 });

@@ -18981,3 +18981,7 @@ for (const [loc, dict] of Object.entries(CLIM_REFRESH_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 // === CLIM_REFRESH_EXTRA:end ===
+
+// en-US reuses US English's strings (= English); alias AFTER all merges above so it
+// mirrors the final `en` table. (UI text is identical; only Intl formatting differs.)
+EXTRA["en-US"] = EXTRA.en;

@@ -20,9 +20,12 @@ export interface Locale {
   country: string;
 }
 
-/** All 30 languages, matching the Flutter mobile app. `country` drives the flag. */
+/** Supported UI languages. `country` drives the flag. en-US is a US-English app
+ *  locale (US date/number formatting via its BCP-47 tag) that reuses the English
+ *  strings; it is NOT a separate SEO route (the default English pages serve it). */
 export const LOCALES: Locale[] = [
   { code: "en", name: "English", country: "GB" },
+  { code: "en-US", name: "English (US)", country: "US" },
   { code: "de", name: "Deutsch", country: "DE" },
   { code: "fr", name: "Français", country: "FR" },
   { code: "es", name: "Español", country: "ES" },
@@ -68,6 +71,9 @@ export function isRtlLang(code: string): boolean {
 // one — so a visitor in, say, France with an unsupported browser language still opens in
 // French. Countries not listed fall through to English (the global default).
 const COUNTRY_LOCALE: Record<string, string> = {
+  // US is NOT mapped here (stays English-default for the geo fallback). A US browser
+  // still opens in en-US via the exact-nav-tag match in resolveInitialLocale; the
+  // un-prefixed English pages serve it (en-US is not a separate SEO route).
   DE: "de", AT: "de", CH: "de", LI: "de",
   FR: "fr", LU: "fr", MC: "fr",
   ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", VE: "es", EC: "es", GT: "es",
@@ -111,6 +117,10 @@ export function resolveInitialLocale(opts: { seg?: string | null; saved?: string
   if (seg && (SEO_LANGS as readonly string[]).includes(seg)) return seg;
   if (saved && SUPPORTED.has(saved)) return saved;
   if (nav) {
+    // Prefer an exact region-qualified match first (e.g. "en-US" → en-US), then
+    // fall back to the bare language subtag (e.g. "en-GB" → en).
+    const exact = `${nav.split("-")[0].toLowerCase()}-${(nav.split("-")[1] ?? "").toUpperCase()}`;
+    if (nav.includes("-") && SUPPORTED.has(exact)) return exact;
     const sys = nav.split("-")[0].toLowerCase();
     if (SUPPORTED.has(sys)) return sys;
   }
@@ -127,7 +137,7 @@ export function resolveInitialLocale(opts: { seg?: string | null; saved?: string
  * set, so a newly-added, unreviewed language surfaces the badge automatically;
  * today every shipping language is listed here, so no badge currently shows.
  */
-export const REVIEWED_LOCALES = new Set(["en", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg", "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa"]);
+export const REVIEWED_LOCALES = new Set(["en", "en-US", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg", "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa"]);
 
 // The per-language STRINGS dictionary lives in ./i18n-strings (kept out of this
 // logic module); re-exported so existing `import { STRINGS } from "@/lib/i18n"` works.

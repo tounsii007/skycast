@@ -98,3 +98,8 @@ export const AQI_LABELS: Record<string, string[]> = {
   'ar': ['جيدة', 'متوسطة', 'غير صحية (حسّاس)', 'غير صحية', 'غير صحية جدًا', 'خطيرة'],
   'fa': ['خوب', 'متوسط', 'ناسالم (حساس)', 'ناسالم', 'بسیار ناسالم', 'خطرناک'],
 };
+
+// en-US reuses US English's weather labels (= English).
+CONDITIONS["en-US"] = CONDITIONS.en;
+UV_LABELS["en-US"] = UV_LABELS.en;
+AQI_LABELS["en-US"] = AQI_LABELS.en;

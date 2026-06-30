@@ -1585,6 +1585,8 @@ const fa: LegalDict = {
 export const LEGAL: Record<string, LegalDict> = {
   en, de, fr, es, it, pt, nl, pl, ru, uk, ro, el, cs, sk, hu, sv, da, fi, nb, bg,
   hr, sl, lt, lv, et, ca, is: is_, tr, ar, fa,
+  // en-US reuses US English's legal copy (= English).
+  "en-US": en,
 };
 
 /** Translate a legal key for a locale, falling back to English. */

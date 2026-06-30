@@ -2344,3 +2344,7 @@ export const STRINGS: Record<string, Dict> = {
     "cop.placeholder": "دربارهٔ باران، پوشاک، کوه‌پیمایی، کیفیت هوا بپرسید…",
   },
 };
+
+// en-US is US English: it reuses the English UI strings (the only difference is
+// date/number formatting via its BCP-47 tag), so alias the whole table to `en`.
+STRINGS["en-US"] = STRINGS.en;

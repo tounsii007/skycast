@@ -11,7 +11,7 @@ import { fmtNum } from "./units";
 type Dict = Record<string, string>;
 
 const SUPPORTED = new Set([
-  "en", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el",
+  "en", "en-US", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el",
   "cs", "sk", "hu", "sv", "da", "fi", "nb", "bg", "hr", "sl", "lt", "lv",
   "et", "ca", "is", "tr", "ar", "fa",
 ]);
@@ -2766,3 +2766,8 @@ registerPhrases({
     "r.alg.low.t": "گرده‌ی کم", "r.alg.low.d": "سطح گرده در اینجا پایین است.",
   },
 });
+
+// en-US reuses US English's copilot copy (= English). Aliased after all phrase
+// blocks are registered so it mirrors the final `en` tables.
+for (const D of [COND, UVB, AQIB, POLLEN, PHRASES]) D["en-US"] = D.en;
+KEYWORDS["en-US"] = KEYWORDS.en;

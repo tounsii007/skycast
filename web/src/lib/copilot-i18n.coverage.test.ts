@@ -27,9 +27,9 @@ const DICT_TABLES: [string, Record<string, Record<string, string>>][] = [
 ];
 
 describe("copilot rule-engine tables cover every UI locale", () => {
-  it("LOCALES lists 30 unique languages", () => {
-    expect(LANGS.length).toBe(30);
-    expect(new Set(LANGS).size).toBe(30);
+  it("LOCALES lists 31 unique languages", () => {
+    expect(LANGS.length).toBe(31);
+    expect(new Set(LANGS).size).toBe(31);
   });
 
   it("SUPPORTED lists every locale (so CopilotL10n keeps the language instead of falling back to en)", () => {
