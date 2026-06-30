@@ -66,6 +66,10 @@ CREATE INDEX IF NOT EXISTS places_country_slug   ON places (country_code, slug);
 CREATE INDEX IF NOT EXISTS places_slug           ON places (slug);                        -- resolveCityLoose (bare slug)
 CREATE INDEX IF NOT EXISTS places_country_region ON places (country_code, region_slug);   -- region hub
 CREATE INDEX IF NOT EXISTS places_country_slug_pop ON places (country_code, slug, population DESC); -- resolveCityPath + is_primary pass
+-- Partial index = exactly the INDEXABLE sitemap set (primary, non-shadowed, pop>=1),
+-- ordered for KEYSET pagination (population DESC, id). Makes the indexable count and
+-- each deep sitemap chunk O(limit) instead of O(offset)/seq-scan (see lib/db/seo.ts).
+CREATE INDEX IF NOT EXISTS places_indexable ON places (population DESC, id) WHERE (NOT is_shadowed AND population >= 1);
 CREATE INDEX IF NOT EXISTS regions_country       ON regions (country_code);
 CREATE INDEX IF NOT EXISTS aliases_lookup        ON place_aliases (country_code, alias_slug);
 
