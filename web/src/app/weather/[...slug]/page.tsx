@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, resolveRegion, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
+import { resolveCityLoose, resolveRegion, countryName, cityPath, topCityParams, cityIsIndexable } from "@/lib/seo/locations";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title,
       description,
-      robots: seoRobots(r.city.pop, 1),
+      robots: cityIsIndexable(r.city.countryCode, r.city.pop) ? undefined : { index: false, follow: true },
       alternates: { canonical, languages: pathHreflang(basePath, SITE_URL) },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
       twitter: { card: "summary_large_image", title, description },
@@ -113,7 +113,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title,
       description,
-      robots: seoRobots(fb.pop, 1),
+      robots: cityIsIndexable(fb.countryCode, fb.pop) ? undefined : { index: false, follow: true },
       alternates: { canonical, languages: pathHreflang(basePath, SITE_URL) },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
       twitter: { card: "summary_large_image", title, description },

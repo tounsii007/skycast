@@ -478,14 +478,31 @@ export function allCityPaths(): string[] {
   return [...bySlug!.keys()].map((key) => `/weather/${key}`);
 }
 
-/** Distinct city paths whose canonical place has population ≥ 1 — i.e. the INDEXABLE
- *  cities (the /weather page noindexes pop=0 placeholder entries via seoRobots(pop,1)).
- *  Drives the sitemap, so it never submits a URL that carries meta-robots noindex. */
+// Countries whose ENTIRE settlement long tail is indexed — including the GeoNames
+// pop=0 placeholder entries that the worldwide pop>=1 gate would otherwise noindex.
+// Opt-in per country (the deep-coverage set); everywhere else the pop>=1 gate still
+// bounds the unbounded global tail. Drives BOTH the /weather page robots and the
+// sitemap, so the two never disagree.
+export const FULL_INDEX_COUNTRIES = new Set<string>([
+  "AU",
+]);
+
+/** Is a city allowed in the index? Indexable when population ≥ 1 anywhere, OR for ANY
+ *  population (incl. 0) in a full-index country — so those countries' whole settlement
+ *  long tail indexes, not just their pop≥1 tier. */
+export function cityIsIndexable(countryCode: string, pop: number): boolean {
+  return pop >= 1 || FULL_INDEX_COUNTRIES.has(countryCode);
+}
+
+/** Distinct city paths that are INDEXABLE — canonical place has population ≥ 1, OR the
+ *  city is in a full-index country (then its pop=0 placeholders index too). Drives the
+ *  sitemap, so it never submits a URL that carries meta-robots noindex. */
 export function indexableCityPaths(): string[] {
   build();
   const out: string[] = [];
   for (const [key, arr] of bySlug!) {
-    if (arr.reduce((m, c) => Math.max(m, c.pop), 0) >= 1) out.push(`/weather/${key}`);
+    const maxPop = arr.reduce((m, c) => Math.max(m, c.pop), 0);
+    if (cityIsIndexable(arr[0].countryCode, maxPop)) out.push(`/weather/${key}`);
   }
   return out;
 }

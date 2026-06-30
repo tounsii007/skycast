@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { resolveCityPath, resolveRegion, countryName, cityPath } from "@/lib/seo/locations";
+import { resolveCityPath, resolveRegion, countryName, cityPath, cityIsIndexable } from "@/lib/seo/locations";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
-import { seoRobots } from "@/lib/seo/robots";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { CityWeather } from "@/components/seo/CityWeather";
@@ -38,9 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title,
       description,
-      // Mirror the EN gate: noindex pop=0 placeholder entries (the localized surface is
-      // 6× larger, so the leak this prevents is 6× too).
-      robots: seoRobots(r.city.pop, 1),
+      // Mirror the EN gate: pop=0 placeholders noindex, EXCEPT in full-index countries
+      // (whose whole long tail indexes) so the localized surface matches the EN one and
+      // hreflang never points an indexed page at a noindex alternate.
+      robots: cityIsIndexable(r.city.countryCode, r.city.pop) ? undefined : { index: false, follow: true },
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
       twitter: { card: "summary_large_image", title, description },
@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title,
       description,
-      robots: seoRobots(fb.pop, 1),
+      robots: cityIsIndexable(fb.countryCode, fb.pop) ? undefined : { index: false, follow: true },
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
       twitter: { card: "summary_large_image", title, description },
