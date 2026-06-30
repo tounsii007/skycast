@@ -6,7 +6,9 @@ import Link from "next/link";
 import { ArrowDown, ArrowUp, Droplet, Trophy, Wind } from "lucide-react";
 import { topWorldCities, cityPath, countryName } from "@/lib/seo/locations";
 import { getBriefsDirect } from "@/lib/forecast-server";
-import { activityScore, activityBand, ACTIVITY_META, type Activity } from "@/lib/seo/activity-score";
+import { activityScore, activityBand, type Activity } from "@/lib/seo/activity-score";
+import { activityStrings, activityName, type ActivityLang } from "@/lib/seo/activity-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
@@ -19,7 +21,6 @@ import { RingGauge } from "@/components/dashboard/MetricViz";
 
 const N = 60;
 const round = (n: number) => Math.round(n);
-const BAND_LABEL: Record<string, string> = { excellent: "Excellent", good: "Good", fair: "Fair", poor: "Poor" };
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
 
 const SLUG: Record<Activity, string> = {
@@ -30,24 +31,29 @@ const SLUG: Record<Activity, string> = {
   grilling: "best-weather-for-grilling",
 };
 
-export function activityMetadata(a: Activity): Metadata {
-  const name = ACTIVITY_META[a].en;
-  const lower = name.toLowerCase();
-  const title = `Best Weather for ${name} Right Now — Live City Ranking`;
-  const description = `Where is the weather best for ${lower} today? A live worldwide ranking of cities by the ideal ${lower} conditions — temperature, rain, wind and sky.`;
-  const canonical = `${SITE_URL}/${SLUG[a]}`;
+export function activityMetadata(a: Activity, lang: ActivityLang = "en"): Metadata {
+  const S = activityStrings(lang);
+  const name = activityName(lang, a);
+  // English embeds the lowercased name in running text; ar/fa have no case.
+  const act = lang === "en" ? name.toLowerCase() : name;
+  const title = S.title(name);
+  const description = S.description(act);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const canonical = `${SITE_URL}${prefix}/${SLUG[a]}`;
   return {
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: lang, type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
 }
 
-export async function ActivityRanking({ activity }: { activity: Activity }) {
-  const name = ACTIVITY_META[activity].en;
-  const lower = name.toLowerCase();
+export async function ActivityRanking({ activity, lang = "en" }: { activity: Activity; lang?: ActivityLang }) {
+  const S = activityStrings(lang);
+  const name = activityName(lang, activity);
+  const act = lang === "en" ? name.toLowerCase() : name;
+  const prefix = lang === "en" ? "" : `/${lang}`;
   const cities = topWorldCities(N);
 
   let ranked: Array<{ city: (typeof cities)[number]; score: number; temp: number; tempMin: number; tempMax: number; code: number; isDay: boolean; windSpeed: number; precip: number }> = [];
@@ -69,17 +75,17 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
 
   const best = ranked[0];
   const summary = best
-    ? `Right now the best weather for ${lower} is in ${best.city.name} — ${best.score}/100. A live worldwide ranking of major cities by ideal ${lower} conditions, updated hourly.`
-    : `A live worldwide ranking of cities by ideal ${lower} conditions.`;
+    ? S.summaryBest(act, localizedCity(best.city.name, lang), `${best.score}`)
+    : S.summaryNone(act);
   const faqs = [
-    { q: `Where is the weather best for ${lower} right now?`, a: summary },
-    { q: `How is the ${lower} weather score calculated?`, a: `Each city is scored 0–100 from its live conditions — temperature, rain probability, wind and cloud cover — weighted for ${lower}. The ranking refreshes hourly.` },
-    { q: `Which cities are included in the ${lower} ranking?`, a: `A live worldwide ranking of major cities by ideal ${lower} conditions, updated hourly.` },
+    { q: S.faqQ1(act), a: summary },
+    { q: S.faqQ2(act), a: S.faqA2(act) },
+    { q: S.faqQ3(act), a: S.faqA3(act) },
   ];
   const ld = jsonLdScript([
-    trailLd([{ name: "Home", url: "/" }, { name: `Best weather for ${lower}`, url: `/${SLUG[activity]}` }]),
-    itemListLd(`Best weather for ${lower}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) }))),
-    webPageLd({ path: `/${SLUG[activity]}`, name: `Best Weather for ${name}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    trailLd([{ name: S.crumbHome, url: `${prefix}/` }, { name: S.crumbBest(act), url: `${prefix}/${SLUG[activity]}` }]),
+    itemListLd(S.crumbBest(act), ranked.map((r) => ({ name: localizedCity(r.city.name, lang), url: `${prefix}${cityPath(r.city)}` }))),
+    webPageLd({ path: `${prefix}/${SLUG[activity]}`, name: S.h1(name), dateModified: new Date().toISOString(), inLanguage: lang }),
     faqLd(faqs),
   ]);
 
@@ -87,32 +93,32 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
     <div className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href="/" className="transition hover:text-ink">Home</Link>
+      <nav className="text-xs text-ink-dim" aria-label={S.breadcrumbAria}>
+        <Link href={`${prefix}/`} className="transition hover:text-ink">{S.crumbHome}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">Best weather for {lower}</span>
+        <span className="text-ink-soft">{S.crumbBest(act)}</span>
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Best Weather for {name} Right Now</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{S.h1(name)}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
       </header>
 
       {ranked.length === 0 ? (
-        <p className="text-sm text-ink-dim">The live ranking is temporarily unavailable. Please refresh in a moment.</p>
+        <p className="text-sm text-ink-dim">{S.unavailable}</p>
       ) : (
         <>
           {/* #1 — featured winner card, matching the /best-weather ranking hero. */}
           {(() => {
             const r = ranked[0];
-            const cond = conditionLabel(weatherInfo(r.code).kind, "en");
+            const cond = conditionLabel(weatherInfo(r.code).kind, lang);
             const col = scoreColor(r.score);
             return (
               <Link
-                href={cityPath(r.city)}
+                href={`${prefix}${cityPath(r.city)}`}
                 className="group animate-rise relative block overflow-hidden rounded-3xl glass p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-22px_rgba(0,0,0,0.8)]"
                 style={{ boxShadow: `inset 0 0 0 1px ${col}3a` }}
-                aria-label={`#1 ${r.city.name}`}
+                aria-label={`#1 ${localizedCity(r.city.name, lang)}`}
               >
                 <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full opacity-25 blur-3xl" style={{ background: col }} />
                 <div className="relative flex items-center gap-4">
@@ -123,10 +129,10 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <Trophy className="size-4 shrink-0" style={{ color: "#f5c451" }} aria-hidden="true" />
-                      <span className="truncate text-xl font-semibold text-ink">{r.city.name}<span className="ml-1.5 text-sm font-normal text-ink-dim">{countryName(r.city.countryCode)}</span></span>
+                      <span className="truncate text-xl font-semibold text-ink">{localizedCity(r.city.name, lang)}<span className="ml-1.5 text-sm font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></span>
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-ink-dim tnum">
-                      <span className="text-ink-soft">{cond} · {BAND_LABEL[activityBand(r.score)]}</span>
+                      <span className="text-ink-soft">{cond} · {S.band[activityBand(r.score)]}</span>
                       <span className="inline-flex items-center gap-0.5">
                         <ArrowUp className="size-3 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{round(r.tempMax)}°</span>
                         <ArrowDown className="ms-0.5 size-3 text-cold" aria-hidden="true" />{round(r.tempMin)}°
@@ -150,17 +156,17 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
           <ol className="space-y-2" start={2}>
             {ranked.slice(1).map((r, i) => {
               const rank = i + 2;
-              const cond = conditionLabel(weatherInfo(r.code).kind, "en");
+              const cond = conditionLabel(weatherInfo(r.code).kind, lang);
               const col = scoreColor(r.score);
               return (
                 <li key={`${r.city.name}-${r.city.lat}`} className="animate-rise" style={{ animationDelay: `${Math.min(i * 0.035, 0.6)}s` }}>
-                  <Link href={cityPath(r.city)} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition duration-200 hover:-translate-y-0.5 hover:bg-white/5 hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-white/15">
+                  <Link href={`${prefix}${cityPath(r.city)}`} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition duration-200 hover:-translate-y-0.5 hover:bg-white/5 hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-white/15">
                     <RankBadge rank={rank} size="sm" />
                     <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-9 shrink-0" />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-medium text-ink">{r.city.name}<span className="ml-1.5 text-xs font-normal text-ink-dim">{countryName(r.city.countryCode)}</span></div>
+                      <div className="truncate text-sm font-medium text-ink">{localizedCity(r.city.name, lang)}<span className="ml-1.5 text-xs font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></div>
                       <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-dim tnum">
-                        <span className="text-ink-soft">{cond} · {BAND_LABEL[activityBand(r.score)]}</span>
+                        <span className="text-ink-soft">{cond} · {S.band[activityBand(r.score)]}</span>
                         <span className="inline-flex items-center gap-0.5">
                           <ArrowUp className="size-2.5 text-hot" aria-hidden="true" /><span className={hotCls("", r.tempMax)} style={hotStyle(r.tempMax)}>{round(r.tempMax)}°</span>
                           <ArrowDown className="ms-0.5 size-2.5 text-cold" aria-hidden="true" />{round(r.tempMin)}°
@@ -182,22 +188,25 @@ export async function ActivityRanking({ activity }: { activity: Activity }) {
           </ol>
         </>
       )}
-      <p className="text-[11px] text-ink-dim">Each city is scored for {lower} from the ideal temperature band plus rain probability, wind and cloud cover. Tap a city for its full weather forecast.</p>
+      <p className="text-[11px] text-ink-dim">{S.scoredNote(act)}</p>
 
       {/* Interlink the activity family so none of the five rankings is orphaned. */}
-      <section className="rounded-3xl glass p-5" aria-label="Other activities">
-        <h2 className="text-sm font-semibold text-ink">Best weather for other activities</h2>
+      <section className="rounded-3xl glass p-5" aria-label={S.otherAria}>
+        <h2 className="text-sm font-semibold text-ink">{S.otherHeading}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          {(Object.keys(SLUG) as Activity[]).filter((a) => a !== activity).map((a) => (
-            <Link key={a} href={`/${SLUG[a]}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
-              Best weather for {ACTIVITY_META[a].en.toLowerCase()}
-            </Link>
-          ))}
+          {(Object.keys(SLUG) as Activity[]).filter((a) => a !== activity).map((a) => {
+            const otherName = activityName(lang, a);
+            return (
+              <Link key={a} href={`${prefix}/${SLUG[a]}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                {S.otherLink(lang === "en" ? otherName.toLowerCase() : otherName)}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      <section className="rounded-3xl glass p-5" aria-label="FAQ">
-        <h2 className="text-sm font-semibold text-ink">FAQ</h2>
+      <section className="rounded-3xl glass p-5" aria-label={S.faqHeading}>
+        <h2 className="text-sm font-semibold text-ink">{S.faqHeading}</h2>
         <div className="mt-2 divide-y divide-white/[0.06]">
           {faqs.map((f, i) => (
             <details key={i} className="group py-3 first:pt-0 last:pb-0">

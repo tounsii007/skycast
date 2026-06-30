@@ -19,6 +19,8 @@ vi.mock("framer-motion", async () => {
     };
   return {
     motion: new Proxy({}, { get: (_t, tag: string) => make(tag) }),
+    // `m` is framer-motion's lightweight LazyMotion API (components import `m as motion`).
+    m: new Proxy({}, { get: (_t, tag: string) => make(tag) }),
     AnimatePresence: ({ children }: { children: unknown }) => children,
     MotionConfig: ({ children }: { children: unknown }) => children,
   };
