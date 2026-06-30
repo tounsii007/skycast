@@ -76,6 +76,13 @@ const DEEP = {
   AE: 0,
   LB: 0,
   IL: 0,
+  // Remaining missing countries — micro / island / territory states whose largest
+  // city is < 30k (so the worldwide pass never included them). Full settlement depth.
+  AD: 0, AI: 0, AS: 0, AW: 0, AX: 0, BL: 0, BM: 0, BQ: 0, BV: 0, CC: 0, CK: 0, CX: 0,
+  DM: 0, FK: 0, FM: 0, FO: 0, GD: 0, GG: 0, GI: 0, GL: 0, GS: 0, HM: 0, IM: 0, IO: 0,
+  JE: 0, KN: 0, KY: 0, LC: 0, LI: 0, MF: 0, MH: 0, MS: 0, NF: 0, NR: 0, NU: 0, PF: 0,
+  PM: 0, PN: 0, PW: 0, SC: 0, SH: 0, SJ: 0, SM: 0, SX: 0, TC: 0, TF: 0, TK: 0, TO: 0,
+  TV: 0, UM: 0, VA: 0, VC: 0, VG: 0, WF: 0, AQ: 0,
 };
 
 // Real settlements only — feature_class "P" with a populated-place code. Drops
@@ -169,17 +176,16 @@ export interface City {
   region?: string;
 }
 
-// Compact tuples [name, countryCode, lat, lon, pop] expanded at load — avoids
-// shipping repeated object keys for ${rows.length.toLocaleString("en")} cities.
-const C: [string, string, number, number, number][] = ${JSON.stringify(rows)};
+// Packed into ONE TSV string literal (name\\tcc\\tlat\\tlon\\tpop per row) and expanded
+// once at module load. CRITICAL: a single string is ONE AST node, so tsc/Turbopack
+// compile it in O(1) regardless of size — a nested array literal of ${rows.length.toLocaleString("en")} rows
+// is millions of AST nodes and HANGS the build at this scale. (Same trick as world-places.ts.)
+const PACKED = ${JSON.stringify(rows.map((r) => r.join("\t")).join("\n"))};
 
-export const WORLD_CITIES: City[] = C.map(([name, countryCode, lat, lon, pop]) => ({
-  name,
-  countryCode,
-  lat,
-  lon,
-  pop,
-}));
+export const WORLD_CITIES: City[] = PACKED.split("\\n").map((line) => {
+  const t = line.split("\\t");
+  return { name: t[0], countryCode: t[1], lat: +t[2], lon: +t[3], pop: +t[4] };
+});
 `;
 
 writeFileSync(OUT, body, "utf8");

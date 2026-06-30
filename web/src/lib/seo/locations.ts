@@ -519,6 +519,11 @@ export const FULL_INDEX_COUNTRIES = new Set<string>([
   "AE",
   "LB",
   "IL",
+  // Remaining missing countries (micro / island / territory states).
+  "AD", "AI", "AS", "AW", "AX", "BL", "BM", "BQ", "BV", "CC", "CK", "CX", "DM", "FK",
+  "FM", "FO", "GD", "GG", "GI", "GL", "GS", "HM", "IM", "IO", "JE", "KN", "KY", "LC",
+  "LI", "MF", "MH", "MS", "NF", "NR", "NU", "PF", "PM", "PN", "PW", "SC", "SH", "SJ",
+  "SM", "SX", "TC", "TF", "TK", "TO", "TV", "UM", "VA", "VC", "VG", "WF", "AQ",
 ]);
 
 /** Is a city allowed in the index? Indexable when population ≥ 1 anywhere, OR for ANY
