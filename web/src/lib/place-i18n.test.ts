@@ -129,6 +129,19 @@ describe("city exonyms localize per language", () => {
     expect(localizedCity("", "fr")).toBe("");
   });
 
+  it("localizes major cities for ja/zh/ko/vi (CJK + Vietnamese exonyms)", () => {
+    expect(localizedCity("Dubai", "ja")).toBe("ドバイ");
+    expect(localizedCity("London", "zh")).toBe("伦敦");
+    expect(localizedCity("Cairo", "ko")).toBe("카이로");
+    expect(localizedCity("Moscow", "vi")).toBe("Mạc Tư Khoa");
+    expect(localizedCity("Berlin", "ja")).toBe("ベルリン");
+    // A non-curated city is returned unchanged in CJK too.
+    expect(localizedCity("Marburg", "ja")).toBe("Marburg");
+    // The earlier core langs still work alongside the merged CJK forms.
+    expect(localizedCity("Munich", "de")).toBe("München");
+    expect(localizedCity("Dubai", "ar")).toBe("دبي");
+  });
+
   it("localizes curated neighbourhoods/districts for ar/fa (incl. diacritics)", () => {
     expect(localizedCity("Downtown Dubai", "ar")).toBe("وسط مدينة دبي");
     expect(localizedCity("Business Bay", "fa")).toBe("خلیج تجاری");
