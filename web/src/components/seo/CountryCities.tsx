@@ -14,7 +14,7 @@ import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { fmtTemp } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { localizedCity, placeContext } from "@/lib/place-i18n";
+import { localizedCity, localizedRegion, placeContext } from "@/lib/place-i18n";
 import { InViewWeatherIcon } from "@/components/ui/InViewWeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
 import { geocode } from "@/lib/open-meteo";
@@ -109,7 +109,7 @@ export function CountryCities({
                   <span className="min-w-0">
                     <span className="block truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(p.name, code)}</span>
                     {(() => {
-                      const sub = [placeContext(p), p.admin1].filter(Boolean).join(", ");
+                      const sub = [placeContext(p), localizedRegion(p.admin1, code)].filter(Boolean).join(", ");
                       return sub ? <span className="block truncate text-[11px] text-ink-dim">{sub}</span> : null;
                     })()}
                   </span>

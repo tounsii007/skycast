@@ -7,7 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { localizedCity, localizedCountry, canonicalCityName, placeContext } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, localizedRegion, canonicalCityName, placeContext } from "@/lib/place-i18n";
 import { confidenceFromSpread, confidenceLabelKey } from "@/lib/forecast-confidence";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
@@ -187,7 +187,7 @@ export function CurrentHero() {
               )}
             </h1>
             <p className="mt-0.5 text-sm text-ink-soft">
-              {[place.admin1, localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
+              {[localizedRegion(place.admin1, code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
             </p>
             <p className="mt-0.5 text-xs text-ink-dim" suppressHydrationWarning>
               {dateStr} · {timeStr} {t("lbl.local")}

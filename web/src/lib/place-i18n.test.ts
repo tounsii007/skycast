@@ -1,8 +1,34 @@
 import { describe, it, expect } from "vitest";
-import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { localizedCountry, localizedCity, localizedRegion } from "@/lib/place-i18n";
 import { LOCALES } from "@/lib/i18n";
 
 const LANGS = LOCALES.map((l) => l.code);
+
+describe("localizedRegion — admin1 names for ar/fa", () => {
+  it("localizes curated non-city regions (Saudi/Iran)", () => {
+    expect(localizedRegion("Al-Qassim Region", "ar")).toBe("القصيم");
+    expect(localizedRegion("Al-Qassim Region", "fa")).toBe("قصیم");
+    expect(localizedRegion("Razavi Khorasan", "fa")).toBe("خراسان رضوی");
+    expect(localizedRegion("Eastern Province", "ar")).toBe("المنطقة الشرقية");
+  });
+
+  it("reuses the city exonym for a region named after its capital (suffix stripped)", () => {
+    // "Riyadh Region" → strip "Region" → "Riyadh" → city exonym.
+    expect(localizedRegion("Riyadh Region", "ar")).toBe("الرياض");
+    expect(localizedRegion("Cairo Governorate", "ar")).toBe("القاهرة");
+    // A bare province spelled exactly like its city.
+    expect(localizedRegion("Isfahan", "fa")).toBe("اصفهان");
+    expect(localizedRegion("Dubai", "ar")).toBe("دبي");
+  });
+
+  it("returns the raw name when nothing matches, and handles empty input", () => {
+    expect(localizedRegion("Uttar Pradesh", "ar")).toBe("Uttar Pradesh");
+    expect(localizedRegion("", "fa")).toBe("");
+    expect(localizedRegion(undefined, "ar")).toBe("");
+    // LTR locales are unaffected (no exonym → unchanged).
+    expect(localizedRegion("Al-Qassim Region", "en")).toBe("Al-Qassim Region");
+  });
+});
 
 describe("country names localize per language (Intl.DisplayNames)", () => {
   it("Germany (DE) — the values the user called out", () => {

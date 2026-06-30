@@ -295,6 +295,110 @@ export function localizedCity(name: string | undefined, locale: string): string 
   return raw;
 }
 
+/* --------------------------------- regions ------------------------------- */
+
+/**
+ * Curated exonyms for admin1 regions whose name is NOT simply their capital
+ * city (those are handled by reusing the city table — see `localizedRegion`).
+ * Keyed by the English admin1 spelling the geocoder returns (e.g. Open-Meteo's
+ * "Al-Qassim Region", "Razavi Khorasan"). Focused on the markets that read RTL —
+ * Saudi regions, the Gulf emirates and Iran provinces — so an ar/fa header/search
+ * row shows the region natively. Extend as more regions surface; an unlisted
+ * region falls back to the capital-city reuse, then to the raw name.
+ */
+const REGION_EXONYMS: Names[] = [
+  /* ---- Saudi Arabia (regions) ---- */
+  { en: "Al-Qassim Region", ar: "القصيم", fa: "قصیم" },
+  { en: "Eastern Province", ar: "المنطقة الشرقية", fa: "استان شرقی" },
+  { en: "Asir Region", ar: "عسير", fa: "عسیر" },
+  { en: "Tabuk Region", ar: "تبوك", fa: "تبوک" },
+  { en: "Hail Region", ar: "حائل", fa: "حائل" },
+  { en: "Najran Region", ar: "نجران", fa: "نجران" },
+  { en: "Jazan Region", ar: "جازان", fa: "جازان" },
+  { en: "Al Bahah Region", ar: "الباحة", fa: "الباحه" },
+  { en: "Al Jawf Region", ar: "الجوف", fa: "جوف" },
+  { en: "Northern Borders Region", ar: "الحدود الشمالية", fa: "مرزهای شمالی" },
+  { en: "Makkah Region", ar: "مكة المكرمة", fa: "مکه" },
+  { en: "Riyadh Region", ar: "الرياض", fa: "ریاض" },
+  { en: "Medina Region", ar: "المدينة المنورة", fa: "مدینه" },
+  /* ---- United Arab Emirates (emirates) ---- */
+  { en: "Sharjah", ar: "الشارقة", fa: "شارجه" },
+  { en: "Ajman", ar: "عجمان", fa: "عجمان" },
+  { en: "Umm al-Quwain", ar: "أم القيوين", fa: "ام‌القوین" },
+  { en: "Ras al-Khaimah", ar: "رأس الخيمة", fa: "راس‌الخیمه" },
+  { en: "Ras Al Khaimah", ar: "رأس الخيمة", fa: "راس‌الخیمه" },
+  { en: "Fujairah", ar: "الفجيرة", fa: "فجیره" },
+  /* ---- Iran (provinces) ---- */
+  { en: "Razavi Khorasan", fa: "خراسان رضوی", ar: "خراسان رضوي" },
+  { en: "North Khorasan", fa: "خراسان شمالی", ar: "خراسان الشمالية" },
+  { en: "South Khorasan", fa: "خراسان جنوبی", ar: "خراسان الجنوبية" },
+  { en: "Fars", fa: "فارس", ar: "فارس" },
+  { en: "Khuzestan", fa: "خوزستان", ar: "خوزستان" },
+  { en: "East Azerbaijan", fa: "آذربایجان شرقی", ar: "أذربيجان الشرقية" },
+  { en: "West Azerbaijan", fa: "آذربایجان غربی", ar: "أذربيجان الغربية" },
+  { en: "Mazandaran", fa: "مازندران", ar: "مازندران" },
+  { en: "Gilan", fa: "گیلان", ar: "جيلان" },
+  { en: "Kerman", fa: "کرمان", ar: "كرمان" },
+  { en: "Alborz", fa: "البرز", ar: "ألبرز" },
+  { en: "Sistan and Baluchestan", fa: "سیستان و بلوچستان", ar: "سيستان وبلوشستان" },
+  { en: "Hormozgan", fa: "هرمزگان", ar: "هرمزكان" },
+  { en: "Markazi", fa: "مرکزی", ar: "مركزي" },
+  { en: "Kermanshah", fa: "کرمانشاه", ar: "كرمانشاه" },
+  { en: "Golestan", fa: "گلستان", ar: "غلستان" },
+  { en: "Hamadan", fa: "همدان", ar: "همدان" },
+  { en: "Lorestan", fa: "لرستان", ar: "لورستان" },
+  { en: "Kurdistan", fa: "کردستان", ar: "كردستان" },
+  { en: "Yazd", fa: "یزد", ar: "يزد" },
+  { en: "Ardabil", fa: "اردبیل", ar: "أردبيل" },
+  { en: "Bushehr", fa: "بوشهر", ar: "بوشهر" },
+  { en: "Zanjan", fa: "زنجان", ar: "زنجان" },
+  { en: "Qazvin", fa: "قزوین", ar: "قزوين" },
+  { en: "Semnan", fa: "سمنان", ar: "سمنان" },
+  { en: "Ilam", fa: "ایلام", ar: "إيلام" },
+  { en: "Chaharmahal and Bakhtiari", fa: "چهارمحال و بختیاری", ar: "جهارمحال وبختياري" },
+  { en: "Kohgiluyeh and Boyer-Ahmad", fa: "کهگیلویه و بویراحمد", ar: "كهكيلويه وبوير أحمد" },
+];
+
+const REGION_LOOKUP = new Map<string, Names>();
+for (const entry of REGION_EXONYMS) {
+  for (const spelling of Object.values(entry)) {
+    const key = spelling.toLowerCase();
+    if (!REGION_LOOKUP.has(key)) REGION_LOOKUP.set(key, entry);
+  }
+}
+
+// Administrative-level qualifier on an English admin1 ("… Region", "… Province",
+// "… Governorate", "Emirate of …") — stripped so a region named after its capital
+// can reuse the (vetted) city exonym table, e.g. "Riyadh Region" → "Riyadh" → الرياض,
+// "Cairo Governorate" → "Cairo" → القاهرة, "Isfahan Province" → "Isfahan" → اصفهان.
+const REGION_SUFFIX = /\s+(Region|Province|Governorate|Emirate|District|Prefecture|County|State|Oblast|Voivodeship|Metropolitan City)$/i;
+const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqat|State of)\s+/i;
+
+/**
+ * Localized admin1/region name for the active language. Tries, in order: the
+ * curated region table; the capital-city exonym after stripping an administrative
+ * qualifier ("Riyadh Region" → الرياض); the city exonym on the bare name (an
+ * emirate/province named exactly like its city, e.g. "Dubai" → دبي, "Isfahan" →
+ * اصفهان). Returns the input unchanged when nothing matches — so the common case
+ * (a region with no curated/city translation) is a no-op, never a wrong guess.
+ */
+export function localizedRegion(name: string | undefined, locale: string): string {
+  const raw = (name || "").trim();
+  if (!raw) return raw;
+  const entry = REGION_LOOKUP.get(raw.toLowerCase());
+  if (entry) return entry[locale] ?? entry.en ?? raw;
+  // Region named after its capital: strip the admin qualifier and reuse the city table.
+  const base = raw.replace(REGION_PREFIX, "").replace(REGION_SUFFIX, "").trim();
+  if (base && base.toLowerCase() !== raw.toLowerCase()) {
+    const c = localizedCity(base, locale);
+    if (c !== base) return c;
+  }
+  // Bare emirate/province spelled exactly like its city (e.g. "Dubai", "Isfahan").
+  const c2 = localizedCity(raw, locale);
+  if (c2 !== raw) return c2;
+  return raw;
+}
+
 /** Canonical, unambiguous city name. Some sources emit a bare, ambiguous short
  *  form (Open-Meteo admin3 "Frankfurt", a travel-data "Frankfurt") for places that
  *  have an established full name. This maps them to the disambiguated form using the
