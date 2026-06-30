@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup, act, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, afterEach } from "vitest";
 
 afterEach(() => {
@@ -38,28 +38,51 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-// maplibre-gl — dynamic import reads `.default`. FakeMap covers every method the
-// unified WeatherMap (+ WeatherCanvas child) calls. `load` never fires (mirrors
-// the real headless case), so `ready` stays false and the ready-gated effects
-// (basemap re-add, radar layers, city fetch) don't run — the controls still mount.
+// Shared handle so a test can drive the (otherwise internal) map: fire its `load`
+// handler to flip `ready`, and read the source-id log to assert the basemap switch
+// never reuses an id (the bug that corrupted MapLibre's source cache).
+const mapHandle = vi.hoisted(() => ({ current: null as null | FakeMapShape, sourceLog: [] as string[] }));
+interface FakeMapShape {
+  _layers: { id: string }[];
+  _sources: Set<string>;
+  _fire: (ev: string) => void;
+}
+
+// maplibre-gl — dynamic import reads `.default`. FakeMap is STATEFUL: addSource
+// throws on a duplicate id (as real MapLibre does), and layers/sources mutate via
+// add/remove so getStyle()/getSource() reflect reality. `load` is stored and fired
+// on demand (mapHandle._fire) so a test can exercise the ready-gated basemap path.
 vi.mock("maplibre-gl", () => {
   class FakeMap {
-    on() { return this; }
+    _layers: { id: string }[] = [{ id: "bg" }, { id: "base-0" }, { id: "labels" }];
+    _sources = new Set<string>(["base-0", "labels"]);
+    _handlers: Record<string, ((e?: unknown) => void)[]> = {};
+    constructor() { mapHandle.current = this as unknown as FakeMapShape; mapHandle.sourceLog.length = 0; }
+    on(ev: string, cb: (e?: unknown) => void) { (this._handlers[ev] ??= []).push(cb); return this; }
     off() { return this; }
     once() { return this; }
+    _fire(ev: string) { for (const cb of this._handlers[ev] ?? []) cb(); }
     addControl() { return this; }
     removeControl() {}
     addImage() {}
     hasImage() { return false; }
-    getSource() { return undefined; }
-    addSource() {}
-    addLayer() {}
-    removeLayer() {}
-    removeSource() {}
-    getLayer() { return undefined; }
+    getSource(id: string) { return this._sources.has(id) ? { setTiles() {} } : undefined; }
+    addSource(id: string) {
+      if (this._sources.has(id)) throw new Error(`There is already a source with ID "${id}"`);
+      this._sources.add(id);
+      mapHandle.sourceLog.push(id);
+    }
+    addLayer(def: { id: string }, before?: string) {
+      const i = before ? this._layers.findIndex((l) => l.id === before) : -1;
+      if (i < 0) this._layers.push({ id: def.id });
+      else this._layers.splice(i, 0, { id: def.id });
+    }
+    removeLayer(id: string) { this._layers = this._layers.filter((l) => l.id !== id); }
+    removeSource(id: string) { this._sources.delete(id); }
+    getLayer(id: string) { return this._layers.find((l) => l.id === id); }
     setLayoutProperty() {}
     setPaintProperty() {}
-    getStyle() { return { layers: [{ id: "bg" }, { id: "base" }, { id: "labels" }] }; }
+    getStyle() { return { layers: this._layers.map((l) => ({ id: l.id })) }; }
     getBounds() { return { getSouth: () => 0, getNorth: () => 1, getWest: () => 0, getEast: () => 1 }; }
     getCenter() { return { lat: 0.5, lng: 0.5 }; }
     isStyleLoaded() { return true; }
@@ -155,5 +178,34 @@ describe("WeatherMap basemap-style swatches", () => {
     fireEvent.click(dark);
     expect(dark).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "Satellite" })).toHaveAttribute("aria-pressed", "false");
+  });
+
+  // Regression: switching basemap used to ping-pong two fixed source ids
+  // ("base" ↔ "base-alt"), re-adding a just-removed id. Within the cross-fade
+  // window that corrupted MapLibre's source cache so the NEW basemap never loaded
+  // its tiles (blank base) and the radar overlay appeared to vanish. The fix uses a
+  // fresh, never-reused id ("base-N") per switch.
+  it("uses a fresh base-N source id per switch and never re-adds an id", async () => {
+    // Reduced motion → applyBasemap removes the old base synchronously (no fade timer).
+    window.matchMedia = ((q: string) => ({
+      matches: true, media: q, onchange: null,
+      addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false,
+    })) as unknown as typeof window.matchMedia;
+
+    render(<WeatherMap />, { wrapper: LocaleProvider });
+    // The map is created in an async (dynamic-import) init — wait for it, then fire
+    // its `load` handler so the ready-gated basemap effect actually runs.
+    await waitFor(() => expect(mapHandle.current).not.toBeNull());
+    act(() => mapHandle.current!._fire("load"));
+
+    for (const label of ["Dark map", "Light map", "Terrain", "Ocean"]) {
+      fireEvent.click(screen.getByRole("button", { name: label }));
+    }
+
+    const baseAdds = mapHandle.sourceLog.filter((id) => id.startsWith("base-"));
+    expect(baseAdds.length).toBeGreaterThanOrEqual(4); // one fresh id per switch
+    expect(new Set(baseAdds).size).toBe(baseAdds.length); // never reused → no cache corruption
+    // Old bases are cleaned up: exactly one base layer survives.
+    expect(mapHandle.current!._layers.filter((l) => l.id.startsWith("base-"))).toHaveLength(1);
   });
 });

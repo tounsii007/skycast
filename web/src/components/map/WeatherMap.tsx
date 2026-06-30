@@ -123,7 +123,9 @@ function buildInitialStyle(key: BasemapKey): StyleSpecification {
   return {
     version: 8,
     sources: {
-      base: {
+      // Unique, monotonically-numbered base ids ("base-0", "base-1", …) — see
+      // applyBasemap for why ids are never reused.
+      "base-0": {
         type: "raster",
         tiles: baseTilesFor(key),
         tileSize: 256,
@@ -136,7 +138,7 @@ function buildInitialStyle(key: BasemapKey): StyleSpecification {
     },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": bm.bg } },
-      { id: "base", type: "raster", source: "base", paint: { "raster-opacity": 1 } },
+      { id: "base-0", type: "raster", source: "base-0", paint: { "raster-opacity": 1 } },
       {
         id: "labels",
         type: "raster",
@@ -149,14 +151,22 @@ function buildInitialStyle(key: BasemapKey): StyleSpecification {
 }
 
 /** Switch the basemap WITHOUT a full setStyle (which would wipe the radar/field
- *  overlay layers). The base raster is removed + re-added at the very bottom with
- *  the new tiles + maxzoom; the labels raster is re-pointed or hidden; the
- *  background colour is repainted. Overlay + label layers above survive intact. */
+ *  overlay layers). A NEW base raster — with a FRESH, never-reused id ("base-N") —
+ *  is added just above the previous base but below the overlay/label layers, faded
+ *  in, and every older base layer/source is removed. The labels raster is re-pointed
+ *  or hidden and the background colour is repainted. Overlay + label layers above
+ *  survive intact.
+ *
+ *  Why a fresh id each time instead of ping-ponging two fixed ids: rapidly removing
+ *  and re-adding a source under the SAME id within the cross-fade window corrupts
+ *  MapLibre's source cache — the final basemap then never requests its tiles (a
+ *  pan doesn't recover it), so the map shows a blank/washed-out base and the radar
+ *  appears to vanish. Unique ids sidestep the race entirely. */
 function applyBasemap(
   map: MLMap,
   key: BasemapKey,
   animate: boolean,
-  baseIdRef: { current: string },
+  seqRef: { current: number },
   fadeTimerRef: { current: ReturnType<typeof setTimeout> | null },
 ) {
   const bm = BASEMAPS[key];
@@ -169,19 +179,24 @@ function applyBasemap(
     map.setLayoutProperty("labels", "visibility", "none");
   }
 
-  // Cross-fade between two alternating base layers ("base" ↔ "base-alt") instead
-  // of a hard tile pop, mirroring the radar double-buffer. The NEW base is added
-  // just above the OLD base but BELOW the overlay/label layers, faded in, then the
-  // old one is removed. A pending fade is cancelled on a rapid re-switch, and the
-  // target slot is cleared first so an interrupted fade can't orphan a layer.
+  // Cancel any pending fade-out cleanup from a previous (possibly mid-fade) switch.
   if (fadeTimerRef.current) {
     clearTimeout(fadeTimerRef.current);
     fadeTimerRef.current = null;
   }
-  const oldId = baseIdRef.current;
-  const newId = oldId === "base" ? "base-alt" : "base";
-  if (map.getLayer(newId)) map.removeLayer(newId);
-  if (map.getSource(newId)) map.removeSource(newId);
+
+  const remove = (id: string) => {
+    if (map.getLayer(id)) map.removeLayer(id);
+    if (map.getSource(id)) map.removeSource(id);
+  };
+  // Existing base layers, oldest→newest. The newest stays under the incoming layer
+  // for a cross-fade; any OLDER ones (left over from rapid switching) go now so they
+  // can't pile up.
+  const bases = map.getStyle().layers.map((l) => l.id).filter((id) => id.startsWith("base-"));
+  const prev = bases[bases.length - 1];
+  for (const id of bases.slice(0, -1)) remove(id);
+
+  const newId = `base-${++seqRef.current}`;
   map.addSource(newId, {
     type: "raster",
     tiles: baseTilesFor(key),
@@ -189,8 +204,8 @@ function applyBasemap(
     maxzoom: bm.maxzoom,
     attribution: bm.attribution,
   });
-  // Insert above the OLD base but below everything else (overlays + labels on top).
-  const beforeId = map.getStyle().layers.find((l) => l.id !== "bg" && l.id !== oldId)?.id;
+  // Insert just above the previous base but BELOW the first overlay/label layer.
+  const beforeId = map.getStyle().layers.find((l) => l.id !== "bg" && !l.id.startsWith("base-"))?.id;
   map.addLayer(
     {
       id: newId,
@@ -200,21 +215,19 @@ function applyBasemap(
     },
     beforeId,
   );
-  baseIdRef.current = newId;
-  const removeOld = () => {
-    if (map.getLayer(oldId)) map.removeLayer(oldId);
-    if (map.getSource(oldId)) map.removeSource(oldId);
-  };
+
   if (animate) {
     requestAnimationFrame(() => {
       if (map.getLayer(newId)) map.setPaintProperty(newId, "raster-opacity", 1);
     });
-    fadeTimerRef.current = setTimeout(() => {
-      fadeTimerRef.current = null;
-      removeOld();
-    }, 320);
-  } else {
-    removeOld();
+    if (prev) {
+      fadeTimerRef.current = setTimeout(() => {
+        fadeTimerRef.current = null;
+        remove(prev);
+      }, 320);
+    }
+  } else if (prev) {
+    remove(prev);
   }
 }
 
@@ -347,9 +360,9 @@ export function WeatherMap() {
   const inspectMarkerRef = useRef<Marker | null>(null);
   const pendingZoomRef = useRef<number | null>(null);
   const moveRafRef = useRef<number | null>(null);
-  // Cross-fade bookkeeping: the live base layer id ("base" ↔ "base-alt") and the
-  // pending old-layer removal timer.
-  const baseIdRef = useRef<string>("base");
+  // Cross-fade bookkeeping: a monotonic counter for the unique base layer id
+  // ("base-N") and the pending old-layer removal timer.
+  const baseSeqRef = useRef<number>(0);
   const baseFadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Radar double-buffer bookkeeping.
@@ -527,7 +540,7 @@ export function WeatherMap() {
     const map = mapRef.current;
     if (!map || !ready || appliedBasemapRef.current === basemap) return;
     appliedBasemapRef.current = basemap;
-    applyBasemap(map, basemap, !prefersReducedMotion(), baseIdRef, baseFadeTimerRef);
+    applyBasemap(map, basemap, !prefersReducedMotion(), baseSeqRef, baseFadeTimerRef);
   }, [basemap, ready]);
 
   /* ---- persist the axis choices + reflect them in a shareable URL ---- */
