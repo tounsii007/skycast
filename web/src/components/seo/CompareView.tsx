@@ -102,7 +102,7 @@ const SUGGEST_LABELS: Record<string, { country: string; euro: string; wc: string
   is: { country: "Fleiri borgir — {country}", euro: "Fleiri samanburðir í Evrópu", wc: "Gestgjafaborgir HM 2026" },
   tr: { country: "{country} şehirleri", euro: "Avrupa'da daha fazla karşılaştırma", wc: "2026 Dünya Kupası ev sahibi şehirleri" },
   ar: { country: "مزيد من المدن — {country}", euro: "مزيد من المقارنات في أوروبا", wc: "مدن كأس العالم 2026" },
-  fa: { country: "شهرهای بیشتر — {country}", euro: "مقایسه‌های بیشتر در اروپا", wc: "شهرهای میزبان جام جهانی ۲۰۲۶" },
+  fa: { country: "شهرهای بیشتر — {country}", euro: "مقایسه‌های بیشتر در اروپا", wc: "شهرهای میزبان جام جهانی 2026" },
 };
 
 // Local 30-locale labels for the share button + copied feedback (avoids a new

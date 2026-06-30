@@ -88,13 +88,12 @@ export function plural(tag: string, n: number, forms: PluralForms): string {
 }
 
 /**
- * Select-and-fill a pluralized i18n value in one step, with native-digit
- * support. `spec` is a forms-bearing value (see {@link parsePluralForms}); the
- * grammatical category is chosen from the *raw* `n` (so selection stays correct
- * for Arabic/Slavic teens regardless of how the count is rendered), then `{n}`
- * is replaced by `format(n)` — pass `fmtNum(n, tag)` to get the locale's native
- * digits (Arabic-Indic for `ar`, Persian for `fa`), or omit `format` for Latin
- * digits.
+ * Select-and-fill a pluralized i18n value in one step. `spec` is a forms-bearing
+ * value (see {@link parsePluralForms}); the grammatical category is chosen from
+ * the *raw* `n` (so selection stays correct for Arabic/Slavic teens regardless of
+ * how the count is rendered), then `{n}` is replaced by `format(n)` — pass
+ * `fmtNum(n, tag)` to format in the locale (Western digits for every language,
+ * incl. ar/fa, by product decision), or omit `format` for a plain `String(n)`.
  *
  * Example: `pluralFrom("ar", 3, "zero=…|one=…|two=…|few={n} يوم|…", (n) => fmtNum(n, "ar"))`
  * picks `few` for 3 and renders "3 يوم".

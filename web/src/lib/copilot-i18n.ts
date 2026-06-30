@@ -529,8 +529,8 @@ export class CopilotL10n {
   }
   /**
    * Fill a phrase template's {placeholders}. Numeric values are rendered through
-   * `fmtNum` in the active locale's native digits — so an Arabic/Persian answer
-   * shows "80٪" / "80" rather than leaking Latin "80". String values (already
+   * `fmtNum` in the active locale — which by product decision is Western (Latin)
+   * digits for every language, including Arabic/Persian. String values (already
    * localized upstream, e.g. fmtTemp/fmtSpeed output) pass through untouched.
    */
   fmt(key: string, vars: Record<string, string | number>): string {
