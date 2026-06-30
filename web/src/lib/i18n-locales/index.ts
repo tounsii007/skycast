@@ -6,8 +6,9 @@
 // native review; the structure/keys are validated against English at build/test time.
 import * as ja from "./ja";
 import * as zh from "./zh";
+import * as ko from "./ko";
 
-const MODULES = { ja, zh } as const;
+const MODULES = { ja, zh, ko } as const;
 
 export const LOCALE_UI: Record<string, Record<string, string>> = Object.fromEntries(
   Object.entries(MODULES).map(([k, m]) => [k, m.ui]),
