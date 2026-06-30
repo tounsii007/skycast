@@ -62,6 +62,7 @@ const DEEP = {
   SE: 0,
   FI: 0,
   NO: 0,
+  BR: 0,
 };
 
 // Real settlements only — feature_class "P" with a populated-place code. Drops
@@ -69,6 +70,12 @@ const DEEP = {
 const KEEP_FCODE = new Set([
   "PPL", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPLA5", "PPLC", "PPLG", "PPLF", "PPLL", "PPLS", "PPLR",
 ]);
+// Same, plus PPLX = a section of a populated place (city district / Stadtteil /
+// arrondissement). Used for countries in DEEP_DISTRICTS so their city districts are
+// covered too, not just standalone settlements.
+const KEEP_FCODE_X = new Set([...KEEP_FCODE, "PPLX"]);
+// Countries whose DEEP pass ALSO includes PPLX city districts (Stadtteile).
+const DEEP_DISTRICTS = new Set(["BR"]);
 
 const rows = [];
 const seenId = new Set();
@@ -108,10 +115,11 @@ for (const [cc, floor] of Object.entries(DEEP)) {
     continue;
   }
   let added = 0;
+  const keep = DEEP_DISTRICTS.has(cc) ? KEEP_FCODE_X : KEEP_FCODE;
   for (const line of readFileSync(p, "utf8").split("\n")) {
     if (!line) continue;
     const f = line.split("\t");
-    if (f[6] !== "P" || !KEEP_FCODE.has(f[7])) continue;
+    if (f[6] !== "P" || !keep.has(f[7])) continue;
     const id = f[0];
     if (id && seenId.has(id)) continue;
     const name = f[1];
