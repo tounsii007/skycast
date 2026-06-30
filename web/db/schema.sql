@@ -80,3 +80,23 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS country_anchors AS
     FROM places
    GROUP BY country_code
   HAVING SUM(population) > 400000;
+
+-- Coverage summary per (continent, country): how many places are loaded, how many
+-- are indexable (population >= 1) and how many distinct regions they span. Materialised
+-- so a coverage check / admin view reads a ~250-row rollup instead of GROUP BY-ing the
+-- 5M-row places table. The loader REFRESHes it after each data load. This is the table
+-- that answers "are all places present, by country / region / continent?" instantly.
+CREATE MATERIALIZED VIEW IF NOT EXISTS place_coverage AS
+  SELECT COALESCE(c.continent, '??')              AS continent,
+         p.country_code                           AS country_code,
+         COALESCE(c.name, p.country_code)          AS country_name,
+         count(*)                                  AS places,
+         count(*) FILTER (WHERE p.population >= 1) AS indexable,
+         count(DISTINCT p.region_slug)
+           FILTER (WHERE p.region_slug IS NOT NULL AND p.region_slug <> '') AS regions
+    FROM places p
+    LEFT JOIN countries c ON c.code = p.country_code
+   GROUP BY c.continent, p.country_code, c.name;
+-- One row per country → a UNIQUE index enables REFRESH ... CONCURRENTLY later if needed.
+CREATE UNIQUE INDEX IF NOT EXISTS place_coverage_pk       ON place_coverage (country_code);
+CREATE INDEX        IF NOT EXISTS place_coverage_continent ON place_coverage (continent);

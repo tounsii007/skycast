@@ -264,8 +264,10 @@ async function main() {
     console.warn(`  (skipped is_shadowed refinement: ${e.message})`);
   }
   await client.query("ANALYZE places");
-  // Rebuild the per-country anchor summary from the freshly loaded places.
+  // Rebuild the per-country anchor summary + the coverage rollup from the freshly
+  // loaded places (place_coverage answers "all places present by country/region/continent?").
   await client.query("REFRESH MATERIALIZED VIEW country_anchors");
+  await client.query("REFRESH MATERIALIZED VIEW place_coverage");
   const { rows } = await client.query("SELECT count(*)::bigint AS n FROM places");
   console.log(`done — places in DB: ${rows[0].n}`);
   await client.end();
