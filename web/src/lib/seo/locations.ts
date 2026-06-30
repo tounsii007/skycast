@@ -517,6 +517,7 @@ export const FULL_INDEX_COUNTRIES = new Set<string>([
   "TR",
   "QA",
   "AE",
+  "LB",
 ]);
 
 /** Is a city allowed in the index? Indexable when population ≥ 1 anywhere, OR for ANY
