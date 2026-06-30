@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { pathHreflang } from "@/lib/seo/i18n-seo";
-import { CHUNK, STATIC, seoPaths, localizableSet, sitemapChunkCount } from "@/lib/seo/sitemap-source";
+import { CHUNK, STATIC, nonCityPaths, localizableSet, nonCityChunkCount } from "@/lib/seo/sitemap-source";
+import { cityChunkCount, cityChunkBoundaries, indexableCityPathsAfter } from "@/lib/db/seo";
 
 /**
  * Split sitemap (App Router `generateSitemaps`). Google caps a sitemap at 50 000
@@ -18,9 +19,13 @@ import { CHUNK, STATIC, seoPaths, localizableSet, sitemapChunkCount } from "@/li
  * The path list + chunk math live in lib/seo/sitemap-source so this route and the
  * index route can never disagree on how many chunks exist.
  */
+// Layout: id 0 = static app views; ids 1..N = NON-CITY SEO paths (hubs, secondary,
+// variants, climate, compare, curated); ids N+1..M = the /weather/<country>/<city>
+// bulk, streamed from Postgres via keyset pagination (no giant in-memory list).
 export async function generateSitemaps(): Promise<{ id: number }[]> {
-  const chunks = sitemapChunkCount();
-  return Array.from({ length: 1 + chunks }, (_, id) => ({ id }));
+  const nonCity = nonCityChunkCount();
+  const city = await cityChunkCount(CHUNK);
+  return Array.from({ length: 1 + nonCity + city }, (_, id) => ({ id }));
 }
 
 // NEXT 16 BREAKING CHANGE (v16.0.0): the `id` from generateSitemaps is passed as a
@@ -42,14 +47,24 @@ export default async function sitemap(props: { id: Promise<string> }): Promise<M
     }));
   }
   const localizable = localizableSet();
-  const slice = seoPaths().slice((id - 1) * CHUNK, id * CHUNK);
-  return slice.map((p) => ({
+  const toEntry = (p: string): MetadataRoute.Sitemap[number] => ({
     url: `${SITE_URL}${p}`,
     lastModified,
     changeFrequency: "daily" as const,
     priority: 0.6,
-    // Declare the /<lang>/ variants as hreflang alternates (incl. x-default + en) for
-    // the localizable paths, so Google clusters the language cluster from the sitemap.
+    // Declare the /<lang>/ variants as hreflang alternates for the localizable paths.
     ...(localizable.has(p) ? { alternates: { languages: pathHreflang(p, SITE_URL) } } : {}),
-  }));
+  });
+
+  const nonCity = nonCityChunkCount();
+  if (id <= nonCity) {
+    // NON-CITY chunk (1-indexed within the non-city section).
+    return nonCityPaths().slice((id - 1) * CHUNK, id * CHUNK).map(toEntry);
+  }
+  // CITY chunk — streamed from Postgres via keyset (O(limit) at any depth).
+  const cityIdx = id - 1 - nonCity; // 0-based city chunk index
+  const boundaries = await cityChunkBoundaries(CHUNK);
+  const cursor = cityIdx === 0 ? null : (boundaries[cityIdx - 1] ?? null);
+  const { paths } = await indexableCityPathsAfter(cursor, CHUNK);
+  return paths.map(toEntry);
 }

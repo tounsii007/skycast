@@ -173,6 +173,37 @@ export async function indexableCityPathsAfter(
   return { paths, next };
 }
 
+/** Number of city sitemap chunks of `chunkSize` (ceil of the indexable count). */
+export async function cityChunkCount(chunkSize: number): Promise<number> {
+  return Math.ceil((await indexableCityPathCount()) / chunkSize);
+}
+
+/** Keyset START cursors for sitemap city chunks of size `chunkSize`. Returns the
+ *  cursor BEFORE each chunk k≥1 (chunk 0 starts at null), i.e. the last indexable row
+ *  of the previous chunk. One window pass over the `places_indexable` partial index
+ *  (~362k rows) → cheap; cached per chunkSize. Lets sitemap(id) fetch chunk k via
+ *  indexableCityPathsAfter(boundaries[k-1], chunkSize) with NO offset. */
+const _boundaries = new Map<number, Promise<CityCursor[]>>();
+export function cityChunkBoundaries(chunkSize: number): Promise<CityCursor[]> {
+  let p = _boundaries.get(chunkSize);
+  if (!p) {
+    p = query<{ population: string; id: string }>(
+      `SELECT population, id FROM (
+         SELECT population, id, row_number() OVER (ORDER BY population DESC, id) AS rn
+           FROM places WHERE NOT is_shadowed AND population >= 1
+       ) t WHERE rn % $1 = 0 ORDER BY rn`,
+      [chunkSize],
+    )
+      .then((rows) => rows.map((r) => ({ pop: Number(r.population), id: Number(r.id) })))
+      .catch((e) => {
+        _boundaries.delete(chunkSize);
+        throw e;
+      });
+    _boundaries.set(chunkSize, p);
+  }
+  return p;
+}
+
 /** Distinct country slugs that have at least one place (for /country, /best-weather …). */
 export async function allCountrySlugs(): Promise<string[]> {
   const rows = await query<{ country_code: string }>(`SELECT DISTINCT country_code FROM places`);

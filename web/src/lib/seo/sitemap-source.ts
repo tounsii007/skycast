@@ -4,7 +4,6 @@ import "server-only";
 // (app/sitemap.xml/route.ts, which Google fetches first — referenced from
 // robots.txt) import from here so the chunk count can never drift between them.
 import {
-  indexableCityPaths,
   allCountrySlugs,
   shadowedCityPaths,
   allRegionPaths,
@@ -49,14 +48,17 @@ let cachedPaths: string[] | null = null;
 let cachedLocalizable: Set<string> | null = null;
 
 export function localizableSet(): Set<string> {
-  seoPaths();
+  nonCityPaths();
   return cachedLocalizable!;
 }
 
-export function seoPaths(): string[] {
+// NON-CITY sitemap paths — everything EXCEPT the bulk /weather/<country>/<city> set,
+// which is now streamed from Postgres (keyset-paginated) in app/sitemap.ts instead of
+// materialised here. So this builds the (bounded) hubs, secondary page types, variants,
+// climate, compare, curated, etc. Still array-backed (locations.ts) for now.
+export function nonCityPaths(): string[] {
   if (cachedPaths) return cachedPaths;
-  const cities = indexableCityPaths(); // /weather/<country>/<city>, pop≥1 only (pop=0 is noindex)
-  const out: string[] = [...cities];
+  const out: string[] = [];
   for (const p of shadowedCityPaths()) out.push(p); // region-qualified same-name twins
   for (const p of allRegionPaths()) out.push(p); // /weather/<country>/<region> hubs
   const countrySlugs = allCountrySlugs();
@@ -124,12 +126,8 @@ export function seoPaths(): string[] {
   return out;
 }
 
-/** Number of SEO sitemap chunks (sitemap ids 1..N; id 0 is the static app views). */
-export function sitemapChunkCount(): number {
-  return Math.max(1, Math.ceil(seoPaths().length / CHUNK));
-}
-
-/** Total sitemap files in the index (ids 0..total-1): 1 static chunk + the SEO chunks. */
-export function sitemapTotalCount(): number {
-  return 1 + sitemapChunkCount();
+/** Number of NON-CITY SEO sitemap chunks. The city chunks (DB keyset) are counted in
+ *  app/sitemap.ts via lib/db/seo.indexableCityPathCount, since they're async. */
+export function nonCityChunkCount(): number {
+  return Math.max(1, Math.ceil(nonCityPaths().length / CHUNK));
 }
