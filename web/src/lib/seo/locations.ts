@@ -99,6 +99,13 @@ function build(): void {
   }
 }
 
+/** Force the (lazy) in-memory index build NOW — called from instrumentation.ts at
+ *  server start so the first real request / Googlebot hits a warm server instead of
+ *  paying the ~62MB world-places parse + index build on demand (cold /weather TTFB). */
+export function warm(): void {
+  build();
+}
+
 export interface ResolvedCity {
   city: City;
   countrySlug: string;
