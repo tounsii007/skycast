@@ -5,10 +5,11 @@
 // mapper. The requested variables come from the shared, typed field lists in
 // lib/pro-forecast, so the request can never drift from the parser's response
 // type. Short cache (~60s).
+import { withApiCounter } from "@/lib/api-stats";
 import { CACHE, OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
 import { proForecastQuery } from "@/lib/pro-forecast";
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -22,3 +23,6 @@ export async function GET(req: Request): Promise<Response> {
   // payload (slightly stale) instead of erroring the whole Pro board.
   return proxyJsonResilient(upstream, CACHE.WEATHER, req.signal);
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("pro", "GET", __GET);

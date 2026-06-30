@@ -5,11 +5,12 @@
 //   • ?part=core  → fast brief WITHOUT the slow 1960→ trend pull (trend null)
 //   • ?part=trend → ONLY the warming trend (year-independent), fetched second
 //   • (no part)   → the FULLY COMPUTED brief (back-compat)
+import { withApiCounter } from "@/lib/api-stats";
 import { getClimateBrief, getClimateTrendBrief } from "@/lib/climate-server";
 import { ClimateFetchError } from "@/lib/climate";
 import { clampLat, clampLon, jsonError } from "../_upstream";
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -60,3 +61,6 @@ export async function GET(req: Request): Promise<Response> {
     return jsonError(msg, 502);
   }
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("climate-brief", "GET", __GET);

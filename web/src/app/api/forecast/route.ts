@@ -9,6 +9,7 @@
 // stays unchanged. The response carries `x-forecast-source: open-meteo | metno`
 // so callers/observability can see which upstream answered. If BOTH fail we return
 // the same 502/504 the single-source proxy used to.
+import { withApiCounter } from "@/lib/api-stats";
 import {
   CACHE,
   OM,
@@ -77,7 +78,7 @@ async function fetchOpenMeteo(
   };
 }
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -168,3 +169,6 @@ export async function GET(req: Request): Promise<Response> {
     return jsonError("upstream_unreachable", 502);
   }
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("forecast", "GET", __GET);

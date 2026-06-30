@@ -4,10 +4,11 @@
 // is model-dependent and read dynamically by mapLongrange. NOTE: ensemble-api has
 // no customer-* host, so applyOpenMeteoKey leaves it on the free tier; this is the
 // heaviest /longrange pull, so it is cached longer (~1 h) and resiliently.
+import { withApiCounter } from "@/lib/api-stats";
 import { OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
 import { lrEnsembleQuery } from "@/lib/longrange-fields";
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -20,3 +21,6 @@ export async function GET(req: Request): Promise<Response> {
     `&timezone=auto&forecast_days=35`;
   return proxyJsonResilient(upstream, "public, max-age=3600, s-maxage=3600", req.signal);
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("longrange-ensemble", "GET", __GET);

@@ -5,10 +5,11 @@
 // as SevForecastResponse for mapSevere(). Variables come from the shared typed
 // field lists so request + parser can't drift. Resilient: an Open-Meteo throttle
 // serves this location's last good payload (stale) instead of erroring the desk.
+import { withApiCounter } from "@/lib/api-stats";
 import { OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
 import { severeQuery } from "@/lib/severe-fields";
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -20,3 +21,6 @@ export async function GET(req: Request): Promise<Response> {
     `&timezone=auto&forecast_days=2`;
   return proxyJsonResilient(upstream, "public, max-age=60, s-maxage=60", req.signal);
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("severe", "GET", __GET);

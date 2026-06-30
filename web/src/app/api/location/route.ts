@@ -1,3 +1,4 @@
+import { withApiCounter } from "@/lib/api-stats";
 import { resolveIpLocation } from "@/lib/geo-ip";
 
 // The result depends on the caller's IP, so never cache it.
@@ -100,9 +101,12 @@ function clientIp(req: Request): string | undefined {
   return ip;
 }
 
-export async function GET(req: Request) {
+async function __GET(req: Request) {
   const place = await resolveIpLocation(fetch, clientIp(req));
   return place
     ? Response.json(place)
     : Response.json({ error: true }, { status: 502 });
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("location", "GET", __GET);

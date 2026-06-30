@@ -12,6 +12,7 @@
 //   /api/tiles/rainviewer/<rest...>               → tilecache.rainviewer.com
 //   /api/tiles/flag/<cc>.svg                       → flagcdn.com (country flags)
 
+import { withApiCounter } from "@/lib/api-stats";
 import { BACKEND } from "../../_upstream";
 import { upstreamFor } from "@/lib/tile-allowlist";
 
@@ -27,7 +28,7 @@ const FLAG_CACHE = "public, max-age=315360000, s-maxage=315360000, immutable";
 
 const UPSTREAM_TIMEOUT_MS = 12_000;
 
-export async function GET(
+async function __GET(
   req: Request,
   // Explicit context type (the catch-all gives a string[]); avoids depending on
   // Next's generated `RouteContext` global, so a standalone `tsc --noEmit` (no
@@ -87,3 +88,6 @@ export async function GET(
     },
   });
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("tiles", "GET", __GET);

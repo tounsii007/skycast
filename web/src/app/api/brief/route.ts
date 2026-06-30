@@ -10,6 +10,7 @@
 // single-coordinate forecast, which is exactly what the brief needs. The response
 // carries `x-forecast-source: open-meteo | metno` for observability. If BOTH fail
 // we return the same 429/502/504 the single-source proxy used to.
+import { withApiCounter } from "@/lib/api-stats";
 import {
   CACHE,
   OM,
@@ -66,7 +67,7 @@ async function fetchOpenMeteo(url: string, signal: AbortSignal | undefined): Pro
   };
 }
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -139,3 +140,6 @@ export async function GET(req: Request): Promise<Response> {
     return jsonError("upstream_unreachable", 502);
   }
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("brief", "GET", __GET);

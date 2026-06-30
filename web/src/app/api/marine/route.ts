@@ -2,9 +2,10 @@
 // by the Pro board. /api/marine?lat&lon → the upstream current payload verbatim.
 // Short cache (~60s). Note the client (getMarine) already tolerates a failure
 // here and degrades to "unavailable".
+import { withApiCounter } from "@/lib/api-stats";
 import { CACHE, OM, clampLat, clampLon, jsonError, proxyJson } from "../_upstream";
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -15,3 +16,6 @@ export async function GET(req: Request): Promise<Response> {
     `&current=wave_height,wave_direction,wave_period&timezone=auto`;
   return proxyJson(upstream, CACHE.WEATHER, req.signal);
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("marine", "GET", __GET);

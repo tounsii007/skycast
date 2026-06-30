@@ -3,6 +3,7 @@
 // client mappers (reverseLocalizePlace, CommandSearch) are unchanged. The caller
 // already coarsens the coordinates before sending them. Cached ~1h (a place's
 // name for a coarse coordinate is effectively static).
+import { withApiCounter } from "@/lib/api-stats";
 import { REVGEO, clampLat, clampLon, jsonError, proxyJson, safeLang } from "../_upstream";
 import { coarsenCoord } from "@/lib/geo-relocalize";
 
@@ -11,7 +12,7 @@ import { coarsenCoord } from "@/lib/geo-relocalize";
 // for the higher request limits. Read once at module load — server-only.
 const BDC_KEY = (process.env.BIGDATACLOUD_API_KEY ?? "").trim();
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -30,3 +31,6 @@ export async function GET(req: Request): Promise<Response> {
     (BDC_KEY ? `&key=${encodeURIComponent(BDC_KEY)}` : "");
   return proxyJson(upstream, "public, max-age=3600, s-maxage=3600", req.signal);
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("revgeo", "GET", __GET);

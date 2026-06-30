@@ -8,6 +8,7 @@
 //
 // Inert until VAPID keys + the token are configured (returns 503), so deploying
 // this code changes nothing until the operator opts in.
+import { withApiCounter } from "@/lib/api-stats";
 import webpush, { type PushSubscription as WebPushSubscription } from "web-push";
 import { allPushSubscriptions, deletePushSubscription, markPushSent } from "@/lib/db/push";
 import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
@@ -102,5 +103,9 @@ async function handle(req: Request): Promise<Response> {
   return Response.json({ ok: true, checked, sent, pruned });
 }
 
-export const POST = handle;
-export const GET = handle; // allow simple GET cron pingers that send the bearer header
+const __POST = handle;
+const __GET = handle; // allow simple GET cron pingers that send the bearer header
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("push/send", "GET", __GET);
+export const POST = withApiCounter("push/send", "POST", __POST);

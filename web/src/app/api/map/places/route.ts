@@ -2,6 +2,7 @@
 // top-N populated places query runs SERVER-SIDE against Postgres (the indexed
 // `places` table), so the browser never ships or scans the dataset and the server
 // holds none of it in RAM. Cached hard at the edge (data changes only on reload).
+import { withApiCounter } from "@/lib/api-stats";
 import { selectPlacesInView } from "@/lib/db/places";
 import type { MapBBox } from "@/lib/map-common";
 import { finiteNum, jsonError } from "../../_upstream";
@@ -14,7 +15,7 @@ const CACHE = "public, max-age=600, s-maxage=86400, stale-while-revalidate=86400
 // so a crafted ?cap can't ask the server for an unbounded payload.
 const MAX_CAP = 200;
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const u = new URL(req.url);
   const w = finiteNum(u.searchParams.get("w"));
   const s = finiteNum(u.searchParams.get("s"));
@@ -36,3 +37,6 @@ export async function GET(req: Request): Promise<Response> {
     return jsonError("db_unavailable", 503);
   }
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("map/places", "GET", __GET);

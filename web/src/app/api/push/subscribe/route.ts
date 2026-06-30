@@ -2,6 +2,7 @@
 // PushSubscription (endpoint + p256dh/auth keys) plus the location + language it
 // wants alerts for. Stored in Postgres (see src/lib/db/push.ts); the sender
 // (/api/push/send) later iterates these. Node runtime (pg).
+import { withApiCounter } from "@/lib/api-stats";
 import { savePushSubscription } from "@/lib/db/push";
 
 interface Body {
@@ -14,7 +15,7 @@ interface Body {
   countryCode?: unknown;
 }
 
-export async function POST(req: Request): Promise<Response> {
+async function __POST(req: Request): Promise<Response> {
   let body: Body;
   try {
     body = (await req.json()) as Body;
@@ -52,3 +53,6 @@ export async function POST(req: Request): Promise<Response> {
   // server just can't persist it right now. The client treats this as "try later".
   return Response.json({ ok }, { status: ok ? 200 : 503 });
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const POST = withApiCounter("push/subscribe", "POST", __POST);

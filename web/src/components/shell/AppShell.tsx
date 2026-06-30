@@ -19,6 +19,7 @@ import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
 import { CommandSearch } from "./CommandSearch";
 import { PageTransition } from "./PageTransition";
+import { ViewTracker } from "./ViewTracker";
 import { PRIMARY_NAV, PRO_NAV, isActive } from "./nav-items";
 
 /** Map a live weather condition to a foreground accent hex (mirrors colors.ts).
@@ -130,6 +131,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
 
   return (
     <MotionConfig reducedMotion="user">
+      <ViewTracker />
       <a
         href="#main-content"
         className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-xl focus-visible:glass-strong focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-medium focus-visible:text-ink"

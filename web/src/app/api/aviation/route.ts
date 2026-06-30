@@ -7,10 +7,11 @@
 // drift from the parser's response type. Short cache (~60s); resilient so an
 // Open-Meteo throttle serves this location's last good brief (stale) instead of
 // erroring the whole view.
+import { withApiCounter } from "@/lib/api-stats";
 import { CACHE, OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
 import { flugwetterQuery } from "@/lib/flugwetter-fields";
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -22,3 +23,6 @@ export async function GET(req: Request): Promise<Response> {
     `&timezone=auto&forecast_days=2`;
   return proxyJsonResilient(upstream, CACHE.WEATHER, req.signal);
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("aviation", "GET", __GET);

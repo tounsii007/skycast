@@ -9,6 +9,7 @@
 // client can't inject upstream params), coordinate clamping, the MAX_COORDS /
 // MAX_BODY_BYTES guards (CWE-770/1284), and proxyJson's 429/502/504 passthrough.
 // The variable set matches /api/brief exactly so the same client mapper applies.
+import { withApiCounter } from "@/lib/api-stats";
 import { CACHE, OM, jsonError, proxyJsonResilient } from "../_upstream";
 import { fetchMetNoBriefs } from "../_metno";
 import { BRIEF_CURRENT_VARS as CURRENT_VARS, BRIEF_DAILY_VARS as DAILY_VARS } from "@/lib/open-meteo-fields";
@@ -45,7 +46,7 @@ function numArray(v: unknown): number[] | null {
   return out;
 }
 
-export async function POST(req: Request): Promise<Response> {
+async function __POST(req: Request): Promise<Response> {
   // Reject oversized bodies up front via content-length (CWE-1284/770).
   const declaredLen = Number(req.headers.get("content-length"));
   if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) {
@@ -111,3 +112,6 @@ export async function POST(req: Request): Promise<Response> {
   }
   return res;
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const POST = withApiCounter("briefs", "POST", __POST);

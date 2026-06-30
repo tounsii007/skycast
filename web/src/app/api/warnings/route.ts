@@ -5,6 +5,7 @@
 // Per-source parsing/matching lives in @/lib/warnings/*; this route just bounds the
 // upstream calls (timeout + client-disconnect), dispatches, and returns the list. It is
 // SECURITY-relevant: it must degrade to an empty list, never throw, on any failure.
+import { withApiCounter } from "@/lib/api-stats";
 import { anySignal, UPSTREAM_TIMEOUT_MS } from "../_upstream";
 import { resolveWarnings } from "@/lib/warnings/dispatch";
 import { localizeWarning } from "@/lib/warn-i18n";
@@ -18,7 +19,7 @@ function upstreamSignal(signal?: AbortSignal): AbortSignal {
   return signal ? anySignal([signal, timeout]) : timeout;
 }
 
-export async function GET(req: Request) {
+async function __GET(req: Request) {
   const url = new URL(req.url);
   const lat = Number(url.searchParams.get("lat"));
   const lon = Number(url.searchParams.get("lon"));
@@ -45,3 +46,6 @@ export async function GET(req: Request) {
     return Response.json({ warnings: [] });
   }
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("warnings", "GET", __GET);

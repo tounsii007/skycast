@@ -8,10 +8,11 @@
 // drop-in fallback to map into this shape. Open-Meteo's air-quality API is the
 // sole viable upstream here; on its failure we surface the clean 429/502/504 from
 // proxyJson and let the client's localStorage cache serve the last-good reading.
+import { withApiCounter } from "@/lib/api-stats";
 import { CACHE, OM, clampLat, clampLon, jsonError, proxyJson } from "../_upstream";
 import { AIR_CURRENT_VARS as VARS } from "@/lib/open-meteo-fields";
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -20,3 +21,6 @@ export async function GET(req: Request): Promise<Response> {
   const upstream = `${OM.air}?latitude=${lat}&longitude=${lon}&current=${VARS}&timezone=auto`;
   return proxyJson(upstream, CACHE.WEATHER, req.signal);
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("air", "GET", __GET);

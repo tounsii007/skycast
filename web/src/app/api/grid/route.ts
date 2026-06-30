@@ -10,6 +10,7 @@
 // upstream params. The raw Open-Meteo array/object is returned verbatim, so the
 // client mappers (which already handle both the single-object and array forms)
 // are unchanged.
+import { withApiCounter } from "@/lib/api-stats";
 import { CACHE, OM, jsonError, proxyJsonResilient } from "../_upstream";
 
 // Bound the request so a huge coordinate list can't be used to hammer upstream
@@ -42,7 +43,7 @@ function numArray(v: unknown): number[] | null {
   return out;
 }
 
-export async function POST(req: Request): Promise<Response> {
+async function __POST(req: Request): Promise<Response> {
   // Reject oversized bodies up front via content-length (CWE-1284/770).
   const declaredLen = Number(req.headers.get("content-length"));
   if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) {
@@ -93,3 +94,6 @@ export async function POST(req: Request): Promise<Response> {
   const GRID_POSITIVE_TTL_MS = 10 * 60 * 1000;
   return proxyJsonResilient(upstream, CACHE.WEATHER, req.signal, GRID_POSITIVE_TTL_MS);
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const POST = withApiCounter("grid", "POST", __POST);

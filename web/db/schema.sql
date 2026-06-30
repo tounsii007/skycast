@@ -104,3 +104,30 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS place_coverage AS
 -- One row per country → a UNIQUE index enables REFRESH ... CONCURRENTLY later if needed.
 CREATE UNIQUE INDEX IF NOT EXISTS place_coverage_pk       ON place_coverage (country_code);
 CREATE INDEX        IF NOT EXISTS place_coverage_continent ON place_coverage (continent);
+
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Per-endpoint API call counters (see src/lib/api-stats.ts). High-volume safe:
+-- BIGINT counts (up to ~9.2e18), additive UPSERT from each server instance's batched
+-- in-memory deltas → the row is the true global total across horizontally-scaled
+-- instances. The app also creates this lazily (CREATE TABLE IF NOT EXISTS) on first
+-- flush, so this block is just the canonical definition for fresh installs.
+CREATE TABLE IF NOT EXISTS api_stats (
+  endpoint     TEXT        NOT NULL,
+  method       TEXT        NOT NULL,
+  call_count   BIGINT      NOT NULL DEFAULT 0,
+  err_count    BIGINT      NOT NULL DEFAULT 0,
+  total_ms     BIGINT      NOT NULL DEFAULT 0,
+  first_called TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_called  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (endpoint, method)
+);
+
+-- Frontend view-hit counters (see src/lib/api-stats.ts + src/app/api/views). One row
+-- per normalized screen name ("weather", "map", "travel", "home", …); the client
+-- beacons POST /api/views on every view load. BIGINT, additive UPSERT, lazily created.
+CREATE TABLE IF NOT EXISTS view_stats (
+  view       TEXT        PRIMARY KEY,
+  hit_count  BIGINT      NOT NULL DEFAULT 0,
+  first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_seen  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

@@ -7,6 +7,7 @@
 // by `set` (full|temp) so the client can't inject params. Archive history is
 // immutable, so it is cached HARD (24 h) and resiliently (stale-serve on a
 // throttle) since these multi-decade pulls are heavy on the shared free tier.
+import { withApiCounter } from "@/lib/api-stats";
 import { OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
 import { climateQuery } from "@/lib/climate-fields";
 
@@ -21,7 +22,7 @@ function safeDate(raw: string | null): string | null {
   return raw;
 }
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -55,3 +56,6 @@ export async function GET(req: Request): Promise<Response> {
   // entirely on a hit), so repeat briefs never re-pull a finished decade.
   return proxyJsonResilient(upstream, cacheControl, req.signal, completed ? NINETY_DAYS * 1000 : undefined);
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("climate", "GET", __GET);

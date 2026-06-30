@@ -6,6 +6,7 @@
 // is a FORECAST product with no history, so on an Open-Meteo throttle the
 // resilient stale cache is the only safety net (history rarely changes, so the
 // longer cache window below makes a cache hit very likely once warmed).
+import { withApiCounter } from "@/lib/api-stats";
 import { OM, clampLat, clampLon, finiteNum, jsonError, proxyJsonResilient } from "../_upstream";
 
 // Daily aggregates the History view + getHistory map from. Kept FIXED here so a
@@ -34,7 +35,7 @@ function clampDays(raw: string | null): number {
   return Math.max(14, Math.min(30, Math.round(n)));
 }
 
-export async function GET(req: Request): Promise<Response> {
+async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
@@ -52,3 +53,6 @@ export async function GET(req: Request): Promise<Response> {
   // is safe and makes the resilient stale-serve effective during a throttle.
   return proxyJsonResilient(upstream, "public, max-age=900, s-maxage=900", req.signal);
 }
+
+// API call counters (per endpoint + method) — see src/lib/api-stats.ts
+export const GET = withApiCounter("history", "GET", __GET);
