@@ -13,9 +13,12 @@ describe("resolveInitialLocale (language on open)", () => {
     expect(resolveInitialLocale({ seg: "fr", saved: "de", nav: "en-US" })).toBe("fr");
   });
 
-  it("treats the unprefixed default (no /en/ route) as not-a-lang and falls through", () => {
-    // 'en' is not in SEO_LANGS (en pages are unprefixed) → saved/browser decide.
-    expect(resolveInitialLocale({ seg: "en", saved: "de", nav: "fr-FR" })).toBe("de");
+  it("treats ANY supported locale prefix (incl. /en/ and CJK) as the source of truth", () => {
+    // The routing proxy now language-prefixes every in-app view (/en/climate,
+    // /ja/map), so a supported locale in the first segment wins over saved/browser.
+    expect(resolveInitialLocale({ seg: "en", saved: "de", nav: "fr-FR" })).toBe("en");
+    expect(resolveInitialLocale({ seg: "ja", saved: "de", nav: "fr-FR" })).toBe("ja");
+    // A non-locale first segment (an un-prefixed SEO route) still falls through to saved.
     expect(resolveInitialLocale({ seg: "weather", saved: "es", nav: "fr-FR" })).toBe("es");
   });
 

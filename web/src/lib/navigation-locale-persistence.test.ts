@@ -1,7 +1,31 @@
 import { describe, it, expect } from "vitest";
-import { seoUrlForLang, SEO_FAMILIES } from "./seo-url";
+import { seoUrlForLang, localeUrlForLang, SEO_FAMILIES } from "./seo-url";
 import { resolveInitialLocale } from "./i18n";
 import { SEO_LANGS } from "./seo/i18n-seo";
+
+describe("localeUrlForLang (picker target for EVERY view)", () => {
+  it("prefixes in-app views with the language, including English", () => {
+    expect(localeUrlForLang("/climate", "de")).toBe("/de/climate");
+    expect(localeUrlForLang("/de/climate", "fr")).toBe("/fr/climate");
+    expect(localeUrlForLang("/de/climate", "en")).toBe("/en/climate"); // en IS prefixed for app views
+    expect(localeUrlForLang("/ja/map", "ko")).toBe("/ko/map");
+    expect(localeUrlForLang("/", "de")).toBe("/de");
+    expect(localeUrlForLang("/en", "ja")).toBe("/ja");
+  });
+
+  it("keeps the SEO scheme: EN un-prefixed, an SEO lang prefixed", () => {
+    expect(localeUrlForLang("/weather/germany/berlin", "de")).toBe("/de/weather/germany/berlin");
+    expect(localeUrlForLang("/de/weather/germany/berlin", "en")).toBe("/weather/germany/berlin");
+    expect(localeUrlForLang("/de/weather/germany/berlin", "ja")).toBe("/ja/weather/germany/berlin");
+  });
+
+  it("round-trips: the switched URL resolves back to the chosen language", () => {
+    for (const lang of ["de", "fr", "ja", "zh", "ko", "vi", "en"]) {
+      const url = localeUrlForLang("/climate", lang);
+      expect(resolveInitialLocale({ seg: url.split("/")[1] ?? "", saved: null, nav: "en-GB" })).toBe(lang);
+    }
+  });
+});
 
 // The "language stays after you change it and navigate" guarantee, at the logic
 // level: composing seoUrlForLang (what the picker navigates to) with

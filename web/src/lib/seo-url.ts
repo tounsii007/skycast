@@ -23,3 +23,28 @@ export function seoUrlForLang(pathname: string, lang: string): string | null {
   // the EN route so the server still renders something.
   return isSeoLang(lang) ? `/${lang}${bare}` : bare;
 }
+
+// Every supported locale code (mirror of lib/i18n LOCALES — keep in sync). The proxy
+// now prefixes the in-app views too, so we must strip ANY language prefix, not only
+// the SEO ones.
+export const ALL_LOCALE_CODES = new Set([
+  "en", "en-US", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "cs",
+  "sk", "hu", "sv", "da", "fi", "nb", "bg", "hr", "sl", "lt", "lv", "et", "ca", "is",
+  "tr", "ar", "fa", "ja", "zh", "ko", "vi",
+]);
+
+/**
+ * Target URL when switching to `lang` from ANY route. SEO families keep their scheme
+ * (EN un-prefixed x-default, an SEO lang ⇒ /<lang>/…); every other in-app view gets
+ * the language prefix — including English (/en/climate). The language picker reloads
+ * onto this URL so the whole page (and any server-rendered SEO body) re-localizes.
+ * Pure → unit-tested.
+ */
+export function localeUrlForLang(pathname: string, lang: string): string {
+  const seg = pathname.split("/")[1] ?? "";
+  const bare = ALL_LOCALE_CODES.has(seg) ? pathname.slice(seg.length + 1) || "/" : pathname;
+  if (SEO_FAMILIES.some((r) => bare.startsWith(r))) {
+    return isSeoLang(lang) ? `/${lang}${bare}` : bare; // SEO: EN stays un-prefixed
+  }
+  return bare === "/" ? `/${lang}` : `/${lang}${bare}`; // app view / root: always prefixed
+}

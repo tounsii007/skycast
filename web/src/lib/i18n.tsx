@@ -11,7 +11,6 @@ import {
 import { usePathname } from "next/navigation";
 import { EXTRA } from "./i18n-extra";
 import { STRINGS } from "./i18n-strings";
-import { SEO_LANGS } from "./seo/i18n-seo";
 
 /** A supported UI language: BCP-47 code, native name, and ISO country for its flag. */
 export interface Locale {
@@ -122,7 +121,10 @@ export function localeForCountry(cc?: string | null): string | null {
  */
 export function resolveInitialLocale(opts: { seg?: string | null; saved?: string | null; nav?: string | null; countryCode?: string | null }): string {
   const { seg, saved, nav, countryCode } = opts;
-  if (seg && (SEO_LANGS as readonly string[]).includes(seg)) return seg;
+  // The proxy now prefixes EVERY in-app view with the language (/de/climate,
+  // /en/map), so any supported locale in the first path segment is the source of
+  // truth — not just the SEO languages.
+  if (seg && SUPPORTED.has(seg)) return seg;
   if (saved && SUPPORTED.has(saved)) return saved;
   if (nav) {
     // Prefer an exact region-qualified match first (e.g. "en-US" → en-US), then
@@ -224,7 +226,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
         nav: typeof navigator !== "undefined" ? navigator.language : null,
         countryCode,
       });
-      if ((SEO_LANGS as readonly string[]).includes(seg)) localStorage.setItem(LOCALE_KEY, next);
+      // Persist when the URL carries a supported locale prefix (every prefixed
+      // route is now the source of truth, app views included).
+      if (SUPPORTED.has(seg)) localStorage.setItem(LOCALE_KEY, next);
     } catch {
       /* ignore */
     }
@@ -241,7 +245,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof document === "undefined") return;
     const seg = (pathname ?? "").split("/")[1] ?? "";
-    const effective = (SEO_LANGS as readonly string[]).includes(seg) ? seg : code;
+    const effective = SUPPORTED.has(seg) ? seg : code;
     document.documentElement.lang = effective;
     document.documentElement.dir = isRtlLang(effective) ? "rtl" : "ltr";
   }, [code, pathname]);
@@ -251,6 +255,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     setCodeState(next);
     try {
       localStorage.setItem(LOCALE_KEY, next);
+      // Mirror the choice into a cookie so the routing proxy (which can't read
+      // localStorage) sends un-prefixed visits to the right /<lang>/ route.
+      document.cookie = `${LOCALE_KEY}=${next}; path=/; max-age=31536000; samesite=lax`;
     } catch {
       /* ignore */
     }

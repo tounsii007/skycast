@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Check, ChevronDown, Info, MapPin, Search } from "lucide-react";
-import { seoUrlForLang } from "@/lib/seo-url";
+import { localeUrlForLang } from "@/lib/seo-url";
 import { legalT } from "@/lib/legal-i18n";
 import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
@@ -58,7 +58,6 @@ import { Tip } from "@/components/ui/chart-tooltip";
 function LanguagePicker() {
   const { code, locale, setCode, t } = useLocale();
   const pathname = usePathname();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   // Roving highlight (operable listbox): arrows move it, Enter/Space commits,
   // Home/End jump. The listbox owns focus and points at the active option via
@@ -76,11 +75,18 @@ function LanguagePicker() {
     triggerRef.current?.focus();
   };
   const commit = (c: string) => {
-    setCode(c); // always update the app-shell islands + the saved preference
-    // On a localized SEO page the server-rendered body is keyed off the URL's lang
-    // segment, so re-localizing it requires navigating to the equivalent /<lang>/… URL.
-    const target = seoUrlForLang(pathname ?? "", c);
-    if (target && target !== pathname) router.push(target);
+    setCode(c); // update the app-shell islands + persist the choice (localStorage + cookie)
+    // The language is now part of the URL for EVERY view, so switching reloads onto the
+    // equivalent /<lang>/… route (full reload, as requested) — this re-localizes the whole
+    // page incl. any server-rendered SEO body. localeUrlForLang keeps SEO families on their
+    // scheme (EN un-prefixed) and prefixes the in-app views (incl. /en).
+    const here = (typeof window !== "undefined" ? window.location.pathname : pathname) ?? "/";
+    const search = typeof window !== "undefined" ? window.location.search : "";
+    const target = localeUrlForLang(here, c);
+    if (typeof window !== "undefined" && target !== here) {
+      window.location.assign(target + search);
+      return; // navigating away — no need to close the menu
+    }
     close();
   };
 
