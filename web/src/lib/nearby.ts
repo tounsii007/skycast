@@ -1,7 +1,7 @@
 import "server-only";
 import { CITIES, HISTORIC, LAKE, MOUNTAINS, TOWNS, type Destination } from "./travel-data";
 import { distanceKm } from "./travel";
-import { WORLD_CITIES } from "./world-cities";
+import { NEARBY_POOL as WORLD_POOL } from "./nearby-pool";
 import { isDistrict, sliceNearby, type NearbyCandidate } from "./nearby-slice";
 
 // SERVER-ONLY: this module pulls in WORLD_CITIES (the multi-MB worldwide dataset),
@@ -38,22 +38,19 @@ const codeToCountry = (() => {
   };
 })();
 
-// Population floor for the "Nearby" worldwide pool. world-cities.ts now carries the
-// FULL per-country settlement depth (every hamlet, incl. pop 0) for the deep
-// countries — great for the SEO place set + map DB, but flooding "Nearby" with
-// thousands of sub-km hamlets would bury the real towns AND overrun the KEEP cap so
-// the 50–200 km rings collapse to the first few km. So Nearby keeps the original
-// "real town" pool (pop ≥ 30k); the long tail is reachable via the map + city pages.
-const NEARBY_MIN_POP = 30000;
-
-// Every GeoNames city (population ≥ NEARBY_MIN_POP) as a travel Destination — the
-// worldwide backbone for the "Nearby" tab so a user ANYWHERE sees the real towns
-// around them, not only the Euro-centric curated lists. Israel (IL) is excluded to
-// match the rest of the travel catalogue (see travel-data.test.ts); Palestinian
-// (PS) cities are intentionally kept — they are real Arab-world places and the
-// only documented exclusion is IL.
-const WORLD_DESTINATIONS: Destination[] = WORLD_CITIES
-  .filter((c) => c.countryCode !== "IL" && c.pop >= NEARBY_MIN_POP)
+// The "Nearby" worldwide pool is the compact lib/nearby-pool.ts (worldwide pop ≥ 30k,
+// ~1 MB), generated alongside world-cities — NOT the full ~5M-place set (that lives in
+// Postgres now). Keeping the pool at "real towns" (pop ≥ 30k) also stops the deep-tier
+// hamlets from burying real towns / overrunning the KEEP cap so the 50–200 km rings
+// collapse. The long tail is reachable via the map + city pages.
+//
+// Every pool city as a travel Destination — the worldwide backbone for the "Nearby"
+// tab so a user ANYWHERE sees the real towns around them, not only the Euro-centric
+// curated lists. Israel (IL) is excluded to match the rest of the travel catalogue
+// (see travel-data.test.ts); Palestinian (PS) cities are intentionally kept — they are
+// real Arab-world places and the only documented exclusion is IL.
+const WORLD_DESTINATIONS: Destination[] = WORLD_POOL
+  .filter((c) => c.countryCode !== "IL")
   .map((c) => ({
     name: c.name,
     country: codeToCountry(c.countryCode),
