@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
-import { comparePairSlugs } from "@/lib/seo/compare-pairs";
+import { sitemapComparePairs } from "@/lib/seo/compare-pairs";
 import { EVENT_SLUGS } from "@/lib/seo/events";
 import { FORECAST_VARIANTS } from "@/lib/seo/forecast-variant";
 
@@ -118,10 +118,11 @@ export function nonCityPaths(): string[] {
     out.push(`/climate/${s}`);
     out.push(`/best-time-to-visit/${s}`);
   }
-  // Comparison pages: the full INDEXABLE curated set (~9.7k major-city / capital pairs,
-  // canonically ordered so no duplicates) — see lib/seo/compare-pairs. The combinatorial
-  // tail beyond this set stays noindex and is intentionally not listed.
-  for (const pair of comparePairSlugs()) out.push(`/compare/${pair}`);
+  // Comparison pages: a BOUNDED, highest-value slice (showcase + top global-pool pairs).
+  // The full combinatorial set (~5M) stays robots-INDEXABLE (isIndexableComparePair) and
+  // reachable via internal links, but listing all of it ballooned the sitemap to ~5M URLs
+  // and timed out the build — so the sitemap lists only sitemapComparePairs().
+  for (const pair of sitemapComparePairs()) out.push(`/compare/${pair}`);
   cachedPaths = out;
   return out;
 }

@@ -187,6 +187,35 @@ export function comparePairSlugs(): string[] {
   return out;
 }
 
+// The compare set is combinatorial (~5M pairs once the global pool + within-country +
+// deep tiers are expanded). Listing ALL of them in the sitemap made the sitemap ~5M
+// URLs and timed out the build's sitemap prerender. So the SITEMAP lists only a bounded,
+// highest-value slice (showcase + the most-prominent global-pool pairs); the rest stay
+// robots-INDEXABLE (isIndexableComparePair below still uses the full set) and reachable
+// via internal links — they're just not sitemap-listed. This generator STOPS at `cap`,
+// so it never materialises the full 5M (which is what strained the build).
+let sitemapCache: string[] | null = null;
+export function sitemapComparePairs(cap = 150_000): string[] {
+  if (sitemapCache) return sitemapCache;
+  const slugs = poolSlugs();
+  const out: string[] = [...SHOWCASE_PAIRS];
+  const skip = new Set<string>();
+  for (const p of SHOWCASE_PAIRS) {
+    const [a, b] = p.split("-vs-");
+    if (a && b) skip.add(key(a, b));
+  }
+  for (let i = 0; i < slugs.length && out.length < cap; i++) {
+    for (let j = i + 1; j < slugs.length && out.length < cap; j++) {
+      const k = key(slugs[i], slugs[j]);
+      if (skip.has(k)) continue;
+      skip.add(k);
+      out.push(comparePairSlug(slugs[i], slugs[j]));
+    }
+  }
+  sitemapCache = out;
+  return out;
+}
+
 /** Is this compare slug part of the indexable set (→ allow indexing + in the sitemap)? */
 export function isIndexableComparePair(slug: string): boolean {
   if (!pairSet) pairSet = new Set(comparePairSlugs());
