@@ -3,8 +3,13 @@
 // sentence templates (title, description, H1, headings, summary, FAQ). Kept to a
 // curated set of major languages we can render to a native quality; English is
 // the x-default served at the un-prefixed /weather/... route.
+//
+// The machine-first SEO languages (ja/zh/ko/vi) are assembled in seo-locales-extra
+// (agent-translated templates + per-language computational builders) and spread
+// into DICTS below — keeping their large literals out of this file.
+import { EXTRA_SEO_DICTS } from "./seo-locales-extra";
 
-export const SEO_LANGS = ["de", "es", "fr", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg", "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa"] as const;
+export const SEO_LANGS = ["de", "es", "fr", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg", "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa", "ja", "zh", "ko", "vi"] as const;
 export type SeoLang = (typeof SEO_LANGS)[number];
 export type PageLang = "en" | SeoLang;
 
@@ -52,6 +57,10 @@ export const BCP47: Record<PageLang, string> = {
   sl: "sl-SI",
   lt: "lt-LT",
   fa: "fa-IR",
+  ja: "ja-JP",
+  zh: "zh-CN",
+  ko: "ko-KR",
+  vi: "vi-VN",
 };
 
 // OpenGraph's og:locale spec uses the UNDERSCORE form (language_TERRITORY), NOT the
@@ -87,6 +96,10 @@ export const OG_LOCALE: Record<PageLang, string> = {
   sl: "sl_SI",
   lt: "lt_LT",
   fa: "fa_IR",
+  ja: "ja_JP",
+  zh: "zh_CN",
+  ko: "ko_KR",
+  vi: "vi_VN",
 };
 
 export interface SummaryParts {
@@ -1289,6 +1302,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqTempA: (c, t, cond, f) => `دمای کنونی در ${c} برابر ${t}°C است — ${cond}${f != null ? `، و دمای محسوس ${f}°C است` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `امروز ${p}% احتمال باران در ${c} وجود دارد، پس بهتر است چتری همراه داشته باشید.` : `بارش باران امروز در ${c} بعید است — احتمال بارش تنها ${p}% است، پس هوا احتمالاً خشک می‌ماند.`),
   },
+  // Machine-first SEO languages assembled in seo-locales-extra.ts.
+  ...EXTRA_SEO_DICTS,
 };
 
 export function seoDict(lang: PageLang): SeoDict {

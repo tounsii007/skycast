@@ -64,6 +64,10 @@ const TITLES: Record<PageLang, Record<BestPool, string>> = {
   sl: { world: "Danes najlepše vreme po svetu", europe: "Danes najlepše vreme v Evropi", nearby: "Danes najlepše vreme v bližini" },
   lt: { world: "Geriausias oras pasaulyje šiandien", europe: "Geriausias oras Europoje šiandien", nearby: "Geriausias oras netoliese šiandien" },
   fa: { world: "بهترین آب‌وهوای جهان امروز", europe: "بهترین آب‌وهوای اروپا امروز", nearby: "بهترین آب‌وهوای اطراف شما امروز" },
+  ja: { world: "今日の世界のベスト天気", europe: "今日のヨーロッパのベスト天気", nearby: "今日の近くのベスト天気" },
+  zh: { world: "今日全球最佳天气", europe: "今日欧洲最佳天气", nearby: "今日附近最佳天气" },
+  ko: { world: "오늘 전 세계 최고의 날씨", europe: "오늘 유럽 최고의 날씨", nearby: "오늘 주변 최고의 날씨" },
+  vi: { world: "Thời tiết đẹp nhất thế giới hôm nay", europe: "Thời tiết đẹp nhất châu Âu hôm nay", nearby: "Thời tiết đẹp nhất gần bạn hôm nay" },
 };
 
 export function BestWeatherRanking({

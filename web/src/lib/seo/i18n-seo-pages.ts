@@ -3,6 +3,10 @@
 // per-language tables stay compact and a missing key/locale falls back to English.
 // City-page strings live in i18n-seo.ts; this is everything else.
 import type { PageLang } from "./i18n-seo";
+import { psStrings as jaPs } from "./locales/ja";
+import { psStrings as zhPs } from "./locales/zh";
+import { psStrings as koPs } from "./locales/ko";
+import { psStrings as viPs } from "./locales/vi";
 
 const EN: Record<string, string> = {
   "common.weatherForecast": "Weather forecast",
@@ -1938,3 +1942,7 @@ export function ps(lang: PageLang, key: string, vars?: Record<string, string | n
   }
   return s;
 }
+
+// Machine-first hub-page strings for ja/zh/ko/vi (agent-translated). Any key not
+// present still falls back to EN via ps() above, so partial coverage is safe.
+Object.assign(LOCALES, { ja: jaPs, zh: zhPs, ko: koPs, vi: viPs });
