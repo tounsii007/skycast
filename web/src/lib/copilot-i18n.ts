@@ -530,7 +530,7 @@ export class CopilotL10n {
   /**
    * Fill a phrase template's {placeholders}. Numeric values are rendered through
    * `fmtNum` in the active locale's native digits — so an Arabic/Persian answer
-   * shows "٨٠٪" / "۸۰" rather than leaking Latin "80". String values (already
+   * shows "80٪" / "80" rather than leaking Latin "80". String values (already
    * localized upstream, e.g. fmtTemp/fmtSpeed output) pass through untouched.
    */
   fmt(key: string, vars: Record<string, string | number>): string {
@@ -2702,7 +2702,7 @@ registerPhrases({
     "a.outdoor": "شرایط بیرون در حال حاضر {verdict} است (امتیاز {score}/100): {cond}، {temp}، باد {wind} {spd}.",
     "v.great": "عالی", "v.okay": "قابل‌قبول", "v.poor": "نامناسب",
     "a.uv": "شاخص فرابنفش {uv} ({band}) است. {advice}",
-    "a.uvHigh": "از ضدآفتاب +۳۰، عینک و کلاه استفاده کن و ظهر دنبال سایه باش.",
+    "a.uvHigh": "از ضدآفتاب +30، عینک و کلاه استفاده کن و ظهر دنبال سایه باش.",
     "a.uvLow": "خطر کم است، اما محافظت سبک ضرری ندارد.",
     "a.air": "کیفیت هوا {cat} است — شاخص US AQI {aqi}، PM2.5 برابر {pm} میکروگرم/m³. {note}",
     "a.airNoData": "در حال حاضر داده‌ی کیفیت هوا برای این مکان ندارم.",
@@ -2758,7 +2758,7 @@ registerPhrases({
     "r.act2.walk.t": "برو قدم بزن", "r.act2.walk.d": "هوای ملایم و ابری، برای قدم زدن دلپذیر است.",
     "r.act2.run.t": "برو بدو", "r.act2.run.d": "هوا برای ورزش در فضای باز عالی است.",
     "r.act2.picnic.t": "پیک‌نیک برو", "r.act2.picnic.d": "هوا برای غذا خوردن در فضای باز دلنشین است.",
-    "r.hlth.uv.t": "فرابنفش {band}", "r.hlth.uv.d": "ضدآفتاب +۳۰ بزن و ظهر دنبال سایه باش.",
+    "r.hlth.uv.t": "فرابنفش {band}", "r.hlth.uv.d": "ضدآفتاب +30 بزن و ظهر دنبال سایه باش.",
     "r.hlth.heat.t": "احتیاط در برابر گرما", "r.hlth.heat.d": "زیاد آب بنوش و از فعالیت زیر آفتاب تند بپرهیز.",
     "r.hlth.cold.t": "احتیاط در برابر سرما", "r.hlth.cold.d": "زمان قرارگیری در سرما را محدود کن؛ مراقب سرمای ناشی از باد باش.",
     "r.hlth.air.t": "کیفیت هوا {cat}", "r.hlth.air.d": "AQI {aqi} — گروه‌های حساس مراقب باشند.",

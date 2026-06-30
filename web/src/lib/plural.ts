@@ -97,7 +97,7 @@ export function plural(tag: string, n: number, forms: PluralForms): string {
  * digits.
  *
  * Example: `pluralFrom("ar", 3, "zero=…|one=…|two=…|few={n} يوم|…", (n) => fmtNum(n, "ar"))`
- * picks `few` for 3 and renders "٣ يوم".
+ * picks `few` for 3 and renders "3 يوم".
  */
 export function pluralFrom(
   tag: string,
