@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { Info, Sparkles } from "lucide-react";
 import { useLocation } from "@/lib/location-context";

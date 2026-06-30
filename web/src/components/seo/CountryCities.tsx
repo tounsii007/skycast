@@ -7,7 +7,7 @@
 // ONLY (keyless geocoder + countryCode filter) so any town in the country is reachable.
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowDownAZ, Loader2, Search, Thermometer } from "lucide-react";
 import { sortCities, type CitySortMode } from "@/lib/sort-cities";
 import { useLocale } from "@/lib/i18n";

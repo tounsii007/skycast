@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Activity, Bike, Flame, Footprints, Tent } from "lucide-react";
 import { Gauge } from "@/components/ui/Gauge";
 import type { Activity as Act } from "@/lib/seo/activity-score";

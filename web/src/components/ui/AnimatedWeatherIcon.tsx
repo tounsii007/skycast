@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { motion, MotionConfig } from "framer-motion";
+import { m as motion, MotionConfig } from "framer-motion";
 import { weatherKind } from "@/lib/weather-codes";
 import { ICON } from "@/lib/colors";
 

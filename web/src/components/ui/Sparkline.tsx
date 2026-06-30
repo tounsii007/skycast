@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { BRAND } from "@/lib/colors";
 import { cn } from "@/lib/cn";

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 /**
  * A 4-segment level meter that fills up to `level` (0–3) in `color`, segments

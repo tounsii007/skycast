@@ -3,7 +3,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import type { Map as MLMap, Marker, RasterTileSource, StyleSpecification } from "maplibre-gl";
 import {
   Ban,

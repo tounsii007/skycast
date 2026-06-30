@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import type { GridPoint, PointNow } from "@/lib/open-meteo";
 import type { City } from "@/lib/world-cities";
 import type { UnitSystem } from "@/lib/types";

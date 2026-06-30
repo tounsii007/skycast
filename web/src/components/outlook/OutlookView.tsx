@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { CloudRain, Cloudy, Thermometer, Wind } from "lucide-react";
 import {
   getCurrentAndDailyForCoords,

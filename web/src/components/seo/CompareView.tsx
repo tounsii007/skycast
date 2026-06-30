@@ -7,7 +7,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMedium, Thermometer, ThermometerSun, Trophy, Umbrella, Wind } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";

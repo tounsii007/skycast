@@ -8,7 +8,7 @@
 // on SSR / the first paint (so it adds no hydration-sensitive markup and the page's crawlable
 // SEO content is untouched), then mounts the live cards client-side.
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { StaleForecastProvider } from "@/lib/forecast-context";
 import { CityLocationProvider } from "@/lib/location-context";
 import {

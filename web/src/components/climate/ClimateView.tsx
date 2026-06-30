@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { Flame, Info, Snowflake, Droplets, Sun, ThermometerSun, TrendingUp, Moon, CloudSnow, ArrowUpDown, Clock, RefreshCw, Loader2 } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";

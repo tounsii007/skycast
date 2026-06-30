@@ -7,7 +7,7 @@
 // matches the JSON-LD. Most events fall outside the 16-day live window, so the climate
 // normals for the event months are the headline "weather to expect".
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { CloudRain, Thermometer } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";

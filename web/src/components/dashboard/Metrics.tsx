@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { animate, m as motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUp, Droplets, Eye, Gauge as GaugeIcon, Minus, Sunrise as SunriseIcon, Sunset as SunsetIcon, TrendingDown, TrendingUp, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";

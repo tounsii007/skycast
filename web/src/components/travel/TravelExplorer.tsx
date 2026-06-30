@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { AlertTriangle, Building2, ChevronDown, Clock, Compass, Droplets, Factory, Flame, Globe, Landmark, MapPin, Mountain, Palmtree, PartyPopper, Snowflake, Sun, Trophy, Umbrella, Waves, Wind } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";

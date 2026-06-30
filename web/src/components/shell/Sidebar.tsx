@@ -1,7 +1,7 @@
 "use client";
 
 import { CloudSun, Plus } from "lucide-react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocation } from "@/lib/location-context";

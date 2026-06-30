@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { animate, motion, useReducedMotion } from "framer-motion";
+import { animate, m as motion, useReducedMotion } from "framer-motion";
 import { Cloud, Droplets, Wind } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";

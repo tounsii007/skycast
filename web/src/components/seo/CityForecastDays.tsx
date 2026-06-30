@@ -7,7 +7,7 @@
 // temperature curve (with a feels-like overlay) + precip-probability bars when hourly data
 // reaches that far, plus a stat grid (feels-like, wind+gusts, UV, humidity, cloud, sun times,
 // daylight). Reduced-motion-safe via the global MotionConfig.
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { ChevronDown, Clock, Cloud, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } from "lucide-react";
 import { useState } from "react";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
