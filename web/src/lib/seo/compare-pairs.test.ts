@@ -14,6 +14,8 @@ describe("comparePairSlugs (indexable compare set)", () => {
     for (const p of SHOWCASE_PAIRS) expect(pairs).toContain(p);
   });
 
+  // The set is >1M slugs, so building it + the full scan is heavy; give these two
+  // sweeps a generous timeout so they don't flake under parallel full-suite load.
   it("has NO duplicate URLs and NO reverse-order duplicate of the same pair", () => {
     expect(new Set(pairs).size).toBe(pairs.length); // no exact dups
     // Collect violations in a plain loop (the set is >1M pairs, so a per-item
@@ -27,7 +29,7 @@ describe("comparePairSlugs (indexable compare set)", () => {
       cityKey.add(k);
     }
     expect(reverseDup, `reverse/dup pair: ${reverseDup}`).toBeNull();
-  });
+  }, 60000);
 
   it("orders generated (non-showcase) pairs alphabetically so only ONE URL exists per pair", () => {
     const showcase = new Set(SHOWCASE_PAIRS);
@@ -42,7 +44,7 @@ describe("comparePairSlugs (indexable compare set)", () => {
     }
     expect(nonCanonical, `not canonical: ${nonCanonical}`).toBeNull();
     expect(selfPair, `city vs itself: ${selfPair}`).toBeNull();
-  });
+  }, 60000);
 
   it("isIndexableComparePair matches membership; rejects unknown pairs", () => {
     expect(isIndexableComparePair(pairs[0])).toBe(true);
