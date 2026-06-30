@@ -70,6 +70,7 @@ const DEEP = {
   KE: 0,
   NG: 0,
   LU: 0,
+  PT: 0,
 };
 
 // Real settlements only — feature_class "P" with a populated-place code. Drops
@@ -82,7 +83,7 @@ const KEEP_FCODE = new Set([
 // covered too, not just standalone settlements.
 const KEEP_FCODE_X = new Set([...KEEP_FCODE, "PPLX"]);
 // Countries whose DEEP pass ALSO includes PPLX city districts (Stadtteile).
-const DEEP_DISTRICTS = new Set(["BR", "CO", "CL", "MA", "EG", "KE", "NG", "LU"]);
+const DEEP_DISTRICTS = new Set(["BR", "CO", "CL", "MA", "EG", "KE", "NG", "LU", "PT"]);
 
 const rows = [];
 const seenId = new Set();
