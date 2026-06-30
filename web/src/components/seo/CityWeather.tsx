@@ -36,7 +36,7 @@ const METRIC_ICON: Record<FactMetric, typeof Wind> = {
   temp: Thermometer, humidity: Droplets, pressure: GaugeIcon,
   wind: Wind, cloud: Cloud, uv: SunMedium, visibility: Eye,
 };
-import type { ForecastVariant } from "@/lib/seo/forecast-variant";
+import { type ForecastVariant, variantStrings } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
 import type { GeoPlace } from "@/lib/types";
 
@@ -274,31 +274,39 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   let vH1: string | null = null;
   let vLead: string | null = null;
   let vDays: typeof fc.daily = [];
-  if (variant === "tomorrow") {
-    const d = fc.daily[1];
-    vH1 = `Weather in ${city.name} Tomorrow`;
-    if (d) {
-      vLead = `Tomorrow in ${city.name}, ${country}: ${condOf(d.weatherCode).toLowerCase()}, ${round(d.tempMin)}–${round(d.tempMax)}°C, ${round(d.precipitationProbability)}% chance of precipitation.`;
-      vDays = [d];
+  if (variant) {
+    const vt = variantStrings(lang);
+    // English lowercases the inline condition ("…clear sky…"); RTL scripts have no
+    // case, so pass the localized label through unchanged for ar/fa.
+    const cnd = (s: string) => (lang === "en" ? s.toLowerCase() : s);
+    const range = (lo: number, hi: number) => `${round(lo)}–${round(hi)}°C`;
+    if (variant === "tomorrow") {
+      const d = fc.daily[1];
+      vH1 = vt.h1.tomorrow(cityLoc);
+      if (d) {
+        vLead = vt.tomorrowLead(cityLoc, countryLoc, cnd(condOf(d.weatherCode)), range(d.tempMin, d.tempMax), `${round(d.precipitationProbability)}`);
+        vDays = [d];
+      }
+    } else if (variant === "weekend") {
+      const we = fc.daily.filter((d) => {
+        const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay();
+        return wd === 6 || wd === 0;
+      }).slice(0, 2);
+      vH1 = vt.h1.weekend(cityLoc);
+      if (we.length) {
+        const days = we.map((d) => vt.weekendDay(fmtDay(d.date), range(d.tempMin, d.tempMax), cnd(condOf(d.weatherCode)))).join("; ");
+        vLead = vt.weekendLead(cityLoc, countryLoc, days);
+        vDays = we;
+      }
+    } else if (variant === "14-days") {
+      const lo = Math.min(...fc.daily.map((d) => d.tempMin));
+      const hi = Math.max(...fc.daily.map((d) => d.tempMax));
+      vH1 = vt.h1["14-days"](cityLoc);
+      vLead = vt.days14Lead(cityLoc, countryLoc, `${round(lo)}`, `${round(hi)}`);
+    } else if (variant === "hourly") {
+      vH1 = vt.h1.hourly(cityLoc);
+      vLead = vt.hourlyLead(cityLoc, countryLoc, `${round(c.temperature)}°C`, cnd(cond));
     }
-  } else if (variant === "weekend") {
-    const we = fc.daily.filter((d) => {
-      const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay();
-      return wd === 6 || wd === 0;
-    }).slice(0, 2);
-    vH1 = `Weekend Weather in ${city.name}`;
-    if (we.length) {
-      vLead = `Weekend forecast for ${city.name}, ${country}: ` + we.map((d) => `${fmtDay(d.date)} ${round(d.tempMin)}–${round(d.tempMax)}°C, ${condOf(d.weatherCode).toLowerCase()}`).join("; ") + ".";
-      vDays = we;
-    }
-  } else if (variant === "14-days") {
-    const lo = Math.min(...fc.daily.map((d) => d.tempMin));
-    const hi = Math.max(...fc.daily.map((d) => d.tempMax));
-    vH1 = `${city.name} 14-Day Weather Forecast`;
-    vLead = `The 14-day weather forecast for ${city.name}, ${country}: daily highs and lows, conditions and rain chance. Temperatures range from ${round(lo)}°C to ${round(hi)}°C over the next two weeks.`;
-  } else if (variant === "hourly") {
-    vH1 = `Hourly Weather in ${city.name}`;
-    vLead = `Hour-by-hour weather for ${city.name}, ${country} over the next 24 hours: temperature, rain chance and conditions. Currently ${round(c.temperature)}°C and ${cond.toLowerCase()}.`;
   }
 
   // Use the LOCALIZED city name inside the FAQ question/answer templates so an

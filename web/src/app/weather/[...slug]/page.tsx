@@ -4,7 +4,7 @@ import { resolveCityLoose, resolveRegion, countryName, cityPath, topCityParams, 
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
-import { isForecastVariant, type ForecastVariant } from "@/lib/seo/forecast-variant";
+import { isForecastVariant, variantStrings, type ForecastVariant } from "@/lib/seo/forecast-variant";
 import { seoRobots } from "@/lib/seo/robots";
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
@@ -22,25 +22,10 @@ interface Props {
   params: Promise<{ slug: string[] }>;
 }
 
-// Time-variant titles/descriptions (EN). {c}=city, {co}=country.
-const VARIANT_META: Record<ForecastVariant, { title: (c: string) => string; desc: (c: string, co: string) => string }> = {
-  tomorrow: {
-    title: (c) => `${c} Weather Tomorrow — Hourly Forecast`,
-    desc: (c, co) => `Tomorrow's weather for ${c}, ${co}: temperature, conditions, rain chance, wind and UV — plus the full hourly and 16-day forecast.`,
-  },
-  weekend: {
-    title: (c) => `${c} Weekend Weather Forecast`,
-    desc: (c, co) => `This weekend's weather for ${c}, ${co}: Saturday and Sunday highs, lows, conditions and rain chance.`,
-  },
-  "14-days": {
-    title: (c) => `${c} 14-Day Weather Forecast`,
-    desc: (c, co) => `The 14-day weather forecast for ${c}, ${co}: daily highs, lows, conditions, rain chance and UV for the next two weeks.`,
-  },
-  hourly: {
-    title: (c) => `${c} Hourly Weather Forecast`,
-    desc: (c, co) => `Hour-by-hour weather for ${c}, ${co}: temperature, rain chance and conditions through the next 24 hours.`,
-  },
-};
+// Time-variant titles/descriptions come from the shared, localized variant copy
+// (lib/seo/forecast-variant). This route is the EN surface, so it reads the "en"
+// strings; the localized /<lang>/ route reads the per-language ones.
+const VARIANT_META = variantStrings("en");
 
 // Split a slug into an optional trailing time-variant + the city segments.
 function parse(slug: string[]): { variant: ForecastVariant | null; citySegs: string[] } {
@@ -57,9 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const country = countryName(r.city.countryCode);
     const basePath = cityPath(r.city);
     if (variant) {
-      const vm = VARIANT_META[variant];
-      const title = vm.title(r.city.name);
-      const description = vm.desc(r.city.name, country);
+      const title = VARIANT_META.metaTitle[variant](r.city.name);
+      const description = VARIANT_META.metaDesc[variant](r.city.name, country);
       const canonical = `${SITE_URL}${basePath}/${variant}`;
       return {
         title,
@@ -108,8 +92,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const country = countryName(fb.countryCode);
     const basePath = cityPath(fb);
     const canonical = `${SITE_URL}${basePath}${variant ? `/${variant}` : ""}`;
-    const title = variant ? VARIANT_META[variant].title(fb.name) : seoDict("en").metaTitle(fb.name);
-    const description = variant ? VARIANT_META[variant].desc(fb.name, country) : seoDict("en").metaDesc(fb.name, country);
+    const title = variant ? VARIANT_META.metaTitle[variant](fb.name) : seoDict("en").metaTitle(fb.name);
+    const description = variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country);
     return {
       title,
       description,

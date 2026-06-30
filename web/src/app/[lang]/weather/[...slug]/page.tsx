@@ -5,8 +5,19 @@ import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { isForecastVariant, hasVariantLocale, variantStrings, type ForecastVariant } from "@/lib/seo/forecast-variant";
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
+
+// Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
+// Variant pages are localized ONLY for languages in `hasVariantLocale` (ar/fa);
+// for any other language the variant stays unresolved → 404, so we never publish a
+// localized variant URL whose copy would be English.
+function parseVariant(slug: string[]): { variant: ForecastVariant | null; citySegs: string[] } {
+  const last = slug[slug.length - 1] ?? "";
+  if (slug.length >= 2 && isForecastVariant(last)) return { variant: last, citySegs: slug.slice(0, -1) };
+  return { variant: null, citySegs: slug };
+}
 
 // Localized city pages /<lang>/weather/<country>/<city>. The [lang] segment is a
 // dynamic root sibling of the static routes (weather, country, …), which win for
@@ -26,14 +37,18 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isSeoLang(lang)) return { title: "Weather — not found" };
-  const r = resolveCityPath(slug);
+  const { variant, citySegs } = parseVariant(slug);
+  // A variant suffix is only honoured for languages with localized variant copy.
+  if (variant && !hasVariantLocale(lang)) return { title: "Weather — not found" };
+  const r = resolveCityPath(variant ? citySegs : slug);
   if (r) {
     const t = seoDict(lang);
     const country = countryName(r.city.countryCode);
-    const title = t.metaTitle(r.city.name);
-    const description = t.metaDesc(r.city.name, country);
+    const vs = variant ? variantStrings(lang) : null;
+    const title = vs ? vs.metaTitle[variant!](r.city.name) : t.metaTitle(r.city.name);
+    const description = vs ? vs.metaDesc[variant!](r.city.name, country) : t.metaDesc(r.city.name, country);
     const path = cityPath(r.city);
-    const canonical = `${SITE_URL}/${lang}${path}`;
+    const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
     return {
       title,
       description,
@@ -41,12 +56,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // (whose whole long tail indexes) so the localized surface matches the EN one and
       // hreflang never points an indexed page at a noindex alternate.
       robots: cityIsIndexable(r.city.countryCode, r.city.pop) ? undefined : { index: false, follow: true },
+      // hreflang points at the BASE city path (not the variant) — variant copy only
+      // exists for en/ar/fa, so listing per-lang variant URLs would alias to 404s.
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
   }
-  const reg = resolveRegion(slug);
+  // Region hubs have no time-variants; only attempt region resolution for a bare path.
+  const reg = variant ? null : resolveRegion(slug);
   if (reg) {
     const country = countryName(reg.countryCode);
     const vars = { region: reg.regionName, country };
@@ -65,18 +83,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Not in the curated dataset (e.g. a reverse-geocoded admin name) — geocode it so the
   // localized page is reachable + (if populated) indexable instead of 404ing. Canonical
   // points at the resolved city's clean path so Google consolidates messy aliases.
-  const fb = await resolveCityServer(slug);
+  const fb = await resolveCityServer(variant ? citySegs : slug);
   if (fb) {
     const t = seoDict(lang);
     const country = countryName(fb.countryCode);
+    const vs = variant ? variantStrings(lang) : null;
     const path = cityPath(fb);
-    const canonical = `${SITE_URL}/${lang}${path}`;
-    const title = t.metaTitle(fb.name);
-    const description = t.metaDesc(fb.name, country);
+    const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
+    const title = vs ? vs.metaTitle[variant!](fb.name) : t.metaTitle(fb.name);
+    const description = vs ? vs.metaDesc[variant!](fb.name, country) : t.metaDesc(fb.name, country);
     return {
       title,
       description,
       robots: cityIsIndexable(fb.countryCode, fb.pop) ? undefined : { index: false, follow: true },
+      // hreflang points at the BASE city path (not the variant) — variant copy only
+      // exists for en/ar/fa, so listing per-lang variant URLs would alias to 404s.
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
       openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
       twitter: { card: "summary_large_image", title, description },
@@ -88,11 +109,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalizedCityWeatherPage({ params }: Props) {
   const { lang, slug } = await params;
   if (!isSeoLang(lang)) notFound();
-  const r = resolveCityPath(slug);
-  if (r) return <CityWeather city={r.city} lang={lang} />;
-  const reg = resolveRegion(slug);
+  const { variant, citySegs } = parseVariant(slug);
+  // A variant suffix is only honoured for languages with localized variant copy.
+  if (variant && !hasVariantLocale(lang)) notFound();
+  const r = resolveCityPath(variant ? citySegs : slug);
+  if (r) return <CityWeather city={r.city} lang={lang} variant={variant ?? undefined} />;
+  // Region hubs have no time-variants.
+  const reg = variant ? null : resolveRegion(slug);
   if (reg) return <RegionHub region={reg} lang={lang} />;
-  const fb = await resolveCityServer(slug);
-  if (fb) return <CityWeather city={fb} lang={lang} />;
+  const fb = await resolveCityServer(variant ? citySegs : slug);
+  if (fb) return <CityWeather city={fb} lang={lang} variant={variant ?? undefined} />;
   notFound();
 }
