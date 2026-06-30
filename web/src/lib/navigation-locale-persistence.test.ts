@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { seoUrlForLang, localeUrlForLang, SEO_FAMILIES } from "./seo-url";
+import { seoUrlForLang, localeUrlForLang, localePath, stripLocale, SEO_FAMILIES } from "./seo-url";
 import { resolveInitialLocale } from "./i18n";
 import { SEO_LANGS } from "./seo/i18n-seo";
 
@@ -24,6 +24,24 @@ describe("localeUrlForLang (picker target for EVERY view)", () => {
       const url = localeUrlForLang("/climate", lang);
       expect(resolveInitialLocale({ seg: url.split("/")[1] ?? "", saved: null, nav: "en-GB" })).toBe(lang);
     }
+  });
+});
+
+describe("localePath / stripLocale (internal nav links)", () => {
+  it("prefixes app-view hrefs with the active code, leaves the rest alone", () => {
+    expect(localePath("/", "de")).toBe("/de");
+    expect(localePath("/map", "de")).toBe("/de/map");
+    expect(localePath("/travel", "ja")).toBe("/ja/travel");
+    expect(localePath("/de/map", "de")).toBe("/de/map"); // already prefixed
+    expect(localePath("/weather/germany/berlin", "de")).toBe("/weather/germany/berlin"); // SEO scheme
+    expect(localePath("https://x.com", "de")).toBe("https://x.com"); // external
+  });
+
+  it("stripLocale removes a leading locale prefix only", () => {
+    expect(stripLocale("/de/map")).toBe("/map");
+    expect(stripLocale("/ja")).toBe("/");
+    expect(stripLocale("/map")).toBe("/map");
+    expect(stripLocale("/weather/x")).toBe("/weather/x");
   });
 });
 

@@ -1,5 +1,6 @@
 import type { ComponentType, CSSProperties } from "react";
 import type { ACCENTS } from "@/lib/colors";
+import { stripLocale } from "@/lib/seo-url";
 import {
   CalendarClock,
   Flag,
@@ -63,7 +64,9 @@ export const PRO_NAV: NavItem[] = [
   { href: "/best-weather", key: "nav.bestWeather", shortKey: "nav.bestWeatherShort", icon: Trophy, accent: "mod" },
 ];
 
-/** True when the current path belongs to a nav item (exact for "/", prefix else). */
+/** True when the current path belongs to a nav item (exact for "/", prefix else).
+ *  Locale-prefix tolerant: /de/map highlights the /map item. */
 export function isActive(pathname: string, href: string): boolean {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const bare = stripLocale(pathname);
+  return href === "/" ? bare === "/" : bare.startsWith(href);
 }

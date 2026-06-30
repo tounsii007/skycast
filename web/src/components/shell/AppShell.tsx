@@ -10,7 +10,8 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
 import { isPollenRegion } from "@/lib/pollen-region";
-import { useT } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { weatherKind } from "@/lib/weather-codes";
 import type { WeatherKind } from "@/lib/types";
 import { BRAND, ACCENTS } from "@/lib/colors";
@@ -51,7 +52,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
   const [searchOpen, setSearchOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const pathname = usePathname();
-  const t = useT();
+  const { t, code } = useLocale();
 
   // Close the "Mehr" overflow sheet whenever the route changes (a tap navigated).
   useEffect(() => {
@@ -168,7 +169,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
           return (
             <Link
               key={href}
-              href={href}
+              href={localePath(href, code)}
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={cn(
@@ -275,7 +276,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                   return (
                     <Link
                       key={href}
-                      href={href}
+                      href={localePath(href, code)}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMoreOpen(false)}
                       className={cn(

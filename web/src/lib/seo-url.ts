@@ -48,3 +48,22 @@ export function localeUrlForLang(pathname: string, lang: string): string {
   }
   return bare === "/" ? `/${lang}` : `/${lang}${bare}`; // app view / root: always prefixed
 }
+
+/** Prefix an internal in-app-view href with the active language so client
+ *  navigation lands on the prefixed route directly (no proxy redirect hop).
+ *  Leaves external/anchor hrefs, already-prefixed paths and SEO-family routes
+ *  (which keep their own EN-un-prefixed scheme) untouched. */
+export function localePath(href: string, code: string): string {
+  if (!href.startsWith("/")) return href; // external, hash, mailto, …
+  const seg = href.split("/")[1] ?? "";
+  if (ALL_LOCALE_CODES.has(seg)) return href; // already prefixed
+  if (SEO_FAMILIES.some((r) => href.startsWith(r))) return href; // SEO has its own scheme
+  return href === "/" ? `/${code}` : `/${code}${href}`;
+}
+
+/** Strip a leading supported-locale prefix from a pathname ("/de/map" → "/map",
+ *  "/weather/…" → "/weather/…"). For active-link checks across the prefix. */
+export function stripLocale(pathname: string): string {
+  const seg = pathname.split("/")[1] ?? "";
+  return ALL_LOCALE_CODES.has(seg) ? pathname.slice(seg.length + 1) || "/" : pathname;
+}
