@@ -5,18 +5,33 @@
 // 30-locale UI. SSR/static prerender renders the default 'en'; the client localizes after
 // mount. All motion is reduced-motion-safe via the global block (.animate-rise / .animate-float
 // / the `flash` keyframe collapse under prefers-reduced-motion).
+import { useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { CloudOff, Globe2, Home, Plane, Search } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
+import { localePath } from "@/lib/seo-url";
 import { ACCENTS } from "@/lib/colors";
 
 export function NotFoundView() {
-  const { t } = useLocale();
+  const { t, code } = useLocale();
+  const router = useRouter();
+  // The Overview (dashboard) is the default landing for any invalid path / 404:
+  // an unmatched URL or a bad link still ends up somewhere useful instead of a dead
+  // end. After a short beat (so the 404 + its status are visible to the user and to
+  // crawlers) we send them to this language's overview route (/<lang>). Use replace —
+  // no history entry — so Back doesn't bounce between the bad URL and the dashboard.
+  const overview = localePath("/", code);
+  useEffect(() => {
+    const id = window.setTimeout(() => router.replace(overview), 2500);
+    return () => window.clearTimeout(id);
+  }, [router, overview]);
+
   const links = [
-    { href: "/", label: t("nav.overview"), Icon: Home, accent: ACCENTS.info },
-    { href: "/search", label: t("nf.search"), Icon: Search, accent: ACCENTS.teal },
-    { href: "/countries", label: t("nav.countries"), Icon: Globe2, accent: ACCENTS.good },
-    { href: "/travel", label: t("nav.travel"), Icon: Plane, accent: ACCENTS.warn },
+    { href: overview, label: t("nav.overview"), Icon: Home, accent: ACCENTS.info },
+    { href: localePath("/search", code), label: t("nf.search"), Icon: Search, accent: ACCENTS.teal },
+    { href: localePath("/countries", code), label: t("nav.countries"), Icon: Globe2, accent: ACCENTS.good },
+    { href: localePath("/travel", code), label: t("nav.travel"), Icon: Plane, accent: ACCENTS.warn },
   ];
   return (
     <div className="relative flex min-h-[68vh] flex-col items-center justify-center gap-6 overflow-hidden px-4 pb-12 text-center">
