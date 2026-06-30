@@ -1,4 +1,5 @@
-import { WORLD_CITIES, type City } from "./world-cities";
+import type { City } from "./world-cities";
+import { OUTLOOK_CITIES as WORLD_CITIES } from "./outlook-cities";
 import { ISO_A2_TO_NUM } from "./geo/iso-a2-to-num";
 
 // Codes with cities + an ISO mapping but NO usable silhouette in world-atlas
