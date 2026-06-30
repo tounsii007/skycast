@@ -253,17 +253,30 @@ async function main() {
   // fraction of rows, so this stays light even at planet scale. The default (false)
   // already gives every unique slug the correct clean 2-level URL, so this is a
   // best-effort refinement: a failure (e.g. memory pressure) never aborts the load.
+  // ANALYZE FIRST — the shadow UPDATE's window function (PARTITION BY country_code,
+  // slug ORDER BY population DESC) can use the places_country_slug_pop index for an
+  // ordered scan ONLY if the planner has fresh stats. Without this, a 5M-row table
+  // just COPY'd (zero stats) gets an external sort of all 5M rows → the UPDATE ran
+  // 14+ min. With stats first it's index-ordered and fast.
+  await client.query("ANALYZE places");
   console.log("marking shadowed places…");
   try {
-    await client.query(`UPDATE places p SET is_shadowed = true FROM (
-      SELECT id FROM (
-        SELECT id, row_number() OVER (PARTITION BY country_code, slug ORDER BY population DESC) AS rn FROM places
-      ) x WHERE rn > 1
-    ) t WHERE p.id = t.id`);
+    // A place is a SHADOW iff another same-(country_code, slug) place outranks it
+    // (higher population, or equal population + lower id as a stable tiebreak). The
+    // EXISTS form plans as a MERGE SEMI JOIN over the places_country_slug index — a
+    // single ordered pass, NO 5M-row sort — so it scales. (The old row_number()
+    // window approach external-sorted all 5M rows and ran 15+ min / hung.) Lift
+    // work_mem just for this session so the merge's Materialize stays in RAM.
+    await client.query("SET work_mem = '512MB'");
+    await client.query(`UPDATE places p SET is_shadowed = true
+      WHERE EXISTS (
+        SELECT 1 FROM places q
+        WHERE q.country_code = p.country_code AND q.slug = p.slug
+          AND (q.population > p.population OR (q.population = p.population AND q.id < p.id))
+      )`);
   } catch (e) {
     console.warn(`  (skipped is_shadowed refinement: ${e.message})`);
   }
-  await client.query("ANALYZE places");
   // Rebuild the per-country anchor summary + the coverage rollup from the freshly
   // loaded places (place_coverage answers "all places present by country/region/continent?").
   await client.query("REFRESH MATERIALIZED VIEW country_anchors");
