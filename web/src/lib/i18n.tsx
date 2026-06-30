@@ -55,6 +55,7 @@ export const LOCALES: Locale[] = [
   { code: "tr", name: "Türkçe", country: "TR" },
   { code: "ar", name: "العربية", country: "SA" },
   { code: "fa", name: "فارسی", country: "IR" },
+  { code: "ja", name: "日本語", country: "JP" },
 ];
 
 const SUPPORTED = new Set(LOCALES.map((l) => l.code));
@@ -93,6 +94,7 @@ const COUNTRY_LOCALE: Record<string, string> = {
   SA: "ar", EG: "ar", AE: "ar", MA: "ar", DZ: "ar", TN: "ar", IQ: "ar", JO: "ar", KW: "ar",
   QA: "ar", OM: "ar", BH: "ar", LB: "ar", LY: "ar", SD: "ar", SY: "ar", YE: "ar", PS: "ar",
   IR: "fa", AF: "fa",
+  JP: "ja",
 };
 
 /** The supported app locale for a country code, or null (→ English) when unmapped. */

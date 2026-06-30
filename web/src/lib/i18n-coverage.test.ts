@@ -5,9 +5,9 @@ import { EXTRA } from "@/lib/i18n-extra";
 const LANGS = LOCALES.map((l) => l.code);
 
 describe("UI string tables are complete for every language", () => {
-  it("LOCALES lists 31 unique languages", () => {
-    expect(LANGS.length).toBe(31);
-    expect(new Set(LANGS).size).toBe(31);
+  it("LOCALES lists 32 unique languages", () => {
+    expect(LANGS.length).toBe(32);
+    expect(new Set(LANGS).size).toBe(32);
   });
 
   it("every language provides a translation for every English key (STRINGS ∪ EXTRA = what t() resolves)", () => {
@@ -65,8 +65,10 @@ describe("switching language actually changes values (no accidental English copi
   });
 
   it("the same key resolves to a different string for at least 20 languages", () => {
-    // "sec.severe" (Severe weather) has a distinct word in most languages.
-    const values = new Set(LANGS.map((l) => STRINGS[l]["sec.severe"]));
+    // "sec.severe" (Severe weather) has a distinct word in most languages. Resolve
+    // the way t() does (EXTRA ∪ STRINGS) — the machine-first languages (ja/zh/…)
+    // carry their UI strings in EXTRA, not STRINGS.
+    const values = new Set(LANGS.map((l) => ({ ...EXTRA[l], ...STRINGS[l] })["sec.severe"]));
     expect(values.size).toBeGreaterThanOrEqual(20);
   });
 });

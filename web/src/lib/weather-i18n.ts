@@ -1,7 +1,9 @@
 // AUTO-PORTED from weathervio_mobile (weather_codes.dart _conditionLabels, units.dart
-// _uvLabels/_aqiLabels). Kind-level conditions + UV/AQI band labels in all 30
-// languages (every i18n.tsx LOCALES code, incl. fa), reused verbatim from the
-// Flutter app for mobile<->web parity.
+// _uvLabels/_aqiLabels). Kind-level conditions + UV/AQI band labels for the core
+// languages, reused verbatim from the Flutter app for mobile<->web parity. The
+// machine-first languages (ja/zh/ko/vi) are merged in from i18n-locales at the end.
+import { LOCALE_CONDITIONS, LOCALE_UV, LOCALE_AQI } from "./i18n-locales";
+
 export const CONDITIONS: Record<string, Record<string, string>> = {
   'en': {'clear': 'Clear', 'partly': 'Partly cloudy', 'cloudy': 'Cloudy', 'fog': 'Fog', 'drizzle': 'Drizzle', 'rain': 'Rain', 'snow': 'Snow', 'thunder': 'Thunderstorm'},
   'de': {'clear': 'Klar', 'partly': 'Teils bewölkt', 'cloudy': 'Bewölkt', 'fog': 'Nebel', 'drizzle': 'Nieselregen', 'rain': 'Regen', 'snow': 'Schnee', 'thunder': 'Gewitter'},
@@ -103,3 +105,8 @@ export const AQI_LABELS: Record<string, string[]> = {
 CONDITIONS["en-US"] = CONDITIONS.en;
 UV_LABELS["en-US"] = UV_LABELS.en;
 AQI_LABELS["en-US"] = AQI_LABELS.en;
+
+// Machine-first languages (ja, zh, ko, vi, …) from the i18n-locales modules.
+for (const [loc, d] of Object.entries(LOCALE_CONDITIONS)) CONDITIONS[loc] = d;
+for (const [loc, d] of Object.entries(LOCALE_UV)) UV_LABELS[loc] = d;
+for (const [loc, d] of Object.entries(LOCALE_AQI)) AQI_LABELS[loc] = d;

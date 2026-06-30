@@ -12,7 +12,11 @@ const LANGS = LOCALES.map((l) => l.code);
 // today (all 30 are covered); if a code is ever intentionally dropped, document
 // it here with a reason so the assertions below stay green on purpose, not by
 // accident.
-const EXCLUDED = new Set<string>([]);
+// ja/zh/ko/vi ship machine-first UI translations but NOT the on-device copilot
+// rule-engine prose (PHRASES/COND/…). The copilot serves them from English on the
+// degraded path and from the LLM provider on the online path; their rule-engine
+// prose is a deliberate later batch. (en-US is aliased to en, so it IS covered.)
+const EXCLUDED = new Set<string>(["ja", "zh", "ko", "vi"]);
 const EXPECTED = LANGS.filter((c) => !EXCLUDED.has(c));
 
 const { SUPPORTED, COND, UVB, AQIB, POLLEN, KEYWORDS, PHRASES } = COVERAGE;
@@ -27,9 +31,9 @@ const DICT_TABLES: [string, Record<string, Record<string, string>>][] = [
 ];
 
 describe("copilot rule-engine tables cover every UI locale", () => {
-  it("LOCALES lists 31 unique languages", () => {
-    expect(LANGS.length).toBe(31);
-    expect(new Set(LANGS).size).toBe(31);
+  it("LOCALES lists 32 unique languages", () => {
+    expect(LANGS.length).toBe(32);
+    expect(new Set(LANGS).size).toBe(32);
   });
 
   it("SUPPORTED lists every locale (so CopilotL10n keeps the language instead of falling back to en)", () => {

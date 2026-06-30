@@ -10,6 +10,8 @@
  * is the fallback for any gap.
  */
 
+import { LOCALE_UI } from "./i18n-locales";
+
 type Dict = Record<string, string>;
 
 export const EXTRA: Record<string, Dict> = {
@@ -18985,3 +18987,7 @@ for (const [loc, dict] of Object.entries(CLIM_REFRESH_EXTRA)) {
 // en-US reuses US English's strings (= English); alias AFTER all merges above so it
 // mirrors the final `en` table. (UI text is identical; only Intl formatting differs.)
 EXTRA["en-US"] = EXTRA.en;
+
+// Languages added via the i18n-locales modules (ja, zh, ko, vi, …): merge their
+// machine-first UI strings so t() and the coverage gate resolve them like any locale.
+for (const [loc, dict] of Object.entries(LOCALE_UI)) EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };

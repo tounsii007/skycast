@@ -8,6 +8,8 @@
 // Keys cover: imprint.*, contact.*, privacy.*, cookie.*, foot.* (the new footer links)
 // and legal.updated.
 
+import { LOCALE_LEGAL } from "./i18n-locales";
+
 export type LegalDict = Record<string, string>;
 
 /** Display date shown as "last updated" on the legal pages (kept static so SSR and
@@ -1588,6 +1590,9 @@ export const LEGAL: Record<string, LegalDict> = {
   // en-US reuses US English's legal copy (= English).
   "en-US": en,
 };
+
+// Machine-first languages (ja, zh, ko, vi, …) from the i18n-locales modules.
+for (const [loc, d] of Object.entries(LOCALE_LEGAL)) LEGAL[loc] = d;
 
 /** Translate a legal key for a locale, falling back to English. */
 export function legalT(code: string, key: string): string {

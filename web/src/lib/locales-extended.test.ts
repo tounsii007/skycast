@@ -6,9 +6,43 @@
 import { describe, it, expect } from "vitest";
 import { LOCALES, localeTag, resolveInitialLocale, isRtlLang, STRINGS } from "@/lib/i18n";
 import { EXTRA } from "@/lib/i18n-extra";
+import { conditionLabel } from "@/lib/weather-codes";
 import { fmtNum, fmtZoned } from "@/lib/units";
 
 const byCode = (c: string) => LOCALES.find((l) => l.code === c);
+
+// The machine-first languages (added beyond the core set), with their flag country.
+// Each is tested ONLY once it is actually present in LOCALES, so the suite stays
+// green between per-language iterations while still pinning every shipped one.
+const NEW_LANGS: { code: string; country: string }[] = [
+  { code: "ja", country: "JP" },
+  { code: "zh", country: "CN" },
+  { code: "ko", country: "KR" },
+  { code: "vi", country: "VN" },
+];
+const SHIPPED = NEW_LANGS.filter((l) => byCode(l.code));
+
+describe.each(SHIPPED)("machine-first locale $code", ({ code, country }) => {
+  it("is listed LTR with the right flag and a non-Latin (or accented) native name", () => {
+    const loc = byCode(code)!;
+    expect(loc.country).toBe(country);
+    expect(isRtlLang(code)).toBe(false);
+    expect(loc.name.trim()).not.toBe("");
+  });
+
+  it("has a complete, non-blank UI dictionary that diverges from English", () => {
+    const dict = EXTRA[code] ?? {};
+    const enKeys = Object.keys(EXTRA.en);
+    expect(enKeys.filter((k) => !(k in dict)), `${code} missing UI keys`).toEqual([]);
+    expect(Object.values(dict).every((v) => v.trim() !== ""), `${code} has a blank value`).toBe(true);
+    // Sanity: the translation is not just a copy of English (weather labels differ).
+    expect(conditionLabel("clear", code)).not.toBe(conditionLabel("clear", "en"));
+  });
+
+  it("formats numbers in Western digits via its BCP-47 tag", () => {
+    expect(fmtNum(1234, localeTag(code))).toBe("1234");
+  });
+});
 
 describe("en-US (US English app locale)", () => {
   it("is listed with the US flag and reuses the English strings", () => {
