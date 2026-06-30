@@ -58,6 +58,7 @@ export const LOCALES: Locale[] = [
   { code: "ja", name: "日本語", country: "JP" },
   { code: "zh", name: "中文", country: "CN" },
   { code: "ko", name: "한국어", country: "KR" },
+  { code: "vi", name: "Tiếng Việt", country: "VN" },
 ];
 
 const SUPPORTED = new Set(LOCALES.map((l) => l.code));
@@ -99,6 +100,7 @@ const COUNTRY_LOCALE: Record<string, string> = {
   JP: "ja",
   CN: "zh", SG: "zh",
   KR: "ko",
+  VN: "vi",
 };
 
 /** The supported app locale for a country code, or null (→ English) when unmapped. */

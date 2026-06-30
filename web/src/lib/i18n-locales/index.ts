@@ -7,8 +7,9 @@
 import * as ja from "./ja";
 import * as zh from "./zh";
 import * as ko from "./ko";
+import * as vi from "./vi";
 
-const MODULES = { ja, zh, ko } as const;
+const MODULES = { ja, zh, ko, vi } as const;
 
 export const LOCALE_UI: Record<string, Record<string, string>> = Object.fromEntries(
   Object.entries(MODULES).map(([k, m]) => [k, m.ui]),
