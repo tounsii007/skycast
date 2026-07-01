@@ -9,7 +9,7 @@ import { WeatherIcon } from "@/components/ui/WeatherIcon";
 
 export function Topbar({ locale, dict }: { locale: Locale; dict: Dict }) {
   return (
-    <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-white/[0.06] bg-base-900/70 px-4 py-3 backdrop-blur-xl sm:px-6">
+    <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-white/[0.06] px-4 py-3 backdrop-blur-xl sm:px-6" style={{ background: "var(--bar)" }}>
       {/* Mobile brand */}
       <Link href={`/${locale}`} className="flex items-center gap-2 lg:hidden">
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-grad">

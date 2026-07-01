@@ -22,10 +22,11 @@ const config: Config = {
         good: "#22c55e",
         danger: "#ef4444",
         storm: "#8b5cf6",
+        // Theme-aware text colours (flip with html[data-theme]); see globals.css.
         ink: {
-          DEFAULT: "#f8fafc",
-          muted: "#94a3b8",
-          faint: "#64748b",
+          DEFAULT: "rgb(var(--ink) / <alpha-value>)",
+          muted: "rgb(var(--ink-muted) / <alpha-value>)",
+          faint: "rgb(var(--ink-faint) / <alpha-value>)",
         },
       },
       fontFamily: {
