@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { slugify } from "./utils";
+import { slugify, regionName } from "./utils";
+import { placeToDashboardUrl } from "./geolocate";
 import { withLoc, CITY_AWARE } from "./loc-link";
 import { codeForCountrySlug } from "./countries";
 import { imageForPlace, CITY_IMAGES } from "./city-images";
@@ -13,6 +14,37 @@ describe("slugify", () => {
     expect(slugify("Frankfurt am Main")).toBe("frankfurt-am-main");
     expect(slugify("Nizza / Nice")).toBe("nizza-nice");
     expect(slugify("  São Paulo ")).toBe("sao-paulo");
+  });
+});
+
+describe("regionName — localized country from ISO code", () => {
+  it("localizes the same code per locale", () => {
+    expect(regionName("DE", "de")).toBe("Deutschland");
+    expect(regionName("DE", "en")).toBe("Germany");
+    expect(regionName("DE", "fr")).toBe("Allemagne");
+    expect(regionName("FR", "de")).toBe("Frankreich");
+  });
+  it("is case-insensitive on the code", () => {
+    expect(regionName("de", "en")).toBe("Germany");
+  });
+  it("returns the input unchanged when it isn't a 2-letter code", () => {
+    expect(regionName("", "de")).toBe("");
+    expect(regionName("Germany", "de")).toBe("Germany");
+    expect(regionName("XYZ", "de")).toBe("XYZ");
+  });
+});
+
+describe("placeToDashboardUrl — makes the dashboard follow a detected place", () => {
+  const p = { name: "Marburg an der Lahn", lat: 50.809, lon: 8.7707, countryCode: "DE", slug: "marburg-an-der-lahn", countrySlug: "germany" };
+  it("builds a locale dashboard URL carrying lat/lon/name/cc", () => {
+    const url = placeToDashboardUrl("de", p);
+    expect(url.startsWith("/de?")).toBe(true);
+    expect(url).toContain("lat=50.809");
+    expect(url).toContain("lon=8.7707");
+    expect(url).toContain("cc=DE");
+  });
+  it("url-encodes the place name (spaces → +/%20)", () => {
+    expect(placeToDashboardUrl("en", p)).toMatch(/name=Marburg(\+|%20)an(\+|%20)der(\+|%20)Lahn/);
   });
 });
 

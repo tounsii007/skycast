@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Bell, Star, Crown } from "lucide-react";
 import { SearchBox } from "./SearchBox";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { LocateButton } from "./LocateButton";
 import { SECTIONS } from "./nav";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
@@ -23,6 +24,7 @@ export function Topbar({ locale, dict }: { locale: Locale; dict: Dict }) {
       </div>
 
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        <LocateButton locale={locale} title={dict.common.myLocation} />
         <button className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-ink" aria-label="Notifications">
           <Bell className="h-4 w-4" />
         </button>

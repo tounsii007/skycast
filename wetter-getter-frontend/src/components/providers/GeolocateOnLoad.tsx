@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useSettings } from "./Settings";
+import { getPosition, reverseGeocodeCoords, placeToDashboardUrl } from "@/lib/geolocate";
 
 // On app open, detect the user's EXACT location via the browser Geolocation API,
 // reverse-geocode it to the nearest real town (/api/revgeo → e.g. "Marburg an der Lahn"),
@@ -24,25 +25,18 @@ export function GeolocateOnLoad({ locale }: { locale: string }) {
     let cancelled = false;
     const done = () => { try { sessionStorage.setItem("wg-geo-done", "1"); } catch { /* ignore */ } };
 
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
+    (async () => {
+      try {
+        const pos = await getPosition();
         if (cancelled) return; // superseded mount (e.g. StrictMode) — let the live one handle it
         done();
-        const { latitude, longitude } = pos.coords;
-        try {
-          const res = await fetch(`/api/revgeo?lat=${latitude}&lon=${longitude}`);
-          const data = await res.json();
-          const p = data?.place;
-          if (!p || cancelled) return;
-          setLocation({ name: p.name, lat: p.lat, lon: p.lon, cc: p.countryCode, slug: p.slug, countrySlug: p.countrySlug });
-          // Re-render the dashboard for the detected city (SSR hero/cards follow the params).
-          const qs = new URLSearchParams({ lat: String(p.lat), lon: String(p.lon), name: p.name, cc: p.countryCode });
-          router.replace(`/${locale}?${qs.toString()}`, { scroll: false });
-        } catch { /* keep the default city on any failure */ }
-      },
-      () => { if (!cancelled) done(); /* denied / unavailable → stay on the default city */ },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-    );
+        const p = await reverseGeocodeCoords(pos.coords.latitude, pos.coords.longitude);
+        if (!p || cancelled) return;
+        setLocation({ name: p.name, lat: p.lat, lon: p.lon, cc: p.countryCode, slug: p.slug, countrySlug: p.countrySlug });
+        // Re-render the dashboard for the detected city (SSR hero/cards follow the params).
+        router.replace(placeToDashboardUrl(locale, p), { scroll: false });
+      } catch { if (!cancelled) done(); /* denied / unavailable → stay on the default city */ }
+    })();
 
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
