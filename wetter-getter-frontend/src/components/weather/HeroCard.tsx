@@ -4,6 +4,7 @@ import type { ForecastResponse, CityRef } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 import { codeToKind, codeToLabel } from "@/lib/weather";
+import { regionName } from "@/lib/utils";
 import { SKIN } from "@/lib/skins";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { WeatherAmbience } from "./WeatherAmbience";
@@ -27,6 +28,8 @@ export function HeroCard({
   const kind = codeToKind(current.weatherCode);
   const skin = SKIN[kind];
   const label = codeToLabel(current.weatherCode, locale, current.isDay);
+  // Country name ALWAYS localized to the UI language (Switzerland → Schweiz / Suisse).
+  const country = city.countryCode ? regionName(city.countryCode, locale) : city.country;
 
   return (
     <section className="animate-fade-up">
@@ -58,7 +61,7 @@ export function HeroCard({
                 </span>
               )}
               <h1 className="flex items-center gap-1.5 text-xl font-semibold text-white drop-shadow sm:text-2xl">
-                {city.country ? `${city.name}, ${city.country}` : city.name}
+                {country ? `${city.name}, ${country}` : city.name}
                 <MapPin className="h-4 w-4 text-white/70" />
               </h1>
               <div className="mt-2 flex items-end gap-3">

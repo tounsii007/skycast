@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 import { ROUTE } from "@/i18n/config";
 import { codeToKind, codeToLabel, fmtHour } from "@/lib/weather";
+import { regionName } from "@/lib/utils";
 import { SKIN } from "@/lib/skins";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { WeatherAmbience } from "./WeatherAmbience";
@@ -47,7 +48,7 @@ export function CityCard({
         <div className="flex items-start justify-between">
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold text-white drop-shadow">{city.name}</div>
-            <div className="truncate text-xs text-white/70">{city.country}</div>
+            <div className="truncate text-xs text-white/70">{city.countryCode ? regionName(city.countryCode, locale) : city.country}</div>
           </div>
           <div className="flex shrink-0 items-center gap-0.5">
             <FavoriteStar slug={city.slug} />
