@@ -92,6 +92,30 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
   }
 }
 
+export interface NearbyCity { name: string; lat: number; lon: number; population: number }
+
+// Cities near a point, for map labels. Uses the places_lat_lon index over a small
+// bounding box, ranked by population. Longitude window is widened by 1/cos(lat) so the
+// box is roughly square on the ground.
+export async function nearbyCities(lat: number, lon: number, limit = 14): Promise<NearbyCity[]> {
+  const p = getPool();
+  if (!p) return [];
+  try {
+    const dLat = 1.35;
+    const dLon = Math.min(6, dLat / Math.max(0.2, Math.cos((lat * Math.PI) / 180)));
+    const { rows } = await p.query(
+      `SELECT name, latitude, longitude, population
+         FROM places
+        WHERE latitude BETWEEN $1 AND $2 AND longitude BETWEEN $3 AND $4
+          AND population > 20000
+        ORDER BY population DESC
+        LIMIT $5`,
+      [lat - dLat, lat + dLat, lon - dLon, lon + dLon, limit]
+    );
+    return rows.map((r: any) => ({ name: r.name, lat: r.latitude, lon: r.longitude, population: Number(r.population) }));
+  } catch { return []; }
+}
+
 export async function resolvePlaceBySlug(countrySlug: string, slug: string): Promise<GeoPlace | null> {
   const p = getPool();
   if (!p) return null;

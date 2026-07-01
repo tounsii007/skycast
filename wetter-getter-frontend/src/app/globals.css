@@ -150,6 +150,22 @@ html[data-theme="light"] body {
   animation: shimmer 1.4s ease infinite;
 }
 
+/* Leaflet — dark theme integration */
+.leaflet-container { background: #0b1628 !important; font-family: inherit; }
+.leaflet-tooltip.wg-tt {
+  background: transparent; border: none; box-shadow: none; padding: 0;
+  color: #f8fafc; font-weight: 500; font-size: 11px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.leaflet-tooltip.wg-tt-city { font-weight: 700; font-size: 12.5px; }
+.leaflet-tooltip.wg-tt::before { display: none; } /* hide the pointer arrow */
+.leaflet-control-zoom a {
+  background: rgba(11, 22, 40, 0.75) !important; color: #cbd5e1 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important; backdrop-filter: blur(8px);
+}
+.leaflet-control-zoom a:hover { color: #fff !important; }
+.leaflet-bar { border: none !important; box-shadow: 0 4px 16px rgba(0,0,0,0.4) !important; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
 }

@@ -10,6 +10,7 @@ import { sunArcProgress } from "@/lib/astro";
 import { SunArc } from "@/components/ui/SunArc";
 import { Ring } from "@/components/ui/Ring";
 import { RadarMini } from "@/components/weather/RadarMini";
+import { LeafletMap } from "@/components/map/LeafletMap";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { cn } from "@/lib/utils";
 
@@ -121,10 +122,12 @@ export function RadarCard({ dict, locale, city }: { dict: Dict; locale: Locale; 
         </span>
       </div>
       <div className="relative mt-2 h-44">
-        <RadarMini className="h-full w-full" />
+        {city
+          ? <LeafletMap lat={city.lat} lon={city.lon} name={city.name} zoom={7} radar cities interactive={false} className="h-full w-full" locale={locale} />
+          : <RadarMini className="h-full w-full" />}
         <Link
           href={`/${locale}/${SECTIONS.radar}`}
-          className="absolute bottom-2 right-2 rounded-lg bg-base-900/80 px-2.5 py-1.5 text-xs font-medium text-cyan backdrop-blur hover:bg-base-900"
+          className="absolute bottom-2 right-2 z-[500] rounded-lg bg-base-900/80 px-2.5 py-1.5 text-xs font-medium text-cyan backdrop-blur hover:bg-base-900"
         >
           {dict.common.toMap}
         </Link>
