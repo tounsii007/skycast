@@ -41,9 +41,10 @@ export default async function DashboardPage({ params, searchParams }: { params: 
 
   return (
     <div className="mx-auto max-w-[1400px]">
-      {/* Home city — resets the active location so sub-views follow the overview city. */}
-      <SetActiveLocation name={city.name} lat={city.lat} lon={city.lon} cc={city.countryCode} />
-      {/* Detect the user's exact location on app open and reflect it here. */}
+      {/* Reflect the shown city as the active location — but only for a real detected/
+          searched city, never the Berlin default (which would clobber the user's place). */}
+      {override && <SetActiveLocation name={city.name} lat={city.lat} lon={city.lon} cc={city.countryCode} />}
+      {/* Overview always shows the user's location (restore persisted, else detect). */}
       <Suspense fallback={null}><GeolocateOnLoad locale={locale} /></Suspense>
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
         {/* Main column */}

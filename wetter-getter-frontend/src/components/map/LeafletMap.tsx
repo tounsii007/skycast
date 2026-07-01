@@ -82,7 +82,7 @@ export function LeafletMap({
       // Base map (swappable via the style switcher). maxNativeZoom per style + a high
       // maxZoom so every zoom level is covered (upscaled beyond the source's native max).
       const s0 = MAP_STYLES[style] || MAP_STYLES.dark;
-      baseLayer.current = L.tileLayer(s0.url, { subdomains: s0.subdomains, maxZoom: 20, maxNativeZoom: s0.maxNativeZoom }).addTo(map);
+      baseLayer.current = L.tileLayer(s0.url, { subdomains: s0.subdomains || "abc", maxZoom: 20, maxNativeZoom: s0.maxNativeZoom }).addTo(map);
       elRef.current!.dataset.sat = s0.sat ? "1" : "";
       if (interactive) L.control.zoom({ position: "topright" }).addTo(map);
       const center = L.circleMarker([lat, lon], { radius: 6, color: "#38bdf8", fillColor: "#38bdf8", fillOpacity: 1, weight: 2 })
@@ -90,7 +90,7 @@ export function LeafletMap({
         .bindTooltip(name || "", { permanent: true, direction: "right", className: "wg-tt wg-tt-city", offset: [7, 0] });
       if (name) labelsRef.current.push({ marker: center, name, priority: Infinity });
       map.on("zoomend moveend", declutter);
-      setTimeout(() => { map.invalidateSize(); declutter(); }, 50);
+      setTimeout(() => { if (cancelled || !mapRef.current) return; map.invalidateSize(); declutter(); }, 50);
       setReady(true);
     })();
     return () => { cancelled = true; setReady(false); mapRef.current?.remove(); mapRef.current = null; labelsRef.current = []; };
@@ -107,7 +107,7 @@ export function LeafletMap({
     if (!ready || !mapRef.current || !LRef.current) return;
     const L = LRef.current, s = MAP_STYLES[style] || MAP_STYLES.dark;
     if (baseLayer.current) mapRef.current.removeLayer(baseLayer.current);
-    baseLayer.current = L.tileLayer(s.url, { subdomains: s.subdomains, maxZoom: 20, maxNativeZoom: s.maxNativeZoom }).addTo(mapRef.current);
+    baseLayer.current = L.tileLayer(s.url, { subdomains: s.subdomains || "abc", maxZoom: 20, maxNativeZoom: s.maxNativeZoom }).addTo(mapRef.current);
     baseLayer.current.bringToBack();
     if (elRef.current) elRef.current.dataset.sat = s.sat ? "1" : "";
   }, [style, ready]);
