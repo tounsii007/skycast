@@ -1,8 +1,7 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 
-export const runtime = "nodejs";
-export const revalidate = 3600;
+export const runtime = "edge";
 
 // Dynamic OpenGraph card for city pages (1200×630). Branded dark-navy gradient with
 // the city name, temperature and condition — used in social/link previews.
@@ -41,7 +40,7 @@ export async function GET(req: NextRequest) {
         />
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <div style={{ width: 56, height: 56, borderRadius: 16, background: "linear-gradient(135deg,#2563eb,#38bdf8)" }} />
-          <div style={{ fontSize: 34, fontWeight: 700 }}>
+          <div style={{ display: "flex", fontSize: 34, fontWeight: 700 }}>
             WetterGetter<span style={{ color: "#38bdf8" }}>.de</span>
           </div>
         </div>
@@ -50,7 +49,7 @@ export async function GET(req: NextRequest) {
           <div style={{ fontSize: 40, color: "#94a3b8" }}>{country}</div>
           <div style={{ fontSize: 92, fontWeight: 800, lineHeight: 1.05 }}>{city}</div>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 24, marginTop: 8 }}>
-            {temp && <div style={{ fontSize: 140, fontWeight: 800, color: "#facc15" }}>{temp}°</div>}
+            {temp && <div style={{ display: "flex", fontSize: 140, fontWeight: 800, color: "#facc15" }}>{`${temp}°`}</div>}
             {cond && <div style={{ fontSize: 44, color: "#e2e8f0", paddingBottom: 28 }}>{cond}</div>}
           </div>
         </div>
