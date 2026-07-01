@@ -70,21 +70,33 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
     const isExact = `(${col("name")} = ${val("$4")} OR ${col("ascii_name")} = ${val("$4")})`;
     const pattern = substr ? `%${ql}%` : `${ql}%`;
     const prefix = `${ql}%`;
+    // Relevance score: exact-name boost (so pop-0 major cities like München still win) +
+    // prefix boost + population — but WEIGHTED so a big substring match (Frankfurt am Main,
+    // pop 650k) still beats a pop-0 exact hamlet ("Am Main").
+    const score = `(COALESCE(m.is_exact,false))::int::bigint * 250000 + (COALESCE(m.is_prefix,false))::int::bigint * 60000 + COALESCE(m.population,0)`;
+    // DISTINCT ON folds duplicate name+country to one row (the best-scoring) so a name like
+    // "Am Main" / "München" appears ONCE and doesn't crowd out the other matches.
     // OFFSET 0 optimization fence: resolve the (selective) index match first, then rank.
     const { rows } = await p.query(
-      `SELECT m.id, m.name, m.slug, m.ascii_name, m.latitude, m.longitude,
-              m.country_code, m.admin1_code, m.timezone, m.population, m.feature_code,
-              c.name AS country_name
+      `SELECT id, name, slug, ascii_name, latitude, longitude, country_code,
+              admin1_code, timezone, population, feature_code, country_name
          FROM (
-           SELECT id, name, slug, ascii_name, latitude, longitude, country_code,
-                  admin1_code, timezone, population, feature_code,
-                  ${isExact} AS is_exact, ${isPrefix} AS is_prefix
-             FROM places
-            WHERE ${where}
-            OFFSET 0
-         ) m
-         LEFT JOIN countries c ON c.code = m.country_code
-        ORDER BY m.is_exact DESC NULLS LAST, m.is_prefix DESC NULLS LAST, m.population DESC NULLS LAST
+           SELECT DISTINCT ON (f_unaccent(lower(m.name)), m.country_code)
+                  m.id, m.name, m.slug, m.ascii_name, m.latitude, m.longitude,
+                  m.country_code, m.admin1_code, m.timezone, m.population, m.feature_code,
+                  c.name AS country_name, ${score} AS score
+             FROM (
+               SELECT id, name, slug, ascii_name, latitude, longitude, country_code,
+                      admin1_code, timezone, population, feature_code,
+                      ${isExact} AS is_exact, ${isPrefix} AS is_prefix
+                 FROM places
+                WHERE ${where}
+                OFFSET 0
+             ) m
+             LEFT JOIN countries c ON c.code = m.country_code
+            ORDER BY f_unaccent(lower(m.name)), m.country_code, score DESC
+         ) d
+        ORDER BY d.score DESC
         LIMIT $3`,
       [pattern, prefix, limit, ql]
     );
