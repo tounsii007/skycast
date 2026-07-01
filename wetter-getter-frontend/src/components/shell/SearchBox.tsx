@@ -17,9 +17,25 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<Result[]>([]);
+  const [recents, setRecents] = useState<Result[]>([]);
   const [active, setActive] = useState(0);
   const boxRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+
+  // Load recent searches; wire the "/" shortcut to focus the (visible) search box.
+  useEffect(() => {
+    try { const r = JSON.parse(localStorage.getItem("wg-recent") || "[]"); if (Array.isArray(r)) setRecents(r); } catch { /* ignore */ }
+    const onKey = (e: KeyboardEvent) => {
+      const el = document.activeElement;
+      const typing = el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || (el as HTMLElement).isContentEditable);
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && inputRef.current?.offsetParent) {
+        e.preventDefault(); inputRef.current.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     if (q.trim().length < 2) { setResults([]); return; }
@@ -48,17 +64,27 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
 
   function go(r: Result) {
     const country = slugify(r.country);
+    // Remember this place (dedupe by slug, newest first, cap 6).
+    try {
+      const next = [r, ...recents.filter((x) => x.slug !== r.slug)].slice(0, 6);
+      setRecents(next);
+      localStorage.setItem("wg-recent", JSON.stringify(next));
+    } catch { /* ignore */ }
     router.push(`/${locale}/${ROUTE[locale].weather}/${country}/${r.slug}?lat=${r.lat}&lon=${r.lon}&cc=${r.countryCode}`);
     setOpen(false);
     setQ("");
   }
 
+  // What the dropdown shows: live results while typing, else recent searches.
+  const showRecents = q.trim().length < 2 && recents.length > 0;
+  const items = showRecents ? recents : results;
+
   function onKey(e: React.KeyboardEvent) {
-    if (!open || results.length === 0) return;
-    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => (a + 1) % results.length); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => (a - 1 + results.length) % results.length); }
-    else if (e.key === "Enter") { e.preventDefault(); go(results[active]); }
-    else if (e.key === "Escape") setOpen(false);
+    if (!open || items.length === 0) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => (a + 1) % items.length); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => (a - 1 + items.length) % items.length); }
+    else if (e.key === "Enter") { e.preventDefault(); go(items[active]); }
+    else if (e.key === "Escape") { setOpen(false); inputRef.current?.blur(); }
   }
 
   return (
@@ -66,9 +92,10 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
       <div className="relative">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
         <input
+          ref={inputRef}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          onFocus={() => results.length && setOpen(true)}
+          onFocus={() => setOpen(true)}
           onKeyDown={onKey}
           placeholder={placeholder}
           aria-label={placeholder}
@@ -78,12 +105,19 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
             compact ? "h-10" : "h-11"
           )}
         />
-        {loading && <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-ink-muted" />}
+        {loading
+          ? <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-ink-muted" />
+          : !compact && !q && <kbd className="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 rounded border border-white/15 bg-white/[0.04] px-1.5 py-0.5 text-[10px] font-medium text-ink-faint sm:block">/</kbd>}
       </div>
 
-      {open && results.length > 0 && (
+      {open && items.length > 0 && (
         <div className="glass absolute z-50 mt-2 w-full overflow-hidden rounded-2xl border border-white/10 p-1.5 shadow-glass animate-fade-up">
-          {results.map((r, i) => (
+          {showRecents && (
+            <div className="px-3 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-faint">
+              {locale === "en" ? "Recent" : locale === "fr" ? "Récent" : "Zuletzt gesucht"}
+            </div>
+          )}
+          {items.map((r, i) => (
             <button
               key={`${r.id}-${r.slug}-${i}`}
               onMouseEnter={() => setActive(i)}
