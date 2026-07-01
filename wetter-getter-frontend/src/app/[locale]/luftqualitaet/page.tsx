@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { Leaf } from "lucide-react";
+import Link from "next/link";
+import { Leaf, Baby, Activity, HeartPulse, Users, ChevronRight, Flower2 } from "lucide-react";
 import { resolvePage } from "@/lib/page-utils";
 import { getAir } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
+import { SECTIONS } from "@/components/shell/nav";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Ring } from "@/components/ui/Ring";
-import { Sparkline } from "@/components/ui/Sparkline";
+import { InteractiveSparkline } from "@/components/ui/InteractiveSparkline";
 import { aqiBand } from "@/lib/weather";
 
 export const revalidate = 1800;
@@ -36,10 +38,20 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     return r < 0.5 ? { t: aqiBand(30, locale).label, c: "#22c55e" } : r < 1 ? { t: aqiBand(80, locale).label, c: "#facc15" } : { t: aqiBand(160, locale).label, c: "#f97316" };
   };
 
-  const history = air.aqiForecast.length >= 2 ? air.aqiForecast : [air.aqi, air.aqi];
+  const history = (air.aqiForecast.length >= 2 ? air.aqiForecast : [air.aqi, air.aqi]).map((v) => Math.round(v));
+  const histLabels = history.map((_, i) => `${String(i).padStart(2, "0")}:00`);
+  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
   const advice = air.aqi <= 50
-    ? (locale === "en" ? "Air quality is good and poses little to no risk." : locale === "fr" ? "La qualité de l’air est bonne et présente peu de risques." : "Die Luftqualität ist gut und birgt kaum Risiken.")
-    : (locale === "en" ? "Sensitive groups should limit prolonged outdoor exertion." : locale === "fr" ? "Les personnes sensibles devraient limiter les efforts prolongés en extérieur." : "Empfindliche Personen sollten längere Anstrengung im Freien begrenzen.");
+    ? t("Die Luftqualität ist gut und birgt kaum Risiken.", "Air quality is good and poses little to no risk.", "La qualité de l’air est bonne et présente peu de risques.")
+    : t("Empfindliche Personen sollten längere Anstrengung im Freien begrenzen.", "Sensitive groups should limit prolonged outdoor exertion.", "Les personnes sensibles devraient limiter les efforts prolongés en extérieur.");
+  // Dominant pollutant = highest value-to-limit ratio.
+  const dominant = pollutants.reduce((a, b) => (b.value / b.limit > a.value / a.limit ? b : a), pollutants[0]);
+  const groups = [
+    { icon: <Users className="h-4 w-4" />, name: t("Allgemein", "General", "Général"), ok: air.aqi <= 100 },
+    { icon: <HeartPulse className="h-4 w-4" />, name: t("Empfindliche", "Sensitive", "Sensibles"), ok: air.aqi <= 50 },
+    { icon: <Activity className="h-4 w-4" />, name: t("Sportler", "Athletes", "Sportifs"), ok: air.aqi <= 75 },
+    { icon: <Baby className="h-4 w-4" />, name: t("Kinder", "Children", "Enfants"), ok: air.aqi <= 60 },
+  ];
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -57,14 +69,27 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <div>
               <div className="text-2xl font-semibold" style={{ color: band.color }}>{band.label}</div>
               <p className="mt-2 max-w-[220px] text-sm text-ink-muted">{advice}</p>
+              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-ink-muted">
+                {t("Hauptschadstoff", "Main pollutant", "Polluant principal")}: <b className="text-ink">{dominant.label.replace(/\s*\(.*\)/, "")}</b>
+              </div>
             </div>
+          </div>
+          {/* health groups */}
+          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/[0.06] pt-3 sm:grid-cols-4">
+            {groups.map((g) => (
+              <div key={g.name} className="flex items-center gap-1.5 rounded-lg bg-white/[0.03] px-2 py-1.5 text-xs">
+                <span style={{ color: g.ok ? "#22c55e" : "#f97316" }}>{g.icon}</span>
+                <span className="truncate text-ink-muted">{g.name}</span>
+                <span className="ml-auto text-sm" style={{ color: g.ok ? "#22c55e" : "#f97316" }}>{g.ok ? "✓" : "!"}</span>
+              </div>
+            ))}
           </div>
         </Card>
 
         <Card className="card-pad" hover={false}>
           <CardTitle right={<Leaf className="h-5 w-5 text-good" />}>{dict.cards.healthAdvice}</CardTitle>
-          <div className="mt-3 text-sm text-ink-muted">{dict.cards.aqiHistory}</div>
-          <Sparkline data={history} color={band.color} height={150} />
+          <div className="mt-1 text-xs text-ink-muted">{dict.cards.aqiHistory} · {t("Zeiger für Details", "hover for details", "survolez pour détails")}</div>
+          <div className="mt-2"><InteractiveSparkline values={history} labels={histLabels} color={band.color} height={150} unit=" AQI" /></div>
         </Card>
 
         <Card className="card-pad lg:col-span-2" hover={false}>
@@ -87,6 +112,18 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             })}
           </div>
         </Card>
+
+        {/* Cross-link to pollen */}
+        <Link href={`/${locale}/${SECTIONS.pollen}`} className="lg:col-span-2">
+          <Card className="card-pad flex items-center gap-3" hover>
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-good/15"><Flower2 className="h-5 w-5 text-good" /></span>
+            <div className="flex-1">
+              <div className="text-sm font-semibold text-ink">{dict.nav.pollen}</div>
+              <div className="text-xs text-ink-muted">{t("Pollenbelastung für diese Stadt ansehen", "See pollen levels for this city", "Voir les pollens pour cette ville")}</div>
+            </div>
+            <ChevronRight className="h-5 w-5 text-ink-muted" />
+          </Card>
+        </Link>
       </div>
     </div>
   );
