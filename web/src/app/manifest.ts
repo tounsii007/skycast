@@ -21,6 +21,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
+    // Prefer the most immersive display the platform supports, degrading gracefully.
+    display_override: ["standalone", "minimal-ui"],
     orientation: "any",
     background_color: "#060914",
     theme_color: "#4cc9ff",
@@ -33,6 +35,12 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       { src: "/pwa-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
       { src: "/icon-maskable.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },
+    ],
+    // Install-dialog previews (generated on the fly by /og/shot). Both form factors
+    // are provided so Chrome/Android render the richer install UI on desktop + mobile.
+    screenshots: [
+      { src: "/og/shot?f=wide", sizes: "1280x720", type: "image/png", form_factor: "wide", label: "Weathervio — live forecast" },
+      { src: "/og/shot", sizes: "720x1280", type: "image/png", form_factor: "narrow", label: "Weathervio — live forecast" },
     ],
     // Long-press / jump-list quick actions on the installed icon: deep-link
     // straight into the four primary views. Each reuses the launcher icon so the
