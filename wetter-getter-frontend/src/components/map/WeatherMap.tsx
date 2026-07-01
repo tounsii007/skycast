@@ -22,7 +22,9 @@ const CITIES = [
 export function WeatherMap({ layers, hours = 12, mode = "map" }: { layers: MapLayer[]; hours?: number; mode?: "map" | "radar" }) {
   const [active, setActive] = useState(layers[0].key);
   const [playing, setPlaying] = useState(false);
-  const [frame, setFrame] = useState(mode === "radar" ? hours - 1 : Math.floor(hours / 2));
+  const mid = mode === "radar" ? hours - 1 : Math.floor(hours / 2);
+  const [frame, setFrame] = useState(mid);
+  const [zoom, setZoom] = useState(1);
 
   useEffect(() => {
     if (!playing) return;
@@ -31,6 +33,9 @@ export function WeatherMap({ layers, hours = 12, mode = "map" }: { layers: MapLa
   }, [playing, hours]);
 
   const layer = layers.find((l) => l.key === active)!;
+  // Weather drifts eastward over the forecast window — the timeline actually animates.
+  const driftX = (frame - mid) * 2.2;
+  const zoomStyle = { transform: `scale(${zoom})`, transformOrigin: "center", transition: "transform 0.25s ease" };
   const frameLabel = mode === "radar"
     ? (frame === hours - 1 ? "Jetzt" : `-${(hours - 1 - frame) * 10} Min`)
     : `${String((frame + 6) % 24).padStart(2, "0")}:00`;
@@ -54,19 +59,20 @@ export function WeatherMap({ layers, hours = 12, mode = "map" }: { layers: MapLa
       </div>
 
       {/* Canvas */}
-      <div className="relative aspect-[16/11] w-full bg-base-900 sm:aspect-[16/8]">
+      <div className="relative aspect-[16/11] w-full overflow-hidden bg-base-900 sm:aspect-[16/8]">
+       <div className="absolute inset-0" style={zoomStyle}>
         {/* colored weather layer */}
         <div className="absolute inset-0 transition-[background] duration-500" style={{ background: layer.gradient, opacity: 0.62 }} />
         {/* map terrain (no cells/labels) subtly textures the layer */}
         <RadarMini showLabels={false} showCells={false} className="absolute inset-0 h-full w-full opacity-60 mix-blend-soft-light" />
-        {/* soft weather cells for a dynamic heat-map feel */}
+        {/* soft weather cells for a dynamic heat-map feel — drift with the timeline */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           {(layer.cells ?? []).map((c, i) => (
             <div
               key={i}
-              className="absolute rounded-full"
+              className="absolute rounded-full transition-all duration-700 ease-linear"
               style={{
-                left: `${c.x}%`, top: `${c.y}%`, width: `${c.r}%`, height: `${c.r}%`,
+                left: `${c.x + driftX + (i % 2 ? 0.5 : -0.5) * driftX}%`, top: `${c.y}%`, width: `${c.r}%`, height: `${c.r}%`,
                 transform: "translate(-50%,-50%)",
                 background: `radial-gradient(circle, ${c.color}, transparent 70%)`,
                 filter: "blur(14px)", opacity: 0.8,
@@ -74,6 +80,7 @@ export function WeatherMap({ layers, hours = 12, mode = "map" }: { layers: MapLa
             />
           ))}
         </div>
+       </div>
         {/* vignette + top scrim for readability */}
         <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(2,8,23,0.55) 100%)" }} />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-base-900/50 to-transparent" />
@@ -90,8 +97,13 @@ export function WeatherMap({ layers, hours = 12, mode = "map" }: { layers: MapLa
 
         {/* Zoom / layer controls (glass) */}
         <div className="absolute right-3 top-3 flex flex-col gap-1.5">
-          {[Plus, Minus, Layers, Locate].map((I, i) => (
-            <button key={i} className="grid h-9 w-9 place-items-center rounded-xl border border-white/15 bg-base-900/60 text-ink-muted backdrop-blur-md transition hover:border-cyan/40 hover:text-white">
+          {[
+            { I: Plus, on: () => setZoom((z) => Math.min(2.5, +(z + 0.3).toFixed(2))) },
+            { I: Minus, on: () => setZoom((z) => Math.max(1, +(z - 0.3).toFixed(2))) },
+            { I: Layers, on: () => setActive((k) => layers[(layers.findIndex((l) => l.key === k) + 1) % layers.length].key) },
+            { I: Locate, on: () => setZoom(1) },
+          ].map(({ I, on }, i) => (
+            <button key={i} onClick={on} aria-label="map control" className="grid h-9 w-9 place-items-center rounded-xl border border-white/15 bg-base-900/60 text-ink-muted backdrop-blur-md transition hover:border-cyan/40 hover:text-white active:scale-95">
               <I className="h-4 w-4" />
             </button>
           ))}
