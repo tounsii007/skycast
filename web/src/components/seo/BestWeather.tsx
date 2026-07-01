@@ -14,7 +14,7 @@ import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
-import { BCP47 } from "@/lib/seo/i18n-seo";
+import { BCP47, isRtlLang } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -68,7 +68,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
 
   if (!ranked.length) {
     return (
-      <div className="space-y-4 pb-6">
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <SetPagePlace name={countryEn} countryCode={countryCode} />
         {breadcrumb}
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
@@ -92,7 +92,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
   ]);
 
   return (
-    <div className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={countryEn} countryCode={countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {breadcrumb}

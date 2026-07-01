@@ -15,7 +15,7 @@ import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/s
 import { ACCENTS } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
 const round = (n: number) => Math.round(n);
@@ -38,7 +38,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
 
   if (!air) {
     return (
-      <div className="pb-6">
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: cityName, country })}</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">{ps(lang, "aqi.unavailable")}</p>
       </div>
@@ -79,7 +79,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   ]);
 
   return (
-    <div className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 

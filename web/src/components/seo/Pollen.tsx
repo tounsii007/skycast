@@ -14,7 +14,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
 const round = (n: number) => Math.round(n);
@@ -92,7 +92,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   ]);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="mx-auto max-w-5xl space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 

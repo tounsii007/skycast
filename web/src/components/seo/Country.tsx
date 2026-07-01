@@ -8,7 +8,7 @@ import { airportsOf, airportPath } from "@/lib/seo/airports";
 import { trailLd, countryLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { CountryCities } from "@/components/seo/CountryCities";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -49,7 +49,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
   ]);
 
   return (
-    <div className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={country} countryCode={countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
