@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { findCityByCountry, findCity } from "./cities";
+import { imageForPlace } from "./city-images";
 import { resolvePlaceBySlug } from "./db";
 import { slugify } from "./utils";
 import { LOCALES, LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
@@ -23,7 +24,7 @@ export async function resolveCity(
     return {
       slug: citySlug, name: place.name, country: place.country, countryCode: place.countryCode,
       countrySlug, lat: place.latitude, lon: place.longitude, population: place.population ?? undefined,
-      image: `https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1200&q=70`,
+      image: imageForPlace(citySlug, place.countryCode, place.name),
     };
   }
 
@@ -31,9 +32,10 @@ export async function resolveCity(
   const lon = sp && typeof sp.lon === "string" ? Number(sp.lon) : undefined;
   if (lat != null && lon != null && !Number.isNaN(lat) && !Number.isNaN(lon)) {
     const name = citySlug.split("-").map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(" ");
+    const cc = sp && typeof sp.cc === "string" ? sp.cc : undefined;
     return {
-      slug: citySlug, name, country: countrySlug, countryCode: "", countrySlug, lat, lon,
-      image: `https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1200&q=70`,
+      slug: citySlug, name, country: countrySlug, countryCode: cc ?? "", countrySlug, lat, lon,
+      image: imageForPlace(citySlug, cc, name),
     };
   }
   return null;

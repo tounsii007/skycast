@@ -47,7 +47,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
 
   function go(r: Result) {
     const country = slugify(r.country);
-    router.push(`/${locale}/${ROUTE[locale].weather}/${country}/${r.slug}?lat=${r.lat}&lon=${r.lon}`);
+    router.push(`/${locale}/${ROUTE[locale].weather}/${country}/${r.slug}?lat=${r.lat}&lon=${r.lon}&cc=${r.countryCode}`);
     setOpen(false);
     setQ("");
   }

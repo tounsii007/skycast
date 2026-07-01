@@ -1,16 +1,17 @@
 import type { CityRef } from "./types";
+import { imgUrl } from "./city-images";
 
 // Curated flagship cities used by the dashboard "Weather worldwide" grid and the
 // seeded SEO city pages. Postgres (5M places) powers search + the long tail; this
 // list gives us premium landmark imagery + guaranteed static routes for the top set.
-// Unsplash photo IDs are stable, hot-linkable and delivered as WebP/AVIF.
-const img = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=70`;
+// Unsplash photo IDs are stable, hot-linkable and delivered as WebP/AVIF (all
+// HTTP-verified in src/lib/city-images.ts).
+const img = imgUrl;
 
 export const CITIES: CityRef[] = [
   { slug: "berlin", name: "Berlin", country: "Deutschland", countryCode: "DE", countrySlug: "deutschland", lat: 52.52, lon: 13.405, population: 3644826, image: img("photo-1560969184-10fe8719e047") },
   { slug: "muenchen", name: "München", country: "Deutschland", countryCode: "DE", countrySlug: "deutschland", lat: 48.137, lon: 11.575, population: 1471508, image: img("photo-1595867818082-083862f3d630") },
-  { slug: "hamburg", name: "Hamburg", country: "Deutschland", countryCode: "DE", countrySlug: "deutschland", lat: 53.551, lon: 9.993, population: 1841179, image: img("photo-1552751753-0fc84cc4d3fd") },
+  { slug: "hamburg", name: "Hamburg", country: "Deutschland", countryCode: "DE", countrySlug: "deutschland", lat: 53.551, lon: 9.993, population: 1841179, image: img("photo-1467269204594-9661b134dd2b") },
   { slug: "new-york", name: "New York", country: "USA", countryCode: "US", countrySlug: "usa", lat: 40.7128, lon: -74.006, population: 8336817, image: img("photo-1496442226666-8d4d0e62e6e9") },
   { slug: "london", name: "London", country: "Großbritannien", countryCode: "GB", countrySlug: "grossbritannien", lat: 51.5074, lon: -0.1278, population: 8961989, image: img("photo-1513635269975-59663e0ac1ad") },
   { slug: "paris", name: "Paris", country: "Frankreich", countryCode: "FR", countrySlug: "frankreich", lat: 48.8566, lon: 2.3522, population: 2140526, image: img("photo-1502602898657-3e91760cbb34") },
