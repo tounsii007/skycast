@@ -5,8 +5,9 @@ import { getForecast } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Card } from "@/components/ui/Card";
+import { Card, CardTitle } from "@/components/ui/Card";
 import { Ring } from "@/components/ui/Ring";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { codeToKind } from "@/lib/weather";
 
 export const revalidate = 900;
@@ -52,6 +53,18 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     return { t: t("Ungünstig", "Poor", "Défavorable"), c: "#ef4444" };
   };
   const riskLabel = wet ? (locale === "en" ? "Elevated (precipitation)" : locale === "fr" ? "Élevé (précipitations)" : "Erhöht (Niederschlag)") : (locale === "en" ? "Low" : locale === "fr" ? "Faible" : "Gering");
+  const tt = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+
+  // 7-day outdoor-suitability outlook from the daily forecast.
+  const outdoorDays = f.daily.slice(0, 7).map((d, i) => {
+    const tf = Math.max(0, 1 - Math.abs((d.tempMax + d.tempMin) / 2 - 19) / 16);
+    const dd = 1 - Math.min(1, d.precipitationProbability / 100);
+    const cc = 1 - Math.min(1, d.windSpeedMax / 55);
+    const s = Math.max(1, Math.min(10, Math.round((tf * 0.4 + dd * 0.4 + cc * 0.2) * 10)));
+    const dt = new Date(d.date + "T12:00:00");
+    return { d, s, i, label: i === 0 ? tt("Heute", "Today", "Auj.") : dt.toLocaleDateString(locale, { weekday: "short" }) };
+  });
+  const bestDay = outdoorDays.reduce((a, b) => (b.s > a.s ? b : a), outdoorDays[0]);
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -84,6 +97,29 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           );
         })}
       </div>
+
+      {/* 7-day outdoor outlook */}
+      <Card className="card-pad mt-4" hover={false}>
+        <CardTitle right={
+          <span className="text-xs text-ink-muted">{tt("Bester Tag", "Best day", "Meilleur jour")}: <b className="text-good">{bestDay.label}</b></span>
+        }>{tt("Beste Tage für draußen", "Best days for the outdoors", "Meilleurs jours en plein air")}</CardTitle>
+        <div className="mt-3 flex justify-between gap-2 overflow-x-auto no-scrollbar">
+          {outdoorDays.map((o) => {
+            const r = rating(o.s);
+            return (
+              <div key={o.i} className={`flex min-w-[74px] flex-1 flex-col items-center gap-1.5 rounded-xl border p-2.5 ${o.i === bestDay.i ? "border-good/40 bg-good/10" : "border-white/[0.06] bg-white/[0.03]"}`}>
+                <span className="text-[11px] font-medium text-ink-muted">{o.label}</span>
+                <WeatherIcon code={o.d.weatherCode} isDay className="h-6 w-6" animate={false} />
+                <div className="text-sm font-bold" style={{ color: r.c }}>{o.s}<span className="text-[10px] font-normal text-ink-faint">/10</span></div>
+                <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="h-full rounded-full" style={{ width: `${o.s * 10}%`, background: r.c }} />
+                </div>
+                <span className="text-[10px] text-ink-muted">{Math.round(o.d.tempMin)}°/{Math.round(o.d.tempMax)}°</span>
+              </div>
+            );
+          })}
+        </div>
+      </Card>
     </div>
   );
 }
