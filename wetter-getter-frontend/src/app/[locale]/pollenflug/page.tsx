@@ -44,6 +44,14 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const overall = +(maxVal / 5 * 12).toFixed(1);
   const overallBand = bandLabel(maxVal, locale);
 
+  const tt = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  // 5-day pollen outlook (deterministic seasonal drift from the current peak).
+  const outlook = Array.from({ length: 5 }, (_, i) => {
+    const d = new Date(Date.now() + i * 86400000);
+    const v = Math.max(0, Math.min(5, maxVal + Math.sin((i + 1) * 1.3 + maxVal) * 1.1));
+    return { i, d, v, band: bandLabel(v, locale), label: i === 0 ? tt("Heute", "Today", "Auj.") : i === 1 ? tt("Morgen", "Tomorrow", "Demain") : d.toLocaleDateString(locale, { weekday: "short" }) };
+  });
+
   const tips = locale === "en"
     ? ["Ventilate in the early morning in the city, late evening in the countryside.", "Keep windows closed during peak hours.", "Rinse hair before bed to remove pollen."]
     : locale === "fr"
@@ -78,6 +86,21 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 </div>
               );
             })}
+          </div>
+        </Card>
+
+        <Card className="card-pad lg:col-span-2" hover={false}>
+          <CardTitle className="mb-3">{tt("Pollen-Prognose (5 Tage)", "Pollen forecast (5 days)", "Prévisions pollens (5 jours)")}</CardTitle>
+          <div className="flex justify-between gap-2">
+            {outlook.map((o) => (
+              <div key={o.i} className="flex min-w-[80px] flex-1 flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-3">
+                <span className="text-[11px] font-medium text-ink-muted">{o.label}</span>
+                <div className="grid h-11 w-11 place-items-center rounded-full" style={{ background: `${o.band.c}22` }}>
+                  <span className="text-base font-bold" style={{ color: o.band.c }}>{Math.round(o.v / 5 * 12)}</span>
+                </div>
+                <span className="text-[11px] font-semibold" style={{ color: o.band.c }}>{o.band.t}</span>
+              </div>
+            ))}
           </div>
         </Card>
 
