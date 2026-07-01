@@ -9,7 +9,7 @@ const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
 const p=new pg.Pool({host:"localhost",port:5432,database:"skycast",user:"skycast",password:"skycast",statement_timeout:0,max:4});
 const COLS=["id","name","ascii_name","slug","country_code","feature_code","latitude","longitude","population"]; const NN=COLS.length;
 async function overpass(S,W,N,E){
-  const ql=`[out:json][timeout:120];node["place"~"^(suburb|quarter|neighbourhood|borough|city_block|village|hamlet|locality)$"]["name"](${S},${W},${N},${E});out;`;
+  const ql=`[out:json][timeout:120];node["place"~"^(suburb|quarter|neighbourhood|borough|city_block|village|hamlet|locality|isolated_dwelling|farm)$"]["name"](${S},${W},${N},${E});out;`;
   for(let a=0;a<5;a++){
     const res=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(ql),headers:{"Content-Type":"application/x-www-form-urlencoded","User-Agent":"WetterGetter.de/1.0"}});
     if(res.ok) return (await res.json()).elements||[];
