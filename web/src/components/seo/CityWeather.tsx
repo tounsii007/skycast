@@ -15,7 +15,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { CityForecastDays, type DayDetail, type DayLabels, type DayHours } from "@/components/seo/CityForecastDays";
-import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
@@ -353,7 +353,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     (["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const).some((k) => air.pollen?.[k] != null);
 
   return (
-    <div className="space-y-5 pb-6">
+    // Content direction follows the CONTENT language (not the app shell) so an EN city
+    // page renders LTR even under an ar/fa app UI, and the /<lang>/ page renders RTL.
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>

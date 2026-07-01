@@ -14,7 +14,7 @@ import { ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
 import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { selfHreflang } from "@/lib/seo/i18n-seo";
+import { selfHreflang, isRtlLang } from "@/lib/seo/i18n-seo";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RankBadge } from "@/components/ui/RankBadge";
 import { RingGauge } from "@/components/dashboard/MetricViz";
@@ -90,7 +90,11 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
   ]);
 
   return (
-    <div className="space-y-5 pb-6">
+    // Direction follows the CONTENT language, not the app shell — so the English SEO
+    // page renders LTR (correct punctuation/number order) even when the app UI is
+    // Arabic/Persian, and the /<lang>/ page renders RTL. Prevents the bidi artefacts
+    // (dot on the wrong side, left-side name truncation) seen when EN text inherited rtl.
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label={S.breadcrumbAria}>
@@ -129,7 +133,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <Trophy className="size-4 shrink-0" style={{ color: "#f5c451" }} aria-hidden="true" />
-                      <span className="truncate text-xl font-semibold text-ink">{localizedCity(r.city.name, lang)}<span className="ml-1.5 text-sm font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></span>
+                      <span className="min-w-0 text-xl font-semibold leading-tight text-ink">{localizedCity(r.city.name, lang)}<span className="ms-1.5 text-sm font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></span>
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-ink-dim tnum">
                       <span className="text-ink-soft">{cond} · {S.band[activityBand(r.score)]}</span>
@@ -164,7 +168,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
                     <RankBadge rank={rank} size="sm" />
                     <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-9 shrink-0" />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-medium text-ink">{localizedCity(r.city.name, lang)}<span className="ml-1.5 text-xs font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></div>
+                      <div className="text-sm font-medium leading-tight text-ink">{localizedCity(r.city.name, lang)}<span className="ms-1.5 text-xs font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></div>
                       <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-dim tnum">
                         <span className="text-ink-soft">{cond} · {S.band[activityBand(r.score)]}</span>
                         <span className="inline-flex items-center gap-0.5">

@@ -7,7 +7,7 @@ import { countryName, cityPath, citiesInRegion, type ResolvedRegion } from "@/li
 import { localizedCity } from "@/lib/place-i18n";
 import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import type { PageLang } from "@/lib/seo/i18n-seo";
+import { isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
@@ -26,7 +26,7 @@ export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: Page
   ]);
 
   return (
-    <div className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={region.regionName} countryCode={region.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
