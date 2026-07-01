@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { DailyList } from "@/components/weather/DailyList";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
-import { Spark } from "@/components/ui/MiniChart";
+import { Sparkline } from "@/components/ui/Sparkline";
 
 export const revalidate = 900;
 
@@ -20,10 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { locale, dict, city } = await resolvePage(params, searchParams);
   const f = await getForecast(city.lat, city.lon);
-  const trend = f.daily.map((d) => ({
-    x: new Date(d.date + "T12:00").toLocaleDateString(locale, { weekday: "short" }),
-    y: Math.round(d.tempMax),
-  }));
+  const trend = f.daily.map((d) => Math.round(d.tempMax));
+  const trendLabels = f.daily.map((d) => new Date(d.date + "T12:00").toLocaleDateString(locale, { weekday: "short" }));
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -31,7 +29,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <div className="grid gap-4">
         <Card className="card-pad" hover={false}>
           <CardTitle className="mb-3">{dict.cards.tempRange} (°)</CardTitle>
-          <Spark data={trend} color="#f97316" height={140} />
+          <Sparkline data={trend} labels={trendLabels} color="#f97316" height={140} />
         </Card>
         <Card className="card-pad" hover={false}>
           <CardTitle className="mb-2">{dict.cards.hourly}</CardTitle>

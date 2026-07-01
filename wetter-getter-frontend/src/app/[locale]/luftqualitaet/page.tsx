@@ -7,7 +7,7 @@ import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Ring } from "@/components/ui/Ring";
-import { Spark } from "@/components/ui/MiniChart";
+import { Sparkline } from "@/components/ui/Sparkline";
 import { aqiBand } from "@/lib/weather";
 
 export const revalidate = 1800;
@@ -36,7 +36,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     return r < 0.5 ? { t: aqiBand(30, locale).label, c: "#22c55e" } : r < 1 ? { t: aqiBand(80, locale).label, c: "#facc15" } : { t: aqiBand(160, locale).label, c: "#f97316" };
   };
 
-  const history = air.aqiForecast.map((v, i) => ({ x: `${i}:00`, y: v }));
+  const history = air.aqiForecast.length >= 2 ? air.aqiForecast : [air.aqi, air.aqi];
   const advice = air.aqi <= 50
     ? (locale === "en" ? "Air quality is good and poses little to no risk." : locale === "fr" ? "La qualité de l’air est bonne et présente peu de risques." : "Die Luftqualität ist gut und birgt kaum Risiken.")
     : (locale === "en" ? "Sensitive groups should limit prolonged outdoor exertion." : locale === "fr" ? "Les personnes sensibles devraient limiter les efforts prolongés en extérieur." : "Empfindliche Personen sollten längere Anstrengung im Freien begrenzen.");
@@ -64,7 +64,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <Card className="card-pad" hover={false}>
           <CardTitle right={<Leaf className="h-5 w-5 text-good" />}>{dict.cards.healthAdvice}</CardTitle>
           <div className="mt-3 text-sm text-ink-muted">{dict.cards.aqiHistory}</div>
-          <Spark data={history} color={band.color} height={150} />
+          <Sparkline data={history} color={band.color} height={150} />
         </Card>
 
         <Card className="card-pad lg:col-span-2" hover={false}>
