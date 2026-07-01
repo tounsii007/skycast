@@ -23,7 +23,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const c = f.current;
   const day = f.daily[0];
   const kind = codeToKind(c.weatherCode);
-  const wet = kind === "rain" || kind === "storm" || kind === "snow";
+  // Elevated risk on wet conditions OR a high rain probability / strong wind — a 78%
+  // chance of rain shouldn't read as "low risk" just because it isn't raining yet.
+  const wet = kind === "rain" || kind === "storm" || kind === "snow"
+    || day.precipitationProbability >= 60 || c.windSpeed >= 40;
 
   // Simple weather-fit scoring (0..10) per activity.
   const tempFit = (ideal: number, tol: number) => Math.max(0, 1 - Math.abs(c.temperature - ideal) / tol);

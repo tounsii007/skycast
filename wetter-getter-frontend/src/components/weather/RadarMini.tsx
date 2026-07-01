@@ -9,9 +9,11 @@ export function RadarMini({
     { name: "Frankfurt", x: 110, y: 165 },
     { name: "München", x: 175, y: 215 },
   ],
+  showLabels = true,
   className = "",
 }: {
   cities?: { name: string; x: number; y: number }[];
+  showLabels?: boolean;
   className?: string;
 }) {
   return (
@@ -50,12 +52,15 @@ export function RadarMini({
         </circle>
         <circle cx="205" cy="108" r="6" fill="#f97316" opacity="0.7" />
       </g>
-      {/* city markers */}
+      {/* city markers (dots always; labels only when scale is small — the full-page
+          map draws its own fixed-size HTML labels via showLabels=false) */}
       {cities.map((c) => (
         <g key={c.name}>
           <circle cx={c.x} cy={c.y} r="2.5" fill="#f8fafc" />
           <circle cx={c.x} cy={c.y} r="5" fill="none" stroke="#f8fafc" strokeOpacity="0.4" />
-          <text x={c.x + 8} y={c.y + 4} fontSize="10" fill="rgba(248,250,252,0.8)" fontWeight="500">{c.name}</text>
+          {showLabels && (
+            <text x={c.x + 8} y={c.y + 4} fontSize="10" fill="rgba(248,250,252,0.8)" fontWeight="500">{c.name}</text>
+          )}
         </g>
       ))}
     </svg>

@@ -38,8 +38,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const allergens = Object.entries(air.pollen).map(([k, v]) => ({
     key: k, value: v as number, ...(names[k] ?? { de: k, en: k, fr: k, icon: "🌼" }),
   }));
-  const overall = Math.min(12, +(allergens.reduce((a, b) => a + b.value, 0) / allergens.length * 2.4).toFixed(1));
-  const overallBand = bandLabel(overall / 2.4, locale);
+  // Overall reflects the WORST allergen (max), not the average — otherwise one "Hoch"
+  // pollen gets diluted to "Keine". Score is that max scaled from 0–5 onto the 0–12 dial.
+  const maxVal = allergens.length ? Math.max(...allergens.map((a) => a.value)) : 0;
+  const overall = +(maxVal / 5 * 12).toFixed(1);
+  const overallBand = bandLabel(maxVal, locale);
 
   const tips = locale === "en"
     ? ["Ventilate in the early morning in the city, late evening in the countryside.", "Keep windows closed during peak hours.", "Rinse hair before bed to remove pollen."]

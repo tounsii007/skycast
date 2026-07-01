@@ -43,8 +43,21 @@ export function WeatherMap({ layers, hours = 12, mode = "map" }: { layers: MapLa
       {/* Canvas */}
       <div className="relative aspect-[16/10] w-full sm:aspect-[16/8]">
         <div className="absolute inset-0" style={{ background: layer.gradient, opacity: 0.5, mixBlendMode: "screen" }} />
-        <RadarMini className="h-full w-full" />
+        <RadarMini showLabels={false} className="h-full w-full" />
         <div className="pointer-events-none absolute inset-0" style={{ background: layer.gradient, opacity: 0.35, mixBlendMode: "overlay" }} />
+        {/* Fixed-size HTML city labels (SVG text would scale up with the stretched map) */}
+        <div className="pointer-events-none absolute inset-0">
+          {[
+            { name: "Hamburg", x: 40, y: 23 }, { name: "Berlin", x: 68, y: 37 },
+            { name: "Köln", x: 23, y: 54 }, { name: "Frankfurt", x: 37, y: 64 },
+            { name: "München", x: 58, y: 83 },
+          ].map((c) => (
+            <div key={c.name} className="absolute flex items-center gap-1.5" style={{ left: `${c.x}%`, top: `${c.y}%`, transform: "translate(-2px,-50%)" }}>
+              <span className="h-2 w-2 rounded-full bg-white ring-2 ring-white/30" />
+              <span className="text-xs font-medium text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">{c.name}</span>
+            </div>
+          ))}
+        </div>
 
         {/* Controls */}
         <div className="absolute right-3 top-3 flex flex-col gap-1.5">
