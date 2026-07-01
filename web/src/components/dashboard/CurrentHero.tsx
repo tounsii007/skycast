@@ -152,7 +152,7 @@ export function CurrentHero() {
     { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind", viz: "compass", dir: c.windDirection, wide: true },
     { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity", viz: "ring", ringVal: c.humidity },
     { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew" },
-    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries },
+    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries, wide: true },
     {
       icon: Eye,
       label: t("m.visibility"),
@@ -331,7 +331,7 @@ export function CurrentHero() {
               whileHover={reduce ? undefined : { y: -3, boxShadow: `inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 38px -16px ${chip.accent}55`, borderColor: `${chip.accent}40` }}
               whileTap={reduce ? undefined : { scale: 0.985 }}
               transition={{ type: "spring", stiffness: 380, damping: 26 }}
-              className={`relative overflow-hidden rounded-2xl px-3.5 py-3 [backdrop-filter:blur(8px)] ${chip.wide ? "sm:col-span-2" : ""}`}
+              className={`relative overflow-hidden rounded-2xl px-3.5 py-3 [backdrop-filter:blur(8px)] ${chip.wide ? "col-span-2" : ""}`}
               // Floating glass panel (iter 2): a soft top-lit fill (top reflection),
               // a near-invisible neutral hairline (~60% dimmer than the old tinted
               // outline), an inset top highlight + a soft drop shadow for depth.
