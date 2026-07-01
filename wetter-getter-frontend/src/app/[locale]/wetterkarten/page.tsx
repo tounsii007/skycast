@@ -22,7 +22,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       </div>
       <div className="mt-2.5 flex flex-wrap items-center gap-3 px-1 text-xs text-ink-muted">
         <span>{t("Live-Niederschlagsradar auf realer Karte — Städte in der Nähe eingeblendet.", "Live precipitation radar on a real map — nearby cities shown.", "Radar de précipitations en direct sur une vraie carte — villes proches affichées.")}</span>
-        <span className="ml-auto">{t("Karte © CARTO / OpenStreetMap · Radar: RainViewer", "Map © CARTO / OpenStreetMap · Radar: RainViewer", "Carte © CARTO / OpenStreetMap · Radar : RainViewer")}</span>
+        <span className="ml-auto">{t("Radar: RainViewer", "Radar: RainViewer", "Radar : RainViewer")}</span>
       </div>
     </div>
   );

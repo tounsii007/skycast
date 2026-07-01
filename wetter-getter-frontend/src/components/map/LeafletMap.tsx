@@ -97,6 +97,11 @@ export function LeafletMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lat, lon]);
 
+  // Restore the last-chosen base style (persisted across views/reloads).
+  useEffect(() => {
+    try { const s = localStorage.getItem("wg-mapstyle"); if (s && MAP_STYLES[s]) setStyle(s); } catch { /* ignore */ }
+  }, []);
+
   // Swap the base tiles when the style changes (keeping the base beneath radar + labels).
   useEffect(() => {
     if (!ready || !mapRef.current || !LRef.current) return;
@@ -179,7 +184,7 @@ export function LeafletMap({
           {Object.keys(MAP_STYLES).map((k) => (
             <button
               key={k}
-              onClick={() => setStyle(k)}
+              onClick={() => { setStyle(k); try { localStorage.setItem("wg-mapstyle", k); } catch { /* ignore */ } }}
               className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
                 style === k ? "bg-gradient-to-br from-primary to-cyan text-white shadow-glow" : "text-ink-muted hover:bg-white/10 hover:text-ink"
               }`}
@@ -189,6 +194,10 @@ export function LeafletMap({
           ))}
         </div>
       )}
+      {/* Attribution — reflects the active base style (Esri on satellite, CARTO otherwise). */}
+      <div className={`pointer-events-none absolute right-2 z-[500] rounded-md bg-base-900/55 px-1.5 py-0.5 text-[9px] text-white/55 backdrop-blur-sm ${controls && frames.length > 1 ? "bottom-16" : "bottom-2"}`}>
+        {(MAP_STYLES[style] || MAP_STYLES.dark).attribution}
+      </div>
       {controls && frames.length > 1 && (
         <div className="absolute inset-x-3 bottom-3 z-[500] flex items-center gap-3 rounded-2xl border border-white/15 bg-base-900/75 px-3 py-2.5 backdrop-blur-md">
           <button onClick={() => setPlaying((p) => !p)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-cyan text-white shadow-glow">
