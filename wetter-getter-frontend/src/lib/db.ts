@@ -1,6 +1,7 @@
 import "server-only";
 import { Pool } from "pg";
 import type { GeoPlace } from "./types";
+import { codeForCountrySlug } from "./countries";
 
 // Direct read access to the SkyCast worldwide places store (Postgres, ~5M GeoNames
 // rows). This is the same DB the weathervio backend uses; here the frontend reads it
@@ -87,19 +88,21 @@ export async function resolvePlaceBySlug(countrySlug: string, slug: string): Pro
   const p = getPool();
   if (!p) return null;
   try {
-    // Prefer a country-qualified match (DB stores English country slugs/names, but a
-    // localized segment like "deutschland" won't match "germany"); fall back to the
-    // most-populous place with this city slug so both URL forms resolve.
+    // Resolve a localized country segment ("spanien"/"allemagne") to its ISO code so we
+    // pick the place in the RIGHT country; then prefer an English slug/name match; then
+    // fall back to the most-populous place with this city slug so every URL form resolves.
+    const cc = codeForCountrySlug(countrySlug) ?? "";
     const { rows } = await p.query(
       `SELECT p.id, p.name, p.latitude, p.longitude, p.country_code, p.admin1_code,
               p.timezone, p.population, p.feature_code, c.name AS country_name,
-              (c.slug = $2 OR lower(c.name) = $2) AS country_match
+              (p.country_code = $3) AS code_match,
+              (c.slug = $2 OR lower(c.name) = $2) AS name_match
          FROM places p
          LEFT JOIN countries c ON c.code = p.country_code
         WHERE p.slug = $1
-        ORDER BY country_match DESC NULLS LAST, p.population DESC
+        ORDER BY code_match DESC NULLS LAST, name_match DESC NULLS LAST, p.population DESC
         LIMIT 1`,
-      [slug, countrySlug]
+      [slug, countrySlug, cc]
     );
     if (!rows[0]) return null;
     const r = rows[0];

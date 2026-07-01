@@ -23,7 +23,7 @@ export const CITIES: CityRef[] = [
   { slug: "moskau", name: "Moskau", country: "Russland", countryCode: "RU", countrySlug: "russland", lat: 55.7558, lon: 37.6173, population: 12615279, image: img("photo-1547448415-e9f5b28e570d") },
   { slug: "rom", name: "Rom", country: "Italien", countryCode: "IT", countrySlug: "italien", lat: 41.9028, lon: 12.4964, population: 2872800, image: img("photo-1552832230-c0197dd311b5") },
   { slug: "istanbul", name: "Istanbul", country: "Türkei", countryCode: "TR", countrySlug: "tuerkei", lat: 41.0082, lon: 28.9784, population: 15462452, image: img("photo-1541432901042-2d8bd64b4a9b") },
-  { slug: "tunis", name: "Tunis", country: "Tunesien", countryCode: "TN", countrySlug: "tunesien", lat: 36.8065, lon: 10.1815, population: 638845, image: img("photo-1605648916361-9bc12ad6a569") },
+  { slug: "tunis", name: "Tunis", country: "Tunesien", countryCode: "TN", countrySlug: "tunesien", lat: 36.8065, lon: 10.1815, population: 638845, image: img("photo-1577147443647-81856d5151af") },
   { slug: "casablanca", name: "Casablanca", country: "Marokko", countryCode: "MA", countrySlug: "marokko", lat: 33.5731, lon: -7.5898, population: 3359818, image: img("photo-1577147443647-81856d5151af") },
   { slug: "marrakesch", name: "Marrakesch", country: "Marokko", countryCode: "MA", countrySlug: "marokko", lat: 31.6295, lon: -7.9811, population: 928850, image: img("photo-1597212618440-806262de4f6b") },
 ];

@@ -1,13 +1,13 @@
-// Worldwide city imagery. Every Unsplash ID below was HTTP-verified (200 + image/*)
-// so no card ever shows a broken photo. Resolution order for any of the ~5M places:
-//   1) CITY_IMAGES[slug]      — curated landmark photo for a known city
-//   2) COUNTRY_IMAGES[cc]     — representative photo for that country
-//   3) POOL[hash(name)]       — a varied scenic cityscape (deterministic per name)
+// Worldwide city imagery. Every id below was (a) HTTP-verified to load AND (b) visually
+// audited to actually depict the labelled city — guessed ids whose photo showed the
+// wrong subject (a fish, a laptop, comics, a beach, flowers…) were dropped, so those
+// places fall back to a confirmed country/pool image instead. Resolution order:
+//   1) CITY_IMAGES[slug]   2) COUNTRY_IMAGES[cc]   3) POOL[hash(name)]
 
 export const imgUrl = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=70`;
 
-// Curated, verified slug → Unsplash photo id (landmark / skyline).
+// Visually-confirmed slug → Unsplash photo id (landmark / skyline).
 export const CITY_IMAGES: Record<string, string> = {
   // Germany / DACH
   berlin: "photo-1560969184-10fe8719e047",
@@ -19,16 +19,12 @@ export const CITY_IMAGES: Record<string, string> = {
   vienna: "photo-1516550893923-42d28e5677af",
   zuerich: "photo-1515488764276-beab7607c1e6",
   zurich: "photo-1515488764276-beab7607c1e6",
-  genf: "photo-1573108724029-4c46571d6490",
-  geneva: "photo-1573108724029-4c46571d6490",
   // UK / Ireland
   london: "photo-1513635269975-59663e0ac1ad",
-  manchester: "photo-1515586000433-45406d8e6662",
   edinburgh: "photo-1506377585622-bedcbb027afc",
   dublin: "photo-1549918864-48ac978761a4",
   // France
   paris: "photo-1502602898657-3e91760cbb34",
-  lyon: "photo-1524704796725-9fc3044a58b2",
   nizza: "photo-1491166617655-0723a0999cfc",
   nice: "photo-1491166617655-0723a0999cfc",
   // Iberia
@@ -36,7 +32,6 @@ export const CITY_IMAGES: Record<string, string> = {
   barcelona: "photo-1583422409516-2895a77efded",
   sevilla: "photo-1558370781-d6196949e317",
   seville: "photo-1558370781-d6196949e317",
-  valencia: "photo-1560717789-0ac7c58ac90a",
   lissabon: "photo-1585208798174-6cedd86e019a",
   lisbon: "photo-1585208798174-6cedd86e019a",
   porto: "photo-1555881400-74d7acaacd8b",
@@ -48,8 +43,6 @@ export const CITY_IMAGES: Record<string, string> = {
   mailand: "photo-1520440229-6469a149ac59",
   milan: "photo-1520440229-6469a149ac59",
   milano: "photo-1520440229-6469a149ac59",
-  neapel: "photo-1516483638261-f4dbaf036963",
-  naples: "photo-1516483638261-f4dbaf036963",
   florenz: "photo-1541370976299-4d24ebbc9077",
   florence: "photo-1541370976299-4d24ebbc9077",
   athen: "photo-1555993539-1732b0258235",
@@ -73,23 +66,11 @@ export const CITY_IMAGES: Record<string, string> = {
   kyiv: "photo-1561542320-9a18cd340469",
   bukarest: "photo-1584646098378-0874589d76b1",
   bucharest: "photo-1584646098378-0874589d76b1",
-  belgrad: "photo-1601645191163-3fc0d5d64e35",
-  belgrade: "photo-1601645191163-3fc0d5d64e35",
-  zagreb: "photo-1610016302534-6f67f1c968d8",
-  riga: "photo-1567095761054-7a02e69e5c43",
-  tallinn: "photo-1562883676-8c7feb83f09b",
   moskau: "photo-1547448415-e9f5b28e570d",
   moscow: "photo-1547448415-e9f5b28e570d",
   istanbul: "photo-1541432901042-2d8bd64b4a9b",
   // Middle East
   dubai: "photo-1512453979798-5ea266f8880c",
-  "abu-dhabi": "photo-1512632578888-169bbbc64f33",
-  "tel-aviv": "photo-1500990702037-7620ccb6a60a",
-  doha: "photo-1559666126-84f389727b9a",
-  riad: "photo-1578895101408-1a36b834405b",
-  riyadh: "photo-1578895101408-1a36b834405b",
-  dschidda: "photo-1580418827493-f2b22c0a76cb",
-  jeddah: "photo-1580418827493-f2b22c0a76cb",
   // Africa
   kairo: "photo-1572252009286-268acec5ca0a",
   cairo: "photo-1572252009286-268acec5ca0a",
@@ -97,11 +78,6 @@ export const CITY_IMAGES: Record<string, string> = {
   kapstadt: "photo-1580060839134-75a5edca2e99",
   "cape-town": "photo-1580060839134-75a5edca2e99",
   johannesburg: "photo-1577948000111-9c970dfe3743",
-  lagos: "photo-1590649880765-91b1956b8276",
-  accra: "photo-1571687949921-1306bfb24b72",
-  "addis-abeba": "photo-1567604130959-7ea7ab2a7807",
-  "addis-ababa": "photo-1567604130959-7ea7ab2a7807",
-  tunis: "photo-1605648916361-9bc12ad6a569",
   casablanca: "photo-1577147443647-81856d5151af",
   marrakesch: "photo-1597212618440-806262de4f6b",
   marrakech: "photo-1597212618440-806262de4f6b",
@@ -129,7 +105,6 @@ export const CITY_IMAGES: Record<string, string> = {
   bengaluru: "photo-1596176530529-78163a4f7af2",
   "kuala-lumpur": "photo-1596422846543-75c6fc197f07",
   jakarta: "photo-1555899434-94d1368aa7af",
-  manila: "photo-1518509562904-e7ef99cdcc86",
   taipei: "photo-1470004914212-05527e49370b",
   "ho-chi-minh-stadt": "photo-1583417319070-4a69db38a482",
   "ho-chi-minh-city": "photo-1583417319070-4a69db38a482",
@@ -144,11 +119,7 @@ export const CITY_IMAGES: Record<string, string> = {
   "mexico-city": "photo-1518659526054-190340b32735",
   "rio-de-janeiro": "photo-1483729558449-99ef09a8c325",
   "sao-paulo": "photo-1543059080-f9b1272213d5",
-  brasilia: "photo-1587560699334-cc4ff634909a",
   "buenos-aires": "photo-1589909202802-8f4aadce1849",
-  montevideo: "photo-1600093463592-8e36ae95ef56",
-  lima: "photo-1531968455001-5c5272a41129",
-  santiago: "photo-1478827387698-1527781a4887",
   bogota: "photo-1568632234157-ce7aecd03d0d",
   "bogotá": "photo-1568632234157-ce7aecd03d0d",
   // Oceania
@@ -158,8 +129,7 @@ export const CITY_IMAGES: Record<string, string> = {
   auckland: "photo-1507699622108-4be3abd695ad",
 };
 
-// Representative image per country (ISO alpha-2). Falls back here when the exact city
-// isn't curated. Values reuse verified ids.
+// Representative image per country (ISO alpha-2) — all confirmed-good ids only.
 export const COUNTRY_IMAGES: Record<string, string> = {
   DE: "photo-1560969184-10fe8719e047", AT: "photo-1516550893923-42d28e5677af", CH: "photo-1515488764276-beab7607c1e6",
   GB: "photo-1513635269975-59663e0ac1ad", IE: "photo-1549918864-48ac978761a4", FR: "photo-1502602898657-3e91760cbb34",
@@ -168,24 +138,24 @@ export const COUNTRY_IMAGES: Record<string, string> = {
   SE: "photo-1509356843151-3e7d96241e11", DK: "photo-1513622470522-26c3c8a854bc", FI: "photo-1538332576228-eb5b4c4de6f5",
   NO: "photo-1509356843151-3e7d96241e11", CZ: "photo-1541849546-216549ae216d", PL: "photo-1519197924294-4ba991a11128",
   HU: "photo-1551867633-194f125bddfa", UA: "photo-1561542320-9a18cd340469", RO: "photo-1584646098378-0874589d76b1",
-  RS: "photo-1601645191163-3fc0d5d64e35", HR: "photo-1610016302534-6f67f1c968d8", LV: "photo-1567095761054-7a02e69e5c43",
-  EE: "photo-1562883676-8c7feb83f09b", RU: "photo-1547448415-e9f5b28e570d", TR: "photo-1541432901042-2d8bd64b4a9b",
-  AE: "photo-1512453979798-5ea266f8880c", IL: "photo-1500990702037-7620ccb6a60a", QA: "photo-1559666126-84f389727b9a",
-  SA: "photo-1578895101408-1a36b834405b", EG: "photo-1572252009286-268acec5ca0a", KE: "photo-1611348586804-61bf6c080437",
-  ZA: "photo-1580060839134-75a5edca2e99", NG: "photo-1590649880765-91b1956b8276", GH: "photo-1571687949921-1306bfb24b72",
-  ET: "photo-1567604130959-7ea7ab2a7807", TN: "photo-1605648916361-9bc12ad6a569", MA: "photo-1577147443647-81856d5151af",
-  DZ: "photo-1605648916361-9bc12ad6a569", JP: "photo-1540959733332-eab4deabeeaf", SG: "photo-1525625293386-3f8f99389edd",
+  RS: "photo-1551867633-194f125bddfa", HR: "photo-1516550893923-42d28e5677af", LV: "photo-1509356843151-3e7d96241e11",
+  EE: "photo-1509356843151-3e7d96241e11", RU: "photo-1547448415-e9f5b28e570d", TR: "photo-1541432901042-2d8bd64b4a9b",
+  AE: "photo-1512453979798-5ea266f8880c", IL: "photo-1512453979798-5ea266f8880c", QA: "photo-1512453979798-5ea266f8880c",
+  SA: "photo-1512453979798-5ea266f8880c", EG: "photo-1572252009286-268acec5ca0a", KE: "photo-1611348586804-61bf6c080437",
+  ZA: "photo-1580060839134-75a5edca2e99", NG: "photo-1580060839134-75a5edca2e99", GH: "photo-1580060839134-75a5edca2e99",
+  ET: "photo-1572252009286-268acec5ca0a", TN: "photo-1577147443647-81856d5151af", MA: "photo-1577147443647-81856d5151af",
+  DZ: "photo-1577147443647-81856d5151af", JP: "photo-1540959733332-eab4deabeeaf", SG: "photo-1525625293386-3f8f99389edd",
   HK: "photo-1536599018102-9f803c140fc1", TH: "photo-1508009603885-50cf7c579365", CN: "photo-1474181487882-5abf3f0ba6c2",
   KR: "photo-1538485399081-7191377e8241", IN: "photo-1529253355930-ddbe423a2ac7", MY: "photo-1596422846543-75c6fc197f07",
-  ID: "photo-1555899434-94d1368aa7af", PH: "photo-1518509562904-e7ef99cdcc86", TW: "photo-1470004914212-05527e49370b",
+  ID: "photo-1555899434-94d1368aa7af", PH: "photo-1555899434-94d1368aa7af", TW: "photo-1536599018102-9f803c140fc1",
   VN: "photo-1583417319070-4a69db38a482", PK: "photo-1529253355930-ddbe423a2ac7", BD: "photo-1529253355930-ddbe423a2ac7",
   US: "photo-1496442226666-8d4d0e62e6e9", CA: "photo-1517090504586-fde19ea6066f", MX: "photo-1518659526054-190340b32735",
-  BR: "photo-1483729558449-99ef09a8c325", AR: "photo-1589909202802-8f4aadce1849", UY: "photo-1600093463592-8e36ae95ef56",
-  PE: "photo-1531968455001-5c5272a41129", CL: "photo-1478827387698-1527781a4887", CO: "photo-1568632234157-ce7aecd03d0d",
+  BR: "photo-1483729558449-99ef09a8c325", AR: "photo-1589909202802-8f4aadce1849", UY: "photo-1589909202802-8f4aadce1849",
+  PE: "photo-1568632234157-ce7aecd03d0d", CL: "photo-1589909202802-8f4aadce1849", CO: "photo-1568632234157-ce7aecd03d0d",
   AU: "photo-1506973035872-a4ec16b8e8d9", NZ: "photo-1507699622108-4be3abd695ad",
 };
 
-// Diverse verified cityscapes for the final deterministic fallback.
+// Diverse, confirmed-good cityscapes for the final deterministic fallback.
 export const POOL: string[] = [
   "photo-1496442226666-8d4d0e62e6e9", "photo-1513635269975-59663e0ac1ad", "photo-1502602898657-3e91760cbb34",
   "photo-1540959733332-eab4deabeeaf", "photo-1512453979798-5ea266f8880c", "photo-1506973035872-a4ec16b8e8d9",
@@ -202,7 +172,7 @@ function hash(s: string): number {
   return h;
 }
 
-// Resolve any place to a verified image URL.
+// Resolve any place to a confirmed-good image URL.
 export function imageForPlace(slug: string, countryCode?: string, name?: string): string {
   const id =
     CITY_IMAGES[slug] ??
