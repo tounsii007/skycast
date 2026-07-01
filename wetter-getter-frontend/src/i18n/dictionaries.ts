@@ -1,0 +1,542 @@
+import type { Locale } from "./config";
+
+export interface Dict {
+  brand: string;
+  nav: {
+    overview: string;
+    forecast14: string;
+    maps: string;
+    radar: string;
+    air: string;
+    pollen: string;
+    severe: string;
+    sunmoon: string;
+    travel: string;
+    widgets: string;
+    settings: string;
+  };
+  common: {
+    search: string;
+    searchPlaceholder: string;
+    premium: string;
+    myLocation: string;
+    feelsLike: string;
+    darkMode: string;
+    language: string;
+    addCity: string;
+    editLocation: string;
+    showMore: string;
+    toMap: string;
+    live: string;
+    now: string;
+    today: string;
+    tomorrow: string;
+    worldwide: string;
+    edit: string;
+    learnMore: string;
+    upgradeCta: string;
+    premiumBlurb: string;
+  };
+  metrics: {
+    wind: string;
+    humidity: string;
+    uv: string;
+    pressure: string;
+    visibility: string;
+    sunrise: string;
+    sunset: string;
+    daylight: string;
+    precip: string;
+    precipToday: string;
+    precipChance: string;
+    moonPhase: string;
+    illuminated: string;
+    dewPoint: string;
+    gusts: string;
+    cloudCover: string;
+    waterTemp: string;
+  };
+  cards: {
+    sunPath: string;
+    severeTitle: string;
+    airQuality: string;
+    radarTitle: string;
+    hourly: string;
+    forecast14Title: string;
+    uvAdvice: string;
+    aqiHistory: string;
+    healthAdvice: string;
+    pollutants: string;
+    mainAllergens: string;
+    pollenForecast: string;
+    conditions: string;
+    recommendation: string;
+    risk: string;
+    tempRange: string;
+  };
+  pages: {
+    forecast14Sub: string;
+    mapsSub: string;
+    radarSub: string;
+    airSub: string;
+    pollenSub: string;
+    severeSub: string;
+    sunmoonSub: string;
+    travelSub: string;
+    widgetsSub: string;
+    settingsSub: string;
+    locationsSub: string;
+  };
+  activities: {
+    hiking: string;
+    cycling: string;
+    running: string;
+    flying: string;
+    fishing: string;
+  };
+  aqiPollutants: { pm25: string; pm10: string; ozone: string; no2: string; so2: string; co: string };
+  settings: {
+    general: string;
+    unit: string;
+    windUnit: string;
+    theme: string;
+    notifications: string;
+    warnings: string;
+    dailyForecast: string;
+    pollenAlerts: string;
+    dataUpdate: string;
+    autoUpdate: string;
+    wifiPreferred: string;
+    about: string;
+    version: string;
+    dark: string;
+    light: string;
+    system: string;
+  };
+  premium: {
+    title: string;
+    subtitle: string;
+    features: string[];
+    monthly: string;
+    yearly: string;
+    save: string;
+    cta: string;
+    already: string;
+    signin: string;
+    perMonth: string;
+    perYear: string;
+  };
+  seo: {
+    homeTitle: string;
+    homeDesc: string;
+  };
+  faq: string;
+}
+
+const de: Dict = {
+  brand: "WetterGetter",
+  nav: {
+    overview: "Übersicht",
+    forecast14: "14-Tage Prognose",
+    maps: "Wetterkarten",
+    radar: "Regenradar",
+    air: "Luftqualität",
+    pollen: "Pollenflug",
+    severe: "Unwetterwarnungen",
+    sunmoon: "Sonnen & Mond",
+    travel: "Reise & Freizeit",
+    widgets: "Widget Builder",
+    settings: "Einstellungen",
+  },
+  common: {
+    search: "Suchen",
+    searchPlaceholder: "Ort, Stadt oder Land suchen…",
+    premium: "Premium",
+    myLocation: "Mein Standort",
+    feelsLike: "Gefühlt wie",
+    darkMode: "Dark Mode",
+    language: "Sprache",
+    addCity: "Stadt hinzufügen",
+    editLocation: "Standort bearbeiten",
+    showMore: "Mehr anzeigen",
+    toMap: "Zur Karte",
+    live: "Live",
+    now: "Jetzt",
+    today: "Heute",
+    tomorrow: "Morgen",
+    worldwide: "Wetter weltweit",
+    edit: "Bearbeiten",
+    learnMore: "Mehr erfahren",
+    upgradeCta: "Premium werden",
+    premiumBlurb: "Mehr Funktionen, keine Werbung und noch präzisere Daten.",
+  },
+  metrics: {
+    wind: "Wind",
+    humidity: "Luftfeuchtigkeit",
+    uv: "UV-Index",
+    pressure: "Luftdruck",
+    visibility: "Sichtweite",
+    sunrise: "Sonnenaufgang",
+    sunset: "Sonnenuntergang",
+    daylight: "Tageslicht",
+    precip: "Niederschlag",
+    precipToday: "Niederschlag heute",
+    precipChance: "Regenwahrscheinlichkeit",
+    moonPhase: "Mondphase",
+    illuminated: "Beleuchtet zu",
+    dewPoint: "Taupunkt",
+    gusts: "Böen",
+    cloudCover: "Bewölkung",
+    waterTemp: "Wassertemperatur",
+  },
+  cards: {
+    sunPath: "Sonnenverlauf",
+    severeTitle: "Unwetterwarnungen",
+    airQuality: "Luftqualität",
+    radarTitle: "Wetterradar",
+    hourly: "Stündliche Prognose",
+    forecast14Title: "14-Tage Prognose",
+    uvAdvice: "Sonnenschutz empfohlen",
+    aqiHistory: "Verlauf (AQI)",
+    healthAdvice: "Gesundheitsempfehlung",
+    pollutants: "Schadstoffe",
+    mainAllergens: "Hauptallergene",
+    pollenForecast: "Pollen Prognose",
+    conditions: "Bedingungen",
+    recommendation: "Empfehlung",
+    risk: "Wetterrisiko",
+    tempRange: "Temperaturbereich",
+  },
+  pages: {
+    forecast14Sub: "Detaillierte Vorhersage für die nächsten 14 Tage",
+    mapsSub: "Interaktive Karten für Temperatur, Niederschlag, Wind und Luftdruck",
+    radarSub: "Live-Niederschlagsradar der letzten 90 Minuten",
+    airSub: "Aktuelle Luftqualität, Schadstoffe und Gesundheitsempfehlungen",
+    pollenSub: "Pollenbelastung und Prognose für Allergiker",
+    severeSub: "Aktuelle amtliche Warnungen vor Unwetter",
+    sunmoonSub: "Sonnen- und Mondzeiten, Mondphasen und Tageslicht",
+    travelSub: "Wetterbewertung für Outdoor-Aktivitäten",
+    widgetsSub: "Erstelle dein persönliches Wetter-Widget",
+    settingsSub: "Einheiten, Sprache, Benachrichtigungen und mehr",
+    locationsSub: "Verwalte deine gespeicherten Orte",
+  },
+  activities: { hiking: "Wandern", cycling: "Radfahren", running: "Laufen", flying: "Fliegen", fishing: "Angeln" },
+  aqiPollutants: { pm25: "PM2.5", pm10: "PM10", ozone: "Ozon (O₃)", no2: "Stickstoffdioxid (NO₂)", so2: "Schwefeldioxid (SO₂)", co: "Kohlenmonoxid (CO)" },
+  settings: {
+    general: "Allgemein",
+    unit: "Einheit",
+    windUnit: "Windgeschwindigkeit",
+    theme: "Thema",
+    notifications: "Benachrichtigungen",
+    warnings: "Wetterwarnungen",
+    dailyForecast: "Tägliche Prognose",
+    pollenAlerts: "Pollenflug Benachrichtigung",
+    dataUpdate: "Daten & Aktualisierung",
+    autoUpdate: "Automatisches Update",
+    wifiPreferred: "WLAN bevorzugen",
+    about: "Info",
+    version: "Version",
+    dark: "Dunkel",
+    light: "Hell",
+    system: "System",
+  },
+  premium: {
+    title: "WetterGetter Premium",
+    subtitle: "Mehr Funktionen, keine Werbung und noch präzisere Daten.",
+    features: [
+      "14-Tage Prognose im Detail",
+      "Unwetterwarnungen in Echtzeit",
+      "Hochauflösende Wetterkarten",
+      "Radarverlauf (90 Min.)",
+      "Werbefrei",
+      "Premium Support",
+    ],
+    monthly: "Monatlich",
+    yearly: "Jährlich",
+    save: "Spare 33%",
+    cta: "Premium werden",
+    already: "Bereits Premium?",
+    signin: "Anmelden",
+    perMonth: "/ Monat",
+    perYear: "/ Jahr",
+  },
+  seo: {
+    homeTitle: "WetterGetter.de – Präzises Wetter, Regenradar & 14-Tage Prognose",
+    homeDesc: "Aktuelles Wetter weltweit mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 14-Tage-Prognose. Präzise Wetterdaten auf WetterGetter.de.",
+  },
+  faq: "Häufige Fragen",
+};
+
+const en: Dict = {
+  brand: "WetterGetter",
+  nav: {
+    overview: "Overview",
+    forecast14: "14-Day Forecast",
+    maps: "Weather Maps",
+    radar: "Rain Radar",
+    air: "Air Quality",
+    pollen: "Pollen",
+    severe: "Severe Alerts",
+    sunmoon: "Sun & Moon",
+    travel: "Travel & Leisure",
+    widgets: "Widget Builder",
+    settings: "Settings",
+  },
+  common: {
+    search: "Search",
+    searchPlaceholder: "Search place, city or country…",
+    premium: "Premium",
+    myLocation: "My Location",
+    feelsLike: "Feels like",
+    darkMode: "Dark Mode",
+    language: "Language",
+    addCity: "Add city",
+    editLocation: "Edit location",
+    showMore: "Show more",
+    toMap: "Open map",
+    live: "Live",
+    now: "Now",
+    today: "Today",
+    tomorrow: "Tomorrow",
+    worldwide: "Weather worldwide",
+    edit: "Edit",
+    learnMore: "Learn more",
+    upgradeCta: "Go Premium",
+    premiumBlurb: "More features, no ads and even more precise data.",
+  },
+  metrics: {
+    wind: "Wind",
+    humidity: "Humidity",
+    uv: "UV Index",
+    pressure: "Pressure",
+    visibility: "Visibility",
+    sunrise: "Sunrise",
+    sunset: "Sunset",
+    daylight: "Daylight",
+    precip: "Precipitation",
+    precipToday: "Precipitation today",
+    precipChance: "Chance of rain",
+    moonPhase: "Moon phase",
+    illuminated: "Illuminated",
+    dewPoint: "Dew point",
+    gusts: "Gusts",
+    cloudCover: "Cloud cover",
+    waterTemp: "Water temp.",
+  },
+  cards: {
+    sunPath: "Sun path",
+    severeTitle: "Severe weather alerts",
+    airQuality: "Air quality",
+    radarTitle: "Weather radar",
+    hourly: "Hourly forecast",
+    forecast14Title: "14-Day forecast",
+    uvAdvice: "Sun protection advised",
+    aqiHistory: "Trend (AQI)",
+    healthAdvice: "Health recommendation",
+    pollutants: "Pollutants",
+    mainAllergens: "Main allergens",
+    pollenForecast: "Pollen forecast",
+    conditions: "Conditions",
+    recommendation: "Recommendation",
+    risk: "Weather risk",
+    tempRange: "Temperature range",
+  },
+  pages: {
+    forecast14Sub: "Detailed forecast for the next 14 days",
+    mapsSub: "Interactive maps for temperature, precipitation, wind and pressure",
+    radarSub: "Live precipitation radar of the last 90 minutes",
+    airSub: "Current air quality, pollutants and health advice",
+    pollenSub: "Pollen load and forecast for allergy sufferers",
+    severeSub: "Current official severe-weather warnings",
+    sunmoonSub: "Sun and moon times, moon phases and daylight",
+    travelSub: "Weather rating for outdoor activities",
+    widgetsSub: "Build your personal weather widget",
+    settingsSub: "Units, language, notifications and more",
+    locationsSub: "Manage your saved locations",
+  },
+  activities: { hiking: "Hiking", cycling: "Cycling", running: "Running", flying: "Flying", fishing: "Fishing" },
+  aqiPollutants: { pm25: "PM2.5", pm10: "PM10", ozone: "Ozone (O₃)", no2: "Nitrogen dioxide (NO₂)", so2: "Sulphur dioxide (SO₂)", co: "Carbon monoxide (CO)" },
+  settings: {
+    general: "General",
+    unit: "Unit",
+    windUnit: "Wind speed",
+    theme: "Theme",
+    notifications: "Notifications",
+    warnings: "Weather alerts",
+    dailyForecast: "Daily forecast",
+    pollenAlerts: "Pollen notification",
+    dataUpdate: "Data & updates",
+    autoUpdate: "Automatic update",
+    wifiPreferred: "Prefer Wi-Fi",
+    about: "About",
+    version: "Version",
+    dark: "Dark",
+    light: "Light",
+    system: "System",
+  },
+  premium: {
+    title: "WetterGetter Premium",
+    subtitle: "More features, no ads and even more precise data.",
+    features: [
+      "Detailed 14-day forecast",
+      "Real-time severe weather alerts",
+      "High-resolution weather maps",
+      "Radar history (90 min)",
+      "Ad-free",
+      "Premium support",
+    ],
+    monthly: "Monthly",
+    yearly: "Yearly",
+    save: "Save 33%",
+    cta: "Go Premium",
+    already: "Already Premium?",
+    signin: "Sign in",
+    perMonth: "/ month",
+    perYear: "/ year",
+  },
+  seo: {
+    homeTitle: "WetterGetter.de – Accurate weather, rain radar & 14-day forecast",
+    homeDesc: "Current weather worldwide with temperature, rain radar, air quality, UV index, wind and 14-day forecast. Precise weather data on WetterGetter.de.",
+  },
+  faq: "Frequently asked questions",
+};
+
+const fr: Dict = {
+  brand: "WetterGetter",
+  nav: {
+    overview: "Aperçu",
+    forecast14: "Prévisions 14 jours",
+    maps: "Cartes météo",
+    radar: "Radar de pluie",
+    air: "Qualité de l’air",
+    pollen: "Pollens",
+    severe: "Alertes météo",
+    sunmoon: "Soleil & Lune",
+    travel: "Voyage & Loisirs",
+    widgets: "Créateur de widget",
+    settings: "Paramètres",
+  },
+  common: {
+    search: "Rechercher",
+    searchPlaceholder: "Rechercher un lieu, une ville ou un pays…",
+    premium: "Premium",
+    myLocation: "Ma position",
+    feelsLike: "Ressenti",
+    darkMode: "Mode sombre",
+    language: "Langue",
+    addCity: "Ajouter une ville",
+    editLocation: "Modifier la position",
+    showMore: "Voir plus",
+    toMap: "Ouvrir la carte",
+    live: "En direct",
+    now: "Maint.",
+    today: "Aujourd’hui",
+    tomorrow: "Demain",
+    worldwide: "Météo dans le monde",
+    edit: "Modifier",
+    learnMore: "En savoir plus",
+    upgradeCta: "Passer à Premium",
+    premiumBlurb: "Plus de fonctions, sans publicité et des données encore plus précises.",
+  },
+  metrics: {
+    wind: "Vent",
+    humidity: "Humidité",
+    uv: "Indice UV",
+    pressure: "Pression",
+    visibility: "Visibilité",
+    sunrise: "Lever du soleil",
+    sunset: "Coucher du soleil",
+    daylight: "Ensoleillement",
+    precip: "Précipitations",
+    precipToday: "Précipitations aujourd’hui",
+    precipChance: "Probabilité de pluie",
+    moonPhase: "Phase lunaire",
+    illuminated: "Éclairée à",
+    dewPoint: "Point de rosée",
+    gusts: "Rafales",
+    cloudCover: "Nébulosité",
+    waterTemp: "Temp. de l’eau",
+  },
+  cards: {
+    sunPath: "Course du soleil",
+    severeTitle: "Alertes météo",
+    airQuality: "Qualité de l’air",
+    radarTitle: "Radar météo",
+    hourly: "Prévisions horaires",
+    forecast14Title: "Prévisions 14 jours",
+    uvAdvice: "Protection solaire conseillée",
+    aqiHistory: "Évolution (IQA)",
+    healthAdvice: "Conseil santé",
+    pollutants: "Polluants",
+    mainAllergens: "Principaux allergènes",
+    pollenForecast: "Prévisions pollens",
+    conditions: "Conditions",
+    recommendation: "Recommandation",
+    risk: "Risque météo",
+    tempRange: "Plage de température",
+  },
+  pages: {
+    forecast14Sub: "Prévisions détaillées pour les 14 prochains jours",
+    mapsSub: "Cartes interactives : température, précipitations, vent et pression",
+    radarSub: "Radar de précipitations en direct des 90 dernières minutes",
+    airSub: "Qualité de l’air, polluants et conseils santé",
+    pollenSub: "Charge pollinique et prévisions pour les allergiques",
+    severeSub: "Alertes météo officielles en cours",
+    sunmoonSub: "Heures du soleil et de la lune, phases lunaires et ensoleillement",
+    travelSub: "Évaluation météo pour les activités de plein air",
+    widgetsSub: "Créez votre widget météo personnel",
+    settingsSub: "Unités, langue, notifications et plus",
+    locationsSub: "Gérez vos lieux enregistrés",
+  },
+  activities: { hiking: "Randonnée", cycling: "Vélo", running: "Course", flying: "Aviation", fishing: "Pêche" },
+  aqiPollutants: { pm25: "PM2.5", pm10: "PM10", ozone: "Ozone (O₃)", no2: "Dioxyde d’azote (NO₂)", so2: "Dioxyde de soufre (SO₂)", co: "Monoxyde de carbone (CO)" },
+  settings: {
+    general: "Général",
+    unit: "Unité",
+    windUnit: "Vitesse du vent",
+    theme: "Thème",
+    notifications: "Notifications",
+    warnings: "Alertes météo",
+    dailyForecast: "Prévision quotidienne",
+    pollenAlerts: "Notification pollens",
+    dataUpdate: "Données & mises à jour",
+    autoUpdate: "Mise à jour automatique",
+    wifiPreferred: "Préférer le Wi-Fi",
+    about: "À propos",
+    version: "Version",
+    dark: "Sombre",
+    light: "Clair",
+    system: "Système",
+  },
+  premium: {
+    title: "WetterGetter Premium",
+    subtitle: "Plus de fonctions, sans publicité et des données encore plus précises.",
+    features: [
+      "Prévisions 14 jours détaillées",
+      "Alertes météo en temps réel",
+      "Cartes météo haute résolution",
+      "Historique radar (90 min)",
+      "Sans publicité",
+      "Support Premium",
+    ],
+    monthly: "Mensuel",
+    yearly: "Annuel",
+    save: "Économisez 33%",
+    cta: "Passer à Premium",
+    already: "Déjà Premium ?",
+    signin: "Se connecter",
+    perMonth: "/ mois",
+    perYear: "/ an",
+  },
+  seo: {
+    homeTitle: "WetterGetter.de – Météo précise, radar de pluie & prévisions 14 jours",
+    homeDesc: "Météo actuelle dans le monde entier : température, radar de pluie, qualité de l’air, indice UV, vent et prévisions 14 jours. Données précises sur WetterGetter.de.",
+  },
+  faq: "Questions fréquentes",
+};
+
+const DICTS: Record<Locale, Dict> = { de, en, fr };
+
+export function getDict(locale: Locale): Dict {
+  return DICTS[locale] ?? DICTS.de;
+}

@@ -1,0 +1,44 @@
+import Link from "next/link";
+import { Bell, Star, Crown } from "lucide-react";
+import { SearchBox } from "./SearchBox";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { SECTIONS } from "./nav";
+import type { Locale } from "@/i18n/config";
+import type { Dict } from "@/i18n/dictionaries";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
+
+export function Topbar({ locale, dict }: { locale: Locale; dict: Dict }) {
+  return (
+    <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-white/[0.06] bg-base-900/70 px-4 py-3 backdrop-blur-xl sm:px-6">
+      {/* Mobile brand */}
+      <Link href={`/${locale}`} className="flex items-center gap-2 lg:hidden">
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-grad">
+          <WeatherIcon code={0} isDay className="h-4 w-4 text-white" animate={false} />
+        </span>
+        <span className="text-sm font-bold text-ink">{dict.brand}<span className="text-cyan">.de</span></span>
+      </Link>
+
+      <div className="hidden max-w-xl flex-1 sm:block">
+        <SearchBox locale={locale} placeholder={dict.common.searchPlaceholder} />
+      </div>
+
+      <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        <button className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-ink" aria-label="Notifications">
+          <Bell className="h-4 w-4" />
+        </button>
+        <Link href={`/${locale}/${SECTIONS.locations}`} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-sun" aria-label="Favorites">
+          <Star className="h-4 w-4" />
+        </Link>
+        <Link
+          href={`/${locale}/${SECTIONS.premium}`}
+          className="hidden items-center gap-1.5 rounded-full bg-sun-grad px-3.5 py-2 text-xs font-bold text-base-900 shadow-glow-sun transition hover:brightness-105 sm:flex"
+        >
+          <Crown className="h-4 w-4" /> {dict.common.premium}
+        </Link>
+        <div className="lg:hidden">
+          <LanguageSwitch locale={locale} compact />
+        </div>
+      </div>
+    </header>
+  );
+}

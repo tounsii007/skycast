@@ -1,0 +1,110 @@
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import type { CityRef } from "@/lib/types";
+import type { Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
+import { getForecast, getAir, getAlerts } from "@/lib/api";
+import { codeToLabel } from "@/lib/weather";
+import { HeroCard } from "@/components/weather/HeroCard";
+import { HourlyStrip } from "@/components/weather/HourlyStrip";
+import { DailyList } from "@/components/weather/DailyList";
+import { Card, CardTitle } from "@/components/ui/Card";
+import { SunPathCard, SevereCard, AqiCard, MoonCard, PrecipCard, UvCard } from "@/components/dashboard/cards";
+import { SECTIONS } from "@/components/shell/nav";
+
+// H1 phrasing per the brief: "Wetter Berlin heute" / "Weather in Berlin today".
+export function cityH1(city: string, locale: Locale): string {
+  return locale === "en" ? `Weather in ${city} today` : locale === "fr" ? `Météo à ${city} aujourd’hui` : `Wetter ${city} heute`;
+}
+
+export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin: number, cond: string): { q: string; a: string }[] {
+  if (locale === "en") return [
+    { q: `What is the weather like in ${city.name} today?`, a: `Today in ${city.name} it is ${cond.toLowerCase()} with highs around ${Math.round(tempMax)}°C and lows near ${Math.round(tempMin)}°C.` },
+    { q: `Will it rain in ${city.name} today?`, a: `Check the hourly forecast above for the precipitation probability throughout the day in ${city.name}.` },
+    { q: `How accurate is the ${city.name} forecast?`, a: `Our forecast blends multiple weather models (Open-Meteo and, where available, MET Norway) for a reliable consensus.` },
+  ];
+  if (locale === "fr") return [
+    { q: `Quel temps fait-il à ${city.name} aujourd’hui ?`, a: `Aujourd’hui à ${city.name}, le temps est ${cond.toLowerCase()} avec des maximales d’environ ${Math.round(tempMax)}°C et des minimales proches de ${Math.round(tempMin)}°C.` },
+    { q: `Va-t-il pleuvoir à ${city.name} aujourd’hui ?`, a: `Consultez les prévisions horaires ci-dessus pour la probabilité de précipitations tout au long de la journée à ${city.name}.` },
+    { q: `Quelle est la fiabilité des prévisions pour ${city.name} ?`, a: `Nos prévisions combinent plusieurs modèles météo (Open-Meteo et, si disponible, MET Norway) pour un consensus fiable.` },
+  ];
+  return [
+    { q: `Wie ist das Wetter in ${city.name} heute?`, a: `Heute ist es in ${city.name} ${cond.toLowerCase()} mit Höchstwerten um ${Math.round(tempMax)}°C und Tiefstwerten nahe ${Math.round(tempMin)}°C.` },
+    { q: `Regnet es heute in ${city.name}?`, a: `Die stündliche Vorhersage oben zeigt die Regenwahrscheinlichkeit im Tagesverlauf für ${city.name}.` },
+    { q: `Wie genau ist die Wettervorhersage für ${city.name}?`, a: `Unsere Vorhersage kombiniert mehrere Wettermodelle (Open-Meteo und, wo verfügbar, MET Norway) zu einem verlässlichen Konsens.` },
+  ];
+}
+
+export async function CityWeather({ city, locale }: { city: CityRef; locale: Locale }) {
+  const dict = getDict(locale);
+  const forecast = await getForecast(city.lat, city.lon);
+  const [air, alerts] = await Promise.all([
+    getAir(city.lat, city.lon),
+    getAlerts(city.lat, city.lon, forecast),
+  ]);
+  const cond = codeToLabel(forecast.current.weatherCode, locale, forecast.current.isDay);
+  const day = forecast.daily[0];
+  const faq = cityFaq(city, locale, day.tempMax, day.tempMin, cond);
+
+  return (
+    <div className="mx-auto max-w-[1400px]">
+      {/* Breadcrumb + H1 */}
+      <nav className="mb-2 flex items-center gap-1.5 text-xs text-ink-muted">
+        <Link href={`/${locale}`} className="hover:text-ink">{dict.nav.overview}</Link>
+        <ChevronRight className="h-3 w-3" />
+        <span className="text-ink">{city.name}</span>
+      </nav>
+      <h1 className="mb-4 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{cityH1(city.name, locale)}</h1>
+
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
+        <div className="flex min-w-0 flex-col gap-4">
+          <HeroCard city={city} forecast={forecast} dict={dict} locale={locale} />
+          <Card className="card-pad"><CardTitle className="mb-3">{dict.cards.hourly}</CardTitle><HourlyStrip hours={forecast.hourly} dict={dict} locale={locale} count={24} /></Card>
+          <Card className="card-pad">
+            <CardTitle className="mb-1" right={<Link href={`/${locale}/${SECTIONS.forecast14}`} className="flex items-center gap-1 text-sm text-cyan hover:underline">{dict.common.showMore}<ChevronRight className="h-4 w-4" /></Link>}>{dict.cards.forecast14Title}</CardTitle>
+            <DailyList days={forecast.daily} dict={dict} locale={locale} detailed />
+          </Card>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <MoonCard dict={dict} locale={locale} />
+            <PrecipCard forecast={forecast} dict={dict} />
+            <UvCard forecast={forecast} dict={dict} locale={locale} />
+          </div>
+
+          {/* FAQ */}
+          <Card className="card-pad">
+            <CardTitle className="mb-3">{dict.faq}</CardTitle>
+            <div className="divide-y divide-white/[0.06]">
+              {faq.map((f) => (
+                <details key={f.q} className="group py-3">
+                  <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-ink">
+                    {f.q}
+                    <ChevronRight className="h-4 w-4 text-ink-muted transition group-open:rotate-90" />
+                  </summary>
+                  <p className="mt-2 text-sm text-ink-muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </Card>
+        </div>
+
+        <aside className="flex flex-col gap-4">
+          <SunPathCard forecast={forecast} dict={dict} />
+          <SevereCard alerts={alerts} dict={dict} locale={locale} />
+          <AqiCard air={air} cityName={`${city.name}, ${city.countryCode}`} dict={dict} locale={locale} />
+        </aside>
+      </div>
+
+      {/* JSON-LD */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }),
+        }}
+      />
+    </div>
+  );
+}

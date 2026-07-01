@@ -1,0 +1,119 @@
+// Types mirror the weathervio Spring Boot DTOs (com.weathervio.api.dto.*) so the
+// frontend consumes an identical contract whether data comes from the live backend
+// (BACKEND_URL) or the Open-Meteo fallback that reshapes upstream into these shapes.
+
+export type WeatherKind =
+  | "clear"
+  | "cloudy"
+  | "rain"
+  | "storm"
+  | "snow"
+  | "fog";
+
+export interface CurrentWeather {
+  time: string;
+  temperature: number;
+  apparentTemperature: number;
+  weatherCode: number;
+  isDay: boolean;
+  windSpeed: number;
+  windDirection: number;
+  windGusts: number;
+  humidity: number;
+  pressure: number;
+  precipitation: number;
+  cloudCover: number;
+  uvIndex: number;
+  visibility: number;
+  dewPoint: number;
+}
+
+export interface HourForecast {
+  time: string;
+  temperature: number;
+  weatherCode: number;
+  precipitationProbability: number;
+  isDay: boolean;
+  windSpeed: number;
+  uvIndex: number;
+}
+
+export interface DayForecast {
+  date: string;
+  weatherCode: number;
+  tempMax: number;
+  tempMin: number;
+  precipitationProbability: number;
+  precipitationSum: number;
+  sunrise: string;
+  sunset: string;
+  uvIndexMax: number;
+  windSpeedMax: number;
+  daylightHours: number;
+}
+
+export interface ModelComparison {
+  openMeteoTemp: number | null;
+  metNoTemp: number | null;
+  consensusTemp: number | null;
+  deltaC: number | null;
+  agreement: "tight" | "moderate" | "diverging" | "single-source";
+}
+
+export interface ForecastResponse {
+  latitude: number;
+  longitude: number;
+  timezone: string;
+  current: CurrentWeather;
+  hourly: HourForecast[];
+  daily: DayForecast[];
+  modelComparison: ModelComparison;
+  sources: string[];
+}
+
+export interface AirQuality {
+  aqi: number;
+  category: string;
+  pm25: number;
+  pm10: number;
+  ozone: number;
+  no2: number;
+  so2: number;
+  co: number;
+  dust: number;
+  pollen: Record<string, number>;
+  aqiForecast: number[];
+}
+
+export interface WeatherAlert {
+  id: string;
+  severity: "advisory" | "watch" | "warning";
+  icon: string;
+  title: string;
+  detail: string;
+}
+
+export interface GeoPlace {
+  id: number;
+  name: string;
+  latitude: number;
+  longitude: number;
+  country: string;
+  countryCode: string;
+  admin1: string;
+  timezone: string;
+  population: number | null;
+  featureCode: string;
+}
+
+export interface CityRef {
+  slug: string;
+  name: string;
+  country: string;
+  countryCode: string;
+  countrySlug: string;
+  lat: number;
+  lon: number;
+  image: string;
+  population?: number;
+}

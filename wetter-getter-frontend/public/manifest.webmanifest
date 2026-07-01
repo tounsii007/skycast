@@ -1,0 +1,12 @@
+{
+  "name": "WetterGetter.de",
+  "short_name": "WetterGetter",
+  "description": "Premium weather dashboard — forecast, rain radar, air quality & 14-day outlook.",
+  "start_url": "/de",
+  "display": "standalone",
+  "background_color": "#020817",
+  "theme_color": "#020817",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

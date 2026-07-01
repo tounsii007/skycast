@@ -1,0 +1,44 @@
+import { NextRequest, NextResponse } from "next/server";
+import { searchPlaces, flagEmoji } from "@/lib/db";
+import { CITIES } from "@/lib/cities";
+import { slugify } from "@/lib/utils";
+
+// Autocomplete: query the Postgres places store (5M rows). Falls back to the curated
+// flagship city list when the DB is unavailable so search always returns something.
+export async function GET(req: NextRequest) {
+  const q = (req.nextUrl.searchParams.get("q") ?? "").trim();
+  if (q.length < 2) return NextResponse.json({ results: [] });
+
+  let places = await searchPlaces(q, 8);
+
+  let results = places.map((p) => ({
+    id: p.id,
+    name: p.name,
+    country: p.country,
+    countryCode: p.countryCode,
+    flag: flagEmoji(p.countryCode),
+    lat: p.latitude,
+    lon: p.longitude,
+    slug: slugify(p.name),
+    population: p.population,
+  }));
+
+  if (results.length === 0) {
+    const ql = q.toLowerCase();
+    results = CITIES.filter((c) => c.name.toLowerCase().includes(ql) || c.country.toLowerCase().includes(ql))
+      .slice(0, 8)
+      .map((c) => ({
+        id: 0,
+        name: c.name,
+        country: c.country,
+        countryCode: c.countryCode,
+        flag: flagEmoji(c.countryCode),
+        lat: c.lat,
+        lon: c.lon,
+        slug: c.slug,
+        population: c.population ?? null,
+      }));
+  }
+
+  return NextResponse.json({ results });
+}

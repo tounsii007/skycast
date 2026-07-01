@@ -1,0 +1,92 @@
+import Link from "next/link";
+import { Plus, ChevronRight } from "lucide-react";
+import { isLocale, type Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
+import { notFound } from "next/navigation";
+import { loadDashboard } from "@/lib/bundle";
+import { SECTIONS } from "@/components/shell/nav";
+import { HeroCard } from "@/components/weather/HeroCard";
+import { CityCard } from "@/components/weather/CityCard";
+import { HourlyStrip } from "@/components/weather/HourlyStrip";
+import { DailyList } from "@/components/weather/DailyList";
+import { Card, CardTitle } from "@/components/ui/Card";
+import { SunPathCard, SevereCard, AqiCard, RadarCard, MoonCard, PrecipCard, UvCard } from "@/components/dashboard/cards";
+
+export const revalidate = 900;
+
+export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const locale = raw as Locale;
+  const dict = getDict(locale);
+  const { city, forecast, air, alerts, grid } = await loadDashboard();
+
+  return (
+    <div className="mx-auto max-w-[1400px]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
+        {/* Main column */}
+        <div className="flex min-w-0 flex-col gap-4">
+          <HeroCard city={city} forecast={forecast} dict={dict} locale={locale} badge={dict.common.myLocation} />
+
+          {/* Weather worldwide */}
+          <section>
+            <div className="mb-2.5 flex items-center justify-between">
+              <h2 className="text-base font-semibold text-ink">{dict.common.worldwide}</h2>
+              <Link href={`/${locale}/${SECTIONS.locations}`} className="flex items-center gap-1 text-sm text-cyan hover:underline">
+                {dict.common.edit} <ChevronRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {grid.map(({ city: c, forecast: f }) => (
+                <div key={c.slug} className="h-[228px]">
+                  <CityCard city={c} forecast={f} dict={dict} locale={locale} />
+                </div>
+              ))}
+            </div>
+            <Link
+              href={`/${locale}/${SECTIONS.locations}`}
+              className="glass glass-hover mt-3 flex items-center justify-center gap-2 rounded-2xl py-3 text-sm font-medium text-ink-muted hover:text-ink"
+            >
+              <Plus className="h-4 w-4" /> {dict.common.addCity}
+            </Link>
+          </section>
+
+          {/* Hourly */}
+          <Card className="card-pad">
+            <CardTitle className="mb-3">
+              {dict.cards.hourly} <span className="font-normal text-ink-muted">· {city.name}</span>
+            </CardTitle>
+            <HourlyStrip hours={forecast.hourly} dict={dict} locale={locale} count={12} />
+          </Card>
+
+          {/* 14-day compact */}
+          <Card className="card-pad">
+            <CardTitle className="mb-1" right={
+              <Link href={`/${locale}/${SECTIONS.forecast14}`} className="flex items-center gap-1 text-sm text-cyan hover:underline">
+                {dict.common.showMore} <ChevronRight className="h-4 w-4" />
+              </Link>
+            }>
+              {dict.cards.forecast14Title}
+            </CardTitle>
+            <DailyList days={forecast.daily.slice(0, 7)} dict={dict} locale={locale} />
+          </Card>
+
+          {/* Bottom small cards */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <MoonCard dict={dict} locale={locale} />
+            <PrecipCard forecast={forecast} dict={dict} />
+            <UvCard forecast={forecast} dict={dict} locale={locale} />
+          </div>
+        </div>
+
+        {/* Right rail */}
+        <aside className="flex flex-col gap-4">
+          <SunPathCard forecast={forecast} dict={dict} />
+          <SevereCard alerts={alerts} dict={dict} locale={locale} />
+          <AqiCard air={air} cityName={`${city.name}, ${city.countryCode}`} dict={dict} locale={locale} />
+          <RadarCard dict={dict} locale={locale} />
+        </aside>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,96 @@
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import "../globals.css";
+import { inter } from "../fonts";
+import { LOCALES, LOCALE_META, isLocale, type Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
+import { SettingsProvider } from "@/components/providers/Settings";
+import { Sidebar } from "@/components/shell/Sidebar";
+import { Topbar } from "@/components/shell/Topbar";
+import { MobileNav } from "@/components/shell/MobileNav";
+import { SearchBox } from "@/components/shell/SearchBox";
+import { getForecast } from "@/lib/api";
+import { DEFAULT_CITY } from "@/lib/cities";
+import { codeToLabel, fmtTemp } from "@/lib/weather";
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+export const viewport: Viewport = {
+  themeColor: "#020817",
+  width: "device-width",
+  initialScale: 1,
+};
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://wettergetter.de";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const l: Locale = isLocale(locale) ? locale : "de";
+  const dict = getDict(l);
+  return {
+    metadataBase: new URL(SITE),
+    title: { default: dict.seo.homeTitle, template: `%s | ${dict.brand}.de` },
+    description: dict.seo.homeDesc,
+    applicationName: `${dict.brand}.de`,
+    manifest: "/manifest.webmanifest",
+    icons: { icon: "/icon.svg", apple: "/icon.svg" },
+    openGraph: {
+      type: "website", siteName: `${dict.brand}.de`, locale: LOCALE_META[l].ogLocale,
+      title: dict.seo.homeTitle, description: dict.seo.homeDesc, url: `${SITE}/${l}`,
+    },
+    twitter: { card: "summary_large_image", title: dict.seo.homeTitle, description: dict.seo.homeDesc },
+    alternates: {
+      canonical: `${SITE}/${l}`,
+      languages: Object.fromEntries(LOCALES.map((x) => [LOCALE_META[x].htmlLang, `${SITE}/${x}`])),
+    },
+  };
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const dict = getDict(locale);
+
+  // Populate the sidebar "My location" mini-card (default city, cached).
+  let loc: { name: string; country: string; temp: string; code: number; isDay: boolean; condition: string } | undefined;
+  try {
+    const f = await getForecast(DEFAULT_CITY.lat, DEFAULT_CITY.lon);
+    loc = {
+      name: DEFAULT_CITY.name,
+      country: DEFAULT_CITY.country,
+      temp: fmtTemp(f.current.temperature),
+      code: f.current.weatherCode,
+      isDay: f.current.isDay,
+      condition: codeToLabel(f.current.weatherCode, locale, f.current.isDay),
+    };
+  } catch { /* sidebar renders without it */ }
+
+  return (
+    <html lang={LOCALE_META[locale].htmlLang} data-theme="dark" suppressHydrationWarning className={inter.variable}>
+      <body className="font-sans antialiased">
+        <SettingsProvider>
+          <div className="flex min-h-screen">
+            <Sidebar locale={locale} dict={dict} location={loc} />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <Topbar locale={locale} dict={dict} />
+              {/* Mobile search */}
+              <div className="border-b border-white/[0.06] px-4 py-2.5 sm:hidden">
+                <SearchBox locale={locale} placeholder={dict.common.searchPlaceholder} compact />
+              </div>
+              <main className="flex-1 px-4 pb-24 pt-4 sm:px-6 lg:pb-8">{children}</main>
+              <MobileNav locale={locale} dict={dict} />
+            </div>
+          </div>
+        </SettingsProvider>
+      </body>
+    </html>
+  );
+}

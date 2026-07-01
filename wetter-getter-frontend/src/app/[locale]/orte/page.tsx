@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { isLocale, type Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { LocationsView } from "@/components/pages/LocationsView";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const dict = getDict(isLocale(locale) ? locale : "de");
+  return { title: dict.common.editLocation, description: dict.pages.locationsSub };
+}
+
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const dict = getDict(locale as Locale);
+  const title = locale === "en" ? "Manage locations" : locale === "fr" ? "Gérer les lieux" : "Orte verwalten";
+  return (
+    <div>
+      <div className="mx-auto max-w-2xl">
+        <PageHeader title={title} subtitle={dict.pages.locationsSub} />
+      </div>
+      <LocationsView dict={dict} locale={locale as Locale} />
+    </div>
+  );
+}

@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-900: #020817;
+  --bg-800: #07111f;
+  --bg-700: #0b1628;
+  --card: rgba(15, 30, 50, 0.72);
+  --card-solid: #0f1e32;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 82% -8%, rgba(37, 99, 235, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 8% 4%, rgba(56, 189, 248, 0.10), transparent 55%),
+    linear-gradient(180deg, #07111f 0%, #020817 55%, #020817 100%);
+  background-attachment: fixed;
+  color: #f8fafc;
+  min-height: 100vh;
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+}
+
+/* Light theme */
+html[data-theme="light"] body {
+  background:
+    radial-gradient(1000px 500px at 82% -8%, rgba(37, 99, 235, 0.14), transparent 60%),
+    linear-gradient(180deg, #eef3fb 0%, #e2eaf6 100%);
+  color: #0f172a;
+}
+
+@layer components {
+  .glass {
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 8px 32px rgba(2, 8, 23, 0.45);
+  }
+  html[data-theme="light"] .glass {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+  }
+  .glass-hover {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .glass-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 18px 48px rgba(37, 99, 235, 0.20);
+  }
+  .card-pad {
+    @apply p-4 sm:p-5;
+  }
+  .heading {
+    @apply text-sm font-semibold tracking-tight text-ink;
+  }
+  .muted {
+    @apply text-ink-muted;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); background-clip: content-box; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Weather-condition ambient overlays (attach to a relatively-positioned parent) */
+.wx-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.wx-rain span,
+.wx-snow span {
+  position: absolute;
+  top: -10%;
+  border-radius: 999px;
+}
+.wx-rain span {
+  width: 1.5px;
+  height: 22px;
+  background: linear-gradient(180deg, transparent, rgba(186, 230, 253, 0.75));
+  animation: rain-fall 0.9s linear infinite;
+}
+.wx-snow span {
+  width: 5px;
+  height: 5px;
+  background: rgba(241, 245, 249, 0.9);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  animation: snow-fall 5s linear infinite;
+}
+.wx-lightning {
+  position: absolute; inset: 0;
+  background: radial-gradient(600px 300px at 60% 20%, rgba(196, 181, 253, 0.55), transparent 60%);
+  mix-blend-mode: screen;
+  animation: lightning 6s linear infinite;
+}
+.wx-fog {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(148, 163, 184, 0.10), rgba(148, 163, 184, 0.28));
+  backdrop-filter: blur(2px);
+}
+
+/* Gradient text */
+.text-grad-sun {
+  background: linear-gradient(135deg, #facc15, #f97316);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, rgba(148,163,184,0.08) 25%, rgba(148,163,184,0.18) 37%, rgba(148,163,184,0.08) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}

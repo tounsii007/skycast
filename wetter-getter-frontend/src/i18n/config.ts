@@ -1,0 +1,23 @@
+export const LOCALES = ["de", "en", "fr"] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = "de";
+
+export function isLocale(x: string): x is Locale {
+  return (LOCALES as readonly string[]).includes(x);
+}
+
+// Per-locale URL vocabulary for SEO-friendly city routes:
+//   /de/wetter/deutschland/berlin
+//   /en/weather/germany/berlin
+//   /fr/meteo/allemagne/berlin
+export const ROUTE: Record<Locale, { weather: string }> = {
+  de: { weather: "wetter" },
+  en: { weather: "weather" },
+  fr: { weather: "meteo" },
+};
+
+export const LOCALE_META: Record<Locale, { label: string; flag: string; htmlLang: string; ogLocale: string }> = {
+  de: { label: "Deutsch", flag: "🇩🇪", htmlLang: "de", ogLocale: "de_DE" },
+  en: { label: "English", flag: "🇬🇧", htmlLang: "en", ogLocale: "en_GB" },
+  fr: { label: "Français", flag: "🇫🇷", htmlLang: "fr", ogLocale: "fr_FR" },
+};

@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import { findCityByCountry, findCity } from "./cities";
+import { resolvePlaceBySlug } from "./db";
+import { slugify } from "./utils";
+import { LOCALES, LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
+import type { CityRef } from "./types";
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://wettergetter.de";
+
+// Resolve a city URL to a CityRef: curated flagship first (has landmark imagery),
+// then the Postgres places store (5M rows), then a ?lat/lon fallback.
+export async function resolveCity(
+  countrySlug: string,
+  citySlug: string,
+  sp?: Record<string, string | string[] | undefined>
+): Promise<CityRef | null> {
+  const flagship = findCityByCountry(countrySlug, citySlug) ?? findCity(citySlug);
+  if (flagship) return flagship;
+
+  const place = await resolvePlaceBySlug(countrySlug, citySlug);
+  if (place) {
+    return {
+      slug: citySlug, name: place.name, country: place.country, countryCode: place.countryCode,
+      countrySlug, lat: place.latitude, lon: place.longitude, population: place.population ?? undefined,
+      image: `https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1200&q=70`,
+    };
+  }
+
+  const lat = sp && typeof sp.lat === "string" ? Number(sp.lat) : undefined;
+  const lon = sp && typeof sp.lon === "string" ? Number(sp.lon) : undefined;
+  if (lat != null && lon != null && !Number.isNaN(lat) && !Number.isNaN(lon)) {
+    const name = citySlug.split("-").map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(" ");
+    return {
+      slug: citySlug, name, country: countrySlug, countryCode: "", countrySlug, lat, lon,
+      image: `https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1200&q=70`,
+    };
+  }
+  return null;
+}
+
+export function buildCityMetadata(city: CityRef, locale: Locale): Metadata {
+  const dict = getDict(locale);
+  const brand = `${dict.brand}.de`;
+  const title = locale === "en"
+    ? `Weather ${city.name} today – 14-day forecast | ${brand}`
+    : locale === "fr"
+    ? `Météo ${city.name} aujourd’hui – prévisions 14 jours | ${brand}`
+    : `Wetter ${city.name} heute – 14 Tage Wettervorhersage | ${brand}`;
+  const description = locale === "en"
+    ? `Current weather in ${city.name} with temperature, rain radar, air quality, UV index, wind and 14-day forecast. Precise weather data on ${brand}.`
+    : locale === "fr"
+    ? `Météo actuelle à ${city.name} : température, radar de pluie, qualité de l’air, indice UV, vent et prévisions 14 jours. Données précises sur ${brand}.`
+    : `Aktuelles Wetter in ${city.name} mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 14-Tage-Prognose. Präzise Wetterdaten auf ${brand}.`;
+
+  // hreflang alternates: same city path with each locale's weather-word.
+  const cs = city.countrySlug || slugify(city.country);
+  const languages = Object.fromEntries(
+    LOCALES.map((l) => [LOCALE_META[l].htmlLang, `${SITE}/${l}/${ROUTE[l].weather}/${cs}/${city.slug}`])
+  );
+  const canonical = `${SITE}/${locale}/${ROUTE[locale].weather}/${cs}/${city.slug}`;
+
+  return {
+    title, description,
+    alternates: { canonical, languages },
+    openGraph: {
+      type: "website", title, description, url: canonical, siteName: brand,
+      locale: LOCALE_META[locale].ogLocale,
+      images: [{ url: city.image, width: 1200, height: 630, alt: city.name }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [city.image] },
+  };
+}
