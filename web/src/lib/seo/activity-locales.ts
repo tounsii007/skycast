@@ -146,11 +146,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Bon",
   "band.fair": "Correct",
   "band.poor": "Médiocre",
-  "name.hiking": "Randonnée",
-  "name.running": "Course à pied",
-  "name.cycling": "Vélo",
-  "name.camping": "Camping",
-  "name.grilling": "Barbecue"
+  "name.hiking": "la randonnée",
+  "name.running": "la course à pied",
+  "name.cycling": "le vélo",
+  "name.camping": "le camping",
+  "name.grilling": "le barbecue"
  },
  "es": {
   "breadcrumbAria": "Ruta de navegación",
@@ -176,11 +176,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Bueno",
   "band.fair": "Regular",
   "band.poor": "Malo",
-  "name.hiking": "Senderismo",
-  "name.running": "Running",
-  "name.cycling": "Ciclismo",
-  "name.camping": "Acampada",
-  "name.grilling": "Barbacoa"
+  "name.hiking": "senderismo",
+  "name.running": "running",
+  "name.cycling": "ciclismo",
+  "name.camping": "acampada",
+  "name.grilling": "barbacoa"
  },
  "it": {
   "breadcrumbAria": "Percorso di navigazione",
@@ -206,11 +206,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Buono",
   "band.fair": "Discreto",
   "band.poor": "Scarso",
-  "name.hiking": "Escursionismo",
-  "name.running": "Corsa",
-  "name.cycling": "Ciclismo",
-  "name.camping": "Campeggio",
-  "name.grilling": "Grigliata"
+  "name.hiking": "l'escursionismo",
+  "name.running": "la corsa",
+  "name.cycling": "il ciclismo",
+  "name.camping": "il campeggio",
+  "name.grilling": "la grigliata"
  },
  "pt": {
   "breadcrumbAria": "Caminho de navegação",
@@ -236,11 +236,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Bom",
   "band.fair": "Razoável",
   "band.poor": "Fraco",
-  "name.hiking": "Caminhada",
-  "name.running": "Corrida",
-  "name.cycling": "Ciclismo",
-  "name.camping": "Campismo",
-  "name.grilling": "Churrasco"
+  "name.hiking": "caminhada",
+  "name.running": "corrida",
+  "name.cycling": "ciclismo",
+  "name.camping": "campismo",
+  "name.grilling": "churrasco"
  },
  "nl": {
   "breadcrumbAria": "Kruimelpad",
@@ -266,11 +266,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Goed",
   "band.fair": "Redelijk",
   "band.poor": "Slecht",
-  "name.hiking": "Wandelen",
-  "name.running": "Hardlopen",
-  "name.cycling": "Fietsen",
-  "name.camping": "Kamperen",
-  "name.grilling": "Barbecueën"
+  "name.hiking": "wandelen",
+  "name.running": "hardlopen",
+  "name.cycling": "fietsen",
+  "name.camping": "kamperen",
+  "name.grilling": "barbecueën"
  },
  "ca": {
   "breadcrumbAria": "Ruta de navegació",
@@ -296,11 +296,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Bo",
   "band.fair": "Regular",
   "band.poor": "Dolent",
-  "name.hiking": "Senderisme",
-  "name.running": "Córrer",
-  "name.cycling": "Ciclisme",
-  "name.camping": "Acampada",
-  "name.grilling": "Barbacoa"
+  "name.hiking": "el senderisme",
+  "name.running": "la cursa",
+  "name.cycling": "el ciclisme",
+  "name.camping": "l'acampada",
+  "name.grilling": "la barbacoa"
  },
  "ro": {
   "breadcrumbAria": "Fir de navigare",
@@ -326,11 +326,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Bun",
   "band.fair": "Acceptabil",
   "band.poor": "Slab",
-  "name.hiking": "Drumeții",
-  "name.running": "Alergare",
-  "name.cycling": "Ciclism",
-  "name.camping": "Camping",
-  "name.grilling": "Grătar"
+  "name.hiking": "drumeții",
+  "name.running": "alergare",
+  "name.cycling": "ciclism",
+  "name.camping": "camping",
+  "name.grilling": "grătar"
  },
  "pl": {
   "breadcrumbAria": "Ścieżka nawigacyjna",
@@ -356,11 +356,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Dobra",
   "band.fair": "Umiarkowana",
   "band.poor": "Słaba",
-  "name.hiking": "Wędrówki",
-  "name.running": "Bieganie",
-  "name.cycling": "Jazda na rowerze",
-  "name.camping": "Biwakowanie",
-  "name.grilling": "Grillowanie"
+  "name.hiking": "wędrówki",
+  "name.running": "bieganie",
+  "name.cycling": "jazdę na rowerze",
+  "name.camping": "biwakowanie",
+  "name.grilling": "grillowanie"
  },
  "cs": {
   "breadcrumbAria": "Drobečková navigace",
@@ -386,11 +386,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Dobré",
   "band.fair": "Průměrné",
   "band.poor": "Špatné",
-  "name.hiking": "Turistika",
-  "name.running": "Běh",
-  "name.cycling": "Cyklistika",
-  "name.camping": "Kempování",
-  "name.grilling": "Grilování"
+  "name.hiking": "turistiku",
+  "name.running": "běh",
+  "name.cycling": "cyklistiku",
+  "name.camping": "kempování",
+  "name.grilling": "grilování"
  },
  "sk": {
   "breadcrumbAria": "Navigačná cesta",
@@ -416,11 +416,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Dobré",
   "band.fair": "Priemerné",
   "band.poor": "Slabé",
-  "name.hiking": "Turistika",
-  "name.running": "Beh",
-  "name.cycling": "Cyklistika",
-  "name.camping": "Kempovanie",
-  "name.grilling": "Grilovanie"
+  "name.hiking": "turistiku",
+  "name.running": "beh",
+  "name.cycling": "cyklistiku",
+  "name.camping": "kempovanie",
+  "name.grilling": "grilovanie"
  },
  "sl": {
   "breadcrumbAria": "Drobtinična navigacija",
@@ -446,11 +446,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Dobro",
   "band.fair": "Zmerno",
   "band.poor": "Slabo",
-  "name.hiking": "Pohodništvo",
-  "name.running": "Tek",
-  "name.cycling": "Kolesarjenje",
-  "name.camping": "Kampiranje",
-  "name.grilling": "Žar"
+  "name.hiking": "pohodništvo",
+  "name.running": "tek",
+  "name.cycling": "kolesarjenje",
+  "name.camping": "kampiranje",
+  "name.grilling": "žar"
  },
  "hr": {
   "breadcrumbAria": "Navigacijski trag",
@@ -476,11 +476,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Dobro",
   "band.fair": "Osrednje",
   "band.poor": "Loše",
-  "name.hiking": "Planinarenje",
-  "name.running": "Trčanje",
-  "name.cycling": "Biciklizam",
-  "name.camping": "Kampiranje",
-  "name.grilling": "Roštilj"
+  "name.hiking": "planinarenje",
+  "name.running": "trčanje",
+  "name.cycling": "biciklizam",
+  "name.camping": "kampiranje",
+  "name.grilling": "roštilj"
  },
  "bg": {
   "breadcrumbAria": "Навигационна пътека",
@@ -506,11 +506,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Добро",
   "band.fair": "Средно",
   "band.poor": "Слабо",
-  "name.hiking": "Туризъм",
-  "name.running": "Бягане",
-  "name.cycling": "Колоездене",
-  "name.camping": "Къмпинг",
-  "name.grilling": "Барбекю"
+  "name.hiking": "туризъм",
+  "name.running": "бягане",
+  "name.cycling": "колоездене",
+  "name.camping": "къмпинг",
+  "name.grilling": "барбекю"
  },
  "hu": {
   "breadcrumbAria": "Morzsamenü",
@@ -536,11 +536,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Jó",
   "band.fair": "Közepes",
   "band.poor": "Gyenge",
-  "name.hiking": "Túrázás",
-  "name.running": "Futás",
-  "name.cycling": "Kerékpározás",
-  "name.camping": "Kempingezés",
-  "name.grilling": "Grillezés"
+  "name.hiking": "túrázás",
+  "name.running": "futás",
+  "name.cycling": "kerékpározás",
+  "name.camping": "kempingezés",
+  "name.grilling": "grillezés"
  },
  "lt": {
   "breadcrumbAria": "Naršymo kelias",
@@ -566,11 +566,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Geras",
   "band.fair": "Vidutinis",
   "band.poor": "Prastas",
-  "name.hiking": "Žygiai pėsčiomis",
-  "name.running": "Bėgimas",
-  "name.cycling": "Važiavimas dviračiu",
-  "name.camping": "Stovyklavimas",
-  "name.grilling": "Kepsninė"
+  "name.hiking": "žygiams pėsčiomis",
+  "name.running": "bėgimui",
+  "name.cycling": "važiavimui dviračiu",
+  "name.camping": "stovyklavimui",
+  "name.grilling": "kepsnių kepimui"
  },
  "ru": {
   "breadcrumbAria": "Хлебные крошки",
@@ -806,11 +806,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Gott",
   "band.fair": "Sæmilegt",
   "band.poor": "Lélegt",
-  "name.hiking": "Gönguferðir",
-  "name.running": "Hlaup",
-  "name.cycling": "Hjólreiðar",
-  "name.camping": "Útilegur",
-  "name.grilling": "Grillun"
+  "name.hiking": "gönguferðir",
+  "name.running": "hlaup",
+  "name.cycling": "hjólreiðar",
+  "name.camping": "útilegur",
+  "name.grilling": "grillun"
  },
  "lv": {
   "breadcrumbAria": "Navigācijas ceļš",
@@ -836,11 +836,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Labi",
   "band.fair": "Pieņemami",
   "band.poor": "Slikti",
-  "name.hiking": "Pārgājieniem",
-  "name.running": "Skriešanai",
-  "name.cycling": "Riteņbraukšanai",
-  "name.camping": "Kempingam",
-  "name.grilling": "Grilēšanai"
+  "name.hiking": "pārgājieniem",
+  "name.running": "skriešanai",
+  "name.cycling": "riteņbraukšanai",
+  "name.camping": "kempingam",
+  "name.grilling": "grilēšanai"
  },
  "et": {
   "breadcrumbAria": "Asukohatee",
@@ -866,11 +866,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Hea",
   "band.fair": "Rahuldav",
   "band.poor": "Halb",
-  "name.hiking": "Matkamine",
-  "name.running": "Jooksmine",
-  "name.cycling": "Rattasõit",
-  "name.camping": "Telkimine",
-  "name.grilling": "Grillimine"
+  "name.hiking": "matkamine",
+  "name.running": "jooksmine",
+  "name.cycling": "rattasõit",
+  "name.camping": "telkimine",
+  "name.grilling": "grillimine"
  },
  "tr": {
   "breadcrumbAria": "İçerik yolu",
@@ -896,11 +896,11 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "İyi",
   "band.fair": "Orta",
   "band.poor": "Kötü",
-  "name.hiking": "Doğa Yürüyüşü",
-  "name.running": "Koşu",
-  "name.cycling": "Bisiklet",
-  "name.camping": "Kamp",
-  "name.grilling": "Mangal"
+  "name.hiking": "doğa yürüyüşü",
+  "name.running": "koşu",
+  "name.cycling": "bisiklet",
+  "name.camping": "kamp",
+  "name.grilling": "mangal"
  },
  "ja": {
   "breadcrumbAria": "パンくずリスト",
@@ -1016,10 +1016,10 @@ export const ACTIVITY_TEMPLATES: Record<string, Record<string, string>> = {
   "band.good": "Tốt",
   "band.fair": "Khá",
   "band.poor": "Kém",
-  "name.hiking": "Đi bộ đường dài",
-  "name.running": "Chạy bộ",
-  "name.cycling": "Đạp xe",
-  "name.camping": "Cắm trại",
-  "name.grilling": "Nướng"
+  "name.hiking": "đi bộ đường dài",
+  "name.running": "chạy bộ",
+  "name.cycling": "đạp xe",
+  "name.camping": "cắm trại",
+  "name.grilling": "nướng"
  }
 };
