@@ -195,6 +195,22 @@ describe("MENA exonyms — Arab/Iranian towns localize for ar/fa (travel Nearby)
     expect(localizedCity("Tunis", "ar")).toBe("تونس");
   });
 
+  it("resolves Cairo suburbs from the nearby scan (exact + diacritic-variant)", () => {
+    // Exact key as generated:
+    expect(localizedCity("Shubrā al Khaymah", "ar")).toBe("شبرا الخيمة");
+    expect(localizedCity("Awsīm", "ar")).toBe("أوسيم");
+    // A DIFFERENT transliteration of the same place (ʾ vs ', Ḥ dot-below vs Ḩ cedilla,
+    // no macrons) must still resolve via the diacritic-insensitive fallback:
+    expect(localizedCity("Hadaiq al Qubbah", "ar")).toBe("حدائق القبة");
+    expect(localizedCity("Shubra al Khaymah", "ar")).toBe("شبرا الخيمة");
+    expect(localizedCity("Awsim", "ar")).toBe("أوسيم");
+  });
+
+  it("diacritic-insensitive fallback also helps European names (Munchen → München)", () => {
+    expect(localizedCity("Munchen", "en")).toBe("Munich");
+    expect(localizedCity("Beja", "ar")).toBeTruthy();
+  });
+
   it("no generated entry is reversed or non-Arabic", () => {
     for (const [en, v] of Object.entries(MENA_EXONYMS)) {
       expect(looksReversedArabic(v.ar), `${en} ar reversed`).toBe(false);

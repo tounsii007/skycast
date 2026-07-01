@@ -577,6 +577,29 @@ for (const [en, n] of Object.entries(MENA_EXONYMS)) {
 // so it still localizes when the dataset/geocoder returns the long form.
 const LOCATIVE = /\s+(?:\(.*\)|(?:am|an der|an dem|an|ob der|im|in der|auf|bei)\s+\S.*)$/i;
 
+// Transliteration-insensitive key: different data sources spell the same place with
+// different diacritics / glottal marks ("Ḥadāʾiq al Qubbah" vs "Ḩadā'iq al Qubbah",
+// "Béja" vs "Beja"). Fold to a bare ASCII-ish form so an exact-miss can still match a
+// curated exonym regardless of which transliteration the source used.
+function normKey(s: string): string {
+  return s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "") // combining marks (macron, dot-below, cedilla, acute…)
+    .replace(/[ʰ-˿‘’‛ʼ'`´]/g, "") // modifier letters + apostrophe/glottal variants
+    .toLowerCase()
+    .replace(/[^0-9a-zß-ɏ]+/g, " ") // non-letters/digits → space (keeps ß + Latin-ext)
+    .replace(/\s+/g, " ")
+    .trim();
+}
+// normKey(spelling) → entry, built from EVERY spelling in CITY_LOOKUP (after all
+// merges), first-wins. Consulted only after an exact lookup miss, so it never
+// overrides a precise match — just recovers diacritic/transliteration variants.
+const CITY_NORM = new Map<string, Names>();
+for (const [spelling, entry] of CITY_LOOKUP) {
+  const nk = normKey(spelling);
+  if (nk && !CITY_NORM.has(nk)) CITY_NORM.set(nk, entry);
+}
+
 /**
  * Localized city name for the active language. Returns the input unchanged when
  * the city has no known exonym (the common case, e.g. "Marburg"), falling back
@@ -607,6 +630,11 @@ export function localizedCity(name: string | undefined, locale: string): string 
       return qualifier ? `${localizedBase} ${qualifier}` : localizedBase;
     }
   }
+  // Last resort: match ignoring diacritics/transliteration (e.g. a nearby-scan
+  // "Ḥadāʾiq al Qubbah" vs the exonym key "Ḩadā'iq al Qubbah" → both fold to the
+  // same key). Only reached after exact + base-strip misses, so precise entries win.
+  const norm = CITY_NORM.get(normKey(raw));
+  if (norm) return norm[locale] ?? norm.en ?? raw;
   return raw;
 }
 
