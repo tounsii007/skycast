@@ -7,6 +7,7 @@ import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { SunArc } from "@/components/ui/SunArc";
+import { LocalClock } from "@/components/ui/LocalClock";
 import { moonInfo, nextFullMoon, nextNewMoon, sunArcProgress, offsetTime } from "@/lib/astro";
 import { fmtTimeShort } from "@/lib/weather";
 
@@ -37,7 +38,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader title={`${dict.nav.sunmoon} · ${city.name}`} subtitle={dict.pages.sunmoonSub} />
+      <PageHeader title={`${dict.nav.sunmoon} · ${city.name}`} subtitle={dict.pages.sunmoonSub} right={<LocalClock timeZone={f.timezone} locale={locale} />} />
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="card-pad" hover={false}>
           <CardTitle>{dict.metrics.sunrise} & {dict.metrics.sunset}</CardTitle>

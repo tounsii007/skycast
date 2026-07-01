@@ -9,6 +9,7 @@ import { HeroCard } from "@/components/weather/HeroCard";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
 import { DailyList } from "@/components/weather/DailyList";
 import { Card, CardTitle } from "@/components/ui/Card";
+import { LocalClock } from "@/components/ui/LocalClock";
 import { SunPathCard, SevereCard, AqiCard, MoonCard, PrecipCard, UvCard } from "@/components/dashboard/cards";
 import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
 import { SECTIONS } from "@/components/shell/nav";
@@ -57,7 +58,10 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
         <ChevronRight className="h-3 w-3" />
         <span className="text-ink">{city.name}</span>
       </nav>
-      <h1 className="mb-4 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{cityH1(city.name, locale)}</h1>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{cityH1(city.name, locale)}</h1>
+        <LocalClock timeZone={forecast.timezone} locale={locale} />
+      </div>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
         <div className="flex min-w-0 flex-col gap-4">
