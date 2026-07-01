@@ -6,6 +6,20 @@ import "leaflet/dist/leaflet.css";
 interface Frame { time: number; path: string }
 interface LabelItem { marker: any; name: string; priority: number } // priority: higher wins collisions
 
+// Modern base-map styles (all key-free). Satellite = Esri World Imagery; the CARTO
+// styles are retina-aware. `sat` marks imagery so labels get a stronger halo.
+interface MapStyle { key: string; url: string; subdomains?: string; maxNativeZoom: number; sat?: boolean; attribution: string }
+const MAP_STYLES: Record<string, MapStyle> = {
+  dark: { key: "dark", url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
+  satellite: { key: "satellite", url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", maxNativeZoom: 19, sat: true, attribution: "© Esri, Maxar, Earthstar Geographics" },
+  light: { key: "light", url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
+};
+const STYLE_LABELS: Record<string, Record<string, string>> = {
+  de: { dark: "Dunkel", satellite: "Satellit", light: "Hell" },
+  en: { dark: "Dark", satellite: "Satellite", light: "Light" },
+  fr: { dark: "Sombre", satellite: "Satellite", light: "Clair" },
+};
+
 // Real slippy map (dark CartoDB tiles) with nearby-city labels (from Postgres) and an
 // optional LIVE precipitation radar overlay (RainViewer) with a play/scrub timeline.
 export function LeafletMap({
@@ -20,7 +34,9 @@ export function LeafletMap({
   const mapRef = useRef<any>(null);
   const LRef = useRef<any>(null);
   const radarLayer = useRef<any>(null);
+  const baseLayer = useRef<any>(null);
   const labelsRef = useRef<LabelItem[]>([]);
+  const [style, setStyle] = useState("dark");
   const [frames, setFrames] = useState<Frame[]>([]);
   const [host, setHost] = useState("");
   const [idx, setIdx] = useState(0);
@@ -63,10 +79,11 @@ export function LeafletMap({
         touchZoom: interactive, boxZoom: interactive, keyboard: interactive,
       });
       mapRef.current = map;
-      // Base map: CARTO dark supports z0–20, so every zoom level is covered.
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd", maxZoom: 20, maxNativeZoom: 20,
-      }).addTo(map);
+      // Base map (swappable via the style switcher). maxNativeZoom per style + a high
+      // maxZoom so every zoom level is covered (upscaled beyond the source's native max).
+      const s0 = MAP_STYLES[style] || MAP_STYLES.dark;
+      baseLayer.current = L.tileLayer(s0.url, { subdomains: s0.subdomains, maxZoom: 20, maxNativeZoom: s0.maxNativeZoom }).addTo(map);
+      elRef.current!.dataset.sat = s0.sat ? "1" : "";
       if (interactive) L.control.zoom({ position: "topright" }).addTo(map);
       const center = L.circleMarker([lat, lon], { radius: 6, color: "#38bdf8", fillColor: "#38bdf8", fillOpacity: 1, weight: 2 })
         .addTo(map)
@@ -79,6 +96,16 @@ export function LeafletMap({
     return () => { cancelled = true; setReady(false); mapRef.current?.remove(); mapRef.current = null; labelsRef.current = []; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lat, lon]);
+
+  // Swap the base tiles when the style changes (keeping the base beneath radar + labels).
+  useEffect(() => {
+    if (!ready || !mapRef.current || !LRef.current) return;
+    const L = LRef.current, s = MAP_STYLES[style] || MAP_STYLES.dark;
+    if (baseLayer.current) mapRef.current.removeLayer(baseLayer.current);
+    baseLayer.current = L.tileLayer(s.url, { subdomains: s.subdomains, maxZoom: 20, maxNativeZoom: s.maxNativeZoom }).addTo(mapRef.current);
+    baseLayer.current.bringToBack();
+    if (elRef.current) elRef.current.dataset.sat = s.sat ? "1" : "";
+  }, [style, ready]);
 
   // Nearby city labels (only once the map exists — avoids a fetch-beats-init race).
   useEffect(() => {
@@ -141,9 +168,27 @@ export function LeafletMap({
         : ft.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false }))
     : "";
 
+  const styleLabels = STYLE_LABELS[locale] || STYLE_LABELS.de;
+
   return (
     <div className={`relative ${className}`}>
       <div ref={elRef} className="h-full w-full" style={{ background: "#0b1628" }} />
+      {/* Base-style switcher (Dunkel · Satellit · Hell). */}
+      {interactive && (
+        <div className="absolute left-3 top-3 z-[500] flex gap-1 rounded-xl border border-white/15 bg-base-900/70 p-1 backdrop-blur-md">
+          {Object.keys(MAP_STYLES).map((k) => (
+            <button
+              key={k}
+              onClick={() => setStyle(k)}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                style === k ? "bg-gradient-to-br from-primary to-cyan text-white shadow-glow" : "text-ink-muted hover:bg-white/10 hover:text-ink"
+              }`}
+            >
+              {styleLabels[k]}
+            </button>
+          ))}
+        </div>
+      )}
       {controls && frames.length > 1 && (
         <div className="absolute inset-x-3 bottom-3 z-[500] flex items-center gap-3 rounded-2xl border border-white/15 bg-base-900/75 px-3 py-2.5 backdrop-blur-md">
           <button onClick={() => setPlaying((p) => !p)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-cyan text-white shadow-glow">

@@ -159,6 +159,10 @@ html[data-theme="light"] body {
 }
 .leaflet-tooltip.wg-tt-city { font-weight: 700; font-size: 12.5px; }
 .leaflet-tooltip.wg-tt::before { display: none; } /* hide the pointer arrow */
+/* On satellite imagery, give labels a stronger halo so they stay legible over bright terrain. */
+.leaflet-container[data-sat="1"] .leaflet-tooltip.wg-tt {
+  text-shadow: 0 0 4px rgba(0,0,0,0.95), 0 1px 3px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.95);
+}
 .leaflet-control-zoom a {
   background: rgba(11, 22, 40, 0.75) !important; color: #cbd5e1 !important;
   border-color: rgba(255, 255, 255, 0.12) !important; backdrop-filter: blur(8px);
