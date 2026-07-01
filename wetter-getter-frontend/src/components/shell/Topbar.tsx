@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bell, Star, Crown } from "lucide-react";
+import { AlertTriangle, Star, Crown } from "lucide-react";
 import { SearchBox } from "./SearchBox";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { LocateButton } from "./LocateButton";
@@ -25,10 +25,11 @@ export function Topbar({ locale, dict }: { locale: Locale; dict: Dict }) {
 
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
         <LocateButton locale={locale} title={dict.common.myLocation} />
-        <button className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-ink" aria-label="Notifications">
-          <Bell className="h-4 w-4" />
-        </button>
-        <Link href={`/${locale}/${SECTIONS.locations}`} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-sun" aria-label="Favorites">
+        {/* Severe-weather shortcut (notification-style entry point). */}
+        <Link href={`/${locale}/${SECTIONS.severe}`} title={dict.nav.severe} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-red-300" aria-label={dict.nav.severe}>
+          <AlertTriangle className="h-4 w-4" />
+        </Link>
+        <Link href={`/${locale}/${SECTIONS.locations}`} title={dict.common.myLocation} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-sun" aria-label={dict.common.myLocation}>
           <Star className="h-4 w-4" />
         </Link>
         {/* PREMIUM (temporarily disabled — kept for re-enabling later)
