@@ -24,11 +24,11 @@ const STYLE_LABELS: Record<string, Record<string, string>> = {
 // optional LIVE precipitation radar overlay (RainViewer) with a play/scrub timeline.
 export function LeafletMap({
   lat, lon, name, zoom = 7, radar = false, interactive = true, cities = true,
-  controls = false, className = "", locale = "de",
+  controls = false, className = "", locale = "de", styleSwitcher = true,
 }: {
   lat: number; lon: number; name?: string; zoom?: number;
   radar?: boolean; interactive?: boolean; cities?: boolean; controls?: boolean;
-  className?: string; locale?: string;
+  className?: string; locale?: string; styleSwitcher?: boolean;
 }) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -179,7 +179,7 @@ export function LeafletMap({
     <div className={`relative ${className}`}>
       <div ref={elRef} className="h-full w-full" style={{ background: "#0b1628" }} />
       {/* Base-style switcher (Dunkel · Satellit · Hell). */}
-      {interactive && (
+      {styleSwitcher && (
         <div className="absolute left-3 top-3 z-[500] flex gap-1 rounded-xl border border-white/15 bg-base-900/70 p-1 backdrop-blur-md">
           {Object.keys(MAP_STYLES).map((k) => (
             <button
