@@ -8,6 +8,7 @@ import type { Locale } from "@/i18n/config";
 import { LOCALES } from "@/i18n/config";
 import { Flag, LOCALE_FLAG } from "@/components/ui/Flag";
 import { Toggle } from "@/components/ui/Toggle";
+import { APP_VERSION } from "@/lib/version";
 import { useRouter, usePathname } from "next/navigation";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -77,7 +78,7 @@ export function SettingsView({ dict, locale }: { dict: Dict; locale: Locale }) {
 
       <Card className="card-pad" hover={false}>
         <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-ink-muted">{st.about}</h2>
-        <Row label={`${dict.brand}.de`}><span className="text-sm text-ink-muted">{st.version} 1.0.0</span></Row>
+        <Row label={`${dict.brand}.de`}><span className="text-sm text-ink-muted">{st.version} {APP_VERSION}</span></Row>
       </Card>
     </div>
   );
