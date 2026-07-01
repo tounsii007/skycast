@@ -49,29 +49,33 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
   const p = getPool();
   if (!p) return [];
   try {
-    // Index-backed PREFIX match on name/ascii_name (places_lname_prefix /
-    // places_lascii_prefix, text_pattern_ops), ranked by population. Prefix-only keeps
-    // it fast on 5M rows — a leading-wildcard %contains% would force a full seq scan.
-    const like = `${query.toLowerCase()}%`;
-    // The inner subquery + `OFFSET 0` is an optimization fence: it forces Postgres to
-    // resolve the (selective) prefix-index match FIRST, then sort just those rows by
-    // population. Without the fence the planner walks the population index across
-    // millions of rows for a rare term (Mahdia → ~20s). With it, every term is fast.
+    // SUBSTRING match (≥3 chars) so long/compound names are findable by any part —
+    // "am main" → Frankfurt/Hanau/… am Main, "an der lahn" → Marburg/Limburg an der Lahn.
+    // Backed by GIN trigram indexes (places_name_trgm / places_ascii_trgm) so the
+    // leading-wildcard %…% stays fast on 5M rows. Prefix matches are boosted to the top,
+    // so normal typing ("berl" → Berlin) still ranks as before. For 1–2 char queries the
+    // trigram index can't help, so keep the plain prefix match there.
+    const ql = query.toLowerCase();
+    const substr = ql.length >= 3;
+    const pattern = substr ? `%${ql}%` : `${ql}%`;
+    const prefix = `${ql}%`;
+    // OFFSET 0 optimization fence: resolve the (selective) index match first, then rank.
     const { rows } = await p.query(
       `SELECT m.id, m.name, m.slug, m.ascii_name, m.latitude, m.longitude,
               m.country_code, m.admin1_code, m.timezone, m.population, m.feature_code,
               c.name AS country_name
          FROM (
            SELECT id, name, slug, ascii_name, latitude, longitude, country_code,
-                  admin1_code, timezone, population, feature_code
+                  admin1_code, timezone, population, feature_code,
+                  (lower(ascii_name) LIKE $2 OR lower(name) LIKE $2) AS is_prefix
              FROM places
             WHERE lower(ascii_name) LIKE $1 OR lower(name) LIKE $1
             OFFSET 0
          ) m
          LEFT JOIN countries c ON c.code = m.country_code
-        ORDER BY m.population DESC
-        LIMIT $2`,
-      [like, limit]
+        ORDER BY m.is_prefix DESC, m.population DESC NULLS LAST
+        LIMIT $3`,
+      [pattern, prefix, limit]
     );
     return rows.map((r: any) => ({
       id: Number(r.id),

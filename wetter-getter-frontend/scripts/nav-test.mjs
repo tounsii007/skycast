@@ -94,6 +94,19 @@ async function run() {
     check("dashboard hero → Marburg", body.includes("Marburg an der Lahn"));
   }
 
+  // 5: Substring search — long/compound names findable by any part of the name.
+  {
+    const j = async (q) => JSON.parse((await get(`/api/search?q=${encodeURIComponent(q)}`)).body).results.map((r) => r.name);
+    const amMain = await j("am main");
+    check("search 'am main' → Frankfurt am Main", amMain.includes("Frankfurt am Main"));
+    check("search 'am main' → Hanau am Main", amMain.includes("Hanau am Main"));
+    const lahn = await j("an der lahn");
+    check("search 'an der lahn' → Marburg an der Lahn", lahn.includes("Marburg an der Lahn"));
+    check("search 'an der lahn' → Limburg an der Lahn", lahn.includes("Limburg an der Lahn"));
+    const berlin = await j("berlin");
+    check("search 'berlin' still ranks Berlin first", berlin[0] === "Berlin");
+  }
+
   console.log(`\n${pass} passed, ${fail} failed`);
   if (fail) { console.log("FAILED: " + fails.join(" | ")); process.exit(1); }
   console.log("ALL GOOD ✓");
