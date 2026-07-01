@@ -4,6 +4,8 @@ import { commonsImage } from "./wiki";
 // (Wikidata P18) is missing, dated (Kairouan's was a 1899 b/w photo), or unappealing.
 // Keyed by DB slug — checked BEFORE the live wiki lookup so it always wins.
 export const CURATED_COMMONS: Record<string, string> = {
+  // Belgium
+  brussels: "Grand Place at Night, Brussels, Belgium (40415885973).jpg", // the illuminated Grand-Place
   // Germany — postcard views chosen over the plainer auto photo.
   luneburg: "Am Sande Lüneburg.jpg",                      // Am Sande square at dusk
   bamberg: "Bamberg klein Venedig-20200415-RM-163921.jpg", // Little Venice on the Regnitz

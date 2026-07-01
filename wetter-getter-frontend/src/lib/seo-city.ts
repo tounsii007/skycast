@@ -57,8 +57,8 @@ export async function resolveCity(
 // then the city's real Wikidata photo (skyline/monument/old town), then a
 // country/pool fallback. Flagship cities keep their curated images (handled above).
 export async function bestImage(slug: string, name: string, cc?: string): Promise<string> {
+  const curated = curatedImage(slug); if (curated) return curated; // hand-picked, top priority
   if (CITY_IMAGES[slug]) return imgUrl(CITY_IMAGES[slug]);
-  const curated = curatedImage(slug); if (curated) return curated; // override bad/dated P18
   if (WIKI_CACHE[slug]) return commonsImage(WIKI_CACHE[slug]);      // baked, instant
   const wiki = SKIP_LIVE_WIKI.has(slug) ? null : await wikiCityImage(name); // skip known-bad P18
   if (wiki) return wiki;
