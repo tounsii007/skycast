@@ -33,7 +33,9 @@ const conn = process.env.DATABASE_URL
 
 const ALIAS_MIN_POP = 50000;
 const ALIAS_CAP = 60;
-const KEEP_FCODE = new Set(["PPL", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPLA5", "PPLC", "PPLG", "PPLF", "PPLL", "PPLS", "PPLR"]);
+// Includes PPLX (section of a populated place = city district / Stadtteil) so urban
+// quarters like Wieseck (Gießen) are searchable, not just standalone villages.
+const KEEP_FCODE = new Set(["PPL", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPLA5", "PPLC", "PPLG", "PPLF", "PPLL", "PPLS", "PPLR", "PPLX"]);
 
 // Must match lib/seo/locations.ts slugify EXACTLY (and the old generator).
 function slugify(s) {

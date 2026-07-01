@@ -109,6 +109,8 @@ async function run() {
     check("search 'munchen' → München first", (await j("munchen"))[0] === "München");
     check("search 'koln' → Köln first", (await j("koln"))[0] === "Köln");
     check("search 'luneburg' → Lüneburg", (await j("luneburg")).includes("Lüneburg"));
+    // City districts (Stadtteile) are searchable, not just standalone cities.
+    check("search 'wieseck' → district found", (await j("wieseck")).includes("Wieseck"));
   }
 
   console.log(`\n${pass} passed, ${fail} failed`);
