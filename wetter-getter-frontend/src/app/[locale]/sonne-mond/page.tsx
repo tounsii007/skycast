@@ -8,7 +8,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { SunArc } from "@/components/ui/SunArc";
 import { LocalClock } from "@/components/ui/LocalClock";
-import { moonInfo, nextFullMoon, nextNewMoon, sunArcProgress, offsetTime } from "@/lib/astro";
+import { moonInfo, nextFullMoon, nextNewMoon, sunArcProgress, offsetTime, moonTimes } from "@/lib/astro";
+import { ArrowUp, ArrowDown } from "lucide-react";
 import { fmtTimeShort } from "@/lib/weather";
 
 export const revalidate = 3600;
@@ -27,6 +28,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const m = moonInfo(now, locale);
   const full = nextFullMoon(now);
   const nw = nextNewMoon(now);
+  // Moonrise / moonset for this city, formatted in the city's own timezone.
+  const mt = moonTimes(now, city.lat, city.lon);
+  const moonFmt = (d: Date | null) =>
+    d ? new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: f.timezone }).format(d) : "—";
   const dfmt = (d: Date) => d.toLocaleDateString(locale, { day: "2-digit", month: "long", year: "numeric" });
   const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
   // Golden hour (≈1h after sunrise / before sunset) and blue hour (≈30min around twilight).
@@ -60,6 +65,17 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               <div className="mt-2 h-2 w-40 overflow-hidden rounded-full bg-white/10">
                 <div className="h-full rounded-full bg-slate-200" style={{ width: `${m.illumination}%` }} />
               </div>
+            </div>
+          </div>
+          {/* Moonrise / moonset */}
+          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/[0.06] pt-3">
+            <div className="flex items-center gap-2">
+              <ArrowUp className="h-4 w-4 text-cyan" />
+              <div><div className="text-xs text-ink-muted">{t("Mondaufgang", "Moonrise", "Lever de lune")}</div><div className="font-semibold tabular-nums text-ink">{moonFmt(mt.rise)}</div></div>
+            </div>
+            <div className="flex items-center gap-2">
+              <ArrowDown className="h-4 w-4 text-slate-400" />
+              <div><div className="text-xs text-ink-muted">{t("Monduntergang", "Moonset", "Coucher de lune")}</div><div className="font-semibold tabular-nums text-ink">{moonFmt(mt.set)}</div></div>
             </div>
           </div>
         </Card>

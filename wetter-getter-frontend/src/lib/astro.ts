@@ -44,6 +44,57 @@ export function nextNewMoon(from: Date): Date {
   return new Date(from.getTime() + (toNew || SYNODIC) * 86400000);
 }
 
+// ── Moonrise / moonset ─────────────────────────────────────────────────────────────
+// Low-precision lunar position + horizon-crossing search (after Montenbruck/Pfleger, as
+// popularised by SunCalc). Accurate to a couple of minutes — plenty for a weather app.
+const RAD = Math.PI / 180;
+function toDays(date: Date) { return date.valueOf() / 86400000 - 0.5 + 2440588 - 2451545; }
+function moonRaDec(d: number) {
+  const L = RAD * (218.316 + 13.176396 * d);
+  const M = RAD * (134.963 + 13.064993 * d);
+  const F = RAD * (93.272 + 13.229350 * d);
+  const lng = L + RAD * 6.289 * Math.sin(M);
+  const lat = RAD * 5.128 * Math.sin(F);
+  const e = RAD * 23.4397; // obliquity of the ecliptic
+  const ra = Math.atan2(Math.sin(lng) * Math.cos(e) - Math.tan(lat) * Math.sin(e), Math.cos(lng));
+  const dec = Math.asin(Math.sin(lat) * Math.cos(e) + Math.cos(lat) * Math.sin(e) * Math.sin(lng));
+  return { ra, dec };
+}
+function moonAltitude(date: Date, lat: number, lon: number) {
+  const lw = RAD * -lon, phi = RAD * lat, d = toDays(date), c = moonRaDec(d);
+  const H = RAD * (280.16 + 360.9856235 * d) - lw - c.ra; // local hour angle
+  return Math.asin(Math.sin(phi) * Math.sin(c.dec) + Math.cos(phi) * Math.cos(c.dec) * Math.cos(H));
+}
+// Returns the moonrise/moonset instants (UTC Date) for the UTC day of `date`, or null when
+// the moon does not cross the horizon that day (circumpolar up/down).
+export function moonTimes(date: Date, lat: number, lon: number): { rise: Date | null; set: Date | null } {
+  const t = new Date(date); t.setUTCHours(0, 0, 0, 0);
+  const hc = 0.133 * RAD; // moon mean semidiameter + refraction at the horizon
+  const at = (h: number) => new Date(t.getTime() + h * 3600000);
+  let h0 = moonAltitude(t, lat, lon) - hc;
+  let rise = 0, set = 0;
+  for (let i = 1; i <= 24; i += 2) {
+    const h1 = moonAltitude(at(i), lat, lon) - hc;
+    const h2 = moonAltitude(at(i + 1), lat, lon) - hc;
+    const a = (h0 + h2) / 2 - h1, b = (h2 - h0) / 2;
+    const xe = -b / (2 * a), ye = (a * xe + b) * xe + h1;
+    const d2 = b * b - 4 * a * h1;
+    let roots = 0, x1 = 0, x2 = 0;
+    if (d2 >= 0) {
+      const dx = Math.sqrt(d2) / (Math.abs(a) * 2);
+      x1 = xe - dx; x2 = xe + dx;
+      if (Math.abs(x1) <= 1) roots++;
+      if (Math.abs(x2) <= 1) roots++;
+      if (x1 < -1) x1 = x2;
+    }
+    if (roots === 1) { if (h0 < 0) rise = i + x1; else set = i + x1; }
+    else if (roots === 2) { rise = i + (ye < 0 ? x2 : x1); set = i + (ye < 0 ? x1 : x2); }
+    if (rise && set) break;
+    h0 = h2;
+  }
+  return { rise: rise ? at(rise) : null, set: set ? at(set) : null };
+}
+
 // Parse "HH:MM" or ISO "...THH:MM" to minutes-of-day; offset and reformat to "HH:MM".
 function toMinutes(s: string): number {
   const m = /(\d{2}):(\d{2})/.exec(s);

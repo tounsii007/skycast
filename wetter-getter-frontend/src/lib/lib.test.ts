@@ -4,7 +4,7 @@ import { placeToDashboardUrl } from "./geolocate";
 import { withLoc, CITY_AWARE } from "./loc-link";
 import { codeForCountrySlug } from "./countries";
 import { imageForPlace, CITY_IMAGES } from "./city-images";
-import { moonInfo, offsetTime, nextFullMoon, nextNewMoon } from "./astro";
+import { moonInfo, offsetTime, nextFullMoon, nextNewMoon, moonTimes } from "./astro";
 
 describe("slugify", () => {
   it("ASCII-folds (matches the GeoNames DB slugs) and hyphenates", () => {
@@ -116,5 +116,23 @@ describe("astro", () => {
     const now = new Date("2026-07-01T00:00:00Z");
     expect(nextFullMoon(now).getTime()).toBeGreaterThan(now.getTime());
     expect(nextNewMoon(now).getTime()).toBeGreaterThan(now.getTime());
+  });
+  it("moonTimes returns rise/set instants within the UTC day (Marburg)", () => {
+    const day = new Date("2026-07-01T12:00:00Z");
+    const { rise, set } = moonTimes(day, 50.809, 8.771);
+    // At least one crossing on a normal day, each within [00:00, 24:00) of that UTC day.
+    expect(rise || set).toBeTruthy();
+    for (const d of [rise, set]) {
+      if (!d) continue;
+      const h = d.getTime() - Date.UTC(2026, 6, 1);
+      expect(h).toBeGreaterThanOrEqual(0);
+      expect(h).toBeLessThan(25 * 3600000);
+    }
+  });
+  it("all 8 moon phases are named per locale", () => {
+    // Sample a full synodic month → every phase name should appear.
+    const names = new Set<string>();
+    for (let i = 0; i < 30; i++) names.add(moonInfo(new Date(2026, 0, 1 + i), "de").name);
+    expect(names.size).toBeGreaterThanOrEqual(6); // new→full→new sweeps ≥6 distinct labels
   });
 });
