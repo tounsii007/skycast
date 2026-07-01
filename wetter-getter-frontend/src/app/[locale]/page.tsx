@@ -10,7 +10,7 @@ import { CityCard } from "@/components/weather/CityCard";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
 import { DailyList } from "@/components/weather/DailyList";
 import { Card, CardTitle } from "@/components/ui/Card";
-import { SunPathCard, SevereCard, AqiCard, RadarCard, MoonCard, PrecipCard, UvCard } from "@/components/dashboard/cards";
+import { SunPathCard, SevereCard, AqiCard, RadarCard, MoonCard, PrecipCard, UvCard, PollenCard, WaterTempCard, WindCard } from "@/components/dashboard/cards";
 
 export const revalidate = 900;
 
@@ -71,11 +71,14 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
             <DailyList days={forecast.daily.slice(0, 7)} dict={dict} locale={locale} />
           </Card>
 
-          {/* Bottom small cards */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {/* Bottom metric row — matches the UX design (6 cards) */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <PollenCard air={air} dict={dict} locale={locale} />
             <MoonCard dict={dict} locale={locale} />
-            <PrecipCard forecast={forecast} dict={dict} />
+            <WaterTempCard forecast={forecast} city={city} dict={dict} locale={locale} />
             <UvCard forecast={forecast} dict={dict} locale={locale} />
+            <PrecipCard forecast={forecast} dict={dict} />
+            <WindCard forecast={forecast} dict={dict} locale={locale} />
           </div>
         </div>
 

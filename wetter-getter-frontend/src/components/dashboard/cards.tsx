@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Sunrise, Sunset, TriangleAlert, ChevronRight, CloudRain, Droplets, Sun, Radio } from "lucide-react";
-import type { ForecastResponse, AirQuality, WeatherAlert } from "@/lib/types";
+import { Sunrise, Sunset, TriangleAlert, ChevronRight, CloudRain, Droplets, Sun, Radio, Flower2, Waves, Wind } from "lucide-react";
+import type { ForecastResponse, AirQuality, WeatherAlert, CityRef } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 import { SECTIONS } from "@/components/shell/nav";
-import { aqiBand, uvBand, fmtTimeShort } from "@/lib/weather";
+import { aqiBand, uvBand, fmtTimeShort, windDirLabel } from "@/lib/weather";
 import { moonInfo } from "@/lib/astro";
 import { sunArcProgress } from "@/lib/astro";
 import { SunArc } from "@/components/ui/SunArc";
@@ -180,6 +180,88 @@ export function UvCard({ forecast, dict, locale }: { forecast: ForecastResponse;
           <div className="text-2xl font-bold text-ink">{Math.round(forecast.current.uvIndex)}</div>
           <div className="text-xs font-medium" style={{ color: uv.color }}>{uv.label}</div>
           <div className="text-[11px] text-ink-muted">{dict.cards.uvAdvice}</div>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+// ── Pollen (dashboard mini) ──────────────────────────────────────────────────
+export function PollenCard({ air, dict, locale }: { air: AirQuality; dict: Dict; locale: Locale }) {
+  const names: Record<string, { de: string; en: string; fr: string }> = {
+    grass: { de: "Gräser", en: "Grass", fr: "Graminées" }, birch: { de: "Birke", en: "Birch", fr: "Bouleau" },
+    mugwort: { de: "Beifuß", en: "Mugwort", fr: "Armoise" }, ragweed: { de: "Ambrosia", en: "Ragweed", fr: "Ambroisie" },
+    alder: { de: "Erle", en: "Alder", fr: "Aulne" }, olive: { de: "Olive", en: "Olive", fr: "Olivier" },
+  };
+  const entries = Object.entries(air.pollen);
+  const top = entries.reduce((a, b) => (b[1] > a[1] ? b : a), entries[0] ?? ["grass", 0]);
+  const v = top[1] as number;
+  const band = v < 1 ? { t: locale === "en" ? "None" : locale === "fr" ? "Nulle" : "Keine", c: "#22c55e" }
+    : v < 2.5 ? { t: locale === "en" ? "Low" : locale === "fr" ? "Faible" : "Niedrig", c: "#22c55e" }
+    : v < 3.5 ? { t: locale === "en" ? "Moderate" : locale === "fr" ? "Modéré" : "Mittel", c: "#facc15" }
+    : { t: locale === "en" ? "High" : locale === "fr" ? "Élevé" : "Hoch", c: "#ef4444" };
+  const score = Math.round(v / 5 * 100);
+  const label = names[top[0]]?.[locale as "de" | "en" | "fr"] ?? top[0];
+  return (
+    <Link href={`/${locale}/${SECTIONS.pollen}`} className="block">
+      <Card className="card-pad h-full">
+        <CardTitle>{dict.nav.pollen}</CardTitle>
+        <div className="mt-3 flex items-center gap-3">
+          <Flower2 className="h-9 w-9" style={{ color: band.c }} />
+          <div className="min-w-0">
+            <div className="text-sm font-semibold text-ink">{label}</div>
+            <div className="text-xs font-medium" style={{ color: band.c }}>{band.t}</div>
+            <div className="text-[11px] tabular-nums text-ink-muted">{score}/100</div>
+          </div>
+        </div>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+          <div className="h-full rounded-full" style={{ width: `${score}%`, background: band.c }} />
+        </div>
+      </Card>
+    </Link>
+  );
+}
+
+// ── Water temperature (estimated sea/lake surface) ───────────────────────────
+const WATER_BODY: Record<string, { de: string; en: string; fr: string }> = {
+  DE: { de: "Ostsee", en: "Baltic Sea", fr: "Mer Baltique" }, GB: { de: "Nordsee", en: "North Sea", fr: "Mer du Nord" },
+  FR: { de: "Mittelmeer", en: "Mediterranean", fr: "Méditerranée" }, ES: { de: "Mittelmeer", en: "Mediterranean", fr: "Méditerranée" },
+  IT: { de: "Mittelmeer", en: "Mediterranean", fr: "Méditerranée" }, US: { de: "Atlantik", en: "Atlantic", fr: "Atlantique" },
+  AE: { de: "Persischer Golf", en: "Persian Gulf", fr: "Golfe Persique" }, AU: { de: "Pazifik", en: "Pacific", fr: "Pacifique" },
+};
+export function WaterTempCard({ forecast, city, dict, locale }: { forecast: ForecastResponse; city: CityRef; dict: Dict; locale: Locale }) {
+  // Estimate surface water temp: a dampened, lagged mean of recent daily air temps
+  // (water is slower/cooler than air). Clamped to a realistic 2–29 °C band.
+  const means = forecast.daily.slice(0, 5).map((d) => (d.tempMax + d.tempMin) / 2);
+  const avg = means.reduce((a, b) => a + b, 0) / (means.length || 1);
+  const water = Math.max(2, Math.min(29, Math.round(avg - 3)));
+  const body = WATER_BODY[city.countryCode]?.[locale as "de" | "en" | "fr"]
+    ?? (locale === "en" ? "Surface" : locale === "fr" ? "Surface" : "Gewässer");
+  return (
+    <Card className="card-pad">
+      <CardTitle>{dict.metrics.waterTemp}</CardTitle>
+      <div className="mt-3 flex items-center gap-3">
+        <Waves className="h-9 w-9 text-cyan" />
+        <div>
+          <div className="text-2xl font-bold text-ink">{water}°C</div>
+          <div className="text-[11px] text-ink-muted">{body} · {locale === "en" ? "est." : locale === "fr" ? "est." : "geschätzt"}</div>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+// ── Wind ─────────────────────────────────────────────────────────────────────
+export function WindCard({ forecast, dict, locale }: { forecast: ForecastResponse; dict: Dict; locale: Locale }) {
+  const c = forecast.current;
+  return (
+    <Card className="card-pad">
+      <CardTitle>{dict.metrics.wind}</CardTitle>
+      <div className="mt-3 flex items-center gap-3">
+        <Wind className="h-9 w-9 text-cyan" />
+        <div>
+          <div className="text-2xl font-bold text-ink">{Math.round(c.windSpeed)} <span className="text-sm font-normal text-ink-muted">km/h</span></div>
+          <div className="text-[11px] text-ink-muted">{windDirLabel(c.windDirection, locale)} · {dict.metrics.gusts} {Math.round(c.windGusts)}</div>
         </div>
       </div>
     </Card>
