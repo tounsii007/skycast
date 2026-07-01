@@ -10,6 +10,7 @@ import { HourlyStrip } from "@/components/weather/HourlyStrip";
 import { DailyList } from "@/components/weather/DailyList";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { SunPathCard, SevereCard, AqiCard, MoonCard, PrecipCard, UvCard } from "@/components/dashboard/cards";
+import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
 import { SECTIONS } from "@/components/shell/nav";
 
 // H1 phrasing per the brief: "Wetter Berlin heute" / "Weather in Berlin today".
@@ -48,6 +49,8 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
 
   return (
     <div className="mx-auto max-w-[1400px]">
+      {/* Persist this city so Pollen/Air-quality/… follow it when navigated to next. */}
+      <SetActiveLocation name={city.name} lat={city.lat} lon={city.lon} cc={city.countryCode} slug={city.slug} countrySlug={city.countrySlug} />
       {/* Breadcrumb + H1 */}
       <nav className="mb-2 flex items-center gap-1.5 text-xs text-ink-muted">
         <Link href={`/${locale}`} className="hover:text-ink">{dict.nav.overview}</Link>

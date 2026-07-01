@@ -9,6 +9,8 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { useSettings } from "@/components/providers/Settings";
+import { withLoc, CITY_AWARE } from "@/lib/loc-link";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -19,6 +21,7 @@ interface Props {
 
 export function Sidebar({ locale, dict, location }: Props) {
   const pathname = usePathname();
+  const { location: activeLoc } = useSettings();
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col gap-4 overflow-y-auto border-r border-white/[0.06] px-4 py-5 no-scrollbar lg:flex">
@@ -35,8 +38,10 @@ export function Sidebar({ locale, dict, location }: Props) {
       {/* Nav */}
       <nav className="flex flex-col gap-0.5">
         {NAV.map((item) => {
-          const href = item.href(locale);
-          const active = href === `/${locale}` ? pathname === `/${locale}` : pathname.startsWith(href);
+          const base = item.href(locale);
+          const seg = base.split("/").pop() || "";
+          const href = CITY_AWARE.has(seg) ? withLoc(base, activeLoc) : base;
+          const active = base === `/${locale}` ? pathname === `/${locale}` : pathname.startsWith(base);
           return (
             <Link
               key={item.key}

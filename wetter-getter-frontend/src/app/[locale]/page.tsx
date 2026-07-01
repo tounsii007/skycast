@@ -11,6 +11,7 @@ import { HourlyStrip } from "@/components/weather/HourlyStrip";
 import { DailyList } from "@/components/weather/DailyList";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { SunPathCard, SevereCard, AqiCard, RadarCard, MoonCard, PrecipCard, UvCard, PollenCard, WaterTempCard, WindCard } from "@/components/dashboard/cards";
+import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
 
 export const revalidate = 900;
 
@@ -23,6 +24,8 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="mx-auto max-w-[1400px]">
+      {/* Home city — resets the active location so sub-views follow the overview city. */}
+      <SetActiveLocation name={city.name} lat={city.lat} lon={city.lon} cc={city.countryCode} />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
         {/* Main column */}
         <div className="flex min-w-0 flex-col gap-4">

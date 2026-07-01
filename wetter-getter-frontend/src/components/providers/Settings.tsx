@@ -5,15 +5,28 @@ export type TempUnit = "c" | "f";
 export type WindUnit = "kmh" | "mph";
 export type Theme = "dark" | "light" | "system";
 
+// The "active location" — the city whose data every view follows. Persisted so that
+// navigating from a city page to Pollen / Air quality / etc. keeps showing THAT city.
+export interface ActiveLocation {
+  name: string;
+  lat: number;
+  lon: number;
+  cc?: string;
+  slug?: string;
+  countrySlug?: string;
+}
+
 interface SettingsState {
   theme: Theme;
   unit: TempUnit;
   wind: WindUnit;
   favorites: string[]; // city slugs
+  location: ActiveLocation | null;
   setTheme: (t: Theme) => void;
   setUnit: (u: TempUnit) => void;
   setWind: (w: WindUnit) => void;
   toggleFavorite: (slug: string) => void;
+  setLocation: (loc: ActiveLocation) => void;
 }
 
 const Ctx = createContext<SettingsState | null>(null);
@@ -32,6 +45,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const [unit, setUnitState] = useState<TempUnit>("c");
   const [wind, setWindState] = useState<WindUnit>("kmh");
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [location, setLocationState] = useState<ActiveLocation | null>(null);
 
   useEffect(() => {
     try {
@@ -39,7 +53,12 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       const u = (localStorage.getItem("wg-unit") as TempUnit) || "c";
       const w = (localStorage.getItem("wg-wind") as WindUnit) || "kmh";
       const f = JSON.parse(localStorage.getItem("wg-fav") || "[]");
+      const l = JSON.parse(localStorage.getItem("wg-loc") || "null");
       setThemeState(t); setUnitState(u); setWindState(w); setFavorites(Array.isArray(f) ? f : []);
+      // Only seed from storage if a child (SetActiveLocation for the current view) hasn't
+      // already set it this commit — otherwise the stored (older) city would clobber the
+      // one just viewed, since both effects fire in the same passive phase.
+      if (l && typeof l.lat === "number") setLocationState((cur) => cur ?? l);
       applyTheme(t);
     } catch { /* ignore */ }
   }, []);
@@ -54,9 +73,16 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       return next;
     });
   }, []);
+  const setLocation = useCallback((loc: ActiveLocation) => {
+    setLocationState((prev) => {
+      if (prev && prev.lat === loc.lat && prev.lon === loc.lon) return prev; // no-op → avoids re-render loops
+      try { localStorage.setItem("wg-loc", JSON.stringify(loc)); } catch { /* ignore */ }
+      return loc;
+    });
+  }, []);
 
   return (
-    <Ctx.Provider value={{ theme, unit, wind, favorites, setTheme, setUnit, setWind, toggleFavorite }}>
+    <Ctx.Provider value={{ theme, unit, wind, favorites, location, setTheme, setUnit, setWind, toggleFavorite, setLocation }}>
       {children}
     </Ctx.Provider>
   );

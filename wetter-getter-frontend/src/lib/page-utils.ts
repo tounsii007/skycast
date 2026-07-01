@@ -16,10 +16,11 @@ export async function resolvePage(
   const lat = typeof sp.lat === "string" ? Number(sp.lat) : undefined;
   const lon = typeof sp.lon === "string" ? Number(sp.lon) : undefined;
   const name = typeof sp.name === "string" ? sp.name : undefined;
+  const cc = typeof sp.cc === "string" ? sp.cc : undefined;
 
   let city: CityRef = DEFAULT_CITY;
   if (lat != null && lon != null && !Number.isNaN(lat) && !Number.isNaN(lon)) {
-    city = { ...DEFAULT_CITY, name: name ?? DEFAULT_CITY.name, lat, lon, slug: "", countrySlug: "", country: "" };
+    city = { ...DEFAULT_CITY, name: name ?? DEFAULT_CITY.name, lat, lon, countryCode: cc ?? "", slug: "", countrySlug: "", country: cc ?? "" };
   }
   return { locale: locale as Locale, dict: getDict(locale as Locale), city };
 }
