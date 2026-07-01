@@ -59,6 +59,7 @@ export function buildCityMetadata(city: CityRef, locale: Locale): Metadata {
     LOCALES.map((l) => [LOCALE_META[l].htmlLang, `${SITE}/${l}/${ROUTE[l].weather}/${cs}/${city.slug}`])
   );
   const canonical = `${SITE}/${locale}/${ROUTE[locale].weather}/${cs}/${city.slug}`;
+  const og = `${SITE}/og?city=${encodeURIComponent(city.name)}&country=${encodeURIComponent(city.country)}`;
 
   return {
     title: { absolute: title }, description,
@@ -66,8 +67,8 @@ export function buildCityMetadata(city: CityRef, locale: Locale): Metadata {
     openGraph: {
       type: "website", title, description, url: canonical, siteName: brand,
       locale: LOCALE_META[locale].ogLocale,
-      images: [{ url: city.image, width: 1200, height: 630, alt: city.name }],
+      images: [{ url: og, width: 1200, height: 630, alt: city.name }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [city.image] },
+    twitter: { card: "summary_large_image", title, description, images: [og] },
   };
 }
