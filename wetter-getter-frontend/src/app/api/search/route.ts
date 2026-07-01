@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { searchPlaces, flagEmoji } from "@/lib/db";
+import { searchAliases } from "@/lib/place-aliases";
 import { CITIES } from "@/lib/cities";
 
 // Autocomplete: query the Postgres places store (5M rows). Falls back to the curated
@@ -10,7 +11,7 @@ export async function GET(req: NextRequest) {
 
   let places = await searchPlaces(q, 8);
 
-  let results = places.map((p) => ({
+  const dbResults = places.map((p) => ({
     id: p.id,
     name: p.name,
     country: p.country,
@@ -21,6 +22,15 @@ export async function GET(req: NextRequest) {
     slug: p.slug, // the DB slug (matches resolvePlaceBySlug); re-slugifying broke ö→oe cities
     population: p.population,
   }));
+
+  // Famous islands/regions (Djerba, Mallorca, Teneriffa …) aren't populated places in the
+  // DB — inject curated aliases FIRST so they rank above unrelated same-named hamlets.
+  const aliasResults = searchAliases(q).map((a, i) => ({
+    id: -1 - i, name: a.name, country: a.country, countryCode: a.countryCode,
+    flag: flagEmoji(a.countryCode), lat: a.lat, lon: a.lon, slug: a.slug, population: a.population,
+  }));
+  const seen = new Set(aliasResults.map((a) => `${a.slug}|${a.countryCode}`));
+  let results = [...aliasResults, ...dbResults.filter((r) => !seen.has(`${r.slug}|${r.countryCode}`))].slice(0, 8);
 
   if (results.length === 0) {
     const ql = q.toLowerCase();

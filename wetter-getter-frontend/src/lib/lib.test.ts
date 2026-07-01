@@ -3,6 +3,7 @@ import { slugify, regionName } from "./utils";
 import { placeToDashboardUrl } from "./geolocate";
 import { withLoc, CITY_AWARE } from "./loc-link";
 import { codeForCountrySlug } from "./countries";
+import { searchAliases } from "./place-aliases";
 import { imageForPlace, CITY_IMAGES } from "./city-images";
 import { moonInfo, offsetTime, nextFullMoon, nextNewMoon, moonTimes, moonPhaseGeometry } from "./astro";
 
@@ -80,6 +81,24 @@ describe("codeForCountrySlug — localized country resolution", () => {
   });
   it("returns undefined for unknown slugs", () => {
     expect(codeForCountrySlug("atlantis")).toBeUndefined();
+  });
+});
+
+describe("searchAliases — famous islands/regions missing from the places DB", () => {
+  it("resolves island names the DB lacks to the right country + city", () => {
+    expect(searchAliases("djerba")[0]).toMatchObject({ countryCode: "TN", slug: "houmt-souk" });
+    expect(searchAliases("mallorca")[0]).toMatchObject({ countryCode: "ES", slug: "palma" });
+    expect(searchAliases("tenerife")[0]).toMatchObject({ countryCode: "ES" });
+  });
+  it("folds accents/umlauts and German spellings", () => {
+    expect(searchAliases("teneriffe")[0].name).toBe("Teneriffa"); // German spelling
+    expect(searchAliases("kreta")[0].countryCode).toBe("GR");
+    expect(searchAliases("rügen")[0].countryCode).toBe("DE");
+  });
+  it("prefix-matches and ignores too-short/unknown queries", () => {
+    expect(searchAliases("mall").some((p) => p.slug === "palma")).toBe(true);
+    expect(searchAliases("z")).toEqual([]);
+    expect(searchAliases("xyzzy")).toEqual([]);
   });
 });
 
