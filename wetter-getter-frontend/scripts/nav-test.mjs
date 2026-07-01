@@ -105,6 +105,10 @@ async function run() {
     check("search 'an der lahn' → Limburg an der Lahn", lahn.includes("Limburg an der Lahn"));
     const berlin = await j("berlin");
     check("search 'berlin' still ranks Berlin first", berlin[0] === "Berlin");
+    // Accent/umlaut-insensitive: ASCII spelling finds the umlaut city, ranked first.
+    check("search 'munchen' → München first", (await j("munchen"))[0] === "München");
+    check("search 'koln' → Köln first", (await j("koln"))[0] === "Köln");
+    check("search 'luneburg' → Lüneburg", (await j("luneburg")).includes("Lüneburg"));
   }
 
   console.log(`\n${pass} passed, ${fail} failed`);

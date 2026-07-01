@@ -57,6 +57,17 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
     // trigram index can't help, so keep the plain prefix match there.
     const ql = query.toLowerCase();
     const substr = ql.length >= 3;
+    // For ≥3 chars, fold accents/umlauts (f_unaccent: München→munchen, Köln→koln) so
+    // "munchen"/"koln"/"luneburg" find their cities — matched via the f_unaccent trigram
+    // indexes (places_name_unaccent_trgm / places_ascii_unaccent_trgm). For 1–2 chars keep
+    // the plain prefix path (fast via places_l{name,ascii}_prefix; trigram needs ≥3 chars).
+    const col = (c: string) => (substr ? `f_unaccent(lower(${c}))` : `lower(${c})`);
+    const val = (x: string) => (substr ? `f_unaccent(${x})` : x);
+    const where = `${col("ascii_name")} LIKE ${val("$1")} OR ${col("name")} LIKE ${val("$1")}`;
+    const isPrefix = `(${col("ascii_name")} LIKE ${val("$2")} OR ${col("name")} LIKE ${val("$2")})`;
+    // Exact-name match ranks first: some major cities (München!) have population 0 in this
+    // import, so a pure population sort buries them under smaller same-prefix towns.
+    const isExact = `(${col("name")} = ${val("$4")} OR ${col("ascii_name")} = ${val("$4")})`;
     const pattern = substr ? `%${ql}%` : `${ql}%`;
     const prefix = `${ql}%`;
     // OFFSET 0 optimization fence: resolve the (selective) index match first, then rank.
@@ -67,15 +78,15 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
          FROM (
            SELECT id, name, slug, ascii_name, latitude, longitude, country_code,
                   admin1_code, timezone, population, feature_code,
-                  (lower(ascii_name) LIKE $2 OR lower(name) LIKE $2) AS is_prefix
+                  ${isExact} AS is_exact, ${isPrefix} AS is_prefix
              FROM places
-            WHERE lower(ascii_name) LIKE $1 OR lower(name) LIKE $1
+            WHERE ${where}
             OFFSET 0
          ) m
          LEFT JOIN countries c ON c.code = m.country_code
-        ORDER BY m.is_prefix DESC, m.population DESC NULLS LAST
+        ORDER BY m.is_exact DESC, m.is_prefix DESC, m.population DESC NULLS LAST
         LIMIT $3`,
-      [pattern, prefix, limit]
+      [pattern, prefix, limit, ql]
     );
     return rows.map((r: any) => ({
       id: Number(r.id),
