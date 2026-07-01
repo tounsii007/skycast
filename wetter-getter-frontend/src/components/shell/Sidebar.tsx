@@ -76,7 +76,7 @@ export function Sidebar({ locale, dict, location }: Props) {
           </Link>
         )}
 
-        {/* Premium card */}
+        {/* PREMIUM card (temporarily disabled — kept for re-enabling later)
         <div className="relative overflow-hidden rounded-xl border border-sun/20 bg-gradient-to-br from-warm/15 to-primary/10 p-3.5">
           <div className="flex items-center gap-2">
             <span className="text-sm font-semibold text-ink">{dict.brand} {dict.common.premium}</span>
@@ -90,6 +90,7 @@ export function Sidebar({ locale, dict, location }: Props) {
             {dict.common.learnMore}
           </Link>
         </div>
+        */}
 
         {/* Controls */}
         <div className="flex flex-col gap-3 rounded-xl border border-white/[0.06] p-3">

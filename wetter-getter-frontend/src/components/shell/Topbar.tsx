@@ -29,12 +29,14 @@ export function Topbar({ locale, dict }: { locale: Locale; dict: Dict }) {
         <Link href={`/${locale}/${SECTIONS.locations}`} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-sun" aria-label="Favorites">
           <Star className="h-4 w-4" />
         </Link>
+        {/* PREMIUM (temporarily disabled — kept for re-enabling later)
         <Link
           href={`/${locale}/${SECTIONS.premium}`}
           className="hidden items-center gap-1.5 rounded-full bg-sun-grad px-3.5 py-2 text-xs font-bold text-base-900 shadow-glow-sun transition hover:brightness-105 sm:flex"
         >
           <Crown className="h-4 w-4" /> {dict.common.premium}
         </Link>
+        */}
         <div className="lg:hidden">
           <LanguageSwitch locale={locale} compact />
         </div>
