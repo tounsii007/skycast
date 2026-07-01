@@ -4,6 +4,10 @@ import { commonsImage } from "./wiki";
 // (Wikidata P18) is missing, dated (Kairouan's was a 1899 b/w photo), or unappealing.
 // Keyed by DB slug — checked BEFORE the live wiki lookup so it always wins.
 export const CURATED_COMMONS: Record<string, string> = {
+  // Germany — postcard views chosen over the plainer auto photo.
+  luneburg: "Am Sande Lüneburg.jpg",                      // Am Sande square at dusk
+  bamberg: "Bamberg klein Venedig-20200415-RM-163921.jpg", // Little Venice on the Regnitz
+  // Tunisia
   kairouan: "Grande Mosquée de Kairouan, vue d'ensemble.jpg", // Great Mosque, modern colour
   tozeur: "Tozeur Avenue Habib Bourguiba.JPG",
   hammamet: "Hammamet Tunisia.jpg",
