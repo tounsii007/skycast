@@ -56,6 +56,23 @@ export function RadarMini({
         <circle cx="205" cy="108" r="6" fill="#f97316" opacity="0.7" />
       </g>
       )}
+      {/* rotating radar sweep — a live scanning line with a fading trailing sector */}
+      {showCells && (
+        <g transform="translate(150 130)">
+          <defs>
+            <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#38bdf8" stopOpacity="0" />
+              <stop offset="1" stopColor="#38bdf8" stopOpacity="0.5" />
+            </linearGradient>
+          </defs>
+          <g>
+            <path d="M0 0 L150 -26 A152 152 0 0 1 150 26 Z" fill="url(#sweep)" opacity="0.5" />
+            <line x1="0" y1="0" x2="152" y2="0" stroke="#7dd3fc" strokeWidth="1.5" opacity="0.85" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite" />
+          </g>
+        </g>
+      )}
+
       {/* city markers (dots always; labels only when scale is small — the full-page
           map draws its own fixed-size HTML labels via showLabels=false) */}
       {cities.map((c) => (
