@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Play, Pause } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 
 interface Frame { time: number; path: string }
+interface LabelItem { marker: any; name: string; priority: number } // priority: higher wins collisions
 
 // Real slippy map (dark CartoDB tiles) with nearby-city labels (from Postgres) and an
 // optional LIVE precipitation radar overlay (RainViewer) with a play/scrub timeline.
@@ -19,54 +20,86 @@ export function LeafletMap({
   const mapRef = useRef<any>(null);
   const LRef = useRef<any>(null);
   const radarLayer = useRef<any>(null);
+  const labelsRef = useRef<LabelItem[]>([]);
   const [frames, setFrames] = useState<Frame[]>([]);
   const [host, setHost] = useState("");
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(controls);
+  const [ready, setReady] = useState(false); // map instance created — safe to add overlays
+
+  // Greedy label de-clutter: place labels by priority (center city first, then by
+  // population) and hide any whose box would overlap an already-placed one. Re-runs on
+  // zoom/pan so more labels appear as you zoom in — no overlapping city names.
+  const declutter = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
+    const items = [...labelsRef.current].sort((a, b) => b.priority - a.priority);
+    for (const it of items) {
+      const el = it.marker.getTooltip?.()?.getElement?.();
+      if (!el) continue;
+      const p = map.latLngToContainerPoint(it.marker.getLatLng());
+      const fs = it.priority === Infinity ? 12.5 : 11;
+      const w = it.name.length * fs * 0.6 + 8; // estimated label width (right of the dot)
+      const h = fs + 8;
+      const box = { x0: p.x, y0: p.y - h / 2, x1: p.x + 9 + w, y1: p.y + h / 2 };
+      const hit = placed.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0);
+      if (hit) { el.style.display = "none"; }
+      else { el.style.display = ""; placed.push(box); }
+    }
+  }, []);
 
   // Init map (re-init when the location changes).
   useEffect(() => {
     let cancelled = false;
+    labelsRef.current = [];
     (async () => {
       const L = (await import("leaflet")).default;
       if (cancelled || !elRef.current) return;
       LRef.current = L;
       const map = L.map(elRef.current, {
-        center: [lat, lon], zoom, zoomControl: false, attributionControl: false,
+        center: [lat, lon], zoom, minZoom: 3, maxZoom: 18, zoomControl: false, attributionControl: false,
         dragging: interactive, scrollWheelZoom: false, doubleClickZoom: interactive,
         touchZoom: interactive, boxZoom: interactive, keyboard: interactive,
       });
       mapRef.current = map;
+      // Base map: CARTO dark supports z0–20, so every zoom level is covered.
       L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd", maxZoom: 19,
+        subdomains: "abcd", maxZoom: 20, maxNativeZoom: 20,
       }).addTo(map);
       if (interactive) L.control.zoom({ position: "topright" }).addTo(map);
-      L.circleMarker([lat, lon], { radius: 6, color: "#38bdf8", fillColor: "#38bdf8", fillOpacity: 1, weight: 2 })
+      const center = L.circleMarker([lat, lon], { radius: 6, color: "#38bdf8", fillColor: "#38bdf8", fillOpacity: 1, weight: 2 })
         .addTo(map)
-        .bindTooltip(name || "", { permanent: true, direction: "right", className: "wg-tt wg-tt-city", offset: [6, 0] });
-      setTimeout(() => map.invalidateSize(), 50);
+        .bindTooltip(name || "", { permanent: true, direction: "right", className: "wg-tt wg-tt-city", offset: [7, 0] });
+      if (name) labelsRef.current.push({ marker: center, name, priority: Infinity });
+      map.on("zoomend moveend", declutter);
+      setTimeout(() => { map.invalidateSize(); declutter(); }, 50);
+      setReady(true);
     })();
-    return () => { cancelled = true; mapRef.current?.remove(); mapRef.current = null; };
+    return () => { cancelled = true; setReady(false); mapRef.current?.remove(); mapRef.current = null; labelsRef.current = []; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lat, lon]);
 
-  // Nearby city labels.
+  // Nearby city labels (only once the map exists — avoids a fetch-beats-init race).
   useEffect(() => {
-    if (!cities) return;
+    if (!cities || !ready) return;
     let alive = true;
     fetch(`/api/map/nearby?lat=${lat}&lon=${lon}`).then((r) => r.json()).then((d) => {
       if (!alive || !mapRef.current || !LRef.current) return;
       const L = LRef.current;
       (d.cities || []).forEach((c: any) => {
         if (Math.abs(c.lat - lat) < 0.05 && Math.abs(c.lon - lon) < 0.05) return; // skip the center
-        L.circleMarker([c.lat, c.lon], { radius: 3, color: "#fff", fillColor: "#fff", fillOpacity: 0.9, weight: 1 })
+        const m = L.circleMarker([c.lat, c.lon], { radius: 3, color: "#fff", fillColor: "#fff", fillOpacity: 0.9, weight: 1 })
           .addTo(mapRef.current)
-          .bindTooltip(c.name, { permanent: true, direction: "right", className: "wg-tt", offset: [5, 0] });
+          .bindTooltip(c.name, { permanent: true, direction: "right", className: "wg-tt", offset: [6, 0] });
+        // Population drives collision priority so the biggest cities keep their labels.
+        labelsRef.current.push({ marker: m, name: c.name, priority: c.population || 0 });
       });
+      declutter();
     }).catch(() => {});
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lat, lon, cities]);
+  }, [lat, lon, cities, ready]);
 
   // RainViewer radar frames.
   useEffect(() => {
@@ -83,12 +116,15 @@ export function LeafletMap({
 
   // Apply the active radar frame.
   useEffect(() => {
-    if (!radar || !mapRef.current || !LRef.current || !frames[idx]) return;
+    if (!radar || !ready || !mapRef.current || !LRef.current || !frames[idx]) return;
     const L = LRef.current;
     const url = `${host}${frames[idx].path}/256/{z}/{x}/{y}/4/1_1.png`;
     if (radarLayer.current) mapRef.current.removeLayer(radarLayer.current);
-    radarLayer.current = L.tileLayer(url, { opacity: 0.72, maxZoom: 19 }).addTo(mapRef.current);
-  }, [idx, frames, host, radar]);
+    // RainViewer radar tiles only exist up to ~z8; beyond that the API returns a
+    // "Zoom Level Not Supported" placeholder. maxNativeZoom caps requests at z8 and lets
+    // Leaflet upscale the coarse (inherently blurry) radar for deeper zooms.
+    radarLayer.current = L.tileLayer(url, { opacity: 0.72, maxZoom: 20, maxNativeZoom: 8 }).addTo(mapRef.current);
+  }, [idx, frames, host, radar, ready]);
 
   // Animate.
   useEffect(() => {
