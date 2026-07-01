@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { localizedCountry, localizedCity, localizedRegion, placeContext } from "@/lib/place-i18n";
+import { localizedCountry, localizedCity, localizedRegion, placeContext, looksReversedArabic } from "@/lib/place-i18n";
 import { LOCALES } from "@/lib/i18n";
 
 const LANGS = LOCALES.map((l) => l.code);
@@ -153,11 +153,36 @@ describe("city exonyms localize per language", () => {
   });
 });
 
+describe("looksReversedArabic — upstream reversed-Arabic geocoding corruption", () => {
+  it("flags reversed Arabic (teh-marbuta / alef-maksura followed by a letter)", () => {
+    expect(looksReversedArabic("ةيدهملا")).toBe(true); // "المهدية" backwards
+    expect(looksReversedArabic("ةنيدملا ةسوس")).toBe(true); // "سوسة المدينة" backwards
+  });
+  it("does NOT flag correct Arabic (ة/ى only word-final)", () => {
+    expect(looksReversedArabic("المهدية")).toBe(false);
+    expect(looksReversedArabic("المدينة")).toBe(false);
+    expect(looksReversedArabic("معتمدية صفاقس المدينة")).toBe(false);
+    expect(looksReversedArabic("ولاية قابس")).toBe(false);
+    expect(looksReversedArabic("محافظة عمّان")).toBe(false);
+  });
+  it("ignores non-Arabic text", () => {
+    expect(looksReversedArabic("Landkreis Marburg-Biedenkopf")).toBe(false);
+  });
+});
+
 describe("placeContext — distinguishing locality, minus upstream corruption", () => {
-  it("drops an admin value that is the city/state name stored CHARACTER-REVERSED", () => {
-    // Real Open-Meteo data: Mahdia (TN) arrives with admin2 = "ةيدهملا", which is the
-    // city name "المهدية" backwards. It must NOT be shown as broken mirror-image text.
+  it("drops a reversed-Arabic admin value for ANY city, not just name-duplicates", () => {
+    // Mahdia (TN): admin2 = "ةيدهملا" (= "المهدية" backwards), no cleaner level → nothing.
     expect(placeContext({ name: "المهدية", admin1: "المهدية", admin2: "ةيدهملا", countryCode: "TN" })).toBeUndefined();
+    // A reversed admin that is NOT the city name is still dropped (general fix).
+    expect(placeContext({ name: "الخرطوم", admin1: "الخرطوم", admin2: "ةنيدملا ةسوس" })).toBeUndefined();
+  });
+
+  it("falls through a reversed level to a CLEANER admin level when one exists", () => {
+    // Sousse: admin3 "المدينة" is correct → used; the reversed admin2 is never reached.
+    expect(placeContext({ name: "سوسة", admin1: "سوسة", admin3: "المدينة", admin2: "ةنيدملا ةسوس" })).toBe("المدينة");
+    // Reversed admin3 skipped, correct admin2 used instead.
+    expect(placeContext({ name: "صفاقس", admin1: "صفاقس", admin3: "ةنيدملا", admin2: "معتمدية صفاقس المدينة" })).toBe("معتمدية صفاقس المدينة");
   });
 
   it("still drops an admin value equal to the city or the state", () => {
@@ -167,5 +192,6 @@ describe("placeContext — distinguishing locality, minus upstream corruption", 
 
   it("returns a genuine distinguishing locality unchanged", () => {
     expect(placeContext({ name: "Enkheim", admin1: "Hesse", admin3: "Frankfurt am Main" })).toBe("Frankfurt am Main");
+    expect(placeContext({ name: "Marburg", admin1: "Hessen", admin3: "Landkreis Marburg-Biedenkopf" })).toBe("Landkreis Marburg-Biedenkopf");
   });
 });

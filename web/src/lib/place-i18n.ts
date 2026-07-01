@@ -715,6 +715,18 @@ export function canonicalCityName(
   return raw;
 }
 
+/** Detects an Arabic string whose characters are in REVERSED (visual) order — a known
+ *  Open-Meteo geocoding-data corruption that affects many Arabic admin names, e.g.
+ *  Mahdia's admin2 "ةيدهملا" (= "المهدية" backwards) or Sousse's "ةنيدملا ةسوس"
+ *  (= "سوسة المدينة" backwards). Signal: a teh-marbuta (ة) or alef-maksura (ى) only
+ *  ever occurs word-FINALLY in correct Arabic, so one immediately FOLLOWED by another
+ *  Arabic letter (rather than a space or end-of-string) means the word is reversed.
+ *  Correct multi-word values ("معتمدية صفاقس المدينة", "ولاية قابس") never match. */
+const REVERSED_ARABIC = /[ةى][ء-ي]/;
+export function looksReversedArabic(s: string): boolean {
+  return REVERSED_ARABIC.test(s);
+}
+
 /** A disambiguating locality for same-name places — e.g. searching "Höchst"
  *  returns several towns; this resolves "Frankfurt am Main" vs "Odenwaldkreis" vs
  *  "Wetteraukreis". Picks the most useful admin level BELOW the state: admin3
@@ -737,12 +749,15 @@ export function placeContext(p: {
     const raw = a?.trim();
     if (!raw) continue;
     const v = canonicalCityName(raw, { admin1: p.admin1, countryCode: p.countryCode });
+    // Skip any admin value whose Arabic characters arrive in reversed (visual) order —
+    // a broad Open-Meteo corruption across Arabic cities. Skipping (not returning) lets
+    // a cleaner admin level (e.g. a correct admin3) still be used as the context.
+    if (looksReversedArabic(v)) continue;
     const low = v.toLowerCase();
     if (low === nameLow || low === stateLow) continue;
-    // Skip an admin value that is just the city/state name stored CHARACTER-REVERSED —
-    // an upstream Arabic geocoding-data corruption (e.g. Mahdia's admin2 arrives as
-    // "ةيدهملا", which is "المهدية" backwards). Without this it renders as broken,
-    // mirror-image text next to the correct city name.
+    // Also skip a value that is the city/state name stored CHARACTER-REVERSED in ANY
+    // script (belt-and-suspenders for reversals the Arabic heuristic above can't see,
+    // e.g. a name with no teh-marbuta): if reversing it yields the city/state, drop it.
     const rev = reversed(low);
     if (rev === nameLow || rev === stateLow) continue;
     return v;
