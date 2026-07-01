@@ -61,7 +61,7 @@ export function buildCityMetadata(city: CityRef, locale: Locale): Metadata {
   const canonical = `${SITE}/${locale}/${ROUTE[locale].weather}/${cs}/${city.slug}`;
 
   return {
-    title, description,
+    title: { absolute: title }, description,
     alternates: { canonical, languages },
     openGraph: {
       type: "website", title, description, url: canonical, siteName: brand,
