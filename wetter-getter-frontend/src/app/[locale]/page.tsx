@@ -4,6 +4,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
 import { loadDashboard } from "@/lib/bundle";
+import { DEFAULT_CITY } from "@/lib/cities";
 import { SECTIONS } from "@/components/shell/nav";
 import { HeroCard } from "@/components/weather/HeroCard";
 import { CityCard } from "@/components/weather/CityCard";
@@ -12,20 +13,31 @@ import { DailyList } from "@/components/weather/DailyList";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { SunPathCard, SevereCard, AqiCard, RadarCard, MoonCard, PrecipCard, UvCard, PollenCard, WaterTempCard, WindCard } from "@/components/dashboard/cards";
 import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
+import { GeolocateOnLoad } from "@/components/providers/GeolocateOnLoad";
+import { Suspense } from "react";
 
 export const revalidate = 900;
 
-export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function DashboardPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const dict = getDict(locale);
-  const { city, forecast, air, alerts, grid } = await loadDashboard();
+  // The overview follows a detected/selected location when passed (?lat&lon&name&cc);
+  // otherwise the default home city.
+  const sp = await searchParams;
+  const lat = Number(sp.lat), lon = Number(sp.lon);
+  const override = sp.lat && sp.lon && !Number.isNaN(lat) && !Number.isNaN(lon)
+    ? { ...DEFAULT_CITY, name: sp.name || DEFAULT_CITY.name, lat, lon, countryCode: sp.cc || "", country: sp.cc || "", countrySlug: "", slug: "" }
+    : undefined;
+  const { city, forecast, air, alerts, grid } = await loadDashboard(override);
 
   return (
     <div className="mx-auto max-w-[1400px]">
       {/* Home city — resets the active location so sub-views follow the overview city. */}
       <SetActiveLocation name={city.name} lat={city.lat} lon={city.lon} cc={city.countryCode} />
+      {/* Detect the user's exact location on app open and reflect it here. */}
+      <Suspense fallback={null}><GeolocateOnLoad locale={locale} /></Suspense>
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
         {/* Main column */}
         <div className="flex min-w-0 flex-col gap-4">

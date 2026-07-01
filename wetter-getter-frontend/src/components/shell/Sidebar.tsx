@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Crown, MapPin } from "lucide-react";
 import { NAV, SECTIONS } from "./nav";
 import { NavIcon } from "./NavIcon";
@@ -19,9 +20,31 @@ interface Props {
   location?: { name: string; country: string; temp: string; code: number; isDay: boolean; condition: string };
 }
 
+interface LiveConds { temp: string; code: number; isDay: boolean; condition: string }
+
 export function Sidebar({ locale, dict, location }: Props) {
   const pathname = usePathname();
   const { location: activeLoc } = useSettings();
+
+  // Follow the detected/active location: keep the server-rendered default city as the
+  // fallback, but once the user has an active location, fetch its live conditions so the
+  // card matches the dashboard hero (e.g. shows "Marburg an der Lahn", not Berlin).
+  const [live, setLive] = useState<LiveConds | null>(null);
+  const usingActive = !!activeLoc && (!location || activeLoc.name !== location.name);
+  useEffect(() => {
+    if (!usingActive || !activeLoc) { setLive(null); return; }
+    let off = false;
+    setLive(null);
+    fetch(`/api/current?lat=${activeLoc.lat}&lon=${activeLoc.lon}&locale=${locale}`)
+      .then((r) => r.json())
+      .then((d) => { if (!off && d?.current) setLive(d.current); })
+      .catch(() => { /* keep name-only until data arrives */ });
+    return () => { off = true; };
+  }, [usingActive, activeLoc?.lat, activeLoc?.lon, locale]);
+
+  const card = usingActive && activeLoc
+    ? { name: activeLoc.name, condition: live?.condition ?? "…", temp: live?.temp ?? "–", code: live?.code ?? 0, isDay: live?.isDay ?? true }
+    : location;
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col gap-4 overflow-y-auto border-r border-white/[0.06] px-4 py-5 no-scrollbar lg:flex">
@@ -63,19 +86,19 @@ export function Sidebar({ locale, dict, location }: Props) {
 
       <div className="mt-auto flex flex-col gap-3">
         {/* My location mini card */}
-        {location && (
-          <Link href={`/${locale}/${SECTIONS.locations}`} className="glass glass-hover block rounded-xl p-3">
+        {card && (
+          <Link href={withLoc(`/${locale}/${SECTIONS.locations}`, activeLoc)} className="glass glass-hover block rounded-xl p-3">
             <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-cyan">
               <MapPin className="h-3 w-3" /> {dict.common.myLocation}
             </div>
             <div className="mt-1 flex items-center justify-between">
               <div className="min-w-0">
-                <div className="truncate text-sm font-semibold text-ink">{location.name}</div>
-                <div className="truncate text-xs text-ink-muted">{location.condition}</div>
+                <div className="truncate text-sm font-semibold text-ink">{card.name}</div>
+                <div className="truncate text-xs text-ink-muted">{card.condition}</div>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-xl font-bold text-ink">{location.temp}</span>
-                <WeatherIcon code={location.code} isDay={location.isDay} className="h-6 w-6" />
+                <span className="text-xl font-bold text-ink">{card.temp}</span>
+                <WeatherIcon code={card.code} isDay={card.isDay} className="h-6 w-6" />
               </div>
             </div>
           </Link>

@@ -31,3 +31,6 @@ deploy/certs/
 # ── OS / editor ──────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+
+# Local IDE/session config
+.claude/

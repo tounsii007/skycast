@@ -92,6 +92,43 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
   }
 }
 
+// Reverse-geocode GPS coords to the nearest real place (for "detect my location").
+// Prefers a settlement of some size within a tight box, then falls back to the nearest
+// place of any size — so it resolves to the actual town (e.g. Marburg an der Lahn).
+export async function reverseGeocode(lat: number, lon: number): Promise<GeoPlace | null> {
+  const p = getPool();
+  if (!p) return null;
+  const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+  const query = async (minPop: number, box: number) => {
+    const { rows } = await p.query(
+      `SELECT p.id, p.name, p.slug, p.latitude, p.longitude, p.country_code,
+              p.admin1_code, p.timezone, p.population, p.feature_code, c.name AS country_name,
+              ( (p.latitude - $1) * (p.latitude - $1)
+                + (p.longitude - $2) * (p.longitude - $2) * $5 * $5 ) AS dist
+         FROM places p
+         LEFT JOIN countries c ON c.code = p.country_code
+        WHERE p.latitude BETWEEN $1 - $4 AND $1 + $4
+          AND p.longitude BETWEEN $2 - ($4 / $5) AND $2 + ($4 / $5)
+          AND p.population >= $3
+        ORDER BY dist ASC
+        LIMIT 1`,
+      [lat, lon, minPop, box, cosLat]
+    );
+    return rows[0];
+  };
+  try {
+    // A sizeable town nearby first; else the closest place of any size.
+    const r = (await query(3000, 0.4)) || (await query(200, 0.25)) || (await query(0, 0.6));
+    if (!r) return null;
+    return {
+      id: Number(r.id), name: r.name, slug: r.slug, latitude: r.latitude, longitude: r.longitude,
+      country: r.country_name ?? r.country_code, countryCode: r.country_code,
+      admin1: r.admin1_code ?? "", timezone: r.timezone ?? "auto",
+      population: r.population ? Number(r.population) : null, featureCode: r.feature_code ?? "",
+    };
+  } catch { return null; }
+}
+
 export interface NearbyCity { name: string; lat: number; lon: number; population: number }
 
 // Cities near a point, for map labels. Uses the places_lat_lon index over a small
