@@ -7,6 +7,7 @@ import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { SunArc } from "@/components/ui/SunArc";
+import { MoonVisual } from "@/components/ui/MoonVisual";
 import { LocalClock } from "@/components/ui/LocalClock";
 import { moonInfo, nextFullMoon, nextNewMoon, sunArcProgress, offsetTime, moonTimes } from "@/lib/astro";
 import { ArrowUp, ArrowDown } from "lucide-react";
@@ -58,7 +59,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <Card className="card-pad" hover={false}>
           <CardTitle right={<Moon className="h-5 w-5 text-slate-300" />}>{dict.metrics.moonPhase}</CardTitle>
           <div className="mt-3 flex items-center gap-5">
-            <div className="text-6xl">{m.emoji}</div>
+            <MoonVisual phase={m.phase} className="h-20 w-20 shrink-0 drop-shadow-[0_0_12px_rgba(226,232,240,0.15)]" />
             <div>
               <div className="text-xl font-semibold text-ink">{m.name}</div>
               <div className="text-sm text-ink-muted">{dict.metrics.illuminated} {m.illumination}%</div>
@@ -115,7 +116,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             {moonWeek.map(({ d, m: mm }, i) => (
               <div key={i} className="flex min-w-[64px] flex-col items-center gap-1 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-2.5">
                 <span className="text-[11px] text-ink-muted">{i === 0 ? t("Heute", "Today", "Auj.") : d.toLocaleDateString(locale, { weekday: "short" })}</span>
-                <span className="text-2xl">{mm.emoji}</span>
+                <MoonVisual phase={mm.phase} craters={false} className="h-8 w-8" />
                 <span className="text-[11px] font-medium text-ink">{mm.illumination}%</span>
               </div>
             ))}

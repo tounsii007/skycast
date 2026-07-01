@@ -31,6 +31,17 @@ export function moonInfo(date: Date, locale: Locale): MoonInfo {
   };
 }
 
+// Geometry for a rendered moon: the terminator is a half-ellipse whose x-radius shrinks
+// to 0 at the quarters. Returns the two arc parameters used to build the lit-area SVG
+// path (outer = bright limb semicircle, inner = terminator ellipse). Verified against the
+// four cardinal phases: new→zero lit, quarters→half, full→whole disc.
+export function moonPhaseGeometry(phase: number, R = 48): { rx: number; outerSweep: number; innerSweep: number } {
+  const rx = Math.cos(phase * 2 * Math.PI) * R; // signed: +R new, 0 quarters, -R full
+  const outerSweep = phase <= 0.5 ? 1 : 0;       // waxing → right limb lit, waning → left
+  const innerSweep = rx > 0 ? outerSweep : 1 - outerSweep; // crescent vs gibbous bulge
+  return { rx, outerSweep, innerSweep };
+}
+
 export function nextFullMoon(from: Date): Date {
   const days = from.getTime() / 86400000 - NEW_MOON_EPOCH;
   const phase = ((days % SYNODIC) + SYNODIC) % SYNODIC / SYNODIC;

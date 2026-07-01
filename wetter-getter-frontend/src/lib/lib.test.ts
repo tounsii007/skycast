@@ -4,7 +4,7 @@ import { placeToDashboardUrl } from "./geolocate";
 import { withLoc, CITY_AWARE } from "./loc-link";
 import { codeForCountrySlug } from "./countries";
 import { imageForPlace, CITY_IMAGES } from "./city-images";
-import { moonInfo, offsetTime, nextFullMoon, nextNewMoon, moonTimes } from "./astro";
+import { moonInfo, offsetTime, nextFullMoon, nextNewMoon, moonTimes, moonPhaseGeometry } from "./astro";
 
 describe("slugify", () => {
   it("ASCII-folds (matches the GeoNames DB slugs) and hyphenates", () => {
@@ -128,6 +128,19 @@ describe("astro", () => {
       expect(h).toBeGreaterThanOrEqual(0);
       expect(h).toBeLessThan(25 * 3600000);
     }
+  });
+  it("moonPhaseGeometry matches the cardinal phases", () => {
+    const R = 48;
+    // New moon: terminator ellipse == full radius (no lit area).
+    expect(moonPhaseGeometry(0, R).rx).toBeCloseTo(R, 5);
+    // Full moon: terminator == -R (lit path spans the whole disc).
+    expect(moonPhaseGeometry(0.5, R).rx).toBeCloseTo(-R, 5);
+    // Quarters: straight terminator (rx == 0 → half lit).
+    expect(moonPhaseGeometry(0.25, R).rx).toBeCloseTo(0, 5);
+    expect(moonPhaseGeometry(0.75, R).rx).toBeCloseTo(0, 5);
+    // Waxing lights the right limb, waning the left.
+    expect(moonPhaseGeometry(0.25, R).outerSweep).toBe(1);
+    expect(moonPhaseGeometry(0.75, R).outerSweep).toBe(0);
   });
   it("all 8 moon phases are named per locale", () => {
     // Sample a full synodic month → every phase name should appear.
