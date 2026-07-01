@@ -34,14 +34,15 @@ export function HeroCard({
   return (
     <section className="animate-fade-up">
       <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-glass">
-        {/* City backdrop */}
+        {/* City backdrop — anchored to the top so tall landmarks (domes, spires, the
+            Holstentor cones) are never clipped at the top; the foreground crops instead. */}
         <Image
           src={city.image}
           alt={city.name}
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 66vw"
-          className="object-cover"
+          className="object-cover object-top"
           unoptimized={city.image.includes("wikimedia")}
         />
         <div className="absolute inset-0" style={{ background: skin.overlay }} />
@@ -52,7 +53,7 @@ export function HeroCard({
         <WeatherAmbience kind={kind} />
 
         {/* Content */}
-        <div className="relative z-10 flex min-h-[300px] flex-col justify-between p-5 sm:p-7">
+        <div className="relative z-10 flex min-h-[300px] flex-col justify-between p-5 sm:min-h-[360px] sm:p-7">
           <div className="flex items-start justify-between">
             <div>
               {badge && (
