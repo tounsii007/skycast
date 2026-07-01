@@ -36,13 +36,17 @@ const OTHER_WORDS = { de: ["Overview", "Aperçu"], en: ["Übersicht", "Aperçu"]
 async function run() {
   console.log(`nav-test against ${BASE}\n`);
 
-  // 1 + 2: every view returns 200 and is in the right language, for each locale.
+  // 1 + 2: every view returns 200, is in the right language, has a heading, and shows no
+  // error boundary — for each locale.
+  const ERR = ["Application error:", "Internal Server Error", "__next_error__", "runtime-error"];
   for (const locale of ["de", "en", "fr"]) {
     for (const path of [`/${locale}`, ...SECTIONS.map((s) => `/${locale}/${s}`)]) {
       const { status, body } = await get(path);
       check(`200  ${path}`, status === 200);
       check(`lang(${locale}) ${path}`, body.includes(LANG_WORD[locale]));
       check(`no-leak(${locale}) ${path}`, !OTHER_WORDS[locale].some((w) => body.includes(">" + w + "<")));
+      check(`heading ${path}`, /<h1[\s>]/.test(body));
+      check(`no-error ${path}`, !ERR.some((e) => body.includes(e)));
     }
   }
 
@@ -63,6 +67,31 @@ async function run() {
     const { status, body } = await get(`/en/weather/germany/koln`);
     check("200 en city (koln)", status === 200);
     check("en city heading English", /Weather in K[oö]ln today/.test(body));
+  }
+
+  // 4: Geolocation on app open — reverse-geocode the user's real coords, live conditions,
+  //    and the dashboard reflecting the detected city in its hero.
+  const MARBURG = "lat=50.8021&lon=8.7666";
+  {
+    const { status, body } = await get(`/api/revgeo?${MARBURG}`);
+    check("200 /api/revgeo", status === 200);
+    check("revgeo → Marburg an der Lahn", body.includes("Marburg an der Lahn"));
+    check("revgeo → timezone Berlin", body.includes("Europe/Berlin"));
+  }
+  {
+    const { status, body } = await get(`/api/current?${MARBURG}&locale=de`);
+    check("200 /api/current", status === 200);
+    check("current has temp+condition", /"temp":/.test(body) && /"condition":/.test(body));
+  }
+  {
+    // Bad coords must not 500 — graceful 400/empty.
+    const { status } = await get(`/api/revgeo?lat=abc&lon=xyz`);
+    check("revgeo bad-coords not 5xx", status < 500);
+  }
+  {
+    const { status, body } = await get(`/de?${MARBURG}&name=Marburg%20an%20der%20Lahn&cc=DE`);
+    check("200 dashboard w/ geo params", status === 200);
+    check("dashboard hero → Marburg", body.includes("Marburg an der Lahn"));
   }
 
   console.log(`\n${pass} passed, ${fail} failed`);
