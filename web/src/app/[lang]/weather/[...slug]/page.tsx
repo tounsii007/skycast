@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { resolveCityPath, resolveRegion, countryName, cityPath, cityIsIndexable } from "@/lib/seo/locations";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isForecastVariant, hasVariantLocale, variantStrings, type ForecastVariant } from "@/lib/seo/forecast-variant";
@@ -59,8 +60,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // hreflang points at the BASE city path (not the variant) — variant copy only
       // exists for en/ar/fa, so listing per-lang variant URLs would alias to 404s.
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
-      twitter: { card: "summary_large_image", title, description },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(r.city.name, country, lang) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, lang) },
     };
   }
   // Region hubs have no time-variants; only attempt region resolution for a bare path.
@@ -76,8 +77,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
-      twitter: { card: "summary_large_image", title, description },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(reg.regionName, country, lang) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(reg.regionName, country, lang) },
     };
   }
   // Not in the curated dataset (e.g. a reverse-geocoded admin name) — geocode it so the
@@ -99,8 +100,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // hreflang points at the BASE city path (not the variant) — variant copy only
       // exists for en/ar/fa, so listing per-lang variant URLs would alias to 404s.
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
-      twitter: { card: "summary_large_image", title, description },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(fb.name, country, lang) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, lang) },
     };
   }
   return { title: "Weather — location not found" };

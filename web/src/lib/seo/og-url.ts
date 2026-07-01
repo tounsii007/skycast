@@ -1,0 +1,14 @@
+import { SITE_URL } from "@/lib/site";
+import type { OpenGraph } from "next/dist/lib/metadata/types/opengraph-types";
+
+// Builds the absolute URL of the DYNAMIC per-city social card served by the
+// /og/city route handler (app/og/city/route.tsx). Kept free of next/og so SEO
+// pages can import it without pulling the image runtime into their bundle. The
+// city + country are passed as query params (public place names, no PII); `lang`
+// selects the natively-reviewed label set and is omitted for the EN default.
+export function ogCityImage(city: string, country: string, lang = "en"): NonNullable<OpenGraph["images"]> {
+  const p = new URLSearchParams({ c: city });
+  if (country) p.set("co", country);
+  if (lang && lang !== "en") p.set("lang", lang);
+  return [{ url: `${SITE_URL}/og/city?${p.toString()}`, width: 1200, height: 630, alt: `${city} — weather forecast` }];
+}

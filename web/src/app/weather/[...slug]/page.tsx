@@ -4,6 +4,7 @@ import { resolveCityLoose, resolveRegion, countryName, cityPath, topCityParams, 
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { isForecastVariant, variantStrings, type ForecastVariant } from "@/lib/seo/forecast-variant";
 import { seoRobots } from "@/lib/seo/robots";
 import { CityWeather } from "@/components/seo/CityWeather";
@@ -50,8 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description,
         robots: seoRobots(r.city.pop, 1),
         alternates: { canonical },
-        openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
-        twitter: { card: "summary_large_image", title, description },
+        openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country) },
+        twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country) },
       };
     }
     const t = seoDict("en");
@@ -63,8 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       robots: cityIsIndexable(r.city.countryCode, r.city.pop) ? undefined : { index: false, follow: true },
       alternates: { canonical, languages: pathHreflang(basePath, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
-      twitter: { card: "summary_large_image", title, description },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country) },
     };
   }
   // /weather/<country>/<region> hub (no city of that slug).
@@ -79,8 +80,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       alternates: { canonical, languages: pathHreflang(regPath, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
-      twitter: { card: "summary_large_image", title, description },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(reg.regionName, country) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(reg.regionName, country) },
     };
   }
   // Not in the curated dataset (e.g. a reverse-geocoded admin name like
@@ -99,8 +100,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       robots: cityIsIndexable(fb.countryCode, fb.pop) ? undefined : { index: false, follow: true },
       alternates: { canonical, languages: pathHreflang(basePath, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
-      twitter: { card: "summary_large_image", title, description },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(fb.name, country) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country) },
     };
   }
   return { title: "Weather — location not found" };
