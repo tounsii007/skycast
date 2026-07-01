@@ -43,10 +43,18 @@ describe("AnimatedWeatherIcon shows the right animation per weather state", () =
     expect(html({ code: 0 })).toContain('viewBox="0 0 64 64"');
   });
 
-  it("exposes an accessible label (aria-label + <title>) for screen readers", () => {
+  it("exposes an accessible label (role=img + aria-label + <title>) when labelled", () => {
     const m = html({ code: 3, label: "Cloudy" });
+    expect(m).toContain('role="img"');
     expect(m).toContain('aria-label="Cloudy"');
     expect(m).toContain("<title>Cloudy</title>");
+  });
+
+  it("is decorative (aria-hidden, no unnamed img role) when no label is given", () => {
+    const m = html({ code: 3 });
+    expect(m).toContain('aria-hidden="true"');
+    expect(m).not.toContain('role="img"');
+    expect(m).not.toContain("<title>");
   });
 
   it("clear day → animated sun (rays), no precipitation", () => {

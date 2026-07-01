@@ -261,8 +261,10 @@ export function AnimatedWeatherIcon({
     <svg
       viewBox="0 0 64 64"
       className={className}
-      role="img"
-      aria-label={label}
+      // With a label the icon is a named image (screen reader announces the condition);
+      // without one it is decorative (the condition is in adjacent text) and is hidden
+      // from the a11y tree rather than announced as an unnamed "image".
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
       style={glow ? { filter: "drop-shadow(0 6px 16px rgba(120,170,255,0.4))" } : undefined}
     >
       {label && <title>{label}</title>}
