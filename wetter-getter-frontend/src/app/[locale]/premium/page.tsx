@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Crown, Check } from "lucide-react";
+import { Crown, Check, X, ShieldCheck, Zap, Ban } from "lucide-react";
+import { Card, CardTitle } from "@/components/ui/Card";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
@@ -16,6 +17,35 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   const dict = getDict(locale as Locale);
   const p = dict.premium;
+  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+
+  const compare: { label: string; free: boolean | string; pro: boolean | string }[] = [
+    { label: t("Aktuelles Wetter", "Current weather", "Météo actuelle"), free: true, pro: true },
+    { label: t("14-Tage Prognose", "14-day forecast", "Prévisions 14 jours"), free: t("7 Tage", "7 days", "7 jours"), pro: t("14 Tage", "14 days", "14 jours") },
+    { label: t("Radarverlauf", "Radar history", "Historique radar"), free: false, pro: t("90 Min.", "90 min", "90 min") },
+    { label: t("Hochauflösende Karten", "High-res maps", "Cartes HD"), free: false, pro: true },
+    { label: t("Echtzeit-Warnungen", "Real-time alerts", "Alertes temps réel"), free: false, pro: true },
+    { label: t("Werbefrei", "Ad-free", "Sans publicité"), free: false, pro: true },
+    { label: t("Premium Support", "Premium support", "Support Premium"), free: false, pro: true },
+  ];
+  const cell = (v: boolean | string) =>
+    v === true ? <Check className="mx-auto h-4 w-4 text-good" />
+    : v === false ? <X className="mx-auto h-4 w-4 text-ink-faint" />
+    : <span className="text-xs font-medium text-ink">{v}</span>;
+
+  const faq = locale === "en" ? [
+    { q: "Can I cancel anytime?", a: "Yes — cancel with one click, no notice period. Your Premium stays active until the end of the paid period." },
+    { q: "Which devices are included?", a: "One subscription covers web, iOS and Android — synced across all your devices." },
+    { q: "Is there a free trial?", a: "The core weather features are free forever. Premium unlocks the advanced tools listed above." },
+  ] : locale === "fr" ? [
+    { q: "Puis-je annuler à tout moment ?", a: "Oui — en un clic, sans préavis. Premium reste actif jusqu'à la fin de la période payée." },
+    { q: "Quels appareils sont inclus ?", a: "Un abonnement couvre web, iOS et Android — synchronisé sur tous vos appareils." },
+    { q: "Y a-t-il un essai gratuit ?", a: "Les fonctions météo de base sont gratuites à vie. Premium débloque les outils avancés ci-dessus." },
+  ] : [
+    { q: "Kann ich jederzeit kündigen?", a: "Ja — mit einem Klick, ohne Kündigungsfrist. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv." },
+    { q: "Welche Geräte sind enthalten?", a: "Ein Abo gilt für Web, iOS und Android — synchronisiert über alle deine Geräte." },
+    { q: "Gibt es eine kostenlose Testphase?", a: "Die Kern-Wetterfunktionen sind für immer kostenlos. Premium schaltet die oben genannten Profi-Tools frei." },
+  ];
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -54,6 +84,51 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           </div>
         </div>
       </div>
+
+      {/* trust row */}
+      <div className="mt-4 grid grid-cols-3 gap-3">
+        {[
+          { icon: <Ban className="h-5 w-5 text-good" />, label: t("Jederzeit kündbar", "Cancel anytime", "Annulable à tout moment") },
+          { icon: <ShieldCheck className="h-5 w-5 text-cyan" />, label: t("Sichere Zahlung", "Secure payment", "Paiement sécurisé") },
+          { icon: <Zap className="h-5 w-5 text-sun" />, label: t("Sofort aktiv", "Instant activation", "Activation immédiate") },
+        ].map((x) => (
+          <div key={x.label} className="glass flex items-center gap-2.5 rounded-xl p-3 text-sm text-ink-muted">
+            {x.icon}<span>{x.label}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* comparison */}
+      <Card className="card-pad mt-4" hover={false}>
+        <CardTitle className="mb-3">{t("Free vs. Premium", "Free vs. Premium", "Gratuit vs. Premium")}</CardTitle>
+        <div className="overflow-hidden rounded-xl border border-white/[0.06]">
+          <div className="grid grid-cols-[1fr_80px_80px] bg-white/[0.03] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+            <span>{t("Funktion", "Feature", "Fonction")}</span><span className="text-center">Free</span><span className="text-center text-sun">Premium</span>
+          </div>
+          {compare.map((r, i) => (
+            <div key={r.label} className={`grid grid-cols-[1fr_80px_80px] items-center px-4 py-2.5 text-sm text-ink ${i % 2 ? "bg-white/[0.015]" : ""}`}>
+              <span>{r.label}</span>
+              <span className="text-center">{cell(r.free)}</span>
+              <span className="text-center">{cell(r.pro)}</span>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      {/* FAQ */}
+      <Card className="card-pad mt-4" hover={false}>
+        <CardTitle className="mb-3">{dict.faq}</CardTitle>
+        <div className="divide-y divide-white/[0.06]">
+          {faq.map((f) => (
+            <details key={f.q} className="group py-3">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-ink">
+                {f.q}<span className="text-ink-muted transition group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-2 text-sm text-ink-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </Card>
     </div>
   );
 }
