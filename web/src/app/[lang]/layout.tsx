@@ -21,9 +21,17 @@ export default async function LangLayout({
   // Arabic/Persian must read right-to-left already in the SSR markup (crawlers +
   // no-JS), not only after the client sets <html dir>. `dir` is inherited by the
   // subtree just like `lang`, so it works even with display:contents.
-  const dir = isRtlLang(lang) ? "rtl" : undefined;
+  const dir = isRtlLang(lang) ? "rtl" : "ltr";
+  // Belt-and-suspenders for the <html> element itself. The static root <html lang="en">
+  // can't read the route language without going dynamic (see file header), and the
+  // client LocaleProvider only fixes it AFTER hydration. This inline script ships inside
+  // the localized page's STATIC HTML and runs at parse time — so the correct lang/dir is
+  // on <html> before first paint and before hydration, for every JS-capable crawler.
+  // No-JS crawlers still get the content-level signal from the lang/dir wrapper below.
+  const setHtmlLang = `document.documentElement.lang=${JSON.stringify(bcp)};document.documentElement.dir=${JSON.stringify(dir)};`;
   return (
     <div lang={bcp} dir={dir} style={{ display: "contents" }}>
+      <script dangerouslySetInnerHTML={{ __html: setHtmlLang }} />
       {children}
     </div>
   );
