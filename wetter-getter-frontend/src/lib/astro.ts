@@ -44,6 +44,18 @@ export function nextNewMoon(from: Date): Date {
   return new Date(from.getTime() + (toNew || SYNODIC) * 86400000);
 }
 
+// Parse "HH:MM" or ISO "...THH:MM" to minutes-of-day; offset and reformat to "HH:MM".
+function toMinutes(s: string): number {
+  const m = /(\d{2}):(\d{2})/.exec(s);
+  if (!m) return 0;
+  return Number(m[1]) * 60 + Number(m[2]);
+}
+export function offsetTime(s: string, deltaMin: number): string {
+  let t = (toMinutes(s) + deltaMin) % 1440;
+  if (t < 0) t += 1440;
+  return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+}
+
 // Fraction (0..1) of the day elapsed between sunrise and sunset for the sun-arc.
 export function sunArcProgress(sunrise: string, sunset: string, now = new Date()): number {
   const parse = (s: string) => {

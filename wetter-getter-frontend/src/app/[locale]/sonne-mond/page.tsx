@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Sunrise, Sunset, Moon } from "lucide-react";
+import { Sunrise, Sunset, Moon, Camera, Sparkles } from "lucide-react";
 import { resolvePage } from "@/lib/page-utils";
 import { getForecast } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
@@ -7,7 +7,7 @@ import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { SunArc } from "@/components/ui/SunArc";
-import { moonInfo, nextFullMoon, nextNewMoon, sunArcProgress } from "@/lib/astro";
+import { moonInfo, nextFullMoon, nextNewMoon, sunArcProgress, offsetTime } from "@/lib/astro";
 import { fmtTimeShort } from "@/lib/weather";
 
 export const revalidate = 3600;
@@ -27,6 +27,13 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const full = nextFullMoon(now);
   const nw = nextNewMoon(now);
   const dfmt = (d: Date) => d.toLocaleDateString(locale, { day: "2-digit", month: "long", year: "numeric" });
+  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  // Golden hour (≈1h after sunrise / before sunset) and blue hour (≈30min around twilight).
+  const sr = day.sunrise, ss = day.sunset;
+  const moonWeek = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(now.getTime() + i * 86400000);
+    return { d, m: moonInfo(d, locale) };
+  });
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -63,6 +70,39 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <Card className="card-pad" hover={false}>
           <CardTitle>{locale === "en" ? "Next new moon" : locale === "fr" ? "Prochaine nouvelle lune" : "Nächster Neumond"}</CardTitle>
           <div className="mt-2 flex items-center gap-3"><span className="text-3xl">🌑</span><span className="text-lg font-semibold text-ink">{dfmt(nw)}</span></div>
+        </Card>
+
+        {/* Golden & blue hour — photographer's light windows */}
+        <Card className="card-pad lg:col-span-2" hover={false}>
+          <CardTitle right={<Camera className="h-5 w-5 text-warm" />}>{t("Goldene & Blaue Stunde", "Golden & blue hour", "Heure dorée & bleue")}</CardTitle>
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {[
+              { label: t("Blaue Stunde (früh)", "Blue hour (AM)", "Heure bleue (matin)"), val: `${offsetTime(sr, -30)}–${fmtTimeShort(sr)}`, icon: <Sparkles className="h-4 w-4 text-primary" />, c: "#2563eb" },
+              { label: t("Goldene Stunde (früh)", "Golden hour (AM)", "Heure dorée (matin)"), val: `${fmtTimeShort(sr)}–${offsetTime(sr, 60)}`, icon: <Sparkles className="h-4 w-4 text-sun" />, c: "#facc15" },
+              { label: t("Goldene Stunde (spät)", "Golden hour (PM)", "Heure dorée (soir)"), val: `${offsetTime(ss, -60)}–${fmtTimeShort(ss)}`, icon: <Sparkles className="h-4 w-4 text-warm" />, c: "#f97316" },
+              { label: t("Blaue Stunde (spät)", "Blue hour (PM)", "Heure bleue (soir)"), val: `${fmtTimeShort(ss)}–${offsetTime(ss, 30)}`, icon: <Sparkles className="h-4 w-4 text-primary" />, c: "#2563eb" },
+            ].map((g) => (
+              <div key={g.label} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                <div className="flex items-center gap-1.5 text-[11px] text-ink-muted">{g.icon} {g.label}</div>
+                <div className="mt-1 text-sm font-semibold tabular-nums text-ink">{g.val}</div>
+                <div className="mt-2 h-1 rounded-full" style={{ background: g.c }} />
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        {/* 7-day moon phases */}
+        <Card className="card-pad lg:col-span-2" hover={false}>
+          <CardTitle>{t("Mondphasen — 7 Tage", "Moon phases — 7 days", "Phases lunaires — 7 jours")}</CardTitle>
+          <div className="mt-3 flex justify-between gap-2 overflow-x-auto no-scrollbar">
+            {moonWeek.map(({ d, m: mm }, i) => (
+              <div key={i} className="flex min-w-[64px] flex-col items-center gap-1 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-2.5">
+                <span className="text-[11px] text-ink-muted">{i === 0 ? t("Heute", "Today", "Auj.") : d.toLocaleDateString(locale, { weekday: "short" })}</span>
+                <span className="text-2xl">{mm.emoji}</span>
+                <span className="text-[11px] font-medium text-ink">{mm.illumination}%</span>
+              </div>
+            ))}
+          </div>
         </Card>
       </div>
     </div>
