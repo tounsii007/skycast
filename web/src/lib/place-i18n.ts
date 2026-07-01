@@ -732,12 +732,19 @@ export function placeContext(p: {
 }): string | undefined {
   const nameLow = (p.name ?? "").trim().toLowerCase();
   const stateLow = (p.admin1 ?? "").trim().toLowerCase();
+  const reversed = (s: string) => [...s].reverse().join("");
   for (const a of [p.admin3, p.admin2, p.admin4]) {
     const raw = a?.trim();
     if (!raw) continue;
     const v = canonicalCityName(raw, { admin1: p.admin1, countryCode: p.countryCode });
     const low = v.toLowerCase();
     if (low === nameLow || low === stateLow) continue;
+    // Skip an admin value that is just the city/state name stored CHARACTER-REVERSED —
+    // an upstream Arabic geocoding-data corruption (e.g. Mahdia's admin2 arrives as
+    // "ةيدهملا", which is "المهدية" backwards). Without this it renders as broken,
+    // mirror-image text next to the correct city name.
+    const rev = reversed(low);
+    if (rev === nameLow || rev === stateLow) continue;
     return v;
   }
   return undefined;

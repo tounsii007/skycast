@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { localizedCountry, localizedCity, localizedRegion } from "@/lib/place-i18n";
+import { localizedCountry, localizedCity, localizedRegion, placeContext } from "@/lib/place-i18n";
 import { LOCALES } from "@/lib/i18n";
 
 const LANGS = LOCALES.map((l) => l.code);
@@ -150,5 +150,22 @@ describe("city exonyms localize per language", () => {
     expect(localizedCity("Al Bada'a", "fa")).toBe("البدع");
     // LTR locales are unaffected (no entry → unchanged).
     expect(localizedCity("Business Bay", "de")).toBe("Business Bay");
+  });
+});
+
+describe("placeContext — distinguishing locality, minus upstream corruption", () => {
+  it("drops an admin value that is the city/state name stored CHARACTER-REVERSED", () => {
+    // Real Open-Meteo data: Mahdia (TN) arrives with admin2 = "ةيدهملا", which is the
+    // city name "المهدية" backwards. It must NOT be shown as broken mirror-image text.
+    expect(placeContext({ name: "المهدية", admin1: "المهدية", admin2: "ةيدهملا", countryCode: "TN" })).toBeUndefined();
+  });
+
+  it("still drops an admin value equal to the city or the state", () => {
+    expect(placeContext({ name: "Mahdia", admin1: "Mahdia", admin2: "Mahdia" })).toBeUndefined();
+    expect(placeContext({ name: "Enkheim", admin1: "Hesse", admin2: "Hesse" })).toBeUndefined();
+  });
+
+  it("returns a genuine distinguishing locality unchanged", () => {
+    expect(placeContext({ name: "Enkheim", admin1: "Hesse", admin3: "Frankfurt am Main" })).toBe("Frankfurt am Main");
   });
 });
