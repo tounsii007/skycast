@@ -5,7 +5,7 @@ import { getForecast, getAlerts } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Card } from "@/components/ui/Card";
+import { Card, CardTitle } from "@/components/ui/Card";
 
 export const revalidate = 900;
 
@@ -62,6 +62,49 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           })}
         </div>
       )}
+
+      {/* Warning levels legend + safety tips (always shown) */}
+      {(() => {
+        const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+        const levels = [
+          { c: "#facc15", n: t("Stufe 1 · Hinweis", "Level 1 · Advisory", "Niveau 1 · Avis"), d: t("Wetterbedingte Beeinträchtigungen möglich.", "Weather-related disruption possible.", "Perturbations possibles.") },
+          { c: "#f97316", n: t("Stufe 2 · Vorwarnung", "Level 2 · Watch", "Niveau 2 · Vigilance"), d: t("Gefährliches Wetter wahrscheinlich.", "Dangerous weather likely.", "Météo dangereuse probable.") },
+          { c: "#ef4444", n: t("Stufe 3 · Warnung", "Level 3 · Warning", "Niveau 3 · Alerte"), d: t("Erhebliche Gefahr — Vorsicht geboten.", "Significant danger — take care.", "Danger important — prudence.") },
+          { c: "#8b5cf6", n: t("Stufe 4 · Extrem", "Level 4 · Extreme", "Niveau 4 · Extrême"), d: t("Extreme Gefahr für Leib und Leben.", "Extreme threat to life.", "Danger extrême pour la vie.") },
+        ];
+        const tips = [
+          { icon: "⛈️", h: t("Gewitter", "Thunderstorm", "Orage"), d: t("Im Gebäude bleiben, Bäume und offene Flächen meiden.", "Stay indoors, avoid trees and open areas.", "Restez à l'intérieur, évitez les arbres.") },
+          { icon: "🌡️", h: t("Hitze", "Heat", "Chaleur"), d: t("Viel trinken, Mittagssonne meiden, kühl bleiben.", "Drink plenty, avoid midday sun, stay cool.", "Buvez beaucoup, évitez le soleil de midi.") },
+          { icon: "💨", h: t("Sturm", "Storm", "Tempête"), d: t("Lose Gegenstände sichern, Fenster schließen.", "Secure loose objects, close windows.", "Sécurisez les objets, fermez les fenêtres.") },
+          { icon: "🌊", h: t("Starkregen", "Heavy rain", "Fortes pluies"), d: t("Überflutete Straßen und Unterführungen meiden.", "Avoid flooded roads and underpasses.", "Évitez les routes inondées.") },
+        ];
+        return (
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            <Card className="card-pad" hover={false}>
+              <CardTitle className="mb-3">{t("Warnstufen", "Warning levels", "Niveaux d'alerte")}</CardTitle>
+              <div className="grid gap-2">
+                {levels.map((l) => (
+                  <div key={l.n} className="flex items-start gap-2.5">
+                    <span className="mt-1 h-3 w-3 shrink-0 rounded-full" style={{ background: l.c }} />
+                    <div><div className="text-sm font-medium text-ink">{l.n}</div><div className="text-xs text-ink-muted">{l.d}</div></div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+            <Card className="card-pad" hover={false}>
+              <CardTitle className="mb-3">{t("Verhaltenstipps", "Safety tips", "Conseils de sécurité")}</CardTitle>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {tips.map((tp) => (
+                  <div key={tp.h} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                    <div className="flex items-center gap-1.5 text-sm font-medium text-ink"><span>{tp.icon}</span> {tp.h}</div>
+                    <p className="mt-1 text-xs text-ink-muted">{tp.d}</p>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+        );
+      })()}
     </div>
   );
 }
