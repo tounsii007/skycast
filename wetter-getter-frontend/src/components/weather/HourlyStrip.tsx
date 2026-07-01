@@ -3,6 +3,7 @@ import type { HourForecast } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 import { fmtHour } from "@/lib/weather";
+import { cn } from "@/lib/utils";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { Temp } from "@/components/ui/Temp";
 
@@ -22,7 +23,12 @@ export function HourlyStrip({
       {hours.slice(0, count).map((h, i) => (
         <div
           key={h.time}
-          className="flex min-w-[62px] flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-3 transition hover:border-cyan/25 hover:bg-white/[0.06]"
+          className={cn(
+            "flex min-w-[62px] flex-col items-center gap-1.5 rounded-xl border px-2 py-3 transition hover:border-cyan/25",
+            h.isDay
+              ? "border-white/[0.06] bg-white/[0.03] hover:bg-white/[0.06]"
+              : "border-indigo-400/10 bg-indigo-500/[0.06] hover:bg-indigo-500/[0.1]"
+          )}
         >
           <span className="text-[11px] font-medium text-ink-muted">{i === 0 ? dict.common.now : fmtHour(h.time, locale)}</span>
           <WeatherIcon code={h.weatherCode} isDay={h.isDay} className="h-6 w-6" animate={false} />
