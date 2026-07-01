@@ -6,6 +6,7 @@ import type { Dict } from "@/i18n/dictionaries";
 import { SECTIONS } from "@/components/shell/nav";
 import { aqiBand, uvBand, fmtTimeShort, windDirLabel } from "@/lib/weather";
 import { moonInfo } from "@/lib/astro";
+import { MoonVisual } from "@/components/ui/MoonVisual";
 import { sunArcProgress } from "@/lib/astro";
 import { SunArc } from "@/components/ui/SunArc";
 import { Ring } from "@/components/ui/Ring";
@@ -163,7 +164,7 @@ export function MoonCard({ dict, locale }: { dict: Dict; locale: Locale }) {
   return (
     <StatCard
       title={dict.metrics.moonPhase}
-      icon={<span className="text-3xl leading-none">{m.emoji}</span>}
+      icon={<MoonVisual phase={m.phase} craters={false} className="h-8 w-8" />}
       value={<span className="text-sm font-semibold">{m.name}</span>}
       sub={`${dict.metrics.illuminated} ${m.illumination}%`}
     />

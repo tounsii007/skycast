@@ -9,6 +9,7 @@ import { codeToKind, codeToLabel, fmtHour } from "@/lib/weather";
 import { SKIN } from "@/lib/skins";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { WeatherAmbience } from "./WeatherAmbience";
+import { FavoriteStar } from "./FavoriteStar";
 import { Temp } from "@/components/ui/Temp";
 
 export function CityCard({
@@ -48,7 +49,10 @@ export function CityCard({
             <div className="truncate text-sm font-semibold text-white drop-shadow">{city.name}</div>
             <div className="truncate text-xs text-white/70">{city.country}</div>
           </div>
-          <WeatherIcon code={current.weatherCode} isDay={current.isDay} className="h-10 w-10 drop-shadow" />
+          <div className="flex shrink-0 items-center gap-0.5">
+            <FavoriteStar slug={city.slug} />
+            <WeatherIcon code={current.weatherCode} isDay={current.isDay} className="h-10 w-10 drop-shadow" />
+          </div>
         </div>
 
         <div className="mt-3">
