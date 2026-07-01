@@ -10,10 +10,12 @@ export function RadarMini({
     { name: "München", x: 175, y: 215 },
   ],
   showLabels = true,
+  showCells = true,
   className = "",
 }: {
   cities?: { name: string; x: number; y: number }[];
   showLabels?: boolean;
+  showCells?: boolean;
   className?: string;
 }) {
   return (
@@ -41,6 +43,7 @@ export function RadarMini({
         strokeWidth="1"
       />
       {/* precipitation cells */}
+      {showCells && (
       <g filter="url(#soft)" opacity="0.75">
         <circle cx="185" cy="105" r="26" fill="#22c55e" opacity="0.5">
           <animate attributeName="r" values="24;30;24" dur="6s" repeatCount="indefinite" />
@@ -52,6 +55,7 @@ export function RadarMini({
         </circle>
         <circle cx="205" cy="108" r="6" fill="#f97316" opacity="0.7" />
       </g>
+      )}
       {/* city markers (dots always; labels only when scale is small — the full-page
           map draws its own fixed-size HTML labels via showLabels=false) */}
       {cities.map((c) => (

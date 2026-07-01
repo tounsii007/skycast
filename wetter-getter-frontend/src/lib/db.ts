@@ -49,22 +49,29 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
   const p = getPool();
   if (!p) return [];
   try {
-    // Prefix + fuzzy match on name/ascii_name, ranked by population. Uses the
-    // places_slug / places_pop indexes.
+    // Index-backed PREFIX match on name/ascii_name (places_lname_prefix /
+    // places_lascii_prefix, text_pattern_ops), ranked by population. Prefix-only keeps
+    // it fast on 5M rows — a leading-wildcard %contains% would force a full seq scan.
     const like = `${query.toLowerCase()}%`;
-    const contains = `%${query.toLowerCase()}%`;
+    // The inner subquery + `OFFSET 0` is an optimization fence: it forces Postgres to
+    // resolve the (selective) prefix-index match FIRST, then sort just those rows by
+    // population. Without the fence the planner walks the population index across
+    // millions of rows for a rare term (Mahdia → ~20s). With it, every term is fast.
     const { rows } = await p.query(
-      `SELECT p.id, p.name, p.ascii_name, p.latitude, p.longitude,
-              p.country_code, p.admin1_code, p.timezone, p.population, p.feature_code,
+      `SELECT m.id, m.name, m.ascii_name, m.latitude, m.longitude,
+              m.country_code, m.admin1_code, m.timezone, m.population, m.feature_code,
               c.name AS country_name
-         FROM places p
-         LEFT JOIN countries c ON c.code = p.country_code
-        WHERE lower(p.ascii_name) LIKE $1 OR lower(p.name) LIKE $1
-           OR lower(p.ascii_name) LIKE $2 OR lower(p.name) LIKE $2
-        ORDER BY (CASE WHEN lower(p.name) LIKE $1 OR lower(p.ascii_name) LIKE $1 THEN 0 ELSE 1 END),
-                 p.population DESC
-        LIMIT $3`,
-      [like, contains, limit]
+         FROM (
+           SELECT id, name, ascii_name, latitude, longitude, country_code,
+                  admin1_code, timezone, population, feature_code
+             FROM places
+            WHERE lower(ascii_name) LIKE $1 OR lower(name) LIKE $1
+            OFFSET 0
+         ) m
+         LEFT JOIN countries c ON c.code = m.country_code
+        ORDER BY m.population DESC
+        LIMIT $2`,
+      [like, limit]
     );
     return rows.map((r: any) => ({
       id: Number(r.id),

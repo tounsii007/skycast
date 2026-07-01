@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Toggle } from "@/components/ui/Toggle";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { cn } from "@/lib/utils";
 import type { Dict } from "@/i18n/dictionaries";
@@ -33,13 +34,10 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
   const embed = `<iframe src="https://wettergetter.de/${locale}/widget?city=${city.slug}&size=${size}" width="${width}" height="${size === "large" ? 320 : size === "medium" ? 220 : 150}" style="border:0;border-radius:20px" loading="lazy"></iframe>`;
 
   const OptRow = ({ k, label }: { k: keyof typeof opts; label: string }) => (
-    <label className="flex cursor-pointer items-center justify-between py-2">
+    <div className="flex items-center justify-between py-2">
       <span className="text-sm text-ink">{label}</span>
-      <button onClick={() => setOpts((o) => ({ ...o, [k]: !o[k] }))}
-        className={cn("relative h-6 w-11 rounded-full border border-white/10 transition", opts[k] ? "bg-primary" : "bg-white/15")}>
-        <span className={cn("absolute top-0.5 h-[18px] w-[18px] rounded-full bg-white transition-transform", opts[k] ? "translate-x-[22px]" : "translate-x-1")} />
-      </button>
-    </label>
+      <Toggle on={opts[k]} onChange={() => setOpts((o) => ({ ...o, [k]: !o[k] }))} label={label} />
+    </div>
   );
 
   return (

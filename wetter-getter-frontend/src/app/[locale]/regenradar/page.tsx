@@ -17,8 +17,13 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const layers: MapLayer[] = [
     {
       key: "rain", label: t("Regenradar", "Rain radar", "Radar de pluie"),
-      gradient: "linear-gradient(90deg,#0b1628,#22c55e,#38bdf8,#facc15,#f97316,#ef4444)",
+      gradient: "linear-gradient(115deg,#0b1628,#0b1628,#22c55e,#38bdf8,#facc15,#ef4444)",
       legend: [{ color: "#22c55e", label: t("leicht", "light", "faible") }, { color: "#facc15", label: t("mäßig", "moderate", "modéré") }, { color: "#ef4444", label: t("stark", "heavy", "fort") }],
+      cells: [
+        { color: "#22c55e", x: 58, y: 42, r: 34 }, { color: "#38bdf8", x: 45, y: 60, r: 26 },
+        { color: "#facc15", x: 60, y: 44, r: 16 }, { color: "#ef4444", x: 61, y: 43, r: 8 },
+        { color: "#22c55e", x: 30, y: 30, r: 22 },
+      ],
     },
   ];
   return (

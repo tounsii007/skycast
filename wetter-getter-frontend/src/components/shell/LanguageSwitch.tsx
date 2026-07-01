@@ -3,6 +3,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check } from "lucide-react";
 import { LOCALES, LOCALE_META, type Locale } from "@/i18n/config";
+import { Flag, LOCALE_FLAG } from "@/components/ui/Flag";
 import { cn } from "@/lib/utils";
 
 export function LanguageSwitch({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
@@ -34,7 +35,7 @@ export function LanguageSwitch({ locale, compact = false }: { locale: Locale; co
         )}
         aria-label="Language"
       >
-        <span>{LOCALE_META[locale].flag}</span>
+        <Flag code={LOCALE_FLAG[locale]} className="text-base" />
         <span className="uppercase">{locale}</span>
         <ChevronDown className={cn("h-3.5 w-3.5 text-ink-muted transition", open && "rotate-180")} />
       </button>
@@ -46,7 +47,7 @@ export function LanguageSwitch({ locale, compact = false }: { locale: Locale; co
               onClick={() => switchTo(l)}
               className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-ink transition hover:bg-white/5"
             >
-              <span>{LOCALE_META[l].flag}</span>
+              <Flag code={LOCALE_FLAG[l]} className="text-base" />
               <span className="flex-1">{LOCALE_META[l].label}</span>
               {l === locale && <Check className="h-4 w-4 text-cyan" />}
             </button>

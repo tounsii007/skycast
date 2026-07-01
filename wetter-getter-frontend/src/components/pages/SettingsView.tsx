@@ -5,28 +5,21 @@ import { Card } from "@/components/ui/Card";
 import { cn } from "@/lib/utils";
 import type { Dict } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
-import { LOCALE_META, LOCALES } from "@/i18n/config";
+import { LOCALES } from "@/i18n/config";
+import { Flag, LOCALE_FLAG } from "@/components/ui/Flag";
+import { Toggle } from "@/components/ui/Toggle";
 import { useRouter, usePathname } from "next/navigation";
-
-function Toggle({ on, onClick }: { on: boolean; onClick: () => void }) {
-  return (
-    <button role="switch" aria-checked={on} onClick={onClick}
-      className={cn("relative h-6 w-11 rounded-full border border-white/10 transition", on ? "bg-primary" : "bg-white/15")}>
-      <span className={cn("absolute top-0.5 h-[18px] w-[18px] rounded-full bg-white transition-transform", on ? "translate-x-[22px]" : "translate-x-1")} />
-    </button>
-  );
-}
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return <div className="flex items-center justify-between py-3"><span className="text-sm text-ink">{label}</span>{children}</div>;
 }
 
-function Seg<T extends string>({ value, options, onChange }: { value: T; options: { v: T; l: string }[]; onChange: (v: T) => void }) {
+function Seg<T extends string>({ value, options, onChange }: { value: T; options: { v: T; l: React.ReactNode }[]; onChange: (v: T) => void }) {
   return (
     <div className="flex rounded-lg border border-white/10 bg-white/[0.04] p-0.5">
-      {options.map((o) => (
-        <button key={o.v} onClick={() => onChange(o.v)}
-          className={cn("rounded-md px-3 py-1 text-xs font-medium transition", value === o.v ? "bg-primary text-white" : "text-ink-muted hover:text-ink")}>
+      {options.map((o, i) => (
+        <button key={i} onClick={() => onChange(o.v)}
+          className={cn("flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition", value === o.v ? "bg-primary text-white shadow-glow" : "text-ink-muted hover:text-ink")}>
           {o.l}
         </button>
       ))}
@@ -57,7 +50,7 @@ export function SettingsView({ dict, locale }: { dict: Dict; locale: Locale }) {
             <Seg value={s.wind} onChange={s.setWind} options={[{ v: "kmh", l: "km/h" }, { v: "mph", l: "mph" }]} />
           </Row>
           <Row label={dict.common.language}>
-            <Seg value={locale} onChange={switchLocale} options={LOCALES.map((l) => ({ v: l, l: LOCALE_META[l].flag + " " + l.toUpperCase() }))} />
+            <Seg value={locale} onChange={switchLocale} options={LOCALES.map((l) => ({ v: l, l: <><Flag code={LOCALE_FLAG[l]} className="text-sm" /> {l.toUpperCase()}</> }))} />
           </Row>
           <Row label={st.theme}>
             <Seg value={s.theme} onChange={s.setTheme} options={[{ v: "dark", l: st.dark }, { v: "light", l: st.light }, { v: "system", l: st.system }]} />
@@ -68,17 +61,17 @@ export function SettingsView({ dict, locale }: { dict: Dict; locale: Locale }) {
       <Card className="card-pad" hover={false}>
         <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-ink-muted">{st.notifications}</h2>
         <div className="divide-y divide-white/[0.06]">
-          <Row label={st.warnings}><Toggle on={notif.warnings} onClick={() => setNotif((n) => ({ ...n, warnings: !n.warnings }))} /></Row>
-          <Row label={st.dailyForecast}><Toggle on={notif.daily} onClick={() => setNotif((n) => ({ ...n, daily: !n.daily }))} /></Row>
-          <Row label={st.pollenAlerts}><Toggle on={notif.pollen} onClick={() => setNotif((n) => ({ ...n, pollen: !n.pollen }))} /></Row>
+          <Row label={st.warnings}><Toggle on={notif.warnings} onChange={() => setNotif((n) => ({ ...n, warnings: !n.warnings }))} /></Row>
+          <Row label={st.dailyForecast}><Toggle on={notif.daily} onChange={() => setNotif((n) => ({ ...n, daily: !n.daily }))} /></Row>
+          <Row label={st.pollenAlerts}><Toggle on={notif.pollen} onChange={() => setNotif((n) => ({ ...n, pollen: !n.pollen }))} /></Row>
         </div>
       </Card>
 
       <Card className="card-pad" hover={false}>
         <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-ink-muted">{st.dataUpdate}</h2>
         <div className="divide-y divide-white/[0.06]">
-          <Row label={st.autoUpdate}><Toggle on={notif.autoUpdate} onClick={() => setNotif((n) => ({ ...n, autoUpdate: !n.autoUpdate }))} /></Row>
-          <Row label={st.wifiPreferred}><Toggle on={notif.wifi} onClick={() => setNotif((n) => ({ ...n, wifi: !n.wifi }))} /></Row>
+          <Row label={st.autoUpdate}><Toggle on={notif.autoUpdate} onChange={() => setNotif((n) => ({ ...n, autoUpdate: !n.autoUpdate }))} /></Row>
+          <Row label={st.wifiPreferred}><Toggle on={notif.wifi} onChange={() => setNotif((n) => ({ ...n, wifi: !n.wifi }))} /></Row>
         </div>
       </Card>
 

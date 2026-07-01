@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, Loader2, MapPin } from "lucide-react";
+import { Search, Loader2 } from "lucide-react";
+import { Flag } from "@/components/ui/Flag";
 import { cn, slugify } from "@/lib/utils";
 import type { Locale } from "@/i18n/config";
 import { ROUTE } from "@/i18n/config";
@@ -92,7 +93,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
                 i === active ? "bg-primary/20" : "hover:bg-white/5"
               )}
             >
-              <span className="text-lg leading-none">{r.flag || <MapPin className="h-4 w-4" />}</span>
+              <Flag code={r.countryCode} className="text-lg" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium text-ink">{r.name}</span>
                 <span className="block truncate text-xs text-ink-muted">{r.country}</span>
