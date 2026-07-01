@@ -14,14 +14,15 @@
   --ink: 248 250 252;
   --ink-muted: 148 163 184;
   --ink-faint: 100 116 139;
-  --bar: rgba(2, 8, 23, 0.7);
+  /* Top bar — a distinct glassy gradient (was a flat near-black that vanished into the page). */
+  --bar: linear-gradient(180deg, rgba(14, 27, 48, 0.9) 0%, rgba(8, 16, 30, 0.72) 100%);
 }
 
 html[data-theme="light"] {
   --ink: 15 23 42;
   --ink-muted: 71 85 105;
   --ink-faint: 100 116 139;
-  --bar: rgba(255, 255, 255, 0.8);
+  --bar: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.8) 100%);
 }
 
 * {
