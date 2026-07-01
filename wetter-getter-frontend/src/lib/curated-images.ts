@@ -8,6 +8,11 @@ export const CURATED_COMMONS: Record<string, string> = {
   tozeur: "Tozeur Avenue Habib Bourguiba.JPG",
   hammamet: "Hammamet Tunisia.jpg",
   sousse: "Sousse Kasbah.JPG",
+  // Tunisian towns with no Wikidata photo → hand-picked landmark shots (Commons-searched).
+  nefta: "Corbeille de Nefta - Tozeur, Tunisia 01.jpg", // the palm-oasis Corbeille
+  zarzis: "Zarzis beach.jpg",
+  medenine: "Medenine Ghorfas.JPG",                     // the ksour / ghorfas
+  kelibia: "KELIBIA Fort 02.JPG",                        // Byzantine fort
 };
 
 export function curatedImage(slug: string): string | null {

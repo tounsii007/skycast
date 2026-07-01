@@ -2,6 +2,17 @@
 // cities/capitals by population, so they load instantly without a runtime Wikidata
 // call. Keyed by Postgres place slug; the long tail resolves live via src/lib/wiki.ts.
 export const WIKI_CACHE: Record<string, string> = {
+  // Tunisia — baked so the most-searched cities load instantly with a real photo.
+  "monastir": "View of Monastir from the ribat tower.jpg",
+  "bizerte": "Old port of Bizerte, 2008.jpg",
+  "gabes": "Gabes 10.09507E 33.88774N.jpg",
+  "tabarka": "VueCollineTabarka.JPG",
+  "gafsa": "Gafsa.jpg",
+  "sidi-bou-said": "Sidi Bou Said, Tunisia, 19 March 2018 DSC 8004.jpg",
+  "mahdia": "Mahdia des de la Torre Obscura.jpg",
+  "sfax": "Murailles de sfax vue casbah sfax avenue ali balhaouane.jpg",
+  "tataouine": "Tataouine by night.jpg",
+  "nabeul": "Jarre Nabeul.JPG",
   "shanghai": "Shanghai montage.png",
   "beijing": "Skyline of Beijing CBD with B-5906 approaching (20211016171955).jpg",
   "shenzhen": "The west panorama of Shenzhen2021.jpg",
