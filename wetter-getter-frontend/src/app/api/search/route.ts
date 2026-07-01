@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { searchPlaces, flagEmoji } from "@/lib/db";
 import { CITIES } from "@/lib/cities";
-import { slugify } from "@/lib/utils";
 
 // Autocomplete: query the Postgres places store (5M rows). Falls back to the curated
 // flagship city list when the DB is unavailable so search always returns something.
@@ -19,7 +18,7 @@ export async function GET(req: NextRequest) {
     flag: flagEmoji(p.countryCode),
     lat: p.latitude,
     lon: p.longitude,
-    slug: slugify(p.name),
+    slug: p.slug, // the DB slug (matches resolvePlaceBySlug); re-slugifying broke ö→oe cities
     population: p.population,
   }));
 

@@ -96,6 +96,7 @@ export interface WeatherAlert {
 export interface GeoPlace {
   id: number;
   name: string;
+  slug: string;
   latitude: number;
   longitude: number;
   country: string;

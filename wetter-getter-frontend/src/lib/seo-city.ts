@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { findCityByCountry, findCity } from "./cities";
-import { imageForPlace } from "./city-images";
+import { CITY_IMAGES, imgUrl, imageForPlace } from "./city-images";
+import { wikiCityImage } from "./wiki";
 import { resolvePlaceBySlug } from "./db";
 import { slugify } from "./utils";
 import { LOCALES, LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
@@ -17,14 +18,21 @@ export async function resolveCity(
   sp?: Record<string, string | string[] | undefined>
 ): Promise<CityRef | null> {
   const flagship = findCityByCountry(countrySlug, citySlug) ?? findCity(citySlug);
-  if (flagship) return flagship;
+  if (flagship) {
+    // Flagship keeps its curated (grid-consistent) photo; ones without a curated entry
+    // (e.g. Hamburg, Tunis) fall back to their real Wikidata photo before the static one.
+    const image = CITY_IMAGES[flagship.slug]
+      ? imgUrl(CITY_IMAGES[flagship.slug])
+      : (await wikiCityImage(flagship.name)) ?? flagship.image;
+    return { ...flagship, image };
+  }
 
   const place = await resolvePlaceBySlug(countrySlug, citySlug);
   if (place) {
     return {
       slug: citySlug, name: place.name, country: place.country, countryCode: place.countryCode,
       countrySlug, lat: place.latitude, lon: place.longitude, population: place.population ?? undefined,
-      image: imageForPlace(citySlug, place.countryCode, place.name),
+      image: await bestImage(citySlug, place.name, place.countryCode),
     };
   }
 
@@ -35,10 +43,20 @@ export async function resolveCity(
     const cc = sp && typeof sp.cc === "string" ? sp.cc : undefined;
     return {
       slug: citySlug, name, country: countrySlug, countryCode: cc ?? "", countrySlug, lat, lon,
-      image: imageForPlace(citySlug, cc, name),
+      image: await bestImage(citySlug, name, cc),
     };
   }
   return null;
+}
+
+// Image priority for a resolved (non-flagship) place: a hand-verified curated photo,
+// then the city's real Wikidata photo (skyline/monument/old town), then a
+// country/pool fallback. Flagship cities keep their curated images (handled above).
+async function bestImage(slug: string, name: string, cc?: string): Promise<string> {
+  if (CITY_IMAGES[slug]) return imgUrl(CITY_IMAGES[slug]);
+  const wiki = await wikiCityImage(name);
+  if (wiki) return wiki;
+  return imageForPlace(slug, cc, name);
 }
 
 export function buildCityMetadata(city: CityRef, locale: Locale): Metadata {

@@ -58,11 +58,11 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
     // population. Without the fence the planner walks the population index across
     // millions of rows for a rare term (Mahdia → ~20s). With it, every term is fast.
     const { rows } = await p.query(
-      `SELECT m.id, m.name, m.ascii_name, m.latitude, m.longitude,
+      `SELECT m.id, m.name, m.slug, m.ascii_name, m.latitude, m.longitude,
               m.country_code, m.admin1_code, m.timezone, m.population, m.feature_code,
               c.name AS country_name
          FROM (
-           SELECT id, name, ascii_name, latitude, longitude, country_code,
+           SELECT id, name, slug, ascii_name, latitude, longitude, country_code,
                   admin1_code, timezone, population, feature_code
              FROM places
             WHERE lower(ascii_name) LIKE $1 OR lower(name) LIKE $1
@@ -76,6 +76,7 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
     return rows.map((r: any) => ({
       id: Number(r.id),
       name: r.name,
+      slug: r.slug,
       latitude: r.latitude,
       longitude: r.longitude,
       country: r.country_name ?? r.country_code,
@@ -114,7 +115,7 @@ export async function resolvePlaceBySlug(countrySlug: string, slug: string): Pro
     if (!rows[0]) return null;
     const r = rows[0];
     return {
-      id: Number(r.id), name: r.name, latitude: r.latitude, longitude: r.longitude,
+      id: Number(r.id), name: r.name, slug: slug, latitude: r.latitude, longitude: r.longitude,
       country: r.country_name ?? r.country_code, countryCode: r.country_code,
       admin1: r.admin1_code ?? "", timezone: r.timezone ?? "auto",
       population: r.population ? Number(r.population) : null, featureCode: r.feature_code ?? "",

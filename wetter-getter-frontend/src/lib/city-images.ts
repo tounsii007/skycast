@@ -13,8 +13,6 @@ export const CITY_IMAGES: Record<string, string> = {
   berlin: "photo-1560969184-10fe8719e047",
   muenchen: "photo-1595867818082-083862f3d630",
   munich: "photo-1595867818082-083862f3d630",
-  frankfurt: "photo-1467269204594-9661b134dd2b",
-  stuttgart: "photo-1595867818082-083862f3d630",
   wien: "photo-1516550893923-42d28e5677af",
   vienna: "photo-1516550893923-42d28e5677af",
   zuerich: "photo-1515488764276-beab7607c1e6",
@@ -78,14 +76,8 @@ export const CITY_IMAGES: Record<string, string> = {
   giza: "photo-1553913861-c0fddf2619ee",
   nairobi: "photo-1580060839134-75a5edca2e99",
   lagos: "photo-1611348524140-53c9a25263d6",
-  // Tunisia — Tunis + the Mediterranean coastal towns
-  tunis: "photo-1518623489648-a173ef7824f3",
-  mahdia: "photo-1612278675615-7b093b07772d",
-  monastir: "photo-1612278675615-7b093b07772d",
-  sousse: "photo-1612278675615-7b093b07772d",
-  nabeul: "photo-1612278675615-7b093b07772d",
-  hammamet: "photo-1612278675615-7b093b07772d",
-  bizerte: "photo-1518623489648-a173ef7824f3",
+  // Tunis/Monastir/Sousse/Bizerte/Mahdia/… are resolved from Wikidata (real monuments
+  // & old-town photos) — no generic stand-ins here (see seo-city bestImage()).
   kapstadt: "photo-1580060839134-75a5edca2e99",
   "cape-town": "photo-1580060839134-75a5edca2e99",
   johannesburg: "photo-1577948000111-9c970dfe3743",

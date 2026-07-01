@@ -39,6 +39,7 @@ export function HeroCard({
           priority
           sizes="(max-width: 1024px) 100vw, 66vw"
           className="object-cover"
+          unoptimized={city.image.includes("wikimedia")}
         />
         <div className="absolute inset-0" style={{ background: skin.overlay }} />
         <div
