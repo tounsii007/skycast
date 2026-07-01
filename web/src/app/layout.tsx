@@ -7,6 +7,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { SeoFooter } from "@/components/seo/SeoFooter";
 import { LocaleRedirect } from "@/components/seo/LocaleRedirect";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
+import { WebVitals } from "@/components/shell/WebVitals";
 import { AdSenseScript } from "@/components/ads";
 import { CookieConsent } from "@/components/legal/CookieConsent";
 import { InstallPrompt } from "@/components/shell/InstallPrompt";
@@ -122,6 +123,8 @@ export default function RootLayout({
           <InstallPrompt />
         </Providers>
         <ServiceWorker />
+        {/* Field Core Web Vitals → GA (gtag already loaded); measurement only. */}
+        <WebVitals />
         {/* Google AdSense loader — renders nothing unless ads are enabled AND a
             publisher id is configured (NEXT_PUBLIC_ADSENSE_CLIENT_ID). */}
         <AdSenseScript />
