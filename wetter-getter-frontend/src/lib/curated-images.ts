@@ -13,6 +13,8 @@ export const CURATED_COMMONS: Record<string, string> = {
   zarzis: "Zarzis beach.jpg",
   medenine: "Medenine Ghorfas.JPG",                     // the ksour / ghorfas
   kelibia: "KELIBIA Fort 02.JPG",                        // Byzantine fort
+  akouda: "Port El Kantaoui Marina, Sousse.jpg",         // the resort marina on Akouda's coast
+  enfidha: "Enfidha, Tunisia (16967393919).jpg",
 };
 
 export function curatedImage(slug: string): string | null {
