@@ -14,12 +14,17 @@ export const CURATED_COMMONS: Record<string, string> = {
   medenine: "Medenine Ghorfas.JPG",                     // the ksour / ghorfas
   kelibia: "KELIBIA Fort 02.JPG",                        // Byzantine fort
   akouda: "Port El Kantaoui Marina, Sousse.jpg",         // the resort marina on Akouda's coast
-  enfidha: "Enfidha, Tunisia (16967393919).jpg",
+  // Enfidha has no good own photo on Commons (only a road-sign statue / framed museum
+  // mosaics) → deliberately left out so it draws a beautiful image from the TN pool below.
 };
 
 export function curatedImage(slug: string): string | null {
   return CURATED_COMMONS[slug] ? commonsImage(CURATED_COMMONS[slug]) : null;
 }
+
+// Slugs whose live Wikidata P18 is known-bad (e.g. Enfidha's is a road-sign roundabout
+// statue). Skip the live lookup so bestImage falls through to the varied country pool.
+export const SKIP_LIVE_WIKI = new Set<string>(["enfidha"]);
 
 // Per-country fallback pools of REAL, varied imagery so towns without their own photo
 // (e.g. Djemmal, Skanès) aren't all shown the one identical country picture. Picked
@@ -27,9 +32,11 @@ export function curatedImage(slug: string): string | null {
 const POOLS: Record<string, string[]> = {
   TN: [
     "Grande Mosquée de Kairouan, vue d'ensemble.jpg",
+    "Sidi Bou Said, Tunisia, 19 March 2018 DSC 8004.jpg", // iconic blue-and-white town
     "Sousse Kasbah.JPG",
     "Tozeur Avenue Habib Bourguiba.JPG",
     "Hammamet Tunisia.jpg",
+    "Mahdia des de la Torre Obscura.jpg",
   ],
 };
 

@@ -12,7 +12,7 @@ export const WIKI_CACHE: Record<string, string> = {
   "mahdia": "Mahdia des de la Torre Obscura.jpg",
   "sfax": "Murailles de sfax vue casbah sfax avenue ali balhaouane.jpg",
   "tataouine": "Tataouine by night.jpg",
-  "nabeul": "Nabeul, Tunisia.jpg",
+  "nabeul": "Souk de Nabeul.jpg",
   "shanghai": "Shanghai montage.png",
   "beijing": "Skyline of Beijing CBD with B-5906 approaching (20211016171955).jpg",
   "shenzhen": "The west panorama of Shenzhen2021.jpg",
