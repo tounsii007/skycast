@@ -214,6 +214,9 @@ export function CurrentHero() {
             initial={reduce ? false : { scale: 0.97 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.5, delay: 0.05 }}
+            // dir=ltr keeps the number-then-unit order (23 °C) so the unit sits to the
+            // RIGHT of the value even on ar/fa (RTL) — otherwise flex reverses it to the left.
+            dir="ltr"
             className="flex items-start"
           >
             <span className={hotCls("tnum text-[5.5rem] font-light leading-[0.85] tracking-tighter text-ink sm:text-[6.5rem]", c.temperature)} style={hotStyle(c.temperature)}>
@@ -361,6 +364,9 @@ export function CurrentHero() {
                   </span>
                 )}
                 <span
+                  // dir=ltr so "37%", "1019 hPa", "9 km/h" keep number-then-unit and never
+                  // flip/overlap on ar/fa; the span still sits correctly in the RTL flow.
+                  dir="ltr"
                   className={`tnum truncate font-semibold ${chip.fallback ? "text-sm text-ink-dim" : chip.wide ? "text-xl" : "text-base"}`}
                   style={{ color: chip.fallback ? undefined : chip.accent }}
                 >

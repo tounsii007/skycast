@@ -533,6 +533,13 @@ body {
    data. Replaces the ad-hoc `tabular-nums` classes scattered across views. */
 @utility tnum {
   font-variant-numeric: tabular-nums slashed-zero;
+  /* Isolate every numeric value as its own bidi run so a measurement like "37%",
+     "1019 hPa" or "9 km/h" never gets reordered by, or merged into, the surrounding
+     Arabic/Persian (RTL) text — otherwise the unit flips to the wrong side ("% 37").
+     `isolate` fixes the internal order WITHOUT forcing direction, so right-alignment
+     in RTL cards is preserved. (Elements that must also keep number-then-unit across a
+     flex boundary additionally set dir="ltr" locally.) */
+  unicode-bidi: isolate;
 }
 
 /* ---------- Second-level inset surface ----------
