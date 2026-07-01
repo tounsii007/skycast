@@ -91,7 +91,16 @@ export function countryLd(countryCode: string, prefix = ""): object {
  * live data pages (weather/AQI/pollen) so each URL advertises when it was last updated
  * and who publishes it (an E-E-A-T + Helpful-Content signal at 1.15M-page scale).
  */
-export function webPageLd(opts: { path: string; name: string; dateModified?: string; inLanguage?: string }): object {
+export function webPageLd(opts: {
+  path: string;
+  name: string;
+  dateModified?: string;
+  inLanguage?: string;
+  /** CSS selectors of the read-aloud-worthy nodes (headline + lead) → voice-search eligibility. */
+  speakable?: string[];
+  /** Absolute URL of the page's primary image (the per-city OG card) → ties the card to the page entity. */
+  primaryImage?: string;
+}): object {
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -102,6 +111,10 @@ export function webPageLd(opts: { path: string; name: string; dateModified?: str
     publisher: { "@id": `${SITE_URL}/#org` },
     ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
     ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
+    ...(opts.primaryImage ? { primaryImageOfPage: { "@type": "ImageObject", url: opts.primaryImage } } : {}),
+    ...(opts.speakable && opts.speakable.length
+      ? { speakable: { "@type": "SpeakableSpecification", cssSelector: opts.speakable } }
+      : {}),
   };
 }
 

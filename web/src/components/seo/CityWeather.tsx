@@ -11,6 +11,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { compass, aqiBand, fmtZoned, fmtNum, localizeDigits } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { CityForecastDays, type DayDetail, type DayLabels, type DayHours } from "@/components/seo/CityForecastDays";
@@ -326,7 +327,17 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const ld = jsonLdScript([
     breadcrumbLd(city, weatherPrefix),
     placeLd(city, weatherPrefix),
-    webPageLd({ path: `${weatherPrefix}${cityPath(city)}`, name: `${city.name} Weather Forecast`, dateModified: updatedIso, inLanguage: bcp }),
+    webPageLd({
+      path: `${weatherPrefix}${cityPath(city)}`,
+      name: `${city.name} Weather Forecast`,
+      dateModified: updatedIso,
+      inLanguage: bcp,
+      // The headline + lead paragraph carry data-speakable → voice assistants can read
+      // the city's current conditions aloud (Speakable rich result).
+      speakable: ["[data-speakable]"],
+      // Same per-city card the og:image points at, so the page's primary image = the card.
+      primaryImage: ogCityImage(city.name, countryName(city.countryCode), lang)[0].url,
+    }),
     faqLd(faqs),
   ]);
 
@@ -356,8 +367,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <header className={isAirport ? "relative min-h-[7.5rem]" : undefined}>
         {isAirport && <AirportPlanes />}
         <div className="relative z-10">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLoc, countryLoc)}</h1>
-          <p className="mt-2 max-w-3xl text-sm text-ink-soft">{vLead ?? summary}</p>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLoc, countryLoc)}</h1>
+          <p data-speakable className="mt-2 max-w-3xl text-sm text-ink-soft">{vLead ?? summary}</p>
         </div>
       </header>
 
