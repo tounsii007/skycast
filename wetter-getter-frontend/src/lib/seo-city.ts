@@ -55,7 +55,7 @@ export async function resolveCity(
 // Image priority for a resolved (non-flagship) place: a hand-verified curated photo,
 // then the city's real Wikidata photo (skyline/monument/old town), then a
 // country/pool fallback. Flagship cities keep their curated images (handled above).
-async function bestImage(slug: string, name: string, cc?: string): Promise<string> {
+export async function bestImage(slug: string, name: string, cc?: string): Promise<string> {
   if (CITY_IMAGES[slug]) return imgUrl(CITY_IMAGES[slug]);
   if (WIKI_CACHE[slug]) return commonsImage(WIKI_CACHE[slug]); // baked, instant
   const wiki = await wikiCityImage(name);                       // live for the long tail

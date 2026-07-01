@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { loadDashboard } from "@/lib/bundle";
 import { DEFAULT_CITY } from "@/lib/cities";
 import { regionName } from "@/lib/utils";
-import { resolveCityImage } from "@/lib/wiki-image";
+import { bestImage } from "@/lib/seo-city";
 import { SECTIONS } from "@/components/shell/nav";
 import { HeroCard } from "@/components/weather/HeroCard";
 import { CityCard } from "@/components/weather/CityCard";
@@ -36,7 +36,7 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   // A detected/searched city gets its OWN photo (Wikidata P18 — e.g. Marburger Schloss),
   // not the Berlin default. Flagship cities keep their curated image.
   const heroCity = override
-    ? { ...city, image: await resolveCityImage(city.slug, city.countryCode, city.name, locale) }
+    ? { ...city, image: await bestImage(city.slug, city.name, city.countryCode) }
     : city;
 
   return (
