@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { localizedCountry, localizedCity, localizedRegion, placeContext, looksReversedArabic } from "@/lib/place-i18n";
+import { MENA_EXONYMS } from "@/lib/place-mena-exonyms";
 import { LOCALES } from "@/lib/i18n";
 
 const LANGS = LOCALES.map((l) => l.code);
@@ -167,6 +168,39 @@ describe("looksReversedArabic — upstream reversed-Arabic geocoding corruption"
   });
   it("ignores non-Arabic text", () => {
     expect(looksReversedArabic("Landkreis Marburg-Biedenkopf")).toBe(false);
+  });
+});
+
+describe("MENA exonyms — Arab/Iranian towns localize for ar/fa (travel Nearby)", () => {
+  it("resolves the town names that showed as Latin in the /travel view", () => {
+    expect(localizedCity("Ksour Essaf", "ar")).toBe("قصور الساف");
+    expect(localizedCity("El Kala", "ar")).toBe("القالة");
+    expect(localizedCity("Sidon", "ar")).toBe("صيدا");
+    expect(localizedCity("Tyre", "ar")).toBe("صور");
+    expect(localizedCity("Latakia", "ar")).toBe("اللاذقية");
+    expect(localizedCity("Irbid", "ar")).toBe("إربد");
+  });
+
+  it("Iranian cities localize for BOTH fa and ar", () => {
+    expect(localizedCity("Tabriz", "fa")).toBe("تبریز");
+    expect(localizedCity("Tabriz", "ar")).toBe("تبريز");
+  });
+
+  it("leaves LTR locales untouched (no entry consulted)", () => {
+    expect(localizedCity("Sidon", "de")).toBe("Sidon");
+    expect(localizedCity("Ksour Essaf", "en")).toBe("Ksour Essaf");
+  });
+
+  it("does NOT clobber a hand-curated exonym (Tunis stays natively reviewed)", () => {
+    expect(localizedCity("Tunis", "ar")).toBe("تونس");
+  });
+
+  it("no generated entry is reversed or non-Arabic", () => {
+    for (const [en, v] of Object.entries(MENA_EXONYMS)) {
+      expect(looksReversedArabic(v.ar), `${en} ar reversed`).toBe(false);
+      expect(/[؀-ۿ]/.test(v.ar), `${en} ar non-Arabic`).toBe(true);
+      if (v.fa) expect(looksReversedArabic(v.fa), `${en} fa reversed`).toBe(false);
+    }
   });
 });
 

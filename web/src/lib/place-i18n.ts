@@ -10,6 +10,8 @@
 
 /* ------------------------------- countries ------------------------------- */
 
+import { MENA_EXONYMS } from "./place-mena-exonyms";
+
 const regionCache = new Map<string, Intl.DisplayNames | null>();
 function regionNames(locale: string): Intl.DisplayNames | null {
   if (regionCache.has(locale)) return regionCache.get(locale)!;
@@ -544,6 +546,24 @@ for (const [en, n] of Object.entries(CJK_EXONYMS)) {
     Object.assign(entry, n);
   } else {
     const fresh: Names = { en, ...n };
+    for (const sp of Object.values(fresh)) {
+      const key = sp.toLowerCase();
+      if (!CITY_LOOKUP.has(key)) CITY_LOOKUP.set(key, fresh);
+    }
+  }
+}
+
+// MENA cities/towns (agent-translated Arabic; Persian too for Iran) — makes the
+// /travel "Nearby" pool + search render every Arab/Iranian town natively for ar/fa,
+// not just the ~250 curated capitals. Merged like CJK, but WITHOUT clobbering a
+// hand-curated ar/fa already on an existing entry (those were natively reviewed).
+for (const [en, n] of Object.entries(MENA_EXONYMS)) {
+  const entry = CITY_LOOKUP.get(en.toLowerCase());
+  if (entry) {
+    if (!entry.ar) entry.ar = n.ar;
+    if (n.fa && !entry.fa) entry.fa = n.fa;
+  } else {
+    const fresh: Names = n.fa ? { en, ar: n.ar, fa: n.fa } : { en, ar: n.ar };
     for (const sp of Object.values(fresh)) {
       const key = sp.toLowerCase();
       if (!CITY_LOOKUP.has(key)) CITY_LOOKUP.set(key, fresh);
