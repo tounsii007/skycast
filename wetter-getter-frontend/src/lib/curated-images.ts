@@ -9,6 +9,7 @@ export const CURATED_COMMONS: Record<string, string> = {
   // Germany — postcard views chosen over the plainer auto photo.
   luneburg: "Am Sande Lüneburg.jpg",                      // Am Sande square at dusk
   bamberg: "Bamberg klein Venedig-20200415-RM-163921.jpg", // Little Venice on the Regnitz
+  "frankfurt-oder": "01 Luftbild Frankfurt oder Slubice 09072011.jpg", // aerial over the Oder
   // Tunisia
   kairouan: "Grande Mosquée de Kairouan, vue d'ensemble.jpg", // Great Mosque, modern colour
   tozeur: "Tozeur Avenue Habib Bourguiba.JPG",
