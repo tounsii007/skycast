@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { loadDashboard } from "@/lib/bundle";
 import { DEFAULT_CITY } from "@/lib/cities";
 import { regionName } from "@/lib/utils";
+import { resolveCityImage } from "@/lib/wiki-image";
 import { SECTIONS } from "@/components/shell/nav";
 import { HeroCard } from "@/components/weather/HeroCard";
 import { CityCard } from "@/components/weather/CityCard";
@@ -32,6 +33,11 @@ export default async function DashboardPage({ params, searchParams }: { params: 
     ? { ...DEFAULT_CITY, name: sp.name || DEFAULT_CITY.name, lat, lon, countryCode: sp.cc || "", country: sp.cc ? regionName(sp.cc, locale) : "", countrySlug: "", slug: "" }
     : undefined;
   const { city, forecast, air, alerts, grid } = await loadDashboard(override);
+  // A detected/searched city gets its OWN photo (Wikidata P18 — e.g. Marburger Schloss),
+  // not the Berlin default. Flagship cities keep their curated image.
+  const heroCity = override
+    ? { ...city, image: await resolveCityImage(city.slug, city.countryCode, city.name, locale) }
+    : city;
 
   return (
     <div className="mx-auto max-w-[1400px]">
@@ -42,7 +48,7 @@ export default async function DashboardPage({ params, searchParams }: { params: 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
         {/* Main column */}
         <div className="flex min-w-0 flex-col gap-4">
-          <HeroCard city={city} forecast={forecast} dict={dict} locale={locale} badge={dict.common.myLocation} />
+          <HeroCard city={heroCity} forecast={forecast} dict={dict} locale={locale} badge={dict.common.myLocation} />
 
           {/* Weather worldwide */}
           <section>
