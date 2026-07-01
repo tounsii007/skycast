@@ -33,6 +33,7 @@ for(let la=s; la<n; la+=tile){
     await sleep(1200);
   }
 }
+const bf=await p.query("UPDATE places SET ascii_name=f_unaccent(name) WHERE id<0 AND ascii_name IS NULL");
 const del=await p.query(`DELETE FROM places o USING places g WHERE o.id<0 AND g.id>0 AND g.slug=o.slug AND g.country_code=o.country_code AND abs(g.latitude-o.latitude)<0.03 AND abs(g.longitude-o.longitude)<0.03`);
-console.log(`DONE ${cc}: ${tiles} tiles, inserted=${totalIns}, deduped=${del.rowCount}`);
+console.log(`DONE ${cc}: ${tiles} tiles, inserted=${totalIns}, ascii_backfill=${bf.rowCount}, deduped=${del.rowCount}`);
 await p.end();
