@@ -84,7 +84,7 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
             OFFSET 0
          ) m
          LEFT JOIN countries c ON c.code = m.country_code
-        ORDER BY m.is_exact DESC, m.is_prefix DESC, m.population DESC NULLS LAST
+        ORDER BY m.is_exact DESC NULLS LAST, m.is_prefix DESC NULLS LAST, m.population DESC NULLS LAST
         LIMIT $3`,
       [pattern, prefix, limit, ql]
     );
