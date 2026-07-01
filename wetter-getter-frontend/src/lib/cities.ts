@@ -19,7 +19,7 @@ export const CITIES: CityRef[] = [
   { slug: "dubai", name: "Dubai", country: "VAE", countryCode: "AE", countrySlug: "vae", lat: 25.2048, lon: 55.2708, population: 3331420, image: img("photo-1512453979798-5ea266f8880c") },
   { slug: "sydney", name: "Sydney", country: "Australien", countryCode: "AU", countrySlug: "australien", lat: -33.8688, lon: 151.2093, population: 5312163, image: img("photo-1506973035872-a4ec16b8e8d9") },
   { slug: "rio-de-janeiro", name: "Rio de Janeiro", country: "Brasilien", countryCode: "BR", countrySlug: "brasilien", lat: -22.9068, lon: -43.1729, population: 6748000, image: img("photo-1483729558449-99ef09a8c325") },
-  { slug: "nairobi", name: "Nairobi", country: "Kenia", countryCode: "KE", countrySlug: "kenia", lat: -1.2921, lon: 36.8219, population: 4397073, image: img("photo-1611348586804-61bf6c080437") },
+  { slug: "nairobi", name: "Nairobi", country: "Kenia", countryCode: "KE", countrySlug: "kenia", lat: -1.2921, lon: 36.8219, population: 4397073, image: img("photo-1580060839134-75a5edca2e99") },
   { slug: "moskau", name: "Moskau", country: "Russland", countryCode: "RU", countrySlug: "russland", lat: 55.7558, lon: 37.6173, population: 12615279, image: img("photo-1547448415-e9f5b28e570d") },
   { slug: "rom", name: "Rom", country: "Italien", countryCode: "IT", countrySlug: "italien", lat: 41.9028, lon: 12.4964, population: 2872800, image: img("photo-1552832230-c0197dd311b5") },
   { slug: "istanbul", name: "Istanbul", country: "Türkei", countryCode: "TR", countrySlug: "tuerkei", lat: 41.0082, lon: 28.9784, population: 15462452, image: img("photo-1541432901042-2d8bd64b4a9b") },

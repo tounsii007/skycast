@@ -74,7 +74,7 @@ export const CITY_IMAGES: Record<string, string> = {
   // Africa
   kairo: "photo-1572252009286-268acec5ca0a",
   cairo: "photo-1572252009286-268acec5ca0a",
-  nairobi: "photo-1611348586804-61bf6c080437",
+  nairobi: "photo-1580060839134-75a5edca2e99",
   kapstadt: "photo-1580060839134-75a5edca2e99",
   "cape-town": "photo-1580060839134-75a5edca2e99",
   johannesburg: "photo-1577948000111-9c970dfe3743",
@@ -141,7 +141,7 @@ export const COUNTRY_IMAGES: Record<string, string> = {
   RS: "photo-1551867633-194f125bddfa", HR: "photo-1516550893923-42d28e5677af", LV: "photo-1509356843151-3e7d96241e11",
   EE: "photo-1509356843151-3e7d96241e11", RU: "photo-1547448415-e9f5b28e570d", TR: "photo-1541432901042-2d8bd64b4a9b",
   AE: "photo-1512453979798-5ea266f8880c", IL: "photo-1512453979798-5ea266f8880c", QA: "photo-1512453979798-5ea266f8880c",
-  SA: "photo-1512453979798-5ea266f8880c", EG: "photo-1572252009286-268acec5ca0a", KE: "photo-1611348586804-61bf6c080437",
+  SA: "photo-1512453979798-5ea266f8880c", EG: "photo-1572252009286-268acec5ca0a", KE: "photo-1580060839134-75a5edca2e99",
   ZA: "photo-1580060839134-75a5edca2e99", NG: "photo-1580060839134-75a5edca2e99", GH: "photo-1580060839134-75a5edca2e99",
   ET: "photo-1572252009286-268acec5ca0a", TN: "photo-1577147443647-81856d5151af", MA: "photo-1577147443647-81856d5151af",
   DZ: "photo-1577147443647-81856d5151af", JP: "photo-1540959733332-eab4deabeeaf", SG: "photo-1525625293386-3f8f99389edd",
