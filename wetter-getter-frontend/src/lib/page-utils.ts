@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDict, type Dict } from "@/i18n/dictionaries";
 import { DEFAULT_CITY } from "./cities";
+import { regionName } from "./utils";
 import type { CityRef } from "./types";
 
 // Shared resolver for section pages: validates locale, returns dict + the active city.
@@ -20,7 +21,7 @@ export async function resolvePage(
 
   let city: CityRef = DEFAULT_CITY;
   if (lat != null && lon != null && !Number.isNaN(lat) && !Number.isNaN(lon)) {
-    city = { ...DEFAULT_CITY, name: name ?? DEFAULT_CITY.name, lat, lon, countryCode: cc ?? "", slug: "", countrySlug: "", country: cc ?? "" };
+    city = { ...DEFAULT_CITY, name: name ?? DEFAULT_CITY.name, lat, lon, countryCode: cc ?? "", slug: "", countrySlug: "", country: cc ? regionName(cc, locale) : "" };
   }
   return { locale: locale as Locale, dict: getDict(locale as Locale), city };
 }

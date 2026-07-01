@@ -5,6 +5,7 @@ import { getDict } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
 import { loadDashboard } from "@/lib/bundle";
 import { DEFAULT_CITY } from "@/lib/cities";
+import { regionName } from "@/lib/utils";
 import { SECTIONS } from "@/components/shell/nav";
 import { HeroCard } from "@/components/weather/HeroCard";
 import { CityCard } from "@/components/weather/CityCard";
@@ -28,7 +29,7 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   const sp = await searchParams;
   const lat = Number(sp.lat), lon = Number(sp.lon);
   const override = sp.lat && sp.lon && !Number.isNaN(lat) && !Number.isNaN(lon)
-    ? { ...DEFAULT_CITY, name: sp.name || DEFAULT_CITY.name, lat, lon, countryCode: sp.cc || "", country: sp.cc || "", countrySlug: "", slug: "" }
+    ? { ...DEFAULT_CITY, name: sp.name || DEFAULT_CITY.name, lat, lon, countryCode: sp.cc || "", country: sp.cc ? regionName(sp.cc, locale) : "", countrySlug: "", slug: "" }
     : undefined;
   const { city, forecast, air, alerts, grid } = await loadDashboard(override);
 
