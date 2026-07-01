@@ -85,7 +85,7 @@ export default async function LocaleLayout({
               <div className="border-b border-white/[0.06] px-4 py-2.5 sm:hidden">
                 <SearchBox locale={locale} placeholder={dict.common.searchPlaceholder} compact />
               </div>
-              <main className="flex-1 px-4 pb-24 pt-4 sm:px-6 lg:pb-8">{children}</main>
+              <main className="min-w-0 flex-1 overflow-x-hidden px-4 pb-24 pt-4 sm:px-6 lg:pb-8">{children}</main>
               <MobileNav locale={locale} dict={dict} />
             </div>
           </div>
