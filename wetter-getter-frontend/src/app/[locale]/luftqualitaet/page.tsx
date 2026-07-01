@@ -56,7 +56,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="mx-auto max-w-5xl">
       <PageHeader title={`${dict.cards.airQuality} · ${city.name}`} subtitle={dict.pages.airSub} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="card-pad" hover={false}>
           <CardTitle>{dict.cards.airQuality}</CardTitle>
           <div className="mt-4 flex items-center gap-6">
@@ -94,7 +94,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
         <Card className="card-pad lg:col-span-2" hover={false}>
           <CardTitle className="mb-3">{dict.cards.pollutants}</CardTitle>
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {pollutants.map((p) => {
               const r = rating(p.value, p.limit);
               return (

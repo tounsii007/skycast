@@ -41,7 +41,7 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
   );
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_320px]">
       {/* Preview */}
       <div>
         <div className="flex min-h-[320px] items-center justify-center rounded-2xl border border-white/10 bg-base-800/50 p-6">

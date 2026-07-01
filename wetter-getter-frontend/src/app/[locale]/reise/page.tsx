@@ -69,7 +69,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="mx-auto max-w-5xl">
       <PageHeader title={`${dict.nav.travel} · ${city.name}`} subtitle={dict.pages.travelSub} />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {acts.map((a) => {
           const r = rating(a.s);
           return (

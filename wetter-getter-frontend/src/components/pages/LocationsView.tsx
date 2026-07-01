@@ -68,7 +68,7 @@ export function LocationsView({ dict, locale }: { dict: Dict; locale: Locale }) 
       <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-muted">
         <Plus className="h-3.5 w-3.5" /> {dict.common.addCity}
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {suggestions.map((c) => (
           <button key={c.slug} onClick={() => toggleFavorite(c.slug)}
             className="glass glass-hover flex items-center gap-2.5 rounded-xl p-3 text-left">

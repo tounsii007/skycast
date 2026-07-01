@@ -39,7 +39,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </div>
         </Card>
       ) : (
-        <div className="grid gap-3">
+        <div className="grid grid-cols-1 gap-3">
           {alerts.map((a) => {
             const s = SEV[a.severity] ?? SEV.advisory;
             return (
@@ -82,7 +82,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <Card className="card-pad" hover={false}>
               <CardTitle className="mb-3">{t("Warnstufen", "Warning levels", "Niveaux d'alerte")}</CardTitle>
-              <div className="grid gap-2">
+              <div className="grid grid-cols-1 gap-2">
                 {levels.map((l) => (
                   <div key={l.n} className="flex items-start gap-2.5">
                     <span className="mt-1 h-3 w-3 shrink-0 rounded-full" style={{ background: l.c }} />
@@ -93,7 +93,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             </Card>
             <Card className="card-pad" hover={false}>
               <CardTitle className="mb-3">{t("Verhaltenstipps", "Safety tips", "Conseils de sécurité")}</CardTitle>
-              <div className="grid gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {tips.map((tp) => (
                   <div key={tp.h} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
                     <div className="flex items-center gap-1.5 text-sm font-medium text-ink"><span>{tp.icon}</span> {tp.h}</div>

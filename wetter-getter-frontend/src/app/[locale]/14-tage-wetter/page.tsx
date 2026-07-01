@@ -29,7 +29,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="mx-auto max-w-5xl">
       <PageHeader title={`${dict.nav.forecast14} · ${city.name}`} subtitle={dict.pages.forecast14Sub} />
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <Card className="card-pad" hover={false}>
           <CardTitle className="mb-2" right={
             <div className="flex items-center gap-3 text-xs text-ink-muted">

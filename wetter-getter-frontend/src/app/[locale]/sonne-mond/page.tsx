@@ -39,7 +39,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title={`${dict.nav.sunmoon} · ${city.name}`} subtitle={dict.pages.sunmoonSub} right={<LocalClock timeZone={f.timezone} locale={locale} />} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="card-pad" hover={false}>
           <CardTitle>{dict.metrics.sunrise} & {dict.metrics.sunset}</CardTitle>
           <SunArc progress={sunArcProgress(day.sunrise, day.sunset)} className="mt-3 h-32 w-full" />

@@ -61,7 +61,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="mx-auto max-w-5xl">
       <PageHeader title={`${dict.nav.pollen} · ${city.name}`} subtitle={dict.pages.pollenSub} />
-      <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[300px_1fr]">
         <Card className="card-pad flex flex-col items-center" hover={false}>
           <CardTitle className="w-full">{dict.nav.pollen}</CardTitle>
           <Ring value={overall} max={12} color={overallBand.c} size={150} stroke={12}>
@@ -106,7 +106,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
         <Card className="card-pad lg:col-span-2" hover={false}>
           <CardTitle className="mb-3">{locale === "en" ? "Tips for allergy sufferers" : locale === "fr" ? "Conseils pour les allergiques" : "Tipps für Allergiker"}</CardTitle>
-          <ul className="grid gap-2 sm:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {tips.map((t, i) => (
               <li key={i} className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-sm text-ink-muted">
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-good/20 text-[11px] font-bold text-good">{i + 1}</span>

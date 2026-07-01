@@ -40,7 +40,7 @@ export function SettingsView({ dict, locale }: { dict: Dict; locale: Locale }) {
   }
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <Card className="card-pad" hover={false}>
         <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-ink-muted">{st.general}</h2>
         <div className="divide-y divide-white/[0.06]">

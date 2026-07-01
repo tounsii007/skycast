@@ -54,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <div className="absolute inset-0 bg-gradient-to-br from-warm/15 via-primary/10 to-transparent" />
         <div className="relative grid gap-6 p-6 sm:grid-cols-2 sm:p-8">
           <div>
-            <ul className="grid gap-3">
+            <ul className="grid grid-cols-1 gap-3">
               {p.features.map((f) => (
                 <li key={f} className="flex items-center gap-2.5 text-sm text-ink">
                   <span className="grid h-5 w-5 place-items-center rounded-full bg-good/20"><Check className="h-3.5 w-3.5 text-good" /></span>
