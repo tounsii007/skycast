@@ -7,8 +7,10 @@ import "server-only";
 // image. This is what makes long-tail cities (Frankfurt→skyline, Monastir→Ribat,
 // Bizerte→old port) show the correct picture instead of a guessed stock photo.
 
-const filePath = (name: string) =>
+// Commons filename → 1280px thumbnail (Special:FilePath resolves + resizes).
+export const commonsImage = (name: string) =>
   `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name)}?width=1280`;
+const filePath = commonsImage;
 
 async function p18(title: string, site: string): Promise<string | null> {
   const url =

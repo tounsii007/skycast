@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { findCityByCountry, findCity } from "./cities";
 import { CITY_IMAGES, imgUrl, imageForPlace } from "./city-images";
-import { wikiCityImage } from "./wiki";
+import { wikiCityImage, commonsImage } from "./wiki";
+import { WIKI_CACHE } from "./wiki-cache";
 import { resolvePlaceBySlug } from "./db";
 import { slugify } from "./utils";
 import { LOCALES, LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
@@ -23,7 +24,9 @@ export async function resolveCity(
     // (e.g. Hamburg, Tunis) fall back to their real Wikidata photo before the static one.
     const image = CITY_IMAGES[flagship.slug]
       ? imgUrl(CITY_IMAGES[flagship.slug])
-      : (await wikiCityImage(flagship.name)) ?? flagship.image;
+      : WIKI_CACHE[flagship.slug]
+        ? commonsImage(WIKI_CACHE[flagship.slug])
+        : (await wikiCityImage(flagship.name)) ?? flagship.image;
     return { ...flagship, image };
   }
 
@@ -54,7 +57,8 @@ export async function resolveCity(
 // country/pool fallback. Flagship cities keep their curated images (handled above).
 async function bestImage(slug: string, name: string, cc?: string): Promise<string> {
   if (CITY_IMAGES[slug]) return imgUrl(CITY_IMAGES[slug]);
-  const wiki = await wikiCityImage(name);
+  if (WIKI_CACHE[slug]) return commonsImage(WIKI_CACHE[slug]); // baked, instant
+  const wiki = await wikiCityImage(name);                       // live for the long tail
   if (wiki) return wiki;
   return imageForPlace(slug, cc, name);
 }
