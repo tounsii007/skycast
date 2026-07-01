@@ -89,6 +89,8 @@ describe("searchAliases — famous islands/regions missing from the places DB", 
     expect(searchAliases("djerba")[0]).toMatchObject({ countryCode: "TN", slug: "houmt-souk" });
     expect(searchAliases("mallorca")[0]).toMatchObject({ countryCode: "ES", slug: "palma" });
     expect(searchAliases("tenerife")[0]).toMatchObject({ countryCode: "ES" });
+    // Sahara town that IS in the DB but is missed on the "douze" (trailing-e) spelling.
+    expect(searchAliases("douze")[0]).toMatchObject({ countryCode: "TN", slug: "douz" });
   });
   it("folds accents/umlauts and German spellings", () => {
     expect(searchAliases("teneriffe")[0].name).toBe("Teneriffa"); // German spelling

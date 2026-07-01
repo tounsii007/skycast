@@ -19,8 +19,14 @@ export function normAlias(s: string): string {
 }
 
 const ALIASES: Alias[] = [
-  // Tunisia
+  // Tunisia — islands + Sahara/oasis towns (common spellings incl. typos with a trailing e)
   A(["djerba", "jerba", "houmt souk"], "Djerba", "Tunisia", "TN", 33.8758, 10.8571, "houmt-souk", 89228),
+  A(["douz", "douze"], "Douz", "Tunisia", "TN", 33.4569, 9.0203, "douz", 28000),
+  A(["tozeur", "tozeour"], "Tozeur", "Tunisia", "TN", 33.9197, 8.1335, "tozeur", 41000),
+  A(["nefta"], "Nefta", "Tunisia", "TN", 33.8734, 7.8778, "nefta", 20000),
+  A(["matmata"], "Matmata", "Tunisia", "TN", 33.5439, 9.9715, "matmata", 2000),
+  A(["sidi bou said", "sidi bou saïd"], "Sidi Bou Saïd", "Tunisia", "TN", 36.8703, 10.3417, "sidi-bou-said", 5000),
+  A(["tabarka"], "Tabarka", "Tunisia", "TN", 36.9544, 8.7581, "tabarka", 16000),
   // Balearic Islands (Spain)
   A(["mallorca", "palma de mallorca", "palma"], "Mallorca", "Spain", "ES", 39.5696, 2.6502, "palma", 409661),
   A(["menorca", "mahon", "mao"], "Menorca", "Spain", "ES", 39.8885, 4.2658, "mahon", 28449),

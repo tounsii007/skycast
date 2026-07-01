@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { findCityByCountry, findCity } from "./cities";
 import { CITY_IMAGES, imgUrl, imageForPlace } from "./city-images";
 import { wikiCityImage, commonsImage } from "./wiki";
+import { curatedImage, countryPoolImage } from "./curated-images";
 import { WIKI_CACHE } from "./wiki-cache";
 import { resolvePlaceBySlug } from "./db";
 import { slugify } from "./utils";
@@ -57,9 +58,11 @@ export async function resolveCity(
 // country/pool fallback. Flagship cities keep their curated images (handled above).
 export async function bestImage(slug: string, name: string, cc?: string): Promise<string> {
   if (CITY_IMAGES[slug]) return imgUrl(CITY_IMAGES[slug]);
-  if (WIKI_CACHE[slug]) return commonsImage(WIKI_CACHE[slug]); // baked, instant
-  const wiki = await wikiCityImage(name);                       // live for the long tail
+  const curated = curatedImage(slug); if (curated) return curated; // override bad/dated P18
+  if (WIKI_CACHE[slug]) return commonsImage(WIKI_CACHE[slug]);      // baked, instant
+  const wiki = await wikiCityImage(name);                          // live for the long tail
   if (wiki) return wiki;
+  const pool = countryPoolImage(cc, slug); if (pool) return pool;  // varied, not one identical image
   return imageForPlace(slug, cc, name);
 }
 
