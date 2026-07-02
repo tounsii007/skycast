@@ -93,6 +93,21 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
     showers: "Rovesci",
     storm: "Temporale",
   },
+  nl: {
+    clear: "Zonnig",
+    mostlyClear: "Overwegend helder",
+    partly: "Half bewolkt",
+    cloudy: "Bewolkt",
+    fog: "Mist",
+    drizzle: "Motregen",
+    rain: "Regen",
+    lightRain: "Lichte regen",
+    heavyRain: "Zware regen",
+    snow: "Sneeuwval",
+    lightSnow: "Lichte sneeuw",
+    showers: "Buien",
+    storm: "Onweer",
+  },
 };
 
 export function codeToLabel(code: number, locale: Locale, isDay = true): string {
@@ -122,6 +137,7 @@ const COMPASS: Record<Locale, string[]> = {
   fr: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
   es: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
   it: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
+  nl: ["N", "NO", "O", "ZO", "Z", "ZW", "W", "NW"],
 };
 export function windDirLabel(deg: number, locale: Locale): string {
   const arr = COMPASS[locale] ?? COMPASS.de;
