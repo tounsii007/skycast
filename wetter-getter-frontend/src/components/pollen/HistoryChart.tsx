@@ -31,15 +31,19 @@ export function HistoryChart({ values, labels, locale }: { values: number[]; lab
       ))}
       <polygon points={area} fill="url(#pollen-area)" />
       <polyline points={pts} fill="none" stroke="#ef4444" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-      {v12.map((v, i) => (
-        <g key={i}>
-          <circle cx={x(i)} cy={y(v)} r="4" fill={bandColor(v)} stroke="#0b1220" strokeWidth="1.5" />
-          <text x={x(i)} y={y(v) - 9} textAnchor="middle" fontSize="10.5" fontWeight="700" className="fill-ink">
-            {v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
-          </text>
-          <text x={x(i)} y={H - 8} textAnchor="middle" fontSize="9.5" className="fill-ink-muted">{labels[i]}</text>
-        </g>
-      ))}
+      {v12.map((v, i) => {
+        const last = i === v12.length - 1;
+        return (
+          <g key={i}>
+            {last && <circle cx={x(i)} cy={y(v)} r="9" fill={bandColor(v)} opacity="0.22" />}
+            <circle cx={x(i)} cy={y(v)} r={last ? 5.5 : 4} fill={bandColor(v)} stroke="#0b1220" strokeWidth="1.5" />
+            <text x={x(i)} y={y(v) - (last ? 12 : 9)} textAnchor="middle" fontSize={last ? 12 : 10.5} fontWeight="700" className="fill-ink">
+              {v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+            </text>
+            <text x={x(i)} y={H - 8} textAnchor="middle" fontSize="9.5" fontWeight={last ? 700 : 400} className="fill-ink-muted">{labels[i]}</text>
+          </g>
+        );
+      })}
     </svg>
   );
 }
