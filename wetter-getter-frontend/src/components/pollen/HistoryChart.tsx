@@ -35,7 +35,7 @@ export function HistoryChart({ values, labels, locale }: { values: number[]; lab
         <g key={i}>
           <circle cx={x(i)} cy={y(v)} r="4" fill={bandColor(v)} stroke="#0b1220" strokeWidth="1.5" />
           <text x={x(i)} y={y(v) - 9} textAnchor="middle" fontSize="10.5" fontWeight="700" className="fill-ink">
-            {v.toLocaleString(locale)}
+            {v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
           </text>
           <text x={x(i)} y={H - 8} textAnchor="middle" fontSize="9.5" className="fill-ink-muted">{labels[i]}</text>
         </g>

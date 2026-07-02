@@ -80,6 +80,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const worstW = flat ? { start: 5, end: 10 } : hourWindow(hrs, hrs.indexOf(maxH), (v) => v >= maxH - span * 0.25);
   const bestW = flat ? { start: 18, end: 6 } : hourWindow(hrs, hrs.indexOf(minH), (v) => v <= minH + span * 0.25);
   const fmtH = (h: number) => `${String(h).padStart(2, "0")}:00`;
+  const hourSuffix = locale === "de" ? " Uhr" : "";
 
   const fmtMonth = (m: number) => new Date(Date.UTC(2026, m, 15)).toLocaleDateString(locale, { month: "short" }).replace(/\.$/, "");
 
@@ -125,8 +126,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-br from-[#0d1a2e] via-[#101c30] to-[#0b1220] p-5 shadow-glass sm:p-6">
         <div aria-hidden className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-sun/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -top-6 right-44 h-24 w-24 rounded-full bg-warm/15 blur-2xl" />
-        <div aria-hidden className="pointer-events-none absolute bottom-1 right-5 select-none text-5xl opacity-25">🌼</div>
-        <div aria-hidden className="pointer-events-none absolute bottom-4 right-20 select-none text-2xl opacity-15">🌾</div>
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-sun/[0.07] to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-2 right-6 select-none text-6xl opacity-40" style={{ filter: "drop-shadow(0 0 14px rgba(250,204,21,0.55))" }}>🌼</div>
+        <div aria-hidden className="pointer-events-none absolute bottom-5 right-24 select-none text-3xl opacity-30" style={{ filter: "drop-shadow(0 0 10px rgba(250,204,21,0.45))" }}>🌼</div>
+        <div aria-hidden className="pointer-events-none absolute -bottom-1 right-36 select-none text-4xl opacity-25" style={{ filter: "drop-shadow(0 0 10px rgba(249,115,22,0.4))" }}>🌾</div>
+        <div aria-hidden className="pointer-events-none absolute bottom-7 right-48 select-none text-xl opacity-20" style={{ filter: "drop-shadow(0 0 8px rgba(250,204,21,0.4))" }}>✨</div>
         <div className="relative flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{dict.nav.pollen} · {city.name}</h1>
@@ -176,11 +180,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 const b = bandLabel(a.value, dict);
                 const filled = segFill(a.value);
                 return (
-                  <div key={a.key} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-lg">{a.icon}</span>
+                  <div key={a.key} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-base">{a.icon}</span>
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-ink">{a.label}</div>
+                        <div className="text-[13px] font-semibold leading-tight text-ink">{a.label}</div>
                         <div className="text-xs font-semibold" style={{ color: b.c }}>{b.t}</div>
                       </div>
                     </div>
@@ -308,7 +312,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 </span>
                 <div className="min-w-0">
                   <div className="text-xs font-semibold text-good">{p.bestTime}</div>
-                  <div className="text-base font-bold tabular-nums text-ink">{fmtH(bestW.start)} – {fmtH(bestW.end)}</div>
+                  <div className="text-base font-bold tabular-nums text-ink">{fmtH(bestW.start)} – {fmtH(bestW.end)}{hourSuffix}</div>
                   <div className="text-xs text-ink-muted">{p.lowLoad}</div>
                 </div>
               </div>
@@ -318,7 +322,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 </span>
                 <div className="min-w-0">
                   <div className="text-xs font-semibold text-warm">{p.worstTime}</div>
-                  <div className="text-base font-bold tabular-nums text-ink">{fmtH(worstW.start)} – {fmtH(worstW.end)}</div>
+                  <div className="text-base font-bold tabular-nums text-ink">{fmtH(worstW.start)} – {fmtH(worstW.end)}{hourSuffix}</div>
                   <div className="text-xs text-ink-muted">{p.highLoad}</div>
                 </div>
               </div>

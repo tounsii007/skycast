@@ -184,12 +184,14 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
   const h = d.hourly ?? {};
   const aqi = c.us_aqi ?? 0;
   const cat = aqi <= 50 ? "Good" : aqi <= 100 ? "Moderate" : aqi <= 150 ? "Unhealthy for sensitive" : "Unhealthy";
-  const norm = (v: number) => Math.min(5, +(v ?? 0).toFixed(1));
+  // grains/m³ → 0–5 via square root so peak season doesn't saturate the dial
+  // (25 ≈ 2.5 "Mittel", 50 ≈ 3.5 "Hoch", 100+ ≈ 5 "Sehr hoch").
+  const pnorm = (raw: number) => +Math.min(5, Math.sqrt(Math.max(0, raw ?? 0)) / 2).toFixed(1);
   // With past_days=7 the hourly arrays hold 8 days; "today" starts at index 168.
   const TODAY = 7 * 24;
   const firstNum = (arr: number[]) => (arr ?? []).slice(TODAY).find((x) => x != null) ?? 0;
   const pollenArrs = [h.grass_pollen, h.birch_pollen, h.mugwort_pollen, h.ragweed_pollen, h.alder_pollen, h.olive_pollen];
-  const maxAt = (i: number) => norm(Math.max(0, ...pollenArrs.map((a) => (a?.[i] ?? 0))) / 4);
+  const maxAt = (i: number) => pnorm(Math.max(0, ...pollenArrs.map((a) => (a?.[i] ?? 0))));
   const pollenHours = Array.from({ length: 24 }, (_, i) => maxAt(TODAY + i));
   const pollenHistory = Array.from({ length: 7 }, (_, d) =>
     Math.max(...Array.from({ length: 24 }, (_, i) => maxAt((d + 1) * 24 + i)))
@@ -205,12 +207,12 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
     co: (c.carbon_monoxide ?? 0) / 1000,
     dust: c.dust ?? 0,
     pollen: {
-      grass: norm(firstNum(h.grass_pollen) / 4),
-      birch: norm(firstNum(h.birch_pollen) / 4),
-      mugwort: norm(firstNum(h.mugwort_pollen) / 4),
-      ragweed: norm(firstNum(h.ragweed_pollen) / 4),
-      alder: norm(firstNum(h.alder_pollen) / 4),
-      olive: norm(firstNum(h.olive_pollen) / 4),
+      grass: pnorm(firstNum(h.grass_pollen)),
+      birch: pnorm(firstNum(h.birch_pollen)),
+      mugwort: pnorm(firstNum(h.mugwort_pollen)),
+      ragweed: pnorm(firstNum(h.ragweed_pollen)),
+      alder: pnorm(firstNum(h.alder_pollen)),
+      olive: pnorm(firstNum(h.olive_pollen)),
     },
     pollenHours,
     pollenHistory,
