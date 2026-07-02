@@ -317,17 +317,17 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 </span>
                 <div className="min-w-0">
                   <div className="text-xs font-semibold text-good">{p.bestTime}</div>
-                  <div className="text-base font-bold tabular-nums text-ink">{fmtH(bestW.start)} – {fmtH(bestW.end)}{hourSuffix}</div>
+                  <div className="text-lg font-bold tabular-nums text-ink">{fmtH(bestW.start)} – {fmtH(bestW.end)}{hourSuffix}</div>
                   <div className="text-xs text-ink-muted">{p.lowLoad}</div>
                 </div>
               </div>
-              <div className="flex items-center gap-3 rounded-xl border border-warm/25 bg-warm/[0.08] p-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-warm/15 text-warm">
+              <div className="flex items-center gap-3 rounded-xl border border-danger/25 bg-danger/[0.08] p-3" style={{ borderColor: "rgba(239,68,68,0.25)", background: "rgba(239,68,68,0.08)" }}>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full" style={{ background: "rgba(239,68,68,0.15)", color: "#ef4444" }}>
                   <Sun className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-warm">{p.worstTime}</div>
-                  <div className="text-base font-bold tabular-nums text-ink">{fmtH(worstW.start)} – {fmtH(worstW.end)}{hourSuffix}</div>
+                  <div className="text-xs font-semibold" style={{ color: "#ef4444" }}>{p.worstTime}</div>
+                  <div className="text-lg font-bold tabular-nums text-ink">{fmtH(worstW.start)} – {fmtH(worstW.end)}{hourSuffix}</div>
                   <div className="text-xs text-ink-muted">{p.highLoad}</div>
                 </div>
               </div>
