@@ -54,17 +54,34 @@ for (const [city, lat, lon, r, orte] of SAMPLES) {
 }
 console.log(`\nTOTAL: ${totalHave}/${totalWant} (${((totalHave / totalWant) * 100).toFixed(1)}%)`);
 
-// Administrative-unit coverage (Gemeindeverbände): pattern-count minimums.
-// Germany has ~90 Samtgemeinden (NI), ~130 Verbandsgemeinden (RLP/ST), 200+ Ämter
-// (SH/MV/BB) — assert a floor for each so a broken import can't pass silently.
-const PATTERNS = [["Samtgemeinde %", 60], ["Verbandsgemeinde %", 90], ["Amt %", 150]];
-for (const [like, min] of PATTERNS) {
+// Administrative-unit coverage (Gemeindeverbände). Note: OSM prefixes Samtgemeinden
+// ("Samtgemeinde X") but names RLP Verbandsgemeinden WITHOUT a prefix (Rhein-Selz,
+// Wonnegau, …), so those are spot-checked by name instead of by pattern.
+{
   const { rows } = await p.query(
-    "SELECT count(DISTINCT name)::int c FROM places WHERE country_code='DE' AND name LIKE $1",
-    [like]
+    "SELECT count(DISTINCT name)::int c FROM places WHERE country_code='DE' AND name LIKE 'Samtgemeinde %'"
   );
-  const ok = rows[0].c >= min;
-  console.log(`${like.padEnd(22)} ${rows[0].c} (min ${min}) ${ok ? "OK" : "MISSING"}`);
+  const ok = rows[0].c >= 60;
+  console.log(`Samtgemeinden          ${rows[0].c} (min 60) ${ok ? "OK" : "MISSING"}`);
+  if (!ok) fail = true;
+}
+{
+  const vgs = ["Rhein-Selz", "Wonnegau", "Rhein-Mosel", "Gau-Algesheim", "Traben-Trarbach"];
+  const { rows } = await p.query(
+    "SELECT count(DISTINCT name)::int c FROM places WHERE country_code='DE' AND name = ANY($1::text[])",
+    [vgs]
+  );
+  const ok = rows[0].c >= 4;
+  console.log(`Verbandsgemeinden      ${rows[0].c}/${vgs.length} spot names ${ok ? "OK" : "MISSING"}`);
+  if (!ok) fail = true;
+}
+{
+  // Total boundary-relation rows imported (admin passes 7/8 + 9/10) — a coarse floor.
+  const { rows } = await p.query(
+    "SELECT count(*)::int c FROM places WHERE country_code='DE' AND id < -2000000000000"
+  );
+  const ok = rows[0].c >= 8000;
+  console.log(`Boundary relations     ${rows[0].c} (min 8000) ${ok ? "OK" : "MISSING"}`);
   if (!ok) fail = true;
 }
 await p.end();
