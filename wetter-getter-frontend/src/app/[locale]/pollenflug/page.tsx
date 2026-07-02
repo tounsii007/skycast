@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Moon, Sun, Info, ArrowRight } from "lucide-react";
+import { Moon, Sun, Info, ArrowRight, AppWindow, Shirt, Fan, Glasses, Pill } from "lucide-react";
 import { sectionMetadata } from "@/lib/seo";
 import { resolvePage } from "@/lib/page-utils";
 import { getAir, getForecast } from "@/lib/api";
@@ -12,6 +12,7 @@ import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { Ring } from "@/components/ui/Ring";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { SeasonRing } from "@/components/pollen/SeasonRing";
+import { HistoryChart } from "@/components/pollen/HistoryChart";
 
 export const revalidate = 3600;
 
@@ -96,7 +97,27 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     };
   });
 
-  const tips = [p.tip1, p.tip2, p.tip3];
+  const tips = [
+    { icon: AppWindow, t: p.tipWindowT, d: p.tipWindowD },
+    { icon: Shirt, t: p.tipClothesT, d: p.tipClothesD },
+    { icon: Fan, t: p.tipFilterT, d: p.tipFilterD },
+    { icon: Glasses, t: p.tipGlassesT, d: p.tipGlassesD },
+    { icon: Pill, t: p.tipMedsT, d: p.tipMedsD },
+  ];
+
+  // 7-day history (daily maxima incl. today) with localized date labels.
+  const history = air.pollenHistory.length === 7 ? air.pollenHistory : Array(7).fill(maxVal);
+  const histLabels = history.map((_, i) => {
+    const d = new Date(Date.now() - (6 - i) * 86400000);
+    return i === 6 ? dict.common.today : d.toLocaleDateString(locale, { day: "numeric", month: "short" });
+  });
+  const fmtRange = (a: number, b: number) => `(${a.toLocaleString(locale)}–${b.toLocaleString(locale)})`;
+  const legend = [
+    { c: "#22c55e", t: `${p.low} ${fmtRange(0, 2.4)}` },
+    { c: "#facc15", t: `${p.moderate} ${fmtRange(2.5, 5.4)}` },
+    { c: "#ef4444", t: `${p.high} ${fmtRange(5.5, 8.4)}` },
+    { c: "#b91c1c", t: `${p.veryHigh} ${fmtRange(8.5, 12)}` },
+  ];
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -222,15 +243,40 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
           <Card id="pollen-tipps" className="card-pad lg:col-span-2" hover={false}>
             <CardTitle className="mb-3">{p.tipsTitle}</CardTitle>
-            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-5">
               {tips.map((t, i) => (
-                <li key={i} className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-sm text-ink-muted">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-good/20 text-[11px] font-bold text-good">{i + 1}</span>
-                  {t}
+                <li key={i} className="flex flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-center">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-good/10 text-good">
+                    <t.icon className="h-5 w-5" />
+                  </span>
+                  <span className="text-sm font-semibold text-ink">{t.t}</span>
+                  <span className="text-[11px] leading-snug text-ink-muted">{t.d}</span>
                 </li>
               ))}
             </ul>
+            <Link
+              href={`/${locale}/luftqualitaet`}
+              className="mt-3 flex items-center justify-center gap-1 text-sm font-medium text-cyan hover:underline"
+            >
+              {p.moreTips} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </Card>
+
+          {/* 7-day pollen history */}
+          <Card className="card-pad lg:col-span-2" hover={false}>
+            <CardTitle className="mb-2">{p.history7}</CardTitle>
+            <HistoryChart values={history} labels={histLabels} locale={locale} />
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+              {legend.map((l) => (
+                <span key={l.c} className="flex items-center gap-1.5 text-[11px] text-ink-muted">
+                  <span className="h-2 w-2 rounded-full" style={{ background: l.c }} />
+                  {l.t}
+                </span>
+              ))}
+            </div>
+          </Card>
+
+          <p className="text-xs text-ink-muted lg:col-span-2">{p.disclaimer}</p>
         </div>
 
         {/* ── Sidebar ─────────────────────────────────────────────────────── */}
