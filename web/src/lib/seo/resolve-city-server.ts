@@ -7,6 +7,7 @@
 // "midoun" → Midoun, TN), filtered to the token's country. Shared by the compare page +
 // both city-weather routes (EN and /<lang>/) so resolution behaves identically everywhere.
 import { resolveCityDb } from "@/lib/db/seo";
+import { resolveCityLoose } from "@/lib/seo/locations";
 import { geocodeDirect } from "@/lib/forecast-server";
 import { countrySlugFromCode } from "@/lib/slug";
 import type { City } from "@/lib/world-cities";
@@ -16,7 +17,22 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
   // in-memory WORLD_PLACES array — same semantics (most-populous wins, exonym +
   // region disambiguation), but no giant file in RAM. Live-geocode fallback below
   // is unchanged so no real location 404s.
-  const dataset = await resolveCityDb(segments);
+  //
+  // ADR-0003: the app must boot — and BUILD — without Postgres. When the place
+  // store is unreachable we degrade to the in-memory curated index (still bundled
+  // during the migration) instead of surfacing a 500 / failing the prerender of
+  // the showcase compare pages; unknown slugs then still fall through to the live
+  // geocode below and finally to the caller's notFound().
+  let dataset: City | null = null;
+  try {
+    dataset = await resolveCityDb(segments);
+  } catch (e) {
+    console.warn(
+      "[resolve-city] place store unavailable — using in-memory dataset:",
+      e instanceof Error ? e.message : e,
+    );
+    dataset = resolveCityLoose(segments)?.city ?? null;
+  }
   if (dataset) return dataset;
 
   const countrySeg = segments.length > 1 ? segments[0] : null;

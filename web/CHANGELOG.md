@@ -9,6 +9,14 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.3.81 — 2026-07-02
+
+- Fixed: **seo:** city/compare resolution degrades gracefully without the place store (38f778c)
+
+## v1.3.80 — 2026-07-02
+
+- Fixed: **seo:** sitemap family degrades gracefully without the place store (47d2756)
+
 ## v2.0.0 — 2026-07-02
 
 - Added: **i18n:** Italienisch — vollständige, muttersprachliche Lokalisierung (c2cc4fc)

@@ -28,9 +28,11 @@ export const dbConfig = {
   url: process.env.DATABASE_URL || "",
   host: str("POSTGRES_HOST", "localhost"),
   port: int("POSTGRES_PORT", 5432),
-  database: str("POSTGRES_DB", "weathervio"),
-  user: str("POSTGRES_USER", "weathervio"),
-  password: str("POSTGRES_PASSWORD", "weathervio"),
+  // Defaults MUST match docker-compose.yml's ${POSTGRES_*:-skycast} fallbacks, so a
+  // plain `docker compose up postgres` + `next dev/build` on the host just works.
+  database: str("POSTGRES_DB", "skycast"),
+  user: str("POSTGRES_USER", "skycast"),
+  password: str("POSTGRES_PASSWORD", "skycast"),
   /** Max pooled connections PER app instance. With N instances the DB sees up to
    *  N × poolMax, so size it against the server's max_connections. */
   poolMax: int("POSTGRES_POOL_MAX", 10),
