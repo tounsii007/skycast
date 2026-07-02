@@ -83,15 +83,17 @@ const PRIORITY = [
   "DE", "US", "GB", "CA", "FR", "NL", "AT", "CH", "AU", "SE",
   // North/Central America + Caribbean — full settlement depth (2026-07 expansion).
   "MX", "GT", "BZ", "SV", "HN", "NI", "CR", "PA", "CU", "DO", "HT", "JM", "TT", "BS", "BB", "PR",
+  // South America — full settlement depth (2026-07 expansion).
+  "AR", "BO", "BR", "CL", "CO", "EC", "GY", "PE", "PY", "SR", "UY", "VE", "GF",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
 // population) so the bundled dataset stays deployable; cities500 already covers
 // their pop>=500 towns, so the cap mainly trims a mega-country's tiny-hamlet tail.
 const PRIORITY2 = [
-  "NO", "DK", "FI", "IS", "GL", "NZ", "AR", "CL", "CO", "PE", "EC", "UY", "VE", "BO", "PY",
+  "NO", "DK", "FI", "IS", "GL", "NZ",
   "ZA", "EG", "NG", "KE", "MA", "GH", "TN", "DZ", "ET", "TZ", "UG", "SN", "JP", "KR", "TH",
-  "VN", "PH", "MY", "ES", "IT", "PT", "GR", "PL", "RO", "CZ", "HU", "SA", "RU", "BR", "ID", "TR",
+  "VN", "PH", "MY", "ES", "IT", "PT", "GR", "PL", "RO", "CZ", "HU", "SA", "RU", "ID", "TR",
 ];
 const CAP2 = 18000; // max settlements per second-tier country
 // Real settlements (drop historical/abandoned PPLH/PPLQ/PPLW). PPLX (sections of a
