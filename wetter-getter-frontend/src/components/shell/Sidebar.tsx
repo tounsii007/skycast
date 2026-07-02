@@ -10,6 +10,7 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { imageForPlace } from "@/lib/city-images";
 import { useSettings } from "@/components/providers/Settings";
 import { withLoc, CITY_AWARE } from "@/lib/loc-link";
 import { cn } from "@/lib/utils";
@@ -42,6 +43,7 @@ export function Sidebar({ locale, dict, location }: Props) {
     return () => { off = true; };
   }, [usingActive, activeLoc?.lat, activeLoc?.lon, locale]);
 
+  const cardSlug = (n: string) => n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const card = usingActive && activeLoc
     ? { name: activeLoc.name, condition: live?.condition ?? "…", temp: live?.temp ?? "–", code: live?.code ?? 0, isDay: live?.isDay ?? true }
     : location;
@@ -87,7 +89,11 @@ export function Sidebar({ locale, dict, location }: Props) {
       <div className="mt-auto flex flex-col gap-3">
         {/* My location mini card */}
         {card && (
-          <Link href={withLoc(`/${locale}/${SECTIONS.locations}`, activeLoc)} className="glass glass-hover block rounded-xl p-3">
+          <Link
+            href={withLoc(`/${locale}/${SECTIONS.locations}`, activeLoc)}
+            className="glass glass-hover relative block overflow-hidden rounded-xl p-3"
+            style={{ backgroundImage: `linear-gradient(180deg, rgba(8,15,28,0.72), rgba(8,15,28,0.55)), url(${imageForPlace(cardSlug(card.name), undefined, card.name)})`, backgroundSize: "cover", backgroundPosition: "center" }}
+          >
             <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-cyan">
               <MapPin className="h-3 w-3" /> {dict.common.myLocation}
             </div>
