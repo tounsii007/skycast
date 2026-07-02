@@ -113,6 +113,8 @@ const DEEP = {
   HU: 0, RO: 0, BG: 0, MD: 0,
   // Baltics + Belarus — full settlement depth (2026-07 world expansion).
   LT: 0, LV: 0, EE: 0, BY: 0,
+  // Balkans — full settlement depth (2026-07 world expansion).
+  RS: 0, HR: 0, SI: 0, BA: 0, MK: 0, AL: 0, ME: 0, XK: 0,
   // Remaining missing countries — micro / island / territory states whose largest
   // city is < 30k (so the worldwide pass never included them). Full settlement depth.
   AD: 0, AI: 0, AS: 0, AW: 0, AX: 0, BL: 0, BM: 0, BQ: 0, BV: 0, CC: 0, CK: 0, CX: 0,

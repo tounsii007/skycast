@@ -113,6 +113,8 @@ const PRIORITY = [
   "HU", "RO", "BG", "MD",
   // Baltics + Belarus — full settlement depth (2026-07 world expansion).
   "LT", "LV", "EE", "BY",
+  // Balkans — full settlement depth (2026-07 world expansion).
+  "RS", "HR", "SI", "BA", "MK", "AL", "ME", "XK",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
