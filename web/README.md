@@ -65,6 +65,11 @@ npm run dev      # http://localhost:3000
 npm run build    # production build (type-checked, fully static)
 ```
 
+## Docs
+
+- [CHANGELOG.md](CHANGELOG.md) — generated per-version history (`npm run changelog` to refresh).
+- [docs/adr/](docs/adr/README.md) — Architecture Decision Records (data fallback chain, SEO scale model, i18n drift gate, theming, test pyramid).
+
 ## Architecture
 
 ```
