@@ -91,11 +91,17 @@ const PRIORITY2 = [
 const CAP2 = 18000; // max settlements per second-tier country
 // Real settlements (drop historical/abandoned PPLH/PPLQ/PPLW). PPLX (sections of a
 // city = districts/Stadtteile) are EXCLUDED from the priority-country deep passes
-// (they'd add mostly pop=0 noise there) but INCLUDED in the worldwide pop>=1 pass
-// below, so populated city districts (Eimsbüttel, Altona, …) get their own pages.
+// (they'd add mostly pop=0 noise there) — EXCEPT for PRIORITY_DISTRICTS countries,
+// whose full district tail (incl. pop=0) is wanted. Populated PPLX everywhere else
+// come in via the worldwide pop>=1 pass below (Eimsbüttel, Altona, …).
 const KEEP_FCODE = new Set(["PPL", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPLA5", "PPLC", "PPLG", "PPLF", "PPLL", "PPLS", "PPLR"]);
 // The worldwide pass additionally keeps PPLX (populated city districts).
 const KEEP_FCODE_WW = new Set([...KEEP_FCODE, "PPLX"]);
+// Priority countries whose deep pass ALSO keeps PPLX incl. pop=0 (city districts /
+// boroughs / neighbourhoods without a GeoNames population figure). These countries
+// are in FULL_INDEX_COUNTRIES, so their pop=0 district tail is indexable and NOT
+// bloat — it completes their "Stadtkreise/Stadtteile" coverage.
+const PRIORITY_DISTRICTS = new Set(["US"]);
 
 const rows = [];
 const canonical = new Set(); // `${countrySlug}/${citySlug}`
@@ -134,10 +140,11 @@ for (const cc of PRIORITY) {
     continue;
   }
   const before = rows.length;
+  const keep = PRIORITY_DISTRICTS.has(cc) ? KEEP_FCODE_WW : KEEP_FCODE;
   for (const line of txt.split("\n")) {
     if (!line) continue;
     const f = line.split("\t");
-    if (f[6] === "P" && KEEP_FCODE.has(f[7])) addRow(f);
+    if (f[6] === "P" && keep.has(f[7])) addRow(f);
   }
   deeper += rows.length - before;
 }
