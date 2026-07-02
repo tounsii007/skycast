@@ -556,6 +556,8 @@ export const FULL_INDEX_COUNTRIES = new Set<string>([
   "PL", "CZ", "SK",
   // Eastern Europe II — full settlement depth (2026-07 world expansion).
   "HU", "RO", "BG", "MD",
+  // Baltics + Belarus — full settlement depth (2026-07 world expansion).
+  "LT", "LV", "EE", "BY",
   // Remaining missing countries (micro / island / territory states).
   "AD", "AI", "AS", "AW", "AX", "BL", "BM", "BQ", "BV", "CC", "CK", "CX", "DM", "FK",
   "FM", "FO", "GD", "GG", "GI", "GL", "GS", "HM", "IM", "IO", "JE", "KN", "KY", "LC",
