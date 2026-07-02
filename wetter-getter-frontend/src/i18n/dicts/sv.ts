@@ -5,7 +5,7 @@ export const sv: Dict = {
   brand: "WetterGetter",
   nav: {
     overview: "Översikt",
-    forecast14: "14-dygnsprognos",
+    forecast14: "16-dygnsprognos",
     maps: "Väderkartor",
     radar: "Regnradar",
     air: "Luftkvalitet",
@@ -63,7 +63,7 @@ export const sv: Dict = {
     airQuality: "Luftkvalitet",
     radarTitle: "Väderradar",
     hourly: "Timprognos",
-    forecast14Title: "14-dygnsprognos",
+    forecast14Title: "16-dygnsprognos",
     uvAdvice: "Solskydd rekommenderas",
     aqiHistory: "Utveckling (AQI)",
     healthAdvice: "Hälsoråd",
@@ -76,7 +76,7 @@ export const sv: Dict = {
     tempRange: "Temperaturintervall",
   },
   pages: {
-    forecast14Sub: "Detaljerad prognos för de kommande 14 dygnen",
+    forecast14Sub: "Detaljerad prognos för de kommande 16 dygnen",
     mapsSub: "Interaktiva kartor för temperatur, nederbörd, vind och lufttryck",
     radarSub: "Regnradar i realtid för de senaste 90 minuterna",
     airSub: "Aktuell luftkvalitet, föroreningar och hälsoråd",
@@ -112,7 +112,7 @@ export const sv: Dict = {
     title: "WetterGetter Premium",
     subtitle: "Fler funktioner, inga annonser och ännu mer exakta data.",
     features: [
-      "14-dygnsprognos i detalj",
+      "16-dygnsprognos i detalj",
       "Vädervarningar i realtid",
       "Väderkartor i hög upplösning",
       "Radarhistorik (90 min)",
@@ -129,8 +129,8 @@ export const sv: Dict = {
     perYear: "/ år",
   },
   seo: {
-    homeTitle: "WetterGetter.de – Exakt väder, regnradar och 14-dygnsprognos",
-    homeDesc: "Aktuellt väder världen över med temperatur, regnradar, luftkvalitet, UV-index, vind och 14-dygnsprognos. Exakta väderdata på WetterGetter.de.",
+    homeTitle: "WetterGetter.de – Exakt väder, regnradar och 16-dygnsprognos",
+    homeDesc: "Aktuellt väder världen över med temperatur, regnradar, luftkvalitet, UV-index, vind och 16-dygnsprognos. Exakta väderdata på WetterGetter.de.",
   },
   faq: "Vanliga frågor",
 };

@@ -5,7 +5,7 @@ export const es: Dict = {
   brand: "WetterGetter",
   nav: {
     overview: "Resumen",
-    forecast14: "Pronóstico 14 días",
+    forecast14: "Pronóstico 16 días",
     maps: "Mapas del tiempo",
     radar: "Radar de lluvia",
     air: "Calidad del aire",
@@ -63,7 +63,7 @@ export const es: Dict = {
     airQuality: "Calidad del aire",
     radarTitle: "Radar meteorológico",
     hourly: "Pronóstico por horas",
-    forecast14Title: "Pronóstico de 14 días",
+    forecast14Title: "Pronóstico de 16 días",
     uvAdvice: "Se recomienda protección solar",
     aqiHistory: "Evolución (AQI)",
     healthAdvice: "Recomendación de salud",
@@ -76,7 +76,7 @@ export const es: Dict = {
     tempRange: "Rango de temperaturas",
   },
   pages: {
-    forecast14Sub: "Pronóstico detallado para los próximos 14 días",
+    forecast14Sub: "Pronóstico detallado para los próximos 16 días",
     mapsSub: "Mapas interactivos de temperatura, precipitación, viento y presión",
     radarSub: "Radar de precipitación en directo de los últimos 90 minutos",
     airSub: "Calidad del aire actual, contaminantes y recomendaciones de salud",
@@ -112,7 +112,7 @@ export const es: Dict = {
     title: "WetterGetter Premium",
     subtitle: "Más funciones, sin publicidad y datos aún más precisos.",
     features: [
-      "Pronóstico de 14 días al detalle",
+      "Pronóstico de 16 días al detalle",
       "Avisos meteorológicos en tiempo real",
       "Mapas del tiempo en alta resolución",
       "Historial del radar (90 min)",
@@ -129,8 +129,8 @@ export const es: Dict = {
     perYear: "/ año",
   },
   seo: {
-    homeTitle: "WetterGetter.de – El tiempo preciso, radar de lluvia y pronóstico de 14 días",
-    homeDesc: "El tiempo actual en todo el mundo: temperatura, radar de lluvia, calidad del aire, índice UV, viento y pronóstico de 14 días. Datos meteorológicos precisos en WetterGetter.de.",
+    homeTitle: "WetterGetter.de – El tiempo preciso, radar de lluvia y pronóstico de 16 días",
+    homeDesc: "El tiempo actual en todo el mundo: temperatura, radar de lluvia, calidad del aire, índice UV, viento y pronóstico de 16 días. Datos meteorológicos precisos en WetterGetter.de.",
   },
   faq: "Preguntas frecuentes",
 };

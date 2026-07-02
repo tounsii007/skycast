@@ -5,7 +5,7 @@ export const nl: Dict = {
   brand: "WetterGetter",
   nav: {
     overview: "Overzicht",
-    forecast14: "14-daagse verwachting",
+    forecast14: "16-daagse verwachting",
     maps: "Weerkaarten",
     radar: "Buienradar",
     air: "Luchtkwaliteit",
@@ -63,7 +63,7 @@ export const nl: Dict = {
     airQuality: "Luchtkwaliteit",
     radarTitle: "Weerradar",
     hourly: "Uurverwachting",
-    forecast14Title: "14-daagse verwachting",
+    forecast14Title: "16-daagse verwachting",
     uvAdvice: "Zonbescherming aangeraden",
     aqiHistory: "Verloop (AQI)",
     healthAdvice: "Gezondheidsadvies",
@@ -76,7 +76,7 @@ export const nl: Dict = {
     tempRange: "Temperatuurbereik",
   },
   pages: {
-    forecast14Sub: "Gedetailleerde verwachting voor de komende 14 dagen",
+    forecast14Sub: "Gedetailleerde verwachting voor de komende 16 dagen",
     mapsSub: "Interactieve kaarten voor temperatuur, neerslag, wind en luchtdruk",
     radarSub: "Live buienradar van de afgelopen 90 minuten",
     airSub: "Actuele luchtkwaliteit, verontreinigende stoffen en gezondheidsadvies",
@@ -112,7 +112,7 @@ export const nl: Dict = {
     title: "WetterGetter Premium",
     subtitle: "Meer functies, geen advertenties en nog nauwkeurigere gegevens.",
     features: [
-      "14-daagse verwachting in detail",
+      "16-daagse verwachting in detail",
       "Weeralarmen in realtime",
       "Weerkaarten in hoge resolutie",
       "Radargeschiedenis (90 min)",
@@ -129,8 +129,8 @@ export const nl: Dict = {
     perYear: "/ jaar",
   },
   seo: {
-    homeTitle: "WetterGetter.de – Nauwkeurig weer, buienradar en 14-daagse verwachting",
-    homeDesc: "Het actuele weer wereldwijd: temperatuur, buienradar, luchtkwaliteit, UV-index, wind en 14-daagse verwachting. Nauwkeurige weergegevens op WetterGetter.de.",
+    homeTitle: "WetterGetter.de – Nauwkeurig weer, buienradar en 16-daagse verwachting",
+    homeDesc: "Het actuele weer wereldwijd: temperatuur, buienradar, luchtkwaliteit, UV-index, wind en 16-daagse verwachting. Nauwkeurige weergegevens op WetterGetter.de.",
   },
   faq: "Veelgestelde vragen",
 };

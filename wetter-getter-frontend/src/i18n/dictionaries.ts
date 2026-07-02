@@ -278,7 +278,7 @@ const en: Dict = {
   brand: "WetterGetter",
   nav: {
     overview: "Overview",
-    forecast14: "14-Day Forecast",
+    forecast14: "16-Day Forecast",
     maps: "Weather Maps",
     radar: "Rain Radar",
     air: "Air Quality",
@@ -336,7 +336,7 @@ const en: Dict = {
     airQuality: "Air quality",
     radarTitle: "Weather radar",
     hourly: "Hourly forecast",
-    forecast14Title: "14-Day forecast",
+    forecast14Title: "16-Day forecast",
     uvAdvice: "Sun protection advised",
     aqiHistory: "Trend (AQI)",
     healthAdvice: "Health recommendation",
@@ -349,7 +349,7 @@ const en: Dict = {
     tempRange: "Temperature range",
   },
   pages: {
-    forecast14Sub: "Detailed forecast for the next 14 days",
+    forecast14Sub: "Detailed forecast for the next 16 days",
     mapsSub: "Interactive maps for temperature, precipitation, wind and pressure",
     radarSub: "Live precipitation radar of the last 90 minutes",
     airSub: "Current air quality, pollutants and health advice",
@@ -548,8 +548,8 @@ const fr: Dict = {
 const enUS: Dict = {
   ...en,
   seo: {
-    homeTitle: "WetterGetter.de – Precise Weather, Rain Radar & 14-Day Forecast",
-    homeDesc: "Current weather worldwide with temperature, rain radar, air quality, UV index, wind and 14-day forecast. Precise weather data on WetterGetter.de.",
+    homeTitle: "WetterGetter.de – Precise Weather, Rain Radar & 16-Day Forecast",
+    homeDesc: "Current weather worldwide with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on WetterGetter.de.",
   },
 };
 

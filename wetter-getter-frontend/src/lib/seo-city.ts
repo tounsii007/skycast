@@ -85,38 +85,38 @@ export function buildCityMetadata(
     : locale === "fr"
     ? `Météo ${city.name} aujourd’hui – prévisions 16 jours | ${brand}`
     : locale === "es"
-    ? `El tiempo en ${city.name} hoy – pronóstico de 14 días | ${brand}`
+    ? `El tiempo en ${city.name} hoy – pronóstico de 16 días | ${brand}`
     : locale === "it"
-    ? `Meteo ${city.name} oggi – previsioni a 14 giorni | ${brand}`
+    ? `Meteo ${city.name} oggi – previsioni a 16 giorni | ${brand}`
     : locale === "nl"
-    ? `Weer ${city.name} vandaag – 14-daagse verwachting | ${brand}`
+    ? `Weer ${city.name} vandaag – 16-daagse verwachting | ${brand}`
     : locale === "tr"
-    ? `${city.name} hava durumu bugün – 14 günlük tahmin | ${brand}`
+    ? `${city.name} hava durumu bugün – 16 günlük tahmin | ${brand}`
     : locale === "ru"
-    ? `Погода в ${city.name} сегодня – прогноз на 14 дней | ${brand}`
+    ? `Погода в ${city.name} сегодня – прогноз на 16 дней | ${brand}`
     : locale === "el"
-    ? `Καιρός ${city.name} σήμερα – πρόγνωση 14 ημερών | ${brand}`
+    ? `Καιρός ${city.name} σήμερα – πρόγνωση 16 ημερών | ${brand}`
     : locale === "sv"
-    ? `Väder ${city.name} idag – 14-dygnsprognos | ${brand}`
+    ? `Väder ${city.name} idag – 16-dygnsprognos | ${brand}`
     : `Wetter ${city.name} heute – 16 Tage Wettervorhersage | ${brand}`;
   const description = locale === "en" || locale === "en-us"
     ? `Current weather in ${city.name} with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on ${brand}.`
     : locale === "fr"
     ? `Météo actuelle à ${city.name} : température, radar de pluie, qualité de l’air, indice UV, vent et prévisions 16 jours. Données précises sur ${brand}.`
     : locale === "es"
-    ? `El tiempo actual en ${city.name}: temperatura, radar de lluvia, calidad del aire, índice UV, viento y pronóstico de 14 días. Datos precisos en ${brand}.`
+    ? `El tiempo actual en ${city.name}: temperatura, radar de lluvia, calidad del aire, índice UV, viento y pronóstico de 16 días. Datos precisos en ${brand}.`
     : locale === "it"
-    ? `Il meteo attuale a ${city.name}: temperatura, radar pioggia, qualità dell'aria, indice UV, vento e previsioni a 14 giorni. Dati precisi su ${brand}.`
+    ? `Il meteo attuale a ${city.name}: temperatura, radar pioggia, qualità dell'aria, indice UV, vento e previsioni a 16 giorni. Dati precisi su ${brand}.`
     : locale === "nl"
-    ? `Het actuele weer in ${city.name}: temperatuur, buienradar, luchtkwaliteit, UV-index, wind en 14-daagse verwachting. Nauwkeurige gegevens op ${brand}.`
+    ? `Het actuele weer in ${city.name}: temperatuur, buienradar, luchtkwaliteit, UV-index, wind en 16-daagse verwachting. Nauwkeurige gegevens op ${brand}.`
     : locale === "tr"
-    ? `${city.name} için güncel hava durumu: sıcaklık, yağış radarı, hava kalitesi, UV indeksi, rüzgar ve 14 günlük tahmin. ${brand} üzerinde hassas veriler.`
+    ? `${city.name} için güncel hava durumu: sıcaklık, yağış radarı, hava kalitesi, UV indeksi, rüzgar ve 16 günlük tahmin. ${brand} üzerinde hassas veriler.`
     : locale === "ru"
-    ? `Текущая погода в ${city.name}: температура, радар осадков, качество воздуха, УФ-индекс, ветер и прогноз на 14 дней. Точные данные на ${brand}.`
+    ? `Текущая погода в ${city.name}: температура, радар осадков, качество воздуха, УФ-индекс, ветер и прогноз на 16 дней. Точные данные на ${brand}.`
     : locale === "el"
-    ? `Ο καιρός τώρα στην πόλη ${city.name}: θερμοκρασία, ραντάρ βροχής, ποιότητα αέρα, δείκτης UV, άνεμος και πρόγνωση 14 ημερών. Ακριβή δεδομένα στο ${brand}.`
+    ? `Ο καιρός τώρα στην πόλη ${city.name}: θερμοκρασία, ραντάρ βροχής, ποιότητα αέρα, δείκτης UV, άνεμος και πρόγνωση 16 ημερών. Ακριβή δεδομένα στο ${brand}.`
     : locale === "sv"
-    ? `Aktuellt väder i ${city.name}: temperatur, regnradar, luftkvalitet, UV-index, vind och 14-dygnsprognos. Exakta väderdata på ${brand}.`
+    ? `Aktuellt väder i ${city.name}: temperatur, regnradar, luftkvalitet, UV-index, vind och 16-dygnsprognos. Exakta väderdata på ${brand}.`
     : `Aktuelles Wetter in ${city.name} mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 16-Tage-Prognose. Präzise Wetterdaten auf ${brand}.`;
 
   // hreflang alternates (incl. x-default): same city path with each locale's weather-word.

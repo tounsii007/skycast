@@ -5,7 +5,7 @@ export const tr: Dict = {
   brand: "WetterGetter",
   nav: {
     overview: "Genel Bakış",
-    forecast14: "14 Günlük Tahmin",
+    forecast14: "16 Günlük Tahmin",
     maps: "Hava Haritaları",
     radar: "Yağış Radarı",
     air: "Hava Kalitesi",
@@ -63,7 +63,7 @@ export const tr: Dict = {
     airQuality: "Hava kalitesi",
     radarTitle: "Hava radarı",
     hourly: "Saatlik tahmin",
-    forecast14Title: "14 günlük tahmin",
+    forecast14Title: "16 günlük tahmin",
     uvAdvice: "Güneş koruması önerilir",
     aqiHistory: "Geçmiş (AQI)",
     healthAdvice: "Sağlık önerisi",
@@ -76,7 +76,7 @@ export const tr: Dict = {
     tempRange: "Sıcaklık aralığı",
   },
   pages: {
-    forecast14Sub: "Önümüzdeki 14 gün için ayrıntılı tahmin",
+    forecast14Sub: "Önümüzdeki 16 gün için ayrıntılı tahmin",
     mapsSub: "Sıcaklık, yağış, rüzgar ve basınç için etkileşimli haritalar",
     radarSub: "Son 90 dakikanın canlı yağış radarı",
     airSub: "Güncel hava kalitesi, kirleticiler ve sağlık önerileri",
@@ -112,7 +112,7 @@ export const tr: Dict = {
     title: "WetterGetter Premium",
     subtitle: "Daha fazla özellik, reklamsız deneyim ve daha da hassas veriler.",
     features: [
-      "14 günlük ayrıntılı tahmin",
+      "16 günlük ayrıntılı tahmin",
       "Gerçek zamanlı meteorolojik uyarılar",
       "Yüksek çözünürlüklü hava haritaları",
       "Radar geçmişi (90 dk)",
@@ -129,8 +129,8 @@ export const tr: Dict = {
     perYear: "/ yıl",
   },
   seo: {
-    homeTitle: "WetterGetter.de – Hassas hava durumu, yağış radarı ve 14 günlük tahmin",
-    homeDesc: "Dünyanın her yerinden güncel hava durumu: sıcaklık, yağış radarı, hava kalitesi, UV indeksi, rüzgar ve 14 günlük tahmin. WetterGetter.de'de hassas hava verileri.",
+    homeTitle: "WetterGetter.de – Hassas hava durumu, yağış radarı ve 16 günlük tahmin",
+    homeDesc: "Dünyanın her yerinden güncel hava durumu: sıcaklık, yağış radarı, hava kalitesi, UV indeksi, rüzgar ve 16 günlük tahmin. WetterGetter.de'de hassas hava verileri.",
   },
   faq: "Sık sorulan sorular",
 };
