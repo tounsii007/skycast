@@ -93,6 +93,10 @@ const EU_SPOTS = [
   ["NL", ["Jordaan", "De Pijp", "Lombok", "Scheveningen"]],
   ["BE", ["Borgerhout", "Ixelles", "Sint-Andries", "Molenbeek"]],
   ["FR", ["Montmartre", "La Joliette", "Castellane", "Le Panier"]],
+  // Worldwide (GeoNames PPLX + metro OSM passes)
+  ["US", ["Tribeca", "Wicker Park", "Santa Monica"]],
+  ["JP", ["Shibuya", "Shinjuku"]],
+  ["GB", ["Hyde Park", "Soho"]],
 ];
 for (const [cc, names] of EU_SPOTS) {
   const { rows } = await p.query(
