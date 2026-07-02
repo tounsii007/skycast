@@ -154,7 +154,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               <div role="img" aria-label={`${p.currentIndex}: ${overall.toLocaleString(locale)} ${p.ofTwelve} — ${overallBand.t}`}>
               <Ring value={overall} max={12} color={overallBand.c} size={176} stroke={15} glow>
                 <div className="text-center">
-                  <div className="text-5xl font-bold tabular-nums tracking-tight text-ink">{overall.toLocaleString(locale)}</div>
+                  <div className="text-5xl font-bold tabular-nums tracking-tight text-ink">{overall.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</div>
                   <div className="mt-1 text-[13px] text-ink-muted">{p.ofTwelve}</div>
                 </div>
               </Ring>
@@ -225,7 +225,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                   </div>
                   <div className="mt-2 flex items-center justify-between gap-1">
                     <span className="text-2xl font-bold leading-none tabular-nums" style={{ color: o.band.c }}>
-                      {(+(o.v / 5 * 12).toFixed(1)).toLocaleString(locale)}
+                      {(o.v / 5 * 12).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
                     </span>
                     <span
                       className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
