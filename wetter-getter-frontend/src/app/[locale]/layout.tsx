@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: dict.seo.homeDesc,
     applicationName: `${dict.brand}.de`,
     manifest: `/${l}/manifest.webmanifest`,
-    icons: { icon: "/icon.svg", apple: "/icon.svg" },
+    icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
     robots: {
       index: true,
       follow: true,

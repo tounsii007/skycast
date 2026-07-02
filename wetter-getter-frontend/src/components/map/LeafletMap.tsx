@@ -38,9 +38,12 @@ export function LeafletMap({
   const labelsRef = useRef<LabelItem[]>([]);
   const [style, setStyle] = useState("dark");
   const [frames, setFrames] = useState<Frame[]>([]);
+  const [overlay, setOverlay] = useState<"radar" | "sat">("radar");
   const [host, setHost] = useState("");
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(controls);
+  // The satellite overlay is a static daily snapshot (no timeline frames).
+  const activeFrames = overlay === "sat" ? [] : frames;
   const [ready, setReady] = useState(false); // map instance created — safe to add overlays
 
   // Greedy label de-clutter: place labels by priority (center city first, then by
@@ -133,7 +136,7 @@ export function LeafletMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lat, lon, cities, ready]);
 
-  // RainViewer radar frames.
+  // RainViewer radar frames (past + nowcast).
   useEffect(() => {
     if (!radar) return;
     fetch("https://api.rainviewer.com/public/weather-maps.json").then((r) => r.json()).then((d) => {
@@ -146,29 +149,36 @@ export function LeafletMap({
     }).catch(() => {});
   }, [radar]);
 
-  // Apply the active radar frame.
+  // Apply the active overlay: animated RainViewer radar OR NASA GIBS true-color
+  // satellite (MODIS Terra, yesterday's pass — keyless, shows the real cloud cover).
   useEffect(() => {
-    if (!radar || !ready || !mapRef.current || !LRef.current || !frames[idx]) return;
+    if (!radar || !ready || !mapRef.current || !LRef.current) return;
     const L = LRef.current;
+    if (radarLayer.current) { mapRef.current.removeLayer(radarLayer.current); radarLayer.current = null; }
+    if (overlay === "sat") {
+      const d = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const url = `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${d}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`;
+      radarLayer.current = L.tileLayer(url, { opacity: 0.85, maxZoom: 20, maxNativeZoom: 9 }).addTo(mapRef.current);
+      return;
+    }
+    if (!frames[idx]) return;
     const url = `${host}${frames[idx].path}/256/{z}/{x}/{y}/4/1_1.png`;
-    if (radarLayer.current) mapRef.current.removeLayer(radarLayer.current);
     // RainViewer radar tiles only exist up to ~z8; beyond that the API returns a
-    // "Zoom Level Not Supported" placeholder. maxNativeZoom caps requests at z8 and lets
-    // Leaflet upscale the coarse (inherently blurry) radar for deeper zooms.
+    // placeholder. maxNativeZoom caps requests and upscales beyond.
     radarLayer.current = L.tileLayer(url, { opacity: 0.72, maxZoom: 20, maxNativeZoom: 8 }).addTo(mapRef.current);
-  }, [idx, frames, host, radar, ready]);
+  }, [idx, frames, host, radar, ready, overlay]);
 
   // Animate.
   useEffect(() => {
-    if (!playing || frames.length < 2) return;
-    const t = setInterval(() => setIdx((i) => (i + 1) % frames.length), 700);
+    if (!playing || activeFrames.length < 2) return;
+    const t = setInterval(() => setIdx((i) => (i + 1) % activeFrames.length), 700);
     return () => clearInterval(t);
-  }, [playing, frames.length]);
+  }, [playing, activeFrames.length]);
 
-  const ft = frames[idx]?.time ? new Date(frames[idx].time * 1000) : null;
-  const nowIdx = frames.findIndex((f) => f.time * 1000 > Date.now());
+  const ft = activeFrames[idx]?.time ? new Date(activeFrames[idx].time * 1000) : null;
+  const nowIdx = activeFrames.findIndex((f) => f.time * 1000 > Date.now());
   const label = ft
-    ? (idx >= (nowIdx === -1 ? frames.length : nowIdx) && nowIdx !== -1
+    ? (idx >= (nowIdx === -1 ? activeFrames.length : nowIdx) && nowIdx !== -1
         ? (locale === "en" ? "Now" : locale === "fr" ? "Maint." : "Jetzt")
         : ft.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false }))
     : "";
@@ -194,16 +204,35 @@ export function LeafletMap({
           ))}
         </div>
       )}
+      {/* Overlay switcher: precipitation radar vs satellite cloud cover. */}
+      {radar && (
+        <div className="absolute left-3 top-12 z-[500] mt-1 flex gap-1 rounded-xl border border-white/15 bg-base-900/70 p-1 backdrop-blur-md">
+          {([
+            ["radar", locale === "en" ? "Rain" : locale === "fr" ? "Pluie" : "Regen"],
+            ["sat", locale === "en" ? "Clouds (sat)" : locale === "fr" ? "Nuages (sat)" : "Wolken (Sat)"],
+          ] as const).map(([k, lbl]) => (
+            <button
+              key={k}
+              onClick={() => { setOverlay(k); setIdx(0); }}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                overlay === k ? "bg-gradient-to-br from-primary to-cyan text-white shadow-glow" : "text-ink-muted hover:bg-white/10 hover:text-ink"
+              }`}
+            >
+              {lbl}
+            </button>
+          ))}
+        </div>
+      )}
       {/* Attribution — reflects the active base style (Esri on satellite, CARTO otherwise). */}
-      <div className={`pointer-events-none absolute right-2 z-[500] rounded-md bg-base-900/55 px-1.5 py-0.5 text-[9px] text-white/55 backdrop-blur-sm ${controls && frames.length > 1 ? "bottom-16" : "bottom-2"}`}>
+      <div className={`pointer-events-none absolute right-2 z-[500] rounded-md bg-base-900/55 px-1.5 py-0.5 text-[9px] text-white/55 backdrop-blur-sm ${controls && activeFrames.length > 1 ? "bottom-16" : "bottom-2"}`}>
         {(MAP_STYLES[style] || MAP_STYLES.dark).attribution}
       </div>
-      {controls && frames.length > 1 && (
+      {controls && activeFrames.length > 1 && (
         <div className="absolute inset-x-3 bottom-3 z-[500] flex items-center gap-3 rounded-2xl border border-white/15 bg-base-900/75 px-3 py-2.5 backdrop-blur-md">
           <button onClick={() => setPlaying((p) => !p)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-cyan text-white shadow-glow">
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-[1px]" />}
           </button>
-          <input type="range" min={0} max={frames.length - 1} value={idx}
+          <input type="range" min={0} max={activeFrames.length - 1} value={Math.min(idx, activeFrames.length - 1)}
             onChange={(e) => { setPlaying(false); setIdx(Number(e.target.value)); }}
             className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-cyan" />
           <span className="w-14 shrink-0 rounded-md bg-white/5 py-0.5 text-center text-[11px] font-medium tabular-nums text-cyan">{label}</span>
