@@ -121,6 +121,8 @@ const PRIORITY = [
   "IQ", "JO", "SY", "PS", "CY",
   // Iran + Caucasus — full settlement depth (2026-07 world expansion).
   "IR", "GE", "AM", "AZ",
+  // Central Asia + Mongolia — full settlement depth (2026-07 world expansion).
+  "KZ", "UZ", "KG", "TJ", "TM", "MN",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
