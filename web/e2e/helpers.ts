@@ -21,6 +21,8 @@ import {
   FORECAST_HOURLY_VARS,
   FORECAST_DAILY_VARS,
   AIR_CURRENT_VARS,
+  BRIEF_CURRENT_VARS,
+  BRIEF_DAILY_VARS,
 } from "../src/lib/open-meteo-fields";
 
 /** A stable, real-world place: Berlin. Matches the GeoPlace interface. */
@@ -205,6 +207,32 @@ export function airFixture() {
   return { latitude: BERLIN.latitude, longitude: BERLIN.longitude, current };
 }
 
+/** One Open-Meteo brief (current + 1-day daily), the /api/brief(s) unit. */
+export function briefFixture(lat: number, lon: number, i = 0) {
+  const current: Record<string, number> = {};
+  for (const v of BRIEF_CURRENT_VARS.split(",")) {
+    current[v] =
+      v === "temperature_2m" ? 18 + (i % 12) :
+      v === "apparent_temperature" ? 17 + (i % 12) :
+      v === "weather_code" ? (i % 4 === 0 ? 61 : i % 2 === 0 ? 2 : 1) :
+      v === "is_day" ? 1 :
+      v === "wind_speed_10m" ? 9 + (i % 7) :
+      v === "relative_humidity_2m" ? 50 + (i % 25) :
+      v === "cloud_cover" ? (i * 17) % 90 : 0;
+  }
+  const today = dailyTimes()[0];
+  const daily: Record<string, unknown[]> = { time: [today] };
+  for (const v of BRIEF_DAILY_VARS.split(",")) {
+    daily[v] = [
+      v === "uv_index_max" ? 3 + (i % 5) :
+      v === "precipitation_probability_max" ? (i * 13) % 70 :
+      v === "temperature_2m_max" ? 21 + (i % 8) :
+      v === "temperature_2m_min" ? 11 + (i % 6) : 0,
+    ];
+  }
+  return { latitude: lat, longitude: lon, timezone: BERLIN.timezone, current, daily };
+}
+
 /** Intercept the same-origin weather proxies with the fixtures above. Routes
  *  registered here answer BEFORE the dev server, so no upstream is hit. */
 export async function mockWeatherApis(page: Page): Promise<void> {
@@ -214,6 +242,27 @@ export async function mockWeatherApis(page: Page): Promise<void> {
   await page.route("**/api/air**", (route) => route.fulfill({ json: airFixture() }));
   await page.route("**/api/warnings**", (route) => route.fulfill({ json: { warnings: [] } }));
   await page.route("**/api/severe**", (route) => route.fulfill({ json: { warnings: [] } }));
+  // Batched travel briefs (POST {lats, lons}) — Open-Meteo returns one entry
+  // per coordinate; mirror the requested count so ranking code sees a full set.
+  await page.route("**/api/briefs**", (route) => {
+    let lats: number[] = [];
+    let lons: number[] = [];
+    try {
+      const body = route.request().postDataJSON() as { lats?: number[]; lons?: number[] };
+      lats = body?.lats ?? [];
+      lons = body?.lons ?? [];
+    } catch {
+      // GET/malformed → single default entry below
+    }
+    const n = Math.max(1, Math.min(lats.length || 1, 400));
+    const arr = Array.from({ length: n }, (_, i) =>
+      briefFixture(lats[i] ?? BERLIN.latitude, lons[i] ?? BERLIN.longitude, i),
+    );
+    return route.fulfill({ json: arr });
+  });
+  await page.route("**/api/brief?**", (route) =>
+    route.fulfill({ json: briefFixture(BERLIN.latitude, BERLIN.longitude) }),
+  );
 }
 
 /** Every page must render without Next's error overlay / error boundary.

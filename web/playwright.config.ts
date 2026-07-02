@@ -35,6 +35,9 @@ export default defineConfig({
     locale: "en-US",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
+    // First hit on a dev server compiles the route on demand — the deep SEO
+    // catch-alls can take >30s cold, so give navigation the full budget.
+    navigationTimeout: 60_000,
   },
 
   projects: [
