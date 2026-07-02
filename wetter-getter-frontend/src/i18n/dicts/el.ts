@@ -65,7 +65,7 @@ export const el: Dict = {
     hourly: "Ωριαία πρόγνωση",
     forecast14Title: "Πρόγνωση 16 ημερών",
     uvAdvice: "Συνιστάται αντηλιακή προστασία",
-    aqiHistory: "Πορεία (AQI)",
+    aqiHistory: "Εξέλιξη (AQI)",
     healthAdvice: "Συμβουλές υγείας",
     pollutants: "Ρύποι",
     mainAllergens: "Κύρια αλλεργιογόνα",

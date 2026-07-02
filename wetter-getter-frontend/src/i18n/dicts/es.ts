@@ -5,7 +5,7 @@ export const es: Dict = {
   brand: "WetterGetter",
   nav: {
     overview: "Resumen",
-    forecast14: "Pronóstico 16 días",
+    forecast14: "Pronóstico de 16 días",
     maps: "Mapas del tiempo",
     radar: "Radar de lluvia",
     air: "Calidad del aire",

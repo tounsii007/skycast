@@ -51,7 +51,7 @@ export const nl: Dict = {
     precipToday: "Neerslag vandaag",
     precipChance: "Regenkans",
     moonPhase: "Maanfase",
-    illuminated: "Verlicht voor",
+    illuminated: "Verlicht:",
     dewPoint: "Dauwpunt",
     gusts: "Windstoten",
     cloudCover: "Bewolking",
