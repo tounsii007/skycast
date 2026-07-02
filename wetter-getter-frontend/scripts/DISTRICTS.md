@@ -4,28 +4,45 @@ Goal: every German **Stadtteil, Ortsteil, Umgebung and Dorf** is findable in sea
 (then extended Europe-wide). The `places` table is the source; this doc rebuilds full
 coverage on a fresh DB.
 
-## Sources & why two are needed
+## Sources & why several are needed
 - **GeoNames** (`web/scripts/load-geonames-db.mjs`): base cities + villages. Its loader
   now keeps **PPLX** (city sections/Stadtteile) — previously excluded, which is why
   urban quarters (e.g. Wieseck) were missing.
-- **OpenStreetMap** (`scripts/import-osm-country.mjs`): the fine tail GeoNames lacks
-  entirely (Kleinlinden, Richtsberg, Frankfurt's Bahnhofsviertel/Nordend, thousands of
-  Ortsteile). Overpass place nodes, tiled over a country bbox, inserted with
-  `id = -(osm_id)` (negative → never collides with GeoNames ids), then ascii-backfilled
-  and deduped against GeoNames by slug + ~3 km.
+- **OSM place nodes + AREAS** (`scripts/import-osm-country.mjs`): the fine tail GeoNames
+  lacks entirely (Kleinlinden, Richtsberg, Bahnhofsviertel, thousands of Ortsteile).
+  Queries `nwr` (nodes, ways, relations with a place tag; areas get their centroid via
+  `out center`), tiled over a country bbox. Ids are negative with per-type offsets
+  (node = `-id`, way = `-1e12-id`, relation = `-2e12-id`) so nothing collides. Rows are
+  ascii-backfilled (`f_unaccent`) and deduped vs GeoNames AND vs lower-priority OSM rows
+  (node beats way beats relation) by slug + ~3 km.
+- **OSM admin boundaries** (`scripts/import-osm-admin.mjs`): Stadtbezirke/Ortsteile that
+  exist only as `boundary=administrative` `admin_level=9|10` relations (no place tag),
+  stored as PPLX. Same id space — a relation already imported via its place tag simply
+  hits ON CONFLICT.
 
 ## Rebuild steps
 1. Load GeoNames (includes PPLX now): `node web/scripts/load-geonames-db.mjs`
-2. Search indexes (substring + accent-insensitive): `psql $DATABASE_URL -f scripts/search-indexes.sql`
+2. Search indexes (substring + accent-insensitive + parent lookup):
+   `psql $DATABASE_URL -f scripts/search-indexes.sql`
 3. OSM districts/villages per country:
-   - `npm run districts:de`   (Germany — ~300k nodes, all 120 tiles; ~15 min)
+   - `npm run districts:de`        (Germany, nwr pass — ~380k rows over 120 tiles)
+   - `npm run districts:de-admin`  (Germany, admin_level 9/10 boundary relations)
    - `npm run districts:at` / `npm run districts:ch` (DACH)
    - other countries: `node scripts/import-osm-country.mjs <cc> <S> <W> <N> <E> 0.8`
+4. Verify: `node scripts/verify-districts.mjs` — checks known Ortsteile of 28 cities
+   across every German region; exits 1 on any miss (regression gate).
 
 Idempotent (`ON CONFLICT DO NOTHING`) — safe to re-run to fill gaps. Overpass rate-limits
 under sustained load, so Europe-wide is an iterative, multi-run job.
 
+## Related search features
+- Districts carry their **parent city** ("Wieseck · Gießen") — nearest prominent place
+  (pop ≥ 15k, non-PPLX) via the `places_parent_lookup` partial index; shown in search
+  results and the overview hero, threaded through geolocation (`&parent=`).
+- Search dedups by (name, country, parent), so same-named places in different cities all
+  stay visible ("Wehrda · Marburg an der Lahn" and "Wehrda · Hünfeld").
+
 ## Coverage achieved (Germany)
-~377k DE places (from ~77k). All 120 tiles imported, 0 errors. Spot-checks: Marburg
-18/18 Ortsteile, Augsburg 7/7, Frankfurt/Berlin/Hamburg/München/Köln/Leipzig/Kiel
-districts all present. 17k PPLX city districts.
+430k+ DE places (from ~77k). Node pass + area pass, all 120 tiles each, 0 errors.
+`verify-districts.mjs`: **157/157 (100 %)** across 28 cities (Berlin…Passau, Marburg
+18/18 Ortsteile). 17k+ PPLX city districts.
