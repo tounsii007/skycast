@@ -30,17 +30,18 @@ export function SeasonRing({ locale, centerTop, centerBottom }: { locale: Locale
 
   return (
     <svg viewBox="0 0 220 220" className="mx-auto w-full max-w-[240px]">
-      {SEASON.map((v, i) => {
-        const a0 = i * 30 + 2.5;
-        const a1 = (i + 1) * 30 - 2.5;
-        return (
-          <g key={i}>
-            {i === month && (
-              <path d={arcPath(C, C, R, a0 - 1, a1 + 1)} stroke="#ffffff33" strokeWidth={20} fill="none" strokeLinecap="round" />
-            )}
-            <path d={arcPath(C, C, R, a0, a1)} stroke={segColor(v)} strokeWidth={13} fill="none" strokeLinecap="round" />
-          </g>
-        );
+      {month != null && (
+        <path d={arcPath(C, C, R, month * 30 + 1, (month + 1) * 30 - 1)} stroke="#ffffff2e" strokeWidth={19} fill="none" strokeLinecap="round" />
+      )}
+      {Array.from({ length: 24 }, (_, i) => {
+        // Half-month segments; intensity interpolated between neighbouring months.
+        const m0 = Math.floor(i / 2);
+        const half = i % 2;
+        const m1 = (m0 + (half ? 1 : 11)) % 12;
+        const v = half ? SEASON[m0] * 0.75 + SEASON[m1] * 0.25 : SEASON[m0] * 0.75 + SEASON[m1] * 0.25;
+        const a0 = i * 15 + 1.6;
+        const a1 = (i + 1) * 15 - 1.6;
+        return <path key={i} d={arcPath(C, C, R, a0, a1)} stroke={segColor(v)} strokeWidth={11} fill="none" strokeLinecap="round" />;
       })}
       {SEASON.map((_, i) => {
         const a = ((i * 30 + 15 - 90) * Math.PI) / 180;
