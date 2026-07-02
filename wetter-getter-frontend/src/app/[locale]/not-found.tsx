@@ -16,6 +16,7 @@ const TEXTS: Record<Locale, { message: string; home: string }> = {
   ru: { message: "Такой страницы нет. Возможно, она растворилась в тумане.", home: "На главную" },
   el: { message: "Αυτή η σελίδα δεν υπάρχει. Ίσως χάθηκε στην ομίχλη.", home: "Πίσω στην αρχική" },
   sv: { message: "Den här sidan finns inte. Den kanske försvann i dimman.", home: "Till startsidan" },
+  nb: { message: "Denne siden finnes ikke. Kanskje den forsvant i tåka.", home: "Til forsiden" },
   get "en-us"() { return this.en; },
 };
 
