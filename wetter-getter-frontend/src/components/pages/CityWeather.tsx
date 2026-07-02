@@ -85,7 +85,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
           <DaypartStrip hours={forecast.hourly} locale={locale} />
           <Card className="card-pad"><CardTitle className="mb-3">{dict.cards.hourly}</CardTitle><HourlyStrip hours={forecast.hourly} dict={dict} locale={locale} count={24} /></Card>
           <Card className="card-pad">
-            <CardTitle className="mb-1" right={<Link href={`/${locale}/${SECTIONS.forecast14}`} className="flex items-center gap-1 text-sm text-cyan hover:underline">{dict.common.showMore}<ChevronRight className="h-4 w-4" /></Link>}>{dict.cards.forecast14Title}</CardTitle>
+            <CardTitle className="mb-1" right={<Link href={`/${locale}/${SECTIONS.forecast14}/${city.countrySlug}/${city.slug}`} className="flex items-center gap-1 text-sm text-cyan hover:underline">{dict.common.showMore}<ChevronRight className="h-4 w-4" /></Link>}>{dict.cards.forecast14Title}</CardTitle>
             <DailyList days={forecast.daily} dict={dict} locale={locale} detailed />
           </Card>
 

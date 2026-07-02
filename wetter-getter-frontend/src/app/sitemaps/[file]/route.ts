@@ -54,6 +54,8 @@ async function staticEntries(): Promise<Entry[]> {
     }
     for (const c of CITIES) {
       entries.push({ loc: `${SITE}${cityPath(l, c.countrySlug, c.slug)}`, changefreq: "hourly", priority: 0.9 });
+      // Per-place trend pages (flagships only; the long tail is crawled via city-page links).
+      entries.push({ loc: `${SITE}/${l}/${SECTIONS.forecast14}/${c.countrySlug}/${c.slug}`, changefreq: "daily", priority: 0.7 });
     }
     for (const c of countries) {
       entries.push({ loc: `${SITE}${countryPath(l, c.slug)}`, changefreq: "daily", priority: 0.6 });
