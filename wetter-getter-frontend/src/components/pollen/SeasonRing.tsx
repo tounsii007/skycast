@@ -38,7 +38,7 @@ export function SeasonRing({ locale, centerTop, centerBottom }: { locale: Locale
         const m0 = Math.floor(i / 2);
         const half = i % 2;
         const m1 = (m0 + (half ? 1 : 11)) % 12;
-        const v = half ? SEASON[m0] * 0.75 + SEASON[m1] * 0.25 : SEASON[m0] * 0.75 + SEASON[m1] * 0.25;
+        const v = SEASON[m0] * 0.75 + SEASON[m1] * 0.25;
         const a0 = i * 15 + 1.6;
         const a1 = (i + 1) * 15 - 1.6;
         return <path key={i} d={arcPath(C, C, R, a0, a1)} stroke={segColor(v)} strokeWidth={11} fill="none" strokeLinecap="round" />;
@@ -63,9 +63,10 @@ export function SeasonRing({ locale, centerTop, centerBottom }: { locale: Locale
           </text>
         );
       })}
-      <text x={C} y={C - 14} textAnchor="middle" fontSize={22}>🌿</text>
+      <circle cx={C} cy={C - 20} r={15} fill="rgba(34,197,94,0.12)" stroke="rgba(34,197,94,0.25)" strokeWidth={1} />
+      <text x={C} y={C - 14.5} textAnchor="middle" fontSize={16}>🌿</text>
       <text x={C} y={C + 10} textAnchor="middle" className="fill-ink-muted" fontSize={10} fontWeight={600}>{centerTop}</text>
-      <text x={C} y={C + 26} textAnchor="middle" style={{ fill: "#facc15" }} fontSize={12} fontWeight={700}>{centerBottom}</text>
+      <text x={C} y={C + 27} textAnchor="middle" style={{ fill: "#facc15" }} fontSize={12.5} fontWeight={700}>{centerBottom}</text>
     </svg>
   );
 }

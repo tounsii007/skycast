@@ -83,7 +83,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const fmtH = (h: number) => `${String(h).padStart(2, "0")}:00`;
   const hourSuffix = locale === "de" ? " Uhr" : "";
 
-  const fmtMonth = (m: number) => new Date(Date.UTC(2026, m, 15)).toLocaleDateString(locale, { month: "short" }).replace(/\.$/, "");
+  const fmtMonthLong = (m: number) => new Date(Date.UTC(2026, m, 15)).toLocaleDateString(locale, { month: "long" });
 
   // Pollen outlook (deterministic seasonal drift from the current peak),
   // paired with the real daily weather forecast for icon/temps/condition.
@@ -286,7 +286,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           {/* Pollen season calendar */}
           <Card className="card-pad" hover={false}>
             <CardTitle className="mb-2">{p.calendar}</CardTitle>
-            <SeasonRing locale={locale} centerTop={p.mainSeason} centerBottom={`${fmtMonth(2)} – ${fmtMonth(6)}`} />
+            <SeasonRing locale={locale} centerTop={p.mainSeason} centerBottom={`${fmtMonthLong(2)} – ${fmtMonthLong(6)}`} />
             <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-sun/15 bg-sun/[0.06] p-3">
               <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sun/15 text-sun">
                 <Info className="h-3.5 w-3.5" />
