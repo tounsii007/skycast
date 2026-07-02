@@ -213,12 +213,16 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5">
               {outlook.map((o) => (
-                <div key={o.i} className="flex flex-col items-center gap-1 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-3">
-                  <span className="text-xs font-semibold text-ink">{o.label}</span>
-                  <span className="text-[10px] text-ink-muted">{o.date}</span>
-                  {o.day && <WeatherIcon code={o.day.weatherCode} className="my-1 h-8 w-8" />}
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xl font-bold tabular-nums" style={{ color: o.band.c }}>
+                <div key={o.i} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                  <div className="flex items-start justify-between gap-1">
+                    <div className="min-w-0">
+                      <div className="text-[13px] font-semibold leading-tight text-ink">{o.label}</div>
+                      <div className="text-[10px] text-ink-muted">{o.date}</div>
+                    </div>
+                    {o.day && <WeatherIcon code={o.day.weatherCode} className="h-7 w-7 shrink-0" />}
+                  </div>
+                  <div className="mt-2 flex items-center justify-between gap-1">
+                    <span className="text-[22px] font-bold leading-none tabular-nums" style={{ color: o.band.c }}>
                       {(+(o.v / 5 * 12).toFixed(1)).toLocaleString(locale)}
                     </span>
                     <span
@@ -228,15 +232,18 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       {o.band.t}
                     </span>
                   </div>
-                  {o.day && (
-                    <>
+                  <div className="mt-1.5 flex items-center justify-between gap-1">
+                    <span className="text-[11px] font-semibold" style={{ color: o.band.c }}>{o.band.t}</span>
+                    {o.day && (
                       <span className="text-[11px] tabular-nums text-ink-muted">
                         {Math.round(o.day.tempMax)}° / {Math.round(o.day.tempMin)}°
                       </span>
-                      <span className="max-w-full truncate text-[10px] text-ink-muted">
-                        {codeToLabel(o.day.weatherCode, locale)}
-                      </span>
-                    </>
+                    )}
+                  </div>
+                  {o.day && (
+                    <div className="mt-0.5 truncate text-[10px] text-ink-muted">
+                      {codeToLabel(o.day.weatherCode, locale)}
+                    </div>
                   )}
                 </div>
               ))}
