@@ -101,7 +101,7 @@ const KEEP_FCODE_WW = new Set([...KEEP_FCODE, "PPLX"]);
 // boroughs / neighbourhoods without a GeoNames population figure). These countries
 // are in FULL_INDEX_COUNTRIES, so their pop=0 district tail is indexable and NOT
 // bloat — it completes their "Stadtkreise/Stadtteile" coverage.
-const PRIORITY_DISTRICTS = new Set(["US"]);
+const PRIORITY_DISTRICTS = new Set(["US", "CA"]);
 
 const rows = [];
 const canonical = new Set(); // `${countrySlug}/${citySlug}`
