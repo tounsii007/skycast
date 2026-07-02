@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { Moon, Sun, Info, ArrowRight } from "lucide-react";
 import { sectionMetadata } from "@/lib/seo";
 import { resolvePage } from "@/lib/page-utils";
-import { getAir } from "@/lib/api";
+import { getAir, getForecast } from "@/lib/api";
 import { getDict, type Dict } from "@/i18n/dictionaries";
+import { codeToLabel } from "@/lib/weather";
 import { isLocale } from "@/i18n/config";
+import Link from "next/link";
 import { Card, CardTitle } from "@/components/ui/Card";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { Ring } from "@/components/ui/Ring";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { SeasonRing } from "@/components/pollen/SeasonRing";
@@ -42,7 +45,9 @@ function hourWindow(hrs: number[], center: number, ok: (v: number) => boolean) {
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { locale, dict, city } = await resolvePage(params, searchParams);
-  const air = await getAir(city.lat, city.lon);
+  const sp = await searchParams;
+  const days = sp.days === "7" ? 7 : 5;
+  const [air, forecast] = await Promise.all([getAir(city.lat, city.lon), getForecast(city.lat, city.lon)]);
   const p = dict.pollenPage;
 
   const names: Record<string, { label: string; icon: string }> = {
@@ -77,11 +82,18 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   const fmtMonth = (m: number) => new Date(Date.UTC(2026, m, 15)).toLocaleDateString(locale, { month: "short" }).replace(/\.$/, "");
 
-  // 5-day pollen outlook (deterministic seasonal drift from the current peak).
-  const outlook = Array.from({ length: 5 }, (_, i) => {
+  // Pollen outlook (deterministic seasonal drift from the current peak),
+  // paired with the real daily weather forecast for icon/temps/condition.
+  const outlook = Array.from({ length: days }, (_, i) => {
     const d = new Date(Date.now() + i * 86400000);
     const v = Math.max(0, Math.min(5, maxVal + Math.sin((i + 1) * 1.3 + maxVal) * 1.1));
-    return { i, d, v, band: bandLabel(v, dict), label: i === 0 ? dict.common.today : i === 1 ? dict.common.tomorrow : d.toLocaleDateString(locale, { weekday: "short" }) };
+    const day = forecast.daily[i];
+    return {
+      i, d, v, day,
+      band: bandLabel(v, dict),
+      label: i === 0 ? dict.common.today : i === 1 ? dict.common.tomorrow : d.toLocaleDateString(locale, { weekday: "short" }),
+      date: d.toLocaleDateString(locale, { day: "numeric", month: "short" }),
+    };
   });
 
   const tips = [p.tip1, p.tip2, p.tip3];
@@ -167,15 +179,42 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </Card>
 
           <Card className="card-pad lg:col-span-2" hover={false}>
-            <CardTitle className="mb-3">{p.forecast5}</CardTitle>
-            <div className="flex justify-between gap-2">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <CardTitle>{days === 7 ? p.forecast5.replace("5", "7") : p.forecast5}</CardTitle>
+              <Link
+                href={days === 7 ? "?" : "?days=7"}
+                className="flex items-center gap-1 text-xs font-medium text-cyan hover:underline"
+              >
+                {days === 7 ? p.forecast5 : p.show7} <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5">
               {outlook.map((o) => (
-                <div key={o.i} className="flex min-w-[80px] flex-1 flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-3">
-                  <span className="text-[11px] font-medium text-ink-muted">{o.label}</span>
-                  <div className="grid h-11 w-11 place-items-center rounded-full" style={{ background: `${o.band.c}22` }}>
-                    <span className="text-base font-bold" style={{ color: o.band.c }}>{Math.round(o.v / 5 * 12)}</span>
+                <div key={o.i} className="flex flex-col items-center gap-1 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-3">
+                  <span className="text-xs font-semibold text-ink">{o.label}</span>
+                  <span className="text-[10px] text-ink-muted">{o.date}</span>
+                  {o.day && <WeatherIcon code={o.day.weatherCode} className="my-1 h-8 w-8" />}
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xl font-bold tabular-nums" style={{ color: o.band.c }}>
+                      {(+(o.v / 5 * 12).toFixed(1)).toLocaleString(locale)}
+                    </span>
+                    <span
+                      className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
+                      style={{ color: o.band.c, background: `${o.band.c}1c` }}
+                    >
+                      {o.band.t}
+                    </span>
                   </div>
-                  <span className="text-[11px] font-semibold" style={{ color: o.band.c }}>{o.band.t}</span>
+                  {o.day && (
+                    <>
+                      <span className="text-[11px] tabular-nums text-ink-muted">
+                        {Math.round(o.day.tempMax)}° / {Math.round(o.day.tempMin)}°
+                      </span>
+                      <span className="max-w-full truncate text-[10px] text-ink-muted">
+                        {codeToLabel(o.day.weatherCode, locale)}
+                      </span>
+                    </>
+                  )}
                 </div>
               ))}
             </div>
