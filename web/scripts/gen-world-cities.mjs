@@ -99,7 +99,7 @@ const KEEP_FCODE = new Set([
 // covered too, not just standalone settlements.
 const KEEP_FCODE_X = new Set([...KEEP_FCODE, "PPLX"]);
 // Countries whose DEEP pass ALSO includes PPLX city districts (Stadtteile).
-const DEEP_DISTRICTS = new Set(["BR", "CO", "CL", "MA", "EG", "KE", "NG", "LU", "PT"]);
+const DEEP_DISTRICTS = new Set(["BR", "CO", "CL", "MA", "EG", "KE", "NG", "LU", "PT", "US", "CA"]);
 
 const rows = [];
 const seenId = new Set();
