@@ -161,8 +161,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 <div className="text-[26px] font-bold leading-tight" style={{ color: overallBand.c }}>{overallBand.t}<span title={advice} className="ml-2 inline-flex align-middle"><Info className="h-4 w-4 cursor-help text-ink-muted/60" /></span></div>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{advice}</p>
                 <span
-                  className="mt-3 inline-block rounded-lg border px-3 py-1.5 text-xs font-semibold"
-                  style={{ color: overallBand.c, borderColor: `${overallBand.c}55`, background: `${overallBand.c}14` }}
+                  className="mt-3.5 inline-block rounded-lg border px-3.5 py-2 text-[13px] font-semibold"
+                  style={{ color: overallBand.c, borderColor: `${overallBand.c}66`, background: `${overallBand.c}1a`, boxShadow: `0 0 18px ${overallBand.c}22` }}
                 >
                   {badge}
                 </span>
