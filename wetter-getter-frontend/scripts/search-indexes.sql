@@ -21,3 +21,9 @@ CREATE INDEX IF NOT EXISTS places_ascii_unaccent_trgm
 
 -- (The plain lower()-prefix indexes places_lname_prefix / places_lascii_prefix already
 --  exist and serve the 1–2 char query path where trigram can't help.)
+
+-- 3) Parent-city lookup ("Wieseck · Gießen"): tiny partial index over prominent places
+--    only, so the per-result nearest-city LATERAL stays microseconds.
+CREATE INDEX IF NOT EXISTS places_parent_lookup
+  ON places (country_code, latitude, longitude)
+  WHERE population >= 15000 AND feature_code <> 'PPLX';

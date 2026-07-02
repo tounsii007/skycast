@@ -74,52 +74,62 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
     // prefix boost + population — but WEIGHTED so a big substring match (Frankfurt am Main,
     // pop 650k) still beats a pop-0 exact hamlet ("Am Main").
     const score = `(COALESCE(m.is_exact,false))::int::bigint * 250000 + (COALESCE(m.is_prefix,false))::int::bigint * 60000 + COALESCE(m.population,0)`;
-    // DISTINCT ON folds duplicate name+country to one row (the best-scoring) so a name like
-    // "Am Main" / "München" appears ONCE and doesn't crowd out the other matches.
-    // OFFSET 0 optimization fence: resolve the (selective) index match first, then rank.
+    // Pipeline: (1) rank all matches, keep the top 40 (bounds the per-row parent lookups
+    // for broad substrings), (2) attach each row's parent city, (3) dedup by
+    // (name, country, PARENT) — so true duplicates ("München" hamlet rows) fold away but
+    // same-named places in DIFFERENT cities stay listed ("Cappel · Marburg an der Lahn"
+    // AND "Cappel · Langen"). OFFSET 0 = optimization fence (index match first).
     const { rows } = await p.query(
-      `SELECT d.id, d.name, d.slug, d.ascii_name, d.latitude, d.longitude, d.country_code,
-              d.admin1_code, d.timezone, d.population, d.feature_code, d.country_name,
-              -- Which city a small place belongs to (nearest prominent, non-district place).
-              -- Skipped when the hit is itself sizeable, and when a metropolis sits at the
-              -- very same coords (that's a duplicate/localised row of the city itself, e.g.
-              -- the pop-0 "München" rows next to "Munich" — not a district of it).
-              CASE
-                WHEN COALESCE(d.population, 0) >= 15000 THEN NULL
-                WHEN pc.name IS NULL THEN NULL
-                WHEN d.feature_code <> 'PPLX' AND pc.population >= 150000 AND pc.dist2 < 0.000225 THEN NULL
-                ELSE pc.name
-              END AS parent
+      `SELECT u.id, u.name, u.slug, u.ascii_name, u.latitude, u.longitude, u.country_code,
+              u.admin1_code, u.timezone, u.population, u.feature_code, u.country_name, u.parent
          FROM (
-           SELECT DISTINCT ON (f_unaccent(lower(m.name)), m.country_code)
-                  m.id, m.name, m.slug, m.ascii_name, m.latitude, m.longitude,
-                  m.country_code, m.admin1_code, m.timezone, m.population, m.feature_code,
-                  c.name AS country_name, ${score} AS score
+           SELECT DISTINCT ON (f_unaccent(lower(t.name)), t.country_code, COALESCE(t.parent, ''))
+                  t.*
              FROM (
-               SELECT id, name, slug, ascii_name, latitude, longitude, country_code,
-                      admin1_code, timezone, population, feature_code,
-                      ${isExact} AS is_exact, ${isPrefix} AS is_prefix
-                 FROM places
-                WHERE ${where}
-                OFFSET 0
-             ) m
-             LEFT JOIN countries c ON c.code = m.country_code
-            ORDER BY f_unaccent(lower(m.name)), m.country_code, score DESC
-         ) d
-         LEFT JOIN LATERAL (
-           SELECT b.name, b.population,
-                  ( (b.latitude - d.latitude)^2
-                    + ((b.longitude - d.longitude) * cos(radians(d.latitude)))^2 ) AS dist2
-             FROM places b
-            WHERE COALESCE(d.population, 0) < 15000
-              AND b.country_code = d.country_code AND b.id <> d.id
-              AND b.population >= 15000 AND b.feature_code <> 'PPLX'
-              AND b.latitude BETWEEN d.latitude - 0.22 AND d.latitude + 0.22
-              AND b.longitude BETWEEN d.longitude - 0.33 AND d.longitude + 0.33
-            ORDER BY dist2 ASC
-            LIMIT 1
-         ) pc ON true
-        ORDER BY d.score DESC
+               SELECT d.*,
+                      -- Which city a small place belongs to (nearest prominent, non-district
+                      -- place). Skipped when the hit is itself sizeable, and when a metropolis
+                      -- sits at the very same coords (that's a duplicate/localised row of the
+                      -- city itself — e.g. a pop-0 "München" row — not a district of it).
+                      CASE
+                        WHEN COALESCE(d.population, 0) >= 15000 THEN NULL
+                        WHEN pc.name IS NULL THEN NULL
+                        WHEN d.feature_code <> 'PPLX' AND pc.population >= 150000 AND pc.dist2 < 0.000225 THEN NULL
+                        ELSE pc.name
+                      END AS parent
+                 FROM (
+                   SELECT m.id, m.name, m.slug, m.ascii_name, m.latitude, m.longitude,
+                          m.country_code, m.admin1_code, m.timezone, m.population, m.feature_code,
+                          c.name AS country_name, ${score} AS score
+                     FROM (
+                       SELECT id, name, slug, ascii_name, latitude, longitude, country_code,
+                              admin1_code, timezone, population, feature_code,
+                              ${isExact} AS is_exact, ${isPrefix} AS is_prefix
+                         FROM places
+                        WHERE ${where}
+                        OFFSET 0
+                     ) m
+                     LEFT JOIN countries c ON c.code = m.country_code
+                    ORDER BY score DESC
+                    LIMIT 40
+                 ) d
+                 LEFT JOIN LATERAL (
+                   SELECT b.name, b.population,
+                          ( (b.latitude - d.latitude)^2
+                            + ((b.longitude - d.longitude) * cos(radians(d.latitude)))^2 ) AS dist2
+                     FROM places b
+                    WHERE COALESCE(d.population, 0) < 15000
+                      AND b.country_code = d.country_code AND b.id <> d.id
+                      AND b.population >= 15000 AND b.feature_code <> 'PPLX'
+                      AND b.latitude BETWEEN d.latitude - 0.22 AND d.latitude + 0.22
+                      AND b.longitude BETWEEN d.longitude - 0.33 AND d.longitude + 0.33
+                    ORDER BY dist2 ASC
+                    LIMIT 1
+                 ) pc ON true
+             ) t
+            ORDER BY f_unaccent(lower(t.name)), t.country_code, COALESCE(t.parent, ''), t.score DESC
+         ) u
+        ORDER BY u.score DESC
         LIMIT $3`,
       [pattern, prefix, limit, ql]
     );
