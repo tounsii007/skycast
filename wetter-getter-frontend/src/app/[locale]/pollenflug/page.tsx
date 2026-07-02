@@ -153,12 +153,12 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <div className="mt-3 flex flex-col items-center gap-5 sm:flex-row sm:items-center">
               <Ring value={overall} max={12} color={overallBand.c} size={176} stroke={15} glow>
                 <div className="text-center">
-                  <div className="text-4xl font-bold tabular-nums text-ink">{overall.toLocaleString(locale)}</div>
-                  <div className="mt-0.5 text-xs text-ink-muted">{p.ofTwelve}</div>
+                  <div className="text-5xl font-bold tabular-nums tracking-tight text-ink">{overall.toLocaleString(locale)}</div>
+                  <div className="mt-1 text-[13px] text-ink-muted">{p.ofTwelve}</div>
                 </div>
               </Ring>
               <div className="min-w-0 flex-1 text-center sm:text-left">
-                <div className="text-2xl font-bold" style={{ color: overallBand.c }}>{overallBand.t}<span title={advice} className="ml-2 inline-flex align-middle"><Info className="h-4 w-4 cursor-help text-ink-muted/60" /></span></div>
+                <div className="text-[26px] font-bold leading-tight" style={{ color: overallBand.c }}>{overallBand.t}<span title={advice} className="ml-2 inline-flex align-middle"><Info className="h-4 w-4 cursor-help text-ink-muted/60" /></span></div>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{advice}</p>
                 <span
                   className="mt-3 inline-block rounded-lg border px-3 py-1.5 text-xs font-semibold"
