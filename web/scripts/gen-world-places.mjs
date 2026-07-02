@@ -79,7 +79,11 @@ for (const line of readFileSync(ADMIN1, "utf8").split("\n")) {
 // Priority countries get DEEPER coverage — every settlement (incl. sub-500
 // villages) from their full GeoNames dump, not just the worldwide pop>=500 tier.
 //   Refresh: curl -s -o scripts/DE.zip https://download.geonames.org/export/dump/DE.zip (etc.) && unzip
-const PRIORITY = ["DE", "US", "GB", "CA", "FR", "NL", "AT", "CH", "AU", "SE"];
+const PRIORITY = [
+  "DE", "US", "GB", "CA", "FR", "NL", "AT", "CH", "AU", "SE",
+  // North/Central America + Caribbean — full settlement depth (2026-07 expansion).
+  "MX", "GT", "BZ", "SV", "HN", "NI", "CR", "PA", "CU", "DO", "HT", "JM", "TT", "BS", "BB", "PR",
+];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
 // population) so the bundled dataset stays deployable; cities500 already covers
@@ -87,7 +91,7 @@ const PRIORITY = ["DE", "US", "GB", "CA", "FR", "NL", "AT", "CH", "AU", "SE"];
 const PRIORITY2 = [
   "NO", "DK", "FI", "IS", "GL", "NZ", "AR", "CL", "CO", "PE", "EC", "UY", "VE", "BO", "PY",
   "ZA", "EG", "NG", "KE", "MA", "GH", "TN", "DZ", "ET", "TZ", "UG", "SN", "JP", "KR", "TH",
-  "VN", "PH", "MY", "ES", "IT", "PT", "GR", "PL", "RO", "CZ", "HU", "SA", "RU", "BR", "ID", "TR", "MX",
+  "VN", "PH", "MY", "ES", "IT", "PT", "GR", "PL", "RO", "CZ", "HU", "SA", "RU", "BR", "ID", "TR",
 ];
 const CAP2 = 18000; // max settlements per second-tier country
 // Real settlements (drop historical/abandoned PPLH/PPLQ/PPLW). PPLX (sections of a
