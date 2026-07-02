@@ -548,6 +548,8 @@ export const FULL_INDEX_COUNTRIES = new Set<string>([
   "ET", "TZ", "UG", "RW", "BI",
   // East Africa II — full settlement depth (2026-07 world expansion).
   "SO", "DJ", "ER", "MG", "KM", "MU",
+  // Southeast Africa — full settlement depth (2026-07 world expansion).
+  "MZ", "MW", "ZM", "ZW",
   // Remaining missing countries (micro / island / territory states).
   "AD", "AI", "AS", "AW", "AX", "BL", "BM", "BQ", "BV", "CC", "CK", "CX", "DM", "FK",
   "FM", "FO", "GD", "GG", "GI", "GL", "GS", "HM", "IM", "IO", "JE", "KN", "KY", "LC",

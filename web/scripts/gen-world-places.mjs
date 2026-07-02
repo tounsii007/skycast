@@ -103,6 +103,8 @@ const PRIORITY = [
   "ET", "KE", "TZ", "UG", "RW", "BI",
   // East Africa II — full settlement depth (2026-07 world expansion).
   "SO", "DJ", "ER", "MG", "KM", "MU",
+  // Southeast Africa — full settlement depth (2026-07 world expansion).
+  "MZ", "MW", "ZM", "ZW",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by

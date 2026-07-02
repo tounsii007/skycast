@@ -103,6 +103,8 @@ const DEEP = {
   ET: 0, TZ: 0, UG: 0, RW: 0, BI: 0,
   // East Africa II — full settlement depth (2026-07 world expansion).
   SO: 0, DJ: 0, ER: 0, MG: 0, KM: 0, MU: 0,
+  // Southeast Africa — full settlement depth (2026-07 world expansion).
+  MZ: 0, MW: 0, ZM: 0, ZW: 0,
   // Remaining missing countries — micro / island / territory states whose largest
   // city is < 30k (so the worldwide pass never included them). Full settlement depth.
   AD: 0, AI: 0, AS: 0, AW: 0, AX: 0, BL: 0, BM: 0, BQ: 0, BV: 0, CC: 0, CK: 0, CX: 0,
