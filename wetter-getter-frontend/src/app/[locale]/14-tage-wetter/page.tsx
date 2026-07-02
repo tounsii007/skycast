@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { sectionMetadata } from "@/lib/seo";
 import { resolvePage } from "@/lib/page-utils";
-import { getForecast } from "@/lib/api";
+import { getForecast, getModelCompare, getEnsemble } from "@/lib/api";
+import { ModelCompareCard } from "@/components/weather/ModelCompareCard";
+import { EnsembleBand } from "@/components/ui/EnsembleBand";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -22,7 +24,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { locale, dict, city } = await resolvePage(params, searchParams);
-  const f = await getForecast(city.lat, city.lon);
+  const [f, models, ensemble] = await Promise.all([
+    getForecast(city.lat, city.lon),
+    getModelCompare(city.lat, city.lon),
+    getEnsemble(city.lat, city.lon),
+  ]);
   const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
   const avgRain = Math.round(f.daily.reduce((a, d) => a + d.precipitationProbability, 0) / f.daily.length);
   const maxWind = Math.round(Math.max(...f.daily.map((d) => d.windSpeedMax)));
@@ -55,6 +61,24 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <CardTitle className="mb-1">{dict.cards.forecast14Title}</CardTitle>
           <DailyList days={f.daily} dict={dict} locale={locale} detailed />
         </Card>
+        {ensemble && (
+          <Card className="card-pad" hover={false}>
+            <h2 className="text-base font-semibold text-ink">
+              {t("Ensemble-Trend: Unsicherheitsband", "Ensemble trend: uncertainty band", "Tendance d'ensemble : incertitude")}
+            </h2>
+            <p className="mt-1 text-xs text-ink-muted">
+              {t(
+                "Spannweite der Tageshöchstwerte über ~31 ICON-Ensemble-Läufe — je schmaler das Band, desto verlässlicher der Trend.",
+                "Daily-high spread across ~31 ICON ensemble members — the narrower the band, the more reliable the trend.",
+                "Amplitude des maximales sur ~31 membres de l'ensemble ICON — plus la bande est étroite, plus la tendance est fiable."
+              )}
+            </p>
+            <div className="mt-2">
+              <EnsembleBand days={ensemble} locale={locale} />
+            </div>
+          </Card>
+        )}
+        {models && <ModelCompareCard days={models} locale={locale} />}
       </div>
     </div>
   );

@@ -205,6 +205,78 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
   };
 }
 
+// ── Model comparison (ICON vs GFS vs ECMWF — the Kachelmann/meteoblue USP) ────
+export interface ModelCompareDay {
+  date: string;
+  icon: number | null;
+  gfs: number | null;
+  ecmwf: number | null;
+}
+
+export async function getModelCompare(lat: number, lon: number): Promise<ModelCompareDay[] | null> {
+  try {
+    const d = await fetchJson(
+      `${OM_FORECAST}?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max` +
+        `&models=icon_seamless,gfs_seamless,ecmwf_ifs025&forecast_days=7&timezone=auto`,
+      1800
+    );
+    const dy = d.daily ?? {};
+    const days = (dy.time ?? []).map((date: string, i: number) => ({
+      date,
+      icon: dy.temperature_2m_max_icon_seamless?.[i] ?? null,
+      gfs: dy.temperature_2m_max_gfs_seamless?.[i] ?? null,
+      ecmwf: dy.temperature_2m_max_ecmwf_ifs025?.[i] ?? null,
+    }));
+    return days.length ? days : null;
+  } catch {
+    return null;
+  }
+}
+
+// ── Ensemble spread (ICON ensemble, ~31 members → daily-max envelope) ─────────
+export interface EnsembleDay { date: string; min: number; max: number; median: number }
+
+export async function getEnsemble(lat: number, lon: number): Promise<EnsembleDay[] | null> {
+  try {
+    const d = await fetchJson(
+      `https://ensemble-api.open-meteo.com/v1/ensemble?latitude=${lat}&longitude=${lon}` +
+        `&hourly=temperature_2m&models=icon_seamless&forecast_days=14&timezone=auto`,
+      3600
+    );
+    const h = d.hourly ?? {};
+    const times: string[] = h.time ?? [];
+    if (!times.length) return null;
+    const memberKeys = Object.keys(h).filter((k) => k.startsWith("temperature_2m"));
+    if (memberKeys.length < 3) return null;
+    // Per member: daily max; per day: min/median/max across members.
+    const byDay = new Map<string, number[]>(); // date → per-member daily maxes
+    for (const key of memberKeys) {
+      const vals: (number | null)[] = h[key] ?? [];
+      const dayMax = new Map<string, number>();
+      for (let i = 0; i < times.length; i++) {
+        const v = vals[i];
+        if (v == null) continue;
+        const day = times[i].slice(0, 10);
+        dayMax.set(day, Math.max(dayMax.get(day) ?? -Infinity, v));
+      }
+      for (const [day, v] of dayMax) {
+        const arr = byDay.get(day) ?? [];
+        arr.push(v);
+        byDay.set(day, arr);
+      }
+    }
+    const out: EnsembleDay[] = [...byDay.entries()]
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([date, arr]) => {
+        const s = [...arr].sort((a, b) => a - b);
+        return { date, min: s[0], max: s[s.length - 1], median: s[Math.floor(s.length / 2)] };
+      });
+    return out.length >= 7 ? out : null;
+  } catch {
+    return null;
+  }
+}
+
 // ── Water temperature (Open-Meteo Marine, real SST instead of an estimate) ────
 // Returns null for inland locations: cell_selection=sea snaps to the nearest sea
 // grid cell, so we reject cells further than ~80 km from the requested point.
