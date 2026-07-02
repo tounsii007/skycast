@@ -17,6 +17,7 @@ const TEXTS: Record<Locale, { message: string; home: string }> = {
   el: { message: "Αυτή η σελίδα δεν υπάρχει. Ίσως χάθηκε στην ομίχλη.", home: "Πίσω στην αρχική" },
   sv: { message: "Den här sidan finns inte. Den kanske försvann i dimman.", home: "Till startsidan" },
   nb: { message: "Denne siden finnes ikke. Kanskje den forsvant i tåka.", home: "Til forsiden" },
+  fi: { message: "Tätä sivua ei ole olemassa. Ehkä se katosi sumuun.", home: "Etusivulle" },
   get "en-us"() { return this.en; },
 };
 

@@ -23,6 +23,7 @@ const PHASE_NAMES: Record<Locale, string[]> = {
   el: ["Νέα σελήνη", "Αύξων μηνίσκος", "Πρώτο τέταρτο", "Αύξουσα αμφίκυρτος", "Πανσέληνος", "Φθίνουσα αμφίκυρτος", "Τελευταίο τέταρτο", "Φθίνων μηνίσκος"],
   sv: ["Nymåne", "Tilltagande skära", "Första kvarteret", "Tilltagande måne", "Fullmåne", "Avtagande måne", "Sista kvarteret", "Avtagande skära"],
   nb: ["Nymåne", "Voksende månesigd", "Første kvarter", "Voksende måne", "Fullmåne", "Minkende måne", "Siste kvarter", "Minkende månesigd"],
+  fi: ["Uusikuu", "Kasvava sirppi", "Ensimmäinen neljännes", "Kasvava kuu", "Täysikuu", "Vähenevä kuu", "Viimeinen neljännes", "Vähenevä sirppi"],
   get "en-us"() { return this.en; },
 };
 const PHASE_EMOJI = ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"];

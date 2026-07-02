@@ -30,7 +30,7 @@ const SECTIONS = ["14-tage-wetter", "wetterkarten", "regenradar", "luftqualitaet
   "pollenflug", "unwetterwarnungen", "sonne-mond", "reise", "widgets", "orte", "einstellungen"];
 
 // Sidebar nav word that only appears in the correct language (language-consistency probe).
-const LANG_WORD = { de: "Übersicht", en: "Overview", fr: "Aperçu", es: "Resumen", it: "Panoramica", nl: "Overzicht", tr: "Genel Bakış", ru: "Обзор", el: "Επισκόπηση", sv: "Översikt", nb: "Oversikt" };
+const LANG_WORD = { de: "Übersicht", en: "Overview", fr: "Aperçu", es: "Resumen", it: "Panoramica", nl: "Overzicht", tr: "Genel Bakış", ru: "Обзор", el: "Επισκόπηση", sv: "Översikt", nb: "Oversikt", fi: "Yleiskatsaus" };
 // en-us shares the en probe word — checked via 200s only (word-leak test would false-positive).
 // Words that must NOT leak into a locale = every other locale's probe word.
 const OTHER_WORDS = Object.fromEntries(
