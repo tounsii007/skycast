@@ -17,7 +17,9 @@ RUN npm ci
 FROM node:22-alpine AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV NODE_OPTIONS=--max-old-space-size=4096
+# ipv4first: next/font/google lädt die Inter-woff2 beim Build von fonts.gstatic.com;
+# im Docker-Builder schlägt der Fetch über IPv6 fehl (leerer Fehlergrund, 3 Retries).
+ENV NODE_OPTIONS="--max-old-space-size=4096 --dns-result-order=ipv4first"
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build

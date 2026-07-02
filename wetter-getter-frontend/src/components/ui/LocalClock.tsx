@@ -1,4 +1,6 @@
 "use client";
+import { getDict } from "@/i18n/dictionaries";
+import { isLocale } from "@/i18n/config";
 import { useEffect, useState } from "react";
 import { Clock } from "lucide-react";
 
@@ -25,7 +27,7 @@ export function LocalClock({ timeZone, locale = "de", className = "" }: { timeZo
     }
   }
 
-  const label = locale === "de" ? "Ortszeit" : locale === "fr" ? "Heure locale" : "Local time";
+  const label = getDict(isLocale(locale) ? locale : "de").ui.localTime;
 
   return (
     <div className={`glass inline-flex items-center gap-2.5 rounded-xl px-3 py-2 ${className}`} suppressHydrationWarning>

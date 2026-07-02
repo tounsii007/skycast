@@ -17,7 +17,7 @@ export function MobileNav({ locale, dict }: { locale: Locale; dict: Dict }) {
     ...MOBILE_NAV.map((m) => ({ ...m, label: dict.nav[m.key as keyof Dict["nav"]] })),
     { key: "more" as const, href: (l: string) => `/${l}/${SECTIONS.settings}`, icon: "settings" as const, label: "Mehr" },
   ];
-  const moreLabel = locale === "de" ? "Mehr" : locale === "fr" ? "Plus" : "More";
+  const moreLabel = dict.ui.more;
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-t border-white/[0.08] px-1 pb-[env(safe-area-inset-bottom)] pt-1.5 backdrop-blur-xl lg:hidden" style={{ background: "var(--bar)" }}>

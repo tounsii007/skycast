@@ -28,16 +28,16 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const { locale, dict, city } = await resolvePage(params, searchParams);
   const air = await getAir(city.lat, city.lon);
 
-  const names: Record<string, { de: string; en: string; fr: string; icon: string }> = {
-    grass: { de: "Gräser", en: "Grass", fr: "Graminées", icon: "🌾" },
-    birch: { de: "Birke", en: "Birch", fr: "Bouleau", icon: "🌳" },
-    mugwort: { de: "Beifuß", en: "Mugwort", fr: "Armoise", icon: "🌿" },
-    ragweed: { de: "Ambrosia", en: "Ragweed", fr: "Ambroisie", icon: "🌱" },
-    alder: { de: "Erle", en: "Alder", fr: "Aulne", icon: "🌲" },
-    olive: { de: "Olive", en: "Olive", fr: "Olivier", icon: "🫒" },
+  const names: Record<string, { label: string; icon: string }> = {
+    grass: { label: dict.pollenPage.grass, icon: "🌾" },
+    birch: { label: dict.pollenPage.birch, icon: "🌳" },
+    mugwort: { label: dict.pollenPage.mugwort, icon: "🌿" },
+    ragweed: { label: dict.pollenPage.ragweed, icon: "🌱" },
+    alder: { label: dict.pollenPage.alder, icon: "🌲" },
+    olive: { label: dict.pollenPage.olive, icon: "🫒" },
   };
   const allergens = Object.entries(air.pollen).map(([k, v]) => ({
-    key: k, value: v as number, ...(names[k] ?? { de: k, en: k, fr: k, icon: "🌼" }),
+    key: k, value: v as number, ...(names[k] ?? { label: k, icon: "🌼" }),
   }));
   // Overall reflects the WORST allergen (max), not the average — otherwise one "Hoch"
   // pollen gets diluted to "Keine". Score is that max scaled from 0–5 onto the 0–12 dial.
@@ -52,11 +52,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     return { i, d, v, band: bandLabel(v, dict), label: i === 0 ? dict.common.today : i === 1 ? dict.common.tomorrow : d.toLocaleDateString(locale, { weekday: "short" }) };
   });
 
-  const tips = locale === "en"
-    ? ["Ventilate in the early morning in the city, late evening in the countryside.", "Keep windows closed during peak hours.", "Rinse hair before bed to remove pollen."]
-    : locale === "fr"
-    ? ["Aérez tôt le matin en ville, tard le soir à la campagne.", "Gardez les fenêtres fermées aux heures de pointe.", "Rincez-vous les cheveux avant le coucher."]
-    : ["In der Stadt früh morgens lüften, auf dem Land spät abends.", "Fenster zu den Stoßzeiten geschlossen halten.", "Haare vor dem Schlafen ausspülen."];
+  const tips = [dict.pollenPage.tip1, dict.pollenPage.tip2, dict.pollenPage.tip3];
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -81,7 +77,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               return (
                 <div key={a.key} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-center">
                   <div className="text-2xl">{a.icon}</div>
-                  <div className="mt-1 text-sm font-medium text-ink">{a[locale as "de" | "en" | "fr"]}</div>
+                  <div className="mt-1 text-sm font-medium text-ink">{a.label}</div>
                   <div className="text-xs font-semibold" style={{ color: b.c }}>{b.t}</div>
                 </div>
               );
@@ -105,7 +101,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </Card>
 
         <Card className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle className="mb-3">{locale === "de" ? "Tipps für Allergiker" : locale === "fr" ? "Conseils pour les allergiques" : "Tips for allergy sufferers"}</CardTitle>
+          <CardTitle className="mb-3">{dict.pollenPage.tipsTitle}</CardTitle>
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {tips.map((t, i) => (
               <li key={i} className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-sm text-ink-muted">

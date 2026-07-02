@@ -21,6 +21,7 @@ export function codeToKind(code: number): WeatherKind {
 const CONDITIONS: Record<Locale, Record<string, string>> = {
   de: {
     clear: "Sonnig",
+    clearNight: "Klar",
     mostlyClear: "Überwiegend klar",
     partly: "Teilweise bewölkt",
     cloudy: "Bewölkt",
@@ -36,6 +37,7 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
   },
   en: {
     clear: "Sunny",
+    clearNight: "Clear",
     mostlyClear: "Mostly clear",
     partly: "Partly cloudy",
     cloudy: "Cloudy",
@@ -51,6 +53,7 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
   },
   fr: {
     clear: "Ensoleillé",
+    clearNight: "Dégagé",
     mostlyClear: "Plutôt clair",
     partly: "Partiellement nuageux",
     cloudy: "Nuageux",
@@ -66,6 +69,7 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
   },
   es: {
     clear: "Soleado",
+    clearNight: "Despejado",
     mostlyClear: "Mayormente despejado",
     partly: "Parcialmente nublado",
     cloudy: "Nublado",
@@ -81,6 +85,7 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
   },
   it: {
     clear: "Soleggiato",
+    clearNight: "Sereno",
     mostlyClear: "Prevalentemente sereno",
     partly: "Parzialmente nuvoloso",
     cloudy: "Nuvoloso",
@@ -96,6 +101,7 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
   },
   nl: {
     clear: "Zonnig",
+    clearNight: "Helder",
     mostlyClear: "Overwegend helder",
     partly: "Half bewolkt",
     cloudy: "Bewolkt",
@@ -111,6 +117,7 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
   },
   tr: {
     clear: "Güneşli",
+    clearNight: "Açık",
     mostlyClear: "Çoğunlukla açık",
     partly: "Parçalı bulutlu",
     cloudy: "Bulutlu",
@@ -126,6 +133,7 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
   },
   ru: {
     clear: "Солнечно",
+    clearNight: "Ясно",
     mostlyClear: "Преимущественно ясно",
     partly: "Переменная облачность",
     cloudy: "Облачно",
@@ -141,6 +149,7 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
   },
   el: {
     clear: "Ηλιοφάνεια",
+    clearNight: "Αίθριος",
     mostlyClear: "Κυρίως αίθριος",
     partly: "Μερικώς νεφελώδης",
     cloudy: "Συννεφιά",
@@ -156,6 +165,7 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
   },
   sv: {
     clear: "Soligt",
+    clearNight: "Klart",
     mostlyClear: "Mestadels klart",
     partly: "Delvis molnigt",
     cloudy: "Molnigt",
@@ -174,7 +184,7 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
 
 export function codeToLabel(code: number, locale: Locale, isDay = true): string {
   const c = CONDITIONS[locale] ?? CONDITIONS.de;
-  if (code === 0) return isDay ? c.clear : (locale === "de" ? "Klar" : locale === "fr" ? "Dégagé" : "Clear");
+  if (code === 0) return isDay ? c.clear : c.clearNight;
   if (code === 1) return c.mostlyClear;
   if (code === 2) return c.partly;
   if (code === 3) return c.cloudy;

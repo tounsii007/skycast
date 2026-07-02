@@ -29,9 +29,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const f = await getForecast(city.lat, city.lon);
   const alerts = await getAlerts(city.lat, city.lon, f, locale);
   const sevWord = (s: string) =>
-    locale === "de" ? { extreme: "Extremwarnung", warning: "Warnung", watch: "Vorwarnung", advisory: "Hinweis" }[s]
-    : locale === "fr" ? { extreme: "Extrême", warning: "Alerte", watch: "Vigilance", advisory: "Avis" }[s]
-    : { extreme: "Extreme", warning: "Warning", watch: "Watch", advisory: "Advisory" }[s];
+    ({ extreme: dict.severePage.sevExtreme, warning: dict.severePage.sevWarning, watch: dict.severePage.sevWatch, advisory: dict.severePage.sevAdvisory } as Record<string, string>)[s];
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -40,8 +38,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <Card className="card-pad flex items-center gap-3" hover={false}>
           <ShieldCheck className="h-10 w-10 text-good" />
           <div>
-            <div className="text-lg font-semibold text-ink">{locale === "de" ? "Keine aktiven Warnungen" : locale === "fr" ? "Aucune alerte active" : "No active warnings"}</div>
-            <p className="text-sm text-ink-muted">{locale === "de" ? "Aktuell liegen keine Unwetterwarnungen für diese Region vor." : locale === "fr" ? "Aucune alerte météo pour cette région actuellement." : "There are currently no severe weather warnings for this region."}</p>
+            <div className="text-lg font-semibold text-ink">{dict.severePage.noActive}</div>
+            <p className="text-sm text-ink-muted">{dict.severePage.noActiveDesc}</p>
           </div>
         </Card>
       ) : (
@@ -57,11 +55,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-lg font-semibold text-ink">{a.title}</h2>
                       <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: `${s.c}22`, color: s.c }}>
-                        {sevWord(a.severity)} · {locale === "de" ? "Stufe" : locale === "fr" ? "niveau" : "level"} {s.step}/4
+                        {sevWord(a.severity)} · {dict.severePage.levelWord} {s.step}/4
                       </span>
                       {a.source && (
                         <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-semibold text-ink-muted">
-                          {locale === "de" ? "Amtlich · " : locale === "fr" ? "Officiel · " : "Official · "}{a.source}
+                          {dict.severePage.official}{a.source}
                         </span>
                       )}
                     </div>

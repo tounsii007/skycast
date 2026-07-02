@@ -53,7 +53,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     if (s >= 4) return { t: dict.travelPage.fair, c: "#facc15" };
     return { t: dict.travelPage.poor, c: "#ef4444" };
   };
-  const riskLabel = wet ? (locale === "de" ? "Erhöht (Niederschlag)" : locale === "fr" ? "Élevé (précipitations)" : "Elevated (precipitation)") : (locale === "de" ? "Gering" : locale === "fr" ? "Faible" : "Low");
+  const riskLabel = wet ? dict.travelPage.riskElevated : dict.travelPage.riskLow;
 
   // 7-day outdoor-suitability outlook from the daily forecast.
   const outdoorDays = f.daily.slice(0, 7).map((d, i) => {

@@ -86,7 +86,6 @@ export default async function Page({ params, searchParams }: { params: P; search
     getEnsemble(ref.lat, ref.lon),
   ]);
   const t = texts(ref.name, locale);
-  const tr = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const narrative = forecastNarrative(ref.name, f, locale);
   const countryLabel = countryDisplayName(ref.countryCode, locale) ?? ref.country;
 
@@ -124,7 +123,7 @@ export default async function Page({ params, searchParams }: { params: P; search
         {ensemble && (
           <Card className="card-pad" hover={false}>
             <h2 className="text-base font-semibold text-ink">
-              {tr("Ensemble-Trend: Unsicherheitsband", "Ensemble trend: uncertainty band", "Tendance d'ensemble : incertitude")}
+              {dict.forecastPage.ensembleTitle}
             </h2>
             <div className="mt-2">
               <EnsembleBand days={ensemble} locale={locale} />

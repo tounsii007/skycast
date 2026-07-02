@@ -13,6 +13,13 @@ FROM node:22-alpine AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_OPTIONS=--max-old-space-size=4096
+# PRIMARY weather source: the WEATHERVIO Spring-Boot backend. NEXT_PUBLIC_* is
+# baked into the browser bundle at BUILD time, so this must be a build arg, and
+# it must be the PUBLIC URL of the backend (e.g. https://weathervio.example/api/v1
+# — nginx routes /api/v1/ to the api container). Empty (default) = no backend:
+# the app then uses its same-origin /api/* proxy routes exclusively.
+ARG NEXT_PUBLIC_WEATHERVIO_API=
+ENV NEXT_PUBLIC_WEATHERVIO_API=$NEXT_PUBLIC_WEATHERVIO_API
 COPY --from=deps /app/node_modules ./node_modules
 COPY web/ ./
 RUN npm run build

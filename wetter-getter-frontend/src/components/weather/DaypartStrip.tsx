@@ -1,6 +1,7 @@
 import { Droplets } from "lucide-react";
 import type { HourForecast } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { Temp } from "@/components/ui/Temp";
 
@@ -8,11 +9,11 @@ import { Temp } from "@/components/ui/Temp";
 // "Tagesabschnitte" view every big German weather portal ships.
 interface Part { key: string; label: string; hours: HourForecast[] }
 
-const RANGES: { key: string; from: number; to: number; de: string; en: string; fr: string }[] = [
-  { key: "morning", from: 6, to: 12, de: "Morgens", en: "Morning", fr: "Matin" },
-  { key: "afternoon", from: 12, to: 18, de: "Mittags", en: "Afternoon", fr: "Après-midi" },
-  { key: "evening", from: 18, to: 24, de: "Abends", en: "Evening", fr: "Soir" },
-  { key: "night", from: 0, to: 6, de: "Nachts", en: "Night", fr: "Nuit" },
+const RANGES: { key: "morning" | "afternoon" | "evening" | "night"; from: number; to: number }[] = [
+  { key: "morning", from: 6, to: 12 },
+  { key: "afternoon", from: 12, to: 18 },
+  { key: "evening", from: 18, to: 24 },
+  { key: "night", from: 0, to: 6 },
 ];
 
 function dominantCode(hours: HourForecast[]): number {
@@ -23,7 +24,7 @@ function dominantCode(hours: HourForecast[]): number {
 export function DaypartStrip({ hours, locale }: { hours: HourForecast[]; locale: Locale }) {
   const parts: Part[] = RANGES.map((r) => ({
     key: r.key,
-    label: locale === "de" ? r.de : locale === "fr" ? r.fr : r.en,
+    label: getDict(locale).dayparts[r.key],
     hours: hours.filter((h) => {
       const hh = new Date(h.time).getHours();
       return hh >= r.from && hh < r.to;

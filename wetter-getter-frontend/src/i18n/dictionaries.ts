@@ -140,19 +140,22 @@ export interface Dict {
   footer: { forecasts: string; cities: string; countries: string; data: string };
   models: { title: string; subtitle: string; day: string; agreement: string; tight: string; moderate: string; diverging: string };
   cityPage: { districts: string; nearby: string };
-  premiumPage: { currentWeather: string; forecastLabel: string; freeDays: string; proDays: string; radarHistory: string; radarMin: string; hiresMaps: string; realtimeAlerts: string; adFree: string; premiumSupport: string; cancelAnytime: string; securePayment: string; instantActive: string; featureCol: string };
+  premiumPage: { faq1q: string; faq1a: string; faq2q: string; faq2a: string; faq3q: string; faq3a: string; currentWeather: string; forecastLabel: string; freeDays: string; proDays: string; radarHistory: string; radarMin: string; hiresMaps: string; realtimeAlerts: string; adFree: string; premiumSupport: string; cancelAnytime: string; securePayment: string; instantActive: string; featureCol: string };
   forecastPage: { avgRain: string; maxWind: string; ensembleTitle: string; ensembleSub: string };
   radarPage: { precip: string; scale: string; source: string };
   airPage: { adviceGood: string; adviceSensitive: string; general: string; sensitive: string; athletes: string; children: string; mainPollutant: string; hoverDetails: string; pollenLink: string };
-  pollenPage: { none: string; low: string; moderate: string; high: string; forecast5: string };
+  pollenPage: { tipsTitle: string; tip1: string; tip2: string; tip3: string; grass: string; birch: string; mugwort: string; ragweed: string; alder: string; olive: string; none: string; low: string; moderate: string; high: string; forecast5: string };
   widgetsPage: { copy: string; copied: string; size: string; small: string; medium: string; large: string; show: string; currentTemp: string; condition: string; background: string };
   uvLevels: { low: string; moderate: string; high: string; veryHigh: string; extreme: string };
   aqiLevels: { good: string; moderate: string; usg: string; unhealthy: string; veryUnhealthy: string; hazardous: string };
   alerts: { stormTitle: string; stormDetail: string; rainTitle: string; rainDetail: string; gustsTitle: string; gustsDetail: string; uvTitle: string; uvDetail: string; heatTitle: string; heatDetail: string };
-  severePage: { level1: string; level1d: string; level2: string; level2d: string; level3: string; level3d: string; level4: string; level4d: string; thunder: string; thunderTip: string; heat: string; heatTip: string; storm: string; stormTip: string; rain: string; rainTip: string; warnLevels: string; safetyTips: string };
+  severePage: { sevExtreme: string; sevWarning: string; sevWatch: string; sevAdvisory: string; noActive: string; noActiveDesc: string; levelWord: string; official: string; level1: string; level1d: string; level2: string; level2d: string; level3: string; level3d: string; level4: string; level4d: string; thunder: string; thunderTip: string; heat: string; heatTip: string; storm: string; stormTip: string; rain: string; rainTip: string; warnLevels: string; safetyTips: string };
   mapsPage: { liveHint: string; source: string };
-  travelPage: { excellent: string; good: string; fair: string; poor: string; bestDay: string; bestDaysTitle: string };
-  sunmoonPage: { moonrise: string; moonset: string; goldenBlue: string; blueAM: string; goldenAM: string; goldenPM: string; bluePM: string; phases7: string };
+  travelPage: { riskElevated: string; riskLow: string; excellent: string; good: string; fair: string; poor: string; bestDay: string; bestDaysTitle: string };
+  sunmoonPage: { nextFullMoon: string; nextNewMoon: string; moonrise: string; moonset: string; goldenBlue: string; blueAM: string; goldenAM: string; goldenPM: string; bluePM: string; phases7: string };
+  dashboard: { noWarn: string; moreAlerts: string; rain: string; waterBody: string; seaSurface: string; estimated: string };
+  ui: { localTime: string; more: string; recentSearches: string; myPlaces: string; noPlaces: string; manageLocations: string; cloudsSat: string };
+  dayparts: { morning: string; afternoon: string; evening: string; night: string };
   faq: string;
 }
 
@@ -303,6 +306,12 @@ const de: Dict = {
     nearby: "Wetter in der Umgebung von {city}",
   },
   premiumPage: {
+    faq1q: "Kann ich jederzeit kündigen?",
+    faq1a: "Ja — mit einem Klick, ohne Kündigungsfrist. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv.",
+    faq2q: "Welche Geräte sind enthalten?",
+    faq2a: "Ein Abo gilt für Web, iOS und Android — synchronisiert über alle deine Geräte.",
+    faq3q: "Gibt es eine kostenlose Testphase?",
+    faq3a: "Die Kern-Wetterfunktionen sind für immer kostenlos. Premium schaltet die oben genannten Profi-Tools frei.",
     currentWeather: "Aktuelles Wetter",
     forecastLabel: "16-Tage Prognose",
     freeDays: "7 Tage",
@@ -341,6 +350,16 @@ const de: Dict = {
     pollenLink: "Pollenbelastung für diese Stadt ansehen",
   },
   pollenPage: {
+    tipsTitle: "Tipps für Allergiker",
+    tip1: "In der Stadt früh morgens lüften, auf dem Land spät abends.",
+    tip2: "Fenster zu den Stoßzeiten geschlossen halten.",
+    tip3: "Haare vor dem Schlafen ausspülen.",
+    grass: "Gräser",
+    birch: "Birke",
+    mugwort: "Beifuß",
+    ragweed: "Ambrosia",
+    alder: "Erle",
+    olive: "Olive",
     none: "Keine",
     low: "Niedrig",
     moderate: "Mittel",
@@ -387,6 +406,14 @@ const de: Dict = {
     heatDetail: "Hohe Temperaturen — ausreichend trinken und Schatten suchen.",
   },
   severePage: {
+    sevExtreme: "Extremwarnung",
+    sevWarning: "Warnung",
+    sevWatch: "Vorwarnung",
+    sevAdvisory: "Hinweis",
+    noActive: "Keine aktiven Warnungen",
+    noActiveDesc: "Aktuell liegen keine Unwetterwarnungen für diese Region vor.",
+    levelWord: "Stufe",
+    official: "Amtlich · ",
     level1: "Stufe 1 · Hinweis",
     level1d: "Wetterbedingte Beeinträchtigungen möglich.",
     level2: "Stufe 2 · Vorwarnung",
@@ -411,6 +438,8 @@ const de: Dict = {
     source: "Radar: RainViewer",
   },
   travelPage: {
+    riskElevated: "Erhöht (Niederschlag)",
+    riskLow: "Gering",
     excellent: "Ausgezeichnet",
     good: "Gut",
     fair: "Mäßig",
@@ -419,6 +448,8 @@ const de: Dict = {
     bestDaysTitle: "Beste Tage für draußen",
   },
   sunmoonPage: {
+    nextFullMoon: "Nächster Vollmond",
+    nextNewMoon: "Nächster Neumond",
     moonrise: "Mondaufgang",
     moonset: "Monduntergang",
     goldenBlue: "Goldene & Blaue Stunde",
@@ -427,6 +458,29 @@ const de: Dict = {
     goldenPM: "Goldene Stunde (spät)",
     bluePM: "Blaue Stunde (spät)",
     phases7: "Mondphasen — 7 Tage",
+  },
+  dashboard: {
+    noWarn: "Aktuell keine Unwetterwarnungen in deiner Region.",
+    moreAlerts: "weitere Warnungen",
+    rain: "Regen",
+    waterBody: "Gewässer",
+    seaSurface: "Meeresoberfläche",
+    estimated: "geschätzt",
+  },
+  ui: {
+    localTime: "Ortszeit",
+    more: "Mehr",
+    recentSearches: "Zuletzt gesucht",
+    myPlaces: "Meine Orte",
+    noPlaces: "Noch keine Orte — füge unten einen hinzu.",
+    manageLocations: "Orte verwalten",
+    cloudsSat: "Wolken (Sat)",
+  },
+  dayparts: {
+    morning: "Morgens",
+    afternoon: "Mittags",
+    evening: "Abends",
+    night: "Nachts",
   },
   seo: {
     homeTitle: "WetterGetter.de – Präzises Wetter, Regenradar & 16-Tage Prognose",
@@ -582,6 +636,12 @@ const en: Dict = {
     nearby: "Weather near {city}",
   },
   premiumPage: {
+    faq1q: "Can I cancel anytime?",
+    faq1a: "Yes — cancel with one click, no notice period. Your Premium stays active until the end of the paid period.",
+    faq2q: "Which devices are included?",
+    faq2a: "One subscription covers web, iOS and Android — synced across all your devices.",
+    faq3q: "Is there a free trial?",
+    faq3a: "The core weather features are free forever. Premium unlocks the advanced tools listed above.",
     currentWeather: "Current weather",
     forecastLabel: "16-day forecast",
     freeDays: "7 days",
@@ -620,6 +680,16 @@ const en: Dict = {
     pollenLink: "See pollen levels for this city",
   },
   pollenPage: {
+    tipsTitle: "Tips for allergy sufferers",
+    tip1: "Ventilate in the early morning in the city, late evening in the countryside.",
+    tip2: "Keep windows closed during peak hours.",
+    tip3: "Rinse hair before bed to remove pollen.",
+    grass: "Grass",
+    birch: "Birch",
+    mugwort: "Mugwort",
+    ragweed: "Ragweed",
+    alder: "Alder",
+    olive: "Olive",
     none: "None",
     low: "Low",
     moderate: "Moderate",
@@ -666,6 +736,14 @@ const en: Dict = {
     heatDetail: "High temperatures — drink enough and seek shade.",
   },
   severePage: {
+    sevExtreme: "Extreme",
+    sevWarning: "Warning",
+    sevWatch: "Watch",
+    sevAdvisory: "Advisory",
+    noActive: "No active warnings",
+    noActiveDesc: "There are currently no severe weather warnings for this region.",
+    levelWord: "level",
+    official: "Official · ",
     level1: "Level 1 · Advisory",
     level1d: "Weather-related disruption possible.",
     level2: "Level 2 · Watch",
@@ -690,6 +768,8 @@ const en: Dict = {
     source: "Radar: RainViewer",
   },
   travelPage: {
+    riskElevated: "Elevated (precipitation)",
+    riskLow: "Low",
     excellent: "Excellent",
     good: "Good",
     fair: "Fair",
@@ -698,6 +778,8 @@ const en: Dict = {
     bestDaysTitle: "Best days for the outdoors",
   },
   sunmoonPage: {
+    nextFullMoon: "Next full moon",
+    nextNewMoon: "Next new moon",
     moonrise: "Moonrise",
     moonset: "Moonset",
     goldenBlue: "Golden & blue hour",
@@ -706,6 +788,29 @@ const en: Dict = {
     goldenPM: "Golden hour (PM)",
     bluePM: "Blue hour (PM)",
     phases7: "Moon phases — 7 days",
+  },
+  dashboard: {
+    noWarn: "No active warnings in your region.",
+    moreAlerts: "more alerts",
+    rain: "Rain",
+    waterBody: "Surface",
+    seaSurface: "sea surface",
+    estimated: "est.",
+  },
+  ui: {
+    localTime: "Local time",
+    more: "More",
+    recentSearches: "Recent",
+    myPlaces: "My places",
+    noPlaces: "No saved places yet — add one below.",
+    manageLocations: "Manage locations",
+    cloudsSat: "Clouds (sat)",
+  },
+  dayparts: {
+    morning: "Morning",
+    afternoon: "Afternoon",
+    evening: "Evening",
+    night: "Night",
   },
   seo: {
     homeTitle: "WetterGetter.de – Accurate weather, rain radar & 16-day forecast",
@@ -861,6 +966,12 @@ const fr: Dict = {
     nearby: "Météo autour de {city}",
   },
   premiumPage: {
+    faq1q: "Puis-je annuler à tout moment ?",
+    faq1a: "Oui — en un clic, sans préavis. Premium reste actif jusqu'à la fin de la période payée.",
+    faq2q: "Quels appareils sont inclus ?",
+    faq2a: "Un abonnement couvre web, iOS et Android — synchronisé sur tous vos appareils.",
+    faq3q: "Y a-t-il un essai gratuit ?",
+    faq3a: "Les fonctions météo de base sont gratuites à vie. Premium débloque les outils avancés ci-dessus.",
     currentWeather: "Météo actuelle",
     forecastLabel: "Prévisions 16 jours",
     freeDays: "7 jours",
@@ -899,6 +1010,16 @@ const fr: Dict = {
     pollenLink: "Voir les pollens pour cette ville",
   },
   pollenPage: {
+    tipsTitle: "Conseils pour les allergiques",
+    tip1: "Aérez tôt le matin en ville, tard le soir à la campagne.",
+    tip2: "Gardez les fenêtres fermées aux heures de pointe.",
+    tip3: "Rincez-vous les cheveux avant le coucher.",
+    grass: "Graminées",
+    birch: "Bouleau",
+    mugwort: "Armoise",
+    ragweed: "Ambroisie",
+    alder: "Aulne",
+    olive: "Olivier",
     none: "Nulle",
     low: "Faible",
     moderate: "Modéré",
@@ -945,6 +1066,14 @@ const fr: Dict = {
     heatDetail: "Températures élevées — buvez suffisamment et restez à l'ombre.",
   },
   severePage: {
+    sevExtreme: "Extrême",
+    sevWarning: "Alerte",
+    sevWatch: "Vigilance",
+    sevAdvisory: "Avis",
+    noActive: "Aucune alerte active",
+    noActiveDesc: "Aucune alerte météo pour cette région actuellement.",
+    levelWord: "niveau",
+    official: "Officiel · ",
     level1: "Niveau 1 · Avis",
     level1d: "Perturbations possibles.",
     level2: "Niveau 2 · Vigilance",
@@ -969,6 +1098,8 @@ const fr: Dict = {
     source: "Radar : RainViewer",
   },
   travelPage: {
+    riskElevated: "Élevé (précipitations)",
+    riskLow: "Faible",
     excellent: "Excellent",
     good: "Bon",
     fair: "Moyen",
@@ -977,6 +1108,8 @@ const fr: Dict = {
     bestDaysTitle: "Meilleurs jours en plein air",
   },
   sunmoonPage: {
+    nextFullMoon: "Prochaine pleine lune",
+    nextNewMoon: "Prochaine nouvelle lune",
     moonrise: "Lever de lune",
     moonset: "Coucher de lune",
     goldenBlue: "Heure dorée & bleue",
@@ -985,6 +1118,29 @@ const fr: Dict = {
     goldenPM: "Heure dorée (soir)",
     bluePM: "Heure bleue (soir)",
     phases7: "Phases lunaires — 7 jours",
+  },
+  dashboard: {
+    noWarn: "Aucune alerte active dans votre région.",
+    moreAlerts: "autres alertes",
+    rain: "Pluie",
+    waterBody: "Surface",
+    seaSurface: "surface mer",
+    estimated: "est.",
+  },
+  ui: {
+    localTime: "Heure locale",
+    more: "Plus",
+    recentSearches: "Récent",
+    myPlaces: "Mes lieux",
+    noPlaces: "Aucun lieu enregistré — ajoutez-en un ci-dessous.",
+    manageLocations: "Gérer les lieux",
+    cloudsSat: "Nuages (sat)",
+  },
+  dayparts: {
+    morning: "Matin",
+    afternoon: "Après-midi",
+    evening: "Soir",
+    night: "Nuit",
   },
   seo: {
     homeTitle: "WetterGetter.de – Météo précise, radar de pluie & prévisions 16 jours",

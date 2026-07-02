@@ -34,18 +34,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     : v === false ? <X className="mx-auto h-4 w-4 text-ink-faint" />
     : <span className="text-xs font-medium text-ink">{v}</span>;
 
-  const faq = locale === "de" ? [
-    { q: "Kann ich jederzeit kündigen?", a: "Ja — mit einem Klick, ohne Kündigungsfrist. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv." },
-    { q: "Welche Geräte sind enthalten?", a: "Ein Abo gilt für Web, iOS und Android — synchronisiert über alle deine Geräte." },
-    { q: "Gibt es eine kostenlose Testphase?", a: "Die Kern-Wetterfunktionen sind für immer kostenlos. Premium schaltet die oben genannten Profi-Tools frei." },
-  ] : locale === "fr" ? [
-    { q: "Puis-je annuler à tout moment ?", a: "Oui — en un clic, sans préavis. Premium reste actif jusqu'à la fin de la période payée." },
-    { q: "Quels appareils sont inclus ?", a: "Un abonnement couvre web, iOS et Android — synchronisé sur tous vos appareils." },
-    { q: "Y a-t-il un essai gratuit ?", a: "Les fonctions météo de base sont gratuites à vie. Premium débloque les outils avancés ci-dessus." },
-  ] : [
-    { q: "Can I cancel anytime?", a: "Yes — cancel with one click, no notice period. Your Premium stays active until the end of the paid period." },
-    { q: "Which devices are included?", a: "One subscription covers web, iOS and Android — synced across all your devices." },
-    { q: "Is there a free trial?", a: "The core weather features are free forever. Premium unlocks the advanced tools listed above." },
+  const faq = [
+    { q: dict.premiumPage.faq1q, a: dict.premiumPage.faq1a },
+    { q: dict.premiumPage.faq2q, a: dict.premiumPage.faq2a },
+    { q: dict.premiumPage.faq3q, a: dict.premiumPage.faq3a },
   ];
 
   return (

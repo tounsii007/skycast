@@ -1,25 +1,31 @@
-# SkyCast — container orchestration (4 tiers, defence-in-depth).
+# SkyCast — container orchestration (defence-in-depth, host-based routing).
 #
 #   proxy (nginx)              ── the ONLY publicly-published service (FRONTEND_PORT, HTTPS)
-#     ├─ edge ─→ frontend      ── serves the pages/UI (SSR); NOT published; no DB
-#     └─ edge ─→ backend       ── serves /api/* ; NOT published
-#                  └─ internal ─→ postgres   (the ONLY tier that talks to the DB)
+#     ├─ edge ─→ frontend      ── Weathervio pages/UI (SSR); NOT published; no DB
+#     ├─ edge ─→ backend       ── Weathervio /api/* (Next routes); NOT published
+#     │            └─ internal ─→ postgres
+#     ├─ edge ─→ wetter-getter ── WetterGetter.de (SSR, own vhost); NOT published
+#     │            └─ internal ─→ postgres
+#     └─ edge ─→ api           ── shared Spring-Boot weather backend (/api/v1, PRIMARY
+#                                 source for BOTH frontends); stateless, no DB
 #   postgres                   ── internal network only; host port bound to 127.0.0.1
 #
-# Frontend and backend run as SEPARATE containers from the same image: the proxy
-# sends /api/* to `backend` (which alone reaches Postgres on the private `internal`
-# network) and everything else to `frontend`. The proxy terminates TLS (HTTPS).
-# Inter-container traffic rides private docker bridge networks (not externally
-# routable); only the proxy is reachable from outside; Postgres is published solely
-# to loopback (the host) for the loader.
+# The proxy terminates TLS and routes by Host header: the WetterGetter vhost goes
+# to `wetter-getter`, everything else to Weathervio (`/api/v1/*` → `api`,
+# `/api/*` → `backend`, rest → `frontend`). Both SSR apps share ONE Postgres
+# (worldwide place store) over the private `internal` network; the Spring backend
+# is a pure upstream aggregator (Open-Meteo/MET Norway) with no DB. Only the
+# proxy is reachable from outside; Postgres is published solely to loopback (the
+# host) for the loader.
 #
 # Quick start:
 #   cp .env.example .env
 #   bash deploy/gen-cert.sh                       # self-signed cert for local HTTPS
 #   docker compose up -d --build
 #   (cd web && POSTGRES_PORT=${POSTGRES_PORT:-5432} npm run db:load)
-#   open https://localhost:${FRONTEND_PORT:-8080}
-#   docker compose up -d --scale backend=2 --scale frontend=2   # scale either tier
+#   open https://localhost:${FRONTEND_PORT:-8080}            # Weathervio
+#   open https://wettergetter.localhost:${FRONTEND_PORT:-8080}  # WetterGetter
+#   docker compose up -d --scale backend=2 --scale frontend=2   # scale any tier
 services:
   postgres:
     image: postgres:17-alpine
@@ -42,11 +48,30 @@ services:
     networks: [internal]
     restart: unless-stopped
 
-  # BACKEND — serves /api/* and is the ONLY tier that talks to Postgres directly.
+  # API — shared Spring-Boot weather backend (/api/v1): the PRIMARY weather source
+  # for BOTH frontends. Stateless aggregator over Open-Meteo / MET Norway /
+  # RainViewer — no Postgres, so edge network only. The browser reaches it through
+  # the proxy (/api/v1/*); the SSR apps call it directly via http://api:8080.
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    image: skycast-api:latest
+    environment:
+      SERVER_PORT: "8080"
+    networks: [edge]
+    restart: unless-stopped
+
+  # BACKEND — Weathervio's /api/* tier; talks to Postgres directly (as does
+  # wetter-getter — both ride the private `internal` network).
   backend:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        # PUBLIC backend URL baked into the browser bundle (empty = backend off).
+        # Prod example: NEXT_PUBLIC_WEATHERVIO_API=https://weathervio.example/api/v1
+        NEXT_PUBLIC_WEATHERVIO_API: ${NEXT_PUBLIC_WEATHERVIO_API:-}
     image: skycast-app:latest
     environment:
       NODE_ENV: production
@@ -83,6 +108,34 @@ services:
     networks: [edge]
     restart: unless-stopped
 
+  # WETTER-GETTER — the second SSR frontend (WetterGetter.de), own vhost at the
+  # proxy. Reads the SAME Postgres place store (search + SEO city routes) over the
+  # private network and uses the shared Spring backend as its PRIMARY weather
+  # source (BACKEND_URL is server-side only, so the docker DNS name suffices).
+  wetter-getter:
+    build:
+      context: ./wetter-getter-frontend
+      dockerfile: Dockerfile
+    image: wetter-getter:latest
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      BACKEND_URL: http://api:8080/api/v1
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-skycast}
+      POSTGRES_USER: ${POSTGRES_USER:-skycast}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
+      POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-6}
+      NEXT_PUBLIC_SITE_URL: ${WETTERGETTER_SITE_URL:-https://wettergetter.de}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      api:
+        condition: service_started
+    networks: [edge, internal]
+    restart: unless-stopped
+
   proxy:
     image: nginx:1.27-alpine
     # HTTPS only — the published host port maps to nginx's TLS port (443). Plain
@@ -96,14 +149,18 @@ services:
     depends_on:
       - frontend
       - backend
+      - api
+      - wetter-getter
     networks: [edge]
     restart: unless-stopped
 
 networks:
-  # Public-facing tier: proxy <-> frontend/backend. (The proxy is the only published service.)
+  # Public-facing tier: proxy <-> frontend/backend/api/wetter-getter.
+  # (The proxy is the only published service.)
   edge:
     driver: bridge
-  # Private tier: backend <-> postgres. Not reachable from the frontend, proxy or outside.
+  # Private tier: {backend, wetter-getter} <-> postgres. Not reachable from the
+  # Weathervio frontend, the api aggregator, the proxy or outside.
   internal:
     driver: bridge
 

@@ -17,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDict(locale as Locale);
-  const title = locale === "de" ? "Orte verwalten" : locale === "fr" ? "Gérer les lieux" : "Manage locations";
+  const title = dict.ui.manageLocations;
   return (
     <div>
       <div className="mx-auto max-w-2xl">

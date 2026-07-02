@@ -1,4 +1,6 @@
 "use client";
+import { getDict } from "@/i18n/dictionaries";
+import { isLocale } from "@/i18n/config";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Play, Pause } from "lucide-react";
 import "leaflet/dist/leaflet.css";
@@ -179,7 +181,7 @@ export function LeafletMap({
   const nowIdx = activeFrames.findIndex((f) => f.time * 1000 > Date.now());
   const label = ft
     ? (idx >= (nowIdx === -1 ? activeFrames.length : nowIdx) && nowIdx !== -1
-        ? (locale === "de" ? "Jetzt" : locale === "fr" ? "Maint." : "Now")
+        ? getDict(isLocale(locale ?? "") ? (locale as Parameters<typeof getDict>[0]) : "de").common.now
         : ft.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false }))
     : "";
 
@@ -208,8 +210,8 @@ export function LeafletMap({
       {radar && (
         <div className="absolute left-3 top-12 z-[500] mt-1 flex gap-1 rounded-xl border border-white/15 bg-base-900/70 p-1 backdrop-blur-md">
           {([
-            ["radar", locale === "de" ? "Regen" : locale === "fr" ? "Pluie" : "Rain"],
-            ["sat", locale === "de" ? "Wolken (Sat)" : locale === "fr" ? "Nuages (sat)" : "Clouds (sat)"],
+            ["radar", getDict(isLocale(locale ?? "") ? (locale as Parameters<typeof getDict>[0]) : "de").dashboard.rain],
+            ["sat", getDict(isLocale(locale ?? "") ? (locale as Parameters<typeof getDict>[0]) : "de").ui.cloudsSat],
           ] as const).map(([k, lbl]) => (
             <button
               key={k}

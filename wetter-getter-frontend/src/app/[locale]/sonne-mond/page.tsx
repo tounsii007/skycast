@@ -85,11 +85,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </Card>
 
         <Card className="card-pad" hover={false}>
-          <CardTitle>{locale === "de" ? "Nächster Vollmond" : locale === "fr" ? "Prochaine pleine lune" : "Next full moon"}</CardTitle>
+          <CardTitle>{dict.sunmoonPage.nextFullMoon}</CardTitle>
           <div className="mt-2 flex items-center gap-3"><span className="text-3xl">🌕</span><span className="text-lg font-semibold text-ink">{dfmt(full)}</span></div>
         </Card>
         <Card className="card-pad" hover={false}>
-          <CardTitle>{locale === "de" ? "Nächster Neumond" : locale === "fr" ? "Prochaine nouvelle lune" : "Next new moon"}</CardTitle>
+          <CardTitle>{dict.sunmoonPage.nextNewMoon}</CardTitle>
           <div className="mt-2 flex items-center gap-3"><span className="text-3xl">🌑</span><span className="text-lg font-semibold text-ink">{dfmt(nw)}</span></div>
         </Card>
 

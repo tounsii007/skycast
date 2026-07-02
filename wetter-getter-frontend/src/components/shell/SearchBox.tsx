@@ -1,4 +1,5 @@
 "use client";
+import { getDict } from "@/i18n/dictionaries";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Loader2 } from "lucide-react";
@@ -115,7 +116,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
         <div className="glass absolute z-50 mt-2 w-full overflow-hidden rounded-2xl border border-white/10 p-1.5 shadow-glass animate-fade-up">
           {showRecents && (
             <div className="px-3 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-faint">
-              {locale === "de" ? "Zuletzt gesucht" : locale === "fr" ? "Récent" : "Recent"}
+              {getDict(locale).ui.recentSearches}
             </div>
           )}
           {items.map((r, i) => (
