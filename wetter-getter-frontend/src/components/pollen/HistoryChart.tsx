@@ -8,7 +8,7 @@ function bandColor(v12: number) {
   return "#b91c1c";
 }
 
-export function HistoryChart({ values, labels, locale }: { values: number[]; labels: string[]; locale: string }) {
+export function HistoryChart({ values, labels, locale, ariaLabel }: { values: number[]; labels: string[]; locale: string; ariaLabel?: string }) {
   const v12 = values.map((v) => +(v * 12 / 5).toFixed(1));
   const x = (i: number) => PAD_X + (i * (W - 2 * PAD_X)) / Math.max(1, v12.length - 1);
   const y = (v: number) => PAD_TOP + (1 - v / 12) * (H - PAD_TOP - PAD_BOT);
@@ -16,7 +16,7 @@ export function HistoryChart({ values, labels, locale }: { values: number[]; lab
   const area = `${PAD_X},${y(0)} ${pts} ${x(v12.length - 1).toFixed(1)},${y(0)}`;
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={ariaLabel}>
       <defs>
         <linearGradient id="pollen-area" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#ef4444" stopOpacity="0.3" />

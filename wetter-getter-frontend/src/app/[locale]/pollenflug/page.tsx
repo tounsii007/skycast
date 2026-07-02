@@ -151,12 +151,14 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <Card className="card-pad" hover={false}>
             <CardTitle>{p.currentIndex}<span title={p.disclaimer} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
             <div className="mt-3 flex flex-col items-center gap-5 sm:flex-row sm:items-center">
+              <div role="img" aria-label={`${p.currentIndex}: ${overall.toLocaleString(locale)} ${p.ofTwelve} — ${overallBand.t}`}>
               <Ring value={overall} max={12} color={overallBand.c} size={176} stroke={15} glow>
                 <div className="text-center">
                   <div className="text-5xl font-bold tabular-nums tracking-tight text-ink">{overall.toLocaleString(locale)}</div>
                   <div className="mt-1 text-[13px] text-ink-muted">{p.ofTwelve}</div>
                 </div>
               </Ring>
+              </div>
               <div className="min-w-0 flex-1 text-center sm:text-left">
                 <div className="text-[26px] font-bold leading-tight" style={{ color: overallBand.c }}>{overallBand.t}<span title={advice} className="ml-2 inline-flex align-middle"><Info className="h-4 w-4 cursor-help text-ink-muted/60" /></span></div>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{advice}</p>
@@ -274,7 +276,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           {/* 7-day pollen history */}
           <Card className="card-pad lg:col-span-2" hover={false}>
             <CardTitle className="mb-2">{p.history7}</CardTitle>
-            <HistoryChart values={history} labels={histLabels} locale={locale} />
+            <HistoryChart values={history} labels={histLabels} locale={locale} ariaLabel={p.history7} />
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
               {legend.map((l) => (
                 <span key={l.c} className="flex items-center gap-1.5 text-[11px] text-ink-muted">
@@ -293,7 +295,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           {/* Pollen season calendar */}
           <Card className="card-pad" hover={false}>
             <CardTitle className="mb-2">{p.calendar}</CardTitle>
-            <SeasonRing locale={locale} centerTop={p.mainSeason} centerBottom={`${fmtMonthLong(2)} – ${fmtMonthLong(6)}`} />
+            <SeasonRing locale={locale} centerTop={p.mainSeason} centerBottom={`${fmtMonthLong(2)} – ${fmtMonthLong(6)}`} ariaLabel={`${p.calendar}: ${p.mainSeason} ${fmtMonthLong(2)} – ${fmtMonthLong(6)}`} />
             <div className="mt-3 flex items-start gap-3 rounded-xl border border-sun/15 bg-sun/[0.06] p-3.5">
               <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-sun/30 bg-sun/15 text-sun">
                 <Info className="h-4 w-4" />

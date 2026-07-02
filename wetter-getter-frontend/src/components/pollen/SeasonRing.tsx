@@ -22,14 +22,14 @@ function arcPath(cx: number, cy: number, r: number, a0: number, a1: number) {
 }
 
 // 12-segment season donut with localized month labels; current month gets a halo.
-export function SeasonRing({ locale, centerTop, centerBottom }: { locale: Locale; centerTop: string; centerBottom: string }) {
+export function SeasonRing({ locale, centerTop, centerBottom, ariaLabel }: { locale: Locale; centerTop: string; centerBottom: string; ariaLabel?: string }) {
   const C = 110, R = 78, LABEL_R = 99;
   const month = new Date().getMonth();
   const fmtMonth = (m: number) =>
     new Date(Date.UTC(2026, m, 15)).toLocaleDateString(locale, { month: "short" }).replace(/\.$/, "");
 
   return (
-    <svg viewBox="0 0 220 220" className="mx-auto w-full max-w-[240px]">
+    <svg viewBox="0 0 220 220" className="mx-auto w-full max-w-[240px]" role="img" aria-label={ariaLabel ?? `${centerTop} ${centerBottom}`}>
       {month != null && (
         <path d={arcPath(C, C, R, month * 30 + 1, (month + 1) * 30 - 1)} stroke="#ffffff2e" strokeWidth={19} fill="none" strokeLinecap="round" />
       )}
