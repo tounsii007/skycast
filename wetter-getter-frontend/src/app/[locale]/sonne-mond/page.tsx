@@ -38,7 +38,6 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const moonFmt = (d: Date | null) =>
     d ? new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz }).format(d) : "—";
   const dfmt = (d: Date) => d.toLocaleDateString(locale, { day: "2-digit", month: "long", year: "numeric" });
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   // Golden hour (≈1h after sunrise / before sunset) and blue hour (≈30min around twilight).
   const sr = day.sunrise, ss = day.sunset;
   const moonWeek = Array.from({ length: 7 }, (_, i) => {
@@ -76,11 +75,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/[0.06] pt-3">
             <div className="flex items-center gap-2">
               <ArrowUp className="h-4 w-4 text-cyan" />
-              <div><div className="text-xs text-ink-muted">{t("Mondaufgang", "Moonrise", "Lever de lune")}</div><div className="font-semibold tabular-nums text-ink">{moonFmt(mt.rise)}</div></div>
+              <div><div className="text-xs text-ink-muted">{dict.sunmoonPage.moonrise}</div><div className="font-semibold tabular-nums text-ink">{moonFmt(mt.rise)}</div></div>
             </div>
             <div className="flex items-center gap-2">
               <ArrowDown className="h-4 w-4 text-slate-400" />
-              <div><div className="text-xs text-ink-muted">{t("Monduntergang", "Moonset", "Coucher de lune")}</div><div className="font-semibold tabular-nums text-ink">{moonFmt(mt.set)}</div></div>
+              <div><div className="text-xs text-ink-muted">{dict.sunmoonPage.moonset}</div><div className="font-semibold tabular-nums text-ink">{moonFmt(mt.set)}</div></div>
             </div>
           </div>
         </Card>
@@ -96,13 +95,13 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
         {/* Golden & blue hour — photographer's light windows */}
         <Card className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle right={<Camera className="h-5 w-5 text-warm" />}>{t("Goldene & Blaue Stunde", "Golden & blue hour", "Heure dorée & bleue")}</CardTitle>
+          <CardTitle right={<Camera className="h-5 w-5 text-warm" />}>{dict.sunmoonPage.goldenBlue}</CardTitle>
           <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {[
-              { label: t("Blaue Stunde (früh)", "Blue hour (AM)", "Heure bleue (matin)"), val: `${offsetTime(sr, -30)}–${fmtTimeShort(sr)}`, icon: <Sparkles className="h-4 w-4 text-primary" />, c: "#2563eb" },
-              { label: t("Goldene Stunde (früh)", "Golden hour (AM)", "Heure dorée (matin)"), val: `${fmtTimeShort(sr)}–${offsetTime(sr, 60)}`, icon: <Sparkles className="h-4 w-4 text-sun" />, c: "#facc15" },
-              { label: t("Goldene Stunde (spät)", "Golden hour (PM)", "Heure dorée (soir)"), val: `${offsetTime(ss, -60)}–${fmtTimeShort(ss)}`, icon: <Sparkles className="h-4 w-4 text-warm" />, c: "#f97316" },
-              { label: t("Blaue Stunde (spät)", "Blue hour (PM)", "Heure bleue (soir)"), val: `${fmtTimeShort(ss)}–${offsetTime(ss, 30)}`, icon: <Sparkles className="h-4 w-4 text-primary" />, c: "#2563eb" },
+              { label: dict.sunmoonPage.blueAM, val: `${offsetTime(sr, -30)}–${fmtTimeShort(sr)}`, icon: <Sparkles className="h-4 w-4 text-primary" />, c: "#2563eb" },
+              { label: dict.sunmoonPage.goldenAM, val: `${fmtTimeShort(sr)}–${offsetTime(sr, 60)}`, icon: <Sparkles className="h-4 w-4 text-sun" />, c: "#facc15" },
+              { label: dict.sunmoonPage.goldenPM, val: `${offsetTime(ss, -60)}–${fmtTimeShort(ss)}`, icon: <Sparkles className="h-4 w-4 text-warm" />, c: "#f97316" },
+              { label: dict.sunmoonPage.bluePM, val: `${fmtTimeShort(ss)}–${offsetTime(ss, 30)}`, icon: <Sparkles className="h-4 w-4 text-primary" />, c: "#2563eb" },
             ].map((g) => (
               <div key={g.label} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
                 <div className="flex items-center gap-1.5 text-[11px] text-ink-muted">{g.icon} {g.label}</div>
@@ -115,11 +114,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
         {/* 7-day moon phases */}
         <Card className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle>{t("Mondphasen — 7 Tage", "Moon phases — 7 days", "Phases lunaires — 7 jours")}</CardTitle>
+          <CardTitle>{dict.sunmoonPage.phases7}</CardTitle>
           <div className="mt-3 flex justify-between gap-2 overflow-x-auto no-scrollbar">
             {moonWeek.map(({ d, m: mm }, i) => (
               <div key={i} className="flex min-w-[64px] flex-col items-center gap-1 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-2.5">
-                <span className="text-[11px] text-ink-muted">{i === 0 ? t("Heute", "Today", "Auj.") : d.toLocaleDateString(locale, { weekday: "short" })}</span>
+                <span className="text-[11px] text-ink-muted">{i === 0 ? dict.common.today : d.toLocaleDateString(locale, { weekday: "short" })}</span>
                 <MoonVisual phase={mm.phase} craters={false} className="h-8 w-8" />
                 <span className="text-[11px] font-medium text-ink">{mm.illumination}%</span>
               </div>

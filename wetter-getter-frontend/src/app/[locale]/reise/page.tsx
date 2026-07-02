@@ -48,14 +48,12 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   ];
 
   const rating = (s: number) => {
-    const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
-    if (s >= 8) return { t: t("Ausgezeichnet", "Excellent", "Excellent"), c: "#22c55e" };
-    if (s >= 6) return { t: t("Gut", "Good", "Bon"), c: "#38bdf8" };
-    if (s >= 4) return { t: t("Mäßig", "Fair", "Moyen"), c: "#facc15" };
-    return { t: t("Ungünstig", "Poor", "Défavorable"), c: "#ef4444" };
+    if (s >= 8) return { t: dict.travelPage.excellent, c: "#22c55e" };
+    if (s >= 6) return { t: dict.travelPage.good, c: "#38bdf8" };
+    if (s >= 4) return { t: dict.travelPage.fair, c: "#facc15" };
+    return { t: dict.travelPage.poor, c: "#ef4444" };
   };
   const riskLabel = wet ? (locale === "de" ? "Erhöht (Niederschlag)" : locale === "fr" ? "Élevé (précipitations)" : "Elevated (precipitation)") : (locale === "de" ? "Gering" : locale === "fr" ? "Faible" : "Low");
-  const tt = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
 
   // 7-day outdoor-suitability outlook from the daily forecast.
   const outdoorDays = f.daily.slice(0, 7).map((d, i) => {
@@ -64,7 +62,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     const cc = 1 - Math.min(1, d.windSpeedMax / 55);
     const s = Math.max(1, Math.min(10, Math.round((tf * 0.4 + dd * 0.4 + cc * 0.2) * 10)));
     const dt = new Date(d.date + "T12:00:00");
-    return { d, s, i, label: i === 0 ? tt("Heute", "Today", "Auj.") : dt.toLocaleDateString(locale, { weekday: "short" }) };
+    return { d, s, i, label: i === 0 ? dict.common.today : dt.toLocaleDateString(locale, { weekday: "short" }) };
   });
   const bestDay = outdoorDays.reduce((a, b) => (b.s > a.s ? b : a), outdoorDays[0]);
 
@@ -103,8 +101,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       {/* 7-day outdoor outlook */}
       <Card className="card-pad mt-4" hover={false}>
         <CardTitle right={
-          <span className="text-xs text-ink-muted">{tt("Bester Tag", "Best day", "Meilleur jour")}: <b className="text-good">{bestDay.label}</b></span>
-        }>{tt("Beste Tage für draußen", "Best days for the outdoors", "Meilleurs jours en plein air")}</CardTitle>
+          <span className="text-xs text-ink-muted">{dict.travelPage.bestDay}: <b className="text-good">{bestDay.label}</b></span>
+        }>{dict.travelPage.bestDaysTitle}</CardTitle>
         <div className="mt-3 flex justify-between gap-2 overflow-x-auto no-scrollbar">
           {outdoorDays.map((o) => {
             const r = rating(o.s);

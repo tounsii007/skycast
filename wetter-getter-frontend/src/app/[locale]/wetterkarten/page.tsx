@@ -15,7 +15,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { dict, locale, city } = await resolvePage(params, searchParams);
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader title={`${dict.nav.maps} · ${city.name}`} subtitle={dict.pages.mapsSub} />
@@ -23,8 +22,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <LeafletMap lat={city.lat} lon={city.lon} name={city.name} zoom={6} radar cities interactive controls className="h-[62vh] min-h-[420px] w-full" locale={locale} />
       </div>
       <div className="mt-2.5 flex flex-wrap items-center gap-3 px-1 text-xs text-ink-muted">
-        <span>{t("Live-Niederschlagsradar auf realer Karte — Städte in der Nähe eingeblendet.", "Live precipitation radar on a real map — nearby cities shown.", "Radar de précipitations en direct sur une vraie carte — villes proches affichées.")}</span>
-        <span className="ml-auto">{t("Radar: RainViewer", "Radar: RainViewer", "Radar : RainViewer")}</span>
+        <span>{dict.mapsPage.liveHint}</span>
+        <span className="ml-auto">{dict.mapsPage.source}</span>
       </div>
     </div>
   );

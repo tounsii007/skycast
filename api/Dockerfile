@@ -1,0 +1,31 @@
+# WEATHERVIO Spring-Boot-Backend (api/) — Multi-Stage-Build auf ein schlankes
+# Alpine-JRE-Laufzeitimage. Build-Kontext ist api/ (siehe docker-compose.yml).
+# Das Backend ist ein zustandsloser Wetter-Aggregator: KEIN Postgres-Zugriff,
+# nur ausgehende Calls zu Open-Meteo / MET Norway / RainViewer.
+# syntax=docker/dockerfile:1
+
+# --- build: Maven + JDK 26 (pom: java.version=26, compiler release 23) -------
+FROM maven:3.9-eclipse-temurin-26 AS build
+WORKDIR /build
+# Dependencies zuerst — bleibt gecacht, solange sich nur src/ ändert.
+COPY pom.xml ./
+RUN mvn -q -B dependency:go-offline
+COPY src ./src
+# Tests laufen in der Entwicklungs-/CI-Schleife (mvn test); das Image-Packaging
+# bleibt schnell und deterministisch.
+RUN mvn -q -B package -DskipTests && \
+    cp target/*.jar /build/app.jar
+
+# --- runner: minimales JRE, non-root -----------------------------------------
+FROM eclipse-temurin:26-jre-alpine AS runner
+WORKDIR /app
+RUN addgroup -S app && adduser -S app -G app
+COPY --from=build --chown=app:app /build/app.jar ./app.jar
+USER app
+EXPOSE 8080
+# Heap an das Container-Limit koppeln statt an den Host-RAM (Standard wären 25 %).
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0"
+# Actuator health ist exponiert (application.yml: include health, info).
+HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=5 \
+  CMD wget -qO- http://127.0.0.1:8080/actuator/health | grep -q '"UP"' || exit 1
+ENTRYPOINT ["java", "-jar", "app.jar"]

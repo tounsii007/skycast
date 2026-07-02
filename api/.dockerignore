@@ -1,0 +1,3 @@
+# Build-Kontext klein halten — Maven baut im Container frisch aus src/ + pom.xml.
+target
+*.log

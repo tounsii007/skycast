@@ -1,0 +1,7 @@
+# Build-Kontext klein halten — nichts davon gehört ins Image.
+node_modules
+.next
+*.log
+.env*
+tsconfig.tsbuildinfo
+scripts/.europe-state.json
