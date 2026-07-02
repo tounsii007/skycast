@@ -19,7 +19,7 @@ export function HistoryChart({ values, labels, locale }: { values: number[]; lab
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
       <defs>
         <linearGradient id="pollen-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ef4444" stopOpacity="0.22" />
+          <stop offset="0%" stopColor="#ef4444" stopOpacity="0.3" />
           <stop offset="100%" stopColor="#ef4444" stopOpacity="0" />
         </linearGradient>
       </defs>
@@ -30,7 +30,7 @@ export function HistoryChart({ values, labels, locale }: { values: number[]; lab
         </g>
       ))}
       <polygon points={area} fill="url(#pollen-area)" />
-      <polyline points={pts} fill="none" stroke="#ef4444" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={pts} fill="none" stroke="#ef4444" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
       {v12.map((v, i) => {
         const last = i === v12.length - 1;
         return (
