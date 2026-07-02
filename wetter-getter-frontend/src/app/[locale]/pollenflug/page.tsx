@@ -180,7 +180,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 return (
                   <div key={a.key} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5">
                     <div className="flex items-center gap-2">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-base">{a.icon}</span>
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-good/15 bg-good/10 text-base">{a.icon}</span>
                       <div className="min-w-0">
                         <div className="text-[13px] font-semibold leading-tight text-ink">{a.label}</div>
                         <div className="text-xs font-semibold" style={{ color: b.c }}>{b.t}</div>
