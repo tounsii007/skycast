@@ -102,6 +102,8 @@ export function buildCityMetadata(
     ? `Vær ${city.name} i dag – 16-dagersvarsel | ${brand}`
     : locale === "fi"
     ? `Sää ${city.name} tänään – 16 päivän ennuste | ${brand}`
+    : locale === "pl"
+    ? `Pogoda ${city.name} dzisiaj – prognoza 16-dniowa | ${brand}`
     : `Wetter ${city.name} heute – 16 Tage Wettervorhersage | ${brand}`;
   const description = locale === "en" || locale === "en-us"
     ? `Current weather in ${city.name} with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on ${brand}.`
@@ -125,6 +127,8 @@ export function buildCityMetadata(
     ? `Aktuelt vær i ${city.name}: temperatur, regnradar, luftkvalitet, UV-indeks, vind og 16-dagersvarsel. Presise værdata på ${brand}.`
     : locale === "fi"
     ? `Ajantasainen sää: ${city.name} — lämpötila, sadetutka, ilmanlaatu, UV-indeksi, tuuli ja 16 päivän ennuste. Tarkat säätiedot: ${brand}.`
+    : locale === "pl"
+    ? `Aktualna pogoda: ${city.name} — temperatura, radar opadów, jakość powietrza, indeks UV, wiatr i prognoza 16-dniowa. Dokładne dane pogodowe na ${brand}.`
     : `Aktuelles Wetter in ${city.name} mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 16-Tage-Prognose. Präzise Wetterdaten auf ${brand}.`;
 
   // hreflang alternates (incl. x-default): same city path with each locale's weather-word.

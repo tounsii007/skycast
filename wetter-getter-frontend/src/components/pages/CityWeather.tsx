@@ -21,7 +21,7 @@ import { SECTIONS } from "@/components/shell/nav";
 
 // H1 phrasing per the brief: "Wetter Berlin heute" / "Weather in Berlin today".
 export function cityH1(city: string, locale: Locale): string {
-  return locale === "de" ? `Wetter ${city} heute` : locale === "fr" ? `Météo à ${city} aujourd’hui` : locale === "es" ? `El tiempo en ${city} hoy` : locale === "it" ? `Meteo ${city} oggi` : locale === "nl" ? `Weer in ${city} vandaag` : locale === "tr" ? `${city} hava durumu bugün` : locale === "ru" ? `Погода в городе ${city} сегодня` : locale === "el" ? `Ο καιρός στην πόλη ${city} σήμερα` : locale === "sv" ? `Vädret i ${city} idag` : locale === "nb" ? `Været i ${city} i dag` : locale === "fi" ? `Sää ${city} tänään` : `Weather in ${city} today`;
+  return locale === "de" ? `Wetter ${city} heute` : locale === "fr" ? `Météo à ${city} aujourd’hui` : locale === "es" ? `El tiempo en ${city} hoy` : locale === "it" ? `Meteo ${city} oggi` : locale === "nl" ? `Weer in ${city} vandaag` : locale === "tr" ? `${city} hava durumu bugün` : locale === "ru" ? `Погода в городе ${city} сегодня` : locale === "el" ? `Ο καιρός στην πόλη ${city} σήμερα` : locale === "sv" ? `Vädret i ${city} idag` : locale === "nb" ? `Været i ${city} i dag` : locale === "fi" ? `Sää ${city} tänään` : locale === "pl" ? `Pogoda ${city} dzisiaj` : `Weather in ${city} today`;
 }
 
 export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin: number, cond: string): { q: string; a: string }[] {
