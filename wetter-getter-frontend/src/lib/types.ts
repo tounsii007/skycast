@@ -105,6 +105,8 @@ export interface GeoPlace {
   timezone: string;
   population: number | null;
   featureCode: string;
+  /** City this district/village belongs to (nearest prominent place), e.g. Wieseck → Gießen. */
+  parent?: string | null;
 }
 
 export interface CityRef {
@@ -117,4 +119,6 @@ export interface CityRef {
   lon: number;
   image: string;
   population?: number;
+  /** City this district/village belongs to — shown as "Name · Parent". */
+  parent?: string | null;
 }

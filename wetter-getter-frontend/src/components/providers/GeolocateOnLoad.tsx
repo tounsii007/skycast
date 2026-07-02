@@ -25,6 +25,7 @@ export function GeolocateOnLoad({ locale }: { locale: string }) {
       if (stored && typeof stored.lat === "number" && typeof stored.lon === "number") {
         setLocation(stored);
         const qs = new URLSearchParams({ lat: String(stored.lat), lon: String(stored.lon), name: stored.name || "", cc: stored.cc || "" });
+        if (stored.parent) qs.set("parent", stored.parent);
         router.replace(`/${locale}?${qs.toString()}`, { scroll: false });
         return;
       }
@@ -46,7 +47,7 @@ export function GeolocateOnLoad({ locale }: { locale: string }) {
         done();
         const p = await reverseGeocodeCoords(pos.coords.latitude, pos.coords.longitude);
         if (!p || cancelled) return;
-        setLocation({ name: p.name, lat: p.lat, lon: p.lon, cc: p.countryCode, slug: p.slug, countrySlug: p.countrySlug });
+        setLocation({ name: p.name, lat: p.lat, lon: p.lon, cc: p.countryCode, slug: p.slug, countrySlug: p.countrySlug, parent: p.parent ?? null });
         // Re-render the dashboard for the detected city (SSR hero/cards follow the params).
         router.replace(placeToDashboardUrl(locale, p), { scroll: false });
       } catch { if (!cancelled) done(); /* denied / unavailable → stay on the default city */ }

@@ -21,7 +21,7 @@ export function LocateButton({ locale, title }: { locale: string; title: string 
       const pos = await getPosition();
       const p = await reverseGeocodeCoords(pos.coords.latitude, pos.coords.longitude);
       if (!p) { setErr(true); return; }
-      setLocation({ name: p.name, lat: p.lat, lon: p.lon, cc: p.countryCode, slug: p.slug, countrySlug: p.countrySlug });
+      setLocation({ name: p.name, lat: p.lat, lon: p.lon, cc: p.countryCode, slug: p.slug, countrySlug: p.countrySlug, parent: p.parent ?? null });
       try { sessionStorage.setItem("wg-geo-done", "1"); } catch { /* ignore */ }
       router.push(placeToDashboardUrl(locale, p));
     } catch {

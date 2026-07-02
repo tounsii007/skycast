@@ -4,7 +4,7 @@ import { CITY_IMAGES, imgUrl, imageForPlace } from "./city-images";
 import { wikiCityImage, commonsImage } from "./wiki";
 import { curatedImage, countryPoolImage, SKIP_LIVE_WIKI } from "./curated-images";
 import { WIKI_CACHE } from "./wiki-cache";
-import { resolvePlaceBySlug } from "./db";
+import { resolvePlaceBySlug, parentCityName } from "./db";
 import { slugify } from "./utils";
 import { LOCALES, LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
@@ -37,6 +37,8 @@ export async function resolveCity(
       slug: citySlug, name: place.name, country: place.country, countryCode: place.countryCode,
       countrySlug, lat: place.latitude, lon: place.longitude, population: place.population ?? undefined,
       image: await bestImage(citySlug, place.name, place.countryCode),
+      // District/village → which city it belongs to (shown as "Name · Parent" in the hero).
+      parent: await parentCityName(place.latitude, place.longitude, place.population ?? 0, place.featureCode, place.countryCode, place.id),
     };
   }
 

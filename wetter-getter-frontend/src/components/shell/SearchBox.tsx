@@ -10,6 +10,7 @@ import { ROUTE } from "@/i18n/config";
 interface Result {
   id: number; name: string; country: string; countryCode: string;
   flag: string; lat: number; lon: number; slug: string; population: number | null;
+  parent?: string | null; // city this district/village belongs to
 }
 
 export function SearchBox({ locale, placeholder, compact = false }: { locale: Locale; placeholder: string; compact?: boolean }) {
@@ -130,7 +131,9 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
               <Flag code={r.countryCode} className="text-lg" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium text-ink">{r.name}</span>
-                <span className="block truncate text-xs text-ink-muted">{r.countryCode ? regionName(r.countryCode, locale) : r.country}</span>
+                <span className="block truncate text-xs text-ink-muted">
+                  {r.parent ? `${r.parent} · ` : ""}{r.countryCode ? regionName(r.countryCode, locale) : r.country}
+                </span>
               </span>
               {r.population ? (
                 <span className="text-[11px] tabular-nums text-ink-faint">

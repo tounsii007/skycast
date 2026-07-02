@@ -4,6 +4,8 @@
 
 export interface DetectedPlace {
   name: string; lat: number; lon: number; countryCode: string; slug: string; countrySlug: string;
+  /** City this district belongs to (e.g. Wehrda → Marburg an der Lahn). */
+  parent?: string | null;
 }
 
 export function getPosition(opts?: PositionOptions): Promise<GeolocationPosition> {
@@ -23,11 +25,12 @@ export async function reverseGeocodeCoords(lat: number, lon: number): Promise<De
   const data = await res.json();
   const p = data?.place;
   if (!p) return null;
-  return { name: p.name, lat: p.lat, lon: p.lon, countryCode: p.countryCode, slug: p.slug, countrySlug: p.countrySlug };
+  return { name: p.name, lat: p.lat, lon: p.lon, countryCode: p.countryCode, slug: p.slug, countrySlug: p.countrySlug, parent: p.parent ?? null };
 }
 
 // Build the dashboard URL that makes the SSR hero/cards follow a detected place.
 export function placeToDashboardUrl(locale: string, p: DetectedPlace): string {
   const qs = new URLSearchParams({ lat: String(p.lat), lon: String(p.lon), name: p.name, cc: p.countryCode });
+  if (p.parent) qs.set("parent", p.parent);
   return `/${locale}?${qs.toString()}`;
 }

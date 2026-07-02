@@ -111,6 +111,15 @@ async function run() {
     check("search 'luneburg' → Lüneburg", (await j("luneburg")).includes("Lüneburg"));
     // City districts (Stadtteile) are searchable, not just standalone cities.
     check("search 'wieseck' → district found", (await j("wieseck")).includes("Wieseck"));
+    // …and each district carries the city it belongs to (parent).
+    const jp = async (q) => JSON.parse((await get(`/api/search?q=${encodeURIComponent(q)}`)).body).results;
+    const wieseck = (await jp("wieseck"))[0];
+    check("wieseck → parent Gießen", wieseck?.parent === "Gießen");
+    const wehrda = (await jp("wehrda"))[0];
+    check("wehrda → parent Marburg an der Lahn", wehrda?.parent === "Marburg an der Lahn");
+    // Big cities have no parent — and München resolves to the metropolis, not a hamlet.
+    const muc = (await jp("munchen"))[0];
+    check("münchen → metropolis, no parent", muc?.name === "München" && !muc?.parent && (muc?.population ?? 0) > 1000000);
   }
 
   console.log(`\n${pass} passed, ${fail} failed`);

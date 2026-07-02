@@ -78,8 +78,18 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
     // "Am Main" / "München" appears ONCE and doesn't crowd out the other matches.
     // OFFSET 0 optimization fence: resolve the (selective) index match first, then rank.
     const { rows } = await p.query(
-      `SELECT id, name, slug, ascii_name, latitude, longitude, country_code,
-              admin1_code, timezone, population, feature_code, country_name
+      `SELECT d.id, d.name, d.slug, d.ascii_name, d.latitude, d.longitude, d.country_code,
+              d.admin1_code, d.timezone, d.population, d.feature_code, d.country_name,
+              -- Which city a small place belongs to (nearest prominent, non-district place).
+              -- Skipped when the hit is itself sizeable, and when a metropolis sits at the
+              -- very same coords (that's a duplicate/localised row of the city itself, e.g.
+              -- the pop-0 "München" rows next to "Munich" — not a district of it).
+              CASE
+                WHEN COALESCE(d.population, 0) >= 15000 THEN NULL
+                WHEN pc.name IS NULL THEN NULL
+                WHEN d.feature_code <> 'PPLX' AND pc.population >= 150000 AND pc.dist2 < 0.000225 THEN NULL
+                ELSE pc.name
+              END AS parent
          FROM (
            SELECT DISTINCT ON (f_unaccent(lower(m.name)), m.country_code)
                   m.id, m.name, m.slug, m.ascii_name, m.latitude, m.longitude,
@@ -96,6 +106,19 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
              LEFT JOIN countries c ON c.code = m.country_code
             ORDER BY f_unaccent(lower(m.name)), m.country_code, score DESC
          ) d
+         LEFT JOIN LATERAL (
+           SELECT b.name, b.population,
+                  ( (b.latitude - d.latitude)^2
+                    + ((b.longitude - d.longitude) * cos(radians(d.latitude)))^2 ) AS dist2
+             FROM places b
+            WHERE COALESCE(d.population, 0) < 15000
+              AND b.country_code = d.country_code AND b.id <> d.id
+              AND b.population >= 15000 AND b.feature_code <> 'PPLX'
+              AND b.latitude BETWEEN d.latitude - 0.22 AND d.latitude + 0.22
+              AND b.longitude BETWEEN d.longitude - 0.33 AND d.longitude + 0.33
+            ORDER BY dist2 ASC
+            LIMIT 1
+         ) pc ON true
         ORDER BY d.score DESC
         LIMIT $3`,
       [pattern, prefix, limit, ql]
@@ -112,6 +135,7 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
       timezone: r.timezone ?? "auto",
       population: r.population ? Number(r.population) : null,
       featureCode: r.feature_code ?? "",
+      parent: r.parent ?? null,
     }));
   } catch {
     disabled = false; // transient; allow retry next call
@@ -147,12 +171,45 @@ export async function reverseGeocode(lat: number, lon: number): Promise<GeoPlace
     // A sizeable town nearby first; else the closest place of any size.
     const r = (await query(3000, 0.4)) || (await query(200, 0.25)) || (await query(0, 0.6));
     if (!r) return null;
+    const pop = r.population ? Number(r.population) : null;
     return {
       id: Number(r.id), name: r.name, slug: r.slug, latitude: r.latitude, longitude: r.longitude,
       country: r.country_name ?? r.country_code, countryCode: r.country_code,
       admin1: r.admin1_code ?? "", timezone: r.timezone ?? "auto",
-      population: r.population ? Number(r.population) : null, featureCode: r.feature_code ?? "",
+      population: pop, featureCode: r.feature_code ?? "",
+      parent: await parentCityName(r.latitude, r.longitude, pop ?? 0, r.feature_code ?? "", r.country_code, Number(r.id)),
     };
+  } catch { return null; }
+}
+
+// Which CITY a district/village belongs to: the nearest prominent (pop ≥ 15k, non-PPLX)
+// place nearby. NULL for sizeable places themselves, and when a metropolis sits at the
+// same coords (that's a duplicate row of the city itself, not its parent).
+export async function parentCityName(
+  lat: number, lon: number, population: number, featureCode: string, cc?: string, excludeId?: number
+): Promise<string | null> {
+  if (population >= 15000) return null;
+  const p = getPool();
+  if (!p) return null;
+  try {
+    const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+    const { rows } = await p.query(
+      `SELECT b.name, b.population,
+              ( (b.latitude - $1)^2 + ((b.longitude - $2) * $3)^2 ) AS dist2
+         FROM places b
+        WHERE b.population >= 15000 AND b.feature_code <> 'PPLX'
+          AND ($4::text IS NULL OR b.country_code = $4)
+          AND ($5::bigint IS NULL OR b.id <> $5)
+          AND b.latitude BETWEEN $1 - 0.22 AND $1 + 0.22
+          AND b.longitude BETWEEN $2 - 0.33 AND $2 + 0.33
+        ORDER BY dist2 ASC
+        LIMIT 1`,
+      [lat, lon, cosLat, cc ?? null, excludeId ?? null]
+    );
+    const b = rows[0];
+    if (!b) return null;
+    if (featureCode !== "PPLX" && Number(b.population) >= 150000 && Number(b.dist2) < 0.000225) return null;
+    return b.name as string;
   } catch { return null; }
 }
 

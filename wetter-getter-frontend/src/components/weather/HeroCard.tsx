@@ -72,7 +72,9 @@ export function HeroCard({
                 </span>
               )}
               <h1 className="flex items-center gap-1.5 text-xl font-semibold text-white drop-shadow sm:text-2xl">
-                {country ? `${city.name}, ${country}` : city.name}
+                {/* District/village → also show which city it belongs to (Wehrda · Marburg). */}
+                {city.parent ? `${city.name} · ${city.parent}` : city.name}
+                {country ? `, ${country}` : ""}
                 <MapPin className="h-4 w-4 text-white/70" />
               </h1>
               <div className="mt-2 flex items-end gap-3">

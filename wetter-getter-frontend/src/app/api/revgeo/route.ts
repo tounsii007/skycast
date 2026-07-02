@@ -21,6 +21,7 @@ export async function GET(req: NextRequest) {
       lat: p.latitude,
       lon: p.longitude,
       timezone: p.timezone,
+      parent: p.parent ?? null, // city this district belongs to (e.g. Wehrda → Marburg)
     },
   });
 }

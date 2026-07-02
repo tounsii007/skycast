@@ -14,6 +14,8 @@ export interface ActiveLocation {
   cc?: string;
   slug?: string;
   countrySlug?: string;
+  /** City this district belongs to (e.g. Wehrda → Marburg an der Lahn). */
+  parent?: string | null;
 }
 
 interface SettingsState {

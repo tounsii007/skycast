@@ -21,6 +21,7 @@ export async function GET(req: NextRequest) {
     lon: p.longitude,
     slug: p.slug, // the DB slug (matches resolvePlaceBySlug); re-slugifying broke ö→oe cities
     population: p.population,
+    parent: p.parent ?? null, // which city this district/village belongs to
   }));
 
   // Famous islands/regions (Djerba, Mallorca, Teneriffa …) aren't populated places in the
@@ -28,6 +29,7 @@ export async function GET(req: NextRequest) {
   const aliasResults = searchAliases(q).map((a, i) => ({
     id: -1 - i, name: a.name, country: a.country, countryCode: a.countryCode,
     flag: flagEmoji(a.countryCode), lat: a.lat, lon: a.lon, slug: a.slug, population: a.population,
+    parent: null as string | null,
   }));
   const seen = new Set(aliasResults.map((a) => `${a.slug}|${a.countryCode}`));
   let results = [...aliasResults, ...dbResults.filter((r) => !seen.has(`${r.slug}|${r.countryCode}`))].slice(0, 8);
@@ -46,6 +48,7 @@ export async function GET(req: NextRequest) {
         lon: c.lon,
         slug: c.slug,
         population: c.population ?? null,
+        parent: null as string | null,
       }));
   }
 

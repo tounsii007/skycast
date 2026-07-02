@@ -30,7 +30,7 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   const sp = await searchParams;
   const lat = Number(sp.lat), lon = Number(sp.lon);
   const override = sp.lat && sp.lon && !Number.isNaN(lat) && !Number.isNaN(lon)
-    ? { ...DEFAULT_CITY, name: sp.name || DEFAULT_CITY.name, lat, lon, countryCode: sp.cc || "", country: sp.cc ? regionName(sp.cc, locale) : "", countrySlug: "", slug: "" }
+    ? { ...DEFAULT_CITY, name: sp.name || DEFAULT_CITY.name, lat, lon, countryCode: sp.cc || "", country: sp.cc ? regionName(sp.cc, locale) : "", countrySlug: "", slug: "", parent: sp.parent || null }
     : undefined;
   const { city, forecast, air, alerts, grid } = await loadDashboard(override);
   // A detected/searched city gets its OWN photo (Wikidata P18 — e.g. Marburger Schloss),
