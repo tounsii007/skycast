@@ -80,7 +80,7 @@ export function buildCityMetadata(
 ): Metadata {
   const dict = getDict(locale);
   const brand = `${dict.brand}.de`;
-  const title = locale === "en"
+  const title = locale === "en" || locale === "en-us"
     ? `Weather ${city.name} today – 16-day forecast | ${brand}`
     : locale === "fr"
     ? `Météo ${city.name} aujourd’hui – prévisions 16 jours | ${brand}`
@@ -97,7 +97,7 @@ export function buildCityMetadata(
     : locale === "el"
     ? `Καιρός ${city.name} σήμερα – πρόγνωση 14 ημερών | ${brand}`
     : `Wetter ${city.name} heute – 16 Tage Wettervorhersage | ${brand}`;
-  const description = locale === "en"
+  const description = locale === "en" || locale === "en-us"
     ? `Current weather in ${city.name} with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on ${brand}.`
     : locale === "fr"
     ? `Météo actuelle à ${city.name} : température, radar de pluie, qualité de l’air, indice UV, vent et prévisions 16 jours. Données précises sur ${brand}.`
