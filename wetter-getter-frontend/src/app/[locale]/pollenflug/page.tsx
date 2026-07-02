@@ -255,8 +255,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-5">
               {tips.map((t, i) => (
                 <li key={i} className="flex flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-center">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-good/10 text-good">
-                    <t.icon className="h-5 w-5" />
+                  <span className="grid h-12 w-12 place-items-center rounded-xl border border-good/25 bg-good/[0.08] text-good">
+                    <t.icon className="h-[22px] w-[22px]" />
                   </span>
                   <span className="text-sm font-semibold text-ink">{t.t}</span>
                   <span className="text-[11px] leading-snug text-ink-muted">{t.d}</span>
