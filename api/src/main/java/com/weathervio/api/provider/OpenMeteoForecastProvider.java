@@ -73,11 +73,19 @@ public class OpenMeteoForecastProvider implements ForecastProvider {
             hourly.add(new ProviderForecast.Hour(
                     strAt(hTimes, k),
                     atIndex(h.get("temperature_2m"), k),
+                    atIndex(h.get("apparent_temperature"), k),
                     intAt(h.get("weather_code"), k),
                     intAt(h.get("precipitation_probability"), k),
+                    atIndex(h.get("precipitation"), k),
                     boolAt(h.get("is_day"), k),
                     atIndex(h.get("wind_speed_10m"), k),
-                    atIndex(h.get("uv_index"), k)
+                    atIndex(h.get("wind_gusts_10m"), k),
+                    intAt(h.get("relative_humidity_2m"), k),
+                    atIndex(h.get("pressure_msl"), k),
+                    intAt(h.get("cloud_cover"), k),
+                    atIndex(h.get("uv_index"), k),
+                    atIndex(h.get("visibility"), k),
+                    atIndex(h.get("freezing_level_height"), k)
             ));
         }
 
@@ -93,7 +101,12 @@ public class OpenMeteoForecastProvider implements ForecastProvider {
                     strAt(dy.get("sunrise"), k),
                     strAt(dy.get("sunset"), k),
                     atIndex(dy.get("uv_index_max"), k),
-                    atIndex(dy.get("wind_speed_10m_max"), k)
+                    atIndex(dy.get("wind_speed_10m_max"), k),
+                    atIndex(dy.get("wind_gusts_10m_max"), k),
+                    // sunshine_duration arrives in seconds — normalize to hours so the
+                    // provider-neutral shape (and both frontends) never see vendor units.
+                    Math.round(atIndex(dy.get("sunshine_duration"), k) / 3600.0 * 10) / 10.0,
+                    atIndex(dy.get("snowfall_sum"), k)
             ));
         }
 

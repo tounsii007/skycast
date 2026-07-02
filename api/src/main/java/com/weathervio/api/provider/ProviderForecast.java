@@ -39,11 +39,19 @@ public record ProviderForecast(
     public record Hour(
             String time,
             double temperature,
+            double apparentTemperature,
             int weatherCode,
             int precipitationProbability,
+            double precipitation,
             boolean isDay,
             double windSpeed,
-            double uvIndex
+            double windGusts,
+            int humidity,
+            double pressure,
+            int cloudCover,
+            double uvIndex,
+            double visibility,
+            double freezingLevel
     ) {}
 
     public record Day(
@@ -56,6 +64,9 @@ public record ProviderForecast(
             String sunrise,
             String sunset,
             double uvIndexMax,
-            double windSpeedMax
+            double windSpeedMax,
+            double windGustsMax,
+            double sunshineHours,
+            double snowfallSum
     ) {}
 }

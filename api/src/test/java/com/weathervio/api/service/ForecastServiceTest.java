@@ -19,9 +19,11 @@ class ForecastServiceTest {
     private static ProviderForecast sampleForecast(double omTemp) {
         var current = new ProviderForecast.Current(
                 "2026-06-13T10:00", omTemp, omTemp - 1, 2, true, 12, 270, 22, 50, 1014, 0, 40, 3.0, 24000);
-        var hour = new ProviderForecast.Hour("2026-06-13T10:00", omTemp, 2, 5, true, 12, 3.0);
+        var hour = new ProviderForecast.Hour(
+                "2026-06-13T10:00", omTemp, omTemp - 1, 2, 5, 0.3, true, 12, 22, 65, 1014.2, 40, 3.0, 24000, 2800);
         var day = new ProviderForecast.Day(
-                "2026-06-13", 2, 21, 12, 10, 0.0, "2026-06-13T06:00", "2026-06-13T18:00", 6.0, 18.0);
+                "2026-06-13", 2, 21, 12, 10, 0.0, "2026-06-13T06:00", "2026-06-13T18:00", 6.0, 18.0,
+                31.0, 9.4, 0.0);
         return new ProviderForecast(37.77, -122.42, "UTC", current, List.of(hour), List.of(day));
     }
 
@@ -59,6 +61,15 @@ class ForecastServiceTest {
         // Enrichment is applied by the service, not the provider.
         assertThat(r.current().dewPoint()).isNotNull();
         assertThat(r.daily().get(0).daylightHours()).isEqualTo(12.0);
+        // The full hourly/daily field union reaches the wire DTO untouched (both
+        // frontends consume these as their PRIMARY source).
+        assertThat(r.hourly().get(0).windGusts()).isEqualTo(22.0);
+        assertThat(r.hourly().get(0).humidity()).isEqualTo(65);
+        assertThat(r.hourly().get(0).precipitation()).isEqualTo(0.3);
+        assertThat(r.hourly().get(0).freezingLevel()).isEqualTo(2800.0);
+        assertThat(r.daily().get(0).windGustsMax()).isEqualTo(31.0);
+        assertThat(r.daily().get(0).sunshineHours()).isEqualTo(9.4);
+        assertThat(r.daily().get(0).snowfallSum()).isZero();
     }
 
     @Test

@@ -128,6 +128,25 @@ export const ru: Dict = {
     perMonth: "/ мес.",
     perYear: "/ год",
   },
+  footer: {
+    forecasts: "Погода и прогнозы",
+    cities: "Популярные города",
+    countries: "Страны",
+    data: "Данные: Open-Meteo",
+  },
+  models: {
+    title: "Сравнение моделей: дневные максимумы",
+    subtitle: "ICON (DWD) · GFS (NOAA) · IFS (ECMWF) — чем ближе модели друг к другу, тем надёжнее прогноз.",
+    day: "День",
+    agreement: "Согласованность",
+    tight: "сходятся",
+    moderate: "умеренно",
+    diverging: "расходятся",
+  },
+  cityPage: {
+    districts: "Районы города {city}",
+    nearby: "Погода в окрестностях города {city}",
+  },
   seo: {
     homeTitle: "WetterGetter.de – Точная погода, радар осадков и прогноз на 16 дней",
     homeDesc: "Текущая погода по всему миру: температура, радар осадков, качество воздуха, УФ-индекс, ветер и прогноз на 16 дней. Точные данные о погоде на WetterGetter.de.",

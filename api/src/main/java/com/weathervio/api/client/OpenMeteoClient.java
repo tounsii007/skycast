@@ -27,11 +27,14 @@ public class OpenMeteoClient {
             "weather_code", "cloud_cover", "pressure_msl", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m"
     };
     static final String[] HOURLY_VARS = {
-            "temperature_2m", "weather_code", "precipitation_probability", "is_day", "wind_speed_10m", "uv_index", "visibility"
+            "temperature_2m", "apparent_temperature", "weather_code", "precipitation_probability", "precipitation",
+            "is_day", "wind_speed_10m", "wind_gusts_10m", "relative_humidity_2m", "pressure_msl", "cloud_cover",
+            "uv_index", "visibility", "freezing_level_height"
     };
     static final String[] DAILY_VARS = {
             "weather_code", "temperature_2m_max", "temperature_2m_min", "sunrise", "sunset", "uv_index_max",
-            "precipitation_probability_max", "precipitation_sum", "wind_speed_10m_max"
+            "precipitation_probability_max", "precipitation_sum", "wind_speed_10m_max", "wind_gusts_10m_max",
+            "sunshine_duration", "snowfall_sum"
     };
     static final String[] BRIEF_CURRENT_VARS = {
             "temperature_2m", "apparent_temperature", "weather_code", "is_day", "wind_speed_10m", "relative_humidity_2m"

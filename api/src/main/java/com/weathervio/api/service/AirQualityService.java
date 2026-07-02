@@ -41,7 +41,7 @@ public class AirQualityService {
         }
 
         return new AirQuality(
-                aqi, category(aqi),
+                s(c, "time"), aqi, category(aqi),
                 d(c, "pm2_5"), d(c, "pm10"), d(c, "ozone"),
                 d(c, "nitrogen_dioxide"), d(c, "sulphur_dioxide"), d(c, "carbon_monoxide"), d(c, "dust"),
                 pollen, forecast);

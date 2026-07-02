@@ -128,6 +128,25 @@ export const es: Dict = {
     perMonth: "/ mes",
     perYear: "/ año",
   },
+  footer: {
+    forecasts: "El tiempo y pronósticos",
+    cities: "Ciudades populares",
+    countries: "Países",
+    data: "Datos: Open-Meteo",
+  },
+  models: {
+    title: "Comparación de modelos: máximas diarias",
+    subtitle: "ICON (DWD) · GFS (NOAA) · IFS (ECMWF): cuanto más se acercan los modelos, más fiable es el pronóstico.",
+    day: "Día",
+    agreement: "Acuerdo",
+    tight: "coinciden",
+    moderate: "moderado",
+    diverging: "difieren",
+  },
+  cityPage: {
+    districts: "Distritos de {city}",
+    nearby: "El tiempo cerca de {city}",
+  },
   seo: {
     homeTitle: "WetterGetter.de – El tiempo preciso, radar de lluvia y pronóstico de 16 días",
     homeDesc: "El tiempo actual en todo el mundo: temperatura, radar de lluvia, calidad del aire, índice UV, viento y pronóstico de 16 días. Datos meteorológicos precisos en WetterGetter.de.",

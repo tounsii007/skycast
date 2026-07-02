@@ -117,15 +117,18 @@ public class ForecastService {
 
         List<ForecastResponse.Hour> hourly = pf.hourly().stream()
                 .map(h -> new ForecastResponse.Hour(
-                        h.time(), h.temperature(), h.weatherCode(), h.precipitationProbability(),
-                        h.isDay(), h.windSpeed(), h.uvIndex()))
+                        h.time(), h.temperature(), h.apparentTemperature(), h.weatherCode(),
+                        h.precipitationProbability(), h.precipitation(), h.isDay(), h.windSpeed(),
+                        h.windGusts(), h.humidity(), h.pressure(), h.cloudCover(), h.uvIndex(),
+                        h.visibility(), h.freezingLevel()))
                 .toList();
 
         List<ForecastResponse.Day> daily = pf.daily().stream()
                 .map(d -> new ForecastResponse.Day(
                         d.date(), d.weatherCode(), d.tempMax(), d.tempMin(), d.precipitationProbability(),
                         d.precipitationSum(), d.sunrise(), d.sunset(), d.uvIndexMax(), d.windSpeedMax(),
-                        daylightHours(d.sunrise(), d.sunset())))
+                        d.windGustsMax(), daylightHours(d.sunrise(), d.sunset()), d.sunshineHours(),
+                        d.snowfallSum()))
                 .toList();
 
         List<String> sources = new ArrayList<>(comparison.sources());

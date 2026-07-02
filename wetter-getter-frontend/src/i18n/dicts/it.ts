@@ -128,6 +128,25 @@ export const it: Dict = {
     perMonth: "/ mese",
     perYear: "/ anno",
   },
+  footer: {
+    forecasts: "Meteo e previsioni",
+    cities: "Città più cercate",
+    countries: "Paesi",
+    data: "Dati: Open-Meteo",
+  },
+  models: {
+    title: "Confronto modelli: massime giornaliere",
+    subtitle: "ICON (DWD) · GFS (NOAA) · IFS (ECMWF) — più i modelli concordano, più la previsione è affidabile.",
+    day: "Giorno",
+    agreement: "Accordo",
+    tight: "concordi",
+    moderate: "moderato",
+    diverging: "discordi",
+  },
+  cityPage: {
+    districts: "Quartieri di {city}",
+    nearby: "Meteo nei dintorni di {city}",
+  },
   seo: {
     homeTitle: "WetterGetter.de – Meteo preciso, radar pioggia e previsioni a 16 giorni",
     homeDesc: "Il meteo attuale in tutto il mondo: temperatura, radar pioggia, qualità dell'aria, indice UV, vento e previsioni a 16 giorni. Dati meteo precisi su WetterGetter.de.",

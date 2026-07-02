@@ -128,6 +128,25 @@ export const nl: Dict = {
     perMonth: "/ maand",
     perYear: "/ jaar",
   },
+  footer: {
+    forecasts: "Weer en verwachtingen",
+    cities: "Populaire steden",
+    countries: "Landen",
+    data: "Gegevens: Open-Meteo",
+  },
+  models: {
+    title: "Modelvergelijking: dagelijkse maxima",
+    subtitle: "ICON (DWD) · GFS (NOAA) · IFS (ECMWF) — hoe dichter de modellen bij elkaar liggen, hoe betrouwbaarder de verwachting.",
+    day: "Dag",
+    agreement: "Overeenstemming",
+    tight: "eensgezind",
+    moderate: "gemiddeld",
+    diverging: "uiteenlopend",
+  },
+  cityPage: {
+    districts: "Wijken van {city}",
+    nearby: "Weer in de omgeving van {city}",
+  },
   seo: {
     homeTitle: "WetterGetter.de – Nauwkeurig weer, buienradar en 16-daagse verwachting",
     homeDesc: "Het actuele weer wereldwijd: temperatuur, buienradar, luchtkwaliteit, UV-index, wind en 16-daagse verwachting. Nauwkeurige weergegevens op WetterGetter.de.",

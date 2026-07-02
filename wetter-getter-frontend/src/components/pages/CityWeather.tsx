@@ -21,7 +21,7 @@ import { SECTIONS } from "@/components/shell/nav";
 
 // H1 phrasing per the brief: "Wetter Berlin heute" / "Weather in Berlin today".
 export function cityH1(city: string, locale: Locale): string {
-  return locale === "de" ? `Wetter ${city} heute` : locale === "fr" ? `Météo à ${city} aujourd’hui` : locale === "es" ? `El tiempo en ${city} hoy` : locale === "it" ? `Meteo ${city} oggi` : locale === "nl" ? `Weer in ${city} vandaag` : locale === "tr" ? `${city} hava durumu bugün` : locale === "ru" ? `Погода в ${city} сегодня` : locale === "el" ? `Ο καιρός στην πόλη ${city} σήμερα` : locale === "sv" ? `Vädret i ${city} idag` : `Weather in ${city} today`;
+  return locale === "de" ? `Wetter ${city} heute` : locale === "fr" ? `Météo à ${city} aujourd’hui` : locale === "es" ? `El tiempo en ${city} hoy` : locale === "it" ? `Meteo ${city} oggi` : locale === "nl" ? `Weer in ${city} vandaag` : locale === "tr" ? `${city} hava durumu bugün` : locale === "ru" ? `Погода в городе ${city} сегодня` : locale === "el" ? `Ο καιρός στην πόλη ${city} σήμερα` : locale === "sv" ? `Vädret i ${city} idag` : `Weather in ${city} today`;
 }
 
 export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin: number, cond: string): { q: string; a: string }[] {
@@ -44,7 +44,6 @@ export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin:
 
 export async function CityWeather({ city, locale }: { city: CityRef; locale: Locale }) {
   const dict = getDict(locale);
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const forecast = await getForecast(city.lat, city.lon);
   const isCity = (city.population ?? 0) >= 15000;
   const [air, alerts, nearby, districts, climate] = await Promise.all([
@@ -154,7 +153,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
           {districts.length > 0 && (
             <Card className="card-pad" hover={false}>
               <h2 className="mb-3 text-base font-semibold text-ink">
-                {t(`Stadtteile von ${city.name}`, `Districts of ${city.name}`, `Quartiers de ${city.name}`)}
+                {dict.cityPage.districts.replace("{city}", city.name)}
               </h2>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3">
                 {districts.map((d) => (
@@ -171,7 +170,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
           {nearby.length > 0 && (
             <Card className="card-pad" hover={false}>
               <h2 className="mb-3 text-base font-semibold text-ink">
-                {t(`Wetter in der Umgebung von ${city.name}`, `Weather near ${city.name}`, `Météo autour de ${city.name}`)}
+                {dict.cityPage.nearby.replace("{city}", city.name)}
               </h2>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3">
                 {nearby.map((n) => (

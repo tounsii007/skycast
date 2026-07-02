@@ -41,11 +41,19 @@ public record ForecastResponse(
     public record Hour(
             String time,
             double temperature,
+            double apparentTemperature,
             int weatherCode,
             int precipitationProbability,
+            double precipitation,
             boolean isDay,
             double windSpeed,
-            double uvIndex
+            double windGusts,
+            int humidity,
+            double pressure,
+            int cloudCover,
+            double uvIndex,
+            double visibility,
+            double freezingLevel
     ) {}
 
     public record Day(
@@ -59,7 +67,10 @@ public record ForecastResponse(
             String sunset,
             double uvIndexMax,
             double windSpeedMax,
-            double daylightHours
+            double windGustsMax,
+            double daylightHours,
+            double sunshineHours,
+            double snowfallSum
     ) {}
 
     /** Cross-model agreement between Open-Meteo and MET Norway for "now". */

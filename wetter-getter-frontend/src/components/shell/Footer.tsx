@@ -23,18 +23,17 @@ const FOOTER_COUNTRIES: { code: string; slug: string }[] = [
 const FOOTER_CITIES = CITIES.slice(0, 10);
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const cols: { title: string; links: { href: string; label: string }[] }[] = [
     {
-      title: t("Wetter & Prognosen", "Weather & forecasts", "Météo & prévisions"),
+      title: dict.footer.forecasts,
       links: NAV.filter((n) => n.key !== "settings").map((n) => ({ href: n.href(locale), label: dict.nav[n.key] })),
     },
     {
-      title: t("Beliebte Städte", "Popular cities", "Villes populaires"),
+      title: dict.footer.cities,
       links: FOOTER_CITIES.map((c) => ({ href: cityPath(locale, c.countrySlug, c.slug), label: c.name })),
     },
     {
-      title: t("Länder", "Countries", "Pays"),
+      title: dict.footer.countries,
       links: FOOTER_COUNTRIES.map((c) => ({
         href: countryPath(locale, c.slug),
         label: countryDisplayName(c.code, locale) ?? c.slug,
@@ -62,7 +61,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
       </div>
       <div className="mx-auto mt-8 flex max-w-[1400px] flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4 text-xs text-ink-muted">
         <span>© {new Date().getFullYear()} WetterGetter.de</span>
-        <span>v{APP_VERSION} · {t("Daten: Open-Meteo", "Data: Open-Meteo", "Données : Open-Meteo")}</span>
+        <span>v{APP_VERSION} · {dict.footer.data}</span>
       </div>
     </footer>
   );

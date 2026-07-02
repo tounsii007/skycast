@@ -25,12 +25,19 @@ class OpenMeteoForecastProviderTest {
               "hourly": {
                 "time": ["2026-06-13T09:00","2026-06-13T10:00","2026-06-13T11:00"],
                 "temperature_2m": [16.0, 18.3, 19.1],
+                "apparent_temperature": [15.0, 17.1, 18.2],
                 "weather_code": [3, 2, 1],
                 "precipitation_probability": [10, 5, 0],
+                "precipitation": [0.1, 0.0, 0.0],
                 "is_day": [1, 1, 1],
                 "wind_speed_10m": [10.0, 12.5, 13.0],
+                "wind_gusts_10m": [18.0, 22.0, 24.5],
+                "relative_humidity_2m": [70, 65, 60],
+                "pressure_msl": [1013.8, 1014.2, 1014.5],
+                "cloud_cover": [55, 40, 20],
                 "uv_index": [2.0, 3.5, 4.0],
-                "visibility": [20000, 24000, 25000]
+                "visibility": [20000, 24000, 25000],
+                "freezing_level_height": [2700, 2800, 2900]
               },
               "daily": {
                 "time": ["2026-06-13","2026-06-14"],
@@ -42,7 +49,10 @@ class OpenMeteoForecastProviderTest {
                 "sunrise": ["2026-06-13T05:48","2026-06-14T05:48"],
                 "sunset": ["2026-06-13T20:30","2026-06-14T20:31"],
                 "uv_index_max": [6.0, 5.0],
-                "wind_speed_10m_max": [18.0, 20.0]
+                "wind_speed_10m_max": [18.0, 20.0],
+                "wind_gusts_10m_max": [31.0, 36.0],
+                "sunshine_duration": [33840, 12600],
+                "snowfall_sum": [0.0, 1.4]
               }
             }
             """;
@@ -67,10 +77,22 @@ class OpenMeteoForecastProviderTest {
 
         assertThat(pf.hourly()).hasSize(3);
         assertThat(pf.hourly().get(2).temperature()).isEqualTo(19.1);
+        assertThat(pf.hourly().get(1).apparentTemperature()).isEqualTo(17.1);
+        assertThat(pf.hourly().get(1).windGusts()).isEqualTo(22.0);
+        assertThat(pf.hourly().get(1).humidity()).isEqualTo(65);
+        assertThat(pf.hourly().get(1).pressure()).isEqualTo(1014.2);
+        assertThat(pf.hourly().get(1).cloudCover()).isEqualTo(40);
+        assertThat(pf.hourly().get(0).precipitation()).isEqualTo(0.1);
+        assertThat(pf.hourly().get(1).freezingLevel()).isEqualTo(2800.0);
 
         assertThat(pf.daily()).hasSize(2);
         assertThat(pf.daily().get(1).precipitationSum()).isEqualTo(5.5);
         assertThat(pf.daily().get(1).weatherCode()).isEqualTo(61);
+        assertThat(pf.daily().get(0).windGustsMax()).isEqualTo(31.0);
+        // sunshine_duration is seconds upstream — the provider normalizes to hours.
+        assertThat(pf.daily().get(0).sunshineHours()).isEqualTo(9.4);
+        assertThat(pf.daily().get(1).sunshineHours()).isEqualTo(3.5);
+        assertThat(pf.daily().get(1).snowfallSum()).isEqualTo(1.4);
     }
 
     @Test

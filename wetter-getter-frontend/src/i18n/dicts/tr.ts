@@ -128,6 +128,25 @@ export const tr: Dict = {
     perMonth: "/ ay",
     perYear: "/ yıl",
   },
+  footer: {
+    forecasts: "Hava durumu ve tahminler",
+    cities: "Popüler şehirler",
+    countries: "Ülkeler",
+    data: "Veriler: Open-Meteo",
+  },
+  models: {
+    title: "Model karşılaştırması: günlük en yüksek değerler",
+    subtitle: "ICON (DWD) · GFS (NOAA) · IFS (ECMWF) — modeller birbirine ne kadar yakınsa tahmin o kadar güvenilirdir.",
+    day: "Gün",
+    agreement: "Uyum",
+    tight: "uyumlu",
+    moderate: "orta",
+    diverging: "farklı",
+  },
+  cityPage: {
+    districts: "{city} semtleri",
+    nearby: "{city} çevresinde hava durumu",
+  },
   seo: {
     homeTitle: "WetterGetter.de – Hassas hava durumu, yağış radarı ve 16 günlük tahmin",
     homeDesc: "Dünyanın her yerinden güncel hava durumu: sıcaklık, yağış radarı, hava kalitesi, UV indeksi, rüzgar ve 16 günlük tahmin. WetterGetter.de'de hassas hava verileri.",

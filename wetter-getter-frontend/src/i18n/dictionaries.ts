@@ -137,6 +137,9 @@ export interface Dict {
     homeTitle: string;
     homeDesc: string;
   };
+  footer: { forecasts: string; cities: string; countries: string; data: string };
+  models: { title: string; subtitle: string; day: string; agreement: string; tight: string; moderate: string; diverging: string };
+  cityPage: { districts: string; nearby: string };
   faq: string;
 }
 
@@ -266,6 +269,25 @@ const de: Dict = {
     signin: "Anmelden",
     perMonth: "/ Monat",
     perYear: "/ Jahr",
+  },
+  footer: {
+    forecasts: "Wetter & Prognosen",
+    cities: "Beliebte Städte",
+    countries: "Länder",
+    data: "Daten: Open-Meteo",
+  },
+  models: {
+    title: "Modellvergleich: Tageshöchstwerte",
+    subtitle: "ICON (DWD) · GFS (NOAA) · IFS (ECMWF) — je näher die Modelle beieinander liegen, desto sicherer die Prognose.",
+    day: "Tag",
+    agreement: "Einigkeit",
+    tight: "einig",
+    moderate: "moderat",
+    diverging: "uneinig",
+  },
+  cityPage: {
+    districts: "Stadtteile von {city}",
+    nearby: "Wetter in der Umgebung von {city}",
   },
   seo: {
     homeTitle: "WetterGetter.de – Präzises Wetter, Regenradar & 16-Tage Prognose",
@@ -401,6 +423,25 @@ const en: Dict = {
     perMonth: "/ month",
     perYear: "/ year",
   },
+  footer: {
+    forecasts: "Weather & forecasts",
+    cities: "Popular cities",
+    countries: "Countries",
+    data: "Data: Open-Meteo",
+  },
+  models: {
+    title: "Model comparison: daily highs",
+    subtitle: "ICON (DWD) · GFS (NOAA) · IFS (ECMWF) — the closer the models agree, the more reliable the forecast.",
+    day: "Day",
+    agreement: "Agreement",
+    tight: "tight",
+    moderate: "moderate",
+    diverging: "diverging",
+  },
+  cityPage: {
+    districts: "Districts of {city}",
+    nearby: "Weather near {city}",
+  },
   seo: {
     homeTitle: "WetterGetter.de – Accurate weather, rain radar & 16-day forecast",
     homeDesc: "Current weather worldwide with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on WetterGetter.de.",
@@ -534,6 +575,25 @@ const fr: Dict = {
     signin: "Se connecter",
     perMonth: "/ mois",
     perYear: "/ an",
+  },
+  footer: {
+    forecasts: "Météo & prévisions",
+    cities: "Villes populaires",
+    countries: "Pays",
+    data: "Données : Open-Meteo",
+  },
+  models: {
+    title: "Comparaison des modèles : maximales journalières",
+    subtitle: "ICON (DWD) · GFS (NOAA) · IFS (ECMWF) — plus les modèles convergent, plus la prévision est fiable.",
+    day: "Jour",
+    agreement: "Accord",
+    tight: "convergent",
+    moderate: "modéré",
+    diverging: "divergent",
+  },
+  cityPage: {
+    districts: "Quartiers de {city}",
+    nearby: "Météo autour de {city}",
   },
   seo: {
     homeTitle: "WetterGetter.de – Météo précise, radar de pluie & prévisions 16 jours",

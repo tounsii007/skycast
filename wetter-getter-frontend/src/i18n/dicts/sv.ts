@@ -128,6 +128,25 @@ export const sv: Dict = {
     perMonth: "/ månad",
     perYear: "/ år",
   },
+  footer: {
+    forecasts: "Väder och prognoser",
+    cities: "Populära städer",
+    countries: "Länder",
+    data: "Data: Open-Meteo",
+  },
+  models: {
+    title: "Modelljämförelse: dagliga maxvärden",
+    subtitle: "ICON (DWD) · GFS (NOAA) · IFS (ECMWF) — ju närmare modellerna ligger varandra, desto säkrare är prognosen.",
+    day: "Dag",
+    agreement: "Samstämmighet",
+    tight: "samstämmiga",
+    moderate: "måttlig",
+    diverging: "spretiga",
+  },
+  cityPage: {
+    districts: "Stadsdelar i {city}",
+    nearby: "Vädret i närheten av {city}",
+  },
   seo: {
     homeTitle: "WetterGetter.de – Exakt väder, regnradar och 16-dygnsprognos",
     homeDesc: "Aktuellt väder världen över med temperatur, regnradar, luftkvalitet, UV-index, vind och 16-dygnsprognos. Exakta väderdata på WetterGetter.de.",

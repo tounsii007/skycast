@@ -7,6 +7,7 @@ import java.util.Map;
 
 @Schema(description = "Air quality, pollutants and pollen for a location.")
 public record AirQuality(
+        String time,
         double aqi,
         String category,
         double pm25,

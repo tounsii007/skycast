@@ -144,7 +144,7 @@ class WeatherControllerTest {
 
     @Test
     void airQualityValidRequestReturns200WithJson() throws Exception {
-        var aq = new AirQuality(42.0, "Good", 8.0, 12.0, 30.0, 10.0, 4.0, 0.2, 1.0,
+        var aq = new AirQuality("2026-06-13T10:00", 42.0, "Good", 8.0, 12.0, 30.0, 10.0, 4.0, 0.2, 1.0,
                 Map.of("grass", 5.0), List.of(40.0, 42.0));
         given(airQualityService.airQuality(anyDouble(), anyDouble())).willReturn(aq);
 
