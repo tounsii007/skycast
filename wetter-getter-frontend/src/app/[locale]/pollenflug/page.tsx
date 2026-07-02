@@ -34,7 +34,7 @@ function bandLabel(v: number, dict: Dict) {
 // Filled segments of the 5-step allergen bar (0 pollen still lights one green step).
 const SEG_COLORS = ["#22c55e", "#84cc16", "#facc15", "#f97316", "#ef4444"];
 function segFill(v: number) {
-  return Math.min(5, Math.max(1, Math.ceil(v)));
+  return Math.min(5, Math.max(1, Math.round(v)));
 }
 
 // Contiguous low/high window in the 24h pollen curve (circular, wraps midnight).
@@ -191,7 +191,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                         <span
                           key={i}
                           className="h-2 flex-1 rounded-full"
-                          style={{ background: i < filled ? SEG_COLORS[i] : "rgba(255,255,255,0.07)" }}
+                          style={{ background: i < filled ? SEG_COLORS[i] : "rgba(255,255,255,0.09)" }}
                         />
                       ))}
                     </div>
