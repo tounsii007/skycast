@@ -16,7 +16,7 @@ async function overpass(S,W,N,E){
   // nwr = nodes + ways + relations; `out center` gives ways/relations a centroid.
   const ql=`[out:json][timeout:150];nwr["place"~"^(suburb|quarter|neighbourhood|borough|city_block|village|hamlet|locality|isolated_dwelling|farm)$"]["name"](${S},${W},${N},${E});out center;`;
   for(let a=0;a<5;a++){
-    const res=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(ql),headers:{"Content-Type":"application/x-www-form-urlencoded","User-Agent":"WetterGetter.de/1.0"}});
+    const res=await fetch(process.env.OVERPASS_URL||"https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(ql),headers:{"Content-Type":"application/x-www-form-urlencoded","User-Agent":"WetterGetter.de/1.0"}});
     if(res.ok) return (await res.json()).elements||[];
     if(res.status===429||res.status===504){await sleep(4000*(a+1));continue;}
     throw new Error("overpass "+res.status);

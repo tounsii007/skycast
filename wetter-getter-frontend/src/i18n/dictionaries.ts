@@ -137,7 +137,7 @@ const de: Dict = {
   brand: "WetterGetter",
   nav: {
     overview: "Übersicht",
-    forecast14: "14-Tage Prognose",
+    forecast14: "16-Tage Prognose",
     maps: "Wetterkarten",
     radar: "Regenradar",
     air: "Luftqualität",
@@ -195,7 +195,7 @@ const de: Dict = {
     airQuality: "Luftqualität",
     radarTitle: "Wetterradar",
     hourly: "Stündliche Prognose",
-    forecast14Title: "14-Tage Prognose",
+    forecast14Title: "16-Tage Prognose",
     uvAdvice: "Sonnenschutz empfohlen",
     aqiHistory: "Verlauf (AQI)",
     healthAdvice: "Gesundheitsempfehlung",
@@ -208,7 +208,7 @@ const de: Dict = {
     tempRange: "Temperaturbereich",
   },
   pages: {
-    forecast14Sub: "Detaillierte Vorhersage für die nächsten 14 Tage",
+    forecast14Sub: "Detaillierte Vorhersage für die nächsten 16 Tage",
     mapsSub: "Interaktive Karten für Temperatur, Niederschlag, Wind und Luftdruck",
     radarSub: "Live-Niederschlagsradar der letzten 90 Minuten",
     airSub: "Aktuelle Luftqualität, Schadstoffe und Gesundheitsempfehlungen",
@@ -244,7 +244,7 @@ const de: Dict = {
     title: "WetterGetter Premium",
     subtitle: "Mehr Funktionen, keine Werbung und noch präzisere Daten.",
     features: [
-      "14-Tage Prognose im Detail",
+      "16-Tage Prognose im Detail",
       "Unwetterwarnungen in Echtzeit",
       "Hochauflösende Wetterkarten",
       "Radarverlauf (90 Min.)",
@@ -261,8 +261,8 @@ const de: Dict = {
     perYear: "/ Jahr",
   },
   seo: {
-    homeTitle: "WetterGetter.de – Präzises Wetter, Regenradar & 14-Tage Prognose",
-    homeDesc: "Aktuelles Wetter weltweit mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 14-Tage-Prognose. Präzise Wetterdaten auf WetterGetter.de.",
+    homeTitle: "WetterGetter.de – Präzises Wetter, Regenradar & 16-Tage Prognose",
+    homeDesc: "Aktuelles Wetter weltweit mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 16-Tage-Prognose. Präzise Wetterdaten auf WetterGetter.de.",
   },
   faq: "Häufige Fragen",
 };
@@ -378,7 +378,7 @@ const en: Dict = {
     title: "WetterGetter Premium",
     subtitle: "More features, no ads and even more precise data.",
     features: [
-      "Detailed 14-day forecast",
+      "Detailed 16-day forecast",
       "Real-time severe weather alerts",
       "High-resolution weather maps",
       "Radar history (90 min)",
@@ -395,8 +395,8 @@ const en: Dict = {
     perYear: "/ year",
   },
   seo: {
-    homeTitle: "WetterGetter.de – Accurate weather, rain radar & 14-day forecast",
-    homeDesc: "Current weather worldwide with temperature, rain radar, air quality, UV index, wind and 14-day forecast. Precise weather data on WetterGetter.de.",
+    homeTitle: "WetterGetter.de – Accurate weather, rain radar & 16-day forecast",
+    homeDesc: "Current weather worldwide with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on WetterGetter.de.",
   },
   faq: "Frequently asked questions",
 };
@@ -405,7 +405,7 @@ const fr: Dict = {
   brand: "WetterGetter",
   nav: {
     overview: "Aperçu",
-    forecast14: "Prévisions 14 jours",
+    forecast14: "Prévisions 16 jours",
     maps: "Cartes météo",
     radar: "Radar de pluie",
     air: "Qualité de l’air",
@@ -463,7 +463,7 @@ const fr: Dict = {
     airQuality: "Qualité de l’air",
     radarTitle: "Radar météo",
     hourly: "Prévisions horaires",
-    forecast14Title: "Prévisions 14 jours",
+    forecast14Title: "Prévisions 16 jours",
     uvAdvice: "Protection solaire conseillée",
     aqiHistory: "Évolution (IQA)",
     healthAdvice: "Conseil santé",
@@ -512,7 +512,7 @@ const fr: Dict = {
     title: "WetterGetter Premium",
     subtitle: "Plus de fonctions, sans publicité et des données encore plus précises.",
     features: [
-      "Prévisions 14 jours détaillées",
+      "Prévisions 16 jours détaillées",
       "Alertes météo en temps réel",
       "Cartes météo haute résolution",
       "Historique radar (90 min)",
@@ -529,8 +529,8 @@ const fr: Dict = {
     perYear: "/ an",
   },
   seo: {
-    homeTitle: "WetterGetter.de – Météo précise, radar de pluie & prévisions 14 jours",
-    homeDesc: "Météo actuelle dans le monde entier : température, radar de pluie, qualité de l’air, indice UV, vent et prévisions 14 jours. Données précises sur WetterGetter.de.",
+    homeTitle: "WetterGetter.de – Météo précise, radar de pluie & prévisions 16 jours",
+    homeDesc: "Météo actuelle dans le monde entier : température, radar de pluie, qualité de l’air, indice UV, vent et prévisions 16 jours. Données précises sur WetterGetter.de.",
   },
   faq: "Questions fréquentes",
 };

@@ -94,7 +94,16 @@ export function HeroCard({
 
       {/* Metrics */}
       <div className="mt-3">
-        <MetricsGrid current={current} dict={dict} locale={locale} />
+        <MetricsGrid
+          current={current}
+          dict={dict}
+          locale={locale}
+          pressureDelta={
+            forecast.hourly[3]?.pressure && forecast.hourly[0]?.pressure
+              ? forecast.hourly[3].pressure - forecast.hourly[0].pressure
+              : undefined
+          }
+        />
       </div>
     </section>
   );

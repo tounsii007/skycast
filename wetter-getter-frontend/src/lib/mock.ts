@@ -48,13 +48,16 @@ export function mockForecast(lat: number, lon: number): ForecastResponse {
       temperature: +t.toFixed(1),
       weatherCode: CODES[Math.floor(seeded(h + lon)() * CODES.length)],
       precipitationProbability: Math.floor(seeded(h + lat * 7)() * 70),
+      precipitation: +(seeded(h + lat)() * 1.6).toFixed(1),
       isDay: d,
       windSpeed: +(6 + seeded(h)() * 20).toFixed(0),
+      windGusts: +(12 + seeded(h + 2)() * 28).toFixed(0),
+      pressure: 1004 + Math.floor(seeded(h + 3)() * 24),
       uvIndex: +(d ? seeded(h + 1)() * 8 : 0).toFixed(1),
     };
   });
 
-  const daily: DayForecast[] = Array.from({ length: 14 }, (_, i) => {
+  const daily: DayForecast[] = Array.from({ length: 16 }, (_, i) => {
     const r = seeded(lat + lon + doy + i * 3);
     const mx = baseTemp + 3 + r() * 4;
     const mn = baseTemp - 4 - r() * 3;
@@ -72,6 +75,8 @@ export function mockForecast(lat: number, lon: number): ForecastResponse {
       uvIndexMax: +(3 + r() * 6).toFixed(1),
       windSpeedMax: +(12 + r() * 24).toFixed(0),
       daylightHours: +Math.max(6, dl + 6).toFixed(1),
+      sunshineHours: +Math.max(1, (dl + 6) * (0.35 + r() * 0.5)).toFixed(1),
+      snowfallSum: baseTemp < 2 ? +(r() * 6).toFixed(1) : 0,
     };
   });
 

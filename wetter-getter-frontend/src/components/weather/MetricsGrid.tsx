@@ -1,4 +1,4 @@
-import { Wind, Droplets, Sun, Gauge, Eye } from "lucide-react";
+import { Wind, Droplets, Sun, Gauge, Eye, CloudRain, TrendingUp, TrendingDown, MoveRight } from "lucide-react";
 import type { CurrentWeather } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
@@ -11,27 +11,44 @@ export function MetricsGrid({
   locale,
   wind = "kmh",
   className = "",
+  pressureDelta,
 }: {
   current: CurrentWeather;
   dict: Dict;
   locale: Locale;
   wind?: WindUnit;
   className?: string;
+  /** hPa change over the next ~3h — rendered as a tendency arrow (market gap). */
+  pressureDelta?: number;
 }) {
   const uv = uvBand(current.uvIndex, locale);
   const windUnit = wind === "mph" ? "mph" : "km/h";
+  const trend =
+    pressureDelta == null || Math.abs(pressureDelta) < 0.8 ? (
+      <span className="inline-flex items-center gap-1">hPa <MoveRight className="h-3 w-3" /></span>
+    ) : pressureDelta > 0 ? (
+      <span className="inline-flex items-center gap-1 text-emerald-400">hPa <TrendingUp className="h-3 w-3" /></span>
+    ) : (
+      <span className="inline-flex items-center gap-1 text-amber-400">hPa <TrendingDown className="h-3 w-3" /></span>
+    );
   const items = [
     {
       icon: <Wind className="h-4 w-4 text-cyan" />,
       label: dict.metrics.wind,
       value: `${Math.round(convertWind(current.windSpeed, wind))} ${windUnit}`,
-      sub: windDirLabel(current.windDirection, locale),
+      sub: `${windDirLabel(current.windDirection, locale)} · ${dict.metrics.gusts} ${Math.round(convertWind(current.windGusts, wind))}`,
     },
     {
       icon: <Droplets className="h-4 w-4 text-cyan" />,
       label: dict.metrics.humidity,
       value: `${current.humidity}%`,
       sub: `${dict.metrics.dewPoint} ${Math.round(current.dewPoint)}°`,
+    },
+    {
+      icon: <CloudRain className="h-4 w-4 text-cyan" />,
+      label: dict.metrics.precip,
+      value: `${(current.precipitation ?? 0).toFixed(1)} mm`,
+      sub: `${dict.metrics.cloudCover} ${current.cloudCover}%`,
     },
     {
       icon: <Sun className="h-4 w-4 text-sun" />,
@@ -43,18 +60,18 @@ export function MetricsGrid({
       icon: <Gauge className="h-4 w-4 text-cyan" />,
       label: dict.metrics.pressure,
       value: `${Math.round(current.pressure)}`,
-      sub: "hPa",
+      sub: trend,
     },
     {
       icon: <Eye className="h-4 w-4 text-cyan" />,
       label: dict.metrics.visibility,
       value: `${Math.round(current.visibility)} km`,
-      sub: `${dict.metrics.cloudCover} ${current.cloudCover}%`,
+      sub: "",
     },
   ];
 
   return (
-    <div className={`grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 ${className}`}>
+    <div className={`grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6 ${className}`}>
       {items.map((m) => (
         <div key={m.label} className="glass glass-hover rounded-xl p-3">
           <div className="flex items-center gap-1.5 text-ink-muted">

@@ -1,4 +1,4 @@
-import { Droplets, Wind } from "lucide-react";
+import { Droplets, Wind, Sun, Snowflake } from "lucide-react";
 import type { DayForecast } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
@@ -69,6 +69,10 @@ export function DailyList({
             </div>
             {detailed && (
               <div className="col-span-full flex items-center gap-4 text-[11px] text-ink-muted sm:col-span-1 sm:justify-end">
+                <span className="flex items-center gap-1"><Sun className="h-3 w-3 text-sun/70" /> {Math.round(day.sunshineHours ?? 0)}h</span>
+                {(day.snowfallSum ?? 0) >= 0.5 && (
+                  <span className="flex items-center gap-1 text-cyan"><Snowflake className="h-3 w-3" /> {day.snowfallSum.toFixed(0)} cm</span>
+                )}
                 <span className="flex items-center gap-1"><Wind className="h-3 w-3" /> {Math.round(day.windSpeedMax)} km/h</span>
                 <span>UV {Math.round(day.uvIndexMax)}</span>
               </div>

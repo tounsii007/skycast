@@ -44,10 +44,10 @@ export function forecastNarrative(name: string, f: ForecastResponse, locale: Loc
       (wind >= 30 ? ` Wind picks up to ${wind} km/h.` : "") +
       (uv >= 8 ? ` UV levels are very high (index ${uv}) — sun protection is advisable.` : "");
     const p2 =
-      `Over the next 14 days, ${dayName(warmest.date, locale)} looks warmest at around ${Math.round(warmest.tempMax)}°C, ` +
+      `Over the next ${days.length} days, ${dayName(warmest.date, locale)} looks warmest at around ${Math.round(warmest.tempMax)}°C, ` +
       `while ${dayName(coolest.date, locale)} stays coolest at about ${Math.round(coolest.tempMax)}°C. ` +
       (rainDays > 0
-        ? `Rain is likely on ${rainDays} of 14 days.`
+        ? `Rain is likely on ${rainDays} of ${days.length} days.`
         : `No day currently shows a high rain risk.`) +
       (Math.abs(delta) >= 2
         ? delta > 0
@@ -64,10 +64,10 @@ export function forecastNarrative(name: string, f: ForecastResponse, locale: Loc
       (wind >= 30 ? ` Le vent se renforce jusqu'à ${wind} km/h.` : "") +
       (uv >= 8 ? ` L'indice UV est très élevé (${uv}) — protection solaire recommandée.` : "");
     const p2 =
-      `Sur les 14 prochains jours, ${dayName(warmest.date, locale)} sera la journée la plus chaude avec environ ${Math.round(warmest.tempMax)}°C, ` +
+      `Sur les ${days.length} prochains jours, ${dayName(warmest.date, locale)} sera la journée la plus chaude avec environ ${Math.round(warmest.tempMax)}°C, ` +
       `tandis que ${dayName(coolest.date, locale)} restera la plus fraîche avec près de ${Math.round(coolest.tempMax)}°C. ` +
       (rainDays > 0
-        ? `De la pluie est probable ${rainDays} jours sur 14.`
+        ? `De la pluie est probable ${rainDays} jours sur ${days.length}.`
         : `Aucune journée ne présente actuellement un fort risque de pluie.`) +
       (Math.abs(delta) >= 2
         ? delta > 0
@@ -83,10 +83,10 @@ export function forecastNarrative(name: string, f: ForecastResponse, locale: Loc
     (wind >= 30 ? ` Der Wind frischt auf bis zu ${wind} km/h auf.` : "") +
     (uv >= 8 ? ` Die UV-Belastung ist sehr hoch (Index ${uv}) — Sonnenschutz ist ratsam.` : "");
   const p2 =
-    `In den kommenden 14 Tagen wird der ${dayName(warmest.date, locale)} mit rund ${Math.round(warmest.tempMax)}°C der wärmste Tag, ` +
+    `In den kommenden ${days.length} Tagen wird der ${dayName(warmest.date, locale)} mit rund ${Math.round(warmest.tempMax)}°C der wärmste Tag, ` +
     `der ${dayName(coolest.date, locale)} bleibt mit etwa ${Math.round(coolest.tempMax)}°C am kühlsten. ` +
     (rainDays > 0
-      ? `An ${rainDays} von 14 Tagen ist Regen wahrscheinlich.`
+      ? `An ${rainDays} von ${days.length} Tagen ist Regen wahrscheinlich.`
       : `Aktuell zeigt kein Tag ein hohes Regenrisiko.`) +
     (Math.abs(delta) >= 2
       ? delta > 0

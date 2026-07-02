@@ -12,3 +12,4 @@ next-env.d.ts
 # Local IDE/session config
 .claude/
 scripts/.europe-state.json
+scripts/.metros-state.json

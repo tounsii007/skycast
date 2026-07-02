@@ -55,7 +55,7 @@ export async function GET(req: NextRequest) {
         </div>
 
         <div style={{ fontSize: 28, color: "#64748b" }}>
-          Wetter · Regenradar · Luftqualität · 14-Tage-Prognose
+          Wetter · Regenradar · Luftqualität · 16-Tage-Prognose
         </div>
       </div>
     ),

@@ -35,22 +35,22 @@ export function countryHubTexts(label: string, total: number, locale: Locale) {
   if (locale === "en") return {
     h1: `Weather in ${label}`,
     title: `Weather ${label} – forecasts for cities & places`,
-    description: `Weather for ${n} places in ${label}: current conditions, rain radar, air quality and 14-day forecast for every city, town and district.`,
-    intro: `Current weather and 14-day forecasts for ${n} places in ${label} — from major cities down to villages and districts.`,
+    description: `Weather for ${n} places in ${label}: current conditions, rain radar, air quality and 16-day forecast for every city, town and district.`,
+    intro: `Current weather and 16-day forecasts for ${n} places in ${label} — from major cities down to villages and districts.`,
     topCities: `Popular places in ${label}`,
   };
   if (locale === "fr") return {
     h1: `Météo en ${label}`,
     title: `Météo ${label} – prévisions pour villes & localités`,
-    description: `Météo pour ${n} localités en ${label} : conditions actuelles, radar de pluie, qualité de l'air et prévisions 14 jours pour chaque ville et quartier.`,
-    intro: `Météo actuelle et prévisions 14 jours pour ${n} localités en ${label} — des grandes villes aux villages et quartiers.`,
+    description: `Météo pour ${n} localités en ${label} : conditions actuelles, radar de pluie, qualité de l'air et prévisions 16 jours pour chaque ville et quartier.`,
+    intro: `Météo actuelle et prévisions 16 jours pour ${n} localités en ${label} — des grandes villes aux villages et quartiers.`,
     topCities: `Localités populaires en ${label}`,
   };
   return {
     h1: `Wetter ${label}`,
     title: `Wetter ${label} – Vorhersage für Städte & Orte`,
-    description: `Wetter für ${n} Orte in ${label}: aktuelle Werte, Regenradar, Luftqualität und 14-Tage-Prognose für jede Stadt, jede Gemeinde und jeden Ortsteil.`,
-    intro: `Aktuelles Wetter und 14-Tage-Prognosen für ${n} Orte in ${label} — von der Großstadt bis zum Ortsteil.`,
+    description: `Wetter für ${n} Orte in ${label}: aktuelle Werte, Regenradar, Luftqualität und 16-Tage-Prognose für jede Stadt, jede Gemeinde und jeden Ortsteil.`,
+    intro: `Aktuelles Wetter und 16-Tage-Prognosen für ${n} Orte in ${label} — von der Großstadt bis zum Ortsteil.`,
     topCities: `Beliebte Orte in ${label}`,
   };
 }

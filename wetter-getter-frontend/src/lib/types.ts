@@ -33,8 +33,12 @@ export interface HourForecast {
   temperature: number;
   weatherCode: number;
   precipitationProbability: number;
+  /** Amount in mm (market standard next to the probability). */
+  precipitation: number;
   isDay: boolean;
   windSpeed: number;
+  windGusts: number;
+  pressure: number;
   uvIndex: number;
 }
 
@@ -50,6 +54,10 @@ export interface DayForecast {
   uvIndexMax: number;
   windSpeedMax: number;
   daylightHours: number;
+  /** Actual sunshine duration in hours (≠ daylight). */
+  sunshineHours: number;
+  /** Snowfall sum in cm. */
+  snowfallSum: number;
 }
 
 export interface ModelComparison {

@@ -63,12 +63,16 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
       "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "relative_humidity_2m",
       "surface_pressure", "precipitation", "cloud_cover", "visibility", "dew_point_2m",
     ].join(","),
-    hourly: ["temperature_2m", "weather_code", "precipitation_probability", "is_day", "wind_speed_10m", "uv_index"].join(","),
+    hourly: [
+      "temperature_2m", "weather_code", "precipitation_probability", "precipitation",
+      "is_day", "wind_speed_10m", "wind_gusts_10m", "surface_pressure", "uv_index",
+    ].join(","),
     daily: [
       "weather_code", "temperature_2m_max", "temperature_2m_min", "precipitation_probability_max",
       "precipitation_sum", "sunrise", "sunset", "uv_index_max", "wind_speed_10m_max", "daylight_duration",
+      "sunshine_duration", "snowfall_sum",
     ].join(","),
-    forecast_days: "14",
+    forecast_days: "16",
   });
   const d = await fetchJson(`${OM_FORECAST}?${params}`, 900);
   const cur = d.current ?? {};
@@ -87,8 +91,11 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
       temperature: h.temperature_2m?.[idx] ?? 0,
       weatherCode: h.weather_code?.[idx] ?? 0,
       precipitationProbability: h.precipitation_probability?.[idx] ?? 0,
+      precipitation: h.precipitation?.[idx] ?? 0,
       isDay: (h.is_day?.[idx] ?? 1) === 1,
       windSpeed: h.wind_speed_10m?.[idx] ?? 0,
+      windGusts: h.wind_gusts_10m?.[idx] ?? 0,
+      pressure: h.surface_pressure?.[idx] ?? 0,
       uvIndex: h.uv_index?.[idx] ?? 0,
     };
   });
@@ -105,6 +112,8 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
     uvIndexMax: dy.uv_index_max?.[i] ?? 0,
     windSpeedMax: dy.wind_speed_10m_max?.[i] ?? 0,
     daylightHours: (dy.daylight_duration?.[i] ?? 0) / 3600,
+    sunshineHours: (dy.sunshine_duration?.[i] ?? 0) / 3600,
+    snowfallSum: dy.snowfall_sum?.[i] ?? 0,
   }));
 
   return {

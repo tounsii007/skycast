@@ -36,6 +36,10 @@ export function HourlyStrip({
           <span className="flex items-center gap-0.5 text-[10px] text-cyan">
             <Droplets className="h-2.5 w-2.5" /> {h.precipitationProbability}%
           </span>
+          {/* Amount (mm) next to the probability — market standard on hourly views. */}
+          <span className="text-[10px] text-ink-muted">
+            {(h.precipitation ?? 0) >= 0.1 ? `${h.precipitation.toFixed(1)} mm` : "–"}
+          </span>
         </div>
       ))}
     </div>

@@ -19,7 +19,9 @@
     "districts:de-quartiere": "node scripts/import-osm-admin.mjs DE 47.2 5.8 55.1 15.1 1.6 11 PPLX",
     "districts:europe": "node scripts/import-osm-europe.mjs",
     "districts:fix-cc": "node scripts/fix-osm-country.mjs",
-    "districts:vacuum": "node scripts/db-maintain.mjs"
+    "districts:vacuum": "node scripts/db-maintain.mjs",
+    "districts:metros": "node scripts/import-osm-metros.mjs",
+    "districts:world-pplx": "node scripts/import-geonames-pplx.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",
