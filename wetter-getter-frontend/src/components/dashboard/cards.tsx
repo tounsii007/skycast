@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 import { SECTIONS } from "@/components/shell/nav";
 import { aqiBand, uvBand, fmtTimeShort, windDirLabel } from "@/lib/weather";
+import { getWaterTemp } from "@/lib/api";
 import { moonInfo } from "@/lib/astro";
 import { MoonVisual } from "@/components/ui/MoonVisual";
 import { sunArcProgress } from "@/lib/astro";
@@ -238,18 +239,24 @@ const WATER_BODY: Record<string, { de: string; en: string; fr: string }> = {
   IT: { de: "Mittelmeer", en: "Mediterranean", fr: "Méditerranée" }, US: { de: "Atlantik", en: "Atlantic", fr: "Atlantique" },
   AE: { de: "Persischer Golf", en: "Persian Gulf", fr: "Golfe Persique" }, AU: { de: "Pazifik", en: "Pacific", fr: "Pacifique" },
 };
-export function WaterTempCard({ forecast, city, dict, locale }: { forecast: ForecastResponse; city: CityRef; dict: Dict; locale: Locale }) {
+export async function WaterTempCard({ forecast, city, dict, locale }: { forecast: ForecastResponse; city: CityRef; dict: Dict; locale: Locale }) {
+  // Real sea-surface temperature (Open-Meteo Marine) for coastal places;
+  // inland (no sea cell nearby) falls back to the daily-mean estimate.
+  const sst = await getWaterTemp(city.lat, city.lon);
   const means = forecast.daily.slice(0, 5).map((d) => (d.tempMax + d.tempMin) / 2);
   const avg = means.reduce((a, b) => a + b, 0) / (means.length || 1);
-  const water = Math.max(2, Math.min(29, Math.round(avg - 3)));
+  const water = sst != null ? Math.round(sst) : Math.max(2, Math.min(29, Math.round(avg - 3)));
   const body = WATER_BODY[city.countryCode]?.[locale as "de" | "en" | "fr"]
     ?? (locale === "en" ? "Surface" : locale === "fr" ? "Surface" : "Gewässer");
+  const src = sst != null
+    ? (locale === "en" ? "sea surface" : locale === "fr" ? "surface mer" : "Meeresoberfläche")
+    : (locale === "en" ? "est." : locale === "fr" ? "est." : "geschätzt");
   return (
     <StatCard
       title={dict.metrics.waterTemp}
       icon={<Waves className="h-8 w-8 text-cyan" />}
       value={`${water}°C`}
-      sub={`${body} · ${locale === "en" ? "est." : locale === "fr" ? "est." : "geschätzt"}`}
+      sub={`${body} · ${src}`}
     />
   );
 }

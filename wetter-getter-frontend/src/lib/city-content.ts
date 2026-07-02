@@ -29,6 +29,11 @@ export function forecastNarrative(name: string, f: ForecastResponse, locale: Loc
   const uv = Math.round(today.uvIndexMax);
 
   const days = f.daily;
+  // Snow line (m): freezing level minus ~300 m, only mentioned when snow is forecast.
+  const snowToday = (today.snowfallSum ?? 0) >= 0.5;
+  const snowLine = snowToday
+    ? Math.max(0, Math.round(((f.hourly[0]?.freezingLevel ?? 0) - 300) / 100) * 100)
+    : null;
   const warmest = days.reduce((a, b) => (b.tempMax > a.tempMax ? b : a));
   const coolest = days.reduce((a, b) => (b.tempMax < a.tempMax ? b : a));
   const rainDays = days.filter((d) => d.precipitationProbability >= 50).length;
@@ -42,7 +47,8 @@ export function forecastNarrative(name: string, f: ForecastResponse, locale: Loc
       `Today in ${name} the weather is ${cond}, with highs around ${max}°C and lows near ${min}°C.` +
       (rain >= 30 ? ` The chance of precipitation reaches ${rain}%.` : ` Precipitation is unlikely (${rain}%).`) +
       (wind >= 30 ? ` Wind picks up to ${wind} km/h.` : "") +
-      (uv >= 8 ? ` UV levels are very high (index ${uv}) — sun protection is advisable.` : "");
+      (uv >= 8 ? ` UV levels are very high (index ${uv}) — sun protection is advisable.` : "") +
+      (snowLine != null ? ` Snow is expected; the snow line sits at roughly ${snowLine} m.` : "");
     const p2 =
       `Over the next ${days.length} days, ${dayName(warmest.date, locale)} looks warmest at around ${Math.round(warmest.tempMax)}°C, ` +
       `while ${dayName(coolest.date, locale)} stays coolest at about ${Math.round(coolest.tempMax)}°C. ` +
@@ -62,7 +68,8 @@ export function forecastNarrative(name: string, f: ForecastResponse, locale: Loc
       `Aujourd'hui à ${name}, le temps est ${cond}, avec des maximales autour de ${max}°C et des minimales proches de ${min}°C.` +
       (rain >= 30 ? ` La probabilité de précipitations atteint ${rain} %.` : ` Les précipitations sont peu probables (${rain} %).`) +
       (wind >= 30 ? ` Le vent se renforce jusqu'à ${wind} km/h.` : "") +
-      (uv >= 8 ? ` L'indice UV est très élevé (${uv}) — protection solaire recommandée.` : "");
+      (uv >= 8 ? ` L'indice UV est très élevé (${uv}) — protection solaire recommandée.` : "") +
+      (snowLine != null ? ` De la neige est attendue ; la limite pluie-neige se situe vers ${snowLine} m.` : "");
     const p2 =
       `Sur les ${days.length} prochains jours, ${dayName(warmest.date, locale)} sera la journée la plus chaude avec environ ${Math.round(warmest.tempMax)}°C, ` +
       `tandis que ${dayName(coolest.date, locale)} restera la plus fraîche avec près de ${Math.round(coolest.tempMax)}°C. ` +
@@ -81,7 +88,8 @@ export function forecastNarrative(name: string, f: ForecastResponse, locale: Loc
     `Heute ist es in ${name} ${cond} bei Höchstwerten um ${max}°C und Tiefstwerten nahe ${min}°C.` +
     (rain >= 30 ? ` Die Regenwahrscheinlichkeit erreicht ${rain}%.` : ` Niederschlag ist unwahrscheinlich (${rain}%).`) +
     (wind >= 30 ? ` Der Wind frischt auf bis zu ${wind} km/h auf.` : "") +
-    (uv >= 8 ? ` Die UV-Belastung ist sehr hoch (Index ${uv}) — Sonnenschutz ist ratsam.` : "");
+    (uv >= 8 ? ` Die UV-Belastung ist sehr hoch (Index ${uv}) — Sonnenschutz ist ratsam.` : "") +
+    (snowLine != null ? ` Es wird Schnee erwartet — die Schneefallgrenze liegt bei etwa ${snowLine} m.` : "");
   const p2 =
     `In den kommenden ${days.length} Tagen wird der ${dayName(warmest.date, locale)} mit rund ${Math.round(warmest.tempMax)}°C der wärmste Tag, ` +
     `der ${dayName(coolest.date, locale)} bleibt mit etwa ${Math.round(coolest.tempMax)}°C am kühlsten. ` +

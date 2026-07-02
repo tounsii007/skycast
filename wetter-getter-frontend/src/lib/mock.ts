@@ -54,6 +54,7 @@ export function mockForecast(lat: number, lon: number): ForecastResponse {
       windGusts: +(12 + seeded(h + 2)() * 28).toFixed(0),
       pressure: 1004 + Math.floor(seeded(h + 3)() * 24),
       uvIndex: +(d ? seeded(h + 1)() * 8 : 0).toFixed(1),
+      freezingLevel: Math.max(0, Math.round(1500 + baseTemp * 150)),
     };
   });
 
