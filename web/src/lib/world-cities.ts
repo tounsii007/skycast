@@ -17,4 +17,4 @@ export interface City {
 //   • lib/outlook-cities.ts — top 200/country, for the /outlook map (country-geo)
 //   • lib/nearby-pool.ts     — worldwide pop >= 30000, for the /travel "Nearby" scan
 // So world-cities.ts is now just the shared `City` type (a few bytes), and SEO/runtime
-// reads go to the DB (lib/db/*). 1,327,905 places were generated into the subsets below.
+// reads go to the DB (lib/db/*). 1,327,904 places were generated into the subsets below.
