@@ -250,8 +250,9 @@ export async function cityDistricts(
               SELECT 1 FROM places s
                WHERE s.country_code = $3 AND s.feature_code <> 'PPLX' AND s.population >= 15000
                  AND f_unaccent(lower(s.name)) = f_unaccent(lower(places.name))
-                 AND abs(s.latitude - places.latitude) < 0.05
-                 AND abs(s.longitude - places.longitude) < 0.05
+                 -- BETWEEN (not abs()<) so the (country, lat, lon) index can range-scan.
+                 AND s.latitude BETWEEN places.latitude - 0.05 AND places.latitude + 0.05
+                 AND s.longitude BETWEEN places.longitude - 0.05 AND places.longitude + 0.05
             )
           ORDER BY f_unaccent(lower(name)), population DESC NULLS LAST
        ) x
