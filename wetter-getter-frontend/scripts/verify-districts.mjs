@@ -84,5 +84,23 @@ console.log(`\nTOTAL: ${totalHave}/${totalWant} (${((totalHave / totalWant) * 10
   console.log(`Boundary relations     ${rows[0].c} (min 5000) ${ok ? "OK" : "MISSING"}`);
   if (!ok) fail = true;
 }
+
+// European spot checks — only countries whose import batch is complete (extend as the
+// queue finishes more countries).
+const EU_SPOTS = [
+  ["AT", ["Floridsdorf", "Hietzing", "Leopoldstadt", "Meidling"]],
+  ["CH", ["Wipkingen", "Wiedikon", "Les Eaux-Vives", "Oerlikon"]],
+  ["NL", ["Jordaan", "De Pijp", "Lombok", "Scheveningen"]],
+  ["BE", ["Borgerhout", "Ixelles", "Sint-Andries", "Molenbeek"]],
+];
+for (const [cc, names] of EU_SPOTS) {
+  const { rows } = await p.query(
+    "SELECT count(DISTINCT name)::int c FROM places WHERE name = ANY($1::text[])",
+    [names]
+  );
+  const ok = rows[0].c === names.length;
+  console.log(`EU ${cc}                  ${rows[0].c}/${names.length} ${ok ? "OK" : "MISSING"}`);
+  if (!ok) fail = true;
+}
 await p.end();
 process.exit(fail ? 1 : 0);
