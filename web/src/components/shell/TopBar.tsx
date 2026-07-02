@@ -167,9 +167,9 @@ function LanguagePicker() {
             aria-label={t("lbl.language")}
             aria-activedescendant={LOCALES[active] ? optionId(active) : undefined}
             onKeyDown={onListKey}
-            className="absolute end-0 top-[46px] z-50 max-h-[min(60vh,26rem)] w-60 overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#0e1626]/97 p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl outline-none"
+            className="absolute end-0 top-[46px] z-50 max-h-[min(60vh,26rem)] w-60 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-menu p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl outline-none"
           >
-            <li className="eyebrow sticky top-0 z-10 -mx-1.5 -mt-1.5 bg-[#0e1626]/97 px-4.5 pb-2 pt-3 text-[11px] font-semibold text-ink-dim backdrop-blur-2xl" aria-hidden="true">
+            <li className="eyebrow sticky top-0 z-10 -mx-1.5 -mt-1.5 bg-menu px-4.5 pb-2 pt-3 text-[11px] font-semibold text-ink-dim backdrop-blur-2xl" aria-hidden="true">
               {t("lbl.language")}
             </li>
             {LOCALES.map((l, i) => (
@@ -181,13 +181,13 @@ function LanguagePicker() {
                 onClick={() => commit(l.code)}
                 onMouseEnter={() => setActive(i)}
                 className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-start text-sm transition ${
-                  i === active ? "bg-white/10 text-ink" : "hover:bg-white/5"
+                  i === active ? "bg-veil-strong text-ink" : "hover:bg-veil"
                 }`}
               >
                 <Flag code={l.country} className="text-base" />
                 <span className="min-w-0 flex-1 truncate text-ink">{l.name}</span>
                 {!REVIEWED_LOCALES.has(l.code) && (
-                  <span className="shrink-0 rounded bg-white/8 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-dim">
+                  <span className="shrink-0 rounded bg-veil-strong px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-dim">
                     beta
                   </span>
                 )}
@@ -236,7 +236,7 @@ function InfoMenu() {
             role="menu"
             aria-label={menuLabel}
             onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); setOpen(false); } }}
-            className="absolute end-0 top-[46px] z-50 w-52 rounded-2xl border border-white/10 bg-[#0e1626]/97 p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
+            className="absolute end-0 top-[46px] z-50 w-52 rounded-2xl border border-border bg-menu p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
           >
             <p className="eyebrow -mx-1.5 -mt-1.5 px-4.5 pb-2 pt-3 text-[11px] font-semibold text-ink-dim" aria-hidden="true">{menuLabel}</p>
             {items.map((it) => (
@@ -245,7 +245,7 @@ function InfoMenu() {
                 href={it.href}
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:bg-white/5 hover:text-ink"
+                className="block rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:bg-veil hover:text-ink"
               >
                 {it.label}
               </Link>
@@ -273,7 +273,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         {pageCity ? (
           <Flag code={pageCity.countryCode} className="shrink-0 text-base" />
         ) : !resolved ? (
-          <span className="size-4 shrink-0 animate-pulse rounded-full bg-white/10" aria-hidden="true" />
+          <span className="size-4 shrink-0 animate-pulse rounded-full bg-veil-strong" aria-hidden="true" />
         ) : place.countryCode ? (
           <Flag code={place.countryCode} className="shrink-0 text-base" />
         ) : (
@@ -283,7 +283,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           <span className="truncate font-semibold text-ink">{localizedCity(pageCity.name, code)}</span>
         ) : !resolved ? (
           // Neutral placeholder while the place resolves — never the SF default.
-          <span className="h-3.5 w-28 animate-pulse rounded bg-white/10" aria-hidden="true" />
+          <span className="h-3.5 w-28 animate-pulse rounded bg-veil-strong" aria-hidden="true" />
         ) : (
           <span className="truncate font-semibold text-ink">{localizedCity(canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude }), code)}</span>
         )}
@@ -295,7 +295,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           </span>
         )}
         {info && !pageCity && resolved && (
-          <span className="ms-1 hidden rounded-full bg-white/5 px-2.5 py-0.5 text-xs text-ink-soft md:inline">
+          <span className="ms-1 hidden rounded-full bg-veil px-2.5 py-0.5 text-xs text-ink-soft md:inline">
             {conditionLabel(info.kind, code)}
           </span>
         )}

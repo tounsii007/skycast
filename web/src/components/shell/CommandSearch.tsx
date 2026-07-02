@@ -278,7 +278,7 @@ export function CommandSearch({ open, onClose }: Props) {
               <button
                 onClick={onClose}
                 aria-label={t("act.close")}
-                className="rounded-lg p-1 text-ink-dim transition hover:bg-white/5 hover:text-ink"
+                className="rounded-lg p-1 text-ink-dim transition hover:bg-veil hover:text-ink"
               >
                 <X className="size-4" />
               </button>
@@ -287,7 +287,7 @@ export function CommandSearch({ open, onClose }: Props) {
             <div className="max-h-[46vh] overflow-y-auto p-2">
               <button
                 onClick={useMyLocation}
-                className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-start transition hover:bg-white/5"
+                className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-start transition hover:bg-veil"
               >
                 <span className="grid size-9 place-items-center rounded-xl bg-brand/15 text-brand">
                   {locating ? (
@@ -337,7 +337,7 @@ export function CommandSearch({ open, onClose }: Props) {
                     <div
                       key={`${p.id}-${i}`}
                       className={`flex items-center gap-1 rounded-2xl pe-1.5 transition ${
-                        i === active ? "bg-white/8" : "hover:bg-white/5"
+                        i === active ? "bg-veil-strong" : "hover:bg-veil"
                       }`}
                     >
                       <button
@@ -348,7 +348,7 @@ export function CommandSearch({ open, onClose }: Props) {
                         onClick={() => choose(p)}
                         className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 py-2.5 text-start"
                       >
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/5 text-lg">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-veil text-lg">
                           <Flag code={p.countryCode} />
                         </span>
                         <span className="min-w-0 flex-1">
@@ -359,7 +359,7 @@ export function CommandSearch({ open, onClose }: Props) {
                         </span>
                         <span className="flex items-center gap-2 text-xs text-ink-dim">
                           {p.population ? `${(p.population / 1000).toFixed(0)}k` : ""}
-                          <span className="rounded-full bg-white/5 px-2 py-0.5">{t(placeTypeKey(p.featureCode))}</span>
+                          <span className="rounded-full bg-veil px-2 py-0.5">{t(placeTypeKey(p.featureCode))}</span>
                         </span>
                       </button>
                       <FavoriteStar

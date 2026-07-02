@@ -68,15 +68,15 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
       <div
         key={keyHint}
         className={cn(
-          "group flex items-center gap-2 rounded-2xl pe-1.5 transition hover:bg-white/5",
-          c.id === place.id && "bg-white/5",
+          "group flex items-center gap-2 rounded-2xl pe-1.5 transition hover:bg-veil",
+          c.id === place.id && "bg-veil",
         )}
       >
         <button
           onClick={() => setPlace(c)}
           className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 py-2 text-start"
         >
-          <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-white/5 text-base">
+          <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-veil text-base">
             <Flag code={c.countryCode} />
           </span>
           <span className="min-w-0 flex-1">
@@ -126,7 +126,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
               aria-current={active ? "page" : undefined}
               className={cn(
                 "group animate-rise relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition",
-                active ? "glass text-ink" : "text-ink-soft hover:bg-white/5 hover:text-ink",
+                active ? "glass text-ink" : "text-ink-soft hover:bg-veil hover:text-ink",
               )}
               style={{ animationDelay: `${i * 0.03}s` }}
             >
