@@ -85,6 +85,8 @@ const DEEP = {
   BS: 0, BB: 0, PR: 0,
   // South America — full settlement depth (2026-07 expansion).
   AR: 0, BO: 0, EC: 0, GY: 0, PE: 0, PY: 0, SR: 0, UY: 0, VE: 0, GF: 0,
+  // Africa / MENA / Southern Europe — full settlement depth (2026-07 expansion).
+  ZA: 0, LY: 0, GR: 0, MT: 0,
   // Remaining missing countries — micro / island / territory states whose largest
   // city is < 30k (so the worldwide pass never included them). Full settlement depth.
   AD: 0, AI: 0, AS: 0, AW: 0, AX: 0, BL: 0, BM: 0, BQ: 0, BV: 0, CC: 0, CK: 0, CX: 0,

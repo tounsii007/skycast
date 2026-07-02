@@ -530,6 +530,8 @@ export const FULL_INDEX_COUNTRIES = new Set<string>([
   "GT", "BZ", "SV", "HN", "NI", "CR", "PA", "CU", "DO", "HT", "JM", "TT", "BS", "BB", "PR",
   // South America — full settlement depth (2026-07 expansion).
   "AR", "BO", "EC", "GY", "PE", "PY", "SR", "UY", "VE", "GF",
+  // Africa / MENA / Southern Europe — full settlement depth (2026-07 expansion).
+  "ZA", "LY", "GR", "MT",
   // Remaining missing countries (micro / island / territory states).
   "AD", "AI", "AS", "AW", "AX", "BL", "BM", "BQ", "BV", "CC", "CK", "CX", "DM", "FK",
   "FM", "FO", "GD", "GG", "GI", "GL", "GS", "HM", "IM", "IO", "JE", "KN", "KY", "LC",

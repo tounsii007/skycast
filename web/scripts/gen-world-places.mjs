@@ -85,6 +85,8 @@ const PRIORITY = [
   "MX", "GT", "BZ", "SV", "HN", "NI", "CR", "PA", "CU", "DO", "HT", "JM", "TT", "BS", "BB", "PR",
   // South America — full settlement depth (2026-07 expansion).
   "AR", "BO", "BR", "CL", "CO", "EC", "GY", "PE", "PY", "SR", "UY", "VE", "GF",
+  // Africa / MENA / Southern Europe — full settlement depth (2026-07 expansion).
+  "ZA", "MA", "TN", "LY", "LB", "LU", "PT", "TR", "ES", "GR", "MT",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
@@ -92,8 +94,8 @@ const PRIORITY = [
 // their pop>=500 towns, so the cap mainly trims a mega-country's tiny-hamlet tail.
 const PRIORITY2 = [
   "NO", "DK", "FI", "IS", "GL", "NZ",
-  "ZA", "EG", "NG", "KE", "MA", "GH", "TN", "DZ", "ET", "TZ", "UG", "SN", "JP", "KR", "TH",
-  "VN", "PH", "MY", "ES", "IT", "PT", "GR", "PL", "RO", "CZ", "HU", "SA", "RU", "ID", "TR",
+  "EG", "NG", "KE", "GH", "DZ", "ET", "TZ", "UG", "SN", "JP", "KR", "TH",
+  "VN", "PH", "MY", "IT", "PL", "RO", "CZ", "HU", "SA", "RU", "ID",
 ];
 const CAP2 = 18000; // max settlements per second-tier country
 // Real settlements (drop historical/abandoned PPLH/PPLQ/PPLW). PPLX (sections of a
