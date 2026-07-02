@@ -1,11 +1,13 @@
-import type { CurrentWeather, DayPoint, Forecast, HourPoint } from "./types";
+import type { AirQuality, CurrentWeather, DayPoint, Forecast, HourPoint } from "./types";
 
-// Shared WEATHERVIO Spring Boot backend — the same API the mobile app calls.
-// OPTIONAL: the web app's primary source is Open-Meteo directly. The backend is
-// used ONLY when explicitly configured via NEXT_PUBLIC_WEATHERVIO_API, so a default
-// build never fires a cross-origin request at a backend that may not be running
-// (which would surface as a CSP / connection-refused error in the console). When
-// set, its origin must also be in the connect-src allowlist (next.config.ts).
+// Shared WEATHERVIO Spring Boot backend — the same API the mobile app and the
+// WetterGetter frontend call. When configured via NEXT_PUBLIC_WEATHERVIO_API it is
+// the PRIMARY source (aggregated multi-model forecast); the same-origin /api/*
+// proxy routes remain the transparent fallback. With the env unset, every helper
+// here is a no-op, so a default build never fires a cross-origin request at a
+// backend that may not be running (which would surface as a CSP /
+// connection-refused error in the console). When set, its origin must also be in
+// the connect-src allowlist (next.config.ts).
 const BASE = process.env.NEXT_PUBLIC_WEATHERVIO_API;
 
 /** Combine signals into one that aborts when any does. Prefers the native
@@ -46,6 +48,8 @@ interface RawBackend {
   current: Record<string, number | string | boolean>;
   hourly: Array<Record<string, number | string | boolean>>;
   daily: Array<Record<string, number | string | boolean>>;
+  /** Cross-model agreement (Open-Meteo vs MET Norway) — deltaC feeds tempSpread. */
+  modelComparison?: { deltaC?: number | null };
 }
 
 /**
@@ -113,6 +117,8 @@ function map(d: RawBackend): Forecast {
     precipitation: n(h.precipitation),
     uvIndex: n(h.uvIndex),
     cloudCover: n(h.cloudCover),
+    pressure: n(h.pressure),
+    visibility: n(h.visibility),
   }));
   const daily: DayPoint[] = d.daily.map((day) => ({
     date: String(day.date),
@@ -127,5 +133,77 @@ function map(d: RawBackend): Forecast {
     windSpeedMax: n(day.windSpeedMax),
     windGustsMax: n(day.windGustsMax),
   }));
-  return { latitude: d.latitude, longitude: d.longitude, timezone: d.timezone, current, hourly, daily };
+  const deltaC = d.modelComparison?.deltaC;
+  return {
+    latitude: d.latitude,
+    longitude: d.longitude,
+    timezone: d.timezone,
+    current,
+    hourly,
+    daily,
+    ...(typeof deltaC === "number" && Number.isFinite(deltaC) ? { tempSpread: deltaC } : {}),
+  };
+}
+
+interface RawBackendAir {
+  time?: string;
+  aqi: number;
+  pm25: number;
+  pm10: number;
+  ozone: number;
+  no2: number;
+  so2: number;
+  co: number;
+  dust: number;
+  pollen?: Record<string, number>;
+}
+
+/**
+ * Best-effort air quality from the WEATHERVIO backend — same PRIMARY-when-configured
+ * contract as backendForecast(); callers fall back to the same-origin /api/air route.
+ */
+export async function backendAirQuality(
+  lat: number,
+  lon: number,
+  signal?: AbortSignal,
+): Promise<AirQuality | null> {
+  if (!BASE) return null;
+  try {
+    const budget = AbortSignal.timeout(4000);
+    const sig = signal ? anySignal([signal, budget]) : budget;
+    const res = await fetch(`${BASE}/air-quality?lat=${lat}&lon=${lon}`, { signal: sig });
+    if (!res.ok) return null;
+    return mapAir((await res.json()) as RawBackendAir);
+  } catch {
+    return null;
+  }
+}
+
+function mapAir(d: RawBackendAir): AirQuality {
+  // Backend pollen keys are already stripped ("alder", "birch", …); absent species
+  // stay undefined so the UI can distinguish "no data" from a zero reading.
+  const pollen = d.pollen ?? {};
+  const p = (k: string): number | undefined => {
+    const v = pollen[k];
+    return typeof v === "number" && Number.isFinite(v) ? v : undefined;
+  };
+  return {
+    time: String(d.time ?? ""),
+    aqi: n(d.aqi),
+    pm25: n(d.pm25),
+    pm10: n(d.pm10),
+    ozone: n(d.ozone),
+    no2: n(d.no2),
+    so2: n(d.so2),
+    co: n(d.co),
+    dust: n(d.dust),
+    pollen: {
+      alder: p("alder"),
+      birch: p("birch"),
+      grass: p("grass"),
+      mugwort: p("mugwort"),
+      olive: p("olive"),
+      ragweed: p("ragweed"),
+    },
+  };
 }

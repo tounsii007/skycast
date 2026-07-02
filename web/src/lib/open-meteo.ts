@@ -1,4 +1,4 @@
-import { backendForecast, num } from "./weathervio-api";
+import { backendAirQuality, backendForecast, num } from "./weathervio-api";
 import type {
   AirQuality,
   CurrentWeather,
@@ -230,27 +230,22 @@ export async function getForecast(
   signal?: AbortSignal,
   tz?: string,
 ): Promise<Forecast> {
-  // PRIMARY: the same-origin /api/forecast route. It proxies Open-Meteo and, when
-  // that upstream is down/throttled, transparently falls back to MET Norway —
-  // so this is the path that carries our real resilience story. The optional
-  // WEATHERVIO backend (direct cross-origin, multi-model) is consulted ONLY if this
-  // primary path fails AND a backend is configured; with NEXT_PUBLIC_WEATHERVIO_API
-  // unset, backendForecast() is a no-op and behavior is unchanged.
-  let d: RawForecast;
-  try {
-    // Pass the location's known IANA zone so a MET Norway fallback can report
-    // DST-correct local times (its compact product carries no zone of its own).
-    const tzParam = tz ? `&tz=${encodeURIComponent(tz)}` : "";
-    const url = `${API_FORECAST}?lat=${lat}&lon=${lon}${tzParam}`;
-    d = await getJSON<RawForecast>(url, signal);
-    assertForecastShape(d);
-  } catch (e) {
-    // Don't swallow a genuine client abort into the backend fallback.
-    if ((e as { name?: string })?.name === "AbortError") throw e;
-    const viaBackend = await backendForecast(lat, lon, signal);
-    if (viaBackend) return viaBackend;
-    throw e;
-  }
+  // PRIMARY: the shared WEATHERVIO backend (aggregated multi-model forecast — the
+  // same source the mobile app and the WetterGetter frontend consume) whenever
+  // NEXT_PUBLIC_WEATHERVIO_API is configured. backendForecast() is best-effort:
+  // any failure (down, slow, aborted) yields null and we transparently continue
+  // on the same-origin /api/forecast route, which proxies Open-Meteo and falls
+  // back to MET Norway when that upstream is down/throttled. With the env unset,
+  // backendForecast() is a no-op and the route stays the sole path.
+  const viaBackend = await backendForecast(lat, lon, signal);
+  if (viaBackend) return viaBackend;
+
+  // Pass the location's known IANA zone so a MET Norway fallback can report
+  // DST-correct local times (its compact product carries no zone of its own).
+  const tzParam = tz ? `&tz=${encodeURIComponent(tz)}` : "";
+  const url = `${API_FORECAST}?lat=${lat}&lon=${lon}${tzParam}`;
+  const d = await getJSON<RawForecast>(url, signal);
+  assertForecastShape(d);
 
   return mapRawForecast(d);
 }
@@ -646,6 +641,11 @@ export async function getAirQuality(
   lon: number,
   signal?: AbortSignal,
 ): Promise<AirQuality> {
+  // Same PRIMARY/fallback contract as getForecast: WEATHERVIO backend first when
+  // configured, else (or on any backend failure) the same-origin /api/air route.
+  const viaBackend = await backendAirQuality(lat, lon, signal);
+  if (viaBackend) return viaBackend;
+
   // The air-quality variable set lives SERVER-SIDE in the /api/air route.
   const url = `${API_AIR}?lat=${lat}&lon=${lon}`;
   const d = await getJSON<RawAir>(url, signal);

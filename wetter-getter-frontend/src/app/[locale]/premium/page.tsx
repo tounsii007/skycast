@@ -19,16 +19,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   const dict = getDict(locale as Locale);
   const p = dict.premium;
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
 
   const compare: { label: string; free: boolean | string; pro: boolean | string }[] = [
-    { label: t("Aktuelles Wetter", "Current weather", "Météo actuelle"), free: true, pro: true },
-    { label: t("14-Tage Prognose", "14-day forecast", "Prévisions 14 jours"), free: t("7 Tage", "7 days", "7 jours"), pro: t("14 Tage", "14 days", "14 jours") },
-    { label: t("Radarverlauf", "Radar history", "Historique radar"), free: false, pro: t("90 Min.", "90 min", "90 min") },
-    { label: t("Hochauflösende Karten", "High-res maps", "Cartes HD"), free: false, pro: true },
-    { label: t("Echtzeit-Warnungen", "Real-time alerts", "Alertes temps réel"), free: false, pro: true },
-    { label: t("Werbefrei", "Ad-free", "Sans publicité"), free: false, pro: true },
-    { label: t("Premium Support", "Premium support", "Support Premium"), free: false, pro: true },
+    { label: dict.premiumPage.currentWeather, free: true, pro: true },
+    { label: dict.premiumPage.forecastLabel, free: dict.premiumPage.freeDays, pro: dict.premiumPage.proDays },
+    { label: dict.premiumPage.radarHistory, free: false, pro: dict.premiumPage.radarMin },
+    { label: dict.premiumPage.hiresMaps, free: false, pro: true },
+    { label: dict.premiumPage.realtimeAlerts, free: false, pro: true },
+    { label: dict.premiumPage.adFree, free: false, pro: true },
+    { label: dict.premiumPage.premiumSupport, free: false, pro: true },
   ];
   const cell = (v: boolean | string) =>
     v === true ? <Check className="mx-auto h-4 w-4 text-good" />
@@ -90,9 +89,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       {/* trust row */}
       <div className="mt-4 grid grid-cols-3 gap-3">
         {[
-          { icon: <Ban className="h-5 w-5 text-good" />, label: t("Jederzeit kündbar", "Cancel anytime", "Annulable à tout moment") },
-          { icon: <ShieldCheck className="h-5 w-5 text-cyan" />, label: t("Sichere Zahlung", "Secure payment", "Paiement sécurisé") },
-          { icon: <Zap className="h-5 w-5 text-sun" />, label: t("Sofort aktiv", "Instant activation", "Activation immédiate") },
+          { icon: <Ban className="h-5 w-5 text-good" />, label: dict.premiumPage.cancelAnytime },
+          { icon: <ShieldCheck className="h-5 w-5 text-cyan" />, label: dict.premiumPage.securePayment },
+          { icon: <Zap className="h-5 w-5 text-sun" />, label: dict.premiumPage.instantActive },
         ].map((x) => (
           <div key={x.label} className="glass flex items-center gap-2.5 rounded-xl p-3 text-sm text-ink-muted">
             {x.icon}<span>{x.label}</span>
@@ -102,10 +101,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
       {/* comparison */}
       <Card className="card-pad mt-4" hover={false}>
-        <CardTitle className="mb-3">{t("Free vs. Premium", "Free vs. Premium", "Gratuit vs. Premium")}</CardTitle>
+        <CardTitle className="mb-3">{"Free vs. Premium"}</CardTitle>
         <div className="overflow-hidden rounded-xl border border-white/[0.06]">
           <div className="grid grid-cols-[1fr_80px_80px] bg-white/[0.03] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
-            <span>{t("Funktion", "Feature", "Fonction")}</span><span className="text-center">Free</span><span className="text-center text-sun">Premium</span>
+            <span>{dict.premiumPage.featureCol}</span><span className="text-center">Free</span><span className="text-center text-sun">Premium</span>
           </div>
           {compare.map((r, i) => (
             <div key={r.label} className={`grid grid-cols-[1fr_80px_80px] items-center px-4 py-2.5 text-sm text-ink ${i % 2 ? "bg-white/[0.015]" : ""}`}>

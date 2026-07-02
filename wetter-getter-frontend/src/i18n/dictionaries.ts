@@ -140,6 +140,11 @@ export interface Dict {
   footer: { forecasts: string; cities: string; countries: string; data: string };
   models: { title: string; subtitle: string; day: string; agreement: string; tight: string; moderate: string; diverging: string };
   cityPage: { districts: string; nearby: string };
+  premiumPage: { currentWeather: string; forecastLabel: string; freeDays: string; proDays: string; radarHistory: string; radarMin: string; hiresMaps: string; realtimeAlerts: string; adFree: string; premiumSupport: string; cancelAnytime: string; securePayment: string; instantActive: string; featureCol: string };
+  forecastPage: { avgRain: string; maxWind: string; ensembleTitle: string; ensembleSub: string };
+  radarPage: { precip: string; scale: string; source: string };
+  airPage: { adviceGood: string; adviceSensitive: string; general: string; sensitive: string; athletes: string; children: string; mainPollutant: string; hoverDetails: string; pollenLink: string };
+  pollenPage: { none: string; low: string; moderate: string; high: string; forecast5: string };
   faq: string;
 }
 
@@ -288,6 +293,51 @@ const de: Dict = {
   cityPage: {
     districts: "Stadtteile von {city}",
     nearby: "Wetter in der Umgebung von {city}",
+  },
+  premiumPage: {
+    currentWeather: "Aktuelles Wetter",
+    forecastLabel: "16-Tage Prognose",
+    freeDays: "7 Tage",
+    proDays: "16 Tage",
+    radarHistory: "Radarverlauf",
+    radarMin: "90 Min.",
+    hiresMaps: "Hochauflösende Karten",
+    realtimeAlerts: "Echtzeit-Warnungen",
+    adFree: "Werbefrei",
+    premiumSupport: "Premium Support",
+    cancelAnytime: "Jederzeit kündbar",
+    securePayment: "Sichere Zahlung",
+    instantActive: "Sofort aktiv",
+    featureCol: "Funktion",
+  },
+  forecastPage: {
+    avgRain: "Ø Regen",
+    maxWind: "Max Wind",
+    ensembleTitle: "Ensemble-Trend: Unsicherheitsband",
+    ensembleSub: "Spannweite der Tageshöchstwerte über ~31 ICON-Ensemble-Läufe — je schmaler das Band, desto verlässlicher der Trend.",
+  },
+  radarPage: {
+    precip: "Niederschlag",
+    scale: "leicht → stark",
+    source: "Quelle: RainViewer",
+  },
+  airPage: {
+    adviceGood: "Die Luftqualität ist gut und birgt kaum Risiken.",
+    adviceSensitive: "Empfindliche Personen sollten längere Anstrengung im Freien begrenzen.",
+    general: "Allgemein",
+    sensitive: "Empfindliche",
+    athletes: "Sportler",
+    children: "Kinder",
+    mainPollutant: "Hauptschadstoff",
+    hoverDetails: "Zeiger für Details",
+    pollenLink: "Pollenbelastung für diese Stadt ansehen",
+  },
+  pollenPage: {
+    none: "Keine",
+    low: "Niedrig",
+    moderate: "Mittel",
+    high: "Hoch",
+    forecast5: "Pollen-Prognose (5 Tage)",
   },
   seo: {
     homeTitle: "WetterGetter.de – Präzises Wetter, Regenradar & 16-Tage Prognose",
@@ -442,6 +492,51 @@ const en: Dict = {
     districts: "Districts of {city}",
     nearby: "Weather near {city}",
   },
+  premiumPage: {
+    currentWeather: "Current weather",
+    forecastLabel: "16-day forecast",
+    freeDays: "7 days",
+    proDays: "16 days",
+    radarHistory: "Radar history",
+    radarMin: "90 min",
+    hiresMaps: "High-res maps",
+    realtimeAlerts: "Real-time alerts",
+    adFree: "Ad-free",
+    premiumSupport: "Premium support",
+    cancelAnytime: "Cancel anytime",
+    securePayment: "Secure payment",
+    instantActive: "Instant activation",
+    featureCol: "Feature",
+  },
+  forecastPage: {
+    avgRain: "Ø Rain",
+    maxWind: "Max wind",
+    ensembleTitle: "Ensemble trend: uncertainty band",
+    ensembleSub: "Daily-high spread across ~31 ICON ensemble members — the narrower the band, the more reliable the trend.",
+  },
+  radarPage: {
+    precip: "Precipitation",
+    scale: "light → heavy",
+    source: "Source: RainViewer",
+  },
+  airPage: {
+    adviceGood: "Air quality is good and poses little to no risk.",
+    adviceSensitive: "Sensitive groups should limit prolonged outdoor exertion.",
+    general: "General",
+    sensitive: "Sensitive",
+    athletes: "Athletes",
+    children: "Children",
+    mainPollutant: "Main pollutant",
+    hoverDetails: "hover for details",
+    pollenLink: "See pollen levels for this city",
+  },
+  pollenPage: {
+    none: "None",
+    low: "Low",
+    moderate: "Moderate",
+    high: "High",
+    forecast5: "Pollen forecast (5 days)",
+  },
   seo: {
     homeTitle: "WetterGetter.de – Accurate weather, rain radar & 16-day forecast",
     homeDesc: "Current weather worldwide with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on WetterGetter.de.",
@@ -594,6 +689,51 @@ const fr: Dict = {
   cityPage: {
     districts: "Quartiers de {city}",
     nearby: "Météo autour de {city}",
+  },
+  premiumPage: {
+    currentWeather: "Météo actuelle",
+    forecastLabel: "Prévisions 16 jours",
+    freeDays: "7 jours",
+    proDays: "16 jours",
+    radarHistory: "Historique radar",
+    radarMin: "90 min",
+    hiresMaps: "Cartes HD",
+    realtimeAlerts: "Alertes temps réel",
+    adFree: "Sans publicité",
+    premiumSupport: "Support Premium",
+    cancelAnytime: "Annulable à tout moment",
+    securePayment: "Paiement sécurisé",
+    instantActive: "Activation immédiate",
+    featureCol: "Fonction",
+  },
+  forecastPage: {
+    avgRain: "Ø Pluie",
+    maxWind: "Vent max",
+    ensembleTitle: "Tendance d'ensemble : incertitude",
+    ensembleSub: "Amplitude des maximales sur ~31 membres de l'ensemble ICON — plus la bande est étroite, plus la tendance est fiable.",
+  },
+  radarPage: {
+    precip: "Précipitations",
+    scale: "faible → fort",
+    source: "Source : RainViewer",
+  },
+  airPage: {
+    adviceGood: "La qualité de l'air est bonne et présente peu de risques.",
+    adviceSensitive: "Les personnes sensibles devraient limiter les efforts prolongés en extérieur.",
+    general: "Général",
+    sensitive: "Sensibles",
+    athletes: "Sportifs",
+    children: "Enfants",
+    mainPollutant: "Polluant principal",
+    hoverDetails: "survolez pour détails",
+    pollenLink: "Voir les pollens pour cette ville",
+  },
+  pollenPage: {
+    none: "Nulle",
+    low: "Faible",
+    moderate: "Modéré",
+    high: "Élevé",
+    forecast5: "Prévisions pollens (5 jours)",
   },
   seo: {
     homeTitle: "WetterGetter.de – Météo précise, radar de pluie & prévisions 16 jours",

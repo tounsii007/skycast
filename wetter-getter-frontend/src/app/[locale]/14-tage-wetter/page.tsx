@@ -29,7 +29,6 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     getModelCompare(city.lat, city.lon),
     getEnsemble(city.lat, city.lon),
   ]);
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const avgRain = Math.round(f.daily.reduce((a, d) => a + d.precipitationProbability, 0) / f.daily.length);
   const maxWind = Math.round(Math.max(...f.daily.map((d) => d.windSpeedMax)));
   const maxUv = Math.round(Math.max(...f.daily.map((d) => d.uvIndexMax)));
@@ -48,8 +47,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <TempRangeChart days={f.daily} locale={locale} />
           {/* period summary */}
           <div className="mt-3 grid grid-cols-3 gap-2.5 border-t border-white/[0.06] pt-3">
-            <div className="flex items-center gap-2 text-sm"><Droplets className="h-4 w-4 text-cyan" /><span className="text-ink-muted">{t("Ø Regen", "Ø Rain", "Ø Pluie")}</span> <b className="ml-auto text-ink">{avgRain}%</b></div>
-            <div className="flex items-center gap-2 text-sm"><Wind className="h-4 w-4 text-cyan" /><span className="text-ink-muted">{t("Max Wind", "Max wind", "Vent max")}</span> <b className="ml-auto text-ink">{maxWind} km/h</b></div>
+            <div className="flex items-center gap-2 text-sm"><Droplets className="h-4 w-4 text-cyan" /><span className="text-ink-muted">{dict.forecastPage.avgRain}</span> <b className="ml-auto text-ink">{avgRain}%</b></div>
+            <div className="flex items-center gap-2 text-sm"><Wind className="h-4 w-4 text-cyan" /><span className="text-ink-muted">{dict.forecastPage.maxWind}</span> <b className="ml-auto text-ink">{maxWind} km/h</b></div>
             <div className="flex items-center gap-2 text-sm"><Sun className="h-4 w-4 text-sun" /><span className="text-ink-muted">Max UV</span> <b className="ml-auto text-ink">{maxUv}</b></div>
           </div>
         </Card>
@@ -64,14 +63,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         {ensemble && (
           <Card className="card-pad" hover={false}>
             <h2 className="text-base font-semibold text-ink">
-              {t("Ensemble-Trend: Unsicherheitsband", "Ensemble trend: uncertainty band", "Tendance d'ensemble : incertitude")}
+              {dict.forecastPage.ensembleTitle}
             </h2>
             <p className="mt-1 text-xs text-ink-muted">
-              {t(
-                "Spannweite der Tageshöchstwerte über ~31 ICON-Ensemble-Läufe — je schmaler das Band, desto verlässlicher der Trend.",
-                "Daily-high spread across ~31 ICON ensemble members — the narrower the band, the more reliable the trend.",
-                "Amplitude des maximales sur ~31 membres de l'ensemble ICON — plus la bande est étroite, plus la tendance est fiable."
-              )}
+              {dict.forecastPage.ensembleSub}
             </p>
             <div className="mt-2">
               <EnsembleBand days={ensemble} locale={locale} />

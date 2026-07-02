@@ -10,11 +10,14 @@ const AIRWATCH_ORIGIN = process.env.AIRWATCH_API_ORIGIN ?? "http://localhost:180
 // which are not subject to this page CSP. So connect-src and img-src collapse to
 // 'self' and there are no upstream origins to enumerate here anymore.
 
-// Optional SkyCast backend the browser may call directly (src/lib/skycast-api.ts).
-// Only allowed in connect-src when configured — and skycast-api only calls it then
-// — so the default build neither contacts nor whitelists a backend that isn't there.
-const SKYCAST_API_ORIGIN = (() => {
-  const api = process.env.NEXT_PUBLIC_SKYCAST_API;
+// Optional WEATHERVIO backend the browser may call directly (src/lib/weathervio-api.ts,
+// PRIMARY forecast/air source when configured). Only allowed in connect-src when
+// configured — and weathervio-api only calls it then — so the default build neither
+// contacts nor whitelists a backend that isn't there. The env name MUST match what
+// the client code reads: it had drifted to the pre-rebrand NEXT_PUBLIC_SKYCAST_API,
+// which CSP-blocked every backend call even with the backend correctly configured.
+const WEATHERVIO_API_ORIGIN = (() => {
+  const api = process.env.NEXT_PUBLIC_WEATHERVIO_API;
   if (!api) return null;
   try {
     return new URL(api).origin;
@@ -44,7 +47,7 @@ function contentSecurityPolicy(): string {
     "worker-src": ["'self'", "blob:"], // MapLibre GL spins up a blob web worker
     "connect-src": [
       "'self'", // every data/tile fetch goes through our same-origin /api/* routes
-      ...(SKYCAST_API_ORIGIN ? [SKYCAST_API_ORIGIN] : []), // optional backend
+      ...(WEATHERVIO_API_ORIGIN ? [WEATHERVIO_API_ORIGIN] : []), // optional backend
       ...(dev ? ["ws:", "wss:"] : []), // HMR socket
     ],
     "manifest-src": ["'self'"],

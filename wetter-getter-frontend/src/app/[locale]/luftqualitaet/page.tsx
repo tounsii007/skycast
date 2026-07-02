@@ -42,17 +42,16 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   const history = (air.aqiForecast.length >= 2 ? air.aqiForecast : [air.aqi, air.aqi]).map((v) => Math.round(v));
   const histLabels = history.map((_, i) => `${String(i).padStart(2, "0")}:00`);
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const advice = air.aqi <= 50
-    ? t("Die Luftqualität ist gut und birgt kaum Risiken.", "Air quality is good and poses little to no risk.", "La qualité de l’air est bonne et présente peu de risques.")
-    : t("Empfindliche Personen sollten längere Anstrengung im Freien begrenzen.", "Sensitive groups should limit prolonged outdoor exertion.", "Les personnes sensibles devraient limiter les efforts prolongés en extérieur.");
+    ? dict.airPage.adviceGood
+    : dict.airPage.adviceSensitive;
   // Dominant pollutant = highest value-to-limit ratio.
   const dominant = pollutants.reduce((a, b) => (b.value / b.limit > a.value / a.limit ? b : a), pollutants[0]);
   const groups = [
-    { icon: <Users className="h-4 w-4" />, name: t("Allgemein", "General", "Général"), ok: air.aqi <= 100 },
-    { icon: <HeartPulse className="h-4 w-4" />, name: t("Empfindliche", "Sensitive", "Sensibles"), ok: air.aqi <= 50 },
-    { icon: <Activity className="h-4 w-4" />, name: t("Sportler", "Athletes", "Sportifs"), ok: air.aqi <= 75 },
-    { icon: <Baby className="h-4 w-4" />, name: t("Kinder", "Children", "Enfants"), ok: air.aqi <= 60 },
+    { icon: <Users className="h-4 w-4" />, name: dict.airPage.general, ok: air.aqi <= 100 },
+    { icon: <HeartPulse className="h-4 w-4" />, name: dict.airPage.sensitive, ok: air.aqi <= 50 },
+    { icon: <Activity className="h-4 w-4" />, name: dict.airPage.athletes, ok: air.aqi <= 75 },
+    { icon: <Baby className="h-4 w-4" />, name: dict.airPage.children, ok: air.aqi <= 60 },
   ];
 
   return (
@@ -72,7 +71,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               <div className="text-2xl font-semibold" style={{ color: band.color }}>{band.label}</div>
               <p className="mt-2 max-w-[220px] text-sm text-ink-muted">{advice}</p>
               <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-ink-muted">
-                {t("Hauptschadstoff", "Main pollutant", "Polluant principal")}: <b className="text-ink">{dominant.label.replace(/\s*\(.*\)/, "")}</b>
+                {dict.airPage.mainPollutant}: <b className="text-ink">{dominant.label.replace(/\s*\(.*\)/, "")}</b>
               </div>
             </div>
           </div>
@@ -90,7 +89,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
         <Card className="card-pad" hover={false}>
           <CardTitle right={<Leaf className="h-5 w-5 text-good" />}>{dict.cards.healthAdvice}</CardTitle>
-          <div className="mt-1 text-xs text-ink-muted">{dict.cards.aqiHistory} · {t("Zeiger für Details", "hover for details", "survolez pour détails")}</div>
+          <div className="mt-1 text-xs text-ink-muted">{dict.cards.aqiHistory} · {dict.airPage.hoverDetails}</div>
           <div className="mt-2"><InteractiveSparkline values={history} labels={histLabels} color={band.color} height={150} unit=" AQI" /></div>
         </Card>
 
@@ -121,7 +120,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-good/15"><Flower2 className="h-5 w-5 text-good" /></span>
             <div className="flex-1">
               <div className="text-sm font-semibold text-ink">{dict.nav.pollen}</div>
-              <div className="text-xs text-ink-muted">{t("Pollenbelastung für diese Stadt ansehen", "See pollen levels for this city", "Voir les pollens pour cette ville")}</div>
+              <div className="text-xs text-ink-muted">{dict.airPage.pollenLink}</div>
             </div>
             <ChevronRight className="h-5 w-5 text-ink-muted" />
           </Card>

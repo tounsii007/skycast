@@ -242,12 +242,12 @@ describe("getForecast — shape guard + primary path (R3 / A1)", () => {
   });
 });
 
-// The WEATHERVIO backend (NEXT_PUBLIC_WEATHERVIO_API) is consulted only as a FALLBACK
-// after the same-origin /api/forecast route, and weathervio-api.ts captures BASE at
-// module load — so these cases stub the env and re-import the module graph fresh.
-// (Backend UNSET is covered above; this block exercises the configured path so
-// the A1 reorder + the abort guard are actually discriminated, not vacuous.)
-describe("getForecast — WEATHERVIO backend configured (fallback path)", () => {
+// The WEATHERVIO backend (NEXT_PUBLIC_WEATHERVIO_API) is the PRIMARY source when
+// configured; the same-origin /api/forecast route is the transparent fallback.
+// weathervio-api.ts captures BASE at module load — so these cases stub the env and
+// re-import the module graph fresh. (Backend UNSET is covered above; this block
+// exercises the configured path so the ordering is actually discriminated.)
+describe("getForecast — WEATHERVIO backend configured (primary path)", () => {
   const ORIGIN = "https://api.weathervio.test";
   // The WEATHERVIO backend returns its OWN already-mapped shape (camelCase fields,
   // hourly/daily as arrays) — distinct from Open-Meteo's raw shape (see
@@ -284,7 +284,7 @@ describe("getForecast — WEATHERVIO backend configured (fallback path)", () => 
     vi.resetModules();
   });
 
-  it("A1: tries same-origin /api/forecast FIRST, then falls back to the backend on primary failure", async () => {
+  it("tries the backend FIRST and never touches /api/forecast when it answers", async () => {
     const mod = await loadConfigured();
     const calls: string[] = [];
     vi.stubGlobal(
@@ -292,39 +292,60 @@ describe("getForecast — WEATHERVIO backend configured (fallback path)", () => 
       vi.fn(async (input: string | URL | Request) => {
         const u = String(input);
         calls.push(u);
-        if (u.includes("/api/forecast")) return jsonRes({ error: true }, { status: 502 }); // primary fails
-        if (u.startsWith(ORIGIN)) return jsonRes(backendForecast); // backend answers
+        if (u.startsWith(ORIGIN)) return jsonRes(backendForecast); // primary answers
         return jsonRes({}, { status: 404 });
       }),
     );
     const fc = await mod.getForecast(48.2, 16.37);
     expect(fc.timezone).toBe("Europe/Vienna");
-    // Same-origin route tried FIRST, backend only as the fallback.
-    const firstApi = calls.findIndex((u) => u.includes("/api/forecast"));
-    const firstBackend = calls.findIndex((u) => u.startsWith(ORIGIN));
-    expect(firstApi).toBeGreaterThanOrEqual(0);
-    expect(firstBackend).toBeGreaterThan(firstApi);
+    // Backend is the PRIMARY: first call goes there, the same-origin route stays idle.
+    expect(calls[0]!.startsWith(ORIGIN)).toBe(true);
+    expect(calls.some((u) => u.includes("/api/forecast"))).toBe(false);
   });
 
-  it("does NOT fall back to the configured backend on a client AbortError (guard discriminates)", async () => {
+  it("falls back to the same-origin /api/forecast route when the backend fails", async () => {
     const mod = await loadConfigured();
-    const ac = new AbortController();
-    ac.abort();
-    let backendHits = 0;
+    const calls: string[] = [];
+    // Raw Open-Meteo shape the route returns (distinct from the backend's mapped shape).
+    const rawRouteForecast = {
+      latitude: 48.2,
+      longitude: 16.37,
+      timezone: "Europe/Vienna",
+      current: { time: "2026-06-14T12:00", temperature_2m: 21, is_day: 1 },
+      hourly: { time: ["2026-06-14T12:00"], temperature_2m: [21], uv_index: [5], visibility: [24000] },
+      daily: { time: ["2026-06-14"], temperature_2m_max: [24], temperature_2m_min: [14] },
+    };
     vi.stubGlobal(
       "fetch",
       vi.fn(async (input: string | URL | Request) => {
-        if (String(input).startsWith(ORIGIN)) {
-          backendHits++;
-          return jsonRes(backendForecast);
-        }
-        throw new DOMException("Aborted", "AbortError"); // primary aborts
+        const u = String(input);
+        calls.push(u);
+        if (u.startsWith(ORIGIN)) return jsonRes({}, { status: 502 }); // backend down
+        if (u.includes("/api/forecast")) return jsonRes(rawRouteForecast);
+        return jsonRes({}, { status: 404 });
       }),
     );
-    // Even though the backend IS configured and would return data, the abort
-    // guard must propagate the AbortError WITHOUT touching the backend. (Removing
-    // the guard would resolve to backendForecast and fail this — non-vacuous.)
+    const fc = await mod.getForecast(48.2, 16.37);
+    expect(fc.timezone).toBe("Europe/Vienna");
+    // Backend tried FIRST, route only as the fallback.
+    const firstBackend = calls.findIndex((u) => u.startsWith(ORIGIN));
+    const firstApi = calls.findIndex((u) => u.includes("/api/forecast"));
+    expect(firstBackend).toBe(0);
+    expect(firstApi).toBeGreaterThan(firstBackend);
+  });
+
+  it("propagates a client AbortError instead of masking it behind the backend's best-effort catch", async () => {
+    const mod = await loadConfigured();
+    const ac = new AbortController();
+    ac.abort();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new DOMException("Aborted", "AbortError"); // every path aborts
+      }),
+    );
+    // backendForecast swallows its own abort into null (best-effort), but the
+    // fallback route must then surface the caller's abort as a real AbortError.
     await expect(mod.getForecast(1, 2, ac.signal)).rejects.toMatchObject({ name: "AbortError" });
-    expect(backendHits).toBe(0);
   });
 });

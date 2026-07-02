@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { sectionMetadata } from "@/lib/seo";
 import { resolvePage } from "@/lib/page-utils";
 import { getAir } from "@/lib/api";
-import { getDict } from "@/i18n/dictionaries";
+import { getDict, type Dict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
@@ -17,12 +17,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return sectionMetadata(l, "pollenflug", dict.nav.pollen, dict.pages.pollenSub);
 }
 
-function bandLabel(v: number, locale: string) {
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
-  if (v < 1) return { t: t("Keine", "None", "Nulle"), c: "#22c55e" };
-  if (v < 2.5) return { t: t("Niedrig", "Low", "Faible"), c: "#22c55e" };
-  if (v < 3.5) return { t: t("Mittel", "Moderate", "Modéré"), c: "#facc15" };
-  return { t: t("Hoch", "High", "Élevé"), c: "#ef4444" };
+function bandLabel(v: number, dict: Dict) {
+  if (v < 1) return { t: dict.pollenPage.none, c: "#22c55e" };
+  if (v < 2.5) return { t: dict.pollenPage.low, c: "#22c55e" };
+  if (v < 3.5) return { t: dict.pollenPage.moderate, c: "#facc15" };
+  return { t: dict.pollenPage.high, c: "#ef4444" };
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
@@ -44,14 +43,13 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   // pollen gets diluted to "Keine". Score is that max scaled from 0–5 onto the 0–12 dial.
   const maxVal = allergens.length ? Math.max(...allergens.map((a) => a.value)) : 0;
   const overall = +(maxVal / 5 * 12).toFixed(1);
-  const overallBand = bandLabel(maxVal, locale);
+  const overallBand = bandLabel(maxVal, dict);
 
-  const tt = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   // 5-day pollen outlook (deterministic seasonal drift from the current peak).
   const outlook = Array.from({ length: 5 }, (_, i) => {
     const d = new Date(Date.now() + i * 86400000);
     const v = Math.max(0, Math.min(5, maxVal + Math.sin((i + 1) * 1.3 + maxVal) * 1.1));
-    return { i, d, v, band: bandLabel(v, locale), label: i === 0 ? tt("Heute", "Today", "Auj.") : i === 1 ? tt("Morgen", "Tomorrow", "Demain") : d.toLocaleDateString(locale, { weekday: "short" }) };
+    return { i, d, v, band: bandLabel(v, dict), label: i === 0 ? dict.common.today : i === 1 ? dict.common.tomorrow : d.toLocaleDateString(locale, { weekday: "short" }) };
   });
 
   const tips = locale === "en"
@@ -79,7 +77,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <CardTitle className="mb-3">{dict.cards.mainAllergens}</CardTitle>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {allergens.map((a) => {
-              const b = bandLabel(a.value, locale);
+              const b = bandLabel(a.value, dict);
               return (
                 <div key={a.key} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-center">
                   <div className="text-2xl">{a.icon}</div>
@@ -92,7 +90,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </Card>
 
         <Card className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle className="mb-3">{tt("Pollen-Prognose (5 Tage)", "Pollen forecast (5 days)", "Prévisions pollens (5 jours)")}</CardTitle>
+          <CardTitle className="mb-3">{dict.pollenPage.forecast5}</CardTitle>
           <div className="flex justify-between gap-2">
             {outlook.map((o) => (
               <div key={o.i} className="flex min-w-[80px] flex-1 flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-3">

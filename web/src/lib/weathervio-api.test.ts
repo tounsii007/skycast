@@ -1,10 +1,10 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 
-// Optional WEATHERVIO Spring Boot backend client. The web app's primary source is
-// Open-Meteo directly; the backend is consulted ONLY when NEXT_PUBLIC_WEATHERVIO_API
-// is set (read at module load), and any failure returns null so callers fall back
-// transparently. BASE is captured at import, so the configured cases re-import
-// the module under a stubbed env to exercise the mapper.
+// Optional WEATHERVIO Spring Boot backend client. When NEXT_PUBLIC_WEATHERVIO_API
+// is set (read at module load) the backend is the PRIMARY source; any failure
+// returns null so callers fall back transparently to the same-origin /api/* routes.
+// BASE is captured at import, so the configured cases re-import the module under a
+// stubbed env to exercise the mapper.
 
 const sample = {
   latitude: 48.2,
@@ -40,6 +40,8 @@ const sample = {
       precipitation: 0,
       uvIndex: 6,
       cloudCover: 60,
+      pressure: 1014.5,
+      visibility: 25000,
     },
   ],
   daily: [
@@ -54,8 +56,10 @@ const sample = {
       sunset: "2026-06-14T20:55",
       uvIndexMax: 6,
       windSpeedMax: 22,
+      windGustsMax: 35,
     },
   ],
+  modelComparison: { deltaC: 0.6, agreement: "tight" },
 };
 
 async function loadConfigured() {
@@ -108,7 +112,19 @@ describe("backendForecast — configured", () => {
     // string "22.0" coerced to a number; isDay strictly === true.
     expect(fc!.hourly[0].temperature).toBe(22);
     expect(fc!.hourly[0].isDay).toBe(true);
-    expect(fc!.daily[0]).toMatchObject({ date: "2026-06-14", tempMax: 24, tempMin: 14 });
+    // The extended hourly/daily union (backend is now the primary source).
+    expect(fc!.hourly[0]).toMatchObject({ pressure: 1014.5, visibility: 25000 });
+    expect(fc!.daily[0]).toMatchObject({ date: "2026-06-14", tempMax: 24, tempMin: 14, windGustsMax: 35 });
+    // Cross-model spread feeds the confidence signal.
+    expect(fc!.tempSpread).toBe(0.6);
+  });
+
+  it("omits tempSpread when modelComparison is absent or deltaC is null", async () => {
+    const single = { ...sample, modelComparison: { deltaC: null, agreement: "single-source" } };
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => single } as Response)));
+    const { backendForecast } = await loadConfigured();
+    const fc = await backendForecast(1, 2);
+    expect(fc!.tempSpread).toBeUndefined();
   });
 
   it("coerces non-numeric / missing fields to 0 and isDay falsy → false", async () => {
@@ -133,5 +149,68 @@ describe("backendForecast — configured", () => {
     vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new Error("ECONNREFUSED"))));
     const { backendForecast } = await loadConfigured();
     expect(await backendForecast(1, 2)).toBeNull();
+  });
+});
+
+describe("backendAirQuality", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+
+  const airSample = {
+    time: "2026-06-14T12:00",
+    aqi: 42,
+    category: "Good",
+    pm25: 8,
+    pm10: 12,
+    ozone: 30,
+    no2: 10,
+    so2: 4,
+    co: 0.2,
+    dust: 1,
+    pollen: { grass: 5, birch: 2 },
+    aqiForecast: [40, 42],
+  };
+
+  it("returns null without fetching when unconfigured", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_WEATHERVIO_API", "");
+    const f = vi.fn();
+    vi.stubGlobal("fetch", f);
+    const { backendAirQuality } = await import("@/lib/weathervio-api");
+    expect(await backendAirQuality(1, 2)).toBeNull();
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it("maps the backend payload into an AirQuality; absent pollen species stay undefined", async () => {
+    let url = "";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request) => {
+        url = String(input);
+        return { ok: true, json: async () => airSample } as Response;
+      }),
+    );
+    const { backendAirQuality } = await loadConfigured();
+    const aq = await backendAirQuality(48.2, 16.37);
+
+    expect(url).toBe("https://backend.test/api/air-quality?lat=48.2&lon=16.37");
+    expect(aq).toMatchObject({ time: "2026-06-14T12:00", aqi: 42, pm25: 8, dust: 1 });
+    expect(aq!.pollen.grass).toBe(5);
+    expect(aq!.pollen.birch).toBe(2);
+    // "no data" must remain distinguishable from a zero reading.
+    expect(aq!.pollen.ragweed).toBeUndefined();
+  });
+
+  it("returns null on a non-ok response and on a thrown request", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: false, json: async () => ({}) } as Response)));
+    let mod = await loadConfigured();
+    expect(await mod.backendAirQuality(1, 2)).toBeNull();
+
+    vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new Error("ECONNREFUSED"))));
+    mod = await loadConfigured();
+    expect(await mod.backendAirQuality(1, 2)).toBeNull();
   });
 });
