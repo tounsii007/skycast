@@ -9,6 +9,65 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v2.0.0 — 2026-07-02
+
+- Added: **i18n:** Italienisch — vollständige, muttersprachliche Lokalisierung (c2cc4fc)
+
+## 2026-07-02 (pre-versioning) — 2026-07-02
+
+- Tests: **e2e:** deflake - geo-endpoint mocks, hydration-safe tab click, BER not TXL (95ffbcb)
+- Tests: **search:** Italy spot checks — Trastevere/Testaccio·Rome, Navigli·Milan (v-verify) (1369c7d)
+- Added: **search:** metro queue v2 — ALL 450 world metros (DB-generated) (61a9d7f)
+- Added: **search:** worldwide expansion — metro queue + global GeoNames PPLX (63a613e)
+
+## v1.9.8 — 2026-07-02
+
+- Added: **i18n:** groundwork for new locales — English fallback for inline strings (ce299dd)
+
+## v1.3.79 — 2026-07-02
+
+- Tests: **e2e:** route matrix, i18n/RTL, prefs persistence, SEO essentials + CI job (7fe52c1)
+
+## v1.9.7 — 2026-07-02
+
+- Added: **search:** micro-states complete — AD/MC/LI/SM/VA/Kosovo (ca2b4cc)
+
+## v1.3.78 — 2026-07-02
+
+- Tests: **e2e:** core journeys - search, city pages, map, travel, copilot (404c17e)
+
+## v1.3.77 — 2026-07-02
+
+- Tests: **e2e:** deterministic foundation + repair the silently broken suite (82f84d3)
+
+## v1.3.76 — 2026-07-02
+
+- Changed: **theme:** app-wide bg-white/5-10 sweep -\> veil tokens (13d439b)
+
+## v1.3.75 — 2026-07-02
+
+- Changed: **theme:** shell dark literals -\> veil/menu tokens (e0df4d0)
+
+## v1.3.74 — 2026-07-02
+
+- Added: **theme:** TopBar light/dark toggle with 30-locale labels (628ab87)
+
+## v1.3.73 — 2026-07-02
+
+- Added: **theme:** light palette as CSS-variable overrides + AA contrast guard (e8e7a55)
+
+## v1.3.72 — 2026-07-02
+
+- Added: **theme:** dark/light/system theme infrastructure (c15d4d7)
+
+## v1.3.71 — 2026-07-02
+
+- Docs: **adr:** ADR directory with 6 backfilled architecture decision records (4ba6544)
+
+## v1.3.70 — 2026-07-02
+
+- Docs: **changelog:** generated CHANGELOG.md + generator script (5e9f0ca)
+
 ## v1.6.5 — 2026-07-02
 
 - Added: **search:** German city districts searchable (GeoNames PPLX) (dbbf1e9)
