@@ -19,7 +19,7 @@ export function ShareButton({ label, copiedLabel, title }: { label: string; copi
   return (
     <button
       onClick={share}
-      className="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-ink-muted transition hover:bg-white/[0.08] hover:text-ink"
+      className="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.05] px-3.5 py-2 text-xs font-medium text-ink-muted transition hover:bg-white/[0.08] hover:text-ink"
     >
       {copied ? <Check className="h-3.5 w-3.5 text-good" /> : <Share2 className="h-3.5 w-3.5" />}
       {copied ? copiedLabel : label}

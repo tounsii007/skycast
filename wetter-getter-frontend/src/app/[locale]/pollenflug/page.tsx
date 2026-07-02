@@ -70,7 +70,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const advice = maxVal < 2.5 ? p.adviceLow : maxVal < 3.5 ? p.adviceModerate : p.adviceHigh;
   const badge = maxVal < 2.5 ? p.badgeLow : maxVal < 3.5 ? p.badgeModerate : p.badgeHigh;
 
-  const updated = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  const updated = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }) + (locale === "de" ? " Uhr" : "");
 
   // Best/worst daytime windows from today's hourly curve; typical biology
   // defaults (rural morning peak, calm evening) when the curve is flat.
@@ -137,7 +137,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <p className="mt-1.5 text-[15px] text-ink-muted">{dict.pages.pollenSub}</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-xs text-ink-muted">
+            <span className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.05] px-3.5 py-2 text-xs font-medium text-ink-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-good" />
               {p.lastUpdate}: {updated}
             </span>
