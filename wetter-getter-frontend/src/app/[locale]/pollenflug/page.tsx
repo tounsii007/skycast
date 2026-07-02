@@ -219,10 +219,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       <div className="text-[13px] font-semibold leading-tight text-ink">{o.label}</div>
                       <div className="text-[10px] text-ink-muted">{o.date}</div>
                     </div>
-                    {o.day && <WeatherIcon code={o.day.weatherCode} className="h-7 w-7 shrink-0" />}
+                    {o.day && <WeatherIcon code={o.day.weatherCode} className="h-8 w-8 shrink-0" />}
                   </div>
                   <div className="mt-2 flex items-center justify-between gap-1">
-                    <span className="text-[22px] font-bold leading-none tabular-nums" style={{ color: o.band.c }}>
+                    <span className="text-2xl font-bold leading-none tabular-nums" style={{ color: o.band.c }}>
                       {(+(o.v / 5 * 12).toFixed(1)).toLocaleString(locale)}
                     </span>
                     <span
