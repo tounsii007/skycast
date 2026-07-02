@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
@@ -7,8 +8,9 @@ import { SettingsView } from "@/components/pages/SettingsView";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDict(isLocale(locale) ? locale : "de");
-  return { title: dict.nav.settings, description: dict.pages.settingsSub };
+  const l = isLocale(locale) ? locale : "de";
+  const dict = getDict(l);
+  return sectionMetadata(l, "einstellungen", dict.nav.settings, dict.pages.settingsSub, { noindex: true });
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

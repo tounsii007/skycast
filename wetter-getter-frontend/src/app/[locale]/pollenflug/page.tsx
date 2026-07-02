@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/seo";
 import { resolvePage } from "@/lib/page-utils";
 import { getAir } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
@@ -11,8 +12,9 @@ export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDict(isLocale(locale) ? locale : "de");
-  return { title: dict.nav.pollen, description: dict.pages.pollenSub };
+  const l = isLocale(locale) ? locale : "de";
+  const dict = getDict(l);
+  return sectionMetadata(l, "pollenflug", dict.nav.pollen, dict.pages.pollenSub);
 }
 
 function bandLabel(v: number, locale: string) {

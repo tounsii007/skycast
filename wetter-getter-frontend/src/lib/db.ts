@@ -80,8 +80,13 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
     // same-named places in DIFFERENT cities stay listed ("Cappel · Marburg an der Lahn"
     // AND "Cappel · Langen"). OFFSET 0 = optimization fence (index match first).
     const { rows } = await p.query(
-      `SELECT u.id, u.name, u.slug, u.ascii_name, u.latitude, u.longitude, u.country_code,
-              u.admin1_code, u.timezone, u.population, u.feature_code, u.country_name, u.parent
+      `SELECT v.id, v.name, v.slug, v.ascii_name, v.latitude, v.longitude, v.country_code,
+              v.admin1_code, v.timezone, v.population, v.feature_code, v.country_name, v.parent
+         FROM (
+        SELECT u.*, row_number() OVER (
+                 PARTITION BY f_unaccent(lower(u.name))
+                 ORDER BY u.score DESC, (u.parent IS NULL) DESC, (u.id > 0) DESC
+               ) AS rn
          FROM (
            SELECT DISTINCT ON (f_unaccent(lower(t.name)), t.country_code, COALESCE(t.parent, ''))
                   t.*
@@ -129,9 +134,13 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
              ) t
             ORDER BY f_unaccent(lower(t.name)), t.country_code, COALESCE(t.parent, ''), t.score DESC
          ) u
+         ) v
+        -- Cap each distinct name to 2 entries overall so a swarm of same-named hamlets
+        -- ("Am Main" ×4) can't crowd real cities (Hanau) out of the top results.
+        WHERE v.rn <= 2
         -- Tie-break equal scores: a self-standing place (no parent) beats a same-named
         -- hamlet inside some other city; GeoNames rows beat OSM rows.
-        ORDER BY u.score DESC, (u.parent IS NULL) DESC, (u.id > 0) DESC
+        ORDER BY v.score DESC, (v.parent IS NULL) DESC, (v.id > 0) DESC
         LIMIT $3`,
       [pattern, prefix, limit, ql]
     );
@@ -305,6 +314,7 @@ export async function resolvePlaceBySlug(countrySlug: string, slug: string): Pro
     const { rows } = await p.query(
       `SELECT p.id, p.name, p.latitude, p.longitude, p.country_code, p.admin1_code,
               p.timezone, p.population, p.feature_code, c.name AS country_name,
+              c.slug AS country_slug,
               (p.country_code = $3) AS code_match,
               (c.slug = $2 OR lower(c.name) = $2) AS name_match
          FROM places p
@@ -321,8 +331,169 @@ export async function resolvePlaceBySlug(countrySlug: string, slug: string): Pro
       country: r.country_name ?? r.country_code, countryCode: r.country_code,
       admin1: r.admin1_code ?? "", timezone: r.timezone ?? "auto",
       population: r.population ? Number(r.population) : null, featureCode: r.feature_code ?? "",
+      countrySlug: r.country_slug ?? null,
     };
   } catch {
     return null;
   }
+}
+
+// ---------------------------------------------------------------------------
+// Internal linking (SEO): neighbouring places with routable slugs, so every city
+// page links into the long tail and Google can crawl the whole place graph.
+// ---------------------------------------------------------------------------
+
+export interface LinkedPlace {
+  name: string;
+  slug: string;
+  countrySlug: string;
+  population: number;
+}
+
+// Nearest places around a city that have their own weather page. Population floor
+// keeps the links meaningful (villages yes, pop-0 duplicate rows no); the bbox is
+// served by the places_lat_lon index.
+export async function nearbyLinkedPlaces(
+  lat: number, lon: number, excludeSlug: string, limit = 12
+): Promise<LinkedPlace[]> {
+  const p = getPool();
+  if (!p) return [];
+  try {
+    const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+    const dLat = 0.45;
+    const dLon = Math.min(4, dLat / cosLat);
+    const { rows } = await p.query(
+      `SELECT x.name, x.slug, x.country_slug, x.population FROM (
+         SELECT DISTINCT ON (f_unaccent(lower(p.name)))
+                p.name, p.slug, c.slug AS country_slug, COALESCE(p.population, 0) AS population,
+                ( (p.latitude - $1)^2 + ((p.longitude - $2) * $5)^2 ) AS dist2
+           FROM places p
+           JOIN countries c ON c.code = p.country_code
+          WHERE p.latitude BETWEEN $1 - $3 AND $1 + $3
+            AND p.longitude BETWEEN $2 - $4 AND $2 + $4
+            AND NOT p.is_shadowed
+            AND p.population >= 500
+            AND p.slug <> $6
+          ORDER BY f_unaccent(lower(p.name)), p.population DESC
+       ) x
+       ORDER BY x.dist2 ASC
+       LIMIT $7`,
+      [lat, lon, dLat, dLon, cosLat, excludeSlug, limit]
+    );
+    return rows.map((r: any) => ({
+      name: r.name, slug: r.slug, countrySlug: r.country_slug,
+      population: Number(r.population),
+    }));
+  } catch { return []; }
+}
+
+// ---------------------------------------------------------------------------
+// Country hubs (SEO): /{locale}/wetter/{country} listing the top places.
+// ---------------------------------------------------------------------------
+
+export interface CountryInfo { code: string; name: string; slug: string }
+
+export async function countryBySlug(slug: string): Promise<CountryInfo | null> {
+  const p = getPool();
+  if (!p) return null;
+  try {
+    // Accept the canonical English slug AND the localized aliases from countries.ts
+    // ("deutschland"/"allemagne" → DE) so every URL form resolves to one hub.
+    const cc = codeForCountrySlug(slug) ?? "";
+    const { rows } = await p.query(
+      `SELECT code, name, slug FROM countries WHERE slug = $1 OR code = $2 LIMIT 1`,
+      [slug.toLowerCase(), cc]
+    );
+    if (!rows[0]) return null;
+    return { code: rows[0].code, name: rows[0].name, slug: rows[0].slug };
+  } catch { return null; }
+}
+
+export async function topPlacesByCountry(cc: string, limit = 60): Promise<LinkedPlace[]> {
+  const p = getPool();
+  if (!p) return [];
+  try {
+    const { rows } = await p.query(
+      `SELECT x.name, x.slug, x.population FROM (
+         SELECT DISTINCT ON (f_unaccent(lower(name)))
+                name, slug, COALESCE(population, 0) AS population
+           FROM places
+          WHERE country_code = $1 AND NOT is_shadowed AND population >= 1
+          ORDER BY f_unaccent(lower(name)), population DESC
+       ) x
+       ORDER BY x.population DESC
+       LIMIT $2`,
+      [cc, limit]
+    );
+    return rows.map((r: any) => ({
+      name: r.name, slug: r.slug, countrySlug: "", population: Number(r.population),
+    }));
+  } catch { return []; }
+}
+
+export async function countryPlaceCount(cc: string): Promise<number> {
+  const p = getPool();
+  if (!p) return 0;
+  try {
+    const { rows } = await p.query(
+      `SELECT count(*)::bigint AS n FROM places WHERE country_code = $1 AND NOT is_shadowed`,
+      [cc]
+    );
+    return Number(rows[0]?.n ?? 0);
+  } catch { return 0; }
+}
+
+export async function allCountries(): Promise<CountryInfo[]> {
+  const p = getPool();
+  if (!p) return [];
+  try {
+    const { rows } = await p.query(
+      `SELECT c.code, c.name, c.slug FROM countries c
+        WHERE c.slug IS NOT NULL
+          AND EXISTS (SELECT 1 FROM places p WHERE p.country_code = c.code AND NOT p.is_shadowed)
+        ORDER BY c.name`
+    );
+    return rows.map((r: any) => ({ code: r.code, name: r.name, slug: r.slug }));
+  } catch { return []; }
+}
+
+// ---------------------------------------------------------------------------
+// Sitemap over the full place store (~4.7M shadow-free places). The index route
+// computes id boundaries once per revalidate window; each chunk then range-scans
+// the primary key (fast, stateless — the bounds live in the sitemap URL itself).
+// ---------------------------------------------------------------------------
+
+export interface SitemapPlace { slug: string; countrySlug: string; population: number }
+
+export async function sitemapChunkBounds(chunkSize: number): Promise<{ lo: number; hi: number }[]> {
+  const p = getPool();
+  if (!p) return [];
+  try {
+    const { rows } = await p.query(
+      `SELECT min(id) AS lo, max(id) AS hi FROM (
+         SELECT id, ((row_number() OVER (ORDER BY id)) - 1) / $1::bigint AS bucket
+           FROM places WHERE NOT is_shadowed
+       ) t GROUP BY bucket ORDER BY lo`,
+      [chunkSize]
+    );
+    return rows.map((r: any) => ({ lo: Number(r.lo), hi: Number(r.hi) }));
+  } catch { return []; }
+}
+
+export async function placesForIdRange(lo: number, hi: number): Promise<SitemapPlace[]> {
+  const p = getPool();
+  if (!p) return [];
+  try {
+    const { rows } = await p.query(
+      `SELECT p.slug, c.slug AS country_slug, COALESCE(p.population, 0) AS population
+         FROM places p
+         JOIN countries c ON c.code = p.country_code
+        WHERE p.id BETWEEN $1 AND $2 AND NOT p.is_shadowed
+        ORDER BY p.id`,
+      [lo, hi]
+    );
+    return rows.map((r: any) => ({
+      slug: r.slug, countrySlug: r.country_slug, population: Number(r.population),
+    }));
+  } catch { return []; }
 }

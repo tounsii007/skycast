@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/seo";
 import { Footprints, Bike, Wind as WindIcon, Plane, Fish, Thermometer, Droplets, Sun } from "lucide-react";
 import { resolvePage } from "@/lib/page-utils";
 import { getForecast } from "@/lib/api";
@@ -14,8 +15,9 @@ export const revalidate = 900;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDict(isLocale(locale) ? locale : "de");
-  return { title: dict.nav.travel, description: dict.pages.travelSub };
+  const l = isLocale(locale) ? locale : "de";
+  const dict = getDict(l);
+  return sectionMetadata(l, "reise", dict.nav.travel, dict.pages.travelSub);
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {

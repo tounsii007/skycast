@@ -1,0 +1,98 @@
+import { NextResponse } from "next/server";
+import { LOCALES } from "@/i18n/config";
+import { SITE, cityPath, countryPath } from "@/lib/seo";
+import { SECTIONS } from "@/components/shell/nav";
+import { CITIES } from "@/lib/cities";
+import { allCountries, placesForIdRange } from "@/lib/db";
+
+// Child sitemaps referenced by /sitemap.xml:
+//   static.xml               — locale homes, indexable sections, flagships, country hubs
+//   places-{lo}..{hi}.xml    — one primary-key range of the place store, 3 locale URLs each
+export const revalidate = 86400;
+
+// App-utility pages are noindex (settings, saved locations) — keep them out here too.
+const INDEXABLE_SECTIONS = Object.values(SECTIONS).filter(
+  (s) => s !== SECTIONS.settings && s !== SECTIONS.locations
+);
+
+function esc(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+type Entry = { loc: string; changefreq: string; priority: number };
+
+function urlset(entries: Entry[], lastmod: string): string {
+  return (
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    entries
+      .map(
+        (e) =>
+          `<url><loc>${esc(e.loc)}</loc><lastmod>${lastmod}</lastmod>` +
+          `<changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority></url>`
+      )
+      .join("\n") +
+    `\n</urlset>\n`
+  );
+}
+
+function placePriority(population: number): number {
+  if (population >= 100000) return 0.8;
+  if (population >= 10000) return 0.7;
+  if (population >= 1000) return 0.6;
+  if (population >= 1) return 0.5;
+  return 0.4;
+}
+
+async function staticEntries(): Promise<Entry[]> {
+  const entries: Entry[] = [];
+  const countries = await allCountries();
+  for (const l of LOCALES) {
+    entries.push({ loc: `${SITE}/${l}`, changefreq: "hourly", priority: 1 });
+    for (const slug of INDEXABLE_SECTIONS) {
+      entries.push({ loc: `${SITE}/${l}/${slug}`, changefreq: "daily", priority: 0.7 });
+    }
+    for (const c of CITIES) {
+      entries.push({ loc: `${SITE}${cityPath(l, c.countrySlug, c.slug)}`, changefreq: "hourly", priority: 0.9 });
+    }
+    for (const c of countries) {
+      entries.push({ loc: `${SITE}${countryPath(l, c.slug)}`, changefreq: "daily", priority: 0.6 });
+    }
+  }
+  return entries;
+}
+
+async function placeEntries(lo: number, hi: number): Promise<Entry[]> {
+  const places = await placesForIdRange(lo, hi);
+  const entries: Entry[] = [];
+  const seen = new Set<string>();
+  for (const p of places) {
+    if (!p.slug || !p.countrySlug) continue;
+    const key = `${p.countrySlug}/${p.slug}`;
+    if (seen.has(key)) continue; // same-named places fold onto one URL
+    seen.add(key);
+    const priority = placePriority(p.population);
+    for (const l of LOCALES) {
+      entries.push({ loc: `${SITE}${cityPath(l, p.countrySlug, p.slug)}`, changefreq: "daily", priority });
+    }
+  }
+  return entries;
+}
+
+export async function GET(_req: Request, ctx: { params: Promise<{ file: string }> }) {
+  const { file } = await ctx.params;
+  const lastmod = new Date().toISOString().slice(0, 10);
+
+  let entries: Entry[] | null = null;
+  if (file === "static.xml") {
+    entries = await staticEntries();
+  } else {
+    const m = /^places-(-?\d+)\.\.(-?\d+)\.xml$/.exec(file);
+    if (m) entries = await placeEntries(Number(m[1]), Number(m[2]));
+  }
+  if (!entries) return new NextResponse("Not found", { status: 404 });
+
+  return new NextResponse(urlset(entries, lastmod), {
+    headers: { "Content-Type": "application/xml; charset=utf-8" },
+  });
+}

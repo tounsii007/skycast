@@ -12,6 +12,9 @@ import { SearchBox } from "@/components/shell/SearchBox";
 import { getForecast } from "@/lib/api";
 import { DEFAULT_CITY } from "@/lib/cities";
 import { codeToLabel, fmtTemp } from "@/lib/weather";
+import { altLanguages, webSiteLd, organizationLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Footer } from "@/components/shell/Footer";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -34,16 +37,31 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: dict.seo.homeTitle, template: `%s | ${dict.brand}.de` },
     description: dict.seo.homeDesc,
     applicationName: `${dict.brand}.de`,
-    manifest: "/manifest.webmanifest",
+    manifest: `/${l}/manifest.webmanifest`,
     icons: { icon: "/icon.svg", apple: "/icon.svg" },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
       type: "website", siteName: `${dict.brand}.de`, locale: LOCALE_META[l].ogLocale,
       title: dict.seo.homeTitle, description: dict.seo.homeDesc, url: `${SITE}/${l}`,
+      images: [{ url: `${SITE}/og`, width: 1200, height: 630, alt: `${dict.brand}.de` }],
     },
-    twitter: { card: "summary_large_image", title: dict.seo.homeTitle, description: dict.seo.homeDesc },
+    twitter: {
+      card: "summary_large_image", title: dict.seo.homeTitle, description: dict.seo.homeDesc,
+      images: [`${SITE}/og`],
+    },
     alternates: {
       canonical: `${SITE}/${l}`,
-      languages: Object.fromEntries(LOCALES.map((x) => [LOCALE_META[x].htmlLang, `${SITE}/${x}`])),
+      languages: altLanguages((x) => `/${x}`),
     },
   };
 }
@@ -85,11 +103,14 @@ export default async function LocaleLayout({
               <div className="border-b border-white/[0.06] px-4 py-2.5 sm:hidden">
                 <SearchBox locale={locale} placeholder={dict.common.searchPlaceholder} compact />
               </div>
-              <main className="min-w-0 flex-1 overflow-x-hidden px-4 pb-24 pt-4 sm:px-6 lg:pb-8">{children}</main>
+              <main className="min-w-0 flex-1 overflow-x-hidden px-4 pb-8 pt-4 sm:px-6">{children}</main>
+              <Footer locale={locale} dict={dict} />
               <MobileNav locale={locale} dict={dict} />
             </div>
           </div>
         </SettingsProvider>
+        <JsonLd data={organizationLd(`${dict.brand}.de`)} />
+        <JsonLd data={webSiteLd(locale, `${dict.brand}.de`, dict.seo.homeDesc)} />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Leaf, Baby, Activity, HeartPulse, Users, ChevronRight, Flower2 } from "lucide-react";
 import { resolvePage } from "@/lib/page-utils";
@@ -16,8 +17,9 @@ export const revalidate = 1800;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDict(isLocale(locale) ? locale : "de");
-  return { title: dict.nav.air, description: dict.pages.airSub };
+  const l = isLocale(locale) ? locale : "de";
+  const dict = getDict(l);
+  return sectionMetadata(l, "luftqualitaet", dict.nav.air, dict.pages.airSub);
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {

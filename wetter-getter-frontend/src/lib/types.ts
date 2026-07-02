@@ -107,6 +107,8 @@ export interface GeoPlace {
   featureCode: string;
   /** City this district/village belongs to (nearest prominent place), e.g. Wieseck → Gießen. */
   parent?: string | null;
+  /** Canonical country slug from the countries table ("germany") — URL scheme for the long tail. */
+  countrySlug?: string | null;
 }
 
 export interface CityRef {

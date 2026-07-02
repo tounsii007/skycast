@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/seo";
 import { Crown, Check, X, ShieldCheck, Zap, Ban } from "lucide-react";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -8,8 +9,9 @@ import { PageHeader } from "@/components/ui/PageHeader";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDict(isLocale(locale) ? locale : "de");
-  return { title: dict.premium.title, description: dict.premium.subtitle };
+  const l = isLocale(locale) ? locale : "de";
+  const dict = getDict(l);
+  return sectionMetadata(l, "premium", dict.premium.title, dict.premium.subtitle);
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

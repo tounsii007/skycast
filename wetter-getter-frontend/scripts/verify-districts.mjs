@@ -92,6 +92,7 @@ const EU_SPOTS = [
   ["CH", ["Wipkingen", "Wiedikon", "Les Eaux-Vives", "Oerlikon"]],
   ["NL", ["Jordaan", "De Pijp", "Lombok", "Scheveningen"]],
   ["BE", ["Borgerhout", "Ixelles", "Sint-Andries", "Molenbeek"]],
+  ["FR", ["Montmartre", "La Joliette", "Castellane", "Le Panier"]],
 ];
 for (const [cc, names] of EU_SPOTS) {
   const { rows } = await p.query(

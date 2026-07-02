@@ -6,7 +6,8 @@ import { curatedImage, countryPoolImage, SKIP_LIVE_WIKI } from "./curated-images
 import { WIKI_CACHE } from "./wiki-cache";
 import { resolvePlaceBySlug, parentCityName } from "./db";
 import { slugify } from "./utils";
-import { LOCALES, LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
+import { altLanguages, countryDisplayName } from "./seo";
+import { LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
 import type { CityRef } from "./types";
 
@@ -35,7 +36,11 @@ export async function resolveCity(
   if (place) {
     return {
       slug: citySlug, name: place.name, country: place.country, countryCode: place.countryCode,
-      countrySlug, lat: place.latitude, lon: place.longitude, population: place.population ?? undefined,
+      // Canonical country slug from the DB ("germany"): localized alias URLs
+      // (/wetter/spanien/…) keep rendering, but canonical/hreflang normalize onto
+      // ONE URL scheme so aliases never compete in the index.
+      countrySlug: place.countrySlug ?? countrySlug,
+      lat: place.latitude, lon: place.longitude, population: place.population ?? undefined,
       image: await bestImage(citySlug, place.name, place.countryCode),
       // District/village → which city it belongs to (shown as "Name · Parent" in the hero).
       parent: await parentCityName(place.latitude, place.longitude, place.population ?? 0, place.featureCode, place.countryCode, place.id),
@@ -68,7 +73,11 @@ export async function bestImage(slug: string, name: string, cc?: string): Promis
   return imageForPlace(slug, cc, name);
 }
 
-export function buildCityMetadata(city: CityRef, locale: Locale): Metadata {
+export function buildCityMetadata(
+  city: CityRef,
+  locale: Locale,
+  wx?: { temp: number; cond: string }
+): Metadata {
   const dict = getDict(locale);
   const brand = `${dict.brand}.de`;
   const title = locale === "en"
@@ -82,13 +91,17 @@ export function buildCityMetadata(city: CityRef, locale: Locale): Metadata {
     ? `Météo actuelle à ${city.name} : température, radar de pluie, qualité de l’air, indice UV, vent et prévisions 14 jours. Données précises sur ${brand}.`
     : `Aktuelles Wetter in ${city.name} mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 14-Tage-Prognose. Präzise Wetterdaten auf ${brand}.`;
 
-  // hreflang alternates: same city path with each locale's weather-word.
+  // hreflang alternates (incl. x-default): same city path with each locale's weather-word.
   const cs = city.countrySlug || slugify(city.country);
-  const languages = Object.fromEntries(
-    LOCALES.map((l) => [LOCALE_META[l].htmlLang, `${SITE}/${l}/${ROUTE[l].weather}/${cs}/${city.slug}`])
-  );
+  const languages = altLanguages((l) => `/${l}/${ROUTE[l].weather}/${cs}/${city.slug}`);
   const canonical = `${SITE}/${locale}/${ROUTE[locale].weather}/${cs}/${city.slug}`;
-  const og = `${SITE}/og?city=${encodeURIComponent(city.name)}&country=${encodeURIComponent(city.country)}`;
+  const countryLabel = countryDisplayName(city.countryCode, locale) ?? city.country;
+  const ogParams = new URLSearchParams({ city: city.name, country: countryLabel });
+  if (wx) {
+    ogParams.set("temp", String(Math.round(wx.temp)));
+    ogParams.set("cond", wx.cond);
+  }
+  const og = `${SITE}/og?${ogParams.toString()}`;
 
   return {
     title: { absolute: title }, description,

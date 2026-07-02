@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/seo";
 import { TriangleAlert, ShieldCheck } from "lucide-react";
 import { resolvePage } from "@/lib/page-utils";
 import { getForecast, getAlerts } from "@/lib/api";
@@ -11,8 +12,9 @@ export const revalidate = 900;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDict(isLocale(locale) ? locale : "de");
-  return { title: dict.nav.severe, description: dict.pages.severeSub };
+  const l = isLocale(locale) ? locale : "de";
+  const dict = getDict(l);
+  return sectionMetadata(l, "unwetterwarnungen", dict.nav.severe, dict.pages.severeSub);
 }
 
 const SEV: Record<string, { c: string; bg: string; ring: string; step: number }> = {

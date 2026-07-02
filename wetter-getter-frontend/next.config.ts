@@ -15,7 +15,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/", destination: "/de", permanent: false },
+      // 308 permanent: consolidates the root's link equity onto the German home.
+      { source: "/", destination: "/de", permanent: true },
     ];
   },
 };

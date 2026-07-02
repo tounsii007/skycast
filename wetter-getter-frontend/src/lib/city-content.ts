@@ -1,0 +1,183 @@
+import "server-only";
+import type { ForecastResponse } from "./types";
+import type { Locale } from "@/i18n/config";
+import { codeToLabel } from "./weather";
+
+// Data-driven editorial content for city pages. Every sentence is derived from the
+// actual forecast/climate numbers (never invented), so the text is unique per place
+// and stays truthful — the pattern the ranking weather portals use at scale.
+
+// ---------------------------------------------------------------------------
+// Forecast narrative (from the already-fetched 14-day forecast)
+// ---------------------------------------------------------------------------
+
+export interface Narrative { heading: string; paragraphs: string[] }
+
+function dayName(date: string, locale: Locale): string {
+  return new Date(`${date}T12:00:00`).toLocaleDateString(
+    locale === "en" ? "en-GB" : locale, { weekday: "long" }
+  );
+}
+
+export function forecastNarrative(name: string, f: ForecastResponse, locale: Locale): Narrative {
+  const today = f.daily[0];
+  const cond = codeToLabel(today.weatherCode, locale, true).toLowerCase();
+  const max = Math.round(today.tempMax);
+  const min = Math.round(today.tempMin);
+  const rain = Math.round(today.precipitationProbability);
+  const wind = Math.round(today.windSpeedMax);
+  const uv = Math.round(today.uvIndexMax);
+
+  const days = f.daily;
+  const warmest = days.reduce((a, b) => (b.tempMax > a.tempMax ? b : a));
+  const coolest = days.reduce((a, b) => (b.tempMax < a.tempMax ? b : a));
+  const rainDays = days.filter((d) => d.precipitationProbability >= 50).length;
+  const week1 = days.slice(0, 7).reduce((s, d) => s + d.tempMax, 0) / Math.min(7, days.length);
+  const week2Src = days.slice(7, 14);
+  const week2 = week2Src.length ? week2Src.reduce((s, d) => s + d.tempMax, 0) / week2Src.length : week1;
+  const delta = week2 - week1;
+
+  if (locale === "en") {
+    const p1 =
+      `Today in ${name} the weather is ${cond}, with highs around ${max}°C and lows near ${min}°C.` +
+      (rain >= 30 ? ` The chance of precipitation reaches ${rain}%.` : ` Precipitation is unlikely (${rain}%).`) +
+      (wind >= 30 ? ` Wind picks up to ${wind} km/h.` : "") +
+      (uv >= 8 ? ` UV levels are very high (index ${uv}) — sun protection is advisable.` : "");
+    const p2 =
+      `Over the next 14 days, ${dayName(warmest.date, locale)} looks warmest at around ${Math.round(warmest.tempMax)}°C, ` +
+      `while ${dayName(coolest.date, locale)} stays coolest at about ${Math.round(coolest.tempMax)}°C. ` +
+      (rainDays > 0
+        ? `Rain is likely on ${rainDays} of 14 days.`
+        : `No day currently shows a high rain risk.`) +
+      (Math.abs(delta) >= 2
+        ? delta > 0
+          ? ` The trend points to warmer weather in the second week (+${Math.round(delta)}°C).`
+          : ` The trend points to cooler weather in the second week (${Math.round(delta)}°C).`
+        : ` Temperatures stay fairly steady across both weeks.`);
+    return { heading: `What will the weather be like in ${name}?`, paragraphs: [p1, p2] };
+  }
+
+  if (locale === "fr") {
+    const p1 =
+      `Aujourd'hui à ${name}, le temps est ${cond}, avec des maximales autour de ${max}°C et des minimales proches de ${min}°C.` +
+      (rain >= 30 ? ` La probabilité de précipitations atteint ${rain} %.` : ` Les précipitations sont peu probables (${rain} %).`) +
+      (wind >= 30 ? ` Le vent se renforce jusqu'à ${wind} km/h.` : "") +
+      (uv >= 8 ? ` L'indice UV est très élevé (${uv}) — protection solaire recommandée.` : "");
+    const p2 =
+      `Sur les 14 prochains jours, ${dayName(warmest.date, locale)} sera la journée la plus chaude avec environ ${Math.round(warmest.tempMax)}°C, ` +
+      `tandis que ${dayName(coolest.date, locale)} restera la plus fraîche avec près de ${Math.round(coolest.tempMax)}°C. ` +
+      (rainDays > 0
+        ? `De la pluie est probable ${rainDays} jours sur 14.`
+        : `Aucune journée ne présente actuellement un fort risque de pluie.`) +
+      (Math.abs(delta) >= 2
+        ? delta > 0
+          ? ` La tendance est au réchauffement en deuxième semaine (+${Math.round(delta)}°C).`
+          : ` La tendance est au rafraîchissement en deuxième semaine (${Math.round(delta)}°C).`
+        : ` Les températures restent stables sur les deux semaines.`);
+    return { heading: `Quel temps fera-t-il à ${name} ?`, paragraphs: [p1, p2] };
+  }
+
+  const p1 =
+    `Heute ist es in ${name} ${cond} bei Höchstwerten um ${max}°C und Tiefstwerten nahe ${min}°C.` +
+    (rain >= 30 ? ` Die Regenwahrscheinlichkeit erreicht ${rain}%.` : ` Niederschlag ist unwahrscheinlich (${rain}%).`) +
+    (wind >= 30 ? ` Der Wind frischt auf bis zu ${wind} km/h auf.` : "") +
+    (uv >= 8 ? ` Die UV-Belastung ist sehr hoch (Index ${uv}) — Sonnenschutz ist ratsam.` : "");
+  const p2 =
+    `In den kommenden 14 Tagen wird der ${dayName(warmest.date, locale)} mit rund ${Math.round(warmest.tempMax)}°C der wärmste Tag, ` +
+    `der ${dayName(coolest.date, locale)} bleibt mit etwa ${Math.round(coolest.tempMax)}°C am kühlsten. ` +
+    (rainDays > 0
+      ? `An ${rainDays} von 14 Tagen ist Regen wahrscheinlich.`
+      : `Aktuell zeigt kein Tag ein hohes Regenrisiko.`) +
+    (Math.abs(delta) >= 2
+      ? delta > 0
+        ? ` Der Trend zeigt in der zweiten Woche nach oben (+${Math.round(delta)}°C).`
+        : ` Der Trend zeigt in der zweiten Woche nach unten (${Math.round(delta)}°C).`
+      : ` Die Temperaturen bleiben über beide Wochen weitgehend stabil.`);
+  return { heading: `Wie wird das Wetter in ${name}?`, paragraphs: [p1, p2] };
+}
+
+// ---------------------------------------------------------------------------
+// Climate summary (Open-Meteo archive, last 12 full months, cached ~30 days)
+// ---------------------------------------------------------------------------
+
+export interface MonthClimate {
+  month: number; // 0–11
+  tMax: number;
+  tMin: number;
+  rainDays: number;
+}
+
+export async function getClimate(lat: number, lon: number): Promise<MonthClimate[] | null> {
+  try {
+    const now = new Date();
+    const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)); // last day of prev month
+    const start = new Date(Date.UTC(end.getUTCFullYear() - 1, end.getUTCMonth() + 1, 1));
+    const fmt = (d: Date) => d.toISOString().slice(0, 10);
+    const url =
+      `https://archive-api.open-meteo.com/v1/archive?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}` +
+      `&start_date=${fmt(start)}&end_date=${fmt(end)}` +
+      `&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    const res = await fetch(url, { signal: ctrl.signal, next: { revalidate: 2592000 } });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const j = await res.json();
+    const dates: string[] = j?.daily?.time ?? [];
+    const tmax: (number | null)[] = j?.daily?.temperature_2m_max ?? [];
+    const tmin: (number | null)[] = j?.daily?.temperature_2m_min ?? [];
+    const prec: (number | null)[] = j?.daily?.precipitation_sum ?? [];
+    if (dates.length < 300) return null;
+
+    const agg = Array.from({ length: 12 }, () => ({ max: 0, min: 0, n: 0, rain: 0 }));
+    for (let i = 0; i < dates.length; i++) {
+      if (tmax[i] == null || tmin[i] == null) continue;
+      const m = Number(dates[i].slice(5, 7)) - 1;
+      agg[m].max += tmax[i] as number;
+      agg[m].min += tmin[i] as number;
+      agg[m].n++;
+      if ((prec[i] ?? 0) >= 1) agg[m].rain++;
+    }
+    if (agg.some((a) => a.n === 0)) return null;
+    return agg.map((a, month) => ({
+      month,
+      tMax: a.max / a.n,
+      tMin: a.min / a.n,
+      rainDays: a.rain,
+    }));
+  } catch {
+    return null; // page renders without the climate section
+  }
+}
+
+export function monthName(month: number, locale: Locale): string {
+  return new Date(Date.UTC(2024, month, 15)).toLocaleDateString(
+    locale === "en" ? "en-GB" : locale, { month: "long", timeZone: "UTC" }
+  );
+}
+
+export function climateTexts(name: string, months: MonthClimate[], locale: Locale) {
+  const nowMonth = new Date().getUTCMonth();
+  const m = months[nowMonth];
+  const mn = monthName(nowMonth, locale);
+  const warm = months.reduce((a, b) => (b.tMax > a.tMax ? b : a));
+  const cold = months.reduce((a, b) => (b.tMax < a.tMax ? b : a));
+  if (locale === "en") return {
+    heading: `Climate in ${name}`,
+    current: `In ${mn}, ${name} typically sees daytime temperatures around ${Math.round(m.tMax)}°C and nights near ${Math.round(m.tMin)}°C, with rain on about ${m.rainDays} days (measured over the last 12 months).`,
+    yearly: `The warmest month of the year is ${monthName(warm.month, locale)} (Ø ${Math.round(warm.tMax)}°C), the coolest is ${monthName(cold.month, locale)} (Ø ${Math.round(cold.tMax)}°C).`,
+    colMonth: "Month", colMax: "Ø max", colMin: "Ø min", colRain: "Rain days",
+  };
+  if (locale === "fr") return {
+    heading: `Climat à ${name}`,
+    current: `En ${mn}, ${name} connaît généralement des températures diurnes autour de ${Math.round(m.tMax)}°C et des nuits proches de ${Math.round(m.tMin)}°C, avec de la pluie environ ${m.rainDays} jours (mesuré sur les 12 derniers mois).`,
+    yearly: `Le mois le plus chaud de l'année est ${monthName(warm.month, locale)} (Ø ${Math.round(warm.tMax)}°C), le plus frais est ${monthName(cold.month, locale)} (Ø ${Math.round(cold.tMax)}°C).`,
+    colMonth: "Mois", colMax: "Ø max", colMin: "Ø min", colRain: "Jours de pluie",
+  };
+  return {
+    heading: `Klima in ${name}`,
+    current: `Im ${mn} liegen die Tagestemperaturen in ${name} typischerweise um ${Math.round(m.tMax)}°C, nachts um ${Math.round(m.tMin)}°C — an etwa ${m.rainDays} Tagen fällt Regen (gemessen über die letzten 12 Monate).`,
+    yearly: `Der wärmste Monat des Jahres ist der ${monthName(warm.month, locale)} (Ø ${Math.round(warm.tMax)}°C), am kühlsten bleibt der ${monthName(cold.month, locale)} (Ø ${Math.round(cold.tMax)}°C).`,
+    colMonth: "Monat", colMax: "Ø max", colMin: "Ø min", colRain: "Regentage",
+  };
+}

@@ -4,6 +4,8 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { resolveCity, buildCityMetadata } from "./seo-city";
 import { CityWeather } from "@/components/pages/CityWeather";
 import { CITIES } from "./cities";
+import { getForecast } from "./api";
+import { codeToLabel } from "./weather";
 
 type P = Promise<{ locale: string; country: string; city: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -13,7 +15,13 @@ export async function cityMetadata(params: P, searchParams: SP): Promise<Metadat
   if (!isLocale(locale)) return {};
   const ref = await resolveCity(country, city, await searchParams);
   if (!ref) return { title: "Not found" };
-  return buildCityMetadata(ref, locale as Locale);
+  // Current conditions for the OG card (same cached fetch the page itself makes).
+  let wx: { temp: number; cond: string } | undefined;
+  try {
+    const f = await getForecast(ref.lat, ref.lon);
+    wx = { temp: f.current.temperature, cond: codeToLabel(f.current.weatherCode, locale as Locale, f.current.isDay) };
+  } catch { /* card renders without temperature */ }
+  return buildCityMetadata(ref, locale as Locale, wx);
 }
 
 export async function CityRoute({ params, searchParams }: { params: P; searchParams: SP }) {

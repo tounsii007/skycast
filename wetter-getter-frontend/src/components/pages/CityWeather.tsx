@@ -1,10 +1,14 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, MapPin } from "lucide-react";
 import type { CityRef } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
 import { getForecast, getAir, getAlerts } from "@/lib/api";
 import { codeToLabel } from "@/lib/weather";
+import { nearbyLinkedPlaces, cityDistricts } from "@/lib/db";
+import { forecastNarrative, getClimate, climateTexts, monthName } from "@/lib/city-content";
+import { SITE, cityPath, countryPath, countryDisplayName, breadcrumbLd, placeLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroCard } from "@/components/weather/HeroCard";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
 import { DailyList } from "@/components/weather/DailyList";
@@ -39,14 +43,23 @@ export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin:
 
 export async function CityWeather({ city, locale }: { city: CityRef; locale: Locale }) {
   const dict = getDict(locale);
+  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
   const forecast = await getForecast(city.lat, city.lon);
-  const [air, alerts] = await Promise.all([
+  const isCity = (city.population ?? 0) >= 15000;
+  const [air, alerts, nearby, districts, climate] = await Promise.all([
     getAir(city.lat, city.lon),
     getAlerts(city.lat, city.lon, forecast),
+    nearbyLinkedPlaces(city.lat, city.lon, city.slug, 12),
+    isCity ? cityDistricts(city.lat, city.lon, city.countryCode, 12, city.name) : Promise.resolve([]),
+    getClimate(city.lat, city.lon),
   ]);
   const cond = codeToLabel(forecast.current.weatherCode, locale, forecast.current.isDay);
   const day = forecast.daily[0];
   const faq = cityFaq(city, locale, day.tempMax, day.tempMin, cond);
+  const narrative = forecastNarrative(city.name, forecast, locale);
+  const climateT = climate ? climateTexts(city.name, climate, locale) : null;
+  const countryLabel = countryDisplayName(city.countryCode, locale) ?? city.country;
+  const canonicalUrl = `${SITE}${cityPath(locale, city.countrySlug, city.slug)}`;
 
   return (
     <div className="mx-auto max-w-[1400px]">
@@ -55,6 +68,8 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
       {/* Breadcrumb + H1 */}
       <nav className="mb-2 flex items-center gap-1.5 text-xs text-ink-muted">
         <Link href={`/${locale}`} className="hover:text-ink">{dict.nav.overview}</Link>
+        <ChevronRight className="h-3 w-3" />
+        <Link href={countryPath(locale, city.countrySlug)} className="hover:text-ink">{countryLabel}</Link>
         <ChevronRight className="h-3 w-3" />
         <span className="text-ink">{city.name}</span>
       </nav>
@@ -71,11 +86,51 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
             <CardTitle className="mb-1" right={<Link href={`/${locale}/${SECTIONS.forecast14}`} className="flex items-center gap-1 text-sm text-cyan hover:underline">{dict.common.showMore}<ChevronRight className="h-4 w-4" /></Link>}>{dict.cards.forecast14Title}</CardTitle>
             <DailyList days={forecast.daily} dict={dict} locale={locale} detailed />
           </Card>
+
+          {/* Data-driven forecast narrative (unique, indexable text per place). */}
+          <Card className="card-pad" hover={false}>
+            <h2 className="mb-2 text-base font-semibold text-ink">{narrative.heading}</h2>
+            {narrative.paragraphs.map((p) => (
+              <p key={p.slice(0, 24)} className="mt-2 text-sm leading-relaxed text-ink-muted">{p}</p>
+            ))}
+          </Card>
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <MoonCard dict={dict} locale={locale} />
             <PrecipCard forecast={forecast} dict={dict} />
             <UvCard forecast={forecast} dict={dict} locale={locale} />
           </div>
+
+          {/* Climate: monthly normals from the last 12 measured months. */}
+          {climate && climateT && (
+            <Card className="card-pad" hover={false}>
+              <h2 className="mb-2 text-base font-semibold text-ink">{climateT.heading}</h2>
+              <p className="text-sm leading-relaxed text-ink-muted">{climateT.current}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{climateT.yearly}</p>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[420px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-white/[0.08] text-xs uppercase tracking-wide text-ink-muted">
+                      <th className="py-1.5 pr-2 font-medium">{climateT.colMonth}</th>
+                      <th className="py-1.5 pr-2 font-medium">{climateT.colMax}</th>
+                      <th className="py-1.5 pr-2 font-medium">{climateT.colMin}</th>
+                      <th className="py-1.5 font-medium">{climateT.colRain}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {climate.map((m) => (
+                      <tr key={m.month} className="border-b border-white/[0.04] text-ink-muted">
+                        <td className="py-1.5 pr-2 text-ink">{monthName(m.month, locale)}</td>
+                        <td className="py-1.5 pr-2">{Math.round(m.tMax)}°C</td>
+                        <td className="py-1.5 pr-2">{Math.round(m.tMin)}°C</td>
+                        <td className="py-1.5">{m.rainDays}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          )}
 
           {/* FAQ */}
           <Card className="card-pad">
@@ -92,6 +147,42 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
               ))}
             </div>
           </Card>
+
+          {/* Internal linking: districts + neighbouring places (crawl paths into the long tail). */}
+          {districts.length > 0 && (
+            <Card className="card-pad" hover={false}>
+              <h2 className="mb-3 text-base font-semibold text-ink">
+                {t(`Stadtteile von ${city.name}`, `Districts of ${city.name}`, `Quartiers de ${city.name}`)}
+              </h2>
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3">
+                {districts.map((d) => (
+                  <li key={d.id}>
+                    <Link href={cityPath(locale, city.countrySlug, d.slug)} className="flex items-center gap-1.5 text-sm text-ink-muted transition hover:text-ink">
+                      <MapPin className="h-3 w-3 shrink-0 text-cyan/60" />
+                      <span className="truncate">{d.name}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
+          {nearby.length > 0 && (
+            <Card className="card-pad" hover={false}>
+              <h2 className="mb-3 text-base font-semibold text-ink">
+                {t(`Wetter in der Umgebung von ${city.name}`, `Weather near ${city.name}`, `Météo autour de ${city.name}`)}
+              </h2>
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3">
+                {nearby.map((n) => (
+                  <li key={`${n.countrySlug}-${n.slug}`}>
+                    <Link href={cityPath(locale, n.countrySlug, n.slug)} className="flex items-center gap-1.5 text-sm text-ink-muted transition hover:text-ink">
+                      <MapPin className="h-3 w-3 shrink-0 text-cyan/60" />
+                      <span className="truncate">{n.name}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
         </div>
 
         <aside className="flex flex-col gap-4">
@@ -102,16 +193,21 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
       </div>
 
       {/* JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-          }),
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
         }}
       />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: dict.nav.overview, url: `${SITE}/${locale}` },
+          { name: countryLabel, url: `${SITE}${countryPath(locale, city.countrySlug)}` },
+          { name: city.name, url: canonicalUrl },
+        ])}
+      />
+      <JsonLd data={placeLd(city.name, countryLabel, city.lat, city.lon, canonicalUrl)} />
     </div>
   );
 }

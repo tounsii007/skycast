@@ -18,11 +18,11 @@
     "districts:de-gemeinden": "node scripts/import-osm-admin.mjs DE 47.2 5.8 55.1 15.1 1.6 \"7|8\" PPL",
     "districts:de-quartiere": "node scripts/import-osm-admin.mjs DE 47.2 5.8 55.1 15.1 1.6 11 PPLX",
     "districts:europe": "node scripts/import-osm-europe.mjs",
-    "districts:fix-cc": "node scripts/fix-osm-country.mjs"
+    "districts:fix-cc": "node scripts/fix-osm-country.mjs",
+    "districts:vacuum": "node scripts/db-maintain.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",
-    "framer-motion": "11.15.0",
     "leaflet": "^1.9.4",
     "lucide-react": "0.469.0",
     "next": "15.1.6",

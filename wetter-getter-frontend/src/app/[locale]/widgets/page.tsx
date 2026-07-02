@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/seo";
 import { resolvePage } from "@/lib/page-utils";
 import { getForecast } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
@@ -10,8 +11,9 @@ export const revalidate = 900;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDict(isLocale(locale) ? locale : "de");
-  return { title: dict.nav.widgets, description: dict.pages.widgetsSub };
+  const l = isLocale(locale) ? locale : "de";
+  const dict = getDict(l);
+  return sectionMetadata(l, "widgets", dict.nav.widgets, dict.pages.widgetsSub);
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {

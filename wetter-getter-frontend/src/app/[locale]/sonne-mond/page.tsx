@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/seo";
 import { Sunrise, Sunset, Moon, Camera, Sparkles } from "lucide-react";
 import { resolvePage } from "@/lib/page-utils";
 import { getForecast } from "@/lib/api";
@@ -17,8 +18,9 @@ export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDict(isLocale(locale) ? locale : "de");
-  return { title: dict.nav.sunmoon, description: dict.pages.sunmoonSub };
+  const l = isLocale(locale) ? locale : "de";
+  const dict = getDict(l);
+  return sectionMetadata(l, "sonne-mond", dict.nav.sunmoon, dict.pages.sunmoonSub);
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {

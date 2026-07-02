@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/seo";
 import { Radio } from "lucide-react";
 import { resolvePage } from "@/lib/page-utils";
 import { getDict } from "@/i18n/dictionaries";
@@ -8,8 +9,9 @@ import { LeafletMap } from "@/components/map/LeafletMap";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDict(isLocale(locale) ? locale : "de");
-  return { title: dict.nav.radar, description: dict.pages.radarSub };
+  const l = isLocale(locale) ? locale : "de";
+  const dict = getDict(l);
+  return sectionMetadata(l, "regenradar", dict.nav.radar, dict.pages.radarSub);
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
