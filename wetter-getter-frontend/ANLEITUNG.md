@@ -15,24 +15,26 @@ npm install
 npm run dev          # http://localhost:3000  (oder: npm run dev -- -p 3055)
 ```
 
-Standardmäßig lädt die App:
+Die App lädt:
 
-- **Wetterdaten** direkt von **Open-Meteo** (serverseitig, kein API-Key, kein CORS) —
-  exakt die Upstreams, die auch das weathervio-Backend proxyt.
+- **Wetterdaten** (Prognose/Luft/Warnungen) **primär über das weathervio
+  Spring-Boot-Backend** (`BACKEND_URL`, identischer DTO-Vertrag — dieselbe Quelle
+  wie die Weathervio-Web-App und die Mobile-App). Ist das Backend nicht erreichbar,
+  greift automatisch der direkte Open-Meteo-Fallback (serverseitig, kein API-Key,
+  kein CORS), danach deterministische Mock-Daten — die UI rendert also immer.
 - **Ortssuche & SEO-Städteseiten** direkt aus **Postgres** (`skycast`-DB). Läuft der
   Docker-Postgres nicht, fällt die Suche auf die kuratierte Städteliste zurück.
 
-### Datenquelle umschalten (weathervio-Backend statt Open-Meteo)
+### Backend-Quelle konfigurieren
 
-In `.env.local` setzen — dann laufen Prognose/Luft/Warnungen über das Spring-Boot-Backend
-(identischer DTO-Vertrag):
+In `.env.local` (Standard — Backend ist die PRIMÄRE Quelle):
 
 ```env
 BACKEND_URL=http://localhost:8080/api/v1
 ```
 
-Ist das Backend nicht erreichbar, greift automatisch der Open-Meteo-Fallback, danach
-deterministische Mock-Daten — die UI rendert also immer.
+Backend lokal starten: `cd api && mvn spring-boot:run` (JDK 26, Port 8080).
+`BACKEND_URL` auskommentieren, um ohne Backend rein über Open-Meteo zu arbeiten.
 
 ### Postgres
 
