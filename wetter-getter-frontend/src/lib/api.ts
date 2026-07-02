@@ -307,6 +307,10 @@ const BRIGHTSKY_ALERTS = "https://api.brightsky.dev/alerts";
 const DE_BBOX = { latMin: 47.0, latMax: 55.3, lonMin: 5.5, lonMax: 15.6 };
 
 type AlertLocale = "de" | "en" | "fr";
+// Any app locale → the nearest alert-text locale (DWD/BrightSky ship de/en; fr is local).
+export function toAlertLocale(l: string): AlertLocale {
+  return l === "de" || l === "en" || l === "fr" ? l : "en";
+}
 
 function dwdSeverity(s: string): WeatherAlert["severity"] {
   if (s === "extreme") return "extreme";
@@ -347,8 +351,9 @@ async function brightSkyAlerts(lat: number, lon: number, locale: AlertLocale): P
 }
 
 export async function getAlerts(
-  lat: number, lon: number, forecast?: ForecastResponse, locale: AlertLocale = "de"
+  lat: number, lon: number, forecast?: ForecastResponse, rawLocale: string = "de"
 ): Promise<WeatherAlert[]> {
+  const locale = toAlertLocale(rawLocale);
   if (BACKEND_URL) {
     try {
       return await fetchJson(`${BACKEND_URL}/alerts?lat=${lat}&lon=${lon}`, 900);

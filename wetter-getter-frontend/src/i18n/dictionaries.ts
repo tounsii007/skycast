@@ -1,4 +1,5 @@
 import type { Locale } from "./config";
+import { es } from "./dicts/es";
 
 export interface Dict {
   brand: string;
@@ -535,7 +536,7 @@ const fr: Dict = {
   faq: "Questions fréquentes",
 };
 
-const DICTS: Record<Locale, Dict> = { de, en, fr };
+const DICTS: Record<Locale, Dict> = { de, en, fr, es };
 
 export function getDict(locale: Locale): Dict {
   return DICTS[locale] ?? DICTS.de;

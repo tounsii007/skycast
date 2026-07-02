@@ -16,7 +16,7 @@ export async function loadWorldGrid(): Promise<{ city: CityRef; forecast: Foreca
     .filter((x) => x.forecast);
 }
 
-export async function loadDashboard(city = DEFAULT_CITY, locale: "de" | "en" | "fr" = "de") {
+export async function loadDashboard(city = DEFAULT_CITY, locale: string = "de") {
   const forecast = await getForecast(city.lat, city.lon);
   const [air, alerts, grid] = await Promise.all([
     getAir(city.lat, city.lon),

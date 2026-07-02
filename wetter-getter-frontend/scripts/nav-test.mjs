@@ -30,8 +30,11 @@ const SECTIONS = ["14-tage-wetter", "wetterkarten", "regenradar", "luftqualitaet
   "pollenflug", "unwetterwarnungen", "sonne-mond", "reise", "widgets", "orte", "einstellungen"];
 
 // Sidebar nav word that only appears in the correct language (language-consistency probe).
-const LANG_WORD = { de: "Übersicht", en: "Overview", fr: "Aperçu" };
-const OTHER_WORDS = { de: ["Overview", "Aperçu"], en: ["Übersicht", "Aperçu"], fr: ["Übersicht", "Overview"] };
+const LANG_WORD = { de: "Übersicht", en: "Overview", fr: "Aperçu", es: "Resumen" };
+// Words that must NOT leak into a locale = every other locale's probe word.
+const OTHER_WORDS = Object.fromEntries(
+  Object.keys(LANG_WORD).map((l) => [l, Object.entries(LANG_WORD).filter(([k]) => k !== l).map(([, w]) => w)])
+);
 
 async function run() {
   console.log(`nav-test against ${BASE}\n`);
@@ -39,7 +42,7 @@ async function run() {
   // 1 + 2: every view returns 200, is in the right language, has a heading, and shows no
   // error boundary — for each locale.
   const ERR = ["Application error:", "Internal Server Error", "__next_error__", "runtime-error"];
-  for (const locale of ["de", "en", "fr"]) {
+  for (const locale of Object.keys(LANG_WORD)) {
     for (const path of [`/${locale}`, ...SECTIONS.map((s) => `/${locale}/${s}`)]) {
       const { status, body } = await get(path);
       check(`200  ${path}`, status === 200);

@@ -9,6 +9,7 @@ const TEXTS: Record<Locale, { message: string; home: string }> = {
   de: { message: "Diese Seite gibt es nicht — vielleicht ist sie im Nebel verschwunden.", home: "Zur Startseite" },
   en: { message: "This page doesn't exist — maybe it vanished into the fog.", home: "Back to home" },
   fr: { message: "Cette page n'existe pas — elle s'est peut-être perdue dans le brouillard.", home: "Retour à l'accueil" },
+  es: { message: "Esta página no existe. Quizá se perdió en la niebla.", home: "Volver al inicio" },
 };
 
 export default function NotFound() {
