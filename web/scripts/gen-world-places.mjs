@@ -17,7 +17,9 @@
 //   curl -s -o scripts/cities500.zip https://download.geonames.org/export/dump/cities500.zip
 //   cd scripts && unzip -o cities500.zip && cd ..
 //   curl -s -o scripts/admin1.txt https://download.geonames.org/export/dump/admin1CodesASCII.txt
-//   node scripts/gen-world-places.mjs
+//   node --max-old-space-size=8192 scripts/gen-world-places.mjs
+// NOTE: the default ~4 GB Node heap OOMs above ~2.7M rows (the rows array + packed
+// TSV + gzip buffer peak together) — always run with the bigger heap.
 import { readFileSync, writeFileSync, existsSync, createReadStream } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { createInterface } from "node:readline";
@@ -123,6 +125,8 @@ const PRIORITY = [
   "IR", "GE", "AM", "AZ",
   // Central Asia + Mongolia — full settlement depth (2026-07 world expansion).
   "KZ", "UZ", "KG", "TJ", "TM", "MN",
+  // South Asia (ex IN/PK/AF) — full settlement depth (2026-07 world expansion).
+  "NP", "BD", "LK", "BT", "MV",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
