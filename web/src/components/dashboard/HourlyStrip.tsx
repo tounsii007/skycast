@@ -81,7 +81,7 @@ export function HourlyStrip() {
               aria-label={`${label}, ${fmtTemp(h.temperature, units, true, tag)}, ${localizedCondition(h.weatherCode, code)}`}
               whileTap={{ scale: 0.94 }}
               className={`flex min-w-[62px] flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 outline-none transition focus-visible:ring-2 focus-visible:ring-brand/70 ${
-                active ? "bg-brand/15 ring-1 ring-brand/40" : "ring-1 ring-transparent hover:bg-white/5 hover:ring-white/10"
+                active ? "bg-brand/15 ring-1 ring-brand/40" : "ring-1 ring-transparent hover:bg-veil hover:ring-white/10"
               }`}
             >
               <span className="text-xs font-medium text-ink-soft">{label}</span>

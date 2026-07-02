@@ -780,7 +780,7 @@ export function CountryMap({
                   {isHot ? "▲" : "▼"}
                 </span>
               )}
-              <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-white/5 ring-1 ring-white/10">
+              <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-veil ring-1 ring-white/10">
                 <AnimatedWeatherIcon
                   code={p.now.weatherCode}
                   isDay={p.now.isDay}

@@ -1107,7 +1107,7 @@ export function WeatherMap() {
           ) : (
             <span className="px-2 text-sm text-ink-soft">…</span>
           )}
-          <button onClick={closeInspect} aria-label={t("act.close")} className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg bg-white/5 text-ink-dim transition hover:bg-white/10 hover:text-ink active:scale-95">
+          <button onClick={closeInspect} aria-label={t("act.close")} className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg bg-veil text-ink-dim transition hover:bg-veil-strong hover:text-ink active:scale-95">
             <X className="size-4" />
           </button>
         </div>
@@ -1123,7 +1123,7 @@ export function WeatherMap() {
             aria-label={t(o.labelKey)}
             aria-pressed={overlay === o.key}
             className={`relative flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
-              overlay === o.key ? "text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
+              overlay === o.key ? "text-brand" : "text-ink-soft hover:bg-veil hover:text-ink"
             }`}
           >
             {/* Gliding active pill — one indicator slides between overlays, the same
@@ -1188,19 +1188,19 @@ export function WeatherMap() {
 
       {/* Navigation cluster (right) — zoom + cities toggle + locate */}
       <div className="pointer-events-auto absolute end-4 bottom-24 z-10 flex flex-col gap-1 rounded-2xl glass p-1">
-        <button onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t("map.zoomIn")} title={t("map.zoomIn")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink hover:scale-110 active:scale-95">
+        <button onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t("map.zoomIn")} title={t("map.zoomIn")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-veil hover:text-ink hover:scale-110 active:scale-95">
           <Plus className="size-5" />
         </button>
-        <button onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t("map.zoomOut")} title={t("map.zoomOut")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-white/5 hover:text-ink hover:scale-110 active:scale-95">
+        <button onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t("map.zoomOut")} title={t("map.zoomOut")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-veil hover:text-ink hover:scale-110 active:scale-95">
           <Minus className="size-5" />
         </button>
-        <div className="mx-auto my-0.5 h-px w-5 bg-white/10" />
+        <div className="mx-auto my-0.5 h-px w-5 bg-veil-strong" />
         <button
           onClick={() => setShowCities((v) => !v)}
           aria-label={t("map.toggleCities")}
           aria-pressed={showCities}
           title={t("map.toggleCities")}
-          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${showCities ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink hover:scale-110"}`}
+          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${showCities ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-veil hover:text-ink hover:scale-110"}`}
         >
           <MapPinnedIcon />
         </button>
@@ -1211,7 +1211,7 @@ export function WeatherMap() {
           title={
             geoStatus === "denied" ? t("map.locateDenied") : geoStatus === "unavailable" ? t("map.locateUnavailable") : geoStatus === "locating" ? t("map.locating") : t("map.myLocation")
           }
-          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${geoStatus === "locating" ? "sc-locating bg-brand/15 text-brand" : geoStatus === "denied" || geoStatus === "unavailable" ? "text-rose-300/80" : "text-ink-soft hover:bg-white/5 hover:text-ink hover:scale-110"}`}
+          className={`grid size-10 place-items-center rounded-xl transition active:scale-95 ${geoStatus === "locating" ? "sc-locating bg-brand/15 text-brand" : geoStatus === "denied" || geoStatus === "unavailable" ? "text-rose-300/80" : "text-ink-soft hover:bg-veil hover:text-ink hover:scale-110"}`}
         >
           {geoStatus === "locating" ? <Loader2 className="size-5 animate-spin text-brand" /> : <LocateFixed className="size-5" />}
         </button>
@@ -1230,7 +1230,7 @@ export function WeatherMap() {
             onClick={jumpToLive}
             aria-pressed={atLive}
             title={t("map.radarLive")}
-            className={`hidden shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide transition active:scale-95 sm:inline-flex ${atLive ? "bg-accent/20 text-accent" : "text-ink-soft hover:bg-white/5 hover:text-ink"}`}
+            className={`hidden shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide transition active:scale-95 sm:inline-flex ${atLive ? "bg-accent/20 text-accent" : "text-ink-soft hover:bg-veil hover:text-ink"}`}
           >
             <span className={`size-1.5 rounded-full ${atLive ? "bg-accent sc-live-dot" : "bg-ink-dim"}`} />
             {t("map.radarLive")}
@@ -1257,18 +1257,18 @@ export function WeatherMap() {
             aria-pressed={loop}
             aria-label={t("map.radarLoop")}
             title={t("map.radarLoop")}
-            className={`hidden size-9 shrink-0 place-items-center rounded-xl transition active:scale-95 sm:grid ${loop ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"}`}
+            className={`hidden size-9 shrink-0 place-items-center rounded-xl transition active:scale-95 sm:grid ${loop ? "bg-brand/20 text-brand" : "text-ink-soft hover:bg-veil hover:text-ink"}`}
           >
             <Repeat className="size-4" />
           </button>
           <button
             onClick={() => setSpeed((s) => (s === 1 ? 2 : s === 2 ? 4 : 1))}
             title={t("map.radarSpeed")}
-            className="grid h-9 w-10 shrink-0 place-items-center rounded-xl font-mono text-xs font-semibold text-ink-soft transition hover:bg-white/5 hover:text-ink active:scale-95"
+            className="grid h-9 w-10 shrink-0 place-items-center rounded-xl font-mono text-xs font-semibold text-ink-soft transition hover:bg-veil hover:text-ink active:scale-95"
           >
             {speed}×
           </button>
-          <span className={`hidden shrink-0 rounded-lg px-2 py-1 font-mono text-xs sm:inline ${activeFrame?.kind === "nowcast" ? "bg-accent/20 text-accent" : "bg-white/8 text-ink-soft"}`}>
+          <span className={`hidden shrink-0 rounded-lg px-2 py-1 font-mono text-xs sm:inline ${activeFrame?.kind === "nowcast" ? "bg-accent/20 text-accent" : "bg-veil-strong text-ink-soft"}`}>
             {activeFrame?.kind === "nowcast" ? "+" : ""}{frameTime}
           </span>
         </div>
@@ -1292,7 +1292,7 @@ export function WeatherMap() {
               aria-pressed={basemap === bm.key}
               aria-label={t(bm.labelKey)}
               title={t(bm.labelKey)}
-              className={`group relative flex shrink-0 flex-col items-center gap-1 rounded-xl p-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${basemap === bm.key ? "bg-brand/20" : "hover:bg-white/5"}`}
+              className={`group relative flex shrink-0 flex-col items-center gap-1 rounded-xl p-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${basemap === bm.key ? "bg-brand/20" : "hover:bg-veil"}`}
             >
               <span
                 className={`block size-9 overflow-hidden rounded-lg bg-cover bg-center ring-1 transition ${basemap === bm.key ? "ring-2 ring-brand" : "ring-white/15 group-hover:ring-white/30"}`}

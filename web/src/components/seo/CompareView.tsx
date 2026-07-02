@@ -257,7 +257,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
           onClick={onShare}
           aria-label={share.share}
           title={share.share}
-          className="group inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-white/5 px-3 py-1.5 text-xs font-medium text-ink-soft outline-none transition hover:bg-white/10 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-95"
+          className="group inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-veil px-3 py-1.5 text-xs font-medium text-ink-soft outline-none transition hover:bg-veil-strong hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-95"
         >
           {copied ? <Check className="size-3.5 text-good" aria-hidden="true" /> : <Share2 className="size-3.5" aria-hidden="true" />}
           <span className="hidden sm:inline">{copied ? share.copied : share.share}</span>
@@ -271,7 +271,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
           type="button"
           onClick={() => go(b.name, b.countryCode, a.name, a.countryCode)}
           aria-label={`${aName} ⇄ ${bName}`}
-          className="group grid size-8 shrink-0 cursor-pointer select-none place-items-center self-center rounded-full bg-white/5 text-ink-dim outline-none transition hover:bg-white/10 hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-90 sm:size-9"
+          className="group grid size-8 shrink-0 cursor-pointer select-none place-items-center self-center rounded-full bg-veil text-ink-dim outline-none transition hover:bg-veil-strong hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-90 sm:size-9"
         >
           <ArrowLeftRight className="size-4 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
         </button>

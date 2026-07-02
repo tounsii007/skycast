@@ -108,7 +108,7 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
         aria-label={t("outlook.pickCountry")}
-        className="flex items-center gap-2 rounded-2xl glass px-3 py-2 text-sm font-medium text-ink transition hover:bg-white/5"
+        className="flex items-center gap-2 rounded-2xl glass px-3 py-2 text-sm font-medium text-ink transition hover:bg-veil"
       >
         <Flag code={value} />
         <span className="max-w-[180px] truncate">{localizedCountry(value, code, value)}</span>
@@ -117,7 +117,7 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
 
       {open && (
         <div className="absolute z-30 mt-1 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-2xl glass-strong p-1.5" onKeyDown={onListKey}>
-          <div className="flex items-center gap-2 rounded-xl bg-white/5 px-2.5 py-1.5">
+          <div className="flex items-center gap-2 rounded-xl bg-veil px-2.5 py-1.5">
             <Search className="size-4 text-ink-dim" />
             <input suppressHydrationWarning
               ref={inputRef}
@@ -150,7 +150,7 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
                 onClick={() => commit(o.cc)}
                 onMouseEnter={() => setActive(i)}
                 className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start text-sm transition ${
-                  i === active ? "bg-white/10 text-ink" : o.cc === value ? "bg-white/5 text-ink" : "text-ink-soft"
+                  i === active ? "bg-veil-strong text-ink" : o.cc === value ? "bg-veil text-ink" : "text-ink-soft"
                 }`}
               >
                 <Flag code={o.cc} />

@@ -211,7 +211,7 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
             type="button"
             onClick={() => setSortMode((m) => (m === "name" ? null : "name"))}
             aria-pressed={sortMode === "name"}
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium transition ${sortMode === "name" ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "text-ink-dim hover:bg-white/5 hover:text-ink"}`}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium transition ${sortMode === "name" ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "text-ink-dim hover:bg-veil hover:text-ink"}`}
           >
             <ArrowDownAZ className="size-3.5" aria-hidden="true" />
             A–Z
@@ -220,7 +220,7 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
             type="button"
             onClick={() => setSortMode((m) => (m === "temp" ? null : "temp"))}
             aria-pressed={sortMode === "temp"}
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium transition ${sortMode === "temp" ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "text-ink-dim hover:bg-white/5 hover:text-ink"}`}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium transition ${sortMode === "temp" ? "bg-brand/15 text-brand ring-1 ring-brand/30" : "text-ink-dim hover:bg-veil hover:text-ink"}`}
           >
             <Thermometer className="size-3.5" aria-hidden="true" />
             {t("sort.warm")}

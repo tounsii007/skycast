@@ -55,7 +55,7 @@ export function CookieConsent() {
             <button
               type="button"
               onClick={() => choose("essential")}
-              className="rounded-xl border border-[--color-border] px-4 py-2 text-xs font-medium text-ink-soft transition hover:text-ink hover:bg-white/5"
+              className="rounded-xl border border-[--color-border] px-4 py-2 text-xs font-medium text-ink-soft transition hover:text-ink hover:bg-veil"
             >
               {tt("cookie.reject")}
             </button>

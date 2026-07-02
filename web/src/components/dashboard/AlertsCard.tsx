@@ -164,7 +164,7 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
                   {a.title}
                 </span>
                 {a.source && (
-                  <span className="eyebrow ms-auto shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold text-ink-dim">
+                  <span className="eyebrow ms-auto shrink-0 rounded bg-veil-strong px-1.5 py-0.5 text-[9px] font-semibold text-ink-dim">
                     {a.source}
                   </span>
                 )}

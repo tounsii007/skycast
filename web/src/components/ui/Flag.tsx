@@ -41,7 +41,7 @@ export function Flag({
         role={label ? "img" : undefined}
         aria-label={label}
         aria-hidden={label ? undefined : true}
-        className={`inline-grid place-items-center rounded-[3px] bg-white/10 text-[0.62em] font-semibold uppercase tracking-tight text-ink-soft ${className}`}
+        className={`inline-grid place-items-center rounded-[3px] bg-veil-strong text-[0.62em] font-semibold uppercase tracking-tight text-ink-soft ${className}`}
         style={{ width: "1.36em", height: "1.02em" }}
       >
         {cc.toUpperCase() || "🏳"}

@@ -90,7 +90,7 @@ export function InstallPrompt() {
           type="button"
           onClick={dismiss}
           aria-label={t("act.close") || "Close"}
-          className="shrink-0 rounded-full p-1.5 text-ink-dim transition hover:bg-white/5 hover:text-ink"
+          className="shrink-0 rounded-full p-1.5 text-ink-dim transition hover:bg-veil hover:text-ink"
         >
           <X className="size-4" aria-hidden="true" />
         </button>

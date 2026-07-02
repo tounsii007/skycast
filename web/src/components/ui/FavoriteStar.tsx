@@ -44,7 +44,7 @@ export function FavoriteStar({
       aria-pressed={active}
       className={cn(
         "grid size-8 shrink-0 place-items-center rounded-full transition",
-        "text-ink-dim hover:bg-white/10 hover:text-warn",
+        "text-ink-dim hover:bg-veil-strong hover:text-warn",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-now)]",
         active && "text-warn",
         className,

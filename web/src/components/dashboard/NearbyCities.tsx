@@ -121,7 +121,7 @@ export function NearbyCities() {
             <MapPin className="size-3 opacity-60" />
             {localizedCity(d.name, code)}
             {temp != null && (
-              <span className="ms-0.5 rounded-full bg-white/10 px-1.5 py-0.5 font-medium tabular-nums text-ink">
+              <span className="ms-0.5 rounded-full bg-veil-strong px-1.5 py-0.5 font-medium tabular-nums text-ink">
                 {fmtTemp(temp, units, true, tag)}
               </span>
             )}

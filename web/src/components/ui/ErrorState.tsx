@@ -28,7 +28,7 @@ export function ErrorState({
       {onRetry && (
         <button
           onClick={onRetry}
-          className="flex items-center gap-2 rounded-2xl glass px-4 py-2 text-sm font-medium text-ink transition hover:bg-white/5 active:scale-95"
+          className="flex items-center gap-2 rounded-2xl glass px-4 py-2 text-sm font-medium text-ink transition hover:bg-veil active:scale-95"
         >
           <RotateCw className="size-4" />
           {t("error.retry")}

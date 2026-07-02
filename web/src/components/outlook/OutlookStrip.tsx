@@ -60,7 +60,7 @@ function MiniStat({
         <CountUp value={value} delay={delay} />
         {suffix}
       </span>
-      <span className="h-1 w-full overflow-hidden rounded-full bg-white/10" aria-hidden>
+      <span className="h-1 w-full overflow-hidden rounded-full bg-veil-strong" aria-hidden>
         <motion.span
           className="block h-full rounded-full"
           style={{ background: tone }}

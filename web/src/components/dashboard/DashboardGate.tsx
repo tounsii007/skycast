@@ -25,7 +25,7 @@ export function DashboardGate({ children }: { children: ReactNode }) {
           <StaleBadge ts={stale.ts} />
           <button
             onClick={retry}
-            className="flex items-center gap-2 rounded-2xl glass px-4 py-2 text-sm font-medium text-ink transition hover:bg-white/5 active:scale-95"
+            className="flex items-center gap-2 rounded-2xl glass px-4 py-2 text-sm font-medium text-ink transition hover:bg-veil active:scale-95"
           >
             <RotateCw className="size-4" />
             {t("error.retry")}

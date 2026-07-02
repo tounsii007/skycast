@@ -363,7 +363,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
                     aria-pressed={layer === l}
                     aria-label={t(layerSpec(l).labelKey)}
                     className={`relative flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
-                      layer === l ? "text-brand" : "text-ink-soft hover:bg-white/5 hover:text-ink"
+                      layer === l ? "text-brand" : "text-ink-soft hover:bg-veil hover:text-ink"
                     }`}
                   >
                     {/* Gliding active pill — shares the day-selector's motion

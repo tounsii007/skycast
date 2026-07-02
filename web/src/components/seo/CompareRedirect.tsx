@@ -63,7 +63,7 @@ export function CompareRedirect() {
         <div className="text-lg font-semibold text-ink">{label}</div>
         <div className="mt-0.5 text-xs uppercase tracking-wide text-ink-dim">{t("nav.compare")}</div>
       </div>
-      <span className="h-1 w-44 max-w-[60vw] overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+      <span className="h-1 w-44 max-w-[60vw] overflow-hidden rounded-full bg-veil-strong" aria-hidden="true">
         <span className="block h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-brand to-transparent compare-progress" />
       </span>
     </div>

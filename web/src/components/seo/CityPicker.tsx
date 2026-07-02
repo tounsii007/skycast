@@ -74,7 +74,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={t("act.search")}
-        className="group mx-auto flex w-full max-w-full items-center justify-center gap-1 rounded-full px-1 py-0.5 text-sm font-semibold text-ink outline-none transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-brand/60 sm:text-base"
+        className="group mx-auto flex w-full max-w-full items-center justify-center gap-1 rounded-full px-1 py-0.5 text-sm font-semibold text-ink outline-none transition hover:bg-veil-strong focus-visible:ring-2 focus-visible:ring-brand/60 sm:text-base"
       >
         {flagCode && <Flag code={flagCode} className="shrink-0 text-base" />}
         {/* Long names (e.g. "Marburg an der Lahn", "Frankfurt-Flughafen") wrap to TWO

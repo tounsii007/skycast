@@ -77,7 +77,7 @@ export function WeatherAlertsOptIn() {
             type="button"
             onClick={disable}
             disabled={busy}
-            className="shrink-0 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-ink-soft ring-1 ring-white/10 transition hover:text-ink disabled:opacity-50"
+            className="shrink-0 rounded-full bg-veil-strong px-3 py-1.5 text-xs font-semibold text-ink-soft ring-1 ring-white/10 transition hover:text-ink disabled:opacity-50"
           >
             {t("push.on")}
           </button>
