@@ -98,6 +98,12 @@ const EU_SPOTS = [
   ["US", ["Tribeca", "Wicker Park", "Santa Monica"]],
   ["JP", ["Shibuya", "Shinjuku"]],
   ["GB", ["Hyde Park", "Soho"]],
+  // Micro-states
+  ["XK", ["Pristina", "Prizren", "Gjakovë", "Ferizaj", "Mitrovicë"]],
+  ["AD", ["Andorra la Vella", "Encamp"]],
+  ["LI", ["Vaduz", "Schaan", "Triesen"]],
+  ["MC", ["Monte-Carlo", "La Condamine"]],
+  ["SM", ["Serravalle", "Borgo Maggiore"]],
 ];
 for (const [cc, names] of EU_SPOTS) {
   const { rows } = await p.query(

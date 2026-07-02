@@ -32,9 +32,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const full = nextFullMoon(now);
   const nw = nextNewMoon(now);
   // Moonrise / moonset for this city, formatted in the city's own timezone.
+  // Open-Meteo/DB may report the literal "auto" — an invalid IANA id for Intl → guard.
+  const tz = f.timezone && f.timezone !== "auto" ? f.timezone : undefined;
   const mt = moonTimes(now, city.lat, city.lon);
   const moonFmt = (d: Date | null) =>
-    d ? new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: f.timezone }).format(d) : "—";
+    d ? new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz }).format(d) : "—";
   const dfmt = (d: Date) => d.toLocaleDateString(locale, { day: "2-digit", month: "long", year: "numeric" });
   const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
   // Golden hour (≈1h after sunrise / before sunset) and blue hour (≈30min around twilight).
@@ -46,7 +48,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader title={`${dict.nav.sunmoon} · ${city.name}`} subtitle={dict.pages.sunmoonSub} right={<LocalClock timeZone={f.timezone} locale={locale} />} />
+      <PageHeader title={`${dict.nav.sunmoon} · ${city.name}`} subtitle={dict.pages.sunmoonSub} right={tz ? <LocalClock timeZone={tz} locale={locale} /> : null} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="card-pad" hover={false}>
           <CardTitle>{dict.metrics.sunrise} & {dict.metrics.sunset}</CardTitle>

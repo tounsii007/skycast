@@ -27,11 +27,19 @@ const systemDark = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // SSR renders with the brand default; the pre-hydration script in layout.tsx
-  // has already stamped the real data-theme before React wakes up, so this
-  // state only needs to catch up on mount — no theme flash either way.
-  const [theme, setThemeState] = useState<ThemePreference>("dark");
-  const [prefersDark, setPrefersDark] = useState(true);
+  // SSR renders with the brand default; on the client the stored preference is
+  // read SYNCHRONOUSLY in the initializer — otherwise a click that lands in
+  // the first frames after load would toggle off the stale "dark" default and
+  // pick the wrong target theme. (The pre-hydration script in layout.tsx has
+  // already stamped data-theme, so paint is correct either way; ThemeToggle
+  // mount-guards its icon, so the server/client state difference never
+  // reaches SSR markup.)
+  const [theme, setThemeState] = useState<ThemePreference>(() =>
+    typeof window === "undefined" ? "dark" : readStoredTheme(window.localStorage),
+  );
+  const [prefersDark, setPrefersDark] = useState(() =>
+    typeof window === "undefined" ? true : systemDark(),
+  );
 
   useEffect(() => {
     setThemeState(readStoredTheme(window.localStorage));

@@ -68,6 +68,11 @@ export async function seedApp(page: Page, opts: SeedOptions = {}): Promise<void>
   await page.addInitScript(
     (seed) => {
       try {
+        // Init scripts re-run on EVERY navigation (incl. reload) — seed only
+        // once per context, or a reload would wipe the mutations a journey
+        // just made (toggled units/theme would silently reset).
+        if (window.localStorage.getItem("weathervio.e2e-seeded")) return;
+        window.localStorage.setItem("weathervio.e2e-seeded", "1");
         if (seed.place) window.localStorage.setItem("weathervio.place", JSON.stringify(seed.place));
         window.localStorage.setItem("weathervio.locale", seed.locale);
         // The server-side locale routing reads the cookie mirror (the client
