@@ -23,7 +23,7 @@ export function HeroArt() {
       aria-hidden
       viewBox="0 0 420 130"
       preserveAspectRatio="xMaxYMax meet"
-      className="pointer-events-none absolute bottom-0 right-0 h-full w-auto max-w-[60%] opacity-80"
+      className="pointer-events-none absolute bottom-0 right-0 h-[68%] w-auto max-w-[55%] opacity-80"
     >
       <defs>
         <radialGradient id="pollen-glow">
