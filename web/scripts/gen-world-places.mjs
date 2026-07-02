@@ -131,13 +131,15 @@ const PRIORITY = [
   "PK", "AF",
   // Southeast Asia (ex ID) — full settlement depth (2026-07 world expansion).
   "MM", "TH", "KH", "LA", "VN", "MY", "SG", "BN", "TL", "PH",
+  // East Asia (ex CN) + rest of Europe — full settlement depth (2026-07 world expansion).
+  "KP", "TW", "HK", "MO", "IE", "IS", "FO", "NO", "DK", "FI",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
 // population) so the bundled dataset stays deployable; cities500 already covers
 // their pop>=500 towns, so the cap mainly trims a mega-country's tiny-hamlet tail.
 const PRIORITY2 = [
-  "NO", "DK", "FI", "IS", "GL", "NZ",
+  "GL", "NZ",
   "JP", "KR",
   "IT", "ID",
 ];
