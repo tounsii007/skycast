@@ -32,7 +32,7 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   const override = sp.lat && sp.lon && !Number.isNaN(lat) && !Number.isNaN(lon)
     ? { ...DEFAULT_CITY, name: sp.name || DEFAULT_CITY.name, lat, lon, countryCode: sp.cc || "", country: sp.cc ? regionName(sp.cc, locale) : "", countrySlug: "", slug: "", parent: sp.parent || null }
     : undefined;
-  const { city, forecast, air, alerts, grid } = await loadDashboard(override);
+  const { city, forecast, air, alerts, grid } = await loadDashboard(override, locale);
   // A detected/searched city gets its OWN photo (Wikidata P18 — e.g. Marburger Schloss),
   // not the Berlin default. Flagship cities keep their curated image.
   const heroCity = override

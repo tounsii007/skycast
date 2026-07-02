@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const SEV: Record<string, { c: string; bg: string; ring: string; step: number }> = {
+  extreme: { c: "#8b5cf6", bg: "from-violet-500/20", ring: "border-violet-500/40", step: 4 },
   warning: { c: "#ef4444", bg: "from-danger/20", ring: "border-danger/40", step: 3 },
   watch: { c: "#f97316", bg: "from-warm/15", ring: "border-warm/40", step: 2 },
   advisory: { c: "#facc15", bg: "from-sun/15", ring: "border-sun/30", step: 1 },
@@ -26,8 +27,11 @@ const SEV: Record<string, { c: string; bg: string; ring: string; step: number }>
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { locale, dict, city } = await resolvePage(params, searchParams);
   const f = await getForecast(city.lat, city.lon);
-  const alerts = await getAlerts(city.lat, city.lon, f);
-  const sevWord = (s: string) => locale === "en" ? { warning: "Warning", watch: "Watch", advisory: "Advisory" }[s] : locale === "fr" ? { warning: "Alerte", watch: "Vigilance", advisory: "Avis" }[s] : { warning: "Warnung", watch: "Vorwarnung", advisory: "Hinweis" }[s];
+  const alerts = await getAlerts(city.lat, city.lon, f, locale);
+  const sevWord = (s: string) =>
+    locale === "en" ? { extreme: "Extreme", warning: "Warning", watch: "Watch", advisory: "Advisory" }[s]
+    : locale === "fr" ? { extreme: "Extrême", warning: "Alerte", watch: "Vigilance", advisory: "Avis" }[s]
+    : { extreme: "Extremwarnung", warning: "Warnung", watch: "Vorwarnung", advisory: "Hinweis" }[s];
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -55,6 +59,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: `${s.c}22`, color: s.c }}>
                         {sevWord(a.severity)} · {locale === "en" ? "level" : locale === "fr" ? "niveau" : "Stufe"} {s.step}/4
                       </span>
+                      {a.source && (
+                        <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-semibold text-ink-muted">
+                          {locale === "en" ? "Official · " : locale === "fr" ? "Officiel · " : "Amtlich · "}{a.source}
+                        </span>
+                      )}
                     </div>
                     <p className="mt-1.5 text-sm text-ink-muted">{a.detail}</p>
                   </div>

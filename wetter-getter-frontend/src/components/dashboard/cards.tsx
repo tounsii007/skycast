@@ -16,6 +16,7 @@ import { Card, CardTitle } from "@/components/ui/Card";
 import { cn } from "@/lib/utils";
 
 const SEV_STYLE: Record<string, { text: string; ring: string; bg: string }> = {
+  extreme: { text: "text-violet-400", ring: "border-violet-500/40", bg: "from-violet-500/20" },
   warning: { text: "text-danger", ring: "border-danger/40", bg: "from-danger/20" },
   watch: { text: "text-warm", ring: "border-warm/40", bg: "from-warm/20" },
   advisory: { text: "text-sun", ring: "border-sun/40", bg: "from-sun/15" },

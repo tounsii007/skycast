@@ -49,7 +49,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
   const isCity = (city.population ?? 0) >= 15000;
   const [air, alerts, nearby, districts, climate] = await Promise.all([
     getAir(city.lat, city.lon),
-    getAlerts(city.lat, city.lon, forecast),
+    getAlerts(city.lat, city.lon, forecast, locale),
     nearbyLinkedPlaces(city.lat, city.lon, city.slug, 12),
     isCity ? cityDistricts(city.lat, city.lon, city.countryCode, 12, city.name) : Promise.resolve([]),
     getClimate(city.lat, city.lon),

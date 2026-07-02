@@ -95,10 +95,14 @@ export interface AirQuality {
 
 export interface WeatherAlert {
   id: string;
-  severity: "advisory" | "watch" | "warning";
+  severity: "advisory" | "watch" | "warning" | "extreme";
   icon: string;
   title: string;
   detail: string;
+  /** "DWD" for official warnings (via Bright Sky), undefined for derived advisories. */
+  source?: string;
+  onset?: string;
+  expires?: string;
 }
 
 export interface GeoPlace {

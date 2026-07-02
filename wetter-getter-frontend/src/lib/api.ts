@@ -202,35 +202,96 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
   };
 }
 
-// ── Derived alerts ────────────────────────────────────────────────────────────
-// The public Open-Meteo stack has no official alert feed, so we synthesise sensible
-// advisories from the forecast (same shape as the backend's WeatherAlert). When the
-// backend is present it serves real alerts and this is skipped.
-export async function getAlerts(lat: number, lon: number, forecast?: ForecastResponse): Promise<WeatherAlert[]> {
+// ── Alerts ────────────────────────────────────────────────────────────────────
+// Inside DWD coverage (Germany) we serve OFFICIAL warnings via the free Bright Sky
+// API (CAP feed, no key). Elsewhere — or if Bright Sky is unreachable — we fall back
+// to advisories derived from the forecast. Backend, when present, wins.
+
+const BRIGHTSKY_ALERTS = "https://api.brightsky.dev/alerts";
+// DWD warncells only exist for Germany (incl. coastal areas).
+const DE_BBOX = { latMin: 47.0, latMax: 55.3, lonMin: 5.5, lonMax: 15.6 };
+
+type AlertLocale = "de" | "en" | "fr";
+
+function dwdSeverity(s: string): WeatherAlert["severity"] {
+  if (s === "extreme") return "extreme";
+  if (s === "severe") return "warning";
+  if (s === "moderate") return "watch";
+  return "advisory";
+}
+
+function dwdIcon(event: string): string {
+  const e = event.toLowerCase();
+  if (/gewitter|thunder/.test(e)) return "zap";
+  if (/regen|rain|hochwasser|flood/.test(e)) return "cloud-rain";
+  if (/schnee|snow|glätte|glatteis|frost|ice/.test(e)) return "thermometer";
+  if (/wind|sturm|storm|böen|gust|orkan/.test(e)) return "wind";
+  if (/hitze|heat|uv/.test(e)) return "sun";
+  if (/nebel|fog/.test(e)) return "eye";
+  return "triangle-alert";
+}
+
+async function brightSkyAlerts(lat: number, lon: number, locale: AlertLocale): Promise<WeatherAlert[] | null> {
+  if (lat < DE_BBOX.latMin || lat > DE_BBOX.latMax || lon < DE_BBOX.lonMin || lon > DE_BBOX.lonMax) return null;
+  try {
+    const d = await fetchJson(`${BRIGHTSKY_ALERTS}?lat=${lat}&lon=${lon}`, 600);
+    const de = locale === "de";
+    return (d.alerts ?? []).map((a: any): WeatherAlert => ({
+      id: String(a.alert_id ?? a.id),
+      severity: dwdSeverity(a.severity ?? "minor"),
+      icon: dwdIcon(a.event_en ?? a.event_de ?? ""),
+      title: (de ? a.headline_de : a.headline_en) ?? a.headline_de ?? "Wetterwarnung",
+      detail: (de ? a.description_de : a.description_en) ?? a.description_de ?? "",
+      source: "DWD",
+      onset: a.onset,
+      expires: a.expires,
+    }));
+  } catch {
+    return null; // outside coverage or upstream down → derived advisories below
+  }
+}
+
+export async function getAlerts(
+  lat: number, lon: number, forecast?: ForecastResponse, locale: AlertLocale = "de"
+): Promise<WeatherAlert[]> {
   if (BACKEND_URL) {
     try {
       return await fetchJson(`${BACKEND_URL}/alerts?lat=${lat}&lon=${lon}`, 900);
     } catch { /* fall through */ }
   }
+  const official = await brightSkyAlerts(lat, lon, locale);
+  if (official) return official; // authoritative — an empty list means "no warnings"
+
   const f = forecast ?? (await getForecast(lat, lon));
   const alerts: WeatherAlert[] = [];
   const today = f.daily[0];
   if (!today) return alerts;
+  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
   const kind = codeToKind(today.weatherCode);
   if (kind === "storm") {
-    alerts.push({ id: "storm", severity: "warning", icon: "zap", title: "Starkes Gewitter", detail: "Gewitter mit Starkregen, Hagel und stürmischen Böen möglich." });
+    alerts.push({ id: "storm", severity: "warning", icon: "zap",
+      title: t("Starkes Gewitter", "Severe thunderstorm", "Fort orage"),
+      detail: t("Gewitter mit Starkregen, Hagel und stürmischen Böen möglich.", "Thunderstorms with heavy rain, hail and stormy gusts possible.", "Orages avec fortes pluies, grêle et rafales possibles.") });
   }
   if (today.precipitationSum > 20) {
-    alerts.push({ id: "rain", severity: "watch", icon: "cloud-rain", title: "Starker Regen", detail: "Ergiebiger Dauerregen mit erhöhtem Überflutungsrisiko." });
+    alerts.push({ id: "rain", severity: "watch", icon: "cloud-rain",
+      title: t("Starker Regen", "Heavy rain", "Fortes pluies"),
+      detail: t("Ergiebiger Dauerregen mit erhöhtem Überflutungsrisiko.", "Persistent heavy rain with elevated flooding risk.", "Pluies persistantes avec risque d'inondation accru.") });
   }
   if (today.windSpeedMax > 55) {
-    alerts.push({ id: "wind", severity: "watch", icon: "wind", title: "Sturmböen", detail: "Kräftige Böen — lose Gegenstände sichern." });
+    alerts.push({ id: "wind", severity: "watch", icon: "wind",
+      title: t("Sturmböen", "Storm gusts", "Rafales tempétueuses"),
+      detail: t("Kräftige Böen — lose Gegenstände sichern.", "Strong gusts — secure loose objects.", "Fortes rafales — fixez les objets mobiles.") });
   }
   if (today.uvIndexMax >= 8) {
-    alerts.push({ id: "uv", severity: "advisory", icon: "sun", title: "Sehr hohe UV-Strahlung", detail: "Intensiver Sonnenschutz wird empfohlen." });
+    alerts.push({ id: "uv", severity: "advisory", icon: "sun",
+      title: t("Sehr hohe UV-Strahlung", "Very high UV", "UV très élevé"),
+      detail: t("Intensiver Sonnenschutz wird empfohlen.", "Intensive sun protection is recommended.", "Une protection solaire renforcée est recommandée.") });
   }
   if (today.tempMax >= 32) {
-    alerts.push({ id: "heat", severity: "watch", icon: "thermometer", title: "Hitzewarnung", detail: "Hohe Temperaturen — ausreichend trinken und Schatten suchen." });
+    alerts.push({ id: "heat", severity: "watch", icon: "thermometer",
+      title: t("Hitzewarnung", "Heat warning", "Alerte canicule"),
+      detail: t("Hohe Temperaturen — ausreichend trinken und Schatten suchen.", "High temperatures — drink enough and seek shade.", "Températures élevées — buvez suffisamment et restez à l'ombre.") });
   }
   return alerts;
 }
