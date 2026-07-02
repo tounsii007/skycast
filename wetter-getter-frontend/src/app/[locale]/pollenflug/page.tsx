@@ -151,7 +151,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <Card className="card-pad" hover={false}>
             <CardTitle>{p.currentIndex}<span title={p.disclaimer} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
             <div className="mt-3 flex flex-col items-center gap-5 sm:flex-row sm:items-center">
-              <Ring value={overall} max={12} color={overallBand.c} size={168} stroke={14}>
+              <Ring value={overall} max={12} color={overallBand.c} size={176} stroke={15} glow>
                 <div className="text-center">
                   <div className="text-4xl font-bold tabular-nums text-ink">{overall.toLocaleString(locale)}</div>
                   <div className="mt-0.5 text-xs text-ink-muted">{p.ofTwelve}</div>

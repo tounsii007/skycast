@@ -5,6 +5,7 @@ export function Ring({
   color = "#22c55e",
   size = 92,
   stroke = 8,
+  glow = false,
   children,
 }: {
   value: number;
@@ -12,6 +13,7 @@ export function Ring({
   color?: string;
   size?: number;
   stroke?: number;
+  glow?: boolean;
   children?: React.ReactNode;
 }) {
   const r = (size - stroke) / 2;
@@ -31,7 +33,7 @@ export function Ring({
           strokeLinecap="round"
           strokeDasharray={circ}
           strokeDashoffset={circ * (1 - pct)}
-          style={{ transition: "stroke-dashoffset 0.8s cubic-bezier(0.22,1,0.36,1)" }}
+          style={{ transition: "stroke-dashoffset 0.8s cubic-bezier(0.22,1,0.36,1)", filter: glow ? `drop-shadow(0 0 ${Math.round(stroke * 0.9)}px ${color}66)` : undefined }}
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center">{children}</div>
