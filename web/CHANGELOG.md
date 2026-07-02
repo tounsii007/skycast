@@ -1,0 +1,1024 @@
+# Changelog
+
+All notable changes to the Weathervio web app (`web/`).
+
+Generated from git history by `scripts/generate-changelog.mjs` — do not edit
+by hand; re-run `npm run changelog` after landing commits. The version in each
+heading is the `(vX.Y.Z)` marker every commit subject carries (see
+`src/lib/version.ts` for the bump convention). Sections appear in commit order
+(newest first); the monorepo hosts more than one version series, so a foreign
+series occasionally interleaves where a shared file was touched.
+
+## v1.6.5 — 2026-07-02
+
+- Added: **search:** German city districts searchable (GeoNames PPLX) (dbbf1e9)
+
+## v1.3.69 — 2026-07-01
+
+- Fixed: **rtl:** content-direction for the remaining SEO pages (a220846)
+
+## v1.3.68 — 2026-07-01
+
+- Fixed: **rtl:** SEO pages follow content language direction, names no longer clipped (d0c2e59)
+
+## v1.3.67 — 2026-07-01
+
+- Added: **i18n:** Arabic travel-card taglines for MENA destinations (421570e)
+
+## v1.3.66 — 2026-07-01
+
+- Fixed: **i18n:** diacritic-insensitive city lookup for all transliteration variants (8c4571e)
+
+## v1.3.65 — 2026-07-01
+
+- Fixed: **dashboard:** stop metric values truncating on narrow tiles (6d2fa76)
+
+## v1.3.64 — 2026-07-01
+
+- Fixed: **rtl:** keep measurement units on the correct side in ar/fa (a5c0449)
+
+## v1.3.63 — 2026-07-01
+
+- Added: **i18n:** Arabic names for curated travel destinations (Taif, Petra, …) (e3d8a1b)
+
+## v1.3.62 — 2026-07-01
+
+- Added: **i18n:** Arabic/Persian names for 1332 MENA cities (travel Nearby) (7ff6ac8)
+
+## v1.3.61 — 2026-07-01
+
+- Fixed: **place:** general reversed-Arabic guard for ALL Arabic cities (d3b15dd)
+
+## v1.3.60 — 2026-07-01
+
+- Added: **i18n:** localize metric status badges to all 34 languages (638480a)
+
+## v1.3.59 — 2026-07-01
+
+- Fixed: **place:** drop reversed-Arabic admin name from the hero subtitle (e00c61a)
+
+## v1.3.58 — 2026-07-01
+
+- Fixed: **a11y:** weather icon is decorative (aria-hidden) when unlabelled (8016f08)
+
+## v1.3.57 — 2026-07-01
+
+- Added: **i18n:** SSR-set \<html lang\>/\<dir\> on localized SEO pages (8d6018a)
+
+## v1.3.56 — 2026-07-01
+
+- Added: **pwa:** manifest screenshots + display\_override (Mobile/PWA → A+, v1.3.56) (7669b1d)
+
+## v1.3.55 — 2026-07-01
+
+- Added: **seo:** Speakable + primaryImageOfPage on weather WebPage JSON-LD (b7d8e98)
+
+## v1.3.54 — 2026-07-01
+
+- Added: **perf:** field Core Web Vitals reporting via useReportWebVitals (9db6a50)
+
+## v1.3.53 — 2026-07-01
+
+- Added: **seo:** site-wide rich-snippet robots directives + og-url type fix (53c3054)
+
+## v1.3.52 — 2026-07-01
+
+- Added: **seo:** dynamic per-city Open Graph/Twitter cards (Social → A+, v1.3.52) (6e820e2)
+
+## v1.3.51 — 2026-07-01
+
+- Changed: **seo:** native review of the 3 conditional SEO builders — 0% machine-translated (Review R15, v1.3.51) (c8e6c83)
+
+## v1.3.50 — 2026-07-01
+
+- Changed: **seo:** professional native review of city-weather-page core SEO for all 29 languages (Review R14, v1.3.50) (7632144)
+
+## v1.3.49 — 2026-07-01
+
+- Changed: **legal:** professional native review of privacy/imprint/terms for all 29 languages (Review R13, v1.3.49) (ecf0a25)
+
+## v1.3.48 — 2026-07-01
+
+- Changed: **seo:** professional native review of SEO hub copy for all 29 languages (Review R12, v1.3.48) (e85f494)
+
+## v1.3.47 — 2026-07-01
+
+- Changed: **ui:** professional native review of app UI for all 28 core languages + ar/fa (Review R11, v1.3.47) (ba5b1e3)
+
+## v1.3.46 — 2026-07-01
+
+- Changed: **seo:** grammatical agreement of activity names in 20 languages (Review R10, v1.3.46) (e48d175)
+
+## v1.3.45 — 2026-06-30
+
+- Changed: **seo:** native review of variant + activity templates, all 31 machine languages (Review R9, v1.3.45) (2b4a6d4)
+
+## v1.3.44 — 2026-06-30
+
+- Changed: **ui:** native review of ja/zh/ko/vi app UI + legal strings (Review R8, v1.3.44) (048a5bd)
+
+## v1.3.43 — 2026-06-30
+
+- Changed: **seo:** native review of ja/zh/ko/vi SEO strings — less machine-like (Review R7, v1.3.43) (ce4c37c)
+
+## v1.3.42 — 2026-06-30
+
+- Fixed: **map:** basemap switches no longer break radar/overlays (unique base ids, v1.3.42) (2527823)
+
+## v1.3.41 — 2026-06-30
+
+- Added: **routing:** Overview is the default landing for invalid paths / 404 (b60859e)
+
+## v1.3.40 — 2026-06-30
+
+- Added: **i18n/seo:** activity-ranking pages in ALL SEO languages (R4, v1.3.40) (f557dbc)
+
+## v1.3.39 — 2026-06-30
+
+- Added: **i18n/seo:** forecast-variant pages in ALL SEO languages (R3, v1.3.39) (d5e81da)
+
+## v1.3.38 — 2026-06-30
+
+- Added: **i18n/places:** ja/zh/ko/vi city exonyms for the SEO pages (R5, v1.3.38) (1139b1b)
+
+## v1.3.37 — 2026-06-30
+
+- Added: **i18n/routing:** prefix the central navigation links (R2, v1.3.37) (83d934f)
+
+## v1.3.36 — 2026-06-30
+
+- Added: **i18n/routing:** language prefix on every in-app view + reload on switch (b506144)
+
+## 2026-06-30 (pre-versioning) — 2026-06-30
+
+- Tests: **seo:** raise timeout on the \>1M-pair compare-pairs sweeps (389fcc9)
+- Added: **stats:** per-endpoint API counters + per-view frontend counters (BIGINT, batched) (894f120)
+- Docs: **scripts:** add GeoNames gazetteer format readme for the load scripts (dc6334c)
+- Fixed: **i18n/fa:** convert remaining Eastern-Arabic numerals the bulk pass missed (9e6acb2)
+- Changed: **fa/ar:** normalize Eastern-Arabic numerals to Western digits in translation strings (5e121b1)
+- Performance: **lcp/inp:** LazyMotion + lightweight \`m\` — defer framer-motion off the critical path (5b4b741)
+- Performance: **cold-start:** pre-warm SEO/travel indexes at server boot (instrumentation.ts) (3aa0aa6)
+- Added: **i18n/ar-fa:** Western digits + localized place names for Arabic/Persian (32be1cd)
+- Performance: **seo:** cap the /compare sitemap listing → 0 build timeouts (was 23 retries) (d8be5b1)
+- Added: **seo→db A:** sitemap streams /weather city paths from Postgres (keyset), not the array (2465a8e)
+- Performance: **seo→db iter3:** slim world-cities.ts 43MB→1.4KB; /travel Nearby reads a compact subset (0d3c9fc)
+- Added: **seo→db iter2:** resolveCityServer resolves via Postgres, not world-places.ts (feccf5c)
+- Added: **db/seo:** DB-backed SEO data layer (lib/db/seo.ts) + partial index — migration foundation (eacfb26)
+- Performance: **db/loader:** ANALYZE-first + merge-join shadow marking (was hanging at 5M rows) (209fc07)
+- Added: **db:** coverage rollup matview + verify-coverage script (by continent/country/region) (3222877)
+- Fixed: **cities:** pack world-cities.ts as one TSV string + add all 55 missing countries (1482196)
+- Added: **cities:** full coverage + indexing for Israel (IL) (7612465)
+- Added: **cities:** full coverage + indexing for Lebanon (LB) (bf61c78)
+- Added: **cities:** full coverage + indexing for the United Arab Emirates (AE) (fa7d369)
+- Added: **cities:** full coverage + indexing for Qatar (QA) (849a7b3)
+- Added: **cities:** full coverage + indexing for Turkey (TR) (85cfe9e)
+- Added: **cities:** full coverage incl. districts + indexing for Portugal (PT) (415dd73)
+- Added: **cities:** full coverage incl. districts + indexing for Luxembourg (LU) (dc08576)
+- Added: **cities:** full coverage incl. districts + indexing for Nigeria (NG) (c1f9ab4)
+- Added: **cities:** full coverage incl. districts + indexing for Kenya (KE) (d9b8221)
+- Added: **cities:** full coverage incl. districts + indexing for Egypt (EG) (e856088)
+- Added: **cities:** full coverage incl. districts + indexing for Morocco (MA) (782c3a2)
+- Added: **cities:** full coverage incl. districts + indexing for Chile (CL) (5d1283c)
+- Added: **cities:** full coverage incl. districts + indexing for Colombia (CO) (260d144)
+- Added: **cities:** full coverage incl. districts + indexing for Brazil (BR) (763a2a0)
+- Performance: **outlook:** ship a compact top-200/country subset, not the 34MB world-cities (15e04c6)
+- Added: **cities:** full coverage + full indexing for Norway (NO) (73ba285)
+- Added: **cities:** full coverage + full indexing for Finland (FI) (184298d)
+- Added: **cities:** full coverage + full indexing for Sweden (SE) (c548ad1)
+- Added: **cities:** full coverage + full indexing for Mexico (MX) (94e2b92)
+- Added: **cities:** full coverage + full indexing for South Korea (KR) (61122b2)
+- Added: **cities:** full coverage + full indexing for France (FR) (84dc7bf)
+- Added: **cities:** full coverage + full indexing for Japan (JP) (539ec72)
+- Added: **cities:** full coverage + full indexing for the United Kingdom (GB) (89d901d)
+- Added: **cities:** full coverage + full indexing for Switzerland (CH) (6f57cdb)
+- Added: **cities:** full coverage + full indexing for Austria (AT) (7f01695)
+- Added: **cities:** full coverage + full indexing for Italy (IT) (80aa530)
+- Added: **cities:** full coverage + full indexing for Belgium (BE) (5011c9e)
+- Added: **cities:** full coverage + full indexing for Spain (ES) (66ee917)
+- Added: **seo/index:** index the full settlement tail for Germany (DE), incl. pop=0 (c33f8b3)
+- Added: **seo/index:** index the full settlement tail for Tunisia (TN), incl. pop=0 (efd1cd5)
+- Added: **seo/index:** index the full settlement tail for Denmark (DK), incl. pop=0 (4088922)
+- Added: **seo/index:** index the full settlement tail for the Netherlands (NL), incl. pop=0 (890942d)
+- Added: **seo/index:** index the full settlement tail for the USA (US), incl. pop=0 (d5ac22a)
+- Added: **seo/index:** index the full settlement tail for New Zealand (NZ), incl. pop=0 (eb3f40c)
+- Added: **seo/index:** index the full settlement tail for Canada (CA), incl. pop=0 (c296d4f)
+- Added: **seo/index:** index the FULL settlement tail for Australia (AU), incl. pop=0 (cb8f5b7)
+
+## v1.3.35 — 2026-06-30
+
+- Added: **i18n/seo:** publish ja/zh/ko/vi SEO pages (cad1d18)
+
+## v1.3.34 — 2026-06-30
+
+- Added: **i18n:** add Vietnamese (vi) app localization (bdce82d)
+
+## v1.3.33 — 2026-06-30
+
+- Added: **i18n:** add Korean (ko) app localization (ed2e173)
+
+## v1.3.32 — 2026-06-30
+
+- Added: **i18n:** add Simplified Chinese (zh) app localization (0936a1e)
+
+## v1.3.31 — 2026-06-30
+
+- Added: **i18n:** add Japanese (ja) app localization (6f92d90)
+
+## v1.3.30 — 2026-06-30
+
+- Added: **i18n:** add en-US (US English app locale) (ef5fec7)
+
+## v1.3.29 — 2026-06-30
+
+- Added: **i18n/places:** localize Dubai district names; document map label scope (e44de64)
+
+## v1.3.28 — 2026-06-30
+
+- Added: **i18n/seo:** localized ar/fa activity-ranking pages (bb350c4)
+
+## v1.3.27 — 2026-06-30
+
+- Added: **i18n/seo:** localized ar/fa forecast-variant pages (767274e)
+
+## v1.3.26 — 2026-06-30
+
+- Added: **i18n/region:** localize admin1/region names for ar/fa (2b7db6a)
+
+## v1.5.3 — 2026-06-29
+
+- Added: **accuracy:** integrate radar nowcast into /api/forecast near-term precip (Topic A iter 2) — web v1.5.3 (dee11f3)
+
+## v1.5.2 — 2026-06-29
+
+- Added: **accuracy:** nowcast-blend algorithm (Topic A iter 1) — web v1.5.2 (b187cfd)
+
+## v1.5.1 — 2026-06-29
+
+- Added: **accuracy:** multi-model blend on /api/brief (Topic B iter 1) — web v1.5.1 (746a969)
+
+## v1.5.0 — 2026-06-29
+
+- Added: **accuracy:** web model-agreement confidence parity (iter 6) — web v1.5.0 (c25e471)
+
+## 2026-06-29 (pre-versioning) — 2026-06-29
+
+- Performance: **travel:** move worldwide "Nearby" scan server-side; keep WORLD\_CITIES out of the client (d731100)
+- Added: **seo/compare:** deep within-country + reference compare pairs for AU/CA/NZ/US/NL/DK/TN/DE (5108ad3)
+- Added: **cities:** full small/medium/large coverage for Germany (DE) (d84001f)
+- Added: **cities:** full small/medium/large coverage for Tunisia (TN) (69df4eb)
+- Added: **cities:** full small/medium/large coverage for Denmark (DK) (01d4180)
+- Added: **cities:** full small/medium/large coverage for Netherlands (NL) (c3eda2b)
+- Added: **cities:** full small/medium/large coverage for USA (US) (b5a2f5a)
+- Added: **cities:** full small/medium/large coverage for New Zealand (NZ) (5c2c4fe)
+- Added: **cities:** full small/medium/large coverage for Canada (CA) (f524723)
+- Added: **cities:** full small/medium/large coverage for Australia (AU) (595a8f7)
+- Added: **mobile:** show & push OFFICIAL warnings, not just derived estimates (598b25a)
+- Added: **push:** severe-weather alert sender (/api/push/send) — completes web-push (be2578b)
+- Maintenance: **push:** add web-push send endpoint + web-push dependency (6b8bb89)
+- Added: **push:** web-push severe-weather alerts — subscription plumbing (retention) (e83cacc)
+- Added: **warnings:** add DWD, ECCC, BOM, JMA, MetService + WMO global aggregator (c5b093b)
+- Added: **pwa:** tasteful "add to home screen" install prompt (retention) (490ce59)
+- Performance: **ads:** lazy-load ad slots via IntersectionObserver (viewability/RPM + CWV) (48d5e28)
+- Added: **seo:** finish data-source attribution coverage + Organization authority signals (8a0d160)
+- Added: **seo:** consistent data-source + freshness attribution on all content pages (E-E-A-T) (037987c)
+- Fixed: **ads:** shrink dashboard sidebar ad from 300x600 to a 300x250 rectangle (1fd94b4)
+- Fixed: **seo:** keep the nearby ranking full instead of collapsing to one city (9a1ae6a)
+- Added: **alerts:** size SEO panel to content + fill freed space with an ad (38760cd)
+- Fixed: **alerts:** show all active warnings, not just the first 3 (1b4733f)
+- Added: **country:** localize country name, find every city in search, sortable country list (88392e0)
+- Added: **countries:** animated weather icons per country + city; pin Israel to the middle (3d33c6a)
+- Docs: **env:** document operator/imprint env vars (email, address, operator, site URL) (1f36e18)
+- Performance: **climate:** cache completed ERA5 ranges for months (records/normals/trend) (492d17c)
+
+## v1.4.2 — 2026-06-29
+
+- Fixed: **accuracy:** circular mean for wind direction in the blend (iter 5) — web v1.4.2 (7660511)
+
+## v1.4.1 — 2026-06-29
+
+- Added: **accuracy:** multi-model blend on the SSR/ISR SEO forecast loader (iter 4) — web v1.4.1 (9c889c5)
+
+## v1.4.0 — 2026-06-29
+
+- Added: **accuracy:** server-side multi-model blend on web /api/forecast (iter 2) — web v1.4.0 (9744c92)
+
+## 2026-06-28 (pre-versioning) — 2026-06-28
+
+- Performance: **outlook:** instant stale-while-revalidate + bounded grid retries (be61549)
+- Performance: **climate:** two-phase load — render the core brief first, fill the trend after (d636d93)
+- Performance: **cache:** cache country flags for a decade (still pixel-perfect SVG) (46a7df6)
+- Performance: **cache:** permanently cache country flags + durable client cache for the countries list (d14916f)
+- Performance: **climate,outlook,countries:** cache external data + virtualize the heavy list (9608243)
+- Added: **ads:** on the city page, fill the empty severe-weather slot with an ad when all-clear (1ca4977)
+- Added: **ads:** sidebar ad fills the dashboard's spare right-column space (desktop only) (c30b052)
+- Added: **compare:** broaden "more comparisons in Europe" to many capitals (572c204)
+- Fixed: **compare:** resolve airport/facility + localized-name tokens (no more 404) (47f6a78)
+- Added: **hero:** trend tooltip shows BOTH lines (temperature + feels-like) (b44fab5)
+- Added: **compare:** label districts with their parent city (Höchst, Frankfurt am Main) (19be28e)
+- Fixed: **compare:** tighten flag↔city-name spacing on large/medium screens (f29b661)
+- Added: **header:** show parent city for districts/localities (e.g. Enkheim, Frankfurt am Main) (5308f13)
+- Fixed: **naming:** show "Frankfurt am Main" / "Frankfurt (Oder)" everywhere, not "Frankfurt" (fa97f4e)
+- Fixed: **location:** keep the selected district/PPLX name (e.g. Höchst) in the overview (d6c7af4)
+- Added: **dashboard:** nearby-cities chips — dedupe, live temps, temp-divergent only (bd6482b)
+- Added: **search:** disambiguate same-name places by county/city in results (0906117)
+- Fixed: **climate:** past-year briefs load reliably + light-bg contrast (4e5314e)
+- Changed: **i18n:** hreflang localizable cities 3000→10000 (+7k cities × 30 langs) (928762b)
+- Changed: **scale:** compare pool 2400→2800 + climate/best-time 200→2000 cities (+1.04M) (3c25d40)
+- Changed: **scale:** forecast-variant sitemap cap 250k→500k cities (+0.49M pages) (52e2f2f)
+- Changed: **scale:** compare pool 1800→2400 + within-country 30→40 (+1.26M pages) (1f5e885)
+- Maintenance: **deps:** upgrade safe minor/patch deps + patch undici vuln (72190cd)
+- Fixed: **hydration:** suppress extension-injected attribute warnings on inputs + html/body (a21d718)
+- Changed: fix remaining visible SkyCast wordmarks (sidebar + native names) (2b73f12)
+- Changed: SkyCast → Weathervio across web, mobile + shared, with new icon set (22f44b3)
+
+## 2026-06-27 (pre-versioning) — 2026-06-27
+
+- Added: **nav:** top-right info menu for About + legal pages (f348d3c)
+- Fixed: **legal:** cookie banner — opaque background, clearer copy & button labels (d060f17)
+- Added: **ads:** 2 ads on small/medium for content-heavy views (not all) (ca4eb08)
+- Fixed: **ci:** restore green test:coverage — unblock the v8 crash + stale tests (0997839)
+- Fixed: **legal:** cookie banner clears the mobile bottom-nav (legal iter 8) (c3c679a)
+- Added: **legal:** localize legal pages — batch 5 is/tr/ar/fa → ALL 30 locales (legal iter 7) (d7492d8)
+- Added: **legal:** localize legal pages — batch 4 hr/sl/lt/lv/et/ca (legal iter 6) (4770fb5)
+- Added: **legal:** localize legal pages — batch 3 hu/sv/da/fi/nb/bg (legal iter 5) (98559f5)
+- Added: **legal:** localize legal pages — batch 2 ru/uk/ro/el/cs/sk (legal iter 4) (e0252e5)
+- Added: **legal:** localize legal pages — batch 1 fr/es/it/pt/nl/pl (legal iter 3) (a3f396b)
+- Added: **legal:** GDPR cookie-consent banner + Consent Mode v2 (legal iter 2) (34b2c5d)
+- Added: **legal:** imprint, privacy & contact pages — modern + localized (legal iter 1) (82ec888)
+- Added: **seo:** compare pool 1700 -\> 1800, past 4M routes (iteration 13) (14ee64e)
+- Added: **seo:** forecast variants for top 250k cities (iteration 12) (a4e46ed)
+- Added: **seo:** compare pool 1500 -\> 1700 (iteration 11) (7dc3af8)
+- Added: **seo:** compare pool 1000 -\> 1500 (iteration 10) (b4adda6)
+- Added: **seo:** deeper within-country compares + more references (iteration 9) (be3708d)
+- Added: **seo:** forecast variants for top 200k cities (iteration 8) (af15e59)
+- Added: **seo:** deepen per-city page coverage (iteration 7) (f6a5cf5)
+- Added: **seo:** grow compare pool to 1000 (iteration 6) (8b41255)
+- Added: **seo:** list forecast-variant pages in sitemap (iteration 5) (992a276)
+- Added: **seo:** scale secondary page types 100k -\> 180k cities (iteration 4) (293aac3)
+- Added: **seo:** grow compare pool to 700 + deeper within-country (iteration 3) (2a9b31f)
+- Added: **seo:** worldwide pop\>=1 places + city districts (iteration 2) (8f65639)
+- Added: **seo:** expand compare pages 18.7k -\> 134.8k (iteration 1) (28d43ff)
+- Fixed: **seo:** serve sitemap index so crawlers discover all ~1M URLs (25893e9)
+- Added: **web/ads:** place ads across all views (iteration 2) — premium-UX-safe (6251552)
+- Added: **web/ads:** AdSense infrastructure + components (iteration 1, no placement yet) (e83c438)
+
+## 2026-06-26 (pre-versioning) — 2026-06-26
+
+- Changed: seo(web) 10/10 iter: WebPage LD on faq/history/outdoor/compare + LD in their fallbacks (52d86ce)
+- Changed: seo(web) 10/10 iter: maps layer pages — Breadcrumb+WebPage+FAQ LD (+visible FAQ) (6305250)
+- Changed: seo(web) 10/10 iter: weather-records never SEO-empty on live-data failure + Country LD (c8f04a6)
+- Changed: seo(web) 10/10 iter: never render climate / best-time SEO-empty on ERA5 rate-limit (a1034f4)
+- Changed: seo(web) 10/10 iter: add WebPage(dateModified) LD to weather-records hub (12edf7d)
+- Changed: seo(web) 10/10 iter: maps hreflang + countries WebPage LD (f9552be)
+- Changed: seo(web) 10/10 iter: add WebPage(dateModified) LD to best-weather + country hubs (d9298cc)
+- Changed: seo(web) 10/10 iter: activity hubs — add hreflang + WebPage + FAQ (all 5 best-weather-for-\*) (6e3adee)
+- Changed: **web:** broaden indexable comparisons to ~18.7k incl. every capital (point 2) (584da85)
+- Changed: **web:** canonicalize all compare variants onto one indexed URL (internal-link alignment) (ed0d381)
+- Changed: **web:** list the full indexable compare set in the sitemap (was 5 pairs) (5c7b501)
+- Changed: **web:** index ~9.7k major-city / capital comparison pages (was 5) (2f53eec)
+- Changed: test(web) iter7: stub server-only in vitest so locations-importing suites load (838ca7a)
+- Changed: seo(web) iter6: prerender top cities for air-quality/pollen/history/outdoor/faq (9e7df7c)
+- Changed: perf(web) iter5 (CWV): enforce server-only on the 50MB data boundary + pin font-display swap (090dcb8)
+- Changed: seo(web) iter4: deepen beach/ski/event LD — geo Place + WebPage + 3-level breadcrumb (6d8dae0)
+- Changed: seo(web) iter3: deepen airport pages — FAQPage + WebPage(dateModified) LD + visible FAQ (065b14f)
+- Changed: seo(web) iter2: ItemList JSON-LD on the country + countries hubs (138ee9b)
+- Changed: seo(web) iter1: self-referential hreflang (en + x-default) on all EN-only SEO pages (9e13634)
+- Fixed: **web:** localize full canonical city names (Frankfurt am Main -\> Francfort in FR) (9acb11a)
+- Fixed: **web:** wrap long compare city names onto two lines (aligned, no truncation) (16b1594)
+- Added: **web:** explain the C/F toggle with a hover/focus tooltip (30 locales) (ef4fc1e)
+- Fixed: **web:** compare hero cards no longer clip on small screens (responsive) (fe6382e)
+- Added: **web:** compare page — add a "more cities in \<country\>" list with cross-list dedup (dd5fe47)
+- Added: **web:** localize official severe-weather warnings (NWS/MeteoAlarm) into all 30 languages (9df6837)
+- Tests: **web:** cover mid-session language switch persisting across app-shell navigation (e66559b)
+- Tests: **web:** smoke DaySelector interaction + PageHeading localization (b3ededb)
+- Tests: **web:** render-smoke for the MetricViz primitives (CompassDial/RingGauge/ScaleBar) (70f7c9f)
+- Tests: **web:** lock cloudFromCode WMO mapping + layerSpec + basemap key/tiles helpers (031aeb8)
+- Tests: **web:** lock pollen-region gate, map popFloor bands, and the Intl formatter cache (f86f467)
+- Tests: **web:** lock slugify/countrySlugFromCode + the hot-temp alarm contract (69dbc53)
+- Tests: **web:** lock the jsonLdScript XSS-escaping guarantee (inline ld+json boundary) (91ac2cd)
+- Tests: **web:** backend UseCase + range-validation tests for history & climate routes (5287c8c)
+- Tests: **web:** backend UseCase + input-validation tests for 4 untested data routes (4a9c162)
+- Fixed: **web:** close copilot body-size cap bypass when content-length is missing/forged (CWE-770) (3611481)
+- Fixed: **web:** coarsen reverse-geocode coords server-side (privacy defense-in-depth) (6d404ba)
+- Tests: **web:** lock the cross-navigation language-persistence guarantee (round-trip) (62afa5f)
+- Tests: **web:** render-smoke coverage for untested shared UI primitives (cb819f3)
+- Fixed: **web:** close a path-traversal gap in the tile-proxy allowlist + test it (SSRF boundary) (760d304)
+- Tests: **web:** lock \<html dir\> + saved-locale persistence (isRtlLang + round trip) (6c4ebe5)
+- Added: **web:** open-language geo fallback "by location" + restore green tsc (1273c3f)
+- Tests: **web:** lock the language-carries-across-navigation contract (seoUrlForLang) (53122ea)
+- Changed: **web:** travel score badge reads more professionally with room for 3-digit values (8b3e174)
+- Tests: **web:** extract + unit-test the open-language resolution (security audit pass 1) (80e5490)
+- Added: **web:** copilot floats the most context-relevant quick-prompt first (740c745)
+- Added: **web:** compare page gets a share button (native share + clipboard fallback) (ffaf01c)
+- Changed: **web:** weather-map legend colour ramp gets an accessible name (f601c34)
+- Added: **web:** country city grid gets a sort toggle (A-Z / warmest) (9a8170a)
+- Tests: **shared:** logic-parity guard locks both copilot engines (d412ee7)
+- Fixed: **web:** reconcile copilot phrase drift — zero tolerated divergence (dcec4c7)
+- Changed: **web:** ranking badges + city-page section get accessible names (2430254)
+- Added: **web:** copilot answers 'week' and 'swim' (parity with mobile) (8e9baf1)
+- Added: **web:** unify the rank podium across all rankings via a shared RankBadge (cdac529)
+- Added: **mobile:** copilot shows rich per-weather activity ideas (web parity) (71322cf)
+- Added: **web:** Outlook degrades gracefully on a rate-limited upstream (stale-while-error) (468b12c)
+- Added: **web:** Pro board degrades gracefully on a rate-limited upstream (stale-while-error) (bf8d8d8)
+- Changed: **web:** extract the last-known-good (stale-while-error) store into lib/lkg.ts + unit tests (653cc25)
+- Added: **web:** travel rank badges become a gold/silver/bronze podium (b2b1af1)
+- Fixed: **web:** copilot opening insight shows the degree sign on the current temp + feels-like (b17cb64)
+- Added: **web:** aggregate views degrade gracefully on a rate-limited upstream (stale-while-error) (5c3e3d1)
+- Added: **web:** climate view shows an explicit "loading climate data" caption while ERA5 loads (ebe44cd)
+
+## 2026-06-25 (pre-versioning) — 2026-06-25
+
+- Added: **web:** every real location is reachable + Google-visible (no 404 for non-dataset places) (99d20d2)
+- Fixed: **web:** compare page no longer 404s for places outside the curated SEO dataset (704376a)
+- Added: **web:** modernize /countries country cards - flag now sits in a rounded ring tile (depth, scales on hover), country name bolder, max temp uses the graded hot colour scale (hot countries pulse via skycast-alarm, consistent with the rest of the app), softer divider + lift shadow on hover. (d620677)
+- Changed: clearer "best weather" nav label where the word read as "best TIME" - fr "Meilleur temps" -\> "Meilleure météo", hu "Legjobb idő" -\> "Legjobb időjárás" (idő=time); pt cap fix "Melhor Tempo" -\> "Melhor tempo"; fr sec.bestToday matched. es/pt/ca tiempo/tempo/temps left (idiomatic = weather). Values only, coverage gate green. (8312be6)
+- Added: **web:** country page gets a per-country city search - a search box filters the keyless geocoder to cities IN THIS COUNTRY ONLY (countryCode filter), so any town is reachable; empty query shows the default top-cities grid. Applies to every /country/\<x\> view. Reuses search.placeholder/emptyHint. (9db6544)
+- Added: **web:** wind card center number reads better - bigger, bold, in the wind accent colour with a soft glow (cohesive with the needle/compass); km/h label tightened. Keeps the count-up + adds a subtle spring pop on mount (reduced-motion safe). (4badd11)
+- Fixed: **web:** localize country (and city) in the city-page title, breadcrumb and lead - e.g. FR now shows "Marburg an der Lahn, Allemagne" not "Germany". English country name kept for the SEO meta + JSON-LD (crawler-facing). (0e80756)
+- Added: **web:** compare page suggestions - bottom-of-page quick links comparing the current city vs other European cities + the FIFA World Cup 2026 host cities (USA/Canada/Mexico), each a country-scoped /compare link with flag; current pair skipped. Headers localized via a local 30-lang table (no i18n gate). (4deb22d)
+- Added: **web:** compare bars emphasize the higher value - the side with the larger value gets the full, softly glowing metric colour while the lower side is muted (opacity 0.3), so the difference between the two cities reads at a glance per metric. (239a099)
+- Added: **web:** compare winner gets a gold crown badge above the winning side, alongside the existing accent hairline (Crown icon). (54c670f)
+- Maintenance: **repo:** gitignore local TLS material + the worldwide GeoNames dump, add dev screenshot helpers (91a2387)
+- Added: **web:** compare head-to-head bars grow out from the centre as each row scrolls into view (framer whileInView width; reduced-motion renders final). Adds a premium reveal to the comparison. (e38bc32)
+- Added: **web:** modernize compare table - replace the 3-column table with a responsive metric-row list of head-to-head bars (center-out, per-metric accent colour, fixed sensible scale per metric; condition stays text). Reads cleanly on mobile (stacked) and desktop. Winner cell keeps its accent; loser bar dims. (b056807)
+- Added: **web:** compare hero shows each country flag next to the city picker, and the city search popover is modernized - wider glass card, focus-ring search field, flag-tile result rows with city + region/country, and empty/searching states (reuses search.placeholder/emptyHint). (6655b1a)
+- Added: **web:** modernize compare table iter - country flags in the column headers + a soft green tint on the winning cell (rain/wind) so the better side reads at a glance, alongside the per-metric icons. (74d2d3c)
+- Fixed: **web:** compare resolves the RIGHT same-name city + modern loading. Compare tokens are now country-scoped (\<countrySlug\>\_\<citySlug\>, e.g. germany\_marburg) so /compare uses Marburg an der Lahn DE, not Marburg AU; parsePair resolves country-scoped (legacy single-token still works). New countrySlugFromCode() in lib/slug. CompareRedirect: premium loading card (pulsing compare badge + city + shimmer bar) instead of a bare spinner. (cc86337)
+- Added: **web:** premium polish - cinematic zoom on the radar map: while the camera zooms, the app-rendered place labels, city pills and grid temps fade + soften (opacity/blur transition) instead of visibly snapping to new positions, then re-settle and sharpen on zoomend. Wired to MapLibre zoomstart/zoomend; reduced-motion collapses it to an instant hide/show. ITER-8 'during zoom labels fade' intent. (2eae473)
+- Added: **web:** premium polish - the Country Outlook temperature map now feels alive: AmbientFx paints a faint drifting + slowly breathing atmospheric haze over the temp field - warm amber when the country runs hot, cool blue when cold, alpha scaled by mean temp and no-op in the mild comfort band. Silhouette-clipped, sits above the heatmap and below the pills so it never hurts readability; reduced-motion + visibility/IO guards via useAmbientMotion. ITER-8 'animated temperature map / hot shimmer / cold glow' intent. (15bc1f5)
+- Added: **web:** premium polish - unify the active-pill motion language: the outlook layer switcher (temp/precip/clouds/wind) and the radar map overlay switcher (none/precip/clouds/temp/wind) now use a single gliding indicator (framer-motion layoutId) that slides between options on switch, matching the day selector's existing pattern. Reduced motion config collapses the glide. ITER-8 'apply consistently' intent. (d1d49c3)
+- Added: **web:** ITER13 personalized Today insights on the overview - a data-driven strip under the hero with sunrise/sunset times, the days UV peak (value + hour) and the next likely rain. Reuses m.sunrise/m.sunset/m.uvIndex/lbl.today; adds m.rain across all 30 locales (i18n gate green). fmtZoned time-contract safe. (dd0a801)
+- Added: **web:** premium polish - the mobile/tablet bottom-nav active tab is now a single shared 'floating highlight' (framer-motion layoutId) that glides + reshapes from the old tab to the new one on navigation, instead of the tint popping. Active icon lifts + scales + glows; the More tab shares the same highlight when a pro view is active. Reduced motion collapses the glide. ITER-8 tablet/mobile nav intent. (d543520)
+- Added: **web:** premium polish - the hottest city on the Country Outlook map now gently pulses a warm glow every ~3s (ITER-8 'high-temperature areas gently pulse'), reusing the existing hottest-pill accent. filter-based so it never fights the inline accent ring; reduced-motion stills it. (Per-condition animated weather icons - rotating sun, drifting clouds, falling rain/snow, lightning, fog, wind streaks - already ship app-wide via AnimatedWeatherIcon and are used on the cards + both map pill sets.) (e9e037a)
+- Added: **web:** premium polish - the three Country Outlook forecast cards were too empty; each now carries a metrics footer (rain chance / peak wind / cloud cover) beneath the temp range. Values count up from zero and their tinted bars fill from empty, staggered after the card slides in. All from the already-fetched daily data (national max of precip/wind, cloud derived from the day code) - no new requests, existing i18n keys. ITER-8 forecast-card intent. (6860760)
+- Added: **web:** modernize compare table - per-metric icons on each row + subtle row hover, matching the apps metric-icon language. Completes the compare-page refresh (interactive pickers, swap, score rings, metric icons). (d405fe6)
+- Added: **web:** add Compare to the menu - new PRO\_NAV entry (/compare, Scale icon) with nav.compare/nav.compareShort localized across all 30 locales (i18n-coverage gate green). (072c51f)
+- Added: **web:** /compare menu route - redirects to the users current city vs a random European capital (e.g. Marburg vs Athens), localized; in-page pickers then swap either side. noindex redirect shell. (faae9ad)
+- Added: **web:** premium polish - floating map controls feel alive: the weather-field canvas now CROSSFADES (400ms opacity) when switching temp/clouds/wind instead of hard-cutting; the locate button radiates a brand sonar ring while acquiring a GPS fix; zoom/cities/locate buttons gain a soft hover scale. Reduced-motion collapses all of it. ITER-8 floating-controls + layer-transition intent. (9f19cf1)
+- Added: **web:** compare page is now interactive - each city name is an inline picker (keyless geocode search) and a swap button flips the two sides; selecting a city rebuilds the canonical /compare/\<a\>-vs-\<b\> route so any two cities worldwide can be compared. Reuses existing i18n keys. (2c464bf)
+- Added: **web:** premium polish - radar timeline gains a full player control set: a LIVE badge (jumps to the newest real observation, pulsing dot when current), a Loop toggle, and a 1x/2x/4x speed cycle, alongside the existing play/pause + scrubber. Playback honours speed (900/speed ms) and stops on the newest frame when loop is off. New map.radarLive/Loop/Speed keys across all 30 languages. ITER-8 timeline intent. (147e2e6)
+- Fixed: **web:** footer link layout - below the 3-col breakpoint the Explore section now spans both columns with its links in 2 sub-columns, instead of dropping to a lopsided second tier with an empty cell beside it. One balanced block on phones, clean 3 columns in one row on desktop. Global footer → all views. (dc79f90)
+- Added: **web:** premium polish - live location marker on the radar map is now a breathing cyan dot with two staggered sonar rings (Apple-Maps/Find-My feel), replacing the static dot. 0x0 anchor so MapLibre positioning never fights the ring animation; reduced-motion rests the dot and hides the rings. ITER-8 map living-marker intent. (ce25aac)
+- Fixed: **web:** consistent weather icon variant - the hourly detail panel, map inspect panel + 10-day rows now pass temp to AnimatedWeatherIcon so a hot hour/day shows the SAME hot-sun variant as the adjacent strip/markers (no more two different sun icons for the same condition). Matches CityForecastDays. (65a867e)
+- Added: **web:** premium polish - best-weather + activity winner-hero score now a RingGauge (value centred), unifying the score-ring language across ALL score views (Travel/AQI/Compare/BestWeather/Activity). Hero=ring, list rows=bars hierarchy. Existing data, no i18n. (9c46c68)
+- Added: **web:** premium polish - embedded best-weather ranking #1 row gets a subtle gold tint + hairline ring, matching its gold medal number, so the leader reads at a glance. No layout change; existing data. (0ea1af9)
+- Added: **web:** premium polish - CompassDial arrow swings in from N and ScaleBar fill/marker grow from 0 on mount, matching the RingGauge grow-in (shared useGrowIn hook). Completes the overview metric-viz draw-in set (ITER-7 intent). Reduced-motion renders final; app-wide. (7306eb4)
+- Added: **web:** premium polish - RingGauge arc now grows from 0 to its value on mount (the overview/Travel/AQI/Compare rings), matching the ITER-7 "gauge grows from zero" intent. Reduced-motion renders it filled. Shared component, app-wide. (35406f5)
+- Added: **web:** premium polish - city compare scores as head-to-head RingGauges (value centred, score colour, winner highlighted) replacing the number+bar; the overview/Travel/AQI ring language. Existing data, no i18n impact. (0e9c7e6)
+- Added: **web:** premium polish - air-quality AQI shown as a RingGauge on the 0-300 health scale (value centred, band colour), the overview pages metric-ring language, replacing the flat tinted square. Existing data, no i18n impact. (850bece)
+- Added: **web:** premium polish iter 12 - travel cards show the comfort score as a RingGauge (the overview pages metric-ring language) instead of a flat number; value centred + qualitative label in the score colour. Applies overview principles to the travel view. Existing data, no i18n impact. (75bb0bc)
+- Added: **web:** premium polish iter 9b - city-page fact cards get the 4-segment LevelBar (value position in its band), unifying them with the AQI + Pollen sibling cards. Uses existing factLevel data + accent colour; rich gauges stay in CityLiveCards (no duplication). No i18n/data impact. (a4af2e5)
+- Added: **web:** premium polish iter 9 - per-allergen botanical icons on pollen cards (grass=Wheat, birch=TreeDeciduous, mugwort=Leaf, ragweed=Sprout, olive=Trees, alder=TreePine), tinted by risk colour. Gives each card its own identity; language-neutral icons, existing data, no i18n/data impact. (bc009f3)
+- Added: **web:** premium polish iter 11b - activity-ranking (/best-weather-for-\*) gets the same featured #1 winner hero card as /best-weather, keeping the ranking family visually consistent. EN-only page, existing data, no i18n impact. (1b05f4a)
+- Added: **web:** premium polish iter 11 - best-weather #1 winner gets a featured hero card (bigger icon, trophy, metric chips, prominent score + accent glow) lifted above the list; ranks 2+ stay compact. Uses only already-fetched brief data, zero new i18n strings. (b298bda)
+- Added: **web:** premium polish iter 14 - comfortable \>=40px touch targets for pill/chip controls on touch devices. Scoped to (hover:none) + .rounded-full so desktop sizing and full-width flex rows are untouched. App-wide. (d0fe3dd)
+- Changed: **search:** localize the /search landing into all 30 languages (ef1cfda)
+- Changed: **web:** premium polish iter 4b - remove dead off-brand LEVEL\_COLORS array (exported but unused; factLevel/levelLabel/factDescriptor never consume it). One colour language = ACCENTS, no stray palettes. (a0f0596)
+- Added: **web:** premium polish iter 4 - unify air-quality colour language. AQ\_COLORS + the AQI scale gradient now derive from the shared ACCENTS palette (good/mod/warn/bad/extreme) instead of off-brand Tailwind hexes, matching the AQI marker, the Pollen risk ramp, and the rest of the app. (ace805d)
+- Changed: **news:** translate news ranking headers + topic leads into all 30 languages (5c1193d)
+- Added: **web:** premium polish iter 7 - complete chart draw-in animations. HeatStrip cells grow up in a staggered left-to-right reveal; WindRose petals bloom in (scale+rotate settle). Sparkline/BarSeries/Gauge already animated. Reduced-motion safe, shared primitives → app-wide. (eba204b)
+- Added: **web:** premium polish iter 6 - interactive pill/button microinteractions (hover lift+glow, press settle scale 0.97, accent focus-visible ring) scoped to a/button.inset-surface; static recesses untouched. App-wide. (a5fe903)
+- Added: **web:** premium polish iter 3 - global .metric-tile pressed state (subtle settle) + keyboard focus-visible ring in the live weather accent (--accent-now); app-wide, identity-preserving. (57d78a1)
+- Added: **web:** premium polish iter 5 - extreme-heat/very-high accent is now a CALM breathing glow (soft red drop-shadow flare → ~2s rest) instead of an opacity blink. Value stays fully readable; app-wide via .skycast-alarm. No flashing. (74458c3)
+- Changed: localize FAQ heading (30 langs) + all SEO breadcrumb aria-labels (audit) (bc6a195)
+- Changed: complete lbl.unavailable across all 30 locales (green the coverage gate) (26423c0)
+- Changed: **seo:** localize the 4 city-page section aria-labels (30 langs) (570d4b3)
+- Added: **web:** unify cards iter 7 - aviation (Flugwetter) wind stat tiles adopt the shared .metric-tile glass look with a corner glow in the accent colour; the alert pulse ring is preserved. (d32c635)
+- Added: **web:** unify cards iter 6 - severe-weather warning cards adopt the shared .metric-tile glass look with a corner glow in the alert severity colour. (a73fb99)
+- Changed: **seo:** localize the Dust pollutant label + air-quality-index aria-label (30 langs) (72dc26b)
+- Added: **web:** unify cards iter 5 - history overview stat tiles adopt the shared .metric-tile glass look (corner glow in the accent colour, larger value), matching the home/city tiles. (ff9888d)
+- Changed: **seo:** translate secondary-page chrome into Turkish, Croatian, Arabic, Persian (51c1c9e)
+- Added: **web:** unify cards iter 4 - climate record tiles adopt the floating-glass look (inline, overflow-safe so the hover tooltip is not clipped) + card-interactive hover, matching the metric-tile system. (ab713bc)
+- Changed: **seo:** translate secondary-page chrome into Latvian, Lithuanian, Hungarian (5d77303)
+- Added: **web:** unify cards iter 3 - pollen allergen cards adopt the shared .metric-tile glass look (corner glow in the risk colour) while keeping the pollen risk scale + LevelBar viz. (16ab27e)
+- Changed: **seo:** translate secondary-page chrome into Finnish, Estonian, Icelandic (27b7f6b)
+- Added: **web:** unify cards iter 2 - air-quality pollutant cards adopt the shared .metric-tile glass look (corner glow, larger value) while keeping the semantically-correct AQI green-\>red colour scale + LevelBar viz. (dabf211)
+- Changed: **seo:** translate secondary-page chrome into Swedish, Norwegian, Danish (10e86c3)
+- Added: **web:** unify cards iter 1 - city page facts adopt the premium tile system (shared .metric-tile glass utility, per-metric category colour + icon, natural-language badges via factDescriptor incl. new temp/uv descriptors, calm status palette). Matches the home hero. (c5919c9)
+- Changed: **seo:** translate secondary-page chrome into Romanian, Catalan, Greek (24d364a)
+- Changed: **seo:** translate secondary-page chrome into Russian, Ukrainian, Bulgarian (9f3133d)
+- Changed: **seo:** translate secondary-page chrome into Polish, Czech, Slovak, Slovenian (207c939)
+- Added: **web:** premium cards iter 6+7 - visual hierarchy. 4-col responsive grid (dense flow); Wind + UV become wide (col-span-2) prominent cards with larger values, the rest stay compact - important metrics get more space. (9be886a)
+- Fixed: **seo:** localize Country/RegionHub section aria-labels (audit follow-up) (c2cbc32)
+- Added: **web:** premium cards iter 3+4 - unique per-metric visualizations (wind compass w/ direction arrow, humidity & cloud progress rings, pressure mini trend chart, UV risk-gradient scale, visibility distance scale) via new MetricViz; visibility never empty (Unavailable fallback, lbl.unavailable en/de). (ae8e88c)
+
+## 2026-06-24 (pre-versioning) — 2026-06-24
+
+- Added: **web:** premium cards iter 2 - depth & glassmorphism. Metric tiles become floating glass panels: neutral hairline (~60% dimmer than the tinted outline), top-lit reflection gradient, inset top highlight + soft drop shadow, light backdrop blur; hover lifts with an accent glow. (e4c9ede)
+- Added: **web:** premium cards iter 1 - simplify palette (cyan/blue/purple + temp-orange/humidity-turquoise; secondary metrics white) and replace technical Low/Normal/High badges with natural-language descriptors (Light Wind, Comfortable Air, Above Average) in 7 locales; calm badge palette (neutral, amber only for high, red for very-high). (2fabb27)
+- Added: **web:** premium metric tiles (home hero) - per-metric category colour language (wind cyan, humidity turquoise, pressure blue, UV purple, cloud light-blue, …), larger category-tinted icons, stronger tile separation (tinted border + corner glow) + hover lift glow, roomier padding, directional status badges (up/down/normal). (cfe1888)
+- Fixed: **seo:** native digits in seoDict summary/FAQ templates + RTL details arrow (183d736)
+- Fixed: **seo:** locale-native digits + RTL polish across SEO pages (audit follow-up) (abfae04)
+- Added: **web:** shared film-grain texture on the page background (same --grain noise the glass cards use, low opacity) - unifies page + card material and kills banding on the large gradient. (7962531)
+- Added: **web:** vignette fades to the app base token (color-mix var(--color-bg)) instead of off-palette black, and a touch softer - edges stay colour-cohesive with the page and cards. (5466091)
+- Added: **web:** harmonize page background with cards - weather hue stays in the top band, the gradient then settles into the app base tokens (--color-bg-soft -\> --color-bg), the same navy family the glass cards are built on, so page + cards read as one cohesive surface. Panel opacity unchanged (contrast-safe). (c565a11)
+- Fixed: **seo:** server-render dir=rtl for Arabic/Persian SEO pages (e2c4527)
+- Added: **seo:** translate the best-weather ranking headings into all 30 languages (4cb37ff)
+- Added: **seo:** localize the SEO city pages into all 30 languages (was 7) (df4b137)
+- Added: **city:** staggered entrance for the live card stack (9daed19)
+- Added: **city:** hide the pollen link where there is no pollen data (5098849)
+- Added: **copilot:** count-up the outdoor-conditions score gauge (gauge consistency) (db4f636)
+- Added: **cards:** count-up the humidity + visibility readings (consistency) (8ac7e8a)
+- Added: **cards:** barometric pressure trend + visibility day-range (hourly data) (147abca)
+- Maintenance: **version:** switch scheme to 1.0.94 (no version part may exceed 99) (6b8cad9)
+- Added: **cards:** count-up gauges, dew-point comfort, gauge explainers, localized aria (d3136a4)
+- Added: **wind:** richer, professional wind compass — radar sweep + needle sway + count-up (571ba78)
+- Fixed: **i18n:** the URL's language segment is the source of truth on SEO routes (4647526)
+- Changed: **city:** localize the next-24h chart's label + peak-rain line (407410c)
+- Fixed: **seo:** show each SEO place page's own city in the header (ae4cb5e)
+- Added: **copilot:** always-on radar sweep on the outdoor-conditions gauge (da4fd2e)
+- Added: **ui:** wind min/max tooltip, hPa explainer, locale-clock hour ticks, pollen grid (a353021)
+- Added: **stats:** fix flat-0% precip tab + add per-day hover tooltips (all 3 tabs) (a8c414e)
+- Added: **city:** nearby section prefers towns whose weather DIFFERS from the page city (8ccf2fd)
+- Fixed: **header:** never flash the San-Francisco default place on first paint (315ebd5)
+- Fixed: **i18n:** switching language on an SEO page re-localizes the whole page (a8c5048)
+- Fixed: **city:** next-24h chart shows the city's LOCAL time, not UTC (f94b6f7)
+- Added: **copilot:** weather-specific activity ideas across all conditions (30 locales) (3c9f38b)
+- Added: **copilot:** richer hourly outdoor strip (score bars + temp line + window band) (ee7c35b)
+- Fixed: **city:** 16-day precip % no longer shows 0% on rain days (ed22c27)
+- Fixed: **warnings:** stop cross-city severe-weather matches (Frankfurt am Main vs Oder) (e3b6fba)
+- Added: **city:** add air-quality, copilot advice & severe-weather cards to city page (483ab5d)
+- Added: **city:** port the dashboard gauge cards onto the SEO city page (a56a458)
+- Added: **city:** nearby-cities chips show each city's live temperature (a18ec22)
+- Added: **alarm:** finish hot-temp alarm sweep + drop the Ctrl-K search badge (a80b3ba)
+- Added: **about:** fully localize the About page to all 30 languages (7c048ef)
+- Fixed: **ui:** wrap the "best weather today" criteria chips (no clipping at any width) (4c56918)
+- Fixed: **location:** use precise browser geolocation on load, not just IP (84fcde1)
+- Fixed: **db:** is\_shadowed flag (default-correct) instead of is\_primary (f06a147)
+- Added: **db:** load full ~5M places + Postgres SEO resolver foundation (it3/it4) (8608a8d)
+- Added: **air-quality:** dust pollutant + prominent dominant-pollutant callout (dfe0311)
+- Added: **pollen:** aggregate overview + hide the menu entry outside Europe (325b1f5)
+- Added: **deploy:** containerize app + nginx edge proxy, 3-tier topology (it2) (13a17fb)
+- Added: **icon:** fuller animated coverage of worldwide weather states (11c31f8)
+- Added: **bg:** animated background + menu accent follow the viewed location's weather (12c64a1)
+- Added: **map:** serve /api/map/\* from Postgres (it2) (6020b2a)
+- Added: **db:** Postgres place store — schema, pool, loader, compose (it1) (a56555c)
+- Added: **about:** drop third-party provider names, polish the copy (89bc458)
+- Added: **404:** richer, more animated not-found page (6e8d45d)
+- Added: **faq:** detailed, nicely-phrased city FAQ answers in all 7 SEO languages (fccf227)
+- Added: **bg:** vivid, distinct weather background colour per condition (d1b6510)
+- Performance: **api:** cache live-weather routes for 15 minutes (e90b5c0)
+- Added: **map:** select worldwide cities server-side from places dataset (f69de9b)
+- Added: **alarm:** dashboard 'very high' pill + hourly-strip highs blink (57c66d4)
+- Fixed: **footer:** compact two-column SEO footer on phones (38cf27c)
+- Added: **countries:** alternate the order on each open + Israel always last (46ee893)
+- Fixed: **flags:** resilient flag loading worldwide + blink travel warnings/highs (9936e07)
+- Added: **alarm:** hot temps red+blink on map, outlook, travel, hourly + AQI very-high badge (2/2) (8d46f99)
+- Added: **alarm:** hot temps red+blinking across dashboard, city page & rankings (1/2) (b50d4b0)
+- Added: **city:** 'best weather today' worldwide / Europe / nearby sections (cd495cd)
+- Added: **ui:** colored+animated nav menu, hot-temp blinking alarm, animated city hero icon (88e7d37)
+- Added: **city:** expandable 16-day rows with full per-day weather detail (aecda5a)
+- Maintenance: **web:** fix FAQ brand casing + remove unused DayHiLo component (718f0d3)
+- Changed: **404:** localize the branded not-found page to all 30 locales (loop iter 26) (281ad48)
+- Changed: **best-time:** header entrance + best-month chip pop (loop iter 24) (45490ae)
+- Changed: **country hub:** pill hover-lift on best-weather/region/airport links (loop iter 22) (c9f6649)
+- Changed: **news ranking:** gold/silver/bronze top-3 ranks (loop iter 21) (c281694)
+- Changed: **dashboard tooltip:** condition on the 24h precip bars too (loop iter 20) (cca138f)
+- Changed: **dashboard tooltip:** add the hour's weather condition to the 48h heat strip (loop iter 19) (3bc8fa3)
+- Changed: **faq page:** header entrance + onward-pill hover-lift (loop iter 18) (c74cac1)
+- Changed: **outdoor:** header entrance + onward-pill hover-lift (loop iter 17) (234838d)
+- Added: **404:** branded not-found page (loop iter 16) (51414f8)
+- Changed: **search:** entrance + popular-pill hover-lift + button press (loop iter 15) (1f86001)
+- Changed: **maps landing:** CTA lift + animated feature cards + pill hover (loop iter 14) (839ac52)
+- Changed: **about:** staggered fade-up entrance for the About sections (loop iter 13) (aeb713d)
+- Changed: **animated-bars:** hover-brighten the monthly diagram (loop iter 12) (2553277)
+- Changed: **airport:** animated flight-condition facts + pill hover-lift (loop iter 11) (f9bdf95)
+- Changed: **weather-records:** animated extremes + podium temp ranking (loop iter 10) (fc13b3d)
+- Changed: **faq:** smooth answer-reveal on open across every FaqList page (loop iter 9) (24c2954)
+- Changed: **region-hub:** localized city names + staggered entrance + hover-lift (loop iter 8) (702acb7)
+- Changed: **rankings:** staggered fade-up entrance on best-weather + activity rows (loop iter 7) (c0b21c0)
+- Changed: **seo-footer:** subtle slide-on-hover for every footer link (loop iter 6) (db1d626)
+- Changed: **event-weather:** staggered entrance + styled tooltips (loop iter 5) (0303244)
+- Changed: **activity-ranking:** podium top-3 + hover lift, matching best-weather (loop iter 4) (a0795c9)
+- Changed: **best-weather:** podium-coloured top-3 ranks + hover lift (loop iter 3) (14ea044)
+- Changed: **compare:** animated score bars + winner accent + staggered rows (loop iter 2) (c19ab6e)
+- Performance: **charts:** memoize Sparkline geometry + faster CountryCities stagger (modernization loop iter 1) (23828d5)
+- Changed: Air quality / Pollen / Best weather entries → the user's current location (9508c99)
+- Changed: /countries + /country: temps for all, popularity sort, crisp render; best-weather city pool + country i18n (a131722)
+- Changed: add 'Cities nearby' strip at the bottom of the overview (2feff95)
+
+## 2026-06-23 (pre-versioning) — 2026-06-23
+
+- Changed: Localize the /compare page (client CompareView, 30 locales) (8443c02)
+- Changed: City weather page: add sunrise/sunset/daylight (dashboard parity) (649b2bf)
+- Changed: Localize EN SEO routes for the app language (title + body) via locale redirect (fe12eed)
+- Changed: Best-weather rankings: animated weather icons + richer data per card (2044fc2)
+- Changed: Fix /countries hydration mismatch (Intl.DisplayNames Node≠Chrome ICU) (3c10d79)
+- Changed: SEO server fetches fall back to MET Norway on Open-Meteo 429 (2501377)
+- Changed: Interactive /countries + /country + 404 fix + footer/countries i18n (30 locales) (22d57d3)
+- Changed: SEO footer: localized + rotating cities/countries per refresh & view (b9860c2)
+- Changed: Event pages: localized content + event-period climatology (Tasks 3+4) (152f0e6)
+- Changed: UX consistency: uniform travel cards + uniform metric-tile status pills (56cf7c0)
+- Changed: SEO iter K (close all 12 residual A+ blockers from the final re-eval) (970527d)
+- Changed: SEO iter I+J (meta + hreflang → A+): matching Twitter cards + og:locale:alternate (f49e9f5)
+- Changed: SEO iter H (linking → A+): de-orphan activity + news families, airport onward edge (7587e25)
+- Changed: SEO iter G (content/E-E-A-T → A+): noindex gates + notFound + provenance on climate/best-time (e50280a)
+- Changed: SEO iter F (jsonld → A+): BreadcrumbList matches every page's visible nav (b14bf04)
+- Changed: SEO iter D (hreflang/crawl→A): sitemap hreflang alternates + SSR-correct subtree lang (fcfc10e)
+- Changed: SEO iter E (linking B+→A): region + airport tiers on country hub, /countries index (dd0c484)
+- Changed: SEO iter C (content/E-E-A-T B+→A): About page, WebPage(dateModified+publisher), visible sources (3113cc6)
+- Changed: SEO iter B (jsonld B+→A): localized JSON-LD URLs + BreadcrumbList on every family (6eca461)
+- Changed: SEO iter A (meta A-→A, jsonld+content foundation): entity graph, brand casing, canonical, og:locale (49e48f7)
+- Changed: SEO CRITICAL (crawl): fix Next 16 empty-sitemap bug + lastmod + trailing-slash (01b14c8)
+- Changed: SEO linking: country hubs link weather-records (EN-only family) (481104b)
+- Changed: SEO linking: city pages now contextually link ALL their secondary types (1d62dc2)
+- Changed: SEO fix (internal linking): give the vertical families real inbound links (d8b553a)
+- Changed: SEO fix (JSON-LD + metadata): localized place URLs, FAQ in DOM, app-view titles (6956ccf)
+- Changed: SEO fix (hreflang): make the per-locale \<html lang\> actually work (ff49129)
+- Changed: SEO fix (thin-content): close the 3 noindex-gate holes from the eval (eed8a48)
+- Changed: Backend migration 6/6: Copilot LLMs through the backend (keys server-side only) (4feefc7)
+- Changed: Backend migration 3/n: web atlas + meteoalarm + tile proxy through the backend (a30e6a8)
+- Changed: Backend migration 2/n: route met.no, RainViewer radar + BigDataCloud through the backend (cb8f539)
+- Changed: Backend migration 1/n: route all Open-Meteo access through the Java backend (gated) (c2992b0)
+- Changed: Dashboard hero grid: per-value status levels (low/normal/high/very-high) (c1c3a32)
+- Changed: OutdoorBoard /100 labels + fully localized news H1/lead (12dfd33)
+- Changed: Header shows the page's city + country flag on deep-link arrival (53beaad)
+- Changed: News pages: 30 cities, localized modern table, high/low + wind, blinking heat alarm (b7fcc17)
+- Changed: Air-quality + pollen status levels, clickable ranking cards (a584bf3)
+- Changed: SEO fix 4/4: crawl-path footer (static) + noindex gate for thin secondary pages (7270e99)
+- Changed: SEO fix 3/4: render FAQ content so FAQPage schema matches the DOM (#2) (777bd2f)
+- Changed: SEO fix 2/4: per-locale \<html lang\> + sitemap gaps (66ebe4b)
+- Changed: SEO fix 1/4: title double-brand, alias canonicals, localized JSON-LD URLs, NewsArticle (1c960e0)
+- Changed: SEO city pages: airport flying-plane animation + interval-coloured fact cards (a3ed6ac)
+- Changed: SEO city pages: animated colored weather icons + per-day wind range in 16-day list (20aabcb)
+- Changed: SEO coverage: deep village coverage extended to 57 countries worldwide (1.15M places) (1215670)
+- Changed: SEO Sprint 8: /maps/\<layer\> + /news/\<topic\> (final route families) (2dc787a)
+- Changed: SEO Sprint 7: /history/\<city\> + /weather-records/\<country\> (b15049b)
+- Changed: SEO coverage: 234k -\> 631k places (deep village coverage for 10 countries) + perf (8a3eda3)
+- Changed: SEO Sprint 6: /event-weather/\<event\> (Oktoberfest, F1 Monaco, World Cup) (1041c38)
+- Changed: SEO Sprint 5: auto-generated city weather FAQ pages (6efa63b)
+- Changed: SEO Sprint 4: /climate/\<city\> + /best-time-to-visit/\<place\> (cf298dd)
+- Changed: SEO Sprint 3: airport alias + ski + beach verticals (dcb30a2)
+- Changed: SEO Sprint 2: forecast time-variants + bare /weather/\<city\> (ca25871)
+- Changed: SEO Sprint 1: outdoor activity scores + global activity rankings (257f4a3)
+- Changed: iter52 Climate: recompute button next to 'Berechnet vor X' freshness pill (0f54f3d)
+- Changed: iter51 'Bestes Wetter heute' widget: bigger pools + multi-criteria sort + details (0e662a7)
+- Changed: iter50 SEO Phase 4: native-review fixes for secondary-page translations (2960481)
+- Changed: iter49 SEO Phase 4: localize country + region-hub + best-weather pages (6db83f5)
+- Changed: iter48 SEO Phase 4: localize air-quality + pollen pages (de/es/fr/it/pt/nl) (cea1215)
+- Changed: iter47 SEO: region-hub pages /weather/\<country\>/\<region\> (56862f4)
+- Changed: iter46 Sprint Perf: map label-overlap O(n²) -\> O(n) spatial hash (#27) (268425b)
+- Changed: iter45 Sprint alte Wünsche: explicit rank numbers on the Travel ranking (dbf7037)
+- Changed: iter44 Sprint alte Wünsche: modernize remaining content native tooltips (915cf4f)
+- Changed: iter43 Sprint a11y: flight-category aria (#22) + HourlyStrip focus (#29) (7ce49e9)
+- Changed: iter42 SEO: sitemap indexes region-qualified same-name twins (fb93c0f)
+- Changed: iter41 SEO: resolver — exonym routes + region disambiguation + region-aware canonical (07df699)
+- Changed: iter40 SEO: dataset adds admin1 region slugs + 88k exonym aliases (bef28bf)
+- Changed: iter39 SEO Phase 4: apply native-speaker review fixes to SEO translations (a777237)
+- Changed: iter38 SEO Phase 4b: multi-language city pages (/\<lang\>/weather/...) + hreflang (f60c3fe)
+
+## 2026-06-22 (pre-versioning) — 2026-06-22
+
+- Changed: iter37 SEO Phase 4a: richer city pages (interactive hourly chart + AQI section) (f5beaed)
+- Changed: iter36 SEO Phase 3c: sitemap + cross-links for rankings/compare (7498b06)
+- Changed: iter35 SEO Phase 3b: /compare/\<a\>-vs-\<b\> side-by-side city comparison (24e4682)
+- Changed: iter34 SEO Phase 3a: batched brief-fetcher + /best-weather/\<region\> rankings (c7e893e)
+- Changed: iter33 SEO: index every town & village worldwide (GeoNames cities500, 234k) (a9fecc9)
+- Changed: iter32 SEO: sitemap covers every page type (cities+countries+airports+AQI+pollen) (7108ac6)
+- Changed: iter31 SEO: pollen forecast pages /pollen/\<city\> (117a3b2)
+- Changed: iter30 SEO: air-quality pages /air-quality/\<city\> (023fc18)
+- Changed: iter29 SEO: airport weather pages /airport/\<iata\> (flight category) (d7a51b7)
+- Changed: iter28 SEO: country hub pages /country/\<country\> (c5de973)
+- Changed: iter27 SEO: airport dataset (8.6k, from airwatch) + resolver (710dd52)
+- Changed: iter26 SEO: JSON-LD structured data on city pages (breadcrumb + place + FAQ) (118b91b)
+- Changed: iter25 SEO: chunked sitemap of all city pages + SSG for top cities (ef94d3e)
+- Changed: iter24 SEO: city weather page /weather/\<country\>/\<city\> (SSR + metadata + ISR) (c6a483f)
+- Changed: iter23 SEO: server-side forecast loader for SSR/ISR pages (89694e4)
+- Changed: iter22 SEO: location slug resolver (foundation for city weather pages) (a87c1d9)
+- Changed: iter21 outlook: modern Tip on the layer-selector buttons (native title) (696e25f)
+- Changed: iter20 copilot: modern Tip on the new-chat + scroll-to-latest buttons (36ed20c)
+- Changed: iter19 travel: modern warning tooltip with the actual cause (not native title) (f78fbdc)
+- Changed: iter18 typing: explicit air-quality + marine response shapes (typingsPlan #6) (72bb178)
+- Changed: iter17 typing: explicit Open-Meteo forecast response shapes (audit rank 45/typingsPlan #6) (0a9d8f8)
+- Changed: iter16 typing: ClimateFetchError carries HTTP status (audit rank 99) (eb5e88c)
+- Changed: iter15 typing: copilot 429 body uses shared RateLimitedResponse (rank 19) (0d7a36c)
+- Changed: iter14 perf: roll out cached dtf() to all inline DateTimeFormat sites (rank 88) (d977592)
+- Changed: iter13 perf: cached Intl.DateTimeFormat helper, applied to longrange (rank 88) (7e96462)
+- Changed: iter12 perf: Sidebar rows as render helpers, not inner components (rank 25) (287dfb5)
+- Changed: iter11 longrange: label the peak-precip marker (audit rank 37) (4135f39)
+- Changed: iter10 i18n: native quality fixes from per-locale review (7 locales) (1b64c83)
+- Changed: iter9 history: rain vs snow split (audit rank 61) (b2b0d4c)
+- Changed: iter8 history: surface the condition mix (audit rank 59-60) (c8ab4d2)
+- Changed: iter7 typing: type + harden the revgeo lookup (audit rank 12, 42) (abebe76)
+- Changed: iter6 typing: type the RainViewer /api/radar response (audit rank 6) (17b581f)
+- Changed: iter5 climate: guard YTD zero-state + freshness template (audit rank 69, 71) (81ab183)
+- Changed: iter4 typing: shared API error/response envelope (typingsPlan #1) (4a82af4)
+- Changed: iter3 aviation: clamp category-strip index (audit rank 3, high) (40f155a)
+- Changed: iter2 aviation: live wind-field streaks on the runway diagram (161b98d)
+- Changed: iter1 aviation: Flugkategorie hero — animated ceiling/visibility threshold scales (8aa6360)
+- Changed: precompute the brief server-side + 'calculated N min ago' freshness (3d5bbaa)
+- Changed: bring the landing card alive — animation + more data (design-panel plan) (0c439f3)
+- Changed: responsive search field — grows with the viewport + ⌘K/Ctrl-K hint (8a2c907)
+- Changed: fix subtitle i18n + hide future anomaly months + multi-date records (378e4d5)
+- Changed: localize the longrange 'vs \<day\>' connector (sweep iteration 2) (f8f16aa)
+- Changed: 3 more records — warmest night, coldest day, biggest swing (ec418ca)
+- Changed: reword page subtitle for the last-10-year baseline (30 locales) (425f5ad)
+- Changed: baseline = last 10 years (not fixed 1991-2020), records over that window (0eca9bb)
+- Changed: localize climate 'd' (days) + 'vs Ø' tokens across 30 locales (bb6a6b3)
+- Changed: always scroll to the latest answer on a new message (5e213a2)
+- Changed: 10 new suggestion prompts (geography/swimming/time-range) × 30 locales (e6e7f08)
+- Changed: detailed answers + freshen suggestions after every reply (50d5686)
+- Changed: modern Tip (portal) replacing native title= — FavoriteStar + language (0672bb2)
+- Changed: revert per-card temp chips (overlap) + show day wind range on WIND card (7c93fe6)
+- Changed: day low/high (DayHiLo) chip on every metric card (bb691c9)
+- Changed: portal the HoverTip (stat tiles) + WindRose chips too (ad19385)
+- Changed: render chart/gauge scrub chips in a body portal (no card clipping) (192ef97)
+- Changed: dual-line renewable tooltip + copilot answers geography too (352d061)
+- Changed: widen tooltip-flip clearance to 100px (covers the 128% above-offset) (c695a24)
+- Changed: per-petal hover tooltips + HoverTip auto-flip (ccca7a5)
+- Changed: auto-flip scrub tooltips below near a card top + climate fixes (fd23891)
+- Changed: show today's low/high in the hourly-forecast header (e6cea45)
+
+## 2026-06-21 (pre-versioning) — 2026-06-21
+
+- Changed: labelled role=group instead of role=img on the interactive canvas (b79fe0b)
+- Changed: map+aviation: antimeridian-safe city pills + localized QNH hours-ago axis (95da246)
+- Changed: a11y+i18n+motion: tap targets, imperial precip units, paused travel clocks (5cc423a)
+- Changed: heatmap aria-label names the active layer (not always 'temperature') (0c2a7cd)
+- Changed: a11y+i18n: chart accessible names across pro/history/dashboard + severe unit system (ae4986b)
+- Changed: review fixes — reactive reduced-motion gate + drop unused param (58986ac)
+- Changed: CountryMap depth + true crossfade (P6) (39fedc7)
+- Changed: ambient layer motion — rain veil + drifting overcast (P3-P5) (6f735f2)
+- Changed: banded broadcast rasters — temp isotherms + alpha-as-quantity precip/clouds (P0-P2) (0d65446)
+- Changed: always-legible place labels — country names zoomed out, nearby cities zoomed in (dae4f45)
+- Changed: modern temperature (+cloud) field — smooth IDW raster, bold vivid ramp (4e9acb8)
+- Changed: pills follow the active layer + bolder red temps + clearer wind motion (cdad4df)
+- Changed: switchable map layers — temperature / precipitation / clouds / wind (7a9c4ab)
+- Fixed: **stats chart:** draw the trend lines complete (drop the pathLength reveal) (2bb0a41)
+- Fixed: **data:** misleading estimations across severe / alerts / longrange / copilot (b9134db)
+- Fixed: **data:** times/days shown in the LOCATION's zone, not the viewer's (cross-zone double-shift) (f3799ba)
+- Changed: rain nowcast shows recent OBSERVED rain, not just the (empty) forecast (15fd536)
+- Changed: stats chart — draw curves fully, no clipping or label overlaps (b30a6d9)
+- Changed: animated wind compass (WindCard redesign) (22ea37c)
+- Changed: modern features — shareable URL state, sticky choices, animated style cross-fade (f6d8430)
+- Changed: apply adversarial-review fixes (mobile overlaps, perf, a11y, i18n, errors) (cdab78f)
+- Changed: World "best weather" tab excludes European cities (6928593)
+- Changed: merge radar + cities into one unified weather map with many basemap styles (89157c0)
+- Changed: prevent city-pill overlaps in every rotation phase (all countries) (28a5bd6)
+- Changed: move focal day-summary off the map into the controls row (36c3c0e)
+- Changed: rename the German /flugwetter route to English /aviation (e346db5)
+
+## v0.4.1 — 2026-06-21
+
+- Fixed: **outlook:** top-edge city labels no longer clip or hide under the header (4cc882d)
+
+## v0.4.0 — 2026-06-21
+
+- Added: **outlook:** shareable per-country/day routes /outlook/\<cc\>/\<day\> (c4781ac)
+
+## v0.3.2 — 2026-06-21
+
+- Added: **outlook:** full city labels + richer rotating city pool (c1124f6)
+
+## v0.3.1 — 2026-06-21
+
+- Added: **i18n:** polish the EN + DE view-header copy (537c549)
+
+## v0.3.0 — 2026-06-21
+
+- Added: single-source app version (server + client), v0.3.0 (c2fdd46)
+
+## 2026-06-20 (pre-versioning) — 2026-06-20
+
+- Fixed: tooltip tap opens (not toggles) + cloud-deck tooltips (31c40c1)
+- Added: touch-tap tooltips on climate tiles + gauges (3a41719)
+- Added: touch-tappable tile tooltips (HoverTip) + delta consistency (184856f)
+- Added: **flugwetter:** make the runway diagram interactive (fa56929)
+- Added: **flugwetter:** tooltip consistency pass to 1.x (e3ff31c)
+- Added: anomaly-hero touch/keyboard scrub + sparkline tooltip edge-flip (7704e26)
+- Added: **longrange:** touch + keyboard + a11y on the spine & cone scrubbers (4726c23)
+- Added: **climate:** hover/focus tooltips on degree-day, threshold & record tiles (4ff7f12)
+- Added: **flugwetter:** hover/focus tooltips on perf + wind tiles, aloft shear (ffcf63e)
+- Added: **longrange:** vs-start trend delta on the cone tooltip (c2b3468)
+- Added: **ui:** first-class delta line in tooltips + always-visible swatch (da92f2b)
+- Added: **severe:** hover/focus tooltip on the storm-motion compass (f627ed6)
+- Added: **flugwetter:** rich aloft-row card + category limiter descriptor (51e180a)
+- Added: **flugwetter:** make the QNH pressure sparkline interactive (ecfb0d0)
+- Added: **ui:** hover/focus tooltips on gauges (9f31202)
+- Added: **ui:** touch + keyboard + a11y for the scrub charts (8fc4da2)
+- Fixed: **longrange:** use skill-horizon index, not a nonexistent ConeDay.beyondSkill (4248019)
+- Fixed: **longrange:** skill-aware precip sub + cone tooltip accent/spread label (01e0fb7)
+- Added: **climate:** move the anomaly-hero tooltip to the shared card (05aa84b)
+- Added: **longrange:** personalized cone/spine/precip tooltips (b7212d9)
+- Added: **climate:** cross-referenced normals + per-year trend tooltips (e76f7bd)
+- Added: **severe:** personalized tooltips on the convective/nowcast/timeline charts (dc07214)
+- Added: **flugwetter:** personalized forecast-timeline tooltips (395070f)
+- Added: **ui:** shared personalized tooltip card for all chart primitives (7883b8a)
+- Added: **longrange:** mark the wettest day on the precip-probability axis (8ef8bd5)
+- Added: **severe:** spring-pop the active-warnings count badge (ddc0a61)
+- Added: **flugwetter:** sliding highlight on the category ladder (fbe1c83)
+- Added: **climate:** count-up the decadal trend slope (00fd15f)
+- Added: **severe:** mark the peak hour on the severity timeline (ff7c3bd)
+- Added: **flugwetter:** alert pulse on a strong gust factor (734130b)
+- Added: **longrange:** shimmer the AI narrative while it is thinking (d15681e)
+- Added: **climate:** mark the current month on the normals strip (203e967)
+- Added: **severe:** pulse the tier label on a HIGH hazard (75558cb)
+- Added: **flugwetter:** alert pulse on a high density altitude (9a664b9)
+- Added: **longrange:** live pulse on the skill-banner legend dots (c03b808)
+- Added: **severe:** stagger the convective drivers + fade the driver line (fe2f873)
+- Added: **flugwetter:** smooth winds-aloft arrow rotation (c32c031)
+- Added: **climate:** count-up the climate-record values (e65a7e6)
+- Fixed: **longrange:** localize the precip-probability date axis (5778101)
+- Added: **severe:** smooth storm-motion needle rotation on bearing change (1bbdc5f)
+- Added: **flugwetter:** cross-fade the forecast-timeline metric switch (557c109)
+- Added: **climate:** year-vs-normal bar on threshold-day tiles too (97ebd9c)
+- Added: **climate:** year-vs-normal comparison bar on degree-day tiles (4393671)
+- Added: **longrange:** draw-in the confidence cone on mount (d078d41)
+- Added: **severe:** fade-in the precip-nowcast headline on change (a420f89)
+- Added: **flugwetter:** pulsing alert ring on out-of-limit wind components (327fb51)
+- Added: **climate:** OLS trend line overlay on the decadal trend chart (d6efe94)
+- Added: **longrange:** count-up the confidence gauge (5b327c5)
+- Added: **severe:** count-up the convective + hazard gauge scores (e0c11b9)
+- Added: **flugwetter:** staggered entrance for the performance tiles (185d19d)
+- Added: **longrange:** cross-fade the AI/rule narrative on update (e30063d)
+- Added: **severe:** staggered slide-in for active warnings (54b0ab8)
+- Added: **flugwetter:** breathing glow on the flight-category badge (3a162d5)
+- Added: **climate:** animated entrance on the records tiles (f0e1bd7)
+- Added: **climate:** staggered entrance + hover lift on degree-day & threshold tiles (2a0b21a)
+- Added: **severe:** animate the SPC ladder fill + storm-motion arrow draw-in (ef14d10)
+- Added: **flugwetter:** smooth runway rotation when stepping the heading (6ac7be4)
+- Added: **flugwetter:** staggered entrance animation on the winds-aloft stack (acaa602)
+- Added: **severe:** animated staggered entrance + hover lift on hazard tiles (e5362db)
+- Added: **longrange:** interactive scrub on the 16-day spine (1f61695)
+- Added: **longrange:** interactive scrub on the ensemble confidence cone (d286205)
+- Added: **climate:** full localized month in the normals chart tooltips (ce39259)
+- Added: **climate:** localized full month names + interactive animated anomaly bars (b001b0b)
+- Changed: **pro-views:** skeleton fidelity, native digits, reduced-motion, empty guards (8201b20)
+
+## 2026-06-19 (pre-versioning) — 2026-06-19
+
+- Fixed: **longrange:** ragged ensemble members, AI-narrative truncation + races (32f5413)
+- Added: **longrange:** Langfristige Prognosen long-range view (/longrange) with AI narrative (306a669)
+- Fixed: **climate:** period-match degree/threshold days + imperial bars + honest records window (e82a131)
+- Added: **climate:** Historische Wetterdaten climatology view (/climate) (47bb037)
+- Added: **severe:** Unwetter-Zentrale severe-weather center (/severe) + nav overflow (e17e0da)
+- Added: **flugwetter:** professional aviation weather view (/flugwetter) (808b29a)
+- Added: **history:** responsive Ruckblick view with charts, trends & 30-locale i18n (82094cb)
+- Added: **web:** wire optional weather-API keys from .env (2e933b4)
+- Tests: **web:** multi-location stress tests + fix edge-case bugs they found (5d98a10)
+- Added: **history:** API + lib foundation for the 14-30 day weather history (5d44974)
+- Fixed: **sidebar:** keep the active place's Favoriten/Verlauf temp in sync with the hero (a2c9381)
+- Added: **briefs:** bounded MET Norway fallback so Travel lists still show cities under throttle (064be4b)
+- Fixed: **dashboard:** stop the active hour tile's ring from being clipped at the top (50e7a02)
+- Fixed: **dashboard:** size the 15-day list to its content (drop the empty card tail) (a176d0f)
+- Fixed: **metno:** correct fallback hour times — keep UTC Z + thread the location's real IANA zone (df97f2b)
+- Fixed: **metno:** align the fallback "current" reading to the actual current hour (840fa73)
+- Fixed: **dashboard:** show "—" for gusts when they don't exceed the mean wind (honest on the met.no fallback) (06cd935)
+- Fixed: **metno:** estimate UV index on the MET Norway fallback (was a misleading "UV 0") (7ab4978)
+- Added: **api:** stale-while-throttled fallback for /grid, /briefs, /pro (resilience for all data views) (d6dc8cc)
+- Added: **maps:** second adversarially-verified polish pass (overlays, streaks, cross-map UX) (4c1bc2c)
+- Added: **maps:** adversarially-verified polish pass across all three map views (5f3dbc5)
+- Added: **cities:** exact-location pins on the city weather map (3c76c76)
+- Added: **outlook:** rotating city pool + exact-location pins on the map (5d4427e)
+- Added: **outlook:** dominant national condition in the map header — iteration 7 (b5c97e2)
+- Added: **dashboard:** warm/cool trend arrows on the 15-day list — iteration 6 (3b48a6c)
+- Added: **cities:** thin the city-pill count on narrow viewports — iteration 5 (e18cce9)
+- Added: **ux:** multi-view polish toward 1,5 — iteration 4 (4c17f07)
+- Added: **travel:** per-category aggregate summary strip — iteration 3 (9e76772)
+- Added: **map,outlook:** viewport briefing + legend mean — iteration 2 (aa2af3c)
+- Added: **dashboard:** colored, animated weather icons in the best-cities list (0d52176)
+- Added: **map:** quantitative radar legend (values + units, was light/heavy) (1b377db)
+- Fixed: **dashboard:** cap + scroll the best-cities list on wide screens (f8b44cc)
+- Added: **dashboard:** fill the empty mid-column with 48h heat ribbon + rain bars (af76ac2)
+- Fixed: **dashboard:** proper 2/3-column layout across the tablet range (71aed30)
+- Added: **pro:** directional wind rose + VPD optimal-range threshold band (a3559c6)
+- Added: **pro:** aggregate 48h temperature heatmap + 24h precipitation bars (035062e)
+- Added: **shell:** show current temperature beside each Favoriten/Verlauf city (3323cfd)
+- Fixed: **ui:** spotlight card edge respects prefers-reduced-motion (4819091)
+- Added: **travel:** shuffle category order per load; distance chips are rings (a6aed01)
+- Added: **ui:** animated card borders — iteration 4 (outlook, maps, copilot chat) (989a407)
+- Added: **ui:** animated card borders — iteration 3 (travel, pointer spotlight) (56d9f9d)
+- Added: **ui:** animated card borders — iteration 2 (dashboard) (c33cae8)
+- Added: **ui:** modern animated card borders — iteration 1 (/pro) (3540170)
+- Added: **pro:** scrub tooltip shows value + time; sharper aviation estimate (97bc497)
+- Fixed: **pro:** complete, unbroken forecast curves via d3-shape (f73d8b4)
+- Added: **pro:** typed end-to-end contract for the Pro forecast (backend + frontend) (053ff19)
+- Fixed: **chart:** keep StatsChart curve strokes crisp on wide screens (90a252f)
+- Fixed: **responsive:** wider Copilot bubbles on phones, clamp CountryPicker dropdown (86eefaa)
+- Changed: perf+polish(travel): lighter card hover, and stop printing the temp twice (d3eff15)
+- Added: **pro:** 6h rain micro-curve on the Agriculture card (a438cfe)
+- Fixed: **overlap:** TopBar actions, Copilot subtitle, AlertsCard title yield gracefully (ba673c7)
+- Added: **pro:** add visibility + fog-spread trend curves to the Pro board (921063a)
+- Fixed: **overlap:** mobile bottom-nav labels + map control collisions (7dd4c2e)
+- Fixed: **travel:** card footer blurb no longer collides with the precip/wind stats (c3973a0)
+- Performance: **pro:** only animate the 12 card glows on hover-capable devices (677da36)
+- Fixed: **pro:** storm header collision, no-wrap stat values, intermediate lg grid (7a89af7)
+- Added: **pro:** modern dual renewable-energy curve (solar + wind, 24h) (4850221)
+- Performance: **charts:** memoize Sparkline geometry + replace the blurred glow path (e838656)
+- Added: **travel:** colourful, lightly-animated category icons + a beach-fit icon (360e13f)
+- Added: **travel:** collapsible category bar — one tidy row by default (adae0d5)
+- Fixed: **dashboard:** metric tiles never narrower than their label (ca756dd)
+- Fixed: **travel:** full city names, no badge/star overlap, cities before districts (856256c)
+- Fixed: **dashboard:** worldwide "Nearby" on the overview card + radius-free empty copy (843f322)
+- Added: **travel:** worldwide "Nearby" — real neighbouring towns for any location (2ba9641)
+- Added: **forecast:** real feels-like for the met.no fallback instead of dry-bulb (5fa3b05)
+- Fixed: **forecast:** met.no fallback showed daytime sky/icons at night (396ef99)
+- Fixed: **forecast:** met.no fallback floored gusts at 0, below the sustained wind (64f9e08)
+- Fixed: **dashboard:** show a dash, not a misleading "0 km", for missing visibility (486a997)
+- Fixed: **forecast:** met.no fallback emitted an Intl-invalid timezone, crashing every time card (e439e52)
+- Tests: **i18n:** guard distinct alert-hazard titles across all locales (9b2b2cd)
+- Changed: **es,it,pt:** professional Spanish + Italian + Portuguese polish (71 strings) (0b2bd32)
+- Changed: **uk,de,fr:** professional Ukrainian + German + French polish (76 strings) (c487b6f)
+- Tests: **i18n:** extend scale guard to the ProBoard solar/wind intensity rungs (6ad3af6)
+- Changed: **nb,pl,ru:** professional Norwegian + Polish + Russian polish (103 strings) (486e322)
+- Fixed: **error:** log root-level crashes and show a quotable error id (19ed0d1)
+- Changed: **sv,da,fi:** professional Swedish + Danish + Finnish polish (89 strings) (5c16ca1)
+- Tests: **i18n:** guard against merged scale-label rungs across all locales (7f063bd)
+- Changed: **is,nl,ro:** professional Icelandic + Dutch + Romanian polish (92 strings) (47eca6e)
+- Added: **seo:** robots.txt, sitemap.xml and canonical metadataBase (1f9377a)
+- Changed: **lv,et,ca:** professional Latvian + Estonian + Catalan polish (108 strings) (d2220fb)
+- Added: **pwa:** installed-app shortcuts + stable manifest identity (cc4632f)
+- Changed: **hr,sl,lt:** professional Croatian + Slovenian + Lithuanian polish (114 strings) (73e018d)
+- Added: **meta:** branded Open Graph + Twitter share cards (54f5830)
+- Changed: **hu,bg:** professional Hungarian + Bulgarian polish (62 strings) (84dc962)
+- Changed: **sk:** professional Slovak polish across the app (33 strings) (a0eca00)
+- Tests: **cn:** lock the class-name join helper behaviour (948c23b)
+- Docs: **i18n:** correct the REVIEWED\_LOCALES comment (no phantom beta state) (57678bf)
+- Changed: **cs:** professional Czech polish across the app (39 strings) (d06784e)
+- Tests: **alerts:** cover the severe-weather AlertsCard (all-clear / heat / loading) (ddfdd3c)
+- Tests: **travel:** cover warningScore (the Warnings-category ranking) (e962943)
+- Changed: **el:** professional Greek polish across the app (44 strings) (8f041c4)
+- Changed: fix+test(hourly): unclip the hour-detail captions + cover HourlyStrip (0602ecb)
+- Tests: **metrics:** cover Pressure / Humidity / Visibility / Wind cards (d679fcd)
+- Changed: **tr:** professional Turkish polish across the app (57 strings) (35acc3b)
+- Tests: **sparkline:** cover the chart component (smooth path, fill, dots, scrub) (4f9d10c)
+- Tests: **tenday:** cover the 15-day list incl. the always-on precip cell (27fac49)
+- Tests: **travel-data:** full dataset integrity across all 16 lists (931b5a9)
+- Changed: **fa:** professional Persian polish across the app (73 strings) (9d9310c)
+- Tests: **countup:** cover the headline count-up component (d7a7dee)
+
+## 2026-06-18 (pre-versioning) — 2026-06-18
+
+- Added: **travel:** exclude your own city from the Nearby lists (0256cf6)
+- Changed: **gauge:** expose gauges as role=meter with aria-valuenow/min/max (48f7fff)
+- Performance: **pro:** halve the aurora animation load (24 -\> 12 blurred layers) (05534f5)
+- Tests: **smooth:** cover the shared smoothPath curve helper (9054b22)
+- Changed: **ar:** professional MSA polish across the app (95 strings) (a50f0bc)
+- Added: **copilot:** 58-prompt suggestion pool (40 more complex weather questions) (155f929)
+- Fixed: **dashboard:** consistent precip column + no clipped labels across sizes (7e6e9e6)
+- Fixed: **topbar:** solid, scrollable language dropdown with a sticky header (e7a8745)
+- Added: **travel:** dense "Nearby" pool (real towns) + 50–200 km distance filters (12a0711)
+- Added: **copilot:** rotate the post-answer follow-up suggestions too (4773dbd)
+- Added: **copilot:** rotating intro suggestion chips + a much larger prompt pool (75327ac)
+- Fixed: **pro:** collapse the Marine card inland instead of a dead placeholder cell (550010d)
+- Fixed: **pro:** honest zero-baseline chart scaling + attached breathing live-dot (a7cca78)
+- Fixed: **pro:** stronger gauge track + real states instead of placeholder dashes (518bff7)
+- Added: **dashboard:** Iteration 5 — upgrade the dashboard curves to match the Pro charts (9d69192)
+- Added: **pro:** Iteration 4 — animated aurora card backgrounds (5c51d13)
+- Added: **pro:** Iteration 3 — accent corner-glow per card (940b909)
+- Added: **pro:** Iteration 2 — modern card styling (icon chips, equal heights, hover lift) (dc3fb6f)
+- Added: **pro:** Iteration 1 — Revolut-style interactive real-time charts (9e107f0)
+- Added: **pro:** smooth animated curves, sweeping gauges, count-up headlines on the Pro board (ba16f03)
+- Changed: **i18n:** split the STRINGS dictionary out of i18n.tsx; rename misleading sec.tenDay (f24d5a0)
+- Added: **travel:** live Warnings category, dynamic Hottest/Coldest, explorer favorites + temp badge (2785adc)
+- Added: **travel:** per-category region filter (continents + Arab-world) with live counts (e6209c5)
+- Fixed: **travel+i18n:** full WM host-city coverage, rating-consistent sort, 30 translation fixes (ba5c3ea)
+- Added: **travel:** add Islands (Inseln) category (6841f53)
+- Added: **travel:** Best-Weather card tabs (worldwide/Europe/nearby) + clickable rows & favorites; Hottest/Coldest/Party categories (1ec36f8)
+- Added: **travel:** localized countries, WM year filter, Middle East/Africa/Asia tabs, warning fix (819e822)
+- Added: **dashboard:** weather-aware animated sun/moon arc + responsive overview (8bbd502)
+- Added: **travel+dashboard:** Nearby + Mountains travel tabs with per-city warnings; drop AI card from overview (51eefa8)
+- Added: **dashboard:** surface outdoor-conditions advice cards on the overview (e077fb4)
+- Added: **copilot:** persist conversation, New-chat + jump-to-latest, more chat polish (b6ef46a)
+- Added: **copilot:** rate-limit countdown, dead-key handling, chat optimizations + tests (62c8583)
+- Docs: **web:** multi-provider copilot setup, .env.example, gitignore (46a897a)
+- Added: **web:** i18n (Persian copilot), UX (geo feedback, empty states), perf (6e6ec87)
+- Fixed: **web:** resilience — AQ error state, stale/TTL cache, shared forecast deadline (f09109a)
+- Fixed: **web:** a11y — severe-weather live region, severity contrast, hourly group (72a0e04)
+- Fixed: **web:** security — strict IP-literal validation + abortable warnings route (3164324)
+- Added: **web:** multi-provider copilot (Gemini/Groq/OpenRouter/Claude) with 429 failover (dca7773)
+- Maintenance: **deps:** upgrade all dependencies to latest (incl. major) (617068e)
+
+## 2026-06-16 (pre-versioning) — 2026-06-16
+
+- Fixed: **web:** sync package-lock with @playwright/test so npm ci passes (220de3f)
+- Maintenance: **web:** remaining changes (c1b1a00)
+- Docs: **web:** ANLEITUNG + README; chore: gitignore dev/e2e artifacts (ba7c185)
+- Tests: **web:** proxy/lib coverage + thresholds, Playwright scaffold, deps (705c2a2)
+- Added: **web:** UX overhaul, error boundaries, PWA + offline service worker (1ee9c29)
+- Added: **web:** favorites & search history with star toggle (65e3fa0)
+- Added: **web:** travel mode — 100+ cities/category, batched fetch, ski season (ad3427d)
+- Added: **web:** outlook maps — coastal islands, pinned cities, localized & modern pills (51ffacd)
+- Added: **web:** full 30-language i18n, pluralization & localized city names (1993601)
+- Added: **web:** server-side proxy for all external APIs + resilience + security (52f9479)
+
+## 2026-06-12 (pre-versioning) — 2026-06-12
+
+- Maintenance: **web:** bump version to 0.2.0 (b847f47)
+- Maintenance: **web:** PowerShell dev scripts + ignore runtime artifacts (086d130)
+- Added: **web:** Pro, Copilot & Travel view enhancements (32741d4)
+- Added: **web:** dashboard detail & polish (2f561b1)
+- Added: **web:** navigation & shell updates for the Staedtekarte (993bf5b)
+- Added: **web:** satellite basemap by default + radar map refinements (a905639)
+- Added: **web:** City Weather Map view (Staedtekarte) (6857280)
+- Added: **web:** add Persian locale and extend i18n coverage (6bc2806)
+- Added: **web:** data & API services for geolocation, warnings and batched forecasts (74fc418)
+
+## 2026-06-09 (pre-versioning) — 2026-06-09
+
+- Added: **web:** weather preview mode, reduced-motion a11y, instant hero (11e08ca)
+
+## 2026-06-04 (pre-versioning) — 2026-06-04
+
+- Maintenance: **web:** remove leftover i18n-extra \*.bak scratch backups (fb86423)
+- Added: consolidate SKYCAST web + mobile into one monorepo (d57ec8b)

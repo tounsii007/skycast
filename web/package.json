@@ -1,11 +1,12 @@
 {
   "name": "weathervio",
-  "version": "1.3.69",
+  "version": "1.3.70",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "changelog": "node scripts/generate-changelog.mjs",
     "db:load": "node scripts/load-geonames-db.mjs",
     "db:verify": "node scripts/verify-coverage.mjs",
     "lint": "eslint",
