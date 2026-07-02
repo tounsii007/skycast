@@ -48,8 +48,9 @@ const SEO_PAGES = [
 // upstreams during SSR, so they get Playwright's slow-test allowance (3×)
 // instead of dragging the whole matrix's timeout up.
 // (/news has no index route — the live topic feeds are slug-only and rank
-// many cities server-side, hence heavy.)
-const HEAVY_SEO_PAGES = ["/country/germany", "/airport/txl", "/news/weather"];
+// many cities server-side, hence heavy. Airport: BER, not TXL — Tegel closed
+// and its IATA code 404s by design.)
+const HEAVY_SEO_PAGES = ["/country/germany", "/airport/ber", "/news/weather"];
 
 test.describe("route boot matrix", () => {
   test.beforeEach(async ({ page }) => {
