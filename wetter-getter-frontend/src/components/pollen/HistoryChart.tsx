@@ -26,7 +26,7 @@ export function HistoryChart({ values, labels, locale }: { values: number[]; lab
       {[0, 3, 6, 9, 12].map((g) => (
         <g key={g}>
           <line x1={PAD_X} y1={y(g)} x2={W - PAD_X} y2={y(g)} stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-          <text x={PAD_X - 8} y={y(g) + 3} textAnchor="end" fontSize="9" className="fill-ink-muted">{g}</text>
+          <text x={PAD_X - 8} y={y(g) + 3} textAnchor="end" fontSize="10" className="fill-ink-muted">{g}</text>
         </g>
       ))}
       <polygon points={area} fill="url(#pollen-area)" />

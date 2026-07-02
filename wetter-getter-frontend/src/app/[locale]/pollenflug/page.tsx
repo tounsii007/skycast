@@ -275,10 +275,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <Card className="card-pad lg:col-span-2" hover={false}>
             <CardTitle className="mb-2">{p.history7}</CardTitle>
             <HistoryChart values={history} labels={histLabels} locale={locale} />
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
               {legend.map((l) => (
                 <span key={l.c} className="flex items-center gap-1.5 text-[11px] text-ink-muted">
-                  <span className="h-2 w-2 rounded-full" style={{ background: l.c }} />
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: l.c }} />
                   {l.t}
                 </span>
               ))}
