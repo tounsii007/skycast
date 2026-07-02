@@ -177,6 +177,7 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
     current: ["us_aqi", "pm2_5", "pm10", "ozone", "nitrogen_dioxide", "sulphur_dioxide", "carbon_monoxide", "dust"].join(","),
     hourly: ["us_aqi", "alder_pollen", "birch_pollen", "grass_pollen", "mugwort_pollen", "olive_pollen", "ragweed_pollen"].join(","),
     forecast_days: "1",
+    past_days: "7",
   });
   const d = await fetchJson(`${OM_AIR}?${params}`, 1800);
   const c = d.current ?? {};
@@ -184,7 +185,15 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
   const aqi = c.us_aqi ?? 0;
   const cat = aqi <= 50 ? "Good" : aqi <= 100 ? "Moderate" : aqi <= 150 ? "Unhealthy for sensitive" : "Unhealthy";
   const norm = (v: number) => Math.min(5, +(v ?? 0).toFixed(1));
-  const firstNum = (arr: number[]) => (arr ?? []).find((x) => x != null) ?? 0;
+  // With past_days=7 the hourly arrays hold 8 days; "today" starts at index 168.
+  const TODAY = 7 * 24;
+  const firstNum = (arr: number[]) => (arr ?? []).slice(TODAY).find((x) => x != null) ?? 0;
+  const pollenArrs = [h.grass_pollen, h.birch_pollen, h.mugwort_pollen, h.ragweed_pollen, h.alder_pollen, h.olive_pollen];
+  const maxAt = (i: number) => norm(Math.max(0, ...pollenArrs.map((a) => (a?.[i] ?? 0))) / 4);
+  const pollenHours = Array.from({ length: 24 }, (_, i) => maxAt(TODAY + i));
+  const pollenHistory = Array.from({ length: 7 }, (_, d) =>
+    Math.max(...Array.from({ length: 24 }, (_, i) => maxAt((d + 1) * 24 + i)))
+  );
   return {
     aqi,
     category: cat,
@@ -203,7 +212,9 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
       alder: norm(firstNum(h.alder_pollen) / 4),
       olive: norm(firstNum(h.olive_pollen) / 4),
     },
-    aqiForecast: (h.us_aqi ?? []).slice(0, 24),
+    pollenHours,
+    pollenHistory,
+    aqiForecast: (h.us_aqi ?? []).slice(TODAY, TODAY + 24),
   };
 }
 

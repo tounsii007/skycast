@@ -92,6 +92,8 @@ export interface AirQuality {
   co: number;
   dust: number;
   pollen: Record<string, number>;
+  pollenHours: number[];
+  pollenHistory: number[];
   aqiForecast: number[];
 }
 

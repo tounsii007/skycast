@@ -121,6 +121,8 @@ export function mockAir(lat: number, lon: number): AirQuality {
       alder: +(rnd() * 4).toFixed(1),
       olive: +(rnd() * 3).toFixed(1),
     },
+    pollenHours: Array.from({ length: 24 }, (_, i) => +(Math.max(0, 2.2 + 1.8 * Math.sin((i - 8) / 3.2) + (rnd() - 0.5))).toFixed(1)),
+    pollenHistory: Array.from({ length: 7 }, (_, d) => +(Math.max(0.3, 2.5 + 1.5 * Math.sin(d / 1.7) + (rnd() - 0.5))).toFixed(1)),
     aqiForecast: Array.from({ length: 24 }, (_, i) => 20 + Math.floor(seeded(i + lat)() * 70)),
   };
 }

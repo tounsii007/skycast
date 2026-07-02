@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Moon, Sun, Info, ArrowRight } from "lucide-react";
 import { sectionMetadata } from "@/lib/seo";
 import { resolvePage } from "@/lib/page-utils";
 import { getAir } from "@/lib/api";
@@ -7,6 +8,7 @@ import { isLocale } from "@/i18n/config";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Ring } from "@/components/ui/Ring";
 import { ShareButton } from "@/components/ui/ShareButton";
+import { SeasonRing } from "@/components/pollen/SeasonRing";
 
 export const revalidate = 3600;
 
@@ -28,6 +30,14 @@ function bandLabel(v: number, dict: Dict) {
 const SEG_COLORS = ["#22c55e", "#84cc16", "#facc15", "#f97316", "#ef4444"];
 function segFill(v: number) {
   return Math.min(5, Math.max(1, Math.ceil(v)));
+}
+
+// Contiguous low/high window in the 24h pollen curve (circular, wraps midnight).
+function hourWindow(hrs: number[], center: number, ok: (v: number) => boolean) {
+  let start = center, end = center, len = 1;
+  while (len < 24 && ok(hrs[(start + 23) % 24])) { start = (start + 23) % 24; len++; }
+  while (len < 24 && ok(hrs[(end + 1) % 24])) { end = (end + 1) % 24; len++; }
+  return { start, end: (end + 1) % 24 };
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
@@ -55,6 +65,17 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const badge = maxVal < 2.5 ? p.badgeLow : maxVal < 3.5 ? p.badgeModerate : p.badgeHigh;
 
   const updated = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+
+  // Best/worst daytime windows from today's hourly curve; typical biology
+  // defaults (rural morning peak, calm evening) when the curve is flat.
+  const hrs = air.pollenHours.length === 24 ? air.pollenHours : Array(24).fill(0);
+  const maxH = Math.max(...hrs), minH = Math.min(...hrs), span = maxH - minH;
+  const flat = span < 0.3;
+  const worstW = flat ? { start: 5, end: 10 } : hourWindow(hrs, hrs.indexOf(maxH), (v) => v >= maxH - span * 0.25);
+  const bestW = flat ? { start: 18, end: 6 } : hourWindow(hrs, hrs.indexOf(minH), (v) => v <= minH + span * 0.25);
+  const fmtH = (h: number) => `${String(h).padStart(2, "0")}:00`;
+
+  const fmtMonth = (m: number) => new Date(Date.UTC(2026, m, 15)).toLocaleDateString(locale, { month: "short" }).replace(/\.$/, "");
 
   // 5-day pollen outlook (deterministic seasonal drift from the current peak).
   const outlook = Array.from({ length: 5 }, (_, i) => {
@@ -88,87 +109,137 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[400px_1fr]">
-        {/* Current pollen index — big gauge + advice + badge */}
-        <Card className="card-pad" hover={false}>
-          <CardTitle>{p.currentIndex}</CardTitle>
-          <div className="mt-3 flex flex-col items-center gap-5 sm:flex-row sm:items-center">
-            <Ring value={overall} max={12} color={overallBand.c} size={168} stroke={14}>
-              <div className="text-center">
-                <div className="text-4xl font-bold tabular-nums text-ink">{overall.toLocaleString(locale)}</div>
-                <div className="mt-0.5 text-xs text-ink-muted">{p.ofTwelve}</div>
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+        {/* ── Main column ─────────────────────────────────────────────────── */}
+        <div className="grid min-w-0 grid-cols-1 content-start gap-4 lg:grid-cols-[minmax(0,400px)_1fr]">
+          {/* Current pollen index — big gauge + advice + badge */}
+          <Card className="card-pad" hover={false}>
+            <CardTitle>{p.currentIndex}</CardTitle>
+            <div className="mt-3 flex flex-col items-center gap-5 sm:flex-row sm:items-center">
+              <Ring value={overall} max={12} color={overallBand.c} size={168} stroke={14}>
+                <div className="text-center">
+                  <div className="text-4xl font-bold tabular-nums text-ink">{overall.toLocaleString(locale)}</div>
+                  <div className="mt-0.5 text-xs text-ink-muted">{p.ofTwelve}</div>
+                </div>
+              </Ring>
+              <div className="min-w-0 flex-1 text-center sm:text-left">
+                <div className="text-2xl font-bold" style={{ color: overallBand.c }}>{overallBand.t}</div>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{advice}</p>
+                <span
+                  className="mt-3 inline-block rounded-lg border px-3 py-1.5 text-xs font-semibold"
+                  style={{ color: overallBand.c, borderColor: `${overallBand.c}55`, background: `${overallBand.c}14` }}
+                >
+                  {badge}
+                </span>
               </div>
-            </Ring>
-            <div className="min-w-0 flex-1 text-center sm:text-left">
-              <div className="text-2xl font-bold" style={{ color: overallBand.c }}>{overallBand.t}</div>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{advice}</p>
-              <span
-                className="mt-3 inline-block rounded-lg border px-3 py-1.5 text-xs font-semibold"
-                style={{ color: overallBand.c, borderColor: `${overallBand.c}55`, background: `${overallBand.c}14` }}
-              >
-                {badge}
-              </span>
             </div>
-          </div>
-        </Card>
+          </Card>
 
-        {/* Main allergens — tiles with 5-step severity bars */}
-        <Card className="card-pad" hover={false}>
-          <CardTitle className="mb-3">{dict.cards.mainAllergens}</CardTitle>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-            {allergens.map((a) => {
-              const b = bandLabel(a.value, dict);
-              const filled = segFill(a.value);
-              return (
-                <div key={a.key} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-lg">{a.icon}</span>
-                    <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-ink">{a.label}</div>
-                      <div className="text-xs font-semibold" style={{ color: b.c }}>{b.t}</div>
+          {/* Main allergens — tiles with 5-step severity bars */}
+          <Card className="card-pad" hover={false}>
+            <CardTitle className="mb-3">{dict.cards.mainAllergens}</CardTitle>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {allergens.map((a) => {
+                const b = bandLabel(a.value, dict);
+                const filled = segFill(a.value);
+                return (
+                  <div key={a.key} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-lg">{a.icon}</span>
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-semibold text-ink">{a.label}</div>
+                        <div className="text-xs font-semibold" style={{ color: b.c }}>{b.t}</div>
+                      </div>
+                    </div>
+                    <div className="mt-2.5 flex gap-1">
+                      {Array.from({ length: 5 }, (_, i) => (
+                        <span
+                          key={i}
+                          className="h-1.5 flex-1 rounded-full"
+                          style={{ background: i < filled ? SEG_COLORS[i] : "rgba(255,255,255,0.07)" }}
+                        />
+                      ))}
                     </div>
                   </div>
-                  <div className="mt-2.5 flex gap-1">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <span
-                        key={i}
-                        className="h-1.5 flex-1 rounded-full"
-                        style={{ background: i < filled ? SEG_COLORS[i] : "rgba(255,255,255,0.07)" }}
-                      />
-                    ))}
+                );
+              })}
+            </div>
+          </Card>
+
+          <Card className="card-pad lg:col-span-2" hover={false}>
+            <CardTitle className="mb-3">{p.forecast5}</CardTitle>
+            <div className="flex justify-between gap-2">
+              {outlook.map((o) => (
+                <div key={o.i} className="flex min-w-[80px] flex-1 flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-3">
+                  <span className="text-[11px] font-medium text-ink-muted">{o.label}</span>
+                  <div className="grid h-11 w-11 place-items-center rounded-full" style={{ background: `${o.band.c}22` }}>
+                    <span className="text-base font-bold" style={{ color: o.band.c }}>{Math.round(o.v / 5 * 12)}</span>
                   </div>
+                  <span className="text-[11px] font-semibold" style={{ color: o.band.c }}>{o.band.t}</span>
                 </div>
-              );
-            })}
-          </div>
-        </Card>
+              ))}
+            </div>
+          </Card>
 
-        <Card className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle className="mb-3">{p.forecast5}</CardTitle>
-          <div className="flex justify-between gap-2">
-            {outlook.map((o) => (
-              <div key={o.i} className="flex min-w-[80px] flex-1 flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-3">
-                <span className="text-[11px] font-medium text-ink-muted">{o.label}</span>
-                <div className="grid h-11 w-11 place-items-center rounded-full" style={{ background: `${o.band.c}22` }}>
-                  <span className="text-base font-bold" style={{ color: o.band.c }}>{Math.round(o.v / 5 * 12)}</span>
-                </div>
-                <span className="text-[11px] font-semibold" style={{ color: o.band.c }}>{o.band.t}</span>
+          <Card id="pollen-tipps" className="card-pad lg:col-span-2" hover={false}>
+            <CardTitle className="mb-3">{p.tipsTitle}</CardTitle>
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {tips.map((t, i) => (
+                <li key={i} className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-sm text-ink-muted">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-good/20 text-[11px] font-bold text-good">{i + 1}</span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </div>
+
+        {/* ── Sidebar ─────────────────────────────────────────────────────── */}
+        <div className="grid min-w-0 content-start gap-4">
+          {/* Pollen season calendar */}
+          <Card className="card-pad" hover={false}>
+            <CardTitle className="mb-2">{p.calendar}</CardTitle>
+            <SeasonRing locale={locale} centerTop={p.mainSeason} centerBottom={`${fmtMonth(2)} – ${fmtMonth(6)}`} />
+            <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-sun/15 bg-sun/[0.06] p-3">
+              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sun/15 text-sun">
+                <Info className="h-3.5 w-3.5" />
+              </span>
+              <div className="text-xs leading-relaxed text-ink-muted">
+                {p.seasonNote}
+                <a href="#pollen-tipps" className="mt-1 flex items-center gap-1 font-medium text-cyan hover:underline">
+                  {dict.common.learnMore} <ArrowRight className="h-3 w-3" />
+                </a>
               </div>
-            ))}
-          </div>
-        </Card>
+            </div>
+          </Card>
 
-        <Card className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle className="mb-3">{p.tipsTitle}</CardTitle>
-          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {tips.map((t, i) => (
-              <li key={i} className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-sm text-ink-muted">
-                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-good/20 text-[11px] font-bold text-good">{i + 1}</span>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </Card>
+          {/* Best & worst times of day */}
+          <Card className="card-pad" hover={false}>
+            <CardTitle className="mb-3">{p.bestWorst}</CardTitle>
+            <div className="grid gap-2.5">
+              <div className="flex items-center gap-3 rounded-xl border border-good/20 bg-good/[0.07] p-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-good/15 text-good">
+                  <Moon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-good">{p.bestTime}</div>
+                  <div className="text-base font-bold tabular-nums text-ink">{fmtH(bestW.start)} – {fmtH(bestW.end)}</div>
+                  <div className="text-xs text-ink-muted">{p.lowLoad}</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 rounded-xl border border-warm/25 bg-warm/[0.08] p-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-warm/15 text-warm">
+                  <Sun className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-warm">{p.worstTime}</div>
+                  <div className="text-base font-bold tabular-nums text-ink">{fmtH(worstW.start)} – {fmtH(worstW.end)}</div>
+                  <div className="text-xs text-ink-muted">{p.highLoad}</div>
+                </div>
+              </div>
+            </div>
+          </Card>
+        </div>
       </div>
     </div>
   );
