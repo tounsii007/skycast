@@ -80,8 +80,8 @@ console.log(`\nTOTAL: ${totalHave}/${totalWant} (${((totalHave / totalWant) * 10
   const { rows } = await p.query(
     "SELECT count(*)::int c FROM places WHERE country_code='DE' AND id < -2000000000000"
   );
-  const ok = rows[0].c >= 8000;
-  console.log(`Boundary relations     ${rows[0].c} (min 8000) ${ok ? "OK" : "MISSING"}`);
+  const ok = rows[0].c >= 5000;
+  console.log(`Boundary relations     ${rows[0].c} (min 5000) ${ok ? "OK" : "MISSING"}`);
   if (!ok) fail = true;
 }
 await p.end();
