@@ -540,6 +540,8 @@ export const FULL_INDEX_COUNTRIES = new Set<string>([
   "GH", "CI", "SN", "BJ", "TG",
   // West Africa II — full settlement depth (2026-07 world expansion).
   "ML", "BF", "NE", "GN", "GW", "GM", "SL", "LR", "MR", "CV",
+  // Central Africa I — full settlement depth (2026-07 world expansion).
+  "CD", "CM", "TD",
   // Remaining missing countries (micro / island / territory states).
   "AD", "AI", "AS", "AW", "AX", "BL", "BM", "BQ", "BV", "CC", "CK", "CX", "DM", "FK",
   "FM", "FO", "GD", "GG", "GI", "GL", "GS", "HM", "IM", "IO", "JE", "KN", "KY", "LC",
