@@ -53,5 +53,19 @@ for (const [city, lat, lon, r, orte] of SAMPLES) {
   if (missing.length) fail = true;
 }
 console.log(`\nTOTAL: ${totalHave}/${totalWant} (${((totalHave / totalWant) * 100).toFixed(1)}%)`);
+
+// Administrative-unit coverage (Gemeindeverbände): pattern-count minimums.
+// Germany has ~90 Samtgemeinden (NI), ~130 Verbandsgemeinden (RLP/ST), 200+ Ämter
+// (SH/MV/BB) — assert a floor for each so a broken import can't pass silently.
+const PATTERNS = [["Samtgemeinde %", 60], ["Verbandsgemeinde %", 90], ["Amt %", 150]];
+for (const [like, min] of PATTERNS) {
+  const { rows } = await p.query(
+    "SELECT count(DISTINCT name)::int c FROM places WHERE country_code='DE' AND name LIKE $1",
+    [like]
+  );
+  const ok = rows[0].c >= min;
+  console.log(`${like.padEnd(22)} ${rows[0].c} (min ${min}) ${ok ? "OK" : "MISSING"}`);
+  if (!ok) fail = true;
+}
 await p.end();
 process.exit(fail ? 1 : 0);

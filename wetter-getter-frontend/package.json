@@ -14,7 +14,9 @@
     "districts:de": "node scripts/import-osm-country.mjs DE 47.2 5.8 55.1 15.1 0.8",
     "districts:at": "node scripts/import-osm-country.mjs AT 46.37 9.53 49.02 17.16 0.8",
     "districts:ch": "node scripts/import-osm-country.mjs CH 45.82 5.96 47.81 10.49 0.8",
-    "districts:de-admin": "node scripts/import-osm-admin.mjs DE 47.2 5.8 55.1 15.1 1.6"
+    "districts:de-admin": "node scripts/import-osm-admin.mjs DE 47.2 5.8 55.1 15.1 1.6",
+    "districts:de-gemeinden": "node scripts/import-osm-admin.mjs DE 47.2 5.8 55.1 15.1 1.6 \"7|8\" PPL",
+    "districts:de-quartiere": "node scripts/import-osm-admin.mjs DE 47.2 5.8 55.1 15.1 1.6 11 PPLX"
   },
   "dependencies": {
     "clsx": "2.1.1",
