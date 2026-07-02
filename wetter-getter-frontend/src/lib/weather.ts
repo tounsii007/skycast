@@ -153,6 +153,21 @@ const CONDITIONS: Record<Locale, Record<string, string>> = {
     showers: "Μπόρες",
     storm: "Καταιγίδα",
   },
+  sv: {
+    clear: "Soligt",
+    mostlyClear: "Mestadels klart",
+    partly: "Delvis molnigt",
+    cloudy: "Molnigt",
+    fog: "Dimma",
+    drizzle: "Duggregn",
+    rain: "Regn",
+    lightRain: "Lätt regn",
+    heavyRain: "Kraftigt regn",
+    snow: "Snöfall",
+    lightSnow: "Lätt snö",
+    showers: "Regnskurar",
+    storm: "Åska",
+  },
   get "en-us"() { return this.en; },
 };
 
@@ -187,6 +202,7 @@ const COMPASS: Record<Locale, string[]> = {
   tr: ["K", "KD", "D", "GD", "G", "GB", "B", "KB"],
   ru: ["С", "СВ", "В", "ЮВ", "Ю", "ЮЗ", "З", "СЗ"],
   el: ["Β", "ΒΑ", "Α", "ΝΑ", "Ν", "ΝΔ", "Δ", "ΒΔ"],
+  sv: ["N", "NO", "O", "SO", "S", "SV", "V", "NV"],
   get "en-us"() { return this.en; },
 };
 export function windDirLabel(deg: number, locale: Locale): string {

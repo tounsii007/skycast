@@ -96,6 +96,8 @@ export function buildCityMetadata(
     ? `Погода в ${city.name} сегодня – прогноз на 14 дней | ${brand}`
     : locale === "el"
     ? `Καιρός ${city.name} σήμερα – πρόγνωση 14 ημερών | ${brand}`
+    : locale === "sv"
+    ? `Väder ${city.name} idag – 14-dygnsprognos | ${brand}`
     : `Wetter ${city.name} heute – 16 Tage Wettervorhersage | ${brand}`;
   const description = locale === "en" || locale === "en-us"
     ? `Current weather in ${city.name} with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on ${brand}.`
@@ -113,6 +115,8 @@ export function buildCityMetadata(
     ? `Текущая погода в ${city.name}: температура, радар осадков, качество воздуха, УФ-индекс, ветер и прогноз на 14 дней. Точные данные на ${brand}.`
     : locale === "el"
     ? `Ο καιρός τώρα στην πόλη ${city.name}: θερμοκρασία, ραντάρ βροχής, ποιότητα αέρα, δείκτης UV, άνεμος και πρόγνωση 14 ημερών. Ακριβή δεδομένα στο ${brand}.`
+    : locale === "sv"
+    ? `Aktuellt väder i ${city.name}: temperatur, regnradar, luftkvalitet, UV-index, vind och 14-dygnsprognos. Exakta väderdata på ${brand}.`
     : `Aktuelles Wetter in ${city.name} mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 16-Tage-Prognose. Präzise Wetterdaten auf ${brand}.`;
 
   // hreflang alternates (incl. x-default): same city path with each locale's weather-word.
