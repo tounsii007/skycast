@@ -5,6 +5,7 @@ import { LazyMotion } from "framer-motion";
 import { LocaleProvider } from "@/lib/i18n";
 import { LocationProvider } from "@/lib/location-context";
 import { ForecastProvider } from "@/lib/forecast-context";
+import { ThemeProvider } from "@/lib/theme-context";
 
 // LazyMotion: the animation feature bundle (domMax — incl. layout + drag, used by
 // Sidebar/AppShell/WeatherMap) is loaded DYNAMICALLY, so it leaves the critical
@@ -17,11 +18,13 @@ const loadMotionFeatures = () => import("framer-motion").then((mod) => mod.domMa
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <LazyMotion features={loadMotionFeatures} strict>
-      <LocaleProvider>
-        <LocationProvider>
-          <ForecastProvider>{children}</ForecastProvider>
-        </LocationProvider>
-      </LocaleProvider>
+      <ThemeProvider>
+        <LocaleProvider>
+          <LocationProvider>
+            <ForecastProvider>{children}</ForecastProvider>
+          </LocationProvider>
+        </LocaleProvider>
+      </ThemeProvider>
     </LazyMotion>
   );
 }

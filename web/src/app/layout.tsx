@@ -14,6 +14,7 @@ import { InstallPrompt } from "@/components/shell/InstallPrompt";
 import { SITE_URL } from "@/lib/site";
 import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { APP_VERSION } from "@/lib/version";
+import { THEME_NO_FLASH_SCRIPT } from "@/lib/theme";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
@@ -100,6 +101,12 @@ export default function RootLayout({
     // warning. It only suppresses each element's own attributes, not app markup.
     <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body suppressHydrationWarning>
+        {/* Theme no-flash: stamps html[data-theme] from the stored preference
+            (dark | light | system) synchronously, before anything paints, so a
+            light-theme visitor never sees a dark flash (and vice versa). The
+            script string lives in lib/theme.ts next to the provider that owns
+            the same rules (ADR-0005). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_NO_FLASH_SCRIPT }} />
         {/* Google Consent Mode v2 defaults — MUST run before the AdSense loader so ad
             cookies are denied until the visitor consents (carried over from any prior
             choice in localStorage). The cookie banner calls consent 'update' on choice. */}
