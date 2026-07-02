@@ -287,13 +287,13 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <Card className="card-pad" hover={false}>
             <CardTitle className="mb-2">{p.calendar}</CardTitle>
             <SeasonRing locale={locale} centerTop={p.mainSeason} centerBottom={`${fmtMonthLong(2)} – ${fmtMonthLong(6)}`} />
-            <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-sun/15 bg-sun/[0.06] p-3">
-              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sun/15 text-sun">
-                <Info className="h-3.5 w-3.5" />
+            <div className="mt-3 flex items-start gap-3 rounded-xl border border-sun/15 bg-sun/[0.06] p-3.5">
+              <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-sun/30 bg-sun/15 text-sun">
+                <Info className="h-4 w-4" />
               </span>
               <div className="text-xs leading-relaxed text-ink-muted">
                 {p.seasonNote}
-                <a href="#pollen-tipps" className="mt-1 flex items-center gap-1 font-medium text-cyan hover:underline">
+                <a href="#pollen-tipps" className="mt-1.5 flex items-center gap-1 font-semibold text-cyan hover:underline">
                   {dict.common.learnMore} <ArrowRight className="h-3 w-3" />
                 </a>
               </div>
