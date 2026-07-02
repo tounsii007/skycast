@@ -1,6 +1,6 @@
 import { SITE_URL } from "@/lib/site";
 import { CHUNK, nonCityChunkCount } from "@/lib/seo/sitemap-source";
-import { cityChunkCount } from "@/lib/db/seo";
+import { cityChunkCountSafe } from "@/lib/db/seo";
 
 /**
  * Sitemap INDEX served at /sitemap-index.xml — the URL robots.txt advertises and
@@ -17,8 +17,9 @@ import { cityChunkCount } from "@/lib/db/seo";
 export const dynamic = "force-static";
 
 export async function GET(): Promise<Response> {
-  // 1 static chunk + the non-city SEO chunks + the DB-backed city chunks.
-  const total = 1 + nonCityChunkCount() + (await cityChunkCount(CHUNK));
+  // 1 static chunk + the non-city SEO chunks + the DB-backed city chunks
+  // (0 when the place store is unreachable — same degradation as sitemap.ts).
+  const total = 1 + nonCityChunkCount() + (await cityChunkCountSafe(CHUNK));
   // Daily-stable lastmod (start of today UTC) — matches the per-chunk lastmod.
   const now = new Date();
   const lastmod = new Date(

@@ -19,4 +19,4 @@ export function Flag({ code, className = "" }: { code: string; className?: strin
 }
 
 // Locale → flag country code (language flag).
-export const LOCALE_FLAG: Record<string, string> = { de: "de", en: "gb", fr: "fr", es: "es" };
+export const LOCALE_FLAG: Record<string, string> = { de: "de", en: "gb", fr: "fr", es: "es", it: "it" };

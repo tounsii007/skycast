@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { pathHreflang } from "@/lib/seo/i18n-seo";
 import { CHUNK, STATIC, nonCityPaths, localizableSet, nonCityChunkCount } from "@/lib/seo/sitemap-source";
-import { cityChunkCount, cityChunkBoundaries, indexableCityPathsAfter } from "@/lib/db/seo";
+import { cityChunkCountSafe, cityChunkBoundaries, indexableCityPathsAfter } from "@/lib/db/seo";
 
 /**
  * Split sitemap (App Router `generateSitemaps`). Google caps a sitemap at 50 000
@@ -24,7 +24,9 @@ import { cityChunkCount, cityChunkBoundaries, indexableCityPathsAfter } from "@/
 // bulk, streamed from Postgres via keyset pagination (no giant in-memory list).
 export async function generateSitemaps(): Promise<{ id: number }[]> {
   const nonCity = nonCityChunkCount();
-  const city = await cityChunkCount(CHUNK);
+  // Safe variant: without a reachable place store (build machines, CI) the
+  // city bulk is omitted rather than failing the whole sitemap collection.
+  const city = await cityChunkCountSafe(CHUNK);
   return Array.from({ length: 1 + nonCity + city }, (_, id) => ({ id }));
 }
 

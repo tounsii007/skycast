@@ -86,6 +86,8 @@ export function buildCityMetadata(
     ? `Météo ${city.name} aujourd’hui – prévisions 16 jours | ${brand}`
     : locale === "es"
     ? `El tiempo en ${city.name} hoy – pronóstico de 14 días | ${brand}`
+    : locale === "it"
+    ? `Meteo ${city.name} oggi – previsioni a 14 giorni | ${brand}`
     : `Wetter ${city.name} heute – 16 Tage Wettervorhersage | ${brand}`;
   const description = locale === "en"
     ? `Current weather in ${city.name} with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on ${brand}.`
@@ -93,6 +95,8 @@ export function buildCityMetadata(
     ? `Météo actuelle à ${city.name} : température, radar de pluie, qualité de l’air, indice UV, vent et prévisions 16 jours. Données précises sur ${brand}.`
     : locale === "es"
     ? `El tiempo actual en ${city.name}: temperatura, radar de lluvia, calidad del aire, índice UV, viento y pronóstico de 14 días. Datos precisos en ${brand}.`
+    : locale === "it"
+    ? `Il meteo attuale a ${city.name}: temperatura, radar pioggia, qualità dell'aria, indice UV, vento e previsioni a 14 giorni. Dati precisi su ${brand}.`
     : `Aktuelles Wetter in ${city.name} mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 16-Tage-Prognose. Präzise Wetterdaten auf ${brand}.`;
 
   // hreflang alternates (incl. x-default): same city path with each locale's weather-word.

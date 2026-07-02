@@ -178,6 +178,23 @@ export async function cityChunkCount(chunkSize: number): Promise<number> {
   return Math.ceil((await indexableCityPathCount()) / chunkSize);
 }
 
+/** cityChunkCount, degrading to 0 when the place store is unreachable (ADR-0003:
+ *  the app must boot — and BUILD — without Postgres; the SEO surface shrinks to
+ *  the static + non-city chunks instead of failing the whole sitemap family).
+ *  Used by the sitemap chunk enumerator AND the /sitemap-index.xml route so the
+ *  two can't disagree when the DB is down. */
+export async function cityChunkCountSafe(chunkSize: number): Promise<number> {
+  try {
+    return await cityChunkCount(chunkSize);
+  } catch (e) {
+    console.warn(
+      "[sitemap] place store unavailable — city chunks omitted:",
+      e instanceof Error ? e.message : e,
+    );
+    return 0;
+  }
+}
+
 /** Keyset START cursors for sitemap city chunks of size `chunkSize`. Returns the
  *  cursor BEFORE each chunk k≥1 (chunk 0 starts at null), i.e. the last indexable row
  *  of the previous chunk. One window pass over the `places_indexable` partial index
