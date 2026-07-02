@@ -1,0 +1,157 @@
+// WCAG 2.1 contrast guard for the LIGHT theme (ADR-0005) — the light-palette
+// counterpart of contrast.test.ts. Same method: composite the translucent
+// panel over a backdrop, then check each foreground token's ratio. Tokens are
+// read from the html[data-theme="light"] override block in globals.css so the
+// test tracks the real palette, not a copy.
+//
+// Light-theme model: panels are translucent WHITE (0.72 / 0.88) over either the
+// light app background (#eef3fb) or the same worst-case heatmap yellow
+// (#ffd24c) as dark. Ink tokens are near-black, so the load-bearing question
+// flips: it's the COLORED small-text tokens (brand/status) that sit closest to
+// the AA line — they were explicitly darkened until they clear 4.5:1 bare on
+// every surface, including bare over the heatmap (stronger than the dark theme,
+// which needs the .on-glass scrim there).
+
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+const CSS = readFileSync(
+  fileURLToPath(new URL("../app/globals.css", import.meta.url)),
+  "utf8",
+);
+
+// Scope all token reads to the light override block: from the
+// html[data-theme="light"] selector to its closing brace (flat var list —
+// no nested braces).
+const LIGHT_BLOCK = (() => {
+  const m = CSS.match(/html\[data-theme="light"\]\s*\{([^}]*)\}/);
+  if (!m) throw new Error('html[data-theme="light"] block not found in globals.css');
+  return m[1];
+})();
+
+type RGB = [number, number, number];
+
+function hexToRgb(hex: string): RGB {
+  const h = hex.replace("#", "");
+  return [
+    parseInt(h.slice(0, 2), 16),
+    parseInt(h.slice(2, 4), 16),
+    parseInt(h.slice(4, 6), 16),
+  ];
+}
+
+function readHexToken(name: string): RGB {
+  const m = LIGHT_BLOCK.match(new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{6})`));
+  if (!m) throw new Error(`light token --color-${name} (hex) not found`);
+  return hexToRgb(m[1]);
+}
+
+function readRgbaToken(name: string): { rgb: RGB; alpha: number } {
+  const m = LIGHT_BLOCK.match(
+    new RegExp(`--color-${name}:\\s*rgba\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*([0-9.]+)\\s*\\)`),
+  );
+  if (!m) throw new Error(`light token --color-${name} (rgba) not found`);
+  return { rgb: [Number(m[1]), Number(m[2]), Number(m[3])], alpha: Number(m[4]) };
+}
+
+function over(src: RGB, alpha: number, dst: RGB): RGB {
+  return [
+    Math.round(src[0] * alpha + dst[0] * (1 - alpha)),
+    Math.round(src[1] * alpha + dst[1] * (1 - alpha)),
+    Math.round(src[2] * alpha + dst[2] * (1 - alpha)),
+  ];
+}
+
+function linearize(c8: number): number {
+  const c = c8 / 255;
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+
+function relativeLuminance([r, g, b]: RGB): number {
+  return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
+}
+
+function contrastRatio(a: RGB, b: RGB): number {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  const [hi, lo] = la >= lb ? [la, lb] : [lb, la];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+const AA_NORMAL = 4.5;
+
+const bg = readHexToken("bg");
+const panel = readRgbaToken("panel");
+const panelStrong = readRgbaToken("panel-strong");
+// Worst-case bright backdrop — the heatmap yellow is theme-independent (the
+// map ramp doesn't change with the UI theme), so it comes from the DARK block
+// (the first --color-mod in the file), same value contrast.test.ts uses.
+const HEATMAP_WORST: RGB = (() => {
+  const m = CSS.match(/--color-mod:\s*(#[0-9a-fA-F]{6})/);
+  if (!m) throw new Error("dark --color-mod (heatmap worst case) not found");
+  return hexToRgb(m[1]);
+})();
+
+const surfaces = [
+  { name: "glass (0.72) over light bg", rgb: over(panel.rgb, panel.alpha, bg) },
+  { name: "glass-strong (0.88) over light bg", rgb: over(panelStrong.rgb, panelStrong.alpha, bg) },
+  { name: "glass (0.72) over heatmap #ffd24c", rgb: over(panel.rgb, panel.alpha, HEATMAP_WORST) },
+  { name: "glass-strong (0.88) over heatmap #ffd24c", rgb: over(panelStrong.rgb, panelStrong.alpha, HEATMAP_WORST) },
+] as const;
+
+describe("light theme token contrast (WCAG 2.1 AA)", () => {
+  it("panel opacities are the documented light-glass values", () => {
+    expect(panel.alpha).toBeCloseTo(0.72, 5);
+    expect(panelStrong.alpha).toBeCloseTo(0.88, 5);
+  });
+
+  // Every ink tier must clear AA bare on every light surface — near-black ink
+  // on bright panels has huge margin; this pins it against future lightening.
+  for (const tier of ["ink", "ink-soft", "ink-dim"] as const) {
+    const rgb = readHexToken(tier);
+    for (const s of surfaces) {
+      it(`${tier} bare on ${s.name} clears AA`, () => {
+        const ratio = contrastRatio(rgb, s.rgb);
+        expect(
+          ratio,
+          `${tier} on ${s.name} = ${round2(ratio)}:1 (need ≥ ${AA_NORMAL}:1)`,
+        ).toBeGreaterThanOrEqual(AA_NORMAL);
+      });
+    }
+  }
+
+  // The colored small-text tokens: brand (links/labels) + all status tiers.
+  // These were darkened specifically so they hold AA BARE everywhere the dark
+  // theme needs a scrim; that stronger guarantee is the pinned contract.
+  for (const tok of ["brand", "good", "mod", "warn", "bad", "cold", "hot"] as const) {
+    const rgb = readHexToken(tok);
+    for (const s of surfaces) {
+      it(`${tok} bare on ${s.name} clears AA`, () => {
+        const ratio = contrastRatio(rgb, s.rgb);
+        expect(
+          ratio,
+          `${tok} on ${s.name} = ${round2(ratio)}:1 (need ≥ ${AA_NORMAL}:1)`,
+        ).toBeGreaterThanOrEqual(AA_NORMAL);
+      });
+    }
+  }
+
+  // The light .on-glass scrim is a WHITE halo (dark glyphs get light backing).
+  // Model it as the strongest shadow layer (rgba(255,255,255,0.95)) under the
+  // glass+heatmap stack and assert the ink tiers keep AA — the light-theme
+  // mirror of the dark scrim test.
+  const halo: RGB = [255, 255, 255];
+  const scrimmed = over(panel.rgb, panel.alpha, over(halo, 0.95, HEATMAP_WORST));
+  for (const tier of ["ink", "ink-soft", "ink-dim"] as const) {
+    const rgb = readHexToken(tier);
+    it(`${tier} + light .on-glass scrim clears AA over the worst-case heatmap`, () => {
+      const ratio = contrastRatio(rgb, scrimmed);
+      expect(
+        ratio,
+        `${tier} + on-glass(light) over heatmap = ${round2(ratio)}:1 (need ≥ ${AA_NORMAL}:1)`,
+      ).toBeGreaterThanOrEqual(AA_NORMAL);
+    });
+  }
+});
