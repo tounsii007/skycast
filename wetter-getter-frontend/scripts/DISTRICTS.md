@@ -35,6 +35,15 @@ coverage on a fresh DB.
 Idempotent (`ON CONFLICT DO NOTHING`) — safe to re-run to fill gaps. Overpass rate-limits
 under sustained load, so Europe-wide is an iterative, multi-run job.
 
+## Europe rollout
+- `npm run districts:europe` — resumable queue over 38 European countries
+  (`import-osm-europe.mjs`, progress in `scripts/.europe-state.json`; re-run continues
+  where it stopped, `--only CC,CC` for specific countries, `--reset` to start over).
+- `npm run districts:fix-cc` — country bboxes overlap neighbours, so border places can
+  carry the wrong country code; this reassigns every OSM row to the country of its
+  nearest GeoNames row. **Run once after the queue finishes** (and any time single
+  countries were imported).
+
 ## Related search features
 - Districts carry their **parent city** ("Wieseck · Gießen") — nearest prominent place
   (pop ≥ 15k, non-PPLX) via the `places_parent_lookup` partial index; shown in search
