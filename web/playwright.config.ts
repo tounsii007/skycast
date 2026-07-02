@@ -23,12 +23,14 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // Local cap: a dev server compiling routes on demand starves parallel
+  // pages and turns healthy specs into timeout flakes.
+  workers: process.env.CI ? 1 : 2,
   reporter: process.env.CI ? "github" : "list",
   // The dashboard fans out to several same-origin /api/* routes on first paint;
   // a dev (un-prebuilt) server compiles routes on demand, so give actions room.
   timeout: 60_000,
-  expect: { timeout: 15_000 },
+  expect: { timeout: 20_000 },
 
   use: {
     baseURL: BASE_URL,

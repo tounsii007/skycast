@@ -40,7 +40,9 @@ test.describe("SkyCast smoke", () => {
   test("travel category tabs switch the active panel", async ({ page }) => {
     await page.goto("/travel");
 
-    const tabs = page.getByRole("tab");
+    // Exclude the live-data Warnings tab: with zero active warnings it is a
+    // no-op target and selecting it is legitimately refused.
+    const tabs = page.locator('[role="tab"]:not([id*="warnings"])');
     await expect(tabs.first()).toBeVisible();
     const count = await tabs.count();
     expect(count).toBeGreaterThan(1);
