@@ -123,7 +123,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="mx-auto max-w-6xl">
       {/* Hero — decorative pollen glow banner */}
-      <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-br from-[#0d1a2e] via-[#101c30] to-[#0b1220] p-5 shadow-glass sm:p-6">
+      <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-br from-[#0d1a2e] via-[#101c30] to-[#0b1220] p-6 shadow-glass sm:p-7">
         <div aria-hidden className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-sun/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -top-6 right-44 h-24 w-24 rounded-full bg-warm/15 blur-2xl" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-sun/[0.07] to-transparent" />
@@ -133,8 +133,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <div aria-hidden className="pointer-events-none absolute bottom-7 right-48 select-none text-xl opacity-20" style={{ filter: "drop-shadow(0 0 8px rgba(250,204,21,0.4))" }}>✨</div>
         <div className="relative flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{dict.nav.pollen} · {city.name}</h1>
-            <p className="mt-1 text-sm text-ink-muted">{dict.pages.pollenSub}</p>
+            <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">{dict.nav.pollen} · {city.name}</h1>
+            <p className="mt-1.5 text-[15px] text-ink-muted">{dict.pages.pollenSub}</p>
           </div>
           <div className="flex items-center gap-2">
             <span className="flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-xs text-ink-muted">
