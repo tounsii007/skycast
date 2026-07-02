@@ -14,6 +14,7 @@ const TEXTS: Record<Locale, { message: string; home: string }> = {
   nl: { message: "Deze pagina bestaat niet. Misschien is ze in de mist verdwenen.", home: "Terug naar home" },
   tr: { message: "Bu sayfa mevcut değil. Belki de siste kayboldu.", home: "Ana sayfaya dön" },
   ru: { message: "Такой страницы нет. Возможно, она растворилась в тумане.", home: "На главную" },
+  el: { message: "Αυτή η σελίδα δεν υπάρχει. Ίσως χάθηκε στην ομίχλη.", home: "Πίσω στην αρχική" },
 };
 
 export default function NotFound() {
