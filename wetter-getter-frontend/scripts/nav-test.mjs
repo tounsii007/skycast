@@ -120,6 +120,11 @@ async function run() {
     // Big cities have no parent — and München resolves to the metropolis, not a hamlet.
     const muc = (await jp("munchen"))[0];
     check("münchen → metropolis, no parent", muc?.name === "München" && !muc?.parent && (muc?.population ?? 0) > 1000000);
+    // Searching a city also surfaces its districts, tagged with the city as parent.
+    const gie = await jp("giessen");
+    check("giessen → district Wieseck listed", gie.some((r) => r.name === "Wieseck" && r.parent === "Gießen"));
+    const ber = await jp("berlin");
+    check("berlin → own districts listed", ber.some((r) => r.parent === "Berlin"));
   }
 
   console.log(`\n${pass} passed, ${fail} failed`);

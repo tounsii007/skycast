@@ -129,7 +129,9 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
              ) t
             ORDER BY f_unaccent(lower(t.name)), t.country_code, COALESCE(t.parent, ''), t.score DESC
          ) u
-        ORDER BY u.score DESC
+        -- Tie-break equal scores: a self-standing place (no parent) beats a same-named
+        -- hamlet inside some other city; GeoNames rows beat OSM rows.
+        ORDER BY u.score DESC, (u.parent IS NULL) DESC, (u.id > 0) DESC
         LIMIT $3`,
       [pattern, prefix, limit, ql]
     );
@@ -221,6 +223,50 @@ export async function parentCityName(
     if (featureCode !== "PPLX" && Number(b.population) >= 150000 && Number(b.dist2) < 0.000225) return null;
     return b.name as string;
   } catch { return null; }
+}
+
+// Top districts (PPLX) of a city, for "search the city → see its Stadtteile too".
+// Small bbox around the city centre, deduped by name, biggest first.
+export async function cityDistricts(
+  lat: number, lon: number, cc: string, limit = 3, excludeName?: string
+): Promise<GeoPlace[]> {
+  const p = getPool();
+  if (!p) return [];
+  try {
+    const dLon = 0.09 / Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+    const { rows } = await p.query(
+      `SELECT x.* FROM (
+         SELECT DISTINCT ON (f_unaccent(lower(name)))
+                id, name, slug, latitude, longitude, country_code, admin1_code,
+                timezone, population, feature_code
+           FROM places
+          WHERE country_code = $3 AND feature_code = 'PPLX'
+            AND latitude BETWEEN $1::float8 - 0.09 AND $1::float8 + 0.09
+            AND longitude BETWEEN $2::float8 - $4::float8 AND $2::float8 + $4::float8
+            AND ($5::text IS NULL OR f_unaccent(lower(name)) <> f_unaccent(lower($5::text)))
+            -- Not itself a CITY: a same-named prominent non-PPLX row right next to the
+            -- candidate means it's a neighbouring town's row (Wetzlar), not a district.
+            AND NOT EXISTS (
+              SELECT 1 FROM places s
+               WHERE s.country_code = $3 AND s.feature_code <> 'PPLX' AND s.population >= 15000
+                 AND f_unaccent(lower(s.name)) = f_unaccent(lower(places.name))
+                 AND abs(s.latitude - places.latitude) < 0.05
+                 AND abs(s.longitude - places.longitude) < 0.05
+            )
+          ORDER BY f_unaccent(lower(name)), population DESC NULLS LAST
+       ) x
+       ORDER BY x.population DESC NULLS LAST, x.id > 0 DESC
+       LIMIT $6`,
+      [lat, lon, cc, dLon, excludeName ?? null, limit]
+    );
+    return rows
+      .map((r: any) => ({
+        id: Number(r.id), name: r.name, slug: r.slug, latitude: r.latitude, longitude: r.longitude,
+        country: r.country_code, countryCode: r.country_code, admin1: r.admin1_code ?? "",
+        timezone: r.timezone ?? "auto", population: r.population ? Number(r.population) : null,
+        featureCode: r.feature_code ?? "",
+      }));
+  } catch { return []; }
 }
 
 export interface NearbyCity { name: string; lat: number; lon: number; population: number }

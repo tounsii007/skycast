@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { searchPlaces, flagEmoji } from "@/lib/db";
+import { searchPlaces, cityDistricts, flagEmoji } from "@/lib/db";
 import { searchAliases } from "@/lib/place-aliases";
 import { CITIES } from "@/lib/cities";
 
@@ -33,6 +33,24 @@ export async function GET(req: NextRequest) {
   }));
   const seen = new Set(aliasResults.map((a) => `${a.slug}|${a.countryCode}`));
   let results = [...aliasResults, ...dbResults.filter((r) => !seen.has(`${r.slug}|${r.countryCode}`))].slice(0, 8);
+
+  // Searching a CITY also surfaces its top districts ("gießen" → Gießen, Wieseck,
+  // Kleinlinden …), each tagged with the city as parent.
+  const top = results[0];
+  if (top && (top.population ?? 0) >= 50000) {
+    const districts = await cityDistricts(top.lat, top.lon, top.countryCode, 3, top.name);
+    if (districts.length) {
+      const have = new Set(results.map((r) => r.name.toLowerCase()));
+      const extra = districts
+        .filter((d) => !have.has(d.name.toLowerCase()))
+        .map((d) => ({
+          id: d.id, name: d.name, country: top.country, countryCode: d.countryCode,
+          flag: flagEmoji(d.countryCode), lat: d.latitude, lon: d.longitude, slug: d.slug,
+          population: d.population, parent: top.name as string | null,
+        }));
+      results = [...results.slice(0, 8 - extra.length), ...extra];
+    }
+  }
 
   if (results.length === 0) {
     const ql = q.toLowerCase();
