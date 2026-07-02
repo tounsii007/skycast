@@ -51,6 +51,7 @@ const UNIT_TIP: Record<string, { c: string; f: string; hint: string }> = {
 };
 import { Flag } from "@/components/ui/Flag";
 import { Tip } from "@/components/ui/chart-tooltip";
+import { ThemeToggle } from "@/components/shell/ThemeToggle";
 
 // seoUrlForLang (the "language change must navigate on server-rendered SEO routes"
 // contract) lives in @/lib/seo-url so it is unit-tested independently of this component.
@@ -345,6 +346,8 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
             );
           })()}
         </button>
+
+        <ThemeToggle />
 
         <InfoMenu />
       </div>

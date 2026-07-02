@@ -23,6 +23,44 @@ if (typeof window !== "undefined") {
     })) as unknown as typeof window.matchMedia;
   }
 
+  // Node ≥22 ships an experimental `localStorage` global that shadows jsdom's
+  // and is inert without `--localstorage-file` (methods missing / throwing).
+  // Components that persist preferences (theme, units, place) need a real
+  // Storage — install an in-memory implementation whenever the ambient one
+  // isn't fully functional.
+  const makeMemoryStorage = (): Storage => {
+    const map = new Map<string, string>();
+    return {
+      get length() {
+        return map.size;
+      },
+      clear: () => map.clear(),
+      getItem: (k: string) => (map.has(k) ? map.get(k)! : null),
+      key: (i: number) => [...map.keys()][i] ?? null,
+      removeItem: (k: string) => {
+        map.delete(k);
+      },
+      setItem: (k: string, v: string) => {
+        map.set(k, String(v));
+      },
+    } as Storage;
+  };
+  const storageBroken = (s: unknown) => {
+    try {
+      const st = s as Storage;
+      st.setItem("__probe__", "1");
+      st.removeItem("__probe__");
+      return false;
+    } catch {
+      return true;
+    }
+  };
+  for (const name of ["localStorage", "sessionStorage"] as const) {
+    if (storageBroken(window[name])) {
+      Object.defineProperty(window, name, { value: makeMemoryStorage(), configurable: true });
+    }
+  }
+
   const g = globalThis as unknown as Record<string, unknown>;
   if (!g.ResizeObserver) {
     g.ResizeObserver = class {

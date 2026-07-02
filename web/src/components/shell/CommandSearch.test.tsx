@@ -102,6 +102,11 @@ describe("CommandSearch overlay", () => {
 
   it("calls geocode (debounced) with the typed query after the user types", async () => {
     geocode.mockClear();
+    // Pin the resolved locale to plain "en": with a functional Storage (see
+    // setup-dom.ts) the provider would otherwise fall through to
+    // navigator.language (jsdom: "en-US"); an explicit saved choice wins over
+    // nav detection, keeping the third-arg assertion below deterministic.
+    window.localStorage.setItem("weathervio.locale", "en");
     renderOpen(true);
 
     const input = screen.getByPlaceholderText(
