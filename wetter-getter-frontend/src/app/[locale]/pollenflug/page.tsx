@@ -122,7 +122,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   ];
 
   return (
-    <div className="mx-auto max-w-7xl">
+    <div className="mx-auto max-w-7xl overflow-x-clip">
       {/* Hero — decorative pollen glow banner */}
       <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-br from-[#0d1a2e] via-[#101c30] to-[#0b1220] p-6 shadow-glass sm:p-7">
         <div aria-hidden className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-sun/15 blur-3xl" />
@@ -213,7 +213,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 {days === 7 ? p.forecast5 : p.show7} <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
               {outlook.map((o) => (
                 <div key={o.i} className={`rounded-xl border p-3 ${o.i === 0 ? "border-white/[0.14] bg-white/[0.06]" : "border-white/[0.06] bg-white/[0.03]"}`}>
                   <div className="flex items-start justify-between gap-1">

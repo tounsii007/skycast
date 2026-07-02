@@ -99,6 +99,8 @@ const PRIORITY = [
   "CD", "CM", "TD",
   // Central Africa II — full settlement depth (2026-07 world expansion).
   "CF", "CG", "GA", "GQ", "ST", "AO",
+  // East Africa I — full settlement depth (2026-07 world expansion).
+  "ET", "KE", "TZ", "UG", "RW", "BI",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
@@ -106,7 +108,7 @@ const PRIORITY = [
 // their pop>=500 towns, so the cap mainly trims a mega-country's tiny-hamlet tail.
 const PRIORITY2 = [
   "NO", "DK", "FI", "IS", "GL", "NZ",
-  "KE", "ET", "TZ", "UG", "JP", "KR", "TH",
+  "JP", "KR", "TH",
   "VN", "PH", "MY", "IT", "PL", "RO", "CZ", "HU", "SA", "ID",
 ];
 const CAP2 = 18000; // max settlements per second-tier country
