@@ -127,6 +127,8 @@ const PRIORITY = [
   "KZ", "UZ", "KG", "TJ", "TM", "MN",
   // South Asia (ex IN/PK/AF) — full settlement depth (2026-07 world expansion).
   "NP", "BD", "LK", "BT", "MV",
+  // Pakistan + Afghanistan — full settlement depth (2026-07 world expansion).
+  "PK", "AF",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by

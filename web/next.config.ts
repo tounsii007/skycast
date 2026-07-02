@@ -78,6 +78,12 @@ const nextConfig: NextConfig = {
   // Self-contained server bundle (.next/standalone/server.js) for a slim runtime
   // container image — see the root Dockerfile.
   output: "standalone",
+  // SSG at gazetteer scale: each build worker first inflates the ~3M-place SEO
+  // dataset (world-places) once, so a page's FIRST render in a worker can far
+  // exceed the 60s default; the sitemap chunks additionally scan the full set.
+  // 300s keeps the build green — pages aren't broken, just heavy (ADR-0003; the
+  // durable fix is the SEO→Postgres migration that retires the in-memory set).
+  staticPageGenerationTimeout: 300,
   // Lock the canonical URL form: no trailing slash (so /weather/x/ 308-redirects to
   // /weather/x rather than relying on the implicit default).
   trailingSlash: false,
