@@ -97,6 +97,8 @@ const DEEP = {
   ML: 0, BF: 0, NE: 0, GN: 0, GW: 0, GM: 0, SL: 0, LR: 0, MR: 0, CV: 0,
   // Central Africa I — full settlement depth (2026-07 world expansion).
   CD: 0, CM: 0, TD: 0,
+  // Central Africa II — full settlement depth (2026-07 world expansion).
+  CF: 0, CG: 0, GA: 0, GQ: 0, ST: 0, AO: 0,
   // Remaining missing countries — micro / island / territory states whose largest
   // city is < 30k (so the worldwide pass never included them). Full settlement depth.
   AD: 0, AI: 0, AS: 0, AW: 0, AX: 0, BL: 0, BM: 0, BQ: 0, BV: 0, CC: 0, CK: 0, CX: 0,
