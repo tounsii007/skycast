@@ -1,4 +1,4 @@
-export const LOCALES = ["de", "en", "fr", "es", "it", "nl"] as const;
+export const LOCALES = ["de", "en", "fr", "es", "it", "nl", "tr"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "de";
 
@@ -17,6 +17,7 @@ export const ROUTE: Record<Locale, { weather: string }> = {
   es: { weather: "tiempo" },
   it: { weather: "meteo" },
   nl: { weather: "weer" },
+  tr: { weather: "hava-durumu" },
 };
 
 export const LOCALE_META: Record<Locale, { label: string; flag: string; htmlLang: string; ogLocale: string }> = {
@@ -26,4 +27,5 @@ export const LOCALE_META: Record<Locale, { label: string; flag: string; htmlLang
   es: { label: "Español", flag: "🇪🇸", htmlLang: "es", ogLocale: "es_ES" },
   it: { label: "Italiano", flag: "🇮🇹", htmlLang: "it", ogLocale: "it_IT" },
   nl: { label: "Nederlands", flag: "🇳🇱", htmlLang: "nl", ogLocale: "nl_NL" },
+  tr: { label: "Türkçe", flag: "🇹🇷", htmlLang: "tr", ogLocale: "tr_TR" },
 };

@@ -90,6 +90,8 @@ export function buildCityMetadata(
     ? `Meteo ${city.name} oggi – previsioni a 14 giorni | ${brand}`
     : locale === "nl"
     ? `Weer ${city.name} vandaag – 14-daagse verwachting | ${brand}`
+    : locale === "tr"
+    ? `${city.name} hava durumu bugün – 14 günlük tahmin | ${brand}`
     : `Wetter ${city.name} heute – 16 Tage Wettervorhersage | ${brand}`;
   const description = locale === "en"
     ? `Current weather in ${city.name} with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on ${brand}.`
@@ -101,6 +103,8 @@ export function buildCityMetadata(
     ? `Il meteo attuale a ${city.name}: temperatura, radar pioggia, qualità dell'aria, indice UV, vento e previsioni a 14 giorni. Dati precisi su ${brand}.`
     : locale === "nl"
     ? `Het actuele weer in ${city.name}: temperatuur, buienradar, luchtkwaliteit, UV-index, wind en 14-daagse verwachting. Nauwkeurige gegevens op ${brand}.`
+    : locale === "tr"
+    ? `${city.name} için güncel hava durumu: sıcaklık, yağış radarı, hava kalitesi, UV indeksi, rüzgar ve 14 günlük tahmin. ${brand} üzerinde hassas veriler.`
     : `Aktuelles Wetter in ${city.name} mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 16-Tage-Prognose. Präzise Wetterdaten auf ${brand}.`;
 
   // hreflang alternates (incl. x-default): same city path with each locale's weather-word.

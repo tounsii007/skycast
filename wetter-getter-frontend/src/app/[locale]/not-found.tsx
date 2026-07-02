@@ -12,6 +12,7 @@ const TEXTS: Record<Locale, { message: string; home: string }> = {
   es: { message: "Esta página no existe. Quizá se perdió en la niebla.", home: "Volver al inicio" },
   it: { message: "Questa pagina non esiste. Forse è svanita nella nebbia.", home: "Torna alla home" },
   nl: { message: "Deze pagina bestaat niet. Misschien is ze in de mist verdwenen.", home: "Terug naar home" },
+  tr: { message: "Bu sayfa mevcut değil. Belki de siste kayboldu.", home: "Ana sayfaya dön" },
 };
 
 export default function NotFound() {
