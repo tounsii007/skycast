@@ -182,7 +182,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                     <div className="flex items-center gap-2">
                       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-good/15 bg-good/10 text-base">{a.icon}</span>
                       <div className="min-w-0">
-                        <div className="text-[13px] font-semibold leading-tight text-ink">{a.label}</div>
+                        <div className="text-sm font-semibold leading-tight text-ink">{a.label}</div>
                         <div className="text-xs font-semibold" style={{ color: b.c }}>{b.t}</div>
                       </div>
                     </div>
@@ -190,7 +190,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                       {Array.from({ length: 5 }, (_, i) => (
                         <span
                           key={i}
-                          className="h-1.5 flex-1 rounded-full"
+                          className="h-2 flex-1 rounded-full"
                           style={{ background: i < filled ? SEG_COLORS[i] : "rgba(255,255,255,0.07)" }}
                         />
                       ))}
