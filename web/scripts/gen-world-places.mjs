@@ -129,6 +129,8 @@ const PRIORITY = [
   "NP", "BD", "LK", "BT", "MV",
   // Pakistan + Afghanistan — full settlement depth (2026-07 world expansion).
   "PK", "AF",
+  // Southeast Asia (ex ID) — full settlement depth (2026-07 world expansion).
+  "MM", "TH", "KH", "LA", "VN", "MY", "SG", "BN", "TL", "PH",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
@@ -136,8 +138,8 @@ const PRIORITY = [
 // their pop>=500 towns, so the cap mainly trims a mega-country's tiny-hamlet tail.
 const PRIORITY2 = [
   "NO", "DK", "FI", "IS", "GL", "NZ",
-  "JP", "KR", "TH",
-  "VN", "PH", "MY", "IT", "ID",
+  "JP", "KR",
+  "IT", "ID",
 ];
 const CAP2 = 18000; // max settlements per second-tier country
 // Real settlements (drop historical/abandoned PPLH/PPLQ/PPLW). PPLX (sections of a

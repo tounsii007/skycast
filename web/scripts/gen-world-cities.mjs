@@ -127,6 +127,8 @@ const DEEP = {
   NP: 0, BD: 0, LK: 0, BT: 0, MV: 0,
   // Pakistan + Afghanistan — full settlement depth (2026-07 world expansion).
   PK: 0, AF: 0,
+  // Southeast Asia (ex ID) — full settlement depth (2026-07 world expansion).
+  MM: 0, TH: 0, KH: 0, LA: 0, VN: 0, MY: 0, SG: 0, BN: 0, TL: 0, PH: 0,
   // Remaining missing countries — micro / island / territory states whose largest
   // city is < 30k (so the worldwide pass never included them). Full settlement depth.
   AD: 0, AI: 0, AS: 0, AW: 0, AX: 0, BL: 0, BM: 0, BQ: 0, BV: 0, CC: 0, CK: 0, CX: 0,

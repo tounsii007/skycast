@@ -572,6 +572,8 @@ export const FULL_INDEX_COUNTRIES = new Set<string>([
   "NP", "BD", "LK", "BT", "MV",
   // Pakistan + Afghanistan — full settlement depth (2026-07 world expansion).
   "PK", "AF",
+  // Southeast Asia (ex ID) — full settlement depth (2026-07 world expansion).
+  "MM", "TH", "KH", "LA", "VN", "MY", "SG", "BN", "TL", "PH",
   // Remaining missing countries (micro / island / territory states).
   "AD", "AI", "AS", "AW", "AX", "BL", "BM", "BQ", "BV", "CC", "CK", "CX", "DM", "FK",
   "FM", "FO", "GD", "GG", "GI", "GL", "GS", "HM", "IM", "IO", "JE", "KN", "KY", "LC",
