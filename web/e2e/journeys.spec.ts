@@ -49,9 +49,9 @@ test.describe("search journey", () => {
     await option.click();
 
     // The palette closes and the active place becomes München — visible in the
-    // header and persisted to storage.
+    // header (localized: EN renders the exonym "Munich") and persisted raw.
     await expect(dialog).toBeHidden();
-    await expect(page.locator("header").getByText("München").first()).toBeVisible();
+    await expect(page.locator("header").getByText(/München|Munich/).first()).toBeVisible();
     const stored = await page.evaluate(() => localStorage.getItem("weathervio.place"));
     expect(stored).toContain("München");
 

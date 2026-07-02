@@ -93,6 +93,7 @@ const EU_SPOTS = [
   ["NL", ["Jordaan", "De Pijp", "Lombok", "Scheveningen"]],
   ["BE", ["Borgerhout", "Ixelles", "Sint-Andries", "Molenbeek"]],
   ["FR", ["Montmartre", "La Joliette", "Castellane", "Le Panier"]],
+  ["IT", ["Trastevere", "Testaccio", "Navigli", "Vomero"]],
   // Worldwide (GeoNames PPLX + metro OSM passes)
   ["US", ["Tribeca", "Wicker Park", "Santa Monica"]],
   ["JP", ["Shibuya", "Shinjuku"]],
