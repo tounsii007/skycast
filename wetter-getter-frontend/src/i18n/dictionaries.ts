@@ -145,6 +145,10 @@ export interface Dict {
   radarPage: { precip: string; scale: string; source: string };
   airPage: { adviceGood: string; adviceSensitive: string; general: string; sensitive: string; athletes: string; children: string; mainPollutant: string; hoverDetails: string; pollenLink: string };
   pollenPage: { none: string; low: string; moderate: string; high: string; forecast5: string };
+  widgetsPage: { copy: string; copied: string; size: string; small: string; medium: string; large: string; show: string; currentTemp: string; condition: string; background: string };
+  uvLevels: { low: string; moderate: string; high: string; veryHigh: string; extreme: string };
+  aqiLevels: { good: string; moderate: string; usg: string; unhealthy: string; veryUnhealthy: string; hazardous: string };
+  alerts: { stormTitle: string; stormDetail: string; rainTitle: string; rainDetail: string; gustsTitle: string; gustsDetail: string; uvTitle: string; uvDetail: string; heatTitle: string; heatDetail: string };
   faq: string;
 }
 
@@ -338,6 +342,45 @@ const de: Dict = {
     moderate: "Mittel",
     high: "Hoch",
     forecast5: "Pollen-Prognose (5 Tage)",
+  },
+  widgetsPage: {
+    copy: "Kopieren",
+    copied: "Kopiert",
+    size: "Widget-Größe",
+    small: "Klein",
+    medium: "Mittel",
+    large: "Groß",
+    show: "Anzeigen",
+    currentTemp: "Aktuelle Temperatur",
+    condition: "Wetterzustand",
+    background: "Hintergrund",
+  },
+  uvLevels: {
+    low: "Niedrig",
+    moderate: "Mittel",
+    high: "Hoch",
+    veryHigh: "Sehr hoch",
+    extreme: "Extrem",
+  },
+  aqiLevels: {
+    good: "Gut",
+    moderate: "Mäßig",
+    usg: "Ungesund f. Empfindliche",
+    unhealthy: "Ungesund",
+    veryUnhealthy: "Sehr ungesund",
+    hazardous: "Gefährlich",
+  },
+  alerts: {
+    stormTitle: "Starkes Gewitter",
+    stormDetail: "Gewitter mit Starkregen, Hagel und stürmischen Böen möglich.",
+    rainTitle: "Starker Regen",
+    rainDetail: "Ergiebiger Dauerregen mit erhöhtem Überflutungsrisiko.",
+    gustsTitle: "Sturmböen",
+    gustsDetail: "Kräftige Böen — lose Gegenstände sichern.",
+    uvTitle: "Sehr hohe UV-Strahlung",
+    uvDetail: "Intensiver Sonnenschutz wird empfohlen.",
+    heatTitle: "Hitzewarnung",
+    heatDetail: "Hohe Temperaturen — ausreichend trinken und Schatten suchen.",
   },
   seo: {
     homeTitle: "WetterGetter.de – Präzises Wetter, Regenradar & 16-Tage Prognose",
@@ -537,6 +580,45 @@ const en: Dict = {
     high: "High",
     forecast5: "Pollen forecast (5 days)",
   },
+  widgetsPage: {
+    copy: "Copy",
+    copied: "Copied",
+    size: "Widget size",
+    small: "Small",
+    medium: "Medium",
+    large: "Large",
+    show: "Show",
+    currentTemp: "Current temperature",
+    condition: "Condition",
+    background: "Background",
+  },
+  uvLevels: {
+    low: "Low",
+    moderate: "Moderate",
+    high: "High",
+    veryHigh: "Very high",
+    extreme: "Extreme",
+  },
+  aqiLevels: {
+    good: "Good",
+    moderate: "Moderate",
+    usg: "Unhealthy (sensitive)",
+    unhealthy: "Unhealthy",
+    veryUnhealthy: "Very unhealthy",
+    hazardous: "Hazardous",
+  },
+  alerts: {
+    stormTitle: "Severe thunderstorm",
+    stormDetail: "Thunderstorms with heavy rain, hail and stormy gusts possible.",
+    rainTitle: "Heavy rain",
+    rainDetail: "Persistent heavy rain with elevated flooding risk.",
+    gustsTitle: "Storm gusts",
+    gustsDetail: "Strong gusts — secure loose objects.",
+    uvTitle: "Very high UV",
+    uvDetail: "Intensive sun protection is recommended.",
+    heatTitle: "Heat warning",
+    heatDetail: "High temperatures — drink enough and seek shade.",
+  },
   seo: {
     homeTitle: "WetterGetter.de – Accurate weather, rain radar & 16-day forecast",
     homeDesc: "Current weather worldwide with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on WetterGetter.de.",
@@ -734,6 +816,45 @@ const fr: Dict = {
     moderate: "Modéré",
     high: "Élevé",
     forecast5: "Prévisions pollens (5 jours)",
+  },
+  widgetsPage: {
+    copy: "Copier",
+    copied: "Copié",
+    size: "Taille du widget",
+    small: "Petit",
+    medium: "Moyen",
+    large: "Grand",
+    show: "Afficher",
+    currentTemp: "Température actuelle",
+    condition: "Conditions",
+    background: "Arrière-plan",
+  },
+  uvLevels: {
+    low: "Faible",
+    moderate: "Modéré",
+    high: "Élevé",
+    veryHigh: "Très élevé",
+    extreme: "Extrême",
+  },
+  aqiLevels: {
+    good: "Bon",
+    moderate: "Modéré",
+    usg: "Mauvais (sensibles)",
+    unhealthy: "Mauvais",
+    veryUnhealthy: "Très mauvais",
+    hazardous: "Dangereux",
+  },
+  alerts: {
+    stormTitle: "Fort orage",
+    stormDetail: "Orages avec fortes pluies, grêle et rafales possibles.",
+    rainTitle: "Fortes pluies",
+    rainDetail: "Pluies persistantes avec risque d'inondation accru.",
+    gustsTitle: "Rafales tempétueuses",
+    gustsDetail: "Fortes rafales — fixez les objets mobiles.",
+    uvTitle: "UV très élevé",
+    uvDetail: "Une protection solaire renforcée est recommandée.",
+    heatTitle: "Alerte canicule",
+    heatDetail: "Températures élevées — buvez suffisamment et restez à l'ombre.",
   },
   seo: {
     homeTitle: "WetterGetter.de – Météo précise, radar de pluie & prévisions 16 jours",

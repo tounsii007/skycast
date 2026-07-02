@@ -28,7 +28,6 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
 
   const c = forecast.current;
   const kind = codeToKind(c.weatherCode);
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
 
   const width = size === "small" ? 240 : size === "medium" ? 320 : 380;
   const embed = `<iframe src="https://wettergetter.de/${locale}/widget?city=${city.slug}&size=${size}" width="${width}" height="${size === "large" ? 320 : size === "medium" ? 220 : 150}" style="border:0;border-radius:20px" loading="lazy"></iframe>`;
@@ -88,7 +87,7 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
             <button onClick={() => { navigator.clipboard?.writeText(embed); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-2.5 py-1 text-xs font-medium text-white">
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? t("Kopiert", "Copied", "Copié") : t("Kopieren", "Copy", "Copier")}
+              {copied ? dict.widgetsPage.copied : dict.widgetsPage.copy}
             </button>
           </div>
           <code className="block overflow-x-auto whitespace-pre-wrap break-all text-[11px] text-cyan">{embed}</code>
@@ -98,22 +97,22 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
       {/* Controls */}
       <div className="flex flex-col gap-4">
         <Card className="card-pad" hover={false}>
-          <div className="mb-2 text-sm font-semibold text-ink">{t("Widget Größe", "Widget size", "Taille du widget")}</div>
+          <div className="mb-2 text-sm font-semibold text-ink">{dict.widgetsPage.size}</div>
           <div className="flex rounded-lg border border-white/10 bg-white/[0.04] p-0.5">
             {(["small", "medium", "large"] as Size[]).map((sz) => (
               <button key={sz} onClick={() => setSize(sz)}
                 className={cn("flex-1 rounded-md py-1.5 text-xs font-medium capitalize transition", size === sz ? "bg-primary text-white" : "text-ink-muted")}>
-                {t(sz === "small" ? "Klein" : sz === "medium" ? "Mittel" : "Groß", sz, sz === "small" ? "Petit" : sz === "medium" ? "Moyen" : "Grand")}
+                {sz === "small" ? dict.widgetsPage.small : sz === "medium" ? dict.widgetsPage.medium : dict.widgetsPage.large}
               </button>
             ))}
           </div>
         </Card>
 
         <Card className="card-pad" hover={false}>
-          <div className="mb-1 text-sm font-semibold text-ink">{t("Anzeigen", "Show", "Afficher")}</div>
+          <div className="mb-1 text-sm font-semibold text-ink">{dict.widgetsPage.show}</div>
           <div className="divide-y divide-white/[0.06]">
-            <OptRow k="temp" label={t("Aktuelle Temperatur", "Current temperature", "Température actuelle")} />
-            <OptRow k="condition" label={t("Wetterzustand", "Condition", "Conditions")} />
+            <OptRow k="temp" label={dict.widgetsPage.currentTemp} />
+            <OptRow k="condition" label={dict.widgetsPage.condition} />
             <OptRow k="hourly" label={dict.cards.hourly} />
             <OptRow k="precip" label={dict.metrics.precip} />
             <OptRow k="wind" label={dict.metrics.wind} />
@@ -122,7 +121,7 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
         </Card>
 
         <Card className="card-pad" hover={false}>
-          <div className="mb-2 text-sm font-semibold text-ink">{t("Hintergrund", "Background", "Arrière-plan")}</div>
+          <div className="mb-2 text-sm font-semibold text-ink">{dict.widgetsPage.background}</div>
           <div className="flex gap-2">
             {BGS.map((g, i) => (
               <button key={i} onClick={() => setBg(i)}

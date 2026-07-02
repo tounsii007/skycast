@@ -2,6 +2,8 @@ import "server-only";
 import type { AirQuality, ForecastResponse, WeatherAlert } from "./types";
 import { mockAir, mockForecast } from "./mock";
 import { codeToKind } from "./weather";
+import { getDict } from "@/i18n/dictionaries";
+import { isLocale } from "@/i18n/config";
 
 // Data layer. Priority:
 //   1. weathervio Spring Boot backend  (BACKEND_URL, same DTO contract) — used in prod/docker
@@ -366,32 +368,32 @@ export async function getAlerts(
   const alerts: WeatherAlert[] = [];
   const today = f.daily[0];
   if (!today) return alerts;
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
+  const dict = getDict(isLocale(rawLocale) ? rawLocale : "de");
   const kind = codeToKind(today.weatherCode);
   if (kind === "storm") {
     alerts.push({ id: "storm", severity: "warning", icon: "zap",
-      title: t("Starkes Gewitter", "Severe thunderstorm", "Fort orage"),
-      detail: t("Gewitter mit Starkregen, Hagel und stürmischen Böen möglich.", "Thunderstorms with heavy rain, hail and stormy gusts possible.", "Orages avec fortes pluies, grêle et rafales possibles.") });
+      title: dict.alerts.stormTitle,
+      detail: dict.alerts.stormDetail });
   }
   if (today.precipitationSum > 20) {
     alerts.push({ id: "rain", severity: "watch", icon: "cloud-rain",
-      title: t("Starker Regen", "Heavy rain", "Fortes pluies"),
-      detail: t("Ergiebiger Dauerregen mit erhöhtem Überflutungsrisiko.", "Persistent heavy rain with elevated flooding risk.", "Pluies persistantes avec risque d'inondation accru.") });
+      title: dict.alerts.rainTitle,
+      detail: dict.alerts.rainDetail });
   }
   if (today.windSpeedMax > 55) {
     alerts.push({ id: "wind", severity: "watch", icon: "wind",
-      title: t("Sturmböen", "Storm gusts", "Rafales tempétueuses"),
-      detail: t("Kräftige Böen — lose Gegenstände sichern.", "Strong gusts — secure loose objects.", "Fortes rafales — fixez les objets mobiles.") });
+      title: dict.alerts.gustsTitle,
+      detail: dict.alerts.gustsDetail });
   }
   if (today.uvIndexMax >= 8) {
     alerts.push({ id: "uv", severity: "advisory", icon: "sun",
-      title: t("Sehr hohe UV-Strahlung", "Very high UV", "UV très élevé"),
-      detail: t("Intensiver Sonnenschutz wird empfohlen.", "Intensive sun protection is recommended.", "Une protection solaire renforcée est recommandée.") });
+      title: dict.alerts.uvTitle,
+      detail: dict.alerts.uvDetail });
   }
   if (today.tempMax >= 32) {
     alerts.push({ id: "heat", severity: "watch", icon: "thermometer",
-      title: t("Hitzewarnung", "Heat warning", "Alerte canicule"),
-      detail: t("Hohe Temperaturen — ausreichend trinken und Schatten suchen.", "High temperatures — drink enough and seek shade.", "Températures élevées — buvez suffisamment et restez à l'ombre.") });
+      title: dict.alerts.heatTitle,
+      detail: dict.alerts.heatDetail });
   }
   return alerts;
 }

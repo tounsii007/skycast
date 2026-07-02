@@ -1,5 +1,6 @@
 import type { WeatherKind } from "./types";
 import type { Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionaries";
 
 // WMO weather interpretation code → coarse visual "kind" that drives backgrounds,
 // icons and ambient animation. Matches shared/i18n wmo→kind mapping conceptually.
@@ -211,22 +212,22 @@ export function windDirLabel(deg: number, locale: Locale): string {
 }
 
 export function uvBand(uv: number, locale: Locale): { label: string; color: string } {
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
-  if (uv < 3) return { label: t("Niedrig", "Low", "Faible"), color: "#22c55e" };
-  if (uv < 6) return { label: t("Mittel", "Moderate", "Modéré"), color: "#facc15" };
-  if (uv < 8) return { label: t("Hoch", "High", "Élevé"), color: "#f97316" };
-  if (uv < 11) return { label: t("Sehr hoch", "Very high", "Très élevé"), color: "#ef4444" };
-  return { label: t("Extrem", "Extreme", "Extrême"), color: "#8b5cf6" };
+  const l = getDict(locale).uvLevels;
+  if (uv < 3) return { label: l.low, color: "#22c55e" };
+  if (uv < 6) return { label: l.moderate, color: "#facc15" };
+  if (uv < 8) return { label: l.high, color: "#f97316" };
+  if (uv < 11) return { label: l.veryHigh, color: "#ef4444" };
+  return { label: l.extreme, color: "#8b5cf6" };
 }
 
 export function aqiBand(aqi: number, locale: Locale): { label: string; color: string } {
-  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
-  if (aqi <= 50) return { label: t("Gut", "Good", "Bon"), color: "#22c55e" };
-  if (aqi <= 100) return { label: t("Mäßig", "Moderate", "Modéré"), color: "#facc15" };
-  if (aqi <= 150) return { label: t("Ungesund f. Empfindliche", "Unhealthy (sensitive)", "Mauvais (sensibles)"), color: "#f97316" };
-  if (aqi <= 200) return { label: t("Ungesund", "Unhealthy", "Mauvais"), color: "#ef4444" };
-  if (aqi <= 300) return { label: t("Sehr ungesund", "Very unhealthy", "Très mauvais"), color: "#8b5cf6" };
-  return { label: t("Gefährlich", "Hazardous", "Dangereux"), color: "#7f1d1d" };
+  const l = getDict(locale).aqiLevels;
+  if (aqi <= 50) return { label: l.good, color: "#22c55e" };
+  if (aqi <= 100) return { label: l.moderate, color: "#facc15" };
+  if (aqi <= 150) return { label: l.usg, color: "#f97316" };
+  if (aqi <= 200) return { label: l.unhealthy, color: "#ef4444" };
+  if (aqi <= 300) return { label: l.veryUnhealthy, color: "#8b5cf6" };
+  return { label: l.hazardous, color: "#7f1d1d" };
 }
 
 // Formatting helpers -------------------------------------------------------
