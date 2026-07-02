@@ -133,6 +133,8 @@ const PRIORITY = [
   "MM", "TH", "KH", "LA", "VN", "MY", "SG", "BN", "TL", "PH",
   // East Asia (ex CN) + rest of Europe — full settlement depth (2026-07 world expansion).
   "KP", "TW", "HK", "MO", "IE", "IS", "FO", "NO", "DK", "FI",
+  // Italy — full settlement depth (2026-07 world expansion, gate-tested).
+  "IT",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
@@ -141,7 +143,7 @@ const PRIORITY = [
 const PRIORITY2 = [
   "GL", "NZ",
   "JP", "KR",
-  "IT", "ID",
+  "ID",
 ];
 const CAP2 = 18000; // max settlements per second-tier country
 // Real settlements (drop historical/abandoned PPLH/PPLQ/PPLW). PPLX (sections of a
