@@ -213,7 +213,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5">
               {outlook.map((o) => (
-                <div key={o.i} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                <div key={o.i} className={`rounded-xl border p-3 ${o.i === 0 ? "border-white/[0.14] bg-white/[0.06]" : "border-white/[0.06] bg-white/[0.03]"}`}>
                   <div className="flex items-start justify-between gap-1">
                     <div className="min-w-0">
                       <div className="text-[13px] font-semibold leading-tight text-ink">{o.label}</div>
