@@ -1,4 +1,4 @@
-export const LOCALES = ["de", "en", "fr", "es", "it", "nl", "tr", "ru", "el"] as const;
+export const LOCALES = ["de", "en", "fr", "es", "it", "nl", "tr", "ru", "el", "en-us"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "de";
 
@@ -20,11 +20,12 @@ export const ROUTE: Record<Locale, { weather: string }> = {
   tr: { weather: "hava-durumu" },
   ru: { weather: "pogoda" },
   el: { weather: "kairos" },
+  "en-us": { weather: "weather" },
 };
 
 export const LOCALE_META: Record<Locale, { label: string; flag: string; htmlLang: string; ogLocale: string }> = {
   de: { label: "Deutsch", flag: "🇩🇪", htmlLang: "de", ogLocale: "de_DE" },
-  en: { label: "English", flag: "🇬🇧", htmlLang: "en", ogLocale: "en_GB" },
+  en: { label: "English (UK)", flag: "🇬🇧", htmlLang: "en-GB", ogLocale: "en_GB" },
   fr: { label: "Français", flag: "🇫🇷", htmlLang: "fr", ogLocale: "fr_FR" },
   es: { label: "Español", flag: "🇪🇸", htmlLang: "es", ogLocale: "es_ES" },
   it: { label: "Italiano", flag: "🇮🇹", htmlLang: "it", ogLocale: "it_IT" },
@@ -32,4 +33,5 @@ export const LOCALE_META: Record<Locale, { label: string; flag: string; htmlLang
   tr: { label: "Türkçe", flag: "🇹🇷", htmlLang: "tr", ogLocale: "tr_TR" },
   ru: { label: "Русский", flag: "🇷🇺", htmlLang: "ru", ogLocale: "ru_RU" },
   el: { label: "Ελληνικά", flag: "🇬🇷", htmlLang: "el", ogLocale: "el_GR" },
+  "en-us": { label: "English (US)", flag: "🇺🇸", htmlLang: "en-US", ogLocale: "en_US" },
 };

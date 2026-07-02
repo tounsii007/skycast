@@ -31,6 +31,7 @@ const SECTIONS = ["14-tage-wetter", "wetterkarten", "regenradar", "luftqualitaet
 
 // Sidebar nav word that only appears in the correct language (language-consistency probe).
 const LANG_WORD = { de: "Übersicht", en: "Overview", fr: "Aperçu", es: "Resumen", it: "Panoramica", nl: "Overzicht", tr: "Genel Bakış", ru: "Обзор", el: "Επισκόπηση" };
+// en-us shares the en probe word — checked via 200s only (word-leak test would false-positive).
 // Words that must NOT leak into a locale = every other locale's probe word.
 const OTHER_WORDS = Object.fromEntries(
   Object.keys(LANG_WORD).map((l) => [l, Object.entries(LANG_WORD).filter(([k]) => k !== l).map(([, w]) => w)])

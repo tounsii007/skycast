@@ -541,7 +541,18 @@ const fr: Dict = {
   faq: "Questions fréquentes",
 };
 
-const DICTS: Record<Locale, Dict> = { de, en, fr, es, it, nl, tr, ru, el };
+// English (US): the UK dictionary with genuine US adjustments — derived here (NOT in a
+// separate file) because a dicts/en-us.ts importing getDict() would be a circular import
+// that crashes every page at module init.
+const enUS: Dict = {
+  ...en,
+  seo: {
+    homeTitle: "WetterGetter.de – Precise Weather, Rain Radar & 14-Day Forecast",
+    homeDesc: "Current weather worldwide with temperature, rain radar, air quality, UV index, wind and 14-day forecast. Precise weather data on WetterGetter.de.",
+  },
+};
+
+const DICTS: Record<Locale, Dict> = { de, en, fr, es, it, nl, tr, ru, el, "en-us": enUS };
 
 export function getDict(locale: Locale): Dict {
   return DICTS[locale] ?? DICTS.de;
