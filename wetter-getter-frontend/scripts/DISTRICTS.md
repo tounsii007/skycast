@@ -44,6 +44,13 @@ under sustained load, so Europe-wide is an iterative, multi-run job.
   nearest GeoNames row. **Run once after the queue finishes** (and any time single
   countries were imported).
 
+## Worldwide
+- `npm run districts:world-pplx <allCountries.txt>` — streams the GeoNames planet dump
+  and additively imports every PPLX city district worldwide (+165k; Shibuya, Maadi, …).
+- `npm run districts:metros` — OSM districts for 47 world metros (NYC…Tokyo) on a
+  separate Overpass mirror (`OVERPASS_URL`, default kumi.systems), resumable via
+  `.metros-state.json`; runs safely alongside the Europe queue.
+
 ## Related search features
 - Districts carry their **parent city** ("Wieseck · Gießen") — nearest prominent place
   (pop ≥ 15k, non-PPLX) via the `places_parent_lookup` partial index; shown in search

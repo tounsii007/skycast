@@ -14,6 +14,7 @@ import { codeToKind } from "./weather";
 const BACKEND_URL = process.env.BACKEND_URL; // e.g. http://localhost:8080/api/v1
 const OM_FORECAST = "https://api.open-meteo.com/v1/forecast";
 const OM_AIR = "https://air-quality-api.open-meteo.com/v1/air-quality";
+const OM_MARINE = "https://marine-api.open-meteo.com/v1/marine";
 
 const TIMEOUT_MS = 6000;
 
@@ -66,6 +67,7 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
     hourly: [
       "temperature_2m", "weather_code", "precipitation_probability", "precipitation",
       "is_day", "wind_speed_10m", "wind_gusts_10m", "surface_pressure", "uv_index",
+      "freezing_level_height",
     ].join(","),
     daily: [
       "weather_code", "temperature_2m_max", "temperature_2m_min", "precipitation_probability_max",
@@ -97,6 +99,7 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
       windGusts: h.wind_gusts_10m?.[idx] ?? 0,
       pressure: h.surface_pressure?.[idx] ?? 0,
       uvIndex: h.uv_index?.[idx] ?? 0,
+      freezingLevel: h.freezing_level_height?.[idx] ?? 0,
     };
   });
 
@@ -200,6 +203,26 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
     },
     aqiForecast: (h.us_aqi ?? []).slice(0, 24),
   };
+}
+
+// ── Water temperature (Open-Meteo Marine, real SST instead of an estimate) ────
+// Returns null for inland locations: cell_selection=sea snaps to the nearest sea
+// grid cell, so we reject cells further than ~80 km from the requested point.
+export async function getWaterTemp(lat: number, lon: number): Promise<number | null> {
+  try {
+    const d = await fetchJson(
+      `${OM_MARINE}?latitude=${lat}&longitude=${lon}&current=sea_surface_temperature&cell_selection=sea`,
+      3600
+    );
+    const t = d?.current?.sea_surface_temperature;
+    if (typeof t !== "number") return null;
+    const dLat = ((d.latitude ?? lat) - lat) * 111;
+    const dLon = ((d.longitude ?? lon) - lon) * 111 * Math.cos((lat * Math.PI) / 180);
+    if (Math.sqrt(dLat * dLat + dLon * dLon) > 80) return null;
+    return t;
+  } catch {
+    return null;
+  }
 }
 
 // ── Alerts ────────────────────────────────────────────────────────────────────

@@ -40,6 +40,8 @@ export interface HourForecast {
   windGusts: number;
   pressure: number;
   uvIndex: number;
+  /** Freezing level height in m (snow line ≈ this − 300 m). */
+  freezingLevel: number;
 }
 
 export interface DayForecast {
