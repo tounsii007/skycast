@@ -564,6 +564,8 @@ export const FULL_INDEX_COUNTRIES = new Set<string>([
   "SA", "YE", "OM", "KW", "BH",
   // Levant / Iraq / Cyprus — full settlement depth (2026-07 world expansion).
   "IQ", "JO", "SY", "PS", "CY",
+  // Iran + Caucasus — full settlement depth (2026-07 world expansion).
+  "IR", "GE", "AM", "AZ",
   // Remaining missing countries (micro / island / territory states).
   "AD", "AI", "AS", "AW", "AX", "BL", "BM", "BQ", "BV", "CC", "CK", "CX", "DM", "FK",
   "FM", "FO", "GD", "GG", "GI", "GL", "GS", "HM", "IM", "IO", "JE", "KN", "KY", "LC",

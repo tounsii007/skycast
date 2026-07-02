@@ -119,6 +119,8 @@ const PRIORITY = [
   "SA", "YE", "OM", "KW", "BH",
   // Levant / Iraq / Cyprus — full settlement depth (2026-07 world expansion).
   "IQ", "JO", "SY", "PS", "CY",
+  // Iran + Caucasus — full settlement depth (2026-07 world expansion).
+  "IR", "GE", "AM", "AZ",
 ];
 // Second tier — broad global coverage (Scandinavia, South America, Africa, Asia,
 // Russia, Greenland, Oceania, the rest of Europe). Capped per country (top-N by
