@@ -9,7 +9,12 @@ import { defineConfig, devices } from "@playwright/test";
 // once before `npm run e2e` (CI installs them in its own step).
 
 const PORT = Number(process.env.E2E_PORT ?? 3333);
-const BASE_URL = `http://127.0.0.1:${PORT}`;
+// MUST be localhost, not 127.0.0.1: Next 16's dev server only serves the full
+// client runtime to allowed dev origins — over 127.0.0.1 the page renders
+// (SSR) but NEVER hydrates (no fibers, dead interactivity, failing HMR ws),
+// which silently broke the whole E2E suite.
+// Exported for e2e/helpers.ts (context-level cookie seeding needs an absolute URL).
+export const BASE_URL = `http://localhost:${PORT}`;
 
 export default defineConfig({
   testDir: "./e2e",

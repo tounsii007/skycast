@@ -12,7 +12,7 @@ test.describe("SkyCast smoke", () => {
     await page.goto("/");
 
     // The app shell rendered: brand wordmark + the primary navigation landmark.
-    await expect(page.getByText("SKYCAST", { exact: false }).first()).toBeVisible();
+    await expect(page.getByText("Weathervio", { exact: false }).first()).toBeVisible();
     await expect(page.getByRole("navigation").first()).toBeVisible();
 
     // The skip-link (first focusable element) targets the main region — a stable
@@ -26,8 +26,9 @@ test.describe("SkyCast smoke", () => {
   test("sidebar navigation routes to the Travel page", async ({ page }) => {
     await page.goto("/");
 
-    // Follow the persistent left-sidebar link to /travel by its href (copy-proof).
-    const travelLink = page.locator('aside a[href="/travel"]').first();
+    // Follow the persistent left-sidebar link to /travel by its href (copy-proof;
+    // href$= because in-app views carry the /<lang>/ prefix since locale routing).
+    const travelLink = page.locator('aside a[href$="/travel"]').first();
     await expect(travelLink).toBeVisible();
     await travelLink.click();
 
