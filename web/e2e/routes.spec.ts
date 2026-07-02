@@ -70,9 +70,12 @@ test.describe("route boot matrix", () => {
   for (const path of HEAVY_SEO_PAGES) {
     test(`boots ${path} (heavy SSR)`, async ({ page }) => {
       test.slow();
-      const res = await page.goto(path);
+      // waitUntil "commit": these pages STREAM while ranking cities against
+      // live upstreams — waiting for the load event couples the test to
+      // upstream latency; the status + shell are the boot contract.
+      const res = await page.goto(path, { waitUntil: "commit" });
       expect(res?.status() ?? 0, `${path} responded ${res?.status()}`).toBeLessThan(400);
-      await expect(page.locator("#main-content")).toBeVisible();
+      await expect(page.locator("#main-content")).toBeVisible({ timeout: 90_000 });
       await expectNoErrorOverlay(page);
     });
   }

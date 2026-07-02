@@ -29,9 +29,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const f = await getForecast(city.lat, city.lon);
   const alerts = await getAlerts(city.lat, city.lon, f, locale);
   const sevWord = (s: string) =>
-    locale === "en" ? { extreme: "Extreme", warning: "Warning", watch: "Watch", advisory: "Advisory" }[s]
+    locale === "de" ? { extreme: "Extremwarnung", warning: "Warnung", watch: "Vorwarnung", advisory: "Hinweis" }[s]
     : locale === "fr" ? { extreme: "Extrême", warning: "Alerte", watch: "Vigilance", advisory: "Avis" }[s]
-    : { extreme: "Extremwarnung", warning: "Warnung", watch: "Vorwarnung", advisory: "Hinweis" }[s];
+    : { extreme: "Extreme", warning: "Warning", watch: "Watch", advisory: "Advisory" }[s];
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -40,8 +40,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <Card className="card-pad flex items-center gap-3" hover={false}>
           <ShieldCheck className="h-10 w-10 text-good" />
           <div>
-            <div className="text-lg font-semibold text-ink">{locale === "en" ? "No active warnings" : locale === "fr" ? "Aucune alerte active" : "Keine aktiven Warnungen"}</div>
-            <p className="text-sm text-ink-muted">{locale === "en" ? "There are currently no severe weather warnings for this region." : locale === "fr" ? "Aucune alerte météo pour cette région actuellement." : "Aktuell liegen keine Unwetterwarnungen für diese Region vor."}</p>
+            <div className="text-lg font-semibold text-ink">{locale === "de" ? "Keine aktiven Warnungen" : locale === "fr" ? "Aucune alerte active" : "No active warnings"}</div>
+            <p className="text-sm text-ink-muted">{locale === "de" ? "Aktuell liegen keine Unwetterwarnungen für diese Region vor." : locale === "fr" ? "Aucune alerte météo pour cette région actuellement." : "There are currently no severe weather warnings for this region."}</p>
           </div>
         </Card>
       ) : (
@@ -57,11 +57,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-lg font-semibold text-ink">{a.title}</h2>
                       <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: `${s.c}22`, color: s.c }}>
-                        {sevWord(a.severity)} · {locale === "en" ? "level" : locale === "fr" ? "niveau" : "Stufe"} {s.step}/4
+                        {sevWord(a.severity)} · {locale === "de" ? "Stufe" : locale === "fr" ? "niveau" : "level"} {s.step}/4
                       </span>
                       {a.source && (
                         <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-semibold text-ink-muted">
-                          {locale === "en" ? "Official · " : locale === "fr" ? "Officiel · " : "Amtlich · "}{a.source}
+                          {locale === "de" ? "Amtlich · " : locale === "fr" ? "Officiel · " : "Official · "}{a.source}
                         </span>
                       )}
                     </div>
@@ -76,7 +76,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
       {/* Warning levels legend + safety tips (always shown) */}
       {(() => {
-        const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+        const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
         const levels = [
           { c: "#facc15", n: t("Stufe 1 · Hinweis", "Level 1 · Advisory", "Niveau 1 · Avis"), d: t("Wetterbedingte Beeinträchtigungen möglich.", "Weather-related disruption possible.", "Perturbations possibles.") },
           { c: "#f97316", n: t("Stufe 2 · Vorwarnung", "Level 2 · Watch", "Niveau 2 · Vigilance"), d: t("Gefährliches Wetter wahrscheinlich.", "Dangerous weather likely.", "Météo dangereuse probable.") },

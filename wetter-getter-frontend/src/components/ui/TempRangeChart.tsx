@@ -24,7 +24,7 @@ export function TempRangeChart({ days, locale, fahrenheit = false }: { days: Day
 
   const dayLabel = (dateStr: string, i: number) => {
     const d = new Date(dateStr + "T12:00:00");
-    return i === 0 ? (locale === "en" ? "Now" : locale === "fr" ? "Auj." : "Heute") : d.toLocaleDateString(locale, { weekday: "short" });
+    return i === 0 ? (locale === "de" ? "Heute" : locale === "fr" ? "Auj." : "Now") : d.toLocaleDateString(locale, { weekday: "short" });
   };
   // Keep edge labels inside the box (first left-anchored, last right-anchored).
   const anchor = (i: number): "start" | "middle" | "end" => (i === 0 ? "start" : i === days.length - 1 ? "end" : "middle");

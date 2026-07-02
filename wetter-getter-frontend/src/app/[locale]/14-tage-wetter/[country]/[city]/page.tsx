@@ -86,7 +86,7 @@ export default async function Page({ params, searchParams }: { params: P; search
     getEnsemble(ref.lat, ref.lon),
   ]);
   const t = texts(ref.name, locale);
-  const tr = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const tr = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const narrative = forecastNarrative(ref.name, f, locale);
   const countryLabel = countryDisplayName(ref.countryCode, locale) ?? ref.country;
 

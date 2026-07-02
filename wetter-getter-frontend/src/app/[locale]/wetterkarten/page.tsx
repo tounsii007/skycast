@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { dict, locale, city } = await resolvePage(params, searchParams);
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader title={`${dict.nav.maps} · ${city.name}`} subtitle={dict.pages.mapsSub} />

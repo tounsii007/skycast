@@ -97,7 +97,7 @@ export function windDirLabel(deg: number, locale: Locale): string {
 }
 
 export function uvBand(uv: number, locale: Locale): { label: string; color: string } {
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   if (uv < 3) return { label: t("Niedrig", "Low", "Faible"), color: "#22c55e" };
   if (uv < 6) return { label: t("Mittel", "Moderate", "Modéré"), color: "#facc15" };
   if (uv < 8) return { label: t("Hoch", "High", "Élevé"), color: "#f97316" };
@@ -106,7 +106,7 @@ export function uvBand(uv: number, locale: Locale): { label: string; color: stri
 }
 
 export function aqiBand(aqi: number, locale: Locale): { label: string; color: string } {
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   if (aqi <= 50) return { label: t("Gut", "Good", "Bon"), color: "#22c55e" };
   if (aqi <= 100) return { label: t("Mäßig", "Moderate", "Modéré"), color: "#facc15" };
   if (aqi <= 150) return { label: t("Ungesund f. Empfindliche", "Unhealthy (sensitive)", "Mauvais (sensibles)"), color: "#f97316" };

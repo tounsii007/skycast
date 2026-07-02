@@ -21,7 +21,7 @@ import { SECTIONS } from "@/components/shell/nav";
 
 // H1 phrasing per the brief: "Wetter Berlin heute" / "Weather in Berlin today".
 export function cityH1(city: string, locale: Locale): string {
-  return locale === "en" ? `Weather in ${city} today` : locale === "fr" ? `Météo à ${city} aujourd’hui` : `Wetter ${city} heute`;
+  return locale === "de" ? `Wetter ${city} heute` : locale === "fr" ? `Météo à ${city} aujourd’hui` : `Weather in ${city} today`;
 }
 
 export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin: number, cond: string): { q: string; a: string }[] {
@@ -44,7 +44,7 @@ export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin:
 
 export async function CityWeather({ city, locale }: { city: CityRef; locale: Locale }) {
   const dict = getDict(locale);
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const forecast = await getForecast(city.lat, city.lon);
   const isCity = (city.population ?? 0) >= 15000;
   const [air, alerts, nearby, districts, climate] = await Promise.all([

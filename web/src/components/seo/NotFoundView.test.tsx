@@ -16,7 +16,13 @@ afterEach(() => {
   replace.mockReset();
   vi.useRealTimers();
 });
-beforeEach(() => vi.useFakeTimers());
+beforeEach(() => {
+  vi.useFakeTimers();
+  // Pin the resolved locale to plain "en": with a functional Storage (see
+  // setup-dom.ts) the provider would otherwise fall through to
+  // navigator.language (jsdom: "en-US") and the /<lang> assertions drift.
+  window.localStorage.setItem("weathervio.locale", "en");
+});
 
 const renderNF = () =>
   render(

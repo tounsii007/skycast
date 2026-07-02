@@ -54,8 +54,12 @@ test.describe("SkyCast smoke", () => {
 
     // Activating a different category updates aria-selected and the panel's
     // aria-labelledby link (the panel is re-pointed at the new tab).
-    await second.click();
-    await expect(second).toHaveAttribute("aria-selected", "true");
+    // Retried as a unit: a click that lands in the pre-hydration window is
+    // swallowed by the static SSR markup — re-click until React answers.
+    await expect(async () => {
+      await second.click();
+      expect(await second.getAttribute("aria-selected")).toBe("true");
+    }).toPass({ timeout: 20_000 });
     await expect(first).toHaveAttribute("aria-selected", "false");
 
     const panel = page.getByRole("tabpanel").first();

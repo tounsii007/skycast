@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 function bandLabel(v: number, locale: string) {
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   if (v < 1) return { t: t("Keine", "None", "Nulle"), c: "#22c55e" };
   if (v < 2.5) return { t: t("Niedrig", "Low", "Faible"), c: "#22c55e" };
   if (v < 3.5) return { t: t("Mittel", "Moderate", "Modéré"), c: "#facc15" };
@@ -46,7 +46,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const overall = +(maxVal / 5 * 12).toFixed(1);
   const overallBand = bandLabel(maxVal, locale);
 
-  const tt = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const tt = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   // 5-day pollen outlook (deterministic seasonal drift from the current peak).
   const outlook = Array.from({ length: 5 }, (_, i) => {
     const d = new Date(Date.now() + i * 86400000);
@@ -107,7 +107,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </Card>
 
         <Card className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle className="mb-3">{locale === "en" ? "Tips for allergy sufferers" : locale === "fr" ? "Conseils pour les allergiques" : "Tipps für Allergiker"}</CardTitle>
+          <CardTitle className="mb-3">{locale === "de" ? "Tipps für Allergiker" : locale === "fr" ? "Conseils pour les allergiques" : "Tips for allergy sufferers"}</CardTitle>
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {tips.map((t, i) => (
               <li key={i} className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-sm text-ink-muted">

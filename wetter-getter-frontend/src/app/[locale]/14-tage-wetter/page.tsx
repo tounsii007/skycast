@@ -29,7 +29,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     getModelCompare(city.lat, city.lon),
     getEnsemble(city.lat, city.lon),
   ]);
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const avgRain = Math.round(f.daily.reduce((a, d) => a + d.precipitationProbability, 0) / f.daily.length);
   const maxWind = Math.round(Math.max(...f.daily.map((d) => d.windSpeedMax)));
   const maxUv = Math.round(Math.max(...f.daily.map((d) => d.uvIndexMax)));

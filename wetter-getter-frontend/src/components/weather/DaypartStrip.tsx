@@ -23,7 +23,7 @@ function dominantCode(hours: HourForecast[]): number {
 export function DaypartStrip({ hours, locale }: { hours: HourForecast[]; locale: Locale }) {
   const parts: Part[] = RANGES.map((r) => ({
     key: r.key,
-    label: locale === "en" ? r.en : locale === "fr" ? r.fr : r.de,
+    label: locale === "de" ? r.de : locale === "fr" ? r.fr : r.en,
     hours: hours.filter((h) => {
       const hh = new Date(h.time).getHours();
       return hh >= r.from && hh < r.to;

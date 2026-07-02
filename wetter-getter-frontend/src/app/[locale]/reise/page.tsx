@@ -48,14 +48,14 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   ];
 
   const rating = (s: number) => {
-    const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+    const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
     if (s >= 8) return { t: t("Ausgezeichnet", "Excellent", "Excellent"), c: "#22c55e" };
     if (s >= 6) return { t: t("Gut", "Good", "Bon"), c: "#38bdf8" };
     if (s >= 4) return { t: t("Mäßig", "Fair", "Moyen"), c: "#facc15" };
     return { t: t("Ungünstig", "Poor", "Défavorable"), c: "#ef4444" };
   };
-  const riskLabel = wet ? (locale === "en" ? "Elevated (precipitation)" : locale === "fr" ? "Élevé (précipitations)" : "Erhöht (Niederschlag)") : (locale === "en" ? "Low" : locale === "fr" ? "Faible" : "Gering");
-  const tt = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const riskLabel = wet ? (locale === "de" ? "Erhöht (Niederschlag)" : locale === "fr" ? "Élevé (précipitations)" : "Elevated (precipitation)") : (locale === "de" ? "Gering" : locale === "fr" ? "Faible" : "Low");
+  const tt = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
 
   // 7-day outdoor-suitability outlook from the daily forecast.
   const outdoorDays = f.daily.slice(0, 7).map((d, i) => {

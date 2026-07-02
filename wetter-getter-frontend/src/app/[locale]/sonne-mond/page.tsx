@@ -38,7 +38,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const moonFmt = (d: Date | null) =>
     d ? new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz }).format(d) : "—";
   const dfmt = (d: Date) => d.toLocaleDateString(locale, { day: "2-digit", month: "long", year: "numeric" });
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   // Golden hour (≈1h after sunrise / before sunset) and blue hour (≈30min around twilight).
   const sr = day.sunrise, ss = day.sunset;
   const moonWeek = Array.from({ length: 7 }, (_, i) => {
@@ -86,11 +86,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </Card>
 
         <Card className="card-pad" hover={false}>
-          <CardTitle>{locale === "en" ? "Next full moon" : locale === "fr" ? "Prochaine pleine lune" : "Nächster Vollmond"}</CardTitle>
+          <CardTitle>{locale === "de" ? "Nächster Vollmond" : locale === "fr" ? "Prochaine pleine lune" : "Next full moon"}</CardTitle>
           <div className="mt-2 flex items-center gap-3"><span className="text-3xl">🌕</span><span className="text-lg font-semibold text-ink">{dfmt(full)}</span></div>
         </Card>
         <Card className="card-pad" hover={false}>
-          <CardTitle>{locale === "en" ? "Next new moon" : locale === "fr" ? "Prochaine nouvelle lune" : "Nächster Neumond"}</CardTitle>
+          <CardTitle>{locale === "de" ? "Nächster Neumond" : locale === "fr" ? "Prochaine nouvelle lune" : "Next new moon"}</CardTitle>
           <div className="mt-2 flex items-center gap-3"><span className="text-3xl">🌑</span><span className="text-lg font-semibold text-ink">{dfmt(nw)}</span></div>
         </Card>
 

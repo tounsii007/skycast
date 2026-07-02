@@ -179,7 +179,7 @@ export function LeafletMap({
   const nowIdx = activeFrames.findIndex((f) => f.time * 1000 > Date.now());
   const label = ft
     ? (idx >= (nowIdx === -1 ? activeFrames.length : nowIdx) && nowIdx !== -1
-        ? (locale === "en" ? "Now" : locale === "fr" ? "Maint." : "Jetzt")
+        ? (locale === "de" ? "Jetzt" : locale === "fr" ? "Maint." : "Now")
         : ft.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false }))
     : "";
 
@@ -208,8 +208,8 @@ export function LeafletMap({
       {radar && (
         <div className="absolute left-3 top-12 z-[500] mt-1 flex gap-1 rounded-xl border border-white/15 bg-base-900/70 p-1 backdrop-blur-md">
           {([
-            ["radar", locale === "en" ? "Rain" : locale === "fr" ? "Pluie" : "Regen"],
-            ["sat", locale === "en" ? "Clouds (sat)" : locale === "fr" ? "Nuages (sat)" : "Wolken (Sat)"],
+            ["radar", locale === "de" ? "Regen" : locale === "fr" ? "Pluie" : "Rain"],
+            ["sat", locale === "de" ? "Wolken (Sat)" : locale === "fr" ? "Nuages (sat)" : "Clouds (sat)"],
           ] as const).map(([k, lbl]) => (
             <button
               key={k}

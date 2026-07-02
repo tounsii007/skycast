@@ -47,7 +47,7 @@ export function SunPathCard({ forecast, dict }: { forecast: ForecastResponse; di
 
 // ── Severe alerts ─────────────────────────────────────────────────────────────
 export function SevereCard({ alerts, dict, locale }: { alerts: WeatherAlert[]; dict: Dict; locale: Locale }) {
-  const noWarn = locale === "en" ? "No active warnings in your region." : locale === "fr" ? "Aucune alerte active dans votre région." : "Aktuell keine Unwetterwarnungen in deiner Region.";
+  const noWarn = locale === "de" ? "Aktuell keine Unwetterwarnungen in deiner Region." : locale === "fr" ? "Aucune alerte active dans votre région." : "No active warnings in your region.";
   if (alerts.length === 0) {
     return (
       <Card className="card-pad">
@@ -72,7 +72,7 @@ export function SevereCard({ alerts, dict, locale }: { alerts: WeatherAlert[]; d
           <p className="mt-1 text-sm text-ink-muted">{top.detail}</p>
         </div>
         {alerts.length > 1 && (
-          <div className="mt-2 text-xs text-ink-muted">+{alerts.length - 1} {locale === "en" ? "more alerts" : locale === "fr" ? "autres alertes" : "weitere Warnungen"}</div>
+          <div className="mt-2 text-xs text-ink-muted">+{alerts.length - 1} {locale === "de" ? "weitere Warnungen" : locale === "fr" ? "autres alertes" : "more alerts"}</div>
         )}
         <Link href={`/${locale}/${SECTIONS.severe}`} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-cyan hover:underline">
           {dict.common.showMore} <ChevronRight className="h-4 w-4" />
@@ -176,7 +176,7 @@ export function MoonCard({ dict, locale }: { dict: Dict; locale: Locale }) {
 // ── Precipitation today ─────────────────────────────────────────────────────
 export function PrecipCard({ forecast, dict, locale }: { forecast: ForecastResponse; dict: Dict; locale?: Locale }) {
   const day = forecast.daily[0];
-  const rainWord = locale === "en" ? "Rain" : locale === "fr" ? "Pluie" : "Regen";
+  const rainWord = locale === "de" ? "Regen" : locale === "fr" ? "Pluie" : "Rain";
   return (
     <StatCard
       title={dict.metrics.precipToday}
@@ -210,10 +210,10 @@ export function PollenCard({ air, dict, locale }: { air: AirQuality; dict: Dict;
   const entries = Object.entries(air.pollen);
   const top = entries.reduce((a, b) => (b[1] > a[1] ? b : a), entries[0] ?? ["grass", 0]);
   const v = top[1] as number;
-  const band = v < 1 ? { t: locale === "en" ? "None" : locale === "fr" ? "Nulle" : "Keine", c: "#22c55e" }
-    : v < 2.5 ? { t: locale === "en" ? "Low" : locale === "fr" ? "Faible" : "Niedrig", c: "#22c55e" }
-    : v < 3.5 ? { t: locale === "en" ? "Moderate" : locale === "fr" ? "Modéré" : "Mittel", c: "#facc15" }
-    : { t: locale === "en" ? "High" : locale === "fr" ? "Élevé" : "Hoch", c: "#ef4444" };
+  const band = v < 1 ? { t: locale === "de" ? "Keine" : locale === "fr" ? "Nulle" : "None", c: "#22c55e" }
+    : v < 2.5 ? { t: locale === "de" ? "Niedrig" : locale === "fr" ? "Faible" : "Low", c: "#22c55e" }
+    : v < 3.5 ? { t: locale === "de" ? "Mittel" : locale === "fr" ? "Modéré" : "Moderate", c: "#facc15" }
+    : { t: locale === "de" ? "Hoch" : locale === "fr" ? "Élevé" : "High", c: "#ef4444" };
   const score = Math.round(v / 5 * 100);
   const label = names[top[0]]?.[locale as "de" | "en" | "fr"] ?? top[0];
   return (
@@ -247,10 +247,10 @@ export async function WaterTempCard({ forecast, city, dict, locale }: { forecast
   const avg = means.reduce((a, b) => a + b, 0) / (means.length || 1);
   const water = sst != null ? Math.round(sst) : Math.max(2, Math.min(29, Math.round(avg - 3)));
   const body = WATER_BODY[city.countryCode]?.[locale as "de" | "en" | "fr"]
-    ?? (locale === "en" ? "Surface" : locale === "fr" ? "Surface" : "Gewässer");
+    ?? (locale === "de" ? "Gewässer" : locale === "fr" ? "Surface" : "Surface");
   const src = sst != null
-    ? (locale === "en" ? "sea surface" : locale === "fr" ? "surface mer" : "Meeresoberfläche")
-    : (locale === "en" ? "est." : locale === "fr" ? "est." : "geschätzt");
+    ? (locale === "de" ? "Meeresoberfläche" : locale === "fr" ? "surface mer" : "sea surface")
+    : (locale === "de" ? "geschätzt" : locale === "fr" ? "est." : "est.");
   return (
     <StatCard
       title={dict.metrics.waterTemp}

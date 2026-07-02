@@ -28,7 +28,7 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
 
   const c = forecast.current;
   const kind = codeToKind(c.weatherCode);
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
 
   const width = size === "small" ? 240 : size === "medium" ? 320 : 380;
   const embed = `<iframe src="https://wettergetter.de/${locale}/widget?city=${city.slug}&size=${size}" width="${width}" height="${size === "large" ? 320 : size === "medium" ? 220 : 150}" style="border:0;border-radius:20px" loading="lazy"></iframe>`;

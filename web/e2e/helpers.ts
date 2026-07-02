@@ -247,6 +247,12 @@ export async function mockWeatherApis(page: Page): Promise<void> {
   await page.route("**/api/air**", (route) => route.fulfill({ json: airFixture() }));
   await page.route("**/api/warnings**", (route) => route.fulfill({ json: { warnings: [] } }));
   await page.route("**/api/severe**", (route) => route.fulfill({ json: { warnings: [] } }));
+  // Location auto-detect OVERRIDES the saved place on load by design (IP →
+  // device geolocation). Unmocked, the live IP lookup replaces the seeded
+  // Berlin with the caller's real city at a random moment — the single
+  // biggest flake source. Pin both geo endpoints to the seed city.
+  await page.route("**/api/location**", (route) => route.fulfill({ json: BERLIN }));
+  await page.route("**/api/revgeo**", (route) => route.fulfill({ json: BERLIN }));
   // Batched travel briefs (POST {lats, lons}) — Open-Meteo returns one entry
   // per coordinate; mirror the requested count so ranking code sees a full set.
   await page.route("**/api/briefs**", (route) => {

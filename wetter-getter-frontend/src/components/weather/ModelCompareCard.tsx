@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/Card";
 // ICON vs GFS vs ECMWF daily-max comparison — model transparency as a trust signal
 // (the feature Kachelmann/meteoblue differentiate with).
 export function ModelCompareCard({ days, locale }: { days: ModelCompareDay[]; locale: Locale }) {
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const fmtDay = (date: string) =>
     new Date(`${date}T12:00:00`).toLocaleDateString(locale === "en" ? "en-GB" : locale, { weekday: "short", day: "2-digit", month: "short" });
   const spread = (d: ModelCompareDay) => {

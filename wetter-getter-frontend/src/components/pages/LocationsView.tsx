@@ -40,14 +40,14 @@ export function LocationsView({ dict, locale }: { dict: Dict; locale: Locale }) 
       {/* Favorites */}
       <div className="mb-2 flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-          {locale === "en" ? "My places" : locale === "fr" ? "Mes lieux" : "Meine Orte"}
+          {locale === "de" ? "Meine Orte" : locale === "fr" ? "Mes lieux" : "My places"}
         </span>
         <span className="text-xs text-ink-faint">{mounted ? favCities.length : 0}</span>
       </div>
       <div className="mb-5 grid gap-2">
         {mounted && favCities.length === 0 && (
           <div className="rounded-xl border border-dashed border-white/10 p-4 text-center text-sm text-ink-muted">
-            {locale === "en" ? "No saved places yet — add one below." : locale === "fr" ? "Aucun lieu enregistré — ajoutez-en un ci-dessous." : "Noch keine Orte — füge unten einen hinzu."}
+            {locale === "de" ? "Noch keine Orte — füge unten einen hinzu." : locale === "fr" ? "Aucun lieu enregistré — ajoutez-en un ci-dessous." : "No saved places yet — add one below."}
           </div>
         )}
         {mounted && favCities.map((c) => (

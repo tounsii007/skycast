@@ -23,7 +23,7 @@ const FOOTER_COUNTRIES: { code: string; slug: string }[] = [
 const FOOTER_CITIES = CITIES.slice(0, 10);
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const cols: { title: string; links: { href: string; label: string }[] }[] = [
     {
       title: t("Wetter & Prognosen", "Weather & forecasts", "Météo & prévisions"),

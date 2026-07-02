@@ -361,7 +361,7 @@ export async function getAlerts(
   const alerts: WeatherAlert[] = [];
   const today = f.daily[0];
   if (!today) return alerts;
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const kind = codeToKind(today.weatherCode);
   if (kind === "storm") {
     alerts.push({ id: "storm", severity: "warning", icon: "zap",

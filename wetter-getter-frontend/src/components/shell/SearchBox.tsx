@@ -115,7 +115,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
         <div className="glass absolute z-50 mt-2 w-full overflow-hidden rounded-2xl border border-white/10 p-1.5 shadow-glass animate-fade-up">
           {showRecents && (
             <div className="px-3 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-faint">
-              {locale === "en" ? "Recent" : locale === "fr" ? "Récent" : "Zuletzt gesucht"}
+              {locale === "de" ? "Zuletzt gesucht" : locale === "fr" ? "Récent" : "Recent"}
             </div>
           )}
           {items.map((r, i) => (

@@ -42,7 +42,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   const history = (air.aqiForecast.length >= 2 ? air.aqiForecast : [air.aqi, air.aqi]).map((v) => Math.round(v));
   const histLabels = history.map((_, i) => `${String(i).padStart(2, "0")}:00`);
-  const t = (de: string, en: string, fr: string) => (locale === "en" ? en : locale === "fr" ? fr : de);
+  const t = (de: string, en: string, fr: string) => (locale === "de" ? de : locale === "fr" ? fr : en);
   const advice = air.aqi <= 50
     ? t("Die Luftqualität ist gut und birgt kaum Risiken.", "Air quality is good and poses little to no risk.", "La qualité de l’air est bonne et présente peu de risques.")
     : t("Empfindliche Personen sollten längere Anstrengung im Freien begrenzen.", "Sensitive groups should limit prolonged outdoor exertion.", "Les personnes sensibles devraient limiter les efforts prolongés en extérieur.");
