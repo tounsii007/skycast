@@ -121,6 +121,12 @@ export function mockAir(lat: number, lon: number): AirQuality {
       alder: +(rnd() * 4).toFixed(1),
       olive: +(rnd() * 3).toFixed(1),
     },
+    aqiTabs: {
+      today: Array.from({ length: 24 }, (_, i) => ({ x: `2026-07-03T${String(i).padStart(2, "0")}:00`, v: 25 + Math.round(18 * Math.sin(i / 3.5) + rnd() * 8) })),
+      yesterday: Array.from({ length: 24 }, (_, i) => ({ x: `2026-07-02T${String(i).padStart(2, "0")}:00`, v: 30 + Math.round(15 * Math.sin(i / 4) + rnd() * 8) })),
+      week: Array.from({ length: 7 }, (_, d) => ({ x: `2026-06-${27 + d}`, v: 28 + Math.round(rnd() * 25) })),
+      month: Array.from({ length: 30 }, (_, d) => ({ x: `2026-06-${(d % 30) + 1}`, v: 26 + Math.round(rnd() * 30) })),
+    },
     pollenHours: Array.from({ length: 24 }, (_, i) => +(Math.max(0, 2.2 + 1.8 * Math.sin((i - 8) / 3.2) + (rnd() - 0.5))).toFixed(1)),
     pollenHistory: Array.from({ length: 7 }, (_, d) => +(Math.max(0.3, 2.5 + 1.5 * Math.sin(d / 1.7) + (rnd() - 0.5))).toFixed(1)),
     aqiForecast: Array.from({ length: 24 }, (_, i) => 20 + Math.floor(seeded(i + lat)() * 70)),

@@ -94,6 +94,12 @@ export interface AirQuality {
   pollen: Record<string, number>;
   pollenHours: number[];
   pollenHistory: number[];
+  aqiTabs: {
+    today: { x: string; v: number }[];
+    yesterday: { x: string; v: number }[];
+    week: { x: string; v: number }[];
+    month: { x: string; v: number }[];
+  };
   aqiForecast: number[];
 }
 

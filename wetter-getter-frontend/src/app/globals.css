@@ -109,6 +109,19 @@ html[data-theme="light"] .glass {
     border-color: rgba(56, 189, 248, 0.35);
     box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 18px 48px rgba(37, 99, 235, 0.20);
   }
+  @keyframes air-drift {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    12% { opacity: var(--p-op, 0.5); }
+    88% { opacity: var(--p-op, 0.5); }
+    100% { transform: translate3d(var(--p-dx, 40px), var(--p-dy, -70px), 0); opacity: 0; }
+  }
+  .air-particle {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.9) 0%, rgba(56, 189, 248, 0) 70%);
+    animation: air-drift var(--p-dur, 9s) linear infinite;
+    pointer-events: none;
+  }
   .hero-panel {
     background: linear-gradient(135deg, #0d1a2e 0%, #101c30 50%, #0b1220 100%);
   }

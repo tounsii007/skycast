@@ -7,7 +7,7 @@ import { getAir } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { SECTIONS } from "@/components/shell/nav";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { AirHero } from "@/components/air/AirHero";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Ring } from "@/components/ui/Ring";
 import { InteractiveSparkline } from "@/components/ui/InteractiveSparkline";
@@ -26,6 +26,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const { locale, dict, city } = await resolvePage(params, searchParams);
   const air = await getAir(city.lat, city.lon);
   const band = aqiBand(air.aqi, locale);
+  const updated = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }) + (locale === "de" ? " Uhr" : "");
 
   const pollutants: { label: string; value: number; unit: string; limit: number }[] = [
     { label: dict.aqiPollutants.pm25, value: air.pm25, unit: "µg/m³", limit: 25 },
@@ -55,8 +56,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   ];
 
   return (
-    <div className="mx-auto max-w-5xl">
-      <PageHeader title={`${dict.cards.airQuality} · ${city.name}`} subtitle={dict.pages.airSub} />
+    <div className="mx-auto max-w-7xl overflow-x-clip">
+      <AirHero city={city} dict={dict} locale={locale} aqiColor={band.color} updated={updated} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="card-pad" hover={false}>
           <CardTitle>{dict.cards.airQuality}</CardTitle>

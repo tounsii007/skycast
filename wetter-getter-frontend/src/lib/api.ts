@@ -177,7 +177,7 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
     current: ["us_aqi", "pm2_5", "pm10", "ozone", "nitrogen_dioxide", "sulphur_dioxide", "carbon_monoxide", "dust"].join(","),
     hourly: ["us_aqi", "alder_pollen", "birch_pollen", "grass_pollen", "mugwort_pollen", "olive_pollen", "ragweed_pollen"].join(","),
     forecast_days: "1",
-    past_days: "7",
+    past_days: "31",
   });
   const d = await fetchJson(`${OM_AIR}?${params}`, 1800);
   const c = d.current ?? {};
@@ -187,15 +187,34 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
   // grains/m³ → 0–5 via square root so peak season doesn't saturate the dial
   // (25 ≈ 2.5 "Mittel", 50 ≈ 3.5 "Hoch", 100+ ≈ 5 "Sehr hoch").
   const pnorm = (raw: number) => +Math.min(5, Math.sqrt(Math.max(0, raw ?? 0)) / 2).toFixed(1);
-  // With past_days=7 the hourly arrays hold 8 days; "today" starts at index 168.
-  const TODAY = 7 * 24;
+  // With past_days=31 the hourly arrays hold 32 days; "today" starts at PAST_DAYS*24.
+  const PAST_DAYS = 31;
+  const TODAY = PAST_DAYS * 24;
   const firstNum = (arr: number[]) => (arr ?? []).slice(TODAY).find((x) => x != null) ?? 0;
   const pollenArrs = [h.grass_pollen, h.birch_pollen, h.mugwort_pollen, h.ragweed_pollen, h.alder_pollen, h.olive_pollen];
   const maxAt = (i: number) => pnorm(Math.max(0, ...pollenArrs.map((a) => (a?.[i] ?? 0))));
   const pollenHours = Array.from({ length: 24 }, (_, i) => maxAt(TODAY + i));
   const pollenHistory = Array.from({ length: 7 }, (_, d) =>
-    Math.max(...Array.from({ length: 24 }, (_, i) => maxAt((d + 1) * 24 + i)))
+    Math.max(...Array.from({ length: 24 }, (_, i) => maxAt((PAST_DAYS - 6 + d) * 24 + i)))
   );
+  // AQI tab series for the air-quality dashboard: today/yesterday hourly, 7/30 days daily avg.
+  const aqiArr: number[] = h.us_aqi ?? [];
+  const times: string[] = h.time ?? [];
+  const hourPts = (day0: number) =>
+    Array.from({ length: 24 }, (_, i) => ({ x: times[day0 + i] ?? "", v: Math.round(aqiArr[day0 + i] ?? 0) }));
+  const dayAvg = (days: number) =>
+    Array.from({ length: days }, (_, d) => {
+      const start = (PAST_DAYS - days + 1 + d) * 24;
+      const vals = aqiArr.slice(start, start + 24).filter((v) => v != null);
+      const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+      return { x: (times[start] ?? "").slice(0, 10), v: Math.round(avg) };
+    });
+  const aqiTabs = {
+    today: hourPts(TODAY),
+    yesterday: hourPts(TODAY - 24),
+    week: dayAvg(7),
+    month: dayAvg(30),
+  };
   return {
     aqi,
     category: cat,
@@ -216,6 +235,7 @@ async function openMeteoAir(lat: number, lon: number): Promise<AirQuality> {
     },
     pollenHours,
     pollenHistory,
+    aqiTabs,
     aqiForecast: (h.us_aqi ?? []).slice(TODAY, TODAY + 24),
   };
 }
