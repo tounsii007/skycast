@@ -53,7 +53,7 @@ export function InteractiveSparkline({
         <path d={line} fill="none" stroke={color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         {active != null && (
           <>
-            <line x1={ax} y1={0} x2={ax} y2={H} stroke="rgba(255,255,255,0.28)" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
+            <line x1={ax} y1={0} x2={ax} y2={H} stroke="rgb(var(--ink-muted) / 0.5)" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
             <circle cx={ax} cy={ay} r={4} fill={color} stroke="#0b1628" strokeWidth={2} vectorEffect="non-scaling-stroke" />
           </>
         )}

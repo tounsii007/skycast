@@ -21,7 +21,7 @@ export function EnsembleBand({ days, locale }: { days: EnsembleDay[]; locale: Lo
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Ensemble">
       {[lo, Math.round((lo + hi) / 2), hi].map((v) => (
         <g key={v}>
-          <line x1={PAD} x2={W - PAD} y1={y(v)} y2={y(v)} stroke="rgba(255,255,255,0.07)" strokeWidth="1" />
+          <line x1={PAD} x2={W - PAD} y1={y(v)} y2={y(v)} stroke="var(--chart-grid)" strokeWidth="1" />
           <text x={4} y={y(v) + 3} fontSize="10" fill="rgba(148,163,184,0.9)">{v}°</text>
         </g>
       ))}
