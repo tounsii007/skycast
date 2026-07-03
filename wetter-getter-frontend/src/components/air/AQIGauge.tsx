@@ -40,25 +40,26 @@ export function AQIGauge({ aqi, label, color }: { aqi: number; label: string; co
     return () => cancelAnimationFrame(raf.current);
   }, [target]);
 
-  const C = 110, CY = 118, R = 88;
+  const C = 110, CY = 112, R = 86;
+  const SWEEP = 250, START = 90 + SWEEP / 2; // open at the bottom, like the mock
   const f = frac(aqi);
-  const N = 66; // ticks
+  const N = 84; // ticks
   const pos = (fr: number) => {
-    const a = Math.PI * (1 - fr);
+    const a = ((START - fr * SWEEP) * Math.PI) / 180;
     return { x: +(C + R * Math.cos(a)).toFixed(2), y: +(CY - R * Math.sin(a)).toFixed(2) };
   };
   const marker = pos(f);
 
   return (
     <div className="relative mx-auto w-full max-w-[280px]" role="img" aria-label={`${label}: ${target} AQI`}>
-      <svg viewBox="0 0 220 132" className="w-full">
+      <svg viewBox="0 0 220 190" className="w-full">
         {Array.from({ length: N }, (_, i) => {
           const fr = (i + 0.5) / N;
           const lit = fr <= f;
-          const a = Math.PI * (1 - fr);
+          const a = ((START - fr * SWEEP) * Math.PI) / 180;
           // toFixed: identical string on server & client (raw doubles differ in the last digit → hydration mismatch)
-          const x1 = (C + (R - 7) * Math.cos(a)).toFixed(2), y1 = (CY - (R - 7) * Math.sin(a)).toFixed(2);
-          const x2 = (C + (R + 7) * Math.cos(a)).toFixed(2), y2 = (CY - (R + 7) * Math.sin(a)).toFixed(2);
+          const x1 = (C + (R - 8) * Math.cos(a)).toFixed(2), y1 = (CY - (R - 8) * Math.sin(a)).toFixed(2);
+          const x2 = (C + (R + 8) * Math.cos(a)).toFixed(2), y2 = (CY - (R + 8) * Math.sin(a)).toFixed(2);
           return (
             <line
               key={i}
@@ -74,10 +75,10 @@ export function AQIGauge({ aqi, label, color }: { aqi: number; label: string; co
         <circle cx={marker.x} cy={marker.y} r={9.5} fill={color} opacity={0.25} />
         <circle cx={marker.x} cy={marker.y} r={5} fill={color} stroke="var(--pt-stroke)" strokeWidth={2} />
         {/* endpoints */}
-        <text x={C - R} y={CY + 13} textAnchor="middle" fontSize={8.5} className="fill-ink-muted">0</text>
-        <text x={C + R} y={CY + 13} textAnchor="middle" fontSize={8.5} className="fill-ink-muted">500</text>
+        <text x={(C + (R + 2) * Math.cos(((START) * Math.PI) / 180)).toFixed(1)} y={(CY - (R + 2) * Math.sin((START * Math.PI) / 180) + 16).toFixed(1)} textAnchor="middle" fontSize={8.5} className="fill-ink-muted">0</text>
+        <text x={(C + (R + 2) * Math.cos(((START - SWEEP) * Math.PI) / 180)).toFixed(1)} y={(CY - (R + 2) * Math.sin(((START - SWEEP) * Math.PI) / 180) + 16).toFixed(1)} textAnchor="middle" fontSize={8.5} className="fill-ink-muted">500</text>
       </svg>
-      <div className="pointer-events-none absolute inset-x-0 bottom-1 text-center">
+      <div className="pointer-events-none absolute inset-x-0 top-[38%] text-center">
         <div className="text-5xl font-bold tabular-nums tracking-tight text-ink" style={{ textShadow: `0 0 26px ${color}55` }}>
           {shown}
         </div>

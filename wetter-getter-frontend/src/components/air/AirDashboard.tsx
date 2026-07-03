@@ -13,7 +13,7 @@ import { PollutantCard } from "@/components/air/PollutantCard";
 import { AQIChart } from "@/components/air/AQIChart";
 import { AQIScaleCard } from "@/components/air/AQIScaleCard";
 import { ActivityScores } from "@/components/air/ActivityScores";
-import { Moon, Maximize2, Shield, AppWindow, TreePine, Car as CarIcon, Factory as FactoryIcon, Flower2 as PollenIcon, CloudSun } from "lucide-react";
+import { Moon, Maximize2, Shield, AppWindow, TreePine, Car as CarIcon, Factory as FactoryIcon, Flower2 as PollenIcon, CloudSun, Info } from "lucide-react";
 import { LeafletMap } from "@/components/map/LeafletMap";
 import { withLoc } from "@/lib/loc-link";
 import { Haze, Cloud, Sun, Car, Factory, Flame, ArrowRight } from "lucide-react";
@@ -90,7 +90,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
         <div className="grid min-w-0 grid-cols-1 content-start gap-4 lg:grid-cols-2">
         <Card className="card-pad relative overflow-hidden" hover={false}>
           <div aria-hidden className="pointer-events-none absolute -right-14 -top-16 h-52 w-52 rounded-full blur-3xl transition-colors duration-700" style={{ background: `${band.color}24` }} />
-          <CardTitle>{dict.cards.airQuality}</CardTitle>
+          <CardTitle>{dict.cards.airQuality} (AQI)<span title={dict.airPage.scaleTitle} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
           <div className="relative mt-2">
             <AQIGauge aqi={air.aqi} label={band.label} color={band.color} />
             <p className="mx-auto mt-3 max-w-[300px] text-center text-sm leading-relaxed text-ink-muted">{advice}</p>
@@ -103,7 +103,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
             <div className="mt-4 flex items-center gap-3 rounded-xl border p-3" style={{ borderColor: `${band.color}33`, background: `${band.color}0f` }}>
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-2xl" style={{ background: `${band.color}1a` }}>🌿</span>
               <div className="min-w-0">
-                <div className="text-[13px] font-semibold text-ink">{dict.cards.healthAdvice}</div>
+                <div className="text-[13px] font-semibold text-ink">{dict.airPage.healthImpact}</div>
                 <div className="text-xs leading-relaxed text-ink-muted">{advice}</div>
               </div>
             </div>
