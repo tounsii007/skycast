@@ -43,7 +43,7 @@ export async function resolveCity(
       lat: place.latitude, lon: place.longitude, population: place.population ?? undefined,
       // District/village → which city it belongs to (hero shows "Name · Parent",
       // and the parent's photo is the image fallback for photo-less places).
-      parent: (await parentCityName(place.latitude, place.longitude, place.population ?? 0, place.featureCode, place.countryCode, place.id)) ?? undefined,
+      parent: (await parentCityName(place.latitude, place.longitude, place.population ?? 0, place.featureCode, place.countryCode, place.id, place.admin1, place.name)) ?? undefined,
       image: null as string | null,
     };
     ref.image = await bestImage(citySlug, place.name, place.countryCode, ref.parent ?? undefined, place.latitude, place.longitude);

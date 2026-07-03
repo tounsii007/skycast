@@ -199,20 +199,41 @@ export async function reverseGeocode(lat: number, lon: number): Promise<GeoPlace
       country: r.country_name ?? r.country_code, countryCode: r.country_code,
       admin1: r.admin1_code ?? "", timezone: r.timezone ?? "auto",
       population: pop, featureCode: r.feature_code ?? "",
-      parent: await parentCityName(r.latitude, r.longitude, pop ?? 0, r.feature_code ?? "", r.country_code, Number(r.id)),
+      parent: await parentCityName(r.latitude, r.longitude, pop ?? 0, r.feature_code ?? "", r.country_code, Number(r.id), r.admin1_code, r.name),
     };
   } catch { return null; }
 }
 
+// admin1 region (governorate / state / province) display name for a GeoNames code like
+// 'TN.15' → "Monastir". Cached (~4k rows). The fallback "parent" for a remote village that
+// has no prominent city nearby, so it still gets geographic context.
+const _admin1Cache = new Map<string, string | null>();
+export async function admin1Name(code?: string | null): Promise<string | null> {
+  if (!code) return null;
+  if (_admin1Cache.has(code)) return _admin1Cache.get(code)!;
+  const p = getPool();
+  if (!p) return null;
+  try {
+    const { rows } = await p.query(`SELECT name FROM regions WHERE code = $1 LIMIT 1`, [code]);
+    const n = (rows[0]?.name as string) ?? null;
+    _admin1Cache.set(code, n);
+    return n;
+  } catch { return null; }
+}
+
 // Which CITY a district/village belongs to: the nearest prominent (pop ≥ 15k, non-PPLX)
-// place nearby. NULL for sizeable places themselves, and when a metropolis sits at the
-// same coords (that's a duplicate row of the city itself, not its parent).
+// place nearby. When there is none (a remote village), fall back to the admin1 REGION
+// (governorate/state) so the place still shows context ("Zouila · Mahdia" when Mahdia is
+// near; "Village · Gouvernement Monastir" when no city is). NULL for sizeable places
+// themselves, and when a metropolis sits at the same coords (a duplicate row of the city).
 export async function parentCityName(
-  lat: number, lon: number, population: number, featureCode: string, cc?: string, excludeId?: number
+  lat: number, lon: number, population: number, featureCode: string, cc?: string, excludeId?: number,
+  admin1Code?: string | null, placeName?: string
 ): Promise<string | null> {
   if (population >= 15000) return null;
   const p = getPool();
   if (!p) return null;
+  const sameName = (s: string) => Boolean(placeName) && s.toLowerCase() === placeName!.toLowerCase();
   try {
     const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
     const { rows } = await p.query(
@@ -229,9 +250,11 @@ export async function parentCityName(
       [lat, lon, cosLat, cc ?? null, excludeId ?? null]
     );
     const b = rows[0];
-    if (!b) return null;
-    if (featureCode !== "PPLX" && Number(b.population) >= 150000 && Number(b.dist2) < 0.000225) return null;
-    return b.name as string;
+    const cityOk = b && !(featureCode !== "PPLX" && Number(b.population) >= 150000 && Number(b.dist2) < 0.000225);
+    if (cityOk && !sameName(b.name)) return b.name as string;
+    // No prominent city nearby → the admin1 region (unless it repeats the place's name).
+    const region = await admin1Name(admin1Code);
+    return region && !sameName(region) ? region : null;
   } catch { return null; }
 }
 
@@ -257,12 +280,24 @@ export async function parentCityForCoords(lat: number, lon: number, cc?: string,
       [lat, lon, cosLat, cc ?? null]
     );
     const b = rows[0];
-    if (!b) return null;
-    // Suppress the parent only when the location IS that city — i.e. the nearest city
-    // shares the place's name (a distinct nearby locality like Zouila 1 km from Mahdia
-    // must still show its parent, so distance alone is NOT the criterion).
-    if (placeName && (b.name as string).toLowerCase() === placeName.toLowerCase()) return null;
-    return b.name as string;
+    const same = (s: string) => Boolean(placeName) && s.toLowerCase() === placeName!.toLowerCase();
+    // A nearby city — but suppress it only when the location IS that city (same name); a
+    // distinct nearby locality (Zouila 1 km from Mahdia) still shows its parent, so distance
+    // alone is NOT the criterion.
+    if (b && !same(b.name)) return b.name as string;
+    // No prominent city nearby → the admin1 REGION (governorate/state) of the nearest place,
+    // so a remote village still gets context ("Village · Gouvernement Monastir, Tunesien").
+    const { rows: nr } = await p.query(
+      `SELECT admin1_code FROM places
+        WHERE ($3::text IS NULL OR country_code = $3)
+          AND latitude BETWEEN $1::float8 - 0.2 AND $1::float8 + 0.2
+          AND longitude BETWEEN $2::float8 - 0.3 AND $2::float8 + 0.3
+        ORDER BY (latitude - $1::float8)^2 + ((longitude - $2::float8) * $4::float8)^2 ASC
+        LIMIT 1`,
+      [lat, lon, cc ?? null, cosLat]
+    );
+    const region = await admin1Name(nr[0]?.admin1_code);
+    return region && !same(region) ? region : null;
   } catch { return null; }
 }
 
