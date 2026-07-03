@@ -702,7 +702,11 @@ export async function recordFeedback(slug: string, cc: string, verdict: Verdict)
   if (!p) return;
   try {
     await ensureFeedbackTable(p);
-    const col = verdict === "accurate" ? "accurate_count" : "off_count";
+    // ${col} is interpolated into the SQL text (a column name can't be a $N placeholder), so it
+    // MUST come from a fixed allowlist — never from the caller. Map through a literal table and
+    // bail on anything unexpected, so the interpolation is provably one of two constants.
+    const col = ({ accurate: "accurate_count", off: "off_count" } as const)[verdict];
+    if (!col) return;
     await p.query(
       `INSERT INTO place_feedback (slug, country_code, ${col}, last_vote)
          VALUES ($1, $2, 1, now())

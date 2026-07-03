@@ -62,9 +62,13 @@ export function buildPlaceSearchSql(
   where: string; isPrefix: string; isExact: string; innerTail: string;
   pIdx: number; lIdx: number; xIdx: number; params: (string | number)[];
 } | null {
-  const ql = query.trim().toLowerCase();
-  const tokens = ql.split(/\s+/).filter(Boolean);
+  const ql = query.trim().toLowerCase().slice(0, 100); // bound input length (DoS robustness)
+  const tokens = ql.split(/\s+/).filter(Boolean).slice(0, 8); // bound the AND-chain length
   if (tokens.length === 0) return null;
+  // popFloor is the ONLY value interpolated straight into the SQL text (everything else is a
+  // $N placeholder). Force it to a bare non-negative integer so it can never carry anything
+  // but digits — belt-and-suspenders even though callers only pass the numeric default.
+  const floor = Number.isFinite(popFloor) ? Math.max(0, Math.floor(popFloor)) : 5000;
   const fold = (c: string) => `f_unaccent(lower(${c}))`;
   const matches = (i: number) =>
     `(${fold("ascii_name")} LIKE f_unaccent($${i}) OR ${fold("name")} LIKE f_unaccent($${i}))`;
@@ -79,7 +83,7 @@ export function buildPlaceSearchSql(
   const shortSub = single && tokens[0].length === 3; // 3 chars → substring "%sou%", still floored
   const floored = prefixScan || shortSub;
   const where = floored
-    ? `(population >= ${popFloor} AND ${matches(1)})`
+    ? `(population >= ${floor} AND ${matches(1)})`
     : tokens.map((_, i) => matches(i + 1)).join(" AND ");
   const isPrefix = matches(pIdx);
   const isExact = `(${fold("name")} = f_unaccent($${xIdx}) OR ${fold("ascii_name")} = f_unaccent($${xIdx}))`;
