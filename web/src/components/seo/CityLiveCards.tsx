@@ -21,6 +21,7 @@ import {
   WindCard,
 } from "@/components/dashboard/Metrics";
 import { NextHoursTempCard, NextHoursPrecipCard } from "@/components/dashboard/NextHours";
+import { NowcastCard } from "@/components/dashboard/NowcastCard";
 import { StatsChart } from "@/components/dashboard/StatsChart";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
@@ -53,6 +54,10 @@ export function CityLiveCards({ forecast, place }: { forecast: Forecast; place: 
             <HumidityCard />
             <PressureCard />
             <VisibilityCard />
+          </motion.div>
+          {/* Minute nowcast — the next 2h of precip at 15-min radar resolution. */}
+          <motion.div variants={item}>
+            <NowcastCard />
           </motion.div>
           {/* 48h temperature heatstrip + 24h precip bars. */}
           <motion.div variants={item} className="grid items-start gap-4 lg:grid-cols-2">

@@ -5,7 +5,41 @@ import {
   blendNowcastPrecip,
   hourIndexFor,
   applyNowcastToBody,
+  extractNowcast,
 } from "./nowcast-blend";
+
+describe("extractNowcast", () => {
+  it("returns [] when there is no minutely_15 block", () => {
+    expect(extractNowcast({ current: { time: "2026-07-03T09:00" } })).toEqual([]);
+    expect(extractNowcast({})).toEqual([]);
+    expect(extractNowcast(null)).toEqual([]);
+  });
+
+  it("takes the next N buckets at/after current.time with mm + probability", () => {
+    const body = {
+      current: { time: "2026-07-03T09:05" },
+      minutely_15: {
+        time: ["2026-07-03T08:45", "2026-07-03T09:00", "2026-07-03T09:15", "2026-07-03T09:30"],
+        precipitation: [1.0, 0.5, 0.2, 0],
+        precipitation_probability: [90, 80, 40, 10],
+      },
+    };
+    const out = extractNowcast(body, 2);
+    // now = "2026-07-03T09:05"; first bucket with time >= now is 09:15 (09:00 is past).
+    expect(out.length).toBe(2);
+    expect(out[0]).toEqual({ time: "2026-07-03T09:15", precipitation: 0.2, precipitationProbability: 40 });
+    expect(out[1]).toEqual({ time: "2026-07-03T09:30", precipitation: 0, precipitationProbability: 10 });
+  });
+
+  it("coerces null/missing precip to 0 and rounds probability", () => {
+    const out = extractNowcast({
+      current: { time: "2026-07-03T09:00" },
+      minutely_15: { time: ["2026-07-03T09:00"], precipitation: [null], precipitation_probability: [55.6] },
+    });
+    expect(out[0].precipitation).toBe(0);
+    expect(out[0].precipitationProbability).toBe(56);
+  });
+});
 
 describe("nowcastWeight", () => {
   it("decays linearly from 1 at k=0 to 0 at the horizon", () => {

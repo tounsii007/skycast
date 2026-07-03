@@ -81,6 +81,16 @@ export interface DayPoint {
   windGustsMax: number;
 }
 
+/** One 15-minute radar-nowcast bucket (Open-Meteo minutely_15). Drives the
+ *  near-term "next 2 hours" precip timeline. */
+export interface NowcastPoint {
+  time: string;
+  /** Precipitation in this 15-min bucket, mm. */
+  precipitation: number;
+  /** Precipitation probability, %. */
+  precipitationProbability: number;
+}
+
 export interface Forecast {
   latitude: number;
   longitude: number;
@@ -88,6 +98,9 @@ export interface Forecast {
   current: CurrentWeather;
   hourly: HourPoint[];
   daily: DayPoint[];
+  /** Next ~2h at 15-min resolution (radar-nowcast). Absent where Open-Meteo has no
+   *  minutely coverage or on the MET Norway fallback — the card hides itself then. */
+  nowcast?: NowcastPoint[];
   /** Spread (°C) of the blended models' current temperature — a confidence signal
    *  (small = models agree). Absent/0 when unknown (single-model / MET Norway fallback). */
   tempSpread?: number;

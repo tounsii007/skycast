@@ -63,6 +63,38 @@ export function hourIndexFor(hourlyTimes: string[], isoNow: string): number {
   return i >= 0 ? i : 0;
 }
 
+/** Extract a compact minutely-nowcast series (the next [count] 15-min buckets at/after
+ *  `current.time`) from a parsed Open-Meteo body's minutely_15 block. Returns [] when
+ *  there's no minutely coverage (most regions / the MET Norway fallback), so the caller
+ *  can attach it unconditionally and the UI hides an empty series. Pure + defensive. */
+export function extractNowcast(body: unknown, count = 8): Array<{ time: string; precipitation: number; precipitationProbability: number }> {
+  try {
+    const b = body as {
+      current?: { time?: string };
+      minutely_15?: { time?: string[]; precipitation?: Array<number | null>; precipitation_probability?: Array<number | null> };
+    };
+    const times = b.minutely_15?.time;
+    const precip = b.minutely_15?.precipitation;
+    if (!Array.isArray(times) || times.length === 0 || !Array.isArray(precip)) return [];
+    const prob = b.minutely_15?.precipitation_probability ?? [];
+    const now = (b.current?.time ?? "").slice(0, 16);
+    let start = times.findIndex((t) => t.slice(0, 16) >= now);
+    if (start < 0) start = 0;
+    const out: Array<{ time: string; precipitation: number; precipitationProbability: number }> = [];
+    for (let i = start; i < Math.min(start + count, times.length); i++) {
+      const p = precip[i];
+      out.push({
+        time: times[i],
+        precipitation: typeof p === "number" && Number.isFinite(p) ? p : 0,
+        precipitationProbability: Math.round(Number(prob[i]) || 0),
+      });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
 /** Blend the near-term hourly precipitation of a parsed forecast body in place using
  *  its minutely_15 precipitation. Defensive no-op when any required field is absent or
  *  malformed (so a body without minutely_15 — most regions/fallbacks — is unchanged). */

@@ -23,7 +23,7 @@ import {
 import { fetchMetNoForecast } from "../_metno";
 import { FORECAST_CURRENT_VARS, FORECAST_HOURLY_VARS, FORECAST_DAILY_VARS } from "@/lib/open-meteo-fields";
 import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
-import { applyNowcastToBody } from "@/lib/nowcast-blend";
+import { applyNowcastToBody, extractNowcast } from "@/lib/nowcast-blend";
 
 // Live weather → 15 min (see CACHE.WEATHER). met.no fallback responses below reuse it.
 const CACHE_CONTROL = CACHE.WEATHER;
@@ -92,7 +92,7 @@ async function __GET(req: Request): Promise<Response> {
   const upstream =
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
     `&current=${FORECAST_CURRENT_VARS}&hourly=${FORECAST_HOURLY_VARS}&daily=${FORECAST_DAILY_VARS}` +
-    `&minutely_15=precipitation` + // radar nowcast for the near-term blend (stripped below)
+    `&minutely_15=precipitation,precipitation_probability` + // radar nowcast: near-term blend + compact card series (minutely_15 stripped below)
     `&models=${FORECAST_MODELS}` +
     `&timezone=auto&forecast_days=15`;
 
@@ -115,6 +115,9 @@ async function __GET(req: Request): Promise<Response> {
     try {
       const parsed = blendForecastBody(JSON.parse(om.body)) as Record<string, unknown>;
       applyNowcastToBody(parsed);
+      // Keep a compact next-2h series for the minute-nowcast card, THEN strip the
+      // bulky raw minutely_15 (consumed server-side) so the response stays lean.
+      parsed.nowcast = extractNowcast(parsed);
       delete parsed.minutely_15;
       body = JSON.stringify(parsed);
     } catch {

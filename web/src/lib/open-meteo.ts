@@ -199,6 +199,8 @@ export interface RawForecast {
   current: ForecastCurrent;
   hourly: ForecastHourly;
   daily?: ForecastDaily;
+  /** Compact next-2h minutely nowcast injected by the /api/forecast route. */
+  nowcast?: Array<{ time: string; precipitation: number; precipitationProbability: number }>;
 }
 
 // The exact current/hourly/daily variable sets now live SERVER-SIDE in the
@@ -319,6 +321,7 @@ export function mapRawForecast(d: RawForecast): Forecast {
     current,
     hourly,
     daily,
+    nowcast: Array.isArray(d.nowcast) && d.nowcast.length ? d.nowcast : undefined,
     tempSpread: num(d.current.temperature_2m_spread),
   };
 }
