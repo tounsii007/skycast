@@ -51,7 +51,7 @@ export function AQIChart({
 
   const data = tabs[tab].filter((p) => p.x);
   const hourly = tab === "today" || tab === "yesterday";
-  const W = 760, H = 240, PX = 42, PT = 18, PB = 30;
+  const W = 760, H = 320, PX = 46, PT = 20, PB = 34;
   const maxV = Math.max(100, ...data.map((p) => p.v)) * 1.08;
   const x = (i: number) => PX + (i * (W - 2 * PX)) / Math.max(1, data.length - 1);
   const y = (v: number) => PT + (1 - v / maxV) * (H - PT - PB);
@@ -109,7 +109,7 @@ export function AQIChart({
           {[0, 0.25, 0.5, 0.75, 1].map((g) => (
             <g key={g}>
               <line x1={PX} x2={W - PX} y1={y(maxV * g)} y2={y(maxV * g)} stroke="var(--chart-grid)" strokeWidth="1" />
-              <text x={PX - 8} y={y(maxV * g) + 3} textAnchor="end" fontSize="9.5" className="fill-ink-muted">
+              <text x={PX - 8} y={y(maxV * g) + 3} textAnchor="end" fontSize="11" className="fill-ink-muted">
                 {Math.round(maxV * g)}
               </text>
             </g>
@@ -125,7 +125,7 @@ export function AQIChart({
             const step = Math.ceil(data.length / 7);
             if (i % step !== 0 && i !== data.length - 1) return null;
             return (
-              <text key={p.x} x={x(i)} y={H - 8} textAnchor="middle" fontSize="9.5" className="fill-ink-muted">
+              <text key={p.x} x={x(i)} y={H - 10} textAnchor="middle" fontSize="11" className="fill-ink-muted">
                 {xLabel(p)}
               </text>
             );
@@ -143,8 +143,8 @@ export function AQIChart({
         {/* glass tooltip */}
         {hover != null && hv && (
           <div
-            className="pointer-events-none absolute z-20 w-56 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0c182ae6] p-3 shadow-2xl backdrop-blur-xl transition-opacity duration-150"
-            style={{ left: `${(x(hover) / W) * 100}%`, top: 0 }}
+            className="pointer-events-none absolute z-20 w-52 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0c182ae6] p-2.5 shadow-2xl backdrop-blur-xl transition-opacity duration-150"
+            style={{ left: `${Math.min(84, Math.max(16, (x(hover) / W) * 100))}%`, top: 6 }}
           >
             <div className="flex items-center justify-between text-xs text-[#cbd5e1]">
               <span>{xLabel(hv)}</span>
@@ -152,7 +152,7 @@ export function AQIChart({
                 {hv.v <= 100 ? <Check className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />} {ratingFor(hv.v)}
               </span>
             </div>
-            <div className="mt-1 text-2xl font-bold tabular-nums text-white">AQI {hv.v}</div>
+            <div className="mt-0.5 text-xl font-bold tabular-nums text-white">AQI {hv.v}</div>
             <div className="mt-1 text-[11px] leading-relaxed text-[#cbd5e1]">{adviceFor(hv.v)}</div>
           </div>
         )}

@@ -120,7 +120,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
           </div>
         </Card>
 
-        <Card className="card-pad lg:col-span-1" hover={false}>
+        <Card className="card-pad self-start lg:col-span-1" hover={false}>
           <CardTitle>{dict.cards.aqiHistory}</CardTitle>
           <div className="mb-2 mt-1 text-xs text-ink-muted">{dict.airPage.hoverDetails}</div>
           <AQIChart
