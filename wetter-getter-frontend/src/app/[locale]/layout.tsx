@@ -94,6 +94,11 @@ export default async function LocaleLayout({
 
   return (
     <html lang={LOCALE_META[locale].htmlLang} data-theme="dark" suppressHydrationWarning className={inter.variable}>
+      {/* The LCP hero photo is an unoptimized cross-origin image from Wikimedia; warming the
+          DNS+TCP+TLS connection shaves the handshake off the largest-paint request. React 19
+          hoists these <link> tags into <head> automatically. */}
+      <link rel="preconnect" href="https://upload.wikimedia.org" />
+      <link rel="dns-prefetch" href="https://upload.wikimedia.org" />
       <body className="font-sans antialiased">
         <SettingsProvider>
           <div className="flex min-h-screen">

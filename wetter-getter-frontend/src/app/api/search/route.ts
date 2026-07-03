@@ -19,7 +19,11 @@ export async function GET(req: NextRequest) {
   const q = (req.nextUrl.searchParams.get("q") ?? "").trim();
   if (q.length < 2) return NextResponse.json({ results: [] }, { headers: CACHE_HEADERS });
 
-  let places = await searchPlaces(q, MAX_RESULTS);
+  // Optional home-country bias (the visitor's detected country, e.g. "TN"): lifts local places
+  // above bigger foreign namesakes. Part of the query string so the CDN caches per (q, cc).
+  const cc = (req.nextUrl.searchParams.get("cc") ?? "").trim();
+
+  let places = await searchPlaces(q, MAX_RESULTS, cc || null);
 
   const dbResults = places.map((p) => ({
     id: p.id,

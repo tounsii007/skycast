@@ -21,6 +21,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
   const [results, setResults] = useState<Result[]>([]);
   const [recents, setRecents] = useState<Result[]>([]);
   const [active, setActive] = useState(0);
+  const [biasCc, setBiasCc] = useState("");
   const boxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -29,6 +30,9 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
   // Load recent searches; wire the "/" shortcut to focus the (visible) search box.
   useEffect(() => {
     try { const r = JSON.parse(localStorage.getItem("wg-recent") || "[]"); if (Array.isArray(r)) setRecents(r); } catch { /* ignore */ }
+    // Home-country bias: the detected location's country (persisted by GeolocateOnLoad) so
+    // search ranks the visitor's own country above bigger foreign namesakes ("sou" → Sousse).
+    try { const loc = JSON.parse(localStorage.getItem("wg-loc") || "null"); if (loc?.cc) setBiasCc(String(loc.cc).toUpperCase()); } catch { /* ignore */ }
     const onKey = (e: KeyboardEvent) => {
       const el = document.activeElement;
       const typing = el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || (el as HTMLElement).isContentEditable);
@@ -46,7 +50,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}${biasCc ? `&cc=${biasCc}` : ""}`, { signal: ctrl.signal });
         const data = await res.json();
         setResults(data.results ?? []);
         setActive(0);
@@ -55,7 +59,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
       finally { setLoading(false); }
     }, 220);
     return () => { clearTimeout(t); ctrl.abort(); };
-  }, [q]);
+  }, [q, biasCc]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

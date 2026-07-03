@@ -45,11 +45,12 @@ function flagEmoji(cc: string): string {
 }
 export { flagEmoji };
 
-export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
+export async function searchPlaces(q: string, limit = 8, biasCc?: string | null): Promise<GeoPlace[]> {
   const query = q.trim();
   if (!query) return [];
   const p = getPool();
   if (!p) return [];
+  const cc = biasCc && /^[A-Za-z]{2}$/.test(biasCc) ? biasCc.toUpperCase() : null;
   try {
     // TOKENISED substring search: word ORDER doesn't matter and EVERY word must appear
     // somewhere in the name. "hammam sousse" and "sousse hammam" both require %hammam% AND
@@ -65,11 +66,16 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
     // rescues major cities imported with population 0 (München).
     const built = buildPlaceSearchSql(query, limit);
     if (!built) return [];
-    const { where, isPrefix, isExact, innerTail, lIdx, params } = built;
+    const { where, isPrefix, isExact, innerTail, lIdx, xIdx, params } = built;
+    const ccIdx = xIdx + 1; // extra placeholder for the home-country bias (may be null → no bias)
     // Relevance score: exact-name boost (so pop-0 major cities like München still win) +
     // prefix boost + population — but WEIGHTED so a big substring match (Frankfurt am Main,
     // pop 650k) still beats a pop-0 exact hamlet ("Am Main").
-    const score = `(COALESCE(m.is_exact,false))::int::bigint * 250000 + (COALESCE(m.is_prefix,false))::int::bigint * 60000 + COALESCE(m.population,0)`;
+    // Home-country bias: a place in the visitor's own country gets +3,000,000 "virtual
+    // population", so a domestic mid-size city ("sou" → Sousse/TN) outranks a bigger foreign
+    // namesake (South Tangerang/ID) — but exact-name and prefix boosts still apply on top, and
+    // when no country is passed ($ccIdx = NULL) the term is 0 (COALESCE guards the NULL compare).
+    const score = `(COALESCE(m.is_exact,false))::int::bigint * 250000 + (COALESCE(m.is_prefix,false))::int::bigint * 60000 + (COALESCE(m.country_code = $${ccIdx}, false))::int::bigint * 3000000 + COALESCE(m.population,0)`;
     // Pipeline: (1) rank all matches, keep the top 60 (bounds the per-row parent lookups
     // for broad substrings), (2) attach each row's parent city, (3) dedup by
     // (name, country, PARENT) — so true duplicates ("München" hamlet rows) fold away but
@@ -138,7 +144,7 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
         -- hamlet inside some other city; GeoNames rows beat OSM rows.
         ORDER BY v.score DESC, (v.parent IS NULL) DESC, (v.id > 0) DESC
         LIMIT $${lIdx}`,
-      params
+      [...params, cc]
     );
     return rows.map((r: any) => ({
       id: Number(r.id),
@@ -603,6 +609,39 @@ export async function recordVital(metric: string, rating: string, value: number)
          value_sum    = web_vitals.value_sum + EXCLUDED.value_sum,
          last_seen    = now()`,
       [metric, rating, value]
+    );
+  } catch { /* best-effort */ }
+}
+
+// INP attribution: the CSS-ish selector of the element behind the slowest interaction on a
+// page, aggregated per target. Turns "INP tail = 326 ms" into "which control is slow" so the
+// next optimization is targeted, not a guess. Best-effort; lazily created like web_vitals.
+let inpTargetsReady = false;
+export async function recordInpTarget(target: string, value: number): Promise<void> {
+  const p = getPool();
+  if (!p) return;
+  try {
+    if (!inpTargetsReady) {
+      await p.query(`
+        CREATE TABLE IF NOT EXISTS inp_targets (
+          target       TEXT             NOT NULL,
+          sample_count BIGINT           NOT NULL DEFAULT 0,
+          max_ms       DOUBLE PRECISION NOT NULL DEFAULT 0,
+          value_sum    DOUBLE PRECISION NOT NULL DEFAULT 0,
+          last_seen    TIMESTAMPTZ      NOT NULL DEFAULT now(),
+          PRIMARY KEY (target)
+        )`);
+      inpTargetsReady = true;
+    }
+    await p.query(
+      `INSERT INTO inp_targets (target, sample_count, max_ms, value_sum, last_seen)
+         VALUES ($1, 1, $2, $2, now())
+       ON CONFLICT (target) DO UPDATE SET
+         sample_count = inp_targets.sample_count + 1,
+         max_ms       = GREATEST(inp_targets.max_ms, EXCLUDED.max_ms),
+         value_sum    = inp_targets.value_sum + EXCLUDED.value_sum,
+         last_seen    = now()`,
+      [target.slice(0, 120), value]
     );
   } catch { /* best-effort */ }
 }
