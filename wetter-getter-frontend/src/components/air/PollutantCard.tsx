@@ -29,7 +29,7 @@ export function PollutantCard({
       {/* glass tooltip */}
       <div
         role="tooltip"
-        className="pointer-events-none absolute inset-x-2 bottom-[calc(100%+6px)] z-20 rounded-xl border border-white/15 bg-[#0c182ae6] p-3 text-xs leading-relaxed text-slate-200 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-x-2 bottom-[calc(100%+6px)] z-20 rounded-xl border border-white/15 bg-[#0c182ae6] p-3 text-xs leading-relaxed text-[#e2e8f0] opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover:opacity-100"
       >
         {desc}
       </div>

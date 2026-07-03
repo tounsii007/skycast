@@ -146,14 +146,14 @@ export function AQIChart({
             className="pointer-events-none absolute z-20 w-56 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0c182ae6] p-3 shadow-2xl backdrop-blur-xl transition-opacity duration-150"
             style={{ left: `${(x(hover) / W) * 100}%`, top: 0 }}
           >
-            <div className="flex items-center justify-between text-xs text-slate-300">
+            <div className="flex items-center justify-between text-xs text-[#cbd5e1]">
               <span>{xLabel(hv)}</span>
               <span className="flex items-center gap-1 font-semibold" style={{ color: BAND(hv.v) }}>
                 {hv.v <= 100 ? <Check className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />} {ratingFor(hv.v)}
               </span>
             </div>
             <div className="mt-1 text-2xl font-bold tabular-nums text-white">AQI {hv.v}</div>
-            <div className="mt-1 text-[11px] leading-relaxed text-slate-300">{adviceFor(hv.v)}</div>
+            <div className="mt-1 text-[11px] leading-relaxed text-[#cbd5e1]">{adviceFor(hv.v)}</div>
           </div>
         )}
       </div>
