@@ -1,5 +1,5 @@
 import "server-only";
-import { haversineKm, isCityPhotoUrl as isPhoto } from "./utils";
+import { haversineKm, isCityPhotoUrl as isPhoto, namesLooselyMatch } from "./utils";
 
 // City-specific photos from Wikidata's P18 "image" property (the article's real
 // photograph — skyline / monument / old town — NOT the coat of arms that Wikipedia's
@@ -83,6 +83,24 @@ const MAX_MATCH_KM = 75;
 const QID_LANGS = ["de", "en", "fr", "ar", "es", "it"];
 const IMG_LANGS = ["de", "en", "fr", "ar", "es", "it", "pt", "nl"];
 
+// Wikipedia GEOSEARCH: the article physically nearest to the place's coordinates whose
+// title loosely matches the place name. This is how a place whose DB name differs from the
+// article title in EVERY language still finds its article — "Rafrāf" (GeoNames) vs the
+// de/en article "Raf Raf": no guessed title resolves, but the article sits 1 km from the
+// place, and "rafraf" == "rafraf" once normalised. The coordinate constrains WHERE, the
+// name match constrains WHAT — a neighbouring town's article can't slip through.
+async function geoSearchTitle(name: string, lat: number, lon: number, site: string): Promise<string | null> {
+  const d = await jget(
+    `https://${site}.wikipedia.org/w/api.php?action=query&format=json&origin=*` +
+    `&list=geosearch&gscoord=${lat}%7C${lon}&gsradius=5000&gslimit=10`
+  );
+  for (const h of d?.query?.geosearch ?? []) {
+    if (typeof h?.title === "string" && namesLooselyMatch(name, h.title)) return h.title;
+  }
+  return null;
+}
+const GEO_LANGS = ["de", "en", "fr", "ar"];
+
 // Fallback when Wikidata has no P18: the Wikipedia article's own lead PHOTO (pageimage),
 // resized to 1280px, plus the article's coordinate for verification. Many mid-size towns
 // (Béja, Teboulba, …) have a lead photo even though their Wikidata entity has no image.
@@ -129,25 +147,27 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
       try { q = await titleToQid(name, site); } catch { transient = true; }
       if (q && !qids.includes(q)) qids.push(q);
     }
-    // 2) Evaluate each candidate; the first that is coordinate-verified as THIS place wins.
-    for (const qid of qids) {
+    // 2) Evaluate a candidate QID: coordinate-verify it, then P18, then the lead photo
+    //    from ANY language edition via the EXACT per-wiki sitelink titles (so dewiki
+    //    "Beja (Tunesien)", enwiki "Béja", arwiki "باجة" are all tried). Filtered (no
+    //    logos/arms/maps) + coordinate-verified. First real photo wins.
+    // `locationVerified`: the QID was discovered by GEOSEARCH — i.e. an article that is
+    // GEOREFERENCED within 5 km of the place and title-matches its name. The entity is
+    // then already proven to be this place, so a photo without its own coordinate (Chebba:
+    // no P625, no article coords, but a real "Sunset_chebba.jpg") is accepted. Name-derived
+    // candidates keep the strict per-photo coordinate gate (namesake protection).
+    const tryQid = async (qid: string, locationVerified = false): Promise<string | null> => {
       let file: string | null = null, wLat: number | null = null, wLon: number | null = null;
       try { ({ file, lat: wLat, lon: wLon } = await qidToImageAndCoord(qid)); }
-      catch { transient = true; continue; }
+      catch { transient = true; return null; }
       // Reject a candidate whose own coordinate is far away (wrong same-name place). An
       // entity without any coordinate (e.g. a person) is not rejected here, but its photo
       // still has to pass the coordinate gate below, so it yields nothing.
-      if (verify && wLat != null && wLon != null && !near(wLat, wLon)) continue;
+      if (verify && wLat != null && wLon != null && !near(wLat, wLon)) return null;
+      const photoOk = (a: number | null, b: number | null) => near(a, b) || locationVerified;
       // 2a) Wikidata P18 (the curated "image"), coordinate-gated (see MAX_MATCH_KM).
-      if (file && near(wLat, wLon)) {
-        const url = commonsImage(file);
-        cache.set(ck, url);
-        return url;
-      }
-      // 2b) No usable P18 → the article's lead PHOTO from ANY language edition, using the
-      //     EXACT per-wiki title from the QID's sitelinks (so dewiki "Beja (Tunesien)",
-      //     enwiki "Béja", arwiki "باجة" are all tried). Filtered (no logos/arms/maps) +
-      //     coordinate-verified against the pageimage's own coordinate. First real photo wins.
+      if (file && photoOk(wLat, wLon)) return commonsImage(file);
+      // 2b) No usable P18 → the per-language lead photos.
       let titles: Record<string, string> = {};
       try { titles = await qidSitelinks(qid, IMG_LANGS); } catch { transient = true; }
       for (const site of IMG_LANGS) {
@@ -155,11 +175,33 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
         if (!t) continue;
         try {
           const pi = await wikiPageImage(t, site);
-          if (pi && near(pi.lat ?? wLat, pi.lon ?? wLon)) {
-            cache.set(ck, pi.url);
-            return pi.url;
-          }
+          if (pi && photoOk(pi.lat ?? wLat, pi.lon ?? wLon)) return pi.url;
         } catch { transient = true; /* try next language edition */ }
+      }
+      return null;
+    };
+    for (const qid of qids) {
+      const url = await tryQid(qid);
+      if (url) { cache.set(ck, url); return url; }
+    }
+    // 3) The strict name-based pass found no photo and we know WHERE the place is →
+    //    GEOSEARCH: the nearest article whose title loosely matches the name ("Rafrāf" →
+    //    "Raf Raf", "Chebba" → the georeferenced "Chebba" article), then the QID evaluation
+    //    with the location already proven (see locationVerified above). A QID that the
+    //    name pass already REJECTED is deliberately re-evaluated here — the rejection may
+    //    have been nothing but missing coordinates on its photos.
+    if (verify) {
+      const geoTried = new Set<string>();
+      for (const site of GEO_LANGS) {
+        let title: string | null = null;
+        try { title = await geoSearchTitle(name, lat!, lon!, site); } catch { transient = true; }
+        if (!title) continue;
+        let q: string | null = null;
+        try { q = await titleToQid(title, site); } catch { transient = true; }
+        if (!q || geoTried.has(q)) continue;
+        geoTried.add(q);
+        const url = await tryQid(q, true);
+        if (url) { cache.set(ck, url); return url; }
       }
     }
   } catch { transient = true; }

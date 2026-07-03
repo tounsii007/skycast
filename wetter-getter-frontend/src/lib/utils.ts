@@ -34,6 +34,22 @@ export function isCityPhotoUrl(url: string): boolean {
   return !/(logo|coat[_ ]?of[_ ]?arms|wappen|blason|escudo|stemma|герб|flag|drapeau|bandera|seal|sceau|siegel|locator|location[_ ]?map|[_ /]map[_ .]|carte|mapa|karte|\bicon\b|orthographic)/i.test(url);
 }
 
+/** Loose place-name equality across spelling variants: accents, spacing, hyphens and a
+ *  leading article are ignored — "Rafrāf" ↔ "Raf Raf", "Chebba" ↔ "La Chebba",
+ *  "Ksar-Hellal" ↔ "Ksar Hellal". Used to accept a Wikipedia GEOSEARCH hit (article near
+ *  the place's coordinates) as being ABOUT the place — the coordinate constrains WHERE,
+ *  this constrains WHAT, so a neighbouring town's article is never mistaken for it. Pure. */
+export function namesLooselyMatch(a: string, b: string): boolean {
+  const norm = (s: string) =>
+    s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+     .replace(/\((.*?)\)/g, " ") // "Beja (Tunesien)" → compare the bare title
+     .replace(/^(la|le|el|al|the)\s+/, "")
+     .replace(/[^a-z0-9؀-ۿ]+/g, "");
+  const x = norm(a), y = norm(b);
+  if (!x || !y || x.length < 3 || y.length < 3) return false;
+  return x === y || x.includes(y) || y.includes(x);
+}
+
 /** Strip administrative boilerplate from an admin1 region name so place context reads like
  *  an address, not a bureaucracy: "Mahdia Governorate" → "Mahdia" ("Chebba, Mahdia,
  *  Tunesien"), "Gouvernorat de Monastir" → "Monastir". Deliberately NARROW — only the

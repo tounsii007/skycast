@@ -1,5 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { cleanRegionName } from "./utils";
+import { cleanRegionName, namesLooselyMatch } from "./utils";
+
+describe("namesLooselyMatch — accepts a geosearch article as being ABOUT the place", () => {
+  it("bridges accent/spacing variants (Rafrāf ↔ Raf Raf)", () => {
+    expect(namesLooselyMatch("Rafrāf", "Raf Raf")).toBe(true);
+    expect(namesLooselyMatch("Ksar-Hellal", "Ksar Hellal")).toBe(true);
+  });
+  it("ignores a leading article (Chebba ↔ La Chebba) and title disambiguators", () => {
+    expect(namesLooselyMatch("Chebba", "La Chebba")).toBe(true);
+    expect(namesLooselyMatch("Beja", "Beja (Tunesien)")).toBe(true);
+  });
+  it("rejects a DIFFERENT nearby town's article", () => {
+    expect(namesLooselyMatch("Rafrāf", "Ras Jebel")).toBe(false);
+    expect(namesLooselyMatch("Chebba", "Ksour Essef")).toBe(false);
+  });
+  it("rejects degenerate short names", () => {
+    expect(namesLooselyMatch("Al", "Alexandria")).toBe(false);
+  });
+});
 
 describe("cleanRegionName — region context reads like an address", () => {
   it("strips the Governorate suffix (TN/EG convention)", () => {

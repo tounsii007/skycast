@@ -13,6 +13,10 @@ const CURATED = [
   // "Borj Erras · Mahdia" via the parent-city lookup.
   { id: -3_000_000_000_001, name: "Borj Erras", ascii: "Borj Erras", slug: "borj-erras",
     cc: "TN", admin1: "TN.15", fc: "PPLX", lat: 35.5068, lon: 11.0795, pop: 0 },
+  // Borj Arif (برج عريف): western quarter of Mahdia around the Métro-du-Sahel halt of the
+  // same name (the only OSM feature carrying the name — verified via Nominatim/Overpass).
+  { id: -3_000_000_000_002, name: "Borj Arif", ascii: "Borj Arif", slug: "borj-arif",
+    cc: "TN", admin1: "TN.15", fc: "PPLX", lat: 35.5062, lon: 11.0303, pop: 0 },
 ];
 
 const p = new pg.Pool({ host: "localhost", port: 5432, database: "skycast", user: "skycast", password: "skycast" });

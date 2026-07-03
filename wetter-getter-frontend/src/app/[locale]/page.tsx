@@ -46,7 +46,7 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   // A detected/searched city gets its OWN photo (Wikidata P18 — e.g. Marburger Schloss),
   // not the Berlin default. Flagship cities keep their curated image.
   const heroCity = override
-    ? { ...city, image: await bestImage(city.slug, city.name, city.countryCode) }
+    ? { ...city, image: await bestImage(city.slug, city.name, city.countryCode, override.parent ?? undefined, city.lat, city.lon) }
     : city;
 
   return (
