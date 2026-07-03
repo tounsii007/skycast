@@ -226,3 +226,151 @@ export async function allCountrySlugs(): Promise<string[]> {
   const rows = await query<{ country_code: string }>(`SELECT DISTINCT country_code FROM places`);
   return rows.map((r) => countrySlugFromCode(r.country_code));
 }
+
+// ── Geo proximity (internal linking) ─────────────────────────────────────────
+const DEG = Math.PI / 180;
+function haversine(aLat: number, aLon: number, bLat: number, bLon: number): number {
+  const dLat = (bLat - aLat) * DEG;
+  const dLon = (bLon - aLon) * DEG;
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * DEG) * Math.cos(bLat * DEG) * Math.sin(dLon / 2) ** 2;
+  return 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+}
+
+/** Nearest OTHER cities to a place (great-circle), for internal linking. Mirrors
+ *  locations.ts nearbyCities: a bbox window (widened once if sparse) fetched via the
+ *  places_lat_lon index, then haversine-ranked in JS; same-name places excluded. The
+ *  longitude window/proxy is cos-lat-corrected so the km-window stays ~square at any
+ *  latitude. */
+export async function nearbyCities(c: City, n: number): Promise<City[]> {
+  const cosLat = Math.max(0.05, Math.cos(c.lat * DEG));
+  for (const d of [1.6, 5]) {
+    const rows = await query<PlaceRow>(
+      `SELECT ${COLS} FROM places
+        WHERE latitude BETWEEN $1::float8 AND $2::float8
+          AND longitude BETWEEN $3::float8 AND $4::float8
+          AND name <> $5
+        ORDER BY (latitude - $6::float8) ^ 2 + ((longitude - $7::float8) * $8::float8) ^ 2 ASC
+        LIMIT 300`,
+      [c.lat - d, c.lat + d, c.lon - d / cosLat, c.lon + d / cosLat, c.name, c.lat, c.lon, cosLat],
+    );
+    if (rows.length >= n || d === 5) {
+      return rows
+        .map(toCity)
+        .map((b) => ({ b, dist: haversine(c.lat, c.lon, b.lat, b.lon) }))
+        .sort((x, y) => x.dist - y.dist)
+        .slice(0, n)
+        .map((x) => x.b);
+    }
+  }
+  return [];
+}
+
+/** The single nearest city to arbitrary coordinates (e.g. an airport). Mirrors
+ *  locations.ts nearestCityToCoord. */
+export async function nearestCityToCoord(lat: number, lon: number): Promise<City | null> {
+  const cosLat = Math.max(0.05, Math.cos(lat * DEG));
+  for (const d of [1.2, 6]) {
+    const rows = await query<PlaceRow>(
+      `SELECT ${COLS} FROM places
+        WHERE latitude BETWEEN $1::float8 AND $2::float8
+          AND longitude BETWEEN $3::float8 AND $4::float8
+        ORDER BY (latitude - $5::float8) ^ 2 + ((longitude - $6::float8) * $7::float8) ^ 2 ASC
+        LIMIT 60`,
+      [lat - d, lat + d, lon - d / cosLat, lon + d / cosLat, lat, lon, cosLat],
+    );
+    if (rows.length) {
+      const cities = rows.map(toCity);
+      return cities.reduce((best, b) => (haversine(lat, lon, b.lat, b.lon) < haversine(lat, lon, best.lat, best.lon) ? b : best), cities[0]);
+    }
+  }
+  return null;
+}
+
+// ── Region hierarchy (admin1 hubs) ───────────────────────────────────────────
+export interface ResolvedRegion {
+  countryCode: string;
+  countrySlug: string;
+  regionSlug: string;
+  regionName: string;
+}
+
+/** Resolve a /weather/<country>/<region> hub URL (2 segments, 2nd is an admin1 region
+ *  that has cities) — or null. Mirrors locations.ts resolveRegion; only called after a
+ *  real city of that slug misses. */
+export async function resolveRegion(segments: string[]): Promise<ResolvedRegion | null> {
+  if (segments.length !== 2) return null;
+  const cc = await countryCodeForSlug(segments[0]);
+  if (!cc) return null;
+  const rows = await query<{ name: string }>(
+    `SELECT r.name FROM regions r
+      WHERE r.country_code = $1 AND r.slug = $2
+        AND EXISTS (SELECT 1 FROM places p WHERE p.country_code = $1 AND p.region_slug = $2)
+      LIMIT 1`,
+    [cc, segments[1]],
+  );
+  if (!rows.length) return null;
+  return { countryCode: cc, countrySlug: countrySlugFromCode(cc), regionSlug: segments[1], regionName: rows[0].name || segments[1] };
+}
+
+/** English admin1 display name for a region slug, or the slug as fallback. */
+export async function regionDisplayName(countryCode: string, regionSlug: string): Promise<string> {
+  const rows = await query<{ name: string }>(
+    `SELECT name FROM regions WHERE country_code = $1 AND slug = $2 LIMIT 1`,
+    [countryCode, regionSlug],
+  );
+  return rows[0]?.name || regionSlug;
+}
+
+/** Top-N most populous cities of an admin1 region (region hub page). Mirrors citiesInRegion. */
+export async function citiesInRegion(countryCode: string, regionSlug: string, n: number): Promise<City[]> {
+  const rows = await query<PlaceRow>(
+    `SELECT ${COLS} FROM places WHERE country_code = $1 AND region_slug = $2 ORDER BY population DESC LIMIT $3`,
+    [countryCode, regionSlug, n],
+  );
+  return rows.map(toCity);
+}
+
+/** Admin1 regions of a country that have ≥1 place, name-sorted, top-N (country hub). */
+export async function regionsOf(countryCode: string, n = 24): Promise<Array<{ slug: string; name: string }>> {
+  const rows = await query<{ slug: string; name: string }>(
+    `SELECT DISTINCT r.slug, r.name
+       FROM places p JOIN regions r ON r.country_code = p.country_code AND r.slug = p.region_slug
+      WHERE p.country_code = $1 AND p.region_slug <> ''
+      ORDER BY r.name LIMIT $2`,
+    [countryCode, n],
+  );
+  return rows;
+}
+
+/** Every region-hub path (`/weather/<country>/<region>`) with ≥1 place — sitemap + SSG. */
+export async function allRegionPaths(): Promise<string[]> {
+  const rows = await query<{ country_code: string; region_slug: string }>(
+    `SELECT DISTINCT country_code, region_slug FROM places WHERE region_slug IS NOT NULL AND region_slug <> ''`,
+  );
+  return rows.map((r) => `/weather/${countrySlugFromCode(r.country_code)}/${r.region_slug}`);
+}
+
+/** Every country as { slug, name, cc, lat, lon } — coords from the country's most
+ *  populous place, name-sorted. Mirrors allCountriesDetailed (for the /countries hub). */
+export async function allCountriesDetailed(): Promise<Array<{ slug: string; name: string; cc: string; lat: number; lon: number }>> {
+  const rows = await query<{ country_code: string; latitude: number | string; longitude: number | string; name: string; slug: string }>(
+    `SELECT DISTINCT ON (p.country_code) p.country_code, p.latitude, p.longitude, c.name, c.slug
+       FROM places p JOIN countries c ON c.code = p.country_code
+      ORDER BY p.country_code, p.population DESC`,
+  );
+  return rows
+    .map((r) => ({ slug: r.slug, name: r.name, cc: r.country_code, lat: Number(r.latitude), lon: Number(r.longitude) }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Geographic Europe (incl. transcontinental) — mirrors locations.ts EUROPE_CC. */
+const EUROPE_CC = new Set([
+  "DE", "FR", "IT", "ES", "GB", "PL", "RO", "NL", "BE", "CZ", "GR", "PT", "SE", "HU", "AT",
+  "CH", "BG", "DK", "FI", "SK", "NO", "IE", "HR", "RS", "LT", "SI", "LV", "EE", "IS", "LU",
+  "MT", "CY", "UA", "BA", "AL", "MK", "ME", "MD", "BY", "RU", "TR", "XK",
+]);
+
+/** Top-N most populous European cities (city-page "best weather in Europe" ranking). */
+export async function topEuropeCities(n: number): Promise<City[]> {
+  return (await topWorldCities(200)).filter((c) => EUROPE_CC.has(c.countryCode)).slice(0, n);
+}
