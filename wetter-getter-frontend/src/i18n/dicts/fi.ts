@@ -83,6 +83,13 @@ export const fi: Dict = {
     startsAt: "Sade alkaa klo {time}.",
     stopsAt: "Sade heikkenee klo {time} mennessä.",
   },
+  feedback: {
+    question: "Osuuko ennuste kohteelle {city}?",
+    yes: "Osuu",
+    no: "Pielessä",
+    thanks: "Kiitos palautteestasi!",
+    score: "{pct}% pitää sitä osuvana",
+  },
   pages: {
     forecast14Sub: "Yksityiskohtainen ennuste seuraaville 16 päivälle",
     mapsSub: "Interaktiiviset kartat lämpötilalle, sateelle, tuulelle ja paineelle",

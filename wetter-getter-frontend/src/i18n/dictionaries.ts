@@ -95,6 +95,15 @@ export interface Dict {
     /** {time} placeholder → the HH:MM when rain stops. */
     stopsAt: string;
   };
+  feedback: {
+    /** {city} placeholder → the city name. */
+    question: string;
+    yes: string;
+    no: string;
+    thanks: string;
+    /** {pct} placeholder → percent of visitors who found it accurate. */
+    score: string;
+  };
   pages: {
     forecast14Sub: string;
     mapsSub: string;
@@ -254,6 +263,13 @@ const de: Dict = {
     ongoing: "Es regnet — und der Regen hält an.",
     startsAt: "Regen ab {time}.",
     stopsAt: "Regen lässt bis {time} nach.",
+  },
+  feedback: {
+    question: "Stimmt die Vorhersage für {city}?",
+    yes: "Passt",
+    no: "Daneben",
+    thanks: "Danke für dein Feedback!",
+    score: "{pct}% finden sie zutreffend",
   },
   pages: {
     forecast14Sub: "Detaillierte Vorhersage für die nächsten 16 Tage",
@@ -657,6 +673,13 @@ const en: Dict = {
     startsAt: "Rain starting at {time}.",
     stopsAt: "Rain easing off by {time}.",
   },
+  feedback: {
+    question: "Is the forecast for {city} accurate?",
+    yes: "Spot on",
+    no: "Off",
+    thanks: "Thanks for your feedback!",
+    score: "{pct}% find it accurate",
+  },
   pages: {
     forecast14Sub: "Detailed forecast for the next 16 days",
     mapsSub: "Interactive maps for temperature, precipitation, wind and pressure",
@@ -1058,6 +1081,13 @@ const fr: Dict = {
     ongoing: "Il pleut — et la pluie persiste.",
     startsAt: "Pluie à partir de {time}.",
     stopsAt: "La pluie faiblit d’ici {time}.",
+  },
+  feedback: {
+    question: "La prévision pour {city} est-elle juste ?",
+    yes: "Exacte",
+    no: "À côté",
+    thanks: "Merci pour votre retour !",
+    score: "{pct}% la trouvent juste",
   },
   pages: {
     forecast14Sub: "Prévisions détaillées pour les 14 prochains jours",

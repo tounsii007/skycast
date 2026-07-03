@@ -83,6 +83,13 @@ export const sv: Dict = {
     startsAt: "Regn från {time}.",
     stopsAt: "Regnet avtar till {time}.",
   },
+  feedback: {
+    question: "Stämmer prognosen för {city}?",
+    yes: "Stämmer",
+    no: "Fel",
+    thanks: "Tack för din feedback!",
+    score: "{pct}% tycker att den stämmer",
+  },
   pages: {
     forecast14Sub: "Detaljerad prognos för de kommande 16 dygnen",
     mapsSub: "Interaktiva kartor för temperatur, nederbörd, vind och lufttryck",

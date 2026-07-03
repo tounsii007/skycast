@@ -2,6 +2,7 @@ import "server-only";
 import { Pool } from "pg";
 import type { GeoPlace } from "./types";
 import { codeForCountrySlug } from "./countries";
+import type { Verdict } from "./feedback";
 
 // Direct read access to the SkyCast worldwide places store (Postgres, ~5M GeoNames
 // rows). This is the same DB the weathervio backend uses; here the frontend reads it
@@ -543,4 +544,54 @@ export async function recordVital(metric: string, rating: string, value: number)
       [metric, rating, value]
     );
   } catch { /* best-effort */ }
+}
+
+// ---------------------------------------------------------------------------
+// Per-place forecast-accuracy feedback (👍/👎) → a small additive Postgres aggregate,
+// one row per (slug, country_code). A user-generated engagement signal per city page.
+// No per-vote rows, no PII. Lazily created; best-effort throughout.
+// ---------------------------------------------------------------------------
+let feedbackTableReady = false;
+async function ensureFeedbackTable(p: Pool): Promise<void> {
+  if (feedbackTableReady) return;
+  await p.query(`
+    CREATE TABLE IF NOT EXISTS place_feedback (
+      slug           TEXT        NOT NULL,
+      country_code   TEXT        NOT NULL DEFAULT '',
+      accurate_count BIGINT      NOT NULL DEFAULT 0,
+      off_count      BIGINT      NOT NULL DEFAULT 0,
+      last_vote      TIMESTAMPTZ NOT NULL DEFAULT now(),
+      PRIMARY KEY (slug, country_code)
+    )`);
+  feedbackTableReady = true;
+}
+
+export async function recordFeedback(slug: string, cc: string, verdict: Verdict): Promise<void> {
+  const p = getPool();
+  if (!p) return;
+  try {
+    await ensureFeedbackTable(p);
+    const col = verdict === "accurate" ? "accurate_count" : "off_count";
+    await p.query(
+      `INSERT INTO place_feedback (slug, country_code, ${col}, last_vote)
+         VALUES ($1, $2, 1, now())
+       ON CONFLICT (slug, country_code) DO UPDATE SET
+         ${col} = place_feedback.${col} + 1, last_vote = now()`,
+      [slug, cc]
+    );
+  } catch { /* best-effort */ }
+}
+
+export async function getFeedback(slug: string, cc: string): Promise<{ accurate: number; off: number }> {
+  const p = getPool();
+  if (!p) return { accurate: 0, off: 0 };
+  try {
+    await ensureFeedbackTable(p);
+    const { rows } = await p.query(
+      `SELECT accurate_count, off_count FROM place_feedback WHERE slug = $1 AND country_code = $2`,
+      [slug, cc]
+    );
+    if (!rows.length) return { accurate: 0, off: 0 };
+    return { accurate: Number(rows[0].accurate_count), off: Number(rows[0].off_count) };
+  } catch { return { accurate: 0, off: 0 }; }
 }

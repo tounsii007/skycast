@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroCard } from "@/components/weather/HeroCard";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
 import { NowcastCard } from "@/components/weather/NowcastCard";
+import { ForecastFeedback } from "@/components/weather/ForecastFeedback";
 import { DaypartStrip } from "@/components/weather/DaypartStrip";
 import { DailyList } from "@/components/weather/DailyList";
 import { Card, CardTitle } from "@/components/ui/Card";
@@ -152,6 +153,9 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
               <p key={p.slice(0, 24)} className="mt-2 text-sm leading-relaxed text-ink-muted">{p}</p>
             ))}
           </Card>
+
+          {/* Forecast-accuracy feedback — a light user engagement signal per place. */}
+          <ForecastFeedback slug={city.slug} cc={city.countryCode} city={city.name} dict={dict} />
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <MoonCard dict={dict} locale={locale} />

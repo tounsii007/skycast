@@ -83,6 +83,13 @@ export const tr: Dict = {
     startsAt: "Yağmur {time} itibarıyla başlıyor.",
     stopsAt: "Yağmur {time} civarında hafifliyor.",
   },
+  feedback: {
+    question: "{city} için tahmin doğru mu?",
+    yes: "Doğru",
+    no: "Yanlış",
+    thanks: "Geri bildiriminiz için teşekkürler!",
+    score: "%{pct} doğru buluyor",
+  },
   pages: {
     forecast14Sub: "Önümüzdeki 16 gün için ayrıntılı tahmin",
     mapsSub: "Sıcaklık, yağış, rüzgar ve basınç için etkileşimli haritalar",

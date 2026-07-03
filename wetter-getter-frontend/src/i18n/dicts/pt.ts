@@ -84,6 +84,13 @@ export const pt: Dict = {
     startsAt: "Chuva a partir das {time}.",
     stopsAt: "A chuva diminui por volta das {time}.",
   },
+  feedback: {
+    question: "A previsão para {city} está certa?",
+    yes: "Certa",
+    no: "Ao lado",
+    thanks: "Obrigado pelo seu feedback!",
+    score: "{pct}% acham-na certa",
+  },
   pages: {
     forecast14Sub: "Previsão detalhada para os próximos 16 dias",
     mapsSub: "Mapas interativos de temperatura, precipitação, vento e pressão",

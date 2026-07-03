@@ -83,6 +83,13 @@ export const nb: Dict = {
     startsAt: "Regn fra {time}.",
     stopsAt: "Regnet avtar mot {time}.",
   },
+  feedback: {
+    question: "Stemmer varselet for {city}?",
+    yes: "Stemmer",
+    no: "Bom",
+    thanks: "Takk for tilbakemeldingen!",
+    score: "{pct}% synes det stemmer",
+  },
   pages: {
     forecast14Sub: "Detaljert varsel for de neste 16 dagene",
     mapsSub: "Interaktive kart for temperatur, nedbør, vind og lufttrykk",

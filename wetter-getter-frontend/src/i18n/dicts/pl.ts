@@ -83,6 +83,13 @@ export const pl: Dict = {
     startsAt: "Deszcz od {time}.",
     stopsAt: "Deszcz słabnie do {time}.",
   },
+  feedback: {
+    question: "Czy prognoza dla {city} jest trafna?",
+    yes: "Trafna",
+    no: "Pudło",
+    thanks: "Dziękujemy za opinię!",
+    score: "{pct}% uważa ją za trafną",
+  },
   pages: {
     forecast14Sub: "Szczegółowa prognoza na najbliższe 16 dni",
     mapsSub: "Interaktywne mapy temperatury, opadów, wiatru i ciśnienia",

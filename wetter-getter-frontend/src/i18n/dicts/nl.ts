@@ -83,6 +83,13 @@ export const nl: Dict = {
     startsAt: "Regen vanaf {time}.",
     stopsAt: "Regen neemt af rond {time}.",
   },
+  feedback: {
+    question: "Klopt de verwachting voor {city}?",
+    yes: "Klopt",
+    no: "Ernaast",
+    thanks: "Bedankt voor je feedback!",
+    score: "{pct}% vindt het kloppen",
+  },
   pages: {
     forecast14Sub: "Gedetailleerde verwachting voor de komende 16 dagen",
     mapsSub: "Interactieve kaarten voor temperatuur, neerslag, wind en luchtdruk",
