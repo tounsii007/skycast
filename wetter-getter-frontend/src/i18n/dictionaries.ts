@@ -85,6 +85,16 @@ export interface Dict {
     risk: string;
     tempRange: string;
   };
+  nowcast: {
+    title: string;
+    sub: string;
+    dry: string;
+    ongoing: string;
+    /** {time} placeholder → the HH:MM when rain begins. */
+    startsAt: string;
+    /** {time} placeholder → the HH:MM when rain stops. */
+    stopsAt: string;
+  };
   pages: {
     forecast14Sub: string;
     mapsSub: string;
@@ -236,6 +246,14 @@ const de: Dict = {
     recommendation: "Empfehlung",
     risk: "Wetterrisiko",
     tempRange: "Temperaturbereich",
+  },
+  nowcast: {
+    title: "Regen-Nowcast",
+    sub: "Nächste 2 Stunden",
+    dry: "In den nächsten 2 Stunden bleibt es trocken.",
+    ongoing: "Es regnet — und der Regen hält an.",
+    startsAt: "Regen ab {time}.",
+    stopsAt: "Regen lässt bis {time} nach.",
   },
   pages: {
     forecast14Sub: "Detaillierte Vorhersage für die nächsten 16 Tage",
@@ -631,6 +649,14 @@ const en: Dict = {
     risk: "Weather risk",
     tempRange: "Temperature range",
   },
+  nowcast: {
+    title: "Rain nowcast",
+    sub: "Next 2 hours",
+    dry: "No rain expected in the next 2 hours.",
+    ongoing: "It's raining — and the rain keeps up.",
+    startsAt: "Rain starting at {time}.",
+    stopsAt: "Rain easing off by {time}.",
+  },
   pages: {
     forecast14Sub: "Detailed forecast for the next 16 days",
     mapsSub: "Interactive maps for temperature, precipitation, wind and pressure",
@@ -1024,6 +1050,14 @@ const fr: Dict = {
     recommendation: "Recommandation",
     risk: "Risque météo",
     tempRange: "Plage de température",
+  },
+  nowcast: {
+    title: "Nowcast pluie",
+    sub: "2 prochaines heures",
+    dry: "Pas de pluie prévue dans les 2 prochaines heures.",
+    ongoing: "Il pleut — et la pluie persiste.",
+    startsAt: "Pluie à partir de {time}.",
+    stopsAt: "La pluie faiblit d’ici {time}.",
   },
   pages: {
     forecast14Sub: "Prévisions détaillées pour les 14 prochains jours",

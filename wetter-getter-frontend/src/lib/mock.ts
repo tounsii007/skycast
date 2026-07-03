@@ -81,6 +81,19 @@ export function mockForecast(lat: number, lon: number): ForecastResponse {
     };
   });
 
+  // Minutely nowcast: 8 × 15-min buckets, a plausible shower that fades in/out so the
+  // card has something to render offline.
+  const minutely = Array.from({ length: 8 }, (_, i) => {
+    const r = seeded(lat + lon + doy + i * 5 + 11);
+    const bell = Math.sin((i / 7) * Math.PI); // 0→1→0 over the window
+    const p = bell > 0.35 ? +(r() * bell * 1.4).toFixed(2) : 0;
+    return {
+      time: new Date(now.getTime() + i * 900000).toISOString(),
+      precipitation: p,
+      precipitationProbability: Math.round(bell * 80),
+    };
+  });
+
   return {
     latitude: lat,
     longitude: lon,
@@ -88,6 +101,7 @@ export function mockForecast(lat: number, lon: number): ForecastResponse {
     current,
     hourly,
     daily,
+    minutely,
     modelComparison: {
       openMeteoTemp: current.temperature,
       metNoTemp: +(current.temperature + (rnd() - 0.5)).toFixed(1),

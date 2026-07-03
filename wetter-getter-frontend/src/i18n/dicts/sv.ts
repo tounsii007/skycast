@@ -75,6 +75,14 @@ export const sv: Dict = {
     risk: "Väderrisk",
     tempRange: "Temperaturintervall",
   },
+  nowcast: {
+    title: "Regn-nowcast",
+    sub: "Kommande 2 timmar",
+    dry: "Inget regn väntas de närmaste 2 timmarna.",
+    ongoing: "Det regnar och regnet håller i sig.",
+    startsAt: "Regn från {time}.",
+    stopsAt: "Regnet avtar till {time}.",
+  },
   pages: {
     forecast14Sub: "Detaljerad prognos för de kommande 16 dygnen",
     mapsSub: "Interaktiva kartor för temperatur, nederbörd, vind och lufttryck",

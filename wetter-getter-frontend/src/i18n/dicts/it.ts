@@ -75,6 +75,14 @@ export const it: Dict = {
     risk: "Rischio meteo",
     tempRange: "Escursione termica",
   },
+  nowcast: {
+    title: "Nowcast pioggia",
+    sub: "Prossime 2 ore",
+    dry: "Nessuna pioggia prevista nelle prossime 2 ore.",
+    ongoing: "Sta piovendo e la pioggia continua.",
+    startsAt: "Pioggia dalle {time}.",
+    stopsAt: "La pioggia si attenua entro le {time}.",
+  },
   pages: {
     forecast14Sub: "Previsioni dettagliate per i prossimi 16 giorni",
     mapsSub: "Mappe interattive di temperatura, precipitazioni, vento e pressione",

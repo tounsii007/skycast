@@ -75,6 +75,14 @@ export const pl: Dict = {
     risk: "Ryzyko pogodowe",
     tempRange: "Zakres temperatur",
   },
+  nowcast: {
+    title: "Nowcasting opadów",
+    sub: "Najbliższe 2 godziny",
+    dry: "W ciągu najbliższych 2 godzin nie zapowiada się deszcz.",
+    ongoing: "Pada i deszcz się utrzymuje.",
+    startsAt: "Deszcz od {time}.",
+    stopsAt: "Deszcz słabnie do {time}.",
+  },
   pages: {
     forecast14Sub: "Szczegółowa prognoza na najbliższe 16 dni",
     mapsSub: "Interaktywne mapy temperatury, opadów, wiatru i ciśnienia",

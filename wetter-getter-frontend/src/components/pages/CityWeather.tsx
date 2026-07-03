@@ -11,6 +11,7 @@ import { SITE, cityPath, countryPath, countryDisplayName, breadcrumbLd, placeLd 
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroCard } from "@/components/weather/HeroCard";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
+import { NowcastCard } from "@/components/weather/NowcastCard";
 import { DaypartStrip } from "@/components/weather/DaypartStrip";
 import { DailyList } from "@/components/weather/DailyList";
 import { Card, CardTitle } from "@/components/ui/Card";
@@ -136,6 +137,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
         <div className="flex min-w-0 flex-col gap-4">
           <HeroCard city={city} forecast={forecast} dict={dict} locale={locale} />
+          <NowcastCard minutely={forecast.minutely} dict={dict} />
           <DaypartStrip hours={forecast.hourly} locale={locale} />
           <Card className="card-pad"><CardTitle className="mb-3">{dict.cards.hourly}</CardTitle><HourlyStrip hours={forecast.hourly} dict={dict} locale={locale} count={24} timezone={forecast.timezone} /></Card>
           <Card className="card-pad">

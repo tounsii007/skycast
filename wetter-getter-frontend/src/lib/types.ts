@@ -62,6 +62,16 @@ export interface DayForecast {
   snowfallSum: number;
 }
 
+/** One 15-minute bucket of the radar-nowcast (Open-Meteo minutely_15, radar-derived
+ *  where available). Drives the "rain in the next 2h" MinuteCast-style card. */
+export interface NowcastPoint {
+  time: string;
+  /** Precipitation in this 15-min bucket, mm. */
+  precipitation: number;
+  /** Precipitation probability, %. */
+  precipitationProbability: number;
+}
+
 export interface ModelComparison {
   openMeteoTemp: number | null;
   metNoTemp: number | null;
@@ -77,6 +87,9 @@ export interface ForecastResponse {
   current: CurrentWeather;
   hourly: HourForecast[];
   daily: DayForecast[];
+  /** Next ~2h at 15-min resolution (radar-nowcast). Optional: the backend DTO and
+   *  regions without minutely coverage omit it, and the UI hides the card then. */
+  minutely?: NowcastPoint[];
   modelComparison: ModelComparison;
   sources: string[];
 }

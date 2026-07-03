@@ -75,6 +75,14 @@ export const es: Dict = {
     risk: "Riesgo meteorológico",
     tempRange: "Rango de temperaturas",
   },
+  nowcast: {
+    title: "Nowcast de lluvia",
+    sub: "Próximas 2 horas",
+    dry: "No se espera lluvia en las próximas 2 horas.",
+    ongoing: "Está lloviendo y la lluvia continúa.",
+    startsAt: "Lluvia a partir de las {time}.",
+    stopsAt: "La lluvia remite hacia las {time}.",
+  },
   pages: {
     forecast14Sub: "Pronóstico detallado para los próximos 16 días",
     mapsSub: "Mapas interactivos de temperatura, precipitación, viento y presión",

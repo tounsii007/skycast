@@ -76,6 +76,9 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
       "precipitation_sum", "sunrise", "sunset", "uv_index_max", "wind_speed_10m_max", "daylight_duration",
       "sunshine_duration", "snowfall_sum",
     ].join(","),
+    // 15-minute radar-nowcast for the next ~2 hours (MinuteCast-style card). Only
+    // populated where Open-Meteo has minutely coverage; elsewhere the array is empty.
+    minutely_15: ["precipitation", "precipitation_probability"].join(","),
     forecast_days: "16",
   });
   const d = await fetchJson(`${OM_FORECAST}?${params}`, 900);
@@ -104,6 +107,22 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
       freezingLevel: h.freezing_level_height?.[idx] ?? 0,
     };
   });
+
+  // Minutely nowcast: the next 8 buckets (~2h) at/after "now". Open-Meteo returns
+  // wall-clock-local minutely_15 timestamps aligned to the same clock as `current.time`.
+  const m15 = d.minutely_15 ?? {};
+  const m15Times: string[] = m15.time ?? [];
+  const m15Precip: Array<number | null> = m15.precipitation ?? [];
+  const m15Prob: Array<number | null> = m15.precipitation_probability ?? [];
+  let mStart = m15Times.findIndex((t) => t >= (nowIso ?? "").slice(0, 16));
+  if (mStart < 0) mStart = 0;
+  const minutely = m15Times.length
+    ? m15Times.slice(mStart, mStart + 8).map((t: string, i: number) => ({
+        time: t,
+        precipitation: m15Precip[mStart + i] ?? 0,
+        precipitationProbability: m15Prob[mStart + i] ?? 0,
+      }))
+    : undefined;
 
   const daily = (dy.time ?? []).map((date: string, i: number) => ({
     date,
@@ -144,6 +163,7 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
     },
     hourly,
     daily,
+    minutely,
     modelComparison: {
       openMeteoTemp: cur.temperature_2m ?? null,
       metNoTemp: null,

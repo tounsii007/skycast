@@ -75,6 +75,14 @@ export const fi: Dict = {
     risk: "Sääriski",
     tempRange: "Lämpötilaväli",
   },
+  nowcast: {
+    title: "Sateen nowcast",
+    sub: "Seuraavat 2 tuntia",
+    dry: "Seuraavan 2 tunnin aikana ei odoteta sadetta.",
+    ongoing: "Sataa, ja sade jatkuu.",
+    startsAt: "Sade alkaa klo {time}.",
+    stopsAt: "Sade heikkenee klo {time} mennessä.",
+  },
   pages: {
     forecast14Sub: "Yksityiskohtainen ennuste seuraaville 16 päivälle",
     mapsSub: "Interaktiiviset kartat lämpötilalle, sateelle, tuulelle ja paineelle",

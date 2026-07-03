@@ -75,6 +75,14 @@ export const nl: Dict = {
     risk: "Weerrisico",
     tempRange: "Temperatuurbereik",
   },
+  nowcast: {
+    title: "Regen-nowcast",
+    sub: "Komende 2 uur",
+    dry: "De komende 2 uur blijft het droog.",
+    ongoing: "Het regent en de regen houdt aan.",
+    startsAt: "Regen vanaf {time}.",
+    stopsAt: "Regen neemt af rond {time}.",
+  },
   pages: {
     forecast14Sub: "Gedetailleerde verwachting voor de komende 16 dagen",
     mapsSub: "Interactieve kaarten voor temperatuur, neerslag, wind en luchtdruk",

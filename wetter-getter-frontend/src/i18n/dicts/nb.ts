@@ -75,6 +75,14 @@ export const nb: Dict = {
     risk: "Værrisiko",
     tempRange: "Temperaturspenn",
   },
+  nowcast: {
+    title: "Regn-nowcast",
+    sub: "Neste 2 timer",
+    dry: "Det holder seg tørt de neste 2 timene.",
+    ongoing: "Det regner, og regnet fortsetter.",
+    startsAt: "Regn fra {time}.",
+    stopsAt: "Regnet avtar mot {time}.",
+  },
   pages: {
     forecast14Sub: "Detaljert varsel for de neste 16 dagene",
     mapsSub: "Interaktive kart for temperatur, nedbør, vind og lufttrykk",

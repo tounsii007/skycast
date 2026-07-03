@@ -75,6 +75,14 @@ export const tr: Dict = {
     risk: "Hava riski",
     tempRange: "Sıcaklık aralığı",
   },
+  nowcast: {
+    title: "Yağış nowcast",
+    sub: "Önümüzdeki 2 saat",
+    dry: "Önümüzdeki 2 saatte yağış beklenmiyor.",
+    ongoing: "Yağmur yağıyor ve devam ediyor.",
+    startsAt: "Yağmur {time} itibarıyla başlıyor.",
+    stopsAt: "Yağmur {time} civarında hafifliyor.",
+  },
   pages: {
     forecast14Sub: "Önümüzdeki 16 gün için ayrıntılı tahmin",
     mapsSub: "Sıcaklık, yağış, rüzgar ve basınç için etkileşimli haritalar",

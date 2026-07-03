@@ -9,6 +9,7 @@ import { regionName } from "@/lib/utils";
 import { bestImage } from "@/lib/seo-city";
 import { SECTIONS } from "@/components/shell/nav";
 import { HeroCard } from "@/components/weather/HeroCard";
+import { NowcastCard } from "@/components/weather/NowcastCard";
 import { CityCard } from "@/components/weather/CityCard";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
 import { DailyList } from "@/components/weather/DailyList";
@@ -50,6 +51,7 @@ export default async function DashboardPage({ params, searchParams }: { params: 
         {/* Main column */}
         <div className="flex min-w-0 flex-col gap-4">
           <HeroCard city={heroCity} forecast={forecast} dict={dict} locale={locale} badge={dict.common.myLocation} />
+          <NowcastCard minutely={forecast.minutely} dict={dict} />
 
           {/* Weather worldwide */}
           <section>
