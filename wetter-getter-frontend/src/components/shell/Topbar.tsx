@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bell, Star, Crown } from "lucide-react";
+import { Bell, Star } from "lucide-react";
 import { SearchBox } from "./SearchBox";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { LocateButton } from "./LocateButton";
@@ -33,12 +33,6 @@ export function Topbar({ locale, dict }: { locale: Locale; dict: Dict }) {
         <ContextLink href={`/${locale}/${SECTIONS.locations}`} title={dict.common.myLocation} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-sun">
           <Star className="h-4 w-4" />
         </ContextLink>
-        <Link
-          href={`/${locale}/${SECTIONS.premium}`}
-          className="hidden items-center gap-1.5 rounded-full bg-sun-grad px-3.5 py-2 text-xs font-bold text-base-900 shadow-glow-sun transition hover:brightness-105 sm:flex"
-        >
-          <Crown className="h-4 w-4" /> {dict.common.premium}
-        </Link>
         <div className="lg:hidden">
           <LanguageSwitch locale={locale} compact />
         </div>

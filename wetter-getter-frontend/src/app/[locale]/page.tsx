@@ -79,7 +79,7 @@ export default async function DashboardPage({ params, searchParams }: { params: 
             <CardTitle className="mb-3">
               {dict.cards.hourly} <span className="font-normal text-ink-muted">· {city.name}</span>
             </CardTitle>
-            <HourlyStrip hours={forecast.hourly} dict={dict} locale={locale} count={12} />
+            <HourlyStrip hours={forecast.hourly} dict={dict} locale={locale} count={12} timezone={forecast.timezone} />
           </Card>
 
           {/* 14-day compact */}

@@ -7,20 +7,38 @@ import { cn } from "@/lib/utils";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { Temp } from "@/components/ui/Temp";
 
+// Open-Meteo hourly timestamps are LOCAL to the place ("2026-07-03T09:00").
+// Start the strip at the place's current wall-clock hour, not at midnight.
+function nowHourIndex(hours: HourForecast[], timezone?: string): number {
+  try {
+    const tz = timezone && timezone !== "auto" ? timezone : undefined;
+    const key = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23",
+    }).format(new Date()).replace(" ", "T"); // "2026-07-03T09"
+    const idx = hours.findIndex((h) => h.time.slice(0, 13) >= key);
+    return idx < 0 ? 0 : idx;
+  } catch {
+    return 0;
+  }
+}
+
 export function HourlyStrip({
   hours,
   dict,
   locale,
   count = 12,
+  timezone,
 }: {
   hours: HourForecast[];
   dict: Dict;
   locale: Locale;
   count?: number;
+  timezone?: string;
 }) {
+  const start = nowHourIndex(hours, timezone);
   return (
     <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-      {hours.slice(0, count).map((h, i) => (
+      {hours.slice(start, start + count).map((h, i) => (
         <div
           key={h.time}
           className={cn(

@@ -54,7 +54,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </Card>
         <Card className="card-pad" hover={false}>
           <CardTitle className="mb-2">{dict.cards.hourly}</CardTitle>
-          <HourlyStrip hours={f.hourly} dict={dict} locale={locale} count={24} />
+          <HourlyStrip hours={f.hourly} dict={dict} locale={locale} count={24} timezone={f.timezone} />
         </Card>
         <Card className="card-pad" hover={false}>
           <CardTitle className="mb-1">{dict.cards.forecast14Title}</CardTitle>
