@@ -70,7 +70,7 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
     // prefix boost + population — but WEIGHTED so a big substring match (Frankfurt am Main,
     // pop 650k) still beats a pop-0 exact hamlet ("Am Main").
     const score = `(COALESCE(m.is_exact,false))::int::bigint * 250000 + (COALESCE(m.is_prefix,false))::int::bigint * 60000 + COALESCE(m.population,0)`;
-    // Pipeline: (1) rank all matches, keep the top 40 (bounds the per-row parent lookups
+    // Pipeline: (1) rank all matches, keep the top 60 (bounds the per-row parent lookups
     // for broad substrings), (2) attach each row's parent city, (3) dedup by
     // (name, country, PARENT) — so true duplicates ("München" hamlet rows) fold away but
     // same-named places in DIFFERENT cities stay listed ("Cappel · Marburg an der Lahn"
@@ -112,7 +112,7 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
                      ) m
                      LEFT JOIN countries c ON c.code = m.country_code
                     ORDER BY score DESC
-                    LIMIT 40
+                    LIMIT 60
                  ) d
                  LEFT JOIN LATERAL (
                    SELECT b.name, b.population,

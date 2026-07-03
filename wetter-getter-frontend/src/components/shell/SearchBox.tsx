@@ -23,6 +23,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
   const [active, setActive] = useState(0);
   const boxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   // Load recent searches; wire the "/" shortcut to focus the (visible) search box.
@@ -63,6 +64,12 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
     document.addEventListener("mousedown", onClick);
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
+
+  // Keep the keyboard-highlighted row in view as the (now scrollable) list is arrowed through.
+  useEffect(() => {
+    if (!open) return;
+    listRef.current?.querySelector<HTMLElement>(`[data-idx="${active}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [active, open]);
 
   function go(r: Result) {
     const country = slugify(r.country);
@@ -113,7 +120,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
       </div>
 
       {open && items.length > 0 && (
-        <div className="glass-solid absolute z-50 mt-2 w-full overflow-hidden rounded-2xl p-1.5 animate-fade-up">
+        <div ref={listRef} className="glass-solid absolute z-50 mt-2 max-h-[min(70vh,32rem)] w-full overflow-y-auto overflow-x-hidden overscroll-contain rounded-2xl p-1.5 animate-fade-up">
           {showRecents && (
             <div className="px-3 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-faint">
               {getDict(locale).ui.recentSearches}
@@ -122,6 +129,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
           {items.map((r, i) => (
             <button
               key={`${r.id}-${r.slug}-${i}`}
+              data-idx={i}
               onMouseEnter={() => setActive(i)}
               onClick={() => go(r)}
               className={cn(

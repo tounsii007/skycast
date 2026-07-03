@@ -9,13 +9,17 @@ import { CITIES } from "@/lib/cities";
 // never hit Postgres twice. The browser also honours this for its own back-and-forth typing.
 const CACHE_HEADERS = { "Cache-Control": "public, max-age=60, s-maxage=86400, stale-while-revalidate=604800" };
 
+// How many results the dropdown may show. The client list scrolls, so this isn't bound by
+// visible rows — it's the ceiling on namesakes + districts a single query returns.
+const MAX_RESULTS = 20;
+
 // Autocomplete: query the Postgres places store (5M rows). Falls back to the curated
 // flagship city list when the DB is unavailable so search always returns something.
 export async function GET(req: NextRequest) {
   const q = (req.nextUrl.searchParams.get("q") ?? "").trim();
   if (q.length < 2) return NextResponse.json({ results: [] }, { headers: CACHE_HEADERS });
 
-  let places = await searchPlaces(q, 8);
+  let places = await searchPlaces(q, MAX_RESULTS);
 
   const dbResults = places.map((p) => ({
     id: p.id,
@@ -38,13 +42,13 @@ export async function GET(req: NextRequest) {
     parent: null as string | null,
   }));
   const seen = new Set(aliasResults.map((a) => `${a.slug}|${a.countryCode}`));
-  let results = [...aliasResults, ...dbResults.filter((r) => !seen.has(`${r.slug}|${r.countryCode}`))].slice(0, 8);
+  let results = [...aliasResults, ...dbResults.filter((r) => !seen.has(`${r.slug}|${r.countryCode}`))].slice(0, MAX_RESULTS);
 
   // Searching a CITY also surfaces its top districts ("gießen" → Gießen, Wieseck,
   // Kleinlinden …), each tagged with the city as parent.
   const top = results[0];
   if (top && (top.population ?? 0) >= 50000) {
-    const districts = await cityDistricts(top.lat, top.lon, top.countryCode, 3, top.name);
+    const districts = await cityDistricts(top.lat, top.lon, top.countryCode, 6, top.name);
     if (districts.length) {
       const have = new Set(results.map((r) => r.name.toLowerCase()));
       const extra = districts
@@ -54,14 +58,14 @@ export async function GET(req: NextRequest) {
           flag: flagEmoji(d.countryCode), lat: d.latitude, lon: d.longitude, slug: d.slug,
           population: d.population, parent: top.name as string | null,
         }));
-      results = [...results.slice(0, 8 - extra.length), ...extra];
+      results = [...results.slice(0, MAX_RESULTS - extra.length), ...extra];
     }
   }
 
   if (results.length === 0) {
     const ql = q.toLowerCase();
     results = CITIES.filter((c) => c.name.toLowerCase().includes(ql) || c.country.toLowerCase().includes(ql))
-      .slice(0, 8)
+      .slice(0, MAX_RESULTS)
       .map((c) => ({
         id: 0,
         name: c.name,
