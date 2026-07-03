@@ -5,6 +5,7 @@ import { inter } from "../fonts";
 import { LOCALES, LOCALE_META, isLocale, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
 import { SettingsProvider } from "@/components/providers/Settings";
+import { AutoLocale } from "@/components/providers/AutoLocale";
 import { Sidebar } from "@/components/shell/Sidebar";
 import { Topbar } from "@/components/shell/Topbar";
 import { MobileNav } from "@/components/shell/MobileNav";
@@ -101,6 +102,8 @@ export default async function LocaleLayout({
       <link rel="dns-prefetch" href="https://upload.wikimedia.org" />
       <body className="font-sans antialiased">
         <SettingsProvider>
+          {/* First-visit language auto-selection by detected country (respects manual choice). */}
+          <AutoLocale locale={locale} />
           <div className="flex min-h-screen">
             <Sidebar locale={locale} dict={dict} location={loc} />
             <div className="flex min-w-0 flex-1 flex-col">

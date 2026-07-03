@@ -33,9 +33,9 @@ export function Topbar({ locale, dict }: { locale: Locale; dict: Dict }) {
         <ContextLink href={`/${locale}/${SECTIONS.locations}`} title={dict.common.myLocation} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-sun">
           <Star className="h-4 w-4" />
         </ContextLink>
-        <div className="lg:hidden">
-          <LanguageSwitch locale={locale} compact />
-        </div>
+        {/* Language switcher — visible in the top bar on every viewport (shows the current
+            language + flag; the dropdown is ordered for the visitor's country). */}
+        <LanguageSwitch locale={locale} compact />
       </div>
     </header>
   );

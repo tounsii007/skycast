@@ -2,7 +2,9 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check } from "lucide-react";
-import { LOCALES, LOCALE_META, type Locale } from "@/i18n/config";
+import { LOCALE_META, type Locale } from "@/i18n/config";
+import { orderedLocales } from "@/i18n/locale-order";
+import { useSettings } from "@/components/providers/Settings";
 import { Flag, LOCALE_FLAG } from "@/components/ui/Flag";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +13,9 @@ export function LanguageSwitch({ locale, compact = false }: { locale: Locale; co
   const router = useRouter();
   const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
+  const { location } = useSettings();
+  // Order the list for the visitor's detected country: own language first, then neighbours.
+  const list = orderedLocales(location?.cc);
 
   useEffect(() => {
     const h = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
@@ -19,6 +24,8 @@ export function LanguageSwitch({ locale, compact = false }: { locale: Locale; co
   }, []);
 
   function switchTo(l: Locale) {
+    // Remember that the user chose a language explicitly → never auto-switch again.
+    try { localStorage.setItem("wg-lang-explicit", "1"); } catch { /* ignore */ }
     const parts = pathname.split("/");
     parts[1] = l; // replace locale segment
     router.push(parts.join("/") || `/${l}`);
@@ -40,8 +47,8 @@ export function LanguageSwitch({ locale, compact = false }: { locale: Locale; co
         <ChevronDown className={cn("h-3.5 w-3.5 text-ink-muted transition", open && "rotate-180")} />
       </button>
       {open && (
-        <div className="glass-solid absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-xl p-1 animate-fade-up">
-          {LOCALES.map((l) => (
+        <div className="glass-solid absolute right-0 z-50 mt-2 max-h-[60vh] w-44 overflow-y-auto overscroll-contain rounded-xl p-1 animate-fade-up">
+          {list.map((l) => (
             <button
               key={l}
               onClick={() => switchTo(l)}
