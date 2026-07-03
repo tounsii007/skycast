@@ -48,11 +48,31 @@ async function qidToImageAndCoord(qid: string): Promise<{ file: string | null; l
   };
 }
 
+// All language-article titles for a Wikidata QID, so the pageimage fallback fetches the
+// EXACT title on each wiki (dewiki "Beja (Tunesien)" vs enwiki "Béja") instead of guessing
+// the accented place name. Returns { de: "Beja (Tunesien)", en: "Béja", ar: "باجة", … }.
+async function qidSitelinks(qid: string, langs: string[]): Promise<Record<string, string>> {
+  const sites = langs.map((l) => `${l}wiki`).join("|");
+  const d = await jget(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&ids=${qid}&props=sitelinks&sitefilter=${sites}`);
+  const sl = d?.entities?.[qid]?.sitelinks ?? {};
+  const out: Record<string, string> = {};
+  for (const l of langs) {
+    const t = sl[`${l}wiki`]?.title;
+    if (typeof t === "string" && t) out[l] = t;
+  }
+  return out;
+}
+
 // Max distance (km) between the resolved place and the Wikidata article's coordinate for
 // the article's photo to count as "this place". 75 km comfortably covers a large metro /
 // imprecise centroid while rejecting a same-name place in another country (Monastir TN vs
 // IT ≈ 600 km; California vs the German "Kalifornien" ≈ 9000 km).
 const MAX_MATCH_KM = 75;
+// Languages tried to resolve the Wikidata QID from the place name, and (broader) to pull a
+// lead photo from — Arabic/Spanish/Italian/Portuguese/Dutch editions often carry a photo
+// (and the right article) when de/en/fr don't.
+const QID_LANGS = ["de", "en", "fr", "ar", "es", "it"];
+const IMG_LANGS = ["de", "en", "fr", "ar", "es", "it", "pt", "nl"];
 
 // Fallback when Wikidata has no P18: the Wikipedia article's own lead PHOTO (pageimage),
 // resized to 1280px, plus the article's coordinate for verification. Many mid-size towns
@@ -83,27 +103,40 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
   if (cache.has(ck)) return cache.get(ck)!;
   const near = (a: number | null, b: number | null) =>
     !verify || (a != null && b != null && haversineKm(lat!, lon!, a, b) <= MAX_MATCH_KM);
-  // German-first product → try dewiki, then enwiki, then frwiki.
-  for (const site of ["de", "en", "fr"]) {
-    try {
-      const qid = await titleToQid(name, site);
-      if (!qid) continue;
+  try {
+    // 1) Resolve the Wikidata QID from the first language edition that has an article for
+    //    this name (de → en → fr → ar → es → it). Language-agnostic once we have it.
+    let qid: string | null = null;
+    for (const site of QID_LANGS) {
+      try { qid = await titleToQid(name, site); } catch { qid = null; }
+      if (qid) break;
+    }
+    if (qid) {
+      // 2) Wikidata P18 (the curated "image"), coordinate-gated (see MAX_MATCH_KM).
       const { file, lat: wLat, lon: wLon } = await qidToImageAndCoord(qid);
-      // 1) Wikidata P18 (curated "image"), coordinate-gated (see MAX_MATCH_KM).
       if (file && near(wLat, wLon)) {
         const url = commonsImage(file);
         cache.set(ck, url);
         return url;
       }
-      // 2) Fallback: the Wikipedia article's lead photo. Verify against the pageimage's own
-      //    coordinate, else the Wikidata P625 — so a wrong-country namesake is still rejected.
-      const pi = await wikiPageImage(name, site);
-      if (pi && near(pi.lat ?? wLat, pi.lon ?? wLon)) {
-        cache.set(ck, pi.url);
-        return pi.url;
+      // 3) No usable P18 → the article's lead PHOTO from ANY language edition, using the
+      //    EXACT per-wiki title from the QID's sitelinks (so dewiki "Beja (Tunesien)",
+      //    enwiki "Béja", arwiki "باجة" are all tried). Filtered (no logos/arms/maps) +
+      //    coordinate-verified. First real photo wins.
+      const titles = await qidSitelinks(qid, IMG_LANGS);
+      for (const site of IMG_LANGS) {
+        const t = titles[site];
+        if (!t) continue;
+        try {
+          const pi = await wikiPageImage(t, site);
+          if (pi && near(pi.lat ?? wLat, pi.lon ?? wLon)) {
+            cache.set(ck, pi.url);
+            return pi.url;
+          }
+        } catch { /* try next language edition */ }
       }
-    } catch { /* try next site */ }
-  }
+    }
+  } catch { /* fall through to null */ }
   cache.set(ck, null);
   return null;
 }
