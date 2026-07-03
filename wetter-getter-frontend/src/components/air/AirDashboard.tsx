@@ -160,7 +160,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
 
         {/* Aktivitäten */}
         <Card className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle className="mb-3">{dict.airPage.activitiesTitle}</CardTitle>
+          <CardTitle className="mb-3">{dict.airPage.activitiesTitle}<span title={dict.pages.travelSub} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
           <ActivityScores
             aqi={air.aqi}
             labels={{ walking: dict.airPage.walking, running: dict.activities.running, cycling: dict.activities.cycling, outdoorSport: dict.airPage.outdoorSport, camping: dict.airPage.camping }}
@@ -169,7 +169,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
         </Card>
         {/* Gesundheitsempfehlungen */}
         <Card id="air-gesundheit" className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle className="mb-3">{dict.cards.healthAdvice}</CardTitle>
+          <CardTitle className="mb-3">{dict.cards.healthAdvice}<span title={dict.airPage.adviceSensitive} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
             {health.map((hcard) => (
               <div key={hcard.t} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-good/25">
@@ -199,20 +199,26 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
         {/* ── Sidebar ── */}
         <div className="grid min-w-0 content-start gap-4">
           <Card className="card-pad" hover={false}>
-            <CardTitle className="mb-3">{dict.airPage.scaleTitle}</CardTitle>
+            <CardTitle className="mb-3">{dict.airPage.scaleTitle}<span title={dict.pages.airSub} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
             <AQIScaleCard aqi={air.aqi} words={dict.aqiLevels} />
           </Card>
 
           {/* AQI-Karte */}
           <Card className="card-pad" hover={false}>
-            <CardTitle className="mb-3">{dict.airPage.mapTitle}</CardTitle>
+            <CardTitle className="mb-3">{dict.airPage.mapTitle}<span title={dict.airPage.hoverDetails} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
             <div className="relative h-56 overflow-hidden rounded-xl">
               <LeafletMap lat={city.lat} lon={city.lon} name={city.name} zoom={9} cities interactive={false} className="h-full w-full" locale={locale} />
               {/* AQI-Heat-Glow um die Stadt */}
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0"
-                style={{ background: `radial-gradient(46% 46% at 50% 50%, ${band.color}3d 0%, ${band.color}14 45%, transparent 72%)` }}
+                style={{
+                  background: [
+                    `radial-gradient(42% 42% at 50% 50%, ${band.color}45 0%, ${band.color}18 48%, transparent 70%)`,
+                    `radial-gradient(26% 26% at 30% 38%, ${band.color}2e 0%, transparent 70%)`,
+                    `radial-gradient(30% 30% at 68% 62%, ${band.color}26 0%, transparent 70%)`,
+                  ].join(", "),
+                }}
               />
               <span
                 className="absolute left-1/2 top-1/2 z-[500] -translate-x-1/2 -translate-y-[130%] rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white shadow-lg"
@@ -223,6 +229,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
             </div>
             {/* Legende */}
             <div className="mt-3">
+              <div className="mb-1 text-[11px] font-medium text-ink-muted">AQI (US)</div>
               <div className="h-2 rounded-full" style={{ background: "linear-gradient(90deg,#22c55e,#84cc16,#facc15,#f97316,#ef4444,#8b5cf6)" }} />
               <div className="mt-1 flex justify-between text-[9.5px] tabular-nums text-ink-muted">
                 <span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300</span><span>500</span>
