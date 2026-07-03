@@ -91,6 +91,9 @@ html[data-theme="light"] .bg-white\/15 { background-color: rgba(15, 23, 42, 0.12
 html[data-theme="light"] .hover\:bg-white\/\[0\.06\]:hover { background-color: rgba(15, 23, 42, 0.06); }
 html[data-theme="light"] .hover\:bg-white\/\[0\.08\]:hover { background-color: rgba(15, 23, 42, 0.08); }
 html[data-theme="light"] .hover\:bg-white\/15:hover { background-color: rgba(15, 23, 42, 0.12); }
+html[data-theme="light"] .text-slate-200 { color: #64748b; }
+html[data-theme="light"] .text-slate-300 { color: #64748b; }
+html[data-theme="light"] .text-slate-400 { color: #475569; }
 html[data-theme="light"] .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(15, 23, 42, 0.08); }
 
 html[data-theme="light"] .glass {
