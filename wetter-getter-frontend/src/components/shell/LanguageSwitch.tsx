@@ -40,7 +40,7 @@ export function LanguageSwitch({ locale, compact = false }: { locale: Locale; co
         <ChevronDown className={cn("h-3.5 w-3.5 text-ink-muted transition", open && "rotate-180")} />
       </button>
       {open && (
-        <div className="glass absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-xl border border-white/10 p-1 animate-fade-up">
+        <div className="glass-solid absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-xl p-1 animate-fade-up">
           {LOCALES.map((l) => (
             <button
               key={l}

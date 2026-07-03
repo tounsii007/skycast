@@ -76,6 +76,15 @@ html[data-theme="light"] body {
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     box-shadow: 0 8px 32px rgba(2, 8, 23, 0.45);
   }
+  /* OPAQUE popover surface for floating menus that overlay page content (search
+     results, dropdowns, autocompletes). The translucent .glass lets the text
+     behind bleed through — never acceptable for a results list — so these use the
+     solid card token instead. Use for ANY over-content flyout. */
+  .glass-solid {
+    background: var(--card-solid);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 40px rgba(2, 8, 23, 0.6);
+  }
   /* ── Light-mode overrides for the white-alpha utility family ──────────────────
    Dark surfaces use border/bg-white/[α] everywhere; on light bg those are
    invisible (white on white). Map the whole family to slate-alpha centrally. */
@@ -106,6 +115,11 @@ html[data-theme="light"] .glass {
     background: rgba(255, 255, 255, 0.72);
     border: 1px solid rgba(15, 23, 42, 0.08);
     box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+  }
+html[data-theme="light"] .glass-solid {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.16);
   }
   .glass-hover {
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;

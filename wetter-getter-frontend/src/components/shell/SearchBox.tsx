@@ -113,7 +113,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
       </div>
 
       {open && items.length > 0 && (
-        <div className="glass absolute z-50 mt-2 w-full overflow-hidden rounded-2xl border border-white/10 p-1.5 shadow-glass animate-fade-up">
+        <div className="glass-solid absolute z-50 mt-2 w-full overflow-hidden rounded-2xl p-1.5 animate-fade-up">
           {showRecents && (
             <div className="px-3 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-faint">
               {getDict(locale).ui.recentSearches}
