@@ -65,7 +65,9 @@ export function MetricsGrid({
     {
       icon: <Eye className="h-4 w-4 text-cyan" />,
       label: dict.metrics.visibility,
-      value: `${Math.round(current.visibility)} km`,
+      // current.visibility is METERS (backend DTO contract, same as the web app). Convert to km
+      // only here; keep one decimal below 10 km so fog reads "0.4 km", not a rounded "0 km".
+      value: `${current.visibility >= 10000 ? Math.round(current.visibility / 1000) : (current.visibility / 1000).toFixed(1)} km`,
       sub: "",
     },
   ];

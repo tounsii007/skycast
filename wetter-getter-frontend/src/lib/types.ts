@@ -24,7 +24,7 @@ export interface CurrentWeather {
   precipitation: number;
   cloudCover: number;
   uvIndex: number;
-  visibility: number;
+  visibility: number; // METERS (backend DTO contract); converted to km at display time
   dewPoint: number;
 }
 

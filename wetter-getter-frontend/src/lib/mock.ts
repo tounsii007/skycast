@@ -34,7 +34,7 @@ export function mockForecast(lat: number, lon: number): ForecastResponse {
     precipitation: +(rnd() * 3).toFixed(1),
     cloudCover: Math.floor(rnd() * 100),
     uvIndex: +(isDay ? rnd() * 8 : 0).toFixed(1),
-    visibility: +(6 + rnd() * 14).toFixed(0),
+    visibility: +(6000 + rnd() * 18000).toFixed(0), // METERS (DTO contract): ~6–24 km
     dewPoint: +(baseTemp - 6 - rnd() * 4).toFixed(1),
   };
 

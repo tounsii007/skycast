@@ -158,7 +158,7 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
       precipitation: cur.precipitation ?? 0,
       cloudCover: cur.cloud_cover ?? 0,
       uvIndex: uvNow,
-      visibility: (cur.visibility ?? 0) / 1000,
+      visibility: cur.visibility ?? 0, // METERS — same unit as the backend DTO; km conversion happens at display
       dewPoint: cur.dew_point_2m ?? 0,
     },
     hourly,
