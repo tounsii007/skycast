@@ -11,6 +11,9 @@ import { AirHero } from "@/components/air/AirHero";
 import { AQIGauge } from "@/components/air/AQIGauge";
 import { PollutantCard } from "@/components/air/PollutantCard";
 import { AQIChart } from "@/components/air/AQIChart";
+import { AQIScaleCard } from "@/components/air/AQIScaleCard";
+import { ActivityScores } from "@/components/air/ActivityScores";
+import { Moon } from "lucide-react";
 import { Haze, Cloud, Sun, Car, Factory, Flame, ArrowRight } from "lucide-react";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { aqiBand } from "@/lib/weather";
@@ -48,6 +51,21 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     : dict.airPage.adviceSensitive;
   // Dominant pollutant = highest value-to-limit ratio.
   const dominant = pollutants.reduce((a, b) => (b.value / b.limit > a.value / a.limit ? b : a), pollutants[0]);
+  // Best/worst air windows from today's hourly AQI (circular, wraps midnight).
+  const hrs = air.aqiTabs.today.map((p) => p.v);
+  const win = (center: number, ok: (v: number) => boolean) => {
+    let a = center, b = center, len = 1;
+    while (len < 24 && ok(hrs[(a + 23) % 24])) { a = (a + 23) % 24; len++; }
+    while (len < 24 && ok(hrs[(b + 1) % 24])) { b = (b + 1) % 24; len++; }
+    return { start: a, end: (b + 1) % 24 };
+  };
+  const mx = Math.max(...hrs), mn = Math.min(...hrs), span = mx - mn;
+  const flat = span < 5;
+  const bestW = flat ? { start: 18, end: 6 } : win(hrs.indexOf(mn), (v) => v <= mn + span * 0.25);
+  const worstW = flat ? { start: 5, end: 10 } : win(hrs.indexOf(mx), (v) => v >= mx - span * 0.25);
+  const fmtH = (h: number) => `${String(h).padStart(2, "0")}:00`;
+  const hourSuffix = locale === "de" ? " Uhr" : "";
+
   const groups = [
     { icon: <Users className="h-4 w-4" />, name: dict.airPage.general, ok: air.aqi <= 100 },
     { icon: <HeartPulse className="h-4 w-4" />, name: dict.airPage.sensitive, ok: air.aqi <= 50 },
@@ -58,7 +76,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="mx-auto max-w-7xl overflow-x-clip">
       <AirHero city={city} dict={dict} locale={locale} aqiColor={band.color} updated={updated} />
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid min-w-0 grid-cols-1 content-start gap-4 lg:grid-cols-2">
         <Card className="card-pad relative overflow-hidden" hover={false}>
           <div aria-hidden className="pointer-events-none absolute -right-14 -top-16 h-52 w-52 rounded-full blur-3xl transition-colors duration-700" style={{ background: `${band.color}24` }} />
           <CardTitle>{dict.cards.airQuality}</CardTitle>
@@ -91,7 +110,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </div>
         </Card>
 
-        <Card className="card-pad" hover={false}>
+        <Card className="card-pad lg:col-span-1" hover={false}>
           <CardTitle>{dict.cards.aqiHistory}</CardTitle>
           <div className="mb-2 mt-1 text-xs text-ink-muted">{dict.airPage.hoverDetails}</div>
           <AQIChart
@@ -129,17 +148,58 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </a>
         </Card>
 
-        {/* Cross-link to pollen */}
-        <Link href={`/${locale}/${SECTIONS.pollen}`} className="lg:col-span-2">
-          <Card className="card-pad flex items-center gap-3" hover>
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-good/15"><Flower2 className="h-5 w-5 text-good" /></span>
-            <div className="flex-1">
-              <div className="text-sm font-semibold text-ink">{dict.nav.pollen}</div>
-              <div className="text-xs text-ink-muted">{dict.airPage.pollenLink}</div>
-            </div>
-            <ChevronRight className="h-5 w-5 text-ink-muted" />
+        {/* Aktivitäten */}
+        <Card className="card-pad lg:col-span-2" hover={false}>
+          <CardTitle className="mb-3">{dict.airPage.activitiesTitle}</CardTitle>
+          <ActivityScores
+            aqi={air.aqi}
+            labels={{ walking: dict.airPage.walking, running: dict.activities.running, cycling: dict.activities.cycling, outdoorSport: dict.airPage.outdoorSport, camping: dict.airPage.camping }}
+            suitWords={{ veryGood: dict.airPage.suitVeryGood, good: dict.airPage.suitGood, moderate: dict.airPage.suitModerate, poor: dict.airPage.suitPoor }}
+          />
+        </Card>
+        </div>
+
+        {/* ── Sidebar ── */}
+        <div className="grid min-w-0 content-start gap-4">
+          <Card className="card-pad" hover={false}>
+            <CardTitle className="mb-3">{dict.airPage.scaleTitle}</CardTitle>
+            <AQIScaleCard aqi={air.aqi} words={dict.aqiLevels} />
           </Card>
-        </Link>
+
+          <Card className="card-pad" hover={false}>
+            <CardTitle className="mb-3">{dict.pollenPage.bestWorst}</CardTitle>
+            <div className="grid gap-2.5">
+              <div className="flex items-center gap-3 rounded-xl border border-good/20 bg-good/[0.07] p-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-good/15 text-good"><Moon className="h-4 w-4" /></span>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-good">{dict.pollenPage.bestTime}</div>
+                  <div className="text-lg font-bold tabular-nums text-ink">{fmtH(bestW.start)} – {fmtH(bestW.end)}{hourSuffix}</div>
+                  <div className="text-xs text-ink-muted">{dict.airPage.bestAir}</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 rounded-xl p-3" style={{ border: "1px solid rgba(239,68,68,0.25)", background: "rgba(239,68,68,0.08)" }}>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full" style={{ background: "rgba(239,68,68,0.15)", color: "#ef4444" }}><Sun className="h-4 w-4" /></span>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold" style={{ color: "#ef4444" }}>{dict.pollenPage.worstTime}</div>
+                  <div className="text-lg font-bold tabular-nums text-ink">{fmtH(worstW.start)} – {fmtH(worstW.end)}{hourSuffix}</div>
+                  <div className="text-xs text-ink-muted">{dict.airPage.worstAir}</div>
+                </div>
+              </div>
+            </div>
+          </Card>
+
+          {/* Cross-link to pollen */}
+          <Link href={`/${locale}/${SECTIONS.pollen}`}>
+            <Card className="card-pad flex items-center gap-3" hover>
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-good/15"><Flower2 className="h-5 w-5 text-good" /></span>
+              <div className="flex-1">
+                <div className="text-sm font-semibold text-ink">{dict.nav.pollen}</div>
+                <div className="text-xs text-ink-muted">{dict.airPage.pollenLink}</div>
+              </div>
+              <ChevronRight className="h-5 w-5 text-ink-muted" />
+            </Card>
+          </Link>
+        </div>
       </div>
     </div>
   );
