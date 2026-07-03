@@ -10,7 +10,7 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
-import { imageForPlace } from "@/lib/city-images";
+import { CITY_IMAGES, imgUrl } from "@/lib/city-images";
 import { useSettings } from "@/components/providers/Settings";
 import { withLoc, CITY_AWARE } from "@/lib/loc-link";
 import { cn } from "@/lib/utils";
@@ -92,7 +92,7 @@ export function Sidebar({ locale, dict, location }: Props) {
           <Link
             href={withLoc(`/${locale}/${SECTIONS.locations}`, activeLoc)}
             className="glass glass-hover relative block overflow-hidden rounded-xl p-3"
-            style={{ backgroundImage: `linear-gradient(180deg, rgba(8,15,28,0.72), rgba(8,15,28,0.55)), url(${imageForPlace(cardSlug(card.name), undefined, card.name)})`, backgroundSize: "cover", backgroundPosition: "center" }}
+            style={CITY_IMAGES[cardSlug(card.name)] ? { backgroundImage: `linear-gradient(180deg, rgba(8,15,28,0.72), rgba(8,15,28,0.55)), url(${imgUrl(CITY_IMAGES[cardSlug(card.name)])})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
           >
             <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-cyan">
               <MapPin className="h-3 w-3" /> {dict.common.myLocation}

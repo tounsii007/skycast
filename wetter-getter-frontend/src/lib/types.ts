@@ -135,7 +135,7 @@ export interface CityRef {
   countrySlug: string;
   lat: number;
   lon: number;
-  image: string;
+  image: string | null;
   population?: number;
   /** City this district/village belongs to — shown as "Name · Parent". */
   parent?: string | null;

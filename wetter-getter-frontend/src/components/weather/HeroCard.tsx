@@ -34,16 +34,22 @@ export function HeroCard({
   return (
     <section className="animate-fade-up">
       <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-glass">
-        {/* City photo fills the whole panel edge-to-edge (cover crops as needed). */}
-        <Image
-          src={city.image}
-          alt={city.name}
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 66vw"
-          className="object-cover"
-          unoptimized={city.image.includes("wikimedia")}
-        />
+        {/* City photo fills the whole panel edge-to-edge (cover crops as needed).
+            Places without an own/parent photo get a weather-mood gradient instead
+            — never a misleading capital or stock photo. */}
+        {city.image ? (
+          <Image
+            src={city.image}
+            alt={city.name}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 66vw"
+            className="object-cover"
+            unoptimized={city.image.includes("wikimedia")}
+          />
+        ) : (
+          <div aria-hidden className="absolute inset-0" style={{ background: skin.bg }} />
+        )}
         <div className="absolute inset-0" style={{ background: skin.overlay }} />
         <div
           className="absolute inset-0"

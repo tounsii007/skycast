@@ -34,17 +34,20 @@ export async function resolveCity(
 
   const place = await resolvePlaceBySlug(countrySlug, citySlug);
   if (place) {
-    return {
+    const ref: CityRef = {
       slug: citySlug, name: place.name, country: place.country, countryCode: place.countryCode,
       // Canonical country slug from the DB ("germany"): localized alias URLs
       // (/wetter/spanien/…) keep rendering, but canonical/hreflang normalize onto
       // ONE URL scheme so aliases never compete in the index.
       countrySlug: place.countrySlug ?? countrySlug,
       lat: place.latitude, lon: place.longitude, population: place.population ?? undefined,
-      image: await bestImage(citySlug, place.name, place.countryCode),
-      // District/village → which city it belongs to (shown as "Name · Parent" in the hero).
-      parent: await parentCityName(place.latitude, place.longitude, place.population ?? 0, place.featureCode, place.countryCode, place.id),
+      // District/village → which city it belongs to (hero shows "Name · Parent",
+      // and the parent's photo is the image fallback for photo-less places).
+      parent: (await parentCityName(place.latitude, place.longitude, place.population ?? 0, place.featureCode, place.countryCode, place.id)) ?? undefined,
+      image: null as string | null,
     };
+    ref.image = await bestImage(citySlug, place.name, place.countryCode, ref.parent ?? undefined);
+    return ref;
   }
 
   const lat = sp && typeof sp.lat === "string" ? Number(sp.lat) : undefined;
@@ -63,14 +66,21 @@ export async function resolveCity(
 // Image priority for a resolved (non-flagship) place: a hand-verified curated photo,
 // then the city's real Wikidata photo (skyline/monument/old town), then a
 // country/pool fallback. Flagship cities keep their curated images (handled above).
-export async function bestImage(slug: string, name: string, cc?: string): Promise<string> {
+async function ownImage(slug: string, name: string): Promise<string | null> {
   const curated = curatedImage(slug); if (curated) return curated; // hand-picked, top priority
   if (CITY_IMAGES[slug]) return imgUrl(CITY_IMAGES[slug]);
   if (WIKI_CACHE[slug]) return commonsImage(WIKI_CACHE[slug]);      // baked, instant
-  const wiki = SKIP_LIVE_WIKI.has(slug) ? null : await wikiCityImage(name); // skip known-bad P18
-  if (wiki) return wiki;
-  const pool = countryPoolImage(cc, slug); if (pool) return pool;  // varied, not one identical image
-  return imageForPlace(slug, cc, name);
+  return SKIP_LIVE_WIKI.has(slug) ? null : await wikiCityImage(name); // skip known-bad P18
+}
+
+// Hero image policy: ONLY a photo of the place itself, or of its parent city.
+// Never a capital/country/pool stand-in — small towns without a photo get a
+// weather-mood gradient in the hero instead (HeroCard handles image: null).
+export async function bestImage(slug: string, name: string, cc?: string, parentName?: string): Promise<string | null> {
+  const own = await ownImage(slug, name);
+  if (own) return own;
+  if (parentName) return ownImage(slugify(parentName), parentName);
+  return null;
 }
 
 export function buildCityMetadata(
@@ -104,6 +114,8 @@ export function buildCityMetadata(
     ? `Sää ${city.name} tänään – 16 päivän ennuste | ${brand}`
     : locale === "pl"
     ? `Pogoda ${city.name} dzisiaj – prognoza 16-dniowa | ${brand}`
+    : locale === "pt"
+    ? `Tempo em ${city.name} hoje – previsão a 16 dias | ${brand}`
     : `Wetter ${city.name} heute – 16 Tage Wettervorhersage | ${brand}`;
   const description = locale === "en" || locale === "en-us"
     ? `Current weather in ${city.name} with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on ${brand}.`
@@ -129,6 +141,8 @@ export function buildCityMetadata(
     ? `Ajantasainen sää: ${city.name} — lämpötila, sadetutka, ilmanlaatu, UV-indeksi, tuuli ja 16 päivän ennuste. Tarkat säätiedot: ${brand}.`
     : locale === "pl"
     ? `Aktualna pogoda: ${city.name} — temperatura, radar opadów, jakość powietrza, indeks UV, wiatr i prognoza 16-dniowa. Dokładne dane pogodowe na ${brand}.`
+    : locale === "pt"
+    ? `O tempo atual em ${city.name}: temperatura, radar de chuva, qualidade do ar, índice UV, vento e previsão a 16 dias. Dados meteorológicos precisos em ${brand}.`
     : `Aktuelles Wetter in ${city.name} mit Temperatur, Regenradar, Luftqualität, UV-Index, Wind und 16-Tage-Prognose. Präzise Wetterdaten auf ${brand}.`;
 
   // hreflang alternates (incl. x-default): same city path with each locale's weather-word.

@@ -33,14 +33,18 @@ export function CityCard({
 
   return (
     <Link href={href} className="group relative block overflow-hidden rounded-2xl border border-white/10 shadow-glass transition duration-300 hover:-translate-y-1 hover:border-cyan/30 hover:shadow-glow">
-      <Image
-        src={city.image}
-        alt={city.name}
-        fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-        className="object-cover transition-transform duration-500 group-hover:scale-110"
-        unoptimized={city.image.includes("wikimedia")}
-      />
+      {city.image ? (
+        <Image
+          src={city.image}
+          alt={city.name}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-110"
+          unoptimized={city.image.includes("wikimedia")}
+        />
+      ) : (
+        <div aria-hidden className="absolute inset-0" style={{ background: skin.bg }} />
+      )}
       <div className="absolute inset-0" style={{ background: skin.overlay }} />
       <WeatherAmbience kind={kind} density={0.5} />
 
