@@ -3,7 +3,7 @@ import { sectionMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Leaf, Baby, Activity, HeartPulse, Users, ChevronRight, Flower2 } from "lucide-react";
 import { resolvePage } from "@/lib/page-utils";
-import { getAir } from "@/lib/api";
+import { getAir, getForecast } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { SECTIONS } from "@/components/shell/nav";
@@ -13,7 +13,7 @@ import { PollutantCard } from "@/components/air/PollutantCard";
 import { AQIChart } from "@/components/air/AQIChart";
 import { AQIScaleCard } from "@/components/air/AQIScaleCard";
 import { ActivityScores } from "@/components/air/ActivityScores";
-import { Moon, Maximize2 } from "lucide-react";
+import { Moon, Maximize2, Shield, AppWindow, TreePine, Car as CarIcon, Factory as FactoryIcon, Flower2 as PollenIcon, CloudSun } from "lucide-react";
 import { LeafletMap } from "@/components/map/LeafletMap";
 import { withLoc } from "@/lib/loc-link";
 import { Haze, Cloud, Sun, Car, Factory, Flame, ArrowRight } from "lucide-react";
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { locale, dict, city } = await resolvePage(params, searchParams);
-  const air = await getAir(city.lat, city.lon);
+  const [air, forecast] = await Promise.all([getAir(city.lat, city.lon), getForecast(city.lat, city.lon)]);
   const band = aqiBand(air.aqi, locale);
   const updated = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }) + (locale === "de" ? " Uhr" : "");
 
@@ -67,6 +67,24 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const worstW = flat ? { start: 5, end: 10 } : win(hrs.indexOf(mx), (v) => v >= mx - span * 0.25);
   const fmtH = (h: number) => `${String(h).padStart(2, "0")}:00`;
   const hourSuffix = locale === "de" ? " Uhr" : "";
+
+  // Influence factors, data-driven: traffic←NO2, industry←SO2, pollen←max level,
+  // weather←dispersion (wind/rain clear the air).
+  const maxPollen = Math.max(0, ...Object.values(air.pollen));
+  const wind = forecast.current.windSpeed ?? 0;
+  const factorWord = (r: number) => (r < 0.35 ? { t: dict.uvLevels.low, c: "#22c55e" } : r < 0.7 ? { t: dict.uvLevels.moderate, c: "#facc15" } : { t: dict.uvLevels.high, c: "#ef4444" });
+  const factors = [
+    { icon: CarIcon, label: dict.airPage.traffic, ...factorWord(air.no2 / 40) },
+    { icon: FactoryIcon, label: dict.airPage.industry, ...factorWord(air.so2 / 20) },
+    { icon: PollenIcon, label: dict.nav.pollen, ...factorWord(maxPollen / 5) },
+    { icon: CloudSun, label: dict.airPage.weatherFactor, ...(wind >= 12 ? { t: dict.aqiLevels.good, c: "#22c55e" } : factorWord(air.aqi / 150)) },
+  ];
+  const health = [
+    { icon: Shield, t: dict.airPage.general, d: advice },
+    { icon: Moon, t: dict.airPage.sensitive, d: dict.airPage.adviceSensitive },
+    { icon: AppWindow, t: dict.airPage.ventilationT, d: dict.airPage.ventilationD },
+    { icon: TreePine, t: dict.airPage.activitiesTitle, d: dict.airPage.outdoorD },
+  ];
 
   const groups = [
     { icon: <Users className="h-4 w-4" />, name: dict.airPage.general, ok: air.aqi <= 100 },
@@ -158,6 +176,33 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             labels={{ walking: dict.airPage.walking, running: dict.activities.running, cycling: dict.activities.cycling, outdoorSport: dict.airPage.outdoorSport, camping: dict.airPage.camping }}
             suitWords={{ veryGood: dict.airPage.suitVeryGood, good: dict.airPage.suitGood, moderate: dict.airPage.suitModerate, poor: dict.airPage.suitPoor }}
           />
+        </Card>
+        {/* Gesundheitsempfehlungen */}
+        <Card id="air-gesundheit" className="card-pad lg:col-span-2" hover={false}>
+          <CardTitle className="mb-3">{dict.cards.healthAdvice}</CardTitle>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+            {health.map((hcard) => (
+              <div key={hcard.t} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-good/25">
+                <span className="grid h-10 w-10 place-items-center rounded-xl border border-good/20 bg-good/10 text-good"><hcard.icon className="h-5 w-5" /></span>
+                <div className="mt-2 text-sm font-semibold text-ink">{hcard.t}</div>
+                <div className="mt-1 text-xs leading-relaxed text-ink-muted">{hcard.d}</div>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        {/* Einflussfaktoren */}
+        <Card className="card-pad lg:col-span-2" hover={false}>
+          <CardTitle className="mb-3">{dict.airPage.influencesTitle}</CardTitle>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {factors.map((f) => (
+              <div key={f.label} className="flex flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-4 text-center transition hover:bg-white/[0.05]">
+                <span className="grid h-11 w-11 place-items-center rounded-xl" style={{ background: `${f.c}1a`, color: f.c }}><f.icon className="h-5 w-5" /></span>
+                <span className="text-[13px] font-semibold text-ink">{f.label}</span>
+                <span className="text-xs font-semibold" style={{ color: f.c }}>{f.t}</span>
+              </div>
+            ))}
+          </div>
         </Card>
         </div>
 
