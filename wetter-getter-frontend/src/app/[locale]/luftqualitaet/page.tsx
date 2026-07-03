@@ -8,8 +8,8 @@ import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { SECTIONS } from "@/components/shell/nav";
 import { AirHero } from "@/components/air/AirHero";
+import { AQIGauge } from "@/components/air/AQIGauge";
 import { Card, CardTitle } from "@/components/ui/Card";
-import { Ring } from "@/components/ui/Ring";
 import { InteractiveSparkline } from "@/components/ui/InteractiveSparkline";
 import { aqiBand } from "@/lib/weather";
 
@@ -59,20 +59,23 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     <div className="mx-auto max-w-7xl overflow-x-clip">
       <AirHero city={city} dict={dict} locale={locale} aqiColor={band.color} updated={updated} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card className="card-pad" hover={false}>
+        <Card className="card-pad relative overflow-hidden" hover={false}>
+          <div aria-hidden className="pointer-events-none absolute -right-14 -top-16 h-52 w-52 rounded-full blur-3xl transition-colors duration-700" style={{ background: `${band.color}24` }} />
           <CardTitle>{dict.cards.airQuality}</CardTitle>
-          <div className="mt-4 flex items-center gap-6">
-            <Ring value={Math.min(air.aqi, 200)} max={200} color={band.color} size={128} stroke={10}>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-ink">{Math.round(air.aqi)}</div>
-                <div className="text-xs text-ink-muted">AQI (US)</div>
-              </div>
-            </Ring>
-            <div>
-              <div className="text-2xl font-semibold" style={{ color: band.color }}>{band.label}</div>
-              <p className="mt-2 max-w-[220px] text-sm text-ink-muted">{advice}</p>
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-ink-muted">
+          <div className="relative mt-2">
+            <AQIGauge aqi={air.aqi} label={band.label} color={band.color} />
+            <p className="mx-auto mt-3 max-w-[300px] text-center text-sm leading-relaxed text-ink-muted">{advice}</p>
+            <div className="mt-3 flex justify-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-ink-muted">
                 {dict.airPage.mainPollutant}: <b className="text-ink">{dominant.label.replace(/\s*\(.*\)/, "")}</b>
+              </span>
+            </div>
+            {/* Gesundheits-Minikarte mit Pflanzen-Illustration */}
+            <div className="mt-4 flex items-center gap-3 rounded-xl border p-3" style={{ borderColor: `${band.color}33`, background: `${band.color}0f` }}>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-2xl" style={{ background: `${band.color}1a` }}>🌿</span>
+              <div className="min-w-0">
+                <div className="text-[13px] font-semibold text-ink">{dict.cards.healthAdvice}</div>
+                <div className="text-xs leading-relaxed text-ink-muted">{advice}</div>
               </div>
             </div>
           </div>
