@@ -4,7 +4,7 @@ import { CITY_IMAGES, imgUrl, imageForPlace } from "./city-images";
 import { wikiCityImage, commonsImage } from "./wiki";
 import { curatedImage, countryPoolImage, SKIP_LIVE_WIKI } from "./curated-images";
 import { WIKI_CACHE } from "./wiki-cache";
-import { resolvePlaceBySlug, parentCityName } from "./db";
+import { resolvePlaceBySlug, parentCityName, primaryCountryForSlug } from "./db";
 import { slugify } from "./utils";
 import { altLanguages, countryDisplayName } from "./seo";
 import { LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
@@ -28,7 +28,7 @@ export async function resolveCity(
       ? imgUrl(CITY_IMAGES[flagship.slug])
       : WIKI_CACHE[flagship.slug]
         ? commonsImage(WIKI_CACHE[flagship.slug])
-        : (await wikiCityImage(flagship.name)) ?? flagship.image;
+        : (await wikiCityImage(flagship.name, flagship.lat, flagship.lon)) ?? flagship.image;
     return { ...flagship, image };
   }
 
@@ -46,7 +46,7 @@ export async function resolveCity(
       parent: (await parentCityName(place.latitude, place.longitude, place.population ?? 0, place.featureCode, place.countryCode, place.id)) ?? undefined,
       image: null as string | null,
     };
-    ref.image = await bestImage(citySlug, place.name, place.countryCode, ref.parent ?? undefined);
+    ref.image = await bestImage(citySlug, place.name, place.countryCode, ref.parent ?? undefined, place.latitude, place.longitude);
     return ref;
   }
 
@@ -57,29 +57,42 @@ export async function resolveCity(
     const cc = sp && typeof sp.cc === "string" ? sp.cc : undefined;
     return {
       slug: citySlug, name, country: countrySlug, countryCode: cc ?? "", countrySlug, lat, lon,
-      image: await bestImage(citySlug, name, cc),
+      image: await bestImage(citySlug, name, cc, undefined, lat, lon),
     };
   }
   return null;
 }
 
 // Image priority for a resolved (non-flagship) place: a hand-verified curated photo,
-// then the city's real Wikidata photo (skyline/monument/old town), then a
-// country/pool fallback. Flagship cities keep their curated images (handled above).
-async function ownImage(slug: string, name: string): Promise<string | null> {
-  const curated = curatedImage(slug); if (curated) return curated; // hand-picked, top priority
-  if (CITY_IMAGES[slug]) return imgUrl(CITY_IMAGES[slug]);
-  if (WIKI_CACHE[slug]) return commonsImage(WIKI_CACHE[slug]);      // baked, instant
-  return SKIP_LIVE_WIKI.has(slug) ? null : await wikiCityImage(name); // skip known-bad P18
+// then the city's real Wikidata photo (skyline/monument/old town). All of these key on
+// the slug/name, which resolve to the GLOBALLY FAMOUS bearer of that name — so they are
+// only safe when THIS place IS that bearer. A namesake guard (primaryCountryForSlug) and
+// coordinate-verified live lookup (wikiCityImage w/ lat/lon) ensure a same-name place in
+// another country never inherits the famous one's photo (Monastir/IT ≠ Monastir/TN,
+// Kalifornien/DE ≠ California/US) — a mismatch yields null → weather-mood gradient.
+async function ownImage(slug: string, name: string, cc?: string, lat?: number, lon?: number): Promise<string | null> {
+  // Is this place the primary (most-populous) bearer of the slug worldwide? If a bigger
+  // same-name place exists in ANOTHER country, the slug-keyed baked/curated images belong
+  // to it — skip them and rely on the coordinate-verified live lookup below.
+  const primaryCc = await primaryCountryForSlug(slug);
+  const namesakeMatch = !primaryCc || !cc || primaryCc === cc;
+
+  if (namesakeMatch) {
+    const curated = curatedImage(slug); if (curated) return curated; // hand-picked, top priority
+    if (CITY_IMAGES[slug]) return imgUrl(CITY_IMAGES[slug]);
+    if (WIKI_CACHE[slug]) return commonsImage(WIKI_CACHE[slug]);      // baked, instant
+  }
+  return SKIP_LIVE_WIKI.has(slug) ? null : await wikiCityImage(name, lat, lon); // coord-verified
 }
 
 // Hero image policy: ONLY a photo of the place itself, or of its parent city.
 // Never a capital/country/pool stand-in — small towns without a photo get a
 // weather-mood gradient in the hero instead (HeroCard handles image: null).
-export async function bestImage(slug: string, name: string, cc?: string, parentName?: string): Promise<string | null> {
-  const own = await ownImage(slug, name);
+export async function bestImage(slug: string, name: string, cc?: string, parentName?: string, lat?: number, lon?: number): Promise<string | null> {
+  const own = await ownImage(slug, name, cc, lat, lon);
   if (own) return own;
-  if (parentName) return ownImage(slugify(parentName), parentName);
+  // Parent city is nearby + same country, so the place's own coords still verify it.
+  if (parentName) return ownImage(slugify(parentName), parentName, cc, lat, lon);
   return null;
 }
 

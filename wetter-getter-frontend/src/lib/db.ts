@@ -582,6 +582,26 @@ export async function recordFeedback(slug: string, cc: string, verdict: Verdict)
   } catch { /* best-effort */ }
 }
 
+// Which country owns the PRIMARY (most-populous) place of a slug worldwide. The slug-
+// keyed baked/curated image maps and a bare-name Wikipedia lookup both resolve to THAT
+// place — so if a resolved place is in a different country, it's a same-name namesake and
+// those images belong elsewhere (Monastir/IT must not get Monastir/TN's photo). Cached.
+const _primaryCc = new Map<string, string | null>();
+export async function primaryCountryForSlug(slug: string): Promise<string | null> {
+  if (_primaryCc.has(slug)) return _primaryCc.get(slug)!;
+  const p = getPool();
+  if (!p) return null;
+  try {
+    const { rows } = await p.query(
+      `SELECT country_code FROM places WHERE slug = $1 ORDER BY population DESC, id LIMIT 1`,
+      [slug]
+    );
+    const cc = rows.length ? (rows[0].country_code as string) : null;
+    _primaryCc.set(slug, cc);
+    return cc;
+  } catch { return null; }
+}
+
 export async function getFeedback(slug: string, cc: string): Promise<{ accurate: number; off: number }> {
   const p = getPool();
   if (!p) return { accurate: 0, off: 0 };

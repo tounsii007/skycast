@@ -1,4 +1,5 @@
 import "server-only";
+import { haversineKm } from "./utils";
 
 // City-specific photos from Wikidata's P18 "image" property (the article's real
 // photograph — skyline / monument / old town — NOT the coat of arms that Wikipedia's
@@ -32,27 +33,57 @@ async function titleToQid(name: string, lang: string): Promise<string | null> {
   return page?.pageprops?.wikibase_item ?? null;
 }
 
-// Wikidata QID → P18 image (Commons filename).
-async function qidToP18(qid: string): Promise<string | null> {
-  const d = await jget(`https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=${qid}&property=P18`);
+// Wikidata QID → P18 image (Commons filename) + P625 coordinate (to VERIFY the article
+// is the right place). A bare title like "Monastir" or "Kalifornien" resolves to the
+// GLOBALLY FAMOUS namesake (Monastir/Tunisia, California/USA) — so without a coordinate
+// check a same-name place in another country gets the wrong photo. One call returns both.
+async function qidToImageAndCoord(qid: string): Promise<{ file: string | null; lat: number | null; lon: number | null }> {
+  const d = await jget(`https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=${qid}&property=P18|P625`);
   const f = d?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
-  return typeof f === "string" && f ? f : null;
+  const c = d?.claims?.P625?.[0]?.mainsnak?.datavalue?.value;
+  return {
+    file: typeof f === "string" && f ? f : null,
+    lat: typeof c?.latitude === "number" ? c.latitude : null,
+    lon: typeof c?.longitude === "number" ? c.longitude : null,
+  };
 }
+
+// Max distance (km) between the resolved place and the Wikidata article's coordinate for
+// the article's photo to count as "this place". 75 km comfortably covers a large metro /
+// imprecise centroid while rejecting a same-name place in another country (Monastir TN vs
+// IT ≈ 600 km; California vs the German "Kalifornien" ≈ 9000 km).
+const MAX_MATCH_KM = 75;
 
 const cache = new Map<string, string | null>();
 
-export async function wikiCityImage(name: string): Promise<string | null> {
+/** The article photo for a place BY NAME, verified against the place's coordinates when
+ *  they are provided (so a same-name place in another country is rejected → null, and the
+ *  hero shows a weather-mood gradient instead of a wrong photo). Without coordinates it
+ *  behaves as before (best-effort, name only). */
+export async function wikiCityImage(name: string, lat?: number, lon?: number): Promise<string | null> {
   if (!name) return null;
-  if (cache.has(name)) return cache.get(name)!;
+  const verify = typeof lat === "number" && typeof lon === "number";
+  const ck = verify ? `${name}@${lat!.toFixed(2)},${lon!.toFixed(2)}` : name;
+  if (cache.has(ck)) return cache.get(ck)!;
   // German-first product → try dewiki, then enwiki, then frwiki.
-  for (const lang of ["de", "en", "fr"]) {
+  for (const site of ["de", "en", "fr"]) {
     try {
-      const qid = await titleToQid(name, lang);
+      const qid = await titleToQid(name, site);
       if (!qid) continue;
-      const file = await qidToP18(qid);
-      if (file) { const url = commonsImage(file); cache.set(name, url); return url; }
+      const { file, lat: wLat, lon: wLon } = await qidToImageAndCoord(qid);
+      if (!file) continue;
+      // Coordinate gate: if we know the place's location AND the article's, reject a
+      // far-away (different-country) namesake. If the article has no coordinate we can't
+      // verify, so we do NOT trust it when verification was requested.
+      if (verify) {
+        if (wLat == null || wLon == null) continue;
+        if (haversineKm(lat!, lon!, wLat, wLon) > MAX_MATCH_KM) continue;
+      }
+      const url = commonsImage(file);
+      cache.set(ck, url);
+      return url;
     } catch { /* try next site */ }
   }
-  cache.set(name, null);
+  cache.set(ck, null);
   return null;
 }
