@@ -2,6 +2,11 @@
 // Source of truth for this language's UI / legal / weather strings; merged into the
 // shared dictionaries by lib/i18n-locales/index.ts.
 export const ui: Record<string, string> = {
+  "feedback.question": "{city} 예보가 정확한가요?",
+  "feedback.yes": "정확",
+  "feedback.no": "빗나감",
+  "feedback.thanks": "의견 감사합니다!",
+  "feedback.score": "{pct}%가 정확하다고 평가",
  "ev.home": "홈",
  "m.hPaFull": "헥토파스칼",
  "ev.crumb": "이벤트",

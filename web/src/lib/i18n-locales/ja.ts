@@ -2,6 +2,11 @@
 // Source of truth for this language's UI / legal / weather strings; merged into the
 // shared dictionaries by lib/i18n-locales/index.ts.
 export const ui: Record<string, string> = {
+  "feedback.question": "{city}の予報は当たっていますか？",
+  "feedback.yes": "当たり",
+  "feedback.no": "外れ",
+  "feedback.thanks": "フィードバックありがとうございます！",
+  "feedback.score": "{pct}%が当たっていると回答",
  "ev.home": "ホーム",
  "m.hPaFull": "ヘクトパスカル",
  "ev.crumb": "イベント",

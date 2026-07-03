@@ -19,6 +19,7 @@ import { seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
+import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-levels";
@@ -465,6 +466,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {/* Rich dashboard cards (gauges, wind rose, sunrise arc, 48h heatstrip, precip,
           15-day stats), fed with this city's forecast — see CityLiveCards. */}
       <CityLiveCards forecast={fc} place={cityPlace} />
+
+      {/* Forecast-accuracy feedback — a light user engagement signal per place. */}
+      <div className="mt-4"><ForecastFeedback slug={citySlug(city)} cc={city.countryCode} city={cityLoc} /></div>
 
       {hours.length >= 6 && (
         <section className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>

@@ -2,6 +2,11 @@
 // Source of truth for this language's UI / legal / weather strings; merged into the
 // shared dictionaries by lib/i18n-locales/index.ts.
 export const ui: Record<string, string> = {
+  "feedback.question": "Dự báo cho {city} có chính xác không?",
+  "feedback.yes": "Chính xác",
+  "feedback.no": "Sai",
+  "feedback.thanks": "Cảm ơn phản hồi của bạn!",
+  "feedback.score": "{pct}% thấy chính xác",
  "ev.home": "Trang chủ",
  "m.hPaFull": "hectopascal",
  "ev.crumb": "Sự kiện",

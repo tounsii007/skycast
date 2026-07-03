@@ -2,6 +2,11 @@
 // Source of truth for this language's UI / legal / weather strings; merged into the
 // shared dictionaries by lib/i18n-locales/index.ts.
 export const ui: Record<string, string> = {
+  "feedback.question": "{city}的预报准确吗？",
+  "feedback.yes": "准确",
+  "feedback.no": "不准",
+  "feedback.thanks": "感谢您的反馈！",
+  "feedback.score": "{pct}% 认为准确",
  "ev.home": "首页",
  "m.hPaFull": "百帕",
  "ev.crumb": "活动",
