@@ -480,6 +480,17 @@ export async function sitemapChunkBounds(chunkSize: number): Promise<{ lo: numbe
   } catch { return []; }
 }
 
+/** Sitemap population floor — the minimum population a place needs to enter the XML
+ *  sitemap. Env-configurable (`SITEMAP_MIN_POP`, default 0 = include the whole tail,
+ *  the current behaviour) so the long tail can be RELEASED IN STAGES as the domain's
+ *  crawl budget / authority grows: start high (e.g. 1000), lower over time toward 0.
+ *  Applied inside the id-range chunk scan; the id boundaries stay unchanged so chunks
+ *  just get sparser, never invalid. */
+export function sitemapMinPop(): number {
+  const v = Number(process.env.SITEMAP_MIN_POP);
+  return Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
+}
+
 export async function placesForIdRange(lo: number, hi: number): Promise<SitemapPlace[]> {
   const p = getPool();
   if (!p) return [];
@@ -489,8 +500,9 @@ export async function placesForIdRange(lo: number, hi: number): Promise<SitemapP
          FROM places p
          JOIN countries c ON c.code = p.country_code
         WHERE p.id BETWEEN $1 AND $2 AND NOT p.is_shadowed
+          AND COALESCE(p.population, 0) >= $3
         ORDER BY p.id`,
-      [lo, hi]
+      [lo, hi, sitemapMinPop()]
     );
     return rows.map((r: any) => ({
       slug: r.slug, countrySlug: r.country_slug, population: Number(r.population),
