@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, AlertTriangle } from "lucide-react";
 import type { AirQuality } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -44,6 +44,9 @@ export function AQIChart({
   const adviceFor = (v: number) => (v <= 50 ? advices.good : advices.sensitive);
   const [tab, setTab] = useState<TabKey>("today");
   const [hover, setHover] = useState<number | null>(null);
+  // Like the mock: the tooltip is pinned to the CURRENT hour by default (today tab).
+  const pinIndex = (k: TabKey, len: number) => (k === "today" ? Math.min(new Date().getHours(), len - 1) : len - 1);
+  useEffect(() => { setHover(pinIndex("today", tabs.today.length)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const svgRef = useRef<SVGSVGElement>(null);
 
   const data = tabs[tab].filter((p) => p.x);
@@ -76,7 +79,7 @@ export function AQIChart({
             key={k}
             role="tab"
             aria-selected={tab === k}
-            onClick={() => { setTab(k); setHover(null); }}
+            onClick={() => { setTab(k); setHover(pinIndex(k, tabs[k].length)); }}
             className={cn(
               "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200 sm:flex-none",
               tab === k ? "bg-primary text-white shadow-glow" : "text-ink-muted hover:text-ink"
@@ -93,7 +96,7 @@ export function AQIChart({
           viewBox={`0 0 ${W} ${H}`}
           className="w-full touch-none select-none"
           onPointerMove={onMove}
-          onPointerLeave={() => setHover(null)}
+          onPointerLeave={() => setHover(pinIndex(tab, data.length))}
           role="img"
           aria-label={tabLabels[tab]}
         >
