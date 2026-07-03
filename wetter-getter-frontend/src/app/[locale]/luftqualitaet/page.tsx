@@ -10,9 +10,9 @@ import { SECTIONS } from "@/components/shell/nav";
 import { AirHero } from "@/components/air/AirHero";
 import { AQIGauge } from "@/components/air/AQIGauge";
 import { PollutantCard } from "@/components/air/PollutantCard";
+import { AQIChart } from "@/components/air/AQIChart";
 import { Haze, Cloud, Sun, Car, Factory, Flame, ArrowRight } from "lucide-react";
 import { Card, CardTitle } from "@/components/ui/Card";
-import { InteractiveSparkline } from "@/components/ui/InteractiveSparkline";
 import { aqiBand } from "@/lib/weather";
 
 export const revalidate = 1800;
@@ -43,8 +43,6 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     return r < 0.5 ? { t: aqiBand(30, locale).label, c: "#22c55e" } : r < 1 ? { t: aqiBand(80, locale).label, c: "#facc15" } : { t: aqiBand(160, locale).label, c: "#f97316" };
   };
 
-  const history = (air.aqiForecast.length >= 2 ? air.aqiForecast : [air.aqi, air.aqi]).map((v) => Math.round(v));
-  const histLabels = history.map((_, i) => `${String(i).padStart(2, "0")}:00`);
   const advice = air.aqi <= 50
     ? dict.airPage.adviceGood
     : dict.airPage.adviceSensitive;
@@ -94,9 +92,15 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </Card>
 
         <Card className="card-pad" hover={false}>
-          <CardTitle right={<Leaf className="h-5 w-5 text-good" />}>{dict.cards.healthAdvice}</CardTitle>
-          <div className="mt-1 text-xs text-ink-muted">{dict.cards.aqiHistory} · {dict.airPage.hoverDetails}</div>
-          <div className="mt-2"><InteractiveSparkline values={history} labels={histLabels} color={band.color} height={150} unit=" AQI" /></div>
+          <CardTitle>{dict.cards.aqiHistory}</CardTitle>
+          <div className="mb-2 mt-1 text-xs text-ink-muted">{dict.airPage.hoverDetails}</div>
+          <AQIChart
+            tabs={air.aqiTabs}
+            locale={locale}
+            tabLabels={{ today: dict.common.today, yesterday: dict.airPage.yesterday, week: dict.airPage.days7, month: dict.airPage.days30 }}
+            levelWords={dict.aqiLevels}
+            advices={{ good: dict.airPage.adviceGood, sensitive: dict.airPage.adviceSensitive }}
+          />
         </Card>
 
         <Card className="card-pad lg:col-span-2" hover={false}>
