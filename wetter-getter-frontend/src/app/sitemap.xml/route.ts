@@ -7,7 +7,7 @@ import { sitemapChunkBounds } from "@/lib/db";
 // stay stateless and serve a fast primary-key range scan. Regenerated daily.
 export const revalidate = 86400;
 
-const PLACES_PER_CHUNK = 15000; // ×3 locale URLs = 45k, under the 50k limit
+const PLACES_PER_CHUNK = 3000; // ×15 locale URLs = 45k, under the 50k-per-file sitemap limit
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
