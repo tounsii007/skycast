@@ -38,7 +38,9 @@ export function LeafletMap({
   const radarLayer = useRef<any>(null);
   const baseLayer = useRef<any>(null);
   const labelsRef = useRef<LabelItem[]>([]);
-  const [style, setStyle] = useState("dark");
+  const [style, setStyle] = useState(() =>
+    typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"
+  );
   const [frames, setFrames] = useState<Frame[]>([]);
   const [overlay, setOverlay] = useState<"radar" | "sat">("radar");
   const [host, setHost] = useState("");
