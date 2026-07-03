@@ -2,6 +2,7 @@ import "server-only";
 import { Pool } from "pg";
 import type { GeoPlace } from "./types";
 import { codeForCountrySlug } from "./countries";
+import { buildPlaceSearchSql } from "./utils";
 import type { Verdict } from "./feedback";
 
 // Direct read access to the SkyCast worldwide places store (Postgres, ~5M GeoNames
@@ -50,27 +51,21 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
   const p = getPool();
   if (!p) return [];
   try {
-    // SUBSTRING match (≥3 chars) so long/compound names are findable by any part —
-    // "am main" → Frankfurt/Hanau/… am Main, "an der lahn" → Marburg/Limburg an der Lahn.
-    // Backed by GIN trigram indexes (places_name_trgm / places_ascii_trgm) so the
-    // leading-wildcard %…% stays fast on 5M rows. Prefix matches are boosted to the top,
-    // so normal typing ("berl" → Berlin) still ranks as before. For 1–2 char queries the
-    // trigram index can't help, so keep the plain prefix match there.
-    const ql = query.toLowerCase();
-    const substr = ql.length >= 3;
-    // For ≥3 chars, fold accents/umlauts (f_unaccent: München→munchen, Köln→koln) so
-    // "munchen"/"koln"/"luneburg" find their cities — matched via the f_unaccent trigram
-    // indexes (places_name_unaccent_trgm / places_ascii_unaccent_trgm). For 1–2 chars keep
-    // the plain prefix path (fast via places_l{name,ascii}_prefix; trigram needs ≥3 chars).
-    const col = (c: string) => (substr ? `f_unaccent(lower(${c}))` : `lower(${c})`);
-    const val = (x: string) => (substr ? `f_unaccent(${x})` : x);
-    const where = `${col("ascii_name")} LIKE ${val("$1")} OR ${col("name")} LIKE ${val("$1")}`;
-    const isPrefix = `(${col("ascii_name")} LIKE ${val("$2")} OR ${col("name")} LIKE ${val("$2")})`;
-    // Exact-name match ranks first: some major cities (München!) have population 0 in this
-    // import, so a pure population sort buries them under smaller same-prefix towns.
-    const isExact = `(${col("name")} = ${val("$4")} OR ${col("ascii_name")} = ${val("$4")})`;
-    const pattern = substr ? `%${ql}%` : `${ql}%`;
-    const prefix = `${ql}%`;
+    // TOKENISED substring search: word ORDER doesn't matter and EVERY word must appear
+    // somewhere in the name. "hammam sousse" and "sousse hammam" both require %hammam% AND
+    // %sousse% → both find "Hammam Sousse". Each token matches start / middle / end of the
+    // name, accent- and case-folded via f_unaccent(lower()) (München↔munchen, Köln↔koln).
+    // ≥3-char tokens ride the GIN trigram indexes (places_name_unaccent_trgm /
+    // places_ascii_unaccent_trgm) so the leading-wildcard %…% stays fast on 5M rows; a lone
+    // 2-char token has no trigram to index on and falls back to a scan (rare, min is 2).
+    // Tokenised, order-independent substring search (see buildPlaceSearchSql for the full
+    // rationale): word ORDER doesn't matter and each word must appear somewhere in the name;
+    // a lone 1–2 char token is capped to notable places so it stays fast without a 2-gram
+    // index. Prefix boost keeps normal typing ("berl" → Berlin) ranked first; exact boost
+    // rescues major cities imported with population 0 (München).
+    const built = buildPlaceSearchSql(query, limit);
+    if (!built) return [];
+    const { where, isPrefix, isExact, innerTail, lIdx, params } = built;
     // Relevance score: exact-name boost (so pop-0 major cities like München still win) +
     // prefix boost + population — but WEIGHTED so a big substring match (Frankfurt am Main,
     // pop 650k) still beats a pop-0 exact hamlet ("Am Main").
@@ -113,7 +108,7 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
                               ${isExact} AS is_exact, ${isPrefix} AS is_prefix
                          FROM places
                         WHERE ${where}
-                        OFFSET 0
+                        ${innerTail}
                      ) m
                      LEFT JOIN countries c ON c.code = m.country_code
                     ORDER BY score DESC
@@ -142,8 +137,8 @@ export async function searchPlaces(q: string, limit = 8): Promise<GeoPlace[]> {
         -- Tie-break equal scores: a self-standing place (no parent) beats a same-named
         -- hamlet inside some other city; GeoNames rows beat OSM rows.
         ORDER BY v.score DESC, (v.parent IS NULL) DESC, (v.id > 0) DESC
-        LIMIT $3`,
-      [pattern, prefix, limit, ql]
+        LIMIT $${lIdx}`,
+      params
     );
     return rows.map((r: any) => ({
       id: Number(r.id),

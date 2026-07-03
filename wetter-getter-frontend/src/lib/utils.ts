@@ -34,6 +34,47 @@ export function isCityPhotoUrl(url: string): boolean {
   return !/(logo|coat[_ ]?of[_ ]?arms|wappen|blason|escudo|stemma|герб|flag|drapeau|bandera|seal|sceau|siegel|locator|location[_ ]?map|[_ /]map[_ .]|carte|mapa|karte|\bicon\b|orthographic)/i.test(url);
 }
 
+/** Build the SQL WHERE fragment + ordered params for the places autocomplete (searchPlaces
+ *  in db.ts). Pure string/param assembly so it can be unit-tested without a DB.
+ *
+ *  - Tokenised & order-INDEPENDENT: the query is split on whitespace and EVERY token must
+ *    appear somewhere in the name (AND of `%token%`). So "hammam sousse" and "sousse hammam"
+ *    both require %hammam% AND %sousse% → both find "Hammam Sousse".
+ *  - Each token matches start / middle / end of the name (leading+trailing wildcard),
+ *    accent- and case-folded via f_unaccent(lower()).
+ *  - A lone 1–2 char token ("ha") has no trigram index to ride, so it's capped to notable
+ *    places (population ≥ popFloor) and ordered by population — fast (~0.4 s) and relevant.
+ *    From the 3rd char (or with a second word) the trigram path takes over with no floor.
+ *  Returns null for an empty query. `$` placeholders: tokens are $1..$N, then $prefix,
+ *  $limit, $exact. */
+export function buildPlaceSearchSql(
+  query: string,
+  limit: number,
+  popFloor = 5000
+): {
+  where: string; isPrefix: string; isExact: string; innerTail: string;
+  pIdx: number; lIdx: number; xIdx: number; params: (string | number)[];
+} | null {
+  const ql = query.trim().toLowerCase();
+  const tokens = ql.split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return null;
+  const fold = (c: string) => `f_unaccent(lower(${c}))`;
+  const matches = (i: number) =>
+    `(${fold("ascii_name")} LIKE f_unaccent($${i}) OR ${fold("name")} LIKE f_unaccent($${i}))`;
+  const pIdx = tokens.length + 1; // $prefix (first token, "ha%")
+  const lIdx = tokens.length + 2; // $limit
+  const xIdx = tokens.length + 3; // $exact (whole query)
+  const shortScan = tokens.length === 1 && tokens[0].length < 3;
+  const where = shortScan
+    ? `(population >= ${popFloor} AND ${matches(1)})`
+    : tokens.map((_, i) => matches(i + 1)).join(" AND ");
+  const isPrefix = matches(pIdx);
+  const isExact = `(${fold("name")} = f_unaccent($${xIdx}) OR ${fold("ascii_name")} = f_unaccent($${xIdx}))`;
+  const innerTail = shortScan ? "ORDER BY population DESC NULLS LAST LIMIT 40" : "OFFSET 0";
+  const params: (string | number)[] = [...tokens.map((t) => `%${t}%`), `${tokens[0]}%`, limit, ql];
+  return { where, isPrefix, isExact, innerTail, pIdx, lIdx, xIdx, params };
+}
+
 /** Great-circle distance in km — the coordinate gate that keeps a same-name place in
  *  another country from inheriting the famous namesake's photo (see wiki.ts). Pure. */
 export function haversineKm(aLat: number, aLon: number, bLat: number, bLon: number): number {
