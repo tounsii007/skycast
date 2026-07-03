@@ -1,5 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { haversineKm } from "./utils";
+import { haversineKm, isCityPhotoUrl } from "./utils";
+
+describe("isCityPhotoUrl — only real photos reach the hero", () => {
+  it("accepts real photographs (Béja, Teboulba)", () => {
+    expect(isCityPhotoUrl("https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Entrée_de_ville_de_Béja2.JPG/1280px-x.jpg")).toBe(true);
+    expect(isCityPhotoUrl("https://upload.wikimedia.org/wikipedia/commons/d/dd/CarrefourTeboulbaTunisia.JPG")).toBe(true);
+  });
+  it("rejects logos / coats-of-arms / SVGs (Ksar Hellal logo)", () => {
+    expect(isCityPhotoUrl("https://upload.wikimedia.org/wikipedia/commons/4/4f/Logo_commune_Ksar_Hellal.svg")).toBe(false);
+    expect(isCityPhotoUrl("https://upload.wikimedia.org/.../thumb/Logo_commune_Ksar_Hellal.svg/1280px-Logo_commune_Ksar_Hellal.svg.png")).toBe(false);
+    expect(isCityPhotoUrl("https://upload.wikimedia.org/.../Coat_of_arms_of_Foo.png")).toBe(false);
+    expect(isCityPhotoUrl("https://upload.wikimedia.org/.../Wappen_Bar.png")).toBe(false);
+    expect(isCityPhotoUrl("https://upload.wikimedia.org/.../Flag_of_Baz.png")).toBe(false);
+    expect(isCityPhotoUrl("https://upload.wikimedia.org/.../Tunisia_location_map.png")).toBe(false);
+  });
+});
 
 describe("haversineKm — the coordinate gate behind correct city photos", () => {
   it("is ~0 for identical points", () => {

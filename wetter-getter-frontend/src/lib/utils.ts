@@ -26,6 +26,14 @@ export function slugify(s: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+/** Reject non-photograph "lead images" (SVG logos, coats-of-arms, flags, seals, locator
+ *  maps) so the city hero only ever shows a real photo — Wikipedia's page image is often
+ *  a logo when the article has no photo (e.g. "Logo_commune_Ksar_Hellal.svg"). Pure. */
+export function isCityPhotoUrl(url: string): boolean {
+  if (/\.svg/i.test(url)) return false; // vector logos/arms, even when rendered to .svg.png
+  return !/(logo|coat[_ ]?of[_ ]?arms|wappen|blason|escudo|stemma|герб|flag|drapeau|bandera|seal|sceau|siegel|locator|location[_ ]?map|[_ /]map[_ .]|carte|mapa|karte|\bicon\b|orthographic)/i.test(url);
+}
+
 /** Great-circle distance in km — the coordinate gate that keeps a same-name place in
  *  another country from inheriting the famous namesake's photo (see wiki.ts). Pure. */
 export function haversineKm(aLat: number, aLon: number, bLat: number, bLon: number): number {

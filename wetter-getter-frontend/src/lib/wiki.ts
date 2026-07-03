@@ -1,5 +1,5 @@
 import "server-only";
-import { haversineKm } from "./utils";
+import { haversineKm, isCityPhotoUrl as isPhoto } from "./utils";
 
 // City-specific photos from Wikidata's P18 "image" property (the article's real
 // photograph — skyline / monument / old town — NOT the coat of arms that Wikipedia's
@@ -54,34 +54,54 @@ async function qidToImageAndCoord(qid: string): Promise<{ file: string | null; l
 // IT ≈ 600 km; California vs the German "Kalifornien" ≈ 9000 km).
 const MAX_MATCH_KM = 75;
 
+// Fallback when Wikidata has no P18: the Wikipedia article's own lead PHOTO (pageimage),
+// resized to 1280px, plus the article's coordinate for verification. Many mid-size towns
+// (Béja, Teboulba, …) have a lead photo even though their Wikidata entity has no image.
+async function wikiPageImage(name: string, site: string): Promise<{ url: string; lat: number | null; lon: number | null } | null> {
+  const d = await jget(
+    `https://${site}.wikipedia.org/w/api.php?action=query&format=json&origin=*` +
+    `&prop=pageimages|coordinates&piprop=thumbnail&pithumbsize=1280&redirects=1&titles=${encodeURIComponent(name)}`
+  );
+  const page: any = Object.values(d?.query?.pages || {})[0];
+  const url = page?.thumbnail?.source;
+  if (typeof url !== "string" || !url || !isPhoto(url)) return null;
+  const co = page?.coordinates?.[0];
+  return { url, lat: typeof co?.lat === "number" ? co.lat : null, lon: typeof co?.lon === "number" ? co.lon : null };
+}
+
 const cache = new Map<string, string | null>();
 
 /** The article photo for a place BY NAME, verified against the place's coordinates when
  *  they are provided (so a same-name place in another country is rejected → null, and the
  *  hero shows a weather-mood gradient instead of a wrong photo). Without coordinates it
- *  behaves as before (best-effort, name only). */
+ *  behaves as before (best-effort, name only). Prefers Wikidata's curated P18 image, then
+ *  falls back to the Wikipedia article's lead photo (filtered to exclude logos/arms/maps). */
 export async function wikiCityImage(name: string, lat?: number, lon?: number): Promise<string | null> {
   if (!name) return null;
   const verify = typeof lat === "number" && typeof lon === "number";
   const ck = verify ? `${name}@${lat!.toFixed(2)},${lon!.toFixed(2)}` : name;
   if (cache.has(ck)) return cache.get(ck)!;
+  const near = (a: number | null, b: number | null) =>
+    !verify || (a != null && b != null && haversineKm(lat!, lon!, a, b) <= MAX_MATCH_KM);
   // German-first product → try dewiki, then enwiki, then frwiki.
   for (const site of ["de", "en", "fr"]) {
     try {
       const qid = await titleToQid(name, site);
       if (!qid) continue;
       const { file, lat: wLat, lon: wLon } = await qidToImageAndCoord(qid);
-      if (!file) continue;
-      // Coordinate gate: if we know the place's location AND the article's, reject a
-      // far-away (different-country) namesake. If the article has no coordinate we can't
-      // verify, so we do NOT trust it when verification was requested.
-      if (verify) {
-        if (wLat == null || wLon == null) continue;
-        if (haversineKm(lat!, lon!, wLat, wLon) > MAX_MATCH_KM) continue;
+      // 1) Wikidata P18 (curated "image"), coordinate-gated (see MAX_MATCH_KM).
+      if (file && near(wLat, wLon)) {
+        const url = commonsImage(file);
+        cache.set(ck, url);
+        return url;
       }
-      const url = commonsImage(file);
-      cache.set(ck, url);
-      return url;
+      // 2) Fallback: the Wikipedia article's lead photo. Verify against the pageimage's own
+      //    coordinate, else the Wikidata P625 — so a wrong-country namesake is still rejected.
+      const pi = await wikiPageImage(name, site);
+      if (pi && near(pi.lat ?? wLat, pi.lon ?? wLon)) {
+        cache.set(ck, pi.url);
+        return pi.url;
+      }
     } catch { /* try next site */ }
   }
   cache.set(ck, null);
