@@ -13,7 +13,9 @@ import { PollutantCard } from "@/components/air/PollutantCard";
 import { AQIChart } from "@/components/air/AQIChart";
 import { AQIScaleCard } from "@/components/air/AQIScaleCard";
 import { ActivityScores } from "@/components/air/ActivityScores";
-import { Moon } from "lucide-react";
+import { Moon, Maximize2 } from "lucide-react";
+import { LeafletMap } from "@/components/map/LeafletMap";
+import { withLoc } from "@/lib/loc-link";
 import { Haze, Cloud, Sun, Car, Factory, Flame, ArrowRight } from "lucide-react";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { aqiBand } from "@/lib/weather";
@@ -164,6 +166,39 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <Card className="card-pad" hover={false}>
             <CardTitle className="mb-3">{dict.airPage.scaleTitle}</CardTitle>
             <AQIScaleCard aqi={air.aqi} words={dict.aqiLevels} />
+          </Card>
+
+          {/* AQI-Karte */}
+          <Card className="card-pad" hover={false}>
+            <CardTitle className="mb-3">{dict.airPage.mapTitle}</CardTitle>
+            <div className="relative h-56 overflow-hidden rounded-xl">
+              <LeafletMap lat={city.lat} lon={city.lon} name={city.name} zoom={9} cities interactive={false} className="h-full w-full" locale={locale} />
+              {/* AQI-Heat-Glow um die Stadt */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0"
+                style={{ background: `radial-gradient(46% 46% at 50% 50%, ${band.color}3d 0%, ${band.color}14 45%, transparent 72%)` }}
+              />
+              <span
+                className="absolute left-1/2 top-1/2 z-[500] -translate-x-1/2 -translate-y-[130%] rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white shadow-lg"
+                style={{ background: band.color }}
+              >
+                {Math.round(air.aqi)}
+              </span>
+            </div>
+            {/* Legende */}
+            <div className="mt-3">
+              <div className="h-2 rounded-full" style={{ background: "linear-gradient(90deg,#22c55e,#84cc16,#facc15,#f97316,#ef4444,#8b5cf6)" }} />
+              <div className="mt-1 flex justify-between text-[9.5px] tabular-nums text-ink-muted">
+                <span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300</span><span>500</span>
+              </div>
+            </div>
+            <Link
+              href={withLoc(`/${locale}/wetterkarten`, { name: city.name, lat: city.lat, lon: city.lon, cc: city.countryCode || undefined })}
+              className="mt-3 flex items-center justify-center gap-1.5 text-sm font-medium text-cyan hover:underline"
+            >
+              {dict.airPage.openFullMap} <Maximize2 className="h-3.5 w-3.5" />
+            </Link>
           </Card>
 
           <Card className="card-pad" hover={false}>
