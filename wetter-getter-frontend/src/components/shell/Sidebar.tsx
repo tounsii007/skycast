@@ -73,13 +73,13 @@ export function Sidebar({ locale, dict, location }: Props) {
               href={href}
               className={cn(
                 "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition",
-                active ? "text-white" : "text-slate-300 hover:bg-white/[0.07] hover:text-white"
+                active ? "text-white" : "text-ink-muted hover:bg-white/[0.07] hover:text-ink"
               )}
             >
               {active && (
                 <span className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-primary to-primary/50 shadow-glow" />
               )}
-              <NavIcon name={item.icon} className={cn("h-[18px] w-[18px]", active ? "text-white" : "text-slate-400 group-hover:text-cyan")} />
+              <NavIcon name={item.icon} className={cn("h-[18px] w-[18px]", active ? "text-white" : "text-ink-faint group-hover:text-cyan")} />
               <span className="truncate">{dict.nav[item.key]}</span>
             </Link>
           );
