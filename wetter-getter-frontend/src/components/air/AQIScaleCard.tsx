@@ -33,8 +33,12 @@ export function AQIScaleCard({
                 : { borderColor: "rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)" }
             }
           >
-            <span className="h-7 w-1.5 shrink-0 rounded-full" style={{ background: r.c, boxShadow: on ? `0 0 10px ${r.c}` : undefined }} />
-            <span className={`w-[74px] shrink-0 text-[13px] font-bold tabular-nums ${on ? "text-ink" : "text-ink-muted"}`}>{r.range}</span>
+            <span
+              className="grid h-9 w-[86px] shrink-0 place-items-center rounded-lg text-[13px] font-bold tabular-nums text-white"
+              style={{ background: r.c, boxShadow: on ? `0 0 14px ${r.c}88` : undefined, textShadow: "0 1px 2px rgba(0,0,0,0.35)" }}
+            >
+              {r.range}
+            </span>
             <span className={`min-w-0 text-xs leading-snug ${on ? "font-semibold text-ink" : "text-ink-muted"}`}>{words[r.key]}</span>
           </div>
         );
