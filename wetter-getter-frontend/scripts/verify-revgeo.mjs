@@ -23,8 +23,15 @@ const FIXTURES = [
   ["User steht in Zouila, Mahdia (TN)", 35.5010, 11.0610, {
     names: ["Zouila"], cc: "TN", page: ["Zouila", "Mahdia"], // district AND its city
   }],
-  // District→parent attachment (the German reference case):
-  ["User steht in Wehrda (Marburg)", 50.8250, 8.7600, {
+  // Curated quarter (in neither GeoNames nor OSM as a place; seed-curated-places.mjs),
+  // pop 0 → only findable through revgeo tier 0 ("standing in it").
+  ["User steht in Borj Erras, Mahdia (TN)", 35.5068, 11.0795, {
+    names: ["Borj Erras"], cc: "TN", parent: "Mahdia", page: ["Borj Erras", "Mahdia"],
+  }],
+  // District→parent attachment (the German reference case). Coords = Wehrda proper —
+  // a fix 1 km further south correctly resolves to the even-nearer Biegenhausen quarter
+  // since revgeo tier 0 ("standing in it") went live.
+  ["User steht in Wehrda (Marburg)", 50.8380, 8.7555, {
     names: ["Wehrda"], cc: "DE", parent: "Marburg an der Lahn", page: ["Wehrda", "Marburg an der Lahn"],
   }],
   // City centers resolve to the city itself:

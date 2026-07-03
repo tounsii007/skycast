@@ -184,15 +184,18 @@ export async function reverseGeocode(lat: number, lon: number): Promise<GeoPlace
         WHERE p.latitude BETWEEN $1 - $4 AND $1 + $4
           AND p.longitude BETWEEN $2 - ($4 / $5) AND $2 + ($4 / $5)
           AND p.population >= $3
-        ORDER BY dist ASC
+        ORDER BY dist ASC, (p.id > 0) DESC
         LIMIT 1`,
       [lat, lon, minPop, box, cosLat]
     );
     return rows[0];
   };
   try {
-    // A sizeable town nearby first; else the closest place of any size.
-    const r = (await query(3000, 0.4)) || (await query(200, 0.25)) || (await query(0, 0.6));
+    // Tier 0: the user is STANDING IN a place (≤ ~1.3 km) — that place wins regardless of
+    // size, so a pop-0 quarter like Borj Erras resolves to itself ("Borj Erras · Mahdia"),
+    // not to the bigger neighbour. Then: a sizeable town nearby; else the closest place of
+    // any size. GeoNames beats OSM on equal distance (Latin names, richer attributes).
+    const r = (await query(0, 0.012)) || (await query(3000, 0.4)) || (await query(200, 0.25)) || (await query(0, 0.6));
     if (!r) return null;
     const pop = r.population ? Number(r.population) : null;
     return {
