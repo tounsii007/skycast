@@ -9,6 +9,8 @@ import { isLocale } from "@/i18n/config";
 import { SECTIONS } from "@/components/shell/nav";
 import { AirHero } from "@/components/air/AirHero";
 import { AQIGauge } from "@/components/air/AQIGauge";
+import { PollutantCard } from "@/components/air/PollutantCard";
+import { Haze, Cloud, Sun, Car, Factory, Flame, ArrowRight } from "lucide-react";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { InteractiveSparkline } from "@/components/ui/InteractiveSparkline";
 import { aqiBand } from "@/lib/weather";
@@ -28,13 +30,13 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const band = aqiBand(air.aqi, locale);
   const updated = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }) + (locale === "de" ? " Uhr" : "");
 
-  const pollutants: { label: string; value: number; unit: string; limit: number }[] = [
-    { label: dict.aqiPollutants.pm25, value: air.pm25, unit: "µg/m³", limit: 25 },
-    { label: dict.aqiPollutants.pm10, value: air.pm10, unit: "µg/m³", limit: 50 },
-    { label: dict.aqiPollutants.ozone, value: air.ozone, unit: "µg/m³", limit: 120 },
-    { label: dict.aqiPollutants.no2, value: air.no2, unit: "µg/m³", limit: 40 },
-    { label: dict.aqiPollutants.so2, value: air.so2, unit: "µg/m³", limit: 20 },
-    { label: dict.aqiPollutants.co, value: air.co, unit: "mg/m³", limit: 10 },
+  const pollutants = [
+    { icon: Haze, label: dict.aqiPollutants.pm25, value: air.pm25, unit: "µg/m³", limit: 25, desc: dict.airPage.descPm25 },
+    { icon: Cloud, label: dict.aqiPollutants.pm10, value: air.pm10, unit: "µg/m³", limit: 50, desc: dict.airPage.descPm10 },
+    { icon: Sun, label: dict.aqiPollutants.ozone, value: air.ozone, unit: "µg/m³", limit: 120, desc: dict.airPage.descO3 },
+    { icon: Car, label: dict.aqiPollutants.no2, value: air.no2, unit: "µg/m³", limit: 40, desc: dict.airPage.descNo2 },
+    { icon: Factory, label: dict.aqiPollutants.so2, value: air.so2, unit: "µg/m³", limit: 20, desc: dict.airPage.descSo2 },
+    { icon: Flame, label: dict.aqiPollutants.co, value: air.co, unit: "mg/m³", limit: 10, desc: dict.airPage.descCo },
   ];
   const rating = (v: number, lim: number) => {
     const r = v / lim;
@@ -99,23 +101,28 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
         <Card className="card-pad lg:col-span-2" hover={false}>
           <CardTitle className="mb-3">{dict.cards.pollutants}</CardTitle>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {pollutants.map((p) => {
               const r = rating(p.value, p.limit);
               return (
-                <div key={p.label} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-ink-muted">{p.label}</span>
-                    <span className="text-xs font-medium" style={{ color: r.c }}>{r.t}</span>
-                  </div>
-                  <div className="mt-1 text-xl font-semibold text-ink">{p.value.toFixed(p.unit === "mg/m³" ? 1 : 0)} <span className="text-xs font-normal text-ink-faint">{p.unit}</span></div>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-                    <div className="h-full rounded-full" style={{ width: `${Math.min(100, (p.value / p.limit) * 100)}%`, background: r.c }} />
-                  </div>
-                </div>
+                <PollutantCard
+                  key={p.label}
+                  icon={p.icon}
+                  name={p.label.replace(/\s*\(.*\)/, "")}
+                  sub={p.desc.split(/ — |: /)[0]}
+                  value={p.value.toFixed(p.unit === "mg/m³" ? 1 : 0)}
+                  unit={p.unit}
+                  ratio={p.value / p.limit}
+                  ratingLabel={r.t}
+                  color={r.c}
+                  desc={p.desc}
+                />
               );
             })}
           </div>
+          <a href="#air-gesundheit" className="mt-3 flex items-center gap-1 text-sm font-medium text-cyan hover:underline">
+            {dict.airPage.morePollutants} <ArrowRight className="h-3.5 w-3.5" />
+          </a>
         </Card>
 
         {/* Cross-link to pollen */}

@@ -115,6 +115,8 @@ html[data-theme="light"] .glass {
     88% { opacity: var(--p-op, 0.5); }
     100% { transform: translate3d(var(--p-dx, 40px), var(--p-dy, -70px), 0); opacity: 0; }
   }
+  @keyframes bar-grow { from { width: 0; } }
+  .bar-grow { animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .air-particle {
     position: absolute;
     border-radius: 9999px;
