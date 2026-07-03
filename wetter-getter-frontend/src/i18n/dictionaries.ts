@@ -9,6 +9,7 @@ import { sv } from "./dicts/sv";
 import { nb } from "./dicts/nb";
 import { fi } from "./dicts/fi";
 import { pl } from "./dicts/pl";
+import { pt } from "./dicts/pt";
 
 export interface Dict {
   brand: string;
@@ -1262,7 +1263,7 @@ const enUS: Dict = {
   },
 };
 
-const DICTS: Record<Locale, Dict> = { de, en, fr, es, it, nl, tr, ru, el, "en-us": enUS, sv, nb, fi, pl };
+const DICTS: Record<Locale, Dict> = { de, en, fr, es, it, nl, tr, ru, el, "en-us": enUS, sv, nb, fi, pl, pt };
 
 export function getDict(locale: Locale): Dict {
   return DICTS[locale] ?? DICTS.de;

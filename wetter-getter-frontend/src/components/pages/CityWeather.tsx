@@ -21,7 +21,7 @@ import { SECTIONS } from "@/components/shell/nav";
 
 // H1 phrasing per the brief: "Wetter Berlin heute" / "Weather in Berlin today".
 export function cityH1(city: string, locale: Locale): string {
-  return locale === "de" ? `Wetter ${city} heute` : locale === "fr" ? `Météo à ${city} aujourd’hui` : locale === "es" ? `El tiempo en ${city} hoy` : locale === "it" ? `Meteo ${city} oggi` : locale === "nl" ? `Weer in ${city} vandaag` : locale === "tr" ? `${city} hava durumu bugün` : locale === "ru" ? `Погода в городе ${city} сегодня` : locale === "el" ? `Ο καιρός στην πόλη ${city} σήμερα` : locale === "sv" ? `Vädret i ${city} idag` : locale === "nb" ? `Været i ${city} i dag` : locale === "fi" ? `Sää ${city} tänään` : locale === "pl" ? `Pogoda ${city} dzisiaj` : `Weather in ${city} today`;
+  return locale === "de" ? `Wetter ${city} heute` : locale === "fr" ? `Météo à ${city} aujourd’hui` : locale === "es" ? `El tiempo en ${city} hoy` : locale === "it" ? `Meteo ${city} oggi` : locale === "nl" ? `Weer in ${city} vandaag` : locale === "tr" ? `${city} hava durumu bugün` : locale === "ru" ? `Погода в городе ${city} сегодня` : locale === "el" ? `Ο καιρός στην πόλη ${city} σήμερα` : locale === "sv" ? `Vädret i ${city} idag` : locale === "nb" ? `Været i ${city} i dag` : locale === "fi" ? `Sää ${city} tänään` : locale === "pl" ? `Pogoda ${city} dzisiaj` : locale === "pt" ? `Tempo em ${city} hoje` : `Weather in ${city} today`;
 }
 
 export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin: number, cond: string): { q: string; a: string }[] {
@@ -34,6 +34,11 @@ export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin:
     { q: `Quel temps fait-il à ${city.name} aujourd’hui ?`, a: `Aujourd’hui à ${city.name}, le temps est ${cond.toLowerCase()} avec des maximales d’environ ${Math.round(tempMax)}°C et des minimales proches de ${Math.round(tempMin)}°C.` },
     { q: `Va-t-il pleuvoir à ${city.name} aujourd’hui ?`, a: `Consultez les prévisions horaires ci-dessus pour la probabilité de précipitations tout au long de la journée à ${city.name}.` },
     { q: `Quelle est la fiabilité des prévisions pour ${city.name} ?`, a: `Nos prévisions combinent plusieurs modèles météo (Open-Meteo et, si disponible, MET Norway) pour un consensus fiable.` },
+  ];
+  if (locale === "pt") return [
+    { q: `Como está o tempo hoje em ${city.name}?`, a: `Hoje, em ${city.name}, a previsão aponta para ${cond.toLowerCase()}, com máximas a rondar os ${Math.round(tempMax)}°C e mínimas próximas dos ${Math.round(tempMin)}°C.` },
+    { q: `Vai chover hoje em ${city.name}?`, a: `Consulte a previsão hora a hora acima para ver a probabilidade de precipitação ao longo do dia em ${city.name}.` },
+    { q: `Qual é a fiabilidade da previsão para ${city.name}?`, a: `A nossa previsão combina vários modelos meteorológicos (Open-Meteo e, quando disponível, MET Norway) num consenso fiável.` },
   ];
   return [
     { q: `Wie ist das Wetter in ${city.name} heute?`, a: `Heute ist es in ${city.name} ${cond.toLowerCase()} mit Höchstwerten um ${Math.round(tempMax)}°C und Tiefstwerten nahe ${Math.round(tempMin)}°C.` },
