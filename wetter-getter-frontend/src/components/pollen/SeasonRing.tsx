@@ -57,7 +57,7 @@ export function SeasonRing({ locale, centerTop, centerBottom, ariaLabel }: { loc
             className="fill-ink-muted"
             fontSize={9.5}
             fontWeight={i === month ? 700 : 500}
-            style={i === month ? { fill: "#e2e8f0" } : undefined}
+            style={i === month ? { fill: "rgb(var(--ink))" } : undefined}
           >
             {fmtMonth(i)}
           </text>
