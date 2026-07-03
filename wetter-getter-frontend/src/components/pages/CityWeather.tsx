@@ -25,7 +25,7 @@ export function cityH1(city: string, locale: Locale): string {
 }
 
 export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin: number, cond: string): { q: string; a: string }[] {
-  if (locale === "en") return [
+  if (locale === "en" || locale === "en-us") return [
     { q: `What is the weather like in ${city.name} today?`, a: `Today in ${city.name} it is ${cond.toLowerCase()} with highs around ${Math.round(tempMax)}°C and lows near ${Math.round(tempMin)}°C.` },
     { q: `Will it rain in ${city.name} today?`, a: `Check the hourly forecast above for the precipitation probability throughout the day in ${city.name}.` },
     { q: `How accurate is the ${city.name} forecast?`, a: `Our forecast blends multiple weather models (Open-Meteo and, where available, MET Norway) for a reliable consensus.` },
@@ -39,6 +39,56 @@ export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin:
     { q: `Como está o tempo hoje em ${city.name}?`, a: `Hoje, em ${city.name}, a previsão aponta para ${cond.toLowerCase()}, com máximas a rondar os ${Math.round(tempMax)}°C e mínimas próximas dos ${Math.round(tempMin)}°C.` },
     { q: `Vai chover hoje em ${city.name}?`, a: `Consulte a previsão hora a hora acima para ver a probabilidade de precipitação ao longo do dia em ${city.name}.` },
     { q: `Qual é a fiabilidade da previsão para ${city.name}?`, a: `A nossa previsão combina vários modelos meteorológicos (Open-Meteo e, quando disponível, MET Norway) num consenso fiável.` },
+  ];
+  if (locale === "es") return [
+    { q: `¿Qué tiempo hace hoy en ${city.name}?`, a: `Hoy en ${city.name} se espera ${cond.toLowerCase()}, con máximas en torno a los ${Math.round(tempMax)}°C y mínimas cercanas a los ${Math.round(tempMin)}°C.` },
+    { q: `¿Va a llover hoy en ${city.name}?`, a: `Consulta la previsión por horas más arriba para ver la probabilidad de precipitación a lo largo del día en ${city.name}.` },
+    { q: `¿Qué fiabilidad tiene la previsión para ${city.name}?`, a: `Nuestra previsión combina varios modelos meteorológicos (Open-Meteo y, cuando está disponible, MET Norway) para lograr un consenso fiable.` },
+  ];
+  if (locale === "it") return [
+    { q: `Che tempo fa oggi a ${city.name}?`, a: `Oggi a ${city.name} si prevede ${cond.toLowerCase()}, con massime intorno ai ${Math.round(tempMax)}°C e minime vicine ai ${Math.round(tempMin)}°C.` },
+    { q: `Pioverà oggi a ${city.name}?`, a: `Consulta le previsioni orarie qui sopra per la probabilità di precipitazioni nel corso della giornata a ${city.name}.` },
+    { q: `Quanto sono affidabili le previsioni per ${city.name}?`, a: `Le nostre previsioni combinano diversi modelli meteorologici (Open-Meteo e, dove disponibile, MET Norway) per un consenso affidabile.` },
+  ];
+  if (locale === "nl") return [
+    { q: `Wat voor weer is het vandaag in ${city.name}?`, a: `Het weer in ${city.name} vandaag: ${cond.toLowerCase()}, met maxima rond ${Math.round(tempMax)}°C en minima rond ${Math.round(tempMin)}°C.` },
+    { q: `Gaat het vandaag regenen in ${city.name}?`, a: `Bekijk de uurverwachting hierboven voor de neerslagkans gedurende de dag in ${city.name}.` },
+    { q: `Hoe betrouwbaar is de weersverwachting voor ${city.name}?`, a: `Onze verwachting combineert meerdere weermodellen (Open-Meteo en, waar beschikbaar, MET Norway) tot een betrouwbare consensus.` },
+  ];
+  if (locale === "tr") return [
+    { q: `${city.name} şehrinde bugün hava nasıl?`, a: `Bugün ${city.name} şehrinde hava durumu ${cond.toLocaleLowerCase("tr-TR")} olarak öngörülüyor; en yüksek sıcaklık yaklaşık ${Math.round(tempMax)}°C, en düşük sıcaklık ise ${Math.round(tempMin)}°C civarında.` },
+    { q: `${city.name} şehrinde bugün yağmur yağacak mı?`, a: `Gün içindeki yağış olasılığı için yukarıdaki saatlik tahmine göz atabilirsiniz.` },
+    { q: `${city.name} hava durumu tahmini ne kadar güvenilir?`, a: `Tahminimiz, güvenilir bir sonuç için birden fazla hava durumu modelini (Open-Meteo ve mümkün olan yerlerde MET Norway) birleştirir.` },
+  ];
+  if (locale === "ru") return [
+    { q: `Какая сегодня погода в городе ${city.name}?`, a: `Сегодня в городе ${city.name} — ${cond.toLowerCase()}, максимум около ${Math.round(tempMax)}°C, минимум около ${Math.round(tempMin)}°C.` },
+    { q: `Будет ли сегодня дождь в городе ${city.name}?`, a: `Посмотрите почасовой прогноз выше — там указана вероятность осадков в течение дня в городе ${city.name}.` },
+    { q: `Насколько точен прогноз погоды для города ${city.name}?`, a: `Наш прогноз объединяет несколько метеомоделей (Open-Meteo и, где доступно, MET Norway), что повышает его надёжность.` },
+  ];
+  if (locale === "el") return [
+    { q: `Πώς είναι ο καιρός σήμερα στην πόλη ${city.name};`, a: `Ο καιρός σήμερα στην πόλη ${city.name}: ${cond.toLowerCase()}, με μέγιστες θερμοκρασίες γύρω στους ${Math.round(tempMax)}°C και ελάχιστες κοντά στους ${Math.round(tempMin)}°C.` },
+    { q: `Θα βρέξει σήμερα στην πόλη ${city.name};`, a: `Δείτε την ωριαία πρόγνωση παραπάνω για την πιθανότητα βροχής κατά τη διάρκεια της ημέρας στην πόλη ${city.name}.` },
+    { q: `Πόσο αξιόπιστη είναι η πρόγνωση για την πόλη ${city.name};`, a: `Η πρόγνωσή μας συνδυάζει πολλαπλά μετεωρολογικά μοντέλα (Open-Meteo και, όπου είναι διαθέσιμο, MET Norway) για ένα αξιόπιστο αποτέλεσμα.` },
+  ];
+  if (locale === "sv") return [
+    { q: `Hur blir vädret i ${city.name} idag?`, a: `Idag blir det ${cond.toLowerCase()} i ${city.name}, med högsta temperaturer kring ${Math.round(tempMax)}°C och lägsta nära ${Math.round(tempMin)}°C.` },
+    { q: `Blir det regn i ${city.name} idag?`, a: `Se timprognosen ovan för nederbördsrisken under dagen i ${city.name}.` },
+    { q: `Hur tillförlitlig är prognosen för ${city.name}?`, a: `Vår prognos väger samman flera vädermodeller (Open-Meteo och, där det är tillgängligt, MET Norway) för en pålitlig helhetsbild.` },
+  ];
+  if (locale === "nb") return [
+    { q: `Hvordan blir været i ${city.name} i dag?`, a: `I dag blir det ${cond.toLowerCase()} i ${city.name}, med maksimumstemperaturer rundt ${Math.round(tempMax)}°C og minimumstemperaturer nær ${Math.round(tempMin)}°C.` },
+    { q: `Blir det regn i ${city.name} i dag?`, a: `Se varselet time for time ovenfor for sannsynligheten for nedbør gjennom dagen i ${city.name}.` },
+    { q: `Hvor nøyaktig er værvarselet for ${city.name}?`, a: `Varselet vårt kombinerer flere værmodeller (Open-Meteo og, der det er tilgjengelig, MET Norway) for et pålitelig resultat.` },
+  ];
+  if (locale === "fi") return [
+    { q: `Millainen sää paikkakunnalla ${city.name} on tänään?`, a: `Tänään paikkakunnalla ${city.name} on luvassa ${cond.toLowerCase()}; ylin lämpötila on noin ${Math.round(tempMax)}°C ja alin noin ${Math.round(tempMin)}°C.` },
+    { q: `Sataako paikkakunnalla ${city.name} tänään?`, a: `Katso yllä olevasta tuntiennusteesta sateen todennäköisyys päivän mittaan paikkakunnalla ${city.name}.` },
+    { q: `Kuinka tarkka ennuste paikkakunnalle ${city.name} on?`, a: `Ennusteemme yhdistää useita säämalleja (Open-Meteo ja mahdollisuuksien mukaan MET Norway), mikä tekee siitä luotettavan.` },
+  ];
+  if (locale === "pl") return [
+    { q: `Jaka jest dziś pogoda w mieście ${city.name}?`, a: `Dziś w mieście ${city.name}: ${cond.toLowerCase()}, temperatura maksymalna około ${Math.round(tempMax)}°C, minimalna około ${Math.round(tempMin)}°C.` },
+    { q: `Czy będzie dziś padać w mieście ${city.name}?`, a: `Sprawdź prognozę godzinową powyżej, aby zobaczyć prawdopodobieństwo opadów w ciągu dnia w mieście ${city.name}.` },
+    { q: `Jak dokładna jest prognoza dla miasta ${city.name}?`, a: `Nasza prognoza łączy kilka modeli pogodowych (Open-Meteo oraz, tam gdzie to możliwe, MET Norway), aby zapewnić wiarygodny wynik.` },
   ];
   return [
     { q: `Wie ist das Wetter in ${city.name} heute?`, a: `Heute ist es in ${city.name} ${cond.toLowerCase()} mit Höchstwerten um ${Math.round(tempMax)}°C und Tiefstwerten nahe ${Math.round(tempMin)}°C.` },
