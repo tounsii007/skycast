@@ -142,7 +142,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
                   key={p.label}
                   icon={p.icon}
                   name={p.label.replace(/\s*\(.*\)/, "")}
-                  sub={p.desc.split(/ — |: /)[0]}
+                  sub={(() => { const parts = p.desc.split(/ — |: /); const head = parts[0]; const name = p.label.replace(/\s*\(.*\)/, ""); return head !== name ? head : (parts[1] ?? "").split(".")[0]; })()}
                   value={p.value.toFixed(p.unit === "mg/m³" ? 1 : 0)}
                   unit={p.unit}
                   ratio={p.value / p.limit}

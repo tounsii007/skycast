@@ -45,7 +45,7 @@ export function AQIGauge({ aqi, label, color }: { aqi: number; label: string; co
   const N = 66; // ticks
   const pos = (fr: number) => {
     const a = Math.PI * (1 - fr);
-    return { x: C + R * Math.cos(a), y: CY - R * Math.sin(a) };
+    return { x: +(C + R * Math.cos(a)).toFixed(2), y: +(CY - R * Math.sin(a)).toFixed(2) };
   };
   const marker = pos(f);
 
@@ -56,8 +56,9 @@ export function AQIGauge({ aqi, label, color }: { aqi: number; label: string; co
           const fr = (i + 0.5) / N;
           const lit = fr <= f;
           const a = Math.PI * (1 - fr);
-          const x1 = C + (R - 7) * Math.cos(a), y1 = CY - (R - 7) * Math.sin(a);
-          const x2 = C + (R + 7) * Math.cos(a), y2 = CY - (R + 7) * Math.sin(a);
+          // toFixed: identical string on server & client (raw doubles differ in the last digit → hydration mismatch)
+          const x1 = (C + (R - 7) * Math.cos(a)).toFixed(2), y1 = (CY - (R - 7) * Math.sin(a)).toFixed(2);
+          const x2 = (C + (R + 7) * Math.cos(a)).toFixed(2), y2 = (CY - (R + 7) * Math.sin(a)).toFixed(2);
           return (
             <line
               key={i}
