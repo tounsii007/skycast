@@ -374,3 +374,40 @@ const EUROPE_CC = new Set([
 export async function topEuropeCities(n: number): Promise<City[]> {
   return (await topWorldCities(200)).filter((c) => EUROPE_CC.has(c.countryCode)).slice(0, n);
 }
+
+// ── Sitemap path generators ──────────────────────────────────────────────────
+/** Top-N canonical city paths `/weather/<country>/<slug>` by population — the primary
+ *  (non-shadowed) place per (country, slug). Mirrors topCityPaths: drives the sitemap's
+ *  secondary per-city page types (air-quality/pollen/outdoor/faq) for the top slice. */
+export async function topCityPaths(n: number): Promise<string[]> {
+  const rows = await query<{ country_code: string; slug: string }>(
+    `SELECT country_code, slug FROM places WHERE NOT is_shadowed ORDER BY population DESC, id LIMIT $1`,
+    [n],
+  );
+  return rows.map((r) => `/weather/${countrySlugFromCode(r.country_code)}/${r.slug}`);
+}
+
+/** Up to `cap` canonical city paths, pop-desc, ALL with population >= minPop. Mirrors
+ *  cityPathsAbovePop — the secondary page types noindex below their pop threshold, so
+ *  the sitemap must never list a sub-threshold one. */
+export async function cityPathsAbovePop(minPop: number, cap: number): Promise<string[]> {
+  const rows = await query<{ country_code: string; slug: string }>(
+    `SELECT country_code, slug FROM places WHERE NOT is_shadowed AND population >= $1
+      ORDER BY population DESC, id LIMIT $2`,
+    [minPop, cap],
+  );
+  return rows.map((r) => `/weather/${countrySlugFromCode(r.country_code)}/${r.slug}`);
+}
+
+/** Region-qualified 3-level paths for SHADOWED same-name places (the non-most-populous
+ *  twin of a name in a country) that carry a region — so each shadowed twin gets its
+ *  own crawlable URL. Mirrors shadowedCityPaths. Deduped. */
+export async function shadowedCityPaths(): Promise<string[]> {
+  const rows = await query<{ country_code: string; region_slug: string; slug: string }>(
+    `SELECT country_code, region_slug, slug FROM places
+      WHERE is_shadowed AND region_slug IS NOT NULL AND region_slug <> ''`,
+  );
+  const out = new Set<string>();
+  for (const r of rows) out.add(`/weather/${countrySlugFromCode(r.country_code)}/${r.region_slug}/${r.slug}`);
+  return [...out];
+}
