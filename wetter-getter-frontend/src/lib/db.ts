@@ -205,6 +205,45 @@ export async function reverseGeocode(lat: number, lon: number): Promise<GeoPlace
   } catch { return null; }
 }
 
+// Validate a dashboard/section coordinate + name against the real place store. The overview
+// and section pages are reached with ?lat&lon&name (from geolocation / a shared link). Without
+// this, ANY name in the URL was shown verbatim as a city ("Ridha007"), and any cc as a country
+// ("test"). Returns the REAL place iff one whose name matches sits at those coords (so the
+// display is always DB truth, never client-supplied text); null → the caller must 404. With no
+// name, falls back to the nearest real place (plain reverse-geocode).
+export async function resolveCoordPlace(lat: number, lon: number, name?: string | null): Promise<GeoPlace | null> {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+  const q = (name ?? "").trim();
+  if (!q) return reverseGeocode(lat, lon); // no name to verify → nearest real place
+  const p = getPool();
+  if (!p) return null;
+  try {
+    const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+    // A place with THIS name must exist within ~22 km of these coords; else it's made up → null.
+    const { rows } = await p.query(
+      `SELECT p.id, p.name, p.slug, p.latitude, p.longitude, p.country_code, p.admin1_code,
+              p.timezone, p.population, p.feature_code, c.name AS country_name, c.slug AS country_slug
+         FROM places p LEFT JOIN countries c ON c.code = p.country_code
+        WHERE (f_unaccent(lower(p.name)) = f_unaccent(lower($3)) OR f_unaccent(lower(p.ascii_name)) = f_unaccent(lower($3)))
+          AND p.latitude BETWEEN $1::float8 - 0.2 AND $1::float8 + 0.2
+          AND p.longitude BETWEEN $2::float8 - $4::float8 AND $2::float8 + $4::float8
+        ORDER BY ((p.latitude - $1::float8)^2 + ((p.longitude - $2::float8) * $5::float8)^2) ASC
+        LIMIT 1`,
+      [lat, lon, q, 0.2 / cosLat, cosLat]
+    );
+    const r = rows[0];
+    if (!r) return null;
+    return {
+      id: Number(r.id), name: r.name, slug: r.slug, latitude: r.latitude, longitude: r.longitude,
+      country: r.country_name ?? r.country_code, countryCode: r.country_code,
+      admin1: r.admin1_code ?? "", timezone: r.timezone ?? "auto",
+      population: r.population ? Number(r.population) : null, featureCode: r.feature_code ?? "",
+      countrySlug: r.country_slug ?? null,
+      parent: await parentCityName(r.latitude, r.longitude, r.population ?? 0, r.feature_code ?? "", r.country_code, Number(r.id), r.admin1_code, r.name),
+    };
+  } catch { return null; }
+}
+
 // admin1 region (governorate / state / province) display name for a GeoNames code like
 // 'TN.15' → "Monastir". Cached (~4k rows). The fallback "parent" for a remote village that
 // has no prominent city nearby, so it still gets geographic context.
@@ -231,7 +270,10 @@ export async function parentCityName(
   lat: number, lon: number, population: number, featureCode: string, cc?: string, excludeId?: number,
   admin1Code?: string | null, placeName?: string
 ): Promise<string | null> {
-  if (population >= 15000) return null;
+  // A sizeable place is self-standing — EXCEPT districts (PPLX): even a 44k-inhabitant
+  // district like Zouila still belongs to its city ("Zouila · Mahdia"), so size alone
+  // must not skip the parent lookup for them.
+  if (population >= 15000 && featureCode !== "PPLX") return null;
   const p = getPool();
   if (!p) return null;
   const sameName = (s: string) => Boolean(placeName) && s.toLowerCase() === placeName!.toLowerCase();
