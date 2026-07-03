@@ -49,7 +49,7 @@ export function moonInfo(date: Date, locale: Locale): MoonInfo {
 export function moonPhaseGeometry(phase: number, R = 48): { rx: number; outerSweep: number; innerSweep: number } {
   const rx = Math.cos(phase * 2 * Math.PI) * R; // signed: +R new, 0 quarters, -R full
   const outerSweep = phase <= 0.5 ? 1 : 0;       // waxing → right limb lit, waning → left
-  const innerSweep = rx > 0 ? outerSweep : 1 - outerSweep; // crescent vs gibbous bulge
+  const innerSweep = rx > 0 ? 1 - outerSweep : outerSweep; // crescent hugs the limb, gibbous bulges past centre
   return { rx, outerSweep, innerSweep };
 }
 

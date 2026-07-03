@@ -60,14 +60,14 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         </Card>
 
         <Card className="card-pad" hover={false}>
-          <CardTitle right={<Moon className="h-5 w-5 text-slate-300" />}>{dict.metrics.moonPhase}</CardTitle>
+          <CardTitle right={<Moon className="h-5 w-5 text-ink-muted" />}>{dict.metrics.moonPhase}</CardTitle>
           <div className="mt-3 flex items-center gap-5">
             <MoonVisual phase={m.phase} className="h-20 w-20 shrink-0 drop-shadow-[0_0_12px_rgba(226,232,240,0.15)]" />
             <div>
               <div className="text-xl font-semibold text-ink">{m.name}</div>
               <div className="text-sm text-ink-muted">{dict.metrics.illuminated} {m.illumination}%</div>
               <div className="mt-2 h-2 w-40 overflow-hidden rounded-full bg-white/10">
-                <div className="h-full rounded-full bg-slate-200" style={{ width: `${m.illumination}%` }} />
+                <div className="h-full rounded-full" style={{ width: `${m.illumination}%`, background: "rgb(var(--ink-muted))" }} />
               </div>
             </div>
           </div>
