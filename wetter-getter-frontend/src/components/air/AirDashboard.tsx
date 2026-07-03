@@ -109,12 +109,12 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
             </div>
           </div>
           {/* health groups */}
-          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/[0.06] pt-3 sm:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/[0.06] pt-3">
             {groups.map((g) => (
-              <div key={g.name} className="flex items-center gap-1.5 rounded-lg bg-white/[0.03] px-2 py-1.5 text-xs">
-                <span style={{ color: g.ok ? "#22c55e" : "#f97316" }}>{g.icon}</span>
-                <span className="truncate text-ink-muted">{g.name}</span>
-                <span className="ml-auto text-sm" style={{ color: g.ok ? "#22c55e" : "#f97316" }}>{g.ok ? "✓" : "!"}</span>
+              <div key={g.name} className="flex items-center gap-2 rounded-lg bg-white/[0.03] px-2.5 py-2 text-xs">
+                <span className="shrink-0" style={{ color: g.ok ? "#22c55e" : "#f97316" }}>{g.icon}</span>
+                <span className="min-w-0 flex-1 leading-tight text-ink-muted">{g.name}</span>
+                <span className="shrink-0 text-sm font-semibold" style={{ color: g.ok ? "#22c55e" : "#f97316" }}>{g.ok ? "✓" : "!"}</span>
               </div>
             ))}
           </div>
