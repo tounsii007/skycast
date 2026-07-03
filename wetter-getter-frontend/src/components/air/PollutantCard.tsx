@@ -33,22 +33,21 @@ export function PollutantCard({
       >
         {desc}
       </div>
+      {/* mock layout: icon + name/sub left, value + rating right */}
       <div className="flex items-center gap-2.5">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg" style={{ background: `${color}1a`, color }}>
           <Icon className="h-[18px] w-[18px]" />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="text-sm font-semibold text-ink">{name}</span>
-            <span className="text-xs font-semibold" style={{ color }}>{ratingLabel}</span>
-          </div>
+          <div className="truncate text-sm font-semibold text-ink">{name}</div>
           <div className="truncate text-[11px] text-ink-muted">{sub}</div>
         </div>
-      </div>
-      <div className="mt-2.5 flex items-baseline justify-between">
-        <span className="text-xl font-bold tabular-nums text-ink">
-          {value} <span className="text-xs font-normal text-ink-faint">{unit}</span>
-        </span>
+        <div className="shrink-0 text-right">
+          <div className="text-xl font-bold leading-tight tabular-nums text-ink">
+            {value} <span className="text-[10px] font-normal text-ink-faint">{unit}</span>
+          </div>
+          <div className="text-xs font-semibold" style={{ color }}>{ratingLabel}</div>
+        </div>
       </div>
       <div className="mt-2 h-2 overflow-hidden rounded-full" style={{ background: "var(--seg-off)" }}>
         <div
