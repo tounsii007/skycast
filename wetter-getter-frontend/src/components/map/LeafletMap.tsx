@@ -200,7 +200,7 @@ export function LeafletMap({
               key={k}
               onClick={() => { setStyle(k); try { localStorage.setItem("wg-mapstyle", k); } catch { /* ignore */ } }}
               className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
-                style === k ? "bg-gradient-to-br from-primary to-cyan text-white shadow-glow" : "text-ink-muted hover:bg-white/10 hover:text-ink"
+                style === k ? "bg-gradient-to-br from-primary to-cyan text-white shadow-glow" : "text-[#cbd5e1] hover:bg-white/10 hover:text-white"
               }`}
             >
               {styleLabels[k]}
@@ -219,7 +219,7 @@ export function LeafletMap({
               key={k}
               onClick={() => { setOverlay(k); setIdx(0); }}
               className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
-                overlay === k ? "bg-gradient-to-br from-primary to-cyan text-white shadow-glow" : "text-ink-muted hover:bg-white/10 hover:text-ink"
+                overlay === k ? "bg-gradient-to-br from-primary to-cyan text-white shadow-glow" : "text-[#cbd5e1] hover:bg-white/10 hover:text-white"
               }`}
             >
               {lbl}
