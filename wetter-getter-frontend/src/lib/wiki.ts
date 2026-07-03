@@ -104,25 +104,34 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
   const near = (a: number | null, b: number | null) =>
     !verify || (a != null && b != null && haversineKm(lat!, lon!, a, b) <= MAX_MATCH_KM);
   try {
-    // 1) Resolve the Wikidata QID from the first language edition that has an article for
-    //    this name (de → en → fr → ar → es → it). Language-agnostic once we have it.
-    let qid: string | null = null;
+    // 1) Collect the CANDIDATE Wikidata QIDs across languages. A bare name resolves to
+    //    DIFFERENT entities per wiki: "Rades" → a wrong same-name place on dewiki but the
+    //    real Radès (via redirect) on enwiki; "Bouchoucha" → the film producer "Dora
+    //    Bouchoucha" on dewiki but the Tunisian locality on frwiki. So we must NOT stop at
+    //    the first hit — we gather all and let the coordinate gate pick the right one.
+    const qids: string[] = [];
     for (const site of QID_LANGS) {
-      try { qid = await titleToQid(name, site); } catch { qid = null; }
-      if (qid) break;
+      let q: string | null = null;
+      try { q = await titleToQid(name, site); } catch { q = null; }
+      if (q && !qids.includes(q)) qids.push(q);
     }
-    if (qid) {
-      // 2) Wikidata P18 (the curated "image"), coordinate-gated (see MAX_MATCH_KM).
+    // 2) Evaluate each candidate; the first that is coordinate-verified as THIS place wins.
+    for (const qid of qids) {
       const { file, lat: wLat, lon: wLon } = await qidToImageAndCoord(qid);
+      // Reject a candidate whose own coordinate is far away (wrong same-name place). An
+      // entity without any coordinate (e.g. a person) is not rejected here, but its photo
+      // still has to pass the coordinate gate below, so it yields nothing.
+      if (verify && wLat != null && wLon != null && !near(wLat, wLon)) continue;
+      // 2a) Wikidata P18 (the curated "image"), coordinate-gated (see MAX_MATCH_KM).
       if (file && near(wLat, wLon)) {
         const url = commonsImage(file);
         cache.set(ck, url);
         return url;
       }
-      // 3) No usable P18 → the article's lead PHOTO from ANY language edition, using the
-      //    EXACT per-wiki title from the QID's sitelinks (so dewiki "Beja (Tunesien)",
-      //    enwiki "Béja", arwiki "باجة" are all tried). Filtered (no logos/arms/maps) +
-      //    coordinate-verified. First real photo wins.
+      // 2b) No usable P18 → the article's lead PHOTO from ANY language edition, using the
+      //     EXACT per-wiki title from the QID's sitelinks (so dewiki "Beja (Tunesien)",
+      //     enwiki "Béja", arwiki "باجة" are all tried). Filtered (no logos/arms/maps) +
+      //     coordinate-verified against the pageimage's own coordinate. First real photo wins.
       const titles = await qidSitelinks(qid, IMG_LANGS);
       for (const site of IMG_LANGS) {
         const t = titles[site];
