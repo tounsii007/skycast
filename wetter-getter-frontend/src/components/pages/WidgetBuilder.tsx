@@ -83,7 +83,7 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
         {/* Embed */}
         <div className="mt-3 rounded-xl border border-white/10 bg-base-900/60 p-3">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-medium text-ink-muted">Embed-Code</span>
+            <span className="text-xs font-medium" style={{ color: "#94a3b8" }}>Embed-Code</span>
             <button onClick={() => { navigator.clipboard?.writeText(embed); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
               className="flex items-center gap-1.5 rounded-lg bg-primary px-2.5 py-1 text-xs font-medium text-white">
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
