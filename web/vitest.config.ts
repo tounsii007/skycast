@@ -37,6 +37,8 @@ export default defineConfig({
         "src/lib/world-cities.ts",
         "src/lib/geo/iso-a2-to-num.ts",
         "src/lib/seo/world-places.ts",
+        "src/lib/seo/world-places-data-1.ts",
+        "src/lib/seo/world-places-data-2.ts",
         "src/lib/seo/world-place-aliases.ts",
         "src/lib/seo/world-regions.ts",
         "src/lib/seo/curated-cities.ts",
