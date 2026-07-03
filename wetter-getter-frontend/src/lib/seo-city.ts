@@ -63,21 +63,33 @@ export async function resolveCity(
   return null;
 }
 
+// Baked slug-images whose depicted country is NOT the most-populous bearer of that slug,
+// so `primaryCountryForSlug` (the default proxy for "which country the image shows") would
+// mis-assign them. Audited across all 375 baked images vs the DB: only these differ. Add
+// a slug→ISO2 entry when a baked photo belongs to a smaller same-name city. E.g. the baked
+// "valencia" photo is the Torre del Miguelete = Valencia/SPAIN, but Valencia/VENEZUELA is
+// more populous — so the image must be shown to ES, not VE.
+const BAKED_IMAGE_CC: Record<string, string> = {
+  valencia: "ES",
+};
+
 // Image priority for a resolved (non-flagship) place: a hand-verified curated photo,
 // then the city's real Wikidata photo (skyline/monument/old town). All of these key on
 // the slug/name, which resolve to the GLOBALLY FAMOUS bearer of that name — so they are
-// only safe when THIS place IS that bearer. A namesake guard (primaryCountryForSlug) and
+// only safe when THIS place IS that bearer. A namesake guard (baked image's country) and
 // coordinate-verified live lookup (wikiCityImage w/ lat/lon) ensure a same-name place in
 // another country never inherits the famous one's photo (Monastir/IT ≠ Monastir/TN,
-// Kalifornien/DE ≠ California/US) — a mismatch yields null → weather-mood gradient.
+// Kalifornien/DE ≠ California/US, Valencia/VE ≠ Valencia/ES) — a mismatch yields null →
+// weather-mood gradient.
 async function ownImage(slug: string, name: string, cc?: string, lat?: number, lon?: number): Promise<string | null> {
-  // Is this place the primary (most-populous) bearer of the slug worldwide? If a bigger
-  // same-name place exists in ANOTHER country, the slug-keyed baked/curated images belong
-  // to it — skip them and rely on the coordinate-verified live lookup below.
-  const primaryCc = await primaryCountryForSlug(slug);
-  const namesakeMatch = !primaryCc || !cc || primaryCc === cc;
+  // Which country does the slug-keyed baked/curated image actually depict? Usually the
+  // most-populous same-name place (primaryCountryForSlug), overridden for the audited
+  // exceptions. If THIS place is in that country, the baked image is safe; otherwise skip
+  // it (it belongs to a same-name place elsewhere) and use the coordinate-verified lookup.
+  const bakedCc = BAKED_IMAGE_CC[slug] ?? (await primaryCountryForSlug(slug));
+  const imageIsForThisPlace = !bakedCc || !cc || bakedCc === cc;
 
-  if (namesakeMatch) {
+  if (imageIsForThisPlace) {
     const curated = curatedImage(slug); if (curated) return curated; // hand-picked, top priority
     if (CITY_IMAGES[slug]) return imgUrl(CITY_IMAGES[slug]);
     if (WIKI_CACHE[slug]) return commonsImage(WIKI_CACHE[slug]);      // baked, instant
