@@ -5,7 +5,7 @@ import { getDict } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
 import { loadDashboard } from "@/lib/bundle";
 import { DEFAULT_CITY } from "@/lib/cities";
-import { parentCityForCoords } from "@/lib/db";
+import { resolveCoordPlace } from "@/lib/db";
 import { regionName } from "@/lib/utils";
 import { bestImage } from "@/lib/seo-city";
 import { SECTIONS } from "@/components/shell/nav";
@@ -32,12 +32,15 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   const sp = await searchParams;
   const lat = Number(sp.lat), lon = Number(sp.lon);
   const hasCoords = Boolean(sp.lat && sp.lon && !Number.isNaN(lat) && !Number.isNaN(lon));
-  // Parent CITY for the detected/opened place ("Zouila · Mahdia, Tunesien"): the URL's
-  // ?parent= when present, else resolved server-side from the coords — so a small place
-  // shows its city even when the client didn't pass it (stale cache / shared link).
-  const parent = hasCoords ? (sp.parent || (await parentCityForCoords(lat, lon, sp.cc || undefined, sp.name || undefined))) : null;
-  const override = hasCoords
-    ? { ...DEFAULT_CITY, name: sp.name || DEFAULT_CITY.name, lat, lon, countryCode: sp.cc || "", country: sp.cc ? regionName(sp.cc, locale) : "", countrySlug: "", slug: "", parent }
+  // The URL's name/cc are UNTRUSTED — validate against the real place store, so a made-up
+  // place ("?name=Ridha007") or coords with no real place 404s instead of rendering as a city.
+  // The display then uses DB truth (name, country, slug, parent), never the client text.
+  const place = hasCoords ? await resolveCoordPlace(lat, lon, sp.name) : null;
+  if (hasCoords && !place) notFound();
+  const override = place
+    ? { ...DEFAULT_CITY, name: place.name, lat: place.latitude, lon: place.longitude,
+        countryCode: place.countryCode, country: regionName(place.countryCode, locale),
+        countrySlug: place.countrySlug ?? "", slug: place.slug, parent: place.parent ?? null }
     : undefined;
   const { city, forecast, air, alerts, grid } = await loadDashboard(override, locale);
   // A detected/searched city gets its OWN photo (Wikidata P18 — e.g. Marburger Schloss),

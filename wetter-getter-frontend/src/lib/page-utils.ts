@@ -3,10 +3,13 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getDict, type Dict } from "@/i18n/dictionaries";
 import { DEFAULT_CITY } from "./cities";
 import { regionName } from "./utils";
+import { resolveCoordPlace } from "./db";
 import type { CityRef } from "./types";
 
 // Shared resolver for section pages: validates locale, returns dict + the active city.
-// A ?lat=&lon=&name= query (from search navigation) overrides the default city.
+// A ?lat=&lon=&name= query (from geolocation / a shared link) overrides the default city — but
+// the name/cc are UNTRUSTED, so they're validated against the real place store; a made-up place
+// 404s instead of rendering the client text as a city, and the display uses DB truth.
 export async function resolvePage(
   params: Promise<{ locale: string }>,
   searchParams?: Promise<Record<string, string | string[] | undefined>>
@@ -17,11 +20,16 @@ export async function resolvePage(
   const lat = typeof sp.lat === "string" ? Number(sp.lat) : undefined;
   const lon = typeof sp.lon === "string" ? Number(sp.lon) : undefined;
   const name = typeof sp.name === "string" ? sp.name : undefined;
-  const cc = typeof sp.cc === "string" ? sp.cc : undefined;
 
   let city: CityRef = DEFAULT_CITY;
   if (lat != null && lon != null && !Number.isNaN(lat) && !Number.isNaN(lon)) {
-    city = { ...DEFAULT_CITY, name: name ?? DEFAULT_CITY.name, lat, lon, countryCode: cc ?? "", slug: "", countrySlug: "", country: cc ? regionName(cc, locale) : "" };
+    const place = await resolveCoordPlace(lat, lon, name);
+    if (!place) notFound();
+    city = {
+      ...DEFAULT_CITY, name: place.name, lat: place.latitude, lon: place.longitude,
+      countryCode: place.countryCode, slug: place.slug, countrySlug: place.countrySlug ?? "",
+      country: regionName(place.countryCode, locale as Locale), parent: place.parent ?? null,
+    };
   }
   return { locale: locale as Locale, dict: getDict(locale as Locale), city };
 }
