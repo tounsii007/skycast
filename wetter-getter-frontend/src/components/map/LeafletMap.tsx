@@ -12,9 +12,9 @@ interface LabelItem { marker: any; name: string; priority: number } // priority:
 // styles are retina-aware. `sat` marks imagery so labels get a stronger halo.
 interface MapStyle { key: string; url: string; subdomains?: string; maxNativeZoom: number; sat?: boolean; attribution: string }
 const MAP_STYLES: Record<string, MapStyle> = {
-  dark: { key: "dark", url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
+  dark: { key: "dark", url: "https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
   satellite: { key: "satellite", url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", maxNativeZoom: 19, sat: true, attribution: "© Esri, Maxar, Earthstar Geographics" },
-  light: { key: "light", url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
+  light: { key: "light", url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
 };
 const STYLE_LABELS: Record<string, Record<string, string>> = {
   de: { dark: "Dunkel", satellite: "Satellit", light: "Hell" },

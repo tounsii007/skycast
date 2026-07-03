@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MapPin, Star, Trash2, Plus } from "lucide-react";
+import { regionName } from "@/lib/utils";
+import { withLoc } from "@/lib/loc-link";
 import { useSettings } from "@/components/providers/Settings";
 import { Card } from "@/components/ui/Card";
 import { SearchBox } from "@/components/shell/SearchBox";
@@ -11,7 +13,7 @@ import { ROUTE, type Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 
 export function LocationsView({ dict, locale }: { dict: Dict; locale: Locale }) {
-  const { favorites, toggleFavorite } = useSettings();
+  const { favorites, toggleFavorite, location } = useSettings();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -26,16 +28,38 @@ export function LocationsView({ dict, locale }: { dict: Dict; locale: Locale }) 
       </div>
 
       {/* Current */}
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">{dict.common.myLocation}</div>
-      <Link href={`/${locale}/${ROUTE[locale].weather}/${DEFAULT_CITY.countrySlug}/${DEFAULT_CITY.slug}`}>
-        <Card className="card-pad mb-4 flex items-center gap-3" hover>
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/20"><MapPin className="h-5 w-5 text-cyan" /></span>
-          <div className="flex-1">
-            <div className="font-semibold text-ink">{DEFAULT_CITY.name}, {DEFAULT_CITY.country}</div>
-          </div>
-          <Flag code={DEFAULT_CITY.countryCode} className="text-xl" />
-        </Card>
-      </Link>
+      {/* Active location (falls back to the default city until settings hydrate). */}
+      {(() => {
+        const cur = mounted && location
+          ? {
+              name: location.name,
+              country: location.cc ? regionName(location.cc, locale) : "",
+              countryCode: location.cc ?? DEFAULT_CITY.countryCode,
+              href: location.slug && location.countrySlug
+                ? `/${locale}/${ROUTE[locale].weather}/${location.countrySlug}/${location.slug}`
+                : withLoc(`/${locale}`, location),
+            }
+          : {
+              name: DEFAULT_CITY.name,
+              country: DEFAULT_CITY.country,
+              countryCode: DEFAULT_CITY.countryCode,
+              href: `/${locale}/${ROUTE[locale].weather}/${DEFAULT_CITY.countrySlug}/${DEFAULT_CITY.slug}`,
+            };
+        return (
+          <>
+            <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">{dict.common.myLocation}</div>
+            <Link href={cur.href}>
+              <Card className="card-pad mb-4 flex items-center gap-3" hover>
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/20"><MapPin className="h-5 w-5 text-cyan" /></span>
+                <div className="flex-1">
+                  <div className="font-semibold text-ink">{cur.name}{cur.country ? `, ${cur.country}` : ""}</div>
+                </div>
+                <Flag code={cur.countryCode} className="text-xl" />
+              </Card>
+            </Link>
+          </>
+        );
+      })()}
 
       {/* Favorites */}
       <div className="mb-2 flex items-center justify-between">
