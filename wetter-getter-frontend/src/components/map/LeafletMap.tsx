@@ -13,7 +13,10 @@ interface LabelItem { marker: any; name: string; priority: number } // priority:
 interface MapStyle { key: string; url: string; subdomains?: string; maxNativeZoom: number; sat?: boolean; attribution: string }
 const MAP_STYLES: Record<string, MapStyle> = {
   dark: { key: "dark", url: "https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
-  satellite: { key: "satellite", url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", maxNativeZoom: 19, sat: true, attribution: "© Esri, Maxar, Earthstar Geographics" },
+  // Esri imagery ships REAL "Zoom Level Not Supported" placeholder tiles (HTTP 200)
+  // beyond the per-region max LOD — cap native zoom at 17 (available worldwide) and
+  // let Leaflet upscale beyond that instead of showing the placeholder text.
+  satellite: { key: "satellite", url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", maxNativeZoom: 17, sat: true, attribution: "© Esri, Maxar, Earthstar Geographics" },
   light: { key: "light", url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
 };
 const STYLE_LABELS: Record<string, Record<string, string>> = {
