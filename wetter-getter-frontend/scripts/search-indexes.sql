@@ -33,3 +33,12 @@ CREATE INDEX IF NOT EXISTS places_ascii_unaccent_prefix
 CREATE INDEX IF NOT EXISTS places_parent_lookup
   ON places (country_code, latitude, longitude)
   WHERE population >= 15000 AND feature_code <> 'PPLX';
+
+-- 4) Reverse geocoding ("detect my location" → nearest real town, db.ts → reverseGeocode).
+--    The tiered bbox lookup (pop ≥ 3000, then ≥ 200) previously BitmapAnd-ed the full
+--    places_pop + places_lat_lon indexes (~30 ms); these small partial indexes serve each
+--    tier with a direct range scan (~1.5 ms → /api/revgeo answers in ~15 ms end-to-end).
+CREATE INDEX IF NOT EXISTS places_revgeo_town
+  ON places (latitude, longitude) WHERE population >= 3000;
+CREATE INDEX IF NOT EXISTS places_revgeo_village
+  ON places (latitude, longitude) WHERE population >= 200;
