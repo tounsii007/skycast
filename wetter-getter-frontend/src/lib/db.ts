@@ -613,6 +613,37 @@ export async function recordVital(metric: string, rating: string, value: number)
   } catch { /* best-effort */ }
 }
 
+// Server-side render errors (from instrumentation.ts → onRequestError), aggregated per
+// (route, message). Turns the transient white "Application error" screen into a queryable
+// record — so a one-off cold-render blip is distinguishable from a recurring real bug, with
+// the route and message right here. The full stack goes to docker logs. Best-effort.
+let serverErrorsReady = false;
+export async function recordServerError(route: string, message: string): Promise<void> {
+  const p = getPool();
+  if (!p) return;
+  try {
+    if (!serverErrorsReady) {
+      await p.query(`
+        CREATE TABLE IF NOT EXISTS server_errors (
+          route        TEXT        NOT NULL,
+          message      TEXT        NOT NULL,
+          sample_count BIGINT      NOT NULL DEFAULT 0,
+          first_seen   TIMESTAMPTZ NOT NULL DEFAULT now(),
+          last_seen    TIMESTAMPTZ NOT NULL DEFAULT now(),
+          PRIMARY KEY (route, message)
+        )`);
+      serverErrorsReady = true;
+    }
+    await p.query(
+      `INSERT INTO server_errors (route, message, sample_count)
+         VALUES ($1, $2, 1)
+       ON CONFLICT (route, message) DO UPDATE SET
+         sample_count = server_errors.sample_count + 1, last_seen = now()`,
+      [route.slice(0, 200), message.slice(0, 300)]
+    );
+  } catch { /* best-effort */ }
+}
+
 // INP attribution: the CSS-ish selector of the element behind the slowest interaction on a
 // page, aggregated per target. Turns "INP tail = 326 ms" into "which control is slow" so the
 // next optimization is targeted, not a guess. Best-effort; lazily created like web_vitals.

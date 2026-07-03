@@ -75,7 +75,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   // Best/worst daytime windows from today's hourly curve; typical biology
   // defaults (rural morning peak, calm evening) when the curve is flat.
-  const hrs = air.pollenHours.length === 24 ? air.pollenHours : Array(24).fill(0);
+  const hrs = air.pollenHours?.length === 24 ? air.pollenHours : Array(24).fill(0);
   const maxH = Math.max(...hrs), minH = Math.min(...hrs), span = maxH - minH;
   const flat = span < 0.3;
   const worstW = flat ? { start: 5, end: 10 } : hourWindow(hrs, hrs.indexOf(maxH), (v) => v >= maxH - span * 0.25);
@@ -108,7 +108,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   ];
 
   // 7-day history (daily maxima incl. today) with localized date labels.
-  const history = air.pollenHistory.length === 7 ? air.pollenHistory : Array(7).fill(maxVal);
+  const history = air.pollenHistory?.length === 7 ? air.pollenHistory : Array(7).fill(maxVal);
   const histLabels = history.map((_, i) => {
     const d = new Date(Date.now() - (6 - i) * 86400000);
     return i === 6 ? dict.common.today : d.toLocaleDateString(locale, { day: "numeric", month: "short" });

@@ -43,8 +43,9 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
     : dict.airPage.adviceSensitive;
   // Dominant pollutant = highest value-to-limit ratio.
   const dominant = pollutants.reduce((a, b) => (b.value / b.limit > a.value / a.limit ? b : a), pollutants[0]);
-  // Best/worst air windows from today's hourly AQI (circular, wraps midnight).
-  const hrs = air.aqiTabs.today.map((p) => p.v);
+  // Best/worst air windows from today's hourly AQI (circular, wraps midnight). Guard the
+  // shape: a partial upstream must degrade to a flat 24h array, never crash the page.
+  const hrs = air.aqiTabs?.today?.length ? air.aqiTabs.today.map((p) => p.v) : Array(24).fill(0);
   const win = (center: number, ok: (v: number) => boolean) => {
     let a = center, b = center, len = 1;
     while (len < 24 && ok(hrs[(a + 23) % 24])) { a = (a + 23) % 24; len++; }

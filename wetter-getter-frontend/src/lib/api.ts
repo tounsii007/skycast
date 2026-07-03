@@ -176,10 +176,22 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
 }
 
 // ── Air quality ───────────────────────────────────────────────────────────────
+// The backend /air-quality DTO omits the frontend-computed chart fields (aqiTabs, pollenHours,
+// pollenHistory); the luftqualitaet/pollenflug pages read those unguarded, so an incomplete
+// response is what threw "Cannot read properties of undefined (reading 'today'/'length')".
+function isCompleteAir(a: unknown): a is AirQuality {
+  const x = a as Partial<AirQuality> | null;
+  return !!x && !!x.aqiTabs && Array.isArray(x.aqiTabs.today)
+    && Array.isArray(x.pollenHours) && Array.isArray(x.pollenHistory);
+}
+
 export async function getAir(lat: number, lon: number): Promise<AirQuality> {
   if (BACKEND_URL) {
     try {
-      return await fetchJson(`${BACKEND_URL}/air-quality?lat=${lat}&lon=${lon}`, 1800);
+      const a = await fetchJson(`${BACKEND_URL}/air-quality?lat=${lat}&lon=${lon}`, 1800);
+      // Only trust the backend when it carries the full chart shape; otherwise use Open-Meteo
+      // (the same upstream the backend proxies), which always builds aqiTabs/pollenHours/…
+      if (isCompleteAir(a)) return a;
     } catch { /* fall through */ }
   }
   try {
@@ -411,15 +423,17 @@ export async function getAlerts(
   const locale = toAlertLocale(rawLocale);
   if (BACKEND_URL) {
     try {
-      return await fetchJson(`${BACKEND_URL}/alerts?lat=${lat}&lon=${lon}`, 900);
+      const backend = await fetchJson(`${BACKEND_URL}/alerts?lat=${lat}&lon=${lon}`, 900);
+      if (Array.isArray(backend)) return backend; // guard: a non-array (error body with 200) → derive below
     } catch { /* fall through */ }
   }
-  const official = await brightSkyAlerts(lat, lon, locale);
+  let official: WeatherAlert[] | null = null;
+  try { official = await brightSkyAlerts(lat, lon, locale); } catch { /* derive below */ }
   if (official) return official; // authoritative — an empty list means "no warnings"
 
   const f = forecast ?? (await getForecast(lat, lon));
   const alerts: WeatherAlert[] = [];
-  const today = f.daily[0];
+  const today = f?.daily?.[0]; // partial/missing forecast → no derived alerts, never a crash
   if (!today) return alerts;
   const dict = getDict(isLocale(rawLocale) ? rawLocale : "de");
   const kind = codeToKind(today.weatherCode);
