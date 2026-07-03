@@ -40,11 +40,18 @@ export function isCityPhotoUrl(url: string): boolean {
  *  - Tokenised & order-INDEPENDENT: the query is split on whitespace and EVERY token must
  *    appear somewhere in the name (AND of `%token%`). So "hammam sousse" and "sousse hammam"
  *    both require %hammam% AND %sousse% → both find "Hammam Sousse".
- *  - Each token matches start / middle / end of the name (leading+trailing wildcard),
- *    accent- and case-folded via f_unaccent(lower()).
- *  - A lone 1–2 char token ("ha") has no trigram index to ride, so it's capped to notable
- *    places (population ≥ popFloor) and ordered by population — fast (~0.4 s) and relevant.
- *    From the 3rd char (or with a second word) the trigram path takes over with no floor.
+ *  - A ≥4-char token (or ANY token in a multi-word query) matches start / middle / end of the
+ *    name (leading+trailing wildcard `%token%`), accent- and case-folded via f_unaccent(lower()),
+ *    riding the GIN trigram indexes with NO population floor.
+ *  - A LONE 2–3 char token is the autocomplete hot path and the one that used to be slow
+ *    (0.8–1.2 s on 5M rows). The real culprit was the MISSING population floor: without it every
+ *    long-tail hamlet containing the fragment was scored & sorted. Both lengths now add
+ *    `population ≥ popFloor` + `ORDER BY population LIMIT 40`, which alone brings them to ~0.1 s.
+ *    They differ only in wildcard shape:
+ *      • 2 chars → ANCHORED PREFIX `so%`. A leading-wildcard `%so%` can use no index at all (the
+ *        GIN trigram needs 3 chars), so it rides the btree text_pattern_ops prefix index instead.
+ *      • 3 chars → SUBSTRING `%sou%`. Selective enough for the GIN trigram index, and substring
+ *        (not prefix) so a mid-name hit still surfaces — "sou" → Sousse, "dia" → Indianapolis.
  *  Returns null for an empty query. `$` placeholders: tokens are $1..$N, then $prefix,
  *  $limit, $exact. */
 export function buildPlaceSearchSql(
@@ -64,14 +71,21 @@ export function buildPlaceSearchSql(
   const pIdx = tokens.length + 1; // $prefix (first token, "ha%")
   const lIdx = tokens.length + 2; // $limit
   const xIdx = tokens.length + 3; // $exact (whole query)
-  const shortScan = tokens.length === 1 && tokens[0].length < 3;
-  const where = shortScan
+  // Lone short token → population floor + LIMIT (the actual speed fix). 2 chars use an anchored
+  // prefix (only fast option without a usable trigram); 3 chars keep %substring% so mid-name hits
+  // survive ("sou"→Sousse). ≥4 chars / multi-word → trigram substring, no floor.
+  const single = tokens.length === 1;
+  const prefixScan = single && tokens[0].length < 3; // 2 chars → anchored prefix "so%"
+  const shortSub = single && tokens[0].length === 3; // 3 chars → substring "%sou%", still floored
+  const floored = prefixScan || shortSub;
+  const where = floored
     ? `(population >= ${popFloor} AND ${matches(1)})`
     : tokens.map((_, i) => matches(i + 1)).join(" AND ");
   const isPrefix = matches(pIdx);
   const isExact = `(${fold("name")} = f_unaccent($${xIdx}) OR ${fold("ascii_name")} = f_unaccent($${xIdx}))`;
-  const innerTail = shortScan ? "ORDER BY population DESC NULLS LAST LIMIT 40" : "OFFSET 0";
-  const params: (string | number)[] = [...tokens.map((t) => `%${t}%`), `${tokens[0]}%`, limit, ql];
+  const innerTail = floored ? "ORDER BY population DESC NULLS LAST LIMIT 40" : "OFFSET 0";
+  const tokenPat = (t: string) => (prefixScan ? `${t}%` : `%${t}%`);
+  const params: (string | number)[] = [...tokens.map(tokenPat), `${tokens[0]}%`, limit, ql];
   return { where, isPrefix, isExact, innerTail, pIdx, lIdx, xIdx, params };
 }
 

@@ -14,7 +14,7 @@ describe("buildPlaceSearchSql — tokenised, order-independent place search", ()
     expect(new Set(b.params.slice(0, 2))).toEqual(new Set(["%sousse%", "%hammam%"]));
   });
 
-  it("matches a word anywhere — start / middle / end (leading+trailing wildcard)", () => {
+  it("matches a ≥4-char word anywhere — start / middle / end (leading+trailing wildcard)", () => {
     const { params } = buildPlaceSearchSql("sousse", 8)!;
     expect(params[0]).toBe("%sousse%"); // %…% ⇒ contains, so also starts-with and ends-with
   });
@@ -24,10 +24,16 @@ describe("buildPlaceSearchSql — tokenised, order-independent place search", ()
     expect(params[0]).toBe("%hammam%");
   });
 
-  it("caps a lone 1–2 char token to notable places and orders by population (stays fast)", () => {
-    const { where, innerTail } = buildPlaceSearchSql("ha", 8)!;
-    expect(where).toContain("population >= 5000");
-    expect(innerTail).toMatch(/ORDER BY population DESC/);
+  it("floors + population-orders a lone 2–3 char token (the speed fix), 2 chars anchored", () => {
+    const two = buildPlaceSearchSql("ha", 8)!;
+    expect(two.where).toContain("population >= 5000");
+    expect(two.innerTail).toMatch(/ORDER BY population DESC/);
+    expect(two.params[0]).toBe("ha%"); // 2 chars → anchored prefix (indexable), NOT "%ha%"
+
+    const three = buildPlaceSearchSql("dia", 8)!; // 3 chars → floored, but SUBSTRING (mid-name hits)
+    expect(three.where).toContain("population >= 5000");
+    expect(three.innerTail).toMatch(/ORDER BY population DESC/);
+    expect(three.params[0]).toBe("%dia%"); // substring so "sou"→Sousse, "dia"→Indianapolis survive
   });
 
   it("does NOT apply the population floor once a 2-char SECOND word is present", () => {
@@ -36,10 +42,11 @@ describe("buildPlaceSearchSql — tokenised, order-independent place search", ()
     expect(where).toContain(" AND ");
   });
 
-  it("uses the trigram path (no floor) from 3 characters on", () => {
-    const { where, innerTail } = buildPlaceSearchSql("ham", 8)!;
+  it("uses the trigram substring path (no floor) from 4 characters on", () => {
+    const { where, innerTail, params } = buildPlaceSearchSql("hamm", 8)!;
     expect(where).not.toContain("population >=");
     expect(innerTail).toBe("OFFSET 0");
+    expect(params[0]).toBe("%hamm%"); // ≥4 chars → back to mid-word substring matching
   });
 
   it("numbers placeholders as tokens $1..$N, then $prefix, $limit, $exact", () => {

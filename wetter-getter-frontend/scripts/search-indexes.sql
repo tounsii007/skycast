@@ -19,8 +19,14 @@ CREATE INDEX IF NOT EXISTS places_name_unaccent_trgm
 CREATE INDEX IF NOT EXISTS places_ascii_unaccent_trgm
   ON places USING gin (f_unaccent(lower(ascii_name)) gin_trgm_ops);
 
--- (The plain lower()-prefix indexes places_lname_prefix / places_lascii_prefix already
---  exist and serve the 1–2 char query path where trigram can't help.)
+-- Btree PREFIX indexes over the folded name/ascii_name. A leading-wildcard %so% can use no
+-- index, so a lone 2–3 char token now searches an ANCHORED prefix (so%) instead — served by
+-- these text_pattern_ops btrees. This is the fix for the slow "so"/"dia"/"Li" autocomplete
+-- (was a ~0.8–1.2 s scan of all pop≥floor rows; now milliseconds). See buildPlaceSearchSql.
+CREATE INDEX IF NOT EXISTS places_name_unaccent_prefix
+  ON places (f_unaccent(lower(name)) text_pattern_ops);
+CREATE INDEX IF NOT EXISTS places_ascii_unaccent_prefix
+  ON places (f_unaccent(lower(ascii_name)) text_pattern_ops);
 
 -- 3) Parent-city lookup ("Wieseck · Gießen"): tiny partial index over prominent places
 --    only, so the per-result nearest-city LATERAL stays microseconds.

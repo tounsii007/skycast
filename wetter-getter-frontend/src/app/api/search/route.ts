@@ -3,11 +3,17 @@ import { searchPlaces, cityDistricts, flagEmoji } from "@/lib/db";
 import { searchAliases } from "@/lib/place-aliases";
 import { CITIES } from "@/lib/cities";
 
+// Results depend ONLY on `q` and the place data is effectively static, so the response is
+// safely shareable: a CDN/proxy caches each query for a day and keeps serving the stale copy
+// for a week while it revalidates in the background — repeated prefixes ("ber", "lon", "so")
+// never hit Postgres twice. The browser also honours this for its own back-and-forth typing.
+const CACHE_HEADERS = { "Cache-Control": "public, max-age=60, s-maxage=86400, stale-while-revalidate=604800" };
+
 // Autocomplete: query the Postgres places store (5M rows). Falls back to the curated
 // flagship city list when the DB is unavailable so search always returns something.
 export async function GET(req: NextRequest) {
   const q = (req.nextUrl.searchParams.get("q") ?? "").trim();
-  if (q.length < 2) return NextResponse.json({ results: [] });
+  if (q.length < 2) return NextResponse.json({ results: [] }, { headers: CACHE_HEADERS });
 
   let places = await searchPlaces(q, 8);
 
@@ -70,5 +76,5 @@ export async function GET(req: NextRequest) {
       }));
   }
 
-  return NextResponse.json({ results });
+  return NextResponse.json({ results }, { headers: CACHE_HEADERS });
 }
