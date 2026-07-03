@@ -34,6 +34,21 @@ export function isCityPhotoUrl(url: string): boolean {
   return !/(logo|coat[_ ]?of[_ ]?arms|wappen|blason|escudo|stemma|герб|flag|drapeau|bandera|seal|sceau|siegel|locator|location[_ ]?map|[_ /]map[_ .]|carte|mapa|karte|\bicon\b|orthographic)/i.test(url);
 }
 
+/** Strip administrative boilerplate from an admin1 region name so place context reads like
+ *  an address, not a bureaucracy: "Mahdia Governorate" → "Mahdia" ("Chebba, Mahdia,
+ *  Tunesien"), "Gouvernorat de Monastir" → "Monastir". Deliberately NARROW — only the
+ *  governorate word family is stripped (TN/EG/… convention); "Hessen", "Bavaria", "Île-de-
+ *  France" etc. pass through untouched. Pure. */
+export function cleanRegionName(name: string): string {
+  const out = name
+    .replace(/\s+governorate$/i, "")
+    .replace(/^governorate\s+of\s+/i, "")
+    .replace(/^gouvernorat\s+(?:de\s+|d'|du\s+)?/i, "")
+    .replace(/^gouvernement\s+(?:de\s+|d'|du\s+)?/i, "")
+    .trim();
+  return out || name;
+}
+
 /** Build the SQL WHERE fragment + ordered params for the places autocomplete (searchPlaces
  *  in db.ts). Pure string/param assembly so it can be unit-tested without a DB.
  *

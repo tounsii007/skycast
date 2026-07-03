@@ -30,6 +30,14 @@ const FIXTURES = [
   // City centers resolve to the city itself:
   ["User steht in Marburg-Mitte", 50.8090, 8.7707, { names: ["Marburg an der Lahn"], cc: "DE", page: ["Marburg an der Lahn"] }],
   ["User steht in München-Zentrum", 48.1374, 11.5755, { names: ["München"], cc: "DE", page: ["München"] }],
+  // Tunisia convention: self-standing towns show their GOVERNORATE (cleaned name) —
+  // "Chebba, Mahdia, Tunesien" — NOT the nearest big city and NOT "… Governorate".
+  ["User steht in Chebba (TN)", 35.2372, 11.1150, {
+    names: ["Chebba"], cc: "TN", parent: "Mahdia", page: ["Chebba", "Mahdia"], absent: ["Governorate"],
+  }],
+  ["User steht in Teboulba (TN)", 35.6402, 10.9673, {
+    names: ["Teboulba"], cc: "TN", parent: "Monastir", page: ["Teboulba", "Monastir"], absent: ["Governorate"],
+  }],
   // Coastal suburb (Monastir beach strip) → the actual suburb, right country:
   ["User steht in Skanès (Monastir)", 35.7643, 10.8113, { names: ["Skanes", "Skanès"], cc: "TN", page: ["Skan"] }],
   // Country-fix regression (was labelled IT before v2.2.90/96):
@@ -67,6 +75,7 @@ for (const [label, lat, lon, exp] of FIXTURES) {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const html = await r.text();
     for (const s of exp.page) ok(`Dashboard zeigt „${s}"`, html.includes(s), "fehlt im HTML");
+    for (const s of exp.absent ?? []) ok(`Dashboard zeigt NICHT „${s}"`, !html.includes(s), "taucht im HTML auf");
   } catch (e) {
     ok("Dashboard rendert", false, String(e));
   }

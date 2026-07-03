@@ -2,7 +2,7 @@ import "server-only";
 import { Pool } from "pg";
 import type { GeoPlace } from "./types";
 import { codeForCountrySlug } from "./countries";
-import { buildPlaceSearchSql } from "./utils";
+import { buildPlaceSearchSql, cleanRegionName } from "./utils";
 import type { Verdict } from "./feedback";
 
 // Direct read access to the SkyCast worldwide places store (Postgres, ~5M GeoNames
@@ -245,8 +245,10 @@ export async function resolveCoordPlace(lat: number, lon: number, name?: string 
 }
 
 // admin1 region (governorate / state / province) display name for a GeoNames code like
-// 'TN.15' → "Monastir". Cached (~4k rows). The fallback "parent" for a remote village that
-// has no prominent city nearby, so it still gets geographic context.
+// 'TN.15' → "Mahdia". Cached (~4k rows). The fallback "parent" for a remote village that
+// has no prominent city nearby, so it still gets geographic context. Names are CLEANED of
+// administrative boilerplate ("Mahdia Governorate" → "Mahdia") so the context reads like
+// an address: "Chebba, Mahdia, Tunesien" — never "Chebba, Mahdia Governorate, Tunesien".
 const _admin1Cache = new Map<string, string | null>();
 export async function admin1Name(code?: string | null): Promise<string | null> {
   if (!code) return null;
@@ -255,7 +257,8 @@ export async function admin1Name(code?: string | null): Promise<string | null> {
   if (!p) return null;
   try {
     const { rows } = await p.query(`SELECT name FROM regions WHERE code = $1 LIMIT 1`, [code]);
-    const n = (rows[0]?.name as string) ?? null;
+    const raw = (rows[0]?.name as string) ?? null;
+    const n = raw ? cleanRegionName(raw) : null;
     _admin1Cache.set(code, n);
     return n;
   } catch { return null; }
@@ -273,10 +276,20 @@ export async function parentCityName(
   // A sizeable place is self-standing — EXCEPT districts (PPLX): even a 44k-inhabitant
   // district like Zouila still belongs to its city ("Zouila · Mahdia"), so size alone
   // must not skip the parent lookup for them.
-  if (population >= 15000 && featureCode !== "PPLX") return null;
+  const sameName = (s: string) => Boolean(placeName) && s.toLowerCase() === placeName!.toLowerCase();
+  if (population >= 15000 && featureCode !== "PPLX") {
+    // Tunisia convention: a self-standing town still shows its GOVERNORATE as context —
+    // "Chebba, Mahdia, Tunesien", "Teboulba, Monastir, Tunesien" (names cleaned by
+    // admin1Name). NOT the nearest big city (that would wrongly show "Chebba · Ksour
+    // Essef"). Suppressed when it repeats the town's own name (Mahdia city in Mahdia gov).
+    if (cc === "TN") {
+      const region = await admin1Name(admin1Code);
+      return region && !sameName(region) ? region : null;
+    }
+    return null;
+  }
   const p = getPool();
   if (!p) return null;
-  const sameName = (s: string) => Boolean(placeName) && s.toLowerCase() === placeName!.toLowerCase();
   try {
     const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
     const { rows } = await p.query(
