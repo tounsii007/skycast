@@ -71,8 +71,8 @@ export function AQIGauge({ aqi, label, color }: { aqi: number; label: string; co
             />
           );
         })}
-        {/* value marker */}
-        <circle cx={marker.x} cy={marker.y} r={9.5} fill={color} opacity={0.25} />
+        {/* value marker (soft pulse) */}
+        <circle cx={marker.x} cy={marker.y} r={9.5} fill={color} opacity={0.25} className="gauge-pulse" style={{ transformOrigin: `${marker.x}px ${marker.y}px` }} />
         <circle cx={marker.x} cy={marker.y} r={5} fill={color} stroke="var(--pt-stroke)" strokeWidth={2} />
         {/* endpoints */}
         <text x={(C + (R + 2) * Math.cos(((START) * Math.PI) / 180)).toFixed(1)} y={(CY - (R + 2) * Math.sin((START * Math.PI) / 180) + 16).toFixed(1)} textAnchor="middle" fontSize={8.5} className="fill-ink-muted">0</text>
@@ -83,7 +83,7 @@ export function AQIGauge({ aqi, label, color }: { aqi: number; label: string; co
           {shown}
         </div>
         <div className="text-xl font-semibold leading-tight" style={{ color }}>{label}</div>
-        <div className="mt-0.5 text-[11px] text-ink-muted">AQI (US)</div>
+        <div className="mt-0.5 cursor-help text-[11px] text-ink-muted" title="US EPA Air Quality Index (0–500)">AQI (US)</div>
       </div>
     </div>
   );

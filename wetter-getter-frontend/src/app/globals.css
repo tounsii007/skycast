@@ -115,6 +115,15 @@ html[data-theme="light"] .glass {
     88% { opacity: var(--p-op, 0.5); }
     100% { transform: translate3d(var(--p-dx, 40px), var(--p-dy, -70px), 0); opacity: 0; }
   }
+  @keyframes gauge-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.25; }
+    50% { transform: scale(1.55); opacity: 0.1; }
+  }
+  .gauge-pulse { animation: gauge-pulse 2.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .air-particle, .gauge-pulse { animation: none; }
+    .bar-grow { animation-duration: 0.01s; }
+  }
   @keyframes bar-grow { from { width: 0; } }
   .bar-grow { animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .air-particle {
