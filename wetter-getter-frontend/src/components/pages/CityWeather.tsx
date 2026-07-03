@@ -193,8 +193,8 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
 
         <aside className="flex flex-col gap-4">
           <SunPathCard forecast={forecast} dict={dict} />
-          <SevereCard alerts={alerts} dict={dict} locale={locale} />
-          <AqiCard air={air} cityName={`${city.name}, ${city.countryCode}`} dict={dict} locale={locale} />
+          <SevereCard alerts={alerts} dict={dict} locale={locale} city={city} />
+          <AqiCard air={air} cityName={`${city.name}, ${city.countryCode}`} dict={dict} locale={locale} city={city} />
         </aside>
       </div>
 

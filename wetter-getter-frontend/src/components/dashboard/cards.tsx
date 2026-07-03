@@ -3,6 +3,11 @@ import { Sunrise, Sunset, TriangleAlert, ChevronRight, CloudRain, Droplets, Sun,
 import type { ForecastResponse, AirQuality, WeatherAlert, CityRef } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
+import { withLoc } from "@/lib/loc-link";
+
+// City-context query (?lat&lon&name&cc) so section views open for the SAME place.
+const cityHref = (locale: Locale, section: string, city?: CityRef) =>
+  withLoc(`/${locale}/${section}`, city ? { name: city.name, lat: city.lat, lon: city.lon, cc: city.countryCode || undefined } : null);
 import { SECTIONS } from "@/components/shell/nav";
 import { aqiBand, uvBand, fmtTimeShort, windDirLabel } from "@/lib/weather";
 import { getWaterTemp } from "@/lib/api";
@@ -46,7 +51,10 @@ export function SunPathCard({ forecast, dict }: { forecast: ForecastResponse; di
 }
 
 // ── Severe alerts ─────────────────────────────────────────────────────────────
-export function SevereCard({ alerts, dict, locale }: { alerts: WeatherAlert[]; dict: Dict; locale: Locale }) {
+export function SevereCard({ alerts, dict, locale, city }: { alerts: WeatherAlert[]; dict: Dict; locale: Locale; city?: CityRef }) {
+  // Keep the city context when jumping to the severe view — otherwise the
+  // target page falls back to the default city (Berlin) instead of e.g. Ariana Nord.
+  const severeHref = cityHref(locale, SECTIONS.severe, city);
   const noWarn = dict.dashboard.noWarn;
   if (alerts.length === 0) {
     return (
@@ -74,7 +82,7 @@ export function SevereCard({ alerts, dict, locale }: { alerts: WeatherAlert[]; d
         {alerts.length > 1 && (
           <div className="mt-2 text-xs text-ink-muted">+{alerts.length - 1} {dict.dashboard.moreAlerts}</div>
         )}
-        <Link href={`/${locale}/${SECTIONS.severe}`} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-cyan hover:underline">
+        <Link href={severeHref} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-cyan hover:underline">
           {dict.common.showMore} <ChevronRight className="h-4 w-4" />
         </Link>
       </div>
@@ -83,11 +91,11 @@ export function SevereCard({ alerts, dict, locale }: { alerts: WeatherAlert[]; d
 }
 
 // ── Air quality ───────────────────────────────────────────────────────────────
-export function AqiCard({ air, cityName, dict, locale }: { air: AirQuality; cityName: string; dict: Dict; locale: Locale }) {
+export function AqiCard({ air, cityName, dict, locale, city }: { air: AirQuality; cityName: string; dict: Dict; locale: Locale; city?: CityRef }) {
   const band = aqiBand(air.aqi, locale);
   return (
     <Card className="card-pad">
-      <CardTitle right={<Link href={`/${locale}/${SECTIONS.air}`} className="text-cyan"><ChevronRight className="h-4 w-4" /></Link>}>
+      <CardTitle right={<Link href={cityHref(locale, SECTIONS.air, city)} className="text-cyan"><ChevronRight className="h-4 w-4" /></Link>}>
         {dict.cards.airQuality}
       </CardTitle>
       <div className="mt-1 text-xs text-ink-muted">{cityName}</div>
@@ -129,7 +137,7 @@ export function RadarCard({ dict, locale, city }: { dict: Dict; locale: Locale; 
           ? <LeafletMap lat={city.lat} lon={city.lon} name={city.name} zoom={7} radar cities interactive={false} className="h-full w-full" locale={locale} />
           : <RadarMini className="h-full w-full" />}
         <Link
-          href={`/${locale}/${SECTIONS.radar}`}
+          href={cityHref(locale, SECTIONS.radar, city)}
           className="absolute bottom-2 right-2 z-[500] rounded-lg bg-base-900/80 px-2.5 py-1.5 text-xs font-medium text-cyan backdrop-blur hover:bg-base-900"
         >
           {dict.common.toMap}
@@ -201,7 +209,7 @@ export function UvCard({ forecast, dict, locale }: { forecast: ForecastResponse;
 }
 
 // ── Pollen (dashboard mini) ──────────────────────────────────────────────────
-export function PollenCard({ air, dict, locale }: { air: AirQuality; dict: Dict; locale: Locale }) {
+export function PollenCard({ air, dict, locale, city }: { air: AirQuality; dict: Dict; locale: Locale; city?: CityRef }) {
   const names: Record<string, string> = {
     grass: dict.pollenPage.grass, birch: dict.pollenPage.birch,
     mugwort: dict.pollenPage.mugwort, ragweed: dict.pollenPage.ragweed,
@@ -218,7 +226,7 @@ export function PollenCard({ air, dict, locale }: { air: AirQuality; dict: Dict;
   const label = names[top[0]] ?? top[0];
   return (
     <StatCard
-      href={`/${locale}/${SECTIONS.pollen}`}
+      href={cityHref(locale, SECTIONS.pollen, city)}
       title={dict.nav.pollen}
       icon={<Flower2 className="h-8 w-8" style={{ color: band.c }} />}
       value={<span className="text-sm font-semibold">{label}</span>}

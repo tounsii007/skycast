@@ -100,15 +100,15 @@ export default async function DashboardPage({ params, searchParams }: { params: 
         {/* Right rail */}
         <aside className="flex flex-col gap-4">
           <SunPathCard forecast={forecast} dict={dict} />
-          <SevereCard alerts={alerts} dict={dict} locale={locale} />
-          <AqiCard air={air} cityName={`${city.name}, ${city.countryCode}`} dict={dict} locale={locale} />
+          <SevereCard alerts={alerts} dict={dict} locale={locale} city={city} />
+          <AqiCard air={air} cityName={`${city.name}, ${city.countryCode}`} dict={dict} locale={locale} city={city} />
           <RadarCard dict={dict} locale={locale} city={city} />
         </aside>
       </div>
 
       {/* Bottom metric row — full width (6 cards, matches the UX design) */}
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        <PollenCard air={air} dict={dict} locale={locale} />
+        <PollenCard air={air} dict={dict} locale={locale} city={city} />
         <MoonCard dict={dict} locale={locale} />
         <WaterTempCard forecast={forecast} city={city} dict={dict} locale={locale} />
         <UvCard forecast={forecast} dict={dict} locale={locale} />
