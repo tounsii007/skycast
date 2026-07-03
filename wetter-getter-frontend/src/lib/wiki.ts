@@ -13,13 +13,22 @@ export const commonsImage = (name: string) =>
   `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name)}?width=1280`;
 
 async function jget(url: string): Promise<any> {
-  const res = await fetch(url, {
-    next: { revalidate: 604800 },
-    headers: { "User-Agent": "WetterGetter.de/1.0 (weather app)" },
-    signal: AbortSignal.timeout(5000),
-  });
-  if (!res.ok) throw new Error(String(res.status));
-  return res.json();
+  // One retry with a short backoff on rate-limit / transient upstream errors (429, 5xx).
+  // Wikimedia throttles bursts; a bare failure here would otherwise poison the negative
+  // cache in wikiCityImage and drop a city's photo until the server restarts.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await fetch(url, {
+      next: { revalidate: 604800 },
+      headers: { "User-Agent": "WetterGetter.de/1.0 (weather app)" },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (res.ok) return res.json();
+    if (attempt === 0 && (res.status === 429 || res.status >= 500)) {
+      await new Promise((r) => setTimeout(r, 600));
+      continue;
+    }
+    throw new Error(String(res.status));
+  }
 }
 
 // Wikipedia title → Wikidata QID, FOLLOWING redirects (redirects=1) — essential because
@@ -103,6 +112,11 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
   if (cache.has(ck)) return cache.get(ck)!;
   const near = (a: number | null, b: number | null) =>
     !verify || (a != null && b != null && haversineKm(lat!, lon!, a, b) <= MAX_MATCH_KM);
+  // Track whether ANY upstream call failed transiently (429 / timeout / network). If so we
+  // must NOT cache a negative result — a single rate-limit blip would otherwise drop the
+  // city's photo permanently (until restart). Only a clean "checked everything, no image
+  // exists" caches null.
+  let transient = false;
   try {
     // 1) Collect the CANDIDATE Wikidata QIDs across languages. A bare name resolves to
     //    DIFFERENT entities per wiki: "Rades" → a wrong same-name place on dewiki but the
@@ -112,12 +126,14 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
     const qids: string[] = [];
     for (const site of QID_LANGS) {
       let q: string | null = null;
-      try { q = await titleToQid(name, site); } catch { q = null; }
+      try { q = await titleToQid(name, site); } catch { transient = true; }
       if (q && !qids.includes(q)) qids.push(q);
     }
     // 2) Evaluate each candidate; the first that is coordinate-verified as THIS place wins.
     for (const qid of qids) {
-      const { file, lat: wLat, lon: wLon } = await qidToImageAndCoord(qid);
+      let file: string | null = null, wLat: number | null = null, wLon: number | null = null;
+      try { ({ file, lat: wLat, lon: wLon } = await qidToImageAndCoord(qid)); }
+      catch { transient = true; continue; }
       // Reject a candidate whose own coordinate is far away (wrong same-name place). An
       // entity without any coordinate (e.g. a person) is not rejected here, but its photo
       // still has to pass the coordinate gate below, so it yields nothing.
@@ -132,7 +148,8 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
       //     EXACT per-wiki title from the QID's sitelinks (so dewiki "Beja (Tunesien)",
       //     enwiki "Béja", arwiki "باجة" are all tried). Filtered (no logos/arms/maps) +
       //     coordinate-verified against the pageimage's own coordinate. First real photo wins.
-      const titles = await qidSitelinks(qid, IMG_LANGS);
+      let titles: Record<string, string> = {};
+      try { titles = await qidSitelinks(qid, IMG_LANGS); } catch { transient = true; }
       for (const site of IMG_LANGS) {
         const t = titles[site];
         if (!t) continue;
@@ -142,10 +159,12 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
             cache.set(ck, pi.url);
             return pi.url;
           }
-        } catch { /* try next language edition */ }
+        } catch { transient = true; /* try next language edition */ }
       }
     }
-  } catch { /* fall through to null */ }
-  cache.set(ck, null);
+  } catch { transient = true; }
+  // Cache "no image" ONLY when every lookup actually completed. A transient failure returns
+  // null for this render but leaves the cache empty so the next request retries.
+  if (!transient) cache.set(ck, null);
   return null;
 }
