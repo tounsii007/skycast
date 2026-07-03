@@ -140,22 +140,29 @@ export function AQIChart({
           )}
         </svg>
 
-        {/* glass tooltip */}
-        {hover != null && hv && (
-          <div
-            className="pointer-events-none absolute z-20 w-52 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0c182ae6] p-2.5 shadow-2xl backdrop-blur-xl transition-opacity duration-150"
-            style={{ left: `${Math.min(84, Math.max(16, (x(hover) / W) * 100))}%`, top: 6 }}
-          >
-            <div className="flex items-center justify-between text-xs text-[#cbd5e1]">
-              <span>{xLabel(hv)}</span>
-              <span className="flex items-center gap-1 font-semibold" style={{ color: BAND(hv.v) }}>
-                {hv.v <= 100 ? <Check className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />} {ratingFor(hv.v)}
-              </span>
+        {/* glass tooltip — anchored to the active point (above it, flips below near the top) */}
+        {hover != null && hv && (() => {
+          const pointPct = (y(hv.v) / H) * 100;
+          const above = pointPct > 40;
+          return (
+            <div
+              className={cn(
+                "pointer-events-none absolute z-20 w-48 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0c182ae6] p-2.5 shadow-2xl backdrop-blur-xl transition-all duration-150",
+                above ? "-translate-y-[calc(100%+12px)]" : "translate-y-3"
+              )}
+              style={{ left: `${Math.min(82, Math.max(18, (x(hover) / W) * 100))}%`, top: `${pointPct}%` }}
+            >
+              <div className="flex items-center justify-between text-xs text-[#cbd5e1]">
+                <span>{xLabel(hv)}</span>
+                <span className="flex items-center gap-1 font-semibold" style={{ color: BAND(hv.v) }}>
+                  {hv.v <= 100 ? <Check className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />} {ratingFor(hv.v)}
+                </span>
+              </div>
+              <div className="mt-0.5 text-lg font-bold tabular-nums text-white">AQI {hv.v}</div>
+              <div className="mt-0.5 text-[11px] leading-snug text-[#cbd5e1]">{adviceFor(hv.v)}</div>
             </div>
-            <div className="mt-0.5 text-xl font-bold tabular-nums text-white">AQI {hv.v}</div>
-            <div className="mt-1 text-[11px] leading-relaxed text-[#cbd5e1]">{adviceFor(hv.v)}</div>
-          </div>
-        )}
+          );
+        })()}
       </div>
     </div>
   );
