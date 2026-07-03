@@ -31,7 +31,7 @@ export function SeasonRing({ locale, centerTop, centerBottom, ariaLabel }: { loc
   return (
     <svg viewBox="0 0 220 220" className="mx-auto w-full max-w-[240px]" role="img" aria-label={ariaLabel ?? `${centerTop} ${centerBottom}`}>
       {month != null && (
-        <path d={arcPath(C, C, R, month * 30 + 1, (month + 1) * 30 - 1)} stroke="#ffffff2e" strokeWidth={19} fill="none" strokeLinecap="round" />
+        <path d={arcPath(C, C, R, month * 30 + 1, (month + 1) * 30 - 1)} stroke="var(--ring-halo)" strokeWidth={19} fill="none" strokeLinecap="round" />
       )}
       {Array.from({ length: 24 }, (_, i) => {
         // Half-month segments; intensity interpolated between neighbouring months.

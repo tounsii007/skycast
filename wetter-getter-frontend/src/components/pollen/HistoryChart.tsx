@@ -25,7 +25,7 @@ export function HistoryChart({ values, labels, locale, ariaLabel }: { values: nu
       </defs>
       {[0, 3, 6, 9, 12].map((g) => (
         <g key={g}>
-          <line x1={PAD_X} y1={y(g)} x2={W - PAD_X} y2={y(g)} stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+          <line x1={PAD_X} y1={y(g)} x2={W - PAD_X} y2={y(g)} stroke="var(--chart-grid)" strokeWidth="1" />
           <text x={PAD_X - 8} y={y(g) + 3} textAnchor="end" fontSize="10" className="fill-ink-muted">{g}</text>
         </g>
       ))}
@@ -36,7 +36,7 @@ export function HistoryChart({ values, labels, locale, ariaLabel }: { values: nu
         return (
           <g key={i}>
             {last && <circle cx={x(i)} cy={y(v)} r="9" fill={bandColor(v)} opacity="0.22" />}
-            <circle cx={x(i)} cy={y(v)} r={last ? 5.5 : 4} fill={bandColor(v)} stroke="#0b1220" strokeWidth="1.5" />
+            <circle cx={x(i)} cy={y(v)} r={last ? 5.5 : 4} fill={bandColor(v)} stroke="var(--pt-stroke)" strokeWidth="1.5" />
             <text x={x(i)} y={y(v) - (last ? 12 : 9)} textAnchor="middle" fontSize={last ? 12 : 10.5} fontWeight="700" className="fill-ink">
               {v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
             </text>

@@ -124,7 +124,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="mx-auto max-w-7xl overflow-x-clip">
       {/* Hero — decorative pollen glow banner */}
-      <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-br from-[#0d1a2e] via-[#101c30] to-[#0b1220] p-6 shadow-glass sm:p-7">
+      <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/[0.06] hero-panel p-6 shadow-glass sm:p-7">
         <div aria-hidden className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-sun/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -top-6 right-44 h-24 w-24 rounded-full bg-warm/15 blur-2xl" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-sun/[0.05] to-transparent" />
@@ -193,7 +193,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                         <span
                           key={i}
                           className="h-2 flex-1 rounded-full"
-                          style={{ background: i < filled ? SEG_COLORS[i] : "rgba(255,255,255,0.09)" }}
+                          style={{ background: i < filled ? SEG_COLORS[i] : "var(--seg-off)" }}
                         />
                       ))}
                     </div>
