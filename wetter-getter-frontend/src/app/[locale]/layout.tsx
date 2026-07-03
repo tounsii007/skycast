@@ -15,6 +15,7 @@ import { codeToLabel, fmtTemp } from "@/lib/weather";
 import { altLanguages, webSiteLd, organizationLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/components/shell/Footer";
+import { WebVitals } from "@/components/shell/WebVitals";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -111,6 +112,8 @@ export default async function LocaleLayout({
         </SettingsProvider>
         <JsonLd data={organizationLd(`${dict.brand}.de`)} />
         <JsonLd data={webSiteLd(locale, `${dict.brand}.de`, dict.seo.homeDesc)} />
+        {/* Field Core Web Vitals → first-party Postgres aggregate (measurement only). */}
+        <WebVitals />
       </body>
     </html>
   );

@@ -509,3 +509,38 @@ export async function placesForIdRange(lo: number, hi: number): Promise<SitemapP
     }));
   } catch { return []; }
 }
+
+// ---------------------------------------------------------------------------
+// Core Web Vitals field collection — the client beacons each metric to /api/vitals,
+// which calls this. A tiny additive aggregate per (metric, rating) makes the real-user
+// LCP/INP/CLS distribution queryable without storing per-event rows. Best-effort: a DB
+// hiccup never surfaces (the page has already rendered).
+// ---------------------------------------------------------------------------
+let vitalsTableReady = false;
+export async function recordVital(metric: string, rating: string, value: number): Promise<void> {
+  const p = getPool();
+  if (!p) return;
+  try {
+    if (!vitalsTableReady) {
+      await p.query(`
+        CREATE TABLE IF NOT EXISTS web_vitals (
+          metric       TEXT             NOT NULL,
+          rating       TEXT             NOT NULL,
+          sample_count BIGINT           NOT NULL DEFAULT 0,
+          value_sum    DOUBLE PRECISION NOT NULL DEFAULT 0,
+          last_seen    TIMESTAMPTZ      NOT NULL DEFAULT now(),
+          PRIMARY KEY (metric, rating)
+        )`);
+      vitalsTableReady = true;
+    }
+    await p.query(
+      `INSERT INTO web_vitals (metric, rating, sample_count, value_sum, last_seen)
+         VALUES ($1, $2, 1, $3, now())
+       ON CONFLICT (metric, rating) DO UPDATE SET
+         sample_count = web_vitals.sample_count + 1,
+         value_sum    = web_vitals.value_sum + EXCLUDED.value_sum,
+         last_seen    = now()`,
+      [metric, rating, value]
+    );
+  } catch { /* best-effort */ }
+}
