@@ -134,11 +134,23 @@ export async function topCitiesOf(countryCode: string, n: number): Promise<City[
   return rows.map(toCity);
 }
 
-/** How many distinct INDEXABLE city pages exist — primary (non-shadowed) places that
- *  are indexable (population >= 1). Drives sitemap chunk counting. */
+/** Sitemap population floor — the minimum population a primary place needs to enter the
+ *  XML sitemap. Env-configurable (`SITEMAP_MIN_POP`, default 1) so the long tail can be
+ *  RELEASED IN STAGES as the domain's crawl budget / authority grows: start high (e.g.
+ *  1000) to submit only substantial places, lower over time toward 1. Must be applied
+ *  IDENTICALLY across the count, the keyset page and the chunk boundaries or the chunks
+ *  disagree. Values < 1 are clamped to 1 (pop=0 placeholders are noindex regardless). */
+export function sitemapMinPop(): number {
+  const v = Number(process.env.SITEMAP_MIN_POP);
+  return Number.isFinite(v) && v >= 1 ? Math.floor(v) : 1;
+}
+
+/** How many distinct INDEXABLE city pages exist — primary (non-shadowed) places at/above
+ *  the sitemap population floor. Drives sitemap chunk counting. */
 export async function indexableCityPathCount(): Promise<number> {
   const r = await query<{ n: string }>(
-    `SELECT count(*)::bigint AS n FROM places WHERE NOT is_shadowed AND population >= 1`,
+    `SELECT count(*)::bigint AS n FROM places WHERE NOT is_shadowed AND population >= $1`,
+    [sitemapMinPop()],
   );
   return Number(r[0].n);
 }
@@ -159,13 +171,15 @@ export async function indexableCityPathsAfter(
   cursor: CityCursor | null,
   limit: number,
 ): Promise<{ paths: string[]; next: CityCursor | null }> {
+  // The floor ($4/$2) is a bound param so a raised SITEMAP_MIN_POP applies to every page.
+  const floor = sitemapMinPop();
   const rows = await query<{ country_code: string; slug: string; population: string; id: string }>(
     `SELECT country_code, slug, population, id FROM places
-      WHERE (NOT is_shadowed AND population >= 1)
+      WHERE (NOT is_shadowed AND population >= ${cursor ? "$4" : "$2"})
         ${cursor ? "AND (population < $1 OR (population = $1 AND id > $2))" : ""}
       ORDER BY population DESC, id
       LIMIT ${cursor ? "$3" : "$1"}`,
-    cursor ? [cursor.pop, cursor.id, limit] : [limit],
+    cursor ? [cursor.pop, cursor.id, limit, floor] : [limit, floor],
   );
   const paths = rows.map((r) => `/weather/${countrySlugFromCode(r.country_code)}/${r.slug}`);
   const last = rows[rows.length - 1];
@@ -207,9 +221,9 @@ export function cityChunkBoundaries(chunkSize: number): Promise<CityCursor[]> {
     p = query<{ population: string; id: string }>(
       `SELECT population, id FROM (
          SELECT population, id, row_number() OVER (ORDER BY population DESC, id) AS rn
-           FROM places WHERE NOT is_shadowed AND population >= 1
+           FROM places WHERE NOT is_shadowed AND population >= $2
        ) t WHERE rn % $1 = 0 ORDER BY rn`,
-      [chunkSize],
+      [chunkSize, sitemapMinPop()],
     )
       .then((rows) => rows.map((r) => ({ pop: Number(r.population), id: Number(r.id) })))
       .catch((e) => {
