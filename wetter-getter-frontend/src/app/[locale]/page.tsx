@@ -5,6 +5,7 @@ import { getDict } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
 import { loadDashboard } from "@/lib/bundle";
 import { DEFAULT_CITY } from "@/lib/cities";
+import { parentCityForCoords } from "@/lib/db";
 import { regionName } from "@/lib/utils";
 import { bestImage } from "@/lib/seo-city";
 import { SECTIONS } from "@/components/shell/nav";
@@ -30,8 +31,13 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   // otherwise the default home city.
   const sp = await searchParams;
   const lat = Number(sp.lat), lon = Number(sp.lon);
-  const override = sp.lat && sp.lon && !Number.isNaN(lat) && !Number.isNaN(lon)
-    ? { ...DEFAULT_CITY, name: sp.name || DEFAULT_CITY.name, lat, lon, countryCode: sp.cc || "", country: sp.cc ? regionName(sp.cc, locale) : "", countrySlug: "", slug: "", parent: sp.parent || null }
+  const hasCoords = Boolean(sp.lat && sp.lon && !Number.isNaN(lat) && !Number.isNaN(lon));
+  // Parent CITY for the detected/opened place ("Zouila · Mahdia, Tunesien"): the URL's
+  // ?parent= when present, else resolved server-side from the coords — so a small place
+  // shows its city even when the client didn't pass it (stale cache / shared link).
+  const parent = hasCoords ? (sp.parent || (await parentCityForCoords(lat, lon, sp.cc || undefined, sp.name || undefined))) : null;
+  const override = hasCoords
+    ? { ...DEFAULT_CITY, name: sp.name || DEFAULT_CITY.name, lat, lon, countryCode: sp.cc || "", country: sp.cc ? regionName(sp.cc, locale) : "", countrySlug: "", slug: "", parent }
     : undefined;
   const { city, forecast, air, alerts, grid } = await loadDashboard(override, locale);
   // A detected/searched city gets its OWN photo (Wikidata P18 — e.g. Marburger Schloss),

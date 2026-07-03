@@ -235,6 +235,37 @@ export async function parentCityName(
   } catch { return null; }
 }
 
+// Parent city for ARBITRARY coordinates (the home "Mein Standort" card, whose place
+// comes from the URL/geolocation and carries no population/featureCode). The nearest
+// prominent city (pop ≥ 15k, non-PPLX) within the parent bbox — UNLESS one sits
+// essentially AT the coords (< ~1.5 km), meaning the location IS that city, so it has no
+// parent. Mirrors parentCityName; server-side fallback so the card shows "Ort · Stadt"
+// even when the client didn't pass ?parent= (stale cache, shared link, direct URL).
+export async function parentCityForCoords(lat: number, lon: number, cc?: string, placeName?: string): Promise<string | null> {
+  const p = getPool();
+  if (!p) return null;
+  try {
+    const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+    const { rows } = await p.query(
+      `SELECT b.name, ((b.latitude - $1::float8)^2 + ((b.longitude - $2::float8) * $3::float8)^2) AS dist2
+         FROM places b
+        WHERE b.population >= 15000 AND b.feature_code <> 'PPLX'
+          AND ($4::text IS NULL OR b.country_code = $4)
+          AND b.latitude BETWEEN $1::float8 - 0.22 AND $1::float8 + 0.22
+          AND b.longitude BETWEEN $2::float8 - 0.33 AND $2::float8 + 0.33
+        ORDER BY dist2 ASC LIMIT 1`,
+      [lat, lon, cosLat, cc ?? null]
+    );
+    const b = rows[0];
+    if (!b) return null;
+    // Suppress the parent only when the location IS that city — i.e. the nearest city
+    // shares the place's name (a distinct nearby locality like Zouila 1 km from Mahdia
+    // must still show its parent, so distance alone is NOT the criterion).
+    if (placeName && (b.name as string).toLowerCase() === placeName.toLowerCase()) return null;
+    return b.name as string;
+  } catch { return null; }
+}
+
 // Top districts (PPLX) of a city, for "search the city → see its Stadtteile too".
 // Small bbox around the city centre, deduped by name, biggest first.
 export async function cityDistricts(
