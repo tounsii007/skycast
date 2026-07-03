@@ -186,7 +186,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
           <CardTitle className="mb-3">{dict.airPage.influencesTitle}</CardTitle>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {factors.map((f) => (
-              <div key={f.label} className="flex flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-4 text-center transition hover:bg-white/[0.05]">
+              <div key={f.label} className="flex flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-4 text-center transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.05] hover:shadow-[0_0_20px_var(--fc)]" style={{ ["--fc" as string]: `${f.c}2e` }}>
                 <span className="grid h-11 w-11 place-items-center rounded-xl" style={{ background: `${f.c}1a`, color: f.c }}><f.icon className="h-5 w-5" /></span>
                 <span className="text-[13px] font-semibold text-ink">{f.label}</span>
                 <span className="text-xs font-semibold" style={{ color: f.c }}>{f.t}</span>
