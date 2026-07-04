@@ -3,6 +3,7 @@ import { Pool } from "pg";
 import type { GeoPlace } from "./types";
 import { codeForCountrySlug } from "./countries";
 import { buildPlaceSearchSql, cleanRegionName } from "./utils";
+import { indexableSqlWhere } from "./seo/pageQuality";
 import type { Verdict } from "./feedback";
 
 // Direct read access to the SkyCast worldwide places store (Postgres, ~5M GeoNames
@@ -671,7 +672,7 @@ export async function sitemapChunkBounds(chunkSize: number): Promise<{ lo: numbe
     const { rows } = await p.query(
       `SELECT min(id) AS lo, max(id) AS hi FROM (
          SELECT id, ((row_number() OVER (ORDER BY id)) - 1) / $1::bigint AS bucket
-           FROM places WHERE NOT is_shadowed
+           FROM places WHERE NOT is_shadowed AND ${indexableSqlWhere("places")}
        ) t GROUP BY bucket ORDER BY lo`,
       [chunkSize]
     );
@@ -699,6 +700,7 @@ export async function placesForIdRange(lo: number, hi: number): Promise<SitemapP
          FROM places p
          JOIN countries c ON c.code = p.country_code
         WHERE p.id BETWEEN $1 AND $2 AND NOT p.is_shadowed
+          AND ${indexableSqlWhere("p")}
           AND COALESCE(p.population, 0) >= $3
         ORDER BY p.id`,
       [lo, hi, sitemapMinPop()]

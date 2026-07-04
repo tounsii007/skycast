@@ -160,4 +160,6 @@ export interface CityRef {
   parent?: string | null;
   /** Exact street at the detected GPS point — shown instead of the district when present. */
   address?: string | null;
+  /** Whether this place is substantial enough to index (see lib/seo/pageQuality). */
+  indexable?: boolean;
 }

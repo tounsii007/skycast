@@ -7,6 +7,7 @@ import { WIKI_CACHE } from "./wiki-cache";
 import { resolvePlaceBySlug, parentCityName, primaryCountryForSlug, getPlaceImage, putPlaceImage } from "./db";
 import { slugify } from "./utils";
 import { altLanguages, countryDisplayName } from "./seo";
+import { isIndexablePlace } from "./seo/pageQuality";
 import { LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
 import type { CityRef } from "./types";
@@ -29,12 +30,14 @@ export async function resolveCity(
       : WIKI_CACHE[flagship.slug]
         ? commonsImage(WIKI_CACHE[flagship.slug])
         : (await wikiCityImage(flagship.name, flagship.lat, flagship.lon)) ?? flagship.image;
-    return { ...flagship, image };
+    return { ...flagship, image, indexable: true }; // curated flagship core is always indexable
   }
 
   const place = await resolvePlaceBySlug(countrySlug, citySlug);
   if (place) {
     const ref: CityRef = {
+      // Quality gate: thin long-tail places render but stay out of the index (see pageQuality).
+      indexable: isIndexablePlace({ population: place.population, featureCode: place.featureCode, id: place.id }),
       slug: citySlug, name: place.name, country: place.country, countryCode: place.countryCode,
       // Canonical country slug from the DB ("germany"): localized alias URLs
       // (/wetter/spanien/…) keep rendering, but canonical/hreflang normalize onto
@@ -56,6 +59,9 @@ export async function resolveCity(
     const name = citySlug.split("-").map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(" ");
     const cc = sp && typeof sp.cc === "string" ? sp.cc : undefined;
     return {
+      // Reached only via ?lat/lon (geolocation / shared link) with no DB match — never index
+      // these (unverified name, potential duplicate of a real place page).
+      indexable: false,
       slug: citySlug, name, country: countrySlug, countryCode: cc ?? "", countrySlug, lat, lon,
       image: await bestImage(citySlug, name, cc, undefined, lat, lon),
     };
@@ -208,6 +214,11 @@ export function buildCityMetadata(
 
   return {
     title: { absolute: title }, description,
+    // Quality gate: substantial places are indexed; thin long-tail places are crawlable but
+    // kept out of the index so they can't drag the domain down (Scaled Content Abuse).
+    robots: city.indexable === false
+      ? { index: false, follow: true, googleBot: { index: false, follow: true } }
+      : undefined,
     alternates: { canonical, languages },
     openGraph: {
       type: "website", title, description, url: canonical, siteName: brand,
