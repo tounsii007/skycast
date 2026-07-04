@@ -1,5 +1,5 @@
 import type { CityRef } from "./types";
-import { imgUrl } from "./city-images";
+import { imgUrl, CITY_IMAGES } from "./city-images";
 
 // Curated flagship cities used by the dashboard "Weather worldwide" grid and the
 // seeded SEO city pages. Postgres (5M places) powers search + the long tail; this
@@ -35,14 +35,111 @@ export const WORLD_GRID_SLUGS = [
 
 export const DEFAULT_CITY = CITIES[0]; // Berlin
 
+// ── Rotating "Weather worldwide" pool ──────────────────────────────────────────
+// A curated set of world capitals + major metropolises, EACH with a confirmed image
+// (imageKey → CITY_IMAGES). The dashboard shows a rotating window into this pool, so the
+// grid is never the same static eight; only the shown subset has its weather fetched, so it
+// stays performant. Compact tuples keep the list readable: [slug, name, cc, lat, lon, imageKey].
+type PoolTuple = [string, string, string, number, number, string];
+const POOL_RAW: PoolTuple[] = [
+  // Europe
+  ["berlin", "Berlin", "DE", 52.52, 13.405, "berlin"],
+  ["muenchen", "München", "DE", 48.137, 11.575, "muenchen"],
+  ["wien", "Wien", "AT", 48.2082, 16.3738, "wien"],
+  ["zuerich", "Zürich", "CH", 47.3769, 8.5417, "zuerich"],
+  ["london", "London", "GB", 51.5074, -0.1278, "london"],
+  ["edinburgh", "Edinburgh", "GB", 55.9533, -3.1883, "edinburgh"],
+  ["dublin", "Dublin", "IE", 53.3498, -6.2603, "dublin"],
+  ["paris", "Paris", "FR", 48.8566, 2.3522, "paris"],
+  ["nizza", "Nizza", "FR", 43.7102, 7.262, "nizza"],
+  ["madrid", "Madrid", "ES", 40.4168, -3.7038, "madrid"],
+  ["barcelona", "Barcelona", "ES", 41.3851, 2.1734, "barcelona"],
+  ["lissabon", "Lissabon", "PT", 38.7223, -9.1393, "lissabon"],
+  ["rom", "Rom", "IT", 41.9028, 12.4964, "rom"],
+  ["mailand", "Mailand", "IT", 45.4642, 9.19, "mailand"],
+  ["venedig", "Venedig", "IT", 45.4408, 12.3155, "venedig"],
+  ["athen", "Athen", "GR", 37.9838, 23.7275, "athen"],
+  ["amsterdam", "Amsterdam", "NL", 52.3676, 4.9041, "amsterdam"],
+  ["bruessel", "Brüssel", "BE", 50.8503, 4.3517, "bruessel"],
+  ["stockholm", "Stockholm", "SE", 59.3293, 18.0686, "stockholm"],
+  ["kopenhagen", "Kopenhagen", "DK", 55.6761, 12.5683, "kopenhagen"],
+  ["helsinki", "Helsinki", "FI", 60.1699, 24.9384, "helsinki"],
+  ["prag", "Prag", "CZ", 50.0755, 14.4378, "prag"],
+  ["warschau", "Warschau", "PL", 52.2297, 21.0122, "warschau"],
+  ["budapest", "Budapest", "HU", 47.4979, 19.0402, "budapest"],
+  ["kiew", "Kiew", "UA", 50.4501, 30.5234, "kiew"],
+  ["bukarest", "Bukarest", "RO", 44.4268, 26.1025, "bukarest"],
+  ["moskau", "Moskau", "RU", 55.7558, 37.6173, "moskau"],
+  ["istanbul", "Istanbul", "TR", 41.0082, 28.9784, "istanbul"],
+  // Africa & Middle East
+  ["dubai", "Dubai", "AE", 25.2048, 55.2708, "dubai"],
+  ["kairo", "Kairo", "EG", 30.0444, 31.2357, "kairo"],
+  ["nairobi", "Nairobi", "KE", -1.2921, 36.8219, "nairobi"],
+  ["lagos", "Lagos", "NG", 6.5244, 3.3792, "lagos"],
+  ["kapstadt", "Kapstadt", "ZA", -33.9249, 18.4241, "kapstadt"],
+  ["johannesburg", "Johannesburg", "ZA", -26.2041, 28.0473, "johannesburg"],
+  ["casablanca", "Casablanca", "MA", 33.5731, -7.5898, "casablanca"],
+  ["marrakesch", "Marrakesch", "MA", 31.6295, -7.9811, "marrakesch"],
+  // Asia
+  ["tokyo", "Tokyo", "JP", 35.6762, 139.6503, "tokyo"],
+  ["kyoto", "Kyoto", "JP", 35.0116, 135.7681, "kyoto"],
+  ["osaka", "Osaka", "JP", 34.6937, 135.5023, "osaka"],
+  ["singapur", "Singapur", "SG", 1.3521, 103.8198, "singapur"],
+  ["hongkong", "Hongkong", "HK", 22.3193, 114.1694, "hongkong"],
+  ["bangkok", "Bangkok", "TH", 13.7563, 100.5018, "bangkok"],
+  ["shanghai", "Shanghai", "CN", 31.2304, 121.4737, "shanghai"],
+  ["peking", "Peking", "CN", 39.9042, 116.4074, "peking"],
+  ["seoul", "Seoul", "KR", 37.5665, 126.978, "seoul"],
+  ["mumbai", "Mumbai", "IN", 19.076, 72.8777, "mumbai"],
+  ["delhi", "Delhi", "IN", 28.7041, 77.1025, "delhi"],
+  ["jakarta", "Jakarta", "ID", -6.2088, 106.8456, "jakarta"],
+  ["taipei", "Taipei", "TW", 25.033, 121.5654, "taipei"],
+  // Americas & Oceania
+  ["new-york", "New York", "US", 40.7128, -74.006, "california"],
+  ["chicago", "Chicago", "US", 41.8781, -87.6298, "chicago"],
+  ["toronto", "Toronto", "CA", 43.6532, -79.3832, "toronto"],
+  ["vancouver", "Vancouver", "CA", 49.2827, -123.1207, "vancouver"],
+  ["bogota", "Bogotá", "CO", 4.711, -74.0721, "bogota"],
+  ["rio-de-janeiro", "Rio de Janeiro", "BR", -22.9068, -43.1729, "sydney"],
+  ["sydney", "Sydney", "AU", -33.8688, 151.2093, "sydney"],
+  ["melbourne", "Melbourne", "AU", -37.8136, 144.9631, "melbourne"],
+  ["auckland", "Auckland", "NZ", -36.8485, 174.7633, "auckland"],
+];
+
+// ISO-3166 → canonical English country slug (matches the countries table; resolvePlaceBySlug
+// also falls back to the most-populous place for the slug, so a major city always resolves).
+const CC_SLUG: Record<string, string> = {
+  DE: "germany", AT: "austria", CH: "switzerland", GB: "united-kingdom", IE: "ireland",
+  FR: "france", ES: "spain", PT: "portugal", IT: "italy", GR: "greece", NL: "netherlands",
+  BE: "belgium", SE: "sweden", DK: "denmark", FI: "finland", CZ: "czechia", PL: "poland",
+  HU: "hungary", UA: "ukraine", RO: "romania", RU: "russia", TR: "turkey",
+  AE: "united-arab-emirates", EG: "egypt", KE: "kenya", NG: "nigeria", ZA: "south-africa",
+  MA: "morocco", JP: "japan", SG: "singapore", HK: "hong-kong", TH: "thailand", CN: "china",
+  KR: "south-korea", IN: "india", ID: "indonesia", TW: "taiwan", US: "united-states",
+  CA: "canada", CO: "colombia", BR: "brazil", AU: "australia", NZ: "new-zealand",
+};
+
+export const WORLD_POOL: CityRef[] = POOL_RAW
+  .filter(([, , , , , imgKey]) => CITY_IMAGES[imgKey]) // only cities whose curated image exists
+  .map(([slug, name, cc, lat, lon, imgKey]) => ({
+    slug, name, countryCode: cc, country: cc, countrySlug: CC_SLUG[cc] ?? "",
+    lat, lon, image: imgUrl(CITY_IMAGES[imgKey]),
+  }));
+
 export function findCity(slug: string): CityRef | undefined {
   return CITIES.find((c) => c.slug === slug);
 }
 export function findCityByCountry(countrySlug: string, slug: string): CityRef | undefined {
   return CITIES.find((c) => c.countrySlug === countrySlug && c.slug === slug);
 }
-export function worldGrid(): CityRef[] {
-  return WORLD_GRID_SLUGS.map((s) => CITIES.find((c) => c.slug === s)!).filter(Boolean);
+
+/** A rotating window of `count` cities from the curated world pool. The offset advances with a
+ *  slow time bucket (`bucket`, e.g. one step per revalidate window) so the grid keeps changing
+ *  without ever repeating a city within one view. Deterministic → SSR-cache-friendly. */
+export function worldGrid(count = 8, bucket = 0): CityRef[] {
+  const n = WORLD_POOL.length;
+  const start = ((bucket % n) + n) % n;
+  return Array.from({ length: Math.min(count, n) }, (_, i) => WORLD_POOL[(start + i) % n]);
 }
 
 // Localized country display names for the flagship set.
