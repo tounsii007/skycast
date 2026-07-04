@@ -13,6 +13,7 @@ import { LocalClock } from "@/components/ui/LocalClock";
 import { moonInfo, nextFullMoon, nextNewMoon, sunArcProgress, offsetTime, moonTimes } from "@/lib/astro";
 import { ArrowUp, ArrowDown } from "lucide-react";
 import { fmtTimeShort } from "@/lib/weather";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export const revalidate = 3600;
 
@@ -111,6 +112,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             ))}
           </div>
         </Card>
+
+        {/* Ad — between sections, full-width in the grid. */}
+        <AdBanner className="hidden md:block lg:col-span-2" context={{ pageType: "generic", position: "sunmoon-mid" }} />
+        <AdMobileBanner context={{ pageType: "generic", position: "sunmoon-mid" }} />
 
         {/* 7-day moon phases */}
         <Card className="card-pad lg:col-span-2" hover={false}>

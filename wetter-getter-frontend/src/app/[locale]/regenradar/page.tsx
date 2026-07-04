@@ -6,6 +6,7 @@ import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { LeafletMap } from "@/components/map/LeafletMap";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -31,6 +32,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-6 rounded" style={{ background: "linear-gradient(90deg,#22c55e,#38bdf8,#facc15,#f97316,#ef4444)" }} /> {dict.radarPage.scale}</span>
         <span className="ml-auto">{dict.radarPage.source}</span>
       </div>
+      {/* Ad — strictly BELOW the map + legend (never over the map/controls). */}
+      <AdBanner className="mt-4 hidden md:block" context={{ pageType: "maps", position: "below-map" }} />
+      <AdMobileBanner className="mt-4" context={{ pageType: "maps", position: "below-map" }} />
     </div>
   );
 }

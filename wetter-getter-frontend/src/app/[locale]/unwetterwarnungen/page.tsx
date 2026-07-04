@@ -7,6 +7,7 @@ import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export const revalidate = 900;
 
@@ -114,6 +115,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </div>
         );
       })()}
+
+      {/* Ad — only at the very end, after the safety tips (never beside a warning card). */}
+      <AdBanner className="mt-4 hidden md:block" context={{ pageType: "severe", position: "before-footer" }} />
+      <AdMobileBanner className="mt-4" context={{ pageType: "severe", position: "before-footer" }} />
     </div>
   );
 }
