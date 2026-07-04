@@ -72,6 +72,49 @@ export interface NowcastPoint {
   precipitationProbability: number;
 }
 
+// ── Detailed hourly & minute view ──────────────────────────────────────────────────────
+// Dedicated, fully-typed objects for the "Stündlich & Minuten" view. Unlike the shared
+// HourForecast (24 h, lean), these carry EVERY hourly field Open-Meteo returns so the view
+// can present the complete picture.
+export interface DetailedHour {
+  /** ISO local timestamp (wall-clock, aligned to the location's timezone). */
+  time: string;
+  temperature: number;
+  apparentTemperature: number;
+  weatherCode: number;
+  isDay: boolean;
+  /** Precipitation amount in mm. */
+  precipitation: number;
+  precipitationProbability: number;
+  windSpeed: number;
+  windGusts: number;
+  windDirection: number;
+  pressure: number;
+  humidity: number;
+  dewPoint: number;
+  cloudCover: number;
+  /** Visibility in METERS (converted to km at display time). */
+  visibility: number;
+  uvIndex: number;
+  /** Freezing-level height in m (snow line ≈ this − 300 m). */
+  freezingLevel: number;
+}
+
+export interface DetailedMinute {
+  time: string;
+  /** Precipitation in this 15-min bucket, mm. */
+  precipitation: number;
+  precipitationProbability: number;
+}
+
+export interface HourlyMinutelyResponse {
+  timezone: string;
+  /** Next ~48 h, hour by hour, starting at the current hour. */
+  hours: DetailedHour[];
+  /** Next ~2 h at 15-min resolution (radar nowcast); empty where unavailable. */
+  minutes: DetailedMinute[];
+}
+
 export interface ModelComparison {
   openMeteoTemp: number | null;
   metNoTemp: number | null;

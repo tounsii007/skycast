@@ -1,5 +1,5 @@
 import "server-only";
-import type { AirQuality, ForecastResponse, WeatherAlert } from "./types";
+import type { AirQuality, ForecastResponse, WeatherAlert, DetailedHour, DetailedMinute, HourlyMinutelyResponse } from "./types";
 import { mockAir, mockForecast } from "./mock";
 import { codeToKind, reconcileCurrentCode } from "./weather";
 import { getDict } from "@/i18n/dictionaries";
@@ -175,6 +175,84 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
     },
     sources: ["Open-Meteo"],
   };
+}
+
+// ── Detailed hourly + minute forecast (dedicated "Stündlich & Minuten" view) ─────────────
+// Fetches EVERY hourly field Open-Meteo returns (next 48 h) plus the 15-minute nowcast,
+// fully typed. Backend wins when present, else Open-Meteo, else an empty (never-crash) shape.
+export async function getHourlyMinutely(lat: number, lon: number): Promise<HourlyMinutelyResponse> {
+  if (BACKEND_URL) {
+    try {
+      const b = await fetchJson(`${BACKEND_URL}/hourly-detail?lat=${lat}&lon=${lon}`, 1800);
+      if (b && Array.isArray(b.hours)) return b as HourlyMinutelyResponse;
+    } catch { /* fall through */ }
+  }
+  try {
+    return await openMeteoHourlyMinutely(lat, lon);
+  } catch {
+    return { timezone: "auto", hours: [], minutes: [] };
+  }
+}
+
+async function openMeteoHourlyMinutely(lat: number, lon: number): Promise<HourlyMinutelyResponse> {
+  const params = new URLSearchParams({
+    latitude: String(lat),
+    longitude: String(lon),
+    timezone: "auto",
+    current: "temperature_2m", // just to anchor "now" (cur.time) for the start index
+    hourly: [
+      "temperature_2m", "apparent_temperature", "weather_code", "is_day",
+      "precipitation", "precipitation_probability",
+      "wind_speed_10m", "wind_gusts_10m", "wind_direction_10m", "surface_pressure",
+      "relative_humidity_2m", "dew_point_2m", "cloud_cover", "visibility",
+      "uv_index", "freezing_level_height",
+    ].join(","),
+    minutely_15: ["precipitation", "precipitation_probability"].join(","),
+    forecast_days: "3",
+  });
+  const d = await fetchJson(`${OM_FORECAST}?${params}`, 1800);
+  const h = d.hourly ?? {};
+  const times: string[] = h.time ?? [];
+  const nowHour = ((d.current?.time as string) ?? "").slice(0, 13); // "YYYY-MM-DDTHH"
+  let hIdx = times.findIndex((t) => t.slice(0, 13) === nowHour);
+  if (hIdx < 0) hIdx = 0;
+
+  const hours: DetailedHour[] = times.slice(hIdx, hIdx + 48).map((t: string, i: number) => {
+    const idx = hIdx + i;
+    return {
+      time: t,
+      temperature: h.temperature_2m?.[idx] ?? 0,
+      apparentTemperature: h.apparent_temperature?.[idx] ?? 0,
+      weatherCode: h.weather_code?.[idx] ?? 0,
+      isDay: (h.is_day?.[idx] ?? 1) === 1,
+      precipitation: h.precipitation?.[idx] ?? 0,
+      precipitationProbability: h.precipitation_probability?.[idx] ?? 0,
+      windSpeed: h.wind_speed_10m?.[idx] ?? 0,
+      windGusts: h.wind_gusts_10m?.[idx] ?? 0,
+      windDirection: h.wind_direction_10m?.[idx] ?? 0,
+      pressure: h.surface_pressure?.[idx] ?? 0,
+      humidity: h.relative_humidity_2m?.[idx] ?? 0,
+      dewPoint: h.dew_point_2m?.[idx] ?? 0,
+      cloudCover: h.cloud_cover?.[idx] ?? 0,
+      visibility: h.visibility?.[idx] ?? 0,
+      uvIndex: h.uv_index?.[idx] ?? 0,
+      freezingLevel: h.freezing_level_height?.[idx] ?? 0,
+    };
+  });
+
+  const m15 = d.minutely_15 ?? {};
+  const mTimes: string[] = m15.time ?? [];
+  let mStart = mTimes.findIndex((t) => t >= ((d.current?.time as string) ?? "").slice(0, 16));
+  if (mStart < 0) mStart = 0;
+  const minutes: DetailedMinute[] = mTimes.length
+    ? mTimes.slice(mStart, mStart + 8).map((t: string, i: number) => ({
+        time: t,
+        precipitation: m15.precipitation?.[mStart + i] ?? 0,
+        precipitationProbability: m15.precipitation_probability?.[mStart + i] ?? 0,
+      }))
+    : [];
+
+  return { timezone: d.timezone ?? "auto", hours, minutes };
 }
 
 // ── Air quality ───────────────────────────────────────────────────────────────
