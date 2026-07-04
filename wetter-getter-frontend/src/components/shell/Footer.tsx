@@ -6,6 +6,7 @@ import { CITIES } from "@/lib/cities";
 import { cityPath, countryPath, countryDisplayName } from "@/lib/seo";
 import { APP_VERSION } from "@/lib/version";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
+import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 
 // Countries with a hub page that get a permanent footer link (canonical DB slugs).
 const FOOTER_COUNTRIES: { code: string; slug: string }[] = [
@@ -51,6 +52,10 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
 
   return (
     <footer className="border-t border-white/[0.06] px-4 pb-24 pt-8 sm:px-6 lg:pb-8">
+      {/* Recurring channel — first-party newsletter capture (consent-gated). */}
+      <div className="mx-auto mb-8 max-w-[1400px]">
+        <NewsletterSignup locale={locale} />
+      </div>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 sm:grid-cols-3">
         {cols.map((col) => (
           <nav key={col.title} aria-label={col.title}>

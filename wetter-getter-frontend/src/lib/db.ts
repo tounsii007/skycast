@@ -1,4 +1,5 @@
 import "server-only";
+import { randomUUID } from "node:crypto";
 import { Pool } from "pg";
 import type { GeoPlace } from "./types";
 import { codeForCountrySlug } from "./countries";
@@ -709,6 +710,55 @@ export async function placesForIdRange(lo: number, hi: number): Promise<SitemapP
       slug: r.slug, countrySlug: r.country_slug, population: Number(r.population),
     }));
   } catch { return []; }
+}
+
+// ── Newsletter subscribers ─────────────────────────────────────────────────────────────
+// A recurring, first-party distribution channel (the analysis' "wiederkehrender Kanal").
+// Capture is CONSENT-gated + double-opt-in structured: a signup stores a `pending` row with
+// a confirm token; a click on the confirm link flips it to `confirmed`. Actually SENDING the
+// confirmation + the newsletter needs an email provider (ESP) wired later — this is the
+// storage + double-opt-in scaffold, so no email is used before confirmation.
+let newsletterReady = false;
+async function ensureNewsletter(p: Pool): Promise<void> {
+  if (newsletterReady) return;
+  await p.query(`CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+    email text PRIMARY KEY, locale text, status text NOT NULL DEFAULT 'pending',
+    token text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), confirmed_at timestamptz)`);
+  newsletterReady = true;
+}
+
+/** Store a pending subscriber (idempotent). Returns the confirm token, or null on bad input. */
+export async function addNewsletterSubscriber(email: string, locale: string): Promise<string | null> {
+  const p = getPool();
+  if (!p) return null;
+  const clean = email.trim().toLowerCase();
+  if (clean.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)) return null;
+  try {
+    await ensureNewsletter(p);
+    const token = randomUUID();
+    await p.query(
+      `INSERT INTO newsletter_subscribers (email, locale, status, token) VALUES ($1, $2, 'pending', $3)
+       ON CONFLICT (email) DO UPDATE SET locale = EXCLUDED.locale
+         WHERE newsletter_subscribers.status <> 'confirmed'`,
+      [clean, (locale || "de").slice(0, 8), token]
+    );
+    return token;
+  } catch { return null; }
+}
+
+/** Flip a subscriber to confirmed via their token (double opt-in). */
+export async function confirmNewsletterSubscriber(token: string): Promise<boolean> {
+  const p = getPool();
+  if (!p || !token) return false;
+  try {
+    await ensureNewsletter(p);
+    const { rowCount } = await p.query(
+      `UPDATE newsletter_subscribers SET status = 'confirmed', confirmed_at = now()
+        WHERE token = $1 AND status <> 'confirmed'`,
+      [token]
+    );
+    return (rowCount ?? 0) > 0;
+  } catch { return false; }
 }
 
 // ---------------------------------------------------------------------------
