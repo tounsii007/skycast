@@ -2,8 +2,9 @@ import "server-only";
 import type { WeatherAlert } from "@/lib/types";
 import {
   inBBox, type BBox, type AlertResolver,
-  type BrightSkyResponse, type NwsResponse, type MeteoAlarmResponse,
+  type BrightSkyResponse, type NwsResponse, type MeteoAlarmResponse, type JmaWarningResponse,
 } from "./types";
+import { nearestJmaOffice } from "./jma-areas";
 
 // Official-warning resolvers, one per national authority. Each does a cheap bounding-box
 // pre-check, then a single cached fetch. `null` = out of coverage / upstream down (cascade
@@ -40,12 +41,12 @@ function capSeverity(s?: string): WeatherAlert["severity"] {
 // Event phrase → icon. Matches German AND English keywords, so it works across authorities.
 export function alertIcon(event: string): string {
   const e = event.toLowerCase();
-  if (/gewitter|thunder|lightning/.test(e)) return "zap";
-  if (/regen|rain|hochwasser|flood|flut/.test(e)) return "cloud-rain";
-  if (/schnee|snow|glätte|glatteis|frost|ice|winter/.test(e)) return "thermometer";
-  if (/wind|sturm|storm|böen|gust|orkan|hurricane|tornado/.test(e)) return "wind";
-  if (/hitze|heat|uv/.test(e)) return "sun";
-  if (/nebel|fog/.test(e)) return "eye";
+  if (/gewitter|thunder|lightning|雷/.test(e)) return "zap";
+  if (/regen|rain|hochwasser|flood|flut|雨|洪水|浸水/.test(e)) return "cloud-rain";
+  if (/schnee|snow|glätte|glatteis|frost|ice|winter|雪|着雪|なだれ/.test(e)) return "thermometer";
+  if (/wind|sturm|storm|böen|gust|orkan|hurricane|tornado|風|波|高潮/.test(e)) return "wind";
+  if (/hitze|heat|uv|高温|熱中症/.test(e)) return "sun";
+  if (/nebel|fog|霧/.test(e)) return "eye";
   return "triangle-alert";
 }
 
@@ -94,6 +95,37 @@ export const nwsAlerts: AlertResolver = async (lat, lon) => {
       expires: p.expires ?? p.ends,
     };
   });
+};
+
+// ── JMA (Japan) ─────────────────────────────────────────────────────────────────────────
+// Warnings are per prefectural office; we map the point to the nearest office (jma-areas)
+// and read its warning JSON. Active = any area warning whose status isn't "解除" (cancelled).
+// The official `headlineText` (Japanese) is used as the alert text — safe and human-readable.
+const JP_BBOX: BBox = { latMin: 24.0, latMax: 46.0, lonMin: 122.0, lonMax: 154.0 };
+
+export const jmaAlerts: AlertResolver = async (lat, lon) => {
+  if (!inBBox(lat, lon, JP_BBOX)) return null;
+  const code = nearestJmaOffice(lat, lon);
+  const d = await getJson<JmaWarningResponse>(
+    `https://www.jma.go.jp/bosai/warning/data/warning/${code}.json`, 600,
+  );
+  if (!d) return null;
+  const active = (d.areaTypes ?? []).some((t) =>
+    (t.areas ?? []).some((a) =>
+      (a.warnings ?? []).some((w) => w.code && w.code !== "00" && w.status !== "解除")));
+  if (!active) return []; // covered, nothing active
+  const head = (d.headlineText ?? "").trim();
+  const severity: WeatherAlert["severity"] =
+    head.includes("特別警報") ? "extreme" : head.includes("警報") ? "warning" : "watch";
+  return [{
+    id: `jma-${code}`,
+    severity,
+    icon: alertIcon(head),
+    title: head || "気象警報・注意報",
+    detail: head,
+    source: "JMA",
+    onset: d.reportDatetime,
+  }];
 };
 
 // ── MeteoAlarm (Europe, EUMETNET) — env-gated ───────────────────────────────────────────
