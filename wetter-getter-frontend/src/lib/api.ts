@@ -4,6 +4,7 @@ import { mockAir, mockForecast } from "./mock";
 import { codeToKind } from "./weather";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
+import { resolveOfficialAlerts, toAlertLocale } from "./alerts";
 
 // Data layer. Priority:
 //   1. weathervio Spring Boot backend  (BACKEND_URL, same DTO contract) — used in prod/docker
@@ -365,57 +366,9 @@ export async function getWaterTemp(lat: number, lon: number): Promise<number | n
 }
 
 // ── Alerts ────────────────────────────────────────────────────────────────────
-// Inside DWD coverage (Germany) we serve OFFICIAL warnings via the free Bright Sky
-// API (CAP feed, no key). Elsewhere — or if Bright Sky is unreachable — we fall back
-// to advisories derived from the forecast. Backend, when present, wins.
-
-const BRIGHTSKY_ALERTS = "https://api.brightsky.dev/alerts";
-// DWD warncells only exist for Germany (incl. coastal areas).
-const DE_BBOX = { latMin: 47.0, latMax: 55.3, lonMin: 5.5, lonMax: 15.6 };
-
-type AlertLocale = "de" | "en" | "fr";
-// Any app locale → the nearest alert-text locale (DWD/BrightSky ship de/en; fr is local).
-export function toAlertLocale(l: string): AlertLocale {
-  return l === "de" || l === "en" || l === "fr" ? l : "en";
-}
-
-function dwdSeverity(s: string): WeatherAlert["severity"] {
-  if (s === "extreme") return "extreme";
-  if (s === "severe") return "warning";
-  if (s === "moderate") return "watch";
-  return "advisory";
-}
-
-function dwdIcon(event: string): string {
-  const e = event.toLowerCase();
-  if (/gewitter|thunder/.test(e)) return "zap";
-  if (/regen|rain|hochwasser|flood/.test(e)) return "cloud-rain";
-  if (/schnee|snow|glätte|glatteis|frost|ice/.test(e)) return "thermometer";
-  if (/wind|sturm|storm|böen|gust|orkan/.test(e)) return "wind";
-  if (/hitze|heat|uv/.test(e)) return "sun";
-  if (/nebel|fog/.test(e)) return "eye";
-  return "triangle-alert";
-}
-
-async function brightSkyAlerts(lat: number, lon: number, locale: AlertLocale): Promise<WeatherAlert[] | null> {
-  if (lat < DE_BBOX.latMin || lat > DE_BBOX.latMax || lon < DE_BBOX.lonMin || lon > DE_BBOX.lonMax) return null;
-  try {
-    const d = await fetchJson(`${BRIGHTSKY_ALERTS}?lat=${lat}&lon=${lon}`, 600);
-    const de = locale === "de";
-    return (d.alerts ?? []).map((a: any): WeatherAlert => ({
-      id: String(a.alert_id ?? a.id),
-      severity: dwdSeverity(a.severity ?? "minor"),
-      icon: dwdIcon(a.event_en ?? a.event_de ?? ""),
-      title: (de ? a.headline_de : a.headline_en) ?? a.headline_de ?? "Wetterwarnung",
-      detail: (de ? a.description_de : a.description_en) ?? a.description_de ?? "",
-      source: "DWD",
-      onset: a.onset,
-      expires: a.expires,
-    }));
-  } catch {
-    return null; // outside coverage or upstream down → derived advisories below
-  }
-}
+// Official warnings come from the national authorities via the resolver cascade in
+// lib/alerts (DWD → NWS → MeteoAlarm; JMA next). Where no authority covers the point (or
+// upstream is down) we fall back to advisories derived from the forecast. Backend wins.
 
 export async function getAlerts(
   lat: number, lon: number, forecast?: ForecastResponse, rawLocale: string = "de"
@@ -428,7 +381,7 @@ export async function getAlerts(
     } catch { /* fall through */ }
   }
   let official: WeatherAlert[] | null = null;
-  try { official = await brightSkyAlerts(lat, lon, locale); } catch { /* derive below */ }
+  try { official = await resolveOfficialAlerts(lat, lon, locale); } catch { /* derive below */ }
   if (official) return official; // authoritative — an empty list means "no warnings"
 
   const f = forecast ?? (await getForecast(lat, lon));
