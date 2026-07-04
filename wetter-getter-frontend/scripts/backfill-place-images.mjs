@@ -1,19 +1,22 @@
-// Backfill the hero-image cache (place_images) for ALL Tunisian places, so the app serves
+// Backfill the hero-image cache (place_images) for ALL places of a COUNTRY, so the app serves
 // their photo instantly instead of resolving it live on first visit. Resolves each place's
 // own Wikipedia/Wikidata photo (coordinate-gated + geosearch, PARALLEL like the app) and
 // writes the result under the EXACT key the app reads: `${name}@${lat.toFixed(2)},${lon…}`.
+// A `cc` column records the country so cases-per-country are exactly countable.
 //
 // Resumable & iterative: skips places already in place_images; writes a found URL or a
 // DEFINITIVE null ("no photo"); on a TRANSIENT failure (429/timeout) it writes nothing so a
-// later run retries. Gentle on Wikimedia (paced + backoff).
+// later run retries. Gentle on Wikimedia (global ~3 req/s rate limiter + backoff).
 //
-//   node scripts/backfill-tn-images.mjs [BATCH] [POP_FLOOR]
+//   node scripts/backfill-tn-images.mjs [CC] [BATCH] [POP_FLOOR]
+//     CC         = ISO country code (default TN)
 //     BATCH      = how many NEW places to resolve this run (default 150)
 //     POP_FLOOR  = only places with population >= this (default 0 = all)
 import pg from "pg";
 
-const BATCH = parseInt(process.argv[2] || "150", 10);
-const POP_FLOOR = parseInt(process.argv[3] || "0", 10);
+const CC = (process.argv[2] || "TN").toUpperCase();
+const BATCH = parseInt(process.argv[3] || "150", 10);
+const POP_FLOOR = parseInt(process.argv[4] || "0", 10);
 
 const QID_LANGS = ["de", "en", "fr", "ar", "es", "it"];
 const IMG_LANGS = ["de", "en", "fr", "ar", "es", "it", "pt", "nl"];
@@ -111,11 +114,13 @@ async function resolveImage(name, lat, lon) {
 // ── main ──────────────────────────────────────────────────────────────────────────────
 const p = new pg.Pool({ host: "localhost", port: 5432, database: "skycast", user: "skycast", password: "skycast" });
 await p.query(`CREATE TABLE IF NOT EXISTS place_images (key text PRIMARY KEY, url text, resolved_at timestamptz NOT NULL DEFAULT now())`);
+await p.query(`ALTER TABLE place_images ADD COLUMN IF NOT EXISTS cc text`);
 const done = new Set((await p.query(`SELECT key FROM place_images`)).rows.map((r) => r.key));
 const { rows } = await p.query(
   `SELECT name, latitude AS lat, longitude AS lon FROM places
-    WHERE country_code='TN' AND id>0 AND name IS NOT NULL AND population >= $1
-    ORDER BY population DESC NULLS LAST`, [POP_FLOOR]);
+    WHERE country_code=$1 AND id>0 AND name IS NOT NULL AND population >= $2
+    ORDER BY population DESC NULLS LAST`, [CC, POP_FLOOR]);
+console.log(`Backfill ${CC}: ${rows.length} Orte (pop>=${POP_FLOOR}), Cache hat schon ${done.size} Keys. Batch ${BATCH}.`);
 
 let resolved = 0, foto = 0, kein = 0, skip = 0, seen = 0;
 for (const r of rows) {
@@ -126,10 +131,10 @@ for (const r of rows) {
   done.add(key); seen++;
   const { url, transient } = await resolveImage(r.name, lat, lon);
   if (url === null && transient) { skip++; continue; } // transient → retry on a later run
-  await p.query(`INSERT INTO place_images(key,url,resolved_at) VALUES($1,$2,now()) ON CONFLICT(key) DO UPDATE SET url=EXCLUDED.url, resolved_at=now()`, [key, url]);
+  await p.query(`INSERT INTO place_images(key,url,cc,resolved_at) VALUES($1,$2,$3,now()) ON CONFLICT(key) DO UPDATE SET url=EXCLUDED.url, cc=EXCLUDED.cc, resolved_at=now()`, [key, url, CC]);
   resolved++; if (url) { foto++; } else { kein++; }
   if ((resolved + skip) % 10 === 0) process.stdout.write(`\r… ${resolved} geschrieben (${foto} Foto, ${kein} kein), ${skip} transient-skip`);
 }
-const remaining = (await p.query(`SELECT count(*) c FROM places WHERE country_code='TN' AND id>0 AND name IS NOT NULL AND population >= $1`, [POP_FLOOR])).rows[0].c - done.size;
-console.log(`\nITERATION FERTIG: ${resolved} neu verarbeitet — ${foto} mit Foto, ${kein} definitiv kein Foto, ${skip} transient uebersprungen. Cache jetzt ${done.size} Keys. Grob noch offen: ~${remaining < 0 ? 0 : remaining}`);
+const handled = (await p.query(`SELECT count(*) c FROM place_images WHERE cc=$1`, [CC])).rows[0].c;
+console.log(`\nITERATION FERTIG (${CC}): ${resolved} neu verarbeitet — ${foto} mit Foto, ${kein} definitiv kein Foto, ${skip} transient uebersprungen. ${CC} insgesamt behandelt: ${handled}.`);
 await p.end();
