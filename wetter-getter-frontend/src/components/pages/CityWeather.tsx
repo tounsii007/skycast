@@ -20,6 +20,7 @@ import { LocalClock } from "@/components/ui/LocalClock";
 import { SunPathCard, SevereCard, AqiCard, MoonCard, PrecipCard, UvCard } from "@/components/dashboard/cards";
 import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
 import { SECTIONS } from "@/components/shell/nav";
+import { AdBanner, AdSidebar, AdMobileBanner, AdInArticle } from "@/components/ads";
 
 // H1 phrasing per the brief: "Wetter Berlin heute" / "Weather in Berlin today".
 export function cityH1(city: string, locale: Locale): string {
@@ -141,10 +142,18 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
           <NowcastCard minutely={forecast.minutely} dict={dict} />
           <DaypartStrip hours={forecast.hourly} locale={locale} />
           <Card className="card-pad"><CardTitle className="mb-3">{dict.cards.hourly}</CardTitle><HourlyStrip hours={forecast.hourly} dict={dict} locale={locale} count={24} timezone={forecast.timezone} /></Card>
+
+          {/* Ad — native in-article after the hourly forecast (desktop/tablet only). */}
+          <AdInArticle className="hidden md:block" context={{ pageType: "city-weather", position: "after-hourly" }} />
+
           <Card className="card-pad">
             <CardTitle className="mb-1" right={<Link href={`/${locale}/${SECTIONS.forecast14}/${city.countrySlug}/${city.slug}`} className="flex items-center gap-1 text-sm text-cyan hover:underline">{dict.common.showMore}<ChevronRight className="h-4 w-4" /></Link>}>{dict.cards.forecast14Title}</CardTitle>
             <DailyList days={forecast.daily} dict={dict} locale={locale} detailed />
           </Card>
+
+          {/* Ad — after the 15-day forecast. Banner on desktop/tablet, the single mobile ad here. */}
+          <AdBanner className="hidden md:block" context={{ pageType: "city-weather", position: "after-15day" }} />
+          <AdMobileBanner context={{ pageType: "city-weather", position: "after-15day" }} />
 
           {/* Data-driven forecast narrative (unique, indexable text per place). */}
           <Card className="card-pad" hover={false}>
@@ -193,6 +202,9 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
               </div>
             </Card>
           )}
+
+          {/* Ad — native in-article before the FAQ (desktop/tablet only). */}
+          <AdInArticle className="hidden md:block" context={{ pageType: "city-weather", position: "before-faq" }} />
 
           {/* FAQ */}
           <Card className="card-pad">
@@ -251,8 +263,13 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
           <SunPathCard forecast={forecast} dict={dict} />
           <SevereCard alerts={alerts} dict={dict} locale={locale} city={city} />
           <AqiCard air={air} cityName={`${city.name}, ${city.countryCode}`} dict={dict} locale={locale} city={city} />
+          {/* Ad — desktop sidebar rail only. */}
+          <AdSidebar context={{ pageType: "city-weather", position: "rail" }} />
         </aside>
       </div>
+
+      {/* Ad — final banner before the footer (desktop/tablet). */}
+      <AdBanner className="hidden md:block" context={{ pageType: "city-weather", position: "before-footer" }} />
 
       {/* JSON-LD */}
       <JsonLd
