@@ -18,6 +18,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/components/shell/Footer";
 import { WebVitals } from "@/components/shell/WebVitals";
 import { Tooltips } from "@/components/ui/Tooltips";
+import { AdSenseScript } from "@/components/ads/AdSenseScript";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -125,6 +126,9 @@ export default async function LocaleLayout({
         <WebVitals />
         {/* App-wide styled tooltips for any [data-tooltip] element (replaces native title). */}
         <Tooltips />
+        {/* Google AdSense loader — renders only in production when ads are enabled + a client
+            id is set. Ad units are placed per view; this just loads the library once. */}
+        <AdSenseScript />
       </body>
     </html>
   );
