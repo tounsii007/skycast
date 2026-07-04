@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { after } from "next/server";
 import { findCityByCountry, findCity } from "./cities";
 import { CITY_IMAGES, imgUrl, imageForPlace } from "./city-images";
 import { wikiCityImage, wikiCityImageResult, commonsImage } from "./wiki";
@@ -112,17 +113,28 @@ async function cachedWikiImage(name: string, lat?: number, lon?: number): Promis
   const hit = await getPlaceImage(key);
   if (hit !== undefined) return hit.url; // persistent cache: instant (photo or "no photo")
 
-  // Cache miss → resolve, persisting the outcome even if we time out on THIS request. Persist
-  // a null ONLY when the lookup was DEFINITIVE ("no photo exists") — never a transient 429 /
-  // timeout, which would otherwise mark a genuinely-photographed town photo-less for the whole
-  // negative-TTL. A found URL is always persisted (permanent).
+  // Cache miss → resolve. Persist a null ONLY when the lookup was DEFINITIVE ("no photo
+  // exists") — never a transient 429 / timeout, which would otherwise mark a genuinely-
+  // photographed town photo-less for the whole negative-TTL. A found URL is always persisted.
   const inflight = wikiCityImageResult(name, lat, lon)
-    .then(({ url, transient }) => { if (url !== null || !transient) void putPlaceImage(key, url); return url; })
-    .catch(() => null);
+    .then(({ url, transient }) => ({ url, persist: url !== null || !transient }))
+    .catch(() => ({ url: null as string | null, persist: false }));
+  const persist = (r: { url: string | null; persist: boolean }) => (r.persist ? putPlaceImage(key, r.url) : Promise.resolve());
+
   const TIMEOUT = Symbol("timeout");
   const budget = new Promise<typeof TIMEOUT>((r) => setTimeout(() => r(TIMEOUT), IMG_BUDGET_MS));
   const raced = await Promise.race([inflight, budget]);
-  return raced === TIMEOUT ? null : raced; // over budget → gradient now; inflight fills the cache
+  if (raced !== TIMEOUT) {
+    await persist(raced); // resolved in time → persist inline (a ~ms DB write); permanent cache
+    return raced.url;
+  }
+  // Over budget → render the gradient NOW; finish the lookup and persist AFTER the response is
+  // sent. `after()` (unlike a floating promise) is GUARANTEED to run in the prod runtime, so the
+  // photo reliably lands in the cache for the next visitor. Falls back to a floating promise if
+  // called outside a request scope (e.g. static generation).
+  try { after(async () => { await persist(await inflight); }); }
+  catch { void inflight.then(persist); }
+  return null;
 }
 
 // Hero image policy: ONLY a photo of the place itself, or of its parent city.
