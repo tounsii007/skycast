@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { findCityByCountry, findCity } from "./cities";
 import { CITY_IMAGES, imgUrl, imageForPlace } from "./city-images";
-import { wikiCityImage, commonsImage } from "./wiki";
+import { wikiCityImage, wikiCityImageResult, commonsImage } from "./wiki";
 import { curatedImage, countryPoolImage, SKIP_LIVE_WIKI } from "./curated-images";
 import { WIKI_CACHE } from "./wiki-cache";
 import { resolvePlaceBySlug, parentCityName, primaryCountryForSlug, getPlaceImage, putPlaceImage } from "./db";
@@ -112,9 +112,12 @@ async function cachedWikiImage(name: string, lat?: number, lon?: number): Promis
   const hit = await getPlaceImage(key);
   if (hit !== undefined) return hit.url; // persistent cache: instant (photo or "no photo")
 
-  // Cache miss → resolve, persisting the outcome even if we time out on THIS request.
-  const inflight = wikiCityImage(name, lat, lon)
-    .then((url) => { void putPlaceImage(key, url); return url; })
+  // Cache miss → resolve, persisting the outcome even if we time out on THIS request. Persist
+  // a null ONLY when the lookup was DEFINITIVE ("no photo exists") — never a transient 429 /
+  // timeout, which would otherwise mark a genuinely-photographed town photo-less for the whole
+  // negative-TTL. A found URL is always persisted (permanent).
+  const inflight = wikiCityImageResult(name, lat, lon)
+    .then(({ url, transient }) => { if (url !== null || !transient) void putPlaceImage(key, url); return url; })
     .catch(() => null);
   const TIMEOUT = Symbol("timeout");
   const budget = new Promise<typeof TIMEOUT>((r) => setTimeout(() => r(TIMEOUT), IMG_BUDGET_MS));

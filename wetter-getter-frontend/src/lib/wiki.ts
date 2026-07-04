@@ -124,10 +124,20 @@ const cache = new Map<string, string | null>();
  *  behaves as before (best-effort, name only). Prefers Wikidata's curated P18 image, then
  *  falls back to the Wikipedia article's lead photo (filtered to exclude logos/arms/maps). */
 export async function wikiCityImage(name: string, lat?: number, lon?: number): Promise<string | null> {
-  if (!name) return null;
+  return (await wikiCityImageResult(name, lat, lon)).url;
+}
+
+/** Like wikiCityImage but also reports whether a null result is DEFINITIVE ("checked
+ *  everything, no photo exists") or TRANSIENT (a 429 / timeout / network error aborted the
+ *  lookup). A persistent cache (seo-city.ts) must only store a DEFINITIVE null as "no photo"
+ *  — persisting a transient failure would hide a real photo for the whole negative-TTL. */
+export async function wikiCityImageResult(
+  name: string, lat?: number, lon?: number
+): Promise<{ url: string | null; transient: boolean }> {
+  if (!name) return { url: null, transient: false };
   const verify = typeof lat === "number" && typeof lon === "number";
   const ck = verify ? `${name}@${lat!.toFixed(2)},${lon!.toFixed(2)}` : name;
-  if (cache.has(ck)) return cache.get(ck)!;
+  if (cache.has(ck)) return { url: cache.get(ck)!, transient: false };
   const near = (a: number | null, b: number | null) =>
     !verify || (a != null && b != null && haversineKm(lat!, lon!, a, b) <= MAX_MATCH_KM);
   // Track whether ANY upstream call failed transiently (429 / timeout / network). If so we
@@ -182,7 +192,7 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
     };
     for (const qid of qids) {
       const url = await tryQid(qid);
-      if (url) { cache.set(ck, url); return url; }
+      if (url) { cache.set(ck, url); return { url, transient: false }; }
     }
     // 3) The strict name-based pass found no photo and we know WHERE the place is →
     //    GEOSEARCH: the nearest article whose title loosely matches the name ("Rafrāf" →
@@ -201,12 +211,12 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
         if (!q || geoTried.has(q)) continue;
         geoTried.add(q);
         const url = await tryQid(q, true);
-        if (url) { cache.set(ck, url); return url; }
+        if (url) { cache.set(ck, url); return { url, transient: false }; }
       }
     }
   } catch { transient = true; }
   // Cache "no image" ONLY when every lookup actually completed. A transient failure returns
   // null for this render but leaves the cache empty so the next request retries.
   if (!transient) cache.set(ck, null);
-  return null;
+  return { url: null, transient };
 }
