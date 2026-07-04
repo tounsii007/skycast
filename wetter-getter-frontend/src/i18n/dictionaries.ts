@@ -16,6 +16,7 @@ export interface Dict {
   nav: {
     overview: string;
     forecast14: string;
+    hourly: string;
     maps: string;
     radar: string;
     air: string;
@@ -187,6 +188,7 @@ const de: Dict = {
   nav: {
     overview: "Übersicht",
     forecast14: "16-Tage Prognose",
+    hourly: "Stündlich",
     maps: "Wetterkarten",
     radar: "Regenradar",
     air: "Luftqualität",
@@ -596,6 +598,7 @@ const en: Dict = {
   nav: {
     overview: "Overview",
     forecast14: "16-Day Forecast",
+    hourly: "Hourly",
     maps: "Weather Maps",
     radar: "Rain Radar",
     air: "Air Quality",
@@ -1005,6 +1008,7 @@ const fr: Dict = {
   nav: {
     overview: "Aperçu",
     forecast14: "Prévisions 16 jours",
+    hourly: "Par heure",
     maps: "Cartes météo",
     radar: "Radar de pluie",
     air: "Qualité de l’air",

@@ -6,6 +6,7 @@ export const tr: Dict = {
   nav: {
     overview: "Genel Bakış",
     forecast14: "16 Günlük Tahmin",
+    hourly: "Saatlik",
     maps: "Hava Haritaları",
     radar: "Yağış Radarı",
     air: "Hava Kalitesi",

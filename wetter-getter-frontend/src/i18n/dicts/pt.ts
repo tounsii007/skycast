@@ -7,6 +7,7 @@ export const pt: Dict = {
   nav: {
     overview: "Visão geral",
     forecast14: "Previsão a 16 dias",
+    hourly: "Hora a hora",
     maps: "Mapas meteorológicos",
     radar: "Radar de chuva",
     air: "Qualidade do ar",

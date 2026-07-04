@@ -6,6 +6,7 @@ export const nb: Dict = {
   nav: {
     overview: "Oversikt",
     forecast14: "16-dagersvarsel",
+    hourly: "Time for time",
     maps: "Værkart",
     radar: "Regnradar",
     air: "Luftkvalitet",

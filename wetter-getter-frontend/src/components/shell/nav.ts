@@ -19,7 +19,7 @@ export const SECTIONS = {
 } as const;
 
 export type IconName =
-  | "home" | "calendar" | "map" | "radar" | "wind" | "flower"
+  | "home" | "calendar" | "clock" | "map" | "radar" | "wind" | "flower"
   | "alert" | "sunmoon" | "compass" | "layout" | "settings";
 
 export interface NavItem {
@@ -30,6 +30,7 @@ export interface NavItem {
 
 export const NAV: NavItem[] = [
   { key: "overview", href: (l) => `/${l}`, icon: "home" },
+  { key: "hourly", href: (l) => `/${l}/${SECTIONS.hourly}`, icon: "clock" },
   { key: "forecast14", href: (l) => `/${l}/${SECTIONS.forecast14}`, icon: "calendar" },
   { key: "maps", href: (l) => `/${l}/${SECTIONS.maps}`, icon: "map" },
   { key: "radar", href: (l) => `/${l}/${SECTIONS.radar}`, icon: "radar" },

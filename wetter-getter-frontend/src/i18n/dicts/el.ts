@@ -6,6 +6,7 @@ export const el: Dict = {
   nav: {
     overview: "Επισκόπηση",
     forecast14: "Πρόγνωση 16 ημερών",
+    hourly: "Ανά ώρα",
     maps: "Χάρτες καιρού",
     radar: "Ραντάρ βροχής",
     air: "Ποιότητα αέρα",

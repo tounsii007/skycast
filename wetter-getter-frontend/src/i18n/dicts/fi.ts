@@ -6,6 +6,7 @@ export const fi: Dict = {
   nav: {
     overview: "Yleiskatsaus",
     forecast14: "16 päivän ennuste",
+    hourly: "Tunneittain",
     maps: "Sääkartat",
     radar: "Sadetutka",
     air: "Ilmanlaatu",

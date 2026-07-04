@@ -6,6 +6,7 @@ export const ru: Dict = {
   nav: {
     overview: "Обзор",
     forecast14: "Прогноз на 16 дней",
+    hourly: "Почасовой",
     maps: "Карты погоды",
     radar: "Радар осадков",
     air: "Качество воздуха",

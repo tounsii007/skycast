@@ -1,12 +1,13 @@
 import {
   Home, CalendarDays, Map, Radar, Wind, Flower2, TriangleAlert,
-  SunMoon, Compass, LayoutGrid, Settings, type LucideIcon,
+  SunMoon, Compass, LayoutGrid, Settings, Clock, type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "./nav";
 
 const MAP: Record<IconName, LucideIcon> = {
   home: Home,
   calendar: CalendarDays,
+  clock: Clock,
   map: Map,
   radar: Radar,
   wind: Wind,

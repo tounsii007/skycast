@@ -6,6 +6,7 @@ export const nl: Dict = {
   nav: {
     overview: "Overzicht",
     forecast14: "16-daagse verwachting",
+    hourly: "Per uur",
     maps: "Weerkaarten",
     radar: "Buienradar",
     air: "Luchtkwaliteit",
