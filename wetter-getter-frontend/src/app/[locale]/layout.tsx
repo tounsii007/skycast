@@ -19,6 +19,8 @@ import { Footer } from "@/components/shell/Footer";
 import { WebVitals } from "@/components/shell/WebVitals";
 import { Tooltips } from "@/components/ui/Tooltips";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
+import { ConsentMode } from "@/components/consent/ConsentMode";
+import { ConsentBanner } from "@/components/consent/ConsentBanner";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -103,6 +105,8 @@ export default async function LocaleLayout({
       <link rel="preconnect" href="https://upload.wikimedia.org" />
       <link rel="dns-prefetch" href="https://upload.wikimedia.org" />
       <body className="font-sans antialiased">
+        {/* Consent Mode v2 defaults (denied) — must run before AdSense/analytics tags. */}
+        <ConsentMode />
         <SettingsProvider>
           {/* First-visit language auto-selection by detected country (respects manual choice). */}
           <AutoLocale locale={locale} />
@@ -129,6 +133,8 @@ export default async function LocaleLayout({
         {/* Google AdSense loader — renders only in production when ads are enabled + a client
             id is set. Ad units are placed per view; this just loads the library once. */}
         <AdSenseScript />
+        {/* Consent banner (Consent Mode v2). Shows once until a choice is made. */}
+        <ConsentBanner locale={locale} />
       </body>
     </html>
   );
