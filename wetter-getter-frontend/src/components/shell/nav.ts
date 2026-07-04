@@ -3,6 +3,7 @@ import type { Dict } from "@/i18n/dictionaries";
 // Section slugs (canonical, German-first product). Nav labels come from the dict so
 // the same routes render localized text under /de, /en and /fr.
 export const SECTIONS = {
+  hourly: "stundenwetter",
   forecast14: "14-tage-wetter",
   maps: "wetterkarten",
   radar: "regenradar",
