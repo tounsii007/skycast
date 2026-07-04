@@ -32,21 +32,23 @@ export function NowcastCard({ minutely, dict }: { minutely?: NowcastPoint[]; dic
         {dry ? <CloudSun className="h-5 w-5 text-sun" /> : <CloudRain className="h-5 w-5 text-cyan" />}
         <span className="text-sm font-semibold text-ink">{headline}</span>
       </div>
-      {/* 15-min precip timeline */}
-      <div className="mt-4 flex h-20 items-end gap-1.5">
-        {minutely.map((p, i) => (
-          <div key={p.time} className="flex flex-1 flex-col items-center justify-end gap-1" title={`${fmtTimeShort(p.time)} · ${p.precipitation.toFixed(1)} mm · ${p.precipitationProbability}%`}>
-            <div
-              className="w-full rounded-t bg-gradient-to-t from-cyan/25 to-cyan/70"
-              style={{ height: `${pct(p.precipitation)}%`, minHeight: p.precipitation > 0 ? undefined : 2, opacity: p.precipitation > 0 ? 1 : 0.25 }}
-            />
-            <span className="text-[9px] leading-none text-ink-muted" suppressHydrationWarning>
-              {i === 0 ? dict.common.now : i % 2 === 0 ? fmtTimeShort(p.time) : ""}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-2 text-right text-[10px] text-ink-muted">{dict.footer.data}</div>
+      {/* 15-min precip timeline — only when there's actual rain in the window; a dry
+          forecast shows just the headline, no empty chart. */}
+      {!dry && (
+        <div className="mt-4 flex h-20 items-end gap-1.5">
+          {minutely.map((p, i) => (
+            <div key={p.time} className="flex flex-1 flex-col items-center justify-end gap-1" title={`${fmtTimeShort(p.time)} · ${p.precipitation.toFixed(1)} mm · ${p.precipitationProbability}%`}>
+              <div
+                className="w-full rounded-t bg-gradient-to-t from-cyan/25 to-cyan/70"
+                style={{ height: `${pct(p.precipitation)}%`, minHeight: p.precipitation > 0 ? undefined : 2, opacity: p.precipitation > 0 ? 1 : 0.25 }}
+              />
+              <span className="text-[9px] leading-none text-ink-muted" suppressHydrationWarning>
+                {i === 0 ? dict.common.now : i % 2 === 0 ? fmtTimeShort(p.time) : ""}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </Card>
   );
 }
