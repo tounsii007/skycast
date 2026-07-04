@@ -17,6 +17,7 @@ import { altLanguages, webSiteLd, organizationLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/components/shell/Footer";
 import { WebVitals } from "@/components/shell/WebVitals";
+import { Tooltips } from "@/components/ui/Tooltips";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -122,6 +123,8 @@ export default async function LocaleLayout({
         <JsonLd data={webSiteLd(locale, `${dict.brand}.de`, dict.seo.homeDesc)} />
         {/* Field Core Web Vitals → first-party Postgres aggregate (measurement only). */}
         <WebVitals />
+        {/* App-wide styled tooltips for any [data-tooltip] element (replaces native title). */}
+        <Tooltips />
       </body>
     </html>
   );

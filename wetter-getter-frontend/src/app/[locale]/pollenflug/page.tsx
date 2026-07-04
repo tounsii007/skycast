@@ -149,7 +149,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <div className="grid min-w-0 grid-cols-1 content-start gap-4 lg:grid-cols-[minmax(0,400px)_1fr]">
           {/* Current pollen index — big gauge + advice + badge */}
           <Card className="card-pad" hover={false}>
-            <CardTitle>{p.currentIndex}<span title={p.disclaimer} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
+            <CardTitle>{p.currentIndex}<span data-tooltip={p.disclaimer} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
             <div className="mt-3 flex flex-col items-center gap-5 sm:flex-row sm:items-center">
               <div role="img" aria-label={`${p.currentIndex}: ${overall.toLocaleString(locale)} ${p.ofTwelve} — ${overallBand.t}`}>
               <Ring value={overall} max={12} color={overallBand.c} size={176} stroke={15} glow>
@@ -160,7 +160,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               </Ring>
               </div>
               <div className="min-w-0 flex-1 text-center sm:text-left">
-                <div className="text-[26px] font-bold leading-tight" style={{ color: overallBand.c }}>{overallBand.t}<span title={advice} className="ml-2 inline-flex align-middle"><Info className="h-4 w-4 cursor-help text-ink-muted/60" /></span></div>
+                <div className="text-[26px] font-bold leading-tight" style={{ color: overallBand.c }}>{overallBand.t}<span data-tooltip={advice} className="ml-2 inline-flex align-middle"><Info className="h-4 w-4 cursor-help text-ink-muted/60" /></span></div>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{advice}</p>
                 <span
                   className="mt-3.5 inline-block rounded-lg border px-3.5 py-2 text-[13px] font-semibold"
@@ -174,7 +174,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
           {/* Main allergens — tiles with 5-step severity bars */}
           <Card className="card-pad" hover={false}>
-            <CardTitle className="mb-3">{dict.cards.mainAllergens}<span title={dict.pages.pollenSub} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
+            <CardTitle className="mb-3">{dict.cards.mainAllergens}<span data-tooltip={dict.pages.pollenSub} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {allergens.map((a) => {
                 const b = bandLabel(a.value, dict);
@@ -253,7 +253,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           </Card>
 
           <Card id="pollen-tipps" className="card-pad lg:col-span-2" hover={false}>
-            <CardTitle className="mb-3">{p.tipsTitle}<span title={p.seasonNote} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
+            <CardTitle className="mb-3">{p.tipsTitle}<span data-tooltip={p.seasonNote} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
             <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-5">
               {tips.map((t, i) => (
                 <li key={i} className="flex flex-col items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-4 text-center">

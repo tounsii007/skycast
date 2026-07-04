@@ -146,6 +146,10 @@ html[data-theme="light"] .glass-solid {
   }
   @keyframes bar-grow { from { width: 0; } }
   .bar-grow { animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  /* Custom tooltip (see Tooltips.tsx): a quick fade-in. Opacity only, so it never fights
+     the positioning transform (translate -50% + side offset) set inline. */
+  @keyframes wg-tip-in { from { opacity: 0; } }
+  .wg-tip-in { animation: wg-tip-in 0.12s ease-out; }
   .air-particle {
     position: absolute;
     border-radius: 9999px;

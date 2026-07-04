@@ -83,7 +83,7 @@ export function AQIGauge({ aqi, label, color }: { aqi: number; label: string; co
           {shown}
         </div>
         <div className="text-xl font-semibold leading-tight" style={{ color }}>{label}</div>
-        <div className="mt-0.5 cursor-help text-[11px] text-ink-muted" title="US EPA Air Quality Index (0–500)">AQI (US)</div>
+        <div className="mt-0.5 cursor-help text-[11px] text-ink-muted" data-tooltip="US EPA Air Quality Index (0–500)">AQI (US)</div>
       </div>
     </div>
   );

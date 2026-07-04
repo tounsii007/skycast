@@ -38,7 +38,7 @@ export function LocateButton({ locale, title }: { locale: string; title: string 
     <button
       onClick={locate}
       disabled={busy}
-      title={title}
+      data-tooltip={title}
       aria-label={title}
       className={cn(
         "grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-cyan disabled:opacity-60",

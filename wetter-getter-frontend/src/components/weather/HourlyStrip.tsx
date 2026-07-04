@@ -67,7 +67,7 @@ export function HourlyStrip({
       {withEpochs.slice(start, start + count).map(({ h, epoch }, i) => (
         <div
           key={h.time}
-          title={timezone && timezone !== "auto" ? fmt(epoch, timezone) : undefined}
+          data-tooltip={timezone && timezone !== "auto" ? fmt(epoch, timezone) : undefined}
           className={cn(
             "flex min-w-[62px] flex-col items-center gap-1.5 rounded-xl border px-2 py-3 transition hover:border-cyan/25",
             h.isDay

@@ -10,7 +10,7 @@ export function ContextLink({ href, title, className, children }: {
 }) {
   const { location } = useSettings();
   return (
-    <Link href={withLoc(href, location)} title={title} aria-label={title} className={className}>
+    <Link href={withLoc(href, location)} data-tooltip={title} aria-label={title} className={className}>
       {children}
     </Link>
   );

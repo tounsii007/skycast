@@ -154,7 +154,7 @@ function StatCard({ title, icon, value, sub, accent, extra, href }: {
 }) {
   const inner = (
     <Card className={cn("card-pad flex h-full flex-col", href && "glass-hover")} hover={false}>
-      <div className="truncate text-[13px] font-semibold text-ink" title={title}>{title}</div>
+      <div className="truncate text-[13px] font-semibold text-ink" data-tooltip={title}>{title}</div>
       <div className="mt-2 flex min-w-0 items-center gap-2.5">
         <span className="shrink-0">{icon}</span>
         <div className="min-w-0 flex-1">

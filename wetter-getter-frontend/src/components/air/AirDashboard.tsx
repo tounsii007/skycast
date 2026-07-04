@@ -91,7 +91,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
         <div className="grid min-w-0 grid-cols-1 content-start gap-4 lg:grid-cols-2">
         <Card className="card-pad relative overflow-hidden" hover={false}>
           <div aria-hidden className="pointer-events-none absolute -right-14 -top-16 h-52 w-52 rounded-full blur-3xl transition-colors duration-700" style={{ background: `${band.color}24` }} />
-          <CardTitle>{dict.cards.airQuality} (AQI)<span title={dict.airPage.scaleTitle} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
+          <CardTitle>{dict.cards.airQuality} (AQI)<span data-tooltip={dict.airPage.scaleTitle} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
           <div className="relative mt-2">
             <AQIGauge aqi={air.aqi} label={band.label} color={band.color} />
             <p className="mx-auto mt-3 max-w-[300px] text-center text-sm leading-relaxed text-ink-muted">{advice}</p>
@@ -161,7 +161,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
 
         {/* Aktivitäten */}
         <Card className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle className="mb-3">{dict.airPage.activitiesTitle}<span title={dict.pages.travelSub} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
+          <CardTitle className="mb-3">{dict.airPage.activitiesTitle}<span data-tooltip={dict.pages.travelSub} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
           <ActivityScores
             aqi={air.aqi}
             labels={{ walking: dict.airPage.walking, running: dict.activities.running, cycling: dict.activities.cycling, outdoorSport: dict.airPage.outdoorSport, camping: dict.airPage.camping }}
@@ -170,7 +170,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
         </Card>
         {/* Gesundheitsempfehlungen */}
         <Card id="air-gesundheit" className="card-pad lg:col-span-2" hover={false}>
-          <CardTitle className="mb-3">{dict.cards.healthAdvice}<span title={dict.airPage.adviceSensitive} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
+          <CardTitle className="mb-3">{dict.cards.healthAdvice}<span data-tooltip={dict.airPage.adviceSensitive} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
             {health.map((hcard) => (
               <div key={hcard.t} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-good/25">
@@ -200,13 +200,13 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
         {/* ── Sidebar ── */}
         <div className="grid min-w-0 content-start gap-4">
           <Card className="card-pad" hover={false}>
-            <CardTitle className="mb-3">{dict.airPage.scaleTitle}<span title={dict.pages.airSub} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
+            <CardTitle className="mb-3">{dict.airPage.scaleTitle}<span data-tooltip={dict.pages.airSub} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
             <AQIScaleCard aqi={air.aqi} words={dict.aqiLevels} />
           </Card>
 
           {/* AQI-Karte */}
           <Card className="card-pad" hover={false}>
-            <CardTitle className="mb-3">{dict.airPage.mapTitle}<span title={dict.airPage.hoverDetails} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
+            <CardTitle className="mb-3">{dict.airPage.mapTitle}<span data-tooltip={dict.airPage.hoverDetails} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
             <div className="relative h-56 overflow-hidden rounded-xl">
               <LeafletMap lat={city.lat} lon={city.lon} name={city.name} zoom={9} cities interactive={false} className="h-full w-full" locale={locale} />
               {/* AQI-Heat-Glow um die Stadt */}
