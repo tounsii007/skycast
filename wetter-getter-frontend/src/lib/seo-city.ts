@@ -4,7 +4,7 @@ import { CITY_IMAGES, imgUrl, imageForPlace } from "./city-images";
 import { wikiCityImage, commonsImage } from "./wiki";
 import { curatedImage, countryPoolImage, SKIP_LIVE_WIKI } from "./curated-images";
 import { WIKI_CACHE } from "./wiki-cache";
-import { resolvePlaceBySlug, parentCityName, primaryCountryForSlug } from "./db";
+import { resolvePlaceBySlug, parentCityName, primaryCountryForSlug, getPlaceImage, putPlaceImage } from "./db";
 import { slugify } from "./utils";
 import { altLanguages, countryDisplayName } from "./seo";
 import { LOCALE_META, ROUTE, type Locale } from "@/i18n/config";
@@ -94,7 +94,32 @@ async function ownImage(slug: string, name: string, cc?: string, lat?: number, l
     if (CITY_IMAGES[slug]) return imgUrl(CITY_IMAGES[slug]);
     if (WIKI_CACHE[slug]) return commonsImage(WIKI_CACHE[slug]);      // baked, instant
   }
-  return SKIP_LIVE_WIKI.has(slug) ? null : await wikiCityImage(name, lat, lon); // coord-verified
+  return SKIP_LIVE_WIKI.has(slug) ? null : await cachedWikiImage(name, lat, lon); // coord-verified
+}
+
+// The live Wikipedia/Wikidata photo lookup is the slow part of a cold render, so we guard it
+// with (1) a PERSISTENT Postgres cache (getPlaceImage/putPlaceImage) — the ~18-call chain runs
+// once globally, not per cold render — and (2) a TIME BUDGET: if the lookup exceeds the budget
+// the page renders NOW with a gradient (image: null) while the lookup finishes in the background
+// (long-lived Node container → the floating promise completes) and writes the result to the
+// cache, so the very next visitor gets the photo. Net effect: no request ever blocks > ~1 s on
+// an image, yet photos still appear reliably.
+const IMG_BUDGET_MS = 900;
+async function cachedWikiImage(name: string, lat?: number, lon?: number): Promise<string | null> {
+  if (!name) return null;
+  const key = typeof lat === "number" && typeof lon === "number"
+    ? `${name}@${lat.toFixed(2)},${lon.toFixed(2)}` : name;
+  const hit = await getPlaceImage(key);
+  if (hit !== undefined) return hit.url; // persistent cache: instant (photo or "no photo")
+
+  // Cache miss → resolve, persisting the outcome even if we time out on THIS request.
+  const inflight = wikiCityImage(name, lat, lon)
+    .then((url) => { void putPlaceImage(key, url); return url; })
+    .catch(() => null);
+  const TIMEOUT = Symbol("timeout");
+  const budget = new Promise<typeof TIMEOUT>((r) => setTimeout(() => r(TIMEOUT), IMG_BUDGET_MS));
+  const raced = await Promise.race([inflight, budget]);
+  return raced === TIMEOUT ? null : raced; // over budget → gradient now; inflight fills the cache
 }
 
 // Hero image policy: ONLY a photo of the place itself, or of its parent city.

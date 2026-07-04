@@ -42,3 +42,13 @@ CREATE INDEX IF NOT EXISTS places_revgeo_town
   ON places (latitude, longitude) WHERE population >= 3000;
 CREATE INDEX IF NOT EXISTS places_revgeo_village
   ON places (latitude, longitude) WHERE population >= 200;
+
+-- 5) Persistent hero-image cache (seo-city.ts → cachedWikiImage). Resolving a town's
+--    Wikipedia/Wikidata photo is a long sequential API chain and the dominant cost of a COLD
+--    city-page render; caching the URL here makes it a one-time global cost. url = NULL is a
+--    negative cache ("no photo exists"). The app also CREATE-IF-NOT-EXISTS-es this lazily.
+CREATE TABLE IF NOT EXISTS place_images (
+  key         text PRIMARY KEY,
+  url         text,
+  resolved_at timestamptz NOT NULL DEFAULT now()
+);

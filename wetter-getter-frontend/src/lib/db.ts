@@ -671,6 +671,57 @@ export async function recordVital(metric: string, rating: string, value: number)
   } catch { /* best-effort */ }
 }
 
+// ── Persistent hero-image cache (place_images) ─────────────────────────────────────────
+// Resolving a town's Wikipedia/Wikidata photo is a long sequential chain of API calls (up
+// to ~18 round-trips) and is the dominant cost of a COLD city-page render (2–10 s). Caching
+// the resolved URL in Postgres makes that happen ONCE globally instead of once per cold
+// render / cache window / deploy — every later visitor gets the photo instantly. `url = NULL`
+// is a NEGATIVE cache ("no photo exists") so we don't re-run the chain for photo-less towns.
+let placeImagesReady = false;
+async function ensurePlaceImages(p: Pool): Promise<void> {
+  if (placeImagesReady) return;
+  await p.query(`CREATE TABLE IF NOT EXISTS place_images (
+    key text PRIMARY KEY, url text, resolved_at timestamptz NOT NULL DEFAULT now())`);
+  placeImagesReady = true;
+}
+// TTLs: a found photo is stable → keep 90 days; a "no photo" is retried weekly (Wikipedia may
+// have just been down / the article may since have gained a picture).
+const IMG_TTL_POS_MS = 90 * 24 * 3600 * 1000;
+const IMG_TTL_NEG_MS = 7 * 24 * 3600 * 1000;
+
+/** Cache lookup. Returns `undefined` on MISS (caller must resolve), `{ url }` on HIT where
+ *  url is the photo URL or null (cached "no photo"). Stale rows (past their TTL) read as miss. */
+export async function getPlaceImage(key: string): Promise<{ url: string | null } | undefined> {
+  const p = getPool();
+  if (!p) return undefined;
+  try {
+    await ensurePlaceImages(p);
+    const { rows } = await p.query(
+      `SELECT url, extract(epoch from now() - resolved_at) * 1000 AS age_ms FROM place_images WHERE key = $1`,
+      [key]
+    );
+    const r = rows[0];
+    if (!r) return undefined;
+    const ttl = r.url == null ? IMG_TTL_NEG_MS : IMG_TTL_POS_MS;
+    if (Number(r.age_ms) > ttl) return undefined; // stale → re-resolve
+    return { url: r.url ?? null };
+  } catch { return undefined; }
+}
+
+/** Persist a resolved hero image (url or null = "no photo"). Best-effort. */
+export async function putPlaceImage(key: string, url: string | null): Promise<void> {
+  const p = getPool();
+  if (!p) return;
+  try {
+    await ensurePlaceImages(p);
+    await p.query(
+      `INSERT INTO place_images (key, url, resolved_at) VALUES ($1, $2, now())
+       ON CONFLICT (key) DO UPDATE SET url = EXCLUDED.url, resolved_at = now()`,
+      [key, url]
+    );
+  } catch { /* best-effort */ }
+}
+
 // Server-side render errors (from instrumentation.ts → onRequestError), aggregated per
 // (route, message). Turns the transient white "Application error" screen into a queryable
 // record — so a one-off cold-render blip is distinguishable from a recurring real bug, with
