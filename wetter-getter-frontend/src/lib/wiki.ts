@@ -132,7 +132,7 @@ export async function wikiCityImage(name: string, lat?: number, lon?: number): P
  *  lookup). A persistent cache (seo-city.ts) must only store a DEFINITIVE null as "no photo"
  *  — persisting a transient failure would hide a real photo for the whole negative-TTL. */
 export async function wikiCityImageResult(
-  name: string, lat?: number, lon?: number
+  name: string, lat?: number, lon?: number, deadlineMs = 0
 ): Promise<{ url: string | null; transient: boolean }> {
   if (!name) return { url: null, transient: false };
   const verify = typeof lat === "number" && typeof lon === "number";
@@ -140,6 +140,13 @@ export async function wikiCityImageResult(
   if (cache.has(ck)) return { url: cache.get(ck)!, transient: false };
   const near = (a: number | null, b: number | null) =>
     !verify || (a != null && b != null && haversineKm(lat!, lon!, a, b) <= MAX_MATCH_KM);
+  // Overall wall-clock budget: the caller resolves this INLINE (so the result reliably lands
+  // in the persistent cache — Next aborts request-scoped fetches once the response is sent, so
+  // a post-response finish can't complete). To bound first-visit latency we stop starting new
+  // language lookups past the deadline and report `transient` (a partial timeout must NOT be
+  // cached as "no photo"). 0 = no limit.
+  const t0 = Date.now();
+  const overtime = () => deadlineMs > 0 && Date.now() - t0 > deadlineMs;
   // Track whether ANY upstream call failed transiently (429 / timeout / network). If so we
   // must NOT cache a negative result — a single rate-limit blip would otherwise drop the
   // city's photo permanently (until restart). Only a clean "checked everything, no image
@@ -153,6 +160,7 @@ export async function wikiCityImageResult(
     //    the first hit — we gather all and let the coordinate gate pick the right one.
     const qids: string[] = [];
     for (const site of QID_LANGS) {
+      if (overtime()) { transient = true; break; }
       let q: string | null = null;
       try { q = await titleToQid(name, site); } catch { transient = true; }
       if (q && !qids.includes(q)) qids.push(q);
@@ -191,6 +199,7 @@ export async function wikiCityImageResult(
       return null;
     };
     for (const qid of qids) {
+      if (overtime()) { transient = true; break; }
       const url = await tryQid(qid);
       if (url) { cache.set(ck, url); return { url, transient: false }; }
     }
@@ -203,6 +212,7 @@ export async function wikiCityImageResult(
     if (verify) {
       const geoTried = new Set<string>();
       for (const site of GEO_LANGS) {
+        if (overtime()) { transient = true; break; }
         let title: string | null = null;
         try { title = await geoSearchTitle(name, lat!, lon!, site); } catch { transient = true; }
         if (!title) continue;

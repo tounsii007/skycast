@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { after } from "next/server";
 import { findCityByCountry, findCity } from "./cities";
 import { CITY_IMAGES, imgUrl, imageForPlace } from "./city-images";
 import { wikiCityImage, wikiCityImageResult, commonsImage } from "./wiki";
@@ -98,14 +97,15 @@ async function ownImage(slug: string, name: string, cc?: string, lat?: number, l
   return SKIP_LIVE_WIKI.has(slug) ? null : await cachedWikiImage(name, lat, lon); // coord-verified
 }
 
-// The live Wikipedia/Wikidata photo lookup is the slow part of a cold render, so we guard it
-// with (1) a PERSISTENT Postgres cache (getPlaceImage/putPlaceImage) — the ~18-call chain runs
-// once globally, not per cold render — and (2) a TIME BUDGET: if the lookup exceeds the budget
-// the page renders NOW with a gradient (image: null) while the lookup finishes in the background
-// (long-lived Node container → the floating promise completes) and writes the result to the
-// cache, so the very next visitor gets the photo. Net effect: no request ever blocks > ~1 s on
-// an image, yet photos still appear reliably.
-const IMG_BUDGET_MS = 900;
+// The live Wikipedia/Wikidata photo lookup is the slow part of a cold render, guarded by a
+// PERSISTENT Postgres cache (getPlaceImage/putPlaceImage): the ~18-call chain runs ONCE
+// GLOBALLY (first visitor per town), not per cold render / cache window / deploy — every later
+// visitor gets the photo instantly. The lookup is resolved INLINE (not deferred): Next aborts
+// request-scoped fetches the moment the response is sent, so a post-response "finish in the
+// background" can never complete — the only way to reliably fill the cache is to complete the
+// lookup within the request. A hard DEADLINE bounds the first-visit latency; a partial timeout
+// reports `transient` and is NOT cached as "no photo".
+const IMG_DEADLINE_MS = 2500;
 async function cachedWikiImage(name: string, lat?: number, lon?: number): Promise<string | null> {
   if (!name) return null;
   const key = typeof lat === "number" && typeof lon === "number"
@@ -113,28 +113,12 @@ async function cachedWikiImage(name: string, lat?: number, lon?: number): Promis
   const hit = await getPlaceImage(key);
   if (hit !== undefined) return hit.url; // persistent cache: instant (photo or "no photo")
 
-  // Cache miss → resolve. Persist a null ONLY when the lookup was DEFINITIVE ("no photo
-  // exists") — never a transient 429 / timeout, which would otherwise mark a genuinely-
-  // photographed town photo-less for the whole negative-TTL. A found URL is always persisted.
-  const inflight = wikiCityImageResult(name, lat, lon)
-    .then(({ url, transient }) => ({ url, persist: url !== null || !transient }))
-    .catch(() => ({ url: null as string | null, persist: false }));
-  const persist = (r: { url: string | null; persist: boolean }) => (r.persist ? putPlaceImage(key, r.url) : Promise.resolve());
-
-  const TIMEOUT = Symbol("timeout");
-  const budget = new Promise<typeof TIMEOUT>((r) => setTimeout(() => r(TIMEOUT), IMG_BUDGET_MS));
-  const raced = await Promise.race([inflight, budget]);
-  if (raced !== TIMEOUT) {
-    await persist(raced); // resolved in time → persist inline (a ~ms DB write); permanent cache
-    return raced.url;
-  }
-  // Over budget → render the gradient NOW; finish the lookup and persist AFTER the response is
-  // sent. `after()` (unlike a floating promise) is GUARANTEED to run in the prod runtime, so the
-  // photo reliably lands in the cache for the next visitor. Falls back to a floating promise if
-  // called outside a request scope (e.g. static generation).
-  try { after(async () => { await persist(await inflight); }); }
-  catch { void inflight.then(persist); }
-  return null;
+  // Cache miss (first visitor) → resolve inline within the deadline, persist inline. A null is
+  // persisted ONLY when DEFINITIVE ("no photo exists") — never a transient 429 / deadline hit,
+  // which would wrongly mark a photographed town photo-less for the whole negative-TTL.
+  const { url, transient } = await wikiCityImageResult(name, lat, lon, IMG_DEADLINE_MS);
+  if (url !== null || !transient) await putPlaceImage(key, url);
+  return url;
 }
 
 // Hero image policy: ONLY a photo of the place itself, or of its parent city.
