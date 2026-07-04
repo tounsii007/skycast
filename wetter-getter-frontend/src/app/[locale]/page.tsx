@@ -19,6 +19,7 @@ import { Card, CardTitle } from "@/components/ui/Card";
 import { SunPathCard, SevereCard, AqiCard, RadarCard, MoonCard, PrecipCard, UvCard, PollenCard, WaterTempCard, WindCard } from "@/components/dashboard/cards";
 import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
 import { GeolocateOnLoad } from "@/components/providers/GeolocateOnLoad";
+import { AdBanner, AdSidebar, AdMobileBanner } from "@/components/ads";
 import { Suspense } from "react";
 
 export const revalidate = 1800; // Wetterdaten max. 30 Min alt (siehe api.ts fetch-TTL)
@@ -112,6 +113,9 @@ export default async function DashboardPage({ params, searchParams }: { params: 
             </Link>
           </section>
 
+          {/* Ad — mobile only, inline after a few content blocks (never at the top, never sticky). */}
+          <AdMobileBanner context={{ pageType: "overview", position: "after-grid" }} />
+
           {/* Hourly */}
           <Card className="card-pad">
             <CardTitle className="mb-3">
@@ -119,6 +123,9 @@ export default async function DashboardPage({ params, searchParams }: { params: 
             </CardTitle>
             <HourlyStrip hours={forecast.hourly} dict={dict} locale={locale} count={12} timezone={forecast.timezone} />
           </Card>
+
+          {/* Ad — between sections, desktop/tablet only (mobile is covered by AdMobileBanner). */}
+          <AdBanner className="hidden md:block" context={{ pageType: "overview", position: "after-hourly" }} />
 
           {/* 14-day compact */}
           <Card className="card-pad">
@@ -141,6 +148,8 @@ export default async function DashboardPage({ params, searchParams }: { params: 
           <SevereCard alerts={alerts} dict={dict} locale={locale} city={city} />
           <AqiCard air={air} cityName={`${city.name}, ${city.countryCode}`} dict={dict} locale={locale} city={city} />
           <RadarCard dict={dict} locale={locale} city={city} />
+          {/* Ad — desktop sidebar rail only (hidden below lg by the component itself). */}
+          <AdSidebar context={{ pageType: "overview", position: "rail" }} />
         </aside>
       </div>
 
@@ -153,6 +162,9 @@ export default async function DashboardPage({ params, searchParams }: { params: 
         <PrecipCard forecast={forecast} dict={dict} locale={locale} />
         <WindCard forecast={forecast} dict={dict} locale={locale} />
       </div>
+
+      {/* Ad — final banner before the footer (desktop/tablet). */}
+      <AdBanner className="hidden md:block" context={{ pageType: "overview", position: "before-footer" }} />
     </div>
   );
 }
