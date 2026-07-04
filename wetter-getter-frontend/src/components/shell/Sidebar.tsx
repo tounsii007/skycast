@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Crown, MapPin } from "lucide-react";
+import { Crown, MapPin, Star, History, LocateFixed } from "lucide-react";
+import { Flag } from "@/components/ui/Flag";
 import { NAV, SECTIONS } from "./nav";
 import { NavIcon } from "./NavIcon";
 import { ThemeToggle } from "./ThemeToggle";
@@ -25,28 +26,32 @@ interface LiveConds { temp: string; code: number; isDay: boolean; condition: str
 
 export function Sidebar({ locale, dict, location }: Props) {
   const pathname = usePathname();
-  const { location: activeLoc } = useSettings();
+  const { home, location: activeLoc, recents, favorites, toggleFavorite } = useSettings();
 
-  // Follow the detected/active location: keep the server-rendered default city as the
-  // fallback, but once the user has an active location, fetch its live conditions so the
-  // card matches the dashboard hero (e.g. shows "Marburg an der Lahn", not Berlin).
+  // The "Mein Standort" card follows the FIXED home (detected once) — it does NOT change when
+  // the user searches/opens another city. Fetch the home's live conditions for the card.
   const [live, setLive] = useState<LiveConds | null>(null);
-  const usingActive = !!activeLoc && (!location || activeLoc.name !== location.name);
   useEffect(() => {
-    if (!usingActive || !activeLoc) { setLive(null); return; }
+    if (!home) { setLive(null); return; }
     let off = false;
     setLive(null);
-    fetch(`/api/current?lat=${activeLoc.lat}&lon=${activeLoc.lon}&locale=${locale}`)
+    fetch(`/api/current?lat=${home.lat}&lon=${home.lon}&locale=${locale}`)
       .then((r) => r.json())
       .then((d) => { if (!off && d?.current) setLive(d.current); })
       .catch(() => { /* keep name-only until data arrives */ });
     return () => { off = true; };
-  }, [usingActive, activeLoc?.lat, activeLoc?.lon, locale]);
+  }, [home?.lat, home?.lon, locale]);
 
   const cardSlug = (n: string) => n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const card = usingActive && activeLoc
-    ? { name: activeLoc.name, condition: live?.condition ?? "…", temp: live?.temp ?? "–", code: live?.code ?? 0, isDay: live?.isDay ?? true }
-    : location;
+  const card = home
+    ? { name: home.name, condition: live?.condition ?? "…", temp: live?.temp ?? "–", code: live?.code ?? 0, isDay: live?.isDay ?? true }
+    : null; // no Berlin default — until the home is detected the card is a detect-prompt
+  const homeHref = home
+    ? `/${locale}?lat=${home.lat}&lon=${home.lon}&name=${encodeURIComponent(home.name)}&cc=${home.cc ?? ""}`
+    : `/${locale}`;
+  // Favourited places first, then the rest of the visited/searched history.
+  const isFav = (slug?: string | null) => !!slug && favorites.includes(slug);
+  const history = [...recents].sort((a, b) => Number(isFav(b.slug)) - Number(isFav(a.slug)));
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col gap-4 overflow-y-auto border-r border-white/[0.06] px-4 py-5 no-scrollbar lg:flex">
@@ -87,10 +92,10 @@ export function Sidebar({ locale, dict, location }: Props) {
       </nav>
 
       <div className="mt-auto flex flex-col gap-3">
-        {/* My location mini card */}
-        {card && (
+        {/* My location mini card — the FIXED home (stays put when browsing other cities). */}
+        {card ? (
           <Link
-            href={withLoc(`/${locale}/${SECTIONS.locations}`, activeLoc)}
+            href={homeHref}
             className="glass glass-hover relative block overflow-hidden rounded-xl p-3"
             style={CITY_IMAGES[cardSlug(card.name)] ? { backgroundImage: `linear-gradient(180deg, rgba(8,15,28,0.72), rgba(8,15,28,0.55)), url(${imgUrl(CITY_IMAGES[cardSlug(card.name)])})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
           >
@@ -108,6 +113,44 @@ export function Sidebar({ locale, dict, location }: Props) {
               </div>
             </div>
           </Link>
+        ) : (
+          // No home detected yet → a detect prompt (never the Berlin default).
+          <Link href={`/${locale}`} className="glass glass-hover flex items-center gap-2.5 rounded-xl border border-dashed border-white/15 p-3 text-sm text-ink-muted">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/15"><LocateFixed className="h-4 w-4 text-cyan" /></span>
+            <span className="min-w-0"><span className="block font-medium text-ink">{dict.common.myLocation}</span><span className="block truncate text-xs">{dict.common.searchPlaceholder}</span></span>
+          </Link>
+        )}
+
+        {/* Visited/searched history — favourites first, each with a star toggle. */}
+        {history.length > 0 && (
+          <div className="rounded-xl border border-white/[0.06] p-2">
+            <div className="flex items-center gap-1.5 px-1.5 pb-1.5 pt-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-faint">
+              <History className="h-3 w-3" /> {dict.ui.recentSearches}
+            </div>
+            <div className="flex max-h-[40vh] flex-col gap-0.5 overflow-y-auto no-scrollbar">
+              {history.map((r) => (
+                <div key={`${r.slug}-${r.cc}`} className="group flex items-center gap-2 rounded-lg pl-2 pr-1 transition hover:bg-white/[0.06]">
+                  <Link
+                    href={`/${locale}?lat=${r.lat}&lon=${r.lon}&name=${encodeURIComponent(r.name)}&cc=${r.cc ?? ""}`}
+                    className="flex min-w-0 flex-1 items-center gap-2 py-2"
+                  >
+                    <Flag code={r.cc ?? ""} className="text-base" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13px] font-medium text-ink">{r.name}</span>
+                      {r.parent && <span className="block truncate text-[11px] text-ink-faint">{r.parent}</span>}
+                    </span>
+                  </Link>
+                  <button
+                    onClick={() => r.slug && toggleFavorite(r.slug)}
+                    aria-label="Favorit"
+                    className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-ink-faint transition hover:text-sun"
+                  >
+                    <Star className={cn("h-3.5 w-3.5 transition", isFav(r.slug) ? "fill-sun text-sun" : "group-hover:text-ink-muted")} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
         )}
 
         {/* PREMIUM card (temporarily disabled — kept for re-enabling later)

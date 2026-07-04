@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search, Loader2 } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { cn, slugify, regionName } from "@/lib/utils";
+import { useSettings } from "@/components/providers/Settings";
 import type { Locale } from "@/i18n/config";
 import { ROUTE } from "@/i18n/config";
 
@@ -14,12 +15,18 @@ interface Result {
   parent?: string | null; // city this district/village belongs to
 }
 
+// Unified dropdown row (live search Result and stored recent flattened to one shape).
+interface NormItem {
+  name: string; lat: number; lon: number; slug: string; countryCode: string;
+  parent?: string | null; country: string; population?: number | null;
+}
+
 export function SearchBox({ locale, placeholder, compact = false }: { locale: Locale; placeholder: string; compact?: boolean }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<Result[]>([]);
-  const [recents, setRecents] = useState<Result[]>([]);
+  const { recents, addRecent } = useSettings(); // shared history (also shown in the sidebar)
   const [active, setActive] = useState(0);
   const [biasCc, setBiasCc] = useState("");
   const boxRef = useRef<HTMLDivElement>(null);
@@ -27,12 +34,11 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
   const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  // Load recent searches; wire the "/" shortcut to focus the (visible) search box.
+  // Wire the "/" shortcut to focus the (visible) search box. (Recents come from Settings.)
   useEffect(() => {
-    try { const r = JSON.parse(localStorage.getItem("wg-recent") || "[]"); if (Array.isArray(r)) setRecents(r); } catch { /* ignore */ }
-    // Home-country bias: the detected location's country (persisted by GeolocateOnLoad) so
+    // Home-country bias: the detected home's country (persisted by GeolocateOnLoad) so
     // search ranks the visitor's own country above bigger foreign namesakes ("sou" → Sousse).
-    try { const loc = JSON.parse(localStorage.getItem("wg-loc") || "null"); if (loc?.cc) setBiasCc(String(loc.cc).toUpperCase()); } catch { /* ignore */ }
+    try { const loc = JSON.parse(localStorage.getItem("wg-home") || localStorage.getItem("wg-loc") || "null"); if (loc?.cc) setBiasCc(String(loc.cc).toUpperCase()); } catch { /* ignore */ }
     const onKey = (e: KeyboardEvent) => {
       const el = document.activeElement;
       const typing = el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || (el as HTMLElement).isContentEditable);
@@ -75,22 +81,21 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
     listRef.current?.querySelector<HTMLElement>(`[data-idx="${active}"]`)?.scrollIntoView({ block: "nearest" });
   }, [active, open]);
 
-  function go(r: Result) {
-    const country = slugify(r.country);
-    // Remember this place (dedupe by slug, newest first, cap 6).
-    try {
-      const next = [r, ...recents.filter((x) => x.slug !== r.slug)].slice(0, 6);
-      setRecents(next);
-      localStorage.setItem("wg-recent", JSON.stringify(next));
-    } catch { /* ignore */ }
+  function go(r: NormItem) {
+    const country = slugify(r.country || "");
+    // Remember this place in the shared history (viewed/searched) — the home stays fixed.
+    addRecent({ name: r.name, lat: r.lat, lon: r.lon, cc: r.countryCode, slug: r.slug, parent: r.parent ?? null, countrySlug: country });
     router.push(`/${locale}/${ROUTE[locale].weather}/${country}/${r.slug}?lat=${r.lat}&lon=${r.lon}&cc=${r.countryCode}`);
     setOpen(false);
     setQ("");
   }
 
-  // What the dropdown shows: live results while typing, else recent searches.
+  // What the dropdown shows: live results while typing, else recent searches. Normalise both
+  // shapes (live Result vs stored ActiveLocation) to one item type for a uniform render.
   const showRecents = q.trim().length < 2 && recents.length > 0;
-  const items = showRecents ? recents : results;
+  const items: NormItem[] = showRecents
+    ? recents.map((r) => ({ name: r.name, lat: r.lat, lon: r.lon, slug: r.slug ?? "", countryCode: r.cc ?? "", parent: r.parent ?? null, country: "" }))
+    : results.map((r) => ({ name: r.name, lat: r.lat, lon: r.lon, slug: r.slug, countryCode: r.countryCode, parent: r.parent ?? null, country: r.country, population: r.population }));
 
   function onKey(e: React.KeyboardEvent) {
     if (!open || items.length === 0) return;
@@ -132,7 +137,7 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
           )}
           {items.map((r, i) => (
             <button
-              key={`${r.id}-${r.slug}-${i}`}
+              key={`${r.slug}-${i}`}
               data-idx={i}
               onMouseEnter={() => setActive(i)}
               onClick={() => go(r)}

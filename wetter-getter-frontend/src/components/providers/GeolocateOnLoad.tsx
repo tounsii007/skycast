@@ -13,23 +13,23 @@ import { getPosition, reverseGeocodeCoords, placeToDashboardUrl } from "@/lib/ge
 export function GeolocateOnLoad({ locale }: { locale: string }) {
   const router = useRouter();
   const params = useSearchParams();
-  const { setLocation } = useSettings();
+  const { setLocation, setHome } = useSettings();
 
   useEffect(() => {
     // Respect an explicitly-opened city — don't hijack it with the current position.
     if (params.get("lat")) return;
 
-    // 1) Restore a previously known location so the overview shows YOUR place, not Berlin.
+    // 1) Restore the FIXED home so the overview shows YOUR place (never the Berlin default).
     try {
-      const stored = JSON.parse(localStorage.getItem("wg-loc") || "null");
+      const stored = JSON.parse(localStorage.getItem("wg-home") || "null");
       if (stored && typeof stored.lat === "number" && typeof stored.lon === "number") {
-        setLocation(stored);
+        setHome(stored); setLocation(stored);
         const qs = new URLSearchParams({ lat: String(stored.lat), lon: String(stored.lon), name: stored.name || "", cc: stored.cc || "" });
         if (stored.parent) qs.set("parent", stored.parent);
         router.replace(`/${locale}?${qs.toString()}`, { scroll: false });
         return;
       }
-    } catch { /* no/invalid stored location → detect below */ }
+    } catch { /* no/invalid stored home → detect below */ }
 
     // 2) First visit, nothing known yet → detect the exact position once per session.
     if (typeof navigator === "undefined" || !navigator.geolocation) return;
@@ -47,7 +47,8 @@ export function GeolocateOnLoad({ locale }: { locale: string }) {
         done();
         const p = await reverseGeocodeCoords(pos.coords.latitude, pos.coords.longitude);
         if (!p || cancelled) return;
-        setLocation({ name: p.name, lat: p.lat, lon: p.lon, cc: p.countryCode, slug: p.slug, countrySlug: p.countrySlug, parent: p.parent ?? null });
+        const loc = { name: p.name, lat: p.lat, lon: p.lon, cc: p.countryCode, slug: p.slug, countrySlug: p.countrySlug, parent: p.parent ?? null };
+        setHome(loc); setLocation(loc); // the detected place is the FIXED home
         // Re-render the dashboard for the detected city (SSR hero/cards follow the params).
         router.replace(placeToDashboardUrl(locale, p), { scroll: false });
       } catch { if (!cancelled) done(); /* denied / unavailable → stay on the default city */ }
