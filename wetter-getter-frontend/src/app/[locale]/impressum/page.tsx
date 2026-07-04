@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { imprintDoc } from "@/lib/legal-content";
+import { imprintDoc, legalAlternates } from "@/lib/legal-content";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const doc = imprintDoc(isLocale(locale) ? locale : "de");
-  return { title: doc.title, description: doc.title };
+  const l = isLocale(locale) ? locale : "de";
+  const doc = imprintDoc(l);
+  return { title: doc.title, description: doc.title, alternates: legalAlternates(l, "impressum") };
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

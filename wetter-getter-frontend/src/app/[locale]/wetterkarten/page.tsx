@@ -5,6 +5,7 @@ import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { LeafletMap } from "@/components/map/LeafletMap";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -25,6 +26,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <span>{dict.mapsPage.liveHint}</span>
         <span className="ml-auto">{dict.mapsPage.source}</span>
       </div>
+      {/* Ad — strictly BELOW the map + legend (never over the map/controls). */}
+      <AdBanner className="mt-4 hidden md:block" context={{ pageType: "maps", position: "below-map" }} />
+      <AdMobileBanner className="mt-4" context={{ pageType: "maps", position: "below-map" }} />
     </div>
   );
 }

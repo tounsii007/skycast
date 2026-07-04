@@ -1,4 +1,14 @@
 import type { LegalSection } from "@/components/legal/LegalPage";
+import { SITE, altLanguages } from "@/lib/seo";
+
+// Canonical + hreflang (incl. x-default) for a trust page — same slug across all locales,
+// so aliases never compete and Google understands the language set.
+export function legalAlternates(locale: string, slug: string) {
+  return {
+    canonical: `${SITE}/${locale}/${slug}`,
+    languages: altLanguages((x) => `/${x}/${slug}`),
+  };
+}
 
 // Content for the trust/legal pages. German is authoritative (wettergetter.de is under German
 // jurisdiction); English is served to every non-de locale. Owner-specific imprint/contact

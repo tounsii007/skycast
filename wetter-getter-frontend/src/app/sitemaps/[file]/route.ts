@@ -15,6 +15,10 @@ const INDEXABLE_SECTIONS = Object.values(SECTIONS).filter(
   (s) => s !== SECTIONS.settings && s !== SECTIONS.locations
 );
 
+// Trust / E-E-A-T pages (same slug across all locales) — discoverable for the domain's
+// trust signals. Low priority: they aren't ranking targets, they build authority.
+const TRUST_PAGES = ["ueber-uns", "datenschutz", "impressum"];
+
 function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -51,6 +55,9 @@ async function staticEntries(): Promise<Entry[]> {
     entries.push({ loc: `${SITE}/${l}`, changefreq: "hourly", priority: 1 });
     for (const slug of INDEXABLE_SECTIONS) {
       entries.push({ loc: `${SITE}/${l}/${slug}`, changefreq: "daily", priority: 0.7 });
+    }
+    for (const slug of TRUST_PAGES) {
+      entries.push({ loc: `${SITE}/${l}/${slug}`, changefreq: "monthly", priority: 0.3 });
     }
     for (const c of CITIES) {
       entries.push({ loc: `${SITE}${cityPath(l, c.countrySlug, c.slug)}`, changefreq: "hourly", priority: 0.9 });
