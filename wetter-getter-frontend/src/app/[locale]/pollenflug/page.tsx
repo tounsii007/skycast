@@ -14,6 +14,7 @@ import { ShareButton } from "@/components/ui/ShareButton";
 import { SeasonRing } from "@/components/pollen/SeasonRing";
 import { HistoryChart } from "@/components/pollen/HistoryChart";
 import { HeroArt } from "@/components/pollen/HeroArt";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export const revalidate = 3600;
 
@@ -251,6 +252,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               ))}
             </div>
           </Card>
+
+          {/* Ad — after the pollen outlook grid; full-width in the grid. */}
+          <AdBanner className="hidden md:block lg:col-span-2" context={{ pageType: "pollen", position: "after-outlook" }} />
+          <AdMobileBanner context={{ pageType: "pollen", position: "after-outlook" }} />
 
           <Card id="pollen-tipps" className="card-pad lg:col-span-2" hover={false}>
             <CardTitle className="mb-3">{p.tipsTitle}<span data-tooltip={p.seasonNote} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>

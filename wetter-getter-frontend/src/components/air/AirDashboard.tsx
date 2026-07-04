@@ -19,6 +19,7 @@ import { withLoc } from "@/lib/loc-link";
 import { Haze, Cloud, Sun, Car, Factory, Flame, ArrowRight } from "lucide-react";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { aqiBand } from "@/lib/weather";
+import { AdBanner, AdSidebar, AdMobileBanner } from "@/components/ads";
 
 export async function AirDashboard({ locale, dict, city }: { locale: Locale; dict: Dict; city: CityRef }) {
   const [air, forecast] = await Promise.all([getAir(city.lat, city.lon), getForecast(city.lat, city.lon)]);
@@ -159,6 +160,10 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
           </a>
         </Card>
 
+        {/* Ad — after the pollutant cards; full-width in the grid. */}
+        <AdBanner className="hidden md:block lg:col-span-2" context={{ pageType: "air", position: "after-pollutants" }} />
+        <AdMobileBanner context={{ pageType: "air", position: "after-pollutants" }} />
+
         {/* Aktivitäten */}
         <Card className="card-pad lg:col-span-2" hover={false}>
           <CardTitle className="mb-3">{dict.airPage.activitiesTitle}<span data-tooltip={dict.pages.travelSub} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
@@ -277,8 +282,13 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
               <ChevronRight className="h-5 w-5 text-ink-muted" />
             </Card>
           </Link>
+          {/* Ad — desktop sidebar rail, below all sidebar cards (never over the map). */}
+          <AdSidebar context={{ pageType: "air", position: "rail" }} />
         </div>
       </div>
+
+      {/* Ad — final banner before the footer (desktop/tablet). */}
+      <AdBanner className="hidden md:block" context={{ pageType: "air", position: "before-footer" }} />
     </div>
   );
 }

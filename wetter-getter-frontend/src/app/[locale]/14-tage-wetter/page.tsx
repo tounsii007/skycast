@@ -12,6 +12,7 @@ import { DailyList } from "@/components/weather/DailyList";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
 import { TempRangeChart } from "@/components/ui/TempRangeChart";
 import { Droplets, Wind, Sun } from "lucide-react";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export const revalidate = 900;
 
@@ -60,6 +61,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <CardTitle className="mb-1">{dict.cards.forecast14Title}</CardTitle>
           <DailyList days={f.daily} dict={dict} locale={locale} detailed />
         </Card>
+        {/* Ad — after the 16-day trend. Banner on desktop/tablet, the single mobile ad here. */}
+        <AdBanner className="hidden md:block" context={{ pageType: "forecast", position: "after-16day" }} />
+        <AdMobileBanner context={{ pageType: "forecast", position: "after-16day" }} />
         {ensemble && (
           <Card className="card-pad" hover={false}>
             <h2 className="text-base font-semibold text-ink">
@@ -75,6 +79,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         )}
         {models && <ModelCompareCard days={models} locale={locale} />}
       </div>
+      {/* Ad — final banner before the footer (desktop/tablet). */}
+      <AdBanner className="hidden md:block" context={{ pageType: "forecast", position: "before-footer" }} />
     </div>
   );
 }
