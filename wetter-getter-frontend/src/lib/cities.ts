@@ -126,11 +126,17 @@ export const WORLD_POOL: CityRef[] = POOL_RAW
     lat, lon, image: imgUrl(CITY_IMAGES[imgKey]),
   }));
 
+// Flagship lookup covers BOTH the CITIES set AND the rotating WORLD_POOL: the "Weather
+// worldwide" grid links to pool cities by their localized slug ("/de/wetter/poland/warschau",
+// "…/austria/wien"), whose German exonym has NO matching DB slug ("warsaw"/"vienna"). Without
+// the pool here those grid links 404. Pool entries carry coords + a curated image, so they
+// resolve directly. CITIES wins on a slug clash (its richer countrySlug/localized country).
 export function findCity(slug: string): CityRef | undefined {
-  return CITIES.find((c) => c.slug === slug);
+  return CITIES.find((c) => c.slug === slug) ?? WORLD_POOL.find((c) => c.slug === slug);
 }
 export function findCityByCountry(countrySlug: string, slug: string): CityRef | undefined {
-  return CITIES.find((c) => c.countrySlug === countrySlug && c.slug === slug);
+  return CITIES.find((c) => c.countrySlug === countrySlug && c.slug === slug)
+    ?? WORLD_POOL.find((c) => c.countrySlug === countrySlug && c.slug === slug);
 }
 
 /** A rotating window of `count` cities from the curated world pool. The offset advances with a
