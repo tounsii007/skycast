@@ -12,10 +12,11 @@ import { BrandMark } from "@/components/ui/BrandMark";
 export function Topbar({ locale, dict }: { locale: Locale; dict: Dict }) {
   return (
     <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-white/10 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:px-6" style={{ background: "var(--bar)" }}>
-      {/* Mobile brand */}
-      <Link href={`/${locale}`} className="flex items-center gap-2 lg:hidden">
+      {/* Mobile brand — logo never shrinks; the wordmark hides on very narrow phones so it
+          can't overflow into the action icons. */}
+      <Link href={`/${locale}`} className="flex shrink-0 items-center gap-2 lg:hidden">
         <BrandMark className="h-8 w-8" />
-        <span className="text-sm font-bold text-ink">{dict.brand}<span className="text-cyan">.de</span></span>
+        <span className="hidden text-sm font-bold text-ink min-[380px]:inline">{dict.brand}<span className="text-cyan">.de</span></span>
       </Link>
 
       <div className="hidden max-w-xl flex-1 sm:block">

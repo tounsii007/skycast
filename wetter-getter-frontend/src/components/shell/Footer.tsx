@@ -62,8 +62,8 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
             <h2 className="mb-3 text-sm font-semibold text-ink">{col.title}</h2>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5">
               {col.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-ink-muted transition hover:text-ink">
+                <li key={l.href} className="min-w-0">
+                  <Link href={l.href} className="block hyphens-auto break-words text-sm text-ink-muted transition hover:text-ink">
                     {l.label}
                   </Link>
                 </li>

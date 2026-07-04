@@ -75,13 +75,13 @@ export function MetricsGrid({
   return (
     <div className={`grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6 ${className}`}>
       {items.map((m) => (
-        <div key={m.label} className="glass glass-hover rounded-xl p-3">
-          <div className="flex items-center gap-1.5 text-ink-muted">
-            {m.icon}
-            <span className="text-[11px] font-medium uppercase tracking-wide">{m.label}</span>
+        <div key={m.label} className="glass glass-hover min-w-0 rounded-xl p-3">
+          <div className="flex min-w-0 items-center gap-1.5 text-ink-muted">
+            <span className="shrink-0">{m.icon}</span>
+            <span className="truncate text-[11px] font-medium uppercase tracking-tight">{m.label}</span>
           </div>
-          <div className="mt-1 text-base font-semibold text-ink">{m.value}</div>
-          <div className="text-xs text-ink-muted">{m.sub}</div>
+          <div className="mt-1 truncate text-base font-semibold text-ink">{m.value}</div>
+          <div className="truncate text-xs text-ink-muted">{m.sub}</div>
         </div>
       ))}
     </div>

@@ -150,7 +150,9 @@ export function AQIChart({
                 "pointer-events-none absolute z-20 w-48 -translate-x-1/2 rounded-xl border border-white/15 bg-[#0c182ae6] p-2.5 shadow-2xl backdrop-blur-xl transition-all duration-150",
                 above ? "-translate-y-[calc(100%+12px)]" : "translate-y-3"
               )}
-              style={{ left: `${Math.min(82, Math.max(18, (x(hover) / W) * 100))}%`, top: `${pointPct}%` }}
+              // Center on the point but keep the 192 px (12 rem) box inside the container —
+              // px-based clamp so it can't spill into a neighbouring column on narrow cards.
+              style={{ left: `clamp(6rem, ${((x(hover) / W) * 100).toFixed(1)}%, calc(100% - 6rem))`, top: `${pointPct}%` }}
             >
               <div className="flex items-center justify-between text-xs text-[#cbd5e1]">
                 <span>{xLabel(hv)}</span>
