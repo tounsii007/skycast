@@ -6,6 +6,7 @@ import { cityPath, SITE, countryPath, breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Card } from "@/components/ui/Card";
 import { countryHubTexts, type CountryHubData } from "@/lib/country-shared";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Country hub: /{locale}/{wetter|weather|meteo}/{country}. The internal-linking
 // backbone for the long tail — every place page is ≤2 clicks from here.
@@ -23,6 +24,10 @@ export function CountryHub({ data, locale }: { data: CountryHubData; locale: Loc
       </nav>
       <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t.h1}</h1>
       <p className="mt-2 max-w-3xl text-sm text-ink-muted">{t.intro}</p>
+
+      {/* Ad — after the intro, before the city list. */}
+      <AdBanner className="mt-4 hidden md:block" context={{ pageType: "country", position: "after-intro" }} />
+      <AdMobileBanner className="mt-4" context={{ pageType: "country", position: "after-intro" }} />
 
       <Card className="card-pad mt-5" hover={false}>
         <h2 className="mb-3 text-base font-semibold text-ink">{t.topCities}</h2>
@@ -45,6 +50,9 @@ export function CountryHub({ data, locale }: { data: CountryHubData; locale: Loc
           ))}
         </ul>
       </Card>
+
+      {/* Ad — before the footer (desktop/tablet). */}
+      <AdBanner className="hidden md:block" context={{ pageType: "country", position: "before-footer" }} />
 
       <JsonLd
         data={breadcrumbLd([

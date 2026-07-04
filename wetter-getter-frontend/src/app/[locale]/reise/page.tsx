@@ -10,6 +10,7 @@ import { Card, CardTitle } from "@/components/ui/Card";
 import { Ring } from "@/components/ui/Ring";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { codeToKind } from "@/lib/weather";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export const revalidate = 900;
 
@@ -98,6 +99,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         })}
       </div>
 
+      {/* Ad — after the activity ranking cards (never interrupting the grid itself). */}
+      <AdBanner className="mt-4 hidden md:block" context={{ pageType: "travel", position: "after-activities" }} />
+      <AdMobileBanner className="mt-4" context={{ pageType: "travel", position: "after-activities" }} />
+
       {/* 7-day outdoor outlook */}
       <Card className="card-pad mt-4" hover={false}>
         <CardTitle right={
@@ -120,6 +125,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           })}
         </div>
       </Card>
+
+      {/* Ad — before the footer (desktop/tablet). */}
+      <AdBanner className="hidden md:block" context={{ pageType: "travel", position: "before-footer" }} />
     </div>
   );
 }
