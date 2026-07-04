@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 // the user re-locate after denying, or jump back to their position from another city.
 export function LocateButton({ locale, title }: { locale: string; title: string }) {
   const router = useRouter();
-  const { setLocation } = useSettings();
+  const { setLocation, setHome } = useSettings();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(false);
 
@@ -21,7 +21,10 @@ export function LocateButton({ locale, title }: { locale: string; title: string 
       const pos = await getPosition();
       const p = await reverseGeocodeCoords(pos.coords.latitude, pos.coords.longitude);
       if (!p) { setErr(true); return; }
-      setLocation({ name: p.name, lat: p.lat, lon: p.lon, cc: p.countryCode, slug: p.slug, countrySlug: p.countrySlug, parent: p.parent ?? null });
+      const loc = { name: p.name, lat: p.lat, lon: p.lon, cc: p.countryCode, slug: p.slug, countrySlug: p.countrySlug, parent: p.parent ?? null, address: p.address ?? null };
+      // An explicit "locate me" also refreshes the FIXED home — so the "Mein Standort" card
+      // and a stale/snapped stored home get upgraded to the exact position + street.
+      setLocation(loc); setHome(loc);
       try { sessionStorage.setItem("wg-geo-done", "1"); } catch { /* ignore */ }
       router.push(placeToDashboardUrl(locale, p));
     } catch {

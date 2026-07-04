@@ -61,9 +61,13 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   }
 
   const override = place
-    ? { ...DEFAULT_CITY, name: place.name, lat: place.latitude, lon: place.longitude,
+    // Keep the EXACT request coords (weather/map follow the real GPS point, not the district
+    // centroid); the validated DB place supplies name/slug/parent/country. `addr` = the exact
+    // street (from the detection), shown by the hero instead of the district when present.
+    ? { ...DEFAULT_CITY, name: place.name, lat, lon,
         countryCode: place.countryCode, country: regionName(place.countryCode, locale),
-        countrySlug: place.countrySlug ?? "", slug: place.slug, parent: place.parent ?? null }
+        countrySlug: place.countrySlug ?? "", slug: place.slug, parent: place.parent ?? null,
+        address: (typeof sp.addr === "string" && sp.addr) || null }
     : undefined;
   const { city, forecast, air, alerts, grid } = await loadDashboard(override, locale);
   // A detected/searched city gets its OWN photo (Wikidata P18 — e.g. Marburger Schloss),

@@ -67,8 +67,9 @@ export function HeroCard({
                 </span>
               )}
               <h1 className="flex items-center gap-1.5 text-xl font-semibold text-white drop-shadow sm:text-2xl">
-                {/* District/village → also show which city it belongs to (Wehrda · Marburg). */}
-                {city.parent ? `${city.name} · ${city.parent}` : city.name}
+                {/* Street-precise when detected ("Neue Kasseler Straße · Marburg"); else the
+                    district and the city it belongs to ("Wehrda · Marburg"). */}
+                {city.address ? `${city.address} · ${city.parent ?? city.name}` : city.parent ? `${city.name} · ${city.parent}` : city.name}
                 {country ? `, ${country}` : ""}
                 <MapPin className="h-4 w-4 text-white/70" />
               </h1>

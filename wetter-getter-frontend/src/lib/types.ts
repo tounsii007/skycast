@@ -158,4 +158,6 @@ export interface CityRef {
   population?: number;
   /** City this district/village belongs to — shown as "Name · Parent". */
   parent?: string | null;
+  /** Exact street at the detected GPS point — shown instead of the district when present. */
+  address?: string | null;
 }

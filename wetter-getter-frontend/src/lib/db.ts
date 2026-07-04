@@ -208,6 +208,79 @@ export async function reverseGeocode(lat: number, lon: number): Promise<GeoPlace
   } catch { return null; }
 }
 
+// ── Street-level reverse geocoding (Nominatim) with a persistent cache ─────────────────
+// The places table only knows named towns/districts — never STREETS. For "detect my exact
+// location" we additionally resolve the actual street via OpenStreetMap Nominatim, so the
+// user sees "Neue Kasseler Straße · Marburg" instead of just the district "Waldtal". The
+// result is cached permanently in Postgres, keyed by ~11 m rounded coords, so the external
+// call happens ONCE per spot globally — not once per user. Fully best-effort: on any
+// failure/timeout we return null and the caller keeps the district label.
+let revgeoCacheReady = false;
+async function ensureRevgeoCache(p: Pool): Promise<void> {
+  if (revgeoCacheReady) return;
+  await p.query(`CREATE TABLE IF NOT EXISTS revgeo_cache (
+    key text PRIMARY KEY, street text, resolved_at timestamptz NOT NULL DEFAULT now())`);
+  revgeoCacheReady = true;
+}
+// Nominatim fair-use: ≤1 req/s and a UA identifying the app. Serialize outbound calls with
+// ≥1.1 s spacing (cache HITs skip this entirely, so at real traffic it almost never bites).
+let _nomNext = 0;
+async function nominatimSpacing(): Promise<void> {
+  const now = Date.now();
+  const wait = Math.max(0, _nomNext - now);
+  _nomNext = Math.max(now, _nomNext) + 1100;
+  if (wait) await new Promise((r) => setTimeout(r, wait));
+}
+
+/** The nearest STREET name to these exact coords (or null if none/unreachable). Cached. */
+export async function reverseGeocodeAddress(lat: number, lon: number): Promise<string | null> {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  const key = `${lat.toFixed(4)},${lon.toFixed(4)}`; // ~11 m granularity
+  const p = getPool();
+  if (p) {
+    try {
+      await ensureRevgeoCache(p);
+      const { rows } = await p.query(
+        `SELECT street, extract(epoch from now() - resolved_at) * 1000 AS age_ms FROM revgeo_cache WHERE key = $1`,
+        [key]
+      );
+      const r = rows[0];
+      if (r) {
+        // A found street is permanent; a "no street" (null) is retried weekly (OSM may fill in).
+        const ttl = r.street == null ? 7 * 24 * 3600 * 1000 : Infinity;
+        if (Number(r.age_ms) <= ttl) return r.street ?? null;
+      }
+    } catch { /* fall through to a live lookup */ }
+  }
+  let street: string | null = null;
+  try {
+    await nominatimSpacing();
+    const base = process.env.NOMINATIM_URL || "https://nominatim.openstreetmap.org";
+    const ctrl = new AbortController();
+    const to = setTimeout(() => ctrl.abort(), 4000);
+    const res = await fetch(`${base}/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`, {
+      signal: ctrl.signal,
+      // Nominatim rejects requests without a UA; the URL identifies the app per their policy.
+      headers: { "User-Agent": "WetterGetter.de/2.2 (+https://wettergetter.de)" },
+    }).finally(() => clearTimeout(to));
+    if (res.ok) {
+      const a = (await res.json())?.address ?? {};
+      // Prefer a real street; fall back through finer→coarser named features.
+      street = a.road || a.pedestrian || a.footway || a.path || a.neighbourhood || a.suburb || a.hamlet || null;
+    }
+  } catch { /* network / timeout → cache the miss so we don't hammer OSM */ }
+  if (p) {
+    try {
+      await p.query(
+        `INSERT INTO revgeo_cache (key, street, resolved_at) VALUES ($1, $2, now())
+         ON CONFLICT (key) DO UPDATE SET street = EXCLUDED.street, resolved_at = now()`,
+        [key, street]
+      );
+    } catch { /* best-effort */ }
+  }
+  return street;
+}
+
 // Validate a dashboard/section coordinate + name against the real place store. The overview
 // and section pages are reached with ?lat&lon&name (from geolocation / a shared link). Without
 // this, ANY name in the URL was shown verbatim as a city ("Ridha007"), and any cc as a country

@@ -20,15 +20,19 @@ export async function resolvePage(
   const lat = typeof sp.lat === "string" ? Number(sp.lat) : undefined;
   const lon = typeof sp.lon === "string" ? Number(sp.lon) : undefined;
   const name = typeof sp.name === "string" ? sp.name : undefined;
+  const addr = typeof sp.addr === "string" ? sp.addr : undefined;
 
   let city: CityRef = DEFAULT_CITY;
   if (lat != null && lon != null && !Number.isNaN(lat) && !Number.isNaN(lon)) {
     const place = await resolveCoordPlace(lat, lon, name);
     if (!place) notFound();
     city = {
-      ...DEFAULT_CITY, name: place.name, lat: place.latitude, lon: place.longitude,
+      // Keep the EXACT request coords (map/weather follow the real GPS point, not the
+      // district centroid); the validated DB place supplies name/slug/parent/country.
+      ...DEFAULT_CITY, name: place.name, lat, lon,
       countryCode: place.countryCode, slug: place.slug, countrySlug: place.countrySlug ?? "",
       country: regionName(place.countryCode, locale as Locale), parent: place.parent ?? null,
+      address: addr ?? null,
     };
   }
   return { locale: locale as Locale, dict: getDict(locale as Locale), city };

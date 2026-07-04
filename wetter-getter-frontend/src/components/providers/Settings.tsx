@@ -16,6 +16,8 @@ export interface ActiveLocation {
   countrySlug?: string;
   /** City this district belongs to (e.g. Wehrda → Marburg an der Lahn). */
   parent?: string | null;
+  /** Exact street at the detected GPS point (e.g. "Neue Kasseler Straße"). */
+  address?: string | null;
 }
 
 interface SettingsState {

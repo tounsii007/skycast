@@ -44,10 +44,14 @@ export function Sidebar({ locale, dict, location }: Props) {
 
   const cardSlug = (n: string) => n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const card = home
-    ? { name: home.name, condition: live?.condition ?? "…", temp: live?.temp ?? "–", code: live?.code ?? 0, isDay: live?.isDay ?? true }
+    // `label` = the street when detected ("Neue Kasseler Straße"), else the place name.
+    // `name` stays the place name so the background image (keyed by city slug) still resolves.
+    ? { name: home.name, label: home.address || home.name, condition: live?.condition ?? "…", temp: live?.temp ?? "–", code: live?.code ?? 0, isDay: live?.isDay ?? true }
     : null; // no Berlin default — until the home is detected the card is a detect-prompt
   const homeHref = home
-    ? `/${locale}?lat=${home.lat}&lon=${home.lon}&name=${encodeURIComponent(home.name)}&cc=${home.cc ?? ""}`
+    ? `/${locale}?lat=${home.lat}&lon=${home.lon}&name=${encodeURIComponent(home.name)}&cc=${home.cc ?? ""}` +
+      (home.parent ? `&parent=${encodeURIComponent(home.parent)}` : "") +
+      (home.address ? `&addr=${encodeURIComponent(home.address)}` : "")
     : `/${locale}`;
   // Favourited places first, then the rest of the visited/searched history.
   const isFav = (slug?: string | null) => !!slug && favorites.includes(slug);
@@ -104,7 +108,7 @@ export function Sidebar({ locale, dict, location }: Props) {
             </div>
             <div className="mt-1 flex items-center justify-between">
               <div className="min-w-0">
-                <div className="truncate text-sm font-semibold text-ink">{card.name}</div>
+                <div className="truncate text-sm font-semibold text-ink">{card.label}</div>
                 <div className="truncate text-xs text-ink-muted">{card.condition}</div>
               </div>
               <div className="flex items-center gap-1.5">
