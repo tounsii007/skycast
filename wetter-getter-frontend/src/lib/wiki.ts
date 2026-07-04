@@ -158,13 +158,13 @@ export async function wikiCityImageResult(
     //    real Radès (via redirect) on enwiki; "Bouchoucha" → the film producer "Dora
     //    Bouchoucha" on dewiki but the Tunisian locality on frwiki. So we must NOT stop at
     //    the first hit — we gather all and let the coordinate gate pick the right one.
-    const qids: string[] = [];
-    for (const site of QID_LANGS) {
-      if (overtime()) { transient = true; break; }
-      let q: string | null = null;
-      try { q = await titleToQid(name, site); } catch { transient = true; }
-      if (q && !qids.includes(q)) qids.push(q);
-    }
+    // PARALLEL across languages — a sequential per-language chain is what made a cold render
+    // take many seconds (6 QID + 8 pageimage round-trips one after another). One Promise.all
+    // per stage collapses that to ~one round-trip of wall-clock, so the whole lookup finishes
+    // well within the deadline and reliably lands in the cache.
+    const qidArr = await Promise.all(QID_LANGS.map((site) =>
+      titleToQid(name, site).then((q) => q, () => { transient = true; return null; })));
+    const qids = [...new Set(qidArr.filter((q): q is string => !!q))];
     // 2) Evaluate a candidate QID: coordinate-verify it, then P18, then the lead photo
     //    from ANY language edition via the EXACT per-wiki sitelink titles (so dewiki
     //    "Beja (Tunesien)", enwiki "Béja", arwiki "باجة" are all tried). Filtered (no
@@ -185,18 +185,19 @@ export async function wikiCityImageResult(
       const photoOk = (a: number | null, b: number | null) => near(a, b) || locationVerified;
       // 2a) Wikidata P18 (the curated "image"), coordinate-gated (see MAX_MATCH_KM).
       if (file && photoOk(wLat, wLon)) return commonsImage(file);
-      // 2b) No usable P18 → the per-language lead photos.
+      // 2b) No usable P18 → the per-language lead photos, fetched in PARALLEL. `find` keeps
+      //     IMG_LANGS priority (first language with a coordinate-verified photo wins).
       let titles: Record<string, string> = {};
       try { titles = await qidSitelinks(qid, IMG_LANGS); } catch { transient = true; }
-      for (const site of IMG_LANGS) {
+      const urls = await Promise.all(IMG_LANGS.map((site) => {
         const t = titles[site];
-        if (!t) continue;
-        try {
-          const pi = await wikiPageImage(t, site);
-          if (pi && photoOk(pi.lat ?? wLat, pi.lon ?? wLon)) return pi.url;
-        } catch { transient = true; /* try next language edition */ }
-      }
-      return null;
+        if (!t) return Promise.resolve<string | null>(null);
+        return wikiPageImage(t, site).then(
+          (pi) => (pi && photoOk(pi.lat ?? wLat, pi.lon ?? wLon)) ? pi.url : null,
+          () => { transient = true; return null; }
+        );
+      }));
+      return urls.find((u): u is string => !!u) ?? null;
     };
     for (const qid of qids) {
       if (overtime()) { transient = true; break; }
@@ -210,16 +211,14 @@ export async function wikiCityImageResult(
     //    name pass already REJECTED is deliberately re-evaluated here — the rejection may
     //    have been nothing but missing coordinates on its photos.
     if (verify) {
-      const geoTried = new Set<string>();
-      for (const site of GEO_LANGS) {
+      // Resolve the geosearch candidate QIDs across languages in PARALLEL, then evaluate.
+      const geoQidArr = await Promise.all(GEO_LANGS.map((site) =>
+        geoSearchTitle(name, lat!, lon!, site)
+          .then((title) => (title ? titleToQid(title, site) : null))
+          .then((q) => q, () => { transient = true; return null; })));
+      const geoQids = [...new Set(geoQidArr.filter((q): q is string => !!q))];
+      for (const q of geoQids) {
         if (overtime()) { transient = true; break; }
-        let title: string | null = null;
-        try { title = await geoSearchTitle(name, lat!, lon!, site); } catch { transient = true; }
-        if (!title) continue;
-        let q: string | null = null;
-        try { q = await titleToQid(title, site); } catch { transient = true; }
-        if (!q || geoTried.has(q)) continue;
-        geoTried.add(q);
         const url = await tryQid(q, true);
         if (url) { cache.set(ck, url); return { url, transient: false }; }
       }
