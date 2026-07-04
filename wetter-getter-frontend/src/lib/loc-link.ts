@@ -15,6 +15,6 @@ export function withLoc(href: string, loc: ActiveLocation | null): string {
 // Section slugs that are city-specific (should carry the active location). The overview
 // and the locations manager stay location-agnostic.
 export const CITY_AWARE = new Set([
-  "14-tage-wetter", "wetterkarten", "regenradar", "luftqualitaet",
+  "stundenwetter", "14-tage-wetter", "wetterkarten", "regenradar", "luftqualitaet",
   "pollenflug", "unwetterwarnungen", "sonne-mond", "reise", "widgets",
 ]);
