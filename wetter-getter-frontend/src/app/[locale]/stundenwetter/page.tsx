@@ -7,6 +7,7 @@ import { HourlyMinuteView } from "@/components/hourly/HourlyMinuteView";
 import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
 import { sectionMetadata } from "@/lib/seo";
 import { hourlyStrings } from "@/lib/hourly-i18n";
+import { AdBanner } from "@/components/ads";
 
 export const revalidate = 900; // hourly/minutely data is short-lived
 
@@ -26,6 +27,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <SetActiveLocation name={city.name} lat={city.lat} lon={city.lon} cc={city.countryCode} />
       <PageHeader title={`${s.title} · ${city.name}`} subtitle={s.sub} />
       <HourlyMinuteView data={data} dict={dict} locale={locale} />
+      {/* Ad — final banner before the footer (desktop/tablet). */}
+      <AdBanner className="mt-4 hidden md:block" context={{ pageType: "trends", position: "before-footer" }} />
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { hourlyStrings } from "@/lib/hourly-i18n";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { Temp } from "@/components/ui/Temp";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Professional "Stündlich & Minutengenau" view: a 15-min precipitation nowcast, trend charts
 // (temperature + precipitation), and a full hourly table that surfaces EVERY field Open-Meteo
@@ -131,6 +132,10 @@ export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyR
           </Card>
         </div>
       </section>
+
+      {/* Ad — between the trend charts and the dense hourly table (natural content break). */}
+      <AdBanner className="hidden md:block" context={{ pageType: "trends", position: "after-trends" }} />
+      <AdMobileBanner context={{ pageType: "trends", position: "after-trends" }} />
 
       {/* ── Full hourly table (every field) ── */}
       <Card className="card-pad" hover={false}>
