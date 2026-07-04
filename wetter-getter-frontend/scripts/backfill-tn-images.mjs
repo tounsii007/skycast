@@ -36,8 +36,20 @@ const hav = (aLat, aLon, bLat, bLon) => {
 const commons = (f) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=1280`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// GLOBAL rate limiter: space EVERY Wikimedia request ~350 ms apart (~3/s) regardless of how
+// parallel the callers are, so a batch never bursts and trips Wikimedia's anti-abuse throttle.
+let nextSlot = 0;
+const PACE_MS = 350;
+async function pace() {
+  const now = Date.now();
+  const wait = Math.max(0, nextSlot - now);
+  nextSlot = Math.max(now, nextSlot) + PACE_MS;
+  if (wait) await sleep(wait);
+}
+
 // jget: returns parsed JSON, or throws with `.transient=true` on 429/5xx/network/timeout.
 async function jget(url) {
+  await pace();
   for (let a = 0; a < 3; a++) {
     let res;
     try { res = await fetch(url, { headers: { "User-Agent": "WetterGetter.de/1.0 (image backfill)" }, signal: AbortSignal.timeout(12000) }); }
@@ -113,11 +125,10 @@ for (const r of rows) {
   if (done.has(key)) continue;
   done.add(key); seen++;
   const { url, transient } = await resolveImage(r.name, lat, lon);
-  if (url === null && transient) { skip++; await sleep(900); continue; } // transient → retry later
+  if (url === null && transient) { skip++; continue; } // transient → retry on a later run
   await p.query(`INSERT INTO place_images(key,url,resolved_at) VALUES($1,$2,now()) ON CONFLICT(key) DO UPDATE SET url=EXCLUDED.url, resolved_at=now()`, [key, url]);
   resolved++; if (url) { foto++; } else { kein++; }
-  if (resolved % 10 === 0) process.stdout.write(`\r… ${resolved} verarbeitet (${foto} Foto, ${kein} kein, ${skip} transient-skip)`);
-  await sleep(700);
+  if ((resolved + skip) % 10 === 0) process.stdout.write(`\r… ${resolved} geschrieben (${foto} Foto, ${kein} kein), ${skip} transient-skip`);
 }
 const remaining = (await p.query(`SELECT count(*) c FROM places WHERE country_code='TN' AND id>0 AND name IS NOT NULL AND population >= $1`, [POP_FLOOR])).rows[0].c - done.size;
 console.log(`\nITERATION FERTIG: ${resolved} neu verarbeitet — ${foto} mit Foto, ${kein} definitiv kein Foto, ${skip} transient uebersprungen. Cache jetzt ${done.size} Keys. Grob noch offen: ~${remaining < 0 ? 0 : remaining}`);
