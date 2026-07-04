@@ -5,6 +5,7 @@ import { NAV } from "./nav";
 import { CITIES } from "@/lib/cities";
 import { cityPath, countryPath, countryDisplayName } from "@/lib/seo";
 import { APP_VERSION } from "@/lib/version";
+import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 
 // Countries with a hub page that get a permanent footer link (canonical DB slugs).
 const FOOTER_COUNTRIES: { code: string; slug: string }[] = [
@@ -22,7 +23,14 @@ const FOOTER_COUNTRIES: { code: string; slug: string }[] = [
 
 const FOOTER_CITIES = CITIES.slice(0, 10);
 
+// Legal/trust link labels (de authoritative; en for every other locale).
+const LEGAL_LABELS: Record<string, { about: string; privacy: string; imprint: string; cookies: string }> = {
+  de: { about: "Über uns", privacy: "Datenschutz", imprint: "Impressum", cookies: "Cookie-Einstellungen" },
+  en: { about: "About", privacy: "Privacy", imprint: "Imprint", cookies: "Cookie settings" },
+};
+
 export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
+  const legal = LEGAL_LABELS[locale] ?? LEGAL_LABELS.en;
   const cols: { title: string; links: { href: string; label: string }[] }[] = [
     {
       title: dict.footer.forecasts,
@@ -59,7 +67,14 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
           </nav>
         ))}
       </div>
-      <div className="mx-auto mt-8 flex max-w-[1400px] flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4 text-xs text-ink-muted">
+      {/* Trust / legal row — E-E-A-T + GDPR links. */}
+      <nav aria-label="Legal" className="mx-auto mt-8 flex max-w-[1400px] flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.06] pt-4 text-xs text-ink-muted">
+        <Link href={`/${locale}/ueber-uns`} className="transition hover:text-ink">{legal.about}</Link>
+        <Link href={`/${locale}/datenschutz`} className="transition hover:text-ink">{legal.privacy}</Link>
+        <Link href={`/${locale}/impressum`} className="transition hover:text-ink">{legal.imprint}</Link>
+        <CookieSettingsButton label={legal.cookies} />
+      </nav>
+      <div className="mx-auto mt-4 flex max-w-[1400px] flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
         <span>© {new Date().getFullYear()} WetterGetter.de</span>
         <span>v{APP_VERSION} · {dict.footer.data}</span>
       </div>

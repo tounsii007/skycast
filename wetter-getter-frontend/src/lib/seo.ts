@@ -85,14 +85,46 @@ export function webSiteLd(locale: Locale, name: string, description: string) {
   };
 }
 
+// Social profiles for the Organization `sameAs` — entity/brand signals for Google. Kept
+// env-driven so we never ship fake links: set NEXT_PUBLIC_SOCIAL_* to real profile URLs.
+export function socialProfiles(): string[] {
+  return [
+    process.env.NEXT_PUBLIC_SOCIAL_TWITTER,
+    process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK,
+    process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM,
+    process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN,
+    process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE,
+    process.env.NEXT_PUBLIC_SOCIAL_GITHUB,
+  ].filter((u): u is string => typeof u === "string" && u.startsWith("http"));
+}
+
 export function organizationLd(name: string) {
+  const sameAs = socialProfiles();
+  const email = (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim();
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE}/#organization`,
     name,
+    legalName: name,
     url: SITE,
-    logo: { "@type": "ImageObject", url: `${SITE}/icon.svg` },
+    description:
+      "Präzise Wettervorhersage, Regenradar, Luftqualität, Pollen und 16-Tage-Prognose für Orte weltweit — werbefinanziert, in 15 Sprachen.",
+    // A raster logo is the safest for rich-result consumers (Google prefers PNG/JPG here).
+    logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png`, width: 512, height: 512 },
+    image: `${SITE}/icon-512.png`,
+    areaServed: "Worldwide",
+    ...(sameAs.length ? { sameAs } : {}),
+    ...(email
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            email,
+            contactType: "customer support",
+            availableLanguage: ["de", "en", "fr", "es", "it"],
+          },
+        }
+      : {}),
   };
 }
 

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Cookie, ChevronDown } from "lucide-react";
 import { readConsent, writeConsent, applyConsent } from "@/lib/consent/consent";
@@ -54,7 +55,12 @@ export function ConsentBanner({ locale }: { locale: string }) {
           </span>
           <div className="min-w-0">
             <h2 className="text-sm font-semibold text-ink">{t.title}</h2>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">{t.body}</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
+              {t.body}{" "}
+              <Link href={`/${locale}/datenschutz`} className="text-cyan underline-offset-2 hover:underline">
+                {locale === "de" ? "Datenschutz" : "Privacy"}
+              </Link>
+            </p>
           </div>
         </div>
 
