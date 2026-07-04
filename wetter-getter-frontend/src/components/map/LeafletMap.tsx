@@ -10,15 +10,21 @@ interface LabelItem { marker: any; name: string; priority: number } // priority:
 
 // Modern base-map styles (all key-free). Satellite = Esri World Imagery; the CARTO
 // styles are retina-aware. `sat` marks imagery so labels get a stronger halo.
-interface MapStyle { key: string; url: string; subdomains?: string; maxNativeZoom: number; sat?: boolean; attribution: string }
+// `labelsUrl` = a transparent CARTO "_only_labels" overlay (street/place names). It is
+// added ONLY at close zoom (see LABELS_MIN_ZOOM) so the overview keeps our own
+// decluttered city labels, while zooming in reveals real street names on top.
+interface MapStyle { key: string; url: string; labelsUrl?: string; labelsMaxNativeZoom?: number; subdomains?: string; maxNativeZoom: number; sat?: boolean; attribution: string }
 const MAP_STYLES: Record<string, MapStyle> = {
-  dark: { key: "dark", url: "https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
+  dark: { key: "dark", url: "https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", labelsUrl: "https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
   // Esri imagery ships REAL "Zoom Level Not Supported" placeholder tiles (HTTP 200)
   // beyond the per-region max LOD — cap native zoom at 17 (available worldwide) and
   // let Leaflet upscale beyond that instead of showing the placeholder text.
-  satellite: { key: "satellite", url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", maxNativeZoom: 17, sat: true, attribution: "© Esri, Maxar, Earthstar Geographics" },
-  light: { key: "light", url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
+  // Light label overlay reads best over dark imagery; its own tiles go to z20.
+  satellite: { key: "satellite", url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", labelsUrl: "https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", labelsMaxNativeZoom: 20, maxNativeZoom: 17, sat: true, attribution: "© Esri, Maxar, Earthstar Geographics" },
+  light: { key: "light", url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", labelsUrl: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png", subdomains: "abcd", maxNativeZoom: 20, attribution: "© CARTO / OpenStreetMap" },
 };
+// Below this zoom → our own city labels only; at/above it the street-name overlay fades in.
+const LABELS_MIN_ZOOM = 14;
 const STYLE_LABELS: Record<string, Record<string, string>> = {
   de: { dark: "Dunkel", satellite: "Satellit", light: "Hell" },
   en: { dark: "Dark", satellite: "Satellite", light: "Light" },
@@ -40,6 +46,7 @@ export function LeafletMap({
   const LRef = useRef<any>(null);
   const radarLayer = useRef<any>(null);
   const baseLayer = useRef<any>(null);
+  const streetLabels = useRef<any>(null); // CARTO street-name overlay (close zoom only)
   const labelsRef = useRef<LabelItem[]>([]);
   const [style, setStyle] = useState(() =>
     typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"
@@ -75,6 +82,29 @@ export function LeafletMap({
     }
   }, []);
 
+  // Keep the current style in a ref so the zoom handler (bound once at init) always
+  // reads the live base style when deciding which label overlay to add.
+  const styleRef = useRef(style);
+  useEffect(() => { styleRef.current = style; }, [style]);
+
+  // Add/remove the transparent street-name overlay based on zoom. Kept above the base
+  // + radar tiles but below our own city tooltips (separate Leaflet pane).
+  const syncStreetLabels = useCallback(() => {
+    const map = mapRef.current, L = LRef.current;
+    if (!map || !L) return;
+    const s = MAP_STYLES[styleRef.current] || MAP_STYLES.dark;
+    const want = !!s.labelsUrl && map.getZoom() >= LABELS_MIN_ZOOM;
+    if (want && !streetLabels.current) {
+      streetLabels.current = L.tileLayer(s.labelsUrl, {
+        subdomains: s.subdomains || "abc", maxZoom: 20, maxNativeZoom: s.labelsMaxNativeZoom ?? s.maxNativeZoom,
+      }).addTo(map);
+      streetLabels.current.bringToFront();
+    } else if (!want && streetLabels.current) {
+      map.removeLayer(streetLabels.current);
+      streetLabels.current = null;
+    }
+  }, []);
+
   // Init map (re-init when the location changes).
   useEffect(() => {
     let cancelled = false;
@@ -84,7 +114,7 @@ export function LeafletMap({
       if (cancelled || !elRef.current) return;
       LRef.current = L;
       const map = L.map(elRef.current, {
-        center: [lat, lon], zoom, minZoom: 3, maxZoom: 18, zoomControl: false, attributionControl: false,
+        center: [lat, lon], zoom, minZoom: 3, maxZoom: 20, zoomControl: false, attributionControl: false,
         dragging: interactive, scrollWheelZoom: false, doubleClickZoom: interactive,
         touchZoom: interactive, boxZoom: interactive, keyboard: interactive,
       });
@@ -100,10 +130,11 @@ export function LeafletMap({
         .bindTooltip(name || "", { permanent: true, direction: "right", className: "wg-tt wg-tt-city", offset: [7, 0] });
       if (name) labelsRef.current.push({ marker: center, name, priority: Infinity });
       map.on("zoomend moveend", declutter);
-      setTimeout(() => { if (cancelled || !mapRef.current) return; map.invalidateSize(); declutter(); }, 50);
+      map.on("zoomend", syncStreetLabels);
+      setTimeout(() => { if (cancelled || !mapRef.current) return; map.invalidateSize(); declutter(); syncStreetLabels(); }, 50);
       setReady(true);
     })();
-    return () => { cancelled = true; setReady(false); mapRef.current?.remove(); mapRef.current = null; labelsRef.current = []; };
+    return () => { cancelled = true; setReady(false); mapRef.current?.remove(); mapRef.current = null; streetLabels.current = null; labelsRef.current = []; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lat, lon]);
 
@@ -120,7 +151,10 @@ export function LeafletMap({
     baseLayer.current = L.tileLayer(s.url, { subdomains: s.subdomains || "abc", maxZoom: 20, maxNativeZoom: s.maxNativeZoom }).addTo(mapRef.current);
     baseLayer.current.bringToBack();
     if (elRef.current) elRef.current.dataset.sat = s.sat ? "1" : "";
-  }, [style, ready]);
+    // Rebuild the street-name overlay for the new style (drop the old one first).
+    if (streetLabels.current) { mapRef.current.removeLayer(streetLabels.current); streetLabels.current = null; }
+    syncStreetLabels();
+  }, [style, ready, syncStreetLabels]);
 
   // Nearby city labels (only once the map exists — avoids a fetch-beats-init race).
   useEffect(() => {
