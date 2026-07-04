@@ -3,13 +3,14 @@ import { Plus, ChevronRight } from "lucide-react";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
-import { loadDashboard } from "@/lib/bundle";
+import { loadDashboard, loadWorldGrid } from "@/lib/bundle";
 import { DEFAULT_CITY } from "@/lib/cities";
 import { resolveCoordPlace } from "@/lib/db";
 import { regionName } from "@/lib/utils";
 import { bestImage } from "@/lib/seo-city";
 import { SECTIONS } from "@/components/shell/nav";
 import { HeroCard } from "@/components/weather/HeroCard";
+import { LocationWelcome } from "@/components/weather/LocationWelcome";
 import { NowcastCard } from "@/components/weather/NowcastCard";
 import { CityCard } from "@/components/weather/CityCard";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
@@ -37,6 +38,28 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   // The display then uses DB truth (name, country, slug, parent), never the client text.
   const place = hasCoords ? await resolveCoordPlace(lat, lon, sp.name) : null;
   if (hasCoords && !place) notFound();
+
+  // No location known → NEUTRAL welcome, never a Berlin default. The client GeolocateOnLoad
+  // detects the position and redirects to /{locale}?lat=… to render the real local weather;
+  // the world grid needs no location, so it renders immediately.
+  if (!place) {
+    const grid = await loadWorldGrid();
+    return (
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-5">
+        <Suspense fallback={null}><GeolocateOnLoad locale={locale} /></Suspense>
+        <LocationWelcome locale={locale} />
+        <section>
+          <h2 className="mb-2.5 text-base font-semibold text-ink">{dict.common.worldwide}</h2>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {grid.map(({ city: c, forecast: f }) => (
+              <div key={c.slug} className="h-[228px]"><CityCard city={c} forecast={f} dict={dict} locale={locale} /></div>
+            ))}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   const override = place
     ? { ...DEFAULT_CITY, name: place.name, lat: place.latitude, lon: place.longitude,
         countryCode: place.countryCode, country: regionName(place.countryCode, locale),
