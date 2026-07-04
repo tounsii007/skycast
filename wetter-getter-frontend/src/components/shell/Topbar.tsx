@@ -7,16 +7,14 @@ import { ContextLink } from "./ContextLink";
 import { SECTIONS } from "./nav";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
-import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { BrandMark } from "@/components/ui/BrandMark";
 
 export function Topbar({ locale, dict }: { locale: Locale; dict: Dict }) {
   return (
     <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-white/10 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:px-6" style={{ background: "var(--bar)" }}>
       {/* Mobile brand */}
       <Link href={`/${locale}`} className="flex items-center gap-2 lg:hidden">
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-grad">
-          <WeatherIcon code={0} isDay className="h-4 w-4 text-white" animate={false} />
-        </span>
+        <BrandMark className="h-8 w-8" />
         <span className="text-sm font-bold text-ink">{dict.brand}<span className="text-cyan">.de</span></span>
       </Link>
 

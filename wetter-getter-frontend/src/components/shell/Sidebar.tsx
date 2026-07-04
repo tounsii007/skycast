@@ -11,6 +11,7 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { CITY_IMAGES, imgUrl } from "@/lib/city-images";
 import { useSettings } from "@/components/providers/Settings";
 import { withLoc, CITY_AWARE } from "@/lib/loc-link";
@@ -61,9 +62,7 @@ export function Sidebar({ locale, dict, location }: Props) {
     <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col gap-4 overflow-y-auto border-r border-white/[0.06] px-4 py-5 no-scrollbar lg:flex">
       {/* Logo */}
       <Link href={`/${locale}`} className="flex items-center gap-2 px-2">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary-grad shadow-glow">
-          <WeatherIcon code={0} isDay className="h-5 w-5 text-white" animate={false} />
-        </span>
+        <BrandMark className="h-9 w-9 shadow-glow" />
         <span className="text-[17px] font-bold tracking-tight text-ink">
           {dict.brand}<span className="text-cyan">.de</span>
         </span>
