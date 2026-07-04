@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { isLocale, ROUTE, type Locale } from "@/i18n/config";
-import { countryBySlug, topPlacesByCountry, countryPlaceCount, type CountryInfo, type LinkedPlace } from "./db";
+import { countryBySlug, topPlacesByCountry, countryPlaceCount, resolvePlaceBySlug, type CountryInfo, type LinkedPlace } from "./db";
 import { SITE, altLanguages, countryDisplayName } from "./seo";
 import { CountryHub } from "@/components/pages/CountryHub";
 
@@ -81,6 +81,17 @@ export async function CountryRoute({ params }: { params: P }) {
   const { locale, country } = await params;
   if (!isLocale(locale)) notFound();
   const data = await loadCountryHub(country, locale);
-  if (!data) notFound();
+  if (!data) {
+    // Not a country slug. It may be a PLACE slug reached via an OLD / short link that dropped
+    // the country segment ("/de/wetter/rafraf" instead of "/de/wetter/tunesien/rafraf") — a
+    // stale bookmark, shared URL or history entry from before search emitted the country
+    // segment. Recover it: if a real place carries this slug, permanent-redirect to the
+    // canonical /{weather}/{country}/{place} URL instead of 404ing.
+    const place = await resolvePlaceBySlug(country, country);
+    if (place?.countrySlug) {
+      permanentRedirect(`/${locale}/${ROUTE[locale].weather}/${place.countrySlug}/${place.slug}`);
+    }
+    notFound();
+  }
   return <CountryHub data={data} locale={locale} />;
 }
