@@ -41,6 +41,8 @@ export function Sidebar({ locale, dict, location }: Props) {
       .then((d) => { if (!off && d?.current) setLive(d.current); })
       .catch(() => { /* keep name-only until data arrives */ });
     return () => { off = true; };
+    // Depend on the home coords (primitives), not the object identity — refetch only on a real change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [home?.lat, home?.lon, locale]);
 
   const cardSlug = (n: string) => n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

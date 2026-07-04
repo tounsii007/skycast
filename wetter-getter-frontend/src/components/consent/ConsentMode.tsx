@@ -22,5 +22,8 @@ export function ConsentMode() {
   gtag('set','ads_data_redaction', m!=='granted');
   gtag('set','url_passthrough', true);
 })();`;
+  // In the App Router the root layout IS the correct place for a beforeInteractive script
+  // (there is no pages/_document); the lint rule predates App Router — safe to silence here.
+  // eslint-disable-next-line @next/next/no-before-interactive-script-outside-document
   return <Script id="consent-mode-default" strategy="beforeInteractive">{js}</Script>;
 }
