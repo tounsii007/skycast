@@ -46,7 +46,7 @@ async function fetchJson(url: string, revalidate: number): Promise<any> {
 export async function getForecast(lat: number, lon: number): Promise<ForecastResponse> {
   if (BACKEND_URL) {
     try {
-      return await fetchJson(`${BACKEND_URL}/forecast?lat=${lat}&lon=${lon}`, 900);
+      return await fetchJson(`${BACKEND_URL}/forecast?lat=${lat}&lon=${lon}`, 1800);
     } catch { /* fall through */ }
   }
   try {
@@ -81,7 +81,7 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
     minutely_15: ["precipitation", "precipitation_probability"].join(","),
     forecast_days: "16",
   });
-  const d = await fetchJson(`${OM_FORECAST}?${params}`, 900);
+  const d = await fetchJson(`${OM_FORECAST}?${params}`, 1800); // Wetterdaten: 30 Min Cache
   const cur = d.current ?? {};
   const h = d.hourly ?? {};
   const dy = d.daily ?? {};

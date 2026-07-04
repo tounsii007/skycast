@@ -684,9 +684,10 @@ async function ensurePlaceImages(p: Pool): Promise<void> {
     key text PRIMARY KEY, url text, resolved_at timestamptz NOT NULL DEFAULT now())`);
   placeImagesReady = true;
 }
-// TTLs: a found photo is stable → keep 90 days; a "no photo" is retried weekly (Wikipedia may
-// have just been down / the article may since have gained a picture).
-const IMG_TTL_POS_MS = 90 * 24 * 3600 * 1000;
+// TTLs: a found photo is cached PERMANENTLY (a town's landmark photo doesn't change) — never
+// re-resolved. A "no photo" is retried weekly, since Wikipedia may have just been down or the
+// article may since have gained a picture.
+const IMG_TTL_POS_MS = Infinity;
 const IMG_TTL_NEG_MS = 7 * 24 * 3600 * 1000;
 
 /** Cache lookup. Returns `undefined` on MISS (caller must resolve), `{ url }` on HIT where

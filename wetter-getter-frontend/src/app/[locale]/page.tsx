@@ -21,7 +21,7 @@ import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
 import { GeolocateOnLoad } from "@/components/providers/GeolocateOnLoad";
 import { Suspense } from "react";
 
-export const revalidate = 900;
+export const revalidate = 1800; // Wetterdaten max. 30 Min alt (siehe api.ts fetch-TTL)
 
 export default async function DashboardPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { locale: raw } = await params;

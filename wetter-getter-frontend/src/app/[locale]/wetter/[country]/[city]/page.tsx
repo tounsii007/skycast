@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { cityMetadata, CityRoute, cityStaticParams } from "@/lib/city-shared";
 
-export const revalidate = 900;
+export const revalidate = 1800; // Wetterdaten max. 30 Min alt (siehe api.ts fetch-TTL)
 export const dynamicParams = true;
 
 export function generateStaticParams() {
