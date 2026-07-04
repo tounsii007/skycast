@@ -1,7 +1,7 @@
 import "server-only";
 import type { AirQuality, ForecastResponse, WeatherAlert } from "./types";
 import { mockAir, mockForecast } from "./mock";
-import { codeToKind } from "./weather";
+import { codeToKind, reconcileCurrentCode } from "./weather";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { resolveOfficialAlerts, toAlertLocale } from "./alerts";
@@ -149,7 +149,8 @@ async function openMeteoForecast(lat: number, lon: number): Promise<ForecastResp
       time: cur.time ?? new Date().toISOString(),
       temperature: cur.temperature_2m ?? 0,
       apparentTemperature: cur.apparent_temperature ?? 0,
-      weatherCode: cur.weather_code ?? 0,
+      // Reconcile a "light rain" code that has 0 mm now + a dry nowcast → the real sky state.
+      weatherCode: reconcileCurrentCode(cur.weather_code ?? 0, cur.precipitation ?? 0, cur.cloud_cover ?? 0, minutely),
       isDay: (cur.is_day ?? 1) === 1,
       windSpeed: cur.wind_speed_10m ?? 0,
       windDirection: cur.wind_direction_10m ?? 0,

@@ -17,6 +17,23 @@ export function codeToKind(code: number): WeatherKind {
   return "cloudy";
 }
 
+// Open-Meteo's categorical `current.weather_code` can report light rain/drizzle (51/53/55/61/80)
+// even when `precipitation` is 0 mm AND the radar nowcast (minutely_15) is dry — a contradiction
+// users notice ("Leichter Regen" above a "stays dry" nowcast). When a LIGHT-precip code carries
+// no measurable rain now and none in the next ~hour, trust the quantitative data and show the sky
+// state from cloud cover instead. Moderate/heavy/freezing/thunderstorm codes are always kept.
+export function reconcileCurrentCode(
+  code: number, precipNow: number, cloudCover: number,
+  minutely?: Array<{ precipitation: number }>,
+): number {
+  const isLightPrecipCode = code === 51 || code === 53 || code === 55 || code === 61 || code === 80;
+  if (!isLightPrecipCode || precipNow >= 0.1) return code;
+  const nearTerm = (minutely ?? []).slice(0, 4); // next ~1 h
+  const nearTermDry = nearTerm.length === 0 ? true : nearTerm.every((m) => (m.precipitation ?? 0) < 0.1);
+  if (!nearTermDry) return code; // rain imminent → keep the rain code
+  return cloudCover >= 85 ? 3 : cloudCover >= 50 ? 2 : cloudCover >= 25 ? 1 : 0;
+}
+
 // Localized condition labels (DE/EN/FR) keyed by WMO code buckets.
 const CONDITIONS: Record<Locale, Record<string, string>> = {
   de: {
