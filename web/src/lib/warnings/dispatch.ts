@@ -16,6 +16,8 @@ import { jma } from "./sources/jma";
 import { bom } from "./sources/bom";
 import { metservice } from "./sources/metservice";
 import { wmo } from "./sources/wmo";
+import { backendAlerts } from "./sources/backend";
+import { finalize } from "./types";
 
 export type { Warn, WarnCtx };
 
@@ -40,7 +42,7 @@ async function withFallback(primary: Source, secondary: Source, ctx: WarnCtx): P
   }
 }
 
-export function resolveWarnings(ctx: WarnCtx): Promise<Warn[]> {
+function officialFor(ctx: WarnCtx): Promise<Warn[]> {
   const c = ctx.country;
   if (!c) return Promise.resolve([]);
   switch (c) {
@@ -59,4 +61,23 @@ export function resolveWarnings(ctx: WarnCtx): Promise<Warn[]> {
   }
   if (c in MA) return safe(meteoalarm, ctx); // other EUMETNET members
   return safe(wmo, ctx); // global fallback (≈147 countries)
+}
+
+// Append the backend's derived advisories AFTER the official warnings, dropping any that
+// duplicate an official warning of the same kind+severity, then sort+cap via finalize.
+// With no derived alerts (the default — backend not configured) the official list is
+// returned untouched, so this is a zero-change addition unless WEATHERVIO_BACKEND_ORIGIN
+// is set.
+function mergeDerived(official: Warn[], derived: Warn[]): Warn[] {
+  if (!derived.length) return official;
+  const seen = new Set(official.map((w) => `${w.kind}|${w.severity}`));
+  const extra = derived.filter((w) => !seen.has(`${w.kind}|${w.severity}`));
+  return extra.length ? finalize([...official, ...extra]) : official;
+}
+
+/** Official authority warnings for the place (per-country source), SUPPLEMENTED by the
+ *  weathervio backend's derived /alerts advisories when WEATHERVIO_BACKEND_ORIGIN is set. */
+export async function resolveWarnings(ctx: WarnCtx): Promise<Warn[]> {
+  const [official, derived] = await Promise.all([officialFor(ctx), safe(backendAlerts, ctx)]);
+  return mergeDerived(official, derived);
 }
