@@ -221,3 +221,33 @@ export function climateProse(name: string, months: MonthClimate[], locale: Local
     yearly: `Der wärmste Monat des Jahres ist der ${monthName(warm.month, locale)} (Ø ${Math.round(warm.tMax)}°C), am kühlsten bleibt der ${monthName(cold.month, locale)} (Ø ${Math.round(cold.tMax)}°C).`,
   };
 }
+
+// ---------------------------------------------------------------------------
+// Quick-Facts labels — a compact, machine-extractable <dl> of stable place facts
+// (country, coordinates, timezone, today's range, conditions). Answer engines and
+// featured snippets read these key/value pairs directly. Localized in all 15 locales.
+// ---------------------------------------------------------------------------
+
+export interface QuickFactLabels { heading: string; country: string; coords: string; timezone: string; today: string; conditions: string }
+
+const QUICK_FACTS: Record<Locale, QuickFactLabels> = {
+  de: { heading: "Kurzfakten", country: "Land", coords: "Koordinaten", timezone: "Zeitzone", today: "Heute", conditions: "Wetterlage" },
+  en: { heading: "Quick facts", country: "Country", coords: "Coordinates", timezone: "Time zone", today: "Today", conditions: "Conditions" },
+  "en-us": { heading: "Quick facts", country: "Country", coords: "Coordinates", timezone: "Time zone", today: "Today", conditions: "Conditions" },
+  fr: { heading: "En bref", country: "Pays", coords: "Coordonnées", timezone: "Fuseau horaire", today: "Aujourd'hui", conditions: "Conditions" },
+  es: { heading: "Datos rápidos", country: "País", coords: "Coordenadas", timezone: "Zona horaria", today: "Hoy", conditions: "Condiciones" },
+  it: { heading: "In breve", country: "Paese", coords: "Coordinate", timezone: "Fuso orario", today: "Oggi", conditions: "Condizioni" },
+  nl: { heading: "Snelle feiten", country: "Land", coords: "Coördinaten", timezone: "Tijdzone", today: "Vandaag", conditions: "Omstandigheden" },
+  pt: { heading: "Factos rápidos", country: "País", coords: "Coordenadas", timezone: "Fuso horário", today: "Hoje", conditions: "Condições" },
+  sv: { heading: "Snabbfakta", country: "Land", coords: "Koordinater", timezone: "Tidszon", today: "Idag", conditions: "Förhållanden" },
+  nb: { heading: "Kjappe fakta", country: "Land", coords: "Koordinater", timezone: "Tidssone", today: "I dag", conditions: "Forhold" },
+  pl: { heading: "Szybkie fakty", country: "Kraj", coords: "Współrzędne", timezone: "Strefa czasowa", today: "Dziś", conditions: "Warunki" },
+  ru: { heading: "Кратко", country: "Страна", coords: "Координаты", timezone: "Часовой пояс", today: "Сегодня", conditions: "Условия" },
+  el: { heading: "Γρήγορα στοιχεία", country: "Χώρα", coords: "Συντεταγμένες", timezone: "Ζώνη ώρας", today: "Σήμερα", conditions: "Συνθήκες" },
+  fi: { heading: "Pikatiedot", country: "Maa", coords: "Koordinaatit", timezone: "Aikavyöhyke", today: "Tänään", conditions: "Olosuhteet" },
+  tr: { heading: "Kısa bilgiler", country: "Ülke", coords: "Koordinatlar", timezone: "Saat dilimi", today: "Bugün", conditions: "Koşullar" },
+};
+
+export function quickFactLabels(locale: Locale): QuickFactLabels {
+  return QUICK_FACTS[locale] ?? QUICK_FACTS.en;
+}

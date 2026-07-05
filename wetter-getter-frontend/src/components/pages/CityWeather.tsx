@@ -6,7 +6,7 @@ import { getDict } from "@/i18n/dictionaries";
 import { getForecast, getAir, getAlerts } from "@/lib/api";
 import { codeToLabel } from "@/lib/weather";
 import { nearbyLinkedPlaces, cityDistricts } from "@/lib/db";
-import { forecastNarrative, getClimate, climateTableLabels, climateProse, monthName } from "@/lib/city-content";
+import { forecastNarrative, getClimate, climateTableLabels, climateProse, monthName, quickFactLabels } from "@/lib/city-content";
 import { SITE, cityPath, countryPath, countryDisplayName, breadcrumbLd, placeLd, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroCard } from "@/components/weather/HeroCard";
@@ -117,6 +117,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
   const narrative = forecastNarrative(city.name, forecast, locale);
   const climateLabels = climate ? climateTableLabels(city.name, locale) : null;
   const climateP = climate ? climateProse(city.name, climate, locale) : null;
+  const qf = quickFactLabels(locale);
   const countryLabel = countryDisplayName(city.countryCode, locale) ?? city.country;
   const canonicalUrl = `${SITE}${cityPath(locale, city.countrySlug, city.slug)}`;
   // ISR render time = last-regenerated timestamp; a freshness signal for search + AI.
@@ -138,6 +139,19 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
         <h1 data-speakable className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{cityH1(city.name, locale)}</h1>
         <LocalClock timeZone={forecast.timezone} locale={locale} />
       </div>
+
+      {/* Quick facts — a compact, machine-extractable key/value block for answer
+          engines and featured snippets (stable place facts + today's range). */}
+      <Card className="card-pad mb-4" hover={false}>
+        <h2 className="mb-2 text-sm font-semibold text-ink">{qf.heading} · {city.name}</h2>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm sm:grid-cols-3 lg:grid-cols-5">
+          <div><dt className="text-xs text-ink-muted">{qf.country}</dt><dd className="text-ink">{countryLabel}</dd></div>
+          <div><dt className="text-xs text-ink-muted">{qf.coords}</dt><dd className="text-ink">{city.lat.toFixed(2)}, {city.lon.toFixed(2)}</dd></div>
+          <div><dt className="text-xs text-ink-muted">{qf.timezone}</dt><dd className="text-ink">{forecast.timezone}</dd></div>
+          <div><dt className="text-xs text-ink-muted">{qf.today}</dt><dd className="text-ink">{Math.round(day.tempMax)}° / {Math.round(day.tempMin)}°</dd></div>
+          <div><dt className="text-xs text-ink-muted">{qf.conditions}</dt><dd className="text-ink">{cond}</dd></div>
+        </dl>
+      </Card>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
         <div className="flex min-w-0 flex-col gap-4">

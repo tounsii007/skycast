@@ -384,6 +384,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       )}
 
       {lang === "en" && !variant && (
+        // Quick facts — compact, machine-extractable key/value pairs for answer engines
+        // and featured snippets (stable place facts + current conditions).
+        <dl className="inset-surface grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl p-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
+          <div><dt className="text-xs text-ink-soft">Country</dt><dd className="text-ink">{country}</dd></div>
+          <div><dt className="text-xs text-ink-soft">Coordinates</dt><dd className="text-ink">{city.lat.toFixed(2)}, {city.lon.toFixed(2)}</dd></div>
+          <div><dt className="text-xs text-ink-soft">Time zone</dt><dd className="text-ink">{fc.timezone}</dd></div>
+          <div><dt className="text-xs text-ink-soft">Now</dt><dd className="text-ink">{round(c.temperature)}° · {cond}</dd></div>
+          <div><dt className="text-xs text-ink-soft">Today</dt><dd className="text-ink">{round(today.tempMax)}° / {round(today.tempMin)}°</dd></div>
+        </dl>
+      )}
+
+      {lang === "en" && !variant && (
         <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
           {([["tomorrow", "Tomorrow"], ["weekend", "Weekend"], ["14-days", "14-Day"], ["hourly", "Hourly"]] as const).map(([v, label]) => (
             <Link key={v} href={`${cityPath(city)}/${v}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{label}</Link>
