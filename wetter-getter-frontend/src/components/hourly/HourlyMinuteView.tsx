@@ -83,6 +83,21 @@ function PrecipChart({ hours }: { hours: DetailedHour[] }) {
   );
 }
 
+// Progressive-disclosure column visibility for the dense hourly table. Core columns (time,
+// temp, rain %, mm) always show; the rest reveal as the viewport widens, so a phone sees the
+// essentials without a 13-column horizontal scroll. Header + body cells share these classes.
+const COL = {
+  feels: "hidden sm:table-cell",
+  wind: "hidden sm:table-cell",
+  humidity: "hidden md:table-cell",
+  uv: "hidden md:table-cell",
+  gusts: "hidden lg:table-cell",
+  pressure: "hidden lg:table-cell",
+  dew: "hidden lg:table-cell",
+  cloud: "hidden lg:table-cell",
+  vis: "hidden lg:table-cell",
+} as const;
+
 export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyResponse; dict: Dict; locale: Locale }) {
   const t = hourlyStrings(locale);
   const hours = data.hours;
@@ -124,22 +139,22 @@ export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyR
       <Card className="card-pad" hover={false}>
         <CardTitle className="mb-3">{t.details} <span className="font-normal text-ink-muted">· {t.hours}</span></CardTitle>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] text-left text-sm">
+          <table className="w-full text-left text-sm lg:min-w-[760px]">
             <thead>
               <tr className="border-b border-white/[0.08] text-[11px] uppercase tracking-wide text-ink-muted">
                 <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={t.colTime}>{dict.common.today}</th>
                 <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={t.colTemp}>°C</th>
-                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.common.feelsLike}>{dict.common.feelsLike}</th>
+                <th className={`cursor-help py-2 pr-3 font-medium ${COL.feels}`} data-tooltip={dict.common.feelsLike}>{dict.common.feelsLike}</th>
                 <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.precipChance}><Droplets className="inline h-3.5 w-3.5" /> %</th>
                 <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.precip}>mm</th>
-                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.wind}><WindIcon className="inline h-3.5 w-3.5" /></th>
-                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.gusts}>{dict.metrics.gusts}</th>
-                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.pressure}><Gauge className="inline h-3.5 w-3.5" /></th>
-                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.humidity}>{dict.metrics.humidity}</th>
-                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.dewPoint}>{dict.metrics.dewPoint}</th>
-                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.cloudCover}>{dict.metrics.cloudCover}</th>
-                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.visibility}><Eye className="inline h-3.5 w-3.5" /></th>
-                <th className="cursor-help py-2 font-medium" data-tooltip={dict.metrics.uv}>UV</th>
+                <th className={`cursor-help py-2 pr-3 font-medium ${COL.wind}`} data-tooltip={dict.metrics.wind}><WindIcon className="inline h-3.5 w-3.5" /></th>
+                <th className={`cursor-help py-2 pr-3 font-medium ${COL.gusts}`} data-tooltip={dict.metrics.gusts}>{dict.metrics.gusts}</th>
+                <th className={`cursor-help py-2 pr-3 font-medium ${COL.pressure}`} data-tooltip={dict.metrics.pressure}><Gauge className="inline h-3.5 w-3.5" /></th>
+                <th className={`cursor-help py-2 pr-3 font-medium ${COL.humidity}`} data-tooltip={dict.metrics.humidity}>{dict.metrics.humidity}</th>
+                <th className={`cursor-help py-2 pr-3 font-medium ${COL.dew}`} data-tooltip={dict.metrics.dewPoint}>{dict.metrics.dewPoint}</th>
+                <th className={`cursor-help py-2 pr-3 font-medium ${COL.cloud}`} data-tooltip={dict.metrics.cloudCover}>{dict.metrics.cloudCover}</th>
+                <th className={`cursor-help py-2 pr-3 font-medium ${COL.vis}`} data-tooltip={dict.metrics.visibility}><Eye className="inline h-3.5 w-3.5" /></th>
+                <th className={`cursor-help py-2 font-medium ${COL.uv}`} data-tooltip={dict.metrics.uv}>UV</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
@@ -169,17 +184,17 @@ export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyR
                         <span className="font-semibold text-ink"><Temp c={h.temperature} /></span>
                       </span>
                     </td>
-                    <td className="py-1.5 pr-3 text-ink-muted"><Temp c={h.apparentTemperature} /></td>
+                    <td className={`py-1.5 pr-3 text-ink-muted ${COL.feels}`}><Temp c={h.apparentTemperature} /></td>
                     <td className="py-1.5 pr-3 text-cyan">{h.precipitationProbability}%</td>
                     <td className="py-1.5 pr-3 text-ink-muted">{h.precipitation >= 0.1 ? h.precipitation.toFixed(1) : "–"}</td>
-                    <td className="py-1.5 pr-3 text-ink-muted">{Math.round(h.windSpeed)} <span className="text-[10px] text-ink-faint">{windDirLabel(h.windDirection, locale)}</span></td>
-                    <td className="py-1.5 pr-3 text-ink-muted">{Math.round(h.windGusts)}</td>
-                    <td className="py-1.5 pr-3 text-ink-muted">{Math.round(h.pressure)}</td>
-                    <td className="py-1.5 pr-3 text-ink-muted">{h.humidity}%</td>
-                    <td className="py-1.5 pr-3 text-ink-muted"><Temp c={h.dewPoint} /></td>
-                    <td className="py-1.5 pr-3 text-ink-muted">{h.cloudCover}%</td>
-                    <td className="py-1.5 pr-3 text-ink-muted">{h.visibility >= 1000 ? `${Math.round(h.visibility / 1000)} km` : `${Math.round(h.visibility)} m`}</td>
-                    <td className="py-1.5"><span className="font-medium" style={{ color: uv.color }}>{Math.round(h.uvIndex)}</span></td>
+                    <td className={`py-1.5 pr-3 text-ink-muted ${COL.wind}`}>{Math.round(h.windSpeed)} <span className="text-[10px] text-ink-faint">{windDirLabel(h.windDirection, locale)}</span></td>
+                    <td className={`py-1.5 pr-3 text-ink-muted ${COL.gusts}`}>{Math.round(h.windGusts)}</td>
+                    <td className={`py-1.5 pr-3 text-ink-muted ${COL.pressure}`}>{Math.round(h.pressure)}</td>
+                    <td className={`py-1.5 pr-3 text-ink-muted ${COL.humidity}`}>{h.humidity}%</td>
+                    <td className={`py-1.5 pr-3 text-ink-muted ${COL.dew}`}><Temp c={h.dewPoint} /></td>
+                    <td className={`py-1.5 pr-3 text-ink-muted ${COL.cloud}`}>{h.cloudCover}%</td>
+                    <td className={`py-1.5 pr-3 text-ink-muted ${COL.vis}`}>{h.visibility >= 1000 ? `${Math.round(h.visibility / 1000)} km` : `${Math.round(h.visibility)} m`}</td>
+                    <td className={`py-1.5 ${COL.uv}`}><span className="font-medium" style={{ color: uv.color }}>{Math.round(h.uvIndex)}</span></td>
                   </tr>
                   </Fragment>
                 );
