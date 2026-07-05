@@ -56,13 +56,30 @@ public class UpstreamProxyService {
      * so the caller sees the real upstream status; only connection-level failures throw (and are then
      * retried / circuit-broken).
      */
+    /** Upper bound on the forwarded query string. The upstreams are keyed to our User-Agent
+     *  (MET Norway ToS etc.), so an unbounded query is an amplification lever; 512 chars is
+     *  well above any legitimate forecast request. */
+    private static final int MAX_QUERY_LEN = 512;
+
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
     public ResponseEntity<String> fetch(Host host, String query) {
+        if (query != null && query.length() > MAX_QUERY_LEN) {
+            return ResponseEntity.badRequest().body("{\"error\":\"query_too_long\"}");
+        }
         String url = host.base + (query == null || query.isBlank() ? "" : "?" + query);
+        // Build a concrete URI so RestClient does NOT treat a crafted '{' in the raw query as a
+        // URI-template placeholder (that path threw a 500; the host itself stays fixed, so this
+        // is not an SSRF, only input-hygiene + a clean 400 on malformed queries).
+        final java.net.URI uri;
+        try {
+            uri = java.net.URI.create(url);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body("{\"error\":\"bad_query\"}");
+        }
         try {
             return http.get()
-                    .uri(url)
+                    .uri(uri)
                     .retrieve()
                     .onStatus(status -> true, (req, res) -> { /* forward all statuses; do not throw */ })
                     .toEntity(String.class);

@@ -63,6 +63,14 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_GATEWAY, "Upstream weather provider unavailable", req);
     }
 
+    /** Unmapped path (e.g. a typo, or a disabled endpoint like Swagger in prod) is a 404,
+     *  not a 500 — otherwise every stray request is logged at ERROR and looks like a fault. */
+    @ExceptionHandler(org.springframework.web.servlet.resource.NoResourceFoundException.class)
+    public ResponseEntity<ApiError> notFound(org.springframework.web.servlet.resource.NoResourceFoundException ex,
+                                             HttpServletRequest req) {
+        return build(HttpStatus.NOT_FOUND, "Not found", req);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> generic(Exception ex, HttpServletRequest req) {
         log.error("Unhandled error", ex);

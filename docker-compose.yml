@@ -59,6 +59,11 @@ services:
     image: skycast-api:latest
     environment:
       SERVER_PORT: "8080"
+      # Production hardening profile (Swagger off, CORS without localhost, XFF pinning).
+      SPRING_PROFILES_ACTIVE: prod
+      # Shared secret gating the keyed LLM relay (/api/v1/llm/**). UNSET → relay is 503.
+      # Set it (and the same value on the clients' x-api-key) to enable the copilot relay.
+      COPILOT_RELAY_TOKEN: ${COPILOT_RELAY_TOKEN:-}
     networks: [edge]
     restart: unless-stopped
 

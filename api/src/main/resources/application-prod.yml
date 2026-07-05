@@ -1,0 +1,25 @@
+# Production hardening overrides. Activate with SPRING_PROFILES_ACTIVE=prod (the default
+# profile keeps Swagger + a localhost CORS origin for local development). This closes the
+# LOW-severity deploy-config findings from the security audit.
+
+springdoc:
+  # No public API docs / Swagger UI in production — they only advertise the attack surface
+  # (incl. the keyed /api/v1/llm/** relay) to scanners. Re-enable per-env if a private
+  # staging needs them.
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+skycast:
+  # Browsers may read the public weather JSON only from the real front-ends (both apps call
+  # the API server-side, where CORS does not apply). NO localhost origin in production.
+  cors-origins: "${SKYCAST_CORS_ORIGINS:https://weathervio.com,https://www.weathervio.com,https://wettergetter.de,https://www.wettergetter.de}"
+  rate-limit:
+    # Behind the nginx edge we still read the forwarded client IP, but the trust MUST be pinned
+    # to the edge/LB address(es) so a client cannot spoof X-Forwarded-For to mint a fresh fake
+    # IP per request and bypass the per-IP limit. Set SKYCAST_RATE_LIMIT_TRUSTED_PROXIES to the
+    # nginx/LB IP(s); if the API is ever exposed WITHOUT a sanitizing proxy, set
+    # SKYCAST_RATE_LIMIT_TRUST_FORWARDED_HEADERS=false instead.
+    trust-forwarded-headers: ${SKYCAST_RATE_LIMIT_TRUST_FORWARDED_HEADERS:true}
+    trusted-proxies: ${SKYCAST_RATE_LIMIT_TRUSTED_PROXIES:}
