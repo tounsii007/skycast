@@ -1,0 +1,139 @@
+<title>Monatsumsatz 60 Monate — weathervio &amp; wettergetter.de</title>
+<style>
+  :root{
+    --bg:#0b1120; --panel:#111a2e; --panel2:#0d1526; --line:#233149; --line2:#2f3f5c;
+    --ink:#eef2fb; --mut:#93a2c4; --mut2:#6b7a9c;
+    --wv:#38bdf8; --wg:#c084fc; --rev:#34d399; --con:#8797b8; --warn:#fbbf24;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(120% 90% at 100% 0%,rgba(56,189,248,.10),transparent 55%),
+      radial-gradient(120% 90% at 0% 0%,rgba(192,132,252,.10),transparent 55%),
+      linear-gradient(180deg,#0b1120,#0a0f1c 60%);
+    color:var(--ink);font:15px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:32px 18px 72px;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1000px;margin:0 auto}
+  .eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);font-weight:700}
+  h1{margin:.35rem 0 .3rem;font-size:clamp(23px,3.6vw,32px);letter-spacing:-.02em;text-wrap:balance;font-weight:800}
+  h1 .a{color:var(--wv)} h1 .b{color:var(--wg)}
+  .lede{color:var(--mut);max-width:66ch;font-size:14.5px}
+  .banner{margin:18px 0 6px;padding:12px 16px;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.07);
+    border-radius:12px;font-size:13px;color:#f5e6c0}
+  .banner b{color:var(--warn)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
+  @media(max-width:760px){.cards{grid-template-columns:1fr 1fr}}
+  .card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:15px 16px}
+  .card.base{border-color:rgba(52,211,153,.5)}
+  .card .tier{font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+  .card.base .tier{color:var(--rev)} .card.opt .tier{color:var(--wv)} .card.con .tier{color:var(--con)} .card.rr .tier{color:var(--wg)}
+  .card .big{font-size:25px;font-weight:800;margin:6px 0 0;letter-spacing:-.02em}
+  .card .cap{font-size:11.5px;color:var(--mut);margin-top:3px}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin-top:12px}
+  table{border-collapse:collapse;width:100%;font-size:12.8px;min-width:640px}
+  th,td{padding:7px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{position:sticky;top:0;background:#0e1728;color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em;z-index:2}
+  tbody tr:hover{background:rgba(255,255,255,.02)}
+  .yr td{background:var(--panel2);font-weight:800;color:var(--ink);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);font-size:12px;letter-spacing:.03em}
+  .yr .ys{color:var(--rev)}
+  .sub td{background:rgba(52,211,153,.06);font-weight:700;color:#cfe9df}
+  td.wg{color:#e3d3fb} td.wv{color:#cfeafe} td.base{color:var(--rev);font-weight:700} td.rng{color:var(--mut)}
+  tfoot td{background:#0e1728;font-weight:800;color:var(--ink);border-top:2px solid var(--line2)}
+  .legend{color:var(--mut);font-size:12px;margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+  .legend b{color:var(--ink)}
+  footer{margin-top:30px;color:var(--mut2);font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Monat-für-Monat · Werbeumsatz · Basis-Szenario · 60 Monate</div>
+  <h1>Monatsumsatz 5 Jahre — <span class="a">weathervio</span> + <span class="b">wettergetter.de</span></h1>
+  <p class="lede">Was jeden Monat netto an Werbeumsatz hereinkommen <b>kann</b> (vor Steuern, Hosting- und Betriebskosten). Basis-Szenario mit Saisonalität; die Spanne zeigt konservativ→optimistisch.</p>
+
+  <div class="banner"><b>Schätzung, keine Zusage.</b> Der Betrag hängt an organischem Traffic → an Autorität/Backlinks. Der Sprung Richtung obere Spanne setzt echten Off-Page-Aufbau voraus. Ersetze die Annahmen jederzeit durch deine realen Zahlen (Sessions, RPM, Consent).</p>
+
+  <div class="cards">
+    <div class="card con"><div class="tier">Konservativ · 5 J.</div><div class="big" id="k5">–</div><div class="cap">kumuliert</div></div>
+    <div class="card base"><div class="tier">Basis · 5 Jahre</div><div class="big" id="b5">–</div><div class="cap">kumuliert (wahrscheinlich)</div></div>
+    <div class="card opt"><div class="tier">Optimistisch · 5 J.</div><div class="big" id="o5">–</div><div class="cap">kumuliert (mit Backlinks)</div></div>
+    <div class="card rr"><div class="tier">Run-Rate Monat 60</div><div class="big" id="rr">–</div><div class="cap">Basis, monatlich</div></div>
+  </div>
+
+  <div class="scroll">
+    <table id="tbl">
+      <thead><tr>
+        <th>Monat</th><th>wettergetter</th><th>weathervio</th><th>Kombiniert / Monat (Basis)</th><th>Spanne (Kons.–Opt.)</th><th>Kumuliert (Basis)</th>
+      </tr></thead>
+      <tbody id="body"></tbody>
+      <tfoot id="foot"></tfoot>
+    </table>
+  </div>
+  <div class="legend">
+    <span><b>wettergetter</b> DE/AT/CH · RPM €6 · 2,5 S./Sitzung</span>
+    <span><b>weathervio</b> global · RPM $3,5 (€-Äquiv.) · 2,5 S./Sitzung</span>
+    <span>Spanne: konservativ ≈ 0,36× · optimistisch ≈ 3,0×</span>
+  </div>
+
+  <footer>
+    <b>Modell.</b> Umsatz = Sitzungen × Seiten/Sitzung × Page-RPM. Traffic folgt einer logistischen Rampe (langsamer Start durch Indexierung/Trust, Beschleunigung Monat 7–24, Reife/Plateau Jahr 4–5). Jahres­summen: wettergetter €6,2k / 41,6k / 85,3k / 110k / 125k · weathervio €2,1k / 16,1k / 35,2k / 47k / 54k. Innerhalb des Jahres wird nach Saison verteilt (Winter- &amp; Sommer-Peaks, ±~15 %; Start = Januar angenommen). Beträge auf €10 gerundet, Größenordnung <b>vor Steuern/Kosten</b>. Keine Ranking- oder Umsatzgarantie.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var wgYear=[6200,41600,85300,110000,125000];
+  var wvYear=[2100,16100,35200,47000,54000];
+  // seasonal factors Jan..Dec (weather: winter + summer peaks, spring/autumn troughs)
+  var season=[1.12,1.10,1.00,0.94,0.92,0.98,1.08,1.06,0.95,0.94,1.02,1.10];
+  function monthly(yearTot){
+    var out=[];
+    for(var y=0;y<5;y++){
+      var w=[],sw=0;
+      for(var m=0;m<12;m++){ var cal=(y*12+m)%12; var wt=Math.pow(1.05,m)*season[cal]; w.push(wt); sw+=wt; }
+      for(var m2=0;m2<12;m2++){ out.push(yearTot[y]*w[m2]/sw); }
+    }
+    return out;
+  }
+  var wg=monthly(wgYear), wv=monthly(wvYear);
+  var r10=function(x){return Math.round(x/10)*10;};
+  var eur=function(x){return '€'+r10(x).toLocaleString('de-DE');};
+  var body=document.getElementById('body'), foot=document.getElementById('foot');
+  var cum=0, cumC=0, cumO=0;
+  var yNames=['Jahr 1','Jahr 2','Jahr 3','Jahr 4','Jahr 5'];
+  for(var y=0;y<5;y++){
+    var ywg=0,ywv=0,yb=0;
+    var yStartCum=cum;
+    var frag=document.createDocumentFragment();
+    for(var m=0;m<12;m++){
+      var i=y*12+m;
+      var b=wg[i]+wv[i];
+      cum+=b; cumC+=b*0.36; cumO+=b*3.0;
+      ywg+=wg[i]; ywv+=wv[i]; yb+=b;
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>M'+(i+1)+'</td>'+
+        '<td class="wg">'+eur(wg[i])+'</td>'+
+        '<td class="wv">'+eur(wv[i])+'</td>'+
+        '<td class="base">'+eur(b)+'</td>'+
+        '<td class="rng">'+eur(b*0.36)+' – '+eur(b*3.0)+'</td>'+
+        '<td>'+eur(cum)+'</td>';
+      frag.appendChild(tr);
+    }
+    // year header (insert before its months): show year + year subtotal
+    var hr=document.createElement('tr'); hr.className='yr';
+    hr.innerHTML='<td>'+yNames[y]+'</td><td class="wg">'+eur(ywg)+'</td><td class="wv">'+eur(ywv)+'</td><td class="ys">'+eur(yb)+'</td><td>Jahressumme</td><td>'+eur(cum)+'</td>';
+    body.appendChild(hr);
+    body.appendChild(frag);
+  }
+  // totals
+  var totWg=wgYear.reduce(function(a,b){return a+b;},0);
+  var totWv=wvYear.reduce(function(a,b){return a+b;},0);
+  foot.innerHTML='<tr><td>Σ 5 Jahre</td><td>'+eur(totWg)+'</td><td>'+eur(totWv)+'</td><td>'+eur(totWg+totWv)+'</td><td>'+eur((totWg+totWv)*0.36)+' – '+eur((totWg+totWv)*3.0)+'</td><td>'+eur(cum)+'</td></tr>';
+  // KPI cards
+  document.getElementById('b5').textContent=eur(cum).replace(/€(\d+)\.\d+/, function(_,a){return '€'+a+'k';}); // fallback below
+  var kk=function(x){return '€'+Math.round(x/1000)+'k';};
+  document.getElementById('k5').textContent=kk(cumC);
+  document.getElementById('b5').textContent=kk(cum);
+  document.getElementById('o5').textContent='€'+ (cumO/1e6).toFixed(2).replace('.',',') +'M';
+  document.getElementById('rr').textContent=eur(wg[59]+wv[59])+'/Mon.';
+})();
+</script>

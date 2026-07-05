@@ -1,0 +1,223 @@
+<title>Umsatzprognose 36 Monate — weathervio &amp; wettergetter.de</title>
+<style>
+  :root{
+    --bg:#0b1120; --panel:#111a2e; --panel2:#0d1526; --line:#233149; --line2:#2f3f5c;
+    --ink:#eef2fb; --mut:#93a2c4; --mut2:#6b7a9c;
+    --wv:#38bdf8; --wg:#c084fc; --rev:#34d399; --rev-dim:#1f8f6b; --warn:#fbbf24; --con:#8797b8;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(120% 90% at 100% 0%,rgba(56,189,248,.10),transparent 55%),
+      radial-gradient(120% 90% at 0% 0%,rgba(192,132,252,.10),transparent 55%),
+      linear-gradient(180deg,#0b1120,#0a0f1c 60%);
+    color:var(--ink);font:15px/1.55 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:32px 18px 72px;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1080px;margin:0 auto}
+  .eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);font-weight:700}
+  h1{margin:.35rem 0 .3rem;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em;text-wrap:balance;font-weight:800}
+  h1 .a{color:var(--wv)} h1 .b{color:var(--wg)}
+  .lede{color:var(--mut);max-width:64ch;font-size:14.5px}
+  h2{margin:40px 0 4px;font-size:19px;letter-spacing:-.01em}
+  h2 .n{color:var(--mut2);font-weight:700;margin-right:.5rem}
+  .sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+  .banner{margin:20px 0 8px;padding:13px 16px;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.07);
+    border-radius:12px;font-size:13.3px;color:#f5e6c0}
+  .banner b{color:var(--warn)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px 18px 16px;position:relative;overflow:hidden}
+  .card.base{border-color:rgba(52,211,153,.5);box-shadow:0 0 0 1px rgba(52,211,153,.15) inset}
+  .card .tier{font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+  .card.con .tier{color:var(--con)} .card.base .tier{color:var(--rev)} .card.opt .tier{color:var(--wv)}
+  .card .big{font-size:33px;font-weight:800;margin:8px 0 2px;letter-spacing:-.02em}
+  .card .unit{font-size:14px;color:var(--mut);font-weight:600}
+  .card .run{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+  .card .run b{color:var(--ink);font-weight:700}
+  .chartwrap{border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);padding:16px 14px 10px;margin-top:10px}
+  canvas{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;padding:6px 6px 2px;font-size:12.5px;color:var(--mut)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:3px;border-radius:2px;display:inline-block}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin-top:10px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+  th,td{padding:10px 13px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:var(--panel2);color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em}
+  tbody tr:hover{background:rgba(255,255,255,.02)}
+  tbody .app-wv td:first-child{border-left:3px solid var(--wv)}
+  tbody .app-wg td:first-child{border-left:3px solid var(--wg)}
+  tfoot td{background:var(--panel2);font-weight:800;color:var(--ink);border-top:1px solid var(--line2)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .box{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:16px 18px}
+  .box h3{margin:0 0 10px;font-size:14px;letter-spacing:.02em}
+  .box.lever h3{color:var(--rev)} .box.opt h3{color:var(--wv)}
+  ul{margin:0;padding-left:18px} li{margin:6px 0;font-size:13.3px;color:#d6deef}
+  li b{color:var(--ink)}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px dashed var(--line);font-size:13px}
+  .kv:first-child{border-top:none} .kv .k{color:var(--mut)} .kv .v{font-weight:700;color:var(--ink);text-align:right}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
+  footer{margin-top:36px;color:var(--mut2);font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+  .num{font-weight:700}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Umsatzprognose · werbefinanziert (AdSense · EU-Consent) · Stand 2026-07</div>
+  <h1>36-Monats-Umsatz — <span class="a">weathervio</span> &amp; <span class="b">wettergetter.de</span></h1>
+  <p class="lede">Modell nach den 14 SEO-Iterationen (beide Apps Ø 1,5). Drei Szenarien, transparente Annahmen. Der Haupt-Hebel ist <b>organischer Traffic</b> — und der hängt an <b>Autorität/Backlinks</b>, dem letzten externen Rest zu Note 1,3.</p>
+
+  <div class="banner"><b>Ehrlichkeitshinweis:</b> Das sind <b>Schätzungen mit hoher Streuung</b>, keine Zusagen. Die SEO-Arbeit hebt die erreichbare Decke und beschleunigt die Rampe, garantiert aber keinen konkreten Betrag. Reale Werte hängen an Ranking-Position, RPM (Geo/Consent/Ad-Density), Saisonalität und dem Aufbau echter Backlinks.</p>
+
+  <div class="cards">
+    <div class="card con">
+      <div class="tier">Konservativ</div>
+      <div class="big">≈ €67<span class="unit">k</span></div>
+      <div class="sub" style="margin:0">kumuliert über 36 Monate</div>
+      <div class="run">Monat 36: Run-Rate <b>≈ €4,5k/Mon.</b> (~€54k/Jahr)</div>
+    </div>
+    <div class="card base">
+      <div class="tier">Basis ·&nbsp;<span class="pill" style="color:var(--rev);border-color:rgba(52,211,153,.4)">wahrscheinlich</span></div>
+      <div class="big">≈ €187<span class="unit">k</span></div>
+      <div class="sub" style="margin:0">kumuliert über 36 Monate</div>
+      <div class="run">Monat 36: Run-Rate <b>≈ €11,8k/Mon.</b> (~€142k/Jahr)</div>
+    </div>
+    <div class="card opt">
+      <div class="tier">Optimistisch</div>
+      <div class="big">≈ €555<span class="unit">k</span></div>
+      <div class="sub" style="margin:0">kumuliert über 36 Monate</div>
+      <div class="run">Monat 36: Run-Rate <b>≈ €38k/Mon.</b> (~€455k/Jahr)</div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:8px">Optimistisch setzt voraus, dass <b>Backlinks/Autorität</b> tatsächlich aufgebaut werden (Embed-Widgets, Digital-PR) — sonst gilt Basis/Konservativ.</p>
+
+  <h2><span class="n">1</span>Kumulierter Umsatz über 36 Monate</h2>
+  <div class="sub">Beide Apps kombiniert (weathervio-USD zu 0,92 €/$ umgerechnet). Rampe = langsamer Start (Indexierung/Trust), Beschleunigung ab Monat 7–18, Reife ab Monat 24.</div>
+  <div class="chartwrap">
+    <canvas id="chart" width="1040" height="420" aria-label="Kumulierter Umsatz über 36 Monate, drei Szenarien"></canvas>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--con)"></i> Konservativ</span>
+      <span><i class="dot" style="background:var(--rev)"></i> Basis</span>
+      <span><i class="dot" style="background:var(--wv)"></i> Optimistisch</span>
+    </div>
+  </div>
+
+  <h2><span class="n">2</span>Basis-Szenario nach Jahr &amp; App</h2>
+  <div class="sub">Nettogrößenordnung Werbeumsatz (vor Steuern/Kosten). wv = weathervio (global, €-Äquiv.), wg = wettergetter.de (DE/AT/CH).</div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>App</th><th>Jahr 1</th><th>Jahr 2</th><th>Jahr 3</th><th>Σ 36 Mon.</th><th>Run-Rate M36</th></tr></thead>
+      <tbody>
+        <tr class="app-wg"><td>wettergetter.de</td><td>€6,2k</td><td>€41,6k</td><td>€85,3k</td><td class="num">€133k</td><td>€8,4k/Mon.</td></tr>
+        <tr class="app-wv"><td>weathervio</td><td>€2,1k</td><td>€16,1k</td><td>€35,2k</td><td class="num">€53k</td><td>€3,4k/Mon.</td></tr>
+      </tbody>
+      <tfoot><tr><td>Kombiniert</td><td>≈ €8k</td><td>≈ €58k</td><td>≈ €120k</td><td>≈ €187k</td><td>≈ €11,8k/Mon.</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h2><span class="n">3</span>Annahmen &amp; Treiber</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Modell-Parameter (Basis)</h3>
+      <div class="kv"><span class="k">Seiten / Sitzung</span><span class="v">2,5</span></div>
+      <div class="kv"><span class="k">Page-RPM wettergetter (DE, Tier-1)</span><span class="v">€6,0 / 1.000</span></div>
+      <div class="kv"><span class="k">Page-RPM weathervio (global, blended)</span><span class="v">$3,5 / 1.000</span></div>
+      <div class="kv"><span class="k">Sitzungen/Mon. M36 · wg / wv</span><span class="v">560k / 440k</span></div>
+      <div class="kv"><span class="k">Saisonalität (Winter/Sommer-Peaks)</span><span class="v">± 20 %</span></div>
+      <div class="kv"><span class="k">EU-Consent-Opt-in (in RPM eingepreist)</span><span class="v">~55–70 %</span></div>
+    </div>
+    <div class="box lever">
+      <h3>Was Konservativ → Optimistisch bewegt</h3>
+      <ul>
+        <li><b>Backlinks/Autorität</b> — der größte Hebel; entscheidet, wie viel vom Millionen-Longtail rankt. (Embed-Widgets = natürlicher Backlink-Motor.)</li>
+        <li><b>RPM</b> — Ad-Density, Consent-Rate, Geo-Mix, Ad-Refresh; +30 % realistisch bei sauberer Platzierung.</li>
+        <li><b>Indexierungs-Tempo</b> — wie schnell Google die Millionen City-Seiten aufnimmt &amp; vertraut.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="n">4</span>Zusätzliches Potenzial (nicht im Basis-Modell)</h2>
+  <div class="grid2">
+    <div class="box opt">
+      <h3>Erlös-Optionen obendrauf</h3>
+      <ul>
+        <li><b>wettergetter Premium</b> — werbefreies Abo (die <code>/premium</code>-Seite existiert); schon 0,3–1 % Conversion hebt den ARPU deutlich.</li>
+        <li><b>Embed-Widgets als Lead-/Affiliate-Kanal</b> — Reisewetter, Ausrüstung, Versicherungen.</li>
+        <li><b>Affiliate</b> im Reise-/Outdoor-Kontext (Dim-relevante Seiten sind vorhanden).</li>
+      </ul>
+      <p class="sub" style="margin:8px 0 0">Realistischer Aufschlag: <b>+20 bis +50 %</b> auf den Werbeumsatz, wenn aktiv verfolgt.</p>
+    </div>
+    <div class="box">
+      <h3>Warum Weather trotz Volumen moderat monetarisiert</h3>
+      <ul>
+        <li>Hohe Reichweite, aber <b>niedrigere CPMs</b> als Finanz/Versicherung.</li>
+        <li>Starker Wettbewerb (wetter.de/.com, AccuWeather) — Chance liegt im <b>Longtail</b> kleiner Orte.</li>
+        <li>Wiederkehrende Kurzbesuche → viele Impressions, aber kurze Sessions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <b>Methodik &amp; Vorbehalt.</b> Werbeumsatz = Sitzungen × Seiten/Sitzung × Page-RPM, mit logistischer Traffic-Rampe über 36 Monate; drei Szenarien skalieren Traffic (Konservativ ≈ 0,36×, Optimistisch ≈ 3,0× Basis) und RPM. Zahlen sind gerundete Größenordnungen <b>vor Steuern, Hosting- und Betriebskosten</b>. Keine Ranking-, Traffic- oder Umsatzgarantie — die tatsächlichen Werte können deutlich abweichen. Der Sprung ins optimistische Band setzt den Aufbau echter <b>Backlinks/Autorität</b> voraus (der externe Rest zu Note 1,3, dokumentiert in <code>auswertung/seo-monitoring-und-offpage.md</code>).
+  </footer>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('chart'), ctx=cv.getContext('2d');
+  var W=cv.width, H=cv.height, padL=64, padR=88, padT=18, padB=34;
+  // Base combined monthly revenue (€), 36 months — year totals: 8.3k / 57.7k / 120.5k.
+  var yearTot=[8333,57732,120509];
+  var base=[];
+  for(var y=0;y<3;y++){
+    var w=[], sw=0;
+    for(var m=0;m<12;m++){ var g=Math.pow(1.11,m); w.push(g); sw+=g; }
+    for(var m2=0;m2<12;m2++){ base.push(yearTot[y]*w[m2]/sw); }
+  }
+  var scen=[
+    {name:'con', k:0.36, col:'#8797b8', lw:2},
+    {name:'base',k:1.00, col:'#34d399', lw:3},
+    {name:'opt', k:3.00, col:'#38bdf8', lw:2.5}
+  ];
+  // cumulative
+  function cum(arr,k){var o=[],s=0;for(var i=0;i<arr.length;i++){s+=arr[i]*k;o.push(s);}return o;}
+  var series=scen.map(function(s){return {col:s.col,lw:s.lw,data:cum(base,s.k)};});
+  var maxY=series[2].data[35]*1.06;
+  function X(m){return padL+(W-padL-padR)*(m/35);}
+  function Y(v){return H-padB-(H-padT-padB)*(v/maxY);}
+  // grid + y labels (€k)
+  ctx.strokeStyle='#233149'; ctx.fillStyle='#6b7a9c'; ctx.font='11px ui-sans-serif,system-ui,sans-serif'; ctx.lineWidth=1;
+  var steps=5;
+  for(var i=0;i<=steps;i++){
+    var v=maxY*i/steps, yy=Y(v);
+    ctx.beginPath(); ctx.moveTo(padL,yy); ctx.lineTo(W-padR,yy); ctx.globalAlpha=i?0.5:0.9; ctx.stroke(); ctx.globalAlpha=1;
+    ctx.textAlign='right'; ctx.fillText('€'+Math.round(v/1000)+'k', padL-8, yy+3);
+  }
+  // x labels (months)
+  ctx.textAlign='center';
+  [0,6,12,18,24,30,35].forEach(function(m){
+    ctx.fillText((m+1), X(m), H-padB+18);
+  });
+  ctx.fillStyle='#6b7a9c'; ctx.fillText('Monat', (padL+W-padR)/2, H-6);
+  // area under base
+  var b=series[1];
+  var grad=ctx.createLinearGradient(0,padT,0,H-padB);
+  grad.addColorStop(0,'rgba(52,211,153,.22)'); grad.addColorStop(1,'rgba(52,211,153,0)');
+  ctx.beginPath(); ctx.moveTo(X(0),Y(b.data[0]));
+  for(var m=1;m<36;m++){ctx.lineTo(X(m),Y(b.data[m]));}
+  ctx.lineTo(X(35),H-padB); ctx.lineTo(X(0),H-padB); ctx.closePath();
+  ctx.fillStyle=grad; ctx.fill();
+  // lines
+  series.forEach(function(s){
+    ctx.beginPath();
+    for(var m=0;m<36;m++){var xx=X(m),yy=Y(s.data[m]); if(m===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}
+    ctx.strokeStyle=s.col; ctx.lineWidth=s.lw; ctx.lineJoin='round'; ctx.stroke();
+    // endpoint dot + label
+    var ex=X(35), ey=Y(s.data[35]);
+    ctx.beginPath(); ctx.arc(ex,ey,3.5,0,6.29); ctx.fillStyle=s.col; ctx.fill();
+    ctx.textAlign='left'; ctx.fillStyle=s.col; ctx.font='700 12px ui-sans-serif,system-ui,sans-serif';
+    ctx.fillText('€'+Math.round(s.data[35]/1000)+'k', ex+8, ey+4);
+    ctx.font='11px ui-sans-serif,system-ui,sans-serif';
+  });
+})();
+</script>
