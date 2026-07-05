@@ -19,6 +19,7 @@ import { seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
+import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
@@ -374,6 +375,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           <p data-speakable className="mt-2 max-w-3xl text-sm text-ink-soft">{vLead ?? summary}</p>
         </div>
       </header>
+
+      {lang === "en" && !variant && (
+        // Evergreen, non-live climate context (latitude/hemisphere-seeded, varied per city)
+        // so each indexable page carries distinguishing prose beyond the interpolated live
+        // numbers — the mitigation for Google's "templated at scale" Helpful-Content signal.
+        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{cityClimateIntro(city.name, country, city.lat)}</p>
+      )}
 
       {lang === "en" && !variant && (
         <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
