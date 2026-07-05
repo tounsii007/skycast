@@ -165,6 +165,11 @@ export function webPageLd(url: string, name: string, dateModified: string, local
     inLanguage: LOCALE_META[locale].htmlLang,
     dateModified,
     isPartOf: { "@id": `${SITE}/#website` },
+    // Attribute the content to the operator entity (E-E-A-T). We attribute to the
+    // Organization rather than inventing a named person — a fabricated author byline is
+    // itself a trust violation Google penalizes. A real named expert is an operator step.
+    publisher: { "@id": `${SITE}/#organization` },
+    author: { "@id": `${SITE}/#organization` },
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["[data-speakable]"] },
   };
 }
