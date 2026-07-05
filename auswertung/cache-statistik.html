@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache-Speicher-Statistik — weathervio vs. wettergetter.de</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a30; --panel2:#0e1526; --line:#25314f;
+    --ink:#e8edf9; --mut:#93a0bd; --wv:#38bdf8; --wg:#c084fc;
+    --ram:#34d399; --disk:#fbbf24; --client:#60a5fa; --warn:#f87171; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0b1020,#0a0f1d 40%);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:32px 20px 80px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header.hero{padding:24px 26px;border:1px solid var(--line);border-radius:var(--radius);
+    background:radial-gradient(120% 140% at 0% 0%,rgba(52,211,153,.14),transparent 55%),
+               radial-gradient(120% 140% at 100% 0%,rgba(192,132,252,.14),transparent 55%),var(--panel)}
+  h1{margin:0 0 6px;font-size:24px;letter-spacing:-.2px}
+  .sub{color:var(--mut);font-size:14px}
+  h2{margin:34px 0 6px;font-size:19px;display:flex;align-items:center;gap:10px}
+  h2 .dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+  h3{margin:22px 0 8px;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+  .note{margin:14px 0;padding:12px 16px;border-radius:10px;border:1px solid;font-size:13.5px}
+  .note.info{border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.08)}
+  .note.warn{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+  .note.ok{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin-top:8px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}
+  th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--panel2);color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em}
+  tbody tr:hover{background:rgba(255,255,255,.02)}
+  tfoot td{background:var(--panel2);font-weight:700}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12px;color:#cfe0ff}
+  .r{text-align:right;white-space:nowrap}
+  .tier{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+  .t-ram{background:rgba(52,211,153,.16);color:var(--ram);border:1px solid rgba(52,211,153,.4)}
+  .t-disk{background:rgba(251,191,36,.16);color:var(--disk);border:1px solid rgba(251,191,36,.4)}
+  .t-client{background:rgba(96,165,250,.16);color:var(--client);border:1px solid rgba(96,165,250,.4)}
+  .bad{color:var(--warn);font-weight:600}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;font-size:13px;color:var(--mut)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  /* bar chart */
+  .bars{margin-top:10px;display:grid;gap:8px}
+  .bar{display:grid;grid-template-columns:190px 1fr 78px;align-items:center;gap:10px;font-size:12.5px}
+  .bar .lbl{color:var(--mut);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .track{height:16px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+  .fill{height:100%;border-radius:6px}
+  .bar .val{font-weight:700;text-align:right}
+  footer{margin-top:40px;color:var(--mut);font-size:12.5px;text-align:center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  @media(max-width:780px){.grid2{grid-template-columns:1fr}.bar{grid-template-columns:120px 1fr 66px}}
+  .card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:16px 18px}
+  .card.wv{border-top:3px solid var(--wv)} .card.wg{border-top:3px solid var(--wg)}
+  .kpi{font-size:26px;font-weight:800;margin:4px 0}
+  .kpi.wv{color:var(--wv)} .kpi.wg{color:var(--wg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Cache-Speicher-Statistik</h1>
+  <div class="sub">Wie viel Speicher kann jeder Cache pro App maximal belegen — <b>weathervio</b> vs. <b>wettergetter.de</b> · Stand 2026-07-05</div>
+</header>
+
+<div class="note info">
+  <b>Methodik &amp; Vorbehalt:</b> Alle Werte sind <b>Obergrenzen-Schätzungen</b> = <code>max. Einträge × ~Eintragsgröße</code> (bzw. Browser-/DB-Kontingente), keine Live-Messung.
+  Eintragsgrößen-Annahmen: aggregierte Wetter-JSON ≈ <b>40 KB</b>, berechneter Klima-Brief ≈ <b>4 KB</b>, Foto-/Straßen-URL-Zeile ≈ <b>0,3 KB</b>, Flaggen-SVG ≈ <b>0,35 KB</b>, JS-Bundle+Fonts (Service-Worker) ≈ <b>5–20 MB</b>.
+  Drei Speicher-Ebenen werden unterschieden:
+  <span class="tier t-ram">Server-RAM</span> (pro Prozess/Instanz) ·
+  <span class="tier t-disk">Server-Disk</span> (Next-Cache + Postgres, pro Deploy) ·
+  <span class="tier t-client">Client</span> (pro Browser/Gerät).
+</div>
+
+<!-- ===================== WEATHERVIO ===================== -->
+<h2><span class="dot" style="background:var(--wv)"></span> weathervio (<code>web/</code>)</h2>
+
+<div class="scroll">
+<table>
+  <thead><tr><th>Cache</th><th>Ebene</th><th>Inhalt</th><th class="r">Max. Einträge</th><th class="r">~ / Eintrag</th><th class="r">~ Max-Speicher</th><th>TTL</th></tr></thead>
+  <tbody>
+    <tr><td><code>resilientCache</code> (_upstream)</td><td><span class="tier t-ram">Server-RAM</span></td><td>Letzte gute Upstream-JSON (grid/pro/aviation/severe/history/climate)</td><td class="r">200 (FIFO)</td><td class="r">~40 KB</td><td class="r"><b>~8 MB</b></td><td>30 min stale</td></tr>
+    <tr><td><code>climate-server</code> cache + trendCache</td><td><span class="tier t-ram">Server-RAM</span></td><td>Berechnete Klima-Briefs / Trends</td><td class="r">500 + 500</td><td class="r">~4 KB</td><td class="r"><b>~3 MB</b></td><td>30 min / 1 J / 7 T</td></tr>
+    <tr><td>Intl.DateTimeFormat / Copilot-Cooldowns / Stats-Puffer</td><td><span class="tier t-ram">Server-RAM</span></td><td>Formatter-Reuse, LLM-Cooldowns, BigInt-Zähler</td><td class="r">~50–500</td><td class="r">&lt;1 KB</td><td class="r">~0,3 MB</td><td>—/Cooldown/10 s-Flush</td></tr>
+    <tr><td><code>api_stats/view_stats/web_vitals/feedback/push</code></td><td><span class="tier t-disk">Server-Disk</span></td><td>Persistente Zähler/Votes/Push-Subs (Postgres)</td><td class="r">wächst</td><td class="r">~0,1 KB</td><td class="r">~1–50 MB</td><td>permanent</td></tr>
+    <tr><td>Next fetch-/ISR-Cache</td><td><span class="tier t-disk">Server-Disk</span></td><td>Live-Wetter-Fetches + gerenderte SEO-Seiten (<code>.next/cache</code>)</td><td class="r">LRU-begrenzt</td><td class="r">~5–60 KB</td><td class="r">~0,1–2 GB*</td><td>15 min–1 J</td></tr>
+    <tr><td>Hook-Mem-Cache (<code>hooks.ts</code>)</td><td><span class="tier t-client">Client</span></td><td>Forecast/Air über Remounts (JS-Heap)</td><td class="r">~5–10</td><td class="r">~40 KB</td><td class="r">~0,4 MB</td><td>60 s</td></tr>
+    <tr><td>Last-Known-Good + Prefs (<code>localStorage</code>)</td><td><span class="tier t-client">Client</span></td><td><code>lastForecast/lastAir/lkg</code> + consent/locale/place/units/…</td><td class="r">~15 Keys</td><td class="r">~40/15 KB</td><td class="r">~0,15 MB</td><td>24 h / kein TTL</td></tr>
+    <tr><td>Copilot-Chat (<code>sessionStorage</code>)</td><td><span class="tier t-client">Client</span></td><td>Chat-Transkript der Session</td><td class="r">1</td><td class="r">~0,5 MB</td><td class="r">~0,5 MB</td><td>Session</td></tr>
+    <tr><td><b>Service Worker</b> (<code>skycast-precache/-runtime-v1</code>)</td><td><span class="tier t-client">Client</span></td><td>Precache (/, Icons) + Runtime SWR (JS-Chunks, Fonts, SVG)</td><td class="r">Assets</td><td class="r">—</td><td class="r"><b>~5–20 MB</b></td><td>bis Version-Bump</td></tr>
+    <tr><td><b>Flaggen</b> (<code>/api/tiles/flag</code>, HTTP-Cache)</td><td><span class="tier t-client">Client</span></td><td>~250 Länder-SVGs, <b>immutable 10 J</b></td><td class="r">~250</td><td class="r">~0,35 KB</td><td class="r">~0,1 MB</td><td><b>für immer</b></td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5">Summe <span class="tier t-ram">Server-RAM</span> (hart gedeckelt)</td><td class="r">~11 MB</td><td></td></tr>
+    <tr><td colspan="5">Summe <span class="tier t-client">Client</span> pro Browser (SW-dominiert)</td><td class="r">~6–21 MB</td><td></td></tr>
+  </tfoot>
+</table>
+</div>
+
+<!-- ===================== WETTERGETTER ===================== -->
+<h2><span class="dot" style="background:var(--wg)"></span> wettergetter.de (<code>wetter-getter-frontend/</code>)</h2>
+
+<div class="scroll">
+<table>
+  <thead><tr><th>Cache</th><th>Ebene</th><th>Inhalt</th><th class="r">Max. Einträge</th><th class="r">~ / Eintrag</th><th class="r">~ Max-Speicher</th><th>TTL</th></tr></thead>
+  <tbody>
+    <tr><td><code>wiki.ts</code> Foto-URL-Map</td><td><span class="tier t-ram">Server-RAM</span></td><td>Aufgelöste City-Hero-Foto-URLs</td><td class="r bad">KEIN Cap</td><td class="r">~0,35 KB</td><td class="r bad">~3,5 MB @10k · ~35 MB @100k</td><td class="bad">kein TTL (Prozess-Laufzeit)</td></tr>
+    <tr><td><code>_admin1Cache</code> + <code>_primaryCc</code> Maps</td><td><span class="tier t-ram">Server-RAM</span></td><td>Region-Namen / primäre Länder-Codes je Slug</td><td class="r">~Tausende</td><td class="r">~0,1 KB</td><td class="r">&lt;2 MB</td><td>Prozess-Laufzeit</td></tr>
+    <tr><td><code>place_images</code> (Postgres)</td><td><span class="tier t-disk">Server-Disk</span></td><td>Foto-URL je Ort — <b>permanent</b> (gefunden ∞, NULL 7 T)</td><td class="r">bis 4,7 Mio.</td><td class="r">~0,3 KB</td><td class="r"><b>~bis 1,4 GB*</b></td><td>permanent</td></tr>
+    <tr><td><code>revgeo_cache</code> (Postgres)</td><td><span class="tier t-disk">Server-Disk</span></td><td>Straße je Koordinate (4 Dez.) — permanent, NULL 7 T</td><td class="r">wächst</td><td class="r">~0,1 KB</td><td class="r">~10–200 MB*</td><td>permanent</td></tr>
+    <tr><td>Next fetch-/ISR-Cache</td><td><span class="tier t-disk">Server-Disk</span></td><td>Forecast/Alerts/Ensemble/Klima-Fetches + City-HTML (<code>.next/cache</code>)</td><td class="r">LRU-begrenzt</td><td class="r">~5–60 KB</td><td class="r">~0,1–2 GB*</td><td>15 min–30 T</td></tr>
+    <tr><td>newsletter/feedback/vitals/server_errors (Postgres)</td><td><span class="tier t-disk">Server-Disk</span></td><td>Persistenz (kein Cache i. e. S.)</td><td class="r">wächst</td><td class="r">~0,2 KB</td><td class="r">~1–50 MB</td><td>permanent</td></tr>
+    <tr><td>Prefs + Flags (<code>local</code>/<code>sessionStorage</code>)</td><td><span class="tier t-client">Client</span></td><td><code>wg-theme/unit/fav/loc/consent/lang</code> + <code>wg-geo-done/lang-auto</code></td><td class="r">~12 Keys</td><td class="r">&lt;1 KB</td><td class="r">&lt;0,1 MB</td><td>kein TTL / Session</td></tr>
+    <tr><td><b>Flaggen</b> (<code>/api/flag</code>, HTTP-Cache) <span style="color:var(--ram)">NEU</span></td><td><span class="tier t-client">Client</span></td><td>~250 Länder-SVGs, <b>immutable 10 J</b> (vorher direkt flagcdn)</td><td class="r">~250</td><td class="r">~0,35 KB</td><td class="r">~0,1 MB</td><td><b>für immer</b></td></tr>
+    <tr><td>Service Worker</td><td><span class="tier t-client">Client</span></td><td><b>keiner</b> — kein Client-Asset-Cache</td><td class="r">—</td><td class="r">—</td><td class="r">0 MB</td><td>—</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5">Summe <span class="tier t-ram">Server-RAM</span> (wiki-Cache <b class="bad">ungedeckelt</b>)</td><td class="r">~2–5 MB typ. · <span class="bad">unbounded</span></td><td></td></tr>
+    <tr><td colspan="5">Summe <span class="tier t-client">Client</span> pro Browser (kein SW)</td><td class="r">~0,2 MB</td><td></td></tr>
+  </tfoot>
+</table>
+</div>
+
+<p style="color:var(--mut);font-size:12px;margin-top:6px">* Server-Disk-Werte skalieren mit der Nutzung (Anzahl besuchter Orte / gecachte Routen) und sind LRU- bzw. datenmengenbegrenzt, kein fixer RAM-Verbrauch.</p>
+
+<!-- ===================== VERGLEICH ===================== -->
+<h2>Vergleich der größten Caches (~Max-Speicher)</h2>
+<div class="legend">
+  <span><i style="width:10px;height:10px;border-radius:3px;background:var(--ram);display:inline-block"></i> Server-RAM</span>
+  <span><i style="width:10px;height:10px;border-radius:3px;background:var(--client);display:inline-block"></i> Client</span>
+</div>
+<div class="bars">
+  <div class="bar"><span class="lbl">wv · Service Worker</span><div class="track"><div class="fill" style="width:100%;background:var(--client)"></div></div><span class="val">~20 MB</span></div>
+  <div class="bar"><span class="lbl">wg · wiki-Cache (unbounded)</span><div class="track"><div class="fill" style="width:60%;background:linear-gradient(90deg,var(--ram),var(--warn))"></div></div><span class="val">~3–35 MB</span></div>
+  <div class="bar"><span class="lbl">wv · resilientCache</span><div class="track"><div class="fill" style="width:40%;background:var(--ram)"></div></div><span class="val">~8 MB</span></div>
+  <div class="bar"><span class="lbl">wv · climate-server</span><div class="track"><div class="fill" style="width:15%;background:var(--ram)"></div></div><span class="val">~3 MB</span></div>
+  <div class="bar"><span class="lbl">wg · admin1/primaryCc</span><div class="track"><div class="fill" style="width:10%;background:var(--ram)"></div></div><span class="val">&lt;2 MB</span></div>
+  <div class="bar"><span class="lbl">wv · Client localStorage/session</span><div class="track"><div class="fill" style="width:5%;background:var(--client)"></div></div><span class="val">~0,7 MB</span></div>
+  <div class="bar"><span class="lbl">bde · Flaggen (für immer)</span><div class="track"><div class="fill" style="width:1%;background:var(--client)"></div></div><span class="val">~0,1 MB</span></div>
+</div>
+
+<div class="grid2">
+  <div class="card wv">
+    <div style="color:var(--mut);font-size:12px">weathervio · Server-RAM (hart gedeckelt)</div>
+    <div class="kpi wv">~11 MB</div>
+    <div style="color:var(--mut);font-size:12.5px">Client pro Browser: ~6–21 MB (Service-Worker-dominiert)</div>
+  </div>
+  <div class="card wg">
+    <div style="color:var(--mut);font-size:12px">wettergetter · Server-RAM (typisch)</div>
+    <div class="kpi wg">~2–5 MB</div>
+    <div style="color:var(--mut);font-size:12.5px">Client pro Browser: ~0,2 MB (kein SW) · aber wiki-Cache ungedeckelt</div>
+  </div>
+</div>
+
+<!-- ===================== FAZIT / OPTIMIERUNG ===================== -->
+<h2>Optimierungen &amp; Erkenntnisse</h2>
+<div class="note ok"><b>✅ Erledigt — Flaggen für immer gecacht (beide Apps):</b> weathervio via <code>/api/tiles/flag</code> und wettergetter neu via <code>/api/flag</code> — je <code>Cache-Control: max-age=315360000, immutable</code> (10 Jahre). ~250 Länder-Flaggen werden pro Browser einmal geladen und nie wieder über die Leitung angefragt (~0,1 MB, dauerhaft). wettergetter lud sie vorher direkt von flagcdn (Caching nicht unter unserer Kontrolle).</div>
+<div class="note warn"><b>⚠️ Offene Optimierung — wettergetter <code>wiki.ts</code>-Foto-Cache ist ungedeckelt:</b> ein <code>Map</code> ohne Cap und ohne TTL, das über die Prozess-Laufzeit mit jeder besuchten Stadt wächst (bei 100k distinct Städten ~35 MB RAM pro Instanz). Empfehlung: LRU-Cap (z. B. 5.000 Einträge) — die persistente <code>place_images</code>-Postgres-Tabelle bleibt ohnehin die dauerhafte Quelle, der In-Memory-Map ist nur ein Hot-Path-Beschleuniger. (Bewusst NICHT in diesem Durchlauf geändert — nur Flaggen waren beauftragt.)</div>
+<div class="note info"><b>Struktureller Unterschied:</b> weathervios Client-Fußabdruck ist größer (Service-Worker-Asset-Cache + LKG), dafür sind die Server-RAM-Caches <b>alle hart gedeckelt</b> (200/500 Einträge). wettergetter hat <b>keinen</b> Client-Asset-Cache (minimaler Browser-Fußabdruck), verlagert die Persistenz aber auf <b>permanente Postgres-Cache-Tabellen</b> (Disk, bis ~GB) und hat mit dem ungedeckelten wiki-Map die einzige theoretisch unbounded Server-RAM-Stelle.</div>
+
+<footer>
+  Schätzungen auf Basis der Cache-Caps im Code (<code>MAX_CACHE_ENTRIES=200</code>, <code>MAX_ENTRIES=500</code>, <code>IMG_TTL_POS_MS=Infinity</code> …) · <code>auswertung/cache-statistik.html</code>
+</footer>
+
+</div>
+</body>
+</html>
