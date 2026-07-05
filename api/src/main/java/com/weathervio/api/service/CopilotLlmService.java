@@ -55,10 +55,15 @@ public class CopilotLlmService {
         });
     }
 
+    // Gemini model ids are alphanumerics + '.', '_', '-' only (e.g. "gemini-2.5-flash").
+    // Reject anything else so a caller-supplied "model" cannot inject '/', ':', '?', '..'
+    // into the upstream path/query (path-injection on the Google host with our key).
+    private static final java.util.regex.Pattern GEMINI_MODEL = java.util.regex.Pattern.compile("^[a-zA-Z0-9._-]{1,64}$");
+
     @CircuitBreaker(name = "open-meteo")
     public ResponseEntity<String> gemini(String model, String body) {
         if (geminiKey.isBlank()) return notConfigured("gemini");
-        String m = (model == null || model.isBlank()) ? "gemini-2.5-flash" : model;
+        String m = (model != null && GEMINI_MODEL.matcher(model).matches()) ? model : "gemini-2.5-flash";
         String url = "https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent";
         return post(url, body, h -> h.set("x-goog-api-key", geminiKey));
     }

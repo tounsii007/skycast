@@ -1,0 +1,107 @@
+package com.weathervio.api.observability;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.weathervio.api.ApiPaths;
+import com.weathervio.api.exception.GlobalExceptionHandler.ApiError;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.lang.NonNull;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.time.Instant;
+
+/**
+ * Auth gate for the keyed LLM relay ({@code /api/v1/llm/**}). Unlike the keyless weather
+ * passthrough, these endpoints inject the backend's PAID provider keys, so leaving them
+ * open is a denial-of-wallet risk. This filter enforces, fail-closed:
+ *
+ * <ul>
+ *   <li>a shared secret ({@code COPILOT_RELAY_TOKEN}) — clients send it as {@code X-Copilot-Token}
+ *       or the {@code x-api-key} header the mobile copilot already sets. If the token is UNSET the
+ *       relay is DISABLED (503), so the paid endpoints are never anonymously reachable by default;</li>
+ *   <li>a request-body size cap ({@code COPILOT_RELAY_MAX_BODY_BYTES}, default 64&nbsp;KB) so a caller
+ *       cannot push huge prompts through your paid quota.</li>
+ * </ul>
+ *
+ * Runs after the correlation-id filter and BEFORE the rate limiter (order +5), so rejected
+ * requests never consume a rate-limit token.
+ */
+@Slf4j
+@Component
+@Order(Ordered.HIGHEST_PRECEDENCE + 5)
+public class LlmRelayAuthFilter extends OncePerRequestFilter {
+
+    private final ObjectMapper objectMapper;
+    private final String relayToken;
+    private final long maxBodyBytes;
+
+    public LlmRelayAuthFilter(ObjectMapper objectMapper,
+                              @Value("${copilot.relay.token:}") String relayToken,
+                              @Value("${copilot.relay.max-body-bytes:65536}") long maxBodyBytes) {
+        this.objectMapper = objectMapper;
+        this.relayToken = relayToken == null ? "" : relayToken.trim();
+        this.maxBodyBytes = maxBodyBytes;
+    }
+
+    @Override
+    protected boolean shouldNotFilter(@NonNull HttpServletRequest request) {
+        return !request.getRequestURI().startsWith(ApiPaths.API_V1 + "/llm");
+    }
+
+    @Override
+    protected void doFilterInternal(@NonNull HttpServletRequest request,
+                                    @NonNull HttpServletResponse response,
+                                    @NonNull FilterChain chain) throws ServletException, IOException {
+        // Fail-closed: no configured token → the paid relay is disabled entirely.
+        if (relayToken.isBlank()) {
+            log.warn("LLM relay hit but COPILOT_RELAY_TOKEN is unset — relay is disabled (503). Set the token to enable it.");
+            write(request, response, HttpStatus.SERVICE_UNAVAILABLE, "LLM relay is not configured");
+            return;
+        }
+        // Reject oversized bodies before we forward anything to a paid provider.
+        long len = request.getContentLengthLong();
+        if (len > maxBodyBytes) {
+            write(request, response, HttpStatus.PAYLOAD_TOO_LARGE, "Request body exceeds the relay limit");
+            return;
+        }
+        String presented = header(request, "X-Copilot-Token");
+        if (presented.isBlank()) presented = header(request, "x-api-key");
+        if (!constantTimeEquals(presented, relayToken)) {
+            write(request, response, HttpStatus.UNAUTHORIZED, "Missing or invalid relay token");
+            return;
+        }
+        chain.doFilter(request, response);
+    }
+
+    private static String header(HttpServletRequest request, String name) {
+        String v = request.getHeader(name);
+        return v == null ? "" : v.trim();
+    }
+
+    /** Length-leak-free comparison. */
+    private static boolean constantTimeEquals(String a, String b) {
+        if (a.isEmpty()) return false;
+        return MessageDigest.isEqual(a.getBytes(StandardCharsets.UTF_8), b.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void write(HttpServletRequest request, HttpServletResponse response,
+                       HttpStatus status, String message) throws IOException {
+        response.setStatus(status.value());
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        ApiError body = new ApiError(status.value(), status.getReasonPhrase(), message,
+                request.getRequestURI(), Instant.now().toString());
+        objectMapper.writeValue(response.getOutputStream(), body);
+    }
+}
