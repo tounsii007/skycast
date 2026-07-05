@@ -6,18 +6,22 @@
 // Counts come from src/lib/api-stats.ts (view_stats, BIGINT-safe as strings). NOT
 // wrapped — reading the stats must not be recorded as a view. force-dynamic.
 import { getViewStats, type ViewStat } from "@/lib/api-stats";
+import { requireStatsToken } from "@/lib/stats-auth";
 
 export const dynamic = "force-dynamic";
 
 const NO_STORE = { "cache-control": "no-store" };
 
 export async function GET(req: Request): Promise<Response> {
+  const denied = requireStatsToken(req);
+  if (denied) return denied;
   let stats;
   try {
     stats = await getViewStats();
   } catch (e) {
+    console.error("[views/stats] getViewStats failed:", e);
     return Response.json(
-      { error: "view stats unavailable", detail: (e as Error).message },
+      { error: "view stats unavailable" },
       { status: 503, headers: NO_STORE },
     );
   }

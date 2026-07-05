@@ -9,18 +9,23 @@
 // high totals never lose precision). NOT wrapped with withApiCounter — reading the
 // stats must not inflate them. force-dynamic so it is never cached/prerendered.
 import { getStats, type EndpointStat } from "@/lib/api-stats";
+import { requireStatsToken } from "@/lib/stats-auth";
 
 export const dynamic = "force-dynamic";
 
 const NO_STORE = { "cache-control": "no-store" };
 
 export async function GET(req: Request): Promise<Response> {
+  const denied = requireStatsToken(req);
+  if (denied) return denied;
   let stats;
   try {
     stats = await getStats();
   } catch (e) {
+    // Log the cause server-side; never leak the raw error string to the caller.
+    console.error("[stats] getStats failed:", e);
     return Response.json(
-      { error: "stats unavailable", detail: (e as Error).message },
+      { error: "stats unavailable" },
       { status: 503, headers: NO_STORE },
     );
   }
