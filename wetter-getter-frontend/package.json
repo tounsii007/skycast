@@ -1,6 +1,6 @@
 {
   "name": "wetter-getter-frontend",
-  "version": "2.2.159",
+  "version": "2.2.160",
   "private": true,
   "description": "WetterGetter.de — Premium Dark-Luxury Weather Dashboard (Next.js 16)",
   "scripts": {
@@ -11,6 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:nav": "node scripts/nav-test.mjs",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "e2e:install": "playwright install --with-deps",
     "districts:de": "node scripts/import-osm-country.mjs DE 47.2 5.8 55.1 15.1 0.8",
     "districts:at": "node scripts/import-osm-country.mjs AT 46.37 9.53 49.02 17.16 0.8",
     "districts:ch": "node scripts/import-osm-country.mjs CH 45.82 5.96 47.81 10.49 0.8",
@@ -35,6 +38,7 @@
     "tailwind-merge": "2.6.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4.3.2",
     "@types/leaflet": "^1.9.15",
     "@types/node": "26.1.0",

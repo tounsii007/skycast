@@ -13,3 +13,9 @@ next-env.d.ts
 .claude/
 scripts/.europe-state.json
 scripts/.metros-state.json
+
+# Playwright E2E artifacts
+/test-results/
+/playwright-report/
+/blob-report/
+/.playwright/
