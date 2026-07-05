@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveCityLoose, resolveRegion, countryName, cityPath, topCityParams, cityIsIndexable } from "@/lib/seo/locations";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
+import { resolveCityDb } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -33,6 +34,20 @@ function parse(slug: string[]): { variant: ForecastVariant | null; citySegs: str
   const last = slug[slug.length - 1];
   if (slug.length >= 2 && isForecastVariant(last)) return { variant: last, citySegs: slug.slice(0, -1) };
   return { variant: null, citySegs: slug };
+}
+
+// Exact Postgres `places` resolution for the long-tail cities that ARE in the XML
+// sitemap (the full ~5M-place gazetteer is streamed from Postgres) but are NOT in the
+// in-memory `world-cities` subset resolveCityLoose reads — without this those millions
+// of sitemap URLs fall through to the fuzzy geocode and can soft-404. DB-guarded: on any
+// Postgres unavailability it returns null so the page still resolves via the geocode
+// fallback with the DB down. Same `City` shape → rendered identically.
+async function resolveCityDbSafe(segs: string[]) {
+  try {
+    return await resolveCityDb(segs);
+  } catch {
+    return null;
+  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -88,7 +103,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // "delegation-de-djerba-midoun") — geocode it so the page is reachable + (if
   // populated) indexable instead of 404ing. Canonical points at the resolved city's
   // clean path so Google consolidates any messy alias onto the real page.
-  const fb = reg ? null : await resolveCityServer(citySegs);
+  const fb = reg ? null : ((await resolveCityDbSafe(citySegs)) ?? (await resolveCityServer(citySegs)));
   if (fb) {
     const country = countryName(fb.countryCode);
     const basePath = cityPath(fb);
@@ -116,7 +131,7 @@ export default async function CityWeatherPage({ params }: Props) {
     const reg = resolveRegion(slug);
     if (reg) return <RegionHub region={reg} lang="en" />;
   }
-  const fb = await resolveCityServer(citySegs);
+  const fb = (await resolveCityDbSafe(citySegs)) ?? (await resolveCityServer(citySegs));
   if (fb) return <CityWeather city={fb} lang="en" variant={variant ?? undefined} />;
   notFound();
 }
