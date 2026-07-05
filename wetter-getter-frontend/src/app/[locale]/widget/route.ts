@@ -2,13 +2,24 @@
 // A ROUTE HANDLER (not a page) so it renders a fully self-contained HTML document with NO
 // app shell / consent / ads. Explicitly framable (`frame-ancestors *`) so any third-party
 // site can embed it — the natural-backlink motor. Wrapped in a link back to the city page.
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale, LOCALES, type Locale } from "@/i18n/config";
 import { resolveCoordPlace } from "@/lib/db";
 import { getForecast } from "@/lib/api";
 import { codeToLabel, fmtHour } from "@/lib/weather";
 import { SITE, cityPath } from "@/lib/seo";
 
-export const revalidate = 900;
+// A route handler under the dynamic `[locale]` segment is only REGISTERED in the
+// production build if it declares its own generateStaticParams() — without it Next 16
+// drops the route entirely (→ 404 in prod, even though `next dev` compiles it on demand).
+// Mirrors the sibling manifest.webmanifest/route.ts, the one route handler that works.
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+// Reads request query params (lat/lon/size/…) → must be dynamic; a `revalidate` export
+// makes the build treat it as static and serve a stale empty render. The Cache-Control
+// header on the response gives the CDN its caching instead.
+export const dynamic = "force-dynamic";
 
 const BGS = [
   "linear-gradient(135deg,#2563eb,#38bdf8)",
