@@ -5,3 +5,4 @@ export { AdSidebar } from "./AdSidebar";
 export { AdMobileBanner } from "./AdMobileBanner";
 export { AdInArticle } from "./AdInArticle";
 export { AdSenseScript } from "./AdSenseScript";
+export { AdblockNotice } from "./AdblockNotice";

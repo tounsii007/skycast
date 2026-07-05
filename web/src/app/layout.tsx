@@ -8,7 +8,7 @@ import { SeoFooter } from "@/components/seo/SeoFooter";
 import { LocaleRedirect } from "@/components/seo/LocaleRedirect";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { WebVitals } from "@/components/shell/WebVitals";
-import { AdSenseScript } from "@/components/ads";
+import { AdSenseScript, AdblockNotice } from "@/components/ads";
 import { CookieConsent } from "@/components/legal/CookieConsent";
 import { InstallPrompt } from "@/components/shell/InstallPrompt";
 import { SITE_URL } from "@/lib/site";
@@ -126,6 +126,10 @@ export default function RootLayout({
           <AppShell footer={<SeoFooter />}>{children}</AppShell>
           {/* GDPR consent banner — localized; drives Consent Mode for AdSense. */}
           <CookieConsent />
+          {/* Polite, non-blocking "please allow ads" notice — shows ONLY when an ad
+              blocker is detected AND after the cookie choice (never stacks). Never
+              gates content; dismissible; SEO-safe (see components/ads/AdblockNotice). */}
+          <AdblockNotice />
           {/* PWA "add to home screen" prompt — retention lever (installed users return more). */}
           <InstallPrompt />
         </Providers>

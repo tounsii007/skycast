@@ -43,6 +43,9 @@ export function readConsent(): ConsentChoice | null {
 export function writeConsent(analytics: boolean, marketing: boolean): ConsentChoice {
   const c: ConsentChoice = { analytics, marketing, ts: Date.now(), v: CONSENT_VERSION };
   try { localStorage.setItem(CONSENT_KEY, JSON.stringify(c)); } catch { /* private mode */ }
+  // Notify same-tab listeners a choice now exists (the adblock notice waits for this
+  // so it never stacks over the consent banner). No-op where there's no window.
+  try { window.dispatchEvent(new Event("wg-consent")); } catch { /* SSR */ }
   return c;
 }
 

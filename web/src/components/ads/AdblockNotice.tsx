@@ -1,0 +1,130 @@
+"use client";
+
+// Polite, NON-blocking "please allow ads" notice — shown only when detection finds
+// an ad blocker hiding our units. Deliberately NOT an anti-adblock wall: it never
+// gates content, is one-tap dismissible, and snoozes for two weeks after a dismiss.
+// See lib/ads/adblock for the SEO/policy rationale and the CSP-safe detection.
+//
+// Gating (all must hold): ads configured (env + client id) · not premium · the visitor
+// has already answered the cookie banner (so two bottom cards never stack) · not snoozed.
+// Client-only + mount-gated → no SSR/hydration mismatch, no CLS (fixed overlay).
+
+import { useEffect, useState } from "react";
+import { useLocale } from "@/lib/i18n";
+import { ADS_ENABLED, ADSENSE_CLIENT_ID } from "@/lib/ads/adConfig";
+import { getConsent } from "@/lib/ads/consent";
+import { usePremium } from "@/lib/ads/usePremium";
+import {
+  detectAdBlock,
+  adblockNoticeSnoozed,
+  snoozeAdblockNotice,
+  adblockStrings,
+} from "@/lib/ads/adblock";
+
+const BRAND = "Weathervio";
+// Give the afterInteractive AdSense loader time to run before the network signal is
+// read, so a slow connection isn't mistaken for a blocker.
+const DETECT_DELAY_MS = 3500;
+
+export function AdblockNotice() {
+  const { code } = useLocale();
+  const isPremium = usePremium();
+  const [open, setOpen] = useState(false);
+  const [showHow, setShowHow] = useState(false);
+
+  useEffect(() => {
+    if (!ADS_ENABLED || !ADSENSE_CLIENT_ID || isPremium) return;
+    if (adblockNoticeSnoozed()) return;
+
+    let alive = true;
+    let timer: number | undefined;
+    const schedule = () => {
+      if (timer != null) return;
+      timer = window.setTimeout(() => {
+        detectAdBlock().then((blocked) => {
+          if (alive && blocked) setOpen(true);
+        });
+      }, DETECT_DELAY_MS);
+    };
+
+    // Don't stack over the cookie banner: wait until a consent choice exists. If the
+    // visitor hasn't chosen yet, start once they do (setConsent fires this event).
+    const onConsent = () => {
+      if (getConsent() !== null) {
+        schedule();
+        window.removeEventListener("weathervio-consent", onConsent);
+      }
+    };
+    if (getConsent() !== null) schedule();
+    else window.addEventListener("weathervio-consent", onConsent);
+
+    return () => {
+      alive = false;
+      if (timer != null) window.clearTimeout(timer);
+      window.removeEventListener("weathervio-consent", onConsent);
+    };
+  }, [isPremium]);
+
+  if (!open) return null;
+
+  const t = adblockStrings(code, BRAND);
+  const dismiss = () => {
+    snoozeAdblockNotice();
+    setOpen(false);
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="false"
+      aria-label={t.title}
+      // Sits above the floating mobile bottom-nav (bottom-3, ~64px) on small screens;
+      // drops to bottom-3 on lg+ where the nav becomes a sidebar. Same anchor as the
+      // cookie banner — but they never show together (gated on consent-chosen).
+      className="animate-rise fixed inset-x-0 bottom-[6.5rem] z-[55] px-3 lg:bottom-3"
+    >
+      <div className="mx-auto max-w-xl rounded-3xl border border-white/10 bg-[var(--color-bg-soft)] p-4 shadow-2xl ring-1 ring-black/40 sm:p-5">
+        <div className="flex items-start gap-3">
+          <span aria-hidden className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent">
+            {/* Heart icon — a warm ask, not a warning. */}
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+              <path d="M12 21s-6.7-4.35-9.33-8.02C.9 10.27 1.6 6.6 4.6 5.4c1.9-.76 3.9-.1 5.1 1.36L12 9l2.3-2.24c1.2-1.46 3.2-2.12 5.1-1.36 3 1.2 3.7 4.87 1.93 7.58C18.7 16.65 12 21 12 21z" />
+            </svg>
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-ink">{t.title}</p>
+            <p className="mt-1 text-xs leading-relaxed text-ink-soft">{t.body}</p>
+            {showHow && <p className="mt-2 text-xs leading-relaxed text-ink-soft/90">{t.howBody}</p>}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={dismiss}
+                className="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white shadow transition hover:opacity-90"
+              >
+                {t.dismiss}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowHow((v) => !v)}
+                aria-expanded={showHow}
+                className="rounded-xl border border-[--color-border] px-3 py-2 text-xs font-medium text-ink-soft transition hover:bg-veil hover:text-ink"
+              >
+                {t.how}
+              </button>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={dismiss}
+            aria-label={t.dismiss}
+            className="-mr-1 -mt-1 shrink-0 rounded-lg p-1.5 text-ink-dim transition hover:bg-veil hover:text-ink"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

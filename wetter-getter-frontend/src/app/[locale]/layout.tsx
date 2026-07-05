@@ -22,6 +22,7 @@ import { Tooltips } from "@/components/ui/Tooltips";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
 import { ConsentMode } from "@/components/consent/ConsentMode";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
+import { AdblockNotice } from "@/components/ads/AdblockNotice";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -138,6 +139,10 @@ export default async function LocaleLayout({
         <AdSenseScript />
         {/* Consent banner (Consent Mode v2). Shows once until a choice is made. */}
         <ConsentBanner locale={locale} />
+        {/* Polite, non-blocking "please allow ads" notice — shows ONLY when an ad
+            blocker is detected AND after the consent choice (never stacks). Never
+            gates content; dismissible; SEO-safe (see components/ads/AdblockNotice). */}
+        <AdblockNotice locale={locale} />
       </body>
     </html>
   );
