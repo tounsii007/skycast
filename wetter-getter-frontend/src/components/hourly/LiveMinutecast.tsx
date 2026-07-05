@@ -73,7 +73,7 @@ export function LiveMinutecast({
     <Card className="card-pad" hover={false}>
       <CardTitle
         right={
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-red-400">
+          <span className="inline-flex cursor-help items-center gap-1.5 rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-red-400" data-tooltip={t.badgeHint}>
             <span className="h-1.5 w-1.5 rounded-full bg-red-500 shadow-[0_0_5px_1px_rgba(239,68,68,0.7)]" />
             {t.badge}
           </span>

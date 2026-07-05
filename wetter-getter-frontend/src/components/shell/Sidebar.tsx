@@ -15,6 +15,7 @@ import { BrandMark } from "@/components/ui/BrandMark";
 import { CITY_IMAGES, imgUrl } from "@/lib/city-images";
 import { useSettings } from "@/components/providers/Settings";
 import { withLoc, CITY_AWARE } from "@/lib/loc-link";
+import { hourlyStrings } from "@/lib/hourly-i18n";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -56,6 +57,21 @@ export function Sidebar({ locale, dict, location }: Props) {
       (home.parent ? `&parent=${encodeURIComponent(home.parent)}` : "") +
       (home.address ? `&addr=${encodeURIComponent(home.address)}` : "")
     : `/${locale}`;
+  // Short localized description per menu item — shown as a tooltip on hover/focus.
+  const navHint: Partial<Record<keyof Dict["nav"], string>> = {
+    hourly: hourlyStrings(locale).sub,
+    forecast14: dict.pages.forecast14Sub,
+    maps: dict.pages.mapsSub,
+    radar: dict.pages.radarSub,
+    air: dict.pages.airSub,
+    pollen: dict.pages.pollenSub,
+    severe: dict.pages.severeSub,
+    sunmoon: dict.pages.sunmoonSub,
+    travel: dict.pages.travelSub,
+    widgets: dict.pages.widgetsSub,
+    settings: dict.pages.settingsSub,
+  };
+
   // Favourited places first, then the rest of the visited/searched history.
   const isFav = (slug?: string | null) => !!slug && favorites.includes(slug);
   const history = [...recents].sort((a, b) => Number(isFav(b.slug)) - Number(isFav(a.slug)));
@@ -81,6 +97,7 @@ export function Sidebar({ locale, dict, location }: Props) {
             <Link
               key={item.key}
               href={href}
+              data-tooltip={navHint[item.key]}
               className={cn(
                 "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition",
                 active ? "text-white" : "text-ink-muted hover:bg-white/[0.07] hover:text-ink"

@@ -106,11 +106,11 @@ export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyR
         <h2 className="mb-2.5 text-base font-semibold text-ink">{t.trends} <span className="font-normal text-ink-muted">· {t.hoursSub}</span></h2>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card className="card-pad" hover={false}>
-            <CardTitle className="mb-2"><Thermometer className="mr-1 inline h-4 w-4 text-sun" />{dict.cards.tempRange}</CardTitle>
+            <CardTitle className="mb-2"><span className="cursor-help" data-tooltip={`${dict.cards.tempRange} · ${t.hoursSub}`}><Thermometer className="mr-1 inline h-4 w-4 text-sun" />{dict.cards.tempRange}</span></CardTitle>
             <TempChart hours={hours} locale={locale} />
           </Card>
           <Card className="card-pad" hover={false}>
-            <CardTitle className="mb-2"><Droplets className="mr-1 inline h-4 w-4 text-cyan" />{dict.metrics.precip}</CardTitle>
+            <CardTitle className="mb-2"><span className="cursor-help" data-tooltip={`${dict.metrics.precip} · ${t.hoursSub}`}><Droplets className="mr-1 inline h-4 w-4 text-cyan" />{dict.metrics.precip}</span></CardTitle>
             <PrecipChart hours={hours} />
           </Card>
         </div>
@@ -127,19 +127,19 @@ export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyR
           <table className="w-full min-w-[820px] text-left text-sm">
             <thead>
               <tr className="border-b border-white/[0.08] text-[11px] uppercase tracking-wide text-ink-muted">
-                <th className="py-2 pr-3 font-medium">{dict.common.today}</th>
-                <th className="py-2 pr-3 font-medium">°C</th>
-                <th className="py-2 pr-3 font-medium">{dict.common.feelsLike}</th>
-                <th className="py-2 pr-3 font-medium"><Droplets className="inline h-3.5 w-3.5" /> %</th>
-                <th className="py-2 pr-3 font-medium">mm</th>
-                <th className="py-2 pr-3 font-medium"><WindIcon className="inline h-3.5 w-3.5" /></th>
-                <th className="py-2 pr-3 font-medium">{dict.metrics.gusts}</th>
-                <th className="py-2 pr-3 font-medium"><Gauge className="inline h-3.5 w-3.5" /></th>
-                <th className="py-2 pr-3 font-medium">{dict.metrics.humidity}</th>
-                <th className="py-2 pr-3 font-medium">{dict.metrics.dewPoint}</th>
-                <th className="py-2 pr-3 font-medium">{dict.metrics.cloudCover}</th>
-                <th className="py-2 pr-3 font-medium"><Eye className="inline h-3.5 w-3.5" /></th>
-                <th className="py-2 font-medium">UV</th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={t.colTime}>{dict.common.today}</th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={t.colTemp}>°C</th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.common.feelsLike}>{dict.common.feelsLike}</th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.precipChance}><Droplets className="inline h-3.5 w-3.5" /> %</th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.precip}>mm</th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.wind}><WindIcon className="inline h-3.5 w-3.5" /></th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.gusts}>{dict.metrics.gusts}</th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.pressure}><Gauge className="inline h-3.5 w-3.5" /></th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.humidity}>{dict.metrics.humidity}</th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.dewPoint}>{dict.metrics.dewPoint}</th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.cloudCover}>{dict.metrics.cloudCover}</th>
+                <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={dict.metrics.visibility}><Eye className="inline h-3.5 w-3.5" /></th>
+                <th className="cursor-help py-2 font-medium" data-tooltip={dict.metrics.uv}>UV</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
