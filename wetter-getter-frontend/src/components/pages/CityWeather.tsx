@@ -6,7 +6,7 @@ import { getDict } from "@/i18n/dictionaries";
 import { getForecast, getAir, getAlerts } from "@/lib/api";
 import { codeToLabel } from "@/lib/weather";
 import { nearbyLinkedPlaces, cityDistricts } from "@/lib/db";
-import { forecastNarrative, getClimate, climateTableLabels, climateProse, monthName, quickFactLabels } from "@/lib/city-content";
+import { forecastNarrative, getClimate, climateTableLabels, climateProse, monthName, quickFactLabels, dataSourceNote } from "@/lib/city-content";
 import { SITE, cityPath, countryPath, countryDisplayName, breadcrumbLd, placeLd, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroCard } from "@/components/weather/HeroCard";
@@ -227,6 +227,9 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
               </div>
             </Card>
           )}
+
+          {/* E-E-A-T data provenance + editorial responsibility (localized transparency). */}
+          <p className="px-1 text-xs leading-relaxed text-ink-muted">{dataSourceNote(city.name, locale)}</p>
 
           {/* Ad — native in-article before the FAQ (desktop/tablet only). */}
           <AdInArticle className="hidden md:block" context={{ pageType: "city-weather", position: "before-faq" }} />

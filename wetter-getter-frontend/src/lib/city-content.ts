@@ -2,7 +2,7 @@ import "server-only";
 import type { ForecastResponse } from "./types";
 import type { Locale } from "@/i18n/config";
 import { codeToLabel } from "./weather";
-import { NARRATIVE_TEMPLATES } from "./narrative-locales";
+import { NARRATIVE_TEMPLATES, DATA_SOURCE_NOTE } from "./narrative-locales";
 
 // Interpolate {placeholders} in a narrative fragment (values are pre-formatted).
 const subN = (t: string, v: Record<string, string | number>) =>
@@ -206,4 +206,9 @@ const QUICK_FACTS: Record<Locale, QuickFactLabels> = {
 
 export function quickFactLabels(locale: Locale): QuickFactLabels {
   return QUICK_FACTS[locale] ?? QUICK_FACTS.en;
+}
+
+/** E-E-A-T data-provenance + editorial line for a city (localized, {c} → city name). */
+export function dataSourceNote(name: string, locale: Locale): string {
+  return (DATA_SOURCE_NOTE[locale] ?? DATA_SOURCE_NOTE.en).replace("{c}", name);
 }

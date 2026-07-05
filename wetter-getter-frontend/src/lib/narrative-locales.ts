@@ -6,6 +6,27 @@
 // flagged for the ongoing native review (see memory: i18n-professional-review).
 import type { Locale } from "@/i18n/config";
 
+// Data-provenance + editorial-responsibility line (E-E-A-T transparency): names the
+// forecast models + provider + update cadence + the maintaining editorial team. Model
+// names are proper nouns; {c} = city. de/en/fr native, other 12 machine-first (review).
+export const DATA_SOURCE_NOTE: Record<Locale, string> = {
+  en: "Forecasts for {c} combine the ICON, GFS and ECMWF models via Open-Meteo, are updated several times a day and are maintained by the WetterGetter editorial team.",
+  "en-us": "Forecasts for {c} combine the ICON, GFS and ECMWF models via Open-Meteo, are updated several times a day and are maintained by the WetterGetter editorial team.",
+  de: "Die Prognosen für {c} kombinieren die Modelle ICON, GFS und ECMWF über Open-Meteo, werden mehrmals täglich aktualisiert und von der WetterGetter-Redaktion gepflegt.",
+  fr: "Les prévisions pour {c} combinent les modèles ICON, GFS et ECMWF via Open-Meteo, sont mises à jour plusieurs fois par jour et maintenues par l'équipe éditoriale de WetterGetter.",
+  es: "Las previsiones para {c} combinan los modelos ICON, GFS y ECMWF a través de Open-Meteo, se actualizan varias veces al día y las mantiene el equipo editorial de WetterGetter.",
+  it: "Le previsioni per {c} combinano i modelli ICON, GFS ed ECMWF tramite Open-Meteo, sono aggiornate più volte al giorno e curate dalla redazione di WetterGetter.",
+  nl: "De voorspellingen voor {c} combineren de modellen ICON, GFS en ECMWF via Open-Meteo, worden meerdere keren per dag bijgewerkt en onderhouden door de WetterGetter-redactie.",
+  pt: "As previsões para {c} combinam os modelos ICON, GFS e ECMWF através do Open-Meteo, são atualizadas várias vezes por dia e mantidas pela equipa editorial da WetterGetter.",
+  sv: "Prognoserna för {c} kombinerar modellerna ICON, GFS och ECMWF via Open-Meteo, uppdateras flera gånger om dagen och underhålls av WetterGetters redaktion.",
+  nb: "Værvarslene for {c} kombinerer modellene ICON, GFS og ECMWF via Open-Meteo, oppdateres flere ganger om dagen og vedlikeholdes av WetterGetters redaksjon.",
+  pl: "Prognozy dla {c} łączą modele ICON, GFS i ECMWF za pośrednictwem Open-Meteo, są aktualizowane kilka razy dziennie i utrzymywane przez redakcję WetterGetter.",
+  ru: "Прогнозы для {c} объединяют модели ICON, GFS и ECMWF через Open-Meteo, обновляются несколько раз в день и поддерживаются редакцией WetterGetter.",
+  el: "Οι προγνώσεις για {c} συνδυάζουν τα μοντέλα ICON, GFS και ECMWF μέσω Open-Meteo, ενημερώνονται πολλές φορές την ημέρα και συντηρούνται από τη συντακτική ομάδα του WetterGetter.",
+  fi: "Ennusteet kohteelle {c} yhdistävät ICON-, GFS- ja ECMWF-mallit Open-Meteon kautta, päivittyvät useita kertoja päivässä ja niitä ylläpitää WetterGetterin toimitus.",
+  tr: "{c} için tahminler ICON, GFS ve ECMWF modellerini Open-Meteo üzerinden birleştirir, günde birkaç kez güncellenir ve WetterGetter yayın ekibi tarafından sağlanır.",
+};
+
 export type NarrativeKey =
   | "heading" | "p1Base" | "p1PrecipHigh" | "p1PrecipLow" | "p1Wind" | "p1Uv" | "p1Snow"
   | "p2Base" | "p2RainDays" | "p2NoRain" | "p2TrendUp" | "p2TrendDown" | "p2TrendFlat"

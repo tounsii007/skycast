@@ -395,6 +395,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </dl>
       )}
 
+      {lang === "en" && !variant && (
+        // E-E-A-T: data provenance (models + provider), update cadence + editorial owner.
+        <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">Forecasts for {cityLoc} combine leading global weather models (ICON, GFS and ECMWF) via Open-Meteo, refreshed several times a day and maintained by the Weathervio weather team.</p>
+      )}
+
       {!variant && (
         // Cross-links to the four time-variant pages — shown on EVERY localized city page
         // (not just EN), with the language prefix in the href and localized chip labels, so
