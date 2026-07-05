@@ -36,6 +36,9 @@ export async function generateMetadata({ params, searchParams }: { params: P; se
   return {
     title: { absolute: title },
     description,
+    // Same quality gate as the /wetter page: thin sub-threshold places stay out of the
+    // index here too (previously this section indexed places /wetter deliberately noindexed).
+    robots: ref.indexable ? undefined : { index: false, follow: true },
     alternates: { canonical: `${SITE}${path(locale)}`, languages: altLanguages(path) },
     openGraph: { type: "website", title, description, url: `${SITE}${path(locale)}` },
   };

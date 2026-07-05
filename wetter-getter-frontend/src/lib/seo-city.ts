@@ -4,7 +4,7 @@ import { CITY_IMAGES, imgUrl, imageForPlace } from "./city-images";
 import { wikiCityImage, wikiCityImageResult, commonsImage } from "./wiki";
 import { curatedImage, countryPoolImage, SKIP_LIVE_WIKI } from "./curated-images";
 import { WIKI_CACHE } from "./wiki-cache";
-import { resolvePlaceBySlug, parentCityName, primaryCountryForSlug, getPlaceImage, putPlaceImage } from "./db";
+import { resolvePlaceBySlug, parentCityName, primaryCountryForSlug, getPlaceImage, putPlaceImage, DbUnavailableError } from "./db";
 import { slugify } from "./utils";
 import { altLanguages, countryDisplayName } from "./seo";
 import { isIndexablePlace } from "./seo/pageQuality";
@@ -33,7 +33,17 @@ export async function resolveCity(
     return { ...flagship, image, indexable: true }; // curated flagship core is always indexable
   }
 
-  const place = await resolvePlaceBySlug(countrySlug, citySlug);
+  // DB outage handling: for a geolocated arrival (?lat/lon) fall through to the live-weather
+  // (non-indexable) fallback below; for a bare SEO URL, PROPAGATE so the page returns 5xx
+  // (retry) instead of a 404 that Google would read as deletion during the outage.
+  let place: Awaited<ReturnType<typeof resolvePlaceBySlug>> = null;
+  try {
+    place = await resolvePlaceBySlug(countrySlug, citySlug);
+  } catch (e) {
+    const hasCoords = !!(sp && typeof sp.lat === "string" && typeof sp.lon === "string");
+    if (e instanceof DbUnavailableError && hasCoords) place = null;
+    else throw e;
+  }
   if (place) {
     const ref: CityRef = {
       // Quality gate: thin long-tail places render but stay out of the index (see pageQuality).

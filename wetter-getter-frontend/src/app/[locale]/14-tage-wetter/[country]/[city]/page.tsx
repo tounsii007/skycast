@@ -62,6 +62,8 @@ export async function generateMetadata({ params, searchParams }: { params: P; se
   return {
     title: { absolute: t.title },
     description: t.description,
+    // Same quality gate as /wetter: thin sub-threshold places stay noindex here too.
+    robots: ref.indexable ? undefined : { index: false, follow: true },
     alternates: {
       canonical,
       languages: altLanguages((l) => `/${l}/${SLUG}/${ref.countrySlug}/${ref.slug}`),

@@ -38,6 +38,25 @@ function getPool(): Pool | null {
   }
 }
 
+/** Thrown when Postgres is UNREACHABLE (connection refused/timeout/terminated) — distinct
+ *  from a query that ran and returned zero rows. Lets the page + sitemap routes return a
+ *  5xx "retry later" during a DB outage instead of a 404 / empty sitemap, which Google
+ *  would read as mass deletion and deindex the whole gazetteer. */
+export class DbUnavailableError extends Error {
+  constructor() { super("database unavailable"); this.name = "DbUnavailableError"; }
+}
+
+const CONN_CODES = new Set([
+  "ECONNREFUSED", "ETIMEDOUT", "ENOTFOUND", "EHOSTUNREACH", "ECONNRESET", "EPIPE",
+  "57P01", "57P02", "57P03", "08000", "08001", "08003", "08004", "08006", "53300", "XX000",
+]);
+/** Is this error a connection/availability failure (vs. a normal query result)? */
+function isConnErr(e: unknown): boolean {
+  const err = e as { code?: string; message?: string } | null;
+  if (err?.code && CONN_CODES.has(err.code)) return true;
+  return /(econn|connect|timeout|terminat|pool|server closed|connection)/i.test(String(err?.message ?? ""));
+}
+
 const FLAG: Record<string, string> = {};
 function flagEmoji(cc: string): string {
   if (FLAG[cc]) return FLAG[cc];
@@ -506,7 +525,7 @@ export async function nearbyCities(lat: number, lon: number, limit = 14): Promis
 
 export async function resolvePlaceBySlug(countrySlug: string, slug: string): Promise<GeoPlace | null> {
   const p = getPool();
-  if (!p) return null;
+  if (!p) throw new DbUnavailableError(); // DB unavailable → caller returns 5xx (retry), not 404
   try {
     // Resolve a localized country segment ("spanien"/"allemagne") to its ISO code so we
     // pick the place in the RIGHT country; then prefer an English slug/name match; then
@@ -534,7 +553,8 @@ export async function resolvePlaceBySlug(countrySlug: string, slug: string): Pro
       population: r.population ? Number(r.population) : null, featureCode: r.feature_code ?? "",
       countrySlug: r.country_slug ?? null,
     };
-  } catch {
+  } catch (e) {
+    if (isConnErr(e)) throw new DbUnavailableError(); // outage → 5xx; genuine miss → null (404)
     return null;
   }
 }
@@ -668,7 +688,7 @@ export interface SitemapPlace { slug: string; countrySlug: string; population: n
 
 export async function sitemapChunkBounds(chunkSize: number): Promise<{ lo: number; hi: number }[]> {
   const p = getPool();
-  if (!p) return [];
+  if (!p) throw new DbUnavailableError(); // outage → 5xx sitemap (Google retries), not an empty one
   try {
     const { rows } = await p.query(
       `SELECT min(id) AS lo, max(id) AS hi FROM (
@@ -678,7 +698,7 @@ export async function sitemapChunkBounds(chunkSize: number): Promise<{ lo: numbe
       [chunkSize]
     );
     return rows.map((r: any) => ({ lo: Number(r.lo), hi: Number(r.hi) }));
-  } catch { return []; }
+  } catch (e) { if (isConnErr(e)) throw new DbUnavailableError(); return []; }
 }
 
 /** Sitemap population floor — the minimum population a place needs to enter the XML
@@ -694,7 +714,7 @@ export function sitemapMinPop(): number {
 
 export async function placesForIdRange(lo: number, hi: number): Promise<SitemapPlace[]> {
   const p = getPool();
-  if (!p) return [];
+  if (!p) throw new DbUnavailableError();
   try {
     const { rows } = await p.query(
       `SELECT p.slug, c.slug AS country_slug, COALESCE(p.population, 0) AS population
@@ -709,7 +729,7 @@ export async function placesForIdRange(lo: number, hi: number): Promise<SitemapP
     return rows.map((r: any) => ({
       slug: r.slug, countrySlug: r.country_slug, population: Number(r.population),
     }));
-  } catch { return []; }
+  } catch (e) { if (isConnErr(e)) throw new DbUnavailableError(); return []; }
 }
 
 // ── Newsletter subscribers ─────────────────────────────────────────────────────────────
