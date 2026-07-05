@@ -39,7 +39,7 @@ const METRIC_ICON: Record<FactMetric, typeof Wind> = {
   temp: Thermometer, humidity: Droplets, pressure: GaugeIcon,
   wind: Wind, cloud: Cloud, uv: SunMedium, visibility: Eye,
 };
-import { type ForecastVariant, variantStrings } from "@/lib/seo/forecast-variant";
+import { type ForecastVariant, variantStrings, variantNavLabels } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
 import type { GeoPlace } from "@/lib/types";
 
@@ -395,10 +395,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </dl>
       )}
 
-      {lang === "en" && !variant && (
+      {!variant && (
+        // Cross-links to the four time-variant pages — shown on EVERY localized city page
+        // (not just EN), with the language prefix in the href and localized chip labels, so
+        // each locale internally links its own /<lang>/…/tomorrow|weekend|14-days|hourly pages.
         <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
-          {([["tomorrow", "Tomorrow"], ["weekend", "Weekend"], ["14-days", "14-Day"], ["hourly", "Hourly"]] as const).map(([v, label]) => (
-            <Link key={v} href={`${cityPath(city)}/${v}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{label}</Link>
+          {(["tomorrow", "weekend", "14-days", "hourly"] as const).map((v) => (
+            <Link key={v} href={`${weatherPrefix}${cityPath(city)}/${v}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{variantNavLabels(lang)[v]}</Link>
           ))}
         </nav>
       )}

@@ -71,6 +71,34 @@ function build(M: Record<string, string>): VariantStrings {
   };
 }
 
+// Short nav-chip labels for the four variant cross-links. Kept compact (not the full H1)
+// and localized for the major SEO markets; any other language falls back to English so the
+// cross-links still render on every localized city page (weatherPrefix carries the /<lang>/).
+export type VariantNav = Record<ForecastVariant, string>;
+
+const VARIANT_NAV: Record<string, VariantNav> = {
+  en: { tomorrow: "Tomorrow", weekend: "Weekend", "14-days": "14-Day", hourly: "Hourly" },
+  de: { tomorrow: "Morgen", weekend: "Wochenende", "14-days": "14 Tage", hourly: "Stündlich" },
+  es: { tomorrow: "Mañana", weekend: "Fin de semana", "14-days": "14 días", hourly: "Por horas" },
+  fr: { tomorrow: "Demain", weekend: "Week-end", "14-days": "14 jours", hourly: "Par heure" },
+  it: { tomorrow: "Domani", weekend: "Weekend", "14-days": "14 giorni", hourly: "Orario" },
+  pt: { tomorrow: "Amanhã", weekend: "Fim de semana", "14-days": "14 dias", hourly: "Por hora" },
+  nl: { tomorrow: "Morgen", weekend: "Weekend", "14-days": "14 dagen", hourly: "Per uur" },
+  pl: { tomorrow: "Jutro", weekend: "Weekend", "14-days": "14 dni", hourly: "Godzinowo" },
+  ru: { tomorrow: "Завтра", weekend: "Выходные", "14-days": "14 дней", hourly: "Почасовой" },
+  ja: { tomorrow: "明日", weekend: "週末", "14-days": "14日間", hourly: "1時間ごと" },
+  zh: { tomorrow: "明天", weekend: "周末", "14-days": "14天", hourly: "每小时" },
+  ko: { tomorrow: "내일", weekend: "주말", "14-days": "14일", hourly: "시간별" },
+  ar: { tomorrow: "غدًا", weekend: "نهاية الأسبوع", "14-days": "14 يومًا", hourly: "بالساعة" },
+  fa: { tomorrow: "فردا", weekend: "آخر هفته", "14-days": "۱۴ روزه", hourly: "ساعتی" },
+  tr: { tomorrow: "Yarın", weekend: "Hafta sonu", "14-days": "14 gün", hourly: "Saatlik" },
+};
+
+/** Short, localized nav-chip labels for the variant cross-links (English fallback). */
+export function variantNavLabels(lang: string): VariantNav {
+  return VARIANT_NAV[lang] ?? VARIANT_NAV.en;
+}
+
 // Memoised per language (templates are static).
 const CACHE = new Map<string, VariantStrings>();
 
