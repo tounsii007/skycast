@@ -34,19 +34,11 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), payment=()" },
-          // CSP shipped REPORT-ONLY first: it does NOT block anything (zero risk to
-          // AdSense/Consent revenue) but surfaces violations so the allow-list can be
-          // verified in prod, then flipped to the enforcing `Content-Security-Policy`
-          // header. AdSense/GPT domains are pre-allowed; main app is non-framable
-          // (frame-ancestors 'self'); the widget route relaxes this (see its own entry).
-          { key: "Content-Security-Policy-Report-Only", value: CSP_MAIN },
-        ],
-      },
-      {
-        // The embeddable widget must be framable by ANY third-party site (backlink motor).
-        source: "/:locale/widget",
-        headers: [
-          { key: "Content-Security-Policy-Report-Only", value: CSP_WIDGET },
+          // ENFORCING CSP (AdSense/GPT domains pre-allowed). Framing is NOT governed here
+          // (no frame-ancestors) — that would add a 2nd CSP header to the widget route and
+          // intersect to 'self', breaking the embed. Clickjacking is handled at the nginx
+          // edge instead: X-Frame-Options DENY everywhere EXCEPT /<locale>/widget (verified).
+          { key: "Content-Security-Policy", value: CSP_MAIN },
         ],
       },
       // NB: CDN caching for the DB-heavy /suche SSR (to blunt ?q= floods) belongs at the
@@ -64,7 +56,6 @@ const CSP_MAIN = [
   "base-uri 'self'",
   "object-src 'none'",
   "form-action 'self'",
-  "frame-ancestors 'self'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
@@ -72,8 +63,5 @@ const CSP_MAIN = [
   "frame-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com",
   "connect-src 'self' https://*.google-analytics.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://pagead2.googlesyndication.com",
 ].join("; ");
-
-// Same policy but framable anywhere — for the embed widget only.
-const CSP_WIDGET = CSP_MAIN.replace("frame-ancestors 'self'", "frame-ancestors *");
 
 export default nextConfig;

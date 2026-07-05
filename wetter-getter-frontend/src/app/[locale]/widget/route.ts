@@ -20,9 +20,9 @@ const BGS = [
 
 const HTML_HEADERS: Record<string, string> = {
   "content-type": "text/html; charset=utf-8",
-  // Query-scoped + framable-by-anyone; let the CDN absorb repeats.
+  // Query-scoped; let the CDN absorb repeats. Framing is allowed by the nginx edge
+  // (X-Frame-Options is omitted for /<locale>/widget) — see deploy/nginx.conf.
   "cache-control": "public, s-maxage=900, stale-while-revalidate=86400",
-  "content-security-policy": "frame-ancestors *",
   "x-content-type-options": "nosniff",
 };
 
