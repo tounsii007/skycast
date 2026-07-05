@@ -67,6 +67,16 @@
   </div>
   <p class="sub">+ 1 Konfigurations-Widerspruch (funktional, keine Exposure) — siehe Backend/Deploy.</p>
 
+  <div class="note ok"><b>✓ Behebungsstand (Iterationen S1–S5, alle auf <code>main</code>).</b> Der HIGH-Befund und alle app-seitig behebbaren Medium/Low-Posten sind gefixt &amp; verifiziert:
+    <ul>
+      <li><b>S1 — Backend HIGH gelöst:</b> neuer <code>LlmRelayAuthFilter</code> (fail-closed): ohne <code>COPILOT_RELAY_TOKEN</code> ist der Relay 503, mit Token nur via <code>X-Copilot-Token</code>/<code>x-api-key</code> (konstant-Zeit) + 64-KB-Body-Cap; Gemini-<code>model</code> regex-validiert. <span class="mut">(mvn compile grün; Betreiber muss den Token setzen.)</span></li>
+      <li><b>S2 — weathervio:</b> <code>/api/stats</code>+<code>/api/views/stats</code> token-gegated (404 ohne Token) + Fehler-<code>detail</code> entfernt; <code>/api/warnings</code>-Koordinaten-Guard. <span class="mut">(Server-verifiziert.)</span></li>
+      <li><b>S3 — wettergetter:</b> CSP <b>Report-Only</b> (AdSense-sicher, Enforcing nach Prod-Beobachtung) + <code>postcss</code>-Bump.</li>
+      <li><b>S4 — wettergetter:</b> Embed-Widget repariert (neue framebare <code>/[locale]/widget</code>-Route mit Backlink) + nginx <code>X-Frame-Options</code> per-URI gescopet. <span class="mut">(Server-verifiziert; nginx Deploy-Config.)</span></li>
+      <li><b>S5 — Perf/DoS:</b> nginx engere Rate-Limit-Zone (5r/s) für <code>/suche</code>+<code>/api/search</code>+<code>/api/revgeo</code>; Widget mit CDN-Cache.</li>
+    </ul>
+    <b>Verbleibend (Betreiber/Deploy, keine App-Exposure):</b> Backend Raw-Passthrough-Härtung (MED, Host fix → kein SSRF), Swagger-in-Prod-aus + CORS-/XFF-Prod-Env (LOW), Copilot-Limits→Redis bei Multi-Instance (LOW), CSP auf Enforcing flippen, next-internes postcss (Build-Zeit, ~0 Risiko).</div>
+
   <!-- ============ BACKEND ============ -->
   <h2><span class="tag t-be">Backend</span> Spring-Boot-API <span class="sub" style="margin:0;font-weight:400">— dünner Read-only-Aggregations-/Proxy-Dienst, keine DB/JPA, keine Auth-Ebene</span></h2>
   <div class="scroll">
