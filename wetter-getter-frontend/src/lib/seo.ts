@@ -83,6 +83,12 @@ export function webSiteLd(locale: Locale, name: string, description: string) {
     description,
     inLanguage: LOCALE_META[locale].htmlLang,
     publisher: { "@id": `${SITE}/#organization` },
+    // Sitelinks searchbox → the SSR /suche results page (a real, resolvable target).
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: `${SITE}/${locale}/suche?q={search_term_string}` },
+      "query-input": "required name=search_term_string",
+    },
   };
 }
 
