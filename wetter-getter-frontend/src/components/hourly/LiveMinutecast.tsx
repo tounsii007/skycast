@@ -24,29 +24,25 @@ export function LiveMinutecast({
   nowLabel: string;
 }) {
   const series = useMemo(() => interpolateMinutes(minutes), [minutes]);
-  const [nowOffset, setNowOffset] = useState(0);
   const [mounted, setMounted] = useState(false);
+  const [seed, setSeed] = useState(0);
+  const [swept, setSwept] = useState(false);
 
   useEffect(() => {
+    setSeed(subQuarterOffset(new Date())); // where "now" sits inside the current 15-min bucket
     setMounted(true);
-    const mountMs = Date.now();
-    const seed = subQuarterOffset(new Date());
-    const tick = () => setNowOffset(Math.min(WINDOW, seed + (Date.now() - mountMs) / 60000));
-    tick();
-    // Advance the marker every 15 s, but only while the tab is visible — a background tab
-    // shouldn't burn cycles, and a pending timer never lets the page reach an idle state.
-    let id: ReturnType<typeof setInterval> | undefined;
-    const start = () => { if (id == null) id = setInterval(tick, 15000); };
-    const stop = () => { if (id != null) { clearInterval(id); id = undefined; } };
-    const onVis = () => { if (document.hidden) stop(); else { tick(); start(); } };
-    start();
-    document.addEventListener("visibilitychange", onVis);
-    return () => { stop(); document.removeEventListener("visibilitychange", onVis); };
+    // Kick the sweep on the next frame: the marker glides from "now" to the end of the window
+    // in real time as ONE GPU-composited transform — no timer, no re-render, so the page reaches
+    // idle (clean Core Web Vitals) and a backgrounded tab costs nothing.
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => { raf2 = requestAnimationFrame(() => setSwept(true)); });
+    return () => { cancelAnimationFrame(raf1); cancelAnimationFrame(raf2); };
   }, []);
 
   if (!series.length) return null;
 
-  const live = liveMinutecast(series, mounted ? nowOffset : 0)!;
+  const nowOffset = mounted ? seed : 0;
+  const live = liveMinutecast(series, nowOffset)!;
   const raining = live.state === "raining";
 
   // Scales
@@ -60,8 +56,9 @@ export function LiveMinutecast({
   const linePath = `M ${areaTop.join(" L ")}`;
   const probPath = `M ${series.map((p) => `${x(p.offset).toFixed(1)},${yProb(p.probability).toFixed(1)}`).join(" L ")}`;
 
-  const nx = x(mounted ? nowOffset : 0);
-  const nowMm = series[Math.max(0, Math.min(series.length - 1, Math.round(mounted ? nowOffset : 0)))].precipitation;
+  const startX = x(nowOffset);
+  const endX = x(WINDOW);
+  const sweepSec = Math.max(1, (WINDOW - nowOffset) * 60); // real seconds left in the 2 h window
 
   // Countdown chip text
   const change = live.changeInMin;
@@ -126,12 +123,15 @@ export function LiveMinutecast({
         <path d={areaPath} fill="url(#mc-fill)" />
         <path d={linePath} fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
 
-        {/* now marker — glides to each new position on the 15 s tick (no perpetual repaint,
-            so the page still reaches idle and Core Web Vitals stay clean) */}
-        <g transform={`translate(${nx} 0)`} style={{ transition: "transform 1s linear" }}>
+        {/* now marker — a single real-time CSS sweep from "now" to the end of the 2-hour window.
+            One GPU-composited transform (no timer, no re-render), so the page stays idle-clean. */}
+        <g style={{
+          transform: `translateX(${mounted && swept ? endX : startX}px)`,
+          transition: mounted && swept ? `transform ${sweepSec}s linear` : "none",
+        }}>
           <line x1={0} y1={PT - 4} x2={0} y2={H - PB} stroke="#22d3ee" strokeWidth="1.6" strokeOpacity="0.9" />
-          <circle cx={0} cy={yP(nowMm)} r="9" fill="#22d3ee" opacity="0.18" />
-          <circle cx={0} cy={yP(nowMm)} r="4" fill="#22d3ee" />
+          <circle cx={0} cy={PT - 4} r="8" fill="#22d3ee" opacity="0.18" />
+          <circle cx={0} cy={PT - 4} r="4" fill="#22d3ee" />
         </g>
 
         {/* axis labels */}
