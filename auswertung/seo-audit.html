@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO-Audit &amp; Bewertung — weathervio vs. wettergetter.de</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a30; --panel2:#0e1526; --line:#25314f;
+    --ink:#e8edf9; --mut:#93a0bd; --wv:#38bdf8; --wg:#c084fc;
+    --g1:#34d399; --g2:#38bdf8; --g3:#fbbf24; --g4:#f97316; --g5:#f87171; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0b1020,#0a0f1d 40%);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:30px 18px 80px}
+  .wrap{max-width:1160px;margin:0 auto}
+  header.hero{padding:24px 26px;border:1px solid var(--line);border-radius:var(--radius);
+    background:radial-gradient(120% 140% at 0% 0%,rgba(56,189,248,.14),transparent 55%),
+               radial-gradient(120% 140% at 100% 0%,rgba(192,132,252,.14),transparent 55%),var(--panel)}
+  h1{margin:0 0 6px;font-size:25px;letter-spacing:-.2px}
+  .sub{color:var(--mut);font-size:14px}
+  h2{margin:34px 0 8px;font-size:20px}
+  h3{margin:22px 0 8px;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+  .note{margin:14px 0;padding:12px 16px;border-radius:10px;border:1px solid;font-size:13.5px}
+  .note.info{border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.08)}
+  .note.warn{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+  .note.ok{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12px;color:#cfe0ff}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin-top:8px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+  th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--panel2);color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em}
+  tbody tr:hover{background:rgba(255,255,255,.02)}
+  tfoot td{background:var(--panel2);font-weight:700}
+  .c{text-align:center}
+  .grade{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 8px;border-radius:7px;font-weight:800;font-size:13px;color:#08111f}
+  .g-1{background:var(--g1)} .g-2{background:var(--g2)} .g-3{background:var(--g3)} .g-4{background:var(--g4)} .g-5{background:var(--g5)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr}}
+  .kpi{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:16px 18px}
+  .kpi.wv{border-top:3px solid var(--wv)} .kpi.wg{border-top:3px solid var(--wg)}
+  .kpi .name{font-size:13px;color:var(--mut)}
+  .kpi .big{font-size:34px;font-weight:900;margin:2px 0}
+  .kpi.wv .big{color:var(--wv)} .kpi.wg .big{color:var(--wg)}
+  .kpi .tag{font-size:12.5px;color:var(--mut)}
+  .cat{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:14px 16px;margin-top:12px}
+  .cat h4{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cat h4 .num{font-size:11px;background:var(--ink);color:#0b1020;border-radius:6px;padding:1px 7px;font-weight:700}
+  .row{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:13.2px}
+  .row:first-of-type{border-top:none}
+  .row .app{font-weight:700;font-size:12px}
+  .row .app.wv{color:var(--wv)} .row .app.wg{color:var(--wg)}
+  .row b.fix{color:var(--g1)}
+  .mut{color:var(--mut)}
+  ul.road{margin:6px 0 0;padding-left:18px}
+  ul.road li{margin:5px 0;font-size:13.5px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;font-size:12.5px;color:var(--mut)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  footer{margin-top:40px;color:var(--mut);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>SEO-Audit &amp; Bewertung — <span style="color:var(--wv)">weathervio</span> vs. <span style="color:var(--wg)">wettergetter.de</span></h1>
+  <div class="sub">Evidenzbasierte Prüfung beider Apps gegen ~116 Ranking-/SEO-Kriterien · Schulnoten, Begründungen &amp; Optimierungsvorschläge · Stand 2026-07-05</div>
+  <div class="kpis">
+    <div class="kpi wv"><div class="name">weathervio · Gesamtnote</div><div class="big">2,0</div><div class="tag">gut — sehr gutes technisches Fundament, strategische Lücken bei Content-Substanz, AEO &amp; Bild-Pipeline</div></div>
+    <div class="kpi wg"><div class="name">wettergetter.de · Gesamtnote</div><div class="big">2,5</div><div class="tag">gut — herausragendes Index-Gating &amp; i18n-Breite, aber DB-Down-Risiko, 12 Locales deutscher Body-Text, kein Service Worker</div></div>
+  </div>
+</header>
+
+<div class="note info">
+  <b>Methodik:</b> Vier parallele Audit-Agenten haben den Code beider Apps gegen alle Kriterienblöcke geprüft (Technik, CWV, strukturierte Daten, Content/E-E-A-T, On-Page, i18n, KI-Suche, Trust, PWA). Jede Note ist mit konkreter Code-Evidenz (<code>datei:zeile</code>) belegt.
+  <b>Notenskala (Schulnote):</b>
+  <span class="legend" style="margin-top:6px">
+    <span><span class="grade g-1">1,0</span> sehr gut (1,0–1,5)</span>
+    <span><span class="grade g-2">2,0</span> gut (1,6–2,5)</span>
+    <span><span class="grade g-3">3,0</span> befriedigend (2,6–3,5)</span>
+    <span><span class="grade g-4">4,0</span> ausreichend (3,6–4,5)</span>
+    <span><span class="grade g-5">5,0</span> mangelhaft (&gt;4,5)</span>
+  </span>
+  <br><b>Vorbehalt:</b> reine Quellcode-Analyse (Backend/DB startet lokal nicht); <b>Off-Page/Backlinks</b> sind extern und nicht aus dem Code messbar — dort wird die <i>On-Site-Readiness</i> benotet. Für das echte Ranking wiegen <b>Content-Substanz, Autorität/Backlinks und CWV</b> am schwersten.
+</div>
+
+<!-- ===================== SCORECARD ===================== -->
+<h2>Scorecard — 14 Dimensionen</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>#</th><th>Dimension</th><th class="c">weathervio</th><th class="c">wettergetter</th><th>Kernbefund</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Crawling &amp; Indexierung (robots, noindex-Gating)</td><td class="c"><span class="grade g-1">1,3</span></td><td class="c"><span class="grade g-1">1,5</span></td><td>Beide: vorbildliches Quality-Gating (noindex,follow unter Pop-Schwelle). wg: Section-Seiten ungegatet.</td></tr>
+    <tr><td>2</td><td>Sitemaps · Canonical · Hreflang</td><td class="c"><span class="grade g-1">1,3</span></td><td class="c"><span class="grade g-1">1,5</span></td><td>Beide: Sitemap↔robots-Parität, self-canonical, reziprokes hreflang + x-default. wg: Section-URLs nicht in Sitemap.</td></tr>
+    <tr><td>3</td><td>Status-Codes · Rendering (SSR/ISR) · Resilienz</td><td class="c"><span class="grade g-2">1,7</span></td><td class="c"><span class="grade g-3">3,0</span></td><td>Kritischer Content SSR bei beiden. <b class="mut">wg-Risiko: DB-down → Massen-404 über Millionen URLs.</b></td></tr>
+    <tr><td>4</td><td>Core Web Vitals &amp; Performance</td><td class="c"><span class="grade g-2">2,3</span></td><td class="c"><span class="grade g-3">2,7</span></td><td>Beide: Feld-Vitals-Telemetrie, Fonts-swap. wv: keine next/image-Pipeline. wg: Wikimedia-LCP-Hero <code>unoptimized</code>.</td></tr>
+    <tr><td>5</td><td>Strukturierte Daten (JSON-LD)</td><td class="c"><span class="grade g-1">1,2</span></td><td class="c"><span class="grade g-2">2,0</span></td><td>wv: reich (Org/WebSite+SearchAction/Breadcrumb/Place/FAQ/Speakable). wg: solide, aber kein SearchAction/Speakable.</td></tr>
+    <tr><td>6</td><td>Content-Tiefe &amp; E-E-A-T</td><td class="c"><span class="grade g-3">2,7</span></td><td class="c"><span class="grade g-3">3,0</span></td><td>Beide: unique datengetriebene Prosa + Trust-Seiten. Risiko: Templating-Skala / fehlende benannte Autoren.</td></tr>
+    <tr><td>7</td><td>On-Page (Title/Meta/H1/interne Links/Breadcrumbs)</td><td class="c"><span class="grade g-2">1,8</span></td><td class="c"><span class="grade g-2">2,3</span></td><td>Beide stark: unique Titles/Meta/H1, Breadcrumbs, dichte interne Verlinkung.</td></tr>
+    <tr><td>8</td><td>i18n / Mehrsprachigkeit</td><td class="c"><span class="grade g-2">2,3</span></td><td class="c"><span class="grade g-3">3,3</span></td><td>wv: 33 SEO-Sprachen (Varianten EN-only). <b class="mut">wg: Body-Narrativ nur de/en/fr → 12 Locales deutscher Text.</b></td></tr>
+    <tr><td>9</td><td>KI-Suche (AEO/GEO)</td><td class="c"><span class="grade g-3">2,7</span></td><td class="c"><span class="grade g-3">3,3</span></td><td>Beide: FAQ + Entitäten. Beiden fehlt <code>llms.txt</code>; wg zusätzlich kein SearchAction/dateModified.</td></tr>
+    <tr><td>10</td><td>Off-Page / Autorität (On-Site-Readiness)</td><td class="c"><span class="grade g-2">2,5</span></td><td class="c"><span class="grade g-3">2,7</span></td><td>Org-Entität + linkfähige Assets vorhanden; echte Backlinks extern (nicht aus Code messbar).</td></tr>
+    <tr><td>11</td><td>Sicherheit &amp; Trust</td><td class="c"><span class="grade g-2">1,7</span></td><td class="c"><span class="grade g-2">2,0</span></td><td>HTTPS, starke CSP/HSTS (wv), DSGVO-Datenschutz. Risiko: env-abhängige/leere Impressum-Adresse.</td></tr>
+    <tr><td>12</td><td>PWA / Installierbarkeit</td><td class="c"><span class="grade g-3">2,7</span></td><td class="c"><span class="grade g-4">3,7</span></td><td>wv: SW vorhanden, aber Icon-PNG-Bug. <b class="mut">wg: reiches Manifest, aber KEIN Service Worker → nicht installierbar.</b></td></tr>
+    <tr><td>13</td><td>SERP-Features &amp; Social</td><td class="c"><span class="grade g-1">1,5</span></td><td class="c"><span class="grade g-2">2,3</span></td><td>Beide: dynamische per-City-OG-Cards, FAQ-Rich-Results, Breadcrumbs. wv: Sitelinks-Searchbox.</td></tr>
+    <tr><td>14</td><td>Messung &amp; Prozess</td><td class="c"><span class="grade g-2">2,0</span></td><td class="c"><span class="grade g-2">2,0</span></td><td>Beide: First-Party-Web-Vitals (wg mit INP-Attribution), Fehler-/Stats-Instrumentierung.</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="2">Gesamtnote (ungewichteter Schnitt)</td><td class="c"><span class="grade g-2">2,0</span></td><td class="c"><span class="grade g-2">2,5</span></td><td>gut / gut</td></tr>
+  </tfoot>
+</table>
+</div>
+<p class="mut" style="font-size:12px">Hinweis: Ungewichteter Mittelwert. Fürs reale Ranking zählen die Zeilen 3, 6, 8, 10 (Resilienz, Content, i18n, Autorität) überproportional — dort liegen auch die größten Hebel.</p>
+
+<!-- ===================== DETAIL ===================== -->
+<h2>Detailbewertung mit Begründung &amp; Optimierung</h2>
+
+<div class="cat">
+  <h4><span class="num">1</span> Crawling &amp; Indexierung — noindex-Quality-Gating</h4>
+  <div class="row"><span class="app wv">wv 1,3</span><div><b>Begründung:</b> <code>robots.ts</code> allow „/", disallow „/api/"; <code>seoRobots(pop, 500)</code> setzt <code>noindex,follow</code> unter Schwelle (Primärseite Schwelle 1, Sekundär 500); <code>cityIsIndexable</code> + FULL_INDEX_COUNTRIES. Lehrbuch-Doorway-Policy gegen Scaled-Content-Abuse. <b class="fix">Optimierung:</b> minimal — bereits sehr gut; Monitoring „Crawled – not indexed" in GSC.</div></div>
+  <div class="row"><span class="app wg">wg 1,5</span><div><b>Begründung:</b> <code>isIndexablePlace</code> (Pop ≥ 2000 ODER Verwaltungssitz ODER kuratiert) → sonst noindex; identische SQL-Regel für Sitemap &amp; robots (können nie divergieren). <b class="fix">Optimierung:</b> Section-Seiten (<code>/luftqualitaet/[country]/[city]</code>) an dieselbe Gate-Regel koppeln — sie indexieren aktuell dünne Orte, die <code>/wetter/…</code> bewusst noindexed.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">2</span> Sitemaps · Canonical · Hreflang</h4>
+  <div class="row"><span class="app wv">wv 1,3</span><div><b>Begründung:</b> <code>/sitemap-index.xml</code>, CHUNK 25k, Postgres-Keyset über ~5M Orte, hreflang-Alternates für Top-10k+Hubs, Sitemap-Filter = noindex-Schwelle (keine Leckage). Self-canonical + trailingSlash:false; 33-Sprachen-hreflang reziprok, x-default=EN. <b class="fix">Optimierung:</b> per-Ort echtes <code>lastmod</code> statt globalem „heute"; hreflang-Abdeckung über Top-10k hinaus (dateigrößenbewusst).</div></div>
+  <div class="row"><span class="app wg">wg 1,5</span><div><b>Begründung:</b> Sitemap-Index 3000×15=45k/Datei, geteilte <code>indexableSqlWhere</code>-Regel, canonical normalisiert auf DB-Länder-Slug, hreflang mit lokalisierten Slugs (<code>/de/wetter</code> ↔ <code>/en/weather</code>) + x-default→de. <b class="fix">Optimierung:</b> per-Ort-Section-URLs (Luftqualität etc.) sind in KEINER Sitemap — entweder sitemappen oder noindexen.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">3</span> Status-Codes · Rendering · Resilienz <span class="mut" style="font-size:12px">— größter wg-Hebel</span></h4>
+  <div class="row"><span class="app wv">wv 1,7</span><div><b>Begründung:</b> ISR (revalidate 1800), SSR des kritischen Contents (H1/Prognose/FAQ), <code>generateStaticParams</code> Top-50, Soft-404-Schutz via <code>resolveCityDb ?? resolveCityServer</code>. <b class="fix">Optimierung:</b> Geocode-Fallback kann Müll-Slugs dünn rendern statt 404 → in GSC überwachen; ggf. Pop-Gate im Fallback.</div></div>
+  <div class="row"><span class="app wg">wg 3,0</span><div><b>Begründung/Risiko:</b> Kritischer Content SSR ✅. ABER: alle indexierbaren URLs kommen aus Postgres; DB-Getter fangen Fehler zu <code>[]/null</code> → bei <b>DB-Ausfall liefern Millionen gesitemappte URLs gleichzeitig 404</b>, Sitemaps werden leer. Für Google = Massen-Löschung (Deindexierungs-Signal). <b class="fix">Optimierung (Prio 1):</b> DB-unerreichbar → <b>503</b> (nicht 404) zurückgeben; Sitemaps bei DB-Fehler <b>stale/gecacht</b> statt leer.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">4</span> Core Web Vitals &amp; Performance</h4>
+  <div class="row"><span class="app wv">wv 2,3</span><div><b>Begründung:</b> First-Party-Web-Vitals (<code>/api/vitals</code>), <code>next/font</code> swap, starke CSP/HSTS, No-Flash-Theme-Script. <b>Lücke:</b> <b>kein <code>next/image</code></b> (kein AVIF/WebP/srcset) — unkritisch solange Content SVG/daten-lastig, aber Raster-Hero würde ungptimiert laden; keine expliziten CDN-Cache-Header auf HTML. <b class="fix">Optimierung:</b> next/image + echte Ortsfotos; explizite <code>s-maxage/stale-while-revalidate</code> auf SEO-HTML.</div></div>
+  <div class="row"><span class="app wg">wg 2,7</span><div><b>Begründung:</b> Web-Vitals + eigene <b>INP-Attribution</b> (langsamste Interaktion), Fonts-swap, neuer Flag-Proxy (immutable). <b>Lücke:</b> Wikimedia-Hero (die tatsächliche LCP-Grafik) mit <code>unoptimized</code> → kein AVIF/Resize, Voll-Res-Cross-Origin; ~5 Ad-Slots (CLS/Ad-Density). <b class="fix">Optimierung:</b> Hero-Bilder proxyen/optimieren; Ad-Density/CLS wahren.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">5</span> Strukturierte Daten (JSON-LD)</h4>
+  <div class="row"><span class="app wv">wv 1,2</span><div><b>Begründung:</b> Organization+WebSite(<code>SearchAction</code>), BreadcrumbList, WebPage(<code>dateModified</code>+<b>Speakable</b>), City/Place/Country/Airport(GeoCoordinates), FAQPage — Markup deckt sichtbaren Content, XSS-sicher serialisiert, konsistenter Entitäts-Graph über 1,15M Seiten. <b class="fix">Optimierung:</b> nur Politur (Review/AggregateRating aus dem Feedback-Signal).</div></div>
+  <div class="row"><span class="app wg">wg 2,0</span><div><b>Begründung:</b> Organization, WebSite, BreadcrumbList, FAQPage (= sichtbare Details), Place(geo) — content-treu. <b>Lücke:</b> kein <code>SearchAction</code> (Sitelinks-Searchbox), kein Speakable, kein <code>dateModified</code>, kein Article auf dem Narrativ. <b class="fix">Optimierung:</b> SearchAction + dateModified + Speakable ergänzen.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">6</span> Content-Tiefe &amp; E-E-A-T <span class="mut" style="font-size:12px">— strategisch wichtigste Achse</span></h4>
+  <div class="row"><span class="app wv">wv 2,7</span><div><b>Begründung:</b> Unique per-City-Prosa (Live-Daten), Klima/History/Best-Time echte Datentexte, 7–9 unique FAQ; Trust-Set (about/imprint/privacy/contact), Org <code>knowsAbout</code>. <b>Lücke:</b> „Unique" = <b>Live-Daten-Templating</b>, kein evergreen redaktioneller Text → Helpful-Content-Risiko bei Millionen Seiten; <b>kein benannter Autor/Meteorologe</b> (kein Person/author-Schema); <code>SITE_ADDRESS</code>-Default leer (Trust/Recht). <b class="fix">Optimierung:</b> pro Stadt evergreen Klima-/Geografie-Narrativ (variiert, aus Klimazone geseedet) + benannter Experte + Impressum-Adresse.</div></div>
+  <div class="row"><span class="app wg">wg 3,0</span><div><b>Begründung:</b> <code>forecastNarrative</code> (2 Absätze aus 14-Tage-Forecast) + Klima-Normalwerte-Tabelle + FAQ (alle 15 Locales) = wahrheitsgemäßer per-Ort-Text; Thin-Content aktiv gegated. <b>Lücke:</b> Narrativ+Klima nur <b>de/en/fr → 12 Locales deutscher Body-Text</b>; Operator-Identität env-abhängig (Platzhalter wenn unset). <b class="fix">Optimierung:</b> Narrativ/Klima für die 12 Locales lokalisieren; Prod-Impressum-Env sicher setzen.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">7</span> On-Page (Title/Meta/H1/interne Links/Breadcrumbs)</h4>
+  <div class="row"><span class="app wv">wv 1,8</span><div><b>Begründung:</b> unique keyword-first Titles/Meta/H1 pro Seitentyp, Breadcrumbs (sichtbar+LD), dichte kontextuelle Verlinkung + 12 Nearby-Links + rotierender SEO-Footer als Crawl-Brücke. <b>Lücke:</b> Title-Länge bei langen Städtenamen (~&gt;60 Zeichen), vertikale/kontextuelle Links EN-only, <code>twitter.images</code> auf climate/history fehlt. <b class="fix">Optimierung:</b> Title-Kürzung Longtail; Links lokalisieren.</div></div>
+  <div class="row"><span class="app wg">wg 2,3</span><div><b>Begründung:</b> unique Titles/Meta/H1 (alle 15, City), Breadcrumbs, Footer (Prognosen/Städte/Länder) + Nearby-Grid + 14-Tage-Cross-Link. <b>Lücke:</b> Section-Root-Seiten city-agnostisch; einige Überschriften sind <code>CardTitle</code>-Divs statt echter <code>h2</code>; Section-Roots ohne Breadcrumb. <b class="fix">Optimierung:</b> semantische h2, Breadcrumb auf Section-Roots.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">8</span> i18n / Mehrsprachigkeit</h4>
+  <div class="row"><span class="app wv">wv 2,3</span><div><b>Begründung:</b> 34 UI- / 33 SEO-Sprachen, lokalisierte Metadaten/H1/FAQ, hreflang reziprok. <b>Lücke:</b> Forecast-Varianten nur en/ar/fa; vertikale+kontextuelle Links EN-only; ja/zh/ko/vi selbst als „machine-first" markiert. <b class="fix">Optimierung:</b> Varianten + Links über EN hinaus lokalisieren; ja/zh/ko/vi nativ nachziehen.</div></div>
+  <div class="row"><span class="app wg">wg 3,3</span><div><b>Begründung/Lücke:</b> UI-Dicts + City-Metadaten + FAQ komplett 15 Locales — aber der <b>substantielle Body (<code>forecastNarrative</code>, <code>climateTexts</code>) und die gesamte <code>/14-tage</code>-Title/H1/Description nur de/en/fr</b>. Ein türkischer/polnischer Nutzer sieht lokalisierte Chrome+Meta+FAQ, aber <b>deutsche Narrativ-Absätze</b> — Duplicate-Language-Risiko über 12 Locales × 4,7M. <b class="fix">Optimierung (Prio):</b> die datengetriebenen Prosa-Generatoren für alle 15 Locales.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">9</span> KI-Suche (AEO / GEO)</h4>
+  <div class="row"><span class="app wv">wv 2,7</span><div><b>Begründung:</b> extrahierbare FAQ-Antworten, Speakable, entitätsklare JSON-LD, zitierfähige Summary-Sätze. <b>Lücke:</b> <b>kein <code>llms.txt</code></b>, kein dedizierter „Quick-Facts"-Block. <b class="fix">Optimierung:</b> <code>llms.txt</code> + kompakte Fakten-Tabelle je Seite.</div></div>
+  <div class="row"><span class="app wg">wg 3,3</span><div><b>Begründung:</b> FAQPage + Place-Entität. <b>Lücke:</b> kein <code>llms.txt</code>, kein <code>SearchAction</code>, kein <code>dateModified</code>, <code>sameAs</code> env-abhängig (leer → schwache Entitäts-Disambiguierung für LLMs). <b class="fix">Optimierung:</b> llms.txt + SearchAction + dateModified + sameAs befüllen.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">10</span> Off-Page / Autorität — On-Site-Readiness <span class="mut" style="font-size:12px">(echte Backlinks extern)</span></h4>
+  <div class="row"><span class="app wv">wv 2,5</span><div><b>Begründung:</b> Org-Entität mit <code>@id</code>/<code>knowsAbout</code>/<code>sameAs</code>, linkfähige Assets (Copilot, Pro-Prognosen, Vergleiche, Rekorde) = gute Verdienst-Basis. <b class="fix">Optimierung:</b> Digital-PR/linkable Data-Studies; <code>sameAs</code> mit realen Profilen; Wikipedia/Wikidata-Entität aufbauen.</div></div>
+  <div class="row"><span class="app wg">wg 2,7</span><div><b>Begründung:</b> Org/WebSite-Entität, deutsche Marktnische, Widget-Builder (Embed = natürliche Backlinks!). <b class="fix">Optimierung:</b> Embed-Widgets als Link-Motor bewerben; <code>sameAs</code>/Social befüllen; lokale/thematische PR.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">11</span> Sicherheit &amp; Trust</h4>
+  <div class="row"><span class="app wv">wv 1,7</span><div><b>Begründung:</b> HTTPS, starke CSP + X-Frame DENY + HSTS + Permissions-Policy, alle Third-Party same-origin proxied, Trust-Seiten. <b>Lücke:</b> <code>SITE_ADDRESS</code>-Default leer → leeres Impressum (Rechts-/Trust-Risiko). <b class="fix">Optimierung:</b> Adresse befüllen.</div></div>
+  <div class="row"><span class="app wg">wg 2,0</span><div><b>Begründung:</b> HTTPS, DSGVO-vollständige Datenschutz (Consent-Mode v2/AdSense), Impressum §5 TMG. <b>Lücke:</b> Impressum/Controller env-abhängig (Platzhalter wenn <code>NEXT_PUBLIC_IMPRINT_*</code> unset). <b class="fix">Optimierung:</b> Prod-Env verifizieren; ggf. CSP/Security-Header ergänzen (kein <code>headers()</code> in next.config).</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">12</span> PWA / Installierbarkeit</h4>
+  <div class="row"><span class="app wv">wv 2,7</span><div><b>Begründung:</b> Service Worker (Offline-Shell, network-first Navigations, SWR-Assets, Push). <b>Bug:</b> SW precached/pusht <code>/icon-192.png</code> &amp; <code>/icon-512.png</code>, die <b>nicht existieren</b> (nur SVGs) → Precache scheitert still, Push-Icon defekt. <b class="fix">Optimierung:</b> SW auf existierende SVGs zeigen ODER PNGs bereitstellen.</div></div>
+  <div class="row"><span class="app wg">wg 3,7</span><div><b>Begründung/Lücke:</b> reiches Manifest (standalone, maskable Icons, Shortcuts) — aber <b>KEIN Service Worker</b> → Chrome-Install-Kriterien nicht erfüllt, <b>keine Installierbarkeit, keine Offline-Fähigkeit</b>. <b class="fix">Optimierung (Prio):</b> Service Worker ergänzen (Shell-Cache + Offline-Fallback), analog weathervio.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">13</span> SERP-Features &amp; Social</h4>
+  <div class="row"><span class="app wv">wv 1,5</span><div><b>Begründung:</b> dynamische per-City-OG-Cards (Live-Bedingungen), FAQ-Rich-Results, Sitelinks-Searchbox (SearchAction), Breadcrumbs, vollständige OG/Twitter. <b class="fix">Optimierung:</b> <code>twitter.images</code> auf allen Sekundärseiten setzen.</div></div>
+  <div class="row"><span class="app wg">wg 2,3</span><div><b>Begründung:</b> per-City-OG-Cards, FAQ, Breadcrumbs, OG/Twitter überall. <b>Lücke:</b> kein SearchAction (keine Sitelinks-Searchbox), FAQ/Breadcrumb fehlen auf Section-Roots. <b class="fix">Optimierung:</b> SearchAction + FAQ/Breadcrumb auf Sections.</div></div>
+</div>
+
+<div class="cat">
+  <h4><span class="num">14</span> Messung &amp; Prozess</h4>
+  <div class="row"><span class="app wv">wv 2,0</span><div><b>Begründung:</b> First-Party-Web-Vitals→Postgres+GA, API-Call-/View-Stats, Feedback-Votes. <b class="fix">Optimierung:</b> GSC/Bing-WMT-Monitoring dokumentieren; Rank-Tracking.</div></div>
+  <div class="row"><span class="app wg">wg 2,0</span><div><b>Begründung:</b> Web-Vitals + INP-Attribution, <code>server_errors</code>-Instrumentierung (SSR-Fehler in Postgres), Vitals-Beacon. <b class="fix">Optimierung:</b> DB-Down-Alerting an die Resilienz koppeln (Prio-1-Fix); GSC/Bing-WMT.</div></div>
+</div>
+
+<!-- ===================== ROADMAP ===================== -->
+<h2>Optimierungs-Roadmap zu „sehr gut" (Note 1,x)</h2>
+
+<div class="note ok" style="border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.08)"><b style="color:var(--wv)">weathervio — Priorität (Wirkung × Aufwand):</b>
+<ul class="road">
+  <li><b>1. Content-Substanz gegen Templating:</b> pro Stadt <b>evergreen Klima-/Geografie-Narrativ</b> (2–3 variierte Sätze, aus Klimazone/Region geseedet) auf die Wetter-Seite — der wichtigste Hebel gegen Google Helpful-Content bei Gazetteer-Skala.</li>
+  <li><b>2. E-E-A-T:</b> benannter Autor/Meteorologe + <code>Person</code>/author-Schema; <b>Impressum-Adresse befüllen</b> (leeres <code>SITE_ADDRESS</code> = Rechts-/Trust-Lücke).</li>
+  <li><b>3. AEO/GEO:</b> <code>llms.txt</code> + kompakter „Quick-Facts"-Block je Seite.</li>
+  <li><b>4. Bild-Pipeline:</b> <code>next/image</code> + echte Ortsfotos (wie wettergetter) → Bild-Suche + visuelle Autorität + LCP.</li>
+  <li><b>5. i18n-Tiefe:</b> Forecast-Varianten + vertikale/kontextuelle Links + ja/zh/ko/vi über EN hinaus lokalisieren.</li>
+  <li><b>6. PWA-Bug:</b> SW-Precache/Push-Icons auf existierende Assets zeigen.</li>
+  <li><b>7. Politur:</b> Title-Länge Longtail, <code>twitter.images</code> Sekundärseiten, explizite CDN-Cache-Header, per-Ort-<code>lastmod</code>.</li>
+</ul>
+</div>
+
+<div class="note warn" style="border-color:rgba(192,132,252,.45);background:rgba(192,132,252,.10)"><b style="color:var(--wg)">wettergetter.de — Priorität:</b>
+<ul class="road">
+  <li><b>1. DB-Down-Resilienz (kritisch):</b> bei DB-Ausfall <b>503 statt 404</b> ausliefern (echte 404 nur für real fehlende Orte); Sitemaps <b>stale/gecacht</b> statt leer — verhindert Massen-Deindexierung.</li>
+  <li><b>2. i18n-Body:</b> <code>forecastNarrative</code> + <code>climateTexts</code> + <code>/14-tage</code>-Title/H1/Description für die <b>12 fehlenden Locales</b> lokalisieren (aktuell deutscher Text unter lokalisierter UI).</li>
+  <li><b>3. Service Worker:</b> ergänzen (Shell-Cache + Offline) → Installierbarkeit + Offline; Manifest bewirbt es bereits.</li>
+  <li><b>4. Section-Gating &amp; Sitemapping:</b> <code>/luftqualitaet/[country]/[city]</code> etc. an <code>isIndexablePlace</code> koppeln + entweder sitemappen oder noindexen.</li>
+  <li><b>5. LCP:</b> Wikimedia-Hero optimieren/proxyen statt <code>unoptimized</code>.</li>
+  <li><b>6. AEO &amp; strukturierte Daten:</b> <code>llms.txt</code>, <code>SearchAction</code> (Sitelinks-Searchbox), <code>dateModified</code>, Speakable, <code>sameAs</code> befüllen.</li>
+  <li><b>7. Trust &amp; On-Page:</b> Prod-Env (Impressum/Adresse/Social) sicher setzen; Hero-<code>alt</code> deskriptiv; FAQ/Breadcrumb auf Section-Roots; semantische <code>h2</code>.</li>
+</ul>
+</div>
+
+<div class="note info"><b>Was BEIDE Apps schon sehr gut machen (Stärken bewahren):</b> striktes noindex-Quality-Gating mit Sitemap↔robots-Parität, self-canonical + reziprokes hreflang + x-default, SSR des kritischen Contents, content-treue JSON-LD (Org/WebSite/Breadcrumb/FAQ/Place), dichte interne Verlinkung, dynamische per-City-OG-Cards, First-Party-CWV-Telemetrie, Trust-Seiten. Das technische Fundament ist überdurchschnittlich — die Hebel liegen bei <b>Content-Substanz/Übersetzung, Autorität (Backlinks), operativer Resilienz und KI-Suche</b>.</div>
+
+<footer>
+  Evidenzbasierter Audit (4 parallele Code-Analyse-Agenten, ~116 Kriterien) · reine Quellcode-Analyse, Off-Page nicht messbar · <code>auswertung/seo-audit.html</code>
+</footer>
+
+</div>
+</body>
+</html>
