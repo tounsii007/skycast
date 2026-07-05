@@ -8,6 +8,7 @@ import {
   GlobalRateLimiter,
   SlidingWindowLimiter,
 } from "@/lib/rate-limit";
+import { distributedBudget } from "@/lib/copilot-distributed-budget";
 import {
   activeProviders,
   clearCooldowns,
@@ -297,6 +298,12 @@ async function __POST(request: Request): Promise<Response> {
   if (!dailyCounter.peek()) {
     return jsonError("daily_cap", 503);
   }
+  // Multi-INSTANCE backstop: when REDIS_URL is set, enforce the SAME global caps across
+  // ALL containers via a shared store (no-op + fail-open otherwise, so single-instance
+  // deploys are unchanged and a Redis blip never breaks the route).
+  const dist = await distributedBudget(GLOBAL_RPM, DAILY_MAX);
+  if (dist === "minute") return jsonError("rate_limited", 429);
+  if (dist === "daily") return jsonError("daily_cap", 503);
 
   // 2. Same-origin gate (defense-in-depth). Absent Origin+Referer is allowed for
   // genuine server-to-server callers, but a request carrying a cross-site BROWSER
