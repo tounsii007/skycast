@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontend-Analyse — weathervio vs. wettergetter.de</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a30; --panel2:#0e1526; --line:#25314f;
+    --ink:#e8edf9; --mut:#93a0bd; --wv:#38bdf8; --wg:#c084fc;
+    --ok:#34d399; --warn:#fbbf24; --no:#64748b; --danger:#f87171;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0b1020,#0a0f1d 40%);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:32px 20px 80px}
+  .wrap{max-width:1160px;margin:0 auto}
+  header.hero{padding:26px 28px;border:1px solid var(--line);border-radius:var(--radius);
+    background:radial-gradient(120% 140% at 0% 0%,rgba(56,189,248,.14),transparent 55%),
+               radial-gradient(120% 140% at 100% 0%,rgba(192,132,252,.14),transparent 55%),var(--panel)}
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:-.2px}
+  .sub{color:var(--mut);font-size:14px}
+  .meta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .pill{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--mut)}
+  .pill b{color:var(--ink)}
+  h2{margin:38px 0 14px;font-size:19px;display:flex;align-items:center;gap:10px}
+  h2 .n{font-size:12px;color:#0b1020;background:var(--ink);border-radius:6px;padding:2px 8px;font-weight:700}
+  h3{margin:26px 0 10px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:18px 20px}
+  .card.wv{border-top:3px solid var(--wv)}
+  .card.wg{border-top:3px solid var(--wg)}
+  .card h4{margin:0 0 4px;font-size:17px}
+  .card .tag{font-size:12px;color:var(--mut)}
+  .kv{margin-top:12px;font-size:13.5px}
+  .kv div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed var(--line)}
+  .kv div:first-child{border-top:none}
+  .kv span:first-child{color:var(--mut)}
+  .kv span:last-child{text-align:right}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--panel2);color:var(--mut);font-weight:600;position:sticky;top:0;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  tbody tr:hover{background:rgba(255,255,255,.02)}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px;color:#cfe0ff}
+  .c{text-align:center}
+  .yes{color:var(--ok);font-weight:700}
+  .warno{color:var(--warn);font-weight:700}
+  .none{color:var(--no)}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .b-wv{background:rgba(56,189,248,.16);color:var(--wv);border:1px solid rgba(56,189,248,.4)}
+  .b-wg{background:rgba(192,132,252,.16);color:var(--wg);border:1px solid rgba(192,132,252,.4)}
+  .b-both{background:rgba(52,211,153,.16);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
+  .b-none{background:rgba(100,116,139,.16);color:var(--no);border:1px solid rgba(100,116,139,.4)}
+  .note{margin:16px 0;padding:12px 16px;border-radius:10px;border:1px solid;font-size:13.5px}
+  .note.warn{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.08)}
+  .note.info{border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.08)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 4px;font-size:13px;color:var(--mut)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  footer{margin-top:44px;color:var(--mut);font-size:12.5px;text-align:center}
+  .rowlbl{white-space:nowrap;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Frontend-Analyse — <span style="color:var(--wv)">weathervio</span> vs. <span style="color:var(--wg)">wettergetter.de</span></h1>
+  <div class="sub">Tiefenanalyse zweier Frontend-Apps im Monorepo <code>skycast-suite</code> · Backend-Nutzung · Caching-Verhalten</div>
+  <div class="meta">
+    <span class="pill">Stand <b>2026-07-05</b> · aktualisiert</span>
+    <span class="pill"><b>weathervio</b> v1.4.27 · <code>web/</code></span>
+    <span class="pill"><b>wettergetter.de</b> v2.2.160 · <code>wetter-getter-frontend/</code></span>
+    <span class="pill">Backend <b>Spring-Boot</b> · <code>api/</code></span>
+  </div>
+  <div class="note info" style="margin:14px 0 0">
+    <b>🔄 Änderungen dieses Durchlaufs (angewandt &amp; committet):</b>
+    <b>(1)</b> beide Apps auf identischen neuesten Stack — Next <b>16.2.10</b>, React <b>19.2.7</b>, TS <b>6.0.3</b>, Tailwind <b>4.3.2</b>, ESLint <b>9</b> (der frühere „älterer Stack"-Unterschied bei wettergetter entfällt);
+    <b>(2)</b> wettergetter-Tests <span class="warno">schwach → stark</span> (20 Vitest / 174 Tests + neue Playwright-E2E, 12 grün / 1 DB-gated);
+    <b>(3)</b> weathervio EN-City-Seite löst das volle ~5M-Postgres-Gazetteer exakt auf (keine Soft-404s der Long-Tail-Sitemap-URLs);
+    <b>(4)</b> stale <code>package.json</code>-Version (1.0.0) synchronisiert.
+    Verifikation: je App tsc 0 / ESLint 0 Errors, Ansichten rendern fehlerfrei, Tests grün. Nicht laufzeit-verifizierbar: der neue Postgres-Pfad (lokale DB startet nicht — Docker down), DB-down-Fallback aber bewiesen.
+  </div>
+</header>
+
+<!-- ===================== TEIL 1 ===================== -->
+<h2><span class="n">1</span> Unterschiede der beiden Frontends</h2>
+
+<div class="grid2">
+  <div class="card wv">
+    <h4>weathervio</h4>
+    <div class="tag">„Weather Intelligence Platform" · global · englischsprachig · Pro-Fokus</div>
+    <div class="kv">
+      <div><span>Next.js</span><span><b>16.2.10</b> (Turbopack, <code>proxy.ts</code>)</span></div>
+      <div><span>React</span><span>19.2.7</span></div>
+      <div><span>Tailwind</span><span><b>v4.3.2</b> (CSS-first)</span></div>
+      <div><span>TS / ESLint</span><span>TS 6.0.3 · ESLint 9</span></div>
+      <div><span>Karten</span><span>MapLibre GL (Vektor)</span></div>
+      <div><span>Theme</span><span>Dark + Light, Canvas-Partikel</span></div>
+      <div><span>i18n</span><span><b>35</b> Locales, <code>[lang]</code>-Prefix</span></div>
+      <div><span>SEO-Umfang</span><span>volles ~5M-Postgres-Gazetteer <span style="color:var(--ok)">(EN-Seite: exakter Cutover)</span></span></div>
+      <div><span>Dev-Port</span><span>:3000</span></div>
+      <div><span>Tests</span><span>~159 Vitest + Playwright E2E</span></div>
+    </div>
+  </div>
+  <div class="card wg">
+    <h4>wettergetter.de</h4>
+    <div class="tag">„Dark-Luxury Wetter-Dashboard" · deutschsprachig · SEO-Massenmarkt</div>
+    <div class="kv">
+      <div><span>Next.js</span><span><b>16.2.10</b> <span style="color:var(--ok)">↑ war 15.1.6</span></span></div>
+      <div><span>React</span><span>19.2.7 <span style="color:var(--ok)">↑ war 19.0.0</span></span></div>
+      <div><span>Tailwind</span><span><b>v4.3.2</b> (@theme) <span style="color:var(--ok)">↑ war v3.4</span></span></div>
+      <div><span>Karten</span><span>Leaflet (Raster)</span></div>
+      <div><span>Charts</span><span>handgebaute SVG (recharts ungenutzt)</span></div>
+      <div><span>Theme</span><span>nur Dark-Luxury Deep-Navy</span></div>
+      <div><span>i18n</span><span><b>15</b> Locales, <code>[locale]/</code>-Root</span></div>
+      <div><span>SEO-Umfang</span><span>~4,7 Mio. Orte × 15 Locales</span></div>
+      <div><span>Dev-Port</span><span>:3055</span></div>
+      <div><span>Tests</span><span><b>20 Vitest (174)</b> + Playwright E2E <span style="color:var(--ok)">↑ war 15, kein E2E</span></span></div>
+    </div>
+  </div>
+</div>
+
+<h3>Unique Features</h3>
+<div class="scroll">
+<table>
+  <thead><tr><th>App</th><th>Nur hier vorhanden</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge b-wv">weathervio</span></td><td>AI-Copilot (<code>/copilot</code>), Pro-Prognosen (<code>/pro</code>, <code>/aviation</code>, <code>/airport/[iata]</code>), <code>/climate</code>, <code>/history</code>, <code>/compare</code>, <code>/beach</code>, <code>/ski</code>, <code>/longrange</code>, <code>/best-weather-for-*</code>, OG-Image-Routen, Web-Push</td></tr>
+    <tr><td><span class="badge b-wg">wettergetter</span></td><td>Widget-Builder (<code>/widgets</code> + Embed), Premium-Seite, Newsletter (Double-Opt-in), pro Sprache lokalisierte Wetter-Slugs (<code>wetter</code>/<code>weather</code>/<code>meteo</code>/<code>tiempo</code>…)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note info"><b>Kernaussage (nach dem Durchlauf):</b> Beide Apps laufen jetzt auf <b>demselben neuesten Stack</b> (Next 16.2.10 / React 19.2.7 / TS 6 / Tailwind 4.3.2 / ESLint 9). Die verbleibenden Unterschiede sind <b>produktinhaltlich, nicht technisch</b>: weathervio = feature-/test-tiefe „Intelligence Platform" (Copilot, Pro-Prognosen, MapLibre, 35 Locales); wettergetter.de = deutsches SEO-Massenmarkt-Dashboard (Dark-Luxury, Leaflet, 15 Locales, Widget-Builder) mit jetzt ebenfalls starker Testabdeckung. Beide teilen <b>dasselbe Spring-Backend + dieselbe Postgres-Ortsdatenbank</b>.</div>
+
+<!-- ===================== TEIL 2 ===================== -->
+<h2><span class="n">2</span> Backend-Endpunkte &amp; Nutzung</h2>
+<div class="sub">Basis: Port <code>8080</code>, Prefix <code>/api/v1</code> · CORS nur weathervio-Origins + localhost:3000, nur GET/OPTIONS · Rate-Limit 60/min</div>
+
+<div class="legend">
+  <span><i class="dot" style="background:var(--ok)"></i> gemeinsam genutzt</span>
+  <span><i class="dot" style="background:var(--wv)"></i> nur weathervio</span>
+  <span><i class="dot" style="background:var(--wg)"></i> nur wettergetter</span>
+  <span><i class="dot" style="background:var(--no)"></i> von keinem genutzt</span>
+  <span><i class="dot" style="background:var(--warn)"></i> optional (Toggle)</span>
+</div>
+
+<div class="scroll">
+<table>
+  <thead><tr><th>#</th><th>Endpunkt</th><th>Rolle</th><th class="c">weathervio</th><th class="c">wettergetter</th><th class="c">Status</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>GET /forecast</code></td><td>15-Tage-Prognose (OM + MET-Norway)</td><td class="c yes">✅ Browser</td><td class="c yes">✅ Server</td><td class="c"><span class="badge b-both">GEMEINSAM</span></td></tr>
+    <tr><td>2</td><td><code>GET /air-quality</code></td><td>Luftqualität (US-AQI, Pollen)</td><td class="c yes">✅ Browser</td><td class="c yes">✅ Server</td><td class="c"><span class="badge b-both">GEMEINSAM</span></td></tr>
+    <tr><td>3</td><td><code>GET /alerts</code></td><td>Abgeleitete Unwetterwarnungen</td><td class="c none">—</td><td class="c yes">✅ Server</td><td class="c"><span class="badge b-wg">WGF</span></td></tr>
+    <tr><td>4</td><td><code>GET /geocode</code></td><td>Ortssuche / Geocoding</td><td class="c none">—</td><td class="c none">—</td><td class="c"><span class="badge b-none">KEINER</span></td></tr>
+    <tr><td>5</td><td><code>GET /radar</code></td><td>Radar/Nowcast-Frames</td><td class="c none">—</td><td class="c none">—</td><td class="c"><span class="badge b-none">KEINER</span></td></tr>
+    <tr><td>6</td><td><code>GET /explore</code></td><td>Reiseziel-Ranking nach Live-Wetter</td><td class="c none">—</td><td class="c none">—</td><td class="c"><span class="badge b-none">KEINER</span></td></tr>
+    <tr><td>7–10</td><td><code>POST /llm/{anthropic,gemini,groq,openrouter}</code></td><td>Copilot-LLM-Proxy (Key serverseitig)</td><td class="c none">— (eigene Provider)</td><td class="c none">— (kein Copilot)</td><td class="c"><span class="badge b-none">KEINER</span></td></tr>
+    <tr><td>11–16</td><td><code>GET /om/{forecast,air-quality,marine,archive,ensemble,geocoding}</code></td><td>Open-Meteo-Passthrough</td><td class="c warno">⚠️ optional</td><td class="c none">—</td><td class="c"><span class="badge b-wv">wv opt.</span></td></tr>
+    <tr><td>17–22</td><td><code>GET /ext/{met-no,radar,revgeo,atlas,meteoalarm/{slug}}</code> + <code>/tiles</code></td><td>Provider-Passthrough / Tile-Stream</td><td class="c warno">⚠️ optional</td><td class="c none">—</td><td class="c"><span class="badge b-wv">wv opt.</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note info"><b>„Optional" (⚠️)</b> = nur aktiv, wenn weathervios Server-Env <code>WEATHERVIO_BACKEND_ORIGIN</code> gesetzt ist (default <b>aus</b>). Dann leiten weathervios interne <code>/api/*</code>-Routen über das Backend statt direkt zu den Providern. Die <b>LLM-Endpunkte</b> sind per CORS gar nicht browser-erreichbar (nur GET/OPTIONS) → für Same-Origin/Server-Caller gedacht.</div>
+
+<div class="note warn"><b>⚠️ Diskrepanz:</b> wettergetter ruft <code>GET {BACKEND_URL}/hourly-detail</code> (<code>lib/api.ts:186</code>) — <b>diesen Endpunkt gibt es im Backend nicht</b>. Der Call scheitert immer und fällt still auf Open-Meteo zurück (toter Code oder noch nicht implementiert).<br><b>📌 Praxis:</b> Laut Projekt-Memory kann das Backend auf dieser Maschine nicht booten — de facto laufen <b>beide</b> Apps über ihren Open-Meteo-Fallback. Architektonisch bleibt das Backend die Primärquelle.</div>
+
+<h3>Backend-interne Server-Caches (Caffeine)</h3>
+<div class="scroll">
+<table>
+  <thead><tr><th>Cache</th><th>TTL</th><th>Größe</th><th>Inhalt</th></tr></thead>
+  <tbody>
+    <tr><td><code>om-geocode</code></td><td>24 h</td><td>10k</td><td>Geocode-Suche</td></tr>
+    <tr><td><code>om-geocode-empty</code></td><td>60 s</td><td>5k</td><td>Negativ-Cache leerer Geocodes</td></tr>
+    <tr><td><code>om-forecast</code> / <code>om-brief</code></td><td>15 min</td><td>5k</td><td>Prognose</td></tr>
+    <tr><td><code>om-air</code></td><td>15 min</td><td>5k</td><td>Luftqualität</td></tr>
+    <tr><td><code>met-current</code></td><td>15 min</td><td>5k</td><td>MET-Norway-Ist-Temperatur</td></tr>
+    <tr><td><code>rainviewer</code></td><td>5 min</td><td>16</td><td>Radar-Frame-Index</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ===================== TEIL 3 ===================== -->
+<h2><span class="n">3</span> Caching pro App</h2>
+
+<div class="grid2">
+  <div class="card wv">
+    <h4>weathervio — serverseitig</h4>
+    <div class="kv">
+      <div><span>ISR-Seiten</span><span>30 min / 1 h / 24 h</span></div>
+      <div><span>Live-Wetter-Routen (<code>CACHE.WEATHER</code>)</span><span>15 min + 15 min SWR</span></div>
+      <div><span>severe / radar</span><span>1 min</span></div>
+      <div><span>geocode / revgeo</span><span>1 h</span></div>
+      <div><span>atlas / Tiles</span><span>24 h immutable</span></div>
+      <div><span>Flaggen</span><span><b>10 Jahre</b> immutable</span></div>
+      <div><span>Climate (abgeschlossen)</span><span>90 Tage – 1 Jahr</span></div>
+      <div><span><code>resilientCache</code> (Memory)</span><span>30 min stale</span></div>
+      <div><span>Climate-Brief (Memory)</span><span>30 min / ~1 Jahr</span></div>
+      <div><span>Stats-Puffer → Postgres</span><span>alle 10 s</span></div>
+    </div>
+  </div>
+  <div class="card wv">
+    <h4>weathervio — clientseitig</h4>
+    <div class="kv">
+      <div><span>Hook-Cache (Memory)</span><span>60 s</span></div>
+      <div><span>Last-Known-Good (localStorage)</span><span>24 h</span></div>
+      <div><span>Prefs (consent/locale/place/units/…)</span><span>kein TTL</span></div>
+      <div><span>Copilot-Chat (sessionStorage)</span><span>Session</span></div>
+      <div><span>Cookie <code>weathervio.locale</code></span><span>1 Jahr</span></div>
+      <div><span>Service Worker (Assets)</span><span>bis Version-Bump</span></div>
+      <div><span><code>/api/*</code> im SW</span><span><b>NIE gecacht</b></span></div>
+    </div>
+    <div class="tag" style="margin-top:10px">Postgres persistent: <code>api_stats</code>, <code>view_stats</code>, <code>web_vitals</code>, <code>forecast_feedback</code>, <code>push_subscriptions</code>. <b>Keine</b> <code>place_images</code>.</div>
+  </div>
+  <div class="card wg">
+    <h4>wettergetter — serverseitig</h4>
+    <div class="kv">
+      <div><span>Forecast / hourly / air</span><span>30 min</span></div>
+      <div><span>Alerts</span><span>15 min (CDN 5 min)</span></div>
+      <div><span>Ensemble / SST-Marine</span><span>1 h</span></div>
+      <div><span>Klima-Archiv (ERA5)</span><span>30 Tage</span></div>
+      <div><span>Wiki/Commons-Foto (fetch)</span><span>7 Tage</span></div>
+      <div><span>City-Seiten-HTML (ISR)</span><span>15 min</span></div>
+      <div><span>Länder-Hub-HTML (ISR)</span><span>1 Tag</span></div>
+      <div><span><code>/api/search</code></span><span>Browser 60 s / CDN 1 Tag</span></div>
+      <div><span><code>place_images</code> (Postgres)</span><span><b>permanent</b> (NULL: 7 Tage)</span></div>
+      <div><span><code>revgeo_cache</code> (Postgres)</span><span><b>permanent</b> (NULL: 7 Tage)</span></div>
+    </div>
+  </div>
+  <div class="card wg">
+    <h4>wettergetter — clientseitig</h4>
+    <div class="kv">
+      <div><span><code>wg-theme/unit/wind/fav/loc/home/recent</code></span><span>localStorage, bis gelöscht</span></div>
+      <div><span><code>wg-consent</code></span><span>localStorage</span></div>
+      <div><span><code>wg-lang-explicit</code></span><span>localStorage</span></div>
+      <div><span><code>wg-mapstyle</code></span><span>localStorage</span></div>
+      <div><span><code>wg-geo-done</code></span><span>sessionStorage (Session)</span></div>
+      <div><span><code>wg-lang-auto</code></span><span>sessionStorage (Session)</span></div>
+      <div><span>Service Worker</span><span><b>keiner</b></span></div>
+      <div><span>Cookies</span><span><b>keine</b></span></div>
+    </div>
+    <div class="tag" style="margin-top:10px">Kaltstart-Schutz Hero-Foto in 3 Schichten: gebackenes <code>WIKI_CACHE</code> → In-Memory-Map → Postgres <code>place_images</code>.</div>
+  </div>
+</div>
+
+<h3>Teilt eine App den Cache der anderen?</h3>
+<div class="note warn" style="border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)">
+<b>Nein — die Caches sind vollständig getrennt.</b> Getrennte Next-/ISR-Caches + eigene In-Memory-Maps pro Container. HTTP-Caches je auf eigenen <code>/api/*</code>-Routen. <b>Postgres geteilt</b> (<code>skycast-postgres</code>), aber Cache-Tabellen app-spezifisch (<code>place_images</code>/<code>revgeo_cache</code> nur wettergetter). Geteilt sind nur die <b>Quell</b>-Tabellen (<code>places</code>, <code>countries</code>) = Datenquelle, kein Cache. Einzige indirekte Gemeinsamkeit: der <b>Caffeine-Cache im Spring-Backend</b> — beide profitieren bei <code>/forecast</code>+<code>/air-quality</code>, sofern das Backend läuft.
+</div>
+
+<h3>Server- vs. clientseitig (Gegenüberstellung)</h3>
+<div class="scroll">
+<table>
+  <thead><tr><th>Ebene</th><th>weathervio</th><th>wettergetter</th></tr></thead>
+  <tbody>
+    <tr><td class="rowlbl">Server, via Endpunkt</td><td>HTTP-<code>Cache-Control</code> auf ~25 Routen (1 min–10 Jahre)</td><td>HTTP-Header auf <code>/api/search</code>, <code>/api/alerts</code>, <code>/api/map/nearby</code></td></tr>
+    <tr><td class="rowlbl">Server, intern</td><td><code>resilientCache</code> (30 min), Climate-Brief (30 min/1 J), Stats-Puffer</td><td>In-Memory-Maps + <code>place_images</code>/<code>revgeo_cache</code> (Postgres, permanent)</td></tr>
+    <tr><td class="rowlbl">ISR (Server-HTML)</td><td>30 min / 1 h / 24 h</td><td>15 min / 1 Tag</td></tr>
+    <tr><td class="rowlbl">Client</td><td>60 s Mem + 24 h LKG + <b>Service Worker</b> + Cookie (1 J)</td><td>nur localStorage/sessionStorage-Flags, <b>kein SW</b>, <b>keine Cookies</b></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note info"><b>Größter struktureller Cache-Unterschied:</b> weathervio hat <b>Service Worker + Last-Known-Good</b> (Offline/PWA/Push). wettergetter hat <b>keinen SW</b>, dafür <b>permanente Postgres-Cache-Tabellen</b> (<code>place_images</code>, <code>revgeo_cache</code>) als Kaltstart-Schutz.</div>
+
+<footer>
+  Generiert aus Codebase-Analyse (4 parallele Recherche-Agenten) · <code>auswertung/index.html</code> · Begleitdokument: <code>auswertung/frontend-analyse.md</code>
+</footer>
+
+</div>
+</body>
+</html>
