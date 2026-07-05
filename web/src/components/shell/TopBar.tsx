@@ -266,7 +266,8 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   // place in the header so deep-link arrivals show the city they landed on.
   const pageCity = useSyncExternalStore(pagePlaceStore.subscribe, pagePlaceStore.get, () => null);
   return (
-    <header className="sticky top-0 z-30 flex items-center gap-3 px-4 py-3.5 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
+    <header className="sticky top-0 z-30 flex flex-col gap-2 px-4 py-3.5 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
+      <div className="flex items-center gap-3">
       <div className="flex min-w-0 items-center gap-2 text-sm">
         {/* On a city SEO page (deep link / Google) show ITS city + country flag;
             otherwise the visitor's saved place with a map-pin. */}
@@ -302,15 +303,16 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
       </div>
 
       <div className="ms-auto flex shrink-0 items-center gap-2">
-        {/* Responsive search: a compact icon button on mobile that grows into a
-            full search field (placeholder + ⌘K hint) as the viewport widens. */}
+        {/* Inline search — only on wide (lg+) viewports. Below lg it drops to the
+            full-width row beneath the bar (see end of header) so it never squeezes
+            the place name out of the top bar. */}
         <button
           onClick={onOpenSearch}
           aria-label={t("act.search")}
-          className="glass group flex h-[38px] items-center gap-2 rounded-2xl px-3 text-sm text-ink-soft transition hover:text-ink active:scale-[0.98] sm:w-52 sm:px-3.5 md:w-72 lg:w-80"
+          className="glass group hidden h-[38px] items-center gap-2 rounded-2xl px-3.5 text-sm text-ink-soft transition hover:text-ink active:scale-[0.98] lg:flex lg:w-80"
         >
           <Search className="size-4 shrink-0 text-ink-dim transition group-hover:text-brand" aria-hidden="true" />
-          <span className="hidden flex-1 truncate text-start text-ink-dim group-hover:text-ink-soft sm:inline">{t("search.placeholder")}</span>
+          <span className="flex-1 truncate text-start text-ink-dim group-hover:text-ink-soft">{t("search.placeholder")}</span>
         </button>
 
         <LanguagePicker />
@@ -351,6 +353,18 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
         <InfoMenu />
       </div>
+      </div>
+
+      {/* Full-width search on small/medium viewports (below lg) — a comfortable tap
+          target on its own row instead of crowding the header and truncating the city. */}
+      <button
+        onClick={onOpenSearch}
+        aria-label={t("act.search")}
+        className="glass group flex h-[38px] w-full items-center gap-2 rounded-2xl px-3.5 text-sm text-ink-soft transition hover:text-ink active:scale-[0.99] lg:hidden"
+      >
+        <Search className="size-4 shrink-0 text-ink-dim transition group-hover:text-brand" aria-hidden="true" />
+        <span className="flex-1 truncate text-start text-ink-dim group-hover:text-ink-soft">{t("search.placeholder")}</span>
+      </button>
     </header>
   );
 }
