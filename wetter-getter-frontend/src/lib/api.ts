@@ -5,6 +5,7 @@ import { codeToKind, reconcileCurrentCode } from "./weather";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { resolveOfficialAlerts, toAlertLocale } from "./alerts";
+import { rankDestinations, type ExploreCategory, type RankedDestination } from "./explore";
 
 // Data layer. Priority:
 //   1. weathervio Spring Boot backend  (BACKEND_URL, same DTO contract) — used in prod/docker
@@ -495,4 +496,16 @@ export async function getAlerts(
       detail: dict.alerts.heatDetail });
   }
   return alerts;
+}
+
+// ── Explore (travel-destination ranking by today's live weather) ─────────────
+// Backend /explore (identical curated list + scoring) → local Open-Meteo ranking → mock.
+export async function getExplore(category: ExploreCategory): Promise<RankedDestination[]> {
+  if (BACKEND_URL) {
+    try {
+      const r = await fetchJson(`${BACKEND_URL}/explore?category=${category}`, 1800);
+      if (Array.isArray(r) && r.length) return r as RankedDestination[];
+    } catch { /* fall through to the local Open-Meteo ranking */ }
+  }
+  return rankDestinations(category);
 }

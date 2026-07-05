@@ -11,6 +11,7 @@ import { Ring } from "@/components/ui/Ring";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { codeToKind } from "@/lib/weather";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { ExploreSection } from "@/components/explore/ExploreSection";
 
 export const revalidate = 900;
 
@@ -125,6 +126,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           })}
         </div>
       </Card>
+
+      {/* Best-weather destinations today (backend /explore, live-ranked) */}
+      <ExploreSection locale={locale} />
 
       {/* Ad — before the footer (desktop/tablet). */}
       <AdBanner className="hidden md:block" context={{ pageType: "travel", position: "before-footer" }} />
