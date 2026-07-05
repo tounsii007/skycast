@@ -41,7 +41,9 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
   const kind = codeToKind(c.weatherCode);
 
   const width = size === "small" ? 240 : size === "medium" ? 320 : 380;
-  const embed = `<iframe src="https://wettergetter.de/${locale}/widget?city=${city.slug}&size=${size}" width="${width}" height="${size === "large" ? 320 : size === "medium" ? 220 : 150}" style="border:0;border-radius:20px" loading="lazy"></iframe>`;
+  // Bit order matches the /widget route handler: temp,condition,hourly,precip,wind,air.
+  const o = [opts.temp, opts.condition, opts.hourly, opts.precip, opts.wind, opts.air].map((b) => (b ? "1" : "0")).join("");
+  const embed = `<iframe src="https://wettergetter.de/${locale}/widget?lat=${city.lat}&lon=${city.lon}&name=${encodeURIComponent(city.name)}&size=${size}&bg=${bg}&o=${o}" width="${width}" height="${size === "large" ? 320 : size === "medium" ? 220 : 150}" style="border:0;border-radius:20px" loading="lazy"></iframe>`;
 
   const toggleOpt = (k: keyof typeof opts) => () => setOpts((o) => ({ ...o, [k]: !o[k] }));
 
