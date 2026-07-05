@@ -11,7 +11,7 @@ import {
 } from "react";
 import type { GeoPlace, UnitSystem } from "./types";
 import { reverseLocalizePlace } from "./geo-relocalize";
-import { detectIpLocation } from "./geo-ip";
+import { detectIpLocation, IP_FALLBACK_NAME } from "./geo-ip";
 import { useLocale } from "./i18n";
 
 const DEFAULT_PLACE: GeoPlace = {
@@ -153,8 +153,15 @@ export function LocationProvider({ children }: { children: ReactNode }) {
 
     // 1) Coarse IP geolocation — instant placeholder (overridden by the precise fix).
     let preciseApplied = false;
-    detectIpLocation(ctrl.signal).then((ip) => {
-      if (ip && !preciseApplied) apply(ip);
+    detectIpLocation(ctrl.signal).then(async (ip) => {
+      if (!ip || preciseApplied || cancelled) return;
+      apply(ip); // instant placeholder — resolveIpLocation now prefers a provider that names the city
+      // If NO provider could name the place (bare placeholder), try a reverse-geocode as a
+      // last resort (graceful no-op if revgeo fails), unless a precise device fix has landed.
+      if (ip.name === IP_FALLBACK_NAME) {
+        const named = await reverseLocalizePlace(ip, code, ctrl.signal);
+        if (!preciseApplied && !cancelled && named.name !== ip.name) apply(named);
+      }
     });
 
     // 2) Precise device geolocation — the accurate source. Reverse-geocoded to a
@@ -167,7 +174,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
           const { latitude, longitude } = pos.coords;
           const seed: GeoPlace = {
             id: Math.round(latitude * 1000 + longitude),
-            name: "Current location",
+            name: IP_FALLBACK_NAME,
             latitude,
             longitude,
             country: "",
@@ -176,8 +183,14 @@ export function LocationProvider({ children }: { children: ReactNode }) {
           };
           const precise = await reverseLocalizePlace(seed, code, ctrl.signal);
           if (cancelled) return;
-          preciseApplied = true;
-          apply(precise);
+          // Only supersede the IP fix when reverse-geocoding actually NAMED the precise
+          // location. If revgeo is unavailable the precise fix still carries the bare
+          // "Current location" seed — keep the (named) IP-resolved place rather than
+          // downgrading the label to the placeholder.
+          if (precise.name !== IP_FALLBACK_NAME) {
+            preciseApplied = true;
+            apply(precise);
+          }
         },
         () => {
           /* denied / unavailable → the IP placeholder stands */
@@ -214,8 +227,11 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       // (a part of Frankfurt). reverseLocalizePlace resolves by COORDINATES and
       // returns the parent municipality, which would erase "Höchst" → "Frankfurt".
       // The display layer already translates the name via localizedCity(); here we
-      // only adopt the language-localized region/country.
-      const merged: GeoPlace = { ...np, name: place.name };
+      // only adopt the language-localized region/country. EXCEPTION: the coarse IP /
+      // device seed carries the generic "Current location" placeholder — that is NOT
+      // a user choice, so adopt the reverse-geocoded city name instead of preserving it.
+      const isPlaceholder = place.name === IP_FALLBACK_NAME;
+      const merged: GeoPlace = { ...np, name: isPlaceholder ? np.name : place.name };
       relocalizedKey.current = `${merged.id}:${code}`;
       setPlaceState(merged);
       try {

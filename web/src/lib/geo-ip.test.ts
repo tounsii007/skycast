@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { resolveIpLocation, detectIpLocation } from "@/lib/geo-ip";
+import { resolveIpLocation, detectIpLocation, IP_FALLBACK_NAME } from "@/lib/geo-ip";
 
 const ok = (json: unknown) => ({ ok: true, json: async () => json });
 const notOk = { ok: false, json: async () => ({}) };
@@ -80,6 +80,26 @@ describe("resolveIpLocation (server-side)", () => {
   it("ignores a 0,0 null-island result and tries the next provider", async () => {
     const f = vi.fn().mockResolvedValueOnce(ok({ latitude: 0, longitude: 0 })).mockResolvedValueOnce(ok(ipapi));
     expect((await resolveIpLocation(asFetch(f)))?.name).toBe("Paris");
+  });
+
+  it("prefers a provider that NAMES the city over an earlier unnamed one", async () => {
+    // GeoJS resolves coordinates but no city/region/country → the bare placeholder;
+    // ipapi knows the city. The named result must win, not the first coarse hit.
+    const geojsNoCity = { latitude: "50.11", longitude: "8.68", timezone: "Europe/Berlin" };
+    const f = vi.fn().mockResolvedValueOnce(ok(geojsNoCity)).mockResolvedValueOnce(ok(ipapi));
+    const r = await resolveIpLocation(asFetch(f));
+    expect(r?.name).toBe("Paris");
+    expect(f).toHaveBeenCalledTimes(2);
+  });
+
+  it("falls back to the coarse (unnamed) fix only when NO provider names the place", async () => {
+    const noName = { latitude: "50.11", longitude: "8.68", timezone: "Europe/Berlin" };
+    const f = vi.fn().mockResolvedValue(ok(noName));
+    const r = await resolveIpLocation(asFetch(f));
+    expect(r).not.toBeNull();
+    expect(r?.name).toBe(IP_FALLBACK_NAME);
+    expect(r?.latitude).toBeCloseTo(50.11);
+    expect(f).toHaveBeenCalledTimes(3); // tried all three before settling for coarse
   });
 });
 
