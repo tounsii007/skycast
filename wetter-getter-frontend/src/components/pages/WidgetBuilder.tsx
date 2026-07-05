@@ -20,6 +20,17 @@ const BGS = [
   "linear-gradient(135deg,#0f766e,#22c55e)",
 ];
 
+// Hoisted out of WidgetBuilder so it is a stable component identity across
+// renders (react-hooks/static-components) rather than recreated every render.
+function OptRow({ label, on, onToggle }: { label: string; on: boolean; onToggle: () => void }) {
+  return (
+    <div className="flex items-center justify-between py-2">
+      <span className="text-sm text-ink">{label}</span>
+      <Toggle on={on} onChange={onToggle} label={label} />
+    </div>
+  );
+}
+
 export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; locale: Locale; city: CityRef; forecast: ForecastResponse }) {
   const [size, setSize] = useState<Size>("medium");
   const [bg, setBg] = useState(0);
@@ -32,12 +43,7 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
   const width = size === "small" ? 240 : size === "medium" ? 320 : 380;
   const embed = `<iframe src="https://wettergetter.de/${locale}/widget?city=${city.slug}&size=${size}" width="${width}" height="${size === "large" ? 320 : size === "medium" ? 220 : 150}" style="border:0;border-radius:20px" loading="lazy"></iframe>`;
 
-  const OptRow = ({ k, label }: { k: keyof typeof opts; label: string }) => (
-    <div className="flex items-center justify-between py-2">
-      <span className="text-sm text-ink">{label}</span>
-      <Toggle on={opts[k]} onChange={() => setOpts((o) => ({ ...o, [k]: !o[k] }))} label={label} />
-    </div>
-  );
+  const toggleOpt = (k: keyof typeof opts) => () => setOpts((o) => ({ ...o, [k]: !o[k] }));
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_320px]">
@@ -111,12 +117,12 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
         <Card className="card-pad" hover={false}>
           <div className="mb-1 text-sm font-semibold text-ink">{dict.widgetsPage.show}</div>
           <div className="divide-y divide-white/[0.06]">
-            <OptRow k="temp" label={dict.widgetsPage.currentTemp} />
-            <OptRow k="condition" label={dict.widgetsPage.condition} />
-            <OptRow k="hourly" label={dict.cards.hourly} />
-            <OptRow k="precip" label={dict.metrics.precip} />
-            <OptRow k="wind" label={dict.metrics.wind} />
-            <OptRow k="air" label={dict.cards.airQuality} />
+            <OptRow label={dict.widgetsPage.currentTemp} on={opts.temp} onToggle={toggleOpt("temp")} />
+            <OptRow label={dict.widgetsPage.condition} on={opts.condition} onToggle={toggleOpt("condition")} />
+            <OptRow label={dict.cards.hourly} on={opts.hourly} onToggle={toggleOpt("hourly")} />
+            <OptRow label={dict.metrics.precip} on={opts.precip} onToggle={toggleOpt("precip")} />
+            <OptRow label={dict.metrics.wind} on={opts.wind} onToggle={toggleOpt("wind")} />
+            <OptRow label={dict.cards.airQuality} on={opts.air} onToggle={toggleOpt("air")} />
           </div>
         </Card>
 
