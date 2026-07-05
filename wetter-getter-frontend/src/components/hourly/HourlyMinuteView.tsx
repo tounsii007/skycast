@@ -10,7 +10,7 @@ import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { Temp } from "@/components/ui/Temp";
 import { LiveMinutecast } from "@/components/hourly/LiveMinutecast";
 import { ExportButton } from "@/components/hourly/ExportButton";
-import type { CsvCell } from "@/lib/csv";
+import { hourlyCsvHeader, hourlyCsvRows } from "@/lib/hourly-export";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Localized label for the CSV export button (also its tooltip). Follows the app's
@@ -115,19 +115,9 @@ export function HourlyMinuteView({ data, dict, locale, place }: { data: HourlyMi
   const hours = data.hours;
   const minutes = data.minutes;
 
-  // Full data export (every field, every hour) — headers carry units so the CSV is self-describing.
-  const csvHeader: CsvCell[] = [
-    t.colTime, `${t.colTemp} (°C)`, `${dict.common.feelsLike} (°C)`, `${dict.metrics.precipChance} (%)`,
-    `${dict.metrics.precip} (mm)`, `${dict.metrics.wind} (km/h)`, `${dict.metrics.gusts} (km/h)`,
-    `${dict.metrics.pressure} (hPa)`, `${dict.metrics.humidity} (%)`, `${dict.metrics.dewPoint} (°C)`,
-    `${dict.metrics.cloudCover} (%)`, `${dict.metrics.visibility} (km)`, "UV",
-  ];
-  const csvRows: CsvCell[][] = hours.map((h) => [
-    hhmm(h.time), Math.round(h.temperature), Math.round(h.apparentTemperature), h.precipitationProbability,
-    h.precipitation.toFixed(1), `${Math.round(h.windSpeed)} ${windDirLabel(h.windDirection, locale)}`,
-    Math.round(h.windGusts), Math.round(h.pressure), h.humidity, Math.round(h.dewPoint),
-    h.cloudCover, (h.visibility / 1000).toFixed(1), Math.round(h.uvIndex),
-  ]);
+  // Full data export (every field, every hour) — built by pure, unit-tested helpers.
+  const csvHeader = hourlyCsvHeader(t, dict);
+  const csvRows = hourlyCsvRows(hours, locale);
   const exportLabel = EXPORT_LABEL[locale] ?? EXPORT_LABEL.en;
 
   return (
