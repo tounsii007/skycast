@@ -93,6 +93,10 @@ describe("hourlyCsvRows", () => {
     expect(r[10]).toBe("");
   });
 
+  it("treats a zero/unpopulated pressure as absent (never a bogus 0 hPa)", () => {
+    expect(hourlyCsvRows([hour({ pressure: 0 })])[0][7]).toBe("");
+  });
+
   it("returns an empty array for no hours", () => {
     expect(hourlyCsvRows([])).toEqual([]);
   });

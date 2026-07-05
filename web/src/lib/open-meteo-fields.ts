@@ -29,6 +29,7 @@ export const FORECAST_HOURLY_VARS = [
   "wind_gusts_10m",
   "precipitation",
   "cloud_cover",
+  "pressure_msl",
 ].join(",");
 
 export const FORECAST_DAILY_VARS = [

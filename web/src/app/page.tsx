@@ -1,6 +1,7 @@
 import { CurrentHero } from "@/components/dashboard/CurrentHero";
 import { TodayInsights } from "@/components/dashboard/TodayInsights";
 import { HourlyStrip } from "@/components/dashboard/HourlyStrip";
+import { HourlyTable } from "@/components/dashboard/HourlyTable";
 import { TenDay } from "@/components/dashboard/TenDay";
 import {
   AirQualityCard,
@@ -33,6 +34,7 @@ export default function DashboardPage() {
         <CurrentHero />
         <TodayInsights />
         <HourlyStrip />
+        <HourlyTable />
         {/* Ad — between the hourly forecast and the 10-day/metrics block. Never
             over the hero or live weather data; hidden on mobile (see the inline
             mobile banner before the footer instead). */}

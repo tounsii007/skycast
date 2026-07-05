@@ -50,7 +50,7 @@ export function hourlyCsvRows(hours: HourPoint[]): CsvCell[][] {
     h.precipitation.toFixed(1),
     Math.round(h.windSpeed),
     Math.round(h.windGusts),
-    h.pressure == null ? "" : Math.round(h.pressure),
+    h.pressure ? Math.round(h.pressure) : "",
     Math.round(h.humidity),
     Math.round(h.cloudCover),
     h.visibility == null ? "" : (h.visibility / 1000).toFixed(1),
