@@ -34,3 +34,6 @@ Thumbs.db
 
 # Local IDE/session config
 .claude/
+
+# Lokale Screenshots (Vollseiten-PNGs beider Apps) — nicht ins Repo (Binary-Bloat)
+screeshots/
