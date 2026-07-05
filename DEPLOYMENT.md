@@ -1,14 +1,34 @@
-# WetterGetter.de — Deployment auf einem neuen Linux-Server
+# WetterGetter.de / SkyCast — Deployment auf einem neuen Linux-Server
 
 Anleitung, um die **komplette Datenbank 1:1** (inkl. ~7,5 M Orte und ~590 000 Ortsfotos)
 auf einem frischen Linux-Server nachzubauen und die Seite unter einer eigenen **Domain**
 mit **HTTPS** online zu bringen.
 
 Der zuverlässigste Weg für *exakt dieselben Daten* ist ein **Postgres-Dump** der aktuellen
-Datenbank, der auf dem neuen Server eingespielt wird. Kein Neu-Import, keine Stunden an
+Datenbank, der auf dem neuen Server eingespielt wird — kein Neu-Import, keine Stunden an
 GeoNames/OSM-Läufen.
 
-**Größenordnung:** DB gesamt ~5,5 GB (davon `places` ~5 GB) → komprimierter Dump ~2 GB.
+---
+
+## Was auf dem Server läuft (Überblick)
+
+`docker-compose.yml` startet diese Container (via `nginx`-Proxy, der nach **Host-Header**
+routet — es sind **zwei Websites** auf einem Server):
+
+| Container | Rolle | erreichbar unter |
+|---|---|---|
+| `proxy` (nginx) | einziger öffentlicher Dienst, TLS + Routing | Port 443 |
+| `frontend` | **Weathervio** (SSR) | **Default-Host** (jede Domain ohne eigenen Vhost) |
+| `wetter-getter` | **WetterGetter.de** (SSR) | eigener **Vhost** (`wettergetter.*`) |
+| `backend` | Weathervio `/api/*` | intern |
+| `api` | Spring-Boot-Wetterquelle (`/api/v1`, Open-Meteo-Proxy) | intern |
+| `postgres` | Ortsdatenbank (7,5 M Orte) | nur loopback |
+
+> Wenn deine Domain für **WetterGetter** sein soll → du änderst den WetterGetter-Vhost
+> (Schritt 5b). Weathervio läuft auf dem Default-Host.
+
+**Server-Voraussetzungen:** ~**25 GB freier Speicher** (DB ~5,5 GB + Indizes + Docker-Images),
+**≥ 4 GB RAM**, Docker + Compose. Ports **80/443** offen.
 
 ---
 
@@ -48,8 +68,26 @@ sudo apt-get install -y docker-compose-plugin git
 # Projekt holen:
 git clone https://github.com/tounsii007/skycast.git /opt/skycast
 cd /opt/skycast
-cp .env.example .env      # dann .env editieren: Passwörter/Ports setzen!
 ```
+
+### `.env` anlegen und anpassen
+
+```bash
+cp .env.example .env
+nano .env
+```
+
+Diese Werte für Produktion setzen:
+
+| Variable | Produktions-Wert |
+|---|---|
+| `POSTGRES_PASSWORD` | **starkes Passwort** (nicht `skycast`!) |
+| `FRONTEND_PORT` | `443` (öffentlicher HTTPS-Port) |
+| `WETTERGETTER_SITE_URL` | `https://deine-domain.de` (für Sitemaps/OG/Canonical) |
+| `NEXT_PUBLIC_WEATHERVIO_API` | optional: `https://weathervio-domain/api/v1` (nur wenn Weathervio öffentlich genutzt wird) |
+
+> `POSTGRES_HOST` bleibt wie in `.env.example` — die App-Container erreichen die DB
+> intern über den Service-Namen `postgres` (in `docker-compose.yml` fest verdrahtet).
 
 ---
 
@@ -69,7 +107,8 @@ docker exec skycast-postgres pg_restore -U skycast -d skycast \
    --clean --if-exists --no-owner /tmp/skycast.dump
 ```
 
-> Dauert einige Minuten (7,5 M Zeilen + Indizes werden neu aufgebaut). Danach prüfen:
+> Dauert einige Minuten (7,5 M Zeilen + Indizes werden neu aufgebaut). `--clean --if-exists`
+> ersetzt die vom Init-Schema angelegten leeren Tabellen sauber. Danach prüfen:
 
 ```bash
 docker exec skycast-postgres psql -U skycast -d skycast -c \
@@ -92,34 +131,44 @@ docker compose ps                 # alle "Up"/"healthy"?
 ## 5. Domain + HTTPS (statt self-signed)
 
 **5a. DNS:** Beim Domain-Anbieter einen **A-Record** anlegen → zeigt auf die **öffentliche IP**
-des Servers (für `deine-domain.de` und ggf. `www`).
+des Servers (für `deine-domain.de` und ggf. `www.deine-domain.de`).
 
-**5b. nginx-Vhost anpassen** — in `deploy/nginx.conf` den Host-Namen eintragen (dort steht
-aktuell `wettergetter.localhost`) → auf `deine-domain.de` ändern.
+**5b. nginx-Vhost anpassen** — in `deploy/nginx.conf` beim WetterGetter-`server` den
+`server_name` von
+```
+server_name wettergetter.localhost wettergetter.de www.wettergetter.de;
+```
+auf deine Domain ändern:
+```
+server_name deine-domain.de www.deine-domain.de;
+```
+(Der Default-`server` mit `server_name _` bleibt = Weathervio auf jeder anderen Host-Anfrage.)
 
-**5c. Echtes TLS-Zertifikat (Let's Encrypt)** statt des self-signed:
+**5c. Echtes TLS-Zertifikat (Let's Encrypt)** statt des self-signed. nginx erwartet die
+Dateien unter `deploy/certs/` als **`fullchain.pem`** und **`privkey.pem`**:
 
 ```bash
 sudo apt-get install -y certbot
 docker compose stop proxy                       # Port 80/443 kurz freigeben
-sudo certbot certonly --standalone -d deine-domain.de
-# Zertifikate an den Ort legen, den nginx erwartet (deploy/certs):
-sudo cp /etc/letsencrypt/live/deine-domain.de/fullchain.pem deploy/certs/cert.pem
-sudo cp /etc/letsencrypt/live/deine-domain.de/privkey.pem   deploy/certs/key.pem
+sudo certbot certonly --standalone -d deine-domain.de -d www.deine-domain.de
+# Zertifikate an den von nginx erwarteten Ort/Namen kopieren:
+sudo cp /etc/letsencrypt/live/deine-domain.de/fullchain.pem /opt/skycast/deploy/certs/fullchain.pem
+sudo cp /etc/letsencrypt/live/deine-domain.de/privkey.pem   /opt/skycast/deploy/certs/privkey.pem
 docker compose up -d proxy
 ```
 
-**5d. Ports/Firewall:** In `docker-compose.yml` beim `proxy` `"${FRONTEND_PORT:-8080}:443"`
-auf **`"443:443"`** setzen (plus einen `80:80`-Redirect), und Ports **80/443** in der
-Server-Firewall öffnen.
-
-**5e. Zertifikat automatisch erneuern** (Let's Encrypt läuft nach 90 Tagen ab):
-
+**5d. Ports/Firewall:** `FRONTEND_PORT=443` in `.env` (Schritt 2) sorgt dafür, dass der Proxy
+auf 443 lauscht. Ports **80 und 443** in der Server-Firewall öffnen:
 ```bash
-# Cronjob (monatlich): erneuern + Zertifikate neu kopieren + proxy neu laden
+sudo ufw allow 80/tcp && sudo ufw allow 443/tcp
+```
+
+**5e. Zertifikat automatisch erneuern** (Let's Encrypt läuft nach 90 Tagen ab) — Cronjob:
+```bash
+# crontab -e  → monatlich erneuern, Zertifikate neu kopieren, proxy neu laden:
 0 3 1 * *  certbot renew --quiet && \
-  cp /etc/letsencrypt/live/deine-domain.de/fullchain.pem /opt/skycast/deploy/certs/cert.pem && \
-  cp /etc/letsencrypt/live/deine-domain.de/privkey.pem   /opt/skycast/deploy/certs/key.pem && \
+  cp /etc/letsencrypt/live/deine-domain.de/fullchain.pem /opt/skycast/deploy/certs/fullchain.pem && \
+  cp /etc/letsencrypt/live/deine-domain.de/privkey.pem   /opt/skycast/deploy/certs/privkey.pem && \
   cd /opt/skycast && docker compose up -d proxy
 ```
 
@@ -132,6 +181,26 @@ curl -I https://deine-domain.de           # HTTP 200
 ```
 
 Im Browser `https://deine-domain.de` öffnen → Wetter + Ortsfotos müssen sofort da sein.
+Eine Stichprobe, dass die Fotos wirklich aus der DB kommen:
+```bash
+docker exec skycast-postgres psql -U skycast -d skycast -c \
+ "SELECT cc, count(*) FROM place_images WHERE url IS NOT NULL GROUP BY cc ORDER BY 2 DESC LIMIT 5;"
+```
+
+---
+
+## Wartung & Betrieb
+
+- **Regelmäßiges Backup** (auf dem Server, z. B. täglich per Cron):
+  ```bash
+  docker exec skycast-postgres pg_dump -U skycast -Fc skycast > /opt/skycast/backups/skycast-$(date +\%F).dump
+  ```
+- **App-Update später:** `git pull && docker compose up -d --build wetter-getter`
+  (die Datenbank bleibt unberührt).
+- **Persistenz:** Das Postgres-Volume (`skycast-suite_skycast-pgdata`) macht die DB
+  neustart-fest (übersteht Container-/Server-Neustarts und Deploys).
+- **Fotos ergänzen** (nach neuen Orten): `node wetter-getter-frontend/scripts/backfill-all-images.mjs ALL`
+  — überspringt fertige Länder (`backfill_swept`), ergänzt neue Orte.
 
 ---
 
@@ -139,18 +208,19 @@ Im Browser `https://deine-domain.de` öffnen → Wetter + Ortsfotos müssen sofo
 
 - **Dump/Restore = identische Daten** (inkl. der ~590 000 Fotos, aller Länder-/Namens-Fixes,
   Indizes, Funktionen). Kein Neu-Import nötig.
-- **Persistenz:** Das Postgres-Volume (`skycast-suite_skycast-pgdata`) macht die DB
-  neustart-fest (übersteht Container-/Server-Neustarts und Deploys).
-- **Backend:** Die App nutzt den Spring-`api`-Container als primäre Wetterquelle
-  (Open-Meteo-Proxy) — läuft im Compose mit, kein separater Schritt.
-- **App-Updates später:** `git pull && docker compose up -d --build wetter-getter`
-  (Datenbank bleibt unberührt).
+- **Zwei Frontends, ein Server:** nginx routet per Host-Header — WetterGetter auf seinem
+  Vhost, Weathervio als Default. Für nur eine Seite reicht es, den passenden Vhost auf deine
+  Domain zu setzen; der andere Container darf trotzdem mitlaufen.
+- **Backend:** Der Spring-`api`-Container ist die primäre Wetterquelle (Open-Meteo-Proxy) —
+  läuft im Compose mit, kein separater Schritt.
+
+---
 
 ## Alternative: DB komplett neu aufbauen (NICHT empfohlen)
 
 Nur falls du bewusst von null startest statt den Dump einzuspielen:
 
-1. Leere DB (Schema via `web/db/schema.sql`).
+1. Leere DB (Schema via `web/db/schema.sql`, wird beim ersten Postgres-Start automatisch geladen).
 2. GeoNames/OSM-Import-Skripte in `wetter-getter-frontend/scripts/` ausführen
    (`import-osm-*.mjs`, GeoNames-Dumps laden).
 3. Daten-Fixes: `fix-osm-country.mjs`, `fix-osm-country-polygon.mjs`.
