@@ -1,0 +1,193 @@
+<title>Sicherheitsaudit — weathervio · wettergetter.de · Backend</title>
+<style>
+  :root{
+    --bg:#0b1120; --panel:#111a2e; --panel2:#0d1526; --line:#233149; --line2:#2f3f5c;
+    --ink:#eef2fb; --mut:#93a2c4; --mut2:#6b7a9c;
+    --wv:#38bdf8; --wg:#c084fc; --be:#f59e0b;
+    --crit:#f87171; --high:#fb923c; --med:#fbbf24; --low:#38bdf8; --info:#8797b8; --ok:#34d399;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(120% 90% at 100% 0%,rgba(248,113,113,.08),transparent 55%),
+      radial-gradient(120% 90% at 0% 0%,rgba(56,189,248,.09),transparent 55%),
+      linear-gradient(180deg,#0b1120,#0a0f1c 60%);
+    color:var(--ink);font:15px/1.55 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:32px 18px 72px;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1120px;margin:0 auto}
+  .eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);font-weight:700}
+  h1{margin:.35rem 0 .3rem;font-size:clamp(23px,3.6vw,32px);letter-spacing:-.02em;text-wrap:balance;font-weight:800}
+  h1 .a{color:var(--wv)} h1 .b{color:var(--wg)} h1 .c{color:var(--be)}
+  .lede{color:var(--mut);max-width:70ch;font-size:14.5px}
+  h2{margin:38px 0 6px;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  h2 .tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:6px;letter-spacing:.02em}
+  .t-wv{background:rgba(56,189,248,.16);color:var(--wv)} .t-wg{background:rgba(192,132,252,.16);color:var(--wg)} .t-be{background:rgba(245,158,11,.16);color:var(--be)}
+  .sub{color:var(--mut);font-size:13px;margin:2px 0 10px}
+  .verdict{margin:18px 0 6px;padding:14px 16px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.07);border-radius:12px;font-size:13.6px;color:#cdeee0}
+  .verdict b{color:var(--ok)}
+  .counts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 4px}
+  @media(max-width:720px){.counts{grid-template-columns:repeat(2,1fr)}}
+  .cnt{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:13px 14px;text-align:center}
+  .cnt .n{font-size:26px;font-weight:800;line-height:1}
+  .cnt .l{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-top:5px;font-weight:700}
+  .cnt.crit .n{color:var(--crit)} .cnt.high .n{color:var(--high)} .cnt.med .n{color:var(--med)} .cnt.low .n{color:var(--low)} .cnt.info .n{color:var(--info)}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin-top:8px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--panel2);color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+  tbody tr:hover{background:rgba(255,255,255,.02)}
+  .sev{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;letter-spacing:.03em;white-space:nowrap;color:#0b1120}
+  .sev.crit{background:var(--crit)} .sev.high{background:var(--high)} .sev.med{background:var(--med)} .sev.low{background:var(--low)} .sev.info{background:var(--info)}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:11.5px;color:#cfe0ff;white-space:nowrap}
+  .cat{color:var(--mut);font-size:11.5px}
+  .fix{color:var(--ok)}
+  .note{margin:14px 0;padding:12px 15px;border-radius:11px;border:1px solid;font-size:13.2px}
+  .note.warn{border-color:rgba(251,146,60,.45);background:rgba(251,146,60,.08)}
+  .note.info{border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.06)}
+  .note.ok{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.07)}
+  ul{margin:6px 0 0;padding-left:18px} li{margin:5px 0;font-size:13.2px}
+  ol.prio{margin:6px 0 0;padding-left:20px} ol.prio li{margin:7px 0;font-size:13.6px}
+  ol.prio b{color:var(--ink)}
+  footer{margin-top:34px;color:var(--mut2);font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Defensiv-Sicherheitsaudit · autorisiert · statische Code-Analyse + Dependency-Scan · Stand 2026-07</div>
+  <h1>Sicherheitsaudit — <span class="a">weathervio</span> · <span class="b">wettergetter.de</span> · <span class="c">Backend</span></h1>
+  <p class="lede">Tiefen-Analyse aller drei Codebasen entlang OWASP-Vektoren (Injection, XSS, SSRF, Auth/Access, Secrets, Rate-Limiting, Header/CSP, Dependencies). Jeder Befund mit <code>datei:zeile</code>-Beleg, Schweregrad und konkretem Fix.</p>
+
+  <div class="verdict"><b>Gesamturteil: solide abgesichert.</b> In keiner der drei Codebasen wurde SQL-Injection, XSS, SSRF oder ein committetes/geleaktes Secret gefunden — die klassischen Vektoren sind durchweg (und oft explizit kommentiert) korrekt behandelt. Das <b>einzige materielle Risiko</b> ist der <b>unauthentifizierte LLM-Relay im Backend</b> (Denial-of-Wallet mit deinen bezahlten API-Keys). Der Rest sind Härtungs- und Konfigurations-Posten.</p>
+
+  <div class="counts">
+    <div class="cnt crit"><div class="n">0</div><div class="l">Critical</div></div>
+    <div class="cnt high"><div class="n">1</div><div class="l">High</div></div>
+    <div class="cnt med"><div class="n">4</div><div class="l">Medium</div></div>
+    <div class="cnt low"><div class="n">7</div><div class="l">Low</div></div>
+    <div class="cnt info"><div class="n">3</div><div class="l">Info</div></div>
+  </div>
+  <p class="sub">+ 1 Konfigurations-Widerspruch (funktional, keine Exposure) — siehe Backend/Deploy.</p>
+
+  <!-- ============ BACKEND ============ -->
+  <h2><span class="tag t-be">Backend</span> Spring-Boot-API <span class="sub" style="margin:0;font-weight:400">— dünner Read-only-Aggregations-/Proxy-Dienst, keine DB/JPA, keine Auth-Ebene</span></h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Sev</th><th>Befund</th><th>Beleg</th><th>Wirkung &amp; Fix</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="sev high">HIGH</span></td>
+        <td><b>Unauthentifizierter LLM-Key-Relay</b><div class="cat">Broken Access Control / Denial-of-Wallet</div></td>
+        <td><code>CopilotLlmController.java:33-55</code><br><code>CopilotLlmService.java:34-77</code><br>kein <code>spring-boot-starter-security</code></td>
+        <td><code>POST /api/v1/llm/{anthropic,gemini,groq,openrouter}</code> leitet beliebige Bodies mit <b>deinen bezahlten Keys</b> weiter — ohne Auth/Quota/Body-Cap. Einziger Bremser: geteiltes 60/min-pro-IP (per IP-Rotation trivial umgehbar). → <b>anonymer Gratis-Proxy auf deine Rechnung</b>, unbegrenzte Token-Kosten. <span class="fix">Fix: <code>/llm/**</code> hinter Shared-Secret-Token (Filter) + strengeres eigenes Rate-Bucket + Body-Size-Limit; Weather-Endpunkte bleiben <code>permitAll</code>.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sev med">MED</span></td>
+        <td><b>Path-Injection über Gemini-<code>model</code></b><div class="cat">SSRF-nah / Path-Injection</div></td>
+        <td><code>CopilotLlmController.java:41</code> → <code>CopilotLlmService.java:59-63</code></td>
+        <td>Caller-kontrolliertes <code>model</code> wird ungefiltert in den Upstream-Pfad konkateniert (<code>…/models/{model}:generateContent</code>) und als URI-Template genutzt → Pfad/Query auf dem Google-Host manipulierbar, <b>mit deinem Key</b>. Host bleibt fix (kein Full-SSRF). <span class="fix">Fix: <code>model</code> gegen <code>^[a-zA-Z0-9._-]{1,64}$</code> validieren oder Allowlist.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sev med">MED</span></td>
+        <td><b>Roh-Passthrough leitet Query ungeprüft weiter</b><div class="cat">Input-Validierung / Amplification</div></td>
+        <td><code>UpstreamProxyController.java:39-90</code><br><code>UpstreamProxyService.java:61-72</code></td>
+        <td>Gesamter Inbound-Query-String wird an die feste Provider-Basis gehängt (Host sicher fix, <b>kein</b> Full-SSRF), aber keine Param-Grenzen → Amplification/Kostendruck gegen Upstreams (MET-Norway-ToS-Risiko); ein <code>{</code> im Query wirft 500. <span class="fix">Fix: getypte Endpunkte bevorzugen; sonst <code>UriComponentsBuilder</code> + Query-Länge/Param-Allowlist.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sev low">LOW</span></td>
+        <td>Swagger-UI/OpenAPI öffentlich · CORS-Default enthält <code>localhost:3000</code> · <code>X-Forwarded-For</code> per Default von jedem Peer vertraut</td>
+        <td><code>application.yml:41,86,135</code><br><code>WebConfig.java:36-40</code></td>
+        <td>Swagger bewirbt die <code>/llm/**</code>-Route an Scanner → in Prod deaktivieren. CORS ist Allowlist (kein <code>*</code>, keine Credentials) → <code>SKYCAST_CORS_ORIGINS</code> in Prod ohne localhost setzen. Bei Direkt-Exposure <code>trust-forwarded-headers=false</code> (sonst Rate-Limit-Bypass per Fake-IP). Alle drei = Deploy-Config.</td>
+      </tr>
+      <tr>
+        <td><span class="sev info">INFO</span></td>
+        <td>Dependencies aktuell — keine bekannten CVE-Pins</td>
+        <td><code>pom.xml:11</code> Spring Boot <b>3.5.5</b></td>
+        <td>Kein Spring4Shell/Log4Shell (Logback, kein Log4j2), keine unsichere Jackson-Polymorphie, kein SnakeYAML-User-Input. Empfehlung: OWASP-dependency-check in CI.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note ok"><b>Backend-Stärken (verifiziert):</b> Actuator gehärtet (nur <code>health,info</code>, kein <code>/env</code>/<code>/heapdump</code>), keine Stacktrace-Leaks (<code>GlobalExceptionHandler</code>), Tile-Proxy mit striktem Host-Allowlist (kein offener SSRF-Relay), getypte Endpunkte validieren lat/lon, Rate-Limiting + speicherbegrenzt, Secrets nur aus Env (nichts hardcodiert), Outbound-HTTP timeout-/Circuit-Breaker-gebändigt.</div>
+
+  <!-- ============ WEATHERVIO ============ -->
+  <h2><span class="tag t-wv">weathervio</span> Next.js-Frontend <span class="sub" style="margin:0;font-weight:400">— überdurchschnittlich gehärtet</span></h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Sev</th><th>Befund</th><th>Beleg</th><th>Wirkung &amp; Fix</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="sev med">MED</span></td>
+        <td><b>Unauthentifizierte Betriebs-Statistik-Endpunkte</b><div class="cat">Information Disclosure</div></td>
+        <td><code>api/stats/route.ts:17</code><br><code>api/views/stats/route.ts:15</code><br><code>proxy.ts:103</code> (schließt <code>/api</code> aus)</td>
+        <td>Beide öffentlich: per-Endpunkt-Aufrufvolumen, Fehlerraten, Latenzen, meistbesuchte App-Screens (auch als HTML-Dashboard). → Recon-Hilfe für gezielte Angriffe auf Copilot/DB. <span class="fix">Fix: Bearer-Token-Gate wie <code>push/send</code> (<code>Bearer ${STATS_TOKEN}</code>), 404 wenn Token unset.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sev low">LOW</span></td>
+        <td><b>Copilot-Abuse-Limits nur In-Memory (per Instanz)</b><div class="cat">Denial-of-Wallet (Multi-Instance)</div></td>
+        <td><code>api/copilot/route.ts:82-102</code></td>
+        <td>RPM- &amp; Tages-Cap (2000 LLM-Calls) gelten <b>pro Prozess</b> → effektives Limit × Instanzzahl in Serverless/Multi-Container. Bei Single-Instance kein Live-Bug. <span class="fix">Fix bei Skalierung: Zähler in Redis/Upstash; <code>COPILOT_TRUSTED_PROXY=1</code> hinter Proxy.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sev low">LOW</span></td>
+        <td><code>/api/warnings</code> lat/lon ohne <code>isFinite</code>-Guard · Stats-Fehler echot Exception-Message</td>
+        <td><code>api/warnings/route.ts</code><br><code>api/stats/route.ts:23</code></td>
+        <td>NaN-Koordinaten fließen in die Matching-Logik (kein SSRF/Crash, catch-all → leer); Stats-<code>detail</code> kann pg-Fehlerstring an Unauth-Caller zeigen. <span class="fix">Fix: <code>clampLat/clampLon</code> + 400; <code>detail</code> aus Client-Body entfernen (nur server-seitig loggen).</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note ok"><b>weathervio-Stärken (verifiziert):</b> SQLi <b>keine</b> (alles <code>$1…$n</code>-parametrisiert); JSON-LD via <code>jsonLdScript()</code> escaped (<code>&lt;</code>→<code><</code>, kein <code>&lt;/script&gt;</code>-Breakout); <code>?q=</code>-Reflection React-escaped; SSRF stark abgewehrt (Tile-Allowlist + private/reserved-IP-Blocking bei IP-Geolocation); Copilot Prompt-Injection-gehärtet (untrusted-Block, 32-KB-Cap, 2000-Zeichen, Budget, <code>Sec-Fetch-Site</code>-Gate); strikte <b>CSP</b> (<code>object-src 'none'</code>, <code>frame-ancestors 'none'</code>) + <code>X-Frame-Options: DENY</code> + HSTS; <code>push/send</code> Token-gated; <b>0</b> Dependency-Vulns; keine Secret-Leaks.</div>
+
+  <!-- ============ WETTERGETTER ============ -->
+  <h2><span class="tag t-wg">wettergetter.de</span> Next.js-Frontend <span class="sub" style="margin:0;font-weight:400">— App-Code stark; die offenen Punkte sind Header/Config</span></h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Sev</th><th>Befund</th><th>Beleg</th><th>Wirkung &amp; Fix</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="sev high">FUNK</span></td>
+        <td><b>nginx <code>X-Frame-Options: DENY</code> killt das Widget-Embed</b><div class="cat">Config-Widerspruch (keine Exposure — Feature-Bruch)</div></td>
+        <td><code>deploy/nginx.conf:41</code> (<code>http{}</code>-Level, <code>always</code>)<br>vs. <code>next.config.ts:25-27</code></td>
+        <td>Der Edge setzt <code>X-Frame-Options: DENY</code> global für <b>beide</b> Vhosts — der App-Code lässt es bewusst weg, damit Widgets frame-bar bleiben (Iter-14-Annahme). In Prod ist der „Backlink-Motor" damit <b>tot</b>. Security-seitig ist das <i>über</i>-restriktiv (kein Risiko), funktional aber ein Bruch. <span class="fix">Fix: Deny nicht blanket; per-<code>location</code> nur die Widget-Route framebar (bzw. <code>CSP: frame-ancestors</code> in der App statt nginx).</span></td>
+      </tr>
+      <tr>
+        <td><span class="sev med">MED</span></td>
+        <td><b>Keine CSP · Widget-Embed-URL zeigt auf nicht-existente Route</b><div class="cat">Defense-in-Depth-Lücke + Funktions-Bug</div></td>
+        <td><code>next.config.ts:28-40</code> (keine CSP)<br><code>WidgetBuilder.tsx:44</code> → <code>/[locale]/widget</code> (nur <code>/widgets</code> existiert)</td>
+        <td>Ohne CSP fehlt die zweite Verteidigungslinie (weathervio hat eine!). Zusätzlich sind die ausgegebenen Embed-<code>iframe</code>s <b>kaputt</b> (404). <span class="fix">Fix: CSP unter AdSense-Zwängen ergänzen (Google-Domains in <code>script/frame/img-src</code>, <code>object-src 'none'</code>, <code>frame-ancestors</code> als Framing-Regel), zuerst Report-Only; Embed-URL auf <code>/widgets</code> korrigieren oder Route bauen.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sev low">LOW</span></td>
+        <td><code>postcss &lt;8.5.10</code> (transitiv über Next) · kein App-Rate-Limit auf <code>/api/search</code> + <code>/suche</code>-SSR</td>
+        <td>npm-audit GHSA-qx2v-qp2m-jg93<br><code>api/search/route.ts</code>, <code>suche/page.tsx:52</code></td>
+        <td>postcss-XSS im CSS-Stringify (Build-Zeit, kein User-Input → geringes Reales Risiko). Such-Query auf 7,4 Mio Zeilen ohne per-Endpunkt-Throttle → DB-CPU-Druck via Cache-Busting (<code>?q=</code> random). <span class="fix">Fix: <code>postcss</code>-Override <code>&gt;=8.5.10</code> (hat weathervio bereits); engere nginx <code>limit_req</code>-Zone für <code>/api/search</code>+<code>/api/revgeo</code> + <code>s-maxage</code> auf <code>/suche</code>.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sev low">LOW</span></td>
+        <td>Untrusted <code>?addr=</code> (Straßenname) reflektiert · <code>server_errors</code> speichert Exception-Message</td>
+        <td><code>page-utils.ts:22-35</code> → <code>HeroCard.tsx:73</code><br><code>instrumentation.ts:13-20</code></td>
+        <td><b>Kein XSS</b> (React-escaped + <code>encodeURIComponent</code>); nur Content-Spoofing per Share-Link neben echtem Städtenamen. <code>server_errors</code> nur intern (kein PII/Secret/SQL, nicht exponiert). <span class="fix">Fix optional: <code>addr</code> längen-/zeichen-begrenzen; bei künftiger Admin-UI Fehler scrubben.</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note ok"><b>wettergetter-Stärken (verifiziert):</b> SQLi <b>keine</b> — auch <code>searchPlaces</code>/<code>buildPlaceSearchSql</code> voll parametrisiert (einziger interpolierter Wert <code>popFloor</code> ist <code>Math.floor</code>-gezwungen; Feedback-Spalte via 2er-Allowlist); JSON-LD via <code>JsonLd.tsx</code> escaped; <code>/suche</code>-<code>q</code> React-escaped; SSRF host-locked (<code>/api/flag</code> nur <code>^[a-z]{2}$</code>, <code>capWikimediaWidth</code> nur <code>upload.wikimedia.org</code>-Pattern, Nominatim env-pinned); Koordinaten <code>isFinite</code>+Range-validiert; Consent default-<i>denied</i> vor jedem Tag (Consent-Mode v2, <code>ads_data_redaction</code>); Secrets sauber (<code>server-only</code>-DB-Modul, <code>.env.local</code> gitignored); DB-Down→5xx-Resilienz; kein Open-Redirect, kein CORS-<code>*</code>.</div>
+
+  <!-- ============ CROSS-CUTTING ============ -->
+  <h2>Übergreifend</h2>
+  <div class="note info"><b>Secrets &amp; Dependencies:</b> Keine committeten Secrets — <code>.env.local</code> beider Frontends gitignored; LLM-/DB-Keys nur server-seitig; <code>ANTHROPIC_API_KEY</code> nur in Test-Stubs; <code>NEXT_PUBLIC_VAPID_PUBLIC_KEY</code> ist ein öffentlicher Push-Key (kein Leak). Dependency-Scan: weathervio <b>0</b>, wettergetter <b>2 moderate</b> (postcss, s. o.), Backend Spring-Boot-3.5.5 ohne bekannte CVE-Pins.</div>
+
+  <!-- ============ REMEDIATION ============ -->
+  <h2>Priorisierte Behebungs-Reihenfolge</h2>
+  <ol class="prio">
+    <li><b>Backend LLM-Relay absichern (HIGH):</b> <code>/api/v1/llm/**</code> hinter Shared-Secret-Token + eigenes striktes Rate-Bucket + Body-Cap. → beseitigt das einzige echte Geld-Risiko. <i>Erfordert Backend-Code (bootet lokal nicht → nicht test-verifizierbar).</i></li>
+    <li><b>Gemini-<code>model</code> validieren (MED):</b> Regex-Guard — schneller Ein-Zeilen-Fix gegen Path-Injection.</li>
+    <li><b>weathervio Stats-Endpunkte token-gaten (MED):</b> Info-Disclosure schließen; <code>detail</code> aus Fehler-Body entfernen.</li>
+    <li><b>wettergetter Widget-Framing reparieren (FUNK/High-Impact):</b> nginx-Deny per-<code>location</code> scopen — sonst ist das Widget-Feature (Off-Page-Hebel) tot. Embed-URL <code>/widget</code>→<code>/widgets</code> fixen.</li>
+    <li><b>wettergetter CSP + postcss-Override (MED/LOW):</b> CSP (Report-Only zuerst) + <code>postcss&gt;=8.5.10</code>.</li>
+    <li><b>Rate-Limiting-Feinschliff (LOW):</b> engere nginx-Zone für <code>/api/search</code>/<code>/api/revgeo</code>; Backend-Deploy-Config (CORS-Origins, XFF-Trust, Swagger-off in Prod).</li>
+  </ol>
+
+  <footer>
+    Autorisierter Defensiv-Audit (3 parallele Tiefen-Analysen je Codebasis + Cross-Cutting-Scan) · statische Quellcode-Analyse (Backend bootet lokal nicht) + <code>npm audit</code> + Secret-/gitignore-Scan · Schweregrade: Critical &gt; High &gt; Medium &gt; Low &gt; Info; „FUNK" = funktionaler Config-Widerspruch ohne Exposure · <code>auswertung/sicherheitsaudit.html</code>
+  </footer>
+</div>
