@@ -77,6 +77,7 @@ export function webSiteLd(locale: Locale, name: string, description: string) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE}/#website`,
     name,
     url: `${SITE}/${locale}`,
     description,
@@ -149,5 +150,21 @@ export function placeLd(name: string, country: string, lat: number, lon: number,
     url,
     address: { "@type": "PostalAddress", addressCountry: country },
     geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lon },
+  };
+}
+
+// WebPage node carrying a freshness signal (dateModified) + a SpeakableSpecification for
+// voice/AI answer engines. cssSelector targets the [data-speakable] nodes (H1 + lead).
+export function webPageLd(url: string, name: string, dateModified: string, locale: Locale) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name,
+    inLanguage: LOCALE_META[locale].htmlLang,
+    dateModified,
+    isPartOf: { "@id": `${SITE}/#website` },
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["[data-speakable]"] },
   };
 }

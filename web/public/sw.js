@@ -19,13 +19,13 @@
  *   - cross-origin                → BYPASS (let the network handle it).
  */
 
-const VERSION = "v1";
+const VERSION = "v2";
 const PRECACHE = `skycast-precache-${VERSION}`;
 const RUNTIME = `skycast-runtime-${VERSION}`;
 
 // The minimal shell we can cache at install time. "/" warms the app document so a
 // cold offline launch still renders the chrome; the icons back the manifest/PWA.
-const PRECACHE_URLS = ["/", "/icon-192.png", "/icon-512.png"];
+const PRECACHE_URLS = ["/", "/pwa-icon.svg", "/icon-maskable.svg"];
 
 // Cache key for the synthesized offline fallback document.
 const OFFLINE_URL = "/__offline";
@@ -188,8 +188,8 @@ self.addEventListener("push", (event) => {
     body: data.body || "",
     tag: data.tag || "weathervio-alert", // collapse repeat alerts for the same place
     renotify: Boolean(data.renotify),
-    icon: data.icon || "/icon-192.png",
-    badge: "/icon-192.png",
+    icon: data.icon || "/pwa-icon.svg",
+    badge: "/pwa-icon.svg",
     data: { url: data.url || "/" },
     requireInteraction: data.severity === "warning",
   };

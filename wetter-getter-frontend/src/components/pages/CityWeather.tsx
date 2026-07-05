@@ -7,7 +7,7 @@ import { getForecast, getAir, getAlerts } from "@/lib/api";
 import { codeToLabel } from "@/lib/weather";
 import { nearbyLinkedPlaces, cityDistricts } from "@/lib/db";
 import { forecastNarrative, getClimate, climateTexts, monthName } from "@/lib/city-content";
-import { SITE, cityPath, countryPath, countryDisplayName, breadcrumbLd, placeLd } from "@/lib/seo";
+import { SITE, cityPath, countryPath, countryDisplayName, breadcrumbLd, placeLd, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroCard } from "@/components/weather/HeroCard";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
@@ -118,6 +118,8 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
   const climateT = climate ? climateTexts(city.name, climate, locale) : null;
   const countryLabel = countryDisplayName(city.countryCode, locale) ?? city.country;
   const canonicalUrl = `${SITE}${cityPath(locale, city.countrySlug, city.slug)}`;
+  // ISR render time = last-regenerated timestamp; a freshness signal for search + AI.
+  const dateModified = new Date().toISOString();
 
   return (
     <div className="mx-auto max-w-[1400px]">
@@ -132,7 +134,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
         <span className="text-ink">{city.name}</span>
       </nav>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{cityH1(city.name, locale)}</h1>
+        <h1 data-speakable className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{cityH1(city.name, locale)}</h1>
         <LocalClock timeZone={forecast.timezone} locale={locale} />
       </div>
 
@@ -287,6 +289,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
         ])}
       />
       <JsonLd data={placeLd(city.name, countryLabel, city.lat, city.lon, canonicalUrl)} />
+      <JsonLd data={webPageLd(canonicalUrl, cityH1(city.name, locale), dateModified, locale)} />
     </div>
   );
 }
