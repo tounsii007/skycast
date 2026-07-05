@@ -49,7 +49,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             const s = SEV[a.severity] ?? SEV.advisory;
             return (
               <Card key={a.id} className={`relative overflow-hidden border ${s.ring} card-pad`} hover={false}>
-                <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${s.bg} to-transparent`} />
+                <div className={`pointer-events-none absolute inset-0 bg-linear-to-br ${s.bg} to-transparent`} />
                 <div className="relative flex gap-3">
                   <TriangleAlert className="h-6 w-6 shrink-0" style={{ color: s.c }} />
                   <div className="flex-1">
@@ -105,7 +105,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               <CardTitle className="mb-3">{dict.severePage.safetyTips}</CardTitle>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {tips.map((tp) => (
-                  <div key={tp.h} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                  <div key={tp.h} className="rounded-xl border border-white/6 bg-white/3 p-3">
                     <div className="flex items-center gap-1.5 text-sm font-medium text-ink"><span>{tp.icon}</span> {tp.h}</div>
                     <p className="mt-1 text-xs text-ink-muted">{tp.d}</p>
                   </div>

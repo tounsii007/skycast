@@ -1,6 +1,6 @@
 {
   "name": "wetter-getter-frontend",
-  "version": "2.2.158",
+  "version": "2.2.159",
   "private": true,
   "description": "WetterGetter.de — Premium Dark-Luxury Weather Dashboard (Next.js 16)",
   "scripts": {
@@ -35,17 +35,23 @@
     "tailwind-merge": "2.6.0"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.2",
     "@types/leaflet": "^1.9.15",
     "@types/node": "26.1.0",
     "@types/pg": "8.11.10",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
-    "autoprefixer": "10.4.20",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "postcss": "8.5.1",
-    "tailwindcss": "3.4.17",
+    "tailwindcss": "^4.3.2",
     "typescript": "6.0.3",
     "vitest": "^2.1.8"
-  }
+  },
+  "browserslist": [
+    "Chrome >= 111",
+    "Edge >= 111",
+    "Firefox >= 111",
+    "Safari >= 16.4"
+  ]
 }

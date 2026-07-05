@@ -30,7 +30,7 @@ export function ExportButton({ header, rows, filenameBase, label }: {
       onClick={onExport}
       data-tooltip={label}
       aria-label={label}
-      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-ink-muted transition hover:bg-white/[0.08] hover:text-ink"
+      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/4 px-2.5 py-1 text-xs font-medium text-ink-muted transition hover:bg-white/8 hover:text-ink"
     >
       <Download className="h-3.5 w-3.5" /> CSV
     </button>

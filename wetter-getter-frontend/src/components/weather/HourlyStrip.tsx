@@ -71,8 +71,8 @@ export function HourlyStrip({
           className={cn(
             "flex min-w-[62px] flex-col items-center gap-1.5 rounded-xl border px-2 py-3 transition hover:border-cyan/25",
             h.isDay
-              ? "border-white/[0.06] bg-white/[0.03] hover:bg-white/[0.06]"
-              : "border-indigo-400/10 bg-indigo-500/[0.06] hover:bg-indigo-500/[0.1]"
+              ? "border-white/6 bg-white/3 hover:bg-white/6"
+              : "border-indigo-400/10 bg-indigo-500/6 hover:bg-indigo-500/10"
           )}
         >
           <span className="text-[11px] font-medium text-ink-muted" suppressHydrationWarning>

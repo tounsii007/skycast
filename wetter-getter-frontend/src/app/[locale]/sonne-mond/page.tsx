@@ -73,7 +73,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             </div>
           </div>
           {/* Moonrise / moonset */}
-          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/[0.06] pt-3">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/6 pt-3">
             <div className="flex items-center gap-2">
               <ArrowUp className="h-4 w-4 text-cyan" />
               <div><div className="text-xs text-ink-muted">{dict.sunmoonPage.moonrise}</div><div className="font-semibold tabular-nums text-ink">{moonFmt(mt.rise)}</div></div>
@@ -104,7 +104,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
               { label: dict.sunmoonPage.goldenPM, val: `${offsetTime(ss, -60)}–${fmtTimeShort(ss)}`, icon: <Sparkles className="h-4 w-4 text-warm" />, c: "#f97316" },
               { label: dict.sunmoonPage.bluePM, val: `${fmtTimeShort(ss)}–${offsetTime(ss, 30)}`, icon: <Sparkles className="h-4 w-4 text-primary" />, c: "#2563eb" },
             ].map((g) => (
-              <div key={g.label} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+              <div key={g.label} className="rounded-xl border border-white/6 bg-white/3 p-3">
                 <div className="flex items-center gap-1.5 text-[11px] text-ink-muted">{g.icon} {g.label}</div>
                 <div className="mt-1 text-sm font-semibold tabular-nums text-ink">{g.val}</div>
                 <div className="mt-2 h-1 rounded-full" style={{ background: g.c }} />
@@ -122,7 +122,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <CardTitle>{dict.sunmoonPage.phases7}</CardTitle>
           <div className="mt-3 flex justify-between gap-2 overflow-x-auto no-scrollbar">
             {moonWeek.map(({ d, m: mm }, i) => (
-              <div key={i} className="flex min-w-[64px] flex-col items-center gap-1 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-2.5">
+              <div key={i} className="flex min-w-[64px] flex-col items-center gap-1 rounded-xl border border-white/6 bg-white/3 px-2 py-2.5">
                 <span className="text-[11px] text-ink-muted">{i === 0 ? dict.common.today : d.toLocaleDateString(locale, { weekday: "short" })}</span>
                 <MoonVisual phase={mm.phase} craters={false} className="h-8 w-8" />
                 <span className="text-[11px] font-medium text-ink">{mm.illumination}%</span>

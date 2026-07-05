@@ -26,7 +26,7 @@ export function Toggle({
         "relative inline-flex h-[26px] w-[46px] shrink-0 items-center rounded-full p-[3px] transition-colors duration-300 outline-none",
         "focus-visible:ring-2 focus-visible:ring-cyan/40",
         on
-          ? "bg-gradient-to-r from-primary to-cyan shadow-[0_0_14px_rgba(37,99,235,0.45)]"
+          ? "bg-linear-to-r from-primary to-cyan shadow-[0_0_14px_rgba(37,99,235,0.45)]"
           : "bg-white/15 hover:bg-white/20",
         disabled && "cursor-not-allowed opacity-50"
       )}

@@ -97,7 +97,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
             <AQIGauge aqi={air.aqi} label={band.label} color={band.color} />
             <p className="mx-auto mt-3 max-w-[300px] text-center text-sm leading-relaxed text-ink-muted">{advice}</p>
             <div className="mt-3 flex justify-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-ink-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/4 px-2.5 py-1 text-xs text-ink-muted">
                 {dict.airPage.mainPollutant}: <b className="text-ink">{dominant.label.replace(/\s*\(.*\)/, "")}</b>
               </span>
             </div>
@@ -111,9 +111,9 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
             </div>
           </div>
           {/* health groups */}
-          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/[0.06] pt-3">
+          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/6 pt-3">
             {groups.map((g) => (
-              <div key={g.name} className="flex items-center gap-2 rounded-lg bg-white/[0.03] px-2.5 py-2 text-xs">
+              <div key={g.name} className="flex items-center gap-2 rounded-lg bg-white/3 px-2.5 py-2 text-xs">
                 <span className="shrink-0" style={{ color: g.ok ? "#22c55e" : "#f97316" }}>{g.icon}</span>
                 <span className="min-w-0 flex-1 leading-tight text-ink-muted">{g.name}</span>
                 <span className="shrink-0 text-sm font-semibold" style={{ color: g.ok ? "#22c55e" : "#f97316" }}>{g.ok ? "✓" : "!"}</span>
@@ -178,7 +178,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
           <CardTitle className="mb-3">{dict.cards.healthAdvice}<span data-tooltip={dict.airPage.adviceSensitive} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
             {health.map((hcard) => (
-              <div key={hcard.t} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-good/25">
+              <div key={hcard.t} className="rounded-xl border border-white/6 bg-white/3 p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-good/25">
                 <span className="grid h-10 w-10 place-items-center rounded-xl border border-good/20 bg-good/10 text-good"><hcard.icon className="h-5 w-5" /></span>
                 <div className="mt-2 text-sm font-semibold text-ink">{hcard.t}</div>
                 <div className="mt-1 text-xs leading-relaxed text-ink-muted">{hcard.d}</div>
@@ -192,7 +192,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
           <CardTitle className="mb-3">{dict.airPage.influencesTitle}</CardTitle>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {factors.map((f) => (
-              <div key={f.label} className="flex flex-col items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2 py-4 text-center transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.05] hover:shadow-[0_0_20px_var(--fc)]" style={{ ["--fc" as string]: `${f.c}2e` }}>
+              <div key={f.label} className="flex flex-col items-center gap-1.5 rounded-xl border border-white/6 bg-white/3 px-2 py-4 text-center transition duration-200 hover:-translate-y-0.5 hover:bg-white/5 hover:shadow-[0_0_20px_var(--fc)]" style={{ ["--fc" as string]: `${f.c}2e` }}>
                 <span className="grid h-11 w-11 place-items-center rounded-xl" style={{ background: `${f.c}1a`, color: f.c }}><f.icon className="h-5 w-5" /></span>
                 <span className="text-[13px] font-semibold text-ink">{f.label}</span>
                 <span className="text-xs font-semibold" style={{ color: f.c }}>{f.t}</span>
@@ -227,7 +227,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
                 }}
               />
               <span
-                className="absolute left-1/2 top-1/2 z-[500] -translate-x-1/2 -translate-y-[130%] rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white shadow-lg"
+                className="absolute left-1/2 top-1/2 z-500 -translate-x-1/2 translate-y-[-130%] rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white shadow-lg"
                 style={{ background: band.color }}
               >
                 {Math.round(air.aqi)}

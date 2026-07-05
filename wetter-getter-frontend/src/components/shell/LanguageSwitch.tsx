@@ -37,7 +37,7 @@ export function LanguageSwitch({ locale, compact = false }: { locale: Locale; co
       <button
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-ink transition hover:bg-white/[0.08]",
+          "flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/4 px-2.5 py-1.5 text-xs font-medium text-ink transition hover:bg-white/8",
           compact && "px-2 py-1"
         )}
         aria-label="Language"

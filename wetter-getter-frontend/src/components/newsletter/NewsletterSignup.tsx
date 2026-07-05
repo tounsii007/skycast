@@ -39,7 +39,7 @@ export function NewsletterSignup({ locale }: { locale: string }) {
 
   if (state === "done") {
     return (
-      <div className="flex items-start gap-3 rounded-2xl border border-good/25 bg-good/[0.06] p-4">
+      <div className="flex items-start gap-3 rounded-2xl border border-good/25 bg-good/6 p-4">
         <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-good/15 text-good"><Check className="h-4.5 w-4.5" /></span>
         <div>
           <div className="text-sm font-semibold text-ink">{t.heading}</div>
@@ -50,7 +50,7 @@ export function NewsletterSignup({ locale }: { locale: string }) {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+    <form onSubmit={submit} className="rounded-2xl border border-white/10 bg-white/3 p-4">
       <div className="flex items-center gap-2 text-sm font-semibold text-ink">
         <Mail className="h-4 w-4 text-cyan" /> {t.heading}
       </div>
@@ -63,13 +63,13 @@ export function NewsletterSignup({ locale }: { locale: string }) {
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t.placeholder}
           aria-label={t.placeholder}
-          className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-faint focus:border-cyan/50"
+          className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/4 px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-faint focus:border-cyan/50"
         />
         <button
           type="submit"
           disabled={state === "loading"}
           className={cn(
-            "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-primary to-cyan px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 disabled:opacity-60",
+            "inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-br from-primary to-cyan px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 disabled:opacity-60",
           )}
         >
           {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}

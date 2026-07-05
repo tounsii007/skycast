@@ -181,7 +181,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[420px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-white/[0.08] text-xs uppercase tracking-wide text-ink-muted">
+                    <tr className="border-b border-white/8 text-xs uppercase tracking-wide text-ink-muted">
                       <th className="py-1.5 pr-2 font-medium">{climateT.colMonth}</th>
                       <th className="py-1.5 pr-2 font-medium">{climateT.colMax}</th>
                       <th className="py-1.5 pr-2 font-medium">{climateT.colMin}</th>
@@ -190,7 +190,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
                   </thead>
                   <tbody>
                     {climate.map((m) => (
-                      <tr key={m.month} className="border-b border-white/[0.04] text-ink-muted">
+                      <tr key={m.month} className="border-b border-white/4 text-ink-muted">
                         <td className="py-1.5 pr-2 text-ink">{monthName(m.month, locale)}</td>
                         <td className="py-1.5 pr-2">{Math.round(m.tMax)}°C</td>
                         <td className="py-1.5 pr-2">{Math.round(m.tMin)}°C</td>
@@ -209,7 +209,7 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
           {/* FAQ */}
           <Card className="card-pad">
             <CardTitle className="mb-3">{dict.faq}</CardTitle>
-            <div className="divide-y divide-white/[0.06]">
+            <div className="divide-y divide-white/6">
               {faq.map((f) => (
                 <details key={f.q} className="group py-3">
                   <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-ink">

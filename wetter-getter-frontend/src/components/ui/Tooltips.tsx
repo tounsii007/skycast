@@ -61,7 +61,7 @@ export function Tooltips() {
   return (
     <div
       role="tooltip"
-      className="pointer-events-none fixed z-[1000] max-w-[240px] rounded-lg border border-white/10 bg-base-900/95 px-2.5 py-1.5 text-center text-xs font-medium leading-snug text-white shadow-glass backdrop-blur-md wg-tip-in"
+      className="pointer-events-none fixed z-1000 max-w-[240px] rounded-lg border border-white/10 bg-base-900/95 px-2.5 py-1.5 text-center text-xs font-medium leading-snug text-white shadow-glass backdrop-blur-md wg-tip-in"
       style={{
         left: tip.x,
         top: tip.y,

@@ -62,7 +62,7 @@ export function AdUnit({
   return (
     <aside className={cn("my-4 w-full", className)} aria-label={label}>
       <div className={cn(
-        "mx-auto rounded-2xl border border-white/10 bg-white/[0.02] px-2 pb-2 pt-1 dark:bg-white/[0.02]",
+        "mx-auto rounded-2xl border border-white/10 bg-white/2 px-2 pb-2 pt-1 dark:bg-white/2",
         boxClassName,
       )}>
         <div className="mb-1 text-center text-[10px] font-medium uppercase tracking-[0.14em] text-ink-faint/70">

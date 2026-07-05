@@ -104,7 +104,7 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
       <div className="flex flex-col gap-4">
         <Card className="card-pad" hover={false}>
           <div className="mb-2 text-sm font-semibold text-ink">{dict.widgetsPage.size}</div>
-          <div className="flex rounded-lg border border-white/10 bg-white/[0.04] p-0.5">
+          <div className="flex rounded-lg border border-white/10 bg-white/4 p-0.5">
             {(["small", "medium", "large"] as Size[]).map((sz) => (
               <button key={sz} onClick={() => setSize(sz)}
                 className={cn("flex-1 rounded-md py-1.5 text-xs font-medium capitalize transition", size === sz ? "bg-primary text-white" : "text-ink-muted")}>
@@ -116,7 +116,7 @@ export function WidgetBuilder({ dict, locale, city, forecast }: { dict: Dict; lo
 
         <Card className="card-pad" hover={false}>
           <div className="mb-1 text-sm font-semibold text-ink">{dict.widgetsPage.show}</div>
-          <div className="divide-y divide-white/[0.06]">
+          <div className="divide-y divide-white/6">
             <OptRow label={dict.widgetsPage.currentTemp} on={opts.temp} onToggle={toggleOpt("temp")} />
             <OptRow label={dict.widgetsPage.condition} on={opts.condition} onToggle={toggleOpt("condition")} />
             <OptRow label={dict.cards.hourly} on={opts.hourly} onToggle={toggleOpt("hourly")} />

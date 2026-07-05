@@ -43,14 +43,14 @@ export function WeatherMap({ layers, hours = 12, mode = "map" }: { layers: MapLa
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 shadow-glass">
       {/* Layer tabs */}
-      <div className="flex gap-1 overflow-x-auto border-b border-white/[0.06] bg-base-800/70 p-2 no-scrollbar backdrop-blur">
+      <div className="flex gap-1 overflow-x-auto border-b border-white/6 bg-base-800/70 p-2 no-scrollbar backdrop-blur">
         {layers.map((l) => (
           <button
             key={l.key}
             onClick={() => setActive(l.key)}
             className={cn(
               "shrink-0 rounded-lg px-4 py-1.5 text-sm font-medium transition",
-              active === l.key ? "bg-gradient-to-r from-primary to-cyan text-white shadow-glow" : "text-ink-muted hover:bg-white/5 hover:text-ink"
+              active === l.key ? "bg-linear-to-r from-primary to-cyan text-white shadow-glow" : "text-ink-muted hover:bg-white/5 hover:text-ink"
             )}
           >
             {l.label}
@@ -59,7 +59,7 @@ export function WeatherMap({ layers, hours = 12, mode = "map" }: { layers: MapLa
       </div>
 
       {/* Canvas */}
-      <div className="relative aspect-[16/11] w-full overflow-hidden bg-base-900 sm:aspect-[16/8]">
+      <div className="relative aspect-16/11 w-full overflow-hidden bg-base-900 sm:aspect-16/8">
        <div className="absolute inset-0" style={zoomStyle}>
         {/* colored weather layer */}
         <div className="absolute inset-0 transition-[background] duration-500" style={{ background: layer.gradient, opacity: 0.62 }} />
@@ -83,7 +83,7 @@ export function WeatherMap({ layers, hours = 12, mode = "map" }: { layers: MapLa
        </div>
         {/* vignette + top scrim for readability */}
         <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(2,8,23,0.55) 100%)" }} />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-base-900/50 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-linear-to-b from-base-900/50 to-transparent" />
 
         {/* Fixed-size HTML city labels */}
         <div className="pointer-events-none absolute inset-0">
@@ -120,8 +120,8 @@ export function WeatherMap({ layers, hours = 12, mode = "map" }: { layers: MapLa
 
         {/* Timeline (glass) */}
         <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl border border-white/15 bg-base-900/70 px-3 py-2.5 backdrop-blur-md">
-          <button onClick={() => setPlaying((p) => !p)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-cyan text-white shadow-glow">
-            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-[1px]" />}
+          <button onClick={() => setPlaying((p) => !p)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-primary to-cyan text-white shadow-glow">
+            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
           </button>
           <div className="relative flex-1">
             <input

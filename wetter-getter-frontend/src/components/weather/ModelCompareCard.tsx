@@ -25,7 +25,7 @@ export function ModelCompareCard({ days, locale }: { days: ModelCompareDay[]; lo
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[440px] text-left text-sm">
           <thead>
-            <tr className="border-b border-white/[0.08] text-xs uppercase tracking-wide text-ink-muted">
+            <tr className="border-b border-white/8 text-xs uppercase tracking-wide text-ink-muted">
               <th className="py-1.5 pr-2 font-medium">{dict.models.day}</th>
               <th className="py-1.5 pr-2 font-medium">ICON</th>
               <th className="py-1.5 pr-2 font-medium">GFS</th>
@@ -43,7 +43,7 @@ export function ModelCompareCard({ days, locale }: { days: ModelCompareDay[]; lo
                     ? { c: "text-sun", label: dict.models.moderate }
                     : { c: "text-warm", label: dict.models.diverging };
               return (
-                <tr key={d.date} className="border-b border-white/[0.04] text-ink-muted">
+                <tr key={d.date} className="border-b border-white/4 text-ink-muted">
                   <td className="py-1.5 pr-2 text-ink">{fmtDay(d.date)}</td>
                   <td className="py-1.5 pr-2">{d.icon != null ? `${Math.round(d.icon)}°` : "–"}</td>
                   <td className="py-1.5 pr-2">{d.gfs != null ? `${Math.round(d.gfs)}°` : "–"}</td>

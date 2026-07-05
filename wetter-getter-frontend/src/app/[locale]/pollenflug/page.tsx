@@ -125,10 +125,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="mx-auto max-w-7xl overflow-x-clip">
       {/* Hero — decorative pollen glow banner */}
-      <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/[0.06] hero-panel p-6 shadow-glass sm:p-7">
+      <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/6 hero-panel p-6 shadow-glass sm:p-7">
         <div aria-hidden className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-sun/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -top-6 right-44 h-24 w-24 rounded-full bg-warm/15 blur-2xl" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-sun/[0.05] to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-sun/5 to-transparent" />
         <HeroArt />
         <div className="relative flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -136,7 +136,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <p className="mt-1.5 text-[15px] text-ink-muted">{dict.pages.pollenSub}</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.05] px-3.5 py-2 text-xs font-medium text-ink-muted">
+            <span className="flex items-center gap-2 rounded-full border border-white/8 bg-white/5 px-3.5 py-2 text-xs font-medium text-ink-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-good" />
               {p.lastUpdate}: {updated}
             </span>
@@ -181,7 +181,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 const b = bandLabel(a.value, dict);
                 const filled = segFill(a.value);
                 return (
-                  <div key={a.key} className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5">
+                  <div key={a.key} className="rounded-xl border border-white/6 bg-white/3 p-2.5">
                     <div className="flex items-center gap-2">
                       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-good/15 bg-good/10 text-base">{a.icon}</span>
                       <div className="min-w-0">
@@ -216,7 +216,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
               {outlook.map((o) => (
-                <div key={o.i} className={`rounded-xl border p-3 ${o.i === 0 ? "border-white/[0.14] bg-white/[0.06]" : "border-white/[0.06] bg-white/[0.03]"}`}>
+                <div key={o.i} className={`rounded-xl border p-3 ${o.i === 0 ? "border-white/[0.14] bg-white/6" : "border-white/6 bg-white/3"}`}>
                   <div className="flex items-start justify-between gap-1">
                     <div className="min-w-0">
                       <div className="text-[13px] font-semibold leading-tight text-ink">{o.label}</div>
@@ -261,8 +261,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <CardTitle className="mb-3">{p.tipsTitle}<span data-tooltip={p.seasonNote} className="ml-1.5 inline-flex align-middle"><Info className="h-3.5 w-3.5 cursor-help text-ink-muted/60" /></span></CardTitle>
             <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-5">
               {tips.map((t, i) => (
-                <li key={i} className="flex flex-col items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-4 text-center">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl border border-good/25 bg-good/[0.08] text-good">
+                <li key={i} className="flex flex-col items-center gap-2 rounded-xl border border-white/6 bg-white/3 px-3 py-4 text-center">
+                  <span className="grid h-12 w-12 place-items-center rounded-xl border border-good/25 bg-good/8 text-good">
                     <t.icon className="h-[22px] w-[22px]" />
                   </span>
                   <span className="text-sm font-semibold text-ink">{t.t}</span>
@@ -301,7 +301,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <Card className="card-pad" hover={false}>
             <CardTitle className="mb-2">{p.calendar}</CardTitle>
             <SeasonRing locale={locale} centerTop={p.mainSeason} centerBottom={`${fmtMonthLong(2)} – ${fmtMonthLong(6)}`} ariaLabel={`${p.calendar}: ${p.mainSeason} ${fmtMonthLong(2)} – ${fmtMonthLong(6)}`} />
-            <div className="mt-3 flex items-start gap-3 rounded-xl border border-sun/15 bg-sun/[0.06] p-3.5">
+            <div className="mt-3 flex items-start gap-3 rounded-xl border border-sun/15 bg-sun/6 p-3.5">
               <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-sun/30 bg-sun/15 text-sun">
                 <Info className="h-4 w-4" />
               </span>
@@ -328,7 +328,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                   <div className="text-xs text-ink-muted">{p.lowLoad}</div>
                 </div>
               </div>
-              <div className="flex items-center gap-3 rounded-xl border border-danger/25 bg-danger/[0.08] p-3" style={{ borderColor: "rgba(239,68,68,0.25)", background: "rgba(239,68,68,0.08)" }}>
+              <div className="flex items-center gap-3 rounded-xl border border-danger/25 bg-danger/8 p-3" style={{ borderColor: "rgba(239,68,68,0.25)", background: "rgba(239,68,68,0.08)" }}>
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full" style={{ background: "rgba(239,68,68,0.15)", color: "#ef4444" }}>
                   <Sun className="h-4 w-4" />
                 </span>

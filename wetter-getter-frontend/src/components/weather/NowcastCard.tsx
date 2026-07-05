@@ -39,7 +39,7 @@ export function NowcastCard({ minutely, dict }: { minutely?: NowcastPoint[]; dic
           {minutely.map((p, i) => (
             <div key={p.time} className="flex flex-1 flex-col items-center justify-end gap-1" data-tooltip={`${fmtTimeShort(p.time)} · ${p.precipitation.toFixed(1)} mm · ${p.precipitationProbability}%`}>
               <div
-                className="w-full rounded-t bg-gradient-to-t from-cyan/25 to-cyan/70"
+                className="w-full rounded-t bg-linear-to-t from-cyan/25 to-cyan/70"
                 style={{ height: `${pct(p.precipitation)}%`, minHeight: p.precipitation > 0 ? undefined : 2, opacity: p.precipitation > 0 ? 1 : 0.25 }}
               />
               <span className="text-[9px] leading-none text-ink-muted" suppressHydrationWarning>

@@ -160,7 +160,7 @@ export function HourlyMinuteView({ data, dict, locale, place }: { data: HourlyMi
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm lg:min-w-[760px]">
             <thead>
-              <tr className="border-b border-white/[0.08] text-[11px] uppercase tracking-wide text-ink-muted">
+              <tr className="border-b border-white/8 text-[11px] uppercase tracking-wide text-ink-muted">
                 <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={t.colTime}>{dict.common.today}</th>
                 <th className="cursor-help py-2 pr-3 font-medium" data-tooltip={t.colTemp}>°C</th>
                 <th className={`cursor-help py-2 pr-3 font-medium ${COL.feels}`} data-tooltip={dict.common.feelsLike}>{dict.common.feelsLike}</th>
@@ -193,7 +193,7 @@ export function HourlyMinuteView({ data, dict, locale, place }: { data: HourlyMi
                         </td>
                       </tr>
                     )}
-                  <tr className={`border-b border-white/[0.04] ${isNow ? "bg-cyan/[0.06] shadow-[inset_2px_0_0_#22d3ee]" : ""}`}>
+                  <tr className={`border-b border-white/4 ${isNow ? "bg-cyan/6 shadow-[inset_2px_0_0_#22d3ee]" : ""}`}>
                     <td className="py-1.5 pr-3 font-medium text-ink" suppressHydrationWarning>
                       {isNow ? dict.common.now : hhmm(h.time)}
                     </td>

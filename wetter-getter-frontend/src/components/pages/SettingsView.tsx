@@ -18,7 +18,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 
 function Seg<T extends string>({ value, options, onChange }: { value: T; options: { v: T; l: React.ReactNode }[]; onChange: (v: T) => void }) {
   return (
-    <div className="flex rounded-lg border border-white/10 bg-white/[0.04] p-0.5">
+    <div className="flex rounded-lg border border-white/10 bg-white/4 p-0.5">
       {options.map((o, i) => (
         <button key={i} onClick={() => onChange(o.v)}
           className={cn("flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition", value === o.v ? "bg-primary text-white shadow-glow" : "text-ink-muted hover:text-ink")}>
@@ -44,7 +44,7 @@ export function SettingsView({ dict, locale }: { dict: Dict; locale: Locale }) {
     <div className="grid grid-cols-1 gap-4">
       <Card className="card-pad" hover={false}>
         <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-ink-muted">{st.general}</h2>
-        <div className="divide-y divide-white/[0.06]">
+        <div className="divide-y divide-white/6">
           <Row label={st.unit}>
             <Seg value={s.unit} onChange={s.setUnit} options={[{ v: "c", l: "°C" }, { v: "f", l: "°F" }]} />
           </Row>
@@ -65,7 +65,7 @@ export function SettingsView({ dict, locale }: { dict: Dict; locale: Locale }) {
                       "flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition",
                       active
                         ? "border-primary/60 bg-primary/15 shadow-glow"
-                        : "border-white/[0.08] bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]"
+                        : "border-white/8 bg-white/3 hover:border-white/20 hover:bg-white/6"
                     )}
                   >
                     <Flag code={LOCALE_FLAG[l]} className="text-lg" />
@@ -89,7 +89,7 @@ export function SettingsView({ dict, locale }: { dict: Dict; locale: Locale }) {
 
       <Card className="card-pad" hover={false}>
         <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-ink-muted">{st.notifications}</h2>
-        <div className="divide-y divide-white/[0.06]">
+        <div className="divide-y divide-white/6">
           <Row label={st.warnings}><Toggle on={notif.warnings} onChange={() => setNotif((n) => ({ ...n, warnings: !n.warnings }))} /></Row>
           <Row label={st.dailyForecast}><Toggle on={notif.daily} onChange={() => setNotif((n) => ({ ...n, daily: !n.daily }))} /></Row>
           <Row label={st.pollenAlerts}><Toggle on={notif.pollen} onChange={() => setNotif((n) => ({ ...n, pollen: !n.pollen }))} /></Row>
@@ -98,7 +98,7 @@ export function SettingsView({ dict, locale }: { dict: Dict; locale: Locale }) {
 
       <Card className="card-pad" hover={false}>
         <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-ink-muted">{st.dataUpdate}</h2>
-        <div className="divide-y divide-white/[0.06]">
+        <div className="divide-y divide-white/6">
           <Row label={st.autoUpdate}><Toggle on={notif.autoUpdate} onChange={() => setNotif((n) => ({ ...n, autoUpdate: !n.autoUpdate }))} /></Row>
           <Row label={st.wifiPreferred}><Toggle on={notif.wifi} onChange={() => setNotif((n) => ({ ...n, wifi: !n.wifi }))} /></Row>
         </div>

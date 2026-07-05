@@ -44,8 +44,8 @@ export function LocationWelcome({ locale }: { locale: string }) {
   const focusSearch = () => (document.querySelector<HTMLInputElement>('input[aria-label]') ?? document.querySelector<HTMLInputElement>("input"))?.focus();
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-primary/20 via-transparent to-cyan/10 p-8 text-center shadow-glass sm:p-12">
-      <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-white/[0.05] shadow-glow">
+    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-primary/20 via-transparent to-cyan/10 p-8 text-center shadow-glass sm:p-12">
+      <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-white/5 shadow-glow">
         <MapPin className="h-8 w-8 text-cyan" />
       </div>
       <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t.title}</h1>
@@ -54,7 +54,7 @@ export function LocationWelcome({ locale }: { locale: string }) {
         <button onClick={detectNow} disabled={busy} className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 disabled:opacity-60">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <MapPin className="h-4 w-4" />} {t.detect}
         </button>
-        <button onClick={focusSearch} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-white/[0.08]">
+        <button onClick={focusSearch} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-white/8">
           <Search className="h-4 w-4" /> {t.search}
         </button>
       </div>

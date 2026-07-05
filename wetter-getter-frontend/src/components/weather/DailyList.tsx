@@ -45,7 +45,7 @@ export function DailyList({
   const gMax = Math.max(...days.map((d) => d.tempMax));
 
   return (
-    <div className="flex flex-col divide-y divide-white/[0.06]">
+    <div className="flex flex-col divide-y divide-white/6">
       {days.map((day, i) => {
         const { d, sub } = dayName(day.date, locale, i, dict);
         return (

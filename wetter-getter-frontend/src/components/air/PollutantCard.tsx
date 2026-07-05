@@ -25,7 +25,7 @@ export function PollutantCard({
 }) {
   const pct = Math.min(100, Math.round(ratio * 100));
   return (
-    <div className="group relative rounded-xl border border-white/[0.06] bg-white/[0.03] p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-cyan/25 hover:bg-white/[0.05]">
+    <div className="group relative rounded-xl border border-white/6 bg-white/3 p-3.5 transition duration-200 hover:-translate-y-0.5 hover:border-cyan/25 hover:bg-white/5">
       {/* glass tooltip */}
       <div
         role="tooltip"

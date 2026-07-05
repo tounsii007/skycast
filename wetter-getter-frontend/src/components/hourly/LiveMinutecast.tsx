@@ -96,7 +96,7 @@ export function LiveMinutecast({
           </span>
         )}
         {chip && (
-          <span className="ml-auto rounded-lg bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-ink" suppressHydrationWarning>
+          <span className="ml-auto rounded-lg bg-white/6 px-2.5 py-1 text-xs font-medium text-ink" suppressHydrationWarning>
             {chip}
           </span>
         )}

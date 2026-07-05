@@ -41,7 +41,7 @@ export function LocateButton({ locale, title }: { locale: string; title: string 
       data-tooltip={title}
       aria-label={title}
       className={cn(
-        "grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-cyan disabled:opacity-60",
+        "grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/4 text-ink-muted transition hover:bg-white/8 hover:text-cyan disabled:opacity-60",
         err && "border-red-400/40 text-red-300"
       )}
     >

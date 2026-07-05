@@ -47,10 +47,10 @@ export function ConsentBanner({ locale }: { locale: string }) {
   if (!show) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[999] p-3 sm:p-4" role="dialog" aria-modal="false" aria-label={t.title}>
+    <div className="fixed inset-x-0 bottom-0 z-999 p-3 sm:p-4" role="dialog" aria-modal="false" aria-label={t.title}>
       <div className="mx-auto max-w-2xl rounded-2xl border border-white/12 bg-base-900/90 p-4 shadow-glass backdrop-blur-xl sm:p-5">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-cyan text-white shadow-glow">
+          <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-linear-to-br from-primary to-cyan text-white shadow-glow">
             <Cookie className="h-5 w-5" />
           </span>
           <div className="min-w-0">
@@ -75,20 +75,20 @@ export function ConsentBanner({ locale }: { locale: string }) {
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <button
             onClick={() => decide(true, true)}
-            className="order-1 grow rounded-xl bg-gradient-to-br from-primary to-cyan px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 sm:grow-0"
+            className="order-1 grow rounded-xl bg-linear-to-br from-primary to-cyan px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 sm:grow-0"
           >
             {t.acceptAll}
           </button>
           <button
             onClick={() => decide(false, false)}
-            className="order-2 grow rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-ink-muted transition hover:bg-white/[0.08] hover:text-ink sm:grow-0"
+            className="order-2 grow rounded-xl border border-white/12 bg-white/4 px-4 py-2.5 text-sm font-medium text-ink-muted transition hover:bg-white/8 hover:text-ink sm:grow-0"
           >
             {t.rejectAll}
           </button>
           {details ? (
             <button
               onClick={() => decide(analytics, marketing)}
-              className="order-3 grow rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-ink-muted transition hover:bg-white/[0.08] hover:text-ink sm:grow-0"
+              className="order-3 grow rounded-xl border border-white/12 bg-white/4 px-4 py-2.5 text-sm font-medium text-ink-muted transition hover:bg-white/8 hover:text-ink sm:grow-0"
             >
               {t.save}
             </button>
@@ -110,7 +110,7 @@ function Row({ label, hint, checked, disabled, onChange }: {
   label: string; hint: string; checked: boolean; disabled?: boolean; onChange?: (v: boolean) => void;
 }) {
   return (
-    <label className={cn("flex items-start gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3", disabled && "opacity-70")}>
+    <label className={cn("flex items-start gap-3 rounded-xl border border-white/8 bg-white/2 p-3", disabled && "opacity-70")}>
       <input
         type="checkbox"
         checked={checked}

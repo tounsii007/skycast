@@ -77,7 +77,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <Card key={a.key} className="card-pad" hover>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/[0.06]"><a.icon className="h-5 w-5 text-cyan" /></span>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/6"><a.icon className="h-5 w-5 text-cyan" /></span>
                   <span className="text-base font-semibold text-ink">{a.label}</span>
                 </div>
                 <Ring value={a.s} max={10} color={r.c} size={56} stroke={6}>
@@ -91,7 +91,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
                 <span className="flex items-center gap-1.5"><Droplets className="h-3.5 w-3.5 text-cyan" /> {day.precipitationProbability}%</span>
                 <span className="flex items-center gap-1.5"><Sun className="h-3.5 w-3.5 text-sun" /> UV {Math.round(c.uvIndex)}</span>
               </div>
-              <div className="mt-3 border-t border-white/[0.06] pt-2 text-xs text-ink-muted">
+              <div className="mt-3 border-t border-white/6 pt-2 text-xs text-ink-muted">
                 {dict.cards.risk}: <span className="font-medium text-ink">{riskLabel}</span>
               </div>
             </Card>
@@ -112,7 +112,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           {outdoorDays.map((o) => {
             const r = rating(o.s);
             return (
-              <div key={o.i} className={`flex min-w-[74px] flex-1 flex-col items-center gap-1.5 rounded-xl border p-2.5 ${o.i === bestDay.i ? "border-good/40 bg-good/10" : "border-white/[0.06] bg-white/[0.03]"}`}>
+              <div key={o.i} className={`flex min-w-[74px] flex-1 flex-col items-center gap-1.5 rounded-xl border p-2.5 ${o.i === bestDay.i ? "border-good/40 bg-good/10" : "border-white/6 bg-white/3"}`}>
                 <span className="text-[11px] font-medium text-ink-muted">{o.label}</span>
                 <WeatherIcon code={o.d.weatherCode} isDay className="h-6 w-6" animate={false} />
                 <div className="text-sm font-bold" style={{ color: r.c }}>{o.s}<span className="text-[10px] font-normal text-ink-faint">/10</span></div>

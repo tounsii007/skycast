@@ -1,134 +1,372 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-:root {
-  --bg-900: #020817;
-  --bg-800: #07111f;
-  --bg-700: #0b1628;
-  --card: rgba(15, 30, 50, 0.72);
-  --card-solid: #0f1e32;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  /* Theme-aware text (space-separated RGB for Tailwind's rgb(var() / alpha)). */
-  --ink: 248 250 252;
-  --ink-muted: 148 163 184;
-  --ink-faint: 100 116 139;
-  /* Top bar — a distinct glassy gradient (was a flat near-black that vanished into the page). */
-  --bar: linear-gradient(180deg, rgba(14, 27, 48, 0.9) 0%, rgba(8, 16, 30, 0.72) 100%);
-  /* Theme-aware chart/detail tokens */
-  --seg-off: rgba(255, 255, 255, 0.09);
-  --chart-grid: rgba(255, 255, 255, 0.06);
-  --pt-stroke: #0b1220;
-  --ring-halo: rgba(255, 255, 255, 0.18);
-}
+@theme {
+  --color-base-600: #0f1e32;
+  --color-base-700: #0b1628;
+  --color-base-800: #07111f;
+  --color-base-900: #020817;
 
-html[data-theme="light"] {
-  --ink: 15 23 42;
-  --ink-muted: 71 85 105;
-  --ink-faint: 100 116 139;
-  --bar: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.8) 100%);
-  --seg-off: rgba(15, 23, 42, 0.10);
-  --chart-grid: rgba(15, 23, 42, 0.08);
-  --pt-stroke: #ffffff;
-  --ring-halo: rgba(15, 23, 42, 0.16);
-}
+  --color-primary: #2563eb;
+  --color-cyan: #38bdf8;
+  --color-sun: #facc15;
+  --color-warm: #f97316;
+  --color-good: #22c55e;
+  --color-danger: #ef4444;
+  --color-storm: #8b5cf6;
 
-* {
-  -webkit-tap-highlight-color: transparent;
-}
+  --color-ink: rgb(var(--ink));
+  --color-ink-muted: rgb(var(--ink-muted));
+  --color-ink-faint: rgb(var(--ink-faint));
 
-:focus-visible {
-  outline: 2px solid rgba(56, 189, 248, 0.75);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 
-html {
-  scroll-behavior: smooth;
-}
+  --background-image-primary-grad: linear-gradient(
+    135deg,
+    #2563eb 0%,
+    #38bdf8 100%
+  );
+  --background-image-sun-grad: linear-gradient(
+    135deg,
+    #facc15 0%,
+    #f97316 100%
+  );
+  --background-image-aqi-grad: linear-gradient(
+    135deg,
+    #22c55e 0%,
+    #38bdf8 100%
+  );
 
-body {
-  background:
-    radial-gradient(1200px 600px at 82% -8%, rgba(37, 99, 235, 0.18), transparent 60%),
-    radial-gradient(900px 500px at 8% 4%, rgba(56, 189, 248, 0.10), transparent 55%),
-    linear-gradient(180deg, #07111f 0%, #020817 55%, #020817 100%);
-  background-attachment: fixed;
-  color: #f8fafc;
-  min-height: 100vh;
-  font-feature-settings: "cv11", "ss01";
-  text-rendering: optimizeLegibility;
-}
+  --shadow-glass: 0 8px 32px rgba(2, 8, 23, 0.55);
+  --shadow-glow:
+    0 0 0 1px rgba(56, 189, 248, 0.25), 0 8px 40px rgba(37, 99, 235, 0.25);
+  --shadow-glow-sun: 0 0 60px rgba(250, 204, 21, 0.35);
 
-/* Light theme */
-html[data-theme="light"] body {
-  background:
-    radial-gradient(1000px 500px at 82% -8%, rgba(37, 99, 235, 0.14), transparent 60%),
-    linear-gradient(180deg, #eef3fb 0%, #e2eaf6 100%);
-  color: #0f172a;
-}
+  --radius-xl2: 1.25rem;
 
-@layer components {
-  .glass {
-    background: var(--card);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: 0 8px 32px rgba(2, 8, 23, 0.45);
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-sun-pulse: sun-pulse 4.5s ease-in-out infinite;
+  --animate-lightning: lightning 6s linear infinite;
+  --animate-drift: drift 24s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+
+  @keyframes fade-up {
+    0% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
-  /* OPAQUE popover surface for floating menus that overlay page content (search
-     results, dropdowns, autocompletes). The translucent .glass lets the text
-     behind bleed through — never acceptable for a results list — so these use the
-     solid card token instead. Use for ANY over-content flyout. */
-  .glass-solid {
-    background: var(--card-solid);
-    border: 1px solid var(--border);
-    box-shadow: 0 12px 40px rgba(2, 8, 23, 0.6);
+  @keyframes sun-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      filter: drop-shadow(0 0 20px rgba(250, 204, 21, 0.55));
+    }
+    50% {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 42px rgba(250, 204, 21, 0.85));
+    }
   }
-  /* ── Light-mode overrides for the white-alpha utility family ──────────────────
-   Dark surfaces use border/bg-white/[α] everywhere; on light bg those are
-   invisible (white on white). Map the whole family to slate-alpha centrally. */
-html[data-theme="light"] .border-white\/10 { border-color: rgba(15, 23, 42, 0.12); }
-html[data-theme="light"] .border-white\/15 { border-color: rgba(15, 23, 42, 0.15); }
-html[data-theme="light"] .border-white\/20 { border-color: rgba(15, 23, 42, 0.18); }
-html[data-theme="light"] .border-white\/\[0\.06\] { border-color: rgba(15, 23, 42, 0.08); }
-html[data-theme="light"] .border-white\/\[0\.08\] { border-color: rgba(15, 23, 42, 0.10); }
-html[data-theme="light"] .border-white\/\[0\.14\] { border-color: rgba(15, 23, 42, 0.16); }
-html[data-theme="light"] .hover\:border-white\/20:hover { border-color: rgba(15, 23, 42, 0.24); }
-html[data-theme="light"] .bg-white\/\[0\.03\] { background-color: rgba(15, 23, 42, 0.035); }
-html[data-theme="light"] .bg-white\/\[0\.04\] { background-color: rgba(15, 23, 42, 0.045); }
-html[data-theme="light"] .bg-white\/\[0\.05\] { background-color: rgba(15, 23, 42, 0.055); }
-html[data-theme="light"] .bg-white\/\[0\.06\] { background-color: rgba(15, 23, 42, 0.065); }
-html[data-theme="light"] .bg-white\/\[0\.07\] { background-color: rgba(15, 23, 42, 0.075); }
-html[data-theme="light"] .bg-white\/\[0\.08\] { background-color: rgba(15, 23, 42, 0.085); }
-html[data-theme="light"] .bg-white\/10 { background-color: rgba(15, 23, 42, 0.08); }
-html[data-theme="light"] .bg-white\/15 { background-color: rgba(15, 23, 42, 0.12); }
-html[data-theme="light"] .hover\:bg-white\/\[0\.06\]:hover { background-color: rgba(15, 23, 42, 0.06); }
-html[data-theme="light"] .hover\:bg-white\/\[0\.08\]:hover { background-color: rgba(15, 23, 42, 0.08); }
-html[data-theme="light"] .hover\:bg-white\/15:hover { background-color: rgba(15, 23, 42, 0.12); }
-html[data-theme="light"] .text-slate-200 { color: #64748b; }
-html[data-theme="light"] .text-slate-300 { color: #64748b; }
-html[data-theme="light"] .text-slate-400 { color: #475569; }
-html[data-theme="light"] .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(15, 23, 42, 0.08); }
+  @keyframes rain-fall {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(120%);
+      opacity: 0;
+    }
+  }
+  @keyframes snow-fall {
+    0% {
+      transform: translateY(-10%) translateX(0);
+      opacity: 0;
+    }
+    30% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(120%) translateX(14px);
+      opacity: 0;
+    }
+  }
+  @keyframes lightning {
+    0%,
+    92%,
+    100% {
+      opacity: 0;
+    }
+    93%,
+    97% {
+      opacity: 0.55;
+    }
+    95% {
+      opacity: 0.15;
+    }
+  }
+  @keyframes drift {
+    0% {
+      transform: translateX(-6%);
+    }
+    100% {
+      transform: translateX(6%);
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
 
-html[data-theme="light"] .glass {
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility glass {
+  background: var(--card);
+  border: 1px solid var(--border);
+  /* Tailwind v4's CSS optimizer strips a raw `backdrop-filter` declaration, so
+     compose the frosted blur via Tailwind's own backdrop utilities (var-based,
+     which the optimizer preserves) — 18px blur + 1.4 saturation as before. */
+  @apply backdrop-blur-[18px] backdrop-saturate-[1.4];
+  box-shadow: 0 8px 32px rgba(2, 8, 23, 0.45);
+
+  html[data-theme='light'] & {
     background: rgba(255, 255, 255, 0.72);
     border: 1px solid rgba(15, 23, 42, 0.08);
     box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
   }
-html[data-theme="light"] .glass-solid {
+}
+
+@utility glass-solid {
+  /* OPAQUE popover surface for floating menus that overlay page content (search
+     results, dropdowns, autocompletes). The translucent .glass lets the text
+     behind bleed through — never acceptable for a results list — so these use the
+     solid card token instead. Use for ANY over-content flyout. */
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 40px rgba(2, 8, 23, 0.6);
+  html[data-theme='light'] & {
     background: #ffffff;
-    border: 1px solid rgba(15, 23, 42, 0.10);
+    border: 1px solid rgba(15, 23, 42, 0.1);
     box-shadow: 0 12px 40px rgba(15, 23, 42, 0.16);
   }
-  .glass-hover {
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-  }
-  .glass-hover:hover {
+}
+
+/* ── Light-mode overrides for the white-alpha / slate utility families ──────────
+   Dark surfaces use border/bg-white/[α] everywhere; on a light background those
+   are invisible (white on white), so map the whole family to slate-alpha
+   centrally. Written as plain (unlayered) rules — which outrank Tailwind v4's
+   `utilities` cascade layer — so they still win over the base utility.
+   (In v3 these lived in `@layer components`; the v4 upgrade cannot express a
+   slash/bracket class name via `@utility`, so they become escaped selectors.) */
+html[data-theme='light'] .border-white\/10 { border-color: rgba(15, 23, 42, 0.12); }
+html[data-theme='light'] .border-white\/15 { border-color: rgba(15, 23, 42, 0.15); }
+html[data-theme='light'] .border-white\/20 { border-color: rgba(15, 23, 42, 0.18); }
+html[data-theme='light'] .border-white\/6 { border-color: rgba(15, 23, 42, 0.08); }
+html[data-theme='light'] .border-white\/8 { border-color: rgba(15, 23, 42, 0.1); }
+html[data-theme='light'] .border-white\/\[0\.14\] { border-color: rgba(15, 23, 42, 0.16); }
+html[data-theme='light'] .hover\:border-white\/20:hover { border-color: rgba(15, 23, 42, 0.24); }
+html[data-theme='light'] .bg-white\/3 { background-color: rgba(15, 23, 42, 0.035); }
+html[data-theme='light'] .bg-white\/4 { background-color: rgba(15, 23, 42, 0.045); }
+html[data-theme='light'] .bg-white\/5 { background-color: rgba(15, 23, 42, 0.055); }
+html[data-theme='light'] .bg-white\/6 { background-color: rgba(15, 23, 42, 0.065); }
+html[data-theme='light'] .bg-white\/8 { background-color: rgba(15, 23, 42, 0.085); }
+html[data-theme='light'] .bg-white\/10 { background-color: rgba(15, 23, 42, 0.08); }
+html[data-theme='light'] .bg-white\/15 { background-color: rgba(15, 23, 42, 0.12); }
+html[data-theme='light'] .hover\:bg-white\/6:hover { background-color: rgba(15, 23, 42, 0.06); }
+html[data-theme='light'] .hover\:bg-white\/8:hover { background-color: rgba(15, 23, 42, 0.08); }
+html[data-theme='light'] .hover\:bg-white\/15:hover { background-color: rgba(15, 23, 42, 0.12); }
+html[data-theme='light'] .text-slate-200 { color: #64748b; }
+html[data-theme='light'] .text-slate-300 { color: #64748b; }
+html[data-theme='light'] .text-slate-400 { color: #475569; }
+html[data-theme='light'] .divide-white\/6 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(15, 23, 42, 0.08); }
+
+@utility glass-hover {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  &:hover {
     transform: translateY(-3px);
     border-color: rgba(56, 189, 248, 0.35);
-    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 18px 48px rgba(37, 99, 235, 0.20);
+    box-shadow:
+      0 0 0 1px rgba(56, 189, 248, 0.22),
+      0 18px 48px rgba(37, 99, 235, 0.2);
   }
+}
+
+@utility gauge-pulse {
+  animation: gauge-pulse 2.4s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility air-particle {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.9) 0%,
+    rgba(56, 189, 248, 0) 70%
+  );
+  animation: air-drift var(--p-dur, 9s) linear infinite;
+  pointer-events: none;
+}
+
+@utility bar-grow {
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 0.01s;
+  }
+  animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility wg-tip-in {
+  /* Custom tooltip (see Tooltips.tsx): a quick fade-in. Opacity only, so it never fights
+     the positioning transform (translate -50% + side offset) set inline. */
+  animation: wg-tip-in 0.12s ease-out;
+}
+
+@utility hero-panel {
+  background: linear-gradient(135deg, #0d1a2e 0%, #101c30 50%, #0b1220 100%);
+  html[data-theme='light'] & {
+    background: linear-gradient(135deg, #ffffff 0%, #eef4fd 55%, #e2ecf9 100%);
+  }
+}
+
+@utility card-pad {
+  @apply p-4 sm:p-5;
+}
+
+@utility heading {
+  @apply text-sm font-semibold tracking-tight text-ink;
+}
+
+@utility muted {
+  @apply text-ink-muted;
+}
+
+@utility pill {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+}
+
+@layer utilities {
+  :root {
+    --bg-900: #020817;
+    --bg-800: #07111f;
+    --bg-700: #0b1628;
+    --card: rgba(15, 30, 50, 0.72);
+    --card-solid: #0f1e32;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    /* Theme-aware text (space-separated RGB for Tailwind's rgb(var() / alpha)). */
+    --ink: 248 250 252;
+    --ink-muted: 148 163 184;
+    --ink-faint: 100 116 139;
+    /* Top bar — a distinct glassy gradient (was a flat near-black that vanished into the page). */
+    --bar: linear-gradient(
+      180deg,
+      rgba(14, 27, 48, 0.9) 0%,
+      rgba(8, 16, 30, 0.72) 100%
+    );
+    /* Theme-aware chart/detail tokens */
+    --seg-off: rgba(255, 255, 255, 0.09);
+    --chart-grid: rgba(255, 255, 255, 0.06);
+    --pt-stroke: #0b1220;
+    --ring-halo: rgba(255, 255, 255, 0.18);
+  }
+
+  html[data-theme='light'] {
+    --ink: 15 23 42;
+    --ink-muted: 71 85 105;
+    --ink-faint: 100 116 139;
+    --bar: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(248, 250, 252, 0.8) 100%
+    );
+    --seg-off: rgba(15, 23, 42, 0.1);
+    --chart-grid: rgba(15, 23, 42, 0.08);
+    --pt-stroke: #ffffff;
+    --ring-halo: rgba(15, 23, 42, 0.16);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.75);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      radial-gradient(
+        1200px 600px at 82% -8%,
+        rgba(37, 99, 235, 0.18),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 500px at 8% 4%,
+        rgba(56, 189, 248, 0.1),
+        transparent 55%
+      ),
+      linear-gradient(180deg, #07111f 0%, #020817 55%, #020817 100%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    min-height: 100vh;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Light theme */
+  html[data-theme='light'] body {
+    background:
+      radial-gradient(
+        1000px 500px at 82% -8%,
+        rgba(37, 99, 235, 0.14),
+        transparent 60%
+      ),
+      linear-gradient(180deg, #eef3fb 0%, #e2eaf6 100%);
+    color: #0f172a;
+  }
+}
+
+@layer components {
   @keyframes air-drift {
     0% { transform: translate3d(0, 0, 0); opacity: 0; }
     12% { opacity: var(--p-op, 0.5); }
@@ -139,42 +377,8 @@ html[data-theme="light"] .glass-solid {
     0%, 100% { transform: scale(1); opacity: 0.25; }
     50% { transform: scale(1.55); opacity: 0.1; }
   }
-  .gauge-pulse { animation: gauge-pulse 2.4s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce) {
-    .air-particle, .gauge-pulse { animation: none; }
-    .bar-grow { animation-duration: 0.01s; }
-  }
   @keyframes bar-grow { from { width: 0; } }
-  .bar-grow { animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  /* Custom tooltip (see Tooltips.tsx): a quick fade-in. Opacity only, so it never fights
-     the positioning transform (translate -50% + side offset) set inline. */
   @keyframes wg-tip-in { from { opacity: 0; } }
-  .wg-tip-in { animation: wg-tip-in 0.12s ease-out; }
-  .air-particle {
-    position: absolute;
-    border-radius: 9999px;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.9) 0%, rgba(56, 189, 248, 0) 70%);
-    animation: air-drift var(--p-dur, 9s) linear infinite;
-    pointer-events: none;
-  }
-  .hero-panel {
-    background: linear-gradient(135deg, #0d1a2e 0%, #101c30 50%, #0b1220 100%);
-  }
-  html[data-theme="light"] .hero-panel {
-    background: linear-gradient(135deg, #ffffff 0%, #eef4fd 55%, #e2ecf9 100%);
-  }
-  .card-pad {
-    @apply p-4 sm:p-5;
-  }
-  .heading {
-    @apply text-sm font-semibold tracking-tight text-ink;
-  }
-  .muted {
-    @apply text-ink-muted;
-  }
-  .pill {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
-  }
 }
 
 /* Custom scrollbars */

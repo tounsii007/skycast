@@ -32,7 +32,7 @@ export function ActivityScores({
         const c = TEN_COLORS[s];
         const word = s >= 8 ? suitWords.veryGood : s >= 6 ? suitWords.good : s >= 4 ? suitWords.moderate : suitWords.poor;
         return (
-          <div key={r.label} role="listitem" className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2.5 transition hover:border-cyan/20 hover:bg-white/[0.05]">
+          <div key={r.label} role="listitem" className="flex items-center gap-3 rounded-xl border border-white/6 bg-white/3 px-3 py-2.5 transition hover:border-cyan/20 hover:bg-white/5">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg" style={{ background: `${c}1a`, color: c }}>
               <r.icon className="h-[18px] w-[18px]" />
             </span>

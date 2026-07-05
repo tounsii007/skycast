@@ -77,7 +77,7 @@ export function Sidebar({ locale, dict, location }: Props) {
   const history = [...recents].sort((a, b) => Number(isFav(b.slug)) - Number(isFav(a.slug)));
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col gap-4 overflow-y-auto border-r border-white/[0.06] px-4 py-5 no-scrollbar lg:flex">
+    <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col gap-4 overflow-y-auto border-r border-white/6 px-4 py-5 no-scrollbar lg:flex">
       {/* Logo */}
       <Link href={`/${locale}`} className="flex items-center gap-2 px-2">
         <BrandMark className="h-9 w-9 shadow-glow" />
@@ -104,7 +104,7 @@ export function Sidebar({ locale, dict, location }: Props) {
               )}
             >
               {active && (
-                <span className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-primary to-primary/50 shadow-glow" />
+                <span className="absolute inset-0 -z-10 rounded-xl bg-linear-to-r from-primary to-primary/50 shadow-glow" />
               )}
               <NavIcon name={item.icon} className={cn("h-[18px] w-[18px]", active ? "text-white" : "text-ink-faint group-hover:text-cyan")} />
               <span className="truncate">{dict.nav[item.key]}</span>
@@ -145,13 +145,13 @@ export function Sidebar({ locale, dict, location }: Props) {
 
         {/* Visited/searched history — favourites first, each with a star toggle. */}
         {history.length > 0 && (
-          <div className="rounded-xl border border-white/[0.06] p-2">
+          <div className="rounded-xl border border-white/6 p-2">
             <div className="flex items-center gap-1.5 px-1.5 pb-1.5 pt-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-faint">
               <History className="h-3 w-3" /> {dict.ui.recentSearches}
             </div>
             <div className="flex max-h-[40vh] flex-col gap-0.5 overflow-y-auto no-scrollbar">
               {history.map((r) => (
-                <div key={`${r.slug}-${r.cc}`} className="group flex items-center gap-2 rounded-lg pl-2 pr-1 transition hover:bg-white/[0.06]">
+                <div key={`${r.slug}-${r.cc}`} className="group flex items-center gap-2 rounded-lg pl-2 pr-1 transition hover:bg-white/6">
                   <Link
                     href={`/${locale}?lat=${r.lat}&lon=${r.lon}&name=${encodeURIComponent(r.name)}&cc=${r.cc ?? ""}`}
                     className="flex min-w-0 flex-1 items-center gap-2 py-2"
@@ -176,7 +176,7 @@ export function Sidebar({ locale, dict, location }: Props) {
         )}
 
         {/* PREMIUM card (temporarily disabled — kept for re-enabling later)
-        <div className="relative overflow-hidden rounded-xl border border-sun/20 bg-gradient-to-br from-warm/15 to-primary/10 p-3.5">
+        <div className="relative overflow-hidden rounded-xl border border-sun/20 bg-linear-to-br from-warm/15 to-primary/10 p-3.5">
           <div className="flex items-center gap-2">
             <span className="text-sm font-semibold text-ink">{dict.brand} {dict.common.premium}</span>
             <Crown className="ml-auto h-5 w-5 text-sun" />
@@ -192,7 +192,7 @@ export function Sidebar({ locale, dict, location }: Props) {
         */}
 
         {/* Controls */}
-        <div className="flex flex-col gap-3 rounded-xl border border-white/[0.06] p-3">
+        <div className="flex flex-col gap-3 rounded-xl border border-white/6 p-3">
           <ThemeToggle label={dict.common.darkMode} />
           <div className="flex items-center justify-between">
             <span className="text-sm text-ink-muted">{dict.common.language}</span>

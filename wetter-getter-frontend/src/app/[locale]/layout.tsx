@@ -115,7 +115,7 @@ export default async function LocaleLayout({
             <div className="flex min-w-0 flex-1 flex-col">
               <Topbar locale={locale} dict={dict} />
               {/* Mobile search */}
-              <div className="border-b border-white/[0.06] px-4 py-2.5 sm:hidden">
+              <div className="border-b border-white/6 px-4 py-2.5 sm:hidden">
                 <SearchBox locale={locale} placeholder={dict.common.searchPlaceholder} compact />
               </div>
               <main className="min-w-0 flex-1 overflow-x-hidden px-4 pb-8 pt-4 sm:px-6">{children}</main>

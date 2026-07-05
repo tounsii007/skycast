@@ -73,7 +73,7 @@ export function AQIChart({
   return (
     <div>
       {/* animated tabs */}
-      <div className="mb-3 flex gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1" role="tablist">
+      <div className="mb-3 flex gap-1 rounded-xl border border-white/10 bg-white/4 p-1" role="tablist">
         {(["today", "yesterday", "week", "month"] as TabKey[]).map((k) => (
           <button
             key={k}

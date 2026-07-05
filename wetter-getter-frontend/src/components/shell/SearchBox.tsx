@@ -118,14 +118,14 @@ export function SearchBox({ locale, placeholder, compact = false }: { locale: Lo
           placeholder={placeholder}
           aria-label={placeholder}
           className={cn(
-            "w-full rounded-full border border-white/10 bg-white/[0.04] pl-11 pr-10 text-sm text-ink placeholder:text-ink-faint",
-            "outline-none transition focus:border-cyan/40 focus:bg-white/[0.06] focus:ring-2 focus:ring-cyan/15",
+            "w-full rounded-full border border-white/10 bg-white/4 pl-11 pr-10 text-sm text-ink placeholder:text-ink-faint",
+            "outline-none transition focus:border-cyan/40 focus:bg-white/6 focus:ring-2 focus:ring-cyan/15",
             compact ? "h-10" : "h-11"
           )}
         />
         {loading
           ? <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-ink-muted" />
-          : !compact && !q && <kbd className="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 rounded border border-white/15 bg-white/[0.04] px-1.5 py-0.5 text-[10px] font-medium text-ink-faint sm:block">/</kbd>}
+          : !compact && !q && <kbd className="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 rounded border border-white/15 bg-white/4 px-1.5 py-0.5 text-[10px] font-medium text-ink-faint sm:block">/</kbd>}
       </div>
 
       {open && items.length > 0 && (

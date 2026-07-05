@@ -47,7 +47,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           }>{dict.cards.tempRange}</CardTitle>
           <TempRangeChart days={f.daily} locale={locale} />
           {/* period summary */}
-          <div className="mt-3 grid grid-cols-3 gap-2.5 border-t border-white/[0.06] pt-3">
+          <div className="mt-3 grid grid-cols-3 gap-2.5 border-t border-white/6 pt-3">
             <div className="flex items-center gap-2 text-sm"><Droplets className="h-4 w-4 text-cyan" /><span className="text-ink-muted">{dict.forecastPage.avgRain}</span> <b className="ml-auto text-ink">{avgRain}%</b></div>
             <div className="flex items-center gap-2 text-sm"><Wind className="h-4 w-4 text-cyan" /><span className="text-ink-muted">{dict.forecastPage.maxWind}</span> <b className="ml-auto text-ink">{maxWind} km/h</b></div>
             <div className="flex items-center gap-2 text-sm"><Sun className="h-4 w-4 text-sun" /><span className="text-ink-muted">Max UV</span> <b className="ml-auto text-ink">{maxUv}</b></div>

@@ -51,7 +51,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
   ];
 
   return (
-    <footer className="border-t border-white/[0.06] px-4 pb-24 pt-8 sm:px-6 lg:pb-8">
+    <footer className="border-t border-white/6 px-4 pb-24 pt-8 sm:px-6 lg:pb-8">
       {/* Recurring channel — first-party newsletter capture (consent-gated). */}
       <div className="mx-auto mb-8 max-w-[1400px]">
         <NewsletterSignup locale={locale} />
@@ -63,7 +63,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5">
               {col.links.map((l) => (
                 <li key={l.href} className="min-w-0">
-                  <Link href={l.href} className="block hyphens-auto break-words text-sm text-ink-muted transition hover:text-ink">
+                  <Link href={l.href} className="block hyphens-auto wrap-break-word text-sm text-ink-muted transition hover:text-ink">
                     {l.label}
                   </Link>
                 </li>
@@ -73,7 +73,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
         ))}
       </div>
       {/* Trust / legal row — E-E-A-T + GDPR links. */}
-      <nav aria-label="Legal" className="mx-auto mt-8 flex max-w-[1400px] flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.06] pt-4 text-xs text-ink-muted">
+      <nav aria-label="Legal" className="mx-auto mt-8 flex max-w-[1400px] flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/6 pt-4 text-xs text-ink-muted">
         <Link href={`/${locale}/ueber-uns`} className="transition hover:text-ink">{legal.about}</Link>
         <Link href={`/${locale}/datenschutz`} className="transition hover:text-ink">{legal.privacy}</Link>
         <Link href={`/${locale}/impressum`} className="transition hover:text-ink">{legal.imprint}</Link>

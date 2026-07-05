@@ -26,10 +26,10 @@ export function Topbar({ locale, dict }: { locale: Locale; dict: Dict }) {
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
         <LocateButton locale={locale} title={dict.common.myLocation} />
         {/* Severe-weather shortcut (notification-style entry point). */}
-        <ContextLink href={`/${locale}/${SECTIONS.severe}`} title={dict.nav.severe} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-red-300">
+        <ContextLink href={`/${locale}/${SECTIONS.severe}`} title={dict.nav.severe} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/4 text-ink-muted transition hover:bg-white/8 hover:text-red-300">
           <Bell className="h-4 w-4" />
         </ContextLink>
-        <ContextLink href={`/${locale}/${SECTIONS.locations}`} title={dict.common.myLocation} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-ink-muted transition hover:bg-white/[0.08] hover:text-sun">
+        <ContextLink href={`/${locale}/${SECTIONS.locations}`} title={dict.common.myLocation} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/4 text-ink-muted transition hover:bg-white/8 hover:text-sun">
           <Star className="h-4 w-4" />
         </ContextLink>
         {/* Language switcher — visible in the top bar on every viewport (shows the current

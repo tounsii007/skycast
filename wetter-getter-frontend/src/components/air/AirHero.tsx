@@ -31,7 +31,7 @@ export function AirHero({
   updated: string;
 }) {
   return (
-    <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/[0.06] hero-panel p-6 shadow-glass sm:p-7">
+    <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/6 hero-panel p-6 shadow-glass sm:p-7">
       {/* AQI-tinted ambience */}
       <div
         aria-hidden
@@ -77,7 +77,7 @@ export function AirHero({
           <p className="mt-1.5 text-[15px] text-ink-muted">{dict.pages.airSub}</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.05] px-3.5 py-2 text-xs font-medium text-ink-muted">
+          <span className="flex items-center gap-2 rounded-full border border-white/8 bg-white/5 px-3.5 py-2 text-xs font-medium text-ink-muted">
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: aqiColor }} />
             {dict.pollenPage.lastUpdate}: {updated}
           </span>

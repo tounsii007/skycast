@@ -70,7 +70,7 @@ export function SevereCard({ alerts, dict, locale, city }: { alerts: WeatherAler
   const s = SEV_STYLE[top.severity] ?? SEV_STYLE.advisory;
   return (
     <Card className={`relative overflow-hidden border ${s.ring} card-pad`}>
-      <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${s.bg} to-transparent`} />
+      <div className={`pointer-events-none absolute inset-0 bg-linear-to-br ${s.bg} to-transparent`} />
       <div className="relative">
         <CardTitle>
           <span className={`flex items-center gap-1.5 ${s.text}`}><TriangleAlert className="h-4 w-4" /> {dict.cards.severeTitle}</span>
@@ -138,7 +138,7 @@ export function RadarCard({ dict, locale, city }: { dict: Dict; locale: Locale; 
           : <RadarMini className="h-full w-full" />}
         <Link
           href={cityHref(locale, SECTIONS.radar, city)}
-          className="absolute bottom-2 right-2 z-[500] rounded-lg bg-base-900/80 px-2.5 py-1.5 text-xs font-medium text-cyan backdrop-blur hover:bg-base-900"
+          className="absolute bottom-2 right-2 z-500 rounded-lg bg-base-900/80 px-2.5 py-1.5 text-xs font-medium text-cyan backdrop-blur hover:bg-base-900"
         >
           {dict.common.toMap}
         </Link>

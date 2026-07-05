@@ -20,7 +20,7 @@ export function MobileNav({ locale, dict }: { locale: Locale; dict: Dict }) {
   const moreLabel = dict.ui.more;
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-t border-white/[0.08] px-1 pb-[env(safe-area-inset-bottom)] pt-1.5 backdrop-blur-xl lg:hidden" style={{ background: "var(--bar)" }}>
+    <nav className="fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-t border-white/8 px-1 pb-[env(safe-area-inset-bottom)] pt-1.5 backdrop-blur-xl lg:hidden" style={{ background: "var(--bar)" }}>
       {items.map((item, i) => {
         const base = item.href(locale);
         const seg = base.split("/").pop() || "";
