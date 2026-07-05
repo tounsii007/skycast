@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { capWikimediaWidth } from "@/lib/img";
 import Link from "next/link";
 import { Wind, Droplets } from "lucide-react";
 import type { ForecastResponse, CityRef } from "@/lib/types";
@@ -35,8 +36,8 @@ export function CityCard({
     <Link href={href} className="group relative block overflow-hidden rounded-2xl border border-white/10 shadow-glass transition duration-300 hover:-translate-y-1 hover:border-cyan/30 hover:shadow-glow">
       {city.image ? (
         <Image
-          src={city.image}
-          alt={city.name}
+          src={capWikimediaWidth(city.image, 800)}
+          alt={city.country ? `${city.name}, ${city.country}` : city.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition-transform duration-500 group-hover:scale-110"

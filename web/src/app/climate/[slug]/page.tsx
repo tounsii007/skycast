@@ -8,6 +8,7 @@ import { tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoRobots } from "@/lib/seo/robots";
 import { FaqList } from "@/components/seo/FaqList";
@@ -41,8 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // air-quality/pollen) so only substantive cities carry an indexable climate page.
     robots: seoRobots(r.city.pop),
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: ogCityImage(r.city.name, country) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country) },
   };
 }
 

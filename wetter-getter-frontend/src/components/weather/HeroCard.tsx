@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 import { codeToKind, codeToLabel } from "@/lib/weather";
 import { regionName } from "@/lib/utils";
+import { capWikimediaWidth } from "@/lib/img";
 import { SKIN } from "@/lib/skins";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { WeatherAmbience } from "./WeatherAmbience";
@@ -39,8 +40,8 @@ export function HeroCard({
             — never a misleading capital or stock photo. */}
         {city.image ? (
           <Image
-            src={city.image}
-            alt={city.name}
+            src={capWikimediaWidth(city.image)}
+            alt={city.country ? `${city.name}, ${city.country}` : city.name}
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 66vw"

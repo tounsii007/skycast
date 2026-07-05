@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { notFound } from "next/navigation";
 import { resolveCityLoose, countryName, cityPath, citySlug, topCityParams } from "@/lib/seo/locations";
 import { seoRobots } from "@/lib/seo/robots";
@@ -43,8 +44,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: ogCityImage(r.city.name, country) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country) },
   };
 }
 
