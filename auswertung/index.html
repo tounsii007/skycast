@@ -72,8 +72,8 @@
   <div class="sub">Tiefenanalyse zweier Frontend-Apps im Monorepo <code>skycast-suite</code> · Backend-Nutzung · Caching-Verhalten</div>
   <div class="meta">
     <span class="pill">Stand <b>2026-07-05</b> · aktualisiert</span>
-    <span class="pill"><b>weathervio</b> v1.4.27 · <code>web/</code></span>
-    <span class="pill"><b>wettergetter.de</b> v2.2.160 · <code>wetter-getter-frontend/</code></span>
+    <span class="pill"><b>weathervio</b> v1.4.30 · <code>web/</code></span>
+    <span class="pill"><b>wettergetter.de</b> v2.2.161 · <code>wetter-getter-frontend/</code></span>
     <span class="pill">Backend <b>Spring-Boot</b> · <code>api/</code></span>
   </div>
   <div class="note info" style="margin:14px 0 0">
@@ -155,10 +155,10 @@
   <tbody>
     <tr><td>1</td><td><code>GET /forecast</code></td><td>15-Tage-Prognose (OM + MET-Norway)</td><td class="c yes">✅ Browser</td><td class="c yes">✅ Server</td><td class="c"><span class="badge b-both">GEMEINSAM</span></td></tr>
     <tr><td>2</td><td><code>GET /air-quality</code></td><td>Luftqualität (US-AQI, Pollen)</td><td class="c yes">✅ Browser</td><td class="c yes">✅ Server</td><td class="c"><span class="badge b-both">GEMEINSAM</span></td></tr>
-    <tr><td>3</td><td><code>GET /alerts</code></td><td>Abgeleitete Unwetterwarnungen</td><td class="c none">—</td><td class="c yes">✅ Server</td><td class="c"><span class="badge b-wg">WGF</span></td></tr>
+    <tr><td>3</td><td><code>GET /alerts</code></td><td>Abgeleitete Unwetterwarnungen</td><td class="c yes">✅ Server <span style="color:var(--ok)">(additiv, Iter.2)</span></td><td class="c yes">✅ Server</td><td class="c"><span class="badge b-both">GEMEINSAM</span></td></tr>
     <tr><td>4</td><td><code>GET /geocode</code></td><td>Ortssuche / Geocoding</td><td class="c none">—</td><td class="c none">—</td><td class="c"><span class="badge b-none">KEINER</span></td></tr>
     <tr><td>5</td><td><code>GET /radar</code></td><td>Radar/Nowcast-Frames</td><td class="c none">—</td><td class="c none">—</td><td class="c"><span class="badge b-none">KEINER</span></td></tr>
-    <tr><td>6</td><td><code>GET /explore</code></td><td>Reiseziel-Ranking nach Live-Wetter</td><td class="c none">—</td><td class="c none">—</td><td class="c"><span class="badge b-none">KEINER</span></td></tr>
+    <tr><td>6</td><td><code>GET /explore</code></td><td>Reiseziel-Ranking nach Live-Wetter</td><td class="c yes">✅ neue View <span style="color:var(--ok)">(Iter.2)</span></td><td class="c yes">✅ neue View <span style="color:var(--ok)">(Iter.2)</span></td><td class="c"><span class="badge b-both">GEMEINSAM</span></td></tr>
     <tr><td>7–10</td><td><code>POST /llm/{anthropic,gemini,groq,openrouter}</code></td><td>Copilot-LLM-Proxy (Key serverseitig)</td><td class="c none">— (eigene Provider)</td><td class="c none">— (kein Copilot)</td><td class="c"><span class="badge b-none">KEINER</span></td></tr>
     <tr><td>11–16</td><td><code>GET /om/{forecast,air-quality,marine,archive,ensemble,geocoding}</code></td><td>Open-Meteo-Passthrough</td><td class="c warno">⚠️ optional</td><td class="c none">—</td><td class="c"><span class="badge b-wv">wv opt.</span></td></tr>
     <tr><td>17–22</td><td><code>GET /ext/{met-no,radar,revgeo,atlas,meteoalarm/{slug}}</code> + <code>/tiles</code></td><td>Provider-Passthrough / Tile-Stream</td><td class="c warno">⚠️ optional</td><td class="c none">—</td><td class="c"><span class="badge b-wv">wv opt.</span></td></tr>

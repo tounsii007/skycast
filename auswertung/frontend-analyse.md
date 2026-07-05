@@ -1,7 +1,7 @@
 # Frontend-Analyse — weathervio vs. wettergetter.de
 
 > Tiefenanalyse der beiden Frontend-Apps im Monorepo `skycast-suite`, ihrer Backend-Nutzung und ihres Caching-Verhaltens.
-> Stand: 2026-07-05 · **aktualisiert nach dem Dependency-/Test-/SEO-Durchlauf**. Quellen: `web/` (weathervio **v1.4.27**), `wetter-getter-frontend/` (wettergetter.de **v2.2.160**), `api/` (Spring-Boot-Backend).
+> Stand: 2026-07-05 · **aktualisiert nach Iteration 1 (Deps/Test/SEO) + Iteration 2 (Endpunkte)**. Quellen: `web/` (weathervio **v1.4.30**), `wetter-getter-frontend/` (wettergetter.de **v2.2.161**), `api/` (Spring-Boot-Backend).
 
 Beide Apps liegen im selben Monorepo, teilen sich **dasselbe Spring-Backend + dieselbe Postgres-Ortsdatenbank**, sind aber **zwei eigenständige Produkte für zwei Domains** — keine zwei Skins derselben App.
 
@@ -12,6 +12,8 @@ Beide Apps liegen im selben Monorepo, teilen sich **dasselbe Spring-Backend + di
 > 4. **wettergetter `package.json`-Version** war stale (`1.0.0`) → auf `version.ts` (jetzt `2.2.160`) synchronisiert.
 >
 > Verifikation: je App `tsc --noEmit` 0 Errors, ESLint 0 Errors, Dev-Server rendert die Ansichten fehlerfrei; wettergetter-Tests grün; Screenshots/computed styles bestätigt. **Nicht verifizierbar:** der neue weathervio-Postgres-Pfad (lokale DB startet nicht — Docker Desktop down); die DB-down-Fallback-Äquivalenz ist aber bewiesen.
+>
+> **🧭 Iteration 2 (Backend-Endpunkte):** `/alerts` und `/explore` werden jetzt von **beiden** Apps genutzt. **`/explore`** = neue moderne Reiseziel-Ranking-Ansicht in beiden Apps (backend → Open-Meteo-Fallback mit identischem Scoring, +Unit-Tests). **`/alerts`** in weathervio additiv zu den offiziellen Warnungen (env-gated). Details in der Endpunkt-Matrix unten.
 
 ---
 
@@ -57,10 +59,10 @@ Zwei parallele Datenpfade: **typisierte Endpunkte (#1–6)** parsen in DTOs + nu
 |---|---|---|:--:|:--:|:--:|
 | 1 | `GET /api/v1/forecast` | 15-Tage-Prognose (OM + MET-Norway-Konsens) | ✅ Browser, primär | ✅ Server, primär | ✅ **JA** |
 | 2 | `GET /api/v1/air-quality` | Luftqualität (US-AQI, Pollen) | ✅ Browser | ✅ Server | ✅ **JA** |
-| 3 | `GET /api/v1/alerts` | Abgeleitete Unwetterwarnungen | ❌ (eigenes `/api/warnings`) | ✅ Server | nur **WGF** |
+| 3 | `GET /api/v1/alerts` | Abgeleitete Unwetterwarnungen | ✅ **Server** (additiv zu offiziellem `/api/warnings`, env-gated) | ✅ Server | ✅ **JA** *(Iter. 2)* |
 | 4 | `GET /api/v1/geocode` | Ortssuche / Geocoding | ❌ (`/api/geocode` → OM) | ❌ (`/api/search` → Postgres) | **keiner** |
 | 5 | `GET /api/v1/radar` | Radar/Nowcast-Frames | ❌ (`/api/radar` → RainViewer) | ❌ (RainViewer clientseitig) | **keiner** |
-| 6 | `GET /api/v1/explore` | Reiseziel-Ranking nach Live-Wetter | ❌ (`/api/travel/nearby`) | ❌ | **keiner** |
+| 6 | `GET /api/v1/explore` | Reiseziel-Ranking nach Live-Wetter | ✅ **Server** (neue „Beste-Wetter-Reiseziele"-Band auf `/travel`) | ✅ **Server** (neue Ansicht auf `/reise`) | ✅ **JA** *(Iter. 2)* |
 | 7 | `POST /api/v1/llm/anthropic` | Copilot-LLM-Proxy (Anthropic) | ❌ (eigene Provider) | ❌ (kein Copilot) | **keiner** |
 | 8 | `POST /api/v1/llm/gemini` | Copilot-LLM-Proxy (Gemini) | ❌ | ❌ | **keiner** |
 | 9 | `POST /api/v1/llm/groq` | Copilot-LLM-Proxy (Groq) | ❌ | ❌ | **keiner** |
@@ -80,9 +82,12 @@ Zwei parallele Datenpfade: **typisierte Endpunkte (#1–6)** parsen in DTOs + nu
 
 ### Interpretation
 
-- **Tatsächlich gemeinsam genutzt:** nur **`/forecast`** und **`/air-quality`** (beide als Primärquelle). weathervio ruft sie **im Browser** (deshalb `NEXT_PUBLIC_*` + CORS-Freigabe), wettergetter **serverseitig** (CORS irrelevant, Server-zu-Server).
-- **Nur wettergetter:** `/alerts`.
-- **Von keinem Frontend genutzt:** `/geocode`, `/radar`, `/explore`, alle **LLM-Endpunkte** (per CORS nicht browser-erreichbar, da nur GET/OPTIONS → für Same-Origin/Server-Caller gedacht).
+- **Tatsächlich gemeinsam genutzt:** **`/forecast`**, **`/air-quality`**, **`/alerts`** und **`/explore`** *(die letzten beiden seit Iteration 2)*. weathervio ruft forecast/air im **Browser** (`NEXT_PUBLIC_*` + CORS), alerts/explore **serverseitig** (eigene `/api/*`-Routen); wettergetter alles **serverseitig**.
+- **Iteration 2 — `/alerts` & `/explore` in BEIDE Apps ergänzt:**
+  - **`/explore`** (Reiseziel-Ranking nach Live-Wetter): **neue moderne Ansicht in beiden Apps** (Kategorie-Tabs Städte/Strände/Ski, Ranking-Cards mit Score-Pill). Backend `/explore` → identisches lokales Open-Meteo-Ranking (getreuer TS-Zwilling der `ExploreService`) → Mock. weathervio auf `/travel`, wettergetter auf `/reise`.
+  - **`/alerts`**: weathervio bindet es **additiv** ein (offizielle NWS/DWD/MeteoAlarm-Warnungen bleiben Primärquelle, Backend-Advisories ergänzen, dedupliziert; env-gated auf `WEATHERVIO_BACKEND_ORIGIN`); wettergetter nutzt es bereits als Primärquelle.
+- **Weiterhin von keinem Frontend genutzt** (bewusst außen vor gelassen): `/geocode`, `/radar` (beide Apps haben funktionierende Eigenlösungen), die **LLM-Endpunkte** (#7–10, per CORS nicht browser-erreichbar), die **Roh-Passthroughs** (#11–22, nur weathervio-Toggle).
+- **Hinweis:** Der Backend-Pfad von `/alerts`/`/explore` ist lokal **nicht laufzeit-verifiziert** (Backend/DB startet nicht); verifiziert sind die **Open-Meteo-Fallbacks** (identisches Ergebnis) und die No-op-Äquivalenz bei fehlendem Backend.
 - **Passthrough (#11–22):** optionaler Server-Toggle von weathervio (`WEATHERVIO_BACKEND_ORIGIN`, default **aus**). wettergetter nutzt sie nie.
 
 > ⚠️ **Diskrepanz:** wettergetter ruft `GET {BACKEND_URL}/hourly-detail` (`lib/api.ts:186`) — **diesen Endpunkt gibt es im Backend nicht**. Der Call scheitert immer und fällt still auf Open-Meteo zurück (toter Code oder noch nicht implementiert).
