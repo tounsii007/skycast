@@ -9,7 +9,19 @@ import { Card, CardTitle } from "@/components/ui/Card";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { Temp } from "@/components/ui/Temp";
 import { LiveMinutecast } from "@/components/hourly/LiveMinutecast";
+import { ExportButton } from "@/components/hourly/ExportButton";
+import type { CsvCell } from "@/lib/csv";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+
+// Localized label for the CSV export button (also its tooltip). Follows the app's
+// Record<locale,…> pattern; falls back to English for any unlisted locale.
+const EXPORT_LABEL: Record<string, string> = {
+  de: "Als CSV exportieren", en: "Export as CSV", "en-us": "Export as CSV",
+  fr: "Exporter en CSV", es: "Exportar a CSV", it: "Esporta in CSV",
+  nl: "Exporteren als CSV", pt: "Exportar para CSV", tr: "CSV olarak dışa aktar",
+  ru: "Экспорт в CSV", el: "Εξαγωγή σε CSV", sv: "Exportera som CSV",
+  nb: "Eksporter som CSV", fi: "Vie CSV-muodossa", pl: "Eksportuj do CSV",
+};
 
 // Professional "Stündlich & Minutengenau" view: a 15-min precipitation nowcast, trend charts
 // (temperature + precipitation), and a full hourly table that surfaces EVERY field Open-Meteo
@@ -98,10 +110,25 @@ const COL = {
   vis: "hidden lg:table-cell",
 } as const;
 
-export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyResponse; dict: Dict; locale: Locale }) {
+export function HourlyMinuteView({ data, dict, locale, place }: { data: HourlyMinutelyResponse; dict: Dict; locale: Locale; place: string }) {
   const t = hourlyStrings(locale);
   const hours = data.hours;
   const minutes = data.minutes;
+
+  // Full data export (every field, every hour) — headers carry units so the CSV is self-describing.
+  const csvHeader: CsvCell[] = [
+    t.colTime, `${t.colTemp} (°C)`, `${dict.common.feelsLike} (°C)`, `${dict.metrics.precipChance} (%)`,
+    `${dict.metrics.precip} (mm)`, `${dict.metrics.wind} (km/h)`, `${dict.metrics.gusts} (km/h)`,
+    `${dict.metrics.pressure} (hPa)`, `${dict.metrics.humidity} (%)`, `${dict.metrics.dewPoint} (°C)`,
+    `${dict.metrics.cloudCover} (%)`, `${dict.metrics.visibility} (km)`, "UV",
+  ];
+  const csvRows: CsvCell[][] = hours.map((h) => [
+    hhmm(h.time), Math.round(h.temperature), Math.round(h.apparentTemperature), h.precipitationProbability,
+    h.precipitation.toFixed(1), `${Math.round(h.windSpeed)} ${windDirLabel(h.windDirection, locale)}`,
+    Math.round(h.windGusts), Math.round(h.pressure), h.humidity, Math.round(h.dewPoint),
+    h.cloudCover, (h.visibility / 1000).toFixed(1), Math.round(h.uvIndex),
+  ]);
+  const exportLabel = EXPORT_LABEL[locale] ?? EXPORT_LABEL.en;
 
   return (
     <div className="flex flex-col gap-4">
@@ -137,7 +164,9 @@ export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyR
 
       {/* ── Full hourly table (every field) ── */}
       <Card className="card-pad" hover={false}>
-        <CardTitle className="mb-3">{t.details} <span className="font-normal text-ink-muted">· {t.hours}</span></CardTitle>
+        <CardTitle className="mb-3" right={
+          <ExportButton header={csvHeader} rows={csvRows} filenameBase={`stundenwetter-${place}`} label={exportLabel} />
+        }>{t.details} <span className="font-normal text-ink-muted">· {t.hours}</span></CardTitle>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm lg:min-w-[760px]">
             <thead>

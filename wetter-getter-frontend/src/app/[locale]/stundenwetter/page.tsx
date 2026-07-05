@@ -26,7 +26,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     <div className="mx-auto max-w-6xl">
       <SetActiveLocation name={city.name} lat={city.lat} lon={city.lon} cc={city.countryCode} />
       <PageHeader title={`${s.title} · ${city.name}`} subtitle={s.sub} />
-      <HourlyMinuteView data={data} dict={dict} locale={locale} />
+      <HourlyMinuteView data={data} dict={dict} locale={locale} place={city.name} />
       {/* Ad — final banner before the footer (desktop/tablet). */}
       <AdBanner className="mt-4 hidden md:block" context={{ pageType: "trends", position: "before-footer" }} />
     </div>
