@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Droplets, Wind as WindIcon, Gauge, Eye, Thermometer } from "lucide-react";
 import type { HourlyMinutelyResponse, DetailedHour } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
@@ -143,13 +144,24 @@ export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyR
             </thead>
             <tbody className="tabular-nums">
               {hours.map((h, i) => {
+                const isNow = i === 0;
                 const newDay = isNewDay(h.time, hours[i - 1]?.time);
                 const uv = uvBand(h.uvIndex, locale);
+                const dayLabel = isNow
+                  ? dict.common.today
+                  : new Date(h.time).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
                 return (
-                  <tr key={h.time} className={`border-b border-white/[0.04] ${newDay ? "border-t-2 border-t-white/[0.10]" : ""}`}>
-                    <td className="py-1.5 pr-3 text-ink" suppressHydrationWarning>
-                      {i === 0 ? dict.common.now : hhmm(h.time)}
-                      {newDay && <span className="ml-1 text-[10px] text-cyan">{new Date(h.time).toLocaleDateString(locale, { weekday: "short" })}</span>}
+                  <Fragment key={h.time}>
+                    {(isNow || newDay) && (
+                      <tr>
+                        <td colSpan={13} className="pb-1 pt-3.5 text-[11px] font-semibold uppercase tracking-wide text-cyan">
+                          {dayLabel}
+                        </td>
+                      </tr>
+                    )}
+                  <tr className={`border-b border-white/[0.04] ${isNow ? "bg-cyan/[0.06] shadow-[inset_2px_0_0_#22d3ee]" : ""}`}>
+                    <td className="py-1.5 pr-3 font-medium text-ink" suppressHydrationWarning>
+                      {isNow ? dict.common.now : hhmm(h.time)}
                     </td>
                     <td className="py-1.5 pr-3">
                       <span className="inline-flex items-center gap-1.5">
@@ -169,6 +181,7 @@ export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyR
                     <td className="py-1.5 pr-3 text-ink-muted">{h.visibility >= 1000 ? `${Math.round(h.visibility / 1000)} km` : `${Math.round(h.visibility)} m`}</td>
                     <td className="py-1.5"><span className="font-medium" style={{ color: uv.color }}>{Math.round(h.uvIndex)}</span></td>
                   </tr>
+                  </Fragment>
                 );
               })}
             </tbody>
