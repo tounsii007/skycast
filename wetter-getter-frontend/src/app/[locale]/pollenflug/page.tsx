@@ -8,6 +8,7 @@ import { codeToLabel } from "@/lib/weather";
 import { isLocale } from "@/i18n/config";
 import Link from "next/link";
 import { Card, CardTitle } from "@/components/ui/Card";
+import { SectionCrumbs } from "@/components/ui/SectionCrumbs";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { Ring } from "@/components/ui/Ring";
 import { ShareButton } from "@/components/ui/ShareButton";
@@ -124,6 +125,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   return (
     <div className="mx-auto max-w-7xl overflow-x-clip">
+      <SectionCrumbs locale={locale} overview={dict.nav.overview} items={[{ name: dict.nav.pollen, path: `/${locale}/pollenflug` }]} />
       {/* Hero — decorative pollen glow banner */}
       <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/6 hero-panel p-6 shadow-glass sm:p-7">
         <div aria-hidden className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-sun/15 blur-3xl" />

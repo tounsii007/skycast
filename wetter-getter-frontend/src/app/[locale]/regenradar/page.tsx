@@ -5,6 +5,7 @@ import { resolvePage } from "@/lib/page-utils";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionCrumbs } from "@/components/ui/SectionCrumbs";
 import { LeafletMap } from "@/components/map/LeafletMap";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -19,6 +20,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const { dict, locale, city } = await resolvePage(params, searchParams);
   return (
     <div className="mx-auto max-w-6xl">
+      <SectionCrumbs locale={locale} overview={dict.nav.overview} items={[{ name: dict.nav.radar, path: `/${locale}/regenradar` }]} />
       <PageHeader
         title={`${dict.nav.radar} · ${city.name}`}
         subtitle={dict.pages.radarSub}

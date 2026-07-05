@@ -3,6 +3,7 @@ import { resolvePage } from "@/lib/page-utils";
 import { getHourlyMinutely } from "@/lib/api";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionCrumbs } from "@/components/ui/SectionCrumbs";
 import { HourlyMinuteView } from "@/components/hourly/HourlyMinuteView";
 import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
 import { sectionMetadata } from "@/lib/seo";
@@ -25,6 +26,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   return (
     <div className="mx-auto max-w-6xl">
       <SetActiveLocation name={city.name} lat={city.lat} lon={city.lon} cc={city.countryCode} />
+      <SectionCrumbs locale={locale} overview={dict.nav.overview} items={[{ name: s.title, path: `/${locale}/stundenwetter` }]} />
       <PageHeader title={`${s.title} · ${city.name}`} subtitle={s.sub} />
       <HourlyMinuteView data={data} dict={dict} locale={locale} place={city.name} />
       {/* Ad — final banner before the footer (desktop/tablet). */}

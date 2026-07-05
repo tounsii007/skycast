@@ -7,6 +7,7 @@ import { EnsembleBand } from "@/components/ui/EnsembleBand";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionCrumbs } from "@/components/ui/SectionCrumbs";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { DailyList } from "@/components/weather/DailyList";
 import { HourlyStrip } from "@/components/weather/HourlyStrip";
@@ -36,6 +37,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   return (
     <div className="mx-auto max-w-5xl">
+      <SectionCrumbs locale={locale} overview={dict.nav.overview} items={[{ name: dict.nav.forecast14, path: `/${locale}/14-tage-wetter` }]} />
       <PageHeader title={`${dict.nav.forecast14} · ${city.name}`} subtitle={dict.pages.forecast14Sub} />
       <div className="grid grid-cols-1 gap-4">
         <Card className="card-pad" hover={false}>

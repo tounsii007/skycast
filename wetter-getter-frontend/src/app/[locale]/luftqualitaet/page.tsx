@@ -4,6 +4,7 @@ import { resolvePage } from "@/lib/page-utils";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { AirDashboard } from "@/components/air/AirDashboard";
+import { SectionCrumbs } from "@/components/ui/SectionCrumbs";
 
 export const revalidate = 1800;
 
@@ -16,5 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { locale, dict, city } = await resolvePage(params, searchParams);
-  return <AirDashboard locale={locale} dict={dict} city={city} />;
+  return (
+    <AirDashboard
+      locale={locale}
+      dict={dict}
+      city={city}
+      crumbs={<SectionCrumbs locale={locale} overview={dict.nav.overview} items={[{ name: dict.nav.air, path: `/${locale}/luftqualitaet` }]} />}
+    />
+  );
 }

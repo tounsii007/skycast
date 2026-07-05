@@ -4,6 +4,7 @@ import { resolvePage } from "@/lib/page-utils";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionCrumbs } from "@/components/ui/SectionCrumbs";
 import { LeafletMap } from "@/components/map/LeafletMap";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -18,6 +19,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const { dict, locale, city } = await resolvePage(params, searchParams);
   return (
     <div className="mx-auto max-w-6xl">
+      <SectionCrumbs locale={locale} overview={dict.nav.overview} items={[{ name: dict.nav.maps, path: `/${locale}/wetterkarten` }]} />
       <PageHeader title={`${dict.nav.maps} · ${city.name}`} subtitle={dict.pages.mapsSub} />
       <div className="overflow-hidden rounded-2xl border border-white/10 shadow-glass">
         <LeafletMap lat={city.lat} lon={city.lon} name={city.name} zoom={6} radar cities interactive controls className="h-[62vh] min-h-[420px] w-full" locale={locale} />

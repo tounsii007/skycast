@@ -6,6 +6,7 @@ import { getForecast, getAlerts } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionCrumbs } from "@/components/ui/SectionCrumbs";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -34,6 +35,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   return (
     <div className="mx-auto max-w-4xl">
+      <SectionCrumbs locale={locale} overview={dict.nav.overview} items={[{ name: dict.nav.severe, path: `/${locale}/unwetterwarnungen` }]} />
       <PageHeader title={`${dict.nav.severe} · ${city.name}`} subtitle={dict.pages.severeSub} />
       {alerts.length === 0 ? (
         <Card className="card-pad flex items-center gap-3" hover={false}>

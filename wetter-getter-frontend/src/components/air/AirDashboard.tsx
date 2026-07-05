@@ -21,7 +21,7 @@ import { Card, CardTitle } from "@/components/ui/Card";
 import { aqiBand } from "@/lib/weather";
 import { AdBanner, AdSidebar, AdMobileBanner } from "@/components/ads";
 
-export async function AirDashboard({ locale, dict, city }: { locale: Locale; dict: Dict; city: CityRef }) {
+export async function AirDashboard({ locale, dict, city, crumbs }: { locale: Locale; dict: Dict; city: CityRef; crumbs?: React.ReactNode }) {
   const [air, forecast] = await Promise.all([getAir(city.lat, city.lon), getForecast(city.lat, city.lon)]);
   const band = aqiBand(air.aqi, locale);
   const updated = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }) + (locale === "de" ? " Uhr" : "");
@@ -87,6 +87,7 @@ export async function AirDashboard({ locale, dict, city }: { locale: Locale; dic
 
   return (
     <div className="mx-auto max-w-7xl overflow-x-clip">
+      {crumbs}
       <AirHero city={city} dict={dict} locale={locale} aqiColor={band.color} updated={updated} />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="grid min-w-0 grid-cols-1 content-start gap-4 lg:grid-cols-2">

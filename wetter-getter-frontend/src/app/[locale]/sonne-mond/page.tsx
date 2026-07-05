@@ -6,6 +6,7 @@ import { getForecast } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionCrumbs } from "@/components/ui/SectionCrumbs";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { SunArc } from "@/components/ui/SunArc";
 import { MoonVisual } from "@/components/ui/MoonVisual";
@@ -48,6 +49,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   return (
     <div className="mx-auto max-w-4xl">
+      <SectionCrumbs locale={locale} overview={dict.nav.overview} items={[{ name: dict.nav.sunmoon, path: `/${locale}/sonne-mond` }]} />
       <PageHeader title={`${dict.nav.sunmoon} · ${city.name}`} subtitle={dict.pages.sunmoonSub} right={tz ? <LocalClock timeZone={tz} locale={locale} /> : null} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="card-pad" hover={false}>

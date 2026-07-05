@@ -6,6 +6,7 @@ import { getForecast } from "@/lib/api";
 import { getDict } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionCrumbs } from "@/components/ui/SectionCrumbs";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Ring } from "@/components/ui/Ring";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
@@ -70,6 +71,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   return (
     <div className="mx-auto max-w-5xl">
+      <SectionCrumbs locale={locale} overview={dict.nav.overview} items={[{ name: dict.nav.travel, path: `/${locale}/reise` }]} />
       <PageHeader title={`${dict.nav.travel} · ${city.name}`} subtitle={dict.pages.travelSub} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {acts.map((a) => {
