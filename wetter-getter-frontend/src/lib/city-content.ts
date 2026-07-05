@@ -19,7 +19,13 @@ function dayName(date: string, locale: Locale): string {
   );
 }
 
-export function forecastNarrative(name: string, f: ForecastResponse, locale: Locale): Narrative {
+// Locales that have a hand-written NATIVE narrative. For every other locale we return
+// null so the page renders NO prose in the wrong language (the localized data tables,
+// FAQ and metadata still cover the page) — correct-language-thin beats full-but-foreign.
+const NATIVE_PROSE: ReadonlySet<Locale> = new Set(["de", "en", "fr"] as Locale[]);
+
+export function forecastNarrative(name: string, f: ForecastResponse, locale: Locale): Narrative | null {
+  if (!NATIVE_PROSE.has(locale)) return null;
   const today = f.daily[0];
   const cond = codeToLabel(today.weatherCode, locale, true).toLowerCase();
   const max = Math.round(today.tempMax);
@@ -164,28 +170,54 @@ export function monthName(month: number, locale: Locale): string {
   );
 }
 
-export function climateTexts(name: string, months: MonthClimate[], locale: Locale) {
+export interface ClimateLabels { heading: string; colMonth: string; colMax: string; colMin: string; colRain: string }
+export interface ClimateProse { current: string; yearly: string }
+
+// Short table labels for ALL 15 locales — the monthly-normals table is localized data and
+// stays on every locale (only the free-text prose below is native-only). The heading uses a
+// colon form for languages where a prepositional "in <City>" would need noun declension.
+const CLIMATE_LABELS: Record<Locale, Omit<ClimateLabels, "heading"> & { head: (n: string) => string }> = {
+  de: { head: (n) => `Klima in ${n}`, colMonth: "Monat", colMax: "Ø max", colMin: "Ø min", colRain: "Regentage" },
+  en: { head: (n) => `Climate in ${n}`, colMonth: "Month", colMax: "Ø max", colMin: "Ø min", colRain: "Rain days" },
+  "en-us": { head: (n) => `Climate in ${n}`, colMonth: "Month", colMax: "Ø max", colMin: "Ø min", colRain: "Rain days" },
+  fr: { head: (n) => `Climat à ${n}`, colMonth: "Mois", colMax: "Ø max", colMin: "Ø min", colRain: "Jours de pluie" },
+  es: { head: (n) => `Clima en ${n}`, colMonth: "Mes", colMax: "Ø máx", colMin: "Ø mín", colRain: "Días de lluvia" },
+  it: { head: (n) => `Clima a ${n}`, colMonth: "Mese", colMax: "Ø max", colMin: "Ø min", colRain: "Giorni di pioggia" },
+  nl: { head: (n) => `Klimaat in ${n}`, colMonth: "Maand", colMax: "Ø max", colMin: "Ø min", colRain: "Regendagen" },
+  pt: { head: (n) => `Clima em ${n}`, colMonth: "Mês", colMax: "Ø máx", colMin: "Ø mín", colRain: "Dias de chuva" },
+  sv: { head: (n) => `Klimat i ${n}`, colMonth: "Månad", colMax: "Ø max", colMin: "Ø min", colRain: "Regndagar" },
+  nb: { head: (n) => `Klima i ${n}`, colMonth: "Måned", colMax: "Ø maks", colMin: "Ø min", colRain: "Regndager" },
+  pl: { head: (n) => `Klimat: ${n}`, colMonth: "Miesiąc", colMax: "Ø maks.", colMin: "Ø min.", colRain: "Dni z deszczem" },
+  ru: { head: (n) => `Климат: ${n}`, colMonth: "Месяц", colMax: "Ø макс", colMin: "Ø мин", colRain: "Дней с дождём" },
+  el: { head: (n) => `Κλίμα: ${n}`, colMonth: "Μήνας", colMax: "Ø μέγ", colMin: "Ø ελάχ", colRain: "Ημέρες βροχής" },
+  fi: { head: (n) => `Ilmasto: ${n}`, colMonth: "Kuukausi", colMax: "Ø ylin", colMin: "Ø alin", colRain: "Sadepäivät" },
+  tr: { head: (n) => `İklim: ${n}`, colMonth: "Ay", colMax: "Ø en yük.", colMin: "Ø en düş.", colRain: "Yağmurlu gün" },
+};
+
+/** Localized labels + heading for the monthly-normals table — available in every locale. */
+export function climateTableLabels(name: string, locale: Locale): ClimateLabels {
+  const l = CLIMATE_LABELS[locale] ?? CLIMATE_LABELS.en;
+  return { heading: l.head(name), colMonth: l.colMonth, colMax: l.colMax, colMin: l.colMin, colRain: l.colRain };
+}
+
+/** Free-text climate prose — native-language only (null elsewhere, so no foreign prose). */
+export function climateProse(name: string, months: MonthClimate[], locale: Locale): ClimateProse | null {
+  if (!NATIVE_PROSE.has(locale)) return null;
   const nowMonth = new Date().getUTCMonth();
   const m = months[nowMonth];
   const mn = monthName(nowMonth, locale);
   const warm = months.reduce((a, b) => (b.tMax > a.tMax ? b : a));
   const cold = months.reduce((a, b) => (b.tMax < a.tMax ? b : a));
   if (locale === "en") return {
-    heading: `Climate in ${name}`,
     current: `In ${mn}, ${name} typically sees daytime temperatures around ${Math.round(m.tMax)}°C and nights near ${Math.round(m.tMin)}°C, with rain on about ${m.rainDays} days (measured over the last 12 months).`,
     yearly: `The warmest month of the year is ${monthName(warm.month, locale)} (Ø ${Math.round(warm.tMax)}°C), the coolest is ${monthName(cold.month, locale)} (Ø ${Math.round(cold.tMax)}°C).`,
-    colMonth: "Month", colMax: "Ø max", colMin: "Ø min", colRain: "Rain days",
   };
   if (locale === "fr") return {
-    heading: `Climat à ${name}`,
     current: `En ${mn}, ${name} connaît généralement des températures diurnes autour de ${Math.round(m.tMax)}°C et des nuits proches de ${Math.round(m.tMin)}°C, avec de la pluie environ ${m.rainDays} jours (mesuré sur les 12 derniers mois).`,
     yearly: `Le mois le plus chaud de l'année est ${monthName(warm.month, locale)} (Ø ${Math.round(warm.tMax)}°C), le plus frais est ${monthName(cold.month, locale)} (Ø ${Math.round(cold.tMax)}°C).`,
-    colMonth: "Mois", colMax: "Ø max", colMin: "Ø min", colRain: "Jours de pluie",
   };
   return {
-    heading: `Klima in ${name}`,
     current: `Im ${mn} liegen die Tagestemperaturen in ${name} typischerweise um ${Math.round(m.tMax)}°C, nachts um ${Math.round(m.tMin)}°C — an etwa ${m.rainDays} Tagen fällt Regen (gemessen über die letzten 12 Monate).`,
     yearly: `Der wärmste Monat des Jahres ist der ${monthName(warm.month, locale)} (Ø ${Math.round(warm.tMax)}°C), am kühlsten bleibt der ${monthName(cold.month, locale)} (Ø ${Math.round(cold.tMax)}°C).`,
-    colMonth: "Monat", colMax: "Ø max", colMin: "Ø min", colRain: "Regentage",
   };
 }

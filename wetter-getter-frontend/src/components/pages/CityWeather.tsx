@@ -6,7 +6,7 @@ import { getDict } from "@/i18n/dictionaries";
 import { getForecast, getAir, getAlerts } from "@/lib/api";
 import { codeToLabel } from "@/lib/weather";
 import { nearbyLinkedPlaces, cityDistricts } from "@/lib/db";
-import { forecastNarrative, getClimate, climateTexts, monthName } from "@/lib/city-content";
+import { forecastNarrative, getClimate, climateTableLabels, climateProse, monthName } from "@/lib/city-content";
 import { SITE, cityPath, countryPath, countryDisplayName, breadcrumbLd, placeLd, webPageLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroCard } from "@/components/weather/HeroCard";
@@ -115,7 +115,8 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
   const day = forecast.daily[0];
   const faq = cityFaq(city, locale, day.tempMax, day.tempMin, cond);
   const narrative = forecastNarrative(city.name, forecast, locale);
-  const climateT = climate ? climateTexts(city.name, climate, locale) : null;
+  const climateLabels = climate ? climateTableLabels(city.name, locale) : null;
+  const climateP = climate ? climateProse(city.name, climate, locale) : null;
   const countryLabel = countryDisplayName(city.countryCode, locale) ?? city.country;
   const canonicalUrl = `${SITE}${cityPath(locale, city.countrySlug, city.slug)}`;
   // ISR render time = last-regenerated timestamp; a freshness signal for search + AI.
@@ -157,13 +158,16 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
           <AdBanner className="hidden md:block" context={{ pageType: "city-weather", position: "after-15day" }} />
           <AdMobileBanner context={{ pageType: "city-weather", position: "after-15day" }} />
 
-          {/* Data-driven forecast narrative (unique, indexable text per place). */}
-          <Card className="card-pad" hover={false}>
-            <h2 className="mb-2 text-base font-semibold text-ink">{narrative.heading}</h2>
-            {narrative.paragraphs.map((p) => (
-              <p key={p.slice(0, 24)} className="mt-2 text-sm leading-relaxed text-ink-muted">{p}</p>
-            ))}
-          </Card>
+          {/* Data-driven forecast narrative (unique, indexable text per place). Rendered
+              only where a native-language version exists — never foreign-language prose. */}
+          {narrative && (
+            <Card className="card-pad" hover={false}>
+              <h2 className="mb-2 text-base font-semibold text-ink">{narrative.heading}</h2>
+              {narrative.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)} className="mt-2 text-sm leading-relaxed text-ink-muted">{p}</p>
+              ))}
+            </Card>
+          )}
 
           {/* Forecast-accuracy feedback — a light user engagement signal per place. */}
           <ForecastFeedback slug={city.slug} cc={city.countryCode} city={city.name} dict={dict} />
@@ -174,20 +178,25 @@ export async function CityWeather({ city, locale }: { city: CityRef; locale: Loc
             <UvCard forecast={forecast} dict={dict} locale={locale} />
           </div>
 
-          {/* Climate: monthly normals from the last 12 measured months. */}
-          {climate && climateT && (
+          {/* Climate: monthly normals from the last 12 measured months. The table (localized
+              data) shows on every locale; the free-text prose only where it is native. */}
+          {climate && climateLabels && (
             <Card className="card-pad" hover={false}>
-              <h2 className="mb-2 text-base font-semibold text-ink">{climateT.heading}</h2>
-              <p className="text-sm leading-relaxed text-ink-muted">{climateT.current}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{climateT.yearly}</p>
+              <h2 className="mb-2 text-base font-semibold text-ink">{climateLabels.heading}</h2>
+              {climateP && (
+                <>
+                  <p className="text-sm leading-relaxed text-ink-muted">{climateP.current}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{climateP.yearly}</p>
+                </>
+              )}
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[420px] text-left text-sm">
                   <thead>
                     <tr className="border-b border-white/8 text-xs uppercase tracking-wide text-ink-muted">
-                      <th className="py-1.5 pr-2 font-medium">{climateT.colMonth}</th>
-                      <th className="py-1.5 pr-2 font-medium">{climateT.colMax}</th>
-                      <th className="py-1.5 pr-2 font-medium">{climateT.colMin}</th>
-                      <th className="py-1.5 font-medium">{climateT.colRain}</th>
+                      <th className="py-1.5 pr-2 font-medium">{climateLabels.colMonth}</th>
+                      <th className="py-1.5 pr-2 font-medium">{climateLabels.colMax}</th>
+                      <th className="py-1.5 pr-2 font-medium">{climateLabels.colMin}</th>
+                      <th className="py-1.5 font-medium">{climateLabels.colRain}</th>
                     </tr>
                   </thead>
                   <tbody>

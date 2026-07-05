@@ -32,11 +32,11 @@ type P = Promise<{ locale: string; country: string; city: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
 function texts(name: string, locale: Locale) {
-  if (locale === "en") return {
-    h1: `16-day weather trend for ${name}`,
-    title: `Weather ${name} – 16-day trend & forecast | WetterGetter.de`,
-    description: `16-day weather trend for ${name}: temperatures, rain risk, model comparison (ICON/GFS/ECMWF) and ensemble uncertainty. Updated several times a day.`,
-    back: `Current weather in ${name}`,
+  if (locale === "de") return {
+    h1: `16-Tage-Wettertrend für ${name}`,
+    title: `Wetter ${name} – 16-Tage-Trend & Wettervorhersage | WetterGetter.de`,
+    description: `16-Tage-Wettertrend für ${name}: Temperaturen, Regenrisiko, Modellvergleich (ICON/GFS/ECMWF) und Ensemble-Unsicherheit. Mehrmals täglich aktualisiert.`,
+    back: `Aktuelles Wetter in ${name}`,
   };
   if (locale === "fr") return {
     h1: `Tendance météo 16 jours pour ${name}`,
@@ -44,11 +44,13 @@ function texts(name: string, locale: Locale) {
     description: `Tendance météo 16 jours pour ${name} : températures, risque de pluie, comparaison des modèles (ICON/GFS/ECMWF) et incertitude d'ensemble. Mise à jour plusieurs fois par jour.`,
     back: `Météo actuelle à ${name}`,
   };
+  // English is the x-default surface — every non-de/-fr locale falls back to it rather
+  // than to German, so a localized page never carries the wrong European language.
   return {
-    h1: `16-Tage-Wettertrend für ${name}`,
-    title: `Wetter ${name} – 16-Tage-Trend & Wettervorhersage | WetterGetter.de`,
-    description: `16-Tage-Wettertrend für ${name}: Temperaturen, Regenrisiko, Modellvergleich (ICON/GFS/ECMWF) und Ensemble-Unsicherheit. Mehrmals täglich aktualisiert.`,
-    back: `Aktuelles Wetter in ${name}`,
+    h1: `16-day weather trend for ${name}`,
+    title: `Weather ${name} – 16-day trend & forecast | WetterGetter.de`,
+    description: `16-day weather trend for ${name}: temperatures, rain risk, model comparison (ICON/GFS/ECMWF) and ensemble uncertainty. Updated several times a day.`,
+    back: `Current weather in ${name}`,
   };
 }
 
@@ -110,12 +112,14 @@ export default async function Page({ params, searchParams }: { params: P; search
           <TempRangeChart days={f.daily} locale={locale} />
         </Card>
 
-        <Card className="card-pad" hover={false}>
-          <h2 className="mb-2 text-base font-semibold text-ink">{narrative.heading}</h2>
-          {narrative.paragraphs.map((p) => (
-            <p key={p.slice(0, 24)} className="mt-2 text-sm leading-relaxed text-ink-muted">{p}</p>
-          ))}
-        </Card>
+        {narrative && (
+          <Card className="card-pad" hover={false}>
+            <h2 className="mb-2 text-base font-semibold text-ink">{narrative.heading}</h2>
+            {narrative.paragraphs.map((p) => (
+              <p key={p.slice(0, 24)} className="mt-2 text-sm leading-relaxed text-ink-muted">{p}</p>
+            ))}
+          </Card>
+        )}
 
         <Card className="card-pad" hover={false}>
           <CardTitle className="mb-1">{dict.cards.forecast14Title}</CardTitle>

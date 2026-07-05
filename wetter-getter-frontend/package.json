@@ -1,6 +1,6 @@
 {
   "name": "wetter-getter-frontend",
-  "version": "2.2.165",
+  "version": "2.2.166",
   "private": true,
   "description": "WetterGetter.de — Premium Dark-Luxury Weather Dashboard (Next.js 16)",
   "scripts": {
