@@ -1,12 +1,13 @@
-import { Droplets, Wind as WindIcon, Gauge, Sun, Eye, Thermometer, CloudRain } from "lucide-react";
+import { Droplets, Wind as WindIcon, Gauge, Eye, Thermometer } from "lucide-react";
 import type { HourlyMinutelyResponse, DetailedHour } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
-import { windDirLabel, uvBand, fmtTimeShort } from "@/lib/weather";
-import { hourlyStrings } from "@/lib/hourly-i18n";
+import { windDirLabel, uvBand } from "@/lib/weather";
+import { hourlyStrings, hourlyLive } from "@/lib/hourly-i18n";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { Temp } from "@/components/ui/Temp";
+import { LiveMinutecast } from "@/components/hourly/LiveMinutecast";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Professional "Stündlich & Minutengenau" view: a 15-min precipitation nowcast, trend charts
@@ -85,37 +86,18 @@ export function HourlyMinuteView({ data, dict, locale }: { data: HourlyMinutelyR
   const t = hourlyStrings(locale);
   const hours = data.hours;
   const minutes = data.minutes;
-  const minutesWet = minutes.some((m) => m.precipitation > 0);
-  const maxMin = Math.max(0.4, ...minutes.map((m) => m.precipitation));
 
   return (
     <div className="flex flex-col gap-4">
-      {/* ── Minutely nowcast ── */}
+      {/* ── Live minute-by-minute nowcast ── */}
       {minutes.length > 0 && (
-        <Card className="card-pad" hover={false}>
-          <CardTitle right={<span className="text-[11px] text-ink-muted">{t.minutesSub}</span>}>{t.minutes}</CardTitle>
-          {!minutesWet ? (
-            <div className="mt-3 flex items-center gap-2 text-sm font-medium text-ink">
-              <Sun className="h-5 w-5 text-sun" /> {t.dry}
-            </div>
-          ) : (
-            <div className="mt-3 flex items-center gap-2 text-sm font-medium text-ink">
-              <CloudRain className="h-5 w-5 text-cyan" /> {dict.nowcast.ongoing}
-            </div>
-          )}
-          <div className="mt-4 flex h-20 items-end gap-1.5">
-            {minutes.map((m, i) => (
-              <div key={m.time} className="flex flex-1 flex-col items-center justify-end gap-1"
-                data-tooltip={`${fmtTimeShort(m.time)} · ${m.precipitation.toFixed(1)} mm · ${m.precipitationProbability}%`}>
-                <div className="w-full rounded-t bg-gradient-to-t from-cyan/25 to-cyan/70"
-                  style={{ height: `${m.precipitation > 0 ? Math.max(6, (m.precipitation / maxMin) * 100) : 0}%`, minHeight: m.precipitation > 0 ? undefined : 2, opacity: m.precipitation > 0 ? 1 : 0.25 }} />
-                <span className="text-[9px] leading-none text-ink-muted" suppressHydrationWarning>
-                  {i === 0 ? dict.common.now : i % 2 === 0 ? fmtTimeShort(m.time) : ""}
-                </span>
-              </div>
-            ))}
-          </div>
-        </Card>
+        <LiveMinutecast
+          minutes={minutes}
+          t={hourlyLive(locale)}
+          heading={t.minutes}
+          sub={t.minutesSub}
+          nowLabel={dict.common.now}
+        />
       )}
 
       {/* ── Trend charts ── */}

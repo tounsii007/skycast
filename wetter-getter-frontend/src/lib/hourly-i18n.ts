@@ -120,3 +120,42 @@ export const HOURLY_I18N: Record<string, HourlyStrings> = {
 export function hourlyStrings(locale: string): HourlyStrings {
   return HOURLY_I18N[locale] ?? EN;
 }
+
+// ── Live minute-by-minute nowcast strings (client-side, ticking headline) ──────────────
+export interface HourlyLiveStrings {
+  badge: string;      // "LIVE" pill
+  rainingNow: string; // headline while it is raining
+  dryNow: string;     // headline while dry
+  startsIn: string;   // prefix before a minutes countdown until rain begins
+  stopsIn: string;    // prefix before a minutes countdown until rain ends
+  min: string;        // short "minutes" unit
+  rate: string;       // intensity unit, mm per hour
+  chance: string;     // precipitation probability label
+}
+
+const LIVE_EN: HourlyLiveStrings = {
+  badge: "LIVE", rainingNow: "Raining now", dryNow: "Currently dry",
+  startsIn: "Rain in", stopsIn: "Rain stops in", min: "min", rate: "mm/h", chance: "Chance of rain",
+};
+
+export const HOURLY_LIVE_I18N: Record<string, HourlyLiveStrings> = {
+  de: { badge: "LIVE", rainingNow: "Es regnet gerade", dryNow: "Aktuell kein Regen", startsIn: "Regen in", stopsIn: "Regen endet in", min: "Min.", rate: "mm/h", chance: "Regenwahrscheinlichkeit" },
+  en: LIVE_EN,
+  "en-us": LIVE_EN,
+  fr: { badge: "EN DIRECT", rainingNow: "Il pleut actuellement", dryNow: "Actuellement sec", startsIn: "Pluie dans", stopsIn: "Fin de la pluie dans", min: "min", rate: "mm/h", chance: "Probabilité de pluie" },
+  es: { badge: "EN VIVO", rainingNow: "Está lloviendo", dryNow: "Ahora sin lluvia", startsIn: "Lluvia en", stopsIn: "La lluvia termina en", min: "min", rate: "mm/h", chance: "Probabilidad de lluvia" },
+  it: { badge: "LIVE", rainingNow: "Sta piovendo", dryNow: "Ora asciutto", startsIn: "Pioggia tra", stopsIn: "La pioggia finisce tra", min: "min", rate: "mm/h", chance: "Probabilità di pioggia" },
+  nl: { badge: "LIVE", rainingNow: "Het regent nu", dryNow: "Nu droog", startsIn: "Regen over", stopsIn: "Regen stopt over", min: "min", rate: "mm/u", chance: "Kans op regen" },
+  pt: { badge: "AO VIVO", rainingNow: "A chover agora", dryNow: "Sem chuva agora", startsIn: "Chuva em", stopsIn: "A chuva para em", min: "min", rate: "mm/h", chance: "Probabilidade de chuva" },
+  tr: { badge: "CANLI", rainingNow: "Şu an yağmur yağıyor", dryNow: "Şu an yağış yok", startsIn: "Yağmura", stopsIn: "Yağmurun bitişine", min: "dk", rate: "mm/sa", chance: "Yağış olasılığı" },
+  ru: { badge: "ОНЛАЙН", rainingNow: "Сейчас идёт дождь", dryNow: "Сейчас без осадков", startsIn: "Дождь через", stopsIn: "Дождь закончится через", min: "мин", rate: "мм/ч", chance: "Вероятность дождя" },
+  el: { badge: "ΖΩΝΤΑΝΑ", rainingNow: "Βρέχει τώρα", dryNow: "Χωρίς βροχή τώρα", startsIn: "Βροχή σε", stopsIn: "Η βροχή σταματά σε", min: "λεπτά", rate: "mm/ώ", chance: "Πιθανότητα βροχής" },
+  sv: { badge: "LIVE", rainingNow: "Det regnar nu", dryNow: "Uppehåll just nu", startsIn: "Regn om", stopsIn: "Regnet slutar om", min: "min", rate: "mm/h", chance: "Risk för regn" },
+  nb: { badge: "DIREKTE", rainingNow: "Det regner nå", dryNow: "Oppholdsvær nå", startsIn: "Regn om", stopsIn: "Regnet slutter om", min: "min", rate: "mm/t", chance: "Sjanse for regn" },
+  fi: { badge: "LIVE", rainingNow: "Sataa nyt", dryNow: "Poutaa nyt", startsIn: "Sadetta", stopsIn: "Sade loppuu", min: "min", rate: "mm/h", chance: "Sateen todennäköisyys" },
+  pl: { badge: "NA ŻYWO", rainingNow: "Teraz pada", dryNow: "Teraz bez opadów", startsIn: "Deszcz za", stopsIn: "Deszcz ustanie za", min: "min", rate: "mm/h", chance: "Szansa na deszcz" },
+};
+
+export function hourlyLive(locale: string): HourlyLiveStrings {
+  return HOURLY_LIVE_I18N[locale] ?? LIVE_EN;
+}
