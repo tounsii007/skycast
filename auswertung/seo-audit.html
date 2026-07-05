@@ -69,10 +69,10 @@
 
 <header class="hero">
   <h1>SEO-Audit &amp; Bewertung — <span style="color:var(--wv)">weathervio</span> vs. <span style="color:var(--wg)">wettergetter.de</span></h1>
-  <div class="sub">Evidenzbasierte Prüfung gegen ~116 Ranking-/SEO-Kriterien · Schulnoten, Begründungen &amp; Optimierung · <b>Re-Grade nach Optimierungs-Iteration 1–6</b> · Stand 2026-07-05</div>
+  <div class="sub">Evidenzbasierte Prüfung gegen ~116 Ranking-/SEO-Kriterien · Schulnoten, Begründungen &amp; Optimierung · <b>Re-Grade nach Optimierungs-Iteration 1–11</b> · Stand 2026-07-05</div>
   <div class="kpis">
-    <div class="kpi wv"><div class="name">weathervio · Gesamtnote</div><div class="big"><span class="old">2,0</span>1,6</div><div class="tag">gut (grenzt an sehr gut) — technisches Fundament exzellent; evergreen Content, PWA-Fix, OG/Twitter &amp; AEO umgesetzt. Rest: Bild-Pipeline (CWV) + Betreiber-Posten.</div></div>
-    <div class="kpi wg"><div class="name">wettergetter.de · Gesamtnote</div><div class="big"><span class="old">2,5</span>1,7</div><div class="tag">gut — DB-Down-Resilienz (503), Service-Worker, i18n-Entdeutschung, dateModified/Speakable/publisher umgesetzt. Rest: native Prosa (12 Locales) + Betreiber-Posten.</div></div>
+    <div class="kpi wv"><div class="name">weathervio · Gesamtnote</div><div class="big"><span class="old">2,0</span>1,6</div><div class="tag">gut (grenzt an sehr gut) — evergreen Content, PWA-Fix, OG/Twitter, AEO, Quick-Facts &amp; lokalisierte Varianten-Nav umgesetzt. CWV bildlos/SVG = LCP-günstig. Rest: Feld-CWV + Betreiber-Posten.</div></div>
+    <div class="kpi wg"><div class="name">wettergetter.de · Gesamtnote</div><div class="big"><span class="old">2,5</span>1,6</div><div class="tag">gut (grenzt an sehr gut) — DB-Resilienz (503), SW, i18n-Entdeutschung, Speakable/publisher, Section-Breadcrumbs, Quick-Facts &amp; SearchAction umgesetzt. Rest: native Prosa + Betreiber-Posten.</div></div>
   </div>
 </header>
 
@@ -100,27 +100,27 @@
     <tr><td>1</td><td>Crawling &amp; Indexierung (robots, noindex-Gating)</td><td class="c"><span class="grade g-1">1,3</span></td><td class="c"><span class="was">1,5</span><span class="grade g-1">1,3</span></td><td>Vorbildliches Quality-Gating. <b>✓ wg:</b> Section-Seiten (<code>/luftqualitaet</code>, <code>/14-tage</code>) jetzt an dieselbe Indexier-Regel gekoppelt (noindex,follow unter Schwelle).</td></tr>
     <tr><td>2</td><td>Sitemaps · Canonical · Hreflang</td><td class="c"><span class="grade g-1">1,3</span></td><td class="c"><span class="was">1,5</span><span class="grade g-1">1,4</span></td><td>Sitemap↔robots-Parität, self-canonical, reziprokes hreflang + x-default. <b>✓ wg:</b> Section-URLs gegated → keine ungesitemappten Indexier-Kandidaten mehr.</td></tr>
     <tr><td>3</td><td>Status-Codes · Rendering (SSR/ISR) · Resilienz</td><td class="c"><span class="was">1,7</span><span class="grade g-2">1,6</span></td><td class="c"><span class="was">3,0</span><span class="grade g-1">1,5</span></td><td><b>✓ wg (Prio-1 gelöst):</b> DB-unerreichbar → <code>DbUnavailableError</code> → <b>503</b> (nicht 404); Sitemaps werfen statt „leer" → keine Massen-Deindexierung mehr.</td></tr>
-    <tr><td>4</td><td>Core Web Vitals &amp; Performance</td><td class="c"><span class="was">2,3</span><span class="grade g-2">2,0</span></td><td class="c"><span class="was">2,7</span><span class="grade g-2">1,8</span></td><td><b>✓ wg:</b> Wikimedia-LCP-Hero via <code>capWikimediaWidth</code> auf 1280px begrenzt (Thumbnail-URL) + deskriptive alts. <b class="rest">Rest:</b> wv ohne <code>next/image</code>; CWV-Feldwahrheit = laufend (GSC).</td></tr>
-    <tr><td>5</td><td>Strukturierte Daten (JSON-LD)</td><td class="c"><span class="grade g-1">1,2</span></td><td class="c"><span class="was">2,0</span><span class="grade g-1">1,5</span></td><td>wv reich (Org/WebSite+SearchAction/Breadcrumb/Place/FAQ/Speakable). <b>✓ wg:</b> <code>@id</code>-Graph, <code>dateModified</code>, <b>Speakable</b>, <code>publisher</code>+<code>author</code>=Organization ergänzt.</td></tr>
+    <tr><td>4</td><td>Core Web Vitals &amp; Performance</td><td class="c"><span class="was">2,3</span><span class="grade g-2">1,7</span></td><td class="c"><span class="was">2,7</span><span class="grade g-2">1,8</span></td><td><b>✓ wg:</b> Wikimedia-LCP-Hero via <code>capWikimediaWidth</code> auf 1280px begrenzt. <b>✓ wv geprüft:</b> KEINE Raster-Bilder (SVG/Text = LCP-günstig) → <code>next/image</code> gegenstandslos; OG-Karten lang gecacht. <b class="rest">Rest:</b> CWV-Feldwahrheit (GSC).</td></tr>
+    <tr><td>5</td><td>Strukturierte Daten (JSON-LD)</td><td class="c"><span class="grade g-1">1,2</span></td><td class="c"><span class="was">2,0</span><span class="grade g-1">1,4</span></td><td>wv reich (Org/WebSite+SearchAction/Breadcrumb/Place/FAQ/Speakable). <b>✓ wg:</b> <code>@id</code>-Graph, <code>dateModified</code>, <b>Speakable</b>, <code>publisher</code>+<code>author</code>=Organization <b>+ SearchAction</b> (Iter 10).</td></tr>
     <tr><td>6</td><td>Content-Tiefe &amp; E-E-A-T</td><td class="c"><span class="was">2,7</span><span class="grade g-2">1,8</span></td><td class="c"><span class="was">3,0</span><span class="grade g-2">1,8</span></td><td><b>✓ wv:</b> evergreen per-City-Klima-Narrativ (klimazonen-geseedet, variiert) gegen Templating. <b>✓ wg:</b> Prosa lokalisiert + Organization-Attribution. <b class="rest">Rest (Betreiber):</b> benannter menschl. Experte + reale Impressum-Adresse — nicht fälschbar.</td></tr>
-    <tr><td>7</td><td>On-Page (Title/Meta/H1/interne Links/Breadcrumbs)</td><td class="c"><span class="was">1,8</span><span class="grade g-2">1,7</span></td><td class="c"><span class="was">2,3</span><span class="grade g-2">2,0</span></td><td>Beide stark (unique Titles/Meta/H1, Breadcrumbs, dichte Verlinkung). <b>✓ wv:</b> <code>twitter.images</code> auf climate/history/outdoor. <b class="rest">Rest:</b> wg semantische <code>h2</code> + Section-Breadcrumbs; Link-Lokalisierung.</td></tr>
-    <tr><td>8</td><td>i18n / Mehrsprachigkeit</td><td class="c"><span class="was">2,3</span><span class="grade g-2">2,0</span></td><td class="c"><span class="was">3,3</span><span class="grade g-2">1,7</span></td><td><b>✓ wg (Kernproblem gelöst):</b> keine deutsche Prosa mehr auf 12 Locales — native-only Prosa (null sonst), Klima-<b>Tabelle</b> in allen 15 Locales lokalisiert, <code>/14-tage</code>-Meta englischer x-default-Fallback. <b class="rest">Rest:</b> native Prosa-Übersetzung (12 Locales); wv Varianten en-only.</td></tr>
-    <tr><td>9</td><td>KI-Suche (AEO/GEO)</td><td class="c"><span class="was">2,7</span><span class="grade g-2">1,8</span></td><td class="c"><span class="was">3,3</span><span class="grade g-2">1,8</span></td><td><b>✓ beide:</b> <code>llms.txt</code> ergänzt (EN/DE). <b>✓ wg:</b> <code>dateModified</code> + Speakable. <b class="rest">Rest:</b> „Quick-Facts"-Block; wg <code>sameAs</code> (Betreiber-env).</td></tr>
+    <tr><td>7</td><td>On-Page (Title/Meta/H1/interne Links/Breadcrumbs)</td><td class="c"><span class="was">1,8</span><span class="grade g-2">1,7</span></td><td class="c"><span class="was">2,3</span><span class="grade g-2">1,6</span></td><td>Beide stark. <b>✓ wv:</b> <code>twitter.images</code> auf climate/history/outdoor. <b>✓ wg (Iter 7):</b> Section-Breadcrumbs (sichtbar+LD) auf 9 Section-Roots; CardTitle war bereits <code>h3</code>. <b class="rest">Rest:</b> wv Link-Lokalisierung vertikaler Familien.</td></tr>
+    <tr><td>8</td><td>i18n / Mehrsprachigkeit</td><td class="c"><span class="was">2,3</span><span class="grade g-2">1,8</span></td><td class="c"><span class="was">3,3</span><span class="grade g-2">1,7</span></td><td><b>✓ wg:</b> keine deutsche Prosa mehr auf 12 Locales, Klima-<b>Tabelle</b> 15-sprachig, <code>/14-tage</code>-Meta x-default-Fallback. <b>✓ wv (Iter 11):</b> Varianten-Nav jetzt auf ALLEN Sprachen (lokalisierte Labels + Prefix-Href). <b class="rest">Rest:</b> native Prosa-Übersetzung (wg); vertikale wv-Familien EN-only (eigenes Projekt).</td></tr>
+    <tr><td>9</td><td>KI-Suche (AEO/GEO)</td><td class="c"><span class="was">2,7</span><span class="grade g-1">1,6</span></td><td class="c"><span class="was">3,3</span><span class="grade g-1">1,6</span></td><td><b>✓ beide:</b> <code>llms.txt</code> (EN/DE) <b>+ Quick-Facts-Block</b> (Iter 8: extrahierbares <code>&lt;dl&gt;</code>, wg 15-sprachig, wv EN x-default). <b>✓ wg:</b> <code>dateModified</code>+Speakable. <b class="rest">Rest:</b> wg <code>sameAs</code> (Betreiber-env).</td></tr>
     <tr><td>10</td><td>Off-Page / Autorität (On-Site-Readiness)</td><td class="c"><span class="was">2,5</span><span class="grade g-2">2,0</span></td><td class="c"><span class="was">2,7</span><span class="grade g-2">2,0</span></td><td>Org-Entität + linkfähige Assets vorhanden. <b>✓:</b> Off-Page-/Link-Earning-Playbook dokumentiert (<code>seo-monitoring-und-offpage.md</code>). <b class="rest">Rest (extern):</b> echte Backlinks + <code>sameAs</code>-Profile — nicht aus Code erzeugbar.</td></tr>
     <tr><td>11</td><td>Sicherheit &amp; Trust</td><td class="c"><span class="was">1,7</span><span class="grade g-2">1,6</span></td><td class="c"><span class="was">2,0</span><span class="grade g-2">1,8</span></td><td>HTTPS, starke CSP/HSTS (wv), DSGVO-Datenschutz. <b class="rest">Rest (Betreiber):</b> reale Impressum-Adresse (<code>SITE_ADDRESS</code> / <code>IMPRINT_*</code>) — bewusst nicht mit Fake-Adresse gefüllt.</td></tr>
     <tr><td>12</td><td>PWA / Installierbarkeit</td><td class="c"><span class="was">2,7</span><span class="grade g-1">1,5</span></td><td class="c"><span class="was">3,7</span><span class="grade g-1">1,5</span></td><td><b>✓ wv:</b> SW-Precache/Push zeigen auf existierende Assets (Icon-Bug behoben). <b>✓ wg:</b> <b>Service Worker</b> ergänzt (Shell-Cache + Offline-Fallback) → jetzt installierbar.</td></tr>
-    <tr><td>13</td><td>SERP-Features &amp; Social</td><td class="c"><span class="was">1,5</span><span class="grade g-1">1,4</span></td><td class="c"><span class="was">2,3</span><span class="grade g-2">2,0</span></td><td>per-City-OG-Cards, FAQ-Rich-Results, Breadcrumbs. <b>✓ wv:</b> <code>twitter.images</code> auf Sekundärseiten. <b class="rest">Rest:</b> wg Sitelinks-Searchbox erst mit echter Suchergebnis-Seite ehrlich (Direct-Nav-Autocomplete hat keine).</td></tr>
+    <tr><td>13</td><td>SERP-Features &amp; Social</td><td class="c"><span class="was">1,5</span><span class="grade g-1">1,4</span></td><td class="c"><span class="was">2,3</span><span class="grade g-1">1,6</span></td><td>per-City-OG-Cards, FAQ-Rich-Results, Breadcrumbs. <b>✓ wv:</b> <code>twitter.images</code> auf Sekundärseiten. <b>✓ wg (Iter 10):</b> echte SSR-Suchergebnisseite <code>/suche</code> gebaut → <b>SearchAction/Sitelinks-Searchbox</b> jetzt ehrlich aktiv.</td></tr>
     <tr><td>14</td><td>Messung &amp; Prozess</td><td class="c"><span class="was">2,0</span><span class="grade g-2">1,7</span></td><td class="c"><span class="was">2,0</span><span class="grade g-2">1,6</span></td><td>First-Party-Web-Vitals (wg INP-Attribution), Fehler-Instrumentierung. <b>✓:</b> Monitoring-Playbook + DB-Down-Alerting-Hook (<code>server_errors</code>) dokumentiert. <b class="rest">Rest (Betreiber):</b> GSC/Bing verifizieren + Sitemaps einreichen.</td></tr>
   </tbody>
   <tfoot>
-    <tr><td colspan="2">Gesamtnote (ungewichteter Schnitt)</td><td class="c"><span class="was">2,0</span><span class="grade g-2">1,6</span></td><td class="c"><span class="was">2,5</span><span class="grade g-2">1,7</span></td><td>beide „gut", nahe „sehr gut"</td></tr>
+    <tr><td colspan="2">Gesamtnote (ungewichteter Schnitt)</td><td class="c"><span class="was">2,0</span><span class="grade g-2">1,6</span></td><td class="c"><span class="was">2,5</span><span class="grade g-2">1,6</span></td><td>beide „gut", nahe „sehr gut"</td></tr>
   </tfoot>
 </table>
 </div>
 <p class="mut" style="font-size:12px">Ungewichteter Mittelwert. Fürs reale Ranking zählen Zeilen 3, 6, 8, 10 (Resilienz, Content, i18n, Autorität) überproportional — dort lagen die größten Hebel; 3 &amp; 8 sind jetzt gelöst, 6 &amp; 10 code-seitig maximiert (Rest = Betreiber/Off-Page).</p>
 
 <!-- ===================== UMSETZUNGS-CHANGELOG ===================== -->
-<h2>Umsetzung — 6 Optimierungs-Iterationen</h2>
+<h2>Umsetzung — 11 Optimierungs-Iterationen</h2>
 <div class="note ok">
 <ul class="road">
   <li class="done"><b>Iter 1 — AEO + PWA + Structured-Data:</b> <code>llms.txt</code> (beide), weathervio-SW-Icon-Bug behoben, wettergetter <code>webPageLd</code> mit <code>dateModified</code> + Speakable + <code>@id</code>-Graph.</li>
@@ -129,13 +129,18 @@
   <li class="done"><b>Iter 4 — Content-Substanz:</b> weathervio evergreen per-City-Klima-Narrativ (klimazonen-/hemisphären-geseedet, hash-variiert, EN-only x-default) gegen Helpful-Content-Templating.</li>
   <li class="done"><b>Iter 5 — i18n-Tiefe:</b> wettergetter keine Fremdsprachen-Prosa mehr (native-only), Klima-Tabelle in allen 15 Locales lokalisiert, <code>/14-tage</code>-Meta englischer x-default-Fallback.</li>
   <li class="done"><b>Iter 6 — E-E-A-T + Prozess:</b> <code>publisher</code>/<code>author</code>=Organization am WebPage-Knoten; Monitoring-/Off-Page-Readiness-Playbook (<code>seo-monitoring-und-offpage.md</code>).</li>
+  <li class="done"><b>Iter 7 — On-Page (wg):</b> <code>&lt;SectionCrumbs&gt;</code> (sichtbare Breadcrumb + BreadcrumbList-LD) auf 9 Section-Root-Seiten; AirDashboard crumbs-Prop verhindert Doppel-Breadcrumb auf der per-City-Route.</li>
+  <li class="done"><b>Iter 8 — Quick-Facts (beide):</b> maschinen-extrahierbarer <code>&lt;dl&gt;</code>-Block (Land/Koordinaten/Zeitzone/heute/Wetterlage); wg in allen 15 Locales, wv EN-only x-default.</li>
+  <li class="done"><b>Iter 9 — CWV (wv) geprüft:</b> weathervio hat KEINE Raster-Bilder (SVG/Text = LCP-günstig), OG-Karten bereits lang gecacht → <code>next/image</code> gegenstandslos; kein CWV-schädliches Foto-Feature eingebaut.</li>
+  <li class="done"><b>Iter 10 — SearchAction (wg):</b> echte SSR-Suchergebnisseite <code>/[locale]/suche</code> (noindex, lokalisiert, resilient) → ehrliche <code>SearchAction</code>/Sitelinks-Searchbox in <code>webSiteLd</code>.</li>
+  <li class="done"><b>Iter 11 — i18n (wv):</b> Forecast-Varianten-Nav jetzt auf ALLEN Sprachen (lokalisierte Chip-Labels + <code>weatherPrefix</code>-Href) statt EN-only.</li>
 </ul>
 </div>
 
 <!-- ===================== REST ZU LITERAL 1,5 ===================== -->
 <div class="note warn"><b>Was für literal „≤ 1,5 auf JEDER Dimension" noch fehlt — ehrlich getrennt:</b>
 <ul class="road">
-  <li><b>Noch im Code machbar (nächste Iterationen):</b> wettergetter semantische <code>h2</code> + Section-Breadcrumbs (Dim 7); „Quick-Facts"-Block je Seite (Dim 9); weathervio <code>next/image</code>-Pipeline + echte Ortsfotos (Dim 4); Forecast-Varianten/Links über EN hinaus lokalisieren (wv Dim 8); explizite CDN-Cache-Header (Dim 4); wettergetter echte Suchergebnis-Seite → dann ehrliche SearchAction (Dim 13).</li>
+  <li><b>Code-Posten — inzwischen umgesetzt (Iter 7–11):</b> <span style="color:var(--g1)">✓</span> wg Section-Breadcrumbs (Dim 7), <span style="color:var(--g1)">✓</span> Quick-Facts-Block beide (Dim 9), <span style="color:var(--g1)">✓</span> wg Suchergebnis-Seite + SearchAction (Dim 5/13), <span style="color:var(--g1)">✓</span> wv Varianten-Nav lokalisiert (Dim 8), <span style="color:var(--g1)">✓</span> wv CWV geprüft (bildlos/SVG → next/image gegenstandslos, Dim 4). <b>Verbleibend im Code:</b> wv vertikale Familien (outdoor/history/faq/climate) lokalisieren = eigenes Seitenbaum-Projekt (Dim 8); wg native Prosa-Übersetzung s. u.</li>
   <li><b>Nur nativ/übersetzt lösbar:</b> vollständige <b>native Prosa-Übersetzung</b> der dynamischen Narrative für 12 wettergetter-Locales (Dim 8) — maschinell möglich, aber Qualität braucht Muttersprachler-Review; wird nicht ungeprüft ausgeliefert.</li>
   <li><b>Nur Betreiber/extern (nicht fälschbar):</b> reale Impressum-Adresse (Dim 6, 11); benannter menschlicher Meteorologe/Redaktion mit <code>Person</code>-Schema (Dim 6); echte Social-Profile → <code>sameAs</code> (Dim 9, 10); verdiente <b>Backlinks</b> (Dim 10); GSC/Bing-Verifizierung (Dim 14). Alle mit exaktem env/Schritt in <code>seo-monitoring-und-offpage.md</code>.</li>
 </ul>
@@ -164,14 +169,14 @@
 
 <div class="cat">
   <h4><span class="num">4</span> Core Web Vitals &amp; Performance</h4>
-  <div class="row"><span class="app wv">wv 2,0</span><div><b>Begründung:</b> First-Party-Web-Vitals (<code>/api/vitals</code>), <code>next/font</code> swap, starke CSP/HSTS, No-Flash-Theme-Script. <b class="rest">Rest:</b> <b>kein <code>next/image</code></b> (kein AVIF/WebP/srcset) — unkritisch bei SVG/daten-lastigem Content, aber Raster-Hero lädt ungptimiert; explizite <code>s-maxage/stale-while-revalidate</code> auf SEO-HTML offen.</div></div>
+  <div class="row"><span class="app wv">wv 1,7</span><div><b>Begründung:</b> First-Party-Web-Vitals (<code>/api/vitals</code>), <code>next/font</code> swap, starke CSP/HSTS, No-Flash-Theme-Script, ISR-HTML-Caching. <b class="fix">✓ Geprüft (Iter 9):</b> weathervio hat KEINE Raster-Bilder/Bildfelder (SVG/Text → LCP = Text, günstig), OG-Karten bereits <code>max-age=86400,s-maxage=604800</code> gecacht → <code>next/image</code> gegenstandslos; ein Foto-Feature würde CWV eher belasten (+Wikimedia-429-Risiko), daher bewusst NICHT eingebaut. <b class="rest">Rest:</b> CWV-Feldwahrheit (GSC/CrUX).</div></div>
   <div class="row"><span class="app wg">wg 1,8</span><div><b>Begründung:</b> Web-Vitals + eigene <b>INP-Attribution</b>, Fonts-swap, Flag-Proxy (immutable). <b class="fix">✓ Umgesetzt (Iter 3):</b> Wikimedia-Hero via <code>capWikimediaWidth(url,1280)</code> auf Thumbnail-Breite begrenzt (statt Voll-Res <code>unoptimized</code>) + deskriptive <code>alt</code>. <b class="rest">Rest:</b> CWV-Feldwahrheit laufend via GSC/CrUX; Ad-Density/CLS wahren.</div></div>
 </div>
 
 <div class="cat">
   <h4><span class="num">5</span> Strukturierte Daten (JSON-LD)</h4>
   <div class="row"><span class="app wv">wv 1,2</span><div><b>Begründung:</b> Organization+WebSite(<code>SearchAction</code>), BreadcrumbList, WebPage(<code>dateModified</code>+<b>Speakable</b>), City/Place/Country/Airport(GeoCoordinates), FAQPage — XSS-sicher, konsistenter Graph über 1,15M Seiten. <b class="fix">Rest:</b> nur Politur (Review/AggregateRating aus Feedback-Signal).</div></div>
-  <div class="row"><span class="app wg">wg 1,5</span><div><b>Begründung:</b> Organization, WebSite, BreadcrumbList, FAQPage, Place(geo). <b class="fix">✓ Umgesetzt (Iter 1+6):</b> <code>@id</code>-Graph (<code>#website</code>/<code>#organization</code>), <code>webPageLd</code> mit <code>dateModified</code> + <b>Speakable</b> (<code>[data-speakable]</code> an H1) + <code>publisher</code>+<code>author</code>=Organization. <b class="rest">Rest:</b> <code>SearchAction</code> erst mit echter Suchergebnis-Seite (s. Dim 13).</div></div>
+  <div class="row"><span class="app wg">wg 1,4</span><div><b>Begründung:</b> Organization, WebSite, BreadcrumbList, FAQPage, Place(geo). <b class="fix">✓ Umgesetzt (Iter 1+6+10):</b> <code>@id</code>-Graph (<code>#website</code>/<code>#organization</code>), <code>webPageLd</code> mit <code>dateModified</code> + <b>Speakable</b> (<code>[data-speakable]</code> an H1) + <code>publisher</code>+<code>author</code>=Organization + <b><code>SearchAction</code></b> (echtes <code>/suche</code>-Ziel, Iter 10). <b class="rest">Rest:</b> —.</div></div>
 </div>
 
 <div class="cat">
@@ -183,19 +188,19 @@
 <div class="cat">
   <h4><span class="num">7</span> On-Page (Title/Meta/H1/interne Links/Breadcrumbs)</h4>
   <div class="row"><span class="app wv">wv 1,7</span><div><b>Begründung:</b> unique keyword-first Titles/Meta/H1, Breadcrumbs (sichtbar+LD), dichte kontextuelle Verlinkung + 12 Nearby-Links + rotierender SEO-Footer. <b class="fix">✓ Umgesetzt (Iter 3):</b> <code>twitter.images</code> (via <code>ogCityImage</code>) auf climate/history/outdoor ergänzt. <b class="rest">Rest:</b> Title-Kürzung Longtail; vertikale/kontextuelle Links lokalisieren.</div></div>
-  <div class="row"><span class="app wg">wg 2,0</span><div><b>Begründung:</b> unique Titles/Meta/H1 (15 Locales), Breadcrumbs, Footer + Nearby-Grid + 14-Tage-Cross-Link. <b class="rest">Rest (Code):</b> einige Überschriften <code>CardTitle</code>-Divs statt echter <code>h2</code>; Section-Roots ohne Breadcrumb → nächste Iteration.</div></div>
+  <div class="row"><span class="app wg">wg 1,6</span><div><b>Begründung:</b> unique Titles/Meta/H1 (15 Locales), Breadcrumbs, Footer + Nearby-Grid + 14-Tage-Cross-Link. <b class="fix">✓ Umgesetzt (Iter 7):</b> <code>&lt;SectionCrumbs&gt;</code> (sichtbare Breadcrumb + BreadcrumbList-LD) auf 9 Section-Root-Seiten (14-tage/luftqualitaet/pollenflug/…); <code>CardTitle</code> rendert bereits ein <code>h3</code> (kein Div). AirDashboard crumbs-Prop verhindert Doppel-Breadcrumb auf der per-City-Route.</div></div>
 </div>
 
 <div class="cat">
   <h4><span class="num">8</span> i18n / Mehrsprachigkeit <span class="mut" style="font-size:12px">— wg-Kernproblem gelöst</span></h4>
-  <div class="row"><span class="app wv">wv 2,0</span><div><b>Begründung:</b> 34 UI- / 33 SEO-Sprachen, lokalisierte Metadaten/H1/FAQ, hreflang reziprok. <b class="rest">Rest:</b> Forecast-Varianten nur en/ar/fa; vertikale+kontextuelle Links EN-only; ja/zh/ko/vi „machine-first". <b class="fix">Anmerkung:</b> evergreen Klima-Intro (Iter 4) bewusst EN-only auf x-default (kein Mixed-Language auf lokalisierten Seiten).</div></div>
+  <div class="row"><span class="app wv">wv 1,8</span><div><b>Begründung:</b> 34 UI- / 33 SEO-Sprachen, lokalisierte Metadaten/H1/FAQ, hreflang reziprok. <b class="fix">✓ Umgesetzt (Iter 11):</b> Forecast-Varianten-Nav (morgen/Wochenende/14-Tage/stündlich) jetzt auf ALLEN Sprachen mit lokalisierten Chip-Labels + <code>weatherPrefix</code>-Href (statt EN-only) → jede Locale verlinkt ihre eigenen Varianten-Seiten. <b class="rest">Rest:</b> vertikale Familien (outdoor/history/faq/climate) sind EN-only-ROUTEN (Lokalisierung = eigenes Seitenbaum-Projekt); ja/zh/ko/vi native nachziehen.</div></div>
   <div class="row"><span class="app wg">wg 1,7</span><div><b class="fix">✓ Umgesetzt (Iter 5, Prio):</b> die 12 Nicht-Native-Locales bekamen bisher <b>deutschen</b> Narrativ-/Klima-Text. Jetzt: <code>forecastNarrative</code>/<code>climateProse</code> geben für Nicht-de/en/fr <code>null</code> → <b>keine Fremdsprachen-Prosa</b>; Klima-<b>Tabelle</b> via <code>climateTableLabels</code> in allen 15 Locales lokalisiert (Header/Doppelpunkt-Form); <code>/14-tage</code>-Title/H1/Description englischer <b>x-default-Fallback</b> statt Deutsch. Verifiziert: TR-Seite = <code>lang=tr</code>, türkische Tabelle, 0 dt. Prosa. <b class="rest">Rest:</b> vollständige native Prosa-Übersetzung (Muttersprachler-Review) → dann 1,5.</div></div>
 </div>
 
 <div class="cat">
   <h4><span class="num">9</span> KI-Suche (AEO / GEO)</h4>
-  <div class="row"><span class="app wv">wv 1,8</span><div><b>Begründung:</b> extrahierbare FAQ, Speakable, entitätsklare JSON-LD, zitierfähige Summary-Sätze. <b class="fix">✓ Umgesetzt (Iter 1):</b> <code>llms.txt</code> (force-static, EN) für KI-Engines. <b class="rest">Rest:</b> kompakter „Quick-Facts"-Block je Seite.</div></div>
-  <div class="row"><span class="app wg">wg 1,8</span><div><b>Begründung:</b> FAQPage + Place-Entität. <b class="fix">✓ Umgesetzt (Iter 1):</b> <code>llms.txt</code> (DE) + <code>dateModified</code> + Speakable. <b class="rest">Rest:</b> „Quick-Facts"-Block; <code>sameAs</code> (Betreiber-env → Entitäts-Disambiguierung für LLMs).</div></div>
+  <div class="row"><span class="app wv">wv 1,6</span><div><b>Begründung:</b> extrahierbare FAQ, Speakable, entitätsklare JSON-LD, zitierfähige Summary-Sätze. <b class="fix">✓ Umgesetzt (Iter 1+8):</b> <code>llms.txt</code> (force-static, EN) + <b>Quick-Facts-<code>&lt;dl&gt;</code></b> (Country/Coordinates/Time zone/Now/Today, EN x-default). <b class="rest">Rest:</b> —.</div></div>
+  <div class="row"><span class="app wg">wg 1,6</span><div><b>Begründung:</b> FAQPage + Place-Entität. <b class="fix">✓ Umgesetzt (Iter 1+8):</b> <code>llms.txt</code> (DE) + <code>dateModified</code> + Speakable + <b>Quick-Facts-<code>&lt;dl&gt;</code></b> in allen 15 Locales. <b class="rest">Rest:</b> <code>sameAs</code> (Betreiber-env → Entitäts-Disambiguierung für LLMs).</div></div>
 </div>
 
 <div class="cat">
@@ -219,7 +224,7 @@
 <div class="cat">
   <h4><span class="num">13</span> SERP-Features &amp; Social</h4>
   <div class="row"><span class="app wv">wv 1,4</span><div><b>Begründung:</b> dynamische per-City-OG-Cards, FAQ-Rich-Results, Sitelinks-Searchbox (SearchAction), Breadcrumbs, vollständige OG/Twitter. <b class="fix">✓ Umgesetzt (Iter 3):</b> <code>twitter.images</code> auf Sekundärseiten (climate/history/outdoor) gesetzt.</div></div>
-  <div class="row"><span class="app wg">wg 2,0</span><div><b>Begründung:</b> per-City-OG-Cards, FAQ, Breadcrumbs, OG/Twitter überall. <b class="rest">Rest:</b> Sitelinks-Searchbox (<code>SearchAction</code>) braucht eine echte Suchergebnis-Seite — die Suche ist aktuell Direct-Nav-Autocomplete (<code>SearchBox</code> → <code>router.push</code> direkt auf die City-Seite, keine <code>?q=</code>-Ergebnisseite). Ehrlich erst nach Bau dieser Seite; FAQ/Breadcrumb auf Section-Roots offen.</div></div>
+  <div class="row"><span class="app wg">wg 1,6</span><div><b>Begründung:</b> per-City-OG-Cards, FAQ, Breadcrumbs, OG/Twitter überall. <b class="fix">✓ Umgesetzt (Iter 10):</b> echte SSR-Suchergebnisseite <code>/[locale]/suche?q=</code> gebaut (nutzt <code>searchPlaces</code>, noindex, lokalisiert, resilient) → <code>SearchAction</code>/Sitelinks-Searchbox jetzt ehrlich aktiv; <b>✓ (Iter 7):</b> Breadcrumb auf Section-Roots. <b class="rest">Rest:</b> —.</div></div>
 </div>
 
 <div class="cat">
@@ -231,25 +236,20 @@
 <!-- ===================== ROADMAP ===================== -->
 <h2>Rest-Roadmap zu literal „sehr gut" (≤ 1,5) auf jeder Dimension</h2>
 
-<div class="note ok" style="border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.08)"><b style="color:var(--wv)">weathervio — verbleibend (nach Iter 1–6):</b>
+<div class="note ok" style="border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.08)"><b style="color:var(--wv)">weathervio — verbleibend (nach Iter 1–11):</b>
 <ul class="road">
-  <li class="done"><b>✓ Content-Substanz</b> (evergreen Klima-Narrativ), <b>✓ AEO</b> (llms.txt), <b>✓ PWA-Bug</b>, <b>✓ twitter.images</b> — umgesetzt.</li>
-  <li><b>Bild-Pipeline (Dim 4):</b> <code>next/image</code> + echte Ortsfotos → Bild-Suche + LCP.</li>
-  <li><b>AEO (Dim 9):</b> kompakter „Quick-Facts"-Block je Seite.</li>
-  <li><b>i18n-Tiefe (Dim 8):</b> Forecast-Varianten + vertikale/kontextuelle Links + ja/zh/ko/vi über EN hinaus.</li>
+  <li class="done"><b>✓ Content-Substanz</b> (evergreen Klima-Narrativ), <b>✓ AEO</b> (llms.txt), <b>✓ PWA-Bug</b>, <b>✓ twitter.images</b>, <b>✓ Quick-Facts</b> (Iter 8), <b>✓ Varianten-Nav lokalisiert</b> (Iter 11), <b>✓ CWV geprüft</b> (bildlos/SVG → next/image gegenstandslos, Iter 9) — umgesetzt.</li>
+  <li><b>i18n-Tiefe (Dim 8):</b> vertikale Familien (outdoor/history/faq/climate) lokalisieren = eigenes Seitenbaum-Projekt; ja/zh/ko/vi native nachziehen.</li>
   <li><b>Resilienz (Dim 3):</b> optionales Pop-Gate im Geocode-Fallback gegen Soft-404.</li>
-  <li><b>Politur:</b> Title-Länge Longtail, CDN-Cache-Header, per-Ort-<code>lastmod</code>.</li>
+  <li><b>Politur:</b> Title-Länge Longtail, per-Ort-<code>lastmod</code>.</li>
   <li><b>Betreiber (nicht Code):</b> Impressum-Adresse (<code>SITE_ADDRESS</code>), benannter Experte, reale <code>sameAs</code>, Backlinks, GSC.</li>
 </ul>
 </div>
 
-<div class="note warn" style="border-color:rgba(192,132,252,.45);background:rgba(192,132,252,.10)"><b style="color:var(--wg)">wettergetter.de — verbleibend (nach Iter 1–6):</b>
+<div class="note warn" style="border-color:rgba(192,132,252,.45);background:rgba(192,132,252,.10)"><b style="color:var(--wg)">wettergetter.de — verbleibend (nach Iter 1–11):</b>
 <ul class="road">
-  <li class="done"><b>✓ DB-Down-Resilienz</b> (503), <b>✓ Service Worker</b>, <b>✓ i18n-Entdeutschung</b>, <b>✓ dateModified/Speakable/publisher</b>, <b>✓ Section-Gating</b>, <b>✓ LCP-Hero</b> — umgesetzt.</li>
-  <li><b>i18n-Body (Dim 8):</b> vollständige <b>native Prosa-Übersetzung</b> der Narrative für die 12 Locales (Muttersprachler-Review) → dann 1,5.</li>
-  <li><b>On-Page (Dim 7):</b> semantische <code>h2</code> statt <code>CardTitle</code>-Divs; Breadcrumb auf Section-Roots.</li>
-  <li><b>SERP/Struktur (Dim 5/13):</b> echte Suchergebnis-Seite bauen → dann ehrliche <code>SearchAction</code>/Sitelinks-Searchbox; FAQ/Breadcrumb auf Sections.</li>
-  <li><b>AEO (Dim 9):</b> „Quick-Facts"-Block.</li>
+  <li class="done"><b>✓ DB-Resilienz</b> (503), <b>✓ Service Worker</b>, <b>✓ i18n-Entdeutschung</b>, <b>✓ Speakable/publisher</b>, <b>✓ Section-Gating</b>, <b>✓ LCP-Hero</b>, <b>✓ Section-Breadcrumbs</b> (Iter 7), <b>✓ Quick-Facts</b> (Iter 8), <b>✓ Suchergebnis-Seite + SearchAction</b> (Iter 10) — umgesetzt.</li>
+  <li><b>i18n-Body (Dim 8) — einziger großer Rest:</b> vollständige <b>native Prosa-Übersetzung</b> der Narrative für die 12 Locales (Muttersprachler-Review) → dann 1,5.</li>
   <li><b>Betreiber (nicht Code):</b> Prod-Impressum-env, reale <code>sameAs</code>/Social, Backlinks (Embed-Widgets bewerben), GSC/Bing.</li>
 </ul>
 </div>
@@ -257,7 +257,7 @@
 <div class="note info"><b>Stärken beider Apps (bewahren):</b> striktes noindex-Quality-Gating mit Sitemap↔robots-Parität, self-canonical + reziprokes hreflang + x-default, SSR des kritischen Contents (+ jetzt DB-Down-Resilienz bei wg), content-treue JSON-LD (Org/WebSite/Breadcrumb/FAQ/Place/WebPage/Speakable), dichte interne Verlinkung, dynamische per-City-OG-Cards, First-Party-CWV-Telemetrie, Trust-Seiten, installierbare PWA. Das technische Fundament ist überdurchschnittlich; die letzten Hebel liegen bei <b>native Übersetzung, Betreiber-Trust-Daten und verdienter Autorität (Backlinks)</b>.</div>
 
 <footer>
-  Evidenzbasierter Audit (4 parallele Code-Analyse-Agenten, ~116 Kriterien) · Re-Grade nach 6 Optimierungs-Iterationen (alle auf <code>main</code>, versioniert &amp; getestet) · Betreiber-/Off-Page-Posten in <code>auswertung/seo-monitoring-und-offpage.md</code> · <code>auswertung/seo-audit.html</code>
+  Evidenzbasierter Audit (4 parallele Code-Analyse-Agenten, ~116 Kriterien) · Re-Grade nach 11 Optimierungs-Iterationen (alle auf <code>main</code>, versioniert &amp; getestet) · Betreiber-/Off-Page-Posten in <code>auswertung/seo-monitoring-und-offpage.md</code> · <code>auswertung/seo-audit.html</code>
 </footer>
 
 </div>
