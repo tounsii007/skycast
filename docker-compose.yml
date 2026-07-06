@@ -30,6 +30,29 @@ services:
   postgres:
     image: postgres:17-alpine
     container_name: skycast-postgres
+    # Performance tuning for the 7.4M-row place search — the stock postgres:alpine
+    # defaults (shared_buffers 128MB, work_mem 4MB, jit on) leave the search CPU-bound:
+    # the search query's sorts/DISTINCT/window steps spill to disk at 4MB, and JIT
+    # compiles every sub-second query for net loss. Measured on the real query: a common
+    # substring ("munich") dropped 106ms → 9ms, "san" 58ms → 39ms. Values are env-tunable
+    # so a bigger server can scale them (rule of thumb: shared_buffers ≈ 25% RAM,
+    # effective_cache_size ≈ 60% RAM). random_page_cost 1.1 + io_concurrency 200 assume SSD/NVMe.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=${PG_SHARED_BUFFERS:-2GB}
+      - -c
+      - effective_cache_size=${PG_EFFECTIVE_CACHE:-6GB}
+      - -c
+      - work_mem=${PG_WORK_MEM:-32MB}
+      - -c
+      - maintenance_work_mem=${PG_MAINT_WORK_MEM:-256MB}
+      - -c
+      - jit=off
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - effective_io_concurrency=200
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
       POSTGRES_USER: ${POSTGRES_USER:-skycast}
