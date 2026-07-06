@@ -183,6 +183,12 @@ services:
     #   bash deploy/gen-cert.sh   (deploy/certs/ is gitignored; mount real certs in prod)
     ports:
       - "${FRONTEND_PORT:-8080}:443"
+      # LOCAL-DEV ONLY: plain-HTTP mirror, bound to 127.0.0.1 (loopback) so it is NEVER
+      # internet-reachable. Lets a browser test client-side fetch()/search without trusting
+      # the self-signed cert — open http://127.0.0.1:${HTTP_PORT:-8081} (Weathervio) or
+      # http://wettergetter.lvh.me:${HTTP_PORT:-8081} (WetterGetter). See the plain-HTTP
+      # server blocks in deploy/nginx.conf. Do not expose port 80 like this in production.
+      - "127.0.0.1:${HTTP_PORT:-8081}:80"
     volumes:
       - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./deploy/certs:/etc/nginx/certs:ro
