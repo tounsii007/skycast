@@ -1,0 +1,158 @@
+<title>Produktions-Performance & Traffic — Skycast Suite</title>
+<style>
+  :root{
+    --bg:#0a0f1c; --panel:#111a2e; --panel2:#0d1526; --line:#1f2c45;
+    --ink:#e7eefb; --mut:#93a4c4; --dim:#5f719a;
+    --good:#34d399; --good-bg:#0c2a22; --warn:#fbbf24; --bad:#f87171;
+    --accent:#5b9dff; --accent2:#a78bfa;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.55;font-size:15px;
+    background-image:radial-gradient(900px 500px at 80% -10%,rgba(91,157,255,.10),transparent),
+                     radial-gradient(700px 400px at -10% 0%,rgba(167,139,250,.08),transparent);}
+  .wrap{max-width:1060px;margin:0 auto;padding:40px 22px 80px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:12px}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:30px;line-height:1.15;margin:.28em 0 .18em;text-wrap:balance;font-weight:750}
+  h2{font-size:20px;margin:44px 0 4px;font-weight:700;letter-spacing:-.01em}
+  h2 .n{font-family:var(--mono);color:var(--dim);font-size:14px;margin-right:.55em}
+  .sub{color:var(--mut);max-width:70ch}
+  .meta{color:var(--dim);font-size:13px;font-family:var(--mono);margin-top:10px}
+  section{border-top:1px solid var(--line);padding-top:6px}
+  section:first-of-type{border-top:none}
+  p{color:#cfd9ee;max-width:74ch}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px}
+  .card .lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+  .card .big{font-size:27px;font-weight:750;margin-top:6px;font-variant-numeric:tabular-nums}
+  .card .big small{font-size:14px;color:var(--dim);font-weight:500}
+  .card .hint{font-size:12.5px;color:var(--dim);margin-top:4px}
+  .g{color:var(--good)} .w{color:var(--warn)} .b{color:var(--bad)} .a{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+  .scroll{overflow-x:auto}
+  th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;
+    position:sticky;top:0;background:var(--panel2)}
+  td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  tr:hover td{background:rgba(91,157,255,.04)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:1px 8px;border-radius:20px;
+    border:1px solid var(--line);color:var(--mut)}
+  .pill.ok{color:var(--good);border-color:#1c5040;background:var(--good-bg)}
+  .pill.fx{color:var(--accent);border-color:#274168;background:#0c1c33}
+  ul.clean{list-style:none;padding:0;margin:14px 0}
+  ul.clean li{padding:9px 0 9px 26px;border-bottom:1px solid var(--line);position:relative;color:#cfd9ee}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:16px;width:8px;height:8px;border-radius:50%;
+    background:var(--good);box-shadow:0 0 0 3px rgba(52,211,153,.15)}
+  ul.clean li.fix::before{background:var(--accent);box-shadow:0 0 0 3px rgba(91,157,255,.15)}
+  ul.clean li b{color:var(--ink)}
+  code{font-family:var(--mono);font-size:.9em;background:#0c1526;border:1px solid var(--line);
+    padding:1px 6px;border-radius:6px;color:#bcd0f0}
+  .note{background:#161022;border:1px solid #3a2a55;border-left:3px solid var(--accent2);
+    border-radius:10px;padding:14px 18px;margin:20px 0;color:#d8cdf0}
+  .note b{color:#efe8ff}
+  .bar{height:8px;border-radius:6px;background:#0c1526;overflow:hidden;display:inline-block;width:120px;vertical-align:middle}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--good))}
+  footer{margin-top:60px;border-top:1px solid var(--line);padding-top:18px;color:var(--dim);font-size:12.5px;font-family:var(--mono)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kick">Produktions-Messung · nginx-Edge · beide Apps</div>
+  <h1>Produktions-Performance, Traffic &amp; Cache</h1>
+  <div class="sub">Alle Container rebuildet, Inter-Container-Traffic verifiziert, Suche (24&nbsp;Städte/App) und alle Ansichten kalt&nbsp;→&nbsp;warm gemessen, Verzögerungen behoben und Cache über Mehrfach-Besuche belegt — komplett über den echten Produktions-Proxy <code>https://localhost:8080</code>.</div>
+  <div class="meta">Stand 2026-07-06 · weathervio v1.4.40 · wettergetter v2.2.178 · TTFB = Zeit bis Server „Daten bereit"</div>
+</header>
+
+<section>
+  <div class="cards">
+    <div class="card"><div class="lbl">Suche warm (beide)</div><div class="big g">~62<small> ms</small></div><div class="hint">24 Städte/App · alle HTTP 200</div></div>
+    <div class="card"><div class="lbl">wettergetter City — Repeat</div><div class="big g">190→28<small> ms</small></div><div class="hint">Edge-Micro-Cache · ~7× schneller</div></div>
+    <div class="card"><div class="lbl">Container getestet</div><div class="big a">6</div><div class="hint">alle healthy · 0 Fehler nach Fix</div></div>
+    <div class="card"><div class="lbl">Behobene Probleme</div><div class="big a">4</div><div class="hint">Widget-404 · Sitemap-Build · Cache · Healthcheck</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">01</span>Rebuild &amp; Traffic zwischen Containern</h2>
+  <p>Die geänderten Container wurden in Produktion neu gebaut und neu erstellt. nginx ist der einzige öffentliche Dienst und verteilt per <b>Host</b> und <b>Pfad</b> an die privaten Tiers — bewiesen über den <code>X-Upstream</code>-Header (jeweils eine andere Container-IP):</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Route</th><th>Ziel-Container</th><th>Netz</th><th class="num">TTFB</th><th>Ergebnis</th></tr></thead>
+    <tbody>
+      <tr><td><code>/</code> (weathervio)</td><td>frontend · 172.19.0.6</td><td>nur edge</td><td class="num">40 ms</td><td><span class="pill ok">200 Seiten</span></td></tr>
+      <tr><td><code>/api/geocode</code></td><td>backend · 172.19.0.2</td><td>edge + internal</td><td class="num">65 ms</td><td><span class="pill ok">200 Next-API</span></td></tr>
+      <tr><td><code>/api/v1/forecast</code></td><td>api · 172.19.0.4</td><td>edge + internal</td><td class="num">63 ms</td><td><span class="pill ok">200 · 110 KB JSON</span></td></tr>
+      <tr><td><code>wettergetter.* → /de/…</code></td><td>wetter-getter · 172.19.0.3</td><td>edge + internal</td><td class="num">28 ms</td><td><span class="pill ok">200 SSR</span></td></tr>
+      <tr><td>DB-Zugriff</td><td>postgres (nie publiziert)</td><td>nur internal</td><td class="num">—</td><td><span class="pill ok">isoliert</span></td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--mut);font-size:13.5px">Der <code>frontend</code>-Tier hängt bewusst <b>nur</b> am edge-Netz (kein Postgres); <code>backend</code>, <code>wetter-getter</code> und <code>api</code> zusätzlich am internal-Netz. Der api-Container lieferte live 110&nbsp;KB Wetter-JSON (Berlin 16,5&nbsp;°C) — das ist der echte Client→api-Pfad beider Frontends.</p>
+</section>
+
+<section>
+  <h2><span class="n">02</span>Suchlatenz — 24 Städte je App</h2>
+  <p>Groß-, Mittel- und Kleinstädte über mehrere Regionen (Berlin, London, Tokyo … Todtnau, Chebba, Borj&nbsp;Erras, Kleinlinden). Jede Query kalt (erster Treffer) und warm (Wiederholung, Cache). <b>Alle 48 Messungen HTTP 200.</b></p>
+  <div class="scroll"><table>
+    <thead><tr><th>App</th><th>Such-Endpunkt</th><th class="num">Ø kalt</th><th class="num">Ø warm</th><th class="num">Bereich warm</th><th>Cache-Wirkung</th></tr></thead>
+    <tbody>
+      <tr><td>weathervio</td><td><code>/api/geocode</code> (Open-Meteo-Proxy)</td><td class="num">96 ms</td><td class="num g">68 ms</td><td class="num">59–79 ms</td><td>bis 8×</td></tr>
+      <tr><td>wettergetter</td><td><code>/api/search</code> (Postgres, 7,4 M Zeilen)</td><td class="num">115 ms</td><td class="num g">59 ms</td><td class="num">39–88 ms</td><td>bis 5× · CDN-fähig je q,cc</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--mut);font-size:13.5px">Die einmaligen 8,5&nbsp;s aus einer früheren Messung waren nur der allererste Cold-Start direkt nach Container-Neustart (Verbindungs-Warmup) — im Normalbetrieb liegt die Suche bei ~60&nbsp;ms.</p>
+</section>
+
+<section>
+  <h2><span class="n">03</span>Ansichten &amp; Cache über Mehrfach-Besuche</h2>
+  <p>Die Kernfrage: <b>Wird es bei wiederholten Besuchen schneller?</b> — Bei weathervio und der Suche: ja (ISR/Proxy-Cache greift). Bei den wettergetter-City-Seiten war die Antwort zunächst <b>nein</b> (dynamisch, ~190&nbsp;ms bei jedem Besuch). Ein 45-s-Edge-Micro-Cache in nginx dreht das um:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>wettergetter-Ansicht</th><th class="num">warm — vorher</th><th class="num">warm — nachher</th><th class="num">Repeat-Speedup</th><th>Cache-Status</th></tr></thead>
+    <tbody>
+      <tr><td>Wetter (City)</td><td class="num w">~190 ms</td><td class="num g">~28 ms</td><td class="num">5,4–8,0×&nbsp; <span class="bar"><i style="width:88%"></i></span></td><td><span class="pill ok">HIT</span></td></tr>
+      <tr><td>14-Tage</td><td class="num w">~90 ms</td><td class="num g">~30 ms</td><td class="num">2,4–2,9×&nbsp; <span class="bar"><i style="width:60%"></i></span></td><td><span class="pill ok">HIT</span></td></tr>
+      <tr><td>Luftqualität</td><td class="num w">~75 ms</td><td class="num g">~27 ms</td><td class="num">2,4–5,0×&nbsp; <span class="bar"><i style="width:58%"></i></span></td><td><span class="pill ok">HIT</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>Direkter 5-Besuche-Test einer City-Seite: Besuch&nbsp;1 <span class="b">MISS 281&nbsp;ms</span> → Besuche&nbsp;2–5 <span class="g">HIT ~30&nbsp;ms</span>. weathervio-Ansichten waren schon vorher schnell (~35&nbsp;ms warm, ISR).</p>
+  <div class="note"><b>Warum sicher gecacht werden darf:</b> Die Seiten sind für jeden Besucher identisch (Consent &amp; Ads laufen client-seitig, kein <code>Set-Cookie</code>). RSC-Navigations-/Prefetch-Requests <b>umgehen</b> den Cache (Vary: RSC), Cookie-tragende Antworten bleiben ungecacht, und die Sicherheits-Header (<code>X-Frame-Options</code>, <code>nosniff</code>) sind pro Antwort neu deklariert. Wetter bleibt ≤&nbsp;45&nbsp;s frisch.</div>
+</section>
+
+<section>
+  <h2><span class="n">04</span>Behobene Verzögerungen &amp; Fehler</h2>
+  <ul class="clean">
+    <li class="fix"><b>Widget-Embed 404 in Produktion</b> — der Route-Handler <code>[locale]/widget</code> wurde ohne <code>generateStaticParams()</code> nicht in den Prod-Build aufgenommen (Next 16). Ergänzt → Widget rendert live (Berlin 15–18°), framebar, während City-Seiten <code>X-Frame: DENY</code> behalten. <span class="pill fx">weathergetter</span></li>
+    <li class="fix"><b>wettergetter City-Seiten ohne Repeat-Cache</b> — 45-s-Edge-Micro-Cache in nginx → Wiederbesuche ~7× schneller (siehe oben). <span class="pill fx">nginx</span></li>
+    <li class="fix"><b>Sitemap brach den Build ab</b> — <code>/sitemap.xml</code> forderte die DB zur Build-Zeit (die offline ist) und warf <code>DbUnavailableError</code>. Auf <code>force-dynamic</code> + graziöse Degradation umgestellt → Build läuft DB-frei, Sitemap immer live statt 24-h-Snapshot. <span class="pill fx">weathergetter</span></li>
+    <li class="fix"><b>Healthcheck spammte Error-Logs</b> — der weathervio-Healthcheck probte alle 15&nbsp;s <code>/api/map/anchors</code> (DB-abhängig) auf dem DB-losen <code>frontend</code>-Tier → 99&nbsp;Fehler/25&nbsp;min. Neuer dependency-freier <code>/api/healthz</code>-Liveness-Endpunkt. Nutzer-Impact war null (Karte lädt Labels korrekt via <code>backend</code>, 172 Anchors). <span class="pill fx">weathervio</span></li>
+  </ul>
+  <p style="color:var(--mut);font-size:13.5px">Container-Logs nach den Fixes: <code>backend</code>, <code>wetter-getter</code>, <code>api</code> = 0&nbsp;Fehler; <code>frontend</code>-Log-Rauschen mit dem Healthcheck-Rebuild beseitigt.</p>
+</section>
+
+<section>
+  <h2><span class="n">05</span>Sicherheit weiterhin aktiv (Live-geprüft)</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Kontrolle</th><th>Erwartung</th><th>Live-Ergebnis</th></tr></thead>
+    <tbody>
+      <tr><td>api Prod-Profil</td><td><code>SPRING_PROFILES_ACTIVE=prod</code></td><td><span class="pill ok">aktiv</span></td></tr>
+      <tr><td>Swagger in Prod aus</td><td><code>/v3/api-docs</code> → 404</td><td><span class="pill ok">404</span></td></tr>
+      <tr><td>Widget framebar</td><td>X-Frame omitted für <code>/…/widget</code></td><td><span class="pill ok">leer</span></td></tr>
+      <tr><td>City-Seiten Clickjacking-Schutz</td><td>X-Frame <code>DENY</code></td><td><span class="pill ok">DENY</span></td></tr>
+      <tr><td>Micro-Cache erhält Header</td><td>nosniff + X-Frame trotz HIT</td><td><span class="pill ok">intakt</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">06</span>Chrome-Test — Umgebungs-Hinweis</h2>
+  <div class="note" style="border-left-color:var(--warn);background:#1c1608;border-color:#4a3a12">
+    <b>Kaspersky Plus</b> auf diesem Rechner terminiert HTTPS (MITM-Scan) und blockt das selbst-signierte <code>localhost</code>-Zertifikat mit einer eigenen „nicht vertrauenswürdig"-Seite. Der einmalige Bypass greift nicht dauerhaft. Der persistente Fix — das localhost-Cert zu Kaspersky-Vertrauen hinzufügen <i>oder</i> den HTTPS-Scan für <code>localhost</code> pausieren — ist eine <b>Sicherheitseinstellung</b>, die ich nicht autonom ändere. Die vollständige serverseitige Verifikation lief deshalb über den echten Prod-Proxy (curl über nginx, identischer Datenpfad wie der Browser). Sag Bescheid, wenn du das Cert freigeben willst — dann teste ich die visuelle Darstellung direkt in Chrome nach.
+  </div>
+</section>
+
+<footer>
+  Skycast Suite · Produktions-Messung über nginx-Edge · beide Apps · 24 Städte × 2 · alle Ansichten kalt→warm · 2026-07-06
+</footer>
+</div>
