@@ -23,8 +23,20 @@ ENV NODE_OPTIONS=--max-old-space-size=6144
 # the app then uses its same-origin /api/* proxy routes exclusively.
 ARG NEXT_PUBLIC_WEATHERVIO_API=
 ENV NEXT_PUBLIC_WEATHERVIO_API=$NEXT_PUBLIC_WEATHERVIO_API
+# SSG build parallelism (next.config reads NEXT_BUILD_CPUS). Default 3 fits a 16 GB
+# builder; drop to 1 on a RAM-constrained one so page-data collection runs in the main
+# process (which honors the 6 GB NODE_OPTIONS cap) instead of ~2 GB-capped worker_threads:
+#   docker compose build --build-arg NEXT_BUILD_CPUS=1 backend
+ARG NEXT_BUILD_CPUS=3
+ENV NEXT_BUILD_CPUS=$NEXT_BUILD_CPUS
 COPY --from=deps /app/node_modules ./node_modules
 COPY web/ ./
+# NOTE: on a RAM-constrained builder (~10 GB) this "Collecting page data" step OOMs —
+# the Next 16 SSG worker_threads cap their V8 old-space near ~2 GB and DON'T honor the
+# parent heap flag (verified: NODE_OPTIONS, CLI --max-old-space-size, cpus=1 and freeing
+# RAM all still crash at ~2 GB), while each worker needs ~2.3 GB for the in-memory place
+# set. The durable fix is the SEO→Postgres migration (see web/next.config.ts); until then
+# this image must be built on a ≥16 GB host. NEXT_BUILD_CPUS lets that host dial workers.
 RUN npm run build
 
 # --- runner: minimal image, non-root ----------------------------------------

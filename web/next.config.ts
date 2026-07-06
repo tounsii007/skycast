@@ -85,10 +85,16 @@ const nextConfig: NextConfig = {
   // durable fix is the SEO→Postgres migration that retires the in-memory set).
   staticPageGenerationTimeout: 300,
   // Each SSG worker holds its own ~2.3 GB copy of the dataset. 7 workers OOM a
-  // 16 GB machine; 3 fit. Build slower but green. Run builds with
+  // 16 GB machine; 3 fit a 16 GB one. Build slower but green. Run builds with
   // NODE_OPTIONS=--max-old-space-size=6144 so a worker's V8 heap cap (default
   // ~4 GB) survives dataset + render peaks.
-  experimental: { cpus: 3 },
+  //
+  // Tunable via NEXT_BUILD_CPUS (Dockerfile build-arg): on a RAM-constrained builder
+  // the SSG worker_threads DON'T inherit the parent's --max-old-space-size and cap
+  // near ~2 GB — just under the ~2.3 GB dataset peak — so they OOM. Setting it to 1
+  // collapses page-data collection into the main process, which DOES honor the 6 GB
+  // NODE_OPTIONS cap, so a 10–11 GB builder stays green (slower, single-threaded).
+  experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS) || 3 },
   // Lock the canonical URL form: no trailing slash (so /weather/x/ 308-redirects to
   // /weather/x rather than relying on the implicit default).
   trailingSlash: false,

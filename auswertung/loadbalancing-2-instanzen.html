@@ -1,0 +1,147 @@
+<title>Load-Balancing mit 2 Instanzen — Skycast Suite</title>
+<style>
+  :root{
+    --bg:#0a0f1c; --panel:#111a2e; --panel2:#0d1526; --line:#1f2c45;
+    --ink:#e7eefb; --mut:#93a4c4; --dim:#5f719a;
+    --good:#34d399; --good-bg:#0c2a22; --warn:#fbbf24; --bad:#f87171;
+    --accent:#5b9dff; --accent2:#a78bfa; --i1:#5b9dff; --i2:#a78bfa;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:15px;
+    background-image:radial-gradient(900px 500px at 82% -10%,rgba(91,157,255,.10),transparent),
+                     radial-gradient(700px 400px at -10% 0%,rgba(167,139,250,.08),transparent);}
+  .wrap{max-width:1060px;margin:0 auto;padding:40px 22px 80px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:12px}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:30px;line-height:1.15;margin:.28em 0 .18em;text-wrap:balance;font-weight:750}
+  h2{font-size:20px;margin:44px 0 4px;font-weight:700;letter-spacing:-.01em}
+  h2 .n{font-family:var(--mono);color:var(--dim);font-size:14px;margin-right:.55em}
+  .sub{color:var(--mut);max-width:72ch}
+  .meta{color:var(--dim);font-size:13px;font-family:var(--mono);margin-top:10px}
+  section{border-top:1px solid var(--line);padding-top:6px}
+  p{color:#cfd9ee;max-width:74ch}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card .lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+  .card .big{font-size:26px;font-weight:750;margin-top:6px;font-variant-numeric:tabular-nums}
+  .card .big small{font-size:14px;color:var(--dim);font-weight:500}
+  .card .hint{font-size:12.5px;color:var(--dim);margin-top:4px}
+  .g{color:var(--good)} .w{color:var(--warn)} .b{color:var(--bad)} .a{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+  .scroll{overflow-x:auto}
+  th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;background:var(--panel2)}
+  td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  tr:hover td{background:rgba(91,157,255,.04)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mut)}
+  .pill.ok{color:var(--good);border-color:#1c5040;background:var(--good-bg)}
+  .pill.i1{color:var(--i1);border-color:#274168;background:#0c1c33}
+  .pill.i2{color:var(--i2);border-color:#3a2a55;background:#161022}
+  .split{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line);max-width:340px;font-family:var(--mono);font-size:12px}
+  .split>div{display:flex;align-items:center;justify-content:center;color:#04121f;font-weight:700}
+  .split .a1{background:var(--i1)} .split .a2{background:var(--i2)}
+  ul.clean{list-style:none;padding:0;margin:14px 0}
+  ul.clean li{padding:9px 0 9px 26px;border-bottom:1px solid var(--line);position:relative;color:#cfd9ee}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(52,211,153,.15)}
+  ul.clean li b{color:var(--ink)}
+  code{font-family:var(--mono);font-size:.9em;background:#0c1526;border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#bcd0f0}
+  .note{background:#161022;border:1px solid #3a2a55;border-left:3px solid var(--accent2);border-radius:10px;padding:14px 18px;margin:20px 0;color:#d8cdf0}
+  .note.w{background:#1c1608;border-color:#4a3a12;border-left-color:var(--warn);color:#efe0c0}
+  .note b{color:#efe8ff}
+  .bar{height:8px;border-radius:6px;background:#0c1526;overflow:hidden;display:inline-block;width:110px;vertical-align:middle}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--good))}
+  footer{margin-top:60px;border-top:1px solid var(--line);padding-top:18px;color:var(--dim);font-size:12.5px;font-family:var(--mono)}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kick">Horizontale Skalierung · 2 Replicas/App · nginx Round-Robin</div>
+  <h1>Load-Balancing mit zwei Server-Instanzen</h1>
+  <div class="sub">Jede App-Ebene auf <b>2 Instanzen</b> skaliert. Verifiziert: die Instanzen übernehmen Anfragen <b>abwechselnd</b>, greifen auf <b>eine gemeinsame Postgres-Instanz</b> und <b>einen gemeinsamen Edge-Cache</b> zu. Suche über 20 Weltstädte × 3 Iterationen je App gemessen, Logs beider Instanzen geprüft.</div>
+  <div class="meta">2026-07-06 · nginx Docker-DNS-Round-Robin · Messung über den Prod-Proxy https://localhost:8080</div>
+</header>
+
+<section>
+  <div class="cards">
+    <div class="card"><div class="lbl">Round-Robin weathervio</div><div class="big g">50 / 50</div><div class="hint">backend .3/.4 — 10:10 exakt</div></div>
+    <div class="card"><div class="lbl">Suche warm (shared cache)</div><div class="big g">27×</div><div class="hint">wettergetter 0,55s→0,02s</div></div>
+    <div class="card"><div class="lbl">Gemeinsame Postgres</div><div class="big a">1</div><div class="hint">alle 4 Replicas → 172.21.0.2</div></div>
+    <div class="card"><div class="lbl">Fehler in Instanz-Logs</div><div class="big g">0</div><div class="hint">alle 4 Replicas sauber</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">01</span>Topologie — 2 Instanzen je Ebene</h2>
+  <p>Über <code>docker compose up --scale backend=2 --scale frontend=2 --scale wetter-getter=2</code>. nginx nutzt Variable-Upstream + Docker-DNS-Resolver, sodass jede Anfrage per Round-Robin auf eine der beiden Replicas geht — kein Neustart des Proxys nötig.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Ebene</th><th>Instanz 1</th><th>Instanz 2</th><th>Rolle</th><th>Netze</th></tr></thead>
+    <tbody>
+      <tr><td>weathervio Seiten</td><td><span class="pill i1">frontend .9</span></td><td><span class="pill i2">frontend .7</span></td><td>SSR-Seiten</td><td>edge</td></tr>
+      <tr><td>weathervio API/Suche</td><td><span class="pill i1">backend .4</span></td><td><span class="pill i2">backend .3</span></td><td>Next-API + DB-Routen</td><td>edge + internal</td></tr>
+      <tr><td>wettergetter</td><td><span class="pill i1">wetter-getter .8</span></td><td><span class="pill i2">wetter-getter .6</span></td><td>SSR + Suche</td><td>edge + internal</td></tr>
+      <tr><td>gemeinsam</td><td colspan="2"><span class="pill ok">postgres 172.21.0.2</span> · <span class="pill ok">nginx Edge-Cache</span></td><td>DB + Cache</td><td>internal / proxy</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">02</span>Übernehmen die Instanzen abwechselnd? — Ja</h2>
+  <p>20 eindeutige Such-Queries (Cache-MISS erzwingt echten Instanz-Treffer). Die <code>X-Upstream</code>-Verteilung zeigt sauberes Abwechseln:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>App / Endpunkt</th><th>Instanz-Verteilung (20 Anfragen)</th><th class="num">Balance</th></tr></thead>
+    <tbody>
+      <tr><td>weathervio <code>/api/geocode</code></td>
+        <td><div class="split"><div class="a1" style="width:50%">backend .4 = 10</div><div class="a2" style="width:50%">.3 = 10</div></div></td>
+        <td class="num g">50 / 50</td></tr>
+      <tr><td>wettergetter <code>/api/search</code></td>
+        <td><div class="split"><div class="a1" style="width:60%">wg .6 = 12</div><div class="a2" style="width:40%">.8 = 8</div></div></td>
+        <td class="num g">60 / 40</td></tr>
+      <tr><td>weathervio <code>/</code> (Seiten)</td>
+        <td><div class="split"><div class="a1" style="width:60%">frontend .7</div><div class="a2" style="width:40%">.9</div></div></td>
+        <td class="num">wechselnd</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--mut);font-size:13.5px">Docker-DNS-Round-Robin ist statistisch, nicht streng alternierend — über 20 Anfragen landet es sehr nah an 50/50.</p>
+</section>
+
+<section>
+  <h2><span class="n">03</span>Suche messen — 20 Weltstädte × 3 Iterationen</h2>
+  <p>New York, Tokyo, London, Paris, Berlin, Sydney, Kairo, Mumbai, São Paulo, Moskau, Peking, Lagos, Mexiko-Stadt, Istanbul, Bangkok, Toronto, Dubai, Singapur, Buenos Aires, Nairobi. Iteration 1 = kalt (MISS, Instanz-Treffer), Iterationen 2–3 = aus dem geteilten Cache.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>App</th><th class="num">Iter 1 (kalt)</th><th class="num">Iter 2 (Cache)</th><th class="num">Iter 3 (Cache)</th><th class="num">Speedup</th><th>alle 200</th></tr></thead>
+    <tbody>
+      <tr><td>weathervio (Open-Meteo-Proxy)</td><td class="num">Ø 0,087 s</td><td class="num g">Ø 0,021 s</td><td class="num g">Ø 0,019 s</td><td class="num">~4× &nbsp;<span class="bar"><i style="width:40%"></i></span></td><td><span class="pill ok">✓</span></td></tr>
+      <tr><td>wettergetter (Postgres, 7,4 M Zeilen)</td><td class="num w">Ø 0,548 s</td><td class="num g">Ø 0,020 s</td><td class="num g">Ø 0,024 s</td><td class="num">~27× &nbsp;<span class="bar"><i style="width:96%"></i></span></td><td><span class="pill ok">✓</span></td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--mut);font-size:13.5px">120 Anfragen gesamt, alle HTTP 200. wettergetter-Kaltsuche schwankt 0,19–0,90 s (DB-Scan über 7,4 M Zeilen für unbekannte Queries) — der geteilte Cache glättet das auf ~0,02 s.</p>
+</section>
+
+<section>
+  <h2><span class="n">04</span>Geteilter Cache &amp; geteilte Postgres — belegt</h2>
+  <ul class="clean">
+    <li><b>Ein Cache für beide Instanzen:</b> Eine Query, die Instanz A auflöst (MISS), wird am Proxy gecacht und danach als <span class="g">HIT</span> für <i>alle</i> Clients ausgeliefert — ohne eine Instanz zu treffen. Beweis: <code>geocode?q=paris</code> → MISS via backend .4, dann 4× HIT; <code>search?q=lyon</code> → MISS via wg .6, dann 4× HIT. Es gibt also EINEN Cache (den des Proxys), nicht zwei Container-Caches.</li>
+    <li><b>Eine Postgres für alle Replicas:</b> alle vier Replicas lösen den Hostnamen <code>postgres</code> auf dieselbe IP <code>172.21.0.2</code> auf; <code>pg_stat_activity</code> zeigt aktive Verbindungen beider wetter-getter-Replicas (172.21.0.5 + .6) zur selben DB.</li>
+    <li><b>Netz-Isolation bleibt:</b> die Frontend-Seiten-Replicas hängen nur am edge-Netz (kein DB-Zugriff); nur die DB-nutzenden Ebenen sind zusätzlich am internal-Netz.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">05</span>Logs beider Instanzen — was ist auffällig?</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Instanz</th><th class="num">Fehler</th><th class="num">Warnungen</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>backend-1 / backend-2</td><td class="num g">0</td><td class="num g">0</td><td><span class="pill ok">sauber</span></td></tr>
+      <tr><td>wetter-getter-1 / -2</td><td class="num g">0</td><td class="num g">0</td><td><span class="pill ok">sauber</span></td></tr>
+      <tr><td>frontend-1 / frontend-2</td><td class="num g">0</td><td class="num g">0</td><td><span class="pill ok">sauber (Healthcheck-Fix)</span></td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Einzige Auffälligkeit:</b> die wettergetter-<i>Kalt</i>suche ist DB-gebunden (0,5–0,9 s je unbekannter Query, 7,4-M-Zeilen-Scan). Für Wiederholungen irrelevant (geteilter Cache → ~0,02 s), aber bei sehr vielen einzigartigen Erst-Queries wäre ein Volltext-/Trigram-Index der nächste Hebel. weathervio-Kaltsuche ist mit ~0,09 s unkritisch (Upstream-Proxy statt DB).</p>
+</section>
+
+<footer>
+  Skycast Suite · 2 Instanzen je Ebene · nginx Round-Robin · 20 Weltstädte × 3 Iterationen × 2 Apps · gemeinsame Postgres + Edge-Cache · 2026-07-06
+</footer>
+</div>
