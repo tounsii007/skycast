@@ -4,11 +4,11 @@ import { CHUNK, STATIC, nonCityCategories, localizableSet } from "@/lib/seo/site
 import { cityChunkBoundaries, indexableCityPathsAfter } from "@/lib/db/seo";
 
 /**
- * NAMED category sitemap chunks, served at /sitemaps/<category>-<chunk>.xml and
- * enumerated by the index at /sitemap-index.xml. Segmenting by category (cities,
- * countries, airports, air-quality, pollen, climate, best-weather, travel, maps,
- * news, events, + internal regions/variants/compare/core) lets Google Search Console
- * report index coverage PER page-type instead of one opaque flat stream.
+ * The URL-chunk sitemaps, served at /sitemaps/<category>-<chunk>.xml and listed by the
+ * FLAT index at /sitemap.xml. Segmenting by category (cities, countries, airports,
+ * air-quality, pollen, climate, best-weather, travel, maps, news, events, compare-picks
+ * + internal regions/variants/compare/core) lets Google Search Console report index
+ * coverage PER page-type. (No sub-index layer — Google rejects nested sitemap indexes.)
  *
  * ISR (revalidate) — NOT build-static: the `cities` category streams from Postgres,
  * which is unreachable during `docker build` (the image builds offline). Rendering on
@@ -69,21 +69,21 @@ async function entriesFor(category: string, chunk: number): Promise<Entry[] | nu
 
 export async function GET(_req: Request, ctx: { params: Promise<{ file: string }> }): Promise<Response> {
   const { file } = await ctx.params;
-  // <category>-<chunk>.xml — greedy category so hyphenated keys (air-quality, best-weather) parse.
+  const now = new Date();
+  const lastmod = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
+  ).toISOString();
+  const headers = {
+    "Content-Type": "application/xml; charset=utf-8",
+    "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+  };
+
+  // <category>-<chunk>.xml — greedy category so hyphenated keys (air-quality,
+  // best-weather, compare-picks) parse; the trailing -<digits> is the chunk index.
   const m = /^(.+)-(\d+)\.xml$/.exec(file);
   if (!m) return new Response("Not found", { status: 404 });
   const [, category, chunkStr] = m;
   const entries = await entriesFor(category, Number(chunkStr));
   if (entries === null) return new Response("Not found", { status: 404 });
-  const now = new Date();
-  const lastmod = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
-  ).toISOString();
-  const xml = urlset(entries, lastmod, localizableSet());
-  return new Response(xml, {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
-    },
-  });
+  return new Response(urlset(entries, lastmod, localizableSet()), { headers });
 }

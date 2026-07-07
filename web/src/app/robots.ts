@@ -6,10 +6,11 @@ import { SITE_URL } from "@/lib/site";
  * app surface, but keep crawlers out of the JSON API routes (no SEO value, and
  * they hit upstream rate limits). Points to the sitemap INDEX for discovery.
  *
- * The sitemap is segmented by CATEGORY into /sitemaps/<category>-<chunk>.xml files
- * (app/sitemaps/[file]/route.ts); the crawlable index listing them lives at
- * /sitemap-index.xml (app/sitemap-index.xml/route.ts) and that is what we advertise
- * here. (/sitemap.xml is reserved by Next's metadata convention — we don't use it.)
+ * 3-level sitemap hierarchy: the main index is at the conventional /sitemap.xml
+ * (app/sitemap.xml/route.ts) → per-category sub-indexes /sitemaps/<category>.xml →
+ * URL chunks /sitemaps/<category>-<chunk>.xml (app/sitemaps/[file]/route.ts). We
+ * advertise /sitemap.xml (the URL crawlers auto-probe). The old /sitemap-index.xml
+ * 308-redirects to it.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -18,7 +19,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/",
     },
-    sitemap: `${SITE_URL}/sitemap-index.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   };
 }
