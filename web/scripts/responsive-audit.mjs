@@ -52,7 +52,22 @@ const VIEWS = [
   { name: "ski", path: "/ski/zermatt" },
   { name: "air-quality", path: "/air-quality", langs: ["en"] },
   { name: "pollen", path: "/pollen", langs: ["en"] },
+  // Content / marketing / legal pages (mostly static text; shared shell components).
+  { name: "news", path: "/news/weather" },
+  { name: "event", path: "/event-weather/oktoberfest" },
+  { name: "best-time", path: "/best-time-to-visit/spain" },
+  { name: "best-weather-cycling", path: "/best-weather-for-cycling" },
+  { name: "maps-rain", path: "/maps/rain" },
+  { name: "about", path: "/about" },
+  { name: "faq", path: "/faq" },
+  { name: "contact", path: "/contact" },
+  { name: "imprint", path: "/imprint" },
+  { name: "privacy", path: "/privacy" },
+  { name: "weather-records", path: "/weather-records" },
 ];
+const CONTENT = new Set([
+  "news", "event", "best-time", "best-weather-cycling", "maps-rain", "about", "faq", "contact", "imprint", "privacy", "weather-records",
+]);
 // city-weather/country/beach/ski load the ~2.3 GB world dataset and can OOM the
 // dev server on a RAM-starved box, so they are audited via code, not live here.
 const CORE = new Set([
@@ -68,6 +83,7 @@ let views;
 if (group === "core") views = VIEWS.filter((v) => CORE.has(v.name));
 else if (group === "all") views = VIEWS;
 else if (group === "seo") views = VIEWS.filter((v) => SEO.has(v.name));
+else if (group === "content") views = VIEWS.filter((v) => CONTENT.has(v.name));
 else views = VIEWS.filter((v) => group.split(",").includes(v.name));
 
 const OUT = `C:/tmp/sc/resp/${group.replace(/\W+/g, "_")}`;
