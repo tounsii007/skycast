@@ -94,7 +94,17 @@ const nextConfig: NextConfig = {
   // near ~2 GB — just under the ~2.3 GB dataset peak — so they OOM. Setting it to 1
   // collapses page-data collection into the main process, which DOES honor the 6 GB
   // NODE_OPTIONS cap, so a 10–11 GB builder stays green (slower, single-threaded).
-  experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS) || 3 },
+  experimental: {
+    cpus: Number(process.env.NEXT_BUILD_CPUS) || 3,
+    // Dev escape hatch: on slow disks the Turbopack persistent FS cache does
+    // multi-minute blocking writes that stall the dev server. Set NO_TP_FS_CACHE=1
+    // to keep the dev cache in memory only (default behaviour is unchanged).
+    ...(process.env.NO_TP_FS_CACHE ? { turbopackFileSystemCacheForDev: false } : {}),
+  },
+  // Dev escape hatch: run an isolated second dev server (own build dir → own dev
+  // lock) alongside another session's server for responsive screenshotting.
+  // AUDIT_DISTDIR=.next-audit yields a distinct .next-audit/dev lock. Inert otherwise.
+  ...(process.env.AUDIT_DISTDIR ? { distDir: process.env.AUDIT_DISTDIR } : {}),
   // Lock the canonical URL form: no trailing slash (so /weather/x/ 308-redirects to
   // /weather/x rather than relying on the implicit default).
   trailingSlash: false,
