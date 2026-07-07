@@ -701,9 +701,16 @@ export async function sitemapChunkBounds(chunkSize: number): Promise<{ lo: numbe
   if (!p) throw new DbUnavailableError(); // outage → 5xx sitemap (Google retries), not an empty one
   try {
     const { rows } = await p.query(
+      // DEDUPE by (country_code, slug): same-named indexable places collapse to ONE
+      // sitemap URL (the page folds them to the most-populous), so a place is never listed
+      // twice across chunks. Keep only the lowest-id row of each name group. Bounds and
+      // placesForIdRange apply the IDENTICAL dedupe so the id ranges never split a group.
       `SELECT min(id) AS lo, max(id) AS hi FROM (
          SELECT id, ((row_number() OVER (ORDER BY id)) - 1) / $1::bigint AS bucket
            FROM places WHERE NOT is_shadowed AND ${indexableSqlWhere("places")}
+             AND NOT EXISTS (SELECT 1 FROM places p2
+                   WHERE p2.country_code = places.country_code AND p2.slug = places.slug
+                     AND NOT p2.is_shadowed AND ${indexableSqlWhere("p2")} AND p2.id < places.id)
        ) t GROUP BY bucket ORDER BY lo`,
       [chunkSize]
     );
@@ -733,6 +740,9 @@ export async function placesForIdRange(lo: number, hi: number): Promise<SitemapP
         WHERE p.id BETWEEN $1 AND $2 AND NOT p.is_shadowed
           AND ${indexableSqlWhere("p")}
           AND COALESCE(p.population, 0) >= $3
+          AND NOT EXISTS (SELECT 1 FROM places p2
+                WHERE p2.country_code = p.country_code AND p2.slug = p.slug
+                  AND NOT p2.is_shadowed AND ${indexableSqlWhere("p2")} AND p2.id < p.id)
         ORDER BY p.id`,
       [lo, hi, sitemapMinPop()]
     );
