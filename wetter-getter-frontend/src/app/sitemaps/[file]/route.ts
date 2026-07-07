@@ -88,6 +88,29 @@ async function placeEntries(lo: number, hi: number): Promise<Entry[]> {
   return entries;
 }
 
+// Per-city AIR QUALITY pages (luftqualitaet/<country>/<city>). The section is indexable
+// for substantial places (same gate as the weather pages), and placesForIdRange already
+// filters to the indexable set + population threshold, so no noindex URL is ever listed.
+// One URL per place per locale, over the same keyset ranges as places-*.xml.
+// NOTE: only air-quality has per-city pages — airport, climate, best-weather, news and
+// event page types don't exist in this app yet, so no sitemap is emitted for them (a
+// sitemap must never list non-existent URLs).
+async function airQualityEntries(lo: number, hi: number): Promise<Entry[]> {
+  const places = await placesForIdRange(lo, hi);
+  const entries: Entry[] = [];
+  const seen = new Set<string>();
+  for (const p of places) {
+    if (!p.slug || !p.countrySlug) continue;
+    const key = `${p.countrySlug}/${p.slug}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    for (const l of LOCALES) {
+      entries.push({ loc: `${SITE}/${l}/${SECTIONS.air}/${p.countrySlug}/${p.slug}`, changefreq: "daily", priority: 0.8 });
+    }
+  }
+  return entries;
+}
+
 export async function GET(_req: Request, ctx: { params: Promise<{ file: string }> }) {
   const { file } = await ctx.params;
   const lastmod = new Date().toISOString().slice(0, 10);
@@ -96,8 +119,10 @@ export async function GET(_req: Request, ctx: { params: Promise<{ file: string }
   if (file === "static.xml") {
     entries = await staticEntries();
   } else {
-    const m = /^places-(-?\d+)\.\.(-?\d+)\.xml$/.exec(file);
-    if (m) entries = await placeEntries(Number(m[1]), Number(m[2]));
+    const mp = /^places-(-?\d+)\.\.(-?\d+)\.xml$/.exec(file);
+    const ma = /^air-quality-(-?\d+)\.\.(-?\d+)\.xml$/.exec(file);
+    if (mp) entries = await placeEntries(Number(mp[1]), Number(mp[2]));
+    else if (ma) entries = await airQualityEntries(Number(ma[1]), Number(ma[2]));
   }
   if (!entries) return new NextResponse("Not found", { status: 404 });
 

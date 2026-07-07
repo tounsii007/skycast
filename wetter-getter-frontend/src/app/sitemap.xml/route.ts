@@ -32,6 +32,8 @@ export async function GET() {
   const files = [
     `${SITE}/sitemaps/static.xml`,
     ...bounds.map((b) => `${SITE}/sitemaps/places-${b.lo}..${b.hi}.xml`),
+    // Per-city air-quality (luftqualitaet) pages — same keyset ranges as the place chunks.
+    ...bounds.map((b) => `${SITE}/sitemaps/air-quality-${b.lo}..${b.hi}.xml`),
   ];
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
