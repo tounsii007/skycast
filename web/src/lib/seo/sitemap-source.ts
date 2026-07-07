@@ -40,95 +40,142 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/contact", priority: 0.3 },
 ];
 
-// Memoized so generateSitemaps() + each sitemap(id) call + the index route don't
-// rebuild the ~1 M list repeatedly during one build/revalidation.
-let cachedPaths: string[] | null = null;
+/**
+ * A NAMED sitemap category. The sitemap is now segmented by category so Google
+ * Search Console reports index coverage PER category (which page-type ranks, which
+ * doesn't) instead of one opaque flat chunk stream. Each `build()` reuses the exact
+ * same URL sources as before — only the GROUPING is new, so no URL changes.
+ * `priority` maps the product's category priority (⭐) to the sitemaps.org 0–1 scale.
+ */
+export interface SitemapCategory {
+  key: string;
+  priority: number;
+  build: () => string[];
+}
+
+const ACTIVITIES = ["hiking", "running", "cycling", "camping", "grilling"];
+const MAP_LAYERS = ["rain", "wind", "clouds", "temperature", "lightning"];
+const NEWS_TOPICS = ["weather", "heatwave-europe", "storm-germany"];
+
+// Built once (the source arrays are large) and memoized for the whole build/revalidation.
+let cachedCategories: SitemapCategory[] | null = null;
 // The subset of EN paths that have /<lang>/ variants — these entries carry hreflang
 // <xhtml:link> alternates instead of being emitted as N separate localized URLs.
 let cachedLocalizable: Set<string> | null = null;
 
-export function localizableSet(): Set<string> {
-  nonCityPaths();
-  return cachedLocalizable!;
-}
-
-// NON-CITY sitemap paths — everything EXCEPT the bulk /weather/<country>/<city> set,
-// which is now streamed from Postgres (keyset-paginated) in app/sitemap.ts instead of
-// materialised here. So this builds the (bounded) hubs, secondary page types, variants,
-// climate, compare, curated, etc. Still array-backed (locations.ts) for now.
-export function nonCityPaths(): string[] {
-  if (cachedPaths) return cachedPaths;
-  const out: string[] = [];
-  for (const p of shadowedCityPaths()) out.push(p); // region-qualified same-name twins
-  for (const p of allRegionPaths()) out.push(p); // /weather/<country>/<region> hubs
-  const countrySlugs = allCountrySlugs();
-  for (const s of countrySlugs) {
-    out.push(`/country/${s}`);
-    out.push(`/best-weather/${s}`); // live per-country ranking hub
-    out.push(`/weather-records/${s}`); // live country weather extremes
-  }
-  // Localized footprint: rather than emit N separate /<lang>/ URLs (which Google must
-  // then cluster on its own), the EN entry for each localizable path carries hreflang
-  // <xhtml:link> alternates (attached in sitemap() below). One <url> entry per place,
-  // every language declared — and the alternates don't count against the 50k/file cap.
-  // Localizable = the top cities (bounded) + every country & best-weather hub.
+function buildCategories(): SitemapCategory[] {
+  if (cachedCategories) return cachedCategories;
   const localizable = new Set<string>();
-  for (const p of topCityPaths(10000)) localizable.add(p);
+  const countrySlugs = allCountrySlugs();
+
+  // Countries (⭐⭐⭐⭐⭐) — localizable hubs.
+  const countries: string[] = [];
   for (const s of countrySlugs) {
+    countries.push(`/country/${s}`);
     localizable.add(`/country/${s}`);
+  }
+
+  // Best weather (⭐⭐⭐⭐⭐) — per-country ranking + records + global activity rankings.
+  const bestWeather: string[] = [];
+  for (const s of countrySlugs) {
+    bestWeather.push(`/best-weather/${s}`);
     localizable.add(`/best-weather/${s}`);
+    bestWeather.push(`/weather-records/${s}`);
   }
-  cachedLocalizable = localizable;
-  for (const p of allAirportPaths()) out.push(p); // /airport/<iata>
-  // Secondary per-city page types are listed only for the top cities (by pop) to
-  // keep the sitemap a reasonable size with ~630 k places — the long-tail villages
-  // still expose their /weather page (above) and reach these types via ISR +
-  // internal links from the city page.
-  // Secondary page types follow the secondary indexability gate (seoRobots, pop>=500),
-  // capped so the sitemap stays a sane size. cityPathsAbovePop guarantees every entry
-  // is pop>=500 → no noindex URLs ever land in the sitemap.
+  for (const a of ACTIVITIES) bestWeather.push(`/best-weather-for-${a}`);
+
+  // Top cities are localizable (bounded) — declared before the category builds use them.
+  for (const p of topCityPaths(10000)) localizable.add(p);
+
+  // Regions (internal, must be preserved) — region-qualified same-name twins +
+  // /weather/<country>/<region> hubs.
+  const regions: string[] = [...shadowedCityPaths(), ...allRegionPaths()];
+
+  // Airports (⭐⭐⭐⭐⭐).
+  const airports = allAirportPaths();
+
+  // Secondary per-city page types — only the top cities (pop>=500), so no noindex URL
+  // (all gated) and the sitemap stays a sane size. Split into named categories.
   const topCities = cityPathsAbovePop(500, 250_000);
-  for (const p of topCities) out.push(p.replace("/weather/", "/air-quality/"));
-  for (const p of topCities) out.push(p.replace("/weather/", "/pollen/"));
-  for (const p of topCities) out.push(p.replace("/weather/", "/outdoor/")); // activity scores
-  for (const p of topCities) out.push(p.replace("/weather/", "/faq/")); // auto FAQ pages
-  for (const p of topCities) out.push(p.replace("/weather/", "/history/")); // recent history
-  // Time-window forecast variants (/weather/<city>/{tomorrow,weekend,14-days,hourly}) —
-  // each is a self-canonical, distinct-title page (seoRobots threshold 1) with real
-  // "<city> weather tomorrow / hourly / weekend" search demand. Top cities by pop only,
-  // so the variant set stays demand-weighted rather than 4× every hamlet.
-  const variantCities = cityPathsAbovePop(1, 500_000);
-  for (const p of variantCities) {
-    for (const v of FORECAST_VARIANTS) out.push(`${p}/${v}`);
+  const airQuality = topCities.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
+  const pollen = topCities.map((p) => p.replace("/weather/", "/pollen/")); // ⭐⭐⭐⭐
+
+  // Variants (internal, preserved): activity/faq/history secondary pages + time-window
+  // forecast variants (/weather/<city>/{tomorrow,weekend,14-days,hourly}).
+  const variants: string[] = [];
+  for (const p of topCities) {
+    variants.push(p.replace("/weather/", "/outdoor/"));
+    variants.push(p.replace("/weather/", "/faq/"));
+    variants.push(p.replace("/weather/", "/history/"));
   }
-  // Global activity rankings.
-  for (const a of ["hiking", "running", "cycling", "camping", "grilling"]) out.push(`/best-weather-for-${a}`);
-  for (const ev of EVENT_SLUGS) out.push(`/event-weather/${ev}`); // curated events
-  for (const m of ["rain", "wind", "clouds", "temperature", "lightning"]) out.push(`/maps/${m}`); // weather maps
-  for (const t of ["weather", "heatwave-europe", "storm-germany"]) out.push(`/news/${t}`); // weather news
-  for (const s of skiSlugs()) out.push(`/ski/${s}`); // ski resorts
-  for (const s of beachSlugs()) out.push(`/beach/${s}`); // beaches
-  // Climate + best-time pages are ERA5-backed (rate-limited), so only the top
-  // cities are listed; the long tail is ISR-reachable via internal links.
+  const variantCities = cityPathsAbovePop(1, 500_000);
+  for (const p of variantCities) for (const v of FORECAST_VARIANTS) variants.push(`${p}/${v}`);
+
+  // Weather maps (⭐⭐⭐), News (⭐⭐⭐), Events (⭐⭐⭐).
+  const maps = MAP_LAYERS.map((m) => `/maps/${m}`);
+  const news = NEWS_TOPICS.map((t) => `/news/${t}`);
+  const events = EVENT_SLUGS.map((ev) => `/event-weather/${ev}`);
+
+  // Climate (⭐⭐⭐⭐⭐) + Travel (⭐⭐⭐⭐): ERA5-backed, top cities only; the long tail is
+  // ISR-reachable. Travel also carries best-time-to-visit + curated ski/beach.
+  const climate: string[] = [];
+  const travel: string[] = [];
   const climSeen = new Set<string>();
   for (const c of topWorldCities(2000)) {
     const s = citySlug(c);
     if (climSeen.has(s)) continue;
     climSeen.add(s);
-    out.push(`/climate/${s}`);
-    out.push(`/best-time-to-visit/${s}`);
+    climate.push(`/climate/${s}`);
+    travel.push(`/best-time-to-visit/${s}`);
   }
-  // Comparison pages: a BOUNDED, highest-value slice (showcase + top global-pool pairs).
-  // The full combinatorial set (~5M) stays robots-INDEXABLE (isIndexableComparePair) and
-  // reachable via internal links, but listing all of it ballooned the sitemap to ~5M URLs
-  // and timed out the build — so the sitemap lists only sitemapComparePairs().
-  for (const pair of sitemapComparePairs()) out.push(`/compare/${pair}`);
-  cachedPaths = out;
-  return out;
+  for (const s of skiSlugs()) travel.push(`/ski/${s}`);
+  for (const s of beachSlugs()) travel.push(`/beach/${s}`);
+
+  // Compare (internal, bounded showcase slice — the full ~5M set stays crawlable/indexable
+  // via internal links but would balloon the sitemap).
+  const compare = sitemapComparePairs().map((pair) => `/compare/${pair}`);
+
+  cachedLocalizable = localizable;
+  cachedCategories = [
+    { key: "countries", priority: 0.9, build: () => countries },
+    { key: "airports", priority: 0.9, build: () => airports },
+    { key: "climate", priority: 0.9, build: () => climate },
+    { key: "best-weather", priority: 0.9, build: () => bestWeather },
+    { key: "regions", priority: 0.8, build: () => regions },
+    { key: "air-quality", priority: 0.8, build: () => airQuality },
+    { key: "pollen", priority: 0.8, build: () => pollen },
+    { key: "travel", priority: 0.8, build: () => travel },
+    { key: "maps", priority: 0.7, build: () => maps },
+    { key: "variants", priority: 0.7, build: () => variants },
+    { key: "news", priority: 0.6, build: () => news },
+    { key: "events", priority: 0.6, build: () => events },
+    { key: "compare", priority: 0.6, build: () => compare },
+  ];
+  return cachedCategories;
 }
 
-/** Number of NON-CITY SEO sitemap chunks. The city chunks (DB keyset) are counted in
- *  app/sitemap.ts via lib/db/seo.indexableCityPathCount, since they're async. */
+/** All NON-CITY named categories (everything except the DB-streamed /weather city bulk). */
+export function nonCityCategories(): SitemapCategory[] {
+  return buildCategories();
+}
+
+/** Chunk count for one named category (0 if the key is unknown). */
+export function categoryChunkCount(key: string): number {
+  const c = buildCategories().find((cat) => cat.key === key);
+  return c ? Math.max(1, Math.ceil(c.build().length / CHUNK)) : 0;
+}
+
+export function localizableSet(): Set<string> {
+  buildCategories();
+  return cachedLocalizable!;
+}
+
+// Back-compat: the flat non-city list (all categories concatenated) + its chunk count.
+// Kept so existing importers/tests keep working; the sitemap routes use the categories.
+export function nonCityPaths(): string[] {
+  return buildCategories().flatMap((c) => c.build());
+}
+
 export function nonCityChunkCount(): number {
   return Math.max(1, Math.ceil(nonCityPaths().length / CHUNK));
 }
