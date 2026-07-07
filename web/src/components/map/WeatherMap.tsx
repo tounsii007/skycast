@@ -1078,7 +1078,7 @@ export function WeatherMap() {
 
       {/* Failure toast */}
       {(rvError || sampleError || cityError) && (
-        <div role="alert" className="pointer-events-auto absolute bottom-24 left-1/2 z-30 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 text-sm shadow-xl">
+        <div role="alert" className="pointer-events-auto absolute bottom-[calc(12rem_+_env(safe-area-inset-bottom))] left-1/2 z-30 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 text-sm shadow-xl lg:bottom-24">
           <span className="text-ink-soft">{t("map.unavailable")}</span>
           <button onClick={retryLoad} className="shrink-0 rounded-lg bg-brand/20 px-2.5 py-1 text-xs font-semibold text-brand transition hover:bg-brand/30">
             {t("map.retry")}
@@ -1187,7 +1187,7 @@ export function WeatherMap() {
       )}
 
       {/* Navigation cluster (right) — zoom + cities toggle + locate */}
-      <div className="pointer-events-auto absolute end-4 bottom-24 z-10 flex flex-col gap-1 rounded-2xl glass p-1">
+      <div className="pointer-events-auto absolute end-4 bottom-[calc(12rem_+_env(safe-area-inset-bottom))] z-10 flex flex-col gap-1 rounded-2xl glass p-1 lg:bottom-24">
         <button onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t("map.zoomIn")} title={t("map.zoomIn")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-veil hover:text-ink hover:scale-110 active:scale-95">
           <Plus className="size-5" />
         </button>
@@ -1220,7 +1220,7 @@ export function WeatherMap() {
       {/* Radar timeline (precip) — sits ABOVE the basemap swatch row, and stops
           short of the right-side nav cluster on phones (full width from sm up). */}
       {overlay === "precip" && rv && rv.radar.length > 0 && (
-        <div className="absolute start-4 end-20 bottom-24 z-10 flex items-center gap-2 rounded-2xl glass-strong px-3 py-2.5 sm:end-4 sm:gap-3">
+        <div className="absolute start-4 end-20 bottom-[calc(12rem_+_env(safe-area-inset-bottom))] z-10 flex items-center gap-2 rounded-2xl glass-strong px-3 py-2.5 sm:end-4 sm:gap-3 lg:bottom-24">
           <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} title={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand transition hover:bg-brand/30 active:scale-95">
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
           </button>
@@ -1278,7 +1278,7 @@ export function WeatherMap() {
           Toggle buttons (aria-pressed) consistent with the overlay switcher; a
           native scrollbar shows on phones (where the 8 styles overflow) so the
           horizontal scroll is discoverable, and keyboard focus scrolls into view. */}
-      <div className="pointer-events-auto absolute inset-x-3 bottom-3 z-10">
+      <div className="pointer-events-auto absolute inset-x-3 bottom-[calc(6.5rem_+_env(safe-area-inset-bottom))] z-10 lg:bottom-3">
         <div
           role="group"
           aria-label={t("map.basemap")}
