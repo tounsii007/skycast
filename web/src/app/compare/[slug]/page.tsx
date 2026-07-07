@@ -66,10 +66,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const bareSlug = comparePairSlug(citySlug(a), citySlug(b));
   const indexedSlug = SHOWCASE_PAIRS.includes(slug) ? slug : isIndexableComparePair(bareSlug) ? bareSlug : null;
   const canonical = `${SITE_URL}/compare/${indexedSlug ?? slug}`;
+  // Index ONLY the canonical direction. "berlin-vs-hamburg" indexes; the reverse
+  // "hamburg-vs-berlin" and any country-scoped form canonicalize to it but are noindex,
+  // so a pair is never indexed in both directions (Google sees one URL per comparison).
+  const indexThis = indexedSlug != null && slug === indexedSlug;
   return {
     title,
     description,
-    robots: indexedSlug ? undefined : { index: false, follow: true },
+    robots: indexThis ? undefined : { index: false, follow: true },
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
     twitter: { card: "summary_large_image", title, description },

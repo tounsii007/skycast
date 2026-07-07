@@ -251,8 +251,13 @@ const CURATED_CROSS: Array<[string[], string[]]> = [
   [UK_CITIES, UK_HOLIDAY],
   [US_CITIES, US_HOLIDAY],
 ];
-// pools → every unordered within-pool pair.
-const CURATED_POOLS: string[][] = [ISLANDS, FAMOUS];
+// The full holiday-destination pool (all resorts + islands, deduped) — paired with
+// EACH OTHER so destination-vs-destination decisions get indexed pages: "Mallorca vs
+// Kreta" (palma-vs-irakleio), "Antalya vs Hurghada", "Ibiza vs Mykonos", … These are
+// the highest-intent "which holiday spot?" comparisons, not just home-city × spot.
+const HOLIDAY_POOL = Array.from(new Set([...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS]));
+// pools → every unordered within-pool pair. HOLIDAY_POOL ⊇ ISLANDS (island pairs kept).
+const CURATED_POOLS: string[][] = [HOLIDAY_POOL, FAMOUS];
 
 let curatedCache: string[] | null = null;
 /** The curated audience/island/most-searched comparison slugs (canonical, deduped,
