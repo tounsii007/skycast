@@ -70,7 +70,10 @@ export function Segmented<T extends string>({
       aria-label={ariaLabel}
       className={cn(
         variant === "track"
-          ? "inset-surface flex gap-1 rounded-2xl p-1"
+          // max-w-full + overflow-x-auto: when a track has many items (e.g. the
+          // climate year selector's 6 years) it would otherwise overrun a ~320px
+          // phone. Scroll it horizontally instead — the joined-pill look is kept.
+          ? "inset-surface flex max-w-full gap-1 overflow-x-auto rounded-2xl p-1 no-scrollbar"
           : "flex flex-wrap gap-2",
         className,
       )}
@@ -96,7 +99,8 @@ export function Segmented<T extends string>({
                 ? cn(
                     // min-h-10 (40px) gives a comfortable TOUCH target on phones;
                     // sm:min-h-0 reverts to the compact strip on pointer devices.
-                    "inline-flex min-h-10 items-center justify-center rounded-xl px-3 py-1 text-xs font-medium transition sm:min-h-0",
+                    // shrink-0 so items keep their size and the track scrolls (see container).
+                    "inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl px-3 py-1 text-xs font-medium transition sm:min-h-0",
                     selected ? "bg-brand/25 text-brand" : "text-ink-soft hover:text-ink",
                   )
                 : cn(

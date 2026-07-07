@@ -85,7 +85,10 @@ const MEASURE = () => {
     let a = el.parentElement;
     while (a && a !== document.body && a !== document.documentElement) {
       const ox = getComputedStyle(a).overflowX;
-      if (ox === "auto" || ox === "scroll") return true;
+      // auto/scroll = designed horizontal scroller; hidden/clip = intended local
+      // clip (e.g. a map card clipping its edge labels). Either way the child's
+      // overrun is contained and never reaches page-level scroll — not a bug.
+      if (ox === "auto" || ox === "scroll" || ox === "hidden" || ox === "clip") return true;
       if (a.hasAttribute("aria-hidden")) return true; // decorative subtree
       a = a.parentElement;
     }
