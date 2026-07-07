@@ -183,7 +183,103 @@ export function comparePairSlugs(): string[] {
     if (top.get(s) !== city) continue; // bare slug would resolve to a bigger same-name city → skip
     for (const r of refs) addPair(s, r);
   }
+  // 4) Curated picks (DE/UK/US city × holiday spot, world islands, most-searched
+  //    metros) — add to the indexable set so /compare-picks pages index. Deduped by
+  //    pair key against everything already emitted.
+  for (const slug of curatedComparePairs()) {
+    const [a, b] = slug.split("-vs-");
+    if (!a || !b) continue;
+    const k = key(a, b);
+    if (skip.has(k)) continue;
+    skip.add(k);
+    out.push(slug);
+  }
   pairsCache = out;
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// CURATED "picks" — high-intent, audience-targeted comparisons that search
+// demand loves but the pool/within-country tiers don't naturally produce (a big
+// home city vs a holiday resort that ranks far below the top-2800 pool). Every
+// slug below was verified to resolve to the INTENDED famous place (its globally
+// most-populous bearer) against the live place dataset — ambiguous ones (e.g.
+// "tenerife"→Colombia, "rhodes"→Australia, "lanzarote"→Mexico) were replaced by
+// an unambiguous slug (santa-cruz-de-tenerife, rodos, arrecife). A runtime
+// resolveCityLoose() guard drops any slug that ever falls out of the dataset, so
+// the set can never emit a 404 URL. These feed the /compare-picks sitemap.
+const DE_CITIES = ["berlin", "hamburg", "munich", "koln", "dusseldorf", "stuttgart"];
+const DE_HOLIDAY = [
+  "palma", "ibiza", "antalya", "alanya", "side", "bodrum", "marmaris", "kemer", "fethiye",
+  "hurghada", "sharm-el-sheikh", "marsa-alam", "dahab", "agadir", "marrakesh",
+  "hammamet", "sousse", "monastir", "nabeul", "houmt-souk", "santa-cruz-de-tenerife",
+  "arrecife", "malaga", "alicante", "benidorm", "marbella", "faro", "albufeira", "funchal",
+  "rodos", "kos", "corfu", "chania", "irakleio", "zakynthos", "mykonos", "naxos", "paros",
+  "dubrovnik", "split", "zadar", "rovinj", "rimini", "budva", "kotor", "varna",
+  "paphos", "larnaca", "protaras", "westerland", "norderney",
+];
+const UK_CITIES = ["london", "manchester", "birmingham", "liverpool", "glasgow", "edinburgh"];
+const UK_HOLIDAY = [
+  "benidorm", "malaga", "alicante", "marbella", "ibiza", "palma", "arrecife",
+  "santa-cruz-de-tenerife", "faro", "albufeira", "paphos", "larnaca", "protaras",
+  "corfu", "kos", "rodos", "zakynthos", "marmaris", "bodrum", "antalya", "dubrovnik", "funchal",
+];
+const US_CITIES = ["new-york-city", "los-angeles", "chicago", "miami", "las-vegas", "boston", "san-francisco", "orlando"];
+const US_HOLIDAY = [
+  "cancun", "playa-del-carmen", "cabo-san-lucas", "puerto-vallarta", "cozumel", "tulum",
+  "honolulu", "punta-cana", "san-juan", "nassau", "montego-bay", "oranjestad",
+  "bridgetown", "castries", "charlotte-amalie", "road-town",
+];
+// World islands (each represented by its main city) — paired with each other.
+const ISLANDS = [
+  "male", "maafushi", "denpasar", "kuta", "phuket", "george-town", "mykonos", "fira",
+  "ibiza", "palma", "corfu", "kos", "rodos", "zakynthos", "naxos", "paros", "capri",
+  "palermo", "cagliari", "funchal", "ponta-delgada", "santa-cruz-de-tenerife", "arrecife",
+  "nadi", "papeete", "nassau", "bridgetown", "castries", "oranjestad", "montego-bay",
+  "port-louis", "zanzibar", "colombo", "protaras",
+];
+// Most-googled destination metros — paired with each other ("Dubai vs Singapore").
+const FAMOUS = [
+  "dubai", "abu-dhabi", "doha", "singapore", "bangkok", "phuket", "denpasar", "hong-kong",
+  "tokyo", "london", "paris", "new-york-city", "los-angeles", "miami", "las-vegas", "rome",
+  "barcelona", "istanbul", "amsterdam", "nice", "venice", "lisbon", "marrakesh", "cancun",
+  "punta-cana", "male", "palma", "ibiza",
+];
+// [leftList, rightList] → every left×right pair (home city × holiday spot).
+const CURATED_CROSS: Array<[string[], string[]]> = [
+  [DE_CITIES, DE_HOLIDAY],
+  [UK_CITIES, UK_HOLIDAY],
+  [US_CITIES, US_HOLIDAY],
+];
+// pools → every unordered within-pool pair.
+const CURATED_POOLS: string[][] = [ISLANDS, FAMOUS];
+
+let curatedCache: string[] | null = null;
+/** The curated audience/island/most-searched comparison slugs (canonical, deduped,
+ *  resolve-guarded). Also folded into comparePairSlugs() so the pages are indexable. */
+export function curatedComparePairs(): string[] {
+  if (curatedCache) return curatedCache;
+  const ok = (s: string) => resolveCityLoose([s]) != null;
+  const V = (list: string[]) => list.filter(ok);
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const add = (a: string, b: string): void => {
+    if (!a || !b || a === b) return;
+    const k = key(a, b);
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push(comparePairSlug(a, b));
+  };
+  for (const [left, right] of CURATED_CROSS) {
+    const L = V(left);
+    const R = V(right);
+    for (const a of L) for (const b of R) add(a, b);
+  }
+  for (const pool of CURATED_POOLS) {
+    const P = V(pool);
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) add(P[i], P[j]);
+  }
+  curatedCache = out;
   return out;
 }
 

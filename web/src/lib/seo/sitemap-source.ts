@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
-import { sitemapComparePairs } from "@/lib/seo/compare-pairs";
+import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
 import { EVENT_SLUGS } from "@/lib/seo/events";
 import { FORECAST_VARIANTS } from "@/lib/seo/forecast-variant";
 
@@ -134,10 +134,15 @@ function buildCategories(): SitemapCategory[] {
   // Compare (internal, bounded showcase slice — the full ~5M set stays crawlable/indexable
   // via internal links but would balloon the sitemap).
   const compare = sitemapComparePairs().map((pair) => `/compare/${pair}`);
+  // Compare PICKS (⭐⭐⭐⭐⭐) — curated, audience-targeted comparisons: DE/UK/US home city
+  // × holiday spot, world islands, most-searched destination metros. Own named sitemap so
+  // Search Console tracks these high-intent pages separately from the generic compare pool.
+  const comparePicks = curatedComparePairs().map((pair) => `/compare/${pair}`);
 
   cachedLocalizable = localizable;
   cachedCategories = [
     { key: "countries", priority: 0.9, build: () => countries },
+    { key: "compare-picks", priority: 0.9, build: () => comparePicks },
     { key: "airports", priority: 0.9, build: () => airports },
     { key: "climate", priority: 0.9, build: () => climate },
     { key: "best-weather", priority: 0.9, build: () => bestWeather },
