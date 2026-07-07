@@ -66,6 +66,16 @@ function flagEmoji(cc: string): string {
 }
 export { flagEmoji };
 
+/** Generic parameterized read against the place store. Throws DbUnavailableError when the
+ *  pool can't be created, so callers (SEO dashboard/ingest) can degrade; real query errors
+ *  propagate. Mirrors the web/ app's `query` so the ported SEO history store works verbatim. */
+export async function query<T = Record<string, unknown>>(text: string, params: unknown[] = []): Promise<T[]> {
+  const p = getPool();
+  if (!p) throw new DbUnavailableError();
+  const res = await p.query(text, params);
+  return res.rows as T[];
+}
+
 export async function searchPlaces(q: string, limit = 8, biasCc?: string | null): Promise<GeoPlace[]> {
   const query = q.trim();
   if (!query) return [];
