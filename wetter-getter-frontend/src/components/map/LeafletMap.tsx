@@ -265,11 +265,11 @@ export function LeafletMap({
         </div>
       )}
       {/* Attribution — reflects the active base style (Esri on satellite, CARTO otherwise). */}
-      <div className={`pointer-events-none absolute right-2 z-500 rounded-md bg-base-900/55 px-1.5 py-0.5 text-[9px] text-white/55 backdrop-blur-sm ${controls && activeFrames.length > 1 ? "bottom-16" : "bottom-2"}`}>
+      <div className={`pointer-events-none absolute right-2 z-500 rounded-md bg-base-900/55 px-1.5 py-0.5 text-[9px] text-white/55 backdrop-blur-sm ${controls && activeFrames.length > 1 ? "bottom-[calc(9.5rem_+_env(safe-area-inset-bottom))] lg:bottom-16" : "bottom-[calc(5.25rem_+_env(safe-area-inset-bottom))] lg:bottom-2"}`}>
         {(MAP_STYLES[style] || MAP_STYLES.dark).attribution}
       </div>
       {controls && activeFrames.length > 1 && (
-        <div className="absolute inset-x-3 bottom-3 z-500 flex items-center gap-3 rounded-2xl border border-white/15 bg-base-900/75 px-3 py-2.5 backdrop-blur-md">
+        <div className="absolute inset-x-3 bottom-[calc(6rem_+_env(safe-area-inset-bottom))] z-500 flex items-center gap-3 rounded-2xl border border-white/15 bg-base-900/75 px-3 py-2.5 backdrop-blur-md lg:bottom-3">
           <button onClick={() => setPlaying((p) => !p)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-primary to-cyan text-white shadow-glow">
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
           </button>
