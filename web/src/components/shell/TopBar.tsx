@@ -351,7 +351,13 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
         <ThemeToggle />
 
-        <InfoMenu />
+        {/* On ultra-narrow legacy phones (<360px, e.g. iPhone SE 1st gen) the four
+            controls squeeze the place name to zero width. The Info menu only holds
+            legal links that are ALSO in the footer, so hide it below 360px to give
+            the city name room; it returns from 360px up. */}
+        <div className="hidden min-[360px]:block">
+          <InfoMenu />
+        </div>
       </div>
       </div>
 

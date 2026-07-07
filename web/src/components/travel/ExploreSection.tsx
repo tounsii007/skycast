@@ -24,17 +24,17 @@ const L: Record<string, {
   scores: Record<string, string>;
 }> = {
   en: {
-    title: "Best-weather destinations today", sub: "Ranked live by today's weather — via the backend /explore.",
+    title: "Best-weather destinations today", sub: "Ranked live by today's weather.",
     cats: { cities: "Cities", beaches: "Beaches", ski: "Ski" },
     scores: { Excellent: "Excellent", Great: "Great", Good: "Good", Fair: "Fair", Poor: "Poor" },
   },
   de: {
-    title: "Beste-Wetter-Reiseziele heute", sub: "Live nach dem heutigen Wetter sortiert — via Backend /explore.",
+    title: "Beste-Wetter-Reiseziele heute", sub: "Live nach dem heutigen Wetter sortiert.",
     cats: { cities: "Städte", beaches: "Strände", ski: "Ski" },
     scores: { Excellent: "Ausgezeichnet", Great: "Top", Good: "Gut", Fair: "Mäßig", Poor: "Schlecht" },
   },
   fr: {
-    title: "Meilleures destinations météo", sub: "Classées en direct selon la météo du jour — via le backend /explore.",
+    title: "Meilleures destinations météo", sub: "Classées en direct selon la météo du jour.",
     cats: { cities: "Villes", beaches: "Plages", ski: "Ski" },
     scores: { Excellent: "Excellent", Great: "Super", Good: "Bien", Fair: "Moyen", Poor: "Faible" },
   },
@@ -50,7 +50,7 @@ function scoreColor(s: number): string {
 }
 
 export function ExploreSection() {
-  const { code } = useLocale();
+  const { code, t: tr } = useLocale();
   const { units } = useLocation();
   const t = labels(code);
   const toDisp = (c: number) => (units === "imperial" ? Math.round((c * 9) / 5 + 32) : Math.round(c));
@@ -88,7 +88,10 @@ export function ExploreSection() {
               }`}
             >
               <Icon className="size-3.5" aria-hidden="true" />
-              {t.cats[key]}
+              {/* Category labels reuse the main-i18n travel.* keys (localized in
+                  all 35 locales) so the tabs never fall back to English, unlike
+                  the local en/de/fr title/sub table above. */}
+              {tr(`travel.${key}`)}
             </button>
           ))}
         </div>
