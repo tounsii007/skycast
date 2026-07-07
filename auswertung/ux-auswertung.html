@@ -1,0 +1,301 @@
+<title>UX-Auswertung — skycast.app & wettergetter.de</title>
+<style>
+  :root{
+    --bg:#eef2f8; --surface:#ffffff; --surface2:#f5f8fc; --ink:#101a2c; --ink-soft:#44566f;
+    --ink-dim:#7488a2; --border:#dce4ef; --border-strong:#c4d0e0;
+    --accent:#0284c7; --gold:#c98a12; --wv:#0891b2; --wg:#6d5ae0;
+    --good:#0f9d6b; --warn:#c9821c; --crit:#d83c47;
+    --shadow:0 1px 2px rgba(16,26,44,.06),0 12px 32px -18px rgba(16,26,44,.28);
+    --maxw:1080px;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#070c15; --surface:#0f1726; --surface2:#0b1120; --ink:#e9f0fb; --ink-soft:#a2b3cb;
+    --ink-dim:#66788f; --border:#1d2b41; --border-strong:#273750;
+    --accent:#38bdf8; --gold:#f5b544; --wv:#22d3ee; --wg:#a78bfa;
+    --good:#34d399; --warn:#fbbf24; --crit:#f4626b;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 20px 48px -24px rgba(0,0,0,.8);
+  }}
+  :root[data-theme="light"]{
+    --bg:#eef2f8; --surface:#ffffff; --surface2:#f5f8fc; --ink:#101a2c; --ink-soft:#44566f;
+    --ink-dim:#7488a2; --border:#dce4ef; --border-strong:#c4d0e0;
+    --accent:#0284c7; --gold:#c98a12; --wv:#0891b2; --wg:#6d5ae0;
+    --good:#0f9d6b; --warn:#c9821c; --crit:#d83c47;
+    --shadow:0 1px 2px rgba(16,26,44,.06),0 12px 32px -18px rgba(16,26,44,.28);
+  }
+  :root[data-theme="dark"]{
+    --bg:#070c15; --surface:#0f1726; --surface2:#0b1120; --ink:#e9f0fb; --ink-soft:#a2b3cb;
+    --ink-dim:#66788f; --border:#1d2b41; --border-strong:#273750;
+    --accent:#38bdf8; --gold:#f5b544; --wv:#22d3ee; --wg:#a78bfa;
+    --good:#34d399; --warn:#fbbf24; --crit:#f4626b;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 20px 48px -24px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .num{font-variant-numeric:tabular-nums}
+  .mono{font-family:ui-monospace,"SF Mono",Consolas,monospace}
+  h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.12;margin:0}
+  h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:820}
+  h2{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:760}
+  h3{font-size:1.02rem;font-weight:700}
+  p{margin:.5em 0}
+  .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .lede{font-size:clamp(1.02rem,2vw,1.25rem);color:var(--ink-soft);max-width:62ch}
+  section{padding:clamp(36px,5.5vw,64px) 0;border-top:1px solid var(--border)}
+  .sec-label{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  a{color:var(--accent)}
+  header{padding:clamp(44px,7vw,88px) 0 clamp(26px,4vw,40px);position:relative;overflow:hidden}
+  .sky{position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 84% -10%,color-mix(in oklab,var(--wg) 24%,transparent),transparent 60%),
+    radial-gradient(90% 70% at 6% 0%,color-mix(in oklab,var(--wv) 18%,transparent),transparent 55%)}
+  header .wrap{position:relative;z-index:1}
+  .verdicts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--border-strong);font-size:.82rem;font-weight:600;box-shadow:var(--shadow)}
+  .dot{width:8px;height:8px;border-radius:50%}
+  .b-good{background:var(--good)}.b-warn{background:var(--warn)}.b-wv{background:var(--wv)}.b-wg{background:var(--wg)}
+
+  .gauges{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:560px;margin:0 auto}
+  @media(max-width:560px){.gauges{grid-template-columns:1fr}}
+  .gauge{text-align:center}
+  .gauge svg{width:150px;height:150px}
+  .gauge .name{font-weight:750;margin-top:4px}
+  .gauge .sub{font-size:.8rem;color:var(--ink-dim)}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-soft);margin-bottom:18px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:13px;height:13px;border-radius:4px}
+  .rows{display:flex;flex-direction:column;gap:14px}
+  .row .rl{font-size:.9rem;margin-bottom:6px;font-weight:600}
+  .bars{display:flex;flex-direction:column;gap:5px}
+  .bar{position:relative;height:14px;border-radius:6px;background:var(--surface2);overflow:hidden;border:1px solid var(--border)}
+  .bar>span{position:absolute;inset:0 auto 0 0;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:.64rem;font-weight:700;color:#fff}
+  .fill-wv{background:linear-gradient(90deg,color-mix(in oklab,var(--wv) 60%,#000 5%),var(--wv))}
+  .fill-wg{background:linear-gradient(90deg,color-mix(in oklab,var(--wg) 60%,#000 5%),var(--wg))}
+
+  .app-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .app-hd .badge{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:7px;color:#fff}
+  .badge.wv{background:var(--wv)}.badge.wg{background:var(--wg)}
+  .app-note{color:var(--ink-soft);font-size:.92rem;margin:2px 0 20px;max-width:64ch}
+
+  .views{display:flex;flex-direction:column;gap:10px}
+  .view{display:grid;grid-template-columns:150px 54px 1fr;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 16px;box-shadow:var(--shadow)}
+  @media(max-width:680px){.view{grid-template-columns:1fr auto;grid-template-areas:"name score" "body body"}.view .vname{grid-area:name}.view .vscore{grid-area:score}.view .vbody{grid-area:body}}
+  .vname{font-weight:700;font-size:.94rem}
+  .vname small{display:block;font-weight:500;color:var(--ink-dim);font-size:.74rem;margin-top:1px}
+  .vscore{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.15rem;text-align:center;border-radius:9px;padding:6px 0}
+  .s-hi{color:var(--good);background:color-mix(in oklab,var(--good) 14%,transparent)}
+  .s-mid{color:var(--warn);background:color-mix(in oklab,var(--warn) 15%,transparent)}
+  .vbody{font-size:.88rem}
+  .vbody .works{color:var(--ink-soft)}
+  .vbody .fix{margin-top:5px;color:var(--ink)}
+  .vbody .fix b{color:var(--crit);font-weight:650}
+  .vbody .works b{color:var(--good);font-weight:650}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:20px;box-shadow:var(--shadow)}
+  .card h3{margin-bottom:8px}
+  .card ul{margin:0;padding-left:17px;font-size:.9rem;color:var(--ink-soft)}
+  .card li{margin:6px 0}
+  .up{border-top:3px solid var(--good)}.down{border-top:3px solid var(--crit)}
+
+  .recs{display:flex;flex-direction:column;gap:11px}
+  .rec{display:grid;grid-template-columns:30px 1fr;gap:13px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:15px 17px;box-shadow:var(--shadow)}
+  .rec .n{font-weight:800;font-size:1.05rem;color:var(--accent)}
+  .rec h3{font-size:.98rem}.rec p{margin:.2em 0 0;font-size:.88rem;color:var(--ink-soft)}
+  .pri{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:2px 7px;border-radius:6px;margin-left:8px}
+  .pri.hi{background:color-mix(in oklab,var(--crit) 20%,transparent);color:var(--crit)}
+  .pri.mid{background:color-mix(in oklab,var(--warn) 22%,transparent);color:var(--warn)}
+  footer{padding:32px 0 60px;color:var(--ink-dim);font-size:.8rem;border-top:1px solid var(--border)}
+  @media (prefers-reduced-motion:no-preference){.bar>span{transition:width .8s cubic-bezier(.2,.7,.2,1)}}
+</style>
+
+<header>
+  <div class="sky"></div>
+  <div class="wrap">
+    <div class="eyebrow">UX-Auswertung · pro Ansicht · Juli 2026</div>
+    <h1>Zwei starke Produkte,<br>zwei UX-Handschriften.</h1>
+    <p class="lede" style="margin-top:16px">
+      Beide Apps liegen deutlich über dem Niveau typischer Indie-Projekte.
+      <b style="color:var(--wg)">WetterGetter</b> ist der wärmere, foto-reiche Consumer-Charmeur;
+      <b style="color:var(--wv)">Weathervio</b> das dichtere, funktionsstarke Power-Tool.
+      Bewertet wurde jede einzelne Ansicht.
+    </p>
+    <div class="verdicts">
+      <span class="chip"><span class="dot b-good"></span>Beide: hohe Gestaltungsreife</span>
+      <span class="chip"><span class="dot b-wg"></span>WG: visueller Reiz &amp; Onboarding</span>
+      <span class="chip"><span class="dot b-wv"></span>WV: Datentiefe &amp; Barrierefreiheit</span>
+      <span class="chip"><span class="dot b-warn"></span>Beide: sehr lange Mobil-Seiten</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Gesamt-UX-Score</div>
+    <div class="gauges">
+      <div class="gauge">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Weathervio UX-Score 83 von 100">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="11"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--wv)" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="53.4" transform="rotate(-90 60 60)"/>
+          <text x="60" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="var(--ink)" class="num">83</text>
+          <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--ink-dim)">/ 100</text>
+        </svg>
+        <div class="name" style="color:var(--wv)">Weathervio</div>
+        <div class="sub">Power-Tool · datendicht</div>
+      </div>
+      <div class="gauge">
+        <svg viewBox="0 0 120 120" role="img" aria-label="WetterGetter UX-Score 85 von 100">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="11"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--wg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="47.1" transform="rotate(-90 60 60)"/>
+          <text x="60" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="var(--ink)" class="num">85</text>
+          <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--ink-dim)">/ 100</text>
+        </svg>
+        <div class="name" style="color:var(--wg)">WetterGetter</div>
+        <div class="sub">Consumer · foto-reich</div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--ink-dim);font-size:.82rem;margin-top:16px">Kopf-an-Kopf. WetterGetter führt bei Reiz &amp; Onboarding, Weathervio bei Barrierefreiheit &amp; Mobil-Robustheit.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">UX-Kriterien im Vergleich · 0–100</div>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--wv)"></span>Weathervio</span>
+      <span><span class="sw" style="background:var(--wg)"></span>WetterGetter</span>
+    </div>
+    <div class="rows" id="criteria"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="app-hd"><h2 style="color:var(--wv)">Weathervio</h2><span class="badge wv">skycast.app</span></div>
+    <p class="app-note">Dunkles „Glass"-Design, informationsforward, außergewöhnliche Feature-Tiefe. Aus dem Responsive-Audit (neuester Code) verifiziert: exzellent auf allen Gerätebreiten &amp; stark bei Barrierefreiheit (Skip-Links, ARIA, Fokus-Management, reduzierte Bewegung).</p>
+    <div class="views" id="wv-views"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="app-hd"><h2 style="color:var(--wg)">WetterGetter</h2><span class="badge wg">wettergetter.de</span></div>
+    <p class="app-note">Wärmeres, foto-hinterlegtes Consumer-Design, starkes Onboarding, sehr umfassende Datenansichten. Live erfasst (v2.2.179). Wiederkehrendes Muster: exzellenter Inhalt, aber Ansichten werden auf dem Handy extrem lang.</p>
+    <div class="views" id="wg-views"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Übergreifend · Muster über alle Ansichten</div>
+    <div class="grid2">
+      <div class="card up"><h3 style="color:var(--good)">Was durchgängig überzeugt</h3><ul>
+        <li><b>Konsistente Designsprache</b> je App — Karten, Typo, Farben, Icons wirken aus einem Guss.</li>
+        <li><b>WetterGetter:</b> foto-hinterlegte Städtekarten mit echten Landmarks = sofortiger visueller Reiz, klare Temperatur-Hierarchie.</li>
+        <li><b>Weathervio:</b> tadellose Responsiveness (320–1024px, RTL, 34 Sprachen) und echte Barrierefreiheit.</li>
+        <li>Beide: durchdachte <b>Detailtiefe</b> (Stundenraster, AQI-Schadstoffe, Aktivitäts-Scores, Klima-Rekorde) ohne Chaos.</li>
+        <li>Weathervios <b>404-Seite</b> ist on-brand und hilfreich („von der Karte abgedriftet") — ein Delight-Moment.</li>
+      </ul></div>
+      <div class="card down"><h3 style="color:var(--crit)">Was durchgängig bremst</h3><ul>
+        <li><b>Extrem lange Mobil-Seiten</b> — WG-Luftqualität ~11.000px, Home ~7.000px. Scroll-Ermüdung; Kern-Info versinkt.</li>
+        <li><b>Consent-Banner</b> überlagert bei beiden mitten im Hero — auf dem Handy sehr präsent, verdeckt den ersten Eindruck.</li>
+        <li><b>Weathervio:</b> datenlose Ladezustände dominieren, wenn die API langsam ist (viele leere Skeleton-Karten).</li>
+        <li><b>WetterGetter:</b> Barrierefreiheit &amp; Kontrast auf Foto-Karten nicht verifiziert — Weathervio ist hier klar voraus.</li>
+        <li>Foto-Reichtum (WG) kann <b>LCP/Core-Web-Vitals</b> belasten — Performance-UX gegen Reiz abwägen.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">UX-Empfehlungen · nach Wirkung</div>
+    <div class="recs">
+      <div class="rec"><div class="n">1</div><div><h3>Lange Ansichten bändigen<span class="pri hi">größter Hebel</span></h3><p>Tabs/Akkordeons/Sprungnavigation für die sehr langen Views (bes. WG-Luftqualität, Home, Pro). Kern-Info zuerst, Details einklappbar — halbiert die Scroll-Distanz.</p></div></div>
+      <div class="rec"><div class="n">2</div><div><h3>Consent-Banner entschärfen<span class="pri hi">schnell</span></h3><p>Auf dem Handy als schlanke Bottom-Sheet statt mittig im Hero. Der erste Eindruck (Hero + Wetter) muss ungestört sichtbar sein.</p></div></div>
+      <div class="rec"><div class="n">3</div><div><h3>Weathervio: Ladezustände aufwerten<span class="pri mid">wichtig</span></h3><p>Statt vieler leerer Skeleton-Karten: sinnvolle Platzhalter, letzte bekannte Werte, schnellerer First-Paint. Der leere Zustand darf nie „kaputt" wirken.</p></div></div>
+      <div class="rec"><div class="n">4</div><div><h3>WetterGetter: Barrierefreiheit nachziehen<span class="pri mid">wichtig</span></h3><p>ARIA, Fokus-Reihenfolge, Tastatur-Bedienung und Text-Kontrast auf Foto-Karten auf Weathervio-Niveau bringen (dort bereits vorbildlich).</p></div></div>
+      <div class="rec"><div class="n">5</div><div><h3>Stärken gegenseitig übernehmen<span class="pri mid">strategisch</span></h3><p>WGs foto-hinterlegte Karten → Weathervio bringt visuelle Wärme. Weathervios Datentiefe/Barrierefreiheit → WetterGetter. Beide Codebasen teilen sich Infrastruktur — Cross-Pollination ist günstig.</p></div></div>
+      <div class="rec"><div class="n">6</div><div><h3>Foto-Performance messen<span class="pri mid">WG</span></h3><p>Foto-Karten mit <span class="mono">loading=lazy</span>, responsiven Größen &amp; modernen Formaten (AVIF/WebP) absichern, damit der visuelle Reiz nicht die Core Web Vitals (LCP) kostet.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Methodik:</b> Weathervio aus dem Responsive-Audit (neuester Code, Screenshots 320–1024px inkl. RTL) + Heuristik. WetterGetter aus Live-Captures (v2.2.179, 390px, echte Daten) + Heuristik. Scores (0–100) = strukturierte Experteneinschätzung über 10 UX-Kriterien; sie bewerten die Gestaltungsqualität, nicht getestetes Nutzerverhalten.</div>
+    <div style="margin-top:8px">Hinweis: WetterGetter-Barrierefreiheit wurde nicht per Code/Tooling verifiziert (konservativ geschätzt); Weathervio-a11y ist im Audit belegt. Companion zur SEO- &amp; Wettbewerbsanalyse.</div>
+  </div>
+</footer>
+
+<script>
+  var crit=[
+    ["Visuelle Hierarchie",88,86],
+    ["Informationsklarheit & -dichte",80,84],
+    ["Onboarding / First-Run",72,88],
+    ["Visueller Reiz / Delight",74,90],
+    ["Interaktion & Affordances",85,82],
+    ["Responsive / Mobil",95,86],
+    ["Barrierefreiheit (a11y)",90,78],
+    ["Konsistenz",88,84],
+    ["Ladegefühl / Performance-UX",75,82],
+    ["Navigation & Auffindbarkeit",84,86]
+  ];
+  var ch=document.getElementById('criteria');
+  crit.forEach(function(d){
+    var r=document.createElement('div');r.className='row';
+    r.innerHTML='<div class="rl">'+d[0]+'</div><div class="bars">'+
+      '<div class="bar"><span class="fill-wv" style="width:'+d[1]+'%">'+d[1]+'</span></div>'+
+      '<div class="bar"><span class="fill-wg" style="width:'+d[2]+'%">'+d[2]+'</span></div></div>';
+    ch.appendChild(r);
+  });
+
+  function scoreCls(s){return s>=80?'s-hi':'s-mid';}
+  function render(id,list){
+    var host=document.getElementById(id);
+    list.forEach(function(v){
+      var el=document.createElement('div');el.className='view';
+      el.innerHTML=
+        '<div class="vname">'+v[0]+'<small>'+v[1]+'</small></div>'+
+        '<div class="vscore '+scoreCls(v[2])+'">'+v[2]+'</div>'+
+        '<div class="vbody"><div class="works"><b>+</b> '+v[3]+'</div><div class="fix"><b>▸</b> '+v[4]+'</div></div>';
+      host.appendChild(el);
+    });
+  }
+  render('wv-views',[
+    ["Übersicht","/ Dashboard",84,"Hero + Stundenstreifen + 10-Tage + Metriken + KI + Nahe Städte — reiche, konsistente Glass-Karten.","Bei langsamer API zu viele leere Skeletons; First-Paint &amp; Platzhalter stärken."],
+    ["Karte","/map",86,"MapLibre mit Layer-Icons, scrollbarer Basemap-Leiste, Legende, Live-Städte-Pills.","Viele Controls auf 320px; in eine einklappbare Steuer-Sheet bündeln."],
+    ["Ausblick","/outlook",78,"Landesweite Heatmap + Städte-Pills + Ebenen-Umschalter — ein echtes Novum.","Grid-API rate-limited (429): klaren Fehler-/Ladezustand statt leerer Karte."],
+    ["Copilot","/copilot",80,"KI-Wetter-Assistent, natürlichsprachig — starkes Differenzierungsmerkmal.","Leerzustand braucht Beispiel-Prompts, damit Nutzer den Wert sofort sehen."],
+    ["Reise","/travel",82,"Reisewetter-Explorer, Zielvergleich, nahe Orte — klar strukturiert.","Filter/Vergleich könnten prominenter; Einstieg leicht abstrakt."],
+    ["Profi","/pro",83,"Solar, Windenergie, Windrose, Luftfahrt, Niederschlag, Agrar, Marine — enorme Tiefe.","Für ein Handy extrem dicht; Progressive Disclosure / Kategorien-Tabs."],
+    ["Klima","/climate",88,"ERA5-Rekorde, Jahresanomalie, Gradtage, Kenntage — voll gerendert, sauber, farbcodiert.","Zahlenlastig; mehr visuelle Encodings (Mini-Charts) würden Scannen erleichtern."],
+    ["Trends/Verlauf","/history",80,"Historische Verläufe &amp; Charts — solide Daten-Story.","Zeitraum-/Metrik-Auswahl klarer auffindbar machen."],
+    ["Flugwetter","/aviation",79,"METAR/TAF, Flugkategorien — Nischen-Zielgruppe gut bedient.","Fachbegriffe brauchen Tooltips/Glossar für Laien."],
+    ["Unwetter","/severe",80,"Amtliche Warnungen (DWD/NWS/JMA/MeteoAlarm) — hoher Nutzwert.","Ohne aktive Warnung: aussagekräftiger Ruhe-/Leerzustand nötig."],
+    ["Langfrist","/longrange",78,"Saison-/Langfristtrend — erweitert die Vorhersage sinnvoll.","Unsicherheit der Langfrist visuell kommunizieren (Konfidenz)."],
+    ["Länder","/countries",81,"Länder-Explorer als Einstieg in den weltweiten Datensatz.","Große Liste; Suche/Filter oben verankern."],
+    ["Vergleich","/compare",82,"Städte Seite-an-Seite — klarer, nützlicher Use-Case.","Städte-Hinzufügen-Affordance prominenter gestalten."],
+    ["Luftqualität","/air-quality",83,"AQI + Schadstoffe strukturiert und farbcodiert.","In DE als /de-Route in dev 404 — Routing/hreflang prüfen."],
+    ["Pollen","/pollen",82,"Pollenflug mit Saison-Ring &amp; Verlauf — schöne Visualisierung.","Regional begrenzt (Europa); Nicht-Abdeckung klar erklären."],
+    ["Stadt-Wetter (SEO)","/weather/…",85,"Narrativ + Klima + responsive Grids — die wichtigste Ranking-Seite, sauber.","Wärme fehlt: ein Landmark-Foto (wie WG) würde den ersten Eindruck heben."]
+  ]);
+  render('wg-views',[
+    ["Home / Lokal","/de",88,"Foto-hinterlegte Städtekarten (echte Landmarks) + „Standort erkennen"/„Stadt suchen" — starker Einstieg.","~7.000px lang; Sektionen lazy laden, Kern zuerst."],
+    ["Stundenwetter","/stundenwetter",84,"Minuten-Nowcast + Stunden-Detail + Live-Minutecast + Export — sehr vollständig.","Dichte Tabellen; horizontale Scroller klar als scrollbar markieren."],
+    ["Luftqualität","/luftqualitaet",83,"Herausragend: AQI-Gauge, Verlauf, Schadstoffe, Aktivitäts-Scores, Gesundheitsrat, Skala, Karte.","~11.000px! Dringend in Tabs/Akkordeon gliedern — Kern-AQI zuerst."],
+    ["Pollenflug","/pollenflug",84,"Saison-Ring, Historien-Chart, Hero-Art — schön und informativ.","Lang; Belastungs-Kernaussage nach ganz oben."],
+    ["16-Tage / 14-Tage","/14-tage-wetter",83,"Klare Mehrtages-Prognose, gute Icon-/Temp-Lesbarkeit.","Trend-Unsicherheit der späten Tage visuell andeuten."],
+    ["Regenradar","/regenradar",84,"Animiertes Niederschlagsradar (Leaflet) — Kern-Feature, gut umgesetzt.","Zeitleiste/Play-Steuerung darf nicht von der Bottom-Nav verdeckt werden (früher ein Bug)."],
+    ["Wetterkarten","/wetterkarten",80,"Mehrere Karten-Ebenen — nützliche Ergänzung zum Radar.","Ebenen-Wechsel-Affordance und Legende deutlicher."],
+    ["Unwetterwarnungen","/unwetterwarnungen",81,"Amtliche Warnungen im DACH-Fokus — klarer Nutzwert.","Ruhe-Zustand (keine Warnung) positiv und beruhigend gestalten."],
+    ["Sonne & Mond","/sonne-mond",82,"Auf-/Untergang, Mondphasen — hübsches, eigenständiges Thema.","Verknüpfung zu Foto/Aktivität (goldene Stunde) böte Mehrwert."],
+    ["Reise & Freizeit","/reise",80,"Reisewetter — passt zur Consumer-Ausrichtung.","Aktivitäts-Filter (Strand/Wandern) würden den Nutzen schärfen."],
+    ["Orte","/orte",81,"Gespeicherte Standorte/Favoriten — solide Verwaltung.","Schnell-Hinzufügen &amp; Reihenfolge-Ändern prominenter."],
+    ["Suche","/suche",83,"Ortssuche — schnell und zentral, gute Auffindbarkeit.","Zuletzt/Beliebt als Vorschläge im Leerzustand."],
+    ["Widget Builder","/widget",82,"Einbettbares Wetter-Widget — cleveres Feature (potenzieller Backlink-Magnet!).","Vorschau live neben den Optionen; Embed-Code 1-Klick-kopieren."],
+    ["Einstellungen","/einstellungen",83,"Einheiten, Theme, Sprache — klar und vollständig.","Änderungen sofort sichtbar bestätigen (Live-Preview/Toast)."]
+  ]);
+</script>

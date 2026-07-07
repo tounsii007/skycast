@@ -1,0 +1,443 @@
+<title>SEO- & Wettbewerbsanalyse — skycast.app & wettergetter.de</title>
+<style>
+  :root{
+    --bg:#eef2f8; --surface:#ffffff; --surface2:#f5f8fc; --ink:#101a2c; --ink-soft:#44566f;
+    --ink-dim:#7488a2; --border:#dce4ef; --border-strong:#c4d0e0;
+    --accent:#0284c7; --gold:#c98a12;
+    --wv:#0891b2; --wg:#6d5ae0; --inc:#8090a6;
+    --good:#0f9d6b; --warn:#c9821c; --crit:#d83c47;
+    --shadow:0 1px 2px rgba(16,26,44,.06),0 12px 32px -18px rgba(16,26,44,.28);
+    --maxw:1080px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#070c15; --surface:#0f1726; --surface2:#0b1120; --ink:#e9f0fb; --ink-soft:#a2b3cb;
+      --ink-dim:#66788f; --border:#1d2b41; --border-strong:#273750;
+      --accent:#38bdf8; --gold:#f5b544;
+      --wv:#22d3ee; --wg:#a78bfa; --inc:#64748b;
+      --good:#34d399; --warn:#fbbf24; --crit:#f4626b;
+      --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 20px 48px -24px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#eef2f8; --surface:#ffffff; --surface2:#f5f8fc; --ink:#101a2c; --ink-soft:#44566f;
+    --ink-dim:#7488a2; --border:#dce4ef; --border-strong:#c4d0e0;
+    --accent:#0284c7; --gold:#c98a12; --wv:#0891b2; --wg:#6d5ae0; --inc:#8090a6;
+    --good:#0f9d6b; --warn:#c9821c; --crit:#d83c47;
+    --shadow:0 1px 2px rgba(16,26,44,.06),0 12px 32px -18px rgba(16,26,44,.28);
+  }
+  :root[data-theme="dark"]{
+    --bg:#070c15; --surface:#0f1726; --surface2:#0b1120; --ink:#e9f0fb; --ink-soft:#a2b3cb;
+    --ink-dim:#66788f; --border:#1d2b41; --border-strong:#273750;
+    --accent:#38bdf8; --gold:#f5b544; --wv:#22d3ee; --wg:#a78bfa; --inc:#64748b;
+    --good:#34d399; --warn:#fbbf24; --crit:#f4626b;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 20px 48px -24px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  .mono{font-family:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace}
+  h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.12;margin:0}
+  h1{font-size:clamp(2.1rem,5.2vw,3.5rem);font-weight:820}
+  h2{font-size:clamp(1.4rem,3.2vw,2rem);font-weight:760;margin-bottom:.2em}
+  h3{font-size:1.06rem;font-weight:700}
+  p{margin:.5em 0}
+  .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .lede{font-size:clamp(1.05rem,2.1vw,1.28rem);color:var(--ink-soft);max-width:60ch}
+  section{padding:clamp(38px,6vw,72px) 0;border-top:1px solid var(--border)}
+  .sec-label{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  a{color:var(--accent);text-underline-offset:3px}
+
+  /* hero */
+  header{padding:clamp(46px,8vw,96px) 0 clamp(30px,4vw,44px);position:relative;overflow:hidden}
+  .sky{position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(120% 90% at 82% -10%,color-mix(in oklab,var(--accent) 26%,transparent),transparent 60%),
+      radial-gradient(90% 70% at 8% 0%,color-mix(in oklab,var(--wg) 16%,transparent),transparent 55%);}
+  header .wrap{position:relative;z-index:1}
+  .verdicts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--border-strong);font-size:.82rem;font-weight:600;box-shadow:var(--shadow)}
+  .dot{width:8px;height:8px;border-radius:50%}
+  .b-good{background:var(--good)} .b-warn{background:var(--warn)} .b-crit{background:var(--crit)} .b-acc{background:var(--accent)}
+
+  /* metric band */
+  .grid{display:grid;gap:16px}
+  .m5{grid-template-columns:repeat(5,1fr)}
+  .m3{grid-template-columns:repeat(3,1fr)}
+  .m2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.m5{grid-template-columns:repeat(2,1fr)}.m3,.m2{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+  .metric .k{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+  .metric .l{font-size:.82rem;color:var(--ink-dim);margin-top:7px}
+  .metric .s{font-size:.76rem;color:var(--ink-soft);margin-top:2px}
+
+  /* composite gauges */
+  .gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.gauges{grid-template-columns:1fr}}
+  .gauge{text-align:center}
+  .gauge svg{width:150px;height:150px}
+  .gauge .name{font-weight:750;margin-top:6px}
+  .gauge .sub{font-size:.8rem;color:var(--ink-dim)}
+
+  /* scorecard bars */
+  .rows{display:flex;flex-direction:column;gap:15px}
+  .row .rl{display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem;margin-bottom:7px}
+  .row .rl b{font-weight:650}
+  .bars{display:flex;flex-direction:column;gap:5px}
+  .bar{position:relative;height:15px;border-radius:6px;background:var(--surface2);overflow:hidden;border:1px solid var(--border)}
+  .bar > span{position:absolute;inset:0 auto 0 0;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;
+    padding-right:6px;font-size:.66rem;font-weight:700;color:#fff}
+  .fill-wv{background:linear-gradient(90deg,color-mix(in oklab,var(--wv) 62%,#000 4%),var(--wv))}
+  .fill-wg{background:linear-gradient(90deg,color-mix(in oklab,var(--wg) 62%,#000 4%),var(--wg))}
+  .fill-inc{background:var(--inc)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-soft);margin-bottom:20px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:13px;height:13px;border-radius:4px}
+
+  /* quadrant + traffic */
+  .chartcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .chartwrap{overflow-x:auto}
+  svg{display:block;max-width:100%}
+  .cap{font-size:.78rem;color:var(--ink-dim);margin-top:12px}
+
+  .tbar{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:center;margin:9px 0}
+  @media(max-width:640px){.tbar{grid-template-columns:130px 1fr}}
+  .tbar .tn{font-size:.86rem;font-weight:600;display:flex;flex-direction:column}
+  .tbar .tn small{font-weight:500;color:var(--ink-dim);font-size:.72rem}
+  .track{height:22px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;position:relative;overflow:hidden}
+  .track > i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+  .track b{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:.72rem;font-weight:700}
+  .t-inc > i{background:linear-gradient(90deg,#5b6b82,var(--inc))}
+  .t-us > i{background:linear-gradient(90deg,var(--wv),var(--wg))}
+
+  /* project deep dive */
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:860px){.dd{grid-template-columns:1fr}}
+  .proj{border-top:4px solid var(--pc);background:var(--surface);border-radius:16px;border:1px solid var(--border);padding:22px;box-shadow:var(--shadow)}
+  .proj.wv{--pc:var(--wv)} .proj.wg{--pc:var(--wg)}
+  .proj .dom{font-size:.8rem;color:var(--ink-dim);font-weight:600}
+  .proj h3{color:var(--pc);margin-top:2px}
+  .sw-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media(max-width:520px){.sw-grid{grid-template-columns:1fr}}
+  .sw-grid h4{margin:0 0 6px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+  .sw-grid ul{margin:0;padding-left:16px;font-size:.86rem;color:var(--ink-soft)}
+  .sw-grid li{margin:5px 0}
+  .up h4{color:var(--good)} .down h4{color:var(--crit)}
+  .angle{margin-top:16px;padding:13px 15px;background:var(--surface2);border-radius:11px;border:1px solid var(--border);font-size:.88rem}
+  .angle b{color:var(--pc)}
+
+  /* table */
+  .tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px}
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:.88rem}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--border)}
+  th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);background:var(--surface2);position:sticky;top:0}
+  tbody tr:last-child td{border-bottom:none}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:6px}
+  .tag.us{background:color-mix(in oklab,var(--wv) 20%,transparent);color:var(--wv)}
+  .tag.dach{background:color-mix(in oklab,var(--gold) 22%,transparent);color:var(--gold)}
+  .tag.glob{background:color-mix(in oklab,var(--inc) 26%,transparent);color:var(--ink-soft)}
+
+  /* recommendations */
+  .recs{display:flex;flex-direction:column;gap:12px}
+  .rec{display:grid;grid-template-columns:34px 1fr;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .rec .n{font-weight:800;font-size:1.1rem;color:var(--accent);font-variant-numeric:tabular-nums}
+  .rec h3{font-size:1rem}
+  .rec p{margin:.25em 0 0;font-size:.9rem;color:var(--ink-soft)}
+  .pri{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
+  .pri.hi{background:color-mix(in oklab,var(--crit) 20%,transparent);color:var(--crit)}
+  .pri.mid{background:color-mix(in oklab,var(--warn) 24%,transparent);color:var(--warn)}
+
+  footer{padding:34px 0 60px;color:var(--ink-dim);font-size:.8rem;border-top:1px solid var(--border)}
+  .disc{margin-top:8px;max-width:70ch}
+  @media (prefers-reduced-motion:no-preference){
+    .track>i,.bar>span{transition:width .8s cubic-bezier(.2,.7,.2,1)}
+  }
+</style>
+
+<header>
+  <div class="sky"></div>
+  <div class="wrap">
+    <div class="eyebrow">SEO- &amp; Wettbewerbsanalyse · Stand Juli 2026</div>
+    <h1>Technisch Weltklasse.<br>Kommerziell bei&nbsp;Null.</h1>
+    <p class="lede" style="margin-top:18px">
+      Zwei Wetter-Portale — <b>skycast.app (Weathervio)</b> und <b>wettergetter.de (WetterGetter)</b> —
+      mit erstklassiger technischer SEO, 34 Sprachen und Millionen potenzieller Seiten. Was fehlt,
+      ist das Einzige, das man nicht programmieren kann: <b>Autorität, Marke und Zeit.</b>
+    </p>
+    <div class="verdicts">
+      <span class="chip"><span class="dot b-good"></span>Technische SEO: exzellent</span>
+      <span class="chip"><span class="dot b-good"></span>Mehrsprachigkeit: 34 Sprachen</span>
+      <span class="chip"><span class="dot b-crit"></span>Domain-Autorität: ~0 (neu)</span>
+      <span class="chip"><span class="dot b-crit"></span>Echter Traffic: Pre-Launch</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Die Ausgangslage · gemessene Ist-Zahlen</div>
+    <div class="grid m5">
+      <div class="card metric"><div class="k num">7,39 M</div><div class="l">Orte in der Datenbank</div><div class="s">weltweiter Ortsdatensatz</div></div>
+      <div class="card metric"><div class="k num">5,45 M</div><div class="l">indexierbare Basis</div><div class="s">nicht-shadowed Orte</div></div>
+      <div class="card metric"><div class="k num">34</div><div class="l">SEO-Sprachen</div><div class="s">inkl. RTL (ar/fa/he)</div></div>
+      <div class="card metric"><div class="k num">252</div><div class="l">Länder-Hubs</div><div class="s">vollständige Abdeckung</div></div>
+      <div class="card metric"><div class="k num" style="color:var(--crit)">146</div><div class="l">Seitenaufrufe / 7 Tage</div><div class="s">= interne Tests, ~0 Nutzer</div></div>
+    </div>
+    <p class="lede" style="margin-top:22px">
+      Der letzte Wert ist der ehrlichste: <b>146 Aufrufe in einer Woche</b> stammen praktisch nur aus
+      Tests. Die Portale sind fertig gebaut, aber <b>noch nicht am Markt</b>. Jede Bewertung unten misst
+      <i>Potenzial und Bereitschaft</i> — nicht bereits erzielte Ergebnisse.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Gesamt-SEO-Stärke · gewichtet (Autorität &amp; Marke zählen am stärksten)</div>
+    <div class="gauges">
+      <div class="gauge">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Weathervio Gesamtscore 46 von 100">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="11"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--wv)" stroke-width="11" stroke-linecap="round"
+            stroke-dasharray="314.16" stroke-dashoffset="169.6" transform="rotate(-90 60 60)"/>
+          <text x="60" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="var(--ink)" class="num">46</text>
+          <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--ink-dim)">/ 100</text>
+        </svg>
+        <div class="name" style="color:var(--wv)">Weathervio</div>
+        <div class="sub">skycast.app · global</div>
+      </div>
+      <div class="gauge">
+        <svg viewBox="0 0 120 120" role="img" aria-label="WetterGetter Gesamtscore 43 von 100">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="11"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--wg)" stroke-width="11" stroke-linecap="round"
+            stroke-dasharray="314.16" stroke-dashoffset="179.07" transform="rotate(-90 60 60)"/>
+          <text x="60" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="var(--ink)" class="num">43</text>
+          <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--ink-dim)">/ 100</text>
+        </svg>
+        <div class="name" style="color:var(--wg)">WetterGetter</div>
+        <div class="sub">wettergetter.de · DACH</div>
+      </div>
+      <div class="gauge">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Etablierte Wettbewerber Durchschnitt 86 von 100">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="11"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--inc)" stroke-width="11" stroke-linecap="round"
+            stroke-dasharray="314.16" stroke-dashoffset="43.98" transform="rotate(-90 60 60)"/>
+          <text x="60" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="var(--ink)" class="num">86</text>
+          <text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--ink-dim)">/ 100</text>
+        </svg>
+        <div class="name" style="color:var(--ink-soft)">Platzhirsche</div>
+        <div class="sub">wetter.com, weather.com &amp; Co.</div>
+      </div>
+    </div>
+    <p class="cap" style="text-align:center;margin-top:18px">
+      Der Rückstand entsteht fast ausschließlich bei <b>Autorität &amp; Marke</b> — nicht bei der Technik.
+      Genau das ist die gute Nachricht: Technik ist erledigt, Autorität wächst mit Zeit.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Dimensions-Vergleich · 0–100 pro Kriterium</div>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--wv)"></span>Weathervio</span>
+      <span><span class="sw" style="background:var(--wg)"></span>WetterGetter</span>
+      <span><span class="sw" style="background:var(--inc)"></span>Platzhirsch-Benchmark</span>
+    </div>
+    <div class="rows" id="scorecard"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Positionierung · Autorität × Qualität</div>
+    <div class="chartcard">
+      <div class="chartwrap">
+      <svg viewBox="0 0 620 470" role="img" aria-label="Positionierungs-Quadrant: die beiden Apps liegen oben links (hohe Qualität, niedrige Autorität), die Platzhirsche oben rechts.">
+        <defs>
+          <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--wv)" stop-opacity=".12"/>
+            <stop offset="1" stop-color="var(--wg)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="70" y="40" width="500" height="360" fill="url(#glow)"/>
+        <line x1="320" y1="40" x2="320" y2="400" stroke="var(--border-strong)" stroke-dasharray="4 5"/>
+        <line x1="70" y1="220" x2="570" y2="220" stroke="var(--border-strong)" stroke-dasharray="4 5"/>
+        <rect x="70" y="40" width="500" height="360" fill="none" stroke="var(--border)"/>
+        <!-- quadrant labels -->
+        <text x="86" y="60" font-size="11" font-weight="700" fill="var(--wv)">VERSTECKTES JUWEL</text>
+        <text x="86" y="74" font-size="10" fill="var(--ink-dim)">gut gebaut, aber unsichtbar</text>
+        <text x="554" y="60" font-size="11" font-weight="700" fill="var(--ink-soft)" text-anchor="end">MARKTFÜHRER</text>
+        <text x="554" y="392" font-size="10" fill="var(--ink-dim)" text-anchor="end">Autorität ohne Substanz</text>
+        <text x="86" y="392" font-size="10" fill="var(--ink-dim)">schwach auf beiden Achsen</text>
+        <!-- incumbents -->
+        <g fill="var(--inc)">
+          <circle cx="550" cy="98" r="7"/><text x="550" y="90" font-size="10" text-anchor="middle" fill="var(--ink-soft)">weather.com</text>
+          <circle cx="540" cy="105" r="6"/><text x="516" y="122" font-size="10" fill="var(--ink-soft)">accuweather</text>
+          <circle cx="520" cy="94" r="6"/><text x="520" y="140" font-size="10" text-anchor="middle" fill="var(--ink-soft)">yr.no</text>
+          <circle cx="490" cy="112" r="6"/><text x="470" y="112" font-size="10" text-anchor="end" fill="var(--ink-soft)">wetter.com</text>
+          <circle cx="482" cy="128" r="5"/><text x="470" y="132" font-size="10" text-anchor="end" fill="var(--ink-dim)">wetteronline</text>
+          <circle cx="500" cy="150" r="5"/><text x="512" y="154" font-size="10" fill="var(--ink-dim)">windy</text>
+        </g>
+        <!-- us -->
+        <circle cx="95" cy="94" r="9" fill="var(--wv)"/><text x="110" y="90" font-size="12" font-weight="700" fill="var(--wv)">Weathervio</text>
+        <circle cx="108" cy="150" r="9" fill="var(--wg)"/><text x="123" y="154" font-size="12" font-weight="700" fill="var(--wg)">WetterGetter</text>
+        <!-- arrow path -->
+        <path d="M112 96 C 260 70, 420 96, 520 100" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".8"/>
+        <text x="300" y="70" font-size="10" fill="var(--accent)" text-anchor="middle">Der Weg: Autorität aufbauen →</text>
+        <!-- axes -->
+        <text x="320" y="432" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="middle">Domain-Autorität &amp; Marke  →</text>
+        <text x="30" y="220" font-size="12" font-weight="600" fill="var(--ink-soft)" text-anchor="middle" transform="rotate(-90 30 220)">Technische &amp; Content-Qualität  ↑</text>
+        <text x="70" y="418" font-size="10" fill="var(--ink-dim)">niedrig</text>
+        <text x="570" y="418" font-size="10" fill="var(--ink-dim)" text-anchor="end">hoch</text>
+      </svg>
+      </div>
+      <p class="cap">Beide Apps sitzen im selben oberen Qualitätsband wie die Marktführer — nur ganz links, bei null Autorität. Sie sind „versteckte Juwelen": ranking-fähig gebaut, aber (noch) ohne die Backlinks/Marke, die Google zum Ranken braucht.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Traffic-Realität · geschätzte Besuche / Monat</div>
+    <div class="chartcard">
+      <div class="tbar t-inc"><div class="tn">weather.com<small>The Weather Channel</small></div><div class="track"><i style="width:100%"></i><b style="color:#fff">≈ 250 Mio.</b></div></div>
+      <div class="tbar t-inc"><div class="tn">accuweather.com<small>global</small></div><div class="track"><i style="width:52%"></i><b>≈ 130 Mio.</b></div></div>
+      <div class="tbar t-inc"><div class="tn">yr.no<small>MET Norway</small></div><div class="track"><i style="width:24%"></i><b>≈ 60 Mio.</b></div></div>
+      <div class="tbar t-inc"><div class="tn">wetter.com<small>DACH-Marktführer</small></div><div class="track"><i style="width:22%"></i><b>≈ 55 Mio.</b></div></div>
+      <div class="tbar t-inc"><div class="tn">wetteronline.de<small>DACH</small></div><div class="track"><i style="width:18%"></i><b>≈ 45 Mio.</b></div></div>
+      <div class="tbar t-inc"><div class="tn">windy.com<small>Karten/Radar</small></div><div class="track"><i style="width:16%"></i><b>≈ 40 Mio.</b></div></div>
+      <div class="tbar t-inc"><div class="tn">wetter.de<small>RTL, DACH</small></div><div class="track"><i style="width:14%"></i><b>≈ 35 Mio.</b></div></div>
+      <div class="tbar t-us"><div class="tn" style="color:var(--wv)">skycast.app<small>Weathervio</small></div><div class="track"><i style="width:0.4%"></i><b style="color:var(--ink)">≈ 0 · Pre-Launch</b></div></div>
+      <div class="tbar t-us"><div class="tn" style="color:var(--wg)">wettergetter.de<small>WetterGetter</small></div><div class="track"><i style="width:0.4%"></i><b style="color:var(--ink)">≈ 0 · Pre-Launch</b></div></div>
+      <p class="cap">Lineare Skala bis 250 Mio. Der Abstand ist keine Schwäche des Produkts — er ist der normale Startpunkt jeder neuen Domain. Die Frage ist nicht „warum so wenig?", sondern „wie schnell wächst der Long-Tail?".</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Projekt-Tiefenanalyse</div>
+    <div class="dd">
+      <div class="proj wv">
+        <div class="dom">skycast.app</div>
+        <h3>Weathervio — der globale Herausforderer</h3>
+        <p style="font-size:.92rem;color:var(--ink-soft);margin-top:6px">Positionierung: weltweit, 34 Sprachen, Feature-getrieben. Strategie: <b>Qualität vor Masse</b> — nur ~142k von 5,45M Seiten indexierbar (Rest per noindex gated, um Thin-Content-Abstrafung zu vermeiden).</p>
+        <div class="sw-grid">
+          <div class="up"><h4>Stärken</h4><ul>
+            <li>Technische SEO auf A+-Niveau (CWV, hreflang, JSON-LD, Speakable, PWA)</li>
+            <li>Einzigartige Features: KI-Copilot, Pro-Board (Solar/Wind/Agrar), Klima-Rekorde</li>
+            <li>34 Sprachen inkl. RTL &amp; Städte-Exonymen — kaum ein Wettbewerber kann das</li>
+            <li>Quality-Gating schützt vor Google-Qualitätsfiltern</li>
+          </ul></div>
+          <div class="down"><h4>Schwächen</h4><ul>
+            <li>Domain-Autorität ~0, keine Backlinks, keine Marke</li>
+            <li>Konkurriert global gegen weather.com/accuweather (DA 92+)</li>
+            <li>Gating begrenzt die Long-Tail-Reichweite bewusst</li>
+            <li>Google-Wetter-Box beantwortet Kernanfragen direkt</li>
+          </ul></div>
+        </div>
+        <div class="angle"><b>Der Winkel:</b> Nicht „Wetter &lt;Großstadt&gt;" bekämpfen — das ist verloren. Gewinnen über <b>mehrsprachigen Long-Tail</b> (Sprache × Kleinstadt) und über Features, die Info-Boxen nicht liefern: Solar-Ertrag, Reise-/Klimavergleich, KI-Antworten.</div>
+      </div>
+      <div class="proj wg">
+        <div class="dom">wettergetter.de</div>
+        <h3>WetterGetter — der DACH-Spezialist</h3>
+        <p style="font-size:.92rem;color:var(--ink-soft);margin-top:6px">Positionierung: deutschsprachiger Markt, lokalisierte URL-Slugs. Strategie: <b>gleiches Quality-Gating wie Weathervio</b> — von 5,4M crawlbaren Orten sind nur <b>142.272 indexierbar</b> (Bevölkerung ≥ 2000 + Verwaltungssitze + kuratierte); der Rest ist bewusst <span class="mono">noindex,follow</span>.</p>
+        <div class="sw-grid">
+          <div class="up"><h4>Stärken</h4><ul>
+            <li>Solide technische Basis, riesige Sitemap-Abdeckung</li>
+            <li>Nützliche Features: Minutecast, Widget-Builder, Luftqualität, Pollen</li>
+            <li>Fokus DACH = klar definierte, erreichbare Zielgruppe</li>
+            <li>Aktuell deployt (v2.2.179) — technisch am neuesten Stand</li>
+          </ul></div>
+          <div class="down"><h4>Schwächen</h4><ul>
+            <li>Direkter Kampf gegen wetter.com/.de/wetteronline (DA 80+) im DACH-Kern</li>
+            <li>Rest-Crawl-Budget-Risiko: Google crawlt die 5,4M noindex-Fragmente trotzdem</li>
+            <li>Weniger einzigartige Features als Weathervio → schwerer differenzierbar</li>
+            <li>Autorität/Marke ~0</li>
+          </ul></div>
+        </div>
+        <div class="angle"><b>Der Winkel:</b> Kannibalisierung mit Weathervio vermeiden — klar auf <b>DACH-Nischen</b> setzen (Pollen, Unwetterwarnungen, Ort-genaue Minutecasts für Kleinstädte), wo die großen Portale generisch bleiben. Gating beibehalten; Index-Schwelle mit wachsender Autorität schrittweise senken.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Wettbewerbslandschaft · Schätzwerte</div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Portal</th><th>Segment</th><th class="r">Besuche/Mon.*</th><th class="r">Domain-Autorität*</th><th>Kernstärke</th></tr></thead>
+        <tbody>
+          <tr><td>weather.com</td><td><span class="tag glob">Global</span></td><td class="r num">~250 Mio.</td><td class="r num">93</td><td>Marke, IBM-Daten, App</td></tr>
+          <tr><td>accuweather.com</td><td><span class="tag glob">Global</span></td><td class="r num">~130 Mio.</td><td class="r num">92</td><td>MinuteCast, Reichweite</td></tr>
+          <tr><td>yr.no</td><td><span class="tag glob">Global</span></td><td class="r num">~60 Mio.</td><td class="r num">90</td><td>Kostenlos, MET-Daten</td></tr>
+          <tr><td>windy.com</td><td><span class="tag glob">Global</span></td><td class="r num">~40 Mio.</td><td class="r num">84</td><td>Interaktive Karten</td></tr>
+          <tr><td>wetter.com</td><td><span class="tag dach">DACH</span></td><td class="r num">~55 Mio.</td><td class="r num">82</td><td>DACH-Marktführer</td></tr>
+          <tr><td>wetteronline.de</td><td><span class="tag dach">DACH</span></td><td class="r num">~45 Mio.</td><td class="r num">81</td><td>Etablierte Marke</td></tr>
+          <tr><td>wetter.de</td><td><span class="tag dach">DACH</span></td><td class="r num">~35 Mio.</td><td class="r num">80</td><td>RTL-Medienpower</td></tr>
+          <tr><td style="color:var(--wv);font-weight:700">skycast.app</td><td><span class="tag us">Neu</span></td><td class="r num">≈ 0</td><td class="r num">~3</td><td>Features + 34 Sprachen</td></tr>
+          <tr><td style="color:var(--wg);font-weight:700">wettergetter.de</td><td><span class="tag us">Neu</span></td><td class="r num">≈ 0</td><td class="r num">~5</td><td>DACH-Nische, Masse</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">* Besuche/Autorität sind branchenübliche <b>Schätzwerte</b> (Größenordnung, keine Messung). Eigene Zahlen: real gemessen (0 Nutzer-Traffic, DB-Kennzahlen).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-label">Empfehlungen · nach Priorität</div>
+    <div class="recs">
+      <div class="rec"><div class="n">1</div><div><h3>Kosten lean halten, bis Traffic da ist<span class="pri hi">sofort</span></h3><p>Keine kommerzielle Wetter-API (~29 €) bei 0 Nutzern. Free-Tier/Self-Host + kleiner VPS → Anlauf für ~10 €/Mon. Erst hochskalieren, wenn Analytics echten Traffic zeigen.</p></div></div>
+      <div class="rec"><div class="n">2</div><div><h3>Backlinks &amp; Marke aufbauen — die eigentliche Lücke<span class="pri hi">Kern</span></h3><p>Die 46-Punkte-Lücke ist reine Autorität. Digital-PR, Verzeichnisse, Daten-Widgets zum Einbetten (Backlink-Magnet), Nischen-Kooperationen. Ohne Backlinks rankt selbst perfekte Technik nicht.</p></div></div>
+      <div class="rec"><div class="n">3</div><div><h3>Zwei Domains klar trennen<span class="pri mid">wichtig</span></h3><p>Weathervio = global/mehrsprachig, WetterGetter = DACH-Nischen. Keine Überlappung bei Keywords, sonst teilen sich die Domains die Autorität statt sie zu bündeln.</p></div></div>
+      <div class="rec"><div class="n">4</div><div><h3>Auf uneinholbare Differenzierung setzen<span class="pri mid">wichtig</span></h3><p>Nicht „Wetter Berlin". Stattdessen: Solar-/Agrar-/Klima-Tools, KI-Copilot, mehrsprachiger Long-Tail — Dinge, die Googles Wetter-Box und die Platzhirsche nicht bieten.</p></div></div>
+      <div class="rec"><div class="n">5</div><div><h3>Monetarisierung upgraden, sobald Volumen da ist<span class="pri mid">später</span></h3><p>AdSense-RPM bei Wetter ist niedrig. Ab ~50k Sessions/Mon. zu Ezoic/Mediavine (2–5× RPM). Affiliate (Reise, Solar, Outdoor) passt perfekt zu den Pro-/Reise-Ansichten.</p></div></div>
+      <div class="rec"><div class="n">6</div><div><h3>Gating halten &amp; Crawl-Budget schützen<span class="pri mid">beide</span></h3><p>Beide Apps gaten bereits vorbildlich auf ~142k indexierbare Seiten (Rest <span class="mono">noindex,follow</span>) — genau das entschärft das Scaled-Content-Risiko. Feinschliff: die wertlosesten der 5,4M crawlbaren OSM-Fragmente via <span class="mono">robots.txt</span>/<span class="mono">410</span> ganz aus dem Crawl nehmen; Index-Schwelle (<span class="mono">INDEX_MIN_POP</span>) mit wachsender Autorität senken.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Datenbasis:</b> Eigene Kennzahlen real gemessen (Postgres <span class="mono">view_stats</span>/<span class="mono">places</span>, Sitemaps, Codebasis). Wettbewerber-Traffic &amp; Domain-Autorität sind branchenübliche Größenordnungs-Schätzungen, keine gemessenen Werte.</div>
+    <div class="disc">Die Scores (0–100) sind eine strukturierte Experteneinschätzung über 9 SEO-Dimensionen, gewichtet nach realem Ranking-Einfluss (Autorität/Marke am stärksten). Sie bewerten <b>Potenzial &amp; Bereitschaft</b>, nicht erzielte Rankings — beide Portale sind Pre-Launch.</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var dims=[
+      ["Technische SEO",92,84,85],
+      ["Content-Tiefe & Einzigartigkeit",74,62,82],
+      ["Mehrsprachigkeit",95,88,62],
+      ["Strukturierte Daten",90,80,85],
+      ["Feature-Differenzierung",88,66,78],
+      ["Domain-Autorität",4,6,88],
+      ["Marke & Traffic",3,3,96],
+      ["Monetarisierungs-Reife",82,80,95],
+      ["Indexierungs-Strategie",80,80,90]
+    ];
+    var host=document.getElementById('scorecard');
+    dims.forEach(function(d){
+      var row=document.createElement('div');row.className='row';
+      row.innerHTML=
+        '<div class="rl"><b>'+d[0]+'</b></div>'+
+        '<div class="bars">'+
+          '<div class="bar"><span class="fill-wv" style="width:'+d[1]+'%">'+d[1]+'</span></div>'+
+          '<div class="bar"><span class="fill-wg" style="width:'+d[2]+'%">'+d[2]+'</span></div>'+
+          '<div class="bar"><span class="fill-inc" style="width:'+d[3]+'%">'+d[3]+'</span></div>'+
+        '</div>';
+      host.appendChild(row);
+    });
+  })();
+</script>
