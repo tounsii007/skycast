@@ -149,7 +149,14 @@ export function sitemapMinPop(): number {
  *  the sitemap population floor. Drives sitemap chunk counting. */
 export async function indexableCityPathCount(): Promise<number> {
   const r = await query<{ n: string }>(
-    `SELECT count(*)::bigint AS n FROM places WHERE NOT is_shadowed AND population >= $1`,
+    // DEDUPE by (country_code, slug): same-named places in one country collapse to ONE
+    // /weather/<c>/<slug> URL (the page folds them to the most-populous anyway), so the
+    // sitemap never lists a place twice. Keep only the lowest-id row of each name group.
+    `SELECT count(*)::bigint AS n FROM places p
+       WHERE NOT p.is_shadowed AND p.population >= $1
+         AND NOT EXISTS (SELECT 1 FROM places p2
+               WHERE p2.country_code = p.country_code AND p2.slug = p.slug
+                 AND NOT p2.is_shadowed AND p2.population >= $1 AND p2.id < p.id)`,
     [sitemapMinPop()],
   );
   return Number(r[0].n);
@@ -173,11 +180,17 @@ export async function indexableCityPathsAfter(
 ): Promise<{ paths: string[]; next: CityCursor | null }> {
   // The floor ($4/$2) is a bound param so a raised SITEMAP_MIN_POP applies to every page.
   const floor = sitemapMinPop();
+  const floorP = cursor ? "$4" : "$2";
   const rows = await query<{ country_code: string; slug: string; population: string; id: string }>(
-    `SELECT country_code, slug, population, id FROM places
-      WHERE (NOT is_shadowed AND population >= ${cursor ? "$4" : "$2"})
-        ${cursor ? "AND (population < $1 OR (population = $1 AND id > $2))" : ""}
-      ORDER BY population DESC, id
+    // DEDUPE by (country_code, slug) — one URL per same-named place group (lowest id),
+    // matching indexableCityPathCount + cityChunkBoundaries so counts/bounds/pages agree.
+    `SELECT p.country_code, p.slug, p.population, p.id FROM places p
+      WHERE (NOT p.is_shadowed AND p.population >= ${floorP})
+        ${cursor ? "AND (p.population < $1 OR (p.population = $1 AND p.id > $2))" : ""}
+        AND NOT EXISTS (SELECT 1 FROM places p2
+              WHERE p2.country_code = p.country_code AND p2.slug = p.slug
+                AND NOT p2.is_shadowed AND p2.population >= ${floorP} AND p2.id < p.id)
+      ORDER BY p.population DESC, p.id
       LIMIT ${cursor ? "$3" : "$1"}`,
     cursor ? [cursor.pop, cursor.id, limit, floor] : [limit, floor],
   );
@@ -219,9 +232,14 @@ export function cityChunkBoundaries(chunkSize: number): Promise<CityCursor[]> {
   let p = _boundaries.get(chunkSize);
   if (!p) {
     p = query<{ population: string; id: string }>(
+      // Boundaries over the DEDUPED set (one row per country_code+slug, lowest id) so the
+      // chunk edges line up with indexableCityPathsAfter's deduped stream.
       `SELECT population, id FROM (
-         SELECT population, id, row_number() OVER (ORDER BY population DESC, id) AS rn
-           FROM places WHERE NOT is_shadowed AND population >= $2
+         SELECT p.population, p.id, row_number() OVER (ORDER BY p.population DESC, p.id) AS rn
+           FROM places p WHERE NOT p.is_shadowed AND p.population >= $2
+             AND NOT EXISTS (SELECT 1 FROM places p2
+                   WHERE p2.country_code = p.country_code AND p2.slug = p.slug
+                     AND NOT p2.is_shadowed AND p2.population >= $2 AND p2.id < p.id)
        ) t WHERE rn % $1 = 0 ORDER BY rn`,
       [chunkSize, sitemapMinPop()],
     )

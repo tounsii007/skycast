@@ -137,25 +137,39 @@ function buildCategories(): SitemapCategory[] {
   // Compare PICKS (⭐⭐⭐⭐⭐) — curated, audience-targeted comparisons: DE/UK/US home city
   // × holiday spot, world islands, most-searched destination metros. Own named sitemap so
   // Search Console tracks these high-intent pages separately from the generic compare pool.
-  const comparePicks = curatedComparePairs().map((pair) => `/compare/${pair}`);
+  // EXCLUDE any pair already in the generic `compare` slice so no /compare URL is listed
+  // in two sitemap files (no duplicate place mention).
+  const compareSet = new Set(compare);
+  const comparePicks = curatedComparePairs()
+    .map((pair) => `/compare/${pair}`)
+    .filter((u) => !compareSet.has(u));
 
   cachedLocalizable = localizable;
-  cachedCategories = [
-    { key: "countries", priority: 0.9, build: () => countries },
-    { key: "compare-picks", priority: 0.9, build: () => comparePicks },
-    { key: "airports", priority: 0.9, build: () => airports },
-    { key: "climate", priority: 0.9, build: () => climate },
-    { key: "best-weather", priority: 0.9, build: () => bestWeather },
-    { key: "regions", priority: 0.8, build: () => regions },
-    { key: "air-quality", priority: 0.8, build: () => airQuality },
-    { key: "pollen", priority: 0.8, build: () => pollen },
-    { key: "travel", priority: 0.8, build: () => travel },
-    { key: "maps", priority: 0.7, build: () => maps },
-    { key: "variants", priority: 0.7, build: () => variants },
-    { key: "news", priority: 0.6, build: () => news },
-    { key: "events", priority: 0.6, build: () => events },
-    { key: "compare", priority: 0.6, build: () => compare },
+  // Dedupe every category's URL list ONCE — the underlying sources can produce the same
+  // /weather/<c>/<slug> twice (same-named places), and Google must never see a place
+  // listed twice. (Localized /<lang>/ variants are hreflang alternates on ONE <url>
+  // entry, not separate URLs, so multilingual coverage is unaffected.)
+  const uniq = (a: string[]): string[] => Array.from(new Set(a));
+  const defs: Array<[string, number, string[]]> = [
+    ["countries", 0.9, countries],
+    ["compare-picks", 0.9, comparePicks],
+    ["airports", 0.9, airports],
+    ["climate", 0.9, climate],
+    ["best-weather", 0.9, bestWeather],
+    ["regions", 0.8, regions],
+    ["air-quality", 0.8, airQuality],
+    ["pollen", 0.8, pollen],
+    ["travel", 0.8, travel],
+    ["maps", 0.7, maps],
+    ["variants", 0.7, variants],
+    ["news", 0.6, news],
+    ["events", 0.6, events],
+    ["compare", 0.6, compare],
   ];
+  cachedCategories = defs.map(([key, priority, arr]) => {
+    const list = uniq(arr);
+    return { key, priority, build: () => list };
+  });
   return cachedCategories;
 }
 
