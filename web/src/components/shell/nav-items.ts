@@ -47,26 +47,32 @@ export const PRIMARY_NAV: NavItem[] = [
 /** Professional / fachlich views — grouped under "Profi" on desktop and behind
  *  the "Mehr" overflow sheet on mobile (so the bottom bar never crowds). New pro
  *  views append here and light up everywhere automatically. */
+// Grouped by user intent so related views sit together (forecast horizon → looking
+// back → health & hazards → specialist → explore). The groups aren't rendered as
+// separate headers — the ORDER alone makes the menu scan as clusters.
 export const PRO_NAV: NavItem[] = [
-  // Detailed 48-hour table — moved off the overview into its own view. Reuses the
-  // existing "sec.hourly" label ("Hourly forecast" / "Stündliche Vorhersage" / …),
-  // so no new i18n keys (keeps the translation-drift gate green).
-  { href: "/hourly", key: "sec.hourly", shortKey: "sec.hourly", icon: Clock3, accent: "info" },
-  { href: "/pro", key: "nav.pro", shortKey: "nav.proShort", icon: Waves, accent: "info" },
-  { href: "/history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart, accent: "teal" },
-  { href: "/aviation", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff, accent: "cold" },
-  { href: "/severe", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren, accent: "bad" },
-  { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History, accent: "hot" },
+  // — Forecast horizon: extend the time axis beyond the overview's "now/today".
+  // Detailed 48-hour table — moved off the overview into its own view (short label
+  // nav.hourly so it doesn't wrap; the long "sec.hourly" stays a section title).
+  { href: "/hourly", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3, accent: "info" },
   { href: "/longrange", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock, accent: "extreme" },
+  // — Looking back: the past days + the long-term climate normals.
+  { href: "/history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart, accent: "teal" },
+  { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History, accent: "hot" },
+  // — Health & hazards: what affects safety and wellbeing today. The air-quality and
+  // pollen entries redirect (LocationRedirect) to the SEO page for the user's city.
+  { href: "/severe", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren, accent: "bad" },
+  { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind, accent: "warn" },
+  { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2, accent: "good" },
+  // — Specialist tools.
+  { href: "/aviation", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff, accent: "cold" },
+  { href: "/pro", key: "nav.pro", shortKey: "nav.proShort", icon: Waves, accent: "info" },
+  // — Explore & compare: discover somewhere new, then rank/contrast places.
+  { href: "/best-weather", key: "nav.bestWeather", shortKey: "nav.bestWeatherShort", icon: Trophy, accent: "mod" },
   { href: "/countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag, accent: "good" },
   // Compare two cities head-to-head — /compare redirects to the user's city vs a
   // random European capital; the in-page pickers swap in any city worldwide.
   { href: "/compare", key: "nav.compare", shortKey: "nav.compareShort", icon: Scale, accent: "teal" },
-  // Location-aware entries: each redirects (LocationRedirect) to the SEO page for the user's
-  // current place — air quality + pollen for the city, best weather for the whole country.
-  { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind, accent: "warn" },
-  { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2, accent: "good" },
-  { href: "/best-weather", key: "nav.bestWeather", shortKey: "nav.bestWeatherShort", icon: Trophy, accent: "mod" },
 ];
 
 /** True when the current path belongs to a nav item (exact for "/", prefix else).

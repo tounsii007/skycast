@@ -662,6 +662,7 @@ export const ui: Record<string, string> = {
  "uv.adviceHigh": "SPF 30+ 제품을 사용하고 한낮에는 그늘에서 지내세요.",
  "uv.adviceLow": "대부분의 피부 유형에 위험이 낮습니다.",
  "nav.overview": "개요",
+ "nav.hourly": "시간별",
  "nav.compare": "비교",
  "nav.compareShort": "비교",
  "nav.radar": "레이더 및 레이어",

@@ -662,6 +662,7 @@ export const ui: Record<string, string> = {
  "uv.adviceHigh": "Hãy dùng kem chống nắng SPF 30+ và tìm bóng râm vào giữa trưa.",
  "uv.adviceLow": "Nguy cơ thấp với hầu hết các loại da.",
  "nav.overview": "Tổng quan",
+ "nav.hourly": "Theo giờ",
  "nav.compare": "So sánh",
  "nav.compareShort": "So sánh",
  "nav.radar": "Radar & Lớp",

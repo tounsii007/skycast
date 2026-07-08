@@ -662,6 +662,7 @@ export const ui: Record<string, string> = {
  "uv.adviceHigh": "请使用 SPF 30+，正午时段到阴凉处躲避。",
  "uv.adviceLow": "对大多数肤质来说风险较低。",
  "nav.overview": "概览",
+ "nav.hourly": "逐小时",
  "nav.compare": "对比",
  "nav.compareShort": "对比",
  "nav.radar": "雷达与图层",

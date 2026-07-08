@@ -662,6 +662,7 @@ export const ui: Record<string, string> = {
  "uv.adviceHigh": "SPF 30以上を使用し、日中は日陰を探してください。",
  "uv.adviceLow": "ほとんどの肌タイプにとってリスクは低めです。",
  "nav.overview": "概要",
+ "nav.hourly": "1時間ごと",
  "nav.compare": "比較",
  "nav.compareShort": "比較",
  "nav.radar": "レーダーとレイヤー",
