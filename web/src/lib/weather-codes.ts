@@ -86,3 +86,39 @@ export function kindAccent(kind: WeatherKind, isDay = true): string {
       return "#9fb2d6";
   }
 }
+
+/**
+ * A representative precipitation probability for a WMO weather code — used ONLY as a
+ * fallback when the upstream omits the real probability (reports 0/null). Open-Meteo's
+ * POP product runs out past ~7 days and the MET Norway feed ships none, so a clearly
+ * rainy/snowy hour can arrive with precipitationProbability = 0, which then renders a
+ * misleading "0%" beside a rain icon. Genuinely dry codes (clear/partly/cloudy/fog)
+ * stay 0. Single source of truth (StatsChart, CityWeather, the dashboard cards use it).
+ */
+export function popForCode(code: number): number {
+  if (code >= 95) return 85; // thunderstorm
+  if (code >= 85) return 75; // snow showers
+  if (code >= 80) return 65; // rain showers
+  if (code >= 71) return 80; // snow
+  if (code >= 61) return 80; // rain (+ freezing rain)
+  if (code >= 51) return 55; // drizzle (+ freezing drizzle)
+  return 0; // clear · partly · cloudy · fog
+}
+
+/**
+ * The precipitation probability to SHOW for an hour/day: the real upstream value when
+ * present, else a code-derived fallback so "it's raining now" never reads as "0%".
+ * A measured precipitation amount (mm) is treated as proof it's wet even if the feed
+ * shipped neither a probability nor a precip code.
+ */
+export function effectivePop(
+  precipitationProbability: number | null | undefined,
+  weatherCode: number,
+  precipitationMm?: number | null,
+): number {
+  const p = precipitationProbability ?? 0;
+  if (p > 0) return p;
+  const fromCode = popForCode(weatherCode);
+  if (fromCode === 0 && (precipitationMm ?? 0) > 0) return 60;
+  return fromCode;
+}

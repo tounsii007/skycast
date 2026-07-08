@@ -8,7 +8,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtSpeed, fmtTemp, fmtZoned } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { localizedCondition } from "@/lib/weather-codes";
+import { localizedCondition, effectivePop } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -94,10 +94,15 @@ export function HourlyStrip() {
                 className="size-8"
               />
               <span className={hotCls("tnum text-sm font-semibold text-ink", h.temperature)} style={hotStyle(h.temperature)}>{fmtTemp(h.temperature, units, true, tag)}</span>
-              <span className={`tnum flex items-center gap-0.5 text-xs ${h.precipitationProbability >= 30 ? "text-brand" : "text-ink-dim"}`}>
-                <Droplet className="size-2.5" />
-                {fmtNum(h.precipitationProbability, tag)}%
-              </span>
+              {(() => {
+                const pp = effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation);
+                return (
+                  <span className={`tnum flex items-center gap-0.5 text-xs ${pp >= 30 ? "text-brand" : "text-ink-dim"}`}>
+                    <Droplet className="size-2.5" />
+                    {fmtNum(Math.round(pp), tag)}%
+                  </span>
+                );
+              })()}
               <span className="tnum flex items-center gap-0.5 text-[10px] text-ink-dim">
                 <Wind className="size-2.5" />
                 {fmtSpeed(h.windSpeed, units, tag)}

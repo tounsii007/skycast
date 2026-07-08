@@ -6,7 +6,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtTemp, fmtZoned, tempColor } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { localizedCondition } from "@/lib/weather-codes";
+import { localizedCondition, effectivePop } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { HeatStrip } from "@/components/ui/HeatStrip";
 import { BarSeries } from "@/components/ui/BarSeries";
@@ -90,7 +90,9 @@ export function NextHoursPrecipCard() {
   if (loading || !forecast) return <Skeleton className="h-[132px] rounded-3xl glass" />;
   const hours = forwardHours(forecast, 24);
   if (!hours.length) return null;
-  const pop = hours.map((h) => h.precipitationProbability);
+  // Show a code-derived probability when the upstream reports 0 for a rainy/snowy hour
+  // (Open-Meteo drops POP past ~7 days; MET Norway ships none) — never "0%" while it rains.
+  const pop = hours.map((h) => effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation));
   const labels = hours.map((h) => hourLabel(h.time, forecast.timezone, tag));
   const peak = pop.length ? Math.max(...pop) : 0;
   return (

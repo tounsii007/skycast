@@ -12,26 +12,12 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 import { BRAND, ACCENT, ACCENTS } from "@/lib/colors";
+import { popForCode } from "@/lib/weather-codes";
 import { ChartTip, type TipContent } from "@/components/ui/chart-tooltip";
 
 type Tab = "temp" | "precip" | "wind";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
-
-// Far-horizon days lose their precipitation PROBABILITY: Open-Meteo's POP product
-// only reaches ~7 days and the MET Norway fallback ships none — both coerce to 0,
-// so a clearly-rainy day renders a misleading 0%. Fill a representative value from
-// the WMO code when upstream omits it (0); genuinely dry codes keep 0.
-// (Mirrors popForCode in CityWeather.tsx, which fixed the 16-day list the same way.)
-function popForCode(code: number): number {
-  if (code >= 95) return 85; // thunderstorm
-  if (code >= 85) return 75; // snow showers
-  if (code >= 80) return 65; // rain showers
-  if (code >= 71) return 80; // snow
-  if (code >= 61) return 80; // rain (+ freezing rain)
-  if (code >= 51) return 55; // drizzle (+ freezing drizzle)
-  return 0; // clear · partly · cloudy · fog
-}
 
 export function StatsChart() {
   const { forecast, loading } = useForecastData();

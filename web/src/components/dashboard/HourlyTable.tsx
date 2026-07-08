@@ -10,6 +10,7 @@ import { hourlyTableStrings } from "@/lib/hourly-table-i18n";
 import { hourlyCsvHeader, hourlyCsvRows } from "@/lib/hourly-export";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { effectivePop } from "@/lib/weather-codes";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { ExportCsvButton } from "@/components/ui/ExportCsvButton";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -122,7 +123,7 @@ export function HourlyTable() {
                       </span>
                     </td>
                     <td className={`py-1.5 pr-3 text-ink-soft ${COL.feels}`}>{fmtTemp(h.apparentTemperature, units, true, tag)}</td>
-                    <td className="py-1.5 pr-3 text-brand">{fmtNum(Math.round(h.precipitationProbability), tag)}%</td>
+                    <td className="py-1.5 pr-3 text-brand">{fmtNum(Math.round(effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation)), tag)}%</td>
                     <td className="py-1.5 pr-3 text-ink-soft">{h.precipitation >= 0.1 ? h.precipitation.toFixed(1) : "–"}</td>
                     <td className={`py-1.5 pr-3 text-ink-soft ${COL.wind}`}>{fmtSpeed(h.windSpeed, units, tag)}</td>
                     <td className={`py-1.5 pr-3 text-ink-soft ${COL.gusts}`}>{fmtSpeed(h.windGusts, units, tag)}</td>

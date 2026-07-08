@@ -12,6 +12,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtZoned } from "@/lib/units";
 import { ACCENTS, METRIC } from "@/lib/colors";
+import { effectivePop } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 
 const round = (n: number) => Math.round(n);
@@ -43,9 +44,11 @@ export function TodayInsights() {
   // Highest UV hour of today (value + when it peaks).
   let uvPeak: (typeof dayHours)[number] | null = null;
   for (const h of dayHours) if (h.uvIndex != null && (!uvPeak || h.uvIndex > uvPeak.uvIndex)) uvPeak = h;
-  // Next hour today (from now) with a real chance of rain.
+  // Next hour today (from now) with a real chance of rain. Uses effectivePop so an hour
+  // that is clearly raining by its weather code counts even when the upstream POP is 0.
+  const rainChance = (h: (typeof dayHours)[number]) => effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation);
   const rain = (fc.hourly ?? []).find(
-    (h) => dayOf(h.time) === today && new Date(h.time).getTime() >= nowMs - 3600_000 && h.precipitationProbability >= 40,
+    (h) => dayOf(h.time) === today && new Date(h.time).getTime() >= nowMs - 3600_000 && rainChance(h) >= 40,
   );
 
   const chips: Chip[] = [];
@@ -54,7 +57,7 @@ export function TodayInsights() {
   if (uvPeak && uvPeak.uvIndex >= 3)
     chips.push({ icon: SunMedium, color: METRIC.uv, label: t("m.uvIndex"), value: `${fmtNum(round(uvPeak.uvIndex), tag)} · ${hh(uvPeak.time)}` });
   if (rain)
-    chips.push({ icon: CloudRain, color: METRIC.precip, label: t("m.rain"), value: `${fmtNum(round(rain.precipitationProbability), tag)}% · ${hh(rain.time)}` });
+    chips.push({ icon: CloudRain, color: METRIC.precip, label: t("m.rain"), value: `${fmtNum(round(rainChance(rain)), tag)}% · ${hh(rain.time)}` });
 
   if (chips.length === 0) return null;
 
