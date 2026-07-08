@@ -650,6 +650,26 @@ export function localizedCity(name: string | undefined, locale: string): string 
  * region falls back to the capital-city reuse, then to the raw name.
  */
 const REGION_EXONYMS: Names[] = [
+  /* ---- Germany (Bundesländer) — Open-Meteo/geocoders emit the ENGLISH state name
+     (e.g. "Hesse", "Bavaria"); show the German form in the de UI. Same-spelled states
+     are listed too so the lookup recognises them (harmless no-op in other locales). ---- */
+  { en: "Baden-Württemberg", de: "Baden-Württemberg" },
+  { en: "Bavaria", de: "Bayern" },
+  { en: "Berlin", de: "Berlin" },
+  { en: "Brandenburg", de: "Brandenburg" },
+  { en: "Bremen", de: "Bremen" },
+  { en: "Hamburg", de: "Hamburg" },
+  { en: "Hesse", de: "Hessen" },
+  { en: "Lower Saxony", de: "Niedersachsen" },
+  { en: "Mecklenburg-Western Pomerania", de: "Mecklenburg-Vorpommern" },
+  { en: "Mecklenburg-Vorpommern", de: "Mecklenburg-Vorpommern" },
+  { en: "North Rhine-Westphalia", de: "Nordrhein-Westfalen" },
+  { en: "Rhineland-Palatinate", de: "Rheinland-Pfalz" },
+  { en: "Saarland", de: "Saarland" },
+  { en: "Saxony", de: "Sachsen" },
+  { en: "Saxony-Anhalt", de: "Sachsen-Anhalt" },
+  { en: "Schleswig-Holstein", de: "Schleswig-Holstein" },
+  { en: "Thuringia", de: "Thüringen" },
   /* ---- Saudi Arabia (regions) ---- */
   { en: "Al-Qassim Region", ar: "القصيم", fa: "قصیم" },
   { en: "Eastern Province", ar: "المنطقة الشرقية", fa: "استان شرقی" },

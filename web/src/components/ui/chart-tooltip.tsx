@@ -1,9 +1,13 @@
 "use client";
 
-import { useCallback, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
+
+// useLayoutEffect on the client (position the tooltip before paint, no flicker), useEffect
+// on the server (avoids the SSR "useLayoutEffect does nothing" warning).
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**
  * Auto-flip for a chart's scrub tooltip. The chart cards clip their content
@@ -91,16 +95,28 @@ export function ChartTip({
   content: TipContent;
   reduced: boolean;
 }) {
+  // Measure the rendered chip so a WIDE label near the viewport edge (e.g. the header's
+  // "Switch to light mode" tooltip) is clamped by its full width, not just its centre —
+  // otherwise the right half spilled off-screen. Hooks run before the early return so the
+  // rules-of-hooks hold even when `anchor` is null.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [halfW, setHalfW] = useState(64);
+  useIsoLayoutEffect(() => {
+    const w = boxRef.current?.offsetWidth;
+    if (w && Math.abs(w / 2 - halfW) > 1) setHalfW(w / 2);
+  });
   // No mount guard needed: `anchor` is only ever set by a client pointer/focus
   // interaction, so on the server (and the first hydration pass) it's null and
   // this renders nothing — no portal, no hydration mismatch.
   if (!anchor || typeof document === "undefined") return null;
   const EST = 96; // worst-case chip height (label + value + sub + delta)
   const below = anchor.top - EST < 8; // not enough room above in the VIEWPORT
-  const left = Math.max(64, Math.min(window.innerWidth - 64, anchor.x));
+  // Keep the WHOLE chip on screen: clamp the centre so left/right edges sit ≥8px inside.
+  const left = Math.max(halfW + 8, Math.min(window.innerWidth - halfW - 8, anchor.x));
   const top = below ? anchor.bottom + 8 : anchor.top - 8;
   return createPortal(
     <motion.div
+      ref={boxRef}
       className={cn("pointer-events-none fixed z-[80]", TOOLTIP_SURFACE)}
       style={{ left, top, transform: below ? "translate(-50%, 0)" : "translate(-50%, -100%)" }}
       initial={reduced ? false : { opacity: 0, scale: 0.96 }}
