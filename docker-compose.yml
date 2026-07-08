@@ -107,6 +107,11 @@ services:
       NODE_ENV: production
       PORT: "3000"
       APP_ROLE: backend
+      # The SSR server pre-warms the in-memory SEO/travel index at boot (~2.3 GB parsed
+      # from the 62 MB world-places file, see web/src/instrumentation.ts). Node's default
+      # old-space (~2 GB) OOMs mid-warm, so lift the heap. Drop once the SEO→Postgres
+      # cutover removes the in-memory set. Prod hosts (≥4 GB) tolerate this comfortably.
+      NODE_OPTIONS: --max-old-space-size=3072
       POSTGRES_HOST: postgres          # service name on the internal network
       POSTGRES_PORT: "5432"            # in-network port (NOT the host publish)
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
@@ -143,6 +148,9 @@ services:
       NODE_ENV: production
       PORT: "3000"
       APP_ROLE: frontend
+      # Same in-memory SEO/travel pre-warm as the backend tier — lift the heap above the
+      # ~2 GB default so boot doesn't OOM (see the backend NODE_OPTIONS note above).
+      NODE_OPTIONS: --max-old-space-size=3072
     env_file:
       - path: ./web/.env.local
         required: false
