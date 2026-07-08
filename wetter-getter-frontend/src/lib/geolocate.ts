@@ -36,6 +36,7 @@ export async function reverseGeocodeCoords(lat: number, lon: number): Promise<De
 export function placeToDashboardUrl(locale: string, p: DetectedPlace): string {
   const qs = new URLSearchParams({ lat: String(p.lat), lon: String(p.lon), name: p.name, cc: p.countryCode });
   if (p.parent) qs.set("parent", p.parent);
-  if (p.address) qs.set("addr", p.address);
+  // The street address is NOT put in the URL — the overview re-resolves it from lat/lon
+  // server-side (revgeo_cache), so a hand-edited ?addr=… can never spoof what's displayed.
   return `/${locale}?${qs.toString()}`;
 }

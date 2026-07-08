@@ -26,7 +26,7 @@ export function GeolocateOnLoad({ locale }: { locale: string }) {
         setHome(stored); setLocation(stored);
         const qs = new URLSearchParams({ lat: String(stored.lat), lon: String(stored.lon), name: stored.name || "", cc: stored.cc || "" });
         if (stored.parent) qs.set("parent", stored.parent);
-        if (stored.address) qs.set("addr", stored.address);
+        // No ?addr — the SSR overview derives the street from lat/lon itself (anti-spoofing).
         router.replace(`/${locale}?${qs.toString()}`, { scroll: false });
         return;
       }

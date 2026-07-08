@@ -5,7 +5,7 @@ import { getDict } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
 import { loadDashboard, loadWorldGrid } from "@/lib/bundle";
 import { DEFAULT_CITY } from "@/lib/cities";
-import { resolveCoordPlace } from "@/lib/db";
+import { resolveCoordPlace, reverseGeocodeAddress } from "@/lib/db";
 import { regionName } from "@/lib/utils";
 import { bestImage } from "@/lib/seo-city";
 import { SECTIONS } from "@/components/shell/nav";
@@ -63,12 +63,13 @@ export default async function DashboardPage({ params, searchParams }: { params: 
 
   const override = place
     // Keep the EXACT request coords (weather/map follow the real GPS point, not the district
-    // centroid); the validated DB place supplies name/slug/parent/country. `addr` = the exact
-    // street (from the detection), shown by the hero instead of the district when present.
+    // centroid); the validated DB place supplies name/slug/parent/country. The street address
+    // is RE-RESOLVED from the coordinates server-side (revgeo_cache → Nominatim), NEVER taken
+    // from the URL — otherwise `?addr=<beliebiger Text>` würde als Adresse angezeigt (Spoofing).
     ? { ...DEFAULT_CITY, name: place.name, lat, lon,
         countryCode: place.countryCode, country: regionName(place.countryCode, locale),
         countrySlug: place.countrySlug ?? "", slug: place.slug, parent: place.parent ?? null,
-        address: (typeof sp.addr === "string" && sp.addr) || null }
+        address: await reverseGeocodeAddress(lat, lon) }
     : undefined;
   const { city, forecast, air, alerts, grid } = await loadDashboard(override, locale);
   // A detected/searched city gets its OWN photo (Wikidata P18 — e.g. Marburger Schloss),
