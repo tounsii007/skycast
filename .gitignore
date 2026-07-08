@@ -37,3 +37,6 @@ Thumbs.db
 
 # Lokale Screenshots (Vollseiten-PNGs beider Apps) — nicht ins Repo (Binary-Bloat)
 screeshots/
+
+# Postgres-Dumps (lokal, nie committen)
+*.dump

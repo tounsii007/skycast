@@ -28,12 +28,17 @@ Fixes verlieren. Deshalb: Dump/Restore.
 # Container ggf. starten:
 docker compose up -d postgres
 
-# Ganze DB als komprimiertes Custom-Format dumpen (ideal für paralleles Restore):
-docker exec -t skycast-postgres pg_dump -U skycast -Fc skycast > skycast.dump
+# Ganze DB als komprimiertes Custom-Format dumpen (ideal für paralleles Restore).
+# WICHTIG: KEIN -t verwenden — ein Pseudo-TTY würde den BINÄREN Dump verfälschen!
+docker exec skycast-postgres pg_dump -U skycast -Fc skycast > skycast.dump
 
-# Größe prüfen (7,4 Mio. Orte → typisch ~1–3 GB komprimiert):
+# Größe prüfen (7,4 Mio. Orte → ~230 MB komprimiert im Custom-Format):
 ls -lh skycast.dump
 ```
+
+> **Windows / Git Bash:** Bei `docker exec … /pfad`-Aufrufen ein
+> `MSYS_NO_PATHCONV=1` voranstellen (Git Bash würde `/tmp/…` sonst in einen
+> Windows-Pfad umschreiben). Beispiel: `MSYS_NO_PATHCONV=1 docker exec … pg_restore … /tmp/skycast.dump`.
 
 ---
 
@@ -102,7 +107,12 @@ docker exec skycast-postgres pg_dump -U skycast -Fc skycast \
 ```
 
 Praktisch bei stabiler Leitung — bei großen DBs ist der **Datei-Weg (Schritt 1–3)
-sicherer**, weil resumierbar und wiederholbar.
+sicherer**, weil resumierbar und wiederholbar. Beachte: **`-j` (paralleles Restore)
+funktioniert NICHT über eine Pipe/stdin** — nur mit einer echten Datei (Schritt 3).
+Der Stream-Weg läuft daher single-threaded.
+
+> Diese Prozedur wurde real getestet: Dump = **232 MB**, Test-Restore in eine
+> Scratch-DB ergab **exakt 7.392.043 Orte** (verlustfrei).
 
 ---
 
