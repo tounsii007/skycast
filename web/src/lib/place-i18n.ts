@@ -656,6 +656,8 @@ const REGION_EXONYMS: Names[] = [
   { en: "Baden-Württemberg", de: "Baden-Württemberg" },
   { en: "Bavaria", de: "Bayern" },
   { en: "Berlin", de: "Berlin" },
+  { en: "State of Berlin", de: "Berlin" }, // the place store's regions.name for Berlin
+  { en: "Land Berlin", de: "Berlin" },
   { en: "Brandenburg", de: "Brandenburg" },
   { en: "Bremen", de: "Bremen" },
   { en: "Hamburg", de: "Hamburg" },
@@ -762,6 +764,16 @@ export function localizedRegion(name: string | undefined, locale: string): strin
   return raw;
 }
 
+/** The localized admin1 region, but "" when it just REPEATS the city name — city-states
+ *  (Berlin/Hamburg/Bremen) have region == city, so the sub-line should read "Berlin,
+ *  Deutschland", not "Berlin, Berlin, Deutschland". `displayCity` is the already-localized
+ *  city name the header shows. */
+export function regionIfNotCity(admin1: string | undefined, displayCity: string, locale: string): string {
+  const region = localizedRegion(admin1, locale);
+  if (!region) return "";
+  return region.trim().toLowerCase() === (displayCity || "").trim().toLowerCase() ? "" : region;
+}
+
 /** Canonical, unambiguous city name. Some sources emit a bare, ambiguous short
  *  form (Open-Meteo admin3 "Frankfurt", a travel-data "Frankfurt") for places that
  *  have an established full name. This maps them to the disambiguated form using the
@@ -839,7 +851,11 @@ export function placeContext(p: {
     // a cleaner admin level (e.g. a correct admin3) still be used as the context.
     if (looksReversedArabic(v)) continue;
     const low = v.toLowerCase();
-    if (low === nameLow || low === stateLow) continue;
+    // Skip a redundant admin value: the whole thing, OR its first comma-segment, equal to
+    // the city or the state — e.g. Berlin's admin2 "Berlin, Stadt" (would read "Berlin,
+    // Berlin, Stadt"). City-states repeat their own name across admin levels.
+    const firstSeg = low.split(",")[0].trim();
+    if (low === nameLow || low === stateLow || firstSeg === nameLow || firstSeg === stateLow) continue;
     // Also skip a value that is the city/state name stored CHARACTER-REVERSED in ANY
     // script (belt-and-suspenders for reversals the Arabic heuristic above can't see,
     // e.g. a name with no teh-marbuta): if reversing it yields the city/state, drop it.

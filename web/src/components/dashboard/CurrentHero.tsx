@@ -7,7 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { localizedCity, localizedCountry, localizedRegion, canonicalCityName, placeContext } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, regionIfNotCity, canonicalCityName, placeContext } from "@/lib/place-i18n";
 import { confidenceFromSpread, confidenceLabelKey } from "@/lib/forecast-confidence";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, toDistance, uvBand } from "@/lib/units";
@@ -168,6 +168,10 @@ export function CurrentHero() {
     { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), accent: METRIC.uv, tone: { label: uv.label, color: uv.color }, viz: "uvscale", frac: Math.min(1, c.uvIndex / 11), wide: true },
   ];
 
+  // The displayed city name (localized + canonical) — reused for the heading and to
+  // decide whether the region line would just repeat it (city-states).
+  const heroCity = localizedCity(canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude }), code);
+
   return (
     <GlassCard strong edge="aurora" className="overflow-hidden" padded={false}>
       <div className="relative p-5 sm:p-7">
@@ -179,7 +183,7 @@ export function CurrentHero() {
         >
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              {localizedCity(canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude }), code)}
+              {heroCity}
               {placeContext(place) && (
                 // Parent city / locality for a district or surrounding (e.g. "Enkheim,
                 // Frankfurt am Main") — lighter weight, wraps to its own line when long.
@@ -187,7 +191,8 @@ export function CurrentHero() {
               )}
             </h1>
             <p className="mt-0.5 text-sm text-ink-soft">
-              {[localizedRegion(place.admin1, code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
+              {/* Region is dropped when it just repeats the city (Berlin/Hamburg/Bremen). */}
+              {[regionIfNotCity(place.admin1, heroCity, code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
             </p>
             <p className="mt-0.5 text-xs text-ink-dim" suppressHydrationWarning>
               {dateStr} · {timeStr} {t("lbl.local")}
