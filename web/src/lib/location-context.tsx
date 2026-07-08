@@ -104,6 +104,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<GeoPlace[]>([]);
   const { code } = useLocale();
   const relocalizedKey = useRef<string>("");
+  const enrichedKey = useRef<string>("");
 
   // Hydrate from localStorage on mount, then auto-detect the CURRENT location.
   // IP geolocation (keyless, no prompt) lands first as an instant placeholder so a
@@ -246,6 +247,43 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code, place.id]);
+
+  // Enrich the ACTIVE place from the Postgres place store: fill in the FULL official
+  // name (the geocoder / curated travel lists give a bare "Marburg"; the store has
+  // "Marburg an der Lahn") and the admin1 REGION (missing on travel/nearby places, so
+  // their hero showed no state). Coordinates are preserved — the forecast never
+  // re-fetches. Guarded so it can never hijack the place: the name is only upgraded when
+  // the DB place is clearly the SAME one (contains / is contained by the current name);
+  // the region is coarse, so it's always safe to fill. Runs only once a REAL place is
+  // resolved (never for the San-Francisco default). DB down / offline → silent no-op.
+  useEffect(() => {
+    if (!resolved) return;
+    const key = `${place.latitude.toFixed(3)},${place.longitude.toFixed(3)}`;
+    if (enrichedKey.current === key) return;
+    enrichedKey.current = key;
+    const ctrl = new AbortController();
+    fetch(`/api/place?lat=${place.latitude}&lon=${place.longitude}`, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { place?: { name?: string; admin1?: string | null; countryCode?: string } } | null) => {
+        const p = d?.place;
+        if (!p?.name) return;
+        setPlaceState((prev) => {
+          if (`${prev.latitude.toFixed(3)},${prev.longitude.toFixed(3)}` !== key) return prev; // moved on
+          const cur = (prev.name || "").trim();
+          const db = p.name!.trim();
+          const sameCity = !cur || cur === IP_FALLBACK_NAME || db === cur || db.startsWith(cur) || cur.startsWith(db) || db.includes(cur);
+          const name = sameCity ? db : cur; // only replace the NAME for the same place
+          const admin1 = p.admin1 || prev.admin1; // region is coarse → always safe to fill
+          if (name === prev.name && admin1 === prev.admin1) return prev;
+          const next: GeoPlace = { ...prev, name, admin1 };
+          try { localStorage.setItem(PLACE_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+          return next;
+        });
+      })
+      .catch(() => { /* offline / db unavailable → keep the place as-is */ });
+    return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resolved, place.latitude, place.longitude]);
 
   const setPlace = (p: GeoPlace) => {
     // A place chosen from search is already named in the active language (geocode

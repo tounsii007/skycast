@@ -1,0 +1,31 @@
+// Reverse place lookup against the Postgres place store: /api/place?lat&lon → the
+// NEAREST curated place with its FULL name (e.g. "Marburg an der Lahn", not the geocoder's
+// bare "Marburg") and its admin1 region name. The client uses this to enrich a detected /
+// clicked place so the hero shows the full name + region for every place, not just the ones
+// whose source happened to carry admin1. Runs on the DB-connected tier; degrades to 503.
+import { withApiCounter } from "@/lib/api-stats";
+import { nearestNamedPlace, regionDisplayName } from "@/lib/db/seo";
+import { jsonError } from "../_upstream";
+
+async function __GET(req: Request): Promise<Response> {
+  const url = new URL(req.url);
+  const lat = Number(url.searchParams.get("lat"));
+  const lon = Number(url.searchParams.get("lon"));
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+    return jsonError("bad_coords", 400);
+  }
+  try {
+    const city = await nearestNamedPlace(lat, lon);
+    if (!city) return Response.json({ place: null }, { headers: { "cache-control": "public, max-age=3600" } });
+    const admin1 = city.region ? await regionDisplayName(city.countryCode, city.region) : null;
+    return Response.json(
+      { place: { name: city.name, admin1, countryCode: city.countryCode, lat: city.lat, lon: city.lon } },
+      { headers: { "cache-control": "public, max-age=3600, s-maxage=86400" } },
+    );
+  } catch (err) {
+    console.error("[/api/place] db error:", (err as Error).message);
+    return jsonError("db_unavailable", 503);
+  }
+}
+
+export const GET = withApiCounter("place", "GET", __GET);

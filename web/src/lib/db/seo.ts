@@ -318,6 +318,31 @@ export async function nearestCityToCoord(lat: number, lon: number): Promise<City
   return null;
 }
 
+/** Nearest REAL town/city (population ≥ 1000 AND admin1-tagged) to a coordinate — for
+ *  ENRICHING a detected / clicked place with its full official name + region. A raw
+ *  nearest-place query surfaces the micro districts/neighbourhoods that sit closer than
+ *  the city centre (e.g. "Oberstadt" instead of "Marburg an der Lahn"); the population +
+ *  region_slug filter skips those and returns the actual town. */
+export async function nearestNamedPlace(lat: number, lon: number): Promise<City | null> {
+  const cosLat = Math.max(0.05, Math.cos(lat * DEG));
+  for (const d of [0.25, 1.0, 3.0]) {
+    const rows = await query<PlaceRow>(
+      `SELECT ${COLS} FROM places
+        WHERE latitude BETWEEN $1::float8 AND $2::float8
+          AND longitude BETWEEN $3::float8 AND $4::float8
+          AND region_slug IS NOT NULL AND population >= 1000
+        ORDER BY (latitude - $5::float8) ^ 2 + ((longitude - $6::float8) * $7::float8) ^ 2 ASC
+        LIMIT 30`,
+      [lat - d, lat + d, lon - d / cosLat, lon + d / cosLat, lat, lon, cosLat],
+    );
+    if (rows.length) {
+      const cities = rows.map(toCity);
+      return cities.reduce((best, b) => (haversine(lat, lon, b.lat, b.lon) < haversine(lat, lon, best.lat, best.lon) ? b : best), cities[0]);
+    }
+  }
+  return null;
+}
+
 // ── Region hierarchy (admin1 hubs) ───────────────────────────────────────────
 export interface ResolvedRegion {
   countryCode: string;

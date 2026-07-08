@@ -11,7 +11,7 @@ import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocale, LOCALES, REVIEWED_LOCALES } from "@/lib/i18n";
-import { localizedCity, localizedCountry, localizedRegion, canonicalCityName, placeContext } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, localizedRegion, canonicalCityName, shortCityName, placeContext } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { cn } from "@/lib/cn";
 import { TOOLTIP_BOX } from "@/components/ui/chart-tooltip";
@@ -266,6 +266,10 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   // The place this SEO page is about (set by SetPagePlace); overrides the saved
   // place in the header so deep-link arrivals show the city they landed on.
   const pageCity = useSyncExternalStore(pagePlaceStore.subscribe, pagePlaceStore.get, () => null);
+  // The TOP BAR stays compact: a German place shows its short form ("Marburg"), while the
+  // hero keeps the full "Marburg an der Lahn". shortCityName is a no-op for other countries.
+  const barCanonical = canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude });
+  const barCityName = place.countryCode === "DE" ? shortCityName(barCanonical) : barCanonical;
   return (
     <header className="sticky top-0 z-30 flex flex-col gap-2 px-4 py-3.5 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
       <div className="flex items-center gap-3">
@@ -287,7 +291,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           // Neutral placeholder while the place resolves — never the SF default.
           <span className="h-3.5 w-28 animate-pulse rounded bg-veil-strong" aria-hidden="true" />
         ) : (
-          <span className="truncate font-semibold text-ink">{localizedCity(canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude }), code)}</span>
+          <span className="truncate font-semibold text-ink">{localizedCity(barCityName, code)}</span>
         )}
         {(pageCity || resolved) && (
           <span className="hidden truncate text-ink-dim sm:inline">

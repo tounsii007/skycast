@@ -783,6 +783,23 @@ export function canonicalCityName(
   return raw;
 }
 
+// A trailing German locational qualifier ("… an der Lahn", "… am Main", "… vor der
+// Höhe", "… im Breisgau") or a parenthetical river ("Halle (Saale)", "Frankfurt (Oder)").
+const DE_QUALIFIER = /\s+\b(?:an|am|ob|vor|im|in|unter|bei|auf|nahe)\b\s+.*$/i;
+const DE_PAREN_RIVER = /\s*\((?:Oder|Saale|Elbe|Werra|Weser|Havel|Spree|Rhein|Main|Donau|Lahn|Ilm|Fulda|Aisch|Tauber)\)\s*$/i;
+
+/** Short form of a German city name for the compact TOP BAR: "Marburg an der Lahn" →
+ *  "Marburg", "Bad Homburg vor der Höhe" → "Bad Homburg", "Halle (Saale)" → "Halle".
+ *  The hero keeps the full official name; this only trims the header. No-op for a name
+ *  without such a qualifier (and callers apply it only for DE places, so an English
+ *  "Newcastle upon Tyne" is never touched). */
+export function shortCityName(name: string | undefined): string {
+  const raw = (name || "").trim();
+  if (!raw) return raw;
+  const short = raw.replace(DE_PAREN_RIVER, "").replace(DE_QUALIFIER, "").trim();
+  return short || raw;
+}
+
 /** Detects an Arabic string whose characters are in REVERSED (visual) order — a known
  *  Open-Meteo geocoding-data corruption that affects many Arabic admin names, e.g.
  *  Mahdia's admin2 "ةيدهملا" (= "المهدية" backwards) or Sousse's "ةنيدملا ةسوس"
