@@ -58,7 +58,7 @@ const WORLDWIDE: Destination[] = interleaveByContinent(
     ...ISLANDS.slice(0, 24),
   ]),
   (d) => d.countryCode,
-).slice(0, 240);
+).slice(0, 180);
 
 // Europe pool — the European subset across the city + beach lists.
 const EUROPE: Destination[] = dedupeByName([
