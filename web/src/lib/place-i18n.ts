@@ -799,6 +799,9 @@ export function canonicalCityName(
 // Höhe", "… im Breisgau") or a parenthetical river ("Halle (Saale)", "Frankfurt (Oder)").
 const DE_QUALIFIER = /\s+\b(?:an|am|ob|vor|im|in|unter|bei|auf|nahe)\b\s+.*$/i;
 const DE_PAREN_RIVER = /\s*\((?:Oder|Saale|Elbe|Werra|Weser|Havel|Spree|Rhein|Main|Donau|Lahn|Ilm|Fulda|Aisch|Tauber)\)\s*$/i;
+// A German administrative qualifier that prefixes an admin value with the bare place:
+// "Kreisfreie Stadt München", "Stadt Köln", "Landkreis …", "Regierungsbezirk …".
+const DE_ADMIN_PREFIX = /^(?:kreisfreie stadt|stadtkreis|landkreis|regierungsbezirk|kreis|bezirk|stadt)\s+/i;
 
 /** Short form of a German city name for the compact TOP BAR: "Marburg an der Lahn" →
  *  "Marburg", "Bad Homburg vor der Höhe" → "Bad Homburg", "Halle (Saale)" → "Halle".
@@ -840,6 +843,7 @@ export function placeContext(p: {
   countryCode?: string;
 }): string | undefined {
   const nameLow = (p.name ?? "").trim().toLowerCase();
+  const nameShort = shortCityName(p.name).trim().toLowerCase();
   const stateLow = (p.admin1 ?? "").trim().toLowerCase();
   const reversed = (s: string) => [...s].reverse().join("");
   for (const a of [p.admin3, p.admin2, p.admin4]) {
@@ -851,11 +855,20 @@ export function placeContext(p: {
     // a cleaner admin level (e.g. a correct admin3) still be used as the context.
     if (looksReversedArabic(v)) continue;
     const low = v.toLowerCase();
-    // Skip a redundant admin value: the whole thing, OR its first comma-segment, equal to
-    // the city or the state — e.g. Berlin's admin2 "Berlin, Stadt" (would read "Berlin,
-    // Berlin, Stadt"). City-states repeat their own name across admin levels.
+    // Skip a redundant admin value that just restates the city/state:
+    //   • the whole value, or its first comma-segment  → "Berlin, Stadt"
+    //   • the value after stripping a German admin qualifier → "Kreisfreie Stadt München",
+    //     "Stadt Köln", "Landkreis Bonn" all reduce to the bare city.
+    // Compared against the city name AND its short form, so "Kreisfreie Stadt Marburg"
+    // matches "Marburg an der Lahn" too. A genuine parent ("Landkreis München" for a
+    // village named Garching) survives, since its stripped form ≠ that village's name.
     const firstSeg = low.split(",")[0].trim();
-    if (low === nameLow || low === stateLow || firstSeg === nameLow || firstSeg === stateLow) continue;
+    const stripped = low.replace(DE_ADMIN_PREFIX, "").replace(DE_QUALIFIER, "").replace(DE_PAREN_RIVER, "").trim();
+    if (
+      low === nameLow || low === stateLow ||
+      firstSeg === nameLow || firstSeg === stateLow ||
+      stripped === nameLow || stripped === nameShort || stripped === stateLow
+    ) continue;
     // Also skip a value that is the city/state name stored CHARACTER-REVERSED in ANY
     // script (belt-and-suspenders for reversals the Arabic heuristic above can't see,
     // e.g. a name with no teh-marbuta): if reversing it yields the city/state, drop it.

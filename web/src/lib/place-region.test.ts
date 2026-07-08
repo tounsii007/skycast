@@ -40,4 +40,20 @@ describe("placeContext — skip a redundant admin value", () => {
   it("skips a value equal to the city or state name", () => {
     expect(placeContext({ name: "Marburg", admin1: "Hesse", admin2: "Hesse", countryCode: "DE" })).toBeUndefined();
   });
+
+  it("strips a German admin qualifier: 'Kreisfreie Stadt <city>' / 'Stadt <city>' → skipped", () => {
+    expect(placeContext({ name: "München", admin1: "Bavaria", admin2: "Kreisfreie Stadt München", countryCode: "DE" })).toBeUndefined();
+    expect(placeContext({ name: "Köln", admin1: "North Rhine-Westphalia", admin2: "Kreisfreie Stadt Köln", countryCode: "DE" })).toBeUndefined();
+    expect(placeContext({ name: "Bonn", admin1: "North Rhine-Westphalia", admin2: "Kreisfreie Stadt Bonn", countryCode: "DE" })).toBeUndefined();
+    expect(placeContext({ name: "Stuttgart", admin1: "Baden-Württemberg", admin2: "Stadtkreis Stuttgart", countryCode: "DE" })).toBeUndefined();
+  });
+
+  it("matches the city's SHORT form too ('Kreisfreie Stadt Marburg' vs 'Marburg an der Lahn')", () => {
+    expect(placeContext({ name: "Marburg an der Lahn", admin1: "Hesse", admin2: "Kreisfreie Stadt Marburg", countryCode: "DE" })).toBeUndefined();
+  });
+
+  it("keeps a genuine parent district (Landkreis of a different town)", () => {
+    // Garching sits in the rural district of Munich — the Landkreis is useful context.
+    expect(placeContext({ name: "Garching", admin1: "Bavaria", admin2: "Landkreis München", countryCode: "DE" })).toBe("Landkreis München");
+  });
 });
