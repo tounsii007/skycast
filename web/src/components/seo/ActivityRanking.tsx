@@ -12,6 +12,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
+import { AdInArticle } from "@/components/ads";
 import { SITE_URL } from "@/lib/site";
 import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { selfHreflang, isRtlLang } from "@/lib/seo/i18n-seo";
@@ -193,6 +194,11 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
         </>
       )}
       <p className="text-[11px] text-ink-dim">{S.scoredNote(act)}</p>
+
+      {/* These "best weather for <activity>" pages answer concrete, high-intent queries
+          and drive long sessions → one native in-article unit between the ranking and
+          the related-links block (all viewports). */}
+      <AdInArticle />
 
       {/* Interlink the activity family so none of the five rankings is orphaned. */}
       <section className="rounded-3xl glass p-5" aria-label={S.otherAria}>

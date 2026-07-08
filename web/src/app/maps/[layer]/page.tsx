@@ -5,6 +5,7 @@ import { ArrowRight, CloudRain, Cloudy, Thermometer, Wind, Zap } from "lucide-re
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export const revalidate = 86400;
 
@@ -121,6 +122,10 @@ export default async function MapLayerPage({ params }: Props) {
         <span className="font-semibold">Open the live {layer} map</span>
         <ArrowRight className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100" style={{ color: d.accent }} />
       </Link>
+
+      {/* Ad placed BELOW the map card so the interactive map is never crowded. */}
+      <AdBanner />
+      <AdMobileBanner />
 
       <section className="grid gap-3 sm:grid-cols-3">
         {d.features.map((f, i) => (

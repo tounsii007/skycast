@@ -8,6 +8,7 @@ import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwett
 import { dewPoint, compass } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { AirportPlanes } from "@/components/seo/AirportPlanes";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { airportLd, airportBreadcrumbLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -142,6 +143,10 @@ export default async function AirportWeatherPage({ params }: Props) {
           <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
         </div>
       </header>
+
+      {/* Airport pages skew to high-intent travellers (flights/trips) → one top banner. */}
+      <AdBanner />
+      <AdMobileBanner />
 
       <section className="rounded-3xl glass p-5" aria-label="Flight conditions">
         <div className="flex items-center gap-4">
