@@ -27,7 +27,7 @@ function readPreview(): PreviewParams {
 }
 
 export function ForecastProvider({ children }: { children: ReactNode }) {
-  const { place } = useLocation();
+  const { place, resolved } = useLocation();
   // Thread the place's IANA zone so a MET Norway fallback reports DST-correct
   // local times (its compact product has no zone; longitude alone misses DST).
   const state = useForecast(place.latitude, place.longitude, place.timezone);
@@ -50,10 +50,16 @@ export function ForecastProvider({ children }: { children: ReactNode }) {
     [state.stale, preview],
   );
 
+  // Until a REAL place is resolved (saved place / IP / device GPS), keep the whole app
+  // in a LOADING state — never expose the San-Francisco DEFAULT_PLACE's forecast. Without
+  // this, SF's weather (a cached, fast fetch) briefly renders the hero as "San Francisco,
+  // California" before the detected city lands. Consumers already skeleton on `loading`.
+  const gated = resolved
+    ? { forecast, loading: state.loading, error: state.error, stale }
+    : { forecast: null, loading: true, error: null, stale: null };
+
   return (
-    <Ctx.Provider
-      value={{ forecast, loading: state.loading, error: state.error, retry: state.retry, stale }}
-    >
+    <Ctx.Provider value={{ ...gated, retry: state.retry }}>
       {children}
     </Ctx.Provider>
   );

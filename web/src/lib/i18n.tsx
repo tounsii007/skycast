@@ -4,11 +4,16 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
+
+// Runs BEFORE the browser paints on the client (so a locale flip is never visible),
+// but degrades to useEffect on the server where useLayoutEffect would warn.
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { EXTRA } from "./i18n-extra";
 import { STRINGS } from "./i18n-strings";
 
@@ -200,17 +205,21 @@ const LOCALE_KEY = "weathervio.locale";
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [code, setCodeState] = useState("en");
 
-  // Resolve the initial language once on mount: a saved choice wins, otherwise
-  // the browser language, otherwise English.
-  useEffect(() => {
+  // Resolve the initial language once on mount. useLayoutEffect (not useEffect) so the
+  // EN→DE flip on a /de deep link happens BEFORE the browser paints — no visible flash
+  // of English on a slow first load. A saved choice / URL prefix / cookie wins.
+  useIsomorphicLayoutEffect(() => {
     let next = "en";
     try {
-      // On a localized SEO route (/de/…, /fr/…) the URL's language is the SOURCE OF
-      // TRUTH (server-rendered in it) — the app locale (picker + every client island)
-      // must match, and persisting it keeps the rest of the app consistent. Off the
-      // SEO routes a saved choice wins, then the browser language. (Logic lives in the
-      // pure resolveInitialLocale so it is unit-tested.)
+      // On a localized route (/de/…, /fr/…) the URL's language is the SOURCE OF TRUTH.
+      // The routing middleware also drops a `weathervio.locale` cookie on every prefixed
+      // visit, so even if the browser URL is momentarily read as "/" the cookie recovers
+      // the language. Logic lives in the pure resolveInitialLocale (unit-tested).
       const seg = (typeof window !== "undefined" ? window.location.pathname : "").split("/")[1] ?? "";
+      const cookieLocale =
+        typeof document !== "undefined"
+          ? (document.cookie.match(/(?:^|;\s*)weathervio\.locale=([^;]+)/)?.[1] ?? null)
+          : null;
       // Geo fallback "by location": the saved place's country (no new fetch) — only used
       // when neither URL, saved locale nor a supported browser language applies.
       let countryCode: string | null = null;
@@ -220,9 +229,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       } catch {
         /* corrupt place storage → no geo signal */
       }
+      const savedLocale = (typeof localStorage !== "undefined" ? localStorage.getItem(LOCALE_KEY) : null) ?? cookieLocale;
       next = resolveInitialLocale({
         seg,
-        saved: typeof localStorage !== "undefined" ? localStorage.getItem(LOCALE_KEY) : null,
+        saved: savedLocale,
         nav: typeof navigator !== "undefined" ? navigator.language : null,
         countryCode,
       });
