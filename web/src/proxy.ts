@@ -36,8 +36,8 @@ const SEO_NATIVE = new Set([
 const APP_VIEWS = new Set([
   "about", "airport", "aviation", "beach", "best-time-to-visit", "cities", "climate",
   "compare", "contact", "copilot", "countries", "event-weather", "faq", "history",
-  "imprint", "longrange", "map", "maps", "news", "outdoor", "outlook", "privacy",
-  "pro", "search", "severe", "ski", "travel", "weather-records",
+  "hourly", "imprint", "longrange", "map", "maps", "news", "outdoor", "outlook",
+  "privacy", "pro", "search", "severe", "ski", "travel", "weather-records",
 ]);
 
 const COOKIE = "weathervio.locale";

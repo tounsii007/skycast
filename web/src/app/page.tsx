@@ -1,7 +1,6 @@
 import { CurrentHero } from "@/components/dashboard/CurrentHero";
 import { TodayInsights } from "@/components/dashboard/TodayInsights";
 import { HourlyStrip } from "@/components/dashboard/HourlyStrip";
-import { HourlyTable } from "@/components/dashboard/HourlyTable";
 import { TenDay } from "@/components/dashboard/TenDay";
 import {
   AirQualityCard,
@@ -20,6 +19,7 @@ import { TravelCard } from "@/components/dashboard/TravelCard";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
+import { WorldMetros } from "@/components/dashboard/WorldMetros";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
 export default function DashboardPage() {
@@ -33,8 +33,10 @@ export default function DashboardPage() {
       <div className="grid content-start gap-3 sm:gap-4 lg:col-span-2">
         <CurrentHero />
         <TodayInsights />
+        {/* Compact, interactive hourly glance. The detailed 48-hour TABLE now lives
+            on its own /hourly view (nav: "Hourly forecast") so the overview stays
+            scannable. */}
         <HourlyStrip />
-        <HourlyTable />
         {/* Ad — between the hourly forecast and the 10-day/metrics block. Never
             over the hero or live weather data; hidden on mobile (see the inline
             mobile banner before the footer instead). */}
@@ -101,6 +103,9 @@ export default function DashboardPage() {
     {/* Cities nearby — full-width strip at the very bottom of the overview, like the
         SEO city page. Lazy (dynamic world-cities import); click switches the live city. */}
     <NearbyCities />
+    {/* …plus a rotating set of famous world metropolises (different dozen each page
+        load) so the overview always offers somewhere new to explore, not just nearby. */}
+    <WorldMetros />
     {/* Final ad before the footer: a wide banner on tablet/desktop, an inline
         mobile banner on phones (never sticky — the bottom nav stays clear). */}
     <AdBanner />

@@ -127,13 +127,13 @@ export function HistoryView() {
   const dayDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
   const fmtDay = (iso: string) =>
     dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(dayDate(iso));
-  const fmtDayShort = (iso: string) =>
-    dtf(tag, { day: "numeric", timeZone: "UTC" }).format(dayDate(iso));
 
   const dates = d.map((x) => x.date);
   const dayLabels = dates.map(fmtDay);
   const tickEvery = Math.max(1, Math.ceil(d.length / 6));
-  const tickLabel = (i: number) => fmtDayShort(dates[i]);
+  // Axis ticks carry the MONTH too (day + short month, e.g. "8 Jul") — a bare "8"
+  // is ambiguous across a 30-day window that straddles two months (8 Jul vs 8 Aug).
+  const tickLabel = (i: number) => fmtDay(dates[i]);
 
   // Temperature delta in display units (a DIFFERENCE scales but has no offset).
   const tempDeltaDisp = units === "imperial" ? trends.tempChange * 1.8 : trends.tempChange;

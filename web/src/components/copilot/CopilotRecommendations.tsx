@@ -105,13 +105,18 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
     const base = v >= 75 ? ACCENTS.good : v >= 60 ? "#9ad94c" : v >= 45 ? ACCENTS.mod : v >= 30 ? ACCENTS.warn : ACCENTS.bad;
     return hours[i].isDay ? base : `${base}8c`;
   };
+  // Per-hour scrub tooltip — richer than a bare number: the localized hour, the
+  // score out of 100, a qualitative category (Great/Okay/Poor), and a temperature
+  // (+ precip % when wet) pill. All data-only (existing strings), so no new i18n.
   const barTip = (i: number) => {
     const h = hours[i];
     const temp = fmtTemp(h.temp, units, true, tag);
+    const cat = h.score >= 75 ? t("cop.scoreGreat") : h.score >= 50 ? t("cop.scoreOkay") : t("cop.scorePoor");
     return {
       label: fmtH(h.time),
-      value: `${h.score}`,
-      sub: h.pop > 0 ? `${temp} · ${Math.round(h.pop)}%` : temp,
+      value: `${h.score}/100`,
+      sub: cat,
+      delta: h.pop > 0 ? `${temp} · ${Math.round(h.pop)}%` : temp,
       accent: scoreHue(h.score),
     };
   };
@@ -202,6 +207,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
               <div className="mt-1.5 text-center text-[11px] text-ink-dim">
                 {t("sec.bestToday")} ·{" "}
                 <span className="font-semibold" style={{ color: scoreHue(best.score) }}>{best.score}</span>
+                <span className="text-ink-dim">/100</span>
               </div>
             )}
           </div>

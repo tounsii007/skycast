@@ -3,6 +3,7 @@ import type { ACCENTS } from "@/lib/colors";
 import { stripLocale } from "@/lib/seo-url";
 import {
   CalendarClock,
+  Clock3,
   Flag,
   Flower2,
   Globe2,
@@ -47,6 +48,10 @@ export const PRIMARY_NAV: NavItem[] = [
  *  the "Mehr" overflow sheet on mobile (so the bottom bar never crowds). New pro
  *  views append here and light up everywhere automatically. */
 export const PRO_NAV: NavItem[] = [
+  // Detailed 48-hour table — moved off the overview into its own view. Reuses the
+  // existing "sec.hourly" label ("Hourly forecast" / "Stündliche Vorhersage" / …),
+  // so no new i18n keys (keeps the translation-drift gate green).
+  { href: "/hourly", key: "sec.hourly", shortKey: "sec.hourly", icon: Clock3, accent: "info" },
   { href: "/pro", key: "nav.pro", shortKey: "nav.proShort", icon: Waves, accent: "info" },
   { href: "/history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart, accent: "teal" },
   { href: "/aviation", key: "nav.flight", shortKey: "nav.flightShort", icon: PlaneTakeoff, accent: "cold" },
