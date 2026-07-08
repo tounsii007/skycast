@@ -1,13 +1,11 @@
 import { ImageResponse } from "next/og";
 
-// Apple touch icon (Add-to-Home-Screen on iOS). iOS needs a real raster PNG with an
-// opaque background, so the Weathervio sun-and-cloud mark is rebuilt here from plain
-// divs (Satori has no full SVG path support) over the brand cyan→violet gradient —
-// the same palette as icon.svg, the OG card and the app shell.
+// Apple touch icon (Add-to-Home-Screen on iOS). iOS needs an opaque raster PNG, so the
+// Weathervio scene — sun behind a cloud rising over the Earth's blue horizon — is rebuilt
+// here from plain divs + gradients (Satori has no SVG-path support), matching icon.svg /
+// icon-maskable.svg. Continents are simplified blobs, enough to read as "Earth" at 180px.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
-
-const cloud = "#ffffff";
 
 export default function AppleIcon() {
   return new ImageResponse(
@@ -19,20 +17,25 @@ export default function AppleIcon() {
           display: "flex",
           position: "relative",
           borderRadius: 40,
-          background: "linear-gradient(135deg, #4cc9ff 0%, #5aa6ff 55%, #8b7bff 100%)",
+          overflow: "hidden",
+          background: "radial-gradient(120% 100% at 50% 26%, #2f74d6 0%, #123a74 46%, #07152f 100%)",
         }}
       >
-        {/* sun rays */}
-        <div style={{ position: "absolute", left: 63, top: 20, width: 7, height: 16, borderRadius: 4, background: "#ffe39a" }} />
-        <div style={{ position: "absolute", left: 22, top: 64, width: 16, height: 7, borderRadius: 4, background: "#ffe39a" }} />
-        <div style={{ position: "absolute", left: 33, top: 33, width: 7, height: 16, borderRadius: 4, background: "#ffe39a", transform: "rotate(-45deg)" }} />
-        {/* sun disc */}
-        <div style={{ position: "absolute", left: 40, top: 44, width: 54, height: 54, borderRadius: 27, background: "#ffd567" }} />
-        {/* cloud */}
-        <div style={{ position: "absolute", left: 60, top: 92, width: 44, height: 44, borderRadius: 22, background: cloud }} />
-        <div style={{ position: "absolute", left: 88, top: 80, width: 58, height: 58, borderRadius: 29, background: cloud }} />
-        <div style={{ position: "absolute", left: 120, top: 96, width: 40, height: 40, borderRadius: 20, background: cloud }} />
-        <div style={{ position: "absolute", left: 56, top: 116, width: 84, height: 28, borderRadius: 14, background: cloud }} />
+        {/* sun glow */}
+        <div style={{ position: "absolute", left: 12, top: 18, width: 156, height: 156, borderRadius: 78, background: "radial-gradient(circle, rgba(255,210,74,0.55) 0%, rgba(255,210,74,0) 70%)" }} />
+        {/* sun */}
+        <div style={{ position: "absolute", left: 40, top: 42, width: 80, height: 80, borderRadius: 40, background: "radial-gradient(circle at 45% 42%, #ffefb3 0%, #ffc93c 55%, #ff9c2b 100%)" }} />
+        {/* earth: big sphere rising from the bottom, cyan atmosphere rim */}
+        <div style={{ position: "absolute", left: -30, top: 118, width: 240, height: 240, borderRadius: 120, background: "radial-gradient(circle at 50% 12%, #43a6ff 0%, #1663b8 55%, #0a2f66 100%)", boxShadow: "0 0 0 2px rgba(159,228,255,0.85)" }} />
+        {/* continents */}
+        <div style={{ position: "absolute", left: 26, top: 150, width: 36, height: 21, borderRadius: 11, background: "#0d2c5c", opacity: 0.8 }} />
+        <div style={{ position: "absolute", left: 74, top: 188, width: 32, height: 18, borderRadius: 10, background: "#0d2c5c", opacity: 0.8 }} />
+        <div style={{ position: "absolute", left: 120, top: 156, width: 30, height: 18, borderRadius: 10, background: "#0d2c5c", opacity: 0.8 }} />
+        {/* cloud in front of the sun */}
+        <div style={{ position: "absolute", left: 94, top: 92, width: 36, height: 36, borderRadius: 18, background: "#ffffff" }} />
+        <div style={{ position: "absolute", left: 116, top: 78, width: 48, height: 48, borderRadius: 24, background: "#ffffff" }} />
+        <div style={{ position: "absolute", left: 150, top: 96, width: 30, height: 30, borderRadius: 15, background: "#eef4fb" }} />
+        <div style={{ position: "absolute", left: 90, top: 104, width: 94, height: 27, borderRadius: 14, background: "#ffffff" }} />
       </div>
     ),
     size,

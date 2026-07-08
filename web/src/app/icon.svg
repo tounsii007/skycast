@@ -1,45 +1,61 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Weathervio">
   <defs>
-    <linearGradient id="wv-bg" x1="64" y1="48" x2="448" y2="468" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#4cc9ff"/>
-      <stop offset="0.55" stop-color="#5aa6ff"/>
-      <stop offset="1" stop-color="#8b7bff"/>
-    </linearGradient>
-    <radialGradient id="wv-sheen" cx="0.3" cy="0.18" r="0.9">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.30"/>
-      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
+    <radialGradient id="wv-bg" cx="0.5" cy="0.3" r="0.9" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#2f74d6"/>
+      <stop offset="0.45" stop-color="#123a74"/>
+      <stop offset="1" stop-color="#07152f"/>
     </radialGradient>
-    <linearGradient id="wv-cloud" x1="150" y1="270" x2="380" y2="400" gradientUnits="userSpaceOnUse">
+    <radialGradient id="wv-sun" cx="0.45" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#ffefb3"/>
+      <stop offset="0.5" stop-color="#ffc93c"/>
+      <stop offset="1" stop-color="#ff9c2b"/>
+    </radialGradient>
+    <radialGradient id="wv-sunglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd24a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffd24a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wv-earth" cx="0.5" cy="0.15" r="1.05">
+      <stop offset="0" stop-color="#43a6ff"/>
+      <stop offset="0.55" stop-color="#1663b8"/>
+      <stop offset="1" stop-color="#0a2f66"/>
+    </radialGradient>
+    <linearGradient id="wv-cloud" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#e7efff"/>
+      <stop offset="1" stop-color="#dbe8f7"/>
     </linearGradient>
-    <filter id="wv-shadow" x="-25%" y="-25%" width="150%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#16203c" flood-opacity="0.30"/>
-    </filter>
+    <clipPath id="wv-tile"><rect x="16" y="16" width="480" height="480" rx="116"/></clipPath>
   </defs>
 
-  <!-- App tile -->
-  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#wv-bg)"/>
-  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#wv-sheen)"/>
-
-  <!-- Sun: disc + rays, peeking from behind the cloud (upper-left) -->
-  <g filter="url(#wv-shadow)">
-    <g stroke="#ffe39a" stroke-width="23" stroke-linecap="round">
-      <line x1="194" y1="86"  x2="194" y2="122"/>
-      <line x1="112" y1="116" x2="137" y2="141"/>
-      <line x1="78"  y1="198" x2="114" y2="198"/>
-      <line x1="259" y1="116" x2="234" y2="141"/>
-      <line x1="112" y1="280" x2="137" y2="255"/>
+  <g clip-path="url(#wv-tile)">
+    <rect x="16" y="16" width="480" height="480" fill="url(#wv-bg)"/>
+    <!-- faint concentric halo arcs behind the sun -->
+    <g fill="none" stroke="#6b9ee0" stroke-opacity="0.12" stroke-width="2.5">
+      <circle cx="248" cy="196" r="150"/>
+      <circle cx="248" cy="196" r="205"/>
     </g>
-    <circle cx="194" cy="198" r="72" fill="#ffd567"/>
-    <circle cx="194" cy="198" r="72" fill="url(#wv-sheen)"/>
-  </g>
 
-  <!-- Cloud: overlapping lobes + flat base read as one solid cloud -->
-  <g filter="url(#wv-shadow)">
-    <circle cx="212" cy="318" r="58" fill="url(#wv-cloud)"/>
-    <circle cx="288" cy="288" r="74" fill="url(#wv-cloud)"/>
-    <circle cx="356" cy="324" r="54" fill="url(#wv-cloud)"/>
-    <rect x="170" y="330" width="206" height="68" rx="34" fill="url(#wv-cloud)"/>
+    <!-- sun + soft glow (upper-left, partly behind the cloud) -->
+    <circle cx="232" cy="205" r="150" fill="url(#wv-sunglow)"/>
+    <circle cx="232" cy="205" r="90" fill="url(#wv-sun)"/>
+
+    <!-- Earth: a large sphere rising from the bottom, bright atmospheric rim -->
+    <circle cx="256" cy="556" r="300" fill="url(#wv-earth)"/>
+    <circle cx="256" cy="556" r="299" fill="none" stroke="#9fe4ff" stroke-width="5" stroke-opacity="0.85"/>
+    <!-- simplified continents (evocative land masses on the visible arc) -->
+    <g fill="#0d2c5c" fill-opacity="0.82">
+      <path d="M120 300 q30 -22 66 -14 q30 7 18 34 q-12 26 -48 24 q-40 -2 -50 -20 q-8 -14 14 -24 Z"/>
+      <path d="M300 286 q40 -14 74 6 q26 15 8 40 q-20 26 -60 20 q-40 -6 -42 -34 q-2 -22 20 -32 Z"/>
+      <path d="M196 372 q34 -12 60 8 q20 16 2 36 q-22 22 -58 14 q-30 -8 -28 -34 q1 -16 24 -24 Z"/>
+    </g>
+
+    <!-- cloud in front of the sun -->
+    <g fill="url(#wv-cloud)">
+      <circle cx="292" cy="262" r="50"/>
+      <circle cx="352" cy="242" r="62"/>
+      <circle cx="404" cy="266" r="44"/>
+      <rect x="270" y="258" width="156" height="60" rx="30"/>
+    </g>
+    <!-- subtle cloud shading underside -->
+    <rect x="270" y="300" width="156" height="18" rx="9" fill="#b9cbe3" fill-opacity="0.5"/>
   </g>
 </svg>
