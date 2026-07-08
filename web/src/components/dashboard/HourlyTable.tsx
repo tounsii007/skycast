@@ -1,7 +1,7 @@
 "use client";
 
-import { Fragment } from "react";
-import { Cloud, Droplets, Eye, Gauge, Wind as WindIcon } from "lucide-react";
+import { Fragment, useState } from "react";
+import { ChevronDown, Cloud, Droplets, Eye, Gauge, Wind as WindIcon } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -33,10 +33,14 @@ const COL = {
 
 const dayKey = (iso: string) => iso.slice(0, 10);
 
+// Show the first day at a glance; the rest of the 48h reveals behind "Show more".
+const INITIAL = 24;
+
 export function HourlyTable() {
   const { forecast, loading } = useForecastData();
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
+  const [expanded, setExpanded] = useState(false);
 
   if (loading || !forecast) return <Skeleton className="h-[240px] rounded-3xl glass" />;
 
@@ -46,6 +50,11 @@ export function HourlyTable() {
     .filter((h) => new Date(h.time).getTime() >= now - 3600_000)
     .slice(0, 48);
   if (hours.length === 0) return null;
+
+  // Start collapsed at the first 24h; "Show more" reveals the full 48h. `shown` is a
+  // prefix of `hours`, so the day-separator logic (which peeks at shown[i-1]) still holds.
+  const canExpand = hours.length > INITIAL;
+  const shown = expanded ? hours : hours.slice(0, INITIAL);
 
   // Column labels: the two new ones from the local module, everything else from the central dict.
   const L = {
@@ -92,9 +101,9 @@ export function HourlyTable() {
             </tr>
           </thead>
           <tbody>
-            {hours.map((h, i) => {
+            {shown.map((h, i) => {
               const isNow = i === 0;
-              const newDay = i > 0 && dayKey(h.time) !== dayKey(hours[i - 1].time);
+              const newDay = i > 0 && dayKey(h.time) !== dayKey(shown[i - 1].time);
               return (
                 <Fragment key={h.time}>
                   {(isNow || newDay) && (
@@ -129,6 +138,17 @@ export function HourlyTable() {
           </tbody>
         </table>
       </div>
+      {canExpand && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-2xl glass py-2.5 text-sm font-medium text-ink-soft transition hover:bg-veil hover:text-ink active:scale-[0.99]"
+        >
+          {expanded ? ht.showLess : ht.showMore}
+          <ChevronDown className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
+        </button>
+      )}
     </GlassCard>
   );
 }
