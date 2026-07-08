@@ -76,6 +76,7 @@ services:
   # RainViewer — no Postgres, so edge network only. The browser reaches it through
   # the proxy (/api/v1/*); the SSR apps call it directly via http://api:8080.
   api:
+    container_name: skycast-api
     build:
       context: ./api
       dockerfile: Dockerfile
@@ -93,6 +94,7 @@ services:
   # BACKEND — Weathervio's /api/* tier; talks to Postgres directly (as does
   # wetter-getter — both ride the private `internal` network).
   backend:
+    container_name: weathervio-backend
     build:
       context: .
       dockerfile: Dockerfile
@@ -122,6 +124,7 @@ services:
 
   # FRONTEND — serves the pages/UI (SSR). Edge network only: no Postgres access.
   frontend:
+    container_name: weathervio
     image: skycast-app:latest
     pull_policy: never
     # Liveness override for the DB-less frontend tier. The image's baked healthcheck
@@ -153,6 +156,7 @@ services:
   # private network and uses the shared Spring backend as its PRIMARY weather
   # source (BACKEND_URL is server-side only, so the docker DNS name suffices).
   wetter-getter:
+    container_name: wettergetter
     build:
       context: ./wetter-getter-frontend
       dockerfile: Dockerfile
@@ -177,6 +181,7 @@ services:
     restart: unless-stopped
 
   proxy:
+    container_name: skycast-proxy
     image: nginx:1.27-alpine
     # HTTPS only — the published host port maps to nginx's TLS port (443). Plain
     # HTTP on it is redirected to HTTPS. Generate the local cert first:
