@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Check, ChevronDown, Info, MapPin, Search } from "lucide-react";
 import { localeUrlForLang } from "@/lib/seo-url";
+import { LocateButton } from "./LocateButton";
 import { legalT } from "@/lib/legal-i18n";
 import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
@@ -167,9 +168,9 @@ function LanguagePicker() {
             aria-label={t("lbl.language")}
             aria-activedescendant={LOCALES[active] ? optionId(active) : undefined}
             onKeyDown={onListKey}
-            className="absolute end-0 top-[46px] z-50 max-h-[min(60vh,26rem)] w-60 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-menu p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl outline-none"
+            className="absolute end-0 top-[46px] z-50 grid max-h-[min(72vh,30rem)] w-[min(94vw,34rem)] grid-cols-2 gap-0.5 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-menu p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl outline-none sm:grid-cols-3"
           >
-            <li className="eyebrow sticky top-0 z-10 -mx-1.5 -mt-1.5 bg-menu px-4.5 pb-2 pt-3 text-[11px] font-semibold text-ink-dim backdrop-blur-2xl" aria-hidden="true">
+            <li className="eyebrow sticky top-0 z-10 col-span-2 -mx-1.5 -mt-1.5 bg-menu px-4.5 pb-2 pt-3 text-[11px] font-semibold text-ink-dim backdrop-blur-2xl sm:col-span-3" aria-hidden="true">
               {t("lbl.language")}
             </li>
             {LOCALES.map((l, i) => (
@@ -180,7 +181,7 @@ function LanguagePicker() {
                 aria-selected={l.code === code}
                 onClick={() => commit(l.code)}
                 onMouseEnter={() => setActive(i)}
-                className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-start text-sm transition ${
+                className={`flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-start text-sm transition ${
                   i === active ? "bg-veil-strong text-ink" : "hover:bg-veil"
                 }`}
               >
@@ -314,6 +315,8 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           <Search className="size-4 shrink-0 text-ink-dim transition group-hover:text-brand" aria-hidden="true" />
           <span className="flex-1 truncate text-start text-ink-dim group-hover:text-ink-soft">{t("search.placeholder")}</span>
         </button>
+
+        <LocateButton />
 
         <LanguagePicker />
 

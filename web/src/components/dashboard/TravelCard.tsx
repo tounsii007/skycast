@@ -17,6 +17,7 @@ import {
   type Destination,
 } from "@/lib/travel-data";
 import { comfortScore, destinationId, scoreLabel } from "@/lib/travel";
+import { interleaveByContinent, pickAcrossContinents } from "@/lib/continents";
 import { sliceNearby, fetchNearbyCandidates } from "@/lib/nearby-slice";
 import { fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCity } from "@/lib/place-i18n";
@@ -44,20 +45,20 @@ function dedupeByName(list: Destination[]): Destination[] {
   return list.filter((d) => (seen.has(d.name) ? false : (seen.add(d.name), true)));
 }
 
-// Countries kept OUT of the worldwide list: the European set PLUS the
-// transcontinental RU / TR (their curated cities here are European-side).
-const NON_WORLD_CC = new Set([...EUROPEAN_CC, "RU", "TR"]);
 
-// Worldwide pool — EVERY continent except Europe, drawn generously from the
-// Americas/Asia/Oceania/Africa/Middle-East lists so the criteria sorts have a deep
-// field to rank (one batched briefs call covers it). Deduped by name.
-const WORLDWIDE: Destination[] = dedupeByName([
-  ...CITIES.filter((d) => !NON_WORLD_CC.has(d.countryCode)),
-  ...MIDDLE_EAST.slice(0, 24),
-  ...AFRICA,
-  ...ASIA,
-  ...ISLANDS.filter((d) => !NON_WORLD_CC.has(d.countryCode)).slice(0, 20),
-]).slice(0, 180);
+// Worldwide pool — TRULY global, EVERY continent INCLUDING Europe, drawn generously
+// from all the lists so the continent round-robin (see `ranked`) has a deep field to
+// spread across. One batched briefs call covers it. Deduped by name.
+const WORLDWIDE: Destination[] = interleaveByContinent(
+  dedupeByName([
+    ...CITIES,
+    ...MIDDLE_EAST.slice(0, 24),
+    ...AFRICA,
+    ...ASIA,
+    ...ISLANDS.slice(0, 24),
+  ]),
+  (d) => d.countryCode,
+).slice(0, 240);
 
 // Europe pool — the European subset across the city + beach lists.
 const EUROPE: Destination[] = dedupeByName([
@@ -126,14 +127,25 @@ export function TravelCard() {
 
   const active = CRITERIA.find((c) => c.key === crit) ?? CRITERIA[0];
 
-  // Sort by the active criterion, then cap each COUNTRY (broad tabs) so the list
-  // spans many places — the comfort default reads like a tour of the world, the
-  // metric sorts surface the standout cities without one country dominating.
+  // Sort by the active criterion, then shape the list per tab so it never clusters:
+  //  • worldwide → round-robin across CONTINENTS (best of each continent first, then the
+  //    next best, …) so the list tours the globe — Europe, Africa, the Americas, Asia and
+  //    Oceania are all represented instead of the season's single best region (e.g. the
+  //    Mediterranean/Middle East in July filling every slot).
+  //  • europe/nearby → cap per country so many nations show without one dominating.
   const ranked = useMemo(() => {
     const scored = [...data]
       .map((d) => ({ ...d, score: comfortScore(d.brief), sortVal: active.val(d.brief) }))
       .sort((a, b) => b.sortVal - a.sortVal);
     if (tab === "nearby") return scored.slice(0, SHOW);
+
+    if (tab === "worldwide") {
+      // Round-robin across continents (best of each first, ≤2 per country) so the list
+      // tours the globe instead of clustering in the season's best region.
+      return pickAcrossContinents(scored, (d) => d.dest.countryCode, SHOW, 2);
+    }
+
+    // Europe tab — single continent, so spread by country instead.
     const PER_COUNTRY = 3;
     const seen = new Map<string, number>();
     const out: typeof scored = [];
