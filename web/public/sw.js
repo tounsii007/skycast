@@ -1,5 +1,5 @@
 /*
- * SkyCast offline service worker.
+ * Weathervio offline service worker.
  *
  * GOAL: give the app a real offline *shell* — the page chrome, fonts, icons and
  * hashed JS/CSS load when the network is gone — WITHOUT ever caching live weather
@@ -19,9 +19,9 @@
  *   - cross-origin                → BYPASS (let the network handle it).
  */
 
-const VERSION = "v2";
-const PRECACHE = `skycast-precache-${VERSION}`;
-const RUNTIME = `skycast-runtime-${VERSION}`;
+const VERSION = "v3";
+const PRECACHE = `weathervio-precache-${VERSION}`;
+const RUNTIME = `weathervio-runtime-${VERSION}`;
 
 // The minimal shell we can cache at install time. "/" warms the app document so a
 // cold offline launch still renders the chrome; the icons back the manifest/PWA.
@@ -36,7 +36,7 @@ const OFFLINE_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Offline — SkyCast</title>
+<title>Offline — Weathervio</title>
 <style>
   :root { color-scheme: dark; }
   html, body { margin: 0; height: 100%; }
@@ -61,7 +61,7 @@ const OFFLINE_HTML = `<!doctype html>
 <body>
   <div class="card">
     <h1>You're offline</h1>
-    <p>SkyCast can't reach the network right now. Your last-loaded forecast may still be available — reconnect to refresh.</p>
+    <p>Weathervio can't reach the network right now. Your last-loaded forecast may still be available — reconnect to refresh.</p>
     <button onclick="location.reload()">Try again</button>
   </div>
 </body>

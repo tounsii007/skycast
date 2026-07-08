@@ -1,6 +1,6 @@
 "use client";
 
-import { CloudSun, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { m as motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,6 +17,7 @@ import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import type { GeoPlace } from "@/lib/types";
 import type { Destination } from "@/lib/travel-data";
 import { PRIMARY_NAV, PRO_NAV, isActive, type NavItem } from "./nav-items";
+import { BrandMark } from "./BrandMark";
 import { localePath } from "@/lib/seo-url";
 import { isPollenRegion } from "@/lib/pollen-region";
 import { APP_VERSION_LABEL } from "@/lib/version";
@@ -105,9 +106,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   return (
     <aside className="hidden w-[248px] shrink-0 flex-col gap-6 p-5 lg:flex">
       <Link href={localePath("/", code)} className="flex items-center gap-2.5 px-2 pt-1">
-        <span className="grid size-9 place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand-2 shadow-lg shadow-brand/30">
-          <CloudSun className="size-5 text-[#06122a]" strokeWidth={2.2} />
-        </span>
+        <BrandMark id="sidebar-logo" className="size-9 rounded-2xl shadow-lg shadow-brand/30" />
         <span className="text-lg font-semibold tracking-tight text-ink">
           Weather<span className="text-brand">vio</span>
         </span>
