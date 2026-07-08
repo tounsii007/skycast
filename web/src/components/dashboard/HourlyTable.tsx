@@ -8,11 +8,11 @@ import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtSpeed, fmtTemp, fmtZoned } from "@/lib/units";
 import { hourlyTableStrings } from "@/lib/hourly-table-i18n";
 import { hourlyCsvHeader, hourlyCsvRows } from "@/lib/hourly-export";
+import { HourlyExportMenu } from "@/components/ui/HourlyExportMenu";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { effectivePop } from "@/lib/weather-codes";
 import { Tip } from "@/components/ui/chart-tooltip";
-import { ExportCsvButton } from "@/components/ui/ExportCsvButton";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 // Detailed hour-by-hour table: every field the hourly feed exposes, next 48 hours, with a
@@ -81,7 +81,8 @@ export function HourlyTable() {
     <GlassCard edge="ring">
       <div className="mb-3 flex items-center justify-between gap-2">
         <CardLabel>{t("sec.hourly")}</CardLabel>
-        <ExportCsvButton header={csvHeader} rows={csvRows} filenameBase={`hourly-${place.name}`} label={ht.exportCsv} />
+        {/* Export the FULL 48h (not just the expanded rows) as CSV / JSON / XML / PDF. */}
+        <HourlyExportMenu hours={hours} csvHeader={csvHeader} csvRows={csvRows} place={place.name} title={t("sec.hourly")} />
       </div>
       <div className="-mx-1 overflow-x-auto px-1">
         <table className="w-full text-left text-sm tabular-nums">
