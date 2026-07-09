@@ -220,6 +220,56 @@ export async function getAirQualityExtended(lat: number, lon: number, revalidate
   return { current, euAqi, hours, pollenHours, pollenDays };
 }
 
+/** One city's headline air reading for the AQI/pollen city-list buttons: the US AQI and the
+ *  peak pollen grains across the 6 allergens (→ a risk rank on the pollen page). */
+export interface AirBrief {
+  usAqi: number | null;
+  pollen: number | null;
+}
+
+/** Batched current AQI + pollen for MANY coordinates — Open-Meteo's air-quality API returns
+ *  an index-aligned array per multi-coordinate call, so N cities cost ~1 request (chunked at
+ *  100 for URL limits). Powers the "air quality by city" + worldwide link lists on the SEO
+ *  air-quality/pollen pages. Never throws — a dead upstream or a gap → null for that point,
+ *  so the lists degrade to plain links without a badge instead of failing the page. */
+export async function getAirBriefs(
+  points: Array<{ lat: number; lon: number }>,
+  revalidate = 1800,
+): Promise<(AirBrief | null)[]> {
+  if (!points.length) return [];
+  const CHUNK = 100;
+  const POLLEN = ["grass_pollen", "birch_pollen", "alder_pollen", "mugwort_pollen", "olive_pollen", "ragweed_pollen"] as const;
+  const out: (AirBrief | null)[] = [];
+  for (let i = 0; i < points.length; i += CHUNK) {
+    const slice = points.slice(i, i + CHUNK);
+    const lats = slice.map((p) => p.lat).join(",");
+    const lons = slice.map((p) => p.lon).join(",");
+    const url = applyOpenMeteoKey(
+      `${OM.air}?latitude=${lats}&longitude=${lons}&current=us_aqi,${POLLEN.join(",")}&timezone=auto`,
+    );
+    let arr: Array<{ current?: Record<string, number> }> | null = null;
+    try {
+      const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+      if (res.ok) {
+        const data = (await res.json()) as { current?: Record<string, number> } | Array<{ current?: Record<string, number> }>;
+        arr = Array.isArray(data) ? data : [data];
+      }
+    } catch {
+      /* dead upstream → nulls below */
+    }
+    for (let j = 0; j < slice.length; j++) {
+      const c = arr?.[j]?.current;
+      if (!c) { out.push(null); continue; }
+      const pollen = POLLEN.reduce<number | null>((m, k) => {
+        const v = finite(c[k]);
+        return v == null ? m : m == null ? v : Math.max(m, v);
+      }, null);
+      out.push({ usAqi: finite(c.us_aqi), pollen });
+    }
+  }
+  return out;
+}
+
 /** Batched current-brief fetch for MANY coordinates — Open-Meteo returns an
  *  index-aligned array per multi-coordinate call, so N cities cost ~1 request
  *  (chunked at 200 to stay under its cap + URL limits). Index-aligned with the

@@ -15,20 +15,13 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
+import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
+import { AirCityList } from "@/components/seo/AirCityList";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
 const round = (n: number) => Math.round(n);
 
-// Generic grains/m³ banding (Open-Meteo pollen) → a 0–4 risk rank.
-function pollenRank(grains: number | undefined): number {
-  if (grains == null || grains <= 0) return 0;
-  if (grains < 10) return 1;
-  if (grains < 30) return 2;
-  if (grains < 100) return 3;
-  return 4;
-}
-const RANK_COLOR = ["#5b6b8c", ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad];
 const TYPES = ["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const;
 // A distinct botanical icon per allergen so each card has its own identity at a glance
 // (grasses vs. trees vs. weeds). Icons are language-neutral → no i18n impact.

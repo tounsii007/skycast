@@ -3,9 +3,11 @@
 // aqiBand(aqi, lang); the rest via the ps() secondary-page strings.
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
-import { countryName, cityPath } from "@/lib/seo/locations";
+import { countryName, cityPath, topCitiesOf } from "@/lib/seo/locations";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { getAirQualityExtended, type AirHour } from "@/lib/forecast-server";
+import { getAirQualityExtended, getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
+import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
+import { CITIES } from "@/lib/travel-data";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
@@ -84,6 +86,23 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   ];
   // The pollutant sitting in the highest band drives the overall reading.
   const dominant = pollutants.reduce((a, b) => (pollutantLevel(b.p, b.value) > pollutantLevel(a.p, a.value) ? b : a));
+
+  // "Air quality by city" crawlable link lists: this country's major cities + a worldwide set
+  // (metros + holiday destinations), each with its live US AQI badge. One batched air-quality
+  // call covers both; a dead upstream degrades to plain links (getAirBriefs never throws).
+  const evenSpread = <T,>(arr: readonly T[], n: number): T[] =>
+    Array.from({ length: Math.min(n, arr.length) }, (_, i) => arr[Math.floor((i * arr.length) / n)]);
+  const countrySrc = topCitiesOf(city.countryCode, 16).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const worldSrc = evenSpread(CITIES.filter((c) => c.countryCode !== city.countryCode), 12);
+  let listBriefs: (AirBrief | null)[] = [];
+  try {
+    listBriefs = await getAirBriefs([...countrySrc, ...worldSrc].map((c) => ({ lat: c.lat, lon: c.lon })));
+  } catch {
+    listBriefs = [];
+  }
+  const toItem = (c: { name: string; countryCode: string; lat: number; lon: number }, i: number): AirCityItem => ({ name: c.name, countryCode: c.countryCode, lat: c.lat, lon: c.lon, brief: listBriefs[i] ?? null });
+  const countryItems = countrySrc.map((c, i) => toItem(c, i));
+  const worldItems = worldSrc.map((c, i) => toItem(c, countrySrc.length + i));
 
   const faqs = [
     { q: ps(lang, "aqi.faqQ1", { city: cityName }), a: summary },
@@ -219,6 +238,13 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
           <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.pollenForecast")}</Link>
         </div>
       </section>
+
+      {/* Air quality in OTHER cities — the country's majors + a worldwide set, each a real
+          <Link> with its live US AQI. Server-rendered → a crawlable internal-link mesh across
+          the air-quality page family, and a fast jump to any other city. */}
+      <AirCityList kind="air-quality" heading={aqiUi(lang, "inCountry").replace("{country}", country)} items={countryItems} lang={lang} prefix={prefix} />
+      <AirCityList kind="air-quality" heading={aqiUi(lang, "worldwide")} items={worldItems} lang={lang} prefix={prefix} />
+
       {/* 2 ads on small/medium for this content page: in-article (above) + a
           mobile banner here (the desktop banner is hidden on mobile). */}
       <AdInArticle />
