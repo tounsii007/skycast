@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.13 — 2026-07-09
+
+- Tests: **web:** Flag-Renderer + Flaggen-Bündel abdecken (a35a25e)
+
 ## v1.5.12 — 2026-07-09
 
 - Docs: **web:** Changelog neu generiert (7622eeb)

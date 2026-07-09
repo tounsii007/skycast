@@ -3,14 +3,14 @@
 // world's major cities by the activity engine off one batched briefs call.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowUp, Droplet, Trophy, Wind } from "lucide-react";
+import { Activity as ActivityIcon, ArrowDown, ArrowUp, Bike, Droplet, Flame, Footprints, Tent, Trophy, Wind, type LucideIcon } from "lucide-react";
 import { topWorldCities, cityPath, countryName } from "@/lib/seo/locations";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { activityScore, activityBand, type Activity } from "@/lib/seo/activity-score";
 import { activityStrings, activityName, type ActivityLang } from "@/lib/seo/activity-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, ACCENT, BRAND } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { AdInArticle } from "@/components/ads";
 import { SITE_URL } from "@/lib/site";
@@ -30,6 +30,24 @@ const SLUG: Record<Activity, string> = {
   cycling: "best-weather-for-cycling",
   camping: "best-weather-for-camping",
   grilling: "best-weather-for-grilling",
+};
+
+// Each activity carries its own glyph + signature accent so the page reads as
+// "cycling" / "hiking" pre-attentively — a bike, hiking boot-prints, tent, etc. —
+// instead of five near-identical ranking pages. Icon-only, so no new i18n strings.
+const ACT_ICON: Record<Activity, LucideIcon> = {
+  hiking: Footprints,
+  running: ActivityIcon,
+  cycling: Bike,
+  camping: Tent,
+  grilling: Flame,
+};
+const ACT_ACCENT: Record<Activity, string> = {
+  hiking: ACCENTS.teal,
+  running: BRAND,
+  cycling: ACCENT,
+  camping: ACCENTS.good,
+  grilling: ACCENTS.hot,
 };
 
 export function activityMetadata(a: Activity, lang: ActivityLang = "en"): Metadata {
@@ -55,6 +73,8 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
   const name = activityName(lang, activity);
   const act = lang === "en" ? name.toLowerCase() : name;
   const prefix = lang === "en" ? "" : `/${lang}`;
+  const accent = ACT_ACCENT[activity];
+  const ActIcon = ACT_ICON[activity];
   const cities = topWorldCities(N);
 
   let ranked: Array<{ city: (typeof cities)[number]; score: number; temp: number; tempMin: number; tempMax: number; code: number; isDay: boolean; windSpeed: number; precip: number }> = [];
@@ -104,9 +124,19 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
         <span className="text-ink-soft">{S.crumbBest(act)}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{S.h1(name)}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+      <header className="flex items-start gap-3.5 sm:gap-4">
+        {/* Activity glyph in its signature accent — the page's visual anchor. */}
+        <span
+          aria-hidden="true"
+          className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14"
+          style={{ background: `${accent}1c`, color: accent, boxShadow: `inset 0 0 0 1px ${accent}40` }}
+        >
+          <ActIcon className="size-6 sm:size-7" strokeWidth={2} aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{S.h1(name)}</h1>
+          <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+        </div>
       </header>
 
       {ranked.length === 0 ? (
@@ -126,6 +156,8 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
                 aria-label={`#1 ${localizedCity(r.city.name, lang)}`}
               >
                 <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full opacity-25 blur-3xl" style={{ background: col }} />
+                {/* Oversized activity glyph, barely-there — reinforces "this is the cycling page". */}
+                <ActIcon aria-hidden="true" strokeWidth={1.25} className="pointer-events-none absolute -bottom-5 end-3 size-28 opacity-[0.07]" style={{ color: accent }} />
                 <div className="relative flex items-center gap-4">
                   <div className="relative shrink-0">
                     <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-16" />
@@ -206,8 +238,10 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
         <div className="mt-3 flex flex-wrap gap-2">
           {(Object.keys(SLUG) as Activity[]).filter((a) => a !== activity).map((a) => {
             const otherName = activityName(lang, a);
+            const OIcon = ACT_ICON[a];
             return (
-              <Link key={a} href={`${prefix}/${SLUG[a]}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={a} href={`${prefix}/${SLUG[a]}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+                <OIcon className="size-3.5 shrink-0" style={{ color: ACT_ACCENT[a] }} aria-hidden="true" />
                 {S.otherLink(lang === "en" ? otherName.toLowerCase() : otherName)}
               </Link>
             );
