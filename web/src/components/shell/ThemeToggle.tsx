@@ -40,6 +40,10 @@ const THEME_TIP: Record<string, { toLight: string; toDark: string }> = {
   tr: { toLight: "Açık moda geç", toDark: "Koyu moda geç" },
   ar: { toLight: "التبديل إلى الوضع الفاتح", toDark: "التبديل إلى الوضع الداكن" },
   fa: { toLight: "رفتن به حالت روشن", toDark: "رفتن به حالت تیره" },
+  ja: { toLight: "ライトモードに切り替え", toDark: "ダークモードに切り替え" },
+  zh: { toLight: "切换到浅色模式", toDark: "切换到深色模式" },
+  ko: { toLight: "라이트 모드로 전환", toDark: "다크 모드로 전환" },
+  vi: { toLight: "Chuyển sang chế độ sáng", toDark: "Chuyển sang chế độ tối" },
 };
 
 export function ThemeToggle() {

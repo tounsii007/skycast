@@ -49,6 +49,10 @@ const UNIT_TIP: Record<string, { c: string; f: string; hint: string }> = {
   tr: { c: "Celsius · metrik", f: "Fahrenheit · imparatorluk", hint: "Değiştirmek için dokun" },
   ar: { c: "مئوية · متري", f: "فهرنهايت · إمبراطوري", hint: "اضغط للتبديل" },
   fa: { c: "سلسیوس · متریک", f: "فارنهایت · امپریال", hint: "برای تغییر بزنید" },
+  ja: { c: "摂氏 · メートル法", f: "華氏 · ヤード・ポンド法", hint: "タップで切り替え" },
+  zh: { c: "摄氏 · 公制", f: "华氏 · 英制", hint: "点按切换" },
+  ko: { c: "섭씨 · 미터법", f: "화씨 · 야드파운드법", hint: "탭하여 전환" },
+  vi: { c: "Độ C · hệ mét", f: "Độ F · hệ đo Anh", hint: "Chạm để chuyển đổi" },
 };
 import { Flag } from "@/components/ui/Flag";
 import { Tip } from "@/components/ui/chart-tooltip";

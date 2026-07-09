@@ -29,6 +29,7 @@ const FAQ_HEADING: Record<string, string> = {
   sl: "Pogosta vprašanja",
   lt: "Dažnai užduodami klausimai",
   fa: "پرسش‌های متداول",
+  ja: "よくある質問", zh: "常见问题", ko: "자주 묻는 질문", vi: "Câu hỏi thường gặp",
 };
 
 /**

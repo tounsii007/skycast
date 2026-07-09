@@ -49,6 +49,7 @@ const RANK_WORD: Record<string, string> = {
   cs: "Pořadí", sk: "Poradie", hu: "Helyezés", sv: "Placering", da: "Placering",
   fi: "Sija", nb: "Plassering", bg: "Място", hr: "Mjesto", sl: "Mesto", lt: "Vieta",
   lv: "Vieta", et: "Koht", ca: "Posició", is: "Sæti", tr: "Sıra", ar: "المرتبة", fa: "رتبه",
+  ja: "順位", zh: "排名", ko: "순위", vi: "Hạng",
 };
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";

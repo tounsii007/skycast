@@ -103,6 +103,10 @@ const SUGGEST_LABELS: Record<string, { country: string; euro: string; wc: string
   tr: { country: "{country} şehirleri", euro: "Avrupa'da daha fazla karşılaştırma", wc: "2026 Dünya Kupası ev sahibi şehirleri" },
   ar: { country: "مزيد من المدن — {country}", euro: "مزيد من المقارنات في أوروبا", wc: "مدن كأس العالم 2026" },
   fa: { country: "شهرهای بیشتر — {country}", euro: "مقایسه‌های بیشتر در اروپا", wc: "شهرهای میزبان جام جهانی 2026" },
+  ja: { country: "{country}の他の都市", euro: "ヨーロッパの他の比較", wc: "2026年ワールドカップ開催都市" },
+  zh: { country: "{country}的更多城市", euro: "更多欧洲对比", wc: "2026 世界杯主办城市" },
+  ko: { country: "{country}의 다른 도시", euro: "유럽의 다른 비교", wc: "2026 월드컵 개최 도시" },
+  vi: { country: "Thêm thành phố ở {country}", euro: "Thêm so sánh ở châu Âu", wc: "Các thành phố đăng cai World Cup 2026" },
 };
 
 // Local 30-locale labels for the share button + copied feedback (avoids a new
@@ -123,6 +127,8 @@ const SHARE_I18N: Record<string, { share: string; copied: string }> = {
   et: { share: "Jaga", copied: "Kopeeritud!" }, ca: { share: "Comparteix", copied: "Copiat!" },
   is: { share: "Deila", copied: "Afritað!" }, tr: { share: "Paylaş", copied: "Kopyalandı!" },
   ar: { share: "مشاركة", copied: "تم النسخ!" }, fa: { share: "اشتراک‌گذاری", copied: "کپی شد!" },
+  ja: { share: "共有", copied: "コピーしました！" }, zh: { share: "分享", copied: "已复制！" },
+  ko: { share: "공유", copied: "복사됨!" }, vi: { share: "Chia sẻ", copied: "Đã sao chép!" },
 };
 
 export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]> }) {
