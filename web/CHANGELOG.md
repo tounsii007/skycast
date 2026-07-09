@@ -9,9 +9,474 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.4.95 — 2026-07-09
+
+- Added: **web/dashboard:** echte crawlbare Links für Umgebungs-/Nachbar-/Welt-Chips (b107321)
+
+## v1.4.94 — 2026-07-09
+
+- Performance: **web/compare:** Locale-Redirect ohne 307-Hop + parallele Reverse-Geocodes (7f0a7eb)
+
+## v1.4.93 — 2026-07-09
+
+- Added: **web/map:** sanfte Einblend-Animationen für Klick-Popup & Legende (eb06423)
+
+## v1.4.92 — 2026-07-09
+
+- Added: **web/map:** Apple-Maps-Stilauswahl — Vorschaukarten mit Titel + Beschreibung (05f9939)
+
+## v1.4.91 — 2026-07-09
+
+- Added: **web/map:** reichhaltiges Klick-Popup mit Live-Werten (3ee3876)
+
+## v1.4.90 — 2026-07-09
+
+- Added: **web/map:** optionale Isothermen (5°-Konturlinien) über dem Temperaturfeld (c23b428)
+
+## v1.4.89 — 2026-07-09
+
+- Added: **web/map:** Premium-Temperaturansicht — neue Ventusky-Palette, Relief sichtbar, große Legende, ruhigere UI (edada2f)
+
+## v1.4.88 — 2026-07-09
+
+- Fixed: **web/map:** Style-Picker liegt jetzt UNTER der Karte, rutscht beim Scrollen nie darüber (70bdba4)
+
+## 2026-07-09 (pre-versioning) — 2026-07-09
+
+- Maintenance: **web:** Version 1.4.87 — eindeutige Version nach Parallel-Merge (39b2007)
+- Maintenance: **web:** Version auf 1.4.74 (nachgezogen zum Map-Overlay-Fix) (295c31f)
+
+## v1.4.86 — 2026-07-09
+
+- Fixed: **web/map:** Wind-Partikel streaken nicht mehr beim +/- Zoomen (49133ed)
+- Changed: **web:** KI-Copilot nativ für ja/zh/ko/vi statt Englisch-Fallback (8d8ed78)
+
+## v1.4.85 — 2026-07-09
+
+- Changed: **web:** Unwetter-Warntypen & -stufen nativ für ja/zh/ko/vi (7ca34d9)
+
+## v1.4.84 — 2026-07-09
+
+- Changed: **web:** ja/zh/ko/vi in Inline-Lokalisierungstabellen ergänzt (15414e5)
+
+## v1.4.83 — 2026-07-09
+
+- Changed: **web:** Reise-„Beste-Wetter-Reiseziele"-Band nativ in allen Sprachen (f7d1f43)
+
+## v1.4.82 — 2026-07-09
+
+- Changed: **web/map:** englischer MapLibre-Gesten-Hinweis lokalisiert (b323f68)
+
+## v1.4.81 — 2026-07-09
+
+- Changed: **web:** vi „Umgebung"-Label eindeutiger (6d41e21)
+
+## v1.4.80 — 2026-07-09
+
+- Fixed: **web/map:** Style-Picker bleibt bei JEDER Größe unten — kein Drift mehr (25ec058)
+
+## v1.4.79 — 2026-07-09
+
+- Added: **web:** „Stadt hinzufügen"-Button aus der Sidebar entfernt (9732f50)
+
+## v1.4.78 — 2026-07-09
+
+- Added: **web/map:** Ortsnamen/Text auf jedem Style klar lesbar (47c2c3d)
+
+## v1.4.77 — 2026-07-09
+
+- Fixed: **web/map:** Style-Picker bleibt beim Scrollen unten an der Karte (1120ada)
+
+## v1.4.76 — 2026-07-09
+
+- Added: **web/map:** Wind-Partikel mit Kontrast-Halo — pop auf jedem Untergrund (b701796)
+
+## v1.4.75 — 2026-07-09
+
+- Added: **web/map:** Wind-Strömung auf JEDEM Basemap-Style klar sichtbar (1ef2428)
+
+## v1.4.74 — 2026-07-09
+
+- Fixed: **web/map:** Feld-Overlays (Wolken/Temp/Wind) erholen sich selbst (025fb30)
+
+## v1.4.73 — 2026-07-09
+
+- Fixed: **web/map:** „Kartendaten konnten nicht geladen werden" nicht mehr fälschlich (f2f5002)
+
+## v1.4.72 — 2026-07-09
+
+- Added: **web:** Temperatur-Tooltip auf allen Orts-Chips (3855deb)
+
+## v1.4.71 — 2026-07-09
+
+- Added: **web:** „Umgebung"-Liste als erste Nearby-Liste im Dashboard (82ccc75)
+
+## v1.4.70 — 2026-07-09
+
+- Changed: **web:** Vietnamesisch — erschöpfender Item-für-Item-Review (865e242)
+
+## v1.4.69 — 2026-07-09
+
+- Changed: **web:** Koreanisch — erschöpfender Item-für-Item-Review (3471c5b)
+
+## v1.4.68 — 2026-07-09
+
+- Changed: **web:** Chinesisch — erschöpfender Item-für-Item-Review (3478934)
+
+## v1.4.67 — 2026-07-09
+
+- Changed: **web:** Japanisch — erschöpfender Item-für-Item-Review (e498455)
+
+## v1.4.66 — 2026-07-09
+
+- Changed: **web:** vietnamesische Vorhersage-Chip-Labels ergänzt (f32bdd2)
+
+## v1.4.65 — 2026-07-09
+
+- Changed: **web:** ja/zh/ko/vi muttersprachlich reviewt — raus aus Beta (01034ef)
+
+## v1.4.64 — 2026-07-09
+
+- Fixed: **web:** Sprachmenü läuft auf Handys nicht mehr über den Bildschirmrand (8245f91)
+
+## 2026-07-08 (pre-versioning) — 2026-07-08
+
+- Changed: Revert "chore(web/dev): Dev-Server auf webpack statt Turbopack (--webpack)" (8a89654)
+- Maintenance: **web/dev:** Dev-Server auf webpack statt Turbopack (--webpack) (0301ff0)
+
+## v1.4.63 — 2026-07-08
+
+- Fixed: **web:** „Kreisfreie Stadt \<Stadt\>" nicht mehr als Kontext (München/Köln/Bonn …) (5843367)
+
+## v1.4.62 — 2026-07-08
+
+- Fixed: **web:** Stadtstaaten sauber anzeigen — kein „Berlin, Berlin, Stadt / State of Berlin" (cc7fe81)
+
+## v1.4.61 — 2026-07-08
+
+- Added: **web:** vollständiger Ortsname im Hero + Region für alle deutschen Orte (08c5195)
+
+## v1.4.60 — 2026-07-08
+
+- Fixed: **web:** deutsche Bundesländer-Namen (Hessen) + abgeschnittene Header-Tooltips (a4f0d45)
+
+## v1.4.59 — 2026-07-08
+
+- Fixed: **web/hero:** °C/°F sitzt konsistent an der Temperaturzahl (89bb520)
+
+## v1.4.58 — 2026-07-08
+
+- Added: **web/brand:** neues Weathervio-App-Icon (Sonne · Wolke · Erdkugel) (77e9452)
+
+## v1.4.57 — 2026-07-08
+
+- Fixed: **web/load:** kein EN- und kein „California"-Flash beim Laden (d2329ba)
+
+## v1.4.56 — 2026-07-08
+
+- Added: **web/hourly:** Export als JSON, XML und PDF zusätzlich zu CSV + Tests (65aa83d)
+
+## v1.4.55 — 2026-07-08
+
+- Added: **web:** globale Beste-Städte-Liste, Sprachauswahl 3-spaltig, Standort-Button (02f1f0c)
+
+## v1.4.54 — 2026-07-08
+
+- Fixed: **web/precip:** Regenwahrscheinlichkeit nie „0%" während es regnet (22bae13)
+
+## v1.4.53 — 2026-07-08
+
+- Changed: **web/nav:** FR-Label-Kollision fixen, PROFI thematisch ordnen, „Stündlich" kürzen (2e4be59)
+
+## v1.4.52 — 2026-07-08
+
+- Added: **web/hourly:** Tabelle startet mit 24 h + „Weiter anzeigen"-Toggle (dc71342)
+
+## v1.4.51 — 2026-07-08
+
+- Added: **web/overview:** eigene Stunden-Ansicht, Metropolen-Rotation, Score /100, History-Datumsachse (2854cca)
+
+## v1.4.50 — 2026-07-08
+
+- Changed: **web/brand:** restliche „SkyCast"-Reste auf Weathervio + neue BrandMark im Logo (45bc36d)
+
+## v1.4.49 — 2026-07-08
+
+- Added: **web/ads:** Ads auf Flughafen-, Karten- & Aktivitäts-Seiten ergänzt (f8bc74a)
+
+## v1.4.48 — 2026-07-08
+
+- Fixed: **web/seo:** Sitemap-Index an konventioneller URL /sitemap.xml (flach, Google-konform) (0b74a90)
+
+## v1.4.47 — 2026-07-08
+
+- Added: **web/seo:** Compare nur in EINER Richtung indexieren + Ziel-vs-Ziel-Vergleiche (cbe2c45)
+
+## v1.4.46 — 2026-07-08
+
+- Fixed: **web/seo:** keine Duplikate in Sitemaps — Orte & Vergleiche entdoppelt (763280c)
+
+## v1.4.45 — 2026-07-07
+
+- Added: **web/seo:** kuratierte Vergleichs-Sitemap (compare-picks) — Urlaubsziele & Inseln (be8af45)
+
+## 2026-07-07 (pre-versioning) — 2026-07-07
+
+- Added: **web/seo:** SEO-Dashboard Phase 2+3 — GSC-Ingestion + AdSense-Umsatz (4219c7e)
+- Added: **web/seo:** SEO-Dashboard Phase 1 — Inventar-Ansicht (token-gated) (bc80105)
+- Maintenance: **web:** Responsive-Audit-Harness — Content-Seiten + Overflow-Clip-Filter (567ec36)
+- Maintenance: **web:** Responsive-Audit-Tooling + Dev-Escape-Hatches (87d39d8)
+
+## v1.4.44 — 2026-07-07
+
+- Added: **web/seo:** benannte Kategorie-Sitemaps statt flacher Chunks (3a5f93c)
+
+## v1.4.43 — 2026-07-07
+
+- Fixed: **web:** 320px-Header lesbar + Travel-Reste entschärft (7e1a7e5)
+
+## v1.4.42 — 2026-07-07
+
+- Fixed: **a11y/responsive:** Segmented-Track scrollt bei vielen Items statt zu überlaufen (f7a8e34)
+
+## v1.4.41 — 2026-07-07
+
+- Fixed: **map:** Basemap-Leiste nicht mehr von mobiler Bottom-Nav verdeckt (c019669)
+
+## 2026-07-06 (pre-versioning) — 2026-07-06
+
+- Added: **infra:** geteilter Edge-Such-Cache + Round-Robin-fähige Upstreams für 2-Instanzen-Betrieb (6cdf78f)
+
+## v1.4.40 — 2026-07-06
+
+- Fixed: **weathervio:** Healthcheck DB-frei machen (Log-Spam weg) + Perf-Report (debcdde)
+
+## v1.4.39 — 2026-07-06
+
+- Added: **weathervio/security-S8:** Copilot Global-Caps multi-instance-fest via Redis (4c45f5e)
+
+## v1.4.38 — 2026-07-05
+
+- Fixed: **weathervio/security-S2:** Stats-Endpunkte token-gaten + Fehler-Leak + Koordinaten-Guard (1afb4c7)
+
+## 2026-07-05 (pre-versioning) — 2026-07-05
+
+- Added: **ads:** höfliche, nicht-blockierende Adblock-Notice (beide Apps) (7f375f6)
+- Added: **seo-iter13:** E-E-A-T Datenquellen-/Redaktions-Transparenz je City-Seite (beide) (c6c9895)
+- Added: **seo-iter8:** Quick-Facts-Block fuer KI-Suche/AEO (beide Apps) (8c4c7a2)
+- Performance: **seo-iter3:** Wikimedia-Hero-Thumbnail-Cap (wg) + per-City-OG/Twitter-Images (wv) (4667eac)
+- Added: **seo/iter1:** llms.txt (beide), SW-Icon-Fix (wv), WebPage/Speakable/dateModified (wg) (419da37)
+
+## v1.4.35 — 2026-07-05
+
+- Added: **weathervio/seo-iter11:** lokalisierte Forecast-Varianten-Nav auf allen Sprachen (c2f6d61)
+
+## v1.4.33 — 2026-07-05
+
+- Added: **weathervio/seo-iter4:** evergreen per-City-Klima-Narrativ gegen Templating (a667e29)
+
+## v1.4.30 — 2026-07-05
+
+- Added: **weathervio/alerts:** backend /alerts als zusaetzliche Warnquelle (962ddd9)
+
+## v1.4.29 — 2026-07-05
+
+- Added: **weathervio/explore:** backend /explore anbinden + moderne Reiseziel-Band (219cf05)
+
+## v1.4.28 — 2026-07-05
+
+- Fixed: **weathervio/topbar:** Ortsname bei schmaler Ansicht vollstaendig; Suche in eigene Zeile (2fd23da)
+
+## v1.4.27 — 2026-07-05
+
+- Added: **weathervio/seo:** EN City-Seite loest volles Postgres-Gazetteer auf (d03ac94)
+
+## v1.4.26 — 2026-07-05
+
+- Maintenance: **weathervio/deps:** Upgrade auf Next 16.2.10, TS 6.0.3, Tailwind 4.3.2, @types/node 26 (50192ae)
+
+## v1.4.25 — 2026-07-05
+
+- Fixed: **weathervio/geo:** echten Stadtnamen statt „Current location" anzeigen (cbf05cc)
+
+## v1.4.24 — 2026-07-05
+
+- Added: **weathervio/hourly:** Detail-Stundentabelle mit Export, Tooltips & responsiven Spalten (WV-Iter 2) (3125ea5)
+
+## v1.4.23 — 2026-07-05
+
+- Added: **weathervio/hourly:** CSV-Export-Fundament + reine Helfer & Tests (WV-Iter 1) (7fa8b32)
+
+## v1.4.22 — 2026-07-03
+
+- Added: **feedback:** Prognose-Genauigkeits-Widget — M9 Weathervio komplett (15e5244)
+
+## v1.4.21 — 2026-07-03
+
+- Added: **feedback:** Prognose-Genauigkeits-Feedback-Backend (Nutzer-Signal) — M9 Weathervio Kern (87bde89)
+
+## v1.4.20 — 2026-07-03
+
+- Added: **cwv:** first-party Core-Web-Vitals-Felddaten in Postgres — M3 Weathervio (eec9ab5)
+
+## v1.4.19 — 2026-07-03
+
+- Added: **seo:** gestufte Indexierungs-Steuerung per SITEMAP\_MIN\_POP — Maßnahme M2 (89ca71a)
+
+## v1.4.18 — 2026-07-03
+
+- Added: **db:** Sitemap-Pfadgeneratoren als Postgres-Varianten — Migration Phase 1b (3761187)
+
+## v1.4.17 — 2026-07-03
+
+- Added: **db:** Geo-/Hierarchie-DB-Funktionen fuer SEO-Postgres-Migration Phase 1a (2c82850)
+
+## v1.4.16 — 2026-07-03
+
+- Added: **nowcast:** dedizierte Minuten-Nowcast-Karte fuer Weathervio (67ef312)
+
+## v1.4.15 — 2026-07-03
+
+- Added: **seo:** Weltausbau-Abschluss: 3,26M Orte, Zwei-Datei-Split, stabiler Build — Iteration 32+33/34 (e5cdfde)
+
+## v1.4.14 — 2026-07-03
+
+- Added: **seo:** Indonesien in voller Siedlungstiefe — Weltausbau Iteration 31/34 (172d335)
+
+## v1.4.13 — 2026-07-03
+
+- Added: **seo:** Italien in voller Siedlungstiefe — Weltausbau Iteration 30/34 (0103f96)
+
+## v1.4.12 — 2026-07-03
+
+- Added: **seo:** Ostasien-Rest + Resteuropa in voller Siedlungstiefe — Weltausbau Iteration 28+29/34 (370955d)
+
+## v1.4.11 — 2026-07-03
+
+- Added: **seo:** Suedostasien in voller Siedlungstiefe — Weltausbau Iteration 25-27/34 (bbe88f7)
+
+## v1.4.10 — 2026-07-03
+
+- Added: **seo:** Pakistan + Afghanistan + Build-Gate-Fix — Weltausbau Iteration 23+24/34 (f1914ab)
+
+## v1.4.9 — 2026-07-03
+
+- Added: **seo:** Suedasien (NP/BD/LK/BT/MV) in voller Siedlungstiefe — Weltausbau Iteration 21+22/34 (b8f7ffc)
+
+## v1.4.8 — 2026-07-03
+
+- Added: **seo:** Zentralasien + Mongolei in voller Siedlungstiefe — Weltausbau Iteration 20/34 (903e9b0)
+
+## v1.4.7 — 2026-07-03
+
+- Added: **seo:** Iran + Kaukasus — NAHOST KOMPLETT in voller Siedlungstiefe — Weltausbau Iteration 18+19/34 (8da2dc9)
+
+## v1.4.6 — 2026-07-03
+
+- Added: **seo:** Levante/Irak/Zypern in voller Siedlungstiefe — Weltausbau Iteration 17/34 (417a84d)
+
+## v1.4.5 — 2026-07-03
+
+- Added: **seo:** Arabische Halbinsel in voller Siedlungstiefe — Weltausbau Iteration 16/34 (8d9c6d1)
+
+## v1.4.4 — 2026-07-03
+
+- Added: **seo:** Balkan — OSTEUROPA KOMPLETT in voller Siedlungstiefe — Weltausbau Iteration 14+15/34 (07799f1)
+
+## v1.4.3 — 2026-07-03
+
+- Added: **seo:** Baltikum + Belarus in voller Siedlungstiefe — Weltausbau Iteration 12+13/34 (22766a1)
+
+## v1.4.2 — 2026-07-03
+
+- Added: **seo:** Osteuropa II in voller Siedlungstiefe — Weltausbau Iteration 11/34 (0d108e0)
+- Fixed: **accuracy:** circular mean for wind direction in the blend (iter 5) — web v1.4.2 (7660511)
+
+## v1.4.1 — 2026-07-03
+
+- Added: **seo:** Osteuropa I in voller Siedlungstiefe — Weltausbau Iteration 10/34 (3178219)
+- Added: **accuracy:** multi-model blend on the SSR/ISR SEO forecast loader (iter 4) — web v1.4.1 (9c889c5)
+
+## v1.4.0 — 2026-07-03
+
+- Added: **seo:** Suedliches Afrika — AFRIKA KOMPLETT in voller Siedlungstiefe — Weltausbau Iteration 9/34 (f6d55e7)
+- Added: **accuracy:** server-side multi-model blend on web /api/forecast (iter 2) — web v1.4.0 (9744c92)
+
+## v1.3.99 — 2026-07-03
+
+- Added: **seo:** Suedostafrika in voller Siedlungstiefe — Weltausbau Iteration 8/34 (eb2653a)
+
+## v1.3.98 — 2026-07-03
+
+- Added: **seo:** Ostafrika II in voller Siedlungstiefe — Weltausbau Iteration 7/34 (60892f0)
+
+## v2.2.31 — 2026-07-03
+
+- Changed: **pollen:** Iteration 28/32 — Mobile-Audit @390px (kein Overflow, 381px), overflow-x-clip-Absicherung + redundantes xl:grid-cols-5 entfernt (9caf52f)
+
+## v1.3.96 — 2026-07-03
+
+- Added: **seo:** Zentralafrika II in voller Siedlungstiefe — Weltausbau Iteration 5/34 (3910ce9)
+
+## v1.3.95 — 2026-07-03
+
+- Added: **seo:** Zentralafrika I in voller Siedlungstiefe — Weltausbau Iteration 4/34 (723d39f)
+
+## v1.3.94 — 2026-07-03
+
+- Added: **seo:** Westafrika II in voller Siedlungstiefe — Weltausbau Iteration 3/34 (325faca)
+
+## v1.3.93 — 2026-07-03
+
+- Added: **seo:** Westafrika I in voller Siedlungstiefe — Weltausbau Iteration 2/34 (e947499)
+
+## v1.3.92 — 2026-07-03
+
+- Added: **seo:** Nordafrika in voller Siedlungstiefe — Weltausbau Iteration 1/34 (aec1443)
+
+## v1.3.91 — 2026-07-02
+
+- Added: **seo:** Russland + Ukraine in voller Siedlungstiefe — Laenderausbau Iteration 5 (c2a5a00)
+
+## v1.3.90 — 2026-07-02
+
+- Added: **seo:** Afrika/MENA/Suedeuropa in voller Siedlungstiefe — Laenderausbau Iteration 4 (53c0588)
+
+## v1.3.89 — 2026-07-02
+
+- Added: **seo:** Suedamerika in voller Siedlungstiefe — Laenderausbau Iteration 3 (489b3a0)
+
+## v1.3.88 — 2026-07-02
+
+- Added: **seo:** Nord-/Mittelamerika + Karibik in voller Siedlungstiefe — Laenderausbau Iteration 2 (e2664ff)
+
+## v1.3.87 — 2026-07-02
+
+- Performance: **seo:** world-places als gzip+base64 verpackt — 59,9 MB -\> 20,6 MB — Laenderausbau Iteration 1 (fc3337b)
+
+## v1.3.86 — 2026-07-02
+
+- Added: **data:** inkrementelles Postgres-Top-up + frische US/CA-GeoNames-Dumps — Iteration 4 (e2907e6)
+
+## v1.3.85 — 2026-07-02
+
+- Added: **data:** US/CA in DEEP\_DISTRICTS — Stadtteile auch in den world-cities-Subsets — Iteration 3 (11e5795)
+
+## v1.3.84 — 2026-07-02
+
+- Added: **seo:** Kanada-Stadtteile/Stadtkreise (PPLX inkl. pop=0) im SEO-Datensatz — Iteration 2 (bffcdb6)
+
+## v1.3.83 — 2026-07-02
+
+- Added: **seo:** USA-Stadtteile/Stadtkreise (PPLX inkl. pop=0) im SEO-Datensatz — Iteration 1 (19c1c7a)
+
+## v2.1.0 — 2026-07-02
+
+- Added: **i18n:** QA-Iteration 4 — Premium/Prognose/Radar/Luft/Pollen-Seiten nativ in allen 11 Sprachen (6d4c70a)
+
 ## v1.3.81 — 2026-07-02
 
-- Fixed: **seo:** city/compare resolution degrades gracefully without the place store (38f778c)
+- Fixed: **seo:** city/compare resolution degrades gracefully without the place store (f3185aa)
 
 ## v1.3.80 — 2026-07-02
 
@@ -356,18 +821,6 @@ series occasionally interleaves where a shared file was touched.
 - Added: **countries:** animated weather icons per country + city; pin Israel to the middle (3d33c6a)
 - Docs: **env:** document operator/imprint env vars (email, address, operator, site URL) (1f36e18)
 - Performance: **climate:** cache completed ERA5 ranges for months (records/normals/trend) (492d17c)
-
-## v1.4.2 — 2026-06-29
-
-- Fixed: **accuracy:** circular mean for wind direction in the blend (iter 5) — web v1.4.2 (7660511)
-
-## v1.4.1 — 2026-06-29
-
-- Added: **accuracy:** multi-model blend on the SSR/ISR SEO forecast loader (iter 4) — web v1.4.1 (9c889c5)
-
-## v1.4.0 — 2026-06-29
-
-- Added: **accuracy:** server-side multi-model blend on web /api/forecast (iter 2) — web v1.4.0 (9744c92)
 
 ## 2026-06-28 (pre-versioning) — 2026-06-28
 
