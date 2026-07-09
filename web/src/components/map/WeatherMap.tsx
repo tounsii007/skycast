@@ -1143,30 +1143,49 @@ export function WeatherMap() {
         </div>
       )}
 
-      {/* Point inspector */}
+      {/* Point inspector — tap anywhere to read that exact spot's live conditions.
+          A compact premium card: headline temp + condition, then a metric grid
+          (feels-like, humidity, wind, UV). Everything comes from the SINGLE brief
+          already fetched on click — no extra round-trip. */}
       {inspect && (
-        <div className="pointer-events-auto absolute left-1/2 top-20 z-20 flex max-w-[min(88vw,420px)] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 shadow-xl sm:top-4">
+        <div className="pointer-events-auto absolute left-1/2 top-20 z-20 w-[min(90vw,296px)] -translate-x-1/2 rounded-2xl glass-strong p-3 shadow-xl sm:top-4">
           {inspect.brief ? (
             <>
-              <AnimatedWeatherIcon code={inspect.brief.weatherCode} isDay={inspect.brief.isDay} temp={inspect.brief.temperature} label={localizedCondition(inspect.brief.weatherCode, code)} className="size-9 shrink-0" />
-              <div className="min-w-0">
-                <div className="flex items-baseline gap-2">
-                  <span className={hotCls("text-xl font-semibold text-ink", inspect.brief.temperature)} style={hotStyle(inspect.brief.temperature)}>{fmtTemp(inspect.brief.temperature, units, true, tag)}</span>
-                  <span className="truncate text-xs text-ink-soft">{localizedCondition(inspect.brief.weatherCode, code)}</span>
+              <div className="flex items-center gap-3">
+                <AnimatedWeatherIcon code={inspect.brief.weatherCode} isDay={inspect.brief.isDay} temp={inspect.brief.temperature} label={localizedCondition(inspect.brief.weatherCode, code)} className="size-10 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline gap-2">
+                    <span className={hotCls("text-2xl font-semibold text-ink", inspect.brief.temperature)} style={hotStyle(inspect.brief.temperature)}>{fmtTemp(inspect.brief.temperature, units, true, tag)}</span>
+                    <span className="truncate text-xs text-ink-soft">{localizedCondition(inspect.brief.weatherCode, code)}</span>
+                  </div>
+                  <div className="tnum text-[10px] text-ink-dim">{inspect.lat.toFixed(2)}, {inspect.lon.toFixed(2)}</div>
                 </div>
-                <div className="text-[11px] tnum text-ink-dim">
-                  {fmtSpeed(inspect.brief.windSpeed, units, tag)} {spd} · {fmtNum(inspect.brief.precipProbMax, tag)}% · {inspect.lat.toFixed(2)}, {inspect.lon.toFixed(2)}
-                </div>
+                <button onClick={closeInspect} aria-label={t("act.close")} className="grid size-7 shrink-0 place-items-center self-start rounded-lg bg-veil text-ink-dim transition hover:bg-veil-strong hover:text-ink active:scale-95">
+                  <X className="size-4" />
+                </button>
+              </div>
+              <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+                <PointMetric label={t("lbl.feelsLike")} value={fmtTemp(inspect.brief.apparentTemperature, units, true, tag)} />
+                <PointMetric label={t("m.humidity")} value={`${fmtNum(Math.round(inspect.brief.humidity), tag)}%`} />
+                <PointMetric label={t("m.wind")} value={`${fmtSpeed(inspect.brief.windSpeed, units, tag)} ${spd}`} />
+                <PointMetric label="UV" value={fmtNum(Math.round(inspect.brief.uvIndexMax), tag)} />
               </div>
             </>
-          ) : inspect.failed ? (
-            <span className="px-2 text-sm text-ink-soft">— {t("map.unavailable")}</span>
           ) : (
-            <span className="px-2 text-sm text-ink-soft">…</span>
+            <div className="flex items-center gap-2">
+              {inspect.failed ? (
+                <span className="px-1 text-sm text-ink-soft">— {t("map.unavailable")}</span>
+              ) : (
+                <>
+                  <Loader2 className="size-4 shrink-0 animate-spin text-brand" />
+                  <span className="text-sm text-ink-soft">…</span>
+                </>
+              )}
+              <button onClick={closeInspect} aria-label={t("act.close")} className="ms-auto grid size-7 shrink-0 place-items-center rounded-lg bg-veil text-ink-dim transition hover:bg-veil-strong hover:text-ink active:scale-95">
+                <X className="size-4" />
+              </button>
+            </div>
           )}
-          <button onClick={closeInspect} aria-label={t("act.close")} className="ms-1 grid size-7 shrink-0 place-items-center rounded-lg bg-veil text-ink-dim transition hover:bg-veil-strong hover:text-ink active:scale-95">
-            <X className="size-4" />
-          </button>
         </div>
       )}
 
@@ -1391,6 +1410,16 @@ function MapPinnedIcon() {
       <circle cx="12" cy="8" r="2" />
       <path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712" />
     </svg>
+  );
+}
+
+/** One metric tile in the click-inspector's grid (feels-like, humidity, wind, UV). */
+function PointMetric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg bg-veil/60 px-2 py-1.5">
+      <div className="truncate text-[9px] font-medium uppercase tracking-wide text-ink-dim">{label}</div>
+      <div className="tnum text-sm font-semibold text-ink">{value}</div>
+    </div>
   );
 }
 
