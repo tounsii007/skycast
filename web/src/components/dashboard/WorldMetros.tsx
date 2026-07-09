@@ -1,11 +1,17 @@
 "use client";
 
-// "Worldwide" strip beneath the dashboard's nearby-cities section: a rotating set of
-// famous global metropolises (curated CITIES pool from travel-data — the same list
-// that powers "best weather today"). Unlike NearbyCities (proximity-based), this
-// surfaces DISCOVERY — a different dozen world cities on every page load. Clicking a
-// chip switches the live location (setPlace), exactly like the nearby strip; each
-// chip carries its live temperature via one batched /api/briefs round-trip.
+// "Worldwide" strip beneath the dashboard's nearby-cities section: famous global
+// metropolises (curated CITIES pool from travel-data — the same list that powers "best
+// weather today"). Unlike NearbyCities (proximity-based), this surfaces DISCOVERY.
+// Clicking a chip switches the live location (setPlace); each chip carries its live
+// temperature via one batched /api/briefs round-trip.
+//
+// SSR crawl surface: the INITIAL render (server + first hydration) is a DETERMINISTIC,
+// globally-spread dozen, so its real <a href="/weather/…"> links sit in the server HTML
+// and are crawlable without JS — the homepage body's own contextual internal links, not
+// just the footer's. After mount the set rerolls to a fresh random dozen (human variety);
+// because it swaps 12 equal-height pills for 12 others (not empty→12) there is no card
+// pop-in / layout jump.
 import { useEffect, useMemo, useState } from "react";
 import { Globe2 } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
@@ -35,7 +41,7 @@ function geoFrom(dest: Destination, timezone: string): GeoPlace {
   };
 }
 
-// Fisher–Yates pick of n items. Plain Math.random (client-only, see below) — no
+// Fisher–Yates pick of n items. Plain Math.random (client-only, in the mount effect) — no
 // Date/crypto, so it never runs on the server where randomness would break hydration.
 function pickRandom<T>(arr: readonly T[], n: number): T[] {
   const a = arr.slice();
@@ -46,28 +52,34 @@ function pickRandom<T>(arr: readonly T[], n: number): T[] {
   return a.slice(0, n);
 }
 
+// Deterministic, evenly-spread pick across the (region-clustered) CITIES list — used for
+// the SSR/first-render set so it is identical on server & client (no hydration mismatch)
+// AND geographically diverse (indices span the whole array, not the Europe-heavy head).
+function spread<T>(arr: readonly T[], n: number): T[] {
+  const out: T[] = [];
+  for (let i = 0; i < n && i < arr.length; i++) out.push(arr[Math.floor((i * arr.length) / n)]);
+  return out;
+}
+
 export function WorldMetros() {
   const { place, setPlace, units } = useLocation();
   const { t, code, tag } = useLocale();
 
-  // Reroll on every mount (i.e. every page load) — but only AFTER hydration, so the
-  // server render and the first client render agree (a Math.random pick during SSR
-  // would desync them). Until the effect runs the card renders nothing; a beat later
-  // it pops in with a fresh worldwide dozen.
-  const [picks, setPicks] = useState<Destination[] | null>(null);
+  // Start from the DETERMINISTIC spread so the server render and first client render agree
+  // (a Math.random pick during SSR would desync them) and the links are in the SSR HTML;
+  // then reroll to a random dozen AFTER hydration for per-load variety.
+  const [picks, setPicks] = useState<Destination[]>(() => spread(CITIES, SHOW));
   useEffect(() => {
     setPicks(pickRandom(CITIES, SHOW));
   }, []);
 
-  const pool = picks ?? [];
+  const pool = picks;
   const { data: briefData } = useDestinationBriefs(pool);
   const tempByKey = useMemo(() => {
     const m = new Map<string, number>();
     for (const d of briefData) m.set(coordKey(d.dest.lat, d.dest.lon), d.brief.temperature);
     return m;
   }, [briefData]);
-
-  if (!picks) return null;
 
   return (
     <GlassCard>
