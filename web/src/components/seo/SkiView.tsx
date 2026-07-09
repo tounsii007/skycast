@@ -1,0 +1,257 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Mountain, Snowflake, Thermometer, TrendingUp, Wind } from "lucide-react";
+import { resolveSki, curatedSlug } from "@/lib/seo/curated";
+import { getSnowDirect } from "@/lib/forecast-server";
+import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import { ACCENTS } from "@/lib/colors";
+import { hotStyle } from "@/lib/hot";
+import { SITE_URL } from "@/lib/site";
+import { selfHreflang, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { skiStrings, hasSkiLocale } from "@/lib/seo/ski-i18n";
+import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { countryName, countrySlug } from "@/lib/seo/locations";
+import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
+import { FaqList } from "@/components/seo/FaqList";
+import { DestinationSuggestions } from "@/components/seo/DestinationSuggestions";
+import { InfoTip } from "@/components/ui/InfoTip";
+import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { SkiScene } from "@/components/seo/SkiScene";
+import { AltitudeProfile } from "@/components/seo/AltitudeProfile";
+import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { RingGauge } from "@/components/dashboard/MetricViz";
+
+const round = (n: number) => Math.round(n);
+const clamp = (n: number) => Math.max(0, Math.min(100, n));
+const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 55 ? "#7cc5ff" : s >= 35 ? ACCENTS.mod : "#7c89a6");
+const AV_COLORS = ["#7c89a6", "#4ea24e", "#ffd24c", "#ff9f43", "#ff5d6c", "#c01018"];
+
+export function skiMetadata(slug: string, lang: string): Metadata {
+  const t = skiStrings(lang);
+  const r = resolveSki(slug);
+  if (!r) return { title: "Ski weather — resort not found" };
+  const title = t("metaTitle", { name: r.name });
+  const description = t("metaDesc", { name: r.name, country: r.country });
+  const translated = lang !== "en" && hasSkiLocale(lang);
+  const prefix = translated ? `/${lang}` : "";
+  const canonical = `${SITE_URL}${prefix}/ski/${curatedSlug(r.name)}`;
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: lang, type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
+  const r = resolveSki(slug);
+  if (!r) notFound();
+  const t = skiStrings(lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const dir = isRtlLang(lang) ? "rtl" : "ltr";
+
+  let snow: Awaited<ReturnType<typeof getSnowDirect>> | null = null;
+  try { snow = await getSnowDirect(r.lat, r.lon); } catch { snow = null; }
+
+  if (!snow) {
+    return (
+      <div dir={dir} className="pb-6">
+        <SetPagePlace name={r.name} countryCode={r.countryCode} />
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name: r.name })}</h1>
+        <p className="mt-3 max-w-2xl text-sm text-ink-dim">{t("unavailableBody")}</p>
+      </div>
+    );
+  }
+
+  const cond = conditionLabel(weatherInfo(snow.weatherCode).kind, lang);
+  const fmtDay = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" });
+  const depth = snow.snowDepthCm ?? 0;
+  const night = !snow.isDay;
+
+  const depthScore = clamp((depth / 60) * 100);
+  const freshScore = clamp((snow.freshSnow7dCm / 30) * 100);
+  const coldScore = snow.tempMax <= -2 ? 100 : snow.tempMax <= 2 ? 75 : snow.tempMax <= 5 ? 45 : snow.tempMax <= 10 ? 20 : 5;
+  const score = Math.round(depthScore * 0.45 + freshScore * 0.3 + coldScore * 0.25);
+  const col = scoreColor(score);
+  const offSeason = depth <= 0 && snow.freshSnow7dCm <= 0 && snow.tempMax > 5;
+
+  const fresh3d = snow.days.slice(0, 3).reduce((s, d) => s + d.snowfallCm, 0);
+  let avLevel = fresh3d >= 40 ? 4 : fresh3d >= 20 ? 3 : fresh3d >= 8 ? 2 : 1;
+  if (snow.windGustMax >= 60 && fresh3d >= 5) avLevel = Math.min(5, avLevel + 1);
+  if (snow.tempMax >= 3 && depth > 20) avLevel = Math.min(5, avLevel + 1);
+  if (depth <= 0 && fresh3d < 3) avLevel = 0;
+  const avColor = AV_COLORS[avLevel];
+  const avLabel = t(`av.label.${avLevel}`);
+  const avCause = t(`av.cause.${avLevel}`);
+
+  const snowBars = snow.days.map((d) => ({ label: fmtDay(d.date), value: d.snowfallCm, color: "#7cc5ff" }));
+  const powder =
+    snow.freshSnow7dCm >= 25 ? { text: t("powderAlert", { cm: snow.freshSnow7dCm }), color: ACCENTS.good }
+    : snow.freshSnow7dCm >= 8 ? { text: t("powderSome", { cm: snow.freshSnow7dCm }), color: "#7cc5ff" }
+    : { text: t("powderNone"), color: "#7c89a6" };
+
+  const stats: Array<{ label: string; value: string; icon: React.ReactNode; accent?: string; tip?: string }> = [
+    { label: t("snowDepth"), value: snow.snowDepthCm != null ? `${snow.snowDepthCm} cm` : "—", icon: <Snowflake className="size-3.5" aria-hidden="true" />, accent: ACCENTS.good, tip: t("tipDepth") },
+    { label: t("freshSnow7d"), value: `${snow.freshSnow7dCm} cm`, icon: <Snowflake className="size-3.5" aria-hidden="true" />, accent: "#7cc5ff", tip: t("tipFresh") },
+    { label: t("dayNightTemp"), value: `${round(snow.tempMax)}° / ${round(snow.tempMin)}°`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot, tip: t("tipTemp") },
+    { label: t("snowLine"), value: snow.freezingLevelM != null ? `${snow.freezingLevelM} m` : "—", icon: <Mountain className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal, tip: t("tipSnowLine") },
+    { label: t("wind"), value: `${snow.windSpeed} km/h${snow.windGustMax ? ` · ${t("gustSuffix", { n: snow.windGustMax })}` : ""}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.info, tip: t("tipWind") },
+    { label: t("conditions"), value: cond, icon: <TrendingUp className="size-3.5" aria-hidden="true" />, accent: ACCENTS.mod },
+  ];
+
+  const summary = t("summary", { name: r.name, country: r.country, base: depth, fresh: snow.freshSnow7dCm, cond: cond.toLowerCase(), tempmax: round(snow.tempMax) });
+  const faqs = [
+    { q: t("faqQ1", { name: r.name }), a: summary },
+    { q: t("faqQ2", { name: r.name }), a: t("faqA2", { fresh: snow.freshSnow7dCm, name: r.name }) },
+    { q: t("faqQ3", { name: r.name }), a: snow.freezingLevelM != null ? t("faqA3", { name: r.name, m: snow.freezingLevelM }) : t("faqA3none", { name: r.name }) },
+  ];
+  const altLabels = { summit: t("altSummit"), mid: t("altMid"), base: t("altBase"), snow: t("altSnow"), bare: t("altBare"), snowLine: t("altSnowLine"), allSnow: t("altAllSnow"), noSnow: t("altNoSnow") };
+  const ld = jsonLdScript([
+    trailLd([{ name: t("crumbHome"), url: "" }, { name: countryName(r.countryCode), url: `/country/${countrySlug(r.countryCode)}` }, { name: t("crumb", { name: r.name }), url: `${prefix}/ski/${slug}` }]),
+    geoPlaceLd({ type: "SkiResort", name: r.name, path: `/ski/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
+    webPageLd({ path: `${prefix}/ski/${slug}`, name: t("h1", { name: r.name }), dateModified: new Date().toISOString(), inLanguage: lang }),
+    faqLd(faqs),
+  ]);
+
+  return (
+    <div dir={dir} className="space-y-5 pb-6">
+      <SetPagePlace name={r.name} countryCode={r.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{t("crumb", { name: r.name })}</span>
+      </nav>
+
+      <section className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10" aria-label={t("h1", { name: r.name })}>
+        <div className="relative h-56 sm:h-64">
+          <SkiScene night={night} />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/5" />
+          <div className="absolute inset-0 flex flex-col justify-between p-5">
+            <div className="flex items-start justify-between gap-3">
+              <span className="rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm">{r.country}</span>
+              <span className="relative grid place-items-center drop-shadow">
+                <RingGauge value={score} max={100} color={col} size={64} />
+                <span className="absolute text-xl font-bold tnum" style={{ color: col }}>{score}</span>
+              </span>
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("h1", { name: r.name })}</h1>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/95 drop-shadow tnum">
+                <span className="inline-flex items-center gap-1"><Snowflake className="size-4" aria-hidden="true" />{snow.snowDepthCm != null ? t("heroBase", { cm: snow.snowDepthCm }) : t("heroNoBase")}</span>
+                <span className="inline-flex items-center gap-1"><Snowflake className="size-4" aria-hidden="true" />{t("heroFresh", { cm: snow.freshSnow7dCm })}</span>
+                <span className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(snow.tempMax)}°C</span>
+                <span className="text-white/80">· {cond}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
+
+      {offSeason && (
+        <div className="flex items-start gap-2.5 rounded-2xl px-4 py-3 text-sm" style={{ background: `${ACCENTS.mod}14`, boxShadow: `inset 0 0 0 1px ${ACCENTS.mod}33` }}>
+          <Snowflake className="mt-0.5 size-4 shrink-0" style={{ color: ACCENTS.mod }} aria-hidden="true" />
+          <p className="text-ink-soft">{t("offSeason", { name: r.name })}</p>
+        </div>
+      )}
+
+      <section className="rounded-3xl glass p-5" aria-label={t("snowDepth")}>
+        <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {stats.map((s) => (
+            <div key={s.label} className="inset-surface rounded-2xl px-3 py-3">
+              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide" style={{ color: s.accent }}>{s.icon}<span className="truncate text-ink-dim">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto" />}</dt>
+              <dd className="tnum mt-1 text-lg font-semibold text-ink">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label={t("avTitle")}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("avTitle")} <span className="font-normal text-ink-dim">· {t("avEstimated")}</span><InfoTip label={t("avTip")} /></h2>
+          <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: `${avColor}1f`, color: avColor }}>
+            {avLevel > 0 ? t("avScore", { n: avLevel, label: avLabel }) : avLabel}
+          </span>
+        </div>
+        <div className="mt-4 flex items-end gap-1.5" aria-hidden="true">
+          {[1, 2, 3, 4, 5].map((n) => {
+            const active = n === avLevel;
+            return <div key={n} className="flex-1 rounded-t-md transition" style={{ height: `${14 + n * 9}px`, background: active ? AV_COLORS[n] : `${AV_COLORS[n]}2e`, boxShadow: active ? `0 0 14px ${AV_COLORS[n]}80` : undefined, outline: active ? `1.5px solid ${AV_COLORS[n]}` : undefined }} />;
+          })}
+        </div>
+        <div className="mt-1 flex justify-between text-[9px] uppercase tracking-wide text-ink-dim">
+          <span>{t("av.label.1")}</span><span>{t("av.label.2")}</span><span>{t("av.label.3")}</span><span>{t("av.label.4")}</span><span>{t("av.label.5")}</span>
+        </div>
+        <p className="mt-3 text-sm text-ink-soft">{avCause}</p>
+        <p className="mt-2 text-[11px] text-ink-dim">{t("avDisclaimerPre")}<strong className="text-ink-soft">{t("avNotOfficial")}</strong>{t("avDisclaimerPost")}</p>
+      </section>
+
+      {snow.elevationM != null && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{t("altTitle")}</h2>
+          <p className="mt-1 text-[11px] text-ink-dim">{t("altSub")}</p>
+          <div className="mt-3">
+            <AltitudeProfile baseM={snow.elevationM} snowLineM={snow.freezingLevelM} baseTemp={snow.tempMax} labels={altLabels} />
+          </div>
+          <p className="mt-3 text-[11px] text-ink-dim">{t("altFootnote")}</p>
+        </section>
+      )}
+
+      <section className="rounded-3xl glass p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-ink">{t("freshTitle")}</h2>
+          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: `${powder.color}1f`, color: powder.color }}>
+            <Snowflake className="size-3.5" aria-hidden="true" />{t("freshTotal", { cm: snow.freshSnow7dCm })}
+          </span>
+        </div>
+        <div className="mt-3"><AnimatedBars bars={snowBars} unit=" cm" /></div>
+        <p className="mt-3 text-[11px]" style={{ color: powder.color }}>{powder.text}.</p>
+      </section>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{t("outlookTitle")}</h2>
+        <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
+          {snow.days.map((d, i) => (
+            <div key={i} className="flex flex-col items-center gap-1.5 rounded-2xl bg-white/[0.03] py-3">
+              <span className="text-[11px] font-medium text-ink-dim">{fmtDay(d.date)}</span>
+              <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} className="size-8" />
+              <span className="text-sm font-semibold text-ink tnum" style={hotStyle(d.tempMax)}>{round(d.tempMax)}°</span>
+              <span className="text-[10px] text-ink-dim tnum">{round(d.tempMin)}°</span>
+              <span className="mt-0.5 inline-flex items-center gap-0.5 text-[10px] font-semibold tnum" style={{ color: d.snowfallCm > 0 ? "#7cc5ff" : "#7c89a6" }}>
+                <Snowflake className="size-2.5" aria-hidden="true" />{d.snowfallCm > 0 ? `${round(d.snowfallCm)}cm` : "0"}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{t("scoreTitle", { score })}</h2>
+        <div className="mt-3 space-y-2.5">
+          {[{ label: t("bdBase"), v: Math.round(depthScore) }, { label: t("bdFresh"), v: Math.round(freshScore) }, { label: t("bdCold"), v: Math.round(coldScore) }].map((b) => (
+            <div key={b.label} className="flex items-center gap-3">
+              <span className="w-24 shrink-0 text-xs text-ink-soft">{b.label}</span>
+              <span className="h-2 flex-1 overflow-hidden rounded-full bg-veil-strong">
+                <span className="block h-full rounded-full" style={{ width: `${b.v}%`, background: scoreColor(b.v) }} />
+              </span>
+              <span className="w-8 shrink-0 text-right text-xs font-semibold tnum text-ink">{b.v}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-[11px] text-ink-dim">{t("liftNote")}</p>
+      </section>
+
+      <DestinationSuggestions kind="ski" lat={r.lat} lon={r.lon} excludeName={r.name} heading={t("suggestionsHeading")} prefix={prefix} />
+      <NearbyCityLink lat={r.lat} lon={r.lon} countryCode={r.countryCode} />
+      <FaqList faqs={faqs} />
+      <FreshnessNote lang={lang as PageLang} />
+    </div>
+  );
+}

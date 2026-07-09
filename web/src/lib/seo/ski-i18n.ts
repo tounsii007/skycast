@@ -1,0 +1,146 @@
+// Localized copy for the /ski vertical. Same pattern as best-time/beach: flat {key →
+// template} maps with {placeholder} interpolation. EN + DE inline (hand-authored source);
+// the rest merge in from ski-locales.ts (generated).
+import { EXTRA_LOCALES } from "./ski-locales";
+
+export type SkiLang = string;
+
+const BASE: Record<string, Record<string, string>> = {
+  en: {
+    metaTitle: "{name} Snow Report & Ski Weather — Snow Depth & Fresh Snow",
+    metaDesc: "Live ski weather for {name}, {country}: snow depth, fresh snowfall this week, temperature and conditions on the slopes.",
+    crumbHome: "Home",
+    crumb: "Ski · {name}",
+    h1: "{name} Snow Report",
+    unavailableBody: "Live snow data is temporarily unavailable. Please refresh in a moment.",
+    heroBase: "{cm} cm base",
+    heroNoBase: "no base",
+    heroFresh: "{cm} cm fresh",
+    summary: "Ski weather for {name}, {country}: {base} cm of snow on the ground, {fresh} cm of fresh snow forecast over the next 7 days, with {cond} and a high of {tempmax}°C.",
+    offSeason: "It's currently off-season at {name} — no snow on the slopes and warm temperatures. Snow depth and fresh-snow forecasts return in the winter season; the live temperature and wind below stay accurate year-round.",
+    snowDepth: "Snow depth",
+    freshSnow7d: "Fresh snow (7 days)",
+    dayNightTemp: "Day / night temp",
+    snowLine: "Snow line",
+    wind: "Wind",
+    conditions: "Conditions",
+    gustSuffix: "{n} gust",
+    tipDepth: "Snow currently lying on the ground at the base. Roughly 30 cm+ is needed for good piste cover; deeper means more open runs and off-piste.",
+    tipFresh: "Total new snowfall forecast over the coming week. Big totals mean powder days; the daily breakdown is in the chart below.",
+    tipTemp: "Today's high and low at the base altitude. Sub-zero temperatures keep the snow firm and dry; above freezing turns it slushy.",
+    tipSnowLine: "The freezing-level altitude: it snows above this height and rains below it. A snow line under the resort base means snow all the way down.",
+    tipWind: "Wind at the base and today's peak gust. Strong wind closes high lifts and drifts snow into wind-slabs — a key avalanche factor.",
+    avTitle: "Avalanche danger",
+    avEstimated: "estimated",
+    avTip: "A weather-based estimate on the 5-level European scale (1 Low → 5 Very high). It rises with heavy new snow, strong wind loading and rapid warming. It is NOT an official bulletin — always check your local avalanche service before going off-piste.",
+    avScore: "{n}/5 · {label}",
+    "av.label.0": "Not rated", "av.label.1": "Low", "av.label.2": "Moderate", "av.label.3": "Considerable", "av.label.4": "High", "av.label.5": "Very high",
+    "av.cause.0": "No snowpack to assess — off-season or bare slopes.",
+    "av.cause.1": "Generally stable snowpack; isolated risk on very steep terrain.",
+    "av.cause.2": "Mostly stable; slides possible on steep, wind-loaded slopes.",
+    "av.cause.3": "Fresh snow and wind have built slabs; human-triggered slides likely on steep slopes.",
+    "av.cause.4": "Heavy new-snow and wind loading — dangerous, natural avalanches likely.",
+    "av.cause.5": "Exceptional loading — numerous large natural avalanches expected.",
+    avDisclaimerPre: "Estimated from fresh snow, wind and temperature — ",
+    avNotOfficial: "not an official bulletin",
+    avDisclaimerPost: ". Always check your local avalanche service (e.g. an EAWS member) before heading into the backcountry.",
+    altTitle: "Conditions by altitude",
+    altSub: "Snow settles above the snow line; temperature falls ~6.5 °C per 1000 m of ascent.",
+    altFootnote: "*Summit is an estimate (base + ~1400 m of typical vertical); the base elevation is the forecast grid point.",
+    altSummit: "Summit", altMid: "Mid-mountain", altBase: "Base", altSnow: "snow", altBare: "bare",
+    altSnowLine: "Snow line {m} m", altAllSnow: "Snow line below base — all snow", altNoSnow: "Snow line above summit — bare",
+    freshTitle: "Fresh snow — next 7 days",
+    freshTotal: "{cm} cm total",
+    powderAlert: "Powder alert — {cm} cm of fresh snow forecast this week",
+    powderSome: "{cm} cm of fresh snow forecast over the next 7 days",
+    powderNone: "Little to no fresh snow forecast over the next 7 days",
+    outlookTitle: "7-day slope outlook",
+    scoreTitle: "How the slopes score {score}/100",
+    bdBase: "Snow base", bdFresh: "Fresh snow", bdCold: "Cold enough",
+    liftNote: "Lift status varies by operator and date — check the resort's own report for open lifts and pistes.",
+    suggestionsHeading: "More resorts nearby",
+    faqQ1: "How much snow is there at {name}?",
+    faqQ2: "Is there fresh snow coming to {name}?",
+    faqA2: "{fresh} cm of fresh snow is forecast for {name} over the next 7 days.",
+    faqQ3: "Where is the snow line at {name}?",
+    faqA3: "The freezing level (snow line) at {name} is around {m} m right now — snow tends to settle above that altitude.",
+    faqA3none: "Snow-line data is not available for {name} right now.",
+  },
+  de: {
+    metaTitle: "Schneebericht & Skiwetter {name} — Schneehöhe & Neuschnee",
+    metaDesc: "Live-Skiwetter für {name}, {country}: Schneehöhe, Neuschnee diese Woche, Temperatur und Bedingungen auf den Pisten.",
+    crumbHome: "Startseite",
+    crumb: "Ski · {name}",
+    h1: "Schneebericht {name}",
+    unavailableBody: "Live-Schneedaten sind vorübergehend nicht verfügbar. Bitte in einem Moment neu laden.",
+    heroBase: "{cm} cm Basis",
+    heroNoBase: "keine Basis",
+    heroFresh: "{cm} cm Neuschnee",
+    summary: "Skiwetter für {name}, {country}: {base} cm Schnee am Boden, {fresh} cm Neuschnee in den nächsten 7 Tagen erwartet, bei {cond} und einem Höchstwert von {tempmax}°C.",
+    offSeason: "In {name} ist derzeit Nebensaison — kein Schnee auf den Pisten und warme Temperaturen. Schneehöhe und Neuschnee-Prognosen kehren in der Wintersaison zurück; die Live-Temperatur und der Wind unten bleiben ganzjährig korrekt.",
+    snowDepth: "Schneehöhe",
+    freshSnow7d: "Neuschnee (7 Tage)",
+    dayNightTemp: "Tag / Nacht Temp.",
+    snowLine: "Schneegrenze",
+    wind: "Wind",
+    conditions: "Bedingungen",
+    gustSuffix: "{n} Böen",
+    tipDepth: "Aktuell am Boden liegender Schnee an der Talstation. Für eine gute Pistenauflage sind etwa 30 cm+ nötig; mehr bedeutet mehr offene Abfahrten und Tiefschnee.",
+    tipFresh: "Gesamter Neuschnee, der für die kommende Woche erwartet wird. Große Mengen bedeuten Powder-Tage; die tägliche Aufteilung zeigt das Diagramm unten.",
+    tipTemp: "Heutiger Höchst- und Tiefstwert auf Talhöhe. Temperaturen unter null halten den Schnee fest und trocken; über dem Gefrierpunkt wird er sulzig.",
+    tipSnowLine: "Die Höhe der Frostgrenze: darüber schneit es, darunter regnet es. Eine Schneegrenze unterhalb der Talstation bedeutet Schnee bis ganz unten.",
+    tipWind: "Wind an der Talstation und heutige Spitzenböe. Starker Wind schließt hohe Lifte und verfrachtet Schnee zu Windgangeln — ein wichtiger Lawinenfaktor.",
+    avTitle: "Lawinengefahr",
+    avEstimated: "geschätzt",
+    avTip: "Eine wetterbasierte Schätzung auf der 5-stufigen europäischen Skala (1 Gering → 5 Sehr groß). Sie steigt bei viel Neuschnee, starker Windverfrachtung und rascher Erwärmung. Sie ist KEIN offizieller Lagebericht — prüfe vor Fahrten abseits der Piste immer deinen lokalen Lawinenwarndienst.",
+    avScore: "{n}/5 · {label}",
+    "av.label.0": "Nicht bewertet", "av.label.1": "Gering", "av.label.2": "Mäßig", "av.label.3": "Erheblich", "av.label.4": "Groß", "av.label.5": "Sehr groß",
+    "av.cause.0": "Keine Schneedecke zu bewerten — Nebensaison oder aper.",
+    "av.cause.1": "Überwiegend stabile Schneedecke; vereinzeltes Risiko in sehr steilem Gelände.",
+    "av.cause.2": "Meist stabil; Auslösungen an steilen, windbeeinflussten Hängen möglich.",
+    "av.cause.3": "Neuschnee und Wind haben Schneebretter gebildet; Auslösung durch Wintersportler an steilen Hängen wahrscheinlich.",
+    "av.cause.4": "Starke Neuschnee- und Windbelastung — gefährlich, spontane Lawinen wahrscheinlich.",
+    "av.cause.5": "Außergewöhnliche Belastung — zahlreiche große spontane Lawinen zu erwarten.",
+    avDisclaimerPre: "Geschätzt aus Neuschnee, Wind und Temperatur — ",
+    avNotOfficial: "kein offizieller Lagebericht",
+    avDisclaimerPost: ". Prüfe vor Touren im Gelände immer deinen lokalen Lawinenwarndienst (z. B. ein EAWS-Mitglied).",
+    altTitle: "Bedingungen nach Höhe",
+    altSub: "Schnee bleibt oberhalb der Schneegrenze liegen; die Temperatur sinkt um ~6,5 °C je 1000 m Anstieg.",
+    altFootnote: "*Der Gipfel ist eine Schätzung (Basis + ~1400 m typischer Höhenunterschied); die Basishöhe ist der Prognose-Gitterpunkt.",
+    altSummit: "Gipfel", altMid: "Mittelstation", altBase: "Talstation", altSnow: "Schnee", altBare: "aper",
+    altSnowLine: "Schneegrenze {m} m", altAllSnow: "Schneegrenze unter der Basis — komplett Schnee", altNoSnow: "Schneegrenze über dem Gipfel — aper",
+    freshTitle: "Neuschnee — nächste 7 Tage",
+    freshTotal: "{cm} cm gesamt",
+    powderAlert: "Powder-Alarm — {cm} cm Neuschnee diese Woche erwartet",
+    powderSome: "{cm} cm Neuschnee in den nächsten 7 Tagen erwartet",
+    powderNone: "Wenig bis kein Neuschnee in den nächsten 7 Tagen erwartet",
+    outlookTitle: "7-Tage-Pisten-Ausblick",
+    scoreTitle: "Wie die Pisten {score}/100 erreichen",
+    bdBase: "Schneebasis", bdFresh: "Neuschnee", bdCold: "Kalt genug",
+    liftNote: "Der Liftstatus variiert je nach Betreiber und Datum — prüfe den eigenen Bericht des Skigebiets für offene Lifte und Pisten.",
+    suggestionsHeading: "Weitere Skigebiete in der Nähe",
+    faqQ1: "Wie viel Schnee liegt in {name}?",
+    faqQ2: "Kommt Neuschnee nach {name}?",
+    faqA2: "Für {name} werden in den nächsten 7 Tagen {fresh} cm Neuschnee erwartet.",
+    faqQ3: "Wo liegt die Schneegrenze in {name}?",
+    faqA3: "Die Frostgrenze (Schneegrenze) in {name} liegt derzeit bei etwa {m} m — Schnee bleibt tendenziell oberhalb dieser Höhe liegen.",
+    faqA3none: "Für {name} liegen derzeit keine Schneegrenzen-Daten vor.",
+  },
+};
+
+const T: Record<string, Record<string, string>> = { ...BASE, ...EXTRA_LOCALES };
+
+export function hasSkiLocale(lang: string): boolean {
+  return Object.prototype.hasOwnProperty.call(T, lang);
+}
+
+const sub = (t: string, v: Record<string, string | number>) => (t ?? "").replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+
+export function skiStrings(lang: string) {
+  const M = T[hasSkiLocale(lang) ? lang : "en"];
+  const EN = T.en;
+  return (key: string, vars?: Record<string, string | number>): string => {
+    const tpl = M[key] ?? EN[key] ?? key;
+    return vars ? sub(tpl, vars) : tpl;
+  };
+}

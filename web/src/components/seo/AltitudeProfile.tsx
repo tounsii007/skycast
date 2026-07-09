@@ -7,7 +7,10 @@ import { ACCENTS } from "@/lib/colors";
  * lapse ≈ 6.5 °C/km). The summit is an estimate (base + ~1400 m of vertical) since the
  * curated dataset has no per-resort top elevation. Pure server-rendered SVG + CSS shimmer.
  */
-export function AltitudeProfile({ baseM, snowLineM, baseTemp }: { baseM: number; snowLineM: number | null; baseTemp: number }) {
+export interface AltitudeLabels { summit: string; mid: string; base: string; snow: string; bare: string; snowLine: string; allSnow: string; noSnow: string }
+const EN_ALT: AltitudeLabels = { summit: "Summit", mid: "Mid-mountain", base: "Base", snow: "snow", bare: "bare", snowLine: "Snow line {m} m", allSnow: "Snow line below base — all snow", noSnow: "Snow line above summit — bare" };
+
+export function AltitudeProfile({ baseM, snowLineM, baseTemp, labels = EN_ALT }: { baseM: number; snowLineM: number | null; baseTemp: number; labels?: AltitudeLabels }) {
   const summitM = baseM + 1400;
   const span = summitM - baseM;
   const LAPSE = 6.5; // °C per 1000 m
@@ -27,9 +30,9 @@ export function AltitudeProfile({ baseM, snowLineM, baseTemp }: { baseM: number;
 
   const mid = baseM + Math.round(span / 2);
   const bands = [
-    { name: "Summit", alt: summitM, est: true },
-    { name: "Mid-mountain", alt: mid, est: false },
-    { name: "Base", alt: baseM, est: false },
+    { name: labels.summit, alt: summitM, est: true },
+    { name: labels.mid, alt: mid, est: false },
+    { name: labels.base, alt: baseM, est: false },
   ];
 
   return (
@@ -54,11 +57,11 @@ export function AltitudeProfile({ baseM, snowLineM, baseTemp }: { baseM: number;
           <g className="apsl">
             <line x1="8" y1={snowLineY} x2="332" y2={snowLineY} stroke={ACCENTS.info} strokeWidth="1.5" strokeDasharray="5 4" />
             <rect x="238" y={snowLineY - 18} width="96" height="15" rx="4" fill="#0b1220" opacity="0.7" />
-            <text x="286" y={snowLineY - 7} textAnchor="middle" fontSize="10" fill={ACCENTS.info}>Snow line {Math.round(snowLineM)} m</text>
+            <text x="286" y={snowLineY - 7} textAnchor="middle" fontSize="10" fill={ACCENTS.info}>{labels.snowLine.replace("{m}", String(Math.round(snowLineM)))}</text>
           </g>
         )}
-        {allSnow && <text x="170" y="176" textAnchor="middle" fontSize="10" fill={ACCENTS.info}>Snow line below base — all snow</text>}
-        {noSnow && <text x="170" y="30" textAnchor="middle" fontSize="10" fill={ACCENTS.mod}>Snow line above summit — bare</text>}
+        {allSnow && <text x="170" y="176" textAnchor="middle" fontSize="10" fill={ACCENTS.info}>{labels.allSnow}</text>}
+        {noSnow && <text x="170" y="30" textAnchor="middle" fontSize="10" fill={ACCENTS.mod}>{labels.noSnow}</text>}
       </svg>
 
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-1 sm:gap-1.5">
@@ -71,7 +74,7 @@ export function AltitudeProfile({ baseM, snowLineM, baseTemp }: { baseM: number;
               <div className="tnum text-sm font-semibold text-ink">{b.alt} m</div>
               <div className="mt-0.5 flex items-center gap-1.5 text-[11px] tnum">
                 <span style={{ color: t <= 0 ? ACCENTS.cold : ACCENTS.hot }}>{Math.round(t)}°C</span>
-                <span className="rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: snowy ? `${ACCENTS.info}22` : `${ACCENTS.mod}22`, color: snowy ? ACCENTS.info : ACCENTS.mod }}>{snowy ? "snow" : "bare"}</span>
+                <span className="rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: snowy ? `${ACCENTS.info}22` : `${ACCENTS.mod}22`, color: snowy ? ACCENTS.info : ACCENTS.mod }}>{snowy ? labels.snow : labels.bare}</span>
               </div>
             </div>
           );
