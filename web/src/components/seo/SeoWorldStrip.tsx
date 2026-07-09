@@ -1,0 +1,120 @@
+"use client";
+
+// "Worldwide" discovery strip for the SEO city pages (base + every forecast variant:
+// hourly / weekend / tomorrow / 14-days) — mirrors the dashboard's WorldMetros, but its
+// chips are REAL navigation <Link>s to each city's weather page (not the dashboard's
+// setPlace SPA switch), so the section is a crawlable internal-link block on every city,
+// place and district page. Famous global metropolises + holiday destinations come from the
+// curated CITIES pool (travel-data).
+//
+// LOCALE: the SEO pages are server-rendered in the ROUTE language (the `lang` prop), but
+// the client LocaleProvider initializes to "en" and only syncs to the URL after mount —
+// so this component MUST NOT read useLocale() for its text (that would render English in
+// the SSR HTML of a /de page and flip after hydration). Instead the page passes the
+// already-localized heading + tooltip template as props and we localize city names with
+// the `lang` prop directly. Only the °C/°F unit + digit tag (cosmetic, post-hydration)
+// come from client context.
+//
+// SSR crawl surface: the initial render is a DETERMINISTIC, globally-spread dozen, so its
+// links sit in the server HTML; after mount it rerolls to a random dozen (fresh set on
+// every page refresh) and fills in live temperatures for the chip badge + tooltip.
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { Globe2, MapPin } from "lucide-react";
+import { useLocation } from "@/lib/location-context";
+import { useDestinationBriefs } from "@/lib/hooks";
+import { localeTag } from "@/lib/i18n";
+import { localizedCity } from "@/lib/place-i18n";
+import { fmtTemp } from "@/lib/units";
+import { cityWeatherPath } from "@/lib/slug";
+import { CITIES, type Destination } from "@/lib/travel-data";
+import type { PageLang } from "@/lib/seo/i18n-seo";
+import { Tip } from "@/components/ui/chart-tooltip";
+
+const SHOW = 12;
+const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
+
+// Fisher–Yates pick — plain Math.random, client-only (in the mount effect) so it never
+// runs on the server where randomness would break hydration.
+function pickRandom<T>(arr: readonly T[], n: number): T[] {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a.slice(0, n);
+}
+
+// Deterministic, evenly-spread pick across the region-clustered CITIES list — the SSR /
+// first-render set (identical server & client → no hydration mismatch) AND geographically
+// diverse (indices span the whole array, not the Europe-heavy head).
+function spread<T>(arr: readonly T[], n: number): T[] {
+  const out: T[] = [];
+  for (let i = 0; i < n && i < arr.length; i++) out.push(arr[Math.floor((i * arr.length) / n)]);
+  return out;
+}
+
+export function SeoWorldStrip({
+  lang,
+  heading,
+  tipTemplate,
+  weatherPrefix,
+}: {
+  lang: PageLang;
+  /** Already-localized section heading (e.g. "Weltweit"). */
+  heading: string;
+  /** Already-localized "temp in {city} is {temp}" template. */
+  tipTemplate: string;
+  /** "" on the EN route, "/de" etc. on a localized route — prefixes the link hrefs. */
+  weatherPrefix: string;
+}) {
+  const { units } = useLocation();
+  const tag = localeTag(lang);
+
+  const [picks, setPicks] = useState<Destination[]>(() => spread(CITIES, SHOW));
+  useEffect(() => {
+    setPicks(pickRandom(CITIES, SHOW));
+  }, []);
+
+  const { data: briefData } = useDestinationBriefs(picks);
+  const tempByKey = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const d of briefData) m.set(coordKey(d.dest.lat, d.dest.lon), d.brief.temperature);
+    return m;
+  }, [briefData]);
+
+  return (
+    <section className="rounded-3xl glass p-5" aria-label={heading}>
+      <div className="flex items-center gap-2">
+        <Globe2 className="size-3.5 text-ink-dim" aria-hidden="true" />
+        <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {picks.map((d) => {
+          const temp = tempByKey.get(coordKey(d.lat, d.lon));
+          const cityName = localizedCity(d.name, lang);
+          const tip =
+            temp != null
+              ? tipTemplate.replace("{city}", cityName).replace("{temp}", fmtTemp(temp, units, true, tag))
+              : cityName;
+          const href = `${weatherPrefix}${cityWeatherPath(d.name, d.countryCode)}`;
+          return (
+            <Tip key={`${d.name}-${d.lat}-${d.lon}`} wide label={tip}>
+              <Link
+                href={href}
+                aria-label={tip}
+                className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink"
+              >
+                <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
+                {cityName}
+                {temp != null && (
+                  <span className="tnum font-semibold text-ink">{fmtTemp(temp, units, true, tag)}</span>
+                )}
+              </Link>
+            </Tip>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

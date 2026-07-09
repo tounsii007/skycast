@@ -10,6 +10,8 @@ import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { weatherInfo, conditionLabel, popForCode } from "@/lib/weather-codes";
 import { compass, aqiBand, fmtZoned, fmtNum, localizeDigits } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
+import { EXTRA } from "@/lib/i18n-extra";
+import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
 import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { FaqList } from "@/components/seo/FaqList";
@@ -358,6 +360,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const factsLabels = variant ? null : factsMeta(lang);
   const provenance = variant ? null : provenanceText(lang, cityLoc);
 
+  // Localized strings for the client "Worldwide" strip, resolved SERVER-SIDE from the app
+  // dicts (same fallback order as the client `t`), so the strip never has to read the
+  // client locale (which lags the route language until hydration). Both keys are natively
+  // reviewed across all languages (travel.worldwide = section heading; tip.currentTemp =
+  // the place-chip tooltip template shared with the dashboard lists).
+  const appStr = (k: string): string => STRINGS[lang]?.[k] ?? EXTRA[lang]?.[k] ?? STRINGS.en[k] ?? EXTRA.en[k] ?? k;
+  const worldHeading = appStr("travel.worldwide");
+  const worldTipTemplate = appStr("tip.currentTemp");
+
   return (
     // Content direction follows the CONTENT language (not the app shell) so an EN city
     // page renders LTR even under an ar/fa app UI, and the /<lang>/ page renders RTL.
@@ -597,6 +608,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           })}
         </div>
       </section>
+
+      {/* "Worldwide" — a rotating dozen of global metropolises + holiday destinations,
+          crawlable <Link>s (deterministic set in SSR, reshuffled on every refresh), with the
+          same live-temperature tooltip as the dashboard's discovery lists. Shown on the base
+          city page AND every forecast variant (hourly / weekend / …). */}
+      <SeoWorldStrip lang={lang} heading={worldHeading} tipTemplate={worldTipTemplate} weatherPrefix={weatherPrefix} />
+
       {/* Native in-article unit before the FAQ — one of two mobile ads on this
           long, content-heavy page, placed deep in the content. */}
       <AdInArticle />
