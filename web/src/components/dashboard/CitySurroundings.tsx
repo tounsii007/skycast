@@ -29,6 +29,7 @@ import { sliceNearby, fetchNearbyCandidates, type NearbyCandidate } from "@/lib/
 import type { Destination } from "@/lib/travel-data";
 import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { Tip } from "@/components/ui/chart-tooltip";
 
 // How many closest places the surroundings list shows — and, in NearbyCities, how
 // many nearest places to SKIP so the two lists don't overlap.
@@ -122,24 +123,31 @@ export function CitySurroundings() {
       <div className="mt-3 flex flex-wrap gap-2">
         {pool.map((d) => {
           const temp = tempByKey.get(coordKey(d.lat, d.lon));
+          const cityName = localizedCity(d.name, code);
+          const tip =
+            temp != null
+              ? t("tip.currentTemp").replace("{city}", cityName).replace("{temp}", fmtTemp(temp, units, true, tag))
+              : cityName;
           return (
-            <button
-              key={`${d.name}-${d.lat}-${d.lon}`}
-              type="button"
-              onClick={() => {
-                setPlace(geoFrom(d, place.timezone));
-                if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className="inset-surface inline-flex items-center gap-1.5 rounded-full py-1.5 pe-2.5 ps-3 text-xs text-ink-soft transition hover:scale-[1.04] hover:text-ink active:scale-95"
-            >
-              <MapPin className="size-3 opacity-60" />
-              {localizedCity(d.name, code)}
-              {temp != null && (
-                <span className="ms-0.5 rounded-full bg-veil-strong px-1.5 py-0.5 font-medium tabular-nums text-ink">
-                  {fmtTemp(temp, units, true, tag)}
-                </span>
-              )}
-            </button>
+            <Tip key={`${d.name}-${d.lat}-${d.lon}`} wide label={tip}>
+              <button
+                type="button"
+                aria-label={tip}
+                onClick={() => {
+                  setPlace(geoFrom(d, place.timezone));
+                  if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="inset-surface inline-flex items-center gap-1.5 rounded-full py-1.5 pe-2.5 ps-3 text-xs text-ink-soft transition hover:scale-[1.04] hover:text-ink active:scale-95"
+              >
+                <MapPin className="size-3 opacity-60" />
+                {cityName}
+                {temp != null && (
+                  <span className="ms-0.5 rounded-full bg-veil-strong px-1.5 py-0.5 font-medium tabular-nums text-ink">
+                    {fmtTemp(temp, units, true, tag)}
+                  </span>
+                )}
+              </button>
+            </Tip>
           );
         })}
       </div>

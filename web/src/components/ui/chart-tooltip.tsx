@@ -86,14 +86,22 @@ export const TOOLTIP_BOX = `pointer-events-none absolute z-20 ${TOOLTIP_SURFACE}
  * viewport itself lacks room. Positioned with the GPU transform (no layout) and
  * pointer-events-none so it never eats hover.
  */
+// A wrapping variant of the tooltip surface for longer, sentence-length labels
+// (e.g. the place-chip "current temperature in {city} is {temp}" tip) — same
+// material, but it wraps to a comfortable max width instead of one nowrap line.
+const TOOLTIP_SURFACE_WIDE =
+  "max-w-[min(20rem,82vw)] whitespace-normal rounded-xl border border-border-strong bg-menu px-3 py-2 text-start shadow-xl shadow-black/40 backdrop-blur-md";
+
 export function ChartTip({
   anchor,
   content,
   reduced,
+  wide = false,
 }: {
   anchor: { x: number; top: number; bottom: number } | null;
   content: TipContent;
   reduced: boolean;
+  wide?: boolean;
 }) {
   // Measure the rendered chip so a WIDE label near the viewport edge (e.g. the header's
   // "Switch to light mode" tooltip) is clamped by its full width, not just its centre —
@@ -117,7 +125,7 @@ export function ChartTip({
   return createPortal(
     <motion.div
       ref={boxRef}
-      className={cn("pointer-events-none fixed z-[80]", TOOLTIP_SURFACE)}
+      className={cn("pointer-events-none fixed z-[80]", wide ? TOOLTIP_SURFACE_WIDE : TOOLTIP_SURFACE)}
       style={{ left, top, transform: below ? "translate(-50%, 0)" : "translate(-50%, -100%)" }}
       initial={reduced ? false : { opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -137,7 +145,7 @@ export function ChartTip({
  * app and never the bare OS tooltip. The child keeps its own aria-label; this
  * chip is purely visual. Pass the SAME text you'd have put in `title`.
  */
-export function Tip({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+export function Tip({ label, children, className, wide = false }: { label: string; children: ReactNode; className?: string; wide?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [anchor, setAnchor] = useState<{ x: number; top: number; bottom: number } | null>(null);
   const open = () => {
@@ -155,7 +163,7 @@ export function Tip({ label, children, className }: { label: string; children: R
       onBlurCapture={close}
     >
       {children}
-      <ChartTip anchor={anchor} content={{ value: label }} reduced={false} />
+      <ChartTip anchor={anchor} content={{ value: label }} reduced={false} wide={wide} />
     </span>
   );
 }
