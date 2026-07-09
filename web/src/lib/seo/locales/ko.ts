@@ -67,7 +67,7 @@ export const psStrings: Record<string, string> = {
  "pollen.h1": "{city}, {country} 꽃가루 예보",
  "pollen.breadcrumb": "꽃가루",
  "pollen.heading": "꽃가루 농도",
- "pollen.noData": "꽃가루 정보는 유럽 전역에서 가장 충실하며, 일부 지역은 데이터가 없습니다.",
+ "pollen.noData": "꽃가루 정보는 유럽에서 가장 충실하며, 일부 지역은 데이터가 없습니다.",
  "pollen.type.grass": "목초",
  "pollen.type.birch": "자작나무",
  "pollen.type.mugwort": "쑥",
