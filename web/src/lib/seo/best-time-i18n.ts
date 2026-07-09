@@ -4,9 +4,11 @@
 // interpolation, wrapped in a typed accessor. Languages are added incrementally; any
 // language without a table falls back to EN (hasBestTimeLocale gates hreflang/routes).
 
+import { EXTRA_LOCALES } from "./best-time-locales";
+
 export type BestTimeLang = string;
 
-const T: Record<string, Record<string, string>> = {
+const BASE: Record<string, Record<string, string>> = {
   en: {
     metaTitle: "Best Time to Visit {name} — Month-by-Month Weather",
     metaDesc: "When is the best time to visit {name}? A month-by-month guide to temperature and rainfall, with the ideal months to travel based on 10 years of climate data.",
@@ -110,6 +112,10 @@ const T: Record<string, Record<string, string>> = {
     faqA3none: "Der Niederschlag in {name} verteilt sich recht gleichmäßig über das Jahr.",
   },
 };
+
+// EN + DE are the hand-authored source; the remaining SEO languages are merged in from the
+// generated locales module (empty until translations land).
+const T: Record<string, Record<string, string>> = { ...BASE, ...EXTRA_LOCALES };
 
 export function hasBestTimeLocale(lang: string): boolean {
   return Object.prototype.hasOwnProperty.call(T, lang);
