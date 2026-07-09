@@ -65,7 +65,7 @@ export const ui: Record<string, string> = {
  "cmp.faqQ2": "Nhiệt độ ở {a} so với {b} là bao nhiêu?",
  "cmp.faqA2": "{a}: {ta}. {b}: {tb}.",
  "sec.nearbyCities": "Thành phố lân cận",
- "sec.surroundings": "Khu vực lân cận",
+ "sec.surroundings": "Khu vực xung quanh",
  "tip.currentTemp": "Nhiệt độ hiện tại ở {city} là {temp}.",
  "nf.body": "Dự báo này đã trôi ra khỏi bản đồ rồi — trang bạn tìm không tồn tại, nhưng thời tiết ở mọi nơi khác chỉ cách một cú nhấp chuột.",
  "nf.search": "Tìm một thành phố",
