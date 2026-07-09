@@ -80,10 +80,20 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
 
   // "Pollen by city" crawlable link lists: this country's major cities + a worldwide set,
   // each with its peak pollen load. One batched call (getAirBriefs); dead upstream → plain links.
-  const evenSpread = <T,>(arr: readonly T[], n: number): T[] =>
-    Array.from({ length: Math.min(n, arr.length) }, (_, i) => arr[Math.floor((i * arr.length) / n)]);
   const countrySrc = topCitiesOf(city.countryCode, 16).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
-  const worldSrc = evenSpread(CITIES.filter((c) => c.countryCode !== city.countryCode), 12);
+  // Pollen coverage (Open-Meteo CAMS) is Europe-only, so the "worldwide" list draws from the
+  // curated European cities/holiday destinations — every entry then carries a real pollen
+  // badge instead of a bare link. One city PER COUNTRY so the dozen spans diverse capitals /
+  // resorts (Lisbon, Athens, Vienna, …) rather than clustering on one big-city country.
+  const EUROPE_CC = new Set(["PT","ES","IT","GR","FR","GB","IE","NL","BE","DE","AT","CH","CZ","PL","SE","DK","NO","FI","HU","RO","BG","HR","SI","SK","RS","UA","IS","LT","LV","EE","TR"]);
+  const worldSrc: typeof CITIES = [];
+  const seenCc = new Set<string>([city.countryCode]);
+  for (const c of CITIES) {
+    if (!EUROPE_CC.has(c.countryCode) || seenCc.has(c.countryCode)) continue;
+    seenCc.add(c.countryCode);
+    worldSrc.push(c);
+    if (worldSrc.length >= 12) break;
+  }
   let listBriefs: (AirBrief | null)[] = [];
   try {
     listBriefs = await getAirBriefs([...countrySrc, ...worldSrc].map((c) => ({ lat: c.lat, lon: c.lon })));
