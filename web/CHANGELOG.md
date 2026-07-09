@@ -9,8 +9,13 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.9 — 2026-07-09
+
+- Added: **web/seo:** „Weltweit"-Liste rotiert bei jedem Refresh + touristische Inseln/Ziele (7115bc5)
+
 ## v1.5.8 — 2026-07-09
 
+- Docs: **web:** Changelog neu generiert (95bfae6)
 - Added: **web/seo:** Pollen-Weltliste = 12 diverse EU-Urlaubsziele (je 1 Land) — hochwertiger (fccb64a)
 
 ## v1.5.7 — 2026-07-09
