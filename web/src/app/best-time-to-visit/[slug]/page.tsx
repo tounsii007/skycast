@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUp, CalendarCheck, Droplets, Flame, Snowflake, Sparkles, Sun, Thermometer, TrendingUp, Umbrella } from "lucide-react";
-import { resolvePlaceLoose } from "@/lib/seo/locations";
+import { resolvePlaceLoose, type ResolvedPlace } from "@/lib/seo/locations";
+import { resolveVacation, vacationAlias, curatedSlug } from "@/lib/seo/curated";
 import { getClimateBriefDirect } from "@/lib/climate-server";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { seasonOf, type Season } from "@/lib/climate";
@@ -40,6 +41,23 @@ function listMonths(names: string[]): string {
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
+/** Resolve a best-time slug: a city/country from the world dataset first, else a famous
+ *  holiday island/region (bali, mallorca, maldives, …) from the curated destination list —
+ *  so the high-intent vacation queries all get a rich month-by-month guide. */
+function resolveBestTime(slug: string): ResolvedPlace | null {
+  const asDest = (v: { name: string; countryCode: string; lat: number; lon: number }): ResolvedPlace =>
+    ({ lat: v.lat, lon: v.lon, name: v.name, countryCode: v.countryCode, isCountry: false, slug: curatedSlug(v.name), pop: Number.MAX_SAFE_INTEGER });
+  // A hand-picked famous destination wins over an obscure same-named town (bali → Bali,
+  // Indonesia, not Bāli in Rajasthan); then the world dataset; then curated beaches/ski.
+  const alias = vacationAlias(slug);
+  if (alias) return asDest(alias);
+  const p = resolvePlaceLoose(slug);
+  if (p) return p;
+  const v = resolveVacation(slug);
+  if (v) return asDest(v);
+  return null;
+}
+
 type Band = "ideal" | "good" | "fair" | "avoid";
 const BAND_COLOR: Record<Band, string> = { ideal: ACCENTS.good, good: ACCENTS.teal, fair: ACCENTS.mod, avoid: "#7c89a6" };
 const BAND_LABEL: Record<Band, string> = { ideal: "Ideal", good: "Good", fair: "Fair", avoid: "Off-season" };
@@ -68,7 +86,7 @@ function evalMonth(m: number, temp: number | null, rain: number | null, maxRain:
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = resolvePlaceLoose(slug);
+  const p = resolveBestTime(slug);
   if (!p) return { title: "Best time to visit — not found" };
   const title = `Best Time to Visit ${p.name} — Month-by-Month Weather`;
   const description = `When is the best time to visit ${p.name}? A month-by-month guide to temperature and rainfall, with the ideal months to travel based on 10 years of climate data.`;
@@ -87,7 +105,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BestTimeToVisitPage({ params }: Props) {
   const { slug } = await params;
-  const p = resolvePlaceLoose(slug);
+  const p = resolveBestTime(slug);
   if (!p) notFound();
 
   const year = new Date().getUTCFullYear();

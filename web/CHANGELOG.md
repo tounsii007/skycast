@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.17 — 2026-07-09
+
+- Added: **web/seo:** Ski-Seite modernisiert — Alpen-Szene + mehr Daten (072a83b)
+
 ## v1.5.16 — 2026-07-09
 
 - Added: **web/seo:** Strandwetter-Seite mit animierter Strand-Szene + tiefe Daten (2547fb6)

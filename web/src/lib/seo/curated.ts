@@ -29,6 +29,42 @@ export function resolveSki(slug: string): Destination | null {
   skiIdx ??= index(SKI);
   return skiIdx.get(slug) ?? null;
 }
+
+// Famous holiday ISLANDS/REGIONS that people search by name but that aren't a single
+// city (so the world-places dataset can't resolve them) and aren't an exact curated-beach
+// name either. Mapped to a representative centroid so /best-time-to-visit/<name> works for
+// the destinations travellers actually type (bali, mallorca, sardinia, …). The curated
+// BEACHES/SKI lists already cover the rest (maldives, tenerife, santorini, phuket, …).
+const VACATION_ALIASES: Record<string, Destination> = {
+  bali: { name: "Bali", country: "Indonesia", countryCode: "ID", lat: -8.409, lon: 115.189, blurb: "Island of the gods" },
+  lombok: { name: "Lombok", country: "Indonesia", countryCode: "ID", lat: -8.65, lon: 116.324, blurb: "Gili islands" },
+  mallorca: { name: "Mallorca", country: "Spain", countryCode: "ES", lat: 39.617, lon: 2.987, blurb: "Balearic island" },
+  menorca: { name: "Menorca", country: "Spain", countryCode: "ES", lat: 39.95, lon: 4.11, blurb: "Balearic calm" },
+  lanzarote: { name: "Lanzarote", country: "Spain", countryCode: "ES", lat: 29.03, lon: -13.63, blurb: "Volcanic Canary" },
+  fuerteventura: { name: "Fuerteventura", country: "Spain", countryCode: "ES", lat: 28.36, lon: -14.05, blurb: "Canary dunes" },
+  sardinia: { name: "Sardinia", country: "Italy", countryCode: "IT", lat: 40.12, lon: 9.01, blurb: "Emerald coast" },
+  sicily: { name: "Sicily", country: "Italy", countryCode: "IT", lat: 37.6, lon: 14.02, blurb: "Mediterranean isle" },
+  corsica: { name: "Corsica", country: "France", countryCode: "FR", lat: 42.15, lon: 9.09, blurb: "Île de Beauté" },
+  madeira: { name: "Madeira", country: "Portugal", countryCode: "PT", lat: 32.76, lon: -16.96, blurb: "Atlantic garden" },
+  azores: { name: "Azores", country: "Portugal", countryCode: "PT", lat: 37.74, lon: -25.67, blurb: "Volcanic Atlantic" },
+  goa: { name: "Goa", country: "India", countryCode: "IN", lat: 15.3, lon: 74.08, blurb: "Arabian Sea coast" },
+  cyprus: { name: "Cyprus", country: "Cyprus", countryCode: "CY", lat: 34.99, lon: 33.2, blurb: "Sun island" },
+  malta: { name: "Malta", country: "Malta", countryCode: "MT", lat: 35.9, lon: 14.5, blurb: "Mediterranean crossroads" },
+};
+
+/** Explicit famous-island/region alias ONLY — used as a HIGH-priority match (before the
+ *  world-places dataset) so "bali" is Bali, Indonesia, not a same-named town in Rajasthan. */
+export function vacationAlias(slug: string): Destination | null {
+  return VACATION_ALIASES[slug] ?? null;
+}
+/** Broad holiday-destination fallback for /best-time-to-visit: the island/region aliases,
+ *  then the curated beach and ski lists. Used AFTER the world-places resolver. */
+export function resolveVacation(slug: string): Destination | null {
+  return VACATION_ALIASES[slug] ?? resolveBeach(slug) ?? resolveSki(slug) ?? null;
+}
+export function vacationSlugs(): string[] {
+  return Object.keys(VACATION_ALIASES);
+}
 export function resolveBeach(slug: string): Destination | null {
   beachIdx ??= index(BEACHES);
   return beachIdx.get(slug) ?? null;

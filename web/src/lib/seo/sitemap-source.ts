@@ -13,7 +13,7 @@ import {
   citySlug,
 } from "@/lib/seo/locations";
 import { allAirportPaths } from "@/lib/seo/airports";
-import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
+import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
 import { EVENT_SLUGS } from "@/lib/seo/events";
 import { FORECAST_VARIANTS } from "@/lib/seo/forecast-variant";
@@ -130,6 +130,9 @@ function buildCategories(): SitemapCategory[] {
   }
   for (const s of skiSlugs()) travel.push(`/ski/${s}`);
   for (const s of beachSlugs()) travel.push(`/beach/${s}`);
+  // Famous holiday islands/regions (bali, mallorca, sardinia, …) — best-time guides that
+  // aren't a top-2000 city slug, so list them explicitly for discovery.
+  for (const s of vacationSlugs()) travel.push(`/best-time-to-visit/${s}`);
 
   // Compare (internal, bounded showcase slice — the full ~5M set stays crawlable/indexable
   // via internal links but would balloon the sitemap).
