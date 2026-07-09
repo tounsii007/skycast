@@ -8,6 +8,7 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirQualityExtended, getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
+import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { AIR_WORLD_POOL, spreadPool } from "@/lib/air-city-pool";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -72,6 +73,11 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const PEAK_SEL: Record<Pollutant, (h: AirHour) => number | null> = {
     pm25: (h) => h.pm25, pm10: (h) => h.pm10, ozone: (h) => h.ozone, no2: (h) => h.no2, so2: (h) => h.so2, co: (h) => h.co, dust: () => null,
   };
+  // Bars for the hover-tooltip 24 h AQI strip (labels built server-side, in the route language).
+  const trendBars: HourBar[] = trend.map((h) => {
+    const v = h.usAqi ?? 0;
+    return { t: h.t, pct: Math.max(6, Math.round((v / trendMax) * 100)), color: aqiBand(v, lang).color, label: `${h.t.slice(11, 16)} · ${ps(lang, "aqi.usAqi")} ${fmtNum(round(v), bcp)}` };
+  });
   const advice = ps(lang, `aqi.advice.${bandIndex(air.aqi)}`);
   const summary = `${band.label} — ${ps(lang, "aqi.usAqi")} ${fmtNum(round(air.aqi), bcp)}. ${advice}`;
 
@@ -160,40 +166,28 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
             </div>
           )}
         </div>
-        {/* AQI position on the 0–300+ health scale. */}
-        <div className="mt-4" dir="ltr">
-          <div className="relative h-2 overflow-hidden rounded-full" style={{ background: `linear-gradient(to right, ${ACCENTS.good}, ${ACCENTS.mod}, ${ACCENTS.warn}, ${ACCENTS.bad}, ${ACCENTS.extreme})` }}>
-            <span className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow" style={{ left: `${Math.min(100, (air.aqi / 300) * 100)}%`, background: band.color }} aria-hidden="true" />
+        {/* AQI position on the 0–300+ health scale — a labelled value marker (the AQI number
+            in a band-coloured pill with a downward pointer) sits ON the gradient at the value's
+            position, so "you are here" reads clearly and professionally (no clipped dot). */}
+        <div className="mt-6 pt-5" dir="ltr">
+          <div className="relative">
+            <div
+              className="absolute bottom-full z-10 mb-1 flex -translate-x-1/2 flex-col items-center"
+              style={{ left: `${Math.max(3, Math.min(97, (air.aqi / 300) * 100))}%` }}
+            >
+              <span className="tnum rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white shadow-md" style={{ background: band.color }}>
+                {fmtNum(round(air.aqi), bcp)}
+              </span>
+              <span className="size-0 border-x-[5px] border-t-[5px] border-x-transparent" style={{ borderTopColor: band.color }} aria-hidden="true" />
+            </div>
+            <div className="h-2.5 rounded-full" style={{ background: `linear-gradient(to right, ${ACCENTS.good}, ${ACCENTS.mod}, ${ACCENTS.warn}, ${ACCENTS.bad}, ${ACCENTS.extreme})` }} />
           </div>
           <div className="mt-1 flex justify-between text-[9px] text-ink-dim tnum"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span></div>
         </div>
 
-        {/* 24-hour US-AQI trend — an hourly bar strip coloured by band, so the reader sees
-            whether the air is improving or worsening through the day (not just "now"). */}
-        {trend.length > 1 && (
-          <div className="mt-5">
-            <div className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{aqiUi(lang, "next24h")}</div>
-            <div className="flex h-16 items-end gap-[3px]" dir="ltr">
-              {trend.map((h, i) => {
-                const v = h.usAqi ?? 0;
-                const pct = Math.max(6, Math.round((v / trendMax) * 100));
-                return (
-                  <div
-                    key={h.t}
-                    className="flex-1 rounded-t-sm transition-[height]"
-                    style={{ height: `${pct}%`, background: aqiBand(v, lang).color, opacity: i === 0 ? 1 : 0.82 }}
-                    title={`${h.t.slice(11, 16)} · ${ps(lang, "aqi.usAqi")} ${fmtNum(round(v), bcp)}`}
-                  />
-                );
-              })}
-            </div>
-            <div className="mt-1 flex justify-between text-[9px] tnum text-ink-dim" dir="ltr">
-              <span>{trend[0]?.t.slice(11, 16)}</span>
-              <span>{trend[Math.floor(trend.length / 2)]?.t.slice(11, 16)}</span>
-              <span>{trend[trend.length - 1]?.t.slice(11, 16)}</span>
-            </div>
-          </div>
-        )}
+        {/* 24-hour US-AQI trend — hourly bars coloured by band, with a hover/focus tooltip that
+            reveals each hour's exact reading (improving or worsening through the day). */}
+        <HourlyBarStrip heading={aqiUi(lang, "next24h")} bars={trendBars} />
 
         <div className="mb-2 mt-5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{aqiUi(lang, "pollutants")}</div>
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">

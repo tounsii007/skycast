@@ -19,6 +19,7 @@ import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
+import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -77,6 +78,12 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
     return { t: h.key, rank, total, color: RANK_COLOR[rank] };
   });
   const hourlyMax = Math.max(1, ...hourly.map((h) => h.total));
+  const hourlyBars: HourBar[] = hourly.map((h) => ({
+    t: h.t,
+    pct: Math.max(4, Math.round((h.total / hourlyMax) * 100)),
+    color: h.rank > 0 ? h.color : "#5b6b8c",
+    label: `${h.t.slice(11, 16)} · ${fmtNum(round(h.total), bcp)}/m³`,
+  }));
   const weekday = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
 
   // "Pollen by city" crawlable link lists: this country's major cities + a worldwide set,
@@ -188,28 +195,10 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
       )}
 
       {/* Today's hourly pollen curve — total grain load per hour, coloured by the peak
-          allergen risk; pollen typically peaks in the late morning. */}
+          allergen risk (pollen typically peaks in the late morning), with a hover tooltip. */}
       {hasData && hourly.length > 1 && (
         <section className="rounded-3xl glass p-5">
-          <h2 className="mb-3 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
-          <div className="flex h-16 items-end gap-[3px]" dir="ltr">
-            {hourly.map((h) => {
-              const pct = Math.max(4, Math.round((h.total / hourlyMax) * 100));
-              return (
-                <div
-                  key={h.t}
-                  className="flex-1 rounded-t-sm"
-                  style={{ height: `${pct}%`, background: h.rank > 0 ? h.color : "#5b6b8c", opacity: 0.9 }}
-                  title={`${h.t.slice(11, 16)} · ${fmtNum(round(h.total), bcp)}/m³`}
-                />
-              );
-            })}
-          </div>
-          <div className="mt-1 flex justify-between text-[9px] tnum text-ink-dim" dir="ltr">
-            <span>{hourly[0]?.t.slice(11, 16)}</span>
-            <span>{hourly[Math.floor(hourly.length / 2)]?.t.slice(11, 16)}</span>
-            <span>{hourly[hourly.length - 1]?.t.slice(11, 16)}</span>
-          </div>
+          <HourlyBarStrip heading={aqiUi(lang, "next24h")} bars={hourlyBars} />
         </section>
       )}
 
