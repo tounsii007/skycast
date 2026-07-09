@@ -144,7 +144,11 @@ function buildInitialStyle(key: BasemapKey): StyleSpecification {
         type: "raster",
         source: "labels",
         layout: { visibility: bm.labels ? "visible" : "none" },
-        paint: { "raster-opacity": 0.92 },
+        // Full opacity + a contrast boost so the raster place-name labels read
+        // crisply on EVERY basemap — it deepens both the glyph and its halo, which
+        // is what lifts the white labels out of bright satellite/terrain imagery and
+        // sharpens the dark labels on the light map.
+        paint: { "raster-opacity": 1, "raster-contrast": 0.4 },
       },
     ],
   };
@@ -993,6 +997,20 @@ export function WeatherMap() {
   const fieldLayer: "clouds" | "temp" | "wind" | "precip" =
     overlay === "clouds" || overlay === "temp" || overlay === "wind" ? overlay : "precip";
 
+  // App-rendered place labels must stay legible on EVERY basemap. On dark bases they
+  // are white with a dark halo; on LIGHT bases (light/streets/terrain/NatGeo) they flip
+  // to near-black text with a WHITE halo so the fill itself contrasts, not just the halo.
+  const lightBase = BASEMAPS[basemap].light;
+  const labelText = lightBase ? "text-[#0b1424]" : "text-white/95";
+  const labelDot = lightBase ? "bg-[#0b1424]" : "bg-white";
+  const labelDotShadow = lightBase ? "0 0 0 1.5px rgba(255,255,255,.9)" : "0 0 0 1.5px rgba(0,0,0,.7)";
+  const labelShadowStrong = lightBase
+    ? "0 1px 2px rgba(255,255,255,.95), 0 0 6px rgba(255,255,255,.95)"
+    : "0 1px 2px rgba(0,0,0,.95), 0 0 5px rgba(0,0,0,.85)";
+  const labelShadowSoft = lightBase
+    ? "0 1px 2px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.9)"
+    : "0 1px 2px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.8)";
+
   return (
     <div className="sticky top-[6.5rem] h-[calc(100dvh-13.5rem)] min-h-[400px] overflow-hidden rounded-3xl glass-strong lg:top-[4.5rem] lg:h-[calc(100dvh-7rem)] lg:min-h-[560px]">
       <CardEdge variant="ring" />
@@ -1080,17 +1098,17 @@ export function WeatherMap() {
           >
             {l.country ? (
               <span
-                className="whitespace-nowrap text-[13px] font-extrabold uppercase tracking-[0.14em] text-white/95"
-                style={{ textShadow: "0 1px 2px rgba(0,0,0,.95), 0 0 5px rgba(0,0,0,.85)" }}
+                className={`whitespace-nowrap text-[13px] font-extrabold uppercase tracking-[0.14em] ${labelText}`}
+                style={{ textShadow: labelShadowStrong }}
               >
                 {l.text}
               </span>
             ) : (
               <span className="flex items-center gap-1 whitespace-nowrap">
-                <span className="size-1.5 shrink-0 rounded-full bg-white" style={{ boxShadow: "0 0 0 1.5px rgba(0,0,0,.7)" }} />
+                <span className={`size-1.5 shrink-0 rounded-full ${labelDot}`} style={{ boxShadow: labelDotShadow }} />
                 <span
-                  className="text-[11px] font-semibold text-white/95"
-                  style={{ textShadow: "0 1px 2px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.8)" }}
+                  className={`text-[11px] font-semibold ${labelText}`}
+                  style={{ textShadow: labelShadowSoft }}
                 >
                   {l.text}
                 </span>
