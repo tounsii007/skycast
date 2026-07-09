@@ -79,8 +79,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       robots: cityIsIndexable(r.city.countryCode, r.city.pop) ? undefined : { index: false, follow: true },
       alternates: { canonical, languages: pathHreflang(basePath, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title) },
     };
   }
   // /weather/<country>/<region> hub (no city of that slug).

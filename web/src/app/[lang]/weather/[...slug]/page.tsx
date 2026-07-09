@@ -60,8 +60,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // hreflang points at the BASE city path (not the variant) — variant copy only
       // exists for en/ar/fa, so listing per-lang variant URLs would alias to 404s.
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(r.city.name, country, lang) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, lang) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(r.city.name, country, lang, title) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, lang, title) },
     };
   }
   // Region hubs have no time-variants; only attempt region resolution for a bare path.

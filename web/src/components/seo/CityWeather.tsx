@@ -322,7 +322,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       // the city's current conditions aloud (Speakable rich result).
       speakable: ["[data-speakable]"],
       // Same per-city card the og:image points at, so the page's primary image = the card.
-      primaryImage: ogCityImage(city.name, countryName(city.countryCode), lang)[0].url,
+      // Complete ImageObject (localized caption + intrinsic size) so the card is an eligible
+      // image in Google results — the site's image surface WITHOUT a render-blocking hero.
+      primaryImage: {
+        url: ogCityImage(city.name, countryName(city.countryCode), lang)[0].url,
+        caption: t.h1(cityLoc, countryLoc),
+        width: 1200,
+        height: 630,
+      },
     }),
     faqLd(faqs),
   ]);

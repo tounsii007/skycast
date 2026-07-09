@@ -98,9 +98,25 @@ export function webPageLd(opts: {
   inLanguage?: string;
   /** CSS selectors of the read-aloud-worthy nodes (headline + lead) → voice-search eligibility. */
   speakable?: string[];
-  /** Absolute URL of the page's primary image (the per-city OG card) → ties the card to the page entity. */
-  primaryImage?: string;
+  /** The page's primary image (the per-city OG card) → ties the card to the page entity.
+   *  A bare URL keeps the minimal ImageObject; the object form emits a COMPLETE ImageObject
+   *  (localized caption + intrinsic width/height) so Google can use the card in image-rich
+   *  results without the page shipping a render-blocking raster (CWV-first: no visible hero). */
+  primaryImage?: string | { url: string; caption?: string; width?: number; height?: number };
 }): object {
+  const img = opts.primaryImage;
+  const imageObj =
+    typeof img === "string"
+      ? { "@type": "ImageObject", url: img }
+      : img
+        ? {
+            "@type": "ImageObject",
+            url: img.url,
+            ...(img.caption ? { caption: img.caption, name: img.caption } : {}),
+            ...(img.width ? { width: img.width } : {}),
+            ...(img.height ? { height: img.height } : {}),
+          }
+        : null;
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -111,7 +127,7 @@ export function webPageLd(opts: {
     publisher: { "@id": `${SITE_URL}/#org` },
     ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
     ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
-    ...(opts.primaryImage ? { primaryImageOfPage: { "@type": "ImageObject", url: opts.primaryImage } } : {}),
+    ...(imageObj ? { primaryImageOfPage: imageObj } : {}),
     ...(opts.speakable && opts.speakable.length
       ? { speakable: { "@type": "SpeakableSpecification", cssSelector: opts.speakable } }
       : {}),
