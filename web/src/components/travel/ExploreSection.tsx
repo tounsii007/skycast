@@ -15,31 +15,16 @@ const CATS: { key: ExploreCategory; icon: typeof Building2 }[] = [
   { key: "ski", icon: Snowflake },
 ];
 
-// Compact self-contained localization (de/en/fr + English fallback) — mirrors the
-// TravelExplorer's inline RANK_WORD table so a single discovery band doesn't need a
-// new app-i18n key across all 35 locales.
-const L: Record<string, {
-  title: string; sub: string;
-  cats: Record<ExploreCategory, string>;
-  scores: Record<string, string>;
-}> = {
-  en: {
-    title: "Best-weather destinations today", sub: "Ranked live by today's weather.",
-    cats: { cities: "Cities", beaches: "Beaches", ski: "Ski" },
-    scores: { Excellent: "Excellent", Great: "Great", Good: "Good", Fair: "Fair", Poor: "Poor" },
-  },
-  de: {
-    title: "Beste-Wetter-Reiseziele heute", sub: "Live nach dem heutigen Wetter sortiert.",
-    cats: { cities: "Städte", beaches: "Strände", ski: "Ski" },
-    scores: { Excellent: "Ausgezeichnet", Great: "Top", Good: "Gut", Fair: "Mäßig", Poor: "Schlecht" },
-  },
-  fr: {
-    title: "Meilleures destinations météo", sub: "Classées en direct selon la météo du jour.",
-    cats: { cities: "Villes", beaches: "Plages", ski: "Ski" },
-    scores: { Excellent: "Excellent", Great: "Super", Good: "Bien", Fair: "Moyen", Poor: "Faible" },
-  },
+// Title/sub live in the main i18n table (explore.title / explore.sub) so all 35
+// locales are native — no English fallback. The score words reuse the shared
+// score.* keys (already localized everywhere); this maps the API's label to its key.
+const SCORE_KEY: Record<string, string> = {
+  Excellent: "score.excellent",
+  Great: "score.great",
+  Good: "score.good",
+  Fair: "score.fair",
+  Poor: "score.poor",
 };
-const labels = (loc: string) => L[loc] ?? L[loc.split("-")[0]] ?? L.en;
 
 function scoreColor(s: number): string {
   if (s >= 80) return "#22c55e";
@@ -52,7 +37,6 @@ function scoreColor(s: number): string {
 export function ExploreSection() {
   const { code, t: tr } = useLocale();
   const { units } = useLocation();
-  const t = labels(code);
   const toDisp = (c: number) => (units === "imperial" ? Math.round((c * 9) / 5 + 32) : Math.round(c));
   const [category, setCategory] = useState<ExploreCategory>("cities");
   const [rows, setRows] = useState<RankedDestination[] | null>(null);
@@ -73,10 +57,10 @@ export function ExploreSection() {
     <section aria-labelledby="explore-h" className="mb-6">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="explore-h" className="text-lg font-semibold text-ink">{t.title}</h2>
-          <p className="text-sm text-ink-dim">{t.sub}</p>
+          <h2 id="explore-h" className="text-lg font-semibold text-ink">{tr("explore.title")}</h2>
+          <p className="text-sm text-ink-dim">{tr("explore.sub")}</p>
         </div>
-        <div className="glass flex rounded-2xl p-0.5" role="tablist" aria-label={t.title}>
+        <div className="glass flex rounded-2xl p-0.5" role="tablist" aria-label={tr("explore.title")}>
           {CATS.map(({ key, icon: Icon }) => (
             <button
               key={key}
@@ -132,7 +116,7 @@ export function ExploreSection() {
                     className="rounded-full px-2.5 py-1 text-xs font-semibold"
                     style={{ background: `${col}22`, color: col, border: `1px solid ${col}55` }}
                   >
-                    {t.scores[d.scoreLabel] ?? d.scoreLabel} · {d.score}
+                    {SCORE_KEY[d.scoreLabel] ? tr(SCORE_KEY[d.scoreLabel]) : d.scoreLabel} · {d.score}
                   </span>
                 </div>
 

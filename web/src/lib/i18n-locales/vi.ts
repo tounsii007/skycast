@@ -381,6 +381,8 @@ export const ui: Record<string, string> = {
  "score.good": "Tốt",
  "score.fair": "Khá",
  "score.poor": "Kém",
+ "explore.title": "Điểm đến có thời tiết đẹp nhất hôm nay",
+ "explore.sub": "Xếp hạng trực tiếp theo thời tiết hôm nay.",
  "factor.hot": "Nóng",
  "factor.warm": "Ấm",
  "factor.mild": "Ôn hòa",

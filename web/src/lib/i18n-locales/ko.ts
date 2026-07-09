@@ -381,6 +381,8 @@ export const ui: Record<string, string> = {
  "score.good": "좋음",
  "score.fair": "무난함",
  "score.poor": "나쁨",
+ "explore.title": "오늘 날씨 좋은 여행지",
+ "explore.sub": "오늘 날씨를 기준으로 실시간 순위를 매깁니다.",
  "factor.hot": "더움",
  "factor.warm": "따뜻함",
  "factor.mild": "온화함",

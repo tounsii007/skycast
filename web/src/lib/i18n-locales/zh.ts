@@ -381,6 +381,8 @@ export const ui: Record<string, string> = {
  "score.good": "良好",
  "score.fair": "一般",
  "score.poor": "较差",
+ "explore.title": "今日天气最佳的目的地",
+ "explore.sub": "根据今日天气实时排名。",
  "factor.hot": "炎热",
  "factor.warm": "温暖",
  "factor.mild": "温和",

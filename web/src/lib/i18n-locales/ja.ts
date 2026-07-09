@@ -381,6 +381,8 @@ export const ui: Record<string, string> = {
  "score.good": "良い",
  "score.fair": "まずまず",
  "score.poor": "悪い",
+ "explore.title": "今日、天気が最高の旅先",
+ "explore.sub": "今日の天気でリアルタイムにランキング。",
  "factor.hot": "暑い",
  "factor.warm": "暖かい",
  "factor.mild": "穏やか",
