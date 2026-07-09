@@ -17,6 +17,7 @@ import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { SkiScene } from "@/components/seo/SkiScene";
+import { AltitudeProfile } from "@/components/seo/AltitudeProfile";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 
@@ -85,6 +86,23 @@ export default async function SkiPage({ params }: Props) {
   const score = Math.round(depthScore * 0.45 + freshScore * 0.3 + coldScore * 0.25);
   const col = scoreColor(score);
   const offSeason = depth <= 0 && snow.freshSnow7dCm <= 0 && snow.tempMax > 5;
+
+  // Avalanche danger — ESTIMATED from weather (fresh snow load + wind transport + warming),
+  // NOT an official bulletin. Mapped onto the 5-level EAWS scale (0 = no snowpack to rate).
+  const fresh3d = snow.days.slice(0, 3).reduce((s, d) => s + d.snowfallCm, 0);
+  let avLevel = fresh3d >= 40 ? 4 : fresh3d >= 20 ? 3 : fresh3d >= 8 ? 2 : 1;
+  if (snow.windGustMax >= 60 && fresh3d >= 5) avLevel = Math.min(5, avLevel + 1); // wind-slab loading
+  if (snow.tempMax >= 3 && depth > 20) avLevel = Math.min(5, avLevel + 1); // wet-snow warming
+  if (depth <= 0 && fresh3d < 3) avLevel = 0; // no snowpack → not rated
+  const AV = [
+    { label: "Not rated", color: "#7c89a6", cause: "No snowpack to assess — off-season or bare slopes." },
+    { label: "Low", color: "#4ea24e", cause: "Generally stable snowpack; isolated risk on very steep terrain." },
+    { label: "Moderate", color: "#ffd24c", cause: "Mostly stable; slides possible on steep, wind-loaded slopes." },
+    { label: "Considerable", color: "#ff9f43", cause: "Fresh snow and wind have built slabs; human-triggered slides likely on steep slopes." },
+    { label: "High", color: "#ff5d6c", cause: "Heavy new-snow and wind loading — dangerous, natural avalanches likely." },
+    { label: "Very high", color: "#c01018", cause: "Exceptional loading — numerous large natural avalanches expected." },
+  ];
+  const av = AV[avLevel];
 
   const snowBars = snow.days.map((d) => ({ label: fmtDay(d.date), value: d.snowfallCm, color: "#7cc5ff" }));
   const powder =
@@ -179,6 +197,43 @@ export default async function SkiPage({ params }: Props) {
           ))}
         </dl>
       </section>
+
+      {/* Avalanche danger (weather-estimated) */}
+      <section className="rounded-3xl glass p-5" aria-label="Avalanche danger">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-ink">Avalanche danger <span className="font-normal text-ink-dim">· estimated</span></h2>
+          <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: `${av.color}1f`, color: av.color }}>
+            {avLevel > 0 ? `${avLevel}/5 · ${av.label}` : av.label}
+          </span>
+        </div>
+        {/* EAWS-style 5-step pictogram */}
+        <div className="mt-4 flex items-end gap-1.5" aria-hidden="true">
+          {AV.slice(1).map((l, i) => {
+            const n = i + 1;
+            const active = n === avLevel;
+            return (
+              <div key={n} className="flex-1 rounded-t-md transition" style={{ height: `${14 + n * 9}px`, background: active ? l.color : `${l.color}2e`, boxShadow: active ? `0 0 14px ${l.color}80` : undefined, outline: active ? `1.5px solid ${l.color}` : undefined }} />
+            );
+          })}
+        </div>
+        <div className="mt-1 flex justify-between text-[9px] uppercase tracking-wide text-ink-dim">
+          <span>Low</span><span>Moderate</span><span>Considerable</span><span>High</span><span>Very high</span>
+        </div>
+        <p className="mt-3 text-sm text-ink-soft">{av.cause}</p>
+        <p className="mt-2 text-[11px] text-ink-dim">Estimated from fresh snow, wind and temperature — <strong className="text-ink-soft">not an official bulletin</strong>. Always check your local avalanche service (e.g. an EAWS member) before heading into the backcountry.</p>
+      </section>
+
+      {/* Conditions by altitude (mountain profile) */}
+      {snow.elevationM != null && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">Conditions by altitude</h2>
+          <p className="mt-1 text-[11px] text-ink-dim">Snow settles above the snow line; temperature falls ~6.5&thinsp;°C per 1000&thinsp;m of ascent.</p>
+          <div className="mt-3">
+            <AltitudeProfile baseM={snow.elevationM} snowLineM={snow.freezingLevelM} baseTemp={snow.tempMax} />
+          </div>
+          <p className="mt-3 text-[11px] text-ink-dim">*Summit is an estimate (base + ~1400&thinsp;m of typical vertical); the base elevation is the forecast grid point.</p>
+        </section>
+      )}
 
       {/* Fresh snow 7-day chart + powder verdict */}
       <section className="rounded-3xl glass p-5">

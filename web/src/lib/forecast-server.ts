@@ -420,6 +420,7 @@ export interface SnowDirect {
   windGustMax: number; // km/h, day 0 peak gust
   freezingLevelM: number | null; // current freezing-level height (m) → the snow line
   isDay: boolean;
+  elevationM: number | null; // model grid elevation (≈ the resort base), m
 }
 
 /** Snow report for a ski coordinate — current snow depth + the next 7 days of fresh
@@ -434,6 +435,7 @@ export async function getSnowDirect(lat: number, lon: number, revalidate = 1800)
   const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`snow_${res.status}`);
   const d = (await res.json()) as {
+    elevation?: number;
     current?: { temperature_2m?: number; weather_code?: number; snow_depth?: number; wind_speed_10m?: number; freezing_level_height?: number; is_day?: number };
     daily?: { time?: string[]; snowfall_sum?: number[]; temperature_2m_max?: number[]; temperature_2m_min?: number[]; weather_code?: number[]; wind_gusts_10m_max?: number[] };
   };
@@ -460,6 +462,7 @@ export async function getSnowDirect(lat: number, lon: number, revalidate = 1800)
     windGustMax: Number.isFinite(dl.wind_gusts_10m_max?.[0]) ? Math.round(dl.wind_gusts_10m_max![0] as number) : 0,
     freezingLevelM: Number.isFinite(cur.freezing_level_height) ? Math.round(cur.freezing_level_height as number) : null,
     isDay: cur.is_day !== 0,
+    elevationM: Number.isFinite(d.elevation) ? Math.round(d.elevation as number) : null,
   };
 }
 
