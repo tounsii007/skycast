@@ -28,13 +28,13 @@ const SEO_LANGS = new Set([
 const SEO_NATIVE = new Set([
   "weather", "country", "air-quality", "pollen", "best-weather",
   "best-weather-for-camping", "best-weather-for-cycling", "best-weather-for-grilling",
-  "best-weather-for-hiking", "best-weather-for-running",
+  "best-weather-for-hiking", "best-weather-for-running", "best-time-to-visit",
 ]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
 // prefix enforced. Anything not listed here (metadata routes, etc.) is left alone.
 const APP_VIEWS = new Set([
-  "about", "airport", "aviation", "beach", "best-time-to-visit", "cities", "climate",
+  "about", "airport", "aviation", "beach", "cities", "climate",
   "compare", "contact", "copilot", "countries", "event-weather", "faq", "history",
   "hourly", "imprint", "longrange", "map", "maps", "news", "outdoor", "outlook",
   "privacy", "pro", "search", "severe", "ski", "travel", "weather-records",

@@ -1,0 +1,367 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowUp, CalendarCheck, Droplets, Flame, Snowflake, Sparkles, Sun, Thermometer, TrendingUp, Umbrella } from "lucide-react";
+import { resolvePlaceLoose, resolveCityPath, looseCitySlug, type ResolvedPlace } from "@/lib/seo/locations";
+import { resolveVacation, vacationAlias, curatedSlug } from "@/lib/seo/curated";
+import { getClimateBriefDirect } from "@/lib/climate-server";
+import { getForecastDirect } from "@/lib/forecast-server";
+import { seasonOf, type Season } from "@/lib/climate";
+import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
+import { SITE_URL } from "@/lib/site";
+import { selfHreflang, isRtlLang } from "@/lib/seo/i18n-seo";
+import { bestTimeStrings, hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
+import { ACCENTS } from "@/lib/colors";
+import { hotCls, hotStyle } from "@/lib/hot";
+import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { seoRobots } from "@/lib/seo/robots";
+import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
+import { CitySuggestions } from "@/components/seo/CitySuggestions";
+import { InfoTip } from "@/components/ui/InfoTip";
+import { FaqList } from "@/components/seo/FaqList";
+import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
+
+const round = (n: number) => Math.round(n);
+const mean = (a: number[]) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
+const nn = (x: number | null): x is number => x != null && Number.isFinite(x);
+
+/** Resolve a best-time path: 2–3 segments = a country/(region/)city (disambiguates
+ *  same-named cities, each its own canonical); 1 segment = famous-destination alias →
+ *  world dataset → curated beaches/ski. */
+export function resolveBestTime(segments: string[]): ResolvedPlace | null {
+  const asDest = (v: { name: string; countryCode: string; lat: number; lon: number }): ResolvedPlace =>
+    ({ lat: v.lat, lon: v.lon, name: v.name, countryCode: v.countryCode, isCountry: false, slug: curatedSlug(v.name), pop: Number.MAX_SAFE_INTEGER });
+  if (segments.length >= 2) {
+    const rc = resolveCityPath(segments);
+    if (rc) return { lat: rc.city.lat, lon: rc.city.lon, name: rc.city.name, countryCode: rc.city.countryCode, isCountry: false, slug: looseCitySlug(rc.city), pop: rc.city.pop };
+    return null;
+  }
+  const slug = segments[0] ?? "";
+  const alias = vacationAlias(slug);
+  if (alias) return asDest(alias);
+  const p = resolvePlaceLoose(slug);
+  if (p) return p;
+  const v = resolveVacation(slug);
+  if (v) return asDest(v);
+  return null;
+}
+
+/** Localized metadata for a best-time page (shared by the bare + /<lang>/ routes). */
+export function bestTimeMetadata(segments: string[], lang: string): Metadata {
+  const t = bestTimeStrings(lang);
+  const p = resolveBestTime(segments);
+  if (!p) return { title: "Best time to visit — not found" };
+  const title = t("metaTitle", { name: p.name });
+  const description = t("metaDesc", { name: p.name });
+  // A translated language self-canonicals under /<lang>/; a not-yet-translated one renders
+  // EN copy and canonicals to the EN page, so it never competes as a thin duplicate.
+  const translated = lang !== "en" && hasBestTimeLocale(lang);
+  const prefix = translated ? `/${lang}` : "";
+  const canonical = `${SITE_URL}${prefix}/best-time-to-visit/${p.slug}`;
+  return {
+    title,
+    description,
+    robots: seoRobots(p.pop),
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: lang, type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+type Band = "ideal" | "good" | "fair" | "avoid";
+const BAND_COLOR: Record<Band, string> = { ideal: ACCENTS.good, good: ACCENTS.teal, fair: ACCENTS.mod, avoid: "#7c89a6" };
+const TAG_COLOR: Record<string, string> = { Ideal: ACCENTS.good, Pleasant: ACCENTS.teal, Mild: ACCENTS.mod, Hot: ACCENTS.hot, Cold: ACCENTS.cold, Rainy: ACCENTS.info, Cool: "#7c89a6", "—": "#7c89a6" };
+
+interface MonthEval { m: number; temp: number | null; rain: number | null; score: number; band: Band; tag: string }
+
+function evalMonth(m: number, temp: number | null, rain: number | null, maxRain: number): MonthEval {
+  if (!nn(temp)) return { m, temp: null, rain, score: 0, band: "avoid", tag: "—" };
+  const highEst = temp + 7;
+  const tScore = highEst >= 20 && highEst <= 28 ? 100 : Math.max(0, 100 - (highEst < 20 ? 20 - highEst : highEst - 28) * 6);
+  const rScore = !nn(rain) ? 80 : Math.max(0, 100 - rain * 0.55);
+  const score = Math.round(tScore * 0.62 + rScore * 0.38);
+  const band: Band = score >= 75 ? "ideal" : score >= 55 ? "good" : score >= 38 ? "fair" : "avoid";
+  const wet = nn(rain) && rain >= Math.max(95, maxRain * 0.8);
+  const tag = highEst >= 33 ? "Hot" : temp < 7 ? "Cold" : wet ? "Rainy" : band === "ideal" ? "Ideal" : band === "good" ? "Pleasant" : band === "fair" ? "Mild" : "Cool";
+  return { m, temp, rain, score, band, tag };
+}
+
+export async function BestTimeView({ segments, lang }: { segments: string[]; lang: string }) {
+  const p = resolveBestTime(segments);
+  if (!p) notFound();
+  const t = bestTimeStrings(lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const dir = isRtlLang(lang) ? "rtl" : "ltr";
+  // Localized month + date formatters.
+  const monthName = (m: number, style: "long" | "short") => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(lang, { month: style, timeZone: "UTC" });
+  const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => monthName(m, "long"));
+  const MONTHS_SHORT = Array.from({ length: 12 }, (_, m) => monthName(m, "short"));
+  const listMonths = (names: string[]) => { try { return new Intl.ListFormat(lang, { type: "conjunction" }).format(names); } catch { return names.join(", "); } };
+  const monYear = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang, { month: "short", year: "numeric", timeZone: "UTC" });
+
+  const year = new Date().getUTCFullYear();
+  const [clim, forecast] = await Promise.all([
+    getClimateBriefDirect(p.lat, p.lon, year).catch(() => null),
+    getForecastDirect(p.lat, p.lon).catch(() => null),
+  ]);
+
+  if (!clim) {
+    const fbLd = jsonLdScript([
+      trailLd([{ name: t("crumbHome"), url: "" }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
+      geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
+      webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang }),
+    ]);
+    return (
+      <div dir={dir} className="space-y-5 pb-6">
+        <SetPagePlace name={p.name} countryCode={p.countryCode} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
+        <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+          <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
+          <span className="mx-1.5 opacity-40">/</span>
+          <span className="text-ink-soft">{t("crumb", { name: p.name })}</span>
+        </nav>
+        <header>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("unavailableTitle", { name: p.name })}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-ink-soft">{t("unavailableBody", { name: p.name })}</p>
+        </header>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`${prefix}/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("unavailableLink")}</Link>
+        </div>
+      </div>
+    );
+  }
+
+  const temps = clim.monthlyTempNormal;
+  const precs = clim.monthlyPrecipNormal;
+  const validTemps = temps.filter(nn);
+  const validPrec = precs.filter(nn);
+  const maxRain = validPrec.length ? Math.max(...validPrec) : 0;
+  const tMin = validTemps.length ? Math.min(...validTemps) : 0;
+  const tMax = validTemps.length ? Math.max(...validTemps) : 0;
+
+  const evals = temps.map((tm, m) => evalMonth(m, tm, precs[m], maxRain));
+  let best = evals.filter((e) => e.band === "ideal");
+  if (!best.length) best = [...evals].sort((a, b) => b.score - a.score).slice(0, 3).sort((a, b) => a.m - b.m);
+  const bestMonths = best.map((e) => e.m);
+  const bestNames = bestMonths.map((m) => MONTHS_LONG[m]);
+  const avgBest = bestMonths.length ? Math.round(mean(bestMonths.map((m) => temps[m] ?? 0))) : null;
+  const bestScore = best.length ? Math.round(mean(best.map((e) => e.score))) : 0;
+
+  const driest = validPrec.length ? evals.filter((e) => nn(e.rain)).sort((a, b) => (a.rain as number) - (b.rain as number))[0] : null;
+  const warmestMonth = validTemps.length ? evals.filter((e) => nn(e.temp)).sort((a, b) => (b.temp as number) - (a.temp as number))[0] : null;
+  const coolestMonth = validTemps.length ? evals.filter((e) => nn(e.temp)).sort((a, b) => (a.temp as number) - (b.temp as number))[0] : null;
+
+  const south = p.lat < 0;
+  const seasonEn: Record<Season, string> = south
+    ? { DJF: "Summer", MAM: "Autumn", JJA: "Winter", SON: "Spring" }
+    : { DJF: "Winter", MAM: "Spring", JJA: "Summer", SON: "Autumn" };
+  const seasonKeys: Season[] = south ? ["JJA", "SON", "DJF", "MAM"] : ["DJF", "MAM", "JJA", "SON"];
+  const seasons = seasonKeys.map((k) => {
+    const ms = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter((m) => seasonOf(m) === k);
+    const st = ms.map((m) => temps[m]).filter(nn);
+    const sr = ms.map((m) => precs[m]).filter(nn);
+    const sc = Math.round(mean(ms.map((m) => evals[m].score)));
+    const band: Band = sc >= 75 ? "ideal" : sc >= 55 ? "good" : sc >= 38 ? "fair" : "avoid";
+    return { name: t(`season.${seasonEn[k]}`), months: ms, avgTemp: st.length ? Math.round(mean(st)) : null, rain: sr.length ? Math.round(sr.reduce((s, x) => s + x, 0)) : null, score: sc, band };
+  });
+
+  const tempBars = temps.map((tm, m) => ({ label: MONTHS_SHORT[m], value: nn(tm) ? Math.max(0, round(tm)) : 0, color: BAND_COLOR[evals[m].band] }));
+  const rainBars = precs.map((r, m) => ({ label: MONTHS_SHORT[m], value: nn(r) ? Math.max(0, round(r)) : 0, color: ACCENTS.info }));
+
+  const outlook = (forecast?.daily ?? []).slice(0, 15).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
+
+  const summary = bestNames.length
+    ? t("summaryBest", { name: p.name, months: listMonths(bestNames), temp: String(avgBest) })
+    : t("summaryNone", { name: p.name });
+
+  const th = clim.thresholdNormal;
+  const faqs = [
+    { q: t("faqQ1", { name: p.name }), a: summary },
+    { q: t("faqQ2", { name: p.name }), a: t("faqA2", { name: p.name, min: round(tMin), coolMonth: coolestMonth ? MONTHS_LONG[coolestMonth.m] : "", max: round(tMax), warmMonth: warmestMonth ? MONTHS_LONG[warmestMonth.m] : "", summer: round(th.summer), hot: round(th.hot) }) },
+    { q: t("faqQ3", { name: p.name }), a: driest ? t("faqA3", { name: p.name, month: MONTHS_LONG[driest.m], mm: round(driest.rain as number) }) : t("faqA3none", { name: p.name }) },
+  ];
+  const ld = jsonLdScript([
+    trailLd([{ name: t("crumbHome"), url: "" }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
+    geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
+    webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang }),
+    faqLd(faqs),
+  ]);
+
+  return (
+    <div dir={dir} className="space-y-5 pb-6">
+      <SetPagePlace name={p.name} countryCode={p.countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+
+      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{t("crumb", { name: p.name })}</span>
+      </nav>
+
+      <header className="animate-rise flex items-start gap-3.5 sm:gap-4">
+        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14" style={{ background: `${ACCENTS.good}1c`, color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${ACCENTS.good}40` }}>
+          <CalendarCheck className="size-6 sm:size-7" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name: p.name })}</h1>
+          <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+        </div>
+      </header>
+
+      {bestNames.length > 0 && (
+        <section className="animate-rise relative overflow-hidden rounded-3xl glass p-5" style={{ boxShadow: `inset 0 0 0 1px ${ACCENTS.good}30` }}>
+          <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-44 rounded-full opacity-20 blur-3xl" style={{ background: ACCENTS.good }} />
+          <div className="relative flex flex-wrap items-center justify-between gap-4">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide" style={{ color: ACCENTS.good }}>
+                <Sparkles className="size-3.5" aria-hidden="true" /> {t("bestWindow")}
+              </div>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {bestNames.map((n, i) => (
+                  <span key={n} className="animate-rise rounded-full px-3 py-1 text-sm font-semibold" style={{ background: `${ACCENTS.good}1f`, color: ACCENTS.good, animationDelay: `${i * 0.04}s` }}>{n}</span>
+                ))}
+              </div>
+              {avgBest != null && (
+                <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-dim tnum">
+                  <span className="inline-flex items-center gap-1"><Thermometer className="size-3.5" aria-hidden="true" />{t("avgAbout", { temp: avgBest })}</span>
+                  {driest && <span className="inline-flex items-center gap-1"><Umbrella className="size-3.5" aria-hidden="true" />{t("driest", { month: MONTHS_SHORT[driest.m] })}</span>}
+                  <span className="inline-flex items-center gap-1"><Sun className="size-3.5" aria-hidden="true" />{t("warmDaysYr", { n: round(th.summer) })}</span>
+                </p>
+              )}
+            </div>
+            <div className="shrink-0 text-center">
+              <div className="grid size-16 place-items-center rounded-2xl" style={{ background: `${ACCENTS.good}14`, boxShadow: `inset 0 0 0 1px ${ACCENTS.good}33` }}>
+                <span className="text-2xl font-bold tnum" style={{ color: ACCENTS.good }}>{bestScore}</span>
+              </div>
+              <div className="mt-1 inline-flex items-center gap-1 text-[10px] uppercase tracking-wide text-ink-dim">{t("comfort")}<InfoTip label={t("comfortTip")} /></div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {outlook.length > 0 && (
+        <section className="rounded-3xl glass p-5">
+          <div className="flex items-center gap-2">
+            <h2 className="text-sm font-semibold text-ink">{t("nextTwoWeeks", { name: p.name })}</h2>
+            <span className="rounded-full bg-veil-strong px-2 py-0.5 text-[10px] font-medium text-ink-dim">{t("liveForecast")}</span>
+          </div>
+          <div className="mt-3 -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+            {outlook.map((d, i) => {
+              const cond = conditionLabel(weatherInfo(d.code).kind, lang);
+              return (
+                <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-white/[0.04] py-2">
+                  <span className="text-[10px] font-medium text-ink-dim">{d.date.toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" })}</span>
+                  <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
+                  <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
+                  <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
+                  <span className="inline-flex items-center gap-0.5 text-[9px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("monthByMonth")}<InfoTip label={t("monthTip")} /></h2>
+        <p className="mt-1 text-[11px] text-ink-dim">{t("monthByMonthSub", { baseline: clim.baseline })}</p>
+        <ol className="mt-3 space-y-1.5">
+          {evals.map((e) => {
+            const bar = BAND_COLOR[e.band];
+            const tagCol = TAG_COLOR[e.tag] ?? bar;
+            return (
+              <li key={e.m} className="flex items-center gap-3 rounded-xl bg-white/[0.03] px-3 py-2 transition hover:bg-white/[0.06]">
+                <span className="w-9 shrink-0 text-xs font-semibold text-ink-soft">{MONTHS_SHORT[e.m]}</span>
+                <span className="w-14 shrink-0 text-sm font-semibold tnum" style={hotStyle(e.temp ?? 0)}>{nn(e.temp) ? `${round(e.temp)}°` : "—"}</span>
+                <span className="hidden w-16 shrink-0 items-center gap-1 text-xs text-cold tnum sm:inline-flex"><Droplets className="size-3" aria-hidden="true" />{nn(e.rain) ? `${round(e.rain)}mm` : "—"}</span>
+                <span className="hidden h-1.5 flex-1 overflow-hidden rounded-full bg-veil-strong sm:block" aria-hidden="true">
+                  <span className="block h-full rounded-full" style={{ width: `${e.score}%`, background: bar }} />
+                </span>
+                <span className="ms-auto shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:ms-0" style={{ background: `${tagCol}1f`, color: tagCol }}>{t(`tag.${e.tag}`)}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <section className="rounded-3xl glass p-5">
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Thermometer className="size-4 text-hot" aria-hidden="true" />{t("avgTemperature")}</h2>
+          <div className="mt-3"><AnimatedBars bars={tempBars} unit="°" height={72} /></div>
+          <p className="mt-3 text-[11px] text-ink-dim">{t("tempNote")}</p>
+        </section>
+        <section className="rounded-3xl glass p-5">
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Umbrella className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("avgRainfall")}</h2>
+          <div className="mt-3"><AnimatedBars bars={rainBars} unit="mm" height={72} /></div>
+          <p className="mt-3 text-[11px] text-ink-dim">{t("rainNote")}</p>
+        </section>
+      </div>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{t("seasonBySeason")}</h2>
+        <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+          {seasons.map((s) => {
+            const col = BAND_COLOR[s.band];
+            return (
+              <div key={s.name} className="rounded-2xl bg-white/[0.03] p-3.5" style={{ boxShadow: `inset 0 0 0 1px ${col}26` }}>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold text-ink">{s.name}</span>
+                  <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${col}1f`, color: col }}>{t(`band.${s.band}`)}</span>
+                </div>
+                <div className="mt-2 flex items-baseline gap-1 tnum">
+                  <span className="text-2xl font-bold" style={hotStyle(s.avgTemp ?? 0)}>{s.avgTemp != null ? `${s.avgTemp}°` : "—"}</span>
+                  <span className="text-[11px] text-ink-dim">{t("avg")}</span>
+                </div>
+                <div className="mt-1 flex items-center gap-1 text-[11px] text-ink-dim tnum"><Droplets className="size-3" aria-hidden="true" />{s.rain != null ? `${s.rain} mm` : "—"} · {s.months.map((m) => MONTHS_SHORT[m]).join(" ")}</div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{t("climateDetail")}</h2>
+        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <Stat icon={<Flame className="size-4" style={{ color: ACCENTS.hot }} aria-hidden="true" />} label={t("hottestDay")} value={clim.warmest ? `${round(clim.warmest.value)}°` : "—"} sub={clim.warmest ? monYear(clim.warmest.date) : ""} />
+          <Stat icon={<Snowflake className="size-4" style={{ color: ACCENTS.cold }} aria-hidden="true" />} label={t("coldestDay")} value={clim.coldest ? `${round(clim.coldest.value)}°` : "—"} sub={clim.coldest ? monYear(clim.coldest.date) : ""} />
+          <Stat icon={<Sun className="size-4" style={{ color: ACCENTS.mod }} aria-hidden="true" />} label={t("warmDaysYear")} value={`${round(th.summer)}`} sub="≥ 25°C" />
+          <Stat icon={<Umbrella className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />} label={t("wettestDay")} value={clim.wettest ? `${round(clim.wettest.value)} mm` : "—"} sub={clim.wettest ? monYear(clim.wettest.date) : ""} />
+        </div>
+        {clim.trend && Math.abs(clim.trend.slopePerDecade) >= 0.05 && (
+          <p className="mt-3 flex items-center gap-1.5 text-[11px] text-ink-dim">
+            <TrendingUp className="size-3.5" style={{ color: ACCENTS.warn }} aria-hidden="true" />
+            {t("warmingTrend", { name: p.name, slope: `${clim.trend.slopePerDecade > 0 ? "+" : ""}${clim.trend.slopePerDecade}`, year: clim.trend.firstYear, total: `${clim.trend.totalChange > 0 ? "+" : ""}${clim.trend.totalChange}` })}
+          </p>
+        )}
+        <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-ink-dim">
+          <ArrowUp className="size-3.5" aria-hidden="true" />{t("warmestCoolest", { warm: warmestMonth ? `${MONTHS_LONG[warmestMonth.m]} (${round(warmestMonth.temp as number)}°C)` : "—", cool: coolestMonth ? `${MONTHS_LONG[coolestMonth.m]} (${round(coolestMonth.temp as number)}°C)` : "—" })}
+        </p>
+      </section>
+
+      <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading")} excludeName={p.name} />
+      <NearbyCityLink lat={p.lat} lon={p.lon} countryCode={p.countryCode} />
+      <AdInArticle />
+      <FaqList faqs={faqs} />
+      <AdBanner />
+      <AdMobileBanner />
+      <div className="flex flex-wrap gap-2">
+        <Link href={`${prefix}/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("fullClimate")}</Link>
+        <Link href={`${prefix}/weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>
+      </div>
+      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t("sourceNote")}</Link>
+    </div>
+  );
+}
+
+function Stat({ icon, label, value, sub }: { icon: React.ReactNode; label: string; value: string; sub?: string }) {
+  return (
+    <div className="rounded-2xl bg-white/[0.03] p-3">
+      <div className="flex items-center gap-1.5 text-[11px] text-ink-dim">{icon}<span className="truncate">{label}</span></div>
+      <div className="mt-1 text-lg font-bold text-ink tnum">{value}</div>
+      {sub && <div className="text-[10px] text-ink-dim">{sub}</div>}
+    </div>
+  );
+}
