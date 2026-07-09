@@ -994,7 +994,7 @@ export function WeatherMap() {
     overlay === "clouds" || overlay === "temp" || overlay === "wind" ? overlay : "precip";
 
   return (
-    <div className="relative h-[80vh] min-h-[600px] overflow-hidden rounded-3xl glass-strong">
+    <div className="sticky top-[6.5rem] h-[calc(100dvh-13.5rem)] min-h-[400px] overflow-hidden rounded-3xl glass-strong lg:top-[4.5rem] lg:h-[calc(100dvh-7rem)] lg:min-h-[560px]">
       <CardEdge variant="ring" />
       {/* A labelled GROUP, not role="img": this is an interactive pan/zoom/click
           MapLibre canvas, not a static image. The group carries the accessible
