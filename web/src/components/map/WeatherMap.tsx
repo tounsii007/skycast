@@ -695,6 +695,17 @@ export function WeatherMap() {
     }
   }, [overlay, ready]);
 
+  /* ---- auto-recover a failed field-overlay sample ---- */
+  // A field overlay's data (temp/clouds/wind) can miss on a transient upstream hiccup
+  // (e.g. an Open-Meteo 429 under load). Rather than leave the user to tap "retry",
+  // re-sample after a short delay while still on that overlay — the error clears itself
+  // as soon as one sample succeeds (setSampleError(false) at the top of sampleRef).
+  useEffect(() => {
+    if (!sampleError || overlay === "precip" || overlay === "none") return;
+    const id = window.setTimeout(() => sampleRef.current(), 6000);
+    return () => window.clearTimeout(id);
+  }, [sampleError, overlay]);
+
   /* ---- active radar frame (double-buffered cross-fade) ---- */
   useEffect(() => {
     const map = mapRef.current;
