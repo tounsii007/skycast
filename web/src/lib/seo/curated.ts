@@ -73,6 +73,26 @@ export function skiSlugs(): string[] {
   skiIdx ??= index(SKI);
   return [...skiIdx.keys()];
 }
+
+/** The `n` curated destinations of a kind nearest to a coordinate (great-circle),
+ *  excluding the origin — powers the "more beaches/resorts nearby" suggestion lists.
+ *  Each carries its country so same-named spots stay distinguishable. */
+export function nearbyDestinations(kind: "beach" | "ski", lat: number, lon: number, n: number, excludeName?: string): Destination[] {
+  const list = kind === "ski" ? SKI : BEACHES;
+  const R = (d: number) => (d * Math.PI) / 180;
+  const dist = (b: Destination) => {
+    const dLat = R(b.lat - lat);
+    const dLon = R(b.lon - lon);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(R(lat)) * Math.cos(R(b.lat)) * Math.sin(dLon / 2) ** 2;
+    return 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  };
+  return list
+    .filter((d) => d.name !== excludeName)
+    .map((d) => ({ d, km: dist(d) * 6371 }))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, n)
+    .map((x) => x.d);
+}
 export function beachSlugs(): string[] {
   beachIdx ??= index(BEACHES);
   return [...beachIdx.keys()];

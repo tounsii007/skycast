@@ -16,6 +16,8 @@ import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { DestinationSuggestions } from "@/components/seo/DestinationSuggestions";
+import { InfoTip } from "@/components/ui/InfoTip";
 import { BeachScene } from "@/components/seo/BeachScene";
 import { SeaTideChart, type SeaTideHour } from "@/components/seo/SeaTideChart";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -91,12 +93,12 @@ export default async function BeachPage({ params }: Props) {
   const score = Math.round(Math.max(0, Math.min(100, airScore * 0.3 + waterScore * 0.3 + sunScore * 0.25 + waveScore * 0.15)));
   const col = scoreColor(score);
 
-  const stats: Array<{ label: string; value: string; icon: React.ReactNode; accent?: string }> = [
-    { label: "Sea temperature", value: water != null ? `${round(water)}°C` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "#56b4e9" },
-    { label: "Feels like", value: `${round(c.apparentTemperature)}°C`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot },
-    { label: "UV index", value: `${round(uvMax)} · ${uv.label}`, icon: <Sun className="size-3.5" aria-hidden="true" />, accent: uv.color },
-    { label: "Waves", value: marine?.waveHeight != null ? `${marine.waveHeight.toFixed(1)} m${marine.wavePeriod != null ? ` · ${round(marine.wavePeriod)}s` : ""}` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "#7cc5ff" },
-    { label: "Wind", value: `${round(c.windSpeed)} km/h ${compass(c.windDirection)}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal },
+  const stats: Array<{ label: string; value: string; icon: React.ReactNode; accent?: string; tip?: string }> = [
+    { label: "Sea temperature", value: water != null ? `${round(water)}°C` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "#56b4e9", tip: "Sea-surface temperature — around 24–28 °C is comfortable for a long swim; below ~20 °C feels cold without a wetsuit." },
+    { label: "Feels like", value: `${round(c.apparentTemperature)}°C`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot, tip: "Apparent temperature — how warm the air actually feels once humidity, wind and sun are factored in." },
+    { label: "UV index", value: `${round(uvMax)} · ${uv.label}`, icon: <Sun className="size-3.5" aria-hidden="true" />, accent: uv.color, tip: "Today's peak UV. 3–5 moderate, 6–7 high, 8–10 very high, 11+ extreme — sunburn risk rises steeply, so cover up around midday." },
+    { label: "Waves", value: marine?.waveHeight != null ? `${marine.waveHeight.toFixed(1)} m${marine.wavePeriod != null ? ` · ${round(marine.wavePeriod)}s` : ""}` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "#7cc5ff", tip: "Significant wave height and the period between crests. Under ~0.5 m is calm for swimming; longer periods mean cleaner, more powerful swell for surfing." },
+    { label: "Wind", value: `${round(c.windSpeed)} km/h ${compass(c.windDirection)}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal, tip: "Current wind speed and the direction it blows from. An offshore breeze flattens the sea; a strong onshore wind whips up chop and spray." },
     { label: "Humidity", value: `${round(c.humidity)}%`, icon: <Droplets className="size-3.5" aria-hidden="true" />, accent: ACCENTS.info },
     { label: "Sunrise", value: hhmm(day0?.sunrise), icon: <Sunrise className="size-3.5" aria-hidden="true" />, accent: ACCENTS.mod },
     { label: "Sunset", value: hhmm(day0?.sunset), icon: <Sunset className="size-3.5" aria-hidden="true" />, accent: ACCENTS.warn },
@@ -210,7 +212,7 @@ export default async function BeachPage({ params }: Props) {
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="inset-surface rounded-2xl px-3 py-3">
-              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim" style={{ color: s.accent }}>{s.icon}<span className="truncate text-ink-dim">{s.label}</span></dt>
+              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim" style={{ color: s.accent }}>{s.icon}<span className="truncate text-ink-dim">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto" />}</dt>
               <dd className="tnum mt-1 text-base font-semibold text-ink">{s.value}</dd>
             </div>
           ))}
@@ -222,7 +224,7 @@ export default async function BeachPage({ params }: Props) {
       {hasSeaSeries && (
         <section className="rounded-3xl glass p-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-ink">Sea temperature &amp; tides — next 24 h</h2>
+            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">Sea temperature &amp; tides — next 24 h<InfoTip label="The tide is the sea level rising and falling as the moon pulls the ocean. Green dots are high water (deepest), amber dots low water — handy for swimming, snorkelling and rock pools." /></h2>
             <span className="text-[11px] text-ink-dim">hourly</span>
           </div>
           <div className="mt-4">
@@ -286,7 +288,8 @@ export default async function BeachPage({ params }: Props) {
         </div>
       </section>
 
-      <NearbyCityLink lat={r.lat} lon={r.lon} />
+      <DestinationSuggestions kind="beach" lat={r.lat} lon={r.lon} excludeName={r.name} heading="More beaches nearby" />
+      <NearbyCityLink lat={r.lat} lon={r.lon} countryCode={r.countryCode} />
       <FaqList faqs={faqs} />
       <FreshnessNote lang="en" />
     </div>

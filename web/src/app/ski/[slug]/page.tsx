@@ -13,6 +13,8 @@ import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/j
 import { countryName, countrySlug } from "@/lib/seo/locations";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
+import { DestinationSuggestions } from "@/components/seo/DestinationSuggestions";
+import { InfoTip } from "@/components/ui/InfoTip";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -110,12 +112,12 @@ export default async function SkiPage({ params }: Props) {
     : snow.freshSnow7dCm >= 8 ? { text: `${snow.freshSnow7dCm} cm of fresh snow forecast over the next 7 days`, color: "#7cc5ff" }
     : { text: "Little to no fresh snow forecast over the next 7 days", color: "#7c89a6" };
 
-  const stats: Array<{ label: string; value: string; icon: React.ReactNode; accent?: string }> = [
-    { label: "Snow depth", value: snow.snowDepthCm != null ? `${snow.snowDepthCm} cm` : "—", icon: <Snowflake className="size-3.5" aria-hidden="true" />, accent: ACCENTS.good },
-    { label: "Fresh snow (7 days)", value: `${snow.freshSnow7dCm} cm`, icon: <Snowflake className="size-3.5" aria-hidden="true" />, accent: "#7cc5ff" },
-    { label: "Day / night temp", value: `${round(snow.tempMax)}° / ${round(snow.tempMin)}°`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot },
-    { label: "Snow line", value: snow.freezingLevelM != null ? `${snow.freezingLevelM} m` : "—", icon: <Mountain className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal },
-    { label: "Wind", value: `${snow.windSpeed} km/h${snow.windGustMax ? ` · ${snow.windGustMax} gust` : ""}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.info },
+  const stats: Array<{ label: string; value: string; icon: React.ReactNode; accent?: string; tip?: string }> = [
+    { label: "Snow depth", value: snow.snowDepthCm != null ? `${snow.snowDepthCm} cm` : "—", icon: <Snowflake className="size-3.5" aria-hidden="true" />, accent: ACCENTS.good, tip: "Snow currently lying on the ground at the base. Roughly 30 cm+ is needed for good piste cover; deeper means more open runs and off-piste." },
+    { label: "Fresh snow (7 days)", value: `${snow.freshSnow7dCm} cm`, icon: <Snowflake className="size-3.5" aria-hidden="true" />, accent: "#7cc5ff", tip: "Total new snowfall forecast over the coming week. Big totals mean powder days; the daily breakdown is in the chart below." },
+    { label: "Day / night temp", value: `${round(snow.tempMax)}° / ${round(snow.tempMin)}°`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot, tip: "Today's high and low at the base altitude. Sub-zero temperatures keep the snow firm and dry; above freezing turns it slushy." },
+    { label: "Snow line", value: snow.freezingLevelM != null ? `${snow.freezingLevelM} m` : "—", icon: <Mountain className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal, tip: "The freezing-level altitude: it snows above this height and rains below it. A snow line under the resort base means snow all the way down." },
+    { label: "Wind", value: `${snow.windSpeed} km/h${snow.windGustMax ? ` · ${snow.windGustMax} gust` : ""}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.info, tip: "Wind at the base and today's peak gust. Strong wind closes high lifts and drifts snow into wind-slabs — a key avalanche factor." },
     { label: "Conditions", value: cond, icon: <TrendingUp className="size-3.5" aria-hidden="true" />, accent: ACCENTS.mod },
   ];
 
@@ -191,7 +193,7 @@ export default async function SkiPage({ params }: Props) {
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {stats.map((s) => (
             <div key={s.label} className="inset-surface rounded-2xl px-3 py-3">
-              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide" style={{ color: s.accent }}>{s.icon}<span className="truncate text-ink-dim">{s.label}</span></dt>
+              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide" style={{ color: s.accent }}>{s.icon}<span className="truncate text-ink-dim">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto" />}</dt>
               <dd className="tnum mt-1 text-lg font-semibold text-ink">{s.value}</dd>
             </div>
           ))}
@@ -201,7 +203,7 @@ export default async function SkiPage({ params }: Props) {
       {/* Avalanche danger (weather-estimated) */}
       <section className="rounded-3xl glass p-5" aria-label="Avalanche danger">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-ink">Avalanche danger <span className="font-normal text-ink-dim">· estimated</span></h2>
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">Avalanche danger <span className="font-normal text-ink-dim">· estimated</span><InfoTip label="A weather-based estimate on the 5-level European scale (1 Low → 5 Very high). It rises with heavy new snow, strong wind loading and rapid warming. It is NOT an official bulletin — always check your local avalanche service before going off-piste." /></h2>
           <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: `${av.color}1f`, color: av.color }}>
             {avLevel > 0 ? `${avLevel}/5 · ${av.label}` : av.label}
           </span>
@@ -284,7 +286,8 @@ export default async function SkiPage({ params }: Props) {
         <p className="mt-3 text-[11px] text-ink-dim">Lift status varies by operator and date — check the resort&rsquo;s own report for open lifts and pistes.</p>
       </section>
 
-      <NearbyCityLink lat={r.lat} lon={r.lon} />
+      <DestinationSuggestions kind="ski" lat={r.lat} lon={r.lon} excludeName={r.name} heading="More resorts nearby" />
+      <NearbyCityLink lat={r.lat} lon={r.lon} countryCode={r.countryCode} />
       <FaqList faqs={faqs} />
       <FreshnessNote lang="en" />
     </div>
