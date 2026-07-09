@@ -1376,26 +1376,36 @@ export function WeatherMap() {
         <div
           role="group"
           aria-label={t("map.basemap")}
-          className="sm:no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl bg-black/15 p-1.5"
+          className="sm:no-scrollbar flex items-stretch gap-2 overflow-x-auto rounded-2xl bg-black/15 p-2"
         >
-          {BASEMAP_LIST.map((bm) => (
-            <button
-              key={bm.key}
-              onClick={() => setBasemap(bm.key)}
-              onFocus={(e) => e.currentTarget.scrollIntoView({ inline: "nearest", block: "nearest" })}
-              aria-pressed={basemap === bm.key}
-              aria-label={t(bm.labelKey)}
-              title={t(bm.labelKey)}
-              className={`group relative flex shrink-0 flex-col items-center gap-1 rounded-xl p-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${basemap === bm.key ? "bg-brand/20" : "hover:bg-veil"}`}
-            >
-              <span
-                className={`block size-9 overflow-hidden rounded-lg bg-cover bg-center ring-1 transition ${basemap === bm.key ? "ring-2 ring-brand" : "ring-white/15 group-hover:ring-white/30"}`}
-                style={{ backgroundImage: `url("${swatchTile(bm.key)}")`, backgroundColor: bm.bg }}
-                aria-hidden="true"
-              />
-              <span className={`max-w-[64px] truncate text-[10px] font-medium leading-tight ${basemap === bm.key ? "text-brand" : "text-ink-dim"}`}>{t(bm.labelKey)}</span>
-            </button>
-          ))}
+          {BASEMAP_LIST.map((bm) => {
+            const active = basemap === bm.key;
+            return (
+              <button
+                key={bm.key}
+                onClick={() => setBasemap(bm.key)}
+                onFocus={(e) => e.currentTarget.scrollIntoView({ inline: "nearest", block: "nearest" })}
+                aria-pressed={active}
+                aria-label={t(bm.labelKey)}
+                title={`${t(bm.labelKey)} — ${t(bm.descKey)}`}
+                className={`group relative flex w-[116px] shrink-0 flex-col gap-1.5 rounded-2xl p-1.5 text-start transition-transform duration-200 ease-out will-change-transform hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${active ? "bg-brand/10" : "hover:bg-veil"}`}
+              >
+                {/* Landscape live-tile preview, like an Apple Maps style card. Active
+                    gets a brand ring + a soft outer glow so the choice is obvious. */}
+                <span
+                  className={`block h-11 w-full overflow-hidden rounded-lg bg-cover bg-center ring-1 transition ${
+                    active ? "shadow-[0_0_16px_-3px_rgba(56,189,248,0.6)] ring-2 ring-brand" : "ring-white/15 group-hover:ring-white/35"
+                  }`}
+                  style={{ backgroundImage: `url("${swatchTile(bm.key)}")`, backgroundColor: bm.bg }}
+                  aria-hidden="true"
+                />
+                <span className="min-w-0">
+                  <span className={`block truncate text-[11px] font-semibold leading-tight ${active ? "text-brand" : "text-ink"}`}>{t(bm.labelKey)}</span>
+                  <span className="block truncate text-[10px] leading-tight text-ink-dim">{t(bm.descKey)}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

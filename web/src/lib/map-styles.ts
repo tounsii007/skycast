@@ -26,6 +26,8 @@ export interface Basemap {
   key: BasemapKey;
   /** i18n key for the human label shown on the style swatch. */
   labelKey: string;
+  /** i18n key for the one-line description under the label (Apple-Maps-style card). */
+  descKey: string;
   /** Base raster tile URL templates (proxied). For `livesat` see baseTilesFor(). */
   base: string[];
   /** Separate labels raster, or null when the base is already labelled. */
@@ -57,6 +59,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
   satellite: {
     key: "satellite",
     labelKey: "map.layerSatellite", // reuse the existing "Satellite" key (all 30 locales)
+    descKey: "map.desc.satellite",
     base: esri("imagery"),
     labels: carto("dark_only_labels"),
     bg: "#05070f",
@@ -67,6 +70,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
   dark: {
     key: "dark",
     labelKey: "map.styleDark",
+    descKey: "map.desc.dark",
     base: carto("dark_nolabels"),
     labels: carto("dark_only_labels"),
     bg: "#05070f",
@@ -77,6 +81,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
   light: {
     key: "light",
     labelKey: "map.styleLight",
+    descKey: "map.desc.light",
     base: carto("light_nolabels"),
     labels: carto("light_only_labels"),
     bg: "#e6ebf2",
@@ -87,6 +92,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
   streets: {
     key: "streets",
     labelKey: "map.styleStreets",
+    descKey: "map.desc.streets",
     base: esri("street"),
     labels: null,
     bg: "#e8e6df",
@@ -97,6 +103,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
   terrain: {
     key: "terrain",
     labelKey: "map.styleTerrain",
+    descKey: "map.desc.terrain",
     base: esri("topo"),
     labels: null,
     bg: "#dfe3da",
@@ -107,6 +114,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
   ocean: {
     key: "ocean",
     labelKey: "map.styleOcean",
+    descKey: "map.desc.ocean",
     base: esri("ocean"),
     labels: carto("dark_only_labels"),
     bg: "#0c2436",
@@ -117,6 +125,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
   natgeo: {
     key: "natgeo",
     labelKey: "map.styleNatGeo",
+    descKey: "map.desc.natgeo",
     base: esri("natgeo"),
     labels: null,
     bg: "#e4dfd2",
@@ -127,6 +136,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
   livesat: {
     key: "livesat",
     labelKey: "map.styleLiveSat",
+    descKey: "map.desc.livesat",
     base: [], // computed per-day in baseTilesFor()
     labels: carto("dark_only_labels"),
     bg: "#05070f",
