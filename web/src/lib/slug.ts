@@ -28,6 +28,19 @@ export function countrySlugFromCode(cc: string): string {
   }
 }
 
+/** Client-safe canonical city weather URL from a CANONICAL (English) place name and
+ *  ISO-2 country code — the 2-level /weather/<country>/<city> form, which the server
+ *  resolver (resolveCityPath) always accepts (it maps a bare slug to the most-populous
+ *  same-name city). Lets the dashboard nearby/surroundings/world chips be REAL crawlable
+ *  links (SEO + a11y + open-in-new-tab) instead of pure client-side buttons, without
+ *  pulling in the server-only 50 MB locations dataset. Returns "" if either part is
+ *  empty (caller should then omit href rather than emit a self-linking href=""). */
+export function cityWeatherPath(name: string, countryCode: string): string {
+  const cs = countrySlugFromCode(countryCode);
+  const city = slugify(name);
+  return cs && city ? `/weather/${cs}/${city}` : "";
+}
+
 /** Canonical compare slug for two tokens: ALWAYS alphabetically ordered, so the same
  *  pair maps to ONE URL regardless of which city is "current" or the click order
  *  (a-vs-b and b-vs-a collapse to one). Pure — shared by the client compare view and

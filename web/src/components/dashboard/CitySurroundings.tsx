@@ -25,6 +25,7 @@ import { useDestinationBriefs } from "@/lib/hooks";
 import { localizedCity, canonicalCityName } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
+import { cityWeatherPath } from "@/lib/slug";
 import { sliceNearby, fetchNearbyCandidates, type NearbyCandidate } from "@/lib/nearby-slice";
 import type { Destination } from "@/lib/travel-data";
 import type { GeoPlace } from "@/lib/types";
@@ -128,12 +129,20 @@ export function CitySurroundings() {
             temp != null
               ? t("tip.currentTemp").replace("{city}", cityName).replace("{temp}", fmtTemp(temp, units, true, tag))
               : cityName;
+          // Real crawlable link to the city's weather page (SEO + a11y + open-in-new-tab).
+          // A plain left-click keeps the instant in-app switch (setPlace); modified clicks
+          // (new tab / window) fall through to the browser and navigate the href. The
+          // hover label rides on <Tip> (the app's styled title= replacement), so no native
+          // title= here — just aria-label for the accessible name.
+          const href = cityWeatherPath(d.name, d.countryCode);
           return (
             <Tip key={`${d.name}-${d.lat}-${d.lon}`} wide label={tip}>
-              <button
-                type="button"
+              <a
+                href={href || undefined}
                 aria-label={tip}
-                onClick={() => {
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
                   setPlace(geoFrom(d, place.timezone));
                   if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
@@ -146,7 +155,7 @@ export function CitySurroundings() {
                     {fmtTemp(temp, units, true, tag)}
                   </span>
                 )}
-              </button>
+              </a>
             </Tip>
           );
         })}

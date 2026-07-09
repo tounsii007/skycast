@@ -19,6 +19,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { localizedCity } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
+import { cityWeatherPath } from "@/lib/slug";
 import { fetchNearbyCandidates, type NearbyCandidate } from "@/lib/nearby-slice";
 import type { Destination } from "@/lib/travel-data";
 import type { GeoPlace } from "@/lib/types";
@@ -102,12 +103,16 @@ export function NearbyCities() {
             temp != null
               ? t("tip.currentTemp").replace("{city}", cityName).replace("{temp}", fmtTemp(temp, units, true, tag))
               : cityName;
+          // Real crawlable link (SEO + a11y); plain left-click keeps the in-app switch.
+          const href = cityWeatherPath(d.name, d.countryCode);
           return (
             <Tip key={`${d.name}-${d.lat}-${d.lon}`} wide label={tip}>
-              <button
-                type="button"
+              <a
+                href={href || undefined}
                 aria-label={tip}
-                onClick={() => {
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
                   setPlace(geoFrom(d, place.timezone));
                   if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
@@ -120,7 +125,7 @@ export function NearbyCities() {
                     {fmtTemp(temp, units, true, tag)}
                   </span>
                 )}
-              </button>
+              </a>
             </Tip>
           );
         })}
