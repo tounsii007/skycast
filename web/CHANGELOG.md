@@ -9,8 +9,17 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.11 — 2026-07-09
+
+- Added: **web/seo:** FAQ professionell & distinkt — Messwert-, Guidance- & Erklär-Antwort, 34 Sprachen (c6ae864)
+
+## v1.5.10 — 2026-07-09
+
+- Added: **web/seo:** AQI-Trend mit Hover-Tooltip + professioneller Wert-Marker auf der Skala (b8d1399)
+
 ## v1.5.9 — 2026-07-09
 
+- Docs: **web:** Changelog neu generiert (08bbb94)
 - Added: **web/seo:** „Weltweit"-Liste rotiert bei jedem Refresh + touristische Inseln/Ziele (7115bc5)
 
 ## v1.5.8 — 2026-07-09
