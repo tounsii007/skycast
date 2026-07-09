@@ -9,8 +9,22 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.5 — 2026-07-09
+
+- Fixed: **web/seo:** AQI/Pollen lösen jeden Ort auf wie die Wetterseite — kein 404-Mismatch (9c60885)
+
+## v1.5.4 — 2026-07-09
+
+- Added: **web/seo:** Pollen-Seite modernisiert — 4-Tage-Ausblick + Stundenverlauf (0024405)
+
+## v1.5.3 — 2026-07-09
+
+- Added: **web/seo:** Luftqualitäts-Seite modernisiert — EU-AQI, 24-h-Trend, Schadstoff-Spitzen (81a663f)
+- Added: **accuracy:** integrate radar nowcast into /api/forecast near-term precip (Topic A iter 2) — web v1.5.3 (dee11f3)
+
 ## v1.5.2 — 2026-07-09
 
+- Docs: **web:** Changelog neu generiert (825cff0)
 - Fixed: **web/seo:** lokalisierte Landing-Seiten für air-quality/pollen/best-weather → kein 404 im Menü (d82ca35)
 - Added: **accuracy:** nowcast-blend algorithm (Topic A iter 1) — web v1.5.2 (b187cfd)
 
@@ -810,10 +824,6 @@ series occasionally interleaves where a shared file was touched.
 ## v1.3.26 — 2026-06-30
 
 - Added: **i18n/region:** localize admin1/region names for ar/fa (2b7db6a)
-
-## v1.5.3 — 2026-06-29
-
-- Added: **accuracy:** integrate radar nowcast into /api/forecast near-term precip (Topic A iter 2) — web v1.5.3 (dee11f3)
 
 ## 2026-06-29 (pre-versioning) — 2026-06-29
 
