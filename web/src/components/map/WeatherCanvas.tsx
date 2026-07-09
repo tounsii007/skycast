@@ -269,6 +269,13 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
       fieldOff.height = rh;
       const img = fieldOctx.createImageData(rw, rh);
       const data = img.data;
+      // Shepard smoothing term: soften the 1/d² weight to 1/(d²+SOFT) so a sample
+      // point no longer forms a sharp "bullseye" peak — that peaky kernel is what
+      // made the old field read as blotches/blobs. SOFT scales with the on-screen
+      // grid spacing so the field stays smooth (creamy gradients, no hard edges)
+      // yet still resolves the real temperature structure at any zoom.
+      const spacing = Math.sqrt((w * h) / np);
+      const SOFT = (spacing * 0.62) * (spacing * 0.62);
       for (let py = 0; py < rh; py++) {
         for (let px = 0; px < rw; px++) {
           const cx = (px + 0.5) * CELL;
@@ -279,12 +286,7 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
             const dx = proj[k].x - cx;
             const dy = proj[k].y - cy;
             const d2 = dx * dx + dy * dy;
-            if (d2 < 1) {
-              wsum = 1;
-              vsum = proj[k].v;
-              break;
-            }
-            const wk = 1 / d2;
+            const wk = 1 / (d2 + SOFT);
             wsum += wk;
             vsum += wk * proj[k].v;
           }
@@ -310,7 +312,11 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
       ctx.filter = `blur(${Math.min(9, CELL * 0.7)}px)`;
-      ctx.globalAlpha = ly === "temp" ? Math.min(0.88, 0.5 + op * 0.45) : Math.min(1, op + 0.1);
+      // Temperature stays 40–55 % transparent so the terrain/relief of the basemap
+      // (mountains, coastlines, rivers) reads clearly THROUGH the heat field —
+      // it's a tint over the map, not an opaque sheet. Clouds keep their heavier
+      // coverage alpha.
+      ctx.globalAlpha = ly === "temp" ? Math.min(0.6, 0.36 + op * 0.3) : Math.min(1, op + 0.1);
       ctx.drawImage(fieldOff, 0, 0, rw, rh, 0, 0, w, h);
       ctx.restore();
       ctx.globalAlpha = 1;

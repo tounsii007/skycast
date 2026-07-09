@@ -38,7 +38,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { prunePillOverlaps } from "@/lib/pill-overlap";
 import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { layerSpec } from "@/lib/outlook-layers";
+import { layerSpec, tempLegendStops } from "@/lib/outlook-layers";
 import type { City } from "@/lib/world-cities";
 import { fetchMapCities, fetchCountryAnchors, type CountryAnchor } from "@/lib/map-cities-client";
 import {
@@ -984,7 +984,7 @@ export function WeatherMap() {
   const legendFor = {
     precip: { title: t("map.legPrecip"), unit: "mm/h", stops: ["#3fb6ff", "#39e0d0", "#7ee06a", "#ffd24c", "#ff5d6c", "#b69cff"], ticks: [0.2, 1, 5, 25].map((v) => fmtNum(v, tag, { maximumFractionDigits: 1 })) },
     clouds: { title: t("map.legClouds"), unit: "%", stops: ["#0b1020", "#3a4a6a", "#8aa0c0", "#e2ecff"], ticks: [0, 50, 100].map((v) => fmtNum(v, tag)) },
-    temp: { title: t("map.layerTemp"), unit: tempU, stops: [...layerSpec("temp").rampHex], ticks: [-10, 10, 25, 40].map((c) => fmtTemp(c, units, true, tag)) },
+    temp: { title: t("map.layerTemp"), unit: tempU, stops: tempLegendStops.map((s) => `${s.hex} ${s.pos}%`), ticks: [-30, -20, -10, 0, 10, 20, 30, 40, 50].map((c) => fmtTemp(c, units, true, tag)), wide: true },
     wind: { title: t("map.legWind"), unit: spdU, stops: ["#78beff", "#78e6c8", "#ffd24c", "#ff5d6c"], ticks: [0, 20, 40, 60].map((k) => fmtSpeed(k, units, tag)) },
   };
 
@@ -1168,7 +1168,9 @@ export function WeatherMap() {
         </div>
       )}
 
-      {/* Overlay switcher (top-left) */}
+      {/* Layer switcher (top-left) — a SLIM icon rail so it stays out of the map's
+          way: square icon buttons, name in tooltip + aria-label only. The map is
+          the hero; the controls recede. */}
       <div className="pointer-events-auto absolute start-4 top-4 z-10 flex flex-col gap-1 rounded-2xl glass-strong p-1.5">
         {OVERLAYS.map((o) => (
           <button
@@ -1177,7 +1179,7 @@ export function WeatherMap() {
             title={t(o.labelKey)}
             aria-label={t(o.labelKey)}
             aria-pressed={overlay === o.key}
-            className={`relative flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+            className={`relative grid size-10 place-items-center rounded-xl transition-colors ${
               overlay === o.key ? "text-brand" : "text-ink-soft hover:bg-veil hover:text-ink"
             }`}
           >
@@ -1191,8 +1193,7 @@ export function WeatherMap() {
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
-            <o.icon className="size-4" />
-            <span className="hidden sm:inline">{t(o.labelKey)}</span>
+            <o.icon className="size-[18px]" />
           </button>
         ))}
       </div>
@@ -1378,23 +1379,31 @@ function MapPinnedIcon() {
   );
 }
 
-function Legend({ title, stops, ticks, unit, anchors }: { title: string; stops: string[]; ticks: string[]; unit?: string; anchors?: [string, string] }) {
+function Legend({ title, stops, ticks, unit, anchors, wide }: { title: string; stops: string[]; ticks: string[]; unit?: string; anchors?: [string, string]; wide?: boolean }) {
   // Pinned LTR: the colour ramp is a fixed `linear-gradient(90deg, …)`, so its
   // tick / anchor rows must lay out left-to-right too, or they desync in RTL.
+  // `wide` is the premium temperature legend — a large horizontal colour bar
+  // (~300 px, clamped on phones) reading the full −30…50 °C scale at a glance.
+  const barW = wide ? "w-[min(310px,74vw)]" : "w-36";
   return (
     <div dir="ltr">
       <div className="mb-1 flex items-baseline justify-between gap-3">
         <span className="font-semibold text-ink">{title}</span>
         {unit && <span className="text-[10px] font-medium text-ink-dim">{unit}</span>}
       </div>
-      <div role="img" aria-label={legendAriaLabel(title, ticks, unit)} className="h-2 w-36 rounded-full" style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }} />
-      <div className="mt-0.5 flex w-36 justify-between tnum text-[10px] text-ink-dim">
+      <div
+        role="img"
+        aria-label={legendAriaLabel(title, ticks, unit)}
+        className={`${wide ? "h-2.5" : "h-2"} ${barW} rounded-full ring-1 ring-white/15`}
+        style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }}
+      />
+      <div className={`mt-1 flex ${barW} justify-between tnum ${wide ? "text-[9px]" : "text-[10px]"} text-ink-dim`}>
         {ticks.map((tk, i) => (
           <span key={i}>{tk}</span>
         ))}
       </div>
       {anchors && (
-        <div className="mt-0.5 flex w-36 justify-between text-[10px] font-medium text-ink-dim/70">
+        <div className={`mt-0.5 flex ${barW} justify-between text-[10px] font-medium text-ink-dim/70`}>
           <span>{anchors[0]}</span>
           <span>{anchors[1]}</span>
         </div>

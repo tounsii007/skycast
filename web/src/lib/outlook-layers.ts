@@ -58,20 +58,45 @@ const WIND_STOPS: readonly [number, RGB][] = [
   [90, [255, 93, 108]],
 ];
 
-// Temperature (°C) — a BOLD broadcast ramp for the outlook map: cold violet/blue
-// → green → yellow, then CLEAR RED from ~34 °C and deep red by 40 °C, so a hot
-// day reads unmistakably red (the app-wide tempRgb tops out at a soft coral and
-// is kept for the rest of the UI).
+// Temperature (°C) — a full meteorological ramp (Ventusky/Windy-inspired) spanning
+// the real-world range −30…50 °C: deep VIOLET for extreme cold → indigo → blue →
+// light blue → TURQUOISE at freezing → green → yellow → orange → red → dark red →
+// a white-hot magenta/white at the top for extreme heat. Anchored on absolute °C
+// (not a relative broadcast stretch) so the SAME colour always means the same
+// temperature on every view, and smooth enough that the IDW raster reads as a
+// continuous field rather than banded blobs.
 const TEMP_STOPS: readonly [number, RGB][] = [
-  [-10, [124, 92, 255]],
-  [0, [76, 123, 255]],
-  [8, [57, 224, 208]],
-  [16, [126, 224, 106]],
-  [22, [255, 210, 76]],
-  [28, [255, 138, 56]],
-  [34, [246, 56, 56]],
-  [40, [190, 16, 30]],
+  [-30, [142, 68, 173]], // amethyst — extreme cold
+  [-24, [116, 72, 194]],
+  [-18, [78, 82, 210]], // indigo
+  [-12, [50, 108, 224]], // dark blue
+  [-6, [48, 148, 236]], // blue
+  [0, [96, 198, 238]], // light blue — freezing
+  [5, [104, 216, 205]], // turquoise
+  [10, [120, 214, 158]], // aqua-green
+  [15, [164, 214, 110]], // green
+  [20, [220, 216, 100]], // yellow-green
+  [24, [248, 206, 78]], // yellow
+  [28, [250, 168, 60]], // orange
+  [32, [246, 122, 52]], // deep orange
+  [36, [236, 78, 52]], // red-orange
+  [40, [212, 40, 46]], // red
+  [45, [158, 22, 44]], // dark red
+  [48, [206, 74, 128]], // magenta
+  [50, [244, 226, 234]], // white-hot — extreme heat
 ];
+
+/** Absolute range the temperature ramp is anchored on (°C). The map legend maps
+ *  its gradient + ticks onto exactly this span. */
+export const TEMP_RANGE = { min: -30, max: 50 } as const;
+
+/** Legend gradient stops for the temperature ramp: each colour with its exact
+ *  position (%) inside TEMP_RANGE, so the legend bar is colour-accurate (not just
+ *  evenly spaced) and always matches what the raster paints at a given °C. */
+export const tempLegendStops: readonly { hex: string; pos: number }[] = TEMP_STOPS.map(([v, c]) => ({
+  hex: toHex(c),
+  pos: Math.round(((v - TEMP_RANGE.min) / (TEMP_RANGE.max - TEMP_RANGE.min)) * 100),
+}));
 
 const precipRamp = makeRamp(PRECIP_STOPS);
 const cloudRamp = makeRamp(CLOUD_STOPS);
