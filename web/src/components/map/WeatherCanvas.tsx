@@ -21,6 +21,9 @@ interface Props {
   gridN: number;
   bounds: FieldBounds | null;
   opacity: number;
+  /** Whether the active basemap is a LIGHT one — selects the high-contrast wind
+   *  palette so the flow stays clearly visible over pale streets/terrain maps. */
+  lightBase?: boolean;
 }
 
 interface Particle {
@@ -34,12 +37,22 @@ interface Particle {
   sy: number;
 }
 
-/** Wind-speed (km/h) → calm-blue → amber → red, like modern weather maps. */
-const SPEED_STOPS: [number, [number, number, number]][] = [
+// Wind-speed (km/h) → colour ramp. TWO palettes so the flow stays high-contrast on
+// ANY basemap: bright cool→warm tones on DARK bases (satellite/dark/ocean), and DEEP
+// SATURATED tones on LIGHT bases (light/streets/terrain/NatGeo) — a pale-blue calm
+// particle is essentially invisible on a bright street map, so light bases get a
+// deep-blue→teal→orange→crimson ramp that reads clearly over pale terrain.
+const SPEED_STOPS_DARK: [number, [number, number, number]][] = [
   [0, [120, 190, 255]],
   [20, [120, 230, 200]],
   [40, [255, 210, 76]],
   [65, [255, 93, 108]],
+];
+const SPEED_STOPS_LIGHT: [number, [number, number, number]][] = [
+  [0, [21, 101, 216]],
+  [20, [0, 150, 120]],
+  [40, [214, 108, 0]],
+  [65, [190, 18, 52]],
 ];
 
 // Particles only ever take one of a handful of distinct stroke colors, so
@@ -48,17 +61,17 @@ const SPEED_STOPS: [number, [number, number, number]][] = [
 // per-call array or string allocation (was ~2400 allocs/frame).
 const SPEED_BUCKET_KMH = 2; // 1 bucket per 2 km/h
 const SPEED_MAX_KMH = 120;
-const SPEED_LUT: string[] = (() => {
+function buildSpeedLUT(stops: [number, [number, number, number]][]): string[] {
   const n = Math.ceil(SPEED_MAX_KMH / SPEED_BUCKET_KMH) + 1;
   const lut = new Array<string>(n);
   for (let bi = 0; bi < n; bi++) {
     const s = bi * SPEED_BUCKET_KMH;
-    let lo = SPEED_STOPS[0];
-    let hi = SPEED_STOPS[SPEED_STOPS.length - 1];
-    for (let i = 0; i < SPEED_STOPS.length - 1; i++) {
-      if (s >= SPEED_STOPS[i][0] && s <= SPEED_STOPS[i + 1][0]) {
-        lo = SPEED_STOPS[i];
-        hi = SPEED_STOPS[i + 1];
+    let lo = stops[0];
+    let hi = stops[stops.length - 1];
+    for (let i = 0; i < stops.length - 1; i++) {
+      if (s >= stops[i][0] && s <= stops[i + 1][0]) {
+        lo = stops[i];
+        hi = stops[i + 1];
         break;
       }
     }
@@ -70,12 +83,14 @@ const SPEED_LUT: string[] = (() => {
     lut[bi] = `rgb(${r},${g},${b})`;
   }
   return lut;
-})();
-function speedColor(s: number): string {
+}
+const SPEED_LUT_DARK = buildSpeedLUT(SPEED_STOPS_DARK);
+const SPEED_LUT_LIGHT = buildSpeedLUT(SPEED_STOPS_LIGHT);
+function speedColor(s: number, lut: string[]): string {
   let bi = Math.round(s / SPEED_BUCKET_KMH);
   if (bi < 0) bi = 0;
-  else if (bi >= SPEED_LUT.length) bi = SPEED_LUT.length - 1;
-  return SPEED_LUT[bi];
+  else if (bi >= lut.length) bi = lut.length - 1;
+  return lut[bi];
 }
 
 /**
@@ -83,7 +98,7 @@ function speedColor(s: number): string {
  * on a canvas glued to the MapLibre viewport. Precipitation is handled by the
  * map's RainViewer raster tiles, so this canvas hides for that layer.
  */
-export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Props) {
+export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, lightBase }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<Particle[]>([]);
   const rafRef = useRef(0);
@@ -93,8 +108,8 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
   // throttled when data refreshes.
   const perfScaleRef = useRef(1);
   // Latest props for the imperative render loop (avoids re-binding listeners).
-  const stateRef = useRef({ layer, points, gridN, bounds, opacity });
-  stateRef.current = { layer, points, gridN, bounds, opacity };
+  const stateRef = useRef({ layer, points, gridN, bounds, opacity, lightBase });
+  stateRef.current = { layer, points, gridN, bounds, opacity, lightBase };
   // Imperative API set up inside the map effect, called by the prop effects below.
   const apiRef = useRef<{ start: () => void; refreshData: () => void } | null>(null);
 
@@ -319,7 +334,8 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
      * map.project() per particle instead of two.
      */
     const stepParticles = (dtFactor = 1) => {
-      const { bounds: b, opacity: op } = stateRef.current;
+      const { bounds: b, opacity: op, lightBase } = stateRef.current;
+      const lut = lightBase ? SPEED_LUT_LIGHT : SPEED_LUT_DARK;
       const el = map.getContainer();
       const w = el.clientWidth, h = el.clientHeight;
       if (!b) return;
@@ -334,9 +350,11 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
       ctx.globalCompositeOperation = "source-over";
 
       const k = 0.0017 * Math.pow(2, 5 - map.getZoom()) * dtFactor;
-      ctx.lineWidth = 1.35;
+      // Thicker strokes + a higher opacity floor read clearly on EVERY basemap
+      // (the old 1.35px / 0.5-alpha lines were faint over bright or busy maps).
+      ctx.lineWidth = 1.9;
       ctx.lineCap = "round";
-      ctx.globalAlpha = Math.min(1, 0.5 + op * 0.45);
+      ctx.globalAlpha = Math.min(1, 0.66 + op * 0.34);
       let curColor = "";
       for (const p of particlesRef.current) {
         if (!sampleUV(p.lng, p.lat)) {
@@ -353,7 +371,7 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity }: Pr
           ay = a.y;
         }
         const c = project(lng2, lat2);
-        const color = speedColor(Math.sqrt(u * u + v * v));
+        const color = speedColor(Math.sqrt(u * u + v * v), lut);
         if (color !== curColor) {
           ctx.strokeStyle = color;
           curColor = color;

@@ -1006,7 +1006,7 @@ export function WeatherMap() {
       </div>
 
       {/* Animated weather field overlay (temp / clouds / wind) */}
-      <WeatherCanvas map={mapInstance} layer={fieldLayer} points={points} gridN={GRID_N} bounds={sampleBounds} opacity={opacity} />
+      <WeatherCanvas map={mapInstance} layer={fieldLayer} points={points} gridN={GRID_N} bounds={sampleBounds} opacity={opacity} lightBase={BASEMAPS[basemap].light} />
 
       {/* Ambient weather animation for the focused area — only in the calm
           "cities" mode (overlay none), so it never competes with radar/fields. */}
