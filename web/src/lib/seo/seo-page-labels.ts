@@ -48,3 +48,31 @@ const AQI_UI: Record<PageLang, Record<AqiUiKey, string>> = {
 export function aqiUi(lang: PageLang, key: AqiUiKey): string {
   return (AQI_UI[lang] ?? AQI_UI.en)[key];
 }
+
+export type PollenUiKey = "outlook";
+
+// "4-day outlook" heading for the pollen forecast strip — native across all 34 languages.
+const POLLEN_UI: Record<PageLang, Record<PollenUiKey, string>> = {
+  en: { outlook: "4-day outlook" }, de: { outlook: "4-Tage-Ausblick" },
+  es: { outlook: "Previsión a 4 días" }, fr: { outlook: "Prévisions sur 4 jours" },
+  it: { outlook: "Previsioni a 4 giorni" }, pt: { outlook: "Previsão de 4 dias" },
+  ca: { outlook: "Previsió a 4 dies" }, ro: { outlook: "Prognoză pe 4 zile" },
+  nl: { outlook: "Verwachting voor 4 dagen" }, sv: { outlook: "4-dygnsprognos" },
+  da: { outlook: "4-døgnsprognose" }, nb: { outlook: "4-dagersvarsel" },
+  is: { outlook: "4 daga spá" }, fi: { outlook: "4 päivän ennuste" },
+  pl: { outlook: "Prognoza na 4 dni" }, ru: { outlook: "Прогноз на 4 дня" },
+  uk: { outlook: "Прогноз на 4 дні" }, cs: { outlook: "Předpověď na 4 dny" },
+  sk: { outlook: "Predpoveď na 4 dni" }, sl: { outlook: "4-dnevna napoved" },
+  hr: { outlook: "Prognoza za 4 dana" }, bg: { outlook: "Прогноза за 4 дни" },
+  lv: { outlook: "4 dienu prognoze" }, et: { outlook: "4 päeva prognoos" },
+  lt: { outlook: "4 dienų prognozė" }, hu: { outlook: "4 napos előrejelzés" },
+  el: { outlook: "Πρόγνωση 4 ημερών" }, tr: { outlook: "4 günlük tahmin" },
+  ar: { outlook: "توقعات 4 أيام" }, fa: { outlook: "پیش‌بینی ۴ روزه" },
+  ja: { outlook: "4日間予報" }, zh: { outlook: "未来4天预报" },
+  ko: { outlook: "4일 예보" }, vi: { outlook: "Dự báo 4 ngày" },
+};
+
+/** Localized short UI label for the modernized pollen page (falls back to English). */
+export function pollenUi(lang: PageLang, key: PollenUiKey): string {
+  return (POLLEN_UI[lang] ?? POLLEN_UI.en)[key];
+}

@@ -6,7 +6,7 @@ import { Flower2, Leaf, Sprout, TreeDeciduous, TreePine, Trees, Wheat, type Luci
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { getAirQualityDirect } from "@/lib/forecast-server";
+import { getAirQualityExtended } from "@/lib/forecast-server";
 import { ACCENTS } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -14,6 +14,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -48,14 +49,14 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   const weatherHref = `${prefix}${cityPath(city)}`;
   const aqiHref = `${prefix}/air-quality/${slug.join("/")}`;
 
-  let air: Awaited<ReturnType<typeof getAirQualityDirect>> | null = null;
+  let ext: Awaited<ReturnType<typeof getAirQualityExtended>> | null = null;
   try {
-    air = await getAirQualityDirect(city.lat, city.lon);
+    ext = await getAirQualityExtended(city.lat, city.lon);
   } catch {
-    air = null;
+    ext = null;
   }
 
-  const p = air?.pollen;
+  const p = ext?.current.pollen;
   const rows = TYPES.map((key) => {
     const grains = p?.[key];
     const rank = pollenRank(grains);
@@ -66,6 +67,22 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   // Aggregate stats across all allergens today.
   const activeCount = rows.filter((row) => row.rank >= 1).length;
   const totalGrains = rows.reduce((s, row) => s + (row.grains ?? 0), 0);
+
+  // Multi-day outlook: for each forecast day, the WORST allergen (highest risk rank) — the
+  // at-a-glance "is it getting better or worse" strip that a current-only page can't show.
+  const outlook = (ext?.pollenDays ?? []).map((d) => {
+    const top = TYPES.map((k) => ({ key: k, rank: pollenRank(d[k] ?? undefined) })).reduce((a, b) => (b.rank > a.rank ? b : a));
+    return { date: d.key, topKey: top.key, rank: top.rank, color: RANK_COLOR[top.rank], label: ps(lang, `pollen.risk.${top.rank}`) };
+  });
+  // Today's hourly pollen — the peak allergen rank + total grain load per hour, for a
+  // rise-and-fall strip (pollen typically peaks mid-morning).
+  const hourly = (ext?.pollenHours ?? []).map((h) => {
+    const rank = TYPES.reduce((m, k) => Math.max(m, pollenRank(h[k] ?? undefined)), 0);
+    const total = TYPES.reduce((s, k) => s + (h[k] ?? 0), 0);
+    return { t: h.key, rank, total, color: RANK_COLOR[rank] };
+  });
+  const hourlyMax = Math.max(1, ...hourly.map((h) => h.total));
+  const weekday = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
 
   const advice = !hasData
     ? ps(lang, "pollen.adviceNone", { city: cityName })
@@ -136,6 +153,50 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
                 style={{ flexGrow: r.rank > 0 ? r.rank : 0.1, background: r.rank > 0 ? r.color : "transparent" }}
               />
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* 4-day outlook — worst allergen per day, so allergy sufferers can plan ahead
+          (the current-only page could never show whether tomorrow is better or worse). */}
+      {outlook.length > 1 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="mb-3 text-sm font-semibold text-ink">{pollenUi(lang, "outlook")}</h2>
+          <div className="grid grid-cols-4 gap-2">
+            {outlook.map((d) => (
+              <div key={d.date} className="metric-tile flex flex-col items-center gap-1.5 px-2 py-3 text-center">
+                <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{weekday(d.date)}</span>
+                <span className="size-7 rounded-full" style={{ background: `${d.color}22`, border: `2px solid ${d.color}` }} aria-hidden="true" />
+                <span className="text-[11px] font-semibold" style={{ color: d.rank > 0 ? d.color : undefined }}>{d.label}</span>
+                {d.rank > 0 && <span className="w-full truncate text-[10px] text-ink-dim">{ps(lang, `pollen.type.${d.topKey}`)}</span>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Today's hourly pollen curve — total grain load per hour, coloured by the peak
+          allergen risk; pollen typically peaks in the late morning. */}
+      {hasData && hourly.length > 1 && (
+        <section className="rounded-3xl glass p-5">
+          <h2 className="mb-3 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
+          <div className="flex h-16 items-end gap-[3px]" dir="ltr">
+            {hourly.map((h) => {
+              const pct = Math.max(4, Math.round((h.total / hourlyMax) * 100));
+              return (
+                <div
+                  key={h.t}
+                  className="flex-1 rounded-t-sm"
+                  style={{ height: `${pct}%`, background: h.rank > 0 ? h.color : "#5b6b8c", opacity: 0.9 }}
+                  title={`${h.t.slice(11, 16)} · ${fmtNum(round(h.total), bcp)}/m³`}
+                />
+              );
+            })}
+          </div>
+          <div className="mt-1 flex justify-between text-[9px] tnum text-ink-dim" dir="ltr">
+            <span>{hourly[0]?.t.slice(11, 16)}</span>
+            <span>{hourly[Math.floor(hourly.length / 2)]?.t.slice(11, 16)}</span>
+            <span>{hourly[hourly.length - 1]?.t.slice(11, 16)}</span>
           </div>
         </section>
       )}
