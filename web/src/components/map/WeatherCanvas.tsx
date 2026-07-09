@@ -24,6 +24,9 @@ interface Props {
   /** Whether the active basemap is a LIGHT one — selects the high-contrast wind
    *  palette so the flow stays clearly visible over pale streets/terrain maps. */
   lightBase?: boolean;
+  /** Draw 5 °C isotherm contour lines over the temperature field (optional) so the
+   *  gradient's structure — where it's steep, where it's flat — reads at a glance. */
+  isotherms?: boolean;
 }
 
 interface Particle {
@@ -98,7 +101,7 @@ function speedColor(s: number, lut: string[]): string {
  * on a canvas glued to the MapLibre viewport. Precipitation is handled by the
  * map's RainViewer raster tiles, so this canvas hides for that layer.
  */
-export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, lightBase }: Props) {
+export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, lightBase, isotherms }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<Particle[]>([]);
   const rafRef = useRef(0);
@@ -108,8 +111,8 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
   // throttled when data refreshes.
   const perfScaleRef = useRef(1);
   // Latest props for the imperative render loop (avoids re-binding listeners).
-  const stateRef = useRef({ layer, points, gridN, bounds, opacity, lightBase });
-  stateRef.current = { layer, points, gridN, bounds, opacity, lightBase };
+  const stateRef = useRef({ layer, points, gridN, bounds, opacity, lightBase, isotherms });
+  stateRef.current = { layer, points, gridN, bounds, opacity, lightBase, isotherms };
   // Imperative API set up inside the map effect, called by the prop effects below.
   const apiRef = useRef<{ start: () => void; refreshData: () => void } | null>(null);
 
@@ -234,6 +237,9 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
     // Reused offscreen canvas for the low-res IDW field raster.
     let fieldOff: HTMLCanvasElement | null = null;
     let fieldOctx: CanvasRenderingContext2D | null = null;
+    // Raw interpolated field values (temperature °C) at each raster cell, kept so
+    // the isotherm pass can contour the SAME field the colours came from.
+    let valGrid: Float32Array | null = null;
 
     /* Temperature / cloud field as a SMOOTH inverse-distance-weighted raster
      * (1/d² over the projected grid), blurred + upscaled — a clean continuous
@@ -276,6 +282,9 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
       // yet still resolves the real temperature structure at any zoom.
       const spacing = Math.sqrt((w * h) / np);
       const SOFT = (spacing * 0.62) * (spacing * 0.62);
+      const wantIso = ly === "temp" && stateRef.current.isotherms;
+      if (wantIso && (!valGrid || valGrid.length !== rw * rh)) valGrid = new Float32Array(rw * rh);
+      let fMin = Infinity, fMax = -Infinity;
       for (let py = 0; py < rh; py++) {
         for (let px = 0; px < rw; px++) {
           const cx = (px + 0.5) * CELL;
@@ -291,6 +300,11 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
             vsum += wk * proj[k].v;
           }
           const val = wsum ? vsum / wsum : 0;
+          if (wantIso && valGrid) {
+            valGrid[py * rw + px] = val;
+            if (val < fMin) fMin = val;
+            if (val > fMax) fMax = val;
+          }
           const o = (py * rw + px) * 4;
           if (ly === "temp") {
             const [r, g, bl] = ramp(val);
@@ -321,6 +335,58 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
       ctx.restore();
       ctx.globalAlpha = 1;
       ctx.filter = "none";
+
+      // ── Isotherms ─────────────────────────────────────────────────────────
+      // Crisp 5 °C contour lines over the temperature field (marching squares on
+      // the same interpolated grid the colours came from), so the reader sees the
+      // gradient's SHAPE — tight bands = a sharp front, wide bands = a calm mass.
+      // Drawn after the blurred fill, unblurred, as one batched path stroked twice
+      // (soft dark underlay + light core) so the lines stay legible on any colour.
+      if (wantIso && valGrid && Number.isFinite(fMin) && fMax - fMin > 0.5) {
+        const STEP = 5;
+        const t0 = Math.ceil(fMin / STEP) * STEP;
+        const t1 = Math.floor(fMax / STEP) * STEP;
+        const iso = new Path2D();
+        const seg = (ax: number, ay: number, bx: number, by: number) => {
+          iso.moveTo((ax + 0.5) * CELL, (ay + 0.5) * CELL);
+          iso.lineTo((bx + 0.5) * CELL, (by + 0.5) * CELL);
+        };
+        for (let T = t0; T <= t1; T += STEP) {
+          for (let py = 0; py < rh - 1; py++) {
+            for (let px = 0; px < rw - 1; px++) {
+              const tl = valGrid[py * rw + px];
+              const tr = valGrid[py * rw + px + 1];
+              const br = valGrid[(py + 1) * rw + px + 1];
+              const bl = valGrid[(py + 1) * rw + px];
+              const ci = (tl > T ? 8 : 0) | (tr > T ? 4 : 0) | (br > T ? 2 : 0) | (bl > T ? 1 : 0);
+              if (ci === 0 || ci === 15) continue;
+              // Edge crossings (linear interpolation) in raster coords.
+              const top = px + (T - tl) / (tr - tl || 1e-6);
+              const rgt = py + (T - tr) / (br - tr || 1e-6);
+              const bot = px + (T - bl) / (br - bl || 1e-6);
+              const lft = py + (T - tl) / (bl - tl || 1e-6);
+              switch (ci) {
+                case 1: case 14: seg(px, lft, bot, py + 1); break;
+                case 2: case 13: seg(bot, py + 1, px + 1, rgt); break;
+                case 3: case 12: seg(px, lft, px + 1, rgt); break;
+                case 4: case 11: seg(top, py, px + 1, rgt); break;
+                case 6: case 9: seg(top, py, bot, py + 1); break;
+                case 7: case 8: seg(px, lft, top, py); break;
+                case 5: seg(px, lft, top, py); seg(bot, py + 1, px + 1, rgt); break;
+                case 10: seg(top, py, px + 1, rgt); seg(px, lft, bot, py + 1); break;
+              }
+            }
+          }
+        }
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "rgba(12,16,28,0.28)";
+        ctx.lineWidth = 2.2;
+        ctx.stroke(iso);
+        ctx.strokeStyle = "rgba(255,255,255,0.55)";
+        ctx.lineWidth = 0.9;
+        ctx.stroke(iso);
+      }
     };
 
     const scheduleField = () => {

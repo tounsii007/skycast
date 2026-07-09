@@ -342,6 +342,7 @@ export const ui: Record<string, string> = {
  "map.styleLight": "浅色地图",
  "map.zoomHint": "Ctrl + 滚动以缩放",
  "map.zoomHintTouch": "用两根手指移动地图",
+ "map.isotherms": "等温线",
  "travel.categories": "旅行分类",
  "travel.moreCategories": "更多",
  "travel.fewerCategories": "收起",

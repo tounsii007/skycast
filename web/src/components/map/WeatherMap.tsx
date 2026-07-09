@@ -339,6 +339,8 @@ export function WeatherMap() {
   // True while the camera is mid-zoom — fades the app-rendered labels/pills so they
   // don't snap to new positions during the zoom (cinematic; see the map effect).
   const [zooming, setZooming] = useState(false);
+  // Optional 5 °C isotherm contour lines over the temperature field.
+  const [showIsotherms, setShowIsotherms] = useState(false);
   const [inspect, setInspect] = useState<{ lat: number; lon: number; brief: CurrentBrief | null; failed?: boolean } | null>(null);
 
   // Failure toasts + retry.
@@ -1033,7 +1035,7 @@ export function WeatherMap() {
       </div>
 
       {/* Animated weather field overlay (temp / clouds / wind) */}
-      <WeatherCanvas map={mapInstance} layer={fieldLayer} points={points} gridN={GRID_N} bounds={sampleBounds} opacity={opacity} lightBase={BASEMAPS[basemap].light} />
+      <WeatherCanvas map={mapInstance} layer={fieldLayer} points={points} gridN={GRID_N} bounds={sampleBounds} opacity={opacity} lightBase={BASEMAPS[basemap].light} isotherms={showIsotherms} />
 
       {/* Ambient weather animation for the focused area — only in the calm
           "cities" mode (overlay none), so it never competes with radar/fields. */}
@@ -1205,6 +1207,19 @@ export function WeatherMap() {
           {overlay === "clouds" && <Legend {...legendFor.clouds} />}
           {overlay === "temp" && <Legend {...legendFor.temp} />}
           {overlay === "wind" && <Legend {...legendFor.wind} />}
+          {overlay === "temp" && (
+            <button
+              onClick={() => setShowIsotherms((v) => !v)}
+              aria-pressed={showIsotherms}
+              title={t("map.isotherms")}
+              className="mt-2 flex w-full items-center justify-between gap-4 rounded-lg text-[11px] font-medium text-ink-soft transition hover:text-ink"
+            >
+              <span>{t("map.isotherms")}</span>
+              <span className={`relative h-4 w-7 shrink-0 rounded-full transition-colors ${showIsotherms ? "bg-brand/70" : "bg-veil-strong"}`}>
+                <span className={`absolute top-0.5 size-3 rounded-full bg-white shadow transition-all ${showIsotherms ? "start-3.5" : "start-0.5"}`} />
+              </span>
+            </button>
+          )}
           {sampling && <div className="mt-1 text-brand">{t("map.sampling")}</div>}
         </div>
       )}

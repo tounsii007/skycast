@@ -342,6 +342,7 @@ export const ui: Record<string, string> = {
  "map.styleLight": "Bản đồ sáng",
  "map.zoomHint": "Ctrl + cuộn để thu phóng",
  "map.zoomHintTouch": "Dùng hai ngón tay để di chuyển bản đồ",
+ "map.isotherms": "Đường đẳng nhiệt",
  "travel.categories": "Danh mục du lịch",
  "travel.moreCategories": "Thêm",
  "travel.fewerCategories": "Bớt",
