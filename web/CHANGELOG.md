@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.18 — 2026-07-09
+
+- Added: **web/seo:** Best-Time für Urlaubsinseln/-regionen (Bali, Mallorca, …) (7d178b8)
+
 ## v1.5.17 — 2026-07-09
 
 - Added: **web/seo:** Ski-Seite modernisiert — Alpen-Szene + mehr Daten (072a83b)

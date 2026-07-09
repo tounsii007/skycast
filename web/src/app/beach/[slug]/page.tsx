@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Droplets, Sun, Sunrise, Sunset, Thermometer, Waves, Wind } from "lucide-react";
 import { resolveBeach, beachSlugs, curatedSlug } from "@/lib/seo/curated";
-import { getForecastDirect, getMarineDirect } from "@/lib/forecast-server";
+import { getForecastDirect, getMarineDirect, getMarineHourly } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { uvBand } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
@@ -17,6 +17,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { BeachScene } from "@/components/seo/BeachScene";
+import { SeaTideChart, type SeaTideHour } from "@/components/seo/SeaTideChart";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 
@@ -59,9 +60,10 @@ export default async function BeachPage({ params }: Props) {
   const r = resolveBeach(slug);
   if (!r) notFound();
 
-  const [fcRes, marRes] = await Promise.allSettled([getForecastDirect(r.lat, r.lon), getMarineDirect(r.lat, r.lon)]);
+  const [fcRes, marRes, marHRes] = await Promise.allSettled([getForecastDirect(r.lat, r.lon), getMarineDirect(r.lat, r.lon), getMarineHourly(r.lat, r.lon)]);
   const fc = fcRes.status === "fulfilled" ? fcRes.value : null;
   const marine = marRes.status === "fulfilled" ? marRes.value : null;
+  const marineHourly = marHRes.status === "fulfilled" ? marHRes.value : null;
 
   if (!fc) {
     return (
@@ -107,6 +109,24 @@ export default async function BeachPage({ params }: Props) {
   const noonPct = sr != null && ss != null ? ((sr + ss) / 2 / 1440) * 100 : 50;
   const srPct = sr != null ? (sr / 1440) * 100 : 25;
   const ssPct = ss != null ? (ss / 1440) * 100 : 80;
+
+  // Next 24 h of sea temperature + tide, anchored to the current local hour.
+  let seaHours: SeaTideHour[] = [];
+  let showTide = false;
+  if (marineHourly) {
+    const cur13 = c.time.slice(0, 13);
+    let start = marineHourly.time.findIndex((t) => t.slice(0, 13) === cur13);
+    if (start < 0) start = 0;
+    const end = Math.min(marineHourly.time.length, start + 24);
+    seaHours = marineHourly.time.slice(start, end).map((t, k) => ({
+      label: t.slice(11, 16),
+      hour: parseInt(t.slice(11, 13), 10) || 0,
+      seaTemp: marineHourly.seaTemp[start + k] ?? null,
+      tide: marineHourly.tide[start + k] ?? null,
+    }));
+    showTide = seaHours.filter((h) => h.tide != null).length >= 6;
+  }
+  const hasSeaSeries = seaHours.some((h) => h.seaTemp != null);
 
   // 5-day beach outlook (air warmth + dryness — no per-day marine grid).
   const outlook = fc.daily.slice(0, 5).map((d) => {
@@ -197,6 +217,20 @@ export default async function BeachPage({ params }: Props) {
         </dl>
         {water == null && <p className="mt-3 text-[11px] text-ink-dim">Sea-temperature and wave data cover coastal points; some spots have no marine grid — the score then uses air warmth as a proxy.</p>}
       </section>
+
+      {/* Hourly sea temperature + tide curve */}
+      {hasSeaSeries && (
+        <section className="rounded-3xl glass p-5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-ink">Sea temperature &amp; tides — next 24 h</h2>
+            <span className="text-[11px] text-ink-dim">hourly</span>
+          </div>
+          <div className="mt-4">
+            <SeaTideChart hours={seaHours} nowIndex={0} showTide={showTide} />
+          </div>
+          <p className="mt-3 text-[11px] text-ink-dim">{showTide ? "Green dots mark high water, amber dots low water." : "No tidal model at this coast — sea-temperature curve only."}</p>
+        </section>
+      )}
 
       {/* Sun & daylight timeline */}
       <section className="rounded-3xl glass p-5">

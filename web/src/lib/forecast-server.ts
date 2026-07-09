@@ -383,6 +383,32 @@ export async function getMarineDirect(lat: number, lon: number, revalidate = 180
   }
 }
 
+export interface MarineHourly {
+  time: string[]; // hourly ISO (place-local; timezone=auto)
+  seaTemp: Array<number | null>; // °C
+  tide: Array<number | null>; // sea level vs MSL, m (the tidal curve)
+  waveHeight: Array<number | null>; // m
+}
+
+/** Hourly sea-surface temperature + tide (sea level vs MSL) + waves for a beach
+ *  coordinate — the data behind the /beach sea-temperature & tide curves. Returns null
+ *  on a non-ok upstream or a point with no marine grid (many coasts have no tidal model,
+ *  in which case `tide` is all-null and the caller hides that curve). */
+export async function getMarineHourly(lat: number, lon: number, revalidate = 1800): Promise<MarineHourly | null> {
+  try {
+    const url = applyOpenMeteoKey(`${OM.marine}?latitude=${lat}&longitude=${lon}&hourly=sea_surface_temperature,wave_height,sea_level_height_msl&timezone=auto&forecast_days=2`);
+    const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+    if (!res.ok) return null;
+    const h = ((await res.json()) as { hourly?: Record<string, Array<number | null> | string[]> }).hourly ?? {};
+    const time = h.time as string[] | undefined;
+    if (!Array.isArray(time) || !time.length) return null;
+    const arr = (k: string) => (Array.isArray(h[k]) ? (h[k] as Array<number | null>) : []);
+    return { time, seaTemp: arr("sea_surface_temperature"), tide: arr("sea_level_height_msl"), waveHeight: arr("wave_height") };
+  } catch {
+    return null;
+  }
+}
+
 export interface SnowDirect {
   snowDepthCm: number | null;
   freshSnow7dCm: number;
