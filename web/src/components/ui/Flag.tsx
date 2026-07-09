@@ -3,16 +3,17 @@
 import { useEffect, useState } from "react";
 
 /**
- * Renders a real country flag as an image (flagcdn, keyless SVG via our same-origin
- * proxy) instead of an emoji — Windows/Chrome do not ship flag-emoji glyphs and would
- * otherwise show the bare ISO code ("DE", "FR"). Because a page like /travel fires dozens
- * of flag requests at once and the upstream occasionally drops one under that burst, the
- * image RETRIES a few times (staggered, cache-busted) before giving up — so flags resolve
- * for every country worldwide, not just the ones that won the first race. Falls back to the
- * ISO code only after the retries are exhausted. Size scales with the surrounding font via `em`.
+ * Renders a real country flag as an image (Windows/Chrome ship no flag-emoji glyphs and
+ * would otherwise show the bare ISO code). The flag SVGs are BUNDLED as static assets under
+ * /public/flags/<cc>.svg, so every flag is served same-origin, instantly, and cached forever
+ * — a page like /countries fires ~200 flags at once and, when they were proxied to flagcdn,
+ * the upstream dropped some under that burst, leaving ISO-code placeholders. Static assets
+ * have no upstream to overwhelm, so ALL flags resolve on open.
+ *
+ * Fallback chain: /flags/<cc>.svg (bundled) → the flagcdn proxy (covers any ISO code not in
+ * the bundle) → the ISO code text. Size scales with the surrounding font via `em`.
+ * (Regenerate the bundle with scripts/download-flags.mjs.)
  */
-const MAX_RETRIES = 4;
-
 export function Flag({
   code,
   className = "",
@@ -25,17 +26,16 @@ export function Flag({
   label?: string;
 }) {
   const cc = (code || "").trim().toLowerCase();
-  const [tries, setTries] = useState(0);
-  const [failed, setFailed] = useState(false);
+  // 0 = bundled static asset, 1 = flagcdn proxy fallback, 2 = give up → ISO code text.
+  const [stage, setStage] = useState(0);
 
-  // Reset the retry state when the country changes (the same <Flag> instance is reused
+  // Reset the fallback stage when the country changes (the same <Flag> instance is reused
   // across re-renders as a list re-sorts).
   useEffect(() => {
-    setTries(0);
-    setFailed(false);
+    setStage(0);
   }, [cc]);
 
-  if (cc.length !== 2 || failed) {
+  if (cc.length !== 2 || stage >= 2) {
     return (
       <span
         role={label ? "img" : undefined}
@@ -49,24 +49,19 @@ export function Flag({
     );
   }
 
+  const src = stage === 0 ? `/flags/${cc}.svg` : `/api/tiles/flag/${cc}.svg`;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      // Same-origin flag proxy (folded into the tile proxy) → flagcdn, so img-src stays
-      // 'self'. cc is validated to be a 2-letter code above. The ?r= cache-buster forces a
-      // genuine re-request on retry (a dropped fetch returns no-store, so it is never cached).
-      src={`/api/tiles/flag/${cc}.svg${tries ? `?r=${tries}` : ""}`}
+      // cc is validated to be a 2-letter code above. Bundled static first; on a miss (a code
+      // not in the bundle) fall through to the same-origin flagcdn proxy, then the ISO code.
+      key={stage}
+      src={src}
       alt={label ?? ""}
-      loading="lazy"
-      onError={() => {
-        if (tries >= MAX_RETRIES) {
-          setFailed(true);
-          return;
-        }
-        const next = tries + 1;
-        // Staggered backoff so a burst of failures doesn't immediately re-stampede.
-        window.setTimeout(() => setTries(next), 250 * next);
-      }}
+      // Eager: the flags are now tiny same-origin static SVGs (~1 KB each), so loading the
+      // whole list up front is cheap and every flag is present the moment the page opens —
+      // no lazy pop-in as you scroll a long country/travel list.
+      onError={() => setStage((s) => s + 1)}
       className={`inline-block shrink-0 rounded-[3px] object-cover align-middle ring-1 ring-white/15 ${className}`}
       style={{ width: "1.36em", height: "1.02em" }}
     />
