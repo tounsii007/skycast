@@ -17,6 +17,7 @@ import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
+import { faqx } from "@/lib/seo/faq-extra";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
@@ -111,10 +112,18 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
         ? ps(lang, "pollen.adviceMod", { type: worst.label })
         : ps(lang, "pollen.adviceHigh", { type: worst.label });
 
-  const faqs = [
-    { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: advice },
-    { q: ps(lang, "pollen.faqQ2", { city: cityName }), a: advice },
-  ];
+  // Distinct FAQ: Q1 = the reading (dominant allergen + risk + count) when data exists, Q2 =
+  // the allergy guidance, Q3 = the daily-peak explainer. Falls back to the "no data" answer.
+  const faqs = hasData
+    ? [
+        { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: faqx(lang, "pollenA1", { city: cityName, type: worst.label, risk: worst.riskLabel, count: fmtNum(round(worst.grains ?? 0), bcp) }) },
+        { q: ps(lang, "pollen.faqQ2", { city: cityName }), a: advice },
+        { q: faqx(lang, "pollenQ3"), a: faqx(lang, "pollenA3") },
+      ]
+    : [
+        { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: advice },
+        { q: ps(lang, "pollen.faqQ2", { city: cityName }), a: advice },
+      ];
   const updatedIso = new Date().toISOString();
   const ld = jsonLdScript([
     trailLd([

@@ -20,6 +20,7 @@ import { ACCENTS } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi } from "@/lib/seo/seo-page-labels";
+import { faqx } from "@/lib/seo/faq-extra";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -110,9 +111,13 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const countryItems = countrySrc.map((c, i) => toItem(c, i));
   const worldItems = worldSrc.map((c, i) => toItem(c, countrySrc.length + i));
 
+  // Distinct, richer FAQ: Q1 = the reading (band + AQI + dominant pollutant), Q2 = the health
+  // guidance (advice), Q3 = the dual-standard explainer — so no answer just repeats another.
+  const dominantLevelLabel = aqLevelLabel(lang, pollutantLevel(dominant.p, dominant.value));
   const faqs = [
-    { q: ps(lang, "aqi.faqQ1", { city: cityName }), a: summary },
+    { q: ps(lang, "aqi.faqQ1", { city: cityName }), a: faqx(lang, "aqiA1", { city: cityName, band: band.label, aqi: fmtNum(round(air.aqi), bcp), pollutant: dominant.label, level: dominantLevelLabel }) },
     { q: ps(lang, "aqi.faqQ2", { city: cityName }), a: advice },
+    { q: faqx(lang, "aqiQ3"), a: faqx(lang, "aqiA3") },
   ];
   const updatedIso = new Date().toISOString();
   const ld = jsonLdScript([
