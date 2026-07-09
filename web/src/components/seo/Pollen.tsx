@@ -4,9 +4,10 @@
 import Link from "next/link";
 import { Flower2, Leaf, Sprout, TreeDeciduous, TreePine, Trees, Wheat, type LucideIcon } from "lucide-react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
-import { countryName, cityPath } from "@/lib/seo/locations";
+import { countryName, cityPath, topCitiesOf } from "@/lib/seo/locations";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { getAirQualityExtended } from "@/lib/forecast-server";
+import { getAirQualityExtended, getAirBriefs, type AirBrief } from "@/lib/forecast-server";
+import { CITIES } from "@/lib/travel-data";
 import { ACCENTS } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -16,7 +17,7 @@ import { LevelBar } from "@/components/seo/LevelBar";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
-import { AirCityList } from "@/components/seo/AirCityList";
+import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -76,6 +77,22 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   });
   const hourlyMax = Math.max(1, ...hourly.map((h) => h.total));
   const weekday = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+
+  // "Pollen by city" crawlable link lists: this country's major cities + a worldwide set,
+  // each with its peak pollen load. One batched call (getAirBriefs); dead upstream → plain links.
+  const evenSpread = <T,>(arr: readonly T[], n: number): T[] =>
+    Array.from({ length: Math.min(n, arr.length) }, (_, i) => arr[Math.floor((i * arr.length) / n)]);
+  const countrySrc = topCitiesOf(city.countryCode, 16).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const worldSrc = evenSpread(CITIES.filter((c) => c.countryCode !== city.countryCode), 12);
+  let listBriefs: (AirBrief | null)[] = [];
+  try {
+    listBriefs = await getAirBriefs([...countrySrc, ...worldSrc].map((c) => ({ lat: c.lat, lon: c.lon })));
+  } catch {
+    listBriefs = [];
+  }
+  const toItem = (c: { name: string; countryCode: string; lat: number; lon: number }, i: number): AirCityItem => ({ name: c.name, countryCode: c.countryCode, lat: c.lat, lon: c.lon, brief: listBriefs[i] ?? null });
+  const countryItems = countrySrc.map((c, i) => toItem(c, i));
+  const worldItems = worldSrc.map((c, i) => toItem(c, countrySrc.length + i));
 
   const advice = !hasData
     ? ps(lang, "pollen.adviceNone", { city: cityName })
@@ -226,6 +243,12 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
           <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
         </div>
       </section>
+
+      {/* Pollen in OTHER cities — the country's majors + a worldwide set, each a real <Link>
+          with its peak pollen load coloured by risk. Server-rendered crawlable internal links. */}
+      <AirCityList kind="pollen" heading={pollenUi(lang, "inCountry").replace("{country}", country)} items={countryItems} lang={lang} prefix={prefix} />
+      <AirCityList kind="pollen" heading={pollenUi(lang, "worldwide")} items={worldItems} lang={lang} prefix={prefix} />
+
       {/* 2 ads on small/medium for this content page: in-article (above) + a
           mobile banner here (the desktop banner is hidden on mobile). */}
       <AdInArticle />
