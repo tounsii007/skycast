@@ -9,8 +9,14 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.2 — 2026-07-09
+
+- Fixed: **web/seo:** lokalisierte Landing-Seiten für air-quality/pollen/best-weather → kein 404 im Menü (d82ca35)
+- Added: **accuracy:** nowcast-blend algorithm (Topic A iter 1) — web v1.5.2 (b187cfd)
+
 ## v1.5.1 — 2026-07-09
 
+- Docs: **web:** Changelog neu generiert (9cf44cc)
 - Added: **web/seo:** rotierende „Weltweit"-Städteliste auf allen Städteseiten + Varianten (5cb6efb)
 - Added: **accuracy:** multi-model blend on /api/brief (Topic B iter 1) — web v1.5.1 (746a969)
 
@@ -808,10 +814,6 @@ series occasionally interleaves where a shared file was touched.
 ## v1.5.3 — 2026-06-29
 
 - Added: **accuracy:** integrate radar nowcast into /api/forecast near-term precip (Topic A iter 2) — web v1.5.3 (dee11f3)
-
-## v1.5.2 — 2026-06-29
-
-- Added: **accuracy:** nowcast-blend algorithm (Topic A iter 1) — web v1.5.2 (b187cfd)
 
 ## 2026-06-29 (pre-versioning) — 2026-06-29
 
