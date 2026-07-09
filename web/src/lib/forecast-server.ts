@@ -386,23 +386,30 @@ export async function getMarineDirect(lat: number, lon: number, revalidate = 180
 export interface SnowDirect {
   snowDepthCm: number | null;
   freshSnow7dCm: number;
-  days: Array<{ date: string; snowfallCm: number; tempMax: number; weatherCode: number }>;
+  days: Array<{ date: string; snowfallCm: number; tempMax: number; tempMin: number; weatherCode: number }>;
   tempMax: number;
+  tempMin: number;
   weatherCode: number;
+  windSpeed: number; // km/h, current
+  windGustMax: number; // km/h, day 0 peak gust
+  freezingLevelM: number | null; // current freezing-level height (m) → the snow line
+  isDay: boolean;
 }
 
-/** Snow report for a ski coordinate — current snow depth + the next 7 days of
- *  fresh snow, server-side, ISR-cached. Throws on a non-ok upstream. */
+/** Snow report for a ski coordinate — current snow depth + the next 7 days of fresh
+ *  snow, plus base/summit temps, wind and the freezing-level (snow line). Server-side,
+ *  ISR-cached. Throws on a non-ok upstream. */
 export async function getSnowDirect(lat: number, lon: number, revalidate = 1800): Promise<SnowDirect> {
   const url = applyOpenMeteoKey(
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
-      `&current=temperature_2m,weather_code,snow_depth&daily=snowfall_sum,temperature_2m_max,weather_code&timezone=auto&forecast_days=7`,
+      `&current=temperature_2m,weather_code,snow_depth,wind_speed_10m,freezing_level_height,is_day` +
+      `&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,weather_code,wind_gusts_10m_max&timezone=auto&forecast_days=7`,
   );
   const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`snow_${res.status}`);
   const d = (await res.json()) as {
-    current?: { temperature_2m?: number; weather_code?: number; snow_depth?: number };
-    daily?: { time?: string[]; snowfall_sum?: number[]; temperature_2m_max?: number[]; weather_code?: number[] };
+    current?: { temperature_2m?: number; weather_code?: number; snow_depth?: number; wind_speed_10m?: number; freezing_level_height?: number; is_day?: number };
+    daily?: { time?: string[]; snowfall_sum?: number[]; temperature_2m_max?: number[]; temperature_2m_min?: number[]; weather_code?: number[]; wind_gusts_10m_max?: number[] };
   };
   const cur = d.current ?? {};
   const dl = d.daily ?? {};
@@ -411,6 +418,7 @@ export async function getSnowDirect(lat: number, lon: number, revalidate = 1800)
     date,
     snowfallCm: Number.isFinite(dl.snowfall_sum?.[i]) ? (dl.snowfall_sum![i] as number) : 0,
     tempMax: Number.isFinite(dl.temperature_2m_max?.[i]) ? (dl.temperature_2m_max![i] as number) : 0,
+    tempMin: Number.isFinite(dl.temperature_2m_min?.[i]) ? (dl.temperature_2m_min![i] as number) : 0,
     weatherCode: Number.isFinite(dl.weather_code?.[i]) ? (dl.weather_code![i] as number) : 0,
   }));
   const freshSnow7dCm = days.reduce((s, x) => s + x.snowfallCm, 0);
@@ -420,7 +428,12 @@ export async function getSnowDirect(lat: number, lon: number, revalidate = 1800)
     freshSnow7dCm: Math.round(freshSnow7dCm),
     days,
     tempMax: days[0]?.tempMax ?? Number(cur.temperature_2m ?? 0),
+    tempMin: days[0]?.tempMin ?? Number(cur.temperature_2m ?? 0),
     weatherCode: Number(cur.weather_code ?? 0),
+    windSpeed: Number.isFinite(cur.wind_speed_10m) ? Math.round(cur.wind_speed_10m as number) : 0,
+    windGustMax: Number.isFinite(dl.wind_gusts_10m_max?.[0]) ? Math.round(dl.wind_gusts_10m_max![0] as number) : 0,
+    freezingLevelM: Number.isFinite(cur.freezing_level_height) ? Math.round(cur.freezing_level_height as number) : null,
+    isDay: cur.is_day !== 0,
   };
 }
 
