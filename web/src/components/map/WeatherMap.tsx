@@ -406,6 +406,9 @@ export function WeatherMap() {
         locale: {
           "CooperativeGesturesHandler.WindowsHelpText": t("map.zoomHint"),
           "CooperativeGesturesHandler.MacHelpText": t("map.zoomHint"),
+          // The MOBILE hint was falling back to MapLibre's English default
+          // ("Use two fingers to move the map") in every non-English locale.
+          "CooperativeGesturesHandler.MobileHelpText": t("map.zoomHintTouch"),
         },
       });
       map.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");

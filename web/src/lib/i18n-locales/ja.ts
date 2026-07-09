@@ -341,6 +341,7 @@ export const ui: Record<string, string> = {
  "map.styleDark": "ダークマップ",
  "map.styleLight": "ライトマップ",
  "map.zoomHint": "Ctrl + スクロールでズーム",
+ "map.zoomHintTouch": "2本の指で地図を移動",
  "travel.categories": "旅行カテゴリー",
  "travel.moreCategories": "もっと見る",
  "travel.fewerCategories": "閉じる",

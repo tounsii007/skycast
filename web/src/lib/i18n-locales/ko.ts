@@ -341,6 +341,7 @@ export const ui: Record<string, string> = {
  "map.styleDark": "어두운 지도",
  "map.styleLight": "밝은 지도",
  "map.zoomHint": "Ctrl + 스크롤로 확대/축소",
+ "map.zoomHintTouch": "두 손가락으로 지도를 이동하세요",
  "travel.categories": "여행 카테고리",
  "travel.moreCategories": "더 보기",
  "travel.fewerCategories": "간략히",
