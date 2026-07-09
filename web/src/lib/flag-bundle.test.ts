@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { allCountriesDetailed } from "@/lib/seo/locations";
 
 // Guards the BUNDLED country flags (public/flags/<cc>.svg) that components/ui/Flag renders
 // as static same-origin assets. Before bundling, /countries proxied ~200 flags to flagcdn at
@@ -36,5 +37,18 @@ describe("bundled country flags", () => {
       if (readFileSync(join(FLAGS_DIR, f)).length < 60 || !s.includes("<svg")) bad.push(f);
     }
     expect(bad).toEqual([]);
+  });
+
+  // The real guarantee behind the fix: EVERY country the /countries page renders (its data
+  // comes from allCountriesDetailed) must have a bundled flag, so none falls back to a code.
+  // Generous timeout: allCountriesDetailed() builds the ~50 MB world-places index on first
+  // call (seconds in CI, longer on a RAM-starved box) — the import cost, not the assertion.
+  it("every country on the /countries page has a bundled flag", { timeout: 120_000 }, () => {
+    const missing = allCountriesDetailed()
+      .map((c) => c.cc.toLowerCase())
+      .filter((cc) => /^[a-z]{2}$/.test(cc)) // ignore any non-ISO-2 pseudo-entries
+      .filter((cc, i, a) => a.indexOf(cc) === i)
+      .filter((cc) => !existsSync(join(FLAGS_DIR, `${cc}.svg`)));
+    expect(missing).toEqual([]);
   });
 });

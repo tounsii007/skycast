@@ -11,6 +11,7 @@ series occasionally interleaves where a shared file was touched.
 
 ## v1.5.12 — 2026-07-09
 
+- Docs: **web:** Changelog neu generiert (7622eeb)
 - Fixed: **web:** Länderflaggen lokal bündeln → alle Flaggen sofort beim Öffnen, kein Kürzel-Fallback (fd6f8df)
 
 ## v1.5.11 — 2026-07-09
