@@ -9,14 +9,10 @@ import { COVERAGE } from "@/lib/copilot-i18n";
 const LANGS = LOCALES.map((l) => l.code);
 
 // Locales we deliberately serve from English in the copilot rule engine. Empty
-// today (all 30 are covered); if a code is ever intentionally dropped, document
-// it here with a reason so the assertions below stay green on purpose, not by
-// accident.
-// ja/zh/ko/vi ship machine-first UI translations but NOT the on-device copilot
-// rule-engine prose (PHRASES/COND/…). The copilot serves them from English on the
-// degraded path and from the LLM provider on the online path; their rule-engine
-// prose is a deliberate later batch. (en-US is aliased to en, so it IS covered.)
-const EXCLUDED = new Set<string>(["ja", "zh", "ko", "vi"]);
+// today (all 35 are covered, ja/zh/ko/vi now included natively); if a code is
+// ever intentionally dropped, document it here with a reason so the assertions
+// below stay green on purpose, not by accident. (en-US is aliased to en.)
+const EXCLUDED = new Set<string>([]);
 const EXPECTED = LANGS.filter((c) => !EXCLUDED.has(c));
 
 const { SUPPORTED, COND, UVB, AQIB, POLLEN, KEYWORDS, PHRASES } = COVERAGE;
