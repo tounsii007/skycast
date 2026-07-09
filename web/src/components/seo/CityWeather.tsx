@@ -20,6 +20,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
+import { factsMeta, provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
@@ -337,6 +338,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     air != null &&
     (["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const).some((k) => air.pollen?.[k] != null);
 
+  // Localized evergreen prose (climate intro / quick-facts / E-E-A-T provenance) — these
+  // used to render on the EN surface only, leaving localized pages thin. Now every language
+  // with a native-quality translation gets them too; a not-yet-translated language returns
+  // null and the block stays hidden (never mixed-language text). EN climate intro keeps its
+  // own (unit-tested) builder; other languages come from city-page-locales.
+  const climateText = variant
+    ? null
+    : lang === "en"
+      ? cityClimateIntro(city.name, country, city.lat)
+      : climateIntroLocalized(lang, cityLoc, countryLoc, city.lat);
+  const factsLabels = variant ? null : factsMeta(lang);
+  const provenance = variant ? null : provenanceText(lang, cityLoc);
+
   return (
     // Content direction follows the CONTENT language (not the app shell) so an EN city
     // page renders LTR even under an ar/fa app UI, and the /<lang>/ page renders RTL.
@@ -359,28 +373,31 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </div>
       </header>
 
-      {lang === "en" && !variant && (
+      {climateText && (
         // Evergreen, non-live climate context (latitude/hemisphere-seeded, varied per city)
         // so each indexable page carries distinguishing prose beyond the interpolated live
         // numbers — the mitigation for Google's "templated at scale" Helpful-Content signal.
-        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{cityClimateIntro(city.name, country, city.lat)}</p>
+        // Now localized for every translated language (was EN-only), lifting the /<lang>/
+        // pages out of thin-content territory.
+        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{climateText}</p>
       )}
 
-      {lang === "en" && !variant && (
+      {factsLabels && today && (
         // Quick facts — compact, machine-extractable key/value pairs for answer engines
-        // and featured snippets (stable place facts + current conditions).
+        // and featured snippets (stable place facts + current conditions). Labels localized;
+        // country + condition values already localized above.
         <dl className="inset-surface grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl p-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
-          <div><dt className="text-xs text-ink-soft">Country</dt><dd className="text-ink">{country}</dd></div>
-          <div><dt className="text-xs text-ink-soft">Coordinates</dt><dd className="text-ink">{city.lat.toFixed(2)}, {city.lon.toFixed(2)}</dd></div>
-          <div><dt className="text-xs text-ink-soft">Time zone</dt><dd className="text-ink">{fc.timezone}</dd></div>
-          <div><dt className="text-xs text-ink-soft">Now</dt><dd className="text-ink">{round(c.temperature)}° · {cond}</dd></div>
-          <div><dt className="text-xs text-ink-soft">Today</dt><dd className="text-ink">{round(today.tempMax)}° / {round(today.tempMin)}°</dd></div>
+          <div><dt className="text-xs text-ink-soft">{factsLabels.country}</dt><dd className="text-ink">{countryLoc}</dd></div>
+          <div><dt className="text-xs text-ink-soft">{factsLabels.coordinates}</dt><dd className="text-ink">{city.lat.toFixed(2)}, {city.lon.toFixed(2)}</dd></div>
+          <div><dt className="text-xs text-ink-soft">{factsLabels.timezone}</dt><dd className="text-ink">{fc.timezone}</dd></div>
+          <div><dt className="text-xs text-ink-soft">{factsLabels.now}</dt><dd className="text-ink">{round(c.temperature)}° · {cond}</dd></div>
+          <div><dt className="text-xs text-ink-soft">{factsLabels.today}</dt><dd className="text-ink">{round(today.tempMax)}° / {round(today.tempMin)}°</dd></div>
         </dl>
       )}
 
-      {lang === "en" && !variant && (
+      {provenance && (
         // E-E-A-T: data provenance (models + provider), update cadence + editorial owner.
-        <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">Forecasts for {cityLoc} combine leading global weather models (ICON, GFS and ECMWF) via Open-Meteo, refreshed several times a day and maintained by the Weathervio weather team.</p>
+        <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">{provenance}</p>
       )}
 
       {!variant && (
