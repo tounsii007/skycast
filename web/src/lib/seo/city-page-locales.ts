@@ -21,6 +21,7 @@
 // prose — until translated, the block simply stays hidden (same as the previous behaviour).
 import { climateZone, type ClimateZone } from "./city-climate-intro";
 import type { PageLang } from "./i18n-seo";
+import { FACTS_META_DATA, PROVENANCE_DATA, CLIMATE_INTRO_DATA } from "./city-page-locales-data";
 
 // ── Quick-facts labels ───────────────────────────────────────────────────────────
 export interface FactsMeta {
@@ -65,63 +66,22 @@ function hash(s: string): number {
 }
 
 // ── Provenance (E-E-A-T) ─────────────────────────────────────────────────────────
-// Model + provider names (ICON, GFS, ECMWF, Open-Meteo) and the brand (Weathervio)
-// stay untranslated; only the surrounding sentence is localized.
-type ProvenanceFn = (city: string) => string;
+// A template string with a single {city} placeholder. Model + provider names (ICON,
+// GFS, ECMWF, Open-Meteo) and the brand (Weathervio) stay untranslated; only the
+// surrounding sentence is localized.
 
 // ─────────────────────────────────────────────────────────────────────────────────
 // DATA. English lives in city-climate-intro.ts / inline; only NON-English (+ de as the
 // grammatical reference) is added here. More languages land via the translation pass.
 // ─────────────────────────────────────────────────────────────────────────────────
 
-const FACTS_META: Partial<Record<PageLang, FactsMeta>> = {
-  en: { country: "Country", coordinates: "Coordinates", timezone: "Time zone", now: "Now", today: "Today" },
-  de: { country: "Land", coordinates: "Koordinaten", timezone: "Zeitzone", now: "Jetzt", today: "Heute" },
-};
-
-const PROVENANCE: Partial<Record<PageLang, ProvenanceFn>> = {
-  en: (c) =>
-    `Forecasts for ${c} combine leading global weather models (ICON, GFS and ECMWF) via Open-Meteo, refreshed several times a day and maintained by the Weathervio weather team.`,
-  de: (c) =>
-    `Die Vorhersagen für ${c} kombinieren führende globale Wettermodelle (ICON, GFS und ECMWF) über Open-Meteo, werden mehrmals täglich aktualisiert und vom Wetterteam von Weathervio gepflegt.`,
-};
-
-const CLIMATE_INTRO: Partial<Record<PageLang, ClimateIntroDict>> = {
-  de: {
-    climate: {
-      tropical: "ein tropisches Klima",
-      subtropical: "ein warmes, subtropisches Klima",
-      temperate: "ein gemäßigtes Klima",
-      cold: "ein kaltes, kontinentales Klima",
-      polar: "ein polares Klima",
-    },
-    summer: {
-      tropical: "heiß, feucht und oft regnerisch",
-      subtropical: "heiß und häufig trocken",
-      temperate: "warm",
-      cold: "kurz und mild",
-      polar: "kurz und kühl",
-    },
-    winter: {
-      tropical: "warm und etwas trockener",
-      subtropical: "mild",
-      temperate: "kühl bis kalt",
-      cold: "lang und kalt",
-      polar: "lang, dunkel und eisig",
-    },
-    monthsSummerN: "Juni bis August",
-    monthsWinterN: "Dezember bis Februar",
-    openings: [
-      "{name} hat {climate}",
-      "{Climate} prägt das Wetter in {name}, {country}",
-      "{Climate} bestimmt die Jahreszeiten in {name}",
-      "In {name}, {country}, herrscht {climate}",
-    ],
-    seasons: "die Sommer ({summerMonths}) sind {summer}, während die Winter ({winterMonths}) {winter} sind",
-    closing:
-      "Die Vorhersage unten zeigt im Stundentakt und über die nächsten 16 Tage, wie die aktuellen Live-Bedingungen in {name} von dieser saisonalen Norm abweichen.",
-  },
-};
+// The per-language literals live in the auto-generated ./city-page-locales-data.ts
+// (regenerate via scratchpad/gen-city-locales.mjs after a translation change).
+// FACTS_META + PROVENANCE cover en + 33 languages; CLIMATE_INTRO covers the 33 non-en
+// languages (English climate intro is served by cityClimateIntro() in city-climate-intro.ts).
+const FACTS_META = FACTS_META_DATA;
+const PROVENANCE = PROVENANCE_DATA;
+const CLIMATE_INTRO = CLIMATE_INTRO_DATA;
 
 // ── Accessors (return null when no native translation exists → block stays hidden) ──
 
@@ -132,8 +92,8 @@ export function factsMeta(lang: PageLang): FactsMeta | null {
 
 /** Localized E-E-A-T provenance sentence, or null if not translated yet. */
 export function provenanceText(lang: PageLang, city: string): string | null {
-  const fn = PROVENANCE[lang];
-  return fn ? fn(city) : null;
+  const tpl = PROVENANCE[lang];
+  return tpl ? fill(tpl, { city }) : null;
 }
 
 /** Localized evergreen climate intro, or null if not translated yet. English is served
