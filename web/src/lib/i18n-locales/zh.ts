@@ -65,6 +65,7 @@ export const ui: Record<string, string> = {
  "cmp.faqQ2": "{a} 与 {b} 的气温分别是多少？",
  "cmp.faqA2": "{a}：{ta}。{b}：{tb}。",
  "sec.nearbyCities": "附近城市",
+ "sec.surroundings": "周边地区",
  "nf.body": "这份预报飘出了地图，您要找的页面不存在，不过其他地方的天气只需轻点一下即可查看。",
  "nf.search": "搜索城市",
  "about.h1": "关于 Weathervio",

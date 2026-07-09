@@ -18,6 +18,7 @@ import { StatsChart } from "@/components/dashboard/StatsChart";
 import { TravelCard } from "@/components/dashboard/TravelCard";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
+import { CitySurroundings } from "@/components/dashboard/CitySurroundings";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { WorldMetros } from "@/components/dashboard/WorldMetros";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
@@ -100,8 +101,11 @@ export default function DashboardPage() {
         <AdRectangle visibilityClassName="hidden lg:block" />
       </div>
     </div>
-    {/* Cities nearby — full-width strip at the very bottom of the overview, like the
-        SEO city page. Lazy (dynamic world-cities import); click switches the live city. */}
+    {/* Surroundings FIRST — the selected city's immediate area (closest villages /
+        suburbs / districts, 0–25 km) with live temps, nearest-first and unfiltered. */}
+    <CitySurroundings />
+    {/* Cities nearby — the complementary outer ring (25–70 km); click switches the
+        live city. Lazy (dynamic world-cities import). */}
     <NearbyCities />
     {/* …plus a rotating set of famous world metropolises (different dozen each page
         load) so the overview always offers somewhere new to explore, not just nearby. */}

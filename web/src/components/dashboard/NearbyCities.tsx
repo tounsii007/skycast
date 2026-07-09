@@ -1,37 +1,32 @@
 "use client";
 
-// "Cities nearby" strip at the very bottom of the dashboard — mirrors the SEO city
-// page's nearby section, but switches the LIVE location on click (setPlace) instead of
-// linking out. The worldwide proximity scan runs SERVER-SIDE (/api/travel/nearby) so
-// the multi-MB world-cities dataset never enters the client bundle; we fetch the
-// candidate list (fetchNearbyCandidates) and slice it client-side (sliceNearby). Names
-// localize to the app language; districts are included (Shinjuku, Nakano, … near Tokyo).
+// "Cities nearby" strip — the SECOND nearby list, below CitySurroundings. It shows
+// nearby cities BEYOND the immediate surroundings (it excludes the nearest
+// SURROUNDINGS_SHOW places that the surroundings list already covers, so the two
+// never overlap), and — as before — keeps only the ones whose rounded temperature
+// DIFFERS from the overview city, so this strip surfaces genuinely different weather
+// a bit further out. Clicking a chip switches the LIVE location (setPlace).
 //
-// Each chip carries its LIVE temperature (one batched /api/briefs round-trip via
-// useDestinationBriefs, cached by coordinate). Two cleanups requested by users:
-//   • de-duplicate by display name — same-name twins (e.g. two "Frankfurt") collapse
-//     to the nearest one (the pool is distance-sorted).
-//   • show ONLY places whose rounded temperature DIFFERS from the overview city, so
-//     the strip surfaces genuinely different weather nearby — not 12 identical degrees.
+// The worldwide proximity scan runs SERVER-SIDE (/api/travel/nearby) so the multi-MB
+// world-cities dataset never enters the client bundle; each chip carries its LIVE
+// temperature via one batched /api/briefs round-trip (useDestinationBriefs).
 import { useEffect, useMemo, useState } from "react";
 import { MapPin } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useForecastData } from "@/lib/forecast-context";
-import { localizedCity, canonicalCityName } from "@/lib/place-i18n";
+import { localizedCity } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
-import { sliceNearby, fetchNearbyCandidates } from "@/lib/nearby-slice";
+import { fetchNearbyCandidates, type NearbyCandidate } from "@/lib/nearby-slice";
 import type { Destination } from "@/lib/travel-data";
 import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { nearestDeduped, coordKey, SURROUNDINGS_SHOW } from "./CitySurroundings";
 
-const RADIUS_KM = 70;
-const MAX = 18; // over-fetch; we dedupe by name + drop same-temp twins, then cap to SHOW
+const POOL = 30; // rank a generous nearby set, then temp-filter down to SHOW
 const SHOW = 12;
-
-const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
 function geoFrom(dest: Destination, timezone: string): GeoPlace {
   return {
@@ -49,37 +44,29 @@ export function NearbyCities() {
   const { place, setPlace, units } = useLocation();
   const { t, code, tag } = useLocale();
   const key = `${place.latitude.toFixed(3)},${place.longitude.toFixed(3)}`;
-  const [data, setData] = useState<{ key: string; pool: Destination[] } | null>(null);
+  const [data, setData] = useState<{ key: string; cands: NearbyCandidate[] } | null>(null);
 
   useEffect(() => {
     if (data?.key === key) return;
     const ctrl = new AbortController();
     fetchNearbyCandidates(place.latitude, place.longitude, ctrl.signal)
-      .then((cands) => setData({ key, pool: sliceNearby(cands, RADIUS_KM, { max: MAX }) }))
+      .then((cands) => setData({ key, cands }))
       .catch((e) => {
-        if ((e as { name?: string })?.name !== "AbortError") setData({ key, pool: [] });
+        if ((e as { name?: string })?.name !== "AbortError") setData({ key, cands: [] });
       });
     return () => ctrl.abort();
   }, [key, place.latitude, place.longitude, data?.key]);
 
-  const rawPool = data?.key === key ? data.pool : [];
+  const cands = data?.key === key ? data.cands : [];
 
-  // Canonicalize the name (bare "Frankfurt" → "Frankfurt am Main") THEN de-duplicate
-  // by localized display name — the pool mixes sources (a short "Frankfurt" from
-  // travel-data + "Frankfurt am Main" from world-cities) and is distance-sorted, so
-  // the nearest wins and the two collapse to one canonical chip.
+  // Exclude the nearest SURROUNDINGS_SHOW places (the surroundings list owns those),
+  // then take the next nearby cities. Deterministic from the same candidate set, so
+  // the two lists partition cleanly.
   const pool = useMemo(() => {
-    const seen = new Set<string>();
-    const out: Destination[] = [];
-    for (const d of rawPool) {
-      const cname = canonicalCityName(d.name, { countryCode: d.countryCode, lon: d.lon });
-      const k = localizedCity(cname, code).toLowerCase();
-      if (seen.has(k)) continue;
-      seen.add(k);
-      out.push({ ...d, name: cname });
-    }
-    return out;
-  }, [rawPool, code]);
+    const surr = nearestDeduped(cands, code, place, SURROUNDINGS_SHOW);
+    const skip = new Set(surr.map((d) => coordKey(d.lat, d.lon)));
+    return nearestDeduped(cands, code, place, POOL, skip);
+  }, [cands, code, place]);
 
   const { data: briefData } = useDestinationBriefs(pool);
   const { forecast } = useForecastData();
@@ -101,7 +88,7 @@ export function NearbyCities() {
     return withTemp.filter((x) => x.temp != null && Math.round(x.temp) !== currentTemp).slice(0, SHOW);
   }, [pool, tempByKey, briefsReady, currentTemp]);
 
-  if (rawPool.length === 0) return null;
+  if (pool.length === 0) return null;
   if (briefsReady && shown.length === 0) return null; // every nearby place reads the same degree → nothing to add
 
   return (

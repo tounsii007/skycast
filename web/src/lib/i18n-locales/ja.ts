@@ -65,6 +65,7 @@ export const ui: Record<string, string> = {
  "cmp.faqQ2": "{a}と{b}の気温はどれくらいですか？",
  "cmp.faqA2": "{a}：{ta}。{b}：{tb}。",
  "sec.nearbyCities": "近くの都市",
+ "sec.surroundings": "周辺エリア",
  "nf.body": "この予報は地図の外へ流れていってしまったようです。お探しのページは見つかりませんでしたが、ほかの地域の天気ならワンクリックで確認できます。",
  "nf.search": "都市を検索",
  "about.h1": "Weathervioについて",

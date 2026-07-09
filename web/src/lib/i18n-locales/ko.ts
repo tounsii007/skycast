@@ -65,6 +65,7 @@ export const ui: Record<string, string> = {
  "cmp.faqQ2": "{a}와(과) {b}의 기온은 각각 얼마인가요?",
  "cmp.faqA2": "{a}: {ta}. {b}: {tb}.",
  "sec.nearbyCities": "주변 도시",
+ "sec.surroundings": "주변 지역",
  "nf.body": "이 예보는 지도 밖으로 흘러가 버렸습니다 — 찾으시는 페이지는 없지만, 다른 모든 곳의 날씨는 클릭 한 번이면 확인하실 수 있습니다.",
  "nf.search": "도시 검색",
  "about.h1": "Weathervio 소개",
