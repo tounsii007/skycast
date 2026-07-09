@@ -12,6 +12,14 @@ import { geocodeDirect } from "@/lib/forecast-server";
 import { countrySlugFromCode } from "@/lib/slug";
 import type { City } from "@/lib/world-cities";
 
+/** Resolve a city slug the SAME way the weather page does: the fast in-memory dataset
+ *  first, then the Postgres + live-geocode fallback — so every place that renders a
+ *  weather page also renders its air-quality / pollen page (no 404 mismatch for
+ *  reverse-geocoded admin names or sub-dataset hamlets). Async because of the fallback. */
+export async function resolveCityAny(segments: string[]): Promise<City | null> {
+  return resolveCityLoose(segments)?.city ?? (await resolveCityServer(segments));
+}
+
 export async function resolveCityServer(segments: string[]): Promise<City | null> {
   // Dataset-first resolution now hits Postgres (lib/db/seo) instead of the 62MB
   // in-memory WORLD_PLACES array — same semantics (most-populous wins, exonym +

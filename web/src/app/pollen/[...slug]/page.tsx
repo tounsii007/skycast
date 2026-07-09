@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
+import { countryName, cityPath, topCityParams } from "@/lib/seo/locations";
+import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { seoRobots } from "@/lib/seo/robots";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -19,15 +20,15 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const r = resolveCityLoose(slug);
-  if (!r) return { title: "Pollen forecast — location not found" };
-  const country = countryName(r.city.countryCode);
-  const title = ps("en", "pollen.metaTitle", { city: r.city.name });
-  const description = ps("en", "pollen.metaDesc", { city: r.city.name, country });
-  const path = cityPath(r.city).replace("/weather/", "/pollen/");
+  const city = await resolveCityAny(slug);
+  if (!city) return { title: "Pollen forecast — location not found" };
+  const country = countryName(city.countryCode);
+  const title = ps("en", "pollen.metaTitle", { city: city.name });
+  const description = ps("en", "pollen.metaDesc", { city: city.name, country });
+  const path = cityPath(city).replace("/weather/", "/pollen/");
   const canonical = `${SITE_URL}${path}`;
   return {
-    robots: seoRobots(r.city.pop),
+    robots: seoRobots(city.pop),
     title,
     description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PollenPage({ params }: Props) {
   const { slug } = await params;
-  const r = resolveCityLoose(slug);
-  if (!r) notFound();
-  return <Pollen city={r.city} lang="en" slug={slug} />;
+  const city = await resolveCityAny(slug);
+  if (!city) notFound();
+  return <Pollen city={city} lang="en" slug={slug} />;
 }
