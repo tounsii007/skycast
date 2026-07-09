@@ -9,8 +9,25 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.4.99 — 2026-07-09
+
+- Added: **web/seo:** vollständiges ImageObject (lokalisierte caption + Maße) & lokalisiertes og:image:alt (c4271ef)
+
+## v1.4.98 — 2026-07-09
+
+- Added: **web/dashboard:** WorldMetros rendert SSR-crawlbare Städte-Links (678811c)
+
+## v1.4.97 — 2026-07-09
+
+- Added: **web/seo:** Städteseiten-Prosa in 33 Sprachen lokalisiert (Klima/Facts/Provenienz) (d44add8)
+
+## v1.4.96 — 2026-07-09
+
+- Added: **web/seo:** lokalisierbarer Städteseiten-Text (Klima-Intro, Facts, Provenienz) + de (4bff220)
+
 ## v1.4.95 — 2026-07-09
 
+- Docs: **web:** Changelog neu generiert (150b5dc)
 - Added: **web/dashboard:** echte crawlbare Links für Umgebungs-/Nachbar-/Welt-Chips (b107321)
 
 ## v1.4.94 — 2026-07-09
