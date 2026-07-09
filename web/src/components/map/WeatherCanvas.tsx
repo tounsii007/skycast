@@ -334,15 +334,28 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
       return projOut;
     };
 
+    // Set by the map "move" handler whenever the camera changes (pan OR zoom).
+    // A particle's START point is normally carried from last frame's END
+    // projection (one project() per particle) — but that carried point was
+    // projected at the PREVIOUS camera. If the camera moved between frames (a
+    // +/- zoom, a fling, a pinch), the carried start is at the old zoom/offset
+    // while the fresh end is at the new one, so every segment streaks across the
+    // camera delta. On a dirty frame we re-project the start from the particle's
+    // live geo position, so the flow stays a clean short step at the new camera.
+    let cameraDirty = false;
+
     /*
      * One animation step of the wind-particle flow. `dtFactor` scales advance &
      * ageing to the measured frame time (1 = a nominal 60fps frame) so motion is
      * frame-rate independent. Each particle projects only its NEW position and
      * draws to the screen point carried from last frame (p.sx/p.sy) — one
-     * map.project() per particle instead of two.
+     * map.project() per particle instead of two (except on camera-dirty frames,
+     * where the start is re-projected to avoid zoom/pan streaking).
      */
     const stepParticles = (dtFactor = 1) => {
       const { bounds: b, opacity: op, lightBase } = stateRef.current;
+      const dirty = cameraDirty;
+      cameraDirty = false;
       const lut = lightBase ? SPEED_LUT_LIGHT : SPEED_LUT_DARK;
       const el = map.getContainer();
       const w = el.clientWidth, h = el.clientHeight;
@@ -373,9 +386,11 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
         }
         const u = uvOut[0], v = uvOut[1];
         const [lng2, lat2] = advect(p.lng, p.lat, u, v, k);
-        // Start point: carried from last frame; only project on (re)spawn.
+        // Start point: carried from last frame; re-project on (re)spawn OR when
+        // the camera moved this frame (else the carried point is at the old
+        // zoom/offset and the segment streaks across the camera delta).
         let ax = p.sx, ay = p.sy;
-        if (Number.isNaN(ax)) {
+        if (dirty || Number.isNaN(ax)) {
           const a = project(p.lng, p.lat);
           ax = a.x;
           ay = a.y;
@@ -551,10 +566,14 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
     apiRef.current = { start, refreshData };
 
     const onMove = () => {
+      // The camera moved: the animated-wind loop must re-project particle starts
+      // next frame (see cameraDirty) so the flow doesn't streak during zoom/pan.
+      cameraDirty = true;
       const ly = stateRef.current.layer;
       if (ly === "temp" || ly === "clouds") scheduleField();
       else if (ly === "wind" && reducedMotion()) renderStatic();
-      // animated wind re-projects every animation frame, so no work needed here
+      // animated wind re-projects every animation frame; the dirty flag above
+      // handles the extra start re-projection needed while the camera moves.
     };
     const onResize = () => {
       sizeCanvas();
