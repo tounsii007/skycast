@@ -9,8 +9,21 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.8 — 2026-07-09
+
+- Added: **web/seo:** Pollen-Weltliste = 12 diverse EU-Urlaubsziele (je 1 Land) — hochwertiger (fccb64a)
+
+## v1.5.7 — 2026-07-09
+
+- Added: **web/seo:** Pollen-Seite — klickbare Städtelisten (Land + weltweit) mit Pollen-Bewertung (f2fd278)
+
+## v1.5.6 — 2026-07-09
+
+- Added: **web/seo:** AQI-Seite — klickbare Städtelisten (Land + weltweit) mit AQI-Bewertung (c874a29)
+
 ## v1.5.5 — 2026-07-09
 
+- Docs: **web:** Changelog neu generiert (e5c3224)
 - Fixed: **web/seo:** AQI/Pollen lösen jeden Ort auf wie die Wetterseite — kein 404-Mismatch (9c60885)
 
 ## v1.5.4 — 2026-07-09
