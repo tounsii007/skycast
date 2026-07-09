@@ -342,6 +342,9 @@ export function WeatherMap() {
   const [sampleError, setSampleError] = useState(false);
   const [cityError, setCityError] = useState(false);
   const [rvReload, setRvReload] = useState(0);
+  // True once ANY radar tile has rendered — after that, isolated tile errors are
+  // ignored (they're routine), so a single missing/flaky tile never trips the toast.
+  const radarTileOkRef = useRef(false);
 
   // Request sequencing.
   const sampleReqRef = useRef(0);
@@ -508,13 +511,23 @@ export function WeatherMap() {
           });
       });
 
-      // Surface radar TILE failures (RainViewer 502/404) on the same retry toast —
-      // previously only the metadata fetch was monitored, so a tile-level outage
-      // (radar frames failing to load) was silent. Match the radar-a / radar-b
-      // SOURCE ids (tile-load errors carry sourceId, not the layer id).
+      // Radar TILE errors are ROUTINE — a frame legitimately has no tile where there is
+      // no precipitation (now served transparent by the tile proxy) plus the odd upstream
+      // 5xx. Treat them as a real failure ONLY when NO radar tile has rendered at all this
+      // session (a genuine total outage); once any tile loads we trust the layer and ignore
+      // isolated tile errors. A successful tile load also CLEARS a stale error (so the map
+      // auto-recovers instead of leaving the toast stuck). This is what previously made the
+      // "map data could not be loaded" toast appear constantly over oceans/no-data areas.
       map.on("error", (ev) => {
         const sid = (ev as { sourceId?: string }).sourceId;
-        if (sid && sid.startsWith("radar-")) setRvError(true);
+        if (sid && sid.startsWith("radar-") && !radarTileOkRef.current) setRvError(true);
+      });
+      map.on("sourcedata", (ev) => {
+        const e = ev as { sourceId?: string; tile?: unknown };
+        if (e.sourceId && e.sourceId.startsWith("radar-") && e.tile) {
+          radarTileOkRef.current = true;
+          setRvError((v) => (v ? false : v));
+        }
       });
     })();
 
@@ -1076,8 +1089,12 @@ export function WeatherMap() {
         ))}
       </div>
 
-      {/* Failure toast */}
-      {(rvError || sampleError || cityError) && (
+      {/* Failure toast — only for the ACTIVE weather layer's own data (radar frames or
+          the sampled field). City pills/labels are an optional enhancement: if they fail
+          (e.g. a places-DB or Open-Meteo hiccup) the basemap + overlay still work, so a
+          label failure must NOT claim the whole map is unavailable — it just shows no
+          pills and silently retries on the next pan. */}
+      {(rvError || sampleError) && (
         <div role="alert" className="pointer-events-auto absolute bottom-[calc(12rem_+_env(safe-area-inset-bottom))] left-1/2 z-30 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 text-sm shadow-xl lg:bottom-24">
           <span className="text-ink-soft">{t("map.unavailable")}</span>
           <button onClick={retryLoad} className="shrink-0 rounded-lg bg-brand/20 px-2.5 py-1 text-xs font-semibold text-brand transition hover:bg-brand/30">

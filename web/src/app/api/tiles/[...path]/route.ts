@@ -28,6 +28,19 @@ const FLAG_CACHE = "public, max-age=315360000, s-maxage=315360000, immutable";
 
 const UPSTREAM_TIMEOUT_MS = 12_000;
 
+// A 1×1 fully-transparent PNG. Weather raster tiles (radar/satellite) legitimately
+// 404 where there is NO data (e.g. radar tiles over open ocean) — the correct render
+// there is "nothing", i.e. transparent, NOT an error. Serving this on an upstream 404
+// keeps MapLibre from firing a tile-load `error` for every empty tile, which was the
+// root cause of the persistent "map data could not be loaded" toast. Genuine upstream
+// outages (5xx / timeout / network) still return an error status below so a real
+// failure can still surface. Flags are excluded — their component wants the 404 so it
+// can fall back to the ISO code.
+const TRANSPARENT_PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
 async function __GET(
   req: Request,
   // Explicit context type (the catch-all gives a string[]); avoids depending on
@@ -54,6 +67,7 @@ async function __GET(
   const attempts = isFlag ? 4 : 1;
   let res: Response | null = null;
   let lastName: string | undefined;
+  let lastStatus = 0;
   for (let i = 0; i < attempts; i++) {
     try {
       const r = await fetch(fetchUrl, {
@@ -66,12 +80,22 @@ async function __GET(
         res = r;
         break;
       }
+      lastStatus = r.status;
     } catch (e) {
       lastName = (e as { name?: string })?.name;
     }
     if (isFlag && i < attempts - 1) await new Promise((s) => setTimeout(s, 150 * (i + 1)));
   }
   if (!res) {
+    // Missing weather tile (upstream 404) → serve a transparent PNG, not an error, so
+    // the map renders "no data here" silently instead of tripping a failure toast.
+    // Flags keep the 404 (their component falls back to the ISO code).
+    if (!isFlag && lastStatus === 404) {
+      return new Response(TRANSPARENT_PNG, {
+        status: 200,
+        headers: { "content-type": "image/png", "cache-control": TILE_CACHE },
+      });
+    }
     return new Response("upstream_error", {
       status: lastName === "TimeoutError" ? 504 : 502,
       headers: { "cache-control": "no-store" },
