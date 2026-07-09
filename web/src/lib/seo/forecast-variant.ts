@@ -89,6 +89,7 @@ const VARIANT_NAV: Record<string, VariantNav> = {
   ja: { tomorrow: "明日", weekend: "週末", "14-days": "14日間", hourly: "1時間ごと" },
   zh: { tomorrow: "明天", weekend: "周末", "14-days": "14天", hourly: "每小时" },
   ko: { tomorrow: "내일", weekend: "주말", "14-days": "14일", hourly: "시간별" },
+  vi: { tomorrow: "Ngày mai", weekend: "Cuối tuần", "14-days": "14 ngày", hourly: "Theo giờ" },
   ar: { tomorrow: "غدًا", weekend: "نهاية الأسبوع", "14-days": "14 يومًا", hourly: "بالساعة" },
   fa: { tomorrow: "فردا", weekend: "آخر هفته", "14-days": "۱۴ روزه", hourly: "ساعتی" },
   tr: { tomorrow: "Yarın", weekend: "Hafta sonu", "14-days": "14 gün", hourly: "Saatlik" },

@@ -1,6 +1,6 @@
 {
   "name": "weathervio",
-  "version": "1.4.65",
+  "version": "1.4.66",
   "private": true,
   "scripts": {
     "dev": "next dev",
