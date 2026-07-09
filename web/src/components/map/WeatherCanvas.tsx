@@ -200,6 +200,14 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
     // adjusts perfScaleRef between 0.25 and 1.
     const PARTICLE_FLOOR = 500;
     const PARTICLE_CEIL = 2400;
+    // Per-frame segment scratch (allocated once): stepParticles fills these while
+    // advecting so it can draw a batched contrast HALO under all cores, then the
+    // coloured cores on top — without a second projection pass.
+    const segX0 = new Float32Array(PARTICLE_CEIL);
+    const segY0 = new Float32Array(PARTICLE_CEIL);
+    const segX1 = new Float32Array(PARTICLE_CEIL);
+    const segY1 = new Float32Array(PARTICLE_CEIL);
+    const segCol = new Array<string>(PARTICLE_CEIL);
     const areaCount = () => {
       const el = map.getContainer();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -350,12 +358,14 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
       ctx.globalCompositeOperation = "source-over";
 
       const k = 0.0017 * Math.pow(2, 5 - map.getZoom()) * dtFactor;
-      // Thicker strokes + a higher opacity floor read clearly on EVERY basemap
-      // (the old 1.35px / 0.5-alpha lines were faint over bright or busy maps).
-      ctx.lineWidth = 1.9;
       ctx.lineCap = "round";
       ctx.globalAlpha = Math.min(1, 0.66 + op * 0.34);
-      let curColor = "";
+      // First advect + project every particle and STORE its segment, so we can draw a
+      // batched contrast HALO under the whole flow, then the coloured cores on top. The
+      // halo is the OPPOSITE luminance to the palette (dark under bright/dark-base tones,
+      // light under deep/light-base tones), so the flow pops even on MIXED backgrounds —
+      // satellite fields, ocean, terrain — where a single-luminance stroke locally washes.
+      let n = 0;
       for (const p of particlesRef.current) {
         if (!sampleUV(p.lng, p.lat)) {
           respawn(p, b);
@@ -371,15 +381,9 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
           ay = a.y;
         }
         const c = project(lng2, lat2);
-        const color = speedColor(Math.sqrt(u * u + v * v), lut);
-        if (color !== curColor) {
-          ctx.strokeStyle = color;
-          curColor = color;
-        }
-        ctx.beginPath();
-        ctx.moveTo(ax, ay);
-        ctx.lineTo(c.x, c.y);
-        ctx.stroke();
+        segX0[n] = ax; segY0[n] = ay; segX1[n] = c.x; segY1[n] = c.y;
+        segCol[n] = speedColor(Math.sqrt(u * u + v * v), lut);
+        n++;
         p.lng = lng2;
         p.lat = lat2;
         p.sx = c.x;
@@ -392,6 +396,28 @@ export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, ligh
         ) {
           respawn(p, b);
         }
+      }
+      // Halo — a single batched stroke (constant style) beneath every segment.
+      ctx.lineWidth = 3.4;
+      ctx.strokeStyle = lightBase ? "rgba(255,255,255,0.6)" : "rgba(3,7,18,0.5)";
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        ctx.moveTo(segX0[i], segY0[i]);
+        ctx.lineTo(segX1[i], segY1[i]);
+      }
+      ctx.stroke();
+      // Coloured cores on top (speed palette), grouped by colour to cut state churn.
+      ctx.lineWidth = 1.9;
+      let curColor = "";
+      for (let i = 0; i < n; i++) {
+        if (segCol[i] !== curColor) {
+          ctx.strokeStyle = segCol[i];
+          curColor = segCol[i];
+        }
+        ctx.beginPath();
+        ctx.moveTo(segX0[i], segY0[i]);
+        ctx.lineTo(segX1[i], segY1[i]);
+        ctx.stroke();
       }
       ctx.globalAlpha = 1;
     };
