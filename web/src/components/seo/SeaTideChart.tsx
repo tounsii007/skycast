@@ -35,7 +35,10 @@ function smooth(pts: Array<{ x: number; y: number }>): string {
  * current hour. If every tide value is null (no tidal model at that coast) the tide
  * panel is omitted by the caller.
  */
-export function SeaTideChart({ hours, nowIndex, showTide }: { hours: SeaTideHour[]; nowIndex: number; showTide: boolean }) {
+export interface SeaTideLabels { seaTemp: string; tide: string; range: string; high: string; low: string }
+const EN_LABELS: SeaTideLabels = { seaTemp: "Sea temperature", tide: "Tide", range: "range {x} m", high: "High", low: "Low" };
+
+export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: { hours: SeaTideHour[]; nowIndex: number; showTide: boolean; labels?: SeaTideLabels }) {
   const uid = useId().replace(/[:]/g, "");
   const W = 720;
   const H = 92;
@@ -87,7 +90,7 @@ export function SeaTideChart({ hours, nowIndex, showTide }: { hours: SeaTideHour
 
       {/* Sea temperature */}
       <div className="mb-1 flex items-center justify-between text-[11px] text-ink-dim tnum">
-        <span className="font-medium text-ink-soft">Sea temperature</span>
+        <span className="font-medium text-ink-soft">{labels.seaTemp}</span>
         <span>{Math.round(tMin)}°–{Math.round(tMax)}°C</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label="Hourly sea temperature">
@@ -107,8 +110,8 @@ export function SeaTideChart({ hours, nowIndex, showTide }: { hours: SeaTideHour
       {showTide && (
         <>
           <div className="mb-1 mt-3 flex items-center justify-between text-[11px] text-ink-dim tnum">
-            <span className="font-medium text-ink-soft">Tide</span>
-            <span>range {(dMax - dMin).toFixed(1)} m</span>
+            <span className="font-medium text-ink-soft">{labels.tide}</span>
+            <span>{labels.range.replace("{x}", (dMax - dMin).toFixed(1))}</span>
           </div>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label="Hourly tide">
             <defs>
@@ -138,7 +141,7 @@ export function SeaTideChart({ hours, nowIndex, showTide }: { hours: SeaTideHour
           {extrema.slice(0, 4).map((e, k) => (
             <span key={k} className="inline-flex items-center gap-1">
               <span className="size-1.5 rounded-full" style={{ background: e.type === "high" ? ACCENTS.good : ACCENTS.mod }} />
-              {e.type === "high" ? "High" : "Low"} {hours[e.i].label} · {e.v > 0 ? "+" : ""}{e.v.toFixed(1)} m
+              {e.type === "high" ? labels.high : labels.low} {hours[e.i].label} · {e.v > 0 ? "+" : ""}{e.v.toFixed(1)} m
             </span>
           ))}
         </div>

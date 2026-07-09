@@ -1,0 +1,131 @@
+// Localized copy for the /beach vertical. EN on the un-prefixed route; SEO languages get
+// /<lang>/beach routes. Same pattern as best-time-i18n: flat {key → template} maps with
+// {placeholder} interpolation. EN + DE are the hand-authored source; the rest merge in from
+// beach-locales.ts (generated). Any language present is treated as fully localized.
+import { EXTRA_LOCALES } from "./beach-locales";
+
+export type BeachLang = string;
+
+const BASE: Record<string, Record<string, string>> = {
+  en: {
+    metaTitle: "{name} Beach Weather — Water Temperature, UV & Waves",
+    metaDesc: "Live beach weather for {name}, {country}: sea temperature, air temperature, UV index, wave height and conditions for a day at the beach.",
+    crumbHome: "Home",
+    crumb: "Beach · {name}",
+    h1: "{name} Beach Weather",
+    unavailableBody: "Live data is temporarily unavailable. Please refresh in a moment.",
+    heroSea: "{water}°C sea",
+    summary: "Beach weather for {name}, {country}: air {air}°C (feels {feels}°C), UV {uv} ({uvlabel}). Beach score {score}/100 — {cond}.",
+    seaTemperature: "Sea temperature",
+    feelsLike: "Feels like",
+    uvIndex: "UV index",
+    waves: "Waves",
+    wind: "Wind",
+    humidity: "Humidity",
+    sunrise: "Sunrise",
+    sunset: "Sunset",
+    tipSea: "Sea-surface temperature — around 24–28 °C is comfortable for a long swim; below ~20 °C feels cold without a wetsuit.",
+    tipFeels: "Apparent temperature — how warm the air actually feels once humidity, wind and sun are factored in.",
+    tipUv: "Today's peak UV. 3–5 moderate, 6–7 high, 8–10 very high, 11+ extreme — sunburn risk rises steeply, so cover up around midday.",
+    tipWaves: "Significant wave height and the period between crests. Under ~0.5 m is calm for swimming; longer periods mean cleaner, more powerful swell for surfing.",
+    tipWind: "Current wind speed and the direction it blows from. An offshore breeze flattens the sea; a strong onshore wind whips up chop and spray.",
+    noMarineNote: "Sea-temperature and wave data cover coastal points; some spots have no marine grid — the score then uses air warmth as a proxy.",
+    tideTitle: "Sea temperature & tides — next 24 h",
+    hourly: "hourly",
+    tideTip: "The tide is the sea level rising and falling as the moon pulls the ocean. Green dots are high water (deepest), amber dots low water — handy for swimming, snorkelling and rock pools.",
+    tideNoteHigh: "Green dots mark high water, amber dots low water.",
+    tideNoteNone: "No tidal model at this coast — sea-temperature curve only.",
+    sunTitle: "Sun & best beach hours",
+    daylightLen: "{h}h {m}m of daylight",
+    spfNote: "UV is {uvlabel} around midday — use SPF 30+, a hat and shade between roughly 11:00 and 15:00.",
+    outlookTitle: "5-day beach outlook",
+    outlookNote: "Daily beach score blends afternoon warmth with the chance of rain.",
+    scoreTitle: "How today scores {score}/100",
+    bdAir: "Air warmth",
+    bdWater: "Water warmth",
+    bdWaterEst: "Water (est.)",
+    bdSun: "Sunshine",
+    bdWaves: "Calm seas",
+    suggestionsHeading: "More beaches nearby",
+    chartTide: "Tide",
+    chartRange: "range {x} m",
+    chartHigh: "High",
+    chartLow: "Low",
+    faqQ1: "What is the sea temperature at {name}?",
+    faqA1: "The sea temperature at {name} is currently {water}°C.",
+    faqA1none: "Sea-temperature data is not available for {name} right now.",
+    faqQ2: "Is it a good beach day at {name}?",
+    faqQ3: "What is the UV index at {name} today?",
+    faqA3: "The UV index at {name} peaks at about {uv} today ({uvlabel}).",
+    spfAdvice: "Sun protection is recommended around midday.",
+  },
+  de: {
+    metaTitle: "Strandwetter {name} — Wassertemperatur, UV & Wellen",
+    metaDesc: "Live-Strandwetter für {name}, {country}: Wassertemperatur, Lufttemperatur, UV-Index, Wellenhöhe und Bedingungen für einen Tag am Strand.",
+    crumbHome: "Startseite",
+    crumb: "Strand · {name}",
+    h1: "Strandwetter {name}",
+    unavailableBody: "Live-Daten sind vorübergehend nicht verfügbar. Bitte in einem Moment neu laden.",
+    heroSea: "{water}°C Wasser",
+    summary: "Strandwetter für {name}, {country}: Luft {air}°C (gefühlt {feels}°C), UV {uv} ({uvlabel}). Strand-Score {score}/100 — {cond}.",
+    seaTemperature: "Wassertemperatur",
+    feelsLike: "Gefühlt",
+    uvIndex: "UV-Index",
+    waves: "Wellen",
+    wind: "Wind",
+    humidity: "Luftfeuchte",
+    sunrise: "Sonnenaufgang",
+    sunset: "Sonnenuntergang",
+    tipSea: "Wasseroberflächentemperatur — etwa 24–28 °C sind angenehm für langes Schwimmen; unter ~20 °C fühlt es sich ohne Neoprenanzug kalt an.",
+    tipFeels: "Gefühlte Temperatur — wie warm sich die Luft mit Luftfeuchte, Wind und Sonne tatsächlich anfühlt.",
+    tipUv: "Höchster UV-Wert des Tages. 3–5 mäßig, 6–7 hoch, 8–10 sehr hoch, 11+ extrem — das Sonnenbrandrisiko steigt stark, also mittags bedecken.",
+    tipWaves: "Signifikante Wellenhöhe und die Periode zwischen den Wellenkämmen. Unter ~0,5 m ist ruhig zum Schwimmen; längere Perioden bedeuten sauberere, kraftvollere Wellen zum Surfen.",
+    tipWind: "Aktuelle Windgeschwindigkeit und -richtung (woher der Wind weht). Ablandiger Wind glättet das Meer; starker auflandiger Wind erzeugt Kabbelwellen und Gischt.",
+    noMarineNote: "Wassertemperatur- und Wellendaten decken Küstenpunkte ab; manche Orte haben kein Meeresgitter — der Score nutzt dann die Lufttemperatur als Näherung.",
+    tideTitle: "Wassertemperatur & Gezeiten — nächste 24 h",
+    hourly: "stündlich",
+    tideTip: "Die Gezeiten sind das Steigen und Fallen des Meeresspiegels durch die Anziehungskraft des Mondes. Grüne Punkte sind Hochwasser (am tiefsten), gelbe Niedrigwasser — praktisch zum Schwimmen, Schnorcheln und für Felsenbecken.",
+    tideNoteHigh: "Grüne Punkte markieren Hochwasser, gelbe Niedrigwasser.",
+    tideNoteNone: "Kein Gezeitenmodell an dieser Küste — nur Wassertemperatur-Kurve.",
+    sunTitle: "Sonne & beste Strandzeiten",
+    daylightLen: "{h} Std. {m} Min. Tageslicht",
+    spfNote: "Der UV-Wert ist um die Mittagszeit {uvlabel} — nutze LSF 30+, einen Hut und Schatten zwischen etwa 11:00 und 15:00 Uhr.",
+    outlookTitle: "5-Tage-Strand-Ausblick",
+    outlookNote: "Der tägliche Strand-Score verbindet die Nachmittagswärme mit der Regenwahrscheinlichkeit.",
+    scoreTitle: "Wie der heutige Score {score}/100 zustande kommt",
+    bdAir: "Luftwärme",
+    bdWater: "Wasserwärme",
+    bdWaterEst: "Wasser (geschätzt)",
+    bdSun: "Sonnenschein",
+    bdWaves: "Ruhige See",
+    suggestionsHeading: "Weitere Strände in der Nähe",
+    chartTide: "Gezeiten",
+    chartRange: "Spanne {x} m",
+    chartHigh: "Hoch",
+    chartLow: "Niedrig",
+    faqQ1: "Wie warm ist das Wasser an {name}?",
+    faqA1: "Die Wassertemperatur an {name} beträgt aktuell {water}°C.",
+    faqA1none: "Für {name} liegen derzeit keine Wassertemperatur-Daten vor.",
+    faqQ2: "Ist heute ein guter Strandtag an {name}?",
+    faqQ3: "Wie hoch ist der UV-Index an {name} heute?",
+    faqA3: "Der UV-Index an {name} erreicht heute einen Höchstwert von etwa {uv} ({uvlabel}).",
+    spfAdvice: "Um die Mittagszeit wird Sonnenschutz empfohlen.",
+  },
+};
+
+const T: Record<string, Record<string, string>> = { ...BASE, ...EXTRA_LOCALES };
+
+export function hasBeachLocale(lang: string): boolean {
+  return Object.prototype.hasOwnProperty.call(T, lang);
+}
+
+const sub = (t: string, v: Record<string, string | number>) => (t ?? "").replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+
+export function beachStrings(lang: string) {
+  const M = T[hasBeachLocale(lang) ? lang : "en"];
+  const EN = T.en;
+  return (key: string, vars?: Record<string, string | number>): string => {
+    const tpl = M[key] ?? EN[key] ?? key;
+    return vars ? sub(tpl, vars) : tpl;
+  };
+}

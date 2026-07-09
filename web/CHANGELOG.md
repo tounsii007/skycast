@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.24 — 2026-07-10
+
+- Added: **web/seo:** Best-Time in 32 weiteren Sprachen (alle SEO-Sprachen nativ) (df0f9ec)
+
 ## v1.5.23 — 2026-07-10
 
 - Added: **web/seo:** Best-Time lokalisierbar + Deutsch (c3e270e)
