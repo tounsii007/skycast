@@ -91,7 +91,7 @@ const VI: Fns = {
       ? ` Hôm nay nhiệt độ dao động ${r(p.tMin)}–${r(p.tMax)}°C` + (p.precipProb && p.precipProb > 0 ? ` với ${r(p.precipProb)}% khả năng có mưa.` : `, lượng mưa dự kiến không đáng kể.`)
       : ""),
   faqTempA: (c, t, cond, f) => `Hiện tại ${c} đang ${t}°C — ${cond}${f != null ? `, cảm giác như ${f}°C` : ""}.`,
-  faqRainA: (c, p) => (p >= 30 ? `Hôm nay ${c} có ${p}% khả năng mưa, nên mang theo ô để chắc chắn.` : `Hôm nay ${c} ít khả năng mưa — xác suất giáng thủy chỉ ${p}%, nên trời sẽ khô ráo.`),
+  faqRainA: (c, p) => (p >= 30 ? `Hôm nay ${c} có ${p}% khả năng mưa, nên mang theo ô để chắc chắn.` : `Hôm nay ${c} ít khả năng mưa — xác suất mưa chỉ ${p}%, nên trời sẽ khô ráo.`),
 };
 
 export const EXTRA_SEO_DICTS: Record<"ja" | "zh" | "ko" | "vi", SeoDict> = {

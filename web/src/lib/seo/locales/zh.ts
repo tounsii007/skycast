@@ -53,7 +53,7 @@ export const psStrings: Record<string, string> = {
  "aqi.unavailable": "实时空气质量数据暂时无法获取，请稍后刷新。",
  "aqi.usAqi": "US AQI",
  "aqi.indexSection": "空气质量指数",
- "aqi.pollutant.dust": "扬尘",
+ "aqi.pollutant.dust": "沙尘",
  "aqi.advice.0": "空气质量优 — 所有人群均可放心进行户外活动。",
  "aqi.advice.1": "空气质量中等 — 极少数敏感人群应考虑减少长时间的户外剧烈运动。",
  "aqi.advice.2": "对敏感人群不健康 — 患有呼吸道或心脏疾病者应减少长时间的户外剧烈运动。",
@@ -99,5 +99,5 @@ export const psStrings: Record<string, string> = {
  "best.metaDesc": "{country}今天哪里天气最好？按气温、日照与降雨对各城市进行实时排名，每小时更新。",
  "best.h1": "{country}当前天气最佳之地",
  "best.breadcrumb": "最佳天气",
- "best.scoreNote": "评分综合考量气温舒适度、较低的降雨概率与晴朗天空。"
+ "best.scoreNote": "评分综合考量气温舒适度、较低的降雨概率与晴朗的天空。"
 };

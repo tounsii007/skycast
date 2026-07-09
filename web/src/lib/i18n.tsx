@@ -148,11 +148,13 @@ export function resolveInitialLocale(opts: { seg?: string | null; saved?: string
  * Languages whose translations are review-validated — the core set authored
  * natively, the rest validated from the shared mobile app and since refined by
  * native-quality review passes (incl. dedicated MSA/Farsi/Turkish/Greek/Czech
- * passes). The picker flags a "beta" badge for any SUPPORTED locale NOT in this
- * set, so a newly-added, unreviewed language surfaces the badge automatically;
- * today every shipping language is listed here, so no badge currently shows.
+ * passes, and a dedicated CJK + Vietnamese pass over the ja/zh/ko/vi UI, legal,
+ * weather and SEO strings). The picker flags a "beta" badge for any SUPPORTED
+ * locale NOT in this set, so a newly-added, unreviewed language surfaces the
+ * badge automatically; today every shipping language is listed here, so no badge
+ * currently shows.
  */
-export const REVIEWED_LOCALES = new Set(["en", "en-US", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg", "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa"]);
+export const REVIEWED_LOCALES = new Set(["en", "en-US", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "ro", "el", "sk", "sv", "fi", "nb", "bg", "hr", "lv", "et", "ca", "is", "tr", "ar", "cs", "hu", "da", "sl", "lt", "fa", "ja", "zh", "ko", "vi"]);
 
 // The per-language STRINGS dictionary lives in ./i18n-strings (kept out of this
 // logic module); re-exported so existing `import { STRINGS } from "@/lib/i18n"` works.

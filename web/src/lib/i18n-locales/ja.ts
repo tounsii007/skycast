@@ -1,4 +1,4 @@
-// AUTO-GENERATED machine-first translations for "ja" (review/refine natively).
+// Translations for "ja" — machine-first draft, since natively reviewed & refined.
 // Source of truth for this language's UI / legal / weather strings; merged into the
 // shared dictionaries by lib/i18n-locales/index.ts.
 export const ui: Record<string, string> = {
@@ -54,10 +54,10 @@ export const ui: Record<string, string> = {
  "cmp.temperature": "気温",
  "cmp.feelsLike": "体感温度",
  "cmp.highLow": "最高 / 最低",
- "cmp.condition": "状態",
+ "cmp.condition": "天候",
  "cmp.rain": "降水確率",
  "cmp.summary": "現在の{a}と{b}のリアルタイムの天気を比較しています。",
- "cmp.verdict": "現在は{winner}のほうが天気が良好です — {sw}/100 vs {sl}/100。",
+ "cmp.verdict": "現在は{winner}のほうが天気に恵まれています — {sw}/100 vs {sl}/100。",
  "cmp.tie": "今日は{a}と{b}がほぼ互角です — {sa}/100 vs {sb}/100。",
  "cmp.scoreNote": "緑は、より好ましい値（雨が少ない、風が弱い）を示します。スコアは、快適な気温・低い降水確率・晴天を総合して算出しています。",
  "cmp.unavailable": "リアルタイムの比較は現在ご利用いただけません。各都市の天気をご覧ください。",
@@ -118,7 +118,7 @@ export const ui: Record<string, string> = {
  "prompt.goldenHour": "今日の写真撮影に良いゴールデンアワーはいつですか？",
  "prompt.thunderEve": "今晩、雷雨のリスクはありますか？",
  "prompt.pressureTrend": "気圧の傾向はどうなっていますか？",
- "prompt.blackIce": "今日はブラックアイスバーンの可能性はありますか？",
+ "prompt.blackIce": "今日は路面凍結（ブラックアイス）の可能性はありますか？",
  "prompt.groundFrost": "今夜は地面に霜が降りますか？",
  "prompt.feelsLike": "実際の気温に比べて体感はどうですか？",
  "prompt.windShift": "風向きはいつ変わりますか？",
@@ -274,9 +274,9 @@ export const ui: Record<string, string> = {
  "pro.uv.moderate": "中程度",
  "pro.uv.low": "低い",
  "pro.uv.spfNight": "日没後",
- "pro.uv.spfHigh": "SPF 50 + 覆い",
+ "pro.uv.spfHigh": "SPF 50＋遮光",
  "pro.uv.spfMid": "SPF 30以上",
- "pro.uv.spfNone": "保護は不要",
+ "pro.uv.spfNone": "対策不要",
  "pro.storm.cape": "J/kg CAPE",
  "pro.storm.rainChance": "降水確率",
  "pro.storm.maxGust": "最大突風",
@@ -365,7 +365,7 @@ export const ui: Record<string, string> = {
  "travel.nearby": "近く",
  "travel.mountains": "山",
  "travel.warning": "警報",
- "travel.beaches": "ビーチ検索",
+ "travel.beaches": "ビーチ",
  "travel.islands": "島",
  "travel.ski": "スキーリゾート",
  "travel.historic": "歴史都市",
@@ -654,7 +654,7 @@ export const ui: Record<string, string> = {
  "place.district": "地区",
  "place.village": "村",
  "lbl.active": "有効",
- "hum.high": "湿度高い",
+ "hum.high": "多湿",
  "hum.comfortable": "快適",
  "hum.dry": "乾燥",
  "wind.from": "の風",

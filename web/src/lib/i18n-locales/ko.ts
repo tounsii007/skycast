@@ -1,4 +1,4 @@
-// AUTO-GENERATED machine-first translations for "ko" (review/refine natively).
+// Translations for "ko" — machine-first draft, since natively reviewed & refined.
 // Source of truth for this language's UI / legal / weather strings; merged into the
 // shared dictionaries by lib/i18n-locales/index.ts.
 export const ui: Record<string, string> = {
@@ -65,7 +65,7 @@ export const ui: Record<string, string> = {
  "cmp.faqQ2": "{a}와(과) {b}의 기온은 각각 얼마인가요?",
  "cmp.faqA2": "{a}: {ta}. {b}: {tb}.",
  "sec.nearbyCities": "주변 도시",
- "nf.body": "이 예보는 지도 밖으로 흘러가 버렸어요 — 찾으시는 페이지는 없지만, 다른 모든 곳의 날씨는 클릭 한 번이면 확인할 수 있습니다.",
+ "nf.body": "이 예보는 지도 밖으로 흘러가 버렸습니다 — 찾으시는 페이지는 없지만, 다른 모든 곳의 날씨는 클릭 한 번이면 확인하실 수 있습니다.",
  "nf.search": "도시 검색",
  "about.h1": "Weathervio 소개",
  "about.intro": "Weathervio는 전 세계 115만 개 이상의 도시와 마을, 촌락, 공항을 30개 언어로 다루는 독립 날씨 인텔리전스 플랫폼입니다. 모든 예보와 대기질 측정값, 꽃가루 농도, 기후 평년값은 세계 최고 수준의 공개 기상 과학에 기반하며, 투명하고 충분히 검증되어 있을 뿐 결코 비공개 블랙박스가 아닙니다.",
@@ -235,7 +235,7 @@ export const ui: Record<string, string> = {
  "pro.solar.yield": "kWh/kWp 오늘",
  "pro.solar.now": "W/m² 현재",
  "pro.solar.sunHrs": "일조 시간",
- "pro.wind.capacityNow": "% 가동률 현재",
+ "pro.wind.capacityNow": "% 현재 가동률",
  "pro.wind.hubWind": "120 m 풍속",
  "pro.wind.avg24h": "24시간 평균",
  "pro.aviation.category": "비행 등급(추정)",
@@ -274,7 +274,7 @@ export const ui: Record<string, string> = {
  "pro.uv.moderate": "보통",
  "pro.uv.low": "낮음",
  "pro.uv.spfNight": "일몰 후",
- "pro.uv.spfHigh": "SPF 50 + 가림",
+ "pro.uv.spfHigh": "SPF 50+ 및 가림",
  "pro.uv.spfMid": "SPF 30+",
  "pro.uv.spfNone": "차단 불필요",
  "pro.storm.cape": "J/kg CAPE",
@@ -310,7 +310,7 @@ export const ui: Record<string, string> = {
  "act.copy": "복사",
  "chat.input": "날씨 도우미에게 물어보세요",
  "chat.thinking": "도우미가 생각 중입니다…",
- "chat.rateLimit": "요청 한도에 도달했습니다 — 다시 사용 가능까지",
+ "chat.rateLimit": "요청 한도에 도달했습니다 — 다시 이용 가능할 때까지",
  "chat.localFallback": "실시간 도우미를 이용할 수 없어 로컬 답변을 표시합니다.",
  "chat.retry": "다시 시도",
  "chat.newChat": "새 채팅",
@@ -587,7 +587,7 @@ export const ui: Record<string, string> = {
  "clim.ice": "결빙 일수",
  "clim.summer": "여름 일수",
  "clim.hot": "폭염 일수",
- "clim.tropical": "열대야",
+ "clim.tropical": "열대야 일수",
  "clim.records": "기록",
  "clim.recordsSince": "1991년 이후",
  "clim.disclaimer": "ERA5 재분석 — 공식 관측소 기록이 아니라 약 5일 지연이 있는 격자 셀 추정값입니다. 올해 데이터는 연초부터 현재까지의 일부에 불과하므로 편차를 비교할 때 이 점을 고려하세요.",
@@ -602,7 +602,7 @@ export const ui: Record<string, string> = {
  "lr.confMid": "보통",
  "lr.confLow": "낮음",
  "lr.spine": "16일 추세",
- "lr.skillHorizon": "예측 가능 한계는 약 {d}일입니다 — 그 이후로는 콘을 참고하세요",
+ "lr.skillHorizon": "신뢰할 수 있는 예측 범위는 약 {d}일입니다 — 그 이후로는 콘을 참고하세요",
  "lr.cone": "신뢰 콘",
  "lr.coneCaption": "P10–P90 기온 — 불확실성이 커질수록 예측 기간에 따라 콘이 넓어집니다.",
  "lr.spread": "편차",

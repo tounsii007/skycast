@@ -224,6 +224,13 @@ const STRINGS: Record<string, AdblockStrings> = {
     how: "광고 허용 방법",
     howBody: "도구 모음에서 광고 차단기 아이콘을 클릭하고 “일시중지” 또는 “이 사이트에서 광고 허용”을 선택한 뒤 페이지를 새로고침하세요.",
   },
+  vi: {
+    title: "Quảng cáo giúp {brand} luôn miễn phí",
+    body: "Có vẻ như một trình chặn quảng cáo đang ẩn quảng cáo của chúng tôi. Chúng nhẹ nhàng và không bao giờ gây phiền — cho phép hiển thị trên trang này giúp ứng dụng luôn miễn phí với mọi người.",
+    dismiss: "Đã hiểu",
+    how: "Cách cho phép quảng cáo",
+    howBody: "Nhấp vào biểu tượng trình chặn quảng cáo trên thanh công cụ, chọn “Tạm dừng” hoặc “Cho phép quảng cáo trên trang này”, rồi tải lại trang.",
+  },
 };
 
 /** Localized notice copy for a locale code (base language, EN fallback), with

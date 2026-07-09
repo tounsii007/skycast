@@ -1,4 +1,4 @@
-// AUTO-GENERATED machine-first translations for "zh" (review/refine natively).
+// Translations for "zh" — machine-first draft, since natively reviewed & refined.
 // Source of truth for this language's UI / legal / weather strings; merged into the
 // shared dictionaries by lib/i18n-locales/index.ts.
 export const ui: Record<string, string> = {
@@ -68,7 +68,7 @@ export const ui: Record<string, string> = {
  "nf.body": "这份预报飘出了地图，您要找的页面不存在，不过其他地方的天气只需轻点一下即可查看。",
  "nf.search": "搜索城市",
  "about.h1": "关于 Weathervio",
- "about.intro": "Weathervio 是一个独立的天气智能平台，覆盖全球超过 115 万个城市、城镇、村庄和机场，支持 30 种语言。每一份预报、空气质量数据、花粉等级和气候平均值，都来自全球领先的开放气象科学，公开透明、经过充分验证，绝非封闭的黑盒。",
+ "about.intro": "Weathervio 是一个独立的天气智能平台，覆盖全球超过 115 万个城市、城镇、村庄和机场，支持 30 种语言。每一份预报、空气质量数据、花粉等级和气候平均值，都来自全球领先的开放气象科学，公开透明、经过充分验证，绝非封闭的黑箱。",
  "about.h2power": "预报背后的支撑",
  "about.power1t": "领先的全球模型",
  "about.power1b": "实时状况和 16 天展望融合了各国及国际气象机构最权威的模型，汇成一份最优预报。",
@@ -232,10 +232,10 @@ export const ui: Record<string, string> = {
  "pro.lvl.moderate": "中等",
  "pro.lvl.weak": "弱",
  "pro.lvl.light": "轻微",
- "pro.solar.yield": "kWh/kWp 今日",
- "pro.solar.now": "W/m² 当前",
- "pro.solar.sunHrs": "日照小时",
- "pro.wind.capacityNow": "% 当前容量",
+ "pro.solar.yield": "今日 kWh/kWp",
+ "pro.solar.now": "当前 W/m²",
+ "pro.solar.sunHrs": "日照时数",
+ "pro.wind.capacityNow": "当前容量占比",
  "pro.wind.hubWind": "120 m 风速",
  "pro.wind.avg24h": "24 h 平均",
  "pro.aviation.category": "飞行类别（估算）",
@@ -246,7 +246,7 @@ export const ui: Record<string, string> = {
  "pro.agri.frostRisk": "霜冻风险",
  "pro.agri.sprayOk": "适宜喷药时段",
  "pro.agri.sprayPoor": "不宜喷药时段",
- "pro.agri.et0": "ET₀ 今日",
+ "pro.agri.et0": "今日 ET₀",
  "pro.agri.gdd": "GDD（基准 10）",
  "pro.agri.rain6h": "6 h 降雨",
  "pro.marine.waveHeight": "浪高",
@@ -442,7 +442,7 @@ export const ui: Record<string, string> = {
  "hist.temperature": "气温",
  "hist.precip": "降水",
  "hist.sunshine": "日照",
- "hist.prevailing": "主导",
+ "hist.prevailing": "主导风向",
  "hist.dailyBreakdown": "逐日明细",
  "hist.warmest": "最暖",
  "hist.coldest": "最冷",
@@ -783,7 +783,7 @@ export const legal: Record<string, string> = {
 export const conditions: { conditions: Record<string, string>; uv: string[]; aqi: string[] } = {
  "conditions": {
   "clear": "晴",
-  "partly": "局部多云",
+  "partly": "晴间多云",
   "cloudy": "多云",
   "fog": "雾",
   "drizzle": "毛毛雨",
