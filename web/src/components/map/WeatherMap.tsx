@@ -1148,7 +1148,12 @@ export function WeatherMap() {
           (feels-like, humidity, wind, UV). Everything comes from the SINGLE brief
           already fetched on click — no extra round-trip. */}
       {inspect && (
-        <div className="pointer-events-auto absolute left-1/2 top-20 z-20 w-[min(90vw,296px)] -translate-x-1/2 rounded-2xl glass-strong p-3 shadow-xl sm:top-4">
+        <motion.div
+          initial={{ opacity: 0, y: 8, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          style={{ x: "-50%" }}
+          transition={{ type: "spring", stiffness: 440, damping: 32 }}
+          className="pointer-events-auto absolute left-1/2 top-20 z-20 w-[min(90vw,296px)] rounded-2xl glass-strong p-3 shadow-xl sm:top-4">
           {inspect.brief ? (
             <>
               <div className="flex items-center gap-3">
@@ -1186,7 +1191,7 @@ export function WeatherMap() {
               </button>
             </div>
           )}
-        </div>
+        </motion.div>
       )}
 
       {/* Layer switcher (top-left) — a SLIM icon rail so it stays out of the map's
@@ -1221,7 +1226,12 @@ export function WeatherMap() {
 
       {/* Legend (top-right) — only for weather overlays */}
       {overlay !== "none" && (
-        <div className="absolute end-4 top-4 z-10 rounded-2xl glass px-3 py-2 text-xs text-ink-soft">
+        <motion.div
+          key={overlay}
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: "easeOut" }}
+          className="absolute end-4 top-4 z-10 rounded-2xl glass px-3 py-2 text-xs text-ink-soft">
           {overlay === "precip" && <Legend {...legendFor.precip} anchors={[t("map.scLight"), t("map.scHeavy")]} />}
           {overlay === "clouds" && <Legend {...legendFor.clouds} />}
           {overlay === "temp" && <Legend {...legendFor.temp} />}
@@ -1240,7 +1250,7 @@ export function WeatherMap() {
             </button>
           )}
           {sampling && <div className="mt-1 text-brand">{t("map.sampling")}</div>}
-        </div>
+        </motion.div>
       )}
 
       {/* Focused-area "now" panel (cities mode) */}
