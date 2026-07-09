@@ -167,6 +167,20 @@ export function cityPath(c: City): string {
   return `/weather/${cs}/${slug}`;
 }
 
+/** Disambiguated single-string slug for a city on the loose (bare-slug) verticals like
+ *  /best-time-to-visit: the WORLDWIDE most-populous city of a name keeps the clean bare
+ *  slug ("cambridge"); every other same-named city is qualified ("united-states/cambridge",
+ *  or "…/region/cambridge" when two share a country) so it has a distinct, stable URL.
+ *  Mirrors cityPath's canonical philosophy but returns just the path tail. */
+export function looseCitySlug(c: City): string {
+  build();
+  const slug = citySlug(c);
+  const all = byCitySlug!.get(slug);
+  const top = all && all.length ? all.reduce((a, b) => (b.pop > a.pop ? b : a)) : null;
+  if (top && top.lat === c.lat && top.lon === c.lon) return slug; // worldwide winner → bare
+  return cityPath(c).replace(/^\/weather\//, ""); // qualified: cs/slug or cs/region/slug
+}
+
 /** Resolve an AQI/pollen/compare slug: a BARE city slug (→ most populous city of
  *  that name worldwide, or its exonym) OR the canonical country/city form. */
 export function resolveCityLoose(segments: string[]): ResolvedCity | null {

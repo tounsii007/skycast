@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUp, CalendarCheck, Droplets, Flame, Snowflake, Sparkles, Sun, Thermometer, TrendingUp, Umbrella } from "lucide-react";
-import { resolvePlaceLoose, type ResolvedPlace } from "@/lib/seo/locations";
+import { resolvePlaceLoose, resolveCityPath, looseCitySlug, type ResolvedPlace } from "@/lib/seo/locations";
 import { resolveVacation, vacationAlias, curatedSlug } from "@/lib/seo/curated";
 import { getClimateBriefDirect } from "@/lib/climate-server";
 import { getForecastDirect } from "@/lib/forecast-server";
@@ -15,6 +15,8 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoRobots } from "@/lib/seo/robots";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
+import { CitySuggestions } from "@/components/seo/CitySuggestions";
+import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
@@ -26,7 +28,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 export const revalidate = 86400;
 
 interface Props {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string[] }>;
 }
 
 const round = (n: number) => Math.round(n);
@@ -44,9 +46,17 @@ function listMonths(names: string[]): string {
 /** Resolve a best-time slug: a city/country from the world dataset first, else a famous
  *  holiday island/region (bali, mallorca, maldives, …) from the curated destination list —
  *  so the high-intent vacation queries all get a rich month-by-month guide. */
-function resolveBestTime(slug: string): ResolvedPlace | null {
+function resolveBestTime(segments: string[]): ResolvedPlace | null {
   const asDest = (v: { name: string; countryCode: string; lat: number; lon: number }): ResolvedPlace =>
     ({ lat: v.lat, lon: v.lon, name: v.name, countryCode: v.countryCode, isCountry: false, slug: curatedSlug(v.name), pop: Number.MAX_SAFE_INTEGER });
+  // 2–3 segments = a country/region/city path → resolves a SPECIFIC same-named city
+  // (united-states/cambridge vs united-kingdom/cambridge), each with its own canonical.
+  if (segments.length >= 2) {
+    const rc = resolveCityPath(segments);
+    if (rc) return { lat: rc.city.lat, lon: rc.city.lon, name: rc.city.name, countryCode: rc.city.countryCode, isCountry: false, slug: looseCitySlug(rc.city), pop: rc.city.pop };
+    return null;
+  }
+  const slug = segments[0] ?? "";
   // A hand-picked famous destination wins over an obscure same-named town (bali → Bali,
   // Indonesia, not Bāli in Rajasthan); then the world dataset; then curated beaches/ski.
   const alias = vacationAlias(slug);
@@ -259,7 +269,7 @@ export default async function BestTimeToVisitPage({ params }: Props) {
               <div className="grid size-16 place-items-center rounded-2xl" style={{ background: `${ACCENTS.good}14`, boxShadow: `inset 0 0 0 1px ${ACCENTS.good}33` }}>
                 <span className="text-2xl font-bold tnum" style={{ color: ACCENTS.good }}>{bestScore}</span>
               </div>
-              <div className="mt-1 text-[10px] uppercase tracking-wide text-ink-dim">Comfort</div>
+              <div className="mt-1 inline-flex items-center gap-1 text-[10px] uppercase tracking-wide text-ink-dim">Comfort<InfoTip label="A 0–100 travel-comfort score for the recommended months, blending pleasant daytime temperatures with low rainfall. 75+ is ideal; it dips when a month is too hot, too cold or too wet." /></div>
             </div>
           </div>
         </section>
@@ -291,7 +301,7 @@ export default async function BestTimeToVisitPage({ params }: Props) {
 
       {/* Month-by-month — the data table at the heart of the page. */}
       <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">Month-by-month weather</h2>
+        <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">Month-by-month weather<InfoTip label="Each month's average temperature and rainfall, rated for travel: Ideal (comfortable & dry), Pleasant, Mild, Hot, Cold or Rainy. Built from the last 10 years of climate data." /></h2>
         <p className="mt-1 text-[11px] text-ink-dim">Average temperature and rainfall for each month, rated for travel comfort. Based on the {clim.baseline} climate normals.</p>
         <ol className="mt-3 space-y-1.5">
           {evals.map((e) => {
@@ -369,6 +379,7 @@ export default async function BestTimeToVisitPage({ params }: Props) {
         </p>
       </section>
 
+      <CitySuggestions lat={p.lat} lon={p.lon} basePath="/best-time-to-visit" heading="Best time to visit nearby cities" excludeName={p.name} />
       <NearbyCityLink lat={p.lat} lon={p.lon} countryCode={p.countryCode} />
       <AdInArticle />
       <FaqList faqs={faqs} />
