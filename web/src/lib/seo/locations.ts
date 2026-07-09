@@ -296,19 +296,25 @@ export interface ResolvedPlace {
   pop: number; // population (countries → MAX, so they always pass the noindex gate)
 }
 
-/** Resolve a loose place slug to representative coordinates: a city (or its
- *  exonym) first, else a country (→ its largest city's coordinates, country name).
- *  Powers /best-time-to-visit/<place> which accepts cities AND countries. The
- *  returned `slug` is the canonical one, so callers can fold exonym/alias inputs
+/** Resolve a loose place slug to representative coordinates: a COUNTRY slug first
+ *  (→ its largest city's coordinates + country name), else a city (or its exonym).
+ *  Country-first so "spain" is the nation, not a same-named US hamlet. Powers
+ *  /best-time-to-visit/<place> which accepts cities AND countries. The returned
+ *  `slug` is the canonical one, so callers can fold exonym/alias inputs
  *  (nizza→nice, usa→united-states) onto a single canonical URL. */
 export function resolvePlaceLoose(slug: string): ResolvedPlace | null {
-  const city = resolveCityLoose([slug]);
-  if (city) return { lat: city.city.lat, lon: city.city.lon, name: city.city.name, countryCode: city.city.countryCode, isCountry: false, slug: citySlug(city.city), pop: city.city.pop };
+  // Country-FIRST: a bare country slug ("spain") means the COUNTRY, not an obscure
+  // same-named hamlet — there is a village literally called "Spain" in Georgia, USA, and
+  // the old city-first order resolved /best-time-to-visit/spain to it (wrong coords, wrong
+  // flag). Represent a country by its most-populous city (e.g. Madrid for Spain) so the
+  // climate is a meaningful national proxy. Non-country slugs fall through to the city.
   const cc = countryCodeFromSlug(slug);
   if (cc) {
     const top = topCitiesOf(cc, 1)[0];
     if (top) return { lat: top.lat, lon: top.lon, name: countryName(cc), countryCode: cc, isCountry: true, slug: countrySlug(cc), pop: Number.MAX_SAFE_INTEGER };
   }
+  const city = resolveCityLoose([slug]);
+  if (city) return { lat: city.city.lat, lon: city.city.lon, name: city.city.name, countryCode: city.city.countryCode, isCountry: false, slug: citySlug(city.city), pop: city.city.pop };
   return null;
 }
 

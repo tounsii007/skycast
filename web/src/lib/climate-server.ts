@@ -9,7 +9,9 @@
 // route additionally sets `s-maxage` so a CDN caches the response. `computedAt`
 // is stamped once per entry and frozen, so the client can show "calculated N
 // minutes ago" — the freshness of the last real computation.
-import { getClimate, getClimateTrend, ClimateFetchError, type Climate, type ClimateTrend } from "./climate";
+import { getClimate, getClimateTrend, mapClimate, ClimateFetchError, type Climate, type ClimateTrend } from "./climate";
+import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
+import { climateQuery, type ClimateSet, type ArchiveResponse } from "@/lib/climate-fields";
 
 export interface ClimateBrief extends Climate {
   /** ISO timestamp of when THIS cached brief was actually computed. */
@@ -94,6 +96,70 @@ export async function getClimateBrief(
   // Past years are immutable → cache ~1y; current/future year uses the short window.
   const ttl = year < new Date().getUTCFullYear() ? PAST_TTL_MS : TTL_MS;
   cache.set(key, { brief, expires: now + ttl });
+  return brief;
+}
+
+/** Fetch one ERA5 archive pull DIRECTLY from the upstream (bypassing the same-origin
+ *  /api/climate proxy). SSR SEO pages (e.g. /best-time-to-visit) must not hop through
+ *  SITE_URL — that points at the PROD origin, so in dev (or any deploy where SITE_URL
+ *  ≠ the running host) the hop fails and the page renders its data-less fallback. This
+ *  mirrors getForecastDirect: same OM.archive endpoint + field set the proxy uses, with
+ *  Next `revalidate` doing the caching. */
+async function fetchArchiveDirect(
+  lat: number,
+  lon: number,
+  start: string,
+  end: string,
+  set: ClimateSet,
+  revalidate: number,
+  signal?: AbortSignal,
+): Promise<ArchiveResponse> {
+  const url = applyOpenMeteoKey(
+    `${OM.archive}?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}${climateQuery(set)}&timezone=auto`,
+  );
+  const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" }, signal });
+  if (!res.ok) throw new ClimateFetchError(res.status);
+  return (await res.json()) as ArchiveResponse;
+}
+
+/**
+ * Same climate brief as getClimateBrief, but fetched DIRECTLY from the ERA5 upstream
+ * instead of through `${SITE_URL}/api/climate`. Use this from SSR/ISR SEO pages so the
+ * brief is reliable regardless of what SITE_URL points at. Completed ranges (baseline +
+ * trend) revalidate weekly; the partial reference year hourly. Warm-cached like the proxy
+ * variant (separate ":d" key so the two never collide).
+ */
+export async function getClimateBriefDirect(
+  lat: number,
+  lon: number,
+  year: number,
+  signal?: AbortSignal,
+): Promise<ClimateBrief> {
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)},${year}:d`;
+  const now = Date.now();
+  const hit = cache.get(key);
+  if (hit && hit.expires > now) return hit.brief;
+
+  const currentYear = new Date().getUTCFullYear();
+  const yearEnd = year < currentYear ? `${year}-12-31` : new Date().toISOString().slice(0, 10);
+  const baseStart = `${year - 10}-01-01`;
+  const baseEnd = `${year - 1}-12-31`;
+  const trendEnd = `${currentYear - 1}-12-31`;
+  const WEEK = 7 * 24 * 60 * 60;
+  const HOUR = 60 * 60;
+  const [normals, yr, trend] = await Promise.all([
+    fetchArchiveDirect(lat, lon, baseStart, baseEnd, "full", WEEK, signal),
+    fetchArchiveDirect(lat, lon, `${year}-01-01`, yearEnd, "full", HOUR, signal),
+    // Trend pull is optional — a throttle here still leaves normals/records/anomaly intact.
+    fetchArchiveDirect(lat, lon, "1960-01-01", trendEnd, "temp", WEEK, signal).catch(() => null),
+  ]);
+  const brief: ClimateBrief = { ...mapClimate(normals, yr, trend, year), computedAt: new Date().toISOString() };
+
+  if (cache.size >= MAX_ENTRIES) {
+    const oldest = cache.keys().next().value;
+    if (oldest !== undefined) cache.delete(oldest);
+  }
+  cache.set(key, { brief, expires: now + (year < currentYear ? PAST_TTL_MS : TTL_MS) });
   return brief;
 }
 
