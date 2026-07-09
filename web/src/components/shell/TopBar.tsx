@@ -168,7 +168,16 @@ function LanguagePicker() {
             aria-label={t("lbl.language")}
             aria-activedescendant={LOCALES[active] ? optionId(active) : undefined}
             onKeyDown={onListKey}
-            className="absolute end-0 top-[46px] z-50 grid max-h-[min(72vh,30rem)] w-[min(94vw,34rem)] grid-cols-2 gap-0.5 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-menu p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl outline-none sm:grid-cols-3"
+            // Below md the language trigger sits several controls in from the right edge,
+            // so a button-anchored `absolute end-0` panel of width up-to-34rem grows LEFT
+            // past the viewport and gets clipped by body{overflow-x:hidden} (both LTR and,
+            // mirrored, RTL) — half the languages become unreachable on phones. So on
+            // small/medium viewports the panel is VIEWPORT-pinned (fixed, inset-inline-end)
+            // where it always fits; from md up (≥768px, where the button-anchored panel
+            // provably clears the left edge) it restores the original trigger-anchored
+            // dropdown unchanged. top-[60px] on the fixed phase matches the desktop
+            // top-[46px]-from-trigger vertical position (14px header pad + 46px).
+            className="fixed end-3 top-[60px] z-50 grid max-h-[min(72vh,30rem)] w-[min(94vw,34rem)] grid-cols-2 gap-0.5 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-menu p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl outline-none sm:grid-cols-3 md:absolute md:end-0 md:top-[46px]"
           >
             <li className="eyebrow sticky top-0 z-10 col-span-2 -mx-1.5 -mt-1.5 bg-menu px-4.5 pb-2 pt-3 text-[11px] font-semibold text-ink-dim backdrop-blur-2xl sm:col-span-3" aria-hidden="true">
               {t("lbl.language")}
