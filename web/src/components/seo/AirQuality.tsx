@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/locations";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { getAirQualityDirect } from "@/lib/forecast-server";
+import { getAirQualityExtended, type AirHour } from "@/lib/forecast-server";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
@@ -15,6 +15,7 @@ import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/s
 import { ACCENTS } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { aqiUi } from "@/lib/seo/seo-page-labels";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -29,14 +30,14 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const weatherHref = `${prefix}${cityPath(city)}`;
   const pollenHref = `${prefix}/pollen/${slug.join("/")}`;
 
-  let air: Awaited<ReturnType<typeof getAirQualityDirect>> | null = null;
+  let ext: Awaited<ReturnType<typeof getAirQualityExtended>> | null = null;
   try {
-    air = await getAirQualityDirect(city.lat, city.lon);
+    ext = await getAirQualityExtended(city.lat, city.lon);
   } catch {
-    air = null;
+    ext = null;
   }
 
-  if (!air) {
+  if (!ext) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "aqi.h1", { city: cityName, country })}</h1>
@@ -45,7 +46,29 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
     );
   }
 
+  const air = ext.current;
   const band = aqiBand(air.aqi, lang);
+
+  // European AQI (CAMS 0–100+ scale) → our shared 0–3 air-quality level, so it reuses the
+  // localized aqLevelLabel + AQ_COLORS ramp (no new per-language band strings). Complements
+  // the US AQI with the standard Europeans actually read.
+  const euAqi = ext.euAqi;
+  // CAMS European AQI bands (Good 0–20, Fair 20–40, Moderate 40–60, Poor 60–80, Very poor
+  // 80–100, Extremely poor 100+) folded onto our 4 shared levels: Good→0, Fair+Moderate→1,
+  // Poor→2, Very poor+ →3 — so the label matches the EU standard's severity, not an
+  // over-aggressive quartering (e.g. index 41 reads "moderate", not "high").
+  const euLevel = (euAqi == null ? null : euAqi < 20 ? 0 : euAqi < 60 ? 1 : euAqi < 80 ? 2 : 3) as 0 | 1 | 2 | 3 | null;
+  // 24-hour hourly trend + each pollutant's 24 h peak, from the extended fetch.
+  const trend = ext.hours;
+  const trendMax = Math.max(100, ...trend.map((h) => h.usAqi ?? 0));
+  const peakOf = (sel: (h: AirHour) => number | null): number | null => {
+    let m: number | null = null;
+    for (const h of trend) { const v = sel(h); if (v != null) m = m == null ? v : Math.max(m, v); }
+    return m;
+  };
+  const PEAK_SEL: Record<Pollutant, (h: AirHour) => number | null> = {
+    pm25: (h) => h.pm25, pm10: (h) => h.pm10, ozone: (h) => h.ozone, no2: (h) => h.no2, so2: (h) => h.so2, co: (h) => h.co, dust: () => null,
+  };
   const advice = ps(lang, `aqi.advice.${bandIndex(air.aqi)}`);
   const summary = `${band.label} — ${ps(lang, "aqi.usAqi")} ${fmtNum(round(air.aqi), bcp)}. ${advice}`;
 
@@ -109,6 +132,14 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
             <div className="text-lg font-semibold text-ink">{band.label}</div>
             <div className="max-w-md text-sm text-ink-dim">{advice}</div>
           </div>
+          {/* European AQI (CAMS) alongside the US AQI — the dual-standard reading pros expect. */}
+          {euLevel != null && euAqi != null && (
+            <div className="ms-auto shrink-0 rounded-2xl px-3.5 py-2 text-center" style={{ background: `${AQ_COLORS[euLevel]}14`, border: `1px solid ${AQ_COLORS[euLevel]}33` }}>
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{aqiUi(lang, "euAqi")}</div>
+              <div className="tnum text-2xl font-bold leading-tight" style={{ color: AQ_COLORS[euLevel] }}>{fmtNum(round(euAqi), bcp)}</div>
+              <div className="text-[11px] font-medium" style={{ color: AQ_COLORS[euLevel] }}>{aqLevelLabel(lang, euLevel)}</div>
+            </div>
+          )}
         </div>
         {/* AQI position on the 0–300+ health scale. */}
         <div className="mt-4" dir="ltr">
@@ -117,11 +148,41 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
           </div>
           <div className="mt-1 flex justify-between text-[9px] text-ink-dim tnum"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span></div>
         </div>
-        <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+
+        {/* 24-hour US-AQI trend — an hourly bar strip coloured by band, so the reader sees
+            whether the air is improving or worsening through the day (not just "now"). */}
+        {trend.length > 1 && (
+          <div className="mt-5">
+            <div className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{aqiUi(lang, "next24h")}</div>
+            <div className="flex h-16 items-end gap-[3px]" dir="ltr">
+              {trend.map((h, i) => {
+                const v = h.usAqi ?? 0;
+                const pct = Math.max(6, Math.round((v / trendMax) * 100));
+                return (
+                  <div
+                    key={h.t}
+                    className="flex-1 rounded-t-sm transition-[height]"
+                    style={{ height: `${pct}%`, background: aqiBand(v, lang).color, opacity: i === 0 ? 1 : 0.82 }}
+                    title={`${h.t.slice(11, 16)} · ${ps(lang, "aqi.usAqi")} ${fmtNum(round(v), bcp)}`}
+                  />
+                );
+              })}
+            </div>
+            <div className="mt-1 flex justify-between text-[9px] tnum text-ink-dim" dir="ltr">
+              <span>{trend[0]?.t.slice(11, 16)}</span>
+              <span>{trend[Math.floor(trend.length / 2)]?.t.slice(11, 16)}</span>
+              <span>{trend[trend.length - 1]?.t.slice(11, 16)}</span>
+            </div>
+          </div>
+        )}
+
+        <div className="mb-2 mt-5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{aqiUi(lang, "pollutants")}</div>
+        <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {pollutants.map((pl) => {
             const lvl = pollutantLevel(pl.p, pl.value);
             const color = AQ_COLORS[lvl];
             const isMain = pl.p === dominant.p;
+            const peak = peakOf(PEAK_SEL[pl.p]);
             return (
               <div key={pl.label} className="metric-tile px-3.5 py-3" style={isMain ? { borderColor: `${color}66` } : undefined}>
                 <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: color }} />
@@ -131,6 +192,11 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
                 </div>
                 <dd className="relative tnum mt-1.5 text-base font-semibold" style={{ color }}>{fmtNum(round(pl.value), bcp)} <span className="text-[11px] font-normal text-ink-dim">µg/m³</span></dd>
                 <div className="relative"><LevelBar level={lvl} color={color} /></div>
+                {peak != null && peak > pl.value * 1.05 && (
+                  <div className="relative mt-1.5 flex items-center gap-1 text-[9px] tnum text-ink-dim">
+                    <span aria-hidden="true">▲</span>{fmtNum(round(peak), bcp)}<span className="opacity-70"> · {aqiUi(lang, "peak")}</span>
+                  </div>
+                )}
               </div>
             );
           })}

@@ -86,3 +86,24 @@ export const AIR_CURRENT_VARS = [
   "olive_pollen",
   "ragweed_pollen",
 ].join(",");
+
+// Hourly air-quality variables for the SEO air-quality + pollen pages (24-hour trend
+// chart, per-pollutant peaks, multi-day pollen outlook). us_aqi + european_aqi give the
+// dual-standard reading; the 6 pollen fields drive the pollen forecast. Fetched with
+// forecast_days so the pollen page can render a several-day outlook.
+export const AIR_HOURLY_VARS = [
+  "us_aqi",
+  "european_aqi",
+  "pm2_5",
+  "pm10",
+  "ozone",
+  "nitrogen_dioxide",
+  "sulphur_dioxide",
+  "carbon_monoxide",
+  "alder_pollen",
+  "birch_pollen",
+  "grass_pollen",
+  "mugwort_pollen",
+  "olive_pollen",
+  "ragweed_pollen",
+].join(",");

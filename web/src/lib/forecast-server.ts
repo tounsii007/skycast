@@ -10,6 +10,7 @@ import {
   FORECAST_HOURLY_VARS,
   FORECAST_DAILY_VARS,
   AIR_CURRENT_VARS,
+  AIR_HOURLY_VARS,
   BRIEF_CURRENT_VARS,
   BRIEF_DAILY_VARS,
   HISTORY_DAILY_VARS,
@@ -104,6 +105,119 @@ export async function getAirQualityDirect(lat: number, lon: number, revalidate =
   if (!res.ok) throw new Error(`air_${res.status}`);
   const d = (await res.json()) as RawAir;
   return mapRawAir(d);
+}
+
+/** One hour of the air-quality trend (pollutants + US AQI). */
+export interface AirHour {
+  t: string; // ISO local hour, e.g. "2026-07-09T14:00"
+  usAqi: number | null;
+  pm25: number | null;
+  pm10: number | null;
+  ozone: number | null;
+  no2: number | null;
+  so2: number | null;
+  co: number | null;
+}
+/** Per-allergen grains/m³ for one hour or one day (daily = that day's peak). */
+export interface PollenPoint {
+  key: string; // ISO hour ("…T14:00") for hours, or "YYYY-MM-DD" for days
+  grass: number | null;
+  birch: number | null;
+  alder: number | null;
+  mugwort: number | null;
+  olive: number | null;
+  ragweed: number | null;
+}
+/** Current air quality PLUS the hourly trend, the European AQI (dual standard) and a
+ *  multi-day pollen outlook — the richer payload behind the SEO air-quality + pollen pages. */
+export interface AirQualityExtended {
+  current: AirQuality;
+  /** Current European AQI (0–100+ CAMS scale), complementary to the US AQI in `current`. */
+  euAqi: number | null;
+  /** Hourly pollutant + US-AQI trend from the current hour forward (~24 h). */
+  hours: AirHour[];
+  /** Hourly pollen from the current hour forward (~24 h) — today's rise/fall per allergen. */
+  pollenHours: PollenPoint[];
+  /** Per-day pollen PEAK per allergen (several days) — the pollen outlook. */
+  pollenDays: PollenPoint[];
+}
+
+const finite = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+
+interface RawAirHourly {
+  time?: string[];
+  us_aqi?: (number | null)[];
+  european_aqi?: (number | null)[];
+  pm2_5?: (number | null)[];
+  pm10?: (number | null)[];
+  ozone?: (number | null)[];
+  nitrogen_dioxide?: (number | null)[];
+  sulphur_dioxide?: (number | null)[];
+  carbon_monoxide?: (number | null)[];
+  alder_pollen?: (number | null)[];
+  birch_pollen?: (number | null)[];
+  grass_pollen?: (number | null)[];
+  mugwort_pollen?: (number | null)[];
+  olive_pollen?: (number | null)[];
+  ragweed_pollen?: (number | null)[];
+}
+
+/** Air quality WITH the hourly trend, European AQI and a multi-day pollen outlook. One
+ *  Open-Meteo call (current + hourly + forecast_days). Throws on a non-ok upstream, like
+ *  getAirQualityDirect — callers already guard with try/catch and a graceful "no data" UI.
+ *  Used by the SEO /air-quality and /pollen pages; the light current-only getAirQualityDirect
+ *  still powers the city page's pollen-link probe. */
+export async function getAirQualityExtended(lat: number, lon: number, revalidate = 1800): Promise<AirQualityExtended> {
+  const url = applyOpenMeteoKey(
+    `${OM.air}?latitude=${lat}&longitude=${lon}&current=${AIR_CURRENT_VARS},european_aqi&hourly=${AIR_HOURLY_VARS}&timezone=auto&forecast_days=4`,
+  );
+  const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" } });
+  if (!res.ok) throw new Error(`air_${res.status}`);
+  const d = (await res.json()) as RawAir & { current: { european_aqi?: number }; hourly?: RawAirHourly };
+  const current = mapRawAir(d);
+  const euAqi = finite(d.current?.european_aqi);
+
+  const h = d.hourly ?? {};
+  const times = h.time ?? [];
+  // Start at the current hour: string-compare the truncated ISO hour (both are the API's
+  // local timezone, so this stays correct without any Date math). Take the next 24 hours.
+  const curHour = String(current.time).slice(0, 13);
+  let start = times.findIndex((t) => t.slice(0, 13) >= curHour);
+  if (start < 0) start = 0;
+  const H = 24;
+  const at = (arr: (number | null)[] | undefined, i: number): number | null => finite(arr?.[i]);
+
+  const hours: AirHour[] = [];
+  const pollenHours: PollenPoint[] = [];
+  for (let i = start; i < Math.min(start + H, times.length); i++) {
+    hours.push({
+      t: times[i], usAqi: at(h.us_aqi, i), pm25: at(h.pm2_5, i), pm10: at(h.pm10, i),
+      ozone: at(h.ozone, i), no2: at(h.nitrogen_dioxide, i), so2: at(h.sulphur_dioxide, i), co: at(h.carbon_monoxide, i),
+    });
+    pollenHours.push({
+      key: times[i], grass: at(h.grass_pollen, i), birch: at(h.birch_pollen, i), alder: at(h.alder_pollen, i),
+      mugwort: at(h.mugwort_pollen, i), olive: at(h.olive_pollen, i), ragweed: at(h.ragweed_pollen, i),
+    });
+  }
+
+  // Per-day pollen PEAK per allergen across the whole fetched window (today forward).
+  const byDay = new Map<string, PollenPoint>();
+  const bump = (row: PollenPoint, k: keyof Omit<PollenPoint, "key">, v: number | null) => {
+    if (v == null) return;
+    row[k] = row[k] == null ? v : Math.max(row[k] as number, v);
+  };
+  const todayDate = curHour.slice(0, 10);
+  for (let i = 0; i < times.length; i++) {
+    const day = times[i].slice(0, 10);
+    if (day < todayDate) continue; // ignore any leading past hours
+    let row = byDay.get(day);
+    if (!row) { row = { key: day, grass: null, birch: null, alder: null, mugwort: null, olive: null, ragweed: null }; byDay.set(day, row); }
+    bump(row, "grass", at(h.grass_pollen, i)); bump(row, "birch", at(h.birch_pollen, i)); bump(row, "alder", at(h.alder_pollen, i));
+    bump(row, "mugwort", at(h.mugwort_pollen, i)); bump(row, "olive", at(h.olive_pollen, i)); bump(row, "ragweed", at(h.ragweed_pollen, i));
+  }
+  const pollenDays = [...byDay.values()].sort((a, b) => a.key.localeCompare(b.key)).slice(0, 4);
+
+  return { current, euAqi, hours, pollenHours, pollenDays };
 }
 
 /** Batched current-brief fetch for MANY coordinates — Open-Meteo returns an
