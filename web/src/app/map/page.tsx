@@ -6,7 +6,11 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 export default function MapPage() {
   return (
     <div className="pb-6">
-      <PageHeading titleKey="page.mapTitle" descKey="page.mapDesc" className="mb-3" />
+      {/* SEO/a11y heading kept in the DOM but visually hidden: a visible block here
+          would push the map down and stop the sticky map from pinning right under the
+          app header, which is what let the bottom style-picker drift on scroll. The
+          map itself is the page's visible title. */}
+      <PageHeading titleKey="page.mapTitle" descKey="page.mapDesc" className="sr-only" />
       {/* The unified WeatherMap (maplibre-gl, WebGL) is code-split + client-only:
           see WeatherMapLoader. It merges the former radar (/map) and city (/cities)
           views — basemap style and weather overlay are orthogonal axes. The

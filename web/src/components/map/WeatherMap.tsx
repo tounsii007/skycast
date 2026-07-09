@@ -1012,7 +1012,7 @@ export function WeatherMap() {
     : "0 1px 2px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.8)";
 
   return (
-    <div className="sticky top-[6.5rem] h-[calc(100dvh-13.5rem)] min-h-[400px] overflow-hidden rounded-3xl glass-strong lg:top-[4.5rem] lg:h-[calc(100dvh-7rem)] lg:min-h-[560px]">
+    <div className="sticky top-[7rem] h-[calc(100dvh-7.5rem)] min-h-[360px] overflow-hidden rounded-3xl glass-strong lg:top-[4.5rem] lg:h-[calc(100dvh-5.5rem)] lg:min-h-[520px]">
       <CardEdge variant="ring" />
       {/* A labelled GROUP, not role="img": this is an interactive pan/zoom/click
           MapLibre canvas, not a static image. The group carries the accessible
