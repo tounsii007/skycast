@@ -7,7 +7,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath, topCitiesOf } from "@/lib/seo/locations";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirQualityExtended, getAirBriefs, type AirBrief } from "@/lib/forecast-server";
-import { CITIES } from "@/lib/travel-data";
+import { AIR_WORLD_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
 import { ACCENTS } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -18,6 +18,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
+import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -81,19 +82,10 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   // "Pollen by city" crawlable link lists: this country's major cities + a worldwide set,
   // each with its peak pollen load. One batched call (getAirBriefs); dead upstream → plain links.
   const countrySrc = topCitiesOf(city.countryCode, 16).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
-  // Pollen coverage (Open-Meteo CAMS) is Europe-only, so the "worldwide" list draws from the
-  // curated European cities/holiday destinations — every entry then carries a real pollen
-  // badge instead of a bare link. One city PER COUNTRY so the dozen spans diverse capitals /
-  // resorts (Lisbon, Athens, Vienna, …) rather than clustering on one big-city country.
-  const EUROPE_CC = new Set(["PT","ES","IT","GR","FR","GB","IE","NL","BE","DE","AT","CH","CZ","PL","SE","DK","NO","FI","HU","RO","BG","HR","SI","SK","RS","UA","IS","LT","LV","EE","TR"]);
-  const worldSrc: typeof CITIES = [];
-  const seenCc = new Set<string>([city.countryCode]);
-  for (const c of CITIES) {
-    if (!EUROPE_CC.has(c.countryCode) || seenCc.has(c.countryCode)) continue;
-    seenCc.add(c.countryCode);
-    worldSrc.push(c);
-    if (worldSrc.length >= 12) break;
-  }
+  // Pollen coverage (Open-Meteo CAMS) is Europe-only, so the deterministic SSR world set draws
+  // one destination per pollen-covered country (diverse: Lisbon, Athens, Vienna, …). The client
+  // WorldAirStrip reshuffles from the same pollen pool on each refresh.
+  const worldSrc = oneCountryEach(AIR_WORLD_POOL.filter((c) => POLLEN_CC.has(c.countryCode)), 12, city.countryCode);
   let listBriefs: (AirBrief | null)[] = [];
   try {
     listBriefs = await getAirBriefs([...countrySrc, ...worldSrc].map((c) => ({ lat: c.lat, lon: c.lon })));
@@ -257,7 +249,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
       {/* Pollen in OTHER cities — the country's majors + a worldwide set, each a real <Link>
           with its peak pollen load coloured by risk. Server-rendered crawlable internal links. */}
       <AirCityList kind="pollen" heading={pollenUi(lang, "inCountry").replace("{country}", country)} items={countryItems} lang={lang} prefix={prefix} />
-      <AirCityList kind="pollen" heading={pollenUi(lang, "worldwide")} items={worldItems} lang={lang} prefix={prefix} />
+      <WorldAirStrip kind="pollen" heading={pollenUi(lang, "worldwide")} lang={lang} prefix={prefix} initial={worldItems} europeOnly />
 
       {/* 2 ads on small/medium for this content page: in-article (above) + a
           mobile banner here (the desktop banner is hidden on mobile). */}

@@ -7,7 +7,8 @@ import { countryName, cityPath, topCitiesOf } from "@/lib/seo/locations";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirQualityExtended, getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
-import { CITIES } from "@/lib/travel-data";
+import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
+import { AIR_WORLD_POOL, spreadPool } from "@/lib/air-city-pool";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
@@ -90,10 +91,9 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   // "Air quality by city" crawlable link lists: this country's major cities + a worldwide set
   // (metros + holiday destinations), each with its live US AQI badge. One batched air-quality
   // call covers both; a dead upstream degrades to plain links (getAirBriefs never throws).
-  const evenSpread = <T,>(arr: readonly T[], n: number): T[] =>
-    Array.from({ length: Math.min(n, arr.length) }, (_, i) => arr[Math.floor((i * arr.length) / n)]);
   const countrySrc = topCitiesOf(city.countryCode, 16).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
-  const worldSrc = evenSpread(CITIES.filter((c) => c.countryCode !== city.countryCode), 12);
+  // Deterministic SSR world set (crawlable); the client WorldAirStrip reshuffles it per refresh.
+  const worldSrc = spreadPool(AIR_WORLD_POOL.filter((c) => c.countryCode !== city.countryCode), 12);
   let listBriefs: (AirBrief | null)[] = [];
   try {
     listBriefs = await getAirBriefs([...countrySrc, ...worldSrc].map((c) => ({ lat: c.lat, lon: c.lon })));
@@ -243,7 +243,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
           <Link> with its live US AQI. Server-rendered → a crawlable internal-link mesh across
           the air-quality page family, and a fast jump to any other city. */}
       <AirCityList kind="air-quality" heading={aqiUi(lang, "inCountry").replace("{country}", country)} items={countryItems} lang={lang} prefix={prefix} />
-      <AirCityList kind="air-quality" heading={aqiUi(lang, "worldwide")} items={worldItems} lang={lang} prefix={prefix} />
+      <WorldAirStrip kind="air-quality" heading={aqiUi(lang, "worldwide")} lang={lang} prefix={prefix} initial={worldItems} />
 
       {/* 2 ads on small/medium for this content page: in-article (above) + a
           mobile banner here (the desktop banner is hidden on mobile). */}
