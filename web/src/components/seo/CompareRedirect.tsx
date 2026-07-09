@@ -49,7 +49,10 @@ export function CompareRedirect() {
     const mine = tokenFor(p.name, p.countryCode);
     const pool = EURO_CAPITALS.filter(([n, cc]) => tokenFor(n, cc) !== mine);
     const [cn, cc] = pool[Math.floor(Math.random() * pool.length)] ?? ["Paris", "FR"];
-    router.replace(`/compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`);
+    // Include the locale prefix ourselves so the browser goes STRAIGHT to the localized
+    // page — no extra 307 middleware redirect to inject the locale, and no risk of the
+    // middleware guessing the wrong language from Accept-Language.
+    router.replace(`/${code}/compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`);
   }, [place, code, router]);
 
   return (

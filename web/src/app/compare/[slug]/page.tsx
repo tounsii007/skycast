@@ -86,6 +86,14 @@ export default async function ComparePage({ params }: Props) {
   if (!pair) notFound();
   const [a, b] = pair;
 
+  // Parent-city reverse-geocodes don't depend on the briefs, so fire them off NOW and
+  // await them later — one network stage instead of two. Pre-caught so a failure (or the
+  // early "briefs unavailable" return that never awaits this) can't reject unhandled.
+  const revPromise = Promise.all([
+    reverseGeocodeDirect(a.lat, a.lon),
+    reverseGeocodeDirect(b.lat, b.lon),
+  ]).catch(() => [null, null] as [null, null]);
+
   let briefs: Awaited<ReturnType<typeof getBriefsDirect>> = [];
   try {
     briefs = await getBriefsDirect([{ lat: a.lat, lon: a.lon }, { lat: b.lat, lon: b.lon }]);
@@ -124,10 +132,11 @@ export default async function ComparePage({ params }: Props) {
   const sb = weatherScore(bb);
 
   // Parent city for a district / surrounding (e.g. "Höchst" → "Frankfurt am Main") so
-  // it's clear WHICH same-name place is compared. One long-cached reverse-geocode per
-  // side (parent of a fixed coordinate is static); skip when the parent is the place
-  // itself or one name contains the other (avoids "Höchst im Odenwald, Höchst").
-  const [ra, rb] = await Promise.all([reverseGeocodeDirect(a.lat, a.lon), reverseGeocodeDirect(b.lat, b.lon)]);
+  // it's clear WHICH same-name place is compared. The reverse-geocodes were kicked off
+  // above (in parallel with the briefs); we just await them here. Long-cached (parent of
+  // a fixed coordinate is static); parentOf skips when the parent is the place itself or
+  // one name contains the other (avoids "Höchst im Odenwald, Höchst").
+  const [ra, rb] = await revPromise;
   const parentOf = (city: City, rev: Awaited<ReturnType<typeof reverseGeocodeDirect>>): string | undefined => {
     const p = (rev?.city || rev?.locality || "").trim();
     if (!p) return undefined;
