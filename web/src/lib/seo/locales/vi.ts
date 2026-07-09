@@ -31,7 +31,7 @@ export const seoSimple: Record<string, string> = {
  "bestWeatherIn": "Thời tiết đẹp nhất ở {c}",
  "h1": "Thời tiết tại {c}, {co}",
  "metaTitle": "Thời tiết {c} hôm nay — theo giờ & dự báo 16 ngày",
- "metaDesc": "Thời tiết trực tiếp tại {c}, {co}: nhiệt độ hiện tại, cảm giác như, độ ẩm, gió, dự báo theo giờ và 16 ngày, chất lượng không khí, phấn hoa và UV.",
+ "metaDesc": "Thời tiết trực tiếp tại {c}, {co}: nhiệt độ hiện tại, nhiệt độ cảm nhận, độ ẩm, gió, dự báo theo giờ và 16 ngày, chất lượng không khí, phấn hoa và UV.",
  "faqWeatherToday": "Thời tiết ở {c} hôm nay thế nào?",
  "faqTempNow": "Nhiệt độ ở {c} hiện tại là bao nhiêu?",
  "faqRain": "Hôm nay ở {c} có mưa không?"
