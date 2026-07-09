@@ -9,8 +9,14 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.1 — 2026-07-09
+
+- Added: **web/seo:** rotierende „Weltweit"-Städteliste auf allen Städteseiten + Varianten (5cb6efb)
+- Added: **accuracy:** multi-model blend on /api/brief (Topic B iter 1) — web v1.5.1 (746a969)
+
 ## v1.5.0 — 2026-07-09
 
+- Docs: **web:** Changelog neu generiert (784fc4c)
 - Added: **web/seo:** Städteseiten-Prosa nativ reviewt (33 Sprachen) + CJK-Satzzeichen (81db56c)
 - Added: **accuracy:** web model-agreement confidence parity (iter 6) — web v1.5.0 (c25e471)
 
@@ -806,10 +812,6 @@ series occasionally interleaves where a shared file was touched.
 ## v1.5.2 — 2026-06-29
 
 - Added: **accuracy:** nowcast-blend algorithm (Topic A iter 1) — web v1.5.2 (b187cfd)
-
-## v1.5.1 — 2026-06-29
-
-- Added: **accuracy:** multi-model blend on /api/brief (Topic B iter 1) — web v1.5.1 (746a969)
 
 ## 2026-06-29 (pre-versioning) — 2026-06-29
 
