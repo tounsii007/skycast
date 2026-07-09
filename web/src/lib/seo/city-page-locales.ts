@@ -118,5 +118,11 @@ export function climateIntroLocalized(lang: PageLang, name: string, country: str
   const opening = fill(d.openings[hash(name + country) % 4], vars);
   const seasons = fill(d.seasons, vars);
   const closing = fill(d.closing, vars);
-  return `${opening}: ${seasons}. ${closing}`;
+  // Script-appropriate joiners: Japanese & Chinese use full-width colon/period so the
+  // three clauses don't read as machine output stitched with ASCII "。" ← ": "/". ". The
+  // dicts' seasons carry no trailing punctuation and their closing ends in "。", so
+  // opening：seasons。closing yields correct CJK sentence punctuation. Other scripts
+  // (incl. ko/vi, which use ASCII "." + space) keep the western joiners.
+  const fw = lang === "ja" || lang === "zh";
+  return fw ? `${opening}：${seasons}。${closing}` : `${opening}: ${seasons}. ${closing}`;
 }
