@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import { m as motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,7 +21,7 @@ import { localePath } from "@/lib/seo-url";
 import { isPollenRegion } from "@/lib/pollen-region";
 import { APP_VERSION_LABEL } from "@/lib/version";
 
-export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
+export function Sidebar() {
   const pathname = usePathname();
   const { place, recents, favorites, setPlace, toggleFavorite, isFavorite, units } = useLocation();
   const { t, code, tag } = useLocale();
@@ -195,13 +194,6 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
           )}
         </section>
       </div>
-
-      <button
-        onClick={onOpenSearch}
-        className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-border-strong px-3 py-2.5 text-sm font-medium text-ink-soft transition hover:border-brand/50 hover:text-ink"
-      >
-        <Plus className="size-4" /> {t("act.addCity")}
-      </button>
 
       {/* App version (single source of truth: lib/version.ts). */}
       <div className="mt-2 text-center text-[10px] font-medium tabular-nums text-ink-dim/70">

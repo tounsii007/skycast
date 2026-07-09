@@ -144,7 +144,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
         className="mx-auto flex min-h-screen w-full max-w-[1640px]"
         style={{ "--accent-now": accentNow } as CSSProperties}
       >
-        <Sidebar onOpenSearch={() => setSearchOpen(true)} />
+        <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
           <TopBar onOpenSearch={() => setSearchOpen(true)} />
           <main id="main-content" tabIndex={-1} className="flex-1 px-4 pb-8 outline-none sm:px-6">
