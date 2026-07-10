@@ -37,7 +37,7 @@ const AQI_UI: Record<PageLang, Record<AqiUiKey, string>> = {
   el: { euAqi: "Ευρωπαϊκός AQI", next24h: "Επόμενες 24 ώρες", pollutants: "Ρύποι", peak: "Μέγιστο 24 ω", inCountry: "Ποιότητα αέρα σε {country}", worldwide: "Παγκοσμίως" },
   tr: { euAqi: "Avrupa HKİ", next24h: "Sonraki 24 saat", pollutants: "Kirleticiler", peak: "24 s zirve", inCountry: "{country} hava kalitesi", worldwide: "Dünya geneli" },
   ar: { euAqi: "مؤشر جودة الهواء الأوروبي", next24h: "الـ 24 ساعة القادمة", pollutants: "الملوثات", peak: "ذروة 24 ساعة", inCountry: "جودة الهواء في {country}", worldwide: "حول العالم" },
-  fa: { euAqi: "شاخص کیفیت هوای اروپا", next24h: "۲۴ ساعت آینده", pollutants: "آلاینده‌ها", peak: "اوج ۲۴ ساعت", inCountry: "کیفیت هوا در {country}", worldwide: "سراسر جهان" },
+  fa: { euAqi: "شاخص کیفیت هوای اروپا", next24h: "24 ساعت آینده", pollutants: "آلاینده‌ها", peak: "اوج 24 ساعت", inCountry: "کیفیت هوا در {country}", worldwide: "سراسر جهان" },
   ja: { euAqi: "欧州AQI", next24h: "今後24時間", pollutants: "汚染物質", peak: "24時間ピーク", inCountry: "{country}の大気質", worldwide: "世界の都市" },
   zh: { euAqi: "欧洲AQI", next24h: "未来24小时", pollutants: "污染物", peak: "24小时峰值", inCountry: "{country}空气质量", worldwide: "全球" },
   ko: { euAqi: "유럽 AQI", next24h: "향후 24시간", pollutants: "오염물질", peak: "24시간 최고", inCountry: "{country} 대기질", worldwide: "전 세계" },
@@ -67,7 +67,7 @@ const POLLEN_UI: Record<PageLang, Record<PollenUiKey, string>> = {
   lv: { outlook: "4 dienu prognoze", inCountry: "Putekšņi {country}", worldwide: "Visā pasaulē" }, et: { outlook: "4 päeva prognoos", inCountry: "Õietolm riigis {country}", worldwide: "Üle maailma" },
   lt: { outlook: "4 dienų prognozė", inCountry: "Žiedadulkės {country}", worldwide: "Visame pasaulyje" }, hu: { outlook: "4 napos előrejelzés", inCountry: "Pollen itt: {country}", worldwide: "Világszerte" },
   el: { outlook: "Πρόγνωση 4 ημερών", inCountry: "Γύρη σε {country}", worldwide: "Παγκοσμίως" }, tr: { outlook: "4 günlük tahmin", inCountry: "{country} polen durumu", worldwide: "Dünya geneli" },
-  ar: { outlook: "توقعات 4 أيام", inCountry: "حبوب اللقاح في {country}", worldwide: "حول العالم" }, fa: { outlook: "پیش‌بینی ۴ روزه", inCountry: "گرده در {country}", worldwide: "سراسر جهان" },
+  ar: { outlook: "توقعات 4 أيام", inCountry: "حبوب اللقاح في {country}", worldwide: "حول العالم" }, fa: { outlook: "پیش‌بینی 4 روزه", inCountry: "گرده در {country}", worldwide: "سراسر جهان" },
   ja: { outlook: "4日間予報", inCountry: "{country}の花粉", worldwide: "世界の都市" }, zh: { outlook: "未来4天预报", inCountry: "{country}花粉", worldwide: "全球" },
   ko: { outlook: "4일 예보", inCountry: "{country} 꽃가루", worldwide: "전 세계" }, vi: { outlook: "Dự báo 4 ngày", inCountry: "Phấn hoa ở {country}", worldwide: "Toàn thế giới" },
 };

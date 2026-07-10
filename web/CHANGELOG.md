@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.30 — 2026-07-10
+
+- Fixed: **web/i18n:** persische Ziffern in fa auf westlich normalisiert (a4acd0f)
+
 ## v1.5.29 — 2026-07-10
 
 - Maintenance: **web/i18n:** automatisiertes Übersetzungs-Review-Tool + App-weiter Scan (74cbc5f)
