@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.58 — 2026-07-10
+
+- Fixed: **web/seo:** Forecast-Varianten nur ab 50k Einwohner indexieren (Audit-HIGH) (db37fcd)
+
 ## v1.5.57 — 2026-07-10
 
 - Fixed: **web/seo:** weather-records ItemList nutzt City-Slug statt Rohnamen (e9a8e3f)

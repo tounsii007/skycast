@@ -30,18 +30,37 @@ function hash(s: string): number {
   return h;
 }
 
-/** A 2-sentence evergreen climate intro (English — rendered on the x-default surface). */
+/** An evergreen 3-sentence climate intro (English — rendered on the x-default surface).
+ *  Three INDEPENDENT sentence pools (climate · seasons · closing), each seeded from a
+ *  different hash of the place, so two same-zone/same-hemisphere cities rarely share the
+ *  same wording (4 × 3 × 3 = 36 combinations per zone/hemisphere vs. the old 4) — a
+ *  stronger hedge against the "templated at scale" Helpful-Content signal. Pure + stable. */
 export function cityClimateIntro(name: string, country: string, lat: number): string {
   const z = ZONE[climateZone(lat)];
+  const bare = z.climate.replace(/^an? /, "");
   const south = lat < 0;
-  const seasons = south
-    ? `summers (December to February) are ${z.summer}, while winters (June to August) are ${z.winter}`
-    : `summers (June to August) are ${z.summer}, while winters (December to February) are ${z.winter}`;
-  const opening = [
-    `${name} has ${z.climate}`,
-    `The weather in ${name}, ${country}, is shaped by ${z.climate}`,
-    `${name} lies in ${z.climate.replace(/^a /, "").replace(/^an /, "")} zone`,
-    `Set in ${z.climate.replace(/^a(n)? /, "$1 ")}, ${name}`,
+  const sM = south ? "December to February" : "June to August";
+  const wM = south ? "June to August" : "December to February";
+  const latKey = String(Math.round(lat * 10));
+
+  const climate = [
+    `${name} has ${z.climate}.`,
+    `The weather in ${name}, ${country}, is shaped by ${z.climate}.`,
+    `${name} lies in ${bare} zone.`,
+    `${name}, ${country}, sits within ${bare} band.`,
   ][hash(name + country) % 4];
-  return `${opening}: ${seasons}. The forecast below shows how today's live conditions in ${name} compare with that seasonal baseline, hour by hour and across the next 16 days.`;
+
+  const seasons = [
+    `Summers (${sM}) are ${z.summer}, while winters (${wM}) are ${z.winter}.`,
+    `Expect ${z.summer} summers around ${sM} and ${z.winter} winters around ${wM}.`,
+    `Its ${sM} summers tend to be ${z.summer}; the ${wM} winters, ${z.winter}.`,
+  ][hash(country + "|" + name) % 3];
+
+  const closing = [
+    `The forecast below shows how today's live conditions in ${name} compare with that seasonal baseline, hour by hour and across the next 16 days.`,
+    `Below, the live forecast sets today's actual weather in ${name} against this typical pattern — hourly and across the next 16 days.`,
+    `See how the current conditions in ${name} line up with this baseline in the live hourly and 16-day forecast below.`,
+  ][hash(name + "|" + latKey) % 3];
+
+  return `${climate} ${seasons} ${closing}`;
 }
