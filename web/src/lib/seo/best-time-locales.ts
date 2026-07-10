@@ -61,6 +61,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "أدفأ شهر {warm} · أبرد شهر {cool}.",
     "warmingTrend": "ارتفعت حرارة {name} نحو {slope}°C لكل عقد منذ {year} ({total}°C على مدى السجل بأكمله).",
     "wettestDay": "أكثر يوم مطرًا (10 سنوات)",
+    "worldHeading": "وجهات شهيرة حول العالم",
+    "worldNote": "مدن كبرى وجزر للعطلات وبلدات ساحلية يعشقها المسافرون — اختيار جديد في كل زيارة.",
   },
   "bg": {
     "avg": "ср.",
@@ -122,6 +124,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Най-топъл месец {warm} · най-студен {cool}.",
     "warmingTrend": "{name} се е затоплил с около {slope}°C на десетилетие от {year} г. (с {total}°C за целия период на измерванията).",
     "wettestDay": "Най-дъждовен ден (10 г.)",
+    "worldHeading": "Популярни дестинации по света",
+    "worldNote": "Големи градове, ваканционни острови и морски градчета, обичани от пътешествениците — нов избор при всяко посещение.",
   },
   "ca": {
     "avg": "mitj.",
@@ -183,6 +187,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Mes més càlid {warm} · més fresc {cool}.",
     "warmingTrend": "{name} s'ha escalfat uns {slope} °C per dècada des de {year} ({total} °C al llarg de tot el registre).",
     "wettestDay": "Dia més plujós (10 anys)",
+    "worldHeading": "Destinacions populars del món",
+    "worldNote": "Grans ciutats, illes de vacances i pobles de platja que enamoren els viatgers — una selecció diferent a cada visita.",
   },
   "cs": {
     "avg": "prům.",
@@ -244,6 +250,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Nejteplejší měsíc {warm} · nejchladnější {cool}.",
     "warmingTrend": "{name} se od roku {year} oteplilo přibližně o {slope}°C za desetiletí (o {total}°C za celé sledované období).",
     "wettestDay": "Nejdeštivější den (10 let)",
+    "worldHeading": "Oblíbené destinace po celém světě",
+    "worldNote": "Velkoměsta, prázdninové ostrovy a přímořská letoviska milovaná cestovateli — pokaždé nový výběr.",
   },
   "da": {
     "avg": "snit",
@@ -305,6 +313,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Varmeste måned {warm} · køligste {cool}.",
     "warmingTrend": "{name} er blevet omkring {slope}°C varmere pr. årti siden {year} ({total}°C over hele måleperioden).",
     "wettestDay": "Vådeste dag (10 år)",
+    "worldHeading": "Populære rejsemål verden over",
+    "worldNote": "Storbyer, ferieøer og badebyer elsket af rejsende — et nyt udvalg hver gang.",
   },
   "el": {
     "avg": "μ.ό.",
@@ -366,6 +376,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Πιο ζεστός μήνας {warm} · πιο δροσερός {cool}.",
     "warmingTrend": "Η {name} έχει θερμανθεί περίπου {slope}°C ανά δεκαετία από το {year} ({total}°C σε όλη τη διάρκεια της καταγραφής).",
     "wettestDay": "Πιο βροχερή ημέρα (10 ετών)",
+    "worldHeading": "Δημοφιλείς προορισμοί σε όλο τον κόσμο",
+    "worldNote": "Μεγάλες πόλεις, νησιά για διακοπές και παραθαλάσσιες πόλεις που λατρεύουν οι ταξιδιώτες — μια φρέσκια επιλογή σε κάθε επίσκεψη.",
   },
   "es": {
     "avg": "med.",
@@ -427,6 +439,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Mes más cálido {warm} · más fresco {cool}.",
     "warmingTrend": "{name} se ha calentado unos {slope} °C por década desde {year} ({total} °C a lo largo de todo el registro).",
     "wettestDay": "Día más lluvioso (10 años)",
+    "worldHeading": "Destinos populares en el mundo",
+    "worldNote": "Grandes ciudades, islas de vacaciones y pueblos costeros que enamoran a los viajeros — una selección distinta en cada visita.",
   },
   "et": {
     "avg": "keskm.",
@@ -488,6 +502,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Soojim kuu {warm} · jahedaim {cool}.",
     "warmingTrend": "{name} on aastast {year} soojenenud umbes {slope} °C kümnendi kohta ({total} °C kogu vaatlusperioodi jooksul).",
     "wettestDay": "Vihmasim päev (10 a)",
+    "worldHeading": "Populaarsed sihtkohad üle maailma",
+    "worldNote": "Suurlinnad, puhkusesaared ja rannalinnad, mida rändurid armastavad — iga kord uus valik.",
   },
   "fa": {
     "avg": "میانگین",
@@ -549,6 +565,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "گرم‌ترین ماه {warm} · سردترین {cool}.",
     "warmingTrend": "دمای {name} از {year} تاکنون حدود {slope}°C در هر دهه گرم‌تر شده است ({total}°C در کل بازه ثبت‌شده).",
     "wettestDay": "بارانی‌ترین روز (10 سال)",
+    "worldHeading": "مقصدهای محبوب در سراسر جهان",
+    "worldNote": "شهرهای بزرگ، جزیره‌های تعطیلات و شهرهای ساحلی محبوب مسافران — گزینشی تازه در هر بازدید.",
   },
   "fi": {
     "avg": "keskim.",
@@ -610,6 +628,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Lämpimin kuukausi {warm} · viilein {cool}.",
     "warmingTrend": "{name} on lämmennyt noin {slope} °C vuosikymmenessä vuodesta {year} ({total} °C koko jakson aikana).",
     "wettestDay": "Sateisin päivä (10 v)",
+    "worldHeading": "Suosittuja matkakohteita ympäri maailmaa",
+    "worldNote": "Suurkaupunkeja, lomasaaria ja rantakaupunkeja matkailijoiden suosiossa — joka kerta tuore valikoima.",
   },
   "fr": {
     "avg": "moy.",
@@ -671,6 +691,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Mois le plus chaud {warm} · le plus frais {cool}.",
     "warmingTrend": "{name} s'est réchauffée d'environ {slope} °C par décennie depuis {year} (soit {total} °C sur toute la période).",
     "wettestDay": "Jour le plus pluvieux (10 ans)",
+    "worldHeading": "Destinations populaires dans le monde",
+    "worldNote": "Grandes villes, îles de vacances et stations balnéaires plébiscitées par les voyageurs — une sélection renouvelée à chaque visite.",
   },
   "hr": {
     "avg": "prosj.",
@@ -732,6 +754,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Najtopliji mjesec {warm} · najhladniji {cool}.",
     "warmingTrend": "{name} se od {year} zagrijao za otprilike {slope}°C po desetljeću (za {total}°C tijekom cijelog razdoblja mjerenja).",
     "wettestDay": "Najkišovitiji dan (10 god.)",
+    "worldHeading": "Popularna odredišta diljem svijeta",
+    "worldNote": "Velegradovi, otoci za odmor i primorska mjesta koja putnici obožavaju — svaki put nov izbor.",
   },
   "hu": {
     "avg": "átl.",
@@ -793,6 +817,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Legmelegebb hónap {warm} · leghűvösebb {cool}.",
     "warmingTrend": "{name} {year} óta évtizedenként körülbelül {slope} °C-kal melegedett ({total} °C a teljes időszak alatt).",
     "wettestDay": "Legcsapadékosabb nap (10 év)",
+    "worldHeading": "Népszerű úti célok a világ minden tájáról",
+    "worldNote": "Nagyvárosok, nyaralószigetek és tengerparti városkák, amelyeket imádnak az utazók — minden látogatáskor friss válogatás.",
   },
   "is": {
     "avg": "með.",
@@ -854,6 +880,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Heitasti mánuður {warm} · svalasti {cool}.",
     "warmingTrend": "{name} hefur hlýnað um það bil {slope}°C á áratug síðan {year} ({total}°C yfir allt tímabilið).",
     "wettestDay": "Blautasti dagur (10 ár)",
+    "worldHeading": "Vinsælir áfangastaðir um allan heim",
+    "worldNote": "Stórborgir, sumarleyfiseyjar og strandbæir í uppáhaldi hjá ferðalöngum — nýtt úrval í hvert sinn.",
   },
   "it": {
     "avg": "media",
@@ -915,6 +943,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Mese più caldo {warm} · più fresco {cool}.",
     "warmingTrend": "{name} si è riscaldata di circa {slope} °C per decennio dal {year} ({total} °C sull'intero periodo).",
     "wettestDay": "Giorno più piovoso (10 anni)",
+    "worldHeading": "Destinazioni popolari nel mondo",
+    "worldNote": "Grandi città, isole per le vacanze e località balneari amate dai viaggiatori — una selezione sempre nuova a ogni visita.",
   },
   "ja": {
     "avg": "平均",
@@ -976,6 +1006,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "最も暖かい月は{warm} · 最も涼しい月は{cool}。",
     "warmingTrend": "{name}は{year}年以降、10年あたり約{slope}°Cのペースで気温が上昇しています（観測期間全体で{total}°C）。",
     "wettestDay": "最も雨の多い日（10年）",
+    "worldHeading": "世界の人気デスティネーション",
+    "worldNote": "大都市、リゾートの島々、旅行者に愛されるビーチタウン——訪れるたびに新しいセレクション。",
   },
   "ko": {
     "avg": "평균",
@@ -1037,6 +1069,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "가장 따뜻한 달은 {warm} · 가장 선선한 달은 {cool}.",
     "warmingTrend": "{name}은(는) {year}년 이후 10년당 약 {slope}°C씩 기온이 상승했습니다(전체 관측 기간 동안 {total}°C).",
     "wettestDay": "비가 가장 많은 날(10년)",
+    "worldHeading": "전 세계 인기 여행지",
+    "worldNote": "대도시, 휴양 섬, 여행자들이 사랑하는 해변 도시 — 방문할 때마다 새로운 추천.",
   },
   "lt": {
     "avg": "vid.",
@@ -1098,6 +1132,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Šilčiausias mėnuo {warm} · vėsiausias {cool}.",
     "warmingTrend": "{name} nuo {year} m. įšilo maždaug {slope} °C per dešimtmetį ({total} °C per visą laikotarpį).",
     "wettestDay": "Lietingiausia diena (10 m.)",
+    "worldHeading": "Populiarios kryptys visame pasaulyje",
+    "worldNote": "Didmiesčiai, atostogų salos ir pajūrio miesteliai, mėgstami keliautojų — kaskart naujas pasirinkimas.",
   },
   "lv": {
     "avg": "vid.",
@@ -1159,6 +1195,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Siltākais mēnesis {warm} · vēsākais {cool}.",
     "warmingTrend": "{name} kopš {year}. gada ir sasilis par apmēram {slope} °C desmitgadē ({total} °C visā periodā).",
     "wettestDay": "Lietainākā diena (10 g.)",
+    "worldHeading": "Populāri galamērķi visā pasaulē",
+    "worldNote": "Lielpilsētas, brīvdienu salas un jūrmalas pilsētiņas, ko iemīļojuši ceļotāji — katrā apmeklējumā jauna izlase.",
   },
   "nb": {
     "avg": "snitt",
@@ -1220,6 +1258,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Varmeste måned {warm} · kaldeste {cool}.",
     "warmingTrend": "{name} har blitt omtrent {slope}°C varmere per tiår siden {year} ({total}°C over hele måleperioden).",
     "wettestDay": "Våteste dag (10 år)",
+    "worldHeading": "Populære reisemål verden over",
+    "worldNote": "Storbyer, ferieøyer og badebyer elsket av reisende — et nytt utvalg hver gang.",
   },
   "nl": {
     "avg": "gem.",
@@ -1281,6 +1321,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Warmste maand {warm} · koelste {cool}.",
     "warmingTrend": "{name} is sinds {year} ongeveer {slope}°C per decennium opgewarmd ({total}°C over de hele reeks).",
     "wettestDay": "Natste dag (10 jr)",
+    "worldHeading": "Populaire bestemmingen wereldwijd",
+    "worldNote": "Grote steden, vakantie-eilanden en badplaatsen geliefd bij reizigers — elke keer een nieuwe selectie.",
   },
   "pl": {
     "avg": "śr.",
@@ -1342,6 +1384,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Najcieplejszy miesiąc {warm} · najchłodniejszy {cool}.",
     "warmingTrend": "{name} ociepliło się o około {slope}°C na dekadę od {year} roku ({total}°C w całym okresie pomiarowym).",
     "wettestDay": "Najbardziej deszczowy dzień (10 lat)",
+    "worldHeading": "Popularne kierunki na całym świecie",
+    "worldNote": "Wielkie miasta, wakacyjne wyspy i nadmorskie kurorty uwielbiane przez podróżnych — za każdym razem nowy wybór.",
   },
   "pt": {
     "avg": "méd.",
@@ -1403,6 +1447,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Mês mais quente {warm} · mais fresco {cool}.",
     "warmingTrend": "{name} aqueceu cerca de {slope} °C por década desde {year} ({total} °C ao longo de todo o registo).",
     "wettestDay": "Dia mais chuvoso (10 anos)",
+    "worldHeading": "Destinos populares no mundo",
+    "worldNote": "Grandes cidades, ilhas de férias e vilas à beira-mar adoradas pelos viajantes — uma seleção nova a cada visita.",
   },
   "ro": {
     "avg": "med.",
@@ -1464,6 +1510,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Cea mai caldă lună {warm} · cea mai răcoroasă {cool}.",
     "warmingTrend": "{name} s-a încălzit cu aproximativ {slope} °C pe deceniu din {year} ({total} °C pe întreaga perioadă).",
     "wettestDay": "Cea mai ploioasă zi (10 ani)",
+    "worldHeading": "Destinații populare din lume",
+    "worldNote": "Orașe mari, insule de vacanță și stațiuni de pe litoral îndrăgite de călători — o selecție nouă la fiecare vizită.",
   },
   "ru": {
     "avg": "сред.",
@@ -1525,6 +1573,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Самый тёплый месяц {warm} · самый холодный {cool}.",
     "warmingTrend": "{name} потеплел примерно на {slope}°C за десятилетие с {year} года (на {total}°C за весь период наблюдений).",
     "wettestDay": "Самый дождливый день (10 лет)",
+    "worldHeading": "Популярные направления по всему миру",
+    "worldNote": "Большие города, курортные острова и приморские городки, любимые путешественниками, — новая подборка при каждом визите.",
   },
   "sk": {
     "avg": "priem.",
@@ -1586,6 +1636,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Najteplejší mesiac {warm} · najchladnejší {cool}.",
     "warmingTrend": "{name} sa od roku {year} oteplilo približne o {slope}°C za desaťročie (o {total}°C za celé sledované obdobie).",
     "wettestDay": "Najdaždivejší deň (10 rokov)",
+    "worldHeading": "Obľúbené destinácie po celom svete",
+    "worldNote": "Veľkomestá, prázdninové ostrovy a prímorské letoviská milované cestovateľmi — zakaždým nový výber.",
   },
   "sl": {
     "avg": "povpr.",
@@ -1647,6 +1699,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Najtoplejši mesec {warm} · najhladnejši {cool}.",
     "warmingTrend": "{name} se je od leta {year} segrel za približno {slope}°C na desetletje (za {total}°C v celotnem obdobju meritev).",
     "wettestDay": "Najbolj deževen dan (10 let)",
+    "worldHeading": "Priljubljene destinacije po svetu",
+    "worldNote": "Velemesta, počitniški otoki in obmorski kraji, ki jih obožujejo popotniki — ob vsakem obisku svež izbor.",
   },
   "sv": {
     "avg": "snitt",
@@ -1708,6 +1762,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Varmaste månaden {warm} · svalaste {cool}.",
     "warmingTrend": "{name} har blivit omkring {slope}°C varmare per decennium sedan {year} ({total}°C över hela mätperioden).",
     "wettestDay": "Blötaste dagen (10 år)",
+    "worldHeading": "Populära resmål i världen",
+    "worldNote": "Storstäder, semesteröar och badorter som resenärer älskar — ett nytt urval vid varje besök.",
   },
   "tr": {
     "avg": "ort.",
@@ -1769,6 +1825,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "En sıcak ay {warm} · en serin {cool}.",
     "warmingTrend": "{name}, {year} yılından bu yana on yılda yaklaşık {slope}°C ısındı (tüm kayıt boyunca {total}°C).",
     "wettestDay": "En yağışlı gün (10 yıl)",
+    "worldHeading": "Dünyada popüler destinasyonlar",
+    "worldNote": "Büyük şehirler, tatil adaları ve gezginlerin sevdiği sahil kasabaları — her ziyarette yeni bir seçki.",
   },
   "uk": {
     "avg": "сер.",
@@ -1830,6 +1888,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Найтепліший місяць {warm} · найхолодніший {cool}.",
     "warmingTrend": "{name} потеплішав приблизно на {slope}°C за десятиліття з {year} року (на {total}°C за весь період спостережень).",
     "wettestDay": "Найдощовіший день (10 р.)",
+    "worldHeading": "Популярні напрямки з усього світу",
+    "worldNote": "Великі міста, курортні острови та приморські містечка, які обожнюють мандрівники, — нова добірка щоразу.",
   },
   "vi": {
     "avg": "TB",
@@ -1891,6 +1951,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "Tháng ấm nhất {warm} · mát nhất {cool}.",
     "warmingTrend": "{name} đã ấm lên khoảng {slope}°C mỗi thập kỷ kể từ năm {year} ({total}°C trong toàn bộ chuỗi số liệu).",
     "wettestDay": "Ngày mưa nhiều nhất (10 năm)",
+    "worldHeading": "Điểm đến nổi tiếng trên khắp thế giới",
+    "worldNote": "Những thành phố lớn, hòn đảo nghỉ dưỡng và thị trấn biển được du khách yêu thích — mỗi lần ghé thăm là một lựa chọn mới.",
   },
   "zh": {
     "avg": "平均",
@@ -1952,5 +2014,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "warmestCoolest": "最暖月份为{warm} · 最凉月份为{cool}。",
     "warmingTrend": "自{year}年以来，{name}每十年升温约{slope}°C（整个记录期共上升{total}°C）。",
     "wettestDay": "降雨最多一天（10年）",
+    "worldHeading": "全球热门目的地",
+    "worldNote": "大都市、度假海岛和深受旅行者喜爱的海滨小镇——每次到访都有全新精选。",
   },
 };

@@ -7,6 +7,7 @@ import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
 import { useLocale } from "@/lib/i18n";
 import { legalT } from "@/lib/legal-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
 /**
@@ -19,7 +20,8 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
  * language has one. Light by design — NO import from locations.ts (the 50MB dataset).
  */
 
-// City pool — {English name (for localizedCity), canonical EN path}. Rotated 10-at-a-time.
+// City pool — {English name (for localizedCity), canonical EN path}. Rotated 10-at-a-time,
+// so a bigger pool means more of the tree surfaces across refreshes/crawls.
 const CITY_POOL: Array<[string, string]> = [
   ["London", "/weather/united-kingdom/london"], ["New York", "/weather/united-states/new-york-city"],
   ["Paris", "/weather/france/paris"], ["Tokyo", "/weather/japan/tokyo"], ["Berlin", "/weather/germany/berlin"],
@@ -32,6 +34,16 @@ const CITY_POOL: Array<[string, string]> = [
   ["Lisbon", "/weather/portugal/lisbon"], ["Prague", "/weather/czechia/prague"],
   ["Bangkok", "/weather/thailand/bangkok"], ["Cairo", "/weather/egypt/cairo"],
   ["Stockholm", "/weather/sweden/stockholm"], ["Athens", "/weather/greece/athens"],
+  ["Seoul", "/weather/south-korea/seoul"], ["Shanghai", "/weather/china/shanghai"],
+  ["Mumbai", "/weather/india/mumbai"], ["Rio de Janeiro", "/weather/brazil/rio-de-janeiro"],
+  ["San Francisco", "/weather/united-states/san-francisco"], ["Miami", "/weather/united-states/miami"],
+  ["Copenhagen", "/weather/denmark/copenhagen"], ["Zurich", "/weather/switzerland/zurich"],
+  ["Brussels", "/weather/belgium/brussels"], ["Warsaw", "/weather/poland/warsaw"],
+  ["Budapest", "/weather/hungary/budapest"], ["Dublin", "/weather/ireland/dublin"],
+  ["Venice", "/weather/italy/venice"], ["Milan", "/weather/italy/milan"],
+  ["Nice", "/weather/france/nice"], ["Kyoto", "/weather/japan/kyoto"],
+  ["Buenos Aires", "/weather/argentina/buenos-aires"], ["Cape Town", "/weather/south-africa/cape-town"],
+  ["Mexico City", "/weather/mexico/mexico-city"], ["Auckland", "/weather/new-zealand/auckland"],
 ];
 // Country pool — {ISO-2 (for localizedCountry), English name, slug}.
 const COUNTRY_POOL: Array<[string, string, string]> = [
@@ -40,6 +52,27 @@ const COUNTRY_POOL: Array<[string, string, string]> = [
   ["AU", "Australia", "australia"], ["JP", "Japan", "japan"], ["NL", "Netherlands", "netherlands"],
   ["BR", "Brazil", "brazil"], ["IN", "India", "india"], ["MX", "Mexico", "mexico"], ["TR", "Turkey", "turkey"],
   ["AE", "United Arab Emirates", "united-arab-emirates"], ["ZA", "South Africa", "south-africa"],
+  ["GR", "Greece", "greece"], ["PT", "Portugal", "portugal"], ["TH", "Thailand", "thailand"],
+  ["EG", "Egypt", "egypt"], ["MA", "Morocco", "morocco"], ["ID", "Indonesia", "indonesia"],
+  ["CH", "Switzerland", "switzerland"], ["AT", "Austria", "austria"], ["IE", "Ireland", "ireland"],
+  ["SE", "Sweden", "sweden"], ["NO", "Norway", "norway"], ["PL", "Poland", "poland"],
+  ["AR", "Argentina", "argentina"], ["KR", "South Korea", "south-korea"], ["VN", "Vietnam", "vietnam"],
+];
+// Best-time-to-visit example pool (countries + famous islands), rotated into the Explore
+// column. Labels reuse the localized best-time crumb ("Best time to visit · {name}"). `cc`
+// set → localize as a country name; empty → localize as a city/island exonym.
+const BESTTIME_POOL: Array<[string, string, string]> = [
+  ["ES", "Spain", "spain"], ["IT", "Italy", "italy"], ["JP", "Japan", "japan"], ["TH", "Thailand", "thailand"],
+  ["GR", "Greece", "greece"], ["PT", "Portugal", "portugal"], ["MX", "Mexico", "mexico"], ["TR", "Turkey", "turkey"],
+  ["MA", "Morocco", "morocco"], ["FR", "France", "france"],
+  ["", "Bali", "bali"], ["", "Tenerife", "tenerife"], ["", "Maldives", "maldives"], ["", "Mallorca", "mallorca"],
+  ["", "Santorini", "santorini"], ["", "Phuket", "phuket"], ["", "Dubai", "dubai"], ["", "Djerba", "djerba"],
+];
+// City comparison pool (self-labelled "A vs. B"), rotated into the Explore column.
+const COMPARE_POOL: Array<[string, string, string]> = [
+  ["London", "Paris", "london-vs-paris"], ["New York", "Tokyo", "new-york-city-vs-tokyo"], ["Dubai", "Singapore", "dubai-vs-singapore"],
+  ["Rome", "Barcelona", "rome-vs-barcelona"], ["Madrid", "Barcelona", "madrid-vs-barcelona"], ["Sydney", "Melbourne", "sydney-vs-melbourne"],
+  ["Berlin", "Munich", "berlin-vs-munich"], ["Los Angeles", "Miami", "los-angeles-vs-miami"],
 ];
 
 function Column({ title, children, wide = false }: { title: string; children: React.ReactNode; wide?: boolean }) {
@@ -85,6 +118,17 @@ export function SeoFooter() {
   const ski = skiSlugs()[0];
   const beach = beachSlugs()[0];
   const cityWeather = t("foot.cityWeather");
+  // Rotated best-time examples + city comparisons, so the Explore column also varies per
+  // refresh (fresh countries/islands + matchups each time), not just the two static links.
+  const bt = bestTimeStrings(code);
+  const btLinks: Array<[string, string]> = rotate(BESTTIME_POOL, 4, off).map(([cc, name, slug]) => [
+    bt("crumb", { name: cc ? localizedCountry(cc, code, name) : localizedCity(name, code) }),
+    `${seoPrefix}/best-time-to-visit/${slug}`,
+  ]);
+  const cmpLinks: Array<[string, string]> = rotate(COMPARE_POOL, 2, off).map(([a, b, slug]) => [
+    `${localizedCity(a, code)} vs. ${localizedCity(b, code)}`,
+    `/compare/${slug}`,
+  ]);
   const explore: Array<[string, string]> = [
     [t("foot.bestHiking"), "/best-weather-for-hiking"],
     [t("foot.bestCycling"), "/best-weather-for-cycling"],
@@ -92,8 +136,8 @@ export function SeoFooter() {
     [t("foot.tempMap"), "/maps/temperature"],
     [t("foot.windMap"), "/maps/wind"],
     [t("foot.news"), "/news/weather"],
-    [t("foot.bestTimeSpain"), "/best-time-to-visit/spain"],
-    [t("foot.compareLP"), "/compare/london-vs-paris"],
+    ...btLinks,
+    ...cmpLinks,
     [t("foot.oktoberfest"), "/event-weather/oktoberfest"],
     ...(ski ? ([[t("foot.ski"), `/ski/${ski}`]] as Array<[string, string]>) : []),
     ...(beach ? ([[t("foot.beach"), `/beach/${beach}`]] as Array<[string, string]>) : []),
