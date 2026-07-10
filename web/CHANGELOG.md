@@ -9,6 +9,18 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.76 — 2026-07-11
+
+- Added: **web/beach:** Hub lokalisiert + weltweite Strand-Liste erweitert (42ce248)
+
+## v1.5.75 — 2026-07-11
+
+- Fixed: **web/beach:** SeaTide-Tooltip normalisiert -0.0 m → 0.0 m (c881737)
+
+## v1.5.74 — 2026-07-11
+
+- Added: **web/cities:** Städte-Verzeichnis — visuelles Redesign nach UX-Feedback (9fa3204)
+
 ## v1.5.73 — 2026-07-10
 
 - Changed: **web/hub:** fr dir.faqTitle „FAQ" → „Questions fréquentes" (f59f957)

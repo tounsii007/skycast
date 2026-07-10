@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
-import { SkiHubView, skiHubMetadata } from "@/components/seo/SkiHubView";
+import { SkiHubView } from "@/components/seo/SkiHubView";
+import { skiHubMetadata, skiHubLd, skiResortSeeds } from "@/lib/seo/ski-hub";
 
 export const revalidate = 86400;
 
@@ -19,5 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalizedSkiHubPage({ params }: Props) {
   const { lang } = await params;
   if (!isSeoLang(lang)) notFound();
-  return <SkiHubView lang={hasHubLocale(lang) ? lang : "en"} />;
+  const seed = hasHubLocale(lang) ? lang : "en";
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: skiHubLd(seed) }} />
+      <SkiHubView lang={seed} resorts={skiResortSeeds()} />
+    </>
+  );
 }

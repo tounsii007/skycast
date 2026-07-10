@@ -1,63 +1,56 @@
-import type { Metadata } from "next";
+"use client";
+
+// Client-localized directory of every curated ski resort, grouped by country. SSR renders the
+// route language (bare /ski = English x-default for crawlers, /<lang>/ski = that language), so
+// the crawlable HTML stays correct; after mount the view re-localizes headings, COUNTRY names
+// and RESORT names to the visitor's APP language — so a German user on /ski sees German without
+// a redirect. The server page passes lightweight English-name seeds + emits the JSON-LD, so the
+// 187 KB travel-data + the locations dataset never reach the client bundle.
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Mountain } from "lucide-react";
-import { SITE_URL } from "@/lib/site";
-import { skiSlugs, resolveSki, curatedSlug, type Destination } from "@/lib/seo/curated";
+import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
-import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
-import { localizedHreflang, OG_LOCALE, seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
-import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { ogCityImage } from "@/lib/seo/og-url";
+import { hubStrings } from "@/lib/seo/hub-i18n";
+import { seoDict, isRtlLang, SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
-/** Localized <head> for the /ski index hub (shared by the bare + /<lang>/ routes). */
-export function skiHubMetadata(lang: string): Metadata {
-  const t = hubStrings(lang);
-  const translated = lang !== "en" && hasHubLocale(lang);
-  const enPath = "/ski";
-  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const title = t("ski.metaTitle");
-  const description = t("ski.metaDesc");
-  const images = ogCityImage(t("ski.crumb"), "", translated ? lang : "en", title);
-  return {
-    title,
-    description,
-    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasHubLocale) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
-    twitter: { card: "summary_large_image", title, description, images },
-  };
+/** English-name seed for one curated resort — the server resolves these; the client localizes. */
+export interface ResortSeed {
+  cc: string;
+  name: string;
+  country: string;
+  slug: string;
 }
 
-/** Crawlable directory of every curated ski resort, grouped by country. */
-export function SkiHubView({ lang }: { lang: string }) {
-  const t = hubStrings(lang);
-  const translated = lang !== "en" && hasHubLocale(lang);
-  const prefix = translated ? `/${lang}` : "";
-  const dir = isRtlLang(lang) ? "rtl" : "ltr";
+export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSeed[] }) {
+  const { code, tag } = useLocale();
+  // SSR + first paint use the route language (deterministic, crawlable); after mount reflect
+  // the app locale — gated on `mounted` so there is no hydration mismatch.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const loc = mounted ? code : lang;
+  const localeTag = mounted ? tag : "en";
 
-  const resorts = skiSlugs().map((s) => resolveSki(s)).filter((r): r is Destination => r != null);
-  const byCountry = new Map<string, { country: string; items: Array<{ name: string; slug: string }> }>();
+  const t = hubStrings(loc);
+  const prefix = (SEO_LANGS as readonly string[]).includes(loc) && loc !== "en" ? `/${loc}` : "";
+  const dir = isRtlLang(loc) ? "rtl" : "ltr";
+
+  // Group resorts by country, localizing country + resort names to the effective locale.
+  const byCountry = new Map<string, { cc: string; country: string; items: Array<{ name: string; slug: string }> }>();
   for (const r of resorts) {
-    const g = byCountry.get(r.countryCode) ?? { country: localizedCountry(r.countryCode, lang, r.country), items: [] };
-    g.items.push({ name: localizedCity(r.name, lang), slug: curatedSlug(r.name) });
-    byCountry.set(r.countryCode, g);
+    const g = byCountry.get(r.cc) ?? { cc: r.cc, country: localizedCountry(r.cc, loc, r.country), items: [] };
+    g.items.push({ name: localizedCity(r.name, loc), slug: r.slug });
+    byCountry.set(r.cc, g);
   }
-  const groups = [...byCountry.entries()]
-    .map(([cc, g]) => ({ cc, country: g.country, items: g.items.sort((a, b) => a.name.localeCompare(b.name)) }))
-    .sort((a, b) => a.country.localeCompare(b.country));
-
-  const allItems = resorts.map((r) => ({ name: localizedCity(r.name, lang), url: `${prefix}/ski/${curatedSlug(r.name)}` }));
-  const ld = jsonLdScript([
-    trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("ski.crumb"), url: `${prefix}/ski` }]),
-    itemListLd(t("ski.h1"), allItems),
-    webPageLd({ path: `${prefix}/ski`, name: t("ski.h1"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
-  ]);
+  const groups = [...byCountry.values()]
+    .map((g) => ({ ...g, items: g.items.sort((a, b) => a.name.localeCompare(b.name, localeTag)) }))
+    .sort((a, b) => a.country.localeCompare(b.country, localeTag));
 
   return (
     <div dir={dir} className="space-y-5 pb-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
+      <nav className="text-xs text-ink-dim" aria-label={seoDict(loc).breadcrumb}>
         <Link href={prefix ? `${prefix}/` : "/"} className="transition hover:text-ink">{t("home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="capitalize text-ink-soft">{t("ski.crumb")}</span>
