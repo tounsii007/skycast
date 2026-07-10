@@ -44,9 +44,11 @@ export function BeachHubView({ lang }: { lang: string }) {
     g.items.push({ name: localizedCity(b.name, lang), slug: curatedSlug(b.name) });
     byCountry.set(b.countryCode, g);
   }
+  // Items keep BEACHES array order (curated most-popular-first per country); countries
+  // are listed alphabetically by their localized name.
   const groups = [...byCountry.entries()]
-    .map(([cc, g]) => ({ cc, country: g.country, items: g.items.sort((a, b) => a.name.localeCompare(b.name)) }))
-    .sort((a, b) => a.country.localeCompare(b.country));
+    .map(([cc, g]) => ({ cc, country: g.country, items: g.items }))
+    .sort((a, b) => a.country.localeCompare(b.country, lang));
 
   const allItems = beaches.map((b) => ({ name: localizedCity(b.name, lang), url: `${prefix}/beach/${curatedSlug(b.name)}` }));
   const ld = jsonLdScript([
