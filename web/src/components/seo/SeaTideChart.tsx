@@ -142,7 +142,9 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
 
   const ticks = hours.map((h, i) => ({ i, h })).filter(({ h }) => h.hour % 6 === 0);
   const tempFmt = (v: number) => `${v.toFixed(1)}°C`;
-  const tideFmt = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)} m`;
+  // `|| 0` collapses a rounded -0.0 back to 0 so the tooltip never shows "-0.0 m".
+  const signedMeters = (v: number) => { const n = parseFloat(v.toFixed(1)) || 0; return `${n > 0 ? "+" : ""}${n.toFixed(1)} m`; };
+  const tideFmt = signedMeters;
 
   return (
     <div className="w-full">
@@ -213,7 +215,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
           {extrema.slice(0, 4).map((e, k) => (
             <span key={k} className="inline-flex items-center gap-1">
               <span className="size-1.5 rounded-full" style={{ background: e.type === "high" ? ACCENTS.good : ACCENTS.mod }} />
-              {e.type === "high" ? labels.high : labels.low} {hours[e.i].label} · {e.v > 0 ? "+" : ""}{e.v.toFixed(1)} m
+              {e.type === "high" ? labels.high : labels.low} {hours[e.i].label} · {signedMeters(e.v)}
             </span>
           ))}
         </div>
