@@ -1,0 +1,142 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowUpRight, CalendarCheck, CalendarDays, CloudRain, Droplets, MapPin, Scale, Sun, Thermometer, type LucideIcon } from "lucide-react";
+import { useLocale } from "@/lib/i18n";
+import { useLocation, PLACE_KEY } from "@/lib/location-context";
+import { localizedCity } from "@/lib/place-i18n";
+import { slugify, countrySlugFromCode } from "@/lib/slug";
+import { hubStrings } from "@/lib/seo/hub-i18n";
+import { seoDict } from "@/lib/seo/i18n-seo";
+import { COMPARE_GROUPS } from "@/lib/seo/compare-showcase";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
+import type { GeoPlace } from "@/lib/types";
+
+const EURO_CAPITALS: Array<[string, string]> = [
+  ["Paris", "FR"], ["Rome", "IT"], ["Madrid", "ES"], ["Vienna", "AT"], ["Amsterdam", "NL"],
+  ["Lisbon", "PT"], ["Prague", "CZ"], ["Athens", "GR"], ["Barcelona", "ES"], ["London", "GB"],
+];
+const tokenFor = (name: string, cc: string): string => {
+  const city = slugify(name || "");
+  const cs = countrySlugFromCode(cc || "");
+  return cs && city ? `${cs}_${city}` : city;
+};
+
+const DIMS: Array<{ icon: LucideIcon; label: string; desc: string; accent: string }> = [
+  { icon: Thermometer, label: "cmp.dimTemp", desc: "cmp.dimTempD", accent: "#ff8f6b" },
+  { icon: CloudRain, label: "cmp.dimPrecip", desc: "cmp.dimPrecipD", accent: "#4aa3ff" },
+  { icon: Sun, label: "cmp.dimSun", desc: "cmp.dimSunD", accent: "#ffd24a" },
+  { icon: Droplets, label: "cmp.dimHumidity", desc: "cmp.dimHumidityD", accent: "#5ad1b3" },
+  { icon: CalendarCheck, label: "cmp.dimBestTime", desc: "cmp.dimBestTimeD", accent: "#9a7bff" },
+  { icon: CalendarDays, label: "cmp.dimMonthly", desc: "cmp.dimMonthlyD", accent: "#56b4e9" },
+];
+const CAT_LABEL: Record<string, string> = { rivals: "cmp.catRivals", holiday: "cmp.catHoliday", capitals: "cmp.catCapitals" };
+
+/** Client-localized compare hub (the bare /compare route). SSR renders EN (x-default,
+ *  what crawlers index); the client localizes every label to the app language via
+ *  hubStrings — the same pattern as /about. The JSON-LD is emitted server-side by the
+ *  page. A "Compare my city" CTA starts a live comparison from the user's location. */
+export function CompareHubView() {
+  const { code } = useLocale();
+  const { place } = useLocation();
+  const router = useRouter();
+  const t = hubStrings(code);
+  const [busy, setBusy] = useState(false);
+
+  const compareMyCity = () => {
+    setBusy(true);
+    let p: GeoPlace = place;
+    try {
+      const saved = localStorage.getItem(PLACE_KEY);
+      if (saved) p = JSON.parse(saved) as GeoPlace;
+    } catch { /* use context */ }
+    const mine = tokenFor(p.name, p.countryCode);
+    const pool = EURO_CAPITALS.filter(([n, cc]) => tokenFor(n, cc) !== mine);
+    const [cn, cc] = pool[Math.floor(pool.length / 2)] ?? ["Paris", "FR"];
+    router.push(`/${code}/compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`);
+  };
+
+  return (
+    <div className="space-y-5 pb-6">
+      <Breadcrumb ariaLabel={seoDict(code).breadcrumb} items={[
+        { label: t("home"), href: "/" },
+        { label: t("cmp.crumb") },
+      ]} />
+
+      <header>
+        <div className="flex items-center gap-3">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: "#9a7bff1f", color: "#9a7bff" }}>
+            <Scale className="size-6" aria-hidden="true" />
+          </span>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("cmp.h1")}</h1>
+        </div>
+        <p className="mt-3 max-w-3xl text-sm text-ink-soft">{t("cmp.intro")}</p>
+      </header>
+
+      {/* Compare-your-location CTA */}
+      <div className="flex flex-col items-start gap-3 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between" style={{ background: "linear-gradient(135deg, #9a7bff28, #9a7bff10)", border: "1px solid #9a7bff40" }}>
+        <div>
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink"><MapPin className="size-4" style={{ color: "#9a7bff" }} aria-hidden="true" />{t("cmp.ctaTitle")}</h2>
+          <p className="mt-1 max-w-xl text-sm text-ink-soft">{t("cmp.ctaText")}</p>
+        </div>
+        <button type="button" onClick={compareMyCity} disabled={busy} className="shrink-0 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60">
+          {t("cmp.ctaBtn")}
+        </button>
+      </div>
+
+      <AdBanner />
+      <AdMobileBanner />
+
+      {/* What you can compare */}
+      <section className="rounded-3xl glass p-5" aria-label={t("cmp.whatTitle")}>
+        <h2 className="text-sm font-semibold text-ink">{t("cmp.whatTitle")}</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {DIMS.map((d) => {
+            const Icon = d.icon;
+            return (
+              <div key={d.label} className="rounded-2xl bg-white/[0.03] p-4">
+                <span className="grid size-8 place-items-center rounded-xl" style={{ background: `${d.accent}1f`, color: d.accent }}><Icon className="size-4" aria-hidden="true" /></span>
+                <div className="mt-2.5 text-sm font-semibold text-ink">{t(d.label)}</div>
+                <p className="mt-1 text-xs leading-relaxed text-ink-dim">{t(d.desc)}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Popular comparisons, grouped */}
+      <section aria-label={t("cmp.popularTitle")} className="space-y-4">
+        <h2 className="text-sm font-semibold text-ink">{t("cmp.popularTitle")}</h2>
+        {COMPARE_GROUPS.map((g) => (
+          <div key={g.key} className="rounded-3xl glass p-5">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{t(CAT_LABEL[g.key])}</h3>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {g.pairs.map((p) => (
+                <Link key={p.slug} href={`/compare/${p.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                  {localizedCity(p.a, code)} <span className="text-ink-dim">vs</span> {localizedCity(p.b, code)}
+                  <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* FAQ */}
+      <section className="rounded-3xl glass p-5" aria-label={t("cmp.faqTitle")}>
+        <h2 className="text-sm font-semibold text-ink">{t("cmp.faqTitle")}</h2>
+        <div className="mt-2 divide-y divide-white/[0.06]">
+          {[["cmp.faqQ1", "cmp.faqA1"], ["cmp.faqQ2", "cmp.faqA2"], ["cmp.faqQ3", "cmp.faqA3"]].map(([q, a]) => (
+            <details key={q} className="group py-3 first:pt-0 last:pb-0">
+              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{t(q)}</summary>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{t(a)}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

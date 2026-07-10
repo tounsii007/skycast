@@ -10,21 +10,27 @@ const KEYS = [
   "beach.metaTitle", "beach.metaDesc", "beach.h1", "beach.intro", "beach.crumb",
   "ski.metaTitle", "ski.metaDesc", "ski.h1", "ski.intro", "ski.crumb",
   "bt.metaTitle", "bt.metaDesc", "bt.h1", "bt.intro", "bt.crumb",
+  "cmp.metaTitle", "cmp.metaDesc", "cmp.h1", "cmp.intro", "cmp.crumb",
+  "cmp.ctaTitle", "cmp.ctaText", "cmp.ctaBtn", "cmp.whatTitle",
+  "cmp.dimTemp", "cmp.dimTempD", "cmp.dimPrecip", "cmp.dimPrecipD", "cmp.dimSun", "cmp.dimSunD",
+  "cmp.dimHumidity", "cmp.dimHumidityD", "cmp.dimBestTime", "cmp.dimBestTimeD", "cmp.dimMonthly", "cmp.dimMonthlyD",
+  "cmp.popularTitle", "cmp.catRivals", "cmp.catHoliday", "cmp.catCapitals",
+  "cmp.faqTitle", "cmp.faqQ1", "cmp.faqA1", "cmp.faqQ2", "cmp.faqA2", "cmp.faqQ3", "cmp.faqA3",
   "home",
 ];
 
-// Each language's copy is spread across hub-<lang>.json (beach + home) and
-// hub2-<lang>.json (ski + best-time); merge both.
+// Each language's copy is spread across hub-<lang>.json (beach + home), hub2-<lang>.json
+// (ski + best-time) and hub3-<lang>.json (compare); merge all three.
 const langs = new Set();
 for (const f of fs.readdirSync(srcDir)) {
-  const m = /^hub2?-([a-z]{2})\.json$/.exec(f);
+  const m = /^hub[23]?-([a-z]{2})\.json$/.exec(f);
   if (m && m[1] !== "en" && m[1] !== "de") langs.add(m[1]);
 }
 const out = {};
 let problems = 0;
 for (const lang of [...langs].sort()) {
   const merged = {};
-  for (const base of [`hub-${lang}.json`, `hub2-${lang}.json`]) {
+  for (const base of [`hub-${lang}.json`, `hub2-${lang}.json`, `hub3-${lang}.json`]) {
     const p = path.join(srcDir, base);
     if (fs.existsSync(p)) Object.assign(merged, JSON.parse(fs.readFileSync(p, "utf8")));
   }

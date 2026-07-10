@@ -38,6 +38,7 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/beach", priority: 0.7 },
   { path: "/ski", priority: 0.7 },
   { path: "/best-time-to-visit", priority: 0.7 },
+  { path: "/compare", priority: 0.7 },
   { path: "/privacy", priority: 0.3 },
   { path: "/imprint", priority: 0.3 },
   { path: "/contact", priority: 0.3 },

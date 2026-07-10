@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.66 — 2026-07-10
+
+- Added: **web/pwa:** Raster-PNG-Icons 192/512 fürs Manifest (5c1bad9)
+
 ## v1.5.65 — 2026-07-10
 
 - Added: **web/a11y+seo:** geteilte \<Breadcrumb\>-Komponente mit ol/li-Semantik (9153f48)

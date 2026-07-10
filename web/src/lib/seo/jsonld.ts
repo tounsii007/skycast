@@ -147,6 +147,22 @@ export function webPageLd(opts: {
   };
 }
 
+/** schema.org CollectionPage — for a hub/directory that collects many entries (the
+ *  compare hub, vertical indexes). Pair with an itemListLd of the collected URLs. */
+export function collectionPageLd(opts: { path: string; name: string; description: string; inLanguage?: string }): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${SITE_URL}${opts.path}#webpage`,
+    url: `${SITE_URL}${opts.path}`,
+    name: opts.name,
+    description: opts.description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    publisher: { "@id": `${SITE_URL}/#org` },
+    ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
+  };
+}
+
 /** Generic geo Place node for non-city leaf pages (beach / ski / event venue). Unlike
  *  placeLd it takes an explicit canonical path + schema.org @type, so the URL points at
  *  the leaf page itself rather than a /weather city path. */
