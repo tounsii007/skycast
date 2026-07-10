@@ -206,11 +206,18 @@ export function airportLd(a: AirportLike): object {
   };
 }
 
-export function itemListLd(name: string, items: Array<{ name: string; url: string }>, prefix = ""): object {
+export function itemListLd(
+  name: string,
+  items: Array<{ name: string; url: string }>,
+  prefix = "",
+  order?: "Ascending" | "Descending" | "Unordered",
+): object {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name,
+    numberOfItems: items.length,
+    ...(order ? { itemListOrder: `https://schema.org/ItemListOrder${order}` } : {}),
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem",
       position: i + 1,

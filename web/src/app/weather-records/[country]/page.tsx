@@ -118,7 +118,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
       { name: country, url: `/country/${countrySlug(cc)}` },
       { name: "Weather extremes", url: `/weather-records/${countrySlug(cc)}` },
     ]),
-    itemListLd(`Weather extremes in ${country}`, ranked.map((r) => ({ name: r.name, url: `/weather/${countrySlug(cc)}/${r.name}` }))),
+    itemListLd(`Weather extremes in ${country}`, ranked.map((r) => ({ name: r.name, url: `/weather/${countrySlug(cc)}/${r.name}` })), "", "Descending"),
     countryLd(cc),
     webPageLd({ path: `/weather-records/${countrySlug(cc)}`, name: `Weather Extremes in ${country}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
     datasetLd({
