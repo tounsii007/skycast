@@ -83,8 +83,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Dark-slate browser chrome to match the app shell (--color-bg).
-  themeColor: "#060914",
+  // Browser chrome matches the app shell (--color-bg) in BOTH themes — the app
+  // supports light mode, so a single dark value mis-tinted the chrome for light
+  // users. Values mirror globals.css :root vs html[data-theme="light"].
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#060914" },
+    { media: "(prefers-color-scheme: light)", color: "#eef3fb" },
+  ],
   width: "device-width",
   initialScale: 1,
   // Allow the standalone PWA to fill the notched safe areas.
