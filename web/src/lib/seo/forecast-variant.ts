@@ -7,6 +7,13 @@ export type ForecastVariant = "tomorrow" | "weekend" | "14-days" | "hourly";
 
 export const FORECAST_VARIANTS: ForecastVariant[] = ["tomorrow", "weekend", "14-days", "hourly"];
 
+// The four variants render the SAME city page with a variant-specific H1/summary,
+// so indexing them for every pop≥1 hamlet created ~2M near-duplicate URLs (a
+// helpful-content / scaled-content risk). Only cities with real "weather tomorrow
+// in X"-type search demand get indexable variants; smaller places keep the variant
+// pages (deep-linkable, noindex-follow) without adding thin duplicates to the index.
+export const VARIANT_MIN_POP = 50_000;
+
 export function isForecastVariant(s: string): s is ForecastVariant {
   return (FORECAST_VARIANTS as string[]).includes(s);
 }

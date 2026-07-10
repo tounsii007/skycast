@@ -16,7 +16,7 @@ import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
 import { EVENT_SLUGS } from "@/lib/seo/events";
-import { FORECAST_VARIANTS } from "@/lib/seo/forecast-variant";
+import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
 
 // Google caps a sitemap at 50 000 URLs; we chunk well under that.
 export const CHUNK = 25000;
@@ -108,7 +108,10 @@ function buildCategories(): SitemapCategory[] {
     variants.push(p.replace("/weather/", "/faq/"));
     variants.push(p.replace("/weather/", "/history/"));
   }
-  const variantCities = cityPathsAbovePop(1, 500_000);
+  // Forecast variants only for cities with real search demand (≥ VARIANT_MIN_POP) —
+  // gating the tail out of the sitemap mirrors the page-level noindex so the ~2M
+  // near-duplicate variant URLs no longer bloat the index.
+  const variantCities = cityPathsAbovePop(VARIANT_MIN_POP, 500_000);
   for (const p of variantCities) for (const v of FORECAST_VARIANTS) variants.push(`${p}/${v}`);
 
   // Weather maps (⭐⭐⭐), News (⭐⭐⭐), Events (⭐⭐⭐).

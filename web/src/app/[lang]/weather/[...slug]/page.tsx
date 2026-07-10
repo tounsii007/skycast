@@ -6,7 +6,8 @@ import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/s
 import { ogCityImage } from "@/lib/seo/og-url";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { isForecastVariant, hasVariantLocale, variantStrings, type ForecastVariant } from "@/lib/seo/forecast-variant";
+import { isForecastVariant, hasVariantLocale, variantStrings, VARIANT_MIN_POP, type ForecastVariant } from "@/lib/seo/forecast-variant";
+import { seoRobots } from "@/lib/seo/robots";
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
 
@@ -55,8 +56,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       // Mirror the EN gate: pop=0 placeholders noindex, EXCEPT in full-index countries
       // (whose whole long tail indexes) so the localized surface matches the EN one and
-      // hreflang never points an indexed page at a noindex alternate.
-      robots: cityIsIndexable(r.city.countryCode, r.city.pop) ? undefined : { index: false, follow: true },
+      // hreflang never points an indexed page at a noindex alternate. Time-variants use
+      // the higher VARIANT_MIN_POP floor (same as EN) to avoid near-duplicate bloat.
+      robots: variant
+        ? seoRobots(r.city.pop, VARIANT_MIN_POP)
+        : cityIsIndexable(r.city.countryCode, r.city.pop) ? undefined : { index: false, follow: true },
       // hreflang points at the BASE city path (not the variant) — variant copy only
       // exists for en/ar/fa, so listing per-lang variant URLs would alias to 404s.
       alternates: { canonical, languages: pathHreflang(path, SITE_URL) },

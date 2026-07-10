@@ -6,7 +6,7 @@ import { resolveCityDb } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { isForecastVariant, variantStrings, type ForecastVariant } from "@/lib/seo/forecast-variant";
+import { isForecastVariant, variantStrings, VARIANT_MIN_POP, type ForecastVariant } from "@/lib/seo/forecast-variant";
 import { seoRobots } from "@/lib/seo/robots";
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       return {
         title,
         description,
-        robots: seoRobots(r.city.pop, 1),
+        robots: seoRobots(r.city.pop, VARIANT_MIN_POP),
         alternates: { canonical },
         openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country) },
         twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country) },
