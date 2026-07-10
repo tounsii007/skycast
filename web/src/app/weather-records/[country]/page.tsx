@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryCodeFromSlug, countryName, countrySlug, topCitiesOf, allCountrySlugs } from "@/lib/seo/locations";
+import { countryCodeFromSlug, countryName, countrySlug, citySlug, topCitiesOf, allCountrySlugs } from "@/lib/seo/locations";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
@@ -52,13 +52,13 @@ export default async function WeatherRecordsPage({ params }: Props) {
   const country = countryName(cc);
   const cities = topCitiesOf(cc, N);
 
-  let scored: Array<{ name: string; temp: number; wind: number; precip: number; code: number }> = [];
+  let scored: Array<{ name: string; slug: string; temp: number; wind: number; precip: number; code: number }> = [];
   try {
     const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
     scored = cities
       .map((c, i) => {
         const b = briefs[i];
-        return b ? { name: c.name, temp: b.temperature, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode } : null;
+        return b ? { name: c.name, slug: citySlug(c), temp: b.temperature, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode } : null;
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
   } catch {
@@ -118,7 +118,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
       { name: country, url: `/country/${countrySlug(cc)}` },
       { name: "Weather extremes", url: `/weather-records/${countrySlug(cc)}` },
     ]),
-    itemListLd(`Weather extremes in ${country}`, ranked.map((r) => ({ name: r.name, url: `/weather/${countrySlug(cc)}/${r.name}` })), "", "Descending"),
+    itemListLd(`Weather extremes in ${country}`, ranked.map((r) => ({ name: r.name, url: `/weather/${countrySlug(cc)}/${r.slug}` })), "", "Descending"),
     countryLd(cc),
     webPageLd({ path: `/weather-records/${countrySlug(cc)}`, name: `Weather Extremes in ${country}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
     datasetLd({
