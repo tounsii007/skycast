@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.59 — 2026-07-10
+
+- Added: **web/seo:** Klima-Intro-Prosa-Pool von 4 auf 36 Varianten erweitert (9b0770c)
+
 ## v1.5.58 — 2026-07-10
 
 - Fixed: **web/seo:** Forecast-Varianten nur ab 50k Einwohner indexieren (Audit-HIGH) (db37fcd)

@@ -4,6 +4,7 @@ import { countryCodeFromSlug, countryName, countrySlug } from "@/lib/seo/locatio
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { BestWeather } from "@/components/seo/BestWeather";
 
 export const revalidate = 3600;
@@ -26,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(country, "", lang, title) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(country, "", lang, title) },
   };
 }
 
