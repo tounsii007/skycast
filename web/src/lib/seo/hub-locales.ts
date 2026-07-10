@@ -751,7 +751,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "dir.byCountry": "Parcourir par pays",
     "dir.none": "Aucune ville ne correspond à votre recherche.",
     "dir.viewAll": "Toutes les villes",
-    "dir.faqTitle": "FAQ",
+    "dir.faqTitle": "Questions fréquentes",
     "dir.faqQ1": "Comment trouver la météo de ma ville ?",
     "dir.faqA1": "Recherchez par nom ci-dessus, choisissez votre pays ci-dessous, ou utilisez « Villes près de chez vous » pour accéder aux lieux les plus proches. Chaque ville ouvre des prévisions complètes en direct avec un aperçu sur 16 jours.",
     "dir.faqQ2": "Quelles villes sont incluses ?",

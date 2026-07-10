@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.72 — 2026-07-10
+
+- Changed: **web/hub:** Native-Review der SEO-Hub-Strings — Griech./Türk./Ung./RTL/CJK (4d8282a)
+
 ## v1.5.71 — 2026-07-10
 
 - Changed: **web/hub:** Native-Review der SEO-Hub-Strings — Slawische/Baltische Welle (efbd051)
