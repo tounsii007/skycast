@@ -18,6 +18,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { CityForecastDays, type DayDetail, type DayLabels, type DayHours } from "@/components/seo/CityForecastDays";
 import { seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
@@ -574,16 +575,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.pollenForecast}</Link>
           )}
           <Link href={`${weatherPrefix}/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.bestWeatherIn(countryLoc)}</Link>
-          {/* The vertical/secondary families are EN-only routes, so contextual links to
-              them are emitted on the EN city page (avoids de→en cross-language links on
-              the localized pages) — giving every one of those families rich inbound links. */}
+          {/* Best-time-to-visit IS localized (/<lang>/best-time-to-visit/…), so it's
+              linked on EVERY language with the localized prefix + label — no longer
+              gated to EN, which had starved the 33 localized city trees of this edge. */}
+          <Link href={`${weatherPrefix}/best-time-to-visit/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{bestTimeStrings(lang)("bestWindow")}</Link>
+          {/* outdoor / history / faq / climate are EN-only routes, so they're linked
+              only on the EN city page (avoids de→en cross-language links). */}
           {lang === "en" && (
             <>
               <Link href={cityPath(city).replace("/weather/", "/outdoor/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Outdoor activity weather</Link>
               <Link href={cityPath(city).replace("/weather/", "/history/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather history</Link>
               <Link href={cityPath(city).replace("/weather/", "/faq/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather FAQ</Link>
               <Link href={`/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Climate &amp; averages</Link>
-              <Link href={`/best-time-to-visit/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Best time to visit</Link>
             </>
           )}
         </div>
