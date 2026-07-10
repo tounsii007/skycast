@@ -6,6 +6,7 @@ import { SEO_LANGS, BCP47, OG_LOCALE, seoDict, type PageLang } from "@/lib/seo/i
 import { mapsStrings, hasMapsLocale } from "@/lib/seo/maps-i18n";
 import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
 
 /** STRUCTURAL layer data (no human copy — that lives in maps-i18n). `overlay` is
  *  the WeatherMap ?overlay= key the CTA deep-links to. */
@@ -75,13 +76,11 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
   return (
     <div className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
-        <Link href={`${prefix}/`} className="transition hover:text-ink">{t("home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}/map`} className="transition hover:text-ink">{t("maps")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <span className="capitalize text-ink-soft">{name}</span>
-      </nav>
+      <Breadcrumb ariaLabel={seoDict(lang).breadcrumb} items={[
+        { label: t("home"), href: `${prefix}/` },
+        { label: t("maps"), href: `${prefix}/map` },
+        { label: name },
+      ]} />
 
       <header>
         <div className="flex items-center gap-3">

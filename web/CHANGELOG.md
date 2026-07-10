@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.64 — 2026-07-10
+
+- Added: **web/seo:** Footer verlinkt die 3 Index-Hubs + ski-Title entredundanziert (64918a7)
+
 ## v1.5.63 — 2026-07-10
 
 - Added: **web/seo:** Leaf-Seiten verlinken die neuen Hubs im Breadcrumb (53ccbe0)

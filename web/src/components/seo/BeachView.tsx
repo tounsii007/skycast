@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Droplets, Sun, Sunrise, Sunset, Thermometer, Waves, Wind } from "lucide-react";
 import { resolveBeach, curatedSlug } from "@/lib/seo/curated";
@@ -16,6 +15,7 @@ import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/j
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { FaqList } from "@/components/seo/FaqList";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -156,13 +156,11 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
       <SetPagePlace name={name} countryCode={r.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
-        <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}/beach`} className="transition hover:text-ink">{hubStrings(lang)("beach.crumb")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{t("crumb", { name })}</span>
-      </nav>
+      <Breadcrumb ariaLabel={seoDict(lang).breadcrumb} items={[
+        { label: t("crumbHome"), href: `${prefix}/` },
+        { label: hubStrings(lang)("beach.crumb"), href: `${prefix}/beach` },
+        { label: t("crumb", { name }) },
+      ]} />
 
       <section className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10" aria-label={t("h1", { name })}>
         <div className="relative h-56 sm:h-64">

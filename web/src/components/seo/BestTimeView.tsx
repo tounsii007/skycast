@@ -19,6 +19,7 @@ import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/j
 import { seoRobots } from "@/lib/seo/robots";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
 import { worldDestinations } from "@/lib/seo/travel-destinations";
@@ -135,13 +136,11 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
       <div dir={dir} className="space-y-5 pb-6">
         <SetPagePlace name={p.name} countryCode={p.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
-          <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
-          <span className="mx-1.5 opacity-40">/</span>
-          <Link href={`${prefix}/best-time-to-visit`} className="transition hover:text-ink">{hubStrings(lang)("bt.crumb")}</Link>
-          <span className="mx-1.5 opacity-40">/</span>
-          <span className="text-ink-soft">{t("crumb", { name: p.name })}</span>
-        </nav>
+        <Breadcrumb ariaLabel={seoDict(lang).breadcrumb} items={[
+          { label: t("crumbHome"), href: `${prefix}/` },
+          { label: hubStrings(lang)("bt.crumb"), href: `${prefix}/best-time-to-visit` },
+          { label: t("crumb", { name: p.name }) },
+        ]} />
         <header>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("unavailableTitle", { name: p.name })}</h1>
           <p className="mt-2 max-w-2xl text-sm text-ink-soft">{t("unavailableBody", { name: p.name })}</p>
@@ -216,11 +215,11 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
       <SetPagePlace name={p.name} countryCode={p.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
-        <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{t("crumb", { name: p.name })}</span>
-      </nav>
+      <Breadcrumb ariaLabel={seoDict(lang).breadcrumb} items={[
+        { label: t("crumbHome"), href: `${prefix}/` },
+        { label: hubStrings(lang)("bt.crumb"), href: `${prefix}/best-time-to-visit` },
+        { label: t("crumb", { name: p.name }) },
+      ]} />
 
       <header className="animate-rise flex items-start gap-3.5 sm:gap-4">
         <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14" style={{ background: `${ACCENTS.good}1c`, color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${ACCENTS.good}40` }}>
