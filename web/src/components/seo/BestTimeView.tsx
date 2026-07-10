@@ -19,7 +19,7 @@ import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
-import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { AdBanner, AdInArticle, AdMobileBanner, AdRectangle } from "@/components/ads";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -287,18 +287,23 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
         </ol>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      {/* Temperature (half) + a fitting rectangle ad exactly where rainfall used to sit
+          (md+ only; on mobile the grid is one column and the ad is hidden). */}
+      <div className="grid gap-4 md:grid-cols-2 md:items-start">
         <section className="rounded-3xl glass p-5">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Thermometer className="size-4 text-hot" aria-hidden="true" />{t("avgTemperature")}</h2>
           <div className="mt-3"><AnimatedBars bars={tempBars} unit="°" height={72} /></div>
           <p className="mt-3 text-[11px] text-ink-dim">{t("tempNote")}</p>
         </section>
-        <section className="rounded-3xl glass p-5">
-          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Umbrella className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("avgRainfall")}</h2>
-          <div className="mt-3"><AnimatedBars bars={rainBars} unit="mm" height={72} /></div>
-          <p className="mt-3 text-[11px] text-ink-dim">{t("rainNote")}</p>
-        </section>
+        <AdRectangle className="!my-0" />
       </div>
+
+      {/* Rainfall gets its OWN full-width row so all 12 months + values fit (no overflow). */}
+      <section className="rounded-3xl glass p-5">
+        <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Umbrella className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("avgRainfall")}</h2>
+        <div className="mt-3"><AnimatedBars bars={rainBars} unit="mm" height={72} /></div>
+        <p className="mt-3 text-[11px] text-ink-dim">{t("rainNote")}</p>
+      </section>
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{t("seasonBySeason")}</h2>
