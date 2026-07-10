@@ -27,14 +27,16 @@ const KEYS = [
 // merge all four.
 const langs = new Set();
 for (const f of fs.readdirSync(srcDir)) {
-  const m = /^hub[234]?-([a-z]{2})\.json$/.exec(f);
+  const m = /^hub(?:[234]|R)?-([a-z]{2})\.json$/.exec(f);
   if (m && m[1] !== "en" && m[1] !== "de") langs.add(m[1]);
 }
 const out = {};
 let problems = 0;
 for (const lang of [...langs].sort()) {
   const merged = {};
-  for (const base of [`hub-${lang}.json`, `hub2-${lang}.json`, `hub3-${lang}.json`, `hub4-${lang}.json`]) {
+  // hubR-<lang>.json is the NATIVE-REVIEW patch layer — read LAST so its corrected values
+  // override the original machine translations for any key it contains.
+  for (const base of [`hub-${lang}.json`, `hub2-${lang}.json`, `hub3-${lang}.json`, `hub4-${lang}.json`, `hubR-${lang}.json`]) {
     const p = path.join(srcDir, base);
     if (fs.existsSync(p)) Object.assign(merged, JSON.parse(fs.readFileSync(p, "utf8")));
   }
