@@ -10,7 +10,7 @@ import { getForecastDirect } from "@/lib/forecast-server";
 import { seasonOf, type Season } from "@/lib/climate";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
-import { localizedHreflang, OG_LOCALE, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { bestTimeStrings, hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
 import { ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
@@ -132,7 +132,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
       <div dir={dir} className="space-y-5 pb-6">
         <SetPagePlace name={p.name} countryCode={p.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
           <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
           <span className="mx-1.5 opacity-40">/</span>
           <span className="text-ink-soft">{t("crumb", { name: p.name })}</span>
@@ -211,7 +211,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
       <SetPagePlace name={p.name} countryCode={p.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
         <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t("crumb", { name: p.name })}</span>

@@ -8,7 +8,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
-import { localizedHreflang, OG_LOCALE, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { skiStrings, hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { countrySlug } from "@/lib/seo/locations";
@@ -127,7 +127,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
       <SetPagePlace name={name} countryCode={r.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
         <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t("crumb", { name })}</span>
