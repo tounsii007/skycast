@@ -12,7 +12,8 @@ import { SITE_URL } from "@/lib/site";
 import { selfHreflang, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { beachStrings, hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { countryName, countrySlug } from "@/lib/seo/locations";
+import { countrySlug } from "@/lib/seo/locations";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -36,8 +37,8 @@ export function beachMetadata(slug: string, lang: string): Metadata {
   const t = beachStrings(lang);
   const r = resolveBeach(slug);
   if (!r) return { title: "Beach weather — not found" };
-  const title = t("metaTitle", { name: r.name });
-  const description = t("metaDesc", { name: r.name, country: r.country });
+  const title = t("metaTitle", { name: localizedCity(r.name, lang) });
+  const description = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   const translated = lang !== "en" && hasBeachLocale(lang);
   const prefix = translated ? `/${lang}` : "";
   const canonical = `${SITE_URL}${prefix}/beach/${curatedSlug(r.name)}`;
@@ -56,6 +57,9 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const t = beachStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
+  // Localized display name/country (r stays English for slug + nearby-list matching).
+  const name = localizedCity(r.name, lang);
+  const country = localizedCountry(r.countryCode, lang, r.country);
 
   const [fcRes, marRes, marHRes] = await Promise.allSettled([getForecastDirect(r.lat, r.lon), getMarineDirect(r.lat, r.lon), getMarineHourly(r.lat, r.lon)]);
   const fc = fcRes.status === "fulfilled" ? fcRes.value : null;
@@ -65,8 +69,8 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   if (!fc) {
     return (
       <div dir={dir} className="pb-6">
-        <SetPagePlace name={r.name} countryCode={r.countryCode} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name: r.name })}</h1>
+        <SetPagePlace name={name} countryCode={r.countryCode} />
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name })}</h1>
         <p className="mt-3 max-w-2xl text-sm text-ink-dim">{t("unavailableBody")}</p>
       </div>
     );
@@ -131,44 +135,44 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     { label: t("bdWaves"), v: Math.round(waveScore) },
   ];
 
-  const summary = t("summary", { name: r.name, country: r.country, air: round(c.temperature), feels: round(c.apparentTemperature), uv: round(uvMax), uvlabel: uv.label.toLowerCase(), score, cond });
+  const summary = t("summary", { name, country, air: round(c.temperature), feels: round(c.apparentTemperature), uv: round(uvMax), uvlabel: uv.label.toLowerCase(), score, cond });
   const faqs = [
-    { q: t("faqQ1", { name: r.name }), a: water != null ? t("faqA1", { name: r.name, water: round(water) }) : t("faqA1none", { name: r.name }) },
-    { q: t("faqQ2", { name: r.name }), a: summary },
-    { q: t("faqQ3", { name: r.name }), a: t("faqA3", { name: r.name, uv: round(uvMax), uvlabel: uv.label.toLowerCase() }) + (uvMax >= 6 ? ` ${t("spfAdvice")}` : "") },
+    { q: t("faqQ1", { name }), a: water != null ? t("faqA1", { name, water: round(water) }) : t("faqA1none", { name }) },
+    { q: t("faqQ2", { name }), a: summary },
+    { q: t("faqQ3", { name }), a: t("faqA3", { name, uv: round(uvMax), uvlabel: uv.label.toLowerCase() }) + (uvMax >= 6 ? ` ${t("spfAdvice")}` : "") },
   ];
   const ld = jsonLdScript([
-    trailLd([{ name: t("crumbHome"), url: "" }, { name: countryName(r.countryCode), url: `/country/${countrySlug(r.countryCode)}` }, { name: t("crumb", { name: r.name }), url: `${prefix}/beach/${slug}` }]),
-    geoPlaceLd({ type: "Beach", name: r.name, path: `/beach/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
-    webPageLd({ path: `${prefix}/beach/${slug}`, name: t("h1", { name: r.name }), dateModified: new Date().toISOString(), inLanguage: lang }),
+    trailLd([{ name: t("crumbHome"), url: "" }, { name: country, url: `/country/${countrySlug(r.countryCode)}` }, { name: t("crumb", { name }), url: `${prefix}/beach/${slug}` }]),
+    geoPlaceLd({ type: "Beach", name, path: `/beach/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
+    webPageLd({ path: `${prefix}/beach/${slug}`, name: t("h1", { name }), dateModified: new Date().toISOString(), inLanguage: lang }),
     faqLd(faqs),
   ]);
 
   return (
     <div dir={dir} className="space-y-5 pb-6">
-      <SetPagePlace name={r.name} countryCode={r.countryCode} />
+      <SetPagePlace name={name} countryCode={r.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <span className="text-ink-soft">{t("crumb", { name: r.name })}</span>
+        <span className="text-ink-soft">{t("crumb", { name })}</span>
       </nav>
 
-      <section className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10" aria-label={t("h1", { name: r.name })}>
+      <section className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10" aria-label={t("h1", { name })}>
         <div className="relative h-56 sm:h-64">
           <BeachScene night={night} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/5" />
           <div className="absolute inset-0 flex flex-col justify-between p-5">
             <div className="flex items-start justify-between gap-3">
-              <span className="rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm">{r.country}</span>
+              <span className="rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm">{country}</span>
               <span className="relative grid place-items-center drop-shadow">
                 <RingGauge value={score} max={100} color={col} size={64} />
                 <span className="absolute text-xl font-bold tnum" style={{ color: col }}>{score}</span>
               </span>
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("h1", { name: r.name })}</h1>
+              <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("h1", { name })}</h1>
               <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/95 drop-shadow tnum">
                 <span className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(c.temperature)}°C</span>
                 {water != null && <span className="inline-flex items-center gap-1"><Waves className="size-4" aria-hidden="true" />{t("heroSea", { water: round(water) })}</span>}
@@ -182,7 +186,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
 
       <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
 
-      <section className="rounded-3xl glass p-5" aria-label={t("h1", { name: r.name })}>
+      <section className="rounded-3xl glass p-5" aria-label={t("h1", { name })}>
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="inset-surface rounded-2xl px-3 py-3">
@@ -258,8 +262,8 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         </div>
       </section>
 
-      <DestinationSuggestions kind="beach" lat={r.lat} lon={r.lon} excludeName={r.name} heading={t("suggestionsHeading")} prefix={prefix} />
-      <NearbyCityLink lat={r.lat} lon={r.lon} countryCode={r.countryCode} />
+      <DestinationSuggestions kind="beach" lat={r.lat} lon={r.lon} excludeName={r.name} heading={t("suggestionsHeading")} prefix={prefix} lang={lang} />
+      <NearbyCityLink lat={r.lat} lon={r.lon} countryCode={r.countryCode} lang={lang} prefix={prefix} />
       <FaqList faqs={faqs} />
       <FreshnessNote lang={lang as PageLang} />
     </div>

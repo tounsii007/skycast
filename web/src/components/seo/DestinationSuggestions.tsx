@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { nearbyDestinations, curatedSlug } from "@/lib/seo/curated";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { countryName } from "@/lib/seo/locations";
 import { Flag } from "@/components/ui/Flag";
 
 /**
  * "More <beaches|resorts> nearby" — the curated destinations closest to this one, so a
  * beach/ski page is never a crawl dead-end and readers can hop to a neighbour. Each card
  * shows the COUNTRY (and, where present, distinguishes same-named spots) so the link is
- * unambiguous. Server component.
+ * unambiguous. Server component. `lang` localizes the place + country names; the English
+ * `blurb` is shown only on the EN pages (it isn't translated).
  */
-export function DestinationSuggestions({ kind, lat, lon, excludeName, heading, prefix = "" }: { kind: "beach" | "ski"; lat: number; lon: number; excludeName: string; heading: string; prefix?: string }) {
+export function DestinationSuggestions({ kind, lat, lon, excludeName, heading, prefix = "", lang = "en" }: { kind: "beach" | "ski"; lat: number; lon: number; excludeName: string; heading: string; prefix?: string; lang?: string }) {
   const near = nearbyDestinations(kind, lat, lon, 6, excludeName);
   if (!near.length) return null;
   const base = `${prefix}${kind === "ski" ? "/ski" : "/beach"}`;
@@ -25,8 +28,8 @@ export function DestinationSuggestions({ kind, lat, lon, excludeName, heading, p
           >
             <Flag code={d.countryCode} className="text-lg" />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium text-ink">{d.name}</span>
-              <span className="block truncate text-[11px] text-ink-dim">{d.blurb ? `${d.blurb} · ` : ""}{d.country}</span>
+              <span className="block truncate text-sm font-medium text-ink">{localizedCity(d.name, lang)}</span>
+              <span className="block truncate text-[11px] text-ink-dim">{lang === "en" && d.blurb ? `${d.blurb} · ` : ""}{localizedCountry(d.countryCode, lang, countryName(d.countryCode) || d.country)}</span>
             </span>
             <MapPin className="size-3.5 shrink-0 text-ink-dim transition group-hover:text-ink" aria-hidden="true" />
           </Link>
