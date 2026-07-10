@@ -22,11 +22,26 @@ import { CitySurroundings } from "@/components/dashboard/CitySurroundings";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { WorldMetros } from "@/components/dashboard/WorldMetros";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
+import { pathHreflang } from "@/lib/seo/i18n-seo";
+
+// The homepage is the site's most authoritative URL but its dashboard is client-
+// geolocation-gated (no stable SSR content). Give crawlers (1) a full hreflang
+// cluster so the 34 localized home variants are linked, and (2) a keyword-relevant
+// H1 + lead sentence in the SSR HTML (sr-only so the app UI stays clean).
+export const metadata: Metadata = {
+  alternates: { canonical: "/", languages: pathHreflang("", SITE_URL) },
+};
 
 export default function DashboardPage() {
   return (
     <DashboardGate>
     <div className="grid content-start gap-3 pb-6 sm:gap-4">
+      <header className="sr-only">
+        <h1>Weathervio — live weather, radar, air quality and climate worldwide</h1>
+        <p>Fast, ad-light weather forecasts for over a million places: current conditions, an hourly and 15-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.</p>
+      </header>
     <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
       {/* Main column. Goes 2/3-wide beside the sidebar from `lg` (tablet
           landscape, when the nav rail appears) — not `xl` — so the tablet range
