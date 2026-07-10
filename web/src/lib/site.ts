@@ -22,3 +22,12 @@ export const SITE_NAME = "Weathervio";
 export const SITE_OPERATOR = process.env.NEXT_PUBLIC_SITE_OPERATOR ?? "Weathervio";
 export const SITE_CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "abderrahmen.ridha@gmail.com";
 export const SITE_ADDRESS = process.env.NEXT_PUBLIC_SITE_ADDRESS ?? "";
+
+/** Public brand profiles (X/Twitter, Facebook, LinkedIn, Wikidata, …) for the
+ *  Organization `sameAs` — the strongest lever for a Google Knowledge Panel /
+ *  entity match. Set NEXT_PUBLIC_SITE_SAMEAS to a comma-separated list of profile
+ *  URLs; empty by default so NO invented profile is ever advertised. */
+export const SITE_SAME_AS = (process.env.NEXT_PUBLIC_SITE_SAMEAS ?? "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter((s) => /^https?:\/\//.test(s));

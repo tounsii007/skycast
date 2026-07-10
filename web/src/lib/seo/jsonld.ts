@@ -3,7 +3,7 @@
 // results and understand the place. Only valid schema.org types are used
 // (there is no schema.org/WeatherForecast — the live conditions live in the FAQ
 // answers + the page body instead).
-import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { SITE_URL, SITE_NAME, SITE_CONTACT_EMAIL, SITE_SAME_AS } from "@/lib/site";
 import type { City } from "@/lib/world-cities";
 import { countryName, countrySlug, cityPath } from "./locations";
 
@@ -21,7 +21,20 @@ export function siteIdentityLd(): object[] {
       "@id": `${SITE_URL}/#org`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/pwa-icon.svg` },
+      // Complete ImageObject (dimensions) — Google recommends width/height on the
+      // logo so it can use it in rich results / the knowledge panel.
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/pwa-icon.svg`, width: 512, height: 512 },
+      // Contact channel (E-E-A-T + knowledge-panel signal). Uses the real, env-
+      // overridable support address; the platform serves 34 languages.
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: SITE_CONTACT_EMAIL,
+        availableLanguage: ["en", "de", "es", "fr"],
+      },
+      // Verified brand profiles — the strongest Knowledge-Panel lever. Emitted ONLY
+      // when NEXT_PUBLIC_SITE_SAMEAS is configured, so no profile is ever invented.
+      ...(SITE_SAME_AS.length ? { sameAs: SITE_SAME_AS } : {}),
       // Entity description + topical authority signals (knowsAbout) — help Google build
       // the brand's knowledge entity and understand the site's subject expertise (E-E-A-T).
       description:
