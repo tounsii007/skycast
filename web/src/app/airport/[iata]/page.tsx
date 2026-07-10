@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = airportByIata(iata.replace(/-airport$/i, "")); // accept /airport/lhr-airport too
   if (!a) return { title: "Airport weather — not found" };
   const country = countryName(a.countryCode);
-  const title = `${a.name} Airport (${a.iata}) Weather — Conditions & Flight Category`;
+  const title = `${a.name} Airport (${a.iata}) Weather & Flight Category`;
   const description = `Live weather at ${a.name} Airport (${a.iata}), ${country}: visibility, wind, cloud ceiling, pressure and the current flight category (VFR/MVFR/IFR/LIFR).`;
   const canonical = `${SITE_URL}${airportPath(a)}`;
   return {

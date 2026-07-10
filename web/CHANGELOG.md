@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.53 — 2026-07-10
+
+- Added: **web/seo:** ItemList mit numberOfItems + itemListOrder auf Ranking-Seiten (82b3e1e)
+
 ## v1.5.52 — 2026-07-10
 
 - Added: **web/seo:** Dataset-Schema für Klima-Normalen + Wetter-Rekorde (433be9a)
