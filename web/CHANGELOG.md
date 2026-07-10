@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.69 — 2026-07-10
+
+- Changed: **web/hub:** Native-Review der SEO-Hub-Strings — Romanische Welle (67e3cc3)
+
 ## v1.5.68 — 2026-07-10
 
 - Added: **web/seo:** Städte-Verzeichnis /cities — indexierbarer City-Hub (f1741f2)
