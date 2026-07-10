@@ -16,6 +16,7 @@ import { ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoRobots } from "@/lib/seo/robots";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
@@ -74,13 +75,14 @@ export function bestTimeMetadata(segments: string[], lang: string): Metadata {
   const enPath = `/best-time-to-visit/${p.slug}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
+  const images = ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang, title);
   return {
     title,
     description,
     robots: seoRobots(p.pop),
     alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasBestTimeLocale) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 

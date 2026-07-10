@@ -13,6 +13,7 @@ import { skiStrings, hasSkiLocale } from "@/lib/seo/ski-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { countrySlug } from "@/lib/seo/locations";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { FaqList } from "@/components/seo/FaqList";
 import { DestinationSuggestions } from "@/components/seo/DestinationSuggestions";
@@ -40,12 +41,13 @@ export function skiMetadata(slug: string, lang: string): Metadata {
   const enPath = `/ski/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
+  const images = ogCityImage(localizedCity(r.name, lang), localizedCountry(r.countryCode, lang, r.country), lang, title);
   return {
     title,
     description,
     alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasSkiLocale) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
