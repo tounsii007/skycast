@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.29 — 2026-07-10
+
+- Maintenance: **web/i18n:** automatisiertes Übersetzungs-Review-Tool + App-weiter Scan (74cbc5f)
+
 ## v1.5.28 — 2026-07-10
 
 - Added: **web/seo:** Ski komplett in allen 34 Sprachen (Baltic ergänzt) (223c7a3)

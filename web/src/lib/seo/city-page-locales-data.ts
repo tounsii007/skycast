@@ -339,7 +339,7 @@ export const CLIMATE_INTRO_DATA: Partial<Record<PageLang, ClimateIntroDict>> = {
     monthsSummerN: "ژوئن تا اوت", monthsWinterN: "دسامبر تا فوریه",
     openings: ["{name} دارای {climate} است", "{Climate} بر {name}، {country} حاکم است", "{Climate} فصل‌های {name} را تعیین می‌کند", "در {name}، {country}، با {climate} روبه‌رو می‌شوید"],
     seasons: "تابستان‌ها ({summerMonths}) {summer} هستند، در حالی که زمستان‌ها ({winterMonths}) {winter} هستند",
-    closing: "پیش‌بینی زیر نشان می‌دهد که شرایط زندهٔ امروز در {name} چگونه با آن میانگین فصلی مقایسه می‌شود، ساعت به ساعت و در طول ۱۶ روز آینده.",
+    closing: "پیش‌بینی زیر نشان می‌دهد که شرایط زندهٔ امروز در {name} چگونه با آن میانگین فصلی مقایسه می‌شود، ساعت به ساعت و در طول 16 روز آینده.",
   },
   ja: {
     climate: { tropical: "熱帯気候", subtropical: "温暖な亜熱帯気候", temperate: "温帯気候", cold: "寒冷な大陸性気候", polar: "寒帯気候" },
