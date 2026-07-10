@@ -1,0 +1,140 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, CloudRain, Cloudy, Thermometer, Wind, Zap } from "lucide-react";
+import { SITE_URL } from "@/lib/site";
+import { SEO_LANGS, BCP47, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { mapsStrings, hasMapsLocale } from "@/lib/seo/maps-i18n";
+import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
+
+/** STRUCTURAL layer data (no human copy — that lives in maps-i18n). `overlay` is
+ *  the WeatherMap ?overlay= key the CTA deep-links to. */
+const STRUCT: Record<string, { overlay: string; icon: typeof Wind; accent: string }> = {
+  rain: { overlay: "precip", icon: CloudRain, accent: "#4aa3ff" },
+  wind: { overlay: "wind", icon: Wind, accent: "#5ad1b3" },
+  clouds: { overlay: "clouds", icon: Cloudy, accent: "#9aa6c4" },
+  temperature: { overlay: "temp", icon: Thermometer, accent: "#ff8f6b" },
+  lightning: { overlay: "precip", icon: Zap, accent: "#ffd24a" },
+};
+
+export function isMapLayer(layer: string): boolean {
+  return Object.prototype.hasOwnProperty.call(STRUCT, layer);
+}
+
+/** Full localized <head> for a maps page. Bare route → lang "en" (x-default,
+ *  un-prefixed canonical). A translated /<lang>/ route → self-canonical; an
+ *  untranslated one falls back to the EN canonical so Google never indexes an
+ *  English page under a foreign prefix. hreflang lists only TRANSLATED langs. */
+export function mapLayerMetadata(layer: string, lang: string): Metadata {
+  if (!isMapLayer(layer)) return { title: "Weather map — not found" };
+  const t = mapsStrings(hasMapsLocale(lang) ? lang : "en");
+  const title = t(`${layer}.title`);
+  const description = t(`${layer}.desc`);
+  const translated = lang !== "en" && hasMapsLocale(lang);
+  const path = `/maps/${layer}`;
+  const canonical = translated ? `${SITE_URL}/${lang}${path}` : `${SITE_URL}${path}`;
+
+  const languages: Record<string, string> = { "x-default": `${SITE_URL}${path}`, en: `${SITE_URL}${path}` };
+  for (const l of SEO_LANGS) if (hasMapsLocale(l)) languages[l] = `${SITE_URL}/${l}${path}`;
+
+  const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
+  return {
+    title,
+    description,
+    alternates: { canonical, languages },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", locale: ogLocale },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
+  const s = STRUCT[layer];
+  const t = mapsStrings(hasMapsLocale(lang) ? lang : "en");
+  const Icon = s.icon;
+  const name = t(`${layer}.name`);
+  const translated = lang !== "en" && hasMapsLocale(lang);
+  const prefix = translated ? `/${lang}` : "";
+  const mapHref = `${prefix}/map?overlay=${s.overlay}`;
+
+  const h1 = t(`${layer}.h1`);
+  const desc = t(`${layer}.desc`);
+  const blurb = t(`${layer}.blurb`);
+  const features = [t(`${layer}.f1`), t(`${layer}.f2`), t(`${layer}.f3`)];
+
+  const faqs = [
+    { q: t("faqShowsQ"), a: `${desc} ${blurb}` },
+    { q: t("faqLiveQ"), a: t("faqLiveA") },
+  ];
+  const inLang = translated ? BCP47[lang as PageLang] : "en";
+  const ld = jsonLdScript([
+    trailLd([{ name: t("home"), url: "/" }, { name: t("maps"), url: "/map" }, { name: h1, url: `${prefix}/maps/${layer}` }]),
+    webPageLd({ path: `${prefix}/maps/${layer}`, name: h1, dateModified: new Date().toISOString(), inLanguage: inLang }),
+    faqLd(faqs),
+  ]);
+
+  return (
+    <div className="space-y-5 pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <nav className="text-xs text-ink-dim" aria-label={t("home")}>
+        <Link href={`${prefix}/`} className="transition hover:text-ink">{t("home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}/map`} className="transition hover:text-ink">{t("maps")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="capitalize text-ink-soft">{name}</span>
+      </nav>
+
+      <header>
+        <div className="flex items-center gap-3">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: `${s.accent}1f`, color: s.accent }}>
+            <Icon className="size-6" aria-hidden="true" />
+          </span>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1}</h1>
+        </div>
+        <p className="mt-3 max-w-3xl text-sm text-ink-soft">{desc} {blurb}</p>
+      </header>
+
+      <Link
+        href={mapHref}
+        className="group flex items-center justify-between gap-3 rounded-3xl p-5 text-ink transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
+        style={{ background: `linear-gradient(135deg, ${s.accent}28, ${s.accent}10)`, border: `1px solid ${s.accent}40` }}
+      >
+        <span className="font-semibold">{t("openLive")}</span>
+        <ArrowRight className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100" style={{ color: s.accent }} />
+      </Link>
+
+      {/* Ad placed BELOW the map card so the interactive map is never crowded. */}
+      <AdBanner />
+      <AdMobileBanner />
+
+      <section className="grid gap-3 sm:grid-cols-3">
+        {features.map((f, i) => (
+          <div key={f} className="animate-rise rounded-3xl glass p-4 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-white/10" style={{ animationDelay: `${i * 0.06}s` }}>
+            <span className="mb-2 block size-1.5 rounded-full" style={{ background: s.accent, boxShadow: `0 0 8px ${s.accent}` }} />
+            {f}
+          </div>
+        ))}
+      </section>
+
+      <section className="rounded-3xl glass p-5" aria-label={t("faqTitle")}>
+        <h2 className="text-sm font-semibold text-ink">{t("faqTitle")}</h2>
+        <div className="mt-2 divide-y divide-white/[0.06]">
+          {faqs.map((f, i) => (
+            <details key={i} className="group py-3 first:pt-0 last:pb-0">
+              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{t("otherMaps")}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {Object.keys(STRUCT).filter((k) => k !== layer).map((k) => (
+            <Link key={k} href={`${prefix}/maps/${k}`} className="inset-surface rounded-full px-3 py-1.5 text-xs capitalize text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">{t(`${k}.name`)}</Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

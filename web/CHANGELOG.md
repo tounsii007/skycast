@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.43 — 2026-07-10
+
+- Added: **web:** Sonnen-Karte — echte Sonne, modellierte Wolken, Countdown bis Sonnenuntergang (a47be10)
+
 ## v1.5.42 — 2026-07-10
 
 - Fixed: **web:** Metrik-Karten schneiden Einheiten nicht mehr ab (Wind/Druck/Sicht) (7306240)

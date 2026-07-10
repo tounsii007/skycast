@@ -29,6 +29,7 @@ const SEO_NATIVE = new Set([
   "weather", "country", "air-quality", "pollen", "best-weather",
   "best-weather-for-camping", "best-weather-for-cycling", "best-weather-for-grilling",
   "best-weather-for-hiking", "best-weather-for-running", "best-time-to-visit", "beach", "ski",
+  "maps",
 ]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
@@ -36,7 +37,7 @@ const SEO_NATIVE = new Set([
 const APP_VIEWS = new Set([
   "about", "airport", "aviation", "cities", "climate",
   "compare", "contact", "copilot", "countries", "event-weather", "faq", "history",
-  "hourly", "imprint", "longrange", "map", "maps", "news", "outdoor", "outlook",
+  "hourly", "imprint", "longrange", "map", "news", "outdoor", "outlook",
   "privacy", "pro", "search", "severe", "travel", "weather-records",
 ]);
 
