@@ -16,21 +16,25 @@ const KEYS = [
   "cmp.dimHumidity", "cmp.dimHumidityD", "cmp.dimBestTime", "cmp.dimBestTimeD", "cmp.dimMonthly", "cmp.dimMonthlyD",
   "cmp.popularTitle", "cmp.catRivals", "cmp.catHoliday", "cmp.catCapitals",
   "cmp.faqTitle", "cmp.faqQ1", "cmp.faqA1", "cmp.faqQ2", "cmp.faqA2", "cmp.faqQ3", "cmp.faqA3",
+  "dir.metaTitle", "dir.metaDesc", "dir.h1", "dir.intro", "dir.crumb", "dir.search",
+  "dir.nearby", "dir.recent", "dir.popular", "dir.byCountry", "dir.none", "dir.viewAll",
+  "dir.faqTitle", "dir.faqQ1", "dir.faqA1", "dir.faqQ2", "dir.faqA2", "dir.faqQ3", "dir.faqA3",
   "home",
 ];
 
 // Each language's copy is spread across hub-<lang>.json (beach + home), hub2-<lang>.json
-// (ski + best-time) and hub3-<lang>.json (compare); merge all three.
+// (ski + best-time), hub3-<lang>.json (compare) and hub4-<lang>.json (cities directory);
+// merge all four.
 const langs = new Set();
 for (const f of fs.readdirSync(srcDir)) {
-  const m = /^hub[23]?-([a-z]{2})\.json$/.exec(f);
+  const m = /^hub[234]?-([a-z]{2})\.json$/.exec(f);
   if (m && m[1] !== "en" && m[1] !== "de") langs.add(m[1]);
 }
 const out = {};
 let problems = 0;
 for (const lang of [...langs].sort()) {
   const merged = {};
-  for (const base of [`hub-${lang}.json`, `hub2-${lang}.json`, `hub3-${lang}.json`]) {
+  for (const base of [`hub-${lang}.json`, `hub2-${lang}.json`, `hub3-${lang}.json`, `hub4-${lang}.json`]) {
     const p = path.join(srcDir, base);
     if (fs.existsSync(p)) Object.assign(merged, JSON.parse(fs.readFileSync(p, "utf8")));
   }

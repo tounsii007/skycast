@@ -165,6 +165,8 @@ export function SeoFooter() {
       </div>
       <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
         <Link href="/countries" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.allCountries")}</Link>
+        <Link href="/cities" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("dir.crumb")}</Link>
+        <Link href="/compare" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{hubStrings(code)("cmp.crumb")}</Link>
         <Link href="/about" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{t("foot.about")}</Link>
         <Link href="/imprint" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.imprint")}</Link>
         <Link href="/privacy" className="inline-block transition-all duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{legalT(code, "foot.privacy")}</Link>
