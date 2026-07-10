@@ -356,7 +356,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
         </p>
       </section>
 
-      <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading")} excludeName={p.name} lang={lang} />
+      <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading", { country: localizedCountry(p.countryCode, lang) })} lang={lang} countryCode={p.countryCode} excludeSlug={p.slug} />
       <NearbyCityLink lat={p.lat} lon={p.lon} countryCode={p.countryCode} lang={lang} prefix={prefix} />
       <AdInArticle />
       <FaqList faqs={faqs} />
