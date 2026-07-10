@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.54 — 2026-07-10
+
+- Fixed: **web/seo:** zu lange Title-Tags gekürzt (airport, weather-records) (0b4f52f)
+
 ## v1.5.53 — 2026-07-10
 
 - Added: **web/seo:** ItemList mit numberOfItems + itemListOrder auf Ranking-Seiten (82b3e1e)

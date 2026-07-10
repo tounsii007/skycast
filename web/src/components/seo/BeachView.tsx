@@ -147,7 +147,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: "" }, { name: country, url: `/country/${countrySlug(r.countryCode)}` }, { name: t("crumb", { name }), url: `${prefix}/beach/${slug}` }]),
     geoPlaceLd({ type: "Beach", name, path: `/beach/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
-    webPageLd({ path: `${prefix}/beach/${slug}`, name: t("h1", { name }), dateModified: new Date().toISOString(), inLanguage: lang }),
+    webPageLd({ path: `${prefix}/beach/${slug}`, name: t("h1", { name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);
 
@@ -175,8 +175,8 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
               </span>
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("h1", { name })}</h1>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/95 drop-shadow tnum">
+              <h1 data-speakable className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("h1", { name })}</h1>
+              <div data-speakable className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/95 drop-shadow tnum">
                 <span className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(c.temperature)}°C</span>
                 {water != null && <span className="inline-flex items-center gap-1"><Waves className="size-4" aria-hidden="true" />{t("heroSea", { water: round(water) })}</span>}
                 <span className="inline-flex items-center gap-1"><Sun className="size-4" aria-hidden="true" />UV {round(uvMax)}</span>

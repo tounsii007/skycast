@@ -202,7 +202,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: "" }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
     geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
-    webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang }),
+    webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang)[0].url, caption: t("h1", { name: p.name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);
 
@@ -224,8 +224,8 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
           <CalendarCheck className="size-6 sm:size-7" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name: p.name })}</h1>
-          <p className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name: p.name })}</h1>
+          <p data-speakable className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
         </div>
       </header>
 
