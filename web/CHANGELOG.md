@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.40 — 2026-07-10
+
+- Added: **web/seo:** Beliebte-Reiseziele-Übersetzung (34 Spr.) + Footer-Rotation erweitert (aea0405)
+
 ## v1.5.39 — 2026-07-10
 
 - Added: **web/seo:** Best-Time — 'Beliebte Reiseziele weltweit' (shuffelnd) + Mid-Ads (aec8bb3)
