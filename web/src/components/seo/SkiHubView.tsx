@@ -13,6 +13,7 @@ import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, isRtlLang, SEO_LANGS } from "@/lib/seo/i18n-seo";
+import { continentAccent } from "@/lib/seo/continent-accent";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -69,20 +70,43 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
       <AdBanner />
       <AdMobileBanner />
 
-      <div className="space-y-5">
-        {groups.map((g) => (
-          <section key={g.cc} className="rounded-3xl glass p-5">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Flag code={g.cc} />{g.country}</h2>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {g.items.map((it) => (
-                <Link key={it.slug} href={`${prefix}/ski/${it.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
-                  {it.name}
-                  <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
+      <div className="grid gap-3 lg:grid-cols-2">
+        {groups.map((g) => {
+          const accent = continentAccent(g.cc);
+          return (
+            <section key={g.cc} className="relative overflow-hidden rounded-3xl glass p-5">
+              {/* Dezenter Kontinent-Farbverlauf am oberen Kartenrand */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-3xl" style={{ background: `linear-gradient(to bottom, ${accent}1f, transparent)` }} aria-hidden="true" />
+
+              {/* Kopf: große Flagge + fetter Ländername + Anzahl Skigebiete */}
+              <div className="relative flex items-center justify-between gap-3">
+                <h2 className="flex min-w-0 items-center gap-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/[0.05] text-lg ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${accent}33` }}>
+                    <Flag code={g.cc} />
+                  </span>
+                  <span className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.country}</span>
+                </h2>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums" style={{ background: `${accent}1a`, color: accent }}>
+                  <Mountain className="size-3" aria-hidden="true" />
+                  {g.items.length}
+                </span>
+              </div>
+
+              {/* Trennlinie */}
+              <div className="relative my-4 h-px w-full" style={{ background: `linear-gradient(to right, ${accent}55, transparent)` }} />
+
+              {/* Skigebiet-Chips */}
+              <div className="relative flex flex-wrap gap-2">
+                {g.items.map((it) => (
+                  <Link key={it.slug} href={`${prefix}/ski/${it.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    {it.name}
+                    <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </div>
     </div>
   );
