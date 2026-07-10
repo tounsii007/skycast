@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { skiSlugs, beachSlugs } from "@/lib/seo/curated";
 import { useLocale } from "@/lib/i18n";
 import { legalT } from "@/lib/legal-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
+import { hubStrings } from "@/lib/seo/hub-i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
 /**
@@ -115,8 +115,6 @@ export function SeoFooter() {
     setOff(Math.floor(Math.random() * CITY_POOL.length));
   }, [pathname]);
 
-  const ski = skiSlugs()[0];
-  const beach = beachSlugs()[0];
   const cityWeather = t("foot.cityWeather");
   // Rotated best-time examples + city comparisons, so the Explore column also varies per
   // refresh (fresh countries/islands + matchups each time), not just the two static links.
@@ -139,8 +137,11 @@ export function SeoFooter() {
     ...btLinks,
     ...cmpLinks,
     [t("foot.oktoberfest"), "/event-weather/oktoberfest"],
-    ...(ski ? ([[t("foot.ski"), `/ski/${ski}`]] as Array<[string, string]>) : []),
-    ...(beach ? ([[t("foot.beach"), `/beach/${beach}`]] as Array<[string, string]>) : []),
+    // The vertical index hubs (list ALL curated destinations) — better link targets
+    // than a single example slug, and localized per language.
+    [hubStrings(code)("beach.crumb"), `${seoPrefix}/beach`],
+    [hubStrings(code)("ski.crumb"), `${seoPrefix}/ski`],
+    [hubStrings(code)("bt.crumb"), `${seoPrefix}/best-time-to-visit`],
   ];
 
   return (

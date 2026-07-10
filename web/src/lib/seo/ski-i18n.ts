@@ -7,7 +7,7 @@ export type SkiLang = string;
 
 const BASE: Record<string, Record<string, string>> = {
   en: {
-    metaTitle: "{name} Snow Report & Ski Weather — Snow Depth & Fresh Snow",
+    metaTitle: "{name} Snow Report & Ski Weather Forecast",
     metaDesc: "Live ski weather for {name}, {country}: snow depth, fresh snowfall this week, temperature and conditions on the slopes.",
     crumbHome: "Home",
     crumb: "Ski · {name}",
