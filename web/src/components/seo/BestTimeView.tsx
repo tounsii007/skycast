@@ -18,6 +18,8 @@ import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/j
 import { seoRobots } from "@/lib/seo/robots";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
+import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
+import { worldDestinations } from "@/lib/seo/travel-destinations";
 import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
@@ -201,6 +203,8 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
     faqLd(faqs),
   ]);
 
+  const destinations = worldDestinations(lang);
+
   return (
     <div dir={dir} className="space-y-5 pb-6">
       <SetPagePlace name={p.name} countryCode={p.countryCode} />
@@ -358,6 +362,21 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
           <ArrowUp className="size-3.5" aria-hidden="true" />{t("warmestCoolest", { warm: warmestMonth ? `${MONTHS_LONG[warmestMonth.m]} (${round(warmestMonth.temp as number)}°C)` : "—", cool: coolestMonth ? `${MONTHS_LONG[coolestMonth.m]} (${round(coolestMonth.temp as number)}°C)` : "—" })}
         </p>
       </section>
+
+      {/* Mid-page ad (responsive: in-article fills tablet/desktop, mobile banner on phones). */}
+      <AdInArticle />
+      <AdMobileBanner />
+
+      {/* Popular worldwide destinations — a fresh, shuffled pick each refresh (SEO + discovery). */}
+      {destinations.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label={t("worldHeading")}>
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Sparkles className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("worldHeading")}</h2>
+          <p className="mt-1 text-[11px] text-ink-dim">{t("worldNote")}</p>
+          <div className="mt-3">
+            <ShuffledDestinations items={destinations} basePath={`${prefix}/best-time-to-visit`} count={12} />
+          </div>
+        </section>
+      )}
 
       <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading", { country: localizedCountry(p.countryCode, lang) })} lang={lang} countryCode={p.countryCode} excludeSlug={p.slug} />
       <NearbyCityLink lat={p.lat} lon={p.lon} countryCode={p.countryCode} lang={lang} prefix={prefix} />
