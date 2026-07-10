@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.32 — 2026-07-10
+
+- Fixed: **web/seo:** Best-Time Regen-Chart in eigene volle Zeile + Ad im alten Platz (d421ec6)
+
 ## v1.5.31 — 2026-07-10
 
 - Fixed: **web/i18n:** weitere fa/ar Ziffern-Leaks in SEO-Labels normalisiert (ac6a013)

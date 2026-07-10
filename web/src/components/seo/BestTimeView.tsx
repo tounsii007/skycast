@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUp, CalendarCheck, Droplets, Flame, Snowflake, Sparkles, Sun, Thermometer, TrendingUp, Umbrella } from "lucide-react";
 import { resolvePlaceLoose, resolveCityPath, looseCitySlug, type ResolvedPlace } from "@/lib/seo/locations";
+import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { resolveVacation, vacationAlias, curatedSlug } from "@/lib/seo/curated";
 import { getClimateBriefDirect } from "@/lib/climate-server";
 import { getForecastDirect } from "@/lib/forecast-server";
@@ -49,11 +50,19 @@ export function resolveBestTime(segments: string[]): ResolvedPlace | null {
   return null;
 }
 
+/** Localize the resolved place's DISPLAY name to the active language (country → "Spanien"
+ *  not "Spain"; city → its exonym where one exists). Mutates the freshly-resolved object
+ *  (never a shared dataset entry), leaving p.slug/coords untouched for canonical URLs. */
+function localizeName(p: ResolvedPlace, lang: string): void {
+  p.name = p.isCountry ? localizedCountry(p.countryCode, lang, p.name) : localizedCity(p.name, lang);
+}
+
 /** Localized metadata for a best-time page (shared by the bare + /<lang>/ routes). */
 export function bestTimeMetadata(segments: string[], lang: string): Metadata {
   const t = bestTimeStrings(lang);
   const p = resolveBestTime(segments);
   if (!p) return { title: "Best time to visit — not found" };
+  localizeName(p, lang);
   const title = t("metaTitle", { name: p.name });
   const description = t("metaDesc", { name: p.name });
   // A translated language self-canonicals under /<lang>/; a not-yet-translated one renders
@@ -92,6 +101,7 @@ function evalMonth(m: number, temp: number | null, rain: number | null, maxRain:
 export async function BestTimeView({ segments, lang }: { segments: string[]; lang: string }) {
   const p = resolveBestTime(segments);
   if (!p) notFound();
+  localizeName(p, lang);
   const t = bestTimeStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
@@ -346,8 +356,8 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
         </p>
       </section>
 
-      <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading")} excludeName={p.name} />
-      <NearbyCityLink lat={p.lat} lon={p.lon} countryCode={p.countryCode} />
+      <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading")} excludeName={p.name} lang={lang} />
+      <NearbyCityLink lat={p.lat} lon={p.lon} countryCode={p.countryCode} lang={lang} prefix={prefix} />
       <AdInArticle />
       <FaqList faqs={faqs} />
       <AdBanner />

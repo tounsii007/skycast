@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { nearestCityToCoord, nearbyCities, looseCitySlug, countryName } from "@/lib/seo/locations";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 
 /**
@@ -9,7 +10,7 @@ import { Flag } from "@/components/ui/Flag";
  * gets its own URL) while showing the country in the label so the reader always knows
  * which "Cambridge" or "Springfield" they're clicking. Server component.
  */
-export function CitySuggestions({ lat, lon, basePath, heading, excludeName }: { lat: number; lon: number; basePath: string; heading: string; excludeName?: string }) {
+export function CitySuggestions({ lat, lon, basePath, heading, excludeName, lang = "en" }: { lat: number; lon: number; basePath: string; heading: string; excludeName?: string; lang?: string }) {
   const anchor = nearestCityToCoord(lat, lon);
   if (!anchor) return null;
   const seen = new Set<string>();
@@ -35,8 +36,8 @@ export function CitySuggestions({ lat, lon, basePath, heading, excludeName }: { 
           >
             <Flag code={c.countryCode} />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium text-ink">{c.name}</span>
-              <span className="block truncate text-[11px] text-ink-dim">{countryName(c.countryCode)}</span>
+              <span className="block truncate text-sm font-medium text-ink">{localizedCity(c.name, lang)}</span>
+              <span className="block truncate text-[11px] text-ink-dim">{localizedCountry(c.countryCode, lang, countryName(c.countryCode))}</span>
             </span>
             <ArrowRight className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true" />
           </Link>
