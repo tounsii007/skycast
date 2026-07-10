@@ -42,7 +42,7 @@ const FIXTURE: Forecast = {
 vi.mock("@/lib/forecast-context", () => ({ useForecastData: () => ({ forecast: FIXTURE, loading: false }) }));
 vi.mock("@/lib/location-context", () => ({ useLocation: () => ({ units: "metric" }) }));
 
-import { PressureCard, HumidityCard, VisibilityCard, WindCard } from "./Metrics";
+import { PressureCard, HumidityCard, VisibilityCard, WindCard, SunriseSunsetCard } from "./Metrics";
 
 const wrap = (ui: React.ReactElement) => render(<LocaleProvider>{ui}</LocaleProvider>);
 afterEach(cleanup);
@@ -72,5 +72,23 @@ describe("Metrics cards", () => {
     const { container } = wrap(<WindCard />);
     expect(container.textContent).toContain("8"); // speed
     expect(container.textContent).toContain("WSW"); // compass(250°)
+  });
+
+  it("SunriseSunsetCard renders the sun, density-aware clouds and a solar countdown", () => {
+    // Pin the clock to local midday (14:00 Berlin) so the sun is up and the
+    // countdown resolves to a deterministic "until sunset".
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-06-18T12:00:00Z"));
+    try {
+      const { container } = wrap(<SunriseSunsetCard />);
+      // Countdown label (LocaleProvider default = EN).
+      expect(container.textContent).toMatch(/until sun(set|rise)/);
+      // Clouds appear because live cloud-cover (40%) ≥ the 25% threshold.
+      expect(container.querySelector('[fill="url(#cloudBody)"]')).toBeTruthy();
+      // Warm sun core is drawn while the sun is above the horizon.
+      expect(container.querySelector('[fill="url(#sunCore)"]')).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

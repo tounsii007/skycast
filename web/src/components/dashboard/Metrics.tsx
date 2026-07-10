@@ -100,18 +100,55 @@ export function UvCard() {
 /* ----------------------------- Sunrise / set ----------------------------- */
 /* ---- Sun/Moon arc weather visuals (always animated, weather + day/night aware) ---- */
 
-function SunMarker({ cx, cy, reduce }: { cx: number; cy: number; reduce: boolean }) {
+/** A properly modelled sun: a soft breathing corona, a ring of slowly rotating
+ *  rays, and a warm gradient core with a bright specular highlight. Sits at the
+ *  live arc position (cx, cy). Fully reduced-motion safe (static rays + core). */
+function Sun({ cx, cy, reduce }: { cx: number; cy: number; reduce: boolean }) {
+  const rays = Array.from({ length: 12 });
   return (
-    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
+    <motion.g
+      initial={reduce ? false : { opacity: 0, scale: 0.55 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+      style={{ transformOrigin: `${cx}px ${cy}px` }}
+    >
+      {/* Soft corona — breathes in/out to keep the sun alive at a steady position. */}
       <motion.circle
         cx={cx}
         cy={cy}
-        r={6}
-        fill="rgba(255,210,76,0.22)"
-        animate={reduce ? undefined : { r: [6, 9.5, 6], opacity: [0.55, 0.12, 0.55] }}
-        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+        r={10}
+        fill="url(#sunCorona)"
+        animate={reduce ? undefined : { r: [9, 12.5, 9], opacity: [0.7, 0.32, 0.7] }}
+        transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
       />
-      <circle cx={cx} cy={cy} r="3.6" fill={ACCENTS.mod} style={{ filter: "drop-shadow(0 0 6px rgba(255,210,76,0.95))" }} />
+      {/* Ray crown — slowly rotates around the core (about the sun's own centre). */}
+      <motion.g
+        style={{ transformOrigin: `${cx}px ${cy}px` }}
+        animate={reduce ? undefined : { rotate: 360 }}
+        transition={{ duration: 44, repeat: Infinity, ease: "linear" }}
+      >
+        {rays.map((_, i) => {
+          const a = (i * 30) * (Math.PI / 180);
+          const inner = 5.6;
+          const outer = 8.6;
+          return (
+            <line
+              key={i}
+              x1={cx + inner * Math.cos(a)}
+              y1={cy + inner * Math.sin(a)}
+              x2={cx + outer * Math.cos(a)}
+              y2={cy + outer * Math.sin(a)}
+              stroke="#ffd27a"
+              strokeWidth={1.05}
+              strokeLinecap="round"
+              opacity={0.85}
+            />
+          );
+        })}
+      </motion.g>
+      {/* Warm core with a bright off-centre highlight for a 3D, luminous read. */}
+      <circle cx={cx} cy={cy} r={4.3} fill="url(#sunCore)" style={{ filter: "drop-shadow(0 0 5px rgba(255,190,70,0.9))" }} />
+      <circle cx={cx - 1.2} cy={cy - 1.3} r={1.3} fill="rgba(255,252,235,0.9)" />
     </motion.g>
   );
 }
@@ -155,13 +192,20 @@ function Stars({ reduce }: { reduce: boolean }) {
   );
 }
 
+/** A puffy cumulus: overlapping lobes on a flat base, filled with a top-lit
+ *  gradient (brighter crown → cooler underside) plus a soft highlight, so it
+ *  reads as a real, softly shaded cloud rather than a flat blob. */
 function Cloud({ x, y, scale }: { x: number; y: number; scale: number }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${scale})`} fill="rgba(202,214,236,0.85)">
-      <ellipse cx="0" cy="2" rx="9" ry="3.4" />
-      <circle cx="-4" cy="0" r="3.6" />
-      <circle cx="0.5" cy="-1.6" r="4.4" />
-      <circle cx="4.6" cy="0.3" r="3.8" />
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <g fill="url(#cloudBody)">
+        <ellipse cx="0" cy="2.4" rx="9.6" ry="3.6" />
+        <circle cx="-4.4" cy="0.4" r="3.7" />
+        <circle cx="0.4" cy="-1.9" r="4.7" />
+        <circle cx="4.8" cy="0.2" r="4" />
+      </g>
+      {/* top-lit highlight on the crown */}
+      <circle cx="0.2" cy="-2.8" r="2.1" fill="rgba(255,255,255,0.4)" />
     </g>
   );
 }
@@ -185,23 +229,37 @@ function Precip({ wet, reduce }: { wet: boolean; reduce: boolean }) {
   );
 }
 
-function CloudLayer({ wet, snowy, reduce }: { wet: boolean; snowy: boolean; reduce: boolean }) {
+/** Drifting cloud cover whose DENSITY tracks the real cloud-cover %: a light
+ *  scattering at ~partly-cloudy, a third fuller bank once it's overcast. Adds
+ *  falling rain/snow when the sky is wet. */
+function CloudLayer({ wet, snowy, cover, reduce }: { wet: boolean; snowy: boolean; cover: number; reduce: boolean }) {
+  const dense = cover >= 65;
   return (
     <>
       <motion.g
-        opacity={0.92}
+        opacity={dense ? 0.97 : 0.85}
         animate={reduce ? undefined : { x: [0, 6, 0] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       >
-        <Cloud x={42} y={19} scale={1} />
+        <Cloud x={40} y={18} scale={1} />
       </motion.g>
       <motion.g
-        opacity={0.6}
+        opacity={dense ? 0.82 : 0.58}
         animate={reduce ? undefined : { x: [0, -5, 0] }}
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
       >
-        <Cloud x={66} y={25} scale={0.7} />
+        <Cloud x={67} y={24} scale={0.72} />
       </motion.g>
+      {/* A third, lower bank only appears once the sky is genuinely overcast. */}
+      {dense && (
+        <motion.g
+          opacity={0.72}
+          animate={reduce ? undefined : { x: [0, 4, 0] }}
+          transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Cloud x={22} y={27} scale={0.62} />
+        </motion.g>
+      )}
       {(wet || snowy) && <Precip wet={wet} reduce={reduce} />}
     </>
   );
@@ -254,17 +312,53 @@ export function SunriseSunsetCard() {
   const kind = weatherKind(forecast.current.weatherCode);
   const wet = kind === "rain" || kind === "drizzle" || kind === "thunder";
   const snowy = kind === "snow";
-  const cloudy = wet || snowy || kind === "cloudy" || kind === "partly" || kind === "fog";
+  // Clouds appear whenever the sky ACTUALLY carries them (live cloud-cover %),
+  // not just for "cloudy" weather codes — so a partly-clouded clear day still
+  // shows a puff or two. Density (a third bank) kicks in once it's overcast.
+  const cover = Number.isFinite(forecast.current.cloudCover) ? forecast.current.cloudCover : 0;
+  const showClouds = cover >= 25 || wet || snowy || kind === "fog";
+  const cloudy = showClouds;
   const skyGlow = !isUp
     ? "rgba(110,140,230,0.22)" // night — cool blue
     : cloudy
       ? "rgba(170,188,214,0.22)" // overcast day — muted
       : "rgba(255,184,84,0.32)"; // clear day — warm
 
+  // Countdown to the NEXT solar event, rendered as an order-safe stacked
+  // value + label (works in every language regardless of word order): before
+  // sunrise → until sunrise; during the day → until sunset; after sunset →
+  // until tomorrow's sunrise (from the next daily row, when available).
+  let cdValue: string | null = null;
+  let cdLabel = "";
+  if (sunValid && nowMin != null) {
+    let mins: number | null = null;
+    if (nowMin < riseMin!) {
+      mins = riseMin! - nowMin;
+      cdLabel = t("m.untilSunrise");
+    } else if (nowMin < setMin!) {
+      mins = setMin! - nowMin;
+      cdLabel = t("m.untilSunset");
+    } else {
+      const tmrRise = clockMinutes(forecast.daily[1]?.sunrise);
+      if (tmrRise != null) {
+        mins = 1440 - nowMin + tmrRise;
+        cdLabel = t("m.untilSunrise");
+      }
+    }
+    if (mins != null && mins >= 0) {
+      const hh = Math.floor(mins / 60);
+      const mm = mins % 60;
+      cdValue = hh > 0 ? `${hh}h ${mm}m` : `${mm}m`;
+    }
+  }
+
   return (
     <GlassCard edge="breathe" className="group">
       <CardLabel>{t("m.sunrise")} &amp; {t("m.sunset").toLowerCase()}</CardLabel>
-      <div className="relative mt-3">
+      {/* Cap the arc width (and centre it) so on a wide, full-bleed card the
+          semicircle can't balloon to a huge height that crowds the countdown
+          against the footer — it stays a tasteful, consistent size everywhere. */}
+      <div className="relative mx-auto mt-3 max-w-[440px]">
         <svg viewBox="0 0 100 62" className="w-full overflow-visible" aria-hidden="true">
           <defs>
             <linearGradient id="sunArc" x1="0" y1="0" x2="1" y2="0">
@@ -275,6 +369,20 @@ export function SunriseSunsetCard() {
             <linearGradient id="sunSky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={skyGlow} />
               <stop offset="100%" stopColor="rgba(0,0,0,0)" />
+            </linearGradient>
+            {/* Warm sun core + soft corona + top-lit cloud body. */}
+            <radialGradient id="sunCore" cx="42%" cy="38%" r="70%">
+              <stop offset="0%" stopColor="#fff6d8" />
+              <stop offset="45%" stopColor="#ffd24c" />
+              <stop offset="100%" stopColor="#ff9f43" />
+            </radialGradient>
+            <radialGradient id="sunCorona">
+              <stop offset="0%" stopColor="rgba(255,210,110,0.6)" />
+              <stop offset="100%" stopColor="rgba(255,190,70,0)" />
+            </radialGradient>
+            <linearGradient id="cloudBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgba(228,236,250,0.96)" />
+              <stop offset="100%" stopColor="rgba(176,192,222,0.82)" />
             </linearGradient>
           </defs>
           {/* sky glow beneath the arc — color follows day/night + weather */}
@@ -298,10 +406,19 @@ export function SunriseSunsetCard() {
           />
           <line x1="8" y1="56" x2="92" y2="56" stroke="rgba(148,168,214,0.2)" strokeWidth="1" />
           {/* sun by day, moon by night — always gently animated */}
-          {isUp ? <SunMarker cx={cx} cy={cy} reduce={reduce} /> : <MoonMarker reduce={reduce} />}
-          {/* weather overlay: drifting clouds + rain/snow */}
-          {cloudy && <CloudLayer wet={wet} snowy={snowy} reduce={reduce} />}
+          {isUp ? <Sun cx={cx} cy={cy} reduce={reduce} /> : <MoonMarker reduce={reduce} />}
+          {/* weather overlay: clouds (density by live cover) + rain/snow, drawn
+              last so they drift IN FRONT of the sun/moon for a realistic sky */}
+          {showClouds && <CloudLayer wet={wet} snowy={snowy} cover={cover} reduce={reduce} />}
         </svg>
+        {/* Countdown to the next solar event, centred in the arc's open interior
+            (well clear of the sun on the rim and the footer below). */}
+        {cdValue && (
+          <div className="pointer-events-none absolute inset-x-0 top-[52%] flex -translate-y-1/2 flex-col items-center gap-0.5 text-center">
+            <div className="tnum text-lg font-bold leading-none text-ink">{cdValue}</div>
+            <div className="max-w-[92%] truncate text-[10px] font-medium text-ink-dim">{cdLabel}</div>
+          </div>
+        )}
       </div>
       {/* Sunrise / daylight / sunset in one row. The long German labels
           ("Sonnenuntergang") get min-w-0 + truncate so they can never spill past

@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.42 — 2026-07-10
+
+- Fixed: **web:** Metrik-Karten schneiden Einheiten nicht mehr ab (Wind/Druck/Sicht) (7306240)
+
 ## v1.5.41 — 2026-07-10
 
 - Fixed: **web:** 15-Tage-Vorhersage schneidet nichts mehr ab bei allen Fenstergrößen (db259b5)

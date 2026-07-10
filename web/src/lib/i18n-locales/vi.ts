@@ -715,6 +715,8 @@ export const ui: Record<string, string> = {
  "m.uvIndex": "Chỉ số UV",
  "m.sunrise": "Mặt trời mọc",
  "m.sunset": "Mặt trời lặn",
+ "m.untilSunset": "đến hoàng hôn",
+ "m.untilSunrise": "đến bình minh",
  "m.rain": "Mưa",
  "m.daylight": "Ban ngày",
  "m.dewPt": "Điểm sương",

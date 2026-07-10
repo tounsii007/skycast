@@ -715,6 +715,8 @@ export const ui: Record<string, string> = {
  "m.uvIndex": "紫外线指数",
  "m.sunrise": "日出",
  "m.sunset": "日落",
+ "m.untilSunset": "距日落",
+ "m.untilSunrise": "距日出",
  "m.rain": "雨",
  "m.daylight": "白昼时长",
  "m.dewPt": "露点",
