@@ -8,7 +8,7 @@
 // viewed (search history) and Popular cities. The JSON-LD is emitted server-side by the page.
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Building2, Search, MapPin, Clock, Star, ArrowUpRight } from "lucide-react";
+import { Building2, Search, MapPin, Clock, Star, ArrowUpRight, ArrowRight } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
@@ -32,7 +32,21 @@ export interface DirCity {
 export interface DirGroup {
   cc: string;
   countrySlug: string;
+  /** Total distinct weather pages (places) in this country — shown as a coverage badge. */
+  count: number;
   cities: DirCity[];
+}
+
+// A dezent per-continent accent so the country cards feel alive and differ at a glance
+// (instead of 50 identical panels). Ordered so overlapping regions resolve to one hue.
+function accentFor(cc: string): string {
+  if (inRegion(cc, "europe")) return "#4aa3ff";
+  if (inRegion(cc, "americas")) return "#5ad1b3";
+  if (inRegion(cc, "oceania")) return "#56b4e9";
+  if (inRegion(cc, "arab")) return "#e0a83a";
+  if (inRegion(cc, "asia")) return "#9a7bff";
+  if (inRegion(cc, "africa")) return "#ff8f6b";
+  return "#4aa3ff";
 }
 
 const REGIONS: Array<{ key: TravelRegion; labelKey: string }> = [
@@ -66,7 +80,7 @@ function CityChip({ city, code }: { city: DirCity; code: string }) {
   return (
     <Link
       href={city.path}
-      className="group inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
+      className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30"
     >
       {localizedCity(city.name, code)}
       <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
@@ -144,7 +158,9 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
     return Array.from(set).sort();
   }, [visibleGroups]);
   const groupRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const [activeLetter, setActiveLetter] = useState<string | null>(null);
   const jumpTo = (letter: string) => {
+    setActiveLetter(letter);
     const g = visibleGroups.find((x) => initialOf(x.label) === letter);
     if (g) groupRefs.current[g.cc]?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -165,14 +181,14 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
 
       {/* Search */}
       <div className="relative">
-        <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <Search className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
         <input
           suppressHydrationWarning
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={h("dir.search")}
           aria-label={h("dir.search")}
-          className="w-full rounded-full glass py-3 pl-11 pr-4 text-sm text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+          className="w-full rounded-2xl glass py-4 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
         />
       </div>
 
@@ -273,33 +289,75 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
               <h2 className="text-sm font-semibold text-ink">{h("dir.byCountry")}</h2>
               {/* A–Z rail */}
               {letters.length > 3 && (
-                <div className="flex flex-wrap gap-0.5" role="group" aria-label="A–Z">
-                  {letters.map((L) => (
-                    <button key={L} type="button" onClick={() => jumpTo(L)} className="grid size-6 place-items-center rounded-md text-[11px] font-medium text-ink-dim transition hover:bg-brand/15 hover:text-brand">{L}</button>
-                  ))}
+                <div className="flex flex-wrap gap-1" role="group" aria-label="A–Z">
+                  {letters.map((L) => {
+                    const on = activeLetter === L;
+                    return (
+                      <button
+                        key={L}
+                        type="button"
+                        onClick={() => jumpTo(L)}
+                        aria-pressed={on}
+                        className={`grid size-7 place-items-center rounded-lg text-xs font-semibold transition ${on ? "bg-brand text-white shadow-sm" : "text-ink-dim hover:bg-brand/15 hover:text-brand"}`}
+                      >
+                        {L}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
 
             <div className="grid gap-3 lg:grid-cols-2">
-              {visibleGroups.map((g) => (
-                <div
-                  key={g.cc}
-                  ref={(el) => { groupRefs.current[g.cc] = el; }}
-                  className="scroll-mt-20 rounded-3xl glass p-5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="flex min-w-0 items-center gap-2.5 text-sm font-semibold text-ink">
-                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-base ring-1 ring-white/10"><Flag code={g.cc} /></span>
-                      <span className="truncate">{g.label}</span>
-                    </h3>
-                    <Link href={`${seoPrefix}/country/${g.countrySlug}`} className="shrink-0 text-xs font-medium text-brand/80 transition hover:text-brand">{h("dir.viewAll")}</Link>
+              {visibleGroups.map((g) => {
+                const accent = accentFor(g.cc);
+                return (
+                  <div
+                    key={g.cc}
+                    ref={(el) => { groupRefs.current[g.cc] = el; }}
+                    className="group/card relative scroll-mt-20 overflow-hidden rounded-3xl glass p-5"
+                  >
+                    {/* Dezenter Kontinent-Farbverlauf am oberen Kartenrand */}
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-3xl" style={{ background: `linear-gradient(to bottom, ${accent}1f, transparent)` }} aria-hidden="true" />
+
+                    {/* Kopf: große Flagge + großer, fetter Ländername + Abdeckungs-Badge */}
+                    <div className="relative flex items-center justify-between gap-3">
+                      <h3 className="flex min-w-0 items-center gap-3">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/[0.05] text-xl ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${accent}33` }}>
+                          <Flag code={g.cc} />
+                        </span>
+                        <span className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.label}</span>
+                      </h3>
+                      {g.count > 0 && (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums" style={{ background: `${accent}1a`, color: accent }}>
+                          <Building2 className="size-3" aria-hidden="true" />
+                          {g.count.toLocaleString(mounted ? tag : "en-US")}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Trennlinie */}
+                    <div className="relative my-4 h-px w-full" style={{ background: `linear-gradient(to right, ${accent}55, transparent)` }} />
+
+                    {/* Städte-Chips */}
+                    <div className="relative flex flex-wrap gap-2">
+                      {g.cities.map((c) => <CityChip key={`${g.cc}-${c.slug}`} city={c} code={code} />)}
+                    </div>
+
+                    {/* Prominente „Alle Städte"-CTA */}
+                    <div className="relative mt-4 flex justify-end">
+                      <Link
+                        href={`${seoPrefix}/country/${g.countrySlug}`}
+                        className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition hover:brightness-110"
+                        style={{ background: `${accent}1f`, color: accent }}
+                      >
+                        {h("dir.viewAll")}
+                        <ArrowRight className="size-3.5 transition group-hover/card:translate-x-0.5" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {g.cities.map((c) => <CityChip key={`${g.cc}-${c.slug}`} city={c} code={code} />)}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 

@@ -4,7 +4,7 @@ import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
 import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { localizedHreflang } from "@/lib/seo/i18n-seo";
-import { countryName, countrySlug, citySlug, topCitiesOf, topWorldCities } from "@/lib/seo/locations";
+import { countryName, countrySlug, citySlug, topCitiesOf, topWorldCities, cityCountOf } from "@/lib/seo/locations";
 import { DIRECTORY_CC, CITIES_PER_COUNTRY } from "@/lib/seo/cities-showcase";
 import { CitiesDirectory, type DirGroup, type DirCity } from "@/components/seo/CitiesDirectory";
 
@@ -24,7 +24,7 @@ function buildGroups(): DirGroup[] {
       lat: c.lat,
       lon: c.lon,
     }));
-    if (cities.length) out.push({ cc, countrySlug: cs, cities });
+    if (cities.length) out.push({ cc, countrySlug: cs, count: cityCountOf(cc), cities });
   }
   return out;
 }

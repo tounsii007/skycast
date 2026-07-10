@@ -11,7 +11,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useLocale } from "@/lib/i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
-const LOCALIZABLE = ["/weather/", "/country/", "/best-weather/", "/air-quality/", "/pollen/"];
+const LOCALIZABLE = ["/weather/", "/country/", "/best-weather/", "/air-quality/", "/pollen/", "/beach/", "/ski/"];
 
 export function LocaleRedirect() {
   const { code, setCode } = useLocale();

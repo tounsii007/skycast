@@ -397,6 +397,23 @@ export function topCitiesOf(countryCode: string, n: number): City[] {
   return out.slice(0, target);
 }
 
+// Distinct-place count per country (unique /weather/<country>/<slug> pages), memoized —
+// used by the /cities directory to show each country's coverage ("N places").
+let cityCountByCC: Map<string, number> | null = null;
+export function cityCountOf(countryCode: string): number {
+  if (!cityCountByCC) {
+    cityCountByCC = new Map();
+    const perCountry = new Map<string, Set<string>>();
+    for (const c of WORLD_CITIES) {
+      let set = perCountry.get(c.countryCode);
+      if (!set) { set = new Set(); perCountry.set(c.countryCode, set); }
+      set.add(citySlug(c));
+    }
+    for (const [cc, set] of perCountry) cityCountByCC.set(cc, set.size);
+  }
+  return cityCountByCC.get(countryCode) ?? 0;
+}
+
 export interface ResolvedRegion {
   countryCode: string;
   countrySlug: string;

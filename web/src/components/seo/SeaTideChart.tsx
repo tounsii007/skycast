@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 import { ACCENTS } from "@/lib/colors";
 
 export interface SeaTideHour {
@@ -28,21 +28,83 @@ function smooth(pts: Array<{ x: number; y: number }>): string {
   return d;
 }
 
+const W = 720;
+const H = 92;
+const PAD = 12;
+const clampPct = (p: number) => Math.max(9, Math.min(91, p));
+
+/**
+ * Hover layer for a single curve. Sits over the SVG as an HTML overlay so the guide,
+ * point marker and tooltip stay crisp (the SVG uses preserveAspectRatio="none", which
+ * would distort anything drawn inside it). Shares the hovered index with the sibling
+ * curve so both light up the same hour. Pointer events cover mouse + touch.
+ */
+function HoverLayer({
+  rows,
+  n,
+  color,
+  fmt,
+  hi,
+  setHi,
+}: {
+  rows: Array<{ label: string; v: number | null; topPct: number }>;
+  n: number;
+  color: string;
+  fmt: (v: number) => string;
+  hi: number | null;
+  setHi: (i: number | null) => void;
+}) {
+  const leftPct = (i: number) => (i / (n - 1)) * 100;
+  const active = hi != null && rows[hi]?.v != null ? hi : null;
+  return (
+    <div
+      className="absolute inset-0 cursor-crosshair touch-none"
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        if (r.width === 0) return;
+        const frac = (e.clientX - r.left) / r.width;
+        setHi(Math.max(0, Math.min(n - 1, Math.round(frac * (n - 1)))));
+      }}
+      onPointerLeave={() => setHi(null)}
+    >
+      {active != null && (
+        <>
+          {/* vertical guide */}
+          <div className="pointer-events-none absolute inset-y-0 w-px" style={{ left: `${leftPct(active)}%`, background: `${color}59` }} />
+          {/* point marker */}
+          <div
+            className="pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white/85 shadow"
+            style={{ left: `${leftPct(active)}%`, top: `${rows[active].topPct}%`, background: color }}
+          />
+          {/* tooltip, anchored just above the chart */}
+          <div
+            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-semibold shadow-lg ring-1 ring-black/10 tnum"
+            style={{ left: `${clampPct(leftPct(active))}%`, marginTop: -6, background: "var(--color-bg-soft)", color: "var(--color-ink)" }}
+          >
+            <span className="font-medium text-ink-dim">{rows[active].label}</span>
+            <span className="mx-1 opacity-40">·</span>
+            <span style={{ color }}>{fmt(rows[active].v as number)}</span>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 /**
  * Two stacked 24-hour curves for the /beach page: sea-surface temperature (top) and
  * the tide (bottom, with high/low-water markers). Pure SVG; the lines draw in on mount
  * via a CSS dash animation (respects prefers-reduced-motion). `nowIndex` marks the
- * current hour. If every tide value is null (no tidal model at that coast) the tide
- * panel is omitted by the caller.
+ * current hour. Hovering either curve reveals a shared tooltip with the exact value and
+ * time. If every tide value is null (no tidal model at that coast) the tide panel is
+ * omitted by the caller.
  */
 export interface SeaTideLabels { seaTemp: string; tide: string; range: string; high: string; low: string }
 const EN_LABELS: SeaTideLabels = { seaTemp: "Sea temperature", tide: "Tide", range: "range {x} m", high: "High", low: "Low" };
 
 export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: { hours: SeaTideHour[]; nowIndex: number; showTide: boolean; labels?: SeaTideLabels }) {
   const uid = useId().replace(/[:]/g, "");
-  const W = 720;
-  const H = 92;
-  const PAD = 12;
+  const [hi, setHi] = useState<number | null>(null);
   const n = hours.length;
   if (n < 2) return null;
   const x = (i: number) => PAD + (i / (n - 1)) * (W - 2 * PAD);
@@ -55,6 +117,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
   const tempPts = hours.map((h, i) => (h.seaTemp != null ? { x: x(i), y: tY(h.seaTemp) } : null)).filter((p): p is { x: number; y: number } => p != null);
   const tempLine = smooth(tempPts);
   const tempArea = tempPts.length ? `${tempLine} L ${tempPts[tempPts.length - 1].x},${H} L ${tempPts[0].x},${H} Z` : "";
+  const tempRows = hours.map((h) => ({ label: h.label, v: h.seaTemp, topPct: h.seaTemp != null ? (tY(h.seaTemp) / H) * 100 : 0 }));
 
   const tides = hours.map((h) => h.tide).filter((v): v is number => v != null);
   const dMin = tides.length ? Math.min(...tides) : 0;
@@ -64,6 +127,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
   const tidePts = hours.map((h, i) => (h.tide != null ? { x: x(i), y: dY(h.tide) } : null)).filter((p): p is { x: number; y: number } => p != null);
   const tideLine = smooth(tidePts);
   const tideArea = tidePts.length ? `${tideLine} L ${tidePts[tidePts.length - 1].x},${H} L ${tidePts[0].x},${H} Z` : "";
+  const tideRows = hours.map((h) => ({ label: h.label, v: h.tide, topPct: h.tide != null ? (dY(h.tide) / H) * 100 : 0 }));
 
   // High/low water = local extrema of the tide series.
   const extrema: Array<{ i: number; type: "high" | "low"; v: number }> = [];
@@ -77,6 +141,8 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
   }
 
   const ticks = hours.map((h, i) => ({ i, h })).filter(({ h }) => h.hour % 6 === 0);
+  const tempFmt = (v: number) => `${v.toFixed(1)}°C`;
+  const tideFmt = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)} m`;
 
   return (
     <div className="w-full">
@@ -93,19 +159,22 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
         <span className="font-medium text-ink-soft">{labels.seaTemp}</span>
         <span>{Math.round(tMin)}°–{Math.round(tMax)}°C</span>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label="Hourly sea temperature">
-        <defs>
-          <linearGradient id={`stcT${uid}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#56b4e9" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#56b4e9" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path className={`stc-area-${uid}`} d={tempArea} fill={`url(#stcT${uid})`} />
-        <path className={`stc-line-${uid}`} d={tempLine} fill="none" stroke="#56b4e9" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-        {nowIndex >= 0 && hours[nowIndex]?.seaTemp != null && (
-          <circle cx={x(nowIndex)} cy={tY(hours[nowIndex].seaTemp as number)} r="3.5" fill="#56b4e9" stroke="#fff" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-        )}
-      </svg>
+      <div className="relative">
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label="Hourly sea temperature">
+          <defs>
+            <linearGradient id={`stcT${uid}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#56b4e9" stopOpacity="0.35" />
+              <stop offset="1" stopColor="#56b4e9" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path className={`stc-area-${uid}`} d={tempArea} fill={`url(#stcT${uid})`} />
+          <path className={`stc-line-${uid}`} d={tempLine} fill="none" stroke="#56b4e9" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          {nowIndex >= 0 && hours[nowIndex]?.seaTemp != null && (
+            <circle cx={x(nowIndex)} cy={tY(hours[nowIndex].seaTemp as number)} r="3.5" fill="#56b4e9" stroke="#fff" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+          )}
+        </svg>
+        <HoverLayer rows={tempRows} n={n} color="#56b4e9" fmt={tempFmt} hi={hi} setHi={setHi} />
+      </div>
 
       {showTide && (
         <>
@@ -113,19 +182,22 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
             <span className="font-medium text-ink-soft">{labels.tide}</span>
             <span>{labels.range.replace("{x}", (dMax - dMin).toFixed(1))}</span>
           </div>
-          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label="Hourly tide">
-            <defs>
-              <linearGradient id={`stcD${uid}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor={ACCENTS.info} stopOpacity="0.4" />
-                <stop offset="1" stopColor={ACCENTS.info} stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path className={`stc-area-${uid}`} d={tideArea} fill={`url(#stcD${uid})`} />
-            <path className={`stc-line-${uid}`} d={tideLine} fill="none" stroke={ACCENTS.info} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-            {extrema.map((e, k) => (
-              <circle key={k} cx={x(e.i)} cy={dY(e.v)} r="3" fill={e.type === "high" ? ACCENTS.good : ACCENTS.mod} stroke="#0b1220" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-            ))}
-          </svg>
+          <div className="relative">
+            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label="Hourly tide">
+              <defs>
+                <linearGradient id={`stcD${uid}`} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor={ACCENTS.info} stopOpacity="0.4" />
+                  <stop offset="1" stopColor={ACCENTS.info} stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path className={`stc-area-${uid}`} d={tideArea} fill={`url(#stcD${uid})`} />
+              <path className={`stc-line-${uid}`} d={tideLine} fill="none" stroke={ACCENTS.info} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              {extrema.map((e, k) => (
+                <circle key={k} cx={x(e.i)} cy={dY(e.v)} r="3" fill={e.type === "high" ? ACCENTS.good : ACCENTS.mod} stroke="#0b1220" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+              ))}
+            </svg>
+            <HoverLayer rows={tideRows} n={n} color={ACCENTS.info} fmt={tideFmt} hi={hi} setHi={setHi} />
+          </div>
         </>
       )}
 
