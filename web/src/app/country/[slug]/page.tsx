@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryCodeFromSlug, countryName, countrySlug, allCountrySlugs } from "@/lib/seo/locations";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -23,12 +24,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = countryName(cc);
   const path = `/country/${countrySlug(cc)}`;
   const canonical = `${SITE_URL}${path}`;
+  const title = ps("en", "country.metaTitle", { country });
+  const description = ps("en", "country.metaDesc", { country });
+  const images = ogCityImage(country, "", "en", title);
   return {
-    title: ps("en", "country.metaTitle", { country }),
-    description: ps("en", "country.metaDesc", { country }),
+    title,
+    description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-    openGraph: { title: ps("en", "country.metaTitle", { country }), description: ps("en", "country.metaDesc", { country }), url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website" },
-    twitter: { card: "summary_large_image", title: ps("en", "country.metaTitle", { country }), description: ps("en", "country.metaDesc", { country }) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 

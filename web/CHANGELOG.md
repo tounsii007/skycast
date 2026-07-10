@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.50 — 2026-07-10
+
+- Added: **web/seo:** per-Page-OG-Karten für beach/ski/best-time (2a4bd99)
+
 ## v1.5.49 — 2026-07-10
 
 - Fixed: **web/a11y+seo:** Breadcrumb-aria-label auf lokalisierten Seiten übersetzt (872b25e)

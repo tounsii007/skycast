@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, topCitiesOf, citySlug } from "@/lib/seo/locations";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { comparePairSlug } from "@/lib/slug";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { getBriefsDirect, reverseGeocodeDirect } from "@/lib/forecast-server";
@@ -59,6 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!pair) return { title: "Compare weather — not found" };
   const [a, b] = pair;
   const title = `${a.name} vs ${b.name} Weather — Side-by-Side Comparison`;
+  const cmpImages = ogCityImage(`${a.name} vs ${b.name}`, "", "en", title);
   const description = `Compare the weather in ${a.name} and ${b.name} right now: temperature, feels-like, wind, humidity, UV and rain — see which has the better conditions today.`;
   // Canonicalize EVERY form of an indexable comparison (either order, bare or country-
   // scoped tokens) onto the ONE indexed bare-sorted URL — so internal links + the sitemap
@@ -75,8 +77,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     robots: indexThis ? undefined : { index: false, follow: true },
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: cmpImages },
+    twitter: { card: "summary_large_image", title, description, images: cmpImages },
   };
 }
 

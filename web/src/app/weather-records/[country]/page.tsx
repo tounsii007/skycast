@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryCodeFromSlug, countryName, countrySlug, topCitiesOf, allCountrySlugs } from "@/lib/seo/locations";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
@@ -34,12 +35,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${country} Weather Extremes — Hottest & Coldest Cities Right Now`;
   const description = `Live weather extremes across ${country}: where it is hottest, coldest, windiest and wettest right now, ranked across its major cities.`;
   const canonical = `${SITE_URL}/weather-records/${countrySlug(cc)}`;
+  const images = ogCityImage(country, "", "en", title);
   return {
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 

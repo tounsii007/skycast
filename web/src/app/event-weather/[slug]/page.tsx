@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { countryName, countrySlug } from "@/lib/seo/locations";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { EXTRA } from "@/lib/i18n-extra";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { EventView, type ClimMonth, type EventLive } from "@/components/seo/EventView";
@@ -36,12 +37,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${e.name} Weather — Forecast & Typical Conditions`;
   const description = `Weather for ${e.name} in ${e.primary.city}, ${e.country} (${e.when}): the typical climate during the event plus live conditions when it is within range.`;
   const canonical = `${SITE_URL}/event-weather/${slug}`;
+  const images = ogCityImage(e.name, `${e.primary.city}, ${e.country}`, "en", title);
   return {
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
