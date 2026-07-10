@@ -223,29 +223,33 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
       </header>
 
       {bestNames.length > 0 && (
-        <section className="animate-rise relative overflow-hidden rounded-3xl glass p-5" style={{ boxShadow: `inset 0 0 0 1px ${ACCENTS.good}30` }}>
-          <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-44 rounded-full opacity-20 blur-3xl" style={{ background: ACCENTS.good }} />
-          <div className="relative flex flex-wrap items-center justify-between gap-4">
+        <section className="animate-rise relative overflow-hidden rounded-3xl glass p-5 sm:p-6" style={{ boxShadow: `inset 0 0 0 1px ${ACCENTS.good}30` }}>
+          <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-52 rounded-full opacity-20 blur-3xl" style={{ background: ACCENTS.good }} />
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 size-40 rounded-full opacity-[0.08] blur-3xl" style={{ background: ACCENTS.teal }} />
+          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide" style={{ color: ACCENTS.good }}>
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: ACCENTS.good }}>
                 <Sparkles className="size-3.5" aria-hidden="true" /> {t("bestWindow")}
               </div>
-              <div className="mt-1.5 flex flex-wrap gap-1.5">
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {bestNames.map((n, i) => (
-                  <span key={n} className="animate-rise rounded-full px-3 py-1 text-sm font-semibold" style={{ background: `${ACCENTS.good}1f`, color: ACCENTS.good, animationDelay: `${i * 0.04}s` }}>{n}</span>
+                  <span key={n} className="animate-rise rounded-full px-3 py-1 text-sm font-semibold transition duration-200 hover:brightness-125" style={{ background: `${ACCENTS.good}1a`, color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${ACCENTS.good}3d`, animationDelay: `${i * 0.04}s` }}>{n}</span>
                 ))}
               </div>
               {avgBest != null && (
-                <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-dim tnum">
-                  <span className="inline-flex items-center gap-1"><Thermometer className="size-3.5" aria-hidden="true" />{t("avgAbout", { temp: avgBest })}</span>
-                  {driest && <span className="inline-flex items-center gap-1"><Umbrella className="size-3.5" aria-hidden="true" />{t("driest", { month: MONTHS_SHORT[driest.m] })}</span>}
-                  <span className="inline-flex items-center gap-1"><Sun className="size-3.5" aria-hidden="true" />{t("warmDaysYr", { n: round(th.summer) })}</span>
-                </p>
+                <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-ink-soft tnum">
+                  <span className="inline-flex items-center gap-1.5"><Thermometer className="size-3.5 text-hot" aria-hidden="true" />{t("avgAbout", { temp: avgBest })}</span>
+                  {driest && <span className="inline-flex items-center gap-1.5"><Umbrella className="size-3.5" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("driest", { month: MONTHS_SHORT[driest.m] })}</span>}
+                  <span className="inline-flex items-center gap-1.5"><Sun className="size-3.5" style={{ color: ACCENTS.mod }} aria-hidden="true" />{t("warmDaysYr", { n: round(th.summer) })}</span>
+                </div>
               )}
             </div>
-            <div className="shrink-0 text-center">
-              <ComfortGauge value={bestScore} color={ACCENTS.good} />
-              <div className="-mt-0.5 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-dim">{t("comfort")}<InfoTip label={t("comfortTip")} /></div>
+            <div className="flex shrink-0 items-center gap-5 sm:gap-6">
+              <span aria-hidden="true" className="hidden h-24 w-px bg-gradient-to-b from-transparent via-white/12 to-transparent sm:block" />
+              <div className="text-center">
+                <ComfortGauge value={bestScore} color={ACCENTS.good} />
+                <div className="-mt-0.5 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-dim">{t("comfort")}<InfoTip label={t("comfortTip")} /></div>
+              </div>
             </div>
           </div>
         </section>
