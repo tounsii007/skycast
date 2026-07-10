@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.44 — 2026-07-10
+
+- Added: **web/seo:** Wetterkarten-Seiten (/maps/\*) in allen 34 Sprachen nativ lokalisiert (ddf6864)
+
 ## v1.5.43 — 2026-07-10
 
 - Added: **web:** Sonnen-Karte — echte Sonne, modellierte Wolken, Countdown bis Sonnenuntergang (a47be10)

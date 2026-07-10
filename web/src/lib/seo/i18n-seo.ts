@@ -1336,3 +1336,19 @@ export function selfHreflang(canonical: string, siteUrl: string): Record<string,
   const url = canonical.startsWith("http") ? canonical : `${siteUrl}${canonical}`;
   return { "x-default": url, en: url };
 }
+
+/**
+ * hreflang cluster for a page localized to a SUBSET of the SEO languages (a curated
+ * vertical — beach / ski / best-time / activity / maps). Emits `x-default` + `en`
+ * pointing at the bare EN path, plus one `/<lang>/` alternate for every language
+ * that HAS a translation (per the passed predicate). Untranslated languages are
+ * omitted — their `/<lang>/` route canonicalizes to EN, so advertising them would be
+ * non-reciprocal. Every page in the cluster (the EN page AND each `/<lang>/` page)
+ * emits this IDENTICAL map, which is what makes the annotation reciprocal & valid.
+ * Use this — never `selfHreflang` — for a page that genuinely has localized variants.
+ */
+export function localizedHreflang(pathEn: string, siteUrl: string, hasLocale: (l: string) => boolean): Record<string, string> {
+  const langs: Record<string, string> = { "x-default": `${siteUrl}${pathEn}`, en: `${siteUrl}${pathEn}` };
+  for (const l of SEO_LANGS) if (hasLocale(l)) langs[l] = `${siteUrl}/${l}${pathEn}`;
+  return langs;
+}

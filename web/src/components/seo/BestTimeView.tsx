@@ -10,7 +10,7 @@ import { getForecastDirect } from "@/lib/forecast-server";
 import { seasonOf, type Season } from "@/lib/climate";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
-import { selfHreflang, isRtlLang } from "@/lib/seo/i18n-seo";
+import { localizedHreflang, OG_LOCALE, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { bestTimeStrings, hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
 import { ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
@@ -71,14 +71,15 @@ export function bestTimeMetadata(segments: string[], lang: string): Metadata {
   // A translated language self-canonicals under /<lang>/; a not-yet-translated one renders
   // EN copy and canonicals to the EN page, so it never competes as a thin duplicate.
   const translated = lang !== "en" && hasBestTimeLocale(lang);
-  const prefix = translated ? `/${lang}` : "";
-  const canonical = `${SITE_URL}${prefix}/best-time-to-visit/${p.slug}`;
+  const enPath = `/best-time-to-visit/${p.slug}`;
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
+  const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   return {
     title,
     description,
     robots: seoRobots(p.pop),
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: lang, type: "website" },
+    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasBestTimeLocale) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
 }

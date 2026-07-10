@@ -7,7 +7,7 @@ import { Activity as ActivityIcon, ArrowDown, ArrowUp, Bike, Droplet, Flame, Foo
 import { topWorldCities, cityPath, countryName } from "@/lib/seo/locations";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { activityScore, activityBand, type Activity } from "@/lib/seo/activity-score";
-import { activityStrings, activityName, type ActivityLang } from "@/lib/seo/activity-i18n";
+import { activityStrings, activityName, hasActivityLocale, type ActivityLang } from "@/lib/seo/activity-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS, ACCENT, BRAND } from "@/lib/colors";
@@ -15,7 +15,7 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { AdInArticle } from "@/components/ads";
 import { SITE_URL } from "@/lib/site";
 import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { selfHreflang, isRtlLang } from "@/lib/seo/i18n-seo";
+import { localizedHreflang, OG_LOCALE, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RankBadge } from "@/components/ui/RankBadge";
 import { RingGauge } from "@/components/dashboard/MetricViz";
@@ -57,13 +57,15 @@ export function activityMetadata(a: Activity, lang: ActivityLang = "en"): Metada
   const act = lang === "en" ? name.toLowerCase() : name;
   const title = S.title(name);
   const description = S.description(act);
-  const prefix = lang === "en" ? "" : `/${lang}`;
-  const canonical = `${SITE_URL}${prefix}/${SLUG[a]}`;
+  const translated = lang !== "en" && hasActivityLocale(lang);
+  const enPath = `/${SLUG[a]}`;
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
+  const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   return {
     title,
     description,
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: lang, type: "website" },
+    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasActivityLocale) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
 }

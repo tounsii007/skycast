@@ -9,7 +9,7 @@ import { uvBand } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
-import { selfHreflang, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { localizedHreflang, OG_LOCALE, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { beachStrings, hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { countrySlug } from "@/lib/seo/locations";
@@ -40,13 +40,14 @@ export function beachMetadata(slug: string, lang: string): Metadata {
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
   const description = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   const translated = lang !== "en" && hasBeachLocale(lang);
-  const prefix = translated ? `/${lang}` : "";
-  const canonical = `${SITE_URL}${prefix}/beach/${curatedSlug(r.name)}`;
+  const enPath = `/beach/${curatedSlug(r.name)}`;
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
+  const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   return {
     title,
     description,
-    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: lang, type: "website" },
+    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasBeachLocale) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website" },
     twitter: { card: "summary_large_image", title, description },
   };
 }
