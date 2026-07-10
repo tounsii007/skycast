@@ -235,6 +235,38 @@ export function trailLd(items: Array<{ name: string; url: string }>): object {
   };
 }
 
+/**
+ * schema.org Dataset — for pages that ARE a structured dataset: climate normals
+ * (monthly temperature/precipitation series) and national weather extremes. Makes
+ * them eligible for Google Dataset Search and models the data honestly. Linked back
+ * into the brand entity graph (publisher/creator → #org).
+ */
+export function datasetLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  temporalCoverage?: string;
+  spatialPlace?: string;
+  variables?: string[];
+  dateModified?: string;
+}): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: opts.name,
+    description: opts.description,
+    url: `${SITE_URL}${opts.path}`,
+    ...(opts.temporalCoverage ? { temporalCoverage: opts.temporalCoverage } : {}),
+    ...(opts.spatialPlace ? { spatialCoverage: { "@type": "Place", name: opts.spatialPlace } } : {}),
+    ...(opts.variables && opts.variables.length ? { variableMeasured: opts.variables } : {}),
+    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    creator: { "@id": `${SITE_URL}/#org` },
+    publisher: { "@id": `${SITE_URL}/#org` },
+    isAccessibleForFree: true,
+  };
+}
+
 export function faqLd(qas: Array<{ q: string; a: string }>): object {
   return {
     "@context": "https://schema.org",

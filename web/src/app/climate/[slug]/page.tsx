@@ -9,7 +9,7 @@ import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoRobots } from "@/lib/seo/robots";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -125,6 +125,17 @@ export default async function ClimateCityPage({ params }: Props) {
     trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Climate", url: `/climate/${citySlug(city)}` }]),
     placeLd(city),
     webPageLd({ path: `/climate/${citySlug(city)}`, name: `${city.name} Climate`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    // The monthly climate normals ARE a structured dataset → Dataset schema makes
+    // the page eligible for Google Dataset Search.
+    datasetLd({
+      name: `${city.name} climate normals — monthly temperature & precipitation`,
+      description: `Monthly average temperature and precipitation for ${city.name}, ${countryName(city.countryCode)}, derived from the last 10 years of ERA5 reanalysis climate data.`,
+      path: `/climate/${citySlug(city)}`,
+      temporalCoverage: "P10Y",
+      spatialPlace: `${city.name}, ${countryName(city.countryCode)}`,
+      variables: ["Average air temperature (°C)", "Monthly precipitation (mm)"],
+      dateModified: new Date().toISOString(),
+    }),
     faqLd(faqs),
   ]);
 

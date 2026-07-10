@@ -8,7 +8,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, itemListLd, countryLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, countryLd, webPageLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -121,6 +121,14 @@ export default async function WeatherRecordsPage({ params }: Props) {
     itemListLd(`Weather extremes in ${country}`, ranked.map((r) => ({ name: r.name, url: `/weather/${countrySlug(cc)}/${r.name}` }))),
     countryLd(cc),
     webPageLd({ path: `/weather-records/${countrySlug(cc)}`, name: `Weather Extremes in ${country}`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    datasetLd({
+      name: `${country} weather extremes — hottest, coldest, windiest & wettest cities`,
+      description: `Live weather extremes across ${country}: the hottest, coldest, windiest and wettest cities right now, ranked across ${scored.length} major cities.`,
+      path: `/weather-records/${countrySlug(cc)}`,
+      spatialPlace: country,
+      variables: ["Air temperature (°C)", "Wind speed (km/h)", "Precipitation probability (%)"],
+      dateModified: new Date().toISOString(),
+    }),
   ]);
 
   return (
