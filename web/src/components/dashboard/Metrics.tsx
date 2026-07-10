@@ -303,24 +303,28 @@ export function SunriseSunsetCard() {
           {cloudy && <CloudLayer wet={wet} snowy={snowy} reduce={reduce} />}
         </svg>
       </div>
-      <div className="mt-1 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <SunriseIcon className="size-4 text-warn" />
-          <div>
+      {/* Sunrise / daylight / sunset in one row. The long German labels
+          ("Sonnenuntergang") get min-w-0 + truncate so they can never spill past
+          the card edge on the narrowest phones (~320px); tighter gaps + an 11px
+          label keep both words whole in practice. */}
+      <div className="mt-1 flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <SunriseIcon className="size-4 shrink-0 text-warn" />
+          <div className="min-w-0">
             <div className="tnum text-sm font-medium text-ink">{fmt(today.sunrise)}</div>
-            <div className="text-xs text-ink-dim">{t("m.sunrise")}</div>
+            <div className="truncate text-[11px] text-ink-dim">{t("m.sunrise")}</div>
           </div>
         </div>
-        <div className="text-center text-xs text-ink-dim">
+        <div className="shrink-0 text-center text-xs text-ink-dim">
           <div className="tnum font-medium text-ink-soft">{sunValid ? `${h}h ${m}m` : "—"}</div>
           {t("m.daylight")}
         </div>
-        <div className="flex items-center gap-2">
-          <div className="text-end">
+        <div className="flex min-w-0 items-center justify-end gap-1.5">
+          <div className="min-w-0 text-end">
             <div className="tnum text-sm font-medium text-ink">{fmt(today.sunset)}</div>
-            <div className="text-xs text-ink-dim">{t("m.sunset")}</div>
+            <div className="truncate text-[11px] text-ink-dim">{t("m.sunset")}</div>
           </div>
-          <SunsetIcon className="size-4 text-hot" />
+          <SunsetIcon className="size-4 shrink-0 text-hot" />
         </div>
       </div>
     </GlassCard>
@@ -574,10 +578,14 @@ export function WindCard() {
               {fmtSpeed(wMin, units, tag)}
             </span>
           </Tip>
+          {/* The unit is dropped from the visible range chip (the big dial below
+              carries "km/h") so a two-digit high like "↑ 14 km/h" can never spill
+              past this narrow half-width card and clip to "14 km/". The full unit
+              stays in the tooltip + aria-label. */}
           <Tip label={`${t("chart.high")} ${t("m.wind").toLowerCase()}: ${fmtSpeed(wMax, units, tag)} ${spd}`}>
             <span className="flex items-center gap-0.5" aria-hidden="true" style={{ color: windColor(wMax) }}>
               <ArrowUp className="size-3" />
-              {fmtSpeed(wMax, units, tag)} {spd}
+              {fmtSpeed(wMax, units, tag)}
             </span>
           </Tip>
         </div>
@@ -665,7 +673,7 @@ export function PressureCard() {
   const TrendIcon = trend != null && trend > 0 ? TrendingUp : trend != null && trend < 0 ? TrendingDown : Minus;
   const trendColor = trend != null ? (trend > 0 ? ACCENTS.good : ACCENTS.bad) : undefined;
   return (
-    <GlassCard edge="breathe" className="group flex flex-col">
+    <GlassCard edge="breathe" className="@container group flex flex-col">
       <div className="flex w-full items-center justify-between gap-2">
         <CardLabel>{t("m.pressure")}</CardLabel>
         {trendShown && (
@@ -677,17 +685,19 @@ export function PressureCard() {
           >
             <TrendIcon className="size-3.5" />
             {trend! > 0 ? "+" : "−"}
-            {fmtNum(Math.abs(Math.round(trend!)), tag)} hPa
+            {fmtNum(Math.abs(Math.round(trend!)), tag)}
           </span>
         )}
       </div>
-      {/* Pressure is 4 digits — smaller number + shrink-0 unit so "hPa" never
-          gets clipped to "hP" when this card sits in a narrow 2-up row. */}
-      <div className="mt-3 flex items-end gap-2">
-        <GaugeIcon className="mb-1 size-6 shrink-0 text-brand" strokeWidth={1.75} />
-        <span className="tnum text-3xl font-semibold text-ink">{fmtNum(Math.round(p), tag)}</span>
+      {/* Pressure is 4 digits — the tightest metric value. On the narrowest 2-up
+          rows the container query shrinks the number (and sheds the decorative
+          icon only when truly cramped, ~320px phones) so "hPa" is NEVER clipped
+          to "hP"/"h"; roomier cards get the full-size number + icon back. */}
+      <div className="mt-3 flex min-w-0 items-end gap-1.5">
+        <GaugeIcon className="mb-1 hidden size-5 shrink-0 text-brand @[118px]:block" strokeWidth={1.75} />
+        <span className="tnum text-2xl font-semibold text-ink @[140px]:text-3xl">{fmtNum(Math.round(p), tag)}</span>
         <span
-          className="mb-1 shrink-0 cursor-help text-base text-ink-soft"
+          className="mb-1 shrink-0 cursor-help text-sm text-ink-soft"
           title={`hPa (${t("m.hPaFull")})`}
           aria-label={`hPa — ${t("m.hPaFull")}`}
         >
@@ -752,7 +762,7 @@ export function VisibilityCard() {
             </span>
             <span className="flex items-center gap-0.5" aria-hidden="true">
               <ArrowUp className="size-3 text-ink-dim" />
-              {fmtNum(Math.round(toDistance(visHi, units)), tag)} {dist}
+              {fmtNum(Math.round(toDistance(visHi, units)), tag)}
             </span>
           </div>
         )}
