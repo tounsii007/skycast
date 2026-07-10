@@ -10,8 +10,8 @@ import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { skiStrings, hasSkiLocale } from "@/lib/seo/ski-i18n";
+import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { countrySlug } from "@/lib/seo/locations";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
@@ -118,7 +118,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   ];
   const altLabels = { summit: t("altSummit"), mid: t("altMid"), base: t("altBase"), snow: t("altSnow"), bare: t("altBare"), snowLine: t("altSnowLine"), allSnow: t("altAllSnow"), noSnow: t("altNoSnow") };
   const ld = jsonLdScript([
-    trailLd([{ name: t("crumbHome"), url: "" }, { name: country, url: `/country/${countrySlug(r.countryCode)}` }, { name: t("crumb", { name }), url: `${prefix}/ski/${slug}` }]),
+    trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("ski.crumb"), url: `${prefix}/ski` }, { name: t("crumb", { name }), url: `${prefix}/ski/${slug}` }]),
     geoPlaceLd({ type: "SkiResort", name, path: `/ski/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode }),
     webPageLd({ path: `${prefix}/ski/${slug}`, name: t("h1", { name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang)[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
     faqLd(faqs),
@@ -131,6 +131,8 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
 
       <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
         <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}/ski`} className="transition hover:text-ink">{hubStrings(lang)("ski.crumb")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t("crumb", { name })}</span>
       </nav>

@@ -12,6 +12,7 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { bestTimeStrings, hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
+import { hubStrings } from "@/lib/seo/hub-i18n";
 import { ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -126,7 +127,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
 
   if (!clim) {
     const fbLd = jsonLdScript([
-      trailLd([{ name: t("crumbHome"), url: "" }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
+      trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("bt.crumb"), url: `${prefix}/best-time-to-visit` }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
       geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
       webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang }),
     ]);
@@ -136,6 +137,8 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
           <Link href={`${prefix}/`} className="transition hover:text-ink">{t("crumbHome")}</Link>
+          <span className="mx-1.5 opacity-40">/</span>
+          <Link href={`${prefix}/best-time-to-visit`} className="transition hover:text-ink">{hubStrings(lang)("bt.crumb")}</Link>
           <span className="mx-1.5 opacity-40">/</span>
           <span className="text-ink-soft">{t("crumb", { name: p.name })}</span>
         </nav>
@@ -200,7 +203,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
     { q: t("faqQ3", { name: p.name }), a: driest ? t("faqA3", { name: p.name, month: MONTHS_LONG[driest.m], mm: round(driest.rain as number) }) : t("faqA3none", { name: p.name }) },
   ];
   const ld = jsonLdScript([
-    trailLd([{ name: t("crumbHome"), url: "" }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
+    trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("bt.crumb"), url: `${prefix}/best-time-to-visit` }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
     geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
     webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang)[0].url, caption: t("h1", { name: p.name }), width: 1200, height: 630 } }),
     faqLd(faqs),
