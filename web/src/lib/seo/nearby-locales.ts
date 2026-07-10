@@ -1,3 +1,196 @@
-// Machine-generated native translations for <NearbyCityLink> (EN + DE inline in
-// nearby-i18n.ts). Regenerate with scripts/merge-locales.mjs.
-export const EXTRA_LOCALES: Record<string, Record<string, string>> = {};
+// Machine-generated native translations (regenerate with scripts/merge-locales.mjs).
+// EN + DE live inline in the sibling *-i18n.ts as the hand-authored source.
+export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
+  "ar": {
+    "allCities": "جميع المدن في {country}",
+    "aria": "طقس المدن القريبة",
+    "cityWeather": "الطقس في {city}",
+    "heading": "الطقس القريب",
+  },
+  "bg": {
+    "allCities": "Всички градове в {country}",
+    "aria": "Времето в близките градове",
+    "cityWeather": "Времето в град {city}",
+    "heading": "Времето наблизо",
+  },
+  "ca": {
+    "allCities": "Totes les ciutats de {country}",
+    "aria": "El temps a les ciutats properes",
+    "cityWeather": "El temps a {city}",
+    "heading": "El temps a prop",
+  },
+  "cs": {
+    "allCities": "Všechna města v zemi {country}",
+    "aria": "Počasí v okolních městech",
+    "cityWeather": "Počasí ve městě {city}",
+    "heading": "Počasí v okolí",
+  },
+  "da": {
+    "allCities": "Alle byer i {country}",
+    "aria": "Vejr i nærliggende byer",
+    "cityWeather": "Vejr i {city}",
+    "heading": "Vejr i nærheden",
+  },
+  "el": {
+    "allCities": "Όλες οι πόλεις στη χώρα {country}",
+    "aria": "Καιρός σε κοντινές πόλεις",
+    "cityWeather": "Καιρός στην πόλη {city}",
+    "heading": "Καιρός κοντά",
+  },
+  "es": {
+    "allCities": "Todas las ciudades de {country}",
+    "aria": "El tiempo en ciudades cercanas",
+    "cityWeather": "El tiempo en {city}",
+    "heading": "El tiempo en los alrededores",
+  },
+  "et": {
+    "allCities": "Kõik linnad riigis {country}",
+    "aria": "Ilm lähedastes linnades",
+    "cityWeather": "Ilm linnas {city}",
+    "heading": "Ilm läheduses",
+  },
+  "fa": {
+    "allCities": "همه شهرهای {country}",
+    "aria": "آب‌وهوای شهرهای نزدیک",
+    "cityWeather": "آب‌وهوای {city}",
+    "heading": "آب‌وهوای نزدیک",
+  },
+  "fi": {
+    "allCities": "Kaikki kaupungit maassa {country}",
+    "aria": "Lähellä olevien kaupunkien sää",
+    "cityWeather": "Sää kaupungissa {city}",
+    "heading": "Sää lähellä",
+  },
+  "fr": {
+    "allCities": "Toutes les villes de {country}",
+    "aria": "Météo des villes à proximité",
+    "cityWeather": "Météo à {city}",
+    "heading": "Météo à proximité",
+  },
+  "hr": {
+    "allCities": "Svi gradovi u državi {country}",
+    "aria": "Vrijeme u obližnjim gradovima",
+    "cityWeather": "Vrijeme u gradu {city}",
+    "heading": "Vrijeme u blizini",
+  },
+  "hu": {
+    "allCities": "Összes város itt: {country}",
+    "aria": "Közeli városok időjárása",
+    "cityWeather": "Időjárás itt: {city}",
+    "heading": "Időjárás a közelben",
+  },
+  "is": {
+    "allCities": "Allar borgir í {country}",
+    "aria": "Veður í nálægum borgum",
+    "cityWeather": "Veður í {city}",
+    "heading": "Veður í nágrenninu",
+  },
+  "it": {
+    "allCities": "Tutte le città di {country}",
+    "aria": "Meteo delle città vicine",
+    "cityWeather": "Meteo a {city}",
+    "heading": "Meteo nelle vicinanze",
+  },
+  "ja": {
+    "allCities": "{country}のすべての都市",
+    "aria": "周辺都市の天気",
+    "cityWeather": "{city}の天気",
+    "heading": "周辺の天気",
+  },
+  "ko": {
+    "allCities": "{country} 전체 도시",
+    "aria": "주변 도시 날씨",
+    "cityWeather": "{city} 날씨",
+    "heading": "주변 날씨",
+  },
+  "lt": {
+    "allCities": "Visi miestai šalyje {country}",
+    "aria": "Orai netoliese esančiuose miestuose",
+    "cityWeather": "Orai mieste {city}",
+    "heading": "Orai netoliese",
+  },
+  "lv": {
+    "allCities": "Visas pilsētas valstī {country}",
+    "aria": "Laikapstākļi tuvējās pilsētās",
+    "cityWeather": "Laikapstākļi pilsētā {city}",
+    "heading": "Laikapstākļi tuvumā",
+  },
+  "nb": {
+    "allCities": "Alle byer i {country}",
+    "aria": "Vær i nærliggende byer",
+    "cityWeather": "Vær i {city}",
+    "heading": "Vær i nærheten",
+  },
+  "nl": {
+    "allCities": "Alle steden in {country}",
+    "aria": "Weer in nabijgelegen steden",
+    "cityWeather": "Weer in {city}",
+    "heading": "Weer in de buurt",
+  },
+  "pl": {
+    "allCities": "Wszystkie miasta w kraju {country}",
+    "aria": "Pogoda w pobliskich miastach",
+    "cityWeather": "Pogoda w mieście {city}",
+    "heading": "Pogoda w pobliżu",
+  },
+  "pt": {
+    "allCities": "Todas as cidades de {country}",
+    "aria": "Tempo em cidades próximas",
+    "cityWeather": "Tempo em {city}",
+    "heading": "Tempo nas proximidades",
+  },
+  "ro": {
+    "allCities": "Toate orașele din {country}",
+    "aria": "Vremea în orașele din apropiere",
+    "cityWeather": "Vremea în {city}",
+    "heading": "Vremea în apropiere",
+  },
+  "ru": {
+    "allCities": "Все города страны {country}",
+    "aria": "Погода в ближайших городах",
+    "cityWeather": "Погода в городе {city}",
+    "heading": "Погода поблизости",
+  },
+  "sk": {
+    "allCities": "Všetky mestá v krajine {country}",
+    "aria": "Počasie v okolitých mestách",
+    "cityWeather": "Počasie v meste {city}",
+    "heading": "Počasie v okolí",
+  },
+  "sl": {
+    "allCities": "Vsa mesta v državi {country}",
+    "aria": "Vreme v bližnjih mestih",
+    "cityWeather": "Vreme v mestu {city}",
+    "heading": "Vreme v bližini",
+  },
+  "sv": {
+    "allCities": "Alla städer i {country}",
+    "aria": "Väder i närliggande städer",
+    "cityWeather": "Väder i {city}",
+    "heading": "Väder i närheten",
+  },
+  "tr": {
+    "allCities": "{country} ülkesindeki tüm şehirler",
+    "aria": "Yakındaki şehirlerin hava durumu",
+    "cityWeather": "{city} şehrinde hava durumu",
+    "heading": "Yakındaki hava durumu",
+  },
+  "uk": {
+    "allCities": "Усі міста країни {country}",
+    "aria": "Погода в найближчих містах",
+    "cityWeather": "Погода в місті {city}",
+    "heading": "Погода поблизу",
+  },
+  "vi": {
+    "allCities": "Tất cả thành phố ở {country}",
+    "aria": "Thời tiết các thành phố lân cận",
+    "cityWeather": "Thời tiết {city}",
+    "heading": "Thời tiết lân cận",
+  },
+  "zh": {
+    "allCities": "{country}所有城市",
+    "aria": "附近城市天气",
+    "cityWeather": "{city}天气",
+    "heading": "附近天气",
+  },
+};
