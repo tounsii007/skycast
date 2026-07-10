@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.36 — 2026-07-10
+
+- Fixed: **web/seo:** Best-Time-Vorschläge = bedeutende Städte des Landes statt Weiler (4fccb43)
+
 ## v1.5.35 — 2026-07-10
 
 - Added: **web/seo:** NearbyCityLink in allen 34 Sprachen (4f2b84d)

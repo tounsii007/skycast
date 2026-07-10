@@ -18,6 +18,7 @@ import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/j
 import { seoRobots } from "@/lib/seo/robots";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
+import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner, AdRectangle } from "@/components/ads";
@@ -243,10 +244,8 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
               )}
             </div>
             <div className="shrink-0 text-center">
-              <div className="grid size-16 place-items-center rounded-2xl" style={{ background: `${ACCENTS.good}14`, boxShadow: `inset 0 0 0 1px ${ACCENTS.good}33` }}>
-                <span className="text-2xl font-bold tnum" style={{ color: ACCENTS.good }}>{bestScore}</span>
-              </div>
-              <div className="mt-1 inline-flex items-center gap-1 text-[10px] uppercase tracking-wide text-ink-dim">{t("comfort")}<InfoTip label={t("comfortTip")} /></div>
+              <ComfortGauge value={bestScore} color={ACCENTS.good} />
+              <div className="-mt-0.5 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-dim">{t("comfort")}<InfoTip label={t("comfortTip")} /></div>
             </div>
           </div>
         </section>
