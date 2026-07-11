@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import os from "node:os";
 
 // Where the airwatch-api flight backend lives (override for prod/remote).
 const AIRWATCH_ORIGIN = process.env.AIRWATCH_API_ORIGIN ?? "http://localhost:18080";
@@ -95,7 +96,11 @@ const nextConfig: NextConfig = {
   // collapses page-data collection into the main process, which DOES honor the 6 GB
   // NODE_OPTIONS cap, so a 10–11 GB builder stays green (slower, single-threaded).
   experimental: {
-    cpus: Number(process.env.NEXT_BUILD_CPUS) || 3,
+    // Use ALL CPU cores by default (local dev + local builds). The OOM-sensitive
+    // PROD/Docker build ALWAYS sets NEXT_BUILD_CPUS explicitly (Dockerfile
+    // `ENV NEXT_BUILD_CPUS=3`), so this fallback never runs there — it only lifts
+    // the local cap so dev/build aren't throttled to 3 of the machine's cores.
+    cpus: Number(process.env.NEXT_BUILD_CPUS) || os.cpus().length,
     // Dev escape hatch: on slow disks the Turbopack persistent FS cache does
     // multi-minute blocking writes that stall the dev server. Set NO_TP_FS_CACHE=1
     // to keep the dev cache in memory only (default behaviour is unchanged).

@@ -22,9 +22,7 @@ import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
-import { HeatStrip } from "@/components/ui/HeatStrip";
-import { Sparkline } from "@/components/ui/Sparkline";
-import { BarSeries } from "@/components/ui/BarSeries";
+import { PrecipBars, TempTrend, HourHeatStrip } from "@/components/seo/VariantCharts";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { factsMeta, provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
@@ -402,12 +400,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       const vals = hs.map((h) => h.precipitationProbability);
       if (!vals.some((v) => v > 0)) return null;
       const labels = hs.map((h) => hLabel(h.time));
-      return (
-        <div key={key} className="mt-4">
-          <div className="mb-1.5 text-xs font-medium text-ink-dim">{precipLabel}</div>
-          <BarSeries values={vals} max={100} color={(v) => `rgba(76, 201, 255, ${(0.3 + (0.55 * Math.min(v, 100)) / 100).toFixed(2)})`} times={labels} height={40} tickEvery={Math.max(4, Math.round(vals.length / 6))} tickLabel={(i) => labels[i] ?? ""} ariaLabel={precipLabel} formatValue={(v) => `${round(v)}%`} />
-        </div>
-      );
+      return <PrecipBars key={key} values={vals} labels={labels} label={precipLabel} />;
     };
 
     const dayHourlySection = (d: DayDetail) => {
@@ -537,29 +530,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             </section>
             <section className="rounded-3xl glass p-5" aria-label={tempLabel}>
               <h2 className="text-sm font-semibold text-ink">{tempLabel}</h2>
-              {/* 14-day temperature trend: daily max (hot) with the min (cold)
-                  overlaid, so the warming/cooling shape reads at a glance. */}
-              <div className="mt-3">
-                <Sparkline
-                  values={forecastDays.map((d) => d.tempMax)}
-                  overlaySeries={{ values: forecastDays.map((d) => d.tempMin), color: ACCENTS.cold }}
-                  color={ACCENTS.hot}
-                  height={90}
-                  interactive
-                  ariaLabel={tempLabel}
-                  times={forecastDays.map((d) => d.dayLabel)}
-                  tip={(i) => ({ label: forecastDays[i].dayLabel, value: `${round(forecastDays[i].tempMax)}°`, sub: forecastDays[i].condLabel, delta: `${round(forecastDays[i].tempMin)}°`, deltaColor: ACCENTS.cold, accent: ACCENTS.hot })}
-                />
-              </div>
-              <div className="mt-1.5 flex items-center gap-4 text-[10px] text-ink-dim">
-                <span className="inline-flex items-center gap-1.5"><span className="inline-block h-[3px] w-3.5 rounded-full" style={{ background: ACCENTS.hot }} aria-hidden="true" />{appStr("chart.high")}</span>
-                <span className="inline-flex items-center gap-1.5"><span className="inline-block h-[3px] w-3.5 rounded-full" style={{ background: ACCENTS.cold }} aria-hidden="true" />{appStr("chart.low")}</span>
-              </div>
+              {/* 14-day temperature trend + rain-probability outlook. */}
+              <TempTrend
+                maxVals={forecastDays.map((d) => d.tempMax)}
+                minVals={forecastDays.map((d) => d.tempMin)}
+                labels={forecastDays.map((d) => d.dayLabel)}
+                condLabels={forecastDays.map((d) => d.condLabel)}
+                tempLabel={tempLabel}
+                highLabel={appStr("chart.high")}
+                lowLabel={appStr("chart.low")}
+              />
               {forecastDays.some((d) => d.precipProb > 0) && (
-                <div className="mt-4">
-                  <div className="mb-1.5 text-xs font-medium text-ink-dim">{precipLabel}</div>
-                  <BarSeries values={forecastDays.map((d) => d.precipProb)} max={100} color={(v) => `rgba(76, 201, 255, ${(0.3 + (0.55 * Math.min(v, 100)) / 100).toFixed(2)})`} times={forecastDays.map((d) => d.dayLabel)} height={44} tickEvery={2} tickLabel={(i) => forecastDays[i]?.dayLabel ?? ""} ariaLabel={precipLabel} formatValue={(v) => `${round(v)}%`} />
-                </div>
+                <PrecipBars values={forecastDays.map((d) => d.precipProb)} labels={forecastDays.map((d) => d.dayLabel)} label={precipLabel} />
               )}
             </section>
             <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
@@ -573,17 +555,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             <h2 className="text-sm font-semibold text-ink">{vH1 ?? t.hourlyForecast}</h2>
             {/* 48-hour temperature heatmap ribbon (one colour-ramped cell per hour,
                 night cells dimmed) — the glanceable "where's the heat" strip. */}
-            <HeatStrip
-              values={hourly48.map((h) => h.temperature)}
-              colorFor={tempColor}
-              times={hourly48.map((h) => hLabel(h.time))}
+            <HourHeatStrip
+              temps={hourly48.map((h) => h.temperature)}
+              labels={hourly48.map((h) => hLabel(h.time))}
               isDay={hourly48.map((h) => h.isDay)}
-              height={34}
-              className="mt-3"
-              formatValue={(v) => `${round(v)}°`}
-              tickEvery={8}
-              tickLabel={(i) => hLabel(hourly48[i].time)}
-              ariaLabel={tempLabel}
+              tempLabel={tempLabel}
             />
             <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
               <span className="tnum whitespace-nowrap">{appStr("chart.low")} <span className="font-semibold text-ink-soft">{round(Math.min(...hourly48.map((h) => h.temperature)))}°</span></span>
