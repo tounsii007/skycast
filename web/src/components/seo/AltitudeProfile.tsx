@@ -37,7 +37,7 @@ export function AltitudeProfile({ baseM, snowLineM, baseTemp, labels = EN_ALT }:
 
   return (
     <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Conditions by altitude">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`${labels.base} – ${labels.summit}`}>
         <style>{`@keyframes apshim{0%,100%{opacity:.55}50%{opacity:1}}.apsl{animation:apshim 3.5s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.apsl{animation:none}}`}</style>
         <defs>
           <clipPath id="apMtn"><path d="M8 182 L 96 70 L 150 118 L 220 40 L 300 120 L 332 182 Z" /></clipPath>

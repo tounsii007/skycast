@@ -162,7 +162,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
         <span>{Math.round(tMin)}°–{Math.round(tMax)}°C</span>
       </div>
       <div className="relative">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label="Hourly sea temperature">
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label={labels.seaTemp}>
           <defs>
             <linearGradient id={`stcT${uid}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#56b4e9" stopOpacity="0.35" />
@@ -185,7 +185,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
             <span>{labels.range.replace("{x}", (dMax - dMin).toFixed(1))}</span>
           </div>
           <div className="relative">
-            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label="Hourly tide">
+            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label={labels.tide}>
               <defs>
                 <linearGradient id={`stcD${uid}`} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stopColor={ACCENTS.info} stopOpacity="0.4" />

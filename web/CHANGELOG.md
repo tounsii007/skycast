@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.83 — 2026-07-11
+
+- Changed: **web/seo:** Not-Found-Seitentitel der Vertical-Views lokalisiert (6469b78)
+
 ## v1.5.82 — 2026-07-11
 
 - Added: **web/best-time:** Hub client-lokalisiert + modernisiert (2a58a94)
