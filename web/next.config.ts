@@ -95,14 +95,15 @@ const nextConfig: NextConfig = {
   // near ~2 GB — just under the ~2.3 GB dataset peak — so they OOM. Setting it to 1
   // collapses page-data collection into the main process, which DOES honor the 6 GB
   // NODE_OPTIONS cap, so a 10–11 GB builder stays green (slower, single-threaded).
-    // Use as MANY cores as the machine has — but capped to what RAM can hold:
-    // each Next static-generation worker keeps its own ~2.3 GB copy of the
-    // in-memory place dataset, so an unconstrained core count OOMs a 16 GB box
-    // (documented: 7 workers OOM 16 GB, 3 fit). We therefore take min(cores, RAM
-    // budget) — e.g. 16 GB → 5, 32 GB → all cores. The OOM-sensitive PROD/Docker
-    // build sets NEXT_BUILD_CPUS explicitly (Dockerfile `ENV NEXT_BUILD_CPUS=3`)
-    // and bypasses this entirely.
-    cpus: Number(process.env.NEXT_BUILD_CPUS) || Math.max(3, Math.min(os.cpus().length, Math.floor((os.totalmem() / 1e9 - 6) / 2.3))),
+  experimental: {
+    // No artificial CPU cap: use ALL cores. `next dev` runs on Turbopack (see the
+    // dev script) and renders on-demand in the main process — it does NOT spawn the
+    // static-generation worker pool this setting gates, so a high core count does
+    // not multiply the ~2.3 GB dataset in dev. The only OOM-sensitive path is a
+    // LOCAL `next build` (webpack SSG, one dataset copy per worker); the PROD/Docker
+    // build already dials that down via `ENV NEXT_BUILD_CPUS=3`, and anyone building
+    // locally on a RAM-tight box can export NEXT_BUILD_CPUS to override.
+    cpus: Number(process.env.NEXT_BUILD_CPUS) || os.cpus().length,
     // Dev escape hatch: on slow disks the Turbopack persistent FS cache does
     // multi-minute blocking writes that stall the dev server. Set NO_TP_FS_CACHE=1
     // to keep the dev cache in memory only (default behaviour is unchanged).

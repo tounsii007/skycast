@@ -1,9 +1,9 @@
 {
   "name": "weathervio",
-  "version": "1.6.11",
+  "version": "1.6.12",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "changelog": "node scripts/generate-changelog.mjs",
