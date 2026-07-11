@@ -34,6 +34,10 @@ export const PRO_HOURLY_FIELDS = [
   "precipitation_probability",
   "wind_gusts_10m",
   "is_day",
+  // Garden / agronomy: root-zone soil moisture (m³/m³, 3–9 cm) drives the "water
+  // today?" verdict, and 6 cm soil temperature (seed depth) drives "sowing possible?".
+  "soil_moisture_3_to_9cm",
+  "soil_temperature_6cm",
 ] as const;
 
 /** Open-Meteo `daily` aggregates the Pro board needs. */

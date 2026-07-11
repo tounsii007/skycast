@@ -73,6 +73,24 @@ export interface ProInsights {
     rainNext6h: number; // mm
     rainSeries: number[]; // next-6h hourly precipitation (mm) — WHEN rain lands
   };
+  /** Consumer gardening decision-support — the same Open-Meteo fields the agri
+   *  block reads, reframed as plain "should I …?" verdicts for hobby gardeners. */
+  garden: {
+    soilMoisture: number; // root-zone volumetric water content, % (0..100)
+    soilMoistureBandKey: string; // pro.garden.soilDry / soilOptimal / soilWet
+    soilMoistureColor: string;
+    soilAvailable: boolean; // false when Open-Meteo returned no soil layer (e.g. water)
+    soilTemp: number; // °C at 6 cm (seed depth)
+    rainNext24h: number; // mm
+    humidityNow: number; // %
+    /** Water today? "no" = rain coming / soil wet, "yes" = dry + evaporative demand,
+     *  "maybe" = borderline. */
+    water: "yes" | "no" | "maybe";
+    mowOk: boolean; // dry + calm enough to mow
+    sowOk: boolean; // soil warm enough + no frost → sowing possible
+    fungusRisk: "low" | "moderate" | "high"; // leaf-wetness / low-VPD disease pressure
+    soilMoistureSeries: number[]; // next-24h root-zone moisture, %
+  };
   aviation: {
     category: FlightCategory;
     visibilityKm: number;
@@ -371,6 +389,42 @@ export async function getProfessional(
     fogBand = { key: "pro.fog.moderate", color: BAND.warn };
   }
 
+  /* ---- Garden decision-support — the agri fields reframed as plain "should I
+     …?" verdicts for hobby gardeners (soil moisture / soil temp / rain / VPD). ---- */
+  const soilMoistSeries = next24(d.hourly.soil_moisture_3_to_9cm); // m³/m³ per hour
+  const soilAvailable = soilMoistSeries.some((v) => v > 0);
+  const soilVwc = soilMoistSeries[0] ?? 0; // volumetric water content now
+  const soilMoisturePct = Math.round(clamp(soilVwc * 100, 0, 100));
+  const soilTemp = n(d.hourly.soil_temperature_6cm?.[idx]);
+  const rainNext24h = next24(d.hourly.precipitation).reduce((a, b) => a + b, 0);
+  const frostTonight = minTonight <= 2;
+
+  // Root-zone moisture band: below wilting-ish → dry, near field capacity →
+  // optimal, above → wet (waterlogged risk).
+  const soilBand: Band =
+    soilVwc < 0.15 ? { key: "pro.garden.soilDry", color: BAND.high }
+      : soilVwc <= 0.35 ? { key: "pro.garden.soilOptimal", color: BAND.good }
+        : { key: "pro.garden.soilWet", color: BAND.info };
+
+  // Water today? Rain coming or a wet root zone → no; dry (or dry-ish under high
+  // evaporative demand) → yes; otherwise borderline.
+  const gardenWater: "yes" | "no" | "maybe" =
+    rainNext24h >= 3 || soilVwc >= 0.35 ? "no"
+      : soilVwc < 0.15 || (soilVwc < 0.25 && et0Today >= 4) ? "yes"
+        : "maybe";
+
+  // Mow the lawn? A dry, calm-ish window with grass that isn't soaked.
+  const mowOk = rainNext6h < 0.2 && windNow < 20 && rhNow < 92 && soilVwc < 0.4;
+
+  // Sowing possible? Seed-depth soil at/above ~8 °C and no frost incoming.
+  const sowOk = soilAvailable && soilTemp >= 8 && !frostTonight;
+
+  // Fungal disease pressure — leaf wetness proxied by high humidity + low VPD.
+  const fungusRisk: "low" | "moderate" | "high" =
+    rhNow >= 85 && vpd < 0.4 ? "high"
+      : rhNow >= 75 && vpd < 0.8 ? "moderate"
+        : "low";
+
   return {
     times: hourTimes,
     outlook: { times: stripTimes, temp: tempStrip, pop: popStrip, isDay: isDayStrip },
@@ -384,6 +438,20 @@ export async function getProfessional(
       sprayOk: windNow < 15 && rainNext6h < 0.2,
       rainNext6h,
       rainSeries: next24(d.hourly.precipitation).slice(0, 6),
+    },
+    garden: {
+      soilMoisture: soilMoisturePct,
+      soilMoistureBandKey: soilBand.key,
+      soilMoistureColor: soilBand.color,
+      soilAvailable,
+      soilTemp,
+      rainNext24h,
+      humidityNow: rhNow,
+      water: gardenWater,
+      mowOk,
+      sowOk,
+      fungusRisk,
+      soilMoistureSeries: soilMoistSeries.map((v) => Math.round(clamp(v * 100, 0, 100))),
     },
     aviation: {
       category,

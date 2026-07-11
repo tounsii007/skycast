@@ -50,6 +50,8 @@ function raw(over: {
       shortwave_radiation: flat(0),
       visibility: flat(20000),
       is_day: flat(1),
+      soil_moisture_3_to_9cm: flat(0.25),
+      soil_temperature_6cm: flat(12),
       ...over.hourly,
     },
     daily: {
@@ -226,6 +228,46 @@ describe("getProfessional — agriculture frost & spray windows", () => {
     stubFetch(raw({ current: { wind_speed_10m: 25 } })); // too windy
     const windy = await getProfessional(0, 0);
     expect(windy.agri.sprayOk).toBe(false);
+  });
+});
+
+describe("getProfessional — garden decision-support", () => {
+  it("says water today when the root zone is dry and no rain is coming", async () => {
+    stubFetch(
+      raw({
+        hourly: { soil_moisture_3_to_9cm: Array.from({ length: 24 }, () => 0.1), precipitation: Array.from({ length: 24 }, () => 0) },
+      }),
+    );
+    const out = await getProfessional(0, 0);
+    expect(out.garden.water).toBe("yes");
+    expect(out.garden.soilMoistureBandKey).toBe("pro.garden.soilDry");
+  });
+
+  it("says no watering needed when meaningful rain is on the way", async () => {
+    stubFetch(raw({ hourly: { precipitation: Array.from({ length: 24 }, () => 1 ) } })); // 24 mm total
+    const out = await getProfessional(0, 0);
+    expect(out.garden.water).toBe("no");
+    expect(out.garden.rainNext24h).toBeGreaterThanOrEqual(3);
+  });
+
+  it("permits sowing when 6 cm soil is warm enough and there is no frost", async () => {
+    stubFetch(raw({ hourly: { soil_temperature_6cm: Array.from({ length: 24 }, () => 12) }, daily: { temperature_2m_min: [8, 8, 8] } }));
+    const out = await getProfessional(0, 0);
+    expect(out.garden.sowOk).toBe(true);
+
+    stubFetch(raw({ hourly: { soil_temperature_6cm: Array.from({ length: 24 }, () => 4) } })); // too cold
+    const cold = await getProfessional(0, 0);
+    expect(cold.garden.sowOk).toBe(false);
+  });
+
+  it("raises fungal pressure in humid, low-VPD air", async () => {
+    stubFetch(
+      raw({
+        hourly: { relative_humidity_2m: Array.from({ length: 24 }, () => 90), vapour_pressure_deficit: Array.from({ length: 24 }, () => 0.2) },
+      }),
+    );
+    const out = await getProfessional(0, 0);
+    expect(out.garden.fungusRisk).toBe("high");
   });
 });
 
