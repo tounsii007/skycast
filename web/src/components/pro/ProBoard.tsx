@@ -37,6 +37,7 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { StaleBadge } from "@/components/ui/StaleBadge";
 import { fetchWithLkg } from "@/lib/lkg";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { AdRectangle } from "@/components/ads";
 import { BRAND, ACCENTS } from "@/lib/colors";
 
 // Aviation flight categories are international ICAO/FAA abbreviations (VFR,
@@ -349,6 +350,11 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
 
+      {/* Rechteck-Anzeige #1 — füllt die freie Grid-Zelle am Ende der Energie-Sektion
+          (Energie hat 5 Karten → auf 2/3 Spalten bleibt eine Zelle frei). Rendert
+          nichts, wenn Ads aus sind → nie eine leere Kachel. */}
+      <AdRectangle visibilityClassName="block" className="!my-0 h-full w-full max-w-none" />
+
       <SectionHeader label={t("pro.grp.hazards")} />
 
       {/* Aviation */}
@@ -617,6 +623,10 @@ export function ProBoard() {
           />
         </GlassCard>
       </motion.div>
+
+      {/* Rechteck-Anzeige #2 — füllt die freie Grid-Zelle am Ende der Sonne-&-
+          Niederschlag-Sektion (2 Karten → auf 3 Spalten bleibt eine Zelle frei). */}
+      <AdRectangle visibilityClassName="block" className="!my-0 h-full w-full max-w-none" />
 
       {marine.available && <SectionHeader label={t("pro.sec.marine")} />}
 
