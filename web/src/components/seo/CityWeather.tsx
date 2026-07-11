@@ -370,6 +370,167 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const worldHeading = appStr("travel.worldwide");
   const worldTipTemplate = appStr("tip.currentTemp");
 
+  // ── Time-variant pages: a DEDICATED, non-duplicated body ────────────────────
+  // Each variant renders ONLY the data for its window (not the full overview
+  // page), so /tomorrow, /weekend, /14-days and /hourly stop repeating the base
+  // city page. Shared chrome: breadcrumb + variant tabs + a slim SEO footer
+  // (internal links + FAQ only — no repeated live-weather blocks). The bespoke,
+  // per-variant visualisations are built up across later iterations.
+  if (variant) {
+    const vProvenance = provenanceText(lang, cityLoc);
+    const tomorrow = forecastDays[1];
+    const weekendV = forecastDays.filter((d) => { const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay(); return wd === 6 || wd === 0; }).slice(0, 2);
+    const hoursForDate = (date: string) => {
+      const hs = fc.hourly.filter((h) => h.time.slice(0, 10) === date);
+      return { times: hs.map((h) => h.time), temps: hs.map((h) => h.temperature), peak: hs.length ? Math.max(...hs.map((h) => h.precipitationProbability), 0) : 0 };
+    };
+    const hourly48 = fc.hourly.slice(startIdx, startIdx + 48);
+    const pick = (better: (a: DayDetail, b: DayDetail) => DayDetail) => forecastDays.reduce(better);
+    const dHi = pick((a, b) => (b.tempMax > a.tempMax ? b : a));
+    const dLo = pick((a, b) => (b.tempMin < a.tempMin ? b : a));
+    const dWet = pick((a, b) => ((b.precipSum ?? 0) > (a.precipSum ?? 0) ? b : a));
+    const dWind = pick((a, b) => (b.windMax > a.windMax ? b : a));
+    const dUv = pick((a, b) => (b.uvMax > a.uvMax ? b : a));
+
+    const dayHourlySection = (d: DayDetail) => {
+      const dh = hoursForDate(d.date);
+      if (dh.times.length < 4) return null;
+      return (
+        <section key={`h-${d.date}`} className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>
+          <h2 className="text-sm font-semibold text-ink">{d.dayLabel} · {t.hourlyForecast}</h2>
+          <div className="mt-3">
+            <CityHourly times={dh.times} temps={dh.temps} timezone={fc.timezone} ariaLabel={t.hourlyAria(cityLoc)} peakRain={dh.peak > 0 ? localizeDigits(t.peakRain(round(dh.peak)), lang) : null} />
+          </div>
+        </section>
+      );
+    };
+
+    const statTile = (Icon: typeof Wind | null, label: string | null, value: string, key: string) => (
+      <div key={key} className="metric-tile px-3.5 py-3">
+        <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label ?? " "}</dt>
+        <dd className="mt-2 flex items-center gap-2 text-sm font-semibold text-ink">
+          {Icon && <Icon className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />}
+          <span className="tnum truncate">{value}</span>
+        </dd>
+      </div>
+    );
+
+    return (
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+        <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+        <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
+          <Link href="/" className="transition hover:text-ink">{t.home}</Link>
+          <span className="mx-1.5 opacity-40">/</span>
+          <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{countryLoc}</Link>
+          <span className="mx-1.5 opacity-40">/</span>
+          <Link href={`${weatherPrefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+        </nav>
+
+        <header>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLoc, countryLoc)}</h1>
+          <p data-speakable className="mt-2 max-w-3xl text-sm text-ink-soft">{vLead ?? summary}</p>
+        </header>
+
+        {/* Variant tabs — active state + a back-link to the overview. */}
+        <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
+          <Link href={`${weatherPrefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{appS["nav.overview"] ?? "Overview"}</Link>
+          {(["tomorrow", "weekend", "14-days", "hourly"] as const).map((v) => (
+            <Link key={v} href={`${weatherPrefix}${cityPath(city)}/${v}`} aria-current={v === variant ? "page" : undefined}
+              className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${v === variant ? "glass-strong text-ink" : "inset-surface text-ink-soft hover:text-ink"}`}>
+              {variantNavLabels(lang)[v]}
+            </Link>
+          ))}
+        </nav>
+
+        {variant === "tomorrow" && tomorrow && (
+          <>
+            <section className="rounded-3xl glass p-5">
+              <div className="flex items-end gap-4">
+                <AnimatedWeatherIcon code={tomorrow.weatherCode} isDay temp={tomorrow.tempMax} glow label={tomorrow.condLabel} className="size-16 shrink-0 self-center text-ink sm:size-20" />
+                <span className="tnum text-6xl font-light leading-none text-ink">{round(tomorrow.tempMax)}°</span>
+                <div className="pb-1">
+                  <div className="text-lg font-medium text-ink">{tomorrow.condLabel}</div>
+                  <div className="text-sm text-ink-soft tnum">{round(tomorrow.tempMin)}° / {round(tomorrow.tempMax)}° · {tomorrow.dayLabel}</div>
+                </div>
+              </div>
+              <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {statTile(Droplets, null, `${round(tomorrow.precipProb)}% · ${round(tomorrow.precipSum ?? 0)} mm`, "p")}
+                {statTile(Wind, null, `${round(tomorrow.windMin)}–${round(tomorrow.windMax)} ${kmh}`, "w")}
+                {statTile(SunMedium, null, `UV ${round(tomorrow.uvMax)}`, "u")}
+                {statTile(null, appS["m.sunrise"], tomorrow.sunrise, "sr")}
+                {statTile(null, appS["m.sunset"], tomorrow.sunset, "ss")}
+                {statTile(null, appS["m.daylight"], tomorrow.daylight, "dl")}
+              </dl>
+            </section>
+            {dayHourlySection(tomorrow)}
+          </>
+        )}
+
+        {variant === "weekend" && weekendV.length > 0 && (
+          <>
+            <CityForecastDays days={weekendV} labels={dayLabels} kmh={kmh} tag={bcp} />
+            {weekendV.map((d) => dayHourlySection(d))}
+          </>
+        )}
+
+        {variant === "14-days" && (
+          <>
+            <section className="rounded-3xl glass p-5">
+              <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
+              <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+                {statTile(Thermometer, t.facts.temperature, `${round(dHi.tempMax)}° · ${dHi.dayLabel}`, "hi")}
+                {statTile(Thermometer, t.facts.feelsLike, `${round(dLo.tempMin)}° · ${dLo.dayLabel}`, "lo")}
+                {statTile(Droplets, null, `${round(dWet.precipSum ?? 0)} mm · ${dWet.dayLabel}`, "wet")}
+                {statTile(Wind, t.facts.wind, `${round(dWind.windMax)} ${kmh} · ${dWind.dayLabel}`, "wind")}
+                {statTile(SunMedium, t.facts.uv, `${round(dUv.uvMax)} · ${dUv.dayLabel}`, "uv")}
+              </dl>
+            </section>
+            <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
+              <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} tag={bcp} />
+            </section>
+          </>
+        )}
+
+        {variant === "hourly" && hourly48.length >= 6 && (
+          <section className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>
+            <h2 className="text-sm font-semibold text-ink">{t.next24h(cityLoc)}</h2>
+            <div className="mt-3">
+              <CityHourly times={hourly48.map((h) => h.time)} temps={hourly48.map((h) => h.temperature)} timezone={fc.timezone} ariaLabel={t.hourlyAria(cityLoc)} peakRain={(() => { const mp = Math.max(...hourly48.map((h) => h.precipitationProbability), 0); return mp > 0 ? localizeDigits(t.peakRain(round(mp)), lang) : null; })()} />
+            </div>
+          </section>
+        )}
+
+        {vProvenance && <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">{vProvenance}</p>}
+
+        <AdBanner />
+
+        <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
+          <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {near.map((n, i) => {
+              const b = bwNearBriefs[i];
+              return (
+                <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink">
+                  <MapPin className="size-3 shrink-0 text-ink-dim" aria-hidden="true" />
+                  {localizedCity(n.name, lang)}
+                  {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <SeoWorldStrip lang={lang} heading={worldHeading} tipTemplate={worldTipTemplate} weatherPrefix={weatherPrefix} />
+        <AdInArticle />
+        <FaqList faqs={faqs} lang={lang} />
+        <AdBanner />
+        <AdMobileBanner />
+        <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
+      </div>
+    );
+  }
+
   return (
     // Content direction follows the CONTENT language (not the app shell) so an EN city
     // page renders LTR even under an ar/fa app UI, and the /<lang>/ page renders RTL.
