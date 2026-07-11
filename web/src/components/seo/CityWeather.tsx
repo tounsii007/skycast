@@ -385,6 +385,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const hLabel = (iso: string) => fmtZoned(iso, bcp, { hour: "2-digit" }, fc.timezone) || iso.slice(11, 16);
     const hoursForDate = (date: string) => fc.hourly.filter((h) => h.time.slice(0, 10) === date);
     const hourly48 = fc.hourly.slice(startIdx, startIdx + 48);
+    // "Next rain pause" (or next rain / dry outlook) for the hourly view — the most
+    // actionable takeaway: when does the rain stop, or when does it start.
+    const isRainy = (h: (typeof fc.hourly)[number]) => h.precipitationProbability >= 40;
+    const rainChip = (() => {
+      if (!hourly48.length) return null;
+      const fill = (s: string, time: string) => s.replace("{time}", time);
+      if (isRainy(hourly48[0])) {
+        const dry = hourly48.findIndex((h) => !isRainy(h));
+        return dry > 0 ? fill(appStr("hourly.rainPauseFrom"), hLabel(hourly48[dry].time)) : appStr("hourly.rainAllDay");
+      }
+      const rain = hourly48.findIndex((h) => isRainy(h));
+      return rain > 0 ? fill(appStr("hourly.rainFrom"), hLabel(hourly48[rain].time)) : appStr("hourly.noRain");
+    })();
     const tempLabel = appStr("chart.temp");
     const precipLabel = appStr("chart.precip");
     const pick = (better: (a: DayDetail, b: DayDetail) => DayDetail) => forecastDays.reduce(better);
@@ -588,6 +601,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         {variant === "hourly" && hourly48.length >= 6 && (
           <section className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>
             <h2 className="text-sm font-semibold text-ink">{vH1 ?? t.hourlyForecast}</h2>
+            {rainChip && (
+              <div className="mt-2 inline-flex items-center gap-2 rounded-full inset-surface px-3 py-1.5 text-xs font-medium text-ink-soft">
+                <Droplets className="size-3.5 text-brand" aria-hidden="true" />
+                {rainChip}
+              </div>
+            )}
             {/* 48-hour temperature heatmap ribbon (one colour-ramped cell per hour,
                 night cells dimmed) — the glanceable "where's the heat" strip. */}
             <HourHeatStrip
