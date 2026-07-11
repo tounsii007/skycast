@@ -120,6 +120,23 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
       accent: scoreHue(h.score),
     };
   };
+  // Localized hour labels for the overlaid temperature curve's scrub tooltip.
+  const hourLabels = hours.map((h) => fmtH(h.time));
+  // Tooltip for the orange TEMPERATURE curve — headlined by the temperature (the
+  // curve's own value, in the hot accent), with the outdoor score kept as a delta
+  // so the unified tooltip loses nothing. All data-only → no new i18n.
+  const tempTip = (i: number) => {
+    const h = hours[i];
+    const cat = h.score >= 75 ? t("cop.scoreGreat") : h.score >= 50 ? t("cop.scoreOkay") : t("cop.scorePoor");
+    return {
+      label: fmtH(h.time),
+      value: h.pop > 0 ? `${fmtTemp(h.temp, units, true, tag)} · ${Math.round(h.pop)}%` : fmtTemp(h.temp, units, true, tag),
+      sub: cat,
+      delta: `${h.score}/100`,
+      deltaColor: scoreHue(h.score),
+      accent: ACCENTS.hot,
+    };
+  };
 
   return (
     <div className="grid content-start gap-4">
@@ -190,9 +207,11 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
                 tickLabel={(i) => fmtH(hours[i].time)}
                 tip={barTip}
               />
-              {/* Temperature shape overlaid on the bar area (decorative, no scrub). */}
+              {/* Temperature curve overlaid on the bar area — now the top INTERACTIVE
+                  layer: hovering anywhere rides a crosshair dot along the orange line
+                  and shows the hour's temperature (+ score) tooltip. */}
               <Sparkline
-                className="pointer-events-none absolute inset-x-0 top-0 z-[6]"
+                className="absolute inset-x-0 top-0 z-[6]"
                 values={tempVals}
                 height={72}
                 color={ACCENTS.hot}
@@ -201,7 +220,17 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
                 live={false}
                 animate={false}
                 strokeWidth={1.5}
+                interactive
+                ariaLabel={t("chart.temp")}
+                times={hourLabels}
+                tip={tempTip}
               />
+            </div>
+            {/* Legend — titles the two series so the orange curve reads as the
+                temperature, not an unlabelled overlay. */}
+            <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] text-ink-dim">
+              <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2 w-2.5 rounded-sm" style={{ background: ACCENTS.good }} aria-hidden="true" />{t("cop.outdoor")}</span>
+              <span className="inline-flex items-center gap-1.5"><span className="inline-block h-[3px] w-3.5 rounded-full" style={{ background: ACCENTS.hot }} aria-hidden="true" />{t("chart.temp")}</span>
             </div>
             {best && (
               <div className="mt-1.5 text-center text-[11px] text-ink-dim">
