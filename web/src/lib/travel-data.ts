@@ -488,7 +488,6 @@ export const BEACHES: Destination[] = [
   { name: "Belek", country: "Türkiye", countryCode: "TR", lat: 36.8630, lon: 31.0560, blurb: "Golf-resort sands" },
   // United Kingdom
   { name: "St Ives", country: "United Kingdom", countryCode: "GB", lat: 50.2110, lon: -5.4800, blurb: "Cornish harbour sands" },
-  { name: "Bournemouth", country: "United Kingdom", countryCode: "GB", lat: 50.7192, lon: -1.8808, blurb: "Seven-mile sands" },
   { name: "Blackpool", country: "United Kingdom", countryCode: "GB", lat: 53.8175, lon: -3.0357, blurb: "Golden-Mile promenade" },
   // Germany
   { name: "Warnemünde", country: "Germany", countryCode: "DE", lat: 54.1780, lon: 12.0810, blurb: "Baltic wide beach" },
@@ -585,7 +584,6 @@ export const BEACHES: Destination[] = [
   { name: "Puri", country: "India", countryCode: "IN", lat: 19.8130, lon: 85.8310, blurb: "Bay-of-Bengal pilgrim coast" },
   { name: "Diu", country: "India", countryCode: "IN", lat: 20.7140, lon: 70.9870, blurb: "Portuguese-fort beaches" },
   // Sri Lanka
-  { name: "Mirissa", country: "Sri Lanka", countryCode: "LK", lat: 5.9483, lon: 80.4589, blurb: "Whale-watch bay" },
   { name: "Trincomalee", country: "Sri Lanka", countryCode: "LK", lat: 8.5870, lon: 81.2150, blurb: "Nilaveli east coast" },
   { name: "Negombo", country: "Sri Lanka", countryCode: "LK", lat: 7.2080, lon: 79.8380, blurb: "Airport-side lagoon" },
   // Maldives
@@ -679,7 +677,6 @@ export const BEACHES: Destination[] = [
   // Trinidad & Tobago
   { name: "Tobago (Pigeon Point)", country: "Trinidad & Tobago", countryCode: "TT", lat: 11.1670, lon: -60.8400, blurb: "Reef-lagoon jetty" },
   // Brazil
-  { name: "Ipanema (Rio)", country: "Brazil", countryCode: "BR", lat: -22.9868, lon: -43.2065, blurb: "Girl-from-Ipanema sand" },
   { name: "Morro de São Paulo", country: "Brazil", countryCode: "BR", lat: -13.3830, lon: -38.9130, blurb: "Bahia car-free isle" },
   { name: "Arraial do Cabo", country: "Brazil", countryCode: "BR", lat: -22.9660, lon: -42.0270, blurb: "Brazilian-Caribbean water" },
   { name: "Ilha Grande", country: "Brazil", countryCode: "BR", lat: -23.1430, lon: -44.1730, blurb: "Lopes Mendes jungle sand" },
