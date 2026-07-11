@@ -11,11 +11,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { useLocale } from "@/lib/i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
-// Prefixes match the leaf pages (/beach/<slug>); EXACT matches the bare index hubs.
-// NOTE: /ski is intentionally NOT here — the ski hub client-localizes to the app language
-// in place (like /cities), so it must stay on its own URL rather than redirect to /<lang>/ski.
+// Prefixes match the leaf pages (/beach/<slug>). The bare index hubs /beach and /ski are
+// intentionally NOT redirected — they client-localize to the app language in place (like
+// /cities), so they must stay on their own URL rather than bounce to /<lang>/…. Leaf pages
+// (/beach/<slug>, /ski/<slug>) are still server-rendered per language, so they redirect.
 const LOCALIZABLE = ["/weather/", "/country/", "/best-weather/", "/air-quality/", "/pollen/", "/beach/", "/ski/"];
-const LOCALIZABLE_EXACT = ["/beach"];
+const LOCALIZABLE_EXACT: string[] = [];
 
 export function LocaleRedirect() {
   const { code, setCode } = useLocale();

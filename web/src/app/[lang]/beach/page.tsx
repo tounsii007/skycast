@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
-import { BeachHubView, beachHubMetadata } from "@/components/seo/BeachHubView";
+import { BeachHubView } from "@/components/seo/BeachHubView";
+import { beachHubMetadata, beachHubLd, beachSeeds } from "@/lib/seo/beach-hub";
 
 export const revalidate = 86400;
 
@@ -21,6 +22,11 @@ export default async function LocalizedBeachHubPage({ params }: Props) {
   if (!isSeoLang(lang)) notFound();
   // Untranslated hub chrome → EN copy (canonical already points to EN); the beach
   // NAMES stay localized via localizedCity regardless.
-  const l = hasHubLocale(lang) ? lang : "en";
-  return <BeachHubView lang={l} />;
+  const seed = hasHubLocale(lang) ? lang : "en";
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: beachHubLd(seed) }} />
+      <BeachHubView lang={seed} places={beachSeeds()} />
+    </>
+  );
 }

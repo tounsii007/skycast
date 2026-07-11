@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BeachHubView, beachHubMetadata } from "@/components/seo/BeachHubView";
+import { BeachHubView } from "@/components/seo/BeachHubView";
+import { beachHubMetadata, beachHubLd, beachSeeds } from "@/lib/seo/beach-hub";
 
 export const revalidate = 86400;
 
@@ -8,5 +9,10 @@ export function generateMetadata(): Metadata {
 }
 
 export default function BeachHubPage() {
-  return <BeachHubView lang="en" />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: beachHubLd("en") }} />
+      <BeachHubView lang="en" places={beachSeeds()} />
+    </>
+  );
 }

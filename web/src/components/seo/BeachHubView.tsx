@@ -1,98 +1,119 @@
-import type { Metadata } from "next";
+"use client";
+
+// Client-localized directory of every curated beach/island, grouped by country. SSR renders the
+// route language (bare /beach = English x-default for crawlers, /<lang>/beach = that language),
+// so the crawlable HTML stays correct; after mount the view re-localizes headings, COUNTRY names
+// and BEACH names to the visitor's APP language — so a German user on /beach sees German without
+// a redirect. The server page passes lightweight English-name seeds + emits the JSON-LD, so the
+// 187 KB travel-data + the locations dataset never reach the client bundle. Mirrors SkiHubView.
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Waves } from "lucide-react";
-import { SITE_URL } from "@/lib/site";
-import { beachSlugs, resolveBeach, curatedSlug, type Destination } from "@/lib/seo/curated";
+import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
-import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
-import { localizedHreflang, OG_LOCALE, seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
-import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { ogCityImage } from "@/lib/seo/og-url";
+import { hubStrings } from "@/lib/seo/hub-i18n";
+import { seoDict, isRtlLang, SEO_LANGS } from "@/lib/seo/i18n-seo";
+import { continentAccent } from "@/lib/seo/continent-accent";
+import { BeachScene } from "@/components/seo/BeachScene";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
-/** Localized <head> for the /beach index hub (shared by the bare + /<lang>/ routes). */
-export function beachHubMetadata(lang: string): Metadata {
-  const t = hubStrings(lang);
-  const translated = lang !== "en" && hasHubLocale(lang);
-  const enPath = "/beach";
-  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const title = t("beach.metaTitle");
-  const description = t("beach.metaDesc");
-  const images = ogCityImage(t("beach.crumb"), "", translated ? lang : "en", title);
-  return {
-    title,
-    description,
-    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasHubLocale) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
-    twitter: { card: "summary_large_image", title, description, images },
-  };
+/** English-name seed for one curated beach/island — the server resolves these; client localizes. */
+export interface PlaceSeed {
+  cc: string;
+  name: string;
+  country: string;
+  slug: string;
 }
 
-/** Crawlable directory of every curated beach/island, grouped by country — gives the
- *  /beach vertical a real hub so its leaf pages aren't reachable only via the sitemap. */
-export function BeachHubView({ lang }: { lang: string }) {
-  const t = hubStrings(lang);
-  const translated = lang !== "en" && hasHubLocale(lang);
-  const prefix = translated ? `/${lang}` : "";
-  const dir = isRtlLang(lang) ? "rtl" : "ltr";
+export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed[] }) {
+  const { code, tag } = useLocale();
+  // SSR + first paint use the route language (deterministic, crawlable); after mount reflect
+  // the app locale — gated on `mounted` so there is no hydration mismatch.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const loc = mounted ? code : lang;
+  const localeTag = mounted ? tag : "en";
 
-  const beaches = beachSlugs().map((s) => resolveBeach(s)).filter((b): b is Destination => b != null);
-  const byCountry = new Map<string, { country: string; items: Array<{ name: string; slug: string }> }>();
-  for (const b of beaches) {
-    const g = byCountry.get(b.countryCode) ?? { country: localizedCountry(b.countryCode, lang, b.country), items: [] };
-    g.items.push({ name: localizedCity(b.name, lang), slug: curatedSlug(b.name) });
-    byCountry.set(b.countryCode, g);
+  const t = hubStrings(loc);
+  const prefix = (SEO_LANGS as readonly string[]).includes(loc) && loc !== "en" ? `/${loc}` : "";
+  const dir = isRtlLang(loc) ? "rtl" : "ltr";
+
+  // Group beaches by country, localizing country + beach names. Items keep curated order
+  // (most-popular-first per country); countries are sorted by their localized name.
+  const byCountry = new Map<string, { cc: string; country: string; items: Array<{ name: string; slug: string }> }>();
+  for (const p of places) {
+    const g = byCountry.get(p.cc) ?? { cc: p.cc, country: localizedCountry(p.cc, loc, p.country), items: [] };
+    g.items.push({ name: localizedCity(p.name, loc), slug: p.slug });
+    byCountry.set(p.cc, g);
   }
-  // Items keep BEACHES array order (curated most-popular-first per country); countries
-  // are listed alphabetically by their localized name.
-  const groups = [...byCountry.entries()]
-    .map(([cc, g]) => ({ cc, country: g.country, items: g.items }))
-    .sort((a, b) => a.country.localeCompare(b.country, lang));
-
-  const allItems = beaches.map((b) => ({ name: localizedCity(b.name, lang), url: `${prefix}/beach/${curatedSlug(b.name)}` }));
-  const ld = jsonLdScript([
-    trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("beach.crumb"), url: `${prefix}/beach` }]),
-    itemListLd(t("beach.h1"), allItems),
-    webPageLd({ path: `${prefix}/beach`, name: t("beach.h1"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
-  ]);
+  const groups = [...byCountry.values()].sort((a, b) => a.country.localeCompare(b.country, localeTag));
 
   return (
     <div dir={dir} className="space-y-5 pb-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
+      <nav className="text-xs text-ink-dim" aria-label={seoDict(loc).breadcrumb}>
         <Link href={prefix ? `${prefix}/` : "/"} className="transition hover:text-ink">{t("home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="capitalize text-ink-soft">{t("beach.crumb")}</span>
       </nav>
 
-      <header>
-        <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: "#4aa3ff1f", color: "#4aa3ff" }}>
-            <Waves className="size-6" aria-hidden="true" />
-          </span>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("beach.h1")}</h1>
+      {/* Hero: animierte Strand-Szene mit H1 + Intro darüber — wie auf den Strand-Detailseiten */}
+      <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10">
+        <div className="relative h-44 sm:h-52">
+          <BeachScene />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+          <div className="absolute inset-0 flex flex-col justify-end gap-2 p-5 sm:p-6">
+            <div className="flex items-center gap-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm">
+                <Waves className="size-6 text-white" aria-hidden="true" />
+              </span>
+              <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("beach.h1")}</h1>
+            </div>
+            <p className="max-w-3xl text-sm text-white/85 drop-shadow">{t("beach.intro")}</p>
+          </div>
         </div>
-        <p className="mt-3 max-w-3xl text-sm text-ink-soft">{t("beach.intro")}</p>
       </header>
 
       <AdBanner />
       <AdMobileBanner />
 
-      <div className="space-y-5">
-        {groups.map((g) => (
-          <section key={g.cc} className="rounded-3xl glass p-5">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Flag code={g.cc} />{g.country}</h2>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {g.items.map((it) => (
-                <Link key={it.slug} href={`${prefix}/beach/${it.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
-                  {it.name}
-                  <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
+      <div className="grid gap-3 lg:grid-cols-2">
+        {groups.map((g) => {
+          const accent = continentAccent(g.cc);
+          return (
+            <section key={g.cc} className="relative overflow-hidden rounded-3xl glass p-5">
+              {/* Dezenter Kontinent-Farbverlauf am oberen Kartenrand */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-3xl" style={{ background: `linear-gradient(to bottom, ${accent}1f, transparent)` }} aria-hidden="true" />
+
+              {/* Kopf: große Flagge + fetter Ländername + Anzahl Strände */}
+              <div className="relative flex items-center justify-between gap-3">
+                <h2 className="flex min-w-0 items-center gap-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/[0.05] text-lg ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${accent}33` }}>
+                    <Flag code={g.cc} />
+                  </span>
+                  <span className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.country}</span>
+                </h2>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums" style={{ background: `${accent}1a`, color: accent }}>
+                  <Waves className="size-3" aria-hidden="true" />
+                  {g.items.length}
+                </span>
+              </div>
+
+              {/* Trennlinie */}
+              <div className="relative my-4 h-px w-full" style={{ background: `linear-gradient(to right, ${accent}55, transparent)` }} />
+
+              {/* Strand-Chips */}
+              <div className="relative flex flex-wrap gap-2">
+                {g.items.map((it) => (
+                  <Link key={it.slug} href={`${prefix}/beach/${it.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">
+                    {it.name}
+                    <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,0 +1,53 @@
+// Server-side data + <head> + JSON-LD for the /beach index hub. Kept OUT of the client
+// bundle: resolves the curated beach list (via travel-data) and the JSON-LD (via jsonld.ts,
+// which pulls the big locations dataset) here on the server, then hands the client view only a
+// lightweight PlaceSeed[] to localize. Mirrors ski-hub.ts. Shared by the bare + /<lang>/ routes.
+import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
+import { beachSlugs, resolveBeach, curatedSlug, type Destination } from "@/lib/seo/curated";
+import { localizedCity } from "@/lib/place-i18n";
+import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
+import { localizedHreflang, OG_LOCALE, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { ogCityImage } from "@/lib/seo/og-url";
+import type { PlaceSeed } from "@/components/seo/BeachHubView";
+
+/** The curated beaches/islands as English-name seeds — the client view localizes name+country.
+ *  Order is preserved (curated most-popular-first per country) so the client keeps it. */
+export function beachSeeds(): PlaceSeed[] {
+  return beachSlugs()
+    .map((s) => resolveBeach(s))
+    .filter((b): b is Destination => b != null)
+    .map((b) => ({ cc: b.countryCode, name: b.name, country: b.country, slug: curatedSlug(b.name) }));
+}
+
+/** Localized <head> for the /beach index hub (shared by the bare + /<lang>/ routes). */
+export function beachHubMetadata(lang: string): Metadata {
+  const t = hubStrings(lang);
+  const translated = lang !== "en" && hasHubLocale(lang);
+  const enPath = "/beach";
+  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
+  const title = t("beach.metaTitle");
+  const description = t("beach.metaDesc");
+  const images = ogCityImage(t("beach.crumb"), "", translated ? lang : "en", title);
+  return {
+    title,
+    description,
+    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasHubLocale) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
+/** Server-rendered JSON-LD (Breadcrumb + ItemList + WebPage) in the route language. */
+export function beachHubLd(lang: string): string {
+  const t = hubStrings(lang);
+  const translated = lang !== "en" && hasHubLocale(lang);
+  const prefix = translated ? `/${lang}` : "";
+  const allItems = beachSeeds().map((b) => ({ name: localizedCity(b.name, lang), url: `${prefix}/beach/${b.slug}` }));
+  return jsonLdScript([
+    trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("beach.crumb"), url: `${prefix}/beach` }]),
+    itemListLd(t("beach.h1"), allItems),
+    webPageLd({ path: `${prefix}/beach`, name: t("beach.h1"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
+  ]);
+}
