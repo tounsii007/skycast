@@ -921,6 +921,109 @@ export const BEACHES: Destination[] = [
   { name: "Maho Beach", country: "Sint Maarten", countryCode: "SX", lat: 18.0400, lon: -63.1200, blurb: "Plane-spotting sand" },
   // Bonaire
   { name: "Bonaire", country: "Bonaire", countryCode: "BQ", lat: 12.1500, lon: -68.2800, blurb: "Shore-dive reefs" },
+
+  // ——— Iteration 4: further depth (esp. USA/Mexico/Brazil/Med) + remaining islands ———
+  // United States
+  { name: "Fort Lauderdale", country: "USA", countryCode: "US", lat: 26.1224, lon: -80.1037, blurb: "Yachting beach city" },
+  { name: "Siesta Key", country: "USA", countryCode: "US", lat: 27.2660, lon: -82.5490, blurb: "Quartz-white sand" },
+  { name: "Destin", country: "USA", countryCode: "US", lat: 30.3935, lon: -86.4958, blurb: "Emerald-coast Gulf" },
+  { name: "Pensacola Beach", country: "USA", countryCode: "US", lat: 30.3269, lon: -87.1384, blurb: "Sugar-white barrier isle" },
+  { name: "Galveston", country: "USA", countryCode: "US", lat: 29.3013, lon: -94.7977, blurb: "Texas Gulf island" },
+  { name: "Kaanapali (Maui)", country: "USA", countryCode: "US", lat: 20.9250, lon: -156.6940, blurb: "West-Maui resort strand" },
+  { name: "Poipu (Kauai)", country: "USA", countryCode: "US", lat: 21.8740, lon: -159.4540, blurb: "South-shore sun coast" },
+  { name: "Lanikai (Oahu)", country: "USA", countryCode: "US", lat: 21.3930, lon: -157.7150, blurb: "Turquoise windward bay" },
+  { name: "Cape May", country: "USA", countryCode: "US", lat: 38.9351, lon: -74.9060, blurb: "Victorian Jersey shore" },
+  { name: "Carmel-by-the-Sea", country: "USA", countryCode: "US", lat: 36.5550, lon: -121.9230, blurb: "Big Sur gateway" },
+  { name: "Huntington Beach", country: "USA", countryCode: "US", lat: 33.6600, lon: -117.9990, blurb: "Surf City USA" },
+  { name: "Tybee Island", country: "USA", countryCode: "US", lat: 32.0010, lon: -80.8450, blurb: "Savannah's beach" },
+  // Mexico
+  { name: "Puerto Escondido", country: "Mexico", countryCode: "MX", lat: 15.8600, lon: -97.0700, blurb: "Oaxaca surf mecca" },
+  { name: "Punta Mita", country: "Mexico", countryCode: "MX", lat: 20.7740, lon: -105.5200, blurb: "Riviera Nayarit point" },
+  { name: "Zipolite", country: "Mexico", countryCode: "MX", lat: 15.6650, lon: -96.5180, blurb: "Free-spirit Pacific bay" },
+  // Brazil
+  { name: "Itacaré", country: "Brazil", countryCode: "BR", lat: -14.2800, lon: -38.9900, blurb: "Bahia surf & jungle" },
+  { name: "Canoa Quebrada", country: "Brazil", countryCode: "BR", lat: -4.5300, lon: -37.7100, blurb: "Red-cliff Ceará dunes" },
+  { name: "Praia dos Carneiros", country: "Brazil", countryCode: "BR", lat: -8.7200, lon: -35.0900, blurb: "Chapel-on-the-sand reef" },
+  { name: "Ilha do Mel", country: "Brazil", countryCode: "BR", lat: -25.5100, lon: -48.3200, blurb: "Paraná car-free isle" },
+  // Greece
+  { name: "Folegandros", country: "Greece", countryCode: "GR", lat: 36.6270, lon: 24.9130, blurb: "Cliff-top Cycladic calm" },
+  { name: "Amorgos", country: "Greece", countryCode: "GR", lat: 36.8300, lon: 25.9000, blurb: "Big-Blue diving isle" },
+  { name: "Nafplio (Tolo)", country: "Greece", countryCode: "GR", lat: 37.5200, lon: 22.8500, blurb: "Peloponnese bay" },
+  // Italy
+  { name: "Sperlonga", country: "Italy", countryCode: "IT", lat: 41.2600, lon: 13.4300, blurb: "Whitewashed Lazio coast" },
+  { name: "San Teodoro", country: "Italy", countryCode: "IT", lat: 40.7500, lon: 9.6700, blurb: "Sardinia's La Cinta" },
+  { name: "Gaeta", country: "Italy", countryCode: "IT", lat: 41.2130, lon: 13.5710, blurb: "Serapo golden bay" },
+  // Spain
+  { name: "Tossa de Mar", country: "Spain", countryCode: "ES", lat: 41.7200, lon: 2.9300, blurb: "Costa Brava walled cove" },
+  { name: "Peñíscola", country: "Spain", countryCode: "ES", lat: 40.3600, lon: 0.4000, blurb: "Castle-on-the-sea" },
+  { name: "Cala d'Or (Mallorca)", country: "Spain", countryCode: "ES", lat: 39.3700, lon: 3.2300, blurb: "Balearic calas" },
+  // Portugal
+  { name: "Carvoeiro", country: "Portugal", countryCode: "PT", lat: 37.1000, lon: -8.4700, blurb: "Algarve cliff cove" },
+  { name: "Odeceixe", country: "Portugal", countryCode: "PT", lat: 37.4400, lon: -8.7900, blurb: "River-meets-sea beach" },
+  // France
+  { name: "Île de Ré (Saint-Martin)", country: "France", countryCode: "FR", lat: 46.2000, lon: -1.3700, blurb: "Atlantic cycling isle" },
+  { name: "Porquerolles", country: "France", countryCode: "FR", lat: 43.0000, lon: 6.2100, blurb: "Îles d'Hyères jewel" },
+  { name: "Saint-Malo", country: "France", countryCode: "FR", lat: 48.6490, lon: -2.0260, blurb: "Walled-city tides" },
+  // Croatia
+  { name: "Primošten", country: "Croatia", countryCode: "HR", lat: 43.5860, lon: 15.9230, blurb: "Vineyard peninsula" },
+  { name: "Baška (Krk)", country: "Croatia", countryCode: "HR", lat: 44.9700, lon: 14.7500, blurb: "Vela Plaža pebbles" },
+  // Türkiye
+  { name: "Patara", country: "Türkiye", countryCode: "TR", lat: 36.2600, lon: 29.3100, blurb: "18-km ancient sands" },
+  { name: "Olympos", country: "Türkiye", countryCode: "TR", lat: 36.4000, lon: 30.4700, blurb: "Ruins-and-Chimaera coast" },
+  // Thailand
+  { name: "Koh Yao Noi", country: "Thailand", countryCode: "TH", lat: 8.1300, lon: 98.6000, blurb: "Phang-Nga-bay calm" },
+  // Indonesia
+  { name: "Bali (Jimbaran)", country: "Indonesia", countryCode: "ID", lat: -8.7900, lon: 115.1600, blurb: "Seafood-sunset bay" },
+  { name: "Karimunjawa", country: "Indonesia", countryCode: "ID", lat: -5.8700, lon: 110.4400, blurb: "Java-Sea archipelago" },
+  { name: "Derawan", country: "Indonesia", countryCode: "ID", lat: 2.2800, lon: 118.2400, blurb: "Kalimantan reef isles" },
+  // Philippines
+  { name: "Malapascua", country: "Philippines", countryCode: "PH", lat: 11.3200, lon: 124.1100, blurb: "Thresher-shark island" },
+  { name: "Dumaguete (Apo)", country: "Philippines", countryCode: "PH", lat: 9.0800, lon: 123.2700, blurb: "Apo-island marine park" },
+  // India
+  { name: "Mandarmani", country: "India", countryCode: "IN", lat: 21.6600, lon: 87.7100, blurb: "Bengal drive-on beach" },
+  { name: "Murudeshwar", country: "India", countryCode: "IN", lat: 14.0900, lon: 74.4800, blurb: "Temple-by-the-sea" },
+  // Sri Lanka
+  { name: "Pasikuda", country: "Sri Lanka", countryCode: "LK", lat: 7.9200, lon: 81.5600, blurb: "Shallow east-coast bay" },
+  { name: "Dickwella", country: "Sri Lanka", countryCode: "LK", lat: 5.9600, lon: 80.6900, blurb: "Hiriketiya horseshoe" },
+  // Malaysia
+  { name: "Cherating", country: "Malaysia", countryCode: "MY", lat: 4.1300, lon: 103.4000, blurb: "East-coast surf village" },
+  // Japan
+  { name: "Enoshima", country: "Japan", countryCode: "JP", lat: 35.3000, lon: 139.4800, blurb: "Tokyo-area island beach" },
+  // Vietnam
+  { name: "Ho Tram", country: "Vietnam", countryCode: "VN", lat: 10.4800, lon: 107.4200, blurb: "Quiet southern coast" },
+  // Australia
+  { name: "Lorne", country: "Australia", countryCode: "AU", lat: -38.5400, lon: 143.9700, blurb: "Great Ocean Road bay" },
+  { name: "Esperance", country: "Australia", countryCode: "AU", lat: -33.8600, lon: 121.8900, blurb: "Whitest-sand bays" },
+  { name: "Bells Beach", country: "Australia", countryCode: "AU", lat: -38.3700, lon: 144.2800, blurb: "Iconic Victorian surf" },
+  // New Zealand
+  { name: "Kaikoura", country: "New Zealand", countryCode: "NZ", lat: -42.4000, lon: 173.6800, blurb: "Mountains-meet-sea" },
+  { name: "Hahei", country: "New Zealand", countryCode: "NZ", lat: -36.8300, lon: 175.8000, blurb: "Cathedral Cove" },
+  // Fiji
+  { name: "Kadavu", country: "Fiji", countryCode: "FJ", lat: -19.0500, lon: 178.2000, blurb: "Great-Astrolabe reef" },
+  // French Polynesia
+  { name: "Fakarava", country: "French Polynesia", countryCode: "PF", lat: -16.3000, lon: -145.6200, blurb: "Tuamotu dive atoll" },
+  // Réunion
+  { name: "Saint-Gilles (Réunion)", country: "Réunion", countryCode: "RE", lat: -21.0600, lon: 55.2200, blurb: "Lagoon-reef west coast" },
+  // Comoros
+  { name: "Moroni", country: "Comoros", countryCode: "KM", lat: -11.7000, lon: 43.2600, blurb: "Volcanic-island shore" },
+  // Timor-Leste
+  { name: "Dili (Areia Branca)", country: "Timor-Leste", countryCode: "TL", lat: -8.5500, lon: 125.6000, blurb: "White-sand capital bay" },
+  // Papua New Guinea
+  { name: "Kavieng", country: "Papua New Guinea", countryCode: "PG", lat: -2.5700, lon: 150.8000, blurb: "New-Ireland surf & reef" },
+  // Solomon Islands
+  { name: "Honiara", country: "Solomon Islands", countryCode: "SB", lat: -9.4300, lon: 159.9500, blurb: "Guadalcanal coast" },
+  // Micronesia
+  { name: "Chuuk", country: "Micronesia", countryCode: "FM", lat: 7.4500, lon: 151.8500, blurb: "Lagoon wreck-dive" },
+  // Marshall Islands
+  { name: "Majuro", country: "Marshall Islands", countryCode: "MH", lat: 7.1100, lon: 171.0600, blurb: "Coral-atoll capital" },
+  // American Samoa
+  { name: "Pago Pago", country: "American Samoa", countryCode: "AS", lat: -14.2800, lon: -170.7000, blurb: "Deep-harbour island" },
+  // Saint Kitts & Nevis
+  { name: "Nevis (Pinney's)", country: "St. Kitts & Nevis", countryCode: "KN", lat: 17.1400, lon: -62.6200, blurb: "Palm-lined calm sand" },
+  // Guadeloupe
+  { name: "Sainte-Anne (Guadeloupe)", country: "Guadeloupe", countryCode: "GP", lat: 16.2300, lon: -61.3800, blurb: "Lagoon-sheltered beach" },
+  // Curaçao
+  { name: "Cas Abao", country: "Curaçao", countryCode: "CW", lat: 12.2200, lon: -69.0900, blurb: "West-coast cove" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is
