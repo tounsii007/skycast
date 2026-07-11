@@ -34,7 +34,7 @@ const AV_COLORS = ["#7c89a6", "#4ea24e", "#ffd24c", "#ff9f43", "#ff5d6c", "#c010
 export function skiMetadata(slug: string, lang: string): Metadata {
   const t = skiStrings(lang);
   const r = resolveSki(slug);
-  if (!r) return { title: "Ski weather — resort not found" };
+  if (!r) return { title: hubStrings(lang)("ski.metaTitle") };
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
   const description = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   const translated = lang !== "en" && hasSkiLocale(lang);

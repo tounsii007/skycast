@@ -67,7 +67,7 @@ function localizeName(p: ResolvedPlace, lang: string): void {
 export function bestTimeMetadata(segments: string[], lang: string): Metadata {
   const t = bestTimeStrings(lang);
   const p = resolveBestTime(segments);
-  if (!p) return { title: "Best time to visit — not found" };
+  if (!p) return { title: hubStrings(lang)("bt.metaTitle") };
   localizeName(p, lang);
   const title = t("metaTitle", { name: p.name });
   const description = t("metaDesc", { name: p.name });

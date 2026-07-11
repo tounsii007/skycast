@@ -37,7 +37,7 @@ const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mo
 export function beachMetadata(slug: string, lang: string): Metadata {
   const t = beachStrings(lang);
   const r = resolveBeach(slug);
-  if (!r) return { title: "Beach weather — not found" };
+  if (!r) return { title: hubStrings(lang)("beach.metaTitle") };
   const title = t("metaTitle", { name: localizedCity(r.name, lang) });
   const description = t("metaDesc", { name: localizedCity(r.name, lang), country: localizedCountry(r.countryCode, lang, r.country) });
   const translated = lang !== "en" && hasBeachLocale(lang);

@@ -27,7 +27,7 @@ export function isMapLayer(layer: string): boolean {
  *  untranslated one falls back to the EN canonical so Google never indexes an
  *  English page under a foreign prefix. hreflang lists only TRANSLATED langs. */
 export function mapLayerMetadata(layer: string, lang: string): Metadata {
-  if (!isMapLayer(layer)) return { title: "Weather map — not found" };
+  if (!isMapLayer(layer)) return { title: mapsStrings(hasMapsLocale(lang) ? lang : "en")("maps") };
   const t = mapsStrings(hasMapsLocale(lang) ? lang : "en");
   const title = t(`${layer}.title`);
   const description = t(`${layer}.desc`);

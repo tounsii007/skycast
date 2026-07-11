@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.82 — 2026-07-11
+
+- Added: **web/best-time:** Hub client-lokalisiert + modernisiert (2a58a94)
+
 ## v1.5.81 — 2026-07-11
 
 - Changed: i18n+ui(web/seo): CityWeather-Varianten-Karte — „rain"/„wind" → sprachneutrale Icons (73455b0)
