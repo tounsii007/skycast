@@ -20,6 +20,26 @@ interface Entry {
   priority: number;
 }
 
+// Google rejects any single sitemap file over 50 MB (uncompressed) or 50 000 URLs. We
+// warn at 90% of each ceiling so an inflating chunk is caught in the logs LONG before
+// rejection. The byte limit is the binding one for hreflang-heavy chunks: cities-0 carries
+// 35 <xhtml:link> alternates on each top-10k-city URL (~3.5 KB/URL), so it runs ~38 MB /
+// 76% today while holding only 25 000 URLs. If this ever fires, the fix is to lower CHUNK
+// or the localizable-city cap (topCityPaths) — see docs/seo for the size analysis.
+const SITEMAP_WARN_BYTES = 45 * 1024 * 1024; // 45 MB (90% of the 50 MB ceiling)
+const SITEMAP_WARN_URLS = 45_000; // 90% of the 50 000-URL ceiling
+
+function warnIfNearLimit(file: string, body: string, urls: number): void {
+  const bytes = Buffer.byteLength(body, "utf8");
+  if (bytes > SITEMAP_WARN_BYTES || urls > SITEMAP_WARN_URLS) {
+    console.warn(
+      `[sitemap] ${file} approaching Google's per-file limit: ` +
+        `${(bytes / 1048576).toFixed(1)} MB / ${urls} URLs ` +
+        `(ceiling 50 MB / 50000) — lower CHUNK or the localizable-city cap.`,
+    );
+  }
+}
+
 function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -85,5 +105,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ file: string }
   const [, category, chunkStr] = m;
   const entries = await entriesFor(category, Number(chunkStr));
   if (entries === null) return new Response("Not found", { status: 404 });
-  return new Response(urlset(entries, lastmod), { headers });
+  const body = urlset(entries, lastmod);
+  warnIfNearLimit(file, body, entries.length);
+  return new Response(body, { headers });
 }
