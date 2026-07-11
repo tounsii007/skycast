@@ -8,7 +8,7 @@ import { countryName, countrySlug, cityPath, citySlug, nearbyCities, topWorldCit
 import { getForecastDirect, getAirQualityDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { weatherInfo, conditionLabel, popForCode } from "@/lib/weather-codes";
-import { compass, aqiBand, fmtZoned, fmtNum, localizeDigits } from "@/lib/units";
+import { compass, aqiBand, fmtZoned, fmtNum, localizeDigits, tempColor } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
@@ -22,6 +22,9 @@ import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
+import { HeatStrip } from "@/components/ui/HeatStrip";
+import { Sparkline } from "@/components/ui/Sparkline";
+import { BarSeries } from "@/components/ui/BarSeries";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { factsMeta, provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
@@ -380,11 +383,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const vProvenance = provenanceText(lang, cityLoc);
     const tomorrow = forecastDays[1];
     const weekendV = forecastDays.filter((d) => { const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay(); return wd === 6 || wd === 0; }).slice(0, 2);
-    const hoursForDate = (date: string) => {
-      const hs = fc.hourly.filter((h) => h.time.slice(0, 10) === date);
-      return { times: hs.map((h) => h.time), temps: hs.map((h) => h.temperature), peak: hs.length ? Math.max(...hs.map((h) => h.precipitationProbability), 0) : 0 };
-    };
+    const localHour = (iso: string) => parseInt(fmtZoned(iso, "en-US", { hour: "2-digit", hour12: false }, fc.timezone) || "0", 10);
+    const hLabel = (iso: string) => fmtZoned(iso, bcp, { hour: "2-digit" }, fc.timezone) || iso.slice(11, 16);
+    const hoursForDate = (date: string) => fc.hourly.filter((h) => h.time.slice(0, 10) === date);
     const hourly48 = fc.hourly.slice(startIdx, startIdx + 48);
+    const tempLabel = appStr("chart.temp");
+    const precipLabel = appStr("chart.precip");
     const pick = (better: (a: DayDetail, b: DayDetail) => DayDetail) => forecastDays.reduce(better);
     const dHi = pick((a, b) => (b.tempMax > a.tempMax ? b : a));
     const dLo = pick((a, b) => (b.tempMin < a.tempMin ? b : a));
@@ -392,18 +396,44 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const dWind = pick((a, b) => (b.windMax > a.windMax ? b : a));
     const dUv = pick((a, b) => (b.uvMax > a.uvMax ? b : a));
 
+    // A compact hourly rain-probability bar row (intensity-ramped blue) — the
+    // practical "when will it rain" strip; hidden when the window stays dry.
+    const precipBars = (hs: typeof fc.hourly, key: string) => {
+      const vals = hs.map((h) => h.precipitationProbability);
+      if (!vals.some((v) => v > 0)) return null;
+      const labels = hs.map((h) => hLabel(h.time));
+      return (
+        <div key={key} className="mt-4">
+          <div className="mb-1.5 text-xs font-medium text-ink-dim">{precipLabel}</div>
+          <BarSeries values={vals} max={100} color={(v) => `rgba(76, 201, 255, ${(0.3 + (0.55 * Math.min(v, 100)) / 100).toFixed(2)})`} times={labels} height={40} tickEvery={Math.max(4, Math.round(vals.length / 6))} tickLabel={(i) => labels[i] ?? ""} ariaLabel={precipLabel} formatValue={(v) => `${round(v)}%`} />
+        </div>
+      );
+    };
+
     const dayHourlySection = (d: DayDetail) => {
-      const dh = hoursForDate(d.date);
-      if (dh.times.length < 4) return null;
+      const hs = hoursForDate(d.date);
+      if (hs.length < 4) return null;
+      const peak = Math.max(...hs.map((h) => h.precipitationProbability), 0);
       return (
         <section key={`h-${d.date}`} className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>
           <h2 className="text-sm font-semibold text-ink">{d.dayLabel} · {t.hourlyForecast}</h2>
           <div className="mt-3">
-            <CityHourly times={dh.times} temps={dh.temps} timezone={fc.timezone} ariaLabel={t.hourlyAria(cityLoc)} peakRain={dh.peak > 0 ? localizeDigits(t.peakRain(round(dh.peak)), lang) : null} />
+            <CityHourly times={hs.map((h) => h.time)} temps={hs.map((h) => h.temperature)} timezone={fc.timezone} ariaLabel={t.hourlyAria(cityLoc)} peakRain={peak > 0 ? localizeDigits(t.peakRain(round(peak)), lang) : null} />
           </div>
+          {precipBars(hs, `pb-${d.date}`)}
         </section>
       );
     };
+
+    // Tomorrow's temperature by daypart (morning 06–11 / afternoon 12–17 /
+    // evening 18–23) — min/max tiles, reusing the /pro daypart labels.
+    const tmHours = tomorrow ? hoursForDate(tomorrow.date) : [];
+    const minMax = (arr: number[]) => (arr.length ? { min: Math.min(...arr), max: Math.max(...arr) } : null);
+    const tmDayparts = (() => {
+      const m: number[] = [], a: number[] = [], e: number[] = [];
+      for (const h of tmHours) { const hh = localHour(h.time); if (hh >= 6 && hh <= 11) m.push(h.temperature); else if (hh >= 12 && hh <= 17) a.push(h.temperature); else if (hh >= 18 && hh <= 23) e.push(h.temperature); }
+      return [{ key: "pro.daypart.morning", r: minMax(m) }, { key: "pro.daypart.afternoon", r: minMax(a) }, { key: "pro.daypart.evening", r: minMax(e) }];
+    })();
 
     const statTile = (Icon: typeof Wind | null, label: string | null, value: string, key: string) => (
       <div key={key} className="metric-tile px-3.5 py-3">
@@ -463,6 +493,25 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 {statTile(null, appS["m.daylight"], tomorrow.daylight, "dl")}
               </dl>
             </section>
+            {tmHours.length > 0 && (
+              <section className="rounded-3xl glass p-5" aria-label={tempLabel}>
+                <h2 className="text-sm font-semibold text-ink">{tempLabel}</h2>
+                <dl className="mt-3 grid grid-cols-3 gap-2">
+                  {tmDayparts.map((p) => (
+                    <div key={p.key} className="inset-surface rounded-2xl px-3 py-2 text-center">
+                      <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{appStr(p.key)}</dt>
+                      {p.r ? (
+                        <dd className="tnum mt-1 text-sm font-semibold">
+                          <span style={{ color: tempColor(p.r.min) }}>{round(p.r.min)}°</span>
+                          <span className="text-ink-dim/50">–</span>
+                          <span style={{ color: tempColor(p.r.max) }}>{round(p.r.max)}°</span>
+                        </dd>
+                      ) : <dd className="mt-1 text-sm text-ink-dim">—</dd>}
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
             {dayHourlySection(tomorrow)}
           </>
         )}
@@ -486,6 +535,33 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 {statTile(SunMedium, t.facts.uv, `${round(dUv.uvMax)} · ${dUv.dayLabel}`, "uv")}
               </dl>
             </section>
+            <section className="rounded-3xl glass p-5" aria-label={tempLabel}>
+              <h2 className="text-sm font-semibold text-ink">{tempLabel}</h2>
+              {/* 14-day temperature trend: daily max (hot) with the min (cold)
+                  overlaid, so the warming/cooling shape reads at a glance. */}
+              <div className="mt-3">
+                <Sparkline
+                  values={forecastDays.map((d) => d.tempMax)}
+                  overlaySeries={{ values: forecastDays.map((d) => d.tempMin), color: ACCENTS.cold }}
+                  color={ACCENTS.hot}
+                  height={90}
+                  interactive
+                  ariaLabel={tempLabel}
+                  times={forecastDays.map((d) => d.dayLabel)}
+                  tip={(i) => ({ label: forecastDays[i].dayLabel, value: `${round(forecastDays[i].tempMax)}°`, sub: forecastDays[i].condLabel, delta: `${round(forecastDays[i].tempMin)}°`, deltaColor: ACCENTS.cold, accent: ACCENTS.hot })}
+                />
+              </div>
+              <div className="mt-1.5 flex items-center gap-4 text-[10px] text-ink-dim">
+                <span className="inline-flex items-center gap-1.5"><span className="inline-block h-[3px] w-3.5 rounded-full" style={{ background: ACCENTS.hot }} aria-hidden="true" />{appStr("chart.high")}</span>
+                <span className="inline-flex items-center gap-1.5"><span className="inline-block h-[3px] w-3.5 rounded-full" style={{ background: ACCENTS.cold }} aria-hidden="true" />{appStr("chart.low")}</span>
+              </div>
+              {forecastDays.some((d) => d.precipProb > 0) && (
+                <div className="mt-4">
+                  <div className="mb-1.5 text-xs font-medium text-ink-dim">{precipLabel}</div>
+                  <BarSeries values={forecastDays.map((d) => d.precipProb)} max={100} color={(v) => `rgba(76, 201, 255, ${(0.3 + (0.55 * Math.min(v, 100)) / 100).toFixed(2)})`} times={forecastDays.map((d) => d.dayLabel)} height={44} tickEvery={2} tickLabel={(i) => forecastDays[i]?.dayLabel ?? ""} ariaLabel={precipLabel} formatValue={(v) => `${round(v)}%`} />
+                </div>
+              )}
+            </section>
             <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
               <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} tag={bcp} />
             </section>
@@ -494,10 +570,30 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         {variant === "hourly" && hourly48.length >= 6 && (
           <section className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>
-            <h2 className="text-sm font-semibold text-ink">{t.next24h(cityLoc)}</h2>
-            <div className="mt-3">
+            <h2 className="text-sm font-semibold text-ink">{vH1 ?? t.hourlyForecast}</h2>
+            {/* 48-hour temperature heatmap ribbon (one colour-ramped cell per hour,
+                night cells dimmed) — the glanceable "where's the heat" strip. */}
+            <HeatStrip
+              values={hourly48.map((h) => h.temperature)}
+              colorFor={tempColor}
+              times={hourly48.map((h) => hLabel(h.time))}
+              isDay={hourly48.map((h) => h.isDay)}
+              height={34}
+              className="mt-3"
+              formatValue={(v) => `${round(v)}°`}
+              tickEvery={8}
+              tickLabel={(i) => hLabel(hourly48[i].time)}
+              ariaLabel={tempLabel}
+            />
+            <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
+              <span className="tnum whitespace-nowrap">{appStr("chart.low")} <span className="font-semibold text-ink-soft">{round(Math.min(...hourly48.map((h) => h.temperature)))}°</span></span>
+              <span className="tnum whitespace-nowrap">{appStr("chart.high")} <span className="font-semibold text-ink-soft">{round(Math.max(...hourly48.map((h) => h.temperature)))}°</span></span>
+            </div>
+            {/* Interactive hour-by-hour temperature curve (scrub for time + temp). */}
+            <div className="mt-4">
               <CityHourly times={hourly48.map((h) => h.time)} temps={hourly48.map((h) => h.temperature)} timezone={fc.timezone} ariaLabel={t.hourlyAria(cityLoc)} peakRain={(() => { const mp = Math.max(...hourly48.map((h) => h.precipitationProbability), 0); return mp > 0 ? localizeDigits(t.peakRain(round(mp)), lang) : null; })()} />
             </div>
+            {precipBars(hourly48, "pb-48")}
           </section>
         )}
 
