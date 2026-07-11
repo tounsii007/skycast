@@ -38,7 +38,7 @@ export function NextHoursTempCard() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
   const { t, tag, code } = useLocale();
-  if (loading || !forecast) return <Skeleton className="h-[132px] rounded-3xl glass" />;
+  if (loading || !forecast) return <Skeleton className="h-[188px] rounded-3xl glass" />;
   const hours = forwardHours(forecast, 48);
   if (!hours.length) return null;
   const temps = hours.map((h) => h.temperature);
@@ -46,11 +46,29 @@ export function NextHoursTempCard() {
   const labels = hours.map((h) => hourLabel(h.time, forecast.timezone, tag));
   const tMin = Math.min(...temps);
   const tMax = Math.max(...temps);
+  // Daypart min/max across the 48h window, bucketed by the PLACE's local hour
+  // (morning 06–11, afternoon 12–17, evening 18–23). Hour read via a fixed en-US
+  // 24h zoned formatter so non-Latin digit locales (ar/fa) still parse an integer,
+  // and both providers' time formats (naive-local Open-Meteo / UTC-Z met.no) resolve.
+  const localHour = (iso: string) => parseInt(fmtZoned(iso, "en-US", { hour: "2-digit", hour12: false }, forecast.timezone), 10);
+  const dpBuckets: Record<string, number[]> = { morning: [], afternoon: [], evening: [] };
+  for (const h of hours) {
+    const hh = localHour(h.time);
+    if (hh >= 6 && hh <= 11) dpBuckets.morning.push(h.temperature);
+    else if (hh >= 12 && hh <= 17) dpBuckets.afternoon.push(h.temperature);
+    else if (hh >= 18 && hh <= 23) dpBuckets.evening.push(h.temperature);
+  }
+  const dpRange = (a: number[]) => (a.length ? { min: Math.min(...a), max: Math.max(...a) } : null);
+  const dayparts = [
+    { key: "pro.daypart.morning", range: dpRange(dpBuckets.morning) },
+    { key: "pro.daypart.afternoon", range: dpRange(dpBuckets.afternoon) },
+    { key: "pro.daypart.evening", range: dpRange(dpBuckets.evening) },
+  ];
   return (
     <GlassCard edge="breathe" edgeColor={ACCENT_WARM} className="group flex flex-col">
-      <div className="flex items-center justify-between">
-        <CardLabel>{t("chart.temp")} · 48 h</CardLabel>
-        <span className="grid size-7 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
+      <div className="flex items-center justify-between gap-2">
+        <CardLabel>{t("pro.temp48.title")}</CardLabel>
+        <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
       </div>
       <HeatStrip
         values={temps}
@@ -69,12 +87,31 @@ export function NextHoursTempCard() {
         })}
         tickEvery={8}
         tickLabel={(i) => labels[i] ?? ""}
-        ariaLabel={`${t("chart.temp")} · 48 h`}
+        ariaLabel={t("pro.temp48.title")}
       />
       <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
         <span className="tnum whitespace-nowrap">{t("chart.low")} <span className="font-semibold text-ink-soft">{fmtTemp(tMin, units, true, tag)}</span></span>
         <span className="tnum whitespace-nowrap">{t("chart.high")} <span className={hotCls("font-semibold text-ink-soft", tMax)} style={hotStyle(tMax)}>{fmtTemp(tMax, units, true, tag)}</span></span>
       </div>
+      {/* Per-daypart min/max across the 48h window. grid-cols-3 with a fixed
+          minmax(0,1fr) track + truncating labels + non-wrapping values, so three
+          tiles never overlap or overflow even in the narrowest dashboard column. */}
+      <dl className="mt-2.5 grid grid-cols-3 gap-1.5">
+        {dayparts.map((d) => (
+          <div key={d.key} className="inset-surface min-w-0 rounded-xl px-1.5 py-1.5 text-center">
+            <dt className="truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t(d.key)}</dt>
+            {d.range ? (
+              <dd className="tnum mt-0.5 whitespace-nowrap text-xs font-semibold">
+                <span style={{ color: tempColor(d.range.min) }}>{fmtTemp(d.range.min, units, false, tag)}°</span>
+                <span className="text-ink-dim/50">–</span>
+                <span style={{ color: tempColor(d.range.max) }}>{fmtTemp(d.range.max, units, false, tag)}°</span>
+              </dd>
+            ) : (
+              <dd className="mt-0.5 text-xs text-ink-dim">—</dd>
+            )}
+          </div>
+        ))}
+      </dl>
     </GlassCard>
   );
 }
