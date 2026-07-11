@@ -61,6 +61,27 @@ export function TempTrend({
   );
 }
 
+/** Per-day max wind bars (calm→gale colour ramp) — the "which days are windy". */
+export function WindBars({ values, labels, label, unit }: { values: number[]; labels: string[]; label: string; unit: string }) {
+  const max = Math.max(...values, 10);
+  return (
+    <div className="mt-4">
+      <div className="mb-1.5 text-xs font-medium text-ink-dim">{label}</div>
+      <BarSeries
+        values={values}
+        max={max}
+        color={(v) => (v >= 50 ? ACCENTS.bad : v >= 28 ? ACCENTS.warn : v >= 12 ? ACCENTS.info : ACCENTS.teal)}
+        times={labels}
+        height={44}
+        tickEvery={Math.max(2, Math.round(values.length / 7))}
+        tickLabel={(i) => labels[i] ?? ""}
+        ariaLabel={label}
+        formatValue={(v) => `${round(v)} ${unit}`}
+      />
+    </div>
+  );
+}
+
 /** 48-hour temperature heatmap ribbon (one colour-ramped cell per hour). */
 export function HourHeatStrip({ temps, labels, isDay, tempLabel }: { temps: number[]; labels: string[]; isDay: boolean[]; tempLabel: string }) {
   return (

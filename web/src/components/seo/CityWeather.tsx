@@ -22,7 +22,7 @@ import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
-import { PrecipBars, TempTrend, HourHeatStrip } from "@/components/seo/VariantCharts";
+import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { factsMeta, provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
@@ -393,6 +393,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const dWet = pick((a, b) => ((b.precipSum ?? 0) > (a.precipSum ?? 0) ? b : a));
     const dWind = pick((a, b) => (b.windMax > a.windMax ? b : a));
     const dUv = pick((a, b) => (b.uvMax > a.uvMax ? b : a));
+    // Minutes-of-day for sunrise/sunset (place-local) → drives the 14-day daylight
+    // drift bars, so the sunrise getting earlier / sunset later reads at a glance.
+    const sunMin = (iso: string) => {
+      const s = fmtZoned(iso, "en-US", { hour: "2-digit", minute: "2-digit", hour12: false }, fc.timezone);
+      if (!s) return null;
+      const [h, m] = s.split(":").map(Number);
+      return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : null;
+    };
+    const daylightRows = fc.daily.map((d, i) => ({
+      label: forecastDays[i]?.dayLabel ?? d.date,
+      sr: sunMin(d.sunrise), ss: sunMin(d.sunset),
+      srStr: forecastDays[i]?.sunrise ?? "", ssStr: forecastDays[i]?.sunset ?? "",
+    }));
 
     // A compact hourly rain-probability bar row (intensity-ramped blue) — the
     // practical "when will it rain" strip; hidden when the window stays dry.
@@ -543,6 +556,28 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               {forecastDays.some((d) => d.precipProb > 0) && (
                 <PrecipBars values={forecastDays.map((d) => d.precipProb)} labels={forecastDays.map((d) => d.dayLabel)} label={precipLabel} />
               )}
+            </section>
+            <section className="rounded-3xl glass p-5" aria-label={t.facts.wind}>
+              <h2 className="text-sm font-semibold text-ink">{t.facts.wind}</h2>
+              <WindBars values={forecastDays.map((d) => d.windMax)} labels={forecastDays.map((d) => d.dayLabel)} label={t.facts.wind} unit={kmh} />
+            </section>
+            {/* Daylight drift — one bar per day (sunrise→sunset within a 24h track),
+                so the days lengthening/shortening + sun times read at a glance. */}
+            <section className="rounded-3xl glass p-5" aria-label={`${appS["m.sunrise"]} & ${appS["m.sunset"]}`}>
+              <h2 className="text-sm font-semibold text-ink">{appS["m.sunrise"]} &amp; {appS["m.sunset"]}</h2>
+              <div className="mt-3 space-y-1.5">
+                {daylightRows.map((r) => (
+                  <div key={r.label} className="flex items-center gap-3 text-[11px] text-ink-dim">
+                    <span className="w-14 shrink-0 truncate sm:w-16">{r.label}</span>
+                    <span className="relative h-2 flex-1 rounded-full bg-veil-strong">
+                      {r.sr != null && r.ss != null && r.ss > r.sr && (
+                        <span className="absolute inset-y-0 rounded-full" style={{ left: `${(r.sr / 1440) * 100}%`, width: `${((r.ss - r.sr) / 1440) * 100}%`, background: "linear-gradient(90deg,#ffb24c,#ffd24c 50%,#ff9f43)" }} />
+                      )}
+                    </span>
+                    <span className="tnum w-[104px] shrink-0 text-right">{r.srStr}–{r.ssStr}</span>
+                  </div>
+                ))}
+              </div>
             </section>
             <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
               <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} tag={bcp} />
