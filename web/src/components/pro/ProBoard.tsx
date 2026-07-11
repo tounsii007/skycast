@@ -38,6 +38,7 @@ import { StaleBadge } from "@/components/ui/StaleBadge";
 import { fetchWithLkg } from "@/lib/lkg";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { AdRectangle } from "@/components/ads";
+import { ProFaq } from "./ProFaq";
 import { BRAND, ACCENTS } from "@/lib/colors";
 
 // Aviation flight categories are international ICAO/FAA abbreviations (VFR,
@@ -654,6 +655,8 @@ export function ProBoard() {
         </motion.div>
       )}
     </motion.div>
+    {/* Professional FAQ — explains the board's specialist metrics (localized). */}
+    <ProFaq />
     </>
   );
 }
