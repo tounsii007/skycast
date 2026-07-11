@@ -120,6 +120,25 @@ export function ProBoard() {
   const outlookLabels = outlook.times.map((s) => fmtClock(s, tag));
   const tMin = outlook.temp.length ? Math.min(...outlook.temp) : 0;
   const tMax = outlook.temp.length ? Math.max(...outlook.temp) : 0;
+  // Daypart min/max across the whole 48h window, bucketed by local hour (morning
+  // 06–11, afternoon 12–17, evening 18–23) — a glanceable "how warm/cool is each
+  // part of the day" beneath the hour ribbon. `outlook.times` are naive-local, so
+  // the hour is read straight off the timestamp string.
+  const dayparts = (() => {
+    const buckets: Record<string, number[]> = { morning: [], afternoon: [], evening: [] };
+    for (let i = 0; i < outlook.temp.length; i++) {
+      const hh = parseInt((outlook.times[i] ?? "").slice(11, 13), 10);
+      if (hh >= 6 && hh <= 11) buckets.morning.push(outlook.temp[i]);
+      else if (hh >= 12 && hh <= 17) buckets.afternoon.push(outlook.temp[i]);
+      else if (hh >= 18 && hh <= 23) buckets.evening.push(outlook.temp[i]);
+    }
+    const mm = (a: number[]) => (a.length ? { min: Math.min(...a), max: Math.max(...a) } : null);
+    return [
+      { key: "pro.daypart.morning", range: mm(buckets.morning) },
+      { key: "pro.daypart.afternoon", range: mm(buckets.afternoon) },
+      { key: "pro.daypart.evening", range: mm(buckets.evening) },
+    ];
+  })();
   const pop24 = outlook.pop.slice(0, 24);
   const popPeak = pop24.length ? Math.max(...pop24) : 0;
   // Wind-rose prevailing direction (the sector the wind blew from most often).
@@ -173,7 +192,7 @@ export function ProBoard() {
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={ACCENTS.warn} />
           <div className="flex items-center justify-between">
-            <CardLabel>{t("chart.temp")} · 48 h</CardLabel>
+            <CardLabel>{t("pro.temp48.title")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
           </div>
           <HeatStrip
@@ -186,12 +205,30 @@ export function ProBoard() {
             formatValue={(v) => fmtTemp(v, units, true, tag)}
             tickEvery={6}
             tickLabel={(i) => outlookLabels[i] ?? ""}
-            ariaLabel={`${t("chart.temp")} · 48 h`}
+            ariaLabel={t("pro.temp48.title")}
           />
           <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
             <span className="tnum whitespace-nowrap">{t("chart.low")} <span className="font-semibold text-ink-soft">{fmtTemp(tMin, units, true, tag)}</span></span>
             <span className="tnum whitespace-nowrap">{t("chart.high")} <span className="font-semibold text-ink-soft">{fmtTemp(tMax, units, true, tag)}</span></span>
           </div>
+          {/* Per-daypart min/max across the 48h window — morning / afternoon /
+              evening, so the ribbon's shape is also readable as concrete numbers. */}
+          <dl className="mt-3 grid grid-cols-3 gap-2">
+            {dayparts.map((d) => (
+              <div key={d.key} className="inset-surface rounded-2xl px-3 py-2 text-center">
+                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t(d.key)}</dt>
+                {d.range ? (
+                  <dd className="tnum mt-1 text-sm font-semibold">
+                    <span style={{ color: tempColor(d.range.min) }}>{fmtTemp(d.range.min, units, false, tag)}°</span>
+                    <span className="text-ink-dim/50"> – </span>
+                    <span style={{ color: tempColor(d.range.max) }}>{fmtTemp(d.range.max, units, false, tag)}°</span>
+                  </dd>
+                ) : (
+                  <dd className="mt-1 text-sm text-ink-dim">—</dd>
+                )}
+              </div>
+            ))}
+          </dl>
         </GlassCard>
       </motion.div>
 
