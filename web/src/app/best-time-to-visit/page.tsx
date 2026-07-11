@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BestTimeHubView, bestTimeHubMetadata } from "@/components/seo/BestTimeHubView";
+import { BestTimeHubView } from "@/components/seo/BestTimeHubView";
+import { bestTimeHubMetadata, bestTimeHubLd, bestTimeSeeds } from "@/lib/seo/best-time-hub";
 
 export const revalidate = 86400;
 
@@ -8,5 +9,10 @@ export function generateMetadata(): Metadata {
 }
 
 export default function BestTimeHubPage() {
-  return <BestTimeHubView lang="en" />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: bestTimeHubLd("en") }} />
+      <BestTimeHubView lang="en" dests={bestTimeSeeds()} />
+    </>
+  );
 }

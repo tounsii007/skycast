@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
-import { BestTimeHubView, bestTimeHubMetadata } from "@/components/seo/BestTimeHubView";
+import { BestTimeHubView } from "@/components/seo/BestTimeHubView";
+import { bestTimeHubMetadata, bestTimeHubLd, bestTimeSeeds } from "@/lib/seo/best-time-hub";
 
 export const revalidate = 86400;
 
@@ -19,5 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalizedBestTimeHubPage({ params }: Props) {
   const { lang } = await params;
   if (!isSeoLang(lang)) notFound();
-  return <BestTimeHubView lang={hasHubLocale(lang) ? lang : "en"} />;
+  const seed = hasHubLocale(lang) ? lang : "en";
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: bestTimeHubLd(seed) }} />
+      <BestTimeHubView lang={seed} dests={bestTimeSeeds()} />
+    </>
+  );
 }

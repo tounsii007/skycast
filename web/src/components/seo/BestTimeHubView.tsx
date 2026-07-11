@@ -1,81 +1,78 @@
-import type { Metadata } from "next";
+"use client";
+
+// Client-localized directory of popular travel destinations for the best-time-to-visit
+// vertical. SSR renders the route language (bare = English x-default, /<lang>/ = native), so the
+// crawlable HTML stays correct; after mount the destination NAMES + headings re-localize to the
+// visitor's APP language. The server passes English-name seeds + emits the JSON-LD, keeping the
+// server-only worldDestinations (locations dataset) out of the client bundle. Mirrors SkiHubView.
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CalendarCheck } from "lucide-react";
-import { SITE_URL } from "@/lib/site";
-import { worldDestinations } from "@/lib/seo/travel-destinations";
-import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
-import { localizedHreflang, OG_LOCALE, seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
-import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { ogCityImage } from "@/lib/seo/og-url";
+import { useLocale } from "@/lib/i18n";
+import { localizedCity } from "@/lib/place-i18n";
+import { hubStrings } from "@/lib/seo/hub-i18n";
+import { seoDict, isRtlLang, SEO_LANGS } from "@/lib/seo/i18n-seo";
+import { continentAccent } from "@/lib/seo/continent-accent";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import type { Dest } from "@/lib/seo/travel-destinations";
 
-/** Localized <head> for the /best-time-to-visit index hub. */
-export function bestTimeHubMetadata(lang: string): Metadata {
-  const t = hubStrings(lang);
-  const translated = lang !== "en" && hasHubLocale(lang);
-  const enPath = "/best-time-to-visit";
-  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const title = t("bt.metaTitle");
-  const description = t("bt.metaDesc");
-  const images = ogCityImage(t("bt.crumb"), "", translated ? lang : "en", title);
-  return {
-    title,
-    description,
-    alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasHubLocale) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
-    twitter: { card: "summary_large_image", title, description, images },
-  };
-}
+export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }) {
+  const { code } = useLocale();
+  // SSR + first paint use the route language (deterministic, crawlable); after mount reflect
+  // the app locale — gated on `mounted` so there is no hydration mismatch.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const loc = mounted ? code : lang;
 
-/** Crawlable directory of popular travel destinations (cities, islands, beaches) for
- *  the best-time-to-visit vertical — a real hub linking the curated destination leaves. */
-export function BestTimeHubView({ lang }: { lang: string }) {
-  const t = hubStrings(lang);
-  const translated = lang !== "en" && hasHubLocale(lang);
-  const prefix = translated ? `/${lang}` : "";
-  const dir = isRtlLang(lang) ? "rtl" : "ltr";
-
-  // worldDestinations already returns localized names, de-duped, marquee-first.
-  const dests = worldDestinations(lang).slice(0, 96);
-  const allItems = dests.map((d) => ({ name: d.name, url: `${prefix}/best-time-to-visit/${d.slug}` }));
-  const ld = jsonLdScript([
-    trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("bt.crumb"), url: `${prefix}/best-time-to-visit` }]),
-    itemListLd(t("bt.h1"), allItems),
-    webPageLd({ path: `${prefix}/best-time-to-visit`, name: t("bt.h1"), inLanguage: translated ? BCP47[lang as PageLang] : "en" }),
-  ]);
+  const t = hubStrings(loc);
+  const prefix = (SEO_LANGS as readonly string[]).includes(loc) && loc !== "en" ? `/${loc}` : "";
+  const dir = isRtlLang(loc) ? "rtl" : "ltr";
 
   return (
     <div dir={dir} className="space-y-5 pb-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
+      <nav className="text-xs text-ink-dim" aria-label={seoDict(loc).breadcrumb}>
         <Link href={prefix ? `${prefix}/` : "/"} className="transition hover:text-ink">{t("home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="capitalize text-ink-soft">{t("bt.crumb")}</span>
       </nav>
 
-      <header>
-        <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: "#5ad1b31f", color: "#5ad1b3" }}>
-            <CalendarCheck className="size-6" aria-hidden="true" />
-          </span>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("bt.h1")}</h1>
+      {/* Hero: ruhiger Reise-/Saison-Farbverlauf mit H1 + Intro */}
+      <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10">
+        <div className="relative min-h-40 p-5 sm:p-6" style={{ background: "linear-gradient(135deg, #5ad1b333, #4aa3ff1f 45%, transparent)" }}>
+          <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle, #5ad1b355, transparent 70%)" }} aria-hidden="true" />
+          <div className="relative flex h-full flex-col justify-end gap-2">
+            <div className="flex items-center gap-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "#5ad1b326", color: "#5ad1b3" }}>
+                <CalendarCheck className="size-6" aria-hidden="true" />
+              </span>
+              <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t("bt.h1")}</h1>
+            </div>
+            <p className="max-w-3xl text-sm text-ink-soft">{t("bt.intro")}</p>
+          </div>
         </div>
-        <p className="mt-3 max-w-3xl text-sm text-ink-soft">{t("bt.intro")}</p>
       </header>
 
       <AdBanner />
       <AdMobileBanner />
 
-      <section className="rounded-3xl glass p-5">
+      <section aria-label={t("bt.h1")}>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {dests.map((d) => (
-            <Link key={d.slug} href={`${prefix}/best-time-to-visit/${d.slug}`} className="group flex items-center gap-2 rounded-2xl bg-white/[0.03] px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:ring-1 hover:ring-white/15">
-              <Flag code={d.cc} />
-              <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{d.name}</span>
-              <ArrowUpRight className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
-            </Link>
-          ))}
+          {dests.map((d) => {
+            const accent = continentAccent(d.cc);
+            return (
+              <Link
+                key={d.slug}
+                href={`${prefix}/best-time-to-visit/${d.slug}`}
+                className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl bg-white/[0.03] py-2.5 pl-3.5 pr-3 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_48px] hover:-translate-y-0.5 hover:bg-white/[0.06] hover:ring-1 hover:ring-white/15"
+              >
+                <span className="absolute inset-y-0 left-0 w-1 rounded-r" style={{ background: accent }} aria-hidden="true" />
+                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-base ring-1 ring-white/10"><Flag code={d.cc} /></span>
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{localizedCity(d.name, loc)}</span>
+                <ArrowUpRight className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+              </Link>
+            );
+          })}
         </div>
       </section>
     </div>
