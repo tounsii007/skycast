@@ -441,9 +441,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 <span className="pb-1 text-sm text-ink-soft">{condOf(d.weatherCode)}</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-dim tnum">
-                <span>↻ {round(d.precipitationProbability)}% rain</span>
-                <span>UV {round(d.uvIndexMax)}</span>
-                <span>wind {round(d.windSpeedMax)} {kmh}</span>
+                <span className="inline-flex items-center gap-1"><Droplets className="size-3.5" aria-hidden="true" />{round(d.precipitationProbability)}%</span>
+                <span className="inline-flex items-center gap-1"><SunMedium className="size-3.5" aria-hidden="true" />UV {round(d.uvIndexMax)}</span>
+                <span className="inline-flex items-center gap-1" aria-label={t.facts.wind}><Wind className="size-3.5" aria-hidden="true" />{round(d.windSpeedMax)} {kmh}</span>
               </div>
             </div>
           ))}

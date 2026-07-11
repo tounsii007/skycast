@@ -9,6 +9,10 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.5.80 — 2026-07-11
+
+- Added: **web/beach:** Beach-Hub an das robuste /ski-Muster angeglichen (ceb714c)
+
 ## v1.5.79 — 2026-07-11
 
 - Added: **web/ski:** animierter Alpen-Hero für den Ski-Hub (e643f08)
