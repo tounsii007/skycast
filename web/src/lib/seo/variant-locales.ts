@@ -18,7 +18,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Weekend forecast for {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "The 14-day weather forecast for {c}, {co}: daily highs and lows, conditions and rain chance. Temperatures range from {lo}°C to {hi}°C over the next two weeks.",
-  "hourlyLead": "Hour-by-hour weather for {c}, {co} over the next 24 hours: temperature, rain chance and conditions. Currently {temp} and {cond}."
+  "hourlyLead": "Hour-by-hour weather for {c}, {co} over the next 24 hours: temperature, rain chance and conditions. Currently {temp} and {cond}.",
+  "faqQ.tomorrow": "What will the weather be like tomorrow in {c}?",
+  "faqQ.weekend": "What's the weather this weekend in {c}?",
+  "faqQ.14-days": "What is the 14-day weather forecast for {c}?",
+  "faqQ.hourly": "What's the hourly weather forecast for {c}?",
  },
  "ar": {
   "metaTitle.tomorrow": "طقس {c} غدًا — التوقعات بالساعة",
@@ -37,7 +41,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "توقعات نهاية الأسبوع لـ {c}، {co}: {days}.",
   "weekendDay": "{day} {range}، {cond}",
   "days14Lead": "توقعات الطقس لمدة 14 يومًا لـ {c}، {co}: درجات الحرارة العظمى والصغرى اليومية والأحوال واحتمال المطر. تتراوح درجات الحرارة من {lo}°C إلى {hi}°C خلال الأسبوعين المقبلين.",
-  "hourlyLead": "الطقس ساعة بساعة لـ {c}، {co} خلال الـ 24 ساعة القادمة: درجة الحرارة واحتمال المطر والأحوال. حاليًا {temp} و{cond}."
+  "hourlyLead": "الطقس ساعة بساعة لـ {c}، {co} خلال الـ 24 ساعة القادمة: درجة الحرارة واحتمال المطر والأحوال. حاليًا {temp} و{cond}.",
+  "faqQ.tomorrow": "كيف سيكون الطقس غدًا في {c}؟",
+  "faqQ.weekend": "كيف سيكون الطقس نهاية هذا الأسبوع في {c}؟",
+  "faqQ.14-days": "ما هي توقعات الطقس لـ 14 يومًا في {c}؟",
+  "faqQ.hourly": "ما هي توقعات الطقس بالساعة في {c}؟",
  },
  "fa": {
   "metaTitle.tomorrow": "آب‌وهوای فردای {c} — پیش‌بینی ساعتی",
@@ -56,7 +64,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "پیش‌بینی آخر هفته برای {c}، {co}: {days}.",
   "weekendDay": "{day} {range}، {cond}",
   "days14Lead": "پیش‌بینی 14 روزه آب‌وهوا برای {c}، {co}: بیشینه و کمینه روزانه، شرایط و احتمال بارش. دما طی دو هفته آینده از {lo}°C تا {hi}°C در نوسان است.",
-  "hourlyLead": "آب‌وهوای ساعت‌به‌ساعت برای {c}، {co} طی 24 ساعت آینده: دما، احتمال بارش و شرایط. اکنون {temp} و {cond}."
+  "hourlyLead": "آب‌وهوای ساعت‌به‌ساعت برای {c}، {co} طی 24 ساعت آینده: دما، احتمال بارش و شرایط. اکنون {temp} و {cond}.",
+  "faqQ.tomorrow": "فردا آب‌وهوای {c} چگونه است؟",
+  "faqQ.weekend": "این آخر هفته آب‌وهوای {c} چگونه است؟",
+  "faqQ.14-days": "پیش‌بینی ۱۴ روزه آب‌وهوای {c} چیست؟",
+  "faqQ.hourly": "پیش‌بینی ساعتی آب‌وهوای {c} چیست؟",
  },
  "de": {
   "metaTitle.tomorrow": "Wetter {c} morgen — stündliche Vorhersage",
@@ -75,7 +87,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Wochenendvorhersage für {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Die 14-Tage-Wettervorhersage für {c}, {co}: tägliche Höchst- und Tiefstwerte, Wetterlage und Regenwahrscheinlichkeit. Die Temperaturen reichen in den nächsten zwei Wochen von {lo}°C bis {hi}°C.",
-  "hourlyLead": "Das Wetter Stunde für Stunde für {c}, {co} in den nächsten 24 Stunden: Temperatur, Regenwahrscheinlichkeit und Wetterlage. Aktuell {temp} und {cond}."
+  "hourlyLead": "Das Wetter Stunde für Stunde für {c}, {co} in den nächsten 24 Stunden: Temperatur, Regenwahrscheinlichkeit und Wetterlage. Aktuell {temp} und {cond}.",
+  "faqQ.tomorrow": "Wie wird das Wetter morgen in {c}?",
+  "faqQ.weekend": "Wie wird das Wetter am Wochenende in {c}?",
+  "faqQ.14-days": "Wie lautet die 14-Tage-Wettervorhersage für {c}?",
+  "faqQ.hourly": "Wie ist die stündliche Wettervorhersage für {c}?",
  },
  "fr": {
   "metaTitle.tomorrow": "Météo {c} demain — Prévisions heure par heure",
@@ -94,7 +110,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Prévisions du week-end pour {c}, {co} : {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Les prévisions météo à 14 jours pour {c}, {co} : maximales et minimales quotidiennes, conditions et risque de pluie. Les températures varient de {lo}°C à {hi}°C au cours des deux prochaines semaines.",
-  "hourlyLead": "La météo heure par heure pour {c}, {co} au cours des 24 prochaines heures : température, risque de pluie et conditions. Actuellement {temp} et {cond}."
+  "hourlyLead": "La météo heure par heure pour {c}, {co} au cours des 24 prochaines heures : température, risque de pluie et conditions. Actuellement {temp} et {cond}.",
+  "faqQ.tomorrow": "Quel temps fera-t-il demain à {c} ?",
+  "faqQ.weekend": "Quel temps fera-t-il ce week-end à {c} ?",
+  "faqQ.14-days": "Quelles sont les prévisions météo à 14 jours pour {c} ?",
+  "faqQ.hourly": "Quelles sont les prévisions météo horaires pour {c} ?",
  },
  "es": {
   "metaTitle.tomorrow": "El tiempo en {c} mañana — Pronóstico por horas",
@@ -113,7 +133,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Pronóstico del fin de semana para {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "El pronóstico del tiempo a 14 días en {c}, {co}: máximas y mínimas diarias, condiciones y probabilidad de lluvia. Las temperaturas oscilan entre {lo}°C y {hi}°C durante las próximas dos semanas.",
-  "hourlyLead": "El tiempo hora a hora en {c}, {co} durante las próximas 24 horas: temperatura, probabilidad de lluvia y condiciones. Actualmente {temp} y {cond}."
+  "hourlyLead": "El tiempo hora a hora en {c}, {co} durante las próximas 24 horas: temperatura, probabilidad de lluvia y condiciones. Actualmente {temp} y {cond}.",
+  "faqQ.tomorrow": "¿Qué tiempo hará mañana en {c}?",
+  "faqQ.weekend": "¿Qué tiempo hará este fin de semana en {c}?",
+  "faqQ.14-days": "¿Cuál es la previsión del tiempo a 14 días para {c}?",
+  "faqQ.hourly": "¿Cuál es la previsión del tiempo por horas para {c}?",
  },
  "it": {
   "metaTitle.tomorrow": "Meteo {c} domani — Previsioni ora per ora",
@@ -132,7 +156,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Previsioni del weekend per {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Le previsioni meteo a 14 giorni per {c}, {co}: massime e minime giornaliere, condizioni e probabilità di pioggia. Le temperature variano da {lo}°C a {hi}°C nelle prossime due settimane.",
-  "hourlyLead": "Il meteo ora per ora per {c}, {co} nelle prossime 24 ore: temperatura, probabilità di pioggia e condizioni. Attualmente {temp} e {cond}."
+  "hourlyLead": "Il meteo ora per ora per {c}, {co} nelle prossime 24 ore: temperatura, probabilità di pioggia e condizioni. Attualmente {temp} e {cond}.",
+  "faqQ.tomorrow": "Che tempo farà domani a {c}?",
+  "faqQ.weekend": "Che tempo farà questo weekend a {c}?",
+  "faqQ.14-days": "Quali sono le previsioni meteo a 14 giorni per {c}?",
+  "faqQ.hourly": "Quali sono le previsioni meteo orarie per {c}?",
  },
  "pt": {
   "metaTitle.tomorrow": "Tempo em {c} amanhã — Previsão hora a hora",
@@ -151,7 +179,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Previsão do fim de semana para {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Previsão do tempo a 14 dias em {c}, {co}: máximas e mínimas diárias, condições e probabilidade de chuva. As temperaturas variam entre {lo}°C e {hi}°C nas próximas duas semanas.",
-  "hourlyLead": "O tempo hora a hora em {c}, {co} nas próximas 24 horas: temperatura, probabilidade de chuva e condições. Neste momento, {temp} e {cond}."
+  "hourlyLead": "O tempo hora a hora em {c}, {co} nas próximas 24 horas: temperatura, probabilidade de chuva e condições. Neste momento, {temp} e {cond}.",
+  "faqQ.tomorrow": "Como estará o tempo amanhã em {c}?",
+  "faqQ.weekend": "Como estará o tempo neste fim de semana em {c}?",
+  "faqQ.14-days": "Qual é a previsão do tempo para 14 dias em {c}?",
+  "faqQ.hourly": "Qual é a previsão do tempo por hora em {c}?",
  },
  "nl": {
   "metaTitle.tomorrow": "Weer {c} morgen — Weersverwachting per uur",
@@ -170,7 +202,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Weekendverwachting voor {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "De 14-daagse weersverwachting voor {c}, {co}: dagelijkse maxima en minima, weersomstandigheden en kans op regen. De temperaturen variëren van {lo}°C tot {hi}°C in de komende twee weken.",
-  "hourlyLead": "Het weer per uur voor {c}, {co} gedurende de komende 24 uur: temperatuur, kans op regen en weersomstandigheden. Op dit moment {temp} en {cond}."
+  "hourlyLead": "Het weer per uur voor {c}, {co} gedurende de komende 24 uur: temperatuur, kans op regen en weersomstandigheden. Op dit moment {temp} en {cond}.",
+  "faqQ.tomorrow": "Wat voor weer wordt het morgen in {c}?",
+  "faqQ.weekend": "Wat voor weer wordt het dit weekend in {c}?",
+  "faqQ.14-days": "Wat is de 14-daagse weersverwachting voor {c}?",
+  "faqQ.hourly": "Wat is de weersverwachting per uur voor {c}?",
  },
  "ca": {
   "metaTitle.tomorrow": "El temps a {c} demà — Previsió hora a hora",
@@ -189,7 +225,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Previsió del cap de setmana per a {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "La previsió del temps a 14 dies per a {c}, {co}: màximes i mínimes diàries, condicions i probabilitat de pluja. Les temperatures oscil·len entre {lo}°C i {hi}°C durant les properes dues setmanes.",
-  "hourlyLead": "El temps hora a hora per a {c}, {co} durant les properes 24 hores: temperatura, probabilitat de pluja i condicions. Actualment {temp} i {cond}."
+  "hourlyLead": "El temps hora a hora per a {c}, {co} durant les properes 24 hores: temperatura, probabilitat de pluja i condicions. Actualment {temp} i {cond}.",
+  "faqQ.tomorrow": "Quin temps farà demà a {c}?",
+  "faqQ.weekend": "Quin temps farà aquest cap de setmana a {c}?",
+  "faqQ.14-days": "Quina és la previsió del temps a 14 dies per a {c}?",
+  "faqQ.hourly": "Quina és la previsió del temps per hores per a {c}?",
  },
  "ro": {
   "metaTitle.tomorrow": "Vremea în {c} mâine — Prognoză oră cu oră",
@@ -208,7 +248,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Prognoza de weekend pentru {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Prognoza meteo pe 14 zile pentru {c}, {co}: maxime și minime zilnice, condiții și probabilitate de ploaie. Temperaturile variază între {lo}°C și {hi}°C în următoarele două săptămâni.",
-  "hourlyLead": "Vremea oră cu oră pentru {c}, {co} în următoarele 24 de ore: temperatură, probabilitate de ploaie și condiții. În prezent {temp} și {cond}."
+  "hourlyLead": "Vremea oră cu oră pentru {c}, {co} în următoarele 24 de ore: temperatură, probabilitate de ploaie și condiții. În prezent {temp} și {cond}.",
+  "faqQ.tomorrow": "Cum va fi vremea mâine în {c}?",
+  "faqQ.weekend": "Cum va fi vremea în acest weekend în {c}?",
+  "faqQ.14-days": "Care este prognoza meteo pe 14 zile pentru {c}?",
+  "faqQ.hourly": "Care este prognoza meteo pe ore pentru {c}?",
  },
  "pl": {
   "metaTitle.tomorrow": "{c} — pogoda na jutro, prognoza godzinowa",
@@ -227,7 +271,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Prognoza na weekend dla {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Prognoza pogody na 14 dni dla {c}, {co}: dobowe temperatury maksymalne i minimalne, warunki i szansa na opady. Temperatury wahają się od {lo}°C do {hi}°C w ciągu najbliższych dwóch tygodni.",
-  "hourlyLead": "Pogoda godzina po godzinie dla {c}, {co} przez najbliższe 24 godziny: temperatura, szansa na opady i warunki. Obecnie {temp} i {cond}."
+  "hourlyLead": "Pogoda godzina po godzinie dla {c}, {co} przez najbliższe 24 godziny: temperatura, szansa na opady i warunki. Obecnie {temp} i {cond}.",
+  "faqQ.tomorrow": "Jaka będzie jutro pogoda w {c}?",
+  "faqQ.weekend": "Jaka będzie pogoda w ten weekend w {c}?",
+  "faqQ.14-days": "Jaka jest 14-dniowa prognoza pogody dla {c}?",
+  "faqQ.hourly": "Jaka jest godzinowa prognoza pogody dla {c}?",
  },
  "cs": {
   "metaTitle.tomorrow": "{c} — počasí na zítřek, hodinová předpověď",
@@ -246,7 +294,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Víkendová předpověď pro {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Předpověď počasí na 14 dní pro {c}, {co}: denní maxima a minima, podmínky a pravděpodobnost srážek. Teploty se pohybují od {lo}°C do {hi}°C během příštích dvou týdnů.",
-  "hourlyLead": "Počasí hodinu po hodině pro {c}, {co} v příštích 24 hodinách: teplota, pravděpodobnost srážek a stav počasí. Aktuálně {temp}, {cond}."
+  "hourlyLead": "Počasí hodinu po hodině pro {c}, {co} v příštích 24 hodinách: teplota, pravděpodobnost srážek a stav počasí. Aktuálně {temp}, {cond}.",
+  "faqQ.tomorrow": "Jaké bude zítra počasí v {c}?",
+  "faqQ.weekend": "Jaké bude počasí o tomto víkendu v {c}?",
+  "faqQ.14-days": "Jaká je 14denní předpověď počasí pro {c}?",
+  "faqQ.hourly": "Jaká je hodinová předpověď počasí pro {c}?",
  },
  "sk": {
   "metaTitle.tomorrow": "{c} — počasie na zajtra, hodinová predpoveď",
@@ -265,7 +317,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Víkendová predpoveď pre {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Predpoveď počasia na 14 dní pre {c}, {co}: denné maximá a minimá, stav počasia a pravdepodobnosť zrážok. Teploty sa počas nasledujúcich dvoch týždňov pohybujú od {lo}°C do {hi}°C.",
-  "hourlyLead": "Počasie hodinu po hodine pre {c}, {co} počas nasledujúcich 24 hodín: teplota, pravdepodobnosť zrážok a stav počasia. Aktuálne {temp}, {cond}."
+  "hourlyLead": "Počasie hodinu po hodine pre {c}, {co} počas nasledujúcich 24 hodín: teplota, pravdepodobnosť zrážok a stav počasia. Aktuálne {temp}, {cond}.",
+  "faqQ.tomorrow": "Aké bude zajtra počasie v {c}?",
+  "faqQ.weekend": "Aké bude počasie cez tento víkend v {c}?",
+  "faqQ.14-days": "Aká je 14-dňová predpoveď počasia pre {c}?",
+  "faqQ.hourly": "Aká je hodinová predpoveď počasia pre {c}?",
  },
  "sl": {
   "metaTitle.tomorrow": "{c} — vreme za jutri, urna napoved",
@@ -284,7 +340,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Napoved za vikend za {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "14-dnevna vremenska napoved za {c}, {co}: dnevne najvišje in najnižje temperature, vremenske razmere in verjetnost padavin. Temperature se v naslednjih dveh tednih gibljejo med {lo} °C in {hi} °C.",
-  "hourlyLead": "Vreme iz ure v uro za {c}, {co} v naslednjih 24 urah: temperatura, verjetnost padavin in vremenske razmere. Trenutno {temp} in {cond}."
+  "hourlyLead": "Vreme iz ure v uro za {c}, {co} v naslednjih 24 urah: temperatura, verjetnost padavin in vremenske razmere. Trenutno {temp} in {cond}.",
+  "faqQ.tomorrow": "Kakšno bo jutri vreme v {c}?",
+  "faqQ.weekend": "Kakšno bo vreme ta konec tedna v {c}?",
+  "faqQ.14-days": "Kakšna je 14-dnevna vremenska napoved za {c}?",
+  "faqQ.hourly": "Kakšna je urna vremenska napoved za {c}?",
  },
  "hr": {
   "metaTitle.tomorrow": "{c} — vrijeme sutra, prognoza po satima",
@@ -303,7 +363,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Vikend prognoza za {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Vremenska prognoza za 14 dana za {c}, {co}: dnevni maksimumi i minimumi, uvjeti i vjerojatnost oborina. Temperature se kreću od {lo}°C do {hi}°C tijekom sljedeća dva tjedna.",
-  "hourlyLead": "Vrijeme iz sata u sat za {c}, {co} tijekom sljedeća 24 sata: temperatura, vjerojatnost oborina i uvjeti. Trenutačno {temp} i {cond}."
+  "hourlyLead": "Vrijeme iz sata u sat za {c}, {co} tijekom sljedeća 24 sata: temperatura, vjerojatnost oborina i uvjeti. Trenutačno {temp} i {cond}.",
+  "faqQ.tomorrow": "Kakvo će vrijeme biti sutra u {c}?",
+  "faqQ.weekend": "Kakvo će vrijeme biti ovaj vikend u {c}?",
+  "faqQ.14-days": "Kakva je 14-dnevna vremenska prognoza za {c}?",
+  "faqQ.hourly": "Kakva je satna vremenska prognoza za {c}?",
  },
  "bg": {
   "metaTitle.tomorrow": "{c} — времето утре, почасова прогноза",
@@ -322,7 +386,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Прогноза за уикенда за {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "14-дневна прогноза за времето за {c}, {co}: дневни максимуми и минимуми, условия и вероятност за валежи. Температурите са между {lo}°C и {hi}°C през следващите две седмици.",
-  "hourlyLead": "Времето час по час за {c}, {co} през следващите 24 часа: температура, вероятност за валежи и условия. В момента {temp} и {cond}."
+  "hourlyLead": "Времето час по час за {c}, {co} през следващите 24 часа: температура, вероятност за валежи и условия. В момента {temp} и {cond}.",
+  "faqQ.tomorrow": "Какво ще е времето утре в {c}?",
+  "faqQ.weekend": "Какво ще е времето този уикенд в {c}?",
+  "faqQ.14-days": "Каква е 14-дневната прогноза за времето за {c}?",
+  "faqQ.hourly": "Каква е почасовата прогноза за времето за {c}?",
  },
  "hu": {
   "metaTitle.tomorrow": "{c} — holnapi időjárás, órás előrejelzés",
@@ -341,7 +409,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Hétvégi előrejelzés itt: {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "14 napos időjárás-előrejelzés itt: {c}, {co}: napi maximumok és minimumok, körülmények és csapadékesély. A hőmérséklet {lo}°C és {hi}°C között alakul a következő két hétben.",
-  "hourlyLead": "Óránkénti időjárás itt: {c}, {co} a következő 24 órában: hőmérséklet, csapadékesély és körülmények. Jelenleg {temp}, {cond}."
+  "hourlyLead": "Óránkénti időjárás itt: {c}, {co} a következő 24 órában: hőmérséklet, csapadékesély és körülmények. Jelenleg {temp}, {cond}.",
+  "faqQ.tomorrow": "Milyen idő lesz holnap itt: {c}?",
+  "faqQ.weekend": "Milyen idő lesz a hétvégén itt: {c}?",
+  "faqQ.14-days": "Milyen a 14 napos időjárás-előrejelzés erre: {c}?",
+  "faqQ.hourly": "Milyen az óránkénti időjárás-előrejelzés erre: {c}?",
  },
  "lt": {
   "metaTitle.tomorrow": "{c} — oras rytoj, valandinė prognozė",
@@ -360,7 +432,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Savaitgalio prognozė mieste {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "14 dienų orų prognozė mieste {c}, {co}: kiekvienos dienos aukščiausia ir žemiausia temperatūra, sąlygos ir kritulių tikimybė. Artimiausias dvi savaites temperatūra svyruos nuo {lo}°C iki {hi}°C.",
-  "hourlyLead": "Oras valanda po valandos mieste {c}, {co} artimiausias 24 valandas: temperatūra, kritulių tikimybė ir sąlygos. Šiuo metu {temp}, {cond}."
+  "hourlyLead": "Oras valanda po valandos mieste {c}, {co} artimiausias 24 valandas: temperatūra, kritulių tikimybė ir sąlygos. Šiuo metu {temp}, {cond}.",
+  "faqQ.tomorrow": "Koks oras bus rytoj mieste {c}?",
+  "faqQ.weekend": "Koks oras bus šį savaitgalį mieste {c}?",
+  "faqQ.14-days": "Kokia yra 14 dienų orų prognozė {c}?",
+  "faqQ.hourly": "Kokia yra valandinė orų prognozė {c}?",
  },
  "ru": {
   "metaTitle.tomorrow": "Погода в {c} завтра — почасовой прогноз",
@@ -379,7 +455,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Прогноз на выходные для {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Прогноз погоды в {c}, {co} на 14 дней: ежедневные максимумы и минимумы, условия и вероятность дождя. Температура колеблется от {lo}°C до {hi}°C в течение ближайших двух недель.",
-  "hourlyLead": "Почасовая погода в {c}, {co} на ближайшие 24 часа: температура, вероятность дождя и условия. Сейчас {temp} и {cond}."
+  "hourlyLead": "Почасовая погода в {c}, {co} на ближайшие 24 часа: температура, вероятность дождя и условия. Сейчас {temp} и {cond}.",
+  "faqQ.tomorrow": "Какая погода будет завтра в {c}?",
+  "faqQ.weekend": "Какая погода будет в эти выходные в {c}?",
+  "faqQ.14-days": "Какой прогноз погоды на 14 дней для {c}?",
+  "faqQ.hourly": "Какой почасовой прогноз погоды для {c}?",
  },
  "uk": {
   "metaTitle.tomorrow": "Погода в {c} завтра — погодинний прогноз",
@@ -398,7 +478,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Прогноз на вихідні для {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Прогноз погоди в {c}, {co} на 14 днів: щоденні максимуми й мінімуми, умови та ймовірність дощу. Температура коливається від {lo}°C до {hi}°C протягом наступних двох тижнів.",
-  "hourlyLead": "Погода в {c}, {co} по годинах на наступні 24 години: температура, ймовірність дощу та умови. Зараз {temp}, {cond}."
+  "hourlyLead": "Погода в {c}, {co} по годинах на наступні 24 години: температура, ймовірність дощу та умови. Зараз {temp}, {cond}.",
+  "faqQ.tomorrow": "Яка погода буде завтра в {c}?",
+  "faqQ.weekend": "Яка погода буде на ці вихідні в {c}?",
+  "faqQ.14-days": "Який прогноз погоди на 14 днів для {c}?",
+  "faqQ.hourly": "Який погодинний прогноз погоди для {c}?",
  },
  "el": {
   "metaTitle.tomorrow": "Καιρός αύριο σε {c} — Ωριαία πρόγνωση",
@@ -417,7 +501,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Πρόγνωση Σαββατοκύριακου για {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Η πρόγνωση καιρού 14 ημερών για {c}, {co}: ημερήσιες μέγιστες και ελάχιστες, συνθήκες και πιθανότητα βροχής. Οι θερμοκρασίες κυμαίνονται από {lo}°C έως {hi}°C τις επόμενες δύο εβδομάδες.",
-  "hourlyLead": "Ο καιρός ώρα προς ώρα για {c}, {co} τις επόμενες 24 ώρες: θερμοκρασία, πιθανότητα βροχής και συνθήκες. Αυτή τη στιγμή {temp} και {cond}."
+  "hourlyLead": "Ο καιρός ώρα προς ώρα για {c}, {co} τις επόμενες 24 ώρες: θερμοκρασία, πιθανότητα βροχής και συνθήκες. Αυτή τη στιγμή {temp} και {cond}.",
+  "faqQ.tomorrow": "Τι καιρό θα κάνει αύριο στη/στο {c};",
+  "faqQ.weekend": "Τι καιρό θα κάνει αυτό το Σαββατοκύριακο στη/στο {c};",
+  "faqQ.14-days": "Ποια είναι η πρόγνωση καιρού 14 ημερών για {c};",
+  "faqQ.hourly": "Ποια είναι η ωριαία πρόγνωση καιρού για {c};",
  },
  "sv": {
   "metaTitle.tomorrow": "Vädret i {c} imorgon — Timprognos",
@@ -436,7 +524,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Helgprognos för {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "14-dygnsprognos för {c}, {co}: dagliga högsta- och lägstatemperaturer, väder och regnrisk. Temperaturen ligger mellan {lo}°C och {hi}°C de kommande två veckorna.",
-  "hourlyLead": "Väder timme för timme för {c}, {co} de kommande 24 timmarna: temperatur, regnrisk och väder. Just nu {temp} och {cond}."
+  "hourlyLead": "Väder timme för timme för {c}, {co} de kommande 24 timmarna: temperatur, regnrisk och väder. Just nu {temp} och {cond}.",
+  "faqQ.tomorrow": "Hur blir vädret imorgon i {c}?",
+  "faqQ.weekend": "Hur blir vädret i helgen i {c}?",
+  "faqQ.14-days": "Hur ser 14-dagarsprognosen ut för {c}?",
+  "faqQ.hourly": "Hur ser timprognosen ut för {c}?",
  },
  "da": {
   "metaTitle.tomorrow": "Vejret i {c} i morgen — timevis vejrudsigt",
@@ -455,7 +547,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Weekendprognose for {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "14-dages vejrudsigt for {c}, {co}: daglige høj- og lavtemperaturer, vejrforhold og regnrisiko. Temperaturen ligger mellem {lo}°C og {hi}°C de næste to uger.",
-  "hourlyLead": "Vejret time for time i {c}, {co} de næste 24 timer: temperatur, regnrisiko og vejrforhold. Lige nu {temp} og {cond}."
+  "hourlyLead": "Vejret time for time i {c}, {co} de næste 24 timer: temperatur, regnrisiko og vejrforhold. Lige nu {temp} og {cond}.",
+  "faqQ.tomorrow": "Hvordan bliver vejret i morgen i {c}?",
+  "faqQ.weekend": "Hvordan bliver vejret i weekenden i {c}?",
+  "faqQ.14-days": "Hvordan er 14-dages vejrudsigten for {c}?",
+  "faqQ.hourly": "Hvordan er timevejrudsigten for {c}?",
  },
  "fi": {
   "metaTitle.tomorrow": "{c}:n sää huomenna — tuntiennuste",
@@ -474,7 +570,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Viikonlopun ennuste paikkakunnalle {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "{c}:n 14 päivän sääennuste ({co}): päivittäin ylin ja alin lämpötila, sää ja sateen todennäköisyys. Lämpötilat vaihtelevat välillä {lo}–{hi} °C seuraavien kahden viikon aikana.",
-  "hourlyLead": "{c}:n sää tunti tunnilta ({co}) seuraavien 24 tunnin ajalta: lämpötila, sateen todennäköisyys ja sää. Juuri nyt {temp} ja {cond}."
+  "hourlyLead": "{c}:n sää tunti tunnilta ({co}) seuraavien 24 tunnin ajalta: lämpötila, sateen todennäköisyys ja sää. Juuri nyt {temp} ja {cond}.",
+  "faqQ.tomorrow": "Millainen sää on huomenna paikassa {c}?",
+  "faqQ.weekend": "Millainen sää on tänä viikonloppuna paikassa {c}?",
+  "faqQ.14-days": "Millainen on 14 päivän sääennuste kohteelle {c}?",
+  "faqQ.hourly": "Millainen on tuntikohtainen sääennuste kohteelle {c}?",
  },
  "nb": {
   "metaTitle.tomorrow": "Været i {c} i morgen — Timesvarsel",
@@ -493,7 +593,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Helgevarsel for {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "14-dagersvarsel for {c}, {co}: daglige maks- og mintemperaturer, vær og regnsjanse. Temperaturen ligger mellom {lo}°C og {hi}°C de neste to ukene.",
-  "hourlyLead": "Time-for-time-vær for {c}, {co} de neste 24 timene: temperatur, regnsjanse og vær. Nå er det {temp} og {cond}."
+  "hourlyLead": "Time-for-time-vær for {c}, {co} de neste 24 timene: temperatur, regnsjanse og vær. Nå er det {temp} og {cond}.",
+  "faqQ.tomorrow": "Hvordan blir været i morgen i {c}?",
+  "faqQ.weekend": "Hvordan blir været i helgen i {c}?",
+  "faqQ.14-days": "Hvordan er 14-dagersvarselet for {c}?",
+  "faqQ.hourly": "Hvordan er timesvarselet for {c}?",
  },
  "is": {
   "metaTitle.tomorrow": "Veður í {c} á morgun — Klukkustundaspá",
@@ -512,7 +616,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Helgarspá fyrir {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "14 daga veðurspá fyrir {c}, {co}: daglegur hámarks- og lágmarkshiti, skilyrði og líkur á úrkomu. Hiti er á bilinu {lo}°C til {hi}°C næstu tvær vikurnar.",
-  "hourlyLead": "Veður klukkustund fyrir klukkustund í {c}, {co} næstu 24 klukkustundirnar: hiti, líkur á úrkomu og skilyrði. Núna {temp} og {cond}."
+  "hourlyLead": "Veður klukkustund fyrir klukkustund í {c}, {co} næstu 24 klukkustundirnar: hiti, líkur á úrkomu og skilyrði. Núna {temp} og {cond}.",
+  "faqQ.tomorrow": "Hvernig verður veðrið á morgun í {c}?",
+  "faqQ.weekend": "Hvernig verður veðrið um helgina í {c}?",
+  "faqQ.14-days": "Hver er 14 daga veðurspáin fyrir {c}?",
+  "faqQ.hourly": "Hver er klukkustundaspáin fyrir {c}?",
  },
  "lv": {
   "metaTitle.tomorrow": "{c} laikapstākļi rīt — prognoze pa stundām",
@@ -531,7 +639,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Nedēļas nogales prognoze {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "14 dienu laikapstākļu prognoze {c}, {co}: dienas maksimumi un minimumi, debess stāvoklis un lietus iespējamība. Temperatūra nākamajās divās nedēļās svārstās no {lo}°C līdz {hi}°C.",
-  "hourlyLead": "Laikapstākļi pa stundām {c}, {co} nākamo 24 stundu laikā: temperatūra, lietus iespējamība un debess stāvoklis. Pašlaik {temp}, {cond}."
+  "hourlyLead": "Laikapstākļi pa stundām {c}, {co} nākamo 24 stundu laikā: temperatūra, lietus iespējamība un debess stāvoklis. Pašlaik {temp}, {cond}.",
+  "faqQ.tomorrow": "Kādi laikapstākļi būs rīt {c}?",
+  "faqQ.weekend": "Kādi laikapstākļi būs šajā nedēļas nogalē {c}?",
+  "faqQ.14-days": "Kāda ir 14 dienu laika prognoze {c}?",
+  "faqQ.hourly": "Kāda ir stundu laika prognoze {c}?",
  },
  "et": {
   "metaTitle.tomorrow": "{c} ilm homme — tunniprognoos",
@@ -550,7 +662,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Nädalavahetuse prognoos linnale {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "14 päeva ilmaprognoos linnale {c}, {co}: päevased sooja- ja külmakraadid, ilmaolud ja sajuvõimalus. Temperatuur püsib järgmise kahe nädala jooksul vahemikus {lo}°C kuni {hi}°C.",
-  "hourlyLead": "Tunnipõhine ilm linnas {c}, {co} järgmise 24 tunni jooksul: temperatuur, sajuvõimalus ja ilmaolud. Praegu {temp} ja {cond}."
+  "hourlyLead": "Tunnipõhine ilm linnas {c}, {co} järgmise 24 tunni jooksul: temperatuur, sajuvõimalus ja ilmaolud. Praegu {temp} ja {cond}.",
+  "faqQ.tomorrow": "Milline ilm on homme kohas {c}?",
+  "faqQ.weekend": "Milline ilm on sel nädalavahetusel kohas {c}?",
+  "faqQ.14-days": "Milline on 14 päeva ilmaprognoos kohale {c}?",
+  "faqQ.hourly": "Milline on tunnipõhine ilmaprognoos kohale {c}?",
  },
  "tr": {
   "metaTitle.tomorrow": "{c} yarın hava durumu — saatlik tahmin",
@@ -569,7 +685,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "{c}, {co} için hafta sonu tahmini: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "{c}, {co} için 14 günlük hava durumu tahmini: günlük en yüksek ve en düşük sıcaklıklar, koşullar ve yağış olasılığı. Önümüzdeki iki haftada sıcaklıklar {lo}°C ile {hi}°C arasında.",
-  "hourlyLead": "{c}, {co} için önümüzdeki 24 saatlik saat saat hava durumu: sıcaklık, yağış olasılığı ve koşullar. Şu an {temp} ve {cond}."
+  "hourlyLead": "{c}, {co} için önümüzdeki 24 saatlik saat saat hava durumu: sıcaklık, yağış olasılığı ve koşullar. Şu an {temp} ve {cond}.",
+  "faqQ.tomorrow": "Yarın {c} için hava nasıl olacak?",
+  "faqQ.weekend": "Bu hafta sonu {c} için hava nasıl olacak?",
+  "faqQ.14-days": "{c} için 14 günlük hava tahmini nasıl?",
+  "faqQ.hourly": "{c} için saatlik hava tahmini nasıl?",
  },
  "ja": {
   "metaTitle.tomorrow": "{c}の明日の天気 — 1時間ごとの予報",
@@ -588,7 +708,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "{c}（{co}）の週末の天気予報：{days}。",
   "weekendDay": "{day} {range}、{cond}",
   "days14Lead": "{c}（{co}）の14日間天気予報。毎日の最高・最低気温、天候、降水確率がわかります。今後2週間の気温は{lo}°C～{hi}°Cの見込みです。",
-  "hourlyLead": "{c}（{co}）の今後24時間の1時間ごとの天気。気温、降水確率、天候をチェック。現在は{temp}、{cond}です。"
+  "hourlyLead": "{c}（{co}）の今後24時間の1時間ごとの天気。気温、降水確率、天候をチェック。現在は{temp}、{cond}です。",
+  "faqQ.tomorrow": "{c}の明日の天気は？",
+  "faqQ.weekend": "{c}の今週末の天気は？",
+  "faqQ.14-days": "{c}の14日間の天気予報は？",
+  "faqQ.hourly": "{c}の1時間ごとの天気予報は？",
  },
  "zh": {
   "metaTitle.tomorrow": "{c}明天天气 — 每小时预报",
@@ -607,7 +731,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "{c}（{co}）周末预报：{days}。",
   "weekendDay": "{day} {range}，{cond}",
   "days14Lead": "{c}（{co}）14天天气预报：每日最高与最低气温、天气状况及降雨概率。未来两周气温在{lo}°C至{hi}°C之间。",
-  "hourlyLead": "{c}（{co}）未来24小时逐小时天气：气温、降雨概率和天气状况。当前{temp}，{cond}。"
+  "hourlyLead": "{c}（{co}）未来24小时逐小时天气：气温、降雨概率和天气状况。当前{temp}，{cond}。",
+  "faqQ.tomorrow": "{c}明天天气如何？",
+  "faqQ.weekend": "{c}本周末天气如何？",
+  "faqQ.14-days": "{c}的14天天气预报如何？",
+  "faqQ.hourly": "{c}的每小时天气预报如何？",
  },
  "ko": {
   "metaTitle.tomorrow": "{c} 내일 날씨 — 시간별 예보",
@@ -626,7 +754,11 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "{c}, {co}의 주말 예보: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "{c}, {co}의 14일 날씨 예보: 일별 최고·최저 기온, 날씨, 강수 확률. 앞으로 2주간 기온은 {lo}°C에서 {hi}°C 사이입니다.",
-  "hourlyLead": "{c}, {co}의 앞으로 24시간 시간별 날씨: 기온, 강수 확률, 날씨. 현재 {temp}, {cond}."
+  "hourlyLead": "{c}, {co}의 앞으로 24시간 시간별 날씨: 기온, 강수 확률, 날씨. 현재 {temp}, {cond}.",
+  "faqQ.tomorrow": "{c}의 내일 날씨는 어떤가요?",
+  "faqQ.weekend": "{c}의 이번 주말 날씨는 어떤가요?",
+  "faqQ.14-days": "{c}의 14일 날씨 예보는 어떤가요?",
+  "faqQ.hourly": "{c}의 시간별 날씨 예보는 어떤가요?",
  },
  "vi": {
   "metaTitle.tomorrow": "Thời tiết {c} ngày mai — Dự báo theo giờ",
@@ -645,6 +777,10 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "weekendLead": "Dự báo cuối tuần tại {c}, {co}: {days}.",
   "weekendDay": "{day} {range}, {cond}",
   "days14Lead": "Dự báo thời tiết 14 ngày tại {c}, {co}: nhiệt độ cao nhất và thấp nhất mỗi ngày, tình hình thời tiết và khả năng mưa. Nhiệt độ dao động từ {lo}°C đến {hi}°C trong hai tuần tới.",
-  "hourlyLead": "Thời tiết theo từng giờ tại {c}, {co} trong 24 giờ tới: nhiệt độ, khả năng mưa và tình hình thời tiết. Hiện tại {temp} và {cond}."
+  "hourlyLead": "Thời tiết theo từng giờ tại {c}, {co} trong 24 giờ tới: nhiệt độ, khả năng mưa và tình hình thời tiết. Hiện tại {temp} và {cond}.",
+  "faqQ.tomorrow": "Ngày mai thời tiết ở {c} thế nào?",
+  "faqQ.weekend": "Cuối tuần này thời tiết ở {c} thế nào?",
+  "faqQ.14-days": "Dự báo thời tiết 14 ngày cho {c} thế nào?",
+  "faqQ.hourly": "Dự báo thời tiết theo giờ cho {c} thế nào?",
  }
 };

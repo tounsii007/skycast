@@ -379,6 +379,17 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // per-variant visualisations are built up across later iterations.
   if (variant) {
     const vProvenance = provenanceText(lang, cityLoc);
+    // Variant-specific FAQ (localized question + the variant's own lead as answer)
+    // + a stable "current temperature" Q&A, emitted as FAQPage JSON-LD for this URL.
+    const vFaqs = [
+      { q: variantStrings(lang).faqQ[variant](cityLoc), a: vLead ?? summary },
+      faqs[1],
+    ];
+    const vLd = jsonLdScript([
+      breadcrumbLd(city, weatherPrefix),
+      webPageLd({ path: `${weatherPrefix}${cityPath(city)}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
+      faqLd(vFaqs),
+    ]);
     const tomorrow = forecastDays[1];
     const weekendV = forecastDays.filter((d) => { const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay(); return wd === 6 || wd === 0; }).slice(0, 2);
     const localHour = (iso: string) => parseInt(fmtZoned(iso, "en-US", { hour: "2-digit", hour12: false }, fc.timezone) || "0", 10);
@@ -467,7 +478,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
         <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: vLd }} />
         <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
           <Link href="/" className="transition hover:text-ink">{t.home}</Link>
           <span className="mx-1.5 opacity-40">/</span>
@@ -649,7 +660,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         <SeoWorldStrip lang={lang} heading={worldHeading} tipTemplate={worldTipTemplate} weatherPrefix={weatherPrefix} />
         <AdInArticle />
-        <FaqList faqs={faqs} lang={lang} />
+        <FaqList faqs={vFaqs} lang={lang} />
         <AdBanner />
         <AdMobileBanner />
         <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
