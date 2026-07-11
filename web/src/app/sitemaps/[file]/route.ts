@@ -1,6 +1,5 @@
 import { SITE_URL } from "@/lib/site";
-import { pathHreflang } from "@/lib/seo/i18n-seo";
-import { CHUNK, STATIC, nonCityCategories, localizableSet } from "@/lib/seo/sitemap-source";
+import { CHUNK, STATIC, nonCityCategories, sitemapHreflang } from "@/lib/seo/sitemap-source";
 import { cityChunkBoundaries, indexableCityPathsAfter } from "@/lib/db/seo";
 
 /**
@@ -25,11 +24,12 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function urlset(entries: Entry[], lastmod: string, localizable: Set<string>): string {
+function urlset(entries: Entry[], lastmod: string): string {
   const rows = entries
     .map((e) => {
-      const alts = localizable.has(e.path)
-        ? Object.entries(pathHreflang(e.path, SITE_URL))
+      const hl = sitemapHreflang(e.path, SITE_URL);
+      const alts = hl
+        ? Object.entries(hl)
             .map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}"/>`)
             .join("")
         : "";
@@ -85,5 +85,5 @@ export async function GET(_req: Request, ctx: { params: Promise<{ file: string }
   const [, category, chunkStr] = m;
   const entries = await entriesFor(category, Number(chunkStr));
   if (entries === null) return new Response("Not found", { status: 404 });
-  return new Response(urlset(entries, lastmod, localizableSet()), { headers });
+  return new Response(urlset(entries, lastmod), { headers });
 }

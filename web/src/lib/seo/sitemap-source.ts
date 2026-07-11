@@ -17,6 +17,11 @@ import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
 import { EVENT_SLUGS } from "@/lib/seo/events";
 import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
+import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
+import { hasBeachLocale } from "@/lib/seo/beach-i18n";
+import { hasSkiLocale } from "@/lib/seo/ski-i18n";
+import { hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
+import { hasHubLocale } from "@/lib/seo/hub-i18n";
 
 // Google caps a sitemap at 50 000 URLs; we chunk well under that.
 export const CHUNK = 25000;
@@ -198,6 +203,28 @@ export function categoryChunkCount(key: string): number {
 export function localizableSet(): Set<string> {
   buildCategories();
   return cachedLocalizable!;
+}
+
+/**
+ * Per-URL hreflang alternates for the sitemap — or null when the URL has no localized
+ * /<lang>/ variants. Mirrors EXACTLY the <link rel="alternate" hreflang> each page emits,
+ * so the sitemap's language cluster and the on-page signal never disagree:
+ *  - the travel verticals (beach/ski/best-time DETAIL pages) gate on their OWN
+ *    translated-locale set (localizedHreflang + hasXLocale), matching BeachView/SkiView/
+ *    BestTimeView — a language that isn't translated yet (canonicals to EN) is NOT listed;
+ *  - the vertical HUB roots (/beach, /ski, /best-time-to-visit) gate on hasHubLocale,
+ *    matching *-hub.ts;
+ *  - the uniformly-translated families already in the localizable set (country,
+ *    best-weather/<country>, top cities) carry ALL SEO languages (pathHreflang).
+ */
+export function sitemapHreflang(path: string, siteUrl: string): Record<string, string> | null {
+  if (path === "/beach" || path === "/ski" || path === "/best-time-to-visit")
+    return localizedHreflang(path, siteUrl, hasHubLocale);
+  if (path.startsWith("/beach/")) return localizedHreflang(path, siteUrl, hasBeachLocale);
+  if (path.startsWith("/ski/")) return localizedHreflang(path, siteUrl, hasSkiLocale);
+  if (path.startsWith("/best-time-to-visit/"))
+    return localizedHreflang(path, siteUrl, hasBestTimeLocale);
+  return localizableSet().has(path) ? pathHreflang(path, siteUrl) : null;
 }
 
 // Back-compat: the flat non-city list (all categories concatenated) + its chunk count.

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weathervio — DB-Tiefenanalyse Index-Umfang</title>
+<style>
+  :root{
+    --ground:#f5f8fa;--surface:#fff;--surface-2:#eef3f7;--ink:#13232f;--muted:#5a6b78;
+    --faint:#8496a3;--line:#dbe4ea;--line-strong:#c3d0d9;
+    --accent:#0a6bb0;--ok:#0e8a6d;--warn:#b26a12;--bad:#c23350;--violet:#5b52c9;
+    --accent-soft:#e3eff8;--ok-soft:#dcefe6;--warn-soft:#f6ecd9;--bad-soft:#f8e2e7;
+    --shadow:0 1px 2px rgba(19,35,47,.05),0 8px 24px rgba(19,35,47,.06);
+    --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --ground:#0c151d;--surface:#131f29;--surface-2:#182633;--ink:#e7eef4;--muted:#9bacb8;
+    --faint:#6c7d89;--line:#24333f;--line-strong:#31434f;--accent:#4aa3e0;--ok:#4cbf8b;
+    --warn:#d99a3f;--bad:#e56a83;--violet:#9b93ef;--accent-soft:#16303f;--ok-soft:#123227;
+    --warn-soft:#33270f;--bad-soft:#331821;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }}
+  :root[data-theme="dark"]{
+    --ground:#0c151d;--surface:#131f29;--surface-2:#182633;--ink:#e7eef4;--muted:#9bacb8;
+    --faint:#6c7d89;--line:#24333f;--line-strong:#31434f;--accent:#4aa3e0;--ok:#4cbf8b;
+    --warn:#d99a3f;--bad:#e56a83;--violet:#9b93ef;--accent-soft:#16303f;--ok-soft:#123227;
+    --warn-soft:#33270f;--bad-soft:#331821;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --ground:#f5f8fa;--surface:#fff;--surface-2:#eef3f7;--ink:#13232f;--muted:#5a6b78;
+    --faint:#8496a3;--line:#dbe4ea;--line-strong:#c3d0d9;--accent:#0a6bb0;--ok:#0e8a6d;
+    --warn:#b26a12;--bad:#c23350;--violet:#5b52c9;--accent-soft:#e3eff8;--ok-soft:#dcefe6;
+    --warn-soft:#f6ecd9;--bad-soft:#f8e2e7;--shadow:0 1px 2px rgba(19,35,47,.05),0 8px 24px rgba(19,35,47,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 90px}
+  header.top{padding:46px 0 24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+  h1{font-size:clamp(27px,4.4vw,40px);line-height:1.06;margin:0 0 12px;letter-spacing:-.02em;text-wrap:balance;font-weight:800}
+  .lede{font-size:16.5px;color:var(--muted);max-width:66ch;margin:0}
+  .src-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .chip{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);color:var(--muted)}
+  .chip.live{border-color:var(--ok);color:var(--ok)}.chip.live b{color:var(--ok)}
+  .chip b{color:var(--ink)}
+
+  h2.sec{font-size:20px;margin:42px 0 4px;letter-spacing:-.01em;font-weight:750;display:flex;align-items:baseline;gap:10px}
+  h2.sec .tag{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px}
+  .sec-desc{color:var(--muted);font-size:14px;margin:6px 0 18px;max-width:80ch}
+
+  /* headline compare */
+  .heads{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .hcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hcard::before{content:"";position:absolute;inset:0 auto 0 0;width:4px}
+  .hcard.sub::before{background:var(--accent)}.hcard.allow::before{background:var(--ok)}.hcard.no::before{background:var(--bad)}
+  .hcard .n{font-size:clamp(24px,3.2vw,32px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+  .hcard .l{font-size:13px;font-weight:650;margin-top:8px}
+  .hcard .s{font-size:12px;color:var(--muted);margin-top:4px}
+
+  /* funnel */
+  .funnel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+  .frow{display:grid;grid-template-columns:230px 1fr 118px;align-items:center;gap:14px;padding:7px 0}
+  .fbar{height:34px;border-radius:8px;display:flex;align-items:center;padding-left:12px;color:#fff;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;transition:width .9s cubic-bezier(.2,.7,.2,1);min-width:60px;white-space:nowrap}
+  .flabel{font-size:13.5px;font-weight:600}.flabel .sub{display:block;font-size:11.5px;color:var(--faint);font-weight:400;margin-top:1px}
+  .fdrop{font-size:12px;color:var(--bad);text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .fdrop.n{color:var(--faint)}
+
+  .chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+  .bar-row{display:grid;grid-template-columns:120px 1fr 82px;align-items:center;gap:12px;padding:7px 0}
+  .bar-row+.bar-row{border-top:1px solid var(--line)}
+  .bar-label{font-size:13px;font-weight:600}
+  .bar-track{background:var(--surface-2);border-radius:6px;height:22px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;min-width:3px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .bar-val{text-align:right;font-family:var(--mono);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .lens-h{font-size:13px;font-weight:700;margin:0 0 4px}
+  .lens-s{font-size:12px;color:var(--faint);margin:0 0 14px}
+
+  .pyr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+  .pyr-row{display:grid;grid-template-columns:110px 1fr 78px;align-items:center;gap:12px;padding:6px 0}
+  .pyr-track{height:24px;display:flex;justify-content:center}
+  .pyr-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--violet));border-radius:5px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+
+  /* giants */
+  .giants{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .gcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .gcard .flag{font-size:22px}.gcard .gt{font-size:14px;font-weight:700;margin-top:6px}
+  .gbar{height:9px;border-radius:5px;background:var(--surface-2);margin-top:12px;overflow:hidden;display:flex}
+  .gbar .idx{background:var(--ok)}.gbar .no{background:var(--bad)}
+  .gmeta{display:flex;justify-content:space-between;font-size:11.5px;margin-top:7px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .gmeta .a{color:var(--ok)}.gmeta .b{color:var(--bad)}
+
+  /* findings */
+  .finds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .find{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);border-left:3px solid var(--accent)}
+  .find.warn{border-left-color:var(--warn)}.find.good{border-left-color:var(--ok)}
+  .find h4{margin:0 0 7px;font-size:14.5px;font-weight:750}
+  .find p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+  .find b{color:var(--ink)}
+  .find .big{font-family:var(--mono);font-weight:800;color:var(--accent);font-size:15px}
+
+  footer{margin-top:42px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;line-height:1.6}
+  footer code{font-family:var(--mono);color:var(--muted)}
+  @media (max-width:780px){
+    .heads,.giants{grid-template-columns:1fr}
+    .two,.finds{grid-template-columns:1fr}
+    .frow{grid-template-columns:120px 1fr 66px;gap:8px}
+    .flabel .sub{display:none}
+    .wrap{padding:0 16px 70px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Weathervio · Tiefenanalyse gegen die Datenbank</p>
+    <h1>Index-Umfang der Stadt-Ebene — echte Zahlen aus Postgres</h1>
+    <p class="lede">Ausgewertet gegen den laufenden Container <code>skycast-postgres</code> (7,39 Mio Orte), nicht den älteren Datei-Datensatz. Die Stadt-Ebene hat <b>zwei</b> „indexiert"-Zahlen, die um Faktor 9 auseinanderliegen — beide werden hier belegt.</p>
+    <div class="src-chips">
+      <span class="chip live"><b>live · SQL</b> gegen skycast-postgres</span>
+      <span class="chip">7.392.043 Orte · 252 Länder</span>
+      <span class="chip">Gate: <code>places_indexable</code> (Einw. ≥ 1)</span>
+    </div>
+  </header>
+
+  <div class="heads">
+    <div class="hcard sub"><div class="n">410.869</div><div class="l">Im Sitemap eingereicht</div><div class="s">Einw. ≥ 1, dedupliziert — aktiv bei Google angemeldet</div></div>
+    <div class="hcard allow"><div class="n">3.683.213</div><div class="l">Seiten-Ebene erlaubt</div><div class="s">meta robots = index (Einw. ≥ 1 <b>oder</b> Voll-Index-Land)</div></div>
+    <div class="hcard no"><div class="n">833.850</div><div class="l">Auf noindex gesperrt</div><div class="s">Null-Einwohner-Platzhalter in Nicht-Voll-Index-Ländern</div></div>
+  </div>
+
+  <h2 class="sec"><span class="tag">1</span>Der Index-Trichter</h2>
+  <p class="sec-desc">Von 7,4 Mio DB-Zeilen bis zum aktiv eingereichten Set. Jede Stufe zeigt, was wegfällt.</p>
+  <div class="funnel" id="funnel"></div>
+
+  <h2 class="sec"><span class="tag">2</span>Nach Land — zwei Objektive</h2>
+  <p class="sec-desc">Dasselbe Portfolio, zwei Definitionen: „echte Städte" (Sitemap, Einw. ≥ 1) vs. „volle Verwaltungstiefe" (Seiten-Ebene). Die Rangfolgen unterscheiden sich stark.</p>
+  <div class="two">
+    <div class="chart">
+      <p class="lens-h">Sitemap-indexierbar (Einw. ≥ 1)</p>
+      <p class="lens-s">Top 12 · aktiv eingereicht</p>
+      <div id="lensA"></div>
+    </div>
+    <div class="chart">
+      <p class="lens-h">Seiten-Ebene (volle Siedlungstiefe)</p>
+      <p class="lens-s">Top 12 · Voll-Index-Länder</p>
+      <div id="lensB"></div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="tag">3</span>Populations-Pyramide</h2>
+  <p class="sec-desc">Von 410.869 eingereichten Städten sind fast alle Kleinstädte/Dörfer. Distinkte indexierbare Städte je Einwohner-Schwelle.</p>
+  <div class="pyr" id="pyramid"></div>
+
+  <h2 class="sec"><span class="tag">4</span>Die gegateten Giganten</h2>
+  <p class="sec-desc">CN + IN + ID stellen <b>97,4 %</b> aller noindex-Platzhalter — das Gate greift genau dort, wo der „unendliche Dorf-Schwanz" Thin-Content-Risiko erzeugt.</p>
+  <div class="giants" id="giants"></div>
+
+  <h2 class="sec"><span class="tag">5</span>Erkenntnisse &amp; Empfehlungen</h2>
+  <div class="finds" id="finds"></div>
+
+  <footer>
+    SQL-Aggregation gegen <code>skycast-postgres</code> (postgres:17-alpine). „Sitemap-indexierbar" = <code>indexableCityPathCount()</code> in <code>web/src/lib/db/seo.ts</code> (distinkte (country_code, slug), NOT is_shadowed, population ≥ 1). „Seiten-Ebene" ergänzt jede Einwohnerzahl in den 229 <code>FULL_INDEX_COUNTRIES</code>. Rohdaten &amp; Methodik: <code>db-analyse-rohdaten.md</code>, <code>tiefenanalyse-db.md</code>. Sprach-Vervielfachung (×34) nicht eingerechnet — Zahlen sind kanonische x-default-URLs.
+  </footer>
+</div>
+
+<script>
+const fmt=n=>n.toLocaleString('de-DE');
+// FUNNEL
+const F=[
+  ["Orte in der DB","alle Zeilen (inkl. shadowed)",7392043,null,"var(--faint)"],
+  ["Distinkt auflösbar","(Land, Stadt), jede Einw.",4516789,"−1.944.210 shadowed","var(--violet)"],
+  ["Seiten-Ebene erlaubt","Einw. ≥ 1 ODER Voll-Index-Land",3683213,"−833.850 noindex","var(--ok)"],
+  ["Im Sitemap eingereicht","Einw. ≥ 1, dedupliziert",410869,"−3.272.344 nur intern","var(--accent)"],
+];
+const fmax=7392043, fn=document.getElementById('funnel');
+F.forEach(([l,s,v,drop,col])=>{
+  const r=document.createElement('div');r.className='frow';
+  r.innerHTML='<div class="flabel">'+l+'<span class="sub">'+s+'</span></div>'
+    +'<div><div class="fbar" style="width:0;background:'+col+'" data-w="'+(v/fmax*100).toFixed(1)+'">'+fmt(v)+'</div></div>'
+    +'<div class="fdrop'+(drop?'':' n')+'">'+(drop||'—')+'</div>';
+  fn.appendChild(r);
+});
+
+// LENSES
+const A=[["MX",67799],["IT",46984],["FR",33206],["ES",31508],["US",20482],["DE",14214],["AT",12606],["AU",12080],["RO",9662],["PE",8379],["YE",7620],["TR",7516]];
+const B=[["FR",618653],["ES",356356],["DE",168450],["IT",164876],["MX",126037],["PK",114794],["US",106486],["RU",100159],["GB",99133],["CH",58992],["IR",56571],["NP",54098]];
+const NAMES={MX:"Mexiko",IT:"Italien",FR:"Frankreich",ES:"Spanien",US:"USA",DE:"Deutschland",AT:"Österreich",AU:"Australien",RO:"Rumänien",PE:"Peru",YE:"Jemen",TR:"Türkei",PK:"Pakistan",RU:"Russland",GB:"Groß­brit.",CH:"Schweiz",IR:"Iran",NP:"Nepal"};
+function drawLens(id,data,col){
+  const max=data[0][1],wrap=document.getElementById(id);
+  data.forEach(([cc,v])=>{
+    const r=document.createElement('div');r.className='bar-row';
+    r.innerHTML='<div class="bar-label">'+cc+' <span style="color:var(--faint);font-weight:400">'+(NAMES[cc]||'')+'</span></div>'
+      +'<div class="bar-track"><div class="bar-fill" style="width:0;background:'+col+'" data-w="'+(v/max*100).toFixed(1)+'"></div></div>'
+      +'<div class="bar-val">'+fmt(v)+'</div>';
+    wrap.appendChild(r);
+  });
+}
+drawLens('lensA',A,'var(--accent)');
+drawLens('lensB',B,'var(--ok)');
+
+// PYRAMID
+const P=[["Einw. ≥ 1",410869],["≥ 500",182532],["≥ 5.000",66735],["≥ 50.000",12178],["≥ 100.000",6161],["≥ 1 Mio",562]];
+const pmax=410869,py=document.getElementById('pyramid');
+P.forEach(([l,v])=>{
+  const r=document.createElement('div');r.className='pyr-row';
+  r.innerHTML='<div class="bar-label">'+l+'</div>'
+    +'<div class="pyr-track"><div class="pyr-fill" style="width:0" data-w="'+(v/pmax*100).toFixed(1)+'"></div></div>'
+    +'<div class="bar-val">'+fmt(v)+'</div>';
+  py.appendChild(r);
+});
+
+// GIANTS
+const G=[["🇨🇳","China",355104,3064],["🇮🇳","Indien",323872,6626],["🇮🇩","Indonesien",143273,520]];
+const gw=document.getElementById('giants');
+G.forEach(([f,n,all,idx])=>{
+  const no=all-idx, noPct=(no/all*100).toFixed(1);
+  const c=document.createElement('div');c.className='gcard';
+  c.innerHTML='<div class="flag">'+f+'</div><div class="gt">'+n+'</div>'
+    +'<div class="gbar"><div class="idx" style="width:'+(idx/all*100)+'%"></div><div class="no" style="width:'+(no/all*100)+'%"></div></div>'
+    +'<div class="gmeta"><span class="a">'+fmt(idx)+' indexiert</span><span class="b">'+noPct+'% noindex</span></div>'
+    +'<div style="font-size:11.5px;color:var(--faint);margin-top:6px">'+fmt(all)+' Seiten gesamt</div>';
+  gw.appendChild(c);
+});
+
+// FINDINGS
+const FIND=[
+  ["warn","3,27 Mio Seiten fehlen im Sitemap","Einw.-0-Seiten in Voll-Index-Ländern sind per <b>meta robots</b> indexierbar, aber nirgends eingereicht — nur intern verlinkt. Differenz: <span class='big'>3.272.344</span> Seiten. Größter Hebel.","big"],
+  ["good","Gate chirurgisch treffsicher","CN + IN + ID stellen <span class='big'>97,4 %</span> aller noindex-Platzhalter — genau der Dorf-Schwanz mit Thin-Content-Risiko. Rest: 18 Kleinterritorien &lt; 22k.",""],
+  ["","Datei-Datensatz driftet","Sekundärseiten (Luftqualität/Pollen) laufen noch über <code>world-places.ts</code> (175.491) statt DB (<b>182.532</b>) — Migration schaltet <b>+7.041</b> Städte frei.",""],
+  ["","Long Tail frankophon","Seiten-Ebene: Frankreich führt mit <span class='big'>618.653</span> (volle Communes). Sitemap-Ebene: Mexiko führt mit 67.799 — zwei verschiedene Portfolios.",""],
+];
+const fw=document.getElementById('finds');
+FIND.forEach(([cls,h,p])=>{
+  const d=document.createElement('div');d.className='find'+(cls?' '+cls:'');
+  d.innerHTML='<h4>'+h+'</h4><p>'+p+'</p>';
+  fw.appendChild(d);
+});
+
+// animate
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  document.querySelectorAll('.fbar,.bar-fill,.pyr-fill').forEach(el=>{el.style.width=el.dataset.w+'%';});
+}));
+</script>
+
+</body>
+
+</html>

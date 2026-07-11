@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weathervio — Indexierte Seiten in Zahlen</title>
+<style>
+  :root {
+    --ground:#f5f8fa; --surface:#fff; --surface-2:#eef3f7; --ink:#13232f; --muted:#5a6b78;
+    --faint:#8496a3; --line:#dbe4ea; --line-strong:#c3d0d9;
+    --accent:#0a6bb0; --accent-2:#0e8a6d; --accent-soft:#e3eff8;
+    --v-city:#0a6bb0; --v-air:#0e8a6d; --v-pollen:#7a8f1c; --v-compare:#8a5a12;
+    --v-region:#5b52c9; --v-var:#b2478a; --v-travel:#c77d1a; --v-other:#8496a3;
+    --shadow:0 1px 2px rgba(19,35,47,.05),0 8px 24px rgba(19,35,47,.06);
+    --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --ground:#0c151d;--surface:#131f29;--surface-2:#182633;--ink:#e7eef4;--muted:#9bacb8;
+    --faint:#6c7d89;--line:#24333f;--line-strong:#31434f;--accent:#4aa3e0;--accent-2:#4cbf8b;
+    --accent-soft:#16303f;--v-city:#4aa3e0;--v-air:#4cbf8b;--v-pollen:#b6cb4e;--v-compare:#d99a3f;
+    --v-region:#9b93ef;--v-var:#e07ab6;--v-travel:#e0a44a;--v-other:#6c7d89;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }}
+  :root[data-theme="dark"]{
+    --ground:#0c151d;--surface:#131f29;--surface-2:#182633;--ink:#e7eef4;--muted:#9bacb8;
+    --faint:#6c7d89;--line:#24333f;--line-strong:#31434f;--accent:#4aa3e0;--accent-2:#4cbf8b;
+    --accent-soft:#16303f;--v-city:#4aa3e0;--v-air:#4cbf8b;--v-pollen:#b6cb4e;--v-compare:#d99a3f;
+    --v-region:#9b93ef;--v-var:#e07ab6;--v-travel:#e0a44a;--v-other:#6c7d89;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --ground:#f5f8fa;--surface:#fff;--surface-2:#eef3f7;--ink:#13232f;--muted:#5a6b78;
+    --faint:#8496a3;--line:#dbe4ea;--line-strong:#c3d0d9;--accent:#0a6bb0;--accent-2:#0e8a6d;
+    --accent-soft:#e3eff8;--v-city:#0a6bb0;--v-air:#0e8a6d;--v-pollen:#7a8f1c;--v-compare:#8a5a12;
+    --v-region:#5b52c9;--v-var:#b2478a;--v-travel:#c77d1a;--v-other:#8496a3;
+    --shadow:0 1px 2px rgba(19,35,47,.05),0 8px 24px rgba(19,35,47,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 90px}
+  header.top{padding:46px 0 26px;border-bottom:1px solid var(--line);margin-bottom:26px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+  h1{font-size:clamp(28px,4.6vw,42px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em;text-wrap:balance;font-weight:800}
+  .lede{font-size:16.5px;color:var(--muted);max-width:64ch;margin:0}
+  .src-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .chip{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);color:var(--muted)}
+  .chip b{color:var(--ink)}
+  .chip.live{border-color:var(--accent-2);color:var(--accent-2)}
+  .chip.live b{color:var(--accent-2)}
+
+  /* hero tiles */
+  .hero{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 14px}
+  .htile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .htile::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent)}
+  .htile .n{font-size:clamp(26px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+  .htile .l{font-size:12.5px;color:var(--muted);margin-top:7px}
+  .htile .s{font-size:11.5px;color:var(--faint);margin-top:2px}
+
+  h2.sec{font-size:20px;margin:38px 0 4px;letter-spacing:-.01em;font-weight:750;display:flex;align-items:baseline;gap:10px}
+  h2.sec .tag{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px}
+  .sec-desc{color:var(--muted);font-size:14px;margin:6px 0 18px;max-width:80ch}
+
+  /* bar chart */
+  .chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+  .bar-row{display:grid;grid-template-columns:210px 1fr 96px;align-items:center;gap:14px;padding:9px 0}
+  .bar-row + .bar-row{border-top:1px solid var(--line)}
+  .bar-label{font-size:13.5px;font-weight:600}
+  .bar-label .sub{display:block;font-size:11.5px;color:var(--faint);font-weight:400;margin-top:2px}
+  .bar-track{background:var(--surface-2);border-radius:7px;height:26px;position:relative;overflow:hidden}
+  .bar-fill{height:100%;border-radius:7px;min-width:3px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .bar-val{text-align:right;font-family:var(--mono);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+  .lang-pill{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:5px;margin-left:7px;vertical-align:1px;letter-spacing:.02em}
+  .l34{background:var(--accent-soft);color:var(--accent)}
+  .l1{background:var(--surface-2);color:var(--faint)}
+  .chart-note{font-size:12px;color:var(--faint);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+
+  /* vertical highlight cards */
+  .verts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px}
+  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow);position:relative}
+  .vcard .ic{font-size:20px;line-height:1}
+  .vcard .n{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:9px}
+  .vcard .t{font-size:13.5px;font-weight:650;margin-top:2px}
+  .vcard .d{font-size:12px;color:var(--muted);margin-top:5px}
+  .vcard.stripe::after{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--bar,var(--accent))}
+
+  /* two-col info */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 12px;font-size:15px;font-weight:750}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13.5px;border-top:1px solid var(--line)}
+  .kv:first-of-type{border-top:none}
+  .kv .k{color:var(--muted)}
+  .kv .v{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .taglist{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .t-native{font-size:11.5px;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-family:var(--mono)}
+  .t-en{font-size:11.5px;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-family:var(--mono)}
+  .callout{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.55}
+  .callout b{color:var(--ink)}
+
+  footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;line-height:1.6}
+  footer code{font-family:var(--mono);color:var(--muted)}
+  .warn{background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:13px 16px;margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+  .warn b{color:var(--ink)}
+  @media (max-width:760px){
+    .hero{grid-template-columns:repeat(2,1fr)}
+    .cols{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:130px 1fr 78px;gap:9px}
+    .bar-label .sub{display:none}
+    .wrap{padding:0 16px 70px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Weathervio · Index-Umfang in Zahlen</p>
+    <h1>Wie viele Seiten &amp; Städte sind indexiert — pro Kontext, Sprache und Land</h1>
+    <p class="lede">Aufschlüsselung der indexierbaren URLs nach Seitentyp. Die Nicht-Stadt-Kategorien sind live aus den generierten Sitemaps des laufenden Dev-Servers gezählt; die Konstanten stammen direkt aus dem Quellcode.</p>
+    <div class="src-chips">
+      <span class="chip live"><b>live gezählt</b> · /sitemaps/&lt;kategorie&gt;.xml</span>
+      <span class="chip">Quelle: <b>sitemap-source.ts</b>, <b>locations.ts</b></span>
+      <span class="chip">Datensatz: GeoNames cities500 + Admin-Sitze</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="htile"><div class="n">≈ 5,0 Mio</div><div class="l">kanonische indexierbare URLs</div><div class="s">EN / x-default</div></div>
+    <div class="htile"><div class="n">3.258.858</div><div class="l">Stadt-Wetter-Seiten</div><div class="s">/weather/&lt;land&gt;/&lt;stadt&gt;</div></div>
+    <div class="htile"><div class="n">248</div><div class="l">Länder &amp; Territorien</div><div class="s">229 voll-indexiert</div></div>
+    <div class="htile"><div class="n">34</div><div class="l">Sprach-Oberflächen</div><div class="s">EN + 33 nativ</div></div>
+  </div>
+  <div class="warn"><b>Zur Stadt-Zahl:</b> Die primäre <code>/weather</code>-Ebene wird im Sitemap aus Postgres gestreamt — auf diesem Rechner ist die DB nicht erreichbar, daher stammt die <b>3.258.858</b> aus dem Datei-SEO-Datensatz (jeder Ort mit Einwohner ≥ 500 <i>oder</i> Verwaltungssitz), der die Seiten tatsächlich rendert. Alle anderen Zahlen sind live aus dem Sitemap gemessen.</div>
+
+  <h2 class="sec"><span class="tag">1</span>Nach Kontext / Seitentyp</h2>
+  <p class="sec-desc">Kanonische (englische) indexierbare URLs je Kategorie. Das <span class="lang-pill l34">×34</span>-Kennzeichen heißt: Der Seitentyp existiert nativ in allen 34 Sprach-Oberflächen (<code>/de/…</code>, <code>/fr/…</code> …); <span class="lang-pill l1">EN</span> = nur englische SEO-Ebene.</p>
+  <div class="chart" id="chart"></div>
+
+  <h2 class="sec"><span class="tag">2</span>Die genannten Vertikalen</h2>
+  <p class="sec-desc">Genau die Seitentypen aus deiner Frage — jeweils die Anzahl kuratierter bzw. gegateter Orte, mal 34 Sprachen.</p>
+  <div class="verts" id="verts"></div>
+
+  <div class="cols" style="margin-top:30px">
+    <div class="panel">
+      <h3>Nach Sprache</h3>
+      <div class="kv"><span class="k">Locales gesamt</span><span class="v">35</span></div>
+      <div class="kv"><span class="k">SEO-Oberflächen</span><span class="v">34</span></div>
+      <div class="kv"><span class="k">EN (x-default, präfixlos)</span><span class="v">1</span></div>
+      <div class="kv"><span class="k">Nativ präfixiert /&lt;lang&gt;/</span><span class="v">33</span></div>
+      <div class="kv"><span class="k">en-US (nur UI, teilt EN-SEO)</span><span class="v">–</span></div>
+      <p class="callout"><b>×34-Seitentypen</b> (native /&lt;lang&gt;/-Version, indexierbar):</p>
+      <div class="taglist">
+        <span class="t-native">weather</span><span class="t-native">country</span><span class="t-native">air-quality</span>
+        <span class="t-native">pollen</span><span class="t-native">best-weather</span><span class="t-native">best-weather-for-*</span>
+        <span class="t-native">best-time-to-visit</span><span class="t-native">beach</span><span class="t-native">ski</span><span class="t-native">maps</span>
+      </div>
+      <p class="callout"><b>Nur EN</b> (englische SEO-Ebene):</p>
+      <div class="taglist">
+        <span class="t-en">climate</span><span class="t-en">compare</span><span class="t-en">airport</span>
+        <span class="t-en">event-weather</span><span class="t-en">news</span><span class="t-en">weather-records</span>
+        <span class="t-en">outdoor/faq/history</span>
+      </div>
+      <p class="callout">Die Top-10.000 Städte sowie die Länder- und Best-Weather-Hubs tragen explizite <code>hreflang</code>-Alternates über alle 34 Sprachen; der tiefe Schwanz ist pro Sprache per ISR &amp; interne Links indexierbar.</p>
+    </div>
+    <div class="panel">
+      <h3>Nach Land</h3>
+      <div class="kv"><span class="k">Länder / Territorien im Sitemap</span><span class="v">248</span></div>
+      <div class="kv"><span class="k">Voll-indexiert (ganze Siedlungstiefe)</span><span class="v">229</span></div>
+      <div class="kv"><span class="k">Nur Einwohner ≥ 1 gegated</span><span class="v">≈ 3</span></div>
+      <p class="callout"><b>Voll-Index-Länder</b> indexieren <i>jede</i> Siedlung — auch Null-Einwohner-Platzhalter. Das umfasst praktisch die ganze Welt: US, DE, FR, GB, JP, TN, ES, IT, BR, RU, alle afrikanischen &amp; MENA-Staaten, Süd-/Zentralasien usw.</p>
+      <p class="callout"><b>Bewusst nur Einwohner ≥ 1</b> (Null-Einwohner-Dörfer bleiben <code>noindex</code>, um den riesigen Schwanz zu begrenzen):</p>
+      <div class="taglist">
+        <span class="t-en">🇨🇳 China</span><span class="t-en">🇮🇳 Indien</span><span class="t-en">🇮🇩 Indonesien</span>
+      </div>
+      <p class="callout">Städte mit <b>Einwohner ≥ 500</b> (treibt Luftqualität, Pollen, outdoor/faq/history): <b>175.491</b>. Städte mit <b>Einwohner ≥ 50.000</b> (treibt die Zeitfenster-Varianten): <b>12.069</b>.</p>
+    </div>
+  </div>
+
+  <footer>
+    Nicht-Stadt-Kategorien live gemessen am Dev-Server (Port 3000), Chunk für Chunk bis zum letzten. Stadt-Bulk = Datei-Datensatz-Header aus <code>world-places.ts</code>. Konstanten aus <code>seo/sitemap-source.ts</code>, <code>seo/locations.ts</code> (FULL_INDEX_COUNTRIES, cityPathsAbovePop), <code>proxy.ts</code> (SEO_LANGS), <code>i18n.tsx</code> (LOCALES), <code>travel-data.ts</code> (SKI/BEACHES).<br>
+    „Kanonisch" = die eine x-default-URL je Seite; die multilinguale Oberfläche vervielfacht die ×34-Typen über bis zu 34 Sprachen.
+  </footer>
+</div>
+
+<script>
+const fmt = n => n.toLocaleString('de-DE');
+// [label, sub, value, langMode(34|1), colorVar]
+const BARS = [
+  ["Städte · /weather", "primäre Ebene (DB-Bulk)", 3258858, 34, "--v-city"],
+  ["Regionen &amp; Namens-Twins", "region-qualifizierte Seiten", 651877, 0, "--v-region"],
+  ["Varianten", "outdoor/faq/history + Zeitfenster", 574749, 1, "--v-var"],
+  ["Luftqualität", "Städte mit Einw. ≥ 500", 175491, 34, "--v-air"],
+  ["Pollen", "Städte mit Einw. ≥ 500", 175491, 34, "--v-pollen"],
+  ["Vergleiche", "Stadt-vs-Stadt", 150000, 1, "--v-other"],
+  ["Flughäfen", "IATA-Seiten", 8606, 1, "--v-other"],
+  ["Vergleich-Picks", "kuratierte Paare", 4186, 1, "--v-other"],
+  ["Reise", "Reisezeit + Ski + Strand", 2800, 34, "--v-travel"],
+  ["Klima", "Top-Städte, ERA5", 1990, 1, "--v-other"],
+  ["Bestes Wetter", "Land-Ranking + Rekorde + Aktiv.", 501, 34, "--v-other"],
+  ["Länder-Hubs", "/country/<land>", 248, 34, "--v-other"],
+  ["Karten", "5 Layer", 5, 34, "--v-other"],
+  ["News", "Redaktion", 3, 1, "--v-other"],
+  ["Events", "Veranstaltungen", 3, 1, "--v-other"],
+];
+const maxLog = Math.log10(3258858);
+const minLog = Math.log10(3);
+const chart = document.getElementById('chart');
+BARS.forEach(([label, sub, val, lang, col]) => {
+  // log scale so the small categories are still visible next to the 3.2M bulk
+  const pct = ((Math.log10(val) - minLog) / (maxLog - minLog)) * 100;
+  const pill = lang === 34 ? '<span class="lang-pill l34">×34</span>' : (lang === 1 ? '<span class="lang-pill l1">EN</span>' : '');
+  const row = document.createElement('div');
+  row.className = 'bar-row';
+  row.innerHTML =
+    '<div class="bar-label">'+label+pill+'<span class="sub">'+sub+'</span></div>'
+    + '<div class="bar-track"><div class="bar-fill" style="width:0;background:var('+col+')" data-w="'+pct.toFixed(1)+'"></div></div>'
+    + '<div class="bar-val">'+fmt(val)+'</div>';
+  chart.appendChild(row);
+});
+const cn = document.createElement('div');
+cn.className = 'chart-note';
+cn.innerHTML = 'Balken auf <b>logarithmischer</b> Skala (Werte reichen von 3 bis 3,26 Mio). Zahlen rechts sind exakt. Regionen/Varianten sind interne, aber indexierte Seiten.';
+chart.appendChild(cn);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  document.querySelectorAll('.bar-fill').forEach(f=>{f.style.width=f.dataset.w+'%';});
+}));
+
+// verticals
+const VERTS = [
+  ["🏖️","685","Strand-Orte","/beach/<ort> · +34 Sprachen","--v-air"],
+  ["⛷️","112","Ski-Resorts","/ski/<resort> · +34 Sprachen","--v-region"],
+  ["🗓️","≈ 2.004","Beste Reisezeit","1.990 Städte + 14 Urlaubsinseln","--v-travel"],
+  ["🌫️","175.491","Luftqualität","Städte mit Einw. ≥ 500 · ×34","--v-air"],
+  ["🌾","175.491","Pollen","Städte mit Einw. ≥ 500 · ×34","--v-pollen"],
+  ["🏔️","1.990","Klima","Top-Städte (ERA5) · EN","--v-city"],
+];
+const vwrap = document.getElementById('verts');
+VERTS.forEach(([ic,n,t,d,col])=>{
+  const c=document.createElement('div');
+  c.className='vcard stripe';
+  c.style.setProperty('--bar','var('+col+')');
+  c.innerHTML='<div class="ic">'+ic+'</div><div class="n">'+n+'</div><div class="t">'+t+'</div><div class="d">'+d+'</div>';
+  vwrap.appendChild(c);
+});
+</script>
+
+</body>
+
+</html>

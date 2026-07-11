@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weathervio — Ansichten & Indexierung</title>
+<style>
+  :root {
+    --ground: #f5f8fa;
+    --surface: #ffffff;
+    --surface-2: #eef3f7;
+    --ink: #13232f;
+    --muted: #5a6b78;
+    --faint: #8496a3;
+    --line: #dbe4ea;
+    --line-strong: #c3d0d9;
+    --accent: #0a6bb0;
+    --accent-soft: #e3eff8;
+    --ok: #16875a;
+    --ok-soft: #dcefe6;
+    --warn: #b26a12;
+    --warn-soft: #f6ecd9;
+    --bad: #c23350;
+    --bad-soft: #f8e2e7;
+    --cond: #5b52c9;
+    --cond-soft: #e8e6f7;
+    --shadow: 0 1px 2px rgba(19,35,47,.05), 0 8px 24px rgba(19,35,47,.06);
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", "Consolas", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0c151d;
+      --surface: #131f29;
+      --surface-2: #182633;
+      --ink: #e7eef4;
+      --muted: #9bacb8;
+      --faint: #6c7d89;
+      --line: #24333f;
+      --line-strong: #31434f;
+      --accent: #4aa3e0;
+      --accent-soft: #16303f;
+      --ok: #4cbf8b;
+      --ok-soft: #123227;
+      --warn: #d99a3f;
+      --warn-soft: #33270f;
+      --bad: #e56a83;
+      --bad-soft: #331821;
+      --cond: #9b93ef;
+      --cond-soft: #1e1c39;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0c151d; --surface: #131f29; --surface-2: #182633; --ink: #e7eef4;
+    --muted: #9bacb8; --faint: #6c7d89; --line: #24333f; --line-strong: #31434f;
+    --accent: #4aa3e0; --accent-soft: #16303f; --ok: #4cbf8b; --ok-soft: #123227;
+    --warn: #d99a3f; --warn-soft: #33270f; --bad: #e56a83; --bad-soft: #331821;
+    --cond: #9b93ef; --cond-soft: #1e1c39;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"] {
+    --ground: #f5f8fa; --surface: #ffffff; --surface-2: #eef3f7; --ink: #13232f;
+    --muted: #5a6b78; --faint: #8496a3; --line: #dbe4ea; --line-strong: #c3d0d9;
+    --accent: #0a6bb0; --accent-soft: #e3eff8; --ok: #16875a; --ok-soft: #dcefe6;
+    --warn: #b26a12; --warn-soft: #f6ecd9; --bad: #c23350; --bad-soft: #f8e2e7;
+    --cond: #5b52c9; --cond-soft: #e8e6f7;
+    --shadow: 0 1px 2px rgba(19,35,47,.05), 0 8px 24px rgba(19,35,47,.06);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: var(--sans); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 96px; }
+
+  /* ---- Header ---- */
+  header.top {
+    padding: 48px 0 28px; border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin: 0 0 12px;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .eyebrow::before {
+    content: ""; width: 22px; height: 2px; background: var(--accent); display: inline-block;
+  }
+  h1 {
+    font-size: clamp(30px, 5vw, 46px); line-height: 1.04; margin: 0 0 14px;
+    letter-spacing: -.02em; text-wrap: balance; font-weight: 800;
+  }
+  .lede { font-size: 17px; color: var(--muted); max-width: 62ch; margin: 0; }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;
+  }
+  .chip {
+    font-size: 12.5px; padding: 6px 12px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line-strong);
+    color: var(--muted); display: inline-flex; align-items: center; gap: 7px;
+  }
+  .chip b { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 700; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+  .chip code { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+
+  /* ---- Stat tiles ---- */
+  .tiles {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 4px 0 34px;
+  }
+  .tile {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 18px 16px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .tile::before {
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background: var(--accent);
+  }
+  .tile.ok::before { background: var(--ok); }
+  .tile.bad::before { background: var(--bad); }
+  .tile.cond::before { background: var(--cond); }
+  .tile .n { font-size: 30px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .tile .l { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+  /* ---- Legend ---- */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 18px; padding: 16px 18px; margin-bottom: 30px;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+    font-size: 13px; align-items: center;
+  }
+  .legend .lg-title { font-weight: 700; font-size: 12px; letter-spacing:.05em; text-transform: uppercase; color: var(--faint); }
+  .legend-item { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+
+  /* ---- Filter ---- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .filters button {
+    font-family: var(--sans); font-size: 13px; font-weight: 600;
+    padding: 8px 15px; border-radius: 999px; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--line-strong); color: var(--muted);
+    transition: all .15s ease;
+  }
+  .filters button:hover { border-color: var(--accent); color: var(--accent); }
+  .filters button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  :root[data-theme="dark"] .filters button.active,
+  @media (prefers-color-scheme: dark) { }
+  .filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---- Sections ---- */
+  section.grp { margin-bottom: 40px; scroll-margin-top: 20px; }
+  .grp-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+  .grp-head .idx {
+    font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 700;
+    background: var(--accent-soft); padding: 2px 9px; border-radius: 6px;
+  }
+  .grp-head h2 { font-size: 20px; margin: 0; letter-spacing: -.01em; font-weight: 750; }
+  .grp-desc { color: var(--muted); font-size: 14px; margin: 6px 0 16px; max-width: 78ch; }
+
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  thead th {
+    text-align: left; font-size: 11px; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--faint); font-weight: 700; padding: 12px 16px; border-bottom: 1px solid var(--line);
+    background: var(--surface-2); position: sticky; top: 0;
+  }
+  tbody td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-2); }
+  .view-name { font-weight: 650; color: var(--ink); }
+  .view-note { display: block; color: var(--faint); font-size: 12.5px; margin-top: 3px; font-weight: 400; }
+  a.url {
+    font-family: var(--mono); font-size: 12.5px; color: var(--accent); text-decoration: none;
+    word-break: break-all; border-bottom: 1px dotted var(--line-strong); padding-bottom: 1px;
+  }
+  a.url:hover { border-bottom-color: var(--accent); }
+  a.url:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  a.url .base { color: var(--faint); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap; letter-spacing: .02em;
+  }
+  .badge::before { content:""; width: 7px; height: 7px; border-radius: 50%; }
+  .b-ok  { background: var(--ok-soft); color: var(--ok); }
+  .b-ok::before { background: var(--ok); }
+  .b-bad { background: var(--bad-soft); color: var(--bad); }
+  .b-bad::before { background: var(--bad); }
+  .b-cond { background: var(--cond-soft); color: var(--cond); }
+  .b-cond::before { background: var(--cond); }
+  .status-cell { white-space: nowrap; }
+
+  tr.is-hidden { display: none; }
+
+  footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; }
+  footer code { font-family: var(--mono); color: var(--muted); }
+  .note-box {
+    background: var(--accent-soft); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; margin: 26px 0 30px; font-size: 13.5px; color: var(--muted);
+  }
+  .note-box b { color: var(--ink); }
+  .note-box code { font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+
+  @media (max-width: 720px) {
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .wrap { padding: 0 16px 72px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Weathervio · Ansichts- & Indexierungs-Karte</p>
+    <h1>Alle Ansichten der App — mit Beispiel-Städten und Index-Status</h1>
+    <p class="lede">Jede öffentliche Route der Weathervio-Web-App, gruppiert nach Funktion, mit einem klickbaren <code>localhost</code>-Beispiel und der Angabe, ob Google die Seite indexieren darf.</p>
+    <div class="meta-row">
+      <span class="chip"><span class="dot"></span>Dev-Server <b>läuft</b> · <code>http://localhost:3000</code></span>
+      <span class="chip"><b>35</b>&nbsp;Sprachen</span>
+      <span class="chip">EN = ohne Präfix · 33× nativ <code>/&lt;lang&gt;/</code></span>
+      <span class="chip">Quelle: <code>proxy.ts</code> · <code>seo/robots.ts</code></span>
+    </div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile ok"><div class="n" id="t-ok">0</div><div class="l">Ansichts­typen indexiert</div></div>
+    <div class="tile cond"><div class="n" id="t-cond">0</div><div class="l">Bedingt indexiert (Gate)</div></div>
+    <div class="tile bad"><div class="n" id="t-bad">0</div><div class="l">Auf noindex gesetzt</div></div>
+    <div class="tile"><div class="n" id="t-all">0</div><div class="l">Ansichtstypen gesamt</div></div>
+  </div>
+
+  <div class="legend">
+    <span class="lg-title">Status</span>
+    <span class="legend-item"><span class="badge b-ok">INDEX</span> wird indexiert</span>
+    <span class="legend-item"><span class="badge b-cond">GATE</span> indexiert nur oberhalb einer Schwelle</span>
+    <span class="legend-item"><span class="badge b-bad">NOINDEX</span> bewusst aus dem Index gehalten</span>
+  </div>
+
+  <div class="filters" id="filters">
+    <button data-f="all" class="active">Alle anzeigen</button>
+    <button data-f="ok">Nur indexiert</button>
+    <button data-f="cond">Nur mit Gate</button>
+    <button data-f="bad">Nur noindex</button>
+  </div>
+
+  <div class="note-box">
+    <b>So liest sich der Status.</b> Zwei Routen-Familien: die <b>SEO-Ebene</b> (<code>weather, country, air-quality, pollen, best-weather*, best-time-to-visit, beach, ski, maps</code>) — Englisch ohne Präfix als x-default, 33 weitere Sprachen nativ unter <code>/&lt;lang&gt;/</code>. Und die <b>App-Ansichten</b> — im Browser immer mit Sprach-Präfix (<code>/en/…</code>, <code>/de/…</code>), Canonical bleibt die präfixlose Form. Bevölkerungs-Gates: Stadt-Wetter ab <b>pop ≥ 1</b> (bzw. alles in „Full-Index-Ländern"), Zeit-Varianten ab <b>50 000</b>, Sekundärseiten ab <b>500</b>.
+  </div>
+
+  <div id="groups"></div>
+
+  <footer>
+    Generiert aus dem Quellcode von <code>web/src/app</code> · Index-Logik verifiziert gegen <code>seo/robots.ts</code>, <code>seo/locations.ts</code> (FULL_INDEX_COUNTRIES, cityIsIndexable), <code>forecast-variant.ts</code> und live gegen den laufenden Dev-Server auf Port 3000.<br>
+    Beispiel-Links öffnen sich auf deinem Rechner. Startet der Server auf einem anderen Port (Standard laut <code>web/.claude/launch.json</code> ist <code>3333</code>), Port oben anpassen.
+  </footer>
+</div>
+
+<script>
+const GROUPS = [
+  {
+    idx: "A", title: "Kern-Dashboard & App-Ansichten",
+    desc: "Die interaktive Wetter-App. Diese Routen erzwingen im URL-Balken ein Sprach-Präfix (Redirect auf /en/, /de/ …); der Canonical bleibt die präfixlose Form. Alle indexiert außer der Suche.",
+    rows: [
+      ["Start / Dashboard", "/", "ok", "Standort-Erkennung beim Öffnen"],
+      ["Stündlich", "/hourly", "ok", "48-Stunden-Tabelle"],
+      ["Radar- / Interaktive Karte", "/map", "ok", "Live-Radar, Layer-Umschalter"],
+      ["Unwetter & Warnungen", "/severe", "ok", "Amtliche Alerts (DWD/NWS/JMA…)"],
+      ["Langfrist-Prognose", "/longrange", "ok", "14–45 Tage, Ensemble"],
+      ["Ausblick", "/outlook", "ok", "optionaler Slug-Zusatz"],
+      ["KI-Copilot", "/copilot", "ok", "Wetter-Chat-Assistent"],
+      ["Reisemodus", "/travel", "ok", "Orte in der Nähe"],
+      ["Luftfahrt / METAR", "/aviation", "ok", "Flugwetter-Übersicht"],
+      ["Pro", "/pro", "ok", "Profi-Funktionen"],
+      ["Suche", "/search", "bad", "noindex, follow — dünne Ergebnis-Seite"],
+    ]
+  },
+  {
+    idx: "B", title: "Vertrauens- & Rechtsseiten",
+    desc: "E-E-A-T- und Pflicht-Seiten. Vollständig indexiert.",
+    rows: [
+      ["Über uns", "/about", "ok", ""],
+      ["Kontakt", "/contact", "ok", ""],
+      ["Impressum", "/imprint", "ok", ""],
+      ["Datenschutz", "/privacy", "ok", ""],
+    ]
+  },
+  {
+    idx: "C", title: "Stadt-Wetter — primäre SEO-Ebene",
+    desc: "Der größte Routen-Baum (~1,15 Mio+ kanonische URLs). Indexiert ab Bevölkerung ≥ 1 oder komplett für „Full-Index-Länder" (US, DE, FR, GB, JP, TN … + weltweite Ausbau-Länder). Nur die ~849 k Null-Einwohner-Platzhalter außerhalb dieser Länder sind noindex.",
+    rows: [
+      ["Stadt-Wetter (Großstadt)", "/weather/germany/berlin", "ok", "pop ≥ 1 → indexiert"],
+      ["Stadt-Wetter (weltweit)", "/weather/japan/tokyo", "ok", ""],
+      ["Stadt-Wetter (Full-Index-Land)", "/weather/united-states/new-york-city", "ok", "ganze Siedlungstiefe indexiert"],
+      ["Kleinstort (Platzhalter, Nicht-Full-Index-Land)", "/weather/india/&lt;dorf&gt;", "bad", "pop = 0 → noindex, follow"],
+      ["Zeit-Variante · morgen", "/weather/germany/berlin/tomorrow", "cond", "nur pop ≥ 50 000"],
+      ["Zeit-Variante · Wochenende", "/weather/germany/berlin/weekend", "cond", "nur pop ≥ 50 000"],
+      ["Zeit-Variante · 14 Tage", "/weather/germany/berlin/14-days", "cond", "nur pop ≥ 50 000"],
+      ["Zeit-Variante · stündlich", "/weather/germany/berlin/hourly", "cond", "nur pop ≥ 50 000"],
+      ["Lokalisiert (nativ, 33 Sprachen)", "/de/weather/germany/berlin", "ok", "spiegelt EN-Gate 1:1"],
+    ]
+  },
+  {
+    idx: "D", title: "Sekundäre Stadt-Seiten (Gate ab pop 500)",
+    desc: "Zusatz-Ebenen pro Stadt. Indexiert ab Bevölkerung ≥ 500 (seoRobots-Default), darunter noindex, follow. Die Hub-Wurzeln /air-quality und /pollen sind bewusst noindex, nofollow.",
+    rows: [
+      ["Luftqualität (Stadt)", "/air-quality/germany/berlin", "cond", "pop ≥ 500"],
+      ["Luftqualität — Hub-Wurzel", "/air-quality", "bad", "noindex, nofollow"],
+      ["Pollen (Stadt)", "/pollen/germany/berlin", "cond", "pop ≥ 500"],
+      ["Pollen — Hub-Wurzel", "/pollen", "bad", "noindex, nofollow"],
+      ["Outdoor / Aktivität (Stadt)", "/outdoor/germany/berlin", "cond", "pop ≥ 500"],
+      ["FAQ (Stadt)", "/faq/germany/berlin", "cond", "pop ≥ 500"],
+      ["Verlauf / History (Stadt)", "/history/germany/berlin", "cond", "pop ≥ 500"],
+      ["Klima (Stadt, Ein-Segment-Slug)", "/climate/berlin", "cond", "pop-Gate über seoRobots"],
+    ]
+  },
+  {
+    idx: "E", title: "Städtevergleich",
+    desc: "Nur die kanonische Richtung eines Paares wird indexiert; die umgekehrte Reihenfolge und länder-qualifizierte Formen zeigen per Canonical auf die eine indexierte URL und sind noindex, follow.",
+    rows: [
+      ["Vergleich — kanonisch (sortiert)", "/compare/berlin-vs-hamburg", "ok", "die eine indexierte Richtung"],
+      ["Vergleich — umgekehrt / Variante", "/compare/hamburg-vs-berlin", "bad", "noindex, follow → Canonical"],
+      ["Vergleich — Hub-Wurzel", "/compare", "ok", "Vergleichs-Startseite"],
+    ]
+  },
+  {
+    idx: "F", title: "Länder- & Geografie-Hubs",
+    desc: "Übersichts- und Länder-Seiten, die tiefer in den Stadt-Baum verlinken. Indexiert. Ausnahme: /best-weather-Wurzel ist noindex.",
+    rows: [
+      ["Länder-Verzeichnis", "/countries", "ok", ""],
+      ["Länder-Seite", "/country/germany", "ok", "lokalisiert: /de/country/germany"],
+      ["Städte-Verzeichnis", "/cities", "ok", ""],
+      ["Wetter-Rekorde (Land)", "/weather-records/germany", "ok", ""],
+      ["Bestes Wetter — Hub-Wurzel", "/best-weather", "bad", "noindex, nofollow"],
+      ["Bestes Wetter — Region/Land", "/best-weather/germany", "ok", "lokalisiert: /de/best-weather/germany"],
+    ]
+  },
+  {
+    idx: "G", title: "Reise- & Themen-Hubs (client-lokalisiert)",
+    desc: "Kuratierte Vertikalen mit eigenen SVG-Hero-Szenen. Hub-Wurzel und Detailseiten indexiert; native Sprach-Varianten unter /<lang>/.",
+    rows: [
+      ["Strand — Hub", "/beach", "ok", ""],
+      ["Strand — Ziel", "/beach/maldives", "ok", "auch /beach/bali, /beach/nice-cote-d-azur…"],
+      ["Ski — Hub", "/ski", "ok", ""],
+      ["Ski — Resort", "/ski/zermatt", "ok", "auch /ski/chamonix, /ski/st-anton…"],
+      ["Beste Reisezeit — Hub", "/best-time-to-visit", "ok", ""],
+      ["Beste Reisezeit — Ziel", "/best-time-to-visit/bali", "ok", "Urlaubs-Aliase: mallorca, santorini…"],
+      ["Bestes Wetter zum Wandern", "/best-weather-for-hiking", "ok", "lokalisiert: /de/…"],
+      ["Bestes Wetter zum Laufen", "/best-weather-for-running", "ok", ""],
+      ["Bestes Wetter zum Radfahren", "/best-weather-for-cycling", "ok", ""],
+      ["Bestes Wetter zum Campen", "/best-weather-for-camping", "ok", ""],
+      ["Bestes Wetter zum Grillen", "/best-weather-for-grilling", "ok", ""],
+    ]
+  },
+  {
+    idx: "H", title: "Ereignis, Flughafen & News",
+    desc: "Anlassbezogene Einzelseiten. Indexiert.",
+    rows: [
+      ["Event-Wetter", "/event-weather/oktoberfest", "ok", "Veranstaltungs-Prognose"],
+      ["Flughafen (IATA)", "/airport/fra", "ok", "Kleinschreibung; auch /airport/jfk"],
+      ["News-Artikel", "/news/&lt;slug&gt;", "ok", "Wetter-Redaktion"],
+    ]
+  },
+  {
+    idx: "I", title: "Karten-SEO (Layer)",
+    desc: "Statische Karten-Landingpages je Layer, plus native Sprach-Varianten unter /<lang>/maps/. Indexiert.",
+    rows: [
+      ["Karte — Regen", "/maps/rain", "ok", "lokalisiert: /de/maps/rain"],
+      ["Karte — Wind", "/maps/wind", "ok", ""],
+      ["Karte — Wolken", "/maps/clouds", "ok", ""],
+      ["Karte — Temperatur", "/maps/temperature", "ok", ""],
+      ["Karte — Blitze", "/maps/lightning", "ok", ""],
+    ]
+  },
+  {
+    idx: "J", title: "Lokalisierte App-Ansichts-Wurzeln (/&lt;lang&gt;/)",
+    desc: "Die nativen /<lang>/-Gegenstücke der Hub-Wurzeln aus Gruppe D/F spiegeln deren noindex, damit hreflang nie von einer indexierten auf eine noindex-Alternative zeigt.",
+    rows: [
+      ["Luftqualität-Wurzel (DE)", "/de/air-quality", "bad", "noindex, nofollow"],
+      ["Pollen-Wurzel (DE)", "/de/pollen", "bad", "noindex, nofollow"],
+      ["Bestes-Wetter-Wurzel (DE)", "/de/best-weather", "bad", "noindex, nofollow"],
+    ]
+  },
+];
+
+const BASE = "http://localhost:3000";
+const badgeMap = {
+  ok:   ['b-ok', 'INDEX'],
+  cond: ['b-cond', 'GATE'],
+  bad:  ['b-bad', 'NOINDEX'],
+};
+
+function renderUrl(path) {
+  // path may contain &lt; placeholders — keep as text, no link if placeholder
+  const isPlaceholder = path.includes('&lt;');
+  const full = BASE + path;
+  if (isPlaceholder) {
+    return '<span class="url"><span class="base">'+BASE+'</span>'+path+'</span>';
+  }
+  return '<a class="url" href="'+full+'" target="_blank" rel="noopener"><span class="base">'+BASE+'</span>'+path+'</a>';
+}
+
+const container = document.getElementById('groups');
+let counts = { ok:0, cond:0, bad:0, all:0 };
+
+GROUPS.forEach(g => {
+  const sec = document.createElement('section');
+  sec.className = 'grp';
+  let rows = '';
+  g.rows.forEach(r => {
+    const [name, path, status, note] = r;
+    counts[status]++; counts.all++;
+    const [cls, label] = badgeMap[status];
+    rows += '<tr data-status="'+status+'">'
+      + '<td><span class="view-name">'+name+'</span>'+(note?'<span class="view-note">'+note+'</span>':'')+'</td>'
+      + '<td>'+renderUrl(path)+'</td>'
+      + '<td class="status-cell"><span class="badge '+cls+'">'+label+'</span></td>'
+      + '</tr>';
+  });
+  sec.innerHTML =
+    '<div class="grp-head"><span class="idx">'+g.idx+'</span><h2>'+g.title+'</h2></div>'
+    + '<p class="grp-desc">'+g.desc+'</p>'
+    + '<div class="table-scroll"><table>'
+    + '<thead><tr><th>Ansicht</th><th>Beispiel-URL (localhost)</th><th>Status</th></tr></thead>'
+    + '<tbody>'+rows+'</tbody></table></div>';
+  container.appendChild(sec);
+});
+
+document.getElementById('t-ok').textContent = counts.ok;
+document.getElementById('t-cond').textContent = counts.cond;
+document.getElementById('t-bad').textContent = counts.bad;
+document.getElementById('t-all').textContent = counts.all;
+
+// Filter
+const fbar = document.getElementById('filters');
+fbar.addEventListener('click', e => {
+  const btn = e.target.closest('button'); if (!btn) return;
+  fbar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = btn.dataset.f;
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    tr.classList.toggle('is-hidden', f !== 'all' && tr.dataset.status !== f);
+  });
+  // hide empty sections
+  document.querySelectorAll('section.grp').forEach(sec => {
+    const anyVisible = [...sec.querySelectorAll('tbody tr')].some(tr => !tr.classList.contains('is-hidden'));
+    sec.style.display = anyVisible ? '' : 'none';
+  });
+});
+</script>
+
+</body>
+
+</html>
