@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
+import { AdInArticle } from "@/components/ads";
 
 export const revalidate = 1800;
 
@@ -97,6 +98,10 @@ export default async function FaqPage({ params }: Props) {
           <Link href={cityPath(city).replace("/weather/", "/outdoor/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:text-ink hover:ring-1 hover:ring-brand/30">Outdoor score</Link>
         </div>
       </section>
+
+      {/* Native in-article unit at the very end — no banner on the Q&A page, just one
+          discreet native ad after the answers + related links. */}
+      <AdInArticle />
     </div>
   );
 }

@@ -25,6 +25,7 @@ import { BeachScene } from "@/components/seo/BeachScene";
 import { SeaTideChart, type SeaTideHour } from "@/components/seo/SeaTideChart";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
+import { AdInArticle } from "@/components/ads";
 
 const round = (n: number) => Math.round(n);
 const band = (v: number, lo: number, hi: number, f: number) => (v >= lo && v <= hi ? 100 : Math.max(0, 100 - (v < lo ? lo - v : v - hi) * f));
@@ -188,6 +189,10 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
       </section>
 
       <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
+
+      {/* Single native in-article unit right after the hero + intro — the only ad on
+          this SEO landing page (keeps the animated hero uncluttered). */}
+      <AdInArticle />
 
       <section className="rounded-3xl glass p-5" aria-label={t("h1", { name })}>
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">

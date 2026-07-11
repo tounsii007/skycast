@@ -25,6 +25,7 @@ import { SkiScene } from "@/components/seo/SkiScene";
 import { AltitudeProfile } from "@/components/seo/AltitudeProfile";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
+import { AdInArticle } from "@/components/ads";
 
 const round = (n: number) => Math.round(n);
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
@@ -161,6 +162,10 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
       </section>
 
       <p className="max-w-3xl text-sm text-ink-soft">{summary}</p>
+
+      {/* Single native in-article unit right after the hero + intro — the only ad on
+          this SEO landing page (keeps the animated hero uncluttered). */}
+      <AdInArticle />
 
       {offSeason && (
         <div className="flex items-start gap-2.5 rounded-2xl px-4 py-3 text-sm" style={{ background: `${ACCENTS.mod}14`, boxShadow: `inset 0 0 0 1px ${ACCENTS.mod}33` }}>

@@ -17,6 +17,7 @@ import { fmtNum, fmtSpeed, fmtTemp, compass } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { AdInArticle } from "@/components/ads";
 
 export interface ClimMonth {
   month: number; // 1-12
@@ -88,6 +89,9 @@ export function EventView({ name, city, countryCode, country, months, climate, b
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{name}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
       </motion.header>
+
+      {/* Single native in-article unit after the intro — the only ad on this event page. */}
+      <motion.div variants={item}><AdInArticle /></motion.div>
 
       {live && (
         <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.live"), { city: lCity })}>

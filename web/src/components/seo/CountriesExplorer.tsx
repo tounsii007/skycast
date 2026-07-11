@@ -19,6 +19,7 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { Flag } from "@/components/ui/Flag";
 import { InViewWeatherIcon } from "@/components/ui/InViewWeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
+import { AdInArticle } from "@/components/ads";
 
 interface Country {
   slug: string;
@@ -271,6 +272,10 @@ export function CountriesExplorer({ countries, temps }: { countries: Country[]; 
           })}
         </div>
       )}
+
+      {/* Single native in-article unit below the country grid — the index hub draws SEO
+          traffic yet carried no ad; one discreet native unit after the content. */}
+      <AdInArticle />
     </div>
   );
 }

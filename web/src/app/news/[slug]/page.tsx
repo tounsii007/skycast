@@ -8,6 +8,7 @@ import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { NewsRanking } from "./NewsRanking";
 import { NewsHeader } from "./NewsHeader";
+import { AdInArticle } from "@/components/ads";
 
 export const revalidate = 3600;
 
@@ -137,6 +138,9 @@ export default async function NewsPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      {/* Single native in-article unit after the live ranking, before the topic interlinks. */}
+      <AdInArticle />
 
       {/* Interlink the three news topics so none is orphaned. */}
       <section className="rounded-3xl glass p-5" aria-label="More news">
