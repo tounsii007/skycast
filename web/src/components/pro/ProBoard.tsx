@@ -381,7 +381,10 @@ export function ProBoard() {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <VerdictChip icon={<Droplets className="size-3.5" />} label={t("pro.garden.water")} value={gWater.text} color={gWater.color} />
-            <VerdictChip icon={<Snowflake className="size-3.5" />} label={t("pro.garden.frost")} value={agri.frostRisk ? t("pro.agri.frostRisk") : t("pro.agri.noFrost")} color={agri.frostRisk ? BAND.bad : BAND.good} />
+            {/* Frost chip: the overnight low IS the verdict — the FROST label + the
+                green/red colour carry the risk, so the value stays a compact number
+                (never the four-line "No frost tonight" wrap). */}
+            <VerdictChip icon={<Snowflake className="size-3.5" />} label={t("pro.garden.frost")} value={fmtTemp(agri.minTonight, units, true, tag)} color={agri.frostRisk ? BAND.bad : BAND.good} />
             <VerdictChip icon={<Scissors className="size-3.5" />} label={t("pro.garden.mow")} value={garden.mowOk ? t("pro.garden.mowYes") : t("pro.garden.mowNo")} color={garden.mowOk ? BAND.good : BAND.warn} />
             <VerdictChip icon={<Sprout className="size-3.5" />} label={t("pro.garden.sow")} value={garden.sowOk ? t("pro.garden.sowYes") : t("pro.garden.sowNo")} color={garden.sowOk ? BAND.good : BAND.info} />
             <div className="col-span-2">
@@ -670,11 +673,13 @@ function CardGlow({ color, edge = "spin" }: { color: string; edge?: CardEdgeVari
 // glance across the five decisions.
 function VerdictChip({ icon, label, value, color }: { icon: ReactNode; label: string; value: string; color: string }) {
   return (
-    <div className="inset-surface flex items-center gap-2.5 rounded-2xl px-3 py-2">
-      <span className="grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `${color}1a`, color }}>{icon}</span>
+    <div className="inset-surface flex items-start gap-2.5 rounded-2xl px-3 py-2">
+      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `${color}1a`, color }}>{icon}</span>
       <div className="min-w-0">
         <div className="truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
-        <div className="truncate text-sm font-semibold" style={{ color }}>{value}</div>
+        {/* Wrap (don't truncate) so a longer verdict like "No frost tonight" stays
+            fully readable in the narrow 3-column desktop card. */}
+        <div className="text-sm font-semibold leading-tight" style={{ color }}>{value}</div>
       </div>
     </div>
   );
