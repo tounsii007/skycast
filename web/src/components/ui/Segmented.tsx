@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ComponentType } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { cn } from "@/lib/cn";
 
 export interface SegmentedItem<T extends string> {
@@ -56,6 +56,42 @@ export function Segmented<T extends string>({
 }: Props<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  // Scroll-affordance for the single-row `scroll` pills: fade ONLY the edge that
+  // still has hidden items, so a partly-visible pill softly fades (reads as "more
+  // to scroll") instead of being hard-clipped by the container edge (which looked
+  // like a rendering glitch / overlap).
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const updateEdges = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const left = el.scrollLeft > 4;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    setEdges((e) => (e.left === left && e.right === right ? e : { left, right }));
+  }, []);
+  useEffect(() => {
+    if (!scroll) return;
+    updateEdges();
+    window.addEventListener("resize", updateEdges);
+    return () => window.removeEventListener("resize", updateEdges);
+  }, [scroll, items.length, updateEdges]);
+  // Let a vertical mouse wheel scroll the row horizontally (desktop affordance).
+  const onWheel = (e: React.WheelEvent) => {
+    const el = scrollRef.current;
+    if (!el || e.deltaY === 0 || el.scrollWidth <= el.clientWidth) return;
+    el.scrollLeft += e.deltaY;
+  };
+  const FADE = 32;
+  const maskStyle =
+    scroll && (edges.left || edges.right)
+      ? (() => {
+          const l = edges.left ? "transparent" : "#000";
+          const r = edges.right ? "transparent" : "#000";
+          const g = `linear-gradient(to right, ${l}, #000 ${FADE}px, #000 calc(100% - ${FADE}px), ${r})`;
+          return { WebkitMaskImage: g, maskImage: g } as const;
+        })()
+      : undefined;
+
   const onKey = (e: React.KeyboardEvent, i: number) => {
     let next = i;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % items.length;
@@ -70,6 +106,10 @@ export function Segmented<T extends string>({
 
   return (
     <div
+      ref={scrollRef}
+      onScroll={scroll ? updateEdges : undefined}
+      onWheel={scroll ? onWheel : undefined}
+      style={maskStyle}
       role="tablist"
       aria-label={ariaLabel}
       className={cn(
