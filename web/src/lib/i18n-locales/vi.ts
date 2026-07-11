@@ -329,6 +329,7 @@ export const ui: Record<string, string> = {
  "aria.outlookMap": "Bản đồ nhiệt độ",
  "aria.windFrom": "Gió từ",
  "act.close": "Đóng",
+ "act.export": "Xuất",
  "install.cta": "Cài đặt",
  "install.body": "Thêm Weathervio vào màn hình chính để xem thời tiết tức thì.",
  "push.title": "Cảnh báo thời tiết nguy hiểm",

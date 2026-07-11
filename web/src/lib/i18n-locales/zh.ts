@@ -329,6 +329,7 @@ export const ui: Record<string, string> = {
  "aria.outlookMap": "气温图",
  "aria.windFrom": "风来自",
  "act.close": "关闭",
+ "act.export": "导出",
  "install.cta": "安装",
  "install.body": "将 Weathervio 添加到主屏幕，随时查看天气。",
  "push.title": "恶劣天气预警",

@@ -329,6 +329,7 @@ export const ui: Record<string, string> = {
  "aria.outlookMap": "気温マップ",
  "aria.windFrom": "風向",
  "act.close": "閉じる",
+ "act.export": "エクスポート",
  "install.cta": "インストール",
  "install.body": "Weathervioをホーム画面に追加すると、すぐに天気を確認できます。",
  "push.title": "荒天アラート",

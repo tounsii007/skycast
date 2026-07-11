@@ -329,6 +329,7 @@ export const ui: Record<string, string> = {
  "aria.outlookMap": "기온 지도",
  "aria.windFrom": "바람 방향",
  "act.close": "닫기",
+ "act.export": "내보내기",
  "install.cta": "설치",
  "install.body": "Weathervio를 홈 화면에 추가하면 날씨를 바로 확인할 수 있습니다.",
  "push.title": "악천후 알림",

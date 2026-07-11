@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Download } from "lucide-react";
+import { useLocale } from "@/lib/i18n";
 import { toCsv, type CsvCell } from "@/lib/csv";
 import { hourlyJson, hourlyXml, hourlyPdfLines } from "@/lib/hourly-export";
 import { textTablePdf } from "@/lib/pdf";
@@ -36,6 +37,7 @@ export function HourlyExportMenu({
   place: string;
   title: string;
 }) {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -75,16 +77,16 @@ export function HourlyExportMenu({
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Export"
+        aria-label={t("act.export")}
         className="inline-flex items-center gap-1.5 rounded-full border border-strong bg-veil px-2.5 py-1 text-xs font-medium text-ink-soft transition hover:text-ink"
       >
-        <Download className="size-3.5" /> Export
+        <Download className="size-3.5" /> {t("act.export")}
         <ChevronDown className={`size-3 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       {open && (
         <div
           role="menu"
-          aria-label="Export"
+          aria-label={t("act.export")}
           className="absolute end-0 top-full z-50 mt-1.5 w-28 rounded-xl border border-border bg-menu p-1 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
         >
           {items.map((it) => (
