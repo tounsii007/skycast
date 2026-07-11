@@ -14,6 +14,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, isRtlLang, SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { continentAccent } from "@/lib/seo/continent-accent";
+import { SkiScene } from "@/components/seo/SkiScene";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -57,14 +58,21 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
         <span className="capitalize text-ink-soft">{t("ski.crumb")}</span>
       </nav>
 
-      <header>
-        <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: "#7cc5ff1f", color: "#7cc5ff" }}>
-            <Mountain className="size-6" aria-hidden="true" />
-          </span>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("ski.h1")}</h1>
+      {/* Hero: animierte Alpen-Szene mit H1 + Intro darüber — wie auf den Ski-Detailseiten */}
+      <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10">
+        <div className="relative h-44 sm:h-52">
+          <SkiScene />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+          <div className="absolute inset-0 flex flex-col justify-end gap-2 p-5 sm:p-6">
+            <div className="flex items-center gap-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm">
+                <Mountain className="size-6 text-white" aria-hidden="true" />
+              </span>
+              <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("ski.h1")}</h1>
+            </div>
+            <p className="max-w-3xl text-sm text-white/85 drop-shadow">{t("ski.intro")}</p>
+          </div>
         </div>
-        <p className="mt-3 max-w-3xl text-sm text-ink-soft">{t("ski.intro")}</p>
       </header>
 
       <AdBanner />
