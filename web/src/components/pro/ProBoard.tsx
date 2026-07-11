@@ -1,15 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { m as motion } from "framer-motion";
 import {
+  Bug,
   CloudFog,
   CloudLightning,
   CloudRain,
   Compass,
   Droplets,
   Flame,
+  Leaf,
   Plane,
+  Scissors,
+  Snowflake,
   Sprout,
   Sun,
   SunMedium,
@@ -104,7 +108,7 @@ export function ProBoard() {
     );
   }
 
-  const { solar, wind, agri, aviation, marine, degreeDays, fire, uv, storm, vpd, fog, outlook } = data;
+  const { solar, wind, agri, garden, aviation, marine, degreeDays, fire, uv, storm, vpd, fog, outlook } = data;
   // Localized wall-clock labels parallel to every series (all start at the
   // current hour), so the Sparkline scrub tooltip can show "value · time".
   const hourLabels = data.times.map((s) => fmtClock(s, tag));
@@ -136,6 +140,16 @@ export function ProBoard() {
         ? t("pro.dd.trendFalling")
         : t("pro.dd.trendSteady");
   const ddMode = degreeDays.mode === "heating" ? t("pro.dd.modeHeating") : t("pro.dd.modeCooling");
+
+  // Garden verdicts → localized text + a status colour from the shared band ramp.
+  const gWater =
+    garden.water === "yes" ? { text: t("pro.garden.waterYes"), color: BAND.high }
+      : garden.water === "no" ? { text: t("pro.garden.waterNo"), color: BAND.good }
+        : { text: t("pro.garden.waterMaybe"), color: BAND.info };
+  const gFungus =
+    garden.fungusRisk === "high" ? { text: t("pro.garden.fungusHigh"), color: BAND.bad }
+      : garden.fungusRisk === "moderate" ? { text: t("pro.garden.fungusMod"), color: BAND.warn }
+        : { text: t("pro.garden.fungusLow"), color: BAND.good };
 
   return (
     <>
@@ -336,6 +350,47 @@ export function ProBoard() {
           {/* 6h rain micro-curve — growers care WHEN the rain lands, not just the
               6h total (e.g. whether a spray window stays dry). */}
           <Sparkline values={agri.rainSeries.length ? agri.rainSeries : [0, 0]} color={BRAND} height={36} interactive ariaLabel={t("pro.sec.agri")} times={hourLabels} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
+        </GlassCard>
+      </motion.div>
+
+      {/* Garden & watering — the agri fields reframed as plain "should I …?"
+          verdicts for hobby gardeners: a soil-moisture gauge + five decision
+          chips (water / frost / mow / sow / fungus) + a 24h soil-moisture curve. */}
+      <motion.div variants={card} whileHover="hover">
+        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+          <CardGlow color={ACCENTS.good} />
+          <div className="flex items-center justify-between">
+            <CardLabel>{t("pro.sec.garden")}</CardLabel>
+            <span className="grid size-7 place-items-center rounded-xl bg-good/10 text-good transition-transform duration-300 group-hover:scale-110"><Leaf className="size-4" /></span>
+          </div>
+          <div className="mt-2 flex items-center gap-3">
+            <Gauge
+              value={garden.soilAvailable ? garden.soilMoisture : 0}
+              max={100}
+              color={garden.soilMoistureColor}
+              size={104}
+              label={garden.soilAvailable ? `${fmtNum(garden.soilMoisture, tag)}%` : "—"}
+              sublabel={garden.soilAvailable ? t(garden.soilMoistureBandKey) : t("pro.garden.soilMoisture")}
+              name={t("pro.garden.soilMoisture")}
+            />
+            <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{garden.soilAvailable ? fmtTemp(garden.soilTemp, units, true, tag) : "—"}</span> {t("pro.garden.soilTemp")}</div>
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(garden.rainNext24h, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</span> {t("pro.garden.rain24h")}</div>
+              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(garden.humidityNow), tag)}%</span> {t("pro.lbl.humidity")}</div>
+            </div>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <VerdictChip icon={<Droplets className="size-3.5" />} label={t("pro.garden.water")} value={gWater.text} color={gWater.color} />
+            <VerdictChip icon={<Snowflake className="size-3.5" />} label={t("pro.garden.frost")} value={agri.frostRisk ? t("pro.agri.frostRisk") : t("pro.agri.noFrost")} color={agri.frostRisk ? BAND.bad : BAND.good} />
+            <VerdictChip icon={<Scissors className="size-3.5" />} label={t("pro.garden.mow")} value={garden.mowOk ? t("pro.garden.mowYes") : t("pro.garden.mowNo")} color={garden.mowOk ? BAND.good : BAND.warn} />
+            <VerdictChip icon={<Sprout className="size-3.5" />} label={t("pro.garden.sow")} value={garden.sowOk ? t("pro.garden.sowYes") : t("pro.garden.sowNo")} color={garden.sowOk ? BAND.good : BAND.info} />
+            <div className="col-span-2">
+              <VerdictChip icon={<Bug className="size-3.5" />} label={t("pro.garden.fungus")} value={gFungus.text} color={gFungus.color} />
+            </div>
+          </div>
+          {garden.soilAvailable && (
+            <Sparkline values={garden.soilMoistureSeries.length ? garden.soilMoistureSeries : [0, 0]} color={garden.soilMoistureColor} height={40} interactive ariaLabel={t("pro.garden.soilMoisture")} times={hourLabels} zeroBaseline band={{ from: 15, to: 35, color: BAND.good }} className="mt-3" formatValue={(n) => `${fmtNum(Math.round(n), tag)}%`} />
+          )}
         </GlassCard>
       </motion.div>
 
@@ -607,6 +662,21 @@ function CardGlow({ color, edge = "spin" }: { color: string; edge?: CardEdgeVari
         style={{ background: `radial-gradient(circle, ${color}33, transparent 70%)` }}
       />
     </>
+  );
+}
+
+// A garden decision chip: a tinted icon + a quiet label over a coloured verdict.
+// The colour comes from the shared BAND ramp so "good/attention/bad" reads at a
+// glance across the five decisions.
+function VerdictChip({ icon, label, value, color }: { icon: ReactNode; label: string; value: string; color: string }) {
+  return (
+    <div className="inset-surface flex items-center gap-2.5 rounded-2xl px-3 py-2">
+      <span className="grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `${color}1a`, color }}>{icon}</span>
+      <div className="min-w-0">
+        <div className="truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
+        <div className="truncate text-sm font-semibold" style={{ color }}>{value}</div>
+      </div>
+    </div>
   );
 }
 
