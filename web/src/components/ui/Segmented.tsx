@@ -26,6 +26,9 @@ interface Props<T extends string> {
    * The rendered classes match each site's prior markup exactly.
    */
   variant?: "track" | "pills";
+  /** pills only: lay every item out in a SINGLE horizontally-scrollable row
+   *  (no wrapping to multiple lines). Keeps a long category list to one line. */
+  scroll?: boolean;
   className?: string;
   /** Optional id prefix so external tabpanels can be wired via aria-controls. */
   idBase?: string;
@@ -46,6 +49,7 @@ export function Segmented<T extends string>({
   onChange,
   ariaLabel,
   variant = "track",
+  scroll = false,
   className,
   idBase,
   controls,
@@ -74,7 +78,11 @@ export function Segmented<T extends string>({
           // climate year selector's 6 years) it would otherwise overrun a ~320px
           // phone. Scroll it horizontally instead — the joined-pill look is kept.
           ? "inset-surface flex max-w-full gap-1 overflow-x-auto rounded-2xl p-1 no-scrollbar"
-          : "flex flex-wrap gap-2",
+          // pills: either wrap to multiple rows (default) or, with `scroll`, stay on
+          // ONE horizontally-scrollable line (a long category list at a glance).
+          : scroll
+            ? "flex gap-2 overflow-x-auto no-scrollbar pb-1"
+            : "flex flex-wrap gap-2",
         className,
       )}
     >
@@ -104,7 +112,9 @@ export function Segmented<T extends string>({
                     selected ? "bg-brand/25 text-brand" : "text-ink-soft hover:text-ink",
                   )
                 : cn(
-                    "flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium transition",
+                    // shrink-0 + whitespace-nowrap keep each pill intact so the row
+                    // scrolls horizontally instead of squashing/wrapping the labels.
+                    "flex shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl px-4 py-2.5 text-sm font-medium transition",
                     selected ? "glass-strong text-ink" : "glass text-ink-soft hover:text-ink",
                   )
             }

@@ -1,7 +1,7 @@
 "use client";
 
 import { m as motion } from "framer-motion";
-import { AlertTriangle, Building2, ChevronDown, Clock, Compass, Droplets, Factory, Flame, Globe, Landmark, MapPin, Mountain, Palmtree, PartyPopper, Snowflake, Sun, Trophy, Umbrella, Waves, Wind } from "lucide-react";
+import { AlertTriangle, Building2, Clock, Compass, Droplets, Factory, Flame, Globe, Landmark, MapPin, Mountain, Palmtree, PartyPopper, Snowflake, Sun, Trophy, Umbrella, Waves, Wind } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
@@ -383,22 +383,6 @@ export function TravelExplorer() {
   // wiring to the panel below.
   const tabItems = cats.map((c) => ({ key: c.key, label: t(c.labelKey), icon: c.icon, iconClassName: CAT_ICON_CLASS[c.key] }));
 
-  // Collapsible category bar: 17 categories wrap to ~3 rows, so by default we show
-  // a single leading row and tuck the rest behind a toggle. The active category is
-  // always kept in the collapsed set so the current view stays visible.
-  const [catsExpanded, setCatsExpanded] = useState(false);
-  const COLLAPSED_CATS = 4;
-  const collapsibleCats = tabItems.length > COLLAPSED_CATS;
-  const shownTabItems =
-    !collapsibleCats || catsExpanded
-      ? tabItems
-      : (() => {
-          const head = tabItems.slice(0, COLLAPSED_CATS);
-          if (head.some((it) => it.key === cat)) return head;
-          const activeItem = tabItems.find((it) => it.key === cat);
-          return activeItem ? [activeItem, ...head.slice(0, COLLAPSED_CATS - 1)] : head;
-        })();
-
   // Rank: score every brief, optionally keep only those matching the category
   // filter (Warnings → only warned cities), sort by the category metric, and cap
   // to `limit` for the broad dynamic pools (Hottest/Coldest/Warnings).
@@ -431,32 +415,19 @@ export function TravelExplorer() {
 
   return (
     <div>
+      {/* All categories in ONE horizontally-scrollable row — no more show-more/less
+          toggle, so every category is reachable at a glance without expanding. */}
       <div className="mb-4">
         <Segmented
-          items={shownTabItems}
+          items={tabItems}
           value={active.key}
           onChange={setCat}
           ariaLabel={t("travel.categories")}
           variant="pills"
+          scroll
           idBase="travel-tab"
           controls="travel-tabpanel"
         />
-        {collapsibleCats && (
-          <button
-            type="button"
-            onClick={() => setCatsExpanded((e) => !e)}
-            aria-expanded={catsExpanded}
-            className="mt-2 inline-flex items-center gap-1 rounded-full glass px-3 py-1.5 text-xs font-medium text-ink-soft transition hover:text-ink"
-          >
-            {catsExpanded
-              ? t("travel.fewerCategories")
-              : `${t("travel.moreCategories")} (+${tabItems.length - shownTabItems.length})`}
-            <ChevronDown
-              className={`size-3.5 transition-transform ${catsExpanded ? "rotate-180" : ""}`}
-              aria-hidden="true"
-            />
-          </button>
-        )}
       </div>
 
       {isWorldcup && (
