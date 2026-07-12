@@ -18,6 +18,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { AdInArticle } from "@/components/ads";
 import { OktoberfestScene } from "@/components/seo/OktoberfestScene";
+import { OktoberfestTrend } from "@/components/seo/OktoberfestTrend";
 import type { FestDay } from "@/lib/seo/oktoberfest";
 
 export interface OktoberfestFacts {
@@ -196,6 +197,11 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
           </div>
         </motion.section>
       )}
+
+      {/* Animated temperature + rain trend across the whole fest */}
+      <motion.div variants={item}>
+        <OktoberfestTrend days={days} title={interp(t("okt.trendTitle"), { year })} labelTemp={t("okt.tempRange")} labelRain={t("okt.rainChance")} />
+      </motion.div>
 
       {/* Day-by-day weather grid — one card per fest day */}
       <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("okt.gridTitle"), { year })}>

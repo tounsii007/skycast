@@ -46,6 +46,8 @@ export const ui: Record<string, string> = {
  "okt.avgLow": "平均最低",
  "okt.rainChance": "降水確率",
  "okt.avgWind": "平均風速",
+ "okt.trendTitle": "気温と降水の傾向 · オクトーバーフェスト {year}",
+ "okt.tempRange": "気温の範囲",
  "okt.gridTitle": "オクトーバーフェスト {year} の日別天気",
  "okt.gridSubLive": "利用可能な場合はリアルタイム予報",
  "okt.gridSubTypical": "平年並みの状況・10年平均",

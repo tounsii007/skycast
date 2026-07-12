@@ -46,6 +46,8 @@ export const ui: Record<string, string> = {
  "okt.avgLow": "TB thấp nhất",
  "okt.rainChance": "Khả năng mưa",
  "okt.avgWind": "Gió TB",
+ "okt.trendTitle": "Xu hướng nhiệt độ & mưa · Oktoberfest {year}",
+ "okt.tempRange": "Khoảng nhiệt độ",
  "okt.gridTitle": "Thời tiết từng ngày cho Oktoberfest {year}",
  "okt.gridSubLive": "Dự báo trực tiếp khi có sẵn",
  "okt.gridSubTypical": "Điều kiện điển hình · trung bình 10 năm",
