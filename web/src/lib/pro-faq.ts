@@ -382,6 +382,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Confort y atmósfera", text: "Temperatura aparente, humedad, presión, visibilidad y un índice de riesgo de incendio." },
     ],
   },
+  it: {
+    lead: "Il pannello meteo Pro trasforma le previsioni numeriche della tua posizione esatta in 16 metriche specialistiche: i segnali su cui pianificano davvero operatori del solare, piloti, agricoltori, naviganti e addetti alla manutenzione dei campi. Ogni valore è calcolato in tempo reale dall'ultima corsa del modello via Open-Meteo e raggruppato in cinque temi:",
+    groups: [
+      { label: "Energia solare ed eolica", text: "Radiazione solare a onde corte e una stima di resa fotovoltaica, oltre a raffiche e vento a 80 m per la pianificazione di turbine e coperture." },
+      { label: "Aviazione", text: "Categorie di volo VFR / MVFR / IFR / LIFR in base al ceiling nuvoloso e alla visibilità, con l'energia temporalesca (CAPE) mitigata dalla probabilità di pioggia." },
+      { label: "Agricoltura e suolo", text: "Umidità del suolo nella zona radicale, temperatura del suolo a 6 cm, evapotraspirazione di riferimento (ET₀) e deficit di pressione di vapore (VPD), con indicazioni chiare di irrigazione, semina e taglio." },
+      { label: "Marino", text: "Altezza delle onde e del moto ondoso di fondo per condizioni costiere e di mare aperto." },
+      { label: "Comfort e atmosfera", text: "Temperatura percepita, umidità, pressione, visibilità e un indice di rischio incendio." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
