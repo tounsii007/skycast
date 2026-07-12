@@ -417,6 +417,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  pl: {
+    aviation: {
+      lead: "Widok pogody lotniczej sprowadza prognozę dla lotniska lub dowolnych współrzędnych do sygnałów, które pilot sprawdza przed lotem: kategorii lotu, tego, co ją wyznacza, oraz wiatru, w którym faktycznie wylądujesz. Każda wartość jest obliczana na żywo z najnowszego przebiegu modelu przez Open-Meteo i pogrupowana w trzy tematy:",
+      groups: [
+        { label: "Kategoria lotu", text: "VFR, MVFR, IFR lub LIFR na podstawie szacowanej podstawy chmur i widzialności; tablica zawsze pokazuje bardziej ograniczającą z dwóch." },
+        { label: "Podstawa chmur i widzialność", text: "Wysokość podstawy chmur i widzialność pozioma — dwie wielkości, które decydują, czy lot pozostaje z widocznością, czy przechodzi na przyrządy." },
+        { label: "Wiatr i ciśnienie", text: "Wiatr przyziemny i porywy z kontekstem wiatru bocznego dla pasa, a także ciśnienie QNH do nastawienia wysokościomierza." },
+      ],
+    },
+    climate: {
+      lead: "Widok klimatu pokazuje wieloletnie średnie danego miejsca: jak wygląda typowy miesiąc, a nie tylko najbliższe dni. To tło, które podpowiada, czy dziś jest nietypowo ciepło, mokro czy spokojnie, zbudowane na dekadach danych reanalizy. Trzy tematy:",
+      groups: [
+        { label: "Normy temperatury", text: "Średnie temperatury maksymalne i minimalne miesiąc po miesiącu w ciągu roku, aby jednym spojrzeniem uchwycić sezonowy kształt miejsca." },
+        { label: "Opady i miesiące mokre", text: "Typowe opady w poszczególnych miesiącach oraz które miesiące są najsuchsze i najmokrsze — kluczowe przy planowaniu podróży i prac na zewnątrz." },
+        { label: "Najlepsze miesiące", text: "Najcieplejsze, najchłodniejsze i najbardziej deszczowe miesiące wyróżnione wprost, aby skrajności roku rzucały się w oczy bez czytania wykresu." },
+      ],
+    },
+    history: {
+      lead: "Widok historii spogląda wstecz na ostatnie tygodnie pogody danego miejsca: dobowe maksima, minima i opady, które rzeczywiście wystąpiły, z wyróżnieniem najcieplejszych, najchłodniejszych i najbardziej deszczowych dni. To kontekst, który mówi, czy miniony okres był nietypowy i na czym opiera się prognoza. Trzy tematy:",
+      groups: [
+        { label: "Maksima i minima", text: "Niedawna seria dobowych temperatur maksymalnych i minimalnych dla twojej dokładnej lokalizacji — ostatnie tygodnie na jednym spojrzeniu." },
+        { label: "Opady", text: "Ile deszczu faktycznie spadło w danym okresie, aby ocenić, czy była to faza mokra, czy sucha." },
+        { label: "Wyróżniające się dni", text: "Najcieplejsze, najchłodniejsze i najbardziej deszczowe dni okresu wyróżnione wprost, bez przeszukiwania wykresu." },
+      ],
+    },
+    hourly: {
+      lead: "Widok godzinowy rozkłada najbliższe 48 godzin, godzina po godzinie: to rozdzielczość potrzebna, by zaplanować dojazd, bieg czy pracę na zewnątrz wokół deszczu i wiatru. Zwarty pasek otwiera do szybkiego przeglądu; dalej następuje pełna, eksportowalna tabela ze wszystkimi polami. Trzy tematy:",
+      groups: [
+        { label: "Temperatura co godzinę", text: "Temperatura rzeczywista i odczuwalna dla każdej z najbliższych 48 godzin, aby dokładnie zobaczyć, kiedy się ociepla lub ochładza." },
+        { label: "Moment deszczu", text: "Prawdopodobieństwo i ilość deszczu godzina po godzinie — różnica między zaskoczeniem a odczekaniem dziesięciu minut." },
+        { label: "Wiatr i eksport", text: "Prędkość wiatru, porywy i kierunek co godzinę, a także eksport CSV pełnej tabeli do własnych analiz." },
+      ],
+    },
+    longrange: {
+      lead: "Widok długoterminowy wydłuża prognozę do 35 dni dla twojego miejsca za pomocą zespołu (ensemble) — wielu przebiegów modelu naraz — i, co najważniejsze, pokazuje, jak bardzo jest pewna. Poszerzający się stożek pewności jasno pokazuje, że odległy termin to sygnał, a nie obietnica, dzięki czemu można planować, nie ufając nadmiernie ostatnim tygodniom. Trzy tematy:",
+      groups: [
+        { label: "Trend do 35 dni", text: "Zespołowy trend temperatury do 35 dni, aby uchwycić kształt nadchodzących tygodni zamiast pojedynczej deterministycznej krzywej." },
+        { label: "Perspektywa opadów", text: "Tendencja mokro/sucho w całym okresie, aby wcześnie dostrzec przedłużające się fazy deszczowe lub stabilne." },
+        { label: "Pewność", text: "Stożek poszerzający się wraz z terminem, uczciwie pokazujący, gdzie prognoza jest pewna, a gdzie to tylko trend." },
+      ],
+    },
+    map: {
+      lead: "Mapa pogodowa nakłada animowany radar opadów oraz warstwy wiatru, temperatury i zachmurzenia na interaktywną, ogólnoświatową mapę bazową, którą można przesuwać i przybliżać. Styl mapy bazowej i warstwa pogodowa są niezależne, a każdy widok to link do udostępnienia — wyślij komuś dokładnie tę mapę, którą oglądasz. Trzy tematy:",
+      groups: [
+        { label: "Warstwy", text: "Animowany radar opadów oraz warstwy wiatru, temperatury i zachmurzenia, które można włączyć nad dowolnym regionem, aby zobaczyć wzorzec, a nie tylko jeden punkt." },
+        { label: "Miasta", text: "Znaczniki miast z warunkami na żywo, dzięki czemu mapa służy też jako szybki przegląd wielu miast." },
+        { label: "Widoki do udostępnienia", text: "Styl, warstwa i wyróżnione miasta są zakodowane w adresie URL, więc dowolny stan mapy można zapisać lub udostępnić." },
+      ],
+    },
+    outlook: {
+      lead: "Widok perspektyw pokazuje najbliższe 16 dni całego kraju na jednym spojrzeniu: mapę ciepła dobowych maksimów, minimów, warunków i szansy na deszcz, z linkiem do udostępnienia dla każdego kraju i dnia. To widok do decydowania, kiedy i dokąd podróż ma sens, a nie tylko co przynosi dzisiaj. Trzy tematy:",
+      groups: [
+        { label: "Mapa ciepła do 16 dni", text: "Nadchodzące dwa tygodnie przedstawione jako kolorowa mapa ciepła, aby ciepłe i chłodne fazy w całym kraju od razu się wyróżniały." },
+        { label: "Szczegóły dzienne", text: "Maksima, minima, warunki i szansa na deszcz dla każdego dnia, bez utraty ogólnego obrazu." },
+        { label: "Linki do udostępnienia", text: "Każdy kraj i dzień ma własny adres URL (na przykład /outlook/<kraj>/tomorrow), więc konkretną perspektywę można zapisać lub wysłać." },
+      ],
+    },
+    severe: {
+      lead: "Widok gwałtownej pogody łączy oficjalne ostrzeżenia krajowych służb meteorologicznych z opartym na modelach odczytem ryzyka dla twojego miejsca, aby jedno spojrzenie mówiło, czy najbliższe godziny wymagają uwagi. Zaczyna od aktywnych ostrzeżeń, potem od leżącego u podstaw ryzyka burz, wiatru i upału. Trzy tematy:",
+      groups: [
+        { label: "Ostrzeżenia oficjalne", text: "Aktywne ostrzeżenia pochodzące ze służb krajowych (DWD, NWS, JMA oraz MeteoAlarm w całej Europie), z ich stopniem zagrożenia i oknem czasowym, które obejmują." },
+        { label: "Ryzyko burz i wiatru", text: "Oparty na modelach odczyt energii burzowej i potencjału szkodliwego wiatru, aby zobaczyć rosnące ryzyko, zanim zostanie wydane ostrzeżenie." },
+        { label: "Upał i więcej", text: "Stres cieplny i inne sygnały zagrożenia, które uzupełniają oficjalne ostrzeżenia, dając pełniejszy obraz." },
+      ],
+    },
+    travel: {
+      lead: "Widok podróży odpowiada na inne pytanie niż zwykła prognoza: nie jaka pogoda jest tutaj, ale gdzie jest teraz dobrze. Klasyfikuje miasta, plaże i ośrodki narciarskie według warunków na żywo i pozwala porównać kandydatów, tak że cel przychodzi do ciebie. Trzy tematy:",
+      groups: [
+        { label: "Teraz najlepiej", text: "Szybkie propozycje «najlepsza pogoda dziś» na żywo wśród miast, plaż i ośrodków narciarskich, aby słoneczny cel pojawił się natychmiast." },
+        { label: "Porównaj", text: "Zestaw kandydujące cele obok siebie według kryteriów istotnych dla podróży — ciepła, słońca i deszczu." },
+        { label: "W pobliżu i odkrywanie", text: "Odkryj miejsca w pobliżu wybranego punktu, uszeregowane według tego, jak przyjemna jest pogoda do przebywania na zewnątrz." },
+      ],
+    },
+    copilot: {
+      lead: "Kopilot pogodowy pozwala pytać o prognozę zwykłym językiem — «czy będzie mi po południu potrzebny parasol?», «który dzień w tym tygodniu jest najlepszy na pomalowanie płotu?» — i odpowiada na podstawie danych modelu na żywo, zamiast kazać ci czytać wykres. Obok odpowiedzi podsuwa praktyczne zalecenia na twój dzień. Trzy tematy:",
+      groups: [
+        { label: "Pytaj o wszystko", text: "Pytania zwykłym językiem o temperaturę, deszcz, wiatr lub najlepszy moment na aktywność, z bezpośrednią odpowiedzią." },
+        { label: "Ugruntowane odpowiedzi", text: "Odpowiedzi opierają się na tych samych danych modeli pogodowych na żywo co reszta aplikacji, a nie na domysłach." },
+        { label: "Zalecenia", text: "Praktyczne sugestie na dzień — kiedy wyjść, co zabrać — wyprowadzone z bieżącej prognozy." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -683,6 +765,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Wat kan ik de weer-copiloot vragen?", a: "Vraag van alles over de verwachting in gewone taal — of je een paraplu nodig hebt, de beste dag voor een klus buiten, wanneer de wind afneemt — en hij antwoordt rechtstreeks uit live-modelgegevens voor jouw plaats." },
       { q: "Berusten de antwoorden op echte verwachtingsgegevens?", a: "Ja. De copiloot steunt op dezelfde numerieke weermodelgegevens (via Open-Meteo) als de rest van de app, zodat de antwoorden de werkelijke actuele verwachting weerspiegelen en geen algemene gissingen." },
       { q: "Geeft hij ook aanbevelingen?", a: "Naast directe antwoorden reikt hij praktische aanbevelingen voor je dag aan — zoals het beste moment om erop uit te gaan — afgeleid uit de actuele verwachting." },
+    ],
+  },
+  pl: {
+    aviation: [
+      { q: "Co oznaczają kategorie lotu VFR, MVFR, IFR i LIFR?", a: "Klasyfikują warunki lotu na podstawie szacowanej podstawy chmur i widzialności: VFR to warunki dobre, MVFR graniczne, IFR wymaga przyrządów, a LIFR jest najbardziej restrykcyjny. Tablica zawsze pokazuje bardziej ograniczającą z dwóch." },
+      { q: "Jak szacowane są podstawa chmur i widzialność?", a: "Pochodzą z wyników numerycznych modeli pogody przez Open-Meteo: wysokość podstawy chmur i widzialność pozioma dla twojej dokładnej lokalizacji. To szacunki modelu do planowania, a nie obserwowany METAR z lotniska." },
+      { q: "Czy zastępuje to oficjalny briefing meteorologiczny lotniczy?", a: "Nie. To pomoc w planowaniu obliczona z modeli prognostycznych. Przed lotem zawsze uzyskaj oficjalny briefing METAR, TAF i NOTAM od swojej władzy lotniczej." },
+      { q: "Skąd pochodzą dane i jak często są aktualizowane?", a: "Są obliczane z danych numerycznych modeli pogody przez Open-Meteo i aktualizują się automatycznie, odzwierciedlając najnowszy dostępny przebieg modelu dla wybranego miejsca." },
+    ],
+    climate: [
+      { q: "Czym są normy klimatyczne?", a: "Normy klimatyczne to wieloletnie średnie — zwykle z około 30 lat — temperatury, opadów i innych zmiennych dla danego miejsca. Opisują zwykłe warunki każdego miesiąca, w odróżnieniu od konkretnej prognozy." },
+      { q: "Czym różni się to od prognozy?", a: "Prognoza przewiduje rzeczywistą pogodę najbliższych dni; widok klimatu pokazuje typowe, uśrednione warunki każdego miesiąca. Używaj widoku klimatu do planowania z miesięcznym wyprzedzeniem, a prognozy do najbliższych dni." },
+      { q: "Skąd pochodzą dane klimatyczne?", a: "Są wyprowadzone z danych reanalizy (ERA5) przez Open-Meteo, które łączą dekady obserwacji i wyników modeli w spójny wieloletni zapis dla dowolnych współrzędnych." },
+    ],
+    history: [
+      { q: "Jak daleko sięga historia pogody?", a: "Ten widok skupia się na ostatnich tygodniach dobowej pogody dla twojego miejsca, wyróżniając najcieplejsze, najchłodniejsze i najbardziej deszczowe dni tego okresu, abyś zobaczył, jak przebiegła niedawna faza." },
+      { q: "Czy to dane zmierzone, czy modelowane?", a: "Wartości pochodzą z reanalizy: połączenia obserwacji i modelu pogody, które daje spójny zapis dla dowolnych współrzędnych, nawet tam, gdzie nie było stacji. To najlepsze dostępne oszacowanie tego, co faktycznie się wydarzyło." },
+      { q: "Skąd pochodzą dane?", a: "Wartości historyczne pochodzą z archiwum reanalizy Open-Meteo dla twojej dokładnej lokalizacji." },
+    ],
+    hourly: [
+      { q: "Ile godzin obejmuje prognoza godzinowa?", a: "Obejmuje najbliższe 48 godzin w krokach jednogodzinnych, z temperaturą, temperaturą odczuwalną, prawdopodobieństwem i ilością deszczu, wiatrem, porywami i kierunkiem dla każdej godziny." },
+      { q: "Czy mogę wyeksportować dane godzinowe?", a: "Tak. Pełna tabela godzinowa zawiera eksport CSV, aby otworzyć wartości w arkuszu kalkulacyjnym lub włączyć je do własnych analiz." },
+      { q: "Jak często jest aktualizowana?", a: "Aktualizuje się automatycznie z najnowszego przebiegu numerycznego modelu pogody przez Open-Meteo dla twojej dokładnej lokalizacji." },
+    ],
+    longrange: [
+      { q: "Jak wiarygodna jest prognoza na 35 dni?", a: "Pierwsze dni są najbardziej wiarygodne; dokładność maleje wraz z terminem. Dlatego widok pokazuje zespół ze stożkiem pewności, który poszerza się w stronę 35. dnia — traktuj odległy termin jako trend, a nie precyzyjną prognozę." },
+      { q: "Co oznacza stożek pewności?", a: "Obrazuje niepewność prognozy: wąskie pasmo oznacza, że elementy zespołu w dużej mierze się zgadzają, szerokie — że się rozchodzą. Pasmo naturalnie poszerza się w miarę oddalania się terminu." },
+      { q: "Skąd pochodzą dane?", a: "Trend zespołu jest obliczany z danych numerycznych modeli pogody przez Open-Meteo i aktualizuje się automatycznie dla twojej dokładnej lokalizacji." },
+    ],
+    map: [
+      { q: "Jakie warstwy może pokazać mapa pogodowa?", a: "Nakłada animowany radar opadów oraz warstwy wiatru, temperatury i zachmurzenia na interaktywną, ogólnoświatową mapę bazową, ze znacznikami miast dla warunków na żywo. Styl mapy bazowej i warstwa pogodowa to niezależne osie, które można dowolnie łączyć." },
+      { q: "Czy mogę udostępnić konkretny widok mapy?", a: "Tak. Styl, warstwa i wyróżnione miasta są zapisane w adresie URL, więc możesz zapisać lub wysłać link, który ponownie otwiera dokładnie tę samą mapę." },
+      { q: "Skąd pochodzą dane mapy?", a: "Warstwy pogodowe i warunki miast są obliczane z danych numerycznych modeli pogody przez Open-Meteo; mapa bazowa to standardowa mapa wektorowa." },
+    ],
+    outlook: [
+      { q: "Co pokazuje perspektywa na 16 dni?", a: "Pokazuje ogólnokrajową mapę ciepła najbliższych 16 dni — dobowe maksima, minima, warunki i szansę na deszcz — aby porównywać dni i regiony na jednym spojrzeniu zamiast jednego miejsca naraz." },
+      { q: "Czy mogę zalinkować do konkretnego kraju i dnia?", a: "Tak. Perspektywa używa linków do udostępnienia, takich jak /outlook/<kraj> i /outlook/<kraj>/tomorrow, więc dowolny widok kraju i dnia można zapisać lub udostępnić." },
+      { q: "Jak wiarygodny jest odległy koniec perspektywy?", a: "Jak w każdej wydłużonej prognozie pierwsze dni są najbardziej wiarygodne, a pewność maleje w stronę 16. dnia. Traktuj dalsze dni jako trend do planowania, a nie precyzyjną prognozę." },
+    ],
+    severe: [
+      { q: "Skąd pochodzą oficjalne ostrzeżenia pogodowe?", a: "Ostrzeżenia pochodzą ze służb krajowych — DWD (Niemcy), NWS (USA), JMA (Japonia) oraz MeteoAlarm w całej Europie — z sygnałami wyprowadzonymi gdzie indziej. Każde ostrzeżenie pokazuje swój stopień zagrożenia i okno czasowe, które obejmuje." },
+      { q: "Czy to oficjalny serwis ostrzeżeń?", a: "Dla wygody agreguje i pokazuje oficjalne ostrzeżenia obok opartego na modelach odczytu ryzyka, ale w decyzjach dotyczących bezpieczeństwa życia zawsze kieruj się wskazówkami krajowej służby meteorologicznej i lokalnych władz." },
+      { q: "Jak często jest aktualizowany?", a: "Aktualizuje się automatycznie dla twojego miejsca, pobierając najnowsze ostrzeżenia i przeliczając oparte na modelach ryzyko z najnowszego przebiegu modelu." },
+    ],
+    travel: [
+      { q: "Jak widok podróży decyduje, gdzie pogoda jest najlepsza?", a: "Klasyfikuje miasta, plaże i ośrodki narciarskie według warunków na żywo — ciepła, słońca, deszczu i wiatru — używając tych samych numerycznych modeli pogody co prognoza, więc ranking odzwierciedla bieżącą sytuację, a nie średnie." },
+      { q: "Czy mogę porównać cele?", a: "Tak. Możesz zestawić kandydujące cele obok siebie według kryteriów istotnych dla podróży i zobaczyć pobliskie miejsca uszeregowane według tego, jak przyjemne są teraz." },
+      { q: "Skąd pochodzą dane?", a: "Wszystkie warunki i rankingi są obliczane z danych numerycznych modeli pogody przez Open-Meteo i aktualizują się automatycznie." },
+    ],
+    copilot: [
+      { q: "O co mogę zapytać kopilota pogodowego?", a: "Pytaj o cokolwiek dotyczącego prognozy zwykłym językiem — czy potrzebujesz parasola, najlepszy dzień na pracę na zewnątrz, kiedy słabnie wiatr — a odpowie bezpośrednio z danych modelu na żywo dla twojego miejsca." },
+      { q: "Czy odpowiedzi opierają się na prawdziwych danych prognozy?", a: "Tak. Kopilot bazuje na tych samych numerycznych danych modeli pogody (przez Open-Meteo) co reszta aplikacji, więc odpowiedzi odzwierciedlają rzeczywistą bieżącą prognozę, a nie ogólne domysły." },
+      { q: "Czy podaje też zalecenia?", a: "Obok bezpośrednich odpowiedzi podsuwa praktyczne zalecenia na twój dzień — na przykład najlepsze okno na wyjście — wyprowadzone z bieżącej prognozy." },
     ],
   },
 };

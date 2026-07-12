@@ -412,6 +412,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Comfort en atmosfeer", text: "Gevoelstemperatuur, luchtvochtigheid, luchtdruk, zicht en een natuurbrandrisicoscore." },
     ],
   },
+  pl: {
+    lead: "Tablica pogodowa Pro przekształca numeryczną prognozę dla twojej dokładnej lokalizacji w 16 specjalistycznych wskaźników: sygnałów, według których faktycznie planują operatorzy instalacji słonecznych, piloci, rolnicy, żeglarze i osoby utrzymujące tereny. Każda wartość jest obliczana na żywo z najnowszego przebiegu modelu przez Open-Meteo i pogrupowana w pięć tematów:",
+    groups: [
+      { label: "Energia słoneczna i wiatrowa", text: "Krótkofalowe promieniowanie słoneczne i szacunek uzysku fotowoltaicznego, a także porywy i wiatr na 80 m do planowania turbin i dachów." },
+      { label: "Lotnictwo", text: "Kategorie lotu VFR / MVFR / IFR / LIFR na podstawie podstawy chmur i widzialności, z energią burzową (CAPE) łagodzoną prawdopodobieństwem deszczu." },
+      { label: "Rolnictwo i gleba", text: "Wilgotność gleby w strefie korzeniowej, temperatura gleby na 6 cm, ewapotranspiracja odniesienia (ET₀) i deficyt ciśnienia pary (VPD), z jasnymi wskazówkami dotyczącymi podlewania, siewu i koszenia." },
+      { label: "Morskie", text: "Wysokość fal i falowania dla warunków przybrzeżnych i pełnomorskich." },
+      { label: "Komfort i atmosfera", text: "Temperatura odczuwalna, wilgotność, ciśnienie, widzialność i wskaźnik zagrożenia pożarowego." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
