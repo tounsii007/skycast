@@ -542,6 +542,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Комфорт и атмосфера", text: "Усетена температура, влажност, налягане, видимост и показател за риск от пожар." },
     ],
   },
+  hr: {
+    lead: "Pro ploča vremena pretvara numeričku prognozu za vašu točnu lokaciju u 16 specijaliziranih pokazatelja: signale prema kojima doista planiraju operateri solarnih elektrana, piloti, poljoprivrednici, jedriličari i održavatelji terena. Svaka se vrijednost izračunava uživo iz najnovijeg izvođenja modela putem Open-Meteo i grupirana je u pet tema:",
+    groups: [
+      { label: "Solarna i vjetroenergija", text: "Kratkovalno Sunčevo zračenje i procjena fotonaponskog prinosa, kao i udari i vjetar na 80 m za planiranje turbina i krovova." },
+      { label: "Zrakoplovstvo", text: "Kategorije leta VFR / MVFR / IFR / LIFR prema bazi oblaka i vidljivosti, s energijom grmljavine (CAPE) ublaženom vjerojatnošću kiše." },
+      { label: "Poljoprivreda i tlo", text: "Vlaga tla u zoni korijena, temperatura tla na 6 cm, referentna evapotranspiracija (ET₀) i manjak tlaka vodene pare (VPD), s jasnim uputama za zalijevanje, sjetvu i košnju." },
+      { label: "Morsko", text: "Visina valova i mrtvog mora za obalne uvjete i uvjete otvorenog mora." },
+      { label: "Udobnost i atmosfera", text: "Osjetna temperatura, vlažnost, tlak, vidljivost i pokazatelj rizika od požara." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */

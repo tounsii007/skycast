@@ -1483,6 +1483,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  hr: {
+    aviation: {
+      lead: "Prikaz zrakoplovnog vremena sažima prognozu za zračnu luku ili bilo koje koordinate u signale koje pilot pregledava prije leta: kategoriju leta, što je određuje i vjetar u kojem ćete zaista sletjeti. Svaka se vrijednost izračunava uživo iz najnovijeg izvođenja modela putem Open-Meteo i grupirana je u tri teme:",
+      groups: [
+        { label: "Kategorija leta", text: "VFR, MVFR, IFR ili LIFR prema procijenjenoj bazi oblaka i vidljivosti; ploča uvijek prikazuje ograničavajuću od dvije." },
+        { label: "Baza oblaka i vidljivost", text: "Visina baze oblaka i horizontalna vidljivost, dvije veličine koje odlučuju ostaje li let vizualni ili prelazi na instrumente." },
+        { label: "Vjetar i tlak", text: "Prizemni vjetar i udari s kontekstom bočnog vjetra za pistu, kao i tlak QNH za postavljanje visinomjera." },
+      ],
+    },
+    climate: {
+      lead: "Prikaz klime pokazuje dugoročne prosjeke mjesta: kako izgleda tipičan mjesec, a ne samo idući dani. To je pozadina koja govori je li danas neobično toplo, vlažno ili mirno, a temelji se na desetljećima podataka reanalize. Tri teme:",
+      groups: [
+        { label: "Temperaturne norme", text: "Prosječne najviše i najniže temperature iz mjeseca u mjesec tijekom godine, da jednim pogledom uhvatite sezonski oblik mjesta." },
+        { label: "Kiša i vlažni mjeseci", text: "Tipične oborine po mjesecima te koji su mjeseci najsuši i najvlažniji — ključno za planiranje putovanja i radova na otvorenom." },
+        { label: "Najbolji mjeseci", text: "Najtopliji, najhladniji i najkišovitiji mjeseci istaknuti izravno, da krajnosti godine upadaju u oči bez čitanja grafikona." },
+      ],
+    },
+    history: {
+      lead: "Prikaz povijesti osvrće se na posljednje tjedne vremena mjesta: dnevne maksimume, minimume i oborine koji su se doista dogodili, uz istaknute najtoplije, najhladnije i najkišovitije dane. To je kontekst koji govori je li proteklo razdoblje bilo neobično i na čemu prognoza gradi. Tri teme:",
+      groups: [
+        { label: "Maksimumi i minimumi", text: "Nedavni niz dnevnih najviših i najnižih temperatura za vašu točnu lokaciju — posljednji tjedni jednim pogledom." },
+        { label: "Oborine", text: "Koliko je kiše u razdoblju stvarno palo, da procijenite je li bila vlažna ili suha faza." },
+        { label: "Istaknuti dani", text: "Najtopliji, najhladniji i najkišovitiji dani razdoblja istaknuti izravno, bez preturanja po grafikonu." },
+      ],
+    },
+    hourly: {
+      lead: "Satni prikaz raščlanjuje idućih 48 sati, sat po sat: razlučivost koja vam treba da uklopite put, trčanje ili rad na otvorenom između kiše i vjetra. Kompaktna traka otvara brzi pregled; slijedi potpuna, izvoziva tablica sa svim poljima. Tri teme:",
+      groups: [
+        { label: "Temperatura po satu", text: "Stvarna i osjetna temperatura za svaki od idućih 48 sati, da točno vidite kada se zagrijava ili hladi." },
+        { label: "Vrijeme kiše", text: "Vjerojatnost i količina kiše sat po sat — razlika između toga da vas zatekne i da pričekate deset minuta." },
+        { label: "Vjetar i izvoz", text: "Brzina vjetra, udari i smjer po satu, kao i CSV izvoz cijele tablice za vlastite analize." },
+      ],
+    },
+    longrange: {
+      lead: "Dugoročni prikaz produžuje izgled na 35 dana za vaše mjesto pomoću ansambla — mnogo izvođenja modela odjednom — i, što je najvažnije, pokazuje koliko je siguran. Šireći se stožac pouzdanosti jasno pokazuje da je daleki horizont signal, a ne obećanje, kako biste planirali bez pretjeranog oslanjanja na posljednje tjedne. Tri teme:",
+      groups: [
+        { label: "Trend na 35 dana", text: "Ansamblov temperaturni trend do 35 dana, da uhvatite oblik nadolazećih tjedana umjesto jedne determinističke krivulje." },
+        { label: "Izgled oborina", text: "Tendencija vlažno/suho tijekom razdoblja, da rano uočite dulje kišovite ili stabilne faze." },
+        { label: "Pouzdanost", text: "Stožac koji se širi s horizontom i pošteno pokazuje gdje je izgled čvrst, a gdje je samo trend." },
+      ],
+    },
+    map: {
+      lead: "Karta vremena postavlja animirani radar oborina te slojeve vjetra, temperature i naoblake preko interaktivne svjetske osnovne karte koju možete pomicati i zumirati. Stil osnovne karte i sloj vremena neovisni su, a svaki je prikaz veza za dijeljenje — pošaljite nekome točno onu kartu koju gledate. Tri teme:",
+      groups: [
+        { label: "Slojevi", text: "Animirani radar oborina te slojevi vjetra, temperature i naoblake koje možete uključiti nad bilo kojom regijom da vidite obrazac, a ne samo jednu točku." },
+        { label: "Gradovi", text: "Oznake gradova s uvjetima u stvarnom vremenu, pa karta služi i kao brz pregled više gradova." },
+        { label: "Prikazi za dijeljenje", text: "Stil, sloj i istaknuti gradovi kodirani su u URL-u, pa se svako stanje karte može spremiti ili podijeliti." },
+      ],
+    },
+    outlook: {
+      lead: "Prikaz izgleda pokazuje idućih 16 dana cijele zemlje jednim pogledom: toplinsku kartu dnevnih maksimuma, minimuma, uvjeta i šanse za kišu, s URL-om za dijeljenje za svaku zemlju i dan. To je prikaz za odluku kada i kamo putovanje ima smisla, a ne samo što donosi današnji dan. Tri teme:",
+      groups: [
+        { label: "16-dnevna toplinska karta", text: "Nadolazeća dva tjedna prikazana kao toplinska karta u boji, da tople i hladne faze u cijeloj zemlji odmah izađu." },
+        { label: "Dnevni detalj", text: "Maksimumi, minimumi, uvjeti i šansa za kišu za svaki dan bez gubitka cjelovite slike." },
+        { label: "Veze za dijeljenje", text: "Svaka zemlja i dan imaju vlastiti URL (na primjer /outlook/<zemlja>/tomorrow), pa se određeni izgled može spremiti ili poslati." },
+      ],
+    },
+    severe: {
+      lead: "Prikaz opasnog vremena objedinjuje službena upozorenja nacionalnih meteoroloških službi i procjenu rizika utemeljenu na modelima za vaše mjesto, pa jedan pogled govori zahtijevaju li idući sati pozornost. Počinje aktivnim upozorenjima, zatim temeljnim rizikom od grmljavine, vjetra i vrućine. Tri teme:",
+      groups: [
+        { label: "Službena upozorenja", text: "Aktivna upozorenja nacionalnih službi (DWD, NWS, JMA i MeteoAlarm diljem Europe), s njihovom ozbiljnošću i vremenskim prozorom koji pokrivaju." },
+        { label: "Rizik od grmljavine i vjetra", text: "Procjena, utemeljena na modelima, energije grmljavine i potencijala za štetni vjetar, da vidite kako rizik raste prije nego što se izda upozorenje." },
+        { label: "Vrućina i više", text: "Toplinski stres i drugi signali opasnosti koji nadopunjuju službena upozorenja za potpuniju sliku." },
+      ],
+    },
+    travel: {
+      lead: "Prikaz putovanja odgovara na drukčije pitanje od uobičajene prognoze: ne kakvo je vrijeme ovdje, nego gdje je dobro upravo sada. Rangira gradove, plaže i skijališta prema uvjetima u stvarnom vremenu i omogućuje usporedbu kandidata, pa odredište dolazi k vama. Tri teme:",
+      groups: [
+        { label: "Najbolje upravo sada", text: "Brzi izbori «najbolje vrijeme danas» u stvarnom vremenu među gradovima, plažama i skijalištima, da sunčano odredište iskoči u trenu." },
+        { label: "Usporedi", text: "Postavite kandidatska odredišta jedno uz drugo prema kriterijima važnima za putovanje — toplina, sunce i kiša." },
+        { label: "U blizini i istraživanje", text: "Otkrijte mjesta blizu točke interesa, rangirana prema tome koliko je vrijeme ugodno za boravak vani." },
+      ],
+    },
+    copilot: {
+      lead: "Vremenski kopilot omogućuje vam da o prognozi pitate običnim jezikom — «trebam li kišobran danas poslijepodne?», «koji je najbolji dan ovaj tjedan za bojenje ograde?» — i odgovara iz podataka modela u stvarnom vremenu umjesto da vas tjera na čitanje grafikona. Uz odgovore nudi praktične preporuke za vaš dan. Tri teme:",
+      groups: [
+        { label: "Pitajte bilo što", text: "Pitanja običnim jezikom o temperaturi, kiši, vjetru ili najboljem trenutku za aktivnost, s izravnim odgovorom." },
+        { label: "Utemeljeni odgovori", text: "Odgovori se oslanjaju na iste podatke vremenskih modela u stvarnom vremenu kao i ostatak aplikacije, a ne na nagađanja." },
+        { label: "Preporuke", text: "Praktični prijedlozi za dan — kada krenuti, što ponijeti — izvedeni iz trenutne prognoze." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -2438,6 +2520,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Какво мога да питам метеорологичния копилот?", a: "Питайте каквото и да е за прогнозата на обикновен език — трябва ли ви чадър, най-добрият ден за работа навън, кога вятърът отслабва — и той отговаря директно от данни на модел в реално време за вашето място." },
       { q: "Отговорите основават ли се на реални прогнозни данни?", a: "Да. Копилотът се опира на същите данни от числени метеорологични модели (през Open-Meteo) като останалата част от приложението, така че отговорите отразяват реалната текуща прогноза, а не общи догадки." },
       { q: "Дава ли и препоръки?", a: "Наред с директните отговори предлага практически препоръки за деня ви — например най-добрия прозорец да излезете — изведени от текущата прогноза." },
+    ],
+  },
+  hr: {
+    aviation: [
+      { q: "Što znače kategorije leta VFR, MVFR, IFR i LIFR?", a: "Klasificiraju uvjete leta prema procijenjenoj bazi oblaka i vidljivosti: VFR je vedro, MVFR granično, IFR zahtijeva instrumente, a LIFR je najograničavajući. Ploča uvijek prikazuje ograničavajuću od dvije." },
+      { q: "Kako se procjenjuju baza oblaka i vidljivost?", a: "Dolaze iz izlaza numeričkih vremenskih modela putem Open-Meteo: visina baze oblaka i horizontalna vidljivost za vašu točnu lokaciju. To su procjene modela za planiranje, a ne opaženi METAR sa zračne luke." },
+      { q: "Zamjenjuje li ovo službeni zrakoplovni meteorološki briefing?", a: "Ne. To je pomoć pri planiranju izračunata iz prognostičkih modela. Prije leta uvijek nabavite službeni METAR, TAF i NOTAM briefing od svoje zrakoplovne vlasti." },
+      { q: "Odakle dolaze podaci i koliko se često ažuriraju?", a: "Izračunavaju se iz podataka numeričkih vremenskih modela putem Open-Meteo i ažuriraju se automatski, odražavajući najnovije dostupno izvođenje modela za odabrano mjesto." },
+    ],
+    climate: [
+      { q: "Što su klimatske norme?", a: "Klimatske norme dugoročni su prosjeci — obično oko 30 godina — temperature, oborina i drugih varijabli za mjesto. Opisuju uobičajene uvjete svakog mjeseca, za razliku od konkretne prognoze." },
+      { q: "Po čemu se to razlikuje od prognoze?", a: "Prognoza predviđa stvarno vrijeme idućih dana; prikaz klime pokazuje tipične, prosječne uvjete svakog mjeseca. Prikaz klime koristite za planiranje mjesecima unaprijed, a prognozu za iduće dane." },
+      { q: "Odakle dolaze klimatski podaci?", a: "Izvode se iz podataka reanalize (ERA5) putem Open-Meteo, koji spajaju desetljeća promatranja i izlaza modela u dosljedan dugoročni zapis za bilo koje koordinate." },
+    ],
+    history: [
+      { q: "Koliko unatrag seže povijest vremena?", a: "Ovaj se prikaz usredotočuje na posljednje tjedne dnevnog vremena za vaše mjesto, ističući najtoplije, najhladnije i najkišovitije dane tog razdoblja, da vidite kako je protekla nedavna faza." },
+      { q: "Jesu li to izmjereni ili modelirani podaci?", a: "Vrijednosti dolaze iz reanalize: spoja promatranja i vremenskog modela koji daje dosljedan zapis za bilo koje koordinate, čak i ondje gdje nije bilo postaje. To je najbolja dostupna procjena onoga što se doista dogodilo." },
+      { q: "Odakle dolaze podaci?", a: "Povijesne vrijednosti pružaju se putem arhive reanalize Open-Meteo za vašu točnu lokaciju." },
+    ],
+    hourly: [
+      { q: "Koliko sati pokriva satna prognoza?", a: "Pokriva idućih 48 sati u koracima od jednog sata, s temperaturom, osjetnom temperaturom, vjerojatnošću i količinom kiše, vjetrom, udarima i smjerom za svaki sat." },
+      { q: "Mogu li izvesti satne podatke?", a: "Da. Potpuna satna tablica uključuje CSV izvoz, da vrijednosti otvorite u proračunskoj tablici ili ih uključite u vlastite analize." },
+      { q: "Koliko se često ažurira?", a: "Ažurira se automatski iz najnovijeg izvođenja numeričkog vremenskog modela putem Open-Meteo za vašu točnu lokaciju." },
+    ],
+    longrange: [
+      { q: "Koliko je pouzdana prognoza na 35 dana?", a: "Prvi su dani najpouzdaniji; točnost opada s horizontom. Zato prikaz pokazuje ansambl sa stošcem pouzdanosti koji se širi prema 35. danu — daleki horizont tretirajte kao trend, a ne kao preciznu prognozu." },
+      { q: "Što znači stožac pouzdanosti?", a: "Vizualizira nesigurnost prognoze: uski pojas znači da se članovi ansambla uglavnom slažu, široki da se razilaze. Pojas se prirodno širi kako horizont odmiče." },
+      { q: "Odakle dolaze podaci?", a: "Trend ansambla izračunava se iz podataka numeričkih vremenskih modela putem Open-Meteo i ažurira se automatski za vašu točnu lokaciju." },
+    ],
+    map: [
+      { q: "Koje slojeve karta vremena može prikazati?", a: "Preklapa animirani radar oborina te slojeve vjetra, temperature i naoblake preko interaktivne svjetske osnovne karte, s oznakama gradova za uvjete u stvarnom vremenu. Stil osnovne karte i sloj vremena neovisne su osi koje možete slobodno kombinirati." },
+      { q: "Mogu li podijeliti određeni prikaz karte?", a: "Da. Stil, sloj i istaknuti gradovi spremaju se u URL, pa možete spremiti ili poslati vezu koja ponovno otvara točno istu kartu." },
+      { q: "Odakle dolaze podaci karte?", a: "Slojevi vremena i uvjeti gradova izračunavaju se iz podataka numeričkih vremenskih modela putem Open-Meteo; osnovna karta standardna je vektorska karta." },
+    ],
+    outlook: [
+      { q: "Što prikazuje 16-dnevni izgled?", a: "Prikazuje toplinsku kartu na razini zemlje za idućih 16 dana — dnevne maksimume, minimume, uvjete i šansu za kišu — da uspoređujete dane i regije jednim pogledom umjesto jednog mjesta odjednom." },
+      { q: "Mogu li povezati na određenu zemlju i dan?", a: "Da. Izgled koristi URL-ove za dijeljenje poput /outlook/<zemlja> i /outlook/<zemlja>/tomorrow, pa se svaki prikaz zemlje i dana može spremiti ili podijeliti." },
+      { q: "Koliko je pouzdan daleki kraj izgleda?", a: "Kao u svakoj produženoj prognozi, prvi su dani najpouzdaniji, a pouzdanost opada prema 16. danu. Dalje dane tretirajte kao trend za planiranje, a ne kao preciznu prognozu." },
+    ],
+    severe: [
+      { q: "Odakle dolaze službena vremenska upozorenja?", a: "Upozorenja dolaze od nacionalnih službi — DWD (Njemačka), NWS (SAD), JMA (Japan) i MeteoAlarm diljem Europe — s izvedenim signalima drugdje. Svako upozorenje prikazuje svoju ozbiljnost i vremenski prozor koji pokriva." },
+      { q: "Je li ovo službena služba za upozorenja?", a: "Radi praktičnosti objedinjuje i prikazuje službena upozorenja uz procjenu rizika utemeljenu na modelima, ali za odluke o životnoj sigurnosti uvijek slijedite upute svoje nacionalne meteorološke službe i lokalnih vlasti." },
+      { q: "Koliko se često ažurira?", a: "Ažurira se automatski za vaše mjesto, dohvaća najnovija upozorenja i ponovno izračunava rizik utemeljen na modelima iz najnovijeg izvođenja modela." },
+    ],
+    travel: [
+      { q: "Kako prikaz putovanja odlučuje gdje je vrijeme najbolje?", a: "Rangira gradove, plaže i skijališta prema uvjetima u stvarnom vremenu — toplina, sunce, kiša i vjetar — koristeći iste numeričke vremenske modele kao i prognoza, pa poredak odražava trenutačno stanje, a ne prosjeke." },
+      { q: "Mogu li usporediti odredišta?", a: "Da. Kandidatska odredišta možete postaviti jedno uz drugo prema kriterijima važnima za putovanje i vidjeti obližnja mjesta rangirana prema tome koliko su ugodna upravo sada." },
+      { q: "Odakle dolaze podaci?", a: "Svi uvjeti i poreci izračunavaju se iz podataka numeričkih vremenskih modela putem Open-Meteo i ažuriraju se automatski." },
+    ],
+    copilot: [
+      { q: "Što mogu pitati vremenskog kopilota?", a: "Pitajte bilo što o prognozi običnim jezikom — trebate li kišobran, najbolji dan za posao vani, kada vjetar slabi — i odgovara izravno iz podataka modela u stvarnom vremenu za vaše mjesto." },
+      { q: "Temelje li se odgovori na stvarnim prognostičkim podacima?", a: "Da. Kopilot se oslanja na iste podatke numeričkih vremenskih modela (putem Open-Meteo) kao i ostatak aplikacije, pa odgovori odražavaju stvarnu trenutačnu prognozu, a ne opća nagađanja." },
+      { q: "Daje li i preporuke?", a: "Uz izravne odgovore nudi praktične preporuke za vaš dan — poput najboljeg prozora za izlazak — izvedene iz trenutne prognoze." },
     ],
   },
 };
