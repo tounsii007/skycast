@@ -22,6 +22,7 @@ export const FORECAST_HOURLY_VARS = [
   "precipitation_probability",
   "is_day",
   "wind_speed_10m",
+  "wind_direction_10m",
   "uv_index",
   "visibility",
   "apparent_temperature",

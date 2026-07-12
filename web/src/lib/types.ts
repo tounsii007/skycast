@@ -52,6 +52,9 @@ export interface HourPoint {
   precipitationProbability: number;
   isDay: boolean;
   windSpeed: number;
+  /** Wind direction (° from). Optional: Open-Meteo hourly provides it; the met.no
+   *  fallback + some DTO paths may omit it, so consumers guard with Number.isFinite. */
+  windDirection?: number;
   apparentTemperature: number;
   windGusts: number;
   humidity: number;

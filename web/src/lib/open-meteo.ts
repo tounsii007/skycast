@@ -171,6 +171,7 @@ interface ForecastHourly {
   precipitation_probability?: number[];
   is_day?: number[];
   wind_speed_10m?: number[];
+  wind_direction_10m?: number[];
   wind_gusts_10m?: number[];
   relative_humidity_2m?: number[];
   precipitation?: number[];
@@ -286,6 +287,7 @@ export function mapRawForecast(d: RawForecast): Forecast {
     precipitationProbability: num(d.hourly.precipitation_probability?.[i]),
     isDay: num(d.hourly.is_day?.[i]) === 1,
     windSpeed: num(d.hourly.wind_speed_10m?.[i]),
+    windDirection: num(d.hourly.wind_direction_10m?.[i]),
     apparentTemperature: num(d.hourly.apparent_temperature?.[i]),
     windGusts: num(d.hourly.wind_gusts_10m?.[i]),
     humidity: num(d.hourly.relative_humidity_2m?.[i]),

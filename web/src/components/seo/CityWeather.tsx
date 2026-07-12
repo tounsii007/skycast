@@ -472,6 +472,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       for (const h of tmHours) { const hh = localHour(h.time); if (hh >= 6 && hh <= 11) m.push(h.temperature); else if (hh >= 12 && hh <= 17) a.push(h.temperature); else if (hh >= 18 && hh <= 23) e.push(h.temperature); }
       return [{ key: "pro.daypart.morning", r: minMax(m) }, { key: "pro.daypart.afternoon", r: minMax(a) }, { key: "pro.daypart.evening", r: minMax(e) }];
     })();
+    // Tomorrow's prevailing wind direction (at the windiest hour) + peak feels-like
+    // — the daily payload carries neither, so both come from tomorrow's hourly slice.
+    const tmWindiest = tmHours.length ? tmHours.reduce((w, h) => (h.windSpeed > w.windSpeed ? h : w)) : null;
+    const tmWindDir = tmWindiest && Number.isFinite(tmWindiest.windDirection) ? compass(tmWindiest.windDirection as number) : null;
+    const tmFeels = tmHours.length ? Math.max(...tmHours.map((h) => h.apparentTemperature)) : null;
 
     const statTile = (Icon: typeof Wind | null, label: string | null, value: string, key: string) => (
       <div key={key} className="metric-tile px-3.5 py-3">
@@ -520,11 +525,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 <div className="pb-1">
                   <div className="text-lg font-medium text-ink">{tomorrow.condLabel}</div>
                   <div className="text-sm text-ink-soft tnum">{round(tomorrow.tempMin)}° / {round(tomorrow.tempMax)}° · {tomorrow.dayLabel}</div>
+                  {tmFeels != null && <div className="text-xs text-ink-dim tnum">{t.feelsLike} {round(tmFeels)}°C</div>}
                 </div>
               </div>
               <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {statTile(Droplets, null, `${round(tomorrow.precipProb)}% · ${round(tomorrow.precipSum ?? 0)} mm`, "p")}
-                {statTile(Wind, null, `${round(tomorrow.windMin)}–${round(tomorrow.windMax)} ${kmh}`, "w")}
+                {statTile(Wind, null, `${round(tomorrow.windMin)}–${round(tomorrow.windMax)} ${kmh}${tmWindDir ? ` ${tmWindDir}` : ""}`, "w")}
                 {statTile(SunMedium, null, `UV ${round(tomorrow.uvMax)}`, "u")}
                 {statTile(null, appS["m.sunrise"], tomorrow.sunrise, "sr")}
                 {statTile(null, appS["m.sunset"], tomorrow.sunset, "ss")}
@@ -556,6 +562,31 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         {variant === "weekend" && weekendV.length > 0 && (
           <>
+            {/* Saturday vs Sunday at a glance — side-by-side so the better day for
+                outdoor plans is obvious (the warmer day's high is highlighted). */}
+            <section className="rounded-3xl glass p-5" aria-label={vH1 ?? undefined}>
+              <div className="grid grid-cols-2 gap-3">
+                {weekendV.map((d) => {
+                  const warmer = weekendV.length === 2 && d.tempMax >= Math.max(...weekendV.map((x) => x.tempMax));
+                  return (
+                    <div key={d.date} className="inset-surface rounded-2xl p-4 text-center">
+                      <div className="text-sm font-semibold text-ink">{d.dayLabel}</div>
+                      <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} label={d.condLabel} className="mx-auto my-2 size-10 text-ink" />
+                      <div className="tnum text-2xl font-light text-ink">
+                        <span className={hotCls("", d.tempMax)} style={warmer ? hotStyle(d.tempMax) : undefined}>{round(d.tempMax)}°</span>
+                        <span className="text-base text-ink-dim"> / {round(d.tempMin)}°</span>
+                      </div>
+                      <div className="mt-1 truncate text-xs text-ink-soft">{d.condLabel}</div>
+                      <div className="mt-2 flex justify-center gap-3 text-xs text-ink-dim tnum">
+                        <span className="inline-flex items-center gap-1"><Droplets className="size-3" aria-hidden="true" />{round(d.precipProb)}%</span>
+                        <span className="inline-flex items-center gap-1"><Wind className="size-3" aria-hidden="true" />{round(d.windMax)} {kmh}</span>
+                        <span className="inline-flex items-center gap-1"><SunMedium className="size-3" aria-hidden="true" />{round(d.uvMax)}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
             <CityForecastDays days={weekendV} labels={dayLabels} kmh={kmh} tag={bcp} />
             {weekendV.map((d) => dayHourlySection(d))}
           </>
@@ -644,6 +675,30 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <CityHourly times={hourly48.map((h) => h.time)} temps={hourly48.map((h) => h.temperature)} timezone={fc.timezone} ariaLabel={t.hourlyAria(cityLoc)} peakRain={(() => { const mp = Math.max(...hourly48.map((h) => h.precipitationProbability), 0); return mp > 0 ? localizeDigits(t.peakRain(round(mp)), lang) : null; })()} />
             </div>
             {precipBars(hourly48, "pb-48")}
+            {/* Exact hour-by-hour table (scrollable): time · temp (feels) · rain% ·
+                wind + direction. Crawlable server markup; icon headers avoid new i18n. */}
+            <div className="mt-4 max-h-[360px] overflow-y-auto no-scrollbar rounded-2xl inset-surface">
+              <table className="w-full text-sm">
+                <thead className="sticky top-0 z-10 bg-[--color-surface] backdrop-blur">
+                  <tr className="text-ink-dim">
+                    <th className="py-2 pl-3 text-start"><span className="sr-only">{t.hourlyForecast}</span></th>
+                    <th className="py-2 text-center"><Thermometer className="mx-auto size-4" aria-label={tempLabel} /></th>
+                    <th className="py-2 text-center"><Droplets className="mx-auto size-4" aria-label={precipLabel} /></th>
+                    <th className="py-2 pe-3 text-center"><Wind className="mx-auto size-4" aria-label={t.facts.wind} /></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {hourly48.map((h) => (
+                    <tr key={h.time} className="border-t border-white/[0.06]">
+                      <td className="py-1.5 pl-3 text-start tnum text-ink-soft">{hLabel(h.time)}</td>
+                      <td className="py-1.5 text-center tnum"><span className="font-semibold text-ink">{round(h.temperature)}°</span> <span className="text-ink-dim">({round(h.apparentTemperature)}°)</span></td>
+                      <td className="py-1.5 text-center tnum text-ink-soft">{round(h.precipitationProbability)}%</td>
+                      <td className="py-1.5 pe-3 text-center tnum text-ink-soft">{round(h.windSpeed)}{Number.isFinite(h.windDirection) ? ` ${compass(h.windDirection as number)}` : ""}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         )}
 
