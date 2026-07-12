@@ -31,7 +31,7 @@ export const ui: Record<string, string> = {
  "okt.crumb": "オクトーバーフェスト",
  "okt.title": "オクトーバーフェスト {year}",
  "okt.lead": "オクトーバーフェストは世界最大の民衆祭で、毎年{city}（{country}）のテレージエンヴィーゼで開催され、初開催は{first}年です。ほとんどが屋外で行われるため、天気がその日を左右します。日ごとの見通しをまとめました。",
- "okt.countdownIn": "あと{days}日",
+ "okt.countdownIn": "あと{days, plural, other {#日}}",
  "okt.countdownNow": "開催中 — プロースト！",
  "okt.countdownEnded": "今年の祭りは終了しました — また来年",
  "okt.factDates": "日程",

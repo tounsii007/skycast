@@ -31,7 +31,7 @@ export const ui: Record<string, string> = {
  "okt.crumb": "Oktoberfest",
  "okt.title": "Oktoberfest {year}",
  "okt.lead": "Oktoberfest là lễ hội dân gian lớn nhất thế giới — được tổ chức hằng năm tại Theresienwiese ở {city}, {country}, và lần đầu diễn ra vào năm {first}. Gần như mọi hoạt động đều ở ngoài trời, nên thời tiết có thể quyết định cả ngày. Dưới đây là những gì bạn có thể mong đợi, theo từng ngày.",
- "okt.countdownIn": "còn {days} ngày",
+ "okt.countdownIn": "còn {days, plural, other {# ngày}}",
  "okt.countdownNow": "Đang diễn ra — prost!",
  "okt.countdownEnded": "Lễ hội năm nay đã kết thúc — hẹn gặp lại năm sau",
  "okt.factDates": "Ngày diễn ra",

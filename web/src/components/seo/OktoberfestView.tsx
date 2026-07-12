@@ -15,6 +15,7 @@ import { fmtNum, fmtSpeed, fmtTemp, compass } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { icuFormat } from "@/lib/i18n-plural";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { AdInArticle } from "@/components/ads";
 import { OktoberfestScene } from "@/components/seo/OktoberfestScene";
@@ -84,7 +85,9 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
   // Countdown copy: upcoming / happening now / just finished.
   const countdown =
     daysUntil > 0
-      ? interp(t("okt.countdownIn"), { days: fmtNum(daysUntil, tag) })
+      ? // ICU plural: picks the grammatically-correct day form per language and localizes
+        // the number (fixes "in 1 Tagen", Slavic paucal, Romanian "de zile", …).
+        icuFormat(t("okt.countdownIn"), { days: daysUntil }, tag)
       : todayEpochDay <= endED
         ? t("okt.countdownNow")
         : t("okt.countdownEnded");

@@ -31,7 +31,7 @@ export const ui: Record<string, string> = {
  "okt.crumb": "慕尼黑啤酒节",
  "okt.title": "慕尼黑啤酒节 {year}",
  "okt.lead": "慕尼黑啤酒节是世界上最大的民间节庆——每年在{city}（{country}）的特蕾西娅草坪举办，最早可追溯到{first}年。几乎所有活动都在露天进行，因此天气往往决定一天的体验。以下是逐日的天气预期。",
- "okt.countdownIn": "还有 {days} 天",
+ "okt.countdownIn": "还有 {days, plural, other {# 天}}",
  "okt.countdownNow": "正在进行中——干杯！",
  "okt.countdownEnded": "今年的啤酒节已结束——明年再见",
  "okt.factDates": "日期",
