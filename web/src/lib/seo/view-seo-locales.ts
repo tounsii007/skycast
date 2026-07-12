@@ -745,6 +745,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  sv: {
+    aviation: {
+      lead: "Flygvädervyn kokar ner prognosen för ett flygfält eller vilken koordinat som helst till de signaler en pilot går igenom före en flygning: flygkategorin, vad som styr den och vinden du faktiskt landar i. Varje värde beräknas i realtid från den senaste modellkörningen via Open-Meteo och grupperas i tre teman:",
+      groups: [
+        { label: "Flygkategori", text: "VFR, MVFR, IFR eller LIFR utifrån uppskattad molnbas och sikt; tavlan visar alltid den mest begränsande av de två." },
+        { label: "Molnbas och sikt", text: "Molnbasens höjd och den horisontella sikten, de två storheter som avgör om en flygning förblir visuell eller övergår till instrument." },
+        { label: "Vind och tryck", text: "Markvind och byar med ett sidvindssammanhang för banan, plus QNH-trycket för höjdmätarinställningen." },
+      ],
+    },
+    climate: {
+      lead: "Klimatvyn visar en plats långsiktiga medelvärden: hur en typisk månad ser ut, inte bara de närmaste dagarna. Det är bakgrunden som talar om ifall det är ovanligt varmt, blött eller lugnt idag, och den bygger på decennier av reanalysdata. Tre teman:",
+      groups: [
+        { label: "Temperaturnormaler", text: "Genomsnittliga max- och mintemperaturer månad för månad över året, för att med en blick fånga en plats säsongsform." },
+        { label: "Regn och blöta månader", text: "Typisk nederbörd per månad och vilka månader som är torrast och blötast — avgörande för att planera resor och arbete utomhus." },
+        { label: "Bästa månaderna", text: "De varmaste, kallaste och regnigaste månaderna lyfts fram direkt, så att årets ytterligheter syns utan att läsa ett diagram." },
+      ],
+    },
+    history: {
+      lead: "Historikvyn blickar tillbaka på en plats senaste veckor av väder: de dygnsvisa max-, min- och nederbördsvärden som faktiskt inträffade, med de varmaste, kallaste och blötaste dagarna framlyfta. Det är sammanhanget som talar om ifall den gångna perioden var ovanlig och vad prognosen bygger vidare på. Tre teman:",
+      groups: [
+        { label: "Max och min", text: "Den senaste serien av dygnsvisa max- och mintemperaturer för din exakta plats — de senaste veckorna med en blick." },
+        { label: "Nederbörd", text: "Hur mycket regn som faktiskt föll under perioden, för att bedöma om det var en blöt eller torr fas." },
+        { label: "Utmärkande dagar", text: "Periodens varmaste, kallaste och blötaste dagar lyfts fram direkt, utan att gräva i ett diagram." },
+      ],
+    },
+    hourly: {
+      lead: "Timvyn bryter ner de kommande 48 timmarna, timme för timme: den upplösning du behöver för att passa in en resa, ett löppass eller arbete utomhus runt regn och vind. En kompakt remsa öppnar för en snabb överblick; därefter följer en fullständig, exporterbar tabell med alla fält. Tre teman:",
+      groups: [
+        { label: "Temperatur per timme", text: "Verklig och upplevd temperatur för var och en av de kommande 48 timmarna, för att exakt se när det blir varmare eller kallare." },
+        { label: "Regnets tajmning", text: "Regnsannolikhet och -mängd timme för timme — skillnaden mellan att bli överraskad och att vänta tio minuter." },
+        { label: "Vind och export", text: "Vindhastighet, byar och riktning per timme, plus en CSV-export av hela tabellen för egna analyser." },
+      ],
+    },
+    longrange: {
+      lead: "Långtidsvyn sträcker ut utsikten till 35 dagar för din plats med hjälp av en ensemble — många modellkörningar samtidigt — och visar framför allt hur säker den är. En vidgande konfidenskon gör tydligt att den avlägsna horisonten är en signal, inte ett löfte, så att du kan planera utan att lita för mycket på de sista veckorna. Tre teman:",
+      groups: [
+        { label: "35-dagarstrend", text: "Ensemblens temperaturtrend upp till 35 dagar, för att fånga formen på de kommande veckorna i stället för en enda deterministisk linje." },
+        { label: "Nederbördsutsikt", text: "Den blöta/torra tendensen över perioden, för att tidigt upptäcka utdragna regniga eller stabila faser." },
+        { label: "Konfidens", text: "En kon som vidgas med horisonten och ärligt visar var utsikten är stabil och var den bara är en trend." },
+      ],
+    },
+    map: {
+      lead: "Väderkartan lägger den animerade nederbördsradarn plus lager för vind, temperatur och moln över en interaktiv världsomspännande baskarta som du kan panorera och zooma. Baskartans stil och väderlagret är oberoende, och varje vy är en delbar länk — skicka någon exakt den karta du tittar på. Tre teman:",
+      groups: [
+        { label: "Lager", text: "Animerad nederbördsradar plus lager för vind, temperatur och moln som du kan slå på över vilken region som helst för att se mönstret, inte bara en punkt." },
+        { label: "Städer", text: "Stadsmarkörer med förhållanden i realtid, så att kartan även fungerar som en snabb överblick över flera städer." },
+        { label: "Delbara vyer", text: "Stil, lager och markerade städer är kodade i URL:en, så att vilket kartläge som helst kan sparas eller delas." },
+      ],
+    },
+    outlook: {
+      lead: "Utsiktsvyn visar ett helt lands kommande 16 dagar med en blick: en värmekarta över dygnsvisa max, min, förhållanden och regnrisk, med en delbar URL för varje land och dag. Det är vyn för att avgöra när och var en resa fungerar, inte bara vad dagen bjuder på. Tre teman:",
+      groups: [
+        { label: "16-dagars värmekarta", text: "De kommande två veckorna framställda som en färgad värmekarta, så att varma och kalla faser i hela landet genast framträder." },
+        { label: "Daglig detalj", text: "Max, min, förhållanden och regnrisk för varje dag, utan att tappa helhetsbilden." },
+        { label: "Delbara länkar", text: "Varje land och dag har en egen URL (till exempel /outlook/<land>/tomorrow), så att en viss utsikt kan sparas eller skickas." },
+      ],
+    },
+    severe: {
+      lead: "Vyn för svårt väder samlar de officiella varningarna från nationella vädertjänster och en modellbaserad riskavläsning för din plats, så att en enda blick talar om ifall de kommande timmarna kräver uppmärksamhet. Den inleder med de aktiva varningarna, sedan den underliggande risken för åska, vind och värme. Tre teman:",
+      groups: [
+        { label: "Officiella varningar", text: "Aktiva varningar från nationella tjänster (DWD, NWS, JMA och MeteoAlarm i hela Europa), med deras allvarlighetsgrad och det tidsfönster de omfattar." },
+        { label: "Åsk- och vindrisk", text: "En modellbaserad avläsning av åskenergi och potentialen för skadlig vind, för att se risken växa innan en varning utfärdas." },
+        { label: "Värme och mer", text: "Värmestress och andra farosignaler som kompletterar de officiella varningarna för en fylligare bild." },
+      ],
+    },
+    travel: {
+      lead: "Resvyn besvarar en annan fråga än en vanlig prognos: inte hur vädret är här, utan var det är bra just nu. Den rangordnar städer, stränder och skidorter efter förhållanden i realtid och låter dig jämföra kandidater, så att destinationen kommer till dig. Tre teman:",
+      groups: [
+        { label: "Bäst just nu", text: "Snabbval för «bäst väder idag» i realtid bland städer, stränder och skidorter, så att en solig destination dyker upp direkt." },
+        { label: "Jämför", text: "Ställ kandidatdestinationer sida vid sida efter det som spelar roll för en resa — värme, sol och regn." },
+        { label: "I närheten och utforska", text: "Upptäck platser nära en intressepunkt, rangordnade efter hur behagligt vädret är för att vara ute." },
+      ],
+    },
+    copilot: {
+      lead: "Väderkopiloten låter dig fråga om prognosen på vanligt språk — «behöver jag ett paraply i eftermiddag?», «vilken är veckans bästa dag att måla staketet?» — och svarar utifrån modelldata i realtid i stället för att låta dig läsa ett diagram. Vid sidan av svaren ger den praktiska rekommendationer för din dag. Tre teman:",
+      groups: [
+        { label: "Fråga vad som helst", text: "Frågor på vanligt språk om temperatur, regn, vind eller bästa tidpunkten för en aktivitet, besvarade direkt." },
+        { label: "Grundade svar", text: "Svaren bygger på samma väderdata i realtid som resten av appen, inte på gissningar." },
+        { label: "Rekommendationer", text: "Praktiska förslag för dagen — när du ska ge dig ut, vad du ska ta med — härledda ur den aktuella prognosen." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -1223,6 +1305,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Ce pot întreba copilotul meteo?", a: "Întreabă orice despre prognoză în limbaj obișnuit — dacă ai nevoie de umbrelă, cea mai bună zi pentru o treabă afară, când slăbește vântul — și răspunde direct din date de model în timp real pentru locul tău." },
       { q: "Se bazează răspunsurile pe date reale de prognoză?", a: "Da. Copilotul se bazează pe aceleași date de modele meteo numerice (prin Open-Meteo) ca restul aplicației, astfel încât răspunsurile reflectă prognoza actuală reală, nu presupuneri generice." },
       { q: "Oferă și recomandări?", a: "Alături de răspunsuri directe, oferă recomandări practice pentru ziua ta — precum cea mai bună fereastră pentru a ieși — deduse din prognoza actuală." },
+    ],
+  },
+  sv: {
+    aviation: [
+      { q: "Vad betyder flygkategorierna VFR, MVFR, IFR och LIFR?", a: "De klassar flygförhållandena utifrån uppskattad molnbas och sikt: VFR är klart, MVFR marginellt, IFR kräver instrument och LIFR är mest begränsande. Tavlan visar alltid den mest begränsande av de två." },
+      { q: "Hur uppskattas molnbas och sikt?", a: "De kommer från utdata ur numeriska vädermodeller via Open-Meteo: molnbasens höjd och horisontell sikt för din exakta plats. Det är modelluppskattningar för planering, inte en observerad METAR från flygfältet." },
+      { q: "Ersätter detta en officiell flygväderbriefing?", a: "Nej. Det är ett planeringsstöd beräknat ur prognosmodeller. Skaffa alltid den officiella METAR-, TAF- och NOTAM-briefingen från din luftfartsmyndighet före flygning." },
+      { q: "Var kommer data ifrån och hur ofta uppdateras de?", a: "De beräknas ur numeriska vädermodelldata via Open-Meteo och uppdateras automatiskt, och speglar den senaste tillgängliga modellkörningen för den valda platsen." },
+    ],
+    climate: [
+      { q: "Vad är klimatnormaler?", a: "Klimatnormaler är långsiktiga medelvärden — vanligen över omkring 30 år — av temperatur, nederbörd och andra variabler för en plats. De beskriver de vanliga förhållandena för varje månad, till skillnad från en specifik prognos." },
+      { q: "Hur skiljer sig detta från prognosen?", a: "Prognosen förutsäger det faktiska vädret de närmaste dagarna; klimatvyn visar de typiska, medelvärdesbildade förhållandena för varje månad. Använd klimatvyn för att planera månader i förväg och prognosen för de närmaste dagarna." },
+      { q: "Var kommer klimatdata ifrån?", a: "De härleds ur reanalysdata (ERA5) via Open-Meteo, som kombinerar decennier av observationer och modellutdata till en sammanhängande långsiktig serie för vilken koordinat som helst." },
+    ],
+    history: [
+      { q: "Hur långt tillbaka går väderhistoriken?", a: "Den här vyn fokuserar på de senaste veckornas dygnsvisa väder för din plats och lyfter fram periodens varmaste, kallaste och blötaste dagar, så att du ser hur den senaste fasen förlöpte." },
+      { q: "Är detta uppmätta eller modellerade data?", a: "Värdena kommer från reanalys: en blandning av observationer och en vädermodell som ger en sammanhängande serie för vilken koordinat som helst, även där ingen station fanns. Det är den bästa tillgängliga uppskattningen av vad som faktiskt hände." },
+      { q: "Var kommer data ifrån?", a: "De historiska värdena tillhandahålls via Open-Meteos reanalysarkiv för din exakta plats." },
+    ],
+    hourly: [
+      { q: "Hur många timmar täcker timprognosen?", a: "Den täcker de kommande 48 timmarna i steg om en timme, med temperatur, känns-som, regnsannolikhet och -mängd, vind, byar och riktning för varje timme." },
+      { q: "Kan jag exportera timdata?", a: "Ja. Den fullständiga timtabellen innehåller en CSV-export för att öppna värdena i ett kalkylark eller mata in dem i dina egna analyser." },
+      { q: "Hur ofta uppdateras den?", a: "Den uppdateras automatiskt från den senaste numeriska vädermodellkörningen via Open-Meteo för din exakta plats." },
+    ],
+    longrange: [
+      { q: "Hur tillförlitlig är en 35-dagarsprognos?", a: "De första dagarna är mest tillförlitliga; noggrannheten avtar med horisonten. Därför visar vyn en ensemble med en konfidenskon som vidgas mot dag 35 — behandla den avlägsna horisonten som en trend, inte en exakt förutsägelse." },
+      { q: "Vad betyder konfidenskonen?", a: "Den visualiserar prognosens osäkerhet: ett smalt band betyder att ensemblemedlemmarna i stort sett är överens, ett brett att de går isär. Bandet vidgas naturligt ju längre fram horisonten når." },
+      { q: "Var kommer data ifrån?", a: "Ensembletrenden beräknas ur numeriska vädermodelldata via Open-Meteo och uppdateras automatiskt för din exakta plats." },
+    ],
+    map: [
+      { q: "Vilka lager kan väderkartan visa?", a: "Den lägger en animerad nederbördsradar plus lager för vind, temperatur och moln över en interaktiv världsomspännande baskarta, med stadsmarkörer för förhållanden i realtid. Baskartans stil och väderlagret är oberoende axlar som du fritt kan kombinera." },
+      { q: "Kan jag dela en viss kartvy?", a: "Ja. Stil, lager och markerade städer sparas i URL:en, så att du kan spara eller skicka en länk som öppnar exakt samma karta igen." },
+      { q: "Var kommer kartdata ifrån?", a: "Väderlagren och städernas förhållanden beräknas ur numeriska vädermodelldata via Open-Meteo; baskartan är en vanlig vektorkarta." },
+    ],
+    outlook: [
+      { q: "Vad visar 16-dagarsutsikten?", a: "Den visar en rikstäckande värmekarta över de kommande 16 dagarna — dygnsvisa max, min, förhållanden och regnrisk — för att jämföra dagar och regioner med en blick i stället för en plats i taget." },
+      { q: "Kan jag länka till ett visst land och en viss dag?", a: "Ja. Utsikten använder delbara URL:er som /outlook/<land> och /outlook/<land>/tomorrow, så att vilken land-och-dag-vy som helst kan sparas eller delas." },
+      { q: "Hur tillförlitlig är utsiktens avlägsna ände?", a: "Som i varje förlängd prognos är de första dagarna mest tillförlitliga och konfidensen avtar mot dag 16. Behandla de senare dagarna som en trend för planering, inte en exakt förutsägelse." },
+    ],
+    severe: [
+      { q: "Var kommer de officiella vädervarningarna ifrån?", a: "Varningarna kommer från nationella tjänster — DWD (Tyskland), NWS (USA), JMA (Japan) och MeteoAlarm i hela Europa — med härledda signaler på andra håll. Varje varning visar sin allvarlighetsgrad och det tidsfönster den omfattar." },
+      { q: "Är detta en officiell varningstjänst?", a: "Den samlar och visar officiella varningar vid sidan av en modellbaserad riskavläsning för bekvämlighets skull, men för livsavgörande beslut ska du alltid följa din nationella vädertjänsts och de lokala myndigheternas anvisningar." },
+      { q: "Hur ofta uppdateras den?", a: "Den uppdateras automatiskt för din plats, hämtar de senaste varningarna och räknar om den modellbaserade risken från den senaste modellkörningen." },
+    ],
+    travel: [
+      { q: "Hur avgör resvyn var vädret är bäst?", a: "Den rangordnar städer, stränder och skidorter efter förhållanden i realtid — värme, sol, regn och vind — med samma numeriska vädermodeller som prognosen, så att rangordningen speglar det aktuella läget och inte medelvärden." },
+      { q: "Kan jag jämföra destinationer?", a: "Ja. Du kan ställa kandidatdestinationer sida vid sida efter det som spelar roll för en resa och se närliggande platser rangordnade efter hur behagliga de är just nu." },
+      { q: "Var kommer data ifrån?", a: "Alla förhållanden och rangordningar beräknas ur numeriska vädermodelldata via Open-Meteo och uppdateras automatiskt." },
+    ],
+    copilot: [
+      { q: "Vad kan jag fråga väderkopiloten?", a: "Fråga vad som helst om prognosen på vanligt språk — om du behöver paraply, bästa dagen för ett utomhusjobb, när vinden mojnar — och den svarar direkt utifrån modelldata i realtid för din plats." },
+      { q: "Bygger svaren på verkliga prognosdata?", a: "Ja. Kopiloten vilar på samma numeriska vädermodelldata (via Open-Meteo) som resten av appen, så att svaren speglar den verkliga aktuella prognosen och inte allmänna gissningar." },
+      { q: "Ger den också rekommendationer?", a: "Vid sidan av direkta svar ger den praktiska rekommendationer för din dag — som bästa fönstret att ge sig ut — härledda ur den aktuella prognosen." },
     ],
   },
 };

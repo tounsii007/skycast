@@ -452,6 +452,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Confort și atmosferă", text: "Temperatura resimțită, umiditatea, presiunea, vizibilitatea și un indice de risc de incendiu." },
     ],
   },
+  sv: {
+    lead: "Pro-vädertavlan omvandlar den numeriska prognosen för din exakta plats till 16 specialiserade mått: de signaler som solkraftsoperatörer, piloter, lantbrukare, seglare och planvårdare faktiskt planerar efter. Varje värde beräknas i realtid från den senaste modellkörningen via Open-Meteo och grupperas i fem teman:",
+    groups: [
+      { label: "Sol- och vindenergi", text: "Kortvågig solstrålning och en uppskattning av solcellsutbytet, plus byar och vind på 80 m för turbin- och takplanering." },
+      { label: "Flyg", text: "Flygkategorier VFR / MVFR / IFR / LIFR utifrån molnbas och sikt, med åskenergi (CAPE) dämpad av regnsannolikheten." },
+      { label: "Jordbruk och mark", text: "Markfukt i rotzonen, marktemperatur på 6 cm, referensavdunstning (ET₀) och ångtrycksdeficit (VPD), med tydliga råd om vattning, sådd och klippning." },
+      { label: "Marint", text: "Våg- och dyningshöjd för kust- och öppet vatten-förhållanden." },
+      { label: "Komfort och atmosfär", text: "Upplevd temperatur, luftfuktighet, lufttryck, sikt och en brandriskpoäng." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
