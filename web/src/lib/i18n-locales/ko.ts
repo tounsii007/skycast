@@ -53,6 +53,7 @@ export const ui: Record<string, string> = {
  "okt.wxTitle": "주말 vs. 평일",
  "okt.wxWeekend": "주말",
  "okt.wxWeekday": "평일",
+ "okt.bestDay": "가기 좋은 날",
  "okt.gridTitle": "옥토버페스트 {year} 날짜별 날씨",
  "okt.gridSubLive": "가능한 경우 실시간 예보",
  "okt.gridSubTypical": "평년 상황 · 10년 평균",

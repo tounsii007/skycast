@@ -53,6 +53,7 @@ export const ui: Record<string, string> = {
  "okt.wxTitle": "Cuối tuần vs. ngày thường",
  "okt.wxWeekend": "Cuối tuần",
  "okt.wxWeekday": "Ngày thường",
+ "okt.bestDay": "Ngày lý tưởng",
  "okt.gridTitle": "Thời tiết từng ngày cho Oktoberfest {year}",
  "okt.gridSubLive": "Dự báo trực tiếp khi có sẵn",
  "okt.gridSubTypical": "Điều kiện điển hình · trung bình 10 năm",

@@ -53,6 +53,7 @@ export const ui: Record<string, string> = {
  "okt.wxTitle": "週末と平日",
  "okt.wxWeekend": "週末",
  "okt.wxWeekday": "平日",
+ "okt.bestDay": "おすすめの日",
  "okt.gridTitle": "オクトーバーフェスト {year} の日別天気",
  "okt.gridSubLive": "利用可能な場合はリアルタイム予報",
  "okt.gridSubTypical": "平年並みの状況・10年平均",

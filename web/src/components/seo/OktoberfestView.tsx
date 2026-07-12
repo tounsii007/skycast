@@ -120,6 +120,13 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
   const weekday = split(false);
   const showSplit = weekend.count > 0 && weekday.count > 0 && weekend.high != null && weekday.high != null;
 
+  // "Best day to go" — a simple comfort score favouring a warm, dry, calm day. Distinct
+  // from the warmest-day highlight (which ignores rain/wind).
+  const scored = days
+    .filter((d) => d.tempMax != null)
+    .map((d) => ({ d, score: (d.tempMax as number) - (d.rainProb ?? 0) * 0.4 - Math.max(0, (d.windMax ?? 0) - 20) * 0.3 }));
+  const bestDay = scored.length ? scored.reduce((a, b) => (b.score > a.score ? b : a)).d : null;
+
   // FAQ (localized) — the SAME params the server feeds the English JSON-LD.
   const fp = {
     year,
@@ -262,6 +269,15 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
           <h2 className="text-sm font-semibold text-ink">{interp(t("okt.gridTitle"), { year })}</h2>
           <span className="text-[11px] text-ink-dim">{anyLive ? t("okt.gridSubLive") : t("okt.gridSubTypical")}</span>
         </div>
+        {bestDay && (
+          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl bg-brand/10 px-3.5 py-2.5 text-sm">
+            <span className="font-semibold text-brand">{t("okt.bestDay")}</span>
+            <span className="text-ink">{dfWeekday.format(D(bestDay.date))} {dfDay.format(D(bestDay.date))}</span>
+            <span className="text-ink-dim">·</span>
+            <span className="tnum text-ink-soft">{bestDay.tempMax != null ? fmtTemp(bestDay.tempMax, units, true, tag) : "—"}</span>
+            <span className="tnum text-ink-soft">· {bestDay.rainProb != null ? `${fmtNum(round(bestDay.rainProb), tag)}%` : "—"} {t("okt.rainChance")}</span>
+          </div>
+        )}
         <motion.div
           className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4"
           variants={container}

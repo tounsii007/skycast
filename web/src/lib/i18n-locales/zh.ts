@@ -53,6 +53,7 @@ export const ui: Record<string, string> = {
  "okt.wxTitle": "周末 vs. 工作日",
  "okt.wxWeekend": "周末",
  "okt.wxWeekday": "工作日",
+ "okt.bestDay": "最佳出行日",
  "okt.gridTitle": "慕尼黑啤酒节 {year} 逐日天气",
  "okt.gridSubLive": "可用时显示实时预报",
  "okt.gridSubTypical": "典型状况 · 10 年平均",
