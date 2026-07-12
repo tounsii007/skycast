@@ -1,15 +1,23 @@
 import { FlugwetterView } from "@/components/flugwetter/FlugwetterView";
 import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export default function FlugwetterPage() {
   return (
     <div className="pb-6">
+      <ViewJsonLd view="aviation" />
       <PageHeading titleKey="page.flightTitle" descKey="page.flightDesc" />
+      {/* Crawlable intro above the client/geolocation-gated briefing (SSR content). */}
+      <ViewIntro view="aviation" />
       <FlugwetterView />
       {/* Ad — below the flight-weather briefing, before the footer. */}
       <AdBanner />
       <AdMobileBanner />
+      {/* Crawlable FAQ (SSR EN for indexing; re-localizes on the client). */}
+      <ViewFaq view="aviation" />
     </div>
   );
 }
