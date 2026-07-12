@@ -103,6 +103,23 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
   const warmestDate = warmDays.length ? warmDays.reduce((a, b) => ((b.tempMax as number) > (a.tempMax as number) ? b : a)).date : null;
   const wettestDate = wetCand.length ? wetCand.reduce((a, b) => ((b.rainProb as number) > (a.rainProb as number) ? b : a)).date : null;
 
+  // Weekend vs. weekday split — the Wiesn's busiest days are its weekends, so a visitor
+  // planning around Sat/Sun wants their typical weather apart from the quieter weekdays.
+  const isWeekend = (iso: string) => { const dow = new Date(`${iso}T00:00:00Z`).getUTCDay(); return dow === 0 || dow === 6; };
+  const split = (weekend: boolean) => {
+    const set = days.filter((d) => isWeekend(d.date) === weekend);
+    const t = set.map((d) => d.tempMax).filter((x): x is number => x != null);
+    const r = set.map((d) => d.rainProb).filter((x): x is number => x != null);
+    return {
+      count: set.length,
+      high: t.length ? t.reduce((s, x) => s + x, 0) / t.length : null,
+      rain: r.length ? r.reduce((s, x) => s + x, 0) / r.length : null,
+    };
+  };
+  const weekend = split(true);
+  const weekday = split(false);
+  const showSplit = weekend.count > 0 && weekday.count > 0 && weekend.high != null && weekday.high != null;
+
   // FAQ (localized) — the SAME params the server feeds the English JSON-LD.
   const fp = {
     year,
@@ -198,6 +215,36 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                   <Icon className="size-3.5 text-brand" aria-hidden="true" />{k}
                 </dt>
                 <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
+              </div>
+            ))}
+          </div>
+        </motion.section>
+      )}
+
+      {/* Weekend vs. weekday — the busiest days vs. the quieter ones */}
+      {showSplit && (
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.wxTitle")}>
+          <h2 className="text-sm font-semibold text-ink">{t("okt.wxTitle")}</h2>
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+            {([
+              [t("okt.wxWeekend"), weekend],
+              [t("okt.wxWeekday"), weekday],
+            ] as const).map(([label, s]) => (
+              <div key={label} className="inset-surface rounded-2xl px-4 py-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold text-ink">{label}</span>
+                  <span className="tnum rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-ink-dim" aria-hidden="true">×{fmtNum(s.count, tag)}</span>
+                </div>
+                <div className="mt-2 flex items-center gap-5 text-sm">
+                  <span className="inline-flex items-center gap-1.5 text-ink-soft">
+                    <Sun className="size-4 text-hot" aria-hidden="true" />
+                    <span className={hotCls("tnum", s.high ?? 0)} style={hotStyle(s.high ?? 0)}>{s.high != null ? fmtTemp(s.high, units, true, tag) : "—"}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-ink-soft">
+                    <Droplets className="size-4 text-brand" aria-hidden="true" />
+                    <span className="tnum">{s.rain != null ? `${fmtNum(round(s.rain), tag)}%` : "—"}</span>
+                  </span>
+                </div>
               </div>
             ))}
           </div>
