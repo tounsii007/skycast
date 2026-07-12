@@ -602,6 +602,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Confort i atmosfera", text: "Temperatura de sensació, humitat, pressió, visibilitat i un índex de risc d'incendi." },
     ],
   },
+  is: {
+    lead: "Pro-veðurtaflan breytir tölulegu spánni fyrir nákvæma staðsetningu þína í 16 sérhæfða mælikvarða: merkin sem sólarorkurekendur, flugmenn, bændur, siglingamenn og vallarumsjónarmenn skipuleggja raunverulega eftir. Hvert gildi er reiknað í rauntíma úr nýjustu líkankeyrslu gegnum Open-Meteo og flokkað í fimm þemu:",
+    groups: [
+      { label: "Sólar- og vindorka", text: "Skammbylgju sólargeislun og mat á sólarrafmagnsafköstum, ásamt hviðum og vindi í 80 m fyrir skipulagningu hverfla og þaka." },
+      { label: "Flug", text: "Flugflokkar VFR / MVFR / IFR / LIFR út frá skýjabotni og skyggni, með þrumuveðursorku (CAPE) sem rigningarlíkur milda." },
+      { label: "Landbúnaður og jarðvegur", text: "Jarðvegsraki í rótarsvæði, jarðvegshiti í 6 cm, viðmiðunaruppgufun (ET₀) og gufuþrýstingshalli (VPD), með skýrum leiðbeiningum um vökvun, sáningu og slátt." },
+      { label: "Sjávar", text: "Öldu- og undiröldu hæð fyrir strand- og úthafsaðstæður." },
+      { label: "Þægindi og andrúmsloft", text: "Upplifaður hiti, raki, þrýstingur, skyggni og brunahættustig." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */

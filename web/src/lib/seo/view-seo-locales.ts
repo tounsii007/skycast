@@ -1975,6 +1975,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  is: {
+    aviation: {
+      lead: "Flugveðurssýnin þéttir spána fyrir flugvöll eða hvaða hnit sem er í þau merki sem flugmaður fer yfir fyrir flug: flugflokkinn, hvað ræður honum og vindinn sem þú lendir raunverulega í. Hvert gildi er reiknað í rauntíma úr nýjustu líkankeyrslu gegnum Open-Meteo og flokkað í þrjú þemu:",
+      groups: [
+        { label: "Flugflokkur", text: "VFR, MVFR, IFR eða LIFR út frá áætluðum skýjabotni og skyggni; taflan sýnir alltaf það takmarkandi af tvennu." },
+        { label: "Skýjabotn og skyggni", text: "Hæð skýjabotns og lárétt skyggni, stærðirnar tvær sem ráða hvort flug helst sjónflug eða fer yfir á tæki." },
+        { label: "Vindur og þrýstingur", text: "Yfirborðsvindur og hviður með hliðarvindssamhengi fyrir flugbraut, ásamt QNH-þrýstingi fyrir hæðarmælisstillingu." },
+      ],
+    },
+    climate: {
+      lead: "Loftslagssýnin sýnir langtímameðaltöl staðar: hvernig dæmigerður mánuður lítur út, ekki bara næstu daga. Það er bakgrunnurinn sem gefur til kynna hvort í dag sé óvenju hlýtt, blautt eða kyrrt, og byggir á áratuga endurgreiningargögnum. Þrjú þemu:",
+      groups: [
+        { label: "Hitanormar", text: "Meðalhámarks- og lágmarkshiti mánuð fyrir mánuð yfir árið, til að grípa með einu augnabliki árstíðabundna lögun staðar." },
+        { label: "Rigning og blautir mánuðir", text: "Dæmigerð úrkoma eftir mánuðum og hvaða mánuðir eru þurrastir og blautastir — lykilatriði við skipulagningu ferða og útivinnu." },
+        { label: "Bestu mánuðir", text: "Hlýjustu, köldustu og rigningarsömustu mánuðirnir dregnir fram beint, svo öfgar ársins stökkvi í augun án þess að lesa graf." },
+      ],
+    },
+    history: {
+      lead: "Sögusýnin lítur til baka á síðustu vikur veðurs á stað: á dagleg hámörk, lágmörk og úrkomu sem raunverulega áttu sér stað, með hlýjustu, köldustu og rigningarsömustu dagana dregna fram. Það er samhengið sem segir hvort liðið tímabil hafi verið óvenjulegt og á hverju spáin byggir. Þrjú þemu:",
+      groups: [
+        { label: "Hámörk og lágmörk", text: "Nýleg röð daglegra hámarks- og lágmarkshita fyrir nákvæma staðsetningu þína — síðustu vikurnar með einu augnabliki." },
+        { label: "Úrkoma", text: "Hversu mikil rigning féll raunverulega á tímabilinu, til að meta hvort um blautan eða þurran fasa hafi verið að ræða." },
+        { label: "Áberandi dagar", text: "Hlýjustu, köldustu og rigningarsömustu dagar tímabilsins dregnir fram beint, án þess að grúska í grafi." },
+      ],
+    },
+    hourly: {
+      lead: "Klukkustundasýnin brýtur næstu 48 klukkustundir niður, klukkustund fyrir klukkustund: upplausnina sem þú þarft til að fella ferð, hlaup eða útivinnu milli rigningar og vinds. Þétt ræma opnar fyrir fljótlegt yfirlit; svo fylgir heildstæð, útflutningshæf tafla með öllum reitum. Þrjú þemu:",
+      groups: [
+        { label: "Hiti eftir klukkustundum", text: "Raunverulegur og upplifaður hiti fyrir hverja af næstu 48 klukkustundum, til að sjá nákvæmlega hvenær hlýnar eða kólnar." },
+        { label: "Tímasetning rigningar", text: "Rigningarlíkur og magn klukkustund fyrir klukkustund — munurinn á því að vera gripin og að bíða í tíu mínútur." },
+        { label: "Vindur og útflutningur", text: "Vindhraði, hviður og stefna eftir klukkustundum, ásamt CSV-útflutningi allrar töflunnar fyrir eigin greiningar." },
+      ],
+    },
+    longrange: {
+      lead: "Langtímasýnin teygir horfurnar í 35 daga fyrir stað þinn með safni (ensemble) — mörgum líkankeyrslum í einu — og sýnir umfram allt hversu örugg hún er. Víkkandi öryggiskeila gerir ljóst að fjarlægur sjóndeildarhringur er merki, ekki loforð, svo þú getir skipulagt án þess að treysta um of á síðustu vikurnar. Þrjú þemu:",
+      groups: [
+        { label: "35 daga þróun", text: "Hitaþróun safnsins allt að 35 daga, til að grípa lögun komandi vikna í stað einnar ákveðni-kúrvu." },
+        { label: "Úrkomuhorfur", text: "Blaut/þurr tilhneiging yfir tímabilið, til að greina snemma langvarandi rigningar- eða stöðuga fasa." },
+        { label: "Öryggi", text: "Keila sem víkkar með sjóndeildarhringnum og sýnir heiðarlega hvar horfurnar eru traustar og hvar aðeins tilhneiging." },
+      ],
+    },
+    map: {
+      lead: "Veðurkortið setur hreyfimyndaða úrkomuratsjá ásamt vind-, hita- og skýjalögum ofan á gagnvirkt heimskort sem þú getur fært til og aðdregið. Stíll grunnkortsins og veðurlagið eru óháð, og hvert sjónarhorn er deilanlegur hlekkur — sendu einhverjum nákvæmlega kortið sem þú ert að skoða. Þrjú þemu:",
+      groups: [
+        { label: "Lög", text: "Hreyfimynduð úrkomuratsjá ásamt vind-, hita- og skýjalögum sem þú getur kveikt á yfir hvaða svæði sem er til að sjá mynstrið, ekki bara einn punkt." },
+        { label: "Borgir", text: "Borgamerki með aðstæðum í rauntíma, svo kortið þjónar líka sem fljótlegt yfirlit yfir margar borgir." },
+        { label: "Deilanleg sjónarhorn", text: "Stíll, lag og áberandi borgir eru kóðuð í vefslóðinni, svo hvaða kortastöðu sem er má vista eða deila." },
+      ],
+    },
+    outlook: {
+      lead: "Horfusýnin sýnir næstu 16 daga heils lands með einu augnabliki: hitakort daglegra hámarka, lágmarka, aðstæðna og rigningarlíkinda, með deilanlegri vefslóð fyrir hvert land og dag. Það er sýnin til að ákveða hvenær og hvert ferð hentar, ekki bara hvað dagurinn í dag ber í skauti sér. Þrjú þemu:",
+      groups: [
+        { label: "16 daga hitakort", text: "Komandi tvær vikur settar fram sem litað hitakort, svo hlýir og kaldir fasar um allt landið standi strax upp úr." },
+        { label: "Dagleg smáatriði", text: "Hámörk, lágmörk, aðstæður og rigningarlíkur fyrir hvern dag, án þess að missa heildarmyndina." },
+        { label: "Deilanlegir hlekkir", text: "Hvert land og dagur hefur sína eigin vefslóð (til dæmis /outlook/<land>/tomorrow), svo tilteknar horfur má vista eða senda." },
+      ],
+    },
+    severe: {
+      lead: "Sýnin fyrir hættulegt veður sameinar opinberar viðvaranir frá innlendum veðurstofum og áhættumat byggt á líkönum fyrir stað þinn, svo eitt augnablik segir hvort komandi klukkustundir krefjist athygli. Hún hefst á virkum viðvörunum, síðan undirliggjandi áhættu af þrumuveðri, vindi og hita. Þrjú þemu:",
+      groups: [
+        { label: "Opinberar viðvaranir", text: "Virkar viðvaranir frá innlendum stofnunum (DWD, NWS, JMA og MeteoAlarm um alla Evrópu), með alvarleika þeirra og tímaglugganum sem þær ná yfir." },
+        { label: "Þrumuveðurs- og vindáhætta", text: "Líkanbyggt mat á orku þrumuveðurs og möguleika á skaðlegum vindi, til að sjá áhættuna vaxa áður en viðvörun er gefin út." },
+        { label: "Hiti og fleira", text: "Hitaálag og önnur hættumerki sem bæta við opinberar viðvaranir fyrir heildstæðari mynd." },
+      ],
+    },
+    travel: {
+      lead: "Ferðasýnin svarar annarri spurningu en venjuleg spá: ekki hvernig veðrið er hér, heldur hvar er gott einmitt núna. Hún raðar borgum, ströndum og skíðasvæðum eftir aðstæðum í rauntíma og leyfir þér að bera saman valkosti, svo áfangastaðurinn kemur til þín. Þrjú þemu:",
+      groups: [
+        { label: "Best núna", text: "Rauntíma flýtival «besta veðrið í dag» meðal borga, stranda og skíðasvæða, svo sólríkur áfangastaður birtist samstundis." },
+        { label: "Berðu saman", text: "Settu áfangastaði hlið við hlið eftir þeim viðmiðum sem skipta máli fyrir ferð — hiti, sól og rigning." },
+        { label: "Í nágrenninu og könnun", text: "Uppgötvaðu staði nálægt áhugastað, raðað eftir því hversu notalegt veðrið er til að vera úti." },
+      ],
+    },
+    copilot: {
+      lead: "Veðurmeðflugmaðurinn gerir þér kleift að spyrja um spána á venjulegu máli — «þarf ég regnhlíf í eftirmiðdaginn?», «hvaða dagur í vikunni er bestur til að mála girðinguna?» — og svarar út frá líkangögnum í rauntíma í stað þess að láta þig lesa graf. Samhliða svörum býður hann hagnýtar ráðleggingar fyrir daginn þinn. Þrjú þemu:",
+      groups: [
+        { label: "Spyrðu hvers sem er", text: "Spurningar á venjulegu máli um hita, rigningu, vind eða besta tímann fyrir athöfn, með beinu svari." },
+        { label: "Rökstudd svör", text: "Svörin byggja á sömu veðurlíkangögnum í rauntíma og restin af forritinu, ekki á ágiskunum." },
+        { label: "Ráðleggingar", text: "Hagnýtar tillögur fyrir daginn — hvenær á að fara út, hvað á að taka með — leiddar af núverandi spá." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -3248,6 +3330,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Què puc preguntar al copilot del temps?", a: "Pregunta qualsevol cosa sobre la previsió en llenguatge natural — si necessites paraigua, el millor dia per a una feina a l'aire lliure, quan amaina el vent — i respon directament a partir de dades de model en directe per al teu lloc." },
       { q: "Les respostes es basen en dades de previsió reals?", a: "Sí. El copilot es basa en les mateixes dades de models meteorològics numèrics (mitjançant Open-Meteo) que la resta de l'aplicació, de manera que les respostes reflecteixen la previsió actual real i no conjectures genèriques." },
       { q: "També dona recomanacions?", a: "Al costat de les respostes directes, ofereix recomanacions pràctiques per al teu dia — com la millor finestra per sortir — derivades de la previsió actual." },
+    ],
+  },
+  is: {
+    aviation: [
+      { q: "Hvað þýða flugflokkarnir VFR, MVFR, IFR og LIFR?", a: "Þeir flokka flugaðstæður út frá áætluðum skýjabotni og skyggni: VFR er heiðskírt, MVFR jaðar, IFR krefst tækja og LIFR er mest takmarkandi. Taflan sýnir alltaf það takmarkandi af tvennu." },
+      { q: "Hvernig eru skýjabotn og skyggni áætluð?", a: "Þau koma úr útgögnum tölulegra veðurlíkana gegnum Open-Meteo: hæð skýjabotns og lárétt skyggni fyrir nákvæma staðsetningu þína. Þetta eru líkanmat til skipulagningar, ekki METAR sem sést á flugvellinum." },
+      { q: "Kemur þetta í stað opinbers flugveðurskynningarfundar?", a: "Nei. Þetta er skipulagningaraðstoð reiknuð úr spálíkönum. Fáðu alltaf opinbera METAR-, TAF- og NOTAM-kynningu frá flugmálayfirvöldum þínum fyrir flug." },
+      { q: "Hvaðan koma gögnin og hversu oft eru þau uppfærð?", a: "Þau eru reiknuð úr gögnum tölulegra veðurlíkana gegnum Open-Meteo og uppfærast sjálfkrafa og endurspegla nýjustu tiltæku líkankeyrslu fyrir valinn stað." },
+    ],
+    climate: [
+      { q: "Hvað eru loftslagsnormar?", a: "Loftslagsnormar eru langtímameðaltöl — venjulega yfir um 30 ár — af hita, úrkomu og öðrum breytum fyrir stað. Þeir lýsa venjulegum aðstæðum hvers mánaðar, ólíkt tiltekinni spá." },
+      { q: "Hvernig er þetta frábrugðið spánni?", a: "Spáin segir fyrir um raunverulegt veður næstu daga; loftslagssýnin sýnir dæmigerðar, meðaltalsaðstæður hvers mánaðar. Notaðu loftslagssýnina til að skipuleggja mánuði fram í tímann og spána fyrir næstu daga." },
+      { q: "Hvaðan koma loftslagsgögnin?", a: "Þau eru leidd af endurgreiningargögnum (ERA5) gegnum Open-Meteo, sem sameina áratuga athuganir og líkanútgögn í samfellda langtímaskrá fyrir hvaða hnit sem er." },
+    ],
+    history: [
+      { q: "Hversu langt aftur nær veðursagan?", a: "Þessi sýn beinist að síðustu vikum daglegs veðurs fyrir stað þinn og dregur fram hlýjustu, köldustu og rigningarsömustu daga þess tímabils, svo þú sjáir hvernig nýlegur fasi þróaðist." },
+      { q: "Eru þetta mæld eða líkönuð gögn?", a: "Gildin koma úr endurgreiningu: blöndu athugana og veðurlíkans sem gefur samfellda skrá fyrir hvaða hnit sem er, jafnvel þar sem engin stöð var. Þetta er besta tiltæka matið á því sem raunverulega gerðist." },
+      { q: "Hvaðan koma gögnin?", a: "Söguleg gildi eru veitt gegnum endurgreiningarskjalasafn Open-Meteo fyrir nákvæma staðsetningu þína." },
+    ],
+    hourly: [
+      { q: "Hversu margar klukkustundir nær klukkustundaspáin yfir?", a: "Hún nær yfir næstu 48 klukkustundir í eins klukkustundar skrefum, með hita, upplifuðum hita, rigningarlíkum og magni, vindi, hviðum og stefnu fyrir hverja klukkustund." },
+      { q: "Get ég flutt út klukkustundagögnin?", a: "Já. Heildstæða klukkustundataflan inniheldur CSV-útflutning til að opna gildin í töflureikni eða fella þau inn í eigin greiningar." },
+      { q: "Hversu oft er hún uppfærð?", a: "Hún uppfærist sjálfkrafa úr nýjustu keyrslu tölulegs veðurlíkans gegnum Open-Meteo fyrir nákvæma staðsetningu þína." },
+    ],
+    longrange: [
+      { q: "Hversu áreiðanleg er 35 daga spá?", a: "Fyrstu dagarnir eru áreiðanlegastir; nákvæmni minnkar með sjóndeildarhringnum. Þess vegna sýnir sýnin safn með öryggiskeilu sem víkkar í átt að degi 35 — meðhöndlaðu fjarlægan sjóndeildarhring sem tilhneigingu, ekki nákvæma forspá." },
+      { q: "Hvað þýðir öryggiskeilan?", a: "Hún sýnir óvissu spárinnar: mjó rönd þýðir að meðlimir safnsins eru að mestu sammála, breið að þeir sundrast. Röndin víkkar eðlilega eftir því sem sjóndeildarhringurinn nær lengra." },
+      { q: "Hvaðan koma gögnin?", a: "Þróun safnsins er reiknuð úr gögnum tölulegra veðurlíkana gegnum Open-Meteo og uppfærist sjálfkrafa fyrir nákvæma staðsetningu þína." },
+    ],
+    map: [
+      { q: "Hvaða lög getur veðurkortið sýnt?", a: "Það leggur hreyfimyndaða úrkomuratsjá ásamt vind-, hita- og skýjalögum ofan á gagnvirkt heimskort, með borgamerkjum fyrir aðstæður í rauntíma. Stíll grunnkortsins og veðurlagið eru óháðir ásar sem þú getur sameinað frjálslega." },
+      { q: "Get ég deilt tilteknu kortasjónarhorni?", a: "Já. Stíll, lag og áberandi borgir eru vistuð í vefslóðinni, svo þú getur vistað eða sent hlekk sem opnar aftur nákvæmlega sama kortið." },
+      { q: "Hvaðan koma kortagögnin?", a: "Veðurlögin og aðstæður borga eru reiknuð úr gögnum tölulegra veðurlíkana gegnum Open-Meteo; grunnkortið er staðlað vigurkort." },
+    ],
+    outlook: [
+      { q: "Hvað sýna 16 daga horfurnar?", a: "Þær sýna landsdekkandi hitakort fyrir næstu 16 daga — dagleg hámörk, lágmörk, aðstæður og rigningarlíkur — til að bera saman daga og svæði með einu augnabliki í stað eins staðar í einu." },
+      { q: "Get ég tengt á tiltekið land og dag?", a: "Já. Horfurnar nota deilanlegar vefslóðir eins og /outlook/<land> og /outlook/<land>/tomorrow, svo hvaða lands-og-dags sýn sem er má vista eða deila." },
+      { q: "Hversu áreiðanlegur er fjarlægi endi horfanna?", a: "Eins og í öllum framlengdum spám eru fyrstu dagarnir áreiðanlegastir og öryggið minnkar í átt að degi 16. Meðhöndlaðu fjarlægari daga sem tilhneigingu til skipulagningar, ekki nákvæma forspá." },
+    ],
+    severe: [
+      { q: "Hvaðan koma opinberar veðurviðvaranir?", a: "Viðvaranir koma frá innlendum stofnunum — DWD (Þýskaland), NWS (Bandaríkin), JMA (Japan) og MeteoAlarm um alla Evrópu — með leiddum merkjum annars staðar. Hver viðvörun sýnir alvarleika sinn og tímagluggann sem hún nær yfir." },
+      { q: "Er þetta opinber viðvörunarþjónusta?", a: "Til þæginda safnar hún saman og birtir opinberar viðvaranir samhliða líkanbyggðu áhættumati, en í ákvörðunum sem varða líf skaltu alltaf fylgja leiðbeiningum innlendrar veðurstofu þinnar og staðaryfirvalda." },
+      { q: "Hversu oft er þetta uppfært?", a: "Það uppfærist sjálfkrafa fyrir stað þinn, sækir nýjustu viðvaranirnar og endurreiknar líkanbyggðu áhættuna úr nýjustu líkankeyrslu." },
+    ],
+    travel: [
+      { q: "Hvernig ákveður ferðasýnin hvar veðrið er best?", a: "Hún raðar borgum, ströndum og skíðasvæðum eftir aðstæðum í rauntíma — hiti, sól, rigning og vindur — með sömu tölulegu veðurlíkönum og spáin, svo röðunin endurspeglar núverandi ástand en ekki meðaltöl." },
+      { q: "Get ég borið saman áfangastaði?", a: "Já. Þú getur sett áfangastaði hlið við hlið eftir þeim viðmiðum sem skipta máli fyrir ferð og séð nálæga staði raðaða eftir því hversu notalegir þeir eru einmitt núna." },
+      { q: "Hvaðan koma gögnin?", a: "Allar aðstæður og raðanir eru reiknaðar úr gögnum tölulegra veðurlíkana gegnum Open-Meteo og uppfærast sjálfkrafa." },
+    ],
+    copilot: [
+      { q: "Hvað get ég spurt veðurmeðflugmanninn?", a: "Spyrðu hvers sem er um spána á venjulegu máli — hvort þú þurfir regnhlíf, besta daginn fyrir útivinnu, hvenær vindurinn lægir — og hann svarar beint út frá líkangögnum í rauntíma fyrir stað þinn." },
+      { q: "Byggja svörin á raunverulegum spágögnum?", a: "Já. Meðflugmaðurinn styðst við sömu tölulegu veðurlíkangögn (gegnum Open-Meteo) og restin af forritinu, svo svörin endurspegla raunverulega núverandi spá en ekki almennar ágiskanir." },
+      { q: "Gefur hann líka ráðleggingar?", a: "Samhliða beinum svörum býður hann hagnýtar ráðleggingar fyrir daginn þinn — eins og besta gluggann til að fara út — leiddar af núverandi spá." },
     ],
   },
 };
