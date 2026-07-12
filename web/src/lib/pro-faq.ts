@@ -522,6 +522,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Mukavuus ja ilmakehä", text: "Tuntuva lämpötila, kosteus, paine, näkyvyys ja paloriskipisteet." },
     ],
   },
+  hu: {
+    lead: "A Pro időjárási tábla a pontos helyed numerikus előrejelzését 16 szakosított mutatóvá alakítja: azokká a jelzésekké, amelyek szerint a napelemes üzemeltetők, pilóták, gazdálkodók, tengerészek és pályakarbantartók valóban terveznek. Minden érték élőben, a legfrissebb modellfutásból, az Open-Meteón keresztül számítódik, és öt témába csoportosul:",
+    groups: [
+      { label: "Nap- és szélenergia", text: "Rövidhullámú napsugárzás és fotovoltaikus hozambecslés, valamint széllökések és szél 80 méteren a turbina- és tetőtervezéshez." },
+      { label: "Repülés", text: "VFR / MVFR / IFR / LIFR repülési kategóriák a felhőalap és a látótávolság alapján, a zivatarenergiával (CAPE) az esővalószínűséggel mérsékelve." },
+      { label: "Mezőgazdaság és talaj", text: "Talajnedvesség a gyökérzónában, talajhőmérséklet 6 cm-en, referencia-evapotranspiráció (ET₀) és gőznyomáshiány (VPD), világos útmutatással az öntözésről, vetésről és fűnyírásról." },
+      { label: "Tengeri", text: "Hullám- és holthullám-magasság parti és nyílt vízi viszonyokhoz." },
+      { label: "Komfort és légkör", text: "Hőérzet, páratartalom, nyomás, látótávolság és tűzkockázati pontszám." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */

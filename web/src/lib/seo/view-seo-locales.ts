@@ -1319,6 +1319,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  hu: {
+    aviation: {
+      lead: "A repülési időjárás nézet egy repülőtérre vagy bármely koordinátára szóló előrejelzést azokká a jelzésekké sűríti, amelyeket egy pilóta repülés előtt átnéz: a repülési kategóriává, azzá, ami meghatározza, és a széllé, amelyben ténylegesen landolni fog. Minden érték élőben, a legfrissebb modellfutásból, az Open-Meteón keresztül számítódik, és három témába csoportosul:",
+      groups: [
+        { label: "Repülési kategória", text: "VFR, MVFR, IFR vagy LIFR a becsült felhőalap és a látótávolság alapján; a tábla mindig a kettő közül a korlátozóbbat mutatja." },
+        { label: "Felhőalap és látótávolság", text: "A felhőalap magassága és a vízszintes látótávolság, az a két mennyiség, amely eldönti, hogy a repülés látvarepülés marad-e, vagy műszeresre vált." },
+        { label: "Szél és nyomás", text: "Felszíni szél és széllökések oldalszél-kontextussal a futópályához, valamint a QNH-nyomás a magasságmérő beállításához." },
+      ],
+    },
+    climate: {
+      lead: "Az éghajlat nézet egy hely hosszú távú átlagait mutatja: hogy néz ki egy tipikus hónap, nem csak a következő napok. Ez az a háttér, amely elárulja, hogy ma szokatlanul meleg, nedves vagy nyugodt van-e, és évtizedes reanalízis-adatokra épül. Három téma:",
+      groups: [
+        { label: "Hőmérsékleti normálértékek", text: "Átlagos maximum- és minimumhőmérsékletek hónapról hónapra az év során, hogy egy pillantással megragadd egy hely szezonális alakját." },
+        { label: "Eső és nedves hónapok", text: "Jellemző csapadék havonta, és hogy mely hónapok a legszárazabbak és legnedvesebbek — kulcsfontosságú utazások és kültéri munkák tervezéséhez." },
+        { label: "Legjobb hónapok", text: "A legmelegebb, leghidegebb és legesősebb hónapok közvetlenül kiemelve, hogy az év szélsőségei grafikon olvasása nélkül is szembeötlőek legyenek." },
+      ],
+    },
+    history: {
+      lead: "Az előzmények nézet egy hely elmúlt heteinek időjárására tekint vissza: a ténylegesen bekövetkezett napi maximumokra, minimumokra és csapadékra, a legmelegebb, leghidegebb és legesősebb napok kiemelésével. Ez az a kontextus, amely megmondja, hogy az elmúlt időszak szokatlan volt-e, és mire épít az előrejelzés. Három téma:",
+      groups: [
+        { label: "Maximumok és minimumok", text: "A napi maximum- és minimumhőmérsékletek legutóbbi sora a pontos helyedhez — az elmúlt hetek egy pillantással." },
+        { label: "Csapadék", text: "Mennyi eső hullott ténylegesen az időszakban, hogy megítélhesd, nedves vagy száraz szakasz volt-e." },
+        { label: "Kiemelkedő napok", text: "Az időszak legmelegebb, leghidegebb és legesősebb napjai közvetlenül kiemelve, grafikonban való keresgélés nélkül." },
+      ],
+    },
+    hourly: {
+      lead: "Az óránkénti nézet lebontja a következő 48 órát, óráról órára: azt a felbontást, amelyre szükséged van, hogy egy utat, egy futást vagy egy kültéri munkát az eső és a szél köré illessz. Egy kompakt sáv nyit a gyors áttekintéshez; ezt egy teljes, exportálható táblázat követi minden mezővel. Három téma:",
+      groups: [
+        { label: "Hőmérséklet óránként", text: "Tényleges és hőérzet szerinti hőmérséklet a következő 48 óra mindegyikére, hogy pontosan lásd, mikor melegszik vagy hűl." },
+        { label: "Az eső időzítése", text: "Esővalószínűség és -mennyiség óráról órára — a különbség aközött, hogy meglep-e, és hogy tíz percet vársz." },
+        { label: "Szél és exportálás", text: "Szélsebesség, széllökések és irány óránként, valamint a teljes táblázat CSV-exportja a saját elemzéseidhez." },
+      ],
+    },
+    longrange: {
+      lead: "A hosszú távú nézet 35 napra nyújtja a kilátást a helyedhez egy sokaság (ensemble) segítségével — sok modellfutás egyszerre —, és ami a legfontosabb, megmutatja, mennyire biztos. A szélesedő megbízhatósági kúp világossá teszi, hogy a távoli horizont jelzés, nem ígéret, hogy tervezhess anélkül, hogy túlzottan az utolsó hetekre támaszkodnál. Három téma:",
+      groups: [
+        { label: "35 napos trend", text: "A sokaság hőmérsékleti trendje 35 napig, hogy a következő hetek alakját ragadd meg egyetlen determinisztikus görbe helyett." },
+        { label: "Csapadékkilátás", text: "A nedves/száraz tendencia az időszak során, hogy időben észrevedd az elhúzódó esős vagy stabil szakaszokat." },
+        { label: "Megbízhatóság", text: "Egy kúp, amely a horizonttal szélesedik, és őszintén megmutatja, hol szilárd a kilátás, és hol csupán trend." },
+      ],
+    },
+    map: {
+      lead: "Az időjárási térkép az animált csapadékradart, valamint a szél-, hőmérséklet- és felhőrétegeket egy interaktív, világméretű alaptérképre helyezi, amelyet pásztázhatsz és nagyíthatsz. Az alaptérkép stílusa és az időjárási réteg független, és minden nézet megosztható link — küldd el valakinek pontosan azt a térképet, amelyet nézel. Három téma:",
+      groups: [
+        { label: "Rétegek", text: "Animált csapadékradar, valamint szél-, hőmérséklet- és felhőrétegek, amelyeket bármely régió fölött bekapcsolhatsz, hogy a mintázatot lásd, ne csak egyetlen pontot." },
+        { label: "Városok", text: "Városjelölők valós idejű viszonyokkal, így a térkép egyben több város gyors áttekintéseként is szolgál." },
+        { label: "Megosztható nézetek", text: "A stílus, a réteg és a kiemelt városok az URL-ben vannak kódolva, így a térkép bármely állapota menthető vagy megosztható." },
+      ],
+    },
+    outlook: {
+      lead: "A kilátás nézet egy egész ország következő 16 napját mutatja egy pillantással: a napi maximumok, minimumok, viszonyok és esőesély hőtérképét, minden országhoz és naphoz megosztható URL-lel. Ez az a nézet, amellyel eldöntheted, mikor és hová érdemes utazni, nem csak azt, mit hoz a mai nap. Három téma:",
+      groups: [
+        { label: "16 napos hőtérkép", text: "A következő két hét színes hőtérképként megjelenítve, hogy az ország egészében a meleg és hideg szakaszok azonnal kitűnjenek." },
+        { label: "Napi részletek", text: "Maximumok, minimumok, viszonyok és esőesély minden napra, az összkép elvesztése nélkül." },
+        { label: "Megosztható linkek", text: "Minden országnak és napnak saját URL-je van (például /outlook/<ország>/tomorrow), így egy adott kilátás menthető vagy elküldhető." },
+      ],
+    },
+    severe: {
+      lead: "A veszélyes időjárás nézet összegyűjti a nemzeti meteorológiai szolgálatok hivatalos figyelmeztetéseit és egy modellalapú kockázatolvasatot a helyedhez, így egyetlen pillantás megmondja, hogy a következő órák figyelmet igényelnek-e. Az aktív figyelmeztetésekkel kezd, majd a mögöttes zivatar-, szél- és hőségkockázattal. Három téma:",
+      groups: [
+        { label: "Hivatalos figyelmeztetések", text: "Nemzeti szolgálatoktól (DWD, NWS, JMA és MeteoAlarm Európa-szerte) származó aktív figyelmeztetések, súlyosságukkal és az általuk lefedett időablakkal." },
+        { label: "Zivatar- és szélkockázat", text: "A zivatarenergia és a káros szél lehetőségének modellalapú olvasata, hogy a kockázat növekedését még a figyelmeztetés kiadása előtt lásd." },
+        { label: "Hőség és más", text: "Hőstressz és más veszélyjelzések, amelyek kiegészítik a hivatalos figyelmeztetéseket a teljesebb kép érdekében." },
+      ],
+    },
+    travel: {
+      lead: "Az utazás nézet más kérdésre válaszol, mint egy szokásos előrejelzés: nem arra, milyen az idő itt, hanem arra, hol jó éppen most. Valós idejű viszonyok szerint rangsorolja a városokat, strandokat és síterepeket, és lehetővé teszi a jelöltek összehasonlítását, így az úti cél jön hozzád. Három téma:",
+      groups: [
+        { label: "Most a legjobb", text: "Valós idejű «legjobb idő ma» gyorsválasztások városok, strandok és síterepek között, hogy egy napsütéses úti cél azonnal felbukkanjon." },
+        { label: "Összehasonlítás", text: "Állítsd egymás mellé a jelölt úti célokat az utazás szempontjából fontos kritériumok szerint — meleg, napsütés és eső." },
+        { label: "A közelben és felfedezés", text: "Fedezz fel helyeket egy érdeklődési pont közelében, aszerint rangsorolva, mennyire kellemes az idő a szabadban tartózkodáshoz." },
+      ],
+    },
+    copilot: {
+      lead: "Az időjárási másodpilóta lehetővé teszi, hogy az előrejelzésről hétköznapi nyelven kérdezz — «kell ma délután esernyő?», «melyik a hét legjobb napja a kerítés lefestésére?» —, és valós idejű modelladatokból válaszol, ahelyett, hogy grafikont kellene olvasnod. A válaszok mellett gyakorlati ajánlásokat kínál a napodhoz. Három téma:",
+      groups: [
+        { label: "Kérdezz bármit", text: "Hétköznapi nyelvű kérdések hőmérsékletről, esőről, szélről vagy egy tevékenység legjobb időpontjáról, közvetlen válasszal." },
+        { label: "Megalapozott válaszok", text: "A válaszok ugyanazokon a valós idejű időjárási modelladatokon alapulnak, mint az alkalmazás többi része, nem találgatáson." },
+        { label: "Ajánlások", text: "Gyakorlati javaslatok a naphoz — mikor indulj el, mit vigyél magaddal —, a jelenlegi előrejelzésből levezetve." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -2168,6 +2250,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Mitä voin kysyä sääkopilotilta?", a: "Kysy mitä tahansa ennusteesta tavallisella kielellä — tarvitsetko sateenvarjon, paras päivä ulkotyölle, milloin tuuli tyyntyy — ja se vastaa suoraan reaaliaikaisesta mallidatasta paikallesi." },
       { q: "Perustuvatko vastaukset todelliseen ennustedataan?", a: "Kyllä. Kopilotti nojaa samaan numeeriseen säämallidataan (Open-Meteon kautta) kuin muu sovellus, joten vastaukset heijastavat todellista nykyistä ennustetta eivätkä yleisiä arvauksia." },
       { q: "Antaako se myös suosituksia?", a: "Suorien vastausten ohella se tarjoaa käytännön suosituksia päivällesi — kuten parhaan ikkunan lähteä ulos — johdettuna nykyisestä ennusteesta." },
+    ],
+  },
+  hu: {
+    aviation: [
+      { q: "Mit jelentenek a VFR, MVFR, IFR és LIFR repülési kategóriák?", a: "A becsült felhőalap és a látótávolság alapján osztályozzák a repülési feltételeket: a VFR tiszta, az MVFR határeset, az IFR műszereket igényel, a LIFR a legkorlátozóbb. A tábla mindig a kettő közül a korlátozóbbat mutatja." },
+      { q: "Hogyan becslik a felhőalapot és a látótávolságot?", a: "A numerikus időjárási modellek kimenetéből származnak az Open-Meteón keresztül: a felhőalap magassága és a vízszintes látótávolság a pontos helyedhez. Ezek tervezési célú modellbecslések, nem a repülőtérről megfigyelt METAR." },
+      { q: "Helyettesíti ez a hivatalos repülési időjárási eligazítást?", a: "Nem. Ez előrejelzési modellekből számított tervezési segédlet. Repülés előtt mindig szerezd be a hivatalos METAR-, TAF- és NOTAM-eligazítást a légügyi hatóságodtól." },
+      { q: "Honnan származnak az adatok, és milyen gyakran frissülnek?", a: "A numerikus időjárási modellek adataiból számítódnak az Open-Meteón keresztül, és automatikusan frissülnek, tükrözve a választott helyre elérhető legfrissebb modellfutást." },
+    ],
+    climate: [
+      { q: "Mik az éghajlati normálértékek?", a: "Az éghajlati normálértékek hosszú távú átlagok — jellemzően mintegy 30 évre — a hőmérsékletről, csapadékról és más változókról egy helyre. Az egyes hónapok szokásos viszonyait írják le, szemben egy konkrét előrejelzéssel." },
+      { q: "Miben különbözik ez az előrejelzéstől?", a: "Az előrejelzés a következő napok tényleges időjárását jósolja; az éghajlat nézet az egyes hónapok tipikus, átlagolt viszonyait mutatja. Az éghajlat nézetet hónapokkal előre való tervezéshez, az előrejelzést a következő napokhoz használd." },
+      { q: "Honnan származnak az éghajlati adatok?", a: "A reanalízis-adatokból (ERA5) származnak az Open-Meteón keresztül, amelyek évtizedek megfigyeléseit és modellkimeneteit egyesítik egy összefüggő, hosszú távú sorozattá bármely koordinátára." },
+    ],
+    history: [
+      { q: "Meddig nyúlik vissza az időjárási előzmény?", a: "Ez a nézet a helyed elmúlt heteinek napi időjárására összpontosít, kiemelve az adott időszak legmelegebb, leghidegebb és legesősebb napjait, hogy lásd, hogyan alakult a közelmúlt szakasza." },
+      { q: "Ezek mért vagy modellezett adatok?", a: "Az értékek reanalízisből származnak: megfigyelések és egy időjárási modell keverékéből, amely összefüggő sorozatot ad bármely koordinátára, még ott is, ahol nem volt állomás. Ez a legjobb elérhető becslés arról, mi történt valójában." },
+      { q: "Honnan származnak az adatok?", a: "A történeti értékeket az Open-Meteo reanalízis-archívuma szolgáltatja a pontos helyedhez." },
+    ],
+    hourly: [
+      { q: "Hány órát fed le az óránkénti előrejelzés?", a: "A következő 48 órát fedi le egyórás lépésekben, hőmérséklettel, hőérzettel, esővalószínűséggel és -mennyiséggel, széllel, széllökésekkel és iránnyal minden órára." },
+      { q: "Exportálhatom az óránkénti adatokat?", a: "Igen. A teljes óránkénti táblázat CSV-exportot tartalmaz, hogy megnyisd az értékeket táblázatkezelőben, vagy beépítsd a saját elemzéseidbe." },
+      { q: "Milyen gyakran frissül?", a: "Automatikusan frissül a legfrissebb numerikus időjárási modellfutásból az Open-Meteón keresztül a pontos helyedhez." },
+    ],
+    longrange: [
+      { q: "Mennyire megbízható egy 35 napos előrejelzés?", a: "Az első napok a legmegbízhatóbbak; a pontosság a horizonttal csökken. Ezért a nézet egy sokaságot mutat megbízhatósági kúppal, amely a 35. nap felé szélesedik — a távoli horizontot trendként kezeld, ne pontos előrejelzésként." },
+      { q: "Mit jelent a megbízhatósági kúp?", a: "Az előrejelzés bizonytalanságát jeleníti meg: egy keskeny sáv azt jelenti, hogy a sokaság tagjai nagyrészt egyetértenek, egy széles, hogy szétválnak. A sáv természetesen szélesedik, ahogy a horizont távolodik." },
+      { q: "Honnan származnak az adatok?", a: "A sokaság trendje a numerikus időjárási modellek adataiból számítódik az Open-Meteón keresztül, és automatikusan frissül a pontos helyedhez." },
+    ],
+    map: [
+      { q: "Milyen rétegeket tud megjeleníteni az időjárási térkép?", a: "Egy animált csapadékradart, valamint szél-, hőmérséklet- és felhőrétegeket helyez egy interaktív, világméretű alaptérképre, városjelölőkkel a valós idejű viszonyokhoz. Az alaptérkép stílusa és az időjárási réteg független tengelyek, amelyeket szabadon kombinálhatsz." },
+      { q: "Megoszthatok egy adott térképnézetet?", a: "Igen. A stílus, a réteg és a kiemelt városok az URL-ben tárolódnak, így menthetsz vagy elküldhetsz egy linket, amely pontosan ugyanazt a térképet nyitja meg újra." },
+      { q: "Honnan származnak a térkép adatai?", a: "Az időjárási rétegeket és a városok viszonyait a numerikus időjárási modellek adataiból számítjuk az Open-Meteón keresztül; az alaptérkép egy szabványos vektortérkép." },
+    ],
+    outlook: [
+      { q: "Mit mutat a 16 napos kilátás?", a: "Országos léptékű hőtérképet mutat a következő 16 napról — napi maximumok, minimumok, viszonyok és esőesély —, hogy egy pillantással hasonlíts össze napokat és régiókat, ne pedig egyszerre egy helyet." },
+      { q: "Létrehozhatok linket egy adott országhoz és naphoz?", a: "Igen. A kilátás megosztható URL-eket használ, mint a /outlook/<ország> és a /outlook/<ország>/tomorrow, így bármely ország-és-nap nézet menthető vagy megosztható." },
+      { q: "Mennyire megbízható a kilátás távoli vége?", a: "Mint minden kiterjesztett előrejelzésnél, az első napok a legmegbízhatóbbak, és a megbízhatóság a 16. nap felé csökken. A távolabbi napokat tervezési trendként kezeld, ne pontos előrejelzésként." },
+    ],
+    severe: [
+      { q: "Honnan származnak a hivatalos időjárási figyelmeztetések?", a: "A figyelmeztetések nemzeti szolgálatoktól származnak — DWD (Németország), NWS (USA), JMA (Japán) és MeteoAlarm Európa-szerte —, máshol származtatott jelzésekkel. Minden figyelmeztetés mutatja a súlyosságát és az általa lefedett időablakot." },
+      { q: "Ez egy hivatalos figyelmeztető szolgálat?", a: "A kényelem kedvéért összegyűjti és megjeleníti a hivatalos figyelmeztetéseket egy modellalapú kockázatolvasat mellett, de életbe vágó döntéseknél mindig kövesd a nemzeti meteorológiai szolgálatod és a helyi hatóságok útmutatását." },
+      { q: "Milyen gyakran frissül?", a: "Automatikusan frissül a helyedhez, lekéri a legfrissebb figyelmeztetéseket, és újraszámítja a modellalapú kockázatot a legfrissebb modellfutásból." },
+    ],
+    travel: [
+      { q: "Hogyan dönti el az utazás nézet, hol a legjobb az idő?", a: "Valós idejű viszonyok szerint — meleg, napsütés, eső és szél — rangsorolja a városokat, strandokat és síterepeket, ugyanazokkal a numerikus időjárási modellekkel, mint az előrejelzés, így a rangsor a jelenlegi helyzetet tükrözi, nem átlagokat." },
+      { q: "Összehasonlíthatok úti célokat?", a: "Igen. Egymás mellé állíthatsz jelölt úti célokat az utazás szempontjából fontos kritériumok szerint, és láthatsz közeli helyeket aszerint rangsorolva, mennyire kellemesek éppen most." },
+      { q: "Honnan származnak az adatok?", a: "Minden viszonyt és rangsort a numerikus időjárási modellek adataiból számítunk az Open-Meteón keresztül, és automatikusan frissülnek." },
+    ],
+    copilot: [
+      { q: "Mit kérdezhetek az időjárási másodpilótától?", a: "Kérdezz bármit az előrejelzésről hétköznapi nyelven — kell-e esernyő, melyik a legjobb nap egy kültéri munkához, mikor csillapodik a szél —, és közvetlenül válaszol valós idejű modelladatokból a helyedhez." },
+      { q: "Valódi előrejelzési adatokon alapulnak a válaszok?", a: "Igen. A másodpilóta ugyanazokra a numerikus időjárási modelladatokra (az Open-Meteón keresztül) támaszkodik, mint az alkalmazás többi része, így a válaszok a valódi jelenlegi előrejelzést tükrözik, nem általános találgatásokat." },
+      { q: "Ad ajánlásokat is?", a: "A közvetlen válaszok mellett gyakorlati ajánlásokat kínál a napodhoz — például a legjobb időablakot az indulásra —, a jelenlegi előrejelzésből levezetve." },
     ],
   },
 };
