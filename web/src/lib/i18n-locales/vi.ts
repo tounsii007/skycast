@@ -41,7 +41,7 @@ export const ui: Record<string, string> = {
  "okt.factVisitors": "Khách tham quan",
  "okt.visitorsVal": "≈{n} triệu / năm",
  "okt.expectTitle": "Thời tiết dự kiến",
- "okt.expectBody": "Trong suốt lễ hội, {city} trung bình đạt khoảng {max} vào ban ngày và hạ xuống khoảng {min} về đêm. Hãy tính đến một ngày mưa nhiều hơn vào khoảng {wet} trong {total} ngày — hãy mang áo mưa bên cạnh bộ dirndl hoặc lederhosen.",
+ "okt.expectBody": "Trong suốt lễ hội, {city} trung bình đạt khoảng {max} vào ban ngày và hạ xuống khoảng {min} về đêm. Hãy tính đến khoảng {wet} trong {total} ngày có mưa — hãy mang áo mưa bên cạnh bộ dirndl hoặc lederhosen.",
  "okt.avgHigh": "TB cao nhất",
  "okt.avgLow": "TB thấp nhất",
  "okt.rainChance": "Khả năng mưa",

@@ -39,7 +39,7 @@ export const ui: Record<string, string> = {
  "okt.daysVal": "{n}日間",
  "okt.factVenue": "会場",
  "okt.factVisitors": "来場者",
- "okt.visitorsVal": "約{n}百万人 / 年",
+ "okt.visitorsVal": "約{n}00万人 / 年",
  "okt.expectTitle": "予想される天気",
  "okt.expectBody": "祭りの期間を通して、{city}は日中平均で約{max}に達し、夜は約{min}まで冷え込みます。{total}日のうちおよそ{wet}日は雨が降ると見込まれます。ディアンドルやレーダーホーゼンに加え、レインジャケットも用意しましょう。",
  "okt.avgHigh": "平均最高",

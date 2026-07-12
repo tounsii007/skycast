@@ -39,7 +39,7 @@ export const ui: Record<string, string> = {
  "okt.daysVal": "{n} 天",
  "okt.factVenue": "地点",
  "okt.factVisitors": "游客",
- "okt.visitorsVal": "约 {n} 百万 / 年",
+ "okt.visitorsVal": "约 {n}00 万人次 / 年",
  "okt.expectTitle": "预期天气",
  "okt.expectBody": "整个节庆期间，{city}白天平均约 {max}，夜间降至约 {min}。预计 {total} 天中约有 {wet} 天较为多雨——除了传统连衣裙或皮短裤，别忘了带上雨衣。",
  "okt.avgHigh": "平均最高",
