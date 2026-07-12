@@ -1,18 +1,24 @@
 import { TravelExplorer } from "@/components/travel/TravelExplorer";
 import { ExploreSection } from "@/components/travel/ExploreSection";
 import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export default function TravelPage() {
   return (
     <div className="pb-6">
+      <ViewJsonLd view="travel" />
       <PageHeading titleKey="page.travelTitle" descKey="page.travelDesc" />
+      <ViewIntro view="travel" />
       {/* Backend /explore — live "best weather today" quick picks (cities/beaches/ski). */}
       <ExploreSection />
       <TravelExplorer />
       {/* Ad — below the travel ranking grid, before the footer. */}
       <AdBanner />
       <AdMobileBanner />
+      <ViewFaq view="travel" />
     </div>
   );
 }

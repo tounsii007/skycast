@@ -83,6 +83,393 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  climate: {
+    app: {
+      name: "Climate & Averages",
+      description:
+        "Climate averages for any place: monthly normal highs and lows, typical rainfall and the warmest, coldest and wettest months — the long-term backdrop behind today's forecast.",
+      features: [
+        "Monthly normal high & low temperatures",
+        "Typical monthly rainfall",
+        "Warmest, coldest & wettest months",
+        "Long-term climate context vs today",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The climate view shows the long-term averages for a place — what a typical month looks like, not just the next few days. It is the backdrop that tells you whether today is unusually warm, wet or calm, and it is built from decades of reanalysis data. Three themes:",
+        groups: [
+          { label: "Temperature normals", text: "Average monthly high and low temperatures across the year, so you can see the seasonal shape of a place at a glance." },
+          { label: "Rainfall & wet months", text: "Typical precipitation per month and which months are driest and wettest — key for planning trips and outdoor work." },
+          { label: "Best months", text: "The warmest, coldest and rainiest months surfaced directly, so the year's extremes are obvious without reading a chart." },
+        ],
+      },
+      de: {
+        lead: "Die Klima-Ansicht zeigt die langfristigen Mittelwerte eines Orts — wie ein typischer Monat aussieht, nicht nur die nächsten Tage. Sie ist der Hintergrund, der verrät, ob es heute ungewöhnlich warm, nass oder ruhig ist, und beruht auf Jahrzehnten von Reanalyse-Daten. Drei Themen:",
+        groups: [
+          { label: "Temperatur-Normalwerte", text: "Durchschnittliche monatliche Höchst- und Tiefsttemperaturen übers Jahr — die saisonale Form eines Orts auf einen Blick." },
+          { label: "Niederschlag & nasse Monate", text: "Typischer Niederschlag pro Monat und welche Monate am trockensten bzw. nassesten sind — wichtig für Reisen und Arbeiten im Freien." },
+          { label: "Beste Monate", text: "Wärmster, kältester und nassester Monat direkt hervorgehoben, damit die Extreme des Jahres ohne Diagramm ersichtlich sind." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What are climate normals?", a: "Climate normals are long-term averages — typically over about 30 years — of temperature, rainfall and other variables for a place. They describe the usual conditions for each month, as opposed to a specific forecast." },
+        { q: "How is this different from the forecast?", a: "The forecast predicts the actual weather for the coming days; the climate view shows the typical, averaged conditions for each month. Use the climate view to plan months ahead and the forecast for the days ahead." },
+        { q: "Where does the climate data come from?", a: "It is derived from reanalysis data (ERA5) via Open-Meteo, which combines decades of observations and model output into a consistent long-term record for any coordinate." },
+      ],
+      de: [
+        { q: "Was sind Klima-Normalwerte?", a: "Klima-Normalwerte sind langfristige Mittelwerte — typischerweise über rund 30 Jahre — von Temperatur, Niederschlag und weiteren Größen für einen Ort. Sie beschreiben die üblichen Bedingungen jedes Monats, nicht eine konkrete Vorhersage." },
+        { q: "Wie unterscheidet sich das von der Vorhersage?", a: "Die Vorhersage sagt das tatsächliche Wetter der kommenden Tage voraus; die Klima-Ansicht zeigt die typischen, gemittelten Bedingungen je Monat. Nutzen Sie die Klima-Ansicht zur Planung Monate im Voraus und die Vorhersage für die nächsten Tage." },
+        { q: "Woher stammen die Klimadaten?", a: "Sie werden aus Reanalyse-Daten (ERA5) über Open-Meteo abgeleitet, die Jahrzehnte von Beobachtungen und Modelldaten zu einem konsistenten Langzeit-Datensatz für beliebige Koordinaten verbinden." },
+      ],
+    },
+  },
+  history: {
+    app: {
+      name: "Weather History",
+      description:
+        "Recent weather history for any place: the last weeks of daily highs, lows and rainfall, plus the warmest, coldest and wettest days of the period.",
+      features: [
+        "Recent daily high & low temperatures",
+        "Rainfall over the last weeks",
+        "Warmest, coldest & wettest days",
+        "Location-based, reanalysis-backed",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The history view looks back over the recent weeks of weather for a place — the daily highs, lows and rainfall that actually occurred, with the standout warmest, coldest and wettest days surfaced. It is the context for whether the past stretch was unusual and what the forecast is building on. Three themes:",
+        groups: [
+          { label: "Daily highs & lows", text: "The recent run of daily high and low temperatures for your exact location, so the last few weeks are laid out at a glance." },
+          { label: "Rainfall", text: "How much rain actually fell over the period, to judge whether it has been a wet or dry spell." },
+          { label: "Standout days", text: "The warmest, coldest and wettest days of the period surfaced directly, without hunting through a chart." },
+        ],
+      },
+      de: {
+        lead: "Die Verlaufs-Ansicht blickt auf die jüngsten Wochen Wetter eines Orts zurück — die tatsächlich eingetretenen Höchst-, Tiefstwerte und Niederschläge, mit den herausragenden wärmsten, kältesten und nassesten Tagen. Sie liefert den Kontext, ob die vergangene Phase ungewöhnlich war und worauf die Vorhersage aufbaut. Drei Themen:",
+        groups: [
+          { label: "Höchst- & Tiefstwerte", text: "Der jüngste Verlauf täglicher Höchst- und Tiefsttemperaturen für Ihren genauen Ort — die letzten Wochen auf einen Blick." },
+          { label: "Niederschlag", text: "Wie viel Regen im Zeitraum tatsächlich fiel, um eine nasse oder trockene Phase einzuschätzen." },
+          { label: "Auffällige Tage", text: "Die wärmsten, kältesten und nassesten Tage des Zeitraums direkt hervorgehoben, ohne ein Diagramm zu durchsuchen." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "How far back does the weather history go?", a: "This view focuses on the recent weeks of daily weather for your location, highlighting the warmest, coldest and wettest days of that period so you can see how the recent stretch played out." },
+        { q: "Is this measured or modelled data?", a: "The values come from reanalysis — a blend of observations and a weather model that produces a consistent record for any coordinate, even where no station existed. It is the best available estimate of what actually happened." },
+        { q: "Where does the data come from?", a: "Historical values are provided via Open-Meteo's reanalysis archive for your exact location." },
+      ],
+      de: [
+        { q: "Wie weit reicht der Wetterverlauf zurück?", a: "Diese Ansicht konzentriert sich auf die jüngsten Wochen des täglichen Wetters für Ihren Ort und hebt die wärmsten, kältesten und nassesten Tage dieses Zeitraums hervor, sodass Sie sehen, wie die jüngste Phase verlief." },
+        { q: "Sind das gemessene oder modellierte Daten?", a: "Die Werte stammen aus Reanalyse — einer Kombination aus Beobachtungen und einem Wettermodell, die einen konsistenten Datensatz für beliebige Koordinaten erzeugt, auch dort, wo keine Station existierte. Es ist die beste verfügbare Schätzung des tatsächlich Geschehenen." },
+        { q: "Woher stammen die Daten?", a: "Die historischen Werte stammen aus dem Reanalyse-Archiv über Open-Meteo für Ihren genauen Ort." },
+      ],
+    },
+  },
+  hourly: {
+    app: {
+      name: "Hourly Forecast",
+      description:
+        "48-hour hourly weather: temperature, feels-like, rain probability and amount, wind and gusts for every hour, with a full table and CSV export.",
+      features: [
+        "48 hours of temperature & feels-like",
+        "Hourly rain probability & amount",
+        "Wind, gusts & direction each hour",
+        "Full table with CSV export",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The hourly view breaks the next 48 hours down hour by hour — the resolution you need to time a commute, a run or an outdoor job around the rain and wind. A compact strip leads for a quick browse; a full, exportable table follows with every field. Three themes:",
+        groups: [
+          { label: "Temperature by hour", text: "Actual and feels-like temperature for each of the next 48 hours, so you can see exactly when it warms up or cools off." },
+          { label: "Rain timing", text: "Hour-by-hour rain probability and amount — the difference between getting caught out and waiting ten minutes." },
+          { label: "Wind & export", text: "Wind speed, gusts and direction per hour, plus a CSV export of the full table for your own analysis." },
+        ],
+      },
+      de: {
+        lead: "Die Stunden-Ansicht schlüsselt die nächsten 48 Stunden Stunde für Stunde auf — die Auflösung, die man braucht, um Pendeln, Laufen oder Arbeiten im Freien um Regen und Wind herum zu timen. Ein kompakter Streifen führt für den schnellen Blick; eine vollständige, exportierbare Tabelle folgt mit allen Feldern. Drei Themen:",
+        groups: [
+          { label: "Temperatur je Stunde", text: "Tatsächliche und gefühlte Temperatur für jede der nächsten 48 Stunden — so sehen Sie genau, wann es wärmer oder kühler wird." },
+          { label: "Regen-Timing", text: "Regenwahrscheinlichkeit und -menge Stunde für Stunde — der Unterschied zwischen Nasswerden und zehn Minuten warten." },
+          { label: "Wind & Export", text: "Windgeschwindigkeit, Böen und Richtung pro Stunde, dazu ein CSV-Export der vollständigen Tabelle für eigene Auswertungen." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "How many hours does the hourly forecast cover?", a: "It covers the next 48 hours in one-hour steps, with temperature, feels-like, rain probability and amount, wind, gusts and direction for each hour." },
+        { q: "Can I export the hourly data?", a: "Yes. The full hourly table includes a CSV export so you can open the values in a spreadsheet or feed them into your own analysis." },
+        { q: "How often does it update?", a: "It refreshes automatically from the latest numerical weather-model run via Open-Meteo for your exact location." },
+      ],
+      de: [
+        { q: "Wie viele Stunden umfasst die Stundenvorhersage?", a: "Sie umfasst die nächsten 48 Stunden in Ein-Stunden-Schritten, mit Temperatur, gefühlter Temperatur, Regenwahrscheinlichkeit und -menge, Wind, Böen und Richtung je Stunde." },
+        { q: "Kann ich die Stundendaten exportieren?", a: "Ja. Die vollständige Stundentabelle bietet einen CSV-Export, sodass Sie die Werte in einer Tabellenkalkulation öffnen oder in eigene Auswertungen einspeisen können." },
+        { q: "Wie oft wird aktualisiert?", a: "Sie aktualisiert sich automatisch aus dem neuesten numerischen Wettermodell-Lauf über Open-Meteo für Ihren genauen Ort." },
+      ],
+    },
+  },
+  longrange: {
+    app: {
+      name: "Long-Range Forecast",
+      description:
+        "The long-range 35-day weather outlook for your location: ensemble temperature and precipitation trends with a confidence cone that widens as the forecast reaches further out.",
+      features: [
+        "35-day ensemble temperature trend",
+        "Precipitation outlook",
+        "Confidence cone (uncertainty grows with range)",
+        "Warm / cold / wet spells at a glance",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The long-range view extends the outlook to 35 days for your location using an ensemble — many model runs at once — and, crucially, shows how confident it is. A widening confidence cone makes clear that the far end is a signal, not a promise, so you can plan without over-trusting the last weeks. Three themes:",
+        groups: [
+          { label: "35-day trend", text: "Ensemble temperature trend out to 35 days, so you can see the shape of the weeks ahead rather than a single deterministic line." },
+          { label: "Precipitation outlook", text: "The wet-and-dry tendency across the range, to spot extended rainy or settled spells early." },
+          { label: "Confidence", text: "A cone that widens with lead time, honestly showing where the outlook is firm and where it is only a trend." },
+        ],
+      },
+      de: {
+        lead: "Die Langzeit-Ansicht erweitert den Ausblick auf 35 Tage für Ihren Ort mithilfe eines Ensembles — vieler Modellläufe zugleich — und zeigt entscheidend, wie sicher er ist. Ein sich weitender Konfidenz-Trichter macht klar, dass das ferne Ende ein Signal ist, kein Versprechen, sodass Sie planen können, ohne den letzten Wochen zu sehr zu vertrauen. Drei Themen:",
+        groups: [
+          { label: "35-Tage-Trend", text: "Ensemble-Temperaturtrend bis 35 Tage — so sehen Sie die Form der kommenden Wochen statt einer einzelnen deterministischen Linie." },
+          { label: "Niederschlags-Ausblick", text: "Die Nass-/Trocken-Tendenz über den Zeitraum, um länger anhaltende Regen- oder ruhige Phasen früh zu erkennen." },
+          { label: "Konfidenz", text: "Ein Trichter, der mit der Vorlaufzeit breiter wird und ehrlich zeigt, wo der Ausblick belastbar ist und wo nur ein Trend." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "How reliable is a 35-day forecast?", a: "The first several days are the most reliable; accuracy decreases with lead time. That is why the view shows an ensemble with a confidence cone that widens toward day 35 — treat the far end as a trend, not a precise prediction." },
+        { q: "What does the confidence cone mean?", a: "It visualises forecast uncertainty: a narrow band means the ensemble members largely agree, a wide band means they diverge. The band naturally widens the further out the outlook reaches." },
+        { q: "Where does the data come from?", a: "The ensemble trend is computed from numerical weather-model data via Open-Meteo and refreshes automatically for your exact location." },
+      ],
+      de: [
+        { q: "Wie zuverlässig ist eine 35-Tage-Vorhersage?", a: "Die ersten Tage sind am zuverlässigsten; die Genauigkeit nimmt mit der Vorlaufzeit ab. Deshalb zeigt die Ansicht ein Ensemble mit einem Konfidenz-Trichter, der sich zu Tag 35 hin weitet — behandeln Sie das ferne Ende als Trend, nicht als präzise Vorhersage." },
+        { q: "Was bedeutet der Konfidenz-Trichter?", a: "Er visualisiert die Vorhersage-Unsicherheit: ein schmales Band heißt weitgehende Übereinstimmung der Ensemble-Mitglieder, ein breites Band Divergenz. Das Band weitet sich naturgemäß, je weiter der Ausblick reicht." },
+        { q: "Woher stammen die Daten?", a: "Der Ensemble-Trend wird aus numerischen Wettermodell-Daten über Open-Meteo berechnet und aktualisiert sich automatisch für Ihren genauen Ort." },
+      ],
+    },
+  },
+  map: {
+    app: {
+      name: "Weather Map",
+      description:
+        "Interactive weather map: precipitation and temperature overlays, cities and shareable deep links — pan and zoom anywhere in the world.",
+      features: [
+        "Precipitation & temperature overlays",
+        "Interactive pan & zoom (WebGL)",
+        "City markers with live conditions",
+        "Shareable ?style & ?overlay deep links",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The weather map puts precipitation, temperature and other layers on an interactive, worldwide basemap you can pan and zoom. Basemap style and weather overlay are independent, and every view is a shareable link — send a friend the exact map you are looking at. Three themes:",
+        groups: [
+          { label: "Overlays", text: "Precipitation and temperature layers you can switch on over any region to see the pattern, not just a single point." },
+          { label: "Cities", text: "City markers with live conditions so the map doubles as a quick multi-city glance." },
+          { label: "Shareable views", text: "Style, overlay and highlighted cities are encoded in the URL, so any map state can be bookmarked or shared." },
+        ],
+      },
+      de: {
+        lead: "Die Wetterkarte legt Niederschlag, Temperatur und weitere Schichten auf eine interaktive, weltweite Grundkarte, die Sie verschieben und zoomen können. Kartenstil und Wetter-Overlay sind unabhängig, und jede Ansicht ist ein teilbarer Link — schicken Sie jemandem genau die Karte, die Sie sehen. Drei Themen:",
+        groups: [
+          { label: "Overlays", text: "Niederschlags- und Temperaturschichten, die Sie über jede Region einschalten können, um das Muster zu sehen, nicht nur einen Punkt." },
+          { label: "Städte", text: "Städte-Marker mit Live-Bedingungen — so dient die Karte zugleich als schneller Mehr-Städte-Blick." },
+          { label: "Teilbare Ansichten", text: "Stil, Overlay und markierte Städte stehen in der URL, sodass jeder Kartenzustand als Lesezeichen gespeichert oder geteilt werden kann." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What layers can the weather map show?", a: "It overlays precipitation and temperature on an interactive worldwide basemap, with city markers for live conditions. Basemap style and weather overlay are independent axes you can combine freely." },
+        { q: "Can I share a specific map view?", a: "Yes. The chosen style, overlay and highlighted cities are stored in the URL, so you can bookmark or send a link that reopens the exact same map." },
+        { q: "Where does the map data come from?", a: "Weather layers and city conditions are computed from numerical weather-model data via Open-Meteo; the basemap is a standard vector map." },
+      ],
+      de: [
+        { q: "Welche Schichten kann die Wetterkarte zeigen?", a: "Sie legt Niederschlag und Temperatur auf eine interaktive weltweite Grundkarte, mit Städte-Markern für Live-Bedingungen. Kartenstil und Wetter-Overlay sind unabhängige Achsen, die Sie frei kombinieren können." },
+        { q: "Kann ich eine bestimmte Kartenansicht teilen?", a: "Ja. Der gewählte Stil, das Overlay und die markierten Städte stehen in der URL, sodass Sie einen Link speichern oder senden können, der genau dieselbe Karte wieder öffnet." },
+        { q: "Woher stammen die Kartendaten?", a: "Wetterschichten und Städte-Bedingungen werden aus numerischen Wettermodell-Daten über Open-Meteo berechnet; die Grundkarte ist eine übliche Vektorkarte." },
+      ],
+    },
+  },
+  outlook: {
+    app: {
+      name: "16-Day Country Outlook",
+      description:
+        "A country-wide 16-day weather outlook: daily highs, lows, conditions and rain chance as a shareable heatmap for any country and day.",
+      features: [
+        "Country-wide 16-day heatmap",
+        "Daily highs, lows & conditions",
+        "Rain chance per day",
+        "Shareable per-country, per-day URLs",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The outlook view gives a whole country's next 16 days at a glance — a heatmap of daily highs, lows, conditions and rain chance, with a shareable URL for each country and day. It is the view for deciding when and where a trip works, not just what today holds. Three themes:",
+        groups: [
+          { label: "16-day heatmap", text: "The fortnight ahead laid out as a colour heatmap, so warm and cold spells across the country jump out immediately." },
+          { label: "Daily detail", text: "Highs, lows, conditions and rain chance for each day, without losing the big picture." },
+          { label: "Shareable links", text: "Each country and day has its own URL (e.g. /outlook/<country>/tomorrow), so a specific outlook can be bookmarked or sent." },
+        ],
+      },
+      de: {
+        lead: "Die Outlook-Ansicht zeigt die nächsten 16 Tage eines ganzen Landes auf einen Blick — eine Heatmap aus täglichen Höchst-, Tiefstwerten, Bedingungen und Regenchance, mit teilbarer URL je Land und Tag. Es ist die Ansicht, um zu entscheiden, wann und wo eine Reise passt, nicht nur was heute ansteht. Drei Themen:",
+        groups: [
+          { label: "16-Tage-Heatmap", text: "Die kommenden zwei Wochen als Farb-Heatmap, sodass warme und kalte Phasen im ganzen Land sofort auffallen." },
+          { label: "Tagesdetail", text: "Höchst-, Tiefstwerte, Bedingungen und Regenchance je Tag, ohne das Gesamtbild zu verlieren." },
+          { label: "Teilbare Links", text: "Jedes Land und jeder Tag hat eine eigene URL (z. B. /outlook/<land>/tomorrow), sodass ein bestimmter Ausblick gespeichert oder gesendet werden kann." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What does the 16-day outlook show?", a: "It shows a country-wide heatmap of the next 16 days — daily highs, lows, conditions and rain chance — so you can compare days and regions at a glance rather than one location at a time." },
+        { q: "Can I link to a specific country and day?", a: "Yes. The outlook uses shareable URLs like /outlook/<country> and /outlook/<country>/tomorrow, so any country-and-day view can be bookmarked or shared." },
+        { q: "How reliable is the far end of the outlook?", a: "As with any extended forecast, the first days are most reliable and confidence decreases toward day 16. Treat the later days as a trend for planning rather than a precise prediction." },
+      ],
+      de: [
+        { q: "Was zeigt der 16-Tage-Ausblick?", a: "Er zeigt eine landesweite Heatmap der nächsten 16 Tage — tägliche Höchst-, Tiefstwerte, Bedingungen und Regenchance — sodass Sie Tage und Regionen auf einen Blick vergleichen können statt einen Ort nach dem anderen." },
+        { q: "Kann ich auf ein bestimmtes Land und einen Tag verlinken?", a: "Ja. Der Ausblick nutzt teilbare URLs wie /outlook/<land> und /outlook/<land>/tomorrow, sodass jede Land-und-Tag-Ansicht gespeichert oder geteilt werden kann." },
+        { q: "Wie zuverlässig ist das ferne Ende des Ausblicks?", a: "Wie bei jeder erweiterten Vorhersage sind die ersten Tage am zuverlässigsten und die Sicherheit nimmt zu Tag 16 hin ab. Behandeln Sie die späteren Tage als Trend zur Planung, nicht als präzise Vorhersage." },
+      ],
+    },
+  },
+  severe: {
+    app: {
+      name: "Severe Weather & Alerts",
+      description:
+        "Severe weather and official warnings: active alerts from national agencies plus storm, wind and heat risk for your location.",
+      features: [
+        "Official alerts (DWD, NWS, JMA, MeteoAlarm)",
+        "Storm, wind & heat risk",
+        "Severity and validity windows",
+        "Location-based, auto-refreshing",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The severe weather view brings together official warnings from national meteorological agencies and a model-based risk read for your location, so a single glance tells you whether the hours ahead need attention. It leads with active alerts, then the underlying storm, wind and heat risk. Three themes:",
+        groups: [
+          { label: "Official alerts", text: "Active warnings sourced from national agencies (DWD, NWS, JMA and MeteoAlarm across Europe), with severity and the time window they cover." },
+          { label: "Storm & wind risk", text: "A model-based read of thunderstorm energy and damaging-wind potential, so you see risk building before a warning is issued." },
+          { label: "Heat & more", text: "Heat stress and other hazard signals that complement the official alerts for a fuller picture." },
+        ],
+      },
+      de: {
+        lead: "Die Unwetter-Ansicht bündelt amtliche Warnungen nationaler Wetterdienste und eine modellbasierte Risiko-Einschätzung für Ihren Ort, sodass ein Blick genügt, um zu wissen, ob die kommenden Stunden Aufmerksamkeit brauchen. Sie führt mit aktiven Warnungen, dann das zugrunde liegende Sturm-, Wind- und Hitzerisiko. Drei Themen:",
+        groups: [
+          { label: "Amtliche Warnungen", text: "Aktive Warnungen von nationalen Diensten (DWD, NWS, JMA sowie MeteoAlarm in Europa), mit Schwere und dem abgedeckten Zeitfenster." },
+          { label: "Sturm- & Windrisiko", text: "Eine modellbasierte Einschätzung von Gewitterenergie und Sturmschadenpotenzial — so sehen Sie Risiko wachsen, bevor eine Warnung ergeht." },
+          { label: "Hitze & mehr", text: "Hitzestress und weitere Gefahrensignale, die die amtlichen Warnungen zu einem vollständigeren Bild ergänzen." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "Where do the official weather warnings come from?", a: "Alerts are sourced from national agencies — DWD (Germany), NWS (USA), JMA (Japan) and MeteoAlarm across Europe — with derived signals elsewhere. Each alert shows its severity and the time window it covers." },
+        { q: "Is this an official warning service?", a: "It aggregates and displays official warnings alongside a model-based risk read for convenience, but for life-safety decisions always follow the guidance of your national weather service and local authorities." },
+        { q: "How often does it update?", a: "It refreshes automatically for your location, pulling the latest alerts and recomputing the model-based risk from the newest weather-model run." },
+      ],
+      de: [
+        { q: "Woher stammen die amtlichen Wetterwarnungen?", a: "Warnungen stammen von nationalen Diensten — DWD (Deutschland), NWS (USA), JMA (Japan) und MeteoAlarm in Europa — mit abgeleiteten Signalen anderswo. Jede Warnung zeigt ihre Schwere und das abgedeckte Zeitfenster." },
+        { q: "Ist das ein amtlicher Warndienst?", a: "Es bündelt und zeigt amtliche Warnungen zusammen mit einer modellbasierten Risiko-Einschätzung zur Bequemlichkeit, aber für lebenswichtige Entscheidungen folgen Sie stets den Hinweisen Ihres nationalen Wetterdienstes und der örtlichen Behörden." },
+        { q: "Wie oft wird aktualisiert?", a: "Es aktualisiert sich automatisch für Ihren Ort, ruft die neuesten Warnungen ab und berechnet das modellbasierte Risiko aus dem neuesten Modelllauf neu." },
+      ],
+    },
+  },
+  travel: {
+    app: {
+      name: "Travel Weather",
+      description:
+        "Travel weather explorer: find where the weather is best right now across cities, beaches and ski resorts, and compare destinations for your trip.",
+      features: [
+        "Best weather right now (cities, beaches, ski)",
+        "Compare destinations side by side",
+        "Nearby places and quick picks",
+        "Trip-friendly comfort ranking",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The travel view answers a different question from a normal forecast: not what the weather is here, but where it is good right now. It ranks cities, beaches and ski resorts by live conditions and lets you compare candidates, so the destination comes to you. Three themes:",
+        groups: [
+          { label: "Best right now", text: "Live \"best weather today\" quick picks across cities, beaches and ski resorts, so a great-weather destination surfaces instantly." },
+          { label: "Compare", text: "Put candidate destinations side by side on the conditions that matter for a trip — warmth, sunshine and rain." },
+          { label: "Nearby & explore", text: "Discover places near a point of interest, ranked by how pleasant the weather is for being outdoors." },
+        ],
+      },
+      de: {
+        lead: "Die Reise-Ansicht beantwortet eine andere Frage als eine normale Vorhersage: nicht, wie das Wetter hier ist, sondern wo es gerade gut ist. Sie rankt Städte, Strände und Skigebiete nach Live-Bedingungen und lässt Sie Kandidaten vergleichen, sodass das Ziel zu Ihnen kommt. Drei Themen:",
+        groups: [
+          { label: "Gerade am besten", text: "Live-Schnellauswahl „bestes Wetter heute“ über Städte, Strände und Skigebiete, sodass ein Schönwetter-Ziel sofort auftaucht." },
+          { label: "Vergleichen", text: "Kandidaten-Ziele nebeneinander bei den Größen, die für eine Reise zählen — Wärme, Sonne und Regen." },
+          { label: "In der Nähe & entdecken", text: "Entdecken Sie Orte nahe einem Interessenpunkt, gerankt danach, wie angenehm das Wetter für draußen ist." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "How does the travel view decide where the weather is best?", a: "It ranks cities, beaches and ski resorts by live conditions — warmth, sunshine, rain and wind — using the same numerical weather models as the forecast, so the ranking reflects the current situation, not averages." },
+        { q: "Can I compare destinations?", a: "Yes. You can place candidate destinations side by side on the conditions that matter for a trip and see nearby places ranked by how pleasant they are right now." },
+        { q: "Where does the data come from?", a: "All conditions and rankings are computed from numerical weather-model data via Open-Meteo and refresh automatically." },
+      ],
+      de: [
+        { q: "Wie entscheidet die Reise-Ansicht, wo das Wetter am besten ist?", a: "Sie rankt Städte, Strände und Skigebiete nach Live-Bedingungen — Wärme, Sonne, Regen und Wind — mit denselben numerischen Wettermodellen wie die Vorhersage, sodass das Ranking die aktuelle Lage widerspiegelt, nicht Mittelwerte." },
+        { q: "Kann ich Ziele vergleichen?", a: "Ja. Sie können Kandidaten-Ziele nebeneinander bei den reise-relevanten Größen betrachten und Orte in der Nähe sehen, gerankt danach, wie angenehm sie gerade sind." },
+        { q: "Woher stammen die Daten?", a: "Alle Bedingungen und Rankings werden aus numerischen Wettermodell-Daten über Open-Meteo berechnet und aktualisieren sich automatisch." },
+      ],
+    },
+  },
+  copilot: {
+    app: {
+      name: "Weather Copilot",
+      description:
+        "An AI weather assistant: ask plain-language questions about the forecast and get direct answers plus practical recommendations for your day.",
+      features: [
+        "Plain-language weather questions",
+        "Direct answers from live forecast data",
+        "Practical day recommendations",
+        "Grounded in numerical weather models",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The weather copilot lets you ask about the forecast in plain language — \"do I need an umbrella this afternoon?\", \"best day to paint the fence this week?\" — and answers from live model data instead of making you read a chart. Alongside answers it surfaces practical recommendations for your day. Three themes:",
+        groups: [
+          { label: "Ask anything", text: "Natural-language questions about temperature, rain, wind or the best time for an activity, answered directly." },
+          { label: "Grounded answers", text: "Responses are based on the same live numerical weather-model data as the rest of the app, not guesswork." },
+          { label: "Recommendations", text: "Practical suggestions for the day — when to head out, what to bring — derived from the current forecast." },
+        ],
+      },
+      de: {
+        lead: "Der Wetter-Copilot lässt Sie in normaler Sprache nach der Vorhersage fragen — „brauche ich heute Nachmittag einen Schirm?“, „bester Tag diese Woche zum Zaunstreichen?“ — und antwortet aus Live-Modelldaten, statt Sie ein Diagramm lesen zu lassen. Neben Antworten zeigt er praktische Empfehlungen für Ihren Tag. Drei Themen:",
+        groups: [
+          { label: "Alles fragen", text: "Fragen in natürlicher Sprache zu Temperatur, Regen, Wind oder dem besten Zeitpunkt für eine Aktivität, direkt beantwortet." },
+          { label: "Fundierte Antworten", text: "Antworten beruhen auf denselben Live-Wettermodell-Daten wie der Rest der App, nicht auf Raten." },
+          { label: "Empfehlungen", text: "Praktische Vorschläge für den Tag — wann losgehen, was mitnehmen — aus der aktuellen Vorhersage abgeleitet." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What can I ask the weather copilot?", a: "Ask anything about the forecast in plain language — whether you need an umbrella, the best day for an outdoor task, when the wind eases — and it answers directly from live model data for your location." },
+        { q: "Are the answers based on real forecast data?", a: "Yes. The copilot is grounded in the same numerical weather-model data (via Open-Meteo) as the rest of the app, so answers reflect the actual current forecast rather than generic guesses." },
+        { q: "Does it give recommendations too?", a: "Alongside direct answers it surfaces practical recommendations for your day — such as the best window to head out — derived from the current forecast." },
+      ],
+      de: [
+        { q: "Was kann ich den Wetter-Copiloten fragen?", a: "Fragen Sie in normaler Sprache alles zur Vorhersage — ob Sie einen Schirm brauchen, den besten Tag für eine Arbeit im Freien, wann der Wind nachlässt — und er antwortet direkt aus Live-Modelldaten für Ihren Ort." },
+        { q: "Beruhen die Antworten auf echten Vorhersagedaten?", a: "Ja. Der Copilot stützt sich auf dieselben numerischen Wettermodell-Daten (über Open-Meteo) wie der Rest der App, sodass Antworten die tatsächliche aktuelle Vorhersage widerspiegeln, nicht generische Vermutungen." },
+        { q: "Gibt er auch Empfehlungen?", a: "Neben direkten Antworten zeigt er praktische Empfehlungen für Ihren Tag — etwa das beste Zeitfenster zum Rausgehen — aus der aktuellen Vorhersage abgeleitet." },
+      ],
+    },
+  },
 };
 
 function pick<T>(byLang: Record<string, T>, lang: string): T {
