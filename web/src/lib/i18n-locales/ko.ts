@@ -48,6 +48,8 @@ export const ui: Record<string, string> = {
  "okt.avgWind": "평균 바람",
  "okt.trendTitle": "기온 및 강수 추세 · 옥토버페스트 {year}",
  "okt.tempRange": "기온 범위",
+ "okt.dayWarmest": "가장 따뜻",
+ "okt.dayWettest": "가장 비 많은",
  "okt.gridTitle": "옥토버페스트 {year} 날짜별 날씨",
  "okt.gridSubLive": "가능한 경우 실시간 예보",
  "okt.gridSubTypical": "평년 상황 · 10년 평균",

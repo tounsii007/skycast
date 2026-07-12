@@ -97,6 +97,12 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
   const wetDays = Math.round(nums((d) => d.rainProb).reduce((s, x) => s + x, 0) / 100);
   const anyLive = days.some((d) => d.source === "forecast");
 
+  // Highlight the standout days: warmest afternoon and wettest day (drives the grid rings).
+  const warmDays = days.filter((d) => d.tempMax != null);
+  const wetCand = days.filter((d) => d.rainProb != null);
+  const warmestDate = warmDays.length ? warmDays.reduce((a, b) => ((b.tempMax as number) > (a.tempMax as number) ? b : a)).date : null;
+  const wettestDate = wetCand.length ? wetCand.reduce((a, b) => ((b.rainProb as number) > (a.rainProb as number) ? b : a)).date : null;
+
   // FAQ (localized) — the SAME params the server feeds the English JSON-LD.
   const fp = {
     year,
@@ -215,8 +221,12 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
           initial="hidden"
           animate="show"
         >
-          {days.map((d) => (
-            <motion.article key={d.date} variants={item} className="inset-surface flex flex-col gap-2 rounded-2xl p-3">
+          {days.map((d) => {
+            const isWarmest = d.date === warmestDate;
+            const isWettest = d.date === wettestDate;
+            const ring = isWarmest ? "ring-1 ring-hot/50" : isWettest ? "ring-1 ring-brand/50" : "";
+            return (
+            <motion.article key={d.date} variants={item} className={`inset-surface flex flex-col gap-2 rounded-2xl p-3 ${ring}`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{dfWeekday.format(D(d.date))}</div>
@@ -228,6 +238,11 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                   {d.source === "forecast" ? t("okt.badgeForecast") : t("okt.badgeTypical")}
                 </span>
               </div>
+              {(isWarmest || isWettest) && (
+                <span className={`inline-flex w-fit items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${isWarmest ? "bg-hot/15 text-hot" : "bg-brand/15 text-brand"}`}>
+                  {isWarmest ? t("okt.dayWarmest") : t("okt.dayWettest")}
+                </span>
+              )}
 
               <div className="flex items-center gap-2">
                 {d.weatherCode != null && <WeatherIcon code={d.weatherCode} className="size-7 text-ink-soft" />}
@@ -268,7 +283,8 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                 </div>
               </dl>
             </motion.article>
-          ))}
+            );
+          })}
         </motion.div>
         <p className="mt-3 text-[11px] leading-relaxed text-ink-dim">{t("okt.gridNote")}</p>
       </motion.section>
