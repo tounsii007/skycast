@@ -1237,6 +1237,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  fi: {
+    aviation: {
+      lead: "Lentosäänäkymä tiivistää ennusteen lentokentälle tai mille tahansa koordinaatille signaaleiksi, jotka lentäjä käy läpi ennen lentoa: lentoluokan, mikä sen määrää, ja tuulen, johon todella lasket. Jokainen arvo lasketaan reaaliaikaisesti uusimmasta malliajosta Open-Meteon kautta ja ryhmitellään kolmeen teemaan:",
+      groups: [
+        { label: "Lentoluokka", text: "VFR, MVFR, IFR tai LIFR arvioidun pilvikorkeuden ja näkyvyyden perusteella; taulu näyttää aina rajoittavamman kahdesta." },
+        { label: "Pilvikorkeus ja näkyvyys", text: "Pilvien alarajan korkeus ja vaakanäkyvyys, kaksi suuretta, jotka ratkaisevat, pysyykö lento näkölentona vai siirtyykö mittarilennolle." },
+        { label: "Tuuli ja paine", text: "Pintatuuli ja puuskat sivutuulikontekstilla kiitotielle, sekä QNH-paine korkeusmittarin asetusta varten." },
+      ],
+    },
+    climate: {
+      lead: "Ilmastonäkymä näyttää paikan pitkän aikavälin keskiarvot: miltä tyypillinen kuukausi näyttää, ei vain lähipäiviä. Se on tausta, joka kertoo, onko tänään epätavallisen lämmintä, märkää vai tyyntä, ja perustuu vuosikymmenten uusinta-analyysidataan. Kolme teemaa:",
+      groups: [
+        { label: "Lämpötilan normaalit", text: "Keskimääräiset ylä- ja alalämpötilat kuukausi kuukaudelta vuoden mittaan, jotta hahmotat yhdellä silmäyksellä paikan kausiluonteen." },
+        { label: "Sade ja märät kuukaudet", text: "Tyypilliset sademäärät kuukausittain sekä mitkä kuukaudet ovat kuivimpia ja märimpiä — olennaista matkojen ja ulkotöiden suunnittelussa." },
+        { label: "Parhaat kuukaudet", text: "Lämpimimmät, kylmimmät ja sateisimmat kuukaudet nostetaan esiin suoraan, jotta vuoden ääripäät erottuvat ilman kaavion lukemista." },
+      ],
+    },
+    history: {
+      lead: "Historianäkymä katsoo taaksepäin paikan viime viikkojen säähän: päivittäisiin ylä-, ala- ja sadearvoihin, jotka todella toteutuivat, lämpimimmät, kylmimmät ja märimmät päivät esiin nostettuina. Se on konteksti, joka kertoo, oliko mennyt jakso epätavallinen ja mihin ennuste rakentuu. Kolme teemaa:",
+      groups: [
+        { label: "Ylä- ja alalämpötilat", text: "Tuore sarja päivittäisiä ylä- ja alalämpötiloja tarkalle sijainnillesi — viime viikot yhdellä silmäyksellä." },
+        { label: "Sademäärä", text: "Kuinka paljon sadetta jaksolla todella tuli, jotta voit arvioida, oliko se märkä vai kuiva vaihe." },
+        { label: "Erottuvat päivät", text: "Jakson lämpimimmät, kylmimmät ja märimmät päivät nostetaan esiin suoraan, ilman kaavion penkomista." },
+      ],
+    },
+    hourly: {
+      lead: "Tuntinäkymä purkaa seuraavat 48 tuntia tunti tunnilta: tarkkuus, jonka tarvitset sovittaaksesi matkan, lenkin tai ulkotyön sateen ja tuulen väliin. Tiivis nauha avaa nopean silmäyksen; sen jälkeen tulee täydellinen, vietävissä oleva taulukko kaikilla kentillä. Kolme teemaa:",
+      groups: [
+        { label: "Lämpötila tunneittain", text: "Todellinen ja tuntuva lämpötila jokaiselle seuraavalle 48 tunnille, jotta näet tarkalleen, milloin lämpenee tai viilenee." },
+        { label: "Sateen ajoitus", text: "Sateen todennäköisyys ja määrä tunti tunnilta — ero sen välillä, että jäät sateeseen, ja että odotat kymmenen minuuttia." },
+        { label: "Tuuli ja vienti", text: "Tuulen nopeus, puuskat ja suunta tunneittain sekä koko taulukon CSV-vienti omia analyysejäsi varten." },
+      ],
+    },
+    longrange: {
+      lead: "Pitkän aikavälin näkymä venyttää näkymän 35 päivään sijainnillesi ensemblen avulla — monta malliajoa kerralla — ja ennen kaikkea näyttää, kuinka varma se on. Levenevä luottamuskartio tekee selväksi, että kaukainen horisontti on signaali, ei lupaus, jotta voit suunnitella luottamatta liikaa viimeisiin viikkoihin. Kolme teemaa:",
+      groups: [
+        { label: "35 päivän trendi", text: "Ensemblen lämpötilatrendi 35 päivään asti, jotta hahmotat tulevien viikkojen muodon yhden deterministisen käyrän sijaan." },
+        { label: "Sadenäkymä", text: "Märkä/kuiva-taipumus koko jakson ajalta, jotta huomaat ajoissa pitkittyneet sateiset tai vakaat vaiheet." },
+        { label: "Luottamus", text: "Kartio, joka levenee horisontin myötä ja näyttää rehellisesti, missä näkymä on vankka ja missä se on vain trendi." },
+      ],
+    },
+    map: {
+      lead: "Sääkartta asettaa animoidun sadetutkan sekä tuuli-, lämpötila- ja pilvitasot vuorovaikutteiselle maailmanlaajuiselle peruskartalle, jota voit panoroida ja zoomata. Peruskartan tyyli ja säätaso ovat riippumattomia, ja jokainen näkymä on jaettava linkki — lähetä jollekulle täsmälleen se kartta, jota katsot. Kolme teemaa:",
+      groups: [
+        { label: "Tasot", text: "Animoitu sadetutka sekä tuuli-, lämpötila- ja pilvitasot, jotka voit kytkeä päälle mille tahansa alueelle nähdäksesi kuvion, et vain yhtä pistettä." },
+        { label: "Kaupungit", text: "Kaupunkimerkinnät reaaliaikaisilla oloilla, joten kartta toimii myös nopeana katsauksena useisiin kaupunkeihin." },
+        { label: "Jaettavat näkymät", text: "Tyyli, taso ja korostetut kaupungit on koodattu URL-osoitteeseen, joten mikä tahansa kartan tila voidaan tallentaa tai jakaa." },
+      ],
+    },
+    outlook: {
+      lead: "Näkymäkatsaus näyttää kokonaisen maan seuraavat 16 päivää yhdellä silmäyksellä: lämpökartan päivittäisistä ylä-, ala-arvoista, oloista ja sateen mahdollisuudesta, jaettavalla URL-osoitteella kullekin maalle ja päivälle. Se on näkymä, jolla päätät, milloin ja minne matka sopii, ei vain mitä tämä päivä tuo. Kolme teemaa:",
+      groups: [
+        { label: "16 päivän lämpökartta", text: "Tulevat kaksi viikkoa esitettynä värillisenä lämpökarttana, jotta lämpimät ja kylmät vaiheet koko maassa erottuvat heti." },
+        { label: "Päiväkohtainen tarkkuus", text: "Ylä-, ala-arvot, olot ja sateen mahdollisuus jokaiselle päivälle kokonaiskuvaa menettämättä." },
+        { label: "Jaettavat linkit", text: "Kullakin maalla ja päivällä on oma URL-osoitteensa (esimerkiksi /outlook/<maa>/tomorrow), joten tietty katsaus voidaan tallentaa tai lähettää." },
+      ],
+    },
+    severe: {
+      lead: "Ankaran sään näkymä kokoaa kansallisten sääpalvelujen viralliset varoitukset ja malliperustaisen riskilukeman sijainnillesi, joten yksi silmäys kertoo, vaativatko tulevat tunnit huomiota. Se aloittaa aktiivisista varoituksista, sitten taustalla olevasta ukkosen, tuulen ja helteen riskistä. Kolme teemaa:",
+      groups: [
+        { label: "Viralliset varoitukset", text: "Aktiiviset varoitukset kansallisilta palveluilta (DWD, NWS, JMA ja MeteoAlarm eri puolilla Eurooppaa), niiden vakavuudella ja aikaikkunalla, jonka ne kattavat." },
+        { label: "Ukkos- ja tuuliriski", text: "Malliperustainen lukema ukkosenergiasta ja vahingollisen tuulen mahdollisuudesta, jotta näet riskin kasvavan ennen kuin varoitus annetaan." },
+        { label: "Helle ja muuta", text: "Lämpöstressi ja muut vaaran merkit, jotka täydentävät virallisia varoituksia täydemmän kuvan saamiseksi." },
+      ],
+    },
+    travel: {
+      lead: "Matkanäkymä vastaa eri kysymykseen kuin tavallinen ennuste: ei siihen, millainen sää on täällä, vaan siihen, missä on hyvä juuri nyt. Se järjestää kaupungit, rannat ja hiihtokeskukset reaaliaikaisten olojen mukaan ja antaa vertailla ehdokkaita, joten kohde tulee luoksesi. Kolme teemaa:",
+      groups: [
+        { label: "Paras juuri nyt", text: "Reaaliaikaiset pikavalinnat «paras sää tänään» kaupunkien, rantojen ja hiihtokeskusten joukosta, jotta aurinkoinen kohde nousee esiin heti." },
+        { label: "Vertaile", text: "Aseta ehdokaskohteet rinnakkain matkan kannalta tärkeiden kriteerien mukaan — lämpö, aurinko ja sade." },
+        { label: "Lähellä ja tutki", text: "Löydä paikkoja kiinnostuspisteen läheltä, järjestettynä sen mukaan, kuinka miellyttävä sää on ulkona olemiseen." },
+      ],
+    },
+    copilot: {
+      lead: "Sääkopilotti antaa sinun kysyä ennusteesta tavallisella kielellä — «tarvitsenko sateenvarjon tänä iltapäivänä?», «mikä on tämän viikon paras päivä maalata aita?» — ja vastaa reaaliaikaisesta mallidatasta sen sijaan, että sinun pitäisi lukea kaaviota. Vastausten ohella se tarjoaa käytännön suosituksia päivääsi. Kolme teemaa:",
+      groups: [
+        { label: "Kysy mitä tahansa", text: "Kysymyksiä tavallisella kielellä lämpötilasta, sateesta, tuulesta tai parhaasta ajankohdasta toiminnalle, suoraan vastattuina." },
+        { label: "Perustellut vastaukset", text: "Vastaukset nojaavat samaan reaaliaikaiseen säämallidataan kuin muu sovellus, eivät arvauksiin." },
+        { label: "Suositukset", text: "Käytännön ehdotuksia päivälle — milloin lähteä ulos, mitä ottaa mukaan — johdettuna nykyisestä ennusteesta." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -2033,6 +2115,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hva kan jeg spørre vær-kopiloten om?", a: "Spør om hva som helst om prognosen på vanlig språk — om du trenger paraply, den beste dagen for en utejobb, når vinden løyer — og den svarer direkte fra modelldata i sanntid for stedet ditt." },
       { q: "Bygger svarene på ekte prognosedata?", a: "Ja. Kopiloten hviler på de samme numeriske værmodelldataene (via Open-Meteo) som resten av appen, så svarene gjenspeiler den virkelige aktuelle prognosen og ikke generelle gjetninger." },
       { q: "Gir den også anbefalinger?", a: "Ved siden av direkte svar gir den praktiske anbefalinger for dagen din — som det beste vinduet til å dra ut — utledet fra den aktuelle prognosen." },
+    ],
+  },
+  fi: {
+    aviation: [
+      { q: "Mitä lentokategoriat VFR, MVFR, IFR ja LIFR tarkoittavat?", a: "Ne luokittelevat lento-olosuhteet arvioidun pilvikorkeuden ja näkyvyyden mukaan: VFR on selkeä, MVFR rajallinen, IFR vaatii mittareita ja LIFR on rajoittavin. Taulu näyttää aina näistä rajoittavamman." },
+      { q: "Miten pilvikorkeus ja näkyvyys arvioidaan?", a: "Ne tulevat numeeristen säämallien tulosteista Open-Meteon kautta: pilvien alarajan korkeus ja vaakanäkyvyys tarkalle sijainnillesi. Ne ovat mallin arvioita suunnitteluun, eivät lentokentältä havaittu METAR." },
+      { q: "Korvaako tämä virallisen lentosääbriiffauksen?", a: "Ei. Se on ennustemalleista laskettu suunnitteluapu. Hanki aina virallinen METAR-, TAF- ja NOTAM-briiffaus ilmailuviranomaiseltasi ennen lentoa." },
+      { q: "Mistä tiedot ovat peräisin ja kuinka usein ne päivittyvät?", a: "Ne lasketaan numeeristen säämallien datasta Open-Meteon kautta ja päivittyvät automaattisesti, heijastaen uusinta saatavilla olevaa malliajoa valitulle paikalle." },
+    ],
+    climate: [
+      { q: "Mitä ilmastonormaalit ovat?", a: "Ilmastonormaalit ovat pitkän aikavälin keskiarvoja — tyypillisesti noin 30 vuodelta — lämpötilasta, sateesta ja muista muuttujista paikalle. Ne kuvaavat kunkin kuukauden tavanomaisia oloja, toisin kuin tietty ennuste." },
+      { q: "Miten tämä eroaa ennusteesta?", a: "Ennuste ennustaa lähipäivien todellisen sään; ilmastonäkymä näyttää kunkin kuukauden tyypilliset, keskiarvoistetut olot. Käytä ilmastonäkymää kuukausia etukäteen suunnitteluun ja ennustetta lähipäiviin." },
+      { q: "Mistä ilmastotiedot ovat peräisin?", a: "Ne johdetaan uusinta-analyysidatasta (ERA5) Open-Meteon kautta, joka yhdistää vuosikymmenten havainnot ja mallitulosteet yhtenäiseksi pitkän aikavälin sarjaksi mille tahansa koordinaatille." },
+    ],
+    history: [
+      { q: "Kuinka kauas taaksepäin säähistoria ulottuu?", a: "Tämä näkymä keskittyy paikkasi viime viikkojen päivittäiseen säähän ja nostaa esiin kyseisen jakson lämpimimmät, kylmimmät ja märimmät päivät, jotta näet, miten viimeaikainen vaihe eteni." },
+      { q: "Ovatko nämä mitattua vai mallinnettua dataa?", a: "Arvot tulevat uusinta-analyysistä: havaintojen ja säämallin yhdistelmästä, joka tuottaa yhtenäisen sarjan mille tahansa koordinaatille, myös siellä, missä asemaa ei ollut. Se on paras saatavilla oleva arvio siitä, mitä todella tapahtui." },
+      { q: "Mistä tiedot ovat peräisin?", a: "Historialliset arvot toimitetaan Open-Meteon uusinta-analyysiarkiston kautta tarkalle sijainnillesi." },
+    ],
+    hourly: [
+      { q: "Kuinka monta tuntia tuntiennuste kattaa?", a: "Se kattaa seuraavat 48 tuntia tunnin askelin, sisältäen lämpötilan, tuntuvan lämpötilan, sateen todennäköisyyden ja määrän, tuulen, puuskat ja suunnan kullekin tunnille." },
+      { q: "Voinko viedä tuntidatan?", a: "Kyllä. Täydellinen tuntitaulukko sisältää CSV-viennin, jotta voit avata arvot taulukkolaskennassa tai syöttää ne omiin analyyseihisi." },
+      { q: "Kuinka usein se päivittyy?", a: "Se päivittyy automaattisesti uusimmasta numeerisesta säämalliajosta Open-Meteon kautta tarkalle sijainnillesi." },
+    ],
+    longrange: [
+      { q: "Kuinka luotettava 35 päivän ennuste on?", a: "Ensimmäiset päivät ovat luotettavimpia; tarkkuus heikkenee horisontin myötä. Siksi näkymä esittää ensemblen luottamuskartiolla, joka levenee kohti päivää 35 — käsittele kaukaista horisonttia trendinä, ei tarkkana ennusteena." },
+      { q: "Mitä luottamuskartio tarkoittaa?", a: "Se visualisoi ennusteen epävarmuuden: kapea vyö tarkoittaa, että ensemblen jäsenet ovat suurelta osin samaa mieltä, leveä että ne hajautuvat. Vyö levenee luonnostaan, mitä kauemmas horisontti yltää." },
+      { q: "Mistä tiedot ovat peräisin?", a: "Ensemblen trendi lasketaan numeeristen säämallien datasta Open-Meteon kautta ja päivittyy automaattisesti tarkalle sijainnillesi." },
+    ],
+    map: [
+      { q: "Mitä tasoja sääkartta voi näyttää?", a: "Se asettaa animoidun sadetutkan sekä tuuli-, lämpötila- ja pilvitasot vuorovaikutteiselle maailmanlaajuiselle peruskartalle, kaupunkimerkinnöin reaaliaikaisia oloja varten. Peruskartan tyyli ja säätaso ovat riippumattomia akseleita, jotka voit yhdistää vapaasti." },
+      { q: "Voinko jakaa tietyn karttanäkymän?", a: "Kyllä. Tyyli, taso ja korostetut kaupungit tallennetaan URL-osoitteeseen, joten voit tallentaa tai lähettää linkin, joka avaa täsmälleen saman kartan uudelleen." },
+      { q: "Mistä kartan tiedot ovat peräisin?", a: "Säätasot ja kaupunkien olot lasketaan numeeristen säämallien datasta Open-Meteon kautta; peruskartta on tavallinen vektorikartta." },
+    ],
+    outlook: [
+      { q: "Mitä 16 päivän katsaus näyttää?", a: "Se näyttää maanlaajuisen lämpökartan seuraavista 16 päivästä — päivittäiset ylä-, ala-arvot, olot ja sateen mahdollisuuden — jotta voit vertailla päiviä ja alueita yhdellä silmäyksellä yhden paikan sijaan kerrallaan." },
+      { q: "Voinko linkittää tiettyyn maahan ja päivään?", a: "Kyllä. Katsaus käyttää jaettavia URL-osoitteita, kuten /outlook/<maa> ja /outlook/<maa>/tomorrow, joten mikä tahansa maa-ja-päivä-näkymä voidaan tallentaa tai jakaa." },
+      { q: "Kuinka luotettava katsauksen kaukainen pää on?", a: "Kuten missä tahansa pidennetyssä ennusteessa, ensimmäiset päivät ovat luotettavimpia ja luottamus heikkenee kohti päivää 16. Käsittele kaukaisempia päiviä suunnittelun trendinä, ei tarkkana ennusteena." },
+    ],
+    severe: [
+      { q: "Mistä viralliset säävaroitukset ovat peräisin?", a: "Varoitukset tulevat kansallisilta palveluilta — DWD (Saksa), NWS (USA), JMA (Japani) ja MeteoAlarm eri puolilla Eurooppaa — johdetuin signaalein muualla. Kukin varoitus näyttää vakavuutensa ja aikaikkunan, jonka se kattaa." },
+      { q: "Onko tämä virallinen varoituspalvelu?", a: "Se kokoaa ja näyttää viralliset varoitukset malliperustaisen riskilukeman rinnalla mukavuuden vuoksi, mutta hengenvaarallisissa päätöksissä noudata aina kansallisen sääpalvelusi ja paikallisten viranomaisten ohjeita." },
+      { q: "Kuinka usein se päivittyy?", a: "Se päivittyy automaattisesti paikallesi, hakee uusimmat varoitukset ja laskee malliperustaisen riskin uudelleen uusimmasta malliajosta." },
+    ],
+    travel: [
+      { q: "Miten matkanäkymä päättää, missä sää on paras?", a: "Se järjestää kaupungit, rannat ja hiihtokeskukset reaaliaikaisten olojen mukaan — lämpö, aurinko, sade ja tuuli — käyttäen samoja numeerisia säämalleja kuin ennuste, joten järjestys heijastaa nykytilannetta eikä keskiarvoja." },
+      { q: "Voinko vertailla kohteita?", a: "Kyllä. Voit asettaa ehdokaskohteet rinnakkain matkan kannalta tärkeiden kriteerien mukaan ja nähdä lähipaikat järjestettynä sen mukaan, kuinka miellyttäviä ne ovat juuri nyt." },
+      { q: "Mistä tiedot ovat peräisin?", a: "Kaikki olot ja järjestykset lasketaan numeeristen säämallien datasta Open-Meteon kautta ja päivittyvät automaattisesti." },
+    ],
+    copilot: [
+      { q: "Mitä voin kysyä sääkopilotilta?", a: "Kysy mitä tahansa ennusteesta tavallisella kielellä — tarvitsetko sateenvarjon, paras päivä ulkotyölle, milloin tuuli tyyntyy — ja se vastaa suoraan reaaliaikaisesta mallidatasta paikallesi." },
+      { q: "Perustuvatko vastaukset todelliseen ennustedataan?", a: "Kyllä. Kopilotti nojaa samaan numeeriseen säämallidataan (Open-Meteon kautta) kuin muu sovellus, joten vastaukset heijastavat todellista nykyistä ennustetta eivätkä yleisiä arvauksia." },
+      { q: "Antaako se myös suosituksia?", a: "Suorien vastausten ohella se tarjoaa käytännön suosituksia päivällesi — kuten parhaan ikkunan lähteä ulos — johdettuna nykyisestä ennusteesta." },
     ],
   },
 };

@@ -512,6 +512,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Komfort og atmosfære", text: "Følt temperatur, luftfuktighet, lufttrykk, sikt og en brannrisikoscore." },
     ],
   },
+  fi: {
+    lead: "Pro-säätaulu muuntaa tarkan sijaintisi numeerisen ennusteen 16 erikoistuneeksi mittariksi: signaaleiksi, joiden mukaan aurinkovoimaloiden operaattorit, lentäjät, viljelijät, purjehtijat ja kenttähuoltajat todella suunnittelevat. Jokainen arvo lasketaan reaaliaikaisesti uusimmasta malliajosta Open-Meteon kautta ja ryhmitellään viiteen teemaan:",
+    groups: [
+      { label: "Aurinko- ja tuulienergia", text: "Lyhytaaltoinen auringonsäteily ja arvio aurinkosähkön tuotosta sekä puuskat ja tuuli 80 metrissä turbiini- ja kattosuunnitteluun." },
+      { label: "Ilmailu", text: "Lentokategoriat VFR / MVFR / IFR / LIFR pilvikorkeuden ja näkyvyyden mukaan, ukkosenergia (CAPE) sateen todennäköisyydellä tasoitettuna." },
+      { label: "Maatalous ja maaperä", text: "Maaperän kosteus juuristovyöhykkeellä, maalämpötila 6 cm:ssä, referenssihaihdunta (ET₀) ja vesihöyryn kyllästysvajaus (VPD), selkein ohjein kastelusta, kylvöstä ja leikkuusta." },
+      { label: "Meri", text: "Aallon ja maininkien korkeus rannikko- ja avomeriolosuhteisiin." },
+      { label: "Mukavuus ja ilmakehä", text: "Tuntuva lämpötila, kosteus, paine, näkyvyys ja paloriskipisteet." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
