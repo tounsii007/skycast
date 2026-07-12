@@ -3,13 +3,19 @@
 // the view has a FAQ. Rendered into the page's SSR HTML regardless of the client board's
 // load state. English copy is used because the app-views are client-localized and
 // consolidated via a self-canonical to the un-prefixed /<view> URL.
-import { faqLd, softwareAppLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { faqLd, softwareAppLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { viewApp, viewFaqItems } from "@/lib/seo/view-seo";
 
 export function ViewJsonLd({ view }: { view: string }) {
   const blocks: object[] = [];
   const app = viewApp(view);
-  if (app) blocks.push(softwareAppLd(app));
+  if (app) {
+    blocks.push(softwareAppLd(app));
+    // Home > View breadcrumb (rich-result signal). English labels because the
+    // app-views are client-localized and consolidated via a self-canonical to the
+    // un-prefixed /<view> URL, so English is the indexable surface.
+    blocks.push(trailLd([{ name: "Home", url: "/" }, { name: app.name, url: app.path }]));
+  }
   const faqs = viewFaqItems(view, "en");
   if (faqs.length) blocks.push(faqLd(faqs));
   if (!blocks.length) return null;
