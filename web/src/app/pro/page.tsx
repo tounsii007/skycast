@@ -1,11 +1,44 @@
 import { ProBoard } from "@/components/pro/ProBoard";
+import { ProFaq } from "@/components/pro/ProFaq";
+import { ProIntro } from "@/components/pro/ProIntro";
 import { PageHeading } from "@/components/shell/PageHeading";
+import { proFaq } from "@/lib/pro-faq";
+import { faqLd, softwareAppLd, jsonLdScript } from "@/lib/seo/jsonld";
 
 export default function ProPage() {
+  // The ProBoard itself is client + geolocation-gated (no crawlable data in SSR),
+  // so the FAQ + its structured data are rendered HERE, server-side and OUTSIDE the
+  // board's loading gate — giving crawlers real, indexable content (a FAQ rich
+  // result + a WebApplication tool node) even though the live board only hydrates
+  // client-side.
+  const faqLdScript = jsonLdScript([
+    softwareAppLd({
+      name: "Pro Weather Board",
+      description:
+        "Professional-grade weather board with live charts for 16 metrics: solar radiation, wind energy, aviation flight categories, agriculture (soil) and marine.",
+      path: "/pro",
+      features: [
+        "Solar radiation & PV yield",
+        "Wind energy (gusts, 80 m wind)",
+        "Aviation flight categories (VFR/MVFR/IFR)",
+        "Agriculture: soil moisture & temperature",
+        "Marine: waves & swell",
+        "Comfort, pressure & visibility",
+      ],
+    }),
+    faqLd(proFaq("en")),
+  ]);
   return (
     <div className="pb-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLdScript }} />
       <PageHeading titleKey="page.proTitle" descKey="page.proDesc" />
+      {/* Crawlable lead + metric-group cards (SSR): real content above the
+          client/geolocation-gated board, which only renders skeletons server-side. */}
+      <ProIntro />
       <ProBoard />
+      {/* Crawlable FAQ (SSR EN for indexing; re-localizes to the app language on the
+          client). Moved out of ProBoard so it is never hidden behind the load gate. */}
+      <ProFaq />
     </div>
   );
 }

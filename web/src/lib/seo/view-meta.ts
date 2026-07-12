@@ -6,13 +6,33 @@
 import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
-export function viewMetadata(opts: { title: string; description: string; path: string }): Metadata {
+export function viewMetadata(opts: {
+  title: string;
+  description: string;
+  path: string;
+  // Optional branded social card. When given, a 1200×630 /og/view image is attached to
+  // both the OpenGraph and Twitter cards so shares/crawls preview a real image instead of
+  // a bare text card. eyebrow = small kicker, subtitle = feature line under the headline.
+  og?: { eyebrow: string; title: string; subtitle: string };
+}): Metadata {
   const url = `${SITE_URL}${opts.path}`;
+  const images = opts.og
+    ? [
+        {
+          url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(opts.og.eyebrow)}&title=${encodeURIComponent(
+            opts.og.title,
+          )}&subtitle=${encodeURIComponent(opts.og.subtitle)}`,
+          width: 1200,
+          height: 630,
+          alt: opts.title,
+        },
+      ]
+    : undefined;
   return {
     title: opts.title,
     description: opts.description,
     alternates: { canonical: url },
-    openGraph: { title: opts.title, description: opts.description, url, siteName: SITE_NAME, type: "website" },
-    twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
+    openGraph: { title: opts.title, description: opts.description, url, siteName: SITE_NAME, type: "website", images },
+    twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images },
   };
 }

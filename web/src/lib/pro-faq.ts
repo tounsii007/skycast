@@ -325,3 +325,46 @@ export const PRO_FAQ: Record<string, ProFaqItem[]> = {
 export function proFaq(lang: string): ProFaqItem[] {
   return PRO_FAQ[lang] ?? PRO_FAQ[lang.split("-")[0]] ?? PRO_FAQ.en;
 }
+
+// ── Intro copy ──────────────────────────────────────────────────────────────
+// A short crawlable lead + the board's five metric groups, rendered ABOVE the
+// (client, geolocation-gated) board so the page ships real, keyword-rich content
+// in its SSR HTML instead of only skeletons. Same editorial-prose / EN-fallback
+// contract as the FAQ above (kept out of the i18n-coverage gate on purpose).
+
+export interface ProIntroGroup {
+  label: string;
+  text: string;
+}
+export interface ProIntroContent {
+  lead: string;
+  groups: ProIntroGroup[];
+}
+
+export const PRO_INTRO: Record<string, ProIntroContent> = {
+  en: {
+    lead: "The Pro Weather Board turns the raw numerical forecast for your exact location into 16 specialist metrics — the signals that solar operators, pilots, farmers, sailors and grounds crews actually plan around. Every value is computed live from the latest model run via Open-Meteo and grouped into five themes:",
+    groups: [
+      { label: "Solar & wind energy", text: "Shortwave solar radiation and a photovoltaic-yield estimate, plus gusts and 80 m wind for turbine and rooftop planning." },
+      { label: "Aviation", text: "VFR / MVFR / IFR / LIFR flight categories from cloud ceiling and visibility, alongside storm energy (CAPE) tempered by rain probability." },
+      { label: "Agriculture & soil", text: "Root-zone soil moisture, 6 cm soil temperature, reference evapotranspiration (ET₀) and vapour-pressure deficit (VPD), with plain-language watering, sowing and mowing verdicts." },
+      { label: "Marine", text: "Wave and swell height for coastal and open-water conditions." },
+      { label: "Comfort & atmosphere", text: "Apparent temperature, humidity, surface pressure, visibility and a fire-weather risk score." },
+    ],
+  },
+  de: {
+    lead: "Das Pro-Wetterboard verwandelt die numerische Vorhersage für Ihren genauen Ort in 16 Fachwerte — die Signale, mit denen Solarbetreiber, Piloten, Landwirte, Segler und Platzwarte tatsächlich planen. Jeder Wert wird live aus dem neuesten Modelllauf über Open-Meteo berechnet und in fünf Themen gruppiert:",
+    groups: [
+      { label: "Solar- & Windenergie", text: "Kurzwellige Solarstrahlung und eine PV-Ertragsschätzung, dazu Böen und 80-m-Wind für Turbinen- und Dachplanung." },
+      { label: "Luftfahrt", text: "Flugkategorien VFR / MVFR / IFR / LIFR aus Wolkenuntergrenze und Sicht, dazu Gewitterenergie (CAPE), gedämpft durch die Regenwahrscheinlichkeit." },
+      { label: "Landwirtschaft & Boden", text: "Bodenfeuchte im Wurzelraum, Bodentemperatur in 6 cm, Referenz-Verdunstung (ET₀) und Dampfdruckdefizit (VPD) — mit klaren Hinweisen zu Gießen, Aussaat und Mähen." },
+      { label: "Marine", text: "Wellen- und Dünungshöhe für Küsten- und Offenwasser-Bedingungen." },
+      { label: "Komfort & Atmosphäre", text: "Gefühlte Temperatur, Luftfeuchte, Luftdruck, Sichtweite und ein Waldbrand-Risikowert." },
+    ],
+  },
+};
+
+/** Intro copy for a locale, falling back to the base language then English. */
+export function proIntro(lang: string): ProIntroContent {
+  return PRO_INTRO[lang] ?? PRO_INTRO[lang.split("-")[0]] ?? PRO_INTRO.en;
+}
