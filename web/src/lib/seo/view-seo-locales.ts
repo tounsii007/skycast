@@ -1811,6 +1811,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  lt: {
+    aviation: {
+      lead: "Aviacijos oro vaizdas sutraukia prognozę oro uostui ar bet kurioms koordinatėms į signalus, kuriuos pilotas peržiūri prieš skrydį: skrydžio kategoriją, kas ją lemia, ir vėją, kuriame iš tikrųjų nusileisite. Kiekviena vertė apskaičiuojama tikruoju laiku iš naujausio modelio paleidimo per Open-Meteo ir sugrupuota į tris temas:",
+      groups: [
+        { label: "Skrydžio kategorija", text: "VFR, MVFR, IFR arba LIFR pagal įvertintą debesų apatinę ribą ir matomumą; lenta visada rodo labiau ribojančią iš dviejų." },
+        { label: "Debesų apatinė riba ir matomumas", text: "Debesų apatinės ribos aukštis ir horizontalus matomumas — du dydžiai, lemiantys, ar skrydis lieka vizualus, ar pereina prie prietaisų." },
+        { label: "Vėjas ir slėgis", text: "Pažemio vėjas ir gūsiai su šoninio vėjo kontekstu takui bei QNH slėgis aukščiamačiui nustatyti." },
+      ],
+    },
+    climate: {
+      lead: "Klimato vaizdas rodo vietos ilgalaikius vidurkius: kaip atrodo tipiškas mėnuo, o ne tik artimiausios dienos. Tai fonas, kuris pasako, ar šiandien neįprastai šilta, drėgna ar ramu, ir remiasi dešimtmečių pakartotinės analizės duomenimis. Trys temos:",
+      groups: [
+        { label: "Temperatūros normos", text: "Vidutinės aukščiausios ir žemiausios temperatūros mėnuo po mėnesio per metus, kad vienu žvilgsniu suvoktumėte vietos sezoninę formą." },
+        { label: "Lietus ir drėgni mėnesiai", text: "Tipiški krituliai pagal mėnesius ir kurie mėnesiai sausiausi bei drėgniausi — svarbu planuojant keliones ir darbus lauke." },
+        { label: "Geriausi mėnesiai", text: "Šilčiausi, šalčiausi ir lietingiausi mėnesiai išskirti tiesiogiai, kad metų kraštutinumai kristų į akis be grafiko skaitymo." },
+      ],
+    },
+    history: {
+      lead: "Istorijos vaizdas žvelgia atgal į vietos pastarųjų savaičių orus: į dienos maksimumus, minimumus ir kritulius, kurie iš tikrųjų įvyko, su išskirtomis šilčiausiomis, šalčiausiomis ir lietingiausiomis dienomis. Tai kontekstas, kuris pasako, ar praėjęs laikotarpis buvo neįprastas ir kuo remiasi prognozė. Trys temos:",
+      groups: [
+        { label: "Maksimumai ir minimumai", text: "Neseni dienos aukščiausių ir žemiausių temperatūrų eilė jūsų tiksliai vietai — pastarosios savaitės vienu žvilgsniu." },
+        { label: "Krituliai", text: "Kiek lietaus per laikotarpį iš tikrųjų iškrito, kad įvertintumėte, ar tai buvo drėgna, ar sausa fazė." },
+        { label: "Išskirtinės dienos", text: "Laikotarpio šilčiausios, šalčiausios ir lietingiausios dienos išskirtos tiesiogiai, be knaisiojimosi grafike." },
+      ],
+    },
+    hourly: {
+      lead: "Valandinis vaizdas išskaido artimiausias 48 valandas valanda po valandos: skiriamąją gebą, kurios reikia, kad įterptumėte kelionę, bėgimą ar darbą lauke tarp lietaus ir vėjo. Kompaktiška juosta atveria greitą apžvalgą; toliau pateikiama pilna, eksportuojama lentelė su visais laukais. Trys temos:",
+      groups: [
+        { label: "Temperatūra pagal valandas", text: "Tikroji ir juntamoji temperatūra kiekvienai iš artimiausių 48 valandų, kad tiksliai matytumėte, kada šyla ar vėsta." },
+        { label: "Lietaus laikas", text: "Lietaus tikimybė ir kiekis valanda po valandos — skirtumas tarp to, kad jus užklups, ir dešimties minučių laukimo." },
+        { label: "Vėjas ir eksportas", text: "Vėjo greitis, gūsiai ir kryptis pagal valandas bei visos lentelės CSV eksportas jūsų pačių analizėms." },
+      ],
+    },
+    longrange: {
+      lead: "Ilgalaikis vaizdas pratęsia perspektyvą iki 35 dienų jūsų vietai naudodamas ansamblį — daug modelio paleidimų vienu metu — ir, svarbiausia, parodo, koks jis patikimas. Platėjantis pasitikėjimo kūgis aiškiai parodo, kad tolimas horizontas yra signalas, o ne pažadas, kad galėtumėte planuoti pernelyg nepasikliaudami paskutinėmis savaitėmis. Trys temos:",
+      groups: [
+        { label: "35 dienų tendencija", text: "Ansamblio temperatūros tendencija iki 35 dienų, kad suvoktumėte artėjančių savaičių formą, o ne vieną deterministinę kreivę." },
+        { label: "Kritulių perspektyva", text: "Drėgna/sausa tendencija per visą laikotarpį, kad anksti pastebėtumėte užsitęsusias lietingas ar stabilias fazes." },
+        { label: "Pasitikėjimas", text: "Kūgis, kuris platėja su horizontu ir sąžiningai parodo, kur perspektyva tvirta, o kur tik tendencija." },
+      ],
+    },
+    map: {
+      lead: "Orų žemėlapis uždeda animuotą kritulių radarą bei vėjo, temperatūros ir debesuotumo sluoksnius ant interaktyvaus pasaulinio pagrindinio žemėlapio, kurį galite slinkti ir priartinti. Pagrindinio žemėlapio stilius ir orų sluoksnis yra nepriklausomi, o kiekvienas vaizdas yra bendrinama nuoroda — nusiųskite kam nors būtent tą žemėlapį, kurį žiūrite. Trys temos:",
+      groups: [
+        { label: "Sluoksniai", text: "Animuotas kritulių radaras bei vėjo, temperatūros ir debesuotumo sluoksniai, kuriuos galite įjungti virš bet kurio regiono, kad matytumėte modelį, o ne tik vieną tašką." },
+        { label: "Miestai", text: "Miestų žymekliai su sąlygomis tikruoju laiku, tad žemėlapis tarnauja ir kaip greita kelių miestų apžvalga." },
+        { label: "Bendrinami vaizdai", text: "Stilius, sluoksnis ir paryškinti miestai užkoduoti URL, tad bet kokią žemėlapio būseną galima išsaugoti ar bendrinti." },
+      ],
+    },
+    outlook: {
+      lead: "Perspektyvos vaizdas rodo visos šalies artimiausias 16 dienų vienu žvilgsniu: dienos maksimumų, minimumų, sąlygų ir lietaus tikimybės šilumos žemėlapį su bendrinama nuoroda kiekvienai šaliai ir dienai. Tai vaizdas, skirtas nuspręsti, kada ir kur kelionė tinka, o ne tik ką atneša šiandiena. Trys temos:",
+      groups: [
+        { label: "16 dienų šilumos žemėlapis", text: "Artėjančios dvi savaitės pateiktos kaip spalvotas šilumos žemėlapis, kad šiltos ir šaltos fazės visoje šalyje iškart išsiskirtų." },
+        { label: "Dienos detalės", text: "Maksimumai, minimumai, sąlygos ir lietaus tikimybė kiekvienai dienai, neprarandant bendro vaizdo." },
+        { label: "Bendrinamos nuorodos", text: "Kiekviena šalis ir diena turi savo URL (pavyzdžiui, /outlook/<šalis>/tomorrow), tad konkrečią perspektyvą galima išsaugoti ar išsiųsti." },
+      ],
+    },
+    severe: {
+      lead: "Pavojingo oro vaizdas sujungia nacionalinių meteorologijos tarnybų oficialius įspėjimus ir modeliu pagrįstą rizikos vertinimą jūsų vietai, tad vienas žvilgsnis pasako, ar artimiausios valandos reikalauja dėmesio. Jis pradeda aktyviais įspėjimais, tada pagrindine perkūnijos, vėjo ir karščio rizika. Trys temos:",
+      groups: [
+        { label: "Oficialūs įspėjimai", text: "Aktyvūs įspėjimai iš nacionalinių tarnybų (DWD, NWS, JMA ir MeteoAlarm visoje Europoje) su jų rimtumu ir laiko langu, kurį jie apima." },
+        { label: "Perkūnijos ir vėjo rizika", text: "Modeliu pagrįstas perkūnijos energijos ir žalingo vėjo galimybės vertinimas, kad matytumėte augančią riziką dar prieš išleidžiant įspėjimą." },
+        { label: "Karštis ir daugiau", text: "Karščio stresas ir kiti pavojaus signalai, papildantys oficialius įspėjimus pilnesniam vaizdui." },
+      ],
+    },
+    travel: {
+      lead: "Kelionių vaizdas atsako į kitokį klausimą nei įprasta prognozė: ne koks oras čia, o kur gera būtent dabar. Jis rikiuoja miestus, paplūdimius ir slidinėjimo kurortus pagal sąlygas tikruoju laiku ir leidžia palyginti kandidatus, tad kryptis ateina pas jus. Trys temos:",
+      groups: [
+        { label: "Dabar geriausia", text: "Greiti pasirinkimai «geriausias oras šiandien» tikruoju laiku tarp miestų, paplūdimių ir slidinėjimo kurortų, kad saulėta kryptis iškart iškiltų." },
+        { label: "Palyginti", text: "Pastatykite kandidatines kryptis greta pagal kelionei svarbius kriterijus — šiluma, saulė ir lietus." },
+        { label: "Netoliese ir tyrinėjimas", text: "Atraskite vietas netoli dominančio taško, surikiuotas pagal tai, koks malonus oras būti lauke." },
+      ],
+    },
+    copilot: {
+      lead: "Orų antrasis pilotas leidžia klausti apie prognozę įprasta kalba — «ar man šią popietę reikės skėčio?», «kuri diena šią savaitę geriausia tvorai nudažyti?» — ir atsako iš modelio duomenų tikruoju laiku, užuot vertęs skaityti grafiką. Šalia atsakymų jis siūlo praktines rekomendacijas jūsų dienai. Trys temos:",
+      groups: [
+        { label: "Klauskite bet ko", text: "Klausimai įprasta kalba apie temperatūrą, lietų, vėją ar geriausią laiką veiklai, su tiesioginiu atsakymu." },
+        { label: "Pagrįsti atsakymai", text: "Atsakymai remiasi tais pačiais orų modelių duomenimis tikruoju laiku kaip ir likusi programėlė, o ne spėjimais." },
+        { label: "Rekomendacijos", text: "Praktiniai pasiūlymai dienai — kada išeiti, ką pasiimti — išvesti iš dabartinės prognozės." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -2978,6 +3060,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Ko es varu jautāt laika kopilotam?", a: "Jautājiet jebko par prognozi ikdienas valodā — vai jums vajag lietussargu, labākā diena darbam ārā, kad vējš norimst — un tas atbild tieši no modeļa datiem reāllaikā jūsu vietai." },
       { q: "Vai atbildes balstās uz reāliem prognozes datiem?", a: "Jā. Kopilots balstās uz tiem pašiem skaitlisko laika modeļu datiem (izmantojot Open-Meteo) kā pārējā lietotne, tā ka atbildes atspoguļo reālo pašreizējo prognozi, nevis vispārīgus minējumus." },
       { q: "Vai tas sniedz arī ieteikumus?", a: "Līdzās tiešajām atbildēm tas piedāvā praktiskus ieteikumus jūsu dienai — piemēram, labāko logu, lai dotos ārā — atvasinātus no pašreizējās prognozes." },
+    ],
+  },
+  lt: {
+    aviation: [
+      { q: "Ką reiškia skrydžio kategorijos VFR, MVFR, IFR ir LIFR?", a: "Jos klasifikuoja skrydžio sąlygas pagal įvertintą debesų apatinę ribą ir matomumą: VFR yra giedra, MVFR ribinė, IFR reikalauja prietaisų, o LIFR yra labiausiai ribojanti. Lenta visada rodo labiau ribojančią iš dviejų." },
+      { q: "Kaip įvertinama debesų apatinė riba ir matomumas?", a: "Jie gaunami iš skaitinių orų modelių išvesties per Open-Meteo: debesų apatinės ribos aukštis ir horizontalus matomumas jūsų tiksliai vietai. Tai modelio įverčiai planavimui, o ne oro uoste stebimas METAR." },
+      { q: "Ar tai pakeičia oficialų aviacijos oro instruktažą?", a: "Ne. Tai planavimo pagalba, apskaičiuota iš prognozės modelių. Prieš skrydį visada gaukite oficialų METAR, TAF ir NOTAM instruktažą iš savo aviacijos institucijos." },
+      { q: "Iš kur gaunami duomenys ir kaip dažnai jie atnaujinami?", a: "Jie apskaičiuojami iš skaitinių orų modelių duomenų per Open-Meteo ir atnaujinami automatiškai, atspindėdami naujausią prieinamą modelio paleidimą pasirinktai vietai." },
+    ],
+    climate: [
+      { q: "Kas yra klimato normos?", a: "Klimato normos yra ilgalaikiai vidurkiai — paprastai maždaug 30 metų — temperatūros, kritulių ir kitų kintamųjų vietai. Jos aprašo įprastas kiekvieno mėnesio sąlygas, priešingai nei konkreti prognozė." },
+      { q: "Kuo tai skiriasi nuo prognozės?", a: "Prognozė numato tikrą artimiausių dienų orą; klimato vaizdas rodo tipiškas, suvidurkintas kiekvieno mėnesio sąlygas. Klimato vaizdą naudokite planuoti mėnesiais į priekį, o prognozę — artimiausioms dienoms." },
+      { q: "Iš kur gaunami klimato duomenys?", a: "Jie išvedami iš pakartotinės analizės duomenų (ERA5) per Open-Meteo, kurie sujungia dešimtmečių stebėjimus ir modelių išvestį į nuoseklų ilgalaikį įrašą bet kurioms koordinatėms." },
+    ],
+    history: [
+      { q: "Kaip toli atgal siekia orų istorija?", a: "Šis vaizdas sutelkia dėmesį į jūsų vietos pastarųjų savaičių kasdienį orą, išskirdamas to laikotarpio šilčiausias, šalčiausias ir lietingiausias dienas, kad matytumėte, kaip klostėsi neseni etapai." },
+      { q: "Ar tai išmatuoti, ar modeliuoti duomenys?", a: "Vertės gaunamos iš pakartotinės analizės: stebėjimų ir orų modelio derinio, kuris duoda nuoseklų įrašą bet kurioms koordinatėms, net ten, kur stoties nebuvo. Tai geriausias prieinamas įvertis to, kas iš tikrųjų vyko." },
+      { q: "Iš kur gaunami duomenys?", a: "Istorinės vertės teikiamos per Open-Meteo pakartotinės analizės archyvą jūsų tiksliai vietai." },
+    ],
+    hourly: [
+      { q: "Kiek valandų apima valandinė prognozė?", a: "Ji apima artimiausias 48 valandas vienos valandos žingsniais, su temperatūra, juntamąja temperatūra, lietaus tikimybe ir kiekiu, vėju, gūsiais ir kryptimi kiekvienai valandai." },
+      { q: "Ar galiu eksportuoti valandinius duomenis?", a: "Taip. Pilna valandinė lentelė apima CSV eksportą, kad atvertumėte vertes skaičiuoklėje ar įtrauktumėte jas į savo analizes." },
+      { q: "Kaip dažnai ji atnaujinama?", a: "Ji atnaujinama automatiškai iš naujausio skaitinio orų modelio paleidimo per Open-Meteo jūsų tiksliai vietai." },
+    ],
+    longrange: [
+      { q: "Kiek patikima 35 dienų prognozė?", a: "Pirmosios dienos patikimiausios; tikslumas mažėja su horizontu. Todėl vaizdas rodo ansamblį su pasitikėjimo kūgiu, kuris platėja link 35 dienos — tolimą horizontą laikykite tendencija, o ne tikslia prognoze." },
+      { q: "Ką reiškia pasitikėjimo kūgis?", a: "Jis vizualizuoja prognozės neapibrėžtumą: siaura juosta reiškia, kad ansamblio nariai iš esmės sutaria, plati — kad jie išsiskiria. Juosta natūraliai platėja, kuo toliau siekia horizontas." },
+      { q: "Iš kur gaunami duomenys?", a: "Ansamblio tendencija apskaičiuojama iš skaitinių orų modelių duomenų per Open-Meteo ir atnaujinama automatiškai jūsų tiksliai vietai." },
+    ],
+    map: [
+      { q: "Kokius sluoksnius gali rodyti orų žemėlapis?", a: "Jis uždengia animuotą kritulių radarą bei vėjo, temperatūros ir debesuotumo sluoksnius ant interaktyvaus pasaulinio pagrindinio žemėlapio, su miestų žymekliais sąlygoms tikruoju laiku. Pagrindinio žemėlapio stilius ir orų sluoksnis yra nepriklausomos ašys, kurias galite laisvai derinti." },
+      { q: "Ar galiu bendrinti konkretų žemėlapio vaizdą?", a: "Taip. Stilius, sluoksnis ir paryškinti miestai išsaugomi URL, tad galite išsaugoti ar išsiųsti nuorodą, kuri vėl atveria būtent tą patį žemėlapį." },
+      { q: "Iš kur gaunami žemėlapio duomenys?", a: "Orų sluoksniai ir miestų sąlygos apskaičiuojami iš skaitinių orų modelių duomenų per Open-Meteo; pagrindinis žemėlapis yra standartinis vektorinis žemėlapis." },
+    ],
+    outlook: [
+      { q: "Ką rodo 16 dienų perspektyva?", a: "Ji rodo šalies masto šilumos žemėlapį artimiausioms 16 dienų — dienos maksimumus, minimumus, sąlygas ir lietaus tikimybę — kad palygintumėte dienas ir regionus vienu žvilgsniu, o ne po vieną vietą." },
+      { q: "Ar galiu susieti su konkrečia šalimi ir diena?", a: "Taip. Perspektyva naudoja bendrinamas nuorodas, tokias kaip /outlook/<šalis> ir /outlook/<šalis>/tomorrow, tad bet kokį šalies ir dienos vaizdą galima išsaugoti ar bendrinti." },
+      { q: "Kiek patikimas tolimas perspektyvos galas?", a: "Kaip ir bet kurioje pratęstoje prognozėje, pirmosios dienos patikimiausios, o pasitikėjimas mažėja link 16 dienos. Tolimesnes dienas laikykite planavimo tendencija, o ne tikslia prognoze." },
+    ],
+    severe: [
+      { q: "Iš kur gaunami oficialūs orų įspėjimai?", a: "Įspėjimai gaunami iš nacionalinių tarnybų — DWD (Vokietija), NWS (JAV), JMA (Japonija) ir MeteoAlarm visoje Europoje — su išvestais signalais kitur. Kiekvienas įspėjimas rodo savo rimtumą ir laiko langą, kurį apima." },
+      { q: "Ar tai oficiali įspėjimų tarnyba?", a: "Patogumui ji apibendrina ir rodo oficialius įspėjimus šalia modeliu pagrįsto rizikos vertinimo, tačiau gyvybei svarbiuose sprendimuose visada vadovaukitės savo nacionalinės meteorologijos tarnybos ir vietos institucijų nurodymais." },
+      { q: "Kaip dažnai tai atnaujinama?", a: "Tai atnaujinama automatiškai jūsų vietai, gauna naujausius įspėjimus ir perskaičiuoja modeliu pagrįstą riziką iš naujausio modelio paleidimo." },
+    ],
+    travel: [
+      { q: "Kaip kelionių vaizdas nusprendžia, kur oras geriausias?", a: "Jis rikiuoja miestus, paplūdimius ir slidinėjimo kurortus pagal sąlygas tikruoju laiku — šiluma, saulė, lietus ir vėjas — naudodamas tuos pačius skaitinius orų modelius kaip ir prognozė, tad reitingas atspindi dabartinę situaciją, o ne vidurkius." },
+      { q: "Ar galiu palyginti kryptis?", a: "Taip. Galite pastatyti kandidatines kryptis greta pagal kelionei svarbius kriterijus ir matyti netoliese esančias vietas, surikiuotas pagal tai, kokios malonios jos būtent dabar." },
+      { q: "Iš kur gaunami duomenys?", a: "Visos sąlygos ir reitingai apskaičiuojami iš skaitinių orų modelių duomenų per Open-Meteo ir atnaujinami automatiškai." },
+    ],
+    copilot: [
+      { q: "Ko galiu klausti orų antrojo piloto?", a: "Klauskite bet ko apie prognozę įprasta kalba — ar reikia skėčio, geriausia diena darbui lauke, kada vėjas nurims — ir jis atsako tiesiogiai iš modelio duomenų tikruoju laiku jūsų vietai." },
+      { q: "Ar atsakymai pagrįsti tikrais prognozės duomenimis?", a: "Taip. Antrasis pilotas remiasi tais pačiais skaitinių orų modelių duomenimis (per Open-Meteo) kaip ir likusi programėlė, tad atsakymai atspindi tikrą dabartinę prognozę, o ne bendrus spėjimus." },
+      { q: "Ar jis teikia ir rekomendacijas?", a: "Šalia tiesioginių atsakymų jis siūlo praktines rekomendacijas jūsų dienai — pavyzdžiui, geriausią langą išeiti — išvestas iš dabartinės prognozės." },
     ],
   },
 };

@@ -582,6 +582,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Komforts un atmosfēra", text: "Sajustā temperatūra, mitrums, spiediens, redzamība un ugunsgrēka riska rādītājs." },
     ],
   },
+  lt: {
+    lead: "Pro orų lenta paverčia jūsų tikslios vietos skaitinę prognozę 16 specializuotų rodiklių: signalais, pagal kuriuos iš tikrųjų planuoja saulės elektrinių operatoriai, pilotai, ūkininkai, jūrininkai ir aikštynų prižiūrėtojai. Kiekviena vertė apskaičiuojama tikruoju laiku iš naujausio modelio paleidimo per Open-Meteo ir sugrupuota į penkias temas:",
+    groups: [
+      { label: "Saulės ir vėjo energija", text: "Trumpabangė saulės spinduliuotė ir fotovoltinio našumo įvertis bei gūsiai ir vėjas 80 m aukštyje turbinų ir stogų planavimui." },
+      { label: "Aviacija", text: "Skrydžio kategorijos VFR / MVFR / IFR / LIFR pagal debesų apatinę ribą ir matomumą, su perkūnijos energija (CAPE), sušvelninta lietaus tikimybe." },
+      { label: "Žemės ūkis ir dirvožemis", text: "Dirvožemio drėgmė šaknų zonoje, dirvožemio temperatūra 6 cm gylyje, etaloninis garavimas (ET₀) ir garų slėgio deficitas (VPD), su aiškiais nurodymais dėl laistymo, sėjos ir pjovimo." },
+      { label: "Jūrinė", text: "Bangų ir bangavimo aukštis pakrantės ir atviros jūros sąlygoms." },
+      { label: "Komfortas ir atmosfera", text: "Juntamoji temperatūra, drėgmė, slėgis, matomumas ir gaisro rizikos rodiklis." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
