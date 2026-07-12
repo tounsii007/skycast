@@ -13,7 +13,7 @@ import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum, fmtSpeed, fmtTemp, compass } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { localizedCondition } from "@/lib/weather-codes";
+import { localizedCondition, weatherKind, kindAccent } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { icuFormat } from "@/lib/i18n-plural";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
@@ -303,8 +303,13 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
             const isWarmest = d.date === warmestDate;
             const isWettest = d.date === wettestDate;
             const ring = isWarmest ? "ring-1 ring-hot/50" : isWettest ? "ring-1 ring-brand/50" : "";
+            const accent = d.weatherCode != null ? kindAccent(weatherKind(d.weatherCode)) : "#9fb2d6";
             return (
-            <motion.article key={d.date} variants={item} className={`inset-surface rounded-2xl p-3 ${ring}`}>
+            <motion.article
+              key={d.date}
+              variants={item}
+              className={`inset-surface rounded-2xl p-3 transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-white/15 ${ring}`}
+            >
               <details className="group/day">
                 <summary className="flex cursor-pointer list-none flex-col gap-2 marker:hidden">
                   <div className="flex items-start justify-between gap-2">
@@ -324,17 +329,21 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                     </span>
                   )}
 
-                  <div className="flex items-center gap-2">
-                    {d.weatherCode != null && <WeatherIcon code={d.weatherCode} className="size-7 text-ink-soft" />}
+                  <div className="flex items-center gap-2.5">
+                    {d.weatherCode != null && (
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl" style={{ backgroundColor: `${accent}1f` }}>
+                        <WeatherIcon code={d.weatherCode} className="size-6" style={{ color: accent }} />
+                      </span>
+                    )}
                     <div className="min-w-0">
                       {d.weatherCode != null && (
                         <div className="truncate text-xs text-ink-soft">{localizedCondition(d.weatherCode, code)}</div>
                       )}
-                      <div className="tnum text-base font-semibold text-ink">
-                        <span className={hotCls("", d.tempMax ?? 0)} style={hotStyle(d.tempMax ?? 0)}>
+                      <div className="tnum -mt-0.5 flex items-baseline gap-1">
+                        <span className={hotCls("text-xl font-bold text-ink", d.tempMax ?? 0)} style={hotStyle(d.tempMax ?? 0)}>
                           {d.tempMax != null ? fmtTemp(d.tempMax, units, false, tag) : "—"}°
                         </span>
-                        <span className="ml-1 text-sm font-normal text-ink-dim">
+                        <span className="text-sm font-medium text-ink-dim">
                           {d.tempMin != null ? fmtTemp(d.tempMin, units, false, tag) : "—"}°
                         </span>
                       </div>
