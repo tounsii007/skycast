@@ -418,6 +418,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const dWet = pick((a, b) => ((b.precipSum ?? 0) > (a.precipSum ?? 0) ? b : a));
     const dWind = pick((a, b) => (b.windMax > a.windMax ? b : a));
     const dUv = pick((a, b) => (b.uvMax > a.uvMax ? b : a));
+    // 14-day trend narrative — a second unique, data-driven paragraph (range,
+    // warmest/coolest day, how many wet days) for content depth / helpful-content.
+    const d14lo = Math.min(...forecastDays.map((d) => d.tempMin));
+    const d14hi = Math.max(...forecastDays.map((d) => d.tempMax));
+    const wetDays = forecastDays.filter((d) => d.precipProb >= 40).length;
+    const lz = (n: number) => localizeDigits(String(round(n)), lang);
+    const detail14 = variantStrings(lang).detail14(lz(d14lo), lz(d14hi), dHi.dayLabel, lz(dHi.tempMax), dLo.dayLabel, lz(wetDays));
     // Minutes-of-day for sunrise/sunset (place-local) → drives the 14-day daylight
     // drift bars, so the sunrise getting earlier / sunset later reads at a glance.
     const sunMin = (iso: string) => {
@@ -556,6 +563,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         {variant === "14-days" && (
           <>
+            <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{detail14}</p>
             <section className="rounded-3xl glass p-5">
               <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
               <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">

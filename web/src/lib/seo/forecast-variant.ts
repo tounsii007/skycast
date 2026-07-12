@@ -44,6 +44,9 @@ export interface VariantStrings {
   /** Variant-specific FAQ question ("What's the weather tomorrow in {c}?" …); the
    *  answer reuses the already-localized lead, so only the question is templated. */
   faqQ: Record<ForecastVariant, (c: string) => string>;
+  /** 14-day trend narrative — a second, data-driven unique paragraph (range,
+   *  warmest/coolest day, wet-day count) beyond the lead. All values pre-formatted. */
+  detail14: (lo: string, hi: string, hiDay: string, hiTemp: string, loDay: string, wet: string) => string;
 }
 
 // Interpolate {placeholders} in a flat template. Missing keys → "".
@@ -84,6 +87,7 @@ function build(M: Record<string, string>): VariantStrings {
       "14-days": (c) => sub(M["faqQ.14-days"], { c }),
       hourly: (c) => sub(M["faqQ.hourly"], { c }),
     },
+    detail14: (lo, hi, hiDay, hiTemp, loDay, wet) => sub(M["detail.14-days"], { lo, hi, hiDay, hiTemp, loDay, wet }),
   };
 }
 
