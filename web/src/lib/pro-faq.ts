@@ -402,6 +402,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Conforto e atmosfera", text: "Temperatura aparente, humidade, pressão, visibilidade e um índice de risco de incêndio." },
     ],
   },
+  nl: {
+    lead: "Het Pro-weerboard zet de numerieke verwachting voor jouw exacte locatie om in 16 gespecialiseerde metingen: de signalen waarmee zonne-exploitanten, piloten, boeren, zeilers en terreinbeheerders daadwerkelijk plannen. Elke waarde wordt live berekend uit de nieuwste modelrun via Open-Meteo en gegroepeerd in vijf thema's:",
+    groups: [
+      { label: "Zonne- en windenergie", text: "Kortgolvige zonnestraling en een schatting van de fotovoltaïsche opbrengst, plus windstoten en wind op 80 m voor turbine- en dakplanning." },
+      { label: "Luchtvaart", text: "Vluchtcategorieën VFR / MVFR / IFR / LIFR op basis van wolkenplafond en zicht, met onweersenergie (CAPE) getemperd door de regenkans." },
+      { label: "Landbouw en bodem", text: "Bodemvochtigheid in de wortelzone, bodemtemperatuur op 6 cm, referentie-verdamping (ET₀) en dampdrukdeficit (VPD), met duidelijke aanwijzingen voor water geven, zaaien en maaien." },
+      { label: "Marien", text: "Golf- en deiningshoogte voor kust- en openwateromstandigheden." },
+      { label: "Comfort en atmosfeer", text: "Gevoelstemperatuur, luchtvochtigheid, luchtdruk, zicht en een natuurbrandrisicoscore." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */

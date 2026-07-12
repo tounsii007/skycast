@@ -335,6 +335,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  nl: {
+    aviation: {
+      lead: "De luchtvaartweer-weergave verdicht de verwachting voor een vliegveld of willekeurige coördinaat tot de signalen die een piloot vóór een vlucht doorneemt: de vluchtcategorie, wat die bepaalt en de wind waarin je daadwerkelijk landt. Elke waarde wordt live berekend uit de nieuwste modelrun via Open-Meteo en gegroepeerd in drie thema's:",
+      groups: [
+        { label: "Vluchtcategorie", text: "VFR, MVFR, IFR of LIFR op basis van het geschatte wolkenplafond en het zicht; het board toont altijd de meest beperkende van de twee." },
+        { label: "Plafond en zicht", text: "Wolkenbasishoogte en horizontaal zicht, de twee grootheden die bepalen of een vlucht op zicht blijft of op instrumenten overgaat." },
+        { label: "Wind en druk", text: "Grondwind en windstoten met een dwarswindcontext voor de baan, plus de QNH-druk voor de hoogtemeterinstelling." },
+      ],
+    },
+    climate: {
+      lead: "De klimaatweergave toont de langjarige gemiddelden van een plaats: hoe een typische maand eruitziet, niet alleen de komende dagen. Het is de achtergrond die aangeeft of vandaag ongewoon warm, nat of rustig is, opgebouwd uit decennia aan heranalysegegevens. Drie thema's:",
+      groups: [
+        { label: "Temperatuurnormalen", text: "Gemiddelde maximum- en minimumtemperaturen maand voor maand over het jaar, om in één oogopslag de seizoensvorm van een plaats te zien." },
+        { label: "Regen en natte maanden", text: "Typische neerslag per maand en welke maanden het droogst en natst zijn — essentieel voor het plannen van reizen en werk buiten." },
+        { label: "Beste maanden", text: "De warmste, koudste en natste maanden rechtstreeks uitgelicht, zodat de uitersten van het jaar opvallen zonder een grafiek te lezen." },
+      ],
+    },
+    history: {
+      lead: "De historieweergave blikt terug op de afgelopen weken weer van een plaats: de dagelijkse maxima, minima en neerslag die echt optraden, met de warmste, koudste en natste dagen uitgelicht. Het is de context die aangeeft of de afgelopen periode ongewoon was en waarop de verwachting voortbouwt. Drie thema's:",
+      groups: [
+        { label: "Maxima en minima", text: "De recente reeks dagelijkse maximum- en minimumtemperaturen voor jouw exacte locatie: de afgelopen weken in één oogopslag." },
+        { label: "Neerslag", text: "Hoeveel regen er werkelijk viel in de periode, om te beoordelen of het een natte of droge fase was." },
+        { label: "Opvallende dagen", text: "De warmste, koudste en natste dagen van de periode rechtstreeks uitgelicht, zonder in een grafiek te zoeken." },
+      ],
+    },
+    hourly: {
+      lead: "De uurweergave ontleedt de komende 48 uur, uur voor uur: de resolutie die je nodig hebt om een rit, een hardlooprondje of werk buiten rond regen en wind te plannen. Een compacte strook opent voor een snelle blik; daarna volgt een volledige, exporteerbare tabel met alle velden. Drie thema's:",
+      groups: [
+        { label: "Temperatuur per uur", text: "Werkelijke en gevoelstemperatuur voor elk van de komende 48 uur, om precies te zien wanneer het warmer of kouder wordt." },
+        { label: "Timing van de regen", text: "Regenkans en -hoeveelheid uur voor uur — het verschil tussen verrast worden en tien minuten wachten." },
+        { label: "Wind en export", text: "Windsnelheid, windstoten en richting per uur, plus een CSV-export van de volledige tabel voor je eigen analyses." },
+      ],
+    },
+    longrange: {
+      lead: "De langetermijnweergave rekt de verwachting op tot 35 dagen voor jouw plaats met een ensemble — vele modelruns tegelijk — en toont vooral hoe betrouwbaar die is. Een breder wordende betrouwbaarheidskegel maakt duidelijk dat het verre einde een signaal is, geen belofte, zodat je kunt plannen zonder te veel op de laatste weken te vertrouwen. Drie thema's:",
+      groups: [
+        { label: "Trend tot 35 dagen", text: "Ensemble-temperatuurtrend tot 35 dagen, om de vorm van de komende weken te zien in plaats van één deterministische lijn." },
+        { label: "Neerslagvooruitzicht", text: "De natte/droge tendens over de periode, om langdurige regenachtige of stabiele fasen vroeg te herkennen." },
+        { label: "Betrouwbaarheid", text: "Een kegel die met de vooruitzichttermijn breder wordt en eerlijk toont waar de verwachting stevig is en waar het slechts een trend is." },
+      ],
+    },
+    map: {
+      lead: "De weerkaart legt het geanimeerde neerslagradar plus lagen voor wind, temperatuur en bewolking over een interactieve wereldwijde basiskaart die je kunt verschuiven en zoomen. Basiskaartstijl en weerlaag staan los van elkaar, en elke weergave is een deelbare link — stuur iemand precies de kaart die je bekijkt. Drie thema's:",
+      groups: [
+        { label: "Lagen", text: "Geanimeerd neerslagradar plus lagen voor wind, temperatuur en bewolking die je over elke regio kunt inschakelen om het patroon te zien, niet slechts één punt." },
+        { label: "Steden", text: "Stadsmarkeringen met live-omstandigheden, zodat de kaart tegelijk als een snelle blik op meerdere steden dient." },
+        { label: "Deelbare weergaven", text: "Stijl, laag en gemarkeerde steden zijn in de URL gecodeerd, zodat elke kaartstatus kan worden opgeslagen of gedeeld." },
+      ],
+    },
+    outlook: {
+      lead: "De vooruitzichtweergave toont de komende 16 dagen van een heel land in één oogopslag: een warmtekaart van dagelijkse maxima, minima, omstandigheden en regenkans, met een deelbare URL voor elk land en elke dag. Het is de weergave om te beslissen wanneer en waar een reis werkt, en niet alleen wat vandaag brengt. Drie thema's:",
+      groups: [
+        { label: "Warmtekaart tot 16 dagen", text: "De komende twee weken weergegeven als een gekleurde warmtekaart, zodat warme en koude fasen door het hele land meteen opvallen." },
+        { label: "Dagelijks detail", text: "Maxima, minima, omstandigheden en regenkans voor elke dag, zonder het totaalbeeld te verliezen." },
+        { label: "Deelbare links", text: "Elk land en elke dag heeft een eigen URL (bijvoorbeeld /outlook/<land>/tomorrow), zodat een specifiek vooruitzicht kan worden opgeslagen of verstuurd." },
+      ],
+    },
+    severe: {
+      lead: "De weergave zwaar weer brengt de officiële waarschuwingen van nationale weerdiensten samen met een modelgebaseerde risicolezing voor jouw plaats, zodat één blik aangeeft of de komende uren aandacht vragen. Ze opent met de actieve waarschuwingen, daarna het onderliggende risico op onweer, wind en hitte. Drie thema's:",
+      groups: [
+        { label: "Officiële waarschuwingen", text: "Actieve waarschuwingen afkomstig van nationale diensten (DWD, NWS, JMA en MeteoAlarm in heel Europa), met hun ernst en het tijdvenster dat ze bestrijken." },
+        { label: "Onweers- en windrisico", text: "Een modelgebaseerde lezing van onweersenergie en het potentieel voor schadelijke wind, om het risico te zien groeien voordat een waarschuwing wordt uitgegeven." },
+        { label: "Hitte en meer", text: "Hittestress en andere gevaarsignalen die de officiële waarschuwingen aanvullen voor een completer beeld." },
+      ],
+    },
+    travel: {
+      lead: "De reisweergave beantwoordt een andere vraag dan een gewone verwachting: niet hoe het weer hier is, maar waar het nu goed is. Ze rangschikt steden, stranden en skigebieden op basis van live-omstandigheden en laat je kandidaten vergelijken, zodat de bestemming naar jou toe komt. Drie thema's:",
+      groups: [
+        { label: "Nu het beste", text: "Live snelkeuzes voor «beste weer vandaag» onder steden, stranden en skigebieden, zodat een zonnige bestemming meteen naar boven komt." },
+        { label: "Vergelijken", text: "Zet kandidaat-bestemmingen naast elkaar op de criteria die voor een reis tellen — warmte, zon en regen." },
+        { label: "In de buurt en ontdekken", text: "Ontdek plaatsen dicht bij een interessepunt, gerangschikt naar hoe aangenaam het weer is om buiten te zijn." },
+      ],
+    },
+    copilot: {
+      lead: "De weer-copiloot laat je in gewone taal naar de verwachting vragen — «heb ik vanmiddag een paraplu nodig?», «wat is deze week de beste dag om de schutting te schilderen?» — en antwoordt op basis van live-modelgegevens in plaats van je een grafiek te laten lezen. Naast antwoorden reikt hij praktische aanbevelingen voor je dag aan. Drie thema's:",
+      groups: [
+        { label: "Vraag van alles", text: "Vragen in gewone taal over temperatuur, regen, wind of het beste moment voor een activiteit, direct beantwoord." },
+        { label: "Onderbouwde antwoorden", text: "De antwoorden berusten op dezelfde live-weermodelgegevens als de rest van de app, niet op gissingen." },
+        { label: "Aanbevelingen", text: "Praktische suggesties voor de dag — wanneer erop uit, wat mee te nemen — afgeleid uit de actuele verwachting." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -548,6 +630,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "O que posso perguntar ao copiloto meteorológico?", a: "Pergunte o que quiser sobre a previsão em linguagem corrente — se precisa de guarda-chuva, o melhor dia para uma tarefa ao ar livre, quando abranda o vento — e responde diretamente a partir de dados de modelo em direto para o seu local." },
       { q: "As respostas assentam em dados de previsão reais?", a: "Sim. O copiloto assenta nos mesmos dados de modelos meteorológicos numéricos (via Open-Meteo) que o resto da aplicação, pelo que as respostas refletem a previsão atual real e não suposições genéricas." },
       { q: "Também dá recomendações?", a: "A par das respostas diretas, apresenta recomendações práticas para o seu dia — como a melhor janela para sair — deduzidas da previsão atual." },
+    ],
+  },
+  nl: {
+    aviation: [
+      { q: "Wat betekenen de vluchtcategorieën VFR, MVFR, IFR en LIFR?", a: "Ze delen de vliegomstandigheden in op basis van het geschatte wolkenplafond en het zicht: VFR is helder, MVFR marginaal, IFR vereist instrumenten en LIFR is het meest beperkend. Het board toont altijd de meest beperkende van de twee." },
+      { q: "Hoe worden het plafond en het zicht geschat?", a: "Ze komen uit de uitvoer van numerieke weermodellen via Open-Meteo: wolkenbasishoogte en horizontaal zicht voor jouw exacte locatie. Het zijn modelschattingen voor planning, geen waargenomen METAR van het vliegveld." },
+      { q: "Vervangt dit een officiële luchtvaartweerbriefing?", a: "Nee. Het is een planningshulp berekend uit voorspellingsmodellen. Vraag vóór de vlucht altijd de officiële METAR-, TAF- en NOTAM-briefing op bij je luchtvaartautoriteit." },
+      { q: "Waar komen de gegevens vandaan en hoe vaak worden ze bijgewerkt?", a: "Ze worden berekend uit numerieke weermodelgegevens via Open-Meteo en werken automatisch bij, waarbij ze de nieuwste beschikbare modelrun voor de gekozen plaats weergeven." },
+    ],
+    climate: [
+      { q: "Wat zijn klimaatnormalen?", a: "Klimaatnormalen zijn langjarige gemiddelden — doorgaans over zo'n 30 jaar — van temperatuur, neerslag en andere variabelen voor een plaats. Ze beschrijven de gebruikelijke omstandigheden van elke maand, in tegenstelling tot een specifieke verwachting." },
+      { q: "Waarin verschilt dit van de verwachting?", a: "De verwachting voorspelt het werkelijke weer van de komende dagen; de klimaatweergave toont de typische, gemiddelde omstandigheden van elke maand. Gebruik de klimaatweergave om maanden vooruit te plannen en de verwachting voor de komende dagen." },
+      { q: "Waar komen de klimaatgegevens vandaan?", a: "Ze zijn afgeleid van heranalysegegevens (ERA5) via Open-Meteo, die decennia aan waarnemingen en modeluitvoer combineren tot een consistente langjarige registratie voor elke coördinaat." },
+    ],
+    history: [
+      { q: "Hoe ver gaat de weerhistorie terug?", a: "Deze weergave richt zich op de afgelopen weken dagelijks weer voor jouw plaats en licht de warmste, koudste en natste dagen van die periode uit, zodat je ziet hoe de recente fase verliep." },
+      { q: "Zijn dit gemeten of gemodelleerde gegevens?", a: "De waarden komen uit heranalyse: een combinatie van waarnemingen en een weermodel die een consistente registratie voor elke coördinaat oplevert, ook waar geen station bestond. Het is de best beschikbare schatting van wat er werkelijk gebeurde." },
+      { q: "Waar komen de gegevens vandaan?", a: "De historische waarden worden geleverd via het heranalysearchief van Open-Meteo voor jouw exacte locatie." },
+    ],
+    hourly: [
+      { q: "Hoeveel uur beslaat de uurverwachting?", a: "Ze beslaat de komende 48 uur in stappen van een uur, met temperatuur, gevoelstemperatuur, regenkans en -hoeveelheid, wind, windstoten en richting voor elk uur." },
+      { q: "Kan ik de uurgegevens exporteren?", a: "Ja. De volledige uurtabel bevat een CSV-export om de waarden in een spreadsheet te openen of in je eigen analyses te verwerken." },
+      { q: "Hoe vaak wordt ze bijgewerkt?", a: "Ze werkt automatisch bij vanuit de nieuwste numerieke weermodelrun via Open-Meteo voor jouw exacte locatie." },
+    ],
+    longrange: [
+      { q: "Hoe betrouwbaar is een verwachting voor 35 dagen?", a: "De eerste dagen zijn het betrouwbaarst; de nauwkeurigheid neemt af met de termijn. Daarom toont de weergave een ensemble met een betrouwbaarheidskegel die richting dag 35 breder wordt — behandel het verre einde als een trend, niet als een precieze voorspelling." },
+      { q: "Wat betekent de betrouwbaarheidskegel?", a: "Hij visualiseert de onzekerheid van de verwachting: een smalle band betekent dat de ensembleleden het grotendeels eens zijn, een brede band dat ze uiteenlopen. De band wordt van nature breder naarmate de termijn verder reikt." },
+      { q: "Waar komen de gegevens vandaan?", a: "De ensembletrend wordt berekend uit numerieke weermodelgegevens via Open-Meteo en werkt automatisch bij voor jouw exacte locatie." },
+    ],
+    map: [
+      { q: "Welke lagen kan de weerkaart tonen?", a: "Ze legt een geanimeerd neerslagradar plus lagen voor wind, temperatuur en bewolking over een interactieve wereldwijde basiskaart, met stadsmarkeringen voor de live-omstandigheden. Basiskaartstijl en weerlaag zijn onafhankelijke assen die je vrij kunt combineren." },
+      { q: "Kan ik een specifieke kaartweergave delen?", a: "Ja. De stijl, de laag en de gemarkeerde steden worden in de URL opgeslagen, zodat je een link kunt opslaan of versturen die precies dezelfde kaart heropent." },
+      { q: "Waar komen de kaartgegevens vandaan?", a: "De weerlagen en stadsomstandigheden worden berekend uit numerieke weermodelgegevens via Open-Meteo; de basiskaart is een standaard vectorkaart." },
+    ],
+    outlook: [
+      { q: "Wat toont het 16-daagse vooruitzicht?", a: "Het toont een landsdekkende warmtekaart van de komende 16 dagen — dagelijkse maxima, minima, omstandigheden en regenkans — om dagen en regio's in één oogopslag te vergelijken in plaats van één plaats tegelijk." },
+      { q: "Kan ik naar een specifiek land en een specifieke dag linken?", a: "Ja. Het vooruitzicht gebruikt deelbare URL's zoals /outlook/<land> en /outlook/<land>/tomorrow, zodat elke land-en-dagweergave kan worden opgeslagen of gedeeld." },
+      { q: "Hoe betrouwbaar is het verre einde van het vooruitzicht?", a: "Zoals bij elke verlengde verwachting zijn de eerste dagen het betrouwbaarst en neemt de betrouwbaarheid af richting dag 16. Behandel de verdere dagen als een trend om te plannen, niet als een precieze voorspelling." },
+    ],
+    severe: [
+      { q: "Waar komen de officiële weerwaarschuwingen vandaan?", a: "De waarschuwingen komen van nationale diensten — DWD (Duitsland), NWS (VS), JMA (Japan) en MeteoAlarm in heel Europa — met afgeleide signalen elders. Elke waarschuwing toont haar ernst en het tijdvenster dat ze bestrijkt." },
+      { q: "Is dit een officiële waarschuwingsdienst?", a: "Het bundelt en toont officiële waarschuwingen naast een modelgebaseerde risicolezing voor het gemak, maar volg voor levensbeslissende situaties altijd de aanwijzingen van je nationale weerdienst en de lokale autoriteiten." },
+      { q: "Hoe vaak wordt het bijgewerkt?", a: "Het werkt automatisch bij voor jouw plaats, haalt de nieuwste waarschuwingen op en herberekent het modelgebaseerde risico uit de nieuwste modelrun." },
+    ],
+    travel: [
+      { q: "Hoe bepaalt de reisweergave waar het weer het beste is?", a: "Ze rangschikt steden, stranden en skigebieden op basis van live-omstandigheden — warmte, zon, regen en wind — met dezelfde numerieke weermodellen als de verwachting, zodat de rangschikking de actuele situatie weerspiegelt en geen gemiddelden." },
+      { q: "Kan ik bestemmingen vergelijken?", a: "Ja. Je kunt kandidaat-bestemmingen naast elkaar zetten op de criteria die voor een reis tellen en plaatsen in de buurt zien, gerangschikt naar hoe aangenaam ze nu zijn." },
+      { q: "Waar komen de gegevens vandaan?", a: "Alle omstandigheden en rangschikkingen worden berekend uit numerieke weermodelgegevens via Open-Meteo en werken automatisch bij." },
+    ],
+    copilot: [
+      { q: "Wat kan ik de weer-copiloot vragen?", a: "Vraag van alles over de verwachting in gewone taal — of je een paraplu nodig hebt, de beste dag voor een klus buiten, wanneer de wind afneemt — en hij antwoordt rechtstreeks uit live-modelgegevens voor jouw plaats." },
+      { q: "Berusten de antwoorden op echte verwachtingsgegevens?", a: "Ja. De copiloot steunt op dezelfde numerieke weermodelgegevens (via Open-Meteo) als de rest van de app, zodat de antwoorden de werkelijke actuele verwachting weerspiegelen en geen algemene gissingen." },
+      { q: "Geeft hij ook aanbevelingen?", a: "Naast directe antwoorden reikt hij praktische aanbevelingen voor je dag aan — zoals het beste moment om erop uit te gaan — afgeleid uit de actuele verwachting." },
     ],
   },
 };
