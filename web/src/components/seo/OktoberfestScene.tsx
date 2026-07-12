@@ -12,8 +12,8 @@ export function OktoberfestScene({ night = false }: { night?: boolean }) {
   const anim = reduce ? "okt-still" : "";
 
   return (
-    <div className="relative w-full overflow-hidden rounded-3xl" aria-hidden="true">
-      <svg viewBox="0 0 800 320" className="block h-auto w-full" role="presentation">
+    <div className="relative aspect-[16/7] max-h-[360px] w-full overflow-hidden rounded-3xl lg:aspect-[24/7]" aria-hidden="true">
+      <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" role="presentation">
         <defs>
           <linearGradient id="oktSky" x1="0" y1="0" x2="0" y2="1">
             {night ? (
@@ -97,10 +97,12 @@ export function OktoberfestScene({ night = false }: { night?: boolean }) {
           <rect x="100" y="78" width="40" height="52" rx="4" fill="#2f6fd6" opacity="0.85" />
           <circle cx="52" cy="70" r="9" fill="#ffd24a" />
           <circle cx="188" cy="70" r="9" fill="#ffd24a" />
-          {/* Flag */}
-          <line x1="120" y1="-16" x2="120" y2="-40" stroke="#ffffff" strokeWidth="2" />
-          <g style={{ animation: reduce ? undefined : "oktFlag 3s ease-in-out infinite", transformOrigin: "120px -38px" }}>
-            <polygon points="120,-40 150,-33 120,-26" fill="#ffd24a" />
+          {/* Flag — pole rises straight from the roof ridge; blue-white Bavarian pennant waving */}
+          <line x1="120" y1="6" x2="120" y2="-34" stroke="#8a5a2b" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="120" cy="-35" r="2.6" fill="#ffd24a" />
+          <g style={{ animation: reduce ? undefined : "oktFlag 3s ease-in-out infinite", transformOrigin: "120px -30px" }}>
+            <path d="M120 -32 L156 -27 L120 -22 Z" fill="#2f6fd6" />
+            <path d="M120 -22 L156 -27 L120 -12 Z" fill="#ffffff" stroke="#2f6fd6" strokeWidth="0.6" />
           </g>
         </g>
 
@@ -124,18 +126,21 @@ export function OktoberfestScene({ night = false }: { night?: boolean }) {
           </g>
         </g>
 
-        {/* Pretzel */}
-        <g transform="translate(388 196)" style={{ animation: reduce ? undefined : "oktBob 5s ease-in-out infinite" }}>
-          <path
-            d="M0 18 C -18 -14 34 -34 28 2 C 26 20 -4 24 6 40 C 14 52 46 44 44 24 C 42 -12 92 6 74 34 C 66 46 34 48 24 40"
-            fill="none"
-            stroke="#b5651d"
-            strokeWidth="11"
-            strokeLinecap="round"
-          />
-          <circle cx="10" cy="10" r="1.6" fill="#fff" />
-          <circle cx="60" cy="12" r="1.6" fill="#fff" />
-          <circle cx="34" cy="42" r="1.6" fill="#fff" />
+        {/* Pretzel — beside the Maß. Static transform on the OUTER g; the bob animation on
+            the INNER g, so the keyframe transform never clobbers the position. */}
+        <g transform="translate(486 214) scale(0.72)">
+          <g style={{ animation: reduce ? undefined : "oktBob 5s ease-in-out infinite" }}>
+            <path
+              d="M0 18 C -18 -14 34 -34 28 2 C 26 20 -4 24 6 40 C 14 52 46 44 44 24 C 42 -12 92 6 74 34 C 66 46 34 48 24 40"
+              fill="none"
+              stroke="#b5651d"
+              strokeWidth="11"
+              strokeLinecap="round"
+            />
+            <circle cx="10" cy="10" r="1.6" fill="#fff" />
+            <circle cx="60" cy="12" r="1.6" fill="#fff" />
+            <circle cx="34" cy="42" r="1.6" fill="#fff" />
+          </g>
         </g>
       </svg>
 
