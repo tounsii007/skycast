@@ -1893,6 +1893,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  ca: {
+    aviation: {
+      lead: "La vista de meteorologia aeronàutica condensa la previsió per a un aeròdrom o qualsevol coordenada en els senyals que un pilot revisa abans d'un vol: la categoria de vol, què la determina i el vent en què realment aterrarà. Cada valor es calcula en directe a partir de l'última execució del model mitjançant Open-Meteo i s'agrupa en tres temes:",
+      groups: [
+        { label: "Categoria de vol", text: "VFR, MVFR, IFR o LIFR segons el sostre de núvols estimat i la visibilitat; el tauler mostra sempre la més limitant de les dues." },
+        { label: "Sostre i visibilitat", text: "L'altura de la base dels núvols i la visibilitat horitzontal, els dos paràmetres que decideixen si un vol es manté visual o passa a instruments." },
+        { label: "Vent i pressió", text: "Vent en superfície i ratxes amb un context de vent creuat per a la pista, a més de la pressió QNH per a l'ajust altimètric." },
+      ],
+    },
+    climate: {
+      lead: "La vista de clima mostra les mitjanes a llarg termini d'un lloc: com és un mes típic, no només els dies vinents. És el rerefons que indica si avui fa una calor, humitat o calma inusuals, i es basa en dècades de dades de reanàlisi. Tres temes:",
+      groups: [
+        { label: "Normals de temperatura", text: "Temperatures màximes i mínimes mitjanes mes a mes al llarg de l'any, per captar d'un cop d'ull la forma estacional d'un lloc." },
+        { label: "Pluja i mesos humits", text: "Precipitació típica per mes i quins mesos són els més secs i els més humits — clau per planificar viatges i feines a l'aire lliure." },
+        { label: "Millors mesos", text: "Els mesos més càlids, més freds i més plujosos destacats directament, perquè els extrems de l'any saltin a la vista sense llegir un gràfic." },
+      ],
+    },
+    history: {
+      lead: "La vista d'historial mira enrere a les últimes setmanes de temps d'un lloc: als màxims, mínims i precipitacions diaris que realment van passar, amb els dies més càlids, més freds i més plujosos destacats. És el context que indica si el període transcorregut va ser inusual i en què es basa la previsió. Tres temes:",
+      groups: [
+        { label: "Màxims i mínims", text: "La sèrie recent de temperatures màximes i mínimes diàries per a la teva ubicació exacta — les últimes setmanes d'un cop d'ull." },
+        { label: "Precipitació", text: "Quanta pluja va caure realment en el període, per jutjar si va ser una fase humida o seca." },
+        { label: "Dies destacats", text: "Els dies més càlids, més freds i més plujosos del període destacats directament, sense burxar en un gràfic." },
+      ],
+    },
+    hourly: {
+      lead: "La vista horària desglossa les properes 48 hores, hora a hora: la resolució que necessites per encaixar un desplaçament, una cursa o una feina a l'aire lliure entre la pluja i el vent. Una franja compacta obre camí per a una ullada ràpida; segueix una taula completa i exportable amb tots els camps. Tres temes:",
+      groups: [
+        { label: "Temperatura per hora", text: "Temperatura real i de sensació per a cadascuna de les properes 48 hores, per veure exactament quan s'escalfa o es refreda." },
+        { label: "Moment de la pluja", text: "Probabilitat i quantitat de pluja hora a hora — la diferència entre quedar sorprès i esperar deu minuts." },
+        { label: "Vent i exportació", text: "Velocitat del vent, ratxes i direcció per hora, a més d'una exportació CSV de la taula completa per a les teves anàlisis." },
+      ],
+    },
+    longrange: {
+      lead: "La vista de llarg termini amplia la perspectiva a 35 dies per al teu lloc mitjançant un conjunt (ensemble) — moltes execucions del model alhora — i, sobretot, mostra com de segura és. Un con de confiança que s'eixampla deixa clar que l'horitzó llunyà és un senyal, no una promesa, perquè puguis planificar sense confiar excessivament en les últimes setmanes. Tres temes:",
+      groups: [
+        { label: "Tendència a 35 dies", text: "Tendència de temperatura del conjunt fins a 35 dies, per captar la forma de les setmanes vinents en lloc d'una única corba determinista." },
+        { label: "Perspectiva de precipitació", text: "La tendència humit/sec al llarg del període, per detectar aviat episodis plujosos o estables perllongats." },
+        { label: "Confiança", text: "Un con que s'eixampla amb l'horitzó i mostra honestament on la perspectiva és sòlida i on només és una tendència." },
+      ],
+    },
+    map: {
+      lead: "El mapa del temps col·loca el radar de precipitació animat i les capes de vent, temperatura i núvols sobre un mapa base mundial i interactiu que pots desplaçar i ampliar. L'estil del mapa base i la capa meteorològica són independents, i cada vista és un enllaç per compartir — envia a algú exactament el mapa que estàs mirant. Tres temes:",
+      groups: [
+        { label: "Capes", text: "Radar de precipitació animat i capes de vent, temperatura i núvols que pots activar sobre qualsevol regió per veure el patró, no només un punt." },
+        { label: "Ciutats", text: "Marcadors de ciutats amb condicions en directe, de manera que el mapa serveix també com una ullada ràpida a diverses ciutats." },
+        { label: "Vistes per compartir", text: "L'estil, la capa i les ciutats destacades es codifiquen a l'URL, de manera que qualsevol estat del mapa es pot desar o compartir." },
+      ],
+    },
+    outlook: {
+      lead: "La vista de perspectiva mostra els propers 16 dies d'un país sencer d'un cop d'ull: un mapa de calor de màxims, mínims, condicions i probabilitat de pluja diaris, amb un URL per compartir per a cada país i dia. És la vista per decidir quan i on funciona un viatge, no només què porta el dia d'avui. Tres temes:",
+      groups: [
+        { label: "Mapa de calor a 16 dies", text: "Les properes dues setmanes representades com un mapa de calor de colors, perquè les fases càlides i fredes de tot el país destaquin de seguida." },
+        { label: "Detall diari", text: "Màxims, mínims, condicions i probabilitat de pluja per a cada dia, sense perdre la visió de conjunt." },
+        { label: "Enllaços per compartir", text: "Cada país i dia té el seu propi URL (per exemple, /outlook/<país>/tomorrow), de manera que una perspectiva concreta es pot desar o enviar." },
+      ],
+    },
+    severe: {
+      lead: "La vista de temps sever reuneix els avisos oficials dels serveis meteorològics nacionals i una lectura del risc basada en models per al teu lloc, de manera que una sola ullada indica si les hores vinents requereixen atenció. Comença amb els avisos actius, després amb el risc subjacent de tempesta, vent i calor. Tres temes:",
+      groups: [
+        { label: "Avisos oficials", text: "Avisos actius provinents dels serveis nacionals (DWD, NWS, JMA i MeteoAlarm arreu d'Europa), amb la seva gravetat i la finestra temporal que cobreixen." },
+        { label: "Risc de tempesta i vent", text: "Una lectura, basada en models, de l'energia de les tempestes i el potencial de vent perjudicial, per veure el risc créixer abans que s'emeti un avís." },
+        { label: "Calor i més", text: "L'estrès per calor i altres senyals de perill que complementen els avisos oficials per a una imatge més completa." },
+      ],
+    },
+    travel: {
+      lead: "La vista de viatges respon a una pregunta diferent d'una previsió normal: no quin temps fa aquí, sinó on fa bo ara mateix. Classifica ciutats, platges i estacions d'esquí segons les condicions en directe i et deixa comparar candidats, de manera que la destinació ve a tu. Tres temes:",
+      groups: [
+        { label: "Ara el millor", text: "Seleccions ràpides de «millor temps avui» en directe entre ciutats, platges i estacions d'esquí, perquè una destinació assolellada aparegui a l'instant." },
+        { label: "Compara", text: "Posa destinacions candidates una al costat de l'altra segons els criteris que importen per a un viatge — calor, sol i pluja." },
+        { label: "A prop i exploració", text: "Descobreix llocs a prop d'un punt d'interès, classificats segons com d'agradable és el temps per ser a fora." },
+      ],
+    },
+    copilot: {
+      lead: "El copilot del temps et permet preguntar sobre la previsió en llenguatge natural — «necessito paraigua aquesta tarda?», «quin és el millor dia aquesta setmana per pintar la tanca?» — i respon a partir de dades de model en directe en lloc de fer-te llegir un gràfic. Al costat de les respostes ofereix recomanacions pràctiques per al teu dia. Tres temes:",
+      groups: [
+        { label: "Pregunta qualsevol cosa", text: "Preguntes en llenguatge natural sobre temperatura, pluja, vent o el millor moment per a una activitat, amb resposta directa." },
+        { label: "Respostes fonamentades", text: "Les respostes es basen en les mateixes dades de models meteorològics en directe que la resta de l'aplicació, no en conjectures." },
+        { label: "Recomanacions", text: "Suggeriments pràctics per al dia — quan sortir, què endur-se — derivats de la previsió actual." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -3113,6 +3195,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Ko galiu klausti orų antrojo piloto?", a: "Klauskite bet ko apie prognozę įprasta kalba — ar reikia skėčio, geriausia diena darbui lauke, kada vėjas nurims — ir jis atsako tiesiogiai iš modelio duomenų tikruoju laiku jūsų vietai." },
       { q: "Ar atsakymai pagrįsti tikrais prognozės duomenimis?", a: "Taip. Antrasis pilotas remiasi tais pačiais skaitinių orų modelių duomenimis (per Open-Meteo) kaip ir likusi programėlė, tad atsakymai atspindi tikrą dabartinę prognozę, o ne bendrus spėjimus." },
       { q: "Ar jis teikia ir rekomendacijas?", a: "Šalia tiesioginių atsakymų jis siūlo praktines rekomendacijas jūsų dienai — pavyzdžiui, geriausią langą išeiti — išvestas iš dabartinės prognozės." },
+    ],
+  },
+  ca: {
+    aviation: [
+      { q: "Què signifiquen les categories de vol VFR, MVFR, IFR i LIFR?", a: "Classifiquen les condicions de vol segons el sostre de núvols estimat i la visibilitat: VFR és clar, MVFR marginal, IFR requereix instruments i LIFR és el més restrictiu. El tauler mostra sempre la més limitant de les dues." },
+      { q: "Com s'estimen el sostre i la visibilitat?", a: "Provenen de les sortides de models meteorològics numèrics mitjançant Open-Meteo: l'altura de la base dels núvols i la visibilitat horitzontal per a la teva ubicació exacta. Són estimacions de model per planificar, no un METAR observat a l'aeròdrom." },
+      { q: "Això substitueix un briefing meteorològic aeronàutic oficial?", a: "No. És una ajuda a la planificació calculada a partir de models de previsió. Abans del vol, obtén sempre el briefing oficial METAR, TAF i NOTAM de la teva autoritat aeronàutica." },
+      { q: "D'on provenen les dades i amb quina freqüència s'actualitzen?", a: "Es calculen a partir de dades de models meteorològics numèrics mitjançant Open-Meteo i s'actualitzen automàticament, reflectint l'última execució de model disponible per al lloc triat." },
+    ],
+    climate: [
+      { q: "Què són les normals climàtiques?", a: "Les normals climàtiques són mitjanes a llarg termini — normalment d'uns 30 anys — de temperatura, precipitació i altres variables per a un lloc. Descriuen les condicions habituals de cada mes, a diferència d'una previsió concreta." },
+      { q: "En què es diferencia això de la previsió?", a: "La previsió prediu el temps real dels dies vinents; la vista de clima mostra les condicions típiques i mitjanes de cada mes. Fes servir la vista de clima per planificar amb mesos d'antelació i la previsió per als dies vinents." },
+      { q: "D'on provenen les dades climàtiques?", a: "Es deriven de dades de reanàlisi (ERA5) mitjançant Open-Meteo, que combinen dècades d'observacions i sortides de models en un registre a llarg termini coherent per a qualsevol coordenada." },
+    ],
+    history: [
+      { q: "Fins on es remunta l'historial del temps?", a: "Aquesta vista se centra en les últimes setmanes de temps diari del teu lloc, destacant els dies més càlids, més freds i més plujosos d'aquest període, perquè vegis com va transcórrer la fase recent." },
+      { q: "Són dades mesurades o modelades?", a: "Els valors provenen de la reanàlisi: una combinació d'observacions i un model meteorològic que produeix un registre coherent per a qualsevol coordenada, fins i tot on no hi havia estació. És la millor estimació disponible del que realment va passar." },
+      { q: "D'on provenen les dades?", a: "Els valors històrics es proporcionen mitjançant l'arxiu de reanàlisi d'Open-Meteo per a la teva ubicació exacta." },
+    ],
+    hourly: [
+      { q: "Quantes hores cobreix la previsió horària?", a: "Cobreix les properes 48 hores en passos d'una hora, amb temperatura, sensació tèrmica, probabilitat i quantitat de pluja, vent, ratxes i direcció per a cada hora." },
+      { q: "Puc exportar les dades horàries?", a: "Sí. La taula horària completa inclou una exportació CSV per obrir els valors en un full de càlcul o incorporar-los a les teves anàlisis." },
+      { q: "Amb quina freqüència s'actualitza?", a: "S'actualitza automàticament a partir de l'última execució del model meteorològic numèric mitjançant Open-Meteo per a la teva ubicació exacta." },
+    ],
+    longrange: [
+      { q: "Com de fiable és una previsió a 35 dies?", a: "Els primers dies són els més fiables; la precisió disminueix amb l'horitzó. Per això la vista mostra un conjunt amb un con de confiança que s'eixampla cap al dia 35 — tracta l'horitzó llunyà com una tendència, no com una predicció precisa." },
+      { q: "Què significa el con de confiança?", a: "Visualitza la incertesa de la previsió: una banda estreta vol dir que els membres del conjunt coincideixen en gran mesura, una d'ampla que divergeixen. La banda s'eixampla de manera natural com més lluny arriba l'horitzó." },
+      { q: "D'on provenen les dades?", a: "La tendència del conjunt es calcula a partir de dades de models meteorològics numèrics mitjançant Open-Meteo i s'actualitza automàticament per a la teva ubicació exacta." },
+    ],
+    map: [
+      { q: "Quines capes pot mostrar el mapa del temps?", a: "Superposa un radar de precipitació animat i capes de vent, temperatura i núvols sobre un mapa base mundial i interactiu, amb marcadors de ciutats per a les condicions en directe. L'estil del mapa base i la capa meteorològica són eixos independents que pots combinar lliurement." },
+      { q: "Puc compartir una vista concreta del mapa?", a: "Sí. L'estil, la capa i les ciutats destacades es desen a l'URL, de manera que pots desar o enviar un enllaç que torna a obrir exactament el mateix mapa." },
+      { q: "D'on provenen les dades del mapa?", a: "Les capes meteorològiques i les condicions de les ciutats es calculen a partir de dades de models meteorològics numèrics mitjançant Open-Meteo; el mapa base és un mapa vectorial estàndard." },
+    ],
+    outlook: [
+      { q: "Què mostra la perspectiva a 16 dies?", a: "Mostra un mapa de calor a escala de país dels propers 16 dies — màxims, mínims, condicions i probabilitat de pluja diaris — per comparar dies i regions d'un cop d'ull en lloc d'un sol lloc alhora." },
+      { q: "Puc enllaçar a un país i dia concrets?", a: "Sí. La perspectiva utilitza URL per compartir com /outlook/<país> i /outlook/<país>/tomorrow, de manera que qualsevol vista de país i dia es pot desar o compartir." },
+      { q: "Com de fiable és l'extrem llunyà de la perspectiva?", a: "Com en qualsevol previsió estesa, els primers dies són els més fiables i la confiança disminueix cap al dia 16. Tracta els dies més llunyans com una tendència per planificar, no com una predicció precisa." },
+    ],
+    severe: [
+      { q: "D'on provenen els avisos meteorològics oficials?", a: "Els avisos provenen dels serveis nacionals — DWD (Alemanya), NWS (EUA), JMA (Japó) i MeteoAlarm arreu d'Europa — amb senyals derivats en altres llocs. Cada avís mostra la seva gravetat i la finestra temporal que cobreix." },
+      { q: "Això és un servei d'avisos oficial?", a: "Per comoditat, agrega i mostra els avisos oficials al costat d'una lectura del risc basada en models, però per a decisions vitals segueix sempre les indicacions del teu servei meteorològic nacional i les autoritats locals." },
+      { q: "Amb quina freqüència s'actualitza?", a: "S'actualitza automàticament per al teu lloc, recupera els avisos més recents i recalcula el risc basat en models a partir de l'última execució de model." },
+    ],
+    travel: [
+      { q: "Com decideix la vista de viatges on fa el millor temps?", a: "Classifica ciutats, platges i estacions d'esquí segons les condicions en directe — calor, sol, pluja i vent — fent servir els mateixos models meteorològics numèrics que la previsió, de manera que la classificació reflecteix la situació actual i no mitjanes." },
+      { q: "Puc comparar destinacions?", a: "Sí. Pots posar destinacions candidates una al costat de l'altra segons els criteris que importen per a un viatge i veure llocs propers classificats segons com d'agradables són ara mateix." },
+      { q: "D'on provenen les dades?", a: "Totes les condicions i classificacions es calculen a partir de dades de models meteorològics numèrics mitjançant Open-Meteo i s'actualitzen automàticament." },
+    ],
+    copilot: [
+      { q: "Què puc preguntar al copilot del temps?", a: "Pregunta qualsevol cosa sobre la previsió en llenguatge natural — si necessites paraigua, el millor dia per a una feina a l'aire lliure, quan amaina el vent — i respon directament a partir de dades de model en directe per al teu lloc." },
+      { q: "Les respostes es basen en dades de previsió reals?", a: "Sí. El copilot es basa en les mateixes dades de models meteorològics numèrics (mitjançant Open-Meteo) que la resta de l'aplicació, de manera que les respostes reflecteixen la previsió actual real i no conjectures genèriques." },
+      { q: "També dona recomanacions?", a: "Al costat de les respostes directes, ofereix recomanacions pràctiques per al teu dia — com la millor finestra per sortir — derivades de la previsió actual." },
     ],
   },
 };

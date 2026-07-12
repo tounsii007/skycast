@@ -592,6 +592,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Komfortas ir atmosfera", text: "Juntamoji temperatūra, drėgmė, slėgis, matomumas ir gaisro rizikos rodiklis." },
     ],
   },
+  ca: {
+    lead: "El tauler meteorològic Pro converteix la previsió numèrica de la teva ubicació exacta en 16 mètriques especialitzades: els senyals amb què realment planifiquen operadors solars, pilots, agricultors, navegants i personal de manteniment de terrenys. Cada valor es calcula en directe a partir de l'última execució de model mitjançant Open-Meteo i s'agrupa en cinc temes:",
+    groups: [
+      { label: "Energia solar i eòlica", text: "Radiació solar d'ona curta i una estimació del rendiment fotovoltaic, a més de ratxes i vent a 80 m per a la planificació de turbines i cobertes." },
+      { label: "Aviació", text: "Categories de vol VFR / MVFR / IFR / LIFR segons el sostre de núvols i la visibilitat, amb l'energia de les tempestes (CAPE) moderada per la probabilitat de pluja." },
+      { label: "Agricultura i sòl", text: "Humitat del sòl a la zona radicular, temperatura del sòl a 6 cm, evapotranspiració de referència (ET₀) i dèficit de pressió de vapor (VPD), amb indicacions clares de reg, sembra i sega." },
+      { label: "Marí", text: "Alçada de les ones i de la marejada de fons per a condicions costaneres i de mar obert." },
+      { label: "Confort i atmosfera", text: "Temperatura de sensació, humitat, pressió, visibilitat i un índex de risc d'incendi." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
