@@ -552,6 +552,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Udobnost i atmosfera", text: "Osjetna temperatura, vlažnost, tlak, vidljivost i pokazatelj rizika od požara." },
     ],
   },
+  sl: {
+    lead: "Pro vremenska plošča spremeni numerično napoved za vašo natančno lokacijo v 16 specializiranih kazalnikov: signale, po katerih dejansko načrtujejo upravljavci sončnih elektrarn, piloti, kmetje, jadralci in vzdrževalci igrišč. Vsaka vrednost se izračuna v živo iz najnovejšega zagona modela prek Open-Meteo in je razvrščena v pet tem:",
+    groups: [
+      { label: "Sončna in vetrna energija", text: "Kratkovalovno sončno sevanje in ocena fotonapetostnega donosa ter sunki in veter na 80 m za načrtovanje turbin in streh." },
+      { label: "Letalstvo", text: "Letalske kategorije VFR / MVFR / IFR / LIFR glede na spodnjo mejo oblakov in vidljivost, z energijo neviht (CAPE), ublaženo z verjetnostjo dežja." },
+      { label: "Kmetijstvo in tla", text: "Vlaga tal v koreninskem območju, temperatura tal na 6 cm, referenčna evapotranspiracija (ET₀) in primanjkljaj parnega tlaka (VPD), z jasnimi napotki za zalivanje, setev in košnjo." },
+      { label: "Morsko", text: "Višina valov in mrtvega morja za obalne razmere in razmere na odprtem morju." },
+      { label: "Udobje in ozračje", text: "Občutena temperatura, vlažnost, tlak, vidljivost in kazalnik požarne ogroženosti." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
