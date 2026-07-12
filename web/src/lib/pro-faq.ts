@@ -572,6 +572,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Mugavus ja atmosfäär", text: "Tajutav temperatuur, niiskus, rõhk, nähtavus ja tuleohu näitaja." },
     ],
   },
+  lv: {
+    lead: "Pro laika panelis pārvērš jūsu precīzās atrašanās vietas skaitlisko prognozi 16 specializētos rādītājos: signālos, pēc kuriem patiešām plāno saules elektrostaciju operatori, piloti, lauksaimnieki, jūrnieki un laukumu uzturētāji. Katra vērtība tiek aprēķināta reāllaikā no jaunākā modeļa palaidiena, izmantojot Open-Meteo, un ir sagrupēta piecās tēmās:",
+    groups: [
+      { label: "Saules un vēja enerģija", text: "Īsviļņu saules starojums un fotoelektriskās ražas novērtējums, kā arī brāzmas un vējš 80 m augstumā turbīnu un jumtu plānošanai." },
+      { label: "Aviācija", text: "Lidojuma kategorijas VFR / MVFR / IFR / LIFR pēc mākoņu apakšējās robežas un redzamības, ar pērkona negaisa enerģiju (CAPE), ko mīkstina lietus varbūtība." },
+      { label: "Lauksaimniecība un augsne", text: "Augsnes mitrums sakņu zonā, augsnes temperatūra 6 cm dziļumā, atsauces evapotranspirācija (ET₀) un tvaika spiediena deficīts (VPD), ar skaidriem norādījumiem par laistīšanu, sēju un pļaušanu." },
+      { label: "Jūras", text: "Viļņu un mirušā viļņojuma augstums piekrastes un atklātas jūras apstākļiem." },
+      { label: "Komforts un atmosfēra", text: "Sajustā temperatūra, mitrums, spiediens, redzamība un ugunsgrēka riska rādītājs." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */

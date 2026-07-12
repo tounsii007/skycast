@@ -1729,6 +1729,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  lv: {
+    aviation: {
+      lead: "Aviācijas laika skats saspiež prognozi lidostai vai jebkurām koordinātām signālos, kurus pilots pārskata pirms lidojuma: lidojuma kategorijā, kas to nosaka, un vējā, kurā jūs patiešām nolaidīsieties. Katra vērtība tiek aprēķināta reāllaikā no jaunākā modeļa palaidiena, izmantojot Open-Meteo, un ir sagrupēta trīs tēmās:",
+      groups: [
+        { label: "Lidojuma kategorija", text: "VFR, MVFR, IFR vai LIFR pēc aplēstās mākoņu apakšējās robežas un redzamības; panelis vienmēr rāda ierobežojošāko no abām." },
+        { label: "Mākoņu apakšējā robeža un redzamība", text: "Mākoņu apakšējās robežas augstums un horizontālā redzamība — divi lielumi, kas izšķir, vai lidojums paliek vizuāls vai pāriet uz instrumentiem." },
+        { label: "Vējš un spiediens", text: "Piezemes vējš un brāzmas ar sānvēja kontekstu skrejceļam, kā arī QNH spiediens augstummēra iestatīšanai." },
+      ],
+    },
+    climate: {
+      lead: "Klimata skats rāda vietas ilgtermiņa vidējos rādītājus: kā izskatās tipisks mēnesis, ne tikai tuvākās dienas. Tas ir fons, kas norāda, vai šodien ir neparasti silti, mitri vai mierīgi, un balstās uz gadu desmitiem ilgiem atkārtotas analīzes datiem. Trīs tēmas:",
+      groups: [
+        { label: "Temperatūras normas", text: "Vidējās maksimālās un minimālās temperatūras mēnesi pēc mēneša cauri gadam, lai ar vienu skatienu uztvertu vietas sezonālo formu." },
+        { label: "Lietus un mitrie mēneši", text: "Tipiskais nokrišņu daudzums pa mēnešiem un kuri mēneši ir vissausākie un vismitrākie — būtiski, plānojot ceļojumus un darbus ārā." },
+        { label: "Labākie mēneši", text: "Vissiltākie, visaukstākie un vislietainākie mēneši tieši izcelti, lai gada galējības krīt acīs bez grafika lasīšanas." },
+      ],
+    },
+    history: {
+      lead: "Vēstures skats atskatās uz vietas pēdējo nedēļu laikapstākļiem: uz ikdienas maksimumiem, minimumiem un nokrišņiem, kas patiešām notika, ar izceltām vissiltākajām, visaukstākajām un vislietainākajām dienām. Tas ir konteksts, kas norāda, vai pagājušais periods bija neparasts un uz kā balstās prognoze. Trīs tēmas:",
+      groups: [
+        { label: "Maksimumi un minimumi", text: "Nesenā ikdienas maksimālo un minimālo temperatūru rinda jūsu precīzajai atrašanās vietai — pēdējās nedēļas ar vienu skatienu." },
+        { label: "Nokrišņi", text: "Cik daudz lietus periodā patiešām nolija, lai novērtētu, vai tā bija mitra vai sausa fāze." },
+        { label: "Izcilas dienas", text: "Perioda vissiltākās, visaukstākās un vislietainākās dienas tieši izceltas, bez rakšanās grafikā." },
+      ],
+    },
+    hourly: {
+      lead: "Stundu skats sadala nākamās 48 stundas stundu pa stundai: izšķirtspēju, kas jums nepieciešama, lai iekļautu braucienu, skrējienu vai darbu ārā starp lietu un vēju. Kompakta josla atver ātru pārskatu; tam seko pilna, eksportējama tabula ar visiem laukiem. Trīs tēmas:",
+      groups: [
+        { label: "Temperatūra pa stundām", text: "Faktiskā un sajustā temperatūra katrai no nākamajām 48 stundām, lai precīzi redzētu, kad kļūst siltāks vai vēsāks." },
+        { label: "Lietus laiks", text: "Lietus varbūtība un daudzums stundu pa stundai — atšķirība starp to, ka jūs pārsteidz, un desmit minūšu gaidīšanu." },
+        { label: "Vējš un eksports", text: "Vēja ātrums, brāzmas un virziens pa stundām, kā arī visas tabulas CSV eksports jūsu pašu analīzēm." },
+      ],
+    },
+    longrange: {
+      lead: "Ilgtermiņa skats pagarina perspektīvu līdz 35 dienām jūsu vietai, izmantojot ansambli — daudz modeļa palaidienu vienlaikus — un, kas ir vissvarīgākais, parāda, cik tas ir drošs. Paplašinošs uzticamības konuss skaidri parāda, ka tālais horizonts ir signāls, nevis solījums, lai jūs varētu plānot, pārmērīgi nepaļaujoties uz pēdējām nedēļām. Trīs tēmas:",
+      groups: [
+        { label: "35 dienu tendence", text: "Ansambļa temperatūras tendence līdz 35 dienām, lai uztvertu gaidāmo nedēļu formu, nevis vienu deterministisku līkni." },
+        { label: "Nokrišņu perspektīva", text: "Mitrs/sauss tendence visā periodā, lai laikus pamanītu ilgstošas lietainas vai stabilas fāzes." },
+        { label: "Uzticamība", text: "Konuss, kas paplašinās ar horizontu un godīgi parāda, kur perspektīva ir stabila un kur tā ir tikai tendence." },
+      ],
+    },
+    map: {
+      lead: "Laika karte novieto animēto nokrišņu radaru, kā arī vēja, temperatūras un mākoņu slāņus uz interaktīvas pasaules bāzes kartes, ko varat pārvietot un tuvināt. Bāzes kartes stils un laika slānis ir neatkarīgi, un katrs skats ir kopīgojama saite — nosūtiet kādam tieši to karti, ko skatāties. Trīs tēmas:",
+      groups: [
+        { label: "Slāņi", text: "Animēts nokrišņu radars, kā arī vēja, temperatūras un mākoņu slāņi, ko varat ieslēgt virs jebkura reģiona, lai redzētu modeli, nevis tikai vienu punktu." },
+        { label: "Pilsētas", text: "Pilsētu marķieri ar apstākļiem reāllaikā, tā ka karte kalpo arī kā ātrs vairāku pilsētu pārskats." },
+        { label: "Kopīgojami skati", text: "Stils, slānis un izceltās pilsētas ir kodēti URL, tā ka jebkuru kartes stāvokli var saglabāt vai kopīgot." },
+      ],
+    },
+    outlook: {
+      lead: "Perspektīvas skats rāda veselas valsts nākamās 16 dienas ar vienu skatienu: ikdienas maksimumu, minimumu, apstākļu un lietus iespējamības siltumkarti ar kopīgojamu URL katrai valstij un dienai. Tas ir skats, lai izlemtu, kad un kurp ceļojums der, nevis tikai to, ko nes šodiena. Trīs tēmas:",
+      groups: [
+        { label: "16 dienu siltumkarte", text: "Gaidāmās divas nedēļas attēlotas kā krāsaina siltumkarte, lai siltās un aukstās fāzes visā valstī uzreiz izceltos." },
+        { label: "Ikdienas detaļas", text: "Maksimumi, minimumi, apstākļi un lietus iespējamība katrai dienai, nezaudējot kopainu." },
+        { label: "Kopīgojamas saites", text: "Katrai valstij un dienai ir savs URL (piemēram, /outlook/<valsts>/tomorrow), tā ka konkrētu perspektīvu var saglabāt vai nosūtīt." },
+      ],
+    },
+    severe: {
+      lead: "Bīstamo laikapstākļu skats apvieno nacionālo meteoroloģisko dienestu oficiālos brīdinājumus un uz modeļiem balstītu riska novērtējumu jūsu vietai, tā ka viens skatiens norāda, vai nākamās stundas prasa uzmanību. Tas sākas ar aktīvajiem brīdinājumiem, pēc tam ar pamata risku no pērkona negaisiem, vēja un karstuma. Trīs tēmas:",
+      groups: [
+        { label: "Oficiālie brīdinājumi", text: "Aktīvi brīdinājumi no nacionālajiem dienestiem (DWD, NWS, JMA un MeteoAlarm visā Eiropā), ar to nopietnību un laika logu, ko tie aptver." },
+        { label: "Pērkona negaisa un vēja risks", text: "Uz modeļiem balstīts pērkona negaisa enerģijas un kaitīga vēja potenciāla novērtējums, lai redzētu risku augam, pirms tiek izdots brīdinājums." },
+        { label: "Karstums un vairāk", text: "Karstuma stress un citi bīstamības signāli, kas papildina oficiālos brīdinājumus pilnīgākai ainai." },
+      ],
+    },
+    travel: {
+      lead: "Ceļojumu skats atbild uz citu jautājumu nekā parastā prognoze: ne kādi ir laikapstākļi šeit, bet kur ir labi tieši tagad. Tas sarindo pilsētas, pludmales un slēpošanas kūrortus pēc apstākļiem reāllaikā un ļauj salīdzināt kandidātus, tā ka galamērķis nāk pie jums. Trīs tēmas:",
+      groups: [
+        { label: "Tagad labākais", text: "Ātrās izvēles «labākais laiks šodien» reāllaikā starp pilsētām, pludmalēm un slēpošanas kūrortiem, lai saulains galamērķis parādās uzreiz." },
+        { label: "Salīdzināt", text: "Nolieciet kandidātgalamērķus blakus pēc ceļojumam svarīgiem kritērijiem — siltums, saule un lietus." },
+        { label: "Tuvumā un izpēte", text: "Atklājiet vietas interešu punkta tuvumā, sarindotas pēc tā, cik patīkami ir laikapstākļi atrašanās ārā." },
+      ],
+    },
+    copilot: {
+      lead: "Laika kopilots ļauj jums jautāt par prognozi ikdienas valodā — «vai man šopēcpusdien vajadzēs lietussargu?», «kura ir labākā diena šonedēļ žoga krāsošanai?» — un atbild no modeļa datiem reāllaikā, nevis liek jums lasīt grafiku. Līdzās atbildēm tas piedāvā praktiskus ieteikumus jūsu dienai. Trīs tēmas:",
+      groups: [
+        { label: "Jautājiet jebko", text: "Jautājumi ikdienas valodā par temperatūru, lietu, vēju vai labāko laiku aktivitātei, ar tiešu atbildi." },
+        { label: "Pamatotas atbildes", text: "Atbildes balstās uz tiem pašiem laika modeļu datiem reāllaikā kā pārējā lietotne, nevis uz minējumiem." },
+        { label: "Ieteikumi", text: "Praktiski ieteikumi dienai — kad doties ārā, ko ņemt līdzi — atvasināti no pašreizējās prognozes." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -2843,6 +2925,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Mida ma saan ilmakaaspiloodilt küsida?", a: "Küsige prognoosi kohta ükskõik mida tavakeeles — kas vajate vihmavarju, parim päev väliseks tööks, millal tuul vaibub — ja see vastab otse reaalajas mudeliandmetest teie koha jaoks." },
       { q: "Kas vastused põhinevad tegelikel prognoosiandmetel?", a: "Jah. Kaaspilot tugineb samadele numbriliste ilmamudelite andmetele (Open-Meteo kaudu) nagu ülejäänud rakendus, nii et vastused peegeldavad tegelikku praegust prognoosi, mitte üldisi oletusi." },
       { q: "Kas see annab ka soovitusi?", a: "Otseste vastuste kõrval pakub see praktilisi soovitusi teie päevaks — näiteks parima akna välja minekuks — tuletatuna praegusest prognoosist." },
+    ],
+  },
+  lv: {
+    aviation: [
+      { q: "Ko nozīmē lidojuma kategorijas VFR, MVFR, IFR un LIFR?", a: "Tās klasificē lidojuma apstākļus pēc aplēstās mākoņu apakšējās robežas un redzamības: VFR ir skaidrs, MVFR robežlīmenī, IFR prasa instrumentus, un LIFR ir visierobežojošākais. Panelis vienmēr rāda ierobežojošāko no abām." },
+      { q: "Kā tiek aplēsta mākoņu apakšējā robeža un redzamība?", a: "Tās nāk no skaitlisko laika modeļu izvades, izmantojot Open-Meteo: mākoņu apakšējās robežas augstums un horizontālā redzamība jūsu precīzajai atrašanās vietai. Tie ir modeļa novērtējumi plānošanai, nevis lidostā novērots METAR." },
+      { q: "Vai tas aizstāj oficiālu aviācijas laika instruktāžu?", a: "Nē. Tas ir plānošanas palīglīdzeklis, kas aprēķināts no prognozes modeļiem. Pirms lidojuma vienmēr saņemiet oficiālo METAR, TAF un NOTAM instruktāžu no savas aviācijas iestādes." },
+      { q: "No kurienes nāk dati un cik bieži tie tiek atjaunināti?", a: "Tie tiek aprēķināti no skaitlisko laika modeļu datiem, izmantojot Open-Meteo, un tiek atjaunināti automātiski, atspoguļojot jaunāko pieejamo modeļa palaidienu izvēlētajai vietai." },
+    ],
+    climate: [
+      { q: "Kas ir klimata normas?", a: "Klimata normas ir ilgtermiņa vidējie rādītāji — parasti apmēram 30 gadu — temperatūrai, nokrišņiem un citiem mainīgajiem vietai. Tie apraksta katra mēneša ierastos apstākļus, atšķirībā no konkrētas prognozes." },
+      { q: "Ar ko tas atšķiras no prognozes?", a: "Prognoze paredz faktiskos laikapstākļus tuvākajās dienās; klimata skats rāda katra mēneša tipiskos, vidējotos apstākļus. Izmantojiet klimata skatu, lai plānotu mēnešus uz priekšu, un prognozi tuvākajām dienām." },
+      { q: "No kurienes nāk klimata dati?", a: "Tie ir atvasināti no atkārtotas analīzes datiem (ERA5), izmantojot Open-Meteo, kas apvieno gadu desmitu novērojumus un modeļu izvadi konsekventā ilgtermiņa ierakstā jebkurām koordinātām." },
+    ],
+    history: [
+      { q: "Cik tālu atpakaļ sniedzas laikapstākļu vēsture?", a: "Šis skats koncentrējas uz jūsu vietas pēdējo nedēļu ikdienas laikapstākļiem, izceļot šī perioda vissiltākās, visaukstākās un vislietainākās dienas, lai jūs redzētu, kā noritēja nesenā fāze." },
+      { q: "Vai tie ir mērīti vai modelēti dati?", a: "Vērtības nāk no atkārtotas analīzes: novērojumu un laika modeļa apvienojuma, kas dod konsekventu ierakstu jebkurām koordinātām, pat tur, kur nebija stacijas. Tas ir labākais pieejamais novērtējums par to, kas patiešām notika." },
+      { q: "No kurienes nāk dati?", a: "Vēsturiskās vērtības tiek nodrošinātas, izmantojot Open-Meteo atkārtotas analīzes arhīvu jūsu precīzajai atrašanās vietai." },
+    ],
+    hourly: [
+      { q: "Cik stundu aptver stundu prognoze?", a: "Tā aptver nākamās 48 stundas ar viena stundas soli, ar temperatūru, sajusto temperatūru, lietus varbūtību un daudzumu, vēju, brāzmām un virzienu katrai stundai." },
+      { q: "Vai es varu eksportēt stundu datus?", a: "Jā. Pilnā stundu tabula ietver CSV eksportu, lai atvērtu vērtības izklājlapā vai iekļautu tās savās analīzēs." },
+      { q: "Cik bieži tā tiek atjaunināta?", a: "Tā tiek atjaunināta automātiski no jaunākā skaitliskā laika modeļa palaidiena, izmantojot Open-Meteo, jūsu precīzajai atrašanās vietai." },
+    ],
+    longrange: [
+      { q: "Cik uzticama ir 35 dienu prognoze?", a: "Pirmās dienas ir visuzticamākās; precizitāte samazinās ar horizontu. Tāpēc skats rāda ansambli ar uzticamības konusu, kas paplašinās virzienā uz 35. dienu — attieciet pret tālo horizontu kā pret tendenci, nevis precīzu prognozi." },
+      { q: "Ko nozīmē uzticamības konuss?", a: "Tas vizualizē prognozes nenoteiktību: šaura josla nozīmē, ka ansambļa dalībnieki lielākoties ir vienisprātis, plata — ka tie atšķiras. Josla dabiski paplašinās, jo tālāk sniedzas horizonts." },
+      { q: "No kurienes nāk dati?", a: "Ansambļa tendence tiek aprēķināta no skaitlisko laika modeļu datiem, izmantojot Open-Meteo, un tiek atjaunināta automātiski jūsu precīzajai atrašanās vietai." },
+    ],
+    map: [
+      { q: "Kādus slāņus var parādīt laika karte?", a: "Tā pārklāj animētu nokrišņu radaru, kā arī vēja, temperatūras un mākoņu slāņus uz interaktīvas pasaules bāzes kartes, ar pilsētu marķieriem apstākļiem reāllaikā. Bāzes kartes stils un laika slānis ir neatkarīgas asis, ko varat brīvi apvienot." },
+      { q: "Vai es varu kopīgot konkrētu kartes skatu?", a: "Jā. Stils, slānis un izceltās pilsētas tiek saglabāti URL, tā ka varat saglabāt vai nosūtīt saiti, kas atkārtoti atver tieši to pašu karti." },
+      { q: "No kurienes nāk kartes dati?", a: "Laika slāņi un pilsētu apstākļi tiek aprēķināti no skaitlisko laika modeļu datiem, izmantojot Open-Meteo; bāzes karte ir standarta vektorkarte." },
+    ],
+    outlook: [
+      { q: "Ko rāda 16 dienu perspektīva?", a: "Tā rāda valsts mēroga siltumkarti nākamajām 16 dienām — ikdienas maksimumus, minimumus, apstākļus un lietus iespējamību — lai salīdzinātu dienas un reģionus ar vienu skatienu, nevis vienu vietu reizē." },
+      { q: "Vai es varu izveidot saiti uz konkrētu valsti un dienu?", a: "Jā. Perspektīva izmanto kopīgojamus URL, piemēram, /outlook/<valsts> un /outlook/<valsts>/tomorrow, tā ka jebkuru valsts-un-dienas skatu var saglabāt vai kopīgot." },
+      { q: "Cik uzticams ir perspektīvas tālais gals?", a: "Tāpat kā jebkurā pagarinātā prognozē, pirmās dienas ir visuzticamākās, un uzticamība samazinās virzienā uz 16. dienu. Attieciet pret tālākajām dienām kā pret tendenci plānošanai, nevis precīzu prognozi." },
+    ],
+    severe: [
+      { q: "No kurienes nāk oficiālie laika brīdinājumi?", a: "Brīdinājumi nāk no nacionālajiem dienestiem — DWD (Vācija), NWS (ASV), JMA (Japāna) un MeteoAlarm visā Eiropā — ar atvasinātiem signāliem citur. Katrs brīdinājums rāda savu nopietnību un laika logu, ko tas aptver." },
+      { q: "Vai tas ir oficiāls brīdinājumu dienests?", a: "Ērtības labad tas apkopo un rāda oficiālos brīdinājumus līdzās uz modeļiem balstītam riska novērtējumam, taču dzīvībai svarīgos lēmumos vienmēr sekojiet sava nacionālā meteoroloģiskā dienesta un vietējo iestāžu norādījumiem." },
+      { q: "Cik bieži tas tiek atjaunināts?", a: "Tas tiek atjaunināts automātiski jūsu vietai, ievelk jaunākos brīdinājumus un pārrēķina uz modeļiem balstīto risku no jaunākā modeļa palaidiena." },
+    ],
+    travel: [
+      { q: "Kā ceļojumu skats izlemj, kur laikapstākļi ir vislabākie?", a: "Tas sarindo pilsētas, pludmales un slēpošanas kūrortus pēc apstākļiem reāllaikā — siltums, saule, lietus un vējš — izmantojot tos pašus skaitliskos laika modeļus kā prognoze, tā ka sarindojums atspoguļo pašreizējo situāciju, nevis vidējos rādītājus." },
+      { q: "Vai es varu salīdzināt galamērķus?", a: "Jā. Jūs varat nolikt kandidātgalamērķus blakus pēc ceļojumam svarīgiem kritērijiem un redzēt tuvējās vietas sarindotas pēc tā, cik patīkamas tās ir tieši tagad." },
+      { q: "No kurienes nāk dati?", a: "Visi apstākļi un sarindojumi tiek aprēķināti no skaitlisko laika modeļu datiem, izmantojot Open-Meteo, un tiek atjaunināti automātiski." },
+    ],
+    copilot: [
+      { q: "Ko es varu jautāt laika kopilotam?", a: "Jautājiet jebko par prognozi ikdienas valodā — vai jums vajag lietussargu, labākā diena darbam ārā, kad vējš norimst — un tas atbild tieši no modeļa datiem reāllaikā jūsu vietai." },
+      { q: "Vai atbildes balstās uz reāliem prognozes datiem?", a: "Jā. Kopilots balstās uz tiem pašiem skaitlisko laika modeļu datiem (izmantojot Open-Meteo) kā pārējā lietotne, tā ka atbildes atspoguļo reālo pašreizējo prognozi, nevis vispārīgus minējumus." },
+      { q: "Vai tas sniedz arī ieteikumus?", a: "Līdzās tiešajām atbildēm tas piedāvā praktiskus ieteikumus jūsu dienai — piemēram, labāko logu, lai dotos ārā — atvasinātus no pašreizējās prognozes." },
     ],
   },
 };
