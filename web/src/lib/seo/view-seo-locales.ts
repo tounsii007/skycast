@@ -2139,6 +2139,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  vi: {
+    aviation: {
+      lead: "Chế độ xem thời tiết hàng không cô đọng dự báo cho một sân bay hoặc bất kỳ tọa độ nào thành những tín hiệu mà phi công xem xét trước chuyến bay: hạng bay, điều gì quyết định nó và gió mà bạn thực sự sẽ hạ cánh. Mỗi giá trị được tính trực tiếp từ lần chạy mô hình mới nhất qua Open-Meteo và được nhóm thành ba chủ đề:",
+      groups: [
+        { label: "Hạng bay", text: "VFR, MVFR, IFR hoặc LIFR dựa trên trần mây ước tính và tầm nhìn; bảng luôn hiển thị mức hạn chế hơn trong hai." },
+        { label: "Trần mây và tầm nhìn", text: "Độ cao trần mây và tầm nhìn ngang, hai đại lượng quyết định chuyến bay giữ bằng mắt hay chuyển sang thiết bị." },
+        { label: "Gió và áp suất", text: "Gió bề mặt và giật với bối cảnh gió cạnh cho đường băng, cùng áp suất QNH để đặt máy đo độ cao." },
+      ],
+    },
+    climate: {
+      lead: "Chế độ xem khí hậu cho thấy trung bình dài hạn của một địa điểm: một tháng điển hình trông như thế nào, không chỉ những ngày sắp tới. Đó là nền tảng cho biết hôm nay có ấm, ẩm hay yên tĩnh bất thường không, và dựa trên hàng chục năm dữ liệu tái phân tích. Ba chủ đề:",
+      groups: [
+        { label: "Chuẩn nhiệt độ", text: "Nhiệt độ cao và thấp trung bình từng tháng trong năm, để nắm bắt hình dạng mùa của một địa điểm chỉ trong một cái nhìn." },
+        { label: "Mưa và tháng ẩm", text: "Lượng mưa điển hình theo tháng và những tháng nào khô nhất và ẩm nhất — then chốt khi lập kế hoạch chuyến đi và công việc ngoài trời." },
+        { label: "Tháng tốt nhất", text: "Những tháng ấm nhất, lạnh nhất và mưa nhiều nhất được làm nổi bật trực tiếp, để các cực trị của năm đập vào mắt mà không cần đọc biểu đồ." },
+      ],
+    },
+    history: {
+      lead: "Chế độ xem lịch sử nhìn lại thời tiết những tuần gần đây của một địa điểm: các mức cao, thấp và lượng mưa hằng ngày đã thực sự xảy ra, với những ngày ấm nhất, lạnh nhất và mưa nhiều nhất được làm nổi bật. Đó là bối cảnh cho biết giai đoạn đã qua có bất thường không và dự báo dựa trên điều gì. Ba chủ đề:",
+      groups: [
+        { label: "Cao và thấp", text: "Chuỗi gần đây các nhiệt độ cao và thấp hằng ngày cho vị trí chính xác của bạn — những tuần gần đây trong một cái nhìn." },
+        { label: "Lượng mưa", text: "Bao nhiêu mưa thực sự đã rơi trong giai đoạn, để đánh giá đó là pha ẩm hay khô." },
+        { label: "Ngày nổi bật", text: "Những ngày ấm nhất, lạnh nhất và mưa nhiều nhất của giai đoạn được làm nổi bật trực tiếp, không phải lục lọi biểu đồ." },
+      ],
+    },
+    hourly: {
+      lead: "Chế độ xem theo giờ phân tích 48 giờ tới, từng giờ một: độ phân giải bạn cần để sắp xếp một chuyến đi, một buổi chạy hoặc công việc ngoài trời giữa mưa và gió. Một dải gọn mở ra để xem nhanh; tiếp theo là một bảng đầy đủ, có thể xuất với mọi trường. Ba chủ đề:",
+      groups: [
+        { label: "Nhiệt độ theo giờ", text: "Nhiệt độ thực và cảm nhận cho từng giờ trong 48 giờ tới, để thấy chính xác khi nào ấm lên hay mát đi." },
+        { label: "Thời điểm mưa", text: "Xác suất và lượng mưa từng giờ — khác biệt giữa bị mắc mưa và chờ mười phút." },
+        { label: "Gió và xuất", text: "Tốc độ gió, giật và hướng theo giờ, cùng xuất CSV toàn bảng cho phân tích riêng của bạn." },
+      ],
+    },
+    longrange: {
+      lead: "Chế độ xem dài hạn kéo dài triển vọng đến 35 ngày cho địa điểm của bạn bằng một tổ hợp (ensemble) — nhiều lần chạy mô hình cùng lúc — và, quan trọng nhất, cho thấy độ chắc chắn của nó. Một nón tin cậy mở rộng làm rõ rằng chân trời xa là một tín hiệu, không phải lời hứa, để bạn lập kế hoạch mà không quá dựa vào những tuần cuối. Ba chủ đề:",
+      groups: [
+        { label: "Xu hướng 35 ngày", text: "Xu hướng nhiệt độ của tổ hợp đến 35 ngày, để nắm bắt hình dạng những tuần sắp tới thay vì một đường tất định duy nhất." },
+        { label: "Triển vọng mưa", text: "Xu hướng ẩm/khô suốt giai đoạn, để sớm nhận ra các pha mưa hoặc ổn định kéo dài." },
+        { label: "Độ tin cậy", text: "Một nón mở rộng theo chân trời và cho thấy trung thực nơi triển vọng vững chắc và nơi chỉ là xu hướng." },
+      ],
+    },
+    map: {
+      lead: "Bản đồ thời tiết đặt radar mưa động cùng các lớp gió, nhiệt độ và mây lên một bản đồ nền toàn cầu tương tác mà bạn có thể kéo và thu phóng. Kiểu bản đồ nền và lớp thời tiết là độc lập, và mỗi khung nhìn là một liên kết chia sẻ — gửi cho ai đó đúng bản đồ bạn đang xem. Ba chủ đề:",
+      groups: [
+        { label: "Các lớp", text: "Radar mưa động cùng các lớp gió, nhiệt độ và mây mà bạn có thể bật trên bất kỳ khu vực nào để thấy mẫu hình, không chỉ một điểm." },
+        { label: "Thành phố", text: "Điểm đánh dấu thành phố với điều kiện thời gian thực, nên bản đồ cũng đóng vai trò xem nhanh nhiều thành phố." },
+        { label: "Khung nhìn chia sẻ", text: "Kiểu, lớp và các thành phố được làm nổi bật được mã hóa trong URL, nên mọi trạng thái bản đồ đều có thể được lưu hoặc chia sẻ." },
+      ],
+    },
+    outlook: {
+      lead: "Chế độ xem triển vọng cho thấy 16 ngày tới của cả một quốc gia trong một cái nhìn: một bản đồ nhiệt các mức cao, thấp, điều kiện và khả năng mưa hằng ngày, với URL chia sẻ cho từng quốc gia và ngày. Đó là chế độ xem để quyết định khi nào và nơi nào một chuyến đi phù hợp, không chỉ hôm nay mang lại gì. Ba chủ đề:",
+      groups: [
+        { label: "Bản đồ nhiệt 16 ngày", text: "Hai tuần tới được trình bày như một bản đồ nhiệt màu, để các pha ấm và lạnh trên khắp cả nước nổi bật ngay lập tức." },
+        { label: "Chi tiết hằng ngày", text: "Các mức cao, thấp, điều kiện và khả năng mưa cho từng ngày, mà không mất bức tranh tổng thể." },
+        { label: "Liên kết chia sẻ", text: "Mỗi quốc gia và ngày có URL riêng (ví dụ /outlook/<quốc-gia>/tomorrow), nên một triển vọng cụ thể có thể được lưu hoặc gửi." },
+      ],
+    },
+    severe: {
+      lead: "Chế độ xem thời tiết khắc nghiệt tập hợp các cảnh báo chính thức từ cơ quan khí tượng quốc gia và một đánh giá rủi ro dựa trên mô hình cho địa điểm của bạn, nên chỉ một cái nhìn cho biết những giờ tới có cần chú ý không. Nó bắt đầu bằng các cảnh báo đang hoạt động, rồi rủi ro nền của dông, gió và nắng nóng. Ba chủ đề:",
+      groups: [
+        { label: "Cảnh báo chính thức", text: "Cảnh báo đang hoạt động từ các cơ quan quốc gia (DWD, NWS, JMA và MeteoAlarm khắp châu Âu), với mức nghiêm trọng và khung thời gian mà chúng bao trùm." },
+        { label: "Rủi ro dông và gió", text: "Một đánh giá dựa trên mô hình về năng lượng dông và khả năng gió gây hại, để thấy rủi ro tăng lên trước khi một cảnh báo được ban hành." },
+        { label: "Nắng nóng và hơn nữa", text: "Căng thẳng nhiệt và các tín hiệu nguy hiểm khác bổ sung cho các cảnh báo chính thức để có bức tranh đầy đủ hơn." },
+      ],
+    },
+    travel: {
+      lead: "Chế độ xem du lịch trả lời một câu hỏi khác với dự báo thông thường: không phải thời tiết ở đây thế nào, mà nơi nào đẹp ngay lúc này. Nó xếp hạng các thành phố, bãi biển và khu trượt tuyết theo điều kiện thời gian thực và cho phép bạn so sánh các ứng viên, nên điểm đến đến với bạn. Ba chủ đề:",
+      groups: [
+        { label: "Tốt nhất ngay bây giờ", text: "Lựa chọn nhanh «thời tiết đẹp nhất hôm nay» theo thời gian thực trong số các thành phố, bãi biển và khu trượt tuyết, để một điểm đến nắng đẹp xuất hiện tức thì." },
+        { label: "So sánh", text: "Đặt các điểm đến ứng viên cạnh nhau theo các tiêu chí quan trọng cho một chuyến đi — ấm, nắng và mưa." },
+        { label: "Gần đây và khám phá", text: "Khám phá những nơi gần một điểm quan tâm, xếp hạng theo mức độ dễ chịu của thời tiết để ở ngoài trời." },
+      ],
+    },
+    copilot: {
+      lead: "Trợ lái thời tiết cho phép bạn hỏi về dự báo bằng ngôn ngữ thường ngày — «chiều nay tôi có cần ô không?», «ngày nào tuần này tốt nhất để sơn hàng rào?» — và trả lời từ dữ liệu mô hình thời gian thực thay vì bắt bạn đọc biểu đồ. Bên cạnh câu trả lời, nó đưa ra các khuyến nghị thiết thực cho ngày của bạn. Ba chủ đề:",
+      groups: [
+        { label: "Hỏi bất cứ điều gì", text: "Câu hỏi bằng ngôn ngữ thường ngày về nhiệt độ, mưa, gió hoặc thời điểm tốt nhất cho một hoạt động, với câu trả lời trực tiếp." },
+        { label: "Câu trả lời có cơ sở", text: "Câu trả lời dựa trên cùng dữ liệu mô hình thời tiết thời gian thực như phần còn lại của ứng dụng, không phải phỏng đoán." },
+        { label: "Khuyến nghị", text: "Gợi ý thiết thực cho ngày — khi nào ra ngoài, mang theo gì — rút ra từ dự báo hiện tại." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -3518,6 +3600,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hava durumu yardımcı pilotuna ne sorabilirim?", a: "Tahmin hakkında gündelik dilde her şeyi sorun — şemsiyeye ihtiyacınız olup olmadığı, açık hava işi için en iyi gün, rüzgârın ne zaman hafiflediği — ve yeriniz için gerçek zamanlı model verilerinden doğrudan yanıtlar." },
       { q: "Yanıtlar gerçek tahmin verilerine mi dayanır?", a: "Evet. Yardımcı pilot, uygulamanın geri kalanıyla aynı sayısal hava modeli verilerine (Open-Meteo aracılığıyla) dayanır; böylece yanıtlar genel tahminleri değil gerçek güncel tahmini yansıtır." },
       { q: "Öneriler de verir mi?", a: "Doğrudan yanıtların yanı sıra gününüz için pratik öneriler sunar — çıkmak için en iyi zaman aralığı gibi — güncel tahminden türetilmiş." },
+    ],
+  },
+  vi: {
+    aviation: [
+      { q: "Các hạng bay VFR, MVFR, IFR và LIFR nghĩa là gì?", a: "Chúng phân loại điều kiện bay theo trần mây ước tính và tầm nhìn: VFR là quang đãng, MVFR giáp ranh, IFR cần thiết bị, còn LIFR hạn chế nhất. Bảng luôn hiển thị mức hạn chế hơn trong hai." },
+      { q: "Trần mây và tầm nhìn được ước tính như thế nào?", a: "Chúng đến từ đầu ra của các mô hình thời tiết số qua Open-Meteo: độ cao trần mây và tầm nhìn ngang cho vị trí chính xác của bạn. Đó là ước tính của mô hình để lập kế hoạch, không phải METAR quan trắc tại sân bay." },
+      { q: "Điều này có thay thế bản tin thời tiết hàng không chính thức không?", a: "Không. Đó là công cụ hỗ trợ lập kế hoạch được tính từ các mô hình dự báo. Trước khi bay, hãy luôn lấy bản tin METAR, TAF và NOTAM chính thức từ cơ quan hàng không của bạn." },
+      { q: "Dữ liệu đến từ đâu và cập nhật bao lâu một lần?", a: "Được tính từ dữ liệu mô hình thời tiết số qua Open-Meteo và tự động cập nhật, phản ánh lần chạy mô hình mới nhất hiện có cho địa điểm đã chọn." },
+    ],
+    climate: [
+      { q: "Chuẩn khí hậu là gì?", a: "Chuẩn khí hậu là trung bình dài hạn — thường khoảng 30 năm — của nhiệt độ, lượng mưa và các biến khác cho một địa điểm. Chúng mô tả điều kiện thường lệ của mỗi tháng, khác với một dự báo cụ thể." },
+      { q: "Điều này khác dự báo thế nào?", a: "Dự báo tiên đoán thời tiết thực của những ngày tới; chế độ xem khí hậu cho thấy điều kiện điển hình, trung bình của mỗi tháng. Dùng chế độ xem khí hậu để lập kế hoạch trước hàng tháng và dự báo cho những ngày tới." },
+      { q: "Dữ liệu khí hậu đến từ đâu?", a: "Được suy ra từ dữ liệu tái phân tích (ERA5) qua Open-Meteo, kết hợp hàng chục năm quan trắc và đầu ra mô hình thành một bản ghi dài hạn nhất quán cho bất kỳ tọa độ nào." },
+    ],
+    history: [
+      { q: "Lịch sử thời tiết lùi lại bao xa?", a: "Chế độ xem này tập trung vào thời tiết hằng ngày những tuần gần đây cho địa điểm của bạn, làm nổi bật những ngày ấm nhất, lạnh nhất và mưa nhiều nhất của giai đoạn đó, để bạn thấy giai đoạn gần đây diễn ra thế nào." },
+      { q: "Đây là dữ liệu đo được hay mô hình hóa?", a: "Các giá trị đến từ tái phân tích: sự kết hợp giữa quan trắc và một mô hình thời tiết tạo ra bản ghi nhất quán cho bất kỳ tọa độ nào, kể cả nơi không có trạm. Đó là ước tính tốt nhất hiện có về điều thực sự đã xảy ra." },
+      { q: "Dữ liệu đến từ đâu?", a: "Các giá trị lịch sử được cung cấp qua kho lưu trữ tái phân tích của Open-Meteo cho vị trí chính xác của bạn." },
+    ],
+    hourly: [
+      { q: "Dự báo theo giờ bao trùm bao nhiêu giờ?", a: "Nó bao trùm 48 giờ tới theo bước một giờ, với nhiệt độ, cảm giác, xác suất và lượng mưa, gió, giật và hướng cho mỗi giờ." },
+      { q: "Tôi có thể xuất dữ liệu theo giờ không?", a: "Có. Bảng theo giờ đầy đủ bao gồm xuất CSV để mở các giá trị trong bảng tính hoặc đưa vào phân tích riêng của bạn." },
+      { q: "Nó cập nhật bao lâu một lần?", a: "Nó tự động cập nhật từ lần chạy mô hình thời tiết số mới nhất qua Open-Meteo cho vị trí chính xác của bạn." },
+    ],
+    longrange: [
+      { q: "Dự báo 35 ngày đáng tin cậy đến mức nào?", a: "Những ngày đầu đáng tin cậy nhất; độ chính xác giảm theo chân trời. Vì vậy chế độ xem hiển thị một tổ hợp với nón tin cậy mở rộng về phía ngày 35 — hãy coi chân trời xa là một xu hướng, không phải dự đoán chính xác." },
+      { q: "Nón tin cậy nghĩa là gì?", a: "Nó trực quan hóa độ bất định của dự báo: dải hẹp nghĩa là các thành viên tổ hợp phần lớn đồng thuận, dải rộng nghĩa là chúng phân kỳ. Dải mở rộng tự nhiên khi chân trời vươn xa hơn." },
+      { q: "Dữ liệu đến từ đâu?", a: "Xu hướng tổ hợp được tính từ dữ liệu mô hình thời tiết số qua Open-Meteo và tự động cập nhật cho vị trí chính xác của bạn." },
+    ],
+    map: [
+      { q: "Bản đồ thời tiết có thể hiển thị những lớp nào?", a: "Nó phủ radar mưa động cùng các lớp gió, nhiệt độ và mây lên một bản đồ nền toàn cầu tương tác, với điểm đánh dấu thành phố cho điều kiện thời gian thực. Kiểu bản đồ nền và lớp thời tiết là các trục độc lập mà bạn có thể kết hợp tự do." },
+      { q: "Tôi có thể chia sẻ một khung nhìn bản đồ cụ thể không?", a: "Có. Kiểu, lớp và các thành phố được làm nổi bật được lưu trong URL, nên bạn có thể lưu hoặc gửi một liên kết mở lại đúng bản đồ đó." },
+      { q: "Dữ liệu bản đồ đến từ đâu?", a: "Các lớp thời tiết và điều kiện thành phố được tính từ dữ liệu mô hình thời tiết số qua Open-Meteo; bản đồ nền là bản đồ vector tiêu chuẩn." },
+    ],
+    outlook: [
+      { q: "Triển vọng 16 ngày cho thấy gì?", a: "Nó cho thấy một bản đồ nhiệt quy mô quốc gia của 16 ngày tới — các mức cao, thấp, điều kiện và khả năng mưa hằng ngày — để so sánh các ngày và vùng trong một cái nhìn thay vì từng địa điểm một." },
+      { q: "Tôi có thể liên kết đến một quốc gia và ngày cụ thể không?", a: "Có. Triển vọng dùng các URL chia sẻ như /outlook/<quốc-gia> và /outlook/<quốc-gia>/tomorrow, nên bất kỳ khung nhìn quốc-gia-và-ngày nào cũng có thể được lưu hoặc chia sẻ." },
+      { q: "Đầu xa của triển vọng đáng tin cậy đến mức nào?", a: "Như mọi dự báo mở rộng, những ngày đầu đáng tin cậy nhất và độ tin cậy giảm về phía ngày 16. Hãy coi những ngày xa hơn là một xu hướng để lập kế hoạch, không phải dự đoán chính xác." },
+    ],
+    severe: [
+      { q: "Cảnh báo thời tiết chính thức đến từ đâu?", a: "Cảnh báo đến từ các cơ quan quốc gia — DWD (Đức), NWS (Hoa Kỳ), JMA (Nhật Bản) và MeteoAlarm khắp châu Âu — với các tín hiệu suy ra ở nơi khác. Mỗi cảnh báo cho thấy mức nghiêm trọng và khung thời gian mà nó bao trùm." },
+      { q: "Đây có phải dịch vụ cảnh báo chính thức không?", a: "Để tiện lợi, nó tổng hợp và hiển thị các cảnh báo chính thức bên cạnh một đánh giá rủi ro dựa trên mô hình, nhưng với các quyết định liên quan đến tính mạng, hãy luôn tuân theo hướng dẫn của cơ quan khí tượng quốc gia và chính quyền địa phương." },
+      { q: "Nó cập nhật bao lâu một lần?", a: "Nó tự động cập nhật cho địa điểm của bạn, lấy các cảnh báo mới nhất và tính lại rủi ro dựa trên mô hình từ lần chạy mô hình mới nhất." },
+    ],
+    travel: [
+      { q: "Chế độ xem du lịch quyết định nơi nào thời tiết đẹp nhất như thế nào?", a: "Nó xếp hạng các thành phố, bãi biển và khu trượt tuyết theo điều kiện thời gian thực — ấm, nắng, mưa và gió — dùng cùng các mô hình thời tiết số như dự báo, nên bảng xếp hạng phản ánh tình hình hiện tại chứ không phải trung bình." },
+      { q: "Tôi có thể so sánh các điểm đến không?", a: "Có. Bạn có thể đặt các điểm đến ứng viên cạnh nhau theo các tiêu chí quan trọng cho một chuyến đi và xem những nơi gần đó xếp hạng theo mức độ dễ chịu ngay lúc này." },
+      { q: "Dữ liệu đến từ đâu?", a: "Tất cả điều kiện và bảng xếp hạng được tính từ dữ liệu mô hình thời tiết số qua Open-Meteo và tự động cập nhật." },
+    ],
+    copilot: [
+      { q: "Tôi có thể hỏi trợ lái thời tiết điều gì?", a: "Hỏi bất cứ điều gì về dự báo bằng ngôn ngữ thường ngày — bạn có cần ô không, ngày tốt nhất cho công việc ngoài trời, khi nào gió dịu — và nó trả lời trực tiếp từ dữ liệu mô hình thời gian thực cho địa điểm của bạn." },
+      { q: "Câu trả lời có dựa trên dữ liệu dự báo thực không?", a: "Có. Trợ lái dựa trên cùng dữ liệu mô hình thời tiết số (qua Open-Meteo) như phần còn lại của ứng dụng, nên câu trả lời phản ánh dự báo hiện tại thực chứ không phải phỏng đoán chung chung." },
+      { q: "Nó có đưa ra khuyến nghị không?", a: "Bên cạnh các câu trả lời trực tiếp, nó đưa ra các khuyến nghị thiết thực cho ngày của bạn — như khoảng thời gian tốt nhất để ra ngoài — rút ra từ dự báo hiện tại." },
     ],
   },
 };

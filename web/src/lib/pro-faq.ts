@@ -622,6 +622,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Konfor ve atmosfer", text: "Hissedilen sıcaklık, nem, basınç, görüş ve yangın riski puanı." },
     ],
   },
+  vi: {
+    lead: "Bảng thời tiết Pro biến dự báo số cho vị trí chính xác của bạn thành 16 chỉ số chuyên biệt: những tín hiệu mà nhà vận hành điện mặt trời, phi công, nông dân, thủy thủ và người bảo trì sân bãi thực sự dùng để lập kế hoạch. Mỗi giá trị được tính trực tiếp từ lần chạy mô hình mới nhất qua Open-Meteo và được nhóm thành năm chủ đề:",
+    groups: [
+      { label: "Năng lượng mặt trời và gió", text: "Bức xạ mặt trời sóng ngắn và ước tính sản lượng quang điện, cùng giật và gió ở 80 m cho việc lập kế hoạch tua-bin và mái nhà." },
+      { label: "Hàng không", text: "Các hạng bay VFR / MVFR / IFR / LIFR theo trần mây và tầm nhìn, với năng lượng dông (CAPE) được làm dịu bởi xác suất mưa." },
+      { label: "Nông nghiệp và đất", text: "Độ ẩm đất vùng rễ, nhiệt độ đất ở 6 cm, bốc thoát hơi tham chiếu (ET₀) và thâm hụt áp suất hơi (VPD), với hướng dẫn rõ ràng về tưới, gieo và cắt cỏ." },
+      { label: "Biển", text: "Chiều cao sóng và sóng lừng cho điều kiện ven bờ và ngoài khơi." },
+      { label: "Tiện nghi và khí quyển", text: "Nhiệt độ cảm nhận, độ ẩm, áp suất, tầm nhìn và điểm rủi ro cháy." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
