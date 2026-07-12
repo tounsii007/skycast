@@ -632,6 +632,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Tiện nghi và khí quyển", text: "Nhiệt độ cảm nhận, độ ẩm, áp suất, tầm nhìn và điểm rủi ro cháy." },
     ],
   },
+  ja: {
+    lead: "Pro 気象ボードは、あなたの正確な位置の数値予報を 16 の専門的な指標に変えます。太陽光発電の運用者・パイロット・農家・船乗り・施設管理者が実際に計画の拠り所とするシグナルです。各値は Open-Meteo 経由の最新のモデル実行からリアルタイムで計算され、5 つのテーマに分類されます。",
+    groups: [
+      { label: "太陽光・風力エネルギー", text: "短波日射と太陽光発電量の見積もり、加えてタービンや屋根の計画のための 80 m の突風と風。" },
+      { label: "航空", text: "雲底と視程に基づく VFR / MVFR / IFR / LIFR 飛行区分。降水確率で和らげた雷雨エネルギー（CAPE）を伴います。" },
+      { label: "農業・土壌", text: "根圏の土壌水分、深さ 6 cm の地温、基準蒸発散量（ET₀）、飽差（VPD）。灌水・播種・刈り取りの明確な指針付き。" },
+      { label: "海洋", text: "沿岸および外洋の条件のための波とうねりの高さ。" },
+      { label: "快適性・大気", text: "体感温度、湿度、気圧、視程、火災危険度スコア。" },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
