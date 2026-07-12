@@ -412,7 +412,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     })();
     const tempLabel = appStr("chart.temp");
     const precipLabel = appStr("chart.precip");
-    const pick = (better: (a: DayDetail, b: DayDetail) => DayDetail) => forecastDays.reduce(better);
+    // The 14-day view actually shows 14 days (the daily payload runs ~16) so the
+    // grid, charts and "warmest/coolest day" stats match the page's "14-day" promise.
+    const days14 = forecastDays.slice(0, 14);
+    const pick = (better: (a: DayDetail, b: DayDetail) => DayDetail) => days14.reduce(better);
     const dHi = pick((a, b) => (b.tempMax > a.tempMax ? b : a));
     const dLo = pick((a, b) => (b.tempMin < a.tempMin ? b : a));
     const dWet = pick((a, b) => ((b.precipSum ?? 0) > (a.precipSum ?? 0) ? b : a));
@@ -420,9 +423,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const dUv = pick((a, b) => (b.uvMax > a.uvMax ? b : a));
     // 14-day trend narrative — a second unique, data-driven paragraph (range,
     // warmest/coolest day, how many wet days) for content depth / helpful-content.
-    const d14lo = Math.min(...forecastDays.map((d) => d.tempMin));
-    const d14hi = Math.max(...forecastDays.map((d) => d.tempMax));
-    const wetDays = forecastDays.filter((d) => d.precipProb >= 40).length;
+    const d14lo = Math.min(...days14.map((d) => d.tempMin));
+    const d14hi = Math.max(...days14.map((d) => d.tempMax));
+    const wetDays = days14.filter((d) => d.precipProb >= 40).length;
     const lz = (n: number) => localizeDigits(String(round(n)), lang);
     const detail14 = variantStrings(lang).detail14(lz(d14lo), lz(d14hi), dHi.dayLabel, lz(dHi.tempMax), dLo.dayLabel, lz(wetDays));
     // Minutes-of-day for sunrise/sunset (place-local) → drives the 14-day daylight
@@ -433,10 +436,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       const [h, m] = s.split(":").map(Number);
       return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : null;
     };
-    const daylightRows = fc.daily.map((d, i) => ({
-      label: forecastDays[i]?.dayLabel ?? d.date,
+    const daylightRows = fc.daily.slice(0, 14).map((d, i) => ({
+      label: days14[i]?.dayLabel ?? d.date,
       sr: sunMin(d.sunrise), ss: sunMin(d.sunset),
-      srStr: forecastDays[i]?.sunrise ?? "", ssStr: forecastDays[i]?.sunset ?? "",
+      srStr: days14[i]?.sunrise ?? "", ssStr: days14[i]?.sunset ?? "",
     }));
 
     // A compact hourly rain-probability bar row (intensity-ramped blue) — the
@@ -609,21 +612,21 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <h2 className="text-sm font-semibold text-ink">{tempLabel}</h2>
               {/* 14-day temperature trend + rain-probability outlook. */}
               <TempTrend
-                maxVals={forecastDays.map((d) => d.tempMax)}
-                minVals={forecastDays.map((d) => d.tempMin)}
-                labels={forecastDays.map((d) => d.dayLabel)}
-                condLabels={forecastDays.map((d) => d.condLabel)}
+                maxVals={days14.map((d) => d.tempMax)}
+                minVals={days14.map((d) => d.tempMin)}
+                labels={days14.map((d) => d.dayLabel)}
+                condLabels={days14.map((d) => d.condLabel)}
                 tempLabel={tempLabel}
                 highLabel={appStr("chart.high")}
                 lowLabel={appStr("chart.low")}
               />
-              {forecastDays.some((d) => d.precipProb > 0) && (
-                <PrecipBars values={forecastDays.map((d) => d.precipProb)} labels={forecastDays.map((d) => d.dayLabel)} label={precipLabel} />
+              {days14.some((d) => d.precipProb > 0) && (
+                <PrecipBars values={days14.map((d) => d.precipProb)} labels={days14.map((d) => d.dayLabel)} label={precipLabel} />
               )}
             </section>
             <section className="rounded-3xl glass p-5" aria-label={t.facts.wind}>
               <h2 className="text-sm font-semibold text-ink">{t.facts.wind}</h2>
-              <WindBars values={forecastDays.map((d) => d.windMax)} labels={forecastDays.map((d) => d.dayLabel)} label={t.facts.wind} unit={kmh} />
+              <WindBars values={days14.map((d) => d.windMax)} labels={days14.map((d) => d.dayLabel)} label={t.facts.wind} unit={kmh} />
             </section>
             {/* Daylight drift — one bar per day (sunrise→sunset within a 24h track),
                 so the days lengthening/shortening + sun times read at a glance. */}
@@ -644,7 +647,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               </div>
             </section>
             <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
-              <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} tag={bcp} />
+              <CityForecastDays days={days14} labels={dayLabels} kmh={kmh} tag={bcp} />
             </section>
           </>
         )}
