@@ -482,6 +482,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Komfort a atmosféra", text: "Pocitová teplota, vlhkosť, tlak, dohľadnosť a ukazovateľ požiarneho rizika." },
     ],
   },
+  cs: {
+    lead: "Panel počasí Pro proměňuje numerickou předpověď pro vaši přesnou polohu na 16 specializovaných ukazatelů: signály, podle kterých v praxi plánují provozovatelé solárních elektráren, piloti, farmáři, námořníci a údržbáři hřišť. Každá hodnota se počítá naživo z nejnovějšího běhu modelu přes Open-Meteo a je seskupena do pěti témat:",
+    groups: [
+      { label: "Solární a větrná energie", text: "Krátkovlnné sluneční záření a odhad fotovoltaického výnosu, a také nárazy a vítr v 80 m pro plánování turbín a střech." },
+      { label: "Letectví", text: "Letové kategorie VFR / MVFR / IFR / LIFR podle základny oblačnosti a dohlednosti, s energií bouřek (CAPE) zmírněnou pravděpodobností deště." },
+      { label: "Zemědělství a půda", text: "Vlhkost půdy v kořenové zóně, teplota půdy v 6 cm, referenční evapotranspirace (ET₀) a deficit tlaku vodní páry (VPD), s jasnými pokyny k zalévání, setí a sečení." },
+      { label: "Mořské", text: "Výška vln a vlnění pro pobřežní podmínky a podmínky na otevřeném moři." },
+      { label: "Komfort a atmosféra", text: "Pocitová teplota, vlhkost, tlak, dohlednost a ukazatel požárního rizika." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */

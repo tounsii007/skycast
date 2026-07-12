@@ -991,6 +991,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  cs: {
+    aviation: {
+      lead: "Zobrazení leteckého počasí zhušťuje předpověď pro letiště nebo libovolné souřadnice na signály, které pilot kontroluje před letem: kategorii letu, co ji určuje a vítr, ve kterém skutečně přistanete. Každá hodnota se počítá naživo z nejnovějšího běhu modelu přes Open-Meteo a je seskupena do tří témat:",
+      groups: [
+        { label: "Kategorie letu", text: "VFR, MVFR, IFR nebo LIFR podle odhadnuté základny oblačnosti a dohlednosti; panel vždy zobrazuje omezenější ze dvou." },
+        { label: "Základna oblačnosti a dohlednost", text: "Výška základny oblaků a horizontální dohlednost, dvě veličiny, které rozhodují, zda let zůstává vizuální, nebo přechází na přístroje." },
+        { label: "Vítr a tlak", text: "Přízemní vítr a nárazy s kontextem bočního větru pro dráhu, a také tlak QNH pro nastavení výškoměru." },
+      ],
+    },
+    climate: {
+      lead: "Zobrazení klimatu ukazuje dlouhodobé průměry místa: jak vypadá typický měsíc, nejen nejbližší dny. Je to pozadí, které naznačuje, zda je dnes neobvykle teplo, vlhko nebo klidno, a staví na desetiletích reanalyzovaných dat. Tři témata:",
+      groups: [
+        { label: "Teplotní normály", text: "Průměrné maximální a minimální teploty měsíc po měsíci během roku, abyste jedním pohledem zachytili sezonní tvar místa." },
+        { label: "Déšť a vlhké měsíce", text: "Typické srážky v jednotlivých měsících a které měsíce jsou nejsušší a nejvlhčí — klíčové při plánování cest a prací venku." },
+        { label: "Nejlepší měsíce", text: "Nejteplejší, nejchladnější a nejdeštivější měsíce přímo zvýrazněné, aby extrémy roku udeřily do očí bez čtení grafu." },
+      ],
+    },
+    history: {
+      lead: "Zobrazení historie se ohlíží na poslední týdny počasí místa: denní maxima, minima a srážky, které skutečně nastaly, se zvýrazněním nejteplejších, nejchladnějších a nejdeštivějších dnů. Je to kontext, který říká, zda bylo uplynulé období neobvyklé a na čem staví předpověď. Tři témata:",
+      groups: [
+        { label: "Maxima a minima", text: "Nedávná řada denních maximálních a minimálních teplot pro vaši přesnou polohu — poslední týdny jedním pohledem." },
+        { label: "Srážky", text: "Kolik deště v období skutečně spadlo, abyste posoudili, zda šlo o vlhkou, nebo suchou fázi." },
+        { label: "Výjimečné dny", text: "Nejteplejší, nejchladnější a nejdeštivější dny období přímo zvýrazněné, bez prohrabávání grafem." },
+      ],
+    },
+    hourly: {
+      lead: "Hodinové zobrazení rozkládá nejbližších 48 hodin, hodinu po hodině: rozlišení, které potřebujete, abyste vtěsnali cestu, běh nebo práci venku mezi déšť a vítr. Kompaktní pruh otevírá rychlý přehled; následuje úplná, exportovatelná tabulka se všemi poli. Tři témata:",
+      groups: [
+        { label: "Teplota po hodinách", text: "Skutečná a pocitová teplota pro každou z nejbližších 48 hodin, abyste přesně viděli, kdy se otepluje nebo ochlazuje." },
+        { label: "Načasování deště", text: "Pravděpodobnost a množství deště hodinu po hodině — rozdíl mezi tím, zda vás zaskočí, a čekáním deset minut." },
+        { label: "Vítr a export", text: "Rychlost větru, nárazy a směr po hodinách, a také export CSV celé tabulky pro vlastní analýzy." },
+      ],
+    },
+    longrange: {
+      lead: "Dlouhodobé zobrazení prodlužuje výhled na 35 dní pro vaše místo pomocí souboru (ensemble) — mnoha běhů modelu najednou — a hlavně ukazuje, jak je jistý. Rozšiřující se kužel jistoty jasně ukazuje, že vzdálený horizont je signál, ne slib, abyste plánovali bez přílišného spoléhání na poslední týdny. Tři témata:",
+      groups: [
+        { label: "Trend na 35 dní", text: "Teplotní trend souboru až do 35 dní, abyste zachytili tvar nadcházejících týdnů namísto jediné deterministické křivky." },
+        { label: "Výhled srážek", text: "Tendence vlhko/sucho v průběhu období, abyste včas rozpoznali delší deštivé nebo stabilní fáze." },
+        { label: "Jistota", text: "Kužel, který se s horizontem rozšiřuje a upřímně ukazuje, kde je výhled pevný a kde je jen trend." },
+      ],
+    },
+    map: {
+      lead: "Mapa počasí pokládá animovaný srážkový radar plus vrstvy větru, teploty a oblačnosti na interaktivní celosvětovou základní mapu, kterou můžete posouvat a přibližovat. Styl základní mapy a povětrnostní vrstva jsou nezávislé a každý pohled je sdílitelný odkaz — pošlete někomu přesně tu mapu, kterou sledujete. Tři témata:",
+      groups: [
+        { label: "Vrstvy", text: "Animovaný srážkový radar plus vrstvy větru, teploty a oblačnosti, které můžete zapnout nad libovolným regionem, abyste viděli vzor, ne jen jeden bod." },
+        { label: "Města", text: "Značky měst s podmínkami v reálném čase, takže mapa slouží i jako rychlý přehled více měst." },
+        { label: "Sdílitelné pohledy", text: "Styl, vrstva a zvýrazněná města jsou zakódovány v adrese URL, takže libovolný stav mapy lze uložit nebo sdílet." },
+      ],
+    },
+    outlook: {
+      lead: "Zobrazení výhledu ukazuje nejbližších 16 dní celé země jedním pohledem: teplotní mapu denních maxim, minim, podmínek a šance na déšť, se sdílitelnou adresou URL pro každou zemi a den. Je to pohled pro rozhodování, kdy a kam se cesta hodí, nejen co přináší dnešek. Tři témata:",
+      groups: [
+        { label: "16denní teplotní mapa", text: "Nadcházející dva týdny zobrazené jako barevná teplotní mapa, aby teplé a studené fáze v celé zemi hned vynikly." },
+        { label: "Denní detail", text: "Maxima, minima, podmínky a šance na déšť pro každý den bez ztráty celkového obrazu." },
+        { label: "Sdílitelné odkazy", text: "Každá země a den mají vlastní adresu URL (například /outlook/<země>/tomorrow), takže konkrétní výhled lze uložit nebo poslat." },
+      ],
+    },
+    severe: {
+      lead: "Zobrazení nebezpečného počasí spojuje oficiální výstrahy národních meteorologických služeb s modelovým odhadem rizika pro vaše místo, takže jediný pohled řekne, zda nadcházející hodiny vyžadují pozornost. Začíná aktivními výstrahami, poté základním rizikem bouřek, větru a horka. Tři témata:",
+      groups: [
+        { label: "Oficiální výstrahy", text: "Aktivní výstrahy z národních služeb (DWD, NWS, JMA a MeteoAlarm po celé Evropě), s jejich závažností a časovým oknem, které pokrývají." },
+        { label: "Riziko bouřek a větru", text: "Modelový odhad energie bouřek a potenciálu škodlivého větru, abyste viděli rostoucí riziko ještě před vydáním výstrahy." },
+        { label: "Horko a další", text: "Tepelný stres a další signály nebezpečí, které doplňují oficiální výstrahy pro úplnější obraz." },
+      ],
+    },
+    travel: {
+      lead: "Cestovní zobrazení odpovídá na jinou otázku než běžná předpověď: ne jaké je počasí tady, ale kde je právě teď dobře. Řadí města, pláže a lyžařská střediska podle podmínek v reálném čase a umožňuje porovnávat kandidáty, takže cíl přichází za vámi. Tři témata:",
+      groups: [
+        { label: "Teď nejlépe", text: "Rychlé výběry «nejlepší počasí dnes» v reálném čase mezi městy, plážemi a lyžařskými středisky, aby se slunečný cíl objevil okamžitě." },
+        { label: "Porovnat", text: "Postavte kandidátské cíle vedle sebe podle kritérií důležitých pro cestu — teplo, slunce a déšť." },
+        { label: "V okolí a objevování", text: "Objevte místa blízko bodu zájmu, seřazená podle toho, jak příjemné je počasí pro pobyt venku." },
+      ],
+    },
+    copilot: {
+      lead: "Povětrnostní kopilot vám umožňuje ptát se na předpověď běžným jazykem — «budu dnes odpoledne potřebovat deštník?», «který den je tento týden nejlepší na natření plotu?» — a odpovídá z dat modelu v reálném čase namísto toho, aby vás nutil číst graf. Vedle odpovědí nabízí praktická doporučení pro váš den. Tři témata:",
+      groups: [
+        { label: "Ptejte se na cokoli", text: "Otázky běžným jazykem o teplotě, dešti, větru nebo nejlepším čase pro aktivitu s přímou odpovědí." },
+        { label: "Podložené odpovědi", text: "Odpovědi se opírají o stejná data povětrnostních modelů v reálném čase jako zbytek aplikace, ne o dohady." },
+        { label: "Doporučení", text: "Praktické návrhy pro den — kdy vyrazit, co si vzít — odvozené z aktuální předpovědi." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -1628,6 +1710,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Na čo sa môžem spýtať poveternostného kopilota?", a: "Spýtajte sa na čokoľvek o predpovedi bežným jazykom — či potrebujete dáždnik, najlepší deň na prácu vonku, kedy vietor zoslabne — a odpovie priamo z údajov modelu v reálnom čase pre vaše miesto." },
       { q: "Sú odpovede založené na skutočných predpovedných údajoch?", a: "Áno. Kopilot sa opiera o rovnaké údaje numerických modelov počasia (cez Open-Meteo) ako zvyšok aplikácie, takže odpovede odrážajú skutočnú aktuálnu predpoveď, nie všeobecné dohady." },
       { q: "Dáva aj odporúčania?", a: "Popri priamych odpovediach ponúka praktické odporúčania na váš deň — napríklad najlepšie okno na to, aby ste vyrazili — odvodené z aktuálnej predpovede." },
+    ],
+  },
+  cs: {
+    aviation: [
+      { q: "Co znamenají letové kategorie VFR, MVFR, IFR a LIFR?", a: "Klasifikují letové podmínky podle odhadnuté základny oblačnosti a dohlednosti: VFR je jasno, MVFR mezní, IFR vyžaduje přístroje a LIFR je nejvíce omezující. Panel vždy zobrazuje omezenější ze dvou." },
+      { q: "Jak se odhaduje základna oblačnosti a dohlednost?", a: "Pocházejí z výstupů numerických modelů počasí přes Open-Meteo: výška základny oblaků a horizontální dohlednost pro vaši přesnou polohu. Jsou to modelové odhady pro plánování, ne pozorovaný METAR z letiště." },
+      { q: "Nahrazuje to oficiální letecký meteorologický briefing?", a: "Ne. Je to pomůcka pro plánování vypočítaná z předpovědních modelů. Před letem si vždy vyžádejte oficiální briefing METAR, TAF a NOTAM od své letecké autority." },
+      { q: "Odkud data pocházejí a jak často se aktualizují?", a: "Počítají se z dat numerických modelů počasí přes Open-Meteo a aktualizují se automaticky, přičemž odrážejí nejnovější dostupný běh modelu pro zvolené místo." },
+    ],
+    climate: [
+      { q: "Co jsou klimatické normály?", a: "Klimatické normály jsou dlouhodobé průměry — obvykle za přibližně 30 let — teploty, srážek a dalších proměnných pro místo. Popisují obvyklé podmínky každého měsíce, na rozdíl od konkrétní předpovědi." },
+      { q: "Čím se to liší od předpovědi?", a: "Předpověď předpovídá skutečné počasí nejbližších dnů; zobrazení klimatu ukazuje typické, zprůměrované podmínky každého měsíce. Zobrazení klimatu použijte pro plánování měsíce dopředu a předpověď pro nejbližší dny." },
+      { q: "Odkud pocházejí klimatická data?", a: "Jsou odvozena z reanalyzovaných dat (ERA5) přes Open-Meteo, která spojují desetiletí pozorování a modelových výstupů do souvislého dlouhodobého záznamu pro libovolné souřadnice." },
+    ],
+    history: [
+      { q: "Jak daleko zpět sahá historie počasí?", a: "Toto zobrazení se soustředí na poslední týdny denního počasí pro vaše místo a zvýrazňuje nejteplejší, nejchladnější a nejdeštivější dny tohoto období, abyste viděli, jak proběhla nedávná fáze." },
+      { q: "Jsou to naměřená, nebo modelovaná data?", a: "Hodnoty pocházejí z reanalýzy: kombinace pozorování a modelu počasí, která poskytuje souvislý záznam pro libovolné souřadnice, i tam, kde nebyla stanice. Je to nejlepší dostupný odhad toho, co se skutečně stalo." },
+      { q: "Odkud data pocházejí?", a: "Historické hodnoty se poskytují přes reanalyzační archiv Open-Meteo pro vaši přesnou polohu." },
+    ],
+    hourly: [
+      { q: "Kolik hodin pokrývá hodinová předpověď?", a: "Pokrývá nejbližších 48 hodin v hodinových krocích, s teplotou, pocitovou teplotou, pravděpodobností a množstvím deště, větrem, nárazy a směrem pro každou hodinu." },
+      { q: "Mohu exportovat hodinová data?", a: "Ano. Úplná hodinová tabulka obsahuje export CSV, abyste hodnoty otevřeli v tabulkovém procesoru nebo je zapojili do vlastních analýz." },
+      { q: "Jak často se aktualizuje?", a: "Aktualizuje se automaticky z nejnovějšího běhu numerického modelu počasí přes Open-Meteo pro vaši přesnou polohu." },
+    ],
+    longrange: [
+      { q: "Jak spolehlivá je předpověď na 35 dní?", a: "První dny jsou nejspolehlivější; přesnost s horizontem klesá. Proto zobrazení ukazuje soubor s kuželem jistoty, který se rozšiřuje směrem k 35. dni — vzdálený horizont berte jako trend, ne jako přesnou předpověď." },
+      { q: "Co znamená kužel jistoty?", a: "Zobrazuje nejistotu předpovědi: úzký pás znamená, že členové souboru se většinou shodují, široký, že se rozcházejí. Pás se přirozeně rozšiřuje, jak se horizont vzdaluje." },
+      { q: "Odkud data pocházejí?", a: "Trend souboru se počítá z dat numerických modelů počasí přes Open-Meteo a aktualizuje se automaticky pro vaši přesnou polohu." },
+    ],
+    map: [
+      { q: "Jaké vrstvy může mapa počasí zobrazit?", a: "Překrývá animovaný srážkový radar plus vrstvy větru, teploty a oblačnosti na interaktivní celosvětové základní mapě, se značkami měst pro podmínky v reálném čase. Styl základní mapy a povětrnostní vrstva jsou nezávislé osy, které můžete libovolně kombinovat." },
+      { q: "Mohu sdílet konkrétní pohled na mapu?", a: "Ano. Styl, vrstva a zvýrazněná města se ukládají do adresy URL, takže můžete uložit nebo poslat odkaz, který znovu otevře přesně tutéž mapu." },
+      { q: "Odkud pocházejí data mapy?", a: "Povětrnostní vrstvy a podmínky měst se počítají z dat numerických modelů počasí přes Open-Meteo; základní mapa je standardní vektorová mapa." },
+    ],
+    outlook: [
+      { q: "Co zobrazuje 16denní výhled?", a: "Zobrazuje celostátní teplotní mapu nejbližších 16 dní — denní maxima, minima, podmínky a šanci na déšť — pro porovnávání dnů a regionů jedním pohledem namísto jednoho místa naráz." },
+      { q: "Mohu odkázat na konkrétní zemi a den?", a: "Ano. Výhled používá sdílitelné adresy URL jako /outlook/<země> a /outlook/<země>/tomorrow, takže libovolný pohled země a dne lze uložit nebo sdílet." },
+      { q: "Jak spolehlivý je vzdálený konec výhledu?", a: "Jako u každé prodloužené předpovědi jsou první dny nejspolehlivější a jistota klesá směrem k 16. dni. Vzdálenější dny berte jako trend pro plánování, ne jako přesnou předpověď." },
+    ],
+    severe: [
+      { q: "Odkud pocházejí oficiální výstrahy počasí?", a: "Výstrahy pocházejí z národních služeb — DWD (Německo), NWS (USA), JMA (Japonsko) a MeteoAlarm po celé Evropě — s odvozenými signály jinde. Každá výstraha zobrazuje svou závažnost a časové okno, které pokrývá." },
+      { q: "Je to oficiální výstražná služba?", a: "Pro pohodlí agreguje a zobrazuje oficiální výstrahy vedle modelového odhadu rizika, ale u rozhodnutí ohrožujících život se vždy řiďte pokyny své národní meteorologické služby a místních úřadů." },
+      { q: "Jak často se aktualizuje?", a: "Aktualizuje se automaticky pro vaše místo, načítá nejnovější výstrahy a přepočítává modelové riziko z nejnovějšího běhu modelu." },
+    ],
+    travel: [
+      { q: "Jak cestovní zobrazení rozhoduje, kde je nejlepší počasí?", a: "Řadí města, pláže a lyžařská střediska podle podmínek v reálném čase — teplo, slunce, déšť a vítr — pomocí stejných numerických modelů počasí jako předpověď, takže žebříček odráží aktuální situaci, ne průměry." },
+      { q: "Mohu porovnat cíle?", a: "Ano. Kandidátské cíle můžete postavit vedle sebe podle kritérií důležitých pro cestu a vidět blízká místa seřazená podle toho, jak příjemná jsou právě teď." },
+      { q: "Odkud data pocházejí?", a: "Všechny podmínky a žebříčky se počítají z dat numerických modelů počasí přes Open-Meteo a aktualizují se automaticky." },
+    ],
+    copilot: [
+      { q: "Na co se mohu zeptat povětrnostního kopilota?", a: "Zeptejte se na cokoli o předpovědi běžným jazykem — zda potřebujete deštník, nejlepší den na práci venku, kdy vítr zeslábne — a odpoví přímo z dat modelu v reálném čase pro vaše místo." },
+      { q: "Jsou odpovědi založené na skutečných předpovědních datech?", a: "Ano. Kopilot se opírá o stejná data numerických modelů počasí (přes Open-Meteo) jako zbytek aplikace, takže odpovědi odrážejí skutečnou aktuální předpověď, ne obecné dohady." },
+      { q: "Dává i doporučení?", a: "Vedle přímých odpovědí nabízí praktická doporučení pro váš den — například nejlepší okno k tomu, abyste vyrazili — odvozená z aktuální předpovědi." },
     ],
   },
 };
