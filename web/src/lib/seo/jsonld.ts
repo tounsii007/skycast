@@ -290,6 +290,84 @@ export function datasetLd(opts: {
   };
 }
 
+/**
+ * schema.org Festival (a subtype of Event) — for the dedicated Oktoberfest page. Carries
+ * the real edition start/end dates, the fixed venue (with address + geo) and a short
+ * description, so Google can show an event rich result / knowledge panel and understand the
+ * page is about a specific, dated celebration rather than a generic weather page.
+ */
+export function festivalEventLd(opts: {
+  name: string;
+  path: string;
+  startDate: string; // ISO date
+  endDate: string; // ISO date
+  description: string;
+  venueName: string;
+  street: string;
+  postalCode: string;
+  city: string;
+  countryCode: string;
+  lat: number;
+  lon: number;
+  image?: string;
+}): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Festival",
+    name: opts.name,
+    startDate: opts.startDate,
+    endDate: opts.endDate,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    description: opts.description,
+    url: `${SITE_URL}${opts.path}`,
+    ...(opts.image ? { image: opts.image } : {}),
+    location: {
+      "@type": "Place",
+      name: opts.venueName,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: opts.street,
+        postalCode: opts.postalCode,
+        addressLocality: opts.city,
+        addressCountry: opts.countryCode,
+      },
+      geo: { "@type": "GeoCoordinates", latitude: opts.lat, longitude: opts.lon },
+    },
+    organizer: { "@type": "Organization", name: `City of ${opts.city}` },
+    isAccessibleForFree: true,
+  };
+}
+
+/**
+ * WebApplication node for the interactive TOOL pages (/pro board, /map, …). These
+ * are apps, not articles, so a SoftwareApplication/WebApplication tells Google the
+ * URL is a free browser tool (feature list + category), which suits its intent
+ * better than a bare WebPage. Linked to the site Organization as its provider.
+ */
+export function softwareAppLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  /** Short feature bullets shown as featureList (e.g. the board's metric groups). */
+  features?: string[];
+}): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: opts.name,
+    url: `${SITE_URL}${opts.path}`,
+    description: opts.description,
+    applicationCategory: "WeatherApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript.",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    ...(opts.features && opts.features.length ? { featureList: opts.features } : {}),
+  };
+}
+
 export function faqLd(qas: Array<{ q: string; a: string }>): object {
   return {
     "@context": "https://schema.org",

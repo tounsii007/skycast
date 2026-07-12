@@ -1,0 +1,304 @@
+"use client";
+
+// Dedicated, data-rich client view for the Oktoberfest page (special-cased in
+// event-weather/[slug]). The server fetches the fest edition dates + a per-day weather
+// series (climatology, upgraded to a live forecast near the date) and emits English
+// JSON-LD; this renders the user-facing content in the APP locale (useLocale), so a
+// German user sees German while Googlebot (default 'en') sees English matching the LD.
+import Link from "next/link";
+import { m as motion, useReducedMotion } from "framer-motion";
+import { CalendarDays, MapPin, Clock, Users, Beer, Droplets, Wind, Cloud, Sun, Moon } from "lucide-react";
+import { useLocale } from "@/lib/i18n";
+import { useLocation } from "@/lib/location-context";
+import { dtf } from "@/lib/intl-cache";
+import { fmtNum, fmtSpeed, fmtTemp, compass } from "@/lib/units";
+import { hotCls, hotStyle } from "@/lib/hot";
+import { localizedCondition } from "@/lib/weather-codes";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { AdInArticle } from "@/components/ads";
+import { OktoberfestScene } from "@/components/seo/OktoberfestScene";
+import type { FestDay } from "@/lib/seo/oktoberfest";
+
+export interface OktoberfestFacts {
+  firstHeld: number;
+  visitorsMillions: number;
+  areaHectares: number;
+  bigTents: number;
+  tappingHour: number;
+}
+export interface OktoberfestVenue {
+  name: string; city: string; country: string; countryCode: string;
+  street: string; postalCode: string; lat: number; lon: number;
+}
+export interface OktoberfestViewProps {
+  year: number;
+  start: string; // ISO
+  end: string; // ISO
+  /** Whole-number days since UTC epoch for today, start and end — computed on the server so
+   *  the countdown is deterministic (no client clock skew / hydration mismatch). */
+  todayEpochDay: number;
+  days: FestDay[];
+  facts: OktoberfestFacts;
+  venue: OktoberfestVenue;
+  /** Ready-built href to the host city's weather page (server-computed), or null. */
+  cityHref: string | null;
+  children?: React.ReactNode;
+}
+
+const round = (n: number) => Math.round(n);
+const interp = (s: string, p: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k) => String(p[k] ?? ""));
+const epochDay = (iso: string) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
+
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
+
+export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, venue, cityHref, children }: OktoberfestViewProps) {
+  const { t, tag, code } = useLocale();
+  const { units } = useLocation();
+  const reduce = useReducedMotion() ?? false;
+  const item = {
+    hidden: { opacity: reduce ? 1 : 0, y: reduce ? 0 : 12 },
+    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: [0.2, 0.8, 0.2, 1] as const } },
+  };
+
+  const lCity = localizedCity(venue.city, code);
+  const lCountry = localizedCountry(venue.countryCode, code, venue.country);
+
+  const dfLong = dtf(tag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const dfRange = dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" });
+  const dfWeekday = dtf(tag, { weekday: "short", timeZone: "UTC" });
+  const dfDay = dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" });
+  const D = (iso: string) => new Date(`${iso}T00:00:00Z`);
+
+  const startED = epochDay(start);
+  const endED = epochDay(end);
+  const durationDays = endED - startED + 1;
+  const daysUntil = startED - todayEpochDay;
+
+  // Countdown copy: upcoming / happening now / just finished.
+  const countdown =
+    daysUntil > 0
+      ? interp(t("okt.countdownIn"), { days: fmtNum(daysUntil, tag) })
+      : todayEpochDay <= endED
+        ? t("okt.countdownNow")
+        : t("okt.countdownEnded");
+
+  // Fest-wide averages for the "what to expect" band (ignore null cards).
+  const nums = (sel: (d: FestDay) => number | null) => days.map(sel).filter((x): x is number => x != null);
+  const avg = (a: number[]) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
+  const avgMax = avg(nums((d) => d.tempMax));
+  const avgMin = avg(nums((d) => d.tempMin));
+  const avgRainProb = avg(nums((d) => d.rainProb));
+  const avgWind = avg(nums((d) => d.windMax));
+  // Expected number of rainy days = Σ daily rain probability (honest vs. counting every
+  // day over a loose threshold, which overstates it for a climatologically damp fortnight).
+  const wetDays = Math.round(nums((d) => d.rainProb).reduce((s, x) => s + x, 0) / 100);
+  const anyLive = days.some((d) => d.source === "forecast");
+
+  // FAQ (localized) — the SAME params the server feeds the English JSON-LD.
+  const fp = {
+    year,
+    city: lCity,
+    country: lCountry,
+    start: dfLong.format(D(start)),
+    end: dfLong.format(D(end)),
+    max: avgMax != null ? fmtTemp(avgMax, units, true, tag) : "—",
+    min: avgMin != null ? fmtTemp(avgMin, units, true, tag) : "—",
+    wet: wetDays,
+    total: days.length,
+  };
+  const faqs = [
+    { q: interp(t("okt.faqQ1"), fp), a: interp(t("okt.faqA1"), fp) },
+    { q: interp(t("okt.faqQ2"), fp), a: interp(t("okt.faqA2"), fp) },
+    { q: interp(t("okt.faqQ3"), fp), a: interp(t("okt.faqA3"), fp) },
+  ];
+
+  const night = false;
+
+  return (
+    <motion.div className="space-y-5 pb-6" variants={container} initial="hidden" animate="show">
+      <motion.nav variants={item} className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
+        <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`/country/germany`} className="transition hover:text-ink">{lCountry}</Link>
+        <span className="mx-1.5 opacity-40">/</span>
+        <span className="text-ink-soft">{t("okt.crumb")} {year}</span>
+      </motion.nav>
+
+      {/* Hero — animated Bavarian scene with the title + dates overlaid. */}
+      <motion.header variants={item} className="relative">
+        <OktoberfestScene night={night} />
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-end rounded-3xl bg-gradient-to-t from-black/55 via-black/10 to-transparent p-5">
+          <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow sm:text-4xl">
+            {interp(t("okt.title"), { year })}
+          </h1>
+          <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/90">
+            <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" aria-hidden="true" />{dfRange.format(D(start))} – {dfLong.format(D(end))}</span>
+            <span className="inline-flex items-center gap-1.5"><MapPin className="size-4" aria-hidden="true" />{venue.name}, {lCity}</span>
+          </p>
+          <span className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+            <Clock className="size-3.5" aria-hidden="true" />{countdown}
+          </span>
+        </div>
+      </motion.header>
+
+      <motion.p variants={item} className="max-w-3xl text-sm leading-relaxed text-ink-soft">
+        {interp(t("okt.lead"), { year, city: lCity, country: lCountry, first: facts.firstHeld })}
+      </motion.p>
+
+      {/* Facts strip */}
+      <motion.dl variants={item} className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {([
+          [CalendarDays, t("okt.factDates"), `${dfDay.format(D(start))} – ${dfDay.format(D(end))}`],
+          [Clock, t("okt.factDuration"), interp(t("okt.daysVal"), { n: durationDays })],
+          [MapPin, t("okt.factVenue"), `${venue.name}, ${lCity}`],
+          [Users, t("okt.factVisitors"), interp(t("okt.visitorsVal"), { n: facts.visitorsMillions })],
+        ] as const).map(([Icon, k, v]) => (
+          <div key={k} className="inset-surface rounded-2xl px-3.5 py-3">
+            <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
+              <Icon className="size-3.5 text-brand" aria-hidden="true" />{k}
+            </dt>
+            <dd className="mt-1 text-sm font-semibold text-ink">{v}</dd>
+          </div>
+        ))}
+      </motion.dl>
+
+      <motion.div variants={item}><AdInArticle /></motion.div>
+
+      {/* What to expect — fest-wide averages */}
+      {avgMax != null && (
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.expectTitle")}>
+          <h2 className="text-sm font-semibold text-ink">{t("okt.expectTitle")}</h2>
+          <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-soft">
+            {interp(t("okt.expectBody"), {
+              city: lCity,
+              max: fmtTemp(avgMax, units, true, tag),
+              min: avgMin != null ? fmtTemp(avgMin, units, true, tag) : "—",
+              wet: wetDays,
+              total: days.length,
+            })}
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {([
+              [Sun, t("okt.avgHigh"), avgMax != null ? fmtTemp(avgMax, units, true, tag) : "—"],
+              [Moon, t("okt.avgLow"), avgMin != null ? fmtTemp(avgMin, units, true, tag) : "—"],
+              [Droplets, t("okt.rainChance"), avgRainProb != null ? `${fmtNum(round(avgRainProb), tag)}%` : "—"],
+              [Wind, t("okt.avgWind"), avgWind != null ? `${fmtSpeed(avgWind, units, tag)} ${units === "imperial" ? "mph" : "km/h"}` : "—"],
+            ] as const).map(([Icon, k, v]) => (
+              <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
+                <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
+                  <Icon className="size-3.5 text-brand" aria-hidden="true" />{k}
+                </dt>
+                <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
+              </div>
+            ))}
+          </div>
+        </motion.section>
+      )}
+
+      {/* Day-by-day weather grid — one card per fest day */}
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("okt.gridTitle"), { year })}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold text-ink">{interp(t("okt.gridTitle"), { year })}</h2>
+          <span className="text-[11px] text-ink-dim">{anyLive ? t("okt.gridSubLive") : t("okt.gridSubTypical")}</span>
+        </div>
+        <motion.div
+          className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4"
+          variants={container}
+          initial="hidden"
+          animate="show"
+        >
+          {days.map((d) => (
+            <motion.article key={d.date} variants={item} className="inset-surface flex flex-col gap-2 rounded-2xl p-3">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{dfWeekday.format(D(d.date))}</div>
+                  <div className="text-sm font-semibold text-ink">{dfDay.format(D(d.date))}</div>
+                </div>
+                <span
+                  className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-white/10 text-ink-dim"}`}
+                >
+                  {d.source === "forecast" ? t("okt.badgeForecast") : t("okt.badgeTypical")}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {d.weatherCode != null && <WeatherIcon code={d.weatherCode} className="size-7 text-ink-soft" />}
+                <div className="min-w-0">
+                  {d.weatherCode != null && (
+                    <div className="truncate text-xs text-ink-soft">{localizedCondition(d.weatherCode, code)}</div>
+                  )}
+                  <div className="tnum text-base font-semibold text-ink">
+                    <span className={hotCls("", d.tempMax ?? 0)} style={hotStyle(d.tempMax ?? 0)}>
+                      {d.tempMax != null ? fmtTemp(d.tempMax, units, false, tag) : "—"}°
+                    </span>
+                    <span className="ml-1 text-sm font-normal text-ink-dim">
+                      {d.tempMin != null ? fmtTemp(d.tempMin, units, false, tag) : "—"}°
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <dl className="mt-0.5 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-ink-soft">
+                <div className="flex items-center gap-1" title={t("okt.metricRain")}>
+                  <Droplets className="size-3.5 text-brand" aria-hidden="true" />
+                  <span className="tnum">{d.rainProb != null ? `${fmtNum(round(d.rainProb), tag)}%` : "—"}</span>
+                </div>
+                <div className="flex items-center gap-1" title={t("okt.metricWind")}>
+                  <Wind className="size-3.5 text-brand" aria-hidden="true" />
+                  <span className="tnum">
+                    {d.windMax != null ? fmtSpeed(d.windMax, units, tag) : "—"}
+                    {d.windDir != null ? ` ${compass(d.windDir)}` : ""}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1" title={t("okt.metricClouds")}>
+                  <Cloud className="size-3.5 text-brand" aria-hidden="true" />
+                  <span className="tnum">{d.cloudCover != null ? `${fmtNum(round(d.cloudCover), tag)}%` : "—"}</span>
+                </div>
+                <div className="flex items-center gap-1" title={t("okt.metricRainMm")}>
+                  <span className="text-brand" aria-hidden="true">≈</span>
+                  <span className="tnum">{d.rainMm != null ? `${fmtNum(d.rainMm, tag)} mm` : "—"}</span>
+                </div>
+              </dl>
+            </motion.article>
+          ))}
+        </motion.div>
+        <p className="mt-3 text-[11px] leading-relaxed text-ink-dim">{t("okt.gridNote")}</p>
+      </motion.section>
+
+      {/* Venue */}
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.whereTitle")}>
+        <h2 className="text-sm font-semibold text-ink">{t("okt.whereTitle")}</h2>
+        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink-soft">
+          {interp(t("okt.whereBody"), { venue: venue.name, area: facts.areaHectares, city: lCity, country: lCountry, tents: facts.bigTents })}
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/8 px-3 py-1.5 text-ink-soft">
+            <MapPin className="size-3.5 text-brand" aria-hidden="true" />{venue.name}, {venue.postalCode} {lCity}
+          </span>
+          {cityHref && (
+            <Link href={cityHref} className="inline-flex items-center gap-1.5 rounded-full bg-brand/15 px-3 py-1.5 font-medium text-brand transition hover:bg-brand/25">
+              <Beer className="size-3.5" aria-hidden="true" />{interp(t("okt.cityWeatherLink"), { city: lCity })}
+            </Link>
+          )}
+        </div>
+      </motion.section>
+
+      {/* FAQ — mirrors the JSON-LD emitted by the server (same templates, localized here). */}
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("ev.faqHeading")}>
+        <h2 className="text-sm font-semibold text-ink">{t("ev.faqHeading")}</h2>
+        <div className="mt-3 divide-y divide-white/[0.06]">
+          {faqs.map((f, i) => (
+            <details key={i} className="group py-3 first:pt-0 last:pb-0">
+              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{f.q}</summary>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </motion.section>
+
+      {children && <motion.div variants={item}>{children}</motion.div>}
+    </motion.div>
+  );
+}

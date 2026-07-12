@@ -6,14 +6,17 @@ import { getClimateBrief } from "@/lib/climate-server";
 import { weatherKind } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { countryName, countrySlug } from "@/lib/seo/locations";
+import { trailLd, faqLd, geoPlaceLd, webPageLd, festivalEventLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { countryName, countrySlug, cityPath, nearestCityToCoord } from "@/lib/seo/locations";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { EXTRA } from "@/lib/i18n-extra";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { EventView, type ClimMonth, type EventLive } from "@/components/seo/EventView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { OktoberfestView } from "@/components/seo/OktoberfestView";
+import { currentEdition, THERESIENWIESE, OKTOBERFEST_FACTS, OKTOBERFEST_PATH } from "@/lib/seo/oktoberfest";
+import { getFestWeather } from "@/lib/oktoberfest-server";
 
 export const revalidate = 1800;
 
@@ -34,6 +37,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const e = EVENTS[slug];
   if (!e) return { title: "Event weather — not found" };
+
+  // Oktoberfest gets a dedicated, dated title/description (the real edition dates + venue).
+  if (slug === "oktoberfest") {
+    const ed = currentEdition();
+    const y = ed.year;
+    const fmt = (iso: string) => new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+    const title = `Oktoberfest ${y} Weather — Daily Forecast & What to Pack`;
+    const description = `Day-by-day weather for Oktoberfest ${y} on Munich's Theresienwiese (${fmt(ed.start)} – ${fmt(ed.end)}): typical temperature, rain, wind and cloud for every day of the fest, upgraded to a live forecast as it nears.`;
+    const canonical = `${SITE_URL}${OKTOBERFEST_PATH}`;
+    const images = ogCityImage(`Oktoberfest ${y}`, "Munich, Germany", "en", title);
+    return {
+      title,
+      description,
+      alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
+      twitter: { card: "summary_large_image", title, description, images },
+    };
+  }
+
   const title = `${e.name} Weather — Forecast & Typical Conditions`;
   const description = `Weather for ${e.name} in ${e.primary.city}, ${e.country} (${e.when}): the typical climate during the event plus live conditions when it is within range.`;
   const canonical = `${SITE_URL}/event-weather/${slug}`;
@@ -51,6 +73,8 @@ export default async function EventWeatherPage({ params }: Props) {
   const { slug } = await params;
   const e = EVENTS[slug];
   if (!e) notFound();
+
+  if (slug === "oktoberfest") return <OktoberfestPage />;
 
   const year = new Date().getUTCFullYear();
 
@@ -147,6 +171,94 @@ export default async function EventWeatherPage({ params }: Props) {
       >
         <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} countryCode={e.countryCode} />
       </EventView>
+      <FreshnessNote lang="en" />
+    </>
+  );
+}
+
+// Dedicated, data-rich Oktoberfest page: exact edition dates + a per-day weather series
+// (climatology, upgraded to a live forecast near the fest), a Festival Event graph and a
+// day-by-day Dataset. The user-facing content is localized client-side by OktoberfestView;
+// the JSON-LD below is English, matching what a default-'en' crawler sees.
+async function OktoberfestPage() {
+  const ed = currentEdition();
+  const { lat, lon, city, country, countryCode, name: venueName, street, postalCode } = THERESIENWIESE;
+
+  const days = await getFestWeather(ed, lat, lon);
+  const near = nearestCityToCoord(lat, lon);
+  const cityHref = near ? cityPath(near) : null;
+  // Whole-number epoch-day for today (UTC), computed from an ISO date so it stays a pure
+  // expression (no Date.now()) — feeds the client countdown deterministically.
+  const todayEpochDay = Math.floor(Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`) / 86_400_000);
+
+  // Fest-wide English averages for the JSON-LD FAQ (mirror OktoberfestView's client maths).
+  const pick = (sel: (d: (typeof days)[number]) => number | null) => days.map(sel).filter((x): x is number => x != null);
+  const meanOf = (a: number[]) => (a.length ? Math.round(a.reduce((s, x) => s + x, 0) / a.length) : null);
+  const avgMax = meanOf(pick((d) => d.tempMax));
+  const avgMin = meanOf(pick((d) => d.tempMin));
+  const wetDays = Math.round(pick((d) => d.rainProb).reduce((s, x) => s + x, 0) / 100);
+  const fmtEn = (iso: string) => new Intl.DateTimeFormat("en", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const fmtEnY = (iso: string) => new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+
+  const P = { year: String(ed.year), city, country, start: fmtEn(ed.start), end: fmtEn(ed.end), venue: venueName, max: avgMax != null ? `${avgMax}°C` : "—", min: avgMin != null ? `${avgMin}°C` : "—", wet: String(wetDays), total: String(days.length) };
+  const faqs = [
+    { q: interp(EN["okt.faqQ1"], P), a: interp(EN["okt.faqA1"], P) },
+    { q: interp(EN["okt.faqQ2"], P), a: interp(EN["okt.faqA2"], P) },
+    { q: interp(EN["okt.faqQ3"], P), a: interp(EN["okt.faqA3"], P) },
+  ];
+
+  const title = `Oktoberfest ${ed.year} Weather`;
+  const description = `Day-by-day weather for Oktoberfest ${ed.year} on Munich's Theresienwiese (${fmtEnY(ed.start)} – ${fmtEnY(ed.end)}).`;
+  const ld = jsonLdScript([
+    trailLd([
+      { name: "Home", url: "" },
+      { name: countryName(countryCode), url: `/country/${countrySlug(countryCode)}` },
+      { name: `Oktoberfest ${ed.year} weather`, url: OKTOBERFEST_PATH },
+    ]),
+    festivalEventLd({
+      name: `Oktoberfest ${ed.year}`,
+      path: OKTOBERFEST_PATH,
+      startDate: ed.start,
+      endDate: ed.end,
+      description,
+      venueName,
+      street,
+      postalCode,
+      city,
+      countryCode,
+      lat,
+      lon,
+    }),
+    geoPlaceLd({ type: "Place", name: `${venueName} (Oktoberfest)`, path: OKTOBERFEST_PATH, lat, lon, countryCode }),
+    webPageLd({ path: OKTOBERFEST_PATH, name: title, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    datasetLd({
+      name: `Oktoberfest ${ed.year} daily weather`,
+      description: `Per-day typical and forecast weather (max/min temperature, rainfall, wind and cloud cover) for every day of Oktoberfest ${ed.year} in Munich, Germany.`,
+      path: OKTOBERFEST_PATH,
+      temporalCoverage: `${ed.start}/${ed.end}`,
+      spatialPlace: "Theresienwiese, Munich, Germany",
+      variables: ["temperature_2m_max", "temperature_2m_min", "precipitation_sum", "wind_speed_10m_max", "cloud_cover_mean"],
+      dateModified: new Date().toISOString(),
+    }),
+    faqLd(faqs),
+  ]);
+
+  return (
+    <>
+      <SetPagePlace name={city} countryCode={countryCode} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <OktoberfestView
+        year={ed.year}
+        start={ed.start}
+        end={ed.end}
+        todayEpochDay={todayEpochDay}
+        days={days}
+        facts={OKTOBERFEST_FACTS}
+        venue={{ name: venueName, city, country, countryCode, street, postalCode, lat, lon }}
+        cityHref={cityHref}
+      >
+        <NearbyCityLink lat={lat} lon={lon} countryCode={countryCode} />
+      </OktoberfestView>
       <FreshnessNote lang="en" />
     </>
   );

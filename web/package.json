@@ -1,6 +1,6 @@
 {
   "name": "weathervio",
-  "version": "1.6.16",
+  "version": "1.6.18",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
