@@ -392,6 +392,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Comfort e atmosfera", text: "Temperatura percepita, umidità, pressione, visibilità e un indice di rischio incendio." },
     ],
   },
+  pt: {
+    lead: "O painel meteorológico Pro transforma a previsão numérica da sua localização exata em 16 métricas especializadas: os sinais com que realmente planeiam operadores solares, pilotos, agricultores, navegantes e equipas de manutenção de campos. Cada valor é calculado em direto a partir da última execução de modelo via Open-Meteo e agrupado em cinco temas:",
+    groups: [
+      { label: "Energia solar e eólica", text: "Radiação solar de onda curta e uma estimativa de produção fotovoltaica, além de rajadas e vento a 80 m para o planeamento de turbinas e coberturas." },
+      { label: "Aviação", text: "Categorias de voo VFR / MVFR / IFR / LIFR consoante o teto de nuvens e a visibilidade, com a energia das trovoadas (CAPE) moderada pela probabilidade de chuva." },
+      { label: "Agricultura e solo", text: "Humidade do solo na zona radicular, temperatura do solo a 6 cm, evapotranspiração de referência (ET₀) e défice de pressão de vapor (VPD), com indicações claras de rega, sementeira e corte." },
+      { label: "Marinha", text: "Altura das ondas e da ondulação para condições costeiras e de mar aberto." },
+      { label: "Conforto e atmosfera", text: "Temperatura aparente, humidade, pressão, visibilidade e um índice de risco de incêndio." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */

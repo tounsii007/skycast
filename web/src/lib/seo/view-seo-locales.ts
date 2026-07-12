@@ -253,6 +253,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  pt: {
+    aviation: {
+      lead: "A vista de meteorologia de aviação condensa a previsão para um aeródromo ou qualquer coordenada nos sinais que um piloto consulta antes de um voo: a categoria de voo, o que a determina e o vento com que vai realmente aterrar. Cada valor é calculado em direto a partir da última execução do modelo via Open-Meteo e agrupado em três temas:",
+      groups: [
+        { label: "Categoria de voo", text: "VFR, MVFR, IFR ou LIFR consoante o teto de nuvens estimado e a visibilidade; o painel mostra sempre a mais limitativa das duas." },
+        { label: "Teto e visibilidade", text: "Altura da base das nuvens e visibilidade horizontal, os dois parâmetros que decidem se um voo se mantém visual ou passa a instrumentos." },
+        { label: "Vento e pressão", text: "Vento à superfície e rajadas com um contexto de vento cruzado para a pista, além da pressão QNH para o acerto altimétrico." },
+      ],
+    },
+    climate: {
+      lead: "A vista de clima mostra as médias de longo prazo de um local: como é um mês típico, e não apenas os próximos dias. É o pano de fundo que indica se hoje está invulgarmente quente, húmido ou calmo, e assenta em décadas de dados de reanálise. Três temas:",
+      groups: [
+        { label: "Normais de temperatura", text: "Temperaturas máximas e mínimas médias mês a mês ao longo do ano, para perceber num relance a forma sazonal de um local." },
+        { label: "Chuva e meses húmidos", text: "Precipitação típica por mês e quais os meses mais secos e mais húmidos — essencial para planear viagens e trabalhos ao ar livre." },
+        { label: "Melhores meses", text: "Os meses mais quentes, mais frios e mais chuvosos destacados diretamente, para que os extremos do ano saltem à vista sem ler um gráfico." },
+      ],
+    },
+    history: {
+      lead: "A vista de histórico revê as últimas semanas de tempo de um local: as máximas, mínimas e precipitações diárias que realmente ocorreram, com os dias mais quentes, mais frios e mais húmidos em destaque. É o contexto que indica se o período decorrido foi invulgar e em que assenta a previsão. Três temas:",
+      groups: [
+        { label: "Máximas e mínimas", text: "A série recente das temperaturas máximas e mínimas diárias para a sua localização exata: as últimas semanas num relance." },
+        { label: "Precipitação", text: "Quanta chuva caiu realmente no período, para avaliar se foi uma fase húmida ou seca." },
+        { label: "Dias marcantes", text: "Os dias mais quentes, mais frios e mais húmidos do período destacados diretamente, sem vasculhar um gráfico." },
+      ],
+    },
+    hourly: {
+      lead: "A vista horária desdobra as próximas 48 horas, hora a hora: a resolução necessária para encaixar uma deslocação, uma corrida ou um trabalho ao ar livre entre a chuva e o vento. Uma faixa compacta abre caminho para uma vista rápida; segue-se uma tabela completa e exportável, com todos os campos. Três temas:",
+      groups: [
+        { label: "Temperatura por hora", text: "Temperatura real e sensação térmica para cada uma das próximas 48 horas, para ver exatamente quando aquece ou arrefece." },
+        { label: "Momento da chuva", text: "Probabilidade e quantidade de chuva hora a hora — a diferença entre ser apanhado e esperar dez minutos." },
+        { label: "Vento e exportação", text: "Velocidade do vento, rajadas e direção por hora, além de uma exportação CSV da tabela completa para as suas análises." },
+      ],
+    },
+    longrange: {
+      lead: "A vista de longo prazo estende as perspetivas a 35 dias para o seu local através de um conjunto (ensemble) — muitas execuções do modelo em simultâneo — e, sobretudo, mostra o seu grau de confiança. Um cone de confiança que se alarga deixa claro que o prazo distante é um sinal, não uma promessa, para planear sem confiar demasiado nas últimas semanas. Três temas:",
+      groups: [
+        { label: "Tendência a 35 dias", text: "Tendência de temperatura do conjunto até 35 dias, para perceber a forma das semanas seguintes em vez de uma única curva determinista." },
+        { label: "Perspetiva de precipitação", text: "A tendência húmida/seca ao longo do período, para detetar cedo episódios chuvosos ou estáveis prolongados." },
+        { label: "Confiança", text: "Um cone que se alarga com o prazo, mostrando honestamente onde a perspetiva é sólida e onde é apenas uma tendência." },
+      ],
+    },
+    map: {
+      lead: "O mapa meteorológico coloca o radar de precipitação animado, além de camadas de vento, temperatura e nuvens, sobre um mapa base mundial e interativo que pode deslocar e ampliar. O estilo do mapa base e a camada meteorológica são independentes, e cada vista é uma ligação partilhável — envie a alguém exatamente o mapa que está a ver. Três temas:",
+      groups: [
+        { label: "Camadas", text: "Radar de precipitação animado, além de camadas de vento, temperatura e nuvens, que pode ativar sobre qualquer região para ver o padrão, e não apenas um ponto." },
+        { label: "Cidades", text: "Marcadores de cidades com condições em direto, pelo que o mapa serve também de vista rápida a várias cidades." },
+        { label: "Vistas partilháveis", text: "O estilo, a camada e as cidades destacadas são codificados no URL, pelo que qualquer estado do mapa pode ser guardado nos favoritos ou partilhado." },
+      ],
+    },
+    outlook: {
+      lead: "A vista de perspetivas mostra os próximos 16 dias de um país inteiro num relance: um mapa de calor de máximas, mínimas, condições e probabilidade de chuva diárias, com um URL partilhável para cada país e dia. É a vista para decidir quando e onde uma viagem resulta, e não apenas o que o dia de hoje reserva. Três temas:",
+      groups: [
+        { label: "Mapa de calor a 16 dias", text: "A quinzena seguinte disposta como um mapa de calor a cores, para que as fases quentes e frias em todo o país se destaquem de imediato." },
+        { label: "Detalhe diário", text: "Máximas, mínimas, condições e probabilidade de chuva para cada dia, sem perder a visão de conjunto." },
+        { label: "Ligações partilháveis", text: "Cada país e dia tem o seu próprio URL (por exemplo, /outlook/<país>/tomorrow), pelo que uma perspetiva específica pode ser guardada ou enviada." },
+      ],
+    },
+    severe: {
+      lead: "A vista de fenómenos severos reúne os avisos oficiais dos serviços meteorológicos nacionais e uma leitura do risco baseada em modelos para o seu local, de modo que um só relance indica se as horas seguintes exigem atenção. Começa pelos alertas ativos e depois o risco subjacente de trovoada, vento e calor. Três temas:",
+      groups: [
+        { label: "Alertas oficiais", text: "Avisos ativos provenientes dos serviços nacionais (DWD, NWS, JMA e MeteoAlarm em toda a Europa), com a sua gravidade e a janela temporal que cobrem." },
+        { label: "Risco de trovoada e vento", text: "Uma leitura, baseada em modelos, da energia das trovoadas e do potencial de ventos danosos, para ver o risco crescer antes de ser emitido um aviso." },
+        { label: "Calor e mais", text: "O stress térmico e outros sinais de perigo que complementam os alertas oficiais para uma imagem mais completa." },
+      ],
+    },
+    travel: {
+      lead: "A vista de viagens responde a uma pergunta diferente da de uma previsão normal: não que tempo faz aqui, mas onde está bom neste momento. Classifica cidades, praias e estâncias de esqui segundo as condições em direto e permite comparar candidatos, de modo que o destino vem ter consigo. Três temas:",
+      groups: [
+        { label: "O melhor neste momento", text: "Seleções rápidas de «melhor tempo hoje» em direto, entre cidades, praias e estâncias de esqui, para que um destino soalheiro surja num instante." },
+        { label: "Comparar", text: "Coloque destinos candidatos lado a lado nos critérios que importam para uma viagem — calor, sol e chuva." },
+        { label: "Por perto e explorar", text: "Descubra locais próximos de um ponto de interesse, classificados segundo o quão agradável está o tempo para estar ao ar livre." },
+      ],
+    },
+    copilot: {
+      lead: "O copiloto meteorológico permite-lhe perguntar sobre a previsão em linguagem corrente — «preciso de guarda-chuva esta tarde?», «qual o melhor dia esta semana para pintar a vedação?» — e responde a partir de dados de modelo em direto em vez de o obrigar a ler um gráfico. A par das respostas, apresenta recomendações práticas para o seu dia. Três temas:",
+      groups: [
+        { label: "Pergunte o que quiser", text: "Perguntas em linguagem corrente sobre temperatura, chuva, vento ou o melhor momento para uma atividade, respondidas diretamente." },
+        { label: "Respostas fundamentadas", text: "As respostas assentam nos mesmos dados de modelos meteorológicos em direto que o resto da aplicação, e não em suposições." },
+        { label: "Recomendações", text: "Sugestões práticas para o dia — quando sair, o que levar — deduzidas da previsão atual." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -413,6 +495,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Cosa posso chiedere al copilota meteo?", a: "Chiedi qualsiasi cosa sulle previsioni in linguaggio naturale — se ti serve l'ombrello, il giorno migliore per un lavoro all'aperto, quando cala il vento — e risponde direttamente da dati di modello in tempo reale per il tuo luogo." },
       { q: "Le risposte si basano su dati previsionali reali?", a: "Sì. Il copilota si fonda sugli stessi dati di modelli meteo numerici (via Open-Meteo) del resto dell'app, così le risposte riflettono le previsioni attuali reali e non congetture generiche." },
       { q: "Dà anche consigli?", a: "Accanto alle risposte dirette, propone consigli pratici per la tua giornata — come la finestra migliore per uscire — ricavati dalle previsioni attuali." },
+    ],
+  },
+  pt: {
+    aviation: [
+      { q: "O que significam as categorias de voo VFR, MVFR, IFR e LIFR?", a: "Classificam as condições de voo consoante o teto de nuvens estimado e a visibilidade: VFR é limpo, MVFR marginal, IFR exige instrumentos e LIFR é o mais restritivo. O painel mostra sempre a mais limitativa das duas." },
+      { q: "Como são estimados o teto e a visibilidade?", a: "Provêm das saídas de modelos meteorológicos numéricos via Open-Meteo: altura da base das nuvens e visibilidade horizontal para a sua localização exata. São estimativas de modelo para planeamento, não um METAR observado no aeródromo." },
+      { q: "Isto substitui um briefing meteorológico aeronáutico oficial?", a: "Não. É um apoio ao planeamento calculado a partir de modelos de previsão. Obtenha sempre o briefing oficial METAR, TAF e NOTAM da sua autoridade aeronáutica antes do voo." },
+      { q: "De onde vêm os dados e com que frequência são atualizados?", a: "São calculados a partir de dados de modelos meteorológicos numéricos via Open-Meteo e atualizam-se automaticamente, refletindo a última execução de modelo disponível para o local escolhido." },
+    ],
+    climate: [
+      { q: "O que são as normais climáticas?", a: "As normais climáticas são médias de longo prazo — normalmente de cerca de 30 anos — de temperatura, precipitação e outras variáveis de um local. Descrevem as condições habituais de cada mês, ao contrário de uma previsão específica." },
+      { q: "Em que difere isto da previsão?", a: "A previsão prevê o tempo real dos próximos dias; a vista de clima mostra as condições típicas e médias de cada mês. Use a vista de clima para planear com meses de antecedência e a previsão para os dias seguintes." },
+      { q: "De onde vêm os dados climáticos?", a: "São derivados de dados de reanálise (ERA5) via Open-Meteo, que combinam décadas de observações e saídas de modelos num registo de longo prazo coerente para qualquer coordenada." },
+    ],
+    history: [
+      { q: "Até quando recua o histórico meteorológico?", a: "Esta vista concentra-se nas últimas semanas de tempo diário do seu local, destacando os dias mais quentes, mais frios e mais húmidos desse período, para que veja como decorreu a fase recente." },
+      { q: "São dados medidos ou modelados?", a: "Os valores provêm da reanálise: uma combinação de observações e de um modelo meteorológico que produz um registo coerente para qualquer coordenada, mesmo onde não existia estação. É a melhor estimativa disponível do que realmente aconteceu." },
+      { q: "De onde vêm os dados?", a: "Os valores históricos são fornecidos através do arquivo de reanálise da Open-Meteo para a sua localização exata." },
+    ],
+    hourly: [
+      { q: "Quantas horas cobre a previsão horária?", a: "Cobre as próximas 48 horas em passos de uma hora, com temperatura, sensação térmica, probabilidade e quantidade de chuva, vento, rajadas e direção para cada hora." },
+      { q: "Posso exportar os dados horários?", a: "Sim. A tabela horária completa inclui uma exportação CSV para abrir os valores numa folha de cálculo ou integrá-los nas suas análises." },
+      { q: "Com que frequência é atualizada?", a: "Atualiza-se automaticamente a partir da última execução do modelo meteorológico numérico via Open-Meteo para a sua localização exata." },
+    ],
+    longrange: [
+      { q: "Qual a fiabilidade de uma previsão a 35 dias?", a: "Os primeiros dias são os mais fiáveis; a precisão diminui com o prazo. Por isso a vista mostra um conjunto com um cone de confiança que se alarga até ao 35.º dia — trate o prazo distante como uma tendência, não como uma previsão precisa." },
+      { q: "O que significa o cone de confiança?", a: "Visualiza a incerteza da previsão: uma banda estreita significa que os membros do conjunto concordam em larga medida, uma banda larga que divergem. A banda alarga-se naturalmente à medida que o prazo se afasta." },
+      { q: "De onde vêm os dados?", a: "A tendência do conjunto é calculada a partir de dados de modelos meteorológicos numéricos via Open-Meteo e atualiza-se automaticamente para a sua localização exata." },
+    ],
+    map: [
+      { q: "Que camadas pode o mapa meteorológico mostrar?", a: "Sobrepõe um radar de precipitação animado, além de camadas de vento, temperatura e nuvens, sobre um mapa base mundial e interativo, com marcadores de cidades para as condições em direto. O estilo do mapa base e a camada meteorológica são eixos independentes que pode combinar livremente." },
+      { q: "Posso partilhar uma vista específica do mapa?", a: "Sim. O estilo, a camada e as cidades destacadas são guardados no URL, pelo que pode guardar ou enviar uma ligação que reabre exatamente o mesmo mapa." },
+      { q: "De onde vêm os dados do mapa?", a: "As camadas meteorológicas e as condições das cidades são calculadas a partir de dados de modelos meteorológicos numéricos via Open-Meteo; o mapa base é um mapa vetorial padrão." },
+    ],
+    outlook: [
+      { q: "O que mostra a perspetiva a 16 dias?", a: "Mostra um mapa de calor à escala de um país dos próximos 16 dias — máximas, mínimas, condições e probabilidade de chuva diárias — para comparar dias e regiões num relance, em vez de um local de cada vez." },
+      { q: "Posso ligar a um país e dia específicos?", a: "Sim. A perspetiva usa URL partilháveis como /outlook/<país> e /outlook/<país>/tomorrow, pelo que qualquer vista de país e dia pode ser guardada ou partilhada." },
+      { q: "Qual a fiabilidade do prazo distante da perspetiva?", a: "Como em qualquer previsão alargada, os primeiros dias são os mais fiáveis e a confiança diminui até ao 16.º dia. Trate os dias mais distantes como uma tendência para planear e não como uma previsão precisa." },
+    ],
+    severe: [
+      { q: "De onde vêm os avisos meteorológicos oficiais?", a: "Os alertas provêm dos serviços nacionais — DWD (Alemanha), NWS (EUA), JMA (Japão) e MeteoAlarm em toda a Europa — com sinais derivados noutros locais. Cada alerta indica a sua gravidade e a janela temporal que cobre." },
+      { q: "Isto é um serviço de avisos oficial?", a: "Agrega e apresenta os avisos oficiais a par de uma leitura do risco baseada em modelos, por comodidade, mas para decisões de segurança vital siga sempre as orientações do seu serviço meteorológico nacional e das autoridades locais." },
+      { q: "Com que frequência é atualizado?", a: "Atualiza-se automaticamente para o seu local, obtendo os alertas mais recentes e recalculando o risco baseado em modelos a partir da execução de modelo mais recente." },
+    ],
+    travel: [
+      { q: "Como decide a vista de viagens onde está melhor tempo?", a: "Classifica cidades, praias e estâncias de esqui segundo as condições em direto — calor, sol, chuva e vento — usando os mesmos modelos meteorológicos numéricos da previsão, pelo que a classificação reflete a situação atual e não médias." },
+      { q: "Posso comparar destinos?", a: "Sim. Pode colocar destinos candidatos lado a lado nos critérios que importam para uma viagem e ver locais próximos classificados segundo o quão agradáveis estão neste momento." },
+      { q: "De onde vêm os dados?", a: "Todas as condições e classificações são calculadas a partir de dados de modelos meteorológicos numéricos via Open-Meteo e atualizam-se automaticamente." },
+    ],
+    copilot: [
+      { q: "O que posso perguntar ao copiloto meteorológico?", a: "Pergunte o que quiser sobre a previsão em linguagem corrente — se precisa de guarda-chuva, o melhor dia para uma tarefa ao ar livre, quando abranda o vento — e responde diretamente a partir de dados de modelo em direto para o seu local." },
+      { q: "As respostas assentam em dados de previsão reais?", a: "Sim. O copiloto assenta nos mesmos dados de modelos meteorológicos numéricos (via Open-Meteo) que o resto da aplicação, pelo que as respostas refletem a previsão atual real e não suposições genéricas." },
+      { q: "Também dá recomendações?", a: "A par das respostas diretas, apresenta recomendações práticas para o seu dia — como a melhor janela para sair — deduzidas da previsão atual." },
     ],
   },
 };
