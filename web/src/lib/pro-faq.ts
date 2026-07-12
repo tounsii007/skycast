@@ -372,6 +372,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Confort et atmosphère", text: "Température ressentie, humidité, pression, visibilité et un indice de risque d'incendie." },
     ],
   },
+  es: {
+    lead: "El panel meteorológico Pro convierte el pronóstico numérico de tu ubicación exacta en 16 métricas especializadas: las señales con las que realmente planifican operadores solares, pilotos, agricultores, navegantes y personal de mantenimiento de campos. Cada valor se calcula en directo a partir de la última pasada de modelo vía Open-Meteo y se agrupa en cinco temas:",
+    groups: [
+      { label: "Energía solar y eólica", text: "Radiación solar de onda corta y una estimación de producción fotovoltaica, además de rachas y viento a 80 m para la planificación de turbinas y cubiertas." },
+      { label: "Aviación", text: "Categorías de vuelo VFR / MVFR / IFR / LIFR según el techo de nubes y la visibilidad, junto con la energía tormentosa (CAPE) moderada por la probabilidad de lluvia." },
+      { label: "Agricultura y suelo", text: "Humedad del suelo en la zona radicular, temperatura del suelo a 6 cm, evapotranspiración de referencia (ET₀) y déficit de presión de vapor (VPD), con indicaciones claras de riego, siembra y siega." },
+      { label: "Marina", text: "Altura de las olas y del oleaje de fondo para condiciones costeras y de mar abierto." },
+      { label: "Confort y atmósfera", text: "Temperatura aparente, humedad, presión, visibilidad y un índice de riesgo de incendio." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
