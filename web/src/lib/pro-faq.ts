@@ -492,6 +492,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Komfort a atmosféra", text: "Pocitová teplota, vlhkost, tlak, dohlednost a ukazatel požárního rizika." },
     ],
   },
+  da: {
+    lead: "Pro-vejrtavlen omdanner den numeriske prognose for din nøjagtige placering til 16 specialiserede mål: de signaler, som solkraftoperatører, piloter, landmænd, sejlere og baneplejere faktisk planlægger efter. Hver værdi beregnes live fra den nyeste modelkørsel via Open-Meteo og grupperes i fem temaer:",
+    groups: [
+      { label: "Sol- og vindenergi", text: "Kortbølget solstråling og et estimat af solcelleudbyttet, samt vindstød og vind i 80 m til turbine- og tagplanlægning." },
+      { label: "Luftfart", text: "Flyvekategorier VFR / MVFR / IFR / LIFR ud fra skybase og sigtbarhed, med tordenenergi (CAPE) dæmpet af regnsandsynligheden." },
+      { label: "Landbrug og jord", text: "Jordfugt i rodzonen, jordtemperatur i 6 cm, referencefordampning (ET₀) og damptryksunderskud (VPD), med tydelige anvisninger om vanding, såning og slåning." },
+      { label: "Marint", text: "Bølge- og dønningshøjde for kyst- og åbenvandsforhold." },
+      { label: "Komfort og atmosfære", text: "Følt temperatur, luftfugtighed, lufttryk, sigtbarhed og en brandrisikoscore." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
