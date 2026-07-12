@@ -502,6 +502,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Komfort og atmosfære", text: "Følt temperatur, luftfugtighed, lufttryk, sigtbarhed og en brandrisikoscore." },
     ],
   },
+  nb: {
+    lead: "Pro-værtavlen gjør den numeriske prognosen for din nøyaktige plassering om til 16 spesialiserte mål: signalene som solkraftoperatører, piloter, bønder, seilere og baneansvarlige faktisk planlegger etter. Hver verdi beregnes live fra den nyeste modellkjøringen via Open-Meteo og grupperes i fem temaer:",
+    groups: [
+      { label: "Sol- og vindenergi", text: "Kortbølget solstråling og et anslag av solcelleutbyttet, samt vindkast og vind i 80 m til turbin- og takplanlegging." },
+      { label: "Luftfart", text: "Flykategorier VFR / MVFR / IFR / LIFR ut fra skybase og sikt, med tordenenergi (CAPE) dempet av regnsannsynligheten." },
+      { label: "Landbruk og jord", text: "Jordfuktighet i rotsonen, jordtemperatur i 6 cm, referansefordamping (ET₀) og damptrykksunderskudd (VPD), med tydelige anvisninger om vanning, såing og klipping." },
+      { label: "Marint", text: "Bølge- og dønningshøyde for kyst- og åpenvannsforhold." },
+      { label: "Komfort og atmosfære", text: "Følt temperatur, luftfuktighet, lufttrykk, sikt og en brannrisikoscore." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
