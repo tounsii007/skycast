@@ -15,7 +15,7 @@ import { EventView, type ClimMonth, type EventLive } from "@/components/seo/Even
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { OktoberfestView } from "@/components/seo/OktoberfestView";
-import { currentEdition, THERESIENWIESE, OKTOBERFEST_FACTS, OKTOBERFEST_PATH } from "@/lib/seo/oktoberfest";
+import { currentEdition, THERESIENWIESE, OKTOBERFEST_FACTS, OKTOBERFEST_PATH, BAVARIA_PLACES, type FestPlaceLink } from "@/lib/seo/oktoberfest";
 import { getFestWeather } from "@/lib/oktoberfest-server";
 
 export const revalidate = 1800;
@@ -190,6 +190,19 @@ async function OktoberfestPage() {
   const days = await getFestWeather(ed, lat, lon);
   const near = nearestCityToCoord(lat, lon);
   const cityHref = near ? cityPath(near) : null;
+
+  // Onward links: resolve each curated seed to the nearest dataset city + its weather path
+  // (dedup by href so two nearby seeds can't produce the same link twice).
+  const seenHref = new Set<string>();
+  const places: FestPlaceLink[] = [];
+  for (const p of BAVARIA_PLACES) {
+    const c = nearestCityToCoord(p.lat, p.lon);
+    if (!c) continue;
+    const href = cityPath(c);
+    if (seenHref.has(href)) continue;
+    seenHref.add(href);
+    places.push({ group: p.group, name: c.name, countryCode: c.countryCode, href });
+  }
   // Whole-number epoch-day for today (UTC), computed from an ISO date so it stays a pure
   // expression (no Date.now()) — feeds the client countdown deterministically.
   const todayEpochDay = Math.floor(Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`) / 86_400_000);
@@ -261,6 +274,7 @@ async function OktoberfestPage() {
         facts={OKTOBERFEST_FACTS}
         venue={{ name: venueName, city, country, countryCode, street, postalCode, lat, lon }}
         cityHref={cityHref}
+        places={places}
       >
         <NearbyCityLink lat={lat} lon={lon} countryCode={countryCode} />
       </OktoberfestView>

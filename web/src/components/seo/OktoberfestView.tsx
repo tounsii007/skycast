@@ -17,10 +17,11 @@ import { localizedCondition, weatherKind, kindAccent } from "@/lib/weather-codes
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { icuFormat } from "@/lib/i18n-plural";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { Flag } from "@/components/ui/Flag";
 import { AdInArticle } from "@/components/ads";
 import { OktoberfestScene } from "@/components/seo/OktoberfestScene";
 import { OktoberfestTrend } from "@/components/seo/OktoberfestTrend";
-import type { FestDay } from "@/lib/seo/oktoberfest";
+import type { FestDay, FestPlaceLink, FestPlaceGroup } from "@/lib/seo/oktoberfest";
 
 export interface OktoberfestFacts {
   firstHeld: number;
@@ -49,6 +50,8 @@ export interface OktoberfestViewProps {
   venue: OktoberfestVenue;
   /** Ready-built href to the host city's weather page (server-computed), or null. */
   cityHref: string | null;
+  /** Curated onward links (Bavarian cities, lake towns, nearby places), server-resolved. */
+  places: FestPlaceLink[];
   children?: React.ReactNode;
 }
 
@@ -59,7 +62,7 @@ const epochDay = (iso: string) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
 
-export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, venue, cityHref, children }: OktoberfestViewProps) {
+export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, venue, cityHref, places, children }: OktoberfestViewProps) {
   const { t, tag, code } = useLocale();
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
@@ -475,6 +478,40 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
           ))}
         </div>
       </motion.section>
+
+      {/* Onward links — explore weather across Bavaria, its lakes and nearby regions */}
+      {places.length > 0 && (
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.placesTitle")}>
+          <h2 className="text-sm font-semibold text-ink">{t("okt.placesTitle")}</h2>
+          <div className="mt-3 space-y-3">
+            {([
+              ["cities", t("okt.placesCities")],
+              ["lakes", t("okt.placesLakes")],
+              ["nearby", t("okt.placesNearby")],
+            ] as Array<[FestPlaceGroup, string]>).map(([g, label]) => {
+              const list = places.filter((p) => p.group === g);
+              if (!list.length) return null;
+              return (
+                <div key={g}>
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {list.map((p) => (
+                      <Link
+                        key={p.href}
+                        href={p.href}
+                        className="inset-surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink hover:ring-1 hover:ring-white/15"
+                      >
+                        {g === "nearby" && <Flag code={p.countryCode} />}
+                        {localizedCity(p.name, code)}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </motion.section>
+      )}
 
       {children && <motion.div variants={item}>{children}</motion.div>}
     </motion.div>

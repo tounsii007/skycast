@@ -98,6 +98,64 @@ export const OKTOBERFEST_FACTS = {
 /** Canonical path for the fest page (kept stable for SEO — do not change). */
 export const OKTOBERFEST_PATH = "/event-weather/oktoberfest";
 
+/** Grouping for the "explore near the Wiesn" place list. */
+export type FestPlaceGroup = "cities" | "lakes" | "nearby";
+
+/** A curated place shown in the onward-links list — resolved to a weather page server-side. */
+export interface FestPlaceSeed {
+  group: FestPlaceGroup;
+  lat: number;
+  lon: number;
+}
+
+/** A resolved place link (server maps each seed to the nearest dataset city + its path). */
+export interface FestPlaceLink {
+  group: FestPlaceGroup;
+  name: string;
+  countryCode: string;
+  href: string;
+}
+
+/**
+ * Curated places around the Wiesn: well-known Bavarian cities, Bavarian lake towns, and
+ * nearby places just outside Bavaria (neighbouring German regions + Austria/Czechia). Each
+ * is a coordinate; the server resolves it to the nearest city in the dataset and links to
+ * that weather page, so the labels always match a real, crawlable page.
+ */
+export const BAVARIA_PLACES: FestPlaceSeed[] = [
+  // Bavarian cities
+  { group: "cities", lat: 49.4542, lon: 11.0775 }, // Nürnberg
+  { group: "cities", lat: 48.3705, lon: 10.8978 }, // Augsburg
+  { group: "cities", lat: 49.0134, lon: 12.1016 }, // Regensburg
+  { group: "cities", lat: 49.7913, lon: 9.9534 }, // Würzburg
+  { group: "cities", lat: 48.7665, lon: 11.4258 }, // Ingolstadt
+  { group: "cities", lat: 49.8917, lon: 10.8872 }, // Bamberg
+  { group: "cities", lat: 49.9456, lon: 11.5713 }, // Bayreuth
+  { group: "cities", lat: 48.5372, lon: 12.1516 }, // Landshut
+  { group: "cities", lat: 47.8564, lon: 12.1289 }, // Rosenheim
+  { group: "cities", lat: 48.5667, lon: 13.4319 }, // Passau
+  { group: "cities", lat: 47.4917, lon: 11.0958 }, // Garmisch-Partenkirchen
+  { group: "cities", lat: 47.5714, lon: 10.7017 }, // Füssen (Neuschwanstein)
+  // Bavarian lakes (town at the lake)
+  { group: "lakes", lat: 47.8564, lon: 12.3492 }, // Prien am Chiemsee
+  { group: "lakes", lat: 47.7126, lon: 11.758 }, // Tegernsee
+  { group: "lakes", lat: 47.9976, lon: 11.343 }, // Starnberg (Starnberger See)
+  { group: "lakes", lat: 48.0016, lon: 11.176 }, // Herrsching (Ammersee)
+  { group: "lakes", lat: 47.6303, lon: 13.0043 }, // Berchtesgaden (Königssee)
+  { group: "lakes", lat: 47.7356, lon: 11.8564 }, // Schliersee
+  { group: "lakes", lat: 47.5461, lon: 9.6845 }, // Lindau (Bodensee)
+  { group: "lakes", lat: 47.654, lon: 11.363 }, // Kochel am See
+  // Nearby — just outside Bavaria (neighbouring regions + Austria/Czechia)
+  { group: "nearby", lat: 47.8095, lon: 13.055 }, // Salzburg, AT
+  { group: "nearby", lat: 47.2692, lon: 11.4041 }, // Innsbruck, AT
+  { group: "nearby", lat: 47.5834, lon: 12.1699 }, // Kufstein, AT
+  { group: "nearby", lat: 48.3064, lon: 14.2861 }, // Linz, AT
+  { group: "nearby", lat: 48.7758, lon: 9.1829 }, // Stuttgart, DE
+  { group: "nearby", lat: 48.4011, lon: 9.9876 }, // Ulm, DE
+  { group: "nearby", lat: 49.7475, lon: 13.3776 }, // Plzeň, CZ
+  { group: "nearby", lat: 47.5031, lon: 9.7471 }, // Bregenz, AT
+];
+
 /** One fest day, either a live forecast or the climatological "typical" reading. Lives in
  *  this pure module so the client view can `import type` it without pulling server code. */
 export interface FestDay {
