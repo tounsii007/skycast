@@ -61,12 +61,15 @@ export function activityMetadata(a: Activity, lang: ActivityLang = "en"): Metada
   const enPath = `/${SLUG[a]}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
+  // Branded social card via the shared /og/view route (localized headline).
+  const ogImage = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(name)}&title=${encodeURIComponent(S.h1(name))}`;
+  const images = [{ url: ogImage, width: 1200, height: 630, alt: title }];
   return {
     title,
     description,
     alternates: { canonical, languages: localizedHreflang(enPath, SITE_URL, hasActivityLocale) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
