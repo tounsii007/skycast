@@ -143,6 +143,14 @@ export async function getFestWeather(
   try {
     const f = await getForecastDirect(lat, lon, revalidate);
     const liveByDate = new Map(f.daily.map((d) => [d.date, d]));
+    // Bucket the hourly series by local date so each live day gets its own hour list.
+    const hoursByDate = new Map<string, FestDay["hours"]>();
+    for (const h of f.hourly ?? []) {
+      const date = h.time.slice(0, 10);
+      let arr = hoursByDate.get(date);
+      if (!arr) { arr = []; hoursByDate.set(date, arr); }
+      arr!.push({ t: h.time, temp: Math.round(h.temperature), precipProb: Math.round(h.precipitationProbability ?? 0), weatherCode: h.weatherCode });
+    }
     for (const day of days) {
       const live = liveByDate.get(day.date);
       if (!live) continue;
@@ -154,6 +162,9 @@ export async function getFestWeather(
       day.windMax = round(live.windSpeedMax);
       day.windGustMax = round(live.windGustsMax) || day.windGustMax;
       day.weatherCode = live.weatherCode;
+      // Attach the fest-relevant hours (09:00–23:00, every 2h) for the expandable strip.
+      const hrs = (hoursByDate.get(day.date) ?? []).filter((x) => { const hr = Number(x.t.slice(11, 13)); return hr >= 9 && hr <= 23 && hr % 2 === 1; });
+      if (hrs.length) day.hours = hrs;
       // cloudCover / windDir / sunshineHours have no daily live aggregate → keep the climate value.
     }
   } catch {

@@ -7,7 +7,7 @@
 // German user sees German while Googlebot (default 'en') sees English matching the LD.
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { CalendarDays, MapPin, Clock, Users, Beer, Droplets, Wind, Cloud, Sun, Moon, Umbrella, Footprints, Banknote, Thermometer, Shirt } from "lucide-react";
+import { CalendarDays, MapPin, Clock, Users, Beer, Droplets, Wind, Cloud, Sun, Moon, Umbrella, Footprints, Banknote, Thermometer, Shirt, ChevronDown } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
@@ -301,62 +301,96 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
             const isWettest = d.date === wettestDate;
             const ring = isWarmest ? "ring-1 ring-hot/50" : isWettest ? "ring-1 ring-brand/50" : "";
             return (
-            <motion.article key={d.date} variants={item} className={`inset-surface flex flex-col gap-2 rounded-2xl p-3 ${ring}`}>
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{dfWeekday.format(D(d.date))}</div>
-                  <div className="text-sm font-semibold text-ink">{dfDay.format(D(d.date))}</div>
-                </div>
-                <span
-                  className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-white/10 text-ink-dim"}`}
-                >
-                  {d.source === "forecast" ? t("okt.badgeForecast") : t("okt.badgeTypical")}
-                </span>
-              </div>
-              {(isWarmest || isWettest) && (
-                <span className={`inline-flex w-fit items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${isWarmest ? "bg-hot/15 text-hot" : "bg-brand/15 text-brand"}`}>
-                  {isWarmest ? t("okt.dayWarmest") : t("okt.dayWettest")}
-                </span>
-              )}
-
-              <div className="flex items-center gap-2">
-                {d.weatherCode != null && <WeatherIcon code={d.weatherCode} className="size-7 text-ink-soft" />}
-                <div className="min-w-0">
-                  {d.weatherCode != null && (
-                    <div className="truncate text-xs text-ink-soft">{localizedCondition(d.weatherCode, code)}</div>
-                  )}
-                  <div className="tnum text-base font-semibold text-ink">
-                    <span className={hotCls("", d.tempMax ?? 0)} style={hotStyle(d.tempMax ?? 0)}>
-                      {d.tempMax != null ? fmtTemp(d.tempMax, units, false, tag) : "—"}°
-                    </span>
-                    <span className="ml-1 text-sm font-normal text-ink-dim">
-                      {d.tempMin != null ? fmtTemp(d.tempMin, units, false, tag) : "—"}°
+            <motion.article key={d.date} variants={item} className={`inset-surface rounded-2xl p-3 ${ring}`}>
+              <details className="group/day">
+                <summary className="flex cursor-pointer list-none flex-col gap-2 marker:hidden">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{dfWeekday.format(D(d.date))}</div>
+                      <div className="text-sm font-semibold text-ink">{dfDay.format(D(d.date))}</div>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-white/10 text-ink-dim"}`}
+                    >
+                      {d.source === "forecast" ? t("okt.badgeForecast") : t("okt.badgeTypical")}
                     </span>
                   </div>
-                </div>
-              </div>
+                  {(isWarmest || isWettest) && (
+                    <span className={`inline-flex w-fit items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${isWarmest ? "bg-hot/15 text-hot" : "bg-brand/15 text-brand"}`}>
+                      {isWarmest ? t("okt.dayWarmest") : t("okt.dayWettest")}
+                    </span>
+                  )}
 
-              <dl className="mt-0.5 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-ink-soft">
-                <div className="flex items-center gap-1" title={t("okt.metricRain")}>
-                  <Droplets className="size-3.5 text-brand" aria-hidden="true" />
-                  <span className="tnum">{d.rainProb != null ? `${fmtNum(round(d.rainProb), tag)}%` : "—"}</span>
-                </div>
-                <div className="flex items-center gap-1" title={t("okt.metricWind")}>
-                  <Wind className="size-3.5 text-brand" aria-hidden="true" />
-                  <span className="tnum">
-                    {d.windMax != null ? fmtSpeed(d.windMax, units, tag) : "—"}
-                    {d.windDir != null ? ` ${compass(d.windDir)}` : ""}
+                  <div className="flex items-center gap-2">
+                    {d.weatherCode != null && <WeatherIcon code={d.weatherCode} className="size-7 text-ink-soft" />}
+                    <div className="min-w-0">
+                      {d.weatherCode != null && (
+                        <div className="truncate text-xs text-ink-soft">{localizedCondition(d.weatherCode, code)}</div>
+                      )}
+                      <div className="tnum text-base font-semibold text-ink">
+                        <span className={hotCls("", d.tempMax ?? 0)} style={hotStyle(d.tempMax ?? 0)}>
+                          {d.tempMax != null ? fmtTemp(d.tempMax, units, false, tag) : "—"}°
+                        </span>
+                        <span className="ml-1 text-sm font-normal text-ink-dim">
+                          {d.tempMin != null ? fmtTemp(d.tempMin, units, false, tag) : "—"}°
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <dl className="mt-0.5 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-ink-soft">
+                    <div className="flex items-center gap-1" title={t("okt.metricRain")}>
+                      <Droplets className="size-3.5 text-brand" aria-hidden="true" />
+                      <span className="tnum">{d.rainProb != null ? `${fmtNum(round(d.rainProb), tag)}%` : "—"}</span>
+                    </div>
+                    <div className="flex items-center gap-1" title={t("okt.metricWind")}>
+                      <Wind className="size-3.5 text-brand" aria-hidden="true" />
+                      <span className="tnum">
+                        {d.windMax != null ? fmtSpeed(d.windMax, units, tag) : "—"}
+                        {d.windDir != null ? ` ${compass(d.windDir)}` : ""}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1" title={t("okt.metricClouds")}>
+                      <Cloud className="size-3.5 text-brand" aria-hidden="true" />
+                      <span className="tnum">{d.cloudCover != null ? `${fmtNum(round(d.cloudCover), tag)}%` : "—"}</span>
+                    </div>
+                    <div className="flex items-center gap-1" title={t("okt.metricRainMm")}>
+                      <span className="text-brand" aria-hidden="true">≈</span>
+                      <span className="tnum">{d.rainMm != null ? `${fmtNum(d.rainMm, tag)} mm` : "—"}</span>
+                    </div>
+                  </dl>
+
+                  <span className="mt-0.5 inline-flex items-center gap-1 text-[10px] font-medium text-ink-dim transition group-open/day:text-brand">
+                    <ChevronDown className="size-3 transition group-open/day:rotate-180" aria-hidden="true" />{t("okt.detailMore")}
                   </span>
+                </summary>
+
+                {/* Expanded detail: extra daily metrics + (live days) an hourly strip */}
+                <div className="mt-2 space-y-2 border-t border-white/[0.06] pt-2 text-[11px] text-ink-soft">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span className="inline-flex items-center gap-1" title={t("okt.metricGust")}>
+                      <Wind className="size-3.5 text-brand" aria-hidden="true" />{t("okt.metricGust")}:{" "}
+                      <span className="tnum">{d.windGustMax != null ? `${fmtSpeed(d.windGustMax, units, tag)} ${units === "imperial" ? "mph" : "km/h"}` : "—"}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1" title={t("okt.metricSun")}>
+                      <Sun className="size-3.5 text-hot" aria-hidden="true" />{t("okt.metricSun")}:{" "}
+                      <span className="tnum">{d.sunshineHours != null ? `${fmtNum(d.sunshineHours, tag)} h` : "—"}</span>
+                    </span>
+                  </div>
+                  {d.hours && d.hours.length > 0 && (
+                    <div className="flex gap-1 overflow-x-auto pb-1">
+                      {d.hours.map((h) => (
+                        <div key={h.t} className="flex shrink-0 flex-col items-center gap-0.5 rounded-lg bg-white/5 px-1.5 py-1">
+                          <span className="text-[9px] text-ink-dim">{h.t.slice(11, 16)}</span>
+                          <WeatherIcon code={h.weatherCode} className="size-3.5 text-ink-soft" />
+                          <span className="tnum text-[10px] font-medium text-ink">{fmtTemp(h.temp, units, false, tag)}°</span>
+                          <span className="tnum text-[9px] text-brand">{fmtNum(h.precipProb, tag)}%</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <div className="flex items-center gap-1" title={t("okt.metricClouds")}>
-                  <Cloud className="size-3.5 text-brand" aria-hidden="true" />
-                  <span className="tnum">{d.cloudCover != null ? `${fmtNum(round(d.cloudCover), tag)}%` : "—"}</span>
-                </div>
-                <div className="flex items-center gap-1" title={t("okt.metricRainMm")}>
-                  <span className="text-brand" aria-hidden="true">≈</span>
-                  <span className="tnum">{d.rainMm != null ? `${fmtNum(d.rainMm, tag)} mm` : "—"}</span>
-                </div>
-              </dl>
+              </details>
             </motion.article>
             );
           })}

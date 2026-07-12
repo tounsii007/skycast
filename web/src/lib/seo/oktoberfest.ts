@@ -123,4 +123,16 @@ export interface FestDay {
   sunshineHours: number | null;
   /** Representative WMO weather code (climate: modal; forecast: that day's code). */
   weatherCode: number | null;
+  /** Hour-by-hour breakdown — ONLY present for live (forecast) days within the 15-day
+   *  window; undefined for climatological days (no hourly climate product). */
+  hours?: FestHour[];
+}
+
+/** One hour of a live fest day (the expandable detail's hourly strip). */
+export interface FestHour {
+  /** ISO local hour, e.g. "2026-09-19T14:00". */
+  t: string;
+  temp: number;
+  precipProb: number;
+  weatherCode: number;
 }
