@@ -362,6 +362,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Komfort & Atmosphäre", text: "Gefühlte Temperatur, Luftfeuchte, Luftdruck, Sichtweite und ein Waldbrand-Risikowert." },
     ],
   },
+  fr: {
+    lead: "Le tableau météo Pro transforme la prévision numérique de votre position exacte en 16 mesures spécialisées — les signaux autour desquels planifient réellement exploitants solaires, pilotes, agriculteurs, marins et personnels d'entretien des terrains. Chaque valeur est calculée en direct à partir du dernier cycle de modèle via Open-Meteo et regroupée en cinq thèmes :",
+    groups: [
+      { label: "Énergie solaire et éolienne", text: "Rayonnement solaire de courtes longueurs d'onde et estimation de production photovoltaïque, plus rafales et vent à 80 m pour la planification des éoliennes et des toitures." },
+      { label: "Aviation", text: "Catégories de vol VFR / MVFR / IFR / LIFR d'après le plafond nuageux et la visibilité, avec l'énergie orageuse (CAPE) modérée par la probabilité de pluie." },
+      { label: "Agriculture et sol", text: "Humidité du sol dans la zone racinaire, température du sol à 6 cm, évapotranspiration de référence (ET₀) et déficit de pression de vapeur (VPD), avec des conseils clairs d'arrosage, de semis et de tonte." },
+      { label: "Marine", text: "Hauteur des vagues et de la houle pour les conditions côtières et de haute mer." },
+      { label: "Confort et atmosphère", text: "Température ressentie, humidité, pression, visibilité et un indice de risque d'incendie." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */

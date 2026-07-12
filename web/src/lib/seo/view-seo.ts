@@ -472,20 +472,37 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   },
 };
 
-function pick<T>(byLang: Record<string, T>, lang: string): T {
-  return byLang[lang] ?? byLang[lang.split("-")[0]] ?? byLang.en;
-}
+// English + German live inline above (source + primary). Every other language lives in
+// view-seo-locales.ts as one contiguous per-language block, so adding a language is a
+// single edit. The accessors below resolve inline → l10n → base language → English.
+import { VIEW_INTRO_L10N, VIEW_FAQ_L10N } from "./view-seo-locales";
 
 /** Intro copy for a view + locale, falling back to the base language then English. */
 export function viewIntro(key: string, lang: string): ViewIntroContent | null {
   const e = VIEW_SEO[key];
-  return e ? pick(e.intro, lang) : null;
+  if (!e) return null;
+  const base = lang.split("-")[0];
+  return (
+    e.intro[lang] ??
+    VIEW_INTRO_L10N[lang]?.[key] ??
+    e.intro[base] ??
+    VIEW_INTRO_L10N[base]?.[key] ??
+    e.intro.en
+  );
 }
 
 /** FAQ items for a view + locale (English fallback). Empty array if none. */
 export function viewFaqItems(key: string, lang: string): ViewFaqItem[] {
   const e = VIEW_SEO[key];
-  return e ? pick(e.faq, lang) : [];
+  if (!e) return [];
+  const base = lang.split("-")[0];
+  return (
+    e.faq[lang] ??
+    VIEW_FAQ_L10N[lang]?.[key] ??
+    e.faq[base] ??
+    VIEW_FAQ_L10N[base]?.[key] ??
+    e.faq.en
+  );
 }
 
 /** WebApplication fields for a view (consumed by ViewJsonLd, a server component). */
