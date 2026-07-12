@@ -259,11 +259,11 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     app: {
       name: "Weather Map",
       description:
-        "Interactive weather map: precipitation and temperature overlays, cities and shareable deep links — pan and zoom anywhere in the world.",
+        "Interactive weather map: animated precipitation radar plus wind, temperature and cloud overlays on a global basemap, with city markers and shareable deep links.",
       features: [
-        "Precipitation & temperature overlays",
+        "Animated precipitation radar",
+        "Wind, temperature & cloud overlays",
         "Interactive pan & zoom (WebGL)",
-        "City markers with live conditions",
         "Shareable ?style & ?overlay deep links",
       ],
     },
@@ -271,15 +271,15 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       en: {
         lead: "The weather map puts precipitation, temperature and other layers on an interactive, worldwide basemap you can pan and zoom. Basemap style and weather overlay are independent, and every view is a shareable link — send a friend the exact map you are looking at. Three themes:",
         groups: [
-          { label: "Overlays", text: "Precipitation and temperature layers you can switch on over any region to see the pattern, not just a single point." },
+          { label: "Overlays", text: "Animated precipitation radar plus wind, temperature and cloud layers you can switch on over any region to see the pattern, not just a single point." },
           { label: "Cities", text: "City markers with live conditions so the map doubles as a quick multi-city glance." },
           { label: "Shareable views", text: "Style, overlay and highlighted cities are encoded in the URL, so any map state can be bookmarked or shared." },
         ],
       },
       de: {
-        lead: "Die Wetterkarte legt Niederschlag, Temperatur und weitere Schichten auf eine interaktive, weltweite Grundkarte, die Sie verschieben und zoomen können. Kartenstil und Wetter-Overlay sind unabhängig, und jede Ansicht ist ein teilbarer Link — schicken Sie jemandem genau die Karte, die Sie sehen. Drei Themen:",
+        lead: "Die Wetterkarte legt animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten auf eine interaktive, weltweite Grundkarte, die Sie verschieben und zoomen können. Kartenstil und Wetter-Overlay sind unabhängig, und jede Ansicht ist ein teilbarer Link — schicken Sie jemandem genau die Karte, die Sie sehen. Drei Themen:",
         groups: [
-          { label: "Overlays", text: "Niederschlags- und Temperaturschichten, die Sie über jede Region einschalten können, um das Muster zu sehen, nicht nur einen Punkt." },
+          { label: "Overlays", text: "Animiertes Niederschlagsradar sowie Wind-, Temperatur- und Wolkenschichten, die Sie über jede Region einschalten können, um das Muster zu sehen, nicht nur einen Punkt." },
           { label: "Städte", text: "Städte-Marker mit Live-Bedingungen — so dient die Karte zugleich als schneller Mehr-Städte-Blick." },
           { label: "Teilbare Ansichten", text: "Stil, Overlay und markierte Städte stehen in der URL, sodass jeder Kartenzustand als Lesezeichen gespeichert oder geteilt werden kann." },
         ],
@@ -287,7 +287,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     faq: {
       en: [
-        { q: "What layers can the weather map show?", a: "It overlays precipitation and temperature on an interactive worldwide basemap, with city markers for live conditions. Basemap style and weather overlay are independent axes you can combine freely." },
+        { q: "What layers can the weather map show?", a: "It overlays animated precipitation radar plus wind, temperature and cloud layers on an interactive worldwide basemap, with city markers for live conditions. Basemap style and weather overlay are independent axes you can combine freely." },
         { q: "Can I share a specific map view?", a: "Yes. The chosen style, overlay and highlighted cities are stored in the URL, so you can bookmark or send a link that reopens the exact same map." },
         { q: "Where does the map data come from?", a: "Weather layers and city conditions are computed from numerical weather-model data via Open-Meteo; the basemap is a standard vector map." },
       ],

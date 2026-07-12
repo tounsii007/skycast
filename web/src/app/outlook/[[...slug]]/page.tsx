@@ -1,5 +1,8 @@
 import { OutlookView } from "@/components/outlook/OutlookView";
 import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 /**
@@ -19,11 +22,14 @@ export default async function OutlookPage({
   const { slug } = await params;
   return (
     <div className="pb-6">
+      <ViewJsonLd view="outlook" />
       <PageHeading titleKey="page.outlookTitle" descKey="page.outlookDesc" className="mb-3" />
+      <ViewIntro view="outlook" />
       <OutlookView routeCc={slug?.[0]} routeDay={slug?.[1]} />
       {/* Ad — below the country outlook heatmap + day cards, never over the map. */}
       <AdBanner />
       <AdMobileBanner />
+      <ViewFaq view="outlook" />
     </div>
   );
 }

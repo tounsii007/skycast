@@ -6,6 +6,7 @@ export const metadata = viewMetadata({
   description:
     "The detailed hour-by-hour forecast for the next 48 hours — temperature, feels-like, precipitation, wind, gusts, pressure, humidity, cloud cover, visibility and UV for your location.",
   path: "/hourly",
+  og: { eyebrow: "Hourly Forecast", title: "Next 48 hours", subtitle: "Temperature · rain · wind · CSV export" },
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

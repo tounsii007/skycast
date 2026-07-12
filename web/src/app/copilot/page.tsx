@@ -1,32 +1,20 @@
-"use client";
-
-import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { useT } from "@/lib/i18n";
-import { CopilotChat } from "@/components/copilot/CopilotChat";
-import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
+import { CopilotClient } from "@/components/copilot/CopilotClient";
 import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 
-function CopilotInner() {
-  const params = useSearchParams();
-  const q = params.get("q") ?? undefined;
-
+// Server component: the interactive chat lives in CopilotClient (client), so the page
+// can render structured data + a crawlable intro/FAQ into the SSR HTML — the copilot
+// board itself hydrates client-side and is not indexable on its own.
+export default function CopilotPage() {
   return (
     <div className="pb-6">
+      <ViewJsonLd view="copilot" />
       <PageHeading titleKey="page.copilotTitle" descKey="page.copilotDesc" className="mb-3" />
-      <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-        <CopilotChat initialQuery={q} />
-        <CopilotRecommendations />
-      </div>
+      <ViewIntro view="copilot" />
+      <CopilotClient />
+      <ViewFaq view="copilot" />
     </div>
-  );
-}
-
-export default function CopilotPage() {
-  const t = useT();
-  return (
-    <Suspense fallback={<div className="grid h-[60vh] place-items-center text-ink-dim">{t("page.copilotLoading")}</div>}>
-      <CopilotInner />
-    </Suspense>
   );
 }
