@@ -562,6 +562,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Udobje in ozračje", text: "Občutena temperatura, vlažnost, tlak, vidljivost in kazalnik požarne ogroženosti." },
     ],
   },
+  et: {
+    lead: "Pro ilmatahvel muudab teie täpse asukoha numbrilise prognoosi 16 spetsialiseeritud näitajaks: signaalideks, mille järgi tegelikult planeerivad päikeseelektrijaamade operaatorid, piloodid, põllumehed, purjetajad ja väljakuhooldajad. Iga väärtus arvutatakse reaalajas uusimast mudelijooksust Open-Meteo kaudu ja rühmitatakse viide teemasse:",
+    groups: [
+      { label: "Päikese- ja tuuleenergia", text: "Lühilaineline päikesekiirgus ja fotoelektrilise saagise hinnang ning puhangud ja tuul 80 m kõrgusel turbiinide ja katuste planeerimiseks." },
+      { label: "Lennundus", text: "Lennukategooriad VFR / MVFR / IFR / LIFR pilvede alumise piiri ja nähtavuse järgi, äikeseenergiaga (CAPE), mida vihma tõenäosus pehmendab." },
+      { label: "Põllumajandus ja muld", text: "Mulla niiskus juurevööndis, mulla temperatuur 6 cm sügavusel, võrdlus-evapotranspiratsioon (ET₀) ja veeauru rõhu puudujääk (VPD), selgete juhistega kastmise, külvi ja niitmise kohta." },
+      { label: "Merendus", text: "Lainete ja ummiklainete kõrgus ranniku- ja avamere tingimusteks." },
+      { label: "Mugavus ja atmosfäär", text: "Tajutav temperatuur, niiskus, rõhk, nähtavus ja tuleohu näitaja." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */

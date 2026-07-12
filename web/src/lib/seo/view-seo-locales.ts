@@ -1647,6 +1647,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  et: {
+    aviation: {
+      lead: "Lennuilma vaade koondab prognoosi lennuvälja või mis tahes koordinaadi kohta signaalideks, mida piloot enne lendu üle vaatab: lennukategooria, mis seda määrab, ja tuul, milles te tegelikult maandute. Iga väärtus arvutatakse reaalajas uusimast mudelijooksust Open-Meteo kaudu ja rühmitatakse kolme teemasse:",
+      groups: [
+        { label: "Lennukategooria", text: "VFR, MVFR, IFR või LIFR hinnatud pilvede alumise piiri ja nähtavuse põhjal; tabel näitab alati kahest piiravamat." },
+        { label: "Pilvede alumine piir ja nähtavus", text: "Pilvede alumise piiri kõrgus ja horisontaalne nähtavus, kaks suurust, mis otsustavad, kas lend jääb visuaalseks või läheb üle instrumentidele." },
+        { label: "Tuul ja rõhk", text: "Maapinnalähedane tuul ja puhangud külgtuule kontekstiga raja jaoks ning QNH-rõhk kõrgusmõõturi seadistamiseks." },
+      ],
+    },
+    climate: {
+      lead: "Kliimavaade näitab koha pikaajalisi keskmisi: milline näeb välja tüüpiline kuu, mitte ainult lähipäevad. See on taust, mis annab teada, kas täna on ebatavaliselt soe, märg või vaikne, ja tugineb aastakümnete taasanalüüsi andmetele. Kolm teemat:",
+      groups: [
+        { label: "Temperatuuri normid", text: "Keskmised maksimum- ja miinimumtemperatuurid kuu kaupa läbi aasta, et haarata ühe pilguga koha hooajaline kuju." },
+        { label: "Vihm ja märjad kuud", text: "Tüüpilised sademed kuude kaupa ning millised kuud on kõige kuivemad ja märjemad — oluline reiside ja väliste tööde planeerimisel." },
+        { label: "Parimad kuud", text: "Kõige soojemad, külmemad ja vihmasemad kuud otse esile tõstetud, et aasta äärmused paistaksid silma ilma graafikut lugemata." },
+      ],
+    },
+    history: {
+      lead: "Ajaloovaade vaatab tagasi koha viimaste nädalate ilmale: päevastele maksimumidele, miinimumidele ja sademetele, mis tegelikult aset leidsid, kõige soojemate, külmemate ja vihmasemate päevadega esile tõstetuna. See on kontekst, mis ütleb, kas möödunud periood oli ebatavaline ja millele prognoos tugineb. Kolm teemat:",
+      groups: [
+        { label: "Maksimumid ja miinimumid", text: "Hiljutine rida päevaseid maksimum- ja miinimumtemperatuure teie täpse asukoha jaoks — viimased nädalad ühe pilguga." },
+        { label: "Sademed", text: "Kui palju vihma perioodil tegelikult sadas, et hinnata, kas oli märg või kuiv faas." },
+        { label: "Silmapaistvad päevad", text: "Perioodi kõige soojemad, külmemad ja vihmasemad päevad otse esile tõstetud, ilma graafikus tuhnimata." },
+      ],
+    },
+    hourly: {
+      lead: "Tunnivaade jaotab järgmised 48 tundi tund tunni haaval: eraldusvõime, mida vajate, et sobitada sõit, jooks või väline töö vihma ja tuule vahele. Kompaktne riba avab kiire ülevaate; järgneb täielik, eksporditav tabel kõigi väljadega. Kolm teemat:",
+      groups: [
+        { label: "Temperatuur tundide kaupa", text: "Tegelik ja tajutav temperatuur igaks järgmiseks 48 tunniks, et näha täpselt, millal läheb soojemaks või jahedamaks." },
+        { label: "Vihma ajastus", text: "Vihma tõenäosus ja kogus tund tunni haaval — vahe selle vahel, kas jääte vihma kätte või ootate kümme minutit." },
+        { label: "Tuul ja eksport", text: "Tuule kiirus, puhangud ja suund tundide kaupa ning kogu tabeli CSV-eksport oma analüüsideks." },
+      ],
+    },
+    longrange: {
+      lead: "Pikaajaline vaade venitab väljavaate 35 päevani teie koha jaoks ansambli abil — palju mudelijookse korraga — ja, mis kõige tähtsam, näitab, kui kindel see on. Laienev usalduskoonus teeb selgeks, et kauge horisont on signaal, mitte lubadus, et saaksite planeerida, ilma et toetuksite liialt viimastele nädalatele. Kolm teemat:",
+      groups: [
+        { label: "35 päeva trend", text: "Ansambli temperatuuritrend kuni 35 päeva, et haarata eelseisvate nädalate kuju ühe deterministliku kõvera asemel." },
+        { label: "Sademete väljavaade", text: "Märg/kuiv-kalduvus kogu perioodi vältel, et varakult märgata pikaajalisi vihmaseid või stabiilseid faase." },
+        { label: "Usaldus", text: "Koonus, mis laieneb horisondiga ja näitab ausalt, kus on väljavaade kindel ja kus vaid trend." },
+      ],
+    },
+    map: {
+      lead: "Ilmakaart asetab animeeritud sademeteradari ning tuule-, temperatuuri- ja pilvekihid interaktiivsele üleilmsele aluskaardile, mida saate liigutada ja suumida. Aluskaardi stiil ja ilmakiht on sõltumatud ning iga vaade on jagatav link — saatke kellelegi täpselt see kaart, mida vaatate. Kolm teemat:",
+      groups: [
+        { label: "Kihid", text: "Animeeritud sademeteradar ning tuule-, temperatuuri- ja pilvekihid, mille saate sisse lülitada mis tahes piirkonna kohal, et näha mustrit, mitte ainult üht punkti." },
+        { label: "Linnad", text: "Linnamärgised reaalajas tingimustega, nii et kaart toimib ka kiire ülevaatena mitmest linnast." },
+        { label: "Jagatavad vaated", text: "Stiil, kiht ja esiletõstetud linnad on kodeeritud URL-i, nii et kaardi mis tahes olekut saab salvestada või jagada." },
+      ],
+    },
+    outlook: {
+      lead: "Väljavaate vaade näitab terve riigi järgmisi 16 päeva ühe pilguga: päevaste maksimumide, miinimumide, tingimuste ja vihma tõenäosuse soojuskaarti, jagatava URL-iga iga riigi ja päeva jaoks. See on vaade otsustamaks, millal ja kuhu reis sobib, mitte ainult mida toob tänane päev. Kolm teemat:",
+      groups: [
+        { label: "16 päeva soojuskaart", text: "Eelseisvad kaks nädalat värvilise soojuskaardina, et soojad ja külmad faasid üle kogu riigi kohe silma paistaksid." },
+        { label: "Päevane detail", text: "Maksimumid, miinimumid, tingimused ja vihma tõenäosus iga päeva kohta, ilma üldpilti kaotamata." },
+        { label: "Jagatavad lingid", text: "Igal riigil ja päeval on oma URL (näiteks /outlook/<riik>/tomorrow), nii et kindlat väljavaadet saab salvestada või saata." },
+      ],
+    },
+    severe: {
+      lead: "Ohtliku ilma vaade koondab riiklike ilmateenistuste ametlikud hoiatused ja mudelipõhise riskihinnangu teie koha jaoks, nii et üksainus pilk ütleb, kas eelseisvad tunnid nõuavad tähelepanu. See alustab aktiivsetest hoiatustest, seejärel alusriskist äikese, tuule ja kuumuse osas. Kolm teemat:",
+      groups: [
+        { label: "Ametlikud hoiatused", text: "Aktiivsed hoiatused riiklikelt teenistustelt (DWD, NWS, JMA ja MeteoAlarm üle kogu Euroopa), nende raskusastme ja ajaaknaga, mida need katavad." },
+        { label: "Äikese- ja tuulerisk", text: "Mudelipõhine hinnang äikeseenergia ja kahjuliku tuule potentsiaali kohta, et näha riski kasvamas enne hoiatuse väljastamist." },
+        { label: "Kuumus ja muu", text: "Kuumastress ja muud ohumärgid, mis täiendavad ametlikke hoiatusi täielikuma pildi saamiseks." },
+      ],
+    },
+    travel: {
+      lead: "Reisivaade vastab teistsugusele küsimusele kui tavaline prognoos: mitte milline on ilm siin, vaid kus on praegu hea. See järjestab linnad, rannad ja suusakuurordid reaalajas tingimuste järgi ja laseb kandidaate võrrelda, nii et sihtkoht tuleb teie juurde. Kolm teemat:",
+      groups: [
+        { label: "Praegu parim", text: "Reaalajas kiirvalikud «parim ilm täna» linnade, randade ja suusakuurortide seas, nii et päikeseline sihtkoht kerkib kohe esile." },
+        { label: "Võrdle", text: "Asetage kandidaatsihtkohad kõrvuti reisi jaoks oluliste kriteeriumide järgi — soojus, päike ja vihm." },
+        { label: "Lähedal ja avastamine", text: "Avastage kohti huvipunkti lähedal, järjestatuna selle järgi, kui meeldiv on ilm väljas viibimiseks." },
+      ],
+    },
+    copilot: {
+      lead: "Ilmakaaspilot laseb teil prognoosi kohta küsida tavakeeles — «kas mul on täna pärastlõunal vihmavarju vaja?», «milline on sel nädalal parim päev aia värvimiseks?» — ja vastab reaalajas mudeliandmetest, selle asemel et sundida teid graafikut lugema. Vastuste kõrval pakub praktilisi soovitusi teie päevaks. Kolm teemat:",
+      groups: [
+        { label: "Küsige ükskõik mida", text: "Tavakeelsed küsimused temperatuuri, vihma, tuule või tegevuse parima aja kohta, otsese vastusega." },
+        { label: "Põhjendatud vastused", text: "Vastused tuginevad samadele reaalajas ilmamudeliandmetele nagu ülejäänud rakendus, mitte oletustele." },
+        { label: "Soovitused", text: "Praktilised ettepanekud päevaks — millal välja minna, mida kaasa võtta — tuletatuna praegusest prognoosist." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -2708,6 +2790,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Kaj lahko vprašam vremenskega sopilota?", a: "Vprašajte karkoli o napovedi v vsakdanjem jeziku — ali potrebujete dežnik, najboljši dan za delo na prostem, kdaj veter poneha — in odgovori neposredno iz podatkov modela v realnem času za vaš kraj." },
       { q: "Ali odgovori temeljijo na resničnih napovednih podatkih?", a: "Da. Sopilot se opira na iste podatke numeričnih vremenskih modelov (prek Open-Meteo) kot preostanek aplikacije, tako da odgovori odražajo resnično trenutno napoved, ne splošnih ugibanj." },
       { q: "Ali daje tudi priporočila?", a: "Ob neposrednih odgovorih ponuja praktična priporočila za vaš dan — na primer najboljše okno za odhod — izpeljana iz trenutne napovedi." },
+    ],
+  },
+  et: {
+    aviation: [
+      { q: "Mida tähendavad lennukategooriad VFR, MVFR, IFR ja LIFR?", a: "Need liigitavad lennutingimused hinnatud pilvede alumise piiri ja nähtavuse põhjal: VFR on selge, MVFR piiripealne, IFR nõuab instrumente ja LIFR on kõige piiravam. Tabel näitab alati kahest piiravamat." },
+      { q: "Kuidas hinnatakse pilvede alumist piiri ja nähtavust?", a: "Need pärinevad numbriliste ilmamudelite väljunditest Open-Meteo kaudu: pilvede alumise piiri kõrgus ja horisontaalne nähtavus teie täpse asukoha jaoks. Need on mudeli hinnangud planeerimiseks, mitte lennuväljalt vaadeldud METAR." },
+      { q: "Kas see asendab ametlikku lennuilma briifingut?", a: "Ei. See on planeerimisabi, mis on arvutatud prognoosimudelitest. Hankige enne lendu alati ametlik METAR-, TAF- ja NOTAM-briifing oma lennundusametilt." },
+      { q: "Kust andmed pärinevad ja kui sageli neid uuendatakse?", a: "Need arvutatakse numbriliste ilmamudelite andmetest Open-Meteo kaudu ja uuenevad automaatselt, peegeldades valitud koha jaoks uusimat saadaolevat mudelijooksu." },
+    ],
+    climate: [
+      { q: "Mis on kliimanormid?", a: "Kliimanormid on pikaajalised keskmised — tavaliselt umbes 30 aasta kohta — temperatuurist, sademetest ja muudest muutujatest koha jaoks. Need kirjeldavad iga kuu tavapäraseid tingimusi, erinevalt konkreetsest prognoosist." },
+      { q: "Mille poolest see prognoosist erineb?", a: "Prognoos ennustab lähipäevade tegelikku ilma; kliimavaade näitab iga kuu tüüpilisi, keskmistatud tingimusi. Kasutage kliimavaadet kuude kaupa ette planeerimiseks ja prognoosi lähipäevadeks." },
+      { q: "Kust kliimaandmed pärinevad?", a: "Need tuletatakse taasanalüüsi andmetest (ERA5) Open-Meteo kaudu, mis ühendavad aastakümnete vaatlused ja mudeliväljundid järjepidevaks pikaajaliseks kirjeks mis tahes koordinaadi jaoks." },
+    ],
+    history: [
+      { q: "Kui kaugele ulatub ilmaajalugu?", a: "See vaade keskendub teie koha viimaste nädalate päevasele ilmale, tõstes esile selle perioodi kõige soojemad, külmemad ja vihmasemad päevad, et näeksite, kuidas hiljutine faas kulges." },
+      { q: "Kas need on mõõdetud või modelleeritud andmed?", a: "Väärtused pärinevad taasanalüüsist: vaatluste ja ilmamudeli segust, mis annab järjepideva kirje mis tahes koordinaadi jaoks, ka seal, kus jaama polnud. See on parim saadaolev hinnang selle kohta, mis tegelikult juhtus." },
+      { q: "Kust andmed pärinevad?", a: "Ajaloolised väärtused pakutakse Open-Meteo taasanalüüsi arhiivi kaudu teie täpse asukoha jaoks." },
+    ],
+    hourly: [
+      { q: "Mitu tundi hõlmab tunniprognoos?", a: "See hõlmab järgmisi 48 tundi ühetunniste sammudega, temperatuuri, tajutava temperatuuri, vihma tõenäosuse ja koguse, tuule, puhangute ja suunaga iga tunni kohta." },
+      { q: "Kas ma saan tunniandmeid eksportida?", a: "Jah. Täielik tunnitabel sisaldab CSV-eksporti, et avada väärtused arvutustabelis või lisada need oma analüüsidesse." },
+      { q: "Kui sageli seda uuendatakse?", a: "See uueneb automaatselt uusimast numbrilise ilmamudeli jooksust Open-Meteo kaudu teie täpse asukoha jaoks." },
+    ],
+    longrange: [
+      { q: "Kui usaldusväärne on 35 päeva prognoos?", a: "Esimesed päevad on kõige usaldusväärsemad; täpsus väheneb horisondiga. Seetõttu näitab vaade ansamblit usalduskoonusega, mis laieneb 35. päeva poole — käsitlege kauget horisonti trendina, mitte täpse ennustusena." },
+      { q: "Mida tähendab usalduskoonus?", a: "See visualiseerib prognoosi ebakindlust: kitsas riba tähendab, et ansambli liikmed on suures osas nõus, lai aga, et nad lahknevad. Riba laieneb loomulikult, mida kaugemale horisont ulatub." },
+      { q: "Kust andmed pärinevad?", a: "Ansambli trend arvutatakse numbriliste ilmamudelite andmetest Open-Meteo kaudu ja uueneb automaatselt teie täpse asukoha jaoks." },
+    ],
+    map: [
+      { q: "Milliseid kihte ilmakaart näidata saab?", a: "See katab animeeritud sademeteradari ning tuule-, temperatuuri- ja pilvekihid interaktiivsel üleilmsel aluskaardil, linnamärgistega reaalajas tingimuste jaoks. Aluskaardi stiil ja ilmakiht on sõltumatud teljed, mida saate vabalt kombineerida." },
+      { q: "Kas ma saan jagada kindlat kaardivaadet?", a: "Jah. Stiil, kiht ja esiletõstetud linnad salvestatakse URL-i, nii et saate salvestada või saata lingi, mis avab uuesti täpselt sama kaardi." },
+      { q: "Kust kaardiandmed pärinevad?", a: "Ilmakihid ja linnade tingimused arvutatakse numbriliste ilmamudelite andmetest Open-Meteo kaudu; aluskaart on standardne vektorkaart." },
+    ],
+    outlook: [
+      { q: "Mida näitab 16 päeva väljavaade?", a: "See näitab riigiülest soojuskaarti järgmise 16 päeva kohta — päevased maksimumid, miinimumid, tingimused ja vihma tõenäosus — et võrrelda päevi ja piirkondi ühe pilguga, mitte ühte kohta korraga." },
+      { q: "Kas ma saan linkida kindlale riigile ja päevale?", a: "Jah. Väljavaade kasutab jagatavaid URL-e nagu /outlook/<riik> ja /outlook/<riik>/tomorrow, nii et iga riigi-ja-päeva vaadet saab salvestada või jagada." },
+      { q: "Kui usaldusväärne on väljavaate kauge ots?", a: "Nagu igas pikendatud prognoosis, on esimesed päevad kõige usaldusväärsemad ja usaldus väheneb 16. päeva poole. Käsitlege kaugemaid päevi planeerimistrendina, mitte täpse ennustusena." },
+    ],
+    severe: [
+      { q: "Kust pärinevad ametlikud ilmahoiatused?", a: "Hoiatused pärinevad riiklikelt teenistustelt — DWD (Saksamaa), NWS (USA), JMA (Jaapan) ja MeteoAlarm üle kogu Euroopa — tuletatud signaalidega mujal. Iga hoiatus näitab oma raskusastet ja ajaakent, mida see katab." },
+      { q: "Kas see on ametlik hoiatusteenus?", a: "Mugavuse huvides koondab ja kuvab see ametlikud hoiatused mudelipõhise riskihinnangu kõrval, kuid elutähtsate otsuste puhul järgige alati oma riikliku ilmateenistuse ja kohalike ametiasutuste juhiseid." },
+      { q: "Kui sageli seda uuendatakse?", a: "See uueneb automaatselt teie koha jaoks, tõmbab uusimad hoiatused ja arvutab mudelipõhise riski uuesti uusimast mudelijooksust." },
+    ],
+    travel: [
+      { q: "Kuidas otsustab reisivaade, kus on ilm parim?", a: "See järjestab linnad, rannad ja suusakuurordid reaalajas tingimuste järgi — soojus, päike, vihm ja tuul — kasutades samu numbrilisi ilmamudeleid nagu prognoos, nii et järjestus peegeldab praegust olukorda, mitte keskmisi." },
+      { q: "Kas ma saan sihtkohti võrrelda?", a: "Jah. Saate asetada kandidaatsihtkohad kõrvuti reisi jaoks oluliste kriteeriumide järgi ja näha lähedasi kohti järjestatuna selle järgi, kui meeldivad need praegu on." },
+      { q: "Kust andmed pärinevad?", a: "Kõik tingimused ja järjestused arvutatakse numbriliste ilmamudelite andmetest Open-Meteo kaudu ja uuenevad automaatselt." },
+    ],
+    copilot: [
+      { q: "Mida ma saan ilmakaaspiloodilt küsida?", a: "Küsige prognoosi kohta ükskõik mida tavakeeles — kas vajate vihmavarju, parim päev väliseks tööks, millal tuul vaibub — ja see vastab otse reaalajas mudeliandmetest teie koha jaoks." },
+      { q: "Kas vastused põhinevad tegelikel prognoosiandmetel?", a: "Jah. Kaaspilot tugineb samadele numbriliste ilmamudelite andmetele (Open-Meteo kaudu) nagu ülejäänud rakendus, nii et vastused peegeldavad tegelikku praegust prognoosi, mitte üldisi oletusi." },
+      { q: "Kas see annab ka soovitusi?", a: "Otseste vastuste kõrval pakub see praktilisi soovitusi teie päevaks — näiteks parima akna välja minekuks — tuletatuna praegusest prognoosist." },
     ],
   },
 };
