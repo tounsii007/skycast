@@ -2057,6 +2057,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  tr: {
+    aviation: {
+      lead: "Havacılık hava durumu görünümü, bir havaalanı veya herhangi bir koordinat için tahmini, pilotun uçuştan önce gözden geçirdiği sinyallere yoğunlaştırır: uçuş kategorisi, onu neyin belirlediği ve gerçekte ineceğiniz rüzgâr. Her değer, Open-Meteo aracılığıyla en son model çalıştırmasından canlı olarak hesaplanır ve üç temada gruplanır:",
+      groups: [
+        { label: "Uçuş kategorisi", text: "Tahmini bulut tabanı ve görüş mesafesine göre VFR, MVFR, IFR veya LIFR; pano her zaman ikisinden daha kısıtlayıcı olanı gösterir." },
+        { label: "Bulut tabanı ve görüş", text: "Bulut tabanının yüksekliği ve yatay görüş, bir uçuşun görsel mi kaldığını yoksa aletlere mi geçtiğini belirleyen iki büyüklük." },
+        { label: "Rüzgâr ve basınç", text: "Pist için yandan rüzgâr bağlamıyla yer rüzgârı ve hamleler, ayrıca altimetre ayarı için QNH basıncı." },
+      ],
+    },
+    climate: {
+      lead: "İklim görünümü bir yerin uzun vadeli ortalamalarını gösterir: tipik bir ayın nasıl göründüğünü, yalnızca önümüzdeki günleri değil. Bugünün alışılmadık ölçüde sıcak, yağışlı veya sakin olup olmadığını gösteren arka plandır ve on yıllarca süren yeniden analiz verilerine dayanır. Üç tema:",
+      groups: [
+        { label: "Sıcaklık normalleri", text: "Yıl boyunca aydan aya ortalama en yüksek ve en düşük sıcaklıklar; bir yerin mevsimsel şeklini tek bakışta kavramak için." },
+        { label: "Yağmur ve nemli aylar", text: "Aylara göre tipik yağış ve hangi ayların en kuru ve en nemli olduğu — seyahat ve açık hava işleri planlamada anahtar." },
+        { label: "En iyi aylar", text: "En sıcak, en soğuk ve en yağmurlu aylar doğrudan öne çıkarılır; böylece yılın uç noktaları grafik okumadan göze çarpar." },
+      ],
+    },
+    history: {
+      lead: "Geçmiş görünümü bir yerin son haftalarının hava durumuna bakar: gerçekten gerçekleşen günlük en yüksek, en düşük değerlere ve yağışa, en sıcak, en soğuk ve en yağmurlu günler öne çıkarılmış olarak. Geçen dönemin alışılmadık olup olmadığını ve tahminin neye dayandığını gösteren bağlamdır. Üç tema:",
+      groups: [
+        { label: "En yüksek ve en düşük", text: "Tam konumunuz için günlük en yüksek ve en düşük sıcaklıkların son dizisi — son haftalar tek bakışta." },
+        { label: "Yağış", text: "Dönemde gerçekte ne kadar yağmur yağdığı; nemli mi yoksa kuru bir evre mi olduğunu değerlendirmek için." },
+        { label: "Öne çıkan günler", text: "Dönemin en sıcak, en soğuk ve en yağmurlu günleri doğrudan öne çıkarılır; grafikte eşelemeden." },
+      ],
+    },
+    hourly: {
+      lead: "Saatlik görünüm önümüzdeki 48 saati saat saat ayrıştırır: bir yolculuğu, koşuyu veya açık hava işini yağmur ile rüzgâr arasına sığdırmak için ihtiyaç duyduğunuz çözünürlük. Kompakt bir şerit hızlı bir bakış için açılır; ardından tüm alanları içeren tam, dışa aktarılabilir bir tablo gelir. Üç tema:",
+      groups: [
+        { label: "Saatlik sıcaklık", text: "Önümüzdeki 48 saatin her biri için gerçek ve hissedilen sıcaklık; tam olarak ne zaman ısındığını veya soğuduğunu görmek için." },
+        { label: "Yağmurun zamanlaması", text: "Saat saat yağmur olasılığı ve miktarı — yakalanmakla on dakika beklemek arasındaki fark." },
+        { label: "Rüzgâr ve dışa aktarma", text: "Saatlik rüzgâr hızı, hamleler ve yön, ayrıca kendi analizleriniz için tüm tablonun CSV dışa aktarımı." },
+      ],
+    },
+    longrange: {
+      lead: "Uzun menzil görünümü, bir topluluk (ensemble) kullanarak yeriniz için görünümü 35 güne uzatır — aynı anda birçok model çalıştırması — ve en önemlisi, ne kadar emin olduğunu gösterir. Genişleyen bir güven konisi, uzak ufkun bir söz değil bir işaret olduğunu açıkça belirtir; böylece son haftalara aşırı güvenmeden plan yapabilirsiniz. Üç tema:",
+      groups: [
+        { label: "35 günlük eğilim", text: "Tek bir deterministik eğri yerine önümüzdeki haftaların şeklini kavramak için 35 güne kadar topluluk sıcaklık eğilimi." },
+        { label: "Yağış görünümü", text: "Uzun süren yağmurlu veya kararlı evreleri erken fark etmek için dönem boyunca nemli/kuru eğilimi." },
+        { label: "Güven", text: "Ufukla genişleyen ve görünümün nerede sağlam nerede yalnızca bir eğilim olduğunu dürüstçe gösteren bir koni." },
+      ],
+    },
+    map: {
+      lead: "Hava durumu haritası, animasyonlu yağış radarını ve rüzgâr, sıcaklık ve bulut katmanlarını kaydırıp yakınlaştırabileceğiniz etkileşimli, dünya çapında bir taban haritanın üzerine yerleştirir. Taban haritanın stili ile hava katmanı bağımsızdır ve her görünüm paylaşılabilir bir bağlantıdır — birine tam olarak baktığınız haritayı gönderin. Üç tema:",
+      groups: [
+        { label: "Katmanlar", text: "Yalnızca bir noktayı değil deseni görmek için herhangi bir bölge üzerinde açabileceğiniz animasyonlu yağış radarı ile rüzgâr, sıcaklık ve bulut katmanları." },
+        { label: "Şehirler", text: "Gerçek zamanlı koşullarla şehir işaretçileri; böylece harita aynı zamanda birden çok şehre hızlı bir bakış işlevi görür." },
+        { label: "Paylaşılabilir görünümler", text: "Stil, katman ve öne çıkarılan şehirler URL'de kodlanmıştır; böylece haritanın herhangi bir durumu kaydedilebilir veya paylaşılabilir." },
+      ],
+    },
+    outlook: {
+      lead: "Görünüm görünümü, bir ülkenin tamamının önümüzdeki 16 gününü tek bakışta gösterir: günlük en yüksek, en düşük değerlerin, koşulların ve yağmur olasılığının bir ısı haritası, her ülke ve gün için paylaşılabilir bir URL ile. Yalnızca bugünün ne getirdiğini değil, bir seyahatin ne zaman ve nereye uyduğunu kararlaştırmak için görünümdür. Üç tema:",
+      groups: [
+        { label: "16 günlük ısı haritası", text: "Önümüzdeki iki hafta renkli bir ısı haritası olarak sunulur; böylece ülke genelinde sıcak ve soğuk evreler hemen öne çıkar." },
+        { label: "Günlük ayrıntı", text: "Bütünsel görüntüyü kaybetmeden her gün için en yüksek, en düşük değerler, koşullar ve yağmur olasılığı." },
+        { label: "Paylaşılabilir bağlantılar", text: "Her ülke ve günün kendi URL'si vardır (örneğin /outlook/<ülke>/tomorrow); böylece belirli bir görünüm kaydedilebilir veya gönderilebilir." },
+      ],
+    },
+    severe: {
+      lead: "Şiddetli hava görünümü, ulusal meteoroloji servislerinin resmi uyarılarını ve yeriniz için model tabanlı bir risk okumasını bir araya getirir; böylece tek bir bakış, önümüzdeki saatlerin dikkat gerektirip gerektirmediğini söyler. Etkin uyarılarla başlar, ardından fırtına, rüzgâr ve sıcak için temel riskle. Üç tema:",
+      groups: [
+        { label: "Resmi uyarılar", text: "Ulusal servislerden (DWD, NWS, JMA ve Avrupa genelinde MeteoAlarm) gelen etkin uyarılar, ciddiyetleri ve kapsadıkları zaman penceresiyle." },
+        { label: "Fırtına ve rüzgâr riski", text: "Bir uyarı yayımlanmadan önce riskin büyüdüğünü görmek için fırtına enerjisi ve zararlı rüzgâr potansiyelinin model tabanlı okuması." },
+        { label: "Sıcak ve daha fazlası", text: "Daha eksiksiz bir tablo için resmi uyarıları tamamlayan ısı stresi ve diğer tehlike sinyalleri." },
+      ],
+    },
+    travel: {
+      lead: "Seyahat görünümü, sıradan bir tahminden farklı bir soruyu yanıtlar: hava burada nasıl değil, şu anda nerede iyi. Şehirleri, plajları ve kayak merkezlerini gerçek zamanlı koşullara göre sıralar ve adayları karşılaştırmanıza olanak tanır; böylece varış noktası size gelir. Üç tema:",
+      groups: [
+        { label: "Şu anda en iyisi", text: "Şehirler, plajlar ve kayak merkezleri arasında gerçek zamanlı «bugün en iyi hava» hızlı seçimleri; böylece güneşli bir varış noktası anında beliriverir." },
+        { label: "Karşılaştır", text: "Aday varış noktalarını bir seyahat için önemli ölçütlere göre yan yana koyun — sıcaklık, güneş ve yağmur." },
+        { label: "Yakında ve keşif", text: "Bir ilgi noktasının yakınındaki yerleri, havanın dışarıda olmak için ne kadar hoş olduğuna göre sıralanmış olarak keşfedin." },
+      ],
+    },
+    copilot: {
+      lead: "Hava durumu yardımcı pilotu, tahmini gündelik dille sormanıza olanak tanır — «bu öğleden sonra şemsiyeye ihtiyacım var mı?», «bu hafta çiti boyamak için en iyi gün hangisi?» — ve sizi bir grafik okumaya zorlamak yerine gerçek zamanlı model verilerinden yanıtlar. Yanıtların yanı sıra gününüz için pratik öneriler sunar. Üç tema:",
+      groups: [
+        { label: "Her şeyi sorun", text: "Sıcaklık, yağmur, rüzgâr veya bir etkinlik için en iyi zaman hakkında gündelik dilde sorular, doğrudan yanıtla." },
+        { label: "Temellendirilmiş yanıtlar", text: "Yanıtlar, tahminlere değil, uygulamanın geri kalanıyla aynı gerçek zamanlı hava modeli verilerine dayanır." },
+        { label: "Öneriler", text: "Gün için pratik öneriler — ne zaman çıkılacağı, neyin götürüleceği — güncel tahminden türetilmiş." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -3383,6 +3465,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvað get ég spurt veðurmeðflugmanninn?", a: "Spyrðu hvers sem er um spána á venjulegu máli — hvort þú þurfir regnhlíf, besta daginn fyrir útivinnu, hvenær vindurinn lægir — og hann svarar beint út frá líkangögnum í rauntíma fyrir stað þinn." },
       { q: "Byggja svörin á raunverulegum spágögnum?", a: "Já. Meðflugmaðurinn styðst við sömu tölulegu veðurlíkangögn (gegnum Open-Meteo) og restin af forritinu, svo svörin endurspegla raunverulega núverandi spá en ekki almennar ágiskanir." },
       { q: "Gefur hann líka ráðleggingar?", a: "Samhliða beinum svörum býður hann hagnýtar ráðleggingar fyrir daginn þinn — eins og besta gluggann til að fara út — leiddar af núverandi spá." },
+    ],
+  },
+  tr: {
+    aviation: [
+      { q: "VFR, MVFR, IFR ve LIFR uçuş kategorileri ne anlama gelir?", a: "Uçuş koşullarını tahmini bulut tabanı ve görüşe göre sınıflandırır: VFR açık, MVFR sınırda, IFR alet gerektirir ve LIFR en kısıtlayıcıdır. Pano her zaman ikisinden daha kısıtlayıcı olanı gösterir." },
+      { q: "Bulut tabanı ve görüş nasıl tahmin edilir?", a: "Open-Meteo aracılığıyla sayısal hava modeli çıktılarından gelir: tam konumunuz için bulut tabanının yüksekliği ve yatay görüş. Bunlar planlama için model tahminleridir, havaalanında gözlemlenen bir METAR değildir." },
+      { q: "Bu, resmi bir havacılık meteoroloji brifingin yerini alır mı?", a: "Hayır. Bu, tahmin modellerinden hesaplanan bir planlama yardımıdır. Uçuştan önce her zaman havacılık otoritenizden resmi METAR, TAF ve NOTAM brifingini alın." },
+      { q: "Veriler nereden gelir ve ne sıklıkla güncellenir?", a: "Open-Meteo aracılığıyla sayısal hava modeli verilerinden hesaplanır ve otomatik olarak güncellenir; seçilen yer için mevcut en son model çalıştırmasını yansıtır." },
+    ],
+    climate: [
+      { q: "İklim normalleri nedir?", a: "İklim normalleri, bir yer için sıcaklık, yağış ve diğer değişkenlerin uzun vadeli ortalamalarıdır — genellikle yaklaşık 30 yıl üzerinden. Belirli bir tahminin aksine, her ayın olağan koşullarını tanımlar." },
+      { q: "Bu tahminden nasıl farklıdır?", a: "Tahmin, önümüzdeki günlerin gerçek havasını öngörür; iklim görünümü her ayın tipik, ortalanmış koşullarını gösterir. Aylar öncesinden planlamak için iklim görünümünü, önümüzdeki günler için tahmini kullanın." },
+      { q: "İklim verileri nereden gelir?", a: "Open-Meteo aracılığıyla yeniden analiz verilerinden (ERA5) türetilir; bu veriler on yıllarca süren gözlemleri ve model çıktılarını herhangi bir koordinat için tutarlı, uzun vadeli bir kayda birleştirir." },
+    ],
+    history: [
+      { q: "Hava geçmişi ne kadar geriye gider?", a: "Bu görünüm, yerinizin son haftalarının günlük havasına odaklanır ve son evrenin nasıl geçtiğini görmeniz için o dönemin en sıcak, en soğuk ve en yağmurlu günlerini öne çıkarır." },
+      { q: "Bunlar ölçülen mi yoksa modellenen veriler mi?", a: "Değerler yeniden analizden gelir: gözlemler ile bir hava modelinin karışımı; istasyon bulunmayan yerlerde bile herhangi bir koordinat için tutarlı bir kayıt üretir. Gerçekte ne olduğuna dair mevcut en iyi tahmindir." },
+      { q: "Veriler nereden gelir?", a: "Geçmiş değerler, tam konumunuz için Open-Meteo yeniden analiz arşivi aracılığıyla sağlanır." },
+    ],
+    hourly: [
+      { q: "Saatlik tahmin kaç saati kapsar?", a: "Önümüzdeki 48 saati bir saatlik adımlarla kapsar; her saat için sıcaklık, hissedilen sıcaklık, yağmur olasılığı ve miktarı, rüzgâr, hamleler ve yön içerir." },
+      { q: "Saatlik verileri dışa aktarabilir miyim?", a: "Evet. Tam saatlik tablo, değerleri bir elektronik tabloda açmanız veya kendi analizlerinize eklemeniz için bir CSV dışa aktarımı içerir." },
+      { q: "Ne sıklıkla güncellenir?", a: "Tam konumunuz için Open-Meteo aracılığıyla en son sayısal hava modeli çalıştırmasından otomatik olarak güncellenir." },
+    ],
+    longrange: [
+      { q: "35 günlük tahmin ne kadar güvenilirdir?", a: "İlk günler en güvenilirdir; doğruluk ufukla azalır. Bu nedenle görünüm, 35. güne doğru genişleyen bir güven konisiyle bir topluluk gösterir — uzak ufku kesin bir öngörü değil bir eğilim olarak değerlendirin." },
+      { q: "Güven konisi ne anlama gelir?", a: "Tahminin belirsizliğini görselleştirir: dar bir bant topluluk üyelerinin büyük ölçüde uyuştuğunu, geniş bir bant ise ayrıştıklarını gösterir. Ufuk uzadıkça bant doğal olarak genişler." },
+      { q: "Veriler nereden gelir?", a: "Topluluk eğilimi, Open-Meteo aracılığıyla sayısal hava modeli verilerinden hesaplanır ve tam konumunuz için otomatik olarak güncellenir." },
+    ],
+    map: [
+      { q: "Hava haritası hangi katmanları gösterebilir?", a: "Etkileşimli, dünya çapında bir taban haritanın üzerine animasyonlu yağış radarını ve rüzgâr, sıcaklık ve bulut katmanlarını, gerçek zamanlı koşullar için şehir işaretçileriyle bindirir. Taban haritanın stili ile hava katmanı, serbestçe birleştirebileceğiniz bağımsız eksenlerdir." },
+      { q: "Belirli bir harita görünümünü paylaşabilir miyim?", a: "Evet. Stil, katman ve öne çıkarılan şehirler URL'de kaydedilir; böylece tam olarak aynı haritayı yeniden açan bir bağlantıyı kaydedebilir veya gönderebilirsiniz." },
+      { q: "Harita verileri nereden gelir?", a: "Hava katmanları ve şehir koşulları, Open-Meteo aracılığıyla sayısal hava modeli verilerinden hesaplanır; taban harita standart bir vektör haritasıdır." },
+    ],
+    outlook: [
+      { q: "16 günlük görünüm ne gösterir?", a: "Bir seferde tek bir yer yerine günleri ve bölgeleri tek bakışta karşılaştırmak için önümüzdeki 16 günün ülke çapında bir ısı haritasını gösterir — günlük en yüksek, en düşük değerler, koşullar ve yağmur olasılığı." },
+      { q: "Belirli bir ülke ve güne bağlantı verebilir miyim?", a: "Evet. Görünüm, /outlook/<ülke> ve /outlook/<ülke>/tomorrow gibi paylaşılabilir URL'ler kullanır; böylece herhangi bir ülke-ve-gün görünümü kaydedilebilir veya paylaşılabilir." },
+      { q: "Görünümün uzak ucu ne kadar güvenilirdir?", a: "Her uzatılmış tahminde olduğu gibi, ilk günler en güvenilirdir ve güven 16. güne doğru azalır. Daha uzak günleri planlama için bir eğilim olarak değerlendirin, kesin bir öngörü olarak değil." },
+    ],
+    severe: [
+      { q: "Resmi hava uyarıları nereden gelir?", a: "Uyarılar ulusal servislerden gelir — DWD (Almanya), NWS (ABD), JMA (Japonya) ve Avrupa genelinde MeteoAlarm — başka yerlerde türetilmiş sinyallerle. Her uyarı ciddiyetini ve kapsadığı zaman penceresini gösterir." },
+      { q: "Bu resmi bir uyarı hizmeti mi?", a: "Kolaylık için resmi uyarıları model tabanlı bir risk okumasının yanında toplar ve gösterir, ancak hayati önem taşıyan kararlarda her zaman ulusal meteoroloji servisinizin ve yerel makamların yönergelerini izleyin." },
+      { q: "Ne sıklıkla güncellenir?", a: "Yeriniz için otomatik olarak güncellenir, en son uyarıları alır ve model tabanlı riski en son model çalıştırmasından yeniden hesaplar." },
+    ],
+    travel: [
+      { q: "Seyahat görünümü havanın nerede en iyi olduğuna nasıl karar verir?", a: "Şehirleri, plajları ve kayak merkezlerini gerçek zamanlı koşullara göre sıralar — sıcaklık, güneş, yağmur ve rüzgâr — tahminle aynı sayısal hava modellerini kullanarak; böylece sıralama ortalamaları değil güncel durumu yansıtır." },
+      { q: "Varış noktalarını karşılaştırabilir miyim?", a: "Evet. Aday varış noktalarını bir seyahat için önemli ölçütlere göre yan yana koyabilir ve yakındaki yerleri şu anda ne kadar hoş olduklarına göre sıralanmış olarak görebilirsiniz." },
+      { q: "Veriler nereden gelir?", a: "Tüm koşullar ve sıralamalar, Open-Meteo aracılığıyla sayısal hava modeli verilerinden hesaplanır ve otomatik olarak güncellenir." },
+    ],
+    copilot: [
+      { q: "Hava durumu yardımcı pilotuna ne sorabilirim?", a: "Tahmin hakkında gündelik dilde her şeyi sorun — şemsiyeye ihtiyacınız olup olmadığı, açık hava işi için en iyi gün, rüzgârın ne zaman hafiflediği — ve yeriniz için gerçek zamanlı model verilerinden doğrudan yanıtlar." },
+      { q: "Yanıtlar gerçek tahmin verilerine mi dayanır?", a: "Evet. Yardımcı pilot, uygulamanın geri kalanıyla aynı sayısal hava modeli verilerine (Open-Meteo aracılığıyla) dayanır; böylece yanıtlar genel tahminleri değil gerçek güncel tahmini yansıtır." },
+      { q: "Öneriler de verir mi?", a: "Doğrudan yanıtların yanı sıra gününüz için pratik öneriler sunar — çıkmak için en iyi zaman aralığı gibi — güncel tahminden türetilmiş." },
     ],
   },
 };

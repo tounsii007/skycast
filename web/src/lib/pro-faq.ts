@@ -612,6 +612,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Þægindi og andrúmsloft", text: "Upplifaður hiti, raki, þrýstingur, skyggni og brunahættustig." },
     ],
   },
+  tr: {
+    lead: "Pro hava durumu panosu, tam konumunuzun sayısal tahminini 16 özel ölçüme dönüştürür: güneş enerjisi operatörlerinin, pilotların, çiftçilerin, denizcilerin ve saha bakımcılarının gerçekte plan yaptığı sinyaller. Her değer, Open-Meteo aracılığıyla en son model çalıştırmasından canlı olarak hesaplanır ve beş temada gruplanır:",
+    groups: [
+      { label: "Güneş ve rüzgâr enerjisi", text: "Kısa dalga güneş radyasyonu ve fotovoltaik verim tahmini, ayrıca türbin ve çatı planlaması için 80 m'de hamleler ve rüzgâr." },
+      { label: "Havacılık", text: "Bulut tabanı ve görüşe göre VFR / MVFR / IFR / LIFR uçuş kategorileri, yağmur olasılığıyla yumuşatılmış fırtına enerjisi (CAPE) ile." },
+      { label: "Tarım ve toprak", text: "Kök bölgesinde toprak nemi, 6 cm'de toprak sıcaklığı, referans buharlaşma-terleme (ET₀) ve buhar basıncı açığı (VPD), sulama, ekim ve biçme için net yönlendirmelerle." },
+      { label: "Deniz", text: "Kıyı ve açık deniz koşulları için dalga ve ölü dalga yüksekliği." },
+      { label: "Konfor ve atmosfer", text: "Hissedilen sıcaklık, nem, basınç, görüş ve yangın riski puanı." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
