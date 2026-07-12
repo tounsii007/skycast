@@ -7,7 +7,7 @@
 // German user sees German while Googlebot (default 'en') sees English matching the LD.
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { CalendarDays, MapPin, Clock, Users, Beer, Droplets, Wind, Cloud, Sun, Moon } from "lucide-react";
+import { CalendarDays, MapPin, Clock, Users, Beer, Droplets, Wind, Cloud, Sun, Moon, Umbrella, Footprints, Banknote, Thermometer, Shirt } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
@@ -130,6 +130,14 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
     .filter((d) => d.tempMax != null)
     .map((d) => ({ d, score: (d.tempMax as number) - (d.rainProb ?? 0) * 0.4 - Math.max(0, (d.windMax ?? 0) - 20) * 0.3 }));
   const bestDay = scored.length ? scored.reduce((a, b) => (b.score > a.score ? b : a)).d : null;
+
+  // Data-driven packing list — the always-true basics plus climate-conditional items.
+  const packTips: Array<{ Icon: typeof Sun; text: string }> = [{ Icon: Shirt, text: t("okt.packLayers") }];
+  if (avgMin != null && avgMin <= 9) packTips.push({ Icon: Thermometer, text: t("okt.packWarm") });
+  if ((avgRainProb != null && avgRainProb >= 40) || wetDays >= Math.ceil(days.length / 2)) packTips.push({ Icon: Umbrella, text: t("okt.packRain") });
+  if (avgMax != null && avgMax >= 20) packTips.push({ Icon: Sun, text: t("okt.packSun") });
+  packTips.push({ Icon: Footprints, text: t("okt.packShoes") });
+  packTips.push({ Icon: Banknote, text: t("okt.packCash") });
 
   // FAQ (localized) — the SAME params the server feeds the English JSON-LD.
   const fp = {
@@ -354,6 +362,19 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
           })}
         </motion.div>
         <p className="mt-3 text-[11px] leading-relaxed text-ink-dim">{t("okt.gridNote")}</p>
+      </motion.section>
+
+      {/* Data-driven packing list — basics + climate-conditional items */}
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.packTitle")}>
+        <h2 className="text-sm font-semibold text-ink">{t("okt.packTitle")}</h2>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          {packTips.map(({ Icon, text }) => (
+            <li key={text} className="inset-surface flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5">
+              <Icon className="size-4 shrink-0 text-brand" aria-hidden="true" />
+              <span className="text-sm text-ink-soft">{text}</span>
+            </li>
+          ))}
+        </ul>
       </motion.section>
 
       {/* Venue */}
