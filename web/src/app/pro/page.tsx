@@ -3,7 +3,7 @@ import { ProFaq } from "@/components/pro/ProFaq";
 import { ProIntro } from "@/components/pro/ProIntro";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { proFaq } from "@/lib/pro-faq";
-import { faqLd, softwareAppLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { faqLd, softwareAppLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 
 export default function ProPage() {
   // The ProBoard itself is client + geolocation-gated (no crawlable data in SSR),
@@ -26,6 +26,7 @@ export default function ProPage() {
         "Comfort, pressure & visibility",
       ],
     }),
+    trailLd([{ name: "Home", url: "/" }, { name: "Pro Weather Board", url: "/pro" }]),
     faqLd(proFaq("en")),
   ]);
   return (
