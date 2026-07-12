@@ -472,6 +472,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Άνεση και ατμόσφαιρα", text: "Αισθητή θερμοκρασία, υγρασία, πίεση, ορατότητα και δείκτης κινδύνου πυρκαγιάς." },
     ],
   },
+  sk: {
+    lead: "Panel počasia Pro premieňa numerickú predpoveď pre vašu presnú polohu na 16 špecializovaných ukazovateľov: signály, podľa ktorých v praxi plánujú prevádzkovatelia solárnych elektrární, piloti, farmári, námorníci a údržbári ihrísk. Každá hodnota sa počíta naživo z najnovšieho behu modelu cez Open-Meteo a je zoskupená do piatich tém:",
+    groups: [
+      { label: "Solárna a veterná energia", text: "Krátkovlnné slnečné žiarenie a odhad fotovoltického výnosu, ako aj nárazy a vietor v 80 m na plánovanie turbín a striech." },
+      { label: "Letectvo", text: "Letové kategórie VFR / MVFR / IFR / LIFR podľa základne oblačnosti a dohľadnosti, s energiou búrok (CAPE) zmiernenou pravdepodobnosťou dažďa." },
+      { label: "Poľnohospodárstvo a pôda", text: "Vlhkosť pôdy v koreňovej zóne, teplota pôdy v 6 cm, referenčná evapotranspirácia (ET₀) a deficit tlaku vodnej pary (VPD), s jasnými pokynmi na zalievanie, siatie a kosenie." },
+      { label: "Morské", text: "Výška vĺn a vlnenia pre pobrežné podmienky a podmienky na otvorenom mori." },
+      { label: "Komfort a atmosféra", text: "Pocitová teplota, vlhkosť, tlak, dohľadnosť a ukazovateľ požiarneho rizika." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
