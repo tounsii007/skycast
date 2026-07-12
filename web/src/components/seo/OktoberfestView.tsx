@@ -27,6 +27,10 @@ export interface OktoberfestFacts {
   areaHectares: number;
   bigTents: number;
   tappingHour: number;
+  tentOpenWeekday: string;
+  tentCloseWeekday: string;
+  tentOpenWeekend: string;
+  litresPerStein: number;
 }
 export interface OktoberfestVenue {
   name: string; city: string; country: string; countryCode: string;
@@ -368,6 +372,28 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
             </Link>
           )}
         </div>
+      </motion.section>
+
+      {/* Good to know — practical facts (hours, tapping, beer, admission). Values are
+          neutral (times, the Bavarian "O'zapft is!" quote, "1 L Maß") so only the short
+          labels are localized. */}
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.knowTitle")}>
+        <h2 className="text-sm font-semibold text-ink">{t("okt.knowTitle")}</h2>
+        <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {([
+            [Beer, t("okt.knowTapping"), `„O'zapft is!" · ${facts.tappingHour}:00`],
+            [Clock, t("okt.knowHours"), `${facts.tentOpenWeekday}–${facts.tentCloseWeekday}`],
+            [Beer, t("okt.knowBeer"), `${fmtNum(facts.litresPerStein, tag)} L · Maß`],
+            [Users, t("okt.knowAdmission"), t("okt.knowFree")],
+          ] as const).map(([Icon, k, v]) => (
+            <div key={k} className="inset-surface rounded-2xl px-3.5 py-3">
+              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
+                <Icon className="size-3.5 text-brand" aria-hidden="true" />{k}
+              </dt>
+              <dd className="mt-1 text-sm font-medium text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </motion.section>
 
       {/* FAQ — mirrors the JSON-LD emitted by the server (same templates, localized here). */}
