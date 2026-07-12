@@ -642,6 +642,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "快適性・大気", text: "体感温度、湿度、気圧、視程、火災危険度スコア。" },
     ],
   },
+  zh: {
+    lead: "Pro 气象面板将你精确位置的数值预报转化为 16 项专业指标：太阳能运营方、飞行员、农户、船员和场地维护人员真正据以规划的信号。每个数值都通过 Open-Meteo 从最新的模式运行实时计算，并归为五个主题：",
+    groups: [
+      { label: "太阳能与风能", text: "短波太阳辐射和光伏产出估算，以及用于风机和屋顶规划的 80 米阵风与风。" },
+      { label: "航空", text: "根据云底和能见度的 VFR / MVFR / IFR / LIFR 飞行类别，配以由降雨概率调和的雷暴能量（CAPE）。" },
+      { label: "农业与土壤", text: "根区土壤湿度、6 厘米地温、参考蒸散量（ET₀）和水汽压差（VPD），并附浇灌、播种和割草的明确指引。" },
+      { label: "海洋", text: "沿海和外海条件的浪高与涌浪高度。" },
+      { label: "舒适度与大气", text: "体感温度、湿度、气压、能见度和火险评分。" },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
