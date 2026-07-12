@@ -663,6 +663,88 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
   },
+  ro: {
+    aviation: {
+      lead: "Vederea meteo pentru aviație condensează prognoza pentru un aerodrom sau orice coordonată în semnalele pe care un pilot le verifică înainte de zbor: categoria de zbor, ce o determină și vântul în care vei ateriza de fapt. Fiecare valoare este calculată în timp real din cea mai recentă rulare a modelului prin Open-Meteo și grupată în trei teme:",
+      groups: [
+        { label: "Categoria de zbor", text: "VFR, MVFR, IFR sau LIFR în funcție de plafonul de nori estimat și vizibilitate; panoul afișează întotdeauna pe cea mai restrictivă dintre cele două." },
+        { label: "Plafon și vizibilitate", text: "Înălțimea bazei norilor și vizibilitatea orizontală, cei doi parametri care decid dacă un zbor rămâne la vedere sau trece pe instrumente." },
+        { label: "Vânt și presiune", text: "Vântul la sol și rafalele cu un context de vânt lateral pentru pistă, plus presiunea QNH pentru reglarea altimetrului." },
+      ],
+    },
+    climate: {
+      lead: "Vederea climă arată mediile de lungă durată ale unui loc: cum arată o lună tipică, nu doar zilele următoare. Este fundalul care indică dacă azi este neobișnuit de cald, umed sau calm și se bazează pe decenii de date de reanaliză. Trei teme:",
+      groups: [
+        { label: "Normale de temperatură", text: "Temperaturile maxime și minime medii lună de lună de-a lungul anului, pentru a surprinde dintr-o privire forma sezonieră a unui loc." },
+        { label: "Ploaie și luni umede", text: "Precipitațiile tipice pe fiecare lună și care luni sunt cele mai secetoase și cele mai umede — esențial pentru planificarea călătoriilor și a lucrărilor în aer liber." },
+        { label: "Cele mai bune luni", text: "Cele mai calde, mai reci și mai ploioase luni evidențiate direct, astfel încât extremele anului să sară în ochi fără a citi un grafic." },
+      ],
+    },
+    history: {
+      lead: "Vederea istoric privește înapoi la ultimele săptămâni de vreme ale unui loc: maximele, minimele și precipitațiile zilnice care au avut loc cu adevărat, cu cele mai calde, mai reci și mai ploioase zile evidențiate. Este contextul care spune dacă perioada trecută a fost neobișnuită și pe ce se bazează prognoza. Trei teme:",
+      groups: [
+        { label: "Maxime și minime", text: "Seria recentă a temperaturilor maxime și minime zilnice pentru locația ta exactă — ultimele săptămâni dintr-o privire." },
+        { label: "Precipitații", text: "Cât de multă ploaie a căzut de fapt în perioadă, pentru a aprecia dacă a fost o fază umedă sau uscată." },
+        { label: "Zile remarcabile", text: "Cele mai calde, mai reci și mai ploioase zile din perioadă evidențiate direct, fără a scotoci printr-un grafic." },
+      ],
+    },
+    hourly: {
+      lead: "Vederea orară descompune următoarele 48 de ore, oră cu oră: rezoluția necesară pentru a potrivi un drum, o alergare sau o muncă în aer liber între ploaie și vânt. O bandă compactă deschide pentru o privire rapidă; urmează un tabel complet și exportabil, cu toate câmpurile. Trei teme:",
+      groups: [
+        { label: "Temperatura pe ore", text: "Temperatura reală și cea resimțită pentru fiecare dintre următoarele 48 de ore, pentru a vedea exact când se încălzește sau se răcește." },
+        { label: "Momentul ploii", text: "Probabilitatea și cantitatea de ploaie oră cu oră — diferența dintre a fi prins pe nepregătite și a aștepta zece minute." },
+        { label: "Vânt și export", text: "Viteza vântului, rafalele și direcția pe ore, plus un export CSV al tabelului complet pentru propriile analize." },
+      ],
+    },
+    longrange: {
+      lead: "Vederea pe termen lung extinde perspectiva la 35 de zile pentru locul tău printr-un ansamblu — multe rulări ale modelului deodată — și, mai ales, arată cât de sigură este. Un con de încredere care se lărgește clarifică faptul că termenul îndepărtat este un semnal, nu o promisiune, pentru a planifica fără a te baza prea mult pe ultimele săptămâni. Trei teme:",
+      groups: [
+        { label: "Tendință la 35 de zile", text: "Tendința de temperatură a ansamblului până la 35 de zile, pentru a surprinde forma săptămânilor următoare în locul unei singure curbe deterministe." },
+        { label: "Perspectiva precipitațiilor", text: "Tendința umed/uscat pe parcursul perioadei, pentru a observa devreme fazele ploioase sau stabile prelungite." },
+        { label: "Încredere", text: "Un con care se lărgește cu termenul, arătând onest unde perspectiva este solidă și unde este doar o tendință." },
+      ],
+    },
+    map: {
+      lead: "Harta meteo așază radarul de precipitații animat plus straturile de vânt, temperatură și nori peste o hartă de bază mondială și interactivă pe care o poți deplasa și mări. Stilul hărții de bază și stratul meteo sunt independente, iar fiecare vizualizare este un link ce poate fi partajat — trimite cuiva exact harta pe care o privești. Trei teme:",
+      groups: [
+        { label: "Straturi", text: "Radar de precipitații animat plus straturi de vânt, temperatură și nori pe care le poți activa peste orice regiune pentru a vedea tiparul, nu doar un punct." },
+        { label: "Orașe", text: "Marcatoare de orașe cu condiții în timp real, astfel încât harta servește și ca o privire rapidă asupra mai multor orașe." },
+        { label: "Vizualizări partajabile", text: "Stilul, stratul și orașele evidențiate sunt codificate în URL, astfel încât orice stare a hărții poate fi salvată sau partajată." },
+      ],
+    },
+    outlook: {
+      lead: "Vederea perspectivă arată următoarele 16 zile ale unei țări întregi dintr-o privire: o hartă de căldură a maximelor, minimelor, condițiilor și șansei de ploaie zilnice, cu un URL partajabil pentru fiecare țară și zi. Este vederea pentru a decide când și unde funcționează o călătorie, nu doar ce aduce azi. Trei teme:",
+      groups: [
+        { label: "Hartă de căldură la 16 zile", text: "Următoarele două săptămâni prezentate ca o hartă de căldură colorată, astfel încât fazele calde și reci din toată țara să iasă imediat în evidență." },
+        { label: "Detaliu zilnic", text: "Maxime, minime, condiții și șansă de ploaie pentru fiecare zi, fără a pierde imaginea de ansamblu." },
+        { label: "Linkuri partajabile", text: "Fiecare țară și zi are propriul URL (de exemplu, /outlook/<țară>/tomorrow), astfel încât o perspectivă anume poate fi salvată sau trimisă." },
+      ],
+    },
+    severe: {
+      lead: "Vederea fenomene severe reunește avertizările oficiale ale serviciilor meteorologice naționale și o citire a riscului bazată pe modele pentru locul tău, astfel încât o singură privire să spună dacă orele următoare cer atenție. Începe cu alertele active, apoi cu riscul de bază de furtună, vânt și caniculă. Trei teme:",
+      groups: [
+        { label: "Avertizări oficiale", text: "Avertizări active provenite de la serviciile naționale (DWD, NWS, JMA și MeteoAlarm în toată Europa), cu gravitatea și fereastra de timp pe care le acoperă." },
+        { label: "Risc de furtună și vânt", text: "O citire, bazată pe modele, a energiei furtunilor și a potențialului de vânt distructiv, pentru a vedea riscul crescând înainte de emiterea unei avertizări." },
+        { label: "Caniculă și altele", text: "Stresul termic și alte semnale de pericol care completează avertizările oficiale pentru o imagine mai completă." },
+      ],
+    },
+    travel: {
+      lead: "Vederea călătorii răspunde la o altă întrebare decât o prognoză obișnuită: nu cum e vremea aici, ci unde e bine chiar acum. Clasează orașe, plaje și stațiuni de schi după condițiile în timp real și îți permite să compari candidați, astfel încât destinația vine la tine. Trei teme:",
+      groups: [
+        { label: "Cel mai bine acum", text: "Selecții rapide «cea mai bună vreme azi» în timp real printre orașe, plaje și stațiuni de schi, astfel încât o destinație însorită să apară instantaneu." },
+        { label: "Compară", text: "Așază destinații candidate una lângă alta după criteriile care contează pentru o călătorie — căldură, soare și ploaie." },
+        { label: "În apropiere și explorare", text: "Descoperă locuri aproape de un punct de interes, clasate după cât de plăcută e vremea pentru a fi afară." },
+      ],
+    },
+    copilot: {
+      lead: "Copilotul meteo îți permite să întrebi despre prognoză în limbaj obișnuit — «am nevoie de umbrelă în această după-amiază?», «care e cea mai bună zi din această săptămână pentru a vopsi gardul?» — și răspunde din date de model în timp real, în loc să te pună să citești un grafic. Alături de răspunsuri, oferă recomandări practice pentru ziua ta. Trei teme:",
+      groups: [
+        { label: "Întreabă orice", text: "Întrebări în limbaj obișnuit despre temperatură, ploaie, vânt sau cel mai bun moment pentru o activitate, cu răspuns direct." },
+        { label: "Răspunsuri fundamentate", text: "Răspunsurile se bazează pe aceleași date de model meteo în timp real ca restul aplicației, nu pe presupuneri." },
+        { label: "Recomandări", text: "Sugestii practice pentru zi — când să ieși, ce să iei — deduse din prognoza actuală." },
+      ],
+    },
+  },
 };
 
 export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
@@ -1088,6 +1170,59 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Що я можу запитати в погодного копілота?", a: "Питайте будь-що про прогноз звичайною мовою — чи потрібна парасолька, найкращий день для роботи надворі, коли стихає вітер — і він відповість напряму за даними моделі в реальному часі для вашого місця." },
       { q: "Чи ґрунтуються відповіді на реальних даних прогнозу?", a: "Так. Копілот спирається на ті самі дані чисельних моделей погоди (через Open-Meteo), що й решта застосунку, тож відповіді відображають реальний поточний прогноз, а не загальні здогади." },
       { q: "Чи дає він також рекомендації?", a: "Поряд із прямими відповідями він пропонує практичні рекомендації на ваш день — наприклад, найкраще вікно, щоб вийти, — виведені з поточного прогнозу." },
+    ],
+  },
+  ro: {
+    aviation: [
+      { q: "Ce înseamnă categoriile de zbor VFR, MVFR, IFR și LIFR?", a: "Clasifică condițiile de zbor după plafonul de nori estimat și vizibilitate: VFR este senin, MVFR marginal, IFR necesită instrumente, iar LIFR este cel mai restrictiv. Panoul afișează întotdeauna pe cea mai restrictivă dintre cele două." },
+      { q: "Cum se estimează plafonul și vizibilitatea?", a: "Provin din ieșirile modelelor meteo numerice prin Open-Meteo: înălțimea bazei norilor și vizibilitatea orizontală pentru locația ta exactă. Sunt estimări de model pentru planificare, nu un METAR observat la aerodrom." },
+      { q: "Înlocuiește aceasta un briefing meteorologic aeronautic oficial?", a: "Nu. Este un ajutor de planificare calculat din modele de prognoză. Obține întotdeauna briefingul oficial METAR, TAF și NOTAM de la autoritatea ta aeronautică înainte de zbor." },
+      { q: "De unde provin datele și cât de des se actualizează?", a: "Sunt calculate din date de modele meteo numerice prin Open-Meteo și se actualizează automat, reflectând cea mai recentă rulare de model disponibilă pentru locul ales." },
+    ],
+    climate: [
+      { q: "Ce sunt normalele climatice?", a: "Normalele climatice sunt medii de lungă durată — de obicei pe aproximativ 30 de ani — de temperatură, precipitații și alte variabile pentru un loc. Descriu condițiile obișnuite ale fiecărei luni, spre deosebire de o prognoză anume." },
+      { q: "Prin ce diferă de prognoză?", a: "Prognoza prezice vremea reală a zilelor următoare; vederea climă arată condițiile tipice, mediate ale fiecărei luni. Folosește vederea climă pentru a planifica cu luni înainte și prognoza pentru zilele următoare." },
+      { q: "De unde provin datele climatice?", a: "Sunt derivate din date de reanaliză (ERA5) prin Open-Meteo, care combină decenii de observații și ieșiri de model într-o înregistrare de lungă durată coerentă pentru orice coordonată." },
+    ],
+    history: [
+      { q: "Cât de departe merge în urmă istoricul meteo?", a: "Această vedere se concentrează pe ultimele săptămâni de vreme zilnică pentru locul tău, evidențiind cele mai calde, mai reci și mai ploioase zile din acea perioadă, ca să vezi cum a decurs faza recentă." },
+      { q: "Sunt date măsurate sau modelate?", a: "Valorile provin din reanaliză: o combinație de observații și un model meteo care produce o înregistrare coerentă pentru orice coordonată, chiar și acolo unde nu exista o stație. Este cea mai bună estimare disponibilă a ceea ce s-a întâmplat cu adevărat." },
+      { q: "De unde provin datele?", a: "Valorile istorice sunt furnizate prin arhiva de reanaliză Open-Meteo pentru locația ta exactă." },
+    ],
+    hourly: [
+      { q: "Câte ore acoperă prognoza orară?", a: "Acoperă următoarele 48 de ore în pași de o oră, cu temperatură, temperatură resimțită, probabilitatea și cantitatea de ploaie, vânt, rafale și direcție pentru fiecare oră." },
+      { q: "Pot exporta datele orare?", a: "Da. Tabelul orar complet include un export CSV pentru a deschide valorile într-o foaie de calcul sau a le integra în propriile analize." },
+      { q: "Cât de des se actualizează?", a: "Se actualizează automat din cea mai recentă rulare a modelului meteo numeric prin Open-Meteo pentru locația ta exactă." },
+    ],
+    longrange: [
+      { q: "Cât de fiabilă este o prognoză pe 35 de zile?", a: "Primele zile sunt cele mai fiabile; acuratețea scade cu termenul. De aceea vederea arată un ansamblu cu un con de încredere care se lărgește spre ziua 35 — tratează termenul îndepărtat ca o tendință, nu ca o prognoză precisă." },
+      { q: "Ce înseamnă conul de încredere?", a: "Vizualizează incertitudinea prognozei: o bandă îngustă înseamnă că membrii ansamblului sunt în mare parte de acord, o bandă largă că diverg. Banda se lărgește în mod natural pe măsură ce termenul se îndepărtează." },
+      { q: "De unde provin datele?", a: "Tendința ansamblului este calculată din date de modele meteo numerice prin Open-Meteo și se actualizează automat pentru locația ta exactă." },
+    ],
+    map: [
+      { q: "Ce straturi poate afișa harta meteo?", a: "Suprapune un radar de precipitații animat plus straturi de vânt, temperatură și nori peste o hartă de bază mondială și interactivă, cu marcatoare de orașe pentru condițiile în timp real. Stilul hărții de bază și stratul meteo sunt axe independente pe care le poți combina liber." },
+      { q: "Pot partaja o anumită vizualizare a hărții?", a: "Da. Stilul, stratul și orașele evidențiate sunt salvate în URL, astfel încât poți salva sau trimite un link care redeschide exact aceeași hartă." },
+      { q: "De unde provin datele hărții?", a: "Straturile meteo și condițiile orașelor sunt calculate din date de modele meteo numerice prin Open-Meteo; harta de bază este o hartă vectorială standard." },
+    ],
+    outlook: [
+      { q: "Ce arată perspectiva pe 16 zile?", a: "Arată o hartă de căldură la scară de țară a următoarelor 16 zile — maxime, minime, condiții și șansa de ploaie zilnice — pentru a compara zile și regiuni dintr-o privire, în loc de un singur loc pe rând." },
+      { q: "Pot crea un link către o anumită țară și zi?", a: "Da. Perspectiva folosește URL-uri partajabile precum /outlook/<țară> și /outlook/<țară>/tomorrow, astfel încât orice vizualizare țară-și-zi poate fi salvată sau partajată." },
+      { q: "Cât de fiabil este capătul îndepărtat al perspectivei?", a: "Ca în orice prognoză extinsă, primele zile sunt cele mai fiabile, iar încrederea scade spre ziua 16. Tratează zilele mai îndepărtate ca o tendință pentru planificare, nu ca o prognoză precisă." },
+    ],
+    severe: [
+      { q: "De unde provin avertizările meteo oficiale?", a: "Alertele provin de la serviciile naționale — DWD (Germania), NWS (SUA), JMA (Japonia) și MeteoAlarm în toată Europa — cu semnale derivate în alte locuri. Fiecare alertă își arată gravitatea și fereastra de timp pe care o acoperă." },
+      { q: "Este acesta un serviciu oficial de avertizare?", a: "Agregă și afișează avertizările oficiale alături de o citire a riscului bazată pe modele, pentru comoditate, dar pentru decizii vitale urmează întotdeauna îndrumările serviciului tău meteorologic național și ale autorităților locale." },
+      { q: "Cât de des se actualizează?", a: "Se actualizează automat pentru locul tău, preluând cele mai recente alerte și recalculând riscul bazat pe modele din cea mai recentă rulare a modelului." },
+    ],
+    travel: [
+      { q: "Cum decide vederea călătorii unde e vremea cea mai bună?", a: "Clasează orașe, plaje și stațiuni de schi după condițiile în timp real — căldură, soare, ploaie și vânt — folosind aceleași modele meteo numerice ca prognoza, astfel încât clasamentul reflectă situația actuală, nu mediile." },
+      { q: "Pot compara destinații?", a: "Da. Poți așeza destinații candidate una lângă alta după criteriile care contează pentru o călătorie și vedea locuri din apropiere clasate după cât de plăcute sunt chiar acum." },
+      { q: "De unde provin datele?", a: "Toate condițiile și clasamentele sunt calculate din date de modele meteo numerice prin Open-Meteo și se actualizează automat." },
+    ],
+    copilot: [
+      { q: "Ce pot întreba copilotul meteo?", a: "Întreabă orice despre prognoză în limbaj obișnuit — dacă ai nevoie de umbrelă, cea mai bună zi pentru o treabă afară, când slăbește vântul — și răspunde direct din date de model în timp real pentru locul tău." },
+      { q: "Se bazează răspunsurile pe date reale de prognoză?", a: "Da. Copilotul se bazează pe aceleași date de modele meteo numerice (prin Open-Meteo) ca restul aplicației, astfel încât răspunsurile reflectă prognoza actuală reală, nu presupuneri generice." },
+      { q: "Oferă și recomandări?", a: "Alături de răspunsuri directe, oferă recomandări practice pentru ziua ta — precum cea mai bună fereastră pentru a ieși — deduse din prognoza actuală." },
     ],
   },
 };

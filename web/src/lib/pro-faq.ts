@@ -442,6 +442,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Комфорт і атмосфера", text: "Відчутна температура, вологість, тиск, видимість і показник пожежної небезпеки." },
     ],
   },
+  ro: {
+    lead: "Panoul meteo Pro transformă prognoza numerică pentru locația ta exactă în 16 metrici specializate: semnalele după care planifică de fapt operatorii solari, piloții, fermierii, navigatorii și echipele de întreținere a terenurilor. Fiecare valoare este calculată în timp real din cea mai recentă rulare de model prin Open-Meteo și grupată în cinci teme:",
+    groups: [
+      { label: "Energie solară și eoliană", text: "Radiație solară cu undă scurtă și o estimare a producției fotovoltaice, plus rafale și vânt la 80 m pentru planificarea turbinelor și a acoperișurilor." },
+      { label: "Aviație", text: "Categorii de zbor VFR / MVFR / IFR / LIFR în funcție de plafonul de nori și vizibilitate, cu energia furtunilor (CAPE) temperată de probabilitatea de ploaie." },
+      { label: "Agricultură și sol", text: "Umiditatea solului în zona rădăcinilor, temperatura solului la 6 cm, evapotranspirația de referință (ET₀) și deficitul de presiune a vaporilor (VPD), cu indicații clare de udare, semănat și cosit." },
+      { label: "Marin", text: "Înălțimea valurilor și a hulei pentru condiții de coastă și de larg." },
+      { label: "Confort și atmosferă", text: "Temperatura resimțită, umiditatea, presiunea, vizibilitatea și un indice de risc de incendiu." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
