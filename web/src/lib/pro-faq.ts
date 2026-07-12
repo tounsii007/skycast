@@ -652,6 +652,16 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "舒适度与大气", text: "体感温度、湿度、气压、能见度和火险评分。" },
     ],
   },
+  ko: {
+    lead: "Pro 기상 보드는 정확한 위치의 수치 예보를 16개의 전문 지표로 바꿉니다: 태양광 운영자, 조종사, 농부, 항해자, 경기장 관리자가 실제로 계획의 근거로 삼는 신호입니다. 각 값은 Open-Meteo를 통해 최신 모델 실행에서 실시간으로 계산되어 다섯 가지 주제로 묶입니다.",
+    groups: [
+      { label: "태양광·풍력 에너지", text: "단파 일사와 태양광 발전량 추정, 그리고 터빈과 지붕 계획을 위한 80m의 돌풍과 바람." },
+      { label: "항공", text: "운저 고도와 시정에 따른 VFR / MVFR / IFR / LIFR 비행 범주, 강수 확률로 누그러뜨린 뇌우 에너지(CAPE) 포함." },
+      { label: "농업·토양", text: "뿌리 구역의 토양 수분, 6cm 지온, 기준 증발산량(ET₀), 수증기압 부족(VPD), 물주기·파종·풀베기에 대한 명확한 지침 포함." },
+      { label: "해양", text: "연안과 외해 조건을 위한 파고와 너울 높이." },
+      { label: "쾌적성·대기", text: "체감 온도, 습도, 기압, 시정, 화재 위험 점수." },
+    ],
+  },
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
