@@ -43,10 +43,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const ed = currentEdition();
     const y = ed.year;
     const fmt = (iso: string) => new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+    const fmtShort = (iso: string) => new Intl.DateTimeFormat("en", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
     const title = `Oktoberfest ${y} Weather — Daily Forecast & What to Pack`;
     const description = `Day-by-day weather for Oktoberfest ${y} on Munich's Theresienwiese (${fmt(ed.start)} – ${fmt(ed.end)}): typical temperature, rain, wind and cloud for every day of the fest, upgraded to a live forecast as it nears.`;
     const canonical = `${SITE_URL}${OKTOBERFEST_PATH}`;
-    const images = ogCityImage(`Oktoberfest ${y}`, "Munich, Germany", "en", title);
+    // Fest-specific Bavarian OG card (dates + venue) instead of the generic city card.
+    const ogParams = new URLSearchParams({ y: String(y), d: `${fmtShort(ed.start)} – ${fmt(ed.end)}`, v: "Theresienwiese · Munich, Germany" });
+    const images = [{ url: `${SITE_URL}/og/oktoberfest?${ogParams.toString()}`, width: 1200, height: 630, alt: title }];
     return {
       title,
       description,
@@ -209,6 +212,7 @@ async function OktoberfestPage() {
 
   const title = `Oktoberfest ${ed.year} Weather`;
   const description = `Day-by-day weather for Oktoberfest ${ed.year} on Munich's Theresienwiese (${fmtEnY(ed.start)} – ${fmtEnY(ed.end)}).`;
+  const ogImage = `${SITE_URL}/og/oktoberfest?${new URLSearchParams({ y: String(ed.year), d: `${fmtEn(ed.start)} – ${fmtEnY(ed.end)}`, v: "Theresienwiese · Munich, Germany" }).toString()}`;
   const ld = jsonLdScript([
     trailLd([
       { name: "Home", url: "" },
@@ -228,6 +232,7 @@ async function OktoberfestPage() {
       countryCode,
       lat,
       lon,
+      image: ogImage,
     }),
     geoPlaceLd({ type: "Place", name: `${venueName} (Oktoberfest)`, path: OKTOBERFEST_PATH, lat, lon, countryCode }),
     webPageLd({ path: OKTOBERFEST_PATH, name: title, dateModified: new Date().toISOString(), inLanguage: "en" }),
