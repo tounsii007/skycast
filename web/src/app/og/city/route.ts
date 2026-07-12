@@ -1,5 +1,6 @@
 import { seoDict, isSeoLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { renderWeatherOg } from "@/lib/seo/og-weather";
+import { isForecastVariant, variantNavLabels } from "@/lib/seo/forecast-variant";
 
 // DYNAMIC per-city social card (Open Graph + Twitter) for the weather pages.
 // Referenced explicitly from generateMetadata via ogCityImage() rather than the
@@ -16,6 +17,10 @@ export function GET(req: Request): Response {
   const raw = searchParams.get("lang") || "en";
   const lang: PageLang = raw === "en" || isSeoLang(raw) ? (raw as PageLang) : "en";
   const t = seoDict(lang);
+  // Time-variant cards lead with the window (e.g. "Tomorrow") as the eyebrow so a
+  // shared /tomorrow link previews distinctly; the base card keeps "current conditions".
+  const v = searchParams.get("v") || "";
+  const eyebrow = v && isForecastVariant(v) ? variantNavLabels(lang)[v] : t.currentConditions;
   const subtitle = `${t.forecast16} · ${t.hourlyForecast} · ${t.airQuality}`;
-  return renderWeatherOg({ cityName, country, eyebrow: t.currentConditions, subtitle });
+  return renderWeatherOg({ cityName, country, eyebrow, subtitle });
 }

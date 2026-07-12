@@ -65,9 +65,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title,
         description,
         robots: seoRobots(r.city.pop, VARIANT_MIN_POP),
-        alternates: { canonical },
-        openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country) },
-        twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country) },
+        // Self-canonical variant URL + a full hreflang cluster at the VARIANT path
+        // (all SEO languages carry variant copy, so no alternate 404s). Variant OG
+        // card gets the variant title so the social preview matches the page.
+        alternates: { canonical, languages: pathHreflang(`${basePath}/${variant}`, SITE_URL) },
+        openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(r.city.name, country, "en", title, variant) },
+        twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title, variant) },
       };
     }
     const t = seoDict("en");
@@ -113,10 +116,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title,
       description,
-      robots: cityIsIndexable(fb.countryCode, fb.pop) ? undefined : { index: false, follow: true },
-      alternates: { canonical, languages: pathHreflang(basePath, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(fb.name, country) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country) },
+      robots: variant ? seoRobots(fb.pop, VARIANT_MIN_POP) : (cityIsIndexable(fb.countryCode, fb.pop) ? undefined : { index: false, follow: true }),
+      alternates: { canonical, languages: pathHreflang(`${basePath}${variant ? `/${variant}` : ""}`, SITE_URL) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(fb.name, country, "en", title, variant ?? undefined) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, "en", title, variant ?? undefined) },
     };
   }
   return { title: "Weather — location not found" };

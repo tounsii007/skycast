@@ -61,11 +61,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       robots: variant
         ? seoRobots(r.city.pop, VARIANT_MIN_POP)
         : cityIsIndexable(r.city.countryCode, r.city.pop) ? undefined : { index: false, follow: true },
-      // hreflang points at the BASE city path (not the variant) — variant copy only
-      // exists for en/ar/fa, so listing per-lang variant URLs would alias to 404s.
-      alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(r.city.name, country, lang, title) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, lang, title) },
+      // hreflang cluster at the SAME path form as the canonical: for a variant, the
+      // per-language VARIANT URLs (every SEO language carries variant copy now), else
+      // the base city path. Keeps canonical + alternates consistent (no base↔variant
+      // mismatch).
+      alternates: { canonical, languages: pathHreflang(variant ? `${path}/${variant}` : path, SITE_URL) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(r.city.name, country, lang, title, variant ?? undefined) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, lang, title, variant ?? undefined) },
     };
   }
   // Region hubs have no time-variants; only attempt region resolution for a bare path.
@@ -100,12 +102,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title,
       description,
-      robots: cityIsIndexable(fb.countryCode, fb.pop) ? undefined : { index: false, follow: true },
-      // hreflang points at the BASE city path (not the variant) — variant copy only
-      // exists for en/ar/fa, so listing per-lang variant URLs would alias to 404s.
-      alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
-      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(fb.name, country, lang) },
-      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, lang) },
+      robots: variant
+        ? seoRobots(fb.pop, VARIANT_MIN_POP)
+        : cityIsIndexable(fb.countryCode, fb.pop) ? undefined : { index: false, follow: true },
+      // hreflang cluster at the SAME path form as the canonical: for a variant, the
+      // per-language VARIANT URLs (every SEO language carries variant copy now), else
+      // the base city path. Keeps canonical + alternates consistent (no base↔variant
+      // mismatch).
+      alternates: { canonical, languages: pathHreflang(variant ? `${path}/${variant}` : path, SITE_URL) },
+      openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogCityImage(fb.name, country, lang, title, variant ?? undefined) },
+      twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, lang, title, variant ?? undefined) },
     };
   }
   return { title: "Weather — location not found" };
