@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd, webPageLd } from "@/lib/seo/jsonld";
 import { PrivacyView } from "@/components/legal/LegalViews";
+import { LegalLinks } from "@/components/seo/LegalLinks";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Weathervio",
@@ -22,6 +23,7 @@ export default function PrivacyPage() {
     <div className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <PrivacyView />
+      <LegalLinks current="privacy" />
     </div>
   );
 }

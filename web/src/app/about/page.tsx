@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
 import { AboutView } from "@/components/seo/AboutView";
+import { LegalLinks } from "@/components/seo/LegalLinks";
 
 export const metadata: Metadata = {
   title: "About Weathervio — How It Works & Methodology",
@@ -40,6 +41,7 @@ export default function AboutPage() {
     <div className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <AboutView />
+      <LegalLinks current="about" />
     </div>
   );
 }

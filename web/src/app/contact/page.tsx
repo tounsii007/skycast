@@ -1,10 +1,11 @@
 // Contact page. Single English route for crawlers; the visible body (ContactView)
 // localizes to the app language. Required for ad-network approval.
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME, SITE_CONTACT_EMAIL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { jsonLdScript, trailLd, webPageLd } from "@/lib/seo/jsonld";
+import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
 import { ContactView } from "@/components/legal/LegalViews";
+import { LegalLinks } from "@/components/seo/LegalLinks";
 
 export const metadata: Metadata = {
   title: "Contact — Weathervio",
@@ -16,12 +17,35 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "" }, { name: "Contact", url: "/contact" }]),
-    webPageLd({ path: "/contact", name: "Contact — Weathervio" }),
+    // ContactPage (not a generic WebPage) with an Organization contactPoint — the
+    // structured signal Google reads for "how to reach this entity".
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "@id": `${SITE_URL}/contact#webpage`,
+      url: `${SITE_URL}/contact`,
+      name: "Contact — Weathervio",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      publisher: { "@id": `${SITE_URL}/#org` },
+      about: {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: SITE_URL,
+        email: SITE_CONTACT_EMAIL,
+        contactPoint: {
+          "@type": "ContactPoint",
+          email: SITE_CONTACT_EMAIL,
+          contactType: "customer support",
+          availableLanguage: ["en", "de"],
+        },
+      },
+    },
   ]);
   return (
     <div className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <ContactView />
+      <LegalLinks current="contact" />
     </div>
   );
 }
