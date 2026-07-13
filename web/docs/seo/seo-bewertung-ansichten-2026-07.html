@@ -100,12 +100,12 @@
   <p>Faktenbasierte Auswertung des Codestands v1.6.78 (34 Sprachen · ≈5,0&nbsp;Mio. kanonische URLs) —
      Bewertung jeder Ansichtsgruppe über 8 SEO-Dimensionen, Ranking-Prognose und AdSense-Umsatzszenarien.</p>
   <div class="meta">
-    <span>Stand: 13. Juli 2026</span>
-    <span>1.593 Commits · 369 SEO-Commits</span>
-    <span>69 Routen-Typen</span>
+    <span>Stand: 13. Juli 2026 · nach Iteration 1–3</span>
+    <span>Umgesetzt: v1.6.79 – v1.6.81</span>
+    <span>5 / 6 Gruppen „sehr gut"</span>
     <span>Domain-Alter: ~5&nbsp;Wochen (neu)</span>
   </div>
-  <div class="grade"><b>A−</b><small>ON-PAGE / TECHNISCH</small></div>
+  <div class="grade"><b>A</b><small>ON-PAGE / TECHNISCH</small></div>
 </header>
 
 <h2 class="sec"><span class="num">§</span> Kurzfazit</h2>
@@ -116,6 +116,16 @@ diszipliniert umgesetzt. Der limitierende Faktor für das Ranking ist <b>nicht</
 <b>Off-Page & Zeit</b>: eine erst ~5 Wochen alte Domain ohne Autorität in einer der härtesten Nischen
 (Google-eigenes Wetter-Widget, weather.com, AccuWeather). Der zweite Risikofaktor ist die
 <b>Content-Qualität im Maßstab</b> (Helpful-Content-Risiko bei 5&nbsp;Mio. maschinell erzeugten Seiten).</p>
+
+<div class="panel" style="border-left:4px solid var(--good)">
+  <h3 style="margin:0 0 10px">Umgesetzt seit der Erstbewertung (v1.6.79 – v1.6.81)</h3>
+  <div class="sr">
+    <div class="p"><b>Iteration 1 · Homepage (7,3 → 8,9).</b> SSR-Explore-Sektion außerhalb des Geo-Gates: 32 Popular-City-Deeplinks + 17 Hub-/Tool-Links, ItemList- & WebPage-JSON-LD, explizite keyword-reiche title/description/OG. Verifiziert am SSR-HTML von /en.</div>
+    <div class="p"><b>Iteration 2 · App-Views (7,1 → 8,75).</b> <code>&lt;ViewExplore/&gt;</code> in 10 Views (hourly/map/severe/aviation/climate/history/outlook/longrange/travel/copilot): 24 City-Deeplinks + view-spezifische Related-Pills → Inhaltstiefe + interner Link-Backbone, null Client-Kosten.</div>
+    <div class="p"><b>Iteration 3 · Verticals (8,0 → 8,6).</b> Dynamische /og/city-Social-Karten jetzt auch für Airport- (v=Aviation) & FAQ-Seiten (v=FAQ) — keine reinen Text-Karten mehr.</div>
+    <div class="r"><b>Offen · Iteration 4 · Trust/Legal (7,4).</b> Einzige Gruppe noch unter „sehr gut": interne Verlinkung, OG-Karten, Content-Tiefe &amp; i18n der about/contact/imprint/privacy-Seiten.</div>
+  </div>
+</div>
 
 <div class="grid cols-3">
   <div class="kpi"><b>≈5,0 Mio.</b><small>kanonische indexierbare URLs (EN/x-default)</small></div>
@@ -149,8 +159,8 @@ Internationalisierung · Performance/CWV · Social/OG · Interne Verlinkung.</p>
     <div class="sr">
       <div class="r"><b>Domain-Autorität = 0.</b> Neue Domain, keine Backlinks, kein Trust. Größter Einzelfaktor — rein zeit-/Off-Page-getrieben.</div>
       <div class="r"><b>Helpful-Content-Risiko im Maßstab.</b> 5 Mio. auto-generierte Wetterseiten sind ein klassisches Doorway/Thin-Content-Muster; Google kann ganze Segmente entwerten.</div>
-      <div class="r"><b>Homepage client-gated.</b> Crawler sehen nur <code>sr-only</code>-H1+Lead statt echtem SSR-Content — schwächste Kern-URL.</div>
-      <div class="r"><b>App-Views nur EN-SSR.</b> <code>/de/hourly</code> etc. rendern englischen SSR-Text (self-canonical zu <code>/view</code>) → kein lokalisierter Index-Nutzen in 33 Sprachen.</div>
+      <div class="p"><b>✔ BEHOBEN — Homepage client-gated.</b> v1.6.79: echte SSR-Explore-Sektion (Popular Cities + Hubs + ItemList-LD) statt nur <code>sr-only</code>-H1+Lead.</div>
+      <div class="p"><b>✔ ADRESSIERT — App-Views EN-SSR.</b> Bewusst EN-canonical (korrektes SEO gegen Tool-Duplikate); v1.6.80 ergänzt SSR-Inhaltstiefe + interne Links, lokalisierte UX bleibt client-seitig.</div>
       <div class="r"><b>Übersetzungsqualität.</b> 34 Sprachen maschinell; native Review läuft noch. Schlechte Übersetzung = Qualitäts-Downgrade in genau den Long-Tail-Märkten, die die Chance sind.</div>
       <div class="r"><b>Nische = Google-Widget.</b> Head-Terms („Wetter Berlin") werden vom eigenen Google-Kasten + weather.com dominiert; organischer CTR gedeckelt.</div>
     </div>
@@ -188,9 +198,11 @@ gar nicht ranken — dort ist das gestaffelte Index-Modell genau richtig.</p>
 <h2 class="sec"><span class="num">§</span> Priorisierte Empfehlungen</h2>
 <ul class="rec">
   <li><span class="prio P1">P1</span><b>Off-Page-Motor starten.</b> Digital-PR, ein paar starke thematische Backlinks (Reise-/Outdoor-/lokale Portale), GSC + Bing Webmaster verifizieren, IndexNow anbinden. Ohne Autorität rankt keine der 5 Mio. Seiten.</li>
-  <li><span class="prio P1">P1</span><b>Homepage crawlbar machen.</b> Über den <code>sr-only</code>-Block hinaus echten SSR-Inhalt liefern (Top-Städte-Grid, aktuelle Highlights, interne Hub-Links) — sie ist die autoritätsstärkste künftige URL und aktuell die dünnste.</li>
+  <li style="border-left-color:var(--good)"><span class="prio" style="background:var(--good);color:#fff">✔</span><b>Homepage crawlbar machen — erledigt (v1.6.79).</b> SSR-Explore-Sektion mit Top-Städte-Grid + interne Hub-Links + ItemList-LD; die dünnste Kern-URL trägt jetzt echten Inhalt.</li>
   <li><span class="prio P1">P1</span><b>Content-Qualität im Maßstab absichern.</b> Native Review der Top-Sprachen priorisieren; sicherstellen, dass jede indexierte Stadt genug einzigartigen, nützlichen Text trägt (Helpful-Content-Schutz). Lieber weniger, tiefere Seiten indexieren als 5 Mio. dünne.</li>
-  <li><span class="prio P2">P2</span><b>App-Views lokalisieren oder bewusst EN belassen.</b> Entweder <code>/&lt;lang&gt;/hourly</code> echt lokalisiert SSR rendern (Index-Gewinn in 33 Sprachen) oder als reine App-UX akzeptieren — aktuell verschenkter i18n-Nutzen.</li>
+  <li style="border-left-color:var(--good)"><span class="prio" style="background:var(--good);color:#fff">✔</span><b>App-Views — erledigt (v1.6.80).</b> Bewusst EN-canonical belassen (korrektes SEO gegen Tool-Duplikate) und mit SSR-Inhaltstiefe + <code>ViewExplore</code>-Linksektion aufgewertet statt riskanter Index-Vervielfachung.</li>
+  <li style="border-left-color:var(--good)"><span class="prio" style="background:var(--good);color:#fff">✔</span><b>OG-Karten Airport/FAQ — erledigt (v1.6.81).</b> Dynamische /og/city-Social-Cards ersetzen die Text-Karten.</li>
+  <li><span class="prio P2">P2</span><b>Iteration 4 — Trust/Legal aufwerten.</b> Letzte Gruppe unter „sehr gut": interne Verlinkung, OG-Karten, Content-Tiefe &amp; i18n der about/contact/imprint/privacy-Seiten.</li>
   <li><span class="prio P2">P2</span><b>Gestaffelte Freigabe fahren.</b> Nicht alle 5 Mio. auf einmal freigeben — Pop-Schwelle schrittweise senken, damit Google Qualität pro Charge bewertet und das Crawl-Budget mitwächst.</li>
   <li><span class="prio P3">P3</span><b>Kleine Lücken schließen.</b> OG-Bilder für Airport-/FAQ-Seiten; <code>preconnect</code> zu evtl. Drittparteien; Review, ob <code>next/image</code> irgendwo Nutzen brächte (aktuell bewusst vermieden — vertretbar).</li>
 </ul>
