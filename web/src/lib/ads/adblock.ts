@@ -238,12 +238,15 @@ const STRINGS: Record<string, AdblockStrings> = {
 export function adblockStrings(locale: string | undefined, brand: string): AdblockStrings {
   const base = (locale || "en").toLowerCase().split("-")[0];
   const s = STRINGS[base] ?? STRINGS.en;
+  // Brandify EVERY field: only title/body carry {brand} today, but substituting all of
+  // them means a translator adding {brand} to (say) howBody can never leak a literal
+  // "{brand}" into the UI.
   const brandify = (v: string) => v.replace(/\{brand\}/g, brand);
   return {
     title: brandify(s.title),
     body: brandify(s.body),
-    dismiss: s.dismiss,
-    how: s.how,
-    howBody: s.howBody,
+    dismiss: brandify(s.dismiss),
+    how: brandify(s.how),
+    howBody: brandify(s.howBody),
   };
 }
