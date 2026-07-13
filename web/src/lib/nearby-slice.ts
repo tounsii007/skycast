@@ -14,8 +14,13 @@ const RELAX_COUNT = 6; // when nothing is in-radius, surface this many nearest
 // real cities so a user near Paris sees Versailles/Reims first and the city's own
 // districts only as fill / fallback. Heuristic: a standalone 1–2 digit number in
 // the name, or an explicit district word.
+//
+// The `(?!\s*de\s)` guard excludes commemorative DATE town names ("9 de Julio",
+// "25 de Mayo", "3 de Febrero") — real Latin-American cities whose name is a date —
+// which the bare digit rule would otherwise mis-demote as districts. It still catches
+// "Paris 19 Buttes-Chaumont" (19 is not followed by "de") and "Wien 01" (end of name).
 const DISTRICT_RE =
-  /(?:^|[\s,-])\d{1,2}(?:e|er|ère|ème|º|st|nd|rd|th)?(?:[\s,.-]|$)|arrondissement|\bbezirk\b|\bdistrict\b|\bborough\b|\bdistrito\b|\bdzielnica\b/i;
+  /(?:^|[\s,-])\d{1,2}(?:e|er|ère|ème|º|st|nd|rd|th)?(?!\s*de\s)(?:[\s,.-]|$)|arrondissement|\bbezirk\b|\bdistrict\b|\bborough\b|\bdistrito\b|\bdzielnica\b/i;
 export function isDistrict(name: string): boolean {
   return DISTRICT_RE.test(name);
 }
