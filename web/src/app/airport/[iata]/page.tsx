@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = `${SITE_URL}${airportPath(a)}`;
   // Dynamic per-airport OG card (was a bare text card) — the eyebrow marks it as the
   // aviation/flight-category surface so the social preview matches the page.
-  const images = ogCityImage(`${a.name} (${a.iata})`, country, "en", `${a.name} Airport weather & flight category`, "Aviation");
+  const images = ogCityImage(`${a.name} (${a.iata})`, country, "en", `${a.name} Airport weather & flight category`, undefined, "Aviation");
   return {
     title,
     description,

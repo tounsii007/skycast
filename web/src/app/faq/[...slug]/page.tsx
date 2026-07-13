@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = cityPath(r.city).replace("/weather/", "/faq/");
   const canonical = `${SITE_URL}${path}`;
   // Dynamic per-city OG card (was a bare text card), eyebrow "FAQ".
-  const images = ogCityImage(r.city.name, country, "en", `${r.city.name} weather — frequently asked questions`, "FAQ");
+  const images = ogCityImage(r.city.name, country, "en", `${r.city.name} weather — frequently asked questions`, undefined, "FAQ");
   return {
     robots: seoRobots(r.city.pop),
     title,
