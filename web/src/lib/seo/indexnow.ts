@@ -8,7 +8,9 @@
 // `keyLocation`, so the key file can live at a fixed, non-root path.
 import { SITE_URL } from "@/lib/site";
 
-export const INDEXNOW_KEY = process.env.INDEXNOW_KEY ?? "";
+// Trimmed: a value pasted into .env often carries a trailing newline / stray spaces,
+// which would otherwise fail the strict key regex and silently disable IndexNow.
+export const INDEXNOW_KEY = (process.env.INDEXNOW_KEY ?? "").trim();
 export const indexNowConfigured = (): boolean => /^[a-zA-Z0-9-]{8,128}$/.test(INDEXNOW_KEY);
 
 /** Absolute URL of the key file (referenced in every submission as `keyLocation`). */
@@ -27,12 +29,14 @@ export interface IndexNowResult {
  *  be absolute and on SITE_URL's host. No-op (skipped) when INDEXNOW_KEY is unset. */
 export async function submitIndexNow(urls: string[]): Promise<IndexNowResult> {
   if (!indexNowConfigured()) return { ok: false, status: 0, submitted: 0, skipped: "INDEXNOW_KEY unset" };
+  const origin = new URL(SITE_URL).origin; // protocol + host, e.g. https://weathervio.com
   const host = new URL(SITE_URL).host;
-  // De-dupe + keep only same-host absolute URLs (IndexNow rejects cross-host lists).
+  // De-dupe + keep only URLs on the EXACT same origin (IndexNow rejects cross-host lists;
+  // a http:// URL for an https property is equally invalid, so match protocol too).
   const urlList = Array.from(new Set(urls))
     .filter((u) => {
       try {
-        return new URL(u).host === host;
+        return new URL(u).origin === origin;
       } catch {
         return false;
       }
