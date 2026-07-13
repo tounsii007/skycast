@@ -2,6 +2,7 @@ import { FlugwetterView } from "@/components/flugwetter/FlugwetterView";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -18,6 +19,7 @@ export default function FlugwetterPage() {
       <AdMobileBanner />
       {/* Crawlable FAQ (SSR EN for indexing; re-localizes on the client). */}
       <ViewFaq view="aviation" />
+      <ViewExplore view="aviation" />
     </div>
   );
 }

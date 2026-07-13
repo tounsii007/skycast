@@ -3,6 +3,7 @@ import { ExploreSection } from "@/components/travel/ExploreSection";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -19,6 +20,7 @@ export default function TravelPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="travel" />
+      <ViewExplore view="travel" />
     </div>
   );
 }

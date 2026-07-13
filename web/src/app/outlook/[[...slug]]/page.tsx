@@ -2,6 +2,7 @@ import { OutlookView } from "@/components/outlook/OutlookView";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -30,6 +31,7 @@ export default async function OutlookPage({
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="outlook" />
+      <ViewExplore view="outlook" />
     </div>
   );
 }

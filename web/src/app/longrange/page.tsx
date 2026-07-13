@@ -2,6 +2,7 @@ import { LongrangeView } from "@/components/longrange/LongrangeView";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -16,6 +17,7 @@ export default function LongrangePage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="longrange" />
+      <ViewExplore view="longrange" />
     </div>
   );
 }

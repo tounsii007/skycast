@@ -2,6 +2,7 @@ import { SevereView } from "@/components/severe/SevereView";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -16,6 +17,7 @@ export default function SeverePage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="severe" />
+      <ViewExplore view="severe" />
     </div>
   );
 }

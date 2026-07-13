@@ -2,6 +2,7 @@ import { CopilotClient } from "@/components/copilot/CopilotClient";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 
 // Server component: the interactive chat lives in CopilotClient (client), so the page
@@ -15,6 +16,7 @@ export default function CopilotPage() {
       <ViewIntro view="copilot" />
       <CopilotClient />
       <ViewFaq view="copilot" />
+      <ViewExplore view="copilot" />
     </div>
   );
 }

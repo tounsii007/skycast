@@ -3,6 +3,7 @@ import { WeatherMapLoader } from "@/components/map/WeatherMapLoader";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
@@ -30,6 +31,7 @@ export default function MapPage() {
           (a visible block above it would push it down). Still in the SSR HTML. */}
       <ViewIntro view="map" />
       <ViewFaq view="map" />
+      <ViewExplore view="map" />
     </div>
   );
 }
