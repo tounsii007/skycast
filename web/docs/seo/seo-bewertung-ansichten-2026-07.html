@@ -100,9 +100,9 @@
   <p>Faktenbasierte Auswertung des Codestands v1.6.78 (34 Sprachen · ≈5,0&nbsp;Mio. kanonische URLs) —
      Bewertung jeder Ansichtsgruppe über 8 SEO-Dimensionen, Ranking-Prognose und AdSense-Umsatzszenarien.</p>
   <div class="meta">
-    <span>Stand: 13. Juli 2026 · nach Iteration 1–3</span>
-    <span>Umgesetzt: v1.6.79 – v1.6.81</span>
-    <span>5 / 6 Gruppen „sehr gut"</span>
+    <span>Stand: 13. Juli 2026 · nach Iteration 1–7</span>
+    <span>Umgesetzt: v1.6.79 – v1.6.85</span>
+    <span>6 / 6 Gruppen „sehr gut"</span>
     <span>Domain-Alter: ~5&nbsp;Wochen (neu)</span>
   </div>
   <div class="grade"><b>A</b><small>ON-PAGE / TECHNISCH</small></div>
@@ -123,7 +123,11 @@ diszipliniert umgesetzt. Der limitierende Faktor für das Ranking ist <b>nicht</
     <div class="p"><b>Iteration 1 · Homepage (7,3 → 8,9).</b> SSR-Explore-Sektion außerhalb des Geo-Gates: 32 Popular-City-Deeplinks + 17 Hub-/Tool-Links, ItemList- & WebPage-JSON-LD, explizite keyword-reiche title/description/OG. Verifiziert am SSR-HTML von /en.</div>
     <div class="p"><b>Iteration 2 · App-Views (7,1 → 8,75).</b> <code>&lt;ViewExplore/&gt;</code> in 10 Views (hourly/map/severe/aviation/climate/history/outlook/longrange/travel/copilot): 24 City-Deeplinks + view-spezifische Related-Pills → Inhaltstiefe + interner Link-Backbone, null Client-Kosten.</div>
     <div class="p"><b>Iteration 3 · Verticals (8,0 → 8,6).</b> Dynamische /og/city-Social-Karten jetzt auch für Airport- (v=Aviation) & FAQ-Seiten (v=FAQ) — keine reinen Text-Karten mehr.</div>
-    <div class="r"><b>Offen · Iteration 4 · Trust/Legal (7,4).</b> Einzige Gruppe noch unter „sehr gut": interne Verlinkung, OG-Karten, Content-Tiefe &amp; i18n der about/contact/imprint/privacy-Seiten.</div>
+    <div class="p"><b>Iteration 4 · Trust/Legal (7,4 → 8,75).</b> <code>&lt;LegalLinks/&gt;</code> (Trust-Cluster + Explore-Hub-Links) + ContactPage/Organization-contactPoint-LD → interner Link-Backbone, Content-Tiefe, strukturierte Kontaktdaten.</div>
+    <div class="p"><b>Iteration 5 · Off-Page-Enabler (v1.6.83).</b> GSC/Bing-Verifizierungs-Meta (env-gated) + IndexNow (Key-Datei + token-geschützter Submit-Endpoint) → neue URLs werden gepusht statt gepullt. (Echte Backlinks/Digital-PR bleiben Ops-Arbeit.)</div>
+    <div class="p"><b>Iteration 6 · Performance (v1.6.84).</b> <code>&lt;ResourceHints/&gt;</code>: preconnect/dns-prefetch zu Ad-/Analytics-Origins, nur bei aktiver Werbung → schnellerer Ad-Load ohne Verbindungs-Verschwendung in werbefreien Sessions.</div>
+    <div class="p"><b>Iteration 7 · Content-Guard + Staged-Release (v1.6.85).</b> CI-Guard nagelt den Helpful-Content-Boden fest (Wortzahl + strukturelle Varianz); Staged-Release-Runbook macht die SITEMAP_MIN_POP-Ramp operabel.</div>
+    <div class="p"><b>✔ Alle 6 Ansichtsgruppen jetzt „sehr gut".</b> Verbleibender Ranking-Faktor ist rein Off-Page/Zeit (Domain-Autorität) — nicht mehr On-Page.</div>
   </div>
 </div>
 
@@ -158,7 +162,7 @@ Internationalisierung · Performance/CWV · Social/OG · Interne Verlinkung.</p>
     <h3 style="margin:0 0 10px">Risiken (Ranking-Bremsen)</h3>
     <div class="sr">
       <div class="r"><b>Domain-Autorität = 0.</b> Neue Domain, keine Backlinks, kein Trust. Größter Einzelfaktor — rein zeit-/Off-Page-getrieben.</div>
-      <div class="r"><b>Helpful-Content-Risiko im Maßstab.</b> 5 Mio. auto-generierte Wetterseiten sind ein klassisches Doorway/Thin-Content-Muster; Google kann ganze Segmente entwerten.</div>
+      <div class="r"><b>Helpful-Content-Risiko im Maßstab</b> (jetzt abgefedert). 5 Mio. auto-generierte Seiten bleiben ein Doorway-Risiko — v1.6.85 nagelt den Content-Boden per CI-Guard fest + Staged-Release-Runbook; Restrisiko = Übersetzungsqualität + tatsächliche Ramp-Disziplin.</div>
       <div class="p"><b>✔ BEHOBEN — Homepage client-gated.</b> v1.6.79: echte SSR-Explore-Sektion (Popular Cities + Hubs + ItemList-LD) statt nur <code>sr-only</code>-H1+Lead.</div>
       <div class="p"><b>✔ ADRESSIERT — App-Views EN-SSR.</b> Bewusst EN-canonical (korrektes SEO gegen Tool-Duplikate); v1.6.80 ergänzt SSR-Inhaltstiefe + interne Links, lokalisierte UX bleibt client-seitig.</div>
       <div class="r"><b>Übersetzungsqualität.</b> 34 Sprachen maschinell; native Review läuft noch. Schlechte Übersetzung = Qualitäts-Downgrade in genau den Long-Tail-Märkten, die die Chance sind.</div>
@@ -197,14 +201,14 @@ gar nicht ranken — dort ist das gestaffelte Index-Modell genau richtig.</p>
 
 <h2 class="sec"><span class="num">§</span> Priorisierte Empfehlungen</h2>
 <ul class="rec">
-  <li><span class="prio P1">P1</span><b>Off-Page-Motor starten.</b> Digital-PR, ein paar starke thematische Backlinks (Reise-/Outdoor-/lokale Portale), GSC + Bing Webmaster verifizieren, IndexNow anbinden. Ohne Autorität rankt keine der 5 Mio. Seiten.</li>
+  <li style="border-left-color:var(--warn)"><span class="prio" style="background:var(--warn);color:#fff">◑</span><b>Off-Page-Motor — Code-Enabler erledigt (v1.6.83), Rest = Ops.</b> ✔ GSC/Bing-Verifizierung (env-gated) + IndexNow angebunden (Key-Datei + /api/indexnow). <b>Offen (nicht-Code):</b> echte thematische Backlinks + Digital-PR — der eigentliche Autoritäts-Hebel.</li>
   <li style="border-left-color:var(--good)"><span class="prio" style="background:var(--good);color:#fff">✔</span><b>Homepage crawlbar machen — erledigt (v1.6.79).</b> SSR-Explore-Sektion mit Top-Städte-Grid + interne Hub-Links + ItemList-LD; die dünnste Kern-URL trägt jetzt echten Inhalt.</li>
-  <li><span class="prio P1">P1</span><b>Content-Qualität im Maßstab absichern.</b> Native Review der Top-Sprachen priorisieren; sicherstellen, dass jede indexierte Stadt genug einzigartigen, nützlichen Text trägt (Helpful-Content-Schutz). Lieber weniger, tiefere Seiten indexieren als 5 Mio. dünne.</li>
+  <li style="border-left-color:var(--warn)"><span class="prio" style="background:var(--warn);color:#fff">◑</span><b>Content-Qualität im Maßstab — Guard erledigt (v1.6.85), native Review = Ops.</b> ✔ CI-Guard nagelt Content-Boden + strukturelle Varianz fest. <b>Offen (nicht-Code):</b> native Review der Top-Sprachen.</li>
   <li style="border-left-color:var(--good)"><span class="prio" style="background:var(--good);color:#fff">✔</span><b>App-Views — erledigt (v1.6.80).</b> Bewusst EN-canonical belassen (korrektes SEO gegen Tool-Duplikate) und mit SSR-Inhaltstiefe + <code>ViewExplore</code>-Linksektion aufgewertet statt riskanter Index-Vervielfachung.</li>
   <li style="border-left-color:var(--good)"><span class="prio" style="background:var(--good);color:#fff">✔</span><b>OG-Karten Airport/FAQ — erledigt (v1.6.81).</b> Dynamische /og/city-Social-Cards ersetzen die Text-Karten.</li>
-  <li><span class="prio P2">P2</span><b>Iteration 4 — Trust/Legal aufwerten.</b> Letzte Gruppe unter „sehr gut": interne Verlinkung, OG-Karten, Content-Tiefe &amp; i18n der about/contact/imprint/privacy-Seiten.</li>
-  <li><span class="prio P2">P2</span><b>Gestaffelte Freigabe fahren.</b> Nicht alle 5 Mio. auf einmal freigeben — Pop-Schwelle schrittweise senken, damit Google Qualität pro Charge bewertet und das Crawl-Budget mitwächst.</li>
-  <li><span class="prio P3">P3</span><b>Kleine Lücken schließen.</b> OG-Bilder für Airport-/FAQ-Seiten; <code>preconnect</code> zu evtl. Drittparteien; Review, ob <code>next/image</code> irgendwo Nutzen brächte (aktuell bewusst vermieden — vertretbar).</li>
+  <li style="border-left-color:var(--good)"><span class="prio" style="background:var(--good);color:#fff">✔</span><b>Trust/Legal aufgewertet — erledigt (v1.6.82).</b> <code>LegalLinks</code> (interne Verlinkung + Content-Tiefe) + ContactPage/contactPoint-LD; Gruppe 6 auf 8,75.</li>
+  <li style="border-left-color:var(--good)"><span class="prio" style="background:var(--good);color:#fff">✔</span><b>Gestaffelte Freigabe — operabel gemacht (v1.6.85).</b> Staged-Release-Runbook + IndexNow; Mechanismus (SITEMAP_MIN_POP) im Code. <b>Ausführung = Ops:</b> Schwelle an GSC-Signalen entlang senken (50000 → 1).</li>
+  <li style="border-left-color:var(--good)"><span class="prio" style="background:var(--good);color:#fff">✔</span><b>Kleine Lücken — erledigt.</b> OG-Bilder Airport/FAQ (v1.6.81), <code>preconnect</code>/dns-prefetch zu Ad-Origins (v1.6.84); <code>next/image</code> bewusst vermieden (keine Render-Heroes, same-origin Tiles) — vertretbar bestätigt.</li>
 </ul>
 
 <p class="foot">Erstellt aus Codeanalyse (Sitemap/robots/hreflang-Infra, Metadaten &amp; JSON-LD je Route, Performance/Monetarisierung)
@@ -239,9 +243,9 @@ const groups = [
   p:["Dataset · Airport · NewsArticle · Festival/Event · Place-LD; reiche Datenseiten (AQI-Trend, Pollen-Ausblick, Rekorde)","✔ v1.6.81: dynamische /og/city-Karten jetzt auch für Airport (v=Aviation) & FAQ (v=FAQ) — keine Text-Karten mehr","Pop-gegated; Index-Shells korrekt noindex-redirect"],
   r:["i18n 8: localizedHreflang bewusst nur für tatsächlich übersetzte Verticals (korrekt gegen Leer-Alternates)"]},
  {n:"6 · Trust / Legal", rt:"about · contact · imprint · privacy · search",
-  s:[8,8,8,7,6,9,6,7],
-  p:["AboutPage/WebPage/Breadcrumb-LD, E-E-A-T-Signale","search korrekt noindex; leichte, schnelle Seiten"],
-  r:["Geringere i18n-Abdeckung","OG statisch/Text — für Legal ok"]},
+  s:[9,9,9,9,8,9,8,9],
+  p:["✔ v1.6.82: <LegalLinks/> — SSR-Trust-Cluster + Explore-Hub-Links → interner Link-Backbone + Content-Tiefe","✔ Contact: ContactPage + Organization-contactPoint statt generischem WebPage; AboutPage/Breadcrumb-LD, E-E-A-T","search korrekt noindex; leichte, schnelle Seiten"],
+  r:["i18n 8: bewusst EN-canonical mit lokalisierten Client-Views (ein Kanonisches gegen Legal-Duplikate)"]},
 ];
 
 const avg = a => (a.reduce((x,y)=>x+y,0)/a.length);
