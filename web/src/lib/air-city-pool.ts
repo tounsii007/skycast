@@ -28,9 +28,14 @@ export const POLLEN_CC = new Set([
   "LV", "EE", "TR", "LU", "MT", "CY", "AL", "MK", "BA", "ME", "MD", "BY", "GE",
 ]);
 
-/** Deterministic, evenly-spread pick across the pool (server SSR slice → stable + diverse). */
+/** Deterministic, evenly-spread pick across the pool (server SSR slice → stable + diverse).
+ *  Spacing divides by the ACTUAL output length, not the requested `n`: when `n > arr.length`
+ *  dividing by `n` collapses several slots onto index 0 (duplicates of the first element);
+ *  dividing by the clamped count instead yields the whole array, distinct and in order. */
 export function spreadPool<T>(arr: readonly T[], n: number): T[] {
-  return Array.from({ length: Math.min(n, arr.length) }, (_, i) => arr[Math.floor((i * arr.length) / n)]);
+  const count = Math.min(n, arr.length);
+  if (count <= 0) return [];
+  return Array.from({ length: count }, (_, i) => arr[Math.floor((i * arr.length) / count)]);
 }
 
 /** Fisher–Yates random pick (client reshuffle). Plain Math.random — client-only. */
