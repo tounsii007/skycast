@@ -11,6 +11,17 @@ async function load(key: string | undefined) {
 
 const VALID = "a".repeat(32); // 32-char valid key
 
+type IndexNowBody = { host: string; key: string; keyLocation: string; urlList: string[] };
+/** A fetch mock that captures the parsed IndexNow payload and returns `status`. */
+function captureFetch(status: number): { body: () => IndexNowBody } {
+  let captured: IndexNowBody;
+  vi.stubGlobal("fetch", vi.fn(async (_u: string, init: { body: string }) => {
+    captured = JSON.parse(init.body) as IndexNowBody;
+    return new Response(null, { status });
+  }));
+  return { body: () => captured };
+}
+
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
@@ -63,34 +74,26 @@ describe("submitIndexNow", () => {
 
   it("drops cross-host URLs and keeps only same-host ones", async () => {
     const m = await load(VALID);
-    let body: any;
-    vi.stubGlobal("fetch", vi.fn(async (_u: string, init: any) => {
-      body = JSON.parse(init.body);
-      return new Response(null, { status: 200 });
-    }));
+    const cap = captureFetch(200);
     const r = await m.submitIndexNow([
       "https://weathervio.com/weather/germany/berlin",
       "https://evil.example.com/x",
       "https://sub.weathervio.com/y", // different host → dropped
     ]);
     expect(r.ok).toBe(true);
-    expect(body.urlList).toEqual(["https://weathervio.com/weather/germany/berlin"]);
+    expect(cap.body().urlList).toEqual(["https://weathervio.com/weather/germany/berlin"]);
   });
 
   it("de-duplicates URLs", async () => {
     const m = await load(VALID);
-    let body: any;
-    vi.stubGlobal("fetch", vi.fn(async (_u: string, init: any) => {
-      body = JSON.parse(init.body);
-      return new Response(null, { status: 200 });
-    }));
+    const cap = captureFetch(200);
     const r = await m.submitIndexNow([
       "https://weathervio.com/a",
       "https://weathervio.com/a",
       "https://weathervio.com/b",
     ]);
     expect(r.submitted).toBe(2);
-    expect(body.urlList).toEqual(["https://weathervio.com/a", "https://weathervio.com/b"]);
+    expect(cap.body().urlList).toEqual(["https://weathervio.com/a", "https://weathervio.com/b"]);
   });
 
   it("caps the batch at 10,000 URLs", async () => {
@@ -113,15 +116,11 @@ describe("submitIndexNow", () => {
 
   it("sends host + key + keyLocation in the payload", async () => {
     const m = await load(VALID);
-    let body: any;
-    vi.stubGlobal("fetch", vi.fn(async (_u: string, init: any) => {
-      body = JSON.parse(init.body);
-      return new Response(null, { status: 200 });
-    }));
+    const cap = captureFetch(200);
     await m.submitIndexNow(["https://weathervio.com/a"]);
-    expect(body.host).toBe("weathervio.com");
-    expect(body.key).toBe(VALID);
-    expect(body.keyLocation).toBe("https://weathervio.com/indexnow-key.txt");
+    expect(cap.body().host).toBe("weathervio.com");
+    expect(cap.body().key).toBe(VALID);
+    expect(cap.body().keyLocation).toBe("https://weathervio.com/indexnow-key.txt");
   });
 
   it("treats 202 as accepted and non-2xx as failure", async () => {
