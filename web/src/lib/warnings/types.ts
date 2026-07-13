@@ -70,5 +70,7 @@ export const sevFromWord = (s: string): Severity => {
 /** Sort by severity (desc) and cap the list — a shared CWE-770 unbounded-output guard
  *  so no single feed can return an unbounded number of alerts. */
 export function finalize(warns: Warn[], cap = 6): Warn[] {
-  return warns.sort((a, b) => SEV_RANK[b.severity] - SEV_RANK[a.severity]).slice(0, cap);
+  // Copy before sorting: `Array.sort` reorders in place, so sorting `warns` directly
+  // would mutate the caller's array (a subtle side effect when a source's list is reused).
+  return [...warns].sort((a, b) => SEV_RANK[b.severity] - SEV_RANK[a.severity]).slice(0, cap);
 }
