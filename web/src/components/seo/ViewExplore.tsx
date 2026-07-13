@@ -9,83 +9,11 @@
 // the un-prefixed /<view>), so the copy here is intentionally English.
 import Link from "next/link";
 import { topWorldCities, cityPath, countryName } from "@/lib/seo/locations";
-
-type Related = { href: string; label: string };
-
-// Per-view sibling/hub cross-links — the view-specific flavour that keeps each
-// explore block distinct rather than boilerplate. All targets are indexable.
-const RELATED: Record<string, Related[]> = {
-  hourly: [
-    { href: "/outlook", label: "16-day outlook" },
-    { href: "/longrange", label: "Long-range forecast" },
-    { href: "/map", label: "Live radar map" },
-    { href: "/severe", label: "Severe weather" },
-  ],
-  longrange: [
-    { href: "/outlook", label: "16-day outlook" },
-    { href: "/hourly", label: "Hourly forecast" },
-    { href: "/climate", label: "Climate averages" },
-    { href: "/map", label: "Live radar map" },
-  ],
-  outlook: [
-    { href: "/hourly", label: "Hourly forecast" },
-    { href: "/longrange", label: "Long-range forecast" },
-    { href: "/countries", label: "Weather by country" },
-    { href: "/map", label: "Live radar map" },
-  ],
-  map: [
-    { href: "/severe", label: "Severe weather" },
-    { href: "/hourly", label: "Hourly forecast" },
-    { href: "/outlook", label: "16-day outlook" },
-    { href: "/aviation", label: "Aviation weather" },
-  ],
-  severe: [
-    { href: "/map", label: "Live radar map" },
-    { href: "/aviation", label: "Aviation weather" },
-    { href: "/outlook", label: "16-day outlook" },
-    { href: "/hourly", label: "Hourly forecast" },
-  ],
-  aviation: [
-    { href: "/map", label: "Live radar map" },
-    { href: "/severe", label: "Severe weather" },
-    { href: "/outlook", label: "16-day outlook" },
-    { href: "/hourly", label: "Hourly forecast" },
-  ],
-  climate: [
-    { href: "/best-time-to-visit", label: "Best time to visit" },
-    { href: "/history", label: "Weather history" },
-    { href: "/countries", label: "Weather by country" },
-    { href: "/outlook", label: "16-day outlook" },
-  ],
-  history: [
-    { href: "/climate", label: "Climate averages" },
-    { href: "/outlook", label: "16-day outlook" },
-    { href: "/longrange", label: "Long-range forecast" },
-    { href: "/hourly", label: "Hourly forecast" },
-  ],
-  travel: [
-    { href: "/beach", label: "Beach weather" },
-    { href: "/ski", label: "Ski conditions" },
-    { href: "/best-time-to-visit", label: "Best time to visit" },
-    { href: "/compare", label: "Compare cities" },
-  ],
-  copilot: [
-    { href: "/hourly", label: "Hourly forecast" },
-    { href: "/map", label: "Live radar map" },
-    { href: "/outlook", label: "16-day outlook" },
-    { href: "/travel", label: "Travel weather" },
-  ],
-};
-
-/** Deep-link target for a popular city under this view. Only /hourly has a per-city
- *  leaf variant; every other view links to the always-valid /weather canonical page. */
-function cityTarget(view: string, path: string): string {
-  return view === "hourly" ? `${path}/hourly` : path;
-}
+import { VIEW_RELATED, viewCityTarget } from "@/lib/seo/internal-links";
 
 export function ViewExplore({ view }: { view: string }) {
   const cities = topWorldCities(24);
-  const related = RELATED[view] ?? [];
+  const related = VIEW_RELATED[view] ?? [];
   return (
     <section aria-labelledby={`explore-${view}`} className="mt-6 grid gap-4">
       <nav aria-label="Popular cities" className="grid gap-2">
@@ -96,7 +24,7 @@ export function ViewExplore({ view }: { view: string }) {
           {cities.map((c) => (
             <li key={`${c.countryCode}/${c.name}/${c.lat}`}>
               <Link
-                href={cityTarget(view, cityPath(c))}
+                href={viewCityTarget(view, cityPath(c))}
                 className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil"
               >
                 <span className="truncate font-medium text-ink group-hover:underline">{c.name}</span>

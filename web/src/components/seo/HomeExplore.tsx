@@ -3,41 +3,42 @@
 // site's most authoritative URL real, crawlable content: a keyword-relevant intro,
 // a popular-cities link grid (deep internal links into the /weather tree) and a map
 // of every hub/tool. Pure links + static prose — NO data fetch — so it adds crawl
-// depth and content without costing the homepage any LCP/TTFB.
+// depth and content without costing the homepage any LCP/TTFB. Link inventory lives
+// in lib/seo/internal-links (unit-tested); this file only attaches icons + markup.
 import Link from "next/link";
 import {
   Building2, Globe2, Scale, Waves, Snowflake, CalendarClock, LineChart,
   Plane, TriangleAlert, Map as MapIcon, Clock, CalendarRange, Telescope,
   Footprints, Trophy, Sparkles, Crown, type LucideIcon,
 } from "lucide-react";
-import { topWorldCities, cityPath, countryName } from "@/lib/seo/locations";
+import { countryName, cityPath } from "@/lib/seo/locations";
+import { HOME_HUBS, homeExploreCities } from "@/lib/seo/internal-links";
 
-type Hub = { href: string; label: string; desc: string; icon: LucideIcon };
+export { homeExploreItems } from "@/lib/seo/internal-links";
 
-// Only indexable destinations (no noindex redirect shells). Two clicks from root to
-// every major surface — the internal-link backbone search engines follow.
-const HUBS: Hub[] = [
-  { href: "/countries", label: "Weather by country", desc: "Every country, its cities, regions and airports", icon: Globe2 },
-  { href: "/cities", label: "Cities directory", desc: "Browse the world's cities by country", icon: Building2 },
-  { href: "/compare", label: "Compare cities", desc: "Side-by-side forecasts for any two places", icon: Scale },
-  { href: "/beach", label: "Beach weather", desc: "Sea temperature, waves and tides worldwide", icon: Waves },
-  { href: "/ski", label: "Ski conditions", desc: "Snow depth and mountain weather by resort", icon: Snowflake },
-  { href: "/best-time-to-visit", label: "Best time to visit", desc: "Month-by-month climate for travel planning", icon: CalendarClock },
-  { href: "/climate", label: "Climate & averages", desc: "Long-term temperature and rainfall normals", icon: LineChart },
-  { href: "/aviation", label: "Aviation weather", desc: "METAR, TAF and flight-category by airport", icon: Plane },
-  { href: "/severe", label: "Severe weather alerts", desc: "Official warnings for storms and extremes", icon: TriangleAlert },
-  { href: "/map", label: "Live weather radar", desc: "Rain, wind, temperature and cloud layers", icon: MapIcon },
-  { href: "/hourly", label: "Hourly forecast", desc: "48-hour hour-by-hour outlook", icon: Clock },
-  { href: "/outlook", label: "16-day outlook", desc: "Two-week trend for any location", icon: CalendarRange },
-  { href: "/longrange", label: "Long-range forecast", desc: "Seasonal and monthly weather signals", icon: Telescope },
-  { href: "/best-weather-for-hiking", label: "Best weather now", desc: "Where it's ideal for hiking, running, cycling…", icon: Footprints },
-  { href: "/travel", label: "Travel weather", desc: "Trip-ready forecasts for popular destinations", icon: Trophy },
-  { href: "/copilot", label: "Weather copilot", desc: "Ask what to wear, when to go, what to expect", icon: Sparkles },
-  { href: "/pro", label: "Weathervio Pro", desc: "Ad-free, premium models and pro tools", icon: Crown },
-];
+// Icon per hub href — kept in the presentational layer so the link data stays React-free.
+const HUB_ICON: Record<string, LucideIcon> = {
+  "/countries": Globe2,
+  "/cities": Building2,
+  "/compare": Scale,
+  "/beach": Waves,
+  "/ski": Snowflake,
+  "/best-time-to-visit": CalendarClock,
+  "/climate": LineChart,
+  "/aviation": Plane,
+  "/severe": TriangleAlert,
+  "/map": MapIcon,
+  "/hourly": Clock,
+  "/outlook": CalendarRange,
+  "/longrange": Telescope,
+  "/best-weather-for-hiking": Footprints,
+  "/travel": Trophy,
+  "/copilot": Sparkles,
+  "/pro": Crown,
+};
 
 export function HomeExplore() {
-  const cities = topWorldCities(32);
+  const cities = homeExploreCities();
   return (
     <section aria-labelledby="explore-heading" className="mt-2 grid gap-5">
       <div className="grid gap-2">
@@ -74,8 +75,8 @@ export function HomeExplore() {
       <nav aria-label="Weather tools and guides" className="grid gap-2">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Everything Weathervio covers</h3>
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {HUBS.map((h) => {
-            const Icon = h.icon;
+          {HOME_HUBS.map((h) => {
+            const Icon = HUB_ICON[h.href] ?? Globe2;
             return (
               <li key={h.href}>
                 <Link
@@ -95,11 +96,4 @@ export function HomeExplore() {
       </nav>
     </section>
   );
-}
-
-/** Popular-city + hub entries for the homepage ItemList JSON-LD (mirrors HomeExplore's links). */
-export function homeExploreItems(): { name: string; url: string }[] {
-  const cityItems = topWorldCities(32).map((c) => ({ name: `${c.name} weather`, url: cityPath(c) }));
-  const hubItems = HUBS.map((h) => ({ name: h.label, url: h.href }));
-  return [...cityItems, ...hubItems];
 }

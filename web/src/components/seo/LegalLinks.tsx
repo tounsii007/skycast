@@ -5,27 +5,10 @@
 // legal page is one click from the rest of the site. Pure server-rendered links — no
 // data fetch, no client cost. English copy (these routes canonicalise to English).
 import Link from "next/link";
-
-type LinkItem = { href: string; label: string };
-
-const TRUST: LinkItem[] = [
-  { href: "/about", label: "About & methodology" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy policy" },
-  { href: "/imprint", label: "Imprint" },
-];
-
-const EXPLORE: LinkItem[] = [
-  { href: "/", label: "Home" },
-  { href: "/countries", label: "Weather by country" },
-  { href: "/cities", label: "Cities directory" },
-  { href: "/map", label: "Live radar map" },
-  { href: "/severe", label: "Severe weather" },
-  { href: "/pro", label: "Weathervio Pro" },
-];
+import { LEGAL_TRUST, LEGAL_EXPLORE } from "@/lib/seo/internal-links";
 
 export function LegalLinks({ current }: { current: string }) {
-  const trust = TRUST.filter((l) => l.href !== `/${current}`);
+  const trust = LEGAL_TRUST.filter((l) => l.href !== `/${current}`);
   return (
     <section aria-labelledby="legal-links" className="mt-8 grid gap-4 border-t border-[var(--color-border)] pt-6">
       <h2 id="legal-links" className="sr-only">More on Weathervio</h2>
@@ -43,7 +26,7 @@ export function LegalLinks({ current }: { current: string }) {
       <nav aria-label="Explore Weathervio" className="grid gap-2">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Explore Weathervio</h3>
         <div className="flex flex-wrap gap-2">
-          {EXPLORE.map((l) => (
+          {LEGAL_EXPLORE.map((l) => (
             <Link key={l.href} href={l.href}
               className="rounded-full glass px-3 py-1 text-xs font-medium text-ink transition hover:bg-veil">
               {l.label}
