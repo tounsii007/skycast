@@ -3,12 +3,21 @@
 // the 234k world-places dataset) so the vertical pages stay lean.
 import { SKI, BEACHES, type Destination } from "@/lib/travel-data";
 
+// Letters NFKD does NOT decompose into ASCII + a combining mark — the bare [^a-z0-9]
+// filter would turn each into a hyphen ("Gießen"→"gie-en", "Løkken"→"l-kken"). Map them
+// to their conventional Latin transliteration so Nordic/German curated names get clean,
+// typeable slugs.
+const TRANSLIT: Record<string, string> = {
+  ß: "ss", ø: "o", æ: "ae", å: "a", œ: "oe", đ: "d", ð: "d", þ: "th", ł: "l", ı: "i",
+};
+
 export function curatedSlug(s: string): string {
   return s
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[’'.]/g, "")
     .toLowerCase()
+    .replace(/[ßøæåœđðþłı]/g, (c) => TRANSLIT[c] ?? c)
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
@@ -90,7 +99,7 @@ export function nearbyDestinations(kind: "beach" | "ski", lat: number, lon: numb
     .filter((d) => d.name !== excludeName)
     .map((d) => ({ d, km: dist(d) * 6371 }))
     .sort((a, b) => a.km - b.km)
-    .slice(0, n)
+    .slice(0, Math.max(0, n)) // clamp: a negative n must yield [], not slice-from-the-end
     .map((x) => x.d);
 }
 export function beachSlugs(): string[] {
