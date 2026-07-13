@@ -14,6 +14,7 @@ import { InstallPrompt } from "@/components/shell/InstallPrompt";
 import { ResourceHints } from "@/components/shell/ResourceHints";
 import { SITE_URL } from "@/lib/site";
 import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { siteVerification } from "@/lib/seo/site-verification";
 import { APP_VERSION } from "@/lib/version";
 import { THEME_NO_FLASH_SCRIPT } from "@/lib/theme";
 
@@ -78,18 +79,9 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   formatDetection: { telephone: false },
-  // Search-engine site ownership. Env-gated so no empty/placeholder tag is ever
-  // emitted: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION (GSC) and/or
-  // NEXT_PUBLIC_BING_SITE_VERIFICATION (Bing Webmaster) at deploy time. Preferred
-  // verification is still DNS/domain-property; this meta is the zero-friction backup.
-  verification: {
-    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
-      : {}),
-    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
-      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
-      : {}),
-  },
+  // Search-engine site ownership (GSC + Bing) — trimmed + env-gated so no empty or
+  // whitespace-broken tag is ever emitted. See lib/seo/site-verification.
+  verification: siteVerification(),
   // Single-source app version (lib/version.ts) emitted server-side as
   // <meta name="version" content="x.y.z"> for diagnostics/cache-busting.
   other: { version: APP_VERSION },
