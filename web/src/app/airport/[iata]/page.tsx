@@ -11,6 +11,7 @@ import { AirportPlanes } from "@/components/seo/AirportPlanes";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { airportLd, airportBreadcrumbLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -42,12 +43,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${a.name} Airport (${a.iata}) Weather & Flight Category`;
   const description = `Live weather at ${a.name} Airport (${a.iata}), ${country}: visibility, wind, cloud ceiling, pressure and the current flight category (VFR/MVFR/IFR/LIFR).`;
   const canonical = `${SITE_URL}${airportPath(a)}`;
+  // Dynamic per-airport OG card (was a bare text card) — the eyebrow marks it as the
+  // aviation/flight-category surface so the social preview matches the page.
+  const images = ogCityImage(`${a.name} (${a.iata})`, country, "en", `${a.name} Airport weather & flight category`, "Aviation");
   return {
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 

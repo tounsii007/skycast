@@ -7,6 +7,7 @@ import { getForecastDirect } from "@/lib/forecast-server";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
 import { AdInArticle } from "@/components/ads";
@@ -30,13 +31,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `Common weather questions for ${r.city.name}, ${country}, answered from the live forecast: today's weather, will it rain, what to wear, the UV index and forecast accuracy.`;
   const path = cityPath(r.city).replace("/weather/", "/faq/");
   const canonical = `${SITE_URL}${path}`;
+  // Dynamic per-city OG card (was a bare text card), eyebrow "FAQ".
+  const images = ogCityImage(r.city.name, country, "en", `${r.city.name} weather — frequently asked questions`, "FAQ");
   return {
     robots: seoRobots(r.city.pop),
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
