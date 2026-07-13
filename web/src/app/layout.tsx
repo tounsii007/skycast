@@ -11,6 +11,7 @@ import { WebVitals } from "@/components/shell/WebVitals";
 import { AdSenseScript, AdblockNotice } from "@/components/ads";
 import { CookieConsent } from "@/components/legal/CookieConsent";
 import { InstallPrompt } from "@/components/shell/InstallPrompt";
+import { ResourceHints } from "@/components/shell/ResourceHints";
 import { SITE_URL } from "@/lib/site";
 import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { APP_VERSION } from "@/lib/version";
@@ -118,6 +119,9 @@ export default function RootLayout({
     // warning. It only suppresses each element's own attributes, not app markup.
     <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body suppressHydrationWarning>
+        {/* Early connection hints for third-party ad/analytics origins (only when
+            ads are enabled) — hoisted into <head> by React. */}
+        <ResourceHints />
         {/* Theme no-flash: stamps html[data-theme] from the stored preference
             (dark | light | system) synchronously, before anything paints, so a
             light-theme visitor never sees a dark flash (and vice versa). The
