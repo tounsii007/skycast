@@ -16,7 +16,8 @@ const ARCHIVE_DAILY =
   "wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,weather_code," +
   "cloud_cover_mean,sunshine_duration";
 
-const finite = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+// Exported for unit testing (pure numeric helpers — the aggregation core).
+export const finite = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const mmdd = (isoDate: string) => isoDate.slice(5); // "2026-09-19" → "09-19"
 
 interface DayBucket {
@@ -33,12 +34,12 @@ interface DayBucket {
 }
 
 const emptyBucket = (): DayBucket => ({ tMax: [], tMin: [], rain: [], wind: [], gust: [], dirSin: [], dirCos: [], cloud: [], sun: [], codes: [] });
-const mean = (a: number[]): number | null => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
-const round = (v: number | null, d = 0): number | null =>
+export const mean = (a: number[]): number | null => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
+export const round = (v: number | null, d = 0): number | null =>
   v == null ? null : Math.round(v * 10 ** d) / 10 ** d;
 
 /** Most frequent value in a list (ties → the numerically smaller code = calmer weather). */
-function modal(codes: number[]): number | null {
+export function modal(codes: number[]): number | null {
   if (!codes.length) return null;
   const freq = new Map<number, number>();
   for (const c of codes) freq.set(c, (freq.get(c) ?? 0) + 1);
@@ -49,7 +50,7 @@ function modal(codes: number[]): number | null {
 }
 
 /** Circular mean of wind directions (degrees), or null when no samples. */
-function meanDir(sin: number[], cos: number[]): number | null {
+export function meanDir(sin: number[], cos: number[]): number | null {
   if (!sin.length) return null;
   const s = sin.reduce((a, b) => a + b, 0) / sin.length;
   const c = cos.reduce((a, b) => a + b, 0) / cos.length;
