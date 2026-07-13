@@ -23,19 +23,41 @@ import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { WorldMetros } from "@/components/dashboard/WorldMetros";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { pathHreflang } from "@/lib/seo/i18n-seo";
+import { HomeExplore, homeExploreItems } from "@/components/seo/HomeExplore";
+import { jsonLdScript, itemListLd, webPageLd } from "@/lib/seo/jsonld";
+
+const HOME_TITLE = "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide";
+const HOME_DESC =
+  "Fast, ad-light weather for over a million places: current conditions, hourly and 15-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.";
 
 // The homepage is the site's most authoritative URL but its dashboard is client-
-// geolocation-gated (no stable SSR content). Give crawlers (1) a full hreflang
-// cluster so the 34 localized home variants are linked, and (2) a keyword-relevant
-// H1 + lead sentence in the SSR HTML (sr-only so the app UI stays clean).
+// geolocation-gated (no stable SSR content). Give crawlers (1) explicit, keyword-rich
+// title/description + OG, (2) a full hreflang cluster linking the 34 localized home
+// variants, and (3) real SSR content below via <HomeExplore /> (popular-city + hub
+// links) plus an ItemList/WebPage graph — so `/` is no longer a thin, JS-only shell.
 export const metadata: Metadata = {
+  title: HOME_TITLE,
+  description: HOME_DESC,
   alternates: { canonical: "/", languages: pathHreflang("", SITE_URL) },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESC,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    type: "website",
+  },
 };
 
 export default function DashboardPage() {
+  const homeLd = jsonLdScript([
+    webPageLd({ path: "", name: HOME_TITLE, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    itemListLd("Weathervio — popular cities and weather tools", homeExploreItems()),
+  ]);
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeLd }} />
     <DashboardGate>
     <div className="grid content-start gap-3 pb-6 sm:gap-4">
       <header className="sr-only">
@@ -131,5 +153,10 @@ export default function DashboardPage() {
     <AdMobileBanner />
     </div>
     </DashboardGate>
+    {/* Always-SSR crawlable content — outside the client geolocation gate so the
+        homepage carries real popular-city + hub links (and their ItemList graph)
+        regardless of dashboard state. */}
+    <HomeExplore />
+    </>
   );
 }

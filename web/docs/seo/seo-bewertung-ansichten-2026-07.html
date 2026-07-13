@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weathervio — SEO-Tiefenbewertung Ansicht für Ansicht (Juli 2026)</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#12151b; --muted:#5b6472; --line:#e4e7ec;
+    --brand:#2563eb; --brand2:#0ea5e9; --good:#16a34a; --ok:#65a30d; --warn:#d97706; --bad:#dc2626;
+    --chip:#eef2f7; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#0b0e13; --panel:#141922; --ink:#eaeef5; --muted:#98a2b3; --line:#232a35;
+      --chip:#1b222d; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:32px 20px 80px}
+  header.hero{background:linear-gradient(135deg,#1e3a8a,#0369a1 55%,#0ea5e9);color:#fff;border-radius:20px;
+    padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  header.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
+  .hero h1{margin:0 0 6px;font-size:27px;letter-spacing:-.4px}
+  .hero p{margin:0;opacity:.92;max-width:720px}
+  .hero .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .hero .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .grade{position:absolute;right:32px;bottom:28px;text-align:center;z-index:2}
+  .grade b{display:block;font-size:52px;line-height:1;font-weight:800}
+  .grade small{opacity:.9;font-size:12px;letter-spacing:.5px}
+  @media(max-width:640px){.grade{position:static;text-align:left;margin-top:18px}.grade b{font-size:40px}}
+
+  h2.sec{font-size:19px;margin:40px 0 4px;letter-spacing:-.2px}
+  h2.sec .num{color:var(--brand);font-weight:800}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px;
+    box-shadow:var(--shadow);margin:14px 0}
+  .grid{display:grid;gap:14px}
+  @media(min-width:760px){.cols-3{grid-template-columns:repeat(3,1fr)}.cols-2{grid-template-columns:1fr 1fr}}
+
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px}
+  .kpi b{display:block;font-size:26px;line-height:1.1}
+  .kpi small{color:var(--muted);font-size:12.5px}
+
+  /* view group card */
+  .vg{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 20px;box-shadow:var(--shadow)}
+  .vg .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+  .vg h3{margin:0;font-size:16.5px}
+  .vg .rt{color:var(--muted);font-size:12.5px;margin:2px 0 14px}
+  .score-pill{font-weight:800;font-size:15px;padding:6px 12px;border-radius:12px;color:#fff;white-space:nowrap}
+  .bars{display:grid;gap:7px}
+  .bar{display:grid;grid-template-columns:132px 1fr 34px;align-items:center;gap:10px;font-size:12.5px}
+  .bar .lab{color:var(--muted)}
+  .track{height:9px;background:var(--chip);border-radius:6px;overflow:hidden}
+  .fill{height:100%;border-radius:6px}
+  .bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .sr{margin-top:14px;display:grid;gap:6px;font-size:13px}
+  .sr div{padding-left:20px;position:relative}
+  .sr .p:before{content:"▲";color:var(--good);position:absolute;left:0;font-size:10px;top:3px}
+  .sr .r:before{content:"▼";color:var(--warn);position:absolute;left:0;font-size:10px;top:3px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .t-good{background:rgba(22,163,74,.14);color:var(--good)}
+  .t-ok{background:rgba(101,163,13,.16);color:var(--ok)}
+  .t-warn{background:rgba(217,119,6,.16);color:var(--warn)}
+  .t-bad{background:rgba(220,38,38,.14);color:var(--bad)}
+
+  /* timeline */
+  .tl{display:grid;gap:2px}
+  .tl .row{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:12px;font-size:13px}
+  .tl .track2{position:relative;height:26px;background:var(--chip);border-radius:7px}
+  .tl .seg{position:absolute;top:3px;height:20px;border-radius:6px;display:flex;align-items:center;
+    padding:0 8px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+  .scale{display:grid;grid-template-columns:repeat(8,1fr);font-size:11px;color:var(--muted);margin-left:202px;margin-top:4px}
+  .scale span{border-left:1px solid var(--line);padding-left:4px}
+
+  ul.rec{margin:6px 0 0;padding-left:0;list-style:none;display:grid;gap:9px}
+  ul.rec li{padding:11px 13px;background:var(--chip);border-radius:11px;font-size:13.5px;
+    border-left:3px solid var(--brand)}
+  ul.rec li b{color:var(--ink)}
+  .prio{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:6px;margin-right:6px;vertical-align:1px}
+  .P1{background:var(--bad);color:#fff}.P2{background:var(--warn);color:#fff}.P3{background:var(--muted);color:#fff}
+
+  .note{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic}
+  .foot{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center}
+  a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Weathervio — SEO-Tiefenbewertung Ansicht&nbsp;für&nbsp;Ansicht</h1>
+  <p>Faktenbasierte Auswertung des Codestands v1.6.78 (34 Sprachen · ≈5,0&nbsp;Mio. kanonische URLs) —
+     Bewertung jeder Ansichtsgruppe über 8 SEO-Dimensionen, Ranking-Prognose und AdSense-Umsatzszenarien.</p>
+  <div class="meta">
+    <span>Stand: 13. Juli 2026</span>
+    <span>1.593 Commits · 369 SEO-Commits</span>
+    <span>69 Routen-Typen</span>
+    <span>Domain-Alter: ~5&nbsp;Wochen (neu)</span>
+  </div>
+  <div class="grade"><b>A−</b><small>ON-PAGE / TECHNISCH</small></div>
+</header>
+
+<h2 class="sec"><span class="num">§</span> Kurzfazit</h2>
+<p class="lead">Technisch und on-page gehört Weathervio zum oberen Prozent programmatischer Wetterseiten — die
+Infrastruktur (Sitemap-Index für Millionen URLs, sauberes hreflang über 34 Sprachen, deckungsgleiche
+Index-Gates, reiche JSON-LD-Typen, dynamische OG-Karten, CWV-bewusste Architektur) ist ausgereift und
+diszipliniert umgesetzt. Der limitierende Faktor für das Ranking ist <b>nicht</b> die Technik, sondern
+<b>Off-Page & Zeit</b>: eine erst ~5 Wochen alte Domain ohne Autorität in einer der härtesten Nischen
+(Google-eigenes Wetter-Widget, weather.com, AccuWeather). Der zweite Risikofaktor ist die
+<b>Content-Qualität im Maßstab</b> (Helpful-Content-Risiko bei 5&nbsp;Mio. maschinell erzeugten Seiten).</p>
+
+<div class="grid cols-3">
+  <div class="kpi"><b>≈5,0 Mio.</b><small>kanonische indexierbare URLs (EN/x-default)</small></div>
+  <div class="kpi"><b>34 / 35</b><small>Sprach-Oberflächen / hreflang-Einträge inkl. x-default</small></div>
+  <div class="kpi"><b>0 CLS</b><small>reservierte Ad-Höhen, kein Render-Hero, Theme-No-Flash</small></div>
+  <div class="kpi"><b>229/248</b><small>Länder voll-indexiert (nur CN/IN/ID pop-begrenzt)</small></div>
+  <div class="kpi"><b>~15+</b><small>JSON-LD-Typen (Place, Dataset, Airport, Event, FAQ, …)</small></div>
+  <div class="kpi"><b>Consent v2</b><small>Google Consent Mode v2 vor Ad-Loader, FLoC opt-out</small></div>
+</div>
+
+<h2 class="sec"><span class="num">1–6</span> Bewertung Ansicht für Ansicht (8 Dimensionen, 0–10)</h2>
+<p class="lead">Dimensionen je Gruppe: Indexierbarkeit · Metadaten · Strukturierte Daten · Inhaltstiefe/Einzigartigkeit ·
+Internationalisierung · Performance/CWV · Social/OG · Interne Verlinkung.</p>
+
+<div class="grid cols-2" id="cards"></div>
+
+<h2 class="sec"><span class="num">§</span> Globale Stärken &amp; Risiken</h2>
+<div class="grid cols-2">
+  <div class="panel">
+    <h3 style="margin:0 0 10px">Stärken (Wettbewerbsvorteil)</h3>
+    <div class="sr">
+      <div class="p">Flat-Sitemap-Index mit Keyset-Streaming aus Postgres — skaliert sauber auf Millionen URLs, gestaffelte Long-Tail-Freigabe via <code>SITEMAP_MIN_POP</code>.</div>
+      <div class="p">Index-Gate (<code>cityIsIndexable</code>/<code>seoRobots</code>) treibt Seite <b>und</b> Sitemap — eine URL in der Sitemap kann nie <code>noindex</code> tragen (kein „Crawled – not indexed"-Widerspruch).</div>
+      <div class="p">Pro Stadt einzigartige Klima-Prosa (Breitengrad/Hemisphäre-geseedet) + Quick-Facts + E-E-A-T-Provenienz — gezielte Gegenmaßnahme gegen „templated at scale".</div>
+      <div class="p">Dynamische Per-City-OG-Karten, Speakable, Dataset-LD auf Klima/Rekorden — reiche SERP-Features.</div>
+      <div class="p">34 Sprachen voll-SSR unter <code>/&lt;lang&gt;/</code> mit exaktem hreflang-Cluster inkl. x-default → EN.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 style="margin:0 0 10px">Risiken (Ranking-Bremsen)</h3>
+    <div class="sr">
+      <div class="r"><b>Domain-Autorität = 0.</b> Neue Domain, keine Backlinks, kein Trust. Größter Einzelfaktor — rein zeit-/Off-Page-getrieben.</div>
+      <div class="r"><b>Helpful-Content-Risiko im Maßstab.</b> 5 Mio. auto-generierte Wetterseiten sind ein klassisches Doorway/Thin-Content-Muster; Google kann ganze Segmente entwerten.</div>
+      <div class="r"><b>Homepage client-gated.</b> Crawler sehen nur <code>sr-only</code>-H1+Lead statt echtem SSR-Content — schwächste Kern-URL.</div>
+      <div class="r"><b>App-Views nur EN-SSR.</b> <code>/de/hourly</code> etc. rendern englischen SSR-Text (self-canonical zu <code>/view</code>) → kein lokalisierter Index-Nutzen in 33 Sprachen.</div>
+      <div class="r"><b>Übersetzungsqualität.</b> 34 Sprachen maschinell; native Review läuft noch. Schlechte Übersetzung = Qualitäts-Downgrade in genau den Long-Tail-Märkten, die die Chance sind.</div>
+      <div class="r"><b>Nische = Google-Widget.</b> Head-Terms („Wetter Berlin") werden vom eigenen Google-Kasten + weather.com dominiert; organischer CTR gedeckelt.</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec"><span class="num">§</span> Ranking-Prognose — Zeit bis zur Sichtbarkeit</h2>
+<p class="lead">Realistische Trajektorie für eine neue Domain mit 5 Mio. Seiten in kompetitiver Nische. Strategie-Kern:
+<b>nicht</b> Head-Terms jagen, sondern Long-Tail Kleinstädte × 34 Sprachen, wo weather.com &amp; Co. dünn oder
+gar nicht ranken — dort ist das gestaffelte Index-Modell genau richtig.</p>
+<div class="panel">
+  <div class="tl" id="timeline"></div>
+  <div class="scale">
+    <span>M1</span><span>M3</span><span>M6</span><span>M9</span><span>M12</span><span>M15</span><span>M18</span><span>M24</span>
+  </div>
+  <p class="note">M = Monate ab Live-Gang + Search-Console-Anmeldung + erster Backlinks. Voraussetzung: Sitemap eingereicht,
+  GSC verifiziert, gestaffelte Pop-Freigabe, kein Google-Manual-Action.</p>
+</div>
+
+<h2 class="sec"><span class="num">§</span> AdSense-Umsatzszenarien</h2>
+<p class="lead">Modell: Umsatz ≈ Seitenaufrufe × RPM ⁄ 1000. Wetter-RPM ist niedrig-bis-mittel und stark geo-abhängig
+(DE/US/UK hoch, Entwicklungsmärkte sehr niedrig). Über 34 Sprachen gemischt: <b>Blended RPM ≈ 3–6&nbsp;$</b>.
+~2 sichtbare Ad-Units/Viewport, Premium-Nutzer werbefrei. Wetter-Traffic ist saisonal, mit kurzer Verweildauer
+(niedrige Viewability) — konservativ gerechnet.</p>
+<div class="panel">
+  <table>
+    <thead><tr><th>Szenario / Phase</th><th class="n">Org. PV/Monat</th><th class="n">Blended RPM</th><th class="n">Umsatz/Monat</th><th class="n">Umsatz/Jahr</th></tr></thead>
+    <tbody id="revrows"></tbody>
+  </table>
+  <p class="note">PV = Page Views. Realistischer Erwartungskorridor Jahr 1: <b>Monat 6–9 zweistellig bis niedrig dreistellig €/Monat</b>;
+  echter vierstelliger Monatsumsatz erst, wenn ein nennenswerter Bruchteil der 5-Mio-Long-Tail-Seiten indexiert <b>und</b> platziert ist (typisch Monat 12–24).
+  Der Hebel ist Seiten-Indexierung × Autorität, nicht die Ad-Dichte.</p>
+</div>
+
+<h2 class="sec"><span class="num">§</span> Priorisierte Empfehlungen</h2>
+<ul class="rec">
+  <li><span class="prio P1">P1</span><b>Off-Page-Motor starten.</b> Digital-PR, ein paar starke thematische Backlinks (Reise-/Outdoor-/lokale Portale), GSC + Bing Webmaster verifizieren, IndexNow anbinden. Ohne Autorität rankt keine der 5 Mio. Seiten.</li>
+  <li><span class="prio P1">P1</span><b>Homepage crawlbar machen.</b> Über den <code>sr-only</code>-Block hinaus echten SSR-Inhalt liefern (Top-Städte-Grid, aktuelle Highlights, interne Hub-Links) — sie ist die autoritätsstärkste künftige URL und aktuell die dünnste.</li>
+  <li><span class="prio P1">P1</span><b>Content-Qualität im Maßstab absichern.</b> Native Review der Top-Sprachen priorisieren; sicherstellen, dass jede indexierte Stadt genug einzigartigen, nützlichen Text trägt (Helpful-Content-Schutz). Lieber weniger, tiefere Seiten indexieren als 5 Mio. dünne.</li>
+  <li><span class="prio P2">P2</span><b>App-Views lokalisieren oder bewusst EN belassen.</b> Entweder <code>/&lt;lang&gt;/hourly</code> echt lokalisiert SSR rendern (Index-Gewinn in 33 Sprachen) oder als reine App-UX akzeptieren — aktuell verschenkter i18n-Nutzen.</li>
+  <li><span class="prio P2">P2</span><b>Gestaffelte Freigabe fahren.</b> Nicht alle 5 Mio. auf einmal freigeben — Pop-Schwelle schrittweise senken, damit Google Qualität pro Charge bewertet und das Crawl-Budget mitwächst.</li>
+  <li><span class="prio P3">P3</span><b>Kleine Lücken schließen.</b> OG-Bilder für Airport-/FAQ-Seiten; <code>preconnect</code> zu evtl. Drittparteien; Review, ob <code>next/image</code> irgendwo Nutzen brächte (aktuell bewusst vermieden — vertretbar).</li>
+</ul>
+
+<p class="foot">Erstellt aus Codeanalyse (Sitemap/robots/hreflang-Infra, Metadaten &amp; JSON-LD je Route, Performance/Monetarisierung)
+· v1.6.78 · Ergänzt die bestehenden Dashboards in <code>docs/seo/</code>.<br>
+Umsatz- und Ranking-Zahlen sind modellierte Schätzungen, keine Garantien — abhängig von Off-Page, Google-Updates und Übersetzungsqualität.</p>
+
+</div>
+
+<script>
+const clr = v => v>=8.5?'var(--good)':v>=7?'var(--ok)':v>=5.5?'var(--warn)':'var(--bad)';
+const DIMS = ["Indexierbarkeit","Metadaten","Strukt. Daten","Inhaltstiefe","i18n / hreflang","Performance/CWV","Social / OG","Interne Verlink."];
+
+const groups = [
+ {n:"1 · Homepage / Dashboard-SPA", rt:"src/app/page.tsx — client-gated Dashboard, sr-only-Crawler-Text",
+  s:[9,8,7,4,9,7,8,6],
+  p:["Voller hreflang-Cluster + self-canonical","Globale Organization+WebSite SearchAction-LD"],
+  r:["Nur sr-only-H1+Lead für Crawler — kein echter SSR-Inhalt","Höchste künftige Autorität, aber dünnster Body"]},
+ {n:"2 · Stadt-Wetter (Flaggschiff)", rt:"weather/[...slug] + Varianten tomorrow/weekend/14-days/hourly — 5 Mio. URLs",
+  s:[9,9,10,8,9,8,10,9],
+  p:["Breadcrumb+Place+WebPage+Speakable+primaryImage+FAQ-LD","Einzigartige Klima-Prosa + Quick-Facts + eigene Varianten-Bodies","Dynamische Per-City-OG-Karte, pop-gegated"],
+  r:["Content-Qualität im 5-Mio-Maßstab = Helpful-Content-Risiko","Head-Terms vom Google-Wetter-Widget gedeckelt"]},
+ {n:"3 · App-Views", rt:"hourly · longrange · outlook · map · maps/[layer] · severe · aviation · climate · history · travel · copilot · pro",
+  s:[8,8,8,6,5,7,8,7],
+  p:["WebApplication+Breadcrumb+FAQPage via view-seo-Registry","SSR-Intro+FAQ außerhalb des Geo-Gates crawlbar"],
+  r:["/&lt;lang&gt;/view liefert nur EN-SSR (self-canonical) → i18n-Nutzen verschenkt","Kern-Daten client-gated hinter Geolocation"]},
+ {n:"4 · SEO-Hubs", rt:"beach · ski · best-time · compare · cities · countries · country · climate/[slug] · best-weather(-for-*)",
+  s:[9,9,9,8,8,8,9,9],
+  p:["ItemList/CollectionPage/Dataset/Breadcrumb/FAQ-LD","Reicher, lokalisierter Inhalt + animierte Heroes","Riesiger interner Link-Graph Hub→Leaf"],
+  r:["Einige Hubs client-lokalisiert (EN-SSR-Rest)","Compare-Set (~5 Mio.) bewusst nur teil-indexiert"]},
+ {n:"5 · Verticals / Daten", rt:"air-quality · pollen · airport/[iata] · event-weather · weather-records · news · outdoor · history/[slug] · faq",
+  s:[8,9,9,8,7,8,7,8],
+  p:["Dataset · Airport · NewsArticle · Festival/Event · Place-LD","Pop-gegated; Index-Shells korrekt noindex-redirect"],
+  r:["Airport- & FAQ-Seiten ohne OG-Bild (Text-Karte)","localizedHreflang nur Subset der Verticals"]},
+ {n:"6 · Trust / Legal", rt:"about · contact · imprint · privacy · search",
+  s:[8,8,8,7,6,9,6,7],
+  p:["AboutPage/WebPage/Breadcrumb-LD, E-E-A-T-Signale","search korrekt noindex; leichte, schnelle Seiten"],
+  r:["Geringere i18n-Abdeckung","OG statisch/Text — für Legal ok"]},
+];
+
+const avg = a => (a.reduce((x,y)=>x+y,0)/a.length);
+const cards = document.getElementById('cards');
+groups.forEach(g=>{
+  const a = avg(g.s);
+  const bars = g.s.map((v,i)=>`<div class="bar"><span class="lab">${DIMS[i]}</span>
+    <span class="track"><span class="fill" style="width:${v*10}%;background:${clr(v)}"></span></span>
+    <span class="v" style="color:${clr(v)}">${v.toFixed(0)}</span></div>`).join('');
+  const sr = [...g.p.map(t=>`<div class="p">${t}</div>`), ...g.r.map(t=>`<div class="r">${t}</div>`)].join('');
+  cards.insertAdjacentHTML('beforeend',
+   `<div class="vg"><div class="top"><h3>${g.n}</h3>
+      <span class="score-pill" style="background:${clr(a)}">${a.toFixed(1)}</span></div>
+      <div class="rt">${g.rt}</div><div class="bars">${bars}</div>
+      <div class="sr">${sr}</div></div>`);
+});
+
+// timeline (months 1..24 mapped to 0..100%)
+const M = 24;
+const seg = (l,a,b,c)=>`<div class="seg" style="left:${a/M*100}%;width:${(b-a)/M*100}%;background:${c}">${l}</div>`;
+const tl = [
+ {name:"Indexierung (erste Chargen)", segs:[seg("Crawl beginnt",1,4,'var(--brand2)'),seg("Bulk indexiert",4,12,'var(--brand)')]},
+ {name:"Erste Impressionen (Long-Tail)", segs:[seg("vereinzelt",2,5,'var(--warn)'),seg("stetig",5,24,'var(--ok)')]},
+ {name:"Seite-1 Long-Tail (Kleinstädte×Sprache)", segs:[seg("erste Platzierungen",4,9,'var(--ok)'),seg("skalierend",9,24,'var(--good)')]},
+ {name:"Nennenswerter Traffic", segs:[seg("Aufbau",6,12,'var(--warn)'),seg("Wachstum",12,24,'var(--good)')]},
+ {name:"Head-Terms (Großstädte)", segs:[seg("sehr schwer — vom Google-Widget gedeckelt",12,24,'var(--bad)')]},
+];
+const tlEl = document.getElementById('timeline');
+tl.forEach(r=>tlEl.insertAdjacentHTML('beforeend',
+  `<div class="row"><span>${r.name}</span><span class="track2">${r.segs.join('')}</span></div>`));
+
+// revenue
+const rev = [
+ ["Monat 3–5 · Anlaufphase","10.000","4 $","~40 $","~480 $","t-bad"],
+ ["Monat 6–9 · erste Long-Tail-Rankings","50.000","4 $","~200 $","~2.400 $","t-warn"],
+ ["Monat 12 · Traktion","300.000","4,5 $","~1.350 $","~16.000 $","t-ok"],
+ ["Monat 18–24 · programmat. SEO greift","2.000.000","5 $","~10.000 $","~120.000 $","t-good"],
+ ["Optimistisch · großer Index-Anteil rankt","10.000.000","5 $","~50.000 $","~600.000 $","t-good"],
+];
+const rr = document.getElementById('revrows');
+rev.forEach(x=>rr.insertAdjacentHTML('beforeend',
+  `<tr><td><span class="tag ${x[5]}">${x[0].split(' · ')[0]}</span> ${x[0].split(' · ')[1]||''}</td>
+   <td class="n">${x[1]}</td><td class="n">${x[2]}</td><td class="n"><b>${x[3]}</b></td><td class="n">${x[4]}</td></tr>`));
+</script>
+</body>
+</html>
