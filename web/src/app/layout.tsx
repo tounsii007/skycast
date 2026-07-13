@@ -77,6 +77,18 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   formatDetection: { telephone: false },
+  // Search-engine site ownership. Env-gated so no empty/placeholder tag is ever
+  // emitted: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION (GSC) and/or
+  // NEXT_PUBLIC_BING_SITE_VERIFICATION (Bing Webmaster) at deploy time. Preferred
+  // verification is still DNS/domain-property; this meta is the zero-friction backup.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
+      : {}),
+  },
   // Single-source app version (lib/version.ts) emitted server-side as
   // <meta name="version" content="x.y.z"> for diagnostics/cache-busting.
   other: { version: APP_VERSION },
