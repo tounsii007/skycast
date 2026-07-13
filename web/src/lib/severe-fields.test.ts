@@ -14,7 +14,8 @@ describe("severe-fields", () => {
     for (const [name, list] of blocks) {
       expect(list.length, name).toBeGreaterThan(0);
       expect(noDupes(list), name).toBe(true);
-      for (const f of list) expect(f).toMatch(/^[a-z0-9_]+$/);
+      // Open-Meteo pressure-level fields carry mixed case, e.g. "wind_speed_500hPa".
+      for (const f of list) expect(f).toMatch(/^[A-Za-z0-9_]+$/);
     }
   });
 
