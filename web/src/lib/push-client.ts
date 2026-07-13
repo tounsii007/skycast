@@ -35,7 +35,8 @@ export async function isSubscribed(): Promise<boolean> {
 
 // Returns a Uint8Array explicitly backed by an ArrayBuffer (not ArrayBufferLike) so it
 // satisfies PushSubscriptionOptionsInit.applicationServerKey under TS 5.7+'s generic typing.
-function urlBase64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
+// Exported for unit testing (the base64url → bytes decode is the classic Web-Push bug spot).
+export function urlBase64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
   const padding = "=".repeat((4 - (base64.length % 4)) % 4);
   const b64 = (base64 + padding).replace(/-/g, "+").replace(/_/g, "/");
   const raw = atob(b64);
