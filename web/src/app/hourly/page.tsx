@@ -6,19 +6,47 @@ import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { getForecastDirect } from "@/lib/forecast-server";
+import { DEFAULT_ANCHOR } from "@/lib/weather/anchor-cities";
+import { hourlyRows } from "@/lib/weather/table-rows";
+import { AccessibleForecastTable } from "@/components/weather/AccessibleForecastTable";
+
+// ISR: the SSR example table is refreshed on the same cadence as the forecast (30 min),
+// shared across all requests (one upstream fetch per window) so it never blocks the client.
+export const revalidate = 1800;
 
 // Dedicated "hourly forecast" view. The detailed 48-hour table used to sit inline on
 // the overview; it now lives here so the overview stays glanceable. The compact,
 // interactive HourlyStrip leads (quick browse), the full table follows (every field
 // + CSV export). Forecast context is app-wide (src/app/providers.tsx), so this route
 // gets the same live forecast as the dashboard with no extra wiring.
-export default function HourlyPage() {
+export default async function HourlyPage() {
+  // SSR example so Googlebot + no-JS users get a REAL hour-by-hour table in the initial
+  // HTML (the interactive strip below is geolocation-gated on the client). Fails soft:
+  // if the upstream is throttled we simply omit the example, never break the page.
+  let exampleRows: ReturnType<typeof hourlyRows> = [];
+  try {
+    const fc = await getForecastDirect(DEFAULT_ANCHOR.lat, DEFAULT_ANCHOR.lon);
+    exampleRows = hourlyRows(fc, 24);
+  } catch {
+    /* upstream throttled → omit example */
+  }
+
   return (
     <div className="pb-6">
       <ViewJsonLd view="hourly" />
       {/* Crawlable intro + FAQ live OUTSIDE the DashboardGate (which geolocation-gates
           the live strip/table on the client) so they are always in the SSR HTML. */}
       <ViewIntro view="hourly" />
+      {exampleRows.length > 0 && (
+        <AccessibleForecastTable
+          kind="hourly"
+          rows={exampleRows}
+          lang="en"
+          caption={`Hourly forecast example — ${DEFAULT_ANCHOR.name}, ${DEFAULT_ANCHOR.country}`}
+          summary="the next 24 hours; allow location above for your own city"
+        />
+      )}
       <DashboardGate>
         <div className="grid content-start gap-3 sm:gap-4">
           <HourlyStrip />
