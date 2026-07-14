@@ -7,6 +7,7 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../home/presentation/widgets/nowcast_card.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/alerts.dart';
 import '../domain/official_warning.dart';
@@ -44,6 +45,11 @@ class SevereScreen extends ConsumerWidget {
           if (forecast == null)
             const Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))
           else ...[
+            // Radar precip nowcast (next 2 h) — the immediate "is it about to rain" signal.
+            if (forecast.nowcast.isNotEmpty) ...[
+              NowcastCard(forecast: forecast),
+              const SizedBox(height: 16),
+            ],
             // OFFICIAL government warnings first — these are real, not estimates.
             if (official.isNotEmpty) ...[
               SectionLabel(l.t('sec.officialWarnings')),
