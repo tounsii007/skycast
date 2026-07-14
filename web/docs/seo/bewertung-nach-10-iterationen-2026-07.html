@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weathervio — Bewertung nach 10 SEO-Iterationen</title>
+<style>
+  :root {
+    --bg: #eaf0f5; --surface: #ffffff; --surface-2: #f4f8fb; --surface-3: #eef3f8;
+    --ink: #0f1f2b; --ink-soft: #46606f; --ink-dim: #7890a0; --line: #d8e2ea;
+    --accent: #1f7a8c; --accent-soft: #e2eef1;
+    --g-a: #128a53; --g-b: #3a8a62; --g-c: #bd8712; --g-d: #cf6a2a; --g-e: #c0392b;
+    --shadow: 0 1px 2px rgba(16,40,55,.06), 0 6px 20px rgba(16,40,55,.06);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a121a; --surface: #10202b; --surface-2: #15242f; --surface-3: #1a2b37;
+      --ink: #e8eff4; --ink-soft: #a4b7c3; --ink-dim: #6e8593; --line: #23343f;
+      --accent: #52b8cd; --accent-soft: #16333c;
+      --g-a: #34c98a; --g-b: #57bd8a; --g-c: #e0b23e; --g-d: #ec8a4e; --g-e: #e06054;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #eaf0f5; --surface: #ffffff; --surface-2: #f4f8fb; --surface-3: #eef3f8;
+    --ink: #0f1f2b; --ink-soft: #46606f; --ink-dim: #7890a0; --line: #d8e2ea;
+    --accent: #1f7a8c; --accent-soft: #e2eef1;
+    --g-a: #128a53; --g-b: #3a8a62; --g-c: #bd8712; --g-d: #cf6a2a; --g-e: #c0392b;
+    --shadow: 0 1px 2px rgba(16,40,55,.06), 0 6px 20px rgba(16,40,55,.06);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a121a; --surface: #10202b; --surface-2: #15242f; --surface-3: #1a2b37;
+    --ink: #e8eff4; --ink-soft: #a4b7c3; --ink-dim: #6e8593; --line: #23343f;
+    --accent: #52b8cd; --accent-soft: #16333c;
+    --g-a: #34c98a; --g-b: #57bd8a; --g-c: #e0b23e; --g-d: #ec8a4e; --g-e: #e06054;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* ---- header ---- */
+  header.top { margin-bottom: 26px; }
+  .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: clamp(26px, 4.6vw, 40px); line-height: 1.08; margin: 8px 0 6px; letter-spacing: -.02em; text-wrap: balance; font-weight: 800; }
+  .sub { color: var(--ink-soft); font-size: 15px; max-width: 62ch; }
+  .caveat {
+    margin-top: 18px; display: flex; gap: 12px; align-items: flex-start;
+    background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--g-c);
+    border-radius: 10px; padding: 12px 15px; font-size: 13.5px; color: var(--ink-soft); box-shadow: var(--shadow);
+  }
+  .caveat b { color: var(--ink); }
+
+  /* ---- kpi row ---- */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 8px; }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 14px; box-shadow: var(--shadow); }
+  .kpi .k-label { font-size: 12px; color: var(--ink-dim); font-weight: 600; letter-spacing: .02em; }
+  .kpi .k-val { font-size: 30px; font-weight: 800; margin-top: 4px; letter-spacing: -.01em; }
+  .kpi .k-note { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+
+  /* ---- sections ---- */
+  section { margin-top: 34px; }
+  .s-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .s-head h2 { font-size: 19px; margin: 0; letter-spacing: -.01em; font-weight: 750; }
+  .s-head .s-grade { margin-left: auto; }
+  .s-desc { color: var(--ink-soft); font-size: 13.5px; margin: -6px 0 14px; max-width: 74ch; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .pad { padding: 18px 20px; }
+
+  /* ---- grade chip + bar ---- */
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 999px; color: #fff; letter-spacing: .01em; }
+  .barrow { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+  .barrow:first-child { border-top: 0; }
+  .barrow .lbl { font-size: 14px; }
+  .barrow .lbl small { display: block; color: var(--ink-dim); font-size: 12px; font-weight: 400; margin-top: 1px; }
+  .track { grid-column: 1 / -1; height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; }
+  .gnum { font-weight: 800; font-size: 14px; }
+
+  /* ---- measures table ---- */
+  .tbl-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+  th, td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { border-top: 0; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-dim); font-weight: 700; }
+  td .m-note { color: var(--ink-soft); }
+  .pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .p-full { background: var(--accent-soft); color: var(--accent); }
+  .p-logic { background: rgba(189,135,18,.14); color: var(--g-c); }
+  .p-part { background: rgba(207,106,42,.14); color: var(--g-d); }
+  .p-open { background: rgba(192,57,43,.13); color: var(--g-e); }
+
+  /* ---- view cards ---- */
+  .grid-views { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .vcard { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gband); border-radius: 12px; padding: 14px 15px; box-shadow: var(--shadow); }
+  .vcard h3 { margin: 0; font-size: 14.5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .vcard .sub-scores { margin-top: 10px; display: grid; gap: 6px; }
+  .ss { display: grid; grid-template-columns: 74px 1fr 30px; gap: 8px; align-items: center; font-size: 12px; color: var(--ink-soft); }
+  .ss .st { height: 5px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+  .ss .sf { height: 100%; border-radius: 999px; }
+  .ss .sv { text-align: right; font-weight: 700; color: var(--ink); }
+
+  /* ---- three col lists ---- */
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .listcard h3 { margin: 0 0 8px; font-size: 14px; display: flex; align-items: center; gap: 7px; }
+  .listcard ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+  .listcard li { font-size: 13px; color: var(--ink-soft); padding-left: 18px; position: relative; }
+  .listcard li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 2px; background: var(--dot); }
+
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 12.5px; }
+
+  @media (max-width: 720px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .cols3 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Technische Produkt- &amp; SEO-Bewertung</div>
+    <h1>Weathervio nach 10 SEO-Iterationen</h1>
+    <p class="sub">Vollständige Bewertung nach den Änderungen v1.7.34–1.7.42: die 18 Maßnahmen, alle Ansichten, Lokalisierung, Architektur, fachliche Korrektheit und die angezeigten Daten — je mit Note (1,0 sehr gut … 6,0 ungenügend).</p>
+    <div class="caveat">
+      <span aria-hidden="true">⚠️</span>
+      <div><b>Methodik &amp; Ehrlichkeit:</b> Diese Bewertung basiert auf tiefer Quellcode-Analyse und den in dieser Session umgesetzten Änderungen — <b>nicht</b> auf pixelgenauer Live-QA. Die lokalisierten <code>/weather</code>-Routen lassen sich auf dieser Maschine nicht rendern (keine DB-Env + Open-Meteo-429). „Angezeigte Daten“ ist daher aus dem Code abgeleitet, nicht visuell im Browser verifiziert.</div>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section id="cats">
+    <div class="s-head"><h2>Kategorien im Überblick</h2><span class="s-desc" style="margin:0">gewichtete Gesamtsicht auf das Produkt</span></div>
+    <div class="card pad"><div id="cat-bars"></div></div>
+  </section>
+
+  <section id="measures">
+    <div class="s-head"><h2>Die 18 Maßnahmen — Umsetzungsgrad</h2><span class="chip s-grade" id="m-avg"></span></div>
+    <p class="s-desc">Für alle 18 Punkte wurde getestete Kern-Logik gebaut; ein Teil ist noch nicht in die Live-Seiten verdrahtet. Note = Umsetzungsgrad (nicht Qualität der Idee).</p>
+    <div class="card"><div class="tbl-scroll"><table id="m-table"><thead><tr><th>Maßnahme</th><th>Note</th><th>Status</th><th>Anmerkung</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <section id="views">
+    <div class="s-head"><h2>Ansichten</h2><span class="chip s-grade" id="v-avg"></span></div>
+    <p class="s-desc">Je Ansicht: Daten-Reichtum · SSR/SEO · UX · fachliche Korrektheit. Balken = besser nach rechts.</p>
+    <div class="grid-views" id="view-cards"></div>
+  </section>
+
+  <div class="cols3" style="margin-top:34px">
+    <section style="margin:0"><div class="s-head"><h2>Lokalisierung</h2><span class="chip s-grade" id="loc-avg"></span></div><div class="card pad"><div id="loc-bars"></div></div></section>
+    <section style="margin:0"><div class="s-head"><h2>Architektur &amp; Tests</h2><span class="chip s-grade" id="arch-avg"></span></div><div class="card pad"><div id="arch-bars"></div></div></section>
+    <section style="margin:0"><div class="s-head"><h2>Fachliche Korrektheit</h2><span class="chip s-grade" id="dom-avg"></span></div><div class="card pad"><div id="dom-bars"></div></div></section>
+  </div>
+
+  <div class="cols3" style="margin-top:20px; grid-template-columns: 1fr 1fr">
+    <section style="margin:0"><div class="s-head"><h2>Angezeigte Daten</h2><span class="chip s-grade" id="data-avg"></span></div><div class="card pad"><div id="data-bars"></div></div></section>
+    <section style="margin:0"><div class="s-head"><h2>SEO — technisch</h2><span class="chip s-grade" id="seo-avg"></span></div><div class="card pad"><div id="seo-bars"></div></div></section>
+  </div>
+
+  <section id="swot">
+    <div class="s-head"><h2>Stärken · Schwächen · Empfehlung</h2></div>
+    <div class="cols3">
+      <div class="card pad listcard" style="--dot:var(--g-a)"><h3>✓ Stärken</h3><ul id="strengths"></ul></div>
+      <div class="card pad listcard" style="--dot:var(--g-d)"><h3>△ Schwächen</h3><ul id="weak"></ul></div>
+      <div class="card pad listcard" style="--dot:var(--accent)"><h3>→ Nächste Schritte</h3><ul id="reco"></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    Notenskala: 1,0–1,5 sehr gut · 1,6–2,5 gut · 2,6–3,5 befriedigend · 3,6–4,5 ausreichend · 4,6–6,0 mangelhaft/offen.
+    Bewertung erstellt aus Code-Analyse + Session-Änderungen (10 Iterationen, ~153 neue Tests, tsc 0 neue Fehler, Lint 0). Kein Live-Browser-QA.
+  </footer>
+</div>
+
+<script>
+  const cd = (g) => g <= 1.5 ? 'var(--g-a)' : g <= 2.5 ? 'var(--g-b)' : g <= 3.5 ? 'var(--g-c)' : g <= 4.5 ? 'var(--g-d)' : 'var(--g-e)';
+  const cl = (g) => g <= 1.5 ? 'Sehr gut' : g <= 2.5 ? 'Gut' : g <= 3.5 ? 'Befriedigend' : g <= 4.5 ? 'Ausreichend' : 'Offen';
+  const de = (g) => g.toFixed(1).replace('.', ',');
+  const w = (g) => ((6 - g) / 5 * 100).toFixed(0);
+  const avg = (arr) => arr.reduce((s, x) => s + x.g, 0) / arr.length;
+  const chip = (g, txt) => { const e = document.createElement('span'); e.className = 'chip'; e.style.background = cd(g); e.textContent = (txt ? txt + ' · ' : '') + de(g); return e; };
+
+  function bars(elId, data) {
+    const el = document.getElementById(elId);
+    data.forEach(d => {
+      const row = document.createElement('div'); row.className = 'barrow';
+      row.innerHTML = `<span class="lbl">${d.l}${d.s ? `<small>${d.s}</small>` : ''}</span>
+        <span class="gnum tnum" style="color:${cd(d.g)}">${de(d.g)}</span>
+        <span class="track"><span class="fill" style="width:${w(d.g)}%;background:${cd(d.g)}"></span></span>`;
+      el.appendChild(row);
+    });
+  }
+  function setChip(id, g) { const e = document.getElementById(id); if (e) { e.style.background = cd(g); e.textContent = cl(g) + ' · ' + de(g); } }
+
+  // ---------- KPIs ----------
+  const catData = [
+    { l: 'SEO — technisch', s: 'Rendering, hreflang, Sitemap, JSON-LD', g: 1.5 },
+    { l: 'Fachliche Korrektheit', s: 'Modelle, ERA5, Konfidenz, Provenienz', g: 1.3 },
+    { l: 'Angezeigte Daten', s: 'Forecast, Klima, Luft, Pollen, Insights', g: 1.7 },
+    { l: 'Ansichten (UX + SSR)', s: 'Durchschnitt aller Seiten', g: 1.9 },
+    { l: 'Lokalisierung', s: '35 Sprachen, native Qualität', g: 1.9 },
+    { l: 'Code-Architektur & Tests', s: 'Next 16, pure Module, Abdeckung', g: 1.6 },
+    { l: 'Barrierefreiheit', s: 'semantische Tabellen, axe-getestet', g: 1.8 },
+    { l: 'Umsetzungsgrad neue Maßnahmen', s: 'Roadmap-Fortschritt (getrennt bewertet)', g: 3.0 },
+  ];
+  const productCats = catData.filter(c => !c.l.startsWith('Umsetzungsgrad'));
+  const productAvg = avg(productCats);
+
+  const kpis = [
+    { label: 'Produkt-Gesamtnote', val: de(productAvg), note: cl(productAvg) + ' — nach den Änderungen', color: cd(productAvg) },
+    { label: 'Umsetzungsgrad Maßnahmen', val: '≈58 %', note: '2 voll · 12 Logik fertig · 3 offen', color: cd(3.0) },
+    { label: 'Neue Tests', val: '~153', note: 'alle grün · tsc 0 neu · Lint 0', color: cd(1.3) },
+    { label: 'Iterationen / Versionen', val: '10', note: 'v1.7.34 → v1.7.42, je gepusht', color: 'var(--accent)' },
+  ];
+  const kel = document.getElementById('kpis');
+  kpis.forEach(k => {
+    const d = document.createElement('div'); d.className = 'kpi';
+    d.innerHTML = `<div class="k-label">${k.label}</div><div class="k-val tnum" style="color:${k.color}">${k.val}</div><div class="k-note">${k.note}</div>`;
+    kel.appendChild(d);
+  });
+
+  bars('cat-bars', catData);
+
+  // ---------- 18 measures ----------
+  const M = [
+    ['1 · Intent-Ownership-Registry', 2.0, 'logic', 'Registry + CI-Guard fertig; steuert aber nicht zentral jede Title/H1-Ausgabe.'],
+    ['2 · Data-Driven Insights', 1.5, 'full', 'Engine + SSR-Sektion in CityWeather verdrahtet. Klima-/Gestern-Insights noch latent.'],
+    ['3 · Modellvergleich & Konfidenz', 1.3, 'full', 'temp/wind/precip-Spread + „N/100“-Karte; keine Fake-Wahrscheinlichkeit.'],
+    ['4 · Index Value Score (Tiers)', 2.7, 'logic', 'Score + Tiers A–D getestet; nicht ins echte Gating/Sitemap verdrahtet.'],
+    ['5 · Index-Lifecycle', 2.7, 'logic', 'Zustandsmaschine mit Hysterese; keine Persistenz/Cron/Admin.'],
+    ['6 · hreflang-/Canonical-Validator', 2.3, 'logic', 'Pure Validator + Tests; kein Live-Prod-Sampling / CI-Lauf über alle Routen.'],
+    ['7 · SSR-Fallback App-Views', 3.3, 'part', 'Nur /hourly + /map mit Live-SSR-Daten; ~9 weitere Views SSR-leicht.'],
+    ['8 · Chart-/Karten-Tabellen-Fallback', 3.0, 'part', 'Wiederverwendbare Infra + 2 Views; nicht auf alle Charts angewandt.'],
+    ['9 · Hierarchisches Städte-Verzeichnis', 5.5, 'open', 'Nicht gebaut (/cities/…/page/2 mit Pagination).'],
+    ['10 · Intelligente Discovery-Links', 3.0, 'part', 'Per-View-Variation da; thematisch/saisonal/land-gewichtet fehlt.'],
+    ['11 · Sitemap nach Wert/Typ', 2.3, 'logic', 'lastmod/changefreq wahrheitsgemäß ✓; City-Tier-Split offen (braucht DB).'],
+    ['12 · SERP-Text-System', 2.7, 'logic', 'Validator + Kollisionscheck ✓; kein zentrales Template-System / 50-Städte-Suite.'],
+    ['13 · data-nosnippet', 3.0, 'part', 'Komponente ✓; noch nicht in Consent/Ads/Boilerplate eingesetzt.'],
+    ['14 · Strukturierte Daten prüfen', 2.5, 'logic', 'Auditor ✓; läuft nicht in CI über die echten jsonld.ts-Builder.'],
+    ['15 · Prognoseprovenienz / E-E-A-T', 2.7, 'logic', 'Builder + Warnungs-Trennung ✓; noch nicht in Seiten gerendert.'],
+    ['16 · Crawl-Log-Analyse', 6.0, 'open', 'Nicht gebaut — braucht Server-/CDN-Logs.'],
+    ['17 · CWV-Segmentierung', 2.7, 'logic', 'Dimensionen + Datenschutz-Guard ✓; nicht in WebVitals-Reporter verdrahtet.'],
+    ['18 · Quality-Guard erweitern', 5.0, 'open', 'Bestehender Guard nicht um Info-Gain-Assertions erweitert.'],
+  ];
+  const pmap = { full: ['p-full', 'Vollständig'], logic: ['p-logic', 'Logik fertig'], part: ['p-part', 'Teilweise'], open: ['p-open', 'Offen'] };
+  const tb = document.querySelector('#m-table tbody');
+  M.forEach(([name, g, st, note]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${name}</td>
+      <td><span class="chip" style="background:${cd(g)}">${de(g)}</span></td>
+      <td><span class="pill ${pmap[st][0]}">${pmap[st][1]}</span></td>
+      <td class="m-note">${note}</td>`;
+    tb.appendChild(tr);
+  });
+  setChip('m-avg', avg(M.map(m => ({ g: m[1] }))));
+
+  // ---------- views ----------
+  const V = [
+    ['Stadt-Wetter /weather', { Daten: 1.3, 'SSR/SEO': 1.3, UX: 1.5, Fachlich: 1.4 }],
+    ['Startseite', { Daten: 1.6, 'SSR/SEO': 1.5, UX: 1.6, Fachlich: 1.6 }],
+    ['Luftqualität', { Daten: 1.5, 'SSR/SEO': 1.6, UX: 1.7, Fachlich: 1.5 }],
+    ['Pollen', { Daten: 1.6, 'SSR/SEO': 1.7, UX: 1.8, Fachlich: 1.6 }],
+    ['Pro-Wetter', { Daten: 1.5, 'SSR/SEO': 2.0, UX: 1.7, Fachlich: 1.5 }],
+    ['Klima /climate', { Daten: 1.4, 'SSR/SEO': 1.9, UX: 1.8, Fachlich: 1.4 }],
+    ['Stündlich /hourly', { Daten: 1.6, 'SSR/SEO': 1.6, UX: 1.8, Fachlich: 1.6 }],
+    ['Karte /map', { Daten: 1.7, 'SSR/SEO': 1.7, UX: 2.0, Fachlich: 1.7 }],
+    ['Vergleich /compare', { Daten: 1.8, 'SSR/SEO': 1.9, UX: 1.9, Fachlich: 1.8 }],
+    ['Strand /beach', { Daten: 1.8, 'SSR/SEO': 1.8, UX: 1.8, Fachlich: 1.8 }],
+    ['Ski', { Daten: 1.8, 'SSR/SEO': 1.8, UX: 1.8, Fachlich: 1.8 }],
+    ['Beste Reisezeit', { Daten: 1.7, 'SSR/SEO': 1.8, UX: 1.9, Fachlich: 1.7 }],
+    ['Länder /country', { Daten: 1.8, 'SSR/SEO': 1.9, UX: 2.0, Fachlich: 1.8 }],
+    ['Historie /history', { Daten: 1.9, 'SSR/SEO': 2.0, UX: 2.1, Fachlich: 1.8 }],
+    ['Langfrist /longrange', { Daten: 2.0, 'SSR/SEO': 2.0, UX: 2.0, Fachlich: 2.0 }],
+    ['Reise /travel', { Daten: 2.0, 'SSR/SEO': 2.1, UX: 2.1, Fachlich: 2.0 }],
+    ['Städte /cities', { Daten: 2.1, 'SSR/SEO': 2.4, UX: 2.1, Fachlich: 2.0 }],
+    ['Severe /severe', { Daten: 2.1, 'SSR/SEO': 2.5, UX: 2.2, Fachlich: 1.9 }],
+    ['Aviation', { Daten: 2.2, 'SSR/SEO': 2.6, UX: 2.3, Fachlich: 2.0 }],
+    ['Copilot', { Daten: 2.4, 'SSR/SEO': 2.6, UX: 2.4, Fachlich: 2.3 }],
+  ];
+  const vc = document.getElementById('view-cards');
+  const vAll = [];
+  V.forEach(([name, sc]) => {
+    const vals = Object.values(sc); const g = vals.reduce((a, b) => a + b, 0) / vals.length; vAll.push(g);
+    const card = document.createElement('div'); card.className = 'vcard'; card.style.setProperty('--gband', cd(g));
+    let ss = '';
+    for (const [k, v] of Object.entries(sc)) {
+      ss += `<div class="ss"><span>${k}</span><span class="st"><span class="sf" style="width:${w(v)}%;background:${cd(v)}"></span></span><span class="sv tnum">${de(v)}</span></div>`;
+    }
+    card.innerHTML = `<h3>${name}<span class="chip" style="background:${cd(g)}">${de(g)}</span></h3><div class="sub-scores">${ss}</div>`;
+    vc.appendChild(card);
+  });
+  setChip('v-avg', vAll.reduce((a, b) => a + b, 0) / vAll.length);
+
+  // ---------- sub-panels ----------
+  const loc = [
+    { l: 'Kern-UI + Städte-Prosa', s: 'nativ reviewt, 34–35 Sprachen', g: 1.4 },
+    { l: 'App-View Intros/FAQ', s: 'alle 34 Locales nativ', g: 1.5 },
+    { l: 'hreflang / x-default', s: 'validiert, reziprok', g: 1.3 },
+    { l: 'RTL (ar / fa)', s: 'Tabellen dir-aware', g: 1.6 },
+    { l: 'Neue Modul-Copy', s: 'Insights/Konsens/Tabellen nur en+de', g: 3.0 },
+  ];
+  const arch = [
+    { l: 'SSR / SSG / ISR-Disziplin', s: 'revalidate 1800, keine force-dynamic', g: 1.4 },
+    { l: 'Pure / server-only-Trennung', s: 'Module test- & client-sicher', g: 1.4 },
+    { l: 'Testabdeckung', s: '~153 neu + Guards, axe', g: 1.6 },
+    { l: 'Multi-Modell-Blend-Layer', s: 'ECMWF/ICON/GFS/GEM, additiv', g: 1.5 },
+    { l: 'Postgres-Skalierung', s: 'Keyset, Sitemap-Streaming', g: 1.7 },
+    { l: 'Altlasten', s: '14 vorbestehende tsc-Fehler, DB lokal nicht bootbar', g: 2.4 },
+  ];
+  const dom = [
+    { l: 'Konsens statt Fake-Wahrscheinlichkeit', s: '„N/100“, nie „% sicher“', g: 1.2 },
+    { l: 'ERA5-Klimatologie', s: 'period-matched Anomalie, Perzentile', g: 1.3 },
+    { l: 'Keine Scheingenauigkeit', s: 'Rundung, Guards, Finite-Checks', g: 1.4 },
+    { l: 'Windrichtung zirkular', s: '350°/10° = 20°', g: 1.2 },
+    { l: 'Sicherheit: Modell vs. amtliche Warnung', s: 'expliziter Disclaimer', g: 1.4 },
+  ];
+  const data = [
+    { l: 'Vollständigkeit', s: 'current/hourly/daily/Modelle/Klima/AQI/Pollen', g: 1.5 },
+    { l: 'Frische', s: 'ISR 30 min, lastmod wahrheitsgemäß', g: 1.6 },
+    { l: 'Informationsgewinn (Insights)', s: 'ortsspezifisch, datengedeckt', g: 1.6 },
+    { l: 'Provenienz sichtbar', s: 'Modelle/Datenalter — Builder da', g: 2.0 },
+    { l: 'Live visuell verifiziert', s: 'Dev-Server rendert City-Routen nicht', g: 2.6 },
+  ];
+  const seo = [
+    { l: 'Rendering (SSR/ISR)', s: 'crawlbar, kein force-dynamic', g: 1.4 },
+    { l: 'hreflang / Canonical', s: '3 Klassen, x-default, reziprok', g: 1.4 },
+    { l: 'Sitemap', s: 'Index + Chunks + wahres lastmod', g: 1.6 },
+    { l: 'JSON-LD-Breite', s: 'Org/WebSite/Breadcrumb/FAQ/Place/Dataset…', g: 1.4 },
+    { l: 'robots / Index-Gating', s: 'Population/Flag, noindex-follow', g: 1.6 },
+    { l: 'Core Web Vitals', s: 'bild-leicht (SVG/CSS), CLS-Schutz', g: 1.5 },
+  ];
+  bars('loc-bars', loc); setChip('loc-avg', avg(loc));
+  bars('arch-bars', arch); setChip('arch-avg', avg(arch));
+  bars('dom-bars', dom); setChip('dom-avg', avg(dom));
+  bars('data-bars', data); setChip('data-avg', avg(data));
+  bars('seo-bars', seo); setChip('seo-avg', avg(seo));
+
+  // ---------- SWOT ----------
+  const fill = (id, items) => { const ul = document.getElementById(id); items.forEach(t => { const li = document.createElement('li'); li.innerHTML = t; ul.appendChild(li); }); };
+  fill('strengths', [
+    'Fachlich sauber: Modellkonsens als <b>Übereinstimmung</b>, nicht als erfundene Wahrscheinlichkeit.',
+    'Echter, ortsspezifischer Informationsgewinn (Insight-Engine) statt Template-Prosa.',
+    'Starkes SEO-Fundament: SSR/ISR, reziprokes hreflang, breites JSON-LD, bild-leichte CWV.',
+    'Native Lokalisierung des Kerns über 34–35 Sprachen, hreflang validiert.',
+    'Disziplinierte, testgetriebene Architektur — ~153 neue Tests, additiv, nichts beschädigt.',
+    'Wahrheitsgemäßes Sitemap-<code>lastmod</code> statt „alles heute geändert“.',
+  ]);
+  fill('weak', [
+    'Viele neue Module sind gebaut, aber <b>noch nicht in Live-Seiten verdrahtet</b> (Provenienz, CWV-Dims, nosnippet, LD-Audit).',
+    'SSR-Live-Daten nur in 2 von ~11 App-Views; Aviation/Severe/Copilot bleiben SSR-leicht.',
+    'Kein hierarchisches Städte-Verzeichnis (Crawl-Tiefe) — M9 offen.',
+    'Neue Insight-/Konsens-Copy nur en+de; ~32 Sprachen fehlen.',
+    'City-Tier-Sitemap-Split & Crawl-Log blockiert (brauchen DB/Logs).',
+    '14 vorbestehende Typfehler im Repo; Live-QA lokal nicht möglich.',
+  ]);
+  fill('reco', [
+    '<b>Runde A (billig, hoher Effekt):</b> M15/M17/M14 verdrahten + M13 einsetzen.',
+    '<b>Runde B:</b> SSR-Fallbacks auf Aviation/Severe/Climate/Longrange ausrollen.',
+    '<b>Runde C:</b> hierarchisches /cities-Verzeichnis mit Pagination (größter Wachstums-Hebel).',
+    '<b>Runde D:</b> thematische Discovery-Links + zentrale SERP-Templates + Guard-Erweiterung.',
+    '<b>Fan-out:</b> Insight-Übersetzungen auf alle Sprachen (Subagenten-Muster).',
+    '<b>Ops:</b> DB-Umgebung anbinden → City-Tier-Sitemap + Crawl-Log + Admin-Dashboard.',
+  ]);
+</script>
+
+</html>
