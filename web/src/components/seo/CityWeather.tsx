@@ -30,6 +30,8 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-levels";
 import { LevelBar } from "@/components/seo/LevelBar";
+import { buildWeatherInsights } from "@/lib/weather/insights/engine";
+import { WeatherInsights } from "@/components/weather/WeatherInsights";
 import { METRIC, ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { Cloud, Droplets, Eye, Gauge as GaugeIcon, MapPin, SunMedium, Thermometer, Wind } from "lucide-react";
@@ -361,6 +363,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       : climateIntroLocalized(lang, cityLoc, countryLoc, city.lat);
   const factsLabels = variant ? null : factsMeta(lang);
   const provenance = variant ? null : provenanceText(lang, cityLoc);
+
+  // Data-driven "information gain": concrete, location-specific insights computed purely
+  // from the already-loaded forecast (no extra fetch → CWV-safe). A defined tempSpread means
+  // a multi-model blend ran (ICON/GFS/ECMWF…), which we surface as the provenance for the
+  // model-consensus insight; otherwise the single provider is credited. Climatology/yesterday
+  // baselines are optional and wired in a later iteration — absent → those insights just skip.
+  const weatherInsights = variant
+    ? []
+    : buildWeatherInsights(fc, { models: fc.tempSpread ? ["ICON", "GFS", "ECMWF"] : ["Open-Meteo"] });
 
   // Localized strings for the client "Worldwide" strip, resolved SERVER-SIDE from the app
   // dicts (same fallback order as the client `t`), so the strip never has to read the
@@ -783,6 +794,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // E-E-A-T: data provenance (models + provider), update cadence + editorial owner.
         <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">{provenance}</p>
       )}
+
+      {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
 
       {!variant && (
         // Cross-links to the four time-variant pages — shown on EVERY localized city page
