@@ -22,6 +22,22 @@ function bool(name: string, fallback: boolean): boolean {
   return /^(1|true|yes|on)$/i.test(v);
 }
 
+/** Postgres password. Keeps the zero-config dev default ONLY for a local/compose-internal DB; in
+ *  production, for a NON-LOCAL host, it refuses the well-known "skycast" default (returns empty so a
+ *  connection with the guessable credential fails instead of silently succeeding). A managed
+ *  DATABASE_URL carries its own credentials and bypasses this. */
+function dbPassword(): string {
+  const v = process.env.POSTGRES_PASSWORD;
+  if (v != null && v !== "") return v;
+  const host = str("POSTGRES_HOST", "localhost");
+  const localDb = ["localhost", "127.0.0.1", "::1", "postgres"].includes(host);
+  if (process.env.NODE_ENV === "production" && !localDb && !process.env.DATABASE_URL) {
+    console.error("[db] POSTGRES_PASSWORD is unset for a non-local DB in production — refusing the default. Set POSTGRES_PASSWORD.");
+    return "";
+  }
+  return "skycast";
+}
+
 /** Postgres connection settings. `DATABASE_URL`, when set, takes precedence over
  *  the discrete parts (handy for managed-DB providers). */
 export const dbConfig = {
@@ -32,11 +48,13 @@ export const dbConfig = {
   // plain `docker compose up postgres` + `next dev/build` on the host just works.
   database: str("POSTGRES_DB", "skycast"),
   user: str("POSTGRES_USER", "skycast"),
-  password: str("POSTGRES_PASSWORD", "skycast"),
+  password: dbPassword(),
   /** Max pooled connections PER app instance. With N instances the DB sees up to
    *  N × poolMax, so size it against the server's max_connections. */
   poolMax: int("POSTGRES_POOL_MAX", 10),
   ssl: bool("POSTGRES_SSL", false),
+  /** Skip TLS certificate validation (only for a self-signed/internal cert). Default off = validate. */
+  sslInsecure: bool("POSTGRES_SSL_INSECURE", false),
 } as const;
 
 /** Per-instance server + multi-instance topology. */

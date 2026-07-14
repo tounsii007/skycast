@@ -11,7 +11,8 @@ let _pool: Pool | null = null;
 /** The process-wide pool, created lazily on first use. */
 export function getPool(): Pool {
   if (_pool) return _pool;
-  const ssl = dbConfig.ssl ? { rejectUnauthorized: false } : undefined;
+  // Validate the server cert by default when TLS is on; only skip for an explicit self-signed opt-in.
+  const ssl = dbConfig.ssl ? { rejectUnauthorized: !dbConfig.sslInsecure } : undefined;
   _pool = dbConfig.url
     ? new Pool({ connectionString: dbConfig.url, max: dbConfig.poolMax, ssl })
     : new Pool({

@@ -18,17 +18,31 @@ let disabled = false;
 function getPool(): Pool | null {
   if (disabled) return null;
   if (pool) return pool;
+  const isProd = process.env.NODE_ENV === "production";
+  // Never connect with the well-known dev default password in production. If POSTGRES_PASSWORD is
+  // unset there, disable the pool (degrade to the curated flagship list) instead of silently using
+  // "skycast" — a hardcoded credential is a security hole even on a private network.
+  const password = process.env.POSTGRES_PASSWORD ?? (isProd ? undefined : "skycast");
+  if (isProd && !password) {
+    console.error("[db] POSTGRES_PASSWORD is unset in production — refusing to connect with a default password. Set it to enable the places DB.");
+    disabled = true;
+    return null;
+  }
   try {
     pool = new Pool({
       host: process.env.POSTGRES_HOST ?? "localhost",
       port: Number(process.env.POSTGRES_PORT ?? 5432),
       database: process.env.POSTGRES_DB ?? "skycast",
       user: process.env.POSTGRES_USER ?? "skycast",
-      password: process.env.POSTGRES_PASSWORD ?? "skycast",
+      password,
       max: Number(process.env.POSTGRES_POOL_MAX ?? 6),
       idleTimeoutMillis: 20000,
       connectionTimeoutMillis: 3000,
-      ssl: process.env.POSTGRES_SSL === "true" ? { rejectUnauthorized: false } : undefined,
+      // Validate the server certificate by default when TLS is on; only skip it when the operator
+      // explicitly opts in (POSTGRES_SSL_INSECURE=true) for a self-signed/internal cert.
+      ssl: process.env.POSTGRES_SSL === "true"
+        ? { rejectUnauthorized: process.env.POSTGRES_SSL_INSECURE !== "true" }
+        : undefined,
     });
     pool.on("error", () => { /* keep the process alive on idle client errors */ });
     return pool;
