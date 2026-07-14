@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/lib/site";
 import { CHUNK, STATIC, nonCityCategories, sitemapHreflang } from "@/lib/seo/sitemap-source";
 import { cityChunkBoundaries, indexableCityPathsAfter } from "@/lib/db/seo";
+import { categorySitemapMeta } from "@/lib/seo/lastmod";
 
 /**
  * The URL-chunk sitemaps, served at /sitemaps/<category>-<chunk>.xml and listed by the
@@ -44,7 +45,7 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function urlset(entries: Entry[], lastmod: string): string {
+function urlset(entries: Entry[], lastmod: string, changefreq: string): string {
   const rows = entries
     .map((e) => {
       const hl = sitemapHreflang(e.path, SITE_URL);
@@ -55,7 +56,7 @@ function urlset(entries: Entry[], lastmod: string): string {
         : "";
       return (
         `<url><loc>${esc(SITE_URL + e.path)}</loc><lastmod>${lastmod}</lastmod>` +
-        `<changefreq>daily</changefreq><priority>${e.priority}</priority>${alts}</url>`
+        `<changefreq>${changefreq}</changefreq><priority>${e.priority}</priority>${alts}</url>`
       );
     })
     .join("\n");
@@ -90,9 +91,6 @@ async function entriesFor(category: string, chunk: number): Promise<Entry[] | nu
 export async function GET(_req: Request, ctx: { params: Promise<{ file: string }> }): Promise<Response> {
   const { file } = await ctx.params;
   const now = new Date();
-  const lastmod = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
-  ).toISOString();
   const headers = {
     "Content-Type": "application/xml; charset=utf-8",
     "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
@@ -105,7 +103,10 @@ export async function GET(_req: Request, ctx: { params: Promise<{ file: string }
   const [, category, chunkStr] = m;
   const entries = await entriesFor(category, Number(chunkStr));
   if (entries === null) return new Response("Not found", { status: 404 });
-  const body = urlset(entries, lastmod);
+  // Truthful freshness: forecast-driven categories are daily/today; structural pages carry
+  // their editorial epoch + weekly/monthly changefreq (not "today" on every ISR rebuild).
+  const { lastmod, changefreq } = categorySitemapMeta(category, now);
+  const body = urlset(entries, lastmod, changefreq);
   warnIfNearLimit(file, body, entries.length);
   return new Response(body, { headers });
 }

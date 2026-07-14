@@ -1,0 +1,52 @@
+// Context-aware discovery-link selection. The old ViewExplore linked the SAME top-24 cities
+// on every app-view, which wastes internal-link equity and reads as boilerplate. This picks a
+// DETERMINISTIC, view-specific subset from a larger pool so different views surface different
+// (but stable, cacheable — never per-request random) cities. Pure + generic over the pool
+// element type, so it's testable without the place dataset and reusable by any link surface.
+
+/** Stable 32-bit-ish hash of a string (deterministic, dependency-free). */
+function hashStr(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/** Pick `limit` items from `pool`, chosen deterministically from `key` (e.g. the view name),
+ *  well-spread via a per-key offset + stride. Same key → same selection; different keys →
+ *  different, overlapping-but-distinct selections. Returns the whole pool if it's ≤ limit. */
+export function pickForKey<T>(key: string, pool: T[], limit: number): T[] {
+  if (pool.length <= limit) return pool.slice();
+  const h = hashStr(key);
+  const offset = h % pool.length;
+  const stride = 1 + (h % 7); // 1..7, coprime-ish spread across the pool
+  const out: T[] = [];
+  const seen = new Set<number>();
+  let idx = offset;
+  while (out.length < limit && seen.size < pool.length) {
+    const i = ((idx % pool.length) + pool.length) % pool.length;
+    if (!seen.has(i)) {
+      seen.add(i);
+      out.push(pool[i]);
+    }
+    idx += stride;
+  }
+  return out;
+}
+
+/** Northern-hemisphere season for a month (0–11). Used to bias seasonal discovery. */
+export function seasonForMonth(month: number): "winter" | "spring" | "summer" | "autumn" {
+  const m = ((month % 12) + 12) % 12;
+  if (m === 11 || m <= 1) return "winter";
+  if (m <= 4) return "spring";
+  if (m <= 7) return "summer";
+  return "autumn";
+}
+
+/** Discovery cities for an app-view: a deterministic, view-specific slice of the pool. The
+ *  `salt` lets callers fold in extra context (e.g. season) without changing the API. */
+export function discoveryCitiesFor<T>(view: string, pool: T[], limit: number, salt = ""): T[] {
+  return pickForKey(`${view}:${salt}`, pool, limit);
+}

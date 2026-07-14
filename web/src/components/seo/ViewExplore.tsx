@@ -10,9 +10,12 @@
 import Link from "next/link";
 import { topWorldCities, cityPath, countryName } from "@/lib/seo/locations";
 import { VIEW_RELATED, viewCityTarget } from "@/lib/seo/internal-links";
+import { discoveryCitiesFor } from "@/lib/seo/discovery-links";
 
 export function ViewExplore({ view }: { view: string }) {
-  const cities = topWorldCities(24);
+  // Deterministic, view-specific slice of a larger pool so different app-views surface
+  // different (stable, cacheable) cities instead of the same 24 everywhere.
+  const cities = discoveryCitiesFor(view, topWorldCities(72), 24);
   const related = VIEW_RELATED[view] ?? [];
   return (
     <section aria-labelledby={`explore-${view}`} className="mt-6 grid gap-4">
