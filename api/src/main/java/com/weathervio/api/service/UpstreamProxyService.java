@@ -134,7 +134,10 @@ public class UpstreamProxyService {
         }
         try {
             return http.get()
-                    .uri(url)
+                    // Fetch the VALIDATED URI object, not the raw string: validating one parse and
+                    // fetching another is the classic SSRF-bypass shape. Passing the URI also skips
+                    // RestClient's string-template expansion of any {..} in the value.
+                    .uri(u)
                     .retrieve()
                     .onStatus(status -> true, (req, res) -> { })
                     .toEntity(byte[].class);
