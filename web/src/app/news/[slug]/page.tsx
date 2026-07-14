@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { topCitiesOf, cityPath } from "@/lib/seo/locations";
@@ -41,6 +42,7 @@ function isTopic(s: string): s is Topic {
 }
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return Object.keys(TOPICS).map((slug) => ({ slug }));
 }
 

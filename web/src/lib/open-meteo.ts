@@ -73,7 +73,7 @@ async function getJSON<T>(url: string, signal?: AbortSignal, body?: unknown, max
   for (let attempt = 0; ; attempt++) {
     let res: Response;
     try {
-      res = await fetch(url, init);
+      res = await fetch(url, { ...init, signal: init.signal ?? AbortSignal.timeout(12000) });
     } catch (err) {
       if ((err as { name?: string })?.name === "AbortError" || attempt >= maxRetries) throw err;
       await sleep(backoffMs(attempt), signal);

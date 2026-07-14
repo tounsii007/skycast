@@ -29,7 +29,7 @@ const ctx = (country: string): WarnCtx => ({ lat: 0, lon: 0, country, name: "X",
 beforeEach(() => {
   vi.clearAllMocks();
   // Default: every source resolves empty, backend resolves empty.
-  for (const f of [nws, dwd, meteoalarm, bom, wmo, backendAlerts]) m(f as never).mockResolvedValue([]);
+  for (const f of [nws, dwd, meteoalarm, bom, wmo, backendAlerts]) m(f as typeof nws).mockResolvedValue([]);
 });
 
 describe("resolveWarnings — country → source routing", () => {

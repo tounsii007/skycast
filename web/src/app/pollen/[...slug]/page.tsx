@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, topCityParams } from "@/lib/seo/locations";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
 }
 

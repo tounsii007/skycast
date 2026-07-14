@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { countryCodeFromSlug, countryName, countrySlug, allCountrySlugs } from "@/lib/seo/locations";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -10,6 +11,7 @@ import { Country } from "@/components/seo/Country";
 export const revalidate = 3600;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return allCountrySlugs().slice(0, 60).map((slug) => ({ slug }));
 }
 

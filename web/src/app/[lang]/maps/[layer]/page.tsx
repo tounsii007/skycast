@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { isSeoLang, SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { MAP_LAYERS, hasMapsLocale } from "@/lib/seo/maps-i18n";
@@ -7,6 +8,7 @@ import { MapLayerView, mapLayerMetadata, isMapLayer } from "@/components/seo/Map
 export const revalidate = 86400;
 
 export async function generateStaticParams(): Promise<{ lang: string; layer: string }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   const out: { lang: string; layer: string }[] = [];
   for (const lang of SEO_LANGS) for (const layer of MAP_LAYERS) out.push({ lang, layer });
   return out;

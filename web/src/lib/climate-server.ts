@@ -117,7 +117,7 @@ async function fetchArchiveDirect(
   const url = applyOpenMeteoKey(
     `${OM.archive}?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}${climateQuery(set)}&timezone=auto`,
   );
-  const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" }, signal });
+  const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" }, signal: signal ?? AbortSignal.timeout(8000) });
   if (!res.ok) throw new ClimateFetchError(res.status);
   return (await res.json()) as ArchiveResponse;
 }

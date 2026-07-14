@@ -90,7 +90,7 @@ export async function getFestWeather(
     const url = applyOpenMeteoKey(
       `${OM.archive}?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}&daily=${ARCHIVE_DAILY}&timezone=auto`,
     );
-    const res = await fetch(url, { next: { revalidate: 7 * 24 * 3600 }, headers: { accept: "application/json" } });
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate: 7 * 24 * 3600 }, headers: { accept: "application/json" } });
     if (res.ok) {
       const d = (await res.json()) as { daily?: Record<string, (number | null)[] | string[]> };
       const dl = d.daily ?? {};

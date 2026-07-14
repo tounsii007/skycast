@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { beachSlugs } from "@/lib/seo/curated";
 import { BeachView, beachMetadata } from "@/components/seo/BeachView";
 
 export const revalidate = 1800;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return beachSlugs().slice(0, 40).map((slug) => ({ slug }));
 }
 

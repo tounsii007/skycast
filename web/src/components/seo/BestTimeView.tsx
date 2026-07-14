@@ -136,7 +136,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
       <div dir={dir} className="space-y-5 pb-6">
         <SetPagePlace name={p.name} countryCode={p.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <Breadcrumb ariaLabel={seoDict(lang).breadcrumb} items={[
+        <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
           { label: t("crumbHome"), href: `${prefix}/` },
           { label: hubStrings(lang)("bt.crumb"), href: `${prefix}/best-time-to-visit` },
           { label: t("crumb", { name: p.name }) },
@@ -215,7 +215,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
       <SetPagePlace name={p.name} countryCode={p.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <Breadcrumb ariaLabel={seoDict(lang).breadcrumb} items={[
+      <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
         { label: t("crumbHome"), href: `${prefix}/` },
         { label: hubStrings(lang)("bt.crumb"), href: `${prefix}/best-time-to-visit` },
         { label: t("crumb", { name: p.name }) },

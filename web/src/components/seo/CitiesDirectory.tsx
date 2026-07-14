@@ -15,7 +15,7 @@ import { inRegion, type TravelRegion } from "@/lib/travel";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { hubStrings } from "@/lib/seo/hub-i18n";
-import { seoDict, SEO_LANGS } from "@/lib/seo/i18n-seo";
+import { seoDict, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
@@ -133,7 +133,7 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
     const mine = `${slugify(place.name)}|${place.countryCode}`;
     return allCities
       .map((c) => ({ c, d: haversine(place.latitude, place.longitude, c.lat, c.lon) }))
-      .filter(({ c }) => `${c.slug}|${c.cc}` !== mine && c.d > 0.5)
+      .filter(({ c, d }) => `${c.slug}|${c.cc}` !== mine && d > 0.5)
       .sort((a, b) => a.d - b.d)
       .slice(0, 12)
       .map(({ c }) => c);
@@ -167,7 +167,7 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
 
   return (
     <div className="space-y-5 pb-6">
-      <Breadcrumb ariaLabel={seoDict(code).breadcrumb} items={[{ label: h("home"), href: "/" }, { label: h("dir.crumb") }]} />
+      <Breadcrumb ariaLabel={seoDict(code as PageLang).breadcrumb} items={[{ label: h("home"), href: "/" }, { label: h("dir.crumb") }]} />
 
       <header>
         <div className="flex items-center gap-3">

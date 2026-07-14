@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { resolveCityLoose, resolveRegion, countryName, cityPath, topCityParams, cityIsIndexable } from "@/lib/seo/locations";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
@@ -17,6 +18,7 @@ export const revalidate = 1800;
 // Pre-render the busiest cities at build (SSG); the long tail (~234 k) + the
 // time-variants are generated on-demand and cached.
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return topCityParams(50);
 }
 

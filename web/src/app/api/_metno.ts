@@ -640,7 +640,7 @@ export async function fetchMetNoForecast(
   // met.no rounds coordinates to 4 dp and asks callers NOT to send more precision.
   const url = `${METNO_BASE}?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`;
   const res = await fetch(url, {
-    signal,
+    signal: signal ?? AbortSignal.timeout(10000),
     headers: { accept: "application/json", "user-agent": USER_AGENT },
   });
   if (!res.ok) {

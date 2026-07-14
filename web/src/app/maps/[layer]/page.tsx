@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { MAP_LAYERS } from "@/lib/seo/maps-i18n";
 import { MapLayerView, mapLayerMetadata, isMapLayer } from "@/components/seo/MapLayerView";
@@ -6,6 +7,7 @@ import { MapLayerView, mapLayerMetadata, isMapLayer } from "@/components/seo/Map
 export const revalidate = 86400;
 
 export async function generateStaticParams(): Promise<{ layer: string }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return MAP_LAYERS.map((layer) => ({ layer }));
 }
 

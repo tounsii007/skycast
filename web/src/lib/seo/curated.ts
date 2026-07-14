@@ -2,6 +2,7 @@
 // back /ski/<resort> and /beach/<place>. Self-contained slugify (no dependency on
 // the 234k world-places dataset) so the vertical pages stay lean.
 import { SKI, BEACHES, type Destination } from "@/lib/travel-data";
+export type { Destination } from "@/lib/travel-data";
 
 // Letters NFKD does NOT decompose into ASCII + a combining mark — the bare [^a-z0-9]
 // filter would turn each into a hyphen ("Gießen"→"gie-en", "Løkken"→"l-kken"). Map them

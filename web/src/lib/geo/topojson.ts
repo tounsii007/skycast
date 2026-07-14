@@ -43,7 +43,7 @@ let topoPromise: Promise<RawTopo> | null = null;
 async function loadTopo(): Promise<RawTopo> {
   if (topoCache) return topoCache;
   if (!topoPromise) {
-    topoPromise = fetch(TOPO_URL)
+    topoPromise = fetch(TOPO_URL, { signal: AbortSignal.timeout(10000) })
       .then((r) => {
         if (!r.ok) throw new Error(`world-atlas ${r.status}`);
         return r.json() as Promise<RawTopo>;

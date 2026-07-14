@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { notFound } from "next/navigation";
@@ -27,6 +28,7 @@ const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString
 const fmtDay = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { weekday: "narrow", timeZone: "UTC" });
 
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
 }
 

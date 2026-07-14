@@ -11,7 +11,7 @@ import { ArrowUpRight, CalendarCheck } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity } from "@/lib/place-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
-import { seoDict, isRtlLang, SEO_LANGS } from "@/lib/seo/i18n-seo";
+import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { continentAccent } from "@/lib/seo/continent-accent";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
@@ -31,7 +31,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
 
   return (
     <div dir={dir} className="space-y-5 pb-6">
-      <nav className="text-xs text-ink-dim" aria-label={seoDict(loc).breadcrumb}>
+      <nav className="text-xs text-ink-dim" aria-label={seoDict(loc as PageLang).breadcrumb}>
         <Link href={prefix ? `${prefix}/` : "/"} className="transition hover:text-ink">{t("home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="capitalize text-ink-soft">{t("bt.crumb")}</span>

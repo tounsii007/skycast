@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { resolveCityPath, resolveRegion, countryName, cityPath, cityIsIndexable } from "@/lib/seo/locations";
 import { SITE_URL } from "@/lib/site";
@@ -29,6 +30,7 @@ export const revalidate = 1800;
 
 // Pure ISR — no build-time fan-out across langs × cities; rendered on first hit.
 export async function generateStaticParams(): Promise<{ lang: string; slug: string[] }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return [];
 }
 

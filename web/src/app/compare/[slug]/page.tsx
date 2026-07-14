@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, topCitiesOf, citySlug } from "@/lib/seo/locations";
@@ -24,6 +25,7 @@ export const revalidate = 1800;
 // set of major-city / capital comparisons is indexable (see robots below) + listed in the
 // sitemap, so Google crawls them and they render on-demand via ISR.
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return SHOWCASE_PAIRS.map((slug) => ({ slug }));
 }
 

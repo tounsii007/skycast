@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { EVENTS, EVENT_SLUGS } from "@/lib/seo/events";
 import { getForecastDirect, getBriefsDirect } from "@/lib/forecast-server";
@@ -21,6 +22,7 @@ import { getFestWeather } from "@/lib/oktoberfest-server";
 export const revalidate = 1800;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return EVENT_SLUGS.map((slug) => ({ slug }));
 }
 

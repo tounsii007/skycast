@@ -9,7 +9,7 @@ import { useLocation, PLACE_KEY } from "@/lib/location-context";
 import { localizedCity } from "@/lib/place-i18n";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { hubStrings } from "@/lib/seo/hub-i18n";
-import { seoDict } from "@/lib/seo/i18n-seo";
+import { seoDict, type PageLang } from "@/lib/seo/i18n-seo";
 import { COMPARE_GROUPS } from "@/lib/seo/compare-showcase";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
@@ -61,7 +61,7 @@ export function CompareHubView() {
 
   return (
     <div className="space-y-5 pb-6">
-      <Breadcrumb ariaLabel={seoDict(code).breadcrumb} items={[
+      <Breadcrumb ariaLabel={seoDict(code as PageLang).breadcrumb} items={[
         { label: t("home"), href: "/" },
         { label: t("cmp.crumb") },
       ]} />

@@ -365,9 +365,26 @@ export function topEuropeCities(n: number): City[] {
   return topWorldCities(200).filter((c) => EUROPE_CC.has(c.countryCode)).slice(0, n);
 }
 
+// Per-country city buckets (sorted by population, desc), built in ONE pass over the
+// ~3.5M place set and memoized. Before this, topCitiesOf filtered+sorted the whole set on
+// EVERY call, so the /cities directory (≈200 countries) did ~200 full scans → ~15s render.
+let citiesByCC: Map<string, City[]> | null = null;
+function countryCityBucket(countryCode: string): City[] {
+  if (!citiesByCC) {
+    citiesByCC = new Map();
+    for (const c of WORLD_CITIES) {
+      let a = citiesByCC.get(c.countryCode);
+      if (!a) { a = []; citiesByCC.set(c.countryCode, a); }
+      a.push(c);
+    }
+    for (const a of citiesByCC.values()) a.sort((x, y) => y.pop - x.pop);
+  }
+  return citiesByCC.get(countryCode) ?? [];
+}
+
 /** The top-N most populous cities of a country (for the country hub page). */
 export function topCitiesOf(countryCode: string, n: number): City[] {
-  const byPop = WORLD_CITIES.filter((c) => c.countryCode === countryCode).sort((a, b) => b.pop - a.pop);
+  const byPop = countryCityBucket(countryCode); // pre-sorted by pop (memoized index)
   const curated = CURATED_CITIES[countryCode];
   if (!curated?.length) return byPop.slice(0, n);
   // Most-populous city for each name (so "Tunis" resolves the real city, not a hamlet).

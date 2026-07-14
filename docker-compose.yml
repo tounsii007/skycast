@@ -150,7 +150,7 @@ services:
       APP_ROLE: frontend
       # Same in-memory SEO/travel pre-warm as the backend tier — lift the heap above the
       # ~2 GB default so boot doesn't OOM (see the backend NODE_OPTIONS note above).
-      NODE_OPTIONS: --max-old-space-size=3072
+      NODE_OPTIONS: --max-old-space-size=4096
     env_file:
       - path: ./web/.env.local
         required: false

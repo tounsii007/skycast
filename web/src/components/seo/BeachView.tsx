@@ -157,7 +157,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
       <SetPagePlace name={name} countryCode={r.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <Breadcrumb ariaLabel={seoDict(lang).breadcrumb} items={[
+      <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
         { label: t("crumbHome"), href: `${prefix}/` },
         { label: hubStrings(lang)("beach.crumb"), href: `${prefix}/beach` },
         { label: t("crumb", { name }) },

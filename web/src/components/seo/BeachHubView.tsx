@@ -12,7 +12,7 @@ import { ArrowUpRight, Waves } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
-import { seoDict, isRtlLang, SEO_LANGS } from "@/lib/seo/i18n-seo";
+import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { continentAccent } from "@/lib/seo/continent-accent";
 import { BeachScene } from "@/components/seo/BeachScene";
 import { Flag } from "@/components/ui/Flag";
@@ -51,7 +51,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
 
   return (
     <div dir={dir} className="space-y-5 pb-6">
-      <nav className="text-xs text-ink-dim" aria-label={seoDict(loc).breadcrumb}>
+      <nav className="text-xs text-ink-dim" aria-label={seoDict(loc as PageLang).breadcrumb}>
         <Link href={prefix ? `${prefix}/` : "/"} className="transition hover:text-ink">{t("home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="capitalize text-ink-soft">{t("beach.crumb")}</span>

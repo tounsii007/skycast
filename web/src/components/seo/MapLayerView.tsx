@@ -79,7 +79,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
   return (
     <div className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <Breadcrumb ariaLabel={seoDict(lang).breadcrumb} items={[
+      <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
         { label: t("home"), href: `${prefix}/` },
         { label: t("maps"), href: `${prefix}/map` },
         { label: name },

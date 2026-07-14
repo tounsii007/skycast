@@ -29,7 +29,7 @@ export async function cachedText(url: string, opts: GetOpts = {}): Promise<strin
   if (hit && Date.now() - hit.at < ttl) return hit.val;
 
   const res = await fetch(url, {
-    signal: opts.signal,
+    signal: opts.signal ?? AbortSignal.timeout(8000),
     headers: {
       "User-Agent": UA,
       ...(opts.accept ? { Accept: opts.accept } : {}),

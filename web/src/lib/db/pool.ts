@@ -13,8 +13,13 @@ export function getPool(): Pool {
   if (_pool) return _pool;
   // Validate the server cert by default when TLS is on; only skip for an explicit self-signed opt-in.
   const ssl = dbConfig.ssl ? { rejectUnauthorized: !dbConfig.sslInsecure } : undefined;
+  // Bound every wait so an unreachable/slow DB (e.g. an offline build container, where
+  // POSTGRES_HOST is a localhost with nothing listening) fails fast instead of hanging
+  // the caller forever. node-postgres defaults connectionTimeoutMillis/query_timeout to
+  // 0 (wait indefinitely) — SSG "page data" collection would otherwise stall the build.
+  const timeouts = { connectionTimeoutMillis: 5000, query_timeout: 15000, statement_timeout: 15000 };
   _pool = dbConfig.url
-    ? new Pool({ connectionString: dbConfig.url, max: dbConfig.poolMax, ssl })
+    ? new Pool({ connectionString: dbConfig.url, max: dbConfig.poolMax, ssl, ...timeouts })
     : new Pool({
         host: dbConfig.host,
         port: dbConfig.port,
@@ -23,6 +28,7 @@ export function getPool(): Pool {
         password: dbConfig.password,
         max: dbConfig.poolMax,
         ssl,
+        ...timeouts,
       });
   // A pooled client erroring in the background must never crash the process.
   _pool.on("error", (err) => {

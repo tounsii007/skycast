@@ -15,7 +15,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # 6144, not 4096: next.config documents that each SSG worker (cpus:3) holds a ~2.3 GB
 # copy of the in-memory place set and needs a 6 GB V8 heap cap to survive dataset +
 # render peaks. 4096 let a worker OOM ("heap out of memory") during "Collecting page data".
-ENV NODE_OPTIONS=--max-old-space-size=6144
+ENV NODE_OPTIONS="--max-old-space-size=6144 --require /app/patch-fetch.cjs"
 # PRIMARY weather source: the WEATHERVIO Spring-Boot backend. NEXT_PUBLIC_* is
 # baked into the browser bundle at BUILD time, so this must be a build arg, and
 # it must be the PUBLIC URL of the backend (e.g. https://weathervio.example/api/v1
@@ -29,6 +29,14 @@ ENV NEXT_PUBLIC_WEATHERVIO_API=$NEXT_PUBLIC_WEATHERVIO_API
 #   docker compose build --build-arg NEXT_BUILD_CPUS=1 backend
 ARG NEXT_BUILD_CPUS=3
 ENV NEXT_BUILD_CPUS=$NEXT_BUILD_CPUS
+# SKIP_DETAIL_PRERENDER=1 makes the data-heavy [slug] detail routes emit no static
+# params, so their SSG "page data" step (which fetches Open-Meteo / MET Norway / alert
+# feeds and stalls on an offline/rate-limited builder) is skipped — they render on
+# demand at runtime instead. Unset = full production SSG. See web/src/lib/build-flags.ts.
+ARG SKIP_DETAIL_PRERENDER=
+ENV SKIP_DETAIL_PRERENDER=$SKIP_DETAIL_PRERENDER
+ARG BUILD_FETCH_DEBUG=
+ENV BUILD_FETCH_DEBUG=$BUILD_FETCH_DEBUG
 COPY --from=deps /app/node_modules ./node_modules
 COPY web/ ./
 # NOTE: on a RAM-constrained builder (~10 GB) this "Collecting page data" step OOMs —
@@ -37,6 +45,13 @@ COPY web/ ./
 # RAM all still crash at ~2 GB), while each worker needs ~2.3 GB for the in-memory place
 # set. The durable fix is the SEO→Postgres migration (see web/next.config.ts); until then
 # this image must be built on a ≥16 GB host. NEXT_BUILD_CPUS lets that host dial workers.
+# Next 16 spawns the SSG "page data" workers with isolatedMemory:true, which DELETES
+# --max-old-space-size (next/dist/lib/worker.js:73), pinning each worker to Node's
+# ~2 GB default. Our world-places SEO set parses to ~2.3 GB, so page-data collection
+# OOMs on any <16 GB host (Node's *default* heap only exceeds 2 GB with ≥16 GB RAM).
+# Disable that isolation so the worker honors NODE_OPTIONS=6144 (set above).
+# Durable fix = the SEO→Postgres migration that retires the in-memory set.
+RUN sed -i 's/isolatedMemory: true/isolatedMemory: false/g' node_modules/next/dist/build/index.js
 RUN npm run build
 
 # --- runner: minimal image, non-root ----------------------------------------

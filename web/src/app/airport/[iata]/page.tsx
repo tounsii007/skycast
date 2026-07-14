@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { airportByIata, airportPath, nearbyAirports, topAirportParams } from "@/lib/seo/airports";
@@ -19,6 +20,7 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 export const revalidate = 1800;
 
 export async function generateStaticParams(): Promise<{ iata: string }[]> {
+  if (SKIP_DETAIL_PRERENDER) return [];
   return topAirportParams(30);
 }
 
