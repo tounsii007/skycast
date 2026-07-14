@@ -96,6 +96,21 @@ skycast:
     # edge; set to 2 if an extra CDN/LB (e.g. Cloudflare) also appends a hop.
     forwarded-hops: ${SKYCAST_RATE_LIMIT_FORWARDED_HOPS:1}
 
+# Keyed LLM relay (/api/v1/llm/**) — injects the paid provider keys, so it is guarded by a shared
+# secret and hard caps. Read by LlmRelayAuthFilter.
+copilot:
+  relay:
+    # Shared secret clients must present (X-Copilot-Token or x-api-key). UNSET → the relay is DISABLED
+    # (503), so the paid endpoints are never anonymously reachable by default (fail-closed).
+    token: ${COPILOT_RELAY_TOKEN:}
+    # Max request-body size forwarded to a provider (bytes). Enforced by a capped read, so a chunked
+    # request that omits Content-Length cannot slip an unbounded prompt through. Default 64 KB.
+    max-body-bytes: ${COPILOT_RELAY_MAX_BODY_BYTES:65536}
+    # Hard GLOBAL per-day request ceiling on the relay (the token is shared, so this bounds total paid
+    # spend even if the token leaks from the mobile bundle). Rolls over at UTC midnight; 0 = unlimited.
+    # Set a sane cap in production, e.g. COPILOT_RELAY_DAILY_BUDGET=20000.
+    daily-budget: ${COPILOT_RELAY_DAILY_BUDGET:0}
+
 # Retry + circuit breaker on the upstream weather providers.
 resilience4j:
   retry:

@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.lang.NonNull;
@@ -24,6 +25,11 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneOffset;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Auth gate for the keyed LLM relay ({@code /api/v1/llm/**}). Unlike the keyless weather
@@ -49,13 +55,28 @@ public class LlmRelayAuthFilter extends OncePerRequestFilter {
     private final ObjectMapper objectMapper;
     private final String relayToken;
     private final long maxBodyBytes;
+    private final long dailyBudget;
+
+    /**
+     * Lock-free daily request counter. Because the relay guards ONE shared secret (the mobile bundle
+     * ships it, so it is eff­ectively extractable), a per-token budget is a hard global ceiling on how
+     * many paid provider calls a leaked token can drive in a day — the last line of defence for
+     * denial-of-wallet, independent of the per-IP rate limit (which a distributed attacker can spread).
+     * Rolls over at UTC midnight; {@code dailyBudget <= 0} disables the cap.
+     */
+    private final AtomicReference<DailyCounter> counter =
+            new AtomicReference<>(new DailyCounter(Long.MIN_VALUE, new AtomicLong()));
+
+    private record DailyCounter(long epochDay, AtomicLong count) {}
 
     public LlmRelayAuthFilter(ObjectMapper objectMapper,
                               @Value("${copilot.relay.token:}") String relayToken,
-                              @Value("${copilot.relay.max-body-bytes:65536}") long maxBodyBytes) {
+                              @Value("${copilot.relay.max-body-bytes:65536}") long maxBodyBytes,
+                              @Value("${copilot.relay.daily-budget:0}") long dailyBudget) {
         this.objectMapper = objectMapper;
         this.relayToken = relayToken == null ? "" : relayToken.trim();
         this.maxBodyBytes = maxBodyBytes;
+        this.dailyBudget = dailyBudget;
     }
 
     @Override
@@ -89,6 +110,13 @@ public class LlmRelayAuthFilter extends OncePerRequestFilter {
             write(request, response, HttpStatus.UNAUTHORIZED, "Missing or invalid relay token");
             return;
         }
+        // Hard daily ceiling on the shared token: even a leaked token can't drive unbounded paid
+        // spend. Checked before reading the body / forwarding, so a throttled call costs nothing.
+        if (!withinDailyBudget()) {
+            response.setHeader(HttpHeaders.RETRY_AFTER, Long.toString(secondsToUtcMidnight()));
+            write(request, response, HttpStatus.TOO_MANY_REQUESTS, "Daily LLM relay budget exhausted");
+            return;
+        }
         // Authoritative size cap: read the body ONCE, bounded. A chunked request with no
         // Content-Length can't slip an unbounded prompt through to a paid provider — the read
         // aborts the moment it exceeds the cap. The body is then replayed to the controller
@@ -118,6 +146,25 @@ public class LlmRelayAuthFilter extends OncePerRequestFilter {
             out.write(chunk, 0, n);
         }
         return out.toByteArray();
+    }
+
+    /**
+     * Charges one request against today's budget. Returns {@code true} while at/under the cap, or
+     * always when the cap is disabled ({@code dailyBudget <= 0}). Lock-free: the day-bucket is rotated
+     * with a single {@code updateAndGet} (idempotent — only allocates a fresh counter when the UTC day
+     * actually changed), then the count is atomically incremented.
+     */
+    private boolean withinDailyBudget() {
+        if (dailyBudget <= 0) return true;
+        long today = LocalDate.now(ZoneOffset.UTC).toEpochDay();
+        DailyCounter c = counter.updateAndGet(cur -> cur.epochDay() == today ? cur : new DailyCounter(today, new AtomicLong()));
+        return c.count().incrementAndGet() <= dailyBudget;
+    }
+
+    /** Seconds until the next UTC midnight, when the daily budget resets (min 1 for a sane Retry-After). */
+    private static long secondsToUtcMidnight() {
+        long now = LocalTime.now(ZoneOffset.UTC).toSecondOfDay();
+        return Math.max(1, 86_400 - now);
     }
 
     private static String header(HttpServletRequest request, String name) {
