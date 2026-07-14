@@ -302,6 +302,9 @@ const Map<String, Map<String, String>> _strings = {
     'title.cities': 'City Weather', 'sub.cities': 'Live conditions across cities.', 'center.cities': 'City map',
     'title.outlook': 'Outlook', 'sub.outlook': 'Long-range country temperature.', 'center.outlook': 'Outlook',
     'outlook.today': 'Today', 'outlook.tomorrow': 'Tomorrow', 'outlook.country': 'Country', 'outlook.day': 'Day',
+    'nowcast.title': 'Rain nowcast', 'nowcast.sub': 'Next 2 hours · 15-min radar',
+    'nowcast.rainStartsIn': 'Rain starts in ~{v} min', 'nowcast.rainStopsIn': 'Rain stops in ~{v} min',
+    'nowcast.rainingContinues': 'Rain continuing for the next 2 h', 'nowcast.dryNoRain': 'No rain in the next 2 h',
   },
   'de': {
     'conf.high': 'Hohe Verlässlichkeit',
@@ -395,6 +398,9 @@ const Map<String, Map<String, String>> _strings = {
     'title.cities': 'Städtewetter', 'sub.cities': 'Live-Bedingungen in Städten.', 'center.cities': 'Städtekarte',
     'title.outlook': 'Ausblick', 'sub.outlook': 'Langfrist-Ländertemperatur.', 'center.outlook': 'Ausblick',
     'outlook.today': 'Heute', 'outlook.tomorrow': 'Morgen', 'outlook.country': 'Land', 'outlook.day': 'Tag',
+    'nowcast.title': 'Regen-Nowcast', 'nowcast.sub': 'Nächste 2 Std · 15-Min-Radar',
+    'nowcast.rainStartsIn': 'Regen beginnt in ~{v} Min', 'nowcast.rainStopsIn': 'Regen endet in ~{v} Min',
+    'nowcast.rainingContinues': 'Regen hält die nächsten 2 Std an', 'nowcast.dryNoRain': 'Kein Regen in den nächsten 2 Std',
   },
   'fr': {
     'conf.high': 'Confiance élevée',
