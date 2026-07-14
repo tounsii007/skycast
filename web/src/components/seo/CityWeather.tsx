@@ -32,6 +32,8 @@ import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-level
 import { LevelBar } from "@/components/seo/LevelBar";
 import { buildWeatherInsights } from "@/lib/weather/insights/engine";
 import { WeatherInsights } from "@/components/weather/WeatherInsights";
+import { classifyConsensus } from "@/lib/weather/model-consensus";
+import { ForecastConfidenceCard } from "@/components/weather/ForecastConfidenceCard";
 import { METRIC, ACCENTS } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { Cloud, Droplets, Eye, Gauge as GaugeIcon, MapPin, SunMedium, Thermometer, Wind } from "lucide-react";
@@ -369,9 +371,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // a multi-model blend ran (ICON/GFS/ECMWF…), which we surface as the provenance for the
   // model-consensus insight; otherwise the single provider is credited. Climatology/yesterday
   // baselines are optional and wired in a later iteration — absent → those insights just skip.
-  const weatherInsights = variant
-    ? []
-    : buildWeatherInsights(fc, { models: fc.tempSpread ? ["ICON", "GFS", "ECMWF"] : ["Open-Meteo"] });
+  const insightModels = fc.tempSpread ? ["ICON", "GFS", "ECMWF"] : ["Open-Meteo"];
+  const weatherInsights = variant ? [] : buildWeatherInsights(fc, { models: insightModels });
+  // Multi-model agreement for the current conditions (horizon ≈ now). Renders a transparent
+  // "model agreement N/100" card — never a fake probability. Hidden on single-model fallback.
+  const consensus = variant
+    ? null
+    : classifyConsensus({
+        tempSpread: fc.tempSpread,
+        windSpread: fc.windSpread,
+        precipSpread: fc.precipSpread,
+        horizonHours: 0,
+        models: fc.tempSpread ? ["ECMWF", "ICON", "GFS", "GEM"] : ["Open-Meteo"],
+      });
 
   // Localized strings for the client "Worldwide" strip, resolved SERVER-SIDE from the app
   // dicts (same fallback order as the client `t`), so the strip never has to read the
@@ -796,6 +808,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       )}
 
       {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
+
+      {!variant && consensus && <ForecastConfidenceCard consensus={consensus} lang={lang} />}
 
       {!variant && (
         // Cross-links to the four time-variant pages — shown on EVERY localized city page

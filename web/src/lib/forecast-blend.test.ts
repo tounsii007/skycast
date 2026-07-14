@@ -85,6 +85,27 @@ describe("blendForecastBody", () => {
     expect(body.current.temperature_2m_spread).toBe(4); // 14 − 10
   });
 
+  it("also exposes current wind + precipitation model spreads (additive confidence)", () => {
+    const body = blendForecastBody({
+      current: {
+        wind_speed_10m_ecmwf_ifs025: 10,
+        wind_speed_10m_icon_seamless: 22,
+        precipitation_ecmwf_ifs025: 0,
+        precipitation_icon_seamless: 3,
+      },
+    }) as { current: Record<string, number> };
+    expect(body.current.wind_speed_10m_spread).toBe(12);
+    expect(body.current.precipitation_spread).toBe(3);
+  });
+
+  it("emits the spreads ONLY for the current block, not hourly/daily", () => {
+    const body = blendForecastBody({
+      hourly: { wind_speed_10m_ecmwf_ifs025: [10, 20], wind_speed_10m_icon_seamless: [12, 22] },
+    }) as { hourly: Record<string, unknown> };
+    expect(body.hourly.wind_speed_10m).toEqual([11, 21]);
+    expect(body.hourly.wind_speed_10m_spread).toBeUndefined();
+  });
+
   it("collapses minutely_15 per-model precip (for the nowcast blend)", () => {
     const body = blendForecastBody({
       minutely_15: {

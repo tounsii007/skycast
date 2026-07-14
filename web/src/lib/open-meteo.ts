@@ -162,6 +162,8 @@ interface ForecastCurrent {
   precipitation?: number;
   cloud_cover?: number;
   temperature_2m_spread?: number; // injected by the multi-model blend (confidence)
+  wind_speed_10m_spread?: number; // injected by the multi-model blend (confidence)
+  precipitation_spread?: number; // injected by the multi-model blend (confidence)
 }
 interface ForecastHourly {
   time?: string[];
@@ -325,6 +327,8 @@ export function mapRawForecast(d: RawForecast): Forecast {
     daily,
     nowcast: Array.isArray(d.nowcast) && d.nowcast.length ? d.nowcast : undefined,
     tempSpread: num(d.current.temperature_2m_spread),
+    windSpread: num(d.current.wind_speed_10m_spread),
+    precipSpread: num(d.current.precipitation_spread),
   };
 }
 

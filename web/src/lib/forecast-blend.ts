@@ -91,14 +91,14 @@ function groupByBase(block: Record<string, unknown>): Map<string, string[]> {
   return groups;
 }
 
-function collapseBlock(block: Record<string, unknown>, spreadFor?: string): void {
+function collapseBlock(block: Record<string, unknown>, spreadFor?: string[]): void {
   for (const [base, keys] of groupByBase(block)) {
     const series = keys.map((k) => block[k]);
     const arrays = series.filter(Array.isArray) as unknown[][];
 
-    // Expose the model spread for a designated scalar (e.g. current temperature) as
-    // a confidence signal, BEFORE the per-model keys are deleted below.
-    if (spreadFor && base === spreadFor && arrays.length === 0) {
+    // Expose the model spread for designated scalars (e.g. current temperature, wind,
+    // precipitation) as confidence signals, BEFORE the per-model keys are deleted below.
+    if (spreadFor && spreadFor.includes(base) && arrays.length === 0) {
       block[`${base}_spread`] = spread(series);
     }
 
@@ -137,8 +137,12 @@ export function blendForecastBody(body: unknown): unknown {
   for (const blk of ["current", "hourly", "daily", "minutely_15"]) {
     const block = b[blk];
     if (block && typeof block === "object" && !Array.isArray(block)) {
-      // Surface the current-temperature model spread → forecast confidence.
-      collapseBlock(block as Record<string, unknown>, blk === "current" ? "temperature_2m" : undefined);
+      // Surface the current temperature/wind/precipitation model spreads → forecast
+      // confidence. Additive: consumers that don't read the *_spread keys are unaffected.
+      collapseBlock(
+        block as Record<string, unknown>,
+        blk === "current" ? ["temperature_2m", "wind_speed_10m", "precipitation"] : undefined,
+      );
     }
   }
   return body;

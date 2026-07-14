@@ -107,6 +107,10 @@ export interface Forecast {
   /** Spread (°C) of the blended models' current temperature — a confidence signal
    *  (small = models agree). Absent/0 when unknown (single-model / MET Norway fallback). */
   tempSpread?: number;
+  /** Spread (km/h) of the blended models' current wind speed — confidence signal. */
+  windSpread?: number;
+  /** Spread (mm) of the blended models' current precipitation — confidence signal. */
+  precipSpread?: number;
 }
 
 export interface AirQuality {
