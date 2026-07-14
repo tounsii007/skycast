@@ -10,13 +10,7 @@
 // All pure + defensive: any missing/misaligned data makes the integration a no-op, so it
 // can never corrupt the forecast.
 
-/// A single minutely-nowcast bucket surfaced to the UI.
-class NowcastPoint {
-  final DateTime time;
-  final double precipitation; // mm in the 15-min bucket
-  final int precipitationProbability; // %
-  const NowcastPoint(this.time, this.precipitation, this.precipitationProbability);
-}
+import '../../domain/entities/weather_entities.dart';
 
 double _num(dynamic v) =>
     v == null ? double.nan : (v is num ? v.toDouble() : double.tryParse('$v') ?? double.nan);

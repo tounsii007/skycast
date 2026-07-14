@@ -3,6 +3,7 @@ import '../../../../core/network/dio_client.dart';
 import '../../../../core/network/upstream.dart';
 import '../../domain/entities/weather_entities.dart';
 import 'forecast_blend.dart';
+import 'nowcast_blend.dart';
 
 /// Weather client — keyless geocoding, forecast, air quality, ALL via the WEATHERVIO
 /// backend passthrough (Upstream.*), never a provider directly.
@@ -55,7 +56,8 @@ class OpenMeteoApi {
       'current':
           'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m',
       'hourly':
-          'temperature_2m,weather_code,precipitation_probability,is_day,wind_speed_10m,uv_index,visibility',
+          'temperature_2m,weather_code,precipitation,precipitation_probability,is_day,wind_speed_10m,uv_index,visibility',
+      'minutely_15': 'precipitation,precipitation_probability', // radar nowcast (supported regions)
       'daily':
           'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,precipitation_sum,wind_speed_10m_max',
       'models': _modelsParam, // multi-model blend (see _models) — gracefully single when absent
@@ -80,6 +82,7 @@ class OpenMeteoApi {
     final hTemp = blendSeries(h, 'temperature_2m', _models);
     final hCode = blendCodeSeries(h, 'weather_code', _models);
     final hPop = blendSeries(h, 'precipitation_probability', _models);
+    var hPrecip = blendSeries(h, 'precipitation', _models);
     final hIsDay = firstListOf(h, 'is_day', _models);
     final hWind = blendSeries(h, 'wind_speed_10m', _models);
     final hUv = blendSeries(h, 'uv_index', _models);
@@ -88,6 +91,19 @@ class OpenMeteoApi {
     bool dayAt(int i) => i >= 0 && i < hIsDay.length ? _i(hIsDay[i]) == 1 : true;
 
     final nowIdx = _nearestHour(hTimes, c['time'] as String);
+
+    // Radar-nowcast: blend minutely_15 precip into the near-term hourly precip (no-op
+    // where no minutely coverage exists) + surface the compact minutely series.
+    final nowcastPts = extractNowcast(data);
+    final m15 = data['minutely_15'];
+    if (m15 is Map && hPrecip.isNotEmpty) {
+      final m15t = (m15['time'] as List?)?.map((e) => '$e').toList() ?? const <String>[];
+      final m15p = (m15['precipitation'] as List?) ?? const [];
+      if (m15t.isNotEmpty) {
+        final aligned = alignMinutely15(hTimes, m15t, m15p);
+        hPrecip = blendNowcastPrecip(hPrecip, aligned, nowIdx);
+      }
+    }
 
     final current = CurrentWeather(
       time: DateTime.parse(c['time']),
@@ -115,6 +131,7 @@ class OpenMeteoApi {
         at(hPop, i).round(),
         dayAt(i),
         at(hWind, i),
+        at(hPrecip, i),
       ));
     }
 
@@ -154,6 +171,7 @@ class OpenMeteoApi {
       daily: daily,
       // Model disagreement on the current temperature → a confidence signal.
       tempSpread: modelSpread(c, 'temperature_2m', _models),
+      nowcast: nowcastPts,
     );
   }
 

@@ -125,6 +125,27 @@ class CurrentWeather {
       );
 }
 
+/// A single minutely radar-nowcast bucket (next ~2h, 15-min steps) surfaced by the
+/// dedicated nowcast card. See data/datasources/nowcast_blend.dart.
+class NowcastPoint {
+  final DateTime time;
+  final double precipitation; // mm in the 15-min bucket
+  final int precipitationProbability; // %
+  const NowcastPoint(this.time, this.precipitation, this.precipitationProbability);
+
+  Map<String, dynamic> toJson() => {
+        'time': time.toIso8601String(),
+        'precipitation': precipitation,
+        'precipitationProbability': precipitationProbability,
+      };
+
+  factory NowcastPoint.fromJson(Map<String, dynamic> j) => NowcastPoint(
+        DateTime.parse(j['time'] as String),
+        (j['precipitation'] as num).toDouble(),
+        j['precipitationProbability'] as int,
+      );
+}
+
 class HourPoint {
   final DateTime time;
   final double temperature;
@@ -132,8 +153,10 @@ class HourPoint {
   final int precipitationProbability;
   final bool isDay;
   final double windSpeed;
+  final double precipitation; // mm — near-term hours carry the radar-nowcast blend
   const HourPoint(this.time, this.temperature, this.weatherCode,
-      this.precipitationProbability, this.isDay, this.windSpeed);
+      this.precipitationProbability, this.isDay, this.windSpeed,
+      [this.precipitation = 0]);
 
   Map<String, dynamic> toJson() => {
         'time': time.toIso8601String(),
@@ -142,6 +165,7 @@ class HourPoint {
         'precipitationProbability': precipitationProbability,
         'isDay': isDay,
         'windSpeed': windSpeed,
+        'precipitation': precipitation,
       };
 
   factory HourPoint.fromJson(Map<String, dynamic> j) => HourPoint(
@@ -151,6 +175,7 @@ class HourPoint {
         j['precipitationProbability'] as int,
         j['isDay'] as bool,
         (j['windSpeed'] as num).toDouble(),
+        (j['precipitation'] as num?)?.toDouble() ?? 0,
       );
 }
 
@@ -218,6 +243,10 @@ class Forecast {
   /// response or the backend consensus path). See forecast_confidence.dart.
   final double tempSpread;
 
+  /// Minutely radar-nowcast (next ~2h, 15-min steps). Empty where no minutely
+  /// coverage exists (most regions / MET Norway fallback) — the UI hides the card.
+  final List<NowcastPoint> nowcast;
+
   const Forecast({
     required this.latitude,
     required this.longitude,
@@ -226,6 +255,7 @@ class Forecast {
     required this.hourly,
     required this.daily,
     this.tempSpread = 0,
+    this.nowcast = const [],
   });
 
   Map<String, dynamic> toJson() => {
@@ -236,6 +266,7 @@ class Forecast {
         'current': current.toJson(),
         'hourly': [for (final h in hourly) h.toJson()],
         'daily': [for (final d in daily) d.toJson()],
+        'nowcast': [for (final n in nowcast) n.toJson()],
       };
 
   factory Forecast.fromJson(Map<String, dynamic> j) => Forecast(
@@ -246,6 +277,7 @@ class Forecast {
         current: CurrentWeather.fromJson(j['current'] as Map<String, dynamic>),
         hourly: [for (final h in (j['hourly'] as List)) HourPoint.fromJson(h as Map<String, dynamic>)],
         daily: [for (final d in (j['daily'] as List)) DayPoint.fromJson(d as Map<String, dynamic>)],
+        nowcast: [for (final n in (j['nowcast'] as List? ?? const [])) NowcastPoint.fromJson(n as Map<String, dynamic>)],
       );
 }
 
