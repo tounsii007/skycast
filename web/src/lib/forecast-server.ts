@@ -4,6 +4,7 @@
 // and lets Next cache the result via `next.revalidate` (ISR). Reuses the shared
 // field lists + mapRawForecast so it can't drift from the rest of the app.
 import { OM, REVGEO, applyOpenMeteoKey } from "@/app/api/_upstream";
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { fetchMetNoForecast, fetchMetNoBriefs, fetchMetNoBriefsSparse } from "@/app/api/_metno";
 import {
   FORECAST_CURRENT_VARS,
@@ -279,6 +280,7 @@ export async function getBriefsDirect(
   points: Array<{ lat: number; lon: number }>,
   revalidate = 1800,
 ): Promise<CurrentBrief[]> {
+  if (SKIP_DETAIL_PRERENDER) return []; // Constrained-Build: keine Multi-Location-Fetches beim Prerender
   if (!points.length) return [];
   const CHUNK = 200;
   const out: CurrentBrief[] = [];
@@ -324,6 +326,7 @@ export async function getBriefsSparse(
   opts: { revalidate?: number; metnoCap?: number; metnoConcurrency?: number } = {},
 ): Promise<(CurrentBrief | null)[]> {
   const { revalidate = 1800, metnoCap = 400, metnoConcurrency = 12 } = opts;
+  if (SKIP_DETAIL_PRERENDER) return points.map(() => null); // Constrained-Build: keine Multi-Location-Fetches beim Prerender
   if (!points.length) return [];
   const CHUNK = 200;
   const out: (CurrentBrief | null)[] = [];
