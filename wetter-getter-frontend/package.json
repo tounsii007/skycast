@@ -57,5 +57,8 @@
     "Edge >= 111",
     "Firefox >= 111",
     "Safari >= 16.4"
-  ]
+  ],
+  "overrides": {
+    "postcss": "$postcss"
+  }
 }
