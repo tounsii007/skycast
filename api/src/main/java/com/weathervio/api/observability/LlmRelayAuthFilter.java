@@ -17,6 +17,9 @@ import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import jakarta.servlet.ServletInputStream;
+
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -70,19 +73,51 @@ public class LlmRelayAuthFilter extends OncePerRequestFilter {
             write(request, response, HttpStatus.SERVICE_UNAVAILABLE, "LLM relay is not configured");
             return;
         }
-        // Reject oversized bodies before we forward anything to a paid provider.
-        long len = request.getContentLengthLong();
-        if (len > maxBodyBytes) {
+        // Cheap up-front reject: a DECLARED Content-Length over the cap is refused before we
+        // even read (saves buffering an obviously-oversized body). This is only a fast path —
+        // the authoritative cap is the capped read below, which also covers chunked requests
+        // that omit Content-Length (the header-only bypass this replaces).
+        if (request.getContentLengthLong() > maxBodyBytes) {
             write(request, response, HttpStatus.PAYLOAD_TOO_LARGE, "Request body exceeds the relay limit");
             return;
         }
+        // Authenticate BEFORE reading the body, so an unauthenticated caller can never make us
+        // consume (and buffer) their payload.
         String presented = header(request, "X-Copilot-Token");
         if (presented.isBlank()) presented = header(request, "x-api-key");
         if (!constantTimeEquals(presented, relayToken)) {
             write(request, response, HttpStatus.UNAUTHORIZED, "Missing or invalid relay token");
             return;
         }
-        chain.doFilter(request, response);
+        // Authoritative size cap: read the body ONCE, bounded. A chunked request with no
+        // Content-Length can't slip an unbounded prompt through to a paid provider — the read
+        // aborts the moment it exceeds the cap. The body is then replayed to the controller
+        // from memory (bounded to <= cap, cheap for these small chat payloads).
+        byte[] body = readCapped(request.getInputStream());
+        if (body == null) {
+            write(request, response, HttpStatus.PAYLOAD_TOO_LARGE, "Request body exceeds the relay limit");
+            return;
+        }
+        chain.doFilter(new CachedBodyHttpServletRequest(request, body), response);
+    }
+
+    /**
+     * Reads the request body, aborting as soon as it exceeds {@link #maxBodyBytes}. Returns the
+     * buffered bytes when within the cap, or {@code null} when the stream carries more (over the
+     * cap) — the caller then answers {@code 413} without forwarding anything upstream. Reads in
+     * fixed 8&nbsp;KB chunks so a huge stream is never materialised beyond the cap.
+     */
+    private byte[] readCapped(ServletInputStream in) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] chunk = new byte[8192];
+        long total = 0;
+        int n;
+        while ((n = in.read(chunk)) != -1) {
+            total += n;
+            if (total > maxBodyBytes) return null;
+            out.write(chunk, 0, n);
+        }
+        return out.toByteArray();
     }
 
     private static String header(HttpServletRequest request, String name) {
