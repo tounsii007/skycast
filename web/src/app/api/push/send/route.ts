@@ -9,6 +9,7 @@
 // Inert until VAPID keys + the token are configured (returns 503), so deploying
 // this code changes nothing until the operator opts in.
 import { withApiCounter } from "@/lib/api-stats";
+import { safeEqual } from "@/lib/safe-equal";
 import webpush, { type PushSubscription as WebPushSubscription } from "web-push";
 import { allPushSubscriptions, deletePushSubscription, markPushSent } from "@/lib/db/push";
 import { getForecastDirect, getAirQualityDirect } from "@/lib/forecast-server";
@@ -47,7 +48,9 @@ async function topAlert(lat: number, lon: number, lang: string, units: UnitSyste
 
 async function handle(req: Request): Promise<Response> {
   if (!SEND_TOKEN) return Response.json({ ok: false, error: "send_disabled" }, { status: 503 });
-  if ((req.headers.get("authorization") ?? "") !== `Bearer ${SEND_TOKEN}`) {
+  // Constant-time compare — a plain `!==` short-circuits at the first differing byte and leaks the
+  // token via response timing. Matches the stats/SEO gates.
+  if (!safeEqual(req.headers.get("authorization") ?? "", `Bearer ${SEND_TOKEN}`)) {
     return Response.json({ ok: false, error: "unauthorized" }, { status: 401 });
   }
   if (!ensureVapid()) return Response.json({ ok: false, error: "vapid_unconfigured" }, { status: 503 });

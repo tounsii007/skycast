@@ -3,16 +3,7 @@
 // pushes, so they must not be world-readable. Fail-closed: without STATS_TOKEN the
 // endpoints are INERT (404 — not even advertised); with it, callers must present
 // `Authorization: Bearer <STATS_TOKEN>`.
-import { timingSafeEqual } from "node:crypto";
-
-/** Length-safe constant-time string compare (timingSafeEqual throws on unequal length,
- *  so guard first — the length itself is not the secret). Removes the token-comparison
- *  timing side-channel that a plain `!==` short-circuit would leak. */
-function safeEqual(a: string, b: string): boolean {
-  const ab = Buffer.from(a);
-  const bb = Buffer.from(b);
-  return ab.length === bb.length && timingSafeEqual(ab, bb);
-}
+import { safeEqual } from "./safe-equal";
 
 export function requireStatsToken(req: Request): Response | null {
   // Trimmed: a token pasted into .env often carries a trailing newline / spaces; without
