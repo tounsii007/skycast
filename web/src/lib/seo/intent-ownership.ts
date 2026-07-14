@@ -143,7 +143,7 @@ export const INTENT_OWNERSHIP: Record<SeoPageType, IntentDefinition> = {
     forbiddenAnchorTerms: ["{city} weather today", "hourly forecast for {city}", "{city} climate averages", "historical weather {city}"],
     requiredModules: ["ensembleTrend", "forecastConfidence"],
     canonicalPolicy: "self",
-    titleExampleEn: "{city} Long-Range Forecast — Weather Trend for the Weeks Ahead",
+    titleExampleEn: "{city} Long-Range Forecast — Weekly Weather Trend",
     h1ExampleEn: "Long-range weather trend for {city}",
   },
   "air-quality": {
@@ -154,7 +154,7 @@ export const INTENT_OWNERSHIP: Record<SeoPageType, IntentDefinition> = {
     forbiddenAnchorTerms: ["{city} weather today", "{city} climate averages", "best time to visit {city}", "{city} pollen forecast"],
     requiredModules: ["airQualityIndex", "pollutantBreakdown", "aqiTrend"],
     canonicalPolicy: "self",
-    titleExampleEn: "{city} Air Quality — Live AQI, PM2.5 & Pollution Forecast",
+    titleExampleEn: "{city} Air Quality — Live AQI & Pollution",
     h1ExampleEn: "Air quality in {city}",
   },
   pollen: {
@@ -176,7 +176,7 @@ export const INTENT_OWNERSHIP: Record<SeoPageType, IntentDefinition> = {
     forbiddenAnchorTerms: ["{city} weather today", "best time to visit {city}", "{city} climate averages", "{city} pollen forecast"],
     requiredModules: ["aviationConditions", "dataProvenance"],
     canonicalPolicy: "noindex",
-    titleExampleEn: "{city} Airport Weather — Visibility, Wind & Aviation Conditions",
+    titleExampleEn: "{city} Airport Weather — Visibility & Wind for Pilots",
     h1ExampleEn: "Aviation weather for {city}",
   },
   compare: {
