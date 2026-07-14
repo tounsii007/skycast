@@ -8,8 +8,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 /**
- * Pure-unit coverage of client-IP derivation: X-Forwarded-For first public hop, reserved-range
- * skipping, X-Real-IP and socket-peer fallbacks, and IPv4 port stripping. No servlet container.
+ * Pure-unit coverage of client-IP derivation under the rightmost-trusted-hop anti-spoofing model:
+ * the client is the entry our own proxy appended (right-most for a single hop), spoofed left-most
+ * entries are ignored, headers are only trusted from an internal/allow-listed peer, and X-Real-IP /
+ * socket-peer fallbacks. No servlet container.
  */
 class ClientIpResolverTest {
 
@@ -22,23 +24,26 @@ class ClientIpResolverTest {
     }
 
     @Test
-    void firstPublicForwardedHopWins() {
-        // client, proxy1, proxy2 — the left-most public address is the real client.
-        var req = request("203.0.113.7, 10.0.0.1, 172.16.0.5", null, "10.0.0.1");
+    void proxyAppendedHopWinsOverSpoofedLeftmost() {
+        // Attacker pre-seeds XFF with a fake public IP; our single nginx edge (internal peer)
+        // appends the real client on the RIGHT. The right-most hop must win — the spoof is ignored.
+        var req = request("203.0.113.99, 203.0.113.7", null, "10.0.0.1");
         assertThat(ClientIpResolver.resolve(req)).isEqualTo("203.0.113.7");
     }
 
     @Test
-    void reservedHopsAreSkippedToReachThePublicClient() {
-        // A leading private hop (e.g. an internal LB) must not become the bucket key.
-        var req = request("10.1.2.3, 198.51.100.42", null, "10.1.2.3");
-        assertThat(ClientIpResolver.resolve(req)).isEqualTo("198.51.100.42");
+    void singleForwardedHopIsTheClient() {
+        // Well-behaved client, no pre-seeded XFF: nginx appends just the real client.
+        var req = request("203.0.113.7", null, "10.0.0.1");
+        assertThat(ClientIpResolver.resolve(req)).isEqualTo("203.0.113.7");
     }
 
     @Test
-    void allPrivateForwardedFallsBackToFirstToken() {
-        var req = request("10.0.0.1, 192.168.1.5", null, "10.0.0.1");
-        assertThat(ClientIpResolver.resolve(req)).isEqualTo("10.0.0.1");
+    void multipleProxyHopsCountFromTheRight() {
+        // Two trusted proxies (e.g. CDN + nginx): XFF = client, cdn, ngin33. forwardedHops=2 -> the
+        // client is 2 from the right; spoofed entries further left are never read.
+        var req = request("1.2.3.4, 203.0.113.7, 10.0.0.2", null, "10.0.0.1");
+        assertThat(ClientIpResolver.resolve(req, true, java.util.Set.of(), 2)).isEqualTo("203.0.113.7");
     }
 
     @Test
@@ -77,6 +82,16 @@ class ClientIpResolverTest {
     }
 
     @Test
+    void ignoresForwardedHeadersFromPublicPeerWithNoAllowList() {
+        // No allow-list AND the socket peer is public-routable (a direct internet hit that bypassed
+        // our proxy) → headers untrusted, the unspoofable socket peer wins. This is the zero-config
+        // protection against off-proxy exposure.
+        var req = request("203.0.113.7", "203.0.113.8", "198.51.100.1");
+        assertThat(ClientIpResolver.resolve(req, true, java.util.Set.of()))
+                .isEqualTo("198.51.100.1");
+    }
+
+    @Test
     void ignoresForwardedHeadersWhenPeerNotInTrustedProxyAllowList() {
         // Allow-list set but the socket peer isn't in it → headers untrusted,
         // socket peer wins (a spoofer behind an untrusted hop can't mint buckets).
@@ -87,7 +102,7 @@ class ClientIpResolverTest {
 
     @Test
     void honoursForwardedClientWhenPeerIsAnAllowedProxy() {
-        // The socket peer IS the configured sanitizing proxy → trust its XFF.
+        // The socket peer IS the configured sanitizing proxy → trust its appended (right-most) hop.
         var req = request("203.0.113.7", null, "198.51.100.1");
         assertThat(ClientIpResolver.resolve(req, true, java.util.Set.of("198.51.100.1")))
                 .isEqualTo("203.0.113.7");

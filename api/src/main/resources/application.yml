@@ -85,9 +85,16 @@ skycast:
     # a client can't spoof a fresh fake IP per request and slip past the limit. Read by RateLimitFilter.
     trust-forwarded-headers: ${SKYCAST_RATE_LIMIT_TRUST_FORWARDED_HEADERS:true}
     # Optional comma-separated allow-list of socket-peer IPs permitted to set the forwarded headers.
-    # Empty (default) trusts any peer — fine when there is exactly one proxy in front. Pin it to the
-    # known LB addresses when the app is reachable by more than one path.
+    # Empty (default) trusts any INTERNAL (private/loopback) peer, i.e. our own reverse proxy on the
+    # private network, and ignores forwarded headers from public peers — so a direct hit that bypasses
+    # the proxy can't spoof the client IP. Pin it to the known LB addresses when the app is reachable
+    # by more than one path.
     trusted-proxies: ${SKYCAST_RATE_LIMIT_TRUSTED_PROXIES:}
+    # Number of trusted proxies in front of the app. The client IP is taken from X-Forwarded-For
+    # counting this many entries FROM THE RIGHT (the hops our own proxy tier appended) — the left-most
+    # entries are caller-supplied and spoofable, so they are never read. Keep at 1 for a single nginx
+    # edge; set to 2 if an extra CDN/LB (e.g. Cloudflare) also appends a hop.
+    forwarded-hops: ${SKYCAST_RATE_LIMIT_FORWARDED_HOPS:1}
 
 # Retry + circuit breaker on the upstream weather providers.
 resilience4j:

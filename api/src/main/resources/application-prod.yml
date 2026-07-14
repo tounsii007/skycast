@@ -23,3 +23,6 @@ skycast:
     # SKYCAST_RATE_LIMIT_TRUST_FORWARDED_HEADERS=false instead.
     trust-forwarded-headers: ${SKYCAST_RATE_LIMIT_TRUST_FORWARDED_HEADERS:true}
     trusted-proxies: ${SKYCAST_RATE_LIMIT_TRUSTED_PROXIES:}
+    # Trusted-proxy count for the rightmost-hop client-IP read (see application.yml). The nginx edge
+    # is a single hop, so 1 is correct; raise it only if you add a CDN/LB that also appends to XFF.
+    forwarded-hops: ${SKYCAST_RATE_LIMIT_FORWARDED_HOPS:1}

@@ -4,25 +4,28 @@ import jakarta.servlet.http.HttpServletRequest;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 /**
  * Derives the real client IP for an inbound request, accounting for a reverse proxy / load balancer
- * in front of the API. Prefers the first <em>public</em> hop in {@code X-Forwarded-For}, then
- * {@code X-Real-IP}, then the socket peer ({@code getRemoteAddr()}).
+ * in front of the API.
  *
- * <p>"Reserved-range awareness": entries that are loopback, link-local, site-local (RFC 1918 private)
- * or otherwise non-routable are skipped when scanning {@code X-Forwarded-For}, because those are
- * proxy/internal hops rather than the originating client. This keeps per-IP rate-limit buckets keyed
- * on the actual caller instead of collapsing every request onto a single internal proxy address.
+ * <p><b>Anti-spoofing model (rightmost trusted hop).</b> {@code X-Forwarded-For} is
+ * <em>append-only</em>: each proxy tacks the socket peer it saw onto the RIGHT. A caller can
+ * pre-seed the header with any left-most values it likes, so the left-most entry is attacker-
+ * controlled — reading it (the old "first public hop" heuristic) is exactly the rate-limit-bypass
+ * hole. The only entries we can believe are the ones <em>our own</em> proxy tier appended, i.e. the
+ * right-most {@code forwardedHops} entries. With one trusted proxy (the nginx edge appends
+ * {@code $remote_addr}, the true client), the client is the right-most entry and cannot be spoofed.
  *
- * <p><b>Forwarded-header trust.</b> {@code X-Forwarded-For}/{@code X-Real-IP} are client-spoofable
- * when the API is exposed directly: a single attacker could mint a fresh fake "client IP" per request
- * and evade the per-IP rate limit, or impersonate another caller's bucket. The forwarded headers are
- * therefore only honoured when {@code trustForwardedHeaders} is on AND the socket peer
- * ({@code getRemoteAddr()}) is in the configured {@code trustedProxies} allow-list (empty allow-list =
- * trust any peer, for the common "always behind one sanitizing proxy" deployment). Otherwise the
- * forwarded headers are ignored and the socket peer is used as the key, which is unspoofable.
+ * <p><b>Peer trust.</b> Forwarded headers are honoured only when {@code trustForwardedHeaders} is on
+ * AND the socket peer is trusted: either it is in the explicit {@code trustedProxies} allow-list, or
+ * — when no allow-list is configured — it is an INTERNAL address (loopback/private/link-local), which
+ * means the request arrived through our reverse proxy on the private network. A direct hit from the
+ * public internet has a routable socket peer, so its spoofable headers are ignored and the
+ * unspoofable socket peer becomes the key. Never returns {@code null} (falls back to "unknown").
  */
 public final class ClientIpResolver {
 
@@ -32,27 +35,35 @@ public final class ClientIpResolver {
     private ClientIpResolver() {}
 
     /**
-     * Back-compat overload: trusts forwarded headers unconditionally (legacy behaviour, used where the
-     * API is known to sit behind a sanitizing proxy). Prefer {@link #resolve(HttpServletRequest,
-     * boolean, Set)} so the trust decision is config-driven.
+     * Back-compat overload: trust forwarded headers from any internal peer, assuming a single trusted
+     * proxy hop (the common "behind exactly one sanitizing proxy" deployment).
      */
     public static String resolve(HttpServletRequest request) {
-        return resolve(request, true, Set.of());
+        return resolve(request, true, Set.of(), 1);
+    }
+
+    /** Overload preserving the prior 3-arg signature; assumes a single trusted proxy hop. */
+    public static String resolve(HttpServletRequest request, boolean trustForwardedHeaders,
+                                 Set<String> trustedProxies) {
+        return resolve(request, trustForwardedHeaders, trustedProxies, 1);
     }
 
     /**
-     * Resolves the best client IP, never returning null (falls back to "unknown").
+     * Resolves the best client IP.
      *
      * @param trustForwardedHeaders when {@code false}, {@code X-Forwarded-For}/{@code X-Real-IP} are
      *                              ignored entirely and the socket peer is used (correct for a directly
      *                              exposed API where the headers are attacker-controlled).
-     * @param trustedProxies        socket-peer IPs that are allowed to set forwarded headers; an empty
-     *                              set means "trust any peer" (single-proxy deployments).
+     * @param trustedProxies        socket-peer IPs allowed to set forwarded headers; empty = trust any
+     *                              INTERNAL (private/loopback) peer, ignore headers from public peers.
+     * @param forwardedHops         number of trusted proxies in front of the app. The client is taken
+     *                              from {@code X-Forwarded-For} counting this many entries from the
+     *                              right; must match the real proxy count (1 for a single nginx edge).
      */
     public static String resolve(HttpServletRequest request, boolean trustForwardedHeaders,
-                                 Set<String> trustedProxies) {
+                                 Set<String> trustedProxies, int forwardedHops) {
         if (trustForwardedHeaders && peerIsTrusted(request, trustedProxies)) {
-            String fromHeaders = fromForwardedHeaders(request);
+            String fromHeaders = fromForwardedHeaders(request, Math.max(1, forwardedHops));
             if (fromHeaders != null) {
                 return fromHeaders;
             }
@@ -61,42 +72,47 @@ public final class ClientIpResolver {
         return remote == null || remote.isBlank() ? "unknown" : remote;
     }
 
-    /** True when the socket peer may set forwarded headers: allow-list empty (trust any) or it contains the peer. */
+    /**
+     * True when the socket peer may set forwarded headers: it is in the explicit allow-list, or — with
+     * no allow-list — it is an internal (non-public-routable) address, i.e. our own reverse proxy.
+     */
     private static boolean peerIsTrusted(HttpServletRequest request, Set<String> trustedProxies) {
-        if (trustedProxies == null || trustedProxies.isEmpty()) {
-            return true;
-        }
         String peer = clean(request.getRemoteAddr() == null ? "" : request.getRemoteAddr());
-        return trustedProxies.contains(peer);
+        if (peer.isEmpty()) {
+            return false;
+        }
+        if (trustedProxies != null && !trustedProxies.isEmpty()) {
+            return trustedProxies.contains(peer);
+        }
+        // No allow-list: only trust headers relayed by an internal peer (our proxy on the private net).
+        return !isPublicRoutable(peer);
     }
 
-    /** Extracts the client IP from {@code X-Forwarded-For}/{@code X-Real-IP}, or null if neither is present. */
-    private static String fromForwardedHeaders(HttpServletRequest request) {
+    /**
+     * Returns the client IP from {@code X-Forwarded-For} — the entry our proxy tier appended, i.e.
+     * {@code hops} places from the right — or {@code X-Real-IP}, or {@code null} if neither is present.
+     * The index is clamped so a shorter-than-expected chain yields the left-most real token instead of
+     * underflowing; left-of-that (caller-supplied, spoofable) entries are never read.
+     */
+    private static String fromForwardedHeaders(HttpServletRequest request, int hops) {
         String forwarded = request.getHeader(X_FORWARDED_FOR);
         if (forwarded != null && !forwarded.isBlank()) {
-            // X-Forwarded-For: client, proxy1, proxy2 — the left-most non-reserved hop is the client.
-            for (String hop : forwarded.split(",")) {
-                String candidate = clean(hop);
-                if (!candidate.isEmpty() && isPublicRoutable(candidate)) {
-                    return candidate;
-                }
-            }
-            // All hops were reserved/internal — fall back to the first non-empty token so we still
-            // bucket distinctly rather than dropping the header entirely.
+            List<String> tokens = new ArrayList<>();
             for (String hop : forwarded.split(",")) {
                 String candidate = clean(hop);
                 if (!candidate.isEmpty()) {
-                    return candidate;
+                    tokens.add(candidate);
                 }
             }
+            if (!tokens.isEmpty()) {
+                int idx = Math.max(0, tokens.size() - hops);
+                return tokens.get(idx);
+            }
         }
-
         String realIp = request.getHeader(X_REAL_IP);
         if (realIp != null && !realIp.isBlank()) {
             return clean(realIp);
         }
-
-        // Neither forwarded header present — let the caller fall back to the socket peer.
         return null;
     }
 

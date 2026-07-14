@@ -79,11 +79,20 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private final boolean trustForwardedHeaders;
 
     /**
-     * Socket-peer IPs allowed to set forwarded headers. Empty (default) = trust any peer — correct for
-     * the common "always behind exactly one proxy" deployment. Populate it to pin trust to known
-     * load-balancer addresses when other paths to the app exist.
+     * Socket-peer IPs allowed to set forwarded headers. Empty (default) = trust any INTERNAL
+     * (private/loopback) peer — correct for the common "always behind our own proxy on the private
+     * network" deployment. Populate it to pin trust to known load-balancer addresses when the app is
+     * reachable by more than one path. See {@link ClientIpResolver#resolve}.
      */
     private final Set<String> trustedProxies;
+
+    /**
+     * Number of trusted proxies in front of the app. The client IP is read from {@code
+     * X-Forwarded-For} counting this many entries from the RIGHT (the entries our own proxy tier
+     * appended), so a caller cannot spoof it by pre-seeding left-most values. Must match the real
+     * chain length: 1 for a single nginx edge, 2 when an extra CDN/LB also appends.
+     */
+    private final int forwardedHops;
 
     /** IP -> bucket. Bounded with LRU eviction; see {@link #MAX_TRACKED_CLIENTS}. */
     private final Cache<String, Bucket> buckets = Caffeine.newBuilder()
@@ -93,10 +102,12 @@ public class RateLimitFilter extends OncePerRequestFilter {
     @Autowired
     public RateLimitFilter(WeathervioProperties props, ObjectMapper objectMapper,
                            @Value("${skycast.rate-limit.trust-forwarded-headers:true}") boolean trustForwardedHeaders,
-                           @Value("${skycast.rate-limit.trusted-proxies:}") String trustedProxiesCsv) {
+                           @Value("${skycast.rate-limit.trusted-proxies:}") String trustedProxiesCsv,
+                           @Value("${skycast.rate-limit.forwarded-hops:1}") int forwardedHops) {
         this.cfg = props.rateLimit();
         this.objectMapper = objectMapper;
         this.trustForwardedHeaders = trustForwardedHeaders;
+        this.forwardedHops = Math.max(1, forwardedHops);
         this.trustedProxies = Arrays.stream(trustedProxiesCsv == null ? new String[0] : trustedProxiesCsv.split(","))
                 .map(String::trim)
                 .filter(s -> !s.isBlank())
@@ -105,11 +116,11 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
     /**
      * Convenience constructor preserving the prior 2-arg signature (trust forwarded headers from any
-     * peer — the documented "behind a sanitizing proxy" default). Spring uses the {@code @Value}
-     * constructor above; this keeps direct/unit construction terse.
+     * internal peer, single proxy hop — the documented "behind a sanitizing proxy" default). Spring
+     * uses the {@code @Value} constructor above; this keeps direct/unit construction terse.
      */
     public RateLimitFilter(WeathervioProperties props, ObjectMapper objectMapper) {
-        this(props, objectMapper, true, "");
+        this(props, objectMapper, true, "", 1);
     }
 
     /** Only the public read API is rate-limited; actuator/health, swagger and docs are exempt. */
@@ -125,7 +136,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     protected void doFilterInternal(@NonNull HttpServletRequest request,
                                     @NonNull HttpServletResponse response,
                                     @NonNull FilterChain chain) throws ServletException, IOException {
-        String clientIp = ClientIpResolver.resolve(request, trustForwardedHeaders, trustedProxies);
+        String clientIp = ClientIpResolver.resolve(request, trustForwardedHeaders, trustedProxies, forwardedHops);
         Bucket bucket = bucketFor(clientIp);
 
         ConsumptionProbe probe = bucket.tryConsumeAndReturnRemaining(1);
