@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+export const dynamic = "force-dynamic"; // on-demand: satori-Bildgenerierung nicht beim Build prerendern
 import { brandIconElement } from "@/lib/seo/brand-icon";
 
 // Raster 512×512 PWA icon (manifest `icons`) — install splash / high-DPI launchers.

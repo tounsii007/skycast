@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+export const dynamic = "force-dynamic"; // on-demand: satori-Bildgenerierung nicht beim Build prerendern
 
 // Branded 1200×630 social card used for Open Graph + Twitter link previews.
 // Generated at build time (static) and auto-wired into <head> by Next's
