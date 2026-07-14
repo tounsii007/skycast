@@ -22,6 +22,7 @@ import 'widgets/current_hero.dart';
 import 'widgets/forecast_sections.dart';
 import 'widgets/insight_cards.dart';
 import 'widgets/metric_tiles.dart';
+import 'widgets/nowcast_card.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -80,6 +81,10 @@ class HomeScreen extends ConsumerWidget {
                           const SizedBox(height: 14),
                           HourlyStrip(forecast: f, units: units),
                           const SizedBox(height: 14),
+                          if (f.nowcast.isNotEmpty) ...[
+                            NowcastCard(forecast: f),
+                            const SizedBox(height: 14),
+                          ],
                           AiSummaryCard(ctx: ctx),
                           const SizedBox(height: 14),
                           AlertsPreview(alerts: alerts),
