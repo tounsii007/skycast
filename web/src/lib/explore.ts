@@ -1,4 +1,5 @@
 // Travel-destination ranking by today's live weather — the frontend twin of the
+import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 // backend `/explore` endpoint (ExploreService). Same curated lists + same scoring
 // formulas, so the local Open-Meteo fallback matches the Spring backend. The pure
 // scorers are unit-tested in explore.test.ts.
@@ -200,6 +201,11 @@ function mockRank(category: ExploreCategory): RankedDestination[] {
 
 /** Rank a category via Open-Meteo, falling back to a deterministic mock offline. */
 export async function rankDestinations(category: ExploreCategory): Promise<RankedDestination[]> {
+  // Constrained builder: the /api/explore route handler is prerendered at build, and this
+  // multi-coordinate Open-Meteo call stalls the SSG step on a rate-limited/offline builder
+  // (Next's Data-Cache wrapper swallows the abort signal). Serve the deterministic mock at
+  // build time; the runtime image (flag unset in the runner stage) still fetches live data.
+  if (SKIP_DETAIL_PRERENDER) return mockRank(category);
   try {
     return await rankLocal(category);
   } catch {
