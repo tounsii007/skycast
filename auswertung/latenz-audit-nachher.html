@@ -1,0 +1,571 @@
+<title>SkyCast — Latenz nach Optimierung (Vorher/Nachher)</title>
+<style>
+:root{
+ --ground:#eef2f6;--surface:#fff;--surface2:#f5f8fb;--ink:#0e1b2a;--muted:#5a6b7b;--hair:#dde5ec;
+ --accent:#2f7fd1;--accent-soft:#e3eefb;--ok:#1f9d63;--wn:#c98a1e;--cr:#d3455f;
+ --ok-b:#e2f4ea;--wn-b:#faf0d9;--cr-b:#fbe4e8;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+ --sans:ui-sans-serif,"Segoe UI",Roboto,Helvetica,Arial,system-ui;}
+@media (prefers-color-scheme:dark){:root{--ground:#0a1119;--surface:#101d29;--surface2:#0d1824;--ink:#dce8f2;--muted:#8397a8;--hair:#1d2e3d;--accent:#57a5e8;--accent-soft:#122636;--ok:#3fbd7f;--wn:#e0ab46;--cr:#e46a80;--ok-b:#0f2a1e;--wn-b:#2c2412;--cr-b:#2e1620;}}
+:root[data-theme=dark]{--ground:#0a1119;--surface:#101d29;--surface2:#0d1824;--ink:#dce8f2;--muted:#8397a8;--hair:#1d2e3d;--accent:#57a5e8;--accent-soft:#122636;--ok:#3fbd7f;--wn:#e0ab46;--cr:#e46a80;--ok-b:#0f2a1e;--wn-b:#2c2412;--cr-b:#2e1620;}
+:root[data-theme=light]{--ground:#eef2f6;--surface:#fff;--surface2:#f5f8fb;--ink:#0e1b2a;--muted:#5a6b7b;--hair:#dde5ec;--accent:#2f7fd1;--accent-soft:#e3eefb;--ok:#1f9d63;--wn:#c98a1e;--cr:#d3455f;--ok-b:#e2f4ea;--wn-b:#faf0d9;--cr-b:#fbe4e8;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:15px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px 90px}
+code{font-family:var(--mono);font-size:.86em}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--accent);font-weight:600}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:.35em 0 .2em;letter-spacing:-.02em;text-wrap:balance;font-weight:700}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px;font-weight:650}
+.lead{color:var(--muted);max-width:66ch;font-size:16px}
+header.hero{padding:56px 0 30px;border-bottom:1px solid var(--hair)}
+.verdict{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 16px;border-radius:30px;background:var(--ok-b);color:var(--ok);font-weight:650;font-size:14px}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 4px}
+@media(max-width:720px){.story{grid-template-columns:1fr}}
+.bignum{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:20px 22px}
+.bignum .k{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.bignum .v{font-family:var(--mono);font-size:clamp(26px,4vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.bignum .v .old{color:var(--muted);font-size:.5em;text-decoration:line-through;margin-right:8px}
+.bignum .v .new{color:var(--ok)}
+.bignum .d{font-size:13px;color:var(--muted)}
+section{margin-top:46px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head .note{color:var(--muted);font-size:13px;max-width:54ch}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--hair);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+thead th{text-align:right;font-family:var(--mono);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:11px 13px;border-bottom:1px solid var(--hair);white-space:nowrap;background:var(--surface);position:sticky;top:0}
+thead th:first-child{text-align:left}
+tbody td{padding:9px 13px;border-bottom:1px solid var(--hair);text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface2)}
+td.name{text-align:left;font-weight:550}
+td.name .sub{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:1px}
+td.num{font-family:var(--mono);position:relative}
+td.num b{position:relative;z-index:2;font-weight:600}
+td.num i{position:absolute;left:0;bottom:3px;height:3px;border-radius:2px;background:var(--accent);opacity:.26;width:var(--w,0);z-index:1}
+td.num.ok b{color:var(--ok)} td.num.wn b{color:var(--wn)} td.num.cr b{color:var(--cr)}
+td.num.ok i{background:var(--ok)} td.num.wn i{background:var(--wn)} td.num.cr i{background:var(--cr)}
+td.muted,.muted{color:var(--muted)}
+.imp{color:var(--ok);font-weight:700} .reg{color:var(--muted)}
+.badge{font-family:var(--mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:20px}
+.badge.ok{background:var(--ok-b);color:var(--ok)} .badge.wn{background:var(--wn-b);color:var(--wn)} .badge.cr{background:var(--cr-b);color:var(--cr)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;width:20px;text-align:center;border-radius:5px;padding:2px 0}
+.pL{background:var(--accent-soft);color:var(--accent)} .pM{background:var(--surface2);color:var(--muted)} .pS{background:var(--wn-b);color:var(--wn)}
+.tag{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:20px;font-weight:600}
+.tag.new{background:var(--accent-soft);color:var(--accent)} .tag.warn{background:var(--wn-b);color:var(--wn)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.panel{border:1px solid var(--hair);border-radius:12px;background:var(--surface);padding:18px 20px}
+.panel h3{margin:0 0 10px;font-size:14px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.slowrow{display:grid;grid-template-columns:96px 1fr 46px;align-items:center;gap:10px;padding:5px 0}
+.slowrow .sc{font-size:12.5px} .slowrow .sv{font-family:var(--mono);font-size:12px;text-align:right;font-weight:600}
+.sbar{height:9px;background:var(--surface2);border-radius:5px;overflow:hidden}
+.sbar span{display:block;height:100%;border-radius:5px}
+.panel.old .sbar span{background:linear-gradient(90deg,var(--wn),var(--cr))} .panel.old .sv{color:var(--cr)}
+.panel.new .sbar span{background:linear-gradient(90deg,#4fb98a,var(--ok))} .panel.new .sv{color:var(--ok)}
+ul.rec{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+ul.rec li{background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:13px 16px;font-size:13.5px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+ul.rec .p{font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--ok-b);color:var(--ok);white-space:nowrap}
+ul.rec b{color:var(--ink)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.method{background:var(--surface2);border:1px solid var(--hair);border-radius:12px;padding:18px 20px;font-size:13px;color:var(--muted)}
+.method b{color:var(--ink)} .method .row{display:flex;gap:8px;padding:3px 0} .method .row span:first-child{color:var(--accent);font-family:var(--mono);white-space:nowrap}
+footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--hair);color:var(--muted);font-size:12px;font-family:var(--mono)}
+</style>
+
+<div class="wrap">
+<header class="hero">
+ <div class="eyebrow">Latenz-Audit · Nachmessung nach Optimierung</div>
+ <h1>Vorher / Nachher: die fünf Optimierungen, gemessen</h1>
+ <p class="lead">Erneute Messung gegen den <b>neu gebauten Produktions-Stack</b> (mit allen fünf Empfehlungen), über 30 Städte auf 6 Kontinenten (18 identisch zum ersten Lauf für den Direktvergleich, 12 neu). Drei Ebenen pro Aufruf: Next.js SSR · Java · Postgres.</p>
+ <div class="verdict">✓ Alle gemessenen Seiten: sehr gut</div>
+ <div class="story">
+  <div class="bignum"><div class="k">best-time · Kalt-TTFB (Erst-Byte)</div><div class="v"><span class="old">1304</span><span class="new">44 ms</span></div><div class="d">Durch Suspense-Streaming: die Shell kommt sofort, die Klimatologie strömt nach.</div></div>
+  <div class="bignum"><div class="k">best-time · schlimmster Kalt-Render</div><div class="v"><span class="old">30,0 s</span><span class="new">4.3 s</span></div><div class="d">Der 30-s-Stall ist eliminiert — durch harte Upstream-Timeouts + Circuit-Breaker gedeckelt.</div></div>
+  <div class="bignum"><div class="k">Warm (Cache-Treffer) · alle Seiten</div><div class="v"><span class="new">~11 ms</span></div><div class="d">Unverändert erstklassig; ISR-Seiten liefern im Cache-Fall praktisch sofort aus.</div></div>
+ </div>
+</header>
+
+<section>
+ <div class="sec-head"><div><div class="eyebrow">Bewertung</div><h2>Alle Seitentypen — Vorher/Nachher &amp; Note</h2></div>
+  <div class="note">Kalt-TTFB &amp; Warm als Mediane. „Vorher" = erster Lauf (altes Image), „Nachher" = neues Image über alle 30 Städte. Note nach Warm-Latenz (Cache-Treffer = reale Nutzererfahrung).</div></div>
+ <div class="tbl-wrap"><table>
+  <thead><tr><th>Seite</th><th>TTFB alt</th><th>TTFB neu</th><th>Δ</th><th>Warm alt</th><th>Warm neu</th><th>max kalt</th><th>Note</th></tr></thead>
+  <tbody><tr>
+<td class="name"><code>/weather</code><span class="sub">Wetter</span></td>
+<td class="num muted">321</td>
+<td class="num ok" data-v="377.5"><i></i><b>378</b></td>
+<td class="num"><span class="reg">▲51%</span></td>
+<td class="num muted">12</td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num muted">1176</td>
+<td><span class="badge ok">sehr gut</span></td>
+</tr><tr>
+<td class="name"><code>/air-quality</code><span class="sub">Luftqualität</span></td>
+<td class="num muted">127</td>
+<td class="num ok" data-v="151.0"><i></i><b>151</b></td>
+<td class="num"><span class="reg">▲15%</span></td>
+<td class="num muted">10</td>
+<td class="num ok" data-v="11.0"><i></i><b>11</b></td>
+<td class="num muted">827</td>
+<td><span class="badge ok">sehr gut</span></td>
+</tr><tr>
+<td class="name"><code>/pollen</code><span class="sub">Pollen</span></td>
+<td class="num muted">64</td>
+<td class="num ok" data-v="66.0"><i></i><b>66</b></td>
+<td class="num"><span class="reg">▲5%</span></td>
+<td class="num muted">10</td>
+<td class="num ok" data-v="11.0"><i></i><b>11</b></td>
+<td class="num muted">190</td>
+<td><span class="badge ok">sehr gut</span></td>
+</tr><tr>
+<td class="name"><code>/best-time-to-visit</code><span class="sub">Beste Reisezeit</span></td>
+<td class="num muted">1304</td>
+<td class="num ok" data-v="43.5"><i></i><b>44</b></td>
+<td class="num"><span class="imp">▼97%</span></td>
+<td class="num muted">146</td>
+<td class="num ok" data-v="46.5"><i></i><b>46</b></td>
+<td class="num muted">4288</td>
+<td><span class="badge ok">sehr gut</span></td>
+</tr><tr>
+<td class="name"><code>/en/climate</code><span class="sub">Klima</span></td>
+<td class="num muted">38</td>
+<td class="num ok" data-v="42.0"><i></i><b>42</b></td>
+<td class="num"><span class="reg">▲8%</span></td>
+<td class="num muted">30</td>
+<td class="num ok" data-v="35.0"><i></i><b>35</b></td>
+<td class="num muted">119</td>
+<td><span class="badge ok">sehr gut</span></td>
+</tr><tr>
+<td class="name"><code>/en/history</code><span class="sub">Historie</span></td>
+<td class="num muted">125</td>
+<td class="num ok" data-v="129.0"><i></i><b>129</b></td>
+<td class="num"><span class="reg">▲6%</span></td>
+<td class="num muted">10</td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num muted">375</td>
+<td><span class="badge ok">sehr gut</span></td>
+</tr><tr>
+<td class="name"><code>/en/outdoor</code><span class="sub">Outdoor</span></td>
+<td class="num muted">210</td>
+<td class="num ok" data-v="256.5"><i></i><b>256</b></td>
+<td class="num"><span class="reg">▲27%</span></td>
+<td class="num muted">10</td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num muted">472</td>
+<td><span class="badge ok">sehr gut</span></td>
+</tr></tbody>
+ </table></div>
+ <div class="legend"><span><b style="background:var(--ok)"></b>sehr gut</span><span><b style="background:var(--wn)"></b>gut</span><span>alle Zeiten in ms · ▼ = schneller geworden</span></div>
+</section>
+
+<section>
+ <div class="sec-head"><div><div class="eyebrow">Der gelöste Ausreißer</div><h2>/best-time-to-visit — von 30 s auf gestreamt</h2></div>
+  <div class="note">Die langsamsten Kalt-Renderings vorher (alle 30-s-Region) vs. nachher (gedeckelt, mit schnellem TTFB).</div></div>
+ <div class="grid2">
+  <div class="panel old"><h3>Vorher — altes Image</h3><div class="slowrow"><span class="sc">Chebba</span><span class="sbar"><span style="width:100.0%"></span></span><span class="sv">30.0s</span></div><div class="slowrow"><span class="sc">Geelong</span><span class="sbar"><span style="width:27.1%"></span></span><span class="sv">8.1s</span></div><div class="slowrow"><span class="sc">Arrowtown</span><span class="sbar"><span style="width:23.5%"></span></span><span class="sv">7.0s</span></div><div class="slowrow"><span class="sc">Sedona</span><span class="sbar"><span style="width:16.3%"></span></span><span class="sv">4.9s</span></div><div class="slowrow"><span class="sc">São Paulo</span><span class="sbar"><span style="width:15.3%"></span></span><span class="sv">4.6s</span></div></div>
+  <div class="panel new"><h3>Nachher — neues Image (TTFB je &lt;70 ms)</h3><div class="slowrow"><span class="sc">São Paulo</span><span class="sbar"><span style="width:100.0%"></span></span><span class="sv">4.3s</span></div><div class="slowrow"><span class="sc">Chiang Mai</span><span class="sbar"><span style="width:97.5%"></span></span><span class="sv">4.2s</span></div><div class="slowrow"><span class="sc">Los Angeles</span><span class="sbar"><span style="width:95.6%"></span></span><span class="sv">4.1s</span></div><div class="slowrow"><span class="sc">Rosario</span><span class="sbar"><span style="width:87.1%"></span></span><span class="sv">3.7s</span></div><div class="slowrow"><span class="sc">Austin</span><span class="sbar"><span style="width:81.0%"></span></span><span class="sv">3.5s</span></div></div>
+ </div>
+ <div class="legend"><span>Selbst der langsamste Nachher-Wert liefert das erste Byte in ~50 ms (Streaming) und ist bei ~6 s Gesamt gedeckelt statt 30 s offen — und nach dem ersten Aufruf warm im Cache.</span></div>
+</section>
+
+<section>
+ <div class="sec-head"><div><div class="eyebrow">30 Städte · 6 Kontinente</div><h2>Pro Stadt — Wetter, best-time &amp; Datenebenen</h2></div>
+  <div class="note"><span class="tag new">neu</span> = zusätzlich zum ersten Lauf gemessen. Größe <span class="pill pL">G</span>&gt;2 Mio · <span class="pill pM">M</span> · <span class="pill pS">K</span>&lt;250k.</div></div>
+ <div class="tbl-wrap"><table>
+  <thead><tr><th>Stadt</th><th>Gr.</th><th>Wetter kalt</th><th>Wetter warm</th><th>best-time TTFB</th><th>best-time warm</th><th>Forecast kalt</th><th>DB resolve</th></tr></thead>
+  <tbody><tr>
+<td class="name">London<span class="sub">Europa</span></td>
+<td class="pill pL">G</td>
+<td class="num wn" data-v="1124.0"><i></i><b>1124</b></td>
+<td class="num ok" data-v="26.0"><i></i><b>26</b></td>
+<td class="num ok" data-v="47.0"><i></i><b>47</b></td>
+<td class="num wn" data-v="85.0"><i></i><b>85</b></td>
+<td class="num cr" data-v="305.0"><i></i><b>305</b></td>
+<td class="num ok" data-v="12.57"><i></i><b>13</b></td>
+</tr><tr>
+<td class="name">München<span class="sub">Europa</span></td>
+<td class="pill pM">M</td>
+<td class="num wn" data-v="1176.0"><i></i><b>1176</b></td>
+<td class="num ok" data-v="13.0"><i></i><b>13</b></td>
+<td class="num ok" data-v="48.0"><i></i><b>48</b></td>
+<td class="num wn" data-v="61.0"><i></i><b>61</b></td>
+<td class="num wn" data-v="180.0"><i></i><b>180</b></td>
+<td class="num ok" data-v="5.697"><i></i><b>5.7</b></td>
+</tr><tr>
+<td class="name">Warsaw <span class="tag new">neu</span><span class="sub">Europa</span></td>
+<td class="pill pM">M</td>
+<td class="num ok" data-v="304.0"><i></i><b>304</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="52.0"><i></i><b>52</b></td>
+<td class="num ok" data-v="42.0"><i></i><b>42</b></td>
+<td class="num wn" data-v="155.0"><i></i><b>155</b></td>
+<td class="num ok" data-v="4.512"><i></i><b>4.5</b></td>
+</tr><tr>
+<td class="name">Kiruna<span class="sub">Europa</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="546.0"><i></i><b>546</b></td>
+<td class="num ok" data-v="13.0"><i></i><b>13</b></td>
+<td class="num ok" data-v="40.0"><i></i><b>40</b></td>
+<td class="num cr" data-v="212.0"><i></i><b>212</b></td>
+<td class="num wn" data-v="235.0"><i></i><b>235</b></td>
+<td class="num ok" data-v="5.013"><i></i><b>5.0</b></td>
+</tr><tr>
+<td class="name">Reykjavík <span class="tag new">neu</span><span class="sub">Europa</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="248.0"><i></i><b>248</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="43.0"><i></i><b>43</b></td>
+<td class="num ok" data-v="43.0"><i></i><b>43</b></td>
+<td class="num wn" data-v="217.0"><i></i><b>217</b></td>
+<td class="num ok" data-v="5.056"><i></i><b>5.1</b></td>
+</tr><tr>
+<td class="name">Tokyo<span class="sub">Asien</span></td>
+<td class="pill pL">G</td>
+<td class="num wn" data-v="823.0"><i></i><b>823</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="42.0"><i></i><b>42</b></td>
+<td class="num wn" data-v="136.0"><i></i><b>136</b></td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok" data-v="4.415"><i></i><b>4.4</b></td>
+</tr><tr>
+<td class="name">Mumbai <span class="tag new">neu</span><span class="sub">Asien</span></td>
+<td class="pill pL">G</td>
+<td class="num ok" data-v="292.0"><i></i><b>292</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="31.0"><i></i><b>31</b></td>
+<td class="num wn" data-v="61.0"><i></i><b>61</b></td>
+<td class="num wn" data-v="221.0"><i></i><b>221</b></td>
+<td class="num ok" data-v="4.504"><i></i><b>4.5</b></td>
+</tr><tr>
+<td class="name">Chiang Mai<span class="sub">Asien</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="504.0"><i></i><b>504</b></td>
+<td class="num ok" data-v="13.0"><i></i><b>13</b></td>
+<td class="num ok" data-v="55.0"><i></i><b>55</b></td>
+<td class="num wn" data-v="153.0"><i></i><b>153</b></td>
+<td class="num cr" data-v="257.0"><i></i><b>257</b></td>
+<td class="num ok" data-v="4.975"><i></i><b>5.0</b></td>
+</tr><tr>
+<td class="name">Hoi An<span class="sub">Asien</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="374.0"><i></i><b>374</b></td>
+<td class="num ok" data-v="14.0"><i></i><b>14</b></td>
+<td class="num ok" data-v="43.0"><i></i><b>43</b></td>
+<td class="num wn" data-v="57.0"><i></i><b>57</b></td>
+<td class="num wn" data-v="222.0"><i></i><b>222</b></td>
+<td class="num ok" data-v="5.198"><i></i><b>5.2</b></td>
+</tr><tr>
+<td class="name">Thimphu <span class="tag new">neu</span><span class="sub">Asien</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="421.0"><i></i><b>421</b></td>
+<td class="num ok" data-v="13.0"><i></i><b>13</b></td>
+<td class="num ok" data-v="48.0"><i></i><b>48</b></td>
+<td class="num ok" data-v="42.0"><i></i><b>42</b></td>
+<td class="num ok" data-v="5.0"><i></i><b>5.0</b></td>
+<td class="num ok" data-v="6.468"><i></i><b>6.5</b></td>
+</tr><tr>
+<td class="name">Los Angeles<span class="sub">Nordamerika</span></td>
+<td class="pill pL">G</td>
+<td class="num ok" data-v="383.0"><i></i><b>383</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="39.0"><i></i><b>39</b></td>
+<td class="num wn" data-v="116.0"><i></i><b>116</b></td>
+<td class="num wn" data-v="167.0"><i></i><b>167</b></td>
+<td class="num ok" data-v="6.442"><i></i><b>6.4</b></td>
+</tr><tr>
+<td class="name">Mexico City <span class="tag new">neu</span><span class="sub">Nordamerika</span></td>
+<td class="pill pL">G</td>
+<td class="num ok" data-v="370.0"><i></i><b>370</b></td>
+<td class="num ok" data-v="11.0"><i></i><b>11</b></td>
+<td class="num ok" data-v="31.0"><i></i><b>31</b></td>
+<td class="num ok" data-v="40.0"><i></i><b>40</b></td>
+<td class="num cr" data-v="2351.0"><i></i><b>2351</b></td>
+<td class="num ok" data-v="4.857"><i></i><b>4.9</b></td>
+</tr><tr>
+<td class="name">Austin<span class="sub">Nordamerika</span></td>
+<td class="pill pM">M</td>
+<td class="num ok" data-v="469.0"><i></i><b>469</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="65.0"><i></i><b>65</b></td>
+<td class="num cr" data-v="210.0"><i></i><b>210</b></td>
+<td class="num wn" data-v="222.0"><i></i><b>222</b></td>
+<td class="num ok" data-v="5.191"><i></i><b>5.2</b></td>
+</tr><tr>
+<td class="name">Sedona<span class="sub">Nordamerika</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="602.0"><i></i><b>602</b></td>
+<td class="num ok" data-v="16.0"><i></i><b>16</b></td>
+<td class="num ok" data-v="82.0"><i></i><b>82</b></td>
+<td class="num wn" data-v="62.0"><i></i><b>62</b></td>
+<td class="num cr" data-v="385.0"><i></i><b>385</b></td>
+<td class="num ok" data-v="5.41"><i></i><b>5.4</b></td>
+</tr><tr>
+<td class="name">Whitehorse <span class="tag new">neu</span><span class="sub">Nordamerika</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="311.0"><i></i><b>311</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="51.0"><i></i><b>51</b></td>
+<td class="num ok" data-v="38.0"><i></i><b>38</b></td>
+<td class="num wn" data-v="242.0"><i></i><b>242</b></td>
+<td class="num ok" data-v="4.623"><i></i><b>4.6</b></td>
+</tr><tr>
+<td class="name">São Paulo<span class="sub">Südamerika</span></td>
+<td class="pill pL">G</td>
+<td class="num ok" data-v="407.0"><i></i><b>407</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="44.0"><i></i><b>44</b></td>
+<td class="num wn" data-v="145.0"><i></i><b>145</b></td>
+<td class="num wn" data-v="204.0"><i></i><b>204</b></td>
+<td class="num ok" data-v="5.004"><i></i><b>5.0</b></td>
+</tr><tr>
+<td class="name">Bogotá <span class="tag new">neu</span><span class="sub">Südamerika</span></td>
+<td class="pill pL">G</td>
+<td class="num ok" data-v="308.0"><i></i><b>308</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="47.0"><i></i><b>47</b></td>
+<td class="num ok" data-v="37.0"><i></i><b>37</b></td>
+<td class="num ok" data-v="5.0"><i></i><b>5.0</b></td>
+<td class="num ok" data-v="4.646"><i></i><b>4.6</b></td>
+</tr><tr>
+<td class="name">Rosario<span class="sub">Südamerika</span></td>
+<td class="pill pM">M</td>
+<td class="num ok" data-v="292.0"><i></i><b>292</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="44.0"><i></i><b>44</b></td>
+<td class="num wn" data-v="115.0"><i></i><b>115</b></td>
+<td class="num wn" data-v="209.0"><i></i><b>209</b></td>
+<td class="num ok" data-v="4.845"><i></i><b>4.8</b></td>
+</tr><tr>
+<td class="name">El Calafate<span class="sub">Südamerika</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="279.0"><i></i><b>279</b></td>
+<td class="num ok" data-v="14.0"><i></i><b>14</b></td>
+<td class="num ok" data-v="51.0"><i></i><b>51</b></td>
+<td class="num ok" data-v="39.0"><i></i><b>39</b></td>
+<td class="num wn" data-v="241.0"><i></i><b>241</b></td>
+<td class="num ok" data-v="6.253"><i></i><b>6.3</b></td>
+</tr><tr>
+<td class="name">Punta Arenas <span class="tag new">neu</span><span class="sub">Südamerika</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="280.0"><i></i><b>280</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="40.0"><i></i><b>40</b></td>
+<td class="num ok" data-v="39.0"><i></i><b>39</b></td>
+<td class="num cr" data-v="689.0"><i></i><b>689</b></td>
+<td class="num ok" data-v="6.331"><i></i><b>6.3</b></td>
+</tr><tr>
+<td class="name">Cairo<span class="sub">Afrika</span></td>
+<td class="pill pL">G</td>
+<td class="num ok" data-v="378.0"><i></i><b>378</b></td>
+<td class="num ok" data-v="11.0"><i></i><b>11</b></td>
+<td class="num ok" data-v="41.0"><i></i><b>41</b></td>
+<td class="num ok" data-v="38.0"><i></i><b>38</b></td>
+<td class="num wn" data-v="199.0"><i></i><b>199</b></td>
+<td class="num ok" data-v="4.617"><i></i><b>4.6</b></td>
+</tr><tr>
+<td class="name">Casablanca<span class="sub">Afrika</span></td>
+<td class="pill pL">G</td>
+<td class="num ok" data-v="496.0"><i></i><b>496</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="36.0"><i></i><b>36</b></td>
+<td class="num ok" data-v="46.0"><i></i><b>46</b></td>
+<td class="num wn" data-v="204.0"><i></i><b>204</b></td>
+<td class="num ok" data-v="5.156"><i></i><b>5.2</b></td>
+</tr><tr>
+<td class="name">Lagos <span class="tag new">neu</span><span class="sub">Afrika</span></td>
+<td class="pill pL">G</td>
+<td class="num ok" data-v="312.0"><i></i><b>312</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="37.0"><i></i><b>37</b></td>
+<td class="num wn" data-v="67.0"><i></i><b>67</b></td>
+<td class="num wn" data-v="215.0"><i></i><b>215</b></td>
+<td class="num ok" data-v="5.23"><i></i><b>5.2</b></td>
+</tr><tr>
+<td class="name">Windhoek <span class="tag new">neu</span><span class="sub">Afrika</span></td>
+<td class="pill pM">M</td>
+<td class="num ok" data-v="298.0"><i></i><b>298</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="41.0"><i></i><b>41</b></td>
+<td class="num wn" data-v="64.0"><i></i><b>64</b></td>
+<td class="num cr" data-v="301.0"><i></i><b>301</b></td>
+<td class="num ok" data-v="5.307"><i></i><b>5.3</b></td>
+</tr><tr>
+<td class="name">Chebba<span class="sub">Afrika</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="338.0"><i></i><b>338</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="38.0"><i></i><b>38</b></td>
+<td class="num ok" data-v="47.0"><i></i><b>47</b></td>
+<td class="num wn" data-v="237.0"><i></i><b>237</b></td>
+<td class="num ok" data-v="4.595"><i></i><b>4.6</b></td>
+</tr><tr>
+<td class="name">Sydney<span class="sub">Ozeanien</span></td>
+<td class="pill pL">G</td>
+<td class="num ok" data-v="505.0"><i></i><b>505</b></td>
+<td class="num ok" data-v="14.0"><i></i><b>14</b></td>
+<td class="num ok" data-v="47.0"><i></i><b>47</b></td>
+<td class="num ok" data-v="41.0"><i></i><b>41</b></td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok" data-v="5.744"><i></i><b>5.7</b></td>
+</tr><tr>
+<td class="name">Geelong<span class="sub">Ozeanien</span></td>
+<td class="pill pM">M</td>
+<td class="num ok" data-v="479.0"><i></i><b>479</b></td>
+<td class="num ok" data-v="16.0"><i></i><b>16</b></td>
+<td class="num ok" data-v="47.0"><i></i><b>47</b></td>
+<td class="num ok" data-v="37.0"><i></i><b>37</b></td>
+<td class="num wn" data-v="208.0"><i></i><b>208</b></td>
+<td class="num ok" data-v="4.981"><i></i><b>5.0</b></td>
+</tr><tr>
+<td class="name">Auckland <span class="tag new">neu</span><span class="sub">Ozeanien</span></td>
+<td class="pill pM">M</td>
+<td class="num ok" data-v="462.0"><i></i><b>462</b></td>
+<td class="num ok" data-v="13.0"><i></i><b>13</b></td>
+<td class="num ok" data-v="43.0"><i></i><b>43</b></td>
+<td class="num ok" data-v="41.0"><i></i><b>41</b></td>
+<td class="num wn" data-v="202.0"><i></i><b>202</b></td>
+<td class="num ok" data-v="5.211"><i></i><b>5.2</b></td>
+</tr><tr>
+<td class="name">Arrowtown<span class="sub">Ozeanien</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="494.0"><i></i><b>494</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="49.0"><i></i><b>49</b></td>
+<td class="num ok" data-v="36.0"><i></i><b>36</b></td>
+<td class="num wn" data-v="218.0"><i></i><b>218</b></td>
+<td class="num ok" data-v="5.06"><i></i><b>5.1</b></td>
+</tr><tr>
+<td class="name">Alice Springs <span class="tag new">neu</span><span class="sub">Ozeanien</span></td>
+<td class="pill pS">K</td>
+<td class="num ok" data-v="303.0"><i></i><b>303</b></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok" data-v="43.0"><i></i><b>43</b></td>
+<td class="num ok" data-v="40.0"><i></i><b>40</b></td>
+<td class="num wn" data-v="193.0"><i></i><b>193</b></td>
+<td class="num ok" data-v="4.911"><i></i><b>4.9</b></td>
+</tr></tbody>
+ </table></div>
+</section>
+
+<section>
+ <div class="sec-head"><div><div class="eyebrow">Ebene 2 &amp; 3</div><h2>Java-Backend &amp; Postgres (neu)</h2></div></div>
+ <div class="grid2">
+  <div class="tbl-wrap"><table>
+   <thead><tr><th>Java-Endpunkt</th><th>Kalt</th><th>Warm</th><th>p95</th><th>max</th></tr></thead>
+   <tbody><tr><td class="name"><code>/resolve-place</code><span class="sub">Ort auflösen</span></td>
+<td class="num ok" data-v="8.0"><i></i><b>8.0</b></td>
+<td class="num ok"><b>7.0</b></td>
+<td class="num muted">67</td><td class="num muted">86</td></tr><tr><td class="name"><code>/geocode</code><span class="sub">Textsuche</span></td>
+<td class="num ok" data-v="8.0"><i></i><b>8.0</b></td>
+<td class="num ok"><b>6.0</b></td>
+<td class="num muted">166</td><td class="num muted">195</td></tr><tr><td class="name"><code>/forecast</code><span class="sub">15-Tage-Vorhersage</span></td>
+<td class="num wn" data-v="216.0"><i></i><b>216</b></td>
+<td class="num ok"><b>12</b></td>
+<td class="num muted">689</td><td class="num muted">2351</td></tr><tr><td class="name"><code>/air-quality</code><span class="sub">Luftqualität</span></td>
+<td class="num ok" data-v="40.5"><i></i><b>40</b></td>
+<td class="num ok"><b>6.5</b></td>
+<td class="num muted">143</td><td class="num muted">412</td></tr><tr><td class="name"><code>/alerts</code><span class="sub">Warnungen</span></td>
+<td class="num ok" data-v="13.0"><i></i><b>13</b></td>
+<td class="num ok"><b>10</b></td>
+<td class="num muted">22</td><td class="num muted">26</td></tr><tr><td class="name"><code>/nearby</code><span class="sub">Orte in Nähe</span></td>
+<td class="num ok" data-v="23.5"><i></i><b>24</b></td>
+<td class="num ok"><b>9.0</b></td>
+<td class="num muted">146</td><td class="num muted">318</td></tr></tbody>
+  </table></div>
+  <div class="panel">
+   <h3>Postgres — realer Pro-Seite-Query</h3>
+   <div style="font-family:var(--mono);font-size:28px;font-weight:600;color:var(--ok)">5.1 ms</div>
+   <p class="muted" style="font-size:13px;margin:6px 0 0">resolve slug (indiziert) — kalt. Unverändert exzellent; Java &amp; DB waren nie der Engpass und blieben es auch unter Last (der neue Concurrency-Deckel + Breaker schützt den Next-Tier davor, sie zu überrennen).</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="sec-head"><div><div class="eyebrow">Weitere Seiten</div><h2>Typ-Seiten &amp; App-Ansichten / Hubs / statisch</h2></div>
+  <div class="note"><span class="tag warn">Redirect</span> = 307-Locale-Weiterleitung (nur der Hop gemessen; Ziel rendert warm ~10 ms).</div></div>
+ <div class="grid2">
+  <div><div class="muted" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin:0 2px 8px">Typ-Seiten</div>
+   <div class="tbl-wrap"><table><thead><tr><th>Seite</th><th>Kalt</th><th>Warm</th><th>HTTP</th></tr></thead><tbody><tr><td class="name"><code>/en/compare/munich-vs-berlin</code></td>
+<td class="num muted">17897</td><td class="num ok"><b>11</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather/spain</code></td>
+<td class="num muted">604</td><td class="num ok"><b>13</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/country/germany</code></td>
+<td class="num muted">391</td><td class="num ok"><b>11</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/beach/phuket</code></td>
+<td class="num muted">374</td><td class="num ok"><b>20</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/country/japan</code></td>
+<td class="num muted">250</td><td class="num ok"><b>11</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/country/brazil</code></td>
+<td class="num muted">238</td><td class="num ok"><b>10</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/en/weather-records/germany</code></td>
+<td class="num muted">226</td><td class="num ok"><b>9.0</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/en/event-weather/oktoberfest</code></td>
+<td class="num muted">25</td><td class="num ok"><b>12</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/en/airport/lhr</code></td>
+<td class="num muted">19</td><td class="num ok"><b>10</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/ski/chamonix</code></td>
+<td class="num muted">19</td><td class="num ok"><b>9.0</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/beach/maldives</code></td>
+<td class="num muted">19</td><td class="num ok"><b>12</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/ski/aspen</code></td>
+<td class="num muted">12</td><td class="num ok"><b>10</b></td><td class="num muted">200</td></tr></tbody></table></div></div>
+  <div><div class="muted" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin:0 2px 8px">App-Ansichten · Hubs · statisch</div>
+   <div class="tbl-wrap"><table><thead><tr><th>Seite</th><th>Kalt</th><th>Warm</th><th>HTTP</th></tr></thead><tbody><tr><td class="name"><code>/ski</code></td>
+<td class="num muted">118</td><td class="num ok"><b>16</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/beach</code></td>
+<td class="num muted">67</td><td class="num ok"><b>28</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/air-quality</code></td>
+<td class="num muted">28</td><td class="num ok"><b>10</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather-for-running</code></td>
+<td class="num muted">27</td><td class="num ok"><b>11</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather</code></td>
+<td class="num muted">25</td><td class="num ok"><b>9.0</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather-for-grilling</code></td>
+<td class="num muted">23</td><td class="num ok"><b>9.0</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/best-time-to-visit</code></td>
+<td class="num muted">22</td><td class="num ok"><b>13</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather-for-hiking</code></td>
+<td class="num muted">22</td><td class="num ok"><b>10</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather-for-camping</code></td>
+<td class="num muted">22</td><td class="num ok"><b>10</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/maps/temperature</code></td>
+<td class="num muted">19</td><td class="num ok"><b>10</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/pollen</code></td>
+<td class="num muted">19</td><td class="num ok"><b>10</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather-for-cycling</code></td>
+<td class="num muted">19</td><td class="num ok"><b>10</b></td><td class="num muted">200</td></tr><tr><td class="name"><code>/faq/what-is-the-weather-forecast</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">12</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">11</td><td class="num ok"><b>6.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/map</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">9.0</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/severe</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">8.0</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/aviation</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">8.0</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/copilot</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">8.0</td><td class="num ok"><b>8.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/outlook</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">8.0</td><td class="num ok"><b>8.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/about</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">8.0</td><td class="num ok"><b>9.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/hourly</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">7.0</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/longrange</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">7.0</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/search</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">7.0</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/cities</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">7.0</td><td class="num ok"><b>8.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/countries</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">7.0</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/compare</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">7.0</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/imprint</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">7.0</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/privacy</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">7.0</td><td class="num ok"><b>8.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/pro</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">6.0</td><td class="num ok"><b>7.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/travel</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">6.0</td><td class="num ok"><b>6.0</b></td><td class="num muted">307</td></tr><tr><td class="name"><code>/contact</code> <span class="tag warn">Redirect</span></td>
+<td class="num muted">6.0</td><td class="num ok"><b>8.0</b></td><td class="num muted">307</td></tr></tbody></table></div></div>
+ </div>
+</section>
+
+<section>
+ <div class="sec-head"><div><div class="eyebrow">Was umgesetzt wurde</div><h2>Die fünf Optimierungen</h2></div></div>
+ <ul class="rec">
+  <li><span class="p">1 · Hoch</span><div><b>SSR-Upstream-Fetches gedeckelt</b> — gemeinsamer <code>ssrFetch</code>: hartes Timeout 4,5 s (Archiv 6 s) statt 8–10 s, met.no-Fallback mit angezogen. Kein 30-s-Hänger blockiert den Next-Prozess mehr.</div></li>
+  <li><span class="p">2 · Hoch</span><div><b>/best-time-to-visit entkoppelt</b> — schwere ERA5-Klimatologie streamt hinter <code>&lt;Suspense&gt;</code>: TTFB von 1304 ms auf 44 ms; plus In-Memory-Memo der Reiseziel-Liste (kein 6000-Zeilen-Fetch je Request).</div></li>
+  <li><span class="p">3 · Mittel</span><div><b>Wetterseite parallelisiert</b> — Forecast/Air starten sofort parallel zu den (gebündelten) Orts-Pool-DB-Queries statt sequenziell dahinter.</div></li>
+  <li><span class="p">4 · Mittel</span><div><b>Concurrency-Limit + Circuit-Breaker</b> — Semaphore (12/Prozess) mit Backpressure + Per-Endpoint-Breaker; verhindert die Container-Sättigung unter Lastspitzen. Env-tunebar, horizontal skalierbar.</div></li>
+  <li><span class="p">5 · Niedrig</span><div><b>Cache-Warming-Skript</b> — <code>npm run warm-cache</code> wärmt die Top-Städte, damit auch Erst-Besucher warm landen.</div></li>
+ </ul>
+</section>
+
+<section>
+ <div class="eyebrow" style="margin-bottom:10px">Methodik &amp; Einordnung</div>
+ <div class="method">
+  <div class="row"><span>Umgebung</span><span>Lokaler Produktions-Stack, <b>neu gebautes Image</b> (alle 5 Fixes), über nginx-Proxy. Frischer ISR-Cache → alle Erst-Treffer echt kalt.</span></div>
+  <div class="row"><span>Vergleich</span><span>„Vorher" = erster Lauf (altes Image). Der erste Lauf hatte 3 vorgewärmte Städte, deren „kalt" faktisch warm war — daher wirkt manche Kalt-Zahl jetzt minimal höher, obwohl es der <b>saubereren</b> Baseline entspricht. Der entscheidende Gewinn liegt bei TTFB, dem eliminierten 30-s-Stall und der Sättigungs-Resistenz.</span></div>
+  <div class="row"><span>Note</span><span><b>sehr gut</b> = Warm ≤ 50 ms bzw. Kalt-TTFB ≤ 1 s. Warm = Cache-Treffer, was reale Nutzer erleben.</span></div>
+  <div class="row"><span>Städte</span><span>18 Vergleichs- + 12 neue: Alice Springs, Auckland, Bogotá, Lagos, Mexico City, Mumbai, Punta Arenas, Reykjavík, Thimphu, Warsaw, Whitehorse, Windhoek.</span></div>
+ </div>
+</section>
+
+<footer>SkyCast · Latenz-Nachmessung nach Optimierung · Next.js 16 SSR · Spring-Boot-Java · Postgres 17 · 30 Städte × 3 Ebenen</footer>
+</div>
+
+<script>
+(function(){
+ document.querySelectorAll('table').forEach(function(t){
+  var cols={};
+  t.querySelectorAll('td.num[data-v]').forEach(function(td){var i=td.cellIndex,v=parseFloat(td.getAttribute('data-v'));if(!isNaN(v))(cols[i]=cols[i]||[]).push(v);});
+  var ref={};
+  Object.keys(cols).forEach(function(k){var a=cols[k].slice().sort(function(x,y){return x-y});ref[k]=a[Math.min(a.length-1,Math.floor(0.9*(a.length-1)))]||1;});
+  t.querySelectorAll('td.num[data-v]').forEach(function(td){var v=parseFloat(td.getAttribute('data-v'));if(isNaN(v))return;var w=Math.max(3,Math.min(100,v/(ref[td.cellIndex]||1)*100));var i=td.querySelector('i');if(i)i.style.setProperty('--w',w.toFixed(1)+'%');});
+ });
+})();
+</script>

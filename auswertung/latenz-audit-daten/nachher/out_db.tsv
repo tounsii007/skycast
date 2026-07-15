@@ -1,0 +1,91 @@
+continent	size	city	query	cold_ms	warm_ms
+EU	L	London	resolve_slug	12.570 4.781
+EU	L	London	search_prefix	1469.425 973.195
+EU	L	London	nearest_10	1376.752 1284.703
+EU	M	München	resolve_slug	5.697 5.099
+EU	M	München	search_prefix	1405.161 1309.452
+EU	M	München	nearest_10	1253.093 1375.777
+EU	S	Kiruna	resolve_slug	5.013 4.312
+EU	S	Kiruna	search_prefix	1378.702 1073.339
+EU	S	Kiruna	nearest_10	1269.063 1257.992
+AS	L	Tokyo	resolve_slug	4.415 4.993
+AS	L	Tokyo	search_prefix	1428.602 1331.111
+AS	L	Tokyo	nearest_10	1288.717 1268.532
+AS	S	Chiang Mai	resolve_slug	4.975 4.568
+AS	S	Chiang Mai	search_prefix	903.723 1088.720
+AS	S	Chiang Mai	nearest_10	1316.372 1315.406
+AS	S	Hoi An	resolve_slug	5.198 4.542
+AS	S	Hoi An	search_prefix	1017.956 1082.723
+AS	S	Hoi An	nearest_10	1306.690 1301.283
+NA	L	Los Angeles	resolve_slug	6.442 5.123
+NA	L	Los Angeles	search_prefix	276.666 179.765
+NA	L	Los Angeles	nearest_10	1313.814 1281.088
+NA	M	Austin	resolve_slug	5.191 5.097
+NA	M	Austin	search_prefix	1287.362 1436.454
+NA	M	Austin	nearest_10	1251.040 1271.686
+NA	S	Sedona	resolve_slug	5.410 4.459
+NA	S	Sedona	search_prefix	1298.657 1147.679
+NA	S	Sedona	nearest_10	1375.923 1297.279
+SA	L	São Paulo	resolve_slug	5.004 5.306
+SA	L	São Paulo	search_prefix	1480.561 1501.253
+SA	L	São Paulo	nearest_10	1269.758 1238.695
+SA	M	Rosario	resolve_slug	4.845 4.858
+SA	M	Rosario	search_prefix	400.835 231.674
+SA	M	Rosario	nearest_10	1251.708 1334.360
+SA	S	El Calafate	resolve_slug	6.253 4.712
+SA	S	El Calafate	search_prefix	901.180 992.844
+SA	S	El Calafate	nearest_10	1313.056 1245.387
+AF	L	Cairo	resolve_slug	4.617 4.929
+AF	L	Cairo	search_prefix	1438.086 1558.479
+AF	L	Cairo	nearest_10	1273.271 1293.130
+AF	L	Casablanca	resolve_slug	5.156 4.787
+AF	L	Casablanca	search_prefix	860.800 687.770
+AF	L	Casablanca	nearest_10	1283.080 1298.809
+AF	S	Chebba	resolve_slug	4.595 4.839
+AF	S	Chebba	search_prefix	932.054 1066.043
+AF	S	Chebba	nearest_10	1367.495 1287.987
+OC	L	Sydney	resolve_slug	5.744 4.739
+OC	L	Sydney	search_prefix	1315.322 1331.688
+OC	L	Sydney	nearest_10	1286.853 1323.870
+OC	M	Geelong	resolve_slug	4.981 4.551
+OC	M	Geelong	search_prefix	1032.353 1360.926
+OC	M	Geelong	nearest_10	1264.401 1310.470
+OC	S	Arrowtown	resolve_slug	5.060 4.623
+OC	S	Arrowtown	search_prefix	1018.600 1015.933
+OC	S	Arrowtown	nearest_10	1288.760 1278.057
+EU	M	Warsaw	resolve_slug	4.512 5.562
+EU	M	Warsaw	search_prefix	1522.262 1476.510
+EU	M	Warsaw	nearest_10	1251.870 1259.899
+AS	L	Mumbai	resolve_slug	4.504 5.067
+AS	L	Mumbai	search_prefix	1323.688 1307.034
+AS	L	Mumbai	nearest_10	1311.032 1262.804
+NA	L	Mexico City	resolve_slug	4.857 4.909
+NA	L	Mexico City	search_prefix	1405.088 1296.662
+NA	L	Mexico City	nearest_10	1237.306 1237.237
+SA	L	Bogotá	resolve_slug	4.646 5.107
+SA	L	Bogotá	search_prefix	1492.308 1325.413
+SA	L	Bogotá	nearest_10	1250.500 1277.825
+AF	L	Lagos	resolve_slug	5.230 4.732
+AF	L	Lagos	search_prefix	945.153 907.891
+AF	L	Lagos	nearest_10	1333.229 1258.592
+OC	M	Auckland	resolve_slug	5.211 4.633
+OC	M	Auckland	search_prefix	1270.353 1302.230
+OC	M	Auckland	nearest_10	1621.339 1316.264
+EU	S	Reykjavík	resolve_slug	5.056 4.417
+EU	S	Reykjavík	search_prefix	941.722 1319.624
+EU	S	Reykjavík	nearest_10	1341.838 1280.254
+AS	S	Thimphu	resolve_slug	6.468 4.676
+AS	S	Thimphu	search_prefix	906.745 1005.008
+AS	S	Thimphu	nearest_10	1328.080 1263.777
+NA	S	Whitehorse	resolve_slug	4.623 4.741
+NA	S	Whitehorse	search_prefix	1163.994 1012.102
+NA	S	Whitehorse	nearest_10	1298.353 1345.399
+SA	S	Punta Arenas	resolve_slug	6.331 4.517
+SA	S	Punta Arenas	search_prefix	1138.433 1139.140
+SA	S	Punta Arenas	nearest_10	1289.924 1285.738
+AF	M	Windhoek	resolve_slug	5.307 4.735
+AF	M	Windhoek	search_prefix	1302.329 1049.722
+AF	M	Windhoek	nearest_10	1243.891 1302.123
+OC	S	Alice Springs	resolve_slug	4.911 4.406
+OC	S	Alice Springs	search_prefix	956.666 960.343
+OC	S	Alice Springs	nearest_10	1315.921 1307.485
