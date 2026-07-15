@@ -1,5 +1,6 @@
 // Travel-destination ranking by today's live weather — the frontend twin of the
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
+import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
 // backend `/explore` endpoint (ExploreService). Same curated lists + same scoring
 // formulas, so the local Open-Meteo fallback matches the Spring backend. The pure
 // scorers are unit-tested in explore.test.ts.
@@ -128,7 +129,10 @@ export function scoreLabel(s: number): string {
   return "Poor";
 }
 
-const OM_FORECAST = "https://api.open-meteo.com/v1/forecast";
+// PRIMARY via Java: OM.forecast is the backend's keyless passthrough (/api/v1/om/forecast) when
+// WEATHERVIO_BACKEND_ORIGIN is set, so even this local ranking fallback never hits Open-Meteo
+// directly. Unset ⇒ direct host (applyOpenMeteoKey adds the commercial key).
+const OM_FORECAST = OM.forecast;
 const TIMEOUT_MS = 7000;
 
 // One multi-location Open-Meteo call for the whole category (array response), then score
@@ -147,7 +151,7 @@ async function rankLocal(category: ExploreCategory): Promise<RankedDestination[]
   const to = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   let arr: unknown;
   try {
-    const res = await fetch(`${OM_FORECAST}?${params}`, { signal: ctrl.signal, next: { revalidate: 1800 } });
+    const res = await fetch(applyOpenMeteoKey(`${OM_FORECAST}?${params}`), { signal: ctrl.signal, next: { revalidate: 1800 } });
     if (!res.ok) throw new Error(`open-meteo ${res.status}`);
     arr = await res.json();
   } finally {

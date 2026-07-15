@@ -1,6 +1,7 @@
 import { withApiCounter } from "@/lib/api-stats";
 import { weatherInfo } from "@/lib/weather-codes";
 import type { UnitSystem } from "@/lib/types";
+import { OM, applyOpenMeteoKey } from "../_upstream";
 import {
   clientIp,
   ConcurrencyLimiter,
@@ -685,9 +686,12 @@ const truncate = (s: string, max: number): string =>
 
 /* --------------------------- Open-Meteo tools ---------------------------- */
 
-const GEO = "https://geocoding-api.open-meteo.com/v1/search";
-const FORECAST = "https://api.open-meteo.com/v1/forecast";
-const AIR = "https://air-quality-api.open-meteo.com/v1/air-quality";
+// PRIMARY via Java: OM.* resolve to the backend's keyless passthrough (/api/v1/om/*) when
+// WEATHERVIO_BACKEND_ORIGIN is set, so the copilot weather tools never call Open-Meteo directly.
+// Unset ⇒ direct host (applyOpenMeteoKey adds the commercial key), exactly like every /api/* route.
+const GEO = OM.geocode;
+const FORECAST = OM.forecast;
+const AIR = OM.air;
 
 async function omGeocode(name: string, lang: string): Promise<J[]> {
   if (name.length < 2) return [];
@@ -699,7 +703,7 @@ async function omGeocode(name: string, lang: string): Promise<J[]> {
   const url =
     `${GEO}?name=${encodeURIComponent(name)}&count=5` +
     `&language=${encodeURIComponent(geoLang)}&format=json`;
-  const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  const r = await fetch(applyOpenMeteoKey(url), { signal: AbortSignal.timeout(8000) });
   if (!r.ok) throw new Error(`geo ${r.status}`);
   const d = (await r.json()) as J;
   return arr(d.results).map((rr) => {
@@ -728,7 +732,7 @@ async function omForecast(lat: number, lon: number, units: UnitSystem): Promise<
     `&hourly=temperature_2m,weather_code,precipitation_probability,cloud_cover,wind_speed_10m,wind_direction_10m,uv_index` +
     `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset` +
     `&timezone=auto&forecast_days=7`;
-  const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  const r = await fetch(applyOpenMeteoKey(url), { signal: AbortSignal.timeout(8000) });
   if (!r.ok) throw new Error(`forecast ${r.status}`);
   const d = (await r.json()) as J;
   const c = (d.current ?? {}) as J;
@@ -809,7 +813,7 @@ async function omAir(lat: number, lon: number): Promise<J> {
     "us_aqi,pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide," +
     "alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen";
   const url = `${AIR}?latitude=${lat}&longitude=${lon}&current=${vars}&timezone=auto`;
-  const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  const r = await fetch(applyOpenMeteoKey(url), { signal: AbortSignal.timeout(8000) });
   if (!r.ok) throw new Error(`air ${r.status}`);
   const d = (await r.json()) as J;
   const c = (d.current ?? {}) as J;

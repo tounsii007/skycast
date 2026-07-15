@@ -87,6 +87,23 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
+        <!-- JDBC + Postgres: the SEO/places persistence tier. The SEO query set (city
+             resolution, rankings, region/country hubs, sitemap path streams) is hand-tuned
+             SQL with keyset pagination, window functions and NOT-EXISTS dedup against the
+             7.4M-row `places` table — so JdbcTemplate (raw SQL) is the fit, NOT JPA. The
+             DataSource is boot-resilient (Hikari initialization-fail-timeout=-1) so the app
+             still starts when Postgres is down; the repository degrades and the caller
+             (Next.js) falls back. Replaces the ~2.3 GB in-memory world-places set in the SSR app. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
         <!-- Resilience4j: @Retry + @CircuitBreaker on the upstream client calls so a
              transient blip is retried and a downed provider fails fast instead of
              tying up the HttpClient pool. Needs spring-boot-starter-aop for its

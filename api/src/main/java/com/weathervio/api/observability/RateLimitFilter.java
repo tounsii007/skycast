@@ -26,6 +26,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.net.InetAddress;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
@@ -129,7 +130,31 @@ public class RateLimitFilter extends OncePerRequestFilter {
         if (cfg == null || !cfg.enabled()) {
             return true;
         }
-        return !request.getRequestURI().startsWith(ApiPaths.API_V1 + "/");
+        String uri = request.getRequestURI();
+        if (!uri.startsWith(ApiPaths.API_V1 + "/")) {
+            return true;
+        }
+        // The SEO/places API is an INTERNAL server-to-server surface: the Next.js SSR tier calls it
+        // to render pages and build the sitemap, so a public per-browser-IP limit would throttle the
+        // app's OWN rendering. Exempt it ONLY for a genuine internal caller — a private/loopback
+        // socket peer with NO forwarding header. Public traffic reaches the api through nginx, which
+        // ALWAYS appends X-Forwarded-For, so browser hits to /places keep being limited by real IP.
+        return uri.startsWith(ApiPaths.API_V1 + "/places/") && isDirectInternalCall(request);
+    }
+
+    /** True when the request came DIRECTLY from a trusted internal peer (no proxy header, and the
+     *  socket peer is a loopback/private address) — i.e. our own SSR tier on the private network. */
+    private static boolean isDirectInternalCall(HttpServletRequest request) {
+        if (request.getHeader("X-Forwarded-For") != null || request.getHeader("X-Real-IP") != null) {
+            return false; // arrived via a proxy → treat as public, keep it limited
+        }
+        try {
+            InetAddress addr = InetAddress.getByName(request.getRemoteAddr());
+            return addr.isLoopbackAddress() || addr.isSiteLocalAddress()
+                    || addr.isLinkLocalAddress() || addr.isAnyLocalAddress();
+        } catch (Exception e) {
+            return false; // unresolvable → fail closed (stay limited)
+        }
     }
 
     @Override

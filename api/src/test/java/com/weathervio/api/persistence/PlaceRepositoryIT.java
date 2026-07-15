@@ -1,0 +1,234 @@
+package com.weathervio.api.persistence;
+
+import com.weathervio.api.dto.CityCursor;
+import com.weathervio.api.dto.CityPage;
+import com.weathervio.api.dto.CityParam;
+import com.weathervio.api.dto.CountryDetailDto;
+import com.weathervio.api.dto.PlaceDto;
+import com.weathervio.api.dto.RegionRefDto;
+import com.weathervio.api.dto.ResolvedPlaceDto;
+import com.weathervio.api.dto.ResolvedRegionDto;
+import com.weathervio.api.service.SeoService;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.jdbc.JdbcTest;
+import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
+import org.springframework.context.annotation.Import;
+
+import java.util.List;
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+/**
+ * Integration test for {@link PlaceRepository} against the REAL loaded Postgres place set.
+ * A JdbcTemplate slice (no Tomcat, so it also dodges the JDK-26/Windows selector bug), using
+ * the configured datasource ({@code replace = NONE}) instead of an embedded DB.
+ *
+ * GATED on {@code SEO_IT_DB=1} so it is a NO-OP in the default {@code mvn test} / CI run and in
+ * the Docker build ({@code package -DskipTests}); enable it locally against a running Postgres:
+ *   SEO_IT_DB=1 POSTGRES_HOST=localhost mvn -Dtest=PlaceRepositoryIT test
+ */
+@JdbcTest
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+@Import({PlaceRepository.class, SeoService.class})
+@EnabledIfEnvironmentVariable(named = "SEO_IT_DB", matches = "1")
+class PlaceRepositoryIT {
+
+    @Autowired
+    PlaceRepository repo;
+
+    @Autowired
+    SeoService seo;
+
+    @Test
+    void resolvesBareSlugToMostPopulousWorldwide() {
+        Optional<PlaceDto> munich = repo.resolveBareSlug("munich");
+        assertThat(munich).isPresent();
+        assertThat(munich.get().name()).isEqualTo("München");
+        assertThat(munich.get().countryCode()).isEqualTo("DE");
+        assertThat(munich.get().region()).isEqualTo("bavaria");
+    }
+
+    @Test
+    void resolvesCountryCity() {
+        Optional<PlaceDto> p = repo.resolveCountryCity("germany", "munich", null);
+        assertThat(p).isPresent();
+        assertThat(p.get().name()).isEqualTo("München");
+    }
+
+    @Test
+    void literalSlugWinsOverAlias() {
+        // A LITERAL place slug beats the alias table (faithful to db/seo.ts): 'cologne' is a
+        // real small place slug (Cologne, IT/US/FR), so it resolves literally, NOT to Köln.
+        Optional<PlaceDto> p = repo.resolveBareSlug("cologne");
+        assertThat(p).isPresent();
+        assertThat(p.get().name()).isEqualTo("Cologne");
+    }
+
+    @Test
+    void resolvesExonymViaAliasWhenNoLiteralMatch() {
+        // 'nizza' has NO literal place slug, so the alias fallback fires → Nice (FR).
+        Optional<PlaceDto> p = repo.resolveBareSlug("nizza");
+        assertThat(p).isPresent();
+        assertThat(p.get().name()).isEqualTo("Nice");
+        assertThat(p.get().countryCode()).isEqualTo("FR");
+    }
+
+    @Test
+    void topCitiesOfCountryArePopulationDescending() {
+        List<PlaceDto> de = repo.topCitiesOf("DE", 5);
+        assertThat(de).hasSize(5);
+        assertThat(de.get(0).name()).isEqualTo("Berlin");
+        assertThat(de).isSortedAccordingTo((a, b) -> Long.compare(b.pop(), a.pop()));
+    }
+
+    @Test
+    void topWorldCitiesLeadsWithMegacities() {
+        List<PlaceDto> top = repo.topWorldCities(3);
+        assertThat(top).hasSize(3);
+        assertThat(top.get(0).pop()).isGreaterThan(top.get(2).pop());
+    }
+
+    @Test
+    void countryCodeForSlugResolvesCanonicalAndAlias() {
+        assertThat(repo.countryCodeForSlug("germany")).contains("DE");
+        assertThat(repo.countryCodeForSlug("usa")).contains("US"); // alias
+        assertThat(repo.countryCodeForSlug("no-such-country")).isEmpty();
+    }
+
+    // ── Iteration 2: countries / regions / hubs / geo ────────────────────────────
+
+    @Test
+    void placeCarriesCanonicalDbSlugNotSlugifiedName() {
+        // München's canonical slug is the curated exonym "munich", NOT slugify("München").
+        assertThat(repo.resolveBareSlug("munich")).get()
+                .extracting(PlaceDto::slug).isEqualTo("munich");
+    }
+
+    @Test
+    void allCountriesDetailedIsNameSortedAndHasGermany() {
+        List<CountryDetailDto> cs = repo.allCountriesDetailed();
+        assertThat(cs).isNotEmpty();
+        assertThat(cs).isSortedAccordingTo(java.util.Comparator.comparing(CountryDetailDto::name, String::compareToIgnoreCase));
+        assertThat(cs).anyMatch(c -> c.cc().equals("DE") && c.slug().equals("germany"));
+    }
+
+    @Test
+    void regionsOfCountryAreNameSorted() {
+        List<RegionRefDto> regions = repo.regionsOf("DE", 5);
+        assertThat(regions).isNotEmpty();
+        assertThat(regions).anyMatch(r -> r.slug().equals("bavaria") && r.name().equals("Bavaria"));
+        assertThat(regions).isSortedAccordingTo(java.util.Comparator.comparing(RegionRefDto::name));
+    }
+
+    @Test
+    void citiesInRegionArePopulationDesc() {
+        List<PlaceDto> bav = repo.citiesInRegion("DE", "bavaria", 3);
+        assertThat(bav).isNotEmpty();
+        assertThat(bav.get(0).name()).isEqualTo("München");
+    }
+
+    @Test
+    void cityCountOfCountryIsLarge() {
+        assertThat(repo.cityCountOf("DE")).isGreaterThan(100_000);
+        assertThat(repo.cityCountsAll()).containsKey("DE");
+    }
+
+    @Test
+    void nearestNamedPlaceSkipsMicroDistricts() {
+        // Munich centre: the raw nearest is the "Altstadt" district; nearestNamedPlace returns
+        // the real town (pop ≥ 1000, admin1-tagged).
+        Optional<PlaceDto> p = repo.nearestNamedPlace(48.137, 11.575);
+        assertThat(p).isPresent();
+        assertThat(p.get().countryCode()).isEqualTo("DE");
+        assertThat(p.get().pop()).isGreaterThanOrEqualTo(1000);
+    }
+
+    @Test
+    void nearbyCitiesExcludesSameNameAndRanksByDistance() {
+        List<PlaceDto> near = repo.nearbyCities(48.137, 11.575, "München", 5);
+        assertThat(near).isNotEmpty().hasSizeLessThanOrEqualTo(5);
+        assertThat(near).noneMatch(p -> p.name().equals("München"));
+    }
+
+    @Test
+    void resolvePlaceLooseIsCountryFirst() {
+        Optional<ResolvedPlaceDto> spain = seo.resolvePlaceLoose("spain");
+        assertThat(spain).isPresent();
+        assertThat(spain.get().isCountry()).isTrue();
+        assertThat(spain.get().name()).isEqualTo("Spain");
+        assertThat(spain.get().slug()).isEqualTo("spain");
+        // coords = Madrid (largest ES city).
+        assertThat(spain.get().lat()).isCloseTo(40.4165, org.assertj.core.data.Offset.offset(0.5));
+    }
+
+    @Test
+    void resolvePlaceLooseFallsBackToCityExonym() {
+        Optional<ResolvedPlaceDto> nice = seo.resolvePlaceLoose("nizza");
+        assertThat(nice).isPresent();
+        assertThat(nice.get().isCountry()).isFalse();
+        assertThat(nice.get().name()).isEqualTo("Nice");
+    }
+
+    @Test
+    void resolveRegionGatesOnPlaces() {
+        Optional<ResolvedRegionDto> bav = seo.resolveRegion(List.of("germany", "bavaria"));
+        assertThat(bav).isPresent();
+        assertThat(bav.get().countryCode()).isEqualTo("DE");
+        assertThat(bav.get().regionName()).isEqualTo("Bavaria");
+        assertThat(seo.resolveRegion(List.of("germany", "not-a-real-region"))).isEmpty();
+    }
+
+    // ── Iteration 3: sitemap path generators ─────────────────────────────────────
+
+    @Test
+    void topCityPathsLeadWithShanghai() {
+        List<String> paths = repo.topCityPaths(3);
+        assertThat(paths).hasSize(3);
+        assertThat(paths.get(0)).isEqualTo("/weather/china/shanghai");
+    }
+
+    @Test
+    void topCityParamsSplitSegments() {
+        List<CityParam> params = repo.topCityParams(1);
+        assertThat(params).hasSize(1);
+        assertThat(params.get(0).country()).isEqualTo("china");
+        assertThat(params.get(0).city()).isEqualTo("shanghai");
+    }
+
+    @Test
+    void indexableCountIsStableAndLarge() {
+        assertThat(repo.indexableCityPathCount(1)).isGreaterThan(400_000);
+    }
+
+    @Test
+    void keysetPagingIsContiguousAndNonOverlapping() {
+        CityPage p1 = repo.indexableCityPathsAfter(null, 50, 1);
+        assertThat(p1.paths()).hasSize(50);
+        assertThat(p1.paths().get(0)).isEqualTo("/weather/china/shanghai");
+        assertThat(p1.next()).isNotNull();
+
+        CityPage p2 = repo.indexableCityPathsAfter(p1.next(), 50, 1);
+        assertThat(p2.paths()).hasSize(50);
+        // No overlap between consecutive keyset pages.
+        assertThat(p2.paths()).doesNotContainAnyElementsOf(p1.paths());
+    }
+
+    @Test
+    void chunkBoundariesMatchCount() {
+        long count = repo.indexableCityPathCount(1);
+        int chunkSize = 100_000;
+        List<CityCursor> bounds = repo.cityChunkBoundaries(chunkSize, 1);
+        // One boundary at each full chunk edge below the total (floor(count/chunkSize)).
+        assertThat(bounds).hasSize((int) (count / chunkSize));
+    }
+
+    @Test
+    void regionAndShadowedPathsArePresent() {
+        assertThat(repo.allRegionPaths()).contains("/weather/germany/bavaria");
+        assertThat(repo.shadowedCityPaths()).isNotEmpty();
+        assertThat(repo.cityPathsAbovePop(1_000_000, 5).get(0)).isEqualTo("/weather/china/shanghai");
+    }
+}

@@ -88,7 +88,20 @@ services:
       # Shared secret gating the keyed LLM relay (/api/v1/llm/**). UNSET → relay is 503.
       # Set it (and the same value on the clients' x-api-key) to enable the copilot relay.
       COPILOT_RELAY_TOKEN: ${COPILOT_RELAY_TOKEN:-}
-    networks: [edge]
+      # SEO/places tier: the api now OWNS the Postgres place set (JdbcTemplate). Boot-resilient
+      # (Hikari initialization-fail-timeout=-1) so a DB blip never fails startup; the /places
+      # endpoints degrade and the Next.js caller falls back to its node-postgres path (ADR-0003).
+      POSTGRES_HOST: postgres          # service name on the internal network
+      POSTGRES_PORT: "5432"            # in-network port (NOT the host publish)
+      POSTGRES_DB: ${POSTGRES_DB:-skycast}
+      POSTGRES_USER: ${POSTGRES_USER:-skycast}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
+      POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-10}
+    # edge: reachable via the nginx proxy (/api/v1/*). internal: reach postgres for the SEO tier.
+    networks: [edge, internal]
+    depends_on:
+      postgres:
+        condition: service_healthy
     restart: unless-stopped
 
   # BACKEND — Weathervio's /api/* tier; talks to Postgres directly (as does
@@ -112,7 +125,12 @@ services:
       # old-space (~2 GB) OOMs mid-warm, so lift the heap. Drop once the SEO→Postgres
       # cutover removes the in-memory set. Prod hosts (≥4 GB) tolerate this comfortably.
       NODE_OPTIONS: --max-old-space-size=3072
-      POSTGRES_HOST: postgres          # service name on the internal network
+      # PRIMARY data tier = the Java backend. Server-side, ALL weather-provider access routes
+      # through its keyless passthrough (/api/v1/om/*, /ext/*) and ALL place/SEO queries through
+      # /api/v1/places/* — so the Next server never calls Open-Meteo/MET or Postgres directly when
+      # this is set. node-postgres (POSTGRES_* below) stays only as the graceful fallback (ADR-0003).
+      WEATHERVIO_BACKEND_ORIGIN: http://api:8080
+      POSTGRES_HOST: postgres          # service name on the internal network (fallback only)
       POSTGRES_PORT: "5432"            # in-network port (NOT the host publish)
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
       POSTGRES_USER: ${POSTGRES_USER:-skycast}
@@ -151,6 +169,10 @@ services:
       # Same in-memory SEO/travel pre-warm as the backend tier — lift the heap above the
       # ~2 GB default so boot doesn't OOM (see the backend NODE_OPTIONS note above).
       NODE_OPTIONS: --max-old-space-size=4096
+      # PRIMARY data tier = the Java backend (edge network, service name `api`). The DB-less
+      # frontend proxies weather (/om/*, /ext/*) AND place/SEO data (/places/*) through Java, so
+      # it needs no Postgres of its own. Reached over the edge network via the compose DNS name.
+      WEATHERVIO_BACKEND_ORIGIN: http://api:8080
     env_file:
       - path: ./web/.env.local
         required: false

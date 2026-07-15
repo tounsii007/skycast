@@ -13,6 +13,10 @@ import "server-only";
 import { query } from "./pool";
 import { countrySlugFromCode } from "@/lib/slug";
 import type { City } from "@/lib/world-cities";
+import * as placesApi from "@/lib/api/places";
+// PRIMARY = the Java backend's /api/v1/places tier (placesApi.*). Each exported function tries
+// Java first and falls back to the node-postgres query below ONLY when the backend is unset or
+// unreachable (client returns null) — ADR-0003: the app must still resolve/render without it.
 
 interface PlaceRow {
   name: string;
@@ -113,6 +117,11 @@ export async function resolveCountryCity(
  *  populous of that name worldwide, exonym fallback); 2 = country/city; 3 =
  *  country/region/city (region disambiguates a same-name collision). */
 export async function resolveCityDb(segments: string[]): Promise<City | null> {
+  if (placesApi.placesApiConfigured()) {
+    const viaJava = await placesApi.resolveCity(segments);
+    if (viaJava) return viaJava; // Java resolved it (PlaceJson ⊇ City)
+    // null = backend down OR genuine miss; fall through to the SQL twin (same data) to be safe.
+  }
   if (segments.length === 1) return resolveBareSlug(segments[0]);
   if (segments.length === 2) return resolveCountryCity(segments[0], segments[1]);
   if (segments.length === 3) return resolveCountryCity(segments[0], segments[2], segments[1]);
@@ -148,6 +157,10 @@ export function sitemapMinPop(): number {
 /** How many distinct INDEXABLE city pages exist — primary (non-shadowed) places at/above
  *  the sitemap population floor. Drives sitemap chunk counting. */
 export async function indexableCityPathCount(): Promise<number> {
+  if (placesApi.placesApiConfigured()) {
+    const n = await placesApi.indexableCityPathCount();
+    if (n != null) return n;
+  }
   const r = await query<{ n: string }>(
     // DEDUPE by (country_code, slug): same-named places in one country collapse to ONE
     // /weather/<c>/<slug> URL (the page folds them to the most-populous anyway), so the
@@ -178,6 +191,10 @@ export async function indexableCityPathsAfter(
   cursor: CityCursor | null,
   limit: number,
 ): Promise<{ paths: string[]; next: CityCursor | null }> {
+  if (placesApi.placesApiConfigured()) {
+    const page = await placesApi.indexableCityPathsAfter(cursor, limit);
+    if (page) return { paths: page.paths, next: page.next };
+  }
   // The floor ($4/$2) is a bound param so a raised SITEMAP_MIN_POP applies to every page.
   const floor = sitemapMinPop();
   const floorP = cursor ? "$4" : "$2";
@@ -231,23 +248,28 @@ const _boundaries = new Map<number, Promise<CityCursor[]>>();
 export function cityChunkBoundaries(chunkSize: number): Promise<CityCursor[]> {
   let p = _boundaries.get(chunkSize);
   if (!p) {
-    p = query<{ population: string; id: string }>(
-      // Boundaries over the DEDUPED set (one row per country_code+slug, lowest id) so the
-      // chunk edges line up with indexableCityPathsAfter's deduped stream.
-      `SELECT population, id FROM (
-         SELECT p.population, p.id, row_number() OVER (ORDER BY p.population DESC, p.id) AS rn
-           FROM places p WHERE NOT p.is_shadowed AND p.population >= $2
-             AND NOT EXISTS (SELECT 1 FROM places p2
-                   WHERE p2.country_code = p.country_code AND p2.slug = p.slug
-                     AND NOT p2.is_shadowed AND p2.population >= $2 AND p2.id < p.id)
-       ) t WHERE rn % $1 = 0 ORDER BY rn`,
-      [chunkSize, sitemapMinPop()],
-    )
-      .then((rows) => rows.map((r) => ({ pop: Number(r.population), id: Number(r.id) })))
-      .catch((e) => {
-        _boundaries.delete(chunkSize);
-        throw e;
-      });
+    p = (async () => {
+      if (placesApi.placesApiConfigured()) {
+        const b = await placesApi.cityChunkBoundaries(chunkSize);
+        if (b) return b;
+      }
+      const rows = await query<{ population: string; id: string }>(
+        // Boundaries over the DEDUPED set (one row per country_code+slug, lowest id) so the
+        // chunk edges line up with indexableCityPathsAfter's deduped stream.
+        `SELECT population, id FROM (
+           SELECT p.population, p.id, row_number() OVER (ORDER BY p.population DESC, p.id) AS rn
+             FROM places p WHERE NOT p.is_shadowed AND p.population >= $2
+               AND NOT EXISTS (SELECT 1 FROM places p2
+                     WHERE p2.country_code = p.country_code AND p2.slug = p.slug
+                       AND NOT p2.is_shadowed AND p2.population >= $2 AND p2.id < p.id)
+         ) t WHERE rn % $1 = 0 ORDER BY rn`,
+        [chunkSize, sitemapMinPop()],
+      );
+      return rows.map((r) => ({ pop: Number(r.population), id: Number(r.id) }));
+    })().catch((e) => {
+      _boundaries.delete(chunkSize);
+      throw e;
+    });
     _boundaries.set(chunkSize, p);
   }
   return p;
@@ -324,6 +346,10 @@ export async function nearestCityToCoord(lat: number, lon: number): Promise<City
  *  the city centre (e.g. "Oberstadt" instead of "Marburg an der Lahn"); the population +
  *  region_slug filter skips those and returns the actual town. */
 export async function nearestNamedPlace(lat: number, lon: number): Promise<City | null> {
+  if (placesApi.placesApiConfigured()) {
+    const viaJava = await placesApi.nearestNamedPlace(lat, lon);
+    if (viaJava) return viaJava;
+  }
   const cosLat = Math.max(0.05, Math.cos(lat * DEG));
   for (const d of [0.25, 1.0, 3.0]) {
     const rows = await query<PlaceRow>(
@@ -371,6 +397,10 @@ export async function resolveRegion(segments: string[]): Promise<ResolvedRegion 
 
 /** English admin1 display name for a region slug, or the slug as fallback. */
 export async function regionDisplayName(countryCode: string, regionSlug: string): Promise<string> {
+  if (placesApi.placesApiConfigured()) {
+    const viaJava = await placesApi.regionDisplayName(countryCode, regionSlug);
+    if (viaJava != null) return viaJava;
+  }
   const rows = await query<{ name: string }>(
     `SELECT name FROM regions WHERE country_code = $1 AND slug = $2 LIMIT 1`,
     [countryCode, regionSlug],

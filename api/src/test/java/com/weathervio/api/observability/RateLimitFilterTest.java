@@ -116,6 +116,42 @@ class RateLimitFilterTest {
     }
 
     @Test
+    void internalPlacesCallsAreExemptFromRateLimit() throws Exception {
+        // The SEO/places API is server-to-server: a direct call from a private peer with no proxy
+        // header must NOT be throttled, even far past the burst.
+        RateLimitFilter filter = new RateLimitFilter(props(true, 60, 1), MAPPER);
+        FilterChain chain = mock(FilterChain.class);
+        String placesUri = ApiPaths.API_V1 + "/places/top-world";
+
+        for (int i = 0; i < 10; i++) {
+            MockHttpServletResponse res = new MockHttpServletResponse();
+            filter.doFilter(request(placesUri, "172.20.0.5"), res, chain); // Docker private range
+            assertThat(res.getStatus()).isEqualTo(200);
+        }
+        assertThat(filter.trackedClients()).isZero(); // never entered the bucket store
+        verify(chain, times(10)).doFilter(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void proxiedPlacesCallsStayRateLimited() throws Exception {
+        // A /places hit that arrived via nginx carries X-Forwarded-For → it is PUBLIC traffic and
+        // stays limited by the real client IP.
+        RateLimitFilter filter = new RateLimitFilter(props(true, 60, 1), MAPPER);
+        FilterChain chain = mock(FilterChain.class);
+        String placesUri = ApiPaths.API_V1 + "/places/top-world";
+
+        MockHttpServletRequest first = request(placesUri, "172.20.0.5");
+        first.addHeader("X-Forwarded-For", "203.0.113.99");
+        filter.doFilter(first, new MockHttpServletResponse(), chain); // consume the single token
+
+        MockHttpServletRequest second = request(placesUri, "172.20.0.5");
+        second.addHeader("X-Forwarded-For", "203.0.113.99");
+        MockHttpServletResponse res = new MockHttpServletResponse();
+        filter.doFilter(second, res, chain);
+        assertThat(res.getStatus()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS.value());
+    }
+
+    @Test
     void disabledFilterNeverThrottles() throws Exception {
         RateLimitFilter filter = new RateLimitFilter(props(false, 1, 1), MAPPER);
         FilterChain chain = mock(FilterChain.class);

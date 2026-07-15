@@ -14,6 +14,26 @@ spring:
   threads:
     virtual:
       enabled: true
+  # Postgres DataSource for the SEO/places tier (JdbcTemplate). Env-driven; the URL is
+  # assembled from the same POSTGRES_* vars the compose file injects. BOOT-RESILIENT:
+  # Hikari initialization-fail-timeout=-1 means a down/unreachable DB does NOT fail app
+  # startup (the api tier historically deployed at the edge WITHOUT Postgres) — connections
+  # are acquired lazily and the repository degrades gracefully so the Next.js caller falls
+  # back. Never run schema init from here (the DB is loaded out-of-band by `npm run db:load`).
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:skycast}
+    username: ${POSTGRES_USER:skycast}
+    password: ${POSTGRES_PASSWORD:skycast}
+    hikari:
+      pool-name: places-pool
+      maximum-pool-size: ${POSTGRES_POOL_MAX:10}
+      minimum-idle: 0
+      connection-timeout: 5000
+      validation-timeout: 3000
+      initialization-fail-timeout: -1
+  sql:
+    init:
+      mode: never
   # RestClient request-factory timeouts (Apache HttpClient 5 under the hood).
   http:
     client:
@@ -167,6 +187,13 @@ springdoc:
 # `providers` indicator, and resilience4j/JVM metrics are still recorded through Micrometer for an
 # internal scrape. `/actuator/info` surfaces provider ids + breaker states (no URLs/env).
 management:
+  # The api also serves the (DB-less) weather aggregation, and historically deploys at the edge
+  # WITHOUT Postgres — so the DataSource must NOT drag the aggregate /actuator/health to DOWN
+  # (the container healthcheck greps for "UP"). DB availability is handled by graceful degradation
+  # + the Next.js node-postgres fallback, and Postgres has its own compose healthcheck.
+  health:
+    db:
+      enabled: false
   endpoints:
     web:
       exposure:

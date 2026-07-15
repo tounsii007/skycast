@@ -1,0 +1,420 @@
+package com.weathervio.api.persistence;
+
+import com.weathervio.api.dto.CityCursor;
+import com.weathervio.api.dto.CityPage;
+import com.weathervio.api.dto.CityParam;
+import com.weathervio.api.dto.CountryDetailDto;
+import com.weathervio.api.dto.PlaceDto;
+import com.weathervio.api.dto.RegionRefDto;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.stereotype.Repository;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * SQL access to the SEO place set (Postgres {@code places}/{@code countries}/{@code regions}/
+ * {@code place_aliases}). Direct port of the hand-tuned queries in the Next.js
+ * {@code web/src/lib/db/seo.ts} — same semantics: most-populous wins a same-name collision
+ * (the loader marks non-primary same-(country,slug) rows {@code is_shadowed}), exonyms via
+ * {@code place_aliases}, region disambiguation via {@code region_slug}.
+ *
+ * Raw SQL (JdbcTemplate), NOT JPA: the query set uses keyset pagination, window functions
+ * and NOT-EXISTS dedup that an ORM would fight. Every method is READ-ONLY.
+ */
+@Repository
+@RequiredArgsConstructor
+@Slf4j
+public class PlaceRepository {
+
+    private final JdbcTemplate jdbc;
+
+    // name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed → PlaceDto.
+    private static final String COLS =
+            "name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed";
+
+    private static final RowMapper<PlaceDto> PLACE = (rs, i) -> {
+        String region = rs.getString("region_slug");
+        return new PlaceDto(
+                rs.getString("name"),
+                rs.getString("country_code"),
+                rs.getDouble("latitude"),
+                rs.getDouble("longitude"),
+                rs.getLong("population"),
+                (region == null || region.isEmpty()) ? null : region,
+                rs.getString("slug"),
+                rs.getBoolean("is_shadowed"));
+    };
+
+    // Radians-per-degree + great-circle distance (mirrors db/seo.ts haversine) for the
+    // in-JVM re-ranking of a bbox candidate window.
+    private static final double DEG = Math.PI / 180;
+
+    static double haversine(double aLat, double aLon, double bLat, double bLon) {
+        double dLat = (bLat - aLat) * DEG;
+        double dLon = (bLon - aLon) * DEG;
+        double s = Math.pow(Math.sin(dLat / 2), 2)
+                + Math.cos(aLat * DEG) * Math.cos(bLat * DEG) * Math.pow(Math.sin(dLon / 2), 2);
+        return 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+    }
+
+    // Common short-form country aliases → ISO code (mirror web/src/lib/db/seo.ts).
+    private static final Map<String, String> COUNTRY_ALIASES = Map.of(
+            "usa", "US", "us", "US", "uk", "GB", "uae", "AE", "south-korea", "KR",
+            "north-korea", "KP", "russia", "RU", "czechia", "CZ", "czech-republic", "CZ");
+
+    // country slug → ISO code, cached once per process (~252 rows + aliases). Loaded lazily;
+    // a failed load is NOT cached (the DB may be transiently down at first touch).
+    private volatile Map<String, String> ccBySlug;
+
+    private Map<String, String> ccBySlug() {
+        Map<String, String> m = ccBySlug;
+        if (m != null) return m;
+        Map<String, String> loaded = new ConcurrentHashMap<>();
+        jdbc.query("SELECT slug, code FROM countries",
+                (rs) -> { loaded.put(rs.getString("slug"), rs.getString("code")); });
+        loaded.putAll(COUNTRY_ALIASES);
+        ccBySlug = loaded;
+        return loaded;
+    }
+
+    /** country slug ('germany', 'usa') → ISO code ('DE', 'US'), or empty. */
+    public Optional<String> countryCodeForSlug(String slug) {
+        return Optional.ofNullable(ccBySlug().get(slug));
+    }
+
+    /** Most-populous place of a bare slug worldwide, else its exonym. Mirrors resolveBareSlug. */
+    public Optional<PlaceDto> resolveBareSlug(String slug) {
+        List<PlaceDto> rows = jdbc.query(
+                "SELECT " + COLS + " FROM places WHERE slug = ? ORDER BY population DESC LIMIT 1",
+                PLACE, slug);
+        if (!rows.isEmpty()) return Optional.of(rows.get(0));
+        List<PlaceDto> alias = jdbc.query(
+                "SELECT " + placeCols("p") + " FROM place_aliases a JOIN places p ON p.id = a.place_id"
+                        + " WHERE a.alias_slug = ? ORDER BY p.population DESC LIMIT 1",
+                PLACE, slug);
+        return alias.isEmpty() ? Optional.empty() : Optional.of(alias.get(0));
+    }
+
+    /** Resolve country/city (+ optional region) → a place. Mirrors resolveCountryCity. */
+    public Optional<PlaceDto> resolveCountryCity(String countrySlug, String citySlug, String regionSlug) {
+        Optional<String> cc = countryCodeForSlug(countrySlug);
+        if (cc.isEmpty()) return Optional.empty();
+        if (regionSlug != null && !regionSlug.isEmpty()) {
+            List<PlaceDto> r = jdbc.query(
+                    "SELECT " + COLS + " FROM places WHERE country_code = ? AND slug = ? AND region_slug = ?"
+                            + " ORDER BY population DESC LIMIT 1",
+                    PLACE, cc.get(), citySlug, regionSlug);
+            if (!r.isEmpty()) return Optional.of(r.get(0));
+        }
+        List<PlaceDto> rows = jdbc.query(
+                "SELECT " + COLS + " FROM places WHERE country_code = ? AND slug = ? ORDER BY population DESC LIMIT 1",
+                PLACE, cc.get(), citySlug);
+        if (!rows.isEmpty()) return Optional.of(rows.get(0));
+        List<PlaceDto> alias = jdbc.query(
+                "SELECT " + placeCols("p") + " FROM place_aliases a JOIN places p ON p.id = a.place_id"
+                        + " WHERE a.country_code = ? AND a.alias_slug = ? ORDER BY p.population DESC LIMIT 1",
+                PLACE, cc.get(), citySlug);
+        return alias.isEmpty() ? Optional.empty() : Optional.of(alias.get(0));
+    }
+
+    /** Top-N most-populous places worldwide (pop-desc). Mirrors topWorldCities. */
+    public List<PlaceDto> topWorldCities(int n) {
+        return jdbc.query("SELECT " + COLS + " FROM places ORDER BY population DESC LIMIT ?", PLACE, n);
+    }
+
+    /** Top-N most-populous places of a country (pop-desc). Mirrors topCitiesOf. */
+    public List<PlaceDto> topCitiesOf(String countryCode, int n) {
+        return jdbc.query(
+                "SELECT " + COLS + " FROM places WHERE country_code = ? ORDER BY population DESC LIMIT ?",
+                PLACE, countryCode, n);
+    }
+
+    // ── country metadata (code → English name + canonical slug) ──────────────────
+    // countries.name/slug are the authoritative English name + slugify(name) — verified
+    // identical to the front-end's Intl.DisplayNames('en') + slugify. Cached once (~252 rows).
+    private volatile Map<String, String[]> countryByCode; // code → [name, slug]
+
+    private Map<String, String[]> countryByCode() {
+        Map<String, String[]> m = countryByCode;
+        if (m != null) return m;
+        Map<String, String[]> loaded = new ConcurrentHashMap<>();
+        jdbc.query("SELECT code, name, slug FROM countries", (rs) -> {
+            String code = rs.getString("code");
+            if (code != null) loaded.put(code, new String[]{rs.getString("name"), rs.getString("slug")});
+        });
+        countryByCode = loaded;
+        return loaded;
+    }
+
+    /** English display name for an ISO-2 code (countries.name), or the code itself. */
+    public String countryName(String cc) {
+        String[] a = countryByCode().get(cc);
+        return (a != null && a[0] != null && !a[0].isEmpty()) ? a[0] : cc;
+    }
+
+    /** Canonical country slug for an ISO-2 code (countries.slug), or empty. */
+    public Optional<String> countrySlug(String cc) {
+        String[] a = countryByCode().get(cc);
+        return (a != null && a[1] != null && !a[1].isEmpty()) ? Optional.of(a[1]) : Optional.empty();
+    }
+
+    /** Distinct canonical country slugs that have ≥1 place (sitemap + SSG). Mirrors allCountrySlugs. */
+    public List<String> allCountrySlugs() {
+        return jdbc.query(
+                "SELECT DISTINCT c.slug FROM places p JOIN countries c ON c.code = p.country_code"
+                        + " WHERE c.slug IS NOT NULL AND c.slug <> '' ORDER BY c.slug",
+                (rs, i) -> rs.getString(1));
+    }
+
+    /** Every country as {slug,name,cc,lat,lon} (coords = its most-populous place), name-sorted.
+     *  Mirrors allCountriesDetailed. */
+    public List<CountryDetailDto> allCountriesDetailed() {
+        List<CountryDetailDto> rows = jdbc.query(
+                "SELECT DISTINCT ON (p.country_code) p.country_code, p.latitude, p.longitude, c.name, c.slug"
+                        + " FROM places p JOIN countries c ON c.code = p.country_code"
+                        + " ORDER BY p.country_code, p.population DESC",
+                (rs, i) -> new CountryDetailDto(
+                        rs.getString("slug"), rs.getString("name"), rs.getString("country_code"),
+                        rs.getDouble("latitude"), rs.getDouble("longitude")));
+        rows = new ArrayList<>(rows);
+        rows.sort(Comparator.comparing(CountryDetailDto::name, Comparator.nullsLast(String::compareToIgnoreCase)));
+        return rows;
+    }
+
+    /** Distinct-place count per country ({@code count(DISTINCT slug)}) for the WHOLE set in ONE
+     *  query — the /cities directory needs every country's coverage; a per-country round-trip
+     *  would be ~200 queries. Mirrors cityCountOf applied across all countries. */
+    public Map<String, Integer> cityCountsAll() {
+        Map<String, Integer> m = new ConcurrentHashMap<>();
+        jdbc.query("SELECT country_code, count(DISTINCT slug) AS n FROM places GROUP BY country_code",
+                (rs) -> {
+                    String cc = rs.getString("country_code");
+                    if (cc != null) m.put(cc, rs.getInt("n"));
+                });
+        return m;
+    }
+
+    /** Distinct-place count for one country. Mirrors cityCountOf. */
+    public int cityCountOf(String countryCode) {
+        Integer n = jdbc.queryForObject(
+                "SELECT count(DISTINCT slug) FROM places WHERE country_code = ?", Integer.class, countryCode);
+        return n == null ? 0 : n;
+    }
+
+    /** Admin1 regions of a country that have ≥1 place, name-sorted, top-N. Mirrors regionsOf. */
+    public List<RegionRefDto> regionsOf(String countryCode, int n) {
+        return jdbc.query(
+                "SELECT DISTINCT r.slug, r.name FROM places p"
+                        + " JOIN regions r ON r.country_code = p.country_code AND r.slug = p.region_slug"
+                        + " WHERE p.country_code = ? AND p.region_slug <> '' ORDER BY r.name LIMIT ?",
+                (rs, i) -> new RegionRefDto(rs.getString("slug"), rs.getString("name")),
+                countryCode, n);
+    }
+
+    /** Top-N most-populous places of an admin1 region. Mirrors citiesInRegion. */
+    public List<PlaceDto> citiesInRegion(String countryCode, String regionSlug, int n) {
+        return jdbc.query(
+                "SELECT " + COLS + " FROM places WHERE country_code = ? AND region_slug = ?"
+                        + " ORDER BY population DESC LIMIT ?",
+                PLACE, countryCode, regionSlug, n);
+    }
+
+    /** Region display name IF the region exists AND has ≥1 place — else empty (the hub 404s).
+     *  Mirrors resolveRegion's existence gate. */
+    public Optional<String> regionNameIfHasPlaces(String countryCode, String regionSlug) {
+        List<String> rows = jdbc.query(
+                "SELECT r.name FROM regions r WHERE r.country_code = ? AND r.slug = ?"
+                        + " AND EXISTS (SELECT 1 FROM places p WHERE p.country_code = ? AND p.region_slug = ?) LIMIT 1",
+                (rs, i) -> rs.getString(1), countryCode, regionSlug, countryCode, regionSlug);
+        return rows.isEmpty() ? Optional.empty() : Optional.of(rows.get(0) == null ? "" : rows.get(0));
+    }
+
+    /** English admin1 display name for a region slug, or the slug as fallback. Mirrors regionDisplayName. */
+    public String regionDisplayName(String countryCode, String regionSlug) {
+        List<String> rows = jdbc.query(
+                "SELECT name FROM regions WHERE country_code = ? AND slug = ? LIMIT 1",
+                (rs, i) -> rs.getString(1), countryCode, regionSlug);
+        String name = rows.isEmpty() ? null : rows.get(0);
+        return (name == null || name.isEmpty()) ? regionSlug : name;
+    }
+
+    // ── Geo proximity (internal linking) ─────────────────────────────────────────
+    // A cos-lat-corrected bbox window (widened once if sparse) fetched via the places_lat_lon
+    // index, then haversine-ranked in the JVM. Direct port of db/seo.ts nearbyCities /
+    // nearestCityToCoord / nearestNamedPlace.
+
+    /** Nearest OTHER places to a coordinate (excluding the same NAME), haversine-ranked. */
+    public List<PlaceDto> nearbyCities(double lat, double lon, String excludeName, int n) {
+        double cosLat = Math.max(0.05, Math.cos(lat * DEG));
+        for (double d : new double[]{1.6, 5}) {
+            List<PlaceDto> rows = jdbc.query(
+                    "SELECT " + COLS + " FROM places"
+                            + " WHERE latitude BETWEEN ? AND ? AND longitude BETWEEN ? AND ? AND name <> ?"
+                            + " ORDER BY (latitude - ?) ^ 2 + ((longitude - ?) * ?) ^ 2 ASC LIMIT 300",
+                    PLACE, lat - d, lat + d, lon - d / cosLat, lon + d / cosLat,
+                    excludeName == null ? "" : excludeName, lat, lon, cosLat);
+            if (rows.size() >= n || d == 5) {
+                return rows.stream()
+                        .sorted(Comparator.comparingDouble(b -> haversine(lat, lon, b.lat(), b.lon())))
+                        .limit(n).toList();
+            }
+        }
+        return List.of();
+    }
+
+    /** The single nearest place to arbitrary coordinates. Mirrors nearestCityToCoord. */
+    public Optional<PlaceDto> nearestCityToCoord(double lat, double lon) {
+        double cosLat = Math.max(0.05, Math.cos(lat * DEG));
+        for (double d : new double[]{1.2, 6}) {
+            List<PlaceDto> rows = jdbc.query(
+                    "SELECT " + COLS + " FROM places"
+                            + " WHERE latitude BETWEEN ? AND ? AND longitude BETWEEN ? AND ?"
+                            + " ORDER BY (latitude - ?) ^ 2 + ((longitude - ?) * ?) ^ 2 ASC LIMIT 60",
+                    PLACE, lat - d, lat + d, lon - d / cosLat, lon + d / cosLat, lat, lon, cosLat);
+            if (!rows.isEmpty()) {
+                return rows.stream().min(Comparator.comparingDouble(b -> haversine(lat, lon, b.lat(), b.lon())));
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** Nearest REAL town/city (population ≥ 1000 AND admin1-tagged) to a coordinate — skips the
+     *  micro districts that sit closer than the city centre. Mirrors nearestNamedPlace. */
+    public Optional<PlaceDto> nearestNamedPlace(double lat, double lon) {
+        double cosLat = Math.max(0.05, Math.cos(lat * DEG));
+        for (double d : new double[]{0.25, 1.0, 3.0}) {
+            List<PlaceDto> rows = jdbc.query(
+                    "SELECT " + COLS + " FROM places"
+                            + " WHERE latitude BETWEEN ? AND ? AND longitude BETWEEN ? AND ?"
+                            + " AND region_slug IS NOT NULL AND population >= 1000"
+                            + " ORDER BY (latitude - ?) ^ 2 + ((longitude - ?) * ?) ^ 2 ASC LIMIT 30",
+                    PLACE, lat - d, lat + d, lon - d / cosLat, lon + d / cosLat, lat, lon, cosLat);
+            if (!rows.isEmpty()) {
+                return rows.stream().min(Comparator.comparingDouble(b -> haversine(lat, lon, b.lat(), b.lon())));
+            }
+        }
+        return Optional.empty();
+    }
+
+    // ── Sitemap path generators ──────────────────────────────────────────────────
+    // Paths are assembled IN SQL ('/weather/' || c.slug || '/' || p.slug) — c.slug is the
+    // canonical country slug (== the front-end's countrySlugFromCode), verified equal. All
+    // streams are keyed off the places_indexable / places_pop partial indexes.
+
+    // The dedupe predicate shared by count / keyset / boundaries: keep only the lowest-id
+    // primary row of each (country_code, slug) group at/above the floor — so the three agree.
+    private static final String DEDUP =
+            " AND NOT EXISTS (SELECT 1 FROM places p2 WHERE p2.country_code = p.country_code"
+                    + " AND p2.slug = p.slug AND NOT p2.is_shadowed AND p2.population >= ? AND p2.id < p.id)";
+
+    /** Every region-hub path (`/weather/<country>/<region>`) with ≥1 place. Mirrors allRegionPaths. */
+    public List<String> allRegionPaths() {
+        return jdbc.query(
+                "SELECT DISTINCT '/weather/' || c.slug || '/' || p.region_slug AS path"
+                        + " FROM places p JOIN countries c ON c.code = p.country_code"
+                        + " WHERE p.region_slug IS NOT NULL AND p.region_slug <> ''",
+                (rs, i) -> rs.getString("path"));
+    }
+
+    /** Top-N canonical city paths by population (primary/non-shadowed per (country,slug)). */
+    public List<String> topCityPaths(int n) {
+        return jdbc.query(
+                "SELECT '/weather/' || c.slug || '/' || p.slug AS path FROM places p"
+                        + " JOIN countries c ON c.code = p.country_code WHERE NOT p.is_shadowed"
+                        + " ORDER BY p.population DESC, p.id LIMIT ?",
+                (rs, i) -> rs.getString("path"), n);
+    }
+
+    /** Top-N canonical city paths as {country, city} segments for generateStaticParams. Mirrors
+     *  topCityParams (deduped top-N by population). */
+    public List<CityParam> topCityParams(int n) {
+        return jdbc.query(
+                "SELECT c.slug AS cs, p.slug AS city FROM places p"
+                        + " JOIN countries c ON c.code = p.country_code WHERE NOT p.is_shadowed"
+                        + " ORDER BY p.population DESC, p.id LIMIT ?",
+                (rs, i) -> new CityParam(rs.getString("cs"), rs.getString("city")), n);
+    }
+
+    /** Up to `cap` canonical city paths, pop-desc, ALL with population >= minPop. Mirrors cityPathsAbovePop. */
+    public List<String> cityPathsAbovePop(long minPop, int cap) {
+        return jdbc.query(
+                "SELECT '/weather/' || c.slug || '/' || p.slug AS path FROM places p"
+                        + " JOIN countries c ON c.code = p.country_code"
+                        + " WHERE NOT p.is_shadowed AND p.population >= ? ORDER BY p.population DESC, p.id LIMIT ?",
+                (rs, i) -> rs.getString("path"), minPop, cap);
+    }
+
+    /** Region-qualified 3-level paths for SHADOWED same-name twins (deduped). Mirrors shadowedCityPaths. */
+    public List<String> shadowedCityPaths() {
+        return jdbc.query(
+                "SELECT DISTINCT '/weather/' || c.slug || '/' || p.region_slug || '/' || p.slug AS path"
+                        + " FROM places p JOIN countries c ON c.code = p.country_code"
+                        + " WHERE p.is_shadowed AND p.region_slug IS NOT NULL AND p.region_slug <> ''",
+                (rs, i) -> rs.getString("path"));
+    }
+
+    /** Count of distinct INDEXABLE city pages (primary, population >= floor). Mirrors indexableCityPathCount. */
+    public long indexableCityPathCount(long floor) {
+        Long n = jdbc.queryForObject(
+                "SELECT count(*) FROM places p WHERE NOT p.is_shadowed AND p.population >= ?" + DEDUP,
+                Long.class, floor, floor);
+        return n == null ? 0 : n;
+    }
+
+    /** Next keyset page of indexable city paths after `cursor` (null = first page), ordered
+     *  population DESC, id ASC. Mirrors indexableCityPathsAfter. */
+    public CityPage indexableCityPathsAfter(CityCursor cursor, int limit, long floor) {
+        String sql = "SELECT '/weather/' || c.slug || '/' || p.slug AS path, p.population AS pop, p.id AS id"
+                + " FROM places p JOIN countries c ON c.code = p.country_code"
+                + " WHERE NOT p.is_shadowed AND p.population >= ?"
+                + (cursor != null ? " AND (p.population < ? OR (p.population = ? AND p.id > ?))" : "")
+                + DEDUP
+                + " ORDER BY p.population DESC, p.id LIMIT ?";
+        Object[] args = (cursor != null)
+                ? new Object[]{floor, cursor.pop(), cursor.pop(), cursor.id(), floor, limit}
+                : new Object[]{floor, floor, limit};
+        List<Object[]> rows = jdbc.query(sql,
+                (rs, i) -> new Object[]{rs.getString("path"), rs.getLong("pop"), rs.getLong("id")}, args);
+        List<String> paths = new ArrayList<>(rows.size());
+        for (Object[] r : rows) paths.add((String) r[0]);
+        CityCursor next = null;
+        if (rows.size() == limit && !rows.isEmpty()) {
+            Object[] last = rows.get(rows.size() - 1);
+            next = new CityCursor((long) last[1], (long) last[2]);
+        }
+        return new CityPage(paths, next);
+    }
+
+    /** Keyset START cursors before each chunk of size `chunkSize`. Mirrors cityChunkBoundaries.
+     *  Cached per (chunkSize, floor). */
+    private final Map<String, List<CityCursor>> boundaryCache = new ConcurrentHashMap<>();
+
+    public List<CityCursor> cityChunkBoundaries(int chunkSize, long floor) {
+        return boundaryCache.computeIfAbsent(chunkSize + ":" + floor, k -> jdbc.query(
+                "SELECT population, id FROM ("
+                        + "  SELECT p.population, p.id, row_number() OVER (ORDER BY p.population DESC, p.id) AS rn"
+                        + "    FROM places p WHERE NOT p.is_shadowed AND p.population >= ?" + DEDUP
+                        + " ) t WHERE rn % ? = 0 ORDER BY rn",
+                (rs, i) -> new CityCursor(rs.getLong("population"), rs.getLong("id")),
+                floor, floor, chunkSize));
+    }
+
+    // COLS with a table alias prefix (for the place_aliases JOINs).
+    private static String placeCols(String alias) {
+        String[] parts = COLS.split(", ");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) sb.append(", ");
+            sb.append(alias).append('.').append(parts[i]);
+        }
+        return sb.toString();
+    }
+}
