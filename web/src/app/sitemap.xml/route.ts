@@ -33,8 +33,8 @@ export async function GET(): Promise<Response> {
   ).toISOString();
 
   const files: string[] = ["core-0"];
-  for (const cat of nonCityCategories()) {
-    const chunks = categoryChunkCount(cat.key);
+  for (const cat of await nonCityCategories()) {
+    const chunks = await categoryChunkCount(cat.key);
     for (let i = 0; i < chunks; i++) files.push(`${cat.key}-${i}`);
   }
   // City bulk (0 when the place store is unreachable — graceful).

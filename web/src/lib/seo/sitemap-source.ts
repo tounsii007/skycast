@@ -10,8 +10,8 @@ import {
   topWorldCities,
   topCityPaths,
   cityPathsAbovePop,
-  citySlug,
-} from "@/lib/seo/locations";
+} from "@/lib/db/seo";
+import { citySlug } from "@/lib/seo/place-format";
 import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
@@ -69,15 +69,22 @@ const MAP_LAYERS = ["rain", "wind", "clouds", "temperature", "lightning"];
 const NEWS_TOPICS = ["weather", "heatwave-europe", "storm-germany"];
 
 // Built once (the source arrays are large) and memoized for the whole build/revalidation.
-let cachedCategories: SitemapCategory[] | null = null;
+let cachedCategories: Promise<SitemapCategory[]> | null = null;
 // The subset of EN paths that have /<lang>/ variants — these entries carry hreflang
 // <xhtml:link> alternates instead of being emitted as N separate localized URLs.
 let cachedLocalizable: Set<string> | null = null;
 
-function buildCategories(): SitemapCategory[] {
+// Memoize the PROMISE (the source arrays now stream from the Java-primary lib/db/seo), so the
+// whole build/revalidation shares one computation.
+function buildCategories(): Promise<SitemapCategory[]> {
   if (cachedCategories) return cachedCategories;
+  cachedCategories = computeCategories();
+  return cachedCategories;
+}
+
+async function computeCategories(): Promise<SitemapCategory[]> {
   const localizable = new Set<string>();
-  const countrySlugs = allCountrySlugs();
+  const countrySlugs = await allCountrySlugs();
 
   // Countries (⭐⭐⭐⭐⭐) — localizable hubs.
   const countries: string[] = [];
@@ -96,18 +103,18 @@ function buildCategories(): SitemapCategory[] {
   for (const a of ACTIVITIES) bestWeather.push(`/best-weather-for-${a}`);
 
   // Top cities are localizable (bounded) — declared before the category builds use them.
-  for (const p of topCityPaths(10000)) localizable.add(p);
+  for (const p of await topCityPaths(10000)) localizable.add(p);
 
   // Regions (internal, must be preserved) — region-qualified same-name twins +
   // /weather/<country>/<region> hubs.
-  const regions: string[] = [...shadowedCityPaths(), ...allRegionPaths()];
+  const regions: string[] = [...(await shadowedCityPaths()), ...(await allRegionPaths())];
 
   // Airports (⭐⭐⭐⭐⭐).
   const airports = allAirportPaths();
 
   // Secondary per-city page types — only the top cities (pop>=500), so no noindex URL
   // (all gated) and the sitemap stays a sane size. Split into named categories.
-  const topCities = cityPathsAbovePop(500, 250_000);
+  const topCities = await cityPathsAbovePop(500, 250_000);
   const airQuality = topCities.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
   const pollen = topCities.map((p) => p.replace("/weather/", "/pollen/")); // ⭐⭐⭐⭐
 
@@ -122,7 +129,7 @@ function buildCategories(): SitemapCategory[] {
   // Forecast variants only for cities with real search demand (≥ VARIANT_MIN_POP) —
   // gating the tail out of the sitemap mirrors the page-level noindex so the ~2M
   // near-duplicate variant URLs no longer bloat the index.
-  const variantCities = cityPathsAbovePop(VARIANT_MIN_POP, 500_000);
+  const variantCities = await cityPathsAbovePop(VARIANT_MIN_POP, 500_000);
   for (const p of variantCities) for (const v of FORECAST_VARIANTS) variants.push(`${p}/${v}`);
 
   // Weather maps (⭐⭐⭐), News (⭐⭐⭐), Events (⭐⭐⭐).
@@ -135,7 +142,7 @@ function buildCategories(): SitemapCategory[] {
   const climate: string[] = [];
   const travel: string[] = [];
   const climSeen = new Set<string>();
-  for (const c of topWorldCities(2000)) {
+  for (const c of await topWorldCities(2000)) {
     const s = citySlug(c);
     if (climSeen.has(s)) continue;
     climSeen.add(s);
@@ -183,26 +190,25 @@ function buildCategories(): SitemapCategory[] {
     ["events", 0.6, events],
     ["compare", 0.6, compare],
   ];
-  cachedCategories = defs.map(([key, priority, arr]) => {
+  return defs.map(([key, priority, arr]) => {
     const list = uniq(arr);
     return { key, priority, build: () => list };
   });
-  return cachedCategories;
 }
 
 /** All NON-CITY named categories (everything except the DB-streamed /weather city bulk). */
-export function nonCityCategories(): SitemapCategory[] {
+export function nonCityCategories(): Promise<SitemapCategory[]> {
   return buildCategories();
 }
 
 /** Chunk count for one named category (0 if the key is unknown). */
-export function categoryChunkCount(key: string): number {
-  const c = buildCategories().find((cat) => cat.key === key);
+export async function categoryChunkCount(key: string): Promise<number> {
+  const c = (await buildCategories()).find((cat) => cat.key === key);
   return c ? Math.max(1, Math.ceil(c.build().length / CHUNK)) : 0;
 }
 
-export function localizableSet(): Set<string> {
-  buildCategories();
+export async function localizableSet(): Promise<Set<string>> {
+  await buildCategories();
   return cachedLocalizable!;
 }
 
@@ -218,22 +224,22 @@ export function localizableSet(): Set<string> {
  *  - the uniformly-translated families already in the localizable set (country,
  *    best-weather/<country>, top cities) carry ALL SEO languages (pathHreflang).
  */
-export function sitemapHreflang(path: string, siteUrl: string): Record<string, string> | null {
+export async function sitemapHreflang(path: string, siteUrl: string): Promise<Record<string, string> | null> {
   if (path === "/beach" || path === "/ski" || path === "/best-time-to-visit")
     return localizedHreflang(path, siteUrl, hasHubLocale);
   if (path.startsWith("/beach/")) return localizedHreflang(path, siteUrl, hasBeachLocale);
   if (path.startsWith("/ski/")) return localizedHreflang(path, siteUrl, hasSkiLocale);
   if (path.startsWith("/best-time-to-visit/"))
     return localizedHreflang(path, siteUrl, hasBestTimeLocale);
-  return localizableSet().has(path) ? pathHreflang(path, siteUrl) : null;
+  return (await localizableSet()).has(path) ? pathHreflang(path, siteUrl) : null;
 }
 
 // Back-compat: the flat non-city list (all categories concatenated) + its chunk count.
 // Kept so existing importers/tests keep working; the sitemap routes use the categories.
-export function nonCityPaths(): string[] {
-  return buildCategories().flatMap((c) => c.build());
+export async function nonCityPaths(): Promise<string[]> {
+  return (await buildCategories()).flatMap((c) => c.build());
 }
 
-export function nonCityChunkCount(): number {
-  return Math.max(1, Math.ceil(nonCityPaths().length / CHUNK));
+export async function nonCityChunkCount(): Promise<number> {
+  return Math.max(1, Math.ceil((await nonCityPaths()).length / CHUNK));
 }

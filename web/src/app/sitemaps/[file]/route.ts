@@ -80,7 +80,7 @@ async function entriesFor(category: string, chunk: number): Promise<Entry[] | nu
     const { paths } = await indexableCityPathsAfter(cursor, CHUNK);
     return paths.map((p) => ({ path: p, priority: 0.9 }));
   }
-  const cat = nonCityCategories().find((c) => c.key === category);
+  const cat = (await nonCityCategories()).find((c) => c.key === category);
   if (!cat) return null;
   return cat
     .build()

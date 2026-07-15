@@ -108,13 +108,16 @@ async function countryBreakdown(
 export async function buildSeoInventory(generatedAt: string): Promise<SeoInventory> {
   const minPop = sitemapMinPop();
 
-  // Non-city categories — bounded, array-backed; O(1) counts, no DB.
-  const categories: CategoryInventory[] = nonCityCategories().map((cat) => ({
-    key: cat.key,
-    urls: cat.build().length,
-    chunks: categoryChunkCount(cat.key),
-    priority: cat.priority,
-  }));
+  // Non-city categories — the source arrays stream from the Java-primary lib/db/seo.
+  const cats = await nonCityCategories();
+  const categories: CategoryInventory[] = await Promise.all(
+    cats.map(async (cat) => ({
+      key: cat.key,
+      urls: cat.build().length,
+      chunks: await categoryChunkCount(cat.key),
+      priority: cat.priority,
+    })),
+  );
 
   const core = { urls: STATIC.length, chunks: 1 };
 
@@ -137,7 +140,7 @@ export async function buildSeoInventory(generatedAt: string): Promise<SeoInvento
 
   // Language surface — every locale except en-US (the un-prefixed English pages serve it).
   const seoLocales = LOCALES.filter((l) => l.code !== "en-US").map((l) => ({ code: l.code, name: l.name }));
-  const localizableBasePaths = localizableSet().size;
+  const localizableBasePaths = (await localizableSet()).size;
 
   return {
     generatedAt,
