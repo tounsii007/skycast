@@ -4,9 +4,11 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/units.dart';
 import '../../../../core/utils/weather_codes.dart';
 import '../../../../core/widgets/arc_gauge.dart';
 import '../../../../core/widgets/card_edge.dart';
+import '../../../../core/widgets/charts.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../domain/copilot_engine.dart';
 
@@ -99,14 +101,27 @@ class CopilotRecommendations extends StatelessWidget {
         ),
         if (hours.isNotEmpty) ...[
           const SizedBox(height: 12),
-          _hourly(context, hours, best),
+          _hourly(context, hours, best, _hourTemps(hours.length), ctx.units),
         ],
         ...groups,
       ].animate(interval: 60.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
     );
   }
 
-  Widget _hourly(BuildContext context, List<HourScore> hours, OutdoorWindow? best) {
+  /// Temperatures aligned to the same hours hourlyOutdoor() scores (from ctx), so the
+  /// curve sits over the matching score bars.
+  List<double> _hourTemps(int n) {
+    final now = ctx.forecast.current.time;
+    final floor = DateTime(now.year, now.month, now.day, now.hour);
+    return ctx.forecast.hourly
+        .where((h) => !h.time.isBefore(floor))
+        .take(n)
+        .map((h) => h.temperature)
+        .toList();
+  }
+
+  Widget _hourly(BuildContext context, List<HourScore> hours, OutdoorWindow? best,
+      List<double> temps, UnitSystem units) {
     final l = context.l10n;
     const barMax = 64.0;
     return GlassCard(
@@ -123,6 +138,17 @@ class CopilotRecommendations extends StatelessWidget {
                 ),
             ],
           ),
+          if (temps.length >= 2) ...[
+            const SizedBox(height: 10),
+            Row(children: [
+              Icon(Icons.thermostat_rounded, size: 13, color: AppColors.inkDim),
+              const SizedBox(width: 5),
+              Text('${fmtTemp(temps.reduce(math.min), units)} – ${fmtTemp(temps.reduce(math.max), units)}',
+                  style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
+            ]),
+            const SizedBox(height: 4),
+            Sparkline(values: temps, color: AppColors.warning, height: 34),
+          ],
           const SizedBox(height: 12),
           SizedBox(
             height: barMax + 18,
