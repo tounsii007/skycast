@@ -149,7 +149,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
         return uri.startsWith(base + "/places/")
                 || uri.startsWith(base + "/vitals")
                 || uri.startsWith(base + "/feedback")
-                || uri.startsWith(base + "/push/");
+                || uri.startsWith(base + "/push/")
+                || uri.startsWith(base + "/seo/");
     }
 
     /** True when the request came DIRECTLY from a trusted internal peer (no proxy header, and the

@@ -7,6 +7,7 @@ import "server-only";
 // (try/catch → empty) so the dashboard renders even before the first ingest and when the
 // place store is down. Nothing here runs unless the ingest route or dashboard calls it.
 import { query } from "../db/pool";
+import * as store from "@/lib/api/seostore";
 import { computeMovers, languageOf, type MoversResult, type PagePosition } from "./movers";
 import type { SearchRow, SearchDimension, SitemapStatus } from "./gsc-client";
 import type { AdsenseRow } from "./adsense-client";
@@ -88,7 +89,11 @@ async function bulkUpsert<T>(
 }
 
 // ── Writes (called by the ingest route) ──────────────────────────────────────
-export function upsertSearch(date: string, dim: SearchDimension, rows: SearchRow[]): Promise<number> {
+export async function upsertSearch(date: string, dim: SearchDimension, rows: SearchRow[]): Promise<number> {
+  if (store.seoStoreApiConfigured()) {
+    const j = await store.upsertSearch(date, dim, rows);
+    if (j) return j.count;
+  }
   return bulkUpsert(
     "seo_gsc_search",
     ["date", "dim", "key", "clicks", "impressions", "ctr", "position"],
@@ -98,7 +103,11 @@ export function upsertSearch(date: string, dim: SearchDimension, rows: SearchRow
   );
 }
 
-export function upsertSitemaps(date: string, rows: SitemapStatus[]): Promise<number> {
+export async function upsertSitemaps(date: string, rows: SitemapStatus[]): Promise<number> {
+  if (store.seoStoreApiConfigured()) {
+    const j = await store.upsertSitemaps(date, rows.map((r) => ({ sitemap: r.path, submitted: r.submitted, indexed: r.indexed, warnings: r.warnings, errors: r.errors })));
+    if (j) return j.count;
+  }
   return bulkUpsert(
     "seo_sitemap_status",
     ["date", "sitemap", "submitted", "indexed", "warnings", "errors"],
@@ -108,7 +117,11 @@ export function upsertSitemaps(date: string, rows: SitemapStatus[]): Promise<num
   );
 }
 
-export function upsertAdsense(date: string, dim: string, rows: AdsenseRow[]): Promise<number> {
+export async function upsertAdsense(date: string, dim: string, rows: AdsenseRow[]): Promise<number> {
+  if (store.seoStoreApiConfigured()) {
+    const j = await store.upsertAdsense(date, dim, rows.map((r) => ({ key: r.key, earnings: r.earnings, pageViews: r.pageViews, clicks: r.clicks })));
+    if (j) return j.count;
+  }
   return bulkUpsert(
     "seo_adsense",
     ["date", "dim", "key", "earnings", "page_views", "clicks"],
@@ -131,6 +144,10 @@ async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
 /** Most recent ingested date for a search dimension (YYYY-MM-DD), or null. */
 export function latestSearchDate(dim: SearchDimension = "page"): Promise<string | null> {
   return safe(async () => {
+    if (store.seoStoreApiConfigured()) {
+      const j = await store.latestSearchDate(dim);
+      if (j !== undefined) return j; // undefined = backend unavailable → fall back
+    }
     const r = await query<{ d: string }>(
       `SELECT to_char(max(date),'YYYY-MM-DD') AS d FROM seo_gsc_search WHERE dim = $1`,
       [dim],
@@ -142,6 +159,10 @@ export function latestSearchDate(dim: SearchDimension = "page"): Promise<string 
 /** The ingested date immediately before `before` for a dimension (for delta comparisons). */
 export function prevSearchDate(before: string, dim: SearchDimension = "page"): Promise<string | null> {
   return safe(async () => {
+    if (store.seoStoreApiConfigured()) {
+      const j = await store.prevSearchDate(before, dim);
+      if (j !== undefined) return j;
+    }
     const r = await query<{ d: string }>(
       `SELECT to_char(max(date),'YYYY-MM-DD') AS d FROM seo_gsc_search WHERE dim = $1 AND date < $2`,
       [dim, before],
@@ -155,6 +176,10 @@ export interface QueryRow { key: string; clicks: number; impressions: number; ct
 /** Top rows of any search dimension by impressions on `date`. */
 export function topSearch(dim: SearchDimension, date: string, limit = 25): Promise<QueryRow[]> {
   return safe(async () => {
+    if (store.seoStoreApiConfigured()) {
+      const j = await store.topSearch(dim, date, limit);
+      if (j) return j; // SearchRowJson ≡ QueryRow
+    }
     const r = await query<{ key: string; clicks: string; impressions: string; ctr: number; position: number }>(
       `SELECT key, clicks, impressions, ctr, position FROM seo_gsc_search
         WHERE dim = $1 AND date = $2 ORDER BY impressions DESC LIMIT $3`,
@@ -172,6 +197,10 @@ export function topQueries(date: string, limit = 25): Promise<QueryRow[]> {
 /** All page rows for `date` (for mover/language rollups). */
 function pageRows(date: string): Promise<PagePosition[]> {
   return safe(async () => {
+    if (store.seoStoreApiConfigured()) {
+      const j = await store.pageRows(date);
+      if (j) return j; // PagePositionJson (page, clicks, impressions, position) ⊇ PagePosition
+    }
     const r = await query<{ key: string; impressions: string; position: number }>(
       `SELECT key, impressions, position FROM seo_gsc_search WHERE dim = 'page' AND date = $1`,
       [date],
@@ -195,12 +224,16 @@ export interface LangPerf { lang: string; clicks: number; impressions: number; a
 /** Roll page metrics up to language (via URL prefix) for `date`, best language first. */
 export async function languagePerformance(date: string, knownLangs: Set<string>): Promise<LangPerf[]> {
   const rows = await safe(async () => {
+    if (store.seoStoreApiConfigured()) {
+      const j = await store.pageRows(date);
+      if (j) return j.map((p) => ({ key: p.page, clicks: p.clicks, impressions: p.impressions, position: p.position }));
+    }
     const r = await query<{ key: string; clicks: string; impressions: string; position: number }>(
       `SELECT key, clicks, impressions, position FROM seo_gsc_search WHERE dim = 'page' AND date = $1`,
       [date],
     );
     return r;
-  }, [] as Array<{ key: string; clicks: string; impressions: string; position: number }>);
+  }, [] as Array<{ key: string; clicks: number | string; impressions: number | string; position: number }>);
 
   const acc = new Map<string, { clicks: number; impressions: number; posWeighted: number }>();
   for (const x of rows) {
@@ -228,13 +261,16 @@ export interface CatCoverage { category: string; submitted: number; indexed: num
 /** Submitted/indexed per sitemap CATEGORY on the latest sitemap-status date. */
 export async function categoryCoverage(): Promise<Map<string, CatCoverage>> {
   return safe(async () => {
-    const dRow = await query<{ d: string }>(`SELECT to_char(max(date),'YYYY-MM-DD') AS d FROM seo_sitemap_status`);
-    const date = dRow[0]?.d;
+    const configured = store.seoStoreApiConfigured();
+    const jDate = configured ? await store.latestSitemapDate() : undefined;
+    const date = jDate !== undefined
+      ? jDate
+      : (await query<{ d: string }>(`SELECT to_char(max(date),'YYYY-MM-DD') AS d FROM seo_sitemap_status`))[0]?.d ?? null;
     if (!date) return new Map<string, CatCoverage>();
-    const rows = await query<{ sitemap: string; submitted: string; indexed: string }>(
-      `SELECT sitemap, submitted, indexed FROM seo_sitemap_status WHERE date = $1`,
-      [date],
-    );
+    const jRows = configured ? await store.sitemapStatus(date) : null;
+    const rows: Array<{ sitemap: string; submitted: number | string; indexed: number | string }> = jRows
+      ?? (await query<{ sitemap: string; submitted: string; indexed: string }>(
+        `SELECT sitemap, submitted, indexed FROM seo_sitemap_status WHERE date = $1`, [date]));
     const map = new Map<string, CatCoverage>();
     for (const r of rows) {
       const cat = sitemapCategory(r.sitemap);
@@ -253,6 +289,10 @@ export interface RevenueRow { key: string; earnings: number; pageViews: number; 
 /** Latest AdSense date across all dims, or null. */
 export function latestAdsenseDate(): Promise<string | null> {
   return safe(async () => {
+    if (store.seoStoreApiConfigured()) {
+      const j = await store.latestAdsenseDate();
+      if (j !== undefined) return j;
+    }
     const r = await query<{ d: string }>(`SELECT to_char(max(date),'YYYY-MM-DD') AS d FROM seo_adsense`);
     return r[0]?.d ?? null;
   }, null);
@@ -261,6 +301,10 @@ export function latestAdsenseDate(): Promise<string | null> {
 /** Top revenue rows for a dimension on `date`. */
 export function revenueByDim(dim: string, date: string, limit = 25): Promise<RevenueRow[]> {
   return safe(async () => {
+    if (store.seoStoreApiConfigured()) {
+      const j = await store.revenueByDim(dim, date, limit);
+      if (j) return j; // AdsenseRowJson ≡ RevenueRow
+    }
     const r = await query<{ key: string; earnings: string; page_views: string; clicks: string }>(
       `SELECT key, earnings, page_views, clicks FROM seo_adsense
         WHERE dim = $1 AND date = $2 ORDER BY earnings DESC LIMIT $3`,
