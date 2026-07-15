@@ -319,6 +319,7 @@ const Map<String, Map<String, String>> _strings = {
     'pro.garden': 'Garden', 'garden.water': 'Water', 'garden.frost': 'Frost', 'garden.mow': 'Mow', 'garden.sow': 'Sow', 'garden.fungus': 'Fungus',
     'sec.hazards': 'Hazard outlook (24 h)', 'hz.wind': 'Wind', 'hz.flood': 'Flooding', 'hz.lightning': 'Lightning',
     'hz.hail': 'Hail', 'hz.heat': 'Heat', 'hz.cold': 'Cold', 'hz.low': 'Low', 'hz.moderate': 'Moderate', 'hz.high': 'High',
+    'pro.grpEnergy': 'Energy', 'pro.grpHazards': 'Hazards', 'pro.grpGarden': 'Garden & agriculture', 'pro.grpSky': 'Sky', 'pro.grpMarine': 'Marine',
   },
   'de': {
     'conf.high': 'Hohe Verlässlichkeit',
@@ -429,6 +430,7 @@ const Map<String, Map<String, String>> _strings = {
     'pro.garden': 'Garten', 'garden.water': 'Gießen', 'garden.frost': 'Frost', 'garden.mow': 'Mähen', 'garden.sow': 'Säen', 'garden.fungus': 'Pilz',
     'sec.hazards': 'Gefahren-Ausblick (24 Std)', 'hz.wind': 'Wind', 'hz.flood': 'Überflutung', 'hz.lightning': 'Blitz',
     'hz.hail': 'Hagel', 'hz.heat': 'Hitze', 'hz.cold': 'Kälte', 'hz.low': 'Gering', 'hz.moderate': 'Mäßig', 'hz.high': 'Hoch',
+    'pro.grpEnergy': 'Energie', 'pro.grpHazards': 'Gefahren', 'pro.grpGarden': 'Garten & Landwirtschaft', 'pro.grpSky': 'Himmel', 'pro.grpMarine': 'Meer',
   },
   'fr': {
     'conf.high': 'Confiance élevée',

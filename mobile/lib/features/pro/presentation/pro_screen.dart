@@ -62,33 +62,38 @@ class ProScreen extends ConsumerWidget {
                 ),
                 _temp48(context, p, u),
                 _gap(),
+                _section(context, 'pro.grpEnergy'),
                 _solar(context, p),
                 _gap(),
                 _windEnergy(context, p, u),
                 _gap(),
                 _windDir(context, p, u),
                 _gap(),
+                _degreeDays(context, p),
+                _gap(),
+                _section(context, 'pro.grpHazards'),
                 _aviation(context, p, u),
                 _gap(),
-                _precip(context, p),
+                _storm(context, p, u),
                 _gap(),
+                _fire(context, p, u),
+                _gap(),
+                _fog(context, p, u),
+                _gap(),
+                _section(context, 'pro.grpGarden'),
                 _agri(context, p, u),
                 _gap(),
                 _garden(context, p),
                 _gap(),
-                _degreeDays(context, p),
-                _gap(),
-                _fire(context, p, u),
-                _gap(),
-                _uv(context, p),
-                _gap(),
-                _storm(context, p, u),
-                _gap(),
                 _vpd(context, p),
                 _gap(),
-                _fog(context, p, u),
+                _section(context, 'pro.grpSky'),
+                _uv(context, p),
+                _gap(),
+                _precip(context, p),
                 if (p.waveHeight != null && p.waveHeight! > 0) ...[
                   _gap(),
+                  _section(context, 'pro.grpMarine'),
                   _marine(context, p, u),
                 ],
               ].animate(interval: 50.ms).fadeIn(duration: 280.ms).slideY(begin: 0.06, curve: Curves.easeOutCubic),
@@ -101,6 +106,11 @@ class ProScreen extends ConsumerWidget {
   }
 
   Widget _gap() => const SizedBox(height: 12);
+
+  Widget _section(BuildContext c, String key) => Padding(
+        padding: const EdgeInsets.only(top: 4, bottom: 10, left: 2),
+        child: SectionLabel(c.l10n.t(key)),
+      );
 
   Widget _card({required String title, required Color edge, required Widget child}) {
     return EdgeCard(
