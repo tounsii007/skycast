@@ -12,6 +12,7 @@ import "server-only";
 // slug) places), exonyms via place_aliases, region disambiguation via region_slug.
 import { query } from "./pool";
 import { countrySlugFromCode } from "@/lib/slug";
+import { countryName } from "@/lib/seo/place-format";
 import type { City } from "@/lib/world-cities";
 import * as placesApi from "@/lib/api/places";
 // PRIMARY = the Java backend's /api/v1/places tier (placesApi.*). Each exported function tries
@@ -25,8 +26,12 @@ interface PlaceRow {
   longitude: number | string;
   population: string | number;
   region_slug: string | null;
+  slug?: string | null;
+  is_shadowed?: boolean | null;
 }
-const COLS = "name, country_code, latitude, longitude, population, region_slug";
+// slug + is_shadowed carry the DB canonical URL slug and shadow flag onto the City, so the pure
+// lib/seo/place-format cityPath builds the exact canonical (2- vs 3-level) without a dataset lookup.
+const COLS = "name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed";
 const toCity = (r: PlaceRow): City => ({
   name: r.name,
   countryCode: r.country_code,
@@ -34,6 +39,8 @@ const toCity = (r: PlaceRow): City => ({
   lon: Number(r.longitude),
   pop: Number(r.population),
   region: r.region_slug || undefined,
+  slug: r.slug || undefined,
+  shadowed: r.is_shadowed ?? undefined,
 });
 
 // Common short-form country aliases → ISO code (mirror lib/seo/locations.ts).
@@ -130,12 +137,20 @@ export async function resolveCityDb(segments: string[]): Promise<City | null> {
 
 /** Top-N most-populous places worldwide (pop-desc). Mirrors topWorldCities. */
 export async function topWorldCities(n: number): Promise<City[]> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.topWorldCities(n);
+    if (j) return j;
+  }
   const rows = await query<PlaceRow>(`SELECT ${COLS} FROM places ORDER BY population DESC LIMIT $1`, [n]);
   return rows.map(toCity);
 }
 
 /** Top-N most-populous places of a country (pop-desc). Mirrors topCitiesOf. */
 export async function topCitiesOf(countryCode: string, n: number): Promise<City[]> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.topCitiesOf(countryCode, n);
+    if (j) return j;
+  }
   const rows = await query<PlaceRow>(
     `SELECT ${COLS} FROM places WHERE country_code = $1 ORDER BY population DESC LIMIT $2`,
     [countryCode, n],
@@ -277,6 +292,10 @@ export function cityChunkBoundaries(chunkSize: number): Promise<CityCursor[]> {
 
 /** Distinct country slugs that have at least one place (for /country, /best-weather …). */
 export async function allCountrySlugs(): Promise<string[]> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.allCountrySlugs();
+    if (j) return j;
+  }
   const rows = await query<{ country_code: string }>(`SELECT DISTINCT country_code FROM places`);
   return rows.map((r) => countrySlugFromCode(r.country_code));
 }
@@ -296,6 +315,10 @@ function haversine(aLat: number, aLon: number, bLat: number, bLon: number): numb
  *  longitude window/proxy is cos-lat-corrected so the km-window stays ~square at any
  *  latitude. */
 export async function nearbyCities(c: City, n: number): Promise<City[]> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.nearbyCities(c.lat, c.lon, c.name, n);
+    if (j) return j;
+  }
   const cosLat = Math.max(0.05, Math.cos(c.lat * DEG));
   for (const d of [1.6, 5]) {
     const rows = await query<PlaceRow>(
@@ -322,6 +345,10 @@ export async function nearbyCities(c: City, n: number): Promise<City[]> {
 /** The single nearest city to arbitrary coordinates (e.g. an airport). Mirrors
  *  locations.ts nearestCityToCoord. */
 export async function nearestCityToCoord(lat: number, lon: number): Promise<City | null> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.nearestCityToCoord(lat, lon);
+    if (j) return j;
+  }
   const cosLat = Math.max(0.05, Math.cos(lat * DEG));
   for (const d of [1.2, 6]) {
     const rows = await query<PlaceRow>(
@@ -382,6 +409,10 @@ export interface ResolvedRegion {
  *  real city of that slug misses. */
 export async function resolveRegion(segments: string[]): Promise<ResolvedRegion | null> {
   if (segments.length !== 2) return null;
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.resolveRegion(segments);
+    if (j) return j;
+  }
   const cc = await countryCodeForSlug(segments[0]);
   if (!cc) return null;
   const rows = await query<{ name: string }>(
@@ -410,6 +441,10 @@ export async function regionDisplayName(countryCode: string, regionSlug: string)
 
 /** Top-N most populous cities of an admin1 region (region hub page). Mirrors citiesInRegion. */
 export async function citiesInRegion(countryCode: string, regionSlug: string, n: number): Promise<City[]> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.citiesInRegion(countryCode, regionSlug, n);
+    if (j) return j;
+  }
   const rows = await query<PlaceRow>(
     `SELECT ${COLS} FROM places WHERE country_code = $1 AND region_slug = $2 ORDER BY population DESC LIMIT $3`,
     [countryCode, regionSlug, n],
@@ -419,6 +454,10 @@ export async function citiesInRegion(countryCode: string, regionSlug: string, n:
 
 /** Admin1 regions of a country that have ≥1 place, name-sorted, top-N (country hub). */
 export async function regionsOf(countryCode: string, n = 24): Promise<Array<{ slug: string; name: string }>> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.regionsOf(countryCode, n);
+    if (j) return j;
+  }
   const rows = await query<{ slug: string; name: string }>(
     `SELECT DISTINCT r.slug, r.name
        FROM places p JOIN regions r ON r.country_code = p.country_code AND r.slug = p.region_slug
@@ -431,6 +470,10 @@ export async function regionsOf(countryCode: string, n = 24): Promise<Array<{ sl
 
 /** Every region-hub path (`/weather/<country>/<region>`) with ≥1 place — sitemap + SSG. */
 export async function allRegionPaths(): Promise<string[]> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.allRegionPaths();
+    if (j) return j;
+  }
   const rows = await query<{ country_code: string; region_slug: string }>(
     `SELECT DISTINCT country_code, region_slug FROM places WHERE region_slug IS NOT NULL AND region_slug <> ''`,
   );
@@ -440,6 +483,10 @@ export async function allRegionPaths(): Promise<string[]> {
 /** Every country as { slug, name, cc, lat, lon } — coords from the country's most
  *  populous place, name-sorted. Mirrors allCountriesDetailed (for the /countries hub). */
 export async function allCountriesDetailed(): Promise<Array<{ slug: string; name: string; cc: string; lat: number; lon: number }>> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.allCountriesDetailed();
+    if (j) return j;
+  }
   const rows = await query<{ country_code: string; latitude: number | string; longitude: number | string; name: string; slug: string }>(
     `SELECT DISTINCT ON (p.country_code) p.country_code, p.latitude, p.longitude, c.name, c.slug
        FROM places p JOIN countries c ON c.code = p.country_code
@@ -467,6 +514,10 @@ export async function topEuropeCities(n: number): Promise<City[]> {
  *  (non-shadowed) place per (country, slug). Mirrors topCityPaths: drives the sitemap's
  *  secondary per-city page types (air-quality/pollen/outdoor/faq) for the top slice. */
 export async function topCityPaths(n: number): Promise<string[]> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.topCityPaths(n);
+    if (j) return j;
+  }
   const rows = await query<{ country_code: string; slug: string }>(
     `SELECT country_code, slug FROM places WHERE NOT is_shadowed ORDER BY population DESC, id LIMIT $1`,
     [n],
@@ -478,6 +529,10 @@ export async function topCityPaths(n: number): Promise<string[]> {
  *  cityPathsAbovePop — the secondary page types noindex below their pop threshold, so
  *  the sitemap must never list a sub-threshold one. */
 export async function cityPathsAbovePop(minPop: number, cap: number): Promise<string[]> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.cityPathsAbovePop(minPop, cap);
+    if (j) return j;
+  }
   const rows = await query<{ country_code: string; slug: string }>(
     `SELECT country_code, slug FROM places WHERE NOT is_shadowed AND population >= $1
       ORDER BY population DESC, id LIMIT $2`,
@@ -490,6 +545,10 @@ export async function cityPathsAbovePop(minPop: number, cap: number): Promise<st
  *  twin of a name in a country) that carry a region — so each shadowed twin gets its
  *  own crawlable URL. Mirrors shadowedCityPaths. Deduped. */
 export async function shadowedCityPaths(): Promise<string[]> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.shadowedCityPaths();
+    if (j) return j;
+  }
   const rows = await query<{ country_code: string; region_slug: string; slug: string }>(
     `SELECT country_code, region_slug, slug FROM places
       WHERE is_shadowed AND region_slug IS NOT NULL AND region_slug <> ''`,
@@ -497,4 +556,84 @@ export async function shadowedCityPaths(): Promise<string[]> {
   const out = new Set<string>();
   for (const r of rows) out.add(`/weather/${countrySlugFromCode(r.country_code)}/${r.region_slug}/${r.slug}`);
   return [...out];
+}
+
+// ── Distinct-place counts (cities directory) ─────────────────────────────────
+/** Distinct-place count per country (ISO-2 → count), whole set. Java-first. */
+export async function cityCounts(): Promise<Record<string, number>> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.cityCounts();
+    if (j) return j;
+  }
+  const rows = await query<{ country_code: string; n: string }>(
+    `SELECT country_code, count(DISTINCT slug) AS n FROM places GROUP BY country_code`,
+  );
+  const m: Record<string, number> = {};
+  for (const r of rows) m[r.country_code] = Number(r.n);
+  return m;
+}
+
+/** Distinct-place count for one country. Java-first. Mirrors cityCountOf. */
+export async function cityCountOf(countryCode: string): Promise<number> {
+  if (placesApi.placesApiConfigured()) {
+    const n = await placesApi.cityCountOf(countryCode);
+    if (n != null) return n;
+  }
+  const r = await query<{ n: string }>(
+    `SELECT count(DISTINCT slug) AS n FROM places WHERE country_code = $1`,
+    [countryCode],
+  );
+  return Number(r[0]?.n ?? 0);
+}
+
+// ── generateStaticParams ─────────────────────────────────────────────────────
+/** Top-N canonical city path params {slug:[country,city]} for generateStaticParams. Java-first.
+ *  Mirrors topCityParams (deduped top-N by population). */
+export async function topCityParams(n: number): Promise<Array<{ slug: string[] }>> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.topCityParams(n);
+    if (j) return j.map((p) => ({ slug: [p.country, p.city] }));
+  }
+  const rows = await query<{ country_code: string; slug: string }>(
+    `SELECT country_code, slug FROM places WHERE NOT is_shadowed ORDER BY population DESC, id LIMIT $1`,
+    [n],
+  );
+  return rows.map((r) => ({ slug: [countrySlugFromCode(r.country_code), r.slug] }));
+}
+
+// ── Loose place resolution (best-time-to-visit: country-first, else city) ─────
+export interface ResolvedPlace {
+  lat: number;
+  lon: number;
+  name: string;
+  countryCode: string;
+  isCountry: boolean;
+  slug: string;
+  pop: number;
+}
+/** Country-first loose place resolution. Java-first; the SQL fallback composes country → largest
+ *  city, else bare city (exonym). Mirrors locations.ts resolvePlaceLoose. */
+export async function resolvePlaceLoose(slug: string): Promise<ResolvedPlace | null> {
+  if (placesApi.placesApiConfigured()) {
+    const j = await placesApi.resolvePlaceLoose(slug);
+    if (j) return j;
+  }
+  const cc = await countryCodeForSlug(slug);
+  if (cc) {
+    const top = await topCitiesOf(cc, 1);
+    if (top[0]) {
+      return { lat: top[0].lat, lon: top[0].lon, name: countryName(cc), countryCode: cc, isCountry: true, slug: countrySlugFromCode(cc), pop: Number.MAX_SAFE_INTEGER };
+    }
+  }
+  const city = await resolveBareSlug(slug);
+  if (city) {
+    return { lat: city.lat, lon: city.lon, name: city.name, countryCode: city.countryCode, isCountry: false, slug: city.slug ?? slug, pop: city.pop };
+  }
+  return null;
+}
+
+/** Every country as {slug,name}, name-sorted. Derived from allCountriesDetailed (Java-first). */
+export async function allCountries(): Promise<Array<{ slug: string; name: string }>> {
+  const detailed = await allCountriesDetailed();
+  return detailed.map((c) => ({ slug: c.slug, name: c.name }));
 }

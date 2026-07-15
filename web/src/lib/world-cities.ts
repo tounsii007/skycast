@@ -9,6 +9,13 @@ export interface City {
   /** admin1 region slug (e.g. "hesse") — only populated for the SEO world-places
    *  dataset, to disambiguate same-name cities via a 3-level URL. */
   region?: string;
+  /** Canonical DB URL slug (a curated exonym for major cities, e.g. München → "munich").
+   *  Present on places resolved via the Java /places tier or lib/db/seo; the pure cityPath
+   *  in lib/seo/place-format prefers it over slugify(name). Absent for live-geocoded places. */
+  slug?: string;
+  /** True for a non-primary same-(country,slug) place (DB is_shadowed) — cityPath emits a
+   *  region-qualified 3-level canonical for these. Absent ⇒ treated as primary (2-level). */
+  shadowed?: boolean;
 }
 
 // NOTE: the place DATA no longer lives in this file. The worldwide set is in Postgres
