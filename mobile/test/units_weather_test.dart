@@ -483,5 +483,18 @@ void main() {
     test('WMO 71 (snow) localizes to Arabic "ثلج"', () {
       expect(localizedCondition(weatherKind(71), 'ar'), 'ثلج');
     });
+
+    test('conditions + UV + AQI localize for ja/zh/ko/vi (ported from web)', () {
+      // Rain condition (WMO 61).
+      expect(localizedCondition(weatherKind(61), 'ja'), '雨');
+      expect(localizedCondition(weatherKind(61), 'zh'), '雨');
+      expect(localizedCondition(weatherKind(61), 'ko'), '비');
+      expect(localizedCondition(weatherKind(61), 'vi'), 'Mưa');
+      // UV band (moderate) + AQI band (good).
+      expect(localizedUvBand(4, 'ja'), '中程度');
+      expect(localizedUvBand(4, 'ko'), '보통');
+      expect(localizedAqiBand(25, 'zh'), '优');
+      expect(localizedAqiBand(25, 'vi'), 'Tốt');
+    });
   });
 }
