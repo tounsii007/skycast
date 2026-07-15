@@ -11,6 +11,7 @@
 // minutes ago" — the freshness of the last real computation.
 import { getClimate, getClimateTrend, mapClimate, ClimateFetchError, type Climate, type ClimateTrend } from "./climate";
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
+import { ssrFetch, SSR_UPSTREAM_ARCHIVE_TIMEOUT_MS } from "@/lib/server/upstream";
 import { climateQuery, type ClimateSet, type ArchiveResponse } from "@/lib/climate-fields";
 
 export interface ClimateBrief extends Climate {
@@ -117,7 +118,7 @@ async function fetchArchiveDirect(
   const url = applyOpenMeteoKey(
     `${OM.archive}?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}${climateQuery(set)}&timezone=auto`,
   );
-  const res = await fetch(url, { next: { revalidate }, headers: { accept: "application/json" }, signal: signal ?? AbortSignal.timeout(8000) });
+  const res = await ssrFetch(url, { revalidate, signal, timeoutMs: SSR_UPSTREAM_ARCHIVE_TIMEOUT_MS });
   if (!res.ok) throw new ClimateFetchError(res.status);
   return (await res.json()) as ArchiveResponse;
 }

@@ -19,6 +19,7 @@ import {
 import { mapRawForecast, mapRawAir, mapBrief, type RawForecast, type RawAir, type CurrentBrief } from "@/lib/open-meteo";
 import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
 import { mapHistory, type History, type RawHistory } from "@/lib/history";
+import { ssrFetch } from "@/lib/server/upstream";
 import type { Forecast, AirQuality, GeoPlace } from "@/lib/types";
 
 /** Fetch + map the 15-day forecast for a coordinate, server-side, ISR-cached for
@@ -32,7 +33,7 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
       `&timezone=auto&forecast_days=15`,
   );
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+    const res = await ssrFetch(url, { revalidate });
     // Collapse per-model keys → blended base keys before the (unchanged) mapper.
     if (res.ok) return mapRawForecast(blendForecastBody(await res.json()) as RawForecast);
   } catch {
@@ -53,7 +54,7 @@ export async function geocodeDirect(query: string, language = "en", revalidate =
   if (q.length < 2 || q.length > 120) return [];
   const url = `${OM.geocode}?name=${encodeURIComponent(q)}&count=10&language=${encodeURIComponent(language)}&format=json`;
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+    const res = await ssrFetch(url, { revalidate });
     if (!res.ok) return [];
     const data = (await res.json()) as {
       results?: Array<{ id?: number; name: string; latitude: number; longitude: number; country?: string; country_code?: string; admin1?: string; timezone?: string; population?: number; feature_code?: string }>;
@@ -89,7 +90,7 @@ export async function reverseGeocodeDirect(
 ): Promise<{ city?: string; locality?: string; principalSubdivision?: string } | null> {
   const url = `${REVGEO}?latitude=${lat}&longitude=${lon}&localityLanguage=${encodeURIComponent(language)}`;
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+    const res = await ssrFetch(url, { revalidate });
     if (!res.ok) return null;
     const j = (await res.json()) as { city?: string; locality?: string; principalSubdivision?: string };
     return { city: j.city, locality: j.locality, principalSubdivision: j.principalSubdivision };
@@ -102,7 +103,7 @@ export async function reverseGeocodeDirect(
  *  server-side, ISR-cached. Throws on a non-ok upstream. */
 export async function getAirQualityDirect(lat: number, lon: number, revalidate = 1800): Promise<AirQuality> {
   const url = applyOpenMeteoKey(`${OM.air}?latitude=${lat}&longitude=${lon}&current=${AIR_CURRENT_VARS}&timezone=auto`);
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+  const res = await ssrFetch(url, { revalidate });
   if (!res.ok) throw new Error(`air_${res.status}`);
   const d = (await res.json()) as RawAir;
   return mapRawAir(d);
@@ -172,7 +173,7 @@ export async function getAirQualityExtended(lat: number, lon: number, revalidate
   const url = applyOpenMeteoKey(
     `${OM.air}?latitude=${lat}&longitude=${lon}&current=${AIR_CURRENT_VARS},european_aqi&hourly=${AIR_HOURLY_VARS}&timezone=auto&forecast_days=4`,
   );
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+  const res = await ssrFetch(url, { revalidate });
   if (!res.ok) throw new Error(`air_${res.status}`);
   const d = (await res.json()) as RawAir & { current: { european_aqi?: number }; hourly?: RawAirHourly };
   const current = mapRawAir(d);
@@ -250,7 +251,7 @@ export async function getAirBriefs(
     );
     let arr: Array<{ current?: Record<string, number> }> | null = null;
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+      const res = await ssrFetch(url, { revalidate });
       if (res.ok) {
         const data = (await res.json()) as { current?: Record<string, number> } | Array<{ current?: Record<string, number> }>;
         arr = Array.isArray(data) ? data : [data];
@@ -294,7 +295,7 @@ export async function getBriefsDirect(
     );
     let arr: RawForecast[] | null = null;
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+      const res = await ssrFetch(url, { revalidate });
       if (res.ok) {
         const data = (await res.json()) as RawForecast | RawForecast[];
         arr = Array.isArray(data) ? data : [data];
@@ -340,7 +341,7 @@ export async function getBriefsSparse(
     );
     let arr: (RawForecast | null)[] | null = null;
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+      const res = await ssrFetch(url, { revalidate });
       if (res.ok) {
         const data = (await res.json()) as RawForecast | RawForecast[];
         arr = Array.isArray(data) ? data : [data];
@@ -376,7 +377,7 @@ export interface MarineNowDirect {
 export async function getMarineDirect(lat: number, lon: number, revalidate = 1800): Promise<MarineNowDirect> {
   try {
     const url = applyOpenMeteoKey(`${OM.marine}?latitude=${lat}&longitude=${lon}&current=sea_surface_temperature,wave_height,wave_period&timezone=auto`);
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+    const res = await ssrFetch(url, { revalidate });
     if (!res.ok) return { waterTemp: null, waveHeight: null, wavePeriod: null };
     const c = ((await res.json()) as { current?: Record<string, number> }).current ?? {};
     const fin = (v: number | undefined) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -400,7 +401,7 @@ export interface MarineHourly {
 export async function getMarineHourly(lat: number, lon: number, revalidate = 1800): Promise<MarineHourly | null> {
   try {
     const url = applyOpenMeteoKey(`${OM.marine}?latitude=${lat}&longitude=${lon}&hourly=sea_surface_temperature,wave_height,sea_level_height_msl&timezone=auto&forecast_days=2`);
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+    const res = await ssrFetch(url, { revalidate });
     if (!res.ok) return null;
     const h = ((await res.json()) as { hourly?: Record<string, Array<number | null> | string[]> }).hourly ?? {};
     const time = h.time as string[] | undefined;
@@ -435,7 +436,7 @@ export async function getSnowDirect(lat: number, lon: number, revalidate = 1800)
       `&current=temperature_2m,weather_code,snow_depth,wind_speed_10m,freezing_level_height,is_day` +
       `&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,weather_code,wind_gusts_10m_max&timezone=auto&forecast_days=7`,
   );
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+  const res = await ssrFetch(url, { revalidate });
   if (!res.ok) throw new Error(`snow_${res.status}`);
   const d = (await res.json()) as {
     elevation?: number;
@@ -477,7 +478,7 @@ export async function getHistoryDirect(lat: number, lon: number, days = 21, reva
   const url = applyOpenMeteoKey(
     `${OM.forecast}?latitude=${lat}&longitude=${lon}&daily=${HISTORY_DAILY_VARS}&past_days=${d}&forecast_days=1&timezone=auto`,
   );
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+  const res = await ssrFetch(url, { revalidate });
   if (!res.ok) throw new Error(`history_${res.status}`);
   return mapHistory((await res.json()) as RawHistory);
 }
