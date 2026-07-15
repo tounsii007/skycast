@@ -66,4 +66,27 @@ describe("comparePairSlugs (indexable compare set)", () => {
     expect(await isIndexableComparePair("nowhere-vs-nirgendwo")).toBe(false);
     expect(await isIndexableComparePair("")).toBe(false);
   });
+
+  // The predicate no longer materialises the full ~4M pair set; it decides membership
+  // structurally (pool Set lookup + the smaller tiers). This asserts it stays EXACTLY equivalent
+  // to the full-set membership across a broad sample of every tier + rejects non-members.
+  it("isIndexableComparePair is EXACTLY equivalent to full-set membership (structural predicate)", async () => {
+    const full = new Set(pairs);
+    // Spread ~800 samples across the whole ordered set (pool tier dominates the middle) …
+    const step = Math.max(1, Math.floor(pairs.length / 800));
+    const sample = new Set<string>();
+    for (let i = 0; i < pairs.length; i += step) sample.add(pairs[i]);
+    // … plus the tail, where the curated / primary×ref tiers are appended.
+    for (const s of pairs.slice(-300)) sample.add(s);
+    for (const slug of sample) {
+      expect(await isIndexableComparePair(slug), `member ${slug}`).toBe(true);
+    }
+    // Non-members (incl. a reverse-order duplicate of a real pool pair) must be rejected, and the
+    // predicate must agree with full-set membership on every one of them.
+    const [a, b] = pairs[10].split("-vs-");
+    const reverse = a && b && a !== b ? `${b}-vs-${a}` : "z-vs-a"; // b>a ⇒ non-canonical
+    for (const slug of ["nowhere-vs-nirgendwo", "city0-vs-city0", "aaa-vs-bbb-vs-ccc", "notacity-vs-city5", reverse]) {
+      expect(await isIndexableComparePair(slug), `non-member ${slug}`).toBe(full.has(slug));
+    }
+  }, 60_000);
 });

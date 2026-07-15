@@ -61,7 +61,9 @@ const REFERENCE_SLUGS = [
 ];
 
 let pairsCache: string[] | null = null;
-let pairSet: Set<string> | null = null;
+// Caches for the STRUCTURAL isIndexableComparePair predicate (avoids materialising the ~4M pairs).
+let poolSetCache: Set<string> | null = null;
+let nonPoolSet: Set<string> | null = null;
 
 const key = (a: string, b: string): string => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
@@ -102,8 +104,7 @@ async function topBySlug(): Promise<Map<string, City>> {
 /** All indexable compare slugs: the showcase pairs first, then every canonical
  *  (alphabetically-ordered) pair of pool cities, the top cities within each country,
  *  and capital × reference pairs — skipping duplicates. */
-export async function comparePairSlugs(): Promise<string[]> {
-  if (pairsCache) return pairsCache;
+async function buildComparePairSlugs(includeGlobalPool: boolean): Promise<string[]> {
   const slugs = await poolSlugs();
   const skip = new Set<string>();
   const out: string[] = [];
@@ -126,9 +127,14 @@ export async function comparePairSlugs(): Promise<string[]> {
     const [a, b] = p.split("-vs-");
     if (a && b) skip.add(key(a, b));
   }
-  // 1) Global megacity pool — every unordered pair.
-  for (let i = 0; i < slugs.length; i++) {
-    for (let j = i + 1; j < slugs.length; j++) addPair(slugs[i], slugs[j]);
+  // 1) Global megacity pool — every unordered pair. GATED: isIndexableComparePair tests pool
+  //    membership STRUCTURALLY (a Set lookup on both slugs), so this O(n²) ≈ C(POOL,2) ≈ 3.9M
+  //    build runs ONLY for the full-set caller (comparePairSlugs), never on the per-request
+  //    indexability check that previously blocked the event loop + pinned hundreds of MB.
+  if (includeGlobalPool) {
+    for (let i = 0; i < slugs.length; i++) {
+      for (let j = i + 1; j < slugs.length; j++) addPair(slugs[i], slugs[j]);
+    }
   }
   // 2) Within-country pairs — the top cities of each country paired with each other.
   //    topWorldCities is pop-desc, so grouping preserves per-country pop order.
@@ -198,8 +204,25 @@ export async function comparePairSlugs(): Promise<string[]> {
     skip.add(k);
     out.push(slug);
   }
-  pairsCache = out;
   return out;
+}
+
+/** The FULL indexable set (incl. the ~4M global-pool pairs). Only callers that truly need the
+ *  whole enumeration should use this; isIndexableComparePair does NOT (it checks structurally). */
+export async function comparePairSlugs(): Promise<string[]> {
+  if (pairsCache) return pairsCache;
+  pairsCache = await buildComparePairSlugs(true);
+  return pairsCache;
+}
+
+let nonPoolPairsCache: string[] | null = null;
+/** Only the SMALL tiers (within-country / deep / primary×ref / curated) — every indexable pair
+ *  that is NOT simply "both cities in the global pool". Union with the pool-membership test
+ *  reproduces comparePairSlugs() exactly, without building the combinatorial pool set. */
+async function nonPoolComparePairSlugs(): Promise<string[]> {
+  if (nonPoolPairsCache) return nonPoolPairsCache;
+  nonPoolPairsCache = await buildComparePairSlugs(false);
+  return nonPoolPairsCache;
 }
 
 // ---------------------------------------------------------------------------
@@ -324,6 +347,20 @@ export async function sitemapComparePairs(cap = 150_000): Promise<string[]> {
 
 /** Is this compare slug part of the indexable set (→ allow indexing + in the sitemap)? */
 export async function isIndexableComparePair(slug: string): Promise<boolean> {
-  if (!pairSet) pairSet = new Set(await comparePairSlugs());
-  return pairSet.has(slug);
+  // Structural predicate — O(1)-ish membership WITHOUT materialising the ~4M global-pool pairs.
+  // Building that set blocked the Node event loop for seconds on the first /compare render after
+  // a deploy (every other request stalled behind it) and then pinned hundreds of MB permanently.
+  // A pair is indexable iff it is a showcase pair, both its cities are in the global pool, or it
+  // is one of the smaller within-country / deep / primary×ref / curated tiers. This reproduces
+  // comparePairSlugs() membership exactly (asserted by the equivalence test).
+  if (SHOWCASE_PAIRS.includes(slug)) return true;
+  const parts = slug.split("-vs-");
+  if (parts.length !== 2) return false;
+  const [a, b] = parts;
+  if (!a || !b || a === b) return false;
+  if (comparePairSlug(a, b) !== slug) return false; // only the canonical (alphabetical) URL indexes
+  if (!poolSetCache) poolSetCache = new Set(await poolSlugs());
+  if (poolSetCache.has(a) && poolSetCache.has(b)) return true;
+  if (!nonPoolSet) nonPoolSet = new Set(await nonPoolComparePairSlugs());
+  return nonPoolSet.has(slug);
 }
