@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, resolveRegion, countryName, cityPath, topCityParams, cityIsIndexable } from "@/lib/seo/locations";
+import { countryName, cityPath, cityIsIndexable } from "@/lib/seo/place-format";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { resolveCityDb } from "@/lib/db/seo";
+import { resolveCityDb, resolveCityLoose, resolveRegion, topCityParams } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -19,7 +19,7 @@ export const revalidate = 1800;
 // time-variants are generated on-demand and cached.
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   if (SKIP_DETAIL_PRERENDER) return [];
-  return topCityParams(50);
+  return await topCityParams(50);
 }
 
 interface Props {
@@ -55,7 +55,7 @@ async function resolveCityDbSafe(segs: string[]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { variant, citySegs } = parse(slug);
-  const r = resolveCityLoose(citySegs);
+  const r = await resolveCityLoose(citySegs);
   if (r) {
     const country = countryName(r.city.countryCode);
     const basePath = cityPath(r.city);
@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
   // /weather/<country>/<region> hub (no city of that slug).
-  const reg = variant ? null : resolveRegion(slug);
+  const reg = variant ? null : await resolveRegion(slug);
   if (reg) {
     const country = countryName(reg.countryCode);
     const title = `${reg.regionName} Weather — Forecasts for Every City`;
@@ -130,10 +130,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CityWeatherPage({ params }: Props) {
   const { slug } = await params;
   const { variant, citySegs } = parse(slug);
-  const r = resolveCityLoose(citySegs);
+  const r = await resolveCityLoose(citySegs);
   if (r) return <CityWeather city={r.city} lang="en" variant={variant ?? undefined} />;
   if (!variant) {
-    const reg = resolveRegion(slug);
+    const reg = await resolveRegion(slug);
     if (reg) return <RegionHub region={reg} lang="en" />;
   }
   const fb = (await resolveCityDbSafe(citySegs)) ?? (await resolveCityServer(citySegs));

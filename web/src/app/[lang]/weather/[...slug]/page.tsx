@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { resolveCityPath, resolveRegion, countryName, cityPath, cityIsIndexable } from "@/lib/seo/locations";
+import { countryName, cityPath, cityIsIndexable } from "@/lib/seo/place-format";
+import { resolveCityLoose, resolveRegion } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { variant, citySegs } = parseVariant(slug);
   // A variant suffix is only honoured for languages with localized variant copy.
   if (variant && !hasVariantLocale(lang)) return { title: "Weather — not found" };
-  const r = resolveCityPath(variant ? citySegs : slug);
+  const r = await resolveCityLoose(variant ? citySegs : slug);
   if (r) {
     const t = seoDict(lang);
     const country = countryName(r.city.countryCode);
@@ -73,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
   // Region hubs have no time-variants; only attempt region resolution for a bare path.
-  const reg = variant ? null : resolveRegion(slug);
+  const reg = variant ? null : await resolveRegion(slug);
   if (reg) {
     const country = countryName(reg.countryCode);
     const vars = { region: reg.regionName, country };
@@ -125,10 +126,10 @@ export default async function LocalizedCityWeatherPage({ params }: Props) {
   const { variant, citySegs } = parseVariant(slug);
   // A variant suffix is only honoured for languages with localized variant copy.
   if (variant && !hasVariantLocale(lang)) notFound();
-  const r = resolveCityPath(variant ? citySegs : slug);
+  const r = await resolveCityLoose(variant ? citySegs : slug);
   if (r) return <CityWeather city={r.city} lang={lang} variant={variant ?? undefined} />;
   // Region hubs have no time-variants.
-  const reg = variant ? null : resolveRegion(slug);
+  const reg = variant ? null : await resolveRegion(slug);
   if (reg) return <RegionHub region={reg} lang={lang} />;
   const fb = await resolveCityServer(variant ? citySegs : slug);
   if (fb) return <CityWeather city={fb} lang={lang} variant={variant ?? undefined} />;
