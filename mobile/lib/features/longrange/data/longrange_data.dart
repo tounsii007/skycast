@@ -46,6 +46,34 @@ class LongrangeData {
   static double _d(dynamic v) => v == null ? double.nan : (v as num).toDouble();
 }
 
+/// A compact rule-based summary of the 16-day outlook (the mobile counterpart of the web
+/// Longrange narrative — the AI-refinement step is deliberately left out; this is the
+/// deterministic default both platforms fall back to).
+class LrNarrative {
+  final String trendKey; // 'lr.warming' | 'lr.cooling' | 'lr.steady'
+  final int wettestDayIndex; // -1 when no precip signal
+  final double wettestProb; // %
+  const LrNarrative(this.trendKey, this.wettestDayIndex, this.wettestProb);
+}
+
+/// Classify the trend (±1 K threshold, matching the screen bands) and find the wettest day.
+LrNarrative longrangeNarrative(LongrangeData d) {
+  final t = d.trend16;
+  final trendKey = t > 1 ? 'lr.warming' : (t < -1 ? 'lr.cooling' : 'lr.steady');
+  var wi = -1;
+  var wp = 0.0;
+  for (var i = 0; i < d.days.length; i++) {
+    final p = d.days[i].precipProb;
+    if (!p.isNaN && p > wp) {
+      wp = p;
+      wi = i;
+    }
+  }
+  // Only surface a "wettest day" when it's actually meaningful.
+  if (wp < 30) return LrNarrative(trendKey, -1, wp);
+  return LrNarrative(trendKey, wi, wp);
+}
+
 double _quantile(List<double> sorted, double q) {
   if (sorted.isEmpty) return 0;
   final pos = (sorted.length - 1) * q.clamp(0, 1);

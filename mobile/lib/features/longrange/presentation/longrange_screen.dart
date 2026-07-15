@@ -61,6 +61,8 @@ class LongrangeScreen extends ConsumerWidget {
                 ),
                 _skillCard(l, d, trend),
                 const SizedBox(height: 12),
+                _narrativeCard(l, d),
+                const SizedBox(height: 12),
                 _card(l.t('lr.spine'), _Spine(d.days, units)),
                 const SizedBox(height: 12),
                 if (d.cone.isNotEmpty)
@@ -107,6 +109,34 @@ class LongrangeScreen extends ConsumerWidget {
           ]),
         ),
       ]),
+    );
+  }
+
+  /// Compact rule-based 16-day narrative: the trend + the wettest day.
+  Widget _narrativeCard(AppLocalizations l, LongrangeData d) {
+    final n = longrangeNarrative(d);
+    final String wet;
+    if (n.wettestDayIndex >= 0 && n.wettestDayIndex < d.days.length) {
+      final day = DateFormat.MMMEd().format(d.days[n.wettestDayIndex].date);
+      wet = '${l.t('lr.wettestAround').replaceAll('{v}', day)} (~${n.wettestProb.round()}%)';
+    } else {
+      wet = l.t('lr.noWet');
+    }
+    return _card(
+      l.t('lr.outlook'),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Icon(Icons.auto_graph_rounded, size: 16, color: AppColors.primary),
+            const SizedBox(width: 8),
+            Text(l.t(n.trendKey),
+                style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: AppColors.ink)),
+          ]),
+          const SizedBox(height: 6),
+          Text(wet, style: TextStyle(fontSize: 12.5, color: AppColors.inkDim)),
+        ],
+      ),
     );
   }
 
