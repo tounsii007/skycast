@@ -109,7 +109,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                   final data = snap.data ?? const [];
                   final a = data.isNotEmpty ? data[0] : null;
                   final b = data.length > 1 ? data[1] : null;
-                  if (a == null || b == null) return _hint(l);
+                  if (a == null || b == null) return _error(l);
                   return _results(l, units, a, b);
                 },
               ),
@@ -148,6 +148,26 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
         child: Center(
           child: Text(l.t('cmp.pickB'),
               style: TextStyle(fontSize: 13.5, color: AppColors.inkDim)),
+        ),
+      );
+
+  /// A fetch for one of the two places failed — offer a retry rather than the
+  /// misleading "pick a place" hint.
+  Widget _error(AppLocalizations l) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 32),
+        child: Center(
+          child: Column(children: [
+            Icon(Icons.cloud_off_rounded, size: 28, color: AppColors.inkDim),
+            const SizedBox(height: 10),
+            Text(l.t('lbl.couldntLoad'),
+                style: TextStyle(fontSize: 13.5, color: AppColors.inkDim)),
+            const SizedBox(height: 12),
+            TextButton.icon(
+              onPressed: () => setState(_refresh),
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: Text(l.t('lbl.retry')),
+            ),
+          ]),
         ),
       );
 
