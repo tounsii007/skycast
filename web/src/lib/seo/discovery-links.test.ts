@@ -37,6 +37,32 @@ describe("pickForKey — deterministic per-key selection", () => {
     // Six views × 24 should touch well over a third of a 72-pool.
     expect(seen.size).toBeGreaterThan(30);
   });
+
+  // REGRESSION: with the real ViewExplore params (pool 72, limit 24), the views longrange /
+  // history / copilot hash to stride 4, which shares a factor with 72 (gcd 4) → the strided walk
+  // reaches only 18 of 24 needed indices. The old unbounded `while` then spun the CPU forever,
+  // blocking the whole Node event loop and 504-ing the entire site. Every view must terminate and
+  // return exactly `limit` unique items. (A hang here would trip vitest's test timeout.)
+  it("terminates and returns `limit` items for EVERY app-view (no infinite loop on non-coprime stride)", () => {
+    const views = ["hourly", "map", "severe", "aviation", "longrange", "outlook", "travel", "climate", "history", "copilot"];
+    for (const v of views) {
+      const sel = pickForKey(v, pool, 24);
+      expect(sel.length, `view ${v}`).toBe(24);
+      expect(new Set(sel).size, `view ${v} dedup`).toBe(24);
+      expect(sel.every((c) => pool.includes(c)), `view ${v} membership`).toBe(true);
+    }
+  });
+
+  it("stays terminating across many pool sizes × keys (fuzz the coprime edge cases)", () => {
+    for (let len = 25; len <= 96; len++) {
+      const p = Array.from({ length: len }, (_, i) => i);
+      for (const key of ["a", "bb", "longrange", "history", "copilot", "x9", "zzz", "q"]) {
+        const sel = pickForKey(key, p, 24);
+        expect(sel.length, `len ${len} key ${key}`).toBe(24);
+        expect(new Set(sel).size, `len ${len} key ${key} dedup`).toBe(24);
+      }
+    }
+  });
 });
 
 describe("discoveryCitiesFor", () => {

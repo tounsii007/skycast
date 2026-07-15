@@ -25,13 +25,29 @@ export function pickForKey<T>(key: string, pool: T[], limit: number): T[] {
   const out: T[] = [];
   const seen = new Set<number>();
   let idx = offset;
-  while (out.length < limit && seen.size < pool.length) {
+  // Walk the strided sequence, BOUNDED to pool.length steps. This bound is load-bearing: when
+  // `stride` shares a factor with pool.length (e.g. len 72, stride 4 → gcd 4), the strided walk
+  // only ever revisits pool.length/gcd = 18 distinct indices. The old
+  //   while (out.length < limit && seen.size < pool.length)
+  // could then satisfy NEITHER condition (out stuck at 18 < limit 24, seen stuck at 18 < 72) and
+  // spun the CPU forever — blocking the whole Node event loop, so EVERY request (even static
+  // /robots.txt) timed out and nginx returned a site-wide 504. A fixed step budget makes
+  // non-termination impossible. (Reproduces on real app-views: longrange / history / copilot.)
+  for (let step = 0; step < pool.length && out.length < limit; step++) {
     const i = ((idx % pool.length) + pool.length) % pool.length;
     if (!seen.has(i)) {
       seen.add(i);
       out.push(pool[i]);
     }
     idx += stride;
+  }
+  // If a non-coprime stride left the walk short of `limit`, top up deterministically in order so
+  // the result still holds exactly `limit` distinct items (pool.length > limit is guaranteed above).
+  for (let i = 0; out.length < limit && i < pool.length; i++) {
+    if (!seen.has(i)) {
+      seen.add(i);
+      out.push(pool[i]);
+    }
   }
   return out;
 }
