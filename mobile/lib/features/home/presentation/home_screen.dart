@@ -24,6 +24,7 @@ import 'widgets/insight_cards.dart';
 import 'widgets/metric_tiles.dart';
 import 'widgets/nowcast_card.dart';
 import 'widgets/next_hours_card.dart';
+import '../../ai/presentation/widgets/recommendations_panel.dart';
 import '../../feedback/presentation/forecast_feedback_card.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -88,6 +89,10 @@ class HomeScreen extends ConsumerWidget {
                             const SizedBox(height: 14),
                           ],
                           AiSummaryCard(ctx: ctx),
+                          const SizedBox(height: 14),
+                          // Outdoor suitability score /100 + hourly strip + best window
+                          // (mirrors the web dashboard's CopilotRecommendations).
+                          CopilotRecommendations(ctx: ctx),
                           const SizedBox(height: 14),
                           AlertsPreview(alerts: alerts),
                           const SizedBox(height: 14),
