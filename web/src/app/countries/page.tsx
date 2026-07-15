@@ -3,7 +3,7 @@
 // Server shell (SSR English for SEO + the full country-link crawl bridge) + the client
 // CountriesExplorer (localized names, flags, live min/max temps, search + continent filter).
 import type { Metadata } from "next";
-import { allCountriesDetailed } from "@/lib/seo/locations";
+import { allCountriesDetailed } from "@/lib/db/seo";
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CountriesPage() {
-  const countries = allCountriesDetailed();
+  const countries = await allCountriesDetailed();
   // One chunked, met.no-backed batch (getBriefsDirect chunks at 200) gives EVERY country a
   // live today min/max — so no country in the grid is ever left without a temperature, which
   // the capped client /api/briefs batch could not guarantee for ~250 coordinates.

@@ -4,41 +4,37 @@ import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
 import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { localizedHreflang } from "@/lib/seo/i18n-seo";
-import { countryName, countrySlug, citySlug, topCitiesOf, topWorldCities, cityCountOf } from "@/lib/seo/locations";
+import { countryName, countrySlug, citySlug } from "@/lib/seo/place-format";
+import { topCitiesOf, topWorldCities, cityCounts } from "@/lib/db/seo";
 import { DIRECTORY_CC, CITIES_PER_COUNTRY } from "@/lib/seo/cities-showcase";
 import { CitiesDirectory, type DirGroup, type DirCity } from "@/components/seo/CitiesDirectory";
 
 export const revalidate = 86400;
 
 // The curated country roster, each with its most-populous / curated cities — the grouped
-// "browse by country" bridge. Built once per regeneration from the SEO dataset.
-function buildGroups(): DirGroup[] {
-  const out: DirGroup[] = [];
-  for (const cc of DIRECTORY_CC) {
-    const cs = countrySlug(cc);
-    const cities: DirCity[] = topCitiesOf(cc, CITIES_PER_COUNTRY).map((c) => ({
-      name: c.name,
-      cc,
-      slug: citySlug(c),
-      path: `/weather/${cs}/${citySlug(c)}`,
-      lat: c.lat,
-      lon: c.lon,
-    }));
-    if (cities.length) out.push({ cc, countrySlug: cs, count: cityCountOf(cc), cities });
-  }
-  return out;
+// "browse by country" bridge. Performant: the distinct-place counts come from ONE bulk
+// cityCounts() call, and the per-country top-city lists resolve in parallel (Promise.all).
+async function buildGroups(): Promise<DirGroup[]> {
+  const counts = await cityCounts();
+  const groups = await Promise.all(
+    DIRECTORY_CC.map(async (cc): Promise<DirGroup | null> => {
+      const cs = countrySlug(cc);
+      const cities: DirCity[] = (await topCitiesOf(cc, CITIES_PER_COUNTRY)).map((c) => {
+        const slug = c.slug ?? citySlug(c);
+        return { name: c.name, cc, slug, path: `/weather/${cs}/${slug}`, lat: c.lat, lon: c.lon };
+      });
+      return cities.length ? { cc, countrySlug: cs, count: counts[cc] ?? 0, cities } : null;
+    }),
+  );
+  return groups.filter((g): g is DirGroup => g !== null);
 }
 
 // The most-populous cities worldwide — the "Popular cities" quick row (flags + links).
-function buildPopular(): DirCity[] {
-  return topWorldCities(24).map((c) => ({
-    name: c.name,
-    cc: c.countryCode,
-    slug: citySlug(c),
-    path: `/weather/${countrySlug(c.countryCode)}/${citySlug(c)}`,
-    lat: c.lat,
-    lon: c.lon,
-  }));
+async function buildPopular(): Promise<DirCity[]> {
+  return (await topWorldCities(24)).map((c) => {
+    const slug = c.slug ?? citySlug(c);
+    return { name: c.name, cc: c.countryCode, slug, path: `/weather/${countrySlug(c.countryCode)}/${slug}`, lat: c.lat, lon: c.lon };
+  });
 }
 
 // EN metadata (x-default). The visible directory is client-localized to the app language
@@ -58,9 +54,9 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function CitiesDirectoryPage() {
-  const groups = buildGroups();
-  const popular = buildPopular();
+export default async function CitiesDirectoryPage() {
+  const groups = await buildGroups();
+  const popular = await buildPopular();
   const t = hubStrings("en");
   const ld = jsonLdScript([
     trailLd([{ name: t("home"), url: "/" }, { name: t("dir.crumb"), url: "/cities" }]),

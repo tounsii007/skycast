@@ -4,7 +4,8 @@
 // (a utility surface, not a content page) but crawlable/followable.
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
-import { resolveCityLoose, cityPath } from "@/lib/seo/locations";
+import { cityPath } from "@/lib/seo/place-format";
+import { resolveCityLoose } from "@/lib/db/seo";
 import { SearchView } from "@/components/seo/SearchView";
 import { SITE_URL } from "@/lib/site";
 
@@ -27,16 +28,19 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const query = (q ?? "").trim();
   if (query) {
     const slug = toSlug(query);
-    const r = slug ? resolveCityLoose([slug]) : null;
+    const r = slug ? await resolveCityLoose([slug]) : null;
     if (r) redirect(cityPath(r.city)); // NEXT_REDIRECT — never wrap in try/catch
   }
 
-  // Resolve the popular-city links server-side (the place dataset never ships to the client),
-  // then hand the rest to the localized client view.
-  const popular = POPULAR.map((name) => {
-    const r = resolveCityLoose([toSlug(name)]);
-    return r ? { name, href: cityPath(r.city) } : null;
-  }).filter((p): p is { name: string; href: string } => p !== null);
+  // Resolve the popular-city links server-side (via the Java-primary place store), in parallel.
+  const popular = (
+    await Promise.all(
+      POPULAR.map(async (name) => {
+        const r = await resolveCityLoose([toSlug(name)]);
+        return r ? { name, href: cityPath(r.city) } : null;
+      }),
+    )
+  ).filter((p): p is { name: string; href: string } => p !== null);
 
   return <SearchView query={query} popular={popular} />;
 }
