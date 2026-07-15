@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // scoped tokens) onto the ONE indexed bare-sorted URL — so internal links + the sitemap
   // all consolidate to a single page (no duplicates). Showcase pairs stay self-canonical.
   const bareSlug = comparePairSlug(citySlug(a), citySlug(b));
-  const indexedSlug = SHOWCASE_PAIRS.includes(slug) ? slug : isIndexableComparePair(bareSlug) ? bareSlug : null;
+  const indexedSlug = SHOWCASE_PAIRS.includes(slug) ? slug : (await isIndexableComparePair(bareSlug)) ? bareSlug : null;
   const canonical = `${SITE_URL}/compare/${indexedSlug ?? slug}`;
   // Index ONLY the canonical direction. "berlin-vs-hamburg" indexes; the reverse
   // "hamburg-vs-berlin" and any country-scoped form canonicalize to it but are noindex,

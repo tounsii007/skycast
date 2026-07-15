@@ -4,7 +4,7 @@
 // or curated beaches), so no link 404s. Names are localized for display. The page shuffles a
 // subset client-side so each refresh shows a fresh, varied set (SSR renders a deterministic
 // slice for crawlers).
-import { topWorldCities, looseCitySlug } from "./locations";
+import { topWorldCities, looseCitySlug } from "@/lib/db/seo";
 import { localizedCity } from "@/lib/place-i18n";
 
 export interface Dest { slug: string; name: string; cc: string }
@@ -44,13 +44,15 @@ const ISLANDS: Array<{ slug: string; en: string; cc: string }> = [
 
 /** The full localized destination pool, de-duped by slug. Ordered so a crawler's deterministic
  *  slice leads with marquee cities + islands; the client shuffles the whole set per refresh. */
-export function worldDestinations(lang: string): Dest[] {
+export async function worldDestinations(lang: string): Promise<Dest[]> {
   const out: Dest[] = [];
   const seen = new Set<string>();
   const add = (slug: string, name: string, cc: string) => { if (slug && !seen.has(slug)) { seen.add(slug); out.push({ slug, name, cc }); } };
-  const pool = topWorldCities(6000);
+  const pool = await topWorldCities(6000);
   const byName = new Map(pool.map((c) => [c.name, c] as const));
-  const cities = FAMOUS_ORDER.map((nm) => byName.get(nm)).filter((c): c is NonNullable<typeof c> => Boolean(c)).map((c) => ({ slug: looseCitySlug(c), name: localizedCity(c.name, lang), cc: c.countryCode }));
+  const famous = FAMOUS_ORDER.map((nm) => byName.get(nm)).filter((c): c is NonNullable<typeof c> => Boolean(c));
+  // looseCitySlug is a per-place DB lookup — resolve the marquee + fill slices in parallel.
+  const cities = await Promise.all(famous.map(async (c) => ({ slug: await looseCitySlug(c), name: localizedCity(c.name, lang), cc: c.countryCode })));
   const islands = ISLANDS.map((i) => ({ slug: i.slug, name: localizedCity(i.en, lang), cc: i.cc }));
   // Interleave famous cities + holiday islands so even the deterministic SSR slice mixes both.
   for (let k = 0; k < Math.max(cities.length, islands.length); k++) {
@@ -58,6 +60,7 @@ export function worldDestinations(lang: string): Dest[] {
     if (islands[k]) add(islands[k].slug, islands[k].name, islands[k].cc);
   }
   // Fill out the pool with the biggest global metros for breadth (extra shuffle variety).
-  for (const c of pool.slice(0, 60)) add(looseCitySlug(c), localizedCity(c.name, lang), c.countryCode);
+  const extra = await Promise.all(pool.slice(0, 60).map(async (c) => ({ slug: await looseCitySlug(c), name: localizedCity(c.name, lang), cc: c.countryCode })));
+  for (const e of extra) add(e.slug, e.name, e.cc);
   return out;
 }

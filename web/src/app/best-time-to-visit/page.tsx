@@ -8,11 +8,12 @@ export function generateMetadata(): Metadata {
   return bestTimeHubMetadata("en");
 }
 
-export default function BestTimeHubPage() {
+export default async function BestTimeHubPage() {
+  const [ld, dests] = await Promise.all([bestTimeHubLd("en"), bestTimeSeeds()]);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: bestTimeHubLd("en") }} />
-      <BestTimeHubView lang="en" dests={bestTimeSeeds()} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <BestTimeHubView lang="en" dests={dests} />
     </>
   );
 }

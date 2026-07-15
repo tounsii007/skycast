@@ -13,7 +13,8 @@
 //    b-vs-a stays noindex (handled by the page) → no duplicate content.
 //  • the established showcase pairs are kept verbatim (they may already rank); generation
 //    skips any pair whose two cities equal a showcase pair, so there is never a duplicate.
-import { topWorldCities, citySlug, primaryCityPerCountry, topCitiesOf, resolveCityLoose } from "./locations";
+import { topWorldCities, primaryCityPerCountry, topCitiesOf } from "@/lib/db/seo";
+import { citySlug } from "@/lib/seo/place-format";
 import { comparePairSlug } from "@/lib/slug";
 import type { City } from "@/lib/world-cities";
 
@@ -65,10 +66,10 @@ let pairSet: Set<string> | null = null;
 const key = (a: string, b: string): string => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
 /** The pool's bare city slugs, deduped (highest population wins per slug). */
-function poolSlugs(): string[] {
+async function poolSlugs(): Promise<string[]> {
   const seen = new Set<string>();
   const out: string[] = [];
-  for (const c of topWorldCities(POOL * 3)) {
+  for (const c of await topWorldCities(POOL * 3)) {
     const s = citySlug(c);
     if (!s || seen.has(s)) continue;
     seen.add(s);
@@ -83,7 +84,7 @@ function poolSlugs(): string[] {
 // capital whose bare slug is shadowed by a bigger same-name city is skipped (it would
 // otherwise compare the wrong city). Built once over a broad set incl. all primaries.
 let topBySlugCache: Map<string, City> | null = null;
-function topBySlug(): Map<string, City> {
+async function topBySlug(): Promise<Map<string, City>> {
   if (topBySlugCache) return topBySlugCache;
   const m = new Map<string, City>();
   const add = (c: City) => {
@@ -92,8 +93,8 @@ function topBySlug(): Map<string, City> {
     const cur = m.get(s);
     if (!cur || c.pop > cur.pop) m.set(s, c);
   };
-  for (const c of topWorldCities(COUNTRY_SCAN)) add(c);
-  for (const c of primaryCityPerCountry()) add(c);
+  for (const c of await topWorldCities(COUNTRY_SCAN)) add(c);
+  for (const c of await primaryCityPerCountry()) add(c);
   topBySlugCache = m;
   return m;
 }
@@ -101,12 +102,17 @@ function topBySlug(): Map<string, City> {
 /** All indexable compare slugs: the showcase pairs first, then every canonical
  *  (alphabetically-ordered) pair of pool cities, the top cities within each country,
  *  and capital × reference pairs — skipping duplicates. */
-export function comparePairSlugs(): string[] {
+export async function comparePairSlugs(): Promise<string[]> {
   if (pairsCache) return pairsCache;
-  const slugs = poolSlugs();
+  const slugs = await poolSlugs();
   const skip = new Set<string>();
   const out: string[] = [];
-  const top = topBySlug();
+  const top = await topBySlug();
+  const scan = await topWorldCities(COUNTRY_SCAN);
+  const primaries = await primaryCityPerCountry();
+  // The old in-memory guard compared object IDENTITY; DB-fetched pools are distinct instances,
+  // so compare by VALUE (a slug's globally-top city == this city ⇔ same country + coordinates).
+  const sameCity = (a: City | undefined, b: City) => !!a && a.countryCode === b.countryCode && a.lat === b.lat && a.lon === b.lon;
   // helper: add a canonical pair once, if both slugs differ and it's new.
   const addPair = (a: string, b: string): void => {
     if (!a || !b || a === b) return;
@@ -128,9 +134,9 @@ export function comparePairSlugs(): string[] {
   //    topWorldCities is pop-desc, so grouping preserves per-country pop order.
   const byCountry = new Map<string, string[]>();
   const seenPerCountry = new Map<string, Set<string>>();
-  for (const c of topWorldCities(COUNTRY_SCAN)) {
+  for (const c of scan) {
     const s = citySlug(c);
-    if (!s || top.get(s) !== c) continue; // only globally-unambiguous bare slugs
+    if (!s || !sameCity(top.get(s), c)) continue; // only globally-unambiguous bare slugs
     let seen = seenPerCountry.get(c.countryCode);
     if (!seen) seenPerCountry.set(c.countryCode, (seen = new Set()));
     if (seen.has(s)) continue;
@@ -151,17 +157,15 @@ export function comparePairSlugs(): string[] {
   //     other AND with the global reference cities, so their small/medium towns get
   //     useful, indexable comparison pages. Bare slugs only when resolveCityLoose maps
   //     the slug back to THIS exact city (so it never compares a bigger same-name place).
-  const drefs = REFERENCE_SLUGS.filter((r) => {
-    const m = resolveCityLoose([r]);
-    return m != null;
-  });
-  for (const cc of DEEP_COUNTRIES) {
+  const drefs = REFERENCE_SLUGS.filter((r) => top.has(r));
+  const deepPools = await Promise.all(DEEP_COUNTRIES.map((cc) => topCitiesOf(cc, DEEP_WITHIN_K)));
+  for (let di = 0; di < DEEP_COUNTRIES.length; di++) {
     const deepSlugs: string[] = [];
     const seenDeep = new Set<string>();
-    for (const c of topCitiesOf(cc, DEEP_WITHIN_K)) {
+    for (const c of deepPools[di]) {
       const s = citySlug(c);
       if (!s || seenDeep.has(s)) continue;
-      if (resolveCityLoose([s])?.city !== c) continue; // bare slug must resolve to THIS city
+      if (!sameCity(top.get(s), c)) continue; // bare slug must resolve to THIS city
       seenDeep.add(s);
       deepSlugs.push(s);
     }
@@ -177,16 +181,16 @@ export function comparePairSlugs(): string[] {
   //    bare slug is globally unambiguous are added.
   const poolSet = new Set(slugs);
   const refs = REFERENCE_SLUGS.filter((r) => top.has(r));
-  for (const city of primaryCityPerCountry()) {
+  for (const city of primaries) {
     const s = citySlug(city);
     if (!s || poolSet.has(s)) continue; // already paired exhaustively in the pool
-    if (top.get(s) !== city) continue; // bare slug would resolve to a bigger same-name city → skip
+    if (!sameCity(top.get(s), city)) continue; // bare slug would resolve to a bigger same-name city → skip
     for (const r of refs) addPair(s, r);
   }
   // 4) Curated picks (DE/UK/US city × holiday spot, world islands, most-searched
   //    metros) — add to the indexable set so /compare-picks pages index. Deduped by
   //    pair key against everything already emitted.
-  for (const slug of curatedComparePairs()) {
+  for (const slug of await curatedComparePairs()) {
     const [a, b] = slug.split("-vs-");
     if (!a || !b) continue;
     const k = key(a, b);
@@ -262,9 +266,10 @@ const CURATED_POOLS: string[][] = [HOLIDAY_POOL, FAMOUS];
 let curatedCache: string[] | null = null;
 /** The curated audience/island/most-searched comparison slugs (canonical, deduped,
  *  resolve-guarded). Also folded into comparePairSlugs() so the pages are indexable. */
-export function curatedComparePairs(): string[] {
+export async function curatedComparePairs(): Promise<string[]> {
   if (curatedCache) return curatedCache;
-  const ok = (s: string) => resolveCityLoose([s]) != null;
+  const top = await topBySlug();
+  const ok = (s: string) => top.has(s);
   const V = (list: string[]) => list.filter(ok);
   const out: string[] = [];
   const seen = new Set<string>();
@@ -296,9 +301,9 @@ export function curatedComparePairs(): string[] {
 // via internal links — they're just not sitemap-listed. This generator STOPS at `cap`,
 // so it never materialises the full 5M (which is what strained the build).
 let sitemapCache: string[] | null = null;
-export function sitemapComparePairs(cap = 150_000): string[] {
+export async function sitemapComparePairs(cap = 150_000): Promise<string[]> {
   if (sitemapCache) return sitemapCache;
-  const slugs = poolSlugs();
+  const slugs = await poolSlugs();
   const out: string[] = [...SHOWCASE_PAIRS];
   const skip = new Set<string>();
   for (const p of SHOWCASE_PAIRS) {
@@ -318,7 +323,7 @@ export function sitemapComparePairs(cap = 150_000): string[] {
 }
 
 /** Is this compare slug part of the indexable set (→ allow indexing + in the sitemap)? */
-export function isIndexableComparePair(slug: string): boolean {
-  if (!pairSet) pairSet = new Set(comparePairSlugs());
+export async function isIndexableComparePair(slug: string): Promise<boolean> {
+  if (!pairSet) pairSet = new Set(await comparePairSlugs());
   return pairSet.has(slug);
 }

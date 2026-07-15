@@ -655,6 +655,15 @@ export async function resolvePlaceLoose(slug: string): Promise<ResolvedPlace | n
   return null;
 }
 
+/** The single most-populous place of EVERY country (≈ its primary city), as City objects.
+ *  Mirrors locations.ts primaryCityPerCountry. Used by the compare-pairs sitemap builder. */
+export async function primaryCityPerCountry(): Promise<City[]> {
+  const rows = await query<PlaceRow>(
+    `SELECT DISTINCT ON (country_code) ${COLS} FROM places ORDER BY country_code, population DESC`,
+  );
+  return rows.map(toCity);
+}
+
 /** Every country as {slug,name}, name-sorted. Derived from allCountriesDetailed (Java-first). */
 export async function allCountries(): Promise<Array<{ slug: string; name: string }>> {
   const detailed = await allCountriesDetailed();

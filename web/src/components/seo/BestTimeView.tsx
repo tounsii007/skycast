@@ -208,7 +208,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
     faqLd(faqs),
   ]);
 
-  const destinations = worldDestinations(lang);
+  const destinations = await worldDestinations(lang);
 
   return (
     <div dir={dir} className="space-y-5 pb-6">

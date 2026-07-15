@@ -21,10 +21,11 @@ export default async function LocalizedBestTimeHubPage({ params }: Props) {
   const { lang } = await params;
   if (!isSeoLang(lang)) notFound();
   const seed = hasHubLocale(lang) ? lang : "en";
+  const [ld, dests] = await Promise.all([bestTimeHubLd(seed), bestTimeSeeds()]);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: bestTimeHubLd(seed) }} />
-      <BestTimeHubView lang={seed} dests={bestTimeSeeds()} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <BestTimeHubView lang={seed} dests={dests} />
     </>
   );
 }

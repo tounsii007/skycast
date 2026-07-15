@@ -5,7 +5,7 @@
 // answers + the page body instead).
 import { SITE_URL, SITE_NAME, SITE_CONTACT_EMAIL, SITE_SAME_AS } from "@/lib/site";
 import type { City } from "@/lib/world-cities";
-import { countryName, countrySlug, cityPath } from "./locations";
+import { countryName, countrySlug, cityPath } from "./place-format";
 
 /**
  * Site-wide identity graph — emitted ONCE in the root layout. The Organization is

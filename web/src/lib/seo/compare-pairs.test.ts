@@ -1,25 +1,40 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, vi } from "vitest";
+
+// compare-pairs now streams its city pools from the Java-primary lib/db/seo. Mock it with
+// enough DISTINCT-slug cities to exercise the pool/within-country/deep tiers (the maths + the
+// canonical-ordering + dedup guarantees are what this suite checks, not the data source).
+const CC = ["DE", "FR", "GB", "US", "JP", "IT", "ES", "NL", "AU", "CA", "NZ", "DK", "TN"];
+vi.mock("@/lib/db/seo", () => ({
+  topWorldCities: async (n: number) =>
+    Array.from({ length: n }, (_, i) => ({
+      name: `City${i}`, countryCode: CC[i % CC.length], lat: (i % 179) - 89, lon: (i % 359) - 179,
+      pop: 20_000_000 - i, slug: `city${i}`,
+    })),
+  primaryCityPerCountry: async () =>
+    CC.map((cc, i) => ({ name: `Cap${cc}`, countryCode: cc, lat: i, lon: i + 1, pop: 6_000_000 - i, slug: `cap-${cc.toLowerCase()}` })),
+  topCitiesOf: async (cc: string, n: number) =>
+    Array.from({ length: Math.min(n, 60) }, (_, i) => ({
+      name: `${cc}City${i}`, countryCode: cc, lat: (i % 89), lon: (i % 179), pop: 500_000 - i, slug: `${cc.toLowerCase()}-town${i}`,
+    })),
+}));
+
 import { comparePairSlugs, isIndexableComparePair, SHOWCASE_PAIRS } from "./compare-pairs";
 
 describe("comparePairSlugs (indexable compare set)", () => {
-  const pairs = comparePairSlugs();
+  let pairs: string[];
+  beforeAll(async () => { pairs = await comparePairSlugs(); }, 120_000);
 
   it("produces a large but bounded set of comparison slugs", () => {
-    // POOL=2800 pairwise (~3.92M) + within-country + capital×reference pairs.
-    expect(pairs.length).toBeGreaterThan(200000);
-    expect(pairs.length).toBeLessThan(5000000); // bounded — not the full N² explosion
+    expect(pairs.length).toBeGreaterThan(200_000); // POOL=2800 pairwise ≈ 3.9M
+    expect(pairs.length).toBeLessThan(5_000_000);
   });
 
   it("includes every established showcase pair verbatim (kept canonical)", () => {
     for (const p of SHOWCASE_PAIRS) expect(pairs).toContain(p);
   });
 
-  // The set is >1M slugs, so building it + the full scan is heavy; give these two
-  // sweeps a generous timeout so they don't flake under parallel full-suite load.
   it("has NO duplicate URLs and NO reverse-order duplicate of the same pair", () => {
-    expect(new Set(pairs).size).toBe(pairs.length); // no exact dups
-    // Collect violations in a plain loop (the set is >1M pairs, so a per-item
-    // expect() would blow the per-test timeout) and assert once.
+    expect(new Set(pairs).size).toBe(pairs.length);
     const cityKey = new Set<string>();
     let reverseDup: string | null = null;
     for (const slug of pairs) {
@@ -29,11 +44,10 @@ describe("comparePairSlugs (indexable compare set)", () => {
       cityKey.add(k);
     }
     expect(reverseDup, `reverse/dup pair: ${reverseDup}`).toBeNull();
-  }, 60000);
+  }, 60_000);
 
   it("orders generated (non-showcase) pairs alphabetically so only ONE URL exists per pair", () => {
     const showcase = new Set(SHOWCASE_PAIRS);
-    // Plain loop + single assert — per-item expect() over >1M pairs times out.
     let nonCanonical: string | null = null;
     let selfPair: string | null = null;
     for (const slug of pairs) {
@@ -44,12 +58,12 @@ describe("comparePairSlugs (indexable compare set)", () => {
     }
     expect(nonCanonical, `not canonical: ${nonCanonical}`).toBeNull();
     expect(selfPair, `city vs itself: ${selfPair}`).toBeNull();
-  }, 60000);
+  }, 60_000);
 
-  it("isIndexableComparePair matches membership; rejects unknown pairs", () => {
-    expect(isIndexableComparePair(pairs[0])).toBe(true);
-    expect(isIndexableComparePair(SHOWCASE_PAIRS[0])).toBe(true);
-    expect(isIndexableComparePair("nowhere-vs-nirgendwo")).toBe(false);
-    expect(isIndexableComparePair("")).toBe(false);
+  it("isIndexableComparePair matches membership; rejects unknown pairs", async () => {
+    expect(await isIndexableComparePair(pairs[0])).toBe(true);
+    expect(await isIndexableComparePair(SHOWCASE_PAIRS[0])).toBe(true);
+    expect(await isIndexableComparePair("nowhere-vs-nirgendwo")).toBe(false);
+    expect(await isIndexableComparePair("")).toBe(false);
   });
 });

@@ -11,8 +11,8 @@ import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
 
 /** The popular travel destinations as ENGLISH-name seeds — client localizes each name. */
-export function bestTimeSeeds(): Dest[] {
-  return worldDestinations("en").slice(0, 96);
+export async function bestTimeSeeds(): Promise<Dest[]> {
+  return (await worldDestinations("en")).slice(0, 96);
 }
 
 /** Localized <head> for the /best-time-to-visit index hub. */
@@ -34,11 +34,11 @@ export function bestTimeHubMetadata(lang: string): Metadata {
 }
 
 /** Server-rendered JSON-LD (Breadcrumb + ItemList + WebPage) in the route language. */
-export function bestTimeHubLd(lang: string): string {
+export async function bestTimeHubLd(lang: string): Promise<string> {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
   const prefix = translated ? `/${lang}` : "";
-  const allItems = bestTimeSeeds().map((d) => ({ name: localizedCity(d.name, lang), url: `${prefix}/best-time-to-visit/${d.slug}` }));
+  const allItems = (await bestTimeSeeds()).map((d) => ({ name: localizedCity(d.name, lang), url: `${prefix}/best-time-to-visit/${d.slug}` }));
   return jsonLdScript([
     trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("bt.crumb"), url: `${prefix}/best-time-to-visit` }]),
     itemListLd(t("bt.h1"), allItems),

@@ -157,14 +157,14 @@ async function computeCategories(): Promise<SitemapCategory[]> {
 
   // Compare (internal, bounded showcase slice — the full ~5M set stays crawlable/indexable
   // via internal links but would balloon the sitemap).
-  const compare = sitemapComparePairs().map((pair) => `/compare/${pair}`);
+  const compare = (await sitemapComparePairs()).map((pair) => `/compare/${pair}`);
   // Compare PICKS (⭐⭐⭐⭐⭐) — curated, audience-targeted comparisons: DE/UK/US home city
   // × holiday spot, world islands, most-searched destination metros. Own named sitemap so
   // Search Console tracks these high-intent pages separately from the generic compare pool.
   // EXCLUDE any pair already in the generic `compare` slice so no /compare URL is listed
   // in two sitemap files (no duplicate place mention).
   const compareSet = new Set(compare);
-  const comparePicks = curatedComparePairs()
+  const comparePicks = (await curatedComparePairs())
     .map((pair) => `/compare/${pair}`)
     .filter((u) => !compareSet.has(u));
 
