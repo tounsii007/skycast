@@ -27,9 +27,11 @@ export interface ClimateTrendBrief {
 
 type Entry = { brief: ClimateBrief; expires: number };
 
-/** Recompute window — the recent decade moves slowly (ERA5 lags ~5 days), so a
- *  brief stays valid for a while; after this it is recomputed on next access. */
-const TTL_MS = 30 * 60_000;
+/** Recompute window for the CURRENT/future reference year (its partial data still grows). ERA5
+ *  reanalysis lags ~5 days AND the month-by-month NORMALS come from the immutable 10-year baseline,
+ *  so the brief is stable within a day — a 30-minute window re-hit the daily-capped archive ~48×
+ *  more than necessary (a big driver of the "daily limit exceeded" 429s). Default 12 h, env-tunable. */
+const TTL_MS = Number(process.env.CLIMATE_CURRENT_TTL_MS) > 0 ? Number(process.env.CLIMATE_CURRENT_TTL_MS) : 12 * 60 * 60_000;
 /** Past reference years are IMMUTABLE (ERA5 reanalysis of a finished year never
  *  changes), so once computed a past year is cached effectively forever — it never
  *  re-hits the rate-limited keyless archive again. Only the current/future year
@@ -148,13 +150,34 @@ export async function getClimateBriefDirect(
   const trendEnd = `${currentYear - 1}-12-31`;
   const WEEK = 7 * 24 * 60 * 60;
   const HOUR = 60 * 60;
-  const [normals, yr, trend] = await Promise.all([
-    fetchArchiveDirect(lat, lon, baseStart, baseEnd, "full", WEEK, signal),
-    fetchArchiveDirect(lat, lon, `${year}-01-01`, yearEnd, "full", HOUR, signal),
-    // Trend pull is optional — a throttle here still leaves normals/records/anomaly intact.
-    fetchArchiveDirect(lat, lon, "1960-01-01", trendEnd, "temp", WEEK, signal).catch(() => null),
-  ]);
-  const brief: ClimateBrief = { ...mapClimate(normals, yr, trend, year), computedAt: new Date().toISOString() };
+  // The REQUIRED pulls (baseline normals + reference year) are retried on transient throttling
+  // (Open-Meteo minutely 429 / 5xx) with backoff, so best-time doesn't collapse to an empty page
+  // over a blip. On FINAL failure — e.g. the ERA5 archive's DAILY quota is spent — serve a STALE
+  // cached brief (expired but structurally valid) instead of nothing: climate normals barely move,
+  // so slightly-stale beats "unavailable". Only give up when there is nothing cached at all.
+  const delays = [0, 600, 1500];
+  let normals: ArchiveResponse | null = null;
+  let yr: ArchiveResponse | null = null;
+  for (let i = 0; i < delays.length; i++) {
+    if (signal?.aborted) throw new DOMException("aborted", "AbortError");
+    if (delays[i]) await sleep(delays[i], signal);
+    try {
+      [normals, yr] = await Promise.all([
+        fetchArchiveDirect(lat, lon, baseStart, baseEnd, "full", WEEK, signal),
+        fetchArchiveDirect(lat, lon, `${year}-01-01`, yearEnd, "full", HOUR, signal),
+      ]);
+      break;
+    } catch (e) {
+      const retriable = e instanceof ClimateFetchError && (e.status === 429 || e.status >= 500);
+      if (!retriable || i === delays.length - 1) {
+        if (hit) return hit.brief; // stale-but-useful beats an empty page
+        throw e;
+      }
+    }
+  }
+  // Trend pull is optional — a throttle here still leaves normals/records/anomaly intact.
+  const trend = await fetchArchiveDirect(lat, lon, "1960-01-01", trendEnd, "temp", WEEK, signal).catch(() => null);
+  const brief: ClimateBrief = { ...mapClimate(normals!, yr!, trend, year), computedAt: new Date().toISOString() };
 
   if (cache.size >= MAX_ENTRIES) {
     const oldest = cache.keys().next().value;

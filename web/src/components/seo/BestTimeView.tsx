@@ -178,12 +178,50 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
       webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang }),
     ]);
+    // GRACEFUL DEGRADATION: climate normals (ERA5) are momentarily unavailable (e.g. the archive's
+    // daily quota is spent, or a transient throttle survived the retry + stale-cache recovery in
+    // getClimateBriefDirect). Still render a USEFUL page — the live 2-week outlook + nearby places +
+    // popular destinations — instead of a near-empty "unavailable" shell, so no city/island/country
+    // ever shows a blank best-time page.
+    const fbOutlook = (forecast?.daily ?? []).slice(0, 15).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
+    const fbDests = await worldDestinations(lang);
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <p className="max-w-2xl text-sm text-ink-soft">{t("unavailableBody", { name: p.name })}</p>
+        <p data-speakable className="max-w-3xl text-sm text-ink-soft">{t("unavailableBody", { name: p.name })}</p>
+        {fbOutlook.length > 0 && (
+          <section className="rounded-3xl glass p-5">
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-ink">{t("nextTwoWeeks", { name: p.name })}</h2>
+              <span className="rounded-full bg-veil-strong px-2 py-0.5 text-[10px] font-medium text-ink-dim">{t("liveForecast")}</span>
+            </div>
+            <div className="mt-3 -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+              {fbOutlook.map((d, i) => {
+                const cond = conditionLabel(weatherInfo(d.code).kind, lang);
+                return (
+                  <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-white/[0.04] py-2">
+                    <span className="text-[10px] font-medium text-ink-dim">{d.date.toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" })}</span>
+                    <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
+                    <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
+                    <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
+                    <span className="inline-flex items-center gap-0.5 text-[9px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+        <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading", { country: localizedCountry(p.countryCode, lang) })} lang={lang} countryCode={p.countryCode} excludeSlug={p.slug} />
+        {fbDests.length > 0 && (
+          <section className="rounded-3xl glass p-5" aria-label={t("worldHeading")}>
+            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Sparkles className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("worldHeading")}</h2>
+            <p className="mt-1 text-[11px] text-ink-dim">{t("worldNote")}</p>
+            <div className="mt-3"><ShuffledDestinations items={fbDests} basePath={`${prefix}/best-time-to-visit`} count={12} /></div>
+          </section>
+        )}
         <div className="flex flex-wrap gap-2">
           <Link href={`${prefix}/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("unavailableLink")}</Link>
+          <Link href={`${prefix}/weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>
         </div>
       </>
     );
