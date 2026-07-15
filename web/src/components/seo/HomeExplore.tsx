@@ -11,7 +11,7 @@ import {
   Plane, TriangleAlert, Map as MapIcon, Clock, CalendarRange, Telescope,
   Footprints, Trophy, Sparkles, Crown, type LucideIcon,
 } from "lucide-react";
-import { countryName, cityPath } from "@/lib/seo/locations";
+import { countryName, cityPath } from "@/lib/seo/place-format";
 import { HOME_HUBS, homeExploreCities } from "@/lib/seo/internal-links";
 
 export { homeExploreItems } from "@/lib/seo/internal-links";

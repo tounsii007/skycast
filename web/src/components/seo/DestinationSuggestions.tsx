@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { nearbyDestinations, curatedSlug } from "@/lib/seo/curated";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
-import { countryName } from "@/lib/seo/locations";
+import { countryName } from "@/lib/seo/place-format";
 import { Flag } from "@/components/ui/Flag";
 
 /**

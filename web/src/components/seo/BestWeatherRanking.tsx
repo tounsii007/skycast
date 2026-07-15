@@ -5,7 +5,7 @@
 // with the same weatherScore() as /best-weather/<country>, sorts, shows the top few.
 import Link from "next/link";
 import { ArrowDown, ArrowUp, Droplet, Wind } from "lucide-react";
-import { cityPath } from "@/lib/seo/locations";
+import { cityPath } from "@/lib/seo/place-format";
 import { weatherScore } from "@/lib/seo/weather-score";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { localizedCity } from "@/lib/place-i18n";
