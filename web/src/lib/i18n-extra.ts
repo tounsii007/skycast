@@ -16647,7 +16647,7 @@ const HISTORY_EXTRA: Record<string, Dict> = {
     "hist.warming": "Se încălzește",
     "hist.cooling": "Se răcește",
     "hist.steady": "Stabil",
-    "hist.windier": "Mai vânt",
+    "hist.windier": "Mai vântos",
     "hist.calmer": "Mai calm",
     "hist.dayOverDay": "De la o zi la alta",
     "hist.biggestSwing": "Cea mai mare variație",
@@ -22508,7 +22508,7 @@ const TRAVELSORT_EXTRA: Record<string, Dict> = {
   ca: {"sort.by":"Ordena per","sort.comfort":"Confort","sort.warm":"Més càlid","sort.clear":"Més assolellat","sort.dry":"Més sec","sort.calm":"Més calmat","sort.dayHigh":"Màxima","sort.dayLow":"Mínima"},
   is: {"sort.by":"Raða eftir","sort.comfort":"Þægindi","sort.warm":"Hlýjast","sort.clear":"Sólríkast","sort.dry":"Þurrast","sort.calm":"Lygnast","sort.dayHigh":"Dagshámark","sort.dayLow":"Daglágmark"},
   tr: {"sort.by":"Sırala","sort.comfort":"Konfor","sort.warm":"En Sıcak","sort.clear":"En Güneşli","sort.dry":"En Kuru","sort.calm":"En Sakin","sort.dayHigh":"En Yüksek","sort.dayLow":"En Düşük"},
-  ar: {"sort.by":"ترتيب حسب","sort.comfort":"الراحة","sort.warm":"الأدفأ","sort.clear":"الأكثر إشمساً","sort.dry":"الأكثر جفافاً","sort.calm":"الأهدأ","sort.dayHigh":"العظمى","sort.dayLow":"الصغرى"},
+  ar: {"sort.by":"ترتيب حسب","sort.comfort":"الراحة","sort.warm":"الأدفأ","sort.clear":"الأكثر سطوعًا للشمس","sort.dry":"الأكثر جفافاً","sort.calm":"الأهدأ","sort.dayHigh":"العظمى","sort.dayLow":"الصغرى"},
   fa: {"sort.by":"مرتب‌سازی","sort.comfort":"آسایش","sort.warm":"گرم‌ترین","sort.clear":"آفتابی‌ترین","sort.dry":"خشک‌ترین","sort.calm":"آرام‌ترین","sort.dayHigh":"بیشینه روز","sort.dayLow":"کمینه روز"},
 };
 for (const [loc, dict] of Object.entries(TRAVELSORT_EXTRA)) {

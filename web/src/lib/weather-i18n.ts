@@ -63,7 +63,7 @@ export const UV_LABELS: Record<string, string[]> = {
   'lv': ['Zems', 'Mērens', 'Augsts', 'Ļoti augsts', 'Ekstremāls'],
   'et': ['Madal', 'Mõõdukas', 'Kõrge', 'Väga kõrge', 'Äärmuslik'],
   'ca': ['Baix', 'Moderat', 'Alt', 'Molt alt', 'Extrem'],
-  'is': ['Lágur', 'Meðal', 'Hár', 'Mjög hár', 'Öfgakenndur'],
+  'is': ['Lágur', 'Í meðallagi', 'Hár', 'Mjög hár', 'Öfgakenndur'],
   'tr': ['Düşük', 'Orta', 'Yüksek', 'Çok yüksek', 'Aşırı'],
   'ar': ['منخفض', 'متوسط', 'مرتفع', 'مرتفع جدًا', 'شديد'],
   'fa': ['کم', 'متوسط', 'زیاد', 'خیلی زیاد', 'بسیار شدید'],
