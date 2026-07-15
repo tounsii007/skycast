@@ -21,6 +21,10 @@ class Upstream {
   static const radarIndex = '$_b/ext/radar';
   static const revgeo = '$_b/ext/revgeo';
 
+  /// Best-effort per-place forecast-accuracy feedback beacon (mirrors web /api/feedback).
+  /// A no-op if the backend hasn't deployed the endpoint.
+  static const feedback = '$_b/feedback';
+
   /// Backend tile-streamer base. For flutter_map url templates, encode the fixed
   /// host+path PREFIX and append the raw `{z}/{x}/{y}…` so the placeholders survive
   /// (Spring decodes the encoded prefix back to a valid tile URL on the server).

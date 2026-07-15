@@ -305,6 +305,9 @@ const Map<String, Map<String, String>> _strings = {
     'nowcast.title': 'Rain nowcast', 'nowcast.sub': 'Next 2 hours · 15-min radar',
     'nowcast.rainStartsIn': 'Rain starts in ~{v} min', 'nowcast.rainStopsIn': 'Rain stops in ~{v} min',
     'nowcast.rainingContinues': 'Rain continuing for the next 2 h', 'nowcast.dryNoRain': 'No rain in the next 2 h',
+    'fb.question': "Is today's forecast accurate?", 'fb.accurate': 'Spot on', 'fb.off': 'Off',
+    'fb.thanks': 'Thanks for the feedback!', 'fb.yourAccuracy': 'You rated {n} forecasts · {p}% accurate',
+    'fb.help': 'Your votes stay on your device and help improve accuracy.',
   },
   'de': {
     'conf.high': 'Hohe Verlässlichkeit',
@@ -401,6 +404,9 @@ const Map<String, Map<String, String>> _strings = {
     'nowcast.title': 'Regen-Nowcast', 'nowcast.sub': 'Nächste 2 Std · 15-Min-Radar',
     'nowcast.rainStartsIn': 'Regen beginnt in ~{v} Min', 'nowcast.rainStopsIn': 'Regen endet in ~{v} Min',
     'nowcast.rainingContinues': 'Regen hält die nächsten 2 Std an', 'nowcast.dryNoRain': 'Kein Regen in den nächsten 2 Std',
+    'fb.question': 'Stimmt die heutige Vorhersage?', 'fb.accurate': 'Passt genau', 'fb.off': 'Daneben',
+    'fb.thanks': 'Danke für dein Feedback!', 'fb.yourAccuracy': '{n} Vorhersagen bewertet · {p}% genau',
+    'fb.help': 'Deine Stimmen bleiben auf dem Gerät und verbessern die Genauigkeit.',
   },
   'fr': {
     'conf.high': 'Confiance élevée',

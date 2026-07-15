@@ -13,4 +13,13 @@ class DioClient {
     final res = await dio.get(url, queryParameters: query, cancelToken: cancel);
     return res.data;
   }
+
+  /// Best-effort fire-and-forget POST (analytics/feedback beacons). Never throws — a
+  /// missing endpoint or offline device is a silent no-op so callers stay simple.
+  Future<void> beacon(String url, Object body) async {
+    try {
+      await dio.post(url, data: body,
+          options: Options(sendTimeout: const Duration(seconds: 6), receiveTimeout: const Duration(seconds: 6)));
+    } catch (_) {/* best-effort */}
+  }
 }
