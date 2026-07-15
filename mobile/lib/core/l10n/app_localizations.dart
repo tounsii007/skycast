@@ -314,6 +314,7 @@ const Map<String, Map<String, String>> _strings = {
     'cmp.pickA': 'Choose first place', 'cmp.pickB': 'Choose second place', 'cmp.vs': 'vs',
     'cmp.nicerA': '{city} has the nicer weather today', 'cmp.nicerB': '{city} has the nicer weather today',
     'cmp.tie': "It's a close call today", 'cmp.swap': 'Swap', 'center.compare': 'Compare',
+    'nexthours.title': 'Next 48 hours', 'part.morning': 'Morning', 'part.afternoon': 'Afternoon', 'part.evening': 'Evening',
   },
   'de': {
     'conf.high': 'Hohe Verlässlichkeit',
@@ -419,6 +420,7 @@ const Map<String, Map<String, String>> _strings = {
     'cmp.pickA': 'Ersten Ort wählen', 'cmp.pickB': 'Zweiten Ort wählen', 'cmp.vs': 'vs',
     'cmp.nicerA': '{city} hat heute das schönere Wetter', 'cmp.nicerB': '{city} hat heute das schönere Wetter',
     'cmp.tie': 'Heute ist es knapp', 'cmp.swap': 'Tauschen', 'center.compare': 'Vergleich',
+    'nexthours.title': 'Nächste 48 Stunden', 'part.morning': 'Morgen', 'part.afternoon': 'Nachmittag', 'part.evening': 'Abend',
   },
   'fr': {
     'conf.high': 'Confiance élevée',

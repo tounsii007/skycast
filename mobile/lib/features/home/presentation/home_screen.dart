@@ -23,6 +23,7 @@ import 'widgets/forecast_sections.dart';
 import 'widgets/insight_cards.dart';
 import 'widgets/metric_tiles.dart';
 import 'widgets/nowcast_card.dart';
+import 'widgets/next_hours_card.dart';
 import '../../feedback/presentation/forecast_feedback_card.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -97,6 +98,8 @@ class HomeScreen extends ConsumerWidget {
                             const SizedBox(height: 14),
                           ],
                           MetricTiles(forecast: f, units: units),
+                          const SizedBox(height: 14),
+                          NextHoursCard(forecast: f, units: units),
                           const SizedBox(height: 14),
                           SunriseCard(forecast: f),
                           const SizedBox(height: 14),
