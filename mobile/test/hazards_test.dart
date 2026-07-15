@@ -51,4 +51,23 @@ void main() {
     expect(const Hazard('x', 50).band, 1);
     expect(const Hazard('x', 80).band, 2);
   });
+
+  group('hourlySeverity', () {
+    test('one value per hour, calm forecast stays low', () {
+      final f = _fc([for (var i = 0; i < 12; i++) _h(base.add(Duration(hours: i)))]);
+      final s = hourlySeverity(f, hours: 12);
+      expect(s.length, 12);
+      expect(s.every((v) => v < 33), true);
+    });
+
+    test('a stormy windy hour spikes severity', () {
+      final f = _fc([
+        _h(base, wind: 100, code: 95, pop: 90),
+        _h(base.add(const Duration(hours: 1))),
+      ]);
+      final s = hourlySeverity(f, hours: 2);
+      expect(s.first, greaterThan(66));
+      expect(s[1], lessThan(33));
+    });
+  });
 }

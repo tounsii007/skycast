@@ -60,3 +60,22 @@ List<Hazard> computeHazards(Forecast f, {int hours = 24}) {
     Hazard('hz.cold', cold),
   ];
 }
+
+/// Per-hour composite severity (0–100) for the next [hours] hours — the worst single
+/// hazard each hour. Powers the severity timeline heat-strip. Pure.
+List<double> hourlySeverity(Forecast f, {int hours = 24}) {
+  final now = f.current.time;
+  final win = f.hourly
+      .where((h) => !h.time.isBefore(DateTime(now.year, now.month, now.day, now.hour)))
+      .take(hours);
+  return [
+    for (final h in win)
+      [
+        (h.windSpeed - 30) / 80,
+        (h.precipitationProbability - 40) / 55,
+        weatherKind(h.weatherCode) == WeatherKind.thunder ? 0.6 + h.precipitationProbability / 250 : 0.0,
+        (h.temperature - 27) / 15,
+        (0 - h.temperature) / 20,
+      ].map(_clamp01).reduce((a, b) => a > b ? a : b) * 100,
+  ];
+}

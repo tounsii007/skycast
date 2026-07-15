@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
@@ -98,6 +99,23 @@ class SevereScreen extends ConsumerWidget {
         children: [
           SectionLabel(l.t('sec.hazards')),
           const SizedBox(height: 12),
+          Builder(builder: (context) {
+            final sev = hourlySeverity(forecast);
+            if (sev.length < 3) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: HeatStrip(
+                values: sev,
+                colorFor: (v) => v >= 66
+                    ? AppColors.danger
+                    : (v >= 33 ? AppColors.warning : AppColors.success),
+                formatValue: (v) => '${v.round()}',
+                tickEvery: 6,
+                tickLabel: (i) => '+${i}h',
+                height: 26,
+              ),
+            );
+          }),
           LayoutBuilder(builder: (context, c) {
             const cols = 3;
             const gap = 10.0;
