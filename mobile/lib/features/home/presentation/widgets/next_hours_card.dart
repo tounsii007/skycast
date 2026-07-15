@@ -65,6 +65,26 @@ class NextHoursCard extends StatelessWidget {
               ),
             ),
           ],
+          if (upcoming.any((h) => h.precipitationProbability > 0)) ...[
+            const SizedBox(height: 16),
+            Row(children: [
+              Icon(Icons.water_drop_outlined, size: 14, color: AppColors.inkDim),
+              const SizedBox(width: 6),
+              Text(l.t('sec.precipitation'),
+                  style: TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
+            ]),
+            const SizedBox(height: 8),
+            BarSeries(
+              values: [for (final h in upcoming.take(24)) h.precipitationProbability.toDouble()],
+              max: 100,
+              colorFor: (v, i) => const Color(0xFF4CC9FF).withValues(alpha: 0.28 + 0.55 * (v.clamp(0, 100)) / 100),
+              formatValue: (v) => '${v.round()}%',
+              times: [for (var i = 0; i < 24 && i < upcoming.length; i++) hourTick(i)],
+              tickEvery: 6,
+              tickLabel: (i) => '+${i}h',
+              height: 38,
+            ),
+          ],
         ],
       ),
     );
