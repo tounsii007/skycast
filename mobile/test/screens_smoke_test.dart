@@ -8,6 +8,7 @@ import 'package:weathervio_mobile/features/air_quality/presentation/pollen_scree
 import 'package:weathervio_mobile/features/cities/data/world_cities.dart';
 import 'package:weathervio_mobile/features/cities/presentation/countries_screen.dart';
 import 'package:weathervio_mobile/features/compare/presentation/compare_screen.dart';
+import 'package:weathervio_mobile/features/severe/presentation/severe_screen.dart';
 import 'package:weathervio_mobile/features/home/presentation/home_screen.dart';
 import 'package:weathervio_mobile/features/weather/domain/entities/weather_entities.dart';
 import 'package:weathervio_mobile/features/weather/presentation/providers/weather_providers.dart';
@@ -65,6 +66,11 @@ void main() {
   testWidgets('CompareScreen renders (only place A set, no fetch)', (t) async {
     await _pumpScreen(t, const CompareScreen());
     expect(find.byType(CompareScreen), findsOneWidget);
+  });
+
+  testWidgets('SevereScreen renders with hazard matrix', (t) async {
+    await _pumpScreen(t, const SevereScreen());
+    expect(find.byType(SevereScreen), findsOneWidget);
   });
 
   testWidgets('PollenScreen renders with fixture data', (t) async {
