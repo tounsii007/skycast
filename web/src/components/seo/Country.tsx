@@ -2,7 +2,8 @@
 // /<lang>/country/<slug>. A navigational hub (city list + localized lead), so it
 // needs no live fetch. Server component.
 import Link from "next/link";
-import { countryName, countrySlug, topCitiesOf, cityPath, regionsOf } from "@/lib/seo/locations";
+import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf, regionsOf } from "@/lib/db/seo";
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { airportsOf, airportPath } from "@/lib/seo/airports";
 import { trailLd, countryLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -19,7 +20,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
   // the h1, intro, "Cities in …", "Explore …", regions headings. Falls back to the English name.
   const country = localizedCountry(countryCode, lang, countryName(countryCode));
   const cs = countrySlug(countryCode);
-  const cities = topCitiesOf(countryCode, 60);
+  const cities = await topCitiesOf(countryCode, 60);
   // Live today min/max per city, fetched here in one chunked + met.no-backed batch so EVERY
   // city in the grid has a temperature (the capped client batch dropped the long tail). Keyed
   // by "lat,lon" to match the client component's lookup.
@@ -29,7 +30,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
     const b = briefs[i];
     if (b) cityTemps[`${c.lat},${c.lon}`] = { min: b.tempMin, max: b.tempMax, code: b.weatherCode, isDay: b.isDay };
   });
-  const regions = regionsOf(countryCode, 24);
+  const regions = await regionsOf(countryCode, 24);
   const airports = airportsOf(countryCode, 6); // EN-only family; shown on the EN hub
   const prefix = lang === "en" ? "" : `/${lang}`;
   const ld = jsonLdScript([

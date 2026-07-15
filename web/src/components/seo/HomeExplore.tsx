@@ -37,8 +37,8 @@ const HUB_ICON: Record<string, LucideIcon> = {
   "/pro": Crown,
 };
 
-export function HomeExplore() {
-  const cities = homeExploreCities();
+export async function HomeExplore() {
+  const cities = await homeExploreCities();
   return (
     <section aria-labelledby="explore-heading" className="mt-2 grid gap-5">
       <div className="grid gap-2">

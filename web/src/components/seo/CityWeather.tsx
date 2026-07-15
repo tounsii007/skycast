@@ -4,7 +4,8 @@
 // directly (ISR) and renders localized SEO content + an embedded interactive chart.
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
-import { countryName, countrySlug, cityPath, citySlug, nearbyCities, topWorldCities, topEuropeCities } from "@/lib/seo/locations";
+import { countryName, countrySlug, cityPath, citySlug } from "@/lib/seo/place-format";
+import { nearbyCities, topWorldCities, topEuropeCities } from "@/lib/db/seo";
 import { getForecastDirect, getAirQualityDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { weatherInfo, conditionLabel, popForCode } from "@/lib/weather-codes";
@@ -69,7 +70,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // towns whose weather DIFFERS, ranked by divergence.
   const NEAR_SHOW = 12;
   const NEAR_CANDIDATES = 36;
-  const nearCandidates = nearbyCities(city, NEAR_CANDIDATES);
+  const nearCandidates = await nearbyCities(city, NEAR_CANDIDATES);
   // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
   // structured-data URLs match the page's own canonical (en pages use "").
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
@@ -77,8 +78,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // "Best weather today" pools — worldwide, Europe and nearby. Their conditions come from a
   // SINGLE combined briefs batch (one upstream call, not three) fetched in parallel with the
   // main forecast, so the extra cost is light + 429-safe (getBriefsDirect falls back to met.no).
-  const bwWorld = topWorldCities(10);
-  const bwEurope = topEuropeCities(10);
+  const bwWorld = await topWorldCities(10);
+  const bwEurope = await topEuropeCities(10);
   const bwPool = [...bwWorld, ...bwEurope, ...nearCandidates];
 
   const [fcRes, airRes, bwRes] = await Promise.allSettled([

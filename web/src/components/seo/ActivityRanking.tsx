@@ -4,7 +4,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Activity as ActivityIcon, ArrowDown, ArrowUp, Bike, Droplet, Flame, Footprints, Tent, Trophy, Wind, type LucideIcon } from "lucide-react";
-import { topWorldCities, cityPath, countryName } from "@/lib/seo/locations";
+import { cityPath, countryName } from "@/lib/seo/place-format";
+import { topWorldCities } from "@/lib/db/seo";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { activityScore, activityBand, type Activity } from "@/lib/seo/activity-score";
 import { activityStrings, activityName, hasActivityLocale, type ActivityLang } from "@/lib/seo/activity-i18n";
@@ -80,7 +81,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
   const prefix = lang === "en" ? "" : `/${lang}`;
   const accent = ACT_ACCENT[activity];
   const ActIcon = ACT_ICON[activity];
-  const cities = topWorldCities(N);
+  const cities = await topWorldCities(N);
 
   let ranked: Array<{ city: (typeof cities)[number]; score: number; temp: number; tempMin: number; tempMax: number; code: number; isDay: boolean; windSpeed: number; precip: number }> = [];
   try {

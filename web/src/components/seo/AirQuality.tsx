@@ -3,7 +3,8 @@
 // aqiBand(aqi, lang); the rest via the ps() secondary-page strings.
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
-import { countryName, cityPath, topCitiesOf } from "@/lib/seo/locations";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirQualityExtended, getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
@@ -98,7 +99,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   // "Air quality by city" crawlable link lists: this country's major cities + a worldwide set
   // (metros + holiday destinations), each with its live US AQI badge. One batched air-quality
   // call covers both; a dead upstream degrades to plain links (getAirBriefs never throws).
-  const countrySrc = topCitiesOf(city.countryCode, 16).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const countrySrc = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
   // Deterministic SSR world set (crawlable); the client WorldAirStrip reshuffles it per refresh.
   const worldSrc = spreadPool(AIR_WORLD_POOL.filter((c) => c.countryCode !== city.countryCode), 12);
   let listBriefs: (AirBrief | null)[] = [];

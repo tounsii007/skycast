@@ -3,7 +3,8 @@
 // city conditions via conditionLabel(kind, lang). Server component, ISR.
 import Link from "next/link";
 import { ArrowDown, ArrowUp, Droplet, Trophy, Wind } from "lucide-react";
-import { countryName, countrySlug, topCitiesOf, cityPath } from "@/lib/seo/locations";
+import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherScore } from "@/lib/seo/weather-score";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
@@ -35,7 +36,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
   const cs = countrySlug(countryCode);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const bcp = BCP47[lang];
-  const cities = topCitiesOf(countryCode, N);
+  const cities = await topCitiesOf(countryCode, N);
 
   let ranked: Array<{
     city: (typeof cities)[number];

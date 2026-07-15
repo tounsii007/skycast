@@ -4,7 +4,8 @@
 import Link from "next/link";
 import { Flower2, Leaf, Sprout, TreeDeciduous, TreePine, Trees, Wheat, type LucideIcon } from "lucide-react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
-import { countryName, cityPath, topCitiesOf } from "@/lib/seo/locations";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirQualityExtended, getAirBriefs, type AirBrief } from "@/lib/forecast-server";
 import { AIR_WORLD_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
@@ -89,7 +90,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
 
   // "Pollen by city" crawlable link lists: this country's major cities + a worldwide set,
   // each with its peak pollen load. One batched call (getAirBriefs); dead upstream → plain links.
-  const countrySrc = topCitiesOf(city.countryCode, 16).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  const countrySrc = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
   // Pollen coverage (Open-Meteo CAMS) is Europe-only, so the deterministic SSR world set draws
   // one destination per pollen-covered country (diverse: Lisbon, Athens, Vienna, …). The client
   // WorldAirStrip reshuffles from the same pollen pool on each refresh.

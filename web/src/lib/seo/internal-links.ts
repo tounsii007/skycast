@@ -2,7 +2,8 @@
 // LegalLinks). Kept FREE of React / next / lucide imports so the whole link inventory is
 // unit-testable in the node env and can't silently drift (self-links, dead views, dupes).
 // The presentational components import these and attach their own icons/markup.
-import { topWorldCities, cityPath } from "@/lib/seo/locations";
+import { cityPath } from "@/lib/seo/place-format";
+import { topWorldCities } from "@/lib/db/seo";
 
 export interface LinkItem {
   href: string;
@@ -130,10 +131,10 @@ export const LEGAL_EXPLORE: LinkItem[] = [
  *  feed itemListLd, mirrors HomeExplore's links). De-duped by URL so the ItemList never
  *  lists a place twice (two same-slug popular cities would otherwise collide on one
  *  /weather path). */
-export function homeExploreItems(): { name: string; url: string }[] {
+export async function homeExploreItems(): Promise<{ name: string; url: string }[]> {
   const seen = new Set<string>();
   const items: { name: string; url: string }[] = [];
-  for (const c of topWorldCities(EXPLORE_CITY_COUNT)) {
+  for (const c of await topWorldCities(EXPLORE_CITY_COUNT)) {
     const url = cityPath(c);
     if (seen.has(url)) continue;
     seen.add(url);
@@ -148,9 +149,9 @@ export function homeExploreItems(): { name: string; url: string }[] {
 }
 
 /** The de-duped popular cities the HomeExplore grid renders (as City objects). */
-export function homeExploreCities() {
+export async function homeExploreCities() {
   const seen = new Set<string>();
-  return topWorldCities(EXPLORE_CITY_COUNT).filter((c) => {
+  return (await topWorldCities(EXPLORE_CITY_COUNT)).filter((c) => {
     const url = cityPath(c);
     if (seen.has(url)) return false;
     seen.add(url);

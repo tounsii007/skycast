@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   HOME_HUBS,
   VIEW_RELATED,
@@ -10,6 +10,16 @@ import {
   EXPLORE_CITY_COUNT,
   type LinkItem,
 } from "./internal-links";
+
+// homeExplore* now read place data from the Java-primary lib/db/seo (not the in-memory set).
+// Mock it: these tests verify the pure dedup/shape logic, not the data source. n distinct
+// cities so homeExploreCities dedups down to EXPLORE_CITY_COUNT.
+vi.mock("@/lib/db/seo", () => ({
+  topWorldCities: async (n: number) =>
+    Array.from({ length: n }, (_, i) => ({
+      name: `City${i}`, countryCode: "US", lat: i, lon: i, pop: 1_000_000 - i, slug: `city${i}`, shadowed: false,
+    })),
+}));
 
 const isInternalPath = (href: string) => href === "/" || /^\/[a-z0-9][a-z0-9/-]*$/.test(href);
 const hrefs = (list: LinkItem[]) => list.map((l) => l.href);
@@ -74,24 +84,18 @@ describe("LEGAL_TRUST / LEGAL_EXPLORE", () => {
 });
 
 describe("homeExploreItems / homeExploreCities", () => {
-  // First access lazily builds the ~50 MB world-places dataset — warm it once so the
-  // per-test 20 s budget isn't spent on the one-off build.
-  beforeAll(() => {
-    homeExploreCities();
-  }, 90_000);
-
-  it("emits city + hub items, all internal, with no duplicate URLs", () => {
-    const items = homeExploreItems();
+  it("emits city + hub items, all internal, with no duplicate URLs", async () => {
+    const items = await homeExploreItems();
     expect(items.length).toBeGreaterThan(HOME_HUBS.length);
     expect(items.every((i) => isInternalPath(i.url) && i.name.trim().length > 0)).toBe(true);
     expect(unique(items.map((i) => i.url))).toBe(true); // dedup guarantee
   });
-  it("includes every hub destination", () => {
-    const urls = new Set(homeExploreItems().map((i) => i.url));
+  it("includes every hub destination", async () => {
+    const urls = new Set((await homeExploreItems()).map((i) => i.url));
     for (const h of HOME_HUBS) expect(urls.has(h.href)).toBe(true);
   });
-  it("returns de-duplicated popular cities (≤ requested count) as /weather deep links", () => {
-    const cities = homeExploreCities();
+  it("returns de-duplicated popular cities (≤ requested count) as /weather deep links", async () => {
+    const cities = await homeExploreCities();
     expect(cities.length).toBeGreaterThan(0);
     expect(cities.length).toBeLessThanOrEqual(EXPLORE_CITY_COUNT);
   });
