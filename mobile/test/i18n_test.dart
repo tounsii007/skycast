@@ -26,5 +26,19 @@ void main() {
       expect(l.t('sort.comfort'), 'Comfort');
       expect(l.t('sort.clear'), 'Sunniest');
     });
+
+    test('ja/zh/ko/vi are supported and carry real (non-English) translations', () {
+      for (final code in ['ja', 'zh', 'ko', 'vi']) {
+        expect(AppLocalizations.supportedCodes, contains(code));
+        expect(AppLocalizations.languageNames[code], isNotNull);
+        expect(AppLocalizations.languageCountry[code], isNotNull);
+        final l = AppLocalizations(code);
+        // A reused-from-web key should resolve to a localized value, not the English one.
+        final home = l.t('nav.home');
+        expect(home, isNotEmpty);
+        expect(home, isNot('nav.home'));
+        expect(home, isNot('Home'), reason: '$code nav.home should be translated');
+      }
+    });
   });
 }

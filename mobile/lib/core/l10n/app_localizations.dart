@@ -16,7 +16,7 @@ class AppLocalizations {
   static const supportedCodes = [
     'en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ru', 'uk', 'ro', 'el',
     'cs', 'sk', 'hu', 'sv', 'da', 'fi', 'nb', 'bg', 'hr', 'sl', 'lt', 'lv',
-    'et', 'ca', 'is', 'tr', 'ar', 'fa',
+    'et', 'ca', 'is', 'tr', 'ar', 'fa', 'ja', 'zh', 'ko', 'vi',
   ];
 
   static const supportedLocales = [
@@ -25,6 +25,7 @@ class AppLocalizations {
     Locale('cs'), Locale('sk'), Locale('hu'), Locale('sv'), Locale('da'), Locale('fi'),
     Locale('nb'), Locale('bg'), Locale('hr'), Locale('sl'), Locale('lt'), Locale('lv'),
     Locale('et'), Locale('ca'), Locale('is'), Locale('tr'), Locale('ar'), Locale('fa'),
+    Locale('ja'), Locale('zh'), Locale('ko'), Locale('vi'),
   ];
 
   static const languageNames = {
@@ -34,6 +35,7 @@ class AppLocalizations {
     'sv': 'Svenska', 'da': 'Dansk', 'fi': 'Suomi', 'nb': 'Norsk', 'bg': 'Български',
     'hr': 'Hrvatski', 'sl': 'Slovenščina', 'lt': 'Lietuvių', 'lv': 'Latviešu', 'et': 'Eesti',
     'ca': 'Català', 'is': 'Íslenska', 'tr': 'Türkçe', 'ar': 'العربية', 'fa': 'فارسی',
+    'ja': '日本語', 'zh': '中文', 'ko': '한국어', 'vi': 'Tiếng Việt',
   };
 
   /// Representative country (for a flag) per language.
@@ -43,6 +45,7 @@ class AppLocalizations {
     'cs': 'CZ', 'sk': 'SK', 'hu': 'HU', 'sv': 'SE', 'da': 'DK', 'fi': 'FI',
     'nb': 'NO', 'bg': 'BG', 'hr': 'HR', 'sl': 'SI', 'lt': 'LT', 'lv': 'LV',
     'et': 'EE', 'ca': 'ES', 'is': 'IS', 'tr': 'TR', 'ar': 'SA', 'fa': 'IR',
+    'ja': 'JP', 'zh': 'CN', 'ko': 'KR', 'vi': 'VN',
   };
 
   static AppLocalizations of(BuildContext context) =>
