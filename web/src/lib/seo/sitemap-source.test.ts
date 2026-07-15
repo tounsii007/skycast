@@ -15,6 +15,13 @@ vi.mock("@/lib/db/seo", () => ({
     Array.from({ length: Math.min(n, 30) }, (_, i) => ({
       name: `City${i}`, countryCode: "DE", lat: i, lon: i, pop: 1000 - i, slug: `city${i}`,
     })),
+  // compare-pairs (imported by sitemap-source for the compare categories) also reads these:
+  primaryCityPerCountry: async () =>
+    [{ name: "Berlin", countryCode: "DE", lat: 52, lon: 13, pop: 3_000_000, slug: "berlin" }],
+  topCitiesOf: async (cc: string, n: number) =>
+    Array.from({ length: Math.min(n, 20) }, (_, i) => ({
+      name: `${cc}City${i}`, countryCode: cc, lat: i, lon: i, pop: 100_000 - i, slug: `${cc.toLowerCase()}-city${i}`,
+    })),
 }));
 
 import {
