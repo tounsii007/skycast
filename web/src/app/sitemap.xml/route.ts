@@ -21,10 +21,14 @@ import { cityChunkCountSafe } from "@/lib/db/seo";
  * index covers the whole tree (~160 chunks today, room for millions of URLs). Category
  * naming still lets Search Console report coverage per page-type.
  *
- * ISR (revalidate) so the DB-backed `cities` chunk count is taken against the LIVE store,
- * never frozen at build (Postgres is unreachable during `docker build`).
+ * force-dynamic so the DB-backed `cities` chunk count is taken against the LIVE store on every
+ * request, never frozen at build: `revalidate` alone still PRERENDERS this route handler at build
+ * time, where the api/Postgres is unreachable — that baked a 0-city index and served it stale for a
+ * whole revalidate window (all 410k city URLs missing from the index). The response still carries a
+ * long edge Cache-Control (s-maxage) so a crawler-facing CDN caches it; the count runs against the
+ * api only on a cache miss.
  */
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export async function GET(): Promise<Response> {
   const now = new Date();

@@ -13,7 +13,14 @@ import type { City } from "@/lib/world-cities";
 
 const BASE = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
 const PLACES = BASE ? `${BASE}/api/v1/places` : "";
+// Interactive reads (resolve, top-N, nearby, in-view) must stay snappy so a page never hangs.
 const TIMEOUT_MS = 6000;
+// Whole-table SSG/sitemap aggregates (indexable count, chunk boundaries, path streams, country
+// rollups) scan up to ~7.4M rows and legitimately take several seconds; they run under ISR
+// (revalidate 86_400), not on the interactive path, so they get a generous ceiling. Without this
+// the count/boundaries calls hit the 6s cap on a cold DB and the sitemap silently drops all city
+// chunks (there is no node-postgres fallback to mask it any more).
+const BULK_TIMEOUT_MS = 30_000;
 
 // The JSON a place endpoint returns: the City fields PLUS the DB canonical slug + shadow flag
 // (used by the front-end cityPath to pick the 2- vs 3-level URL without re-slugifying the name).
@@ -68,11 +75,11 @@ function qs(params?: Query): string {
 
 /** GET a places endpoint, returning the parsed JSON or null on ANY failure (incl. 404, which the
  *  resolve endpoints use for "not found"). `revalidate` sets the Next fetch-cache TTL (seconds). */
-async function get<T>(path: string, params?: Query, revalidate = 3600): Promise<T | null> {
+async function get<T>(path: string, params?: Query, revalidate = 3600, timeoutMs = TIMEOUT_MS): Promise<T | null> {
   if (!PLACES) return null;
   try {
     const res = await fetch(`${PLACES}${path}${qs(params)}`, {
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
       headers: { accept: "application/json" },
       next: { revalidate },
     });
@@ -117,18 +124,18 @@ export function topEuropeCities(n: number): Promise<PlaceJson[] | null> {
 }
 /** The most-populous place of every country. Mirrors primaryCityPerCountry. */
 export function primaryCityPerCountry(): Promise<PlaceJson[] | null> {
-  return get<PlaceJson[]>("/primary-cities", undefined, 86_400);
+  return get<PlaceJson[]>("/primary-cities", undefined, 86_400, BULK_TIMEOUT_MS);
 }
 
 // ── Countries / regions / hubs ──────────────────────────────────────────────
 export function allCountriesDetailed(): Promise<CountryDetailJson[] | null> {
-  return get<CountryDetailJson[]>("/countries", undefined, 86_400);
+  return get<CountryDetailJson[]>("/countries", undefined, 86_400, BULK_TIMEOUT_MS);
 }
 export function allCountrySlugs(): Promise<string[] | null> {
-  return get<string[]>("/country-slugs", undefined, 86_400);
+  return get<string[]>("/country-slugs", undefined, 86_400, BULK_TIMEOUT_MS);
 }
 export function cityCounts(): Promise<Record<string, number> | null> {
-  return get<Record<string, number>>("/city-counts", undefined, 86_400);
+  return get<Record<string, number>>("/city-counts", undefined, 86_400, BULK_TIMEOUT_MS);
 }
 export async function cityCountOf(countryCode: string): Promise<number | null> {
   const r = await get<{ count: number }>("/city-count", { country: countryCode }, 86_400);
@@ -157,30 +164,32 @@ export function nearestNamedPlace(lat: number, lon: number): Promise<PlaceJson |
 }
 
 // ── Sitemap path generators ─────────────────────────────────────────────────
+// All whole-table scans → BULK_TIMEOUT_MS (a cold count/boundaries pass over ~7.4M rows can take
+// several seconds; the interactive 6s cap would drop city chunks from the sitemap).
 export function allRegionPaths(): Promise<string[] | null> {
-  return get<string[]>("/region-paths", undefined, 86_400);
+  return get<string[]>("/region-paths", undefined, 86_400, BULK_TIMEOUT_MS);
 }
 export function topCityPaths(n: number): Promise<string[] | null> {
-  return get<string[]>("/top-paths", { n }, 86_400);
+  return get<string[]>("/top-paths", { n }, 86_400, BULK_TIMEOUT_MS);
 }
 export function topCityParams(n: number): Promise<Array<{ country: string; city: string }> | null> {
-  return get<Array<{ country: string; city: string }>>("/top-params", { n }, 86_400);
+  return get<Array<{ country: string; city: string }>>("/top-params", { n }, 86_400, BULK_TIMEOUT_MS);
 }
 export function cityPathsAbovePop(minPop: number, cap: number): Promise<string[] | null> {
-  return get<string[]>("/paths-above-pop", { minPop, cap }, 86_400);
+  return get<string[]>("/paths-above-pop", { minPop, cap }, 86_400, BULK_TIMEOUT_MS);
 }
 export function shadowedCityPaths(): Promise<string[] | null> {
-  return get<string[]>("/shadowed-paths", undefined, 86_400);
+  return get<string[]>("/shadowed-paths", undefined, 86_400, BULK_TIMEOUT_MS);
 }
 export async function indexableCityPathCount(): Promise<number | null> {
-  const r = await get<{ count: number }>("/sitemap/count", undefined, 86_400);
+  const r = await get<{ count: number }>("/sitemap/count", undefined, 86_400, BULK_TIMEOUT_MS);
   return r?.count ?? null;
 }
 export function cityChunkBoundaries(chunkSize: number): Promise<CityCursorJson[] | null> {
-  return get<CityCursorJson[]>("/sitemap/boundaries", { chunkSize }, 86_400);
+  return get<CityCursorJson[]>("/sitemap/boundaries", { chunkSize }, 86_400, BULK_TIMEOUT_MS);
 }
 export async function cityChunkCount(chunkSize: number): Promise<number | null> {
-  const r = await get<{ count: number }>("/sitemap/chunk-count", { chunkSize }, 86_400);
+  const r = await get<{ count: number }>("/sitemap/chunk-count", { chunkSize }, 86_400, BULK_TIMEOUT_MS);
   return r?.count ?? null;
 }
 export function indexableCityPathsAfter(
@@ -191,7 +200,7 @@ export function indexableCityPathsAfter(
     limit,
     cursorPop: cursor?.pop,
     cursorId: cursor?.id,
-  }, 86_400);
+  }, 86_400, BULK_TIMEOUT_MS);
 }
 
 // ── Map selection ────────────────────────────────────────────────────────────
@@ -219,5 +228,5 @@ export interface CountryCoverageJson {
 }
 /** Top-N countries by indexable city count + distinct-country total. Mirrors lib/seo/inventory. */
 export function countryCoverage(minPop: number, limit: number): Promise<CountryCoverageJson | null> {
-  return get<CountryCoverageJson>("/country-coverage", { minPop, limit }, 86_400);
+  return get<CountryCoverageJson>("/country-coverage", { minPop, limit }, 86_400, BULK_TIMEOUT_MS);
 }

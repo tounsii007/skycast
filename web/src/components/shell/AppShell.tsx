@@ -9,7 +9,7 @@ import WeatherBackground from "@/components/backgrounds/WeatherBackground";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
-import { isPollenRegion } from "@/lib/pollen-region";
+import { isPollenCoverage } from "@/lib/pollen-region";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { weatherKind } from "@/lib/weather-codes";
@@ -48,7 +48,11 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
   const { forecast } = useForecastData();
   const { place } = useLocation();
   // Pollen data is Europe-only — drop the entry from the overflow grid where there is no coverage.
-  const proNav = isPollenRegion(place?.countryCode) ? PRO_NAV : PRO_NAV.filter((it) => it.href !== "/pollen");
+  // Geographic (lat/lon) pollen coverage, not political: the Canary Islands are Spanish but south
+  // of the CAMS domain, so a country check would wrongly surface an always-empty Pollen page.
+  const proNav = isPollenCoverage(place?.latitude, place?.longitude)
+    ? PRO_NAV
+    : PRO_NAV.filter((it) => it.href !== "/pollen");
   const [searchOpen, setSearchOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const pathname = usePathname();
