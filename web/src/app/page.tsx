@@ -50,10 +50,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
   const homeLd = jsonLdScript([
     webPageLd({ path: "", name: HOME_TITLE, dateModified: new Date().toISOString(), inLanguage: "en" }),
-    itemListLd("Weathervio — popular cities and weather tools", homeExploreItems()),
+    itemListLd("Weathervio — popular cities and weather tools", await homeExploreItems()),
   ]);
   return (
     <>
