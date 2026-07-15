@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/units.dart';
 import '../../../../core/widgets/charts.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../weather/domain/entities/weather_entities.dart';
@@ -12,7 +13,8 @@ import '../../../weather/domain/nowcast_summary.dart';
 /// never shows an empty card. Mirrors the web NowcastCard.
 class NowcastCard extends StatelessWidget {
   final Forecast forecast;
-  const NowcastCard({super.key, required this.forecast});
+  final UnitSystem units;
+  const NowcastCard({super.key, required this.forecast, this.units = UnitSystem.metric});
 
   static const _rain = Color(0xFF4CC9FF);
 
@@ -66,7 +68,7 @@ class NowcastCard extends StatelessWidget {
               ),
             ),
             if (peak > 0)
-              Text('${(peak * 10).round() / 10} mm',
+              Text('${fmtPrecip(peak, units)} ${precipUnit(units)}',
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: _rain)),
           ]),
           const SizedBox(height: 12),
@@ -86,7 +88,7 @@ class NowcastCard extends StatelessWidget {
               final f = peak <= 0 ? 0.0 : (v / peak).clamp(0.0, 1.0);
               return _rain.withValues(alpha: 0.22 + 0.6 * f);
             },
-            formatValue: (v) => '${(v * 10).round() / 10} mm',
+            formatValue: (v) => '${fmtPrecip(v, units)} ${precipUnit(units)}',
             times: [for (var i = 0; i < pts.length; i++) clock(i)],
             tickEvery: 2,
             tickLabel: clock,

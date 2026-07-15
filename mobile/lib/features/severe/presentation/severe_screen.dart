@@ -50,7 +50,7 @@ class SevereScreen extends ConsumerWidget {
           else ...[
             // Radar precip nowcast (next 2 h) — the immediate "is it about to rain" signal.
             if (forecast.nowcast.isNotEmpty) ...[
-              NowcastCard(forecast: forecast),
+              NowcastCard(forecast: forecast, units: ref.watch(unitsProvider)),
               const SizedBox(height: 16),
             ],
             // 24h hazard outlook — six risk gauges derived from the forecast.
