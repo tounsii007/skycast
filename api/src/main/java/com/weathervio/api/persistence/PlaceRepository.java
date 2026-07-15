@@ -3,6 +3,7 @@ package com.weathervio.api.persistence;
 import com.weathervio.api.dto.CityCursor;
 import com.weathervio.api.dto.CityPage;
 import com.weathervio.api.dto.CityParam;
+import com.weathervio.api.dto.CountryAnchorDto;
 import com.weathervio.api.dto.CountryDetailDto;
 import com.weathervio.api.dto.PlaceDto;
 import com.weathervio.api.dto.RegionRefDto;
@@ -405,6 +406,31 @@ public class PlaceRepository {
                         + " ) t WHERE rn % ? = 0 ORDER BY rn",
                 (rs, i) -> new CityCursor(rs.getLong("population"), rs.getLong("id")),
                 floor, floor, chunkSize));
+    }
+
+    // ── Map selection (replaces the Next.js in-memory map-cities) ────────────────
+    /** Top-`cap` places in the bbox above the population floor, most-populous first.
+     *  Antimeridian-aware: e < w means the view straddles ±180°. Mirrors selectPlacesInView.
+     *  The caller passes the already-computed population floor (popFloor(zoom)). */
+    public List<PlaceDto> placesInView(double s, double n, double w, double e, long minPop, int cap) {
+        if (cap <= 0) return List.of();
+        String lonCond = (e < w)
+                ? "(longitude >= ? OR longitude <= ?)"     // straddles the antimeridian
+                : "(longitude >= ? AND longitude <= ?)";
+        return jdbc.query(
+                "SELECT " + COLS + " FROM places"
+                        + " WHERE latitude >= ? AND latitude <= ? AND " + lonCond + " AND population >= ?"
+                        + " ORDER BY population DESC LIMIT ?",
+                PLACE, s, n, w, e, minPop, cap);
+    }
+
+    /** Per-country label anchors (population-weighted centroids), pop-sorted, from the
+     *  country_anchors materialized view. Mirrors countryAnchors. */
+    public List<CountryAnchorDto> countryAnchors() {
+        return jdbc.query(
+                "SELECT cc, lat, lon, pop FROM country_anchors ORDER BY pop DESC",
+                (rs, i) -> new CountryAnchorDto(rs.getString("cc"), rs.getDouble("lat"),
+                        rs.getDouble("lon"), rs.getLong("pop")));
     }
 
     // COLS with a table alias prefix (for the place_aliases JOINs).
