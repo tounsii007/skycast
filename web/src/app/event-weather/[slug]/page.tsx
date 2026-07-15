@@ -8,7 +8,8 @@ import { weatherKind } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, festivalEventLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
-import { countryName, countrySlug, cityPath, nearestCityToCoord } from "@/lib/seo/locations";
+import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
+import { nearestCityToCoord } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { EXTRA } from "@/lib/i18n-extra";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
@@ -190,7 +191,7 @@ async function OktoberfestPage() {
   const { lat, lon, city, country, countryCode, name: venueName, street, postalCode } = THERESIENWIESE;
 
   const days = await getFestWeather(ed, lat, lon);
-  const near = nearestCityToCoord(lat, lon);
+  const near = await nearestCityToCoord(lat, lon);
   const cityHref = near ? cityPath(near) : null;
 
   // Onward links: resolve each curated seed to the nearest dataset city + its weather path
@@ -198,7 +199,7 @@ async function OktoberfestPage() {
   const seenHref = new Set<string>();
   const places: FestPlaceLink[] = [];
   for (const p of BAVARIA_PLACES) {
-    const c = nearestCityToCoord(p.lat, p.lon);
+    const c = await nearestCityToCoord(p.lat, p.lon);
     if (!c) continue;
     const href = cityPath(c);
     if (seenHref.has(href)) continue;

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, topCitiesOf, citySlug } from "@/lib/seo/locations";
+import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { comparePairSlug } from "@/lib/slug";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
@@ -177,7 +178,7 @@ export default async function ComparePage({ params }: Props) {
   const skip = new Set([a.name.toLowerCase(), b.name.toLowerCase()]);
   const seen = new Set<string>();
   const countryCities: Array<[string, string]> = [];
-  for (const c of topCitiesOf(a.countryCode, 30)) {
+  for (const c of await topCitiesOf(a.countryCode, 30)) {
     const k = c.name.toLowerCase();
     if (skip.has(k) || seen.has(k)) continue;
     seen.add(k);

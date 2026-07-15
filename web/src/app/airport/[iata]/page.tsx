@@ -3,7 +3,8 @@ import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { airportByIata, airportPath, nearbyAirports, topAirportParams } from "@/lib/seo/airports";
-import { countryName, countrySlug, nearestCityToCoord, cityPath } from "@/lib/seo/locations";
+import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
+import { nearestCityToCoord } from "@/lib/db/seo";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
 import { dewPoint, compass } from "@/lib/units";
@@ -63,7 +64,7 @@ export default async function AirportWeatherPage({ params }: Props) {
   if (!a) notFound();
   const country = countryName(a.countryCode);
   const near = nearbyAirports(a.lat, a.lon, 6, a.iata);
-  const nearCity = nearestCityToCoord(a.lat, a.lon); // onward link into the city tree
+  const nearCity = await nearestCityToCoord(a.lat, a.lon); // onward link into the city tree
   const ld = jsonLdScript([airportBreadcrumbLd(a), airportLd(a)]);
 
   let fc: Awaited<ReturnType<typeof getForecastDirect>> | null = null;

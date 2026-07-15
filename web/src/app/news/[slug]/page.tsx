@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { topCitiesOf, cityPath } from "@/lib/seo/locations";
+import { cityPath } from "@/lib/seo/place-format";
+import { topCitiesOf } from "@/lib/db/seo";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
@@ -85,7 +86,7 @@ export default async function NewsPage({ params }: Props) {
     }
     if (ranked[0]) lead = `Europe's hottest major city right now is ${ranked[0].name} at ${round(ranked[0].temp)}°C. Here is the live heat ranking across ${ranked.length} European cities, updated hourly.`;
   } else if (slug === "storm-germany") {
-    const cities = topCitiesOf("DE", 30);
+    const cities = await topCitiesOf("DE", 30);
     try {
       const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
       ranked = cities.map((c, i) => {
