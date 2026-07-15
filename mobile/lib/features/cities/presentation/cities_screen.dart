@@ -159,14 +159,23 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     }
   }
 
+  // Radar animation speed multiplier (1× / 2× / 4×).
+  int _speed = 1;
+
   void _manageTimer() {
     _radarTimer?.cancel();
     if (_overlay != MapOverlay.precip) return;
-    _radarTimer = Timer.periodic(const Duration(milliseconds: 800), (_) {
+    _radarTimer = Timer.periodic(Duration(milliseconds: (800 / _speed).round()), (_) {
       final d = _rv;
       if (!_playing || d == null || d.radar.isEmpty || _overlay != MapOverlay.precip) return;
       setState(() => _frame = (_frame + 1) % d.radar.length);
     });
+  }
+
+  void _cycleSpeed() {
+    HapticFeedback.selectionClick();
+    setState(() => _speed = _speed >= 4 ? 1 : _speed * 2);
+    _manageTimer(); // re-arm the timer at the new interval
   }
 
   void _setOverlay(MapOverlay o) {
@@ -459,7 +468,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                   count: d.radar.length,
                   label: activeFrame == null ? '' : DateFormat.jm().format(DateTime.fromMillisecondsSinceEpoch(activeFrame.time * 1000)),
                   nowcast: activeFrame?.nowcast ?? false,
+                  speed: _speed,
                   onPlay: () => setState(() => _playing = !_playing),
+                  onSpeed: _cycleSpeed,
                   onSeek: (v) => setState(() { _playing = false; _frame = v; }),
                 ),
               ),
@@ -794,7 +805,9 @@ class _Timeline extends StatelessWidget {
   final int count;
   final String label;
   final bool nowcast;
+  final int speed;
   final VoidCallback onPlay;
+  final VoidCallback onSpeed;
   final ValueChanged<int> onSeek;
   const _Timeline({
     required this.playing,
@@ -802,7 +815,9 @@ class _Timeline extends StatelessWidget {
     required this.count,
     required this.label,
     required this.nowcast,
+    required this.speed,
     required this.onPlay,
+    required this.onSpeed,
     required this.onSeek,
   });
 
@@ -828,6 +843,15 @@ class _Timeline extends StatelessWidget {
               min: 0,
               max: (count - 1).toDouble(),
               onChanged: (v) => onSeek(v.round()),
+            ),
+          ),
+          GestureDetector(
+            onTap: onSpeed,
+            child: Container(
+              margin: const EdgeInsets.only(right: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(9)),
+              child: Text('$speed×', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.primary)),
             ),
           ),
           Container(
