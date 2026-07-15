@@ -107,6 +107,58 @@ public class UpstreamProxyService {
         }
     }
 
+    /** Hostnames the allow-listed JSON passthrough ({@code /ext/data?url=}) may fetch: the keyless
+     *  IP-geo providers and the national severe-weather authorities. A strict allow-list keeps the
+     *  {@code ?url=} forwarder from ever becoming an open relay (no SSRF to arbitrary hosts). Suffix
+     *  matches (`.dwd.de` etc.) cover the authorities' varying subdomains. */
+    private static boolean extHostAllowed(String host) {
+        if (host == null) return false;
+        return host.equals("ipwho.is")                    // IP-geo
+                || host.equals("ipapi.co")
+                || host.equals("get.geojs.io")
+                || host.equals("api.weather.gov")         // NWS (US)
+                || host.endsWith(".dwd.de")               // DWD (DE)
+                || host.endsWith(".weather.gc.ca")        // ECCC (CA)
+                || host.endsWith(".jma.go.jp")            // JMA (JP)
+                || host.equals("api.weather.bom.gov.au")  // BOM (AU)
+                || host.equals("alerts.metservice.com")   // MetService (NZ)
+                || host.equals("severeweather.wmo.int");  // WMO (global fallback)
+    }
+
+    /** Upper bound on the forwarded external URL. */
+    private static final int MAX_EXT_URL_LEN = 2048;
+
+    /**
+     * Allow-listed JSON passthrough: forwards a FULL external URL (IP-geo provider or national
+     * warning feed) and returns the response verbatim. Same SSRF-safe shape as {@link #fetchTile}
+     * — validate one parsed URI and fetch that exact object; scheme+host allow-list enforced.
+     */
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchExtJson(String url) {
+        if (url == null || url.length() > MAX_EXT_URL_LEN) {
+            return ResponseEntity.badRequest().body("{\"error\":\"bad_url\"}");
+        }
+        java.net.URI u;
+        try {
+            u = java.net.URI.create(url);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.notFound().build();
+        }
+        if (!"https".equalsIgnoreCase(u.getScheme()) || !extHostAllowed(u.getHost())) {
+            return ResponseEntity.notFound().build();
+        }
+        try {
+            return http.get()
+                    .uri(u)
+                    .retrieve()
+                    .onStatus(status -> true, (req, res) -> { })
+                    .toEntity(String.class);
+        } catch (RestClientException e) {
+            throw new UpstreamException("ext proxy failed");
+        }
+    }
+
     /** Hostnames the tile proxy may stream from — map basemaps + the RainViewer radar
      *  tile cache. A strict host allow-list keeps the {@code ?url=} streamer from ever
      *  becoming an open relay (no SSRF to arbitrary hosts). */

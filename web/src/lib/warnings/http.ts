@@ -7,6 +7,8 @@
 
 /** Descriptive User-Agent — DWD / JMA / ECCC / WMO ToS ask automated clients to
  *  identify themselves (some hosts throttle empty/default agents). */
+import { extData } from "@/app/api/_upstream";
+
 export const UA = "weathervio-suite (open-source weather app)";
 
 const DEFAULT_TTL = 300_000; // 5 min
@@ -28,7 +30,10 @@ export async function cachedText(url: string, opts: GetOpts = {}): Promise<strin
   const hit = store.get(url);
   if (hit && Date.now() - hit.at < ttl) return hit.val;
 
-  const res = await fetch(url, {
+  // PRIMARY via Java: route the keyless warning feed through the backend's allow-listed
+  // /ext/data passthrough when configured, so the Next server never calls the national
+  // authority directly. Cache key stays the ORIGINAL url (stable regardless of BACKEND).
+  const res = await fetch(extData(url), {
     signal: opts.signal ?? AbortSignal.timeout(8000),
     headers: {
       "User-Agent": UA,

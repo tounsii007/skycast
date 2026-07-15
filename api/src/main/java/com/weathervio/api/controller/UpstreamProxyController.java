@@ -101,6 +101,14 @@ public class UpstreamProxyController {
         return json(proxy.fetchMeteoalarm(slug));
     }
 
+    @GetMapping("/ext/data")
+    @Operation(summary = "Allow-listed JSON passthrough (IP-geo providers + national warning feeds)",
+            description = "Forwards a full external URL from a strict host allow-list and returns it "
+                    + "verbatim, so the web/mobile clients never call those providers directly.")
+    public ResponseEntity<String> extData(@RequestParam String url) {
+        return json(proxy.fetchExtJson(url));
+    }
+
     @GetMapping("/tiles")
     @Operation(summary = "Map/radar tile stream (allow-listed hosts only)")
     public ResponseEntity<byte[]> tiles(@RequestParam String url) {

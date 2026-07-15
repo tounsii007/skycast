@@ -46,6 +46,17 @@ export const REVGEO = BACKEND ? `${BACKEND}/api/v1/ext/revgeo` : "https://api.bi
 export const RADAR = BACKEND ? `${BACKEND}/api/v1/ext/radar` : "https://api.rainviewer.com/public/weather-maps.json";
 export const ATLAS = BACKEND ? `${BACKEND}/api/v1/ext/atlas` : "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
+/** Route an allow-listed external JSON URL (the keyless IP-geo providers and the national
+ *  severe-weather feeds) through the Java backend's /ext/data passthrough when configured, so
+ *  the Next server never calls those providers directly. Unset ⇒ the raw URL (default build).
+ *  The host allow-list is enforced server-side in the Java UpstreamProxyService. */
+export function extData(url: string): string {
+  // No backend, or the URL is ALREADY a backend URL (e.g. the /ext/meteoalarm or /alerts
+  // sources build their own backend path) → leave it untouched so we never double-wrap.
+  if (!BACKEND || url.startsWith(BACKEND)) return url;
+  return `${BACKEND}/api/v1/ext/data?url=${encodeURIComponent(url)}`;
+}
+
 // Optional Open-Meteo commercial key (OPEN_METEO_API_KEY in .env.local). When set,
 // Open-Meteo DATA requests are routed to the customer-* host with &apikey= appended,
 // lifting the shared free-tier rate limit that causes the app-wide 429s. Read once

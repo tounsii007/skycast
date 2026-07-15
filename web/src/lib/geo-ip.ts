@@ -1,4 +1,5 @@
 import type { GeoPlace } from "./types";
+import { extData } from "@/app/api/_upstream";
 
 interface IpResult {
   lat: number;
@@ -37,7 +38,7 @@ function toPlace(r: IpResult): GeoPlace {
 const enc = (ip?: string): string => (ip ? encodeURIComponent(ip) : "");
 
 async function fromIpwhois(f: typeof fetch, ip?: string): Promise<IpResult | null> {
-  const res = await f(`https://ipwho.is/${enc(ip)}`);
+  const res = await f(extData(`https://ipwho.is/${enc(ip)}`));
   if (!res.ok) return null;
   const j = (await res.json()) as Record<string, unknown>;
   if (j.success === false) return null;
@@ -57,7 +58,7 @@ async function fromIpwhois(f: typeof fetch, ip?: string): Promise<IpResult | nul
 }
 
 async function fromIpapi(f: typeof fetch, ip?: string): Promise<IpResult | null> {
-  const res = await f(`https://ipapi.co/${ip ? `${enc(ip)}/` : ""}json/`);
+  const res = await f(extData(`https://ipapi.co/${ip ? `${enc(ip)}/` : ""}json/`));
   if (!res.ok) return null;
   const j = (await res.json()) as Record<string, unknown>;
   if (j.error) return null;
@@ -76,7 +77,7 @@ async function fromIpapi(f: typeof fetch, ip?: string): Promise<IpResult | null>
 }
 
 async function fromGeojs(f: typeof fetch, ip?: string): Promise<IpResult | null> {
-  const res = await f(`https://get.geojs.io/v1/ip/geo${ip ? `/${enc(ip)}` : ""}.json`);
+  const res = await f(extData(`https://get.geojs.io/v1/ip/geo${ip ? `/${enc(ip)}` : ""}.json`));
   if (!res.ok) return null;
   const j = (await res.json()) as Record<string, unknown>;
   const lat = num(j.latitude);
