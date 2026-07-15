@@ -23,6 +23,7 @@ import 'widgets/forecast_sections.dart';
 import 'widgets/insight_cards.dart';
 import 'widgets/metric_tiles.dart';
 import 'widgets/nowcast_card.dart';
+import '../../feedback/presentation/forecast_feedback_card.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -100,6 +101,12 @@ class HomeScreen extends ConsumerWidget {
                           SunriseCard(forecast: f),
                           const SizedBox(height: 14),
                           DailyForecast(forecast: f, units: units),
+                          const SizedBox(height: 14),
+                          ForecastFeedbackCard(
+                            lat: place.latitude,
+                            lon: place.longitude,
+                            countryCode: place.countryCode,
+                          ),
                           const SizedBox(height: 14),
                           const _Favorites(),
                           const _NearbyCities(),
