@@ -147,13 +147,19 @@ services:
     image: skycast-app:latest
     pull_policy: never
     # Liveness probe hits /robots.txt (static, dependency-free) so it stays honest and silent.
-    # (The image also ships a dedicated /api/healthz.)
+    # A blocked event loop (any CPU-bound stall) makes even this static route time out, so the
+    # probe reliably catches a wedged process. Tightened to ~30 s detection (10 s × 3) so the
+    # autoheal sidecar can restart a stuck instance quickly. (The image also ships /api/healthz.)
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 15s
+      interval: 10s
       timeout: 5s
       start_period: 20s
-      retries: 5
+      retries: 3
+    # Watched by the autoheal sidecar: on `unhealthy`, the container is auto-restarted (Docker's
+    # own restart policy only fires on process EXIT, not on an unhealthy-but-alive wedge).
+    labels:
+      autoheal: "true"
     environment:
       NODE_ENV: production
       PORT: "3000"
@@ -229,6 +235,25 @@ services:
       - wetter-getter
     networks: [edge]
     restart: unless-stopped
+
+  # AUTOHEAL — watches container health and restarts any container labelled `autoheal=true`
+  # that Docker reports `unhealthy`. This is the safety net for an event-loop wedge: Docker's
+  # `restart: unless-stopped` only restarts a container that EXITS, not one that is alive but
+  # stuck (100% CPU, HTTP timing out). Autoheal closes that gap — a stuck frontend is restarted
+  # within ~AUTOHEAL_INTERVAL of going unhealthy (~30 s detection + 5 s poll here), so users see
+  # a brief blip instead of a site-wide 504 until someone intervenes. Needs only the Docker
+  # socket (read-only); no app coupling.
+  autoheal:
+    image: willfarrell/autoheal:latest
+    container_name: skycast-autoheal
+    restart: unless-stopped
+    environment:
+      AUTOHEAL_CONTAINER_LABEL: autoheal
+      AUTOHEAL_INTERVAL: "5"          # poll container health every 5 s
+      AUTOHEAL_START_PERIOD: "30"     # grace after a container (re)starts
+      AUTOHEAL_DEFAULT_STOP_TIMEOUT: "10"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
 
 networks:
   # Public-facing tier: proxy <-> frontend/backend/api/wetter-getter.
