@@ -14,6 +14,30 @@ import { cityPath } from "@/lib/seo/place-format";
 import type { City } from "@/lib/world-cities";
 import * as placesApi from "@/lib/api/places";
 
+// In-memory TTL memo for the HOTTEST, deterministic place reads. The Java places tier is fast, but
+// the SEO pages call these repeatedly per render (looseCitySlug ~16×/render on best-time + the
+// suggestion strips, nearbyCities, top-N pools) and the results are effectively static — the
+// gazetteer changes rarely. Memoizing collapses the per-render fan-out to Map hits, which was the
+// dominant remaining cost of the (dynamic, uncacheable-fetch) best-time render. Bounded + TTL'd;
+// empty/null results are NOT cached, so a transient backend outage self-heals on the next call.
+const _memo = new Map<string, { v: unknown; exp: number }>();
+const MEMO_TTL_MS = Number(process.env.SEO_READ_MEMO_TTL_MS) > 0 ? Number(process.env.SEO_READ_MEMO_TTL_MS) : 30 * 60_000;
+const MEMO_MAX = 20_000;
+async function memo<T>(key: string, fn: () => Promise<T>, cacheable: (v: T) => boolean): Promise<T> {
+  const hit = _memo.get(key);
+  if (hit && hit.exp > Date.now()) return hit.v as T;
+  const v = await fn();
+  if (cacheable(v)) {
+    if (_memo.size >= MEMO_MAX) _memo.delete(_memo.keys().next().value as string);
+    _memo.set(key, { v, exp: Date.now() + MEMO_TTL_MS });
+  }
+  return v;
+}
+const nonEmpty = (a: unknown): boolean => Array.isArray(a) && a.length > 0;
+const notNull = (v: unknown): boolean => v != null;
+/** TEST ONLY: clear the read memo between cases. */
+export function __clearSeoReadMemo(): void { _memo.clear(); }
+
 /** country slug ('germany', 'usa') → ISO code ('DE', 'US'), or undefined. Java handles aliases. */
 export async function countryCodeForSlug(slug: string): Promise<string | undefined> {
   return (await placesApi.countryCodeForSlug(slug)) ?? undefined;
@@ -63,12 +87,12 @@ export async function resolveCityLoose(segments: string[]): Promise<ResolvedCity
 
 /** Top-N most-populous places worldwide (pop-desc). */
 export async function topWorldCities(n: number): Promise<City[]> {
-  return (await placesApi.topWorldCities(n)) ?? [];
+  return memo(`tw|${n}`, async () => (await placesApi.topWorldCities(n)) ?? [], nonEmpty);
 }
 
 /** Top-N most-populous places of a country (pop-desc). */
 export async function topCitiesOf(countryCode: string, n: number): Promise<City[]> {
-  return (await placesApi.topCitiesOf(countryCode, n)) ?? [];
+  return memo(`tc|${countryCode}|${n}`, async () => (await placesApi.topCitiesOf(countryCode, n)) ?? [], nonEmpty);
 }
 
 /** Sitemap population floor — the minimum population a primary place needs to enter the
@@ -156,12 +180,12 @@ export async function allCountrySlugs(): Promise<string[]> {
 /** Nearest OTHER cities to a place (great-circle), for internal linking. Same-name places
  *  excluded. Computed in Java (bbox window + haversine re-rank). Empty on outage. */
 export async function nearbyCities(c: City, n: number): Promise<City[]> {
-  return (await placesApi.nearbyCities(c.lat, c.lon, c.name, n)) ?? [];
+  return memo(`nb|${c.lat}|${c.lon}|${c.name}|${n}`, async () => (await placesApi.nearbyCities(c.lat, c.lon, c.name, n)) ?? [], nonEmpty);
 }
 
 /** The single nearest city to arbitrary coordinates (e.g. an airport). */
 export function nearestCityToCoord(lat: number, lon: number): Promise<City | null> {
-  return placesApi.nearestCityToCoord(lat, lon);
+  return memo(`nc|${lat}|${lon}`, () => placesApi.nearestCityToCoord(lat, lon), notNull);
 }
 
 /** Nearest REAL town/city (population ≥ 1000 AND admin1-tagged) to a coordinate — for
@@ -295,7 +319,11 @@ export async function allCountries(): Promise<Array<{ slug: string; name: string
 export async function looseCitySlug(c: City): Promise<string> {
   const slug = c.slug;
   if (!slug) return cityPath(c).replace(/^\/weather\//, "");
-  const top = await placesApi.resolveCity([slug]);
-  if (top && top.lat === c.lat && top.lon === c.lon) return slug; // worldwide winner → bare slug
-  return cityPath(c).replace(/^\/weather\//, ""); // qualified: cs/slug or cs/region/slug
+  // Deterministic per (slug, coord) and called ~16×/render on the suggestion strips + the world
+  // destinations pool — memoize so the repeated resolveCity round-trips collapse to Map hits.
+  return memo(`ls|${slug}|${c.lat}|${c.lon}`, async () => {
+    const top = await placesApi.resolveCity([slug]);
+    if (top && top.lat === c.lat && top.lon === c.lon) return slug; // worldwide winner → bare slug
+    return cityPath(c).replace(/^\/weather\//, ""); // qualified: cs/slug or cs/region/slug
+  }, () => true);
 }

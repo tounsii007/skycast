@@ -42,9 +42,33 @@ const ISLANDS: Array<{ slug: string; en: string; cc: string }> = [
   { slug: "sharm-el-sheikh", en: "Sharm El Sheikh", cc: "EG" }, { slug: "hurghada", en: "Hurghada", cc: "EG" }, { slug: "boracay", en: "Boracay", cc: "PH" },
 ];
 
-/** The full localized destination pool, de-duped by slug. Ordered so a crawler's deterministic
- *  slice leads with marquee cities + islands; the client shuffles the whole set per refresh. */
+// Per-language memo. worldDestinations is IDENTICAL for every /best-time-to-visit request of the
+// same language (the marquee list + islands never change), yet each call used to re-fetch 6000
+// world cities AND run ~137 per-place slug lookups. That per-request cost dominated the (dynamic,
+// signal'd-fetch → uncacheable) best-time render. Memoizing the finished pool per lang for a few
+// hours collapses it to a Map hit, so the page's warm render drops from ~100 ms toward the ISR
+// pages' ~15 ms. Bounded + TTL'd so a long-lived process can't grow it without limit.
+interface DestEntry { data: Dest[]; expires: number }
+const DEST_TTL_MS = 6 * 60 * 60_000;
+const destCache = new Map<string, DestEntry>();
+
+/** The full localized destination pool, de-duped by slug. Memoized per language (see above).
+ *  Ordered so a crawler's deterministic slice leads with marquee cities + islands; the client
+ *  shuffles the whole set per refresh. */
 export async function worldDestinations(lang: string): Promise<Dest[]> {
+  const cached = destCache.get(lang);
+  if (cached && cached.expires > Date.now()) return cached.data;
+  const data = await buildWorldDestinations(lang);
+  // Only cache a non-empty result — an empty pool means the DB was momentarily unreachable, and
+  // we want the next request to retry rather than serve an empty strip for 6 hours.
+  if (data.length) {
+    if (destCache.size > 64) destCache.delete(destCache.keys().next().value as string);
+    destCache.set(lang, { data, expires: Date.now() + DEST_TTL_MS });
+  }
+  return data;
+}
+
+async function buildWorldDestinations(lang: string): Promise<Dest[]> {
   const out: Dest[] = [];
   const seen = new Set<string>();
   const add = (slug: string, name: string, cc: string) => { if (slug && !seen.has(slug)) { seen.add(slug); out.push({ slug, name, cc }); } };
