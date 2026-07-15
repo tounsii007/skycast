@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
@@ -29,7 +30,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final units = ref.watch(unitsProvider);
-    final forecast = ref.watch(forecastProvider).asData?.value;
+    final forecastAsync = ref.watch(forecastProvider);
+    final forecast = forecastAsync.asData?.value;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -37,7 +39,12 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
       body: WeatherBackground(
         kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
         isDay: forecast?.current.isDay ?? true,
-        child: forecast == null
+        child: forecastAsync.hasError && forecast == null
+          ? ErrorRetry(
+              subtitle: l.t('lbl.checkConnection'),
+              onRetry: () => ref.invalidate(forecastProvider),
+            )
+          : forecast == null
           ? const SkeletonList()
           : RefreshIndicator(
               color: AppColors.primary,
