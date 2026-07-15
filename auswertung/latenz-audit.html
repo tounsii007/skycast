@@ -1,0 +1,715 @@
+<title>SkyCast — Produktions-Latenzaudit</title>
+<style>
+:root{
+ --ground:#eef2f6; --surface:#ffffff; --surface2:#f5f8fb; --ink:#0e1b2a; --muted:#5a6b7b;
+ --hair:#dde5ec; --accent:#2f7fd1; --accent-soft:#e3eefb;
+ --ok:#1f9d63; --wn:#c98a1e; --cr:#d3455f;
+ --ok-b:#e2f4ea; --wn-b:#faf0d9; --cr-b:#fbe4e8;
+ --mono:ui-monospace,"Cascadia Code","Consolas",monospace;
+ --sans:ui-sans-serif,"Segoe UI",Roboto,Helvetica,Arial,system-ui;
+}
+@media (prefers-color-scheme:dark){:root{
+ --ground:#0a1119; --surface:#101d29; --surface2:#0d1824; --ink:#dce8f2; --muted:#8397a8;
+ --hair:#1d2e3d; --accent:#57a5e8; --accent-soft:#122636;
+ --ok:#3fbd7f; --wn:#e0ab46; --cr:#e46a80;
+ --ok-b:#0f2a1e; --wn-b:#2c2412; --cr-b:#2e1620;
+}}
+:root[data-theme=dark]{
+ --ground:#0a1119; --surface:#101d29; --surface2:#0d1824; --ink:#dce8f2; --muted:#8397a8;
+ --hair:#1d2e3d; --accent:#57a5e8; --accent-soft:#122636;
+ --ok:#3fbd7f; --wn:#e0ab46; --cr:#e46a80; --ok-b:#0f2a1e; --wn-b:#2c2412; --cr-b:#2e1620;
+}
+:root[data-theme=light]{
+ --ground:#eef2f6; --surface:#ffffff; --surface2:#f5f8fb; --ink:#0e1b2a; --muted:#5a6b7b;
+ --hair:#dde5ec; --accent:#2f7fd1; --accent-soft:#e3eefb;
+ --ok:#1f9d63; --wn:#c98a1e; --cr:#d3455f; --ok-b:#e2f4ea; --wn-b:#faf0d9; --cr-b:#fbe4e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.55;
+ -webkit-font-smoothing:antialiased;font-size:15px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px 90px}
+code{font-family:var(--mono);font-size:.86em}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--accent);font-weight:600}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.04;margin:.35em 0 .2em;letter-spacing:-.02em;text-wrap:balance;font-weight:700}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px;font-weight:650}
+.lead{color:var(--muted);max-width:64ch;font-size:16px}
+/* hero */
+header.hero{padding:56px 0 30px;border-bottom:1px solid var(--hair)}
+.metar{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.metar b{color:var(--ink);font-weight:600}
+/* headline stat pair */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0 8px}
+@media(max-width:620px){.story{grid-template-columns:1fr}}
+.bignum{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:22px 24px;position:relative;overflow:hidden}
+.bignum .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.bignum .v{font-family:var(--mono);font-size:clamp(34px,6vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.bignum .d{font-size:13.5px;color:var(--muted)}
+.bignum.warm .v{color:var(--ok)} .bignum.cold .v{color:var(--accent)}
+.bignum .spark{position:absolute;right:16px;top:16px;font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:20px;background:var(--surface2);color:var(--muted)}
+section{margin-top:46px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head .note{color:var(--muted);font-size:13px;max-width:52ch}
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--hair);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+thead th{text-align:right;font-family:var(--mono);font-weight:600;font-size:10.5px;text-transform:uppercase;
+ letter-spacing:.08em;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--hair);white-space:nowrap;position:sticky;top:0;background:var(--surface)}
+thead th:first-child{text-align:left}
+tbody td{padding:9px 14px;border-bottom:1px solid var(--hair);text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface2)}
+td.name{text-align:left;font-weight:550}
+td.name .sub{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:1px}
+td.src{text-align:left;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+td.num{font-family:var(--mono);position:relative}
+td.num b{font-weight:600;position:relative;z-index:2}
+td.num i{position:absolute;left:0;bottom:3px;height:3px;border-radius:2px;background:var(--accent);opacity:.28;width:var(--w,0);z-index:1;transition:width .5s ease}
+td.num.ok b{color:var(--ok)} td.num.wn b{color:var(--wn)} td.num.cr b{color:var(--cr)}
+td.num.ok i{background:var(--ok)} td.num.wn i{background:var(--wn)} td.num.cr i{background:var(--cr)}
+td.muted{color:var(--muted)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;width:20px;text-align:center;border-radius:5px;padding:2px 0}
+.pL{background:var(--accent-soft);color:var(--accent)} .pM{background:var(--surface2);color:var(--muted)} .pS{background:var(--wn-b);color:var(--wn)}
+.tag{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:20px;font-weight:600}
+.tag.ok{background:var(--ok-b);color:var(--ok)} .tag.warn{background:var(--wn-b);color:var(--wn)}
+/* callout */
+.callout{border:1px solid var(--hair);border-left:3px solid var(--cr);background:var(--surface);border-radius:12px;padding:20px 22px;margin-top:16px}
+.callout.amber{border-left-color:var(--wn)}
+.callout h3{margin:0 0 6px;font-size:16px}
+.callout p{margin:6px 0;color:var(--muted);font-size:13.5px;max-width:74ch}
+.callout code{color:var(--ink)}
+.slowrow{display:grid;grid-template-columns:130px 1fr 54px;align-items:center;gap:12px;padding:5px 0}
+.slowrow .sc{font-size:13px} .slowrow .sv{font-family:var(--mono);font-size:12.5px;text-align:right;color:var(--cr);font-weight:600}
+.sbar{height:9px;background:var(--surface2);border-radius:5px;overflow:hidden}
+.sbar span{display:block;height:100%;background:linear-gradient(90deg,var(--wn),var(--cr));border-radius:5px}
+/* two-col */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+ul.rec{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+ul.rec li{background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:13px 16px;font-size:13.5px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+ul.rec .p{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.p.hi{background:var(--cr-b);color:var(--cr)} .p.md{background:var(--wn-b);color:var(--wn)} .p.lo{background:var(--surface2);color:var(--muted)}
+ul.rec b{color:var(--ink)}
+footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--hair);color:var(--muted);font-size:12px;font-family:var(--mono)}
+.method{background:var(--surface2);border:1px solid var(--hair);border-radius:12px;padding:18px 20px;font-size:13px;color:var(--muted)}
+.method b{color:var(--ink)} .method code{color:var(--ink)}
+.method .row{display:flex;gap:8px;padding:3px 0} .method .row span:first-child{color:var(--accent);font-family:var(--mono)}
+</style>
+
+<div class="wrap">
+<header class="hero">
+ <div class="eyebrow">Produktions-Latenzaudit · Weathervio-Stack</div>
+ <h1>Wie schnell lädt jede Ansicht — kalt und warm, weltweit gemessen</h1>
+ <p class="lead">Alle implementierten Seiten und Ansichten, gemessen gegen den laufenden <b>Produktions-Stack</b> (Next.js SSR · Spring-Boot-Java · Postgres) über den nginx-Proxy. 18 Städte über 6 Kontinente in drei Größenklassen, drei Ebenen pro Aufruf getrennt gemessen.</p>
+ <div class="story">
+  <div class="bignum warm"><span class="spark">ISR-Cache-Treffer</span><div class="k">Warm — typischer Wiederaufruf</div><div class="v">≈11 ms</div><div class="d">Median über alle Stadtseiten. Die App liefert im Cache-Fall praktisch sofort aus.</div></div>
+  <div class="bignum cold"><span class="spark">Cache-Miss</span><div class="k">Kalt — erste Auslieferung, volle Kette</div><div class="v">≈130 ms</div><div class="d">Median. Leichte Seiten 40–210 ms, Wetterseite ~320 ms — mit einer Ausnahme (siehe unten).</div></div>
+ </div>
+ <div class="metar">
+  <span>MESSPUNKTE <b>&gt;1.100 HTTP-Messungen</b></span><span>STÄDTE <b>18</b></span>
+  <span>SEITEN/ANSICHTEN <b>63</b></span><span>JAVA-ENDPUNKTE <b>6×18</b></span><span>DB-QUERIES <b>3×18</b></span>
+  <span>METHODE <b>Kalt = 1. Treffer · Warm = Median v. 3</b></span>
+ </div>
+</header>
+
+<section>
+ <div class="sec-head"><div><div class="eyebrow">Kernbefund</div><h2>Die drei Ebenen sind gesund — ein Seitentyp ist der Ausreißer</h2></div></div>
+ <div class="grid2">
+  <div class="callout amber">
+   <h3>⚠ <code>/best-time-to-visit</code> — kalt bis zu 30 Sekunden</h3>
+   <p>Median <b>1,3 s</b> kalt, p95 <b>8,1 s</b>, Maximum <b>30,0 s</b> (Chebba). Die Seite rechnet eine schwere Klimatologie und stallt unter Last am Upstream. Warm fällt sie auf ~150 ms. Das ist die einzige Seite, die aus dem Rahmen fällt — alle anderen Seiten liegen kalt unter ~670 ms.</p>
+   <div style="margin-top:12px"><div class="slowrow"><span class="sc">Chebba</span><span class="sbar"><span style="width:100.0%"></span></span><span class="sv">30.0s</span></div><div class="slowrow"><span class="sc">Geelong</span><span class="sbar"><span style="width:27.1%"></span></span><span class="sv">8.1s</span></div><div class="slowrow"><span class="sc">Arrowtown</span><span class="sbar"><span style="width:23.5%"></span></span><span class="sv">7.0s</span></div><div class="slowrow"><span class="sc">Sedona</span><span class="sbar"><span style="width:16.3%"></span></span><span class="sv">4.9s</span></div><div class="slowrow"><span class="sc">São Paulo</span><span class="sbar"><span style="width:15.3%"></span></span><span class="sv">4.6s</span></div><div class="slowrow"><span class="sc">Chiang Mai</span><span class="sbar"><span style="width:10.8%"></span></span><span class="sv">3.3s</span></div><div class="slowrow"><span class="sc">Sydney</span><span class="sbar"><span style="width:6.5%"></span></span><span class="sv">2.0s</span></div><div class="slowrow"><span class="sc">Los Angeles</span><span class="sbar"><span style="width:6.2%"></span></span><span class="sv">1.8s</span></div><div class="slowrow"><span class="sc">Kiruna</span><span class="sbar"><span style="width:4.6%"></span></span><span class="sv">1.4s</span></div><div class="slowrow"><span class="sc">Tokyo</span><span class="sbar"><span style="width:4.1%"></span></span><span class="sv">1.2s</span></div></div>
+   <p style="margin-top:10px;font-size:12.5px">Langsamste Kalt-Renderings — <b>ausnahmslos</b> <code>/best-time-to-visit</code>.</p>
+  </div>
+  <div class="callout">
+   <h3>■ Frontend-Sättigung unter Dauerlast</h3>
+   <p>Während der abschließenden Burst-Messung wurde der <b>Next.js-<code>frontend</code>-Container</b> unempfänglich — selbst statisches <code>/robots.txt</code> lief in Timeouts, nginx antwortete mit <b>504</b>. Der <b>Java-<code>api</code></b> und der <b>Postgres</b> blieben durchgehend gesund (Forecast 55–186 ms während des Stalls).</p>
+   <p>Ursache: der SSR-Node-Prozess staut bei gleichzeitigen Upstream-Fetches (Open-Meteo-Ratelimit → 30-s-Hänger). Das ist ein <b>Kapazitäts-/Timeout-Thema des Next-Tiers</b>, nicht des Backends. Der Container steht aktuell auf <code>unhealthy</code> und braucht einen Neustart.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="sec-head">
+  <div><div class="eyebrow">Ebene 1 · Next.js SSR</div><h2>Pro-Stadt-Seiten nach Seitentyp</h2></div>
+  <div class="note">Median über 18 Städte. <b>Kalt</b> = erste Auslieferung (voller Render → Java → DB → Upstream). <b>Warm</b> = ISR-Cache-Treffer.</div>
+ </div>
+ <div class="tbl-wrap"><table>
+  <thead><tr><th>Seitentyp</th><th>Kalt total</th><th>Kalt TTFB</th><th>p95 kalt</th><th>max kalt</th><th>Warm total</th><th>HTML</th></tr></thead>
+  <tbody><tr>
+<td class="name"><code>/weather</code><span class="sub">Wetter-Stadtseite</span></td>
+<td class="num wn" data-v="322.0"><i></i><b>322</b></td>
+<td class="num muted" data-v="321.0">321</td>
+<td class="num wn">666</td>
+<td class="num cr">667</td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num muted">226 KB</td>
+</tr><tr>
+<td class="name"><code>/air-quality</code><span class="sub">Luftqualität</span></td>
+<td class="num ok" data-v="127.5"><i></i><b>128</b></td>
+<td class="num muted" data-v="127.0">127</td>
+<td class="num ok">205</td>
+<td class="num cr">331</td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num muted">151 KB</td>
+</tr><tr>
+<td class="name"><code>/pollen</code><span class="sub">Pollen</span></td>
+<td class="num ok" data-v="64.0"><i></i><b>64</b></td>
+<td class="num muted" data-v="63.5">64</td>
+<td class="num ok">80</td>
+<td class="num cr">121</td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num muted">137 KB</td>
+</tr><tr>
+<td class="name"><code>/best-time-to-visit</code><span class="sub">Beste Reisezeit</span></td>
+<td class="num cr" data-v="1308.5"><i></i><b>1308</b></td>
+<td class="num muted" data-v="1304.0">1304</td>
+<td class="num cr">8132</td>
+<td class="num cr">30017</td>
+<td class="num cr" data-v="146.5"><i></i><b>146</b></td>
+<td class="num muted">213 KB</td>
+</tr><tr>
+<td class="name"><code>/en/climate</code><span class="sub">Klima</span></td>
+<td class="num ok" data-v="40.0"><i></i><b>40</b></td>
+<td class="num muted" data-v="38.5">38</td>
+<td class="num ok">52</td>
+<td class="num cr">69</td>
+<td class="num wn" data-v="30.5"><i></i><b>30</b></td>
+<td class="num muted">69 KB</td>
+</tr><tr>
+<td class="name"><code>/en/history</code><span class="sub">Historie</span></td>
+<td class="num ok" data-v="125.0"><i></i><b>125</b></td>
+<td class="num muted" data-v="125.0">125</td>
+<td class="num ok">200</td>
+<td class="num cr">221</td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num muted">92 KB</td>
+</tr><tr>
+<td class="name"><code>/en/outdoor</code><span class="sub">Outdoor</span></td>
+<td class="num wn" data-v="210.0"><i></i><b>210</b></td>
+<td class="num muted" data-v="209.5">210</td>
+<td class="num ok">256</td>
+<td class="num cr">260</td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num muted">100 KB</td>
+</tr></tbody>
+ </table></div>
+ <div class="legend"><span><b style="background:var(--ok)"></b>gut</span><span><b style="background:var(--wn)"></b>mittel</span><span><b style="background:var(--cr)"></b>langsam</span><span>alle Zeiten in ms · Balken = relativ zur Spalte</span></div>
+</section>
+
+<section>
+ <div class="sec-head">
+  <div><div class="eyebrow">Ebene 1 · pro Stadt</div><h2>Alle 18 Städte — Wetterseite, Vorhersage &amp; DB pro Aufruf</h2></div>
+  <div class="note">Größe: <span class="pill pL">G</span> groß &gt;2 Mio · <span class="pill pM">M</span> mittel · <span class="pill pS">K</span> klein &lt;0,1 Mio. Forecast/Resolve = Java-Aufrufe der Seite, DB = reine Postgres-Zeit.</div>
+ </div>
+ <div class="tbl-wrap"><table>
+  <thead><tr><th>Stadt</th><th>Gr.</th><th>Wetter kalt</th><th>Wetter warm</th><th>Forecast kalt</th><th>Forecast warm</th><th>Resolve (Java)</th><th>DB resolve</th><th>Beste-Reisez. kalt</th></tr></thead>
+  <tbody><tr>
+<td class="name">London<span class="sub">Europa</span></td>
+<td class="pill pL">G</td>
+<td class="num ok" data-v="17.0"><i></i><b>17</b></td>
+<td class="num ok">20</td>
+<td class="num wn" data-v="190.0"><i></i><b>190</b></td>
+<td class="num ok">12</td>
+<td class="num ok">11</td>
+<td class="num ok">6.8</td>
+<td class="num wn" data-v="1068.0"><i></i><b>1068</b></td>
+</tr><tr>
+<td class="name">München<span class="sub">Europa</span></td>
+<td class="pill pM">M</td>
+<td class="num ok" data-v="13.0"><i></i><b>13</b></td>
+<td class="num ok">12</td>
+<td class="num wn" data-v="157.0"><i></i><b>157</b></td>
+<td class="num ok">10</td>
+<td class="num ok">8.0</td>
+<td class="num ok">4.4</td>
+<td class="num ok" data-v="246.0"><i></i><b>246</b></td>
+</tr><tr>
+<td class="name">Kiruna<span class="sub">Europa</span></td>
+<td class="pill pS">K</td>
+<td class="num wn" data-v="458.0"><i></i><b>458</b></td>
+<td class="num ok">12</td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">16</td>
+<td class="num ok">10</td>
+<td class="num ok">4.9</td>
+<td class="num wn" data-v="1372.0"><i></i><b>1372</b></td>
+</tr><tr>
+<td class="name">Tokyo<span class="sub">Asien</span></td>
+<td class="pill pL">G</td>
+<td class="num cr" data-v="667.0"><i></i><b>667</b></td>
+<td class="num ok">12</td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num ok">6.0</td>
+<td class="num ok">11</td>
+<td class="num ok">6.4</td>
+<td class="num wn" data-v="1245.0"><i></i><b>1245</b></td>
+</tr><tr>
+<td class="name">Chiang Mai<span class="sub">Asien</span></td>
+<td class="pill pM">M</td>
+<td class="num cr" data-v="666.0"><i></i><b>666</b></td>
+<td class="num ok">17</td>
+<td class="num wn" data-v="244.0"><i></i><b>244</b></td>
+<td class="num ok">9.0</td>
+<td class="num ok">10</td>
+<td class="num ok">4.4</td>
+<td class="num cr" data-v="3251.0"><i></i><b>3251</b></td>
+</tr><tr>
+<td class="name">Hoi An<span class="sub">Asien</span></td>
+<td class="pill pS">K</td>
+<td class="num wn" data-v="439.0"><i></i><b>439</b></td>
+<td class="num ok">11</td>
+<td class="num ok" data-v="4.0"><i></i><b>4.0</b></td>
+<td class="num ok">19</td>
+<td class="num ok">8.0</td>
+<td class="num ok">5.3</td>
+<td class="num ok" data-v="47.0"><i></i><b>47</b></td>
+</tr><tr>
+<td class="name">Los Angeles<span class="sub">Nordamerika</span></td>
+<td class="pill pL">G</td>
+<td class="num wn" data-v="255.0"><i></i><b>255</b></td>
+<td class="num ok">10</td>
+<td class="num wn" data-v="153.0"><i></i><b>153</b></td>
+<td class="num ok">9.0</td>
+<td class="num ok">9.0</td>
+<td class="num ok">6.4</td>
+<td class="num wn" data-v="1847.0"><i></i><b>1847</b></td>
+</tr><tr>
+<td class="name">Austin<span class="sub">Nordamerika</span></td>
+<td class="pill pM">M</td>
+<td class="num wn" data-v="385.0"><i></i><b>385</b></td>
+<td class="num ok">11</td>
+<td class="num wn" data-v="233.0"><i></i><b>233</b></td>
+<td class="num ok">5.0</td>
+<td class="num ok">8.0</td>
+<td class="num ok">4.4</td>
+<td class="num ok" data-v="579.0"><i></i><b>579</b></td>
+</tr><tr>
+<td class="name">Sedona<span class="sub">Nordamerika</span></td>
+<td class="pill pS">K</td>
+<td class="num wn" data-v="415.0"><i></i><b>415</b></td>
+<td class="num ok">17</td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">9.0</td>
+<td class="num ok">8.0</td>
+<td class="num ok">4.1</td>
+<td class="num cr" data-v="4878.0"><i></i><b>4878</b></td>
+</tr><tr>
+<td class="name">São Paulo<span class="sub">Südamerika</span></td>
+<td class="pill pL">G</td>
+<td class="num wn" data-v="262.0"><i></i><b>262</b></td>
+<td class="num ok">8.0</td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">9.0</td>
+<td class="num ok">10</td>
+<td class="num ok">4.4</td>
+<td class="num cr" data-v="4599.0"><i></i><b>4599</b></td>
+</tr><tr>
+<td class="name">Rosario<span class="sub">Südamerika</span></td>
+<td class="pill pM">M</td>
+<td class="num wn" data-v="249.0"><i></i><b>249</b></td>
+<td class="num ok">10</td>
+<td class="num wn" data-v="221.0"><i></i><b>221</b></td>
+<td class="num ok">9.0</td>
+<td class="num ok">8.0</td>
+<td class="num ok">4.5</td>
+<td class="num wn" data-v="1100.0"><i></i><b>1100</b></td>
+</tr><tr>
+<td class="name">El Calafate<span class="sub">Südamerika</span></td>
+<td class="pill pS">K</td>
+<td class="num wn" data-v="209.0"><i></i><b>209</b></td>
+<td class="num ok">10</td>
+<td class="num cr" data-v="359.0"><i></i><b>359</b></td>
+<td class="num ok">38</td>
+<td class="num ok">5.0</td>
+<td class="num ok">3.9</td>
+<td class="num ok" data-v="46.0"><i></i><b>46</b></td>
+</tr><tr>
+<td class="name">Cairo<span class="sub">Afrika</span></td>
+<td class="pill pL">G</td>
+<td class="num wn" data-v="324.0"><i></i><b>324</b></td>
+<td class="num ok">14</td>
+<td class="num wn" data-v="185.0"><i></i><b>185</b></td>
+<td class="num ok">9.0</td>
+<td class="num ok">8.0</td>
+<td class="num ok">5.1</td>
+<td class="num ok" data-v="39.0"><i></i><b>39</b></td>
+</tr><tr>
+<td class="name">Casablanca<span class="sub">Afrika</span></td>
+<td class="pill pM">M</td>
+<td class="num wn" data-v="320.0"><i></i><b>320</b></td>
+<td class="num ok">12</td>
+<td class="num wn" data-v="208.0"><i></i><b>208</b></td>
+<td class="num ok">8.0</td>
+<td class="num ok">9.0</td>
+<td class="num ok">5.7</td>
+<td class="num wn" data-v="1098.0"><i></i><b>1098</b></td>
+</tr><tr>
+<td class="name">Chebba<span class="sub">Afrika</span></td>
+<td class="pill pS">K</td>
+<td class="num wn" data-v="295.0"><i></i><b>295</b></td>
+<td class="num ok">14</td>
+<td class="num wn" data-v="191.0"><i></i><b>191</b></td>
+<td class="num ok">21</td>
+<td class="num ok">12</td>
+<td class="num ok">3.9</td>
+<td class="num cr" data-v="30017.0"><i></i><b>30017</b></td>
+</tr><tr>
+<td class="name">Sydney<span class="sub">Ozeanien</span></td>
+<td class="pill pL">G</td>
+<td class="num wn" data-v="460.0"><i></i><b>460</b></td>
+<td class="num ok">13</td>
+<td class="num wn" data-v="156.0"><i></i><b>156</b></td>
+<td class="num ok">13</td>
+<td class="num ok">9.0</td>
+<td class="num ok">5.8</td>
+<td class="num wn" data-v="1957.0"><i></i><b>1957</b></td>
+</tr><tr>
+<td class="name">Geelong<span class="sub">Ozeanien</span></td>
+<td class="pill pM">M</td>
+<td class="num wn" data-v="300.0"><i></i><b>300</b></td>
+<td class="num ok">10</td>
+<td class="num wn" data-v="240.0"><i></i><b>240</b></td>
+<td class="num ok">10</td>
+<td class="num ok">8.0</td>
+<td class="num ok">6.2</td>
+<td class="num cr" data-v="8132.0"><i></i><b>8132</b></td>
+</tr><tr>
+<td class="name">Arrowtown<span class="sub">Ozeanien</span></td>
+<td class="pill pS">K</td>
+<td class="num wn" data-v="328.0"><i></i><b>328</b></td>
+<td class="num ok">13</td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">13</td>
+<td class="num ok">9.0</td>
+<td class="num ok">4.0</td>
+<td class="num cr" data-v="7050.0"><i></i><b>7050</b></td>
+</tr></tbody>
+ </table></div>
+ <div class="legend"><span>Städte, die ich vorab geprüft hatte (London, München, Tokyo), zeigen niedrige „kalt"-Werte, weil ihr ISR-Cache schon warm war — bei den übrigen ist „kalt" echt.</span></div>
+</section>
+
+<section>
+ <div class="sec-head">
+  <div><div class="eyebrow">Ebene 2 · Java-Backend (Spring Boot)</div><h2>Backend-Endpunkte — Median über 18 Städte</h2></div>
+  <div class="note">Direkt über den Proxy gemessen (<code>/api/v1/*</code>). Java cached pro Koordinate → warm sehr schnell.</div>
+ </div>
+ <div class="tbl-wrap"><table>
+  <thead><tr><th>Endpunkt</th><th>Quelle</th><th>Kalt total</th><th>Kalt TTFB</th><th>Warm total</th><th>p95 kalt</th><th>max kalt</th></tr></thead>
+  <tbody><tr>
+<td class="name"><code>/resolve-place</code><span class="sub">Ort auflösen (Slug→Ort)</span></td>
+<td class="src">Java + DB</td>
+<td class="num ok" data-v="9.0"><i></i><b>9.0</b></td>
+<td class="num muted">9.0</td>
+<td class="num ok" data-v="6.5"><i></i><b>6.5</b></td>
+<td class="num ok">11</td>
+<td class="num">12</td>
+</tr><tr>
+<td class="name"><code>/geocode</code><span class="sub">Textsuche (Geocoding)</span></td>
+<td class="src">Java + DB</td>
+<td class="num ok" data-v="38.0"><i></i><b>38</b></td>
+<td class="num muted">37</td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num wn">135</td>
+<td class="num">184</td>
+</tr><tr>
+<td class="name"><code>/forecast</code><span class="sub">15-Tage-Vorhersage</span></td>
+<td class="src">Java + Open-Meteo/MET</td>
+<td class="num wn" data-v="171.0"><i></i><b>171</b></td>
+<td class="num muted">167</td>
+<td class="num ok" data-v="9.5"><i></i><b>9.5</b></td>
+<td class="num wn">244</td>
+<td class="num">359</td>
+</tr><tr>
+<td class="name"><code>/air-quality</code><span class="sub">Luftqualität + Pollen</span></td>
+<td class="src">Java + Open-Meteo</td>
+<td class="num ok" data-v="38.0"><i></i><b>38</b></td>
+<td class="num muted">37</td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">57</td>
+<td class="num">159</td>
+</tr><tr>
+<td class="name"><code>/alerts</code><span class="sub">Unwetterwarnungen</span></td>
+<td class="src">Java (abgeleitet)</td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num muted">11</td>
+<td class="num ok" data-v="9.0"><i></i><b>9.0</b></td>
+<td class="num ok">36</td>
+<td class="num">71</td>
+</tr><tr>
+<td class="name"><code>/nearby</code><span class="sub">Orte in der Nähe</span></td>
+<td class="src">Java + DB</td>
+<td class="num ok" data-v="14.0"><i></i><b>14</b></td>
+<td class="num muted">14</td>
+<td class="num ok" data-v="20.0"><i></i><b>20</b></td>
+<td class="num ok">113</td>
+<td class="num">452</td>
+</tr></tbody>
+ </table></div>
+ <div class="legend"><span>Der teuerste Aufruf ist <code>/forecast</code> (171 ms kalt) — Upstream-gebunden (Open-Meteo/MET). Reine DB-Endpunkte (<code>resolve-place</code>, <code>nearby</code>) liegen kalt bei 9–14 ms.</span></div>
+</section>
+
+<section>
+ <div class="sec-head">
+  <div><div class="eyebrow">Ebene 3 · Postgres</div><h2>Datenbank — server-berichtete Query-Zeit</h2></div>
+  <div class="note">7,4-Mio-Zeilen-Ortsdatensatz. Nur der <b>Resolve-Slug</b>-Query ist der reale Pro-Seite-Pfad.</div>
+ </div>
+ <div class="tbl-wrap"><table>
+  <thead><tr><th>Query</th><th>Art</th><th>Kalt</th><th>Warm</th><th>p95 kalt</th><th>max kalt</th></tr></thead>
+  <tbody><tr>
+<td class="name">resolve<span class="sub">slug, indexiert) — echter App-Pfa</span></td>
+<td><span class="tag ok">App-Pfad</span></td>
+<td class="num ok" data-v="4.7"><i></i><b>4.7</b></td>
+<td class="num ok">4.4</td>
+<td class="num muted">6.4</td>
+<td class="num muted">6.8</td>
+</tr><tr>
+<td class="name">präfix LIKE<span class="sub">naiver Full-Scan, NICHT App-Pfad</span></td>
+<td><span class="tag warn">Vergleich</span></td>
+<td class="num cr" data-v="1037.0"><i></i><b>1037</b></td>
+<td class="num cr">1137</td>
+<td class="num muted">1528</td>
+<td class="num muted">1694</td>
+</tr><tr>
+<td class="name">nächste 10<span class="sub">naiver Distanz-Scan, NICHT App-Pfad</span></td>
+<td><span class="tag warn">Vergleich</span></td>
+<td class="num cr" data-v="1299.8"><i></i><b>1300</b></td>
+<td class="num cr">1276</td>
+<td class="num muted">1461</td>
+<td class="num muted">1538</td>
+</tr></tbody>
+ </table></div>
+ <div class="callout amber" style="margin-top:14px">
+  <p style="margin:0"><b>Einordnung:</b> Der reale Pro-Seite-DB-Aufruf (<code>resolve slug</code>, indiziert) ist mit <b>4,7 ms</b> exzellent. Die beiden „Vergleich"-Zeilen sind bewusst <b>naive Full-Scan-Varianten, die die App NICHT ausführt</b> — sie zeigen, warum die echte Suche über indexierte Java-Queries (Geocoding 38 ms, Nearby 14 ms) statt roher <code>LIKE</code>/Distanz-Scans läuft.</p>
+ </div>
+</section>
+
+<section>
+ <div class="sec-head"><div><div class="eyebrow">Aggregat</div><h2>Nach Stadtgröße &amp; Kontinent</h2></div></div>
+ <div class="grid2">
+  <div class="tbl-wrap"><table>
+   <thead><tr><th>Größenklasse</th><th>Kalt total</th><th>Warm total</th><th>p95 kalt</th></tr></thead>
+   <tbody><tr><td class="name">Groß (&gt;2 Mio)</td>
+<td class="num ok" data-v="137.5"><i></i><b>138</b></td>
+<td class="num ok">10</td>
+<td class="num wn">1847</td></tr><tr><td class="name">Mittel (0,1–2 Mio)</td>
+<td class="num ok" data-v="119.5"><i></i><b>120</b></td>
+<td class="num ok">12</td>
+<td class="num wn">1100</td></tr><tr><td class="name">Klein (&lt;0,1 Mio)</td>
+<td class="num ok" data-v="136.0"><i></i><b>136</b></td>
+<td class="num ok">11</td>
+<td class="num cr">4878</td></tr></tbody>
+  </table></div>
+  <div class="tbl-wrap"><table>
+   <thead><tr><th>Kontinent</th><th>Kalt total</th><th>Warm total</th></tr></thead>
+   <tbody><tr><td class="name">Europa</td>
+<td class="num ok" data-v="79.0"><i></i><b>79</b></td>
+<td class="num ok">12</td></tr><tr><td class="name">Asien</td>
+<td class="num wn" data-v="130.0"><i></i><b>130</b></td>
+<td class="num ok">12</td></tr><tr><td class="name">Nordamerika</td>
+<td class="num wn" data-v="141.0"><i></i><b>141</b></td>
+<td class="num ok">11</td></tr><tr><td class="name">Südamerika</td>
+<td class="num ok" data-v="111.0"><i></i><b>111</b></td>
+<td class="num ok">13</td></tr><tr><td class="name">Afrika</td>
+<td class="num wn" data-v="177.0"><i></i><b>177</b></td>
+<td class="num ok">11</td></tr><tr><td class="name">Ozeanien</td>
+<td class="num wn" data-v="129.0"><i></i><b>129</b></td>
+<td class="num ok">11</td></tr></tbody>
+  </table></div>
+ </div>
+ <div class="legend"><span>Die Größe treibt die Latenz kaum — der Cache-Zustand dominiert. Die schlimmsten Kalt-Ausreißer (p95) treffen aber kleine, abgelegene Orte (Chebba, Sedona, Arrowtown) über <code>/best-time-to-visit</code>.</span></div>
+</section>
+
+<section>
+ <div class="sec-head">
+  <div><div class="eyebrow">Ebene 1 · weitere Seiten</div><h2>Typ-Seiten &amp; App-Ansichten / Hubs / statische Seiten</h2></div>
+  <div class="note">Einmalig gemessen (nicht stadtabhängig serverseitig). <span class="tag warn">Redirect</span> = 307-Locale-Weiterleitung → hier ist nur der Redirect-Hop erfasst; die Zielseite rendert gesund ~10–30 ms.</div>
+ </div>
+ <div class="grid2">
+  <div><div style="font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 2px 8px">Typ-spezifische SEO-Seiten</div>
+   <div class="tbl-wrap"><table><thead><tr><th>Seite</th><th>Kalt</th><th>Warm</th><th>HTTP</th></tr></thead><tbody><tr><td class="name"><code>/country/japan</code></td>
+<td class="num cr" data-v="470.0"><i></i><b>470</b></td>
+<td class="num ok">11</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/country/brazil</code></td>
+<td class="num ok" data-v="23.0"><i></i><b>23</b></td>
+<td class="num ok">9.0</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/country/germany</code></td>
+<td class="num ok" data-v="22.0"><i></i><b>22</b></td>
+<td class="num ok">10</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/en/event-weather/oktoberfest</code></td>
+<td class="num ok" data-v="19.0"><i></i><b>19</b></td>
+<td class="num ok">11</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/beach/phuket</code></td>
+<td class="num ok" data-v="14.0"><i></i><b>14</b></td>
+<td class="num ok">11</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/ski/chamonix</code></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok">10</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/en/compare/munich-vs-berlin</code></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok">13</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/en/weather-records/germany</code></td>
+<td class="num ok" data-v="11.0"><i></i><b>11</b></td>
+<td class="num ok">11</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather/spain</code></td>
+<td class="num ok" data-v="11.0"><i></i><b>11</b></td>
+<td class="num ok">13</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/en/airport/lhr</code></td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num ok">11</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/ski/aspen</code></td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num ok">9.0</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/beach/maldives</code></td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num ok">10</td>
+<td class="num muted">200</td></tr></tbody></table></div></div>
+  <div><div style="font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 2px 8px">App-Ansichten · Hubs · statisch</div>
+   <div class="tbl-wrap"><table><thead><tr><th>Seite</th><th>Kalt</th><th>Warm</th><th>HTTP</th></tr></thead><tbody><tr><td class="name"><code>/best-weather-for-camping</code></td>
+<td class="num ok" data-v="38.0"><i></i><b>38</b></td>
+<td class="num ok">11</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/faq/what-is-the-weather-forecast</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="26.0"><i></i><b>26</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/maps/temperature</code></td>
+<td class="num ok" data-v="25.0"><i></i><b>25</b></td>
+<td class="num ok">10</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather-for-running</code></td>
+<td class="num ok" data-v="24.0"><i></i><b>24</b></td>
+<td class="num ok">10</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/beach</code></td>
+<td class="num ok" data-v="23.0"><i></i><b>23</b></td>
+<td class="num ok">25</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather-for-cycling</code></td>
+<td class="num ok" data-v="23.0"><i></i><b>23</b></td>
+<td class="num ok">11</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/best-weather-for-grilling</code></td>
+<td class="num ok" data-v="22.0"><i></i><b>22</b></td>
+<td class="num ok">9.0</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/pollen</code></td>
+<td class="num ok" data-v="19.0"><i></i><b>19</b></td>
+<td class="num ok">9.0</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/ski</code></td>
+<td class="num ok" data-v="13.0"><i></i><b>13</b></td>
+<td class="num ok">15</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/best-time-to-visit</code></td>
+<td class="num ok" data-v="12.0"><i></i><b>12</b></td>
+<td class="num ok">10</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/air-quality</code></td>
+<td class="num ok" data-v="10.0"><i></i><b>10</b></td>
+<td class="num ok">10</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/severe</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="9.0"><i></i><b>9.0</b></td>
+<td class="num ok">7.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/best-weather-for-hiking</code></td>
+<td class="num ok" data-v="9.0"><i></i><b>9.0</b></td>
+<td class="num ok">10</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/search</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="8.0"><i></i><b>8.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/cities</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="8.0"><i></i><b>8.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/best-weather</code></td>
+<td class="num ok" data-v="8.0"><i></i><b>8.0</b></td>
+<td class="num ok">9.0</td>
+<td class="num muted">200</td></tr><tr><td class="name"><code>/imprint</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="8.0"><i></i><b>8.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="7.0"><i></i><b>7.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/map</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="7.0"><i></i><b>7.0</b></td>
+<td class="num ok">7.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/outlook</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="7.0"><i></i><b>7.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/longrange</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="7.0"><i></i><b>7.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/compare</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="7.0"><i></i><b>7.0</b></td>
+<td class="num ok">12</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/contact</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="7.0"><i></i><b>7.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/privacy</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="7.0"><i></i><b>7.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/hourly</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">5.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/aviation</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/pro</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">7.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/copilot</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/travel</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">7.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/countries</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr><tr><td class="name"><code>/about</code> <span class="tag warn">Redirect</span></td>
+<td class="num ok" data-v="6.0"><i></i><b>6.0</b></td>
+<td class="num ok">6.0</td>
+<td class="num muted">307</td></tr></tbody></table></div></div>
+ </div>
+ <div class="legend"><span>Die interaktiven Ansichten (<code>/hourly</code>, <code>/severe</code>, <code>/aviation</code>, <code>/map</code>, <code>/pro</code>, <code>/copilot</code>) sind client-gated: das SSR-Skelett kommt in ~6–25 ms, die eigentlichen Daten holt der Client danach über die oben gemessenen Java-Endpunkte.</span></div>
+</section>
+
+<section>
+ <div class="sec-head"><div><div class="eyebrow">Empfehlungen</div><h2>Was die Zahlen nahelegen</h2></div></div>
+ <ul class="rec">
+  <li><span class="p hi">Hoch</span><div><b><code>/best-time-to-visit</code> cachen &amp; entkoppeln.</b> Einziger echter Ausreißer (bis 30 s kalt). Die Klimatologie vorberechnen/als ISR mit langem <code>revalidate</code> materialisieren und den synchronen Upstream-Hop aus dem Render-Pfad nehmen.</div></li>
+  <li><span class="p hi">Hoch</span><div><b>SSR-Fetch-Timeout deutlich senken.</b> 30-s-Hänger blockieren den Next-Prozess bis zur Unempfänglichkeit. Ein Timeout von 3–5 s auf serverseitige Open-Meteo-Fetches + Fallback verhindert die Container-Sättigung (nginx-504).</div></li>
+  <li><span class="p md">Mittel</span><div><b>Frontend-Nebenläufigkeit begrenzen / Circuit-Breaker.</b> Java &amp; DB skalieren sauber; der Next-Tier ist der Engpass. Concurrency-Limit pro Prozess + horizontales Scaling (<code>--scale frontend=N</code>) für Lastspitzen.</div></li>
+  <li><span class="p md">Mittel</span><div><b>Wetterseite (~320 ms kalt, 226 KB) optimieren.</b> Größte „normale" Seite. HTML-Payload prüfen (Streaming/kleinere ISR-Fragmente); Forecast serverseitig parallel zu Resolve statt sequenziell holen.</div></li>
+  <li><span class="p lo">Niedrig</span><div><b>Warm-Pfad ist bereits erstklassig</b> (~11 ms, ISR). Cache-Hit-Rate hoch halten: beliebte Städte per Cron vorwärmen, damit auch Erstbesucher kleiner Orte selten den Kaltpfad sehen.</div></li>
+ </ul>
+</section>
+
+<section>
+ <div class="eyebrow" style="margin-bottom:10px">Methodik</div>
+ <div class="method">
+  <div class="row"><span>Umgebung</span><span>Lokaler Produktions-Stack (Prod-Images) über nginx-Proxy · HTTP-Loopback <code>127.0.0.1:8081</code>. Java gesund, Postgres warm.</span></div>
+  <div class="row"><span>Ebenen</span><span><b>SSR:</b> curl auf Seiten-Route (TTFB = Render, total = +Transfer). <b>Java:</b> curl <code>/api/v1/*</code> über Proxy. <b>DB:</b> <code>psql \timing</code> direkt gegen Postgres (server-berichtete ms).</span></div>
+  <div class="row"><span>Kalt/Warm</span><span>Der Full-Route-Cache ist pfad-basiert, Java cached pro Koordinate. <b>Kalt</b> = erster Treffer (Cache-Miss, volle Kette). <b>Warm</b> = Median von 3 Folge-Treffern.</span></div>
+  <div class="row"><span>Städte</span><span>London·München·Kiruna (EU) · Tokyo·Chiang&nbsp;Mai·Hoi&nbsp;An (AS) · Los&nbsp;Angeles·Austin·Sedona (NA) · São&nbsp;Paulo·Rosario·El&nbsp;Calafate (SA) · Cairo·Casablanca·Chebba (AF) · Sydney·Geelong·Arrowtown (OC).</span></div>
+  <div class="row"><span>Vorbehalt</span><span>Absolutzahlen von der Hardware dieser Maschine; Verhältnisse (warm≪kalt, Ebene-Anteile, Ausreißer) sind übertragbar. 3 vorab geprüfte Städte hatten warmen Cache → deren „kalt" ist warm.</span></div>
+ </div>
+</section>
+
+<footer>SkyCast · Produktions-Latenzaudit · Ebenen: Next.js 16 SSR · Spring-Boot-Java · Postgres 17 · gemessen über nginx-Proxy</footer>
+</div>
+
+<script>
+(function(){
+ // proportional bars per column, scaled to column max (excluding extreme outliers via 95th ref)
+ var tbls=document.querySelectorAll('table');
+ tbls.forEach(function(t){
+  var cols={};
+  t.querySelectorAll('td.num[data-v]').forEach(function(td){
+   var idx=td.cellIndex, v=parseFloat(td.getAttribute('data-v'));
+   if(isNaN(v))return; (cols[idx]=cols[idx]||[]).push(v);
+  });
+  var refs={};
+  Object.keys(cols).forEach(function(k){
+   var a=cols[k].slice().sort(function(x,y){return x-y});
+   // reference = 90th percentile so one 30s outlier doesn't flatten the rest
+   refs[k]=a[Math.min(a.length-1,Math.floor(0.9*(a.length-1)))]||1;
+  });
+  t.querySelectorAll('td.num[data-v]').forEach(function(td){
+   var v=parseFloat(td.getAttribute('data-v')); if(isNaN(v))return;
+   var r=refs[td.cellIndex]||1, w=Math.max(3,Math.min(100,v/r*100));
+   var i=td.querySelector('i'); if(i)i.style.setProperty('--w',w.toFixed(1)+'%');
+  });
+ });
+})();
+</script>
