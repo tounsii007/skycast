@@ -1,14 +1,11 @@
 import "server-only";
-// SERVER-ONLY client for the Java SEO-history store (/api/v1/seo/*). PRIMARY for the nightly
-// GSC/AdSense ingest + the ops-dashboard trend reads; lib/seo/seo-store falls back to node-postgres
-// when the backend is unset/unreachable (null/false → fall back). Server-side origin only.
+// SERVER-ONLY client for the Java SEO-history store (/api/v1/seo/*). The SOLE path for the nightly
+// GSC/AdSense ingest + the ops-dashboard trend reads; lib/seo/seo-store calls these and nothing
+// else — no node-postgres fallback. A null/undefined return signals a backend hiccup and the reads
+// degrade to empty. Server-side origin only.
 const BASE = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
 const SEO = BASE ? `${BASE}/api/v1/seo` : "";
 const TIMEOUT_MS = 8000;
-
-export function seoStoreApiConfigured(): boolean {
-  return SEO.length > 0;
-}
 
 async function get<T>(path: string): Promise<T | null> {
   if (!SEO) return null;

@@ -1,7 +1,5 @@
-// Pure, dataset-free country helpers (Intl + slugify only). Importable by BOTH the
-// in-memory resolver (lib/seo/locations.ts) and the Postgres resolver
-// (lib/db/resolve.ts) WITHOUT pulling in the multi-MB place dataset. Server-safe
-// and client-safe (no data).
+// Pure, dataset-free country helpers (Intl + slugify only). Importable anywhere WITHOUT
+// pulling in a place dataset or a DB client. Server-safe and client-safe (no data).
 import { slugify } from "@/lib/slug";
 
 // `fallback: "code"` → an unassigned-but-valid code (e.g. "ZZ") returns the code itself,

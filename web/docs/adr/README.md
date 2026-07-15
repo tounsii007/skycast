@@ -24,3 +24,4 @@ the commits/files that embody it.
 | [0004](0004-shared-i18n-canonical-with-drift-gate.md) | Mobile-produced shared i18n canonical with a CI drift gate | accepted |
 | [0005](0005-css-variable-design-system-dark-first.md) | CSS-variable design system, dark-first with a light theme | accepted |
 | [0006](0006-test-pyramid-vitest-owns-logic.md) | Test pyramid: vitest owns logic, Playwright proves the app | accepted |
+| [0007](0007-java-sole-data-tier.md) | The Java `api` is the sole, mandatory data tier (node-postgres removed) | accepted |

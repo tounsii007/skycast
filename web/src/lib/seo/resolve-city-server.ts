@@ -11,19 +11,18 @@ import { geocodeDirect } from "@/lib/forecast-server";
 import { countrySlugFromCode } from "@/lib/slug";
 import type { City } from "@/lib/world-cities";
 
-/** Resolve a city slug the SAME way the weather page does: the Java-primary place store
- *  (lib/db/seo → /api/v1/places, node-postgres fallback), then the live-geocode fallback —
- *  so every place that renders a weather page also renders its air-quality / pollen page
- *  (no 404 mismatch for reverse-geocoded admin names or sub-dataset hamlets). */
+/** Resolve a city slug the SAME way the weather page does: the Java place store
+ *  (lib/db/seo → /api/v1/places), then the live-geocode fallback — so every place that
+ *  renders a weather page also renders its air-quality / pollen page (no 404 mismatch for
+ *  reverse-geocoded admin names or sub-dataset hamlets). */
 export async function resolveCityAny(segments: string[]): Promise<City | null> {
   return resolveCityServer(segments);
 }
 
 export async function resolveCityServer(segments: string[]): Promise<City | null> {
-  // Resolution runs through lib/db/seo (Java-primary /api/v1/places, node-postgres fallback) —
-  // same semantics (most-populous wins, exonym + region disambiguation), no giant file in RAM.
-  // ADR-0003: the app must boot without the place store; on ANY unavailability we return null
-  // here and unknown slugs fall through to the live geocode below, then the caller's notFound().
+  // Resolution runs through lib/db/seo (the Java /api/v1/places tier) — most-populous wins,
+  // exonym + region disambiguation, no giant file in RAM. On ANY backend unavailability we
+  // return null here and unknown slugs fall through to the live geocode below, then notFound().
   let dataset: City | null = null;
   try {
     dataset = await resolveCityDb(segments);

@@ -4,6 +4,7 @@ import com.weathervio.api.dto.CityCursor;
 import com.weathervio.api.dto.CityPage;
 import com.weathervio.api.dto.CityParam;
 import com.weathervio.api.dto.CountryAnchorDto;
+import com.weathervio.api.dto.CountryCoverageDto;
 import com.weathervio.api.dto.CountryDetailDto;
 import com.weathervio.api.dto.PlaceDto;
 import com.weathervio.api.dto.RegionRefDto;
@@ -431,6 +432,39 @@ public class PlaceRepository {
                 "SELECT cc, lat, lon, pop FROM country_anchors ORDER BY pop DESC",
                 (rs, i) -> new CountryAnchorDto(rs.getString("cc"), rs.getDouble("lat"),
                         rs.getDouble("lon"), rs.getLong("pop")));
+    }
+
+    /** The single most-populous place of EVERY country (≈ its primary city). Mirrors the Next.js
+     *  primaryCityPerCountry — DISTINCT ON keeps the top row per country. Drives the compare-pairs
+     *  sitemap builder. */
+    public List<PlaceDto> primaryCityPerCountry() {
+        return jdbc.query(
+                "SELECT DISTINCT ON (country_code) " + COLS + " FROM places"
+                        + " ORDER BY country_code, population DESC",
+                PLACE);
+    }
+
+    /** Top-N countries by indexable (non-shadowed, pop >= floor) city count. Mirrors the Next.js
+     *  lib/seo/inventory countryBreakdown top query — same floor + non-shadowed rule as the sitemap
+     *  so the dashboard denominator agrees with what Google is actually served. */
+    public List<CountryCoverageDto> topCountryCoverage(long minPop, int limit) {
+        return jdbc.query(
+                "SELECT p.country_code AS cc, c.slug AS slug, c.name AS name, count(*)::bigint AS n"
+                        + " FROM places p JOIN countries c ON c.code = p.country_code"
+                        + " WHERE NOT p.is_shadowed AND p.population >= ?"
+                        + " GROUP BY p.country_code, c.slug, c.name"
+                        + " ORDER BY n DESC LIMIT ?",
+                (rs, i) -> new CountryCoverageDto(rs.getString("cc"), rs.getString("slug"),
+                        rs.getString("name"), rs.getLong("n")),
+                minPop, limit);
+    }
+
+    /** Distinct countries with ≥1 indexable place (the coverage denominator's total). */
+    public int distinctIndexableCountries(long minPop) {
+        Integer n = jdbc.queryForObject(
+                "SELECT count(DISTINCT country_code)::int FROM places WHERE NOT is_shadowed AND population >= ?",
+                Integer.class, minPop);
+        return n == null ? 0 : n;
     }
 
     // COLS with a table alias prefix (for the place_aliases JOINs).

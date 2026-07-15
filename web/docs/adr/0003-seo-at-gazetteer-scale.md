@@ -34,5 +34,9 @@ naive sitemap generation would need the whole dataset in memory.
 - Every new page type must decide its population gate explicitly — that's a
   feature, not friction.
 - Postgres becomes a build/runtime dependency for sitemaps, search and
-  reverse-geocode; the app still boots without it (SEO surface degrades, the
-  dashboard does not).
+  reverse-geocode. **Superseded by [0007](0007-java-sole-data-tier.md):** the
+  Next.js tier no longer opens a Postgres connection at all — every place/SEO read
+  now runs through the Java `api`, which owns Postgres. The "boots without the DB
+  fallback" property is replaced by "the Java `api` is a mandatory, always-present
+  backend container"; on a backend outage the SEO surface degrades (empty/not-found)
+  instead of falling back to a local DB.

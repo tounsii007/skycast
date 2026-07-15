@@ -1,16 +1,12 @@
 import "server-only";
 // SERVER-ONLY client for the Java backend's app-state tier (/api/v1/{vitals,feedback,push}).
-// PRIMARY for CWV RUM, per-place feedback and Web-Push subscriptions; the Next.js routes/db
-// modules call these and fall back to node-postgres only when the backend is unset/unreachable
-// (a boolean-false / null return signals "fall back"). Server-side origin only — never public.
+// The SOLE path for CWV RUM, per-place feedback and Web-Push subscriptions; the Next.js routes/db
+// modules call these and nothing else — no node-postgres fallback. A boolean-false / null return
+// signals a backend hiccup and the callers fail soft (drop the write / return empty). Server-side
+// origin only — never public.
 const BASE = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
 const V1 = BASE ? `${BASE}/api/v1` : "";
 const TIMEOUT_MS = 4000;
-
-/** True when the Java app-state tier is configured. */
-export function appstateApiConfigured(): boolean {
-  return V1.length > 0;
-}
 
 async function post(path: string, body: unknown): Promise<boolean> {
   if (!V1) return false;

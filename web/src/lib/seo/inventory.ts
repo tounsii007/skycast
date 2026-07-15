@@ -13,7 +13,7 @@ import "server-only";
 //
 // Phase 2 (GSC ingestion) and Phase 3 (AdSense) attach indexed/impression/revenue
 // numbers to these same groupings; the shapes here are the join keys.
-import { query } from "../db/pool";
+import * as placesApi from "@/lib/api/places";
 import { sitemapMinPop, indexableCityPathCount, cityChunkCount } from "../db/seo";
 import {
   CHUNK,
@@ -73,33 +73,17 @@ const TOP_COUNTRIES = 30;
 
 /** Indexable city count per country (top-N by count) + the distinct-country total.
  *  Same population floor and non-shadowed rule as the sitemap, so the numbers agree
- *  with what Google is actually served. Degrades to null on an unreachable store. */
+ *  with what Google is actually served. Computed in Java (/places/country-coverage);
+ *  degrades to null when the backend is unreachable. */
 async function countryBreakdown(
   minPop: number,
 ): Promise<{ total: number; top: CountryInventory[] } | null> {
-  try {
-    const top = await query<{ cc: string; slug: string; name: string; n: string }>(
-      `SELECT p.country_code AS cc, c.slug, c.name, count(*)::bigint AS n
-         FROM places p JOIN countries c ON c.code = p.country_code
-        WHERE NOT p.is_shadowed AND p.population >= $1
-        GROUP BY p.country_code, c.slug, c.name
-        ORDER BY n DESC
-        LIMIT $2`,
-      [minPop, TOP_COUNTRIES],
-    );
-    const totalRow = await query<{ n: string }>(
-      `SELECT count(DISTINCT country_code)::int AS n
-         FROM places WHERE NOT is_shadowed AND population >= $1`,
-      [minPop],
-    );
-    return {
-      total: Number(totalRow[0]?.n ?? 0),
-      top: top.map((r) => ({ slug: r.slug, name: r.name, cc: r.cc, urls: Number(r.n) })),
-    };
-  } catch (e) {
-    console.warn("[seo-inventory] country breakdown unavailable:", e instanceof Error ? e.message : e);
-    return null;
-  }
+  const j = await placesApi.countryCoverage(minPop, TOP_COUNTRIES);
+  if (!j) return null;
+  return {
+    total: j.total,
+    top: j.top.map((r) => ({ slug: r.slug, name: r.name, cc: r.cc, urls: r.urls })),
+  };
 }
 
 /** Assemble the full SEO submission inventory. Never throws — the DB-backed city/country

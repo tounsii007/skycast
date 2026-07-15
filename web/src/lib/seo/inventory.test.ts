@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Mock every dependency so the test exercises ONLY the aggregation logic in inventory.ts
-// (the new code) — deterministically, without the 62 MB place array, a DB, or a server.
-const mockQuery = vi.fn();
-vi.mock("../db/pool", () => ({ query: (...a: unknown[]) => mockQuery(...a) }));
+// (the new code) — deterministically, without a place dataset, a DB, or a server.
+// Java-only: the country breakdown comes from the Java places client, not node-postgres.
+const mockCoverage = vi.fn();
+vi.mock("@/lib/api/places", () => ({ countryCoverage: (...a: unknown[]) => mockCoverage(...a) }));
 
 const mockCityCount = vi.fn();
 const mockCityChunks = vi.fn();
@@ -42,21 +43,22 @@ const AT = "2026-07-07T00:00:00.000Z";
 
 describe("buildSeoInventory", () => {
   beforeEach(() => {
-    mockQuery.mockReset();
+    mockCoverage.mockReset();
     mockCityCount.mockReset();
     mockCityChunks.mockReset();
   });
 
-  it("aggregates categories, cities and countries when the DB is reachable", async () => {
+  it("aggregates categories, cities and countries when the backend is reachable", async () => {
     mockCityCount.mockResolvedValue(1_000_000);
     mockCityChunks.mockResolvedValue(40);
-    // 1st query = country breakdown (top-N), 2nd = distinct-country total.
-    mockQuery
-      .mockResolvedValueOnce([
-        { cc: "US", slug: "usa", name: "United States", n: "600000" },
-        { cc: "DE", slug: "germany", name: "Germany", n: "400000" },
-      ])
-      .mockResolvedValueOnce([{ n: "2" }]);
+    // The Java country-coverage endpoint returns the top-N breakdown + distinct-country total.
+    mockCoverage.mockResolvedValue({
+      total: 2,
+      top: [
+        { cc: "US", slug: "usa", name: "United States", urls: 600000 },
+        { cc: "DE", slug: "germany", name: "Germany", urls: 400000 },
+      ],
+    });
 
     const inv = await buildSeoInventory(AT);
 
@@ -78,9 +80,9 @@ describe("buildSeoInventory", () => {
     expect(inv.sitemapIndex).toBe("https://example.test/sitemap-index.xml");
   });
 
-  it("degrades gracefully when the place store is unreachable", async () => {
-    mockCityCount.mockRejectedValue(new Error("no db"));
-    mockQuery.mockRejectedValue(new Error("no db"));
+  it("degrades gracefully when the place backend is unreachable", async () => {
+    mockCityCount.mockRejectedValue(new Error("no backend"));
+    mockCoverage.mockResolvedValue(null);
 
     const inv = await buildSeoInventory(AT);
 

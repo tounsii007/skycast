@@ -1,57 +1,64 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-
-vi.mock("./pool", () => ({ query: vi.fn() }));
-import { query } from "./pool";
-import { selectPlacesInView, countryAnchors } from "./places";
 import type { MapBBox } from "@/lib/map-common";
 
-const q = vi.mocked(query);
-const placeRow = { name: "Berlin", country_code: "DE", latitude: 52.5, longitude: 13.4, population: "3600000", region_slug: null };
+// Java-only: map selection reads exclusively through the Java places client (no node-postgres).
+vi.mock("@/lib/api/places", () => ({
+  placesInView: vi.fn(async () => null),
+  countryAnchors: vi.fn(async () => null),
+}));
+import { placesInView, countryAnchors as countryAnchorsApi } from "@/lib/api/places";
+import { selectPlacesInView, countryAnchors } from "./places";
+
+const inView = vi.mocked(placesInView);
+const anchorsApi = vi.mocked(countryAnchorsApi);
 
 beforeEach(() => {
-  q.mockReset();
-  q.mockResolvedValue([] as never);
+  inView.mockReset();
+  inView.mockResolvedValue(null);
+  anchorsApi.mockReset();
+  anchorsApi.mockResolvedValue(null);
 });
 
 describe("selectPlacesInView", () => {
   const bbox: MapBBox = { w: 10, s: 50, e: 15, n: 55 };
 
-  it("short-circuits to [] for cap <= 0 without querying", async () => {
+  it("short-circuits to [] for cap <= 0 without calling the backend", async () => {
     expect(await selectPlacesInView(bbox, 5, 0)).toEqual([]);
     expect(await selectPlacesInView(bbox, 5, -3)).toEqual([]);
-    expect(q).not.toHaveBeenCalled();
+    expect(inView).not.toHaveBeenCalled();
   });
 
-  it("builds an AND longitude condition for a normal bbox and passes params in order", async () => {
+  it("passes the bbox (s, n, w, e), population floor and cap to the Java client", async () => {
     await selectPlacesInView(bbox, 6, 100);
-    const [sql, params] = q.mock.calls[0] as [string, unknown[]];
-    expect(sql).toContain("longitude >= $3 AND longitude <= $4");
-    expect([params[0], params[1], params[2], params[3], params[5]]).toEqual([50, 55, 10, 15, 100]);
-    expect(typeof params[4]).toBe("number"); // population floor from popFloor(zoom)
+    // client signature: (s, n, w, e, minPop, cap)
+    const args = inView.mock.calls[0];
+    expect([args[0], args[1], args[2], args[3], args[5]]).toEqual([50, 55, 10, 15, 100]);
+    expect(typeof args[4]).toBe("number"); // population floor from popFloor(zoom)
   });
 
-  it("uses an OR longitude condition when the view straddles the antimeridian (e < w)", async () => {
-    await selectPlacesInView({ w: 170, s: -10, e: -170, n: 10 }, 4, 50);
-    expect(String(q.mock.calls[0][0])).toContain("longitude >= $3 OR longitude <= $4");
-  });
-
-  it("maps rows to City, parsing the BIGINT population string to a number", async () => {
-    q.mockResolvedValue([placeRow] as never);
+  it("maps the client's places to City objects", async () => {
+    inView.mockResolvedValue([
+      { name: "Berlin", countryCode: "DE", lat: 52.5, lon: 13.4, pop: 3600000, region: undefined },
+    ]);
     const [city] = await selectPlacesInView(bbox, 6, 10);
     expect(city).toEqual({ name: "Berlin", countryCode: "DE", lat: 52.5, lon: 13.4, pop: 3600000, region: undefined });
-    expect(typeof city.pop).toBe("number");
+  });
+
+  it("returns [] when the backend is unavailable", async () => {
+    inView.mockResolvedValue(null);
+    expect(await selectPlacesInView(bbox, 6, 10)).toEqual([]);
   });
 });
 
-describe("countryAnchors — memoized, error not cached", () => {
-  it("retries after a failed load, then memoizes the successful result", async () => {
-    q.mockRejectedValueOnce(new Error("view missing"));
-    await expect(countryAnchors()).rejects.toThrow(); // failure must NOT be cached
-    q.mockResolvedValue([{ cc: "DE", lat: 51, lon: 10, pop: "80000000" }] as never);
+describe("countryAnchors — memoized, outage not cached", () => {
+  it("returns [] on an outage without caching, then memoizes a successful load", async () => {
+    anchorsApi.mockResolvedValueOnce(null); // backend unavailable this round
+    expect(await countryAnchors()).toEqual([]); // outage → empty, NOT cached
+    anchorsApi.mockResolvedValue([{ cc: "DE", lat: 51, lon: 10, pop: 80000000 }]);
     const p1 = countryAnchors();
     await p1;
     const p2 = countryAnchors();
-    expect(p2).toBe(p1); // same memoized promise → no second query
+    expect(p2).toBe(p1); // same memoized promise → no second fetch
     expect(await p2).toEqual([{ cc: "DE", lat: 51, lon: 10, pop: 80000000 }]);
   });
 });
