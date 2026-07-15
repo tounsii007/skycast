@@ -18,6 +18,7 @@ import '../../air_quality/presentation/pollen_screen.dart';
 import '../../aviation/presentation/aviation_screen.dart';
 import '../../cities/presentation/cities_screen.dart';
 import '../../cities/presentation/countries_screen.dart';
+import '../../compare/presentation/compare_screen.dart';
 import '../../climate/presentation/climate_screen.dart';
 import '../../history/presentation/history_screen.dart';
 import '../../longrange/presentation/longrange_screen.dart';
@@ -107,6 +108,9 @@ class ProfileScreen extends ConsumerWidget {
                 _divider(),
                 _tile(Icons.public_rounded, l.t('center.cities'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CitiesScreen()))),
+                _divider(),
+                _tile(Icons.compare_arrows_rounded, l.t('center.compare'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CompareScreen()))),
                 _divider(),
                 _tile(Icons.flag_rounded, l.t('title.countries'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CountriesScreen()))),

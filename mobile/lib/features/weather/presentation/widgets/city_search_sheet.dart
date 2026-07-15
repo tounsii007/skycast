@@ -12,17 +12,21 @@ import '../../../../core/widgets/glass_card.dart';
 import '../../domain/entities/weather_entities.dart';
 import '../providers/weather_providers.dart';
 
-Future<void> showCitySearch(BuildContext context) {
+/// Opens the city search sheet. By default selecting a place sets the global
+/// [selectedPlaceProvider]; pass [onPicked] to instead receive the chosen place
+/// (e.g. the Compare view picking a second city) without changing the app's place.
+Future<void> showCitySearch(BuildContext context, {void Function(GeoPlace)? onPicked}) {
   return showModalBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => const _CitySearchSheet(),
+    builder: (_) => _CitySearchSheet(onPicked: onPicked),
   );
 }
 
 class _CitySearchSheet extends ConsumerStatefulWidget {
-  const _CitySearchSheet();
+  final void Function(GeoPlace)? onPicked;
+  const _CitySearchSheet({this.onPicked});
   @override
   ConsumerState<_CitySearchSheet> createState() => _CitySearchSheetState();
 }
@@ -64,7 +68,11 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
   }
 
   void _select(GeoPlace p) {
-    ref.read(selectedPlaceProvider.notifier).select(p);
+    if (widget.onPicked != null) {
+      widget.onPicked!(p);
+    } else {
+      ref.read(selectedPlaceProvider.notifier).select(p);
+    }
     Navigator.of(context).pop();
   }
 
