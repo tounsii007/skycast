@@ -8,8 +8,10 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../home/presentation/widgets/nowcast_card.dart';
+import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/alerts.dart';
+import '../domain/hazards.dart';
 import '../domain/official_warning.dart';
 
 class SevereScreen extends ConsumerWidget {
@@ -50,6 +52,9 @@ class SevereScreen extends ConsumerWidget {
               NowcastCard(forecast: forecast),
               const SizedBox(height: 16),
             ],
+            // 24h hazard outlook — six risk gauges derived from the forecast.
+            _hazardMatrix(l, forecast),
+            const SizedBox(height: 16),
             // OFFICIAL government warnings first — these are real, not estimates.
             if (official.isNotEmpty) ...[
               SectionLabel(l.t('sec.officialWarnings')),
@@ -79,6 +84,55 @@ class SevereScreen extends ConsumerWidget {
         ],
       ),
       ),
+      ),
+    );
+  }
+
+  Widget _hazardMatrix(AppLocalizations l, Forecast forecast) {
+    final hazards = computeHazards(forecast);
+    Color bandColor(int band) =>
+        band == 2 ? AppColors.danger : (band == 1 ? AppColors.warning : AppColors.success);
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SectionLabel(l.t('sec.hazards')),
+          const SizedBox(height: 12),
+          LayoutBuilder(builder: (context, c) {
+            const cols = 3;
+            const gap = 10.0;
+            final w = (c.maxWidth - gap * (cols - 1)) / cols;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                for (final h in hazards)
+                  SizedBox(
+                    width: w,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l.t(h.key), style: TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
+                        const SizedBox(height: 5),
+                        Text('${h.risk}',
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: bandColor(h.band))),
+                        const SizedBox(height: 5),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: LinearProgressIndicator(
+                            value: h.risk / 100,
+                            minHeight: 5,
+                            backgroundColor: AppColors.border,
+                            valueColor: AlwaysStoppedAnimation(bandColor(h.band)),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            );
+          }),
+        ],
       ),
     );
   }
