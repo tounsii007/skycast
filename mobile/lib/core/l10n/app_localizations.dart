@@ -77,6 +77,8 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
 
 const Map<String, Map<String, String>> _strings = {
   'fa': {
+    'cmp.tie': 'امروز خیلی نزدیک است',
+    'fb.question': 'آیا پیش‌بینی امروز درست است؟',
     'rec.clothing': 'پوشاک',
     'rec.activity': 'فعالیت',
     'rec.health': 'سلامت',
@@ -562,6 +564,8 @@ const Map<String, Map<String, String>> _strings = {
     'lr.outlook': '16-Tage-Ausblick', 'lr.wettestAround': 'Am nassesten um {v}', 'lr.noWet': 'Kein deutlich nasser Tag erwartet',
   },
   'fr': {
+    'cmp.tie': 'Trop serré pour trancher',
+    'fb.question': 'La prévision du jour est-elle juste ?',
     'rec.clothing': 'Vêtements',
     'rec.activity': 'Activité',
     'rec.health': 'Santé',
@@ -778,6 +782,8 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'IQA US autour de {v}. Air malsain — les personnes sensibles devraient rester à l’intérieur.',
   },
   'es': {
+    'cmp.tie': 'Hoy es muy reñido',
+    'fb.question': '¿Es correcta la previsión de hoy?',
     'rec.clothing': 'Ropa',
     'rec.activity': 'Actividad',
     'rec.health': 'Salud',
@@ -994,6 +1000,8 @@ const Map<String, Map<String, String>> _strings = {
     'alert.air.detail': 'ICA EE. UU. en torno a {v}. El aire es insalubre — los grupos sensibles deben quedarse dentro.',
   },
   'it': {
+    'cmp.tie': 'Oggi troppo simili',
+    'fb.question': 'Le previsioni di oggi sono giuste?',
     'rec.clothing': 'Abbigliamento',
     'rec.activity': 'Attività',
     'rec.health': 'Salute',
@@ -1195,6 +1203,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com\'è la qualità dell\'aria?', 'sug.uv': 'Qual è l\'indice UV?',
   },
   'pt': {
+    'cmp.tie': 'Hoje está muito renhido',
+    'fb.question': 'A previsão de hoje está certa?',
     'rec.clothing': 'Roupa',
     'rec.activity': 'Atividade',
     'rec.health': 'Saúde',
@@ -1396,6 +1406,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Como está a qualidade do ar?', 'sug.uv': 'Qual é o índice UV?',
   },
   'nl': {
+    'cmp.tie': 'Vandaag te dicht bij elkaar',
+    'fb.question': 'Klopt de voorspelling van vandaag?',
     'rec.clothing': 'Kleding',
     'rec.activity': 'Activiteit',
     'rec.health': 'Gezondheid',
@@ -1597,6 +1609,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hoe is de luchtkwaliteit?', 'sug.uv': 'Wat is de UV-index?',
   },
   'pl': {
+    'cmp.tie': 'Dziś zbyt wyrównane',
+    'fb.question': 'Czy dzisiejsza prognoza jest trafna?',
     'rec.clothing': 'Ubiór',
     'rec.activity': 'Aktywność',
     'rec.health': 'Zdrowie',
@@ -1798,6 +1812,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaka jest jakość powietrza?', 'sug.uv': 'Jaki jest indeks UV?',
   },
   'ru': {
+    'cmp.tie': 'Сегодня почти без разницы',
+    'fb.question': 'Прогноз на сегодня точный?',
     'rec.clothing': 'Одежда',
     'rec.activity': 'Активность',
     'rec.health': 'Здоровье',
@@ -1999,6 +2015,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какое качество воздуха?', 'sug.uv': 'Какой УФ-индекс?',
   },
   'uk': {
+    'cmp.tie': 'Сьогодні майже однаково',
+    'fb.question': 'Прогноз на сьогодні точний?',
     'rec.clothing': 'Одяг',
     'rec.activity': 'Активність',
     'rec.health': 'Здоровʼя',
@@ -2200,6 +2218,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Яка якість повітря?', 'sug.uv': 'Який УФ-індекс?',
   },
   'ro': {
+    'cmp.tie': 'Azi prea aproape',
+    'fb.question': 'Prognoza de azi este corectă?',
     'rec.clothing': 'Îmbrăcăminte',
     'rec.activity': 'Activitate',
     'rec.health': 'Sănătate',
@@ -2401,6 +2421,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Cum e calitatea aerului?', 'sug.uv': 'Care e indicele UV?',
   },
   'el': {
+    'cmp.tie': 'Σήμερα σχεδόν ίδια',
+    'fb.question': 'Είναι σωστή η σημερινή πρόγνωση;',
     'rec.clothing': 'Ρούχα',
     'rec.activity': 'Δραστηριότητα',
     'rec.health': 'Υγεία',
@@ -2602,6 +2624,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Πώς είναι η ποιότητα του αέρα;', 'sug.uv': 'Ποιος είναι ο δείκτης UV;',
   },
   'cs': {
+    'cmp.tie': 'Dnes příliš těsné',
+    'fb.question': 'Je dnešní předpověď přesná?',
     'rec.clothing': 'Oblečení',
     'rec.activity': 'Aktivita',
     'rec.health': 'Zdraví',
@@ -2803,6 +2827,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Jaká je kvalita ovzduší?', 'sug.uv': 'Jaký je UV index?',
   },
   'sk': {
+    'cmp.tie': 'Dnes príliš tesné',
+    'fb.question': 'Je dnešná predpoveď presná?',
     'rec.clothing': 'Oblečenie',
     'rec.activity': 'Aktivita',
     'rec.health': 'Zdravie',
@@ -3004,6 +3030,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Aká je kvalita ovzdušia?', 'sug.uv': 'Aký je UV index?',
   },
   'hu': {
+    'cmp.tie': 'Ma túl szoros',
+    'fb.question': 'Pontos a mai előrejelzés?',
     'rec.clothing': 'Öltözék',
     'rec.activity': 'Tevékenység',
     'rec.health': 'Egészség',
@@ -3205,6 +3233,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milyen a levegőminőség?', 'sug.uv': 'Mennyi az UV-index?',
   },
   'sv': {
+    'cmp.tie': 'För jämnt idag',
+    'fb.question': 'Stämmer dagens prognos?',
     'rec.clothing': 'Kläder',
     'rec.activity': 'Aktivitet',
     'rec.health': 'Hälsa',
@@ -3406,6 +3436,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hur är luftkvaliteten?', 'sug.uv': 'Vad är UV-indexet?',
   },
   'da': {
+    'cmp.tie': 'For tæt i dag',
+    'fb.question': 'Passer dagens prognose?',
     'rec.clothing': 'Tøj',
     'rec.activity': 'Aktivitet',
     'rec.health': 'Helbred',
@@ -3607,6 +3639,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hvad er UV-indekset?',
   },
   'fi': {
+    'cmp.tie': 'Tänään liian tasaista',
+    'fb.question': 'Onko tämän päivän ennuste tarkka?',
     'rec.clothing': 'Vaatetus',
     'rec.activity': 'Aktiviteetti',
     'rec.health': 'Terveys',
@@ -3808,6 +3842,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Millainen ilmanlaatu on?', 'sug.uv': 'Mikä on UV-indeksi?',
   },
   'nb': {
+    'cmp.tie': 'For jevnt i dag',
+    'fb.question': 'Stemmer dagens værmelding?',
     'rec.clothing': 'Klær',
     'rec.activity': 'Aktivitet',
     'rec.health': 'Helse',
@@ -4009,6 +4045,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvordan er luftkvaliteten?', 'sug.uv': 'Hva er UV-indeksen?',
   },
   'bg': {
+    'cmp.tie': 'Днес почти еднакво',
+    'fb.question': 'Точна ли е днешната прогноза?',
     'rec.clothing': 'Облекло',
     'rec.activity': 'Активност',
     'rec.health': 'Здраве',
@@ -4210,6 +4248,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Какво е качеството на въздуха?', 'sug.uv': 'Какъв е UV индексът?',
   },
   'hr': {
+    'cmp.tie': 'Danas previše izjednačeno',
+    'fb.question': 'Je li današnja prognoza točna?',
     'rec.clothing': 'Odjeća',
     'rec.activity': 'Aktivnost',
     'rec.health': 'Zdravlje',
@@ -4411,6 +4451,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakva je kvaliteta zraka?', 'sug.uv': 'Koliki je UV indeks?',
   },
   'sl': {
+    'cmp.tie': 'Danes preveč izenačeno',
+    'fb.question': 'Je današnja napoved točna?',
     'rec.clothing': 'Oblačila',
     'rec.activity': 'Dejavnost',
     'rec.health': 'Zdravje',
@@ -4612,6 +4654,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kakšna je kakovost zraka?', 'sug.uv': 'Kakšen je UV indeks?',
   },
   'lt': {
+    'cmp.tie': 'Šiandien per lygu',
+    'fb.question': 'Ar šiandienos prognozė tiksli?',
     'rec.clothing': 'Apranga',
     'rec.activity': 'Veikla',
     'rec.health': 'Sveikata',
@@ -4813,6 +4857,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kokia oro kokybė?', 'sug.uv': 'Koks UV indeksas?',
   },
   'lv': {
+    'cmp.tie': 'Šodien pārāk līdzīgi',
+    'fb.question': 'Vai šodienas prognoze ir precīza?',
     'rec.clothing': 'Apģērbs',
     'rec.activity': 'Aktivitāte',
     'rec.health': 'Veselība',
@@ -5014,6 +5060,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Kāda ir gaisa kvalitāte?', 'sug.uv': 'Kāds ir UV indekss?',
   },
   'et': {
+    'cmp.tie': 'Täna liiga tasavägine',
+    'fb.question': 'Kas tänane prognoos on täpne?',
     'rec.clothing': 'Riietus',
     'rec.activity': 'Tegevus',
     'rec.health': 'Tervis',
@@ -5215,6 +5263,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Milline on õhukvaliteet?', 'sug.uv': 'Mis on UV-indeks?',
   },
   'ca': {
+    'cmp.tie': 'Avui molt igualat',
+    'fb.question': 'La previsió de avui és correcta?',
     'rec.clothing': 'Roba',
     'rec.activity': 'Activitat',
     'rec.health': 'Salut',
@@ -5416,6 +5466,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Com és la qualitat de l\'aire?', 'sug.uv': 'Quin és l\'índex UV?',
   },
   'is': {
+    'cmp.tie': 'Of jafnt í dag',
+    'fb.question': 'Er spá dagsins rétt?',
     'rec.clothing': 'Fatnaður',
     'rec.activity': 'Hreyfing',
     'rec.health': 'Heilsa',
@@ -5617,6 +5669,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hvernig eru loftgæðin?', 'sug.uv': 'Hver er UV-stuðullinn?',
   },
   'tr': {
+    'cmp.tie': 'Bugün başa baş',
+    'fb.question': 'Bugünkü tahmin doğru mu?',
     'rec.clothing': 'Giyim',
     'rec.activity': 'Aktivite',
     'rec.health': 'Sağlık',
@@ -5818,6 +5872,8 @@ const Map<String, Map<String, String>> _strings = {
     'sug.air': 'Hava kalitesi nasıl?', 'sug.uv': 'UV indeksi kaç?',
   },
   'ar': {
+    'cmp.tie': 'الفرق ضئيل اليوم',
+    'cmp.rain': 'احتمال المطر',
     'conf.high': 'ثقة عالية',
     'conf.medium': 'ثقة متوسطة',
     'conf.low': 'ثقة منخفضة',
