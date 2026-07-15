@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { topCitiesOf, nearestCityToCoord, nearbyCities, looseCitySlug, countryName } from "@/lib/seo/locations";
+import { topCitiesOf, nearestCityToCoord, nearbyCities, looseCitySlug } from "@/lib/db/seo";
+import { countryName } from "@/lib/seo/place-format";
+import type { City } from "@/lib/world-cities";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 
@@ -12,12 +14,18 @@ import { Flag } from "@/components/ui/Flag";
  * no country is known. Links use each city's DISAMBIGUATED slug; the current place is
  * excluded by slug (robust against name localization). Server component.
  */
-export function CitySuggestions({ lat, lon, basePath, heading, lang = "en", countryCode, excludeSlug }: { lat: number; lon: number; basePath: string; heading: string; lang?: string; countryCode?: string; excludeSlug?: string }) {
-  const cc = countryCode || nearestCityToCoord(lat, lon)?.countryCode;
-  const pool = cc ? topCitiesOf(cc, 16) : (() => { const a = nearestCityToCoord(lat, lon); return a ? nearbyCities(a, 16) : []; })();
+export async function CitySuggestions({ lat, lon, basePath, heading, lang = "en", countryCode, excludeSlug }: { lat: number; lon: number; basePath: string; heading: string; lang?: string; countryCode?: string; excludeSlug?: string }) {
+  const cc = countryCode || (await nearestCityToCoord(lat, lon))?.countryCode;
+  let pool: City[];
+  if (cc) {
+    pool = await topCitiesOf(cc, 16);
+  } else {
+    const a = await nearestCityToCoord(lat, lon);
+    pool = a ? await nearbyCities(a, 16) : [];
+  }
   const seen = new Set<string>();
-  const list = pool
-    .map((c) => ({ c, slug: looseCitySlug(c) }))
+  const withSlugs = await Promise.all(pool.map(async (c) => ({ c, slug: await looseCitySlug(c) })));
+  const list = withSlugs
     .filter(({ slug }) => slug !== excludeSlug)
     .filter(({ slug }) => (seen.has(slug) ? false : (seen.add(slug), true)))
     .slice(0, 8);

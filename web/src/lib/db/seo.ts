@@ -12,7 +12,7 @@ import "server-only";
 // slug) places), exonyms via place_aliases, region disambiguation via region_slug.
 import { query } from "./pool";
 import { countrySlugFromCode } from "@/lib/slug";
-import { countryName } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
 import type { City } from "@/lib/world-cities";
 import * as placesApi from "@/lib/api/places";
 // PRIMARY = the Java backend's /api/v1/places tier (placesApi.*). Each exported function tries
@@ -636,4 +636,18 @@ export async function resolvePlaceLoose(slug: string): Promise<ResolvedPlace | n
 export async function allCountries(): Promise<Array<{ slug: string; name: string }>> {
   const detailed = await allCountriesDetailed();
   return detailed.map((c) => ({ slug: c.slug, name: c.name }));
+}
+
+/** Disambiguated single-string slug for the loose verticals (/best-time-to-visit): the WORLDWIDE
+ *  most-populous city of a name keeps the bare slug; every other same-named city is qualified
+ *  (cs/slug or cs/region/slug). Java-first (resolve the bare slug worldwide, compare coords).
+ *  Mirrors locations.ts looseCitySlug. */
+export async function looseCitySlug(c: City): Promise<string> {
+  const slug = c.slug;
+  if (!slug) return cityPath(c).replace(/^\/weather\//, "");
+  const top = placesApi.placesApiConfigured()
+    ? await placesApi.resolveCity([slug])
+    : await resolveBareSlug(slug);
+  if (top && top.lat === c.lat && top.lon === c.lon) return slug; // worldwide winner → bare slug
+  return cityPath(c).replace(/^\/weather\//, ""); // qualified: cs/slug or cs/region/slug
 }
