@@ -316,6 +316,7 @@ const Map<String, Map<String, String>> _strings = {
     'cmp.tie': "It's a close call today", 'cmp.swap': 'Swap', 'center.compare': 'Compare',
     'nexthours.title': 'Next 48 hours', 'part.morning': 'Morning', 'part.afternoon': 'Afternoon', 'part.evening': 'Evening',
     'title.hourlyDetail': 'Hourly detail', 'hourly.export': 'Export CSV', 'hourly.exported': 'Hourly forecast (CSV)',
+    'pro.garden': 'Garden', 'garden.water': 'Water', 'garden.frost': 'Frost', 'garden.mow': 'Mow', 'garden.sow': 'Sow', 'garden.fungus': 'Fungus',
   },
   'de': {
     'conf.high': 'Hohe Verlässlichkeit',
@@ -423,6 +424,7 @@ const Map<String, Map<String, String>> _strings = {
     'cmp.tie': 'Heute ist es knapp', 'cmp.swap': 'Tauschen', 'center.compare': 'Vergleich',
     'nexthours.title': 'Nächste 48 Stunden', 'part.morning': 'Morgen', 'part.afternoon': 'Nachmittag', 'part.evening': 'Abend',
     'title.hourlyDetail': 'Stündlich – Detail', 'hourly.export': 'CSV exportieren', 'hourly.exported': 'Stündliche Vorhersage (CSV)',
+    'pro.garden': 'Garten', 'garden.water': 'Gießen', 'garden.frost': 'Frost', 'garden.mow': 'Mähen', 'garden.sow': 'Säen', 'garden.fungus': 'Pilz',
   },
   'fr': {
     'conf.high': 'Confiance élevée',

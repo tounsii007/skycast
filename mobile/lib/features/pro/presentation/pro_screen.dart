@@ -15,6 +15,7 @@ import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
+import '../domain/garden.dart';
 import '../domain/pro_data.dart';
 import '../domain/pro_insights.dart';
 
@@ -72,6 +73,8 @@ class ProScreen extends ConsumerWidget {
                 _precip(context, p),
                 _gap(),
                 _agri(context, p, u),
+                _gap(),
+                _garden(context, p),
                 _gap(),
                 _degreeDays(context, p),
                 _gap(),
@@ -291,6 +294,39 @@ class ProScreen extends ConsumerWidget {
           _meta('${l.t('pro.gdd')} ${p.gdd.toStringAsFixed(1)} · ${l.t('pro.et0')} ${fmtPrecip(p.et0, u)} ${precipUnit(u)}'),
           const SizedBox(height: 10),
           Sparkline(values: p.rainSeries, color: ProBand.good, zeroBaseline: true, height: 44),
+        ],
+      ),
+    );
+  }
+
+  /// Garden decision helper — five go/caution verdicts (water/frost/mow/sow/fungus)
+  /// derived from the agriculture data (mirrors the web Pro garden helper).
+  Widget _garden(BuildContext c, ProInsights p) {
+    final l = c.l10n;
+    final verdicts = gardenVerdictsFrom(p);
+    return _card(
+      title: l.t('pro.garden'),
+      edge: ProBand.good,
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final v in verdicts)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: (v.favourable ? ProBand.good : AppColors.warning).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: (v.favourable ? ProBand.good : AppColors.warning).withValues(alpha: 0.4)),
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(v.favourable ? Icons.check_circle_rounded : Icons.warning_amber_rounded,
+                    size: 15, color: v.favourable ? ProBand.good : AppColors.warning),
+                const SizedBox(width: 6),
+                Text(l.t(v.key),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+              ]),
+            ),
         ],
       ),
     );
