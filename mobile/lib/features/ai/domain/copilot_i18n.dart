@@ -345,6 +345,8 @@ const _phrases = {
     'r.alg.low.t': 'Wenig Pollen', 'r.alg.low.d': 'Die Pollenbelastung ist hier gering.',
   },
   'fr': {
+    'a.swimYes': 'Idéal pour une baignade à {place} — {temp} et eau calme.',
+    'a.swimNo': 'Pas idéal pour se baigner à {place} en ce moment ({temp}).',
     's.condTemp': '{cond} et {temp} à {place}.',
     's.feels': 'Ressenti plutôt {feels}.',
     's.rain': '{prob}% de risque de {label} vers {when} — gardez un parapluie.',
@@ -418,6 +420,8 @@ const _phrases = {
     'r.alg.low.t': 'Peu de pollen', 'r.alg.low.d': 'Les niveaux de pollen sont faibles ici.',
   },
   'es': {
+    'a.swimYes': 'Perfecto para nadar en {place} — {temp} y aguas tranquilas.',
+    'a.swimNo': 'No es ideal para nadar en {place} ahora mismo ({temp}).',
     's.condTemp': '{cond} y {temp} en {place}.',
     's.feels': 'Se siente más como {feels}.',
     's.rain': '{prob}% de probabilidad de {label} hacia las {when} — ten a mano un paraguas.',
@@ -491,6 +495,8 @@ const _phrases = {
     'r.alg.low.t': 'Poco polen', 'r.alg.low.d': 'Los niveles de polen son bajos aquí.',
   },
   'it': {
+    'a.swimYes': 'Perfetto per una nuotata a {place} — {temp} e acque calme.',
+    'a.swimNo': 'Non è il momento ideale per nuotare a {place} ({temp}).',
     's.condTemp': "{cond} e {temp} a {place}.",
     's.feels': "Percepiti più simili a {feels}.",
     's.rain': "{prob}% di probabilità di {label} verso le {when} — tieni a portata un ombrello.",
@@ -564,6 +570,8 @@ const _phrases = {
     'r.alg.low.t': "Poco polline", 'r.alg.low.d': "I livelli di polline qui sono bassi.",
   },
   'pt': {
+    'a.swimYes': 'Ótimo para um mergulho em {place} — {temp} e água calma.',
+    'a.swimNo': 'Não é o momento ideal para nadar em {place} ({temp}).',
     's.condTemp': "{cond} e {temp} em {place}.",
     's.feels': "Sensação mais próxima de {feels}.",
     's.rain': "{prob}% de probabilidade de {label} por volta das {when} — tenha um guarda-chuva à mão.",
@@ -637,6 +645,8 @@ const _phrases = {
     'r.alg.low.t': "Pouco pólen", 'r.alg.low.d': "Os níveis de pólen estão baixos aqui.",
   },
   'nl': {
+    'a.swimYes': 'Ideaal om te zwemmen in {place} — {temp} en rustig water.',
+    'a.swimNo': 'Nu even geen ideaal zwemweer in {place} ({temp}).',
     's.condTemp': "{cond} en {temp} in {place}.",
     's.feels': "Voelt eerder als {feels}.",
     's.rain': "{prob}% kans op {label} rond {when} — houd een paraplu bij de hand.",
@@ -710,6 +720,8 @@ const _phrases = {
     'r.alg.low.t': "Weinig pollen", 'r.alg.low.d': "De pollenniveaus zijn hier laag.",
   },
   'pl': {
+    'a.swimYes': 'Świetna pora na kąpiel w {place} — {temp} i spokojna woda.',
+    'a.swimNo': 'Teraz niezbyt dobrze na pływanie w {place} ({temp}).',
     's.condTemp': "{cond} i {temp} w {place}.",
     's.feels': "Odczuwalna bliżej {feels}.",
     's.rain': "{prob}% szans na {label} około {when} — miej parasol pod ręką.",
@@ -783,6 +795,8 @@ const _phrases = {
     'r.alg.low.t': "Mało pyłków", 'r.alg.low.d': "Poziom pyłków jest tu niski.",
   },
   'ru': {
+    'a.swimYes': 'Отличное время искупаться в {place} — {temp}, вода спокойная.',
+    'a.swimNo': 'Сейчас не лучшее время для купания в {place} ({temp}).',
     's.condTemp': "{cond}, {temp} в {place}.",
     's.feels': "Ощущается ближе к {feels}.",
     's.rain': "{prob}% вероятность {label} около {when} — держите зонт под рукой.",
@@ -856,6 +870,8 @@ const _phrases = {
     'r.alg.low.t': "Мало пыльцы", 'r.alg.low.d': "Уровень пыльцы здесь низкий.",
   },
   'uk': {
+    'a.swimYes': 'Чудовий час скупатися в {place} — {temp}, вода спокійна.',
+    'a.swimNo': 'Зараз не найкращий час для купання в {place} ({temp}).',
     's.condTemp': "{cond}, {temp} у {place}.",
     's.feels': "Відчувається ближче до {feels}.",
     's.rain': "{prob}% імовірності {label} близько {when} — тримайте парасольку напоготові.",
@@ -929,6 +945,8 @@ const _phrases = {
     'r.alg.low.t': "Мало пилку", 'r.alg.low.d': "Рівень пилку тут низький.",
   },
   'ro': {
+    'a.swimYes': 'Perfect pentru o baie în {place} — {temp} și apă calmă.',
+    'a.swimNo': 'Nu e momentul ideal pentru înot în {place} ({temp}).',
     's.condTemp': "{cond} și {temp} în {place}.",
     's.feels': "Se simte mai degrabă ca {feels}.",
     's.rain': "{prob}% șanse de {label} în jur de {when} — ține o umbrelă la îndemână.",
@@ -1002,6 +1020,8 @@ const _phrases = {
     'r.alg.low.t': "Polen puțin", 'r.alg.low.d': "Nivelurile de polen sunt scăzute aici.",
   },
   'el': {
+    'a.swimYes': 'Τέλεια για μπάνιο ({place}) — {temp} και ήρεμα νερά.',
+    'a.swimNo': 'Όχι ό,τι πρέπει για κολύμπι τώρα ({place}, {temp}).',
     's.condTemp': "{cond} και {temp} στο {place}.",
     's.feels': "Μοιάζει πιο πολύ με {feels}.",
     's.rain': "{prob}% πιθανότητα για {label} γύρω στις {when} — κράτα μια ομπρέλα.",
@@ -1075,6 +1095,8 @@ const _phrases = {
     'r.alg.low.t': "Λίγη γύρη", 'r.alg.low.d': "Τα επίπεδα γύρης εδώ είναι χαμηλά.",
   },
   'cs': {
+    'a.swimYes': 'Ideální počasí na koupání — {place}: {temp}, klidná voda.',
+    'a.swimNo': 'Teď zrovna na koupání ideální není — {place} ({temp}).',
     's.condTemp': "{cond} a {temp} v {place}.",
     's.feels': "Pocitově spíše {feels}.",
     's.rain': "{prob}% šance na {label} kolem {when} — měj po ruce deštník.",
@@ -1148,6 +1170,8 @@ const _phrases = {
     'r.alg.low.t': "Málo pylu", 'r.alg.low.d': "Hladiny pylu jsou tu nízké.",
   },
   'sk': {
+    'a.swimYes': 'Ideálne počasie na kúpanie — {place}: {temp}, pokojná voda.',
+    'a.swimNo': 'Teraz to na kúpanie ideálne nie je — {place} ({temp}).',
     's.condTemp': "{cond} a {temp} v {place}.",
     's.feels': "Pocitovo skôr {feels}.",
     's.rain': "{prob}% šanca na {label} okolo {when} — maj poruke dáždnik.",
@@ -1221,6 +1245,8 @@ const _phrases = {
     'r.alg.low.t': "Málo peľu", 'r.alg.low.d': "Hladiny peľu sú tu nízke.",
   },
   'hu': {
+    'a.swimYes': 'Kiváló idő fürdéshez — {place}: {temp}, nyugodt víz.',
+    'a.swimNo': 'Most nem ideális a fürdéshez itt: {place} ({temp}).',
     's.condTemp': "{cond} és {temp} itt: {place}.",
     's.feels': "Inkább {feels} érződik.",
     's.rain': "{prob}% eséllyel {label} {when} körül — tarts kéznél esernyőt.",
@@ -1294,6 +1320,8 @@ const _phrases = {
     'r.alg.low.t': "Kevés pollen", 'r.alg.low.d': "A pollenszint itt alacsony.",
   },
   'tr': {
+    'a.swimYes': 'Yüzmek için harika — {place}: {temp}, sakin su.',
+    'a.swimNo': 'Şu an {place} için yüzmeye pek uygun değil ({temp}).',
     's.condTemp': "{place} için {cond} ve {temp}.",
     's.feels': "Daha çok {feels} gibi hissettiriyor.",
     's.rain': "{when} civarında %{prob} {label} olasılığı — yanında şemsiye bulundur.",
@@ -1367,6 +1395,8 @@ const _phrases = {
     'r.alg.low.t': "Az polen", 'r.alg.low.d': "Polen seviyeleri burada düşük.",
   },
   'sv': {
+    'a.swimYes': 'Perfekt för ett dopp i {place} — {temp} och lugnt vatten.',
+    'a.swimNo': 'Inte läge för simning i {place} just nu ({temp}).',
     's.condTemp': "{cond} och {temp} i {place}.",
     's.feels': "Känns mer som {feels}.",
     's.rain': "{prob}% risk för {label} runt {when} — ha ett paraply till hands.",
@@ -1440,6 +1470,8 @@ const _phrases = {
     'r.alg.low.t': "Lite pollen", 'r.alg.low.d': "Pollennivåerna är låga här.",
   },
   'da': {
+    'a.swimYes': 'Perfekt til en svømmetur i {place} — {temp} og roligt vand.',
+    'a.swimNo': 'Ikke ideelt til svømning i {place} lige nu ({temp}).',
     's.condTemp': "{cond} og {temp} i {place}.",
     's.feels': "Føles mere som {feels}.",
     's.rain': "{prob}% risiko for {label} omkring {when} — hav en paraply klar.",
@@ -1513,6 +1545,8 @@ const _phrases = {
     'r.alg.low.t': "Lidt pollen", 'r.alg.low.d': "Pollenniveauerne er lave her.",
   },
   'fi': {
+    'a.swimYes': 'Loistava keli uimiselle — {place}: {temp}, tyyni vesi.',
+    'a.swimNo': 'Ei nyt ihanteellinen uintikeli — {place} ({temp}).',
     's.condTemp': "{cond} ja {temp} paikassa {place}.",
     's.feels': "Tuntuu enemmän kuin {feels}.",
     's.rain': "{prob}% mahdollisuus {label} noin {when} — pidä sateenvarjo mukana.",
@@ -1586,6 +1620,8 @@ const _phrases = {
     'r.alg.low.t': "Vähän siitepölyä", 'r.alg.low.d': "Siitepölytasot ovat täällä matalat.",
   },
   'nb': {
+    'a.swimYes': 'Perfekt for en svømmetur i {place} — {temp} og rolig vann.',
+    'a.swimNo': 'Ikke ideelt for svømming i {place} akkurat nå ({temp}).',
     's.condTemp': "{cond} og {temp} i {place}.",
     's.feels': "Føles mer som {feels}.",
     's.rain': "{prob}% sjanse for {label} rundt {when} — ha en paraply for hånden.",
@@ -1659,6 +1695,8 @@ const _phrases = {
     'r.alg.low.t': "Lite pollen", 'r.alg.low.d': "Pollennivåene er lave her.",
   },
   'bg': {
+    'a.swimYes': 'Чудесно време за плуване в {place} — {temp} и спокойна вода.',
+    'a.swimNo': 'Сега не е идеално за плуване в {place} ({temp}).',
     's.condTemp': "{cond} и {temp} в {place}.",
     's.feels': "Усеща се по-скоро като {feels}.",
     's.rain': "{prob}% вероятност за {label} около {when} — дръж чадър подръка.",
@@ -1732,6 +1770,8 @@ const _phrases = {
     'r.alg.low.t': "Малко прашец", 'r.alg.low.d': "Нивата на прашец тук са ниски.",
   },
   'hr': {
+    'a.swimYes': 'Idealno za kupanje — {place}: {temp}, mirna voda.',
+    'a.swimNo': 'Trenutačno nije za kupanje — {place} ({temp}).',
     's.condTemp': "{cond} i {temp} u {place}.",
     's.feels': "Osjeća se više kao {feels}.",
     's.rain': "{prob}% šanse za {label} oko {when} — drži kišobran pri ruci.",
@@ -1805,6 +1845,8 @@ const _phrases = {
     'r.alg.low.t': "Malo peludi", 'r.alg.low.d': "Razine peludi ovdje su niske.",
   },
   'sl': {
+    'a.swimYes': 'Idealno za kopanje — {place}: {temp}, mirna voda.',
+    'a.swimNo': 'Trenutno ni najbolje za kopanje — {place} ({temp}).',
     's.condTemp': "{cond} in {temp} v {place}.",
     's.feels': "Občuti se bolj kot {feels}.",
     's.rain': "{prob}% možnost za {label} okoli {when} — imej dežnik pri roki.",
@@ -1878,6 +1920,8 @@ const _phrases = {
     'r.alg.low.t': "Malo cvetnega prahu", 'r.alg.low.d': "Ravni cvetnega prahu so tu nizke.",
   },
   'lt': {
+    'a.swimYes': 'Puikus metas maudytis — {place}: {temp}, ramus vanduo.',
+    'a.swimNo': 'Dabar maudytis nelabai tinka — {place} ({temp}).',
     's.condTemp': "{cond} ir {temp}, {place}.",
     's.feels': "Jaučiasi labiau kaip {feels}.",
     's.rain': "{prob}% tikimybė, kad {label} apie {when} — turėk skėtį po ranka.",
@@ -1951,6 +1995,8 @@ const _phrases = {
     'r.alg.low.t': "Mažai žiedadulkių", 'r.alg.low.d': "Žiedadulkių lygis čia žemas.",
   },
   'lv': {
+    'a.swimYes': 'Lielisks laiks peldei — {place}: {temp}, mierīgs ūdens.',
+    'a.swimNo': 'Šobrīd peldēties nav ideāli — {place} ({temp}).',
     's.condTemp': "{cond} un {temp}, {place}.",
     's.feels': "Jūtas vairāk kā {feels}.",
     's.rain': "{prob}% iespēja, ka {label} ap {when} — turi lietussargu pa rokai.",
@@ -2024,6 +2070,8 @@ const _phrases = {
     'r.alg.low.t': "Maz putekšņu", 'r.alg.low.d': "Putekšņu līmenis šeit ir zems.",
   },
   'et': {
+    'a.swimYes': 'Suurepärane aeg ujumiseks — {place}: {temp}, tüüne vesi.',
+    'a.swimNo': 'Praegu pole ujumiseks ideaalne — {place} ({temp}).',
     's.condTemp': "{cond} ja {temp}, {place}.",
     's.feels': "Tundub pigem nagu {feels}.",
     's.rain': "{prob}% tõenäosus, et {label} umbes {when} — hoia vihmavari käepärast.",
@@ -2097,6 +2145,8 @@ const _phrases = {
     'r.alg.low.t': "Vähe õietolmu", 'r.alg.low.d': "Õietolmu tase on siin madal.",
   },
   'ca': {
+    'a.swimYes': 'Ideal per a un bany a {place} — {temp} i aigua tranquil·la.',
+    'a.swimNo': 'Ara no és el moment ideal per nedar a {place} ({temp}).',
     's.condTemp': "{cond} i {temp} a {place}.",
     's.feels': "Es nota més aviat com {feels}.",
     's.rain': "{prob}% de probabilitat de {label} cap a les {when} — tingues un paraigua a mà.",
@@ -2170,6 +2220,8 @@ const _phrases = {
     'r.alg.low.t': "Poc pol·len", 'r.alg.low.d': "Els nivells de pol·len són baixos aquí.",
   },
   'is': {
+    'a.swimYes': 'Frábært sundveður — {place}: {temp}, kyrrt vatn.',
+    'a.swimNo': 'Ekki kjörið til sunds núna — {place} ({temp}).',
     's.condTemp': "{cond} og {temp} í {place}.",
     's.feels': "Finnst frekar eins og {feels}.",
     's.rain': "{prob}% líkur á {label} um {when} — hafðu regnhlíf við höndina.",
@@ -2243,6 +2295,8 @@ const _phrases = {
     'r.alg.low.t': "Lítið frjókorn", 'r.alg.low.d': "Frjókornamagn er lágt hér.",
   },
   'ar': {
+    'a.swimYes': 'وقت رائع للسباحة في {place} — {temp} ومياه هادئة.',
+    'a.swimNo': 'ليس الوقت المثالي للسباحة في {place} الآن ({temp}).',
     's.condTemp': '{cond} و{temp} في {place}.',
     's.feels': 'الإحساس أقرب إلى {feels}.',
     's.rain': 'احتمال {prob}% لـ{label} حوالي {when} — احتفظ بمظلة.',
