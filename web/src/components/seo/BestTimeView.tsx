@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUp, CalendarCheck, Droplets, Flame, Snowflake, Sparkles, Sun, Thermometer, TrendingUp, Umbrella } from "lucide-react";
-import { resolvePlaceLoose, resolveCityPath, looseCitySlug, type ResolvedPlace } from "@/lib/seo/locations";
+import { resolvePlaceLoose, resolveCityDb, looseCitySlug, type ResolvedPlace } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { resolveVacation, vacationAlias, curatedSlug } from "@/lib/seo/curated";
 import { getClimateBriefDirect } from "@/lib/climate-server";
@@ -38,18 +38,18 @@ const nn = (x: number | null): x is number => x != null && Number.isFinite(x);
 /** Resolve a best-time path: 2–3 segments = a country/(region/)city (disambiguates
  *  same-named cities, each its own canonical); 1 segment = famous-destination alias →
  *  world dataset → curated beaches/ski. */
-export function resolveBestTime(segments: string[]): ResolvedPlace | null {
+export async function resolveBestTime(segments: string[]): Promise<ResolvedPlace | null> {
   const asDest = (v: { name: string; countryCode: string; lat: number; lon: number }): ResolvedPlace =>
     ({ lat: v.lat, lon: v.lon, name: v.name, countryCode: v.countryCode, isCountry: false, slug: curatedSlug(v.name), pop: Number.MAX_SAFE_INTEGER });
   if (segments.length >= 2) {
-    const rc = resolveCityPath(segments);
-    if (rc) return { lat: rc.city.lat, lon: rc.city.lon, name: rc.city.name, countryCode: rc.city.countryCode, isCountry: false, slug: looseCitySlug(rc.city), pop: rc.city.pop };
+    const rc = await resolveCityDb(segments);
+    if (rc) return { lat: rc.lat, lon: rc.lon, name: rc.name, countryCode: rc.countryCode, isCountry: false, slug: await looseCitySlug(rc), pop: rc.pop };
     return null;
   }
   const slug = segments[0] ?? "";
   const alias = vacationAlias(slug);
   if (alias) return asDest(alias);
-  const p = resolvePlaceLoose(slug);
+  const p = await resolvePlaceLoose(slug);
   if (p) return p;
   const v = resolveVacation(slug);
   if (v) return asDest(v);
@@ -64,9 +64,9 @@ function localizeName(p: ResolvedPlace, lang: string): void {
 }
 
 /** Localized metadata for a best-time page (shared by the bare + /<lang>/ routes). */
-export function bestTimeMetadata(segments: string[], lang: string): Metadata {
+export async function bestTimeMetadata(segments: string[], lang: string): Promise<Metadata> {
   const t = bestTimeStrings(lang);
-  const p = resolveBestTime(segments);
+  const p = await resolveBestTime(segments);
   if (!p) return { title: hubStrings(lang)("bt.metaTitle") };
   localizeName(p, lang);
   const title = t("metaTitle", { name: p.name });
@@ -107,7 +107,7 @@ function evalMonth(m: number, temp: number | null, rain: number | null, maxRain:
 }
 
 export async function BestTimeView({ segments, lang }: { segments: string[]; lang: string }) {
-  const p = resolveBestTime(segments);
+  const p = await resolveBestTime(segments);
   if (!p) notFound();
   localizeName(p, lang);
   const t = bestTimeStrings(lang);
