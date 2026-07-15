@@ -56,6 +56,8 @@ class SevereScreen extends ConsumerWidget {
             // 24h hazard outlook — six risk gauges derived from the forecast.
             _hazardMatrix(l, forecast),
             const SizedBox(height: 16),
+            _stormMotion(l, forecast),
+            const SizedBox(height: 16),
             // OFFICIAL government warnings first — these are real, not estimates.
             if (official.isNotEmpty) ...[
               SectionLabel(l.t('sec.officialWarnings')),
@@ -86,6 +88,43 @@ class SevereScreen extends ConsumerWidget {
       ),
       ),
       ),
+    );
+  }
+
+  static const _compass = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+
+  /// Steering-wind (storm-motion) readout: the direction weather is being carried,
+  /// with a rotated arrow. Mirrors the web SevereView StormMotion (simplified — uses the
+  /// surface wind as the steering proxy).
+  Widget _stormMotion(AppLocalizations l, Forecast forecast) {
+    final c = forecast.current;
+    final calm = c.windSpeed < 3;
+    final card = _compass[(((c.windDirection % 360) + 22.5) ~/ 45) % 8];
+    return GlassCard(
+      child: Row(children: [
+        Icon(Icons.navigation_rounded, size: 22, color: AppColors.primary),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.t('sec.stormMotion'),
+                  style: TextStyle(fontSize: 12.5, color: AppColors.inkDim)),
+              const SizedBox(height: 2),
+              Text(
+                calm ? l.t('storm.calm') : '$card · ${c.windSpeed.round()} km/h',
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.ink),
+              ),
+            ],
+          ),
+        ),
+        if (!calm)
+          Transform.rotate(
+            // wind_direction is where wind comes FROM; motion points the opposite way.
+            angle: ((c.windDirection + 180) % 360) * 3.14159265 / 180,
+            child: Icon(Icons.arrow_upward_rounded, size: 26, color: AppColors.primary),
+          ),
+      ]),
     );
   }
 
