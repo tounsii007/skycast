@@ -3,7 +3,8 @@ import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
 import { seoRobots } from "@/lib/seo/robots";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { ACTIVITIES, ACTIVITY_META, activityScore, activityBand } from "@/lib/seo/activity-score";
@@ -30,12 +31,12 @@ const cloudFromCode = (c: number) => (c <= 1 ? 10 : c === 2 ? 45 : c === 3 ? 85 
 
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   if (SKIP_DETAIL_PRERENDER) return [];
-  return topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
+  return await topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const r = resolveCityLoose(slug);
+  const r = await resolveCityLoose(slug);
   if (!r) return { title: "Outdoor weather — location not found" };
   const country = countryName(r.city.countryCode);
   const title = `${r.city.name} Outdoor Weather Score — Hiking, Running, Cycling & BBQ`;
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function OutdoorPage({ params }: Props) {
   const { slug } = await params;
-  const r = resolveCityLoose(slug);
+  const r = await resolveCityLoose(slug);
   if (!r) notFound();
   const { city } = r;
   const country = countryName(city.countryCode);

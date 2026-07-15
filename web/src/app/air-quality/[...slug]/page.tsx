@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, topCityParams } from "@/lib/seo/locations";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { seoRobots } from "@/lib/seo/robots";
 import { SITE_URL } from "@/lib/site";
@@ -18,7 +19,7 @@ interface Props {
 
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   if (SKIP_DETAIL_PRERENDER) return [];
-  return topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
+  return await topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

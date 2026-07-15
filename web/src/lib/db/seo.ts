@@ -135,6 +135,29 @@ export async function resolveCityDb(segments: string[]): Promise<City | null> {
   return null;
 }
 
+/** ResolvedCity wrapper (mirrors lib/seo/locations) so callers keep using r.city / r.countrySlug /
+ *  r.citySlug / r.region unchanged after switching to the async DB resolver. */
+export interface ResolvedCity {
+  city: City;
+  countrySlug: string;
+  citySlug: string;
+  region?: string;
+}
+
+/** Resolve loose path segments → a ResolvedCity (Java-primary via resolveCityDb). Mirrors
+ *  lib/seo/locations resolveCityLoose: 1 seg = bare slug; 2 = country/city; 3 = country/region/city.
+ *  citySlug is the input tail; region only for the 3-level form (decorative). */
+export async function resolveCityLoose(segments: string[]): Promise<ResolvedCity | null> {
+  const city = await resolveCityDb(segments);
+  if (!city) return null;
+  return {
+    city,
+    countrySlug: countrySlugFromCode(city.countryCode),
+    citySlug: segments[segments.length - 1] ?? city.slug ?? "",
+    region: segments.length === 3 ? segments[1] : undefined,
+  };
+}
+
 /** Top-N most-populous places worldwide (pop-desc). Mirrors topWorldCities. */
 export async function topWorldCities(n: number): Promise<City[]> {
   if (placesApi.placesApiConfigured()) {

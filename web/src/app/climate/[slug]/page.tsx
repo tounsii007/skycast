@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, countryName, cityPath, citySlug } from "@/lib/seo/locations";
+import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { resolveCityLoose } from "@/lib/db/seo";
 import { getClimateBrief } from "@/lib/climate-server";
 import type { ClimateRecord } from "@/lib/climate";
 import { tempColor } from "@/lib/units";
@@ -29,7 +30,7 @@ const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const r = resolveCityLoose([slug]);
+  const r = await resolveCityLoose([slug]);
   if (!r) return { title: "Climate — location not found" };
   const country = countryName(r.city.countryCode);
   const title = `${r.city.name} Climate — Monthly Averages, Records & Trends`;
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ClimateCityPage({ params }: Props) {
   const { slug } = await params;
-  const r = resolveCityLoose([slug]);
+  const r = await resolveCityLoose([slug]);
   if (!r) notFound();
   const { city } = r;
   const country = countryName(city.countryCode);

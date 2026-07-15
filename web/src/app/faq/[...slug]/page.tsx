@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resolveCityLoose, countryName, cityPath, topCityParams } from "@/lib/seo/locations";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
 import { seoRobots } from "@/lib/seo/robots";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
@@ -21,12 +22,12 @@ interface Props {
 
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   if (SKIP_DETAIL_PRERENDER) return [];
-  return topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
+  return await topCityParams(24); // prerender the top cities at build; the long tail stays on-demand ISR
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const r = resolveCityLoose(slug);
+  const r = await resolveCityLoose(slug);
   if (!r) return { title: "Weather FAQ — location not found" };
   const country = countryName(r.city.countryCode);
   const title = `${r.city.name} Weather FAQ — Your Questions Answered`;
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function FaqPage({ params }: Props) {
   const { slug } = await params;
-  const r = resolveCityLoose(slug);
+  const r = await resolveCityLoose(slug);
   if (!r) notFound();
   const { city } = r;
   const country = countryName(city.countryCode);
