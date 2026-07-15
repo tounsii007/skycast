@@ -194,3 +194,21 @@ export function indexableCityPathsAfter(
     cursorId: cursor?.id,
   }, 86_400);
 }
+
+// ── Map selection ────────────────────────────────────────────────────────────
+export interface CountryAnchorJson {
+  cc: string;
+  lat: number;
+  lon: number;
+  pop: number;
+}
+/** Top-`cap` places in a bbox above `minPop` (map pills). Antimeridian-aware server-side. */
+export function placesInView(
+  s: number, n: number, w: number, e: number, minPop: number, cap: number,
+): Promise<PlaceJson[] | null> {
+  return get<PlaceJson[]>("/in-view", { s, n, w, e, minPop, cap }, 300);
+}
+/** Per-country map label anchors, pop-sorted. */
+export function countryAnchors(): Promise<CountryAnchorJson[] | null> {
+  return get<CountryAnchorJson[]>("/anchors", undefined, 86_400);
+}

@@ -9,6 +9,7 @@
 // return a neutral value (false / []), so a missing DB degrades push to "off"
 // instead of 500-ing the subscribe endpoint or crashing the sender.
 import { query } from "./pool";
+import { appstateApiConfigured, savePushApi, deletePushApi, allPushApi, markPushSentApi } from "@/lib/api/appstate";
 
 export interface PushSubscriptionRow {
   endpoint: string;
@@ -69,6 +70,7 @@ export function ensurePushTable(): Promise<boolean> {
 
 /** Upsert a subscription (re-subscribing the same endpoint updates its place/lang). */
 export async function savePushSubscription(s: PushSubscriptionInput): Promise<boolean> {
+  if (appstateApiConfigured() && (await savePushApi(s))) return true; // PRIMARY: Java
   if (!(await ensurePushTable())) return false;
   try {
     await query(
@@ -88,6 +90,7 @@ export async function savePushSubscription(s: PushSubscriptionInput): Promise<bo
 
 /** Remove a subscription (user opted out, or its endpoint went 404/410 at send time). */
 export async function deletePushSubscription(endpoint: string): Promise<boolean> {
+  if (appstateApiConfigured() && (await deletePushApi(endpoint))) return true; // PRIMARY: Java
   if (!(await ensurePushTable())) return false;
   try {
     await query(`DELETE FROM push_subscriptions WHERE endpoint=$1`, [endpoint]);
@@ -100,6 +103,10 @@ export async function deletePushSubscription(endpoint: string): Promise<boolean>
 
 /** All subscriptions (sender iterates these). Empty array when the DB is unavailable. */
 export async function allPushSubscriptions(): Promise<PushSubscriptionRow[]> {
+  if (appstateApiConfigured()) {
+    const j = await allPushApi();
+    if (j) return j; // PRIMARY: Java (PushSubJson ⊇ PushSubscriptionRow)
+  }
   if (!(await ensurePushTable())) return [];
   try {
     const rows = await query<{
@@ -121,6 +128,7 @@ export async function allPushSubscriptions(): Promise<PushSubscriptionRow[]> {
 
 /** Record the alert we just pushed, so a standing warning isn't re-sent every run. */
 export async function markPushSent(endpoint: string, alertId: string): Promise<void> {
+  if (appstateApiConfigured() && (await markPushSentApi(endpoint, alertId))) return; // PRIMARY: Java
   try {
     await query(`UPDATE push_subscriptions SET last_alert=$2, last_sent_at=now() WHERE endpoint=$1`, [endpoint, alertId]);
   } catch (e) {

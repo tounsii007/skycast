@@ -4,6 +4,7 @@
 // SERVER-ONLY: imports the pg pool.
 import { query } from "./pool";
 import { popFloor, type City, type MapBBox, type CountryAnchor } from "@/lib/map-common";
+import { placesApiConfigured, placesInView as placesInViewApi, countryAnchors as countryAnchorsApi } from "@/lib/api/places";
 
 interface PlaceRow {
   name: string;
@@ -29,6 +30,10 @@ const toCity = (r: PlaceRow): City => ({
 export async function selectPlacesInView(b: MapBBox, zoom: number, cap: number): Promise<City[]> {
   if (cap <= 0) return [];
   const floor = popFloor(zoom);
+  if (placesApiConfigured()) {
+    const j = await placesInViewApi(b.s, b.n, b.w, b.e, floor, cap);
+    if (j) return j.map((p) => ({ name: p.name, countryCode: p.countryCode, lat: p.lat, lon: p.lon, pop: p.pop, region: p.region }));
+  }
   const lonCond =
     b.e < b.w
       ? "(longitude >= $3 OR longitude <= $4)" // straddles the antimeridian
@@ -59,12 +64,17 @@ let _anchors: Promise<CountryAnchor[]> | null = null;
 /** Per-country label anchors (population-weighted centroids), pop-sorted. */
 export function countryAnchors(): Promise<CountryAnchor[]> {
   if (!_anchors) {
-    _anchors = query<AnchorRow>(`SELECT cc, lat, lon, pop FROM country_anchors ORDER BY pop DESC`)
-      .then((rows) => rows.map((r) => ({ cc: r.cc, lat: Number(r.lat), lon: Number(r.lon), pop: Number(r.pop) })))
-      .catch((e) => {
-        _anchors = null;
-        throw e;
-      });
+    _anchors = (async (): Promise<CountryAnchor[]> => {
+      if (placesApiConfigured()) {
+        const j = await countryAnchorsApi();
+        if (j) return j.map((r) => ({ cc: r.cc, lat: r.lat, lon: r.lon, pop: r.pop }));
+      }
+      const rows = await query<AnchorRow>(`SELECT cc, lat, lon, pop FROM country_anchors ORDER BY pop DESC`);
+      return rows.map((r) => ({ cc: r.cc, lat: Number(r.lat), lon: Number(r.lon), pop: Number(r.pop) }));
+    })().catch((e) => {
+      _anchors = null;
+      throw e;
+    });
   }
   return _anchors;
 }

@@ -1,6 +1,7 @@
 import "server-only";
 import { query } from "./pool";
 import type { Verdict } from "@/lib/feedback";
+import { appstateApiConfigured, recordFeedbackApi, getFeedbackApi } from "@/lib/api/appstate";
 
 // Per-place forecast-accuracy feedback (👍/👎) → a small additive Postgres aggregate.
 // One row per (slug, country_code); we never store per-vote rows or any PII. Lazily
@@ -23,6 +24,7 @@ async function ensureTable(): Promise<void> {
 }
 
 export async function recordFeedback(slug: string, cc: string, verdict: Verdict): Promise<void> {
+  if (appstateApiConfigured() && (await recordFeedbackApi(slug, cc, verdict))) return;
   await ensureTable();
   const col = verdict === "accurate" ? "accurate_count" : "off_count";
   await query(
@@ -35,6 +37,10 @@ export async function recordFeedback(slug: string, cc: string, verdict: Verdict)
 }
 
 export async function getFeedback(slug: string, cc: string): Promise<{ accurate: number; off: number }> {
+  if (appstateApiConfigured()) {
+    const j = await getFeedbackApi(slug, cc);
+    if (j) return j;
+  }
   await ensureTable();
   const rows = await query<{ accurate_count: string; off_count: string }>(
     `SELECT accurate_count, off_count FROM place_feedback WHERE slug = $1 AND country_code = $2`,
