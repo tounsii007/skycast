@@ -3,7 +3,8 @@
 // so no live fetch. Rendered by the (localized) weather route when the 2nd path
 // segment is a region rather than a city.
 import Link from "next/link";
-import { countryName, cityPath, citiesInRegion, type ResolvedRegion } from "@/lib/seo/locations";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { citiesInRegion, type ResolvedRegion } from "@/lib/db/seo";
 import { localizedCity } from "@/lib/place-i18n";
 import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -11,9 +12,9 @@ import { isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
-export function RegionHub({ region, lang }: { region: ResolvedRegion; lang: PageLang }) {
+export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang: PageLang }) {
   const country = countryName(region.countryCode);
-  const cities = citiesInRegion(region.countryCode, region.regionSlug, 80);
+  const cities = await citiesInRegion(region.countryCode, region.regionSlug, 80);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const vars = { region: region.regionName, country };
   const ld = jsonLdScript([

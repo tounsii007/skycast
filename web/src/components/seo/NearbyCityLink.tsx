@@ -1,16 +1,16 @@
 // Onward edge from a leaf vertical page (event / ski / beach / best-time) into the
 // city-weather tree, so those families aren't crawl dead-ends that only link the
-// generic footer. Server component — imports locations (heavy place dataset), which is
-// fine for these on-demand SSG/ISR pages but must NEVER be pulled into a client/global
-// component. Mirrors the airport page's onward city+country edge. Localized via `lang`
-// (default "en" so un-migrated callers are unchanged); `prefix` keeps links in-language.
+// generic footer. Async server component — nearest-place resolution now runs through the
+// Java-primary lib/db/seo (no in-memory dataset). Mirrors the airport page's onward
+// city+country edge. Localized via `lang` (default "en"); `prefix` keeps links in-language.
 import Link from "next/link";
-import { nearestCityToCoord, cityPath, countrySlug, countryName } from "@/lib/seo/locations";
+import { cityPath, countrySlug, countryName } from "@/lib/seo/place-format";
+import { nearestCityToCoord } from "@/lib/db/seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { nearbyStrings } from "@/lib/seo/nearby-i18n";
 
-export function NearbyCityLink({ lat, lon, countryCode, lang = "en", prefix = "" }: { lat: number; lon: number; countryCode?: string; lang?: string; prefix?: string }) {
-  const near = nearestCityToCoord(lat, lon);
+export async function NearbyCityLink({ lat, lon, countryCode, lang = "en", prefix = "" }: { lat: number; lon: number; countryCode?: string; lang?: string; prefix?: string }) {
+  const near = await nearestCityToCoord(lat, lon);
   if (!near) return null;
   const t = nearbyStrings(lang);
   return (
