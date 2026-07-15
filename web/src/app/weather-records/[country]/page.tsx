@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryCodeFromSlug, countryName, countrySlug, citySlug, topCitiesOf, allCountrySlugs } from "@/lib/seo/locations";
+import { countryName, countrySlug, citySlug } from "@/lib/seo/place-format";
+import { countryCodeForSlug, topCitiesOf, allCountrySlugs } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
@@ -20,7 +21,7 @@ const N = 50;
 
 export async function generateStaticParams(): Promise<{ country: string }[]> {
   if (SKIP_DETAIL_PRERENDER) return [];
-  return allCountrySlugs().slice(0, 40).map((country) => ({ country }));
+  return (await allCountrySlugs()).slice(0, 40).map((country) => ({ country }));
 }
 
 interface Props {
@@ -31,7 +32,7 @@ const round = (n: number) => Math.round(n);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { country: slug } = await params;
-  const cc = countryCodeFromSlug(slug);
+  const cc = await countryCodeForSlug(slug);
   if (!cc) return { title: "Weather records — country not found" };
   const country = countryName(cc);
   const title = `${country} Weather Extremes — Hottest & Coldest Cities`;
@@ -49,10 +50,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function WeatherRecordsPage({ params }: Props) {
   const { country: slug } = await params;
-  const cc = countryCodeFromSlug(slug);
+  const cc = await countryCodeForSlug(slug);
   if (!cc) notFound();
   const country = countryName(cc);
-  const cities = topCitiesOf(cc, N);
+  const cities = await topCitiesOf(cc, N);
 
   let scored: Array<{ name: string; slug: string; temp: number; wind: number; precip: number; code: number }> = [];
   try {

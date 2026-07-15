@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryCodeFromSlug, countryName, countrySlug, allCountrySlugs } from "@/lib/seo/locations";
+import { countryName, countrySlug } from "@/lib/seo/place-format";
+import { countryCodeForSlug, allCountrySlugs } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -12,7 +13,7 @@ export const revalidate = 3600;
 
 export async function generateStaticParams(): Promise<{ region: string }[]> {
   if (SKIP_DETAIL_PRERENDER) return [];
-  return allCountrySlugs().slice(0, 40).map((region) => ({ region }));
+  return (await allCountrySlugs()).slice(0, 40).map((region) => ({ region }));
 }
 
 interface Props {
@@ -21,7 +22,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { region } = await params;
-  const cc = countryCodeFromSlug(region);
+  const cc = await countryCodeForSlug(region);
   if (!cc) return { title: "Best weather — region not found" };
   const country = countryName(cc);
   const path = `/best-weather/${countrySlug(cc)}`;
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BestWeatherPage({ params }: Props) {
   const { region } = await params;
-  const cc = countryCodeFromSlug(region);
+  const cc = await countryCodeForSlug(region);
   if (!cc) notFound();
   return <BestWeather countryCode={cc} lang="en" />;
 }

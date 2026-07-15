@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { countryCodeFromSlug, countryName, countrySlug } from "@/lib/seo/locations";
+import { countryName, countrySlug } from "@/lib/seo/place-format";
+import { countryCodeForSlug } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -16,7 +17,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, region } = await params;
   if (!isSeoLang(lang)) return { title: "Best weather — not found" };
-  const cc = countryCodeFromSlug(region);
+  const cc = await countryCodeForSlug(region);
   if (!cc) return { title: "Best weather — region not found" };
   const country = countryName(cc);
   const path = `/best-weather/${countrySlug(cc)}`;
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalizedBestWeatherPage({ params }: Props) {
   const { lang, region } = await params;
   if (!isSeoLang(lang)) notFound();
-  const cc = countryCodeFromSlug(region);
+  const cc = await countryCodeForSlug(region);
   if (!cc) notFound();
   return <BestWeather countryCode={cc} lang={lang} />;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { countryCodeFromSlug, countryName, countrySlug } from "@/lib/seo/locations";
+import { countryName, countrySlug } from "@/lib/seo/place-format";
+import { countryCodeForSlug } from "@/lib/db/seo";
 import { localizedCountry } from "@/lib/place-i18n";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -17,7 +18,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isSeoLang(lang)) return { title: "Country weather — not found" };
-  const cc = countryCodeFromSlug(slug);
+  const cc = await countryCodeForSlug(slug);
   if (!cc) return { title: "Country weather — not found" };
   const country = localizedCountry(cc, lang, countryName(cc));
   const path = `/country/${countrySlug(cc)}`;
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalizedCountryPage({ params }: Props) {
   const { lang, slug } = await params;
   if (!isSeoLang(lang)) notFound();
-  const cc = countryCodeFromSlug(slug);
+  const cc = await countryCodeForSlug(slug);
   if (!cc) notFound();
   return <Country countryCode={cc} lang={lang} />;
 }
