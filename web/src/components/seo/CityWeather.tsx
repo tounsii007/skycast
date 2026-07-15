@@ -70,21 +70,34 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // towns whose weather DIFFERS, ranked by divergence.
   const NEAR_SHOW = 12;
   const NEAR_CANDIDATES = 36;
-  const nearCandidates = await nearbyCities(city, NEAR_CANDIDATES);
+  // Kick off the forecast + air-quality upstream pulls IMMEDIATELY — they only need the city
+  // coords, so they run CONCURRENTLY with the place-pool DB queries below instead of waiting
+  // behind them (latency-audit rec.: fetch the forecast in parallel with resolve, not
+  // sequentially). Promises are awaited together further down.
+  const fcP = getForecastDirect(city.lat, city.lon);
+  const airP = getAirQualityDirect(city.lat, city.lon);
+  // Mark as handled so a rejection during the DB await below can't surface as an
+  // unhandledRejection before Promise.allSettled attaches its handler (it still sees the rejection).
+  fcP.catch(() => {});
+  airP.catch(() => {});
   // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
   // structured-data URLs match the page's own canonical (en pages use "").
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
 
-  // "Best weather today" pools — worldwide, Europe and nearby. Their conditions come from a
-  // SINGLE combined briefs batch (one upstream call, not three) fetched in parallel with the
-  // main forecast, so the extra cost is light + 429-safe (getBriefsDirect falls back to met.no).
-  const bwWorld = await topWorldCities(10);
-  const bwEurope = await topEuropeCities(10);
+  // "Best weather today" pools — worldwide, Europe and nearby. The three place-pool DB queries are
+  // independent, so run them TOGETHER (not in series). Their conditions come from a SINGLE combined
+  // briefs batch (one upstream call, not three) fetched alongside the main forecast, so the extra
+  // cost is light + 429-safe (getBriefsDirect falls back to met.no).
+  const [nearCandidates, bwWorld, bwEurope] = await Promise.all([
+    nearbyCities(city, NEAR_CANDIDATES),
+    topWorldCities(10),
+    topEuropeCities(10),
+  ]);
   const bwPool = [...bwWorld, ...bwEurope, ...nearCandidates];
 
   const [fcRes, airRes, bwRes] = await Promise.allSettled([
-    getForecastDirect(city.lat, city.lon),
-    getAirQualityDirect(city.lat, city.lon),
+    fcP,
+    airP,
     getBriefsDirect(bwPool.map((c) => ({ lat: c.lat, lon: c.lon }))),
   ]);
   const fc = fcRes.status === "fulfilled" ? fcRes.value : null;
