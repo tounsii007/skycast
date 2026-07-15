@@ -321,6 +321,7 @@ const Map<String, Map<String, String>> _strings = {
     'hz.hail': 'Hail', 'hz.heat': 'Heat', 'hz.cold': 'Cold', 'hz.low': 'Low', 'hz.moderate': 'Moderate', 'hz.high': 'High',
     'pro.grpEnergy': 'Energy', 'pro.grpHazards': 'Hazards', 'pro.grpGarden': 'Garden & agriculture', 'pro.grpSky': 'Sky', 'pro.grpMarine': 'Marine',
     'sec.stormMotion': 'Storm motion', 'storm.calm': 'Calm — no steering flow',
+    'sun.riseIn': 'Sunrise in {v}', 'sun.setIn': 'Sunset in {v}',
   },
   'de': {
     'conf.high': 'Hohe Verlässlichkeit',
@@ -433,6 +434,7 @@ const Map<String, Map<String, String>> _strings = {
     'hz.hail': 'Hagel', 'hz.heat': 'Hitze', 'hz.cold': 'Kälte', 'hz.low': 'Gering', 'hz.moderate': 'Mäßig', 'hz.high': 'Hoch',
     'pro.grpEnergy': 'Energie', 'pro.grpHazards': 'Gefahren', 'pro.grpGarden': 'Garten & Landwirtschaft', 'pro.grpSky': 'Himmel', 'pro.grpMarine': 'Meer',
     'sec.stormMotion': 'Zugrichtung', 'storm.calm': 'Ruhig — keine Zugströmung',
+    'sun.riseIn': 'Sonnenaufgang in {v}', 'sun.setIn': 'Sonnenuntergang in {v}',
   },
   'fr': {
     'conf.high': 'Confiance élevée',

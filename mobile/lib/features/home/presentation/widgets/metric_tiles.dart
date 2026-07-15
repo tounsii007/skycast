@@ -12,6 +12,7 @@ import '../../../air_quality/domain/pollen.dart';
 import '../../../air_quality/presentation/air_quality_screen.dart';
 import '../../../air_quality/presentation/pollen_screen.dart';
 import '../../../weather/domain/entities/weather_entities.dart';
+import '../../../weather/domain/sun_events.dart';
 
 class AqiUvRow extends StatelessWidget {
   final Forecast forecast;
@@ -350,7 +351,28 @@ class SunriseCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionLabel(context.l10n.t('sec.sunriseSunset')),
+          Row(children: [
+            Expanded(child: SectionLabel(context.l10n.t('sec.sunriseSunset'))),
+            Builder(builder: (context) {
+              final next = nextSunEvent(forecast.daily, now);
+              if (next == null) return const SizedBox.shrink();
+              final label = context.l10n
+                  .t(next.isSunset ? 'sun.setIn' : 'sun.riseIn')
+                  .replaceAll('{v}', formatCountdown(next.until));
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: (next.isSunset ? AppColors.hot : AppColors.warning).withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(label,
+                    style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: next.isSunset ? AppColors.hot : AppColors.warning)),
+              );
+            }),
+          ]),
           const SizedBox(height: 10),
           SizedBox(height: 70, child: RepaintBoundary(child: CustomPaint(size: Size.infinite, painter: _SunArcPainter(frac)))),
           const SizedBox(height: 8),
