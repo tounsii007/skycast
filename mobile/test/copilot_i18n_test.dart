@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:weathervio_mobile/core/utils/units.dart';
+import 'package:weathervio_mobile/core/utils/weather_codes.dart';
 import 'package:weathervio_mobile/features/ai/domain/copilot_engine.dart';
+import 'package:weathervio_mobile/features/ai/domain/copilot_i18n.dart';
 import 'package:weathervio_mobile/features/weather/domain/entities/weather_entities.dart';
 
 CopilotContext ctxFor(String lang) {
@@ -114,5 +116,22 @@ void main() {
       // Generic question falls through to the localized fallback.
       expect(answer('???', ctx).trim(), isNotEmpty, reason: 'fallback $lang');
     }
+  });
+
+  test('copilot is active for ja/zh/ko/vi with localized weather words + keywords', () {
+    // Ported 1:1 from the web copilot-i18n (parity): condition/uv/aqi words + keywords
+    // are localized; the prose templates deliberately fall back to English (as on web).
+    const expected = {
+      'ja': '雨',
+      'zh': '雨',
+      'ko': '비',
+      'vi': 'mưa',
+    };
+    expected.forEach((lang, rainWord) {
+      final l = CopilotL10n(lang);
+      expect(l.lang, lang, reason: '$lang must be an active copilot locale');
+      expect(l.condition(WeatherKind.rain), rainWord);
+      expect(l.keywords('rain'), isNotEmpty, reason: '$lang rain keywords');
+    });
   });
 }

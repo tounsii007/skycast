@@ -9,7 +9,7 @@ class CopilotL10n {
   static const _supported = [
     'en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ru', 'uk', 'ro', 'el',
     'cs', 'sk', 'hu', 'sv', 'da', 'fi', 'nb', 'bg', 'hr', 'sl', 'lt', 'lv',
-    'et', 'ca', 'is', 'tr', 'ar', 'fa',
+    'et', 'ca', 'is', 'tr', 'ar', 'fa', 'ja', 'zh', 'ko', 'vi',
   ];
 
   String _g(Map<String, Map<String, String>> t, String k) => t[lang]?[k] ?? t['en']![k] ?? k;
@@ -72,6 +72,10 @@ const _conditions = {
   'tr': {'clear': 'açık', 'partly': 'parçalı bulutlu', 'cloudy': 'bulutlu', 'fog': 'sis', 'drizzle': 'çiseleme', 'rain': 'yağmur', 'snow': 'kar', 'thunder': 'gök gürültülü fırtına'},
   'ar': {'clear': 'صافٍ', 'partly': 'غائم جزئيًا', 'cloudy': 'غائم', 'fog': 'ضباب', 'drizzle': 'رذاذ', 'rain': 'مطر', 'snow': 'ثلج', 'thunder': 'عاصفة رعدية'},
   'fa': {'clear': 'صاف', 'partly': 'کمی ابری', 'cloudy': 'ابری', 'fog': 'مه', 'drizzle': 'نم‌نم باران', 'rain': 'باران', 'snow': 'برف', 'thunder': 'رعد و برق'},
+  'ja': {'clear': '晴れ', 'partly': '晴れ時々曇り', 'cloudy': '曇り', 'fog': '霧', 'drizzle': '霧雨', 'rain': '雨', 'snow': '雪', 'thunder': '雷雨'},
+  'zh': {'clear': '晴', 'partly': '局部多云', 'cloudy': '多云', 'fog': '雾', 'drizzle': '毛毛雨', 'rain': '雨', 'snow': '雪', 'thunder': '雷雨'},
+  'ko': {'clear': '맑음', 'partly': '부분적으로 흐림', 'cloudy': '흐림', 'fog': '안개', 'drizzle': '이슬비', 'rain': '비', 'snow': '눈', 'thunder': '뇌우'},
+  'vi': {'clear': 'quang đãng', 'partly': 'mây rải rác', 'cloudy': 'nhiều mây', 'fog': 'sương mù', 'drizzle': 'mưa phùn', 'rain': 'mưa', 'snow': 'tuyết', 'thunder': 'dông'},
 };
 
 const _uvBands = {
@@ -105,6 +109,10 @@ const _uvBands = {
   'tr': {'low': 'düşük', 'moderate': 'orta', 'high': 'yüksek', 'veryHigh': 'çok yüksek', 'extreme': 'aşırı'},
   'ar': {'low': 'منخفض', 'moderate': 'متوسط', 'high': 'مرتفع', 'veryHigh': 'مرتفع جدًا', 'extreme': 'شديد'},
   'fa': {'low': 'کم', 'moderate': 'متوسط', 'high': 'زیاد', 'veryHigh': 'خیلی زیاد', 'extreme': 'شدید'},
+  'ja': {'low': '弱い', 'moderate': '中程度', 'high': '強い', 'veryHigh': '非常に強い', 'extreme': '極端に強い'},
+  'zh': {'low': '低', 'moderate': '中等', 'high': '高', 'veryHigh': '很高', 'extreme': '极高'},
+  'ko': {'low': '낮음', 'moderate': '보통', 'high': '높음', 'veryHigh': '매우 높음', 'extreme': '위험'},
+  'vi': {'low': 'thấp', 'moderate': 'trung bình', 'high': 'cao', 'veryHigh': 'rất cao', 'extreme': 'cực cao'},
 };
 
 // 6-band EPA scheme (matches localizedAqiBand in units.dart + the Air-Quality
@@ -142,6 +150,10 @@ const _aqiBands = {
   'tr': {'good': 'iyi', 'moderate': 'orta', 'unhealthySens': 'sağlıksız (hass.)', 'unhealthy': 'sağlıksız', 'veryUnhealthy': 'çok sağlıksız', 'hazardous': 'tehlikeli'},
   'ar': {'good': 'جيدة', 'moderate': 'متوسطة', 'unhealthySens': 'غير صحية (حسّاس)', 'unhealthy': 'غير صحية', 'veryUnhealthy': 'غير صحية جدًا', 'hazardous': 'خطيرة'},
   'fa': {'good': 'خوب', 'moderate': 'متوسط', 'unhealthySens': 'ناسالم (حساس)', 'unhealthy': 'ناسالم', 'veryUnhealthy': 'بسیار ناسالم', 'hazardous': 'خطرناک'},
+  'ja': {'good': '良い', 'moderate': '普通', 'unhealthySens': '不健康（敏感）', 'unhealthy': '不健康', 'veryUnhealthy': '非常に不健康', 'hazardous': '危険'},
+  'zh': {'good': '良好', 'moderate': '中等', 'unhealthySens': '不健康（敏感）', 'unhealthy': '不健康', 'veryUnhealthy': '非常不健康', 'hazardous': '危险'},
+  'ko': {'good': '좋음', 'moderate': '보통', 'unhealthySens': '나쁨(민감군)', 'unhealthy': '나쁨', 'veryUnhealthy': '매우 나쁨', 'hazardous': '위험'},
+  'vi': {'good': 'tốt', 'moderate': 'trung bình', 'unhealthySens': 'có hại (nhạy cảm)', 'unhealthy': 'có hại', 'veryUnhealthy': 'rất có hại', 'hazardous': 'nguy hại'},
 };
 
 const _pollenLevels = {
@@ -175,6 +187,10 @@ const _pollenLevels = {
   'tr': {'High': 'Yüksek', 'Moderate': 'Orta', 'Low': 'Düşük', 'pollen': 'polen', 'grain': 'Sayım ≈ {n}/m³.'},
   'ar': {'High': 'مرتفع', 'Moderate': 'متوسط', 'Low': 'منخفض', 'pollen': 'حبوب لقاح', 'grain': 'العدد ≈ {n}/م³.'},
   'fa': {'High': 'زیاد', 'Moderate': 'متوسط', 'Low': 'کم', 'pollen': 'گرده', 'grain': 'تعداد دانه ≈ {n}/m³.'},
+  'ja': {'High': '多い', 'Moderate': '中程度', 'Low': '少ない', 'pollen': '花粉', 'grain': '花粉数 ≈ {n}/m³。'},
+  'zh': {'High': '高', 'Moderate': '中等', 'Low': '低', 'pollen': '花粉', 'grain': '花粉计数 ≈ {n}/m³。'},
+  'ko': {'High': '높음', 'Moderate': '보통', 'Low': '낮음', 'pollen': '꽃가루', 'grain': '꽃가루 수 ≈ {n}/m³.'},
+  'vi': {'High': 'Cao', 'Moderate': 'Trung bình', 'Low': 'Thấp', 'pollen': 'phấn hoa', 'grain': 'Số lượng hạt ≈ {n}/m³.'},
 };
 
 const _phrases = {
@@ -2535,5 +2551,65 @@ const _keywords = {
     'allergy': ['حساسية', 'لقاح', 'حمى القش'], 'wind': ['رياح', 'هبوب'],
     'tomorrow': ['غدا', 'غدًا'], 'week': ['أسبوع', 'الأيام القادمة', 'توقعات'], 'temp': ['حار', 'بارد', 'درجة الحرارة', 'درجة'],
     'greeting': ['مرحبا', 'أهلا', 'شكرا', 'مساعدة', 'ماذا تستطيع'], 'where': ['أين', 'أي مدينة', 'الموقع'],
+  },
+  'ja': {
+    'swim': ['泳', '水泳', '海水浴', '海', 'プール', 'ビーチ'],
+    'rain': ['雨', '傘', '降る', '濡れ'],
+    'wear': ['着る', '着て', '服装', '服', '上着', 'コート', 'ジャケット'],
+    'outdoor': ['ハイキング', '登山', 'ランニング', '走', 'サイクリング', '自転車', '散歩', 'アウトドア', '外出'],
+    'uv': ['uv', '紫外線', '日焼け', '日差し', '太陽'],
+    'air': ['空気', '大気', '空気の質', '大気質', '汚染', '呼吸'],
+    'allergy': ['アレルギー', '花粉', '花粉症', 'くしゃみ'],
+    'wind': ['風', '強風', '突風'],
+    'tomorrow': ['明日', 'あした', 'あす'],
+    'week': ['今週', '週間', '数日', '予報', 'これから'],
+    'temp': ['暑', '寒', '暖か', '気温', '温度', '何度'],
+    'greeting': ['こんにちは', 'やあ', 'ありがとう', 'ヘルプ', '助け', '何ができる'],
+    'where': ['どこ', 'どの都市', '場所', '位置'],
+  },
+  'zh': {
+    'swim': ['游泳', '海边', '下海', '泳池', '海滩', '沙滩'],
+    'rain': ['雨', '伞', '下雨', '淋湿', '阵雨'],
+    'wear': ['穿', '衣服', '外套', '夹克', '大衣', '穿什么'],
+    'outdoor': ['徒步', '远足', '跑步', '骑行', '自行车', '户外', '散步', '外面'],
+    'uv': ['uv', '紫外线', '晒', '阳光', '太阳', '晒伤'],
+    'air': ['空气', '空气质量', '污染', '雾霾', '呼吸'],
+    'allergy': ['过敏', '花粉', '花粉症', '打喷嚏'],
+    'wind': ['风', '大风', '阵风', '刮风'],
+    'tomorrow': ['明天', '明日'],
+    'week': ['本周', '这周', '未来几天', '预报'],
+    'temp': ['热', '冷', '暖', '气温', '温度', '几度'],
+    'greeting': ['你好', '您好', '嗨', '谢谢', '帮助', '能做什么'],
+    'where': ['哪里', '哪个城市', '位置', '在哪'],
+  },
+  'ko': {
+    'swim': ['수영', '해수욕', '물놀이', '바다', '수영장', '해변'],
+    'rain': ['비', '우산', '비가', '젖', '소나기'],
+    'wear': ['입어', '입을', '뭐 입', '옷', '외투', '재킷', '코트'],
+    'outdoor': ['등산', '하이킹', '달리기', '뛰', '자전거', '산책', '야외', '밖'],
+    'uv': ['uv', '자외선', '햇볕', '햇살', '태양', '일광화상'],
+    'air': ['공기', '대기', '공기질', '미세먼지', '오염', '숨'],
+    'allergy': ['알레르기', '꽃가루', '화분증', '재채기'],
+    'wind': ['바람', '강풍', '돌풍'],
+    'tomorrow': ['내일'],
+    'week': ['이번 주', '다음 주', '일주일', '며칠', '예보', '앞으로'],
+    'temp': ['덥', '더워', '추워', '추운', '따뜻', '기온', '온도', '몇 도'],
+    'greeting': ['안녕', '고마워', '감사', '도움', '뭐 할 수', '무엇을 할'],
+    'where': ['어디', '어느 도시', '위치'],
+  },
+  'vi': {
+    'swim': ['bơi', 'tắm biển', 'đi bơi', 'biển', 'hồ bơi', 'bãi biển'],
+    'rain': ['mưa', 'cái ô', 'che mưa', 'dù', 'ướt', 'mưa rào'],
+    'wear': ['mặc', 'quần áo', 'áo khoác', 'áo', 'mặc gì'],
+    'outdoor': ['đi bộ', 'leo núi', 'chạy bộ', 'chạy', 'đạp xe', 'xe đạp', 'ngoài trời', 'dạo'],
+    'uv': ['uv', 'tia cực tím', 'nắng', 'mặt trời', 'cháy nắng'],
+    'air': ['không khí', 'chất lượng không khí', 'ô nhiễm', 'khói bụi', 'thở'],
+    'allergy': ['dị ứng', 'phấn hoa', 'sốt cỏ khô', 'hắt hơi'],
+    'wind': ['gió', 'gió mạnh', 'gió giật'],
+    'tomorrow': ['ngày mai', 'mai'],
+    'week': ['tuần', 'vài ngày tới', 'những ngày tới', 'dự báo'],
+    'temp': ['nóng', 'lạnh', 'ấm', 'nhiệt độ', 'mấy độ', 'bao nhiêu độ'],
+    'greeting': ['xin chào', 'chào', 'cảm ơn', 'giúp', 'trợ giúp', 'bạn làm được gì'],
+    'where': ['ở đâu', 'thành phố nào', 'vị trí', 'đâu'],
   },
 };
