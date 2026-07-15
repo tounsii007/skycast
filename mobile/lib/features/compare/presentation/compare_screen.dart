@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/app_providers.dart';
@@ -46,6 +47,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
   }
 
   void _pick(bool isA) {
+    HapticFeedback.selectionClick();
     showCitySearch(context, onPicked: (p) {
       setState(() {
         if (isA) {
@@ -59,6 +61,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
   }
 
   void _swap() {
+    HapticFeedback.selectionClick();
     setState(() {
       final t = _a;
       _a = _b;

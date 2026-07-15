@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
@@ -102,9 +103,12 @@ class ForecastFeedbackCard extends ConsumerWidget {
     required Verdict verdict,
   }) {
     return GestureDetector(
-      onTap: () => ref.read(feedbackControllerProvider).vote(
-            lat: lat, lon: lon, cc: countryCode, verdict: verdict,
-          ),
+      onTap: () {
+        HapticFeedback.selectionClick();
+        ref.read(feedbackControllerProvider).vote(
+              lat: lat, lon: lon, cc: countryCode, verdict: verdict,
+            );
+      },
       child: Container(
         height: 44,
         decoration: BoxDecoration(
