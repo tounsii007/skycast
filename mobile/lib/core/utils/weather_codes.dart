@@ -77,6 +77,10 @@ const _conditionLabels = <String, Map<WeatherKind, String>>{
   'tr': {WeatherKind.clear: 'Açık', WeatherKind.partly: 'Parçalı bulutlu', WeatherKind.cloudy: 'Bulutlu', WeatherKind.fog: 'Sis', WeatherKind.drizzle: 'Çiseleme', WeatherKind.rain: 'Yağmur', WeatherKind.snow: 'Kar', WeatherKind.thunder: 'Gök gürültülü fırtına'},
   'ar': {WeatherKind.clear: 'صافٍ', WeatherKind.partly: 'غائم جزئيًا', WeatherKind.cloudy: 'غائم', WeatherKind.fog: 'ضباب', WeatherKind.drizzle: 'رذاذ', WeatherKind.rain: 'مطر', WeatherKind.snow: 'ثلج', WeatherKind.thunder: 'عاصفة رعدية'},
   'fa': {WeatherKind.clear: 'صاف', WeatherKind.partly: 'کمی ابری', WeatherKind.cloudy: 'ابری', WeatherKind.fog: 'مه', WeatherKind.drizzle: 'نم‌نم باران', WeatherKind.rain: 'باران', WeatherKind.snow: 'برف', WeatherKind.thunder: 'رعد و برق'},
+  'ja': {WeatherKind.clear: '快晴', WeatherKind.partly: '晴れ時々曇り', WeatherKind.cloudy: '曇り', WeatherKind.fog: '霧', WeatherKind.drizzle: '霧雨', WeatherKind.rain: '雨', WeatherKind.snow: '雪', WeatherKind.thunder: '雷雨'},
+  'zh': {WeatherKind.clear: '晴', WeatherKind.partly: '晴间多云', WeatherKind.cloudy: '多云', WeatherKind.fog: '雾', WeatherKind.drizzle: '毛毛雨', WeatherKind.rain: '雨', WeatherKind.snow: '雪', WeatherKind.thunder: '雷暴'},
+  'ko': {WeatherKind.clear: '맑음', WeatherKind.partly: '구름 조금', WeatherKind.cloudy: '흐림', WeatherKind.fog: '안개', WeatherKind.drizzle: '이슬비', WeatherKind.rain: '비', WeatherKind.snow: '눈', WeatherKind.thunder: '뇌우'},
+  'vi': {WeatherKind.clear: 'Quang đãng', WeatherKind.partly: 'Có mây rải rác', WeatherKind.cloudy: 'Nhiều mây', WeatherKind.fog: 'Sương mù', WeatherKind.drizzle: 'Mưa phùn', WeatherKind.rain: 'Mưa', WeatherKind.snow: 'Tuyết', WeatherKind.thunder: 'Dông'},
 };
 
 /// Localized condition label for UI display (single source of truth).

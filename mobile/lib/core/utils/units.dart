@@ -94,6 +94,10 @@ const _uvLabels = {
   'tr': ['Düşük', 'Orta', 'Yüksek', 'Çok yüksek', 'Aşırı'],
   'ar': ['منخفض', 'متوسط', 'مرتفع', 'مرتفع جدًا', 'شديد'],
   'fa': ['کم', 'متوسط', 'زیاد', 'خیلی زیاد', 'شدید'],
+  'ja': ['弱い', '中程度', '強い', '非常に強い', '極端'],
+  'zh': ['低', '中等', '高', '很高', '极高'],
+  'ko': ['낮음', '보통', '높음', '매우 높음', '위험'],
+  'vi': ['Thấp', 'Trung bình', 'Cao', 'Rất cao', 'Cực cao'],
 };
 const _aqiLabels = {
   'en': ['Good', 'Moderate', 'Unhealthy (sens.)', 'Unhealthy', 'Very unhealthy', 'Hazardous'],
@@ -126,6 +130,10 @@ const _aqiLabels = {
   'tr': ['İyi', 'Orta', 'Sağlıksız (hass.)', 'Sağlıksız', 'Çok sağlıksız', 'Tehlikeli'],
   'ar': ['جيدة', 'متوسطة', 'غير صحية (حسّاس)', 'غير صحية', 'غير صحية جدًا', 'خطيرة'],
   'fa': ['خوب', 'متوسط', 'ناسالم (حساس)', 'ناسالم', 'بسیار ناسالم', 'خطرناک'],
+  'ja': ['良好', '中程度', '敏感な人に不健康', '不健康', '非常に不健康', '危険'],
+  'zh': ['优', '中等', '对敏感人群不健康', '不健康', '非常不健康', '有害'],
+  'ko': ['좋음', '보통', '민감군 주의', '나쁨', '매우 나쁨', '위험'],
+  'vi': ['Tốt', 'Trung bình', 'Không tốt (nhạy cảm)', 'Không tốt', 'Rất không tốt', 'Nguy hại'],
 };
 
 String localizedUvBand(double uv, String lang) {
