@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const WEB_LIB = 'C:/projects/skycast-suite/web/src/lib';
 
-function loadOne(file, name) {
+function loadOne(file, name, globals = {}) {
   let src = fs.readFileSync(path.join(WEB_LIB, file), 'utf8');
   src = src.replace(/^\s*import .*$/gm, '');
   src = src.replace(/^\s*export type .*$/gm, '');
@@ -14,15 +14,35 @@ function loadOne(file, name) {
   src = src.replace(/\bexport\s+/g, '');                       // keep everything local
   src = src.replace(/\bconst (\w+)\s*:\s*[^=\n]+=/g, 'const $1 ='); // strip type annotations
   const out = {};
+  const gk = Object.keys(globals);
   // eslint-disable-next-line no-new-func
-  new Function('out', src + `\nout.result = ${name};`)(out);
+  new Function(...gk, 'out', src + `\nout.result = ${name};`)(...gk.map((k) => globals[k]), out);
   return out.result;
 }
 
-const STRINGS = loadOne('i18n-strings.ts', 'STRINGS');
-const EXTRA = loadOne('i18n-extra.ts', 'EXTRA');
+// i18n-extra.ts imports LOCALE_UI from ./i18n-locales (which imports the per-language
+// modules). The naive loader strips imports, so we reconstruct LOCALE_UI by loading each
+// module's `ui` export and inject it into the EXTRA eval scope.
+const LOCALE_UI = {};
+for (const lang of ['ja', 'zh', 'ko', 'vi']) {
+  try {
+    LOCALE_UI[lang] = loadOne(`i18n-locales/${lang}.ts`, 'ui');
+  } catch (e) {
+    console.warn(`skip locale module ${lang}: ${e.message}`);
+  }
+}
 
-const LOCALES = Object.keys(STRINGS);
+const STRINGS = loadOne('i18n-strings.ts', 'STRINGS');
+const EXTRA = loadOne('i18n-extra.ts', 'EXTRA', { LOCALE_UI });
+
+// Languages that live ONLY in the web i18n-locales modules (merged into EXTRA via
+// LOCALE_UI) — not in the hand-written STRINGS core. We add them to the generated
+// output so the mobile app gains ja/zh/ko/vi. For these, we also dump the whole web
+// `ui` module (== EXTRA[loc]) so app-chrome keys (nav./set./lbl./…) that share the
+// mobile key names get localized too — without touching the existing 30 locales.
+const NEW_LOCALES = ['ja', 'zh', 'ko', 'vi'].filter((l) => EXTRA[l]);
+
+const LOCALES = [...Object.keys(STRINGS).filter((l) => !NEW_LOCALES.includes(l)), ...NEW_LOCALES];
 function web(locale, key) {
   return STRINGS[locale]?.[key] ?? EXTRA[locale]?.[key];
 }
@@ -81,6 +101,10 @@ const prefixKeys = [...allEnKeys].filter((k) => PREFIXES.some((p) => k.startsWit
 const out = {};
 for (const loc of LOCALES) {
   const m = {};
+  // For the web-only locales, seed with the entire reviewed `ui` module so shared
+  // app-chrome keys resolve; the mapped/prefix passes below refine the mobile-keyed
+  // vocab. (No effect on the core locales — they aren't in NEW_LOCALES.)
+  if (NEW_LOCALES.includes(loc)) Object.assign(m, EXTRA[loc] ?? {});
   for (const mk of found) {
     const wk = MAP[mk];
     const v = web(loc, wk) ?? web('en', wk);
