@@ -19,6 +19,7 @@ import '../../aviation/presentation/aviation_screen.dart';
 import '../../cities/presentation/cities_screen.dart';
 import '../../cities/presentation/countries_screen.dart';
 import '../../compare/presentation/compare_screen.dart';
+import '../../weather/presentation/hourly_detail_screen.dart';
 import '../../climate/presentation/climate_screen.dart';
 import '../../history/presentation/history_screen.dart';
 import '../../longrange/presentation/longrange_screen.dart';
@@ -123,6 +124,9 @@ class ProfileScreen extends ConsumerWidget {
                 _divider(),
                 _tile(Icons.bar_chart_rounded, l.t('title.analytics'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AnalyticsScreen()))),
+                _divider(),
+                _tile(Icons.table_rows_rounded, l.t('title.hourlyDetail'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HourlyDetailScreen()))),
                 _divider(),
                 _tile(Icons.history_rounded, l.t('page.historyTitle'),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HistoryScreen()))),

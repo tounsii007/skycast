@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
+import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/units.dart';
+import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/sky_app_bar.dart';
+import '../domain/entities/weather_entities.dart';
+import '../domain/hourly_export.dart';
+import 'providers/weather_providers.dart';
+
+/// Full 48-hour hourly table with a CSV share/export action — the mobile counterpart of
+/// the web HourlyTable + HourlyExportMenu. Every field per hour, progressively scrollable,
+/// exportable to the native share sheet.
+class HourlyDetailScreen extends ConsumerWidget {
+  const HourlyDetailScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final units = ref.watch(unitsProvider);
+    final forecast = ref.watch(forecastProvider).asData?.value;
+    final now = forecast?.current.time ?? DateTime.now();
+    final hours = forecast == null
+        ? <HourPoint>[]
+        : forecast.hourly.where((h) => !h.time.isBefore(DateTime(now.year, now.month, now.day, now.hour))).take(48).toList();
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: SkyAppBar(l.t('title.hourlyDetail'), actions: [
+        if (hours.isNotEmpty)
+          IconButton(
+            icon: const Icon(Icons.ios_share_rounded),
+            tooltip: l.t('hourly.export'),
+            onPressed: () => SharePlus.instance.share(
+              ShareParams(text: hourlyCsv(hours), subject: l.t('hourly.exported')),
+            ),
+          ),
+      ]),
+      body: forecast == null
+          ? const Center(child: CircularProgressIndicator())
+          : SafeArea(
+              top: false,
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 32),
+                children: [
+                  GlassCard(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    child: Column(
+                      children: [
+                        _header(l),
+                        for (final h in hours) ...[
+                          Divider(height: 1, color: AppColors.border.withValues(alpha: 0.5)),
+                          _row(h, units),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+    );
+  }
+
+  Widget _header(AppLocalizations l) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(children: [
+          const Expanded(flex: 3, child: SizedBox()),
+          _h(Icons.thermostat_rounded),
+          _h(Icons.water_drop_outlined),
+          _h(Icons.air_rounded),
+          _h(Icons.grain_rounded),
+        ]),
+      );
+
+  Widget _h(IconData i) => Expanded(flex: 2, child: Icon(i, size: 15, color: AppColors.inkDim));
+
+  Widget _row(HourPoint h, UnitSystem units) {
+    final time = DateFormat.j().format(h.time);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 9),
+      child: Row(children: [
+        Expanded(
+          flex: 3,
+          child: Row(children: [
+            Text(time, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.ink)),
+            const SizedBox(width: 8),
+            Icon(weatherIconData(h.weatherCode, isDay: h.isDay), size: 16, color: AppColors.inkSoft),
+          ]),
+        ),
+        _cell(fmtTemp(h.temperature, units), color: tempColor(h.temperature)),
+        _cell('${h.precipitationProbability}%'),
+        _cell(fmtSpeed(h.windSpeed, units)),
+        _cell(h.precipitation > 0 ? '${(h.precipitation * 10).round() / 10}' : '·'),
+      ]),
+    );
+  }
+
+  Widget _cell(String s, {Color? color}) => Expanded(
+        flex: 2,
+        child: Text(s, textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: color ?? AppColors.inkSoft)),
+      );
+}
