@@ -85,7 +85,7 @@ class HomeScreen extends ConsumerWidget {
                           HourlyStrip(forecast: f, units: units),
                           const SizedBox(height: 14),
                           if (f.nowcast.isNotEmpty) ...[
-                            NowcastCard(forecast: f),
+                            NowcastCard(forecast: f, units: units),
                             const SizedBox(height: 14),
                           ],
                           AiSummaryCard(ctx: ctx),
