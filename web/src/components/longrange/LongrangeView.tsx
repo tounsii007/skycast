@@ -10,7 +10,7 @@ import { useLongrange } from "@/lib/hooks";
 import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange } from "@/lib/longrange";
 import { fmtNum, fmtTemp, tempColor } from "@/lib/units";
 import { dtf } from "@/lib/intl-cache";
-import { ACCENTS, BRAND } from "@/lib/colors";
+import { ACCENTS, BRAND, tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
@@ -346,7 +346,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
       </div>
       <div className="mt-1 flex items-center gap-3 text-[10px] text-ink-dim">
         <span className="inline-flex items-center gap-1"><span className="h-0.5 w-3" style={{ background: BRAND }} /> P50</span>
-        <span className="inline-flex items-center gap-1"><span className="size-2 rounded-sm" style={{ background: `${BRAND}44` }} /> P10–P90</span>
+        <span className="inline-flex items-center gap-1"><span className="size-2 rounded-sm" style={{ background: `${tint(BRAND, 27)}` }} /> P10–P90</span>
       </div>
     </GlassCard>
   );
@@ -499,7 +499,7 @@ function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: P
     <GlassCard edge="spotlight" edgeColor={ACCENTS.extreme}>
       <div className="flex items-center justify-between gap-3">
         <CardLabel>{t("lr.narrative")}</CardLabel>
-        <span className="rounded-md px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: isAi ? `${ACCENTS.extreme}22` : "rgba(148,168,214,0.14)", color: isAi ? ACCENTS.extreme : "var(--color-ink-dim,#94a8d6)" }}>
+        <span className="rounded-md px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: isAi ? tint(ACCENTS.extreme, 13) : "rgba(148,168,214,0.14)", color: isAi ? ACCENTS.extreme : "var(--color-ink-dim,#94a8d6)" }}>
           {isAi ? t("lr.aiTag") : t("lr.ruleTag")}
         </span>
       </div>

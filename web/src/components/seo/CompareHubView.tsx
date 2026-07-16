@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, CalendarCheck, CalendarDays, CloudRain, Droplets, MapPin, Scale, Sun, Thermometer, type LucideIcon } from "lucide-react";
@@ -98,7 +99,7 @@ export function CompareHubView() {
             const Icon = d.icon;
             return (
               <div key={d.label} className="rounded-2xl bg-white/[0.03] p-4">
-                <span className="grid size-8 place-items-center rounded-xl" style={{ background: `${d.accent}1f`, color: d.accent }}><Icon className="size-4" aria-hidden="true" /></span>
+                <span className="grid size-8 place-items-center rounded-xl" style={{ background: `${tint(d.accent, 12)}`, color: d.accent }}><Icon className="size-4" aria-hidden="true" /></span>
                 <div className="mt-2.5 text-sm font-semibold text-ink">{t(d.label)}</div>
                 <p className="mt-1 text-xs leading-relaxed text-ink-dim">{t(d.desc)}</p>
               </div>

@@ -5,7 +5,7 @@ import { resolveBeach, curatedSlug } from "@/lib/seo/curated";
 import { getForecastDirect, getMarineDirect, getMarineHourly } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { uvBand } from "@/lib/units";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -247,7 +247,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
                 <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} className="size-8" />
                 <span className="text-sm font-semibold text-ink tnum" style={hotStyle(d.hi)}>{d.hi}°</span>
                 <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
-                <span className="mt-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold tnum" style={{ background: `${dc}1f`, color: dc }}>{d.s}</span>
+                <span className="mt-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold tnum" style={{ background: `${tint(dc, 12)}`, color: dc }}>{d.s}</span>
               </div>
             );
           })}

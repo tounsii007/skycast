@@ -14,7 +14,7 @@ import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { bestTimeStrings, hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoRobots } from "@/lib/seo/robots";
@@ -128,7 +128,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
         { label: t("crumb", { name: p.name }) },
       ]} />
       <header className="animate-rise flex items-start gap-3.5 sm:gap-4">
-        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14" style={{ background: `${ACCENTS.good}1c`, color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${ACCENTS.good}40` }}>
+        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14" style={{ background: tint(ACCENTS.good, 11), color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 25)}` }}>
           <CalendarCheck className="size-6 sm:size-7" aria-hidden="true" />
         </span>
         <div className="min-w-0">
@@ -291,7 +291,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       <p data-speakable className="animate-rise -mt-1 max-w-3xl text-sm text-ink-soft">{summary}</p>
 
       {bestNames.length > 0 && (
-        <section className="animate-rise relative overflow-hidden rounded-3xl glass p-5 sm:p-6" style={{ boxShadow: `inset 0 0 0 1px ${ACCENTS.good}30` }}>
+        <section className="animate-rise relative overflow-hidden rounded-3xl glass p-5 sm:p-6" style={{ boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 19)}` }}>
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-52 rounded-full opacity-20 blur-3xl" style={{ background: ACCENTS.good }} />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 size-40 rounded-full opacity-[0.08] blur-3xl" style={{ background: ACCENTS.teal }} />
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -301,7 +301,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
               </div>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {bestNames.map((n, i) => (
-                  <span key={n} className="animate-rise rounded-full px-3 py-1 text-sm font-semibold transition duration-200 hover:brightness-125" style={{ background: `${ACCENTS.good}1a`, color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${ACCENTS.good}3d`, animationDelay: `${i * 0.04}s` }}>{n}</span>
+                  <span key={n} className="animate-rise rounded-full px-3 py-1 text-sm font-semibold transition duration-200 hover:brightness-125" style={{ background: tint(ACCENTS.good, 10), color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 24)}`, animationDelay: `${i * 0.04}s` }}>{n}</span>
                 ))}
               </div>
               {avgBest != null && (
@@ -361,7 +361,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
                 <span className="hidden h-1.5 flex-1 overflow-hidden rounded-full bg-veil-strong sm:block" aria-hidden="true">
                   <span className="block h-full rounded-full" style={{ width: `${e.score}%`, background: bar }} />
                 </span>
-                <span className="ms-auto shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:ms-0" style={{ background: `${tagCol}1f`, color: tagCol }}>{t(`tag.${e.tag}`)}</span>
+                <span className="ms-auto shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:ms-0" style={{ background: `${tint(tagCol, 12)}`, color: tagCol }}>{t(`tag.${e.tag}`)}</span>
               </li>
             );
           })}
@@ -392,10 +392,10 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
           {seasons.map((s) => {
             const col = BAND_COLOR[s.band];
             return (
-              <div key={s.name} className="rounded-2xl bg-white/[0.03] p-3.5" style={{ boxShadow: `inset 0 0 0 1px ${col}26` }}>
+              <div key={s.name} className="rounded-2xl bg-white/[0.03] p-3.5" style={{ boxShadow: `inset 0 0 0 1px ${tint(col, 15)}` }}>
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-ink">{s.name}</span>
-                  <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${col}1f`, color: col }}>{t(`band.${s.band}`)}</span>
+                  <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${tint(col, 12)}`, color: col }}>{t(`band.${s.band}`)}</span>
                 </div>
                 <div className="mt-2 flex items-baseline gap-1 tnum">
                   <span className="text-2xl font-bold" style={hotStyle(s.avgTemp ?? 0)}>{s.avgTemp != null ? `${s.avgTemp}°` : "—"}</span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import { tint } from "@/lib/colors";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { ChartTip, type TipContent } from "./chart-tooltip";
 
@@ -123,7 +124,7 @@ export function Gauge({
             initial={reduce ? false : { strokeDashoffset: arcLen }}
             animate={{ strokeDashoffset: offset }}
             transition={{ duration: 1, ease: EASE }}
-            style={{ filter: `drop-shadow(0 0 5px ${color}66)` }}
+            style={{ filter: `drop-shadow(0 0 5px ${tint(color, 40)})` }}
           />
         </g>
       </svg>

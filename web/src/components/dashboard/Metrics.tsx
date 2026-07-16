@@ -15,7 +15,7 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 
 /* ------------------------------ Air quality ------------------------------ */
 export function AirQualityCard() {
@@ -710,7 +710,7 @@ export function WindCard() {
       <div className="relative mt-3 grid size-[120px] place-items-center">
         <WindCompass direction={c.windDirection} speedKmh={c.windSpeed} color={color} hasGust={hasGust} reduce={reduce} />
         <div className="relative text-center">
-          <div className="tnum text-[28px] font-bold leading-none" style={{ color, textShadow: `0 0 14px ${color}55` }}>
+          <div className="tnum text-[28px] font-bold leading-none" style={{ color, textShadow: `0 0 14px ${tint(color, 33)}` }}>
             <WindSpeedNumber speed={c.windSpeed} system={units} tag={tag} reduce={reduce} />
           </div>
           <div className="mt-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-dim">{spd}</div>

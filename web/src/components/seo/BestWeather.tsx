@@ -9,7 +9,7 @@ import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherScore } from "@/lib/seo/weather-score";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -117,7 +117,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
           <Link
             href={`${prefix}${cityPath(r.city)}`}
             className="group animate-rise relative block overflow-hidden rounded-3xl glass p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-22px_rgba(0,0,0,0.8)]"
-            style={{ boxShadow: `inset 0 0 0 1px ${col}3a` }}
+            style={{ boxShadow: `inset 0 0 0 1px ${tint(col, 23)}` }}
             aria-label={`#1 ${localizedCity(r.city.name, lang)}`}
           >
             <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full opacity-25 blur-3xl" style={{ background: col }} />
@@ -163,7 +163,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
           return (
             <li key={`${r.city.name}-${r.city.lat}`} className="animate-rise" style={{ animationDelay: `${Math.min(i * 0.035, 0.6)}s` }}>
               <Link href={`${prefix}${cityPath(r.city)}`} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-white/10">
-                <span className={`w-6 shrink-0 text-center text-sm tnum ${medal ? "font-bold" : "font-semibold text-ink-dim"}`} style={medal ? { color: medal, textShadow: `0 0 10px ${medal}55` } : undefined}>{rank}</span>
+                <span className={`w-6 shrink-0 text-center text-sm tnum ${medal ? "font-bold" : "font-semibold text-ink-dim"}`} style={medal ? { color: medal, textShadow: `0 0 10px ${tint(medal, 33)}` } : undefined}>{rank}</span>
                 <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-9 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-medium text-ink">{localizedCity(r.city.name, lang)}</div>

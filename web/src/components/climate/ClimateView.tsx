@@ -9,7 +9,7 @@ import { useLocale } from "@/lib/i18n";
 import { useClimate } from "@/lib/hooks";
 import type { Climate, ClimateRecord, PercentileClass } from "@/lib/climate";
 import { fmtNum, fmtPrecip, fmtTemp, tempColor } from "@/lib/units";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { HoverTip, TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
@@ -278,13 +278,13 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
                 <div key={m} className="flex h-full flex-1 flex-col justify-center transition-opacity" style={{ opacity: hover === null || active ? 1 : 0.45 }}>
                   <div className="flex h-1/2 items-end">
                     {up && v != null && (
-                      <motion.div className="w-full rounded-t-sm" style={{ background: WARM, boxShadow: active ? `0 0 8px ${WARM}99` : undefined }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 86}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
+                      <motion.div className="w-full rounded-t-sm" style={{ background: WARM, boxShadow: active ? `0 0 8px ${tint(WARM, 60)}` : undefined }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 86}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
                     )}
                   </div>
                   <div className="h-px bg-white/15" />
                   <div className="flex h-1/2 items-start">
                     {!up && v != null && (
-                      <motion.div className="w-full rounded-b-sm" style={{ background: COLD, boxShadow: active ? `0 0 8px ${COLD}99` : undefined }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 86}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
+                      <motion.div className="w-full rounded-b-sm" style={{ background: COLD, boxShadow: active ? `0 0 8px ${tint(COLD, 60)}` : undefined }} initial={reduce ? false : { height: 0 }} animate={{ height: `${frac * 86}%` }} transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : m * 0.02 }} />
                     )}
                   </div>
                 </div>
@@ -515,7 +515,7 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
               >
               <GlassCard padded={false} className="p-3.5">
                 <div className="flex items-center gap-2">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${r.color}1f`, color: r.color }}>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(r.color, 12)}`, color: r.color }}>
                     <Icon className="size-4" aria-hidden="true" />
                   </span>
                   <span className="truncate text-[11px] font-medium text-ink-dim">{t(`clim.${r.key}`)}</span>

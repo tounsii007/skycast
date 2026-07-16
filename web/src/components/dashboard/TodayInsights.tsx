@@ -11,7 +11,7 @@ import { CloudRain, Sparkles, Sunrise, Sunset, SunMedium } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtZoned } from "@/lib/units";
-import { ACCENTS, METRIC } from "@/lib/colors";
+import { ACCENTS, METRIC, tint } from "@/lib/colors";
 import { effectivePop } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 
@@ -70,7 +70,7 @@ export function TodayInsights() {
       <div className="flex flex-wrap gap-2">
         {chips.map((c) => (
           <div key={c.label} className="metric-tile flex items-center gap-2.5 px-3 py-2">
-            <span className="grid size-8 shrink-0 place-items-center rounded-xl" style={{ background: `${c.color}1f`, boxShadow: `inset 0 0 0 1px ${c.color}33` }}>
+            <span className="grid size-8 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(c.color, 12)}`, boxShadow: `inset 0 0 0 1px ${tint(c.color, 20)}` }}>
               <c.icon className="size-4" style={{ color: c.color }} aria-hidden="true" />
             </span>
             <span className="min-w-0">

@@ -9,7 +9,7 @@ import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirQualityExtended, getAirBriefs, type AirBrief } from "@/lib/forecast-server";
 import { AIR_WORLD_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
@@ -195,7 +195,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
             {outlook.map((d) => (
               <div key={d.date} className="metric-tile flex flex-col items-center gap-1.5 px-2 py-3 text-center">
                 <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{weekday(d.date)}</span>
-                <span className="size-7 rounded-full" style={{ background: `${d.color}22`, border: `2px solid ${d.color}` }} aria-hidden="true" />
+                <span className="size-7 rounded-full" style={{ background: `${tint(d.color, 13)}`, border: `2px solid ${d.color}` }} aria-hidden="true" />
                 <span className="text-[11px] font-semibold" style={{ color: d.rank > 0 ? d.color : undefined }}>{d.label}</span>
                 {d.rank > 0 && <span className="w-full truncate text-[10px] text-ink-dim">{ps(lang, `pollen.type.${d.topKey}`)}</span>}
               </div>

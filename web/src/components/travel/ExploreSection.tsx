@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { tint } from "@/lib/colors";
 import { Building2, Umbrella, Snowflake, Loader2, ArrowUp, ArrowDown, Droplets } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
@@ -114,7 +115,7 @@ export function ExploreSection() {
                   <div className="text-3xl font-bold text-ink">{toDisp(d.temperature)}°</div>
                   <span
                     className="rounded-full px-2.5 py-1 text-xs font-semibold"
-                    style={{ background: `${col}22`, color: col, border: `1px solid ${col}55` }}
+                    style={{ background: `${tint(col, 13)}`, color: col, border: `1px solid ${tint(col, 33)}` }}
                   >
                     {SCORE_KEY[d.scoreLabel] ? tr(SCORE_KEY[d.scoreLabel]) : d.scoreLabel} · {d.score}
                   </span>

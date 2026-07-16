@@ -7,7 +7,7 @@ import { countryCodeForSlug, topCitiesOf, allCountrySlugs } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, itemListLd, countryLd, webPageLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -149,7 +149,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
         {extremes.map((e, i) => (
           <div key={e.label} className="animate-rise rounded-3xl glass p-4 transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-white/10" style={{ animationDelay: `${i * 0.06}s` }}>
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{e.label}</div>
-            <div className="tnum mt-1 text-2xl font-bold" style={{ color: e.accent, textShadow: `0 0 16px ${e.accent}33` }}>{e.value}</div>
+            <div className="tnum mt-1 text-2xl font-bold" style={{ color: e.accent, textShadow: `0 0 16px ${tint(e.accent, 20)}` }}>{e.value}</div>
             <div className="truncate text-xs text-ink-soft">{e.city}</div>
           </div>
         ))}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { ArrowRight, CloudRain, Cloudy, Thermometer, Wind, Zap } from "lucide-react";
 import { SITE_URL } from "@/lib/site";
@@ -87,7 +88,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
 
       <header>
         <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: `${s.accent}1f`, color: s.accent }}>
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: `${tint(s.accent, 12)}`, color: s.accent }}>
             <Icon className="size-6" aria-hidden="true" />
           </span>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1}</h1>
@@ -98,7 +99,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
       <Link
         href={mapHref}
         className="group flex items-center justify-between gap-3 rounded-3xl p-5 text-ink transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
-        style={{ background: `linear-gradient(135deg, ${s.accent}28, ${s.accent}10)`, border: `1px solid ${s.accent}40` }}
+        style={{ background: `linear-gradient(135deg, ${tint(s.accent, 16)}, ${tint(s.accent, 6)})`, border: `1px solid ${tint(s.accent, 25)}` }}
       >
         <span className="font-semibold">{t("openLive")}</span>
         <ArrowRight className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100" style={{ color: s.accent }} />

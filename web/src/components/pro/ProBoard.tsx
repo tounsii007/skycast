@@ -38,7 +38,7 @@ import { StaleBadge } from "@/components/ui/StaleBadge";
 import { fetchWithLkg } from "@/lib/lkg";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { AdRectangle } from "@/components/ads";
-import { BRAND, ACCENTS } from "@/lib/colors";
+import { BRAND, ACCENTS, tint } from "@/lib/colors";
 
 // Aviation flight categories are international ICAO/FAA abbreviations (VFR,
 // MVFR, IFR, LIFR) — not translated, but their color comes from the shared ramp.
@@ -431,8 +431,8 @@ export function ProBoard() {
             <div className="flex shrink-0 items-center gap-2">
               {/* Tier badge lives in the header (not the value row) so a 4-digit
                   CAPE + a long localized tier word can never collide. */}
-              <span className="rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: `${storm.color}1f`, color: storm.color }}>{t(storm.tierKey)}</span>
-              <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${storm.color}1a`, color: storm.color }}><CloudLightning className="size-4" /></span>
+              <span className="rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: `${tint(storm.color, 12)}`, color: storm.color }}>{t(storm.tierKey)}</span>
+              <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${tint(storm.color, 10)}`, color: storm.color }}><CloudLightning className="size-4" /></span>
             </div>
           </div>
           <div className="mt-3 flex items-end gap-2">
@@ -461,7 +461,7 @@ export function ProBoard() {
           <CardGlow color={fire.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fire")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${fire.color}1a`, color: fire.color }}><Flame className="size-4" /></span>
+            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${tint(fire.color, 10)}`, color: fire.color }}><Flame className="size-4" /></span>
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={fire.risk} max={100} color={fire.color} size={104} label={fmtNum(fire.risk, tag)} sublabel={t(fire.categoryKey)} name={t("pro.sec.fire")} />
@@ -483,7 +483,7 @@ export function ProBoard() {
           <CardGlow color={fog.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fog")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${fog.color}1a`, color: fog.color }}><CloudFog className="size-4" /></span>
+            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${tint(fog.color, 10)}`, color: fog.color }}><CloudFog className="size-4" /></span>
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={fog.risk} max={100} color={fog.color} size={104} label={fmtNum(fog.risk, tag)} sublabel={t(fog.categoryKey)} name={t("pro.sec.fog")} />
@@ -582,7 +582,7 @@ export function ProBoard() {
           <CardGlow color={vpd.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.vpd")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${vpd.color}1a`, color: vpd.color }}><Droplets className="size-4" /></span>
+            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${tint(vpd.color, 10)}`, color: vpd.color }}><Droplets className="size-4" /></span>
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={vpd.now} max={2.5} color={vpd.color} size={104} label={fmtNum(vpd.now, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} sublabel={t(vpd.bandKey)} name={t("pro.sec.vpd")} />
@@ -603,7 +603,7 @@ export function ProBoard() {
           <CardGlow color={uv.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.uv")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${uv.color}1a`, color: uv.color }}><SunMedium className="size-4" /></span>
+            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${tint(uv.color, 10)}`, color: uv.color }}><SunMedium className="size-4" /></span>
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={uv.now} max={12} color={uv.color} size={104} label={fmtNum(Math.round(uv.now), tag)} sublabel={t(uv.bandKey)} name={t("pro.sec.uv")} />
@@ -712,14 +712,14 @@ function CardGlow({ color, edge = "spin" }: { color: string; edge?: CardEdgeVari
       <div
         aria-hidden
         className="pointer-events-none absolute -right-12 -top-12 size-28 rounded-full opacity-50 blur-2xl transition-opacity duration-300 group-hover:opacity-90 [@media(hover:hover)]:animate-glow-drift [@media(hover:hover)]:[will-change:transform]"
-        style={{ background: `radial-gradient(circle, ${color}55, transparent 70%)` }}
+        style={{ background: `radial-gradient(circle, ${tint(color, 33)}, transparent 70%)` }}
       />
       {/* Fainter bottom-left blob for aurora depth — STATIC (no animation) and a
           lighter blur, so the board animates 12 blurred layers, not 24. */}
       <div
         aria-hidden
         className="pointer-events-none absolute -bottom-16 -left-14 size-32 rounded-full opacity-25 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
-        style={{ background: `radial-gradient(circle, ${color}33, transparent 70%)` }}
+        style={{ background: `radial-gradient(circle, ${tint(color, 20)}, transparent 70%)` }}
       />
     </>
   );
@@ -744,7 +744,7 @@ function SectionHeader({ label }: { label: string }) {
 function VerdictChip({ icon, label, value, color }: { icon: ReactNode; label: string; value: string; color: string }) {
   return (
     <div className="inset-surface flex items-start gap-2.5 rounded-2xl px-3 py-2">
-      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `${color}1a`, color }}>{icon}</span>
+      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `${tint(color, 10)}`, color }}>{icon}</span>
       <div className="min-w-0">
         <div className="truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
         {/* Wrap (don't truncate) so a longer verdict like "No frost tonight" stays

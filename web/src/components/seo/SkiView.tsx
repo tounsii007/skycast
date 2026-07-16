@@ -4,7 +4,7 @@ import { Mountain, Snowflake, Thermometer, TrendingUp, Wind } from "lucide-react
 import { resolveSki, curatedSlug } from "@/lib/seo/curated";
 import { getSnowDirect } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -168,7 +168,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
       <AdInArticle />
 
       {offSeason && (
-        <div className="flex items-start gap-2.5 rounded-2xl px-4 py-3 text-sm" style={{ background: `${ACCENTS.mod}14`, boxShadow: `inset 0 0 0 1px ${ACCENTS.mod}33` }}>
+        <div className="flex items-start gap-2.5 rounded-2xl px-4 py-3 text-sm" style={{ background: tint(ACCENTS.mod, 8), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.mod, 20)}` }}>
           <Snowflake className="mt-0.5 size-4 shrink-0" style={{ color: ACCENTS.mod }} aria-hidden="true" />
           <p className="text-ink-soft">{t("offSeason", { name })}</p>
         </div>
@@ -188,7 +188,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
       <section className="rounded-3xl glass p-5" aria-label={t("avTitle")}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("avTitle")} <span className="font-normal text-ink-dim">· {t("avEstimated")}</span><InfoTip label={t("avTip")} /></h2>
-          <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: `${avColor}1f`, color: avColor }}>
+          <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: `${tint(avColor, 12)}`, color: avColor }}>
             {avLevel > 0 ? t("avScore", { n: avLevel, label: avLabel }) : avLabel}
           </span>
         </div>
@@ -219,7 +219,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
       <section className="rounded-3xl glass p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-ink">{t("freshTitle")}</h2>
-          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: `${powder.color}1f`, color: powder.color }}>
+          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: `${tint(powder.color, 12)}`, color: powder.color }}>
             <Snowflake className="size-3.5" aria-hidden="true" />{t("freshTotal", { cm: snow.freshSnow7dCm })}
           </span>
         </div>

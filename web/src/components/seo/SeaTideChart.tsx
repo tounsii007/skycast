@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 
 export interface SeaTideHour {
   label: string; // "14:00"
@@ -70,7 +70,7 @@ function HoverLayer({
       {active != null && (
         <>
           {/* vertical guide */}
-          <div className="pointer-events-none absolute inset-y-0 w-px" style={{ left: `${leftPct(active)}%`, background: `${color}59` }} />
+          <div className="pointer-events-none absolute inset-y-0 w-px" style={{ left: `${leftPct(active)}%`, background: `${tint(color, 35)}` }} />
           {/* point marker */}
           <div
             className="pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white/85 shadow"

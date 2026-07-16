@@ -7,6 +7,7 @@
 // name, and layers on three personal sections — Cities near you (from geolocation), Recently
 // viewed (search history) and Popular cities. The JSON-LD is emitted server-side by the page.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { Building2, Search, MapPin, Clock, Star, ArrowUpRight, ArrowRight } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
@@ -318,18 +319,18 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
                     className="group/card relative scroll-mt-20 overflow-hidden rounded-3xl glass p-5"
                   >
                     {/* Dezenter Kontinent-Farbverlauf am oberen Kartenrand */}
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-3xl" style={{ background: `linear-gradient(to bottom, ${accent}1f, transparent)` }} aria-hidden="true" />
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-3xl" style={{ background: `linear-gradient(to bottom, ${tint(accent, 12)}, transparent)` }} aria-hidden="true" />
 
                     {/* Kopf: große Flagge + großer, fetter Ländername + Abdeckungs-Badge */}
                     <div className="relative flex items-center justify-between gap-3">
                       <h3 className="flex min-w-0 items-center gap-3">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/[0.05] text-xl ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${accent}33` }}>
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/[0.05] text-xl ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
                           <Flag code={g.cc} />
                         </span>
                         <span className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.label}</span>
                       </h3>
                       {g.count > 0 && (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums" style={{ background: `${accent}1a`, color: accent }}>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums" style={{ background: `${tint(accent, 10)}`, color: accent }}>
                           <Building2 className="size-3" aria-hidden="true" />
                           {g.count.toLocaleString(mounted ? tag : "en-US")}
                         </span>
@@ -337,7 +338,7 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
                     </div>
 
                     {/* Trennlinie */}
-                    <div className="relative my-4 h-px w-full" style={{ background: `linear-gradient(to right, ${accent}55, transparent)` }} />
+                    <div className="relative my-4 h-px w-full" style={{ background: `linear-gradient(to right, ${tint(accent, 33)}, transparent)` }} />
 
                     {/* Städte-Chips */}
                     <div className="relative flex flex-wrap gap-2">
@@ -349,7 +350,7 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
                       <Link
                         href={`${seoPrefix}/country/${g.countrySlug}`}
                         className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition hover:brightness-110"
-                        style={{ background: `${accent}1f`, color: accent }}
+                        style={{ background: `${tint(accent, 12)}`, color: accent }}
                       >
                         {h("dir.viewAll")}
                         <ArrowRight className="size-3.5 transition group-hover/card:translate-x-0.5" aria-hidden="true" />

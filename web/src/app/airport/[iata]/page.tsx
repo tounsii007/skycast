@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { tint } from "@/lib/colors";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -159,7 +160,7 @@ export default async function AirportWeatherPage({ params }: Props) {
         <div className="flex items-center gap-4">
           <span
             className="grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-bold tracking-tight"
-            style={{ background: `${catColor}1f`, color: catColor }}
+            style={{ background: `${tint(catColor, 12)}`, color: catColor }}
           >
             {cat}
           </span>

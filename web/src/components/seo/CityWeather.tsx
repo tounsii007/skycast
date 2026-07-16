@@ -35,7 +35,7 @@ import { buildWeatherInsights } from "@/lib/weather/insights/engine";
 import { WeatherInsights } from "@/components/weather/WeatherInsights";
 import { classifyConsensus } from "@/lib/weather/model-consensus";
 import { ForecastConfidenceCard } from "@/components/weather/ForecastConfidenceCard";
-import { METRIC, ACCENTS } from "@/lib/colors";
+import { METRIC, ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { Cloud, Droplets, Eye, Gauge as GaugeIcon, MapPin, SunMedium, Thermometer, Wind } from "lucide-react";
 
@@ -892,7 +892,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 <dt className="relative text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{f.label}</dt>
                 <dd className="relative mt-2 flex items-center gap-2.5">
                   {Icon && accent && (
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}33` }}>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(accent, 12)}`, boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
                       <Icon className="size-5" strokeWidth={1.9} style={{ color: accent }} />
                     </span>
                   )}
@@ -901,7 +901,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 {badge && (
                   <span
                     className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "weathervio-alarm" : ""}`}
-                    style={badgeColor ? { background: `${badgeColor}22`, color: badgeColor } : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }}
+                    style={badgeColor ? { background: `${tint(badgeColor, 13)}`, color: badgeColor } : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }}
                   >
                     {badge}
                   </span>
@@ -948,7 +948,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             <Link href={aqiHref} className="text-xs text-ink-dim transition hover:text-ink">{t.details}</Link>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum" style={{ background: `${aqi.color}1f`, color: aqi.color }}>{round(air.aqi)}</span>
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum" style={{ background: `${tint(aqi.color, 12)}`, color: aqi.color }}>{round(air.aqi)}</span>
             <div>
               <div className="text-sm font-medium text-ink">{t.usAqi} · {aqi.label}</div>
               <div className="text-xs text-ink-dim">PM2.5 {round(air.pm25)} · PM10 {round(air.pm10)} · O₃ {round(air.ozone)} µg/m³</div>

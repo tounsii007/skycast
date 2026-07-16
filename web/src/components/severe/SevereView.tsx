@@ -18,7 +18,7 @@ import {
 } from "@/lib/severe";
 import { compass, fmtNum, fmtSpeed } from "@/lib/units";
 import type { UnitSystem } from "@/lib/types";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
@@ -517,7 +517,7 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
         {warnings.length > 0 && (
           <motion.span
             className="tnum rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
-            style={{ background: `${ACCENTS.bad}22`, color: ACCENTS.bad }}
+            style={{ background: tint(ACCENTS.bad, 13), color: ACCENTS.bad }}
             initial={reduce ? false : { scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 500, damping: 24 }}

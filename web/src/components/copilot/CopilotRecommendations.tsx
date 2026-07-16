@@ -21,7 +21,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 
 const scoreHue = (s: number) => (s >= 75 ? ACCENTS.good : s >= 50 ? ACCENTS.mod : ACCENTS.bad);
 
@@ -103,7 +103,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
   const nowIdx = 0;
   const barColor = (v: number, i: number) => {
     const base = v >= 75 ? ACCENTS.good : v >= 60 ? "#9ad94c" : v >= 45 ? ACCENTS.mod : v >= 30 ? ACCENTS.warn : ACCENTS.bad;
-    return hours[i].isDay ? base : `${base}8c`;
+    return hours[i].isDay ? base : `${tint(base, 55)}`;
   };
   // Per-hour scrub tooltip — richer than a bare number: the localized hour, the
   // score out of 100, a qualitative category (Great/Okay/Poor), and a temperature
