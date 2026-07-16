@@ -242,8 +242,18 @@ export async function getForecast(
   // on the same-origin /api/forecast route, which proxies Open-Meteo and falls
   // back to MET Norway when that upstream is down/throttled. With the env unset,
   // backendForecast() is a no-op and the route stays the sole path.
-  const viaBackend = await backendForecast(lat, lon, signal);
-  if (viaBackend) return viaBackend;
+  // The resolved place carries an authoritative IANA zone (e.g. "Europe/Berlin"). Prefer it over
+  // whatever the upstream reports: when Open-Meteo is throttled the forecast falls back to MET
+  // Norway, whose compact product has no zone, so the aggregator stamps a longitude-derived
+  // FIXED offset ("Etc/GMT-1") that ignores DST — which made the live clock (and the "now" marker)
+  // read 1 h early in summer (UTC+1 instead of CEST/UTC+2). Overriding with the real IANA zone
+  // fixes the clock in EVERY path (it only touches the absolute-instant formatting; the naive
+  // hourly labels are wall-clock strings and are unaffected). No-op when the upstream already
+  // returned the same IANA zone (the normal Open-Meteo timezone=auto case).
+  const preferTz = (fc: Forecast): Forecast => (tz && tz.includes("/") ? { ...fc, timezone: tz } : fc);
+
+  const viaBackend = await backendForecast(lat, lon, signal, tz);
+  if (viaBackend) return preferTz(viaBackend);
 
   // Pass the location's known IANA zone so a MET Norway fallback can report
   // DST-correct local times (its compact product carries no zone of its own).
@@ -252,7 +262,7 @@ export async function getForecast(
   const d = await getJSON<RawForecast>(url, signal);
   assertForecastShape(d);
 
-  return mapRawForecast(d);
+  return preferTz(mapRawForecast(d));
 }
 
 /** Map a raw Open-Meteo forecast body to the typed Forecast — shared by the
