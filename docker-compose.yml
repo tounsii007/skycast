@@ -221,6 +221,10 @@ services:
   warmer:
     image: skycast-app:latest
     pull_policy: never
+    # The warmer runs a warm-loop, NOT the Next server — so disable the image's inherited HTTP
+    # healthcheck (it would forever report "unhealthy" against a port nothing is listening on).
+    healthcheck:
+      disable: true
     entrypoint: ["sh", "-c"]
     command:
       - |
