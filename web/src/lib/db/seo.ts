@@ -13,6 +13,7 @@ import { countrySlugFromCode } from "@/lib/slug";
 import { cityPath } from "@/lib/seo/place-format";
 import type { City } from "@/lib/world-cities";
 import * as placesApi from "@/lib/api/places";
+import { COUNTRIES_STATIC } from "@/lib/seo/countries-static";
 
 // In-memory TTL memo for the HOTTEST, deterministic place reads. The Java places tier is fast, but
 // the SEO pages call these repeatedly per render (looseCitySlug ~16×/render on best-time + the
@@ -230,9 +231,16 @@ export async function allRegionPaths(): Promise<string[]> {
 }
 
 /** Every country as { slug, name, cc, lat, lon } — coords from the country's most populous
- *  place, name-sorted (for the /countries hub). */
+ *  place, name-sorted (for the /countries hub).
+ *
+ *  The country set is FIXED, so a null/empty API result (the Java backend is UNREACHABLE at
+ *  `docker build` time, which used to bake an EMPTY /countries grid served stale for the ISR
+ *  window) falls back to the bundled snapshot — the grid is then never empty at build or on a
+ *  runtime blip. See [countries-static.ts] + scripts/gen-countries-static.mjs. */
 export async function allCountriesDetailed(): Promise<Array<{ slug: string; name: string; cc: string; lat: number; lon: number }>> {
-  return (await placesApi.allCountriesDetailed()) ?? [];
+  const live = await placesApi.allCountriesDetailed();
+  if (live && live.length > 0) return live;
+  return COUNTRIES_STATIC.map((c) => ({ slug: c.slug, name: c.name, cc: c.cc, lat: c.lat, lon: c.lon }));
 }
 
 /** Geographic Europe (incl. transcontinental) — mirrors the Java EUROPE_CC. */

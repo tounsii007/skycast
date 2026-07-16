@@ -177,15 +177,27 @@ public class PlaceRepository {
     }
 
     /** Every country as {slug,name,cc,lat,lon} (coords = its most-populous place), name-sorted.
-     *  Mirrors allCountriesDetailed. */
+     *  Mirrors allCountriesDetailed.
+     *
+     *  <p>Driven from the ~250-row {@code countries} table with a LATERAL top-1 lookup per country,
+     *  NOT a {@code DISTINCT ON} over the 7.4M-row places table. The old form merge-joined + sorted
+     *  every place (external-sorted ~60 MB to disk → ~14 s); this does ~250 index probes on
+     *  {@code places_cc_pop (country_code, population DESC)} → ~10 ms. A country with no places is
+     *  dropped by the inner LATERAL join, matching the old places-driven semantics. */
     public List<CountryDetailDto> allCountriesDetailed() {
         List<CountryDetailDto> rows = jdbc.query(
-                "SELECT DISTINCT ON (p.country_code) p.country_code, p.latitude, p.longitude, c.name, c.slug"
-                        + " FROM places p JOIN countries c ON c.code = p.country_code"
-                        + " ORDER BY p.country_code, p.population DESC",
+                "SELECT c.slug, c.name, c.code AS country_code, p.latitude, p.longitude"
+                        + " FROM countries c"
+                        + " JOIN LATERAL ("
+                        + "   SELECT latitude, longitude FROM places"
+                        + "   WHERE country_code = c.code ORDER BY population DESC LIMIT 1"
+                        + " ) p ON true"
+                        + " ORDER BY c.name",
                 (rs, i) -> new CountryDetailDto(
                         rs.getString("slug"), rs.getString("name"), rs.getString("country_code"),
                         rs.getDouble("latitude"), rs.getDouble("longitude")));
+        // Re-sort in the JVM with case-insensitive, null-last ordering (SQL ORDER BY c.name is a
+        // fast first pass but collates differently); keeps the exact prior output order.
         rows = new ArrayList<>(rows);
         rows.sort(Comparator.comparing(CountryDetailDto::name, Comparator.nullsLast(String::compareToIgnoreCase)));
         return rows;
