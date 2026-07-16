@@ -37,12 +37,34 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
     // Collapse per-model keys → blended base keys before the (unchanged) mapper.
     if (res.ok) return mapRawForecast(blendForecastBody(await res.json()) as RawForecast);
   } catch {
-    /* network error → MET Norway below */
+    /* circuit open / timeout / network → MET Norway below */
   }
-  // Open-Meteo down/throttled (429) → MET Norway, mapped into the same shape, so the
-  // SEO page stays populated instead of falling back to a 404 / "unavailable".
-  const metno = await fetchMetNoForecast(lat, lon);
-  return mapRawForecast(metno as unknown as RawForecast);
+  // Open-Meteo down/throttled (429 — its keyless daily quota is easily exhausted) → MET Norway,
+  // mapped into the same shape. This is the SOLE source for the whole city page, so a single
+  // transient blip here would ISR-CACHE an empty page for the whole revalidate window (the "only
+  // the title renders" bug). MET Norway is effectively 100% available, so RETRY it a few times
+  // with a short backoff — that turns a rare timeout under render-burst concurrency into a
+  // populated page instead of a 30-min-cached empty one.
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < METNO_FALLBACK_TRIES; attempt++) {
+    if (attempt > 0) await sleep(180 * attempt);
+    try {
+      const metno = await fetchMetNoForecast(lat, lon);
+      return mapRawForecast(metno as unknown as RawForecast);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr; // both sources exhausted (extremely rare) — caller degrades gracefully
+}
+
+/** MET Norway is the reliable fallback when Open-Meteo is quota-throttled; retry it so a lone
+ *  timeout under concurrency can't cache an empty city page. Env-tunable. */
+const METNO_FALLBACK_TRIES = Number(process.env.METNO_FALLBACK_TRIES) > 0 ? Number(process.env.METNO_FALLBACK_TRIES) : 3;
+
+/** Tiny promise delay for the fallback backoff. */
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 /** SERVER-ONLY geocoding (mirrors the /api/geocode proxy, so it honours
