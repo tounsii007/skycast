@@ -125,7 +125,19 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        // Country-flag SVGs are IMMUTABLE bundled assets: the filename (cc) is stable and a
+        // country's flag never changes for a given code. Next serves /public/* with the default
+        // `Cache-Control: public, max-age=0`, so a page firing ~250 flags at once revalidated
+        // every one on every visit — a network round-trip per flag that, under the HTTP/1.1
+        // 6-connection-per-host burst, left some flags unresolved (the empty placeholders in the
+        // /countries grid). Pin them "forever" so repeat visits (and warm tabs) re-fetch nothing.
+        source: "/flags/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
   },
 };
 
