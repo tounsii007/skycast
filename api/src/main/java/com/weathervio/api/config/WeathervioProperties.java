@@ -41,7 +41,8 @@ public record WeathervioProperties(
             CacheSpec forecast,
             CacheSpec airQuality,
             CacheSpec metCurrent,
-            CacheSpec rainviewer
+            CacheSpec rainviewer,
+            CacheSpec archive
     ) {
         public record CacheSpec(Duration ttl, int maxSize) {}
     }

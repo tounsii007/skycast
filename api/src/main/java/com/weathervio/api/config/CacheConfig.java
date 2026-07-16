@@ -31,6 +31,8 @@ public class CacheConfig {
         register(mgr, "om-air", c.airQuality());
         register(mgr, "met-current", c.metCurrent());
         register(mgr, "rainviewer", c.rainviewer());
+        // ERA5 archive passthrough — long TTL, bounded size (immutable climatology ranges).
+        register(mgr, "om-archive", c.archive());
         return mgr;
     }
 

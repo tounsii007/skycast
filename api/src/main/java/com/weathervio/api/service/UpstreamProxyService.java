@@ -4,6 +4,7 @@ import com.weathervio.api.exception.UpstreamException;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -64,6 +65,27 @@ public class UpstreamProxyService {
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
     public ResponseEntity<String> fetch(Host host, String query) {
+        return doFetch(host, query);
+    }
+
+    /**
+     * Cached ERA5 archive passthrough. The climatology date ranges the SEO climate / best-time
+     * pages request are FIXED and immutable, so a 7-day cache (see application.yml) keeps them warm
+     * across ALL frontend replicas and survives frontend redeploys — the frontend's own in-memory
+     * brief cache is per-replica and lost on restart, which is why a cold archive pull (~5–6 s each)
+     * was showing up on every deploy. Keyed by the raw query; only 2xx bodies are cached (a 429/5xx
+     * must not be pinned). Same resilience wrappers as {@link #fetch}. */
+    @Cacheable(cacheNames = "om-archive", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchArchive(String query) {
+        return doFetch(Host.ARCHIVE, query);
+    }
+
+    /** Shared upstream GET — kept private (no self-invocation proxy loss): both the plain
+     *  {@link #fetch} and the cached {@link #fetchArchive} call it after their own AOP wrappers. */
+    private ResponseEntity<String> doFetch(Host host, String query) {
         if (query != null && query.length() > MAX_QUERY_LEN) {
             return ResponseEntity.badRequest().body("{\"error\":\"query_too_long\"}");
         }

@@ -155,6 +155,13 @@ export async function getClimateBriefDirect(
   // over a blip. On FINAL failure — e.g. the ERA5 archive's DAILY quota is spent — serve a STALE
   // cached brief (expired but structurally valid) instead of nothing: climate normals barely move,
   // so slightly-stale beats "unavailable". Only give up when there is nothing cached at all.
+  // The optional 1960→ trend pull is the single slowest fetch (~65 years of daily temp). Kick it
+  // off HERE so it runs CONCURRENTLY with the required normals/yr pulls instead of sequentially
+  // after them — cold time drops from (normals∥yr) + trend to max(normals, yr, trend). It's
+  // fire-and-forget (own .catch) so a throttle on it never blocks the page, and an early stale
+  // return below simply leaves it to settle harmlessly in the background.
+  const trendP = fetchArchiveDirect(lat, lon, "1960-01-01", trendEnd, "temp", WEEK, signal).catch(() => null);
+
   const delays = [0, 600, 1500];
   let normals: ArchiveResponse | null = null;
   let yr: ArchiveResponse | null = null;
@@ -175,8 +182,8 @@ export async function getClimateBriefDirect(
       }
     }
   }
-  // Trend pull is optional — a throttle here still leaves normals/records/anomaly intact.
-  const trend = await fetchArchiveDirect(lat, lon, "1960-01-01", trendEnd, "temp", WEEK, signal).catch(() => null);
+  // Trend already in flight (started above) — just await the settled result.
+  const trend = await trendP;
   const brief: ClimateBrief = { ...mapClimate(normals!, yr!, trend, year), computedAt: new Date().toISOString() };
 
   if (cache.size >= MAX_ENTRIES) {

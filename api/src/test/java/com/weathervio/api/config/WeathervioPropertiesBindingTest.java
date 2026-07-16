@@ -46,6 +46,9 @@ class WeathervioPropertiesBindingTest {
         assertThat(p.cache().geocodeEmpty().ttl()).isEqualTo(Duration.ofSeconds(60));
         assertThat(p.cache().forecast().ttl()).isEqualTo(Duration.ofMinutes(15));
         assertThat(p.cache().rainviewer().ttl()).isEqualTo(Duration.ofMinutes(5));
+        // ERA5 archive cache is long-lived (immutable climatology ranges) and bounded in size.
+        assertThat(p.cache().archive().ttl()).isEqualTo(Duration.ofDays(7));
+        assertThat(p.cache().archive().maxSize()).isEqualTo(200);
 
         assertThat(p.radar().fallbackHost()).isEqualTo("https://tilecache.rainviewer.com");
         assertThat(p.radar().radarTileSuffix()).contains("{z}/{x}/{y}");

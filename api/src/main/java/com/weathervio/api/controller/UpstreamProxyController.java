@@ -53,9 +53,9 @@ public class UpstreamProxyController {
     }
 
     @GetMapping("/om/archive")
-    @Operation(summary = "Open-Meteo ERA5 archive passthrough")
+    @Operation(summary = "Open-Meteo ERA5 archive passthrough (cached — immutable climatology)")
     public ResponseEntity<String> archive(HttpServletRequest request) {
-        return json(proxy.fetch(Host.ARCHIVE, request.getQueryString()));
+        return json(proxy.fetchArchive(request.getQueryString()));
     }
 
     @GetMapping("/om/ensemble")

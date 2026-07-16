@@ -86,6 +86,13 @@ skycast:
     air-quality: { ttl: 15m, max-size: 5000 }
     met-current: { ttl: 15m, max-size: 5000 }
     rainviewer: { ttl: 5m, max-size: 16 }
+    # ERA5 archive passthrough (/om/archive). The climatology date ranges used by the SEO
+    # climate + best-time pages are FIXED and immutable, so a long TTL keeps them warm across
+    # all frontend replicas and survives frontend redeploys (the frontend's in-memory brief
+    # cache is per-replica + lost on restart). Bounded size keeps the (~150 KB) responses off
+    # the heap: 200 entries ≈ 30 MB, covering the popular destinations. The partial-year key
+    # rotates daily (end_date in the query) so stale ones age out on their own.
+    archive: { ttl: 7d, max-size: 200 }
   # RainViewer tile-rendering options + fallback host (size/{z}/{x}/{y}/color/options.png).
   radar:
     fallback-host: https://tilecache.rainviewer.com
