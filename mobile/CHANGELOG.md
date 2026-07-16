@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.40.0
+- Weather map: **isotherms** — thin equal-temperature contour lines (4° bands,
+  labelled in your unit) now overlay the temperature field, mirroring the web
+  map. Contours are computed once per settle (marching-squares over the IDW
+  field) and only reprojected per frame, so the map stays smooth. New pure
+  `buildIsotherms` domain + unit tests.
+- Play Store readiness: a generated, keyword-optimized store listing in all 34
+  languages (title / short / full description / changelogs) under `store/` +
+  `fastlane/metadata/`, with an ASO strategy, data-safety and graphics spec.
+
 ## 1.13.0
 - Cohesive backgrounds: the page gradient now carries the weather mood only at the
   top and settles into the palette's own background tones toward the bottom — so
