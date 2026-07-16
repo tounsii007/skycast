@@ -15,6 +15,14 @@ services:
       resources:
         limits: { cpus: "2.0", memory: 2304M }
         reservations: { memory: 1792M }
+  # Redis ISR cache — maxmemory 512M + overhead; LRU-bounded so it can't exceed this. Sized to hold
+  # the warm set (top cities × heavy paths + best-time destinations) PLUS live traffic without
+  # constant eviction (256M thrashed → re-render oscillation). Tune REDIS_MAXMEMORY on a smaller box.
+  redis:
+    deploy:
+      resources:
+        limits: { cpus: "0.3", memory: 640M }
+        reservations: { memory: 96M }
   api:
     deploy:
       resources:
@@ -44,3 +52,12 @@ services:
       resources:
         limits: { cpus: "0.1", memory: 64M }
         reservations: { memory: 16M }
+  # Warmer is idle ~99 % of the time (sleeps 6 h between sweeps); the cap only bounds the burst,
+  # and its reservation is tiny — so it does not meaningfully change the whole-stack budget above.
+  warmer:
+    environment:
+      NODE_OPTIONS: --max-old-space-size=192
+    deploy:
+      resources:
+        limits: { cpus: "0.4", memory: 256M }
+        reservations: { memory: 32M }

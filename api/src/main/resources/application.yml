@@ -93,6 +93,13 @@ skycast:
     # the heap: 200 entries ≈ 30 MB, covering the popular destinations. The partial-year key
     # rotates daily (end_date in the query) so stale ones age out on their own.
     archive: { ttl: 7d, max-size: 200 }
+    # Open-Meteo forecast passthrough (/om/forecast). Weather data DOES change, so a SHORT TTL
+    # (unlike the immutable archive) — but even 10 min lets close-together cold renders (a crawler
+    # sweep, both frontend replicas rendering the same city, an ISR revalidation storm) share ONE
+    # upstream call instead of each hitting Open-Meteo, which keeps its keyless daily quota + the
+    # circuit breaker healthier. Single-city responses are ~100 KB, multi-location country batches
+    # up to ~400 KB; 500 entries bounds the heap at a few dozen MB.
+    forecast-pass: { ttl: 10m, max-size: 500 }
   # RainViewer tile-rendering options + fallback host (size/{z}/{x}/{y}/color/options.png).
   radar:
     fallback-host: https://tilecache.rainviewer.com

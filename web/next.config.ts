@@ -1,5 +1,15 @@
 import type { NextConfig } from "next";
 import os from "node:os";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+
+// Shared ISR/fetch cache across the frontend replicas via Redis (cache-handler.cjs) — enabled only
+// when REDIS_URL is set (build arg + runtime env; see Dockerfile + docker-compose `redis`). The
+// handler falls back to a bounded in-memory Map when Redis is absent/down, so this is a pure upgrade.
+const redisCache: Partial<NextConfig> = process.env.REDIS_URL
+  ? { cacheHandler: require.resolve("./cache-handler.cjs"), cacheMaxMemorySize: 0 }
+  : {};
 
 // Where the airwatch-api flight backend lives (override for prod/remote).
 const AIRWATCH_ORIGIN = process.env.AIRWATCH_API_ORIGIN ?? "http://localhost:18080";
@@ -76,6 +86,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  ...redisCache,
   // Self-contained server bundle (.next/standalone/server.js) for a slim runtime
   // container image — see the root Dockerfile.
   output: "standalone",

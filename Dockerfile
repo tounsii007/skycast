@@ -37,6 +37,12 @@ ARG SKIP_DETAIL_PRERENDER=
 ENV SKIP_DETAIL_PRERENDER=$SKIP_DETAIL_PRERENDER
 ARG BUILD_FETCH_DEBUG=
 ENV BUILD_FETCH_DEBUG=$BUILD_FETCH_DEBUG
+# Presence of REDIS_URL at BUILD time makes next.config bake in the shared Redis cacheHandler
+# (cache-handler.cjs). The value need not be reachable during the build — the handler is Redis-down
+# safe and falls back to memory while prerendering; the SAME value is set at RUNTIME (compose) where
+# the redis service IS reachable. Empty (default) = plain per-instance cache, unchanged behaviour.
+ARG REDIS_URL=
+ENV REDIS_URL=$REDIS_URL
 COPY --from=deps /app/node_modules ./node_modules
 COPY web/ ./
 # NOTE: on a RAM-constrained builder (~10 GB) this "Collecting page data" step OOMs —
@@ -67,6 +73,8 @@ RUN addgroup -S app && adduser -S app -G app
 COPY --from=build --chown=app:app /app/.next/standalone ./
 COPY --from=build --chown=app:app /app/.next/static ./.next/static
 COPY --from=build --chown=app:app /app/public ./public
+# Ops scripts (dependency-free, ~KB) — the `warmer` sidecar runs scripts/warm-cache.mjs on a loop.
+COPY --from=build --chown=app:app /app/scripts ./scripts
 USER app
 EXPOSE 3000
 # Lightweight liveness probe (no curl in alpine node image — use node). Targets the

@@ -71,6 +71,22 @@ services:
     networks: [internal]
     restart: unless-stopped
 
+  # REDIS — SHARED Next.js ISR / fetch cache across the frontend + backend replicas (cache-handler.cjs).
+  # Dedicated to that one job, so it can be FLUSHed freely on deploy. Bounded (256 MB, LRU) and
+  # ephemeral (no persistence needed — it's a cache; a cold Redis just re-fills on first render).
+  # On the edge network so the SSR tiers reach it as `redis:6379`.
+  redis:
+    image: redis:7-alpine
+    container_name: skycast-redis
+    command: ["redis-server", "--maxmemory", "${REDIS_MAXMEMORY:-512mb}", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [edge]
+    restart: unless-stopped
+
   # API — shared Spring-Boot backend (/api/v1): the MANDATORY, SOLE data tier for BOTH
   # frontends. It owns the Postgres place store (JdbcTemplate) AND is the weather aggregator
   # over Open-Meteo / MET Norway / RainViewer. The Next.js tiers hold no DB connection and route
@@ -119,11 +135,17 @@ services:
         # PUBLIC backend URL baked into the browser bundle (empty = backend off).
         # Prod example: NEXT_PUBLIC_WEATHERVIO_API=https://weathervio.example/api/v1
         NEXT_PUBLIC_WEATHERVIO_API: ${NEXT_PUBLIC_WEATHERVIO_API:-}
+        # Presence at BUILD time bakes in the shared Redis ISR cacheHandler (value need not be
+        # reachable during build). Same value set at runtime below, where `redis` IS reachable.
+        REDIS_URL: redis://redis:6379
     image: skycast-app:latest
     environment:
       NODE_ENV: production
       PORT: "3000"
       APP_ROLE: backend
+      # Shared ISR/fetch cache across replicas (cache-handler.cjs). Falls back to per-instance memory
+      # if redis is down, so it can never regress caching.
+      REDIS_URL: redis://redis:6379
       # Headroom for SSR/ISR rendering. The former ~2.3 GB in-memory place set is gone (all place
       # data now lives in the Java api), so this is comfortable headroom, not a hard requirement.
       NODE_OPTIONS: --max-old-space-size=2048
@@ -136,6 +158,8 @@ services:
         required: false
     depends_on:
       api:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     networks: [edge]
     restart: unless-stopped
@@ -164,6 +188,9 @@ services:
       NODE_ENV: production
       PORT: "3000"
       APP_ROLE: frontend
+      # Shared ISR/fetch cache across the (scaled) frontend replicas via Redis — a page rendered or
+      # warmed on one replica is served warm by all. Redis-down → per-instance memory fallback.
+      REDIS_URL: redis://redis:6379
       # Headroom for SSR/ISR rendering. No in-memory place set any more (all place data is in the
       # Java api), so this is comfortable headroom, not a hard requirement.
       NODE_OPTIONS: --max-old-space-size=2048
@@ -179,6 +206,38 @@ services:
         condition: service_started   # ensures the shared image is built before frontend starts
       api:
         condition: service_healthy   # Java must be present to serve every view
+      redis:
+        condition: service_healthy   # shared ISR cache
+    networks: [edge]
+    restart: unless-stopped
+
+  # WARMER — cache-warming sidecar (latency-audit rec.). Runs scripts/warm-cache.mjs on a loop
+  # (every 6 h) against the frontend so the busiest cities AND the popular /best-time-to-visit
+  # destinations (the slowest cold render: a first-ever ERA5 multi-decade pull) are pre-rendered
+  # and their upstream data pre-cached — the first real visitor lands on a warm page. Idempotent,
+  # gentle (concurrency 6), and — paired with the shared Redis ISR cache — warming any one replica
+  # populates the cache for all. SITE points at the frontend service (compose DNS round-robins the
+  # replicas); the top-world city list comes from the Java api.
+  warmer:
+    image: skycast-app:latest
+    pull_policy: never
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        echo "[warmer] starting cache-warming loop (top=$${WARM_TOP:-200}, every $${WARM_INTERVAL:-21600}s)"
+        sleep 20
+        while true; do
+          node scripts/warm-cache.mjs --top=$${WARM_TOP:-200} --concurrency=$${WARM_CONCURRENCY:-6} || echo "[warmer] run exited non-zero"
+          sleep $${WARM_INTERVAL:-21600}
+        done
+    environment:
+      SITE_ORIGIN: http://frontend:3000
+      BACKEND_ORIGIN: http://api:8080
+    depends_on:
+      frontend:
+        condition: service_healthy
+      api:
+        condition: service_healthy
     networks: [edge]
     restart: unless-stopped
 

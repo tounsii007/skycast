@@ -33,6 +33,8 @@ public class CacheConfig {
         register(mgr, "rainviewer", c.rainviewer());
         // ERA5 archive passthrough — long TTL, bounded size (immutable climatology ranges).
         register(mgr, "om-archive", c.archive());
+        // Forecast passthrough — short TTL (weather changes), bounded size; de-dupes bursty renders.
+        register(mgr, "om-forecast-pass", c.forecastPass());
         return mgr;
     }
 

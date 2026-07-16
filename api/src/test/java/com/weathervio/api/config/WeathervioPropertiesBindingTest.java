@@ -49,6 +49,9 @@ class WeathervioPropertiesBindingTest {
         // ERA5 archive cache is long-lived (immutable climatology ranges) and bounded in size.
         assertThat(p.cache().archive().ttl()).isEqualTo(Duration.ofDays(7));
         assertThat(p.cache().archive().maxSize()).isEqualTo(200);
+        // Forecast passthrough cache is short-lived (weather changes) and bounded.
+        assertThat(p.cache().forecastPass().ttl()).isEqualTo(Duration.ofMinutes(10));
+        assertThat(p.cache().forecastPass().maxSize()).isEqualTo(500);
 
         assertThat(p.radar().fallbackHost()).isEqualTo("https://tilecache.rainviewer.com");
         assertThat(p.radar().radarTileSuffix()).contains("{z}/{x}/{y}");

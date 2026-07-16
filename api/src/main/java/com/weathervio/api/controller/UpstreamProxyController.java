@@ -35,9 +35,9 @@ public class UpstreamProxyController {
 
     // ── Open-Meteo family ──────────────────────────────────────────────────────
     @GetMapping("/om/forecast")
-    @Operation(summary = "Open-Meteo forecast passthrough")
+    @Operation(summary = "Open-Meteo forecast passthrough (short-TTL cached — de-dupes bursty renders)")
     public ResponseEntity<String> forecast(HttpServletRequest request) {
-        return json(proxy.fetch(Host.FORECAST, request.getQueryString()));
+        return json(proxy.fetchForecastPass(request.getQueryString()));
     }
 
     @GetMapping("/om/air-quality")

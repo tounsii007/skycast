@@ -41,6 +41,24 @@ const TIMEOUT_MS = Math.max(2000, Number(args.timeout) || 45_000);
 const now = () => new Date().toISOString().slice(11, 19);
 const log = (...m) => console.log(`[${now()}]`, ...m);
 
+// Popular /best-time-to-visit destinations — the ones people actually search ("beste Reisezeit
+// für Bali/Mexiko/Spanien"). These are NOT in the top-population city list, yet their pages are the
+// SLOWEST cold render (the latency audit measured 5–7.6 s: a first-ever ERA5 multi-decade climatology
+// pull). Warming them pre-fills the Java ERA5 archive cache (7-day TTL) so the first real visitor to
+// a trending destination lands warm. Countries + curated islands/vacation aliases (curated.ts).
+const BEST_TIME_DESTINATIONS = [
+  // top tourist COUNTRIES (best-time-to-visit resolves a country slug → its largest city)
+  "spain", "italy", "france", "greece", "portugal", "germany", "turkey", "egypt", "morocco",
+  "tunisia", "thailand", "vietnam", "indonesia", "japan", "india", "sri-lanka", "maldives",
+  "united-arab-emirates", "mexico", "brazil", "argentina", "peru", "cuba", "dominican-republic",
+  "jamaica", "united-states", "canada", "australia", "new-zealand", "south-africa", "kenya",
+  "tanzania", "iceland", "norway", "croatia", "austria", "switzerland", "netherlands", "china",
+  // famous ISLANDS / regions (vacation aliases + curated beach/ski destinations)
+  "bali", "lombok", "mallorca", "menorca", "lanzarote", "fuerteventura", "tenerife", "gran-canaria",
+  "sardinia", "sicily", "corsica", "madeira", "azores", "goa", "cyprus", "malta", "santorini",
+  "crete", "rhodes", "phuket", "seychelles", "mauritius", "zanzibar", "dubai",
+];
+
 /** Pull the top-N most populous city slugs from the Java places tier. */
 async function topCitySlugs(n) {
   const url = `${BACKEND}/api/v1/places/top-world?n=${n}`;
@@ -85,6 +103,12 @@ async function main() {
   log(`resolved ${slugs.length} city slugs from ${BACKEND}`);
   const urls = [];
   for (const slug of slugs) for (const p of PATHS) urls.push(`${SITE}/${p}/${slug}`);
+  // Additionally warm the popular best-time DESTINATIONS (countries + islands) — the audit's
+  // slowest cold pages. `--skip-destinations` disables this leg.
+  if (!("skip-destinations" in args)) {
+    for (const d of BEST_TIME_DESTINATIONS) urls.push(`${SITE}/best-time-to-visit/${d}`);
+    log(`+ ${BEST_TIME_DESTINATIONS.length} best-time destinations`);
+  }
 
   let ok = 0;
   let slow = 0;

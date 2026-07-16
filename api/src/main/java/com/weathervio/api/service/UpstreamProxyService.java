@@ -87,6 +87,21 @@ public class UpstreamProxyService {
         return doFetch(Host.ARCHIVE, query);
     }
 
+    /**
+     * Cached Open-Meteo FORECAST passthrough. Unlike the archive this data changes, so a SHORT TTL
+     * (application.yml). Its value is de-duping BURSTY cold renders — a crawler sweep, both frontend
+     * replicas rendering the same city, or an ISR-revalidation storm — into one upstream call, which
+     * spares Open-Meteo's easily-exhausted keyless daily quota and keeps the circuit breaker closed
+     * so real traffic isn't pushed onto the slower MET Norway path. Keyed by the raw query (a single
+     * coordinate OR a multi-location batch); only 2xx bodies cached. */
+    @Cacheable(cacheNames = "om-forecast-pass", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchForecastPass(String query) {
+        return doFetch(Host.FORECAST, query);
+    }
+
     /** Shared upstream GET — kept private (no self-invocation proxy loss): both the plain
      *  {@link #fetch} and the cached {@link #fetchArchive} call it after their own AOP wrappers. */
     private ResponseEntity<String> doFetch(Host host, String query) {
