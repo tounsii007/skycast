@@ -605,4 +605,199 @@ export const CONTENT = {
     changelog:
       'Mới trong phiên bản này:\n• Nowcast mưa theo từng phút — biết chính xác khi nào mưa bắt đầu và ngừng\n• Dự báo nhanh hơn, ổn định hơn\n• Giao diện tinh chỉnh, chuyển động mượt hơn, dễ tiếp cận hơn\n• 34 ngôn ngữ và nhiều sửa lỗi\nCảm ơn bạn đã dùng Weathervio!',
   },
+
+  sv: {
+    title: 'Weathervio: Väderradar',
+    short: 'Live väderradar, prognos per timme & 15 dagar, luftkvalitet & AI-väder.',
+    tagline: 'Prognosen som tänker framåt — live-radar, AI och proffsig precision.',
+    intro:
+      'Weathervio förvandlar rå väderdata till beslut du kan lita på. Hyperlokal prognos per timme och 15 dagar, en helskärms animerad regnradar, luftkvalitet och pollen, varningar för hårt väder och en AI-copilot som förklarar vad himlen är på väg att göra — var som helst på jorden, på 34 språk, gratis.',
+    featuresHdr: 'ALLT SOM HIMLEN KAN BERÄTTA',
+    features: [
+      'Live väderradar — animerat regn, moln, temperatur och vind på 8 kartstilar',
+      'Prognos per timme & 15 dagar — exakt, hyperlokal, med känns-som och regnrisk',
+      'Nowcast minut för minut — «regn om 12 min», precis där du står',
+      'AI-vädercopilot — fråga vad som helst och få ett tydligt svar',
+      'Luftkvalitet & pollen — EU-AQI, 24-timmarstrend och 4-dygns pollenprognos',
+      'Varningar för hårt väder — officiella varningar + smarta pushnotiser',
+      'Resa & utforska — hitta bästa vädret i städer, på stränder och skidorter',
+      'Jämför städer — två platser sida vid sida innan du åker',
+      'Pro-prognoser — sol, vindkraft, flyg, jordbruk, brand- och åskrisk',
+      'Historiskt klimat & långtidsutsikt — rekord och säsongen som kommer',
+      'Widget på hemskärmen — ditt väder med en blick, alltid aktuellt',
+      'Vackert utformad — glassmorphism-gränssnitt, ljust & mörkt, väderreaktiva bakgrunder',
+    ],
+    globalHdr: 'GJORD FÖR ALLA, ÖVERALLT',
+    global: [
+      'Global täckning — miljontals platser, från huvudstaden till din by',
+      '34 språk, med fullt stöd för höger-till-vänster',
+      '100 % gratis — inget konto för att kolla vädret',
+    ],
+    privacy:
+      'Integritet först: bara ungefärlig plats, ingen spårning, inga annonser som följer dig. Din plats lämnar bara appen för att hämta din prognos.',
+    cta: 'Ladda ner Weathervio och bli aldrig överraskad av himlen igen.',
+    keywords: [
+      'väder', 'väderradar', 'väderprognos', 'regnradar', 'väderkarta',
+      'luftkvalitet', 'pollen', 'AI-väder', 'väderwidget', 'vädervarning',
+      'resväder', '15-dagarsprognos', 'live-radar',
+    ],
+    changelog:
+      'Nytt i den här versionen:\n• Regn-nowcast minut för minut — se när regnet börjar och slutar\n• Snabbare, stabilare prognoser\n• Förfinat gränssnitt, mjukare animationer, bättre tillgänglighet\n• 34 språk och många fixar\nTack för att du använder Weathervio!',
+  },
+
+  da: {
+    title: 'Weathervio: Vejrradar',
+    short: 'Live vejrradar, prognose pr. time & 15 dage, luftkvalitet & AI-vejr.',
+    tagline: 'Prognosen der tænker forud — live-radar, AI og professionel præcision.',
+    intro:
+      'Weathervio forvandler rå vejrdata til beslutninger, du kan handle på. Hyperlokal prognose pr. time og 15 dage, en fuldskærms animeret regnradar, luftkvalitet og pollen, varsler om voldsomt vejr og en AI-copilot, der forklarer, hvad himlen er ved at gøre — overalt på Jorden, på 34 sprog, gratis.',
+    featuresHdr: 'ALT, HVAD HIMLEN KAN FORTÆLLE DIG',
+    features: [
+      'Live vejrradar — animeret regn, skyer, temperatur og vind på 8 kortstile',
+      'Prognose pr. time & 15 dage — præcis, hyperlokal, med føles-som og regnrisiko',
+      'Nowcast minut for minut — «regn om 12 min», lige der hvor du står',
+      'AI-vejrcopilot — spørg om hvad som helst og få et klart svar',
+      'Luftkvalitet & pollen — EU-AQI, 24-timers tendens og 4-dages pollenudsigt',
+      'Varsler om voldsomt vejr — officielle varsler + smarte push-notifikationer',
+      'Rejs & udforsk — find det bedste vejr i byer, på strande og skisportssteder',
+      'Sammenlign byer — to steder side om side, før du tager af sted',
+      'Pro-prognoser — sol, vindenergi, luftfart, landbrug, brand- og tordenrisiko',
+      'Historisk klima & langtidsudsigt — rekorder og den kommende sæson',
+      'Widget på startskærmen — dit vejr med et blik, altid opdateret',
+      'Smukt designet — glassmorphism-brugerflade, lys & mørk, vejrreaktive baggrunde',
+    ],
+    globalHdr: 'LAVET TIL ALLE, OVERALT',
+    global: [
+      'Global dækning — millioner af steder, fra hovedstaden til din landsby',
+      '34 sprog, med fuld understøttelse af højre-mod-venstre',
+      '100 % gratis — ingen konto for at tjekke vejret',
+    ],
+    privacy:
+      'Privatliv først: kun omtrentlig placering, ingen sporing, ingen reklamer der følger dig. Din placering forlader kun appen for at hente din prognose.',
+    cta: 'Download Weathervio, og bliv aldrig overrasket af himlen igen.',
+    keywords: [
+      'vejr', 'vejrradar', 'vejrudsigt', 'regnradar', 'vejrkort',
+      'luftkvalitet', 'pollen', 'AI-vejr', 'vejrwidget', 'vejrvarsel',
+      'rejsevejr', '15-dages udsigt', 'live-radar',
+    ],
+    changelog:
+      'Nyt i denne version:\n• Regn-nowcast minut for minut — se hvornår regnen begynder og stopper\n• Hurtigere, mere robuste prognoser\n• Forfinet brugerflade, blødere animationer, bedre tilgængelighed\n• 34 sprog og mange rettelser\nTak fordi du bruger Weathervio!',
+  },
+
+  nb: {
+    title: 'Weathervio: Værradar',
+    short: 'Live værradar, varsel per time & 15 dager, luftkvalitet & AI-vær.',
+    tagline: 'Varselet som tenker fremover — live-radar, AI og proff presisjon.',
+    intro:
+      'Weathervio gjør rå værdata om til beslutninger du kan stole på. Hyperlokalt varsel per time og 15 dager, en fullskjerms animert regnradar, luftkvalitet og pollen, varsler om farlig vær og en AI-copilot som forklarer hva himmelen er i ferd med å gjøre — hvor som helst på jorden, på 34 språk, gratis.',
+    featuresHdr: 'ALT HIMMELEN KAN FORTELLE DEG',
+    features: [
+      'Live værradar — animert regn, skyer, temperatur og vind på 8 kartstiler',
+      'Varsel per time & 15 dager — presist, hyperlokalt, med føles-som og regnsjanse',
+      'Nowcast minutt for minutt — «regn om 12 min», akkurat der du står',
+      'AI-værcopilot — spør om hva som helst og få et tydelig svar',
+      'Luftkvalitet & pollen — EU-AQI, 24-timers trend og 4-dagers pollenvarsel',
+      'Varsler om farlig vær — offisielle varsler + smarte push-varsler',
+      'Reis & utforsk — finn det beste været i byer, på strender og skisteder',
+      'Sammenlign byer — to steder side om side før du drar',
+      'Pro-varsler — sol, vindkraft, luftfart, landbruk, brann- og tordenrisiko',
+      'Historisk klima & langtidsvarsel — rekorder og sesongen som kommer',
+      'Widget på hjemskjermen — været ditt med et blikk, alltid oppdatert',
+      'Vakkert utformet — glassmorphism-grensesnitt, lyst & mørkt, værreaktive bakgrunner',
+    ],
+    globalHdr: 'LAGET FOR ALLE, OVERALT',
+    global: [
+      'Global dekning — millioner av steder, fra hovedstaden til bygda di',
+      '34 språk, med full støtte for høyre-til-venstre',
+      '100 % gratis — ingen konto for å sjekke været',
+    ],
+    privacy:
+      'Personvern først: kun omtrentlig posisjon, ingen sporing, ingen annonser som følger deg. Posisjonen din forlater bare appen for å hente varselet ditt.',
+    cta: 'Last ned Weathervio, og bli aldri overrasket av himmelen igjen.',
+    keywords: [
+      'vær', 'værradar', 'værvarsel', 'regnradar', 'værkart',
+      'luftkvalitet', 'pollen', 'AI-vær', 'vær-widget', 'farevarsel vær',
+      'reisevær', '15-dagersvarsel', 'live-radar',
+    ],
+    changelog:
+      'Nytt i denne versjonen:\n• Regn-nowcast minutt for minutt — se når regnet begynner og slutter\n• Raskere, mer robuste varsler\n• Forfinet grensesnitt, mykere animasjoner, bedre tilgjengelighet\n• 34 språk og mange rettelser\nTakk for at du bruker Weathervio!',
+  },
+
+  fi: {
+    title: 'Weathervio: Säätutka',
+    short: 'Reaaliaikainen säätutka, tunti- ja 15 vrk ennuste, ilmanlaatu & AI-sää.',
+    tagline: 'Ennuste, joka ajattelee eteenpäin — live-tutka, tekoäly ja ammattitason tarkkuus.',
+    intro:
+      'Weathervio muuttaa raa’an säädatan päätöksiksi, joihin voit luottaa. Hyperpaikallinen tunti- ja 15 vuorokauden ennuste, koko näytön animoitu sadetutka, ilmanlaatu ja siitepöly, varoitukset rajuilmasta sekä tekoälyavustaja, joka selittää mitä taivas aikoo tehdä — missä tahansa maapallolla, 34 kielellä, ilmaiseksi.',
+    featuresHdr: 'KAIKKI, MITÄ TAIVAS VOI KERTOA SINULLE',
+    features: [
+      'Reaaliaikainen säätutka — animoitu sade, pilvet, lämpötila ja tuuli 8 karttatyylillä',
+      'Tunti- ja 15 vrk ennuste — tarkka, hyperpaikallinen, tuntuu kuin -lämmöllä ja sateen todennäköisyydellä',
+      'Nowcast minuutilleen — «sade 12 min päästä» juuri siinä missä seisot',
+      'Tekoälyn sääavustaja — kysy mitä tahansa ja saat selkeän vastauksen',
+      'Ilmanlaatu ja siitepöly — EU-AQI, 24 tunnin trendi ja 4 päivän siitepölyennuste',
+      'Rajuilmavaroitukset — viralliset varoitukset + älykkäät push-ilmoitukset',
+      'Matkusta ja tutki — löydä paras sää kaupungeista, rannoilta ja hiihtokeskuksista',
+      'Vertaa kaupunkeja — kaksi paikkaa rinnakkain ennen lähtöä',
+      'Pro-ennusteet — aurinko, tuulivoima, ilmailu, maatalous, palo- ja ukkosriski',
+      'Historiallinen ilmasto ja pitkän ajan näkymä — ennätykset ja tuleva vuodenaika',
+      'Aloitusnäytön widget — sääsi yhdellä silmäyksellä, aina ajan tasalla',
+      'Kaunis muotoilu — glassmorphism-käyttöliittymä, vaalea ja tumma, säähän reagoivat taustat',
+    ],
+    globalHdr: 'TEHTY KAIKILLE, KAIKKIALLE',
+    global: [
+      'Maailmanlaajuinen kattavuus — miljoonia paikkoja, pääkaupungista kylääsi',
+      '34 kieltä, täydellä oikealta vasemmalle -tuella',
+      '100 % ilmainen — ei tiliä sään katsomiseen',
+    ],
+    privacy:
+      'Yksityisyys edellä: vain karkea sijainti, ei seurantaa, ei perässä seuraavia mainoksia. Sijaintisi poistuu sovelluksesta vain ennusteen hakemiseksi.',
+    cta: 'Lataa Weathervio, äläkä anna taivaan enää yllättää sinua.',
+    keywords: [
+      'sää', 'säätutka', 'sääennuste', 'sadetutka', 'sääkartta',
+      'ilmanlaatu', 'siitepöly', 'AI-sää', 'sää-widget', 'säävaroitus',
+      'matkasää', '15 vrk ennuste', 'live-tutka',
+    ],
+    changelog:
+      'Uutta tässä versiossa:\n• Sateen nowcast minuutilleen — näe milloin sade alkaa ja loppuu\n• Nopeammat, vakaammat ennusteet\n• Hiottu käyttöliittymä, sulavammat animaatiot, parempi saavutettavuus\n• 34 kieltä ja monia korjauksia\nKiitos, että käytät Weathervioa!',
+  },
+
+  is: {
+    title: 'Weathervio: Veðurratsjá',
+    short: 'Bein veðurratsjá, spá á klst. fresti & 15 daga, loftgæði & gervigreind.',
+    tagline: 'Spáin sem hugsar fram í tímann — bein ratsjá, gervigreind og fagleg nákvæmni.',
+    intro:
+      'Weathervio breytir hráum veðurgögnum í ákvarðanir sem þú getur treyst. Ofurstaðbundin spá á klukkustundar fresti og til 15 daga, hreyfimynduð regnratsjá í fullri skjástærð, loftgæði og frjókorn, viðvaranir um óveður og gervigreindaraðstoð sem útskýrir hvað himinninn er að fara að gera — hvar sem er í heiminum, á 34 tungumálum, ókeypis.',
+    featuresHdr: 'ALLT SEM HIMININN GETUR SAGT ÞÉR',
+    features: [
+      'Bein veðurratsjá — hreyfimynduð rigning, ský, hiti og vindur á 8 kortastílum',
+      'Spá á klst. fresti & 15 daga — nákvæm, ofurstaðbundin, með upplifðum hita og rigningarlíkum',
+      'Nowcast mínútu fyrir mínútu — «rigning eftir 12 mín» einmitt þar sem þú stendur',
+      'Gervigreindar-veðuraðstoð — spurðu að hverju sem er og fáðu skýrt svar',
+      'Loftgæði og frjókorn — EU-AQI, 24 klst. þróun og 4 daga frjókornaspá',
+      'Óveðursviðvaranir — opinberar viðvaranir + snjallar ýtitilkynningar',
+      'Ferðast og kanna — finndu besta veðrið í borgum, á ströndum og skíðasvæðum',
+      'Bera saman borgir — tveir staðir hlið við hlið áður en þú leggur af stað',
+      'Pro-spár — sól, vindorka, flug, landbúnaður, elds- og þrumuhætta',
+      'Sögulegt loftslag og langtímahorfur — met og komandi árstíð',
+      'Græja á heimaskjá — veðrið þitt í einni sýn, alltaf uppfært',
+      'Fallega hannað — glassmorphism-viðmót, ljóst og dökkt, veðurviðbrögð í bakgrunni',
+    ],
+    globalHdr: 'GERT FYRIR ALLA, ALLS STAÐAR',
+    global: [
+      'Heimshylning — milljónir staða, frá höfuðborg til þorpsins þíns',
+      '34 tungumál, með fullum stuðningi við hægri-til-vinstri',
+      '100% ókeypis — enginn aðgangur til að sjá veðrið',
+    ],
+    privacy:
+      'Friðhelgi fyrst: aðeins gróf staðsetning, engin rakning, engar auglýsingar sem elta þig. Staðsetning þín fer aðeins úr forritinu til að sækja spána þína.',
+    cta: 'Sæktu Weathervio og láttu himininn aldrei koma þér á óvart aftur.',
+    keywords: [
+      'veður', 'veðurratsjá', 'veðurspá', 'regnratsjá', 'veðurkort',
+      'loftgæði', 'frjókorn', 'gervigreindarveður', 'veðurgræja', 'veðurviðvörun',
+      'ferðaveður', '15 daga spá', 'bein ratsjá',
+    ],
+    changelog:
+      'Nýtt í þessari útgáfu:\n• Regn-nowcast mínútu fyrir mínútu — sjáðu hvenær rigning byrjar og hættir\n• Hraðari og traustari spár\n• Fínpússað viðmót, mýkri hreyfingar, betra aðgengi\n• 34 tungumál og margar lagfæringar\nTakk fyrir að nota Weathervio!',
+  },
 };

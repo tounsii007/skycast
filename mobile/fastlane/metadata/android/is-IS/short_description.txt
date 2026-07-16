@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+Bein veðurratsjá, spá á klst. fresti & 15 daga, loftgæði & gervigreind.

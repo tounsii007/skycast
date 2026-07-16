@@ -1,6 +1,6 @@
-New in this release:
-• Minute-by-minute rain nowcast — see exactly when rain starts and stops
-• Faster, more resilient forecasts with smarter retries
-• Refined glass UI, smoother motion and better accessibility
-• 34 languages and countless fixes
-Thank you for using Weathervio!
+Uutta tässä versiossa:
+• Sateen nowcast minuutilleen — näe milloin sade alkaa ja loppuu
+• Nopeammat, vakaammat ennusteet
+• Hiottu käyttöliittymä, sulavammat animaatiot, parempi saavutettavuus
+• 34 kieltä ja monia korjauksia
+Kiitos, että käytät Weathervioa!

@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Spáin sem hugsar fram í tímann — bein ratsjá, gervigreind og fagleg nákvæmni.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio breytir hráum veðurgögnum í ákvarðanir sem þú getur treyst. Ofurstaðbundin spá á klukkustundar fresti og til 15 daga, hreyfimynduð regnratsjá í fullri skjástærð, loftgæði og frjókorn, viðvaranir um óveður og gervigreindaraðstoð sem útskýrir hvað himinninn er að fara að gera — hvar sem er í heiminum, á 34 tungumálum, ókeypis.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+ALLT SEM HIMININN GETUR SAGT ÞÉR
+• Bein veðurratsjá — hreyfimynduð rigning, ský, hiti og vindur á 8 kortastílum
+• Spá á klst. fresti & 15 daga — nákvæm, ofurstaðbundin, með upplifðum hita og rigningarlíkum
+• Nowcast mínútu fyrir mínútu — «rigning eftir 12 mín» einmitt þar sem þú stendur
+• Gervigreindar-veðuraðstoð — spurðu að hverju sem er og fáðu skýrt svar
+• Loftgæði og frjókorn — EU-AQI, 24 klst. þróun og 4 daga frjókornaspá
+• Óveðursviðvaranir — opinberar viðvaranir + snjallar ýtitilkynningar
+• Ferðast og kanna — finndu besta veðrið í borgum, á ströndum og skíðasvæðum
+• Bera saman borgir — tveir staðir hlið við hlið áður en þú leggur af stað
+• Pro-spár — sól, vindorka, flug, landbúnaður, elds- og þrumuhætta
+• Sögulegt loftslag og langtímahorfur — met og komandi árstíð
+• Græja á heimaskjá — veðrið þitt í einni sýn, alltaf uppfært
+• Fallega hannað — glassmorphism-viðmót, ljóst og dökkt, veðurviðbrögð í bakgrunni
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+GERT FYRIR ALLA, ALLS STAÐAR
+• Heimshylning — milljónir staða, frá höfuðborg til þorpsins þíns
+• 34 tungumál, með fullum stuðningi við hægri-til-vinstri
+• 100% ókeypis — enginn aðgangur til að sjá veðrið
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Friðhelgi fyrst: aðeins gróf staðsetning, engin rakning, engar auglýsingar sem elta þig. Staðsetning þín fer aðeins úr forritinu til að sækja spána þína.
 
-Download Weathervio and never be surprised by the sky again.
+Sæktu Weathervio og láttu himininn aldrei koma þér á óvart aftur.

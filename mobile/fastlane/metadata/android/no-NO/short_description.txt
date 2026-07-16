@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+Live værradar, varsel per time & 15 dager, luftkvalitet & AI-vær.

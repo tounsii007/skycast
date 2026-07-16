@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+Reaaliaikainen säätutka, tunti- ja 15 vrk ennuste, ilmanlaatu & AI-sää.
