@@ -69,6 +69,13 @@ export default function WeatherBackground({ kind, isDay }: Props) {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       style={{ background: grad }}
     >
+      {/* LIGHT-THEME readability scrim. The weather gradients above are hard-coded DARK at the
+          top band (they only settle into the theme's base tokens lower down), so in light mode the
+          hero + sidebar text — which is DARK in light mode — sat on a dark backdrop and vanished.
+          This veil (styled + gated to html[data-theme="light"] in globals.css; invisible in dark)
+          lightens the scene enough that dark text clears contrast everywhere, while the weather
+          animation still reads through it. */}
+      <div className="wb-light-scrim absolute inset-0" />
       {/* Shared film grain — the SAME tiling noise the glass cards use, at a low
           opacity over the page gradient. Unifies the page + card texture (one
           cohesive material) and kills banding on the large background gradient.
