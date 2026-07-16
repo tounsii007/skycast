@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,8 +39,13 @@ public class WeatherController {
     @Operation(summary = "Aggregated 15-day forecast",
             description = "Open-Meteo high-res model enriched with a MET Norway cross-model consensus, dew point and daylight hours.")
     public ForecastResponse forecast(@RequestParam @DecimalMin("-90") @DecimalMax("90") double lat,
-                                     @RequestParam @DecimalMin("-180") @DecimalMax("180") double lon) {
-        return forecastService.forecast(GeoUtil.snap(lat), GeoUtil.snap(lon));
+                                     @RequestParam @DecimalMin("-180") @DecimalMax("180") double lon,
+                                     @RequestParam(required = false)
+                                     @Pattern(regexp = "[A-Za-z0-9/_+-]{1,64}", message = "invalid IANA timezone")
+                                     String tz) {
+        // tz pins hourly/daily labels + timezone to the place's DST-aware zone (the client forwards
+        // the geo-DB zone); null/blank or a non-IANA value falls back to the upstream auto detection.
+        return forecastService.forecast(GeoUtil.snap(lat), GeoUtil.snap(lon), tz);
     }
 
     @GetMapping("/air-quality")

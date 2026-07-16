@@ -29,7 +29,7 @@ import {
   type AloftLevel,
 } from "@/lib/flugwetter";
 import { compass, fmtNum } from "@/lib/units";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
@@ -228,7 +228,7 @@ function ThresholdScale({
       </div>
       <div className="relative mt-1.5 flex h-1.5 w-full overflow-hidden rounded-full" aria-hidden="true">
         {segs.map((s, i) => (
-          <div key={i} style={{ width: `${s.w * 100}%`, background: `${s.c}59` }} />
+          <div key={i} style={{ width: `${s.w * 100}%`, background: `${tint(s.c, 35)}` }} />
         ))}
         <motion.span
           className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-2 ring-bg"
@@ -269,8 +269,8 @@ function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             role="img"
             aria-label={`${t("fw.category")}: ${fw.category} — ${decode}`}
             className="grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-bold tracking-tight sm:size-20 sm:text-3xl"
-            style={{ background: `${color}1f`, color }}
-            animate={reduce ? { boxShadow: `0 0 24px ${color}44` } : { boxShadow: [`0 0 18px ${color}33`, `0 0 32px ${color}66`, `0 0 18px ${color}33`] }}
+            style={{ background: `${tint(color, 12)}`, color }}
+            animate={reduce ? { boxShadow: `0 0 24px ${tint(color, 27)}` } : { boxShadow: [`0 0 18px ${tint(color, 20)}`, `0 0 32px ${tint(color, 40)}`, `0 0 18px ${tint(color, 20)}`] }}
             transition={reduce ? undefined : { repeat: Infinity, duration: 3.2, ease: "easeInOut" }}
           >
             {fw.category}
@@ -425,7 +425,7 @@ function WindComp({ label, value, gust, unit, tag, color, sub, alert, tip }: { l
   const card = (
     <motion.div
       className="metric-tile p-3"
-      animate={pulse ? { boxShadow: [`0 0 0 0 ${color}00`, `0 0 0 3px ${color}55`, `0 0 0 0 ${color}00`] } : undefined}
+      animate={pulse ? { boxShadow: [`0 0 0 0 ${tint(color, 0)}`, `0 0 0 3px ${tint(color, 33)}`, `0 0 0 0 ${tint(color, 0)}`] } : undefined}
       transition={pulse ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
     >
       <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: color }} />
@@ -466,7 +466,7 @@ function RunwayDiagram({ heading, windDir, windColor }: { heading: number; windD
           <circle cx={c} cy={c} r={c - 4} />
         </clipPath>
       </defs>
-      <circle cx={c} cy={c} r={c - 4} fill="none" stroke="rgba(148,168,214,0.12)" strokeWidth={1} />
+      <circle cx={c} cy={c} r={c - 4} fill="none" stroke="var(--color-border)" strokeWidth={1} />
       {/* Flowing wind streaks drifting along the wind axis (toward where the wind
           blows) — makes the static diagram read as a live wind field. Off for
           reduced motion. Mirrors the dashboard WindCompass streak idiom. */}
@@ -497,7 +497,7 @@ function RunwayDiagram({ heading, windDir, windColor }: { heading: number; windD
       {/* compass ticks */}
       {[0, 90, 180, 270].map((a) => {
         const r = (a * Math.PI) / 180;
-        return <line key={a} x1={c + (c - 10) * Math.sin(r)} y1={c - (c - 10) * Math.cos(r)} x2={c + (c - 4) * Math.sin(r)} y2={c - (c - 4) * Math.cos(r)} stroke="rgba(148,168,214,0.3)" strokeWidth={1} />;
+        return <line key={a} x1={c + (c - 10) * Math.sin(r)} y1={c - (c - 10) * Math.cos(r)} x2={c + (c - 4) * Math.sin(r)} y2={c - (c - 4) * Math.cos(r)} stroke="var(--color-border-strong)" strokeWidth={1} />;
       })}
       {/* runway, rotated so heading points up — smoothly rotates when the user
           steps the heading (CSS transform around the viewBox centre). */}
@@ -640,12 +640,12 @@ function PerfTile({ icon: Icon, color, label, value, caption, alert, tip }: { ic
   const card = (
     <motion.div
       className="h-full rounded-3xl"
-      animate={pulse ? { boxShadow: [`0 0 0 0 ${color}00`, `0 0 0 3px ${color}55`, `0 0 0 0 ${color}00`] } : undefined}
+      animate={pulse ? { boxShadow: [`0 0 0 0 ${tint(color, 0)}`, `0 0 0 3px ${tint(color, 33)}`, `0 0 0 0 ${tint(color, 0)}`] } : undefined}
       transition={pulse ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
     >
       <GlassCard padded={false} className="h-full p-3.5">
         <div className="flex items-center gap-2">
-          <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${color}1f`, color }}>
+          <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(color, 12)}`, color }}>
             <Icon className="size-4" aria-hidden="true" />
           </span>
           <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
@@ -675,7 +675,7 @@ function QnhTile({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
   return (
     <GlassCard padded={false} className="p-3.5">
       <div className="flex items-center gap-2">
-        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${ACCENTS.info}1f`, color: ACCENTS.info }}>
+        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: tint(ACCENTS.info, 12), color: ACCENTS.info }}>
           <GaugeIcon className="size-4" aria-hidden="true" />
         </span>
         <span className="truncate text-[11px] font-medium text-ink-dim">QNH</span>
@@ -869,7 +869,7 @@ function CloudDecks({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
               <motion.div
                 className="absolute inset-y-0 left-0 rounded-full"
-                style={{ background: `linear-gradient(90deg, ${ACCENTS.info}99, ${ACCENTS.info})` }}
+                style={{ background: `linear-gradient(90deg, ${tint(ACCENTS.info, 60)}, ${ACCENTS.info})` }}
                 initial={reduce ? false : { width: 0 }}
                 animate={{ width: `${Math.max(0, Math.min(100, d.cover))}%` }}
                 transition={{ duration: 0.6, delay: i * 0.08, ease: [0.2, 0.8, 0.2, 1] }}

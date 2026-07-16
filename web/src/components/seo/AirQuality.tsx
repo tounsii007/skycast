@@ -17,7 +17,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi } from "@/lib/seo/seo-page-labels";
@@ -203,11 +203,11 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
             const isMain = pl.p === dominant.p;
             const peak = peakOf(PEAK_SEL[pl.p]);
             return (
-              <div key={pl.label} className="metric-tile px-3.5 py-3" style={isMain ? { borderColor: `${color}66` } : undefined}>
+              <div key={pl.label} className="metric-tile px-3.5 py-3" style={isMain ? { borderColor: `${tint(color, 40)}` } : undefined}>
                 <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: color }} />
                 <div className="relative flex items-center justify-between gap-2">
                   <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pl.label}</dt>
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "weathervio-alarm" : ""}`} style={{ background: `${color}22`, color }}>{aqLevelLabel(lang, lvl)}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "weathervio-alarm" : ""}`} style={{ background: `${tint(color, 13)}`, color }}>{aqLevelLabel(lang, lvl)}</span>
                 </div>
                 <dd className="relative tnum mt-1.5 text-base font-semibold" style={{ color }}>{fmtNum(round(pl.value), bcp)} <span className="text-[11px] font-normal text-ink-dim">µg/m³</span></dd>
                 <div className="relative"><LevelBar level={lvl} color={color} /></div>

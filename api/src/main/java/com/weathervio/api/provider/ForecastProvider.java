@@ -16,4 +16,15 @@ public interface ForecastProvider {
 
     /** Fetches and normalizes a full forecast for the coordinate. */
     ProviderForecast fetch(double lat, double lon);
+
+    /**
+     * Fetches a forecast whose hourly/daily buckets AND {@code timezone} field are pinned to the
+     * caller-supplied IANA zone (e.g. {@code "Europe/Berlin"}), so labels stay DST-correct and
+     * authoritative from the geo database rather than the upstream's coordinate guess. A provider
+     * that can't honour an explicit zone falls back to its default behaviour (this default), and a
+     * blank/{@code null} zone means "use the upstream's auto-detected zone".
+     */
+    default ProviderForecast fetch(double lat, double lon, String tz) {
+        return fetch(lat, lon);
+    }
 }

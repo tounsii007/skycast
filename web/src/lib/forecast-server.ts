@@ -19,6 +19,7 @@ import {
 import { mapRawForecast, mapRawAir, mapBrief, type RawForecast, type RawAir, type CurrentBrief } from "@/lib/open-meteo";
 import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
 import { mapHistory, type History, type RawHistory } from "@/lib/history";
+import { ssrFetch } from "@/lib/server/upstream";
 import type { Forecast, AirQuality, GeoPlace } from "@/lib/types";
 
 /** Fetch + map the 15-day forecast for a coordinate, server-side, ISR-cached for
@@ -32,16 +33,47 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
       `&timezone=auto&forecast_days=15`,
   );
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+    const res = await ssrFetch(url, { revalidate });
     // Collapse per-model keys → blended base keys before the (unchanged) mapper.
     if (res.ok) return mapRawForecast(blendForecastBody(await res.json()) as RawForecast);
   } catch {
-    /* network error → MET Norway below */
+    /* circuit open / timeout / network → MET Norway below */
   }
-  // Open-Meteo down/throttled (429) → MET Norway, mapped into the same shape, so the
-  // SEO page stays populated instead of falling back to a 404 / "unavailable".
-  const metno = await fetchMetNoForecast(lat, lon);
-  return mapRawForecast(metno as unknown as RawForecast);
+  // Open-Meteo down/throttled (429 — its keyless daily quota is easily exhausted) → MET Norway,
+  // mapped into the same shape. This is the SOLE source for the whole city page, so a single
+  // transient blip here would ISR-CACHE an empty page for the whole revalidate window (the "only
+  // the title renders" bug). MET Norway is effectively 100% available, so RETRY it a few times
+  // with a short backoff — that turns a rare timeout under render-burst concurrency into a
+  // populated page instead of a 30-min-cached empty one.
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < METNO_FALLBACK_TRIES; attempt++) {
+    // Backoff WITH jitter so a synchronised render-burst (crawler / cache-warm) doesn't
+    // retry in lockstep and re-collide on the same overloaded moment.
+    if (attempt > 0) await sleep(180 * attempt + Math.floor(Math.random() * 140));
+    try {
+      // Give the LAST-RESORT fallback its OWN, more generous wall-clock budget: the tight
+      // 4.5 s interactive cap is right for a live user call, but here a 30-min-cached EMPTY
+      // page is far worse than an 8 s wait — so let MET Norway finish rather than abort it
+      // early under burst-concurrency queueing (the "only the title renders" root cause).
+      const metno = await fetchMetNoForecast(lat, lon, AbortSignal.timeout(METNO_SSR_TIMEOUT_MS));
+      return mapRawForecast(metno as unknown as RawForecast);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr; // both sources exhausted (extremely rare) — caller degrades gracefully
+}
+
+/** MET Norway is the reliable fallback when Open-Meteo is quota-throttled; retry it so a lone
+ *  timeout under concurrency can't cache an empty city page. Env-tunable. */
+const METNO_FALLBACK_TRIES = Number(process.env.METNO_FALLBACK_TRIES) > 0 ? Number(process.env.METNO_FALLBACK_TRIES) : 4;
+/** Dedicated (longer) wall-clock budget for the SSR MET Norway fallback leg — the last line of
+ *  defence before an empty ISR-cached page, so it gets more time than the interactive cap. */
+const METNO_SSR_TIMEOUT_MS = Number(process.env.METNO_SSR_TIMEOUT_MS) > 0 ? Number(process.env.METNO_SSR_TIMEOUT_MS) : 8000;
+
+/** Tiny promise delay for the fallback backoff. */
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 /** SERVER-ONLY geocoding (mirrors the /api/geocode proxy, so it honours
@@ -52,28 +84,43 @@ export async function geocodeDirect(query: string, language = "en", revalidate =
   const q = query.trim();
   if (q.length < 2 || q.length > 120) return [];
   const url = `${OM.geocode}?name=${encodeURIComponent(q)}&count=10&language=${encodeURIComponent(language)}&format=json`;
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
-    if (!res.ok) return [];
-    const data = (await res.json()) as {
-      results?: Array<{ id?: number; name: string; latitude: number; longitude: number; country?: string; country_code?: string; admin1?: string; timezone?: string; population?: number; feature_code?: string }>;
-    };
-    return (data.results ?? []).map((r) => ({
-      id: r.id ?? 0,
-      name: r.name,
-      latitude: r.latitude,
-      longitude: r.longitude,
-      country: r.country ?? "",
-      countryCode: r.country_code ?? "",
-      admin1: r.admin1,
-      timezone: r.timezone ?? "",
-      population: r.population,
-      featureCode: r.feature_code,
-    }));
-  } catch {
-    return [];
+  // The geocode is the LAST-RESORT resolver for slugs the Java place tier misses (Intl-vs-DB
+  // country-name mismatches like "congo-kinshasa", reverse-geocoded admin names, sub-dataset
+  // hamlets). A single non-ok/throw here used to yield [] → notFound() → and Next ISR CACHES
+  // that 404 for the whole revalidate window (the "localized page 404s but EN works" bug on
+  // Kinshasa). Open-Meteo geocoding is per-minute rate-limited, so RETRY a transient failure
+  // (non-ok OR throw) with a short backoff. A clean 200 with no matches is a genuine "unknown
+  // place" and is returned immediately (no retry) so real 404s stay fast.
+  for (let attempt = 0; attempt < GEOCODE_TRIES; attempt++) {
+    if (attempt > 0) await sleep(200 * attempt + Math.floor(Math.random() * 120));
+    try {
+      const res = await ssrFetch(url, { revalidate });
+      if (!res.ok) continue; // transient (429/5xx) → retry
+      const data = (await res.json()) as {
+        results?: Array<{ id?: number; name: string; latitude: number; longitude: number; country?: string; country_code?: string; admin1?: string; timezone?: string; population?: number; feature_code?: string }>;
+      };
+      return (data.results ?? []).map((r) => ({
+        id: r.id ?? 0,
+        name: r.name,
+        latitude: r.latitude,
+        longitude: r.longitude,
+        country: r.country ?? "",
+        countryCode: r.country_code ?? "",
+        admin1: r.admin1,
+        timezone: r.timezone ?? "",
+        population: r.population,
+        featureCode: r.feature_code,
+      }));
+    } catch {
+      /* circuit open / timeout → retry */
+    }
   }
+  return [];
 }
+
+/** Retries for the SSR geocode fallback — a transient 429 must not 404 (and then ISR-cache
+ *  that 404) a real place the Java tier didn't resolve by slug. Env-tunable. */
+const GEOCODE_TRIES = Number(process.env.GEOCODE_TRIES) > 0 ? Number(process.env.GEOCODE_TRIES) : 3;
 
 /** SERVER-ONLY reverse-geocode (BigDataCloud via REVGEO, honours the backend origin)
  *  → the parent city / locality / region for a coordinate. Used to label a district
@@ -89,7 +136,7 @@ export async function reverseGeocodeDirect(
 ): Promise<{ city?: string; locality?: string; principalSubdivision?: string } | null> {
   const url = `${REVGEO}?latitude=${lat}&longitude=${lon}&localityLanguage=${encodeURIComponent(language)}`;
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+    const res = await ssrFetch(url, { revalidate });
     if (!res.ok) return null;
     const j = (await res.json()) as { city?: string; locality?: string; principalSubdivision?: string };
     return { city: j.city, locality: j.locality, principalSubdivision: j.principalSubdivision };
@@ -98,12 +145,38 @@ export async function reverseGeocodeDirect(
   }
 }
 
+/** Open-Meteo air-quality fetch with a small retry — the air-quality API (AQI + the SOLE pollen
+ *  source) is easily rate-limited (429), and a single failure otherwise ISR-caches an empty AQI /
+ *  pollen page for the whole window. Retries a non-ok response OR a transient throw (circuit /
+ *  timeout) with a short backoff; only throws once all attempts are exhausted. Env-tunable. */
+const AIR_FETCH_TRIES = Number(process.env.AIR_FETCH_TRIES) > 0 ? Number(process.env.AIR_FETCH_TRIES) : 3;
+/** Generic retry around ssrFetch for the single-source SEO fetchers whose upstream (the Open-Meteo
+ *  forecast/air/archive endpoints) is per-minute rate-limited (429): a lone non-ok/throw otherwise
+ *  ISR-caches an empty/unavailable page for the whole revalidate window. Retries a non-ok response
+ *  OR a transient throw (circuit/timeout) with a short jittered backoff; throws `${label}_${status}`
+ *  only once every attempt is exhausted (the caller then degrades to its "unavailable" UI). */
+async function ssrFetchRetry(url: string, revalidate: number, label = "upstream", tries = AIR_FETCH_TRIES): Promise<Response> {
+  let lastStatus = "unreachable";
+  for (let attempt = 0; attempt < tries; attempt++) {
+    if (attempt > 0) await sleep(220 * attempt + Math.floor(Math.random() * 120));
+    try {
+      const res = await ssrFetch(url, { revalidate });
+      if (res.ok) return res;
+      lastStatus = String(res.status);
+    } catch {
+      /* circuit_open / timeout → retry */
+    }
+  }
+  throw new Error(`${label}_${lastStatus}`);
+}
+/** Air-quality alias (keeps the `air_<status>` error contract the pollen/AQI pages + tests rely on). */
+const fetchAirWithRetry = (url: string, revalidate: number): Promise<Response> => ssrFetchRetry(url, revalidate, "air");
+
 /** Fetch + map the current air-quality (AQI, pollutants, pollen) for a coordinate,
- *  server-side, ISR-cached. Throws on a non-ok upstream. */
+ *  server-side, ISR-cached. Retries the rate-limited upstream; throws only if all attempts fail. */
 export async function getAirQualityDirect(lat: number, lon: number, revalidate = 1800): Promise<AirQuality> {
   const url = applyOpenMeteoKey(`${OM.air}?latitude=${lat}&longitude=${lon}&current=${AIR_CURRENT_VARS}&timezone=auto`);
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
-  if (!res.ok) throw new Error(`air_${res.status}`);
+  const res = await fetchAirWithRetry(url, revalidate);
   const d = (await res.json()) as RawAir;
   return mapRawAir(d);
 }
@@ -172,8 +245,13 @@ export async function getAirQualityExtended(lat: number, lon: number, revalidate
   const url = applyOpenMeteoKey(
     `${OM.air}?latitude=${lat}&longitude=${lon}&current=${AIR_CURRENT_VARS},european_aqi&hourly=${AIR_HOURLY_VARS}&timezone=auto&forecast_days=4`,
   );
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
-  if (!res.ok) throw new Error(`air_${res.status}`);
+  // Open-Meteo's air-quality API (the SOLE pollen source — CAMS Europe; MET Norway has no pollen)
+  // is easily rate-limited (429). A single non-ok used to throw → the pollen page rendered "keine
+  // Pollendaten" and ISR-CACHED that empty page for the whole window, even for cities that DO have
+  // pollen (e.g. Lahinch: grass 65 grains). The 429s are intermittent (some requests pass), so RETRY
+  // with a short backoff turns a transient throttle into a populated page. (The Java om-air-pass
+  // cache below de-dupes the rest so fewer requests reach Open-Meteo at all.)
+  const res = await fetchAirWithRetry(url, revalidate);
   const d = (await res.json()) as RawAir & { current: { european_aqi?: number }; hourly?: RawAirHourly };
   const current = mapRawAir(d);
   const euAqi = finite(d.current?.european_aqi);
@@ -250,7 +328,7 @@ export async function getAirBriefs(
     );
     let arr: Array<{ current?: Record<string, number> }> | null = null;
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+      const res = await ssrFetch(url, { revalidate });
       if (res.ok) {
         const data = (await res.json()) as { current?: Record<string, number> } | Array<{ current?: Record<string, number> }>;
         arr = Array.isArray(data) ? data : [data];
@@ -294,7 +372,7 @@ export async function getBriefsDirect(
     );
     let arr: RawForecast[] | null = null;
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+      const res = await ssrFetch(url, { revalidate });
       if (res.ok) {
         const data = (await res.json()) as RawForecast | RawForecast[];
         arr = Array.isArray(data) ? data : [data];
@@ -340,7 +418,7 @@ export async function getBriefsSparse(
     );
     let arr: (RawForecast | null)[] | null = null;
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+      const res = await ssrFetch(url, { revalidate });
       if (res.ok) {
         const data = (await res.json()) as RawForecast | RawForecast[];
         arr = Array.isArray(data) ? data : [data];
@@ -376,7 +454,7 @@ export interface MarineNowDirect {
 export async function getMarineDirect(lat: number, lon: number, revalidate = 1800): Promise<MarineNowDirect> {
   try {
     const url = applyOpenMeteoKey(`${OM.marine}?latitude=${lat}&longitude=${lon}&current=sea_surface_temperature,wave_height,wave_period&timezone=auto`);
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+    const res = await ssrFetch(url, { revalidate });
     if (!res.ok) return { waterTemp: null, waveHeight: null, wavePeriod: null };
     const c = ((await res.json()) as { current?: Record<string, number> }).current ?? {};
     const fin = (v: number | undefined) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -400,7 +478,7 @@ export interface MarineHourly {
 export async function getMarineHourly(lat: number, lon: number, revalidate = 1800): Promise<MarineHourly | null> {
   try {
     const url = applyOpenMeteoKey(`${OM.marine}?latitude=${lat}&longitude=${lon}&hourly=sea_surface_temperature,wave_height,sea_level_height_msl&timezone=auto&forecast_days=2`);
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
+    const res = await ssrFetch(url, { revalidate });
     if (!res.ok) return null;
     const h = ((await res.json()) as { hourly?: Record<string, Array<number | null> | string[]> }).hourly ?? {};
     const time = h.time as string[] | undefined;
@@ -435,8 +513,7 @@ export async function getSnowDirect(lat: number, lon: number, revalidate = 1800)
       `&current=temperature_2m,weather_code,snow_depth,wind_speed_10m,freezing_level_height,is_day` +
       `&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,weather_code,wind_gusts_10m_max&timezone=auto&forecast_days=7`,
   );
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
-  if (!res.ok) throw new Error(`snow_${res.status}`);
+  const res = await ssrFetchRetry(url, revalidate, "snow");
   const d = (await res.json()) as {
     elevation?: number;
     current?: { temperature_2m?: number; weather_code?: number; snow_depth?: number; wind_speed_10m?: number; freezing_level_height?: number; is_day?: number };
@@ -477,7 +554,6 @@ export async function getHistoryDirect(lat: number, lon: number, days = 21, reva
   const url = applyOpenMeteoKey(
     `${OM.forecast}?latitude=${lat}&longitude=${lon}&daily=${HISTORY_DAILY_VARS}&past_days=${d}&forecast_days=1&timezone=auto`,
   );
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate }, headers: { accept: "application/json" } });
-  if (!res.ok) throw new Error(`history_${res.status}`);
+  const res = await ssrFetchRetry(url, revalidate, "history");
   return mapHistory((await res.json()) as RawHistory);
 }

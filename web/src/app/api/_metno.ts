@@ -20,6 +20,7 @@
 /* ----------------------------- upstream URL ----------------------------- */
 
 import { BACKEND } from "./_upstream";
+import { SSR_UPSTREAM_TIMEOUT_MS } from "@/lib/server/upstream";
 
 // Routed through the Java backend's passthrough when WEATHERVIO_BACKEND_ORIGIN is set
 // (the backend sends met.no's mandatory contact User-Agent), else hit met.no directly.
@@ -639,8 +640,12 @@ export async function fetchMetNoForecast(
 ): Promise<OpenMeteoShaped> {
   // met.no rounds coordinates to 4 dp and asks callers NOT to send more precision.
   const url = `${METNO_BASE}?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`;
+  // When a caller signal is given (the /api/forecast route) it OWNS the wall-clock budget and
+  // ties both upstream legs to one shared signal — so we must NOT compose our own timeout onto it.
+  // Only when NO signal is passed (the SSR getForecastDirect fallback) do we impose a tight default
+  // timeout, so the render-path fallback leg can't stall for 30 s (latency-audit rec.).
   const res = await fetch(url, {
-    signal: signal ?? AbortSignal.timeout(10000),
+    signal: signal ?? AbortSignal.timeout(SSR_UPSTREAM_TIMEOUT_MS),
     headers: { accept: "application/json", "user-agent": USER_AGENT },
   });
   if (!res.ok) {

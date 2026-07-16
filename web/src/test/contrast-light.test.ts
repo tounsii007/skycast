@@ -125,7 +125,7 @@ describe("light theme token contrast (WCAG 2.1 AA)", () => {
   // The colored small-text tokens: brand (links/labels) + all status tiers.
   // These were darkened specifically so they hold AA BARE everywhere the dark
   // theme needs a scrim; that stronger guarantee is the pinned contract.
-  for (const tok of ["brand", "good", "mod", "warn", "bad", "cold", "hot"] as const) {
+  for (const tok of ["brand", "good", "mod", "warn", "bad", "cold", "hot", "info", "teal", "extreme", "m-wind", "m-neutral"] as const) {
     const rgb = readHexToken(tok);
     for (const s of surfaces) {
       it(`${tok} bare on ${s.name} clears AA`, () => {

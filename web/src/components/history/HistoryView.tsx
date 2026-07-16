@@ -31,7 +31,7 @@ import {
   toSpeed,
   toTemp,
 } from "@/lib/units";
-import { ACCENTS, BRAND } from "@/lib/colors";
+import { ACCENTS, BRAND, tint } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
@@ -408,7 +408,7 @@ function StatTile({
   return (
     <GlassCard padded={false} className="p-3.5">
       <div className="flex items-center gap-2">
-        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${color}1f`, color }}>
+        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(color, 12)}`, color }}>
           <Icon className="size-4" aria-hidden="true" />
         </span>
         <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
@@ -452,7 +452,7 @@ function TrendTile({
   return (
     <GlassCard padded={false} className="p-3.5">
       <div className="flex items-center gap-2">
-        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${color}1f`, color }}>
+        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(color, 12)}`, color }}>
           <Icon className="size-4" aria-hidden="true" />
         </span>
         <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>

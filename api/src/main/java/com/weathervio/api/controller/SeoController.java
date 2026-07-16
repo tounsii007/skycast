@@ -5,6 +5,8 @@ import com.weathervio.api.config.StandardErrorResponses;
 import com.weathervio.api.dto.CityCursor;
 import com.weathervio.api.dto.CityPage;
 import com.weathervio.api.dto.CityParam;
+import com.weathervio.api.dto.CountryAnchorDto;
+import com.weathervio.api.dto.CountryCoverageDto;
 import com.weathervio.api.dto.CountryDetailDto;
 import com.weathervio.api.dto.PlaceDto;
 import com.weathervio.api.dto.RegionRefDto;
@@ -262,6 +264,45 @@ public class SeoController {
         return seo.indexableCityPathsAfter(cursor, limit);
     }
 
+    // ── Map selection ────────────────────────────────────────────────────────────
+
+    @GetMapping("/in-view")
+    @Operation(summary = "Top-`cap` places in a bbox above a population floor (map pills)",
+            description = "Antimeridian-aware (e < w straddles ±180°). `minPop` is the caller's popFloor(zoom).")
+    public List<PlaceDto> inView(
+            @RequestParam @DecimalMin("-90") @DecimalMax("90") double s,
+            @RequestParam @DecimalMin("-90") @DecimalMax("90") double n,
+            @RequestParam @DecimalMin("-180") @DecimalMax("180") double w,
+            @RequestParam @DecimalMin("-180") @DecimalMax("180") double e,
+            @RequestParam(defaultValue = "0") @Min(0) long minPop,
+            @RequestParam @Min(1) @Max(20000) int cap) {
+        return seo.placesInView(s, n, w, e, minPop, cap);
+    }
+
+    @GetMapping("/anchors")
+    @Operation(summary = "Per-country map label anchors (population-weighted centroids)")
+    public List<CountryAnchorDto> anchors() {
+        return seo.countryAnchors();
+    }
+
+    @GetMapping("/primary-cities")
+    @Operation(summary = "The most-populous place of every country (compare-pairs sitemap builder)")
+    public List<PlaceDto> primaryCities() {
+        return seo.primaryCityPerCountry();
+    }
+
+    // ── SEO inventory (dashboard denominator) ─────────────────────────────────────
+
+    @GetMapping("/country-coverage")
+    @Operation(summary = "Top-N countries by indexable city count + distinct-country total",
+            description = "The SEO submission inventory's country breakdown: same population floor and "
+                    + "non-shadowed rule as the sitemap, so the dashboard denominator matches what Google is served.")
+    public CountryCoverage countryCoverage(
+            @RequestParam(defaultValue = "1") @Min(1) long minPop,
+            @RequestParam(defaultValue = "30") @Min(1) @Max(500) int limit) {
+        return new CountryCoverage(seo.distinctIndexableCountries(minPop), seo.topCountryCoverage(minPop, limit));
+    }
+
     // ISO-3166 alpha-2 (case-insensitive; upper-cased before use).
     private static final String ISO2 = "[A-Za-z]{2}";
 
@@ -276,4 +317,7 @@ public class SeoController {
 
     /** {count} wrapper (long indexable-path count). */
     public record LongValue(long count) {}
+
+    /** SEO inventory country breakdown: distinct-country total + the top-N by indexable count. */
+    public record CountryCoverage(int total, List<CountryCoverageDto> top) {}
 }

@@ -26,7 +26,7 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
       <h2 id="weather-insights-title" className="text-lg font-semibold tracking-tight">
         {section.title}
       </h2>
-      {section.body ? <p className="mt-1 text-sm text-black/60 dark:text-white/60">{section.body}</p> : null}
+      {section.body ? <p className="mt-1 text-sm text-ink-dim">{section.body}</p> : null}
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {visible.map((ins) => {
           const copy = insightCopy(lang, ins.messageKey, ins.values);
@@ -35,10 +35,10 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
           return (
             <article
               key={ins.id}
-              className={`rounded-xl border border-black/10 dark:border-white/10 border-l-4 ${accent} bg-black/[0.02] dark:bg-white/[0.03] p-4`}
+              className={`rounded-xl glass border-l-4 ${accent} p-4`}
             >
-              <h3 className="text-sm font-semibold">{copy.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-black/70 dark:text-white/70">{copy.body}</p>
+              <h3 className="text-sm font-semibold text-ink">{copy.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-ink-soft">{copy.body}</p>
             </article>
           );
         })}

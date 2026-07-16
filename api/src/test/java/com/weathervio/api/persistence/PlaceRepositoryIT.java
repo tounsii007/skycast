@@ -111,8 +111,17 @@ class PlaceRepositoryIT {
     void allCountriesDetailedIsNameSortedAndHasGermany() {
         List<CountryDetailDto> cs = repo.allCountriesDetailed();
         assertThat(cs).isNotEmpty();
+        // Whole worldwide set (the LATERAL top-1-per-country rewrite must not drop countries).
+        assertThat(cs).hasSizeGreaterThan(200);
         assertThat(cs).isSortedAccordingTo(java.util.Comparator.comparing(CountryDetailDto::name, String::compareToIgnoreCase));
-        assertThat(cs).anyMatch(c -> c.cc().equals("DE") && c.slug().equals("germany"));
+        // Germany present, and its coordinate is its MOST-POPULOUS place (Berlin) — locks the
+        // "coords = top-1 place per country" contract the rewritten query relies on.
+        CountryDetailDto de = cs.stream().filter(c -> c.cc().equals("DE")).findFirst().orElseThrow();
+        assertThat(de.slug()).isEqualTo("germany");
+        assertThat(de.lat()).isBetween(52.0, 53.0);   // Berlin ≈ 52.52
+        assertThat(de.lon()).isBetween(13.0, 14.0);   // Berlin ≈ 13.40
+        // No country may carry a (0,0) placeholder coordinate (would mean an empty LATERAL match).
+        assertThat(cs).allMatch(c -> c.lat() != 0.0 || c.lon() != 0.0);
     }
 
     @Test

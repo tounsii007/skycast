@@ -2,6 +2,7 @@
 // (ring + soft glow), a quiet neutral chip from #4 on. One source of truth so the
 // Travel podium, the city-page "best weather" rankings and the activity rankings
 // all read identically. `rankMedal` is exported pure so the mapping is unit-tested.
+import { tint } from "@/lib/colors";
 
 /** Medal colour for a 1-based rank, or null past the podium. */
 const MEDAL = ["#F4C84B", "#C8D2E0", "#D98E54"]; // gold · silver · bronze
@@ -32,7 +33,7 @@ export function RankBadge({
     return (
       <span
         className={base}
-        style={{ background: `${medal}26`, color: medal, boxShadow: `inset 0 0 0 1.5px ${medal}73, 0 2px 12px -3px ${medal}80` }}
+        style={{ background: `${tint(medal, 15)}`, color: medal, boxShadow: `inset 0 0 0 1.5px ${tint(medal, 45)}, 0 2px 12px -3px ${tint(medal, 50)}` }}
         {...a11y}
       >
         {rank}

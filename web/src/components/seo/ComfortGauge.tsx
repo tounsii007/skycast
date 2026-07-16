@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { tint } from "@/lib/colors";
 import { animate, m as motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 
 /**
@@ -42,13 +43,13 @@ export function ComfortGauge({ value, color, size = 104 }: { value: number; colo
         <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(255,255,255,0.10)" strokeWidth="7" />
         <motion.circle
           cx="50" cy="50" r={R} fill="none" stroke={`url(#cg${uid})`} strokeWidth="7" strokeLinecap="round"
-          strokeDasharray={C} style={{ strokeDashoffset: offset, filter: `drop-shadow(0 0 6px ${color}66)` }}
+          strokeDasharray={C} style={{ strokeDashoffset: offset, filter: `drop-shadow(0 0 6px ${tint(color, 40)})` }}
           initial={{ strokeDashoffset: reduce ? C * (1 - frac) : C }}
         />
       </svg>
 
       <div className="absolute flex flex-col items-center leading-none">
-        <span className="text-[2.1rem] font-bold tnum" style={{ color, textShadow: `0 0 18px ${color}55` }}>{display}</span>
+        <span className="text-[2.1rem] font-bold tnum" style={{ color, textShadow: `0 0 18px ${tint(color, 33)}` }}>{display}</span>
         <span className="mt-0.5 text-[10px] font-medium text-ink-dim tnum">/100</span>
       </div>
     </div>

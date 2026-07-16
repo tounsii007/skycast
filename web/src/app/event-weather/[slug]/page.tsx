@@ -198,8 +198,10 @@ async function OktoberfestPage() {
   // (dedup by href so two nearby seeds can't produce the same link twice).
   const seenHref = new Set<string>();
   const places: FestPlaceLink[] = [];
-  for (const p of BAVARIA_PLACES) {
-    const c = await nearestCityToCoord(p.lat, p.lon);
+  // Resolve all Bavaria seed places in PARALLEL (was a serial for-await → ~18 back-to-back DB
+  // round-trips on a cold cache). Promise.all preserves order, so the dedup below is unchanged.
+  const resolved = await Promise.all(BAVARIA_PLACES.map((p) => nearestCityToCoord(p.lat, p.lon).then((c) => ({ p, c }))));
+  for (const { p, c } of resolved) {
     if (!c) continue;
     const href = cityPath(c);
     if (seenHref.has(href)) continue;

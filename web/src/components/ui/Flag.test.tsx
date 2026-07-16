@@ -1,13 +1,25 @@
 // @vitest-environment jsdom
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
-import { afterEach, describe, it, expect } from "vitest";
+import { render, screen, fireEvent, cleanup, act } from "@testing-library/react";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { Flag } from "./Flag";
 
-// Behaviour of the flag renderer: it serves the BUNDLED static SVG first, then falls back to
-// the flagcdn proxy, then to the ISO-code chip — the chain that fixes the /countries page
-// showing bare codes instead of flags. See also src/lib/flag-bundle.test.ts (asset coverage).
-afterEach(cleanup);
+// Behaviour of the flag renderer: it serves the BUNDLED static SVG first, RETRIES it up to 4×
+// (with backoff) on a transient load error, then falls back to the flagcdn proxy (also retried),
+// then to the ISO-code chip — the chain that keeps the /countries grid (~250 flags at once) from
+// showing empty placeholders when some loads drop under the burst. See also
+// src/lib/flag-bundle.test.ts (asset coverage).
+beforeEach(() => vi.useFakeTimers());
+afterEach(() => {
+  vi.runOnlyPendingTimers();
+  vi.useRealTimers();
+  cleanup();
+});
 const img = () => document.querySelector("img");
+/** Fire a load error, then flush the scheduled backoff so the retry (or fallthrough) applies. */
+const errorThenAdvance = () => {
+  fireEvent.error(img()!);
+  act(() => vi.advanceTimersByTime(1000));
+};
 
 describe("Flag", () => {
   it("renders the bundled static SVG for a valid ISO-2 code (case-insensitive)", () => {
@@ -31,30 +43,49 @@ describe("Flag", () => {
     expect(screen.getByText("🏳")).toBeTruthy();
   });
 
-  it("falls back bundle → flagcdn proxy → ISO-code chip on repeated load errors", () => {
+  it("retries the bundled SVG up to 4× (cache-busted) before leaving the bundle", () => {
     render(<Flag code="fr" />);
     expect(img()?.getAttribute("src")).toBe("/flags/fr.svg");
-
-    fireEvent.error(img()!); // bundle miss → flagcdn proxy
+    // 4 retries: each error schedules a backoff, then re-requests the SAME bundle with a ?r= buster.
+    for (const r of [1, 2, 3, 4]) {
+      errorThenAdvance();
+      expect(img()?.getAttribute("src")).toBe(`/flags/fr.svg?r=${r}`);
+    }
+    // Only AFTER the 4th retry also fails does it fall through to the flagcdn proxy.
+    errorThenAdvance();
     expect(img()?.getAttribute("src")).toBe("/api/tiles/flag/fr.svg");
+  });
 
-    fireEvent.error(img()!); // proxy also fails → ISO code chip
+  it("recovers from a single transient error without leaving the bundled flag", () => {
+    render(<Flag code="fr" />);
+    errorThenAdvance(); // one blip → retry the SAME bundled asset, do NOT downgrade
+    expect(img()?.getAttribute("src")).toBe("/flags/fr.svg?r=1");
+    // If the retry loads, the <img> simply stays — no fallback img/text is ever shown.
+    expect(screen.queryByText("FR")).toBeNull();
+  });
+
+  it("falls back bundle → flagcdn proxy → ISO-code chip once each source's retries are exhausted", () => {
+    render(<Flag code="fr" />);
+    // Exhaust the bundle (initial + 4 retries = 5 errors) → proxy.
+    for (let i = 0; i < 5; i++) errorThenAdvance();
+    expect(img()?.getAttribute("src")).toBe("/api/tiles/flag/fr.svg");
+    // Exhaust the proxy (initial + 4 retries = 5 errors) → ISO code chip.
+    for (let i = 0; i < 5; i++) errorThenAdvance();
     expect(img()).toBeNull();
     expect(screen.getByText("FR")).toBeTruthy();
   });
 
-  it("re-resets the fallback chain when the country code changes", () => {
+  it("re-resets the fallback chain + retry budget when the country code changes", () => {
     const { rerender } = render(<Flag code="fr" />);
-    fireEvent.error(img()!); // fr → proxy stage
-    expect(img()?.getAttribute("src")).toBe("/api/tiles/flag/fr.svg");
-    rerender(<Flag code="jp" />); // new country → back to the bundled asset
+    errorThenAdvance(); // fr → retrying the bundle (?r=1)
+    expect(img()?.getAttribute("src")).toBe("/flags/fr.svg?r=1");
+    rerender(<Flag code="jp" />); // new country → clean bundled asset, attempt reset
     expect(img()?.getAttribute("src")).toBe("/flags/jp.svg");
   });
 
   it("labels the flag for assistive tech, or hides it decoratively", () => {
     render(<Flag code="it" label="Italy" />);
-    const el = img()!;
-    expect(el.getAttribute("alt")).toBe("Italy");
+    expect(img()!.getAttribute("alt")).toBe("Italy");
 
     cleanup();
     render(<Flag code="it" />); // decorative (sits next to its own country name)

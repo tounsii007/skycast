@@ -27,7 +27,7 @@ import {
 import { sliceNearby, fetchNearbyCandidates, type NearbyCandidate } from "@/lib/nearby-slice";
 import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum, fmtSpeed, fmtTemp, tempColor } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
@@ -605,7 +605,7 @@ export function TravelExplorer() {
                             >
                               <span
                                 className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${warn.sev >= 2 ? "weathervio-alarm" : ""}`}
-                                style={{ background: `${warnColor}22`, color: warnColor }}
+                                style={{ background: `${tint(warnColor, 13)}`, color: warnColor }}
                               >
                                 <AlertTriangle className="size-3" aria-hidden="true" /> {t("travel.warning")}
                               </span>

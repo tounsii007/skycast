@@ -19,7 +19,7 @@
  *   - cross-origin                → BYPASS (let the network handle it).
  */
 
-const VERSION = "v3";
+const VERSION = "v4";
 const PRECACHE = `weathervio-precache-${VERSION}`;
 const RUNTIME = `weathervio-runtime-${VERSION}`;
 
@@ -160,6 +160,17 @@ self.addEventListener("fetch", (event) => {
 
   // Immutable, content-hashed build output → cache-first.
   if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(cacheFirst(request, RUNTIME));
+    return;
+  }
+
+  // Bundled country flags → cache-first (like the hashed build output). They are pinned
+  // `immutable` (next.config) and never change for a given code, so once cached they are
+  // served from the SW cache with NO network — the /countries grid fires ~250 at once, and
+  // re-fetching them under that burst (SWR always hits the network) was dropping some. The
+  // component still retries a first-load miss, and the cache-busting `?r=` on those retries is
+  // treated as a distinct request so a fresh fetch is made.
+  if (url.pathname.startsWith("/flags/")) {
     event.respondWith(cacheFirst(request, RUNTIME));
     return;
   }

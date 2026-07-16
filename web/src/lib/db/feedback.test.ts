@@ -1,50 +1,44 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-vi.mock("./pool", () => ({ query: vi.fn() }));
-import { query } from "./pool";
+// Java-only: feedback persists exclusively through the Java app-state client (no node-postgres).
+vi.mock("@/lib/api/appstate", () => ({
+  recordFeedbackApi: vi.fn(async () => true),
+  getFeedbackApi: vi.fn(async () => null),
+}));
+import { recordFeedbackApi, getFeedbackApi } from "@/lib/api/appstate";
 import { recordFeedback, getFeedback } from "./feedback";
 
-const q = vi.mocked(query);
-const sqlOf = (re: RegExp) => q.mock.calls.map((c) => String(c[0])).find((s) => re.test(s));
+const rec = vi.mocked(recordFeedbackApi);
+const getF = vi.mocked(getFeedbackApi);
 
 beforeEach(() => {
-  q.mockReset();
-  q.mockResolvedValue([] as never);
+  rec.mockReset();
+  rec.mockResolvedValue(true);
+  getF.mockReset();
+  getF.mockResolvedValue(null);
 });
 
 describe("recordFeedback", () => {
-  it("increments accurate_count for an 'accurate' verdict", async () => {
+  it("forwards an 'accurate' verdict to the Java client", async () => {
     await recordFeedback("berlin", "DE", "accurate");
-    const insert = sqlOf(/INSERT INTO place_feedback/)!;
-    expect(insert).toContain("accurate_count");
-    expect(insert).not.toContain("off_count = place_feedback.off_count + 1");
-    const call = q.mock.calls.find((c) => /INSERT INTO place_feedback/.test(String(c[0])))!;
-    expect(call[1]).toEqual(["berlin", "DE"]);
+    expect(rec).toHaveBeenCalledWith("berlin", "DE", "accurate");
   });
 
-  it("increments off_count for an 'off' verdict", async () => {
+  it("forwards an 'off' verdict", async () => {
     await recordFeedback("berlin", "DE", "off");
-    expect(sqlOf(/INSERT INTO place_feedback/)!).toContain("off_count = place_feedback.off_count + 1");
+    expect(rec).toHaveBeenCalledWith("berlin", "DE", "off");
   });
 });
 
 describe("getFeedback", () => {
-  it("returns zeros when there is no row yet", async () => {
-    q.mockResolvedValue([] as never);
+  it("returns zeros when the backend has no row / is unavailable", async () => {
+    getF.mockResolvedValue(null);
     expect(await getFeedback("nowhere", "ZZ")).toEqual({ accurate: 0, off: 0 });
   });
 
-  it("parses the BIGINT string counts into numbers", async () => {
-    q.mockImplementation(async (sql: string) =>
-      /SELECT/.test(sql) ? ([{ accurate_count: "42", off_count: "7" }] as never) : ([] as never),
-    );
+  it("passes the backend counts through, keyed by (slug, country)", async () => {
+    getF.mockResolvedValue({ accurate: 42, off: 7 });
     expect(await getFeedback("berlin", "DE")).toEqual({ accurate: 42, off: 7 });
-  });
-
-  it("queries by (slug, country_code)", async () => {
-    q.mockImplementation(async (sql: string) => (/SELECT/.test(sql) ? ([{ accurate_count: "1", off_count: "0" }] as never) : ([] as never)));
-    await getFeedback("paris", "FR");
-    const sel = q.mock.calls.find((c) => /SELECT accurate_count/.test(String(c[0])))!;
-    expect(sel[1]).toEqual(["paris", "FR"]);
+    expect(getF).toHaveBeenCalledWith("berlin", "DE");
   });
 });

@@ -48,6 +48,16 @@ public class ForecastService {
     }
 
     public ForecastResponse forecast(double lat, double lon) {
+        return forecast(lat, lon, null);
+    }
+
+    /**
+     * Forecast whose hourly/daily labels and {@code timezone} are pinned to the caller's IANA zone
+     * ({@code tz}, e.g. {@code "Europe/Berlin"}) so the clock and hourly strip stay DST-correct and
+     * consistent even where the upstream's auto-detected zone would differ; a blank/null zone keeps
+     * the upstream's auto detection.
+     */
+    public ForecastResponse forecast(double lat, double lon, String tz) {
         try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
             // Kick off every consensus reading concurrently, then fetch the primary payload on this
             // thread — the two upstream families run in parallel rather than back-to-back.
@@ -55,7 +65,7 @@ public class ForecastService {
                     .map(p -> pool.submit(reading(p, lat, lon)))
                     .toList();
 
-            ProviderForecast pf = primary.fetch(lat, lon);
+            ProviderForecast pf = primary.fetch(lat, lon, tz);
             return map(pf, buildComparison(pf.current().temperature(), readingFutures));
         }
     }

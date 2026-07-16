@@ -1,0 +1,734 @@
+{
+ "pages_by_template": [
+  {
+   "page": "/weather",
+   "cold_ttfb": 321.0,
+   "cold_total": 322.0,
+   "warm_total": 12.0,
+   "p95_cold": 666.0,
+   "max_cold": 667.0,
+   "bytes": 231632
+  },
+  {
+   "page": "/air-quality",
+   "cold_ttfb": 127.0,
+   "cold_total": 127.5,
+   "warm_total": 10.0,
+   "p95_cold": 205.0,
+   "max_cold": 331.0,
+   "bytes": 155600
+  },
+  {
+   "page": "/pollen",
+   "cold_ttfb": 63.5,
+   "cold_total": 64.0,
+   "warm_total": 10.0,
+   "p95_cold": 80.0,
+   "max_cold": 121.0,
+   "bytes": 140552
+  },
+  {
+   "page": "/best-time-to-visit",
+   "cold_ttfb": 1304.0,
+   "cold_total": 1308.5,
+   "warm_total": 146.5,
+   "p95_cold": 8132.0,
+   "max_cold": 30017.0,
+   "bytes": 218481
+  },
+  {
+   "page": "/en/climate",
+   "cold_ttfb": 38.5,
+   "cold_total": 40.0,
+   "warm_total": 30.5,
+   "p95_cold": 52.0,
+   "max_cold": 69.0,
+   "bytes": 71434
+  },
+  {
+   "page": "/en/history",
+   "cold_ttfb": 125.0,
+   "cold_total": 125.0,
+   "warm_total": 10.0,
+   "p95_cold": 200.0,
+   "max_cold": 221.0,
+   "bytes": 94718
+  },
+  {
+   "page": "/en/outdoor",
+   "cold_ttfb": 209.5,
+   "cold_total": 210.0,
+   "warm_total": 10.0,
+   "p95_cold": 256.0,
+   "max_cold": 260.0,
+   "bytes": 102675
+  }
+ ],
+ "pages_by_size": [
+  {
+   "size": "Groß (>2 Mio)",
+   "cold_total": 137.5,
+   "warm_total": 10.5,
+   "p95_cold": 1847.0
+  },
+  {
+   "size": "Mittel (0,1–2 Mio)",
+   "cold_total": 119.5,
+   "warm_total": 12.0,
+   "p95_cold": 1100.0
+  },
+  {
+   "size": "Klein (<0,1 Mio)",
+   "cold_total": 136.0,
+   "warm_total": 11.0,
+   "p95_cold": 4878.0
+  }
+ ],
+ "pages_by_continent": [
+  {
+   "continent": "Europa",
+   "cold_total": 79.0,
+   "warm_total": 12.0
+  },
+  {
+   "continent": "Asien",
+   "cold_total": 130.0,
+   "warm_total": 12.0
+  },
+  {
+   "continent": "Nordamerika",
+   "cold_total": 141.0,
+   "warm_total": 11.0
+  },
+  {
+   "continent": "Südamerika",
+   "cold_total": 111.0,
+   "warm_total": 13.0
+  },
+  {
+   "continent": "Afrika",
+   "cold_total": 177.0,
+   "warm_total": 11.0
+  },
+  {
+   "continent": "Ozeanien",
+   "cold_total": 129.0,
+   "warm_total": 11.0
+  }
+ ],
+ "per_city": [
+  {
+   "continent": "Europa",
+   "size": "L",
+   "city": "London",
+   "weather_cold": 17.0,
+   "weather_warm": 20.0,
+   "bt_cold": 1068.0,
+   "forecast_cold": 190.0,
+   "forecast_warm": 12.0,
+   "resolve_java": 11.0,
+   "db_resolve": 6.773
+  },
+  {
+   "continent": "Europa",
+   "size": "M",
+   "city": "München",
+   "weather_cold": 13.0,
+   "weather_warm": 12.0,
+   "bt_cold": 246.0,
+   "forecast_cold": 157.0,
+   "forecast_warm": 10.0,
+   "resolve_java": 8.0,
+   "db_resolve": 4.425
+  },
+  {
+   "continent": "Europa",
+   "size": "S",
+   "city": "Kiruna",
+   "weather_cold": 458.0,
+   "weather_warm": 12.0,
+   "bt_cold": 1372.0,
+   "forecast_cold": 6.0,
+   "forecast_warm": 16.0,
+   "resolve_java": 10.0,
+   "db_resolve": 4.866
+  },
+  {
+   "continent": "Asien",
+   "size": "L",
+   "city": "Tokyo",
+   "weather_cold": 667.0,
+   "weather_warm": 12.0,
+   "bt_cold": 1245.0,
+   "forecast_cold": 10.0,
+   "forecast_warm": 6.0,
+   "resolve_java": 11.0,
+   "db_resolve": 6.377
+  },
+  {
+   "continent": "Asien",
+   "size": "M",
+   "city": "Chiang Mai",
+   "weather_cold": 666.0,
+   "weather_warm": 17.0,
+   "bt_cold": 3251.0,
+   "forecast_cold": 244.0,
+   "forecast_warm": 9.0,
+   "resolve_java": 10.0,
+   "db_resolve": 4.363
+  },
+  {
+   "continent": "Asien",
+   "size": "S",
+   "city": "Hoi An",
+   "weather_cold": 439.0,
+   "weather_warm": 11.0,
+   "bt_cold": 47.0,
+   "forecast_cold": 4.0,
+   "forecast_warm": 19.0,
+   "resolve_java": 8.0,
+   "db_resolve": 5.276
+  },
+  {
+   "continent": "Nordamerika",
+   "size": "L",
+   "city": "Los Angeles",
+   "weather_cold": 255.0,
+   "weather_warm": 10.0,
+   "bt_cold": 1847.0,
+   "forecast_cold": 153.0,
+   "forecast_warm": 9.0,
+   "resolve_java": 9.0,
+   "db_resolve": 6.434
+  },
+  {
+   "continent": "Nordamerika",
+   "size": "M",
+   "city": "Austin",
+   "weather_cold": 385.0,
+   "weather_warm": 11.0,
+   "bt_cold": 579.0,
+   "forecast_cold": 233.0,
+   "forecast_warm": 5.0,
+   "resolve_java": 8.0,
+   "db_resolve": 4.401
+  },
+  {
+   "continent": "Nordamerika",
+   "size": "S",
+   "city": "Sedona",
+   "weather_cold": 415.0,
+   "weather_warm": 17.0,
+   "bt_cold": 4878.0,
+   "forecast_cold": 6.0,
+   "forecast_warm": 9.0,
+   "resolve_java": 8.0,
+   "db_resolve": 4.091
+  },
+  {
+   "continent": "Südamerika",
+   "size": "L",
+   "city": "São Paulo",
+   "weather_cold": 262.0,
+   "weather_warm": 8.0,
+   "bt_cold": 4599.0,
+   "forecast_cold": 6.0,
+   "forecast_warm": 9.0,
+   "resolve_java": 10.0,
+   "db_resolve": 4.36
+  },
+  {
+   "continent": "Südamerika",
+   "size": "M",
+   "city": "Rosario",
+   "weather_cold": 249.0,
+   "weather_warm": 10.0,
+   "bt_cold": 1100.0,
+   "forecast_cold": 221.0,
+   "forecast_warm": 9.0,
+   "resolve_java": 8.0,
+   "db_resolve": 4.506
+  },
+  {
+   "continent": "Südamerika",
+   "size": "S",
+   "city": "El Calafate",
+   "weather_cold": 209.0,
+   "weather_warm": 10.0,
+   "bt_cold": 46.0,
+   "forecast_cold": 359.0,
+   "forecast_warm": 38.0,
+   "resolve_java": 5.0,
+   "db_resolve": 3.911
+  },
+  {
+   "continent": "Afrika",
+   "size": "L",
+   "city": "Cairo",
+   "weather_cold": 324.0,
+   "weather_warm": 14.0,
+   "bt_cold": 39.0,
+   "forecast_cold": 185.0,
+   "forecast_warm": 9.0,
+   "resolve_java": 8.0,
+   "db_resolve": 5.107
+  },
+  {
+   "continent": "Afrika",
+   "size": "M",
+   "city": "Casablanca",
+   "weather_cold": 320.0,
+   "weather_warm": 12.0,
+   "bt_cold": 1098.0,
+   "forecast_cold": 208.0,
+   "forecast_warm": 8.0,
+   "resolve_java": 9.0,
+   "db_resolve": 5.678
+  },
+  {
+   "continent": "Afrika",
+   "size": "S",
+   "city": "Chebba",
+   "weather_cold": 295.0,
+   "weather_warm": 14.0,
+   "bt_cold": 30017.0,
+   "forecast_cold": 191.0,
+   "forecast_warm": 21.0,
+   "resolve_java": 12.0,
+   "db_resolve": 3.926
+  },
+  {
+   "continent": "Ozeanien",
+   "size": "L",
+   "city": "Sydney",
+   "weather_cold": 460.0,
+   "weather_warm": 13.0,
+   "bt_cold": 1957.0,
+   "forecast_cold": 156.0,
+   "forecast_warm": 13.0,
+   "resolve_java": 9.0,
+   "db_resolve": 5.827
+  },
+  {
+   "continent": "Ozeanien",
+   "size": "M",
+   "city": "Geelong",
+   "weather_cold": 300.0,
+   "weather_warm": 10.0,
+   "bt_cold": 8132.0,
+   "forecast_cold": 240.0,
+   "forecast_warm": 10.0,
+   "resolve_java": 8.0,
+   "db_resolve": 6.232
+  },
+  {
+   "continent": "Ozeanien",
+   "size": "S",
+   "city": "Arrowtown",
+   "weather_cold": 328.0,
+   "weather_warm": 13.0,
+   "bt_cold": 7050.0,
+   "forecast_cold": 6.0,
+   "forecast_warm": 13.0,
+   "resolve_java": 9.0,
+   "db_resolve": 3.981
+  }
+ ],
+ "java": [
+  {
+   "endpoint": "resolve-place",
+   "cold_ttfb": 9.0,
+   "cold_total": 9.0,
+   "warm_total": 6.5,
+   "p95_cold": 11.0,
+   "max_cold": 12.0
+  },
+  {
+   "endpoint": "geocode",
+   "cold_ttfb": 37.0,
+   "cold_total": 38.0,
+   "warm_total": 6.0,
+   "p95_cold": 135.0,
+   "max_cold": 184.0
+  },
+  {
+   "endpoint": "forecast",
+   "cold_ttfb": 167.0,
+   "cold_total": 171.0,
+   "warm_total": 9.5,
+   "p95_cold": 244.0,
+   "max_cold": 359.0
+  },
+  {
+   "endpoint": "air-quality",
+   "cold_ttfb": 37.0,
+   "cold_total": 38.0,
+   "warm_total": 6.0,
+   "p95_cold": 57.0,
+   "max_cold": 159.0
+  },
+  {
+   "endpoint": "alerts",
+   "cold_ttfb": 11.0,
+   "cold_total": 12.0,
+   "warm_total": 9.0,
+   "p95_cold": 36.0,
+   "max_cold": 71.0
+  },
+  {
+   "endpoint": "nearby",
+   "cold_ttfb": 14.0,
+   "cold_total": 14.0,
+   "warm_total": 20.0,
+   "p95_cold": 113.0,
+   "max_cold": 452.0
+  }
+ ],
+ "db": [
+  {
+   "query": "resolve (slug, indexiert) — echter App-Pfad",
+   "cold_ms": 4.7,
+   "warm_ms": 4.4,
+   "p95_cold": 6.4,
+   "max_cold": 6.8
+  },
+  {
+   "query": "präfix LIKE (naiver Full-Scan, NICHT App-Pfad)",
+   "cold_ms": 1037.0,
+   "warm_ms": 1137.4,
+   "p95_cold": 1527.7,
+   "max_cold": 1693.9
+  },
+  {
+   "query": "nächste 10 (naiver Distanz-Scan, NICHT App-Pfad)",
+   "cold_ms": 1299.8,
+   "warm_ms": 1276.5,
+   "p95_cold": 1460.8,
+   "max_cold": 1538.1
+  }
+ ],
+ "type": [
+  {
+   "page": "/country/germany",
+   "cold": 22.0,
+   "warm": 10.0,
+   "http": "200"
+  },
+  {
+   "page": "/country/japan",
+   "cold": 470.0,
+   "warm": 11.0,
+   "http": "200"
+  },
+  {
+   "page": "/country/brazil",
+   "cold": 23.0,
+   "warm": 9.0,
+   "http": "200"
+  },
+  {
+   "page": "/en/weather-records/germany",
+   "cold": 11.0,
+   "warm": 11.0,
+   "http": "200"
+  },
+  {
+   "page": "/en/event-weather/oktoberfest",
+   "cold": 19.0,
+   "warm": 11.0,
+   "http": "200"
+  },
+  {
+   "page": "/en/airport/lhr",
+   "cold": 10.0,
+   "warm": 11.0,
+   "http": "200"
+  },
+  {
+   "page": "/ski/chamonix",
+   "cold": 12.0,
+   "warm": 10.0,
+   "http": "200"
+  },
+  {
+   "page": "/ski/aspen",
+   "cold": 10.0,
+   "warm": 9.0,
+   "http": "200"
+  },
+  {
+   "page": "/beach/phuket",
+   "cold": 14.0,
+   "warm": 11.0,
+   "http": "200"
+  },
+  {
+   "page": "/beach/maldives",
+   "cold": 10.0,
+   "warm": 10.0,
+   "http": "200"
+  },
+  {
+   "page": "/en/compare/munich-vs-berlin",
+   "cold": 12.0,
+   "warm": 13.0,
+   "http": "200"
+  },
+  {
+   "page": "/best-weather/spain",
+   "cold": 11.0,
+   "warm": 13.0,
+   "http": "200"
+  }
+ ],
+ "static": [
+  {
+   "page": "/",
+   "cold": 7.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/hourly",
+   "cold": 6.0,
+   "warm": 5.0,
+   "http": "307"
+  },
+  {
+   "page": "/severe",
+   "cold": 9.0,
+   "warm": 7.0,
+   "http": "307"
+  },
+  {
+   "page": "/aviation",
+   "cold": 6.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/map",
+   "cold": 7.0,
+   "warm": 7.0,
+   "http": "307"
+  },
+  {
+   "page": "/maps/temperature",
+   "cold": 25.0,
+   "warm": 10.0,
+   "http": "200"
+  },
+  {
+   "page": "/pro",
+   "cold": 6.0,
+   "warm": 7.0,
+   "http": "307"
+  },
+  {
+   "page": "/copilot",
+   "cold": 6.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/outlook",
+   "cold": 7.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/longrange",
+   "cold": 7.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/travel",
+   "cold": 6.0,
+   "warm": 7.0,
+   "http": "307"
+  },
+  {
+   "page": "/search",
+   "cold": 8.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/cities",
+   "cold": 8.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/countries",
+   "cold": 6.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/compare",
+   "cold": 7.0,
+   "warm": 12.0,
+   "http": "307"
+  },
+  {
+   "page": "/air-quality",
+   "cold": 10.0,
+   "warm": 10.0,
+   "http": "200"
+  },
+  {
+   "page": "/pollen",
+   "cold": 19.0,
+   "warm": 9.0,
+   "http": "200"
+  },
+  {
+   "page": "/beach",
+   "cold": 23.0,
+   "warm": 25.0,
+   "http": "200"
+  },
+  {
+   "page": "/ski",
+   "cold": 13.0,
+   "warm": 15.0,
+   "http": "200"
+  },
+  {
+   "page": "/best-time-to-visit",
+   "cold": 12.0,
+   "warm": 10.0,
+   "http": "200"
+  },
+  {
+   "page": "/best-weather",
+   "cold": 8.0,
+   "warm": 9.0,
+   "http": "200"
+  },
+  {
+   "page": "/best-weather-for-hiking",
+   "cold": 9.0,
+   "warm": 10.0,
+   "http": "200"
+  },
+  {
+   "page": "/best-weather-for-running",
+   "cold": 24.0,
+   "warm": 10.0,
+   "http": "200"
+  },
+  {
+   "page": "/best-weather-for-cycling",
+   "cold": 23.0,
+   "warm": 11.0,
+   "http": "200"
+  },
+  {
+   "page": "/best-weather-for-camping",
+   "cold": 38.0,
+   "warm": 11.0,
+   "http": "200"
+  },
+  {
+   "page": "/best-weather-for-grilling",
+   "cold": 22.0,
+   "warm": 9.0,
+   "http": "200"
+  },
+  {
+   "page": "/about",
+   "cold": 6.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/contact",
+   "cold": 7.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/imprint",
+   "cold": 8.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/privacy",
+   "cold": 7.0,
+   "warm": 6.0,
+   "http": "307"
+  },
+  {
+   "page": "/faq/what-is-the-weather-forecast",
+   "cold": 26.0,
+   "warm": 6.0,
+   "http": "307"
+  }
+ ],
+ "slowest": [
+  {
+   "city": "Chebba",
+   "size": "S",
+   "page": "/best-time-to-visit",
+   "cold": 30017.0
+  },
+  {
+   "city": "Geelong",
+   "size": "M",
+   "page": "/best-time-to-visit",
+   "cold": 8132.0
+  },
+  {
+   "city": "Arrowtown",
+   "size": "S",
+   "page": "/best-time-to-visit",
+   "cold": 7050.0
+  },
+  {
+   "city": "Sedona",
+   "size": "S",
+   "page": "/best-time-to-visit",
+   "cold": 4878.0
+  },
+  {
+   "city": "São Paulo",
+   "size": "L",
+   "page": "/best-time-to-visit",
+   "cold": 4599.0
+  },
+  {
+   "city": "Chiang Mai",
+   "size": "M",
+   "page": "/best-time-to-visit",
+   "cold": 3251.0
+  },
+  {
+   "city": "Sydney",
+   "size": "L",
+   "page": "/best-time-to-visit",
+   "cold": 1957.0
+  },
+  {
+   "city": "Los Angeles",
+   "size": "L",
+   "page": "/best-time-to-visit",
+   "cold": 1847.0
+  },
+  {
+   "city": "Kiruna",
+   "size": "S",
+   "page": "/best-time-to-visit",
+   "cold": 1372.0
+  },
+  {
+   "city": "Tokyo",
+   "size": "L",
+   "page": "/best-time-to-visit",
+   "cold": 1245.0
+  }
+ ]
+}

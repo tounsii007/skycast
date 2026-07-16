@@ -1,0 +1,13 @@
+page	cold_ttfb	cold_total	warm_ttfb	warm_total	http	bytes
+/country/germany	17	22	9	10	200	147079
+/country/japan	469	470	11	11	200	156436
+/country/brazil	23	23	8	9	200	152133
+/en/weather-records/germany	10	11	11	11	200	104590
+/en/event-weather/oktoberfest	17	19	10	11	200	206384
+/en/airport/lhr	10	10	11	11	200	91831
+/ski/chamonix	11	12	9	10	200	189281
+/ski/aspen	10	10	9	9	200	72714
+/beach/phuket	12	14	9	11	200	185295
+/beach/maldives	10	10	9	10	200	183217
+/en/compare/munich-vs-berlin	12	12	13	13	200	115401
+/best-weather/spain	10	11	12	13	200	215298

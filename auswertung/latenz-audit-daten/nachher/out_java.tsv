@@ -1,0 +1,181 @@
+continent	size	city	endpoint	cold_ttfb	cold_total	warm_ttfb	warm_total	http
+EU	L	London	resolve-place	8	8	6	6	200
+EU	L	London	geocode	20	20	6	6	200
+EU	L	London	forecast	298	305	9	14	200
+EU	L	London	air-quality	411	412	10	10	200
+EU	L	London	alerts	26	26	16	16	200
+EU	L	London	nearby	146	146	83	84	200
+EU	M	München	resolve-place	7	7	12	12	200
+EU	M	München	geocode	10	10	9	9	200
+EU	M	München	forecast	176	180	10	16	200
+EU	M	München	air-quality	143	143	7	7	200
+EU	M	München	alerts	17	17	16	16	200
+EU	M	München	nearby	318	318	194	194	200
+EU	S	Kiruna	resolve-place	12	12	6	7	200
+EU	S	Kiruna	geocode	8	9	6	6	200
+EU	S	Kiruna	forecast	230	235	8	13	200
+EU	S	Kiruna	air-quality	137	137	5	5	200
+EU	S	Kiruna	alerts	12	12	10	10	200
+EU	S	Kiruna	nearby	4	5	11	11	429
+AS	L	Tokyo	resolve-place	10	10	6	6	200
+AS	L	Tokyo	geocode	10	10	6	6	200
+AS	L	Tokyo	forecast	6	6	15	22	429
+AS	L	Tokyo	air-quality	100	100	7	8	200
+AS	L	Tokyo	alerts	16	16	10	10	200
+AS	L	Tokyo	nearby	67	67	40	40	200
+AS	S	Chiang Mai	resolve-place	7	7	5	5	200
+AS	S	Chiang Mai	geocode	194	195	7	7	200
+AS	S	Chiang Mai	forecast	253	257	5	5	200
+AS	S	Chiang Mai	air-quality	113	113	7	8	200
+AS	S	Chiang Mai	alerts	5	5	10	10	429
+AS	S	Chiang Mai	nearby	56	56	5	5	200
+AS	S	Hoi An	resolve-place	8	8	7	7	200
+AS	S	Hoi An	geocode	5	5	6	7	429
+AS	S	Hoi An	forecast	216	222	10	17	200
+AS	S	Hoi An	air-quality	6	6	6	7	429
+AS	S	Hoi An	alerts	14	14	5	5	200
+AS	S	Hoi An	nearby	52	52	24	27	200
+NA	L	Los Angeles	resolve-place	8	8	7	7	200
+NA	L	Los Angeles	geocode	59	59	6	6	200
+NA	L	Los Angeles	forecast	162	167	7	11	200
+NA	L	Los Angeles	air-quality	97	98	7	7	200
+NA	L	Los Angeles	alerts	13	13	14	14	200
+NA	L	Los Angeles	nearby	54	54	6	6	200
+NA	M	Austin	resolve-place	6	6	5	5	200
+NA	M	Austin	geocode	8	8	5	5	200
+NA	M	Austin	forecast	219	222	6	6	200
+NA	M	Austin	air-quality	59	59	10	10	200
+NA	M	Austin	alerts	9	9	8	8	200
+NA	M	Austin	nearby	77	77	33	33	200
+NA	S	Sedona	resolve-place	7	7	5	5	200
+NA	S	Sedona	geocode	7	7	6	7	200
+NA	S	Sedona	forecast	379	385	9	13	200
+NA	S	Sedona	air-quality	5	5	6	6	429
+NA	S	Sedona	alerts	13	14	5	5	200
+NA	S	Sedona	nearby	34	34	6	6	200
+SA	L	São Paulo	resolve-place	7	7	7	7	200
+SA	L	São Paulo	geocode	130	130	5	5	200
+SA	L	São Paulo	forecast	199	204	11	16	200
+SA	L	São Paulo	air-quality	42	42	6	6	200
+SA	L	São Paulo	alerts	22	22	6	6	200
+SA	L	São Paulo	nearby	29	29	19	19	200
+SA	M	Rosario	resolve-place	8	8	5	5	200
+SA	M	Rosario	geocode	11	11	7	7	200
+SA	M	Rosario	forecast	203	209	10	16	200
+SA	M	Rosario	air-quality	37	37	7	7	200
+SA	M	Rosario	alerts	6	6	14	15	429
+SA	M	Rosario	nearby	18	18	9	9	200
+SA	S	El Calafate	resolve-place	11	11	7	8	200
+SA	S	El Calafate	geocode	43	44	6	6	200
+SA	S	El Calafate	forecast	236	241	9	12	200
+SA	S	El Calafate	air-quality	5	5	9	9	429
+SA	S	El Calafate	alerts	14	14	11	12	200
+SA	S	El Calafate	nearby	12	12	5	5	200
+AF	L	Cairo	resolve-place	8	8	5	5	200
+AF	L	Cairo	geocode	6	6	7	8	200
+AF	L	Cairo	forecast	192	199	6	6	200
+AF	L	Cairo	air-quality	42	42	6	6	200
+AF	L	Cairo	alerts	15	15	5	6	200
+AF	L	Cairo	nearby	51	51	6	6	200
+AF	L	Casablanca	resolve-place	10	10	7	7	200
+AF	L	Casablanca	geocode	6	7	5	5	200
+AF	L	Casablanca	forecast	198	204	9	17	200
+AF	L	Casablanca	air-quality	5	5	9	10	429
+AF	L	Casablanca	alerts	13	13	6	6	200
+AF	L	Casablanca	nearby	52	53	45	46	200
+AF	S	Chebba	resolve-place	5	6	6	6	429
+AF	S	Chebba	geocode	6	6	10	10	200
+AF	S	Chebba	forecast	232	237	9	13	200
+AF	S	Chebba	air-quality	32	33	6	6	200
+AF	S	Chebba	alerts	13	13	6	6	200
+AF	S	Chebba	nearby	32	32	31	32	200
+OC	L	Sydney	resolve-place	7	7	12	13	200
+OC	L	Sydney	geocode	8	8	6	6	200
+OC	L	Sydney	forecast	6	6	10	14	429
+OC	L	Sydney	air-quality	117	117	6	6	200
+OC	L	Sydney	alerts	14	14	12	12	200
+OC	L	Sydney	nearby	15	15	6	6	200
+OC	M	Geelong	resolve-place	67	67	7	7	200
+OC	M	Geelong	geocode	7	7	8	8	200
+OC	M	Geelong	forecast	200	208	9	13	200
+OC	M	Geelong	air-quality	39	39	10	10	200
+OC	M	Geelong	alerts	21	22	15	15	200
+OC	M	Geelong	nearby	12	12	9	9	200
+OC	S	Arrowtown	resolve-place	86	86	7	8	200
+OC	S	Arrowtown	geocode	8	8	5	5	200
+OC	S	Arrowtown	forecast	215	218	8	12	200
+OC	S	Arrowtown	air-quality	5	5	6	7	429
+OC	S	Arrowtown	alerts	9	9	5	5	200
+OC	S	Arrowtown	nearby	12	12	6	6	200
+EU	M	Warsaw	resolve-place	6	6	7	7	200
+EU	M	Warsaw	geocode	6	6	6	6	200
+EU	M	Warsaw	forecast	151	155	6	6	200
+EU	M	Warsaw	air-quality	76	76	6	6	200
+EU	M	Warsaw	alerts	13	13	5	5	200
+EU	M	Warsaw	nearby	113	113	55	55	200
+AS	L	Mumbai	resolve-place	27	28	6	6	200
+AS	L	Mumbai	geocode	6	6	5	5	200
+AS	L	Mumbai	forecast	203	221	7	11	200
+AS	L	Mumbai	air-quality	38	38	5	5	200
+AS	L	Mumbai	alerts	13	13	10	10	200
+AS	L	Mumbai	nearby	17	17	24	24	429
+NA	L	Mexico City	resolve-place	7	7	6	6	200
+NA	L	Mexico City	geocode	166	166	6	6	200
+NA	L	Mexico City	forecast	2347	2351	11	15	200
+NA	L	Mexico City	air-quality	85	85	6	6	200
+NA	L	Mexico City	alerts	13	13	10	10	200
+NA	L	Mexico City	nearby	5	5	74	74	429
+SA	L	Bogotá	resolve-place	7	7	5	5	200
+SA	L	Bogotá	geocode	10	10	6	6	200
+SA	L	Bogotá	forecast	5	5	9	12	429
+SA	L	Bogotá	air-quality	33	33	6	7	200
+SA	L	Bogotá	alerts	8	8	10	10	200
+SA	L	Bogotá	nearby	5	6	29	29	429
+AF	L	Lagos	resolve-place	23	23	6	6	200
+AF	L	Lagos	geocode	7	7	6	6	200
+AF	L	Lagos	forecast	213	215	5	5	200
+AF	L	Lagos	air-quality	32	32	6	6	200
+AF	L	Lagos	alerts	12	12	9	9	200
+AF	L	Lagos	nearby	37	37	7	7	200
+OC	M	Auckland	resolve-place	10	10	9	9	200
+OC	M	Auckland	geocode	10	10	10	10	200
+OC	M	Auckland	forecast	198	202	5	5	200
+OC	M	Auckland	air-quality	44	44	5	5	200
+OC	M	Auckland	alerts	5	5	12	12	429
+OC	M	Auckland	nearby	14	14	9	9	200
+EU	S	Reykjavík	resolve-place	11	12	7	7	200
+EU	S	Reykjavík	geocode	7	7	5	5	200
+EU	S	Reykjavík	forecast	212	217	9	13	200
+EU	S	Reykjavík	air-quality	35	35	6	6	200
+EU	S	Reykjavík	alerts	14	14	10	10	200
+EU	S	Reykjavík	nearby	5	5	9	9	429
+AS	S	Thimphu	resolve-place	9	9	6	6	200
+AS	S	Thimphu	geocode	6	6	6	6	200
+AS	S	Thimphu	forecast	5	5	8	11	429
+AS	S	Thimphu	air-quality	35	35	5	5	200
+AS	S	Thimphu	alerts	8	8	7	7	429
+AS	S	Thimphu	nearby	124	124	6	6	200
+NA	S	Whitehorse	resolve-place	7	7	6	6	200
+NA	S	Whitehorse	geocode	5	5	6	7	429
+NA	S	Whitehorse	forecast	239	242	5	6	200
+NA	S	Whitehorse	air-quality	31	31	8	8	200
+NA	S	Whitehorse	alerts	18	18	5	5	200
+NA	S	Whitehorse	nearby	18	18	6	6	200
+SA	S	Punta Arenas	resolve-place	7	7	7	7	200
+SA	S	Punta Arenas	geocode	5	5	7	7	429
+SA	S	Punta Arenas	forecast	680	689	12	22	200
+SA	S	Punta Arenas	air-quality	49	49	9	9	200
+SA	S	Punta Arenas	alerts	20	20	10	10	200
+SA	S	Punta Arenas	nearby	8	8	5	5	200
+AF	M	Windhoek	resolve-place	7	7	7	7	200
+AF	M	Windhoek	geocode	8	8	7	7	200
+AF	M	Windhoek	forecast	297	301	6	6	200
+AF	M	Windhoek	air-quality	61	62	6	6	200
+AF	M	Windhoek	alerts	10	10	6	6	200
+AF	M	Windhoek	nearby	13	14	13	13	200
+OC	S	Alice Springs	resolve-place	7	7	6	7	200
+OC	S	Alice Springs	geocode	96	96	6	6	200
+OC	S	Alice Springs	forecast	189	193	7	10	200
+OC	S	Alice Springs	air-quality	38	38	5	5	200
+OC	S	Alice Springs	alerts	11	12	5	6	200
+OC	S	Alice Springs	nearby	11	11	9	9	200

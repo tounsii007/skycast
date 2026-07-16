@@ -37,7 +37,12 @@ public class OpenMeteoForecastProvider implements ForecastProvider {
 
     @Override
     public ProviderForecast fetch(double lat, double lon) {
-        JsonNode root = client.forecast(lat, lon);
+        return fetch(lat, lon, null);
+    }
+
+    @Override
+    public ProviderForecast fetch(double lat, double lon, String tz) {
+        JsonNode root = client.forecast(lat, lon, tz);
         JsonNode c = root.get("current");
         JsonNode h = root.get("hourly");
         JsonNode dy = root.get("daily");

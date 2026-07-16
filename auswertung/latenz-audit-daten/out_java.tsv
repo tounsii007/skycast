@@ -1,0 +1,109 @@
+continent	size	city	endpoint	cold_ttfb	cold_total	warm_ttfb	warm_total	http
+EU	L	London	resolve-place	10	11	8	9	200
+EU	L	London	geocode	135	135	7	7	200
+EU	L	London	forecast	180	190	8	12	200
+EU	L	London	air-quality	159	159	10	10	200
+EU	L	London	alerts	14	15	12	12	200
+EU	L	London	nearby	112	113	64	64	200
+EU	M	München	resolve-place	8	8	10	10	200
+EU	M	München	geocode	8	8	6	6	200
+EU	M	München	forecast	154	157	7	10	200
+EU	M	München	air-quality	36	36	6	7	200
+EU	M	München	alerts	22	22	9	9	200
+EU	M	München	nearby	452	452	167	167	200
+EU	S	Kiruna	resolve-place	9	10	5	6	200
+EU	S	Kiruna	geocode	36	36	6	6	200
+EU	S	Kiruna	forecast	6	6	12	16	429
+EU	S	Kiruna	air-quality	41	41	5	5	200
+EU	S	Kiruna	alerts	10	10	9	9	200
+EU	S	Kiruna	nearby	12	12	5	5	200
+AS	L	Tokyo	resolve-place	11	11	9	9	200
+AS	L	Tokyo	geocode	5	5	6	6	429
+AS	L	Tokyo	forecast	8	10	6	6	200
+AS	L	Tokyo	air-quality	36	36	6	6	200
+AS	L	Tokyo	alerts	12	12	8	8	200
+AS	L	Tokyo	nearby	5	5	36	36	429
+AS	M	Chiang Mai	resolve-place	9	10	5	5	200
+AS	M	Chiang Mai	geocode	37	38	6	7	200
+AS	M	Chiang Mai	forecast	243	244	8	9	200
+AS	M	Chiang Mai	air-quality	36	36	6	6	200
+AS	M	Chiang Mai	alerts	13	13	10	10	200
+AS	M	Chiang Mai	nearby	37	37	32	32	200
+AS	S	Hoi An	resolve-place	8	8	6	6	200
+AS	S	Hoi An	geocode	44	44	6	6	200
+AS	S	Hoi An	forecast	4	4	17	19	429
+AS	S	Hoi An	air-quality	45	45	5	6	200
+AS	S	Hoi An	alerts	11	15	8	8	200
+AS	S	Hoi An	nearby	5	5	22	22	429
+NA	L	Los Angeles	resolve-place	9	9	6	6	200
+NA	L	Los Angeles	geocode	34	34	5	5	200
+NA	L	Los Angeles	forecast	151	153	8	9	200
+NA	L	Los Angeles	air-quality	40	40	5	5	200
+NA	L	Los Angeles	alerts	36	36	8	8	200
+NA	L	Los Angeles	nearby	5	5	27	27	429
+NA	M	Austin	resolve-place	8	8	6	6	200
+NA	M	Austin	geocode	6	6	7	7	429
+NA	M	Austin	forecast	233	233	5	5	200
+NA	M	Austin	air-quality	37	38	7	7	200
+NA	M	Austin	alerts	5	5	8	9	429
+NA	M	Austin	nearby	44	45	6	6	200
+NA	S	Sedona	resolve-place	7	8	6	6	200
+NA	S	Sedona	geocode	34	35	7	7	200
+NA	S	Sedona	forecast	5	6	8	9	429
+NA	S	Sedona	air-quality	45	45	5	5	200
+NA	S	Sedona	alerts	8	8	7	7	200
+NA	S	Sedona	nearby	6	6	28	28	429
+SA	L	São Paulo	resolve-place	10	10	6	6	200
+SA	L	São Paulo	geocode	36	37	6	6	200
+SA	L	São Paulo	forecast	6	6	8	9	429
+SA	L	São Paulo	air-quality	34	35	6	6	200
+SA	L	São Paulo	alerts	11	12	5	5	200
+SA	L	São Paulo	nearby	16	16	18	18	200
+SA	M	Rosario	resolve-place	8	8	7	7	200
+SA	M	Rosario	geocode	41	41	6	6	200
+SA	M	Rosario	forecast	219	221	8	9	200
+SA	M	Rosario	air-quality	5	5	6	6	429
+SA	M	Rosario	alerts	8	9	7	7	200
+SA	M	Rosario	nearby	13	13	10	10	200
+SA	S	El Calafate	resolve-place	5	5	9	9	429
+SA	S	El Calafate	geocode	42	42	6	6	200
+SA	S	El Calafate	forecast	357	359	36	38	200
+SA	S	El Calafate	air-quality	38	39	6	6	200
+SA	S	El Calafate	alerts	7	7	9	9	200
+SA	S	El Calafate	nearby	6	6	8	8	429
+AF	L	Cairo	resolve-place	7	8	10	10	200
+AF	L	Cairo	geocode	40	40	6	6	200
+AF	L	Cairo	forecast	183	185	7	9	200
+AF	L	Cairo	air-quality	42	42	6	6	200
+AF	L	Cairo	alerts	9	9	8	8	200
+AF	L	Cairo	nearby	40	40	35	35	200
+AF	M	Casablanca	resolve-place	9	9	7	8	200
+AF	M	Casablanca	geocode	184	184	7	7	200
+AF	M	Casablanca	forecast	206	208	7	8	200
+AF	M	Casablanca	air-quality	37	37	5	5	200
+AF	M	Casablanca	alerts	11	11	10	10	200
+AF	M	Casablanca	nearby	46	46	6	6	200
+AF	S	Chebba	resolve-place	12	12	8	8	200
+AF	S	Chebba	geocode	49	49	7	7	200
+AF	S	Chebba	forecast	186	191	11	21	200
+AF	S	Chebba	air-quality	37	38	6	6	200
+AF	S	Chebba	alerts	71	71	5	5	200
+AF	S	Chebba	nearby	36	36	34	34	200
+OC	L	Sydney	resolve-place	9	9	6	6	200
+OC	L	Sydney	geocode	34	35	7	7	200
+OC	L	Sydney	forecast	154	156	9	13	200
+OC	L	Sydney	air-quality	57	57	6	6	200
+OC	L	Sydney	alerts	13	13	9	9	200
+OC	L	Sydney	nearby	14	14	6	6	200
+OC	M	Geelong	resolve-place	8	8	7	7	200
+OC	M	Geelong	geocode	45	45	6	6	200
+OC	M	Geelong	forecast	237	240	8	10	200
+OC	M	Geelong	air-quality	32	33	6	6	200
+OC	M	Geelong	alerts	13	13	12	12	200
+OC	M	Geelong	nearby	14	14	7	7	200
+OC	S	Arrowtown	resolve-place	9	9	6	6	200
+OC	S	Arrowtown	geocode	37	38	10	10	200
+OC	S	Arrowtown	forecast	6	6	12	13	429
+OC	S	Arrowtown	air-quality	34	34	6	6	200
+OC	S	Arrowtown	alerts	9	9	8	9	200
+OC	S	Arrowtown	nearby	6	6	10	10	429

@@ -5,6 +5,7 @@ import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { seoRobots } from "@/lib/seo/robots";
+import { isPollenCoverage } from "@/lib/pollen-region";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -32,7 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = cityPath(city).replace("/weather/", "/pollen/");
   const canonical = `${SITE_URL}${path}`;
   return {
-    robots: seoRobots(city.pop),
+    // Pollen is CAMS-Europe-only: outside the domain (e.g. the Canary Islands) Open-Meteo returns
+    // all-null, so the page is thin "no data" content — noindex it rather than let it compete.
+    robots: isPollenCoverage(city.lat, city.lon) ? seoRobots(city.pop) : { index: false, follow: true },
     title,
     description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },

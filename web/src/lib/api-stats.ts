@@ -6,19 +6,28 @@
 //     The wrapper records ONE in-memory increment per call — O(1), no I/O on the
 //     request path, so it adds ~nothing to latency even for the hottest routes
 //     (e.g. /api/tiles serves map tiles at high QPS).
-//   • Counts are kept as BigInt in memory and BIGINT in Postgres, so they never
-//     overflow (a JS number loses integer precision past 2^53 ≈ 9e15; BigInt/BIGINT
-//     go to 9.2e18 — effectively unbounded for call counters).
+//   • Counts are kept as BigInt in memory (a JS number loses integer precision past
+//     2^53 ≈ 9e15) and BIGINT in Postgres, so they never overflow.
 //   • A batched background flush (every FLUSH_MS, or early once a bucket crosses
-//     FLUSH_THRESHOLD) folds the in-memory deltas into Postgres with an additive
-//     UPSERT. So N server instances each flush their own delta and the DB row is the
-//     true global total — correct across horizontal scaling, no per-request DB write.
-//   • On a flush failure (DB blip) the snapshot is merged back into `pending`, so no
-//     counts are lost; counting is always best-effort and NEVER throws into a request.
+//     FLUSH_THRESHOLD) folds the in-memory deltas into the Java telemetry store with
+//     an additive UPSERT. So N server instances each flush their own delta and the DB
+//     row is the true global total — correct across horizontal scaling, no per-request
+//     DB write.
+//   • On a flush failure (backend blip) the snapshot is merged back into `pending`, so
+//     no counts are lost; counting is always best-effort and NEVER throws into a request.
 //
-// SERVER-ONLY: imports the pg pool. Never import from a "use client" module.
+// JAVA-ONLY: writes/reads go exclusively through the Java backend (lib/api/stats →
+// /api/v1/stats/*). The Next.js tier holds NO Postgres connection. SERVER-ONLY — never
+// import from a "use client" module.
 // ─────────────────────────────────────────────────────────────────────────────
-import { query } from "./db/pool";
+import {
+  recordApiStats,
+  recordViewStats,
+  getApiStats,
+  getViewStats as getViewStatsApi,
+  type ApiDeltaJson,
+  type ViewDeltaJson,
+} from "./api/stats";
 
 type Delta = { calls: bigint; errs: bigint; totalMs: number; last: number };
 
@@ -35,7 +44,6 @@ const FLUSH_THRESHOLD = BigInt(500); // flush early if any single bucket gets th
 
 let flushTimer: ReturnType<typeof setInterval> | null = null;
 let flushing = false;
-let tableReady = false;
 
 function bucket(k: string): Delta {
   let d = pending.get(k);
@@ -68,31 +76,6 @@ export function recordApiCall(endpoint: string, method: string, ok: boolean, ms:
   if (d.calls >= FLUSH_THRESHOLD) void flush();
 }
 
-async function ensureTable(): Promise<void> {
-  if (tableReady) return;
-  await query(`
-    CREATE TABLE IF NOT EXISTS api_stats (
-      endpoint     TEXT        NOT NULL,
-      method       TEXT        NOT NULL,
-      call_count   BIGINT      NOT NULL DEFAULT 0,
-      err_count    BIGINT      NOT NULL DEFAULT 0,
-      total_ms     BIGINT      NOT NULL DEFAULT 0,
-      first_called TIMESTAMPTZ NOT NULL DEFAULT now(),
-      last_called  TIMESTAMPTZ NOT NULL DEFAULT now(),
-      PRIMARY KEY (endpoint, method)
-    )
-  `);
-  await query(`
-    CREATE TABLE IF NOT EXISTS view_stats (
-      view       TEXT        PRIMARY KEY,
-      hit_count  BIGINT      NOT NULL DEFAULT 0,
-      first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
-      last_seen  TIMESTAMPTZ NOT NULL DEFAULT now()
-    )
-  `);
-  tableReady = true;
-}
-
 /**
  * Record one frontend view hit (every page view, session-independent). Hot path —
  * synchronous, never throws. `view` is a normalized screen name.
@@ -109,9 +92,38 @@ export function recordView(view: string): void {
   if (d.hits >= FLUSH_THRESHOLD) void flush();
 }
 
+/** Merge a failed api snapshot back into `pending` (additive), so no counts are lost. */
+function restoreApi(snapshot: Array<[string, Delta]>): void {
+  for (const [k, d] of snapshot) {
+    const cur = pending.get(k);
+    if (cur) {
+      cur.calls += d.calls;
+      cur.errs += d.errs;
+      cur.totalMs += d.totalMs;
+      cur.last = Math.max(cur.last, d.last);
+    } else {
+      pending.set(k, d);
+    }
+  }
+}
+
+/** Merge a failed view snapshot back into `pendingViews` (additive). */
+function restoreViews(snapshot: Array<[string, ViewDelta]>): void {
+  for (const [view, d] of snapshot) {
+    const cur = pendingViews.get(view);
+    if (cur) {
+      cur.hits += d.hits;
+      cur.last = Math.max(cur.last, d.last);
+    } else {
+      pendingViews.set(view, d);
+    }
+  }
+}
+
 /**
- * Fold all in-memory deltas into Postgres with an additive UPSERT, then clear them.
- * Safe to call concurrently (guarded) and on demand. On error, deltas are restored.
+ * Fold all in-memory deltas into the Java telemetry store with an additive UPSERT, then
+ * clear them. Safe to call concurrently (guarded) and on demand. On failure the deltas are
+ * restored so the next tick retries them — flushing is best-effort and never throws.
  */
 export async function flush(): Promise<void> {
   if (flushing || (pending.size === 0 && pendingViews.size === 0)) return;
@@ -121,57 +133,35 @@ export async function flush(): Promise<void> {
   const viewSnapshot = [...pendingViews.entries()];
   pending.clear();
   pendingViews.clear();
+  let apiOk = true;
+  let viewOk = true;
   try {
-    await ensureTable();
-    for (const [k, d] of snapshot) {
-      const i = k.indexOf(SEP);
-      const endpoint = k.slice(0, i);
-      const method = k.slice(i + 1);
-      await query(
-        `INSERT INTO api_stats (endpoint, method, call_count, err_count, total_ms, last_called)
-           VALUES ($1, $2, $3, $4, $5, to_timestamp($6 / 1000.0))
-         ON CONFLICT (endpoint, method) DO UPDATE SET
-           call_count  = api_stats.call_count + EXCLUDED.call_count,
-           err_count   = api_stats.err_count  + EXCLUDED.err_count,
-           total_ms    = api_stats.total_ms   + EXCLUDED.total_ms,
-           last_called = GREATEST(api_stats.last_called, EXCLUDED.last_called)`,
-        [endpoint, method, d.calls.toString(), d.errs.toString(), Math.round(d.totalMs), d.last],
-      );
+    if (snapshot.length) {
+      const rows: ApiDeltaJson[] = snapshot.map(([k, d]) => {
+        const i = k.indexOf(SEP);
+        return {
+          endpoint: k.slice(0, i),
+          method: k.slice(i + 1),
+          calls: Number(d.calls),
+          errs: Number(d.errs),
+          totalMs: Math.round(d.totalMs),
+          last: d.last,
+        };
+      });
+      apiOk = await recordApiStats(rows);
     }
-    for (const [view, d] of viewSnapshot) {
-      await query(
-        `INSERT INTO view_stats (view, hit_count, last_seen)
-           VALUES ($1, $2, to_timestamp($3 / 1000.0))
-         ON CONFLICT (view) DO UPDATE SET
-           hit_count = view_stats.hit_count + EXCLUDED.hit_count,
-           last_seen = GREATEST(view_stats.last_seen, EXCLUDED.last_seen)`,
-        [view, d.hits.toString(), d.last],
-      );
+    if (viewSnapshot.length) {
+      const rows: ViewDeltaJson[] = viewSnapshot.map(([view, d]) => ({ view, hits: Number(d.hits), last: d.last }));
+      viewOk = await recordViewStats(rows);
     }
-  } catch (e) {
-    // DB unavailable — merge both snapshots back so no counts are lost; retry next tick.
-    for (const [k, d] of snapshot) {
-      const cur = pending.get(k);
-      if (cur) {
-        cur.calls += d.calls;
-        cur.errs += d.errs;
-        cur.totalMs += d.totalMs;
-        cur.last = Math.max(cur.last, d.last);
-      } else {
-        pending.set(k, d);
-      }
-    }
-    for (const [view, d] of viewSnapshot) {
-      const cur = pendingViews.get(view);
-      if (cur) {
-        cur.hits += d.hits;
-        cur.last = Math.max(cur.last, d.last);
-      } else {
-        pendingViews.set(view, d);
-      }
-    }
-    console.warn(`[api-stats] flush deferred: ${(e as Error).message}`);
+  } catch {
+    apiOk = false;
+    viewOk = false;
   } finally {
+    // Backend unavailable — merge each unsent snapshot back so no counts are lost; retry next tick.
+    if (!apiOk) restoreApi(snapshot);
+    if (!viewOk) restoreViews(viewSnapshot);
+    if (!apiOk || !viewOk) console.warn("[api-stats] flush deferred: telemetry backend unavailable");
     flushing = false;
   }
 }
@@ -210,19 +200,11 @@ export interface EndpointStat {
   lastCalled: string | null;
 }
 
-interface DbRow {
-  endpoint: string;
-  method: string;
-  call_count: string;
-  err_count: string;
-  total_ms: string;
-  first_called: Date | string | null;
-  last_called: Date | string | null;
-}
-
 /**
  * Full statistics, per endpoint+method, plus aggregate totals. Force-flushes pending
- * in-memory deltas first so the numbers are current to the moment of the call.
+ * in-memory deltas first so the numbers are current to the moment of the call. Reads come
+ * solely from the Java store; a backend outage throws (the route surfaces 503) — there is
+ * no Postgres fallback.
  */
 export async function getStats(): Promise<{
   generatedAt: string;
@@ -230,39 +212,9 @@ export async function getStats(): Promise<{
   endpoints: EndpointStat[];
 }> {
   await flush().catch(() => {});
-  await ensureTable().catch(() => {});
-  const rows = await query<DbRow>(
-    `SELECT endpoint, method, call_count, err_count, total_ms, first_called, last_called
-       FROM api_stats
-      ORDER BY call_count DESC, endpoint ASC`,
-  );
-
-  let totalCalls = BigInt(0);
-  let totalErrors = BigInt(0);
-  const endpoints: EndpointStat[] = rows.map((r) => {
-    const calls = BigInt(r.call_count);
-    const errors = BigInt(r.err_count);
-    const totalMs = BigInt(r.total_ms);
-    totalCalls += calls;
-    totalErrors += errors;
-    const asIso = (v: Date | string | null) => (v == null ? null : new Date(v).toISOString());
-    return {
-      endpoint: r.endpoint,
-      method: r.method,
-      calls: calls.toString(),
-      errors: errors.toString(),
-      errorRate: calls > BigInt(0) ? Number(errors) / Number(calls) : 0,
-      avgMs: calls > BigInt(0) ? Math.round(Number(totalMs) / Number(calls)) : 0,
-      firstCalled: asIso(r.first_called),
-      lastCalled: asIso(r.last_called),
-    };
-  });
-
-  return {
-    generatedAt: new Date().toISOString(),
-    totals: { calls: totalCalls.toString(), errors: totalErrors.toString(), endpoints: endpoints.length },
-    endpoints,
-  };
+  const j = await getApiStats();
+  if (!j) throw new Error("telemetry backend unavailable");
+  return j;
 }
 
 export interface ViewStat {
@@ -273,16 +225,9 @@ export interface ViewStat {
   lastSeen: string | null;
 }
 
-interface ViewRow {
-  view: string;
-  hit_count: string;
-  first_seen: Date | string | null;
-  last_seen: Date | string | null;
-}
-
 /**
  * Frontend view statistics — which screens are most visited (session-independent).
- * Force-flushes pending hits first so the numbers are current.
+ * Force-flushes pending hits first so the numbers are current. Java-only; throws on outage.
  */
 export async function getViewStats(): Promise<{
   generatedAt: string;
@@ -290,26 +235,7 @@ export async function getViewStats(): Promise<{
   views: ViewStat[];
 }> {
   await flush().catch(() => {});
-  await ensureTable().catch(() => {});
-  const rows = await query<ViewRow>(
-    `SELECT view, hit_count, first_seen, last_seen FROM view_stats ORDER BY hit_count DESC, view ASC`,
-  );
-  let total = BigInt(0);
-  for (const r of rows) total += BigInt(r.hit_count);
-  const asIso = (v: Date | string | null) => (v == null ? null : new Date(v).toISOString());
-  const views: ViewStat[] = rows.map((r) => {
-    const hits = BigInt(r.hit_count);
-    return {
-      view: r.view,
-      hits: hits.toString(),
-      share: total > BigInt(0) ? Number(hits) / Number(total) : 0,
-      firstSeen: asIso(r.first_seen),
-      lastSeen: asIso(r.last_seen),
-    };
-  });
-  return {
-    generatedAt: new Date().toISOString(),
-    totals: { hits: total.toString(), views: views.length },
-    views,
-  };
+  const j = await getViewStatsApi();
+  if (!j) throw new Error("telemetry backend unavailable");
+  return j;
 }

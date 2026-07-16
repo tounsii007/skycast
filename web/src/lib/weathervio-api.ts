@@ -60,6 +60,7 @@ export async function backendForecast(
   lat: number,
   lon: number,
   signal?: AbortSignal,
+  tz?: string,
 ): Promise<Forecast | null> {
   if (!BASE) return null; // no backend configured → caller uses the direct API
   try {
@@ -68,7 +69,11 @@ export async function backendForecast(
     // manual setTimeout + AbortController.
     const budget = AbortSignal.timeout(4000);
     const sig = signal ? anySignal([signal, budget]) : budget;
-    const res = await fetch(`${BASE}/forecast?lat=${lat}&lon=${lon}`, { signal: sig });
+    // Forward the place's IANA zone so the backend's MET Norway fallback can bucket in the correct
+    // (DST-aware) zone; harmless if the backend ignores it. The caller additionally overrides the
+    // returned timezone with this zone, so the live clock is correct regardless.
+    const tzParam = tz ? `&tz=${encodeURIComponent(tz)}` : "";
+    const res = await fetch(`${BASE}/forecast?lat=${lat}&lon=${lon}${tzParam}`, { signal: sig });
     if (!res.ok) return null;
     return map((await res.json()) as RawBackend);
   } catch {

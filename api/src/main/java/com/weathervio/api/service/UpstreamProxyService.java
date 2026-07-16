@@ -4,6 +4,7 @@ import com.weathervio.api.exception.UpstreamException;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -56,14 +57,67 @@ public class UpstreamProxyService {
      * so the caller sees the real upstream status; only connection-level failures throw (and are then
      * retried / circuit-broken).
      */
-    /** Upper bound on the forwarded query string. The upstreams are keyed to our User-Agent
-     *  (MET Norway ToS etc.), so an unbounded query is an amplification lever; 512 chars is
-     *  well above any legitimate forecast request. */
-    private static final int MAX_QUERY_LEN = 512;
+    /** Upper bound on the forwarded query string — a bound against a truly abusive megabyte query,
+     *  NOT a per-request cap. It must fit LEGITIMATE multi-location requests: the SEO country /
+     *  countries grids batch up to ~200 coordinates into ONE Open-Meteo forecast call
+     *  (latitude=…,…,… &longitude=…,…,…), which runs ~3–4 KB. The old 512 rejected any batch past
+     *  ~35 cities with a 400, so France's 60-city grid fell back to the slow per-city MET Norway
+     *  path and only the first chunk got temperatures. 8 KB (~570 coords) keeps a sane bound while
+     *  letting the efficient single-request batch through (fewer upstream calls = better quota). */
+    private static final int MAX_QUERY_LEN = 8192;
 
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
     public ResponseEntity<String> fetch(Host host, String query) {
+        return doFetch(host, query);
+    }
+
+    /**
+     * Cached ERA5 archive passthrough. The climatology date ranges the SEO climate / best-time
+     * pages request are FIXED and immutable, so a 7-day cache (see application.yml) keeps them warm
+     * across ALL frontend replicas and survives frontend redeploys — the frontend's own in-memory
+     * brief cache is per-replica and lost on restart, which is why a cold archive pull (~5–6 s each)
+     * was showing up on every deploy. Keyed by the raw query; only 2xx bodies are cached (a 429/5xx
+     * must not be pinned). Same resilience wrappers as {@link #fetch}. */
+    @Cacheable(cacheNames = "om-archive", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchArchive(String query) {
+        return doFetch(Host.ARCHIVE, query);
+    }
+
+    /**
+     * Cached Open-Meteo FORECAST passthrough. Unlike the archive this data changes, so a SHORT TTL
+     * (application.yml). Its value is de-duping BURSTY cold renders — a crawler sweep, both frontend
+     * replicas rendering the same city, or an ISR-revalidation storm — into one upstream call, which
+     * spares Open-Meteo's easily-exhausted keyless daily quota and keeps the circuit breaker closed
+     * so real traffic isn't pushed onto the slower MET Norway path. Keyed by the raw query (a single
+     * coordinate OR a multi-location batch); only 2xx bodies cached. */
+    @Cacheable(cacheNames = "om-forecast-pass", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchForecastPass(String query) {
+        return doFetch(Host.FORECAST, query);
+    }
+
+    /**
+     * Cached Open-Meteo AIR-QUALITY passthrough — the SOLE pollen source (CAMS Europe; MET Norway has
+     * no pollen). Short TTL (data changes). De-dupes bursty pollen/AQI renders into one upstream call
+     * so fewer requests hit the easily-throttled air-quality quota, whose 429s otherwise render an
+     * empty "keine Pollendaten" page that ISR then caches. Keyed by the raw query; only 2xx cached. */
+    @Cacheable(cacheNames = "om-air-pass", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchAirPass(String query) {
+        return doFetch(Host.AIR_QUALITY, query);
+    }
+
+    /** Shared upstream GET — kept private (no self-invocation proxy loss): both the plain
+     *  {@link #fetch} and the cached {@link #fetchArchive} call it after their own AOP wrappers. */
+    private ResponseEntity<String> doFetch(Host host, String query) {
         if (query != null && query.length() > MAX_QUERY_LEN) {
             return ResponseEntity.badRequest().body("{\"error\":\"query_too_long\"}");
         }

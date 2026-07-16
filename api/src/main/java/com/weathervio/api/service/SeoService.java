@@ -3,6 +3,8 @@ package com.weathervio.api.service;
 import com.weathervio.api.dto.CityCursor;
 import com.weathervio.api.dto.CityPage;
 import com.weathervio.api.dto.CityParam;
+import com.weathervio.api.dto.CountryAnchorDto;
+import com.weathervio.api.dto.CountryCoverageDto;
 import com.weathervio.api.dto.CountryDetailDto;
 import com.weathervio.api.dto.PlaceDto;
 import com.weathervio.api.dto.RegionRefDto;
@@ -191,5 +193,27 @@ public class SeoService {
 
     public List<CityCursor> cityChunkBoundaries(int chunkSize) {
         return places.cityChunkBoundaries(chunkSize, sitemapMinPop());
+    }
+
+    // ── Map selection ────────────────────────────────────────────────────────────
+    public List<PlaceDto> placesInView(double s, double n, double w, double e, long minPop, int cap) {
+        return places.placesInView(s, n, w, e, minPop, cap);
+    }
+
+    public List<CountryAnchorDto> countryAnchors() {
+        return places.countryAnchors();
+    }
+
+    public List<PlaceDto> primaryCityPerCountry() {
+        return places.primaryCityPerCountry();
+    }
+
+    // ── SEO inventory (dashboard denominator) ─────────────────────────────────────
+    public List<CountryCoverageDto> topCountryCoverage(long minPop, int limit) {
+        return places.topCountryCoverage(Math.max(1, minPop), limit);
+    }
+
+    public int distinctIndexableCountries(long minPop) {
+        return places.distinctIndexableCountries(Math.max(1, minPop));
     }
 }

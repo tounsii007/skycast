@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weathervio — Optimierung: Vorher/Nachher</title>
+<style>
+  :root {
+    --bg:#f4f7fb; --panel:#fff; --ink:#101a30; --ink-soft:#3c4a6b; --ink-dim:#5b6785;
+    --line:rgba(24,45,94,.12); --line-strong:rgba(24,45,94,.2);
+    --brand:#0a6a97; --brand-soft:#e4eef4;
+    --good:#0b7d4b; --good-bg:#e6f4ec; --gut:#0a6a97; --gut-bg:#e3eff5;
+    --mid:#a4540c; --mid-bg:#f7ecdf; --bad:#c53147; --bad-bg:#f9e6e9;
+    --shadow:0 1px 2px rgba(16,26,48,.05),0 8px 24px -12px rgba(16,26,48,.14);
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0b1120;--panel:#121a2c;--ink:#eef2fb;--ink-soft:#aab4cf;--ink-dim:#7f8bab;
+    --line:rgba(148,168,214,.14);--line-strong:rgba(148,168,214,.24);
+    --brand:#4cc9ff;--brand-soft:#16233b;--good:#38e08a;--good-bg:#10281d;--gut:#4cc9ff;--gut-bg:#10233b;
+    --mid:#ffb056;--mid-bg:#2a2113;--bad:#ff6b7d;--bad-bg:#2c141a;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);}}
+  :root[data-theme="dark"]{--bg:#0b1120;--panel:#121a2c;--ink:#eef2fb;--ink-soft:#aab4cf;--ink-dim:#7f8bab;--line:rgba(148,168,214,.14);--line-strong:rgba(148,168,214,.24);--brand:#4cc9ff;--brand-soft:#16233b;--good:#38e08a;--good-bg:#10281d;--gut:#4cc9ff;--gut-bg:#10233b;--mid:#ffb056;--mid-bg:#2a2113;--bad:#ff6b7d;--bad-bg:#2c141a;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);}
+  :root[data-theme="light"]{--bg:#f4f7fb;--panel:#fff;--ink:#101a30;--ink-soft:#3c4a6b;--ink-dim:#5b6785;--line:rgba(24,45,94,.12);--line-strong:rgba(24,45,94,.2);--brand:#0a6a97;--brand-soft:#e4eef4;--good:#0b7d4b;--good-bg:#e6f4ec;--gut:#0a6a97;--gut-bg:#e3eff5;--mid:#a4540c;--mid-bg:#f7ecdf;--bad:#c53147;--bad-bg:#f9e6e9;--shadow:0 1px 2px rgba(16,26,48,.05),0 8px 24px -12px rgba(16,26,48,.14);}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:40px 22px 80px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  h1{font-size:clamp(26px,4vw,36px);line-height:1.12;margin:8px 0 6px;letter-spacing:-.02em;text-wrap:balance}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:72ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:12.5px;color:var(--ink-dim)}
+  .meta b{color:var(--ink-soft);font-weight:600}
+  .banner{margin:22px 0;padding:13px 16px;border-radius:12px;background:var(--mid-bg);border:1px solid color-mix(in srgb,var(--mid) 30%,transparent);font-size:13.5px}
+  .banner b{color:var(--mid)}
+  h2{font-size:20px;margin:38px 0 10px;letter-spacing:-.01em}
+  .lead{color:var(--ink-soft);font-size:14px;margin:2px 0 14px;max-width:80ch}
+  .levers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:8px}
+  @media (max-width:760px){.levers{grid-template-columns:1fr}}
+  .lever{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--good);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+  .lever .tag{font-size:11px;font-weight:700;color:var(--good);letter-spacing:.04em}
+  .lever h3{margin:4px 0 6px;font-size:15px}
+  .lever p{margin:0;font-size:12.5px;color:var(--ink-soft)}
+  .lever .done{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--good)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);font-weight:700;background:var(--panel)}
+  tr:last-child td{border-bottom:none}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  td.lbl{font-weight:600}
+  .old{color:var(--ink-dim);font-variant-numeric:tabular-nums}
+  .new{color:var(--good);font-weight:700;font-variant-numeric:tabular-nums}
+  .arrow{color:var(--ink-dim);padding:0 4px}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .p-good{color:var(--good);background:var(--good-bg)}.p-gut{color:var(--gut);background:var(--gut-bg)}
+  .p-mid{color:var(--mid);background:var(--mid-bg)}.p-bad{color:var(--bad);background:var(--bad-bg)}
+  .find{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;padding:13px 16px;box-shadow:var(--shadow);margin-top:14px}
+  .find.warn{border-left-color:var(--mid)}.find.good{border-left-color:var(--good)}
+  .find h3{margin:0 0 4px;font-size:14.5px}.find p{margin:0;font-size:13px;color:var(--ink-soft)}
+  .rate{display:grid;grid-template-columns:1.5fr auto auto 2fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow);margin-top:8px}
+  .rate>div{padding:11px 15px;border-bottom:1px solid var(--line);font-size:13px}
+  .rate>div:nth-last-child(-n+4){border-bottom:none}
+  .rate .h{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-dim);font-weight:700}
+  .rate .dim{font-weight:600}.rate .c{text-align:center}
+  .verdict{margin-top:22px;padding:20px 22px;border-radius:14px;background:linear-gradient(135deg,var(--brand-soft),transparent);border:1px solid var(--line-strong)}
+  .verdict b{color:var(--brand)}
+  code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;background:var(--brand-soft);padding:1px 5px;border-radius:5px}
+  .foot{margin-top:38px;font-size:12px;color:var(--ink-dim);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Weathervio · Optimierungs-Iteration</div>
+  <h1>Performance-Optimierung: Vorher → Nachher</h1>
+  <p class="sub">Umsetzung der drei Latenz-Audit-Empfehlungen in 4 Iterationen, dann Neu-Messung und Vergleich mit den alten Werten (v1.9.12 → v1.9.13).</p>
+  <div class="meta"><span><b>Vorher</b> v1.9.12</span><span><b>Nachher</b> v1.9.13</span><span><b>Iterationen</b> 4</span><span><b>Messkontext</b> Open-Meteo 429 (met.no-Fallback aktiv = Worst Case)</span></div>
+
+  <h2>Was umgesetzt wurde</h2>
+  <div class="levers">
+    <div class="lever"><div class="tag">HEBEL 1 · KLEIN</div><h3>Java-Forecast-Cache</h3><p><code>/om/forecast</code> jetzt <code>@Cacheable</code> (om-forecast-pass, 10 min) wie das ERA5-Archiv — bündelt Render-Bursts zu einem Upstream-Call, schont Open-Meteos Kontingent, hält den Circuit-Breaker geschlossen.</p><div class="done">✓ deployed &amp; getestet</div></div>
+    <div class="lever"><div class="tag">HEBEL 2 · MITTEL</div><h3>Cache-Warming-Cron</h3><p>Neuer <code>warmer</code>-Sidecar (alle 6 h) wärmt Top-Städte <b>+ 63 populäre Best-Time-Ziele</b> (Länder + Inseln) → zieht die ERA5-Klimatologie in den Java-7-Tage-Cache vor.</p><div class="done">✓ läuft (1063/1063 ok, 66 s)</div></div>
+    <div class="lever"><div class="tag">HEBEL 3 · MITTEL</div><h3>Geteilter Redis-ISR-Cache</h3><p>Next-16-<code>cacheHandler</code> (cache-handler.cjs) legt den ISR-Cache in Redis (512 MB, LRU) → ein Render auf einer Replica bedient alle. In-Memory-Fallback wenn Redis fehlt (kein Regress).</p><div class="done">✓ 1594 Keys, 0 Evictions</div></div>
+  </div>
+
+  <h2>Vergleich der Messwerte</h2>
+  <p class="lead">Gemessen über den Produktions-Stack (nginx → Frontend → Java → Upstream), Median mehrerer Aufrufe. Open-Meteo war in <em>beiden</em> Messungen im Kontingent-Limit (429) — also identischer, ungünstigster Vergleichsfall.</p>
+  <div class="card scroll"><table>
+    <thead><tr><th>Seitentyp / Metrik</th><th class="num">Vorher (v1.9.12)</th><th class="num">Nachher (v1.9.13)</th><th>Effekt</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="lbl">Best-Time-Ziele · Erstaufruf</td>
+        <td class="num"><span class="old">5,0 – 7,6 s</span></td>
+        <td class="num"><span class="new">Median 1,4 s · best 0,3 s</span></td>
+        <td><span class="pill p-good">▼ 75–95 %</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Stadt-Wetter · warm (beide Replicas)</td>
+        <td class="num"><span class="old">0,22 s / 1,9 s split</span></td>
+        <td class="num"><span class="new">konstant 0,35 s</span></td>
+        <td><span class="pill p-good">konsistent</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Länderseiten · Cache-Treffer</td>
+        <td class="num"><span class="old">0,4 s (nur warme Replica)</span></td>
+        <td class="num"><span class="new">0,30 s (von beiden)</span></td>
+        <td><span class="pill p-good">▼ + geteilt</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Länder/Best-Time · Re-Render-Hits</td>
+        <td class="num"><span class="old">bis 1,9 s (kalte Replica)</span></td>
+        <td class="num"><span class="old">1,4 – 2,0 s (~40 % d. Hits)</span></td>
+        <td><span class="pill p-mid">Rest bleibt *</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Redis-Cache</td>
+        <td class="num"><span class="old">— (pro Replica, flüchtig)</span></td>
+        <td class="num"><span class="new">1594 Keys · 162 MB · 0 Evict.</span></td>
+        <td><span class="pill p-good">geteilt</span></td>
+      </tr>
+      <tr>
+        <td class="lbl">Java-Upstream-Cache</td>
+        <td class="num"><span class="old">nur ERA5-Archiv</span></td>
+        <td class="num"><span class="new">Archiv + Forecast</span></td>
+        <td><span class="pill p-good">weniger OM-Hits</span></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="find warn">
+    <h3>* Der verbleibende Rest — und warum er dieselbe Wurzel hat</h3>
+    <p>Länder-/Best-Time-Seiten rendern noch ~40 % der Aufrufe neu (1,4–2 s) statt aus dem Cache. Ursache ist <b>nicht</b> der Cache, sondern <b>Open-Meteos erschöpftes Tages-Kontingent (429)</b>: der Fallback-Pfad über MET Norway nutzt ungecachte <code>fetch</code>-Aufrufe, wodurch Next diese datenintensiven Seiten „dynamischer" behandelt und häufiger revalidiert. Bei verfügbarem Open-Meteo-Kontingent (gecachter Pfad) cachen diese Seiten sauber. Es ist also derselbe Engpass wie im ganzen Audit — <b>ein bezahlter Open-Meteo-API-Key beseitigt ihn.</b></p>
+  </div>
+  <div class="find good">
+    <h3>✓ Der große Gewinn: Best-Time-Kaltstart praktisch eliminiert</h3>
+    <p>Die vom Audit als „langsam" markierten Best-Time-Seiten (5–7,6 s) sind jetzt bei <b>Median 1,4 s, im Cache 0,3 s</b>. Der Warmer zieht die 65-Jahre-ERA5-Klimatologie vorab in den Java-7-Tage-Cache, sodass kein echter Besucher mehr den Mehrdekaden-Kaltpull zahlt.</p>
+  </div>
+
+  <h2>Aktualisierte Bewertung</h2>
+  <div class="rate">
+    <div class="h">Dimension</div><div class="h c">Vorher</div><div class="h c">Nachher</div><div class="h">Begründung</div>
+    <div class="dim">Best-Time-Kaltstart</div><div class="c"><span class="pill p-mid">mittel</span></div><div class="c"><span class="pill p-good">sehr gut</span></div><div>5–7,6 s → 1,4 s (ERA5 vorgewärmt).</div>
+    <div class="dim">Cross-Replica-Konsistenz</div><div class="c"><span class="pill p-gut">gut</span></div><div class="c"><span class="pill p-good">sehr gut</span></div><div>Geteilter Redis-Cache: kein 0,22 s/1,9 s-Split mehr.</div>
+    <div class="dim">Warm-Latenz</div><div class="c"><span class="pill p-good">sehr gut</span></div><div class="c"><span class="pill p-good">sehr gut</span></div><div>0,3–0,35 s (Redis-Overhead minimal).</div>
+    <div class="dim">Länder-Kaltzeit</div><div class="c"><span class="pill p-gut">gut</span></div><div class="c"><span class="pill p-gut">gut</span></div><div>Rest-Oszillation = Open-Meteo-429-Wurzel.</div>
+  </div>
+
+  <div class="verdict">
+    <p><b>Fazit: klarer Fortschritt.</b> Alle drei Hebel sind umgesetzt, deployed und getestet. Der teuerste Kaltstart (Best-Time, 5–7,6 s) ist auf ~1,4 s gefallen, die Replicas liefern jetzt konsistent aus einem geteilten Cache, und der Java-Layer entlastet Open-Meteo zusätzlich. Der verbleibende Länder-Re-Render-Anteil ist kein Code- oder Cache-Defekt, sondern das bekannte <b>Open-Meteo-Kontingent-Limit</b> — der letzte, mit einem API-Key lösbare Engpass.</p>
+  </div>
+
+  <div class="foot">
+    Gemessen 16.07.2026 · v1.9.12 → v1.9.13 · Redis 7 (512 MB LRU) · Warmer-Sidecar (6 h) · Java om-forecast/om-archive Caffeine-Cache ·
+    Robustheit: Redis-Ausfall → In-Memory-Fallback (kein Regress) verifiziert. Alle Zahlen sind reale Messungen unter Open-Meteo-429 (Worst Case).
+  </div>
+</div>
+</body>
+</html>

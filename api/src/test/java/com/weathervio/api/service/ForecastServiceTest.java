@@ -31,7 +31,9 @@ class ForecastServiceTest {
         ForecastProvider p = Mockito.mock(ForecastProvider.class);
         Mockito.when(p.id()).thenReturn("Open-Meteo");
         Mockito.when(p.primary()).thenReturn(true);
-        Mockito.when(p.fetch(Mockito.anyDouble(), Mockito.anyDouble())).thenReturn(sampleForecast(temp));
+        // ForecastService calls the 3-arg fetch (tz-aware); stub that overload.
+        Mockito.when(p.fetch(Mockito.anyDouble(), Mockito.anyDouble(), Mockito.any()))
+                .thenReturn(sampleForecast(temp));
         return p;
     }
 

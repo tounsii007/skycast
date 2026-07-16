@@ -11,7 +11,7 @@ import { activityScore, activityBand, type Activity } from "@/lib/seo/activity-s
 import { activityStrings, activityName, hasActivityLocale, type ActivityLang } from "@/lib/seo/activity-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { ACCENTS, ACCENT, BRAND } from "@/lib/colors";
+import { ACCENTS, ACCENT, BRAND, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { AdInArticle } from "@/components/ads";
 import { SITE_URL } from "@/lib/site";
@@ -135,7 +135,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
         <span
           aria-hidden="true"
           className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14"
-          style={{ background: `${accent}1c`, color: accent, boxShadow: `inset 0 0 0 1px ${accent}40` }}
+          style={{ background: `${tint(accent, 11)}`, color: accent, boxShadow: `inset 0 0 0 1px ${tint(accent, 25)}` }}
         >
           <ActIcon className="size-6 sm:size-7" strokeWidth={2} aria-hidden="true" />
         </span>
@@ -158,7 +158,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
               <Link
                 href={`${prefix}${cityPath(r.city)}`}
                 className="group animate-rise relative block overflow-hidden rounded-3xl glass p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-22px_rgba(0,0,0,0.8)]"
-                style={{ boxShadow: `inset 0 0 0 1px ${col}3a` }}
+                style={{ boxShadow: `inset 0 0 0 1px ${tint(col, 23)}` }}
                 aria-label={`#1 ${localizedCity(r.city.name, lang)}`}
               >
                 <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full opacity-25 blur-3xl" style={{ background: col }} />

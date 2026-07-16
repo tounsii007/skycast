@@ -18,7 +18,7 @@ import {
 } from "@/lib/severe";
 import { compass, fmtNum, fmtSpeed } from "@/lib/units";
 import type { UnitSystem } from "@/lib/types";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
@@ -381,10 +381,10 @@ function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; uni
             )}
           </AnimatePresence>
         <svg viewBox="0 0 120 120" width={120} height={120} aria-hidden="true">
-          <circle cx={60} cy={60} r={54} fill="none" stroke="rgba(148,168,214,0.14)" strokeWidth={1} />
+          <circle cx={60} cy={60} r={54} fill="none" stroke="var(--color-border)" strokeWidth={1} />
           {[0, 90, 180, 270].map((a) => {
             const r = (a * Math.PI) / 180;
-            return <line key={a} x1={60 + 48 * Math.sin(r)} y1={60 - 48 * Math.cos(r)} x2={60 + 54 * Math.sin(r)} y2={60 - 54 * Math.cos(r)} stroke="rgba(148,168,214,0.3)" strokeWidth={1} />;
+            return <line key={a} x1={60 + 48 * Math.sin(r)} y1={60 - 48 * Math.cos(r)} x2={60 + 54 * Math.sin(r)} y2={60 - 54 * Math.cos(r)} stroke="var(--color-border-strong)" strokeWidth={1} />;
           })}
           {!indeterminate && (
             // Snaps in on mount, then rotates smoothly to the new steering bearing
@@ -517,7 +517,7 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
         {warnings.length > 0 && (
           <motion.span
             className="tnum rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
-            style={{ background: `${ACCENTS.bad}22`, color: ACCENTS.bad }}
+            style={{ background: tint(ACCENTS.bad, 13), color: ACCENTS.bad }}
             initial={reduce ? false : { scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 500, damping: 24 }}

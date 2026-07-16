@@ -71,10 +71,28 @@ services:
     networks: [internal]
     restart: unless-stopped
 
-  # API — shared Spring-Boot weather backend (/api/v1): the PRIMARY weather source
-  # for BOTH frontends. Stateless aggregator over Open-Meteo / MET Norway /
-  # RainViewer — no Postgres, so edge network only. The browser reaches it through
-  # the proxy (/api/v1/*); the SSR apps call it directly via http://api:8080.
+  # REDIS — SHARED Next.js ISR / fetch cache across the frontend + backend replicas (cache-handler.cjs).
+  # Dedicated to that one job, so it can be FLUSHed freely on deploy. Bounded (256 MB, LRU) and
+  # ephemeral (no persistence needed — it's a cache; a cold Redis just re-fills on first render).
+  # On the edge network so the SSR tiers reach it as `redis:6379`.
+  redis:
+    image: redis:7-alpine
+    container_name: skycast-redis
+    command: ["redis-server", "--maxmemory", "${REDIS_MAXMEMORY:-512mb}", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [edge]
+    restart: unless-stopped
+
+  # API — shared Spring-Boot backend (/api/v1): the MANDATORY, SOLE data tier for BOTH
+  # frontends. It owns the Postgres place store (JdbcTemplate) AND is the weather aggregator
+  # over Open-Meteo / MET Norway / RainViewer. The Next.js tiers hold no DB connection and route
+  # EVERY place/SEO/app-state/weather request through it, so this container must always be up —
+  # the SSR apps depend_on it (service_healthy). edge: reachable via the nginx proxy + the SSR
+  # apps (http://api:8080). internal: reaches postgres.
   api:
     container_name: skycast-api
     build:
@@ -88,9 +106,10 @@ services:
       # Shared secret gating the keyed LLM relay (/api/v1/llm/**). UNSET → relay is 503.
       # Set it (and the same value on the clients' x-api-key) to enable the copilot relay.
       COPILOT_RELAY_TOKEN: ${COPILOT_RELAY_TOKEN:-}
-      # SEO/places tier: the api now OWNS the Postgres place set (JdbcTemplate). Boot-resilient
-      # (Hikari initialization-fail-timeout=-1) so a DB blip never fails startup; the /places
-      # endpoints degrade and the Next.js caller falls back to its node-postgres path (ADR-0003).
+      # SEO/places tier: the api OWNS the Postgres place set (JdbcTemplate) — it is the ONLY
+      # process that talks to Postgres. Boot-resilient (Hikari initialization-fail-timeout=-1) so
+      # a DB blip never fails startup; the /places endpoints degrade (empty/not-found) rather than
+      # any Next.js node-postgres fallback (that path has been removed).
       POSTGRES_HOST: postgres          # service name on the internal network
       POSTGRES_PORT: "5432"            # in-network port (NOT the host publish)
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
@@ -104,10 +123,11 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  # BACKEND — Weathervio's /api/* tier; talks to Postgres directly (as does
-  # wetter-getter — both ride the private `internal` network).
+  # BACKEND — Weathervio's /api/* tier (SSR). Holds NO Postgres connection: EVERY place/SEO,
+  # app-state, telemetry and weather request goes through the Java `api` over the edge network.
+  # It therefore depends_on `api` (service_healthy) and needs no `internal` network.
   backend:
-    container_name: weathervio-backend
+    # container_name removed to allow --scale (backend)
     build:
       context: .
       dockerfile: Dockerfile
@@ -115,69 +135,113 @@ services:
         # PUBLIC backend URL baked into the browser bundle (empty = backend off).
         # Prod example: NEXT_PUBLIC_WEATHERVIO_API=https://weathervio.example/api/v1
         NEXT_PUBLIC_WEATHERVIO_API: ${NEXT_PUBLIC_WEATHERVIO_API:-}
+        # Presence at BUILD time bakes in the shared Redis ISR cacheHandler (value need not be
+        # reachable during build). Same value set at runtime below, where `redis` IS reachable.
+        REDIS_URL: redis://redis:6379
     image: skycast-app:latest
     environment:
       NODE_ENV: production
       PORT: "3000"
       APP_ROLE: backend
-      # The SSR server pre-warms the in-memory SEO/travel index at boot (~2.3 GB parsed
-      # from the 62 MB world-places file, see web/src/instrumentation.ts). Node's default
-      # old-space (~2 GB) OOMs mid-warm, so lift the heap. Drop once the SEO→Postgres
-      # cutover removes the in-memory set. Prod hosts (≥4 GB) tolerate this comfortably.
-      NODE_OPTIONS: --max-old-space-size=3072
-      # PRIMARY data tier = the Java backend. Server-side, ALL weather-provider access routes
-      # through its keyless passthrough (/api/v1/om/*, /ext/*) and ALL place/SEO queries through
-      # /api/v1/places/* — so the Next server never calls Open-Meteo/MET or Postgres directly when
-      # this is set. node-postgres (POSTGRES_* below) stays only as the graceful fallback (ADR-0003).
+      # Shared ISR/fetch cache across replicas (cache-handler.cjs). Falls back to per-instance memory
+      # if redis is down, so it can never regress caching.
+      REDIS_URL: redis://redis:6379
+      # Headroom for SSR/ISR rendering. The former ~2.3 GB in-memory place set is gone (all place
+      # data now lives in the Java api), so this is comfortable headroom, not a hard requirement.
+      NODE_OPTIONS: --max-old-space-size=2048
+      # SOLE data tier = the Java backend. Server-side, ALL weather-provider access routes through
+      # its keyless passthrough (/api/v1/om/*, /ext/*) and ALL place/SEO/app-state/telemetry through
+      # /api/v1/* — the Next server never calls Open-Meteo/MET or Postgres directly. No fallback.
       WEATHERVIO_BACKEND_ORIGIN: http://api:8080
-      POSTGRES_HOST: postgres          # service name on the internal network (fallback only)
-      POSTGRES_PORT: "5432"            # in-network port (NOT the host publish)
-      POSTGRES_DB: ${POSTGRES_DB:-skycast}
-      POSTGRES_USER: ${POSTGRES_USER:-skycast}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skycast}
-      POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-10}
     env_file:
       - path: ./web/.env.local
         required: false
     depends_on:
-      postgres:
+      api:
         condition: service_healthy
-    networks: [edge, internal]
+      redis:
+        condition: service_healthy
+    networks: [edge]
     restart: unless-stopped
 
-  # FRONTEND — serves the pages/UI (SSR). Edge network only: no Postgres access.
+  # FRONTEND — serves the pages/UI (SSR). Edge network only: no Postgres access; all data
+  # comes from the Java `api`, which it depends_on (service_healthy).
   frontend:
-    container_name: weathervio
+    # container_name removed to allow --scale (frontend)
     image: skycast-app:latest
     pull_policy: never
-    # Liveness override for the DB-less frontend tier. The image's baked healthcheck
-    # probes /api/map/anchors, which needs the Postgres this tier lacks — it still
-    # returns 200 (graceful) but logs a spurious DB error every 15s. /robots.txt is
-    # static + DB-free, so the probe stays honest and silent. The rebuilt skycast-app
-    # image targets the dedicated /api/healthz instead; this override works on the
-    # currently-deployed image too and may be dropped after that rebuild.
+    # Liveness probe hits /robots.txt (static, dependency-free) so it stays honest and silent.
+    # A blocked event loop (any CPU-bound stall) makes even this static route time out, so the
+    # probe reliably catches a wedged process. Tightened to ~30 s detection (10 s × 3) so the
+    # autoheal sidecar can restart a stuck instance quickly. (The image also ships /api/healthz.)
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 15s
+      interval: 10s
       timeout: 5s
       start_period: 20s
-      retries: 5
+      retries: 3
+    # Watched by the autoheal sidecar: on `unhealthy`, the container is auto-restarted (Docker's
+    # own restart policy only fires on process EXIT, not on an unhealthy-but-alive wedge).
+    labels:
+      autoheal: "true"
     environment:
       NODE_ENV: production
       PORT: "3000"
       APP_ROLE: frontend
-      # Same in-memory SEO/travel pre-warm as the backend tier — lift the heap above the
-      # ~2 GB default so boot doesn't OOM (see the backend NODE_OPTIONS note above).
-      NODE_OPTIONS: --max-old-space-size=4096
-      # PRIMARY data tier = the Java backend (edge network, service name `api`). The DB-less
-      # frontend proxies weather (/om/*, /ext/*) AND place/SEO data (/places/*) through Java, so
-      # it needs no Postgres of its own. Reached over the edge network via the compose DNS name.
+      # Shared ISR/fetch cache across the (scaled) frontend replicas via Redis — a page rendered or
+      # warmed on one replica is served warm by all. Redis-down → per-instance memory fallback.
+      REDIS_URL: redis://redis:6379
+      # Headroom for SSR/ISR rendering. No in-memory place set any more (all place data is in the
+      # Java api), so this is comfortable headroom, not a hard requirement.
+      NODE_OPTIONS: --max-old-space-size=2048
+      # SOLE data tier = the Java backend (edge network, service name `api`). The DB-less frontend
+      # proxies weather (/om/*, /ext/*) AND place/SEO/app-state data (/api/v1/*) through Java, so it
+      # needs no Postgres of its own. Reached over the edge network via the compose DNS name.
       WEATHERVIO_BACKEND_ORIGIN: http://api:8080
     env_file:
       - path: ./web/.env.local
         required: false
     depends_on:
-      - backend            # ensures the shared image is built before frontend starts
+      backend:
+        condition: service_started   # ensures the shared image is built before frontend starts
+      api:
+        condition: service_healthy   # Java must be present to serve every view
+      redis:
+        condition: service_healthy   # shared ISR cache
+    networks: [edge]
+    restart: unless-stopped
+
+  # WARMER — cache-warming sidecar (latency-audit rec.). Runs scripts/warm-cache.mjs on a loop
+  # (every 6 h) against the frontend so the busiest cities AND the popular /best-time-to-visit
+  # destinations (the slowest cold render: a first-ever ERA5 multi-decade pull) are pre-rendered
+  # and their upstream data pre-cached — the first real visitor lands on a warm page. Idempotent,
+  # gentle (concurrency 6), and — paired with the shared Redis ISR cache — warming any one replica
+  # populates the cache for all. SITE points at the frontend service (compose DNS round-robins the
+  # replicas); the top-world city list comes from the Java api.
+  warmer:
+    image: skycast-app:latest
+    pull_policy: never
+    # The warmer runs a warm-loop, NOT the Next server — so disable the image's inherited HTTP
+    # healthcheck (it would forever report "unhealthy" against a port nothing is listening on).
+    healthcheck:
+      disable: true
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        echo "[warmer] starting cache-warming loop (top=$${WARM_TOP:-200}, every $${WARM_INTERVAL:-21600}s)"
+        sleep 20
+        while true; do
+          node scripts/warm-cache.mjs --top=$${WARM_TOP:-200} --concurrency=$${WARM_CONCURRENCY:-6} || echo "[warmer] run exited non-zero"
+          sleep $${WARM_INTERVAL:-21600}
+        done
+    environment:
+      SITE_ORIGIN: http://frontend:3000
+      BACKEND_ORIGIN: http://api:8080
+    depends_on:
+      frontend:
+        condition: service_healthy
+      api:
+        condition: service_healthy
     networks: [edge]
     restart: unless-stopped
 
@@ -234,6 +298,25 @@ services:
       - wetter-getter
     networks: [edge]
     restart: unless-stopped
+
+  # AUTOHEAL — watches container health and restarts any container labelled `autoheal=true`
+  # that Docker reports `unhealthy`. This is the safety net for an event-loop wedge: Docker's
+  # `restart: unless-stopped` only restarts a container that EXITS, not one that is alive but
+  # stuck (100% CPU, HTTP timing out). Autoheal closes that gap — a stuck frontend is restarted
+  # within ~AUTOHEAL_INTERVAL of going unhealthy (~30 s detection + 5 s poll here), so users see
+  # a brief blip instead of a site-wide 504 until someone intervenes. Needs only the Docker
+  # socket (read-only); no app coupling.
+  autoheal:
+    image: willfarrell/autoheal:latest
+    container_name: skycast-autoheal
+    restart: unless-stopped
+    environment:
+      AUTOHEAL_CONTAINER_LABEL: autoheal
+      AUTOHEAL_INTERVAL: "5"          # poll container health every 5 s
+      AUTOHEAL_START_PERIOD: "30"     # grace after a container (re)starts
+      AUTOHEAL_DEFAULT_STOP_TIMEOUT: "10"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
 
 networks:
   # Public-facing tier: proxy <-> frontend/backend/api/wetter-getter.

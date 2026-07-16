@@ -1,5 +1,15 @@
 import type { NextConfig } from "next";
 import os from "node:os";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+
+// Shared ISR/fetch cache across the frontend replicas via Redis (cache-handler.cjs) — enabled only
+// when REDIS_URL is set (build arg + runtime env; see Dockerfile + docker-compose `redis`). The
+// handler falls back to a bounded in-memory Map when Redis is absent/down, so this is a pure upgrade.
+const redisCache: Partial<NextConfig> = process.env.REDIS_URL
+  ? { cacheHandler: require.resolve("./cache-handler.cjs"), cacheMaxMemorySize: 0 }
+  : {};
 
 // Where the airwatch-api flight backend lives (override for prod/remote).
 const AIRWATCH_ORIGIN = process.env.AIRWATCH_API_ORIGIN ?? "http://localhost:18080";
@@ -76,6 +86,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  ...redisCache,
   // Self-contained server bundle (.next/standalone/server.js) for a slim runtime
   // container image — see the root Dockerfile.
   output: "standalone",
@@ -125,7 +136,19 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        // Country-flag SVGs are IMMUTABLE bundled assets: the filename (cc) is stable and a
+        // country's flag never changes for a given code. Next serves /public/* with the default
+        // `Cache-Control: public, max-age=0`, so a page firing ~250 flags at once revalidated
+        // every one on every visit — a network round-trip per flag that, under the HTTP/1.1
+        // 6-connection-per-host burst, left some flags unresolved (the empty placeholders in the
+        // /countries grid). Pin them "forever" so repeat visits (and warm tabs) re-fetch nothing.
+        source: "/flags/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
   },
 };
 

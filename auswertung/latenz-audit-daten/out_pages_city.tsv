@@ -1,0 +1,127 @@
+continent	size	city	page	cold_ttfb	cold_total	warm_ttfb	warm_total	http	bytes
+EU	L	London	/weather	14	17	15	20	200	298406
+EU	L	London	/air-quality	330	331	11	11	200	159544
+EU	L	London	/pollen	77	79	9	10	200	158082
+EU	L	London	/best-time-to-visit	1061	1068	170	175	200	257036
+EU	L	London	/en/climate	44	46	38	40	200	71349
+EU	L	London	/en/history	221	221	10	10	200	94856
+EU	L	London	/en/outdoor	213	213	10	11	200	102830
+EU	M	München	/weather	11	13	10	12	200	297773
+EU	M	München	/air-quality	11	11	9	9	200	79602
+EU	M	München	/pollen	9	9	9	12	200	157248
+EU	M	München	/best-time-to-visit	240	246	143	145	200	254913
+EU	M	München	/en/climate	46	48	34	35	200	71556
+EU	M	München	/en/history	8	9	8	9	200	94728
+EU	M	München	/en/outdoor	9	9	11	12	200	102569
+EU	S	Kiruna	/weather	456	458	10	12	200	293278
+EU	S	Kiruna	/air-quality	190	191	9	10	200	156100
+EU	S	Kiruna	/pollen	63	64	11	11	200	157156
+EU	S	Kiruna	/best-time-to-visit	1367	1372	146	148	200	216240
+EU	S	Kiruna	/en/climate	38	39	32	33	200	71438
+EU	S	Kiruna	/en/history	111	111	9	10	200	94593
+EU	S	Kiruna	/en/outdoor	208	208	9	9	200	102455
+AS	L	Tokyo	/weather	666	667	11	12	200	232187
+AS	L	Tokyo	/air-quality	193	194	9	10	200	156117
+AS	L	Tokyo	/pollen	54	55	9	10	200	139058
+AS	L	Tokyo	/best-time-to-visit	1241	1245	76	78	200	215555
+AS	L	Tokyo	/en/climate	36	39	29	30	200	71357
+AS	L	Tokyo	/en/history	130	130	11	11	200	94443
+AS	L	Tokyo	/en/outdoor	203	204	10	10	200	102292
+AS	M	Chiang Mai	/weather	665	666	15	17	200	233583
+AS	M	Chiang Mai	/air-quality	161	166	14	15	200	155734
+AS	M	Chiang Mai	/pollen	77	78	9	10	200	140401
+AS	M	Chiang Mai	/best-time-to-visit	3243	3251	150	153	200	252824
+AS	M	Chiang Mai	/en/climate	36	37	46	51	200	71453
+AS	M	Chiang Mai	/en/history	123	123	13	13	200	94973
+AS	M	Chiang Mai	/en/outdoor	193	194	11	12	200	102854
+AS	S	Hoi An	/weather	438	439	10	11	200	233699
+AS	S	Hoi An	/air-quality	107	108	9	10	200	155818
+AS	S	Hoi An	/pollen	52	53	9	10	200	139592
+AS	S	Hoi An	/best-time-to-visit	47	47	38	39	200	80025
+AS	S	Hoi An	/en/climate	35	36	31	32	200	71458
+AS	S	Hoi An	/en/history	97	98	9	9	200	94336
+AS	S	Hoi An	/en/outdoor	215	216	8	8	200	102462
+NA	L	Los Angeles	/weather	255	255	9	10	200	229523
+NA	L	Los Angeles	/air-quality	100	101	9	10	200	156328
+NA	L	Los Angeles	/pollen	58	59	9	10	200	141138
+NA	L	Los Angeles	/best-time-to-visit	1843	1847	76	77	200	223408
+NA	L	Los Angeles	/en/climate	37	38	24	25	200	71626
+NA	L	Los Angeles	/en/history	127	127	9	9	200	95227
+NA	L	Los Angeles	/en/outdoor	213	213	8	9	200	103227
+NA	M	Austin	/weather	384	385	9	11	200	232756
+NA	M	Austin	/air-quality	99	100	10	10	200	156123
+NA	M	Austin	/pollen	52	53	9	10	200	140419
+NA	M	Austin	/best-time-to-visit	575	579	72	75	200	219166
+NA	M	Austin	/en/climate	40	40	43	44	200	71329
+NA	M	Austin	/en/history	136	137	9	9	200	94830
+NA	M	Austin	/en/outdoor	188	188	9	10	200	102723
+NA	S	Sedona	/weather	412	415	16	17	200	227034
+NA	S	Sedona	/air-quality	138	141	15	18	200	155363
+NA	S	Sedona	/pollen	119	121	13	14	200	140421
+NA	S	Sedona	/best-time-to-visit	4869	4878	200	205	200	255002
+NA	S	Sedona	/en/climate	40	41	26	28	200	71331
+NA	S	Sedona	/en/history	159	160	10	11	200	94558
+NA	S	Sedona	/en/outdoor	213	213	9	9	200	102731
+SA	L	São Paulo	/weather	262	262	8	8	200	82096
+SA	L	São Paulo	/air-quality	110	111	12	13	200	153376
+SA	L	São Paulo	/pollen	75	75	12	18	200	140044
+SA	L	São Paulo	/best-time-to-visit	4595	4599	192	199	200	219441
+SA	L	São Paulo	/en/climate	36	37	26	27	200	71401
+SA	L	São Paulo	/en/history	106	106	9	9	200	94878
+SA	L	São Paulo	/en/outdoor	213	214	10	10	200	102844
+SA	M	Rosario	/weather	249	249	9	10	200	82145
+SA	M	Rosario	/air-quality	108	108	8	9	200	153136
+SA	M	Rosario	/pollen	52	52	9	9	200	140135
+SA	M	Rosario	/best-time-to-visit	1098	1100	1082	1083	200	80162
+SA	M	Rosario	/en/climate	41	42	31	31	200	71302
+SA	M	Rosario	/en/history	150	151	14	15	200	94480
+SA	M	Rosario	/en/outdoor	240	240	14	14	200	102627
+SA	S	El Calafate	/weather	209	209	9	10	200	82582
+SA	S	El Calafate	/air-quality	100	101	12	13	200	153648
+SA	S	El Calafate	/pollen	71	72	9	9	200	140720
+SA	S	El Calafate	/best-time-to-visit	44	46	41	42	200	80664
+SA	S	El Calafate	/en/climate	36	37	28	28	200	71538
+SA	S	El Calafate	/en/history	121	122	9	9	200	94984
+SA	S	El Calafate	/en/outdoor	258	260	10	11	200	102933
+AF	L	Cairo	/weather	323	324	9	14	200	231625
+AF	L	Cairo	/air-quality	145	145	9	10	200	158707
+AF	L	Cairo	/pollen	54	56	9	10	200	156540
+AF	L	Cairo	/best-time-to-visit	37	39	34	34	200	79896
+AF	L	Cairo	/en/climate	39	40	25	26	200	71357
+AF	L	Cairo	/en/history	149	150	9	10	200	94441
+AF	L	Cairo	/en/outdoor	208	209	8	9	200	102356
+AF	M	Casablanca	/weather	319	320	11	12	200	225709
+AF	M	Casablanca	/air-quality	201	205	9	10	200	155466
+AF	M	Casablanca	/pollen	79	80	10	11	200	157249
+AF	M	Casablanca	/best-time-to-visit	1096	1098	35	36	200	80516
+AF	M	Casablanca	/en/climate	68	69	39	40	200	71431
+AF	M	Casablanca	/en/history	95	95	8	9	200	94903
+AF	M	Casablanca	/en/outdoor	255	256	10	10	200	102881
+AF	S	Chebba	/weather	293	295	11	14	200	231640
+AF	S	Chebba	/air-quality	177	177	10	11	200	158550
+AF	S	Chebba	/pollen	63	63	11	12	200	156745
+AF	S	Chebba	/best-time-to-visit	30017	30017	173	178	504	160
+AF	S	Chebba	/en/climate	48	52	29	30	200	71456
+AF	S	Chebba	/en/history	200	200	10	10	200	94594
+AF	S	Chebba	/en/outdoor	211	211	9	10	200	102504
+OC	L	Sydney	/weather	457	460	11	13	200	296918
+OC	L	Sydney	/air-quality	123	124	9	10	200	152245
+OC	L	Sydney	/pollen	72	73	10	10	200	139919
+OC	L	Sydney	/best-time-to-visit	1944	1957	144	149	200	220670
+OC	L	Sydney	/en/climate	29	31	30	31	200	71508
+OC	L	Sydney	/en/history	129	129	8	9	200	94709
+OC	L	Sydney	/en/outdoor	199	200	9	9	200	102548
+OC	M	Geelong	/weather	299	300	9	10	200	221866
+OC	M	Geelong	/air-quality	115	116	10	11	200	153495
+OC	M	Geelong	/pollen	73	77	10	10	200	140083
+OC	M	Geelong	/best-time-to-visit	8129	8132	128	132	200	221422
+OC	M	Geelong	/en/climate	38	40	29	29	200	71302
+OC	M	Geelong	/en/history	95	95	11	11	200	94781
+OC	M	Geelong	/en/outdoor	203	203	10	11	200	102625
+OC	S	Arrowtown	/weather	327	328	10	13	200	221663
+OC	S	Arrowtown	/air-quality	131	131	10	11	200	154093
+OC	S	Arrowtown	/pollen	64	64	9	9	200	140684
+OC	S	Arrowtown	/best-time-to-visit	7044	7050	175	181	200	217796
+OC	S	Arrowtown	/en/climate	43	44	28	29	200	71464
+OC	S	Arrowtown	/en/history	112	112	9	10	200	94643
+OC	S	Arrowtown	/en/outdoor	202	202	8	9	200	102912

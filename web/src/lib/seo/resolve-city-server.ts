@@ -6,24 +6,67 @@
 // tail, so we try progressively shorter queries (full → last two words → last word →
 // "midoun" → Midoun, TN), filtered to the token's country. Shared by the compare page +
 // both city-weather routes (EN and /<lang>/) so resolution behaves identically everywhere.
-import { resolveCityDb } from "@/lib/db/seo";
+import { resolveCityDb, topCitiesOf } from "@/lib/db/seo";
 import { geocodeDirect } from "@/lib/forecast-server";
-import { countrySlugFromCode } from "@/lib/slug";
+import { countrySlugFromCode, cityWeatherPath, slugify } from "@/lib/slug";
+import { countryCcsFromSlug } from "@/lib/seo/country-slug";
+import { AIR_WORLD_POOL } from "@/lib/air-city-pool";
 import type { City } from "@/lib/world-cities";
 
-/** Resolve a city slug the SAME way the weather page does: the Java-primary place store
- *  (lib/db/seo → /api/v1/places, node-postgres fallback), then the live-geocode fallback —
- *  so every place that renders a weather page also renders its air-quality / pollen page
- *  (no 404 mismatch for reverse-geocoded admin names or sub-dataset hamlets). */
+/** Resolve a city DETERMINISTICALLY from the DB when the country slug is an Intl-derived one
+ *  the Java tier doesn't index (netherlands↔the-netherlands, turkiye, congo-kinshasa, cote-divoire,
+ *  hong-kong-sar-china…). Maps slug → ISO code(s), then matches the city slug among that country's
+ *  most-populous places — no live geocode, so it can't 404 on a transient upstream blip. Covers the
+ *  "popular cities" the lists link. Null if the slug isn't a known country, the city isn't among the
+ *  top places, or the backend is down. */
+async function resolveViaCountrySlug(segments: string[]): Promise<City | null> {
+  if (segments.length < 2) return null;
+  const ccs = countryCcsFromSlug(segments[0]);
+  if (!ccs.length) return null;
+  const citySlug = segments[segments.length - 1];
+  for (const cc of ccs) {
+    try {
+      const top = await topCitiesOf(cc, 300);
+      const hit = top.find((c) => (c.slug && c.slug === citySlug) || slugify(c.name) === citySlug);
+      if (hit) return hit;
+    } catch {
+      /* backend down / unknown CC → try the next code, else fall through to geocode */
+    }
+  }
+  return null;
+}
+
+// Curated travel destinations (beaches, islands, resort towns) are LINKED from the AQI/pollen
+// "worldwide" lists (air-city-pool) via cityWeatherPath — but many aren't in the place DB and
+// don't geocode by their slug ("Tayrona", "Nevis (Pinney's)"), so their weather/air-quality/pollen
+// pages 404'd. They carry real coordinates, so a slug that matches a pool entry resolves to it.
+// Keyed by the SAME cityWeatherPath the links use, so a linked destination always has a live page.
+const POOL_BY_PATH: Map<string, (typeof AIR_WORLD_POOL)[number]> = (() => {
+  const m = new Map<string, (typeof AIR_WORLD_POOL)[number]>();
+  for (const d of AIR_WORLD_POOL) {
+    const path = cityWeatherPath(d.name, d.countryCode);
+    if (path && !m.has(path)) m.set(path, d);
+  }
+  return m;
+})();
+
+function poolFallback(segments: string[]): City | null {
+  const d = POOL_BY_PATH.get(`/weather/${segments.join("/")}`);
+  return d ? { name: d.name, countryCode: d.countryCode, lat: d.lat, lon: d.lon, pop: 0 } : null;
+}
+
+/** Resolve a city slug the SAME way the weather page does: the Java place store
+ *  (lib/db/seo → /api/v1/places), then the live-geocode fallback — so every place that
+ *  renders a weather page also renders its air-quality / pollen page (no 404 mismatch for
+ *  reverse-geocoded admin names or sub-dataset hamlets). */
 export async function resolveCityAny(segments: string[]): Promise<City | null> {
   return resolveCityServer(segments);
 }
 
 export async function resolveCityServer(segments: string[]): Promise<City | null> {
-  // Resolution runs through lib/db/seo (Java-primary /api/v1/places, node-postgres fallback) —
-  // same semantics (most-populous wins, exonym + region disambiguation), no giant file in RAM.
-  // ADR-0003: the app must boot without the place store; on ANY unavailability we return null
-  // here and unknown slugs fall through to the live geocode below, then the caller's notFound().
+  // Resolution runs through lib/db/seo (the Java /api/v1/places tier) — most-populous wins,
+  // exonym + region disambiguation, no giant file in RAM. On ANY backend unavailability we
+  // return null here and unknown slugs fall through to the live geocode below, then notFound().
   let dataset: City | null = null;
   try {
     dataset = await resolveCityDb(segments);
@@ -36,7 +79,22 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
   }
   if (dataset) return dataset;
 
+  // Curated travel destination linked from the AQI/pollen lists (exact coords) — before the fuzzy
+  // geocode, so "Tayrona"/"Nevis (Pinney's)" resolve to their real spot, not a same-named mismatch.
+  const pooled = poolFallback(segments);
+  if (pooled) return pooled;
+
+  // DETERMINISTIC country-slug recovery for the Intl-vs-Java name mismatch (Kinshasa /
+  // congo-kinshasa …): resolve the city from the DB by ISO code so a lone transient geocode
+  // blip can't 404 it. Runs BEFORE the live geocode so the popular-cities links always work.
+  const viaSlug = await resolveViaCountrySlug(segments);
+  if (viaSlug) return viaSlug;
+
   const countrySeg = segments.length > 1 ? segments[0] : null;
+  // When the country slug maps to known ISO code(s) (even ones the Java tier indexes under a
+  // different name), match the geocode hit by that CODE — more reliable than re-deriving the
+  // slug from each candidate's country (which reintroduces the very mismatch we're handling).
+  const countryCcs = countrySeg ? countryCcsFromSlug(countrySeg) : [];
   const words = (segments[segments.length - 1] ?? "").split("-").filter(Boolean);
   if (!words.length) return null;
   // Facility/transport words carry no place location — drop them so the distinctive
@@ -74,7 +132,11 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
     for (const lang of LANGS) {
       const results = await geocodeDirect(q, lang);
       if (!results.length) continue;
-      const hit = countrySeg ? results.find((r) => countrySlugFromCode(r.countryCode) === countrySeg) : results[0];
+      const hit = countryCcs
+        ? results.find((r) => countryCcs.includes(r.countryCode))
+        : countrySeg
+          ? results.find((r) => countrySlugFromCode(r.countryCode) === countrySeg)
+          : results[0];
       if (hit) return { name: hit.name, countryCode: hit.countryCode, lat: hit.latitude, lon: hit.longitude, pop: hit.population ?? 0 };
     }
   }

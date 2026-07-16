@@ -134,12 +134,24 @@ public class RateLimitFilter extends OncePerRequestFilter {
         if (!uri.startsWith(ApiPaths.API_V1 + "/")) {
             return true;
         }
-        // The SEO/places API is an INTERNAL server-to-server surface: the Next.js SSR tier calls it
-        // to render pages and build the sitemap, so a public per-browser-IP limit would throttle the
-        // app's OWN rendering. Exempt it ONLY for a genuine internal caller — a private/loopback
-        // socket peer with NO forwarding header. Public traffic reaches the api through nginx, which
-        // ALWAYS appends X-Forwarded-For, so browser hits to /places keep being limited by real IP.
-        return uri.startsWith(ApiPaths.API_V1 + "/places/") && isDirectInternalCall(request);
+        // The SEO/places + app-state APIs are INTERNAL server-to-server surfaces: the Next.js SSR
+        // tier calls them to render pages / build the sitemap / persist RUM+feedback+push, so a
+        // public per-browser-IP limit would throttle the app's OWN traffic. Exempt them ONLY for a
+        // genuine internal caller — a private/loopback socket peer with NO forwarding header. Public
+        // traffic reaches the api through nginx, which ALWAYS appends X-Forwarded-For, so browser
+        // hits to these paths keep being limited by real IP.
+        return isInternalApi(uri) && isDirectInternalCall(request);
+    }
+
+    /** The internal server-to-server API surfaces (SEO/places + app-state writes). */
+    private static boolean isInternalApi(String uri) {
+        String base = ApiPaths.API_V1;
+        return uri.startsWith(base + "/places/")
+                || uri.startsWith(base + "/vitals")
+                || uri.startsWith(base + "/feedback")
+                || uri.startsWith(base + "/push/")
+                || uri.startsWith(base + "/seo/")
+                || uri.startsWith(base + "/stats/");
     }
 
     /** True when the request came DIRECTLY from a trusted internal peer (no proxy header, and the

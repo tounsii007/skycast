@@ -61,7 +61,9 @@ class OpenMeteoForecastProviderTest {
     void mapsCurrentHourlyAndDaily() throws Exception {
         JsonNode fixture = M.readTree(FIXTURE);
         OpenMeteoClient client = Mockito.mock(OpenMeteoClient.class);
-        Mockito.when(client.forecast(37.77, -122.42)).thenReturn(fixture);
+        // fetch(lat,lon) delegates to fetch(lat,lon,null) → client.forecast(lat,lon,null).
+        Mockito.when(client.forecast(Mockito.eq(37.77), Mockito.eq(-122.42), Mockito.isNull()))
+                .thenReturn(fixture);
 
         ProviderForecast pf = new OpenMeteoForecastProvider(client).fetch(37.77, -122.42);
 

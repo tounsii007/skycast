@@ -29,9 +29,11 @@ export function CompassDial({ dir, color, size = 38 }: { dir: number; color: str
   const grown = useGrowIn();
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="shrink-0">
-      <circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1.4" />
+      {/* Theme-aware instrument lines (veil-strong = white in dark, dark-blue veil in light)
+          so the dial/marker stay visible on the light glass, not just the dark. */}
+      <circle cx="20" cy="20" r="17" fill="none" stroke="var(--color-veil-strong)" strokeWidth="1.4" />
       {/* N marker */}
-      <circle cx="20" cy="4.5" r="1.3" fill="rgba(255,255,255,0.45)" />
+      <circle cx="20" cy="4.5" r="1.3" fill="var(--color-ink-dim)" />
       <g
         style={{ transform: `rotate(${grown ? dir : 0}deg)`, transformOrigin: "20px 20px", transition: "transform 0.7s cubic-bezier(0.2,0.8,0.2,1)" }}
       >
@@ -52,7 +54,7 @@ export function RingGauge({ value, max, color, size = 38, label }: { value: numb
   return (
     <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="-rotate-90">
-        <circle cx="20" cy="20" r={r} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="3.5" />
+        <circle cx="20" cy="20" r={r} fill="none" stroke="var(--color-veil-strong)" strokeWidth="3.5" />
         <circle
           cx="20" cy="20" r={r} fill="none" stroke={color} strokeWidth="3.5" strokeLinecap="round"
           strokeDasharray={circ} strokeDashoffset={offset}

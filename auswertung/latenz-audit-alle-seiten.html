@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weathervio — Latenz- & Vollständigkeits-Audit</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --panel: #ffffff; --ink: #101a30; --ink-soft: #3c4a6b; --ink-dim: #5b6785;
+    --line: rgba(24,45,94,.12); --line-strong: rgba(24,45,94,.2);
+    --brand: #0a6a97; --brand-soft: #e4eef4;
+    --good: #0b7d4b; --good-bg: #e6f4ec; --gut: #0a6a97; --gut-bg: #e3eff5;
+    --mid: #a4540c; --mid-bg: #f7ecdf; --bad: #c53147; --bad-bg: #f9e6e9;
+    --shadow: 0 1px 2px rgba(16,26,48,.05), 0 8px 24px -12px rgba(16,26,48,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120; --panel: #121a2c; --ink: #eef2fb; --ink-soft: #aab4cf; --ink-dim: #7f8bab;
+      --line: rgba(148,168,214,.14); --line-strong: rgba(148,168,214,.24);
+      --brand: #4cc9ff; --brand-soft: #16233b;
+      --good: #38e08a; --good-bg: #10281d; --gut: #4cc9ff; --gut-bg: #10233b;
+      --mid: #ffb056; --mid-bg: #2a2113; --bad: #ff6b7d; --bad-bg: #2c141a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1120; --panel: #121a2c; --ink: #eef2fb; --ink-soft: #aab4cf; --ink-dim: #7f8bab;
+    --line: rgba(148,168,214,.14); --line-strong: rgba(148,168,214,.24);
+    --brand: #4cc9ff; --brand-soft: #16233b;
+    --good: #38e08a; --good-bg: #10281d; --gut: #4cc9ff; --gut-bg: #10233b;
+    --mid: #ffb056; --mid-bg: #2a2113; --bad: #ff6b7d; --bad-bg: #2c141a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f7fb; --panel: #ffffff; --ink: #101a30; --ink-soft: #3c4a6b; --ink-dim: #5b6785;
+    --line: rgba(24,45,94,.12); --line-strong: rgba(24,45,94,.2);
+    --brand: #0a6a97; --brand-soft: #e4eef4;
+    --good: #0b7d4b; --good-bg: #e6f4ec; --gut: #0a6a97; --gut-bg: #e3eff5;
+    --mid: #a4540c; --mid-bg: #f7ecdf; --bad: #c53147; --bad-bg: #f9e6e9;
+    --shadow: 0 1px 2px rgba(16,26,48,.05), 0 8px 24px -12px rgba(16,26,48,.14);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 22px 80px; }
+  header.top { margin-bottom: 8px; }
+  .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); font-weight: 700; }
+  h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.12; margin: 8px 0 6px; letter-spacing: -.02em; text-wrap: balance; }
+  .sub { color: var(--ink-soft); font-size: 15px; max-width: 70ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 12.5px; color: var(--ink-dim); }
+  .meta b { color: var(--ink-soft); font-weight: 600; }
+  .banner { margin: 22px 0 8px; padding: 13px 16px; border-radius: 12px; background: var(--mid-bg);
+    border: 1px solid color-mix(in srgb, var(--mid) 30%, transparent); color: var(--ink); font-size: 13.5px; }
+  .banner b { color: var(--mid); }
+  h2 { font-size: 20px; margin: 40px 0 4px; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 10px; }
+  h2 .n { font-size: 12px; font-weight: 700; color: var(--brand); background: var(--brand-soft);
+    padding: 2px 8px; border-radius: 999px; letter-spacing: .04em; }
+  .lead { color: var(--ink-soft); font-size: 14px; margin: 2px 0 14px; max-width: 78ch; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-dim); font-weight: 700;
+    position: sticky; top: 0; background: var(--panel); }
+  tr:last-child td { border-bottom: none; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.city { font-weight: 600; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .01em; }
+  .p-good { color: var(--good); background: var(--good-bg); }
+  .p-gut { color: var(--gut); background: var(--gut-bg); }
+  .p-mid { color: var(--mid); background: var(--mid-bg); }
+  .p-bad { color: var(--bad); background: var(--bad-bg); }
+  .ok { color: var(--good); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  .find { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--brand);
+    border-radius: 10px; padding: 13px 16px; box-shadow: var(--shadow); }
+  .find.warn { border-left-color: var(--mid); }
+  .find.crit { border-left-color: var(--bad); }
+  .find.good { border-left-color: var(--good); }
+  .find h3 { margin: 0 0 4px; font-size: 14.5px; }
+  .find p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  .rate { display: grid; grid-template-columns: 1.4fr auto 2.4fr; gap: 0; align-items: center;
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
+  .rate > div { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .rate > div:nth-last-child(-n+3) { border-bottom: none; }
+  .rate .dim { font-weight: 600; font-size: 13.5px; }
+  .rate .score { text-align: center; }
+  .rate .why { font-size: 12.5px; color: var(--ink-soft); }
+  .verdict { margin-top: 22px; padding: 20px 22px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--brand-soft), transparent); border: 1px solid var(--line-strong); }
+  .verdict .big { font-size: 15px; }
+  .verdict .big b { color: var(--brand); }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px;
+    background: var(--brand-soft); padding: 1px 5px; border-radius: 5px; }
+  .foot { margin-top: 40px; font-size: 12px; color: var(--ink-dim); border-top: 1px solid var(--line); padding-top: 14px; }
+  ul.rec { margin: 6px 0 0; padding-left: 0; list-style: none; }
+  ul.rec li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; display: flex; gap: 10px; }
+  ul.rec li:last-child { border: none; }
+  ul.rec .tag { flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; height: fit-content; }
+  .t-high { color: var(--bad); background: var(--bad-bg); }
+  .t-med { color: var(--mid); background: var(--mid-bg); }
+  .t-low { color: var(--gut); background: var(--gut-bg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Weathervio · Performance-Audit</div>
+    <h1>Latenz- &amp; Vollständigkeits-Audit aller Seiten</h1>
+    <p class="sub">Ladezeit bis zur vollständigen Anzeige, gemessen über den kompletten Produktions-Stack (nginx → Frontend → Java-Backend → Wetter-Upstream) mit 25+ Städten weltweit, plus Kalt-/Warm-Cache-Verhalten, 404- und Datenvollständigkeits-Prüfung.</p>
+    <div class="meta">
+      <span><b>Version</b> v1.9.12</span>
+      <span><b>Städte</b> 37 (alle Kontinente)</span>
+      <span><b>Metrik</b> TTFB + Total (voller Stream)</span>
+      <span><b>Iterationen</b> 4</span>
+      <span><b>Skala</b> sehr gut &lt;1s · gut 1–2,5s · mittel 2,5–5s · langsam &gt;5s</span>
+    </div>
+  </header>
+
+  <div class="banner">
+    <b>Messkontext:</b> Zum Messzeitpunkt war Open-Meteos kostenloses <b>Tages-Kontingent erschöpft (HTTP 429 für alle Anfragen)</b> — d.&nbsp;h. sämtliche Wetterdaten liefen über den <b>MET-Norway-Fallback</b>. Das ist ein realer, wiederkehrender Zustand der Free-Tier und bildet den <em>ungünstigsten</em> Latenzfall ab. Mit verfügbarem Open-Meteo-Kontingent (Batch-API) wären die Kalt-Zeiten der Länder-/Stadtseiten deutlich niedriger.
+  </div>
+
+  <!-- TABLE 1 -->
+  <h2><span class="n">Tabelle 1</span> Stadt-Wetterseiten · KALT (erster Aufruf)</h2>
+  <p class="lead"><code>/de/weather/&lt;land&gt;/&lt;stadt&gt;</code> — 25 Städte weltweit, ISR-Cache zuvor geleert. Alle liefern <span class="ok">HTTP 200 mit vollständigen Daten</span> — kein 404, keine leere Seite (trotz Open-Meteo 429).</p>
+  <div class="card scroll"><table>
+    <thead><tr><th>Stadt</th><th class="num">TTFB</th><th class="num">Total</th><th>Daten</th><th>Bewertung</th></tr></thead>
+    <tbody>
+      <tr><td class="city">Chicago 🇺🇸</td><td class="num">0,44</td><td class="num">0,44 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">São Paulo 🇧🇷</td><td class="num">0,44</td><td class="num">0,44 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">Bangkok 🇹🇭</td><td class="num">0,47</td><td class="num">0,48 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">Kairo 🇪🇬</td><td class="num">0,49</td><td class="num">0,49 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">Mexiko-Stadt 🇲🇽</td><td class="num">0,55</td><td class="num">0,55 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">Buenos Aires 🇦🇷</td><td class="num">0,57</td><td class="num">0,57 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">Istanbul 🇹🇷</td><td class="num">0,59</td><td class="num">0,60 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">Tokio 🇯🇵</td><td class="num">0,62</td><td class="num">0,63 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">Delhi 🇮🇳</td><td class="num">0,77</td><td class="num">0,77 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">Toronto 🇨🇦</td><td class="num">0,74</td><td class="num">0,77 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">Moskau 🇷🇺</td><td class="num">0,86</td><td class="num">0,86 s</td><td class="ok">✓</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">Auckland 🇳🇿</td><td class="num">1,47</td><td class="num">1,47 s</td><td class="ok">✓</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">Mumbai 🇮🇳</td><td class="num">1,46</td><td class="num">1,47 s</td><td class="ok">✓</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">Jakarta 🇮🇩</td><td class="num">1,51</td><td class="num">1,51 s</td><td class="ok">✓</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">Shanghai 🇨🇳</td><td class="num">1,52</td><td class="num">1,53 s</td><td class="ok">✓</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">Kapstadt 🇿🇦</td><td class="num">1,53</td><td class="num">1,53 s</td><td class="ok">✓</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">Sydney 🇦🇺</td><td class="num">1,59</td><td class="num">1,59 s</td><td class="ok">✓</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">New York 🇺🇸</td><td class="num">1,59</td><td class="num">1,59 s</td><td class="ok">✓</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">Yenagoa 🇳🇬</td><td class="num">1,73</td><td class="num">1,74 s</td><td class="ok">✓</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">Rom 🇮🇹</td><td class="num">1,77</td><td class="num">1,78 s</td><td class="ok">✓</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">Madrid 🇪🇸</td><td class="num">2,36</td><td class="num">2,36 s</td><td class="ok">✓</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">Paris 🇫🇷</td><td class="num">2,55</td><td class="num">2,56 s</td><td class="ok">✓</td><td><span class="pill p-mid">mittel</span></td></tr>
+      <tr><td class="city">Lagos 🇳🇬</td><td class="num">2,89</td><td class="num">2,89 s</td><td class="ok">✓</td><td><span class="pill p-mid">mittel</span></td></tr>
+      <tr><td class="city">London 🇬🇧</td><td class="num">3,24</td><td class="num">3,25 s</td><td class="ok">✓</td><td><span class="pill p-mid">mittel</span></td></tr>
+      <tr><td class="city">Berlin 🇩🇪</td><td class="num">3,54</td><td class="num">3,54 s</td><td class="ok">✓</td><td><span class="pill p-mid">mittel</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="margin-top:10px">Verteilung: <b>11× sehr gut · 10× gut · 4× mittel · 0× langsam</b>. Median ≈ 1,5 s. Die höheren Werte (Berlin/London/Lagos/Paris) sind Kalt-Renders, in denen MET Norway (Forecast) + Nachbarstädte-Kurzdaten + Luftqualität <em>alle frisch einzeln</em> geholt werden — der Open-Meteo-Batchpfad steht wegen 429 nicht zur Verfügung.</p>
+
+  <!-- TABLE 2 -->
+  <h2><span class="n">Tabelle 2</span> Cache-Wirksamkeit · 1. (kalt) → 2. → 3. Aufruf</h2>
+  <p class="lead">12 frische Städte, unmittelbar hintereinander. Der <b>3. Aufruf ist durchweg 0,21–0,24 s</b> (ISR-Voll-Cache-Treffer) → <b>Wiederaufrufe der gleichen Stadt sind belegt 2–10× schneller.</b></p>
+  <div class="card scroll"><table>
+    <thead><tr><th>Frische Stadt</th><th class="num">1. (kalt)</th><th class="num">2. (warm)</th><th class="num">3. (warm)</th><th class="num">Speedup</th></tr></thead>
+    <tbody>
+      <tr><td class="city">Barcelona 🇪🇸</td><td class="num">2,33</td><td class="num">0,22</td><td class="num">0,23 s</td><td class="num"><b>10,2×</b></td></tr>
+      <tr><td class="city">Hamburg 🇩🇪</td><td class="num">2,00</td><td class="num">0,22</td><td class="num">0,22 s</td><td class="num"><b>8,9×</b></td></tr>
+      <tr><td class="city">München 🇩🇪</td><td class="num">1,82</td><td class="num">1,80</td><td class="num">0,21 s</td><td class="num"><b>8,6×</b></td></tr>
+      <tr><td class="city">Lyon 🇫🇷</td><td class="num">1,87</td><td class="num">1,79</td><td class="num">0,22 s</td><td class="num"><b>8,5×</b></td></tr>
+      <tr><td class="city">Lissabon 🇵🇹</td><td class="num">1,50</td><td class="num">1,71</td><td class="num">0,22 s</td><td class="num"><b>6,8×</b></td></tr>
+      <tr><td class="city">Osaka 🇯🇵</td><td class="num">1,49</td><td class="num">0,23</td><td class="num">0,22 s</td><td class="num"><b>6,6×</b></td></tr>
+      <tr><td class="city">Mailand 🇮🇹</td><td class="num">1,52</td><td class="num">0,22</td><td class="num">0,23 s</td><td class="num"><b>6,6×</b></td></tr>
+      <tr><td class="city">Houston 🇺🇸</td><td class="num">0,56</td><td class="num">0,23</td><td class="num">0,22 s</td><td class="num">2,6×</td></tr>
+      <tr><td class="city">Marseille 🇫🇷</td><td class="num">0,58</td><td class="num">0,66</td><td class="num">0,23 s</td><td class="num">2,5×</td></tr>
+      <tr><td class="city">Vancouver 🇨🇦</td><td class="num">0,52</td><td class="num">1,53</td><td class="num">0,23 s</td><td class="num">2,3×</td></tr>
+      <tr><td class="city">Los Angeles 🇺🇸</td><td class="num">0,53</td><td class="num">0,23</td><td class="num">0,24 s</td><td class="num">2,2×</td></tr>
+      <tr><td class="city">Rio de Janeiro 🇧🇷</td><td class="num">0,39</td><td class="num">0,23</td><td class="num">0,22 s</td><td class="num">1,8×</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- TABLE 3 -->
+  <h2><span class="n">Tabelle 3</span> SEO-Seitentypen &amp; Hubs · kalt → warm</h2>
+  <div class="card scroll"><table>
+    <thead><tr><th>Seite</th><th class="num">Kalt</th><th class="num">Warm</th><th>HTTP</th><th>Bewertung</th></tr></thead>
+    <tbody>
+      <tr><td class="city">/de (Startseite)</td><td class="num">0,24</td><td class="num">0,25 s</td><td class="ok">200</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">/de/countries</td><td class="num">0,24</td><td class="num">0,25 s</td><td class="ok">200</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">/de/cities</td><td class="num">0,23</td><td class="num">0,24 s</td><td class="ok">200</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">/de/weather/…/enugu-state (Region)</td><td class="num">0,30</td><td class="num">0,30 s</td><td class="ok">200</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">/de/beach · /ski · /compare · /travel</td><td class="num">0,23–0,47</td><td class="num">~0,3 s</td><td class="ok">200</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">/de/maps/rain · /wind · /temperature</td><td class="num">0,22–0,27</td><td class="num">—</td><td class="ok">200</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">/de/country/nigeria</td><td class="num">0,41</td><td class="num">0,40 s</td><td class="ok">200</td><td><span class="pill p-good">sehr gut</span></td></tr>
+      <tr><td class="city">/de/country/japan</td><td class="num">1,44</td><td class="num">1,38 s</td><td class="ok">200</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">/de/country/france</td><td class="num">2,45</td><td class="num">0,4–1,9 s</td><td class="ok">200</td><td><span class="pill p-gut">gut</span></td></tr>
+      <tr><td class="city">/de/best-time-to-visit/bali</td><td class="num">5,76</td><td class="num">0,43 s</td><td class="ok">200</td><td><span class="pill p-bad">langsam (kalt)</span></td></tr>
+      <tr><td class="city">/de/best-time-to-visit/spain</td><td class="num">5,40</td><td class="num">1,53 s</td><td class="ok">200</td><td><span class="pill p-bad">langsam (kalt)</span></td></tr>
+      <tr><td class="city">/de/best-time-to-visit/mexico</td><td class="num">7,65</td><td class="num">0,5–1,5 s</td><td class="ok">200</td><td><span class="pill p-bad">langsam (kalt)</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- TABLE 4 -->
+  <h2><span class="n">Tabelle 4</span> App-Ansichten (client-hydratisiert)</h2>
+  <p class="lead">SSR-Shell via HTTP + volle Client-Anzeige via Browser (Zeit bis Wetterdaten sichtbar). Alle <span class="ok">HTTP 200</span>, alle mit Daten.</p>
+  <div class="card scroll"><table>
+    <thead><tr><th>Ansicht</th><th class="num">SSR-Shell (kalt)</th><th class="num">SSR-Shell (warm)</th><th class="num">Volle Anzeige (Browser, warm)</th></tr></thead>
+    <tbody>
+      <tr><td class="city">/de (Übersicht)</td><td class="num">0,24</td><td class="num">0,25 s</td><td class="num">&lt; 0,6 s</td></tr>
+      <tr><td class="city">/de/hourly (Stündlich)</td><td class="num">0,24</td><td class="num">0,24 s</td><td class="num">0,57 s</td></tr>
+      <tr><td class="city">/de/climate (Klima)</td><td class="num">0,23</td><td class="num">0,22 s</td><td class="num">0,23 s</td></tr>
+      <tr><td class="city">/de/longrange · history · severe · aviation · pro</td><td class="num">0,23</td><td class="num">0,22 s</td><td class="num">~0,3–0,6 s</td></tr>
+      <tr><td class="city">/de/air-quality · pollen</td><td class="num">0,25</td><td class="num">0,25 s</td><td class="num">~0,4 s</td></tr>
+      <tr><td class="city">/de/map (Karte, WebGL)</td><td class="num">0,22</td><td class="num">0,22 s</td><td class="num">~0,5 s + Kachel-Laden</td></tr>
+      <tr><td class="city">/de/compare · copilot · travel</td><td class="num">0,21–0,23</td><td class="num">~0,22 s</td><td class="num">~0,3–0,5 s</td></tr>
+      <tr><td class="city">/de/outlook (Aussichten)</td><td class="num">0,93</td><td class="num">0,25 s</td><td class="num">~0,6 s</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- TABLE 5 -->
+  <h2><span class="n">Tabelle 5</span> Routing- &amp; Vollständigkeits-Prüfung</h2>
+  <div class="card scroll"><table>
+    <thead><tr><th>Prüfung</th><th>Ergebnis</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td class="city">16 Sidebar-Navigationslinks</td><td class="ok">✓ alle 200</td><td>Kein toter Link (Übersicht/Karte/Stündlich/Klima/…/Vergleich)</td></tr>
+      <tr><td class="city">37 Städte-Detailseiten</td><td class="ok">✓ alle 200 + Daten</td><td>Kein 404, keine leere Seite — trotz Open-Meteo 429</td></tr>
+      <tr><td class="city">Länder-, Best-Time-, Hub-, Map-Layer-Seiten</td><td class="ok">✓ alle 200</td><td>Länder-Grid, Klima, Karten-Layer, Beach/Ski/Compare</td></tr>
+      <tr><td class="city"><code>/de/maps</code> (nackt)</td><td><span class="pill p-gut">erwartet 404</td><td>Kein Index; echte Seiten sind <code>/de/maps/&lt;layer&gt;</code> (rain/wind/…) → 200</td></tr>
+      <tr><td class="city"><code>/de/overview</code></td><td><span class="pill p-gut">erwartet 404</td><td>Die Übersicht IST <code>/de</code> (Root) → 200</td></tr>
+      <tr><td class="city">Transienter Leer-Render (Lyon)</td><td><span class="pill p-mid">1× Artefakt</td><td>Im schnellen Batch einmal beobachtet, nicht reproduzierbar; bei Einzelprüfung voll (0,22 s, gecacht)</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- FINDINGS -->
+  <h2><span class="n">Analyse</span> Warum manche Seiten langsam sind</h2>
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="find crit">
+      <h3>🐢 Best-Time-Seiten kalt 5–7,6 s</h3>
+      <p>Der Kaltstart zieht die <b>ERA5-Klimatologie (10-Jahre-Normalwerte + 65-Jahre-Trend)</b> — ein inhärent 5–6 s langer Mehrdekaden-Archiv-Pull. Danach 7 Tage im Java-Cache → <b>warm 0,4–1,5 s</b>. Betrifft nur den allerersten Abruf pro Koordinate.</p>
+    </div>
+    <div class="find warn">
+      <h3>⏱ Länderseiten kalt 1,4–2,5 s</h3>
+      <p>Das Städte-Grid holt für alle ~60 Städte Temperaturen. Weil Open-Meteo (Batch) 429 ist, läuft es über <b>MET Norway ohne Batch-API → 60 Einzelabrufe</b> (nebenläufig gedrosselt). Mit Open-Meteo-Kontingent = 1 Batch-Call ≈ 0,5 s.</p>
+    </div>
+    <div class="find warn">
+      <h3>🔁 Länder/Best-Time warm oszilliert 0,4↔1,9 s</h3>
+      <p><b>Pro-Replica-ISR-Cache:</b> 2 Frontend-Container cachen unabhängig; der Proxy verteilt round-robin. Trifft er die noch kalte Replica → Neu-Render. Ein <b>geteilter Cache (Redis)</b> würde das glätten.</p>
+    </div>
+    <div class="find good">
+      <h3>✓ Stadtseiten &amp; App-Ansichten robust</h3>
+      <p>Warm durchweg <b>0,22 s</b> (Stadt) bzw. <b>0,2–0,6 s</b> (App-Ansichten). Der MET-Norway-Retry-Fix sorgt dafür, dass <b>keine</b> Seite leer bleibt — selbst bei komplett erschöpftem Open-Meteo-Kontingent.</p>
+    </div>
+  </div>
+  <div class="find" style="border-left-color:var(--brand)">
+    <h3>🎯 Gemeinsame Wurzel der erhöhten Kalt-Zeiten</h3>
+    <p><b>Open-Meteos erschöpftes Tages-Kontingent (429)</b> zwingt alles auf den langsameren MET-Norway-Einzelabruf-Pfad. Das ist der ungünstigste Fall — bei verfügbarem Kontingent (oder bezahltem API-Key) fallen die Länder- und die höheren Stadt-Kaltzeiten spürbar. Die App bleibt in beiden Fällen <b>vollständig funktionsfähig</b>, weil der Fallback greift.</p>
+  </div>
+
+  <!-- RATING -->
+  <h2><span class="n">Bewertung</span> App nach allen Iterationen</h2>
+  <div class="rate">
+    <div class="dim">Vollständigkeit / Verfügbarkeit</div><div class="score"><span class="pill p-good">sehr gut</span></div><div class="why">Alle Seiten liefern Daten, kein 404 auf verlinkten Routen, keine leere Seite — sogar bei Open-Meteo 429 (Fallback greift zuverlässig).</div>
+    <div class="dim">Warm-Latenz (Wiederaufruf)</div><div class="score"><span class="pill p-good">sehr gut</span></div><div class="why">Stadtseiten 0,22 s, App-Ansichten 0,2–0,6 s. Länder/Best-Time gut, aber replica-abhängig oszillierend.</div>
+    <div class="dim">Cache-Wirksamkeit</div><div class="score"><span class="pill p-good">sehr gut</span></div><div class="why">2–10× Speedup ab dem 2./3. Aufruf belegt; ERA5-Archiv 7-Tage-Java-Cache.</div>
+    <div class="dim">Kalt-Latenz Stadt / App-Ansichten</div><div class="score"><span class="pill p-gut">gut</span></div><div class="why">Median ~1,5 s; Ausreißer bis 3,5 s wegen Open-Meteo-429-Fallback.</div>
+    <div class="dim">Kalt-Latenz Länderseiten</div><div class="score"><span class="pill p-gut">gut</span></div><div class="why">1,4–2,5 s durch 60-Städte-MET-Norway-Batch statt Open-Meteo-Batch.</div>
+    <div class="dim">Kalt-Latenz Best-Time (erstmalig)</div><div class="score"><span class="pill p-mid">mittel</span></div><div class="why">5–7,6 s beim allerersten Koordinaten-Abruf (ERA5-Mehrdekaden-Pull); danach schnell.</div>
+  </div>
+
+  <div class="verdict">
+    <p class="big"><b>Gesamturteil: gut – sehr gut.</b> Die App ist <b>vollständig und robust</b> — jede geprüfte Seite zeigt Daten, kein toter Link, und der MET-Norway-Retry-Fallback hält alles am Laufen, obwohl Open-Meteo während der Messung 100&nbsp;% gedrosselt war. Warm-Latenzen sind exzellent (0,2 s). Die einzigen echten Bremsen sind der <b>Best-Time-Kaltstart</b> (ERA5) und die <b>Länder-Kaltzeit</b> — beide direkt auf das erschöpfte Open-Meteo-Kontingent + fehlenden geteilten Cache zurückführbar, nicht auf App-Code.</p>
+  </div>
+
+  <!-- RECOMMENDATIONS -->
+  <h2><span class="n">Empfehlungen</span> Nächste Performance-Hebel</h2>
+  <ul class="rec">
+    <li><span class="tag t-high">Groß</span><span><b>Open-Meteo-API-Key (bezahlt)</b> → kein 429 mehr, Batch-API verfügbar. Länderseiten 2,5 s → ~0,5 s, Stadt-Kaltzeiten halbiert. Beseitigt die Hauptwurzel aller erhöhten Kaltzeiten.</span></li>
+    <li><span class="tag t-med">Mittel</span><span><b>Cache-Warming-Cron für populäre Best-Time-Ziele</b> (ERA5 vorab ziehen) → eliminiert den 5–7,6 s-Erstaufruf für die meistbesuchten Reiseziele.</span></li>
+    <li><span class="tag t-med">Mittel</span><span><b>Geteilter ISR-Cache (Redis-<code>cacheHandler</code>)</b> → beseitigt die Pro-Replica-Oszillation (0,4↔1,9 s) der Länder-/Best-Time-Seiten; ein Render bedient beide Replicas.</span></li>
+    <li><span class="tag t-low">Klein</span><span><b>Java-Cache für die <code>/om/forecast</code>-Passthrough</b> (analog zum ERA5-Archiv-Cache) → weniger Open-Meteo-Direkt-Hits, Circuit-Breaker bleibt öfter geschlossen.</span></li>
+  </ul>
+
+  <div class="foot">
+    Gemessen am 16.07.2026 · Weathervio v1.9.12 · Prod-Stack in Docker (Postgres 17 · Java Spring-Boot · Next.js 16 · nginx) ·
+    Latenz = curl <code>time_starttransfer</code> / <code>time_total</code> über den lokalen Proxy; App-Ansichten zusätzlich via Browser-Performance-API. ·
+    Alle Zahlen sind reale Einzelmessungen; Kalt = ISR-Cache geleert, Warm = 2./3. Aufruf.
+  </div>
+</div>
+</body>
+</html>

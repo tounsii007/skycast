@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUp, CalendarCheck, Droplets, Flame, Snowflake, Sparkles, Sun, Thermometer, TrendingUp, Umbrella } from "lucide-react";
@@ -13,7 +14,7 @@ import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { bestTimeStrings, hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { seoRobots } from "@/lib/seo/robots";
@@ -113,6 +114,51 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
   const t = bestTimeStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
+  // DECOUPLED render path (latency-audit rec.): the heavy climate + forecast pulls (multi-decade
+  // ERA5 climatology) now stream inside a Suspense boundary, so the shell — breadcrumb + H1 —
+  // flushes immediately and TTFB no longer waits on the upstream hop. The body still SERVER-renders
+  // (SEO copy + JSON-LD intact); it just arrives as a later stream chunk. The place resolution above
+  // is a fast indexed DB lookup (~5 ms), so the shell is cheap.
+  return (
+    <div dir={dir} className="space-y-5 pb-6">
+      <SetPagePlace name={p.name} countryCode={p.countryCode} />
+      <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
+        { label: t("crumbHome"), href: `${prefix}/` },
+        { label: hubStrings(lang)("bt.crumb"), href: `${prefix}/best-time-to-visit` },
+        { label: t("crumb", { name: p.name }) },
+      ]} />
+      <header className="animate-rise flex items-start gap-3.5 sm:gap-4">
+        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14" style={{ background: tint(ACCENTS.good, 11), color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 25)}` }}>
+          <CalendarCheck className="size-6 sm:size-7" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name: p.name })}</h1>
+        </div>
+      </header>
+      <Suspense fallback={<BestTimeSkeleton />}>
+        <BestTimeBody p={p} lang={lang} />
+      </Suspense>
+    </div>
+  );
+}
+
+/** Skeleton shown while the streamed climate body computes — keeps CLS low with fixed-height blocks. */
+function BestTimeSkeleton() {
+  return (
+    <div className="space-y-5" aria-hidden="true">
+      <div className="h-28 animate-pulse rounded-3xl glass" />
+      <div className="h-24 animate-pulse rounded-3xl glass" />
+      <div className="h-64 animate-pulse rounded-3xl glass" />
+      <div className="grid gap-4 md:grid-cols-2"><div className="h-40 animate-pulse rounded-3xl glass" /><div className="h-40 animate-pulse rounded-3xl glass" /></div>
+    </div>
+  );
+}
+
+/** The data-heavy body: fetches climate + forecast and renders the full analysis. Rendered inside
+ *  the Suspense boundary above so its upstream latency streams instead of blocking first byte. */
+async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
+  const t = bestTimeStrings(lang);
+  const prefix = lang === "en" ? "" : `/${lang}`;
   // Localized month + date formatters.
   const monthName = (m: number, style: "long" | "short") => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(lang, { month: style, timeZone: "UTC" });
   const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => monthName(m, "long"));
@@ -132,23 +178,52 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
       geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
       webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang }),
     ]);
+    // GRACEFUL DEGRADATION: climate normals (ERA5) are momentarily unavailable (e.g. the archive's
+    // daily quota is spent, or a transient throttle survived the retry + stale-cache recovery in
+    // getClimateBriefDirect). Still render a USEFUL page — the live 2-week outlook + nearby places +
+    // popular destinations — instead of a near-empty "unavailable" shell, so no city/island/country
+    // ever shows a blank best-time page.
+    const fbOutlook = (forecast?.daily ?? []).slice(0, 15).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
+    const fbDests = await worldDestinations(lang);
     return (
-      <div dir={dir} className="space-y-5 pb-6">
-        <SetPagePlace name={p.name} countryCode={p.countryCode} />
+      <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
-          { label: t("crumbHome"), href: `${prefix}/` },
-          { label: hubStrings(lang)("bt.crumb"), href: `${prefix}/best-time-to-visit` },
-          { label: t("crumb", { name: p.name }) },
-        ]} />
-        <header>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("unavailableTitle", { name: p.name })}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-ink-soft">{t("unavailableBody", { name: p.name })}</p>
-        </header>
+        <p data-speakable className="max-w-3xl text-sm text-ink-soft">{t("unavailableBody", { name: p.name })}</p>
+        {fbOutlook.length > 0 && (
+          <section className="rounded-3xl glass p-5">
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-ink">{t("nextTwoWeeks", { name: p.name })}</h2>
+              <span className="rounded-full bg-veil-strong px-2 py-0.5 text-[10px] font-medium text-ink-dim">{t("liveForecast")}</span>
+            </div>
+            <div className="mt-3 -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+              {fbOutlook.map((d, i) => {
+                const cond = conditionLabel(weatherInfo(d.code).kind, lang);
+                return (
+                  <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-white/[0.04] py-2">
+                    <span className="text-[10px] font-medium text-ink-dim">{d.date.toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" })}</span>
+                    <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
+                    <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
+                    <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
+                    <span className="inline-flex items-center gap-0.5 text-[9px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+        <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading", { country: localizedCountry(p.countryCode, lang) })} lang={lang} countryCode={p.countryCode} excludeSlug={p.slug} />
+        {fbDests.length > 0 && (
+          <section className="rounded-3xl glass p-5" aria-label={t("worldHeading")}>
+            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Sparkles className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("worldHeading")}</h2>
+            <p className="mt-1 text-[11px] text-ink-dim">{t("worldNote")}</p>
+            <div className="mt-3"><ShuffledDestinations items={fbDests} basePath={`${prefix}/best-time-to-visit`} count={12} /></div>
+          </section>
+        )}
         <div className="flex flex-wrap gap-2">
           <Link href={`${prefix}/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("unavailableLink")}</Link>
+          <Link href={`${prefix}/weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>
         </div>
-      </div>
+      </>
     );
   }
 
@@ -211,28 +286,12 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
   const destinations = await worldDestinations(lang);
 
   return (
-    <div dir={dir} className="space-y-5 pb-6">
-      <SetPagePlace name={p.name} countryCode={p.countryCode} />
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-
-      <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
-        { label: t("crumbHome"), href: `${prefix}/` },
-        { label: hubStrings(lang)("bt.crumb"), href: `${prefix}/best-time-to-visit` },
-        { label: t("crumb", { name: p.name }) },
-      ]} />
-
-      <header className="animate-rise flex items-start gap-3.5 sm:gap-4">
-        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14" style={{ background: `${ACCENTS.good}1c`, color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${ACCENTS.good}40` }}>
-          <CalendarCheck className="size-6 sm:size-7" aria-hidden="true" />
-        </span>
-        <div className="min-w-0">
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name: p.name })}</h1>
-          <p data-speakable className="mt-2 max-w-3xl text-sm text-ink-soft">{summary}</p>
-        </div>
-      </header>
+      <p data-speakable className="animate-rise -mt-1 max-w-3xl text-sm text-ink-soft">{summary}</p>
 
       {bestNames.length > 0 && (
-        <section className="animate-rise relative overflow-hidden rounded-3xl glass p-5 sm:p-6" style={{ boxShadow: `inset 0 0 0 1px ${ACCENTS.good}30` }}>
+        <section className="animate-rise relative overflow-hidden rounded-3xl glass p-5 sm:p-6" style={{ boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 19)}` }}>
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-52 rounded-full opacity-20 blur-3xl" style={{ background: ACCENTS.good }} />
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 size-40 rounded-full opacity-[0.08] blur-3xl" style={{ background: ACCENTS.teal }} />
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -242,7 +301,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
               </div>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {bestNames.map((n, i) => (
-                  <span key={n} className="animate-rise rounded-full px-3 py-1 text-sm font-semibold transition duration-200 hover:brightness-125" style={{ background: `${ACCENTS.good}1a`, color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${ACCENTS.good}3d`, animationDelay: `${i * 0.04}s` }}>{n}</span>
+                  <span key={n} className="animate-rise rounded-full px-3 py-1 text-sm font-semibold transition duration-200 hover:brightness-125" style={{ background: tint(ACCENTS.good, 10), color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 24)}`, animationDelay: `${i * 0.04}s` }}>{n}</span>
                 ))}
               </div>
               {avgBest != null && (
@@ -302,7 +361,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
                 <span className="hidden h-1.5 flex-1 overflow-hidden rounded-full bg-veil-strong sm:block" aria-hidden="true">
                   <span className="block h-full rounded-full" style={{ width: `${e.score}%`, background: bar }} />
                 </span>
-                <span className="ms-auto shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:ms-0" style={{ background: `${tagCol}1f`, color: tagCol }}>{t(`tag.${e.tag}`)}</span>
+                <span className="ms-auto shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:ms-0" style={{ background: `${tint(tagCol, 12)}`, color: tagCol }}>{t(`tag.${e.tag}`)}</span>
               </li>
             );
           })}
@@ -333,10 +392,10 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
           {seasons.map((s) => {
             const col = BAND_COLOR[s.band];
             return (
-              <div key={s.name} className="rounded-2xl bg-white/[0.03] p-3.5" style={{ boxShadow: `inset 0 0 0 1px ${col}26` }}>
+              <div key={s.name} className="rounded-2xl bg-white/[0.03] p-3.5" style={{ boxShadow: `inset 0 0 0 1px ${tint(col, 15)}` }}>
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-ink">{s.name}</span>
-                  <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${col}1f`, color: col }}>{t(`band.${s.band}`)}</span>
+                  <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${tint(col, 12)}`, color: col }}>{t(`band.${s.band}`)}</span>
                 </div>
                 <div className="mt-2 flex items-baseline gap-1 tnum">
                   <span className="text-2xl font-bold" style={hotStyle(s.avgTemp ?? 0)}>{s.avgTemp != null ? `${s.avgTemp}°` : "—"}</span>
@@ -394,7 +453,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
         <Link href={`${prefix}/weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>
       </div>
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t("sourceNote")}</Link>
-    </div>
+    </>
   );
 }
 

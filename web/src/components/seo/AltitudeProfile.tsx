@@ -1,4 +1,4 @@
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 
 /**
  * Mountain cross-section for the /ski page: shows how conditions change with altitude —
@@ -74,7 +74,7 @@ export function AltitudeProfile({ baseM, snowLineM, baseTemp, labels = EN_ALT }:
               <div className="tnum text-sm font-semibold text-ink">{b.alt} m</div>
               <div className="mt-0.5 flex items-center gap-1.5 text-[11px] tnum">
                 <span style={{ color: t <= 0 ? ACCENTS.cold : ACCENTS.hot }}>{Math.round(t)}°C</span>
-                <span className="rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: snowy ? `${ACCENTS.info}22` : `${ACCENTS.mod}22`, color: snowy ? ACCENTS.info : ACCENTS.mod }}>{snowy ? labels.snow : labels.bare}</span>
+                <span className="rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: snowy ? tint(ACCENTS.info, 13) : tint(ACCENTS.mod, 13), color: snowy ? ACCENTS.info : ACCENTS.mod }}>{snowy ? labels.snow : labels.bare}</span>
               </div>
             </div>
           );

@@ -17,7 +17,7 @@ import { fmtNum, fmtSpeed, fmtTemp } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
-import { ACCENTS, METRIC } from "@/lib/colors";
+import { ACCENTS, METRIC, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { CityPicker } from "@/components/seo/CityPicker";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -214,7 +214,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
     return (
       <div
         className={`relative min-w-0 flex-1 rounded-2xl p-2 text-center transition sm:p-4 ${isWinner ? "ring-1 ring-white/20" : ""}`}
-        style={{ background: isWinner ? `${col}14` : undefined }}
+        style={{ background: isWinner ? `${tint(col, 8)}` : undefined }}
       >
         {/* Winner gets a soft accent hairline across the top + a gold crown badge. */}
         {isWinner && (
@@ -322,7 +322,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
                           lower side is muted — so the difference reads at a glance. */}
                       <motion.span
                         className="absolute right-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-l-full"
-                        style={{ background: r.color, opacity: r.va! >= r.vb! ? 1 : 0.3, boxShadow: r.va! > r.vb! ? `0 0 8px ${r.color}aa` : "none" }}
+                        style={{ background: r.color, opacity: r.va! >= r.vb! ? 1 : 0.3, boxShadow: r.va! > r.vb! ? `0 0 8px ${tint(r.color ?? "transparent", 67)}` : "none" }}
                         initial={reduce ? false : { width: 0 }}
                         whileInView={{ width: `${frac(r.va!) * 50}%` }}
                         viewport={{ once: true, margin: "-20px" }}
@@ -330,7 +330,7 @@ export function CompareView({ a, b, countryCities = [] }: { a: CompareSide; b: C
                       />
                       <motion.span
                         className="absolute left-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-r-full"
-                        style={{ background: r.color, opacity: r.vb! >= r.va! ? 1 : 0.3, boxShadow: r.vb! > r.va! ? `0 0 8px ${r.color}aa` : "none" }}
+                        style={{ background: r.color, opacity: r.vb! >= r.va! ? 1 : 0.3, boxShadow: r.vb! > r.va! ? `0 0 8px ${tint(r.color ?? "transparent", 67)}` : "none" }}
                         initial={reduce ? false : { width: 0 }}
                         whileInView={{ width: `${frac(r.vb!) * 50}%` }}
                         viewport={{ once: true, margin: "-20px" }}

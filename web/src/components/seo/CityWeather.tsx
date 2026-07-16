@@ -23,6 +23,7 @@ import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
+import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { factsMeta, provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
@@ -35,7 +36,7 @@ import { buildWeatherInsights } from "@/lib/weather/insights/engine";
 import { WeatherInsights } from "@/components/weather/WeatherInsights";
 import { classifyConsensus } from "@/lib/weather/model-consensus";
 import { ForecastConfidenceCard } from "@/components/weather/ForecastConfidenceCard";
-import { METRIC, ACCENTS } from "@/lib/colors";
+import { METRIC, ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { Cloud, Droplets, Eye, Gauge as GaugeIcon, MapPin, SunMedium, Thermometer, Wind } from "lucide-react";
 
@@ -70,21 +71,34 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // towns whose weather DIFFERS, ranked by divergence.
   const NEAR_SHOW = 12;
   const NEAR_CANDIDATES = 36;
-  const nearCandidates = await nearbyCities(city, NEAR_CANDIDATES);
+  // Kick off the forecast + air-quality upstream pulls IMMEDIATELY — they only need the city
+  // coords, so they run CONCURRENTLY with the place-pool DB queries below instead of waiting
+  // behind them (latency-audit rec.: fetch the forecast in parallel with resolve, not
+  // sequentially). Promises are awaited together further down.
+  const fcP = getForecastDirect(city.lat, city.lon);
+  const airP = getAirQualityDirect(city.lat, city.lon);
+  // Mark as handled so a rejection during the DB await below can't surface as an
+  // unhandledRejection before Promise.allSettled attaches its handler (it still sees the rejection).
+  fcP.catch(() => {});
+  airP.catch(() => {});
   // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
   // structured-data URLs match the page's own canonical (en pages use "").
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
 
-  // "Best weather today" pools — worldwide, Europe and nearby. Their conditions come from a
-  // SINGLE combined briefs batch (one upstream call, not three) fetched in parallel with the
-  // main forecast, so the extra cost is light + 429-safe (getBriefsDirect falls back to met.no).
-  const bwWorld = await topWorldCities(10);
-  const bwEurope = await topEuropeCities(10);
+  // "Best weather today" pools — worldwide, Europe and nearby. The three place-pool DB queries are
+  // independent, so run them TOGETHER (not in series). Their conditions come from a SINGLE combined
+  // briefs batch (one upstream call, not three) fetched alongside the main forecast, so the extra
+  // cost is light + 429-safe (getBriefsDirect falls back to met.no).
+  const [nearCandidates, bwWorld, bwEurope] = await Promise.all([
+    nearbyCities(city, NEAR_CANDIDATES),
+    topWorldCities(10),
+    topEuropeCities(10),
+  ]);
   const bwPool = [...bwWorld, ...bwEurope, ...nearCandidates];
 
   const [fcRes, airRes, bwRes] = await Promise.allSettled([
-    getForecastDirect(city.lat, city.lon),
-    getAirQualityDirect(city.lat, city.lon),
+    fcP,
+    airP,
     getBriefsDirect(bwPool.map((c) => ({ lat: c.lat, lon: c.lon }))),
   ]);
   const fc = fcRes.status === "fulfilled" ? fcRes.value : null;
@@ -95,10 +109,33 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const nearCandBriefs = bwBriefs.slice(bwWorld.length + bwEurope.length); // CurrentBrief[], index-aligned with nearCandidates
 
   if (!fc) {
+    // BOTH upstreams (Open-Meteo + MET Norway) were transiently unavailable at render
+    // time — without a rescue this would render only the <h1> AND ISR would cache that
+    // empty shell for the whole revalidate window. Mount the client fallback: it
+    // live-fetches via /api/forecast (request-time, own MET Norway fallback, NOT the
+    // poisoned full-route cache), so the visitor always sees real weather even when
+    // served a cached-empty page. Crawlers still get the h1 + JSON-LD below.
+    const fbAppStr = (k: string): string => STRINGS[lang]?.[k] ?? EXTRA[lang]?.[k] ?? STRINGS.en[k] ?? EXTRA.en[k] ?? k;
+    const fbLabels: FallbackLabels = {
+      loading: fbAppStr("clim.loading"),
+      error: fbAppStr("error.weather"),
+      retry: fbAppStr("error.retry"),
+      feelsLike: t.facts.feelsLike,
+      humidity: t.facts.humidity,
+      pressure: t.facts.pressure,
+      wind: t.facts.wind,
+      cloud: t.facts.cloud,
+      uv: t.facts.uv,
+      visibility: t.facts.visibility,
+      hourlyForecast: t.hourlyForecast,
+      hourlyAria: t.hourlyAria(cityLoc),
+      forecast16: t.forecast16,
+    };
     return (
-      <div className="pb-6">
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix), placeLd(city, weatherPrefix)]) }} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLoc, countryLoc)}</h1>
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLoc, countryLoc)}</h1>
+        <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
       </div>
     );
   }
@@ -879,7 +916,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 <dt className="relative text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{f.label}</dt>
                 <dd className="relative mt-2 flex items-center gap-2.5">
                   {Icon && accent && (
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}33` }}>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(accent, 12)}`, boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
                       <Icon className="size-5" strokeWidth={1.9} style={{ color: accent }} />
                     </span>
                   )}
@@ -888,7 +925,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 {badge && (
                   <span
                     className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "weathervio-alarm" : ""}`}
-                    style={badgeColor ? { background: `${badgeColor}22`, color: badgeColor } : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }}
+                    style={badgeColor ? { background: `${tint(badgeColor, 13)}`, color: badgeColor } : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }}
                   >
                     {badge}
                   </span>
@@ -935,7 +972,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             <Link href={aqiHref} className="text-xs text-ink-dim transition hover:text-ink">{t.details}</Link>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum" style={{ background: `${aqi.color}1f`, color: aqi.color }}>{round(air.aqi)}</span>
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum" style={{ background: `${tint(aqi.color, 12)}`, color: aqi.color }}>{round(air.aqi)}</span>
             <div>
               <div className="text-sm font-medium text-ink">{t.usAqi} · {aqi.label}</div>
               <div className="text-xs text-ink-dim">PM2.5 {round(air.pm25)} · PM10 {round(air.pm10)} · O₃ {round(air.ozone)} µg/m³</div>

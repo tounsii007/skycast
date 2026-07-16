@@ -1,0 +1,55 @@
+continent	size	city	query	cold_ms	warm_ms
+EU	L	London	resolve_slug	6.773 4.277
+EU	L	London	search_prefix	1693.893 994.975
+EU	L	London	nearest_10	1538.101 1363.941
+EU	M	München	resolve_slug	4.425 3.965
+EU	M	München	search_prefix	1194.029 1270.554
+EU	M	München	nearest_10	1377.005 1260.382
+EU	S	Kiruna	resolve_slug	4.866 4.616
+EU	S	Kiruna	search_prefix	934.571 902.531
+EU	S	Kiruna	nearest_10	1293.952 1283.782
+AS	L	Tokyo	resolve_slug	6.377 4.753
+AS	L	Tokyo	search_prefix	1269.405 1298.011
+AS	L	Tokyo	nearest_10	1290.711 1292.741
+AS	M	Chiang Mai	resolve_slug	4.363 4.732
+AS	M	Chiang Mai	search_prefix	932.472 966.853
+AS	M	Chiang Mai	nearest_10	1320.534 1304.586
+AS	S	Hoi An	resolve_slug	5.276 4.601
+AS	S	Hoi An	search_prefix	990.273 967.877
+AS	S	Hoi An	nearest_10	1393.259 1285.424
+NA	L	Los Angeles	resolve_slug	6.434 6.112
+NA	L	Los Angeles	search_prefix	283.668 166.316
+NA	L	Los Angeles	nearest_10	1460.809 1404.105
+NA	M	Austin	resolve_slug	4.401 4.372
+NA	M	Austin	search_prefix	1356.020 1364.850
+NA	M	Austin	nearest_10	1425.491 1298.698
+NA	S	Sedona	resolve_slug	4.091 4.038
+NA	S	Sedona	search_prefix	1029.187 1178.861
+NA	S	Sedona	nearest_10	1238.583 1270.425
+SA	L	São Paulo	resolve_slug	4.360 4.155
+SA	L	São Paulo	search_prefix	1442.786 1336.717
+SA	L	São Paulo	nearest_10	1270.280 1223.082
+SA	M	Rosario	resolve_slug	4.506 4.866
+SA	M	Rosario	search_prefix	359.484 223.627
+SA	M	Rosario	nearest_10	1246.578 1247.602
+SA	S	El Calafate	resolve_slug	3.911 5.910
+SA	S	El Calafate	search_prefix	1160.113 1097.953
+SA	S	El Calafate	nearest_10	1228.765 1273.930
+AF	L	Cairo	resolve_slug	5.107 4.417
+AF	L	Cairo	search_prefix	1527.690 1401.345
+AF	L	Cairo	nearest_10	1264.413 1256.987
+AF	M	Casablanca	resolve_slug	5.678 5.076
+AF	M	Casablanca	search_prefix	722.074 674.768
+AF	M	Casablanca	nearest_10	1272.676 1263.895
+AF	S	Chebba	resolve_slug	3.926 4.336
+AF	S	Chebba	search_prefix	964.663 896.890
+AF	S	Chebba	nearest_10	1328.772 1273.470
+OC	L	Sydney	resolve_slug	5.827 4.145
+OC	L	Sydney	search_prefix	1419.972 1258.370
+OC	L	Sydney	nearest_10	1362.320 1245.342
+OC	M	Geelong	resolve_slug	6.232 4.363
+OC	M	Geelong	search_prefix	956.328 1242.605
+OC	M	Geelong	nearest_10	1304.669 1278.980
+OC	S	Arrowtown	resolve_slug	3.981 4.466
+OC	S	Arrowtown	search_prefix	1044.886 1176.896
+OC	S	Arrowtown	nearest_10	1294.918 1285.464

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
-import { BRAND } from "@/lib/colors";
+import { BRAND, tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { ChartTip, type TipContent } from "./chart-tooltip";
 
@@ -337,7 +337,7 @@ export function Sparkline({
       {showEndDot && (
         <motion.span
           className="pointer-events-none absolute size-1.5 rounded-full"
-          style={{ left: leftPct(values.length - 1), top: topPx(values.length - 1), translate: "-50% -50%", background: color, boxShadow: `0 0 0 3px ${color}33, 0 0 8px 1px ${color}` }}
+          style={{ left: leftPct(values.length - 1), top: topPx(values.length - 1), translate: "-50% -50%", background: color, boxShadow: `0 0 0 3px ${tint(color, 20)}, 0 0 8px 1px ${color}` }}
           initial={animated ? { scale: 0, opacity: 0 } : false}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: animated ? 0.95 : 0, duration: 0.4, ease: EASE }}

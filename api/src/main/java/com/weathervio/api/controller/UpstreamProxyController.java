@@ -35,15 +35,15 @@ public class UpstreamProxyController {
 
     // ── Open-Meteo family ──────────────────────────────────────────────────────
     @GetMapping("/om/forecast")
-    @Operation(summary = "Open-Meteo forecast passthrough")
+    @Operation(summary = "Open-Meteo forecast passthrough (short-TTL cached — de-dupes bursty renders)")
     public ResponseEntity<String> forecast(HttpServletRequest request) {
-        return json(proxy.fetch(Host.FORECAST, request.getQueryString()));
+        return json(proxy.fetchForecastPass(request.getQueryString()));
     }
 
     @GetMapping("/om/air-quality")
-    @Operation(summary = "Open-Meteo air-quality passthrough")
+    @Operation(summary = "Open-Meteo air-quality passthrough (short-TTL cached — pollen source)")
     public ResponseEntity<String> airQuality(HttpServletRequest request) {
-        return json(proxy.fetch(Host.AIR_QUALITY, request.getQueryString()));
+        return json(proxy.fetchAirPass(request.getQueryString()));
     }
 
     @GetMapping("/om/marine")
@@ -53,9 +53,9 @@ public class UpstreamProxyController {
     }
 
     @GetMapping("/om/archive")
-    @Operation(summary = "Open-Meteo ERA5 archive passthrough")
+    @Operation(summary = "Open-Meteo ERA5 archive passthrough (cached — immutable climatology)")
     public ResponseEntity<String> archive(HttpServletRequest request) {
-        return json(proxy.fetch(Host.ARCHIVE, request.getQueryString()));
+        return json(proxy.fetchArchive(request.getQueryString()));
     }
 
     @GetMapping("/om/ensemble")

@@ -6,6 +6,7 @@
 // JSON-LD; this renders the user-facing content in the APP locale (useLocale), so a
 // German user sees German while Googlebot (default 'en') sees English matching the LD.
 import Link from "next/link";
+import { tint } from "@/lib/colors";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, MapPin, Clock, Users, Beer, Droplets, Wind, Cloud, Sun, Moon, Umbrella, Footprints, Banknote, Thermometer, Shirt, ChevronDown } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
@@ -334,7 +335,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
 
                   <div className="flex items-center gap-2.5">
                     {d.weatherCode != null && (
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl" style={{ backgroundColor: `${accent}1f` }}>
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl" style={{ backgroundColor: `${tint(accent, 12)}` }}>
                         <WeatherIcon code={d.weatherCode} className="size-6" style={{ color: accent }} />
                       </span>
                     )}

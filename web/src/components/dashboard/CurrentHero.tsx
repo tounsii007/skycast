@@ -18,7 +18,7 @@ import { Sparkline } from "@/components/ui/Sparkline";
 import { CompassDial, RingGauge, ScaleBar, UV_GRADIENT } from "./MetricViz";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { BRAND, METRIC, ACCENTS } from "@/lib/colors";
+import { BRAND, METRIC, ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 
 // Chip-grid stagger: tiles fade/rise in just after the headline scale-in settles.
@@ -337,7 +337,7 @@ export function CurrentHero() {
             <motion.div
               key={chip.label}
               variants={reduce ? undefined : TILE_V}
-              whileHover={reduce ? undefined : { y: -3, boxShadow: `inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 38px -16px ${chip.accent}55`, borderColor: `${chip.accent}40` }}
+              whileHover={reduce ? undefined : { y: -3, boxShadow: `inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 38px -16px ${tint(chip.accent, 33)}`, borderColor: `${tint(chip.accent, 25)}` }}
               whileTap={reduce ? undefined : { scale: 0.985 }}
               transition={{ type: "spring", stiffness: 380, damping: 26 }}
               className={`relative overflow-hidden rounded-2xl px-3.5 py-3 [backdrop-filter:blur(8px)] ${chip.wide ? "col-span-2" : ""}`}
@@ -367,7 +367,7 @@ export function CurrentHero() {
                 ) : (
                   <span
                     className="grid size-9 shrink-0 place-items-center rounded-xl"
-                    style={{ background: `${chip.accent}1f`, boxShadow: `inset 0 0 0 1px ${chip.accent}33` }}
+                    style={{ background: `${tint(chip.accent, 12)}`, boxShadow: `inset 0 0 0 1px ${tint(chip.accent, 20)}` }}
                   >
                     <chip.icon className="size-5" strokeWidth={1.9} style={{ color: chip.accent }} />
                   </span>
@@ -401,7 +401,7 @@ export function CurrentHero() {
                   className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${alarm ? "weathervio-alarm" : ""}`}
                   style={
                     badgeColor
-                      ? { background: `${badgeColor}22`, color: badgeColor }
+                      ? { background: `${tint(badgeColor, 13)}`, color: badgeColor }
                       : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }
                   }
                 >

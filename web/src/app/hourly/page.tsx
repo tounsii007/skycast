@@ -10,6 +10,7 @@ import { getForecastDirect } from "@/lib/forecast-server";
 import { DEFAULT_ANCHOR } from "@/lib/weather/anchor-cities";
 import { hourlyRows } from "@/lib/weather/table-rows";
 import { AccessibleForecastTable } from "@/components/weather/AccessibleForecastTable";
+import { ExampleUntilLocated } from "@/components/dashboard/ExampleUntilLocated";
 
 // ISR: the SSR example table is refreshed on the same cadence as the forecast (30 min),
 // shared across all requests (one upstream fetch per window) so it never blocks the client.
@@ -39,13 +40,18 @@ export default async function HourlyPage() {
           the live strip/table on the client) so they are always in the SSR HTML. */}
       <ViewIntro view="hourly" />
       {exampleRows.length > 0 && (
-        <AccessibleForecastTable
-          kind="hourly"
-          rows={exampleRows}
-          lang="en"
-          caption={`Hourly forecast example — ${DEFAULT_ANCHOR.name}, ${DEFAULT_ANCHOR.country}`}
-          summary="the next 24 hours; allow location above for your own city"
-        />
+        // Fixed-city (London) example for crawlers / no-JS / the moment before the visitor's own
+        // location resolves. Hidden on the client once a REAL place is known — the interactive
+        // strip + table below then show the visitor's OWN city, so the example isn't a duplicate.
+        <ExampleUntilLocated>
+          <AccessibleForecastTable
+            kind="hourly"
+            rows={exampleRows}
+            lang="en"
+            caption={`Hourly forecast example — ${DEFAULT_ANCHOR.name}, ${DEFAULT_ANCHOR.country}`}
+            summary="the next 24 hours; allow location above for your own city"
+          />
+        </ExampleUntilLocated>
       )}
       <DashboardGate>
         <div className="grid content-start gap-3 sm:gap-4">
