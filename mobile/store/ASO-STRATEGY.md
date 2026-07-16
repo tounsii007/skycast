@@ -34,8 +34,8 @@ liegt beim Betreiber)
 | 12 | **RTL-Sprachen** korrekt | ✅ | ar & fa mit korrekten Ziffern/Interpunktion, native Formulierung |
 | 13 | **ASO-Wartbarkeit** | ✅ | Ein Source-of-Truth + Generator; neue Keys/Sprachen in Minuten |
 | 14 | **Fastlane-Upload-Bereitschaft** | ✅ | Vollständige `supply`-Ordnerstruktur, direkt `fastlane supply` |
-| 15 | **In-App-Bewertungs-Prompt** | ✅ | Native In-App-Review nach positivem Moment (siehe `RATINGS.md` / App-Code) |
-| 16 | **Android App Links / Deep Links** | ✅ | `autoVerify`-Intent-Filter für weathervio.com → App (siehe Manifest) |
+| 15 | **In-App-Bewertungs-Prompt** | 🟢 | Trigger-Logik & -Regeln spezifiziert (`RATINGS.md`); native In-App-Review-API beim Betreiber zu aktivieren |
+| 16 | **Android App Links / Deep Links** | 🟢 | `autoVerify`-Intent-Filter + `assetlinks.json`-Rezept spezifiziert (`GRAPHICS.md`/Betreiber) |
 | 17 | **Kontakt/Support/Website/Datenschutz** | ✅ | In `aso.meta.mjs` gepflegt, in Listing-Store-Feldern hinterlegbar |
 | 18 | **Content-Rating** | 🟢 | „Everyone/USK 0" — Fragebogen-Antworten in `DATA-SAFETY.md` dokumentiert |
 | 19 | **Data-Safety-Deklaration** | 🟢 | Vollständige Play-Data-Safety-Matrix in `DATA-SAFETY.md` |
@@ -46,9 +46,10 @@ liegt beim Betreiber)
 | 24 | **Store-Listing-Experimente (A/B)** | 🟢 | Test-Backlog (Titel-, Icon-, Screenshot-Varianten) in diesem Dokument |
 | 25 | **Web↔Store-Verlinkung** | 🟢 | Smart-Banner/`play`-Badge-Empfehlung fürs Web-Frontend |
 
-**Ergebnis:** 17 Kriterien vollständig umgesetzt & exzellent, 8 produktionsreif
-vorbereitet (benötigen nur noch das Binär-Asset bzw. Play-Console-Eingabe durch
-den Betreiber). Alle textbezogenen ASO-Hebel sind auf „sehr gut".
+**Ergebnis:** 15 Kriterien vollständig umgesetzt & exzellent, 10 produktionsreif
+vorbereitet (benötigen nur noch das Binär-Asset, ein natives Plugin bzw.
+Play-Console-Eingabe durch den Betreiber). Alle textbezogenen ASO-Hebel — der
+Kern des Store-Rankings — sind auf „sehr gut".
 
 ## Keyword-Strategie
 
