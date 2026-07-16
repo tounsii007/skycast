@@ -10,6 +10,7 @@ import "server-only";
 // place_aliases, region disambiguation via region_slug. On a backend outage, list reads degrade to
 // empty and resolutions to null (a not-found), rather than reaching a database.
 import { countrySlugFromCode } from "@/lib/slug";
+import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { cityPath } from "@/lib/seo/place-format";
 import type { City } from "@/lib/world-cities";
 import * as placesApi from "@/lib/api/places";
@@ -39,9 +40,13 @@ const notNull = (v: unknown): boolean => v != null;
 /** TEST ONLY: clear the read memo between cases. */
 export function __clearSeoReadMemo(): void { _memo.clear(); }
 
-/** country slug ('germany', 'usa') → ISO code ('DE', 'US'), or undefined. Java handles aliases. */
+/** country slug ('germany', 'usa') → ISO code ('DE', 'US'), or undefined. Java handles aliases.
+ *  Falls back to the Intl-derived reverse map so slugs the Java tier indexes under a DIFFERENT
+ *  English name still resolve — the app builds /country/<slug> links (and city-page breadcrumbs)
+ *  from Intl.DisplayNames ("congo-kinshasa", "turkiye", "cote-divoire", "netherlands"), which the
+ *  Java /country-code MISSES ("democratic-republic-of-the-congo", "the-netherlands") → the hub 404'd. */
 export async function countryCodeForSlug(slug: string): Promise<string | undefined> {
-  return (await placesApi.countryCodeForSlug(slug)) ?? undefined;
+  return (await placesApi.countryCodeForSlug(slug)) ?? countryCcFromSlug(slug) ?? undefined;
 }
 
 /** Resolve a BARE city slug → the most-populous city of that name worldwide, with an

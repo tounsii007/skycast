@@ -9,52 +9,9 @@
 import { resolveCityDb, topCitiesOf } from "@/lib/db/seo";
 import { geocodeDirect } from "@/lib/forecast-server";
 import { countrySlugFromCode, cityWeatherPath, slugify } from "@/lib/slug";
+import { countryCcsFromSlug } from "@/lib/seo/country-slug";
 import { AIR_WORLD_POOL } from "@/lib/air-city-pool";
 import type { City } from "@/lib/world-cities";
-
-// The LINKS across the app build a country slug from Intl.DisplayNames('en') — e.g. CD →
-// "Congo - Kinshasa" → "congo-kinshasa". But the Java place tier indexes that country under
-// a DIFFERENT English name ("Democratic Republic of the Congo" → "democratic-republic-of-the-
-// congo"), so its /resolve + /country-code MISS the Intl slug and the localized page 404'd
-// (Kinshasa on /de/…). This reverse map — the SAME Intl source the links use → ISO-2 code —
-// lets us recover the country deterministically and resolve the city from the DB, without
-// depending on the flaky live geocode (whose lone transient 429 → [] → a 30-min-cached 404).
-// Multiple codes can share one Intl slug (CD+ZR → "congo-kinshasa", MM+BU → "myanmar-burma")
-// because CLDR keeps deprecated/aliased codes; store ALL and try each, so a deprecated code the
-// DB doesn't stock (BU, ZR) can't shadow the canonical one (MM, CD).
-const SLUG_TO_CCS: Map<string, string[]> = (() => {
-  const m = new Map<string, string[]>();
-  let names: Intl.DisplayNames | null = null;
-  try {
-    names = new Intl.DisplayNames(["en"], { type: "region" });
-  } catch {
-    names = null;
-  }
-  if (names) {
-    for (let a = 65; a <= 90; a++) {
-      for (let b = 65; b <= 90; b++) {
-        const cc = String.fromCharCode(a) + String.fromCharCode(b);
-        let name: string | undefined;
-        try {
-          name = names.of(cc);
-        } catch {
-          name = undefined;
-        }
-        // Intl returns the code itself for a non-region → skip those (real countries only).
-        if (!name || name === cc) continue;
-        const slug = slugify(name);
-        if (!slug) continue;
-        const arr = m.get(slug);
-        if (arr) {
-          if (!arr.includes(cc)) arr.push(cc);
-        } else {
-          m.set(slug, [cc]);
-        }
-      }
-    }
-  }
-  return m;
-})();
 
 /** Resolve a city DETERMINISTICALLY from the DB when the country slug is an Intl-derived one
  *  the Java tier doesn't index (netherlands↔the-netherlands, turkiye, congo-kinshasa, cote-divoire,
@@ -64,8 +21,8 @@ const SLUG_TO_CCS: Map<string, string[]> = (() => {
  *  top places, or the backend is down. */
 async function resolveViaCountrySlug(segments: string[]): Promise<City | null> {
   if (segments.length < 2) return null;
-  const ccs = SLUG_TO_CCS.get(segments[0]);
-  if (!ccs) return null;
+  const ccs = countryCcsFromSlug(segments[0]);
+  if (!ccs.length) return null;
   const citySlug = segments[segments.length - 1];
   for (const cc of ccs) {
     try {
@@ -137,7 +94,7 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
   // When the country slug maps to known ISO code(s) (even ones the Java tier indexes under a
   // different name), match the geocode hit by that CODE — more reliable than re-deriving the
   // slug from each candidate's country (which reintroduces the very mismatch we're handling).
-  const countryCcs = countrySeg ? SLUG_TO_CCS.get(countrySeg) ?? null : null;
+  const countryCcs = countrySeg ? countryCcsFromSlug(countrySeg) : [];
   const words = (segments[segments.length - 1] ?? "").split("-").filter(Boolean);
   if (!words.length) return null;
   // Facility/transport words carry no place location — drop them so the distinctive
