@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Předpověď, která myslí dopředu — živý radar, AI a profesionální přesnost.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio mění surová meteorologická data v rozhodnutí, na která se můžete spolehnout. Hyperlokální hodinová a 15denní předpověď, celoobrazovkový animovaný radar srážek, kvalita ovzduší a pyly, výstrahy před nebezpečným počasím a AI kopilot, který vysvětlí, co obloha právě chystá — kdekoli na světě, ve 34 jazycích, zdarma.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+VŠE, CO VÁM OBLOHA MŮŽE ŘÍCT
+• Živý radar počasí — animované srážky, oblačnost, teplota a vítr v 8 stylech mapy
+• Hodinová a 15denní předpověď — přesná, hyperlokální, s pocitovou teplotou a pravděpodobností deště
+• Nowcast po minutách — „déšť za 12 min" přesně tam, kde stojíte
+• AI kopilot počasí — zeptejte se na cokoli a dostanete srozumitelnou odpověď
+• Kvalita ovzduší a pyly — AQI (EU), 24hodinový trend a 4denní pylová předpověď
+• Výstrahy před nebezpečným počasím — oficiální výstrahy + chytrá oznámení
+• Cestování a objevování — najděte nejlepší počasí ve městech, na plážích a lyžařských střediscích
+• Porovnání měst — dvě místa vedle sebe, než vyrazíte
+• Předpovědi Pro — solár, větrná energie, letectví, zemědělství, riziko požárů a bouřek
+• Historické klima a dlouhodobý výhled — rekordy a nadcházející sezóna
+• Widget na domovské obrazovce — počasí na první pohled, vždy aktuální
+• Krásný design — glassmorphism rozhraní, světlé i tmavé, pozadí reagující na počasí
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+PRO KAŽDÉHO, VŠUDE
+• Celosvětové pokrytí — miliony míst, od hlavního města po vaši vesnici
+• 34 jazyků, s plnou podporou psaní zprava doleva
+• 100% zdarma — pro zjištění počasí není potřeba účet
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Soukromí na prvním místě: jen přibližná poloha, žádné sledování, žádné reklamy, které vás pronásledují. Vaše poloha opouští aplikaci jen kvůli načtení předpovědi.
 
-Download Weathervio and never be surprised by the sky again.
+Stáhněte si Weathervio a už nikdy vás obloha nepřekvapí.

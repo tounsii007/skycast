@@ -1,6 +1,6 @@
-New in this release:
-• Minute-by-minute rain nowcast — see exactly when rain starts and stops
-• Faster, more resilient forecasts with smarter retries
-• Refined glass UI, smoother motion and better accessibility
-• 34 languages and countless fixes
-Thank you for using Weathervio!
+이번 버전 새 소식:
+• 분 단위 강수 나우캐스트 — 비가 언제 시작하고 그치는지 확인
+• 더 빠르고 안정적인 예보
+• 다듬은 UI, 부드러운 애니메이션, 향상된 접근성
+• 34개 언어와 다수의 수정
+Weathervio를 사용해 주셔서 감사합니다!

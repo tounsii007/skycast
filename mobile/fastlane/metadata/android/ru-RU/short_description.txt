@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+Живой радар погоды, почасовой и 15-дневный прогноз, качество воздуха, ИИ.

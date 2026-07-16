@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+پیش‌بینی‌ای که آینده‌نگر است — رادار زنده، هوش مصنوعی و دقت حرفه‌ای.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio داده‌های خام هواشناسی را به تصمیم‌هایی تبدیل می‌کند که می‌توانید بر آن‌ها تکیه کنید. پیش‌بینی ساعتی و ۱۵روزهٔ فوق‌محلی، رادار باران متحرک تمام‌صفحه، کیفیت هوا و گرده، هشدارهای هوای شدید و یک دستیار هوش مصنوعی که توضیح می‌دهد آسمان چه خواهد کرد — در هر جای جهان، به ۳۴ زبان، رایگان.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+هر آنچه آسمان می‌تواند به شما بگوید
+• رادار زندهٔ آب‌وهوا — باران، ابر، دما و باد متحرک روی ۸ سبک نقشه
+• پیش‌بینی ساعتی و ۱۵روزه — دقیق، فوق‌محلی، با دمای محسوس و احتمال باران
+• ناوکست دقیقه‌به‌دقیقه — «باران تا ۱۲ دقیقهٔ دیگر» دقیقاً همان‌جا که هستید
+• دستیار آب‌وهوای هوش مصنوعی — هر چه می‌خواهید بپرسید و پاسخی روشن بگیرید
+• کیفیت هوا و گرده — شاخص AQI (اتحادیهٔ اروپا)، روند ۲۴ساعته و پیش‌بینی ۴روزهٔ گرده
+• هشدارهای هوای شدید — هشدارهای رسمی + اعلان‌های هوشمند
+• سفر و کاوش — بهترین آب‌وهوا را در شهرها، سواحل و پیست‌های اسکی بیابید
+• مقایسهٔ شهرها — دو مکان کنار هم پیش از حرکت
+• پیش‌بینی‌های Pro — خورشیدی، بادی، هوانوردی، کشاورزی، خطر آتش‌سوزی و توفان
+• اقلیم تاریخی و چشم‌انداز بلندمدت — رکوردها و فصل پیشِ رو
+• ابزارک صفحهٔ اصلی — آب‌وهوای شما در یک نگاه، همیشه به‌روز
+• طراحی زیبا — رابط شیشه‌ای، روشن و تیره، پس‌زمینه‌های واکنش‌گر به هوا
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+ساخته‌شده برای همه، همه‌جا
+• پوشش جهانی — میلیون‌ها مکان، از پایتخت تا روستای شما
+• ۳۴ زبان، با پشتیبانی کامل از نگارش راست‌به‌چپ
+• ۱۰۰٪ رایگان — برای دیدن هوا نیازی به حساب نیست
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+نخست حریم خصوصی: تنها موقعیت تقریبی، بدون ردیابی، بدون تبلیغاتی که دنبالتان بیایند. موقعیت شما فقط برای دریافت پیش‌بینی از برنامه خارج می‌شود.
 
-Download Weathervio and never be surprised by the sky again.
+Weathervio را دانلود کنید و دیگر هرگز از آسمان غافلگیر نشوید.

@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Prognoza care gândește înainte — radar live, AI și precizie profesională.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio transformă datele meteo brute în decizii pe care te poți baza. Prognoză pe ore și pe 15 zile hiperlocală, radar de ploaie animat pe tot ecranul, calitatea aerului și polen, alerte de vreme severă și un copilot AI care explică ce urmează să facă cerul — oriunde pe glob, în 34 de limbi, gratuit.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+TOT CE-ȚI POATE SPUNE CERUL
+• Radar meteo live — ploaie, nori, temperatură și vânt animate pe 8 stiluri de hartă
+• Prognoză pe ore și 15 zile — precisă, hiperlocală, cu temperatura resimțită și șansa de ploaie
+• Nowcast minut cu minut — „ploaie în 12 min", exact acolo unde ești
+• Copilot meteo AI — întreabă orice și primești un răspuns clar
+• Calitatea aerului și polen — AQI (UE), tendință pe 24 h și prognoză polen pe 4 zile
+• Alerte de vreme severă — avertizări oficiale + notificări inteligente
+• Călătorii și explorare — găsește cea mai bună vreme în orașe, pe plaje și în stațiuni de schi
+• Compară orașe — două locuri alături înainte să pleci
+• Prognoze Pro — solar, eolian, aviație, agricultură, risc de incendiu și furtună
+• Climat istoric și perspectivă pe termen lung — recorduri și sezonul care vine
+• Widget pe ecranul principal — vremea ta dintr-o privire, mereu actualizată
+• Design frumos — interfață glassmorphism, luminos și întunecat, fundaluri care reacționează la vreme
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+CREAT PENTRU TOȚI, PESTE TOT
+• Acoperire mondială — milioane de locuri, de la capitală până la satul tău
+• 34 de limbi, cu suport complet pentru scrierea de la dreapta la stânga
+• 100% gratuit — fără cont pentru a vedea vremea
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Confidențialitatea pe primul loc: doar locație aproximativă, fără urmărire, fără reclame care te urmăresc. Locația ta părăsește aplicația doar pentru a-ți aduce prognoza.
 
-Download Weathervio and never be surprised by the sky again.
+Descarcă Weathervio și nu te mai lăsa surprins de cer.

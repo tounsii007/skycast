@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+Radar meteo live, prognoză pe ore și 15 zile, calitatea aerului și AI.

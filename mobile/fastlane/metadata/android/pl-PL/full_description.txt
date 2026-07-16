@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Prognoza, która myśli naprzód — radar na żywo, AI i profesjonalna dokładność.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio zamienia surowe dane pogodowe w decyzje, na których możesz polegać. Hiperlokalna prognoza godzinowa i 15-dniowa, pełnoekranowy animowany radar deszczu, jakość powietrza i pyłki, ostrzeżenia o groźnej pogodzie oraz asystent AI, który wyjaśnia, co zamierza zrobić niebo — na całym świecie, w 34 językach, za darmo.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+WSZYSTKO, CO NIEBO MOŻE CI POWIEDZIEĆ
+• Radar pogody na żywo — animowany deszcz, chmury, temperatura i wiatr na 8 stylach mapy
+• Prognoza godzinowa i 15-dniowa — precyzyjna, hiperlokalna, z temperaturą odczuwalną i szansą deszczu
+• Nowcast co do minuty — „deszcz za 12 min", dokładnie tam, gdzie jesteś
+• Asystent pogodowy AI — zapytaj o cokolwiek i uzyskaj jasną odpowiedź
+• Jakość powietrza i pyłki — AQI (UE), trend 24-godzinny i 4-dniowa prognoza pyłków
+• Ostrzeżenia o groźnej pogodzie — oficjalne alerty + inteligentne powiadomienia push
+• Podróże i odkrywanie — najlepsza pogoda w miastach, na plażach i w ośrodkach narciarskich
+• Porównaj miasta — dwa miejsca obok siebie, zanim wyruszysz
+• Prognozy Pro — solar, energia wiatrowa, lotnictwo, rolnictwo, ryzyko pożaru i burzy
+• Klimat historyczny i prognoza długoterminowa — rekordy i nadchodząca pora roku
+• Widżet na ekranie głównym — pogoda na pierwszy rzut oka, zawsze aktualna
+• Piękny wygląd — interfejs glassmorphism, jasny i ciemny, tła reagujące na pogodę
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+STWORZONY DLA WSZYSTKICH, WSZĘDZIE
+• Zasięg światowy — miliony miejsc, od stolicy po Twoją wieś
+• 34 języki, z pełną obsługą pisma od prawej do lewej
+• 100% za darmo — bez konta, aby sprawdzić pogodę
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Prywatność przede wszystkim: tylko przybliżona lokalizacja, brak śledzenia, brak nachalnych reklam. Twoja lokalizacja opuszcza aplikację tylko po to, by pobrać prognozę.
 
-Download Weathervio and never be surprised by the sky again.
+Pobierz Weathervio i nigdy więcej nie daj się zaskoczyć niebu.

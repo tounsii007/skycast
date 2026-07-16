@@ -1,6 +1,6 @@
-New in this release:
-• Minute-by-minute rain nowcast — see exactly when rain starts and stops
-• Faster, more resilient forecasts with smarter retries
-• Refined glass UI, smoother motion and better accessibility
-• 34 languages and countless fixes
-Thank you for using Weathervio!
+Bu sürümde yenilikler:
+• Dakika dakika yağmur nowcast — yağmurun ne zaman başlayıp biteceğini görün
+• Daha hızlı, daha sağlam tahminler
+• İyileştirilmiş arayüz, daha akıcı animasyonlar, daha iyi erişilebilirlik
+• 34 dil ve birçok düzeltme
+Weathervio’yu kullandığınız için teşekkürler!

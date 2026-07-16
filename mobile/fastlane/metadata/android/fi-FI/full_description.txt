@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Ennuste, joka ajattelee eteenpäin — live-tutka, tekoäly ja ammattitason tarkkuus.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio muuttaa raa’an säädatan päätöksiksi, joihin voit luottaa. Hyperpaikallinen tunti- ja 15 vuorokauden ennuste, koko näytön animoitu sadetutka, ilmanlaatu ja siitepöly, varoitukset rajuilmasta sekä tekoälyavustaja, joka selittää mitä taivas aikoo tehdä — missä tahansa maapallolla, 34 kielellä, ilmaiseksi.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+KAIKKI, MITÄ TAIVAS VOI KERTOA SINULLE
+• Reaaliaikainen säätutka — animoitu sade, pilvet, lämpötila ja tuuli 8 karttatyylillä
+• Tunti- ja 15 vrk ennuste — tarkka, hyperpaikallinen, tuntuu kuin -lämmöllä ja sateen todennäköisyydellä
+• Nowcast minuutilleen — «sade 12 min päästä» juuri siinä missä seisot
+• Tekoälyn sääavustaja — kysy mitä tahansa ja saat selkeän vastauksen
+• Ilmanlaatu ja siitepöly — EU-AQI, 24 tunnin trendi ja 4 päivän siitepölyennuste
+• Rajuilmavaroitukset — viralliset varoitukset + älykkäät push-ilmoitukset
+• Matkusta ja tutki — löydä paras sää kaupungeista, rannoilta ja hiihtokeskuksista
+• Vertaa kaupunkeja — kaksi paikkaa rinnakkain ennen lähtöä
+• Pro-ennusteet — aurinko, tuulivoima, ilmailu, maatalous, palo- ja ukkosriski
+• Historiallinen ilmasto ja pitkän ajan näkymä — ennätykset ja tuleva vuodenaika
+• Aloitusnäytön widget — sääsi yhdellä silmäyksellä, aina ajan tasalla
+• Kaunis muotoilu — glassmorphism-käyttöliittymä, vaalea ja tumma, säähän reagoivat taustat
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+TEHTY KAIKILLE, KAIKKIALLE
+• Maailmanlaajuinen kattavuus — miljoonia paikkoja, pääkaupungista kylääsi
+• 34 kieltä, täydellä oikealta vasemmalle -tuella
+• 100 % ilmainen — ei tiliä sään katsomiseen
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Yksityisyys edellä: vain karkea sijainti, ei seurantaa, ei perässä seuraavia mainoksia. Sijaintisi poistuu sovelluksesta vain ennusteen hakemiseksi.
 
-Download Weathervio and never be surprised by the sky again.
+Lataa Weathervio, äläkä anna taivaan enää yllättää sinua.

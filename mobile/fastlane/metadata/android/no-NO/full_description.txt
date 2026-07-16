@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Varselet som tenker fremover — live-radar, AI og proff presisjon.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio gjør rå værdata om til beslutninger du kan stole på. Hyperlokalt varsel per time og 15 dager, en fullskjerms animert regnradar, luftkvalitet og pollen, varsler om farlig vær og en AI-copilot som forklarer hva himmelen er i ferd med å gjøre — hvor som helst på jorden, på 34 språk, gratis.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+ALT HIMMELEN KAN FORTELLE DEG
+• Live værradar — animert regn, skyer, temperatur og vind på 8 kartstiler
+• Varsel per time & 15 dager — presist, hyperlokalt, med føles-som og regnsjanse
+• Nowcast minutt for minutt — «regn om 12 min», akkurat der du står
+• AI-værcopilot — spør om hva som helst og få et tydelig svar
+• Luftkvalitet & pollen — EU-AQI, 24-timers trend og 4-dagers pollenvarsel
+• Varsler om farlig vær — offisielle varsler + smarte push-varsler
+• Reis & utforsk — finn det beste været i byer, på strender og skisteder
+• Sammenlign byer — to steder side om side før du drar
+• Pro-varsler — sol, vindkraft, luftfart, landbruk, brann- og tordenrisiko
+• Historisk klima & langtidsvarsel — rekorder og sesongen som kommer
+• Widget på hjemskjermen — været ditt med et blikk, alltid oppdatert
+• Vakkert utformet — glassmorphism-grensesnitt, lyst & mørkt, værreaktive bakgrunner
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+LAGET FOR ALLE, OVERALT
+• Global dekning — millioner av steder, fra hovedstaden til bygda di
+• 34 språk, med full støtte for høyre-til-venstre
+• 100 % gratis — ingen konto for å sjekke været
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Personvern først: kun omtrentlig posisjon, ingen sporing, ingen annonser som følger deg. Posisjonen din forlater bare appen for å hente varselet ditt.
 
-Download Weathervio and never be surprised by the sky again.
+Last ned Weathervio, og bli aldri overrasket av himmelen igjen.

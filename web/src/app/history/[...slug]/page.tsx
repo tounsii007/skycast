@@ -5,6 +5,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
+import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { seoRobots } from "@/lib/seo/robots";
 import { getHistoryDirect } from "@/lib/forecast-server";
 import { historyTrends } from "@/lib/history";
@@ -35,28 +36,30 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const r = await resolveCityLoose(slug);
-  if (!r) return { title: "Weather history — location not found" };
-  const country = countryName(r.city.countryCode);
-  const title = `${r.city.name} Weather History — Past 3 Weeks`;
-  const description = `Recent weather history for ${r.city.name}, ${country}: daily highs and lows, total rainfall and the warmest, coldest and wettest days of the last three weeks.`;
-  const path = cityPath(r.city).replace("/weather/", "/history/");
+  // resolveCityLoose (Java) MISSES Intl-vs-Java country-slug mismatches (congo-kinshasa,
+  // turkiye, …); resolveCityServer recovers them deterministically so the history page
+  // resolves for the same places the weather page does (no 404 mismatch).
+  const city = (await resolveCityLoose(slug))?.city ?? (await resolveCityServer(slug));
+  if (!city) return { title: "Weather history — location not found" };
+  const country = countryName(city.countryCode);
+  const title = `${city.name} Weather History — Past 3 Weeks`;
+  const description = `Recent weather history for ${city.name}, ${country}: daily highs and lows, total rainfall and the warmest, coldest and wettest days of the last three weeks.`;
+  const path = cityPath(city).replace("/weather/", "/history/");
   const canonical = `${SITE_URL}${path}`;
   return {
-    robots: seoRobots(r.city.pop),
+    robots: seoRobots(city.pop),
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: ogCityImage(r.city.name, country) },
-    twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country) },
+    openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: ogCityImage(city.name, country) },
+    twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country) },
   };
 }
 
 export default async function HistoryPage({ params }: Props) {
   const { slug } = await params;
-  const r = await resolveCityLoose(slug);
-  if (!r) notFound();
-  const { city } = r;
+  const city = (await resolveCityLoose(slug))?.city ?? (await resolveCityServer(slug));
+  if (!city) notFound();
   const country = countryName(city.countryCode);
 
   let h: Awaited<ReturnType<typeof getHistoryDirect>> | null = null;

@@ -1,6 +1,6 @@
-New in this release:
-• Minute-by-minute rain nowcast — see exactly when rain starts and stops
-• Faster, more resilient forecasts with smarter retries
-• Refined glass UI, smoother motion and better accessibility
-• 34 languages and countless fixes
-Thank you for using Weathervio!
+Nýtt í þessari útgáfu:
+• Regn-nowcast mínútu fyrir mínútu — sjáðu hvenær rigning byrjar og hættir
+• Hraðari og traustari spár
+• Fínpússað viðmót, mýkri hreyfingar, betra aðgengi
+• 34 tungumál og margar lagfæringar
+Takk fyrir að nota Weathervio!
