@@ -1,0 +1,46 @@
+# Resource envelope simulating a STRATO VPS L (6 vCPU / 8 GB). Per-container LIMITS (cpu+memory)
+# cap each tier; the SUM of the limits = the whole-stack budget (≈6.0 CPU / ≈6.9 GB, leaving ~1 GB
+# for the host OS/page-cache). Per-container `reservations.memory` = the fixed base need
+# ("Grundbedarf") each container is guaranteed. Node heaps are lowered to fit under the mem limits
+# so a spike GCs instead of getting OOM-killed; the JVM auto-caps its heap to 75 % of ITS cgroup
+# limit (UseContainerSupport), so the api no longer claims 8 GB.
+#
+# Budget with the intended scale (frontend=2, backend=1):
+#   CPU  : pg 2.0 + api 1.0 + fe 2×1.0 + be 0.6 + proxy 0.3 + autoheal 0.1  = 6.0
+#   MEM  : pg 2304 + api 1638 + fe 2×1152 + be 640 + proxy 128 + autoheal 64 ≈ 6.9 GB
+#   RESV : pg 1792 + api 960 + fe 2×320 + be 224 …                          ≈ 3.6 GB guaranteed
+services:
+  postgres:
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 2304M }
+        reservations: { memory: 1792M }
+  api:
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 1638M }
+        reservations: { memory: 960M }
+  frontend:
+    environment:
+      NODE_OPTIONS: --max-old-space-size=896
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 1152M }
+        reservations: { memory: 320M }
+  backend:
+    environment:
+      NODE_OPTIONS: --max-old-space-size=512
+    deploy:
+      resources:
+        limits: { cpus: "0.6", memory: 640M }
+        reservations: { memory: 224M }
+  proxy:
+    deploy:
+      resources:
+        limits: { cpus: "0.3", memory: 128M }
+        reservations: { memory: 32M }
+  autoheal:
+    deploy:
+      resources:
+        limits: { cpus: "0.1", memory: 64M }
+        reservations: { memory: 16M }
