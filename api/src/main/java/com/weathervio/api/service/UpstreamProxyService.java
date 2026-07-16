@@ -57,10 +57,14 @@ public class UpstreamProxyService {
      * so the caller sees the real upstream status; only connection-level failures throw (and are then
      * retried / circuit-broken).
      */
-    /** Upper bound on the forwarded query string. The upstreams are keyed to our User-Agent
-     *  (MET Norway ToS etc.), so an unbounded query is an amplification lever; 512 chars is
-     *  well above any legitimate forecast request. */
-    private static final int MAX_QUERY_LEN = 512;
+    /** Upper bound on the forwarded query string — a bound against a truly abusive megabyte query,
+     *  NOT a per-request cap. It must fit LEGITIMATE multi-location requests: the SEO country /
+     *  countries grids batch up to ~200 coordinates into ONE Open-Meteo forecast call
+     *  (latitude=…,…,… &longitude=…,…,…), which runs ~3–4 KB. The old 512 rejected any batch past
+     *  ~35 cities with a 400, so France's 60-city grid fell back to the slow per-city MET Norway
+     *  path and only the first chunk got temperatures. 8 KB (~570 coords) keeps a sane bound while
+     *  letting the efficient single-request batch through (fewer upstream calls = better quota). */
+    private static final int MAX_QUERY_LEN = 8192;
 
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
