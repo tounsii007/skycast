@@ -77,11 +77,11 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip }: 
       >
         {/* Concentric guide rings + cardinal spokes. */}
         {[0.34, 0.67, 1].map((f) => (
-          <circle key={f} cx={cx} cy={cy} r={maxR * f} fill="none" stroke="rgba(148,168,214,0.14)" strokeWidth={1} />
+          <circle key={f} cx={cx} cy={cy} r={maxR * f} fill="none" stroke="var(--color-border)" strokeWidth={1} />
         ))}
         {[0, 4, 8, 12].map((i) => {
           const [x, y] = polar(i * step, maxR);
-          return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="rgba(148,168,214,0.1)" strokeWidth={1} />;
+          return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="var(--color-border)" strokeWidth={1} />;
         })}
 
         {/* Petals — one wedge per sector, length ∝ frequency, colour ∝ mean speed.
@@ -114,13 +114,13 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip }: 
         })}
         </g>
 
-        <circle cx={cx} cy={cy} r={2.4} fill="rgba(255,255,255,0.65)" />
+        <circle cx={cx} cy={cy} r={2.4} fill="var(--color-ink-soft)" />
 
         {/* Cardinal labels. */}
         {Object.entries(CARDINALS).map(([i, lbl]) => {
           const [x, y] = polar(Number(i) * step, maxR + 8);
           return (
-            <text key={lbl} x={x} y={y + 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="rgba(170,180,207,0.85)">
+            <text key={lbl} x={x} y={y + 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--color-ink-dim)">
               {lbl}
             </text>
           );

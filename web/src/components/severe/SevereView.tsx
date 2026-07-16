@@ -381,10 +381,10 @@ function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; uni
             )}
           </AnimatePresence>
         <svg viewBox="0 0 120 120" width={120} height={120} aria-hidden="true">
-          <circle cx={60} cy={60} r={54} fill="none" stroke="rgba(148,168,214,0.14)" strokeWidth={1} />
+          <circle cx={60} cy={60} r={54} fill="none" stroke="var(--color-border)" strokeWidth={1} />
           {[0, 90, 180, 270].map((a) => {
             const r = (a * Math.PI) / 180;
-            return <line key={a} x1={60 + 48 * Math.sin(r)} y1={60 - 48 * Math.cos(r)} x2={60 + 54 * Math.sin(r)} y2={60 - 54 * Math.cos(r)} stroke="rgba(148,168,214,0.3)" strokeWidth={1} />;
+            return <line key={a} x1={60 + 48 * Math.sin(r)} y1={60 - 48 * Math.cos(r)} x2={60 + 54 * Math.sin(r)} y2={60 - 54 * Math.cos(r)} stroke="var(--color-border-strong)" strokeWidth={1} />;
           })}
           {!indeterminate && (
             // Snaps in on mount, then rotates smoothly to the new steering bearing

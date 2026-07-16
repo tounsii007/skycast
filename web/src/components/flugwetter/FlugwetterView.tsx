@@ -466,7 +466,7 @@ function RunwayDiagram({ heading, windDir, windColor }: { heading: number; windD
           <circle cx={c} cy={c} r={c - 4} />
         </clipPath>
       </defs>
-      <circle cx={c} cy={c} r={c - 4} fill="none" stroke="rgba(148,168,214,0.12)" strokeWidth={1} />
+      <circle cx={c} cy={c} r={c - 4} fill="none" stroke="var(--color-border)" strokeWidth={1} />
       {/* Flowing wind streaks drifting along the wind axis (toward where the wind
           blows) — makes the static diagram read as a live wind field. Off for
           reduced motion. Mirrors the dashboard WindCompass streak idiom. */}
@@ -497,7 +497,7 @@ function RunwayDiagram({ heading, windDir, windColor }: { heading: number; windD
       {/* compass ticks */}
       {[0, 90, 180, 270].map((a) => {
         const r = (a * Math.PI) / 180;
-        return <line key={a} x1={c + (c - 10) * Math.sin(r)} y1={c - (c - 10) * Math.cos(r)} x2={c + (c - 4) * Math.sin(r)} y2={c - (c - 4) * Math.cos(r)} stroke="rgba(148,168,214,0.3)" strokeWidth={1} />;
+        return <line key={a} x1={c + (c - 10) * Math.sin(r)} y1={c - (c - 10) * Math.cos(r)} x2={c + (c - 4) * Math.sin(r)} y2={c - (c - 4) * Math.cos(r)} stroke="var(--color-border-strong)" strokeWidth={1} />;
       })}
       {/* runway, rotated so heading points up — smoothly rotates when the user
           steps the heading (CSS transform around the viewBox centre). */}

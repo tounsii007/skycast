@@ -390,7 +390,7 @@ export function SunriseSunsetCard() {
           {/* night sky stars (clear or between clouds) */}
           {!isUp && <Stars reduce={reduce} />}
           {/* dotted full track */}
-          <path d="M8,56 A42,42 0 0 1 92,56" fill="none" stroke="rgba(148,168,214,0.16)" strokeWidth="1.5" strokeDasharray="2 3" />
+          <path d="M8,56 A42,42 0 0 1 92,56" fill="none" stroke="var(--color-border-strong)" strokeWidth="1.5" strokeDasharray="2 3" />
           {/* progress arc — elapsed daylight */}
           <motion.path
             d="M8,56 A42,42 0 0 1 92,56"
@@ -404,7 +404,7 @@ export function SunriseSunsetCard() {
             animate={{ strokeDashoffset: 1 - frac }}
             transition={{ duration: 1.3, ease: [0.2, 0.8, 0.2, 1] }}
           />
-          <line x1="8" y1="56" x2="92" y2="56" stroke="rgba(148,168,214,0.2)" strokeWidth="1" />
+          <line x1="8" y1="56" x2="92" y2="56" stroke="var(--color-border-strong)" strokeWidth="1" />
           {/* sun by day, moon by night — always gently animated */}
           {isUp ? <Sun cx={cx} cy={cy} reduce={reduce} /> : <MoonMarker reduce={reduce} />}
           {/* weather overlay: clouds (density by live cover) + rain/snow, drawn
@@ -451,13 +451,16 @@ export function SunriseSunsetCard() {
 /* --------------------------------- Wind ---------------------------------- */
 
 /** Wind speed (km/h, the canonical store unit) → Beaufort-ish accent colour:
- *  calm blue → teal → amber → orange → red. Drives the needle, streaks and ring. */
+ *  calm blue → teal → amber → orange → red. Drives the needle, streaks, ring AND the
+ *  centred speed number. Uses the theme-aware ACCENTS tokens (not fixed bright hex) so the
+ *  number/needle stay legible on the light hub too — a fixed bright teal on the near-white
+ *  light hub was ~1.7:1; the token darkens to a readable tone in the light theme. */
 function windColor(kmh: number): string {
-  if (kmh < 5) return "#78beff"; // calm
-  if (kmh < 20) return "#5ad1c8"; // light breeze
-  if (kmh < 40) return "#ffd24c"; // fresh
-  if (kmh < 62) return "#ff8c42"; // strong
-  return "#ff5d6c"; // gale
+  if (kmh < 5) return ACCENTS.cold; // calm
+  if (kmh < 20) return ACCENTS.teal; // light breeze
+  if (kmh < 40) return ACCENTS.mod; // fresh
+  if (kmh < 62) return ACCENTS.warn; // strong
+  return ACCENTS.bad; // gale
 }
 
 /**
@@ -542,8 +545,10 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
         />
       )}
 
-      {/* Dial ring + 12 tick marks (cardinals slightly longer) */}
-      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(148,168,214,0.16)" strokeWidth="1.5" />
+      {/* Dial ring + 12 tick marks (cardinals slightly longer). Instrument lines use the
+          theme-aware border/ink tokens so the dial stays legible on the light glass (the old
+          hardcoded dark-theme periwinkle rgba(148,168,214,…) was near-invisible in light). */}
+      <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-border-strong)" strokeWidth="1.5" />
       {Array.from({ length: 12 }).map((_, i) => {
         const a = (i * 30) * (Math.PI / 180);
         const card = i % 3 === 0;
@@ -555,7 +560,7 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
             y1={60 - r1 * Math.cos(a)}
             x2={60 + 52 * Math.sin(a)}
             y2={60 - 52 * Math.cos(a)}
-            stroke={card ? "rgba(170,180,207,0.5)" : "rgba(148,168,214,0.22)"}
+            stroke={card ? "var(--color-ink-dim)" : "var(--color-border-strong)"}
             strokeWidth={card ? 1.4 : 1}
             strokeLinecap="round"
           />
@@ -610,7 +615,7 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
             textAnchor="middle"
             fontSize="8.5"
             fontWeight={deg === 0 ? 700 : 500}
-            fill={deg === 0 ? color : "rgba(170,180,207,0.72)"}
+            fill={deg === 0 ? color : "var(--color-ink-dim)"}
           >
             {d}
           </text>
@@ -622,14 +627,17 @@ function WindCompass({ direction, speedKmh, color, hasGust, reduce }: { directio
         <circle cx="60" cy="13" r="11" fill="url(#windGlow)" />
       </motion.g>
 
-      {/* Needle — coloured head (points FROM), faded tail */}
+      {/* Needle — coloured head (points FROM), faded tail (theme-aware muted ink) */}
       <motion.g transform={needleTransform}>
         <path d="M60,19 L65.5,60 L60,53 L54.5,60 Z" fill={color} style={{ filter: `drop-shadow(0 0 4px ${color})` }} />
-        <path d="M60,101 L65,60 L60,67 L55,60 Z" fill="rgba(148,168,214,0.4)" />
+        <path d="M60,101 L65,60 L60,67 L55,60 Z" fill={tint("var(--color-ink-dim)", 55)} />
       </motion.g>
 
-      {/* Hub so the centred speed reads cleanly over the needle */}
-      <circle cx="60" cy="60" r="23" fill="rgba(8,12,24,0.85)" stroke="rgba(148,168,214,0.18)" strokeWidth="1" />
+      {/* Hub so the centred speed reads cleanly over the needle. --color-menu is the opaque
+          floating-surface token (dark disc in dark theme, near-white disc in light), so the
+          theme-aware speed colour keeps its contrast on it in BOTH themes — the old fixed
+          near-black hub left the darkened light-theme number unreadable. */}
+      <circle cx="60" cy="60" r="23" fill="var(--color-menu)" stroke="var(--color-border)" strokeWidth="1" />
     </svg>
   );
 }
