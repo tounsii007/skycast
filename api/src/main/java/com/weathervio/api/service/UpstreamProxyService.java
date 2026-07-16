@@ -102,6 +102,19 @@ public class UpstreamProxyService {
         return doFetch(Host.FORECAST, query);
     }
 
+    /**
+     * Cached Open-Meteo AIR-QUALITY passthrough — the SOLE pollen source (CAMS Europe; MET Norway has
+     * no pollen). Short TTL (data changes). De-dupes bursty pollen/AQI renders into one upstream call
+     * so fewer requests hit the easily-throttled air-quality quota, whose 429s otherwise render an
+     * empty "keine Pollendaten" page that ISR then caches. Keyed by the raw query; only 2xx cached. */
+    @Cacheable(cacheNames = "om-air-pass", key = "#query == null ? '' : #query",
+            unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
+    @Retry(name = "upstream")
+    @CircuitBreaker(name = "open-meteo")
+    public ResponseEntity<String> fetchAirPass(String query) {
+        return doFetch(Host.AIR_QUALITY, query);
+    }
+
     /** Shared upstream GET — kept private (no self-invocation proxy loss): both the plain
      *  {@link #fetch} and the cached {@link #fetchArchive} call it after their own AOP wrappers. */
     private ResponseEntity<String> doFetch(Host host, String query) {

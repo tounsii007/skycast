@@ -100,6 +100,11 @@ skycast:
     # circuit breaker healthier. Single-city responses are ~100 KB, multi-location country batches
     # up to ~400 KB; 500 entries bounds the heap at a few dozen MB.
     forecast-pass: { ttl: 10m, max-size: 500 }
+    # Open-Meteo air-quality passthrough (/om/air-quality) — the SOLE pollen source (CAMS Europe).
+    # Same idea as forecast-pass: short TTL (data changes), de-dupes bursty renders so fewer requests
+    # hit Open-Meteo's easily-throttled air-quality quota (429 → empty pollen page). The warmer's
+    # pollen sweep pre-fills this for the popular cities.
+    air-pass: { ttl: 15m, max-size: 500 }
   # RainViewer tile-rendering options + fallback host (size/{z}/{x}/{y}/color/options.png).
   radar:
     fallback-host: https://tilecache.rainviewer.com

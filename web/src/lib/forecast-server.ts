@@ -121,12 +121,31 @@ export async function reverseGeocodeDirect(
   }
 }
 
+/** Open-Meteo air-quality fetch with a small retry — the air-quality API (AQI + the SOLE pollen
+ *  source) is easily rate-limited (429), and a single failure otherwise ISR-caches an empty AQI /
+ *  pollen page for the whole window. Retries a non-ok response OR a transient throw (circuit /
+ *  timeout) with a short backoff; only throws once all attempts are exhausted. Env-tunable. */
+const AIR_FETCH_TRIES = Number(process.env.AIR_FETCH_TRIES) > 0 ? Number(process.env.AIR_FETCH_TRIES) : 3;
+async function fetchAirWithRetry(url: string, revalidate: number): Promise<Response> {
+  let lastStatus = "unreachable";
+  for (let attempt = 0; attempt < AIR_FETCH_TRIES; attempt++) {
+    if (attempt > 0) await sleep(220 * attempt);
+    try {
+      const res = await ssrFetch(url, { revalidate });
+      if (res.ok) return res;
+      lastStatus = String(res.status);
+    } catch {
+      /* circuit_open / timeout → retry */
+    }
+  }
+  throw new Error(`air_${lastStatus}`);
+}
+
 /** Fetch + map the current air-quality (AQI, pollutants, pollen) for a coordinate,
- *  server-side, ISR-cached. Throws on a non-ok upstream. */
+ *  server-side, ISR-cached. Retries the rate-limited upstream; throws only if all attempts fail. */
 export async function getAirQualityDirect(lat: number, lon: number, revalidate = 1800): Promise<AirQuality> {
   const url = applyOpenMeteoKey(`${OM.air}?latitude=${lat}&longitude=${lon}&current=${AIR_CURRENT_VARS}&timezone=auto`);
-  const res = await ssrFetch(url, { revalidate });
-  if (!res.ok) throw new Error(`air_${res.status}`);
+  const res = await fetchAirWithRetry(url, revalidate);
   const d = (await res.json()) as RawAir;
   return mapRawAir(d);
 }
@@ -195,8 +214,13 @@ export async function getAirQualityExtended(lat: number, lon: number, revalidate
   const url = applyOpenMeteoKey(
     `${OM.air}?latitude=${lat}&longitude=${lon}&current=${AIR_CURRENT_VARS},european_aqi&hourly=${AIR_HOURLY_VARS}&timezone=auto&forecast_days=4`,
   );
-  const res = await ssrFetch(url, { revalidate });
-  if (!res.ok) throw new Error(`air_${res.status}`);
+  // Open-Meteo's air-quality API (the SOLE pollen source — CAMS Europe; MET Norway has no pollen)
+  // is easily rate-limited (429). A single non-ok used to throw → the pollen page rendered "keine
+  // Pollendaten" and ISR-CACHED that empty page for the whole window, even for cities that DO have
+  // pollen (e.g. Lahinch: grass 65 grains). The 429s are intermittent (some requests pass), so RETRY
+  // with a short backoff turns a transient throttle into a populated page. (The Java om-air-pass
+  // cache below de-dupes the rest so fewer requests reach Open-Meteo at all.)
+  const res = await fetchAirWithRetry(url, revalidate);
   const d = (await res.json()) as RawAir & { current: { european_aqi?: number }; hourly?: RawAirHourly };
   const current = mapRawAir(d);
   const euAqi = finite(d.current?.european_aqi);

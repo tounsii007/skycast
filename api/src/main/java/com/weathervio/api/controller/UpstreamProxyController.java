@@ -41,9 +41,9 @@ public class UpstreamProxyController {
     }
 
     @GetMapping("/om/air-quality")
-    @Operation(summary = "Open-Meteo air-quality passthrough")
+    @Operation(summary = "Open-Meteo air-quality passthrough (short-TTL cached — pollen source)")
     public ResponseEntity<String> airQuality(HttpServletRequest request) {
-        return json(proxy.fetch(Host.AIR_QUALITY, request.getQueryString()));
+        return json(proxy.fetchAirPass(request.getQueryString()));
     }
 
     @GetMapping("/om/marine")

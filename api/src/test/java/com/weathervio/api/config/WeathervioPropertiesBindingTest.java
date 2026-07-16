@@ -52,6 +52,7 @@ class WeathervioPropertiesBindingTest {
         // Forecast passthrough cache is short-lived (weather changes) and bounded.
         assertThat(p.cache().forecastPass().ttl()).isEqualTo(Duration.ofMinutes(10));
         assertThat(p.cache().forecastPass().maxSize()).isEqualTo(500);
+        assertThat(p.cache().airPass().ttl()).isEqualTo(Duration.ofMinutes(15));
 
         assertThat(p.radar().fallbackHost()).isEqualTo("https://tilecache.rainviewer.com");
         assertThat(p.radar().radarTileSuffix()).contains("{z}/{x}/{y}");
