@@ -111,7 +111,7 @@ services:
   # app-state, telemetry and weather request goes through the Java `api` over the edge network.
   # It therefore depends_on `api` (service_healthy) and needs no `internal` network.
   backend:
-    container_name: weathervio-backend
+    # container_name removed to allow --scale (backend)
     build:
       context: .
       dockerfile: Dockerfile
@@ -143,7 +143,7 @@ services:
   # FRONTEND — serves the pages/UI (SSR). Edge network only: no Postgres access; all data
   # comes from the Java `api`, which it depends_on (service_healthy).
   frontend:
-    container_name: weathervio
+    # container_name removed to allow --scale (frontend)
     image: skycast-app:latest
     pull_policy: never
     # Liveness probe hits /robots.txt (static, dependency-free) so it stays honest and silent.
