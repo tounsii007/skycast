@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+De weersverwachting die vooruitdenkt — live radar, AI en pro-nauwkeurigheid.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio maakt van ruwe weerdata beslissingen waar je op kunt bouwen. Hyperlokale uur- en 15-daagse verwachting, een schermvullende geanimeerde regenradar, luchtkwaliteit en pollen, waarschuwingen voor zwaar weer en een AI-copiloot die uitlegt wat de lucht gaat doen — overal ter wereld, in 34 talen, gratis.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+ALLES WAT DE LUCHT JE KAN VERTELLEN
+• Live weerradar — geanimeerde regen, wolken, temperatuur en wind op 8 kaartstijlen
+• Uur- en 15-daagse verwachting — nauwkeurig, hyperlokaal, met gevoelstemperatuur en regenkans
+• Nowcast per minuut — «regen over 12 min», precies waar je staat
+• AI-weercopiloot — vraag wat je wilt en krijg een helder antwoord
+• Luchtkwaliteit en pollen — EU-AQI, 24-uurstrend en 4-daagse pollenverwachting
+• Waarschuwingen voor zwaar weer — officiële waarschuwingen + slimme pushmeldingen
+• Reizen en ontdekken — vind het beste weer in steden, aan stranden en in skigebieden
+• Steden vergelijken — twee plaatsen naast elkaar voordat je vertrekt
+• Pro-verwachtingen — zon, windenergie, luchtvaart, landbouw, brand- en onweersrisico
+• Historisch klimaat en langetermijnvooruitzicht — records en het komende seizoen
+• Startscherm-widget — je weer in één oogopslag, altijd actueel
+• Mooi ontworpen — glassmorphism-interface, licht en donker, weerreactieve achtergronden
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+GEMAAKT VOOR IEDEREEN, OVERAL
+• Wereldwijde dekking — miljoenen plaatsen, van hoofdstad tot jouw dorp
+• 34 talen, met volledige ondersteuning voor rechts-naar-links
+• 100% gratis — geen account nodig om het weer te bekijken
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Privacy voorop: alleen globale locatie, geen tracking, geen advertenties die je volgen. Je locatie verlaat de app alleen om je verwachting op te halen.
 
-Download Weathervio and never be surprised by the sky again.
+Download Weathervio en word nooit meer verrast door de lucht.

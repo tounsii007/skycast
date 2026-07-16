@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+Live weerradar, uur- en 15-daagse verwachting, luchtkwaliteit & AI-weer.

@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+Radar del tiempo en vivo, pronóstico por horas y 15 días, aire y clima con IA.
