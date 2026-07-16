@@ -3,7 +3,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUp, CalendarCheck, Droplets, Flame, Snowflake, Sparkles, Sun, Thermometer, TrendingUp, Umbrella } from "lucide-react";
-import { resolvePlaceLoose, resolveCityDb, looseCitySlug, type ResolvedPlace } from "@/lib/db/seo";
+import { resolvePlaceLoose, resolveCityDb, looseCitySlug, topCitiesOf, type ResolvedPlace } from "@/lib/db/seo";
+import { countryName } from "@/lib/seo/place-format";
+import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { resolveVacation, vacationAlias, curatedSlug } from "@/lib/seo/curated";
 import { getClimateBriefDirect } from "@/lib/climate-server";
@@ -54,6 +56,22 @@ export async function resolveBestTime(segments: string[]): Promise<ResolvedPlace
   if (p) return p;
   const v = resolveVacation(slug);
   if (v) return asDest(v);
+  // Intl country slug the Java tier indexes under a different name (turkiye, congo-kinshasa,
+  // cote-divoire, netherlands, …) → resolvePlaceLoose misses it. Recover the country from the
+  // Intl reverse map and represent it by its most-populous city's coords, so the country
+  // best-time page resolves instead of 404ing (parity with the country hub + weather pages).
+  const cc = countryCcFromSlug(slug);
+  if (cc) {
+    try {
+      const top = await topCitiesOf(cc, 1);
+      if (top.length) {
+        const c0 = top[0];
+        return { lat: c0.lat, lon: c0.lon, name: countryName(cc), countryCode: cc, isCountry: true, slug, pop: Number.MAX_SAFE_INTEGER };
+      }
+    } catch {
+      /* backend down → fall through to null (page shows its graceful notFound) */
+    }
+  }
   return null;
 }
 
