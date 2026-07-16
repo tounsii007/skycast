@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+التوقعات التي تفكر مسبقًا — رادار مباشر وذكاء اصطناعي ودقة احترافية.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+يحوّل Weathervio بيانات الطقس الخام إلى قرارات يمكنك الاعتماد عليها. توقعات بالساعة ولـ15 يومًا فائقة المحلية، ورادار مطر متحرك بملء الشاشة، وجودة الهواء وحبوب اللقاح، وتنبيهات الطقس القاسي، ومساعد ذكاء اصطناعي يشرح ما ستفعله السماء — في كل مكان في العالم، بـ34 لغة، مجانًا.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+كل ما يمكن للسماء أن تخبرك به
+• رادار طقس مباشر — مطر وسحب ودرجة حرارة ورياح متحركة على 8 أنماط خرائط
+• توقعات بالساعة ولـ15 يومًا — دقيقة وفائقة المحلية، مع الحرارة المحسوسة واحتمال المطر
+• تنبؤ لحظي بالدقيقة — «المطر خلال 12 دقيقة» في مكانك تمامًا
+• مساعد طقس بالذكاء الاصطناعي — اسأل أي شيء واحصل على إجابة واضحة
+• جودة الهواء وحبوب اللقاح — مؤشر AQI (الاتحاد الأوروبي)، اتجاه 24 ساعة وتوقع حبوب اللقاح لـ4 أيام
+• تنبيهات الطقس القاسي — تحذيرات رسمية + إشعارات ذكية
+• السفر والاستكشاف — اعثر على أفضل طقس في المدن والشواطئ ومنتجعات التزلج
+• قارن المدن — مكانان جنبًا إلى جنب قبل أن تنطلق
+• توقعات Pro — الطاقة الشمسية وطاقة الرياح والطيران والزراعة وخطر الحرائق والعواصف
+• المناخ التاريخي والتوقعات بعيدة المدى — الأرقام القياسية والموسم القادم
+• أداة الشاشة الرئيسية — طقسك بلمحة، محدّث دائمًا
+• تصميم أنيق — واجهة زجاجية، فاتح وداكن، خلفيات تتفاعل مع الطقس
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+صُمم للجميع، في كل مكان
+• تغطية عالمية — ملايين الأماكن، من العاصمة إلى قريتك
+• 34 لغة، مع دعم كامل للكتابة من اليمين إلى اليسار
+• مجاني 100% — لا حاجة لحساب لمعرفة الطقس
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+الخصوصية أولًا: موقع تقريبي فقط، بلا تتبّع، بلا إعلانات تلاحقك. لا يغادر موقعك التطبيق إلا لجلب توقعاتك.
 
-Download Weathervio and never be surprised by the sky again.
+حمّل Weathervio ولا تدع السماء تفاجئك مجددًا.

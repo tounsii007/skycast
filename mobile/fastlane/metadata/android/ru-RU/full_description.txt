@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Прогноз, который думает наперёд — живой радар, ИИ и профессиональная точность.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio превращает необработанные данные о погоде в решения, на которые можно положиться. Гиперлокальный почасовой и 15-дневный прогноз, полноэкранный анимированный радар дождя, качество воздуха и пыльца, предупреждения об опасной погоде и ИИ-помощник, который объясняет, что вот-вот сделает небо, — по всему миру, на 34 языках, бесплатно.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+ВСЁ, ЧТО НЕБО МОЖЕТ ВАМ РАССКАЗАТЬ
+• Живой радар погоды — анимированные дождь, облака, температура и ветер на 8 стилях карты
+• Почасовой и 15-дневный прогноз — точный, гиперлокальный, с ощущаемой температурой и вероятностью дождя
+• Наукастинг по минутам — «дождь через 12 мин» именно там, где вы находитесь
+• ИИ-помощник по погоде — спросите что угодно и получите понятный ответ
+• Качество воздуха и пыльца — AQI (ЕС), тренд за 24 ч и прогноз пыльцы на 4 дня
+• Предупреждения об опасной погоде — официальные оповещения + умные push-уведомления
+• Путешествия и исследование — лучшая погода в городах, на пляжах и на горнолыжных курортах
+• Сравнение городов — два места рядом, прежде чем отправиться
+• Прогнозы Pro — солнце, ветроэнергетика, авиация, сельское хозяйство, риск пожаров и гроз
+• История климата и долгосрочный прогноз — рекорды и грядущий сезон
+• Виджет на главном экране — погода с первого взгляда, всегда актуальная
+• Красивый дизайн — интерфейс glassmorphism, светлая и тёмная темы, фоны, реагирующие на погоду
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+СОЗДАН ДЛЯ ВСЕХ И ВЕЗДЕ
+• Мировое покрытие — миллионы мест, от столицы до вашей деревни
+• 34 языка, с полной поддержкой письма справа налево
+• 100% бесплатно — не нужен аккаунт, чтобы узнать погоду
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Конфиденциальность прежде всего: только приблизительное местоположение, без слежки и навязчивой рекламы. Ваше местоположение покидает приложение только для получения прогноза.
 
-Download Weathervio and never be surprised by the sky again.
+Скачайте Weathervio — и небо больше вас не застанет врасплох.
