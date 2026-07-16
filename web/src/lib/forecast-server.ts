@@ -150,10 +150,15 @@ export async function reverseGeocodeDirect(
  *  pollen page for the whole window. Retries a non-ok response OR a transient throw (circuit /
  *  timeout) with a short backoff; only throws once all attempts are exhausted. Env-tunable. */
 const AIR_FETCH_TRIES = Number(process.env.AIR_FETCH_TRIES) > 0 ? Number(process.env.AIR_FETCH_TRIES) : 3;
-async function fetchAirWithRetry(url: string, revalidate: number): Promise<Response> {
+/** Generic retry around ssrFetch for the single-source SEO fetchers whose upstream (the Open-Meteo
+ *  forecast/air/archive endpoints) is per-minute rate-limited (429): a lone non-ok/throw otherwise
+ *  ISR-caches an empty/unavailable page for the whole revalidate window. Retries a non-ok response
+ *  OR a transient throw (circuit/timeout) with a short jittered backoff; throws `${label}_${status}`
+ *  only once every attempt is exhausted (the caller then degrades to its "unavailable" UI). */
+async function ssrFetchRetry(url: string, revalidate: number, label = "upstream", tries = AIR_FETCH_TRIES): Promise<Response> {
   let lastStatus = "unreachable";
-  for (let attempt = 0; attempt < AIR_FETCH_TRIES; attempt++) {
-    if (attempt > 0) await sleep(220 * attempt);
+  for (let attempt = 0; attempt < tries; attempt++) {
+    if (attempt > 0) await sleep(220 * attempt + Math.floor(Math.random() * 120));
     try {
       const res = await ssrFetch(url, { revalidate });
       if (res.ok) return res;
@@ -162,8 +167,10 @@ async function fetchAirWithRetry(url: string, revalidate: number): Promise<Respo
       /* circuit_open / timeout → retry */
     }
   }
-  throw new Error(`air_${lastStatus}`);
+  throw new Error(`${label}_${lastStatus}`);
 }
+/** Air-quality alias (keeps the `air_<status>` error contract the pollen/AQI pages + tests rely on). */
+const fetchAirWithRetry = (url: string, revalidate: number): Promise<Response> => ssrFetchRetry(url, revalidate, "air");
 
 /** Fetch + map the current air-quality (AQI, pollutants, pollen) for a coordinate,
  *  server-side, ISR-cached. Retries the rate-limited upstream; throws only if all attempts fail. */
@@ -506,8 +513,7 @@ export async function getSnowDirect(lat: number, lon: number, revalidate = 1800)
       `&current=temperature_2m,weather_code,snow_depth,wind_speed_10m,freezing_level_height,is_day` +
       `&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,weather_code,wind_gusts_10m_max&timezone=auto&forecast_days=7`,
   );
-  const res = await ssrFetch(url, { revalidate });
-  if (!res.ok) throw new Error(`snow_${res.status}`);
+  const res = await ssrFetchRetry(url, revalidate, "snow");
   const d = (await res.json()) as {
     elevation?: number;
     current?: { temperature_2m?: number; weather_code?: number; snow_depth?: number; wind_speed_10m?: number; freezing_level_height?: number; is_day?: number };
@@ -548,7 +554,6 @@ export async function getHistoryDirect(lat: number, lon: number, days = 21, reva
   const url = applyOpenMeteoKey(
     `${OM.forecast}?latitude=${lat}&longitude=${lon}&daily=${HISTORY_DAILY_VARS}&past_days=${d}&forecast_days=1&timezone=auto`,
   );
-  const res = await ssrFetch(url, { revalidate });
-  if (!res.ok) throw new Error(`history_${res.status}`);
+  const res = await ssrFetchRetry(url, revalidate, "history");
   return mapHistory((await res.json()) as RawHistory);
 }
