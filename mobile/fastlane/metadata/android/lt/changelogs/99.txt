@@ -1,6 +1,6 @@
-New in this release:
-• Minute-by-minute rain nowcast — see exactly when rain starts and stops
-• Faster, more resilient forecasts with smarter retries
-• Refined glass UI, smoother motion and better accessibility
-• 34 languages and countless fixes
-Thank you for using Weathervio!
+Kas nauja šioje versijoje:
+• Lietaus nowcast minutė po minutės — matykite, kada lietus prasideda ir baigiasi
+• Greitesnės ir patikimesnės prognozės
+• Patobulinta sąsaja, sklandesnės animacijos, geresnis prieinamumas
+• 34 kalbos ir daug pataisymų
+Ačiū, kad naudojate Weathervio!

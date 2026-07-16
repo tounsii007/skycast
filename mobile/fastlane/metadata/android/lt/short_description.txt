@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+Tiesioginis orų radaras, valandinė ir 15 d. prognozė, oro kokybė ir DI.

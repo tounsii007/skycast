@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Prognozė, kuri mąsto į priekį — tiesioginis radaras, DI ir profesionalus tikslumas.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio neapdorotus orų duomenis paverčia sprendimais, kuriais galite pasitikėti. Hiperlokali valandinė ir 15 dienų prognozė, viso ekrano animuotas lietaus radaras, oro kokybė ir žiedadulkės, pavojingų orų įspėjimai ir DI pagalbininkas, paaiškinantis, ką dangus ketina daryti — bet kur pasaulyje, 34 kalbomis, nemokamai.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+VISKAS, KĄ DANGUS GALI JUMS PASAKYTI
+• Tiesioginis orų radaras — animuotas lietus, debesys, temperatūra ir vėjas 8 žemėlapio stiliuose
+• Valandinė ir 15 dienų prognozė — tiksli, hiperlokali, su juntama temperatūra ir lietaus tikimybe
+• Nowcast minutė po minutės — «lietus po 12 min» būtent ten, kur stovite
+• DI orų pagalbininkas — klauskite bet ko ir gaukite aiškų atsakymą
+• Oro kokybė ir žiedadulkės — AQI (ES), 24 val. tendencija ir 4 dienų žiedadulkių prognozė
+• Pavojingų orų įspėjimai — oficialūs įspėjimai + išmanieji pranešimai
+• Kelionės ir tyrinėjimas — raskite geriausius orus miestuose, paplūdimiuose ir slidinėjimo kurortuose
+• Palyginkite miestus — dvi vietos greta prieš išvykstant
+• Pro prognozės — saulė, vėjo energija, aviacija, žemės ūkis, gaisrų ir audrų rizika
+• Istorinis klimatas ir ilgalaikė perspektyva — rekordai ir ateinantis sezonas
+• Pradžios ekrano valdiklis — jūsų orai vienu žvilgsniu, visada nauji
+• Gražus dizainas — glassmorphism sąsaja, šviesi ir tamsi, į orus reaguojantys fonai
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+SUKURTA VISIEMS IR VISUR
+• Pasaulinė aprėptis — milijonai vietų, nuo sostinės iki jūsų kaimo
+• 34 kalbos, su visiška rašymo iš dešinės į kairę palaikymu
+• 100 % nemokama — orams peržiūrėti paskyros nereikia
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Pirmiausia privatumas: tik apytikslė vieta, jokio sekimo, jokių jus persekiojančių reklamų. Jūsų vieta palieka programėlę tik prognozei gauti.
 
-Download Weathervio and never be surprised by the sky again.
+Atsisiųskite Weathervio ir daugiau niekada nenustebkite dėl dangaus.

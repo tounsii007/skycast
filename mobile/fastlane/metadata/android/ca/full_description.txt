@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+La previsió que pensa per endavant — radar en directe, IA i precisió professional.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio converteix les dades meteorològiques en brut en decisions en què pots confiar. Previsió horària i a 15 dies hiperlocal, radar de pluja animat a pantalla completa, qualitat de l’aire i pol·len, alertes de temps sever i un copilot d’IA que explica què està a punt de fer el cel — arreu del món, en 34 idiomes, gratis.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+TOT EL QUE EL CEL ET POT DIR
+• Radar del temps en directe — pluja, núvols, temperatura i vent animats en 8 estils de mapa
+• Previsió horària i 15 dies — precisa, hiperlocal, amb sensació tèrmica i probabilitat de pluja
+• Nowcast minut a minut — «pluja d’aquí a 12 min», just on ets
+• Copilot del temps amb IA — pregunta el que vulguis i obtén una resposta clara
+• Qualitat de l’aire i pol·len — AQI (UE), tendència de 24 h i previsió de pol·len a 4 dies
+• Alertes de temps sever — avisos oficials + notificacions intel·ligents
+• Viatjar i explorar — troba el millor temps a ciutats, platges i estacions d’esquí
+• Compara ciutats — dos llocs de costat abans de sortir
+• Previsions Pro — solar, eòlica, aviació, agricultura, risc d’incendi i tempesta
+• Clima històric i perspectiva a llarg termini — rècords i la temporada que ve
+• Widget a la pantalla d’inici — el teu temps d’un cop d’ull, sempre actualitzat
+• Disseny bonic — interfície glassmorphism, clar i fosc, fons que reaccionen al temps
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+FET PER A TOTHOM, ARREU
+• Cobertura mundial — milions de llocs, de la capital al teu poble
+• 34 idiomes, amb suport complet per a l’escriptura de dreta a esquerra
+• 100% gratis — sense compte per consultar el temps
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Primer la privadesa: només ubicació aproximada, sense seguiment, sense anuncis que et persegueixen. La teva ubicació només surt de l’app per obtenir la previsió.
 
-Download Weathervio and never be surprised by the sky again.
+Baixa Weathervio i no tornis a endur-te cap sorpresa del cel.

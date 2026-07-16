@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Prognoze, kas domā uz priekšu — tiešraides radars, MI un profesionāla precizitāte.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio pārvērš neapstrādātus laikapstākļu datus lēmumos, uz kuriem varat paļauties. Hiperlokāla stundu un 15 dienu prognoze, pilnekrāna animēts lietus radars, gaisa kvalitāte un ziedputekšņi, bīstamu laikapstākļu brīdinājumi un MI palīgs, kas paskaidro, ko debesis grasās darīt — jebkur pasaulē, 34 valodās, bez maksas.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+VISS, KO DEBESIS VAR JUMS PATEIKT
+• Tiešraides laika radars — animēts lietus, mākoņi, temperatūra un vējš 8 kartes stilos
+• Stundu un 15 dienu prognoze — precīza, hiperlokāla, ar sajūtu temperatūru un lietus varbūtību
+• Nowcast minūti pēc minūtes — «lietus pēc 12 min» tieši tur, kur stāvat
+• MI laika palīgs — jautājiet jebko un saņemiet skaidru atbildi
+• Gaisa kvalitāte un ziedputekšņi — AQI (ES), 24 stundu tendence un 4 dienu ziedputekšņu prognoze
+• Bīstamu laikapstākļu brīdinājumi — oficiāli brīdinājumi + viedie paziņojumi
+• Ceļojumi un izpēte — atrodiet labākos laikapstākļus pilsētās, pludmalēs un slēpošanas kūrortos
+• Salīdziniet pilsētas — divas vietas blakus pirms došanās ceļā
+• Pro prognozes — saule, vēja enerģija, aviācija, lauksaimniecība, ugunsgrēku un vētru risks
+• Vēsturiskais klimats un ilgtermiņa prognoze — rekordi un gaidāmā sezona
+• Sākuma ekrāna logrīks — jūsu laikapstākļi vienā acu uzmetienā, vienmēr aktuāli
+• Skaists dizains — glassmorphism saskarne, gaišs un tumšs, uz laiku reaģējoši foni
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+RADĪTS IKVIENAM, VISUR
+• Pasaules mēroga pārklājums — miljoniem vietu, no galvaspilsētas līdz jūsu ciematam
+• 34 valodas, ar pilnu labās-uz-kreiso rakstības atbalstu
+• 100% bez maksas — laikapstākļu skatīšanai konts nav vajadzīgs
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Vispirms privātums: tikai aptuvena atrašanās vieta, bez izsekošanas, bez reklāmām, kas jums seko. Jūsu atrašanās vieta pamet lietotni tikai prognozes iegūšanai.
 
-Download Weathervio and never be surprised by the sky again.
+Lejupielādējiet Weathervio, un debesis jūs vairs nekad nepārsteigs.
