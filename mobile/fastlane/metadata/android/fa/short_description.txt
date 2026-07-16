@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+رادار زندهٔ آب‌وهوا، پیش‌بینی ساعتی و ۱۵روزه، کیفیت هوا و هوش مصنوعی.

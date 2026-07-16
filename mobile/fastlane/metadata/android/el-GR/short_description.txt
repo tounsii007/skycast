@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+Ζωντανό ραντάρ καιρού, ωριαία & 15ήμερη πρόγνωση, ποιότητα αέρα & AI.
