@@ -1,19 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Renders a real country flag as an image (Windows/Chrome ship no flag-emoji glyphs and
  * would otherwise show the bare ISO code). The flag SVGs are BUNDLED as static assets under
  * /public/flags/<cc>.svg, so every flag is served same-origin, instantly, and cached forever
- * — a page like /countries fires ~200 flags at once and, when they were proxied to flagcdn,
- * the upstream dropped some under that burst, leaving ISO-code placeholders. Static assets
- * have no upstream to overwhelm, so ALL flags resolve on open.
+ * (next.config pins them `immutable`).
  *
- * Fallback chain: /flags/<cc>.svg (bundled) → the flagcdn proxy (covers any ISO code not in
- * the bundle) → the ISO code text. Size scales with the surrounding font via `em`.
+ * A page like /countries fires ~250 flags at once. If a single load fails transiently (a
+ * dropped connection under the burst, a service-worker fetch that races, a one-off 5xx), the
+ * <img> would otherwise stay broken forever. So each stage RETRIES up to {@link MAX_RETRIES}
+ * times with a short backoff and a cache-busting query (so a cached error isn't reused) before
+ * falling through. The file exists and serves 200, so a retry all but always wins — no more
+ * empty placeholders in the grid.
+ *
+ * Fallback chain: /flags/<cc>.svg (bundled, ×4) → /api/tiles/flag/<cc>.svg (flagcdn proxy, ×4)
+ * → the ISO code text. Size scales with the surrounding font via `em`.
  * (Regenerate the bundle with scripts/download-flags.mjs.)
  */
+
+/** Per-stage retry budget before falling through to the next source (user-requested: up to 4×). */
+const MAX_RETRIES = 4;
+
 export function Flag({
   code,
   className = "",
@@ -28,12 +37,21 @@ export function Flag({
   const cc = (code || "").trim().toLowerCase();
   // 0 = bundled static asset, 1 = flagcdn proxy fallback, 2 = give up → ISO code text.
   const [stage, setStage] = useState(0);
+  // Retry counter WITHIN the current stage (0 = first try, up to MAX_RETRIES retries).
+  const [attempt, setAttempt] = useState(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Reset the fallback stage when the country changes (the same <Flag> instance is reused
-  // across re-renders as a list re-sorts).
+  // Reset the fallback stage + retry budget when the country changes (the same <Flag> instance
+  // is reused across re-renders as a list re-sorts). Also drop any pending retry so it can't
+  // fire against the NEW country.
   useEffect(() => {
+    if (timer.current) clearTimeout(timer.current);
     setStage(0);
+    setAttempt(0);
   }, [cc]);
+
+  // Never leave a scheduled retry running after unmount.
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   if (cc.length !== 2 || stage >= 2) {
     return (
@@ -49,19 +67,35 @@ export function Flag({
     );
   }
 
-  const src = stage === 0 ? `/flags/${cc}.svg` : `/api/tiles/flag/${cc}.svg`;
+  const base = stage === 0 ? `/flags/${cc}.svg` : `/api/tiles/flag/${cc}.svg`;
+  // First try uses the clean, immutable-cacheable URL; retries append a cache-buster so a cached
+  // error / aborted response from the initial burst is not served back on the retry.
+  const src = attempt === 0 ? base : `${base}?r=${attempt}`;
+
+  const handleError = () => {
+    if (timer.current) clearTimeout(timer.current);
+    if (attempt < MAX_RETRIES) {
+      // Small increasing backoff (150/300/450/600 ms) so a transient burst/5xx has time to clear
+      // before we re-request; keyed remount below re-fires the load.
+      const delay = 150 * (attempt + 1);
+      timer.current = setTimeout(() => setAttempt((a) => a + 1), delay);
+    } else {
+      // Retries for this source exhausted → next fallback source with a fresh retry budget.
+      setStage((s) => s + 1);
+      setAttempt(0);
+    }
+  };
+
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      // cc is validated to be a 2-letter code above. Bundled static first; on a miss (a code
-      // not in the bundle) fall through to the same-origin flagcdn proxy, then the ISO code.
-      key={stage}
+      // Remount on every (stage, attempt) change so the browser re-attempts the load.
+      key={`${stage}-${attempt}`}
       src={src}
       alt={label ?? ""}
-      // Eager: the flags are now tiny same-origin static SVGs (~1 KB each), so loading the
-      // whole list up front is cheap and every flag is present the moment the page opens —
-      // no lazy pop-in as you scroll a long country/travel list.
-      onError={() => setStage((s) => s + 1)}
+      // Eager: the flags are tiny same-origin static SVGs (~1 KB each), so loading the whole
+      // list up front is cheap and every flag is present the moment the page opens.
+      onError={handleError}
       className={`inline-block shrink-0 rounded-[3px] object-cover align-middle ring-1 ring-white/15 ${className}`}
       style={{ width: "1.36em", height: "1.02em" }}
     />
