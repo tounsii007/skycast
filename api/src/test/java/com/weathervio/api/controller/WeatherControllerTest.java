@@ -22,6 +22,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 import java.util.Map;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -78,7 +79,7 @@ class WeatherControllerTest {
 
     @Test
     void forecastValidRequestReturns200WithJson() throws Exception {
-        given(forecastService.forecast(anyDouble(), anyDouble())).willReturn(sampleForecast());
+        given(forecastService.forecast(anyDouble(), anyDouble(), any())).willReturn(sampleForecast());
 
         mvc.perform(get("/api/v1/forecast").param("lat", "52.52").param("lon", "13.41"))
                 .andExpect(status().isOk())
@@ -119,7 +120,7 @@ class WeatherControllerTest {
 
     @Test
     void forecastUpstreamFailureMapsTo502() throws Exception {
-        given(forecastService.forecast(anyDouble(), anyDouble()))
+        given(forecastService.forecast(anyDouble(), anyDouble(), any()))
                 .willThrow(new UpstreamException("Open-Meteo returned no body"));
 
         mvc.perform(get("/api/v1/forecast").param("lat", "52.52").param("lon", "13.41"))
@@ -132,7 +133,7 @@ class WeatherControllerTest {
     void forecastOpenCircuitBreakerMapsTo503() throws Exception {
         CircuitBreaker cb = CircuitBreaker.ofDefaults("open-meteo");
         cb.transitionToOpenState();
-        given(forecastService.forecast(anyDouble(), anyDouble()))
+        given(forecastService.forecast(anyDouble(), anyDouble(), any()))
                 .willThrow(CallNotPermittedException.createCallNotPermittedException(cb));
 
         mvc.perform(get("/api/v1/forecast").param("lat", "52.52").param("lon", "13.41"))

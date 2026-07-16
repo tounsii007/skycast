@@ -87,20 +87,29 @@ public class OpenMeteoClient {
         return guardErrorFlag(root, "geocode " + query);
     }
 
+    /**
+     * Forecast pinned to an explicit IANA zone when {@code tz} looks like one (contains a '/', e.g.
+     * {@code "Europe/Berlin"}); otherwise Open-Meteo's {@code timezone=auto}. Passing the zone as a
+     * URI-template variable lets the RestClient encode the '/' exactly once (pre-encoding here would
+     * double-encode). The zone is part of the cache key so an auto-detected and a pinned response for
+     * the same coordinate never alias — in practice a coordinate maps to a single zone, so this only
+     * splits the rare "no tz supplied" (alerts) vs "tz supplied" (client) populations.
+     *
+     * <p>No {@code unless} on {@code @Cacheable}: guardSections throws on a null/incomplete body, so
+     * no result can reach the cache (the CacheManager also has allowNullValues=false).
+     */
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
-    // No unless="#result == null": guardSections never returns null (it throws UpstreamException on a
-    // null/error/incomplete body), so a null result can't reach the cache; the CacheManager also has
-    // allowNullValues=false. The guard was dead code.
-    @Cacheable(cacheNames = "om-forecast", key = "#lat + ',' + #lon")
-    public JsonNode forecast(double lat, double lon) {
+    @Cacheable(cacheNames = "om-forecast", key = "#lat + ',' + #lon + ',' + (#tz == null ? '' : #tz)")
+    public JsonNode forecast(double lat, double lon, String tz) {
+        String zone = (tz != null && tz.contains("/")) ? tz : "auto";
         String url = props.upstream().forecast()
                 + "?latitude={lat}&longitude={lon}"
                 + "&current=" + CURRENT
                 + "&hourly=" + HOURLY
                 + "&daily=" + DAILY
-                + "&timezone=auto&forecast_days=15";
-        JsonNode root = http.get().uri(url, lat, lon).retrieve().body(JsonNode.class);
+                + "&timezone={tz}&forecast_days=15";
+        JsonNode root = http.get().uri(url, lat, lon, zone).retrieve().body(JsonNode.class);
         return guardSections(root, "forecast", lat, lon, "current", "hourly", "daily");
     }
 
