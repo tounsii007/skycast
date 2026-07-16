@@ -800,4 +800,160 @@ export const CONTENT = {
     changelog:
       'Nýtt í þessari útgáfu:\n• Regn-nowcast mínútu fyrir mínútu — sjáðu hvenær rigning byrjar og hættir\n• Hraðari og traustari spár\n• Fínpússað viðmót, mýkri hreyfingar, betra aðgengi\n• 34 tungumál og margar lagfæringar\nTakk fyrir að nota Weathervio!',
   },
+
+  cs: {
+    title: 'Weathervio: Radar počasí',
+    short: 'Živý radar počasí, hodinová a 15denní předpověď, kvalita ovzduší a AI.',
+    tagline: 'Předpověď, která myslí dopředu — živý radar, AI a profesionální přesnost.',
+    intro:
+      'Weathervio mění surová meteorologická data v rozhodnutí, na která se můžete spolehnout. Hyperlokální hodinová a 15denní předpověď, celoobrazovkový animovaný radar srážek, kvalita ovzduší a pyly, výstrahy před nebezpečným počasím a AI kopilot, který vysvětlí, co obloha právě chystá — kdekoli na světě, ve 34 jazycích, zdarma.',
+    featuresHdr: 'VŠE, CO VÁM OBLOHA MŮŽE ŘÍCT',
+    features: [
+      'Živý radar počasí — animované srážky, oblačnost, teplota a vítr v 8 stylech mapy',
+      'Hodinová a 15denní předpověď — přesná, hyperlokální, s pocitovou teplotou a pravděpodobností deště',
+      'Nowcast po minutách — „déšť za 12 min" přesně tam, kde stojíte',
+      'AI kopilot počasí — zeptejte se na cokoli a dostanete srozumitelnou odpověď',
+      'Kvalita ovzduší a pyly — AQI (EU), 24hodinový trend a 4denní pylová předpověď',
+      'Výstrahy před nebezpečným počasím — oficiální výstrahy + chytrá oznámení',
+      'Cestování a objevování — najděte nejlepší počasí ve městech, na plážích a lyžařských střediscích',
+      'Porovnání měst — dvě místa vedle sebe, než vyrazíte',
+      'Předpovědi Pro — solár, větrná energie, letectví, zemědělství, riziko požárů a bouřek',
+      'Historické klima a dlouhodobý výhled — rekordy a nadcházející sezóna',
+      'Widget na domovské obrazovce — počasí na první pohled, vždy aktuální',
+      'Krásný design — glassmorphism rozhraní, světlé i tmavé, pozadí reagující na počasí',
+    ],
+    globalHdr: 'PRO KAŽDÉHO, VŠUDE',
+    global: [
+      'Celosvětové pokrytí — miliony míst, od hlavního města po vaši vesnici',
+      '34 jazyků, s plnou podporou psaní zprava doleva',
+      '100% zdarma — pro zjištění počasí není potřeba účet',
+    ],
+    privacy:
+      'Soukromí na prvním místě: jen přibližná poloha, žádné sledování, žádné reklamy, které vás pronásledují. Vaše poloha opouští aplikaci jen kvůli načtení předpovědi.',
+    cta: 'Stáhněte si Weathervio a už nikdy vás obloha nepřekvapí.',
+    keywords: [
+      'počasí', 'radar počasí', 'předpověď počasí', 'radar srážek', 'mapa počasí',
+      'kvalita ovzduší', 'pyly', 'AI počasí', 'widget počasí', 'výstraha počasí',
+      'počasí na cesty', '15denní předpověď', 'živý radar',
+    ],
+    changelog:
+      'Novinky v této verzi:\n• Nowcast srážek po minutách — uvidíte, kdy déšť začne a skončí\n• Rychlejší a spolehlivější předpovědi\n• Vylepšené rozhraní, plynulejší animace, lepší přístupnost\n• 34 jazyků a mnoho oprav\nDěkujeme, že používáte Weathervio!',
+  },
+
+  sk: {
+    title: 'Weathervio: Radar počasia',
+    short: 'Živý radar počasia, hodinová a 15-dňová predpoveď, kvalita ovzdušia a AI.',
+    tagline: 'Predpoveď, ktorá myslí dopredu — živý radar, AI a profesionálna presnosť.',
+    intro:
+      'Weathervio mení surové meteorologické dáta na rozhodnutia, na ktoré sa môžete spoľahnúť. Hyperlokálna hodinová a 15-dňová predpoveď, celoobrazovkový animovaný zrážkový radar, kvalita ovzdušia a peľ, výstrahy pred nebezpečným počasím a AI kopilot, ktorý vysvetlí, čo obloha práve chystá — kdekoľvek na svete, v 34 jazykoch, zadarmo.',
+    featuresHdr: 'VŠETKO, ČO VÁM OBLOHA MÔŽE POVEDAŤ',
+    features: [
+      'Živý radar počasia — animované zrážky, oblačnosť, teplota a vietor v 8 štýloch mapy',
+      'Hodinová a 15-dňová predpoveď — presná, hyperlokálna, s pocitovou teplotou a pravdepodobnosťou dažďa',
+      'Nowcast po minútach — „dážď o 12 min" presne tam, kde stojíte',
+      'AI kopilot počasia — spýtajte sa na čokoľvek a dostanete zrozumiteľnú odpoveď',
+      'Kvalita ovzdušia a peľ — AQI (EÚ), 24-hodinový trend a 4-dňová peľová predpoveď',
+      'Výstrahy pred nebezpečným počasím — oficiálne výstrahy + inteligentné upozornenia',
+      'Cestovanie a objavovanie — nájdite najlepšie počasie v mestách, na plážach a lyžiarskych strediskách',
+      'Porovnanie miest — dve miesta vedľa seba, kým vyrazíte',
+      'Predpovede Pro — solár, veterná energia, letectvo, poľnohospodárstvo, riziko požiarov a búrok',
+      'Historická klíma a dlhodobý výhľad — rekordy a nadchádzajúca sezóna',
+      'Widget na domovskej obrazovke — počasie na prvý pohľad, vždy aktuálne',
+      'Krásny dizajn — glassmorphism rozhranie, svetlé aj tmavé, pozadie reagujúce na počasie',
+    ],
+    globalHdr: 'PRE KAŽDÉHO, VŠADE',
+    global: [
+      'Celosvetové pokrytie — milióny miest, od hlavného mesta po vašu dedinu',
+      '34 jazykov, s plnou podporou písania sprava doľava',
+      '100 % zadarmo — na zistenie počasia netreba účet',
+    ],
+    privacy:
+      'Súkromie na prvom mieste: len približná poloha, žiadne sledovanie, žiadne reklamy, ktoré vás prenasledujú. Vaša poloha opúšťa aplikáciu iba na načítanie predpovede.',
+    cta: 'Stiahnite si Weathervio a obloha vás už nikdy neprekvapí.',
+    keywords: [
+      'počasie', 'radar počasia', 'predpoveď počasia', 'zrážkový radar', 'mapa počasia',
+      'kvalita ovzdušia', 'peľ', 'AI počasie', 'widget počasia', 'výstraha počasie',
+      'počasie na cesty', '15-dňová predpoveď', 'živý radar',
+    ],
+    changelog:
+      'Novinky v tejto verzii:\n• Nowcast zrážok po minútach — uvidíte, kedy dážď začne a skončí\n• Rýchlejšie a spoľahlivejšie predpovede\n• Vylepšené rozhranie, plynulejšie animácie, lepšia prístupnosť\n• 34 jazykov a množstvo opráv\nĎakujeme, že používate Weathervio!',
+  },
+
+  hu: {
+    title: 'Weathervio: Időjárás-radar',
+    short: 'Élő időjárás-radar, órás és 15 napos előrejelzés, levegőminőség és MI.',
+    tagline: 'Az előrejelzés, amely előre gondolkodik — élő radar, MI és profi pontosság.',
+    intro:
+      'A Weathervio a nyers időjárási adatokat olyan döntésekké alakítja, amelyekre építhet. Hiperlokális órás és 15 napos előrejelzés, teljes képernyős animált csapadékradar, levegőminőség és pollen, viharriasztások és egy MI-kopilot, amely elmagyarázza, mire készül az ég — a világ bármely pontján, 34 nyelven, ingyen.',
+    featuresHdr: 'MINDEN, AMIT AZ ÉG ELÁRULHAT NEKED',
+    features: [
+      'Élő időjárás-radar — animált csapadék, felhőzet, hőmérséklet és szél 8 térképstíluson',
+      'Órás és 15 napos előrejelzés — pontos, hiperlokális, hőérzettel és esővalószínűséggel',
+      'Percről percre nowcast — „eső 12 perc múlva" pontosan ott, ahol állsz',
+      'MI időjárás-kopilot — kérdezz bármit, és világos választ kapsz',
+      'Levegőminőség és pollen — EU-AQI, 24 órás trend és 4 napos pollen-előrejelzés',
+      'Viharriasztások — hivatalos figyelmeztetések + okos push-értesítések',
+      'Utazás és felfedezés — találd meg a legjobb időt városokban, tengerparton és síterepeken',
+      'Városok összehasonlítása — két hely egymás mellett, mielőtt útnak indulsz',
+      'Pro előrejelzések — nap, szélenergia, repülés, mezőgazdaság, tűz- és viharkockázat',
+      'Történelmi éghajlat és hosszú távú kitekintés — rekordok és a közelgő évszak',
+      'Kezdőképernyő-widget — az időjárásod egy pillantásra, mindig friss',
+      'Gyönyörű kialakítás — glassmorphism felület, világos és sötét, időjárásra reagáló hátterek',
+    ],
+    globalHdr: 'MINDENKINEK, MINDENHOL',
+    global: [
+      'Világméretű lefedettség — több millió hely, a fővárostól a falusi otthonodig',
+      '34 nyelv, teljes jobbról balra írás támogatással',
+      '100% ingyenes — nem kell fiók az időjárás megnézéséhez',
+    ],
+    privacy:
+      'Előbb a magánélet: csak hozzávetőleges helyzet, nyomon követés nélkül, tolakodó hirdetések nélkül. A helyzeted csak az előrejelzés lekéréséhez hagyja el az alkalmazást.',
+    cta: 'Töltsd le a Weathervio-t, és az ég soha többé nem ér meglepetésként.',
+    keywords: [
+      'időjárás', 'időjárás-radar', 'időjárás-előrejelzés', 'csapadékradar', 'időjárás-térkép',
+      'levegőminőség', 'pollen', 'MI időjárás', 'időjárás-widget', 'viharriasztás',
+      'utazási időjárás', '15 napos előrejelzés', 'élő radar',
+    ],
+    changelog:
+      'Újdonságok ebben a verzióban:\n• Percről percre csapadék-nowcast — lásd, mikor kezdődik és áll el az eső\n• Gyorsabb, megbízhatóbb előrejelzések\n• Csiszolt felület, simább animációk, jobb akadálymentesség\n• 34 nyelv és számos javítás\nKöszönjük, hogy a Weathervio-t használod!',
+  },
+
+  ro: {
+    title: 'Weathervio: Radar Meteo',
+    short: 'Radar meteo live, prognoză pe ore și 15 zile, calitatea aerului și AI.',
+    tagline: 'Prognoza care gândește înainte — radar live, AI și precizie profesională.',
+    intro:
+      'Weathervio transformă datele meteo brute în decizii pe care te poți baza. Prognoză pe ore și pe 15 zile hiperlocală, radar de ploaie animat pe tot ecranul, calitatea aerului și polen, alerte de vreme severă și un copilot AI care explică ce urmează să facă cerul — oriunde pe glob, în 34 de limbi, gratuit.',
+    featuresHdr: 'TOT CE-ȚI POATE SPUNE CERUL',
+    features: [
+      'Radar meteo live — ploaie, nori, temperatură și vânt animate pe 8 stiluri de hartă',
+      'Prognoză pe ore și 15 zile — precisă, hiperlocală, cu temperatura resimțită și șansa de ploaie',
+      'Nowcast minut cu minut — „ploaie în 12 min", exact acolo unde ești',
+      'Copilot meteo AI — întreabă orice și primești un răspuns clar',
+      'Calitatea aerului și polen — AQI (UE), tendință pe 24 h și prognoză polen pe 4 zile',
+      'Alerte de vreme severă — avertizări oficiale + notificări inteligente',
+      'Călătorii și explorare — găsește cea mai bună vreme în orașe, pe plaje și în stațiuni de schi',
+      'Compară orașe — două locuri alături înainte să pleci',
+      'Prognoze Pro — solar, eolian, aviație, agricultură, risc de incendiu și furtună',
+      'Climat istoric și perspectivă pe termen lung — recorduri și sezonul care vine',
+      'Widget pe ecranul principal — vremea ta dintr-o privire, mereu actualizată',
+      'Design frumos — interfață glassmorphism, luminos și întunecat, fundaluri care reacționează la vreme',
+    ],
+    globalHdr: 'CREAT PENTRU TOȚI, PESTE TOT',
+    global: [
+      'Acoperire mondială — milioane de locuri, de la capitală până la satul tău',
+      '34 de limbi, cu suport complet pentru scrierea de la dreapta la stânga',
+      '100% gratuit — fără cont pentru a vedea vremea',
+    ],
+    privacy:
+      'Confidențialitatea pe primul loc: doar locație aproximativă, fără urmărire, fără reclame care te urmăresc. Locația ta părăsește aplicația doar pentru a-ți aduce prognoza.',
+    cta: 'Descarcă Weathervio și nu te mai lăsa surprins de cer.',
+    keywords: [
+      'vreme', 'radar meteo', 'prognoza meteo', 'radar ploaie', 'hartă meteo',
+      'calitatea aerului', 'polen', 'vreme AI', 'widget vreme', 'alertă meteo',
+      'vreme călătorie', 'prognoză 15 zile', 'radar live',
+    ],
+    changelog:
+      'Noutăți în această versiune:\n• Nowcast de ploaie minut cu minut — vezi când începe și se oprește ploaia\n• Prognoze mai rapide și mai fiabile\n• Interfață rafinată, animații mai fluide, accesibilitate îmbunătățită\n• 34 de limbi și numeroase corecții\nMulțumim că folosești Weathervio!',
+  },
 };

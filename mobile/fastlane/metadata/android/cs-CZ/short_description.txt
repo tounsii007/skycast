@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+Živý radar počasí, hodinová a 15denní předpověď, kvalita ovzduší a AI.
