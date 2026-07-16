@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+앞서 생각하는 예보 — 실시간 레이더, AI, 프로급 정확도.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio는 원시 기상 데이터를 실행 가능한 결정으로 바꿔 줍니다. 초정밀 지역 기반 시간별·15일 예보, 전체 화면 애니메이션 강수 레이더, 대기질과 꽃가루, 악천후 경보, 그리고 하늘이 곧 무엇을 할지 설명해 주는 AI 코파일럿까지 — 전 세계 어디서나, 34개 언어로, 무료.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+하늘이 알려줄 수 있는 모든 것
+• 실시간 날씨 레이더 — 8가지 지도 스타일의 애니메이션 강수·구름·기온·바람
+• 시간별·15일 예보 — 정확하고 초지역적, 체감 온도와 강수 확률 포함
+• 분 단위 나우캐스트 — 바로 지금 있는 곳에 “12분 뒤 비”
+• AI 날씨 코파일럿 — 무엇이든 물어보고 명확한 답을 받으세요
+• 대기질과 꽃가루 — EU AQI, 24시간 추세, 4일 꽃가루 전망
+• 악천후 경보 — 공식 경보 + 스마트 푸시 알림
+• 여행과 탐색 — 도시·해변·스키장에서 가장 좋은 날씨 찾기
+• 도시 비교 — 떠나기 전에 두 곳을 나란히 확인
+• 프로 예보 — 태양광·풍력·항공·농업·화재 및 폭풍 위험
+• 과거 기후와 장기 전망 — 기록과 다가올 계절
+• 홈 화면 위젯 — 한눈에 보는 날씨, 항상 최신
+• 아름다운 디자인 — 글래스모피즘 UI, 라이트·다크, 날씨에 반응하는 배경
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+모두를 위해, 어디에서나
+• 전 세계 커버리지 — 수도부터 당신의 마을까지 수백만 곳
+• 34개 언어, 오른쪽에서 왼쪽 쓰기 완전 지원
+• 100% 무료 — 날씨를 보는 데 계정이 필요 없습니다
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+개인정보 우선: 대략적인 위치만 사용, 추적 없음, 따라다니는 광고 없음. 위치는 예보를 가져올 때만 앱을 벗어납니다.
 
-Download Weathervio and never be surprised by the sky again.
+Weathervio를 내려받고 다시는 하늘에 놀라지 마세요.

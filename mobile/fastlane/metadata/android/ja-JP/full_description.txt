@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+先を読む天気予報 — ライブレーダー、AI、プロ級の精度。
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervioは生の気象データを、行動に移せる判断へと変えます。超ローカルな毎時・15日予報、全画面のアニメーション雨雲レーダー、大気質と花粉、悪天候アラート、そして空がこれから何をするかを説明するAIコパイロット — 世界中どこでも、34言語で、無料。
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+空が教えてくれるすべてを
+• ライブ天気レーダー — 8種のマップスタイルで雨・雲・気温・風をアニメーション表示
+• 毎時・15日予報 — 正確で超ローカル、体感温度と降水確率つき
+• 分単位のナウキャスト — 今いる場所で「あと12分で雨」
+• AI天気コパイロット — 何でも尋ねて、わかりやすい答えを
+• 大気質と花粉 — EU AQI、24時間トレンド、4日間の花粉予報
+• 悪天候アラート — 公式警報＋スマートなプッシュ通知
+• 旅行と探索 — 都市・ビーチ・スキー場でいちばん良い天気を見つける
+• 都市を比較 — 出発前に2つの場所を並べて確認
+• プロ予報 — 太陽光・風力・航空・農業・火災＆雷雨リスク
+• 過去の気候と長期見通し — 記録と次のシーズン
+• ホーム画面ウィジェット — 天気をひと目で、常に最新
+• 美しいデザイン — グラスモーフィズムUI、ライト＆ダーク、天気に反応する背景
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+すべての人に、どこでも
+• 世界規模のカバー — 首都からあなたの町まで数百万地点
+• 34言語、右横書き（RTL）に完全対応
+• 100%無料 — 天気を見るのにアカウント不要
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+プライバシー第一：おおまかな位置のみ、追跡なし、追いかけてくる広告なし。位置情報は予報の取得以外でアプリの外に出ません。
 
-Download Weathervio and never be surprised by the sky again.
+Weathervioをダウンロードして、もう空に驚かされない毎日を。

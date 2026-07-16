@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Dự báo biết nghĩ trước — radar trực tiếp, AI và độ chính xác chuyên nghiệp.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio biến dữ liệu thời tiết thô thành những quyết định bạn có thể hành động. Dự báo theo giờ và 15 ngày siêu địa phương, radar mưa động toàn màn hình, chất lượng không khí và phấn hoa, cảnh báo thời tiết nguy hiểm, cùng một trợ lý AI giải thích bầu trời sắp làm gì — ở mọi nơi trên thế giới, bằng 34 ngôn ngữ, miễn phí.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+TẤT CẢ NHỮNG GÌ BẦU TRỜI CÓ THỂ NÓI VỚI BẠN
+• Radar thời tiết trực tiếp — mưa, mây, nhiệt độ và gió động trên 8 kiểu bản đồ
+• Dự báo theo giờ & 15 ngày — chính xác, siêu địa phương, kèm nhiệt độ cảm nhận và khả năng mưa
+• Nowcast theo từng phút — «mưa sau 12 phút», ngay nơi bạn đứng
+• Trợ lý thời tiết AI — hỏi bất cứ điều gì, nhận câu trả lời rõ ràng
+• Chất lượng không khí & phấn hoa — AQI (EU), xu hướng 24 giờ và dự báo phấn hoa 4 ngày
+• Cảnh báo thời tiết nguy hiểm — cảnh báo chính thức + thông báo đẩy thông minh
+• Du lịch & khám phá — tìm thời tiết đẹp nhất ở thành phố, bãi biển và khu trượt tuyết
+• So sánh thành phố — hai nơi cạnh nhau trước khi lên đường
+• Dự báo Pro — điện mặt trời, điện gió, hàng không, nông nghiệp, nguy cơ cháy & giông
+• Khí hậu lịch sử & triển vọng dài hạn — kỷ lục và mùa sắp tới
+• Widget màn hình chính — thời tiết trong nháy mắt, luôn cập nhật
+• Thiết kế đẹp — giao diện glassmorphism, sáng & tối, nền phản ứng theo thời tiết
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+DÀNH CHO MỌI NGƯỜI, MỌI NƠI
+• Phủ sóng toàn cầu — hàng triệu địa điểm, từ thủ đô đến ngôi làng của bạn
+• 34 ngôn ngữ, hỗ trợ đầy đủ viết từ phải sang trái
+• Miễn phí 100% — không cần tài khoản để xem thời tiết
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Quyền riêng tư trên hết: chỉ vị trí gần đúng, không theo dõi, không quảng cáo bám đuổi. Vị trí của bạn chỉ rời ứng dụng để lấy dự báo.
 
-Download Weathervio and never be surprised by the sky again.
+Tải Weathervio và đừng bao giờ bị bầu trời làm bất ngờ nữa.

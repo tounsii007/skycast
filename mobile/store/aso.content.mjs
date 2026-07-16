@@ -449,4 +449,160 @@ export const CONTENT = {
     changelog:
       'الجديد في هذا الإصدار:\n• تنبؤ لحظي بالمطر بالدقيقة — شاهد متى يبدأ المطر ويتوقف\n• توقعات أسرع وأكثر موثوقية\n• واجهة محسّنة، حركات أنعم، وصول أفضل\n• 34 لغة والعديد من الإصلاحات\nشكرًا لاستخدامك Weathervio!',
   },
+
+  ja: {
+    title: 'Weathervio 天気レーダー',
+    short: 'ライブ天気レーダー、毎時・15日予報、大気質、AI天気を1つのアプリで。',
+    tagline: '先を読む天気予報 — ライブレーダー、AI、プロ級の精度。',
+    intro:
+      'Weathervioは生の気象データを、行動に移せる判断へと変えます。超ローカルな毎時・15日予報、全画面のアニメーション雨雲レーダー、大気質と花粉、悪天候アラート、そして空がこれから何をするかを説明するAIコパイロット — 世界中どこでも、34言語で、無料。',
+    featuresHdr: '空が教えてくれるすべてを',
+    features: [
+      'ライブ天気レーダー — 8種のマップスタイルで雨・雲・気温・風をアニメーション表示',
+      '毎時・15日予報 — 正確で超ローカル、体感温度と降水確率つき',
+      '分単位のナウキャスト — 今いる場所で「あと12分で雨」',
+      'AI天気コパイロット — 何でも尋ねて、わかりやすい答えを',
+      '大気質と花粉 — EU AQI、24時間トレンド、4日間の花粉予報',
+      '悪天候アラート — 公式警報＋スマートなプッシュ通知',
+      '旅行と探索 — 都市・ビーチ・スキー場でいちばん良い天気を見つける',
+      '都市を比較 — 出発前に2つの場所を並べて確認',
+      'プロ予報 — 太陽光・風力・航空・農業・火災＆雷雨リスク',
+      '過去の気候と長期見通し — 記録と次のシーズン',
+      'ホーム画面ウィジェット — 天気をひと目で、常に最新',
+      '美しいデザイン — グラスモーフィズムUI、ライト＆ダーク、天気に反応する背景',
+    ],
+    globalHdr: 'すべての人に、どこでも',
+    global: [
+      '世界規模のカバー — 首都からあなたの町まで数百万地点',
+      '34言語、右横書き（RTL）に完全対応',
+      '100%無料 — 天気を見るのにアカウント不要',
+    ],
+    privacy:
+      'プライバシー第一：おおまかな位置のみ、追跡なし、追いかけてくる広告なし。位置情報は予報の取得以外でアプリの外に出ません。',
+    cta: 'Weathervioをダウンロードして、もう空に驚かされない毎日を。',
+    keywords: [
+      '天気', '天気レーダー', '天気予報', '雨雲レーダー', '天気マップ',
+      '大気質', '花粉', 'AI天気', '天気ウィジェット', '気象警報',
+      '旅行 天気', '15日 予報', 'ライブレーダー',
+    ],
+    changelog:
+      'このバージョンの新機能：\n• 分単位の雨ナウキャスト — 雨の降り始めと止むタイミングがわかる\n• より速く安定した予報\n• 洗練されたUI、なめらかな動き、アクセシビリティ向上\n• 34言語と多数の修正\nWeathervioをご利用いただきありがとうございます！',
+  },
+
+  zh: {
+    title: 'Weathervio 天气雷达',
+    short: '实时天气雷达、逐小时与15天预报、空气质量和AI天气，一应俱全。',
+    tagline: '会提前思考的天气预报 —— 实时雷达、AI 洞察、专业级精度。',
+    intro:
+      'Weathervio 把原始气象数据变成你可以据以行动的判断。超本地的逐小时与15天预报、全屏动画降雨雷达、空气质量与花粉、恶劣天气预警，以及一个会解释天空下一步动向的 AI 副驾驶 —— 覆盖全球，支持34种语言，完全免费。',
+    featuresHdr: '天空能告诉你的一切',
+    features: [
+      '实时天气雷达 —— 8 种地图样式上的动画降雨、云层、气温和风',
+      '逐小时与15天预报 —— 精准、超本地，含体感温度和降雨概率',
+      '分钟级临近预报 —— 就在你所在之处「12 分钟后下雨」',
+      'AI 天气副驾驶 —— 问什么都行，得到清晰易懂的回答',
+      '空气质量与花粉 —— 欧盟 AQI、24 小时趋势和 4 天花粉展望',
+      '恶劣天气预警 —— 官方警报＋智能推送通知',
+      '出行与探索 —— 在城市、海滩和滑雪场找到最好的天气',
+      '城市对比 —— 出发前把两地并排查看',
+      '专业预报 —— 光伏、风能、航空、农业、火灾与雷暴风险',
+      '历史气候与长期展望 —— 纪录与即将到来的季节',
+      '主屏小组件 —— 一眼看天气，始终最新',
+      '精致设计 —— 玻璃拟态界面、浅色与深色、随天气变化的背景',
+    ],
+    globalHdr: '为每个人、每个地方打造',
+    global: [
+      '全球覆盖 —— 数百万地点，从首都到你的村庄',
+      '34 种语言，完整支持从右到左书写',
+      '100% 免费 —— 查看天气无需账户',
+    ],
+    privacy:
+      '隐私优先：仅使用粗略位置，不追踪，没有如影随形的广告。你的位置只为获取预报而离开应用。',
+    cta: '下载 Weathervio，从此不再被天空打个措手不及。',
+    keywords: [
+      '天气', '天气雷达', '天气预报', '降雨雷达', '天气地图',
+      '空气质量', '花粉', 'AI 天气', '天气小组件', '天气预警',
+      '旅行天气', '15天预报', '实时雷达',
+    ],
+    changelog:
+      '本版本更新：\n• 分钟级降雨临近预报 —— 看清雨何时开始、何时停止\n• 更快、更稳健的预报\n• 精修界面、更顺滑的动画、更好的无障碍\n• 34 种语言及多项修复\n感谢使用 Weathervio！',
+  },
+
+  ko: {
+    title: 'Weathervio 날씨 레이더',
+    short: '실시간 날씨 레이더, 시간별·15일 예보, 대기질, AI 날씨를 한 앱에.',
+    tagline: '앞서 생각하는 예보 — 실시간 레이더, AI, 프로급 정확도.',
+    intro:
+      'Weathervio는 원시 기상 데이터를 실행 가능한 결정으로 바꿔 줍니다. 초정밀 지역 기반 시간별·15일 예보, 전체 화면 애니메이션 강수 레이더, 대기질과 꽃가루, 악천후 경보, 그리고 하늘이 곧 무엇을 할지 설명해 주는 AI 코파일럿까지 — 전 세계 어디서나, 34개 언어로, 무료.',
+    featuresHdr: '하늘이 알려줄 수 있는 모든 것',
+    features: [
+      '실시간 날씨 레이더 — 8가지 지도 스타일의 애니메이션 강수·구름·기온·바람',
+      '시간별·15일 예보 — 정확하고 초지역적, 체감 온도와 강수 확률 포함',
+      '분 단위 나우캐스트 — 바로 지금 있는 곳에 “12분 뒤 비”',
+      'AI 날씨 코파일럿 — 무엇이든 물어보고 명확한 답을 받으세요',
+      '대기질과 꽃가루 — EU AQI, 24시간 추세, 4일 꽃가루 전망',
+      '악천후 경보 — 공식 경보 + 스마트 푸시 알림',
+      '여행과 탐색 — 도시·해변·스키장에서 가장 좋은 날씨 찾기',
+      '도시 비교 — 떠나기 전에 두 곳을 나란히 확인',
+      '프로 예보 — 태양광·풍력·항공·농업·화재 및 폭풍 위험',
+      '과거 기후와 장기 전망 — 기록과 다가올 계절',
+      '홈 화면 위젯 — 한눈에 보는 날씨, 항상 최신',
+      '아름다운 디자인 — 글래스모피즘 UI, 라이트·다크, 날씨에 반응하는 배경',
+    ],
+    globalHdr: '모두를 위해, 어디에서나',
+    global: [
+      '전 세계 커버리지 — 수도부터 당신의 마을까지 수백만 곳',
+      '34개 언어, 오른쪽에서 왼쪽 쓰기 완전 지원',
+      '100% 무료 — 날씨를 보는 데 계정이 필요 없습니다',
+    ],
+    privacy:
+      '개인정보 우선: 대략적인 위치만 사용, 추적 없음, 따라다니는 광고 없음. 위치는 예보를 가져올 때만 앱을 벗어납니다.',
+    cta: 'Weathervio를 내려받고 다시는 하늘에 놀라지 마세요.',
+    keywords: [
+      '날씨', '날씨 레이더', '일기 예보', '강수 레이더', '날씨 지도',
+      '대기질', '꽃가루', 'AI 날씨', '날씨 위젯', '기상 특보',
+      '여행 날씨', '15일 예보', '실시간 레이더',
+    ],
+    changelog:
+      '이번 버전 새 소식:\n• 분 단위 강수 나우캐스트 — 비가 언제 시작하고 그치는지 확인\n• 더 빠르고 안정적인 예보\n• 다듬은 UI, 부드러운 애니메이션, 향상된 접근성\n• 34개 언어와 다수의 수정\nWeathervio를 사용해 주셔서 감사합니다!',
+  },
+
+  vi: {
+    title: 'Weathervio: Radar Thời Tiết',
+    short: 'Radar thời tiết trực tiếp, dự báo theo giờ & 15 ngày, chất lượng không khí, AI.',
+    tagline: 'Dự báo biết nghĩ trước — radar trực tiếp, AI và độ chính xác chuyên nghiệp.',
+    intro:
+      'Weathervio biến dữ liệu thời tiết thô thành những quyết định bạn có thể hành động. Dự báo theo giờ và 15 ngày siêu địa phương, radar mưa động toàn màn hình, chất lượng không khí và phấn hoa, cảnh báo thời tiết nguy hiểm, cùng một trợ lý AI giải thích bầu trời sắp làm gì — ở mọi nơi trên thế giới, bằng 34 ngôn ngữ, miễn phí.',
+    featuresHdr: 'TẤT CẢ NHỮNG GÌ BẦU TRỜI CÓ THỂ NÓI VỚI BẠN',
+    features: [
+      'Radar thời tiết trực tiếp — mưa, mây, nhiệt độ và gió động trên 8 kiểu bản đồ',
+      'Dự báo theo giờ & 15 ngày — chính xác, siêu địa phương, kèm nhiệt độ cảm nhận và khả năng mưa',
+      'Nowcast theo từng phút — «mưa sau 12 phút», ngay nơi bạn đứng',
+      'Trợ lý thời tiết AI — hỏi bất cứ điều gì, nhận câu trả lời rõ ràng',
+      'Chất lượng không khí & phấn hoa — AQI (EU), xu hướng 24 giờ và dự báo phấn hoa 4 ngày',
+      'Cảnh báo thời tiết nguy hiểm — cảnh báo chính thức + thông báo đẩy thông minh',
+      'Du lịch & khám phá — tìm thời tiết đẹp nhất ở thành phố, bãi biển và khu trượt tuyết',
+      'So sánh thành phố — hai nơi cạnh nhau trước khi lên đường',
+      'Dự báo Pro — điện mặt trời, điện gió, hàng không, nông nghiệp, nguy cơ cháy & giông',
+      'Khí hậu lịch sử & triển vọng dài hạn — kỷ lục và mùa sắp tới',
+      'Widget màn hình chính — thời tiết trong nháy mắt, luôn cập nhật',
+      'Thiết kế đẹp — giao diện glassmorphism, sáng & tối, nền phản ứng theo thời tiết',
+    ],
+    globalHdr: 'DÀNH CHO MỌI NGƯỜI, MỌI NƠI',
+    global: [
+      'Phủ sóng toàn cầu — hàng triệu địa điểm, từ thủ đô đến ngôi làng của bạn',
+      '34 ngôn ngữ, hỗ trợ đầy đủ viết từ phải sang trái',
+      'Miễn phí 100% — không cần tài khoản để xem thời tiết',
+    ],
+    privacy:
+      'Quyền riêng tư trên hết: chỉ vị trí gần đúng, không theo dõi, không quảng cáo bám đuổi. Vị trí của bạn chỉ rời ứng dụng để lấy dự báo.',
+    cta: 'Tải Weathervio và đừng bao giờ bị bầu trời làm bất ngờ nữa.',
+    keywords: [
+      'thời tiết', 'radar thời tiết', 'dự báo thời tiết', 'radar mưa', 'bản đồ thời tiết',
+      'chất lượng không khí', 'phấn hoa', 'thời tiết AI', 'widget thời tiết', 'cảnh báo thời tiết',
+      'thời tiết du lịch', 'dự báo 15 ngày', 'radar trực tiếp',
+    ],
+    changelog:
+      'Mới trong phiên bản này:\n• Nowcast mưa theo từng phút — biết chính xác khi nào mưa bắt đầu và ngừng\n• Dự báo nhanh hơn, ổn định hơn\n• Giao diện tinh chỉnh, chuyển động mượt hơn, dễ tiếp cận hơn\n• 34 ngôn ngữ và nhiều sửa lỗi\nCảm ơn bạn đã dùng Weathervio!',
+  },
 };

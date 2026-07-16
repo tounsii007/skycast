@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+ライブ天気レーダー、毎時・15日予報、大気質、AI天気を1つのアプリで。

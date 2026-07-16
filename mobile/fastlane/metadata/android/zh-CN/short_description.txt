@@ -1,1 +1,1 @@
-Live weather radar, hourly & 15-day forecast, air quality & AI weather.
+实时天气雷达、逐小时与15天预报、空气质量和AI天气，一应俱全。

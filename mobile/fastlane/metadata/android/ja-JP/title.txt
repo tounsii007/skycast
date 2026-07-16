@@ -1,1 +1,1 @@
-Weathervio: Weather Radar
+Weathervio 天気レーダー
