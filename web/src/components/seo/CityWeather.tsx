@@ -23,6 +23,7 @@ import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { CityHourly } from "@/app/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
+import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { factsMeta, provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
@@ -108,10 +109,33 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const nearCandBriefs = bwBriefs.slice(bwWorld.length + bwEurope.length); // CurrentBrief[], index-aligned with nearCandidates
 
   if (!fc) {
+    // BOTH upstreams (Open-Meteo + MET Norway) were transiently unavailable at render
+    // time — without a rescue this would render only the <h1> AND ISR would cache that
+    // empty shell for the whole revalidate window. Mount the client fallback: it
+    // live-fetches via /api/forecast (request-time, own MET Norway fallback, NOT the
+    // poisoned full-route cache), so the visitor always sees real weather even when
+    // served a cached-empty page. Crawlers still get the h1 + JSON-LD below.
+    const fbAppStr = (k: string): string => STRINGS[lang]?.[k] ?? EXTRA[lang]?.[k] ?? STRINGS.en[k] ?? EXTRA.en[k] ?? k;
+    const fbLabels: FallbackLabels = {
+      loading: fbAppStr("clim.loading"),
+      error: fbAppStr("error.weather"),
+      retry: fbAppStr("error.retry"),
+      feelsLike: t.facts.feelsLike,
+      humidity: t.facts.humidity,
+      pressure: t.facts.pressure,
+      wind: t.facts.wind,
+      cloud: t.facts.cloud,
+      uv: t.facts.uv,
+      visibility: t.facts.visibility,
+      hourlyForecast: t.hourlyForecast,
+      hourlyAria: t.hourlyAria(cityLoc),
+      forecast16: t.forecast16,
+    };
     return (
-      <div className="pb-6">
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix), placeLd(city, weatherPrefix)]) }} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLoc, countryLoc)}</h1>
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLoc, countryLoc)}</h1>
+        <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
       </div>
     );
   }

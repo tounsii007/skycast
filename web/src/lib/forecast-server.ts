@@ -47,9 +47,15 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
   // populated page instead of a 30-min-cached empty one.
   let lastErr: unknown;
   for (let attempt = 0; attempt < METNO_FALLBACK_TRIES; attempt++) {
-    if (attempt > 0) await sleep(180 * attempt);
+    // Backoff WITH jitter so a synchronised render-burst (crawler / cache-warm) doesn't
+    // retry in lockstep and re-collide on the same overloaded moment.
+    if (attempt > 0) await sleep(180 * attempt + Math.floor(Math.random() * 140));
     try {
-      const metno = await fetchMetNoForecast(lat, lon);
+      // Give the LAST-RESORT fallback its OWN, more generous wall-clock budget: the tight
+      // 4.5 s interactive cap is right for a live user call, but here a 30-min-cached EMPTY
+      // page is far worse than an 8 s wait — so let MET Norway finish rather than abort it
+      // early under burst-concurrency queueing (the "only the title renders" root cause).
+      const metno = await fetchMetNoForecast(lat, lon, AbortSignal.timeout(METNO_SSR_TIMEOUT_MS));
       return mapRawForecast(metno as unknown as RawForecast);
     } catch (e) {
       lastErr = e;
@@ -60,7 +66,10 @@ export async function getForecastDirect(lat: number, lon: number, revalidate = 1
 
 /** MET Norway is the reliable fallback when Open-Meteo is quota-throttled; retry it so a lone
  *  timeout under concurrency can't cache an empty city page. Env-tunable. */
-const METNO_FALLBACK_TRIES = Number(process.env.METNO_FALLBACK_TRIES) > 0 ? Number(process.env.METNO_FALLBACK_TRIES) : 3;
+const METNO_FALLBACK_TRIES = Number(process.env.METNO_FALLBACK_TRIES) > 0 ? Number(process.env.METNO_FALLBACK_TRIES) : 4;
+/** Dedicated (longer) wall-clock budget for the SSR MET Norway fallback leg — the last line of
+ *  defence before an empty ISR-cached page, so it gets more time than the interactive cap. */
+const METNO_SSR_TIMEOUT_MS = Number(process.env.METNO_SSR_TIMEOUT_MS) > 0 ? Number(process.env.METNO_SSR_TIMEOUT_MS) : 8000;
 
 /** Tiny promise delay for the fallback backoff. */
 function sleep(ms: number): Promise<void> {
@@ -75,28 +84,43 @@ export async function geocodeDirect(query: string, language = "en", revalidate =
   const q = query.trim();
   if (q.length < 2 || q.length > 120) return [];
   const url = `${OM.geocode}?name=${encodeURIComponent(q)}&count=10&language=${encodeURIComponent(language)}&format=json`;
-  try {
-    const res = await ssrFetch(url, { revalidate });
-    if (!res.ok) return [];
-    const data = (await res.json()) as {
-      results?: Array<{ id?: number; name: string; latitude: number; longitude: number; country?: string; country_code?: string; admin1?: string; timezone?: string; population?: number; feature_code?: string }>;
-    };
-    return (data.results ?? []).map((r) => ({
-      id: r.id ?? 0,
-      name: r.name,
-      latitude: r.latitude,
-      longitude: r.longitude,
-      country: r.country ?? "",
-      countryCode: r.country_code ?? "",
-      admin1: r.admin1,
-      timezone: r.timezone ?? "",
-      population: r.population,
-      featureCode: r.feature_code,
-    }));
-  } catch {
-    return [];
+  // The geocode is the LAST-RESORT resolver for slugs the Java place tier misses (Intl-vs-DB
+  // country-name mismatches like "congo-kinshasa", reverse-geocoded admin names, sub-dataset
+  // hamlets). A single non-ok/throw here used to yield [] → notFound() → and Next ISR CACHES
+  // that 404 for the whole revalidate window (the "localized page 404s but EN works" bug on
+  // Kinshasa). Open-Meteo geocoding is per-minute rate-limited, so RETRY a transient failure
+  // (non-ok OR throw) with a short backoff. A clean 200 with no matches is a genuine "unknown
+  // place" and is returned immediately (no retry) so real 404s stay fast.
+  for (let attempt = 0; attempt < GEOCODE_TRIES; attempt++) {
+    if (attempt > 0) await sleep(200 * attempt + Math.floor(Math.random() * 120));
+    try {
+      const res = await ssrFetch(url, { revalidate });
+      if (!res.ok) continue; // transient (429/5xx) → retry
+      const data = (await res.json()) as {
+        results?: Array<{ id?: number; name: string; latitude: number; longitude: number; country?: string; country_code?: string; admin1?: string; timezone?: string; population?: number; feature_code?: string }>;
+      };
+      return (data.results ?? []).map((r) => ({
+        id: r.id ?? 0,
+        name: r.name,
+        latitude: r.latitude,
+        longitude: r.longitude,
+        country: r.country ?? "",
+        countryCode: r.country_code ?? "",
+        admin1: r.admin1,
+        timezone: r.timezone ?? "",
+        population: r.population,
+        featureCode: r.feature_code,
+      }));
+    } catch {
+      /* circuit open / timeout → retry */
+    }
   }
+  return [];
 }
+
+/** Retries for the SSR geocode fallback — a transient 429 must not 404 (and then ISR-cache
+ *  that 404) a real place the Java tier didn't resolve by slug. Env-tunable. */
+const GEOCODE_TRIES = Number(process.env.GEOCODE_TRIES) > 0 ? Number(process.env.GEOCODE_TRIES) : 3;
 
 /** SERVER-ONLY reverse-geocode (BigDataCloud via REVGEO, honours the backend origin)
  *  → the parent city / locality / region for a coordinate. Used to label a district

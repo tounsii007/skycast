@@ -76,6 +76,15 @@ describe("getForecastDirect — MET Norway fallback resilience", () => {
     ssrFetch.mockRejectedValue(new Error("circuit_open"));
     fetchMetNoForecast.mockRejectedValue(new Error("down"));
     await expect(getForecastDirect(7.4, 3.9)).rejects.toBeTruthy();
-    expect(fetchMetNoForecast).toHaveBeenCalledTimes(3); // all retries used
+    expect(fetchMetNoForecast).toHaveBeenCalledTimes(4); // all retries used (METNO_FALLBACK_TRIES default)
+  });
+
+  it("gives the met.no fallback its OWN (longer) timeout signal, not the tight interactive cap", async () => {
+    ssrFetch.mockRejectedValue(new Error("circuit_open"));
+    fetchMetNoForecast.mockResolvedValue(metnoShaped);
+    await getForecastDirect(7.4, 3.9);
+    // 4th arg unused; 3rd arg is the AbortSignal we now pass so met.no isn't killed at 4.5 s under burst.
+    const signalArg = fetchMetNoForecast.mock.calls[0][2];
+    expect(signalArg).toBeInstanceOf(AbortSignal);
   });
 });

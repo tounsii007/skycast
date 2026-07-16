@@ -6,8 +6,12 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 // travel-data pool the links come from, so a linked destination always resolves.
 
 const resolveCityDb = vi.fn();
+const topCitiesOf = vi.fn();
 const geocodeDirect = vi.fn();
-vi.mock("@/lib/db/seo", () => ({ resolveCityDb: (...a: unknown[]) => resolveCityDb(...a) }));
+vi.mock("@/lib/db/seo", () => ({
+  resolveCityDb: (...a: unknown[]) => resolveCityDb(...a),
+  topCitiesOf: (...a: unknown[]) => topCitiesOf(...a),
+}));
 vi.mock("@/lib/forecast-server", () => ({ geocodeDirect: (...a: unknown[]) => geocodeDirect(...a) }));
 
 import { resolveCityAny } from "./resolve-city-server";
@@ -16,6 +20,7 @@ import { cityWeatherPath } from "@/lib/slug";
 
 beforeEach(() => {
   resolveCityDb.mockReset().mockResolvedValue(null); // not in the DB
+  topCitiesOf.mockReset().mockResolvedValue([]); // no country match by default
   geocodeDirect.mockReset().mockResolvedValue([]); // and not geocodable by slug
 });
 
@@ -39,6 +44,21 @@ describe("resolveCityServer — curated travel-pool fallback", () => {
       expect(c, `pool destination ${d.name} (${path}) must resolve`).toBeTruthy();
       expect(c!.countryCode).toBe(d.countryCode);
     }
+  });
+
+  it("resolves an Intl-slug country the Java tier indexes under a different name (congo-kinshasa/kinshasa)", async () => {
+    // Java /resolve + /country-code MISS 'congo-kinshasa' (it indexes CD as
+    // 'democratic-republic-of-the-congo'), so resolveCityDb returns null and the geocode is
+    // empty this render. The slug → ISO-code reverse map must still recover CD and match
+    // Kinshasa among the country's top places — deterministically, so it can't 404 / cache-poison.
+    topCitiesOf.mockImplementation(async (cc: string) =>
+      cc === "CD" ? [{ name: "Kinshasa", countryCode: "CD", lat: -4.32, lon: 15.31, pop: 16000000 }] : [],
+    );
+    const c = await resolveCityAny(["congo-kinshasa", "kinshasa"]);
+    expect(c).toBeTruthy();
+    expect(c!.countryCode).toBe("CD");
+    expect(c!.name).toBe("Kinshasa");
+    expect(geocodeDirect).not.toHaveBeenCalled(); // DB-backed, no flaky geocode
   });
 
   it("still returns null for a genuinely unknown slug (real 404)", async () => {
