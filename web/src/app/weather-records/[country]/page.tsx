@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,6 +33,31 @@ interface Props {
 
 const round = (n: number) => Math.round(n);
 
+type Scored = { name: string; slug: string; temp: number; wind: number; precip: number; code: number };
+
+// Per-request-memoised ranking fetch (React cache) so generateMetadata and the page share
+// ONE fetch: metadata reads it to decide indexability, the page reads it to render. The
+// underlying getBriefsSparse is additionally Redis-cached per country (rank:<cc>) across
+// requests + replicas, so this never adds an upstream call.
+const getScored = cache(async (cc: string): Promise<Scored[]> => {
+  const cities = await topCitiesOf(cc, N);
+  try {
+    // Gap-tolerant (see BestWeather): getBriefsDirect truncates to the leading contiguous run
+    // under an Open-Meteo 429, collapsing the country record list to 2–3 cities; sparse fills ~all.
+    const briefs = await cachedJson(`rank:${cc}:${N}`, RANK_BRIEFS_TTL, () =>
+      getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length }),
+    );
+    return cities
+      .map((c, i) => {
+        const b = briefs[i];
+        return b ? { name: c.name, slug: citySlug(c), temp: b.temperature, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode } : null;
+      })
+      .filter((x): x is Scored => x !== null);
+  } catch {
+    return [];
+  }
+});
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { country: slug } = await params;
   const cc = await countryCodeForSlug(slug);
@@ -41,9 +67,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `Live weather extremes across ${country}: where it is hottest, coldest, windiest and wettest right now, ranked across its major cities.`;
   const canonical = `${SITE_URL}/weather-records/${countrySlug(cc)}`;
   const images = ogCityImage(country, "", "en", title);
+  // Protect against thin indexing: if the live ranking is empty (transient Open-Meteo 429),
+  // the page renders a bare "temporarily unavailable" shell — noindex,follow it so a blip
+  // never lands a thin page in the index. Recovers to indexable on the next good ISR pass.
+  const scored = await getScored(cc);
   return {
     title,
     description,
+    robots: scored.length === 0 ? { index: false, follow: true } : undefined,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
@@ -55,25 +86,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
   const cc = await countryCodeForSlug(slug);
   if (!cc) notFound();
   const country = countryName(cc);
-  const cities = await topCitiesOf(cc, N);
-
-  let scored: Array<{ name: string; slug: string; temp: number; wind: number; precip: number; code: number }> = [];
-  try {
-    // Gap-tolerant (see BestWeather): getBriefsDirect truncates to the leading contiguous run
-    // under an Open-Meteo 429, collapsing the country record list to 2–3 cities; sparse fills ~all.
-    // Cached per country in shared Redis so the fetch runs at most once per TTL across replicas.
-    const briefs = await cachedJson(`rank:${cc}:${N}`, RANK_BRIEFS_TTL, () =>
-      getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length }),
-    );
-    scored = cities
-      .map((c, i) => {
-        const b = briefs[i];
-        return b ? { name: c.name, slug: citySlug(c), temp: b.temperature, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode } : null;
-      })
-      .filter((x): x is NonNullable<typeof x> => x !== null);
-  } catch {
-    scored = [];
-  }
+  const scored = await getScored(cc);
 
   const breadcrumb = (
     <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">

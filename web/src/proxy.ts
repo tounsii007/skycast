@@ -88,10 +88,18 @@ export function proxy(req: NextRequest): NextResponse {
   // Un-prefixed SEO route (/weather/…) stays the EN x-default — leave it (SEO-safe).
   if (SEO_NATIVE.has(seg1)) return NextResponse.next();
 
-  // An in-app view (/climate) or the root (/) → send to the prefixed route.
+  // An in-app view (/climate) or the root (/): NON-English visitors go to their /<lang>/
+  // route so the language is visible in the URL. English — the x-default / canonical surface,
+  // and Googlebot's default (no cookie, no/en Accept-Language) — MUST stay on the un-prefixed
+  // route and return 200: these un-prefixed URLs are exactly what the pages declare as their
+  // canonical + hreflang and what the sitemap lists, so redirecting them (the old behaviour)
+  // made every canonical/sitemap URL a 307 → "Page with redirect" in Search Console. Serving
+  // 200 directly keeps canonical == served URL.
   if (seg1 === "" || APP_VIEWS.has(seg1)) {
+    const lang = pick(req);
+    if (lang === "en" || lang === "en-US") return NextResponse.next();
     const dest = url.clone();
-    dest.pathname = `/${pick(req)}${url.pathname === "/" ? "" : url.pathname}`;
+    dest.pathname = `/${lang}${url.pathname === "/" ? "" : url.pathname}`;
     return NextResponse.redirect(dest);
   }
 

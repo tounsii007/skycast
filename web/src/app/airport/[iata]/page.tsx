@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { airportByIata, airportPath, nearbyAirports, topAirportParams } from "@/lib/seo/airports";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
-import { getForecastDirect } from "@/lib/forecast-server";
+import { getForecastCached } from "@/lib/seo/air-cached";
 import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
 import { dewPoint, compass } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
@@ -50,9 +50,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Dynamic per-airport OG card (was a bare text card) — the eyebrow marks it as the
   // aviation/flight-category surface so the social preview matches the page.
   const images = ogCityImage(`${a.name} (${a.iata})`, country, "en", `${a.name} Airport weather & flight category`, undefined, "Aviation");
+  // Thin-indexing guard: the airport family has no population gate, and if the live forecast
+  // is unavailable the page renders a bare H1 + "unavailable" line — noindex,follow it so a
+  // transient upstream failure never indexes a thin page. Shared per-request fetch (the page
+  // below reuses this result, no extra upstream call).
+  const fc = await getForecastCached(a.lat, a.lon);
   return {
     title,
     description,
+    robots: fc ? undefined : { index: false, follow: true },
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
@@ -68,12 +74,9 @@ export default async function AirportWeatherPage({ params }: Props) {
   const nearCity = await nearestCityToCoord(a.lat, a.lon); // onward link into the city tree
   const ld = jsonLdScript([airportBreadcrumbLd(a), airportLd(a)]);
 
-  let fc: Awaited<ReturnType<typeof getForecastDirect>> | null = null;
-  try {
-    fc = await getForecastDirect(a.lat, a.lon);
-  } catch {
-    fc = null;
-  }
+  // Shared per-request fetch (see air-cached) — generateMetadata already probed this and
+  // noindexed the page if null; no second upstream call here.
+  const fc = await getForecastCached(a.lat, a.lon);
 
   if (!fc) {
     return (

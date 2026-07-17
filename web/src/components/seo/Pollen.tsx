@@ -7,7 +7,8 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { getAirQualityExtended, getAirBriefs, type AirBrief } from "@/lib/forecast-server";
+import { getAirBriefs, type AirBrief } from "@/lib/forecast-server";
+import { getAirExtCached } from "@/lib/seo/air-cached";
 import { AIR_WORLD_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
 import { ACCENTS, tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
@@ -47,12 +48,9 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   const weatherHref = `${prefix}${cityPath(city)}`;
   const aqiHref = `${prefix}/air-quality/${slug.join("/")}`;
 
-  let ext: Awaited<ReturnType<typeof getAirQualityExtended>> | null = null;
-  try {
-    ext = await getAirQualityExtended(city.lat, city.lon);
-  } catch {
-    ext = null;
-  }
+  // Shared per-request fetch (see air-cached) — generateMetadata already probed this and
+  // noindexed the page when unavailable/out-of-coverage; no second upstream call here.
+  const ext = await getAirExtCached(city.lat, city.lon);
 
   const p = ext?.current.pollen;
   const rows = TYPES.map((key) => {

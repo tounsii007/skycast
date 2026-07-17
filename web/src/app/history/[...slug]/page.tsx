@@ -7,7 +7,7 @@ import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { seoRobots } from "@/lib/seo/robots";
-import { getHistoryDirect } from "@/lib/forecast-server";
+import { getHistoryCached } from "@/lib/seo/air-cached";
 import { historyTrends } from "@/lib/history";
 import { tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
@@ -46,8 +46,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `Recent weather history for ${city.name}, ${country}: daily highs and lows, total rainfall and the warmest, coldest and wettest days of the last three weeks.`;
   const path = cityPath(city).replace("/weather/", "/history/");
   const canonical = `${SITE_URL}${path}`;
+  // Also noindex when the recent history is unavailable/empty (transient failure → thin
+  // fallback), on top of the population gate. Shared per-request fetch, reused by the page.
+  const h = await getHistoryCached(city.lat, city.lon, 21);
+  const hasHistory = !!h && h.days.length > 0;
   return {
-    robots: seoRobots(city.pop),
+    robots: seoRobots(city.pop) ?? (hasHistory ? undefined : { index: false, follow: true }),
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
@@ -62,12 +66,8 @@ export default async function HistoryPage({ params }: Props) {
   if (!city) notFound();
   const country = countryName(city.countryCode);
 
-  let h: Awaited<ReturnType<typeof getHistoryDirect>> | null = null;
-  try {
-    h = await getHistoryDirect(city.lat, city.lon, 21);
-  } catch {
-    h = null;
-  }
+  // Shared per-request fetch (see air-cached) — generateMetadata already probed + gated on this.
+  const h = await getHistoryCached(city.lat, city.lon, 21);
 
   if (!h || h.days.length === 0) {
     const fbLd = jsonLdScript([

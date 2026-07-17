@@ -31,6 +31,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = ps("en", "aqi.metaDesc", { city: city.name, country });
   const path = cityPath(city).replace("/weather/", "/air-quality/");
   const canonical = `${SITE_URL}${path}`;
+  // NOTE: an earlier version probed getAirExtCached() here to noindex the transient
+  // "unavailable" fallback, but in this Next fork the AQI fetch does NOT share its result
+  // between generateMetadata and the render (React cache() doesn't span the boundary here),
+  // so the metadata probe could return null while the render had data → a full page wrongly
+  // noindexed. Reverted to the stable population gate only; the transient thin fallback is
+  // self-healing on the next ISR pass (revalidate 1800). See lib/seo/air-cached.
   return {
     robots: seoRobots(city.pop),
     title,

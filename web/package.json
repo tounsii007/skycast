@@ -12,6 +12,7 @@
     "db:load": "node scripts/load-geonames-db.mjs",
     "db:verify": "node scripts/verify-coverage.mjs",
     "warm-cache": "node scripts/warm-cache.mjs",
+    "seo:check": "node scripts/seo-url-check.mjs",
     "lint": "eslint",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
