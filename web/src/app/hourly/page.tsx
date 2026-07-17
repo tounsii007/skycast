@@ -6,6 +6,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { DEFAULT_ANCHOR } from "@/lib/weather/anchor-cities";
@@ -43,6 +44,8 @@ export default async function HourlyPage() {
       {/* Crawlable intro + FAQ live OUTSIDE the DashboardGate (which geolocation-gates
           the live strip/table on the client) so they are always in the SSR HTML. */}
       <ViewIntro view="hourly" />
+      {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
+      <FreshnessNote lang="en" className="mb-4" />
       {exampleRows.length > 0 && (
         // Fixed-city (London) example for crawlers / no-JS / the moment before the visitor's own
         // location resolves. Hidden on the client once a REAL place is known — the interactive

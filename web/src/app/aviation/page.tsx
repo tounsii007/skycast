@@ -4,6 +4,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export default function FlugwetterPage() {
@@ -13,6 +14,8 @@ export default function FlugwetterPage() {
       <PageHeading titleKey="page.flightTitle" descKey="page.flightDesc" />
       {/* Crawlable intro above the client/geolocation-gated briefing (SSR content). */}
       <ViewIntro view="aviation" />
+      {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
+      <FreshnessNote lang="en" className="mb-4" />
       <FlugwetterView />
       {/* Ad — below the flight-weather briefing, before the footer. */}
       <AdBanner />
