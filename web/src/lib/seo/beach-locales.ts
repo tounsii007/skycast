@@ -52,6 +52,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "مؤشر الأشعة فوق البنفسجية",
     "waves": "الأمواج",
     "wind": "الرياح",
+    "faqQ4": "ما هو أفضل وقت للذهاب إلى الشاطئ في {name}؟",
+    "faqA4": "عادةً ما تكون أكثر الساعات راحةً في {name} في وقت متأخر من الصباح وفي أواخر بعد الظهر، أي على جانبي ذروة الأشعة فوق البنفسجية وقت الظهيرة. تحقق من درجة حرارة البحر ومؤشر الأشعة فوق البنفسجية لليوم أعلاه لاختيار الوقت المناسب لك.",
   },
   "bg": {
     "bdAir": "Топлина на въздуха",
@@ -104,6 +106,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV индекс",
     "waves": "Вълни",
     "wind": "Вятър",
+    "faqQ4": "Кога е най-подходящото време за плаж на {name}?",
+    "faqA4": "Най-приятните часове на {name} обикновено са късната сутрин и късния следобед — от двете страни на обедния пик на UV. Проверете температурата на морето и днешния UV индекс по-горе, за да изберете подходящия момент.",
   },
   "ca": {
     "bdAir": "Calor de l'aire",
@@ -156,6 +160,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "Índex UV",
     "waves": "Onades",
     "wind": "Vent",
+    "faqQ4": "Quan és el millor moment per anar a la platja a {name}?",
+    "faqA4": "Les hores més agradables a {name} solen ser a mig matí i a última hora de la tarda, just abans i després del pic d'UV del migdia. Consulta la temperatura del mar i l'índex UV d'avui a dalt per triar el teu moment.",
   },
   "cs": {
     "bdAir": "Teplo vzduchu",
@@ -208,6 +214,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV index",
     "waves": "Vlny",
     "wind": "Vítr",
+    "faqQ4": "Kdy je nejlepší čas jít na pláž v lokalitě {name}?",
+    "faqA4": "Nejpříjemnější hodiny v lokalitě {name} jsou obvykle dopoledne a pozdní odpoledne, tedy před polednem a po poledním vrcholu UV záření. Podívejte se výše na teplotu moře a dnešní UV index a vyberte si vhodné časové okno.",
   },
   "da": {
     "bdAir": "Luftvarme",
@@ -260,6 +268,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV-indeks",
     "waves": "Bølger",
     "wind": "Vind",
+    "faqQ4": "Hvornår er det bedste tidspunkt at tage på stranden ved {name}?",
+    "faqA4": "De mest behagelige timer ved {name} er som regel sidst på formiddagen og sidst på eftermiddagen, altså på hver sin side af UV-toppen midt på dagen. Tjek vandtemperaturen og dagens UV-værdi ovenfor for at vælge dit tidsvindue.",
   },
   "el": {
     "bdAir": "Ζέστη αέρα",
@@ -312,6 +322,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "Δείκτης UV",
     "waves": "Κύματα",
     "wind": "Άνεμος",
+    "faqQ4": "Ποια είναι η καλύτερη ώρα για να πάτε στην παραλία σε {name};",
+    "faqA4": "Οι πιο άνετες ώρες σε {name} είναι συνήθως αργά το πρωί και αργά το απόγευμα, εκατέρωθεν της μεσημβρινής κορύφωσης της υπεριώδους ακτινοβολίας. Ελέγξτε τη θερμοκρασία της θάλασσας και τον σημερινό δείκτη UV παραπάνω για να επιλέξετε το κατάλληλο χρονικό διάστημα.",
   },
   "es": {
     "bdAir": "Calor del aire",
@@ -364,6 +376,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "Índice UV",
     "waves": "Olas",
     "wind": "Viento",
+    "faqQ4": "¿Cuál es la mejor hora para ir a la playa en {name}?",
+    "faqA4": "Las horas más agradables en {name} suelen ser media mañana y el final de la tarde, justo antes y después del pico de radiación UV del mediodía. Consulta arriba la temperatura del mar y el índice UV de hoy para elegir tu momento.",
   },
   "et": {
     "bdAir": "Õhusoojus",
@@ -416,6 +430,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV-indeks",
     "waves": "Lained",
     "wind": "Tuul",
+    "faqQ4": "Millal on parim aeg minna {name} rannas käima?",
+    "faqA4": "Kõige mugavamad tunnid {name} rannas on tavaliselt hilishommik ja pärastlõuna lõpp, mõlemal pool keskpäevast UV-tippu. Sobiva aja valimiseks vaata ülalt merevee temperatuuri ja tänast UV-indeksit.",
   },
   "fa": {
     "bdAir": "گرمای هوا",
@@ -468,6 +484,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "شاخص فرابنفش",
     "waves": "امواج",
     "wind": "باد",
+    "faqQ4": "بهترین زمان برای رفتن به ساحل در {name} چه موقع است؟",
+    "faqA4": "راحت‌ترین ساعت‌ها در {name} معمولاً اواسط صبح و اواخر بعدازظهر است، یعنی درست پیش و پس از اوج اشعه‌ی فرابنفش ظهر. برای انتخاب بازه‌ی زمانی خود، دمای آب و مقدار فرابنفش امروز را در بالا بررسی کنید.",
   },
   "fi": {
     "bdAir": "Ilman lämpö",
@@ -520,6 +538,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV-indeksi",
     "waves": "Aallot",
     "wind": "Tuuli",
+    "faqQ4": "Milloin on paras aika mennä rannalle kohteessa {name}?",
+    "faqA4": "Miellyttävimmät tunnit kohteessa {name} ovat yleensä aamupäivällä ja myöhään iltapäivällä, keskipäivän UV-huipun molemmin puolin. Katso yltä meriveden lämpötila ja tämän päivän UV-arvo ja valitse niiden perusteella paras ajankohtasi.",
   },
   "fr": {
     "bdAir": "Chaleur de l'air",
@@ -572,6 +592,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "Indice UV",
     "waves": "Vagues",
     "wind": "Vent",
+    "faqQ4": "Quel est le meilleur moment pour aller à la plage à {name} ?",
+    "faqA4": "Les heures les plus agréables à {name} sont généralement en fin de matinée et en fin d'après-midi, de part et d'autre du pic d'UV de la mi-journée. Consultez la température de la mer et l'indice UV du jour ci-dessus pour choisir votre créneau.",
   },
   "hr": {
     "bdAir": "Toplina zraka",
@@ -624,6 +646,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV indeks",
     "waves": "Valovi",
     "wind": "Vjetar",
+    "faqQ4": "Kada je najbolje vrijeme za odlazak na plažu u mjestu {name}?",
+    "faqA4": "Najugodniji sati u mjestu {name} obično su kasno prijepodne i kasno poslijepodne, s obje strane podnevnog vrhunca UV zračenja. Provjerite temperaturu mora i današnji UV indeks iznad kako biste odabrali svoj termin.",
   },
   "hu": {
     "bdAir": "Levegő melege",
@@ -676,6 +700,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV-index",
     "waves": "Hullámok",
     "wind": "Szél",
+    "faqQ4": "Mikor a legjobb strandra menni itt: {name}?",
+    "faqA4": "A legkellemesebb órák itt, {name}, általában a késő délelőtt és a késő délután, közvetlenül a déli UV-csúcs előtt és után. Nézd meg fent a tengervíz hőmérsékletét és a mai UV-értéket, hogy kiválaszd a megfelelő időpontot.",
   },
   "is": {
     "bdAir": "Lofthlýja",
@@ -728,6 +754,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV-stuðull",
     "waves": "Öldur",
     "wind": "Vindur",
+    "faqQ4": "Hvenær er besti tíminn til að fara á ströndina við {name}?",
+    "faqA4": "Þægilegustu stundirnar við {name} eru yfirleitt um miðjan morgun og síðdegis, sitt hvorum megin við hámark útfjólublárrar geislunar um hádegið. Skoðaðu sjávarhitann og UV-gildi dagsins hér að ofan til að velja rétta tímann.",
   },
   "it": {
     "bdAir": "Calore dell'aria",
@@ -780,6 +808,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "Indice UV",
     "waves": "Onde",
     "wind": "Vento",
+    "faqQ4": "Qual è il momento migliore per andare in spiaggia a {name}?",
+    "faqA4": "Le ore più piacevoli a {name} sono di solito la tarda mattinata e il tardo pomeriggio, prima e dopo il picco di raggi UV di mezzogiorno. Controlla qui sopra la temperatura del mare e l'indice UV di oggi per scegliere il momento giusto.",
   },
   "ja": {
     "bdAir": "気温の暖かさ",
@@ -832,6 +862,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV指数",
     "waves": "波",
     "wind": "風",
+    "faqQ4": "{name}のビーチに行くのに最適な時間帯はいつですか？",
+    "faqA4": "{name}で最も快適な時間帯は、正午のUVピークを挟んだ午前遅めと夕方前が一般的です。上に表示されている海水温と本日のUV指数を確認して、ご自身に合った時間帯をお選びください。",
   },
   "ko": {
     "bdAir": "기온의 따뜻함",
@@ -884,6 +916,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "자외선 지수",
     "waves": "파도",
     "wind": "바람",
+    "faqQ4": "{name} 해변에 가기 가장 좋은 시간은 언제인가요?",
+    "faqA4": "{name}에서 가장 쾌적한 시간대는 보통 오전 중반과 늦은 오후로, 정오의 자외선 최고치를 앞뒤로 피한 시간입니다. 위에서 수온과 오늘의 자외선 지수를 확인해 알맞은 시간대를 골라 보세요.",
   },
   "lt": {
     "bdAir": "Oro šiluma",
@@ -936,6 +970,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV indeksas",
     "waves": "Bangos",
     "wind": "Vėjas",
+    "faqQ4": "Koks metas geriausiai tinka apsilankyti paplūdimyje {name}?",
+    "faqA4": "Maloniausios valandos {name} paprastai būna vėlyvą rytą ir vėlyvą popietę — abipus vidurdienio UV piko. Norėdami pasirinkti tinkamą laiką, viršuje pasitikrinkite jūros temperatūrą ir šios dienos UV indeksą.",
   },
   "lv": {
     "bdAir": "Gaisa siltums",
@@ -988,6 +1024,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV indekss",
     "waves": "Viļņi",
     "wind": "Vējš",
+    "faqQ4": "Kad ir labākais laiks doties uz pludmali {name}?",
+    "faqA4": "Vispatīkamākās stundas {name} parasti ir vēlā priekšpusdienā un vēlā pēcpusdienā, abpus UV starojuma dienas maksimumam. Lai izvēlētos savu laika logu, apskati jūras temperatūru un šodienas UV vērtību iepriekš.",
   },
   "nb": {
     "bdAir": "Luftvarme",
@@ -1040,6 +1078,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV-indeks",
     "waves": "Bølger",
     "wind": "Vind",
+    "faqQ4": "Når er den beste tiden å dra på stranden ved {name}?",
+    "faqA4": "De mest behagelige timene ved {name} er som regel sen formiddag og sen ettermiddag, på hver side av UV-toppen midt på dagen. Sjekk sjøtemperaturen og dagens UV-verdi ovenfor for å velge tidsrommet ditt.",
   },
   "nl": {
     "bdAir": "Luchtwarmte",
@@ -1092,6 +1132,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV-index",
     "waves": "Golven",
     "wind": "Wind",
+    "faqQ4": "Wanneer kun je het best naar het strand bij {name}?",
+    "faqA4": "De aangenaamste uren bij {name} zijn meestal het late ochtenduur en de late namiddag, net voor en na de UV-piek rond het middaguur. Bekijk hierboven de zeewatertemperatuur en de UV-index van vandaag om je tijdvenster te kiezen.",
   },
   "pl": {
     "bdAir": "Ciepło powietrza",
@@ -1144,6 +1186,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "Indeks UV",
     "waves": "Fale",
     "wind": "Wiatr",
+    "faqQ4": "Kiedy jest najlepszy czas na plażę w {name}?",
+    "faqA4": "Najprzyjemniejsze godziny w {name} to zwykle późny poranek i późne popołudnie, po obu stronach południowego szczytu promieniowania UV. Sprawdź powyżej temperaturę wody i dzisiejszy wskaźnik UV, aby wybrać odpowiedni moment.",
   },
   "pt": {
     "bdAir": "Calor do ar",
@@ -1196,6 +1240,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "Índice UV",
     "waves": "Ondas",
     "wind": "Vento",
+    "faqQ4": "Qual é a melhor altura para ir à praia em {name}?",
+    "faqA4": "As horas mais agradáveis em {name} costumam ser o meio da manhã e o fim da tarde, antes e depois do pico de UV do meio-dia. Consulte acima a temperatura do mar e o UV de hoje para escolher a sua janela.",
   },
   "ro": {
     "bdAir": "Căldura aerului",
@@ -1248,6 +1294,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "Indice UV",
     "waves": "Valuri",
     "wind": "Vânt",
+    "faqQ4": "Când este cel mai bun moment pentru a merge la plajă la {name}?",
+    "faqA4": "Cele mai plăcute ore la {name} sunt de obicei la mijlocul dimineții și spre sfârșitul după-amiezii, de o parte și de alta a vârfului UV de la prânz. Verifică temperatura mării și valoarea UV de azi afișate mai sus pentru a-ți alege intervalul potrivit.",
   },
   "ru": {
     "bdAir": "Тепло воздуха",
@@ -1300,6 +1348,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "УФ-индекс",
     "waves": "Волны",
     "wind": "Ветер",
+    "faqQ4": "Когда лучше всего идти на пляж в {name}?",
+    "faqA4": "Самые комфортные часы в {name} — это, как правило, позднее утро и вторая половина дня, до и после полуденного пика УФ-излучения. Чтобы выбрать подходящее время, посмотрите температуру воды и сегодняшний УФ-индекс выше.",
   },
   "sk": {
     "bdAir": "Teplo vzduchu",
@@ -1352,6 +1402,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV index",
     "waves": "Vlny",
     "wind": "Vietor",
+    "faqQ4": "Kedy je najlepší čas ísť na pláž v {name}?",
+    "faqA4": "Najpríjemnejšie hodiny v {name} sú zvyčajne neskoré dopoludnie a neskoré popoludnie, teda po oboch stranách poludňajšieho vrcholu UV žiarenia. Pri výbere vhodného času si vyššie pozrite teplotu mora a dnešný index UV žiarenia.",
   },
   "sl": {
     "bdAir": "Toplota zraka",
@@ -1404,6 +1456,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV-indeks",
     "waves": "Valovi",
     "wind": "Veter",
+    "faqQ4": "Kdaj je najboljši čas za obisk plaže na lokaciji {name}?",
+    "faqA4": "Najprijetnejše ure na lokaciji {name} so običajno pozno dopoldne in pozno popoldne, tik pred opoldanskim vrhom UV-sevanja in po njem. Za izbiro pravega termina preverite temperaturo morja in današnjo vrednost UV zgoraj.",
   },
   "sv": {
     "bdAir": "Luftvärme",
@@ -1456,6 +1510,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV-index",
     "waves": "Vågor",
     "wind": "Vind",
+    "faqQ4": "När är den bästa tiden att gå till stranden vid {name}?",
+    "faqA4": "De behagligaste timmarna vid {name} är oftast sen förmiddag och sen eftermiddag, på var sin sida om UV-toppen mitt på dagen. Kolla vattentemperaturen och dagens UV-värde ovan för att välja ditt tidsfönster.",
   },
   "tr": {
     "bdAir": "Hava sıcaklığı",
@@ -1508,6 +1564,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "UV indeksi",
     "waves": "Dalgalar",
     "wind": "Rüzgâr",
+    "faqQ4": "{name} sahiline gitmek için en iyi zaman ne zaman?",
+    "faqA4": "{name} sahilinde en konforlu saatler genellikle öğlen UV zirvesinin iki yanında, kuşluk vakti ile ikindi sonrasıdır. Zaman aralığınızı belirlemek için yukarıdaki deniz sıcaklığını ve bugünkü UV değerini kontrol edin.",
   },
   "uk": {
     "bdAir": "Тепло повітря",
@@ -1560,6 +1618,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "УФ-індекс",
     "waves": "Хвилі",
     "wind": "Вітер",
+    "faqQ4": "Коли найкраще йти на пляж у {name}?",
+    "faqA4": "Найкомфортніші години у {name} — це зазвичай пізній ранок і надвечір'я, тобто до й після полуденного піку УФ-випромінювання. Перегляньте температуру моря та сьогоднішній рівень УФ вище, щоб обрати свій час.",
   },
   "vi": {
     "bdAir": "Độ ấm không khí",
@@ -1612,6 +1672,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "Chỉ số UV",
     "waves": "Sóng",
     "wind": "Gió",
+    "faqQ4": "Thời điểm nào là tốt nhất để đi biển ở {name}?",
+    "faqA4": "Những giờ dễ chịu nhất ở {name} thường là giữa buổi sáng và cuối buổi chiều, tức là trước và sau đỉnh tia UV giữa trưa. Hãy xem nhiệt độ nước biển và chỉ số UV hôm nay ở phía trên để chọn khung giờ phù hợp cho mình.",
   },
   "zh": {
     "bdAir": "气温暖度",
@@ -1664,5 +1726,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "uvIndex": "紫外线指数",
     "waves": "海浪",
     "wind": "风力",
+    "faqQ4": "{name}什么时候去海滩最合适？",
+    "faqA4": "在{name}，最舒适的时段通常是上午晚些时候和下午晚些时候，正好避开正午的紫外线高峰。请查看上方的海水温度和今日紫外线指数，选择适合你的时段。",
   },
 };

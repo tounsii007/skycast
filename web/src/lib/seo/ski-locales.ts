@@ -73,6 +73,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "الرياح عند القاعدة وأقوى هبّة اليوم. الرياح القوية تُغلق المصاعد العالية وتُراكم الثلج في ألواح ريحية — عامل رئيسي في الانهيارات الثلجية.",
     "unavailableBody": "بيانات الثلوج المباشرة غير متوفرة مؤقتًا. يُرجى تحديث الصفحة بعد لحظات.",
     "wind": "الرياح",
+    "faqQ4": "هل الظروف مناسبة للتزلج في {name} الآن؟",
+    "faqA4": "يعتمد ذلك على تساقط الثلوج الجديدة وعمق الثلج ودرجة الحرارة والرياح — وكلها معروضة أعلاه. أفضل الظروف تكون مع ثلوج حديثة ودرجات حرارة تحت الصفر ورياح خفيفة. تحقق دائمًا من التقرير الرسمي للثلوج والانهيارات الجليدية الخاص بالمنتجع قبل الانطلاق.",
   },
   "bg": {
     "altAllSnow": "Снежна граница под основата — навсякъде сняг",
@@ -146,6 +148,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Вятър при долната станция и днешният най-силен порив. Силният вятър затваря високите лифтове и навява снега в снежни плочи — ключов лавинен фактор.",
     "unavailableBody": "Данните за снега на живо са временно недостъпни. Опреснете страницата след момент.",
     "wind": "Вятър",
+    "faqQ4": "Добри ли са условията за ски на {name} в момента?",
+    "faqA4": "Зависи от свежия сняг, дебелината на снежната покривка, температурата и вятъра — всички показани по-горе. Пресен сняг при отрицателни температури и слаб вятър дава най-добри условия. Винаги проверявайте официалния снежен и лавинен бюлетин на курорта, преди да тръгнете.",
   },
   "ca": {
     "altAllSnow": "Cota de neu sota la base — tot neu",
@@ -219,6 +223,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vent a la base i ratxa màxima d'avui. El vent fort tanca els remuntadors alts i acumula la neu en plaques de vent — un factor clau d'allaus.",
     "unavailableBody": "Les dades de neu en directe no estan disponibles temporalment. Torna a actualitzar d'aquí a un moment.",
     "wind": "Vent",
+    "faqQ4": "Ara mateix les condicions són bones per esquiar a {name}?",
+    "faqA4": "Depèn de la neu fresca, el gruix de neu, la temperatura i el vent, tot mostrat a dalt. La neu recent amb temperatures sota zero i vent fluix és la millor combinació. Comprova sempre l'informe oficial de neu i allaus de l'estació abans de sortir.",
   },
   "cs": {
     "altAllSnow": "Sněžná čára pod základnou — všude sníh",
@@ -292,6 +298,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vítr u dolní stanice a dnešní nejsilnější náraz. Silný vítr uzavírá vysoké vleky a přefoukává sníh do sněhových desek — klíčový lavinový faktor.",
     "unavailableBody": "Živá sněhová data jsou dočasně nedostupná. Za chvíli stránku obnovte.",
     "wind": "Vítr",
+    "faqQ4": "Jsou teď podmínky pro lyžování v lokalitě {name} dobré?",
+    "faqA4": "Záleží na čerstvém sněžení, výšce sněhu, teplotě a větru — vše najdete výše. Nejlépe jsou hodnoceny čerstvý sníh s teplotami pod bodem mrazu a slabým větrem. Před vyražením na svah si vždy ověřte oficiální zprávu střediska o sněhu a lavinovém nebezpečí.",
   },
   "da": {
     "altAllSnow": "Snegrænse under dalstationen — sne overalt",
@@ -365,6 +373,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vind ved dalstationen og dagens kraftigste vindstød. Hård vind lukker høje lifte og fyger sne sammen til vindflager — en vigtig lavinefaktor.",
     "unavailableBody": "Live snedata er midlertidigt utilgængelige. Genindlæs siden om et øjeblik.",
     "wind": "Vind",
+    "faqQ4": "Er forholdene gode til at stå på ski ved {name} lige nu?",
+    "faqA4": "Det afhænger af nyt snefald, snedybde, temperatur og vind — alt sammen vist ovenfor. Frisk sne med frostgrader og let vind giver de bedste forhold. Tjek altid skisportsstedets officielle sne- og lavinerapport, før du tager af sted.",
   },
   "el": {
     "altAllSnow": "Όριο χιονιού κάτω από τη βάση — παντού χιόνι",
@@ -438,6 +448,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Ο άνεμος στη βάση και η σημερινή μέγιστη ριπή. Ο ισχυρός άνεμος κλείνει τους ψηλούς αναβατήρες και συσσωρεύει το χιόνι σε πλάκες ανέμου — καθοριστικός παράγοντας χιονοστιβάδας.",
     "unavailableBody": "Τα ζωντανά δεδομένα χιονιού δεν είναι προσωρινά διαθέσιμα. Παρακαλούμε ανανεώστε σε λίγο.",
     "wind": "Άνεμος",
+    "faqQ4": "Είναι οι συνθήκες κατάλληλες για σκι σε {name} αυτή τη στιγμή;",
+    "faqA4": "Εξαρτάται από το φρέσκο χιόνι, το ύψος του χιονιού, τη θερμοκρασία και τον άνεμο — όλα φαίνονται παραπάνω. Πρόσφατο χιόνι με θερμοκρασίες κάτω του μηδενός και ασθενή άνεμο δίνει τις καλύτερες συνθήκες. Ελέγχετε πάντα την επίσημη αναφορά χιονιού και χιονοστιβάδων του χιονοδρομικού κέντρου πριν ξεκινήσετε.",
   },
   "es": {
     "altAllSnow": "Cota de nieve bajo la base — todo nieve",
@@ -511,6 +523,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Viento en la base y racha máxima de hoy. El viento fuerte cierra los remontes altos y acumula la nieve en placas de viento — un factor clave de aludes.",
     "unavailableBody": "Los datos de nieve en directo no están disponibles temporalmente. Vuelve a actualizar en un momento.",
     "wind": "Viento",
+    "faqQ4": "¿Están buenas las condiciones para esquiar en {name} ahora mismo?",
+    "faqA4": "Depende de la nieve reciente, el espesor de nieve, la temperatura y el viento, todo ello indicado arriba. Lo ideal es nieve fresca con temperaturas bajo cero y viento flojo. Consulta siempre el parte oficial de nieve y aludes de la estación antes de salir.",
   },
   "et": {
     "altAllSnow": "Lumepiir alusest allpool — kõik lumi",
@@ -584,6 +598,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Tuul oru põhjas ja tänane tugevaim puhang. Tugev tuul sulgeb kõrged tõstukid ja kannab lume tuulevaipadeks — oluliseks laviiniteguriks.",
     "unavailableBody": "Reaalajas lumeandmed pole ajutiselt saadaval. Palun värskendage hetke pärast.",
     "wind": "Tuul",
+    "faqQ4": "Kas tingimused suusatamiseks on {name} praegu head?",
+    "faqA4": "See oleneb värskest lumesajust, lume paksusest, temperatuurist ja tuulest — kõik on ülal näha. Kõige paremad on värske lumi miinuskraadidega ja nõrk tuul. Enne väljasõitu kontrolli alati kuurordi ametlikku lume- ja laviiniraportit.",
   },
   "fa": {
     "altAllSnow": "خط برف زیر پایه — سراسر برف",
@@ -657,6 +673,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "باد در پایه و شدیدترین تندباد امروز. باد قوی پیست‌های بالا را می‌بندد و برف را به‌شکل تخته‌های بادی انباشته می‌کند — عاملی کلیدی در بهمن.",
     "unavailableBody": "داده‌های زندهٔ برف موقتاً در دسترس نیست. لطفاً لحظاتی دیگر صفحه را تازه کنید.",
     "wind": "باد",
+    "faqQ4": "آیا شرایط برای اسکی در {name} همین حالا مناسب است؟",
+    "faqA4": "این به بارش برف تازه، عمق برف، دما و باد بستگی دارد — همه در بالا نمایش داده شده‌اند. برف تازه همراه با دمای زیر صفر و باد ملایم بهترین شرایط را دارد. پیش از حرکت، همیشه گزارش رسمی برف و بهمن مجموعه‌ی اسکی را بررسی کنید.",
   },
   "fi": {
     "altAllSnow": "Lumiraja pohjan alapuolella — kaikki lunta",
@@ -730,6 +748,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Tuuli laakson pohjalla ja päivän voimakkain puuska. Kova tuuli sulkee ylärinteiden hissit ja kinostaa lunta tuulilaatoiksi — keskeinen lumivyörytekijä.",
     "unavailableBody": "Reaaliaikaiset lumitiedot eivät ole hetkellisesti saatavilla. Päivitä hetken kuluttua.",
     "wind": "Tuuli",
+    "faqQ4": "Ovatko olosuhteet hyvät hiihtämiseen kohteessa {name} juuri nyt?",
+    "faqA4": "Se riippuu uudesta lumisateesta, lumen syvyydestä, lämpötilasta ja tuulesta — kaikki näkyvät yllä. Tuore lumi pakkasessa ja heikossa tuulessa on parasta. Tarkista aina hiihtokeskuksen virallinen lumi- ja lumivyöryraportti ennen kuin lähdet rinteeseen.",
   },
   "fr": {
     "altAllSnow": "Limite pluie-neige sous la base — tout en neige",
@@ -803,6 +823,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vent à la station de départ et rafale maximale du jour. Un vent fort ferme les remontées d'altitude et forme des plaques à vent — un facteur avalanche déterminant.",
     "unavailableBody": "Les données neige en direct sont momentanément indisponibles. Merci d'actualiser dans un instant.",
     "wind": "Vent",
+    "faqQ4": "Les conditions sont-elles bonnes pour skier à {name} en ce moment ?",
+    "faqA4": "Cela dépend des chutes de neige fraîche, de l'épaisseur de neige, de la température et du vent — tout est indiqué ci-dessus. De la neige récente avec des températures négatives et un vent léger offre les meilleures conditions. Consultez toujours le bulletin neige et avalanche officiel de la station avant de partir.",
   },
   "hr": {
     "altAllSnow": "Snježna granica ispod podnožja — svugdje snijeg",
@@ -876,6 +898,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vjetar kod donje stanice i današnji najjači udar. Jak vjetar zatvara visoke žičare i nanosi snijeg u snježne ploče — ključni lavinski čimbenik.",
     "unavailableBody": "Podaci o snijegu uživo trenutačno nisu dostupni. Osvježite stranicu za trenutak.",
     "wind": "Vjetar",
+    "faqQ4": "Jesu li uvjeti za skijanje u mjestu {name} trenutno dobri?",
+    "faqA4": "Ovisi o svježem snijegu, visini snježnog pokrivača, temperaturi i vjetru — sve je prikazano iznad. Nedavni snijeg uz temperature ispod nule i slab vjetar daje najbolje uvjete. Prije polaska uvijek provjerite službeno izvješće skijališta o snijegu i lavinama.",
   },
   "hu": {
     "altAllSnow": "Hóhatár az alap alatt — mindenütt hó",
@@ -949,6 +973,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Szél a völgyállomásnál és a mai legerősebb széllökés. Az erős szél bezárja a magasan fekvő felvonókat és széllemezekbe hordja a havat — ami fontos lavinatényező.",
     "unavailableBody": "Az élő hóadatok átmenetileg nem érhetők el. Kérjük, frissítsen egy pillanat múlva.",
     "wind": "Szél",
+    "faqQ4": "Jók most a síelési feltételek itt: {name}?",
+    "faqA4": "Ez a friss hótól, a hóvastagságtól, a hőmérséklettől és a széltől függ – mindegyik fent látható. A legjobb a frissen hullott hó fagypont alatti hőmérséklettel és gyenge széllel. Indulás előtt mindig ellenőrizd a síterület hivatalos hó- és lavinajelentését.",
   },
   "is": {
     "altAllSnow": "Snjólína neðan dalstöðvar — snjór alls staðar",
@@ -1022,6 +1048,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vindur við dalstöðina og mesta hviða dagsins. Hvass vindur lokar háum lyftum og skefur snjó í vindhjarn — mikilvægur snjóflóðaþáttur.",
     "unavailableBody": "Rauntímagögn um snjó eru tímabundið ófáanleg. Endurhladdu síðuna eftir augnablik.",
     "wind": "Vindur",
+    "faqQ4": "Eru aðstæður góðar til að fara á skíði við {name} núna?",
+    "faqA4": "Það fer eftir nýföllnum snjó, snjódýpt, hitastigi og vindi — allt sýnt hér að ofan. Nýlegur snjór með frosti og hægum vindi gefur bestu aðstæðurnar. Kannaðu alltaf opinbera snjó- og snjóflóðaspá skíðasvæðisins áður en þú leggur af stað.",
   },
   "it": {
     "altAllSnow": "Quota neve sotto la base — tutto neve",
@@ -1095,6 +1123,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vento a valle e raffica massima di oggi. Il vento forte chiude gli impianti in quota e accumula la neve in lastroni da vento — un fattore valanghe determinante.",
     "unavailableBody": "I dati neve in tempo reale sono temporaneamente non disponibili. Aggiorna tra un momento.",
     "wind": "Vento",
+    "faqQ4": "Le condizioni per sciare a {name} sono buone in questo momento?",
+    "faqA4": "Dipende da neve fresca, altezza del manto nevoso, temperatura e vento — tutti indicati qui sopra. Le condizioni migliori si hanno con neve recente, temperature sotto zero e vento debole. Prima di partire, controlla sempre il bollettino ufficiale della neve e delle valanghe della località.",
   },
   "ja": {
     "altAllSnow": "雪線がベースより下 — すべて雪",
@@ -1168,6 +1198,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "麓の風と本日の最大瞬間風速。強風は高所のリフトを止め、雪を吹きだまり（ウインドスラブ）にします — 重要な雪崩要因です。",
     "unavailableBody": "ライブの積雪データは一時的に利用できません。しばらくしてから再読み込みしてください。",
     "wind": "風",
+    "faqQ4": "今、{name}のスキー条件は良好ですか？",
+    "faqA4": "新雪、積雪深、気温、風の状況によります（いずれも上に表示されています）。氷点下の気温での新雪と弱い風の組み合わせが最も好条件です。お出かけ前には、必ずスキー場の公式な積雪・雪崩情報をご確認ください。",
   },
   "ko": {
     "altAllSnow": "설선이 베이스보다 낮음 — 전 구간 눈",
@@ -1241,6 +1273,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "베이스의 바람과 오늘의 최대 돌풍. 강풍은 고지대 리프트를 멈추고 눈을 윈드슬래브로 쌓아 올립니다 — 중요한 눈사태 요인입니다.",
     "unavailableBody": "실시간 적설 데이터를 일시적으로 이용할 수 없습니다. 잠시 후 새로고침해 주세요.",
     "wind": "바람",
+    "faqQ4": "지금 {name}의 스키 타기 좋은 상태인가요?",
+    "faqA4": "신설, 적설량, 기온, 바람에 따라 달라지며 모두 위에 표시되어 있습니다. 영하의 기온에 바람이 약하고 최근에 눈이 내린 상태가 가장 좋습니다. 출발하기 전에 항상 리조트의 공식 적설 및 눈사태 정보를 확인하세요.",
   },
   "lt": {
     "altAllSnow": "Sniego riba žemiau bazės — visur sniegas",
@@ -1314,6 +1348,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vėjas slėnyje ir šiandienos didžiausias gūsis. Stiprus vėjas uždaro aukštuosius keltuvus ir supusto sniegą į vėjo plutas — svarbų lavinų veiksnį.",
     "unavailableBody": "Tiesioginiai sniego duomenys laikinai nepasiekiami. Prašome atnaujinti po akimirkos.",
     "wind": "Vėjas",
+    "faqQ4": "Ar šiuo metu sąlygos slidinėti {name} yra geros?",
+    "faqA4": "Tai priklauso nuo šviežio sniego, sniego storio, temperatūros ir vėjo — visa tai parodyta viršuje. Geriausios sąlygos būna, kai šviežio sniego iškrenta esant neigiamai temperatūrai ir silpnam vėjui. Prieš išvykdami visada pasitikrinkite oficialų kurorto sniego ir lavinų pranešimą.",
   },
   "lv": {
     "altAllSnow": "Sniega robeža zem pamatnes — viss sniegs",
@@ -1387,6 +1423,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vējš pie pamatnes un šodienas spēcīgākā brāzma. Spēcīgs vējš slēdz augstos pacēlājus un sapūš sniegu vēja plāksnēs — svarīgu lavīnu faktoru.",
     "unavailableBody": "Tiešraides sniega dati īslaicīgi nav pieejami. Lūdzu, atsvaidziniet pēc mirkļa.",
     "wind": "Vējš",
+    "faqQ4": "Vai apstākļi slēpošanai {name} šobrīd ir labi?",
+    "faqA4": "Tas atkarīgs no svaiga sniega, sniega segas biezuma, temperatūras un vēja — tas viss redzams iepriekš. Vislabāk vērtējams svaigs sniegs mīnusa temperatūrā un ar vāju vēju. Pirms došanās vienmēr pārbaudi kūrorta oficiālo sniega un lavīnu ziņojumu.",
   },
   "nb": {
     "altAllSnow": "Snøgrense under dalstasjonen — snø overalt",
@@ -1460,6 +1498,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vind ved dalstasjonen og dagens kraftigste vindkast. Sterk vind stenger høye heiser og fokker snø sammen til vindflak — en viktig skredfaktor.",
     "unavailableBody": "Live snødata er midlertidig utilgjengelige. Last siden på nytt om et øyeblikk.",
     "wind": "Vind",
+    "faqQ4": "Er forholdene gode for skikjøring ved {name} akkurat nå?",
+    "faqA4": "Det avhenger av nysnø, snødybde, temperatur og vind – alt vises ovenfor. Fersk snø med minusgrader og lite vind gir best forhold. Sjekk alltid skianleggets offisielle snø- og skredrapport før du drar ut.",
   },
   "nl": {
     "altAllSnow": "Sneeuwgrens onder het dal — overal sneeuw",
@@ -1533,6 +1573,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Wind in het dal en de zwaarste windstoot van vandaag. Harde wind sluit hooggelegen liften en verwaait sneeuw tot windschijven — een belangrijke lawinefactor.",
     "unavailableBody": "Live sneeuwgegevens zijn tijdelijk niet beschikbaar. Vernieuw de pagina zo dadelijk opnieuw.",
     "wind": "Wind",
+    "faqQ4": "Zijn de omstandigheden om te skiën bij {name} op dit moment goed?",
+    "faqA4": "Dat hangt af van verse sneeuwval, sneeuwdiepte, temperatuur en wind — allemaal hierboven te zien. Verse sneeuw bij temperaturen onder nul en weinig wind scoort het best. Raadpleeg vóór vertrek altijd het officiële sneeuw- en lawinebericht van het skigebied.",
   },
   "pl": {
     "altAllSnow": "Granica śniegu poniżej podstawy — wszędzie śnieg",
@@ -1606,6 +1648,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Wiatr przy dolnej stacji i dzisiejszy najsilniejszy poryw. Silny wiatr zamyka wysokie wyciągi i przewiewa śnieg, tworząc deski śnieżne — kluczowy czynnik lawinowy.",
     "unavailableBody": "Dane śniegowe na żywo są chwilowo niedostępne. Odśwież stronę za chwilę.",
     "wind": "Wiatr",
+    "faqQ4": "Czy warunki do jazdy na nartach w {name} są teraz dobre?",
+    "faqA4": "To zależy od świeżego opadu śniegu, grubości pokrywy śnieżnej, temperatury i wiatru — wszystkie te dane widać powyżej. Najlepiej oceniany jest świeży śnieg przy temperaturach poniżej zera i słabym wietrze. Przed wyjazdem zawsze sprawdzaj oficjalny raport śniegowy i lawinowy ośrodka.",
   },
   "pt": {
     "altAllSnow": "Cota de neve abaixo da base — tudo neve",
@@ -1679,6 +1723,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vento na base e rajada máxima de hoje. O vento forte fecha os teleféricos de altitude e acumula a neve em placas de vento — um fator decisivo de avalanches.",
     "unavailableBody": "Os dados de neve em direto estão temporariamente indisponíveis. Por favor, atualize daqui a um momento.",
     "wind": "Vento",
+    "faqQ4": "As condições estão boas para esquiar em {name} neste momento?",
+    "faqA4": "Depende da queda de neve fresca, da espessura da neve, da temperatura e do vento — tudo apresentado acima. Neve recente com temperaturas negativas e vento fraco é o cenário ideal. Verifique sempre o boletim oficial de neve e avalanches da estância antes de partir.",
   },
   "ro": {
     "altAllSnow": "Limita zăpezii sub bază — numai zăpadă",
@@ -1752,6 +1798,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vântul la baza pârtiei și rafala maximă de azi. Vântul puternic închide instalațiile înalte și troienește zăpada în plăci de vânt — un factor-cheie al avalanșelor.",
     "unavailableBody": "Datele despre zăpadă în timp real sunt temporar indisponibile. Te rugăm să reîncarci într-o clipă.",
     "wind": "Vânt",
+    "faqQ4": "Sunt condițiile bune pentru schi la {name} chiar acum?",
+    "faqA4": "Depinde de zăpada proaspăt căzută, de grosimea stratului de zăpadă, de temperatură și de vânt — toate afișate mai sus. Zăpada recentă, cu temperaturi sub zero grade și vânt slab, oferă cele mai bune condiții. Verifică întotdeauna raportul oficial al stațiunii privind zăpada și avalanșele înainte de a pleca pe pârtie.",
   },
   "ru": {
     "altAllSnow": "Снеговая линия ниже основы — всюду снег",
@@ -1825,6 +1873,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Ветер у нижней станции и сегодняшний пиковый порыв. Сильный ветер закрывает высокие подъёмники и переносит снег в снежные доски — ключевой лавинный фактор.",
     "unavailableBody": "Данные о снеге в реальном времени временно недоступны. Обновите страницу через минуту.",
     "wind": "Ветер",
+    "faqQ4": "Подходят ли сейчас условия для катания на лыжах в {name}?",
+    "faqA4": "Это зависит от свежего снега, высоты снежного покрова, температуры и ветра — всё показано выше. Лучше всего, когда недавно выпал снег при минусовой температуре и слабом ветре. Перед выездом всегда проверяйте официальный отчёт курорта о состоянии снега и лавинной опасности.",
   },
   "sk": {
     "altAllSnow": "Snehová čiara pod základňou — všade sneh",
@@ -1898,6 +1948,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vietor pri dolnej stanici a dnešný najsilnejší náraz. Silný vietor uzatvára vysoké vleky a prefukuje sneh do snehových dosiek — kľúčový lavínový faktor.",
     "unavailableBody": "Živé snehové dáta sú dočasne nedostupné. O chvíľu stránku obnovte.",
     "wind": "Vietor",
+    "faqQ4": "Sú podmienky na lyžovanie v {name} práve teraz dobré?",
+    "faqA4": "Závisí to od čerstvého sneženia, výšky snehu, teploty a vetra – všetko je uvedené vyššie. Najlepšie hodnotenie majú čerstvý sneh s teplotami pod nulou a slabý vietor. Pred vyrazením na svah si vždy skontrolujte oficiálnu snehovú a lavínovú správu strediska.",
   },
   "sl": {
     "altAllSnow": "Snežna meja pod podlago — povsod sneg",
@@ -1971,6 +2023,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Veter ob spodnji postaji in današnji najmočnejši sunek. Močan veter zapira visoke žičnice in prenaša sneg v snežne plošče — ključni plazovni dejavnik.",
     "unavailableBody": "Podatki o snegu v živo so trenutno nedosegljivi. Čez trenutek osvežite stran.",
     "wind": "Veter",
+    "faqQ4": "So razmere za smučanje na lokaciji {name} trenutno dobre?",
+    "faqA4": "Odvisno je od svežega sneženja, snežne odeje, temperature in vetra – vse to je prikazano zgoraj. Najbolje ocenjen je svež sneg pri temperaturah pod ničlo in šibkem vetru. Pred odhodom vedno preverite uradno poročilo smučišča o snegu in plazovih.",
   },
   "sv": {
     "altAllSnow": "Snögräns under dalstationen — snö överallt",
@@ -2044,6 +2098,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Vind vid dalstationen och dagens kraftigaste by. Hård vind stänger höga liftar och driver ihop snö till vindpackade drivor — en viktig lavinfaktor.",
     "unavailableBody": "Live snödata är tillfälligt otillgängligt. Uppdatera sidan om en stund.",
     "wind": "Vind",
+    "faqQ4": "Är förhållandena bra för skidåkning vid {name} just nu?",
+    "faqA4": "Det beror på nysnö, snödjup, temperatur och vind – allt visas ovan. Färsk snö med minusgrader och svag vind ger bäst förhållanden. Kolla alltid resortens officiella snö- och lavinrapport innan du ger dig ut.",
   },
   "tr": {
     "altAllSnow": "Kar sınırı zeminin altında — baştan sona kar",
@@ -2117,6 +2173,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Zemindeki rüzgâr ve bugünün en güçlü hamlesi. Kuvvetli rüzgâr yüksek telesiyejleri kapatır ve karı rüzgâr levhalarına savurur — çığın kilit bir etkeni.",
     "unavailableBody": "Canlı kar verileri geçici olarak kullanılamıyor. Lütfen birazdan sayfayı yenileyin.",
     "wind": "Rüzgâr",
+    "faqQ4": "{name} pistlerinde koşullar şu anda kayak için uygun mu?",
+    "faqA4": "Bu; taze kar yağışı, kar kalınlığı, sıcaklık ve rüzgâra bağlıdır — hepsi yukarıda gösterilmektedir. Sıfırın altındaki sıcaklıklarda yeni yağan kar ve hafif rüzgâr en iyi koşulları sunar. Yola çıkmadan önce her zaman kayak merkezinin resmi kar ve çığ raporunu kontrol edin.",
   },
   "uk": {
     "altAllSnow": "Снігова лінія нижче основи — всюди сніг",
@@ -2190,6 +2248,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Вітер біля нижньої станції та сьогоднішній піковий порив. Сильний вітер закриває високі підйомники й переносить сніг у снігові дошки — ключовий лавинний чинник.",
     "unavailableBody": "Дані про сніг наживо тимчасово недоступні. Оновіть сторінку за мить.",
     "wind": "Вітер",
+    "faqQ4": "Чи хороші зараз умови для катання на лижах у {name}?",
+    "faqA4": "Це залежить від свіжого снігопаду, глибини снігу, температури та вітру — усе показано вище. Найкращі умови — свіжий сніг за мінусової температури й слабкого вітру. Перед виходом на схил завжди перевіряйте офіційний звіт курорту про стан снігу та лавинну небезпеку.",
   },
   "vi": {
     "altAllSnow": "Ranh giới tuyết dưới chân núi — toàn tuyết",
@@ -2263,6 +2323,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "Gió ở chân núi và gió giật mạnh nhất hôm nay. Gió mạnh làm đóng các cáp treo trên cao và dồn tuyết thành mảng gió (wind-slab) — một yếu tố lở tuyết quan trọng.",
     "unavailableBody": "Dữ liệu tuyết trực tiếp tạm thời không khả dụng. Vui lòng tải lại sau giây lát.",
     "wind": "Gió",
+    "faqQ4": "Điều kiện trượt tuyết ở {name} hiện tại có tốt không?",
+    "faqA4": "Điều đó phụ thuộc vào tuyết mới rơi, độ dày lớp tuyết, nhiệt độ và gió — tất cả đều được hiển thị ở phía trên. Tuyết mới rơi kèm nhiệt độ dưới 0 và gió nhẹ là điều kiện lý tưởng nhất. Hãy luôn kiểm tra báo cáo chính thức về tuyết và tuyết lở của khu nghỉ dưỡng trước khi lên đường.",
   },
   "zh": {
     "altAllSnow": "雪线低于山脚 — 全线有雪",
@@ -2336,5 +2398,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "tipWind": "底部风力与今日最大阵风。强风会关闭高山缆车，并将积雪吹积成风板 — 这是关键的雪崩因素。",
     "unavailableBody": "实时积雪数据暂时不可用，请稍后刷新。",
     "wind": "风",
+    "faqQ4": "现在{name}的滑雪条件好吗？",
+    "faqA4": "这取决于新雪量、积雪深度、气温和风力——上方均有显示。零度以下气温、微风加上新近降雪的条件最佳。出发前请务必查看度假区官方的雪情和雪崩报告。",
   },
 };
