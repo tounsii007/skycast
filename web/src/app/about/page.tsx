@@ -1,6 +1,6 @@
 // About / methodology — the E-E-A-T anchor for the SEO footprint: who runs Weathervio, the
 // forecasting approach, update cadence and how the scores are computed. The visible prose is
-// the client AboutView (localized to all 30 UI languages); the <head> + JSON-LD stay English
+// the client AboutView (localized to all UI languages); the <head> + JSON-LD stay English
 // for crawlers (this is a single English route).
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
