@@ -57,6 +57,8 @@ const BASE: Record<string, Record<string, string>> = {
     faqQ2: "Is it a good beach day at {name}?",
     faqQ3: "What is the UV index at {name} today?",
     faqA3: "The UV index at {name} peaks at about {uv} today ({uvlabel}).",
+    faqQ4: "When is the best time to go to the beach at {name}?",
+    faqA4: "The most comfortable hours at {name} are usually mid-morning and late afternoon, either side of the midday UV peak. Check the sea temperature and today's UV above to pick your window.",
     spfAdvice: "Sun protection is recommended around midday.",
   },
   de: {
@@ -109,6 +111,8 @@ const BASE: Record<string, Record<string, string>> = {
     faqQ2: "Ist heute ein guter Strandtag an {name}?",
     faqQ3: "Wie hoch ist der UV-Index an {name} heute?",
     faqA3: "Der UV-Index an {name} erreicht heute einen Höchstwert von etwa {uv} ({uvlabel}).",
+    faqQ4: "Wann ist die beste Zeit für den Strand an {name}?",
+    faqA4: "Die angenehmsten Stunden an {name} sind meist der späte Vormittag und der späte Nachmittag, jeweils rund um das UV-Mittagsmaximum. Prüfe oben die Wassertemperatur und den heutigen UV-Wert, um dein Zeitfenster zu wählen.",
     spfAdvice: "Um die Mittagszeit wird Sonnenschutz empfohlen.",
   },
 };

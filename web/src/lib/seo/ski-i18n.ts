@@ -65,6 +65,8 @@ const BASE: Record<string, Record<string, string>> = {
     faqQ3: "Where is the snow line at {name}?",
     faqA3: "The freezing level (snow line) at {name} is around {m} m right now — snow tends to settle above that altitude.",
     faqA3none: "Snow-line data is not available for {name} right now.",
+    faqQ4: "Are conditions good for skiing at {name} right now?",
+    faqA4: "It depends on fresh snowfall, snow depth, temperature and wind — all shown above. Recent snow with sub-zero temperatures and light wind rates best. Always check the resort's official snow and avalanche report before heading out.",
   },
   de: {
     metaTitle: "Schneebericht & Skiwetter {name} — Schneehöhe & Neuschnee",
@@ -125,6 +127,8 @@ const BASE: Record<string, Record<string, string>> = {
     faqQ3: "Wo liegt die Schneegrenze in {name}?",
     faqA3: "Die Frostgrenze (Schneegrenze) in {name} liegt derzeit bei etwa {m} m — Schnee bleibt tendenziell oberhalb dieser Höhe liegen.",
     faqA3none: "Für {name} liegen derzeit keine Schneegrenzen-Daten vor.",
+    faqQ4: "Sind die Bedingungen zum Skifahren an {name} gerade gut?",
+    faqA4: "Das hängt von Neuschnee, Schneehöhe, Temperatur und Wind ab — alle oben zu sehen. Frischer Schnee bei Minusgraden und wenig Wind ist am besten. Prüfen Sie vor der Abfahrt stets den offiziellen Schnee- und Lawinenbericht des Resorts.",
   },
 };
 

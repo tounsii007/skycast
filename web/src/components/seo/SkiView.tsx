@@ -116,6 +116,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
     { q: t("faqQ1", { name }), a: summary },
     { q: t("faqQ2", { name }), a: t("faqA2", { fresh: snow.freshSnow7dCm, name }) },
     { q: t("faqQ3", { name }), a: snow.freezingLevelM != null ? t("faqA3", { name, m: snow.freezingLevelM }) : t("faqA3none", { name }) },
+    { q: t("faqQ4", { name }), a: t("faqA4", { name }) },
   ];
   const altLabels = { summit: t("altSummit"), mid: t("altMid"), base: t("altBase"), snow: t("altSnow"), bare: t("altBare"), snowLine: t("altSnowLine"), allSnow: t("altAllSnow"), noSnow: t("altNoSnow") };
   const ld = jsonLdScript([

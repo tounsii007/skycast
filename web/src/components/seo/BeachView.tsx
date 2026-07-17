@@ -144,6 +144,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     { q: t("faqQ1", { name }), a: water != null ? t("faqA1", { name, water: round(water) }) : t("faqA1none", { name }) },
     { q: t("faqQ2", { name }), a: summary },
     { q: t("faqQ3", { name }), a: t("faqA3", { name, uv: round(uvMax), uvlabel: uv.label.toLowerCase() }) + (uvMax >= 6 ? ` ${t("spfAdvice")}` : "") },
+    { q: t("faqQ4", { name }), a: t("faqA4", { name }) },
   ];
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("beach.crumb"), url: `${prefix}/beach` }, { name: t("crumb", { name }), url: `${prefix}/beach/${slug}` }]),
