@@ -13,6 +13,11 @@ export const SEO_LANGS = ["de", "es", "fr", "it", "pt", "nl", "pl", "ru", "uk", 
 export type SeoLang = (typeof SEO_LANGS)[number];
 export type PageLang = "en" | SeoLang;
 
+/** Total UI/SEO languages = English (x-default) + every SEO language. Single source of
+ *  truth for the "N languages" claim in metadata/LD/OG so it can never drift (was a mix
+ *  of hard-coded 30 / 33 across layout, org-LD, OG images and llms.txt). */
+export const LANG_COUNT = SEO_LANGS.length + 1;
+
 export function isSeoLang(v: string): v is SeoLang {
   return (SEO_LANGS as readonly string[]).includes(v);
 }

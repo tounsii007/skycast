@@ -256,6 +256,8 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
     <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
+      {/* Source/methodology attribution (CAMS Europe) — an E-E-A-T trust cue (K25). */}
+      <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "pollen.source")}</p>
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
   );

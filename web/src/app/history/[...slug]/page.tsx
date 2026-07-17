@@ -13,7 +13,7 @@ import { tempColor } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
@@ -105,7 +105,24 @@ export default async function HistoryPage({ params }: Props) {
     { q: `What has the weather been like in ${city.name} recently?`, a: summary },
     { q: `How much has it rained in ${city.name} in the last 3 weeks?`, a: `${city.name} has had ${round(t.totalPrecip)} mm of rain over the last ${h.days.length} days.` },
   ];
-  const ld = jsonLdScript([trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "History", url: cityPath(city).replace("/weather/", "/history/") }]), placeLd(city), webPageLd({ path: cityPath(city).replace("/weather/", "/history/"), name: `${city.name} Weather History`, dateModified: new Date().toISOString(), inLanguage: "en" }), faqLd(faqs)]);
+  const historyPath = cityPath(city).replace("/weather/", "/history/");
+  const ld = jsonLdScript([
+    trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "History", url: historyPath }]),
+    placeLd(city),
+    webPageLd({ path: historyPath, name: `${city.name} Weather History`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    // The daily history IS a structured dataset (like the climate page) — model it as one
+    // so it's eligible for Google Dataset Search. temporalCoverage = the covered window.
+    datasetLd({
+      name: `${city.name} recent weather history — daily highs, lows & rainfall`,
+      description: summary,
+      path: historyPath,
+      temporalCoverage: `P${h.days.length}D`,
+      spatialPlace: `${city.name}, ${country}`,
+      variables: ["Daily maximum temperature (°C)", "Daily minimum temperature (°C)", "Daily precipitation (mm)", "Daily maximum wind speed (km/h)"],
+      dateModified: new Date().toISOString(),
+    }),
+    faqLd(faqs),
+  ]);
 
   return (
     <div className="space-y-5 pb-6">

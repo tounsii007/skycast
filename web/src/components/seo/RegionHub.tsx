@@ -5,25 +5,35 @@
 import Link from "next/link";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { citiesInRegion, type ResolvedRegion } from "@/lib/db/seo";
-import { localizedCity } from "@/lib/place-i18n";
-import { trailLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FaqList } from "@/components/seo/FaqList";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang: PageLang }) {
-  const country = countryName(region.countryCode);
+  // Localize the COUNTRY name for the page language (breadcrumb + H1 + FAQ) — it was the
+  // English countryName even on /<lang>/ routes, mixing e.g. German copy with "Germany".
+  // The admin1 region NAME stays as resolved (no localized admin1 table yet).
+  const country = localizedCountry(region.countryCode, lang, countryName(region.countryCode));
   const cities = await citiesInRegion(region.countryCode, region.regionSlug, 80);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const vars = { region: region.regionName, country };
+  const regionPath = `${prefix}/weather/${region.countrySlug}/${region.regionSlug}`;
+  const faqs = [1, 2, 3].map((n) => ({ q: ps(lang, `region.faqQ${n}`, vars), a: ps(lang, `region.faqA${n}`, vars) }));
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
       { name: country, url: `${prefix}/country/${region.countrySlug}` },
-      { name: region.regionName, url: `${prefix}/weather/${region.countrySlug}/${region.regionSlug}` },
+      { name: region.regionName, url: regionPath },
     ]),
     itemListLd(`Cities in ${region.regionName}`, cities.map((c) => ({ name: c.name, url: cityPath(c) })), prefix),
+    // WebPage node with an honest dateModified — the region hub previously shipped only
+    // Breadcrumb + ItemList (no WebPage/freshness signal).
+    webPageLd({ path: regionPath, name: ps(lang, "region.h1", vars), dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
+    faqLd(faqs),
   ]);
 
   return (
@@ -58,6 +68,8 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
           ))}
         </div>
       </section>
+      {/* FAQ — crawlable Q&A matching the faqLd() above; a Rich-Result the hub lacked. */}
+      <FaqList faqs={faqs} lang={lang} />
       <FreshnessNote lang={lang} />
     </div>
   );

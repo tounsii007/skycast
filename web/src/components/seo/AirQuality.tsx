@@ -151,6 +151,9 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
       </header>
 
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
+        {/* Visible H2 over the AQI block — the section previously led straight into the
+            gauge with only an aria-label, so the outline had no heading here (K6). */}
+        <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "aqi.indexSection")}</h2>
         <div className="flex items-center gap-4">
           {/* AQI as a radial gauge (value centred) on the 0–300 health scale — the
               same metric-ring language as the overview page. */}
@@ -251,6 +254,8 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
     <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
+      {/* Source/standard attribution (US-EPA + CAMS) — an E-E-A-T trust cue (K25). */}
+      <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "aqi.source")}</p>
       <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
   );

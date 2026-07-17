@@ -101,6 +101,12 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/outlook", label: "16-day outlook" },
     { href: "/travel", label: "Travel weather" },
   ],
+  pro: [
+    { href: "/aviation", label: "Aviation weather" },
+    { href: "/map", label: "Live radar map" },
+    { href: "/hourly", label: "Hourly forecast" },
+    { href: "/severe", label: "Severe weather" },
+  ],
 };
 
 /** Deep-link target for a popular city under a given view. Only /hourly has a per-city

@@ -75,6 +75,19 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           })}
         </div>
       </section>
+
+      {/* FAQ — crawlable Q&A that matches the faqLd() emitted by the server page. */}
+      <section className="rounded-3xl glass p-5" aria-label={t("bt.faqTitle")}>
+        <h2 className="text-sm font-semibold text-ink">{t("bt.faqTitle")}</h2>
+        <div className="mt-2 divide-y divide-white/[0.06]">
+          {[["bt.faqQ1", "bt.faqA1"], ["bt.faqQ2", "bt.faqA2"], ["bt.faqQ3", "bt.faqA3"]].map(([q, a]) => (
+            <details key={q} className="group py-3 first:pt-0 last:pb-0">
+              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{t(q)}</summary>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{t(a)}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

@@ -117,6 +117,19 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
           );
         })}
       </div>
+
+      {/* FAQ — crawlable Q&A that matches the faqLd() emitted by the server page. */}
+      <section className="rounded-3xl glass p-5" aria-label={t("ski.faqTitle")}>
+        <h2 className="text-sm font-semibold text-ink">{t("ski.faqTitle")}</h2>
+        <div className="mt-2 divide-y divide-white/[0.06]">
+          {[["ski.faqQ1", "ski.faqA1"], ["ski.faqQ2", "ski.faqA2"], ["ski.faqQ3", "ski.faqA3"]].map(([q, a]) => (
+            <details key={q} className="group py-3 first:pt-0 last:pb-0">
+              <summary className="cursor-pointer list-none text-sm font-medium text-ink marker:hidden">{t(q)}</summary>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{t(a)}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

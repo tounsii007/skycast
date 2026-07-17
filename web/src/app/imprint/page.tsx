@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd, webPageLd } from "@/lib/seo/jsonld";
+import { LEGAL_UPDATED } from "@/lib/legal-i18n";
 import { ImprintView } from "@/components/legal/LegalViews";
 import { LegalLinks } from "@/components/seo/LegalLinks";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export default function ImprintPage() {
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "" }, { name: "Imprint", url: "/imprint" }]),
-    webPageLd({ path: "/imprint", name: "Imprint — Weathervio" }),
+    webPageLd({ path: "/imprint", name: "Imprint — Weathervio", dateModified: LEGAL_UPDATED }),
   ]);
   return (
     <div className="space-y-5 pb-6">

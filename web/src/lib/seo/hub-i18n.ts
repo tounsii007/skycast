@@ -5,6 +5,7 @@
 // {key → string} map per language, EN+DE authored inline, the rest merged from the
 // generated hub-locales module. Languages without a table fall back to EN.
 import { EXTRA_LOCALES } from "./hub-locales";
+import { HUB_FAQ_LOCALES } from "./hub-faq-locales";
 
 const BASE: Record<string, Record<string, string>> = {
   en: {
@@ -13,16 +14,37 @@ const BASE: Record<string, Record<string, string>> = {
     "beach.h1": "Beach Weather Forecasts",
     "beach.intro": "Live conditions for the world's most-loved beaches and islands — sea temperature, wave height, wind, UV and a daily swim-comfort score.",
     "beach.crumb": "Beaches",
+    "beach.faqTitle": "Frequently asked questions",
+    "beach.faqQ1": "Which beach has the best weather right now?",
+    "beach.faqA1": "Every beach in the list carries a live swim-comfort score built from sea temperature, waves, wind and UV, so you can see at a glance which of the world's top beaches has the best conditions today — then open any one for the full marine forecast.",
+    "beach.faqQ2": "What does the swim-comfort score mean?",
+    "beach.faqA2": "It blends air and sea temperature, cloud cover and wave height into a single 0–100 rating for how pleasant a beach day is right now — higher means warmer, calmer and sunnier.",
+    "beach.faqQ3": "How often is the beach weather updated?",
+    "beach.faqA3": "Conditions refresh continuously from the latest weather and marine model runs (Open-Meteo & MET Norway), so sea temperature, waves and UV reflect the current situation rather than seasonal averages.",
     "ski.metaTitle": "Ski Weather — Snow Report, Snow Depth & Piste Forecast",
     "ski.metaDesc": "Live ski weather for the world's top resorts: snow depth, fresh snowfall, wind, temperature and the snow line. Plan your ski trip.",
     "ski.h1": "Ski Resort Weather & Snow Reports",
     "ski.intro": "Live mountain weather for the world's top ski resorts — snow depth, fresh snowfall, wind, temperature and the snow line.",
     "ski.crumb": "Ski resorts",
+    "ski.faqTitle": "Frequently asked questions",
+    "ski.faqQ1": "Which ski resort has the best snow right now?",
+    "ski.faqA1": "Each resort shows live snow depth, fresh snowfall, wind and temperature, so you can compare the world's top resorts at a glance and open any one for the full mountain forecast and snow line.",
+    "ski.faqQ2": "What snow information do the resort pages show?",
+    "ski.faqA2": "Every resort page reports snow depth, recent and forecast snowfall, wind, temperature and the altitude of the snow line, so you can judge piste and off-piste conditions before you travel.",
+    "ski.faqQ3": "How current is the ski weather?",
+    "ski.faqA3": "Snow and mountain conditions refresh continuously from the latest weather-model runs, reflecting the current situation rather than long-term averages.",
     "bt.metaTitle": "Best Time to Visit — Month-by-Month Weather for Top Destinations",
     "bt.metaDesc": "When is the best time to visit? Month-by-month weather and the ideal travel months for the world's most popular cities, islands and beaches.",
     "bt.h1": "Best Time to Visit — Popular Destinations",
     "bt.intro": "Find the best time to visit the world's most popular destinations — a month-by-month climate guide with the ideal travel window for each.",
     "bt.crumb": "Best time to visit",
+    "bt.faqTitle": "Frequently asked questions",
+    "bt.faqQ1": "How do you determine the best time to visit a destination?",
+    "bt.faqA1": "Each destination guide is built from about a decade of climate data — monthly temperature, rainfall and sunshine — to surface the months that are warmest, driest and most comfortable for a trip.",
+    "bt.faqQ2": "Is the best time to visit based on weather only?",
+    "bt.faqA2": "The ranking is weather- and climate-based: it highlights the months with the most pleasant conditions. Local events, crowds and prices matter too, so treat it as the climate half of your planning.",
+    "bt.faqQ3": "Can I see a month-by-month breakdown?",
+    "bt.faqA3": "Yes — open any destination for a full month-by-month climate profile with average highs, lows and rainfall, and the ideal travel window highlighted.",
     "cmp.metaTitle": "Compare Weather — Two Cities Side by Side, Month by Month",
     "cmp.metaDesc": "Compare the weather of any two cities side by side: temperature, rain, sunshine, humidity and the best time to visit — live now and month by month.",
     "cmp.h1": "Compare the Weather of Two Cities",
@@ -82,16 +104,37 @@ const BASE: Record<string, Record<string, string>> = {
     "beach.h1": "Strandwetter-Vorhersagen",
     "beach.intro": "Live-Bedingungen für die beliebtesten Strände und Inseln der Welt — Wassertemperatur, Wellenhöhe, Wind, UV und ein täglicher Badekomfort-Score.",
     "beach.crumb": "Strände",
+    "beach.faqTitle": "Häufige Fragen",
+    "beach.faqQ1": "Welcher Strand hat gerade das beste Wetter?",
+    "beach.faqA1": "Jeder Strand in der Liste trägt einen Live-Badekomfort-Score aus Wassertemperatur, Wellen, Wind und UV — so sehen Sie auf einen Blick, welcher der Top-Strände der Welt heute die besten Bedingungen hat, und öffnen ihn für die vollständige Meeres-Vorhersage.",
+    "beach.faqQ2": "Was bedeutet der Badekomfort-Score?",
+    "beach.faqA2": "Er verbindet Luft- und Wassertemperatur, Bewölkung und Wellenhöhe zu einer einzigen 0–100-Bewertung dafür, wie angenehm ein Strandtag gerade ist — höher heißt wärmer, ruhiger und sonniger.",
+    "beach.faqQ3": "Wie oft wird das Strandwetter aktualisiert?",
+    "beach.faqA3": "Die Bedingungen aktualisieren sich laufend aus den neuesten Wetter- und Meeresmodell-Läufen (Open-Meteo & MET Norway), sodass Wassertemperatur, Wellen und UV die aktuelle Lage widerspiegeln, nicht saisonale Mittelwerte.",
     "ski.metaTitle": "Skiwetter — Schneebericht, Schneehöhe & Pisten-Vorhersage",
     "ski.metaDesc": "Live-Skiwetter für die Top-Skigebiete der Welt: Schneehöhe, Neuschnee, Wind, Temperatur und Schneegrenze. Plane deinen Skiurlaub.",
     "ski.h1": "Skigebiets-Wetter & Schneeberichte",
     "ski.intro": "Live-Bergwetter für die besten Skigebiete der Welt — Schneehöhe, Neuschnee, Wind, Temperatur und Schneegrenze.",
     "ski.crumb": "Skigebiete",
+    "ski.faqTitle": "Häufige Fragen",
+    "ski.faqQ1": "Welches Skigebiet hat gerade den besten Schnee?",
+    "ski.faqA1": "Jedes Skigebiet zeigt Live-Schneehöhe, Neuschnee, Wind und Temperatur — so vergleichen Sie die Top-Skigebiete der Welt auf einen Blick und öffnen jedes für die vollständige Bergvorhersage und die Schneegrenze.",
+    "ski.faqQ2": "Welche Schnee-Informationen zeigen die Skigebiets-Seiten?",
+    "ski.faqA2": "Jede Skigebiets-Seite nennt Schneehöhe, jüngsten und vorhergesagten Neuschnee, Wind, Temperatur und die Höhe der Schneegrenze, sodass Sie Pisten- und Tiefschnee-Bedingungen schon vor der Anreise einschätzen können.",
+    "ski.faqQ3": "Wie aktuell ist das Skiwetter?",
+    "ski.faqA3": "Schnee- und Bergbedingungen aktualisieren sich laufend aus den neuesten Wettermodell-Läufen und spiegeln die aktuelle Lage wider, nicht langjährige Mittelwerte.",
     "bt.metaTitle": "Beste Reisezeit — Wetter Monat für Monat für Top-Reiseziele",
     "bt.metaDesc": "Wann ist die beste Reisezeit? Monat-für-Monat-Wetter und die idealen Reisemonate für die beliebtesten Städte, Inseln und Strände der Welt.",
     "bt.h1": "Beste Reisezeit — beliebte Reiseziele",
     "bt.intro": "Finde die beste Reisezeit für die beliebtesten Ziele der Welt — ein Monat-für-Monat-Klimaüberblick mit dem idealen Reisefenster für jedes Ziel.",
     "bt.crumb": "Beste Reisezeit",
+    "bt.faqTitle": "Häufige Fragen",
+    "bt.faqQ1": "Wie bestimmen Sie die beste Reisezeit für ein Ziel?",
+    "bt.faqA1": "Jeder Reiseziel-Leitfaden beruht auf rund zehn Jahren Klimadaten — monatliche Temperatur, Niederschlag und Sonne — und hebt die wärmsten, trockensten und angenehmsten Monate für eine Reise hervor.",
+    "bt.faqQ2": "Beruht die beste Reisezeit nur auf dem Wetter?",
+    "bt.faqA2": "Das Ranking ist wetter- und klimabasiert: Es hebt die Monate mit den angenehmsten Bedingungen hervor. Lokale Ereignisse, Andrang und Preise spielen ebenfalls eine Rolle — betrachten Sie es als die Klima-Hälfte Ihrer Planung.",
+    "bt.faqQ3": "Kann ich eine Monat-für-Monat-Aufschlüsselung sehen?",
+    "bt.faqA3": "Ja — öffnen Sie ein beliebiges Ziel für ein vollständiges Monat-für-Monat-Klimaprofil mit durchschnittlichen Höchst- und Tiefstwerten und Niederschlag sowie dem hervorgehobenen idealen Reisefenster.",
     "cmp.metaTitle": "Wetter vergleichen — zwei Städte nebeneinander, Monat für Monat",
     "cmp.metaDesc": "Vergleiche das Wetter zweier Städte direkt nebeneinander: Temperatur, Regen, Sonne, Luftfeuchtigkeit und beste Reisezeit — live und Monat für Monat.",
     "cmp.h1": "Das Wetter zweier Städte vergleichen",
@@ -148,6 +191,12 @@ const BASE: Record<string, Record<string, string>> = {
 };
 
 const T: Record<string, Record<string, string>> = { ...BASE, ...EXTRA_LOCALES };
+// Merge the hand-reviewed vertical-hub FAQ translations over the generated hub-locales,
+// per language (EN + DE keep their inline BASE copy). Any language still missing a FAQ key
+// falls back to EN per key via hubStrings() below.
+for (const [lang, m] of Object.entries(HUB_FAQ_LOCALES)) {
+  T[lang] = { ...(T[lang] ?? {}), ...m };
+}
 
 export function hasHubLocale(lang: string): boolean {
   return Object.prototype.hasOwnProperty.call(T, lang);

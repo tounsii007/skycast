@@ -6,6 +6,8 @@ describe("viewMetadata — app-view metadata builder", () => {
   it("sets a self-canonical and matching OG/Twitter text (no image by default)", () => {
     const m = viewMetadata({ title: "Radar", description: "Live radar", path: "/map" });
     expect(m.alternates?.canonical).toBe(`${SITE_URL}/map`);
+    // x-default + en hreflang cluster is always emitted (self-canonical consolidation).
+    expect(m.alternates?.languages).toEqual({ "x-default": `${SITE_URL}/map`, en: `${SITE_URL}/map` });
     expect(m.title).toBe("Radar");
     expect((m.openGraph as { url?: string }).url).toBe(`${SITE_URL}/map`);
     expect((m.openGraph as { siteName?: string }).siteName).toBe(SITE_NAME);

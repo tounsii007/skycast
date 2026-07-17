@@ -5,6 +5,7 @@
 // the <title>; OG/Twitter titles stay clean (siteName carries the brand).
 import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 
 export function viewMetadata(opts: {
   title: string;
@@ -31,7 +32,11 @@ export function viewMetadata(opts: {
   return {
     title: opts.title,
     description: opts.description,
-    alternates: { canonical: url },
+    // App-views are client-localized and consolidated via a self-canonical to the
+    // un-prefixed /<view> URL (English SSR is the indexable surface). Even so, an
+    // explicit x-default + en hreflang cluster is emitted so crawlers see a declared
+    // language mapping instead of none — matching /cities, /countries and /about.
+    alternates: { canonical: url, languages: selfHreflang(url, SITE_URL) },
     openGraph: { title: opts.title, description: opts.description, url, siteName: SITE_NAME, type: "website", images },
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images },
   };

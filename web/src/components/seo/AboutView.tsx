@@ -1,7 +1,7 @@
 "use client";
 
 // Localized body of the /about page. Client component so the whole page follows the app
-// language (useLocale, all 30 UI locales). The static route stays English in its <head>/SSR
+// language (useLocale, all UI locales). The static route stays English in its <head>/SSR
 // for crawlers; the client localizes the visible prose after mount. Onward links reuse the
 // existing footer labels — no extra keys.
 import Link from "next/link";

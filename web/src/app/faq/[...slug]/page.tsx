@@ -12,6 +12,7 @@ import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdInArticle } from "@/components/ads";
 
 export const revalidate = 1800;
@@ -108,6 +109,7 @@ export default async function FaqPage({ params }: Props) {
       {/* Native in-article unit at the very end — no banner on the Q&A page, just one
           discreet native ad after the answers + related links. */}
       <AdInArticle />
+      <FreshnessNote lang="en" />
     </div>
   );
 }

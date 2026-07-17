@@ -5,12 +5,15 @@
 // consolidated via a self-canonical to the un-prefixed /<view> URL.
 import { faqLd, softwareAppLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { viewApp, viewFaqItems } from "@/lib/seo/view-seo";
+import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 
 export function ViewJsonLd({ view }: { view: string }) {
   const blocks: object[] = [];
   const app = viewApp(view);
   if (app) {
-    blocks.push(softwareAppLd(app));
+    // dateModified = honest editorial epoch (the tool's copy/layout revision), NOT the
+    // request time — gives the WebApplication node a truthful freshness signal.
+    blocks.push(softwareAppLd({ ...app, dateModified: `${CONTENT_EPOCH}T00:00:00.000Z` }));
     // Home > View breadcrumb (rich-result signal). English labels because the
     // app-views are client-localized and consolidated via a self-canonical to the
     // un-prefixed /<view> URL, so English is the indexable surface.

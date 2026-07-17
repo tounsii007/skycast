@@ -6,6 +6,7 @@
 import { SITE_URL, SITE_NAME, SITE_CONTACT_EMAIL, SITE_SAME_AS } from "@/lib/site";
 import type { City } from "@/lib/world-cities";
 import { countryName, countrySlug, cityPath } from "./place-format";
+import { SEO_LANGS, LANG_COUNT } from "./i18n-seo";
 
 /**
  * Site-wide identity graph — emitted ONCE in the root layout. The Organization is
@@ -30,7 +31,9 @@ export function siteIdentityLd(): object[] {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: SITE_CONTACT_EMAIL,
-        availableLanguage: ["en", "de", "es", "fr"],
+        // The full set the UI/SEO actually serves (en + every SEO language), so the
+        // availableLanguage claim matches the "N languages" description below.
+        availableLanguage: ["en", ...SEO_LANGS],
       },
       // Verified brand profiles — the strongest Knowledge-Panel lever. Emitted ONLY
       // when NEXT_PUBLIC_SITE_SAMEAS is configured, so no profile is ever invented.
@@ -38,7 +41,7 @@ export function siteIdentityLd(): object[] {
       // Entity description + topical authority signals (knowsAbout) — help Google build
       // the brand's knowledge entity and understand the site's subject expertise (E-E-A-T).
       description:
-        "Weathervio is a fast, ad-light, multilingual weather platform — live forecasts, radar, air quality, pollen, climate records and side-by-side city comparisons for over a million places worldwide, in 30 languages. Data from Open-Meteo and MET Norway.",
+        `Weathervio is a fast, ad-light, multilingual weather platform — live forecasts, radar, air quality, pollen, climate records and side-by-side city comparisons for over a million places worldwide, in ${LANG_COUNT} languages. Data from Open-Meteo and MET Norway.`,
       slogan: "Modern weather intelligence for every place on Earth",
       knowsAbout: [
         "Weather forecasting",
@@ -351,6 +354,9 @@ export function softwareAppLd(opts: {
   path: string;
   /** Short feature bullets shown as featureList (e.g. the board's metric groups). */
   features?: string[];
+  /** Honest last editorial-change date (ISO). Emitted as dateModified so the tool node
+   *  carries a freshness signal instead of none — pass CONTENT_EPOCH, not the request time. */
+  dateModified?: string;
 }): object {
   return {
     "@context": "https://schema.org",
@@ -365,6 +371,7 @@ export function softwareAppLd(opts: {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     ...(opts.features && opts.features.length ? { featureList: opts.features } : {}),
+    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
   };
 }
 

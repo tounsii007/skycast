@@ -7,6 +7,7 @@ import { psStrings as jaPs } from "./locales/ja";
 import { psStrings as zhPs } from "./locales/zh";
 import { psStrings as koPs } from "./locales/ko";
 import { psStrings as viPs } from "./locales/vi";
+import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
 
 const EN: Record<string, string> = {
   "common.weatherForecast": "Weather forecast",
@@ -24,6 +25,7 @@ const EN: Record<string, string> = {
   "aqi.unavailable": "Live air-quality data is temporarily unavailable. Please refresh in a moment.",
   "aqi.usAqi": "US AQI",
   "aqi.indexSection": "Air quality index",
+  "aqi.source": "US AQI follows the US EPA standard; the European AQI, pollutants and pollen come from CAMS via Open-Meteo.",
   "aqi.pollutant.dust": "Dust",
   "aqi.advice.0": "Air quality is good — outdoor activities are safe for everyone.",
   "aqi.advice.1": "Air quality is moderate — unusually sensitive people should consider limiting prolonged outdoor exertion.",
@@ -38,6 +40,7 @@ const EN: Record<string, string> = {
   "pollen.h1": "Pollen Forecast for {city}, {country}",
   "pollen.breadcrumb": "Pollen",
   "pollen.heading": "Pollen levels",
+  "pollen.source": "Pollen forecasts come from the CAMS European model via Open-Meteo; coverage is strongest across Europe.",
   "pollen.noData": "Pollen coverage is strongest across Europe; some regions have no data.",
   "pollen.type.grass": "Grass",
   "pollen.type.birch": "Birch",
@@ -62,15 +65,36 @@ const EN: Record<string, string> = {
   "country.explore": "Explore {country}",
   "country.cities": "Cities in {country}",
   "country.regions": "Regions in {country}",
+  "country.faqTitle": "Frequently asked questions",
+  "country.faqQ1": "What is the weather like in {country}?",
+  "country.faqA1": "Weathervio shows live conditions and a 16-day forecast for every major city in {country}. Pick a city above for its full forecast, or open the best-weather ranking to see where conditions are most pleasant across the country right now.",
+  "country.faqQ2": "Which cities in {country} can I check?",
+  "country.faqA2": "The major cities of {country} are listed above, and millions more towns are reachable by search — each with its own live weather page, hourly and 16-day forecast, air quality and pollen.",
+  "country.faqQ3": "Where does the {country} weather data come from?",
+  "country.faqA3": "Forecasts are computed from numerical weather models via Open-Meteo and MET Norway and refresh continuously, so every city page reflects the current situation.",
   "region.metaTitle": "{region} Weather — Forecasts for Every City",
   "region.metaDesc": "Weather across {region}, {country}: current conditions and the 16-day forecast for every city in the region.",
   "region.h1": "Weather in {region}, {country}",
   "region.cities": "Cities in {region}",
+  "region.faqTitle": "Frequently asked questions",
+  "region.faqQ1": "What is the weather like in {region}?",
+  "region.faqA1": "Weathervio shows live conditions and a 16-day forecast for every city in {region}, {country}. Pick a city below for its full hourly and 16-day forecast.",
+  "region.faqQ2": "Which cities in {region} are covered?",
+  "region.faqA2": "Every city and town in {region} has its own live weather page. The main cities are listed here, and any smaller place is reachable by search.",
+  "region.faqQ3": "How often is the {region} forecast updated?",
+  "region.faqA3": "Forecasts refresh continuously from numerical weather models via Open-Meteo and MET Norway, so each city reflects the latest model run.",
   "best.metaTitle": "Best Weather in {country} Right Now — Live City Ranking",
   "best.metaDesc": "Where is the weather best in {country} today? A live ranking of its cities by temperature, sunshine and rain, updated hourly.",
   "best.h1": "Best Weather in {country} Right Now",
   "best.breadcrumb": "Best weather",
   "best.scoreNote": "Score blends comfortable temperature, low rain probability and clear skies.",
+  "best.faqTitle": "Frequently asked questions",
+  "best.faqQ1": "How is the best-weather ranking for {country} calculated?",
+  "best.faqA1": "Each city gets a 0–100 score that blends comfortable temperature, a low chance of rain and clear skies, computed live from the latest weather model. The cities are then ranked from best to worst so the most pleasant place to be right now sits at the top.",
+  "best.faqQ2": "How often is the ranking updated?",
+  "best.faqA2": "The ranking recomputes from live conditions and refreshes roughly every 30 minutes, so it reflects the current weather across {country} rather than seasonal averages.",
+  "best.faqQ3": "Which cities are included in the ranking?",
+  "best.faqA3": "The major cities of {country} are scored and ranked. Open any city for its full live forecast, 16-day outlook, air quality and pollen.",
 };
 
 // Per-language overrides (populated from the seo-secondary-i18n workflow). Any key
@@ -96,6 +120,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "aqi.pollutants": "Schadstoffe",
     "aqi.peak": "24-Std-Spitze",
     "aqi.indexSection": "Luftqualitätsindex",
+    "aqi.source": "Der US-AQI folgt dem US-EPA-Standard; der europäische AQI, die Schadstoffe und der Pollenflug stammen von CAMS über Open-Meteo.",
     "aqi.pollutant.dust": "Staub",
     "aqi.advice.0": "Die Luftqualität ist gut — Aktivitäten im Freien sind für alle unbedenklich.",
     "aqi.advice.1": "Die Luftqualität ist mäßig — besonders empfindliche Personen sollten anhaltende körperliche Anstrengung im Freien einschränken.",
@@ -110,6 +135,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "pollen.h1": "Pollenflug für {city}, {country}",
     "pollen.breadcrumb": "Pollen",
     "pollen.heading": "Pollenbelastung",
+    "pollen.source": "Die Pollenvorhersagen stammen aus dem CAMS-Europa-Modell über Open-Meteo; am dichtesten ist die Abdeckung in Europa.",
     "pollen.noData": "Am dichtesten sind die Pollendaten in Europa; für manche Regionen liegen keine Werte vor.",
     "pollen.type.grass": "Gräser",
     "pollen.type.birch": "Birke",
@@ -134,15 +160,36 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "country.explore": "{country} entdecken",
     "country.cities": "Städte in {country}",
     "country.regions": "Regionen in {country}",
+    "country.faqTitle": "Häufige Fragen",
+    "country.faqQ1": "Wie ist das Wetter in {country}?",
+    "country.faqA1": "Weathervio zeigt Live-Bedingungen und eine 16-Tage-Vorhersage für jede größere Stadt in {country}. Wählen Sie oben eine Stadt für die vollständige Vorhersage oder öffnen Sie das Bestes-Wetter-Ranking, um zu sehen, wo die Bedingungen im Land gerade am angenehmsten sind.",
+    "country.faqQ2": "Welche Städte in {country} kann ich abrufen?",
+    "country.faqA2": "Die wichtigsten Städte von {country} sind oben aufgeführt, Millionen weitere Orte sind über die Suche erreichbar — jeder mit eigener Live-Wetterseite, stündlicher und 16-Tage-Vorhersage, Luftqualität und Pollen.",
+    "country.faqQ3": "Woher stammen die Wetterdaten für {country}?",
+    "country.faqA3": "Die Vorhersagen werden aus numerischen Wettermodellen über Open-Meteo und MET Norway berechnet und laufend aktualisiert, sodass jede Stadtseite die aktuelle Lage widerspiegelt.",
     "region.metaTitle": "{region} Wetter — Vorhersagen für jede Stadt",
     "region.metaDesc": "Wetter in {region}, {country}: aktuelle Bedingungen und die 16-Tage-Vorhersage für jede Stadt der Region.",
     "region.h1": "Wetter in {region}, {country}",
     "region.cities": "Städte in {region}",
+    "region.faqTitle": "Häufige Fragen",
+    "region.faqQ1": "Wie ist das Wetter in {region}?",
+    "region.faqA1": "Weathervio zeigt Live-Bedingungen und eine 16-Tage-Vorhersage für jede Stadt in {region}, {country}. Wählen Sie unten eine Stadt für die vollständige stündliche und 16-Tage-Vorhersage.",
+    "region.faqQ2": "Welche Städte in {region} sind abgedeckt?",
+    "region.faqA2": "Jede Stadt und jeder Ort in {region} hat eine eigene Live-Wetterseite. Die wichtigsten Städte sind hier aufgeführt, jeder kleinere Ort ist über die Suche erreichbar.",
+    "region.faqQ3": "Wie oft wird die Vorhersage für {region} aktualisiert?",
+    "region.faqA3": "Die Vorhersagen aktualisieren sich laufend aus numerischen Wettermodellen über Open-Meteo und MET Norway, sodass jede Stadt den neuesten Modelllauf widerspiegelt.",
     "best.metaTitle": "Bestes Wetter in {country} gerade jetzt — Live-Städteranking",
     "best.metaDesc": "Wo ist das Wetter heute in {country} am besten? Ein Live-Ranking der Städte nach Temperatur, Sonnenschein und Regen, stündlich aktualisiert.",
     "best.h1": "Bestes Wetter in {country} gerade jetzt",
     "best.breadcrumb": "Bestes Wetter",
-    "best.scoreNote": "Der Score kombiniert angenehme Temperatur, geringe Regenwahrscheinlichkeit und klaren Himmel."
+    "best.scoreNote": "Der Score kombiniert angenehme Temperatur, geringe Regenwahrscheinlichkeit und klaren Himmel.",
+    "best.faqTitle": "Häufige Fragen",
+    "best.faqQ1": "Wie wird das Bestes-Wetter-Ranking für {country} berechnet?",
+    "best.faqA1": "Jede Stadt erhält einen 0–100-Score aus angenehmer Temperatur, geringer Regenwahrscheinlichkeit und klarem Himmel, live aus dem neuesten Wettermodell berechnet. Die Städte werden dann von am besten bis am schlechtesten sortiert, sodass der gerade angenehmste Ort oben steht.",
+    "best.faqQ2": "Wie oft wird das Ranking aktualisiert?",
+    "best.faqA2": "Das Ranking wird aus Live-Bedingungen neu berechnet und etwa alle 30 Minuten aktualisiert, sodass es das aktuelle Wetter in {country} widerspiegelt statt saisonaler Mittelwerte.",
+    "best.faqQ3": "Welche Städte sind im Ranking enthalten?",
+    "best.faqA3": "Die wichtigsten Städte von {country} werden bewertet und gerankt. Öffnen Sie eine Stadt für ihre vollständige Live-Vorhersage, den 16-Tage-Ausblick, Luftqualität und Pollen."
   },
   "es": {
     "common.weatherForecast": "Previsión meteorológica",
@@ -1950,3 +1997,10 @@ export function ps(lang: PageLang, key: string, vars?: Record<string, string | n
 // Machine-first hub-page strings for ja/zh/ko/vi (agent-translated). Any key not
 // present still falls back to EN via ps() above, so partial coverage is safe.
 Object.assign(LOCALES, { ja: jaPs, zh: zhPs, ko: koPs, vi: viPs });
+
+// Native FAQ + source translations added in v1.9.21 (best/country/region FAQ, aqi/pollen
+// source). Merged per language AFTER the ja/zh/ko/vi assign so it augments every locale
+// without touching the large inline blocks. EN + DE keep their inline copy.
+for (const [lang, m] of Object.entries(SECONDARY_FAQ_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}

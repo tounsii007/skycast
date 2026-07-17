@@ -13,6 +13,7 @@ import { CookieConsent } from "@/components/legal/CookieConsent";
 import { InstallPrompt } from "@/components/shell/InstallPrompt";
 import { ResourceHints } from "@/components/shell/ResourceHints";
 import { SITE_URL } from "@/lib/site";
+import { LANG_COUNT } from "@/lib/seo/i18n-seo";
 import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { siteVerification } from "@/lib/seo/site-verification";
 import { APP_VERSION } from "@/lib/version";
@@ -63,13 +64,13 @@ export const metadata: Metadata = {
     siteName: "Weathervio",
     title: "Weathervio — Weather Intelligence",
     description:
-      "Global radar, an AI weather copilot, travel mode and professional-grade forecasts in 30 languages.",
+      `Global radar, an AI weather copilot, travel mode and professional-grade forecasts in ${LANG_COUNT} languages.`,
   },
   twitter: {
     card: "summary_large_image",
     title: "Weathervio — Weather Intelligence",
     description:
-      "Global radar, an AI weather copilot, travel mode and professional-grade forecasts in 30 languages.",
+      `Global radar, an AI weather copilot, travel mode and professional-grade forecasts in ${LANG_COUNT} languages.`,
   },
   appleWebApp: {
     capable: true,

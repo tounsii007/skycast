@@ -2,8 +2,11 @@ import { ProBoard } from "@/components/pro/ProBoard";
 import { ProFaq } from "@/components/pro/ProFaq";
 import { ProIntro } from "@/components/pro/ProIntro";
 import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { ViewExplore } from "@/components/seo/ViewExplore";
 import { proFaq } from "@/lib/pro-faq";
 import { faqLd, softwareAppLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 
 export default function ProPage() {
   // The ProBoard itself is client + geolocation-gated (no crawlable data in SSR),
@@ -25,6 +28,7 @@ export default function ProPage() {
         "Marine: waves & swell",
         "Comfort, pressure & visibility",
       ],
+      dateModified: `${CONTENT_EPOCH}T00:00:00.000Z`,
     }),
     trailLd([{ name: "Home", url: "/" }, { name: "Pro Weather Board", url: "/pro" }]),
     faqLd(proFaq("en")),
@@ -32,6 +36,7 @@ export default function ProPage() {
   return (
     <div className="pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLdScript }} />
+      <ViewBreadcrumb titleKey="page.proTitle" className="mb-2" />
       <PageHeading titleKey="page.proTitle" descKey="page.proDesc" />
       {/* Crawlable lead + metric-group cards (SSR): real content above the
           client/geolocation-gated board, which only renders skeletons server-side. */}
@@ -40,6 +45,9 @@ export default function ProPage() {
       {/* Crawlable FAQ (SSR EN for indexing; re-localizes to the app language on the
           client). Moved out of ProBoard so it is never hidden behind the load gate. */}
       <ProFaq />
+      {/* Internal-link backbone (popular-city deep links + sibling views) — /pro was the
+          only gated view without one, leaving its live board sitemap-only for crawlers. */}
+      <ViewExplore view="pro" />
     </div>
   );
 }

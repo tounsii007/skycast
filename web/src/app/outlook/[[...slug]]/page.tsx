@@ -4,6 +4,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 /**
@@ -24,6 +25,7 @@ export default async function OutlookPage({
   return (
     <div className="pb-6">
       <ViewJsonLd view="outlook" />
+      <ViewBreadcrumb titleKey="page.outlookTitle" className="mb-2" />
       <PageHeading titleKey="page.outlookTitle" descKey="page.outlookDesc" className="mb-3" />
       <ViewIntro view="outlook" />
       <OutlookView routeCc={slug?.[0]} routeDay={slug?.[1]} />
