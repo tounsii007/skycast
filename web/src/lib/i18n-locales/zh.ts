@@ -536,6 +536,8 @@ export const ui: Record<string, string> = {
  "page.copilotLoading": "正在加载助手…",
  "page.mapTitle": "全球雷达与图层",
  "page.mapDesc": "实时降水雷达、卫星云图，以及气温和风场——覆盖地球上任意位置。",
+ "page.hourlyTitle": "逐小时预报",
+ "page.hourlyDesc": "未来48小时逐小时的气温、降水概率和风力——含完整表格和CSV导出。",
  "page.travelTitle": "旅行模式",
  "page.travelDesc": "找到此刻全球天气最好的地方，城市、海滩和滑雪胜地实时排名。点击任意卡片即可将其设为您的位置。",
  "page.outlookTitle": "国家展望",

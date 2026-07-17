@@ -536,6 +536,8 @@ export const ui: Record<string, string> = {
  "page.copilotLoading": "Đang tải trợ lý…",
  "page.mapTitle": "Radar & lớp toàn cầu",
  "page.mapDesc": "Radar lượng mưa trực tiếp, lượng mây vệ tinh, cùng trường nhiệt độ và gió — ở bất cứ đâu trên Trái Đất.",
+ "page.hourlyTitle": "Dự báo theo giờ",
+ "page.hourlyDesc": "Nhiệt độ, khả năng mưa và gió theo từng giờ cho 48 giờ tới — kèm bảng đầy đủ và xuất CSV.",
  "page.travelTitle": "Chế độ du lịch",
  "page.travelDesc": "Tìm nơi có thời tiết đẹp nhất hành tinh ngay lúc này — thành phố, bãi biển và khu trượt tuyết được xếp hạng trực tiếp. Chạm vào thẻ bất kỳ để đặt làm vị trí của bạn.",
  "page.outlookTitle": "Triển vọng quốc gia",

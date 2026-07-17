@@ -4,7 +4,8 @@ import path from "node:path";
 const DIR = decodeURIComponent(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")));
 const OUT = "C:/projects/skycast-suite/auswertung/seo-bewertung-detailliert.html";
 
-const clusters = [1,2,3,4,5,6].map(n => JSON.parse(fs.readFileSync(path.join(DIR, `cluster${n}.json`), "utf8")));
+const DATA = path.join(DIR, "seo-bewertung-daten");
+const clusters = [1,2,3,4,5,6].map(n => JSON.parse(fs.readFileSync(path.join(DATA, `cluster${n}.json`), "utf8")));
 
 // Criterion labels (K1..K27)
 const K = {
@@ -240,6 +241,12 @@ const html = `<title>SEO-Bewertung (detailliert) — Weathervio · 27 Kriterien 
   .pri.p0{background:color-mix(in oklab,var(--crit) 20%,transparent);color:var(--crit)}
   .pri.p1{background:color-mix(in oklab,var(--warn) 22%,transparent);color:var(--warn)}
   .pri.p2{background:color-mix(in oklab,var(--wv) 20%,transparent);color:var(--wv)}
+  .pri.done{background:color-mix(in oklab,var(--good) 24%,transparent);color:var(--good)}
+  .rec.done{opacity:.72}.rec.done h3{text-decoration:line-through;text-decoration-color:color-mix(in oklab,var(--good) 60%,transparent);text-decoration-thickness:2px}
+  .fixnote{margin-top:6px;font-size:.82rem;color:var(--good);font-weight:600}
+  .changelog{background:color-mix(in oklab,var(--good) 8%,var(--surface));border:1px solid color-mix(in oklab,var(--good) 30%,var(--border));border-radius:14px;padding:18px 20px}
+  .changelog h3{font-size:1rem;margin-bottom:4px}.changelog li{font-size:.87rem;color:var(--ink-soft);margin:5px 0}
+  .changelog code{font-size:.8rem}
   footer{padding:30px 0 60px;color:var(--ink-dim);font-size:.8rem;border-top:1px solid var(--border)}
   @media (prefers-reduced-motion:no-preference){.bar>span{transition:width .8s cubic-bezier(.2,.7,.2,1)}}
 </style>
@@ -295,7 +302,7 @@ const html = `<title>SEO-Bewertung (detailliert) — Weathervio · 27 Kriterien 
           <li><b>Sichtbare Lokalisierung (K21)</b>: Deep-Tier-Seiten (airport, outdoor, faq, weather-records, compare-Detail) sind komplett EN-hartkodiert.</li>
           <li><b>FAQ (K22)</b> fehlt allen reinen Index-Hubs (Region, Land, Countries, Beach, Ski, Best-Time, Best-Weather-Länder).</li>
           <li><b>Freshness (K23)</b> &amp; <b>Bilder-SEO (K18)</b>: App-Views ohne <code>dateModified</code>; kaum echte Content-Bilder mit <code>alt</code>.</li>
-          <li><b>4 konkrete Bugs</b> (siehe Prioritäten): 2 davon führen für Nutzer bzw. Crawler ins Leere.</li>
+          <li><b>4 konkrete Bugs</b> — <b style="color:var(--good)">alle in v1.9.20 behoben</b> (Compare-CTA-404, /cities-hreflang-404, /hourly-H1, /countries-OG); dazu die Leere-Seite- und Länder-Slug-404-Klasse (~40 Länder). Siehe „Behoben seit der Erstbewertung".</li>
         </ul>
       </div>
     </div>
@@ -349,12 +356,34 @@ const html = `<title>SEO-Bewertung (detailliert) — Weathervio · 27 Kriterien 
 
 <section>
   <div class="wrap">
+    <div class="sec-label">Behoben seit der Erstbewertung — v1.9.16 → v1.9.20</div>
+    <div class="changelog">
+      <h3>1 · Leere Wetter-/Varianten-Seiten (nur Titel) — selbstheilend gemacht</h3>
+      <ul>
+        <li><b>Ursache:</b> Wenn beim SSR-Rendern <b>beide</b> Upstreams (Open-Meteo Tagesquota-429 <i>und</i> MET Norway) transient scheiterten, rendert <code>CityWeather</code> nur die <code>&lt;h1&gt;</code> — und die 30-Min-ISR cachte diese leere Hülle (inkl. aller Varianten tomorrow/weekend/14-days/hourly).</li>
+        <li><b>Fix:</b> selbstheilende Client-Komponente <code>CityWeatherFallback</code> im Leer-Zweig — holt live über <code>/api/forecast</code> (eigener MET-Norway-Fallback, nicht der vergiftete Cache) und rendert Aktuell + Kennzahlen + 24 h + 16 Tage. Plus gehärtete Retries (MET Norway 3→4, eigenes 8-s-Timeout, Jitter; verallgemeinert auf air/snow/history). <span class="fixnote" style="display:inline">Betrifft K16 SSR-Crawlbarkeit — jetzt echt robust statt optimistisch bewertet.</span></li>
+      </ul>
+      <h3 style="margin-top:14px">2 · Intl-vs-Java-Länder-Slug-Mismatch — ~40 Länder 404ten, jetzt aufgelöst</h3>
+      <ul>
+        <li><b>Ursache:</b> Links bauen den Länder-Slug aus <code>Intl.DisplayNames('en')</code> (<code>congo-kinshasa</code>, <code>turkiye</code>, <code>netherlands</code>, <code>cote-divoire</code>, <code>hong-kong-sar-china</code> …), aber der Java-Ortsdienst indexiert dieselben Länder anders (<code>democratic-republic-of-the-congo</code>, <code>the-netherlands</code>) → <code>/resolve</code>, <code>/country-code</code>, <code>/resolve-place</code> verfehlten sie → 30-Min-gecachter 404 auf lokalisierten Routen.</li>
+        <li><b>Fix:</b> zentrale Reverse-Map <code>lib/seo/country-slug.ts</code> (Multi-Code für CLDR-Aliase). Genutzt von <code>resolveCityServer</code> (deterministische DB-Auflösung statt flakigem Geocode; deckt weather + air-quality + pollen), <code>countryCodeForSlug</code> (Länder-Hub + Breadcrumb + best-weather-region + weather-records), <code>history/[…]</code> und <code>BestTimeView</code>. Verifiziert: 15 Hubs + 17 Städte + air/pollen/Varianten → alle 200 (waren 404).</li>
+      </ul>
+      <h3 style="margin-top:14px">3 · Die 4 P0-Bugs dieser Bewertung — alle behoben</h3>
+      <ul>
+        <li>Compare-„Meine Stadt"-CTA-404 · /cities-hreflang-404 · /hourly ohne H1 (einzige App-View ohne PageHeading) · /countries ohne Twitter-Card/OG-Bild. Details unten mit ✓-Markierung; betroffene Scores aktualisiert (/countries Ø 1,6→1,74, /cities +K4, /hourly +K5).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <div class="sec-label">Priorisierte Maßnahmen</div>
     <div class="recs">
-      <div class="rec"><div class="n">1</div><div><h3>Compare-„Meine Stadt"-CTA führt für nicht-englische Nutzer ins 404 <span class="pri p0">P0 · Bug</span></h3><p><code>compareMyCity()</code> pusht auf <code>/&lt;lang&gt;/compare/&lt;slug&gt;</code>, aber eine <code>[lang]/compare</code>-Route existiert nicht. Ziel auf die kanonische <code>/compare/&lt;slug&gt;</code> korrigieren.</p><div class="files">web/src/components/seo/CompareHubView.tsx:60</div></div></div>
-      <div class="rec"><div class="n">2</div><div><h3>/cities bewirbt hreflang-Alternates, die 404 sind <span class="pri p0">P0 · Bug</span></h3><p><code>localizedHreflang('/cities', hasHubLocale)</code> annonciert <code>/&lt;lang&gt;/cities</code>-URLs, obwohl unter <code>app/[lang]/</code> keine cities-Route existiert. Auf <code>selfHreflang</code> umstellen oder die Routen anlegen.</p><div class="files">web/src/app/cities/page.tsx:51</div></div></div>
-      <div class="rec"><div class="n">3</div><div><h3>/hourly rendert kein H1 <span class="pri p0">P0 · Bug</span></h3><p>Als einzige App-View fehlt <code>PageHeading</code> → gebrochene Heading-Outline, kein H1. <code>PageHeading titleKey/descKey</code> analog /aviation &amp; /longrange ergänzen — behebt K5+K6 sofort.</p><div class="files">web/src/app/hourly/page.tsx (nach ViewJsonLd)</div></div></div>
-      <div class="rec"><div class="n">4</div><div><h3>/countries ohne Twitter-Card &amp; OG-Bild <span class="pri p0">P0 · Bug</span></h3><p>Einzige Cluster-Seite mit nackter Text-Social-Karte. <code>twitter:{card:'summary_large_image'}</code> + <code>openGraph.images: ogCityImage(...)</code> ergänzen (spiegelt /cities).</p><div class="files">web/src/app/countries/page.tsx:17-29</div></div></div>
+      <div class="rec done"><div class="n">1</div><div><h3>Compare-„Meine Stadt"-CTA führt für nicht-englische Nutzer ins 404 <span class="pri done">✓ Behoben · v1.9.20</span></h3><p><code>compareMyCity()</code> pushte auf <code>/&lt;lang&gt;/compare/&lt;slug&gt;</code> ohne existierende <code>[lang]/compare</code>-Route.</p><div class="fixnote">Behoben: pusht jetzt auf die kanonische, unpräfixierte <code>/compare/&lt;slug&gt;</code>.</div><div class="files">web/src/components/seo/CompareHubView.tsx:60</div></div></div>
+      <div class="rec done"><div class="n">2</div><div><h3>/cities bewirbt hreflang-Alternates, die 404 sind <span class="pri done">✓ Behoben · v1.9.20</span></h3><p><code>localizedHreflang('/cities', hasHubLocale)</code> annoncierte <code>/&lt;lang&gt;/cities</code>-URLs ohne existierende Route.</p><div class="fixnote">Behoben: auf <code>selfHreflang</code> umgestellt (nur x-default + en → /cities), analog /countries &amp; /about. K4 1→2.</div><div class="files">web/src/app/cities/page.tsx:51</div></div></div>
+      <div class="rec done"><div class="n">3</div><div><h3>/hourly rendert kein H1 <span class="pri done">✓ Behoben · v1.9.20</span></h3><p>/hourly war die <b>einzige</b> App-View ohne <code>PageHeading</code> (die übrigen 9 rendern es und haben eine H1) → H1-lose SSR-HTML, gebrochene Heading-Outline.</p><div class="fixnote">Behoben: <code>PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc"</code> ergänzt (analog /aviation, /longrange, /map …); neue i18n-Keys nativ über alle 34 Locales. /hourly K5 0→2. Jede App-View hat nun genau eine lokalisierte H1.</div><div class="files">web/src/app/hourly/page.tsx · lib/i18n-extra.ts</div></div></div>
+      <div class="rec done"><div class="n">4</div><div><h3>/countries ohne Twitter-Card &amp; OG-Bild <span class="pri done">✓ Behoben · v1.9.20</span></h3><p>Einzige Cluster-Seite mit nackter Text-Social-Karte.</p><div class="fixnote">Behoben: <code>twitter:{card:'summary_large_image'}</code> + <code>openGraph.images: ogCityImage(...)</code> ergänzt. K9 0→2, K10 0→2 (Ø 1,6→1,74).</div><div class="files">web/src/app/countries/page.tsx</div></div></div>
       <div class="rec"><div class="n">5</div><div><h3>hreflang / x-default für alle App-Views <span class="pri p1">P1 · Systematisch</span></h3><p><code>viewMetadata</code> (view-meta.ts) setzt für KEINE App-View <code>alternates.languages</code>. Mindestens <code>x-default</code>+<code>en</code> ergänzen (bewusste Self-Canonical-Konsolidierung dokumentieren, aber x-default gehört gesetzt).</p><div class="files">web/src/lib/seo/view-meta.ts:31-37</div></div></div>
       <div class="rec"><div class="n">6</div><div><h3>Deep-Tier lokalisieren: airport, outdoor, faq, weather-records, compare-Detail <span class="pri p1">P1 · Systematisch</span></h3><p>Diese datenreichen Seiten sind EN-hartkodiert, obwohl die /weather-Flanke 34 Sprachen bedient. Titel/Description/FAQ über die bestehende seo-i18n-Pipeline lokalisieren oder /&lt;lang&gt;/-Routen mit Self-Canonical nachziehen.</p><div class="files">airport/[iata]/page.tsx · outdoor/[...slug] · faq/[...slug] · weather-records/[country] · compare/[slug]</div></div></div>
       <div class="rec"><div class="n">7</div><div><h3>FAQPage auf alle Index-Hubs heben <span class="pri p1">P1 · Rich-Result</span></h3><p>Region, Land, Countries, Beach, Ski, Best-Time, Best-Weather-Länder haben keine eigene FAQ — verschenkte Rich-Results auf Top-Einstiegs-URLs. <code>faqLd</code> + sichtbare <code>FaqList</code> analog zu den Detailseiten ergänzen.</p><div class="files">RegionHub · Country · countries · beach/ski/best-time-Hubs · BestWeather.tsx</div></div></div>

@@ -1,6 +1,7 @@
 import { HourlyStrip } from "@/components/dashboard/HourlyStrip";
 import { HourlyTable } from "@/components/dashboard/HourlyTable";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
+import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
@@ -36,6 +37,9 @@ export default async function HourlyPage() {
   return (
     <div className="pb-6">
       <ViewJsonLd view="hourly" />
+      {/* The single localized <h1> for this view — /hourly was the only app-view missing
+          PageHeading (the others all render it), so it shipped H1-less HTML. */}
+      <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" />
       {/* Crawlable intro + FAQ live OUTSIDE the DashboardGate (which geolocation-gates
           the live strip/table on the client) so they are always in the SSR HTML. */}
       <ViewIntro view="hourly" />

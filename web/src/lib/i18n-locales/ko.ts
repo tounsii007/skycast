@@ -536,6 +536,8 @@ export const ui: Record<string, string> = {
  "page.copilotLoading": "코파일럿 로딩 중…",
  "page.mapTitle": "글로벌 레이더 및 레이어",
  "page.mapDesc": "실시간 강수 레이더와 위성 구름량, 기온·바람 분포를 지구상 어디에서나 확인하세요.",
+ "page.hourlyTitle": "시간별 예보",
+ "page.hourlyDesc": "향후 48시간의 시간별 기온, 강수 확률, 바람 — 전체 표와 CSV 내보내기 포함.",
  "page.travelTitle": "여행 모드",
  "page.travelDesc": "지금 지구상에서 날씨가 가장 좋은 곳을 찾아보세요 — 도시와 해변, 스키 리조트가 실시간으로 순위에 오릅니다. 카드를 탭하면 해당 위치로 설정됩니다.",
  "page.outlookTitle": "국가 전망",
