@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.42.0
+- Climate screen: new **Best time to visit** section — a 12-month travel-comfort
+  strip scored from the climate normals (temperature-comfort + rainfall, mirroring
+  the web BestTimeView), with the best month(s) starred and an ideal/off-season
+  legend. Shared `evalMonths`/`bestMonths` domain + unit tests. Localized band
+  labels + heading in all 34 languages, reused from the web's reviewed best-time
+  strings.
+
 ## 1.41.0
 - AI screen: new **Activities** strip — scores the current conditions for
   hiking, running, cycling, camping and grilling (0–100, with a band), mirroring

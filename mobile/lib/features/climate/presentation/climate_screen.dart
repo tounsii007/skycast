@@ -15,6 +15,7 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/climate_data.dart';
+import '../domain/best_time.dart';
 
 class ClimateScreen extends ConsumerWidget {
   const ClimateScreen({super.key});
@@ -55,6 +56,8 @@ class ClimateScreen extends ConsumerWidget {
               _anomalyHero(l, c, units),
               const SizedBox(height: 12),
               _normals(l, c, units),
+              const SizedBox(height: 12),
+              _bestTime(l, c),
               const SizedBox(height: 12),
               _degreeDays(l, c),
               const SizedBox(height: 12),
@@ -109,6 +112,79 @@ class ClimateScreen extends ConsumerWidget {
       ]),
     );
   }
+
+  // "Best time to visit" — per-month travel-comfort bands from the climate
+  // normals (mirrors the web BestTimeView), with the best month(s) starred.
+  Widget _bestTime(AppLocalizations l, ClimateData c) {
+    final evals = evalMonths(c.monthlyTempNormal, c.monthlyPrecipNormal);
+    final best = bestMonths(evals).toSet();
+    if (best.isEmpty) return const SizedBox.shrink();
+    Color bandColor(VisitBand b) => switch (b) {
+          VisitBand.ideal => AppColors.success,
+          VisitBand.good => AppColors.accent,
+          VisitBand.fair => AppColors.warning,
+          VisitBand.avoid => AppColors.inkDim,
+        };
+    String monShort(int m) => DateFormat.MMM().format(DateTime(2024, m + 1));
+    final bestNames = [for (final m in best) monShort(m)].join(', ');
+    return GlassCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SectionLabel(l.t('bt.heading')),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            for (final e in evals)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 1.5),
+                  child: Column(
+                    children: [
+                      Container(
+                        height: 26,
+                        decoration: BoxDecoration(
+                          color: bandColor(e.band).withValues(alpha: e.temp == null ? 0.15 : 0.9),
+                          borderRadius: BorderRadius.circular(5),
+                          border: best.contains(e.month)
+                              ? Border.all(color: AppColors.ink, width: 1.4)
+                              : null,
+                        ),
+                        alignment: Alignment.center,
+                        child: best.contains(e.month)
+                            ? const Icon(Icons.star_rounded, size: 13, color: Colors.white)
+                            : null,
+                      ),
+                      const SizedBox(height: 3),
+                      Text(monShort(e.month).substring(0, 1),
+                          style: TextStyle(fontSize: 9, color: AppColors.inkDim)),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(children: [
+          Icon(Icons.star_rounded, size: 16, color: AppColors.success),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(bestNames,
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
+          ),
+          _bandDot(l.t('bt.ideal'), AppColors.success),
+          _bandDot(l.t('bt.avoid'), AppColors.inkDim),
+        ]),
+      ]),
+    );
+  }
+
+  Widget _bandDot(String label, Color color) => Padding(
+        padding: const EdgeInsets.only(left: 10),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+          const SizedBox(width: 4),
+          Text(label, style: TextStyle(fontSize: 10, color: AppColors.inkDim)),
+        ]),
+      );
 
   Widget _degreeDays(AppLocalizations l, ClimateData c) => Row(children: [
         Expanded(child: _stat(l.t('clim.hdd'), c.hdd.round().toString(), AppColors.danger)),
