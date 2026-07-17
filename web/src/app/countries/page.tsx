@@ -10,6 +10,7 @@ import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd, itemListLd, webPageLd, faqLd } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
+import Link from "next/link";
 import { CountriesExplorer } from "@/components/seo/CountriesExplorer";
 import { FaqList } from "@/components/seo/FaqList";
 
@@ -22,6 +23,10 @@ const COUNTRIES_FAQ = [
   {
     q: "How do I find the weather for a specific country?",
     a: "Search by name or filter by continent above, then open any country for its city grid and forecasts. From there every city has its own live weather, air quality and pollen page.",
+  },
+  {
+    q: "Should I use the country list or the cities directory?",
+    a: "Use this country list to start from a nation and drill down to its cities, regions and airports. If you already know the city you want, the cities directory jumps straight to it — the two are complementary entry points into the same forecasts.",
   },
   {
     q: "Where does the weather data come from?",
@@ -87,6 +92,12 @@ export default async function CountriesPage() {
       <div className="mt-5">
         <FaqList faqs={COUNTRIES_FAQ} lang="en" />
       </div>
+      {/* Role-clarifying cross-link → distinguishes this country-first hub from the
+          city-first /cities directory (reduces internal browse-intent cannibalisation). */}
+      <p className="mt-5 text-sm text-ink-soft">
+        Know the city already? Jump straight to it in the{" "}
+        <Link href="/cities" className="font-medium text-brand hover:underline">cities directory</Link>.
+      </p>
     </>
   );
 }

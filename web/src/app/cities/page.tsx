@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -75,6 +76,12 @@ export default async function CitiesDirectoryPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <CitiesDirectory groups={groups} popular={popular} />
+      {/* Role-clarifying cross-link → distinguishes this city-first directory from the
+          country-first /countries hub (reduces internal browse-intent cannibalisation). */}
+      <p className="mt-5 text-sm text-ink-soft">
+        Prefer to start from a whole country? Browse{" "}
+        <Link href="/countries" className="font-medium text-brand hover:underline">weather by country</Link>.
+      </p>
     </>
   );
 }
