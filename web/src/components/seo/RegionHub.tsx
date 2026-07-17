@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { citiesInRegion, type ResolvedRegion } from "@/lib/db/seo";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -14,7 +14,10 @@ import { FaqList } from "@/components/seo/FaqList";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang: PageLang }) {
-  const country = countryName(region.countryCode);
+  // Localize the COUNTRY name for the page language (breadcrumb + H1 + FAQ) — it was the
+  // English countryName even on /<lang>/ routes, mixing e.g. German copy with "Germany".
+  // The admin1 region NAME stays as resolved (no localized admin1 table yet).
+  const country = localizedCountry(region.countryCode, lang, countryName(region.countryCode));
   const cities = await citiesInRegion(region.countryCode, region.regionSlug, 80);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const vars = { region: region.regionName, country };
