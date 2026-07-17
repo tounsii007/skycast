@@ -1,0 +1,1 @@
+vreme,radar meteo,prognoza meteo,radar ploaie,hartă meteo,calitatea aerului,polen,vreme AI

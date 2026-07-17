@@ -1,0 +1,6 @@
+Novinky v tejto verzii:
+• Nowcast zrážok po minútach — uvidíte, kedy dážď začne a skončí
+• Rýchlejšie a spoľahlivejšie predpovede
+• Vylepšené rozhranie, plynulejšie animácie, lepšia prístupnosť
+• 34 jazykov a množstvo opráv
+Ďakujeme, že používate Weathervio!

@@ -1,0 +1,1 @@
+weather,weather radar,weather forecast,hourly forecast,rain radar,weather map,air quality,pollen

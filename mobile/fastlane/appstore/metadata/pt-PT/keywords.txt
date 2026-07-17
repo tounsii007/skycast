@@ -1,0 +1,1 @@
+tempo,radar meteorológico,previsão do tempo,radar de chuva,mapa do tempo,qualidade do ar,pólen

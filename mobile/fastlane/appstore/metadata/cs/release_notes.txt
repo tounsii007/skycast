@@ -1,0 +1,6 @@
+Novinky v této verzi:
+• Nowcast srážek po minutách — uvidíte, kdy déšť začne a skončí
+• Rychlejší a spolehlivější předpovědi
+• Vylepšené rozhraní, plynulejší animace, lepší přístupnost
+• 34 jazyků a mnoho oprav
+Děkujeme, že používáte Weathervio!

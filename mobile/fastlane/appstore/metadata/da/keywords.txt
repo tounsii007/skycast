@@ -1,0 +1,1 @@
+vejr,vejrradar,vejrudsigt,regnradar,vejrkort,luftkvalitet,pollen,AI-vejr,vejrwidget,vejrvarsel

@@ -1,0 +1,26 @@
+Önceden düşünen tahmin — canlı radar, yapay zekâ ve profesyonel doğruluk.
+
+Weathervio, ham hava durumu verilerini güvenebileceğiniz kararlara dönüştürür. Hiper yerel saatlik ve 15 günlük tahmin, tam ekran animasyonlu yağmur radarı, hava kalitesi ve polen, şiddetli hava uyarıları ve gökyüzünün ne yapacağını açıklayan bir yapay zekâ yardımcısı — dünyanın her yerinde, 34 dilde, ücretsiz.
+
+GÖKYÜZÜNÜN SİZE SÖYLEYEBİLECEĞİ HER ŞEY
+• Canlı hava radarı — 8 harita stilinde animasyonlu yağmur, bulut, sıcaklık ve rüzgâr
+• Saatlik ve 15 günlük tahmin — kesin, hiper yerel, hissedilen sıcaklık ve yağmur olasılığıyla
+• Dakika dakika nowcast — tam bulunduğunuz yerde «12 dk sonra yağmur»
+• Yapay zekâ hava yardımcısı — her şeyi sorun, net bir yanıt alın
+• Hava kalitesi ve polen — AQI (AB), 24 saatlik eğilim ve 4 günlük polen tahmini
+• Şiddetli hava uyarıları — resmi uyarılar + akıllı anlık bildirimler
+• Seyahat ve keşif — şehirlerde, plajlarda ve kayak merkezlerinde en iyi havayı bulun
+• Şehirleri karşılaştır — yola çıkmadan önce iki yeri yan yana görün
+• Pro tahminler — güneş, rüzgâr enerjisi, havacılık, tarım, yangın ve fırtına riski
+• Tarihsel iklim ve uzun vadeli görünüm — rekorlar ve gelecek mevsim
+• Ana ekran widget’ı — havanız bir bakışta, her zaman güncel
+• Şık tasarım — glassmorphism arayüz, açık ve koyu, havaya tepki veren arka planlar
+
+HERKES İÇİN, HER YERDE
+• Dünya çapında kapsam — başkentten köyünüze milyonlarca yer
+• 34 dil, sağdan sola yazım için tam destekle
+• %100 ücretsiz — havayı görmek için hesap gerekmez
+
+Önce gizlilik: yalnızca kaba konum, izleme yok, peşinizden gelen reklam yok. Konumunuz yalnızca tahmininizi almak için uygulamadan çıkar.
+
+Weathervio’yu indirin, gökyüzü sizi bir daha asla şaşırtmasın.

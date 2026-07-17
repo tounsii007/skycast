@@ -1,0 +1,26 @@
+Prognosen som tänker framåt — live-radar, AI och proffsig precision.
+
+Weathervio förvandlar rå väderdata till beslut du kan lita på. Hyperlokal prognos per timme och 15 dagar, en helskärms animerad regnradar, luftkvalitet och pollen, varningar för hårt väder och en AI-copilot som förklarar vad himlen är på väg att göra — var som helst på jorden, på 34 språk, gratis.
+
+ALLT SOM HIMLEN KAN BERÄTTA
+• Live väderradar — animerat regn, moln, temperatur och vind på 8 kartstilar
+• Prognos per timme & 15 dagar — exakt, hyperlokal, med känns-som och regnrisk
+• Nowcast minut för minut — «regn om 12 min», precis där du står
+• AI-vädercopilot — fråga vad som helst och få ett tydligt svar
+• Luftkvalitet & pollen — EU-AQI, 24-timmarstrend och 4-dygns pollenprognos
+• Varningar för hårt väder — officiella varningar + smarta pushnotiser
+• Resa & utforska — hitta bästa vädret i städer, på stränder och skidorter
+• Jämför städer — två platser sida vid sida innan du åker
+• Pro-prognoser — sol, vindkraft, flyg, jordbruk, brand- och åskrisk
+• Historiskt klimat & långtidsutsikt — rekord och säsongen som kommer
+• Widget på hemskärmen — ditt väder med en blick, alltid aktuellt
+• Vackert utformad — glassmorphism-gränssnitt, ljust & mörkt, väderreaktiva bakgrunder
+
+GJORD FÖR ALLA, ÖVERALLT
+• Global täckning — miljontals platser, från huvudstaden till din by
+• 34 språk, med fullt stöd för höger-till-vänster
+• 100 % gratis — inget konto för att kolla vädret
+
+Integritet först: bara ungefärlig plats, ingen spårning, inga annonser som följer dig. Din plats lämnar bara appen för att hämta din prognos.
+
+Ladda ner Weathervio och bli aldrig överraskad av himlen igen.

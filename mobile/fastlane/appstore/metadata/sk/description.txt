@@ -1,0 +1,26 @@
+Predpoveď, ktorá myslí dopredu — živý radar, AI a profesionálna presnosť.
+
+Weathervio mení surové meteorologické dáta na rozhodnutia, na ktoré sa môžete spoľahnúť. Hyperlokálna hodinová a 15-dňová predpoveď, celoobrazovkový animovaný zrážkový radar, kvalita ovzdušia a peľ, výstrahy pred nebezpečným počasím a AI kopilot, ktorý vysvetlí, čo obloha práve chystá — kdekoľvek na svete, v 34 jazykoch, zadarmo.
+
+VŠETKO, ČO VÁM OBLOHA MÔŽE POVEDAŤ
+• Živý radar počasia — animované zrážky, oblačnosť, teplota a vietor v 8 štýloch mapy
+• Hodinová a 15-dňová predpoveď — presná, hyperlokálna, s pocitovou teplotou a pravdepodobnosťou dažďa
+• Nowcast po minútach — „dážď o 12 min" presne tam, kde stojíte
+• AI kopilot počasia — spýtajte sa na čokoľvek a dostanete zrozumiteľnú odpoveď
+• Kvalita ovzdušia a peľ — AQI (EÚ), 24-hodinový trend a 4-dňová peľová predpoveď
+• Výstrahy pred nebezpečným počasím — oficiálne výstrahy + inteligentné upozornenia
+• Cestovanie a objavovanie — nájdite najlepšie počasie v mestách, na plážach a lyžiarskych strediskách
+• Porovnanie miest — dve miesta vedľa seba, kým vyrazíte
+• Predpovede Pro — solár, veterná energia, letectvo, poľnohospodárstvo, riziko požiarov a búrok
+• Historická klíma a dlhodobý výhľad — rekordy a nadchádzajúca sezóna
+• Widget na domovskej obrazovke — počasie na prvý pohľad, vždy aktuálne
+• Krásny dizajn — glassmorphism rozhranie, svetlé aj tmavé, pozadie reagujúce na počasie
+
+PRE KAŽDÉHO, VŠADE
+• Celosvetové pokrytie — milióny miest, od hlavného mesta po vašu dedinu
+• 34 jazykov, s plnou podporou písania sprava doľava
+• 100 % zadarmo — na zistenie počasia netreba účet
+
+Súkromie na prvom mieste: len približná poloha, žiadne sledovanie, žiadne reklamy, ktoré vás prenasledujú. Vaša poloha opúšťa aplikáciu iba na načítanie predpovede.
+
+Stiahnite si Weathervio a obloha vás už nikdy neprekvapí.

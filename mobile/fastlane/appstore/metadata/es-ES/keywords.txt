@@ -1,0 +1,1 @@
+tiempo,radar del tiempo,pronóstico del tiempo,radar de lluvia,mapa del tiempo,calidad del aire,polen

@@ -1,0 +1,1 @@
+počasí,radar počasí,předpověď počasí,radar srážek,mapa počasí,kvalita ovzduší,pyly,AI počasí
