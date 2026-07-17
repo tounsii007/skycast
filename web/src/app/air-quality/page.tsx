@@ -1,10 +1,29 @@
-import type { Metadata } from "next";
-import { LocationRedirect } from "@/components/seo/LocationRedirect";
+import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { LocalCityCta } from "@/components/seo/LocalCityCta";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
-// Menu entry → redirects to the air-quality page for the user's current city. noindex: this
-// is a personal redirect shell, not a canonical SEO URL (those live at /air-quality/<…>).
-export const metadata: Metadata = { robots: { index: false, follow: false } };
-
+// Crawlable air-quality hub (hardened like /pollen, /severe). Was a noindex LocationRedirect
+// shell → now an indexable "air quality index" landing page: SSR intro + FAQ + WebApplication/
+// FAQPage/Breadcrumb JSON-LD + explore links into the per-city /air-quality pages. The visitor's
+// local page is one tap away via LocalCityCta (a link, NOT an auto-redirect, so the hub stays
+// indexable).
 export default function AirQualityIndexPage() {
-  return <LocationRedirect kind="air-quality" />;
+  return (
+    <div className="pb-6">
+      <ViewJsonLd view="air-quality" />
+      <ViewBreadcrumb titleKey="page.airQualityTitle" className="mb-2" />
+      <PageHeading titleKey="page.airQualityTitle" descKey="page.airQualityDesc" />
+      <LocalCityCta kind="air-quality" labelKey="page.airQualityLocalCta" />
+      <ViewIntro view="air-quality" />
+      <AdBanner />
+      <AdMobileBanner />
+      <ViewFaq view="air-quality" />
+      <ViewExplore view="air-quality" />
+    </div>
+  );
 }

@@ -104,6 +104,7 @@ export default async function HistoryPage({ params }: Props) {
   const faqs = [
     { q: `What has the weather been like in ${city.name} recently?`, a: summary },
     { q: `How much has it rained in ${city.name} in the last 3 weeks?`, a: `${city.name} has had ${round(t.totalPrecip)} mm of rain over the last ${h.days.length} days.` },
+    { q: `Where can I find long-term or all-time weather history for ${city.name}?`, a: `This page covers the last three weeks day by day. For the long-term picture — month-by-month averages and the hottest, coldest and wettest days on record over decades — see the climate page for ${city.name}, built from ERA5 reanalysis.` },
   ];
   const historyPath = cityPath(city).replace("/weather/", "/history/");
   const ld = jsonLdScript([
@@ -165,9 +166,10 @@ export default async function HistoryPage({ params }: Props) {
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">More for {city.name}</h2>
+        <p className="mt-1 max-w-3xl text-sm text-ink-soft">This page covers the last three weeks. For month-by-month averages and all-time records over decades, open the climate page.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={cityPath(city)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather forecast</Link>
-          <Link href={`/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Climate</Link>
+          <Link href={`/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">Climate &amp; all-time records &rarr;</Link>
         </div>
       </section>
       <AdInArticle />

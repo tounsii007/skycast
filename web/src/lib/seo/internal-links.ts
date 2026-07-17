@@ -89,6 +89,12 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/climate", label: "Climate averages" },
     { href: "/hourly", label: "Hourly forecast" },
   ],
+  "air-quality": [
+    { href: "/pollen", label: "Pollen forecast" },
+    { href: "/severe", label: "Severe weather" },
+    { href: "/hourly", label: "Hourly forecast" },
+    { href: "/map", label: "Live radar map" },
+  ],
   history: [
     { href: "/climate", label: "Climate averages" },
     { href: "/outlook", label: "16-day outlook" },

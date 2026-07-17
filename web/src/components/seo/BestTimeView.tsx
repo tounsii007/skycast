@@ -462,8 +462,9 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
 
       <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading", { country: localizedCountry(p.countryCode, lang) })} lang={lang} countryCode={p.countryCode} excludeSlug={p.slug} />
       <NearbyCityLink lat={p.lat} lon={p.lon} countryCode={p.countryCode} lang={lang} prefix={prefix} />
-      <AdInArticle />
       <FaqList faqs={faqs} />
+      {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
+          density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}
       <AdBanner />
       <AdMobileBanner />
       <div className="flex flex-wrap gap-2">

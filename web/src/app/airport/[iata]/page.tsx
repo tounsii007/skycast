@@ -123,6 +123,7 @@ export default async function AirportWeatherPage({ params }: Props) {
     { q: `What is the current flight category at ${a.name} Airport (${a.iata})?`, a: `Conditions are currently ${cat} — ${CAT_DESC[cat]}, estimated from model visibility, cloud ceiling, wind and cloud cover (not an official METAR/TAF).` },
     { q: `What is the weather at ${a.name} Airport right now?`, a: summary },
     { q: `Where is ${a.name} Airport located?`, a: `${a.name} Airport (${a.iata}) is in ${country}${nearCity ? `, near ${nearCity.name}` : ""}.` },
+    { q: "What is the difference between a METAR and a TAF?", a: "A METAR is the current observed weather report at an airport, updated about hourly; a TAF is the airport's official forecast for roughly the next 24–30 hours. Both are issued by aviation authorities — this page shows a model-based estimate for planning, so always read the official METAR and TAF before flight." },
   ];
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
   const ldFull = jsonLdScript([
