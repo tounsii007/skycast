@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { SEO_LANGS } from "./i18n-seo";
 import { HUB_FAQ_LOCALES } from "./hub-faq-locales";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
+import { hubStrings } from "./hub-i18n";
+import { ps } from "./i18n-seo-pages";
 
 // The new FAQ/source strings (v1.9.21) must be NATIVELY translated for every SEO language,
 // not left to EN fallback. EN + DE live inline (hub-i18n BASE / i18n-seo-pages EN+de), so the
@@ -47,6 +49,22 @@ describe("FAQ locale coverage — every SEO language natively translated", () =>
       if (!v) continue; // presence covered by the test above
       for (const t of tokens) expect(v.includes(t), `${lang} ${k} dropped ${t}`).toBe(true);
     }
+  });
+
+  it.each(LANGS)("end-to-end: hubStrings(%s) resolves the localized FAQ (not EN fallback)", (lang) => {
+    // Verifies the merge in hub-i18n actually exposes HUB_FAQ_LOCALES — resolved string
+    // must equal the module's value, not the English one.
+    expect(hubStrings(lang)("beach.faqQ1")).toBe(HUB_FAQ_LOCALES[lang]["beach.faqQ1"]);
+    expect(hubStrings(lang)("ski.faqA2")).toBe(HUB_FAQ_LOCALES[lang]["ski.faqA2"]);
+  });
+
+  it.each(LANGS)("end-to-end: ps(%s) resolves the localized secondary FAQ + interpolates", (lang) => {
+    // ps() merge in i18n-seo-pages must expose SECONDARY_FAQ_LOCALES, and {country} must
+    // interpolate (so the placeholder survived translation and the accessor substitutes it).
+    const out = ps(lang, "best.faqQ1", { country: "Testland" });
+    expect(out).toContain("Testland");
+    expect(out).not.toContain("{country}");
+    expect(ps(lang, "aqi.source")).toBe(SECONDARY_FAQ_LOCALES[lang]["aqi.source"]);
   });
 
   it("neither module contains en or de (those live inline)", () => {
