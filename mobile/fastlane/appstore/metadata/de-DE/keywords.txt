@@ -1,0 +1,1 @@
+Wetter,Wetterradar,Wettervorhersage,Regenradar,Wetter App,Wetterkarte,Luftqualität,Pollen,KI Wetter

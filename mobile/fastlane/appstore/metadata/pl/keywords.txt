@@ -1,0 +1,1 @@
+pogoda,radar pogody,prognoza pogody,radar deszczu,mapa pogody,jakość powietrza,pyłki,pogoda AI

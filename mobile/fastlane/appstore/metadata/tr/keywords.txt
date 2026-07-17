@@ -1,0 +1,1 @@
+hava durumu,hava radarı,hava tahmini,yağmur radarı,hava haritası,hava kalitesi,polen,yapay zekâ hava

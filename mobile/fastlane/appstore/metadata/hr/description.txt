@@ -1,0 +1,26 @@
+Prognoza koja misli unaprijed — radar uživo, AI i profesionalna preciznost.
+
+Weathervio pretvara sirove meteorološke podatke u odluke na koje se možete osloniti. Hiperlokalna satna i 15-dnevna prognoza, animirani radar kiše preko cijelog zaslona, kvaliteta zraka i pelud, upozorenja na olujno vrijeme i AI pomoćnik koji objašnjava što nebo namjerava — bilo gdje na svijetu, na 34 jezika, besplatno.
+
+SVE ŠTO VAM NEBO MOŽE REĆI
+• Radar vremena uživo — animirana kiša, oblaci, temperatura i vjetar u 8 stilova karte
+• Satna i 15-dnevna prognoza — precizna, hiperlokalna, s osjetom topline i vjerojatnošću kiše
+• Nowcast iz minute u minutu — «kiša za 12 min» točno ondje gdje stojite
+• AI pomoćnik za vrijeme — pitajte bilo što i dobijte jasan odgovor
+• Kvaliteta zraka i pelud — AQI (EU), 24-satni trend i 4-dnevna prognoza peluda
+• Upozorenja na olujno vrijeme — službena upozorenja + pametne obavijesti
+• Putovanja i istraživanje — pronađite najbolje vrijeme u gradovima, na plažama i skijalištima
+• Usporedba gradova — dva mjesta jedno uz drugo prije polaska
+• Pro prognoze — solarna, energija vjetra, zrakoplovstvo, poljoprivreda, rizik od požara i oluje
+• Povijesna klima i dugoročni izgled — rekordi i nadolazeća sezona
+• Widget na početnom zaslonu — vaše vrijeme na prvi pogled, uvijek aktualno
+• Lijep dizajn — glassmorphism sučelje, svijetlo i tamno, pozadine koje reagiraju na vrijeme
+
+STVORENO ZA SVE, POSVUDA
+• Svjetska pokrivenost — milijuni mjesta, od glavnog grada do vašeg sela
+• 34 jezika, s punom podrškom za pisanje zdesna nalijevo
+• 100% besplatno — bez računa za provjeru vremena
+
+Prvo privatnost: samo približna lokacija, bez praćenja, bez oglasa koji vas prate. Vaša lokacija napušta aplikaciju samo radi dohvaćanja prognoze.
+
+Preuzmite Weathervio i neka vas nebo više nikad ne iznenadi.

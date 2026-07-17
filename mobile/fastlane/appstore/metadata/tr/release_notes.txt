@@ -1,0 +1,6 @@
+Bu sürümde yenilikler:
+• Dakika dakika yağmur nowcast — yağmurun ne zaman başlayıp biteceğini görün
+• Daha hızlı, daha sağlam tahminler
+• İyileştirilmiş arayüz, daha akıcı animasyonlar, daha iyi erişilebilirlik
+• 34 dil ve birçok düzeltme
+Weathervio’yu kullandığınız için teşekkürler!

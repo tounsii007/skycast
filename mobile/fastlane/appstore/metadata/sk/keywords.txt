@@ -1,0 +1,1 @@
+počasie,radar počasia,predpoveď počasia,zrážkový radar,mapa počasia,kvalita ovzdušia,peľ,AI počasie

@@ -1,0 +1,6 @@
+Mới trong phiên bản này:
+• Nowcast mưa theo từng phút — biết chính xác khi nào mưa bắt đầu và ngừng
+• Dự báo nhanh hơn, ổn định hơn
+• Giao diện tinh chỉnh, chuyển động mượt hơn, dễ tiếp cận hơn
+• 34 ngôn ngữ và nhiều sửa lỗi
+Cảm ơn bạn đã dùng Weathervio!

@@ -1,0 +1,1 @@
+időjárás,időjárás-radar,időjárás-előrejelzés,csapadékradar,időjárás-térkép,levegőminőség,pollen

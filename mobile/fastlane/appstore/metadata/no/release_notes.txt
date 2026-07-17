@@ -1,0 +1,6 @@
+Nytt i denne versjonen:
+• Regn-nowcast minutt for minutt — se når regnet begynner og slutter
+• Raskere, mer robuste varsler
+• Forfinet grensesnitt, mykere animasjoner, bedre tilgjengelighet
+• 34 språk og mange rettelser
+Takk for at du bruker Weathervio!
