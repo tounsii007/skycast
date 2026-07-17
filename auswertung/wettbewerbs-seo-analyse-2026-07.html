@@ -79,6 +79,26 @@ a{color:var(--brand)}
   <p class="grade">Gesamtnote B- / 3 von 5 im Wettbewerbsfeld. Weathervio ist technisch die sauberste und mit Abstand am besten lokalisierte App der Vergleichsgruppe (durchgehend ad-light, valider strukturierter Graph WebApplication/FAQPage/BreadcrumbList, echte 34-Sprachen-Infrastruktur, crawlbare SSR-Intros/FAQ trotz JS-Gate). Das schlägt in reiner On-Page-Qualität weather.com, AccuWeather und die DACH-Portale — aber On-Page-Qualität rankt eine neue Low-DA-Domain nicht auf den autoritätsgesperrten Head-Terms. Der ehrliche Befund: fast alle bewerteten App-Views (dashboard, hourly, outlook, longrange, map) sind Ranking-Chance 2/5, weil sie als englische Einzel-URLs mit EN-only-Self-Canonical genau den einen Vorteil verschenken, der Weathervio von allen unterscheidet — die Mehrsprachigkeit. Der reale, gewinnbare Traffic liegt NICHT in den App-Views, sondern (a) in den programmatischen /maps/[layer]-Landingpages und (b) in den per-City /weather-Varianten (anderer Cluster). Strategie muss lauten: App-Views als Produkt/UX + interne Link-Knoten behandeln, Ranking-Erwartung und Budget auf die lokalisierten Long-Tail-Flächen lenken.</p>
 </section>
 
+<section class="card" style="border-left:4px solid #16a34a">
+  <h2 style="margin-top:0;border:none;padding:0">✔ Remediation umgesetzt (18. Juli 2026)</h2>
+  <p style="font-size:.92rem;color:var(--dim)">Alle <b>code-behebbaren</b> On-Page-/Technik-Schwächen dieses Berichts wurden in 16 Iterationen behoben, in 34 Sprachen nativ lokalisiert, gebaut, deployt und verifiziert. Nicht code-behebbare Punkte (neue Low-DA-Domain, Backlinks, proprietäre Sensoren/METAR, Head-Term-Zero-Click) sind ausgenommen.</p>
+  <ul class="clean" style="columns:2;column-gap:24px">
+    <li><b>/maps/[layer]</b> (beste Chance): Lese-Leitfaden + Daten-Notiz + eigenständige FAQ → 500+ Wörter, FAQ-Duplikat behoben</li>
+    <li><b>air-quality/pollen</b>: Dataset-LD (Dataset-Search-Eignung)</li>
+    <li><b>/pollen + /air-quality</b>: von noindex-Redirect → indexierbare Hubs (Head-Term-Landingpages)</li>
+    <li><b>Home</b>: ImageObject; <b>/outlook/&lt;land&gt;</b>: Pro-Land-Titel/Canonical/H1</li>
+    <li><b>weather-records/history</b>: All-Time-Intent → /climate geroutet</li>
+    <li><b>severe</b>: Warnstufen-Definitionen (Gelb/Orange/Rot)</li>
+    <li><b>climate-city</b>: „Tage pro Jahr", Erwärmungstrend, Methodik (ERA5)</li>
+    <li><b>Footer</b>: alle 5 Maps-Layer site-weit verlinkt</li>
+    <li><b>aviation/airport</b>: METAR/TAF-Definitions-FAQ</li>
+    <li><b>best-time-to-visit</b>: Ad-Dichte/CWV gesenkt</li>
+    <li><b>countries↔cities</b>: Kannibalisierung entschärft (Cross-Links)</li>
+    <li><b>map</b>: „Echtes Radar?"-E-E-A-T-FAQ; <b>beach/ski</b>: 4. FAQ</li>
+  </ul>
+  <p style="font-size:.92rem;color:var(--dim);margin-bottom:0"><b>Offen (Nutzer-Entscheidung):</b> Der größte Hebel — <b>EN-only-Self-Canonical über alle App-Views</b> — erfordert eine Routing-Architektur-Änderung (Locale in URL → lokalisierte SSR + hreflang je App-View); widerspricht der bisherigen bewussten Entscheidung und birgt Regressionsrisiko fürs Canonical/hreflang-Setup. <b>Zurückgestellt (brauchen Datenquelle):</b> beach/ski-Monatsklimatologie + Höhenstufen, AQI-Bodensensoren, Copilot-in-Stadt-Seiten.</p>
+</section>
+
 <h2>Ansichten mit dem größten Vorsprung — beste Ranking-Chance</h2>
 <p style="color:var(--dim);font-size:.92rem;margin-top:0">Diese Ansichten sind gegenüber der Konkurrenz strukturell überlegen und haben in Google die realistisch besten Chancen.</p>
 <div class="adv-grid">
