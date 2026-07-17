@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -19,7 +20,9 @@ export function generateMetadata(): Metadata {
   return {
     title,
     description,
-    alternates: { canonical },
+    // Client-localized, EN-consolidated hub → x-default+en self-cluster (matches /countries,
+    // /about); a bare /compare is the single indexable hub, so no /<lang>/compare alternates.
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
