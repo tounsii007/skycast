@@ -11,10 +11,14 @@ vi.mock("@/lib/api/places", async (importOriginal) => {
 import { allCountriesDetailed as apiCountries } from "@/lib/api/places";
 import { allCountriesDetailed } from "./seo";
 import { COUNTRIES_STATIC } from "@/lib/seo/countries-static";
+import { __clearKvMem } from "@/lib/server/kv-cache";
 
 const api = vi.mocked(apiCountries);
 
-beforeEach(() => api.mockReset());
+// allCountriesDetailed now caches the LIVE result in the shared KV cache (in-memory fallback in
+// tests). Clear it between cases so the live-result case doesn't serve its cached list to the
+// fallback cases (which mock the backend as null/empty).
+beforeEach(() => { api.mockReset(); __clearKvMem(); });
 
 describe("countries-static bundled fallback", () => {
   it("snapshots the full fixed worldwide set with a valid shape", () => {

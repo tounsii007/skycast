@@ -39,29 +39,33 @@ function getClient(): Redis | null {
 const mem = new Map<string, { json: string; exp: number }>();
 const MEM_MAX = 500;
 
-/**
- * Return the cached JSON for `key`, or run `produce()`, cache it for `ttlSeconds`, and return it.
- * Never throws on a cache error — it falls back to running the producer. A producer that throws
- * propagates (nothing is cached), so callers keep their existing try/catch degradation.
- */
-export async function cachedJson<T>(key: string, ttlSeconds: number, produce: () => Promise<T>): Promise<T> {
+/** TEST ONLY: clear the in-memory fallback cache so cases don't leak cached values into each other. */
+export function __clearKvMem(): void {
+  mem.clear();
+}
+
+/** Low-level GET: the cached value for `key`, or null on a miss / any cache error (fail-open). */
+export async function cacheGet<T>(key: string): Promise<T | null> {
   const full = PREFIX + key;
   const r = getClient();
   try {
     if (r) {
       const raw = await r.get(full);
-      if (raw != null) return JSON.parse(raw) as T;
-    } else {
-      const e = mem.get(full);
-      if (e && e.exp > Date.now()) return JSON.parse(e.json) as T;
-      if (e) mem.delete(full);
+      return raw != null ? (JSON.parse(raw) as T) : null;
     }
+    const e = mem.get(full);
+    if (e && e.exp > Date.now()) return JSON.parse(e.json) as T;
+    if (e) mem.delete(full);
+    return null;
   } catch {
-    /* read error → fall through to produce (fail-open) */
+    return null;
   }
+}
 
-  const value = await produce();
-
+/** Low-level SET: cache `value` for `ttlSeconds`. Never throws (a cache write is best-effort). */
+export async function cacheSet<T>(key: string, value: T, ttlSeconds: number): Promise<void> {
+  const full = PREFIX + key;
+  const r = getClient();
   try {
     const json = JSON.stringify(value);
     if (r) {
@@ -74,7 +78,28 @@ export async function cachedJson<T>(key: string, ttlSeconds: number, produce: ()
       mem.set(full, { json, exp: Date.now() + ttlSeconds * 1000 });
     }
   } catch {
-    /* write error → the value is still returned; just not cached */
+    /* best-effort — a write failure just means the next call recomputes */
   }
+}
+
+/**
+ * Return the cached JSON for `key`, or run `produce()`, cache it for `ttlSeconds`, and return it.
+ * Never throws on a cache error — it falls back to running the producer. A producer that throws
+ * propagates (nothing is cached), so callers keep their existing try/catch degradation.
+ *
+ * `shouldCache` gates whether a freshly produced value is stored — pass e.g. a non-empty check so a
+ * transient upstream outage (empty result) is NOT cached for the whole (often long) TTL. Default:
+ * cache everything.
+ */
+export async function cachedJson<T>(
+  key: string,
+  ttlSeconds: number,
+  produce: () => Promise<T>,
+  shouldCache: (v: T) => boolean = () => true,
+): Promise<T> {
+  const hit = await cacheGet<T>(key);
+  if (hit !== null) return hit;
+  const value = await produce();
+  if (shouldCache(value)) await cacheSet(key, value, ttlSeconds);
   return value;
 }

@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import { allCountriesDetailed } from "@/lib/db/seo";
 import { getBriefsSparse } from "@/lib/forecast-server";
+import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd, itemListLd, webPageLd } from "@/lib/seo/jsonld";
@@ -42,7 +43,11 @@ export default async function CountriesPage() {
   // live today min/max — so no country in the grid is ever left without a temperature, which
   // the capped client /api/briefs batch could not guarantee for ~250 coordinates.
   const temps: Record<string, { min: number; max: number; code: number; isDay: boolean }> = {};
-  const briefs = await getBriefsSparse(countries.map((c) => ({ lat: c.lat, lon: c.lon })));
+  // Cache the ~250-country grid briefs in shared Redis for RANK_BRIEFS_TTL (30 min) so the batch
+  // (esp. its MET Norway sweep under a 429) runs at most once per window across all replicas.
+  const briefs = await cachedJson(`grid:countries:${countries.length}`, RANK_BRIEFS_TTL, () =>
+    getBriefsSparse(countries.map((c) => ({ lat: c.lat, lon: c.lon }))),
+  );
   countries.forEach((c, i) => {
     const b = briefs[i];
     if (b) temps[c.cc] = { min: b.tempMin, max: b.tempMax, code: b.weatherCode, isDay: b.isDay };
