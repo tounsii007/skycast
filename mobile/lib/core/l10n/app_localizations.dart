@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'strings_generated.dart';
+import 'activity_strings.dart';
 
 /// Lightweight, codegen-free localization. `context.l10n.t('key')` resolves a
 /// string for the active locale, falling back to English. Dates, times, months
@@ -56,8 +57,10 @@ class AppLocalizations {
   String t(String key) =>
       generatedStrings[code]?[key] ??
       _strings[code]?[key] ??
+      activityStrings[code]?[key] ??
       generatedStrings['en']?[key] ??
       _strings['en']![key] ??
+      activityStrings['en']?[key] ??
       key;
 }
 

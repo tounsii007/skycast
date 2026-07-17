@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.41.0
+- AI screen: new **Activities** strip — scores the current conditions for
+  hiking, running, cycling, camping and grilling (0–100, with a band), mirroring
+  the web `/best-weather-for-<activity>` logic. Shared `activityScore` domain
+  (identical weights to the web) + unit tests + a widget test. Localized activity
+  and band labels in all 34 languages, reused from the web's reviewed strings.
+
 ## 1.40.0
 - Weather map: **isotherms** — thin equal-temperature contour lines (4° bands,
   labelled in your unit) now overlay the temperature field, mirroring the web

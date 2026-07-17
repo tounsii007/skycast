@@ -13,6 +13,7 @@ import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/copilot_backend.dart';
 import '../domain/copilot_engine.dart';
 import 'widgets/recommendations_panel.dart';
+import 'widgets/activities_panel.dart';
 
 class _Msg {
   final String text;
@@ -196,7 +197,13 @@ class _AiScreenState extends ConsumerState<AiScreen> {
                       if (i == 0) {
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 10),
-                          child: CopilotRecommendations(ctx: ctx),
+                          child: Column(
+                            children: [
+                              CopilotRecommendations(ctx: ctx),
+                              const SizedBox(height: 10),
+                              ActivitiesPanel(ctx: ctx),
+                            ],
+                          ),
                         );
                       }
                       return _bubble(_messages[i - 1]);
