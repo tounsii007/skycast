@@ -7,6 +7,9 @@ import { topCitiesOf } from "@/lib/db/seo";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
+import { ogCityImage } from "@/lib/seo/og-url";
+import { cityWeatherPath } from "@/lib/slug";
+import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { trailLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { NewsRanking } from "./NewsRanking";
 import { NewsHeader } from "./NewsHeader";
@@ -16,19 +19,19 @@ export const revalidate = 3600;
 
 const round = (n: number) => Math.round(n);
 
-// Major European cities for the heatwave topic (curated coords keep it independent
-// of a country lookup).
-const EUROPE_CITIES: Array<{ name: string; lat: number; lon: number }> = [
-  { name: "Madrid", lat: 40.42, lon: -3.7 }, { name: "Seville", lat: 37.39, lon: -5.99 }, { name: "Rome", lat: 41.89, lon: 12.51 },
-  { name: "Athens", lat: 37.98, lon: 23.73 }, { name: "Lisbon", lat: 38.72, lon: -9.14 }, { name: "Paris", lat: 48.85, lon: 2.35 },
-  { name: "Berlin", lat: 52.52, lon: 13.4 }, { name: "London", lat: 51.51, lon: -0.13 }, { name: "Vienna", lat: 48.21, lon: 16.37 },
-  { name: "Naples", lat: 40.85, lon: 14.27 }, { name: "Barcelona", lat: 41.39, lon: 2.17 }, { name: "Marseille", lat: 43.3, lon: 5.37 },
-  { name: "Budapest", lat: 47.5, lon: 19.04 }, { name: "Bucharest", lat: 44.43, lon: 26.1 }, { name: "Belgrade", lat: 44.8, lon: 20.47 },
-  { name: "Milan", lat: 45.46, lon: 9.19 }, { name: "Munich", lat: 48.14, lon: 11.58 }, { name: "Hamburg", lat: 53.55, lon: 9.99 },
-  { name: "Warsaw", lat: 52.23, lon: 21.01 }, { name: "Prague", lat: 50.08, lon: 14.44 }, { name: "Amsterdam", lat: 52.37, lon: 4.9 },
-  { name: "Brussels", lat: 50.85, lon: 4.35 }, { name: "Zagreb", lat: 45.81, lon: 15.98 }, { name: "Sofia", lat: 42.7, lon: 23.32 },
-  { name: "Lyon", lat: 45.76, lon: 4.84 }, { name: "Valencia", lat: 39.47, lon: -0.38 }, { name: "Porto", lat: 41.15, lon: -8.61 },
-  { name: "Thessaloniki", lat: 40.64, lon: 22.94 }, { name: "Kraków", lat: 50.06, lon: 19.94 }, { name: "Stockholm", lat: 59.33, lon: 18.07 },
+// Major European cities for the heatwave topic (curated coords + country code keep it
+// independent of a DB lookup while still letting each row link to the city's forecast).
+const EUROPE_CITIES: Array<{ name: string; lat: number; lon: number; cc: string }> = [
+  { name: "Madrid", lat: 40.42, lon: -3.7, cc: "ES" }, { name: "Seville", lat: 37.39, lon: -5.99, cc: "ES" }, { name: "Rome", lat: 41.89, lon: 12.51, cc: "IT" },
+  { name: "Athens", lat: 37.98, lon: 23.73, cc: "GR" }, { name: "Lisbon", lat: 38.72, lon: -9.14, cc: "PT" }, { name: "Paris", lat: 48.85, lon: 2.35, cc: "FR" },
+  { name: "Berlin", lat: 52.52, lon: 13.4, cc: "DE" }, { name: "London", lat: 51.51, lon: -0.13, cc: "GB" }, { name: "Vienna", lat: 48.21, lon: 16.37, cc: "AT" },
+  { name: "Naples", lat: 40.85, lon: 14.27, cc: "IT" }, { name: "Barcelona", lat: 41.39, lon: 2.17, cc: "ES" }, { name: "Marseille", lat: 43.3, lon: 5.37, cc: "FR" },
+  { name: "Budapest", lat: 47.5, lon: 19.04, cc: "HU" }, { name: "Bucharest", lat: 44.43, lon: 26.1, cc: "RO" }, { name: "Belgrade", lat: 44.8, lon: 20.47, cc: "RS" },
+  { name: "Milan", lat: 45.46, lon: 9.19, cc: "IT" }, { name: "Munich", lat: 48.14, lon: 11.58, cc: "DE" }, { name: "Hamburg", lat: 53.55, lon: 9.99, cc: "DE" },
+  { name: "Warsaw", lat: 52.23, lon: 21.01, cc: "PL" }, { name: "Prague", lat: 50.08, lon: 14.44, cc: "CZ" }, { name: "Amsterdam", lat: 52.37, lon: 4.9, cc: "NL" },
+  { name: "Brussels", lat: 50.85, lon: 4.35, cc: "BE" }, { name: "Zagreb", lat: 45.81, lon: 15.98, cc: "HR" }, { name: "Sofia", lat: 42.7, lon: 23.32, cc: "BG" },
+  { name: "Lyon", lat: 45.76, lon: 4.84, cc: "FR" }, { name: "Valencia", lat: 39.47, lon: -0.38, cc: "ES" }, { name: "Porto", lat: 41.15, lon: -8.61, cc: "PT" },
+  { name: "Thessaloniki", lat: 40.64, lon: 22.94, cc: "GR" }, { name: "Kraków", lat: 50.06, lon: 19.94, cc: "PL" }, { name: "Stockholm", lat: 59.33, lon: 18.07, cc: "SE" },
 ];
 
 type Topic = "weather" | "heatwave-europe" | "storm-germany";
@@ -57,12 +60,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = TOPICS[slug];
   const title = `${t.title}`;
   const canonical = `${SITE_URL}/news/${slug}`;
+  // Topic-specific OG card (was the generic site image) — eyebrow marks it as news.
+  const images = ogCityImage(t.title, "", "en", t.title, undefined, "Weather News");
   return {
     title,
     description: t.desc,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description: t.desc, url: canonical, siteName: "Weathervio", type: "article" },
-    twitter: { card: "summary_large_image", title, description: t.desc },
+    openGraph: { title, description: t.desc, url: canonical, siteName: "Weathervio", type: "article", images },
+    twitter: { card: "summary_large_image", title, description: t.desc, images },
   };
 }
 
@@ -79,7 +84,9 @@ export default async function NewsPage({ params }: Props) {
       const briefs = await getBriefsDirect(EUROPE_CITIES.map((c) => ({ lat: c.lat, lon: c.lon })));
       ranked = EUROPE_CITIES.map((c, i) => {
         const b = briefs[i];
-        return b ? { name: c.name, temp: b.temperature, tempMax: b.tempMax, tempMin: b.tempMin, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode } : null;
+        // Link each heat-ranking row to the city's live forecast (was plain text → no
+        // inbound HTML link from the topic page).
+        return b ? { name: c.name, temp: b.temperature, tempMax: b.tempMax, tempMin: b.tempMin, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode, href: cityWeatherPath(c.name, c.cc) } : null;
       }).filter((x): x is NonNullable<typeof x> => x !== null).sort((a, b) => b.temp - a.temp);
     } catch {
       ranked = [];
@@ -100,6 +107,10 @@ export default async function NewsPage({ params }: Props) {
   }
 
   const nowIso = new Date().toISOString(); // live page; refreshed each ISR revalidation
+  // Stable datePublished (the topic's editorial launch) so the article isn't re-"published"
+  // on every ISR revalidation; dateModified tracks the live refresh.
+  const publishedIso = `${CONTENT_EPOCH}T00:00:00.000Z`;
+  const topicImage = ogCityImage(meta.title, "", "en", meta.title, undefined, "Weather News")[0].url;
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "/" }, { name: "News", url: `/news/${slug}` }]),
     {
@@ -108,9 +119,9 @@ export default async function NewsPage({ params }: Props) {
       headline: meta.title,
       description: lead,
       url: `${SITE_URL}/news/${slug}`,
-      datePublished: nowIso,
+      datePublished: publishedIso,
       dateModified: nowIso,
-      image: [`${SITE_URL}/opengraph-image`],
+      image: [topicImage],
       author: { "@type": "Organization", name: "Weathervio", url: SITE_URL },
       publisher: { "@type": "Organization", name: "Weathervio", logo: { "@type": "ImageObject", url: `${SITE_URL}/pwa-icon.svg` } },
     },

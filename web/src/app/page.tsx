@@ -26,7 +26,8 @@ import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { pathHreflang } from "@/lib/seo/i18n-seo";
 import { HomeExplore, homeExploreItems } from "@/components/seo/HomeExplore";
-import { jsonLdScript, itemListLd, webPageLd } from "@/lib/seo/jsonld";
+import { jsonLdScript, itemListLd, webPageLd, softwareAppLd } from "@/lib/seo/jsonld";
+import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 
 const HOME_TITLE = "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide";
 const HOME_DESC =
@@ -53,6 +54,15 @@ export const metadata: Metadata = {
 export default async function DashboardPage() {
   const homeLd = jsonLdScript([
     webPageLd({ path: "", name: HOME_TITLE, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    // WebApplication node so Google understands the homepage IS a free browser weather
+    // tool (the dashboard is client-gated) — the graph previously had only WebPage+ItemList.
+    softwareAppLd({
+      name: SITE_NAME,
+      description: HOME_DESC,
+      path: "",
+      features: ["Live current conditions & radar", "Hourly and 15-day forecast", "Air quality, pollen & UV", "Weather map, alerts & climate records"],
+      dateModified: `${CONTENT_EPOCH}T00:00:00.000Z`,
+    }),
     itemListLd("Weathervio — popular cities and weather tools", await homeExploreItems()),
   ]);
   return (
