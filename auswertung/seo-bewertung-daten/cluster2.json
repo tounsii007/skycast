@@ -1,0 +1,42 @@
+{
+  "cluster": "Gesundheit/Gefahren-Seiten",
+  "pages": [
+    {
+      "name": "Luftqualität – Stadtseite",
+      "route": "/air-quality/<country>/<city>",
+      "type": "SEO-Landing",
+      "scores": { "K1": 2, "K2": 2, "K3": 2, "K4": 2, "K5": 2, "K6": 1, "K7": 2, "K8": 2, "K9": 2, "K10": 2, "K11": 2, "K12": 2, "K13": 2, "K14": 2, "K15": 2, "K16": 2, "K17": 2, "K18": "NA", "K19": 2, "K20": 2, "K21": 2, "K22": 2, "K23": 2, "K24": 2, "K25": 1, "K26": 2, "K27": 2 },
+      "overall": 1.9,
+      "gaps": ["K6: keine sichtbare H2 über AQI-Sektion", "K25: keine Quellen-Attribution (CAMS/EPA)", "K16-Restrisiko: ext===null rendert nur H1+unavailable, kein Client-Rescue"],
+      "quickWins": ["H2 über AQI-Sektion", "Quellenzeile CAMS/Open-Meteo/US-EPA + dateModified", "Client-Retry im ext===null-Zweig"]
+    },
+    {
+      "name": "Pollen – Stadtseite",
+      "route": "/pollen/<country>/<city>",
+      "type": "SEO-Landing",
+      "scores": { "K1": 2, "K2": 2, "K3": 2, "K4": 2, "K5": 2, "K6": 1, "K7": 2, "K8": 2, "K9": 2, "K10": 2, "K11": 2, "K12": 2, "K13": 2, "K14": 2, "K15": 2, "K16": 2, "K17": 2, "K18": "NA", "K19": 2, "K20": 2, "K21": 2, "K22": 2, "K23": 2, "K24": 2, "K25": 1, "K26": 2, "K27": 2 },
+      "overall": 1.9,
+      "gaps": ["K6: keine sichtbare H2 über Dominanz-/Kompositionsblock", "K25: keine CAMS-Attribution", "K23: dateModified=new Date() statt Upstream-Zeit"],
+      "quickWins": ["H2 über Hauptpollensektion", "Quellen-/Methodikzeile CAMS Europe", "dateModified an Upstream-Zeit koppeln"]
+    },
+    {
+      "name": "Unwetter / Severe Weather Center",
+      "route": "/severe",
+      "type": "App-View",
+      "scores": { "K1": 2, "K2": 2, "K3": 2, "K4": 1, "K5": 2, "K6": 2, "K7": 2, "K8": 2, "K9": 2, "K10": 2, "K11": 2, "K12": 2, "K13": 1, "K14": 2, "K15": 1, "K16": 1, "K17": 2, "K18": "NA", "K19": 2, "K20": 2, "K21": 2, "K22": 2, "K23": 1, "K24": 2, "K25": 2, "K26": 2, "K27": 2 },
+      "overall": 1.8,
+      "gaps": ["K16/K15: Gefahren-Board client-gerendert, nur Skelett im SSR", "K13: kein sichtbarer Breadcrumb (nur JSON-LD)", "K4: Self-Canonical /severe, keine echten hreflang, SSR englisch", "K23: kein sichtbarer Freshness-Hinweis"],
+      "quickWins": ["sichtbarer Breadcrumb", "SSR-Statik-Fallback aktiver Warnungen/Definitionen", "sichtbarer Datenstand/Quelle"]
+    },
+    {
+      "name": "Wetter-Extreme (Weather Records)",
+      "route": "/weather-records/<country>",
+      "type": "SEO-Landing",
+      "scores": { "K1": 2, "K2": 2, "K3": 2, "K4": 1, "K5": 2, "K6": 2, "K7": 2, "K8": 2, "K9": 2, "K10": 2, "K11": 2, "K12": 1, "K13": 2, "K14": 2, "K15": 2, "K16": 2, "K17": 2, "K18": "NA", "K19": 2, "K20": 2, "K21": 0, "K22": 0, "K23": 2, "K24": 2, "K25": 1, "K26": 2, "K27": 2 },
+      "overall": 1.7,
+      "gaps": ["K21: komplett hartkodiertes Englisch, keine i18n", "K22: keine FAQ/FAQPage", "K12: Ranking-Städte nur Text, keine Links", "K25: nur generische FreshnessNote"],
+      "quickWins": ["Ranking-Zeilen zu <Link> wandeln (r.slug vorhanden)", "Labels+Summary lokalisieren", "kompakte FAQ + faqLd ergänzen"]
+    }
+  ],
+  "clusterSummary": "AQI + Pollen (per Stadt) sind der starke Kern: voll lokalisiert, tiefer Content, reiches JSON-LD, crawlbares Link-Mesh, nach Retry-/noindex-Fix zuverlässig echter SSR-Inhalt. Rest-Schwächen: fehlende sichtbare H2, keine Quellen-Attribution, kein Client-Rescue im Totalausfall. Severe metadaten-/E-E-A-T-stark, aber Board client-only (Skelett für Crawler), kein sichtbarer Breadcrumb. Weather-Records LD-exzellent, faellt durch hartkodiertes Englisch, fehlende FAQ, nicht-verlinkte Ranking-Staedte ab."
+}
