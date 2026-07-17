@@ -53,7 +53,16 @@ export const metadata: Metadata = {
 
 export default async function DashboardPage() {
   const homeLd = jsonLdScript([
-    webPageLd({ path: "", name: HOME_TITLE, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    webPageLd({
+      path: "",
+      name: HOME_TITLE,
+      dateModified: new Date().toISOString(),
+      inLanguage: "en",
+      // Tie the homepage entity to a concrete 1200×630 branded card (parity with the
+      // per-city pages' primaryImage) so the WebPage graph carries a real ImageObject,
+      // not just the bare OG text card.
+      primaryImage: { url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(SITE_NAME)}&title=${encodeURIComponent(HOME_TITLE)}`, caption: HOME_TITLE, width: 1200, height: 630 },
+    }),
     // WebApplication node so Google understands the homepage IS a free browser weather
     // tool (the dashboard is client-gated) — the graph previously had only WebPage+ItemList.
     softwareAppLd({

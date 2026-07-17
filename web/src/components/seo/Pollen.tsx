@@ -12,7 +12,7 @@ import { getAirExtCached } from "@/lib/seo/air-cached";
 import { AIR_WORLD_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
 import { ACCENTS, tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
-import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { LevelBar } from "@/components/seo/LevelBar";
@@ -132,6 +132,19 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
     ]),
     placeLd(city, prefix),
     webPageLd({ path: `${prefix}/pollen/${slug.join("/")}`, name: `${city.name} Pollen Forecast`, dateModified: updatedIso, inLanguage: BCP47[lang] }),
+    // Dataset LD (parity with /climate) — only when real pollen data exists (outside
+    // CAMS-Europe the page is noindexed, so no empty dataset is ever claimed).
+    ...(hasData
+      ? [datasetLd({
+          name: `${city.name} pollen forecast — daily allergen levels`,
+          description: `Multi-day pollen forecast for ${city.name}, ${country}: grass, birch, alder, mugwort, ragweed and olive pollen concentrations with allergy risk levels, from the CAMS European air-quality model.`,
+          path: `${prefix}/pollen/${slug.join("/")}`,
+          temporalCoverage: `${updatedIso}/${new Date(Date.parse(updatedIso) + 4 * 864e5).toISOString()}`,
+          spatialPlace: `${city.name}, ${country}`,
+          variables: ["Grass pollen (grains/m³)", "Birch pollen (grains/m³)", "Alder pollen (grains/m³)", "Mugwort pollen (grains/m³)", "Ragweed pollen (grains/m³)", "Olive pollen (grains/m³)", "Pollen risk level"],
+          dateModified: updatedIso,
+        })]
+      : []),
     faqLd(faqs),
   ]);
 

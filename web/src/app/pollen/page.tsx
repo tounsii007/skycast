@@ -1,10 +1,29 @@
-import type { Metadata } from "next";
-import { LocationRedirect } from "@/components/seo/LocationRedirect";
+import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { LocalCityCta } from "@/components/seo/LocalCityCta";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
 
-// Menu entry → redirects to the pollen page for the user's current city. noindex: a personal
-// redirect shell, not a canonical SEO URL (those live at /pollen/<…>).
-export const metadata: Metadata = { robots: { index: false, follow: false } };
-
+// Crawlable pollen hub (hardened like /severe, /climate). Was a noindex LocationRedirect
+// shell → now an indexable "pollen forecast" landing page: SSR intro + FAQ + WebApplication/
+// FAQPage/Breadcrumb JSON-LD + explore links into the per-city /pollen pages. The visitor's
+// local page is one tap away via LocalCityCta (a link, NOT an auto-redirect, so the hub
+// itself stays indexable).
 export default function PollenIndexPage() {
-  return <LocationRedirect kind="pollen" />;
+  return (
+    <div className="pb-6">
+      <ViewJsonLd view="pollen" />
+      <ViewBreadcrumb titleKey="page.pollenTitle" className="mb-2" />
+      <PageHeading titleKey="page.pollenTitle" descKey="page.pollenDesc" />
+      <LocalCityCta kind="pollen" labelKey="page.pollenLocalCta" />
+      <ViewIntro view="pollen" />
+      <AdBanner />
+      <AdMobileBanner />
+      <ViewFaq view="pollen" />
+      <ViewExplore view="pollen" />
+    </div>
+  );
 }

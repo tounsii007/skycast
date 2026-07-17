@@ -83,6 +83,12 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/countries", label: "Weather by country" },
     { href: "/outlook", label: "16-day outlook" },
   ],
+  pollen: [
+    { href: "/air-quality", label: "Air quality" },
+    { href: "/severe", label: "Severe weather" },
+    { href: "/climate", label: "Climate averages" },
+    { href: "/hourly", label: "Hourly forecast" },
+  ],
   history: [
     { href: "/climate", label: "Climate averages" },
     { href: "/outlook", label: "16-day outlook" },
@@ -109,10 +115,15 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
   ],
 };
 
-/** Deep-link target for a popular city under a given view. Only /hourly has a per-city
- *  leaf variant; every other view links to the always-valid /weather canonical page. */
+/** Deep-link target for a popular city under a given view. /hourly has a per-city leaf
+ *  variant; the pollen/air-quality hubs point at their own rich per-city SEO pages so the
+ *  hub feeds link equity into the surface it is actually about; every other view links to
+ *  the always-valid /weather canonical page. */
 export function viewCityTarget(view: string, path: string): string {
-  return view === "hourly" ? `${path}/hourly` : path;
+  if (view === "hourly") return `${path}/hourly`;
+  if (view === "pollen") return path.replace("/weather/", "/pollen/");
+  if (view === "air-quality") return path.replace("/weather/", "/air-quality/");
+  return path;
 }
 
 /** Legal/trust cluster (E-E-A-T) shown on every legal page. */

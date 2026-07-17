@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { OutlookView } from "@/components/outlook/OutlookView";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
@@ -6,6 +7,33 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { countryName } from "@/lib/seo/place-format";
+import { viewMetadata } from "@/lib/seo/view-meta";
+
+/** A valid 2-letter slug[0] → its English country name, else "" (bare /outlook or junk). */
+function outlookCountry(slug?: string[]): string {
+  const cc = (slug?.[0] || "").toUpperCase();
+  if (cc.length !== 2) return "";
+  const name = countryName(cc);
+  return name && name.toUpperCase() !== cc ? name : "";
+}
+
+// Per-country metadata: /outlook/<cc> gets a sharp, country-specific title + its own
+// canonical so it can rank for the "<country> 16-day forecast" long-tail; /outlook/<cc>/<day>
+// canonicalises back to /outlook/<cc> (path is built from the cc only, so the day filter
+// never spawns a thin duplicate). Bare /outlook returns {} → inherits the layout hub metadata.
+export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const country = outlookCountry(slug);
+  if (!country) return {};
+  const cc = (slug![0] || "").toLowerCase();
+  return viewMetadata({
+    title: `${country} 16-Day Weather Outlook`,
+    description: `The 16-day weather outlook for ${country}: a country-wide, day-by-day temperature and rain-chance heatmap for the next two weeks.`,
+    path: `/outlook/${cc}`,
+    og: { eyebrow: "16-Day Outlook", title: country, subtitle: "Country-wide two-week trend" },
+  });
+}
 
 /**
  * Country outlook with a shareable URL. The optional catch-all serves:
@@ -22,11 +50,21 @@ export default async function OutlookPage({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug } = await params;
+  const country = outlookCountry(slug);
   return (
     <div className="pb-6">
       <ViewJsonLd view="outlook" />
       <ViewBreadcrumb titleKey="page.outlookTitle" className="mb-2" />
-      <PageHeading titleKey="page.outlookTitle" descKey="page.outlookDesc" className="mb-3" />
+      {/* Country pages carry a distinct, server-rendered heading (named country) so each
+          /outlook/<cc> is genuinely unique crawlable content, not a title-only duplicate. */}
+      {country ? (
+        <header className="mb-3">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{`${country} — 16-Day Weather Outlook`}</h1>
+          <p className="mt-0.5 text-sm text-ink-soft">{`A country-wide, day-by-day temperature and rain-chance heatmap for ${country} over the next two weeks.`}</p>
+        </header>
+      ) : (
+        <PageHeading titleKey="page.outlookTitle" descKey="page.outlookDesc" className="mb-3" />
+      )}
       <ViewIntro view="outlook" />
       <OutlookView routeCc={slug?.[0]} routeDay={slug?.[1]} />
       {/* Ad — below the country outlook heatmap + day cards, never over the map. */}

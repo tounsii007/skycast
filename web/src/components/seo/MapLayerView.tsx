@@ -65,10 +65,15 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
   const desc = t(`${layer}.desc`);
   const blurb = t(`${layer}.blurb`);
   const features = [t(`${layer}.f1`), t(`${layer}.f2`), t(`${layer}.f3`)];
+  const reads = [t(`${layer}.read1`), t(`${layer}.read2`), t(`${layer}.read3`)];
 
+  // Standalone FAQ answers (never the intro text verbatim) so the FAQPage rich
+  // snippet stays eligible and the page carries genuinely unique on-page depth.
   const faqs = [
-    { q: t("faqShowsQ"), a: `${desc} ${blurb}` },
+    { q: t("faqShowsQ"), a: t(`${layer}.faqShowsA`) },
     { q: t("faqLiveQ"), a: t("faqLiveA") },
+    { q: t("faqAccuracyQ", { name }), a: t("faqAccuracyA") },
+    { q: t("faqUpdateQ"), a: t("faqUpdateA") },
   ];
   const inLang = translated ? BCP47[lang as PageLang] : "en";
   const ld = jsonLdScript([
@@ -116,6 +121,24 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
             {f}
           </div>
         ))}
+      </section>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{t("readTitle")}</h2>
+        <p className="mt-1 text-sm text-ink-soft">{t("readIntro")}</p>
+        <ul className="mt-3 space-y-2">
+          {reads.map((r, i) => (
+            <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-ink-soft">
+              <span className="mt-2 size-1.5 shrink-0 rounded-full" style={{ background: s.accent, boxShadow: `0 0 8px ${s.accent}` }} aria-hidden="true" />
+              <span>{r}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="rounded-3xl glass p-5">
+        <h2 className="text-sm font-semibold text-ink">{t("dataTitle")}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t("dataNote", { name })}</p>
       </section>
 
       <section className="rounded-3xl glass p-5" aria-label={t("faqTitle")}>

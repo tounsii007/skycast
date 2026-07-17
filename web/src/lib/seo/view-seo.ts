@@ -298,6 +298,49 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  pollen: {
+    app: {
+      name: "Pollen Forecast",
+      description:
+        "Pollen forecast for any place in Europe: grass, birch, alder, mugwort, ragweed and olive pollen with a clear low-to-high allergy risk and a multi-day outlook.",
+      features: [
+        "Grass, birch, alder, mugwort, ragweed & olive pollen",
+        "Low → very high allergy-risk banding",
+        "Multi-day pollen outlook",
+        "Powered by the CAMS European model",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The pollen forecast shows how much pollen from the main allergenic plants is in the air, so hay-fever sufferers can plan the day around the count instead of being caught out. It covers Europe using the CAMS air-quality model. Three things to check:",
+        groups: [
+          { label: "Which pollen is high", text: "Grass, birch, alder, mugwort, ragweed and olive pollen are tracked separately, so you can see exactly which allergen is driving your symptoms today." },
+          { label: "Today's risk level", text: "Each pollen type is banded from low to very high, turning raw grain counts into an at-a-glance allergy risk you can act on." },
+          { label: "The days ahead", text: "A multi-day outlook shows whether the count is rising or easing, so you can time medication, laundry and outdoor plans." },
+        ],
+      },
+      de: {
+        lead: "Der Pollenflug zeigt, wie viel Pollen der wichtigsten Allergiepflanzen in der Luft ist, damit Heuschnupfen-Geplagte den Tag nach der Belastung planen können, statt überrascht zu werden. Er deckt Europa über das CAMS-Luftqualitätsmodell ab. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Welcher Pollen ist hoch", text: "Gräser-, Birken-, Erlen-, Beifuß-, Ambrosia- und Olivenpollen werden getrennt erfasst, sodass du genau siehst, welches Allergen deine Symptome heute treibt." },
+          { label: "Heutige Risikostufe", text: "Jede Pollenart wird von niedrig bis sehr hoch eingestuft — rohe Pollenzahlen werden zu einem klaren Allergierisiko auf einen Blick." },
+          { label: "Die nächsten Tage", text: "Ein Mehrtages-Ausblick zeigt, ob die Belastung steigt oder nachlässt — ideal, um Medikamente, Wäsche und Outdoor-Pläne zu timen." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "Which pollen types does the forecast cover?", a: "It tracks the main allergenic pollens — grass, birch, alder, mugwort, ragweed and olive — each with its own concentration and risk level, because different people react to different plants." },
+        { q: "How is the pollen risk level worked out?", a: "Grain concentrations from the CAMS European model are banded into low, moderate, high and very high, so you get an actionable risk rather than a raw number that is hard to interpret." },
+        { q: "Where is the pollen forecast available?", a: "Pollen data comes from the CAMS European ensemble, so coverage is strongest across Europe; outside that domain the forecast is not shown rather than guessed." },
+      ],
+      de: [
+        { q: "Welche Pollenarten deckt die Vorhersage ab?", a: "Erfasst werden die wichtigsten Allergiepollen — Gräser, Birke, Erle, Beifuß, Ambrosia und Olive — jeweils mit eigener Konzentration und Risikostufe, da Menschen unterschiedlich auf verschiedene Pflanzen reagieren." },
+        { q: "Wie wird die Pollen-Risikostufe bestimmt?", a: "Die Pollenkonzentrationen des CAMS-Europa-Modells werden in niedrig, mäßig, hoch und sehr hoch eingeteilt, sodass du ein handlungsrelevantes Risiko erhältst statt einer schwer deutbaren Rohzahl." },
+        { q: "Wo ist der Pollenflug verfügbar?", a: "Die Pollendaten stammen aus dem CAMS-Europa-Ensemble, daher ist die Abdeckung in Europa am stärksten; außerhalb dieses Gebiets wird die Vorhersage nicht angezeigt statt geraten." },
+      ],
+    },
+  },
   outlook: {
     app: {
       name: "16-Day Country Outlook",

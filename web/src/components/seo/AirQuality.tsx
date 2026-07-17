@@ -13,7 +13,7 @@ import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { AIR_WORLD_POOL, spreadPool } from "@/lib/air-city-pool";
 import { aqiBand, fmtNum } from "@/lib/units";
-import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { LevelBar } from "@/components/seo/LevelBar";
@@ -127,6 +127,17 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
     ]),
     placeLd(city, prefix),
     webPageLd({ path: `${prefix}/air-quality/${slug.join("/")}`, name: `${city.name} Air Quality`, dateModified: updatedIso, inLanguage: BCP47[lang] }),
+    // Dataset LD (parity with /climate) → Google Dataset Search eligibility + richer
+    // structured data: the live EAQI plus the 24 h pollutant trend behind this page.
+    datasetLd({
+      name: `${city.name} air quality — live European AQI & hourly pollutant concentrations`,
+      description: `Live European Air Quality Index and hourly concentrations of PM2.5, PM10, NO₂, O₃ and SO₂ for ${city.name}, ${country}, including the past 24 hours of trend data.`,
+      path: `${prefix}/air-quality/${slug.join("/")}`,
+      temporalCoverage: `${new Date(Date.parse(updatedIso) - 864e5).toISOString()}/${updatedIso}`,
+      spatialPlace: `${city.name}, ${country}`,
+      variables: ["European Air Quality Index (EAQI)", "PM2.5 (µg/m³)", "PM10 (µg/m³)", "Nitrogen dioxide NO₂ (µg/m³)", "Ozone O₃ (µg/m³)", "Sulphur dioxide SO₂ (µg/m³)"],
+      dateModified: updatedIso,
+    }),
     faqLd(faqs),
   ]);
 
