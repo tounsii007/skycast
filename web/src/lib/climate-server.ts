@@ -160,8 +160,17 @@ export async function getClimateBriefDirect(
 ): Promise<ClimateBrief> {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)},${year}:d`;
   const now = Date.now();
-  const hit = cache.get(key);
+  const isPast = year < new Date().getUTCFullYear();
+  const ttlMs = isPast ? PAST_TTL_MS : TTL_MS;
+  const hit = cache.get(key); // L1 (in-process)
   if (hit && hit.expires > now) return hit.brief;
+  // L2 (shared Redis): a warm brief from another replica / before a restart. This is the heaviest
+  // ERA5 consumer (best-time-to-visit), so sharing it across replicas + restarts matters most here.
+  const shared = await cacheGet<ClimateBrief>(`clim:${key}`);
+  if (shared) {
+    cache.set(key, { brief: shared, expires: now + ttlMs });
+    return shared;
+  }
 
   const currentYear = new Date().getUTCFullYear();
   const yearEnd = year < currentYear ? `${year}-12-31` : new Date().toISOString().slice(0, 10);
@@ -210,7 +219,8 @@ export async function getClimateBriefDirect(
     const oldest = cache.keys().next().value;
     if (oldest !== undefined) cache.delete(oldest);
   }
-  cache.set(key, { brief, expires: now + (year < currentYear ? PAST_TTL_MS : TTL_MS) });
+  cache.set(key, { brief, expires: now + ttlMs }); // L1
+  await cacheSet(`clim:${key}`, brief, isPast ? PAST_REDIS_TTL_S : Math.floor(TTL_MS / 1000)); // L2 (best-effort)
   return brief;
 }
 
