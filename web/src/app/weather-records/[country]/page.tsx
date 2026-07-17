@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { countryName, countrySlug, citySlug } from "@/lib/seo/place-format";
 import { countryCodeForSlug, topCitiesOf, allCountrySlugs } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { getBriefsDirect } from "@/lib/forecast-server";
+import { getBriefsSparse } from "@/lib/forecast-server";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS, tint } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
@@ -57,7 +57,9 @@ export default async function WeatherRecordsPage({ params }: Props) {
 
   let scored: Array<{ name: string; slug: string; temp: number; wind: number; precip: number; code: number }> = [];
   try {
-    const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
+    // Gap-tolerant (see BestWeather): getBriefsDirect truncates to the leading contiguous run
+    // under an Open-Meteo 429, collapsing the country record list to 2–3 cities; sparse fills ~all.
+    const briefs = await getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length });
     scored = cities
       .map((c, i) => {
         const b = briefs[i];

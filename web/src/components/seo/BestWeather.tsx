@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUp, Droplet, Trophy, Wind } from "lucide-react";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
-import { getBriefsDirect } from "@/lib/forecast-server";
+import { getBriefsSparse } from "@/lib/forecast-server";
 import { weatherScore } from "@/lib/seo/weather-score";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -43,7 +43,12 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
     temp: number; tempMin: number; tempMax: number; code: number; isDay: boolean; windSpeed: number; precip: number; score: number;
   }> = [];
   try {
-    const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
+    // getBriefsSparse (NOT getBriefsDirect): index-aligned + GAP-TOLERANT. When Open-Meteo is
+    // 429-throttled, getBriefsDirect's MET Norway fallback returns only the leading CONTIGUOUS run
+    // of successes, so the whole country ranking collapsed to the first 2–3 cities — and that got
+    // ISR-cached (Tunisia showed only Sfax + Tunis). Sparse falls back to a per-point MET Norway
+    // sweep that fills ~every city, so the full country ranking survives a throttle. Never throws.
+    const briefs = await getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: N });
     ranked = cities
       .map((city, i) => {
         const b = briefs[i];
