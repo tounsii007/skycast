@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.43.0
+- Explore: five new **activity rankings** — sort the travel list by the best
+  cities for hiking, running, cycling, camping or grilling, using the shared
+  `activityScore` (the same logic as the web verticals). Reuses the localized
+  activity labels; new `sortActivity` + `sortValue` cases with unit tests.
+
 ## 1.42.0
 - Climate screen: new **Best time to visit** section — a 12-month travel-comfort
   strip scored from the climate normals (temperature-comfort + rainfall, mirroring

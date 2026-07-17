@@ -280,6 +280,13 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       (SortCrit.calm, 'sort.calm'),
       (SortCrit.dayHigh, 'sort.dayHigh'),
       (SortCrit.dayLow, 'sort.dayLow'),
+      // Activity rankings (best cities for …) — mirror the web verticals; labels
+      // reuse the localized activity nouns.
+      (SortCrit.hiking, 'atv.hiking'),
+      (SortCrit.running, 'atv.running'),
+      (SortCrit.cycling, 'atv.cycling'),
+      (SortCrit.camping, 'atv.camping'),
+      (SortCrit.grilling, 'atv.grilling'),
     ];
     return SizedBox(
       height: 32,
