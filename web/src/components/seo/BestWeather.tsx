@@ -12,8 +12,9 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { FaqList } from "@/components/seo/FaqList";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { BCP47, isRtlLang } from "@/lib/seo/i18n-seo";
@@ -94,6 +95,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
     );
   }
 
+  const faqs = [1, 2, 3].map((n) => ({ q: ps(lang, `best.faqQ${n}`, { country }), a: ps(lang, `best.faqA${n}`, { country }) }));
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
@@ -102,6 +104,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
     ]),
     itemListLd(`Best weather in ${countryEn}`, ranked.map((r) => ({ name: r.city.name, url: cityPath(r.city) })), prefix, "Descending"),
     webPageLd({ path: `${prefix}/best-weather/${cs}`, name: ps(lang, "best.h1", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+    faqLd(faqs),
   ]);
 
   return (
@@ -204,6 +207,8 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
         })}
       </ol>
       <p className="text-[11px] text-ink-dim">{ps(lang, "best.scoreNote")}</p>
+      {/* FAQ — crawlable Q&A matching the faqLd() above (Rich-Result on the ranking hub). */}
+      <FaqList faqs={faqs} lang={lang} />
       {/* Pre-footer ad — after the full ranking list. */}
       <AdBanner />
       <AdMobileBanner />

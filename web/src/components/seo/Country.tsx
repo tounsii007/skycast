@@ -7,11 +7,12 @@ import { topCitiesOf, regionsOf } from "@/lib/db/seo";
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
 import { airportsOf, airportPath } from "@/lib/seo/airports";
-import { trailLd, countryLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, countryLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { CountryCities } from "@/components/seo/CountryCities";
+import { FaqList } from "@/components/seo/FaqList";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -38,6 +39,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
   const regions = await regionsOf(countryCode, 24);
   const airports = airportsOf(countryCode, 6); // EN-only family; shown on the EN hub
   const prefix = lang === "en" ? "" : `/${lang}`;
+  const faqs = [1, 2, 3].map((n) => ({ q: ps(lang, `country.faqQ${n}`, { country }), a: ps(lang, `country.faqA${n}`, { country }) }));
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
@@ -52,6 +54,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       prefix,
     ),
     webPageLd({ path: `${prefix}/country/${cs}`, name: `${country} Weather`, dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
+    faqLd(faqs),
   ]);
 
   return (
@@ -126,6 +129,8 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
           </div>
         </section>
       )}
+      {/* FAQ — crawlable Q&A matching the faqLd() above; adds a Rich-Result to the hub. */}
+      <FaqList faqs={faqs} lang={lang} />
       {/* Pre-footer ad — after the country's city/region/airport lists. */}
       <AdBanner />
       <AdMobileBanner />
