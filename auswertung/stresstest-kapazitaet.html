@@ -57,7 +57,7 @@
   <div class="kick">Lasttest · 1 Instanz/App · k6 · direkt am Container</div>
   <h1>Stresstest &amp; maximale parallele Anfragen</h1>
   <div class="sub">Steigende Parallelität (10 → 400 gleichzeitige Sessions) je Endpunkt, <b>direkt am App-Container</b> gemessen (umgeht nginx-Cache + Rate-Limit → rohe App-Kapazität). Bottleneck je Last per Live-<code>docker stats</code> identifiziert. Externe Wetter-API (Open-Meteo) bewusst nicht geflutet — nur self-contained Endpunkte (Postgres / gecachte api).</div>
-  <div class="meta">2026-07-06 · 1 Instanz je App · Docker 10,7 GB / ~8 Kerne · alle Läufe 0 % Fehler</div>
+  <div class="meta">2026-07-06 (App-Container-Kapazität) · <b style="color:var(--good)">aktualisiert 2026-07-17</b> (Voll-Stack HTTPS über nginx + Cache-Optimierung) · k6 · 6-vCPU-VPS-Simulation, 8-Kern-Host</div>
 </header>
 
 <section>
@@ -68,6 +68,103 @@
     <div class="card"><div class="lbl">Gecacht am Edge (nginx)</div><div class="big g">&gt;10k<small> req/s</small></div><div class="hint">Cache-HIT ohne App-Treffer</div></div>
   </div>
   <div class="note"><b>Kernaussage:</b> Die realistische Kapazität hängt fast vollständig am <b>Edge-Cache</b>. Gecachte Inhalte liefert nginx mit &gt;10 000 req/s (kein App-Treffer). Nur <b>unkalte, einzigartige</b> Anfragen treffen die App-Grenzen unten — und die sind pro Container-Kern begrenzt, weil Node single-threaded rendert.</div>
+</section>
+
+<section>
+  <h2 style="margin-top:52px"><span class="n" style="color:var(--good)">17. Juli</span>Voll-Stack-Lasttest über HTTPS (nginx) + Cache-Optimierung</h2>
+  <p>Zweite Messreihe: nicht am App-Container, sondern über den <b>vollen Stack</b> (nginx-TLS → 2 Frontend-Replicas → Java → Postgres/Redis) — also so, wie echte Nutzer treffen. Ziel: „Wie viele parallele Nutzer/Sessions verkraftet die App?" Zwei Flaschenhälse gefunden und behoben; darunter Vorher/Nachher.</p>
+  <div class="cards">
+    <div class="card"><div class="lbl">Statisch HTTPS (300 Sessions)</div><div class="big b">97 %<small> Fehler</small></div><div class="hint">VORHER: nginx-TLS bei 0,3 CPU erdrückt</div></div>
+    <div class="card"><div class="lbl">Statisch HTTPS (300 Sessions)</div><div class="big g">2283<small> req/s · 0 %</small></div><div class="hint">NACHHER: ~70× — TLS-Engpass beseitigt</div></div>
+    <div class="card"><div class="lbl">Gecachte Seiten, 500 Nutzer</div><div class="big b">67 %<small> Fehler</small></div><div class="hint">VORHER: Frontend serialisiert 225 KB/Seite</div></div>
+    <div class="card"><div class="lbl">Gecachte Seiten, 500 Nutzer</div><div class="big g">0 %<small> · p95 2,2 s</small></div><div class="hint">NACHHER: HTML-Edge-Cache, Frontend idle</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">A1</span>VU-Rampe warme Seiten (HTTPS) — Sättigung <span class="pill node">Bottleneck: Frontend-Node (Render/Serialize)</span></h2>
+  <p>Gleichzeitige Sessions mit Denkzeit auf ISR-gecachte Seiten, <b>vor</b> der Optimierung (Proxy 0,3 CPU · Frontend 2×1,0). Java/Redis blieben idle — die Kosten stecken im Frontend, das die <b>~225 KB HTML pro Treffer neu serialisiert</b>.</p>
+  <div class="scroll"><table>
+    <thead><tr><th class="num">gleichzeitige Sessions</th><th class="num">req/s</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th><th class="num">Fehler</th></tr></thead>
+    <tbody>
+      <tr class="knee"><td class="num">50 ◀ komfortabel</td><td class="num g">21,9</td><td class="num">422 ms</td><td class="num g">1,18 s</td><td class="num">1,45 s</td><td class="num g">0 %</td></tr>
+      <tr><td class="num">100 ◀ Knie</td><td class="num">24,2</td><td class="num w">2,07 s</td><td class="num w">3,23 s</td><td class="num">3,9 s</td><td class="num g">0 %</td></tr>
+      <tr class="over"><td class="num">250 ◀ Bruch</td><td class="num">~22</td><td class="num b">5,71 s</td><td class="num b">7,96 s</td><td class="num">8,62 s</td><td class="num b">29 %</td></tr>
+      <tr class="over"><td class="num">500 ◀ Kollaps</td><td class="num">—</td><td class="num b">—</td><td class="num b">19,5 s</td><td class="num b">23,8 s</td><td class="num b">77 %</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--mut);font-size:13.5px"><b>Volle HTML-Seiten plateaun bei ~22–24 req/s</b> (Frontend-Node, 1 Kern). Bei 500 wedgte der Event-Loop → <b>autoheal-Restart</b> beider Replicas, danach saubere Erholung (Postgres/Proxy blieben stabil).</p>
+</section>
+
+<section>
+  <h2><span class="n">A2</span>Flaschenhals-Isolierung: nginx-TLS <span class="pill pg">Bottleneck: nginx-TLS bei 0,3 CPU</span></h2>
+  <p>Dieselben statischen Assets (300 Sessions) einmal über HTTPS (nginx) und einmal HTTP-direkt zum Frontend — der Vergleich isoliert den Schuldigen:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Pfad</th><th class="num">req/s (erfolgreich)</th><th class="num">Fehler</th><th>Deutung</th></tr></thead>
+    <tbody>
+      <tr class="over"><td>Statisch via HTTPS :8080 (nginx)</td><td class="num b">~32</td><td class="num b">97 %</td><td>nginx (0,3 CPU) schafft die TLS-Handshakes nicht</td></tr>
+      <tr><td>Statisch via HTTP :8081 (direkt)</td><td class="num g">266</td><td class="num g">0 %</td><td>Frontend selbst völlig ok → <b>nginx-TLS war der Engpass</b></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">A3</span>Optimierung angewendet + Vorher/Nachher <span class="pill ok">nginx-TLS-Engpass beseitigt</span></h2>
+  <p>Umgesetzt (auf <code>main</code>): <b>Proxy 0,3 → 1,5 CPU</b> · <b>Frontend 1,0 → 1,5 CPU/Replica</b> · <b>Postgres 2,0 → 1,0</b> (durch die neuen Redis-Listen-Caches entlastet) · nginx <code>worker_connections 1024 → 4096</code> + Client-Keepalive + <b>Edge-Cache für immutable <code>/_next/static/</code></b> (7 T) + gzip.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Szenario (HTTPS, gleiche Maschine)</th><th class="num">VORHER</th><th class="num">NACHHER</th><th class="num">Faktor</th></tr></thead>
+    <tbody>
+      <tr><td>Statische Assets, 300 Sessions</td><td class="num b">97 % Fehler (~32 req/s)</td><td class="num g">0 % · 2283 req/s · p95 199 ms</td><td class="num g">~70×</td></tr>
+      <tr><td>Browser-Sessions (Seite+6 Assets), 250</td><td class="num b">29 % Fehler¹</td><td class="num g">0,6 % Fehler</td><td class="num g">Kollaps → stabil</td></tr>
+      <tr><td>Browser-Sessions, 500</td><td class="num b">77 % + autoheal-Restart¹</td><td class="num g">9,4 % Fehler, kein Restart</td><td class="num g">~8× weniger Fehler</td></tr>
+      <tr class="knee"><td>Browser-Sessions, 100</td><td class="num">Kollaps-nah</td><td class="num g">0 % · 15 Sessions/s · Assets p50 8 ms</td><td class="num g">—</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--mut);font-size:13.5px">¹ Vorher-Referenz aus der reinen Seiten-Rampe (A1); die Nachher-Zahlen laden zusätzlich 6 Assets/Session (7× mehr Requests) und sind trotzdem drastisch besser. <b>Neue komfortable Kapazität: ~250 gleichzeitige Browser-Sessions</b> (&lt;1 % Fehler) statt ~50–100.</p>
+</section>
+
+<section>
+  <h2><span class="n">B</span>Hypothese: alle Nutzer besuchen dieselben gecachten Seiten <span class="pill node">Bottleneck: Frontend-HTML-Serialisierung</span></h2>
+  <p>Getestet mit vielen gleichzeitigen Nutzern auf einer kleinen Menge <b>Redis-ISR-gecachter</b> Hot-Pages (verifiziert: Java/DB idle 0,05–0,4 % → die Seiten kamen wirklich aus dem Cache). Ergebnis: <b>Redis/Java sind NICHT das Limit</b> — das Frontend-Node ist es, weil es die 225-KB-HTML bei <i>jedem</i> Treffer neu serialisiert (Decke ~40 Seiten/s, beide Replicas ~105 % CPU).</p>
+  <p><b>Lösung umgesetzt:</b> nginx-<b>HTML-Micro-Cache</b> (60 s, per-Locale, RSC-sicher, Cookie-tolerant) — die SSR-HTML ist je URL/Locale identisch, also liefert nginx einen Treffer in wenigen ms, ohne das Frontend zu berühren. Plus Edge-gzip.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>500 Nutzer auf gecachten Seiten</th><th class="num">p50</th><th class="num">p95</th><th class="num">Fehler</th><th>wer arbeitet</th></tr></thead>
+    <tbody>
+      <tr class="over"><td>VOR HTML-Edge-Cache</td><td class="num">3,8 ms</td><td class="num b">24,6 s</td><td class="num b">67 %</td><td><span class="pill node">Frontend 105 %</span>, Java idle</td></tr>
+      <tr class="knee"><td>NACH HTML-Edge-Cache (viele IPs²)</td><td class="num g">876 ms</td><td class="num g">2,17 s</td><td class="num g">0 %</td><td><span class="pill ok">Frontend 0,01 %</span> — Proxy liefert</td></tr>
+      <tr class="knee"><td>NACH, gecachter HIT-Pfad</td><td class="num g">2,65 ms</td><td class="num g">8,55 ms</td><td class="num g">0 %³</td><td><span class="pill ok">nginx-HIT</span></td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--mut);font-size:13.5px">² Für die Messung wurde die <b>Per-IP-Rate-Bremse (30 r/s)</b> testweise angehoben, danach zurückgesetzt — sie deckelt nur eine einzelne Test-IP; echter Traffic (500 Nutzer = 500 IPs) wird nicht gebremst. ³ Die verbleibenden Proxy-Kosten sind jetzt der <b>gzip der 225-KB-HTML</b> (Proxy ~67 % bei 284 req/s) — niedrigeres <code>gzip_comp_level</code> oder kleinere HTML würden weiter erhöhen.</p>
+</section>
+
+<section>
+  <h2><span class="n">C</span>Aktualisierte Bottleneck-Landkarte (Voll-Stack)</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Last-Art</th><th class="num">Kapazität (nachher)</th><th>Bottleneck</th><th>nächster Hebel</th></tr></thead>
+    <tbody>
+      <tr><td>Statische Assets (Edge-Cache)</td><td class="num g">2283 req/s</td><td><span class="pill ok">nginx-Edge</span></td><td>optimal</td></tr>
+      <tr><td>Gecachte HTML-Seiten (Edge)</td><td class="num g">~284 req/s (gzip-gebunden)</td><td><span class="pill ok">nginx + gzip</span></td><td>gzip-Level ↓ / kleinere HTML</td></tr>
+      <tr><td>Gecachte HTML ohne Edge-Cache</td><td class="num w">~40 Seiten/s</td><td><span class="pill node">Frontend-Serialize</span></td><td><b>Edge-Cache</b> (jetzt aktiv) / + Replicas</td></tr>
+      <tr><td>HTTPS-Verbindungen (hohe Gleichzeitigkeit)</td><td class="num g">hoch (2283 req/s belegt)</td><td><span class="pill ok">Proxy 1,5 CPU</span></td><td>Proxy-CPU ↑ / mehr Instanzen</td></tr>
+      <tr><td>Redis / Java (Cache-Tier)</td><td class="num g">kein Engpass</td><td><span class="pill ok">idle &lt;1 %</span></td><td>unkritisch</td></tr>
+      <tr><td>Kalte Renders (Long-Tail / Crawler)</td><td class="num b">~7–20 req/s/Instanz</td><td><span class="pill node">Node-Render + Open-Meteo-Quota</span></td><td>+ Replicas · Warmer · met.no-Fallback</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Zwei Achsen wie gehabt:</b> gecachtes Serving skaliert am <b>Proxy/Edge</b> (jetzt der große Hebel — Proxy-CPU + HTML-/Static-Edge-Cache); kalte Renders skalieren <b>linear mit Frontend-Replicas</b>. Redis/Java sind nie das Limit.</div>
+</section>
+
+<section>
+  <h2><span class="n">D</span>Einordnung für eine neue, noch unbekannte Seite (Phase 1)</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Dimension</th><th class="num">Phase-1-Bedarf</th><th class="num">gemessen</th><th>Bewertung</th></tr></thead>
+    <tbody>
+      <tr><td>Gleichzeitige echte Nutzer</td><td class="num">~1–5</td><td class="num g">~250 komfortabel</td><td class="g">massiv überdimensioniert</td></tr>
+      <tr><td>Statische Assets / gecachte Seiten</td><td class="num">trivial</td><td class="num g">2283 / ~284 req/s</td><td class="g">✓</td></tr>
+      <tr class="knee"><td>Crawler auf KALTEN Seiten → Upstream</td><td class="num w">hoch (SEO-Index)</td><td class="num">der echte Fokus</td><td class="w">← Phase-1-Engpass</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note w"><b>Wichtig für den Launch:</b> Für Serving-Kapazität ist die Seite bestens gerüstet (50–250× Kopfraum). Der reale Engpass einer neuen, crawl-lastigen Seite ist <b>nicht</b> die Gleichzeitigkeit, sondern die <b>Open-Meteo-Tagesquota</b> beim Indexieren der Millionen kalten SEO-Seiten — genau dagegen wirken der ISR-/Redis-Cache, der Warmer, der met.no-Fallback und die Selbstheilung.</div>
 </section>
 
 <section>
@@ -159,6 +256,6 @@
 </section>
 
 <footer>
-  Skycast Suite · Lasttest k6 · 1 Instanz/App · direkt am Container (Bypass nginx) · Bottleneck via docker stats · Postgres-Tuning +50 % · 2026-07-06 · alle Läufe 0 % Fehler
+  Skycast Suite · Lasttest k6 · 2026-07-06 App-Container (Bypass nginx, Postgres-Tuning +50 %) · aktualisiert 2026-07-17 Voll-Stack HTTPS (nginx-TLS 0,3→1,5 CPU, Static-+HTML-Edge-Cache, gzip) · 6-vCPU-VPS-Sim · Bottleneck via docker stats
 </footer>
 </div>
