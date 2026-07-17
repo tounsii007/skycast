@@ -536,6 +536,8 @@ export const ui: Record<string, string> = {
  "page.copilotLoading": "コパイロットを読み込み中…",
  "page.mapTitle": "グローバルレーダーとレイヤー",
  "page.mapDesc": "リアルタイムの降水レーダー、衛星雲画像、気温・風の分布を、地球上のどこでも確認できます。",
+ "page.hourlyTitle": "時間別予報",
+ "page.hourlyDesc": "今後48時間の気温・降水確率・風を1時間ごとに — 完全な表とCSVエクスポート付き。",
  "page.travelTitle": "トラベルモード",
  "page.travelDesc": "今、地球上で最も天気の良い場所を見つけましょう。都市・ビーチ・スキーリゾートをリアルタイムでランキング。カードをタップすると、その場所を現在地に設定できます。",
  "page.outlookTitle": "国別の見通し",
