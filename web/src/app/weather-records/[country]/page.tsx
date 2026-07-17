@@ -6,6 +6,7 @@ import { countryName, countrySlug, citySlug } from "@/lib/seo/place-format";
 import { countryCodeForSlug, topCitiesOf, allCountrySlugs } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { getBriefsSparse } from "@/lib/forecast-server";
+import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS, tint } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
@@ -59,7 +60,10 @@ export default async function WeatherRecordsPage({ params }: Props) {
   try {
     // Gap-tolerant (see BestWeather): getBriefsDirect truncates to the leading contiguous run
     // under an Open-Meteo 429, collapsing the country record list to 2–3 cities; sparse fills ~all.
-    const briefs = await getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length });
+    // Cached per country in shared Redis so the fetch runs at most once per TTL across replicas.
+    const briefs = await cachedJson(`rank:${cc}:${N}`, RANK_BRIEFS_TTL, () =>
+      getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length }),
+    );
     scored = cities
       .map((c, i) => {
         const b = briefs[i];

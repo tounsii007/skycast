@@ -7,6 +7,7 @@ import { Activity as ActivityIcon, ArrowDown, ArrowUp, Bike, Droplet, Flame, Foo
 import { cityPath, countryName } from "@/lib/seo/place-format";
 import { topWorldCities } from "@/lib/db/seo";
 import { getBriefsSparse } from "@/lib/forecast-server";
+import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
 import { activityScore, activityBand, type Activity } from "@/lib/seo/activity-score";
 import { activityStrings, activityName, hasActivityLocale, type ActivityLang } from "@/lib/seo/activity-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -87,7 +88,11 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
   try {
     // Gap-tolerant (see BestWeather): getBriefsDirect truncates to the leading contiguous run
     // under an Open-Meteo 429, collapsing the activity ranking to 2–3 cities; sparse fills ~all.
-    const briefs = await getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length });
+    // The world-city briefs are activity-INDEPENDENT (only the scoring differs), so cache them once
+    // per TTL under a shared key — one upstream fetch then serves EVERY activity ranking + replica.
+    const briefs = await cachedJson(`rank:world:${N}`, RANK_BRIEFS_TTL, () =>
+      getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length }),
+    );
     ranked = cities
       .map((city, i) => {
         const b = briefs[i];

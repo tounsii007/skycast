@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUp, Droplet, Trophy, Wind } from "lucide-react";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { getBriefsSparse } from "@/lib/forecast-server";
+import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
 import { weatherScore } from "@/lib/seo/weather-score";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -48,7 +49,13 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
     // of successes, so the whole country ranking collapsed to the first 2–3 cities — and that got
     // ISR-cached (Tunisia showed only Sfax + Tunis). Sparse falls back to a per-point MET Norway
     // sweep that fills ~every city, so the full country ranking survives a throttle. Never throws.
-    const briefs = await getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: N });
+    // Cache the ranked-city briefs in shared Redis for RANK_BRIEFS_TTL (default 30 min), keyed by
+    // country, so the up-to-24-call fetch (esp. the MET Norway sweep under a 429, which the Next
+    // fetch cache doesn't cover) runs at most once per TTL across ALL replicas AND is SHARED with
+    // the sibling country rankings (weather-records, activity) that need the same `rank:<cc>:<n>`.
+    const briefs = await cachedJson(`rank:${countryCode}:${N}`, RANK_BRIEFS_TTL, () =>
+      getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: N }),
+    );
     ranked = cities
       .map((city, i) => {
         const b = briefs[i];
