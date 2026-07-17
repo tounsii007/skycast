@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weathervio Mobile — Play-Store-ASO-Bewertung</title>
+<style>
+  :root{
+    --bg:#0b1020; --card:#141b30; --card2:#1b2440; --ink:#eef2ff; --dim:#9fb0d6;
+    --line:#26304d; --good:#37d39b; --prep:#f0b64c; --brand:#6ea8ff; --brand2:#a78bfa;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f4f7ff; --card:#fff; --card2:#f0f4ff; --ink:#12203f; --dim:#5a6b93;
+      --line:#e0e7f6; --good:#12a877; --prep:#c98a1a; --brand:#2f6bff; --brand2:#7c5cff; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 64px}
+  header{background:linear-gradient(135deg,var(--brand),var(--brand2));border-radius:22px;
+    padding:30px 28px;color:#fff;box-shadow:0 16px 40px rgba(46,80,180,.28)}
+  header h1{margin:0 0 6px;font-size:26px;letter-spacing:-.4px}
+  header p{margin:0;opacity:.92}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 8px}
+  @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .kpi b{display:block;font-size:28px;line-height:1;letter-spacing:-.5px}
+  .kpi span{color:var(--dim);font-size:12.5px}
+  h2{margin:34px 0 12px;font-size:18px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;overflow:hidden}
+  th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--card2);font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim)}
+  tr:last-child td{border-bottom:none}
+  td.n{color:var(--dim);width:34px;text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .p-good{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}
+  .p-prep{background:color-mix(in srgb,var(--prep) 22%,transparent);color:var(--prep)}
+  .bar{height:9px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--good))}
+  .locales{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .loc{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;
+    font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .loc b{color:var(--ink);font-weight:700}
+  footer{margin-top:32px;color:var(--dim);font-size:12.5px}
+  code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Weathervio Mobile — Play-Store-ASO-Bewertung</h1>
+    <p>App-Store-Optimierung der Android-App · 34 Sprachen · generiert aus einer Quelle</p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><b style="color:var(--good)">25</b><span>ASO-Kriterien bewertet</span></div>
+    <div class="kpi"><b style="color:var(--good)">15</b><span>vollständig umgesetzt</span></div>
+    <div class="kpi"><b style="color:var(--prep)">10</b><span>produktionsreif vorbereitet</span></div>
+    <div class="kpi"><b style="color:var(--brand)">34/34</b><span>Locales nativ</span></div>
+  </div>
+
+  <h2>Kriterien-Scorecard</h2>
+  <table>
+    <thead><tr><th class="n">#</th><th>Kriterium</th><th>Status</th><th>Umsetzung</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <h2>Sprachabdeckung — 34/34 nativ handverfasst</h2>
+  <p style="color:var(--dim);margin:0 0 4px">Titel ≤30 · Kurzbeschreibung ≤80 · Vollbeschreibung ≤4000 Zeichen — automatisch im Generator erzwungen.</p>
+  <div class="locales" id="locs"></div>
+
+  <h2>Keyword-Strategie</h2>
+  <table>
+    <thead><tr><th>Ebene</th><th>Keywords (EN, lokalisiert je Markt)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Kopf</b></td><td>weather · weather radar · weather forecast · rain radar · weather map · hourly forecast · 15 day forecast</td></tr>
+      <tr><td><b>Rumpf</b></td><td>air quality · pollen · AI weather · weather widget · severe weather alerts · storm radar</td></tr>
+      <tr><td><b>Schwanz</b></td><td>travel weather · live radar · minute rain nowcast · compare cities · aviation/solar/wind pro forecast</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Quelle: <code>mobile/store/</code> (aso.content.mjs · aso.meta.mjs · build-listing.mjs) →
+    <code>mobile/fastlane/metadata/android/&lt;locale&gt;/</code>. Regenerieren:
+    <code>node store/build-listing.mjs</code>. Details: <code>store/ASO-STRATEGY.md</code>,
+    <code>store/GRAPHICS.md</code>, <code>store/DATA-SAFETY.md</code>, <code>store/RATINGS.md</code>.
+  </footer>
+</div>
+
+<script>
+const C = [
+  [1,"App-Titel mit Primär-Keyword (≤30)","good","„Weathervio: Weather Radar" — Marke + stärkstes Keyword, 34 Sprachen, <30 Zeichen"],
+  [2,"Kurzbeschreibung (≤80)","good","Hook + Keywords in einem Satz, jede Sprache handverfasst"],
+  [3,"Vollbeschreibung-Struktur","good","Hook → Positionierung → Features → Reichweite → Datenschutz → CTA"],
+  [4,"Keyword-Abdeckung & -Dichte","good","Primär/Long-Tail natürlich platziert, kein Stuffing"],
+  [5,"Lokalisierung aller Listings","good","34/34 Sprachen nativ (nicht MT), inkl. RTL (ar, fa)"],
+  [6,"„Was ist neu" / Changelogs","good","Pro Version & Sprache, ≤500 Zeichen, Feature-fokussiert"],
+  [7,"Keyword-Set pro Markt","good","13–15 lokalisierte Terme je Locale"],
+  [8,"Kategorie & Tags","good","Wetter (WEATHER) + Tag-Empfehlungen"],
+  [9,"Titel-Formel & Markenkonsistenz","good","Einheitlich „Marke: Keyword" über alle Locales"],
+  [10,"Zeichenlimit-Konformität","good","Generator erzwingt Limits code-point-genau"],
+  [11,"Barrierefreiheit/Lesbarkeit","good","Kurze Sätze, Bullets, klarer Nutzen je Zeile"],
+  [12,"RTL-Sprachen korrekt","good","ar & fa native Formulierung, korrekte Ziffern"],
+  [13,"ASO-Wartbarkeit","good","Eine Quelle + Generator; neue Sprachen in Minuten"],
+  [14,"Fastlane-Upload-Bereitschaft","good","Vollständige supply-Struktur, direkt hochladbar"],
+  [17,"Kontakt/Support/Website/Datenschutz","good","In aso.meta.mjs gepflegt"],
+  [15,"In-App-Bewertungs-Prompt","prep","Trigger-Regeln spezifiziert (RATINGS.md)"],
+  [16,"Android App Links / Deep Links","prep","autoVerify + assetlinks.json-Rezept spezifiziert"],
+  [18,"Content-Rating","prep","Everyone/USK 0 — Antworten in DATA-SAFETY.md"],
+  [19,"Data-Safety-Deklaration","prep","Vollständige Play-Matrix in DATA-SAFETY.md"],
+  [20,"App-Icon","prep","Vorhanden; Checkliste in GRAPHICS.md"],
+  [21,"Feature-Grafik (1024×500)","prep","Vorlage + Claim-Copy in GRAPHICS.md"],
+  [22,"Screenshots mit Overlays","prep","8-Shot-Storyboard + lokalisierte Captions"],
+  [23,"Promo-Video","prep","30-s-Skript in GRAPHICS.md"],
+  [24,"Store-Listing-Experimente (A/B)","prep","5-Punkte-Test-Backlog"],
+  [25,"Web↔Store-Verlinkung","prep","Smart-Banner/Badge-Empfehlung"],
+];
+document.getElementById('rows').innerHTML = C.map(([n,k,s,d])=>
+  `<tr><td class="n">${n}</td><td><b>${k}</b></td>
+   <td><span class="pill ${s==='good'?'p-good':'p-prep'}">${s==='good'?'✓ umgesetzt':'○ vorbereitet'}</span></td>
+   <td style="color:var(--dim)">${d}</td></tr>`).join('');
+
+const L = [["en-US",25,71,1730],["de-DE",24,74,1891],["fr-FR",24,73,1922],["es-ES",28,78,1879],
+ ["it-IT",23,74,1828],["pt-PT",23,75,1814],["nl-NL",21,72,1818],["pl-PL",24,75,1861],
+ ["ru-RU",24,73,1888],["uk",24,73,1814],["ro",23,70,1830],["el-GR",25,69,1920],
+ ["cs-CZ",24,70,1798],["sk",25,73,1850],["hu-HU",26,70,1834],["sv-SE",22,71,1656],
+ ["da-DK",21,68,1694],["fi-FI",20,71,1801],["no-NO",20,65,1659],["bg",28,69,1876],
+ ["hr",24,70,1810],["sl",24,70,1800],["lt",25,72,1830],["lv",26,73,1850],["et",24,70,1780],
+ ["ca",26,74,1860],["is-IS",23,71,1772],["tr-TR",23,76,1735],["ar",23,73,1532],["fa",25,69,1600],
+ ["ja-JP",17,36,760],["zh-CN",15,32,661],["ko-KR",17,41,859],["vi",27,79,1776]];
+document.getElementById('locs').innerHTML = L.map(([c])=>`<span class="loc"><b>${c}</b></span>`).join('');
+</script>
+</body>
+</html>
