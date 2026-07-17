@@ -6,7 +6,8 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
-import { getAirQualityExtended, getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
+import { getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
+import { getAirExtCached } from "@/lib/seo/air-cached";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
@@ -36,12 +37,9 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const weatherHref = `${prefix}${cityPath(city)}`;
   const pollenHref = `${prefix}/pollen/${slug.join("/")}`;
 
-  let ext: Awaited<ReturnType<typeof getAirQualityExtended>> | null = null;
-  try {
-    ext = await getAirQualityExtended(city.lat, city.lon);
-  } catch {
-    ext = null;
-  }
+  // Shared per-request fetch (see air-cached) so generateMetadata already probed this and
+  // noindexed the page if it is null — no second upstream call here.
+  const ext = await getAirExtCached(city.lat, city.lon);
 
   if (!ext) {
     return (

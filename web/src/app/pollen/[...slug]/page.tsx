@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
+import { getAirExtCached } from "@/lib/seo/air-cached";
 import { seoRobots } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { SITE_URL } from "@/lib/site";
@@ -32,10 +33,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = ps("en", "pollen.metaDesc", { city: city.name, country });
   const path = cityPath(city).replace("/weather/", "/pollen/");
   const canonical = `${SITE_URL}${path}`;
+  // Pollen is CAMS-Europe-only: outside the domain (e.g. the Canary Islands) Open-Meteo returns
+  // all-null, so the page is thin "no data" content. ALSO noindex when the live fetch is
+  // unavailable (transient upstream failure → thin fallback). Shared per-request fetch, so
+  // the component reuses this result (no extra upstream call).
+  const ext = await getAirExtCached(city.lat, city.lon);
+  const indexable = isPollenCoverage(city.lat, city.lon) && ext != null;
   return {
-    // Pollen is CAMS-Europe-only: outside the domain (e.g. the Canary Islands) Open-Meteo returns
-    // all-null, so the page is thin "no data" content — noindex it rather than let it compete.
-    robots: isPollenCoverage(city.lat, city.lon) ? seoRobots(city.pop) : { index: false, follow: true },
+    robots: indexable ? seoRobots(city.pop) : { index: false, follow: true },
     title,
     description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },

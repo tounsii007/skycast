@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCityParams } from "@/lib/db/seo";
 import { seoRobots } from "@/lib/seo/robots";
-import { getForecastDirect } from "@/lib/forecast-server";
+import { getForecastCached } from "@/lib/seo/air-cached";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
@@ -37,8 +37,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = `${SITE_URL}${path}`;
   // Dynamic per-city OG card (was a bare text card), eyebrow "FAQ".
   const images = ogCityImage(r.city.name, country, "en", `${r.city.name} weather — frequently asked questions`, undefined, "FAQ");
+  // Also noindex when the live forecast is unavailable (transient failure → thin fallback),
+  // on top of the population gate. Shared per-request fetch, reused by the page below.
+  const fc = await getForecastCached(r.city.lat, r.city.lon);
   return {
-    robots: seoRobots(r.city.pop),
+    robots: seoRobots(r.city.pop) ?? (fc ? undefined : { index: false, follow: true }),
     title,
     description,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
@@ -54,12 +57,8 @@ export default async function FaqPage({ params }: Props) {
   const { city } = r;
   const country = countryName(city.countryCode);
 
-  let fc: Awaited<ReturnType<typeof getForecastDirect>> | null = null;
-  try {
-    fc = await getForecastDirect(city.lat, city.lon);
-  } catch {
-    fc = null;
-  }
+  // Shared per-request fetch (see air-cached) — generateMetadata already probed + gated on this.
+  const fc = await getForecastCached(city.lat, city.lon);
 
   if (!fc) {
     const fbLd = jsonLdScript([
