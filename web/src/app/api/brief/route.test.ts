@@ -1,5 +1,10 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
+import { __clearKvMem } from "@/lib/server/kv-cache";
+
+// The coord cache (coordCached) memoizes by rounded lat/lon; these cases reuse the same coords with
+// DIFFERENT mocked upstreams, so clear it between cases or the first response leaks to the rest.
+beforeEach(() => __clearKvMem());
 
 // /api/brief?lat&lon — same-origin proxy for the Open-Meteo "current brief"
 // (travel ranking + map point-inspector). Open-Meteo JSON is returned verbatim;

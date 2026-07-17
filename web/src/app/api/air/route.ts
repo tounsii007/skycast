@@ -9,6 +9,7 @@
 // sole viable upstream here; on its failure we surface the clean 429/502/504 from
 // proxyJson and let the client's localStorage cache serve the last-good reading.
 import { withApiCounter } from "@/lib/api-stats";
+import { coordCached } from "@/lib/server/api-cache";
 import { CACHE, OM, clampLat, clampLon, jsonError, proxyJson } from "../_upstream";
 import { AIR_CURRENT_VARS as VARS } from "@/lib/open-meteo-fields";
 
@@ -23,4 +24,4 @@ async function __GET(req: Request): Promise<Response> {
 }
 
 // API call counters (per endpoint + method) — see src/lib/api-stats.ts
-export const GET = withApiCounter("air", "GET", __GET);
+export const GET = withApiCounter("air", "GET", coordCached("air", 1800, __GET));

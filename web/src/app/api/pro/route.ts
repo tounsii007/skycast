@@ -6,6 +6,7 @@
 // lib/pro-forecast, so the request can never drift from the parser's response
 // type. Short cache (~60s).
 import { withApiCounter } from "@/lib/api-stats";
+import { coordCached } from "@/lib/server/api-cache";
 import { CACHE, OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
 import { proForecastQuery } from "@/lib/pro-forecast";
 
@@ -25,4 +26,4 @@ async function __GET(req: Request): Promise<Response> {
 }
 
 // API call counters (per endpoint + method) — see src/lib/api-stats.ts
-export const GET = withApiCounter("pro", "GET", __GET);
+export const GET = withApiCounter("pro", "GET", coordCached("pro", 900, __GET));

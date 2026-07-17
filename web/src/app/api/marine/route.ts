@@ -3,6 +3,7 @@
 // Short cache (~60s). Note the client (getMarine) already tolerates a failure
 // here and degrades to "unavailable".
 import { withApiCounter } from "@/lib/api-stats";
+import { coordCached } from "@/lib/server/api-cache";
 import { CACHE, OM, clampLat, clampLon, jsonError, proxyJson } from "../_upstream";
 
 async function __GET(req: Request): Promise<Response> {
@@ -18,4 +19,4 @@ async function __GET(req: Request): Promise<Response> {
 }
 
 // API call counters (per endpoint + method) — see src/lib/api-stats.ts
-export const GET = withApiCounter("marine", "GET", __GET);
+export const GET = withApiCounter("marine", "GET", coordCached("marine", 3600, __GET));
