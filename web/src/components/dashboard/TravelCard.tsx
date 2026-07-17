@@ -30,7 +30,8 @@ import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 
-const SHOW = 18;
+const SHOW = 18; // size of the ranked/diversified pool (round-robin across continents/countries)
+const SHOW_ROWS = 7; // rows actually rendered in the sidebar card (always show up to 7)
 
 // Europe by ISO alpha-2 — used to build the "Europe" pool from the global lists.
 const EUROPEAN_CC = new Set([
@@ -168,7 +169,7 @@ export function TravelCard() {
   const spd = units === "imperial" ? "mph" : "km/h";
 
   return (
-    <GlassCard edge="breathe" className="group flex h-full flex-col">
+    <GlassCard edge="breathe" className="group flex flex-col">
       <div className="flex items-center justify-between gap-2">
         <CardLabel>{t("sec.bestToday")}</CardLabel>
         <Plane className="size-4 shrink-0 text-brand" />
@@ -215,13 +216,13 @@ export function TravelCard() {
         })}
       </div>
 
-      <div className="mt-2.5 flex flex-col gap-1.5 overflow-y-auto no-scrollbar xl:max-h-[28rem]">
+      <div className="mt-2.5 flex flex-col gap-1.5">
         {(loading || nearbyPending) && ranked.length === 0 ? (
-          Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-14 rounded-2xl" />)
+          Array.from({ length: 7 }).map((_, i) => <Skeleton key={i} className="h-14 rounded-2xl" />)
         ) : ranked.length === 0 ? (
           <div className="grid flex-1 place-items-center py-6 text-center text-xs text-ink-dim">{t("travel.noNearby")}</div>
         ) : (
-          ranked.map((r) => {
+          ranked.slice(0, SHOW_ROWS).map((r) => {
             const sl = scoreLabel(r.score);
             const gp = geoFrom(r.dest, r.brief.timezone);
             const fav = isFavorite(gp.id);
