@@ -49,15 +49,15 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Weathervio Mobile — Play-Store-ASO-Bewertung</h1>
-    <p>App-Store-Optimierung der Android-App · 34 Sprachen · generiert aus einer Quelle</p>
+    <h1>Weathervio Mobile — Store-ASO-Bewertung</h1>
+    <p>App-Store-Optimierung für Google Play & Apple App Store · bis zu 34 Sprachen · generiert aus einer Quelle</p>
   </header>
 
   <div class="kpis">
     <div class="kpi"><b style="color:var(--good)">25</b><span>ASO-Kriterien bewertet</span></div>
-    <div class="kpi"><b style="color:var(--good)">15</b><span>vollständig umgesetzt</span></div>
-    <div class="kpi"><b style="color:var(--prep)">10</b><span>produktionsreif vorbereitet</span></div>
-    <div class="kpi"><b style="color:var(--brand)">34/34</b><span>Locales nativ</span></div>
+    <div class="kpi"><b style="color:var(--brand)">34/34</b><span>Play-Locales nativ</span></div>
+    <div class="kpi"><b style="color:var(--brand)">27</b><span>App-Store-Locales</span></div>
+    <div class="kpi"><b style="color:var(--good)">15/10</b><span>umgesetzt / vorbereitet</span></div>
   </div>
 
   <h2>Kriterien-Scorecard</h2>
@@ -81,10 +81,11 @@
   </table>
 
   <footer>
-    Quelle: <code>mobile/store/</code> (aso.content.mjs · aso.meta.mjs · build-listing.mjs) →
-    <code>mobile/fastlane/metadata/android/&lt;locale&gt;/</code>. Regenerieren:
-    <code>node store/build-listing.mjs</code>. Details: <code>store/ASO-STRATEGY.md</code>,
-    <code>store/GRAPHICS.md</code>, <code>store/DATA-SAFETY.md</code>, <code>store/RATINGS.md</code>.
+    Quelle: <code>mobile/store/</code> (aso.content.mjs · aso.meta.mjs) → Play via
+    <code>build-listing.mjs</code> nach <code>fastlane/metadata/android/</code>, App Store via
+    <code>build-appstore.mjs</code> nach <code>fastlane/appstore/metadata/</code> (27 Locales).
+    Details: <code>store/ASO-STRATEGY.md</code>, <code>store/GRAPHICS.md</code>,
+    <code>store/DATA-SAFETY.md</code>, <code>store/RATINGS.md</code>.
   </footer>
 </div>
 
