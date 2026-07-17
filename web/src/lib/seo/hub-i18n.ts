@@ -5,6 +5,7 @@
 // {key → string} map per language, EN+DE authored inline, the rest merged from the
 // generated hub-locales module. Languages without a table fall back to EN.
 import { EXTRA_LOCALES } from "./hub-locales";
+import { HUB_FAQ_LOCALES } from "./hub-faq-locales";
 
 const BASE: Record<string, Record<string, string>> = {
   en: {
@@ -190,6 +191,12 @@ const BASE: Record<string, Record<string, string>> = {
 };
 
 const T: Record<string, Record<string, string>> = { ...BASE, ...EXTRA_LOCALES };
+// Merge the hand-reviewed vertical-hub FAQ translations over the generated hub-locales,
+// per language (EN + DE keep their inline BASE copy). Any language still missing a FAQ key
+// falls back to EN per key via hubStrings() below.
+for (const [lang, m] of Object.entries(HUB_FAQ_LOCALES)) {
+  T[lang] = { ...(T[lang] ?? {}), ...m };
+}
 
 export function hasHubLocale(lang: string): boolean {
   return Object.prototype.hasOwnProperty.call(T, lang);

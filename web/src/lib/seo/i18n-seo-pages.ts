@@ -7,6 +7,7 @@ import { psStrings as jaPs } from "./locales/ja";
 import { psStrings as zhPs } from "./locales/zh";
 import { psStrings as koPs } from "./locales/ko";
 import { psStrings as viPs } from "./locales/vi";
+import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
 
 const EN: Record<string, string> = {
   "common.weatherForecast": "Weather forecast",
@@ -1996,3 +1997,10 @@ export function ps(lang: PageLang, key: string, vars?: Record<string, string | n
 // Machine-first hub-page strings for ja/zh/ko/vi (agent-translated). Any key not
 // present still falls back to EN via ps() above, so partial coverage is safe.
 Object.assign(LOCALES, { ja: jaPs, zh: zhPs, ko: koPs, vi: viPs });
+
+// Native FAQ + source translations added in v1.9.21 (best/country/region FAQ, aqi/pollen
+// source). Merged per language AFTER the ja/zh/ko/vi assign so it augments every locale
+// without touching the large inline blocks. EN + DE keep their inline copy.
+for (const [lang, m] of Object.entries(SECONDARY_FAQ_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
