@@ -20,6 +20,19 @@ for u in de de/weather/germany/berlin de/weather/france/paris de/weather/japan/t
 | `browser.js` | realistische Browser-Session (1 Seite + 6 Assets/Iteration) | `k6 run -e PEAK=250 browser.js` |
 | `cached.js` | Hypothese „alle Nutzer auf gecachten Seiten", **kein Think** (max. Durchsatz) | `k6 run -e SET=single -e PEAK=500 cached.js` (`SET`=single\|hot\|api) |
 | `cached_real.js` | gecachte Seiten mit Denkzeit, große Nutzerzahl | `k6 run -e PEAK=500 cached_real.js` |
+| `crawler.js` | **Crawler-Profil**: viele einzigartige KALTE Seiten sequenziell (Phase-1) | `k6 run -e VUS=4 -e DUR=25s crawler.js` |
+
+`crawler.js` liest `cold_final.txt` (eine URL/Zeile) — ein Pool einzigartiger, nie gecachter
+Städteseiten. So bauen (aus den City-Sitemaps, Segment auf `/weather/` umgeschrieben, gemischt):
+```bash
+: > cold.txt
+for sm in air-quality-0 air-quality-3 pollen-0 climate-0; do
+  curl -sk "https://localhost:8080/sitemaps/$sm.xml" | grep -oE '<loc>[^<]+</loc>' \
+    | sed 's/<[^>]*>//g; s#https://[^/]*##; s#^/\(air-quality\|pollen\|climate\)/#/weather/#' >> cold.txt
+done
+sort -u cold.txt | grep -E '^/weather/[a-z-]+/[a-z0-9-]+$' | shuf | head -2500 | sed 's#^#/de#' > cold_final.txt
+```
+Jede Iteration nimmt via globalem `iterationInTest`-Index eine **eindeutige** URL → garantiert kalt.
 
 `browser.js` erwartet die aktuellen `/_next/static/*`-Asset-Hashes — nach einem Deploy ggf. neu setzen:
 ```bash
