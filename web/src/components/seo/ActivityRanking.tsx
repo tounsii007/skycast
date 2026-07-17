@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Activity as ActivityIcon, ArrowDown, ArrowUp, Bike, Droplet, Flame, Footprints, Tent, Trophy, Wind, type LucideIcon } from "lucide-react";
 import { cityPath, countryName } from "@/lib/seo/place-format";
 import { topWorldCities } from "@/lib/db/seo";
-import { getBriefsDirect } from "@/lib/forecast-server";
+import { getBriefsSparse } from "@/lib/forecast-server";
 import { activityScore, activityBand, type Activity } from "@/lib/seo/activity-score";
 import { activityStrings, activityName, hasActivityLocale, type ActivityLang } from "@/lib/seo/activity-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -85,7 +85,9 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
 
   let ranked: Array<{ city: (typeof cities)[number]; score: number; temp: number; tempMin: number; tempMax: number; code: number; isDay: boolean; windSpeed: number; precip: number }> = [];
   try {
-    const briefs = await getBriefsDirect(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
+    // Gap-tolerant (see BestWeather): getBriefsDirect truncates to the leading contiguous run
+    // under an Open-Meteo 429, collapsing the activity ranking to 2–3 cities; sparse fills ~all.
+    const briefs = await getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length });
     ranked = cities
       .map((city, i) => {
         const b = briefs[i];
