@@ -83,15 +83,22 @@ export function NearbyCities() {
   const briefsReady = briefData.length > 0 && currentTemp != null;
 
   // Until briefs + hero temp are in, show the deduped names (no temp) so the strip
-  // doesn't flash empty; once ready, keep only the temperature-divergent cities.
+  // doesn't flash empty. Once ready: lead with the temperature-DIVERGENT cities (genuinely
+  // different weather nearby), then FILL the remaining slots with the nearest same-degree
+  // cities — so on a uniform-weather day the strip is never near-empty (it used to show just
+  // the one outlier), while "different weather" still comes first.
   const shown = useMemo(() => {
     const withTemp = pool.map((d) => ({ d, temp: tempByKey.get(coordKey(d.lat, d.lon)) }));
     if (!briefsReady) return withTemp.slice(0, SHOW);
-    return withTemp.filter((x) => x.temp != null && Math.round(x.temp) !== currentTemp).slice(0, SHOW);
+    const divergent = withTemp.filter((x) => x.temp != null && Math.round(x.temp) !== currentTemp);
+    if (divergent.length >= SHOW) return divergent.slice(0, SHOW);
+    const chosen = new Set(divergent.map((x) => coordKey(x.d.lat, x.d.lon)));
+    const filler = withTemp.filter((x) => x.temp != null && !chosen.has(coordKey(x.d.lat, x.d.lon)));
+    return [...divergent, ...filler].slice(0, SHOW);
   }, [pool, tempByKey, briefsReady, currentTemp]);
 
   if (pool.length === 0) return null;
-  if (briefsReady && shown.length === 0) return null; // every nearby place reads the same degree → nothing to add
+  if (briefsReady && shown.length === 0) return null; // no nearby place has a temperature yet → nothing to add
 
   return (
     <GlassCard>
