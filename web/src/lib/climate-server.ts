@@ -12,6 +12,7 @@
 import { getClimate, getClimateTrend, mapClimate, ClimateFetchError, type Climate, type ClimateTrend } from "./climate";
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
 import { ssrFetch, SSR_UPSTREAM_ARCHIVE_TIMEOUT_MS } from "@/lib/server/upstream";
+import { cacheGet, cacheSet } from "@/lib/server/kv-cache";
 import { climateQuery, type ClimateSet, type ArchiveResponse } from "@/lib/climate-fields";
 
 export interface ClimateBrief extends Climate {
@@ -42,6 +43,13 @@ const PAST_TTL_MS = 365 * 24 * 60 * 60_000;
 const MAX_ENTRIES = 500;
 const cache = new Map<string, Entry>();
 
+// L2 SHARED cache (Redis): the in-memory Map above is L1 — fast but per-process and lost on every
+// deploy/restart, so a scaled deploy re-pulled the (rate-limited, multi-decade) ERA5 archive per
+// replica and after each restart. The L2 stores the computed brief in the shared Redis so ANY
+// replica's warm result serves ALL replicas and survives restarts. Past years are immutable → cached
+// 30 days in Redis (memory-conscious vs the 1-year L1); current/future year uses the short window.
+const PAST_REDIS_TTL_S = Number(process.env.CLIMATE_PAST_REDIS_TTL_S) > 0 ? Number(process.env.CLIMATE_PAST_REDIS_TTL_S) : 30 * 24 * 60 * 60;
+
 /** Abort-aware delay for the retry backoff. */
 function sleep(ms: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -68,10 +76,21 @@ export async function getClimateBrief(
   // It is cached under a separate key so it never overwrites the full brief.
   const key = `${lat.toFixed(3)},${lon.toFixed(3)},${year}${core ? ":core" : ""}`;
   const now = Date.now();
+  const isPast = year < new Date().getUTCFullYear();
+  const ttlMs = isPast ? PAST_TTL_MS : TTL_MS;
   // `force` (user hit "recompute") skips the warm cache so the ERA5 pulls + maths
   // run fresh and the served brief carries a new `computedAt`.
-  const hit = cache.get(key);
+  const hit = cache.get(key); // L1 (in-process)
   if (!force && hit && hit.expires > now) return hit.brief;
+  // L2 (shared Redis): a warm brief from another replica / before a restart. Populate L1 from it so
+  // subsequent same-process hits skip Redis too. Best-effort — cacheGet returns null on any error.
+  if (!force) {
+    const shared = await cacheGet<ClimateBrief>(`clim:${key}`);
+    if (shared) {
+      cache.set(key, { brief: shared, expires: now + ttlMs });
+      return shared;
+    }
+  }
 
   // The keyless ERA5 archive is rate-limited (each brief = 3 multi-decade pulls), so
   // a brief 429 burst would otherwise fail the view. Retry transient rate-limits /
@@ -96,9 +115,10 @@ export async function getClimateBrief(
     const oldest = cache.keys().next().value;
     if (oldest !== undefined) cache.delete(oldest);
   }
-  // Past years are immutable → cache ~1y; current/future year uses the short window.
-  const ttl = year < new Date().getUTCFullYear() ? PAST_TTL_MS : TTL_MS;
-  cache.set(key, { brief, expires: now + ttl });
+  // L1 (in-process): past years immutable → ~1y; current/future year uses the short window.
+  cache.set(key, { brief, expires: now + ttlMs });
+  // L2 (shared Redis, best-effort): past years 30 days, current year the short window.
+  await cacheSet(`clim:${key}`, brief, isPast ? PAST_REDIS_TTL_S : Math.floor(TTL_MS / 1000));
   return brief;
 }
 

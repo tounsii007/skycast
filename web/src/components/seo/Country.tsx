@@ -5,6 +5,7 @@ import Link from "next/link";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf, regionsOf } from "@/lib/db/seo";
 import { getBriefsSparse } from "@/lib/forecast-server";
+import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
 import { airportsOf, airportPath } from "@/lib/seo/airports";
 import { trailLd, countryLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -25,7 +26,11 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
   // city in the grid has a temperature (the capped client batch dropped the long tail). Keyed
   // by "lat,lon" to match the client component's lookup.
   const cityTemps: Record<string, { min: number; max: number; code: number; isDay: boolean }> = {};
-  const briefs = await getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })));
+  // Cache the country's city-grid briefs in shared Redis for RANK_BRIEFS_TTL (30 min) — shared
+  // across replicas + reused by the best-weather / weather-records rankings for the same country.
+  const briefs = await cachedJson(`grid:country:${countryCode}:${cities.length}`, RANK_BRIEFS_TTL, () =>
+    getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon }))),
+  );
   cities.forEach((c, i) => {
     const b = briefs[i];
     if (b) cityTemps[`${c.lat},${c.lon}`] = { min: b.tempMin, max: b.tempMax, code: b.weatherCode, isDay: b.isDay };

@@ -8,6 +8,7 @@
 // Open-Meteo throttle serves this location's last good brief (stale) instead of
 // erroring the whole view.
 import { withApiCounter } from "@/lib/api-stats";
+import { coordCached } from "@/lib/server/api-cache";
 import { CACHE, OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
 import { flugwetterQuery } from "@/lib/flugwetter-fields";
 
@@ -25,4 +26,4 @@ async function __GET(req: Request): Promise<Response> {
 }
 
 // API call counters (per endpoint + method) — see src/lib/api-stats.ts
-export const GET = withApiCounter("aviation", "GET", __GET);
+export const GET = withApiCounter("aviation", "GET", coordCached("aviation", 900, __GET));

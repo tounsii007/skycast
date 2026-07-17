@@ -15,6 +15,15 @@ import { cityPath } from "@/lib/seo/place-format";
 import type { City } from "@/lib/world-cities";
 import * as placesApi from "@/lib/api/places";
 import { COUNTRIES_STATIC } from "@/lib/seo/countries-static";
+import { cachedJson } from "@/lib/server/kv-cache";
+
+// Long-lived SHARED (Redis) TTLs for the effectively-STATIC place lists. The in-memory memo below is
+// the per-process L1; this is the cross-replica L2 that also survives a restart. The country roster
+// never changes → 6 months; the per-country/region place lists change rarely → 30 days. Both are
+// non-empty-guarded (a transient Java outage is never cached for months). Env-tunable.
+const DAY_S = 86_400;
+const COUNTRY_LIST_TTL_S = Number(process.env.COUNTRY_LIST_TTL_S) > 0 ? Number(process.env.COUNTRY_LIST_TTL_S) : 180 * DAY_S;
+const PLACE_LIST_TTL_S = Number(process.env.PLACE_LIST_TTL_S) > 0 ? Number(process.env.PLACE_LIST_TTL_S) : 30 * DAY_S;
 
 // In-memory TTL memo for the HOTTEST, deterministic place reads. The Java places tier is fast, but
 // the SEO pages call these repeatedly per render (looseCitySlug ~16×/render on best-time + the
@@ -98,7 +107,12 @@ export async function topWorldCities(n: number): Promise<City[]> {
 
 /** Top-N most-populous places of a country (pop-desc). */
 export async function topCitiesOf(countryCode: string, n: number): Promise<City[]> {
-  return memo(`tc|${countryCode}|${n}`, async () => (await placesApi.topCitiesOf(countryCode, n)) ?? [], nonEmpty);
+  // L1 in-process memo → L2 shared Redis (30 d) → Java. Both non-empty-guarded.
+  return memo(
+    `tc|${countryCode}|${n}`,
+    () => cachedJson(`cities:${countryCode}:${n}`, PLACE_LIST_TTL_S, async () => (await placesApi.topCitiesOf(countryCode, n)) ?? [], nonEmpty),
+    nonEmpty,
+  );
 }
 
 /** Sitemap population floor — the minimum population a primary place needs to enter the
@@ -179,7 +193,8 @@ export function cityChunkBoundaries(chunkSize: number): Promise<CityCursor[]> {
 
 /** Distinct country slugs that have at least one place (for /country, /best-weather …). */
 export async function allCountrySlugs(): Promise<string[]> {
-  return (await placesApi.allCountrySlugs()) ?? [];
+  // The country roster is fixed → shared-Redis cached 6 months; non-empty-guarded.
+  return cachedJson("country-slugs", COUNTRY_LIST_TTL_S, async () => (await placesApi.allCountrySlugs()) ?? [], nonEmpty);
 }
 
 // ── Geo proximity (internal linking) ─────────────────────────────────────────
@@ -220,14 +235,16 @@ export async function regionDisplayName(countryCode: string, regionSlug: string)
   return (await placesApi.regionDisplayName(countryCode, regionSlug)) ?? regionSlug;
 }
 
-/** Top-N most populous cities of an admin1 region (region hub page). */
+/** Top-N most populous cities of an admin1 region (region hub page). Shared-Redis cached 30 d — the
+ *  places-by-region list changes rarely; non-empty-guarded so an outage isn't cached. */
 export async function citiesInRegion(countryCode: string, regionSlug: string, n: number): Promise<City[]> {
-  return (await placesApi.citiesInRegion(countryCode, regionSlug, n)) ?? [];
+  return cachedJson(`region-cities:${countryCode}:${regionSlug}:${n}`, PLACE_LIST_TTL_S, async () => (await placesApi.citiesInRegion(countryCode, regionSlug, n)) ?? [], nonEmpty);
 }
 
-/** Admin1 regions of a country that have ≥1 place, name-sorted, top-N (country hub). */
+/** Admin1 regions of a country that have ≥1 place, name-sorted, top-N (country hub). Shared-Redis
+ *  cached 30 d (region set is effectively static); non-empty-guarded. */
 export async function regionsOf(countryCode: string, n = 24): Promise<Array<{ slug: string; name: string }>> {
-  return (await placesApi.regionsOf(countryCode, n)) ?? [];
+  return cachedJson(`regions:${countryCode}:${n}`, PLACE_LIST_TTL_S, async () => (await placesApi.regionsOf(countryCode, n)) ?? [], nonEmpty);
 }
 
 /** Every region-hub path (`/weather/<country>/<region>`) with ≥1 place — sitemap + SSG. */
@@ -243,8 +260,11 @@ export async function allRegionPaths(): Promise<string[]> {
  *  window) falls back to the bundled snapshot — the grid is then never empty at build or on a
  *  runtime blip. See [countries-static.ts] + scripts/gen-countries-static.mjs. */
 export async function allCountriesDetailed(): Promise<Array<{ slug: string; name: string; cc: string; lat: number; lon: number }>> {
-  const live = await placesApi.allCountriesDetailed();
-  if (live && live.length > 0) return live;
+  // The country roster NEVER changes → shared-Redis cached 6 MONTHS. Only the LIVE Java result is
+  // cached (non-empty guard), so the bundled static fallback below is never cached in its place —
+  // once Java recovers the next call repopulates the shared cache with live data.
+  const live = await cachedJson("countries-detailed", COUNTRY_LIST_TTL_S, async () => (await placesApi.allCountriesDetailed()) ?? [], nonEmpty);
+  if (live.length > 0) return live;
   return COUNTRIES_STATIC.map((c) => ({ slug: c.slug, name: c.name, cc: c.cc, lat: c.lat, lon: c.lon }));
 }
 

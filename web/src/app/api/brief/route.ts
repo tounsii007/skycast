@@ -11,6 +11,7 @@
 // carries `x-forecast-source: open-meteo | metno` for observability. If BOTH fail
 // we return the same 429/502/504 the single-source proxy used to.
 import { withApiCounter } from "@/lib/api-stats";
+import { coordCached } from "@/lib/server/api-cache";
 import {
   CACHE,
   OM,
@@ -142,4 +143,4 @@ async function __GET(req: Request): Promise<Response> {
 }
 
 // API call counters (per endpoint + method) — see src/lib/api-stats.ts
-export const GET = withApiCounter("brief", "GET", __GET);
+export const GET = withApiCounter("brief", "GET", coordCached("brief", 900, __GET));
