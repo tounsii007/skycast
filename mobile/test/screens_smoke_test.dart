@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weathervio_mobile/core/providers/app_providers.dart';
+import 'package:weathervio_mobile/features/ai/presentation/ai_screen.dart';
+import 'package:weathervio_mobile/features/ai/presentation/widgets/activities_panel.dart';
 import 'package:weathervio_mobile/features/air_quality/presentation/air_quality_screen.dart';
 import 'package:weathervio_mobile/features/air_quality/presentation/pollen_screen.dart';
 import 'package:weathervio_mobile/features/cities/data/world_cities.dart';
@@ -61,6 +63,12 @@ void main() {
   testWidgets('AirQualityScreen renders with fixture data', (t) async {
     await _pumpScreen(t, const AirQualityScreen());
     expect(find.byType(AirQualityScreen), findsOneWidget);
+  });
+
+  testWidgets('AiScreen renders with recommendations + activities panels', (t) async {
+    await _pumpScreen(t, const AiScreen());
+    expect(find.byType(AiScreen), findsOneWidget);
+    expect(find.byType(ActivitiesPanel), findsOneWidget);
   });
 
   testWidgets('CompareScreen renders (only place A set, no fetch)', (t) async {
