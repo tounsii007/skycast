@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
-import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
+import { hubStrings } from "@/lib/seo/hub-i18n";
 import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { localizedHreflang } from "@/lib/seo/i18n-seo";
+import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { countryName, countrySlug, citySlug } from "@/lib/seo/place-format";
 import { topCitiesOf, topWorldCities, cityCounts } from "@/lib/db/seo";
 import { DIRECTORY_CC, CITIES_PER_COUNTRY } from "@/lib/seo/cities-showcase";
@@ -38,8 +38,9 @@ async function buildPopular(): Promise<DirCity[]> {
 }
 
 // EN metadata (x-default). The visible directory is client-localized to the app language
-// (see CitiesDirectory); the bare /cities page is the single indexable directory hub, with
-// /<lang>/cities alternates carrying the localized copy.
+// (see CitiesDirectory), but there is NO /<lang>/cities route — so hreflang must be
+// SELF-referential only (x-default + en → /cities). Announcing /<lang>/cities alternates
+// (localizedHreflang) pointed every non-EN alternate at a 404. Matches /countries, /about, ….
 export function generateMetadata(): Metadata {
   const t = hubStrings("en");
   const title = t("dir.metaTitle");
@@ -48,7 +49,7 @@ export function generateMetadata(): Metadata {
   return {
     title,
     description,
-    alternates: { canonical, languages: localizedHreflang("/cities", SITE_URL, hasHubLocale) },
+    alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", type: "website", images: ogCityImage(t("dir.crumb"), "", "en", title) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(t("dir.crumb"), "", "en", title) },
   };

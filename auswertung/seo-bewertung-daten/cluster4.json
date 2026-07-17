@@ -1,14 +1,357 @@
 {
-  "cluster": "Spezial- & Content-Seiten",
-  "pages": [
-    {"name":"Flugwetter","route":"/aviation","type":"App-View","scores":{"K1":2,"K2":2,"K3":2,"K4":2,"K5":2,"K6":2,"K7":2,"K8":2,"K9":2,"K10":2,"K11":2,"K12":2,"K13":2,"K14":2,"K15":1,"K16":1,"K17":2,"K18":"NA","K19":2,"K20":2,"K21":2,"K22":2,"K23":1,"K24":2,"K25":2,"K26":2,"K27":2},"overall":1.9,"gaps":["Kern-Content client/geo-gated, nur Intro+FAQ im SSR","keine Freshness/dateModified","Intro-Gruppen <span> statt Headings"],"quickWins":["FreshnessNote + dateModified","SSR-Beispielblock (Referenzflugplatz)"]},
-    {"name":"Flughafenwetter","route":"/airport/[iata]","type":"SSG/ISR-Detail (~8.6k)","scores":{"K1":2,"K2":2,"K3":2,"K4":2,"K5":2,"K6":2,"K7":2,"K8":2,"K9":2,"K10":2,"K11":2,"K12":2,"K13":2,"K14":2,"K15":2,"K16":2,"K17":2,"K18":"NA","K19":2,"K20":2,"K21":0,"K22":2,"K23":2,"K24":2,"K25":2,"K26":2,"K27":2},"overall":1.9,"gaps":["komplett EN hartkodiert","alle 8.6k index:true ohne pop/traffic-Gate -> Thin-Content-Risiko"],"quickWins":["Titel/Desc/FAQ lokalisieren o. EN dokumentieren","seoRobots-Gate gegen Long-Tail-Bloat"]},
-    {"name":"Event-Wetter (Oktoberfest)","route":"/event-weather/[slug]","type":"ISR-Event","scores":{"K1":2,"K2":2,"K3":2,"K4":2,"K5":2,"K6":2,"K7":2,"K8":2,"K9":2,"K10":2,"K11":2,"K12":2,"K13":2,"K14":2,"K15":2,"K16":2,"K17":2,"K18":"NA","K19":2,"K20":2,"K21":2,"K22":2,"K23":2,"K24":2,"K25":2,"K26":2,"K27":2},"overall":2.0,"gaps":["generische Events duenner (2 FAQ, ggf. leere Klima-Tabelle)","generisches Event-OG ohne Eyebrow"],"quickWins":["generische Events auf 3-4 FAQ + Kontext anheben","Event-Eyebrow in ogCityImage"]},
-    {"name":"Wetter-News","route":"/news/[slug]","type":"ISR-News-Topics","scores":{"K1":2,"K2":2,"K3":2,"K4":2,"K5":2,"K6":2,"K7":2,"K8":1,"K9":1,"K10":1,"K11":2,"K12":1,"K13":2,"K14":2,"K15":1,"K16":2,"K17":2,"K18":"NA","K19":2,"K20":2,"K21":2,"K22":"NA","K23":1,"K24":2,"K25":1,"K26":2,"K27":2},"overall":1.7,"gaps":["kein topic-spez. OG (NewsArticle.image->opengraph-image)","heatwave-europe-Zeilen ohne href","duenner Text, kein stabiles datePublished","3 Topics EN-only"],"quickWins":["pro Topic OG-Karte + NewsArticle.image","heatwave-Staedte verlinken + stabiles datePublished","Kontextabsatz + sichtbare Aktualisiert-Zeit"]},
-    {"name":"Outdoor-Score","route":"/outdoor/[...slug]","type":"ISR-City-Detail","scores":{"K1":2,"K2":2,"K3":2,"K4":2,"K5":2,"K6":2,"K7":2,"K8":2,"K9":2,"K10":2,"K11":2,"K12":2,"K13":2,"K14":2,"K15":2,"K16":2,"K17":2,"K18":"NA","K19":2,"K20":2,"K21":0,"K22":2,"K23":2,"K24":2,"K25":2,"K26":2,"K27":1},"overall":1.9,"gaps":["komplett EN hartkodiert","Ad-Dichte hoch (3 Slots)","OG ohne Outdoor-Eyebrow"],"quickWins":["Labels/FAQ/Titel lokalisieren (activity-locales.ts vorhanden)","max 2 Ad-Slots + Eyebrow"]},
-    {"name":"Langfrist-Ausblick","route":"/longrange","type":"App-View","scores":{"K1":2,"K2":2,"K3":2,"K4":2,"K5":2,"K6":2,"K7":2,"K8":2,"K9":2,"K10":2,"K11":2,"K12":2,"K13":2,"K14":2,"K15":1,"K16":1,"K17":2,"K18":"NA","K19":2,"K20":2,"K21":2,"K22":2,"K23":1,"K24":2,"K25":2,"K26":2,"K27":2},"overall":1.9,"gaps":["Live-Kern client/geo-gated","keine Freshness"],"quickWins":["FreshnessNote + dateModified","SSR-Beispieltrend (Anker-Stadt)"]},
-    {"name":"Stadt-Wetter-FAQ","route":"/faq/[...slug]","type":"ISR-City-Detail","scores":{"K1":2,"K2":2,"K3":2,"K4":2,"K5":2,"K6":2,"K7":2,"K8":2,"K9":2,"K10":2,"K11":2,"K12":2,"K13":2,"K14":2,"K15":2,"K16":2,"K17":2,"K18":"NA","K19":2,"K20":2,"K21":0,"K22":2,"K23":1,"K24":2,"K25":2,"K26":2,"K27":2},"overall":1.9,"gaps":["EN-only trotz weltweiter Slugs","kein sichtbares FreshnessNote"],"quickWins":["generateCityFaqs lokalisieren","FreshnessNote ergaenzen"]},
-    {"name":"Stuendliche Vorhersage","route":"/hourly","type":"App-View + SSR-Beispieltabelle","scores":{"K1":2,"K2":2,"K3":2,"K4":2,"K5":0,"K6":1,"K7":2,"K8":2,"K9":2,"K10":2,"K11":2,"K12":2,"K13":2,"K14":2,"K15":2,"K16":2,"K17":2,"K18":"NA","K19":2,"K20":2,"K21":2,"K22":2,"K23":1,"K24":2,"K25":2,"K26":1,"K27":2},"overall":1.8,"gaps":["KEIN H1 (PageHeading fehlt) -> gebrochene Outline","kein Freshness/dateModified"],"quickWins":["PageHeading ergaenzen (behebt H1+Outline sofort)","FreshnessNote + dateModified"]}
-  ],
-  "clusterSummary": "Technisch stark und einheitlich: alle 8 Seiten mit Self-Canonical, matchenden OG/Twitter, reichem JSON-LD, voller Sitemap. Herausragend: datenreiche Oktoberfest/Event-Seite (2.0) und unique auto-generierte /faq. Zwei wiederkehrende Schwaechen: (1) dynamische City-Details (/airport, /outdoor, /faq) EN-hartkodiert ohne sichtbare Lokalisierung; (2) client/geo-gated App-Views (/aviation, /longrange, /hourly) ohne Freshness-Signale - plus konkreter Bug: /hourly rendert kein H1. /news zusaetzlich ohne topic-OG + teils unverlinkte Ranking-Zeilen."
+ "cluster": "Spezial- & Content-Seiten",
+ "pages": [
+  {
+   "name": "Flugwetter",
+   "route": "/aviation",
+   "type": "App-View",
+   "scores": {
+    "K1": 2,
+    "K2": 2,
+    "K3": 2,
+    "K4": 2,
+    "K5": 2,
+    "K6": 2,
+    "K7": 2,
+    "K8": 2,
+    "K9": 2,
+    "K10": 2,
+    "K11": 2,
+    "K12": 2,
+    "K13": 2,
+    "K14": 2,
+    "K15": 1,
+    "K16": 1,
+    "K17": 2,
+    "K18": "NA",
+    "K19": 2,
+    "K20": 2,
+    "K21": 2,
+    "K22": 2,
+    "K23": 1,
+    "K24": 2,
+    "K25": 2,
+    "K26": 2,
+    "K27": 2
+   },
+   "overall": 1.9,
+   "gaps": [
+    "Kern-Content client/geo-gated, nur Intro+FAQ im SSR",
+    "keine Freshness/dateModified",
+    "Intro-Gruppen <span> statt Headings"
+   ],
+   "quickWins": [
+    "FreshnessNote + dateModified",
+    "SSR-Beispielblock (Referenzflugplatz)"
+   ]
+  },
+  {
+   "name": "Flughafenwetter",
+   "route": "/airport/[iata]",
+   "type": "SSG/ISR-Detail (~8.6k)",
+   "scores": {
+    "K1": 2,
+    "K2": 2,
+    "K3": 2,
+    "K4": 2,
+    "K5": 2,
+    "K6": 2,
+    "K7": 2,
+    "K8": 2,
+    "K9": 2,
+    "K10": 2,
+    "K11": 2,
+    "K12": 2,
+    "K13": 2,
+    "K14": 2,
+    "K15": 2,
+    "K16": 2,
+    "K17": 2,
+    "K18": "NA",
+    "K19": 2,
+    "K20": 2,
+    "K21": 0,
+    "K22": 2,
+    "K23": 2,
+    "K24": 2,
+    "K25": 2,
+    "K26": 2,
+    "K27": 2
+   },
+   "overall": 1.9,
+   "gaps": [
+    "komplett EN hartkodiert",
+    "alle 8.6k index:true ohne pop/traffic-Gate -> Thin-Content-Risiko"
+   ],
+   "quickWins": [
+    "Titel/Desc/FAQ lokalisieren o. EN dokumentieren",
+    "seoRobots-Gate gegen Long-Tail-Bloat"
+   ]
+  },
+  {
+   "name": "Event-Wetter (Oktoberfest)",
+   "route": "/event-weather/[slug]",
+   "type": "ISR-Event",
+   "scores": {
+    "K1": 2,
+    "K2": 2,
+    "K3": 2,
+    "K4": 2,
+    "K5": 2,
+    "K6": 2,
+    "K7": 2,
+    "K8": 2,
+    "K9": 2,
+    "K10": 2,
+    "K11": 2,
+    "K12": 2,
+    "K13": 2,
+    "K14": 2,
+    "K15": 2,
+    "K16": 2,
+    "K17": 2,
+    "K18": "NA",
+    "K19": 2,
+    "K20": 2,
+    "K21": 2,
+    "K22": 2,
+    "K23": 2,
+    "K24": 2,
+    "K25": 2,
+    "K26": 2,
+    "K27": 2
+   },
+   "overall": 2,
+   "gaps": [
+    "generische Events duenner (2 FAQ, ggf. leere Klima-Tabelle)",
+    "generisches Event-OG ohne Eyebrow"
+   ],
+   "quickWins": [
+    "generische Events auf 3-4 FAQ + Kontext anheben",
+    "Event-Eyebrow in ogCityImage"
+   ]
+  },
+  {
+   "name": "Wetter-News",
+   "route": "/news/[slug]",
+   "type": "ISR-News-Topics",
+   "scores": {
+    "K1": 2,
+    "K2": 2,
+    "K3": 2,
+    "K4": 2,
+    "K5": 2,
+    "K6": 2,
+    "K7": 2,
+    "K8": 1,
+    "K9": 1,
+    "K10": 1,
+    "K11": 2,
+    "K12": 1,
+    "K13": 2,
+    "K14": 2,
+    "K15": 1,
+    "K16": 2,
+    "K17": 2,
+    "K18": "NA",
+    "K19": 2,
+    "K20": 2,
+    "K21": 2,
+    "K22": "NA",
+    "K23": 1,
+    "K24": 2,
+    "K25": 1,
+    "K26": 2,
+    "K27": 2
+   },
+   "overall": 1.7,
+   "gaps": [
+    "kein topic-spez. OG (NewsArticle.image->opengraph-image)",
+    "heatwave-europe-Zeilen ohne href",
+    "duenner Text, kein stabiles datePublished",
+    "3 Topics EN-only"
+   ],
+   "quickWins": [
+    "pro Topic OG-Karte + NewsArticle.image",
+    "heatwave-Staedte verlinken + stabiles datePublished",
+    "Kontextabsatz + sichtbare Aktualisiert-Zeit"
+   ]
+  },
+  {
+   "name": "Outdoor-Score",
+   "route": "/outdoor/[...slug]",
+   "type": "ISR-City-Detail",
+   "scores": {
+    "K1": 2,
+    "K2": 2,
+    "K3": 2,
+    "K4": 2,
+    "K5": 2,
+    "K6": 2,
+    "K7": 2,
+    "K8": 2,
+    "K9": 2,
+    "K10": 2,
+    "K11": 2,
+    "K12": 2,
+    "K13": 2,
+    "K14": 2,
+    "K15": 2,
+    "K16": 2,
+    "K17": 2,
+    "K18": "NA",
+    "K19": 2,
+    "K20": 2,
+    "K21": 0,
+    "K22": 2,
+    "K23": 2,
+    "K24": 2,
+    "K25": 2,
+    "K26": 2,
+    "K27": 1
+   },
+   "overall": 1.9,
+   "gaps": [
+    "komplett EN hartkodiert",
+    "Ad-Dichte hoch (3 Slots)",
+    "OG ohne Outdoor-Eyebrow"
+   ],
+   "quickWins": [
+    "Labels/FAQ/Titel lokalisieren (activity-locales.ts vorhanden)",
+    "max 2 Ad-Slots + Eyebrow"
+   ]
+  },
+  {
+   "name": "Langfrist-Ausblick",
+   "route": "/longrange",
+   "type": "App-View",
+   "scores": {
+    "K1": 2,
+    "K2": 2,
+    "K3": 2,
+    "K4": 2,
+    "K5": 2,
+    "K6": 2,
+    "K7": 2,
+    "K8": 2,
+    "K9": 2,
+    "K10": 2,
+    "K11": 2,
+    "K12": 2,
+    "K13": 2,
+    "K14": 2,
+    "K15": 1,
+    "K16": 1,
+    "K17": 2,
+    "K18": "NA",
+    "K19": 2,
+    "K20": 2,
+    "K21": 2,
+    "K22": 2,
+    "K23": 1,
+    "K24": 2,
+    "K25": 2,
+    "K26": 2,
+    "K27": 2
+   },
+   "overall": 1.9,
+   "gaps": [
+    "Live-Kern client/geo-gated",
+    "keine Freshness"
+   ],
+   "quickWins": [
+    "FreshnessNote + dateModified",
+    "SSR-Beispieltrend (Anker-Stadt)"
+   ]
+  },
+  {
+   "name": "Stadt-Wetter-FAQ",
+   "route": "/faq/[...slug]",
+   "type": "ISR-City-Detail",
+   "scores": {
+    "K1": 2,
+    "K2": 2,
+    "K3": 2,
+    "K4": 2,
+    "K5": 2,
+    "K6": 2,
+    "K7": 2,
+    "K8": 2,
+    "K9": 2,
+    "K10": 2,
+    "K11": 2,
+    "K12": 2,
+    "K13": 2,
+    "K14": 2,
+    "K15": 2,
+    "K16": 2,
+    "K17": 2,
+    "K18": "NA",
+    "K19": 2,
+    "K20": 2,
+    "K21": 0,
+    "K22": 2,
+    "K23": 1,
+    "K24": 2,
+    "K25": 2,
+    "K26": 2,
+    "K27": 2
+   },
+   "overall": 1.9,
+   "gaps": [
+    "EN-only trotz weltweiter Slugs",
+    "kein sichtbares FreshnessNote"
+   ],
+   "quickWins": [
+    "generateCityFaqs lokalisieren",
+    "FreshnessNote ergaenzen"
+   ]
+  },
+  {
+   "name": "Stuendliche Vorhersage",
+   "route": "/hourly",
+   "type": "App-View + SSR-Beispieltabelle",
+   "scores": {
+    "K1": 2,
+    "K2": 2,
+    "K3": 2,
+    "K4": 2,
+    "K5": 2,
+    "K6": 1,
+    "K7": 2,
+    "K8": 2,
+    "K9": 2,
+    "K10": 2,
+    "K11": 2,
+    "K12": 2,
+    "K13": 2,
+    "K14": 2,
+    "K15": 2,
+    "K16": 2,
+    "K17": 2,
+    "K18": "NA",
+    "K19": 2,
+    "K20": 2,
+    "K21": 2,
+    "K22": 2,
+    "K23": 1,
+    "K24": 2,
+    "K25": 2,
+    "K26": 1,
+    "K27": 2
+   },
+   "overall": 1.88,
+   "gaps": [
+    "kein Freshness/dateModified"
+   ],
+   "quickWins": [
+    "PageHeading ergaenzen (behebt H1+Outline sofort)",
+    "FreshnessNote + dateModified"
+   ],
+   "fixed": [
+    "K5: fehlende H1 ergänzt (WebApplication-Name als H1 in ViewIntro — gilt für ALLE App-Views) — v1.9.20"
+   ]
+  }
+ ],
+ "clusterSummary": "Technisch stark und einheitlich: alle 8 Seiten mit Self-Canonical, matchenden OG/Twitter, reichem JSON-LD, voller Sitemap. Herausragend: datenreiche Oktoberfest/Event-Seite (2.0) und unique auto-generierte /faq. Zwei wiederkehrende Schwaechen: (1) dynamische City-Details (/airport, /outdoor, /faq) EN-hartkodiert ohne sichtbare Lokalisierung; (2) client/geo-gated App-Views (/aviation, /longrange, /hourly) ohne Freshness-Signale - plus konkreter Bug: /hourly rendert kein H1. /news zusaetzlich ohne topic-OG + teils unverlinkte Ranking-Zeilen."
 }

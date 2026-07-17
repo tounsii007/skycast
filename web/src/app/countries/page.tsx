@@ -8,6 +8,7 @@ import { getBriefsSparse } from "@/lib/forecast-server";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd, itemListLd, webPageLd } from "@/lib/seo/jsonld";
+import { ogCityImage } from "@/lib/seo/og-url";
 import { CountriesExplorer } from "@/components/seo/CountriesExplorer";
 
 // 30 min so the per-country temperatures stay reasonably live (they are fetched on each
@@ -25,6 +26,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/countries`,
     siteName: "Weathervio",
     type: "website",
+    images: ogCityImage("Weather by Country", "", "en", "Weather by Country — Every Country Worldwide"),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Weather by Country — Every Country Worldwide",
+    description: "Live weather and forecasts for every country worldwide.",
+    images: ogCityImage("Weather by Country", "", "en", "Weather by Country — Every Country Worldwide"),
   },
 };
 
