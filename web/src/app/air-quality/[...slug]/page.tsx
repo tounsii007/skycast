@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
-import { getAirExtCached } from "@/lib/seo/air-cached";
 import { seoRobots } from "@/lib/seo/robots";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -32,13 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = ps("en", "aqi.metaDesc", { city: city.name, country });
   const path = cityPath(city).replace("/weather/", "/air-quality/");
   const canonical = `${SITE_URL}${path}`;
-  // Thin-indexing guard: if the live AQI fetch is unavailable (transient upstream failure),
-  // the page renders a bare H1 + "unavailable" line — noindex it (in addition to the
-  // population gate) so a blip never indexes a thin page. Shared per-request fetch, so the
-  // component below reuses this result (no extra upstream call).
-  const ext = await getAirExtCached(city.lat, city.lon);
+  // NOTE: an earlier version probed getAirExtCached() here to noindex the transient
+  // "unavailable" fallback, but in this Next fork the AQI fetch does NOT share its result
+  // between generateMetadata and the render (React cache() doesn't span the boundary here),
+  // so the metadata probe could return null while the render had data → a full page wrongly
+  // noindexed. Reverted to the stable population gate only; the transient thin fallback is
+  // self-healing on the next ISR pass (revalidate 1800). See lib/seo/air-cached.
   return {
-    robots: seoRobots(city.pop) ?? (ext ? undefined : { index: false, follow: true }),
+    robots: seoRobots(city.pop),
     title,
     description,
     alternates: { canonical, languages: pathHreflang(path, SITE_URL) },
