@@ -298,6 +298,49 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       ],
     },
   },
+  "air-quality": {
+    app: {
+      name: "Air Quality",
+      description:
+        "Air quality for any city: the European Air Quality Index plus live PM2.5, PM10, NO₂, O₃ and SO₂ concentrations, with a clear health read and a 24-hour trend.",
+      features: [
+        "European Air Quality Index (EAQI)",
+        "PM2.5, PM10, NO₂, O₃ & SO₂ levels",
+        "Plain-language health guidance",
+        "24-hour pollutant trend",
+      ],
+    },
+    intro: {
+      en: {
+        lead: "The air quality view turns raw pollutant readings into a single, health-focused index, so you can decide at a glance whether to open the windows, go for a run or keep sensitive family members indoors. It leads with the overall index, then the pollutant driving it. Three things to check:",
+        groups: [
+          { label: "The overall index", text: "The European Air Quality Index bands the air from good to extremely poor, combining all the major pollutants into one number you can act on." },
+          { label: "The dominant pollutant", text: "The single pollutant pushing the index highest — usually PM2.5, ozone or nitrogen dioxide — so you know what you are actually breathing." },
+          { label: "The 24-hour trend", text: "How the air has changed over the last day, so you can tell whether conditions are clearing or getting worse." },
+        ],
+      },
+      de: {
+        lead: "Die Luftqualitäts-Ansicht macht aus rohen Schadstoffwerten einen einzigen, gesundheitsorientierten Index, damit du auf einen Blick entscheidest, ob du lüften, joggen oder empfindliche Familienmitglieder drinnen lassen solltest. Sie führt mit dem Gesamtindex, dann dem treibenden Schadstoff. Drei Dinge zum Prüfen:",
+        groups: [
+          { label: "Der Gesamtindex", text: "Der Europäische Luftqualitätsindex stuft die Luft von gut bis extrem schlecht ein und fasst alle wichtigen Schadstoffe zu einer handlungsrelevanten Zahl zusammen." },
+          { label: "Der dominante Schadstoff", text: "Der einzelne Schadstoff, der den Index am höchsten treibt — meist Feinstaub PM2.5, Ozon oder Stickstoffdioxid — damit du weißt, was du tatsächlich einatmest." },
+          { label: "Der 24-Stunden-Trend", text: "Wie sich die Luft im letzten Tag verändert hat, sodass du erkennst, ob es besser oder schlechter wird." },
+        ],
+      },
+    },
+    faq: {
+      en: [
+        { q: "What is the European Air Quality Index?", a: "The European Air Quality Index (EAQI) combines the main pollutants — particulate matter, ozone, nitrogen dioxide and sulphur dioxide — into a single band from good to extremely poor, set by the pollutant in the worst class, so you get one clear health read." },
+        { q: "Which pollutants affect air quality the most?", a: "Fine particulate matter (PM2.5), ground-level ozone and nitrogen dioxide are usually the biggest drivers. The view shows each one and highlights the dominant pollutant setting the overall index." },
+        { q: "Where does the air quality data come from?", a: "It is drawn from the CAMS European air-quality model via Open-Meteo, which provides consistent, global model-based estimates rather than relying on a single nearby monitoring station." },
+      ],
+      de: [
+        { q: "Was ist der Europäische Luftqualitätsindex?", a: "Der Europäische Luftqualitätsindex (EAQI) fasst die wichtigsten Schadstoffe — Feinstaub, Ozon, Stickstoffdioxid und Schwefeldioxid — zu einer einzigen Stufe von gut bis extrem schlecht zusammen, bestimmt vom Schadstoff in der schlechtesten Klasse, sodass du einen klaren Gesundheitswert erhältst." },
+        { q: "Welche Schadstoffe beeinflussen die Luftqualität am stärksten?", a: "Feinstaub (PM2.5), bodennahes Ozon und Stickstoffdioxid sind meist die größten Treiber. Die Ansicht zeigt jeden einzeln und hebt den dominanten Schadstoff hervor, der den Gesamtindex bestimmt." },
+        { q: "Woher stammen die Luftqualitätsdaten?", a: "Sie stammen aus dem CAMS-Europa-Luftqualitätsmodell über Open-Meteo, das konsistente, globale modellbasierte Schätzungen liefert, statt sich auf eine einzelne nahe Messstation zu verlassen." },
+      ],
+    },
+  },
   pollen: {
     app: {
       name: "Pollen Forecast",
