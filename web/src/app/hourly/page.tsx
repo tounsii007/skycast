@@ -6,6 +6,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { getForecastDirect } from "@/lib/forecast-server";
@@ -38,6 +39,7 @@ export default async function HourlyPage() {
   return (
     <div className="pb-6">
       <ViewJsonLd view="hourly" />
+      <ViewBreadcrumb titleKey="page.hourlyTitle" className="mb-2" />
       {/* The single localized <h1> for this view — /hourly was the only app-view missing
           PageHeading (the others all render it), so it shipped H1-less HTML. */}
       <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" />

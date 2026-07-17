@@ -5,12 +5,14 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 export default function TravelPage() {
   return (
     <div className="pb-6">
       <ViewJsonLd view="travel" />
+      <ViewBreadcrumb titleKey="page.travelTitle" className="mb-2" />
       <PageHeading titleKey="page.travelTitle" descKey="page.travelDesc" />
       <ViewIntro view="travel" />
       {/* Backend /explore — live "best weather today" quick picks (cities/beaches/ski). */}

@@ -2,6 +2,7 @@ import { ProBoard } from "@/components/pro/ProBoard";
 import { ProFaq } from "@/components/pro/ProFaq";
 import { ProIntro } from "@/components/pro/ProIntro";
 import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { proFaq } from "@/lib/pro-faq";
 import { faqLd, softwareAppLd, trailLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -35,6 +36,7 @@ export default function ProPage() {
   return (
     <div className="pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLdScript }} />
+      <ViewBreadcrumb titleKey="page.proTitle" className="mb-2" />
       <PageHeading titleKey="page.proTitle" descKey="page.proDesc" />
       {/* Crawlable lead + metric-group cards (SSR): real content above the
           client/geolocation-gated board, which only renders skeletons server-side. */}
