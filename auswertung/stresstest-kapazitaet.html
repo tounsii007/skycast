@@ -155,13 +155,29 @@
 </section>
 
 <section>
-  <h2><span class="n">D</span>Einordnung für eine neue, noch unbekannte Seite (Phase 1)</h2>
+  <h2><span class="n">D</span>Crawler-Profil: viele verschiedene KALTE Seiten sequenziell <span class="pill node">Bottleneck: SSR-Concurrency + met.no-Latenz</span></h2>
+  <p>Das repräsentative Phase-1-Profil: ein Bot (niedrige Parallelität, wie Googlebot) ruft <b>2500 einzigartige, nie gecachte</b> Städteseiten ab — jede ein voller SSR-Render + Wetter-Fetch. <b>Ausgangslage (real):</b> Open-Meteos keyless Tagesquota war zu diesem Zeitpunkt bereits <b>aufgebraucht (429)</b> — genau das passiert einem Free-Tier unter Crawling. Der <b>met.no-Fallback</b> übernahm: <b>der Crawler bekam durchweg KEINE 429</b> (die Quota-Erschöpfung ist für ihn unsichtbar).</p>
+  <div class="scroll"><table>
+    <thead><tr><th class="num">parallele Bot-Verbindungen</th><th class="num">Seiten/s</th><th class="num">≈ Seiten/Tag</th><th class="num">p50</th><th class="num">p95</th><th class="num">Fehler</th><th class="num">429?</th></tr></thead>
+    <tbody>
+      <tr class="knee"><td class="num">1 (typisch neue Seite)</td><td class="num g">0,4</td><td class="num">~35 000</td><td class="num">2,21 s</td><td class="num">4,57 s</td><td class="num g">0 %</td><td class="num g">nein</td></tr>
+      <tr class="knee"><td class="num">4 (typisch)</td><td class="num g">3,0</td><td class="num g">~260 000</td><td class="num">1,41 s</td><td class="num">1,99 s</td><td class="num g">0 %</td><td class="num g">nein</td></tr>
+      <tr><td class="num">8</td><td class="num">7,8</td><td class="num">~670 000</td><td class="num">1,30 s</td><td class="num w">2,35 s</td><td class="num w">4,8 %</td><td class="num g">nein</td></tr>
+      <tr class="over"><td class="num">16 (aggressiv)</td><td class="num">15,7</td><td class="num">~1,35 M</td><td class="num">728 ms</td><td class="num b">2,98 s</td><td class="num b">17 %</td><td class="num g">nein</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--mut);font-size:13.5px">Durchsatz <b>skaliert linear</b> mit der Bot-Parallelität. Das Frontend blieb dabei bei nur ~50 % CPU — die Fehler ab 8+ sind <b>5xx aus SSR-Upstream-Timeouts</b> (met.no-Latenz × SSR-Concurrency-Limit 12), <b>nicht</b> die Wetter-Quota (nie 429). Ein 12-fach-Burst über 40 URLs lieferte 40/40 = 200; die 5xx treten erst unter <i>anhaltender</i> hoher Parallelität auf. <b>Bei crawler-typischer Parallelität 1–4: 0 % Fehler</b> → sauberes Indexieren.</p>
+  <div class="note"><b>Phase-1-Fazit:</b> Selbst mit <i>erschöpfter</i> Open-Meteo-Quota indexiert der Crawler sauber — met.no fängt es ab, ohne dass er es merkt. Bei 1–4 Verbindungen (realistisch für eine neue Seite) sind das <b>~35 000–260 000 Seiten/Tag fehlerfrei</b> — weit mehr als das Crawl-Budget einer jungen Domain. Der „Open-Meteo-Quota-Engpass" ist durch den Fallback + Cache <b>entschärft</b>; die reale Render-Grenze liegt erst bei aggressiver (8–16-facher) Dauer-Parallelität.</p>
+</section>
+
+<section>
+  <h2><span class="n">E</span>Einordnung für eine neue, noch unbekannte Seite (Phase 1)</h2>
   <div class="scroll"><table>
     <thead><tr><th>Dimension</th><th class="num">Phase-1-Bedarf</th><th class="num">gemessen</th><th>Bewertung</th></tr></thead>
     <tbody>
       <tr><td>Gleichzeitige echte Nutzer</td><td class="num">~1–5</td><td class="num g">~250 komfortabel</td><td class="g">massiv überdimensioniert</td></tr>
       <tr><td>Statische Assets / gecachte Seiten</td><td class="num">trivial</td><td class="num g">2283 / ~284 req/s</td><td class="g">✓</td></tr>
-      <tr class="knee"><td>Crawler auf KALTEN Seiten → Upstream</td><td class="num w">hoch (SEO-Index)</td><td class="num">der echte Fokus</td><td class="w">← Phase-1-Engpass</td></tr>
+      <tr class="knee"><td>Crawler auf KALTEN Seiten → Upstream</td><td class="num w">hoch (SEO-Index)</td><td class="num g">~35k–260k Seiten/Tag (1–4 Bots, 0 % Fehler, siehe D)</td><td class="g">gedeckt — met.no fängt Quota ab</td></tr>
     </tbody>
   </table></div>
   <div class="note w"><b>Wichtig für den Launch:</b> Für Serving-Kapazität ist die Seite bestens gerüstet (50–250× Kopfraum). Der reale Engpass einer neuen, crawl-lastigen Seite ist <b>nicht</b> die Gleichzeitigkeit, sondern die <b>Open-Meteo-Tagesquota</b> beim Indexieren der Millionen kalten SEO-Seiten — genau dagegen wirken der ISR-/Redis-Cache, der Warmer, der met.no-Fallback und die Selbstheilung.</div>
