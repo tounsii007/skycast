@@ -57,6 +57,8 @@ const UNIT_TIP: Record<string, { c: string; f: string; hint: string }> = {
 import { Flag } from "@/components/ui/Flag";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
+import { BrandMark } from "@/components/shell/BrandMark";
+import { localePath } from "@/lib/seo-url";
 
 // seoUrlForLang (the "language change must navigate on server-rendered SEO routes"
 // contract) lives in @/lib/seo-url so it is unit-tested independently of this component.
@@ -283,41 +285,58 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   // hero keeps the full "Marburg an der Lahn". shortCityName is a no-op for other countries.
   const barCanonical = canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude });
   const barCityName = place.countryCode === "DE" ? shortCityName(barCanonical) : barCanonical;
+
+  // The place label (flag + city + region/country context + condition). Rendered in the
+  // desktop top row (lg+) AND — below lg, where the branded sidebar is hidden — on its own
+  // full-width row so the city name never gets truncated to "Fra…" by the controls.
+  const renderPlace = () => (
+    <>
+      {/* On a city SEO page (deep link / Google) show ITS city + country flag;
+          otherwise the visitor's saved place with a map-pin. */}
+      {pageCity ? (
+        <Flag code={pageCity.countryCode} className="shrink-0 text-base" />
+      ) : !resolved ? (
+        <span className="size-4 shrink-0 animate-pulse rounded-full bg-veil-strong" aria-hidden="true" />
+      ) : place.countryCode ? (
+        <Flag code={place.countryCode} className="shrink-0 text-base" />
+      ) : (
+        <MapPin className="size-4 shrink-0 text-brand" />
+      )}
+      {pageCity ? (
+        <span className="truncate font-semibold text-ink">{localizedCity(pageCity.name, code)}</span>
+      ) : !resolved ? (
+        // Neutral placeholder while the place resolves — never the SF default.
+        <span className="h-3.5 w-28 animate-pulse rounded bg-veil-strong" aria-hidden="true" />
+      ) : (
+        <span className="truncate font-semibold text-ink">{localizedCity(barCityName, code)}</span>
+      )}
+      {(pageCity || resolved) && (
+        <span className="truncate text-ink-dim">
+          {pageCity
+            ? [placeContext(pageCity), regionIfNotCity(pageCity.admin1, localizedCity(pageCity.name, code), code), localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
+            : [placeContext(place), regionIfNotCity(place.admin1, localizedCity(barCityName, code), code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
+        </span>
+      )}
+      {info && !pageCity && resolved && (
+        <span className="ms-1 hidden shrink-0 rounded-full bg-veil px-2.5 py-0.5 text-xs text-ink-soft md:inline">
+          {conditionLabel(info.kind, code)}
+        </span>
+      )}
+    </>
+  );
+
   return (
     <header className="sticky top-0 z-30 flex flex-col gap-2 px-4 py-3.5 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
       <div className="flex items-center gap-3">
-      <div className="flex min-w-0 items-center gap-2 text-sm">
-        {/* On a city SEO page (deep link / Google) show ITS city + country flag;
-            otherwise the visitor's saved place with a map-pin. */}
-        {pageCity ? (
-          <Flag code={pageCity.countryCode} className="shrink-0 text-base" />
-        ) : !resolved ? (
-          <span className="size-4 shrink-0 animate-pulse rounded-full bg-veil-strong" aria-hidden="true" />
-        ) : place.countryCode ? (
-          <Flag code={place.countryCode} className="shrink-0 text-base" />
-        ) : (
-          <MapPin className="size-4 shrink-0 text-brand" />
-        )}
-        {pageCity ? (
-          <span className="truncate font-semibold text-ink">{localizedCity(pageCity.name, code)}</span>
-        ) : !resolved ? (
-          // Neutral placeholder while the place resolves — never the SF default.
-          <span className="h-3.5 w-28 animate-pulse rounded bg-veil-strong" aria-hidden="true" />
-        ) : (
-          <span className="truncate font-semibold text-ink">{localizedCity(barCityName, code)}</span>
-        )}
-        {(pageCity || resolved) && (
-          <span className="hidden truncate text-ink-dim sm:inline">
-            {pageCity
-              ? [placeContext(pageCity), regionIfNotCity(pageCity.admin1, localizedCity(pageCity.name, code), code), localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
-              : [placeContext(place), regionIfNotCity(place.admin1, localizedCity(barCityName, code), code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
-          </span>
-        )}
-        {info && !pageCity && resolved && (
-          <span className="ms-1 hidden rounded-full bg-veil px-2.5 py-0.5 text-xs text-ink-soft md:inline">
-            {conditionLabel(info.kind, code)}
-          </span>
-        )}
+      {/* Below lg the sidebar (which carries the wordmark) is hidden, so show the app
+          icon + name here. On lg+ the sidebar owns the brand and this is hidden. */}
+      <Link href={localePath("/", code)} aria-label="Weathervio" className="flex shrink-0 items-center gap-2 lg:hidden">
+        <BrandMark id="topbar-logo" className="size-8 rounded-xl shadow-md shadow-brand/25" />
+        <span className="text-base font-bold tracking-tight text-ink">Weathervio</span>
+      </Link>
+      {/* Desktop place label — lives in the top row; on mobile it moves to its own row below. */}
+      <div className="hidden min-w-0 items-center gap-2 text-sm lg:flex">
+        {renderPlace()}
       </div>
 
       <div className="ms-auto flex shrink-0 items-center gap-2">
@@ -379,6 +398,12 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           <InfoMenu />
         </div>
       </div>
+      </div>
+
+      {/* Place label on its own full-width row below lg — the city name gets the whole
+          width (the brand + controls sit on the row above), so it is never truncated. */}
+      <div className="flex min-w-0 items-center gap-2 text-sm lg:hidden">
+        {renderPlace()}
       </div>
 
       {/* Full-width search on small/medium viewports (below lg) — a comfortable tap
