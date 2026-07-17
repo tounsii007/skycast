@@ -140,6 +140,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
     { q: `Which city in ${country} has the most extreme weather right now?`, a: `${summary} ${windiest.name} is the windiest at ${round(windiest.wind)} km/h and ${wettest.name} has the highest rain chance at ${round(wettest.precip)}%.` },
     { q: "How are these weather extremes measured?", a: `The hottest, coldest, windiest and wettest cities are picked live from the current conditions across ${country}'s major cities, computed from numerical weather models via Open-Meteo and MET Norway.` },
     { q: "How often do the records update?", a: "The ranking refreshes on the live forecast cadence — roughly hourly — so it always reflects the current situation across the country, not all-time historical records." },
+    { q: `Where can I find all-time weather records for ${country}?`, a: `This page ranks the live extremes across ${country}'s cities right now. For all-time records — the hottest, coldest and wettest days ever recorded — open the climate page of any city below: each one lists its historical extremes drawn from decades of ERA5 reanalysis data.` },
   ];
   const ld = jsonLdScript([
     trailLd([
@@ -204,6 +205,17 @@ export default async function WeatherRecordsPage({ params }: Props) {
             );
           })}
         </ol>
+      </section>
+      {/* All-time records intent: the ranking above is LIVE; route the "records" searcher to
+          the per-city climate pages, which carry the actual all-time extremes (ERA5). */}
+      <section className="rounded-3xl glass p-5" aria-label="All-time records by city">
+        <h2 className="text-sm font-semibold text-ink">All-time records by city</h2>
+        <p className="mt-1 max-w-3xl text-sm text-ink-soft">The ranking above is live. For the hottest, coldest and wettest days ever recorded, open a city&rsquo;s climate page — each lists its historical extremes drawn from decades of ERA5 reanalysis.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {ranked.slice(0, 12).map((r) => (
+            <Link key={r.slug} href={`/climate/${r.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30">{r.name}</Link>
+          ))}
+        </div>
       </section>
       {/* FAQ — crawlable Q&A matching the faqLd() above (K22 was missing). */}
       <FaqList faqs={faqs} lang="en" />

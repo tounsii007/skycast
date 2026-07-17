@@ -118,9 +118,23 @@ export default async function ClimateCityPage({ params }: Props) {
     { label: "Warmest night", rec: clim.warmestNight, unit: "°C", accent: ACCENTS.warn },
   ];
 
+  // WeatherSpark-style depth from data we already compute: threshold-day counts + the
+  // long-term warming trend (both previously unused on the page).
+  const td = clim.thresholdNormal;
+  const dayStats = [
+    { label: "Hot days", sub: "max ≥ 30°C", n: td.hot },
+    { label: "Summer days", sub: "max ≥ 25°C", n: td.summer },
+    { label: "Frost nights", sub: "min < 0°C", n: td.frost },
+    { label: "Tropical nights", sub: "min ≥ 20°C", n: td.tropicalNights },
+    { label: "Ice days", sub: "max < 0°C", n: td.ice },
+  ].filter((d) => d.n >= 1);
+  const trend = clim.trend;
+
   const faqs = [
     { q: `What is the climate like in ${city.name}?`, a: summary },
     { q: `What is the hottest month in ${city.name}?`, a: `The warmest month in ${city.name} is ${MONTHS_LONG[warmest.m]}, with an average temperature of ${round(warmest.t)}°C.` },
+    ...(td.hot >= 1 ? [{ q: `How many hot days does ${city.name} get?`, a: `${city.name} averages about ${Math.round(td.hot)} hot days a year — days when the temperature reaches 30°C or more — over the ${clim.baseline} baseline.` }] : []),
+    ...(trend ? [{ q: `Is ${city.name} getting warmer?`, a: `Yes — since ${trend.firstYear}, the annual mean temperature in ${city.name} has risen by about ${trend.slopePerDecade.toFixed(2)}°C per decade, roughly ${trend.totalChange.toFixed(1)}°C in total, according to ERA5 reanalysis.` }] : []),
   ];
   const ld = jsonLdScript([
     trailLd([{ name: "Home", url: "/" }, { name: city.name, url: cityPath(city) }, { name: "Climate", url: `/climate/${citySlug(city)}` }]),
@@ -182,6 +196,38 @@ export default async function ClimateCityPage({ params }: Props) {
             </div>
           ))}
         </dl>
+      </section>
+
+      {dayStats.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-label="A typical year">
+          <h2 className="text-sm font-semibold text-ink">A typical year in {city.name}</h2>
+          <p className="mt-1 max-w-3xl text-sm text-ink-soft">How many days each year, averaged over the {clim.baseline} baseline, cross the temperature thresholds meteorologists watch:</p>
+          <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {dayStats.map((d) => (
+              <div key={d.label} className="inset-surface rounded-2xl p-3">
+                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{d.label}</dt>
+                <dd className="tnum mt-0.5 text-xl font-bold text-ink">{Math.round(d.n)}<span className="ml-1 text-xs font-normal text-ink-dim">/yr</span></dd>
+                <dd className="text-[11px] text-ink-soft">{d.sub}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {trend && (
+        <section className="rounded-3xl glass p-5" aria-label="Warming trend">
+          <h2 className="text-sm font-semibold text-ink">Long-term warming trend</h2>
+          <p className="mt-1 max-w-3xl text-sm text-ink-soft">
+            Since {trend.firstYear}, the annual mean temperature in {city.name} has changed by about {trend.slopePerDecade >= 0 ? "+" : ""}{trend.slopePerDecade.toFixed(2)}°C per decade — roughly {trend.totalChange >= 0 ? "+" : ""}{trend.totalChange.toFixed(1)}°C across the {trend.lastYear - trend.firstYear} years to {trend.lastYear}, based on ERA5 reanalysis.
+          </p>
+        </section>
+      )}
+
+      <section className="rounded-3xl glass p-5" aria-label="How this is calculated">
+        <h2 className="text-sm font-semibold text-ink">How these figures are calculated</h2>
+        <p className="mt-1 max-w-3xl text-sm text-ink-soft">
+          Monthly normals are averaged over the {clim.baseline} baseline following WMO practice; the all-time records span the last 10 years; the threshold-day counts use the standard ETCCDI definitions (a &ldquo;hot day&rdquo; is a daily maximum of 30&#8201;°C or more). Every figure is derived from ERA5 reanalysis via Open-Meteo — a consistent, gap-free record that blends observations with a physical model for any location on Earth.
+        </p>
       </section>
 
       <section className="rounded-3xl glass p-5">

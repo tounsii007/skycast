@@ -133,6 +133,8 @@ export function SeoFooter() {
     [t("foot.rainMap"), "/maps/rain"],
     [t("foot.tempMap"), "/maps/temperature"],
     [t("foot.windMap"), "/maps/wind"],
+    [t("foot.cloudMap"), "/maps/clouds"],
+    [t("foot.stormMap"), "/maps/lightning"],
     [t("foot.news"), "/news/weather"],
     ...btLinks,
     ...cmpLinks,
