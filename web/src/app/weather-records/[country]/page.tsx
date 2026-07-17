@@ -11,9 +11,10 @@ import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { ACCENTS, tint } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, itemListLd, countryLd, webPageLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, itemListLd, countryLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { FaqList } from "@/components/seo/FaqList";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 
 export const revalidate = 3600;
@@ -121,6 +122,12 @@ export default async function WeatherRecordsPage({ params }: Props) {
   ];
 
   const summary = `Right now across ${country}, ${hottest.name} is the hottest city at ${round(hottest.temp)}°C and ${coldest.name} the coldest at ${round(coldest.temp)}°C — a ${round(hottest.temp - coldest.temp)}°C spread across ${scored.length} cities.`;
+  // English FAQ — this is a self-canonical EN-only family, so English is the indexable surface.
+  const faqs = [
+    { q: `Which city in ${country} has the most extreme weather right now?`, a: `${summary} ${windiest.name} is the windiest at ${round(windiest.wind)} km/h and ${wettest.name} has the highest rain chance at ${round(wettest.precip)}%.` },
+    { q: "How are these weather extremes measured?", a: `The hottest, coldest, windiest and wettest cities are picked live from the current conditions across ${country}'s major cities, computed from numerical weather models via Open-Meteo and MET Norway.` },
+    { q: "How often do the records update?", a: "The ranking refreshes on the live forecast cadence — roughly hourly — so it always reflects the current situation across the country, not all-time historical records." },
+  ];
   const ld = jsonLdScript([
     trailLd([
       { name: "Home", url: "/" },
@@ -138,6 +145,7 @@ export default async function WeatherRecordsPage({ params }: Props) {
       variables: ["Air temperature (°C)", "Wind speed (km/h)", "Precipitation probability (%)"],
       dateModified: new Date().toISOString(),
     }),
+    faqLd(faqs),
   ]);
 
   return (
@@ -170,16 +178,22 @@ export default async function WeatherRecordsPage({ params }: Props) {
           {ranked.slice(0, 20).map((r, i) => {
             const medal = i === 0 ? "#f5c451" : i === 1 ? "#cdd5e0" : i === 2 ? "#cd8e57" : null;
             return (
-              <li key={r.name} className="animate-rise -mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-2 text-sm transition hover:bg-white/[0.035]" style={{ animationDelay: `${Math.min(i * 0.025, 0.5)}s` }}>
-                <span className={`w-5 shrink-0 text-center text-xs tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{i + 1}</span>
-                <span className="flex-1 truncate text-ink">{r.name}</span>
-                <span className="flex-1 truncate text-xs text-ink-dim">{conditionLabel(weatherInfo(r.code).kind, "en")}</span>
-                <span className="tnum w-12 text-right font-medium text-ink">{round(r.temp)}°C</span>
+              <li key={r.name} className="animate-rise" style={{ animationDelay: `${Math.min(i * 0.025, 0.5)}s` }}>
+                {/* Row links to the city's live forecast — the ranking was plain text before,
+                    so these cities had no inbound HTML link from the records page (K12). */}
+                <Link href={`/weather/${countrySlug(cc)}/${r.slug}`} className="group -mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-2 text-sm transition hover:bg-white/[0.035]">
+                  <span className={`w-5 shrink-0 text-center text-xs tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{i + 1}</span>
+                  <span className="flex-1 truncate text-ink group-hover:text-brand">{r.name}</span>
+                  <span className="flex-1 truncate text-xs text-ink-dim">{conditionLabel(weatherInfo(r.code).kind, "en")}</span>
+                  <span className="tnum w-12 text-right font-medium text-ink">{round(r.temp)}°C</span>
+                </Link>
               </li>
             );
           })}
         </ol>
       </section>
+      {/* FAQ — crawlable Q&A matching the faqLd() above (K22 was missing). */}
+      <FaqList faqs={faqs} lang="en" />
       {/* Pre-footer ad — after the live extremes ranking. */}
       <AdBanner />
       <AdMobileBanner />
