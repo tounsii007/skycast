@@ -23,6 +23,7 @@ import '../../../shell/nav_provider.dart';
 import '../../radar/data/rainviewer_api.dart';
 import '../data/world_cities.dart';
 import '../domain/map_field.dart';
+import '../domain/isotherms.dart';
 
 /// Below this zoom the map labels switch from cities to countries (web COUNTRY_ZOOM).
 const _countryZoom = 5.2;
@@ -118,6 +119,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   MapOverlay _overlay = MapOverlay.precip;
   List<_CityMark> _marks = [];
   ui.Image? _field;
+  List<IsothermSeg> _isotherms = const []; // equal-temperature contour lines (temp overlay)
   String? _fieldKey; // memo: skip rebuilding the field when nothing changed
   LatLngBounds? _fieldBounds;
   double _zoom = 5;
@@ -233,6 +235,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
       setState(() {
         _marks = marks;
         _field = field;
+        _isotherms = _computeIsotherms(marks, b, _overlay);
         _fieldBounds = b;
         _zoom = z;
       });
@@ -253,6 +256,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     if (mounted) {
       setState(() {
         _field = f;
+        _isotherms = _computeIsotherms(_marks, b, _overlay);
         _fieldKey = _fieldKeyOf(_marks, b);
       });
     }
@@ -290,6 +294,14 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     final c = Completer<ui.Image>();
     ui.decodeImageFromPixels(px, gw, gh, ui.PixelFormat.rgba8888, c.complete);
     return c.future;
+  }
+
+  // Isotherm contour lines for the temperature overlay (empty otherwise). Built
+  // once per settle from the marks in hand; the map layer only reprojects them.
+  List<IsothermSeg> _computeIsotherms(List<_CityMark> marks, LatLngBounds b, MapOverlay ov) {
+    if (ov != MapOverlay.temp || marks.length < 3) return const [];
+    final pts = [for (final m in marks) (lat: m.city.lat, lon: m.city.lon, t: m.brief.temperature)];
+    return buildIsotherms(pts, north: b.north, south: b.south, west: b.west, east: b.east);
   }
 
   void _scheduleRefresh() {
@@ -411,6 +423,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                 // Field overlay (temp / wind IDW raster).
                 if (_overlay.isField && _field != null && _fieldBounds != null)
                   _FieldLayer(_field!, _fieldBounds!),
+                // Isotherm contour lines on top of the temperature raster.
+                if (_overlay == MapOverlay.temp && _isotherms.isNotEmpty)
+                  _IsothermLayer(_isotherms, units),
                 // Ambient weather animation — only in the calm "none" overlay, so
                 // it never competes with radar / satellite / field overlays.
                 if (_overlay == MapOverlay.none && fc != null)
@@ -911,6 +926,75 @@ class _FieldPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_FieldPainter old) => old.image != image || old.segs != segs;
+}
+
+/// Reprojects the geographic isotherm segments to the live camera and draws them
+/// as thin white contour lines with a sparse °-label, over the temp raster. The
+/// contours are recomputed only when the field settles (state), so per-frame this
+/// just maps lat/lon → screen and paints.
+class _IsothermLayer extends StatelessWidget {
+  final List<IsothermSeg> segs;
+  final UnitSystem units;
+  const _IsothermLayer(this.segs, this.units);
+
+  @override
+  Widget build(BuildContext context) {
+    final cam = MapCamera.of(context);
+    final lines = <(Offset, Offset)>[];
+    // One label per temperature level, placed on its first on-screen segment.
+    final labels = <({Offset at, String text})>[];
+    final labelled = <double>{};
+    final size = MediaQuery.sizeOf(context);
+    for (final s in segs) {
+      final a = cam.latLngToScreenOffset(LatLng(s.aLat, s.aLon));
+      final b = cam.latLngToScreenOffset(LatLng(s.bLat, s.bLon));
+      lines.add((a, b));
+      if (!labelled.contains(s.level)) {
+        final mid = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
+        if (mid.dx > 24 && mid.dx < size.width - 24 && mid.dy > 90 && mid.dy < size.height - 120) {
+          labelled.add(s.level);
+          labels.add((at: mid, text: '${toTemp(s.level, units).round()}°'));
+        }
+      }
+    }
+    return IgnorePointer(child: CustomPaint(size: Size.infinite, painter: _IsothermPainter(lines, labels)));
+  }
+}
+
+class _IsothermPainter extends CustomPainter {
+  final List<(Offset, Offset)> lines;
+  final List<({Offset at, String text})> labels;
+  _IsothermPainter(this.lines, this.labels);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final stroke = Paint()
+      ..color = const Color(0x66FFFFFF)
+      ..strokeWidth = 1.1
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    for (final (a, b) in lines) {
+      canvas.drawLine(a, b, stroke);
+    }
+    for (final l in labels) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: l.text,
+          style: const TextStyle(
+            fontSize: 10,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+            shadows: [Shadow(color: Color(0xAA000000), blurRadius: 2)],
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, l.at - Offset(tp.width / 2, tp.height / 2));
+    }
+  }
+
+  @override
+  bool shouldRepaint(_IsothermPainter old) => old.lines != lines || old.labels != labels;
 }
 
 /// Frosted-glass control panel (translucent fill + backdrop blur + hairline

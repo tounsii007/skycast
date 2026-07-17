@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.43.0
+- Explore: five new **activity rankings** — sort the travel list by the best
+  cities for hiking, running, cycling, camping or grilling, using the shared
+  `activityScore` (the same logic as the web verticals). Reuses the localized
+  activity labels; new `sortActivity` + `sortValue` cases with unit tests.
+
+## 1.42.0
+- Climate screen: new **Best time to visit** section — a 12-month travel-comfort
+  strip scored from the climate normals (temperature-comfort + rainfall, mirroring
+  the web BestTimeView), with the best month(s) starred and an ideal/off-season
+  legend. Shared `evalMonths`/`bestMonths` domain + unit tests. Localized band
+  labels + heading in all 34 languages, reused from the web's reviewed best-time
+  strings.
+
+## 1.41.0
+- AI screen: new **Activities** strip — scores the current conditions for
+  hiking, running, cycling, camping and grilling (0–100, with a band), mirroring
+  the web `/best-weather-for-<activity>` logic. Shared `activityScore` domain
+  (identical weights to the web) + unit tests + a widget test. Localized activity
+  and band labels in all 34 languages, reused from the web's reviewed strings.
+
+## 1.40.0
+- Weather map: **isotherms** — thin equal-temperature contour lines (4° bands,
+  labelled in your unit) now overlay the temperature field, mirroring the web
+  map. Contours are computed once per settle (marching-squares over the IDW
+  field) and only reprojected per frame, so the map stays smooth. New pure
+  `buildIsotherms` domain + unit tests.
+- Play Store readiness: a generated, keyword-optimized store listing in all 34
+  languages (title / short / full description / changelogs) under `store/` +
+  `fastlane/metadata/`, with an ASO strategy, data-safety and graphics spec.
+
 ## 1.13.0
 - Cohesive backgrounds: the page gradient now carries the weather mood only at the
   top and settles into the palette's own background tones toward the bottom — so

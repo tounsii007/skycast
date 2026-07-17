@@ -2,7 +2,7 @@
 
 A premium Flutter weather-intelligence app — the mobile counterpart to the SKYCAST
 web platform, at ~100% feature parity. Glassmorphism UI with **light & dark themes**,
-weather-reactive animated backgrounds, live data, **30 languages** (incl. RTL), and
+weather-reactive animated backgrounds, live data, **34 languages** (incl. RTL), and
 no first-party secrets in the bundle.
 
 ## Tech stack
@@ -40,7 +40,7 @@ lib/
 │   ├── config/app_config.dart     # build-time config (backend, copilot)
 │   ├── theme/                     # app_colors (SkycastPalette light/dark) · typography · theme · theme_mode_provider
 │   ├── network/                   # dio_client · skycast_api · upstream (backend passthrough)
-│   ├── l10n/                      # AppLocalizations + generated 30-locale strings + check_i18n tool
+│   ├── l10n/                      # AppLocalizations + generated 34-locale strings + check_i18n tool
 │   ├── notifications/             # local_notification_service + controller
 │   ├── providers/app_providers.dart   # DI: prefs, dio, api, repository
 │   ├── utils/                     # weather_codes · units · fact_levels · flag · log
@@ -80,7 +80,7 @@ Modal: **City Search** (`showCitySearch`) — debounced worldwide geocoding + "u
 ## Quality
 
 - **Theming:** full light + dark, follows the system; palette is a runtime `SkycastPalette`.
-- **i18n:** 30 locales, 0 gaps (audited by `tool/check_i18n.mjs`), RTL/Farsi.
+- **i18n:** 34 locales, 0 gaps (audited by `tool/check_i18n.mjs`), RTL/Farsi.
 - **a11y:** semantic buttons on tappable cards, labelled gauges + nav, localized tooltips.
 - **Performance:** RepaintBoundary around every animated/painter render, off-screen ticker pausing,
   memoized map field, lazy radar, batched briefs.

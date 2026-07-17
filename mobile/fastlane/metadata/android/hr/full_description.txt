@@ -1,26 +1,26 @@
-The forecast that thinks ahead — live radar, AI insight, pro-grade accuracy.
+Prognoza koja misli unaprijed — radar uživo, AI i profesionalna preciznost.
 
-Weathervio turns raw weather data into decisions you can act on. Get a hyper-local hourly and 15-day forecast, a full-screen animated rain radar, air-quality and pollen, severe-weather alerts, and an AI copilot that explains what the sky is about to do — anywhere on Earth, in 34 languages, free.
+Weathervio pretvara sirove meteorološke podatke u odluke na koje se možete osloniti. Hiperlokalna satna i 15-dnevna prognoza, animirani radar kiše preko cijelog zaslona, kvaliteta zraka i pelud, upozorenja na olujno vrijeme i AI pomoćnik koji objašnjava što nebo namjerava — bilo gdje na svijetu, na 34 jezika, besplatno.
 
-EVERYTHING THE SKY CAN TELL YOU
-• Live weather radar — animated rain, clouds, temperature & wind on 8 map styles
-• Hourly & 15-day forecast — precise, hyper-local, with feels-like and rain chance
-• Minute-by-minute nowcast — “rain starts in 12 min”, right where you stand
-• AI weather copilot — ask anything; get a clear, human answer
-• Air quality & pollen — EU AQI, 24-hour trend and a 4-day pollen outlook
-• Severe-weather alerts — official warnings + smart push notifications
-• Travel & explore — find the best weather in cities, beaches and ski resorts
-• Compare cities — see two places side by side before you go
-• Pro forecasts — solar, wind energy, aviation, agriculture, fire & storm risk
-• Historical climate & long-range outlook — trends, records and the season ahead
-• Home-screen widget — your weather at a glance, always current
-• Beautiful by design — glassmorphism UI, light & dark, weather-reactive backgrounds
+SVE ŠTO VAM NEBO MOŽE REĆI
+• Radar vremena uživo — animirana kiša, oblaci, temperatura i vjetar u 8 stilova karte
+• Satna i 15-dnevna prognoza — precizna, hiperlokalna, s osjetom topline i vjerojatnošću kiše
+• Nowcast iz minute u minutu — «kiša za 12 min» točno ondje gdje stojite
+• AI pomoćnik za vrijeme — pitajte bilo što i dobijte jasan odgovor
+• Kvaliteta zraka i pelud — AQI (EU), 24-satni trend i 4-dnevna prognoza peluda
+• Upozorenja na olujno vrijeme — službena upozorenja + pametne obavijesti
+• Putovanja i istraživanje — pronađite najbolje vrijeme u gradovima, na plažama i skijalištima
+• Usporedba gradova — dva mjesta jedno uz drugo prije polaska
+• Pro prognoze — solarna, energija vjetra, zrakoplovstvo, poljoprivreda, rizik od požara i oluje
+• Povijesna klima i dugoročni izgled — rekordi i nadolazeća sezona
+• Widget na početnom zaslonu — vaše vrijeme na prvi pogled, uvijek aktualno
+• Lijep dizajn — glassmorphism sučelje, svijetlo i tamno, pozadine koje reagiraju na vrijeme
 
-BUILT FOR EVERYONE, EVERYWHERE
-• Worldwide coverage — millions of places, from capital cities to your village
-• 34 languages, including full right-to-left support
-• 100% free — no account required to check the weather
+STVORENO ZA SVE, POSVUDA
+• Svjetska pokrivenost — milijuni mjesta, od glavnog grada do vašeg sela
+• 34 jezika, s punom podrškom za pisanje zdesna nalijevo
+• 100% besplatno — bez računa za provjeru vremena
 
-Privacy first: coarse location only, no tracking, no ads following you around. Your location never leaves the app except to fetch your forecast.
+Prvo privatnost: samo približna lokacija, bez praćenja, bez oglasa koji vas prate. Vaša lokacija napušta aplikaciju samo radi dohvaćanja prognoze.
 
-Download Weathervio and never be surprised by the sky again.
+Preuzmite Weathervio i neka vas nebo više nikad ne iznenadi.

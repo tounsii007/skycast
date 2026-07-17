@@ -23,8 +23,10 @@ Gate pro Iteration: `flutter analyze` sauber + `flutter test` grün + Version-Bu
       Storm-Motion-Vektor, Severity-Timeline + Tests
 
 ## Phase 3 — Karte
-- [ ] Isothermen (Contour), Wind-Partikel, Klick-Popup, Radar-Player-Speeds/Loop,
-      Style-Picker-Thumbnails
+- [x] **Isothermen (Contour)** — Konturlinien gleicher Temperatur (4°-Bänder,
+      beschriftet) über dem Temperaturfeld; `buildIsotherms`-Domain + Tests (v1.40.0).
+- [ ] Wind-Partikel (blockiert: `CurrentBrief` trägt keine Windrichtung — bräuchte
+      eine DTO-Erweiterung), Klick-Popup, Radar-Player-Speeds/Loop, Style-Picker-Thumbnails
 
 ## Phase 4 — Home-Dashboard
 - [ ] 48h-Temp-Ribbon (Tagesabschnitts-Min/Max), Outdoor-Score /100-Gauge,
@@ -38,7 +40,22 @@ Gate pro Iteration: `flutter analyze` sauber + `flutter test` grün + Version-Bu
       Pro-Garten-Entscheidungshilfe + thematische Sektionen + 48h-Heatmap
 
 ## Phase 7 — Sprachen
-- [ ] ja / zh / ko / vi ergänzen (Mobile 30 → 34)
+- [x] ja / zh / ko / vi ergänzt (Mobile 30 → 34)
+
+## Phase 11 — Aktivitäts-Verticals (Web-Parität)
+- [x] **Activities-Panel** (AI-Screen): aktuelle Bedingungen für Wandern/Laufen/
+      Radfahren/Camping/Grillen bewertet (`activityScore`, identische Gewichte wie
+      Web) + Tests (v1.41.0).
+- [x] **Aktivitäts-Städte-Ranking** (Explore): Sortier-Achsen „beste Städte für …"
+      über dieselbe `activityScore`-Logik + Tests (v1.43.0).
+- [x] **Beste-Reisezeit** (Climate): 12-Monats-Reisekomfort-Streifen aus
+      Klimanormalen (`evalMonths`/`bestMonths`, gespiegelt von der Web-BestTimeView)
+      + Tests (v1.42.0).
+
+## Phase 12 — Play-Store-ASO
+- [x] 34-Sprachen-Store-Listing (Titel/Kurz/Voll/Changelog) generiert aus einer
+      Quelle (`store/`) → `fastlane/metadata/android/`, Zeichenlimits erzwungen;
+      ASO-Strategie (25 Kriterien), Grafik-/Data-Safety-/Rating-Specs, HTML-Report.
 
 ## Phase 8 — Robustheit
 - [ ] Fehler/Retry/Offline-Resilienz, Ratenlimits, defensive Parser, mehr Tests

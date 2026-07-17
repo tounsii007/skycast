@@ -51,4 +51,27 @@ void main() {
   test('dayLow prefers the lower daily min (coolest nights)', () {
     _prefers(SortCrit.dayLow, brief(tmin: 2), brief(tmin: 20));
   });
+
+  group('activity axes rank cities by activity suitability', () {
+    test('sortActivity maps only the activity criteria', () {
+      expect(sortActivity(SortCrit.cycling), isNotNull);
+      expect(sortActivity(SortCrit.comfort), isNull);
+      expect(sortActivity(SortCrit.warm), isNull);
+    });
+    test('cycling prefers the milder, drier, calmer city', () {
+      _prefers(SortCrit.cycling, brief(temp: 20, wind: 5, pop: 0, cloud: 10),
+          brief(temp: 20, wind: 45, pop: 80, cloud: 90));
+    });
+    test('running prefers a cool day over a hot one', () {
+      _prefers(SortCrit.running, brief(temp: 12), brief(temp: 34));
+    });
+    test('grilling prefers a warm dry evening over a cold wet one', () {
+      _prefers(SortCrit.grilling, brief(temp: 25, pop: 0, cloud: 5),
+          brief(temp: 8, pop: 90, cloud: 95));
+    });
+    test('activity scores land in the 0..100 band', () {
+      final v = sortValue(brief(temp: 18), SortCrit.hiking, 0);
+      expect(v, inInclusiveRange(0, 100));
+    });
+  });
 }
