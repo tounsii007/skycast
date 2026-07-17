@@ -6,6 +6,7 @@
 import { SITE_URL, SITE_NAME, SITE_CONTACT_EMAIL, SITE_SAME_AS } from "@/lib/site";
 import type { City } from "@/lib/world-cities";
 import { countryName, countrySlug, cityPath } from "./place-format";
+import { SEO_LANGS, LANG_COUNT } from "./i18n-seo";
 
 /**
  * Site-wide identity graph — emitted ONCE in the root layout. The Organization is
@@ -30,7 +31,9 @@ export function siteIdentityLd(): object[] {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: SITE_CONTACT_EMAIL,
-        availableLanguage: ["en", "de", "es", "fr"],
+        // The full set the UI/SEO actually serves (en + every SEO language), so the
+        // availableLanguage claim matches the "N languages" description below.
+        availableLanguage: ["en", ...SEO_LANGS],
       },
       // Verified brand profiles — the strongest Knowledge-Panel lever. Emitted ONLY
       // when NEXT_PUBLIC_SITE_SAMEAS is configured, so no profile is ever invented.
@@ -38,7 +41,7 @@ export function siteIdentityLd(): object[] {
       // Entity description + topical authority signals (knowsAbout) — help Google build
       // the brand's knowledge entity and understand the site's subject expertise (E-E-A-T).
       description:
-        "Weathervio is a fast, ad-light, multilingual weather platform — live forecasts, radar, air quality, pollen, climate records and side-by-side city comparisons for over a million places worldwide, in 30 languages. Data from Open-Meteo and MET Norway.",
+        `Weathervio is a fast, ad-light, multilingual weather platform — live forecasts, radar, air quality, pollen, climate records and side-by-side city comparisons for over a million places worldwide, in ${LANG_COUNT} languages. Data from Open-Meteo and MET Norway.`,
       slogan: "Modern weather intelligence for every place on Earth",
       knowsAbout: [
         "Weather forecasting",

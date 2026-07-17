@@ -4,7 +4,7 @@
 // for crawlers (this is a single English route).
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
-import { selfHreflang } from "@/lib/seo/i18n-seo";
+import { selfHreflang, LANG_COUNT } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
 import { AboutView } from "@/components/seo/AboutView";
 import { LegalLinks } from "@/components/seo/LegalLinks";
@@ -12,7 +12,7 @@ import { LegalLinks } from "@/components/seo/LegalLinks";
 export const metadata: Metadata = {
   title: "About Weathervio — How It Works & Methodology",
   description:
-    "How Weathervio works: the forecasting approach behind it, how often the data updates, the coverage of 1.15M+ places in 30 languages, and how the activity and comfort scores are calculated.",
+    `How Weathervio works: the forecasting approach behind it, how often the data updates, the coverage of 1.15M+ places in ${LANG_COUNT} languages, and how the activity and comfort scores are calculated.`,
   alternates: { canonical: `${SITE_URL}/about`, languages: selfHreflang(`${SITE_URL}/about`, SITE_URL) },
   openGraph: {
     title: "About Weathervio — How It Works & Methodology",

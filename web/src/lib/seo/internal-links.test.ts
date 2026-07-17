@@ -28,7 +28,7 @@ const unique = (arr: string[]) => new Set(arr).size === arr.length;
 
 // The app-view pages that render <ViewExplore/> — VIEW_RELATED must cover exactly these
 // (kept in sync with the ViewFaq/ViewExplore call sites).
-const APP_VIEWS = ["aviation", "climate", "history", "hourly", "longrange", "map", "outlook", "severe", "travel", "copilot"];
+const APP_VIEWS = ["aviation", "climate", "history", "hourly", "longrange", "map", "outlook", "severe", "travel", "copilot", "pro"];
 
 describe("HOME_HUBS", () => {
   it("is non-empty and every entry is a valid internal link with a label + description", () => {

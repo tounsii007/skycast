@@ -17,7 +17,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/api/",
+      // /api/ has no SEO value and hits upstream rate limits. /search is a query-driven
+      // utility surface (noindex already) — disallow it too so crawl budget isn't spent
+      // on parameterised result pages.
+      disallow: ["/api/", "/search"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
