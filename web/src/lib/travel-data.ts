@@ -2572,6 +2572,84 @@ export const BEACHES: Destination[] = [
   { name: "Vele (Futuna)", country: "Wallis & Futuna", countryCode: "WF", lat: -14.3100, lon: -178.0700, blurb: "Airport-side Futuna beach" },
   { name: "Mata-Utu", country: "Wallis & Futuna", countryCode: "WF", lat: -13.2800, lon: -176.1700, blurb: "Capital lagoon front" },
   { name: "Gahi", country: "Wallis & Futuna", countryCode: "WF", lat: -13.3400, lon: -176.1800, blurb: "Sheltered south-bay sands" },
+
+  // ——— Iteration J: deepening famous beach destinations ———
+  // Egypt
+  { name: "Naama Bay", country: "Egypt", countryCode: "EG", lat: 27.9100, lon: 34.3300, blurb: "Sharm nightlife bay" },
+  { name: "Ras Um Sid", country: "Egypt", countryCode: "EG", lat: 27.8500, lon: 34.3100, blurb: "Cliff-reef Sharm beach" },
+  { name: "Makadi Bay", country: "Egypt", countryCode: "EG", lat: 26.9800, lon: 33.9000, blurb: "Red-Sea resort bay" },
+  { name: "Soma Bay", country: "Egypt", countryCode: "EG", lat: 26.8400, lon: 33.9900, blurb: "Peninsula spa-and-dive coast" },
+  { name: "Sahl Hasheesh", country: "Egypt", countryCode: "EG", lat: 27.0500, lon: 33.8900, blurb: "Crescent resort lagoon" },
+  { name: "Nabq", country: "Egypt", countryCode: "EG", lat: 28.0700, lon: 34.4300, blurb: "Mangrove-reserve reef coast" },
+  // Vietnam
+  { name: "Long Beach (Phu Quoc)", country: "Vietnam", countryCode: "VN", lat: 10.2000, lon: 103.9600, blurb: "Island's main sunset strand" },
+  { name: "Sao Beach", country: "Vietnam", countryCode: "VN", lat: 10.0400, lon: 104.0300, blurb: "Phú-Quốc white-sand icon" },
+  { name: "Non Nuoc Beach", country: "Vietnam", countryCode: "VN", lat: 16.0000, lon: 108.2700, blurb: "Marble-Mountains Da-Nang sand" },
+  { name: "Bai Dai (Cam Ranh)", country: "Vietnam", countryCode: "VN", lat: 12.0500, lon: 109.2000, blurb: "Long resort-row coast" },
+  { name: "Doc Let", country: "Vietnam", countryCode: "VN", lat: 12.4700, lon: 109.2200, blurb: "Powder-white north-Nha-Trang" },
+  { name: "Lang Co", country: "Vietnam", countryCode: "VN", lat: 16.2300, lon: 108.0800, blurb: "Lagoon-and-sea Hue coast" },
+  // Sri Lanka
+  { name: "Weligama", country: "Sri Lanka", countryCode: "LK", lat: 5.9700, lon: 80.4200, blurb: "Beginner-surf bay" },
+  { name: "Nilaveli", country: "Sri Lanka", countryCode: "LK", lat: 8.7000, lon: 81.1900, blurb: "East-coast white sand" },
+  { name: "Uppuveli", country: "Sri Lanka", countryCode: "LK", lat: 8.6100, lon: 81.2200, blurb: "Trinco-side calm beach" },
+  { name: "Kabalana", country: "Sri Lanka", countryCode: "LK", lat: 5.9700, lon: 80.3700, blurb: "Ahangama surf point" },
+  { name: "Polhena", country: "Sri Lanka", countryCode: "LK", lat: 5.9300, lon: 80.5300, blurb: "Reef-sheltered snorkel cove" },
+  // India
+  { name: "Palolem", country: "India", countryCode: "IN", lat: 15.0100, lon: 74.0230, blurb: "South-Goa crescent bay" },
+  { name: "Baga Beach", country: "India", countryCode: "IN", lat: 15.5560, lon: 73.7510, blurb: "North-Goa nightlife strip" },
+  { name: "Calangute", country: "India", countryCode: "IN", lat: 15.5430, lon: 73.7550, blurb: "'Queen of Goa beaches'" },
+  { name: "Anjuna", country: "India", countryCode: "IN", lat: 15.5730, lon: 73.7440, blurb: "Flea-market cliff coast" },
+  { name: "Marina Beach (Chennai)", country: "India", countryCode: "IN", lat: 13.0500, lon: 80.2820, blurb: "India's longest city beach" },
+  // Philippines
+  { name: "Alona Beach (Bohol)", country: "Philippines", countryCode: "PH", lat: 9.5500, lon: 123.7700, blurb: "Panglao dive-resort strip" },
+  { name: "Long Beach (San Vicente)", country: "Philippines", countryCode: "PH", lat: 10.5300, lon: 119.2400, blurb: "Palawan's 14-km sand" },
+  { name: "Kalanggaman Island", country: "Philippines", countryCode: "PH", lat: 11.1500, lon: 124.4400, blurb: "Twin-sandbar islet" },
+  { name: "Bantayan Island", country: "Philippines", countryCode: "PH", lat: 11.1700, lon: 123.7200, blurb: "Cebu-north white beaches" },
+  { name: "Anguib Beach", country: "Philippines", countryCode: "PH", lat: 18.5300, lon: 122.1500, blurb: "Cagayan 'boracay of north'" },
+  // Malaysia
+  { name: "Cenang Beach (Langkawi)", country: "Malaysia", countryCode: "MY", lat: 6.2900, lon: 99.7300, blurb: "Langkawi's liveliest strand" },
+  { name: "Tanjung Rhu", country: "Malaysia", countryCode: "MY", lat: 6.4600, lon: 99.8200, blurb: "Secluded north-Langkawi sand" },
+  { name: "Desaru", country: "Malaysia", countryCode: "MY", lat: 1.5700, lon: 104.2700, blurb: "Johor east-coast resort coast" },
+  { name: "Port Dickson", country: "Malaysia", countryCode: "MY", lat: 2.5200, lon: 101.7900, blurb: "Strait-of-Malacca getaway" },
+  { name: "Kapas Island", country: "Malaysia", countryCode: "MY", lat: 5.2200, lon: 103.2700, blurb: "Terengganu snorkel isle" },
+  { name: "Mabul Island", country: "Malaysia", countryCode: "MY", lat: 4.2400, lon: 118.6300, blurb: "Muck-dive stilt-village isle" },
+  // Japan
+  { name: "Yonaha Maehama (Miyako)", country: "Japan", countryCode: "JP", lat: 24.7300, lon: 125.2600, blurb: "7-km 'East's best' white sand" },
+  { name: "Furuzamami (Zamami)", country: "Japan", countryCode: "JP", lat: 26.2300, lon: 127.3000, blurb: "Kerama-islands coral beach" },
+  { name: "Nishihama (Hateruma)", country: "Japan", countryCode: "JP", lat: 24.0600, lon: 123.7700, blurb: "Southernmost turquoise sand" },
+  { name: "Yuigahama", country: "Japan", countryCode: "JP", lat: 35.3050, lon: 139.5480, blurb: "Kamakura summer beach" },
+  { name: "Kabira Bay", country: "Japan", countryCode: "JP", lat: 24.4560, lon: 124.1450, blurb: "Ishigaki emerald lagoon" },
+  { name: "Chichijima (Ogasawara)", country: "Japan", countryCode: "JP", lat: 27.0900, lon: 142.1900, blurb: "Remote Pacific 'Galápagos'" },
+  // United Kingdom
+  { name: "Perranporth", country: "United Kingdom", countryCode: "GB", lat: 50.3450, lon: -5.1550, blurb: "Cornwall three-mile surf" },
+  { name: "Weymouth Beach", country: "United Kingdom", countryCode: "GB", lat: 50.6100, lon: -2.4500, blurb: "Georgian-resort golden bay" },
+  { name: "Camber Sands", country: "United Kingdom", countryCode: "GB", lat: 50.9300, lon: 0.8000, blurb: "Sussex dune beach" },
+  { name: "Barafundle Bay", country: "United Kingdom", countryCode: "GB", lat: 51.6200, lon: -4.8900, blurb: "Hike-in Pembrokeshire gem" },
+  { name: "Luskentyre (Harris)", country: "United Kingdom", countryCode: "GB", lat: 57.8900, lon: -6.9500, blurb: "Hebridean white-sand icon" },
+  // Germany
+  { name: "Zingst", country: "Germany", countryCode: "DE", lat: 54.4400, lon: 12.6900, blurb: "Fischland-Darß wide beach" },
+  { name: "Prerow", country: "Germany", countryCode: "DE", lat: 54.4600, lon: 12.5800, blurb: "Darß pine-and-dune coast" },
+  { name: "Boltenhagen", country: "Germany", countryCode: "DE", lat: 54.0100, lon: 11.2000, blurb: "Mecklenburg spa beach" },
+  { name: "Grömitz", country: "Germany", countryCode: "DE", lat: 54.1500, lon: 10.9600, blurb: "Lübeck-Bay family resort" },
+  { name: "Wangerooge", country: "Germany", countryCode: "DE", lat: 53.7900, lon: 7.9000, blurb: "Car-free East-Frisian isle" },
+  // Morocco
+  { name: "Sidi Ifni", country: "Morocco", countryCode: "MA", lat: 29.3800, lon: -10.1700, blurb: "Art-Deco cliff-coast town" },
+  { name: "Mirleft", country: "Morocco", countryCode: "MA", lat: 29.5800, lon: -10.0400, blurb: "Quiet southern surf coves" },
+  { name: "Imsouane", country: "Morocco", countryCode: "MA", lat: 30.8400, lon: -9.8200, blurb: "Long-wave surf bay" },
+  { name: "Martil", country: "Morocco", countryCode: "MA", lat: 35.6200, lon: -5.2700, blurb: "Tetouan Mediterranean beach" },
+  { name: "Bouznika", country: "Morocco", countryCode: "MA", lat: 33.7900, lon: -7.1600, blurb: "Casablanca-Rabat surf sands" },
+  // South Africa
+  { name: "Muizenberg", country: "South Africa", countryCode: "ZA", lat: -34.1080, lon: 18.4700, blurb: "Beach-hut surf-school coast" },
+  { name: "Wilderness (South Africa)", country: "South Africa", countryCode: "ZA", lat: -33.9930, lon: 22.5800, blurb: "Garden-Route lagoon beach" },
+  { name: "Umdloti", country: "South Africa", countryCode: "ZA", lat: -29.6700, lon: 31.1200, blurb: "Dolphin-coast tidal pool" },
+  { name: "Coffee Bay", country: "South Africa", countryCode: "ZA", lat: -31.9900, lon: 29.1500, blurb: "Wild-Coast Xhosa shore" },
+  { name: "Cape St Francis", country: "South Africa", countryCode: "ZA", lat: -34.2100, lon: 24.8300, blurb: "'Endless-summer' surf point" },
+  // New Zealand
+  { name: "Wharariki Beach", country: "New Zealand", countryCode: "NZ", lat: -40.5000, lon: 172.6800, blurb: "Wind-sculpted arch dunes" },
+  { name: "Tawharanui", country: "New Zealand", countryCode: "NZ", lat: -36.3700, lon: 174.8300, blurb: "Marine-reserve white bay" },
+  { name: "New Chums Beach", country: "New Zealand", countryCode: "NZ", lat: -36.7500, lon: 175.7500, blurb: "Walk-in Coromandel gem" },
+  { name: "Maitai Bay", country: "New Zealand", countryCode: "NZ", lat: -34.8200, lon: 173.4000, blurb: "Far-north twin coves" },
+  { name: "Kaiteriteri", country: "New Zealand", countryCode: "NZ", lat: -41.0400, lon: 173.0200, blurb: "Golden Abel-Tasman gateway" },
 ];
 
 // Hemisphere-tagged via lat sign (>= 0 Northern, < 0 Southern). The Ski tab is
