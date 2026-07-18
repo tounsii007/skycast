@@ -138,6 +138,10 @@ export type EventSchedule =
       /** Where to 301 once the event has concluded (e.g. a host-country weather hub), so the
        *  page doesn't linger as stale content. Omit to keep an archived page instead. */
       concludedRedirect?: string;
+      /** True when the start/end are only an announced WINDOW (e.g. a tournament whose exact
+       *  match schedule isn't published yet) — surfaces the provisional-dates note, so the
+       *  page never presents an estimate as a confirmed date. */
+      approxDates?: boolean;
     };
 
 export interface Edition {
@@ -168,7 +172,7 @@ function annualEditionForYear(s: Extract<EventSchedule, { kind: "annual" }>, yea
 export function currentEdition(schedule: EventSchedule, today: Date = new Date()): Edition {
   const todayIso = isoDate(today);
   if (schedule.kind === "oneTime") {
-    return { year: atUTC(schedule.start).getUTCFullYear(), start: schedule.start, end: schedule.end, exact: true, concluded: todayIso > schedule.end };
+    return { year: atUTC(schedule.start).getUTCFullYear(), start: schedule.start, end: schedule.end, exact: !schedule.approxDates, concluded: todayIso > schedule.end };
   }
   // Scan last year's edition first (it may still be running — e.g. a Christmas market that
   // closes after New Year), then this year's; return the earliest whose end is not yet past.

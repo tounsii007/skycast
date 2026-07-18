@@ -86,6 +86,13 @@ describe("Batch C — touring events + future one-time", () => {
     expect(currentEdition(EVENTS["summer-olympics-2028"].schedule, at("2027-01-01"))).toMatchObject({ start: "2028-07-14", concluded: false });
     expect(currentEdition(EVENTS["summer-olympics-2028"].schedule, at("2028-08-01")).concluded).toBe(true);
   });
+  it("Commonwealth Games 2026 — confirmed exact dates", () => {
+    expect(currentEdition(EVENTS["commonwealth-games-2026"].schedule, at("2026-07-18"))).toMatchObject({ start: "2026-07-23", end: "2026-08-02", exact: true, concluded: false });
+  });
+  it("Euro 2028 / World Cup 2030 — window flagged approximate (exact:false)", () => {
+    expect(currentEdition(EVENTS["euro-2028"].schedule, at("2026-07-18")).exact).toBe(false);
+    expect(currentEdition(EVENTS["world-cup-2030"].schedule, at("2026-07-18")).exact).toBe(false);
+  });
 });
 
 describe("every event has a well-formed schedule and location", () => {

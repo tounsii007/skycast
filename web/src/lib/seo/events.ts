@@ -390,6 +390,59 @@ export const EVENTS: Record<string, SkyEvent> = {
     eventType: "SportsEvent",
     primary: { city: "Los Angeles", lat: 34.0522, lon: -118.2437 },
   },
+
+  // ── Football / multi-sport tournaments (one-time, redirect once concluded) ────────────
+  "commonwealth-games-2026": {
+    slug: "commonwealth-games-2026",
+    name: "Glasgow 2026 Commonwealth Games",
+    country: "United Kingdom",
+    countryCode: "GB",
+    when: "23 July to 2 August 2026",
+    blurb: "a pared-back Commonwealth Games across four venues in Glasgow",
+    // Confirmed exact dates.
+    schedule: { kind: "oneTime", start: "2026-07-23", end: "2026-08-02", concludedRedirect: "/weather-countries" },
+    eventType: "SportsEvent",
+    primary: { city: "Glasgow", lat: 55.8642, lon: -4.2518 },
+  },
+  "euro-2028": {
+    slug: "euro-2028",
+    name: "UEFA Euro 2028",
+    country: "UK & Ireland",
+    countryCode: "GB",
+    when: "June to July 2028",
+    blurb: "the UEFA European Championship, co-hosted across the UK and Ireland",
+    // The tournament window is confirmed but the exact match schedule isn't published yet, so
+    // the dates are flagged approximate (provisional-dates note) rather than shown as final.
+    schedule: { kind: "oneTime", start: "2028-06-09", end: "2028-07-09", approxDates: true, concludedRedirect: "/weather-countries" },
+    eventType: "SportsEvent",
+    primary: { city: "London", lat: 51.556, lon: -0.2796 },
+    locations: [
+      { city: "London", lat: 51.556, lon: -0.2796 },
+      { city: "Manchester", lat: 53.4831, lon: -2.2004 },
+      { city: "Birmingham", lat: 52.5091, lon: -1.8842 },
+      { city: "Newcastle", lat: 54.9756, lon: -1.6216 },
+      { city: "Glasgow", lat: 55.8258, lon: -4.2517 },
+      { city: "Cardiff", lat: 51.4728, lon: -3.1826 },
+      { city: "Dublin", lat: 53.3603, lon: -6.2513 },
+    ],
+  },
+  "world-cup-2030": {
+    slug: "world-cup-2030",
+    name: "FIFA World Cup 2030",
+    country: "Spain, Portugal & Morocco",
+    countryCode: "ES",
+    when: "June to July 2030",
+    blurb: "the centenary World Cup, co-hosted across Spain, Portugal and Morocco (with opening matches in South America)",
+    schedule: { kind: "oneTime", start: "2030-06-08", end: "2030-07-21", approxDates: true, concludedRedirect: "/weather-countries" },
+    eventType: "SportsEvent",
+    primary: { city: "Madrid", lat: 40.4168, lon: -3.7038 },
+    locations: [
+      { city: "Madrid", lat: 40.4168, lon: -3.7038 },
+      { city: "Barcelona", lat: 41.3874, lon: 2.1686 },
+      { city: "Lisbon", lat: 38.7223, lon: -9.1393 },
+      { city: "Casablanca", lat: 33.5731, lon: -7.5898 },
+    ],
+  },
 };
 
 export const EVENT_SLUGS = Object.keys(EVENTS);
