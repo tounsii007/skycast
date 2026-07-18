@@ -19,7 +19,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { Flag } from "@/components/ui/Flag";
-import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
 export interface DirCity {
   name: string;
@@ -284,6 +284,9 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
             </div>
           </section>
 
+          {/* Ad zone 2 — tablet/desktop rectangle between the popular cities and the A–Z list. */}
+          <AdRectangle />
+
           {/* Browse by country — the main crawl bridge */}
           <section aria-label={h("dir.byCountry")} className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -374,6 +377,9 @@ export function CitiesDirectory({ groups, popular }: { groups: DirGroup[]; popul
               ))}
             </div>
           </section>
+
+          {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit on large screens). */}
+          <AdBanner visibilityClassName="hidden lg:block" />
         </>
       )}
     </div>

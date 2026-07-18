@@ -13,7 +13,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, type PageLang } from "@/lib/seo/i18n-seo";
 import { COMPARE_GROUPS } from "@/lib/seo/compare-showcase";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
-import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { GeoPlace } from "@/lib/types";
 
 const EURO_CAPITALS: Array<[string, string]> = [
@@ -111,6 +111,9 @@ export function CompareHubView() {
         </div>
       </section>
 
+      {/* Ad zone 2 — tablet/desktop rectangle between the dimensions and the popular list. */}
+      <AdRectangle />
+
       {/* Popular comparisons, grouped */}
       <section aria-label={t("cmp.popularTitle")} className="space-y-4">
         <h2 className="text-sm font-semibold text-ink">{t("cmp.popularTitle")}</h2>
@@ -141,6 +144,9 @@ export function CompareHubView() {
           ))}
         </div>
       </section>
+
+      {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit on large screens). */}
+      <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );
 }

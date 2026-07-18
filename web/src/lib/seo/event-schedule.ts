@@ -50,6 +50,17 @@ export function easterSunday(year: number): string {
   return isoDate(new Date(Date.UTC(year, month - 1, day)));
 }
 
+/**
+ * ISO date of the first Sunday of Advent — the 4th Sunday before Christmas Day. Computed as
+ * the last Sunday on/before 24 December (the 4th Advent) minus three weeks. Pure and exact.
+ */
+export function firstAdventSunday(year: number): string {
+  const d = new Date(Date.UTC(year, 11, 24)); // 24 December
+  while (d.getUTCDay() !== 0) d.setUTCDate(d.getUTCDate() - 1); // back to the 4th Advent Sunday
+  d.setUTCDate(d.getUTCDate() - 21); // three Sundays earlier = 1st Advent
+  return isoDate(d);
+}
+
 /** ISO date of the nth (1-based; -1 = last) `weekday` of `month` (1-12) in `year`. */
 export function nthWeekdayOfMonth(year: number, month: number, weekday: Weekday, nth: number): string {
   if (nth > 0) {
@@ -75,7 +86,11 @@ export type AnnualRule =
   | { type: "fixed"; startMonth: number; startDay: number; durationDays: number }
   // Days relative to Western Easter Sunday (e.g. Cologne street carnival: Weiberfastnacht is
   // Easter − 52, Ash Wednesday is Easter − 46).
-  | { type: "easterOffset"; startOffset: number; endOffset: number };
+  | { type: "easterOffset"; startOffset: number; endOffset: number }
+  // Christmas markets: open a few days before the first Sunday of Advent (openOffset, e.g. −2
+  // for the Friday before) and close on a fixed December date (Christmas markets almost always
+  // end on 23/24 December). closeMonth defaults to December.
+  | { type: "advent"; openOffset: number; closeMonth?: number; closeDay: number };
 
 function evalRule(rule: AnnualRule, year: number): { start: string; end: string } {
   switch (rule.type) {
@@ -92,6 +107,14 @@ function evalRule(rule: AnnualRule, year: number): { start: string; end: string 
     case "easterOffset": {
       const easter = easterSunday(year);
       return { start: addDays(easter, rule.startOffset), end: addDays(easter, rule.endOffset) };
+    }
+    case "advent": {
+      const start = addDays(firstAdventSunday(year), rule.openOffset);
+      // A January close month belongs to the FOLLOWING year (markets that run past New Year).
+      const closeMonth = rule.closeMonth ?? 12;
+      const closeYear = closeMonth <= 2 ? year + 1 : year;
+      const end = isoDate(new Date(Date.UTC(closeYear, closeMonth - 1, rule.closeDay)));
+      return { start, end };
     }
   }
 }
@@ -147,9 +170,16 @@ export function currentEdition(schedule: EventSchedule, today: Date = new Date()
   if (schedule.kind === "oneTime") {
     return { year: atUTC(schedule.start).getUTCFullYear(), start: schedule.start, end: schedule.end, exact: true, concluded: todayIso > schedule.end };
   }
+  // Scan last year's edition first (it may still be running — e.g. a Christmas market that
+  // closes after New Year), then this year's; return the earliest whose end is not yet past.
+  // If both have finished, roll forward to next year's. This keeps a cross-year event visible
+  // while it runs instead of jumping ahead to the next edition.
   const y = today.getUTCFullYear();
-  const thisYear = annualEditionForYear(schedule, y);
-  return todayIso <= thisYear.end ? thisYear : annualEditionForYear(schedule, y + 1);
+  for (const yy of [y - 1, y]) {
+    const ed = annualEditionForYear(schedule, yy);
+    if (todayIso <= ed.end) return ed;
+  }
+  return annualEditionForYear(schedule, y + 1);
 }
 
 /** Lifecycle phase of an edition relative to `today`, given the live-forecast window. */

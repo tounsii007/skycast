@@ -17,7 +17,7 @@ import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo
 import { continentAccent } from "@/lib/seo/continent-accent";
 import { BeachScene } from "@/components/seo/BeachScene";
 import { Flag } from "@/components/ui/Flag";
-import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
 /** English-name seed for one curated beach/island — the server resolves these; client localizes. */
 export interface PlaceSeed {
@@ -117,6 +117,10 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
         })}
       </div>
 
+      {/* Ad zone 2 — tablet/desktop rectangle between the country grid and the FAQ.
+          Adds the 2nd unit large screens get (mobile keeps just the banner above). */}
+      <AdRectangle />
+
       {/* FAQ — crawlable Q&A that matches the faqLd() emitted by the server page. */}
       <section className="rounded-3xl glass p-5" aria-label={t("beach.faqTitle")}>
         <h2 className="text-sm font-semibold text-ink">{t("beach.faqTitle")}</h2>
@@ -129,6 +133,9 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
           ))}
         </div>
       </section>
+
+      {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit on large screens). */}
+      <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );
 }

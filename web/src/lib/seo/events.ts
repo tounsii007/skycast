@@ -128,17 +128,80 @@ export const EVENTS: Record<string, SkyEvent> = {
     countryCode: "DE",
     when: "the Friday before Advent to 24 December",
     blurb: "one of the oldest and most famous Christmas markets in the world, on Nuremberg's Hauptmarkt",
-    // Opens the Friday before the first Sunday of Advent and closes on 24 December — Advent
-    // isn't a plain nth-weekday, so the announced dates are pinned and a late-November fixed
-    // window is only an inexact fallback for unpinned future years.
-    schedule: {
-      kind: "annual",
-      rule: { type: "fixed", startMonth: 11, startDay: 27, durationDays: 27 },
-      ruleExact: false,
-      known: { 2025: ["2025-11-28", "2025-12-24"], 2026: ["2026-11-27", "2026-12-24"], 2027: ["2027-11-26", "2027-12-24"] },
-    },
+    // Opens the Friday before the first Sunday of Advent, closes 24 December — the official
+    // Christkindlesmarkt convention, reproduced exactly by the Advent rule (no pins needed).
+    schedule: { kind: "annual", rule: { type: "advent", openOffset: -2, closeDay: 24 } },
     eventType: "Festival",
     primary: { city: "Nuremberg", lat: 49.4542, lon: 11.0775 },
+  },
+
+  // ── More Christmas markets ────────────────────────────────────────────────────────────
+  "christmas-market-dresden": {
+    slug: "christmas-market-dresden",
+    name: "Dresden Striezelmarkt",
+    country: "Germany",
+    countryCode: "DE",
+    when: "the Wednesday before Advent to 24 December",
+    blurb: "Germany's oldest documented Christmas market (since 1434), on Dresden's Altmarkt",
+    // Traditionally opens the Wednesday before the first Sunday of Advent, closes 24 December.
+    schedule: { kind: "annual", rule: { type: "advent", openOffset: -4, closeDay: 24 } },
+    eventType: "Festival",
+    primary: { city: "Dresden", lat: 51.0504, lon: 13.7373 },
+  },
+  "christmas-market-cologne": {
+    slug: "christmas-market-cologne",
+    name: "Cologne Christmas Markets",
+    country: "Germany",
+    countryCode: "DE",
+    when: "late November to 23 December",
+    blurb: "the cluster of markets by the Cathedral and across the old town, among Germany's most visited",
+    // Opening drifts a little year to year (roughly the Monday ~4 weeks before Christmas), so
+    // it's an inexact fallback — surfaces the provisional-dates note.
+    schedule: { kind: "annual", rule: { type: "advent", openOffset: -6, closeDay: 23 }, ruleExact: false },
+    eventType: "Festival",
+    primary: { city: "Cologne", lat: 50.9413, lon: 6.9583 },
+  },
+  "christmas-market-vienna": {
+    slug: "christmas-market-vienna",
+    name: "Vienna Christkindlmarkt",
+    country: "Austria",
+    countryCode: "AT",
+    when: "mid-November to 26 December",
+    blurb: "the grand market on Rathausplatz in front of Vienna's City Hall",
+    // Opens in mid-November (earlier than Advent) and runs past Christmas — a fixed-window
+    // approximation with the announced 2025 dates pinned.
+    schedule: {
+      kind: "annual",
+      rule: { type: "fixed", startMonth: 11, startDay: 15, durationDays: 41 },
+      ruleExact: false,
+      known: { 2025: ["2025-11-14", "2025-12-26"] },
+    },
+    eventType: "Festival",
+    primary: { city: "Vienna", lat: 48.2108, lon: 16.3573 },
+  },
+  "christmas-market-strasbourg": {
+    slug: "christmas-market-strasbourg",
+    name: "Strasbourg Christkindelsmärik",
+    country: "France",
+    countryCode: "FR",
+    when: "late November to 24 December",
+    blurb: "the 'Capital of Christmas' — one of Europe's oldest Christmas markets, since 1570",
+    schedule: { kind: "annual", rule: { type: "advent", openOffset: -4, closeDay: 24 }, ruleExact: false },
+    eventType: "Festival",
+    primary: { city: "Strasbourg", lat: 48.5817, lon: 7.7511 },
+  },
+  "christmas-market-prague": {
+    slug: "christmas-market-prague",
+    name: "Prague Christmas Markets",
+    country: "Czechia",
+    countryCode: "CZ",
+    when: "late November to early January",
+    blurb: "the markets on Old Town Square and Wenceslas Square, beneath a giant tree",
+    // Opens the Saturday before Advent and runs into early January (6 Jan) — the January close
+    // rolls into the following year automatically.
+    schedule: { kind: "annual", rule: { type: "advent", openOffset: -1, closeMonth: 1, closeDay: 6 }, ruleExact: false },
+    eventType: "Festival",
+    primary: { city: "Prague", lat: 50.0875, lon: 14.4213 },
   },
 
   // ── Marathons: organiser-set single dates that don't follow a clean rule, so the

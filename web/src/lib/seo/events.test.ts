@@ -24,9 +24,25 @@ describe("Batch A event schedules reproduce the real published dates", () => {
     expect(editionInYear("new-years-eve-berlin", 2026)).toMatchObject({ start: "2026-12-31", end: "2026-12-31", exact: true });
   });
 
-  it("Nuremberg Christkindlesmarkt — pinned dates are authoritative", () => {
+  it("Nuremberg Christkindlesmarkt — Advent rule, exact and auto-rolling", () => {
     expect(editionInYear("christmas-market-nuremberg", 2025)).toMatchObject({ start: "2025-11-28", end: "2025-12-24", exact: true });
     expect(editionInYear("christmas-market-nuremberg", 2026)).toMatchObject({ start: "2026-11-27", end: "2026-12-24", exact: true });
+  });
+  it("Dresden Striezelmarkt — Wednesday before Advent", () => {
+    expect(editionInYear("christmas-market-dresden", 2025)).toMatchObject({ start: "2025-11-26", end: "2025-12-24", exact: true });
+  });
+});
+
+describe("Christmas markets — cross-year handling", () => {
+  it("Prague closes 6 January of the following year", () => {
+    // Asked in Nov 2026 → the 2026 edition runs into 6 Jan 2027.
+    expect(currentEdition(EVENTS["christmas-market-prague"].schedule, at("2026-12-01"))).toMatchObject({ start: "2026-11-28", end: "2027-01-06" });
+  });
+  it("stays on the running edition in early January, not the next November", () => {
+    // 3 Jan 2027: the market that opened Nov 2026 is still open until 6 Jan — show it.
+    const ed = currentEdition(EVENTS["christmas-market-prague"].schedule, at("2027-01-03"));
+    expect(ed.end).toBe("2027-01-06");
+    expect(ed.start).toBe("2026-11-28");
   });
 });
 

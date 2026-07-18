@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   easterSunday,
+  firstAdventSunday,
   nthWeekdayOfMonth,
   currentEdition,
   editionPhase,
@@ -28,6 +29,32 @@ describe("easterSunday", () => {
       expect(Number(e.slice(5, 7))).toBeGreaterThanOrEqual(3);
       expect(Number(e.slice(5, 7))).toBeLessThanOrEqual(4);
     }
+  });
+});
+
+describe("firstAdventSunday", () => {
+  it("matches known first-Advent dates", () => {
+    expect(firstAdventSunday(2024)).toBe("2024-12-01");
+    expect(firstAdventSunday(2025)).toBe("2025-11-30");
+    expect(firstAdventSunday(2026)).toBe("2026-11-29");
+    expect(firstAdventSunday(2027)).toBe("2027-11-28");
+  });
+  it("is always a Sunday between 27 Nov and 3 Dec", () => {
+    for (let y = 2000; y <= 2100; y++) {
+      const a = firstAdventSunday(y);
+      expect(dow(a)).toBe(0);
+      expect(a >= `${y}-11-27` && a <= `${y}-12-03`).toBe(true);
+    }
+  });
+});
+
+describe("advent rule — Christmas markets", () => {
+  // Friday before 1st Advent → 24 December (the Nuremberg Christkindlesmarkt convention).
+  const market: EventSchedule = { kind: "annual", rule: { type: "advent", openOffset: -2, closeDay: 24 } };
+  it("opens the Friday before Advent and closes 24 Dec", () => {
+    expect(currentEdition(market, at("2025-11-01"))).toMatchObject({ start: "2025-11-28", end: "2025-12-24" });
+    expect(currentEdition(market, at("2026-11-01"))).toMatchObject({ start: "2026-11-27", end: "2026-12-24" });
+    expect(dow(currentEdition(market, at("2027-11-01")).start)).toBe(5); // a Friday
   });
 });
 
