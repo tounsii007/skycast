@@ -32,7 +32,7 @@ const SEO_NATIVE = new Set([
   "maps",
   // App-views with a localized /<lang>/<view> twin (app/[lang]/<view>) — natively
   // translated SSR + reciprocal hreflang instead of the EN-consolidated self-canonical.
-  "hourly", "longrange", "severe", "aviation", "travel", "copilot", "map", "pro", "outlook",
+  "hourly", "longrange", "severe-weather", "aviation", "travel", "copilot", "map", "pro", "outlook",
 ]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the
@@ -41,10 +41,18 @@ const APP_VIEWS = new Set([
   "about", "airport", "aviation", "cities", "climate",
   "compare", "contact", "copilot", "countries", "event-weather", "faq", "history",
   "hourly", "imprint", "longrange", "map", "news", "outdoor", "outlook",
-  "privacy", "pro", "search", "severe", "travel", "weather-records",
+  "privacy", "pro", "search", "severe-weather", "travel", "weather-records",
 ]);
 
 const COOKIE = "weathervio.locale";
+
+// Renamed app-view URLs → their new descriptive path (Google "simple, descriptive URLs").
+// The OLD first-path-segment is 301-redirected to the new one, un-prefixed AND under any
+// /<lang>/ prefix, preserving sub-paths (e.g. /outlook/de → /16-day-forecast/de). Keep the
+// VIEW_SEO key + the `view` prop unchanged — only the URL moves.
+const RENAMED: Record<string, string> = {
+  severe: "severe-weather",
+};
 
 /** Best language for a request with no URL prefix: saved cookie → Accept-Language → en. */
 function pick(req: NextRequest): string {
@@ -65,6 +73,19 @@ export function proxy(req: NextRequest): NextResponse {
   const parts = url.pathname.split("/"); // ["", seg1, seg2, …]
   const seg1 = parts[1] ?? "";
   const seg2 = parts[2] ?? "";
+
+  // 301 the OLD app-view paths to their renamed descriptive URL (before any locale logic).
+  // Un-prefixed: /severe(/…) → /severe-weather(/…). Prefixed: /<lang>/severe(/…) → /<lang>/severe-weather(/…).
+  if (RENAMED[seg1]) {
+    const dest = url.clone();
+    dest.pathname = "/" + [RENAMED[seg1], ...parts.slice(2)].join("/");
+    return NextResponse.redirect(dest, 301);
+  }
+  if (LOCALES.has(seg1) && RENAMED[seg2]) {
+    const dest = url.clone();
+    dest.pathname = "/" + [seg1, RENAMED[seg2], ...parts.slice(3)].join("/");
+    return NextResponse.redirect(dest, 301);
+  }
 
   if (LOCALES.has(seg1)) {
     // Already prefixed. A /<seoLang>/<seoRoute> path renders natively under app/[lang]/.

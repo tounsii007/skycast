@@ -14,7 +14,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 // Localized twin of /severe — see app/[lang]/hourly/page.tsx for the pattern.
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  return localizedViewMetadata({ view: "severe", lang, titleKey: "page.severeTitle", descKey: "page.severeDesc", path: "/severe", ogEyebrow: "Severe Weather", ogSubtitle: "Storm · wind · heat · official alerts" });
+  return localizedViewMetadata({ view: "severe", lang, titleKey: "page.severeTitle", descKey: "page.severeDesc", path: "/severe-weather", ogEyebrow: "Severe Weather", ogSubtitle: "Storm · wind · heat · official alerts" });
 }
 
 export default async function LocalizedSeverePage({ params }: { params: Promise<{ lang: string }> }) {

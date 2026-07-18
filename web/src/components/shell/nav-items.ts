@@ -61,7 +61,7 @@ export const PRO_NAV: NavItem[] = [
   { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History, accent: "hot" },
   // — Health & hazards: what affects safety and wellbeing today. The air-quality and
   // pollen entries redirect (LocationRedirect) to the SEO page for the user's city.
-  { href: "/severe", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren, accent: "bad" },
+  { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren, accent: "bad" },
   { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind, accent: "warn" },
   { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2, accent: "good" },
   // — Specialist tools.

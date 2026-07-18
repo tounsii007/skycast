@@ -436,6 +436,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
   severe: {
     app: {
       name: "Severe Weather & Alerts",
+      path: "/severe-weather",
       description:
         "Severe weather and official warnings: active alerts from national agencies plus storm, wind and heat risk for your location.",
       features: [

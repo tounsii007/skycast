@@ -9,7 +9,7 @@ export const metadata: Metadata = localizedViewMetadata({
   lang: "en",
   titleKey: "page.severeTitle",
   descKey: "page.severeDesc",
-  path: "/severe",
+  path: "/severe-weather",
   ogEyebrow: "Severe Weather",
   ogSubtitle: "Storm · wind · heat · official alerts",
 });

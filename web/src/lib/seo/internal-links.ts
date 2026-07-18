@@ -26,7 +26,7 @@ export const HOME_HUBS: HubLink[] = [
   { href: "/best-time-to-visit", label: "Best time to visit", desc: "Month-by-month climate for travel planning" },
   { href: "/climate", label: "Climate & averages", desc: "Long-term temperature and rainfall normals" },
   { href: "/aviation", label: "Aviation weather", desc: "METAR, TAF and flight-category by airport" },
-  { href: "/severe", label: "Severe weather alerts", desc: "Official warnings for storms and extremes" },
+  { href: "/severe-weather", label: "Severe weather alerts", desc: "Official warnings for storms and extremes" },
   { href: "/map", label: "Live weather radar", desc: "Rain, wind, temperature and cloud layers" },
   { href: "/hourly", label: "Hourly forecast", desc: "48-hour hour-by-hour outlook" },
   { href: "/outlook", label: "16-day outlook", desc: "Two-week trend for any location" },
@@ -45,7 +45,7 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/outlook", label: "16-day outlook" },
     { href: "/longrange", label: "Long-range forecast" },
     { href: "/map", label: "Live radar map" },
-    { href: "/severe", label: "Severe weather" },
+    { href: "/severe-weather", label: "Severe weather" },
   ],
   longrange: [
     { href: "/outlook", label: "16-day outlook" },
@@ -60,7 +60,7 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/map", label: "Live radar map" },
   ],
   map: [
-    { href: "/severe", label: "Severe weather" },
+    { href: "/severe-weather", label: "Severe weather" },
     { href: "/hourly", label: "Hourly forecast" },
     { href: "/outlook", label: "16-day outlook" },
     { href: "/aviation", label: "Aviation weather" },
@@ -73,7 +73,7 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
   ],
   aviation: [
     { href: "/map", label: "Live radar map" },
-    { href: "/severe", label: "Severe weather" },
+    { href: "/severe-weather", label: "Severe weather" },
     { href: "/outlook", label: "16-day outlook" },
     { href: "/hourly", label: "Hourly forecast" },
   ],
@@ -85,13 +85,13 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
   ],
   pollen: [
     { href: "/air-quality", label: "Air quality" },
-    { href: "/severe", label: "Severe weather" },
+    { href: "/severe-weather", label: "Severe weather" },
     { href: "/climate", label: "Climate averages" },
     { href: "/hourly", label: "Hourly forecast" },
   ],
   "air-quality": [
     { href: "/pollen", label: "Pollen forecast" },
-    { href: "/severe", label: "Severe weather" },
+    { href: "/severe-weather", label: "Severe weather" },
     { href: "/hourly", label: "Hourly forecast" },
     { href: "/map", label: "Live radar map" },
   ],
@@ -117,7 +117,7 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/aviation", label: "Aviation weather" },
     { href: "/map", label: "Live radar map" },
     { href: "/hourly", label: "Hourly forecast" },
-    { href: "/severe", label: "Severe weather" },
+    { href: "/severe-weather", label: "Severe weather" },
   ],
 };
 
@@ -146,7 +146,7 @@ export const LEGAL_EXPLORE: LinkItem[] = [
   { href: "/countries", label: "Weather by country" },
   { href: "/cities", label: "Cities directory" },
   { href: "/map", label: "Live radar map" },
-  { href: "/severe", label: "Severe weather" },
+  { href: "/severe-weather", label: "Severe weather" },
   { href: "/pro", label: "Weathervio Pro" },
 ];
 

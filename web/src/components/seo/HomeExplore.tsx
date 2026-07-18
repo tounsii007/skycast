@@ -26,7 +26,7 @@ const HUB_ICON: Record<string, LucideIcon> = {
   "/best-time-to-visit": CalendarClock,
   "/climate": LineChart,
   "/aviation": Plane,
-  "/severe": TriangleAlert,
+  "/severe-weather": TriangleAlert,
   "/map": MapIcon,
   "/hourly": Clock,
   "/outlook": CalendarRange,
