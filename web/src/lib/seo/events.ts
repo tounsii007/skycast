@@ -7328,6 +7328,43 @@ export const EVENTS: Record<string, SkyEvent> = {
     theme: "music",
     primary: { city: "Nefta", lat: 33.8869, lon: 7.8811 },
   },
+  // ── More Tunisian music festivals — the big regional summer festivals. ────────────────────
+  "festival-bizerte": {
+    slug: "festival-bizerte",
+    name: "Festival International de Bizerte",
+    country: "Tunisia",
+    countryCode: "TN",
+    when: "July / August",
+    blurb: "the summer arts and music festival of the northern port city of Bizerte",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 7, startDay: 15, durationDays: 30 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Bizerte", lat: 37.2744, lon: 9.8739 },
+  },
+  "festival-sfax": {
+    slug: "festival-sfax",
+    name: "Festival International de Sfax",
+    country: "Tunisia",
+    countryCode: "TN",
+    when: "July / August",
+    blurb: "the summer music and arts festival of Sfax, Tunisia's second city",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 7, startDay: 20, durationDays: 30 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Sfax", lat: 34.7406, lon: 10.7603 },
+  },
+  "festival-nabeul": {
+    slug: "festival-nabeul",
+    name: "Festival International de Nabeul",
+    country: "Tunisia",
+    countryCode: "TN",
+    when: "July / August",
+    blurb: "the summer festival of the Cap Bon town of Nabeul, with concerts by the Mediterranean",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 7, startDay: 20, durationDays: 25 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Nabeul", lat: 36.4513, lon: 10.7357 },
+  },
 };
 
 export const EVENT_SLUGS = Object.keys(EVENTS);
