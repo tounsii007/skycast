@@ -491,28 +491,49 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
     case "water":
       return (
         <>
-          {/* Waves filling the lower third */}
-          {[["#2f9fc4", 236], ["#4fb6d6", 258], ["#8fdcec", 282]].map(([fill, y], i) => (
-            <path key={i} d={`M-40 ${y} q 100 -18 200 0 t 200 0 t 200 0 t 200 0 t 200 0 V320 H-40 Z`} fill={fill as string} opacity="0.9" style={{ animation: A(`evWave ${4 + i}s ease-in-out infinite`) }} />
+          {/* Sea waves */}
+          {[["#2f9fc4", 232], ["#4fb6d6", 252], ["#7fd0e6", 272]].map(([fill, y], i) => (
+            <path key={i} d={`M-40 ${y} q 100 -18 200 0 t 200 0 t 200 0 t 200 0 t 200 0 V320 H-40 Z`} fill={fill as string} opacity="0.92" style={{ animation: A(`evWave ${4 + i}s ease-in-out infinite`) }} />
           ))}
-          {/* Sailboat */}
-          <g transform="translate(300 210)" style={{ animation: A("evBob 3.4s ease-in-out infinite"), transformOrigin: "0px 0px" }}>
-            <path d="M-34 20 L34 20 L22 40 L-22 40 Z" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.5" />
-            <line x1="0" y1="20" x2="0" y2="-40" stroke="#64748b" strokeWidth="3" />
-            <path d="M2 -38 L34 12 L2 12 Z" fill={accent} />
+          {/* Sailboat out on the water */}
+          <g transform="translate(560 206)" style={{ animation: A("evBob 3.4s ease-in-out infinite"), transformOrigin: "0px 0px" }}>
+            <path d="M-30 18 L30 18 L20 36 L-20 36 Z" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.5" />
+            <line x1="0" y1="18" x2="0" y2="-36" stroke="#64748b" strokeWidth="3" />
+            <path d="M2 -34 L30 10 L2 10 Z" fill={accent} />
           </g>
+          {/* Sandy beach foreground */}
+          <path d="M-40 296 q 130 -12 280 -4 t 320 0 t 280 -6 V320 H-40 Z" fill="#f2d9a0" />
+          <path d="M-40 300 q 130 -8 280 -2 t 320 2 t 280 -2 V320 H-40 Z" fill="#e9c886" opacity="0.7" />
+          {/* Beach parasol + ball */}
+          <g transform="translate(170 252)">
+            <line x1="0" y1="-2" x2="0" y2="50" stroke="#7a4a2b" strokeWidth="3" />
+            <path d="M-42 0 Q0 -38 42 0 Z" fill={accent} />
+            {[-28, -9, 10, 29].map((dx, k) => (<line key={k} x1="0" y1="0" x2={dx} y2="0" stroke="#ffffff" strokeWidth="0.8" opacity="0.5" />))}
+          </g>
+          <circle cx="250" cy="300" r="10" fill="#ffffff" stroke="#ef4444" strokeWidth="2" />
+          <path d="M240 300 h20 M250 290 v20" stroke="#ef4444" strokeWidth="1.5" />
         </>
       );
 
     case "balloon":
       return (
         <>
-          {[["#ef4444", 180, 150], [accent, 380, 120], ["#60a5fa", 560, 170], ["#34d399", 660, 130]].map(([col, x, y], i) => (
+          {/* Rolling countryside horizon */}
+          <path d="M0 250 Q 200 226 400 246 T 800 240 V320 H0 Z" fill="#7fae5a" />
+          <path d="M0 270 Q 260 252 520 266 T 800 262 V320 H0 Z" fill="#6b9a48" />
+          {/* Far, small balloons */}
+          {[["#f59e0b", 120, 88], ["#10b981", 705, 70], ["#8b5cf6", 470, 60]].map(([col, x, y], i) => (
+            <g key={`f${i}`} transform={`translate(${x} ${y}) scale(0.5)`} style={{ animation: A(`evBob ${5 + i}s ease-in-out infinite`), animationDelay: `${-i * 1.4}s`, transformOrigin: "0px 0px" }} opacity="0.8">
+              <path d="M0 0 a30 36 0 1 1 0.1 0 Z" fill={col as string} /><path d="M-11 30 L11 30 L6 40 L-6 40 Z" fill="#7a4a2b" />
+            </g>
+          ))}
+          {/* Near balloons with stripes + basket */}
+          {[["#ef4444", 190, 150], [accent, 380, 118], ["#60a5fa", 560, 168], ["#34d399", 668, 128]].map(([col, x, y], i) => (
             <g key={i} transform={`translate(${x} ${y})`} style={{ animation: A(`evBob ${4 + i}s ease-in-out infinite`), animationDelay: `${-i}s`, transformOrigin: `0px 0px` }}>
-              <path d={`M0 0 a34 40 0 1 1 0.1 0 Z`} fill={col as string} />
+              <path d="M0 0 a34 40 0 1 1 0.1 0 Z" fill={col as string} />
+              <path d="M0 -40 q -18 20 0 42 q 18 -22 0 -42 Z" fill="#ffffff" opacity="0.25" />
               <path d="M-14 34 L14 34 L8 46 L-8 46 Z" fill="#7a4a2b" />
               <line x1="-8" y1="34" x2="-6" y2="46" stroke="#475569" strokeWidth="1" /><line x1="8" y1="34" x2="6" y2="46" stroke="#475569" strokeWidth="1" />
-              <path d="M0 -40 v80" stroke="#ffffff" strokeWidth="1" opacity="0.4" />
             </g>
           ))}
         </>
