@@ -205,6 +205,72 @@ export const EVENTS: Record<string, SkyEvent> = {
     eventType: "SportsEvent",
     primary: { city: "New York City", lat: 40.7681, lon: -73.9776 },
   },
+
+  // ── Batch C: touring / calendar-set events (approximate windows) + a future one-time ──
+  "tour-de-france": {
+    slug: "tour-de-france",
+    name: "Tour de France",
+    country: "France",
+    countryCode: "FR",
+    when: "three weeks in July",
+    // The route (and Grand Départ) change every year, so the host cities move; Paris — the
+    // traditional Champs-Élysées finish — anchors the climatology. Dates are pinned where
+    // announced; the "first Saturday of July + 3 weeks" fallback is inexact.
+    blurb: "cycling's greatest race — three weeks around France, finishing on the Champs-Élysées in Paris",
+    schedule: {
+      kind: "annual",
+      rule: { type: "nthWeekday", month: 7, weekday: 6, nth: 1, durationDays: 22 },
+      ruleExact: false,
+      known: { 2025: ["2025-07-05", "2025-07-27"], 2026: ["2026-07-04", "2026-07-26"] },
+    },
+    eventType: "SportsEvent",
+    primary: { city: "Paris", lat: 48.8566, lon: 2.3522 },
+  },
+  "formula-1-silverstone": {
+    slug: "formula-1-silverstone",
+    name: "Formula 1 British Grand Prix",
+    country: "United Kingdom",
+    countryCode: "GB",
+    when: "early July",
+    blurb: "the British Grand Prix at Silverstone, one of Formula 1's fastest and most historic circuits",
+    schedule: {
+      kind: "annual",
+      rule: { type: "nthWeekday", month: 7, weekday: 0, nth: 1, durationDays: 0 },
+      ruleExact: false,
+      known: { 2025: ["2025-07-04", "2025-07-06"] },
+    },
+    eventType: "SportsEvent",
+    primary: { city: "Silverstone", lat: 52.0733, lon: -1.0147 },
+  },
+  "formula-1-monza": {
+    slug: "formula-1-monza",
+    name: "Formula 1 Italian Grand Prix",
+    country: "Italy",
+    countryCode: "IT",
+    when: "early September",
+    blurb: "the Italian Grand Prix at Monza — the 'Temple of Speed', F1's fastest circuit",
+    schedule: {
+      kind: "annual",
+      rule: { type: "nthWeekday", month: 9, weekday: 0, nth: 1, durationDays: 0 },
+      ruleExact: false,
+      known: { 2025: ["2025-09-05", "2025-09-07"] },
+    },
+    eventType: "SportsEvent",
+    primary: { city: "Monza", lat: 45.6156, lon: 9.2811 },
+  },
+  "summer-olympics-2028": {
+    slug: "summer-olympics-2028",
+    name: "Los Angeles 2028 Summer Olympics",
+    country: "United States",
+    countryCode: "US",
+    when: "14–30 July 2028",
+    blurb: "the Games of the XXXIV Olympiad, hosted across Los Angeles",
+    // A future one-time event: fixed dates, and once it concludes the page 301s to the host
+    // country's weather hub so it doesn't linger as stale content.
+    schedule: { kind: "oneTime", start: "2028-07-14", end: "2028-07-30", concludedRedirect: "/country/united-states" },
+    eventType: "SportsEvent",
+    primary: { city: "Los Angeles", lat: 34.0522, lon: -118.2437 },
+  },
 };
 
 export const EVENT_SLUGS = Object.keys(EVENTS);

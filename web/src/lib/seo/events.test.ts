@@ -49,6 +49,23 @@ describe("Marathon schedules", () => {
   });
 });
 
+describe("Batch C — touring events + future one-time", () => {
+  it("Tour de France — pinned July window; fallback stays a 3-week July block", () => {
+    expect(editionInYear("tour-de-france", 2025)).toMatchObject({ start: "2025-07-05", end: "2025-07-27", exact: true });
+    const ed = editionInYear("tour-de-france", 2029);
+    expect(ed.exact).toBe(false);
+    expect(new Date(`${ed.start}T00:00:00Z`).getUTCDay()).toBe(6); // opens a Saturday
+  });
+  it("F1 Silverstone/Monza — pinned 2025 race weekends are exact", () => {
+    expect(editionInYear("formula-1-silverstone", 2025)).toMatchObject({ start: "2025-07-04", end: "2025-07-06", exact: true });
+    expect(editionInYear("formula-1-monza", 2025)).toMatchObject({ start: "2025-09-05", end: "2025-09-07", exact: true });
+  });
+  it("LA 2028 Olympics — one-time, concludes after its end date", () => {
+    expect(currentEdition(EVENTS["summer-olympics-2028"].schedule, at("2027-01-01"))).toMatchObject({ start: "2028-07-14", concluded: false });
+    expect(currentEdition(EVENTS["summer-olympics-2028"].schedule, at("2028-08-01")).concluded).toBe(true);
+  });
+});
+
 describe("every event has a well-formed schedule and location", () => {
   it("each event resolves to a valid current edition", () => {
     for (const [slug, e] of Object.entries(EVENTS)) {
