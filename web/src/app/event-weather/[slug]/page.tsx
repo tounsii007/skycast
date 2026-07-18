@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { EVENTS, EVENT_SLUGS } from "@/lib/seo/events";
+import { currentEdition as currentEventEdition, editionPhase, editionMonths, daysUntil, type Edition } from "@/lib/seo/event-schedule";
 import { getForecastDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { getClimateBrief } from "@/lib/climate-server";
 import { weatherKind } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
-import { trailLd, faqLd, geoPlaceLd, webPageLd, festivalEventLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, faqLd, geoPlaceLd, webPageLd, eventLd, festivalEventLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -35,6 +36,14 @@ const round = (n: number) => Math.round(n);
 const EN = EXTRA["en"];
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 const enMonth = (m: number) => new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" }).format(Date.UTC(2001, m - 1, 1));
+// English date-range label for the JSON-LD / metadata (matches what a default-'en' crawler
+// sees). Single-day editions collapse to one date.
+const enDates = (ed: Edition) => {
+  const dm = { day: "numeric", month: "long", timeZone: "UTC" } as const;
+  const s = new Intl.DateTimeFormat("en", dm).format(new Date(`${ed.start}T00:00:00Z`));
+  const e = new Intl.DateTimeFormat("en", { ...dm, year: "numeric" }).format(new Date(`${ed.end}T00:00:00Z`));
+  return ed.start === ed.end ? e : `${s} – ${e}`;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -62,10 +71,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const title = `${e.name} Weather — Forecast & Typical Conditions`;
-  const description = `Weather for ${e.name} in ${e.primary.city}, ${e.country} (${e.when}): the typical climate during the event plus live conditions when it is within range.`;
+  // Current edition → dated title/description with the correct year, so the page never reads
+  // as a stale or year-less event page. A concluded one-time event redirects (below) before
+  // this metadata matters, so we don't special-case it here.
+  const ed = currentEventEdition(e.schedule);
+  const yearInName = /\b\d{4}\b/.test(e.name); // e.g. "FIFA World Cup 2026" already carries its year
+  const titleName = yearInName ? e.name : `${e.name} ${ed.year}`;
+  const title = `${titleName} Weather — Forecast & What to Expect`;
+  const description = `Weather for ${titleName} in ${e.primary.city}, ${e.country} (${enDates(ed)}): a live forecast once it's within range, plus the typical climate to expect the rest of the time.`;
   const canonical = `${SITE_URL}/event-weather/${slug}`;
-  const images = ogCityImage(e.name, `${e.primary.city}, ${e.country}`, "en", title);
+  const images = ogCityImage(titleName, `${e.primary.city}, ${e.country}`, "en", title);
   return {
     title,
     description,
@@ -82,6 +97,18 @@ export default async function EventWeatherPage({ params }: Props) {
 
   if (slug === "oktoberfest") return <OktoberfestPage />;
 
+  // Current edition + lifecycle phase — the freshness core. A concluded one-time event
+  // (e.g. a past World Cup) must not linger as stale content: 301 to its host hub if it has
+  // a redirect target, otherwise fall through to a 404 rather than serve a dead page.
+  const edition = currentEventEdition(e.schedule);
+  if (e.schedule.kind === "oneTime" && edition.concluded) {
+    if (e.schedule.concludedRedirect) permanentRedirect(e.schedule.concludedRedirect);
+    notFound();
+  }
+  const phase = editionPhase(edition);
+  const months = editionMonths(edition);
+  const daysToStart = Math.max(daysUntil(edition), 0);
+
   const year = new Date().getUTCFullYear();
 
   // Climate normals for the event months in the host city — the headline "weather to
@@ -92,17 +119,20 @@ export default async function EventWeatherPage({ params }: Props) {
     const clim = await getClimateBrief(SITE_URL, e.primary.lat, e.primary.lon, year);
     if (clim) {
       baseline = clim.baseline;
-      climate = e.months.map((m) => ({ month: m, temp: clim.monthlyTempNormal[m - 1] ?? null, precip: clim.monthlyPrecipNormal[m - 1] ?? null }));
+      climate = months.map((m) => ({ month: m, temp: clim.monthlyTempNormal[m - 1] ?? null, precip: clim.monthlyPrecipNormal[m - 1] ?? null }));
     }
   } catch {
     climate = [];
   }
 
-  // Live conditions — only meaningful when the event is within the forecast window.
+  // Live conditions — fetched ONLY when the event is actually within the forecast window
+  // (or running). Outside it, a "current conditions" block would be months-irrelevant, so
+  // the page leads with the climate normals above instead.
+  const inWindow = phase === "forecast" || phase === "running";
   const multi = e.locations && e.locations.length > 0;
   let live: EventLive | null = null;
   let hosts: Array<{ city: string; temp: number; kind: string; precip: number }> = [];
-  if (multi) {
+  if (inWindow && multi) {
     try {
       const briefs = await getBriefsDirect(e.locations!.map((l) => ({ lat: l.lat, lon: l.lon })));
       hosts = e.locations!
@@ -114,7 +144,7 @@ export default async function EventWeatherPage({ params }: Props) {
     } catch {
       hosts = [];
     }
-  } else {
+  } else if (inWindow) {
     try {
       const f = await getForecastDirect(e.primary.lat, e.primary.lon);
       if (f) {
@@ -139,12 +169,13 @@ export default async function EventWeatherPage({ params }: Props) {
 
   // English FAQ for the JSON-LD, built from the SAME templates the EN locale renders, so
   // the structured data matches what a default-'en' crawler sees on the page.
-  const enMonths = e.months.map(enMonth).join("–");
+  const enMonths = months.map(enMonth).join("–");
+  const dates = enDates(edition);
   const cTemps = climate.map((c) => c.temp).filter((x): x is number => x != null);
   const cPrecs = climate.map((c) => c.precip).filter((x): x is number => x != null);
   const enTemp = cTemps.length ? `${round(cTemps.reduce((a, b) => a + b, 0) / cTemps.length)}°C` : "—";
   const enRain = cPrecs.length ? `${round(cPrecs.reduce((a, b) => a + b, 0) / cPrecs.length)} mm` : "—";
-  const fp = { name: e.name, city: e.primary.city, country: e.country, months: enMonths, temp: enTemp, rain: enRain };
+  const fp = { name: e.name, city: e.primary.city, country: e.country, months: enMonths, dates, temp: enTemp, rain: enRain };
   const faqs = [
     { q: interp(EN["ev.faqQ1"], fp), a: interp(EN["ev.faqA1"], fp) },
     { q: interp(EN["ev.faqQ2"], fp), a: interp(EN["ev.faqA2"], fp) },
@@ -155,6 +186,20 @@ export default async function EventWeatherPage({ params }: Props) {
       { name: countryName(e.countryCode), url: `/country/${countrySlug(e.countryCode)}` },
       { name: `${e.name} weather`, url: `/event-weather/${slug}` },
     ]),
+    // A dated Event node (Festival / SportsEvent) with the CURRENT edition's start/end, so
+    // Google understands the page is about a specific, dated occurrence — not a year-less page.
+    eventLd({
+      name: `${e.name}${/\b\d{4}\b/.test(e.name) ? "" : ` ${edition.year}`}`,
+      type: e.eventType,
+      path: `/event-weather/${slug}`,
+      startDate: edition.start,
+      endDate: edition.end,
+      description: interp(EN["ev.datedLead"], fp),
+      city: e.primary.city,
+      countryCode: e.countryCode,
+      lat: e.primary.lat,
+      lon: e.primary.lon,
+    }),
     geoPlaceLd({ type: "Place", name: e.name, path: `/event-weather/${slug}`, lat: e.primary.lat, lon: e.primary.lon, countryCode: e.countryCode }),
     webPageLd({ path: `/event-weather/${slug}`, name: `${e.name} Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
     faqLd(faqs),
@@ -169,11 +214,14 @@ export default async function EventWeatherPage({ params }: Props) {
         city={e.primary.city}
         countryCode={e.countryCode}
         country={e.country}
-        months={e.months}
+        months={months}
         climate={climate}
         baseline={baseline}
         live={live}
         hosts={hosts}
+        edition={{ start: edition.start, end: edition.end, year: edition.year, exact: edition.exact }}
+        phase={phase}
+        daysUntil={daysToStart}
       >
         <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} countryCode={e.countryCode} />
       </EventView>

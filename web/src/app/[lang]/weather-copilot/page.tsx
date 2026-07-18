@@ -10,6 +10,7 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
 // Localized twin of /weather-copilot — see app/[lang]/hourly/page.tsx for the pattern.
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -28,8 +29,13 @@ export default async function LocalizedCopilotPage({ params }: { params: Promise
       <ViewIntro view="copilot" lang={lang} />
       <FreshnessNote lang={lang} className="mb-4" />
       <CopilotClient />
+      {/* Ad count scales with the viewport (phone 1 · tablet 2 · desktop 3) — see /weather-copilot. */}
+      <AdBanner />
+      <AdMobileBanner />
       <ViewFaq view="copilot" lang={lang} />
+      <AdRectangle />
       <ViewExplore view="copilot" />
+      <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );
 }

@@ -1,11 +1,15 @@
 "use client";
 
-// Client view for /event-weather/<event>. The server page fetches the data (climate
-// normals for the event months + any live forecast) and emits English JSON-LD for SEO;
-// this component renders the user-facing content in the APP locale (useLocale), so a
-// German-selecting user sees German while Googlebot (default 'en') sees English that
-// matches the JSON-LD. Most events fall outside the 16-day live window, so the climate
-// normals for the event months are the headline "weather to expect".
+// Client view for /event-weather/<event>. The server page computes the CURRENT edition's
+// dates + lifecycle phase (see event-schedule.ts) and fetches the data (climate normals for
+// the event months, plus a live forecast ONLY when the event is within the forecast window),
+// then emits English JSON-LD for SEO; this component renders the user-facing content in the
+// APP locale (useLocale), so a German-selecting user sees German while Googlebot (default
+// 'en') sees English that matches the JSON-LD.
+//
+// Freshness discipline is the whole point of this view: outside the ~16-day window it leads
+// with climate normals CLEARLY LABELLED as "typical", never as a forecast; inside the window
+// it shows the live forecast. A countdown + a data-basis note make the distinction explicit.
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CloudRain, Thermometer } from "lucide-react";
@@ -18,6 +22,7 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AdInArticle } from "@/components/ads";
+import type { EventPhase } from "@/lib/seo/event-schedule";
 
 export interface ClimMonth {
   month: number; // 1-12
@@ -27,6 +32,12 @@ export interface ClimMonth {
 export interface EventLive {
   temp: number; apparent: number; kind: string; tempMin: number; tempMax: number;
   precipProb: number; windSpeed: number; windDir: number; uv: number;
+}
+export interface EventEdition {
+  start: string; // ISO date
+  end: string; // ISO date
+  year: number;
+  exact: boolean;
 }
 export interface EventViewProps {
   name: string;
@@ -38,6 +49,12 @@ export interface EventViewProps {
   baseline: string | null;
   live: EventLive | null;
   hosts: Array<{ city: string; temp: number; kind: string; precip: number }>;
+  /** Current edition dates + year (from the schedule) — the freshness anchor. */
+  edition: EventEdition;
+  /** Lifecycle phase relative to today. */
+  phase: EventPhase;
+  /** Whole days until the edition opens (0 while running; used for the countdown). */
+  daysUntil: number;
   /** Server-rendered trailing content (e.g. the onward NearbyCityLink). */
   children?: React.ReactNode;
 }
@@ -46,11 +63,12 @@ const round = (n: number) => Math.round(n);
 // The app's t() returns the raw template; {param} placeholders are interpolated by the
 // caller (same convention as StaleBadge).
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 
 // Staggered entrance: each block fades up as the view mounts (reduced-motion safe).
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 
-export function EventView({ name, city, countryCode, country, months, climate, baseline, live, hosts, children }: EventViewProps) {
+export function EventView({ name, city, countryCode, country, months, climate, baseline, live, hosts, edition, phase, daysUntil, children }: EventViewProps) {
   const { t, tag, code } = useLocale();
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
@@ -64,6 +82,13 @@ export function EventView({ name, city, countryCode, country, months, climate, b
   const monthLong = (m: number) => dtf(tag, { month: "long", timeZone: "UTC" }).format(Date.UTC(2001, m - 1, 1));
   const monthsLabel = months.map(monthLong).join("–");
 
+  // Localized date range for the current edition (e.g. "12–18 February 2026"), single-day
+  // events collapse to one date. This is the headline "when", not a vague month.
+  const dayMonth = { day: "numeric", month: "long", timeZone: "UTC" } as const;
+  const fmtStart = dtf(tag, dayMonth).format(atUTC(edition.start));
+  const fmtEndY = dtf(tag, { ...dayMonth, year: "numeric" }).format(atUTC(edition.end));
+  const datesLabel = edition.start === edition.end ? fmtEndY : `${fmtStart} – ${fmtEndY}`;
+
   const temps = climate.map((c) => c.temp).filter((x): x is number => x != null);
   const precs = climate.map((c) => c.precip).filter((x): x is number => x != null);
   const avgTemp = temps.length ? temps.reduce((a, b) => a + b, 0) / temps.length : null;
@@ -71,10 +96,28 @@ export function EventView({ name, city, countryCode, country, months, climate, b
   const tempStr = avgTemp != null ? fmtTemp(avgTemp, units, true, tag) : "—";
   const rainStr = avgPrec != null ? `${fmtNum(avgPrec, tag)} mm` : "—";
 
-  const lead = interp(t("ev.lead"), { name, city: lCity, country: lCountry });
+  const lead = interp(t("ev.datedLead"), { name, dates: datesLabel, city: lCity, country: lCountry });
+
+  // Countdown / status badge: "Happening now" while running, else a day countdown.
+  const badge =
+    phase === "running"
+      ? t("ev.runningNow")
+      : daysUntil <= 0
+        ? t("ev.startsToday")
+        : daysUntil === 1
+          ? t("ev.startsTomorrow")
+          : interp(t("ev.countdown"), { days: fmtNum(daysUntil, tag) });
+
+  // Data-basis note: inside the window the numbers are a live forecast; outside it they are
+  // climate normals, said plainly (the core freshness signal).
+  const showLive = live != null || hosts.length > 0;
+  const basisNote = showLive
+    ? interp(t("ev.forecastNote"), { city: lCity })
+    : interp(t("ev.climateNote"), { city: lCity, days: fmtNum(Math.max(daysUntil, 0), tag) });
+
   const faqs = [
-    { q: interp(t("ev.faqQ1"), { name }), a: interp(t("ev.faqA1"), { name, city: lCity, country: lCountry, months: monthsLabel, temp: tempStr, rain: rainStr }) },
-    { q: interp(t("ev.faqQ2"), { name }), a: interp(t("ev.faqA2"), { name, city: lCity, country: lCountry, months: monthsLabel }) },
+    { q: interp(t("ev.faqQ1"), { name }), a: interp(t("ev.faqA1"), { name, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel, temp: tempStr, rain: rainStr }) },
+    { q: interp(t("ev.faqQ2"), { name }), a: interp(t("ev.faqA2"), { name, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel }) },
   ];
 
   return (
@@ -86,12 +129,22 @@ export function EventView({ name, city, countryCode, country, months, climate, b
       </motion.nav>
 
       <motion.header variants={item}>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{name}</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Append the edition year unless the name already carries one (e.g. "FIFA World Cup 2026"). */}
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{/\b\d{4}\b/.test(name) ? name : `${name} ${edition.year}`}</h1>
+          <span className="rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge}</span>
+        </div>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
+        {!edition.exact && (
+          <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.approxDates"), { year: String(edition.year) })}</p>
+        )}
       </motion.header>
 
       {/* Single native in-article unit after the intro — the only ad on this event page. */}
       <motion.div variants={item}><AdInArticle /></motion.div>
+
+      {/* Data-basis note: makes "forecast vs typical climate" explicit before any numbers. */}
+      <motion.p variants={item} className="rounded-2xl bg-brand/5 px-4 py-3 text-xs leading-relaxed text-ink-soft ring-1 ring-brand/10">{basisNote}</motion.p>
 
       {live && (
         <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.live"), { city: lCity })}>
@@ -135,15 +188,17 @@ export function EventView({ name, city, countryCode, country, months, climate, b
         </motion.section>
       )}
 
-      {!live && hosts.length === 0 && (
+      {phase === "forecast" && !showLive && (
         <p className="text-sm text-ink-dim">{t("ev.unavailable")}</p>
       )}
 
-      {/* Typical weather for the event months — climate normals for the host city. */}
+      {/* Typical weather for the event dates — climate normals for the host city. Always
+          present, so the page has substance even months out (and framed as climate, not a
+          forecast, by the note above). */}
       {climate.length > 0 && (
-        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.typical"), { name })}>
-          <h2 className="text-sm font-semibold text-ink">{interp(t("ev.typical"), { name })}</h2>
-          <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.typicalSub"), { city: lCity, months: monthsLabel, baseline: baseline ? ` · ${baseline}` : "" })}</p>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.typicalDated"), { dates: datesLabel })}>
+          <h2 className="text-sm font-semibold text-ink">{interp(t("ev.typicalDated"), { dates: datesLabel })}</h2>
+          <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.typicalDatedSub"), { city: lCity, baseline: baseline ? ` · ${baseline}` : "" })}</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {climate.map((cm) => (
               <div key={cm.month} className="inset-surface rounded-2xl px-4 py-3">

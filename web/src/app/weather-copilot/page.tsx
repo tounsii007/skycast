@@ -6,6 +6,7 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
 // Server component: the interactive chat lives in CopilotClient (client), so the page
 // can render structured data + a crawlable intro/FAQ into the SSR HTML — the copilot
@@ -20,8 +21,16 @@ export default function CopilotPage() {
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
       <FreshnessNote lang="en" className="mb-4" />
       <CopilotClient />
+      {/* Ad zone 1 — BELOW the chat board (never over it). The ad COUNT scales with the
+          viewport: phone shows the mobile banner only, sm+ shows the leaderboard. */}
+      <AdBanner />
+      <AdMobileBanner />
       <ViewFaq view="copilot" />
+      {/* Ad zone 2 — a tablet/desktop rectangle between FAQ and the explore links. */}
+      <AdRectangle />
       <ViewExplore view="copilot" />
+      {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit large screens get). */}
+      <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );
 }

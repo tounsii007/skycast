@@ -5,6 +5,7 @@ import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
 export default function ClimatePage() {
   return (
@@ -14,8 +15,16 @@ export default function ClimatePage() {
       <PageHeading titleKey="page.climateTitle" descKey="page.climateDesc" />
       <ViewIntro view="climate" />
       <ClimateView />
+      {/* Ad zone 1 — below the climate explorer. Count scales with viewport
+          (phone shows the mobile banner, sm+ the leaderboard). Never over data. */}
+      <AdBanner />
+      <AdMobileBanner />
       <ViewFaq view="climate" />
+      {/* Ad zone 2 — tablet/desktop rectangle between FAQ and explore links. */}
+      <AdRectangle />
       <ViewExplore view="climate" />
+      {/* Ad zone 3 — desktop-only before-footer leaderboard (3rd unit on large screens). */}
+      <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );
 }
