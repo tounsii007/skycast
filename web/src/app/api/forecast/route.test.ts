@@ -25,7 +25,9 @@ function jsonRes(obj: unknown, status = 200, headers: Record<string, string> = {
   });
 }
 
-// A minimal Open-Meteo forecast payload (returned verbatim by the route).
+// A minimal Open-Meteo forecast payload. The route preserves these base fields but
+// enriches the response: it blends multi-model keys, folds the radar nowcast into the
+// near-term hourly precip, ADDS a compact `nowcast` series and STRIPS raw minutely_15.
 const omPayload = {
   latitude: 35.68,
   longitude: 139.69,
@@ -63,7 +65,7 @@ const metnoPayload = {
 describe("GET /api/forecast — Open-Meteo primary path", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("returns the Open-Meteo JSON verbatim with x-forecast-source: open-meteo", async () => {
+  it("returns the Open-Meteo forecast (base fields preserved, nowcast-enriched) with x-forecast-source: open-meteo", async () => {
     let calledUrl = "";
     vi.stubGlobal(
       "fetch",
@@ -75,7 +77,10 @@ describe("GET /api/forecast — Open-Meteo primary path", () => {
 
     const res = await GET(get("lat=35.68&lon=139.69"));
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual(omPayload);
+    const bodyJson = await res.json();
+    expect(bodyJson).toMatchObject(omPayload); // all base Open-Meteo fields preserved
+    expect(bodyJson).toHaveProperty("nowcast"); // route enriches with the minute-nowcast series
+    expect(bodyJson).not.toHaveProperty("minutely_15"); // raw radar grid stripped server-side
     expect(res.headers.get("x-forecast-source")).toBe("open-meteo");
     expect(res.headers.get("cache-control")).toBe("public, max-age=900, s-maxage=900, stale-while-revalidate=900");
     // Open-Meteo was hit with the requested coordinates and 15-day window.

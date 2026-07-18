@@ -18,6 +18,7 @@ vi.mock("./climate", () => ({
 
 import { getClimate, getClimateTrend, ClimateFetchError } from "./climate";
 import { getClimateBrief, getClimateTrendBrief, __clearClimateBriefCache } from "./climate-server";
+import { __clearKvMem } from "@/lib/server/kv-cache";
 
 const gc = vi.mocked(getClimate);
 const gt = vi.mocked(getClimateTrend);
@@ -26,7 +27,8 @@ const PAST = 2000; // safely < current year
 const CUR = new Date().getUTCFullYear();
 
 beforeEach(() => {
-  __clearClimateBriefCache();
+  __clearClimateBriefCache(); // L1 in-process Map
+  __clearKvMem(); // L2 shared kv-cache — else a prior test's brief (same rounded key) leaks in
   gc.mockReset();
   gt.mockReset();
 });

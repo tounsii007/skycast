@@ -23,7 +23,7 @@ const MAP: Record<string, Continent> = {
   GM: "Africa", GN: "Africa", GQ: "Africa", GW: "Africa", KE: "Africa", KM: "Africa",
   LR: "Africa", LS: "Africa", LY: "Africa", MA: "Africa", MG: "Africa", ML: "Africa",
   MR: "Africa", MU: "Africa", MW: "Africa", MZ: "Africa", NA: "Africa", NE: "Africa",
-  NG: "Africa", RW: "Africa", SC: "Africa", SD: "Africa", SL: "Africa", SN: "Africa",
+  NG: "Africa", RE: "Africa", RW: "Africa", SC: "Africa", SD: "Africa", SL: "Africa", SN: "Africa",
   SO: "Africa", SS: "Africa", ST: "Africa", SZ: "Africa", TD: "Africa", TG: "Africa",
   TN: "Africa", TZ: "Africa", UG: "Africa", ZA: "Africa", ZM: "Africa", ZW: "Africa",
   // North America (incl. Central America + Caribbean)

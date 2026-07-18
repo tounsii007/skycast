@@ -91,13 +91,13 @@ describe("GET /api/warnings — country routing", () => {
 
   it("EU member → its Meteoalarm feed slug", async () => {
     const s = routeStub([[/meteoalarm/, () => okText("<feed></feed>")]]);
-    await GET(req({ country: "BE", name: "Bruxelles", admin1: "Bruxelles" }));
+    await GET(req({ country: "BE", lat: "50.85", lon: "4.35", name: "Bruxelles", admin1: "Bruxelles" }));
     expect(s.urls.some((u) => u.includes("meteoalarm-legacy-atom-belgium"))).toBe(true);
   });
 
   it("unknown/other country → WMO SWIC aggregator (and [] when no source matches)", async () => {
     const s = routeStub([[/severeweather\.wmo\.int\/json\/sources\.json/, () => okJson([])]]);
-    const res = await GET(req({ country: "ZZ", name: "Nowhere" }));
+    const res = await GET(req({ country: "ZZ", lat: "0", lon: "0", name: "Nowhere" }));
     expect(await res.json()).toEqual({ warnings: [] });
     expect(s.urls.some((u) => u.includes("severeweather.wmo.int/json/sources.json"))).toBe(true);
   });
