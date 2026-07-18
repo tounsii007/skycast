@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { EVENTS, EVENT_SLUGS } from "@/lib/seo/events";
 import { currentEdition as currentEventEdition, editionPhase, editionMonths, editionDates, daysUntil, type Edition } from "@/lib/seo/event-schedule";
 import { getEventDays, type EventDay } from "@/lib/event-weather-server";
-import { resolveEventTheme } from "@/lib/seo/event-theme";
+import { resolveEventTheme, THEME_ACCENT } from "@/lib/seo/event-theme";
 import { getForecastDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { getClimateBrief } from "@/lib/climate-server";
 import { weatherKind } from "@/lib/weather-codes";
@@ -13,7 +13,6 @@ import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, eventLd, festivalEventLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
-import { ogCityImage } from "@/lib/seo/og-url";
 import { EXTRA } from "@/lib/i18n-extra";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { EventView, type ClimMonth, type EventLive } from "@/components/seo/EventView";
@@ -82,7 +81,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${titleName} Weather — Forecast & What to Expect`;
   const description = `Weather for ${titleName} in ${e.primary.city}, ${e.country} (${enDates(ed)}): a live forecast once it's within range, plus the typical climate to expect the rest of the time.`;
   const canonical = `${SITE_URL}/event-weather/${slug}`;
-  const images = ogCityImage(titleName, `${e.primary.city}, ${e.country}`, "en", title);
+  // Themed social card (accent + category by theme), so a shared link previews as its own
+  // event rather than the generic city card.
+  const ogTheme = resolveEventTheme(e.name, e.eventType);
+  const ogCat = e.eventType === "SportsEvent" ? "Sport" : ogTheme === "music" ? "Music" : "Festival";
+  const ogQuery = new URLSearchParams({ n: titleName, d: enDates(ed), v: `${e.primary.city}, ${e.country}`, a: THEME_ACCENT[ogTheme], e: `${ogCat} · ${e.primary.city}` });
+  const images = [{ url: `${SITE_URL}/og/event?${ogQuery.toString()}`, width: 1200, height: 630, alt: title }];
   return {
     title,
     description,

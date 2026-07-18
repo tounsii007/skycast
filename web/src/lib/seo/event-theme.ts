@@ -29,6 +29,15 @@ export type EventTheme =
 /** Themes rendered against a night sky (drives the EventScene palette + star field). */
 export const NIGHT_THEMES: ReadonlySet<EventTheme> = new Set<EventTheme>(["newyear", "lantern", "fire"]);
 
+/** Per-theme accent hex — the server-side source of truth for the themed OG card (and any
+ *  other pure/server code). Kept in sync with the hub card icons. */
+export const THEME_ACCENT: Record<EventTheme, string> = {
+  festival: "#ff7ea8", carnival: "#fbbf24", music: "#f472b6", christmas: "#e11d48",
+  newyear: "#ffd24a", winter: "#38bdf8", motorsport: "#ef4444", cycling: "#facc15",
+  running: "#f97316", racket: "#84cc16", water: "#22b8cf", balloon: "#ef4444",
+  lantern: "#ffb54a", flower: "#fb7185", fire: "#fb923c", stadium: "#22c55e", default: "#5b9bff",
+};
+
 // Keyword → theme table, scanned against the lower-cased event name. First match wins, so
 // order from most specific to most generic.
 const NAME_RULES: Array<[RegExp, EventTheme]> = [
