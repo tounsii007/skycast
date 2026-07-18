@@ -27,6 +27,7 @@ const SKY: Record<EventTheme, { sky: [string, string]; accent: string }> = {
   lantern: { sky: ["#2a1c4a", "#7b3f6e"], accent: "#ffb54a" },
   flower: { sky: ["#6db5f0", "#ffd6ea"], accent: "#fb7185" },
   fire: { sky: ["#1a1020", "#4a1f28"], accent: "#fb923c" },
+  stadium: { sky: ["#4a7fb5", "#bcd9f0"], accent: "#22c55e" },
   default: { sky: ["#3b82f6", "#8fc7ff"], accent: "#ffd24a" },
 };
 
@@ -557,6 +558,35 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
           </g>
           {/* Rising embers */}
           {Array.from({ length: 14 }).map((_, i) => { const x = 360 + (i * 37) % 90; return <circle key={i} cx={x} cy="230" r={1.5 + (i % 2)} fill="#fbbf24" style={{ animation: A(`evEmber ${2 + (i % 4)}s ease-out infinite`), animationDelay: `${-(i % 5) * 0.7}s`, transformOrigin: `${x}px 230px` }} />; })}
+        </>
+      );
+
+    case "stadium":
+      return (
+        <>
+          {/* Stand tiers + roaring crowd */}
+          <rect y="138" width="800" height="84" fill="#243a2c" opacity="0.5" />
+          <Crowd reduce={reduce} fill="#1d3a29" baseline={206} count={34} />
+          {/* Pitch with mowing stripes, halfway line and centre circle */}
+          <rect y="248" width="800" height="72" fill="#2f8f4e" />
+          {Array.from({ length: 8 }).map((_, i) => (<rect key={`ms${i}`} x={i * 100} y="248" width="50" height="72" fill="#37a05a" opacity="0.55" />))}
+          <line x1="400" y1="248" x2="400" y2="320" stroke="#ffffff" strokeWidth="2" opacity="0.85" />
+          <ellipse cx="400" cy="292" rx="48" ry="24" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.85" />
+          <rect x="0" y="270" width="26" height="40" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.7" /><rect x="774" y="270" width="26" height="40" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.7" />
+          {/* Floodlight towers with beams */}
+          {[120, 680].map((x, i) => (
+            <g key={i}>
+              <polygon points={`${x - 24},124 ${x + 24},124 ${x + 96},250 ${x - 96},250`} fill="#fff7cf" opacity="0.07" />
+              <line x1={x} y1="122" x2={x} y2="250" stroke="#94a3b8" strokeWidth="4" />
+              <rect x={x - 22} y="104" width="44" height="18" rx="3" fill="#334155" />
+              {[-15, -3, 9].map((dx, k) => (<circle key={k} cx={x + dx + 3} cy="112" r="4" fill="#fff7cf" style={{ animation: A(`evTwinkle ${2 + k}s ease-in-out infinite`), animationDelay: `${-k * 0.4}s` }} />))}
+            </g>
+          ))}
+          {/* Match ball */}
+          <g transform="translate(360 286)">
+            <circle r="9" fill="#ffffff" stroke="#111827" strokeWidth="1" />
+            <polygon points="0,-5 5,-1 3,5 -3,5 -5,-1" fill="#111827" />
+          </g>
         </>
       );
 

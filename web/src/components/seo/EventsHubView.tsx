@@ -7,7 +7,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama } from "lucide-react";
+import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum } from "@/lib/units";
@@ -33,6 +33,7 @@ const THEME_UI: Record<EventTheme, { Icon: typeof Music; accent: string }> = {
   lantern: { Icon: Flame, accent: "#ffb54a" },
   flower: { Icon: Flower2, accent: "#fb7185" },
   fire: { Icon: Flame, accent: "#fb923c" },
+  stadium: { Icon: Goal, accent: "#22c55e" },
   default: { Icon: CalendarDays, accent: "#9fb2d6" },
 };
 

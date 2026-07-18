@@ -23,6 +23,7 @@ export type EventTheme =
   | "lantern" // lantern / light festival — floating lanterns at dusk
   | "flower" // flower / bloom festival — petals
   | "fire" // bonfire / fire festival — embers at night
+  | "stadium" // football / big multi-sport tournament — pitch, stands, floodlights
   | "default"; // sun + clouds + a banner
 
 /** Themes rendered against a night sky (drives the EventScene palette + star field). */
@@ -35,6 +36,9 @@ const NAME_RULES: Array<[RegExp, EventTheme]> = [
   [/tour de|tour of|cycl|giro|vuelta|roubaix|flanders|san.?remo|li[eè]ge|bastogne|strade bianche|amstel|dauphin|paris.?nice|\buci\b|peloton|bike|velo|gran fondo/i, "cycling"],
   [/formula|grand prix|\bf1\b|motogp|\bnascar\b|rally|\b500\b|le mans|24 hours|superbike|indycar|bathurst|pikes peak|goodwood|isle of man tt|daytona|n[üu]rburgring/i, "motorsport"],
   [/marathon|\brun\b|10k|half.?marathon/i, "running"],
+  // Football / big multi-sport tournaments → a stadium scene. "copa américa" (not bare
+  // "copa", which would catch "Réveillon de Copacabana").
+  [/world cup|olympic|commonwealth games|\beuro ?\d|\bcup\b|super bowl|champions league|europa league|conference league|nations league|gold cup|asian cup|afcon|copa am[ée]rica/i, "stadium"],
   [/wimbledon|tennis|roland garros|garros|australian open|us open|\bopen\b(?!.*air)|masters\b|\batp\b|\bwta\b|indian wells|monte.?carlo|davis cup|billie jean/i, "racket"],
   [/carnival|carnaval|karneval|mardi gras|fasching|fastnacht/i, "carnival"],
   [/christmas|christkindl|weihnacht|advent|noël|navidad/i, "christmas"],
