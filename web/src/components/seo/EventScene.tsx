@@ -180,16 +180,52 @@ function Marquee({ accent, x = 300 }: { accent: string; x?: number }) {
   );
 }
 
+// A silhouetted festival crowd along the foreground — heads + shoulders, some with a raised
+// arm, gently bobbing out of phase. Reused by festival/music/carnival/christmas scenes.
+function Crowd({ reduce, fill = "#0f1a30", baseline = 300, count = 26 }: { reduce: boolean; fill?: string; baseline?: number; count?: number }) {
+  const A = (css: string) => (reduce ? undefined : css);
+  return (
+    <g fill={fill}>
+      {Array.from({ length: count }).map((_, i) => {
+        const x = 12 + i * (776 / count) + ((i % 3) - 1) * 4;
+        const r = 8 + (i % 3);
+        const raised = i % 4 === 0;
+        return (
+          <g key={i} style={{ animation: A(`evBob ${1.6 + (i % 5) * 0.25}s ease-in-out infinite`), animationDelay: `${-(i % 7) * 0.3}s`, transformOrigin: `${x}px ${baseline}px` }}>
+            <circle cx={x} cy={baseline - 26} r={r} />
+            <path d={`M${x - r - 3} ${baseline} Q ${x} ${baseline - 30} ${x + r + 3} ${baseline} Z`} />
+            {raised && <rect x={x + r - 1} y={baseline - 52} width="3.5" height="26" rx="1.6" transform={`rotate(18 ${x + r} ${baseline - 40})`} />}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+// Angled stage-light beams fanning up from a point (for music/festival stages).
+function StageLights({ x, y, accent, reduce }: { x: number; y: number; accent: string; reduce: boolean }) {
+  const A = (css: string) => (reduce ? undefined : css);
+  const cols = [accent, "#60a5fa", "#f472b6", "#34d399"];
+  return (
+    <g style={{ transformOrigin: `${x}px ${y}px`, animation: A("evSway 4s ease-in-out infinite") }}>
+      {[-40, -14, 14, 40].map((dx, i) => (
+        <polygon key={i} points={`${x},${y} ${x + dx - 10},${y - 120} ${x + dx + 10},${y - 120}`} fill={cols[i % cols.length]} opacity="0.16" />
+      ))}
+    </g>
+  );
+}
+
 function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent: string; night: boolean; reduce: boolean; A: (css: string) => string | undefined }) {
   void night;
   switch (theme) {
     case "festival":
-      return (<><Bunting accent={accent} /><Marquee accent={accent} /><Fallers kind="confetti" accent={accent} reduce={reduce} /></>);
+      return (<><Bunting accent={accent} /><StageLights x={400} y={230} accent={accent} reduce={reduce} /><Marquee accent={accent} /><Crowd reduce={reduce} /><Fallers kind="confetti" accent={accent} reduce={reduce} /></>);
 
     case "carnival":
       return (
         <>
           <Bunting accent={accent} />
+          <Crowd reduce={reduce} fill="#3a1d5e" count={22} />
           <Fallers kind="confetti" accent={accent} reduce={reduce} />
           {/* Venetian mask */}
           <g transform="translate(330 150)" style={{ animation: A("evSway 5s ease-in-out infinite"), transformOrigin: "70px 60px" }}>
@@ -205,15 +241,22 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
     case "music":
       return (
         <>
-          <Marquee accent={accent} />
-          {/* Floating notes */}
+          {/* Stage with a big screen + light rig, a note cloud and a dense crowd */}
+          <StageLights x={400} y={214} accent={accent} reduce={reduce} />
+          <g transform="translate(300 150)">
+            <rect x="-6" y="34" width="212" height="84" rx="6" fill="#1b2540" stroke={accent} strokeWidth="2" />
+            <rect x="14" y="48" width="172" height="46" rx="3" fill="#0f172a" />
+            <rect x="14" y="48" width="172" height="46" rx="3" fill={accent} opacity="0.25" />
+            {Array.from({ length: 9 }).map((_, i) => (<circle key={i} cx={22 + i * 20} cy="40" r="3" fill={["#f472b6", "#60a5fa", "#facc15"][i % 3]} style={{ animation: A(`evTwinkle ${1.4 + (i % 3) * 0.4}s ease-in-out infinite`), animationDelay: `${-(i % 4) * 0.3}s` }} />))}
+          </g>
           <g fill={accent}>
-            {[[180, 150], [560, 130], [420, 110], [640, 170]].map(([x, y], i) => (
+            {[[180, 140], [560, 120], [430, 104], [640, 158]].map(([x, y], i) => (
               <g key={i} transform={`translate(${x} ${y})`} style={{ animation: A(`evFloatUp ${3 + i}s ease-in-out infinite`), animationDelay: `${-i}s` }}>
                 <circle cx="0" cy="16" r="7" /><rect x="6" y="-14" width="3" height="30" /><path d="M9 -14 q12 2 12 12 q-6 -6 -12 -4 Z" />
               </g>
             ))}
           </g>
+          <Crowd reduce={reduce} count={30} />
         </>
       );
 
@@ -232,27 +275,39 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
             </g>
           ))}
           {/* Lit fir tree */}
-          <g transform="translate(600 168)">
+          <g transform="translate(610 160)">
             <polygon points="30,0 56,40 4,40" fill="#1f7a44" /><polygon points="30,24 62,74 -2,74" fill="#1f7a44" />
             <rect x="24" y="74" width="12" height="14" fill="#7a4a2b" />
             <circle cx="30" cy="18" r="3" fill={accent} /><circle cx="18" cy="52" r="3" fill="#fbbf24" /><circle cx="44" cy="58" r="3" fill="#60a5fa" />
           </g>
+          {/* A few warmly-lit shoppers */}
+          <Crowd reduce={reduce} fill="#243247" count={14} />
         </>
       );
 
     case "newyear":
       return (
-        <g>
-          {[[220, 110, accent], [420, 90, "#f472b6"], [590, 130, "#60a5fa"]].map(([cx, cy, col], i) => (
-            <g key={i} transform={`translate(${cx} ${cy})`} style={{ animation: A(`evFirework ${2.2 + i * 0.5}s ease-out infinite`), animationDelay: `${-i * 0.8}s`, transformOrigin: `0px 0px` }}>
-              {Array.from({ length: 12 }).map((_, k) => {
-                const a = (k / 12) * Math.PI * 2;
-                return <line key={k} x1="0" y1="0" x2={Math.cos(a) * 34} y2={Math.sin(a) * 34} stroke={col as string} strokeWidth="2.4" strokeLinecap="round" />;
+        <>
+          {/* City skyline silhouette with lit windows */}
+          <g fill="#0a1730">
+            {[[20, 196, 44, 84], [70, 210, 34, 70], [110, 176, 40, 104], [156, 205, 30, 75], [192, 160, 54, 120],
+              [250, 200, 36, 80], [292, 182, 46, 98], [520, 190, 40, 90], [566, 205, 30, 75], [602, 168, 50, 112], [656, 196, 36, 84], [700, 178, 46, 102], [750, 205, 34, 75]].map(([x, y, w, h], i) => (
+              <rect key={i} x={x} y={y} width={w} height={h} />
+            ))}
+          </g>
+          <g fill="#ffe9a8" opacity="0.75">
+            {Array.from({ length: 40 }).map((_, i) => (<rect key={i} x={24 + (i * 53) % 740} y={190 + ((i * 37) % 90)} width="3" height="4" style={{ animation: A(`evTwinkle ${2 + (i % 5)}s ease-in-out infinite`), animationDelay: `${-(i % 6) * 0.5}s` }} />))}
+          </g>
+          {[[220, 100, accent], [420, 84, "#f472b6"], [590, 116, "#60a5fa"], [320, 130, "#34d399"], [690, 96, "#ffffff"]].map(([cx, cy, col], i) => (
+            <g key={i} transform={`translate(${cx} ${cy})`} style={{ animation: A(`evFirework ${2.2 + i * 0.4}s ease-out infinite`), animationDelay: `${-i * 0.7}s`, transformOrigin: `0px 0px` }}>
+              {Array.from({ length: 14 }).map((_, k) => {
+                const a = (k / 14) * Math.PI * 2;
+                return <line key={k} x1="0" y1="0" x2={Math.cos(a) * 36} y2={Math.sin(a) * 36} stroke={col as string} strokeWidth="2.4" strokeLinecap="round" />;
               })}
               <circle r="3" fill="#ffffff" />
             </g>
           ))}
-        </g>
+        </>
       );
 
     case "winter":
