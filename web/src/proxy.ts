@@ -46,33 +46,11 @@ const APP_VIEWS = new Set([
 
 const COOKIE = "weathervio.locale";
 
-// Renamed app-view URLs → their new descriptive path (Google "simple, descriptive URLs").
-// The OLD first-path-segment is 301-redirected to the new one, un-prefixed AND under any
-// /<lang>/ prefix, preserving sub-paths (e.g. /outlook/de → /16-day-forecast/de). Keep the
-// VIEW_SEO key + the `view` prop unchanged — only the URL moves.
-const RENAMED: Record<string, string> = {
-  severe: "severe-weather",
-  map: "weather-map",
-  outlook: "weather-map-forecast",
-  "16-day-forecast": "weather-map-forecast",
-  longrange: "long-range-forecast",
-  travel: "travel-weather",
-  copilot: "weather-copilot",
-  pro: "professional-weather",
-  aviation: "aviation-weather",
-  history: "weather-history",
-  // IT-U5: hub/app-view URLs given a descriptive weather-bearing path.
-  beach: "beach-weather",
-  ski: "ski-weather",
-  maps: "weather-maps",
-  cities: "weather-cities",
-  countries: "weather-countries",
-  compare: "weather-compare",
-  outdoor: "outdoor-weather",
-  news: "weather-news",
-  airport: "airport-weather",
-  hourly: "hourly-weather",
-};
+// NOTE: the app-view URLs were renamed to descriptive weather-bearing paths (e.g.
+// /outlook → /weather-map-forecast, /beach → /beach-weather). Because the app was never
+// published, there are NO indexed old URLs to preserve — so no old→new 301 map is kept.
+// Every internal link, the sitemap and hreflang emit the new URLs directly; the old
+// paths simply 404. (If the app were live, we'd reinstate a RENAMED 301 map here.)
 
 /** Best language for a request with no URL prefix: saved cookie → Accept-Language → en. */
 function pick(req: NextRequest): string {
@@ -93,19 +71,6 @@ export function proxy(req: NextRequest): NextResponse {
   const parts = url.pathname.split("/"); // ["", seg1, seg2, …]
   const seg1 = parts[1] ?? "";
   const seg2 = parts[2] ?? "";
-
-  // 301 the OLD app-view paths to their renamed descriptive URL (before any locale logic).
-  // Un-prefixed: /severe(/…) → /severe-weather(/…). Prefixed: /<lang>/severe(/…) → /<lang>/severe-weather(/…).
-  if (RENAMED[seg1]) {
-    const dest = url.clone();
-    dest.pathname = "/" + [RENAMED[seg1], ...parts.slice(2)].join("/");
-    return NextResponse.redirect(dest, 301);
-  }
-  if (LOCALES.has(seg1) && RENAMED[seg2]) {
-    const dest = url.clone();
-    dest.pathname = "/" + [seg1, RENAMED[seg2], ...parts.slice(3)].join("/");
-    return NextResponse.redirect(dest, 301);
-  }
 
   if (LOCALES.has(seg1)) {
     // Already prefixed. A /<seoLang>/<seoRoute> path renders natively under app/[lang]/.

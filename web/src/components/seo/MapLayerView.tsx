@@ -77,7 +77,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
   ];
   const inLang = translated ? BCP47[lang as PageLang] : "en";
   const ld = jsonLdScript([
-    trailLd([{ name: t("home"), url: "/" }, { name: t("maps"), url: "/map" }, { name: h1, url: `${prefix}/weather-maps/${layer}` }]),
+    trailLd([{ name: t("home"), url: "/" }, { name: t("maps"), url: "/weather-map" }, { name: h1, url: `${prefix}/weather-maps/${layer}` }]),
     webPageLd({ path: `${prefix}/weather-maps/${layer}`, name: h1, dateModified: new Date().toISOString(), inLanguage: inLang }),
     faqLd(faqs),
   ]);

@@ -61,7 +61,7 @@ export function localePath(href: string, code: string): string {
   return href === "/" ? `/${code}` : `/${code}${href}`;
 }
 
-/** Strip a leading supported-locale prefix from a pathname ("/de/map" → "/map",
+/** Strip a leading supported-locale prefix from a pathname ("/de/climate" → "/climate",
  *  "/weather/…" → "/weather/…"). For active-link checks across the prefix. */
 export function stripLocale(pathname: string): string {
   const seg = pathname.split("/")[1] ?? "";

@@ -58,7 +58,7 @@ export function AiCard() {
       </div>
 
       <Link
-        href="/copilot"
+        href="/weather-copilot"
         className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-brand/15 px-3 py-2.5 text-sm font-medium text-brand transition hover:bg-brand/25"
       >
         {t("cop.open")} <ArrowRight className="size-4 rtl:-scale-x-100" />

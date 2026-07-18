@@ -5,7 +5,7 @@
  * copilot already advertises as its OpenRouter HTTP-Referer (copilot-providers),
  * so every absolute URL the app emits agrees on one host.
  *
- * No trailing slash — callers append paths (`${SITE_URL}/map`).
+ * No trailing slash — callers append paths (`${SITE_URL}/weather-map`).
  */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://weathervio.com"

@@ -20,7 +20,7 @@ Weathervio aggregates multiple numerical weather models (Open-Meteo high-resolut
 - ${SITE_URL}/weather/{country}/{city} — current + hourly + 16-day forecast per place
 - ${SITE_URL}/air-quality/... and /pollen/... — US AQI air quality and pollen
 - ${SITE_URL}/climate/{city} — monthly climate normals, records and trends (ERA5)
-- ${SITE_URL}/history/... — recent weather history
+- ${SITE_URL}/weather-history/... — recent weather history
 - ${SITE_URL}/weather-compare/{a}-vs-{b} — city weather comparison
 - ${SITE_URL}/best-time-to-visit/{city} and /best-weather-for-{activity} — travel & activity weather
 - ${SITE_URL}/copilot — AI weather assistant

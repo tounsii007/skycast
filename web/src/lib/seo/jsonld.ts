@@ -294,6 +294,46 @@ export function datasetLd(opts: {
 }
 
 /**
+ * Generic schema.org Event (Festival / SportsEvent / …) for the curated event-weather pages.
+ * Carries the CURRENT edition's real start/end dates so Google understands the page is about
+ * a specific, dated occurrence — and flips `eventStatus` to Postponed/Cancelled-agnostic
+ * Scheduled by default. The location is the host city (name + geo); no fixed street venue is
+ * required, which suits touring/multi-city events better than the Festival helper.
+ */
+export function eventLd(opts: {
+  name: string;
+  type: "Festival" | "SportsEvent" | "Event";
+  path: string;
+  startDate: string; // ISO date
+  endDate: string; // ISO date
+  description: string;
+  city: string;
+  countryCode: string;
+  lat: number;
+  lon: number;
+  image?: string;
+}): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": opts.type,
+    name: opts.name,
+    startDate: opts.startDate,
+    endDate: opts.endDate,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    description: opts.description,
+    url: `${SITE_URL}${opts.path}`,
+    ...(opts.image ? { image: opts.image } : {}),
+    location: {
+      "@type": "Place",
+      name: opts.city,
+      address: { "@type": "PostalAddress", addressLocality: opts.city, addressCountry: opts.countryCode },
+      geo: { "@type": "GeoCoordinates", latitude: opts.lat, longitude: opts.lon },
+    },
+  };
+}
+
+/**
  * schema.org Festival (a subtype of Event) — for the dedicated Oktoberfest page. Carries
  * the real edition start/end dates, the fixed venue (with address + geo) and a short
  * description, so Google can show an event rich result / knowledge panel and understand the

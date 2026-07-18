@@ -31,7 +31,7 @@ export function NotFoundView() {
     { href: overview, label: t("nav.overview"), Icon: Home, accent: ACCENTS.info },
     { href: localePath("/search", code), label: t("nf.search"), Icon: Search, accent: ACCENTS.teal },
     { href: localePath("/weather-countries", code), label: t("nav.countries"), Icon: Globe2, accent: ACCENTS.good },
-    { href: localePath("/travel", code), label: t("nav.travel"), Icon: Plane, accent: ACCENTS.warn },
+    { href: localePath("/travel-weather", code), label: t("nav.travel"), Icon: Plane, accent: ACCENTS.warn },
   ];
   return (
     <div className="relative flex min-h-[68vh] flex-col items-center justify-center gap-6 overflow-hidden px-4 pb-12 text-center">
