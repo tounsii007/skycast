@@ -32,7 +32,7 @@ const SEO_NATIVE = new Set([
   "maps",
   // App-views with a localized /<lang>/<view> twin (app/[lang]/<view>) — natively
   // translated SSR + reciprocal hreflang instead of the EN-consolidated self-canonical.
-  "hourly",
+  "hourly", "longrange", "severe", "aviation", "travel", "copilot", "map",
 ]);
 
 // The in-app views (top-level routes with NO language prefix today). These get the

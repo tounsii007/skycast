@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-export const metadata = viewMetadata({
-  title: "Weather Copilot — AI Assistant",
-  description: "Ask the Weathervio weather copilot — a conversational AI assistant for forecasts, travel timing and what to wear, grounded in live data.",
+// English x-default for /copilot. Same builder as the localized /<lang>/copilot twins → reciprocal
+// hreflang cluster (x-default + en + every natively translated /<lang>/copilot).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "copilot",
+  lang: "en",
+  titleKey: "page.copilotTitle",
+  descKey: "page.copilotDesc",
   path: "/copilot",
-  og: { eyebrow: "Weather Copilot", title: "AI weather assistant", subtitle: "Ask · answers · recommendations" },
+  ogEyebrow: "Weather Copilot",
+  ogSubtitle: "Ask · answers · recommendations",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-export const metadata = viewMetadata({
-  title: "Severe Weather Center — Alerts & Warnings",
-  description: "Severe-weather center: live storm, wind, heat, flood and air-quality alerts and warnings for your area.",
+// English x-default for /severe. Same builder as the localized /<lang>/severe twins → reciprocal
+// hreflang cluster (x-default + en + every natively translated /<lang>/severe).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "severe",
+  lang: "en",
+  titleKey: "page.severeTitle",
+  descKey: "page.severeDesc",
   path: "/severe",
-  og: { eyebrow: "Severe Weather", title: "Alerts & warnings", subtitle: "Storm · wind · heat · official alerts" },
+  ogEyebrow: "Severe Weather",
+  ogSubtitle: "Storm · wind · heat · official alerts",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

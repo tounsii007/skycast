@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-export const metadata = viewMetadata({
-  title: "Live Weather Radar & Map",
-  description: "Interactive weather map: animated precipitation radar plus wind, temperature and cloud overlays on a global basemap.",
+// English x-default for /map. Same builder as the localized /<lang>/map twins → reciprocal
+// hreflang cluster (x-default + en + every natively translated /<lang>/map).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "map",
+  lang: "en",
+  titleKey: "page.mapTitle",
+  descKey: "page.mapDesc",
   path: "/map",
-  og: { eyebrow: "Weather Map", title: "Radar & overlays", subtitle: "Precipitation · wind · temperature · cloud" },
+  ogEyebrow: "Weather Map",
+  ogSubtitle: "Precipitation · wind · temperature · cloud",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

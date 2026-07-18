@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-export const metadata = viewMetadata({
-  title: "Long-Range 35-Day Outlook",
-  description: "The long-range 35-day weather outlook: ensemble temperature and precipitation trends with a confidence cone.",
+// English x-default for /longrange. Same builder as the localized /<lang>/longrange twins → reciprocal
+// hreflang cluster (x-default + en + every natively translated /<lang>/longrange).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "longrange",
+  lang: "en",
+  titleKey: "page.longrangeTitle",
+  descKey: "page.longrangeDesc",
   path: "/longrange",
-  og: { eyebrow: "Long-Range Outlook", title: "35-day trend", subtitle: "Ensemble · confidence cone" },
+  ogEyebrow: "Long-Range Outlook",
+  ogSubtitle: "Ensemble · confidence cone",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

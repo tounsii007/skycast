@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 
-export const metadata = viewMetadata({
-  title: "Aviation Weather — Flight Categories",
-  description: "Aviation weather: flight category (VFR/MVFR/IFR/LIFR), ceiling, visibility, wind and pressure for airports and any coordinate.",
+// English x-default for /aviation. Same builder as the localized /<lang>/aviation twins → reciprocal
+// hreflang cluster (x-default + en + every natively translated /<lang>/aviation).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "aviation",
+  lang: "en",
+  titleKey: "page.flightTitle",
+  descKey: "page.flightDesc",
   path: "/aviation",
-  og: { eyebrow: "Aviation Weather", title: "Flight categories", subtitle: "VFR · MVFR · IFR · LIFR · ceiling · wind" },
+  ogEyebrow: "Aviation Weather",
+  ogSubtitle: "VFR · MVFR · IFR · LIFR · ceiling · wind",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

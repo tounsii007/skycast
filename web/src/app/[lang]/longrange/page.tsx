@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { isSeoLang } from "@/lib/seo/i18n-seo";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
+import { LongrangeView } from "@/components/longrange/LongrangeView";
+import { PageHeading } from "@/components/shell/PageHeading";
+import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewFaq } from "@/components/seo/ViewFaq";
+import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
+import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { AdBanner, AdMobileBanner } from "@/components/ads";
+
+// Localized twin of /longrange — see app/[lang]/hourly/page.tsx for the pattern.
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  return localizedViewMetadata({ view: "longrange", lang, titleKey: "page.longrangeTitle", descKey: "page.longrangeDesc", path: "/longrange", ogEyebrow: "Long-Range Outlook", ogSubtitle: "Ensemble · confidence cone" });
+}
+
+export default async function LocalizedLongrangePage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isSeoLang(lang)) notFound();
+  return (
+    <div className="pb-6">
+      <ViewJsonLd view="longrange" lang={lang} />
+      <ViewBreadcrumb titleKey="page.longrangeTitle" className="mb-2" lang={lang} />
+      <PageHeading titleKey="page.longrangeTitle" descKey="page.longrangeDesc" lang={lang} />
+      <ViewIntro view="longrange" lang={lang} />
+      <FreshnessNote lang={lang} className="mb-4" />
+      <LongrangeView />
+      <AdBanner />
+      <AdMobileBanner />
+      <ViewFaq view="longrange" lang={lang} />
+      <ViewExplore view="longrange" />
+    </div>
+  );
+}
