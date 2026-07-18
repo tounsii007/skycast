@@ -12,7 +12,7 @@
 // it shows the live forecast. A countdown + a data-basis note make the distinction explicit.
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { CloudRain, Thermometer } from "lucide-react";
+import { CloudRain, Thermometer, Sun, Moon, Droplets, Wind, Shirt, Umbrella, Footprints, CalendarCheck } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { Tip } from "@/components/ui/chart-tooltip";
@@ -104,6 +104,38 @@ export function EventView({ name, city, countryCode, country, months, climate, b
   const avgPrec = precs.length ? Math.round(precs.reduce((a, b) => a + b, 0) / precs.length) : null;
   const tempStr = avgTemp != null ? fmtTemp(avgTemp, units, true, tag) : "—";
   const rainStr = avgPrec != null ? `${fmtNum(avgPrec, tag)} mm` : "—";
+
+  // ── Per-day aggregates (present for most events via the day series) — power the
+  // professional "what to expect", best-day, packing and weekend/weekday blocks. Everything
+  // below REUSES the already-localized okt.* labels, so it adds zero new i18n keys. ──────────
+  const dNums = (sel: (d: FestDay) => number | null) => days.map(sel).filter((x): x is number => x != null);
+  const dMean = (a: number[]) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
+  const avgMax = dMean(dNums((d) => d.tempMax));
+  const avgMin = dMean(dNums((d) => d.tempMin));
+  const avgWind = dMean(dNums((d) => d.windMax));
+  const avgRainProb = dMean(dNums((d) => d.rainProb));
+  const wetDays = Math.round(dNums((d) => d.rainProb).reduce((s, x) => s + x, 0) / 100);
+  // Best day = warmest, driest, calmest (same comfort score the Oktoberfest page uses).
+  const bestDay = (() => {
+    const scored = days.filter((d) => d.tempMax != null).map((d) => ({ d, s: (d.tempMax as number) - (d.rainProb ?? 0) * 0.4 - Math.max(0, (d.windMax ?? 0) - 20) * 0.3 }));
+    return scored.length ? scored.reduce((a, b) => (b.s > a.s ? b : a)).d : null;
+  })();
+  const bestDayLabel = bestDay ? dtf(tag, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(atUTC(bestDay.date)) : null;
+  // Data-driven packing list: always-true basics plus climate-conditional items.
+  const packTips: Array<{ Icon: typeof Sun; text: string }> = [{ Icon: Shirt, text: t("okt.packLayers") }];
+  if (avgMin != null && avgMin <= 9) packTips.push({ Icon: Thermometer, text: t("okt.packWarm") });
+  if ((avgRainProb != null && avgRainProb >= 40) || (days.length > 0 && wetDays >= Math.ceil(days.length / 2))) packTips.push({ Icon: Umbrella, text: t("okt.packRain") });
+  if (avgMax != null && avgMax >= 20) packTips.push({ Icon: Sun, text: t("okt.packSun") });
+  packTips.push({ Icon: Footprints, text: t("okt.packShoes") });
+  // Weekend vs. weekday split (only meaningful when the run spans both).
+  const isWknd = (iso: string) => { const wd = atUTC(iso).getUTCDay(); return wd === 0 || wd === 6; };
+  const splitAvg = (pred: (iso: string) => boolean) => {
+    const set = days.filter((d) => pred(d.date));
+    return { hi: dMean(set.map((d) => d.tempMax).filter((x): x is number => x != null)), rain: dMean(set.map((d) => d.rainProb).filter((x): x is number => x != null)), n: set.length };
+  };
+  const wknd = splitAvg(isWknd);
+  const wday = splitAvg((iso) => !isWknd(iso));
+  const showWx = wknd.n > 0 && wday.n > 0;
 
   const lead = interp(t("ev.datedLead"), { name, dates: datesLabel, city: lCity, country: lCountry });
 
@@ -207,6 +239,35 @@ export function EventView({ name, city, countryCode, country, months, climate, b
         <p className="text-sm text-ink-dim">{t("ev.unavailable")}</p>
       )}
 
+      {/* "What weather to expect" — fest-wide averages + the best day to go. Only shown when a
+          per-day series is available; reuses the localized okt.* labels. */}
+      {days.length > 0 && avgMax != null && (
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.expectTitle")}>
+          <h2 className="text-sm font-semibold text-ink">{t("okt.expectTitle")}</h2>
+          <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {([
+              [Sun, t("okt.avgHigh"), avgMax != null ? fmtTemp(avgMax, units, true, tag) : "—"],
+              [Moon, t("okt.avgLow"), avgMin != null ? fmtTemp(avgMin, units, true, tag) : "—"],
+              [Droplets, t("okt.rainChance"), avgRainProb != null ? `${fmtNum(round(avgRainProb), tag)}%` : "—"],
+              [Wind, t("okt.avgWind"), avgWind != null ? `${fmtSpeed(avgWind, units, tag)} ${units === "imperial" ? "mph" : "km/h"}` : "—"],
+            ] as const).map(([Icon, k, v]) => (
+              <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
+                <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim"><Icon className="size-3.5 text-brand" aria-hidden="true" />{k}</dt>
+                <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          {bestDay && bestDayLabel && (
+            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl bg-brand/5 px-4 py-3 ring-1 ring-brand/10">
+              <CalendarCheck className="size-4 text-brand" aria-hidden="true" />
+              <span className="text-sm font-semibold text-brand">{t("okt.bestDay")}</span>
+              <span className="text-sm text-ink">{bestDayLabel}</span>
+              <span className="tnum text-sm text-ink-soft">· {bestDay.tempMax != null ? fmtTemp(bestDay.tempMax, units, true, tag) : "—"}{bestDay.rainProb != null ? ` · ${fmtNum(round(bestDay.rainProb), tag)}% ${t("okt.rainChance")}` : ""}</span>
+            </div>
+          )}
+        </motion.section>
+      )}
+
       {/* Typical weather for the event dates — climate normals for the host city. Always
           present, so the page has substance even months out (and framed as climate, not a
           forecast, by the note above). */}
@@ -233,6 +294,39 @@ export function EventView({ name, city, countryCode, country, months, climate, b
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+        </motion.section>
+      )}
+
+      {/* Packing guidance + weekend/weekday contrast — data-driven, all localized via okt.* */}
+      {days.length > 0 && (
+        <motion.section variants={item} className={showWx ? "grid gap-4 sm:grid-cols-2" : ""}>
+          <div className="rounded-3xl glass p-5">
+            <h2 className="text-sm font-semibold text-ink">{t("okt.packTitle")}</h2>
+            <ul className="mt-3 space-y-2">
+              {packTips.map((tip, i) => (
+                <li key={i} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                  <tip.Icon className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+                  <span>{tip.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {showWx && (
+            <div className="rounded-3xl glass p-5">
+              <h2 className="text-sm font-semibold text-ink">{t("okt.wxTitle")}</h2>
+              <div className="mt-3 grid grid-cols-2 gap-2.5">
+                {([[t("okt.wxWeekend"), wknd] as const, [t("okt.wxWeekday"), wday] as const]).map(([lbl, s]) => (
+                  <div key={lbl} className="inset-surface rounded-2xl px-4 py-3">
+                    <div className="text-xs font-semibold text-ink">{lbl}</div>
+                    <div className="mt-1.5 flex items-center gap-4 text-sm">
+                      <Tip label={t("okt.avgHigh")} className="items-center gap-1.5 text-ink-soft"><Thermometer className="size-4 text-hot" aria-hidden="true" />{s.hi != null ? fmtTemp(s.hi, units, true, tag) : "—"}</Tip>
+                      <Tip label={t("okt.rainChance")} className="items-center gap-1.5 text-ink-soft"><Droplets className="size-4 text-brand" aria-hidden="true" />{s.rain != null ? `${fmtNum(round(s.rain), tag)}%` : "—"}</Tip>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </motion.section>

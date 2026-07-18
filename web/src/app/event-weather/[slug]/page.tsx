@@ -214,6 +214,19 @@ export default async function EventWeatherPage({ params }: Props) {
     }),
     geoPlaceLd({ type: "Place", name: e.name, path: `/event-weather/${slug}`, lat: e.primary.lat, lon: e.primary.lon, countryCode: e.countryCode }),
     webPageLd({ path: `/event-weather/${slug}`, name: `${e.name} Weather`, dateModified: new Date().toISOString(), inLanguage: "en" }),
+    // Per-day weather series → a Dataset node (as the Oktoberfest page has), so the day-by-day
+    // data is machine-readable. Only when the series is actually present.
+    ...(days.length > 0
+      ? [datasetLd({
+          name: `${e.name}${/\b\d{4}\b/.test(e.name) ? "" : ` ${edition.year}`} daily weather`,
+          description: `Per-day typical and forecast weather (max/min temperature, rainfall, wind and cloud cover) for every day of ${e.name} in ${e.primary.city}, ${e.country}.`,
+          path: `/event-weather/${slug}`,
+          temporalCoverage: `${edition.start}/${edition.end}`,
+          spatialPlace: `${e.primary.city}, ${e.country}`,
+          variables: ["temperature_2m_max", "temperature_2m_min", "precipitation_sum", "wind_speed_10m_max", "cloud_cover_mean"],
+          dateModified: new Date().toISOString(),
+        })]
+      : []),
     faqLd(faqs),
   ]);
 
