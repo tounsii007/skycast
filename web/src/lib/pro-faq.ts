@@ -685,6 +685,15 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
 };
 
 /** Intro copy for a locale, falling back to the base language then English. */
+/** True when /pro is NATIVELY translated for `lang` (intro AND FAQ present, not an
+ *  English fallback) — drives per-locale indexability of the localized /<lang>/pro twin
+ *  (see localizedViewMetadata; mirrors isViewTranslated for the VIEW_SEO app-views). */
+export function hasProLocale(lang: string): boolean {
+  if (lang === "en" || lang === "en-US") return true;
+  const base = lang.split("-")[0];
+  return (lang in PRO_FAQ || base in PRO_FAQ) && (lang in PRO_INTRO || base in PRO_INTRO);
+}
+
 export function proIntro(lang: string): ProIntroContent {
   return PRO_INTRO[lang] ?? PRO_INTRO[lang.split("-")[0]] ?? PRO_INTRO.en;
 }

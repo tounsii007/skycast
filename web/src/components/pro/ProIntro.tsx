@@ -8,9 +8,11 @@
 import { useLocale } from "@/lib/i18n";
 import { proIntro } from "@/lib/pro-faq";
 
-export function ProIntro() {
+// `lang` (optional): SSR-localizes for the /<lang>/pro route (useLocale returns "en" during
+// SSR — see ViewIntro). Un-prefixed /pro omits it and stays client-localized, unchanged.
+export function ProIntro({ lang: propLang }: { lang?: string }) {
   const { code } = useLocale();
-  const { lead, groups } = proIntro(code);
+  const { lead, groups } = proIntro(propLang ?? code);
   return (
     <section className="mb-6" aria-label="About the Pro Weather Board">
       <p className="max-w-3xl text-sm leading-relaxed text-ink-soft">{lead}</p>

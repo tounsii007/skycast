@@ -1,15 +1,19 @@
 import type { ReactNode } from "react";
-import { viewMetadata } from "@/lib/seo/view-meta";
+import type { Metadata } from "next";
+import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
+import { hasProLocale } from "@/lib/pro-faq";
 
-export const metadata = viewMetadata({
-  title: "Pro Weather Board — Solar, Wind, Aviation & Agri",
-  description: "Professional-grade weather board: solar radiation, wind energy, aviation flight categories, agriculture and marine — live charts for 16 metrics.",
+// English x-default for /pro. Same builder + reciprocal hreflang cluster as the localized
+// /<lang>/pro twins (predicate = hasProLocale, since /pro's copy lives outside VIEW_SEO).
+export const metadata: Metadata = localizedViewMetadata({
+  view: "pro",
+  lang: "en",
+  titleKey: "page.proTitle",
+  descKey: "page.proDesc",
   path: "/pro",
-  og: {
-    eyebrow: "Pro Weather Board",
-    title: "16 pro metrics",
-    subtitle: "Solar · Wind · Aviation · Agriculture · Marine",
-  },
+  ogEyebrow: "Weathervio Pro",
+  ogSubtitle: "Solar · wind · aviation · agri · marine",
+  isTranslated: hasProLocale,
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

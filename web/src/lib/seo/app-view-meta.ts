@@ -24,16 +24,21 @@ export function localizedViewMetadata(opts: {
   path: string;
   ogEyebrow?: string;
   ogSubtitle?: string;
+  /** Override the "is this language natively translated?" test. Defaults to the
+   *  VIEW_SEO-backed isViewTranslated(view, lang). Views that live outside VIEW_SEO
+   *  (e.g. /pro, whose copy is in pro-faq) pass their own predicate. */
+  isTranslated?: (lang: string) => boolean;
 }): Metadata {
   const { view, lang, titleKey, descKey, path } = opts;
-  const translated = lang !== "en" && lang !== "en-US" && isViewTranslated(view, lang);
+  const nativelyTranslated = opts.isTranslated ?? ((l: string) => isViewTranslated(view, l));
+  const translated = lang !== "en" && lang !== "en-US" && nativelyTranslated(lang);
   const effLang = translated ? lang : "en";
   const title = tstr(effLang, titleKey);
   const description = tstr(effLang, descKey);
   const canonical = translated ? `${SITE_URL}/${lang}${path}` : `${SITE_URL}${path}`;
 
   const languages: Record<string, string> = { "x-default": `${SITE_URL}${path}`, en: `${SITE_URL}${path}` };
-  for (const l of SEO_LANGS) if (isViewTranslated(view, l)) languages[l] = `${SITE_URL}/${l}${path}`;
+  for (const l of SEO_LANGS) if (nativelyTranslated(l)) languages[l] = `${SITE_URL}/${l}${path}`;
 
   const ogLocale = OG_LOCALE[effLang as PageLang] ?? OG_LOCALE.en;
   const images = opts.ogEyebrow
