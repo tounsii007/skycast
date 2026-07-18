@@ -28,6 +28,8 @@ export const ui: Record<string, string> = {
  "ev.faqA1": "{name} 在 {country}{city}举办，时间大约在 {months}。这个时节，{city}的平均气温约 {temp}，降雨量约 {rain}。",
  "ev.faqQ2": "{name} 何时举办？",
  "ev.faqA2": "{name} 于 {months}举办，地点在 {country}{city}。",
+ "ev.faqQ3": "{name}下雨的可能性有多大？",
+ "ev.faqA3": "平均而言，{name}在{total}天中约有{wet}天会下雨，每日降水概率通常接近{rainProb}%。最新情况请查看上方的逐日预报。",
  "ev.mattersSports": "在{name}，天气既影响赛场上的表现，也影响看台上的观赛体验——气温、风力和降雨都不容忽视。以下是逐日的详细天气展望。",
  "ev.mattersMusic": "准备前往{name}吗？请提前考虑降雨、露营的舒适度以及夜晚的凉意。以下是逐日天气展望，助你带上合适的装备。",
  "ev.mattersFestivals": "对于{name}这样的户外活动，天气决定了当天的氛围——晴天、阵雨或突然降温都会改变这一天。以下是逐日的天气预览。",

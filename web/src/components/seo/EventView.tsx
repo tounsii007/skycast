@@ -164,6 +164,10 @@ export function EventView({ name, city, countryCode, country, months, climate, b
     { q: interp(t("ev.faqQ1"), { name }), a: interp(t("ev.faqA1"), { name, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel, temp: tempStr, rain: rainStr }) },
     { q: interp(t("ev.faqQ2"), { name }), a: interp(t("ev.faqA2"), { name, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel }) },
   ];
+  // Data-driven rain FAQ — unique numbers per event, so it's substance not boilerplate.
+  if (days.length > 0 && avgRainProb != null) {
+    faqs.push({ q: interp(t("ev.faqQ3"), { name }), a: interp(t("ev.faqA3"), { name, wet: fmtNum(wetDays, tag), total: fmtNum(days.length, tag), rainProb: fmtNum(round(avgRainProb), tag) }) });
+  }
 
   return (
     <motion.div className="space-y-5 pb-6" variants={container} initial="hidden" animate="show">

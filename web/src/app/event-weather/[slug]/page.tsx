@@ -187,10 +187,15 @@ export default async function EventWeatherPage({ params }: Props) {
   const cPrecs = climate.map((c) => c.precip).filter((x): x is number => x != null);
   const enTemp = cTemps.length ? `${round(cTemps.reduce((a, b) => a + b, 0) / cTemps.length)}°C` : "—";
   const enRain = cPrecs.length ? `${round(cPrecs.reduce((a, b) => a + b, 0) / cPrecs.length)} mm` : "—";
-  const fp = { name: e.name, city: e.primary.city, country: e.country, months: enMonths, dates, temp: enTemp, rain: enRain };
+  // Day-grid rain aggregates for the EN rain FAQ (mirror EventView's client maths).
+  const dRainProbs = days.map((d) => d.rainProb).filter((x): x is number => x != null);
+  const enWet = dRainProbs.length ? Math.round(dRainProbs.reduce((s, x) => s + x, 0) / 100) : 0;
+  const enRainProb = dRainProbs.length ? Math.round(dRainProbs.reduce((s, x) => s + x, 0) / dRainProbs.length) : 0;
+  const fp = { name: e.name, city: e.primary.city, country: e.country, months: enMonths, dates, temp: enTemp, rain: enRain, wet: String(enWet), total: String(days.length), rainProb: String(enRainProb) };
   const faqs = [
     { q: interp(EN["ev.faqQ1"], fp), a: interp(EN["ev.faqA1"], fp) },
     { q: interp(EN["ev.faqQ2"], fp), a: interp(EN["ev.faqA2"], fp) },
+    ...(days.length > 0 && dRainProbs.length ? [{ q: interp(EN["ev.faqQ3"], fp), a: interp(EN["ev.faqA3"], fp) }] : []),
   ];
   const ld = jsonLdScript([
     trailLd([

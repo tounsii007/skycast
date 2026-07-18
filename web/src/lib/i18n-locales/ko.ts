@@ -28,6 +28,8 @@ export const ui: Record<string, string> = {
  "ev.faqA1": "{name}은(는) {country} {city}에서 {months}경에 열립니다. 그 무렵 {city}의 평균 기온은 약 {temp}, 강수량은 약 {rain}입니다.",
  "ev.faqQ2": "{name}은(는) 언제 열리나요?",
  "ev.faqA2": "{name}은(는) {country} {city}에서 {months}에 열립니다.",
+ "ev.faqQ3": "{name}에서 비가 올 가능성은 얼마나 되나요？",
+ "ev.faqA3": "평균적으로 {name}에서는 {total}일 중 약 {wet}일에 비가 내리며, 하루 강수 확률은 대체로 {rainProb}% 정도입니다. 최신 정보는 위의 일별 예보를 참고하세요.",
  "ev.mattersSports": "{name}에서는 날씨가 경기 자체는 물론 관중석에서의 경험까지 좌우합니다. 기온, 바람, 비 모두가 중요하죠. 아래에서 날짜별 상세 날씨 전망을 확인하세요.",
  "ev.mattersMusic": "{name}에 가시나요? 비, 캠핑의 쾌적함, 쌀쌀한 밤을 미리 고려해 계획하세요. 아래 날짜별 전망을 참고해 알맞은 장비를 챙기시기 바랍니다.",
  "ev.mattersFestivals": "{name}처럼 야외에서 열리는 행사에서는 날씨가 그날의 분위기를 결정합니다. 맑은 하늘, 소나기, 갑작스러운 추위가 하루를 완전히 바꿔놓죠. 아래에서 날짜별 전망을 확인하세요.",

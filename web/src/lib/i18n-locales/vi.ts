@@ -28,6 +28,8 @@ export const ui: Record<string, string> = {
  "ev.faqA1": "{name} được tổ chức tại {city}, {country}, vào khoảng {months}. Vào thời điểm này trong năm, {city} thường ở mức khoảng {temp}, với lượng mưa khoảng {rain}.",
  "ev.faqQ2": "{name} diễn ra khi nào?",
  "ev.faqA2": "{name} diễn ra vào {months}, tại {city}, {country}.",
+ "ev.faqQ3": "Khả năng mưa tại {name} là bao nhiêu？",
+ "ev.faqA3": "Trung bình, {name} có mưa vào khoảng {wet} trong số {total} ngày, với xác suất mưa hằng ngày thường vào khoảng {rainProb}%. Xem dự báo theo từng ngày ở trên để biết thông tin mới nhất.",
  "ev.mattersSports": "Tại {name}, thời tiết ảnh hưởng đến cả diễn biến trận đấu lẫn trải nghiệm trên khán đài — nhiệt độ, gió và mưa đều quan trọng. Dưới đây là dự báo chi tiết theo từng ngày.",
  "ev.mattersMusic": "Bạn sắp đến {name}? Hãy lên kế hoạch tính đến mưa, sự thoải mái khi cắm trại và những đêm se lạnh. Dưới đây là dự báo theo từng ngày để bạn chuẩn bị đồ dùng phù hợp.",
  "ev.mattersFestivals": "Với một sự kiện ngoài trời như {name}, thời tiết quyết định không khí của cả ngày — nắng, mưa rào hay một đợt lạnh bất chợt đều làm thay đổi mọi thứ. Dưới đây là những gì bạn có thể mong đợi, theo từng ngày.",
