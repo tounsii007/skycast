@@ -1,0 +1,477 @@
+<title>Weathervio · 36-Monats-Werbeumsatz</title>
+<style>
+  :root{
+    --bg:#eef3f7; --surface:#ffffff; --surface-2:#f4f8fb;
+    --ink:#0f1f2b; --ink-soft:#46606f; --ink-dim:#7a919f;
+    --border:#dbe6ee; --border-strong:#c6d6e1;
+    --accent:#1f8fce; --accent-strong:#0f6fa8;
+    --base:#1f8fce; --low:#93a3b0; --high:#1fa568;
+    --band:rgba(31,143,206,.12); --grid:rgba(15,31,43,.07);
+    --chip:#eaf3f9; --shadow:0 1px 2px rgba(15,31,43,.04),0 8px 24px -16px rgba(15,31,43,.18);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0a121c; --surface:#101d29; --surface-2:#0d1824;
+      --ink:#e7eff5; --ink-soft:#9db2c2; --ink-dim:#6b8598;
+      --border:#1e3242; --border-strong:#294050;
+      --accent:#4fb8ef; --accent-strong:#7fccf5;
+      --base:#4fb8ef; --low:#62788a; --high:#41c88a;
+      --band:rgba(79,184,239,.14); --grid:rgba(231,239,245,.07);
+      --chip:#152736; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#eef3f7; --surface:#ffffff; --surface-2:#f4f8fb;
+    --ink:#0f1f2b; --ink-soft:#46606f; --ink-dim:#7a919f;
+    --border:#dbe6ee; --border-strong:#c6d6e1;
+    --accent:#1f8fce; --accent-strong:#0f6fa8;
+    --base:#1f8fce; --low:#93a3b0; --high:#1fa568;
+    --band:rgba(31,143,206,.12); --grid:rgba(15,31,43,.07);
+    --chip:#eaf3f9; --shadow:0 1px 2px rgba(15,31,43,.04),0 8px 24px -16px rgba(15,31,43,.18);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0a121c; --surface:#101d29; --surface-2:#0d1824;
+    --ink:#e7eff5; --ink-soft:#9db2c2; --ink-dim:#6b8598;
+    --border:#1e3242; --border-strong:#294050;
+    --accent:#4fb8ef; --accent-strong:#7fccf5;
+    --base:#4fb8ef; --low:#62788a; --high:#41c88a;
+    --band:rgba(79,184,239,.14); --grid:rgba(231,239,245,.07);
+    --chip:#152736; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0}
+  .wrap{
+    --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:var(--font);
+    background:var(--bg); color:var(--ink);
+    min-height:100dvh; padding:clamp(14px,2.5vw,32px);
+    line-height:1.5; font-size:15px;
+    font-variant-numeric:tabular-nums;
+  }
+  .inner{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* header */
+  .top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;
+    padding-bottom:6px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+    font-weight:700;margin:0 0 6px}
+  h1{font-size:clamp(24px,3.4vw,34px);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em;
+    text-wrap:balance}
+  .sub{margin:8px 0 0;color:var(--ink-soft);font-size:14px;max-width:62ch}
+  .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:999px;padding:3px;gap:2px}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--ink-soft);
+    font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;
+    transition:background .15s,color .15s}
+  .seg button:hover{color:var(--ink)}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .seg.small button{padding:5px 10px;font-size:12px}
+  .seg button:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+  .icon-btn{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--ink-soft);
+    width:38px;height:38px;border-radius:11px;cursor:pointer;display:grid;place-items:center;font-size:16px;
+    transition:color .15s,border-color .15s}
+  .icon-btn:hover{color:var(--ink);border-color:var(--border-strong)}
+  .icon-btn:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+  /* cards */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    box-shadow:var(--shadow)}
+  .card-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    padding:16px 18px 0}
+  .card-h h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .card-h .hint{color:var(--ink-dim);font-size:12px}
+
+  /* kpis */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px 16px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.85}
+  .kpi .k-label{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-dim);font-weight:600}
+  .kpi .k-val{font-size:clamp(21px,2.6vw,27px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .kpi .k-note{font-size:12px;color:var(--ink-soft)}
+  .kpi.accent-high::before{background:var(--high)}
+  .kpi.accent-low::before{background:var(--low)}
+
+  /* chart */
+  .chart-wrap{position:relative;padding:8px 12px 14px}
+  canvas{display:block;width:100%;height:300px}
+  @media (max-width:600px){canvas{height:240px}}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;padding:0 18px 16px;font-size:12.5px;color:var(--ink-soft)}
+  .legend .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .tip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-8px);
+    background:var(--ink);color:var(--bg);border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.35;
+    white-space:nowrap;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:opacity .1s;z-index:5;min-width:132px}
+  .tip b{color:var(--bg)}
+  .tip .row{display:flex;justify-content:space-between;gap:14px}
+  .tip .sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+
+  /* two-col */
+  .grid-two{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  @media (max-width:860px){.grid-two{grid-template-columns:1fr}}
+
+  /* family bars */
+  .fam{padding:14px 18px 18px;display:flex;flex-direction:column;gap:9px}
+  .bar-row{display:grid;grid-template-columns:1fr;gap:4px}
+  .bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .bar-name{color:var(--ink);font-weight:600;display:flex;align-items:center;gap:7px;min-width:0}
+  .bar-name span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar-val{color:var(--ink-soft);font-weight:700;flex-shrink:0}
+  .bar-track{height:8px;background:var(--surface-2);border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--accent);border-radius:6px;transition:width .5s cubic-bezier(.22,.61,.36,1)}
+  .bar-row.neu .bar-fill{background:var(--high)}
+  .chip{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--high);background:color-mix(in srgb,var(--high) 15%,transparent);
+    border:1px solid color-mix(in srgb,var(--high) 40%,transparent);border-radius:5px;padding:1px 5px;flex-shrink:0}
+  .share{color:var(--ink-dim);font-weight:500;font-size:11.5px}
+
+  /* side panel */
+  .side{padding:16px 18px 18px;display:flex;flex-direction:column;gap:16px}
+  .verdict{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;
+    background:color-mix(in srgb,var(--high) 15%,transparent);color:var(--high);
+    border:1px solid color-mix(in srgb,var(--high) 35%,transparent)}
+  .pill.warn{background:color-mix(in srgb,#d99a2b 16%,transparent);color:#c78a1e;
+    border-color:color-mix(in srgb,#d99a2b 38%,transparent)}
+  :root[data-theme="dark"] .pill.warn{color:#e6b45c}
+  .score{font-size:12px;color:var(--ink-dim)}
+  .side h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px}
+  .kv dt{color:var(--ink-soft)}
+  .kv dd{margin:0;font-weight:600;text-align:right}
+  ul.notes{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--ink-soft)}
+  ul.notes b{color:var(--ink);font-weight:700}
+
+  /* table */
+  .table-scroll{overflow-x:auto;padding:4px 6px 8px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+  thead th{position:sticky;top:0;background:var(--surface);text-align:right;padding:9px 12px;
+    font-weight:700;color:var(--ink-soft);border-bottom:1px solid var(--border);font-size:11.5px;
+    text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+  thead th:first-child,tbody td:first-child{text-align:left}
+  tbody td{padding:7px 12px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent);
+    white-space:nowrap}
+  tbody tr:hover td{background:var(--surface-2)}
+  td.col-sel{color:var(--accent-strong);font-weight:800}
+  tr.year-end td{border-bottom:2px solid var(--border-strong)}
+  .m-mark{color:var(--ink-dim);font-size:11px}
+
+  footer{color:var(--ink-dim);font-size:12px;line-height:1.6;padding:4px 2px 8px}
+  footer b{color:var(--ink-soft)}
+  a{color:var(--accent-strong)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="inner">
+
+    <header class="top">
+      <div>
+        <p class="eyebrow">Weathervio · AdSense-Projektion</p>
+        <h1>Werbeumsatz Monat 1&ndash;36</h1>
+        <p class="sub">Multi-Agenten-Modell: organische Traffic-Rampe &times; ger&auml;te-gewichtete Ad-Last je Ansicht &times; AdSense-CPM. <b>Brutto-Werbeumsatz (USD)</b>, kein Netto-Gewinn. Zahlen sind ein Modell mit expliziten Annahmen &mdash; nicht die Realit&auml;t.</p>
+      </div>
+      <div class="controls">
+        <div class="seg" id="scenario" role="group" aria-label="Szenario">
+          <button data-sc="low">Low</button>
+          <button data-sc="base" aria-pressed="true">Base</button>
+          <button data-sc="high">High</button>
+        </div>
+        <button class="icon-btn" id="theme" aria-label="Hell/Dunkel umschalten" title="Theme">◐</button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis" aria-label="Kennzahlen"></section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>Umsatzverlauf &uuml;ber 36 Monate</h2>
+        <div class="seg small" id="mode" role="group" aria-label="Ansicht">
+          <button data-mode="monthly" aria-pressed="true">Monatlich</button>
+          <button data-mode="cumulative">Kumuliert</button>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="chart" role="img" aria-label="Umsatzkurve Base mit Low-High-Band"></canvas>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--base)"></span>Base</span>
+        <span><span class="dot" style="background:var(--band);border:1px solid var(--low)"></span>Low&ndash;High-Band</span>
+        <span><span class="dot" style="background:var(--high)"></span>High (&times;2,6)</span>
+        <span><span class="dot" style="background:var(--low)"></span>Low (&times;0,4)</span>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <div class="card">
+        <div class="card-h">
+          <h2>Umsatz je Ansicht</h2>
+          <div class="seg small" id="milestone" role="group" aria-label="Meilenstein-Monat">
+            <button data-mi="1">M6</button>
+            <button data-mi="2">M12</button>
+            <button data-mi="3">M18</button>
+            <button data-mi="4">M24</button>
+            <button data-mi="6" aria-pressed="true">M36</button>
+          </div>
+        </div>
+        <div class="fam" id="fam"></div>
+      </div>
+
+      <div class="card side">
+        <div>
+          <h3>Realismus-Kritiker (Agent)</h3>
+          <div class="verdict">
+            <span class="pill warn">leicht optimistisch</span>
+            <span class="score">Score 67/100 · unabh. M36-Band <b>$700&ndash;$2.800/Mon</b></span>
+          </div>
+        </div>
+        <div>
+          <h3>Kern-Annahmen</h3>
+          <dl class="kv">
+            <dt>Ger&auml;te-Mix</dt><dd>78% Handy · 4% Tablet · 18% Desktop</dd>
+            <dt>CPM / 1000 sichtb.</dt><dd>$0,45 · $0,65 · $1,10</dd>
+            <dt>Viewability · Fill</dt><dd>62% · 93%</dd>
+            <dt>Traffic @ M36 (Base)</dt><dd>3,45 Mio. PV/Mon</dd>
+            <dt>Szenario-Band</dt><dd>&times;0,4 &ndash; &times;2,6</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Wichtigste Risiken</h3>
+          <ul class="notes">
+            <li><b>Traffic ist bimodal:</b> nahe $0 bei Google-Sandbox thin-programmatischer Seiten &mdash; deutlich h&ouml;her, wenn der Long-Tail rankt.</li>
+            <li><b>Ad-Dichte konservativ:</b> Handy zeigt nur 1 Ad (CWV-schonend). Dichtere Mobil-Belegung h&ouml;be Page-RPM ~2&ndash;3&times;.</li>
+            <li><b>Ein Kanal (AdSense):</b> low-RPM-Geo-Mix + Saison/Event-Abh&auml;ngigkeit deckeln den Umsatz.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>Monat-f&uuml;r-Monat</h2>
+        <span class="hint">markierte Spalte = gew&auml;hltes Szenario</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Monat</th><th>Pageviews</th><th>Low</th><th>Base</th><th>High</th><th>Kumuliert (Base)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <b>Methodik.</b> Pro Ansichts-Familie: Pageviews &times; ger&auml;te-gewichtete Ad-Anzahl (verifiziert aus dem Code, inkl. der neuen 1/2/3-Slots) &times; CPM &times; Viewability &times; Fill &times; Saisonalit&auml;t; deterministisch summiert. Traffic-Rampe &amp; CPMs von web-gest&uuml;tzten Agenten, adversarial gepr&uuml;ft. &mdash; <b>Vorbehalt:</b> Brutto-Werbeumsatz vor Infrastrukturkosten (~$50&ndash;300/Mon), keine Umsatzgarantie.
+    </footer>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var MULT={low:0.4,base:1,high:2.6};
+  var pv=[800,2500,6000,13000,26000,48000,78000,118000,172000,238000,318000,415000,535000,675000,830000,1000000,1180000,1360000,1540000,1720000,1895000,2065000,2225000,2375000,2515000,2645000,2765000,2875000,2975000,3065000,3145000,3220000,3290000,3350000,3405000,3455000];
+  var base=[0,1,3,6,12,24,39,58,77,114,171,218,208,271,360,448,550,671,774,848,848,990,1199,1247,976,1063,1200,1287,1386,1512,1580,1588,1472,1606,1835,1815];
+  var low=[0,0,1,2,5,9,16,23,31,46,69,87,83,109,144,179,220,268,309,339,339,396,480,499,391,425,480,515,554,605,632,635,589,643,734,726];
+  var high=[1,3,7,15,31,62,102,151,200,297,446,567,540,705,936,1164,1429,1744,2011,2206,2205,2575,3118,3243,2538,2764,3119,3346,3603,3931,4108,4129,3828,4177,4771,4718];
+  var cum=[0,1,4,10,22,46,85,143,220,334,505,723,931,1202,1562,2010,2560,3230,4004,4852,5701,6691,7890,9137,10113,11176,12376,13663,15049,16560,18140,19729,21201,22807,24642,26457];
+  var series={low:low,base:base,high:high};
+
+  // per-family: [label, share%, page-RPM, ads m/t/d, byMonth[M1,M6,M12,M18,M24,M30,M36], isNew]
+  var FAM=[
+    ["City weather /weather/*",44.2,0.461,"1/2/2",[0,11,97,299,557,675,810],false],
+    ["Air-quality city",15.0,0.446,"1/1/2",[0,3,32,98,183,222,266],false],
+    ["Pollen city",10.6,0.446,"1/1/2",[0,2,23,70,129,157,188],false],
+    ["Climate /climate/[slug]",9.7,0.461,"1/2/2",[0,2,21,66,122,148,178],false],
+    ["Weather-history detail",8.8,0.461,"1/2/2",[0,2,19,60,111,135,162],false],
+    ["Best-time-to-visit detail",2.7,0.461,"1/2/2",[0,1,6,18,33,40,49],false],
+    ["Home / overview",1.3,0.461,"1/2/2",[0,0,3,9,17,20,24],false],
+    ["Beach detail",1.3,0.446,"1/1/2",[0,0,3,9,16,20,24],false],
+    ["Compare detail",0.9,0.461,"1/2/2",[0,0,2,6,11,13,16],false],
+    ["Ski detail",0.9,0.446,"1/1/2",[0,0,2,6,11,13,16],false],
+    ["Country hub",0.9,0.461,"1/2/2",[0,0,2,6,11,13,16],false],
+    ["Best-weather region+activity",0.9,0.461,"1/2/2",[0,0,2,6,11,13,16],false],
+    ["Weather news",0.7,0.461,"1/2/2",[0,0,1,4,8,10,12],false],
+    ["Maps / layers",0.4,0.446,"1/1/2",[0,0,1,3,5,7,8],false],
+    ["App views (hourly/severe/…)",0.4,0.461,"1/2/2",[0,0,1,3,6,7,8],false],
+    ["Weather records",0.3,0.446,"1/1/2",[0,0,1,2,3,4,5],false],
+    ["Event weather",0.2,0.461,"1/2/2",[0,0,0,1,3,3,4],false],
+    ["Content-Hubs beach/ski/…",0.1,0.575,"1/2/3",[0,0,0,1,2,3,3],true],
+    ["Climate-Index",0.1,0.575,"1/2/3",[0,0,0,1,1,2,2],true],
+    ["History-Index",0.1,0.575,"1/2/3",[0,0,0,1,1,2,2],true],
+    ["Countries-Hub",0.1,0.575,"1/2/3",[0,0,0,1,1,2,2],true],
+    ["FAQ",0.2,0.332,"1/1/1",[0,0,0,1,2,2,2],false],
+    ["Copilot-Index",0.0,0.575,"1/2/3",[0,0,0,0,1,1,1],true]
+  ];
+
+  var state={scenario:"base",mode:"monthly",mi:6};
+  var nf=new Intl.NumberFormat("de-DE");
+  function usd(n){return "$"+nf.format(Math.round(n));}
+  function usdK(n){if(n>=10000)return "$"+nf.format(Math.round(n/1000))+"k";if(n>=1000)return "$"+(n/1000).toFixed(1).replace(".",",")+"k";return "$"+Math.round(n);}
+  function pvf(n){if(n>=1e6)return (n/1e6).toFixed(2).replace(".",",")+" Mio.";if(n>=1e3)return nf.format(Math.round(n/1e3))+"k";return nf.format(n);}
+  function sum(a){var s=0;for(var i=0;i<a.length;i++)s+=a[i];return s;}
+  function runcum(a){var o=[],s=0;for(var i=0;i<a.length;i++){s+=a[i];o.push(s);}return o;}
+
+  var $=function(s,r){return (r||document).querySelector(s);};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+
+  /* ---------- KPIs ---------- */
+  function renderKPIs(){
+    var sc=state.scenario, s=series[sc];
+    var y1=sum(s.slice(0,12)), y2=sum(s.slice(12,24)), y3=sum(s.slice(24,36)), tot=sum(s);
+    var m36=s[35], pvm=pv[35]*MULT[sc];
+    var cards=[
+      {l:"36-Monats-Total",v:usd(tot),n:"Band "+usdK(sum(low))+" – "+usdK(sum(high)),a:sc},
+      {l:"Monatlich @ M36",v:usd(m36),n:"bei "+pvf(pvm)+" PV",a:sc},
+      {l:"Jahr 1",v:usd(y1),n:"M1–12",a:sc},
+      {l:"Jahr 2",v:usd(y2),n:"M13–24",a:sc},
+      {l:"Jahr 3",v:usd(y3),n:"M25–36",a:sc},
+      {l:"Traffic @ M36",v:pvf(pvm),n:"Pageviews / Monat",a:"neutral"}
+    ];
+    var cls={low:"accent-low",base:"",high:"accent-high",neutral:""};
+    $("#kpis").innerHTML=cards.map(function(c){
+      return '<div class="kpi '+(cls[c.a]||"")+'"><span class="k-label">'+c.l+'</span>'+
+             '<span class="k-val num">'+c.v+'</span><span class="k-note">'+c.n+'</span></div>';
+    }).join("");
+  }
+
+  /* ---------- Families ---------- */
+  function renderFam(){
+    var idx=state.mi, mult=MULT[state.scenario];
+    var rows=FAM.map(function(f){return {l:f[0],s:f[1],rpm:f[2],ads:f[3],v:f[4][idx]*mult,neu:f[7]};})
+                .filter(function(r){return r.v>0.5 || state.mi>=4;})
+                .sort(function(a,b){return b.v-a.v;});
+    var max=rows.reduce(function(m,r){return Math.max(m,r.v);},1);
+    $("#fam").innerHTML=rows.map(function(r){
+      var w=Math.max(1.5,(r.v/max)*100);
+      return '<div class="bar-row'+(r.neu?" neu":"")+'">'+
+        '<div class="bar-top"><span class="bar-name"><span class="t">'+r.l+'</span>'+
+          (r.neu?'<span class="chip">neu</span>':'')+
+          '<span class="share">'+String(r.s).replace(".",",")+'% · RPM $'+r.rpm.toFixed(2).replace(".",",")+' · '+r.ads+'</span></span>'+
+        '<span class="bar-val num">'+usd(r.v)+'</span></div>'+
+        '<div class="bar-track"><div class="bar-fill" style="width:'+w+'%"></div></div></div>';
+    }).join("");
+  }
+
+  /* ---------- Table ---------- */
+  function renderTable(){
+    var sc=state.scenario;
+    var colClass={low:"",base:"",high:""}; colClass[sc]="col-sel";
+    var html="";
+    for(var i=0;i<36;i++){
+      var ye=(i===11||i===23||i===35)?" year-end":"";
+      var mark=(i===11||i===23||i===35)?' <span class="m-mark">◆</span>':'';
+      html+='<tr class="'+ye.trim()+'">'+
+        '<td>M'+(i+1)+mark+'</td>'+
+        '<td class="num">'+nf.format(pv[i])+'</td>'+
+        '<td class="num '+colClass.low+'">'+usd(low[i])+'</td>'+
+        '<td class="num '+colClass.base+'">'+usd(base[i])+'</td>'+
+        '<td class="num '+colClass.high+'">'+usd(high[i])+'</td>'+
+        '<td class="num">'+usd(cum[i])+'</td></tr>';
+    }
+    $("#tbody").innerHTML=html;
+  }
+
+  /* ---------- Chart ---------- */
+  var cv=$("#chart"), ctx=cv.getContext("2d"), tip=$("#tip");
+  var geom=null;
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+  function drawChart(){
+    var cum2=state.mode==="cumulative";
+    var sL=cum2?runcum(low):low, sB=cum2?runcum(base):base, sH=cum2?runcum(high):high;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=cv.clientWidth, h=cv.clientHeight;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    var padL=52,padR=14,padT=14,padB=26;
+    var maxV=0; for(var i=0;i<36;i++)maxV=Math.max(maxV,sH[i]); maxV=maxV*1.06||1;
+    function X(i){return padL+(i/35)*(w-padL-padR);}
+    function Y(v){return padT+(1-v/maxV)*(h-padT-padB);}
+    var cInk=css("--ink-dim"),cGrid=css("--grid"),cBase=css("--base"),cLow=css("--low"),cHigh=css("--high"),cBand=css("--band");
+    // y grid + labels
+    ctx.font="11px system-ui,sans-serif"; ctx.textBaseline="middle";
+    var ticks=5;
+    for(var t=0;t<=ticks;t++){
+      var val=maxV*t/ticks, y=Y(val);
+      ctx.strokeStyle=cGrid; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(w-padR,y); ctx.stroke();
+      ctx.fillStyle=cInk; ctx.textAlign="right"; ctx.fillText(usdK(val),padL-8,y);
+    }
+    // x labels
+    ctx.textAlign="center"; ctx.textBaseline="top";
+    [0,5,11,17,23,29,35].forEach(function(i){ctx.fillStyle=cInk;ctx.fillText("M"+(i+1),X(i),h-padB+7);});
+    // band
+    ctx.beginPath();
+    for(var i2=0;i2<36;i2++){var xx=X(i2),yy=Y(sH[i2]); i2===0?ctx.moveTo(xx,yy):ctx.lineTo(xx,yy);}
+    for(var j=35;j>=0;j--){ctx.lineTo(X(j),Y(sL[j]));}
+    ctx.closePath(); ctx.fillStyle=cBand; ctx.fill();
+    // helper line
+    function line(arr,color,width,dash){
+      ctx.beginPath(); ctx.setLineDash(dash||[]);
+      for(var k=0;k<36;k++){var xx=X(k),yy=Y(arr[k]); k===0?ctx.moveTo(xx,yy):ctx.lineTo(xx,yy);}
+      ctx.strokeStyle=color; ctx.lineWidth=width; ctx.lineJoin="round"; ctx.stroke(); ctx.setLineDash([]);
+    }
+    var emph=state.scenario;
+    line(sH,cHigh,emph==="high"?2.4:1.2);
+    line(sL,cLow,emph==="low"?2.4:1.2,[4,3]);
+    line(sB,cBase,emph==="base"?3:2.2);
+    // endpoint dot on base
+    ctx.fillStyle=cBase; ctx.beginPath(); ctx.arc(X(35),Y(sB[35]),3.5,0,7); ctx.fill();
+    ctx.strokeStyle=css("--surface"); ctx.lineWidth=2; ctx.stroke();
+    geom={X:X,Y:Y,padL:padL,padR:padR,w:w,sL:sL,sB:sB,sH:sH,cum2:cum2};
+  }
+  function onMove(ev){
+    if(!geom)return;
+    var r=cv.getBoundingClientRect();
+    var mx=ev.clientX-r.left;
+    var i=Math.round((mx-geom.padL)/(geom.w-geom.padL-geom.padR)*35);
+    if(i<0||i>35){tip.style.opacity=0;return;}
+    var cBase=css("--base"),cLow=css("--low"),cHigh=css("--high");
+    tip.innerHTML='<b>Monat '+(i+1)+'</b> · '+pvf(pv[i]*MULT[state.scenario])+' PV'+
+      '<div class="row"><span><span class="sw" style="background:'+cHigh+'"></span>High</span><span>'+usd(geom.sH[i])+'</span></div>'+
+      '<div class="row"><span><span class="sw" style="background:'+cBase+'"></span>Base</span><span>'+usd(geom.sB[i])+'</span></div>'+
+      '<div class="row"><span><span class="sw" style="background:'+cLow+'"></span>Low</span><span>'+usd(geom.sL[i])+'</span></div>'+
+      (geom.cum2?'<div class="row" style="opacity:.7"><span>Σ Base</span><span>'+usd(cum[i])+'</span></div>':'');
+    var x=geom.X(i), y=geom.Y(geom.sH[i]);
+    tip.style.left=Math.min(Math.max(x,70),geom.w-70)+"px";
+    tip.style.top=(y-14)+"px";
+    tip.style.opacity=1;
+  }
+  cv.addEventListener("mousemove",onMove);
+  cv.addEventListener("mouseleave",function(){tip.style.opacity=0;});
+
+  /* ---------- Controls ---------- */
+  function segWire(id,attr,fn){
+    $("#"+id).addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b)return;
+      $$("#"+id+" button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true"); fn(b.getAttribute(attr));
+    });
+  }
+  segWire("scenario","data-sc",function(v){state.scenario=v;renderKPIs();renderFam();renderTable();drawChart();});
+  segWire("mode","data-mode",function(v){state.mode=v;drawChart();});
+  segWire("milestone","data-mi",function(v){state.mi=parseInt(v,10);renderFam();});
+
+  // theme toggle
+  $("#theme").addEventListener("click",function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var isDark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    document.documentElement.setAttribute("data-theme",isDark?"light":"dark");
+    drawChart();
+  });
+
+  var rAF;
+  window.addEventListener("resize",function(){cancelAnimationFrame(rAF);rAF=requestAnimationFrame(drawChart);});
+
+  renderKPIs(); renderFam(); renderTable(); drawChart();
+})();
+</script>

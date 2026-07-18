@@ -206,6 +206,19 @@ describe("Brazil batch", () => {
   });
 });
 
+describe("Asia batch", () => {
+  it("Chinese New Year — pinned lunisolar dates", () => {
+    expect(editionInYear("chinese-new-year-beijing", 2026)).toMatchObject({ start: "2026-02-17", exact: true });
+    expect(editionInYear("chinese-new-year-beijing", 2027)).toMatchObject({ start: "2027-02-06", exact: true });
+  });
+  it("fixed-date festivals — Naadam, Gion, Obon, Singapore NDP", () => {
+    expect(editionInYear("naadam-mongolia", 2026)).toMatchObject({ start: "2026-07-11", end: "2026-07-13", exact: true });
+    expect(editionInYear("gion-matsuri-kyoto", 2026).start).toBe("2026-07-17");
+    expect(editionInYear("obon-japan", 2026)).toMatchObject({ start: "2026-08-13", end: "2026-08-16", exact: true });
+    expect(editionInYear("singapore-national-day", 2026).start).toBe("2026-08-09");
+  });
+});
+
 describe("every event has a well-formed schedule and location", () => {
   it("each event resolves to a valid current edition", () => {
     for (const [slug, e] of Object.entries(EVENTS)) {
