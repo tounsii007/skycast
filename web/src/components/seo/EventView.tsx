@@ -123,6 +123,10 @@ export function EventView({ name, city, countryCode, country, months, climate, b
     return scored.length ? scored.reduce((a, b) => (b.s > a.s ? b : a)).d : null;
   })();
   const bestDayLabel = bestDay ? dtf(tag, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(atUTC(bestDay.date)) : null;
+  // Human-readable verdict chip: temperature band · dryness, from the day aggregates.
+  const tempVerdict = avgMax == null ? null : avgMax >= 30 ? t("ev.vHot") : avgMax >= 22 ? t("ev.vWarm") : avgMax >= 14 ? t("ev.vMild") : avgMax >= 6 ? t("ev.vCool") : t("ev.vCold");
+  const rainVerdict = avgRainProb == null ? null : avgRainProb >= 50 || (days.length > 0 && wetDays >= Math.ceil(days.length / 2)) ? t("ev.vWet") : avgRainProb >= 25 ? t("ev.vSome") : t("ev.vDry");
+  const verdict = [tempVerdict, rainVerdict].filter(Boolean).join(" · ");
   // Data-driven packing list: always-true basics plus climate-conditional items.
   const packTips: Array<{ Icon: typeof Sun; text: string }> = [{ Icon: Shirt, text: t("okt.packLayers") }];
   if (avgMin != null && avgMin <= 9) packTips.push({ Icon: Thermometer, text: t("okt.packWarm") });
@@ -264,7 +268,10 @@ export function EventView({ name, city, countryCode, country, months, climate, b
           per-day series is available; reuses the localized okt.* labels. */}
       {days.length > 0 && avgMax != null && (
         <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.expectTitle")}>
-          <h2 className="text-sm font-semibold text-ink">{t("okt.expectTitle")}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-ink">{t("okt.expectTitle")}</h2>
+            {verdict && <span className="rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{verdict}</span>}
+          </div>
           <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {([
               [Sun, t("okt.avgHigh"), avgMax != null ? fmtTemp(avgMax, units, true, tag) : "—"],
