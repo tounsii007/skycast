@@ -57,7 +57,7 @@ export default function EventWeatherHub() {
       phase = editionPhase(ed);
       days = Math.max(daysUntil(ed), 0);
     }
-    const theme = resolveEventTheme(e.name, e.eventType);
+    const theme = resolveEventTheme(e.name, e.eventType, e.theme);
     const category = e.eventType === "SportsEvent" ? "sports" : theme === "music" ? "music" : "festivals";
     cards.push({ slug: e.slug, name: e.name, city: e.primary.city, countryCode: e.countryCode, country: e.country, region: REGION_KEY[continentOf(e.countryCode)], theme, category, start, end, year, phase, daysUntil: days });
   }

@@ -135,6 +135,20 @@ describe("Tennis & cycling", () => {
   });
 });
 
+describe("Music festivals (Germany batch)", () => {
+  it("Rock am Ring / im Park — the Pentecost weekend, exact (Easter-tied)", () => {
+    // 2026: Easter 5 Apr → Pentecost Sun 24 May; festival Fri–Sun = 22–24 May.
+    expect(editionInYear("rock-am-ring", 2026)).toMatchObject({ start: "2026-05-22", end: "2026-05-24", exact: true });
+    expect(editionInYear("rock-im-park", 2026)).toMatchObject({ start: "2026-05-22", end: "2026-05-24", exact: true });
+  });
+  it("3 Tage Marburg + Wacken — provisional weekday rule, carry an explicit music theme", () => {
+    expect(editionInYear("drei-tage-marburg", 2026).exact).toBe(false);
+    expect(EVENTS["drei-tage-marburg"].theme).toBe("music");
+    expect(EVENTS["wacken-open-air"].theme).toBe("music");
+    expect(EVENTS["wacken-open-air"].eventType).toBe("Festival");
+  });
+});
+
 describe("World marathons", () => {
   it("confirmed 2026 marathon dates are pinned exact and fall on the right weekday", () => {
     expect(editionInYear("tokyo-marathon", 2026)).toMatchObject({ start: "2026-03-01", exact: true });

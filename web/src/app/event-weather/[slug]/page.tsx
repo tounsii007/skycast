@@ -83,7 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = `${SITE_URL}/event-weather/${slug}`;
   // Themed social card (accent + category by theme), so a shared link previews as its own
   // event rather than the generic city card.
-  const ogTheme = resolveEventTheme(e.name, e.eventType);
+  const ogTheme = resolveEventTheme(e.name, e.eventType, e.theme);
   const ogCat = e.eventType === "SportsEvent" ? "Sport" : ogTheme === "music" ? "Music" : "Festival";
   const ogQuery = new URLSearchParams({ n: titleName, d: enDates(ed), v: `${e.primary.city}, ${e.country}`, a: THEME_ACCENT[ogTheme], e: `${ogCat} · ${e.primary.city}` });
   const images = [{ url: `${SITE_URL}/og/event?${ogQuery.toString()}`, width: 1200, height: 630, alt: title }];
@@ -256,8 +256,8 @@ export default async function EventWeatherPage({ params }: Props) {
         hosts={hosts}
         edition={{ start: edition.start, end: edition.end, year: edition.year, exact: edition.exact }}
         phase={phase}
-        theme={resolveEventTheme(e.name, e.eventType)}
-        category={e.eventType === "SportsEvent" ? "sports" : resolveEventTheme(e.name, e.eventType) === "music" ? "music" : "festivals"}
+        theme={resolveEventTheme(e.name, e.eventType, e.theme)}
+        category={e.eventType === "SportsEvent" ? "sports" : resolveEventTheme(e.name, e.eventType, e.theme) === "music" ? "music" : "festivals"}
         daysUntil={daysToStart}
       >
         <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} countryCode={e.countryCode} />

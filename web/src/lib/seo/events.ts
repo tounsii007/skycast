@@ -5,6 +5,7 @@
 // auto-rolling) and a lifecycle phase, so a page never lingers on a finished date and
 // only shows a live forecast once the event is actually within the forecast window.
 import type { EventSchedule } from "./event-schedule";
+import type { EventTheme } from "./event-theme";
 
 export interface EventLoc {
   city: string;
@@ -24,6 +25,9 @@ export interface SkyEvent {
   schedule: EventSchedule;
   /** schema.org event @type — a festival vs a sporting event, for the Event JSON-LD. */
   eventType: "Festival" | "SportsEvent";
+  /** Optional explicit hero/OG theme override — used when the name carries no theme keyword
+   *  (e.g. a music festival called "3 Tage Marburg"). Falls back to name-based inference. */
+  theme?: EventTheme;
   primary: EventLoc;
   locations?: EventLoc[];
 }
@@ -1451,6 +1455,132 @@ export const EVENTS: Record<string, SkyEvent> = {
     },
     eventType: "Festival",
     primary: { city: "Boom", lat: 51.0872, lon: 4.3716 },
+  },
+
+  // ── Music festivals — Germany. Open-air line-ups where fans plan around rain, camping and
+  //    heat; each `theme: "music"` so it gets the stage/crowd hero + Music category. Organiser-
+  //    set weekends → an inexact weekday rule flags dates provisional (Rock am Ring/im Park are
+  //    the exception: reliably the Pentecost weekend, so an exact Easter-tied rule). ───────────
+  "drei-tage-marburg": {
+    slug: "drei-tage-marburg",
+    name: "3 Tage Marburg",
+    country: "Germany",
+    countryCode: "DE",
+    when: "early July",
+    blurb: "a free three-day open-air music festival across the squares of Marburg's old town",
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 5, nth: 1, durationDays: 2 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Marburg", lat: 50.809, lon: 8.7708 },
+  },
+  "wacken-open-air": {
+    slug: "wacken-open-air",
+    name: "Wacken Open Air",
+    country: "Germany",
+    countryCode: "DE",
+    when: "early August",
+    blurb: "the world's largest heavy-metal festival, in the tiny village of Wacken — famously muddy",
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 8, weekday: 3, nth: 1, durationDays: 3 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Wacken", lat: 54.0333, lon: 9.3667 },
+  },
+  "rock-am-ring": {
+    slug: "rock-am-ring",
+    name: "Rock am Ring",
+    country: "Germany",
+    countryCode: "DE",
+    when: "the Pentecost weekend (late May / early June)",
+    blurb: "a giant rock festival at the Nürburgring, on the Pentecost weekend",
+    // Reliably the Whitsun (Pentecost) weekend — Fri to Sun, tied to Easter, so it's exact.
+    schedule: { kind: "annual", rule: { type: "easterOffset", startOffset: 47, endOffset: 49 } },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Nürburg", lat: 50.3356, lon: 6.9475 },
+  },
+  "rock-im-park": {
+    slug: "rock-im-park",
+    name: "Rock im Park",
+    country: "Germany",
+    countryCode: "DE",
+    when: "the Pentecost weekend (late May / early June)",
+    blurb: "Rock am Ring's twin festival on Nuremberg's Zeppelinfeld, the same Pentecost weekend",
+    schedule: { kind: "annual", rule: { type: "easterOffset", startOffset: 47, endOffset: 49 } },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Nuremberg", lat: 49.433, lon: 11.125 },
+  },
+  "hurricane-festival": {
+    slug: "hurricane-festival",
+    name: "Hurricane Festival",
+    country: "Germany",
+    countryCode: "DE",
+    when: "late June",
+    blurb: "a big rock and indie festival on the Eichenring in Scheeßel, northern Germany",
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 6, weekday: 5, nth: 3, durationDays: 2 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Scheeßel", lat: 53.1667, lon: 9.4833 },
+  },
+  "southside-festival": {
+    slug: "southside-festival",
+    name: "Southside Festival",
+    country: "Germany",
+    countryCode: "DE",
+    when: "late June",
+    blurb: "Hurricane's southern twin in Neuhausen ob Eck, the same late-June weekend",
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 6, weekday: 5, nth: 3, durationDays: 2 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Neuhausen ob Eck", lat: 47.9333, lon: 8.8333 },
+  },
+  "parookaville": {
+    slug: "parookaville",
+    name: "Parookaville",
+    country: "Germany",
+    countryCode: "DE",
+    when: "mid to late July",
+    blurb: "a huge electronic-music festival and 'city' on the airfield at Weeze on the Dutch border",
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 5, nth: 3, durationDays: 2 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Weeze", lat: 51.6024, lon: 6.1422 },
+  },
+  "nature-one": {
+    slug: "nature-one",
+    name: "Nature One",
+    country: "Germany",
+    countryCode: "DE",
+    when: "the first weekend of August",
+    blurb: "one of the world's biggest techno festivals, on a former missile base near Kastellaun",
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 8, weekday: 5, nth: 1, durationDays: 2 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Kastellaun", lat: 50.0667, lon: 7.45 },
+  },
+  "deichbrand-festival": {
+    slug: "deichbrand-festival",
+    name: "Deichbrand Festival",
+    country: "Germany",
+    countryCode: "DE",
+    when: "mid to late July",
+    blurb: "a rock, pop and electronic festival near the North Sea coast at Cuxhaven",
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 4, nth: 3, durationDays: 3 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Cuxhaven", lat: 53.75, lon: 8.65 },
+  },
+  "fusion-festival": {
+    slug: "fusion-festival",
+    name: "Fusion Festival",
+    country: "Germany",
+    countryCode: "DE",
+    when: "late June / early July",
+    blurb: "an anti-commercial electronic and arts festival on a former airfield at Lärz",
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 6, weekday: 3, nth: -1, durationDays: 4 }, ruleExact: false },
+    eventType: "Festival",
+    theme: "music",
+    primary: { city: "Lärz", lat: 53.3, lon: 12.75 },
   },
 
   // ══ AFRICA ═══════════════════════════════════════════════════════════════════════════
