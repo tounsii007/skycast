@@ -62,6 +62,8 @@ export interface EventViewProps {
   phase: EventPhase;
   /** Decorative hero theme (drives the animated EventScene image at the top of the page). */
   theme: EventTheme;
+  /** Coarse category — selects the localized "why weather matters" intro line. */
+  category: "sports" | "music" | "festivals";
   /** Whole days until the edition opens (0 while running; used for the countdown). */
   daysUntil: number;
   /** Server-rendered trailing content (e.g. the onward NearbyCityLink). */
@@ -77,7 +79,7 @@ const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 // Staggered entrance: each block fades up as the view mounts (reduced-motion safe).
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 
-export function EventView({ name, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, theme, daysUntil, children }: EventViewProps) {
+export function EventView({ name, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, theme, category, daysUntil, children }: EventViewProps) {
   const { t, tag, code } = useLocale();
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
@@ -138,6 +140,8 @@ export function EventView({ name, city, countryCode, country, months, climate, b
   const showWx = wknd.n > 0 && wday.n > 0;
 
   const lead = interp(t("ev.datedLead"), { name, dates: datesLabel, city: lCity, country: lCountry });
+  const mattersKey = category === "sports" ? "ev.mattersSports" : category === "music" ? "ev.mattersMusic" : "ev.mattersFestivals";
+  const matters = interp(t(mattersKey), { name });
 
   // Countdown / status badge: "Happening now" while running, else a day countdown.
   const badge =
@@ -182,6 +186,7 @@ export function EventView({ name, city, countryCode, country, months, climate, b
           <span className="rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge}</span>
         </div>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{lead}</p>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{matters}</p>
         {!edition.exact && (
           <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.approxDates"), { year: String(edition.year) })}</p>
         )}

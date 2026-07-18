@@ -248,6 +248,7 @@ export default async function EventWeatherPage({ params }: Props) {
         edition={{ start: edition.start, end: edition.end, year: edition.year, exact: edition.exact }}
         phase={phase}
         theme={resolveEventTheme(e.name, e.eventType)}
+        category={e.eventType === "SportsEvent" ? "sports" : resolveEventTheme(e.name, e.eventType) === "music" ? "music" : "festivals"}
         daysUntil={daysToStart}
       >
         <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} countryCode={e.countryCode} />
