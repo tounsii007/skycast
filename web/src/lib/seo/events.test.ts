@@ -168,6 +168,25 @@ describe("Africa batch", () => {
   });
 });
 
+describe("USA batch", () => {
+  it("Mardi Gras — Fat Tuesday (Easter − 47)", () => {
+    expect(editionInYear("mardi-gras-new-orleans", 2026)).toMatchObject({ start: "2026-02-13", end: "2026-02-17", exact: true });
+  });
+  it("Kentucky Derby / Boston Marathon / Thanksgiving — exact weekday rules", () => {
+    expect(editionInYear("kentucky-derby", 2026)).toMatchObject({ start: "2026-05-02", exact: true });
+    expect(editionInYear("boston-marathon", 2026)).toMatchObject({ start: "2026-04-20", exact: true }); // Patriots' Day
+    expect(editionInYear("macys-thanksgiving-parade", 2026)).toMatchObject({ start: "2026-11-26", exact: true });
+  });
+  it("Indy 500 — Sunday before Memorial Day", () => {
+    const ed = editionInYear("indianapolis-500", 2026);
+    expect(ed.start).toBe("2026-05-24");
+    expect(dow(ed.start)).toBe(0); // Sunday race day
+  });
+  it("Burning Man — ends on Labor Day, nine days", () => {
+    expect(editionInYear("burning-man", 2026)).toMatchObject({ start: "2026-08-30", end: "2026-09-07", exact: true });
+  });
+});
+
 describe("every event has a well-formed schedule and location", () => {
   it("each event resolves to a valid current edition", () => {
     for (const [slug, e] of Object.entries(EVENTS)) {
