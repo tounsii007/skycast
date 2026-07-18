@@ -23,6 +23,8 @@ import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AdInArticle } from "@/components/ads";
 import { EventDaysGrid } from "@/components/seo/EventDaysGrid";
+import { EventScene } from "@/components/seo/EventScene";
+import type { EventTheme } from "@/lib/seo/event-theme";
 import type { EventPhase } from "@/lib/seo/event-schedule";
 import type { FestDay } from "@/lib/seo/oktoberfest";
 
@@ -58,6 +60,8 @@ export interface EventViewProps {
   edition: EventEdition;
   /** Lifecycle phase relative to today. */
   phase: EventPhase;
+  /** Decorative hero theme (drives the animated EventScene image at the top of the page). */
+  theme: EventTheme;
   /** Whole days until the edition opens (0 while running; used for the countdown). */
   daysUntil: number;
   /** Server-rendered trailing content (e.g. the onward NearbyCityLink). */
@@ -73,7 +77,7 @@ const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 // Staggered entrance: each block fades up as the view mounts (reduced-motion safe).
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 
-export function EventView({ name, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, daysUntil, children }: EventViewProps) {
+export function EventView({ name, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, theme, daysUntil, children }: EventViewProps) {
   const { t, tag, code } = useLocale();
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
@@ -134,6 +138,10 @@ export function EventView({ name, city, countryCode, country, months, climate, b
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{name}</span>
       </motion.nav>
+
+      {/* Decorative animated hero — a themed scene (like Oktoberfest's Bavarian one) chosen
+          from the event kind. Purely presentational (aria-hidden); stills under reduced-motion. */}
+      <motion.div variants={item}><EventScene theme={theme} /></motion.div>
 
       <motion.header variants={item}>
         <div className="flex flex-wrap items-center gap-2">

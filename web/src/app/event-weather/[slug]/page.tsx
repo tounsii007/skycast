@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { EVENTS, EVENT_SLUGS } from "@/lib/seo/events";
 import { currentEdition as currentEventEdition, editionPhase, editionMonths, editionDates, daysUntil, type Edition } from "@/lib/seo/event-schedule";
 import { getEventDays, type EventDay } from "@/lib/event-weather-server";
+import { resolveEventTheme } from "@/lib/seo/event-theme";
 import { getForecastDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { getClimateBrief } from "@/lib/climate-server";
 import { weatherKind } from "@/lib/weather-codes";
@@ -233,6 +234,7 @@ export default async function EventWeatherPage({ params }: Props) {
         hosts={hosts}
         edition={{ start: edition.start, end: edition.end, year: edition.year, exact: edition.exact }}
         phase={phase}
+        theme={resolveEventTheme(e.name, e.eventType)}
         daysUntil={daysToStart}
       >
         <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} countryCode={e.countryCode} />

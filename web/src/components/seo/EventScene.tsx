@@ -1,0 +1,419 @@
+"use client";
+
+// Themed animated hero scene for a generic /event-weather/<slug> page — the counterpart to
+// OktoberfestScene, but driven by an EventTheme so one component dresses ~90 events. It's a
+// self-contained decorative SVG (sky + drifting clouds/stars + a theme-specific motif); it
+// carries NO data and is aria-hidden. All motion is CSS keyframes (nothing on the JS main
+// thread) and it fully stills under prefers-reduced-motion. Night themes swap to a starfield.
+import { useReducedMotion } from "framer-motion";
+import type { EventTheme } from "@/lib/seo/event-theme";
+import { NIGHT_THEMES } from "@/lib/seo/event-theme";
+
+// Per-theme sky gradient stops [top, bottom]. Day themes get an airy blue; the accent colour
+// tints the foreground motif.
+const SKY: Record<EventTheme, { sky: [string, string]; accent: string }> = {
+  festival: { sky: ["#4f8ff0", "#a9d0ff"], accent: "#ff7ea8" },
+  carnival: { sky: ["#7c3aed", "#f0abfc"], accent: "#fbbf24" },
+  music: { sky: ["#5b6ff0", "#b9c4ff"], accent: "#f472b6" },
+  christmas: { sky: ["#8aa8d8", "#dfeaf7"], accent: "#e11d48" },
+  newyear: { sky: ["#0b1836", "#1b2f5e"], accent: "#ffd24a" },
+  winter: { sky: ["#9fc3e6", "#eaf4ff"], accent: "#38bdf8" },
+  motorsport: { sky: ["#3f4a63", "#94a3b8"], accent: "#ef4444" },
+  cycling: { sky: ["#4f97e0", "#bfe0a8"], accent: "#facc15" },
+  running: { sky: ["#5aa0e6", "#cdeaff"], accent: "#f97316" },
+  racket: { sky: ["#4aa6e0", "#bfe6ff"], accent: "#bef264" },
+  water: { sky: ["#38b6d6", "#a9ecf5"], accent: "#fbbf24" },
+  balloon: { sky: ["#5aa0ec", "#ffd9a8"], accent: "#ef4444" },
+  lantern: { sky: ["#2a1c4a", "#7b3f6e"], accent: "#ffb54a" },
+  flower: { sky: ["#6db5f0", "#ffd6ea"], accent: "#fb7185" },
+  fire: { sky: ["#1a1020", "#4a1f28"], accent: "#fb923c" },
+  default: { sky: ["#3b82f6", "#8fc7ff"], accent: "#ffd24a" },
+};
+
+export function EventScene({ theme }: { theme: EventTheme }) {
+  const reduce = useReducedMotion() ?? false;
+  const night = NIGHT_THEMES.has(theme);
+  const { sky, accent } = SKY[theme] ?? SKY.default;
+  const A = (css: string) => (reduce ? undefined : css); // gate every animation on reduced-motion
+
+  return (
+    <div
+      className="relative aspect-[16/7] max-h-[340px] w-full overflow-hidden rounded-3xl lg:aspect-[24/7]"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" role="presentation">
+        <defs>
+          <linearGradient id={`evSky-${theme}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={sky[0]} />
+            <stop offset="1" stopColor={sky[1]} />
+          </linearGradient>
+          <radialGradient id={`evGlow-${theme}`} cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor={night ? "#fff4d0" : "#fff4c2"} stopOpacity="0.9" />
+            <stop offset="1" stopColor={night ? "#fff4d0" : "#fff4c2"} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* Sky */}
+        <rect width="800" height="320" fill={`url(#evSky-${theme})`} />
+
+        {/* Sun / moon glow */}
+        <g style={{ animation: A("evGlow 6s ease-in-out infinite") }}>
+          <circle cx={night ? 640 : 668} cy="78" r="88" fill={`url(#evGlow-${theme})`} />
+          <circle cx={night ? 640 : 668} cy="78" r="30" fill={night ? "#eef0ff" : "#fff2b0"} />
+        </g>
+
+        {night ? <Stars reduce={reduce} /> : <Clouds reduce={reduce} />}
+
+        {/* Ground band (skipped for water/balloon, which own the lower area) */}
+        {theme !== "water" && theme !== "balloon" && (
+          <>
+            <rect y="256" width="800" height="64" fill={night ? "#16233f" : "#3f9d4e"} opacity={theme === "motorsport" || theme === "winter" ? 0 : 1} />
+            {(theme === "winter") && <rect y="250" width="800" height="70" fill="#eaf4ff" />}
+          </>
+        )}
+
+        <Motif theme={theme} accent={accent} night={night} reduce={reduce} A={A} />
+      </svg>
+
+      <style>{`
+        @keyframes evGlow { 0%,100% { opacity: .82; } 50% { opacity: 1; } }
+        @keyframes evDrift { from { transform: translateX(-80px); } to { transform: translateX(860px); } }
+        @keyframes evTwinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+        @keyframes evConfetti { 0% { transform: translateY(-20px) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(300px) rotate(320deg); opacity: 0; } }
+        @keyframes evFirework { 0% { transform: scale(.2); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.15); opacity: 0; } }
+        @keyframes evSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes evWave { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-24px); } }
+        @keyframes evBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes evFall { 0% { transform: translateY(-20px); opacity: .9; } 100% { transform: translateY(300px); opacity: .3; } }
+        @keyframes evEmber { 0% { transform: translateY(0) scale(1); opacity: .9; } 100% { transform: translateY(-120px) scale(.3); opacity: 0; } }
+        @keyframes evBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-40px); } }
+        @keyframes evPetal { 0% { transform: translate(0,-20px) rotate(0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(-40px,300px) rotate(240deg); opacity: 0; } }
+        @keyframes evSway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+        @keyframes evFloatUp { 0% { transform: translateY(20px); opacity: .4; } 50% { opacity: 1; } 100% { transform: translateY(-30px); opacity: .4; } }
+      `}</style>
+    </div>
+  );
+}
+
+function Clouds({ reduce }: { reduce: boolean }) {
+  const A = (css: string) => (reduce ? undefined : css);
+  return (
+    <g fill="#ffffff" opacity="0.82">
+      <g style={{ animation: A("evDrift 30s linear infinite") }}>
+        <ellipse cx="150" cy="72" rx="46" ry="18" />
+        <ellipse cx="190" cy="62" rx="34" ry="15" />
+        <ellipse cx="110" cy="64" rx="28" ry="13" />
+      </g>
+      <g style={{ animation: A("evDrift 46s linear infinite"), animationDelay: "-16s" }}>
+        <ellipse cx="430" cy="48" rx="40" ry="15" />
+        <ellipse cx="470" cy="42" rx="26" ry="12" />
+      </g>
+    </g>
+  );
+}
+
+function Stars({ reduce }: { reduce: boolean }) {
+  const A = (css: string) => (reduce ? undefined : css);
+  const pts = [
+    [90, 60], [160, 40], [230, 90], [300, 50], [360, 30], [430, 70], [520, 44], [80, 120],
+    [200, 140], [340, 120], [470, 130], [560, 90], [610, 150], [700, 60], [740, 120], [270, 30],
+  ];
+  return (
+    <g fill="#ffffff">
+      {pts.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 1.8 : 1.2} style={{ animation: A(`evTwinkle ${2.5 + (i % 4)}s ease-in-out infinite`), animationDelay: `${-(i % 5) * 0.6}s` }} />
+      ))}
+    </g>
+  );
+}
+
+// Falling confetti / petals / snow — a column of drifting shapes reused by several themes.
+function Fallers({ kind, accent, reduce }: { kind: "confetti" | "petal" | "snow"; accent: string; reduce: boolean }) {
+  const A = (css: string) => (reduce ? undefined : css);
+  const colors = kind === "snow" ? ["#ffffff"] : kind === "petal" ? ["#fb7185", "#fda4af", "#fecdd3"] : [accent, "#60a5fa", "#34d399", "#fbbf24", "#f472b6"];
+  const anim = kind === "confetti" ? "evConfetti" : kind === "petal" ? "evPetal" : "evFall";
+  return (
+    <g>
+      {Array.from({ length: 22 }).map((_, i) => {
+        const x = (i * 37 + 20) % 790;
+        const dur = 4 + (i % 5);
+        const delay = -(i % 7) * 0.8;
+        const c = colors[i % colors.length];
+        return (
+          <g key={i} style={{ animation: A(`${anim} ${dur}s linear infinite`), animationDelay: `${delay}s`, transformOrigin: `${x}px 0px` }}>
+            {kind === "snow" ? (
+              <circle cx={x} cy="0" r={1.5 + (i % 3)} fill={c} opacity="0.9" />
+            ) : (
+              <rect x={x} y="0" width={kind === "petal" ? 9 : 6} height={kind === "petal" ? 6 : 9} rx={kind === "petal" ? 3 : 1} fill={c} opacity="0.92" />
+            )}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+// Blue-white style bunting across the top, tinted by accent.
+function Bunting({ accent }: { accent: string }) {
+  return (
+    <g>
+      <path d="M0 24 Q 400 60 800 24" stroke="#ffffff" strokeWidth="2" fill="none" opacity="0.6" />
+      {Array.from({ length: 20 }).map((_, i) => {
+        const x = i * 42 + 8;
+        const y = 28 + Math.sin(i / 3) * 6;
+        return <polygon key={i} points={`${x},${y} ${x + 24},${y} ${x + 12},${y + 20}`} fill={i % 2 === 0 ? accent : "#ffffff"} opacity="0.9" />;
+      })}
+    </g>
+  );
+}
+
+// A striped festival marquee (used by festival/music/carnival), stage-lit for music.
+function Marquee({ accent, x = 300 }: { accent: string; x?: number }) {
+  return (
+    <g transform={`translate(${x} 150)`}>
+      <rect x="0" y="42" width="200" height="76" rx="6" fill="#f4f7ff" stroke={accent} strokeWidth="2" />
+      {Array.from({ length: 7 }).map((_, i) => (
+        <polygon key={i} points={`${i * 30},42 ${i * 30 + 30},42 ${i * 30 + 15},8`} fill={i % 2 === 0 ? accent : "#ffffff"} />
+      ))}
+      <rect x="80" y="78" width="40" height="40" rx="4" fill={accent} opacity="0.85" />
+    </g>
+  );
+}
+
+function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent: string; night: boolean; reduce: boolean; A: (css: string) => string | undefined }) {
+  void night;
+  switch (theme) {
+    case "festival":
+      return (<><Bunting accent={accent} /><Marquee accent={accent} /><Fallers kind="confetti" accent={accent} reduce={reduce} /></>);
+
+    case "carnival":
+      return (
+        <>
+          <Bunting accent={accent} />
+          <Fallers kind="confetti" accent={accent} reduce={reduce} />
+          {/* Venetian mask */}
+          <g transform="translate(330 150)" style={{ animation: A("evSway 5s ease-in-out infinite"), transformOrigin: "70px 60px" }}>
+            <path d="M10 30 Q70 -6 130 30 Q120 86 70 96 Q20 86 10 30 Z" fill="#ffffff" stroke={accent} strokeWidth="3" />
+            <path d="M24 34 Q46 22 62 36 Q46 50 24 34 Z" fill={accent} />
+            <path d="M78 36 Q94 22 116 34 Q94 50 78 36 Z" fill={accent} />
+            <path d="M70 16 L64 -14 M70 16 L86 -10" stroke={accent} strokeWidth="4" strokeLinecap="round" />
+            <circle cx="64" cy="-16" r="5" fill="#60a5fa" /><circle cx="88" cy="-12" r="5" fill="#f472b6" />
+          </g>
+        </>
+      );
+
+    case "music":
+      return (
+        <>
+          <Marquee accent={accent} />
+          {/* Floating notes */}
+          <g fill={accent}>
+            {[[180, 150], [560, 130], [420, 110], [640, 170]].map(([x, y], i) => (
+              <g key={i} transform={`translate(${x} ${y})`} style={{ animation: A(`evFloatUp ${3 + i}s ease-in-out infinite`), animationDelay: `${-i}s` }}>
+                <circle cx="0" cy="16" r="7" /><rect x="6" y="-14" width="3" height="30" /><path d="M9 -14 q12 2 12 12 q-6 -6 -12 -4 Z" />
+              </g>
+            ))}
+          </g>
+        </>
+      );
+
+    case "christmas":
+      return (
+        <>
+          <Fallers kind="snow" accent={accent} reduce={reduce} />
+          {/* Two market stalls with snowy pitched roofs */}
+          {[280, 430].map((x, i) => (
+            <g key={i} transform={`translate(${x} 176)`}>
+              <rect x="0" y="30" width="90" height="52" rx="3" fill="#7a4a2b" />
+              <polygon points="-6,30 96,30 45,4" fill={accent} />
+              <polygon points="-6,30 96,30 45,4" fill="#ffffff" opacity="0.25" />
+              <rect x="14" y="46" width="26" height="26" fill="#ffe9a8" />
+              <rect x="52" y="46" width="26" height="26" fill="#ffe9a8" />
+            </g>
+          ))}
+          {/* Lit fir tree */}
+          <g transform="translate(600 168)">
+            <polygon points="30,0 56,40 4,40" fill="#1f7a44" /><polygon points="30,24 62,74 -2,74" fill="#1f7a44" />
+            <rect x="24" y="74" width="12" height="14" fill="#7a4a2b" />
+            <circle cx="30" cy="18" r="3" fill={accent} /><circle cx="18" cy="52" r="3" fill="#fbbf24" /><circle cx="44" cy="58" r="3" fill="#60a5fa" />
+          </g>
+        </>
+      );
+
+    case "newyear":
+      return (
+        <g>
+          {[[220, 110, accent], [420, 90, "#f472b6"], [590, 130, "#60a5fa"]].map(([cx, cy, col], i) => (
+            <g key={i} transform={`translate(${cx} ${cy})`} style={{ animation: A(`evFirework ${2.2 + i * 0.5}s ease-out infinite`), animationDelay: `${-i * 0.8}s`, transformOrigin: `0px 0px` }}>
+              {Array.from({ length: 12 }).map((_, k) => {
+                const a = (k / 12) * Math.PI * 2;
+                return <line key={k} x1="0" y1="0" x2={Math.cos(a) * 34} y2={Math.sin(a) * 34} stroke={col as string} strokeWidth="2.4" strokeLinecap="round" />;
+              })}
+              <circle r="3" fill="#ffffff" />
+            </g>
+          ))}
+        </g>
+      );
+
+    case "winter":
+      return (
+        <>
+          {/* Snowy peaks */}
+          <polygon points="0,256 160,150 320,256" fill="#cfe4f7" /><polygon points="120,256 320,120 520,256" fill="#dcecfa" />
+          <polygon points="380,256 560,160 740,256" fill="#cfe4f7" />
+          <polygon points="120,256 320,120 380,182 300,256" fill="#ffffff" opacity="0.8" />
+          <Fallers kind="snow" accent={accent} reduce={reduce} />
+        </>
+      );
+
+    case "motorsport":
+      return (
+        <>
+          {/* Track + chequered flag */}
+          <rect y="250" width="800" height="70" fill="#33384a" />
+          <rect y="250" width="800" height="70" fill="none" />
+          {Array.from({ length: 20 }).map((_, i) => (<rect key={i} x={i * 40} y="278" width="20" height="6" fill="#e2e8f0" opacity="0.8" />))}
+          <g style={{ animation: A("evSway 2.6s ease-in-out infinite"), transformOrigin: "560px 120px" }}>
+            <line x1="560" y1="120" x2="560" y2="256" stroke="#cbd5e1" strokeWidth="4" />
+            {Array.from({ length: 5 }).map((_, r) => Array.from({ length: 6 }).map((_, c) => (
+              <rect key={`${r}-${c}`} x={566 + c * 12} y={120 + r * 12} width="12" height="12" fill={(r + c) % 2 === 0 ? "#0f172a" : "#ffffff"} />
+            )))}
+          </g>
+          {/* Speed streaks */}
+          {[200, 230, 260].map((y, i) => (<rect key={i} x="60" y={y} width="120" height="4" rx="2" fill={accent} opacity="0.6" style={{ animation: A(`evDrift ${1.4 + i * 0.3}s linear infinite`) }} />))}
+        </>
+      );
+
+    case "cycling":
+      return (
+        <>
+          <rect y="250" width="800" height="70" fill="#5a8f3c" />
+          <rect y="262" width="800" height="8" fill="#e5e7eb" opacity="0.7" />
+          {/* Two spinning wheels + frame */}
+          <g transform="translate(300 214)">
+            {[0, 120].map((dx, w) => (
+              <g key={w} transform={`translate(${dx} 0)`}>
+                <circle r="34" fill="none" stroke="#1f2937" strokeWidth="4" />
+                <g style={{ animation: A("evSpin 1.1s linear infinite"), transformOrigin: "0px 0px" }}>
+                  {Array.from({ length: 8 }).map((_, k) => { const a = (k / 8) * Math.PI * 2; return <line key={k} x1="0" y1="0" x2={Math.cos(a) * 32} y2={Math.sin(a) * 32} stroke="#9ca3af" strokeWidth="1.6" />; })}
+                </g>
+              </g>
+            ))}
+            <path d="M0 0 L60 0 L34 -34 Z" fill="none" stroke={accent} strokeWidth="5" />
+            <line x1="60" y1="0" x2="120" y2="0" stroke={accent} strokeWidth="5" />
+          </g>
+        </>
+      );
+
+    case "running":
+      return (
+        <>
+          <rect y="250" width="800" height="70" fill="#4f7bd0" opacity="0.85" />
+          {/* Finish arch */}
+          <g transform="translate(430 132)">
+            <rect x="0" y="0" width="10" height="124" fill={accent} /><rect x="150" y="0" width="10" height="124" fill={accent} />
+            <rect x="-6" y="0" width="172" height="26" rx="4" fill={accent} />
+            <text x="80" y="19" textAnchor="middle" fontSize="15" fontWeight="700" fill="#ffffff" fontFamily="system-ui, sans-serif">FINISH</text>
+            {Array.from({ length: 6 }).map((_, i) => (<line key={i} x1={10 + i * 24} y1="30" x2={10 + i * 24} y2="40" stroke="#ffffff" strokeWidth="6" opacity="0.7" />))}
+          </g>
+          {/* Runner bobbing */}
+          <g transform="translate(250 210)" style={{ animation: A("evBob 0.7s ease-in-out infinite"), transformOrigin: "0px 0px" }}>
+            <circle cx="0" cy="-30" r="9" fill="#1f2937" /><path d="M0 -22 L0 4 M0 -14 L-16 -6 M0 -14 L16 -20 M0 4 L-14 24 M0 4 L16 22" stroke="#1f2937" strokeWidth="5" strokeLinecap="round" fill="none" />
+          </g>
+        </>
+      );
+
+    case "racket":
+      return (
+        <>
+          {/* Court */}
+          <rect y="250" width="800" height="70" fill="#2f7d4f" />
+          <rect x="120" y="262" width="560" height="50" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.8" />
+          <line x1="400" y1="256" x2="400" y2="316" stroke="#ffffff" strokeWidth="2" opacity="0.8" />
+          {/* Bouncing ball */}
+          <circle cx="360" cy="210" r="12" fill={accent} stroke="#65a30d" strokeWidth="1.5" style={{ animation: A("evBounce 1.4s ease-in-out infinite"), transformOrigin: "360px 210px" }} />
+          {/* Racket */}
+          <g transform="translate(470 150) rotate(24)">
+            <ellipse cx="0" cy="0" rx="34" ry="44" fill="none" stroke="#1f2937" strokeWidth="6" />
+            <line x1="0" y1="44" x2="0" y2="96" stroke="#1f2937" strokeWidth="8" strokeLinecap="round" />
+          </g>
+        </>
+      );
+
+    case "water":
+      return (
+        <>
+          {/* Waves filling the lower third */}
+          {[["#2f9fc4", 236], ["#4fb6d6", 258], ["#8fdcec", 282]].map(([fill, y], i) => (
+            <path key={i} d={`M-40 ${y} q 100 -18 200 0 t 200 0 t 200 0 t 200 0 t 200 0 V320 H-40 Z`} fill={fill as string} opacity="0.9" style={{ animation: A(`evWave ${4 + i}s ease-in-out infinite`) }} />
+          ))}
+          {/* Sailboat */}
+          <g transform="translate(300 210)" style={{ animation: A("evBob 3.4s ease-in-out infinite"), transformOrigin: "0px 0px" }}>
+            <path d="M-34 20 L34 20 L22 40 L-22 40 Z" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.5" />
+            <line x1="0" y1="20" x2="0" y2="-40" stroke="#64748b" strokeWidth="3" />
+            <path d="M2 -38 L34 12 L2 12 Z" fill={accent} />
+          </g>
+        </>
+      );
+
+    case "balloon":
+      return (
+        <>
+          {[["#ef4444", 180, 150], [accent, 380, 120], ["#60a5fa", 560, 170], ["#34d399", 660, 130]].map(([col, x, y], i) => (
+            <g key={i} transform={`translate(${x} ${y})`} style={{ animation: A(`evBob ${4 + i}s ease-in-out infinite`), animationDelay: `${-i}s`, transformOrigin: `0px 0px` }}>
+              <path d={`M0 0 a34 40 0 1 1 0.1 0 Z`} fill={col as string} />
+              <path d="M-14 34 L14 34 L8 46 L-8 46 Z" fill="#7a4a2b" />
+              <line x1="-8" y1="34" x2="-6" y2="46" stroke="#475569" strokeWidth="1" /><line x1="8" y1="34" x2="6" y2="46" stroke="#475569" strokeWidth="1" />
+              <path d="M0 -40 v80" stroke="#ffffff" strokeWidth="1" opacity="0.4" />
+            </g>
+          ))}
+        </>
+      );
+
+    case "lantern":
+      return (
+        <g>
+          {[[180, 200], [300, 240], [430, 190], [560, 230], [650, 200], [240, 160], [500, 150]].map(([x, y], i) => (
+            <g key={i} transform={`translate(${x} ${y})`} style={{ animation: A(`evFloatUp ${5 + (i % 4)}s ease-in-out infinite`), animationDelay: `${-i * 0.9}s` }}>
+              <path d="M-12 0 q12 -18 24 0 q0 22 -12 30 q-12 -8 -12 -30 Z" fill={accent} opacity="0.92" />
+              <ellipse cx="0" cy="4" rx="6" ry="8" fill="#fff7d6" />
+            </g>
+          ))}
+        </g>
+      );
+
+    case "flower":
+      return (
+        <>
+          <Fallers kind="petal" accent={accent} reduce={reduce} />
+          {/* Blossom sprig */}
+          <g transform="translate(120 230)">
+            <path d="M0 60 Q40 10 120 -20" stroke="#6b4423" strokeWidth="4" fill="none" />
+            {[[30, 32], [64, 8], [96, -8], [120, -20], [50, 44]].map(([x, y], i) => (
+              <g key={i} transform={`translate(${x} ${y})`}>
+                {Array.from({ length: 5 }).map((_, k) => { const a = (k / 5) * Math.PI * 2; return <ellipse key={k} cx={Math.cos(a) * 7} cy={Math.sin(a) * 7} rx="5" ry="3" fill={accent} transform={`rotate(${(a * 180) / Math.PI})`} />; })}
+                <circle r="3" fill="#fde68a" />
+              </g>
+            ))}
+          </g>
+        </>
+      );
+
+    case "fire":
+      return (
+        <>
+          {/* Bonfire */}
+          <g transform="translate(400 236)">
+            <path d="M0 -40 C 20 -18 18 -4 8 8 C 22 2 22 -14 30 -22 C 34 -4 24 12 6 24 L-6 24 C -22 12 -30 -8 -22 -26 C -16 -12 -18 2 -2 8 C -14 -6 -16 -22 0 -40 Z" fill={accent} style={{ animation: A("evSway 1.6s ease-in-out infinite"), transformOrigin: "0px 20px" }} />
+            <path d="M-32 24 L32 24 L20 40 L-20 40 Z" fill="#5a3a22" />
+            <line x1="-24" y1="40" x2="24" y2="24" stroke="#3a2415" strokeWidth="5" strokeLinecap="round" /><line x1="24" y1="40" x2="-24" y2="24" stroke="#3a2415" strokeWidth="5" strokeLinecap="round" />
+          </g>
+          {/* Rising embers */}
+          {Array.from({ length: 14 }).map((_, i) => { const x = 360 + (i * 37) % 90; return <circle key={i} cx={x} cy="230" r={1.5 + (i % 2)} fill="#fbbf24" style={{ animation: A(`evEmber ${2 + (i % 4)}s ease-out infinite`), animationDelay: `${-(i % 5) * 0.7}s`, transformOrigin: `${x}px 230px` }} />; })}
+        </>
+      );
+
+    default:
+      return (<><Bunting accent={accent} /><Marquee accent={accent} /></>);
+  }
+}
