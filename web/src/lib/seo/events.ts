@@ -1075,6 +1075,65 @@ export const EVENTS: Record<string, SkyEvent> = {
     eventType: "Festival",
     primary: { city: "Boryeong", lat: 36.333, lon: 126.585 },
   },
+
+  // ══ TUNISIA ══════════════════════════════════════════════════════════════════════════
+  "carthage-international-festival": {
+    slug: "carthage-international-festival",
+    name: "Carthage International Festival",
+    country: "Tunisia",
+    countryCode: "TN",
+    when: "mid-July to mid-August",
+    blurb: "Tunisia's flagship summer festival — music and theatre in the Roman amphitheatre of Carthage",
+    // Runs across most of the summer; the exact opening shifts year to year, so it's an
+    // inexact fallback that surfaces the provisional-dates note.
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 7, startDay: 12, durationDays: 34 }, ruleExact: false },
+    eventType: "Festival",
+    primary: { city: "Carthage", lat: 36.857, lon: 10.33 },
+  },
+  "hammamet-international-festival": {
+    slug: "hammamet-international-festival",
+    name: "Hammamet International Festival",
+    country: "Tunisia",
+    countryCode: "TN",
+    when: "July to August",
+    blurb: "concerts and plays at the open-air theatre in the gardens of the International Cultural Centre",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 7, startDay: 10, durationDays: 36 }, ruleExact: false },
+    eventType: "Festival",
+    primary: { city: "Hammamet", lat: 36.4074, lon: 10.6225 },
+  },
+  "el-jem-symphonic-festival": {
+    slug: "el-jem-symphonic-festival",
+    name: "El Jem International Symphonic Music Festival",
+    country: "Tunisia",
+    countryCode: "TN",
+    when: "July to August",
+    blurb: "symphony orchestras beneath the arches of El Jem's vast Roman amphitheatre",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 7, startDay: 5, durationDays: 40 }, ruleExact: false },
+    eventType: "Festival",
+    primary: { city: "El Jem", lat: 35.2963, lon: 10.707 },
+  },
+  "tabarka-jazz-festival": {
+    slug: "tabarka-jazz-festival",
+    name: "Tabarka Jazz Festival",
+    country: "Tunisia",
+    countryCode: "TN",
+    when: "July",
+    blurb: "jazz by the sea in the northern coastal town of Tabarka",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 7, startDay: 4, durationDays: 6 }, ruleExact: false },
+    eventType: "Festival",
+    primary: { city: "Tabarka", lat: 36.9544, lon: 8.7581 },
+  },
+  "aoussou-carnival-sousse": {
+    slug: "aoussou-carnival-sousse",
+    name: "Aoussou Carnival",
+    country: "Tunisia",
+    countryCode: "TN",
+    when: "late July",
+    blurb: "Sousse's summer carnival — floats and folklore parades along the corniche",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 7, startDay: 24, durationDays: 3 }, ruleExact: false },
+    eventType: "Festival",
+    primary: { city: "Sousse", lat: 35.8256, lon: 10.6412 },
+  },
 };
 
 export const EVENT_SLUGS = Object.keys(EVENTS);
