@@ -25,12 +25,15 @@ const DESC =
 
 export function generateMetadata(): Metadata {
   const canonical = `${SITE_URL}${PATH}`;
+  // Give the hub its own social card (reusing the themed event OG route, brand accent).
+  const ogQuery = new URLSearchParams({ n: "Event weather", d: "Exact dates · climate · live forecast", v: "The world's biggest recurring events", a: "#5b9bff", e: "Weathervio" });
+  const images = [{ url: `${SITE_URL}/og/event?${ogQuery.toString()}`, width: 1200, height: 630, alt: TITLE }];
   return {
     title: TITLE,
     description: DESC,
     alternates: { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title: TITLE, description: DESC, url: canonical, siteName: "Weathervio", type: "website" },
-    twitter: { card: "summary_large_image", title: TITLE, description: DESC },
+    openGraph: { title: TITLE, description: DESC, url: canonical, siteName: "Weathervio", type: "website", images },
+    twitter: { card: "summary_large_image", title: TITLE, description: DESC, images },
   };
 }
 
