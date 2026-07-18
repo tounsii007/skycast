@@ -349,18 +349,33 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
     case "running":
       return (
         <>
-          <rect y="250" width="800" height="70" fill="#4f7bd0" opacity="0.85" />
-          {/* Finish arch */}
-          <g transform="translate(430 132)">
-            <rect x="0" y="0" width="10" height="124" fill={accent} /><rect x="150" y="0" width="10" height="124" fill={accent} />
+          {/* City skyline silhouette behind the route */}
+          <g fill="#3f5f9e" opacity="0.55">
+            {[[40, 190, 46, 66], [92, 205, 34, 51], [130, 175, 40, 81], [176, 200, 30, 56], [212, 165, 52, 91],
+              [560, 185, 40, 71], [604, 200, 32, 56], [640, 168, 46, 88], [690, 195, 34, 61], [730, 178, 44, 78]].map(([x, y, w, h], i) => (
+              <rect key={i} x={x} y={y} width={w} height={h} />
+            ))}
+          </g>
+          {/* Road with centre lane markings */}
+          <rect y="250" width="800" height="70" fill="#54534f" />
+          <rect y="250" width="800" height="6" fill="#6b6a66" />
+          {Array.from({ length: 14 }).map((_, i) => (<rect key={`ln${i}`} x={i * 60} y="286" width="34" height="4" fill="#e8c24a" opacity="0.85" />))}
+          {/* Finish gantry */}
+          <g transform="translate(430 128)">
+            <rect x="0" y="0" width="10" height="128" fill={accent} /><rect x="150" y="0" width="10" height="128" fill={accent} />
             <rect x="-6" y="0" width="172" height="26" rx="4" fill={accent} />
             <text x="80" y="19" textAnchor="middle" fontSize="15" fontWeight="700" fill="#ffffff" fontFamily="system-ui, sans-serif">FINISH</text>
-            {Array.from({ length: 6 }).map((_, i) => (<line key={i} x1={10 + i * 24} y1="30" x2={10 + i * 24} y2="40" stroke="#ffffff" strokeWidth="6" opacity="0.7" />))}
+            {Array.from({ length: 8 }).map((_, r) => Array.from({ length: 2 }).map((_, c) => (
+              <rect key={`c${r}-${c}`} x={c * 8} y={30 + r * 8} width="8" height="8" fill={(r + c) % 2 ? "#ffffff" : accent} opacity="0.6" />
+            )))}
           </g>
-          {/* Runner bobbing */}
-          <g transform="translate(250 210)" style={{ animation: A("evBob 0.7s ease-in-out infinite"), transformOrigin: "0px 0px" }}>
-            <circle cx="0" cy="-30" r="9" fill="#1f2937" /><path d="M0 -22 L0 4 M0 -14 L-16 -6 M0 -14 L16 -20 M0 4 L-14 24 M0 4 L16 22" stroke="#1f2937" strokeWidth="5" strokeLinecap="round" fill="none" />
-          </g>
+          {/* A small pack of runners, each bobbing out of phase */}
+          {[[210, "#1f2937", 0], [250, "#b91c1c", 0.18], [292, "#1d4ed8", 0.34], [176, "#0f766e", 0.5]].map(([x, col, delay], i) => (
+            <g key={`r${i}`} transform={`translate(${x} 214)`} style={{ animation: A("evBob 0.66s ease-in-out infinite"), animationDelay: `${-(delay as number)}s`, transformOrigin: "0px 0px" }}>
+              <circle cx="0" cy="-30" r="8" fill={col as string} />
+              <path d="M0 -22 L2 2 M0 -15 L-15 -7 M0 -15 L15 -19 M2 2 L-12 22 M2 2 L16 18" stroke={col as string} strokeWidth="5" strokeLinecap="round" fill="none" />
+            </g>
+          ))}
         </>
       );
 

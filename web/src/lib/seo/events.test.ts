@@ -114,6 +114,25 @@ describe("Batch C — touring events + future one-time", () => {
   });
 });
 
+describe("World marathons", () => {
+  it("confirmed 2026 marathon dates are pinned exact and fall on the right weekday", () => {
+    expect(editionInYear("tokyo-marathon", 2026)).toMatchObject({ start: "2026-03-01", exact: true });
+    expect(editionInYear("chicago-marathon", 2026)).toMatchObject({ start: "2026-10-11", exact: true });
+    expect(editionInYear("valencia-marathon", 2026)).toMatchObject({ start: "2026-12-06", exact: true });
+    expect(editionInYear("athens-marathon", 2026)).toMatchObject({ start: "2026-11-08", exact: true });
+    expect(editionInYear("honolulu-marathon", 2026)).toMatchObject({ start: "2026-12-13", exact: true });
+    // Every pinned Sunday marathon opens on a Sunday.
+    for (const s of ["tokyo-marathon", "chicago-marathon", "valencia-marathon", "amsterdam-marathon", "rome-marathon", "frankfurt-marathon", "munich-marathon", "prague-marathon", "copenhagen-marathon", "athens-marathon", "dubai-marathon", "honolulu-marathon"]) {
+      expect(dow(editionInYear(s, 2026).start), `${s} Sunday`).toBe(0);
+    }
+  });
+  it("unconfirmed marathons use an inexact rule → flagged provisional", () => {
+    expect(editionInYear("sydney-marathon", 2026).exact).toBe(false);
+    expect(editionInYear("stockholm-marathon", 2026).exact).toBe(false); // Saturday race
+    expect(dow(editionInYear("stockholm-marathon", 2026).start)).toBe(6);
+  });
+});
+
 describe("Local & seasonal festivals", () => {
   it("San Fermín — fixed 6–14 July", () => {
     expect(editionInYear("san-fermin-pamplona", 2026)).toMatchObject({ start: "2026-07-06", end: "2026-07-14", exact: true });
