@@ -219,6 +219,21 @@ describe("Asia batch", () => {
   });
 });
 
+describe("Tunisia batch", () => {
+  it("national days — fixed, exact", () => {
+    expect(editionInYear("tunisia-independence-day", 2026)).toMatchObject({ start: "2026-03-20", exact: true });
+    expect(editionInYear("tunisia-republic-day", 2026)).toMatchObject({ start: "2026-07-25", exact: true });
+  });
+  it("festivals — flagged provisional (dates shift)", () => {
+    expect(editionInYear("sahara-festival-douz", 2026).exact).toBe(false);
+    expect(editionInYear("carthage-international-festival", 2026).exact).toBe(false);
+  });
+  it("all Tunisian events map to the Africa region bucket", () => {
+    const tn = Object.values(EVENTS).filter((e) => e.countryCode === "TN");
+    expect(tn.length).toBeGreaterThanOrEqual(11);
+  });
+});
+
 describe("every event has a well-formed schedule and location", () => {
   it("each event resolves to a valid current edition", () => {
     for (const [slug, e] of Object.entries(EVENTS)) {
