@@ -54,7 +54,9 @@ export default function EventWeatherHub() {
       phase = editionPhase(ed);
       days = Math.max(daysUntil(ed), 0);
     }
-    cards.push({ slug: e.slug, name: e.name, city: e.primary.city, countryCode: e.countryCode, country: e.country, region: REGION_KEY[continentOf(e.countryCode)], theme: resolveEventTheme(e.name, e.eventType), start, end, year, phase, daysUntil: days });
+    const theme = resolveEventTheme(e.name, e.eventType);
+    const category = e.eventType === "SportsEvent" ? "sports" : theme === "music" ? "music" : "festivals";
+    cards.push({ slug: e.slug, name: e.name, city: e.primary.city, countryCode: e.countryCode, country: e.country, region: REGION_KEY[continentOf(e.countryCode)], theme, category, start, end, year, phase, daysUntil: days });
   }
   // Soonest first: running events (daysUntil 0) lead, then by days to start, ties by name.
   cards.sort((a, b) => a.daysUntil - b.daysUntil || a.name.localeCompare(b.name));

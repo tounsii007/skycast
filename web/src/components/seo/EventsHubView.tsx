@@ -4,6 +4,7 @@
 // dates, lifecycle phase, countdown) and emits English JSON-LD; this view renders the cards
 // in the app locale. Events are pre-sorted by the server (soonest first), so the hub always
 // leads with what's happening now or next.
+import { useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama } from "lucide-react";
@@ -45,6 +46,8 @@ export interface HubCard {
   region: string;
   /** Hero theme (drives the card's icon + accent, matching the event page's scene). */
   theme: EventTheme;
+  /** Coarse category for the filter chips (sports / music / festivals). */
+  category: "sports" | "music" | "festivals";
   start: string; // ISO
   end: string; // ISO
   year: number;
@@ -83,9 +86,21 @@ export function EventsHubView({ cards, children }: { cards: HubCard[]; children?
           ? t("ev.startsTomorrow")
           : interp(t("ev.countdown"), { days: fmtNum(c.daysUntil, tag) });
 
-  // Group cards by region (cards arrive already sorted soonest-first, so each group stays
-  // sorted). Only regions that actually have events get a section + a jump-nav chip.
-  const groups = REGION_ORDER.map((r) => ({ region: r, items: cards.filter((c) => c.region === r) })).filter((g) => g.items.length > 0);
+  // Category filter (client-side): All / Sport / Music / Festivals. Only categories that
+  // actually have events get a chip.
+  const [filter, setFilter] = useState<"all" | "sports" | "music" | "festivals">("all");
+  const FILTERS = [
+    { key: "all", label: t("evh.filterAll") },
+    { key: "sports", label: t("evh.filterSports") },
+    { key: "music", label: t("evh.filterMusic") },
+    { key: "festivals", label: t("evh.filterFestivals") },
+  ] as const;
+  const filterCount = (k: (typeof FILTERS)[number]["key"]) => (k === "all" ? cards.length : cards.filter((c) => c.category === k).length);
+  const visible = filter === "all" ? cards : cards.filter((c) => c.category === filter);
+
+  // Group (filtered) cards by region (cards arrive already sorted soonest-first, so each group
+  // stays sorted). Only regions that actually have events get a section + a jump-nav chip.
+  const groups = REGION_ORDER.map((r) => ({ region: r, items: visible.filter((c) => c.region === r) })).filter((g) => g.items.length > 0);
 
   const renderCard = (c: HubCard) => {
     const ui = THEME_UI[c.theme] ?? THEME_UI.default;
@@ -125,6 +140,25 @@ export function EventsHubView({ cards, children }: { cards: HubCard[]; children?
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("evh.heading")}</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{t("evh.intro")}</p>
       </motion.header>
+
+      {/* Category filter chips (All / Sport / Music / Festivals). */}
+      <motion.div variants={item} className="flex flex-wrap gap-2" role="tablist" aria-label={t("evh.heading")}>
+        {FILTERS.filter((f) => filterCount(f.key) > 0).map((f) => {
+          const active = filter === f.key;
+          return (
+            <button
+              key={f.key}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setFilter(f.key)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${active ? "bg-brand text-white shadow-sm" : "glass text-ink-soft hover:text-ink hover:ring-1 hover:ring-brand/30"}`}
+            >
+              {f.label} <span className={active ? "text-white/70" : "text-ink-dim"}>{fmtNum(filterCount(f.key), tag)}</span>
+            </button>
+          );
+        })}
+      </motion.div>
 
       {/* Region jump-nav — anchors to each continent section. */}
       {groups.length > 1 && (
