@@ -6,12 +6,34 @@
 // leads with what's happening now or next.
 import Link from "next/link";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import type { EventPhase } from "@/lib/seo/event-schedule";
+import type { EventTheme } from "@/lib/seo/event-theme";
+
+// Theme → a representative icon + accent colour, so every hub card carries a small visual cue
+// matching its event page's hero scene. Purely presentational (no i18n).
+const THEME_UI: Record<EventTheme, { Icon: typeof Music; accent: string }> = {
+  festival: { Icon: PartyPopper, accent: "#ff7ea8" },
+  carnival: { Icon: Drama, accent: "#fbbf24" },
+  music: { Icon: Music, accent: "#f472b6" },
+  christmas: { Icon: TreePine, accent: "#e11d48" },
+  newyear: { Icon: Sparkles, accent: "#ffd24a" },
+  winter: { Icon: Snowflake, accent: "#38bdf8" },
+  motorsport: { Icon: Flag, accent: "#ef4444" },
+  cycling: { Icon: Bike, accent: "#facc15" },
+  running: { Icon: Footprints, accent: "#f97316" },
+  racket: { Icon: Trophy, accent: "#84cc16" },
+  water: { Icon: Waves, accent: "#22b8cf" },
+  balloon: { Icon: Sparkles, accent: "#ef4444" },
+  lantern: { Icon: Flame, accent: "#ffb54a" },
+  flower: { Icon: Flower2, accent: "#fb7185" },
+  fire: { Icon: Flame, accent: "#fb923c" },
+  default: { Icon: CalendarDays, accent: "#9fb2d6" },
+};
 
 export interface HubCard {
   slug: string;
@@ -21,6 +43,8 @@ export interface HubCard {
   country: string;
   /** Region key (europe/africa/northAmerica/…) for grouping + the evh.reg.<key> label. */
   region: string;
+  /** Hero theme (drives the card's icon + accent, matching the event page's scene). */
+  theme: EventTheme;
   start: string; // ISO
   end: string; // ISO
   year: number;
@@ -63,23 +87,31 @@ export function EventsHubView({ cards, children }: { cards: HubCard[]; children?
   // sorted). Only regions that actually have events get a section + a jump-nav chip.
   const groups = REGION_ORDER.map((r) => ({ region: r, items: cards.filter((c) => c.region === r) })).filter((g) => g.items.length > 0);
 
-  const renderCard = (c: HubCard) => (
-    <motion.li key={c.slug} variants={item}>
-      <Link
-        href={`/event-weather/${c.slug}`}
-        className="group flex h-full items-center justify-between gap-3 rounded-2xl glass px-4 py-3.5 transition hover:ring-1 hover:ring-brand/30"
-      >
-        <div className="min-w-0">
-          <div className="truncate text-sm font-semibold text-ink">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
-          <div className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-dim">
-            <CalendarDays className="size-3.5 shrink-0 text-brand" aria-hidden="true" />
-            <span className="truncate">{dateLabel(c)} · {localizedCity(c.city, code)}, {localizedCountry(c.countryCode, code, c.country)}</span>
+  const renderCard = (c: HubCard) => {
+    const ui = THEME_UI[c.theme] ?? THEME_UI.default;
+    return (
+      <motion.li key={c.slug} variants={item}>
+        <Link
+          href={`/event-weather/${c.slug}`}
+          className="group flex h-full items-center gap-3 overflow-hidden rounded-2xl glass py-3.5 pl-0 pr-4 transition hover:ring-1 hover:ring-brand/30"
+        >
+          {/* Accent bar + themed icon chip */}
+          <span className="h-full w-1 shrink-0 self-stretch" style={{ backgroundColor: ui.accent }} aria-hidden="true" />
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ backgroundColor: `${ui.accent}22` }} aria-hidden="true">
+            <ui.Icon className="size-5" style={{ color: ui.accent }} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-sm font-semibold text-ink">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
+            <div className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-dim">
+              <CalendarDays className="size-3.5 shrink-0 text-brand" aria-hidden="true" />
+              <span className="truncate">{dateLabel(c)} · {localizedCity(c.city, code)}, {localizedCountry(c.countryCode, code, c.country)}</span>
+            </div>
           </div>
-        </div>
-        <span className="shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge(c)}</span>
-      </Link>
-    </motion.li>
-  );
+          <span className="shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge(c)}</span>
+        </Link>
+      </motion.li>
+    );
+  };
 
   return (
     <motion.div className="space-y-5 pb-6" variants={container} initial="hidden" animate="show">

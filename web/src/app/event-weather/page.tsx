@@ -3,6 +3,7 @@ import { EVENTS } from "@/lib/seo/events";
 import { currentEdition as currentEventEdition, editionPhase, daysUntil } from "@/lib/seo/event-schedule";
 import { currentEdition as oktoberfestEdition } from "@/lib/seo/oktoberfest";
 import { continentOf, type Continent } from "@/lib/continents";
+import { resolveEventTheme } from "@/lib/seo/event-theme";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang } from "@/lib/seo/i18n-seo";
 import { trailLd, collectionPageLd, itemListLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -53,7 +54,7 @@ export default function EventWeatherHub() {
       phase = editionPhase(ed);
       days = Math.max(daysUntil(ed), 0);
     }
-    cards.push({ slug: e.slug, name: e.name, city: e.primary.city, countryCode: e.countryCode, country: e.country, region: REGION_KEY[continentOf(e.countryCode)], start, end, year, phase, daysUntil: days });
+    cards.push({ slug: e.slug, name: e.name, city: e.primary.city, countryCode: e.countryCode, country: e.country, region: REGION_KEY[continentOf(e.countryCode)], theme: resolveEventTheme(e.name, e.eventType), start, end, year, phase, daysUntil: days });
   }
   // Soonest first: running events (daysUntil 0) lead, then by days to start, ties by name.
   cards.sort((a, b) => a.daysUntil - b.daysUntil || a.name.localeCompare(b.name));
