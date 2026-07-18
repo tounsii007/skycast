@@ -82,6 +82,64 @@ export const EVENTS: Record<string, SkyEvent> = {
       { city: "Dallas", lat: 32.75, lon: -97.09 },
     ],
   },
+
+  // ── Batch A: annual events with exact, computable dates ──────────────────────────────
+  "cologne-carnival": {
+    slug: "cologne-carnival",
+    name: "Cologne Carnival",
+    country: "Germany",
+    countryCode: "DE",
+    when: "the six days from Fat Thursday to Ash Wednesday (Feb/Mar)",
+    blurb: "Germany's biggest street carnival — the 'fifth season' peaks over the Karnevalstage in Cologne",
+    // The street-carnival days: Weiberfastnacht (Fat Thursday, Easter − 52) through Ash
+    // Wednesday (Easter − 46). Movable but exactly tied to Easter, so the rule is authoritative.
+    schedule: { kind: "annual", rule: { type: "easterOffset", startOffset: -52, endOffset: -46 } },
+    eventType: "Festival",
+    primary: { city: "Cologne", lat: 50.9375, lon: 6.9603 },
+  },
+  wimbledon: {
+    slug: "wimbledon",
+    name: "Wimbledon Championships",
+    country: "United Kingdom",
+    countryCode: "GB",
+    when: "the fortnight ending on the second Sunday of July",
+    blurb: "the oldest tennis tournament in the world, played on grass at the All England Club",
+    // The Championships are scheduled to finish on the second Sunday of July; the fortnight
+    // opens 13 days earlier (a Monday). This official framing reproduces the real dates.
+    schedule: { kind: "annual", rule: { type: "nthWeekday", month: 7, weekday: 0, nth: 2, durationDays: 13, anchor: "end" } },
+    eventType: "SportsEvent",
+    primary: { city: "London", lat: 51.434, lon: -0.2145 },
+  },
+  "new-years-eve-berlin": {
+    slug: "new-years-eve-berlin",
+    name: "New Year's Eve at the Brandenburg Gate",
+    country: "Germany",
+    countryCode: "DE",
+    when: "31 December",
+    blurb: "one of the world's largest open-air New Year's Eve parties, on the Straße des 17. Juni",
+    schedule: { kind: "annual", rule: { type: "fixed", startMonth: 12, startDay: 31, durationDays: 0 } },
+    eventType: "Festival",
+    primary: { city: "Berlin", lat: 52.5163, lon: 13.3777 },
+  },
+  "christmas-market-nuremberg": {
+    slug: "christmas-market-nuremberg",
+    name: "Nuremberg Christkindlesmarkt",
+    country: "Germany",
+    countryCode: "DE",
+    when: "the Friday before Advent to 24 December",
+    blurb: "one of the oldest and most famous Christmas markets in the world, on Nuremberg's Hauptmarkt",
+    // Opens the Friday before the first Sunday of Advent and closes on 24 December — Advent
+    // isn't a plain nth-weekday, so the announced dates are pinned and a late-November fixed
+    // window is only an inexact fallback for unpinned future years.
+    schedule: {
+      kind: "annual",
+      rule: { type: "fixed", startMonth: 11, startDay: 27, durationDays: 27 },
+      ruleExact: false,
+      known: { 2025: ["2025-11-28", "2025-12-24"], 2026: ["2026-11-27", "2026-12-24"], 2027: ["2027-11-26", "2027-12-24"] },
+    },
+    eventType: "Festival",
+    primary: { city: "Nuremberg", lat: 49.4542, lon: 11.0775 },
+  },
 };
 
 export const EVENT_SLUGS = Object.keys(EVENTS);
