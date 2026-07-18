@@ -22,6 +22,12 @@ describe("Batch A event schedules reproduce the real published dates", () => {
 
   it("New Year's Eve — fixed 31 December", () => {
     expect(editionInYear("new-years-eve-berlin", 2026)).toMatchObject({ start: "2026-12-31", end: "2026-12-31", exact: true });
+    expect(editionInYear("new-years-eve-sydney", 2026)).toMatchObject({ start: "2026-12-31", end: "2026-12-31", exact: true });
+  });
+  it("Edinburgh's Hogmanay spans 30 Dec into 1 Jan", () => {
+    expect(editionInYear("hogmanay-edinburgh", 2026)).toMatchObject({ start: "2026-12-30", end: "2027-01-01", exact: true });
+    // Still shown as running on New Year's Day, not rolled to next December.
+    expect(currentEdition(EVENTS["hogmanay-edinburgh"].schedule, at("2027-01-01"))).toMatchObject({ start: "2026-12-30", end: "2027-01-01" });
   });
 
   it("Nuremberg Christkindlesmarkt — Advent rule, exact and auto-rolling", () => {
