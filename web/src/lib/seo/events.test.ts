@@ -83,6 +83,24 @@ describe("Batch C — touring events + future one-time", () => {
     expect(editionInYear("formula-1-silverstone", 2025)).toMatchObject({ start: "2025-07-04", end: "2025-07-06", exact: true });
     expect(editionInYear("formula-1-monza", 2025)).toMatchObject({ start: "2025-09-05", end: "2025-09-07", exact: true });
   });
+  it("F1 2026 calendar — every pinned Grand Prix is an exact Fri–Sun race weekend", () => {
+    // Spot-check the pinned 2026 dates, then assert the whole grid is a Friday→Sunday weekend.
+    expect(editionInYear("formula-1-australia", 2026)).toMatchObject({ start: "2026-03-06", end: "2026-03-08", exact: true });
+    expect(editionInYear("formula-1-singapore", 2026)).toMatchObject({ start: "2026-10-09", end: "2026-10-11", exact: true });
+    expect(editionInYear("formula-1-abu-dhabi", 2026)).toMatchObject({ start: "2026-12-04", end: "2026-12-06", exact: true });
+    expect(editionInYear("formula-1-mexico", 2026)).toMatchObject({ start: "2026-10-30", end: "2026-11-01", exact: true }); // crosses month end
+    const f1 = Object.keys(EVENTS).filter((s) => s.startsWith("formula-1-"));
+    expect(f1.length).toBeGreaterThanOrEqual(23);
+    for (const slug of f1) {
+      const ed = editionInYear(slug, 2026);
+      expect(dow(ed.start), `${slug} opens Friday`).toBe(5);
+      expect(dow(ed.end), `${slug} ends Sunday`).toBe(0);
+      expect(ed.exact, `${slug} 2026 pinned exact`).toBe(true);
+    }
+  });
+  it("F1 fallback for an unpinned season is flagged provisional", () => {
+    expect(editionInYear("formula-1-japan", 2029).exact).toBe(false);
+  });
   it("LA 2028 Olympics — one-time, concludes after its end date", () => {
     expect(currentEdition(EVENTS["summer-olympics-2028"].schedule, at("2027-01-01"))).toMatchObject({ start: "2028-07-14", concluded: false });
     expect(currentEdition(EVENTS["summer-olympics-2028"].schedule, at("2028-08-01")).concluded).toBe(true);

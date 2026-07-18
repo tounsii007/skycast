@@ -269,18 +269,59 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
     case "motorsport":
       return (
         <>
-          {/* Track + chequered flag */}
-          <rect y="250" width="800" height="70" fill="#33384a" />
-          <rect y="250" width="800" height="70" fill="none" />
-          {Array.from({ length: 20 }).map((_, i) => (<rect key={i} x={i * 40} y="278" width="20" height="6" fill="#e2e8f0" opacity="0.8" />))}
-          <g style={{ animation: A("evSway 2.6s ease-in-out infinite"), transformOrigin: "560px 120px" }}>
-            <line x1="560" y1="120" x2="560" y2="256" stroke="#cbd5e1" strokeWidth="4" />
+          {/* Asphalt + red/white kerb */}
+          <rect y="248" width="800" height="72" fill="#2e3444" />
+          {Array.from({ length: 40 }).map((_, i) => (<rect key={`k${i}`} x={i * 20} y="248" width="10" height="6" fill={i % 2 === 0 ? "#ef4444" : "#ffffff"} opacity="0.9" />))}
+          {/* Start/finish grid line */}
+          {Array.from({ length: 6 }).map((_, r) => Array.from({ length: 2 }).map((_, c) => (
+            <rect key={`sf${r}-${c}`} x={120 + c * 12} y={258 + r * 10} width="12" height="10" fill={(r + c) % 2 ? "#0b0f1a" : "#e5e7eb"} />
+          )))}
+          {/* Grandstand with tiered spectators */}
+          <g transform="translate(474 150)">
+            <path d="M-10 0 L310 0 L295 -16 L5 -16 Z" fill="#1c2740" />
+            <rect x="0" y="0" width="300" height="100" rx="6" fill="#26324f" />
+            {Array.from({ length: 6 }).map((_, r) => (
+              <g key={`gr${r}`}>
+                <rect x="8" y={12 + r * 14} width="284" height="9" fill="#33415f" />
+                {Array.from({ length: 23 }).map((_, c) => (
+                  <circle key={c} cx={16 + c * 12} cy={16 + r * 14} r="2.4" fill={["#f87171", "#fbbf24", "#60a5fa", "#e5e7eb", "#34d399"][(r + c) % 5]} />
+                ))}
+              </g>
+            ))}
+          </g>
+          {/* Chequered flag on a pole */}
+          <g style={{ animation: A("evSway 2.6s ease-in-out infinite"), transformOrigin: "150px 96px" }}>
+            <line x1="150" y1="96" x2="150" y2="250" stroke="#cbd5e1" strokeWidth="4" />
             {Array.from({ length: 5 }).map((_, r) => Array.from({ length: 6 }).map((_, c) => (
-              <rect key={`${r}-${c}`} x={566 + c * 12} y={120 + r * 12} width="12" height="12" fill={(r + c) % 2 === 0 ? "#0f172a" : "#ffffff"} />
+              <rect key={`fl${r}-${c}`} x={156 + c * 11} y={96 + r * 11} width="11" height="11" fill={(r + c) % 2 === 0 ? "#0f172a" : "#ffffff"} />
             )))}
           </g>
-          {/* Speed streaks */}
-          {[200, 230, 260].map((y, i) => (<rect key={i} x="60" y={y} width="120" height="4" rx="2" fill={accent} opacity="0.6" style={{ animation: A(`evDrift ${1.4 + i * 0.3}s linear infinite`) }} />))}
+          {/* Speed streaks trailing the car */}
+          {[214, 232].map((y, i) => (<rect key={`ss${i}`} x="40" y={y} width="140" height="4" rx="2" fill={accent} opacity="0.55" style={{ animation: A(`evDrift ${1.2 + i * 0.3}s linear infinite`) }} />))}
+          {/* F1 car (side view, facing right) — body, halo, wings, spinning wheels */}
+          <g transform="translate(250 236)">
+            <g style={{ animation: A("evBob 0.5s ease-in-out infinite") }}>
+              <path d="M-30 -6 L150 -6 L176 2 L176 8 L-30 8 Z" fill={accent} />
+              <path d="M40 -6 Q70 -34 96 -20 L120 -8 L40 -8 Z" fill={accent} />
+              <path d="M64 -20 Q80 -30 96 -20 L96 -8 L64 -8 Z" fill="#0f172a" opacity="0.75" />
+              <path d="M60 -18 Q84 -34 104 -14" fill="none" stroke="#0f172a" strokeWidth="3" />
+              {/* rear wing */}
+              <rect x="-34" y="-30" width="10" height="26" fill="#0f172a" />
+              <rect x="-40" y="-32" width="22" height="5" fill={accent} />
+              {/* front wing */}
+              <rect x="168" y="6" width="26" height="5" fill="#0f172a" />
+              {/* wheels with spinning rims */}
+              {[[-6, 8], [132, 8]].map(([cx, cy], w) => (
+                <g key={`wh${w}`} transform={`translate(${cx} ${cy})`}>
+                  <circle r="18" fill="#0b0f1a" />
+                  <g style={{ animation: A("evSpin 0.35s linear infinite"), transformOrigin: "0px 0px" }}>
+                    <circle r="8" fill="#334155" />
+                    {Array.from({ length: 5 }).map((_, k) => { const a = (k / 5) * Math.PI * 2; return <line key={k} x1="0" y1="0" x2={Math.cos(a) * 8} y2={Math.sin(a) * 8} stroke="#94a3b8" strokeWidth="1.6" />; })}
+                  </g>
+                </g>
+              ))}
+            </g>
+          </g>
         </>
       );
 
