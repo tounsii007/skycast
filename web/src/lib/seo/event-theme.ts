@@ -1,0 +1,63 @@
+// Pure theme resolution for the event-weather hero image. Every event page gets a decorative
+// animated SVG hero (see EventScene.tsx) the way Oktoberfest does; this module picks WHICH
+// scene from the event's kind. It's pure data/string logic (no imports) so the server page can
+// compute the theme and hand it to the client view without pulling any client/scene code.
+//
+// A theme can be set explicitly on an event (registry `theme` field); otherwise it's inferred
+// from the event name + schema type, so the ~90 existing events light up without a per-event
+// edit. Keep the inference cheap and deterministic.
+
+export type EventTheme =
+  | "festival" // generic street/city festival — bunting, confetti, a marquee
+  | "carnival" // carnival/Mardi Gras — masks + confetti
+  | "music" // music festival / concert — stage + floating notes
+  | "christmas" // Christmas market — snowy stalls
+  | "newyear" // New Year's Eve — night fireworks
+  | "winter" // snow/ice festival, winter sport — snowfall + peaks
+  | "motorsport" // Formula 1 / racing — chequered flag + speed lines
+  | "cycling" // Tour de France etc. — road + spinning wheel
+  | "running" // marathon — road + finish arch
+  | "racket" // tennis — court + bouncing ball
+  | "water" // beach / regatta / marine — sun + waves
+  | "balloon" // hot-air-balloon fiesta — drifting balloons
+  | "lantern" // lantern / light festival — floating lanterns at dusk
+  | "flower" // flower / bloom festival — petals
+  | "fire" // bonfire / fire festival — embers at night
+  | "default"; // sun + clouds + a banner
+
+/** Themes rendered against a night sky (drives the EventScene palette + star field). */
+export const NIGHT_THEMES: ReadonlySet<EventTheme> = new Set<EventTheme>(["newyear", "lantern", "fire"]);
+
+// Keyword → theme table, scanned against the lower-cased event name. First match wins, so
+// order from most specific to most generic.
+const NAME_RULES: Array<[RegExp, EventTheme]> = [
+  [/formula|grand prix|\bf1\b|motogp|race|rally|500\b|nascar/i, "motorsport"],
+  [/marathon|\brun\b|10k|half.?marathon/i, "running"],
+  [/tour de|cycl|giro|vuelta|bike|velo/i, "cycling"],
+  [/wimbledon|tennis|\bopen\b(?!.*air)|\batp\b|\bwta\b/i, "racket"],
+  [/carnival|carnaval|karneval|mardi gras|fasching|fastnacht/i, "carnival"],
+  [/christmas|christkindl|weihnacht|advent|noël|navidad/i, "christmas"],
+  [/new year|silvester|hogmanay|nochevieja|réveillon|nye\b/i, "newyear"],
+  [/snow|ice|winter|harbin|sapporo|ski\b/i, "winter"],
+  [/balloon|fiesta.*balloon|montgolfi/i, "balloon"],
+  [/lantern|light festival|diwali|loy krathong|yi peng|obon/i, "lantern"],
+  [/fire|bonfire|beltane|walpurgis|up helly|las fallas|fallas/i, "fire"],
+  [/flower|bloom|cherry|sakura|tulip|rose parade|jazz.*tulip/i, "flower"],
+  [/beach|surf|regatta|sail|marine|sea\b|coast|mud\b/i, "water"],
+  [/tomorrowland|coachella|glastonbury|music|jazz|sound|sonar|fringe|philharmon|concert|matsuri/i, "music"],
+];
+
+/**
+ * Resolve the hero theme for an event. An explicit `theme` always wins; otherwise infer from
+ * the name (keyword table) with the schema `eventType` as the fallback — a sporting event with
+ * no keyword hit lands on a neutral "default", a festival on "festival".
+ */
+export function resolveEventTheme(
+  name: string,
+  eventType: "Festival" | "SportsEvent",
+  explicit?: EventTheme,
+): EventTheme {
+  if (explicit) return explicit;
+  for (const [re, theme] of NAME_RULES) if (re.test(name)) return theme;
+  return eventType === "Festival" ? "festival" : "default";
+}

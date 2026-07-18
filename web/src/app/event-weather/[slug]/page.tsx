@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound, permanentRedirect } from "next/navigation";
 import { EVENTS, EVENT_SLUGS } from "@/lib/seo/events";
-import { currentEdition as currentEventEdition, editionPhase, editionMonths, daysUntil, type Edition } from "@/lib/seo/event-schedule";
+import { currentEdition as currentEventEdition, editionPhase, editionMonths, editionDates, daysUntil, type Edition } from "@/lib/seo/event-schedule";
+import { getEventDays, type EventDay } from "@/lib/event-weather-server";
 import { getForecastDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { getClimateBrief } from "@/lib/climate-server";
 import { weatherKind } from "@/lib/weather-codes";
@@ -125,6 +126,16 @@ export default async function EventWeatherPage({ params }: Props) {
     climate = [];
   }
 
+  // Per-day weather series for the whole edition — the same day-by-day treatment the
+  // Oktoberfest page has (climatology by day, upgraded to the live forecast within 16 days).
+  // Never throws; an empty array just falls back to the month-normals cards below.
+  let days: EventDay[] = [];
+  try {
+    days = await getEventDays(edition.year, editionDates(edition), e.primary.lat, e.primary.lon);
+  } catch {
+    days = [];
+  }
+
   // Live conditions — fetched ONLY when the event is actually within the forecast window
   // (or running). Outside it, a "current conditions" block would be months-irrelevant, so
   // the page leads with the climate normals above instead.
@@ -217,6 +228,7 @@ export default async function EventWeatherPage({ params }: Props) {
         months={months}
         climate={climate}
         baseline={baseline}
+        days={days}
         live={live}
         hosts={hosts}
         edition={{ start: edition.start, end: edition.end, year: edition.year, exact: edition.exact }}

@@ -22,7 +22,9 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AdInArticle } from "@/components/ads";
+import { EventDaysGrid } from "@/components/seo/EventDaysGrid";
 import type { EventPhase } from "@/lib/seo/event-schedule";
+import type { FestDay } from "@/lib/seo/oktoberfest";
 
 export interface ClimMonth {
   month: number; // 1-12
@@ -47,6 +49,9 @@ export interface EventViewProps {
   months: number[];
   climate: ClimMonth[];
   baseline: string | null;
+  /** Per-day weather series for the whole edition (climatology → live forecast within 16
+   *  days). When present, the day grid replaces the coarser month-normals cards. */
+  days: FestDay[];
   live: EventLive | null;
   hosts: Array<{ city: string; temp: number; kind: string; precip: number }>;
   /** Current edition dates + year (from the schedule) — the freshness anchor. */
@@ -68,7 +73,7 @@ const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 // Staggered entrance: each block fades up as the view mounts (reduced-motion safe).
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 
-export function EventView({ name, city, countryCode, country, months, climate, baseline, live, hosts, edition, phase, daysUntil, children }: EventViewProps) {
+export function EventView({ name, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, daysUntil, children }: EventViewProps) {
   const { t, tag, code } = useLocale();
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
@@ -197,25 +202,31 @@ export function EventView({ name, city, countryCode, country, months, climate, b
       {/* Typical weather for the event dates — climate normals for the host city. Always
           present, so the page has substance even months out (and framed as climate, not a
           forecast, by the note above). */}
-      {climate.length > 0 && (
+      {(days.length > 0 || climate.length > 0) && (
         <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.typicalDated"), { dates: datesLabel })}>
           <h2 className="text-sm font-semibold text-ink">{interp(t("ev.typicalDated"), { dates: datesLabel })}</h2>
           <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.typicalDatedSub"), { city: lCity, baseline: baseline ? ` · ${baseline}` : "" })}</p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {climate.map((cm) => (
-              <div key={cm.month} className="inset-surface rounded-2xl px-4 py-3">
-                <div className="text-sm font-medium text-ink">{monthLong(cm.month)}</div>
-                <div className="mt-1.5 flex items-center gap-5 text-sm">
-                  <Tip label={t("ev.avgTemp")} className="items-center gap-1.5 text-ink-soft">
-                    <Thermometer className="size-4 text-hot" aria-hidden="true" />{cm.temp != null ? fmtTemp(cm.temp, units, true, tag) : "—"}
-                  </Tip>
-                  <Tip label={t("ev.rain")} className="items-center gap-1.5 text-ink-soft">
-                    <CloudRain className="size-4 text-brand" aria-hidden="true" />{cm.precip != null ? `${fmtNum(round(cm.precip), tag)} mm` : "—"}
-                  </Tip>
+          {days.length > 0 ? (
+            // Day-by-day series for the whole edition (the Oktoberfest treatment, generalised).
+            <div className="mt-3"><EventDaysGrid days={days} /></div>
+          ) : (
+            // Fallback when the per-day archive is unavailable: coarser month normals.
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {climate.map((cm) => (
+                <div key={cm.month} className="inset-surface rounded-2xl px-4 py-3">
+                  <div className="text-sm font-medium text-ink">{monthLong(cm.month)}</div>
+                  <div className="mt-1.5 flex items-center gap-5 text-sm">
+                    <Tip label={t("ev.avgTemp")} className="items-center gap-1.5 text-ink-soft">
+                      <Thermometer className="size-4 text-hot" aria-hidden="true" />{cm.temp != null ? fmtTemp(cm.temp, units, true, tag) : "—"}
+                    </Tip>
+                    <Tip label={t("ev.rain")} className="items-center gap-1.5 text-ink-soft">
+                      <CloudRain className="size-4 text-brand" aria-hidden="true" />{cm.precip != null ? `${fmtNum(round(cm.precip), tag)} mm` : "—"}
+                    </Tip>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </motion.section>
       )}
 
