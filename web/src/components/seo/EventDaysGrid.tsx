@@ -22,7 +22,7 @@ const D = (iso: string) => new Date(`${iso}T00:00:00Z`);
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.03 } } };
 
-export function EventDaysGrid({ days }: { days: FestDay[] }) {
+export function EventDaysGrid({ days, sessions }: { days: FestDay[]; sessions?: Record<string, string> }) {
   const { t, tag, code } = useLocale();
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
@@ -55,6 +55,7 @@ export function EventDaysGrid({ days }: { days: FestDay[] }) {
                   <div className="min-w-0">
                     <div className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{dfWeekday.format(D(d.date))}</div>
                     <div className="text-sm font-semibold text-ink">{dfDay.format(D(d.date))}</div>
+                    {sessions?.[d.date] && <div className="mt-1 inline-flex w-fit rounded-full bg-brand/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-brand">{sessions[d.date]}</div>}
                   </div>
                   <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-white/10 text-ink-dim"}`}>
                     {d.source === "forecast" ? t("okt.badgeForecast") : t("okt.badgeTypical")}

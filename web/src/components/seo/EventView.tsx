@@ -139,6 +139,18 @@ export function EventView({ name, city, countryCode, country, months, climate, b
   const wday = splitAvg((iso) => !isWknd(iso));
   const showWx = wknd.n > 0 && wday.n > 0;
 
+  // Session labels for a motorsport race weekend (Fri practice → Sat qualifying → Sun race),
+  // so the day cards read like an F1 timetable. Only for a short motorsport run.
+  const sessions: Record<string, string> = {};
+  if (theme === "motorsport" && days.length >= 2 && days.length <= 4) {
+    for (const d of days) {
+      const wd = atUTC(d.date).getUTCDay();
+      if (wd === 5) sessions[d.date] = t("ev.sessionPractice");
+      else if (wd === 6) sessions[d.date] = t("ev.sessionQualifying");
+      else if (wd === 0) sessions[d.date] = t("ev.sessionRace");
+    }
+  }
+
   const lead = interp(t("ev.datedLead"), { name, dates: datesLabel, city: lCity, country: lCountry });
   const mattersKey = category === "sports" ? "ev.mattersSports" : category === "music" ? "ev.mattersMusic" : "ev.mattersFestivals";
   const matters = interp(t(mattersKey), { name });
@@ -286,7 +298,7 @@ export function EventView({ name, city, countryCode, country, months, climate, b
           <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.typicalDatedSub"), { city: lCity, baseline: baseline ? ` · ${baseline}` : "" })}</p>
           {days.length > 0 ? (
             // Day-by-day series for the whole edition (the Oktoberfest treatment, generalised).
-            <div className="mt-3"><EventDaysGrid days={days} /></div>
+            <div className="mt-3"><EventDaysGrid days={days} sessions={sessions} /></div>
           ) : (
             // Fallback when the per-day archive is unavailable: coarser month normals.
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
